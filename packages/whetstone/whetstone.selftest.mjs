@@ -973,12 +973,7 @@ await t('keys arrive on fd 3, land in memory, and no starting environment carrie
   const probe = `import('${join(HERE, 'lib/keys.mjs').replace(/\\/g, '/')}').then(({ exposedKeys }) => {
     process.stdout.write(JSON.stringify({ got: process.env.FAKE_SEALED_KEY || null, exposed: exposedKeys(['FAKE_SEALED_KEY']).map((f) => f.key) }));
   });`;
-  // Sealed: the key comes over fd 3 only.
-  const sealed = run2(process.execPath, ['-e', probe], {
-    encoding: 'utf8', env: { ...process.env, WHETSTONE_KEYS_FD: '3', FAKE_SEALED_KEY: '' },
-    stdio: ['ignore', 'pipe', 'pipe', 'pipe'], input: undefined,
-  });
-  void sealed; // spawnSync can't feed fd 3; use the async form below.
+  // Sealed: the key comes over fd 3 only (spawnSync can't feed fd 3, so this uses spawn).
   const { spawn: sp } = await import('node:child_process');
   const viaPipe = await new Promise((ok) => {
     const env = { ...process.env, WHETSTONE_KEYS_FD: '3' }; delete env.FAKE_SEALED_KEY;
