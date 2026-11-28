@@ -78,9 +78,9 @@ rising outward through the layers it once mixed. If later the core wants to grow
 those layers in as soon as they turn unstable, fresh hydrogen with them; Ledoux's holds them while their gradient of
 mean particle mass outweighs the excess of the radiative over the adiabatic gradient. Every star here is aged both ways.
 The two are the limits, without overshoot, of semiconvective mixing, none and instant, so a star mixing such layers at
-any finite rate lies between them. Of the 40 four-dimensional stars aged to their end both ways, 26 agree to
-within 2%. Every other one is shorter under Ledoux: 7 by 2%–9%, and 7 by
-10%–36% (G = 10^−11^, s = 1.65, 0.2316 M~Ch~; G = 10^−17^, s = 1.65, 0.9024 M~Ch~; G = 10^−17^, s = 1.7, 1.25 M~Ch~; G = 10^−17^, s = 1.7, 1.6 M~Ch~; G = 10^−17^, s = 1.7, 2 M~Ch~; G = 10^−17^, s = 1.8, 4 M~Ch~; G = 10^−20^, s = 1.7, 2.41 M~Ch~). In each, at some point in its life the unstable region runs past the mixed core
+any finite rate lies between them. Of the 45 four-dimensional stars aged to their end both ways, 27 agree to
+within 2%. Every other one is shorter under Ledoux: 7 by 2%–9%, and 11 by
+10%–50% (G = 10^−11^, s = 1.6, 0.2827 M~Ch~; G = 10^−11^, s = 1.65, 0.2316 M~Ch~; G = 10^−14^, s = 1.6, 0.4623 M~Ch~; G = 10^−14^, s = 1.65, 0.4078 M~Ch~; G = 10^−17^, s = 1.6, 0.9245 M~Ch~; G = 10^−17^, s = 1.65, 0.9024 M~Ch~; G = 10^−17^, s = 1.7, 1.25 M~Ch~; G = 10^−17^, s = 1.7, 1.6 M~Ch~; G = 10^−17^, s = 1.7, 2 M~Ch~; G = 10^−17^, s = 1.8, 4 M~Ch~; G = 10^−20^, s = 1.7, 2.41 M~Ch~). In each, at some point in its life the unstable region runs past the mixed core
 into hydrogen-richer layers that Ledoux holds back. What that costs a star is not simply how far it runs: up to
 0.084 of the mass, in stars that agree as well as in those that do not. Our own stars move the same way and less: 5% shorter at 1.25 M☉ and 6% shorter at 1.6 M☉, 1, 2 and 3 M☉ within 1%, and 0.6 and 0.8 M☉ outliving the 20 Gyr limit either way. Under Schwarzschild one star, at G = 10^−17^, s = 1.65 and 2.0 M~Ch~, mixes its regrowing core into
 fresh hydrogen in a single step and its run stops; under Ledoux it lives 1.5 Gyr. The ages quoted are Ledoux's, the

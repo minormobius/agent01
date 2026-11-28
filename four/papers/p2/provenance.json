@@ -536,7 +536,7 @@
      "before": "not asked (Schwarzschild only)",
      "after": "those whose unstable region runs past the mixed core into hydrogen-richer layers; Ledoux always the shorter",
      "check": "bracketMoved",
-     "now": "14/40",
+     "now": "18/45",
      "unit": "stars moved / compared"
     },
     {

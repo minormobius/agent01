@@ -575,6 +575,12 @@ for games, and this is a modelling programme with publications to come. The game
   landing's three bullets (give back, main sequence, rock: "explode from about 1.6–2.5 M_Ch, the zero-age estimate said
   about three"); /star/'s core clock labelled the zero-age estimate. bracket4 is rerun once evolve4-28e's Schwarzschild
   tracks land (its counts and the 'final' stage's bracketMoved will move).
+  **evolve4-28e (collected 2026-11-28 23:21Z), the bracket final:** the Schwarzschild analogues ended but for G 10⁻¹¹ and 10⁻¹⁴
+  s 1.55, whose Ledoux twins are lower-bound stops, so those pairs can't be compared either way and no more legs were run.
+  bracket4 on 61 stars: 45 compared, 27 within 2%, 18 moved by more than 2% (all shorter on Ledoux), 11 by more than 10%;
+  the largest gaps are now analogues: G 10⁻¹⁴ s 1.65 −50% (29.2 against 58.5 Gyr), s 1.6 −42%, G 10⁻¹⁷ s 1.6 −35%,
+  G 10⁻¹¹ s 1.6 −21%. 15 Ledoux lives are lower bounds. Paper 2, the status page and the stars chapter rebuilt (their
+  numbers are read from bracket4.json); provenance 'final' bracketMoved 18/45.
   **The liquid drop, checked (PI, 2026-11-22: "liquid drop first, let's get somewhere defensible there"):**
   `fusion/tools/dropcheck.mjs <mass_1.mas20>` → `papers/p2/data/dropcheck.json` (AME2020 from
   www-nds.iaea.org/amdc/ame2020/mass_1.mas20.txt; measured values only). It builds drops with nuclei.mjs bake's own

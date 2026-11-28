@@ -43,8 +43,8 @@ lives from a frozen zero-age core. Five things came out of it.
    on the drop's single most bound nucleus.)
 5. **Where a stirred core's edge is drawn matters for some stars, and the two choices bracket their lives.** Every star
    is aged twice, its stirred core's edge set by Ledoux's criterion and by Schwarzschild's: slow (semiconvective) mixing at
-   its two limits, none and instant, with no overshoot in either. 26 of 40 agree to within 2%. Where a core
-   regrows into the gradient it left behind, Ledoux's lives are up to 36% shorter. The ages quoted are Ledoux's,
+   its two limits, none and instant, with no overshoot in either. 27 of 45 agree to within 2%. Where a core
+   regrows into the gradient it left behind, Ledoux's lives are up to 50% shorter. The ages quoted are Ledoux's,
    with Schwarzschild's beside them. Near our strength ($s$ = 1.5152) the runs stop where the stirred core switches off as
    its oitrogen runs out, so those ages are lower bounds.
 
@@ -99,8 +99,8 @@ Each line says how it stands: **computed** (the book's own calculation, checked 
   2 M☉ star to the end of its hydrogen by at most 0.14%. With it, a new quadrature for the pinned gravity and the
   stirred core burnt as one zone, the four-dimensional lives come out 6%–11% shorter than the earlier
   runs' where the core's edge does not matter.
-- **The edge of a stirred core** (computed; section 4). Ledoux against Schwarzschild over 40 stars aged both ways:
-  26 within 2%, 7 shorter by 2%–9% and 7 by 10%–36% under Ledoux;
+- **The edge of a stirred core** (computed; section 4). Ledoux against Schwarzschild over 45 stars aged both ways:
+  27 within 2%, 7 shorter by 2%–9% and 11 by 10%–50% under Ledoux;
   ours 5% shorter at 1.25 M☉ and 6% shorter at 1.6 M☉, 1, 2 and 3 M☉ within 1%, and 0.6 and 0.8 M☉ outliving the 20 Gyr limit either way.
 - **Past the end of the hydrogen** (provisional; one star, paused, on the earlier runs' track). The 1.25 M~Ch~ star on the explosion line, carried
   220 Myr past it into a red giant: its hydrogen-free core grows from 0.026 to 0.29 M~Ch~ and the star
