@@ -15,7 +15,7 @@ and [`docs/DELVE.md`](../docs/DELVE.md); the lab is [`packages/whetstone/`](../p
 | Surface | `del` |
 | Endpoint | `del.mino.mobi` (plain route, no custom-domain slot) |
 | Type | frontend: thin assets Worker `del`, no script, no bindings, no secrets |
-| Owning branch | `claude/agent-social-media-drlzxn` |
+| Owning branch | `claude/inspiring-clarke-c7l9ec` (taken 2026-11-28 with take-ownership.mjs from `claude/agent-social-media-drlzxn`, with the whole miniphim lab) |
 | Deploy | `.github/workflows/deploy-del.yml`: route-dns, deploy, then fails unless `/`, `/pitch/`, `/days/`, `/disclosure/` and `/state.json` serve |
 
 ## Pages
