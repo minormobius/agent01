@@ -53,7 +53,7 @@ def AG_text():
   br=''
   if BR4:
     b=[x for x in BR4['stars'] if x.get('vsSchwarzschild') is not None]; big=min(x['vsSchwarzschild'] for x in b)
-    br=f" Where a stirred core shrinks and then regrows, how fast the layers it left get mixed back in is not settled: Ledoux's criterion, used here, mixes none; Schwarzschild's mixes them at once, and gives lives up to {round(-100*big)}% longer. "
+    br=f" Where a stirred core shrinks and then regrows, how fast the layers it left get mixed back in is not settled: Ledoux's criterion, used here, mixes none; Schwarzschild's mixes them at once, and gives lives up to {round(100*(1/(1+big)-1))}% longer. "
   return (f'<p><span class="tag computed">computed</span> <b>Aged, the lives come out longer than the estimate above.</b> The lifetimes in the table are the textbook estimate, a tenth of the star burnt. '
     f'Aged instead, hydrogen burnt shell by shell and the star re-solved as it goes (<a href="../papers/p2/draft/ageing">paper 2, section 4</a>), the {S["inGravity"]} first-generation stars whose young cores burn at our Sun\'s pace halve their central hydrogen in {S["halfMin"]:.1f}–{S["halfMax"]:.0f} Gyr, '
     f'{S["halfMin"]/AG4["convention"]:.0f}–{S["halfMax"]/AG4["convention"]:.0f} times the 4.6 Gyr they were once given. At G 10<sup>−17</sup> the aged mass ladders live from {short:.2f} Gyr at the heavy end to beyond 200 Gyr{f" below about {lm:.1f} M_Ch" if lm else ""}.{br}'
