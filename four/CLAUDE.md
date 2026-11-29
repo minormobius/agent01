@@ -600,6 +600,10 @@ for games, and this is a modelling programme with publications to come. The game
   middle choice: Z 0.0012–0.0016 at 1 Gyr, 0.024–0.025 at 3, 0.084–0.095 at 10; 0.014–0.51 over every choice at 10 Gyr
   (closed box 0.30–0.33); 99% band; Y falls (ΔY/ΔZ −0.35); Z 0.01 at 0.7–2.5 Gyr over every choice; s 1.7 passes it in
   196/432; s 1.8 never. Next (B): collect evolve4-29, then feed metal-dependent lives and returns into galaxy4 (v2).
+  **evolve4-29 leg 1 (collected 2026-11-29 20:55Z):** clean — no solver stop, books worst 1.9% (2.5 M_Ch at Z 0.02), never a
+  run over 3%. 5 of 26 ended, all at the 200 Gyr limit (s 1.5152 0.5 and 0.78 M_Ch at both Z, Xc 0.48–0.72; s 1.55 0.97
+  at Z 0.1, Xc 0.39); the other 21 cut at Xc 0.24–0.52 (s 1.55 4.0 M_Ch furthest). evolve4-29b resumes the 21
+  (`$S/q29.cjs`: unfinished = no .json, or a checkpoint further than it).
   **The liquid drop, checked (PI, 2026-11-22: "liquid drop first, let's get somewhere defensible there"):**
   `fusion/tools/dropcheck.mjs <mass_1.mas20>` → `papers/p2/data/dropcheck.json` (AME2020 from
   www-nds.iaea.org/amdc/ame2020/mass_1.mas20.txt; measured values only). It builds drops with nuclei.mjs bake's own
