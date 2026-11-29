@@ -38,6 +38,7 @@ const BRANCHES = {
   learning: 'When intuition can be trusted, and how expertise grows',
   organization: 'Firms as attention and information processors',
   scene: 'Fields, art worlds, and the social life of valuation',
+  temporal: 'Pace layering: fast layers that innovate, slow layers that remember, and the interfaces between',
 };
 const KIND = {
   full: { word: 'Free full text', cls: 'k-full' },
@@ -71,7 +72,7 @@ function entry(w) {
 <h3 id="${esc(w.id)}-t"><span class="rank" aria-hidden="true">${w.tier === 'N' ? 'New' : w.rank + '.'}</span> <cite>${esc(w.title)}</cite></h3>
 <p class="byline">${esc(authorList(w.authors || []))} <span class="year">(${esc(w.year)})</span></p>
 <p class="why"><span class="visually-hidden">Why it is here: </span>${esc(w.relevance)}.</p>
-<p class="meta"><span class="tag">${cap(esc(w.branch))}</span> ${w.tier === 'N' ? '<span class="tag">New, unranked</span>' : `<span class="tag">Tier ${esc(w.tier)}</span> <span class="tag">Rank ${w.rank}</span>`}</p>
+<p class="meta"><span class="tag">${cap(esc(w.branch))}</span> ${w.proposed_tier ? `<span class="tag">${w.proposed_tier === 'lead' ? 'Lead to assess' : 'Proposed: tier ' + esc(w.proposed_tier)}</span> ` : ''}${w.tier === 'N' ? '<span class="tag">New, unranked</span>' : `<span class="tag">Tier ${esc(w.tier)}</span> <span class="tag">Rank ${w.rank}</span>`}</p>
 ${links ? `<ul class="links" aria-label="Where to read it">${links}</ul>` : `<p class="nolink">No link yet.</p>`}
 <p class="status${flag}">${status}${note}</p>
 <p class="mine no-print" hidden><label><input type="checkbox" class="read-box" data-id="${esc(w.id)}"> I’ve read this</label></p>
@@ -167,6 +168,7 @@ li.work.is-read h3 cite { text-decoration: line-through; text-decoration-color: 
       <li><a href="/testbed/">Testbed</a></li>
       <li><a href="/field/">Field</a></li>
       <li><a href="/tools/">Tools</a></li>
+      <li><a href="/reviews/">Reviews</a></li>
     </ul>
   </nav>
 </header>

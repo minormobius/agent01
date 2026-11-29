@@ -14,6 +14,7 @@
 .prop dl { margin: 0.75rem 0 0; font-size: 1rem; }
 .prop dt { font-family: var(--sans); font-weight: 600; font-size: 0.9rem; margin-top: 0.6rem; }
 .prop dd { margin: 0.15rem 0 0; }
+.rev { font-family: var(--sans); font-size: 0.92rem; background: var(--pub-bg); padding: 0.5rem 0.7rem; border-radius: 4px; margin: 0.8rem 0 0; }
 table { border-collapse: collapse; width: 100%; font-size: 1rem; margin: 1rem 0 1.5rem; }
 th, td { text-align: left; vertical-align: top; padding: 0.5rem 0.5rem; border-bottom: 1px solid var(--rule); }
 th { font-family: var(--sans); font-size: 0.9rem; }
@@ -35,6 +36,7 @@ ol.loop li { margin-bottom: 0.4rem; }
       <li><a href="/testbed/">Testbed</a></li>
       <li><a href="/field/">Field</a></li>
       <li><a href="/tools/">Tools</a></li>
+      <li><a href="/reviews/">Reviews</a></li>
     </ul>
   </nav>
 </header>
@@ -51,7 +53,7 @@ ol.loop li { margin-bottom: 0.4rem; }
     <li><a href="#question">The question underneath</a></li>
     <li><a href="#trap">The trap</a></li>
     <li><a href="#thesis">The thesis, sharpened</a></li>
-    <li><a href="#props">Five propositions</a></li>
+    <li><a href="#props">Six propositions</a></li>
     <li><a href="#prudence">Prudence as a spec for a supervisor</a></li>
     <li><a href="#measure">How to measure leverage</a></li>
     <li><a href="#experiment">A first experiment</a></li>
@@ -81,7 +83,7 @@ ol.loop li { margin-bottom: 0.4rem; }
 <p class="thesis">How far you can delegate is limited by how well calibrated you are at that level. Calibration is limited by feedback, and delegation removes feedback. Leverage scales only when the system that does the work also produces the feedback that trains the person judging it.</p>
 <p>On this reading, the tactical half of the programme (architecture, verification, memory) and the developmental half (cultivating judgment) are not two topics. They are one design problem: build the work so that it teaches its supervisor.</p>
 
-<h2 id="props">4. Five propositions</h2>
+<h2 id="props">4. Six propositions</h2>
 <p>Each says what it claims, which sources bear on it, and what would count against it.</p>
 
 <section class="prop" aria-labelledby="p1">
@@ -102,6 +104,7 @@ ol.loop li { margin-bottom: 0.4rem; }
   <dt>Counts against it</dt><dd>People who delegate a lot gain calibration at higher levels at the same rate whether or not they write predictions down.</dd>
   <dt>Design consequence</dt><dd>Delegation should start with a written expectation and end with a scored comparison. That makes every delegation a training trial.</dd>
 </dl>
+<p class="rev"><b>Revised 29 November 2026</b> (<a href="/reviews/#a002">Audit 002</a>): scored prediction is a <em>candidate</em> calibration intervention, not an established requirement. Judgment can also form implicitly, without articulated predictions. The testbed now asks whether written predictions speed calibration, not whether calibration needs them.</p>
 </section>
 
 <section class="prop" aria-labelledby="p3">
@@ -112,6 +115,7 @@ ol.loop li { margin-bottom: 0.4rem; }
   <dt>Counts against it</dt><dd>Consequential errors in delegated work are found just as often by inspecting internals at random as by checking contracts at interfaces.</dd>
   <dt>Design consequence</dt><dd>Before delegating, say what the interface is and how a violation of it would show itself.</dd>
 </dl>
+<p class="rev"><b>Revised 29 November 2026</b> (<a href="/reviews/#a002">Audit 002</a>): near-decomposability is an advantage where it can be had, not a universal requirement. Some problems are irreducibly coupled, and decomposing them hides the interactions that matter. The repo itself chose decomposition at a cost: its <a href="https://github.com/minormobius/agent01/blob/main/docs/CLOSED-LOOP.md">design record</a> notes that coupling, and with it the experience of scale, was engineered out on purpose.</p>
 </section>
 
 <section class="prop" aria-labelledby="p4">
@@ -122,6 +126,7 @@ ol.loop li { margin-bottom: 0.4rem; }
   <dt>Counts against it</dt><dd>Practice and comparison across many cases do not improve someone’s agreement with expert judges on which developments mattered.</dd>
   <dt>Design consequence</dt><dd>Agents can supply the <em>comparison</em> cheaply: several attempts at one task, judged side by side, with the reasons written down.</dd>
 </dl>
+<p class="rev"><b>Revised 29 November 2026</b> (<a href="/reviews/#a002">Audit 002</a>): agreement with other judges measures <em>consensus</em>, not exceptional judgment, and a genuinely new insight may at first win little agreement. Four things are now kept apart: reliability (do you agree with yourself), predictive validity (do your picks do well later), consensus (do you agree with others), and discovery (do you see value nobody had recognised yet).</p>
 </section>
 
 <section class="prop" aria-labelledby="p5">
@@ -133,6 +138,42 @@ ol.loop li { margin-bottom: 0.4rem; }
   <dt>Design consequence</dt><dd>Log the <em>reason</em> for each intervention, then review which reasons predicted real problems.</dd>
 </dl>
 </section>
+<section class="prop" aria-labelledby="p6">
+<h3 id="p6">P6. Temporal separation (added 29 November 2026)</h3>
+<p>Agent organisations may get more sustainable leverage by separating work by its natural rate of change, and building reliable interfaces between the rates, than by speeding up human judgment. Fast layers (execution, exploration) generate novelty; slow layers (governance, judgment and purpose) keep memory and constraints. Constraints flow down, evidence flows up. The person need not sit only in the slow layers. What matters is that the fast layers don’t <em>depend</em> on continuous human participation. Proposed by <a href="/reviews/#a002">Audit 002</a>, after <a href="/sources/#work-134">Brand</a>, with ancestry in <a href="/sources/#work-135">Holling</a>, <a href="/sources/#work-136">Gunderson and Holling</a>, <a href="/sources/#work-005">Simon</a> and <a href="/sources/#work-003">Ashby</a>.</p>
+<dl>
+  <dt>Status</dt><dd>Hypothesis. It is the strongest rival to the thesis as first stated, which assumes judgment must speed up alongside production. The two are complementary, and which matters more is empirical.</dd>
+  <dt>Counts against it</dt><dd>Predictable temporal separation brings no improvement at a matched attention budget; slower governance adds more error or rework than it saves in supervision; event-driven supervision consistently beats periodic layered supervision; or the benefit vanishes once task decomposition, documentation and evaluation quality are controlled for.</dd>
+  <dt>Design consequence</dt><dd>Give each layer a cadence and a channel, and make the channel’s answer time predictable. Tested by <a href="/testbed/#e7">E7</a>.</dd>
+</dl>
+</section>
+
+
+
+<h3 id="temporal-failures">Temporal failure modes</h3>
+<p>From <a href="/reviews/#a002">Audit 002</a>, a provisional taxonomy of failures that can happen even when every agent is competent and the person is well calibrated. They are failures of the organisation’s timing, not of anyone’s judgment. Each is matched to what the <a href="/testbed/">testbed</a> records, as retrospective interpretation only:</p>
+<div class="table-wrap">
+<table>
+  <caption class="visually-hidden">Temporal failure modes and where they may appear in the record</caption>
+  <thead><tr><th scope="col">Failure</th><th scope="col">What it is</th><th scope="col">Where it may appear</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Starvation</th><td>fast work stalls waiting on a slower layer’s decision</td><td>the miniphim’s tasks waiting on “whoever schedules day sessions”, and their request unanswered for 37 days</td></tr>
+    <tr><th scope="row">Flooding</th><td>fast layers produce more than slow ones can take in</td><td>656 tickets and 30 asks from the loop in four days, more than one reader could absorb</td></tr>
+    <tr><th scope="row">Capture</th><td>immediate production repeatedly overwrites longer commitments</td><td>the loop’s queue promoting gateable oracle work over the vision file’s first priority</td></tr>
+    <tr><th scope="row">Ossification</th><td>slow layers are insulated from contrary evidence</td><td>the miniphim’s soul gates, set early and not run in 504 sessions since</td></tr>
+  </tbody>
+</table>
+</div>
+<h3 id="avenues">Three avenues to leverage</h3>
+<p>The programme now has three complementary ways to raise sustainable leverage, and the third is not reducible to the first two:</p>
+<ol>
+  <li><strong>Cultivation:</strong> raise the yield of human judgment and attention (P2, P4, P5).</li>
+  <li><strong>Architecture:</strong> reduce the attention needed to govern production (P1, P3).</li>
+  <li><strong>Temporal organisation:</strong> improve the timing and coupling of attention to production (P6). A competent supervisor in a well-decomposed organisation can still fail through the wrong cadence.</li>
+</ol>
+<p>Human judgment’s slowness may be a stabilising resource as well as a constraint. A healthy system of mixed minds need not run everything at one speed.</p>
+<h3 id="evidence-kinds">What kind of evidence each claim rests on</h3>
+<p>Every empirical claim on this site is now one of three kinds, and labelled where it is made: <strong>observation</strong> (counted from a record), <strong>retrospective interpretation</strong> (a reading of a past experiment that was not designed to test it), or <strong>prospective test</strong> (an experiment designed and pre-registered to discriminate between explanations). So far there are no prospective results.</p>
 
 <h2 id="prudence">5. Prudence as a spec for a supervisor</h2>
 <p><a href="/sources/#work-012">Aquinas</a> (<i>Summa</i> II-II, q. 49) breaks prudence into eight parts. Read as a job description for someone directing agents, the list holds up surprisingly well:</p>

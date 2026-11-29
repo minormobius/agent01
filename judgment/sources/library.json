@@ -17,7 +17,8 @@
     "judgment",
     "learning",
     "organization",
-    "scene"
+    "scene",
+    "temporal"
   ],
   "works": [
     {
@@ -2688,6 +2689,224 @@
       "status": "unverified",
       "note": "Link confirmed by search only; the host refused automated fetches. Added from the survey of current work; see judge.mino.mobi/field/.",
       "added": "2026-11-28"
+    },
+    {
+      "id": "work-134",
+      "rank": 116,
+      "tier": "N",
+      "branch": "temporal",
+      "authors": [
+        "Stewart Brand"
+      ],
+      "title": "Pace Layering: How Complex Systems Learn and Keep Learning",
+      "year": "2018",
+      "relevance": "Fast layers innovate, slow layers remember and constrain",
+      "links": [
+        {
+          "url": "https://jods.mitpress.mit.edu/pub/issue3-brand/release/2",
+          "kind": "full",
+          "label": "Journal of Design and Science (open access)"
+        },
+        {
+          "url": "https://doi.org/10.21428/7f2e5f08",
+          "kind": "publisher",
+          "label": "DOI"
+        }
+      ],
+      "status": "verified",
+      "note": "Conceptual synthesis, not a formal theorem or a controlled study. The journal page sits behind a bot check; verified through Crossref. Added 29 November 2026 from external Audit Note 002 (judge.mino.mobi/reviews/); the audit proposes the tier shown, the ranking is not yet changed.",
+      "added": "2026-11-29",
+      "proposed_tier": "S"
+    },
+    {
+      "id": "work-135",
+      "rank": 117,
+      "tier": "N",
+      "branch": "temporal",
+      "authors": [
+        "C. S. Holling"
+      ],
+      "title": "Resilience and Stability of Ecological Systems",
+      "year": "1973",
+      "relevance": "Resilience as persistence through disturbance, not steady state",
+      "links": [
+        {
+          "url": "https://doi.org/10.1146/annurev.es.04.110173.000245",
+          "kind": "publisher",
+          "label": "DOI (Annual Review of Ecology and Systematics 4:1–23)"
+        }
+      ],
+      "status": "verified",
+      "note": "Transfer from ecology to agent organisations needs explicit argument. Added 29 November 2026 from external Audit Note 002 (judge.mino.mobi/reviews/); the audit proposes the tier shown, the ranking is not yet changed.",
+      "added": "2026-11-29",
+      "proposed_tier": "S"
+    },
+    {
+      "id": "work-136",
+      "rank": 118,
+      "tier": "N",
+      "branch": "temporal",
+      "authors": [
+        "Lance H. Gunderson",
+        "C. S. Holling"
+      ],
+      "title": "Panarchy: Understanding Transformations in Human and Natural Systems",
+      "year": "2002",
+      "relevance": "Adaptive cycles interacting across scales and rates",
+      "links": [
+        {
+          "url": "https://openlibrary.org/works/OL18506518W",
+          "kind": "catalog",
+          "label": "Open Library"
+        }
+      ],
+      "status": "verified",
+      "note": "Edited volume (Island Press). A conceptual framework; empirical tractability varies by domain. Added 29 November 2026 from external Audit Note 002 (judge.mino.mobi/reviews/); the audit proposes the tier shown, the ranking is not yet changed.",
+      "added": "2026-11-29",
+      "proposed_tier": "A"
+    },
+    {
+      "id": "work-137",
+      "rank": 119,
+      "tier": "N",
+      "branch": "temporal",
+      "authors": [
+        "R. V. O'Neill",
+        "D. L. DeAngelis",
+        "J. B. Waide",
+        "T. F. H. Allen"
+      ],
+      "title": "A Hierarchical Concept of Ecosystems",
+      "year": "1986",
+      "relevance": "Hierarchy theory: levels separated by characteristic rates",
+      "links": [
+        {
+          "url": "https://openlibrary.org/works/OL17824611W",
+          "kind": "catalog",
+          "label": "Open Library"
+        }
+      ],
+      "status": "verified",
+      "note": "Princeton University Press. Open Library lists the fourth author wrongly as Garland E. Allen; it is T. F. H. Allen. Added 29 November 2026 from external Audit Note 002 (judge.mino.mobi/reviews/); the audit proposes the tier shown, the ranking is not yet changed.",
+      "added": "2026-11-29",
+      "proposed_tier": "A"
+    },
+    {
+      "id": "work-138",
+      "rank": 120,
+      "tier": "N",
+      "branch": "temporal",
+      "authors": [
+        "Stewart Brand"
+      ],
+      "title": "How Buildings Learn: What Happens After They’re Built",
+      "year": "1994",
+      "relevance": "Shearing layers: parts that change at different rates",
+      "links": [
+        {
+          "url": "https://openlibrary.org/works/OL823146W",
+          "kind": "catalog",
+          "label": "Open Library"
+        }
+      ],
+      "status": "verified",
+      "note": "Viking. Added 29 November 2026 from external Audit Note 002 (judge.mino.mobi/reviews/); the audit proposes the tier shown, the ranking is not yet changed.",
+      "added": "2026-11-29",
+      "proposed_tier": "A"
+    },
+    {
+      "id": "work-139",
+      "rank": 121,
+      "tier": "N",
+      "branch": "temporal",
+      "authors": [
+        "Hassan K. Khalil"
+      ],
+      "title": "Nonlinear Systems (3rd ed.), Chapter 11: Singular Perturbations",
+      "year": "2002",
+      "relevance": "Formal analysis of fast–slow systems",
+      "links": [
+        {
+          "url": "https://openlibrary.org/works/OL7950834W",
+          "kind": "catalog",
+          "label": "Open Library"
+        }
+      ],
+      "status": "verified",
+      "note": "Prentice Hall. Agent organisations cannot be assumed to meet the theory’s conditions. Added 29 November 2026 from external Audit Note 002 (judge.mino.mobi/reviews/); the audit proposes the tier shown, the ranking is not yet changed.",
+      "added": "2026-11-29",
+      "proposed_tier": "A"
+    },
+    {
+      "id": "work-140",
+      "rank": 122,
+      "tier": "N",
+      "branch": "temporal",
+      "authors": [
+        "David Marr"
+      ],
+      "title": "Vision: A Computational Investigation into the Human Representation and Processing of Visual Information",
+      "year": "1982",
+      "relevance": "Computational, algorithmic and implementational levels",
+      "links": [
+        {
+          "url": "https://openlibrary.org/works/OL3657916W",
+          "kind": "catalog",
+          "label": "Open Library"
+        }
+      ],
+      "status": "verified",
+      "note": "W. H. Freeman. Not itself about temporal layering; supports separating substrate-independent principles from implementation. Added 29 November 2026 from external Audit Note 002 (judge.mino.mobi/reviews/); the audit proposes the tier shown, the ranking is not yet changed.",
+      "added": "2026-11-29",
+      "proposed_tier": "B"
+    },
+    {
+      "id": "work-141",
+      "rank": 123,
+      "tier": "N",
+      "branch": "temporal",
+      "authors": [
+        "Petar V. Kokotović",
+        "Hassan K. Khalil",
+        "John O’Reilly"
+      ],
+      "title": "Singular Perturbation Methods in Control: Analysis and Design",
+      "year": "1986",
+      "relevance": "Fast–slow control, if supervisory cadence gets a model",
+      "links": [
+        {
+          "url": "https://openlibrary.org/works/OL47367W",
+          "kind": "catalog",
+          "label": "Open Library"
+        }
+      ],
+      "status": "verified",
+      "note": "Academic Press; reprinted by SIAM (Classics in Applied Mathematics, 1999). A lead, not yet assessed. Added 29 November 2026 from external Audit Note 002 (judge.mino.mobi/reviews/); the audit proposes the tier shown, the ranking is not yet changed.",
+      "added": "2026-11-29",
+      "proposed_tier": "lead"
+    },
+    {
+      "id": "work-142",
+      "rank": 124,
+      "tier": "N",
+      "branch": "temporal",
+      "authors": [
+        "Francis Duffy"
+      ],
+      "title": "Measuring Building Performance",
+      "year": "1990",
+      "relevance": "The shearing-layers antecedent of pace layering",
+      "links": [
+        {
+          "url": "https://doi.org/10.1108/EUM0000000002112",
+          "kind": "publisher",
+          "label": "DOI (Facilities 8(5):17–20)"
+        }
+      ],
+      "status": "verified",
+      "note": "A lead, not yet assessed. Added 29 November 2026 from external Audit Note 002 (judge.mino.mobi/reviews/); the audit proposes the tier shown, the ranking is not yet changed.",
+      "added": "2026-11-29",
+      "proposed_tier": "lead"
     }
   ]
 }

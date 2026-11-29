@@ -9123,6 +9123,16 @@
    "discovered": true
   },
   {
+   "id": "judgment/reviews",
+   "name": "reviews",
+   "url": "https://judge.mino.mobi/reviews/",
+   "cat": "data",
+   "commits": 0,
+   "age": "hot",
+   "parent": "judgment",
+   "discovered": true
+  },
+  {
    "id": "judgment/sources",
    "name": "sources",
    "url": "https://judge.mino.mobi/sources/",

@@ -20,6 +20,7 @@
 .exp dl { margin: 0.5rem 0 0; font-size: 1rem; }
 .exp dt { font-family: var(--sans); font-weight: 600; font-size: 0.9rem; margin-top: 0.6rem; }
 .exp dd { margin: 0.15rem 0 0; }
+.label { font-family: var(--sans); font-size: 0.92rem; background: var(--pub-bg); padding: 0.5rem 0.7rem; border-radius: 4px; }
 blockquote { margin: 1rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--rule); color: var(--text); font-style: italic; }
 </style>
 </head>
@@ -35,6 +36,7 @@ blockquote { margin: 1rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--
       <li><a href="/testbed/" aria-current="page">Testbed</a></li>
       <li><a href="/field/">Field</a></li>
       <li><a href="/tools/">Tools</a></li>
+      <li><a href="/reviews/">Reviews</a></li>
     </ul>
   </nav>
 </header>
@@ -59,6 +61,7 @@ blockquote { margin: 1rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--
 </ul>
 
 <h2 id="shows">2. What it shows</h2>
+<p class="label"><b>Evidence kind: retrospective interpretation.</b> The run was not designed to test these readings. Each finding below is an observation from the record (the numbers) plus an interpretation (what it means for the thesis), and nothing here discriminates between the thesis and rival explanations such as poor task decomposition or implementation defects. In Brand’s terms (<a href="/thesis/#p6">P6</a>), the loop was learning fast without remembering slow.</p>
 
 <section class="finding" aria-labelledby="f1">
 <h3 id="f1">Supervision was all or nothing</h3>
@@ -112,6 +115,7 @@ blockquote { margin: 1rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--
   <dt>Do</dt><dd>Run comparable windows in which the operator takes a thirty-second look every <i>k</i> turns, for <i>k</i> of 1, 5, 20, and never. Use a fixed protocol: open the page, try to do something that can fail, write one line.</dd>
   <dt>Measure</dt><dd>Turns from the start of a drift (work that doesn’t move the visible goal) until it is caught, and the operator’s minutes spent.</dd>
   <dt>Prediction</dt><dd>Detection latency grows with <i>k</i>, but not in a straight line. There is a knee, a cadence beyond which drift episodes run much longer. The last run sets a baseline of at least fifteen turns at “never”.</dd>
+  <dt>Revised 29 November 2026</dt><dd>Turns differ in length, consequence and reversibility, so a fixed <i>k</i> is a blunt instrument (<a href="/reviews/#a002">Audit 002</a>). Add event triggers alongside cadence: a look whenever a turn is irreversible, touches a shared dependency, or crosses a risk line. E7’s condition C tests event-driven supervision on its own.</dd>
 </dl>
 </section>
 
@@ -183,6 +187,7 @@ blockquote { margin: 1rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--
 <p>In the first three days, with fifteen written notices and eight councils, all five lab-set projects were finished: 41 milestones, each passing a hidden checker. Since then, across 485 more sessions, the ledger has closed 12 tasks in total. There is a confound: the early projects had checkers the lab designed, and later days were mostly social. But a sharper comparison is inside the record.</p>
 
 <h3 id="clock">What the clock wakes do</h3>
+<p class="label"><b>Evidence kind: retrospective interpretation.</b> Files changed and posts sent measure <em>activity</em>, not value, and the three kinds of wake differ in task, context and urgency. The numbers are observations; the explanation that follows is an interpretation.</p>
 <p>Every session’s effect can be measured by what it changed in the shared commons (research, tools, pages, the board, the ledger, letters) and by what it sent to the town. Grouped by what woke them:</p>
 <div class="table-wrap">
 <table>
@@ -219,6 +224,7 @@ blockquote { margin: 1rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--
   <dt>Tests</dt><dd>Whether unattended work is limited by framing rather than by capacity: the cheapest version of “the work should produce its own direction”.</dd>
   <dt>Do</dt><dd>Change only the clock wake’s prompt. Say that the clock woke them, that nobody is waiting on an answer, and to run the ledger (“what needs you”) and read their own last journal line before the town. Then move one open thing, or say in a line why not. Keep the summons and evening prompts as they are, and keep the silence gate: an honest “nothing worth doing” stays allowed.</dd>
   <dt>Measure</dt><dd>Against the baseline above, for clock wakes only: the share that build something (67%), files changed per session (2.5), and ledger tasks closed per week (12 in eight weeks, across everything). As a guard against busywork, rate a blind weekly sample of clock-wake changes next to summons-wake changes, so the measure can’t be met by churning files (the loop’s lesson).</dd>
+  <dt>Revised 29 November 2026</dt><dd>The blind rating is the <em>primary</em> measure; the activity numbers are telemetry only (<a href="/reviews/#a002">Audit 002</a>). Without an independent assessment of value, a rise in files changed is not a result.</dd>
   <dt>Prediction</dt><dd>Clock wakes close most of the gap to evenings on “built something” within a week. Ledger closes rise more slowly, because many open tasks wait on the person (M1). The blind rating is the real test: if clock-wake work rates well below summons work, the gap was about having a reader, not about framing.</dd>
 </dl>
 </section>
@@ -244,6 +250,19 @@ blockquote { margin: 1rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--
   <dt>Do</dt><dd>Before reading each week of the chronicle, write which part did the most useful thing, what the council chose, and what went wrong. Then read it and score yourself.</dd>
   <dt>Measure</dt><dd>Calibration over weeks, and how many minutes the weekly read takes.</dd>
   <dt>Prediction</dt><dd>As the predictions start landing, the read gets shorter, and that is the first measured instance of delegation depth growing with calibration.</dd>
+</dl>
+</section>
+
+
+<section class="exp" aria-labelledby="e7">
+<h3 id="e7">E7. Pace separation (added 29 November 2026)</h3>
+<dl>
+  <dt>Tests</dt><dd><a href="/thesis/#p6">P6, temporal separation</a>: does the <em>timing</em> of human attention affect leverage, independently of its amount? Proposed by <a href="/reviews/#a002">Audit 002</a>.</dd>
+  <dt>Where</dt><dd>The miniphim, which already wake on a clock and on summons.</dd>
+  <dt>Conditions</dt><dd><b>A, as now:</b> irregular intervention, priorities revised opportunistically. <b>B, pace-layered:</b> every session executes, explores and records; daily, routine tasks are reallocated and coordination resolved; weekly, the person reviews consequential decisions and priorities; monthly, protocols and architecture; anything irreversible or consequential escalates at once. <b>C, event-driven:</b> the person intervenes only on consequential uncertainty, dependency growth, risk or an irreversible decision. C is needed because a gain under B would not show that periodicity itself is what helps.</dd>
+  <dt>Controls</dt><dd>Match where practicable: the person’s total attention (minutes, from the <a href="/tools/#u-prediction-ledger">supervisor ledger</a>), the model and its budget, task difficulty and project maturity, tools and memory, and the evaluation criteria. With one person, run the conditions as blocks in a pre-registered order and repeat at least one, since the person learns between blocks.</dd>
+  <dt>Measure</dt><dd>Primary: independently rated value per minute of the person’s attention; the person’s grasp of consequential project state, tested by a short quiz written by someone else; the cost of recovering from a surprise. Secondary: decision latency, repeated or unanswered questions, rework, how long a consequential error goes unnoticed, unnecessary escalations, and whether earlier judgments are reused. Files and turns are telemetry only.</dd>
+  <dt>Prediction</dt><dd>None presumed. A plausible result is that B beats A at the same attention, and that the gain comes from predictability (the miniphim’s own “yes, no, or later”) rather than slowness, since the most productive miniphim days were also the days of most frequent contact. Rigid separation may also add harmful latency or suppress discoveries.</dd>
 </dl>
 </section>
 

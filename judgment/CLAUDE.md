@@ -30,6 +30,7 @@ meaningful agency over it, and cultivating the judgment that responsibility dema
 | `/testbed/` | the August 2026 agent loop and the miniphim lab as case studies, and experiments to run on each | `testbed/index.html` (hand-written; figures from `.github/loop/` and `packages/whetstone/chronicle.json` and `runs/*/commons/` on the lab's branch, `claude/agent-social-media-drlzxn`; main's copy stops in October) |
 | `/field/` | who else works on this (2023–26), in six clusters, with what agrees and what cuts against | `field/index.html`, seeded from `field/related.json`, then hand-edited |
 | `/tools/` | registry of supervisory tools: 112 built here (four systems), 27 proposed by the literature, by function; the architecture they suggest | **generated** from `tools/registry.json` by `tools/build.mjs` (`--check` for staleness) |
+| `/reviews/` | external reviews filed verbatim (`reviews/audit-NNN.md`) with a disposition and reason for each recommendation | hand-written |
 | `/sources/` | the annotated bibliography, filterable | **generated** from `sources/library.json` |
 | `/sources/library.csv`, `.bib` | the same list as a spreadsheet and as BibTeX | **generated** |
 | `/sources/library.json` | the source of truth, also public | hand-edited |
