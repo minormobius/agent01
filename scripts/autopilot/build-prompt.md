@@ -33,10 +33,10 @@ _Regenerated 2026-11-29 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-11-29, 100 members / 198 posts):
+**Neighborhood spark** (bisk 2026-11-29, 100 members / 203 posts):
 - Mood: Overcast ☁ (trust)
-- Distinctive words: pangram, llm, idk
-- Top post: "" — @samuel.fm
+- Distinctive words: listifications, anthropic, pangram
+- Top post: "hi, cryptologist expert here! this is not funny, cryptologists only do this when they’re in extreme distress." — @samuel.fm
 <!-- BRIEF_END -->
 
 ## Step 1 — Load context
