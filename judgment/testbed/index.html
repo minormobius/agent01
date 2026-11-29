@@ -266,6 +266,26 @@ blockquote { margin: 1rem 0; padding: 0.5rem 1rem; border-left: 3px solid var(--
 </dl>
 </section>
 
+
+<section class="exp" aria-labelledby="e8">
+<h3 id="e8">E8. The scene as judge: a first retrospective (29 November 2026)</h3>
+<p class="label"><b>Evidence kind: observation and retrospective interpretation.</b> Counted from public records; nothing here was designed in advance, and no causal claim follows.</p>
+<dl>
+  <dt>Question</dt><dd>Before training any judge on the person’s taste: how well do the available judgments agree with each other, and does any of them predict what the person went on to do? Three judges are available: the <strong>crowd</strong> (likes on the person’s post announcing a site, divided by the median likes of that month’s other posts, because the account’s typical post more than doubled over 2026); <strong>one regular commenter</strong> the person named as a reliable judge (their likes, replies, quotes and reposts on those threads, read from their public repository); and the <strong>person’s own investment</strong> (further posts about the site, and commits after the first post).</dd>
+  <dt>Data</dt><dd>The person’s 52,532 public posts, of which 664 link a site, across 548 threads, February to November 2026; 271 sites, 228 of them in the catalogue. The commenter engaged with 198 of the 271 (73%): 880 likes, 458 replies, 431 quotes or links, 249 reposts. Pipeline: <code>judgment/episodes/</code>; its outputs stay out of the public repo.</dd>
+  <dt>Findings</dt><dd>
+    <ol>
+      <li><strong>The commenter and the crowd agree, modestly.</strong> Rank correlation between the commenter’s written engagement and the crowd’s 0.26 (95% interval 0.12 to 0.37); on the 161 sites announced in a single post, where exposure can’t inflate it, 0.29 (0.12 to 0.43). Sites the commenter engaged with drew 1.67 times their month’s median likes, against 0.82 for the rest. Partly overlapping, not redundant: two judges, not one.</li>
+      <li><strong>Reception doesn’t predict continued work.</strong> Crowd reception against commits after the first post: 0.07 (−0.05 to 0.19). The commenter’s conversation predicts a little more: 0.18 (0.05 to 0.27).</li>
+      <li><strong>The person’s promotion barely follows reception.</strong> Crowd reception against further posts: 0.12 (−0.01 to 0.22). The commenter’s replies looked strongly linked (0.43), but most of that was exposure, since more posts give more threads to reply in; per post it falls to 0.12 (0.02 to 0.22).</li>
+      <li><strong>Effort before release doesn’t predict reception.</strong> Commits before the first post against crowd reception: 0.01 (−0.11 to 0.13).</li>
+      <li><strong>A measure that failed.</strong> “Still in the catalogue” was meant to measure survival, but most uncatalogued links turned out to be sub-pages, not dropped sites. Discarded.</li>
+    </ol>
+  </dd>
+  <dt>What it means for training judges</dt><dd>There is no single target. The crowd, the named commenter and the person’s own investment are three judges that only partly agree, and the person’s choices about what to keep building are close to independent of both outside signals. Whether that is good taste (persisting with what the scene hasn’t yet seen the value of: P4’s “discovery”) or a signal going unused is exactly the question a retrospective can’t settle. So: train separate predictors for each judge rather than one blended score, report their disagreements rather than averaging them, and add an outcome none of the three controls, such as reuse months later. The commenter’s 889 replies and quotes are the richest critique text available; coding what they praise and object to is the next step, kept private.</dd>
+</dl>
+</section>
+
 <h2 id="limits">6. What this cannot show</h2>
 <ul>
   <li><strong>One operator.</strong> Every result is n = 1 and confounded with the operator getting better at everything, not only at supervising. Pre-register the windows and their order, and treat the results as hypotheses to carry elsewhere.</li>

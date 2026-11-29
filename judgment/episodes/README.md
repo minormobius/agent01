@@ -1,0 +1,20 @@
+# episodes — one row per site: your promotion, its reception, and what happened next
+
+The data behind testbed experiment E8 (judge.mino.mobi/testbed/#e8). Code only: **every output
+is written outside this repo**, because the table joins public reception with the person's
+private session corpus.
+
+```bash
+OUT=~/judge-data; mkdir -p $OUT
+# 1. Both public repos as CAR files (packages/homunculus/harvest.mjs fetchCar):
+#    the person's account -> $OUT/principal.car, the named judge's account -> $OUT/judge.car
+node extract.mjs $OUT              # site-linking posts, threads, the judge's likes/replies/quotes/reposts
+node counts.mjs  $OUT              # public like/repost/reply/quote counts + a monthly baseline
+node table.mjs   $OUT ~/chatter    # the per-site table (git record; corpus mentions if the corpus is fetched)
+node analyse.mjs $OUT              # the questions, with rank correlations and bootstrap intervals
+```
+
+Reception is measured as likes on the first post divided by the median likes of that month's
+other top-level posts, because the account's typical post more than doubled over 2026. The
+judge's engagement is counted per site, never published as text. Survival by "still listed"
+is NOT valid: most unlisted links are uncatalogued sub-pages, not dropped sites.
