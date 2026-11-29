@@ -27,7 +27,7 @@ function walk(dir, f, depth = 0) {
 
 const out = [];
 for (const r of rows) {
-  if (!r.dir) { out.push({ site: r.site }); continue; }
+  if (!r.dir) { out.push({ key: r.key }); continue; }
   let log = '';
   try {
     log = execFileSync('git', ['-C', R, 'log', '--all', '--no-merges', '--format=@@%cs\t%an\t%s\t%(trailers:key=Claude-Session,valueonly,separator=)', '--shortstat', '--', existsSync(join(R, r.dir)) && !statSync(join(R, r.dir)).isDirectory() ? r.dir : r.dir + '/'], { encoding: 'utf8', maxBuffer: 2e8 });
@@ -47,7 +47,7 @@ for (const r of rows) {
   let files = 0, pages = 0, tests = 0;
   walk(join(R, r.dir), (p, n) => { files++; if (n === 'index.html') pages++; if (/selftest|\.test\.m?js$/.test(n)) tests++; });
   out.push({
-    site: r.site,
+    key: r.key,
     dev_commits: commits.length,
     dev_sessions: new Set(commits.map((c) => c.session).filter(Boolean)).size,
     dev_active_days: dates.length,

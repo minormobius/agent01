@@ -1,27 +1,12 @@
 // Private analysis: principal's site-linking posts, threads, and judge's engagement with them.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { siteKey } from './site-key.mjs';
 import { readRepo } from '../../packages/homunculus/car.mjs';
 const S = process.argv[2];
 const P = readRepo(new Uint8Array(readFileSync(S + '/principal.car')));
 const N = readRepo(new Uint8Array(readFileSync(S + '/judge.car')));
 const cat = JSON.parse(readFileSync(new URL('../../catalogue.json', import.meta.url), 'utf8')).entries;
-// URL -> catalogue entry by longest prefix (host + path), across the domain forms used over time.
-const norm = (u) => { try { const x = new URL(u.startsWith('http') ? u : 'https://' + u); let h = x.hostname.replace(/^www\./, ''); return (h + x.pathname).replace(/\/+$/, '').toLowerCase(); } catch { return null; } };
-const keys = cat.map((e) => ({ e, k: norm(e.u) })).filter((x) => x.k).sort((a, b) => b.k.length - a.k.length);
-const alias = (k) => [k, k.replace(/^mino\.mobi\//, 'minomobi.com/'), k.replace(/\.mino\.mobi/, '.minomobi.com')];
-function siteOf(u) {
-  const k = norm(u); if (!k || !/mino\.mobi|minomobi\.com/.test(k)) return null;
-  for (const { e, k: ek } of keys) for (const a of alias(ek)) if (k === a || k.startsWith(a + '/')) return e.n;
-  const host = k.split('/')[0];
-  if (host === 'mino.mobi' || host === 'minomobi.com') return 'landing';
-  for (const { e, k: ek } of keys) for (const a of alias(ek)) if (a.split('/')[0] === host && !a.includes('/')) return e.n;
-  for (const { e, k: ek } of keys) for (const a of alias(ek)) if (a.split('/')[0] === host) return e.n;
-  if (/^bsky\.app/.test(k)) return null;
-  const label = host.split('.')[0];
-  const byName = cat.find((e) => e.n.toLowerCase() === label || (e.surface || '').toLowerCase() === label);
-  if (byName) return byName.n;
-  return '?' + k.split('/').slice(0, 2).join('/');
-}
+const siteOf = siteKey;
 const urlsOf = (v) => {
   const out = [];
   for (const f of v.facets || []) for (const ft of f.features || []) if (ft.uri) out.push(ft.uri);
@@ -36,7 +21,7 @@ const cand = new Map(cat.filter((e) => e.n.length >= 6 && /^[a-z0-9-]+$/i.test(e
 const before = new Map([...cand.keys()].map((k) => [k, 0]));
 const wordRe = /[a-z][a-z0-9-]{5,}/g;
 for (const { value } of allPosts) for (const w of new Set((String(value.text || '').toLowerCase().match(wordRe)) || [])) { const e = cand.get(w); if (e && e.b && String(value.createdAt) < e.b) before.set(w, before.get(w) + 1); }
-const NAMEABLE = new Map([...cand].filter(([w, e]) => e.b && before.get(w) <= 2).map(([w, e]) => [w, e.n]));
+const NAMEABLE = new Map([...cand].filter(([w, e]) => e.b && before.get(w) <= 2).map(([w, e]) => [w, siteKey(e.u)]));
 const PDID = P.did, posts = P.collections.get('app.bsky.feed.post') || [];
 const byUri = new Map();
 for (const { rkey, value } of posts) {
@@ -72,9 +57,9 @@ for (const { rkey, value } of N.collections.get('app.bsky.feed.post') || []) {
 writeFileSync(S + '/linking.json', JSON.stringify(linking));
 writeFileSync(S + '/judge.json', JSON.stringify(nv));
 const siteCount = {}; for (const p of linking) for (const s of p.sites) siteCount[s] = (siteCount[s] || 0) + 1;
-const known = Object.keys(siteCount).filter((s) => !s.startsWith('?'));
+const catKeys = new Set(cat.map((e) => siteKey(e.u))); const known = Object.keys(siteCount).filter((s) => catKeys.has(s));
 console.log('principal posts', posts.length, '| linking a site', linking.length, '| threads', threadSites.size, '| catalogue sites linked', known.length, 'of', cat.length);
-console.log('unmatched hosts', Object.entries(siteCount).filter(([s]) => s.startsWith('?')).sort((a, b) => b[1] - a[1]).slice(0, 12).map((x) => x.join(':')).join(' '));
+console.log('site URLs', Object.keys(siteCount).length, '| not in the catalogue', Object.keys(siteCount).filter((s) => !catKeys.has(s)).length);
 const d = linking.map((p) => p.at.slice(0, 7)).sort(); console.log('linking posts from', d[0], 'to', d.at(-1));
 console.log('judge on site threads: likes', nv.like.length, 'replies', nv.reply.length, 'quotes/links', nv.quote.length, 'reposts', nv.repost.length);
 const ns = new Set([...nv.like, ...nv.reply, ...nv.quote, ...nv.repost].flatMap((x) => x.sites)); console.log('sites judge engaged with', ns.size);

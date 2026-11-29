@@ -12,15 +12,13 @@ const OUT = process.argv[2];
 const HERE = new URL('.', import.meta.url).pathname;
 const DEST = join(HERE, '..', 'scene');
 const ep = JSON.parse(readFileSync(join(OUT, 'episodes.json'), 'utf8'));
-const dp = Object.fromEntries(JSON.parse(readFileSync(join(OUT, 'devpath.json'), 'utf8')).map((d) => [d.site, d]));
-const depth = Object.fromEntries(JSON.parse(readFileSync(join(OUT, 'joined.json'), 'utf8')).map((d) => [d.site, d.depth]));
+const dp = Object.fromEntries(JSON.parse(readFileSync(join(OUT, 'devpath.json'), 'utf8')).map((d) => [d.key, d]));
+const depth = Object.fromEntries(JSON.parse(readFileSync(join(OUT, 'joined.json'), 'utf8')).map((d) => [d.key, d.depth]));
 
 const rows = ep.map((r) => {
-  const d = dp[r.site] || {};
-  const unlisted = r.site.startsWith('?');
+  const d = dp[r.key] || {};
   return {
-    site: unlisted ? r.site.slice(1) : r.site,
-    url: r.url || (unlisted ? 'https://' + r.site.slice(1) : null),
+    site: r.site, key: r.key, url: r.url, live: r.live === 200, lives_at: r.lives_at,
     listed: r.listed, category: r.category, heat: r.heat,
     first_post: r.first_post, first_post_url: r.first_post_url,
     your_posts: r.principal_posts,
@@ -30,13 +28,14 @@ const rows = ep.map((r) => {
     commits: d.dev_commits ?? null, active_days: d.dev_active_days ?? null, span_days: d.dev_span_days ?? null,
     returns: d.dev_returns ?? null, lines: d.dev_lines ?? null, pages: d.pages ?? null, tests: d.tests ?? null,
     instructions: d.has_instructions ?? null, own_host: d.own_host ?? null,
-    depth: depth[r.site] == null ? null : Math.round(depth[r.site] * 100),
+    depth: depth[r.key] == null ? null : Math.round(depth[r.key] * 100),
   };
 });
 rows.sort((a, b) => (b.crowd ?? -1) - (a.crowd ?? -1));
 
 const COLS = [
-  ['site', 'Site', 'text', 'The site; links to it. Grey: not in the catalogue (a sub-page or a site since renamed).'],
+  ['site', 'Site', 'text', 'The site as the person posted it (its catalogue name where it has one), linking to where it lives now. ↪ marks a site that has moved since (hover for the new address); “not found” marks one that no longer answers.'],
+  ['listed', 'Catalogued', 'bool', 'Listed in the mino.mobi catalogue. Many sites are not, especially pages within a series; that says nothing about whether they are live.'],
   ['category', 'Category', 'text', 'Catalogue category.'],
   ['first_post', 'First post', 'text', 'The person’s first post about it; links to the post.'],
   ['your_posts', 'Posts', 'num', 'How many of the person’s posts are about it.'],
@@ -57,7 +56,7 @@ const COLS = [
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const cell = (r, [k, , type]) => {
   const v = r[k];
-  if (k === 'site') return `<th scope="row"${r.listed ? '' : ' class="unl"'}>${r.url ? `<a href="${esc(r.url)}">${esc(v)}</a>` : esc(v)}</th>`;
+  if (k === 'site') return `<th scope="row" title="${esc(r.key)}"><a href="${esc(r.url)}">${esc(v)}</a>${r.lives_at ? ` <span class="moved" title="now at ${esc(r.lives_at)}" aria-label="moved to ${esc(r.lives_at)}">↪</span>` : ''}${r.live ? '' : ' <span class="gone">not found</span>'}</th>`;
   if (k === 'first_post') return `<td data-v="${esc(v)}">${r.first_post_url ? `<a href="${esc(r.first_post_url)}">${esc(v)}</a>` : esc(v)}</td>`;
   if (type === 'bool') return `<td data-v="${v ? 1 : 0}">${v == null ? '' : v ? 'yes' : ''}</td>`;
   if (type === 'num') return `<td class="n" data-v="${v ?? ''}">${v == null ? '—' : esc(v)}</td>`;
@@ -89,7 +88,8 @@ table.scene tbody th { position: sticky; left: 0; background: var(--bg); z-index
 table.scene thead th:first-child { left: 0; z-index: 3; }
 table.scene tbody th, table.scene thead th:first-child { max-width: 14rem; overflow: hidden; text-overflow: ellipsis; }
 table.scene td.n { text-align: right; font-variant-numeric: tabular-nums; }
-table.scene .unl a { color: var(--muted); }
+table.scene .moved { color: var(--muted); cursor: help; }
+table.scene .gone { font-size: 0.8rem; color: var(--warn); font-weight: 400; }
 table.scene thead button { font: inherit; font-weight: 700; background: none; border: 0; color: var(--text); cursor: pointer; padding: 0.2rem 0; text-align: left; min-height: 2rem; }
 table.scene thead button::after { content: ''; margin-left: 0.25rem; }
 table.scene th[aria-sort="ascending"] button::after { content: '▲'; }
@@ -120,7 +120,7 @@ table.scene th[aria-sort="descending"] button::after { content: '▼'; }
 <main id="main">
 <h1>The scene as judge</h1>
 <p class="lede">Every site the person posted about in 2026, ${rows.length} rows: how the crowd received it, how <a href="https://bsky.app/profile/norvid-studies.bsky.social">norvid-studies</a> engaged with it, and how it was developed. The analysis is <a href="/testbed/#e8">E8 on the testbed</a>.</p>
-<p class="muted small">Built ${stamp} from the person’s and norvid-studies’ public Bluesky repositories and the repo’s public git history. Download: <a href="data.json">JSON</a> · <a href="data.csv" download>CSV</a>. A post counts as being about a site if it links the site or names it by a coined name.</p>
+<p class="muted small">Built ${stamp} from the person’s and norvid-studies’ public Bluesky repositories and the repo’s public git history. Download: <a href="data.json">JSON</a> · <a href="data.csv" download>CSV</a>. A site is the URL the person posted, so each page in a series is its own row. A post counts as being about a site if it links it or names it by a coined name. Every URL was checked live on the build date.</p>
 
 <details class="key"><summary>What each column means</summary>
 <dl>${COLS.map(([, label, , help]) => `<div><dt>${esc(label)}</dt><dd>${esc(help)}</dd></div>`).join('')}</dl>
@@ -129,7 +129,7 @@ table.scene th[aria-sort="descending"] button::after { content: '▼'; }
 <form class="tools no-print" id="tools" role="search" aria-label="Filter the table" hidden>
   <label>Search<input type="search" id="q" autocomplete="off"></label>
   <label>Category<select id="cat"><option value="">All</option>${cats.map((c) => `<option>${esc(c)}</option>`).join('')}</select></label>
-  <label><span>Show</span><select id="which"><option value="">All sites</option><option value="nv">norvid-studies engaged</option><option value="deep">Top-quarter depth</option><option value="hidden">Deep, crowd below 1</option><option value="listed">In the catalogue</option></select></label>
+  <label><span>Show</span><select id="which"><option value="">All sites</option><option value="nv">norvid-studies engaged</option><option value="deep">Top-quarter depth</option><option value="hidden">Deep, crowd below 1</option><option value="listed">In the catalogue</option><option value="moved">Moved since</option></select></label>
 </form>
 <p id="status" role="status" aria-live="polite"></p>
 
@@ -138,7 +138,7 @@ table.scene th[aria-sort="descending"] button::after { content: '▼'; }
 <caption id="cap" class="visually-hidden">Sites, reception and development, ${rows.length} rows. Column headers sort the table.</caption>
 <thead><tr>${COLS.map(([k, label, , help]) => `<th scope="col" data-k="${k}" title="${esc(help)}"><button type="button">${esc(label)}</button></th>`).join('')}</tr></thead>
 <tbody>
-${rows.map((r) => `<tr data-cat="${esc(r.category)}" data-nv="${r.norvid_likes + r.norvid_replies + r.norvid_quotes + r.norvid_reposts > 0 ? 1 : 0}" data-depth="${r.depth ?? ''}" data-crowd="${r.crowd ?? ''}" data-listed="${r.listed ? 1 : 0}">${COLS.map((c) => cell(r, c)).join('')}</tr>`).join('\n')}
+${rows.map((r) => `<tr data-cat="${esc(r.category)}" data-nv="${r.norvid_likes + r.norvid_replies + r.norvid_quotes + r.norvid_reposts > 0 ? 1 : 0}" data-depth="${r.depth ?? ''}" data-crowd="${r.crowd ?? ''}" data-listed="${r.listed ? 1 : 0}" data-moved="${r.lives_at ? 1 : 0}">${COLS.map((c) => cell(r, c)).join('')}</tr>`).join('\n')}
 </tbody>
 </table>
 </div>
@@ -161,7 +161,7 @@ ${rows.map((r) => `<tr data-cat="${esc(r.category)}" data-nv="${r.norvid_likes +
     for (const tr of rows) {
       const d = parseFloat(tr.dataset.depth), c = parseFloat(tr.dataset.crowd);
       const ok = (!q || tr.textContent.toLowerCase().includes(q)) && (!cat || tr.dataset.cat === cat) &&
-        (!w || (w === 'nv' && tr.dataset.nv === '1') || (w === 'deep' && d >= 75) || (w === 'hidden' && d >= 75 && !(c >= 1)) || (w === 'listed' && tr.dataset.listed === '1'));
+        (!w || (w === 'nv' && tr.dataset.nv === '1') || (w === 'deep' && d >= 75) || (w === 'hidden' && d >= 75 && !(c >= 1)) || (w === 'listed' && tr.dataset.listed === '1') || (w === 'moved' && tr.dataset.moved === '1'));
       tr.hidden = !ok; if (ok) n++;
     }
     status.textContent = 'Showing ' + n + ' of ' + rows.length + ' sites.';
