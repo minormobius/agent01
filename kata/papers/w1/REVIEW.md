@@ -86,3 +86,14 @@ independent result, and **none of this has been audited**.
 
 Not attempted: stability of the tube states outside their symmetries (the auditor's third), where the wire begins to
 shed, free ribbon edges, laminar 4D pipe flow at high Reynolds number, and the sources not read at first hand.
+
+## Draft 5 (2026-11-29): the same results, rearranged
+
+The PI asked whether the draft could be presented better. Draft 5 changes no number and adds no computation. It opens
+with the rule (a body is the ball it is across the stream) and a summary table; puts the wake first (uniform stream,
+then the pipe, where the pipe's relations now sit) and the instrument second (heat, wire, ribbon); and gathers every
+statement of how a result was checked, by whom, and what is missing into one table (section 8), which replaces the
+old "what is not established" list and the provenance that ran through sections 4, 5 and 8. One figure is new
+(figure 5, sensitivity against Reynolds number for the bare bodies and the probes), drawn from data already in the
+paper. Section numbers elsewhere in this file are those of the draft being discussed at the time; old → new:
+2 → 3, 3 → 1, 4 → 2, 5 → 3, 6 → 4, 7 → 5, 8 → 6, 9 → 7, 10 → 8. `AUDIT.md` is unchanged.
