@@ -30,16 +30,17 @@ for (const r of rows) {
   if (!r.dir) { out.push({ key: r.key }); continue; }
   let log = '';
   try {
-    log = execFileSync('git', ['-C', R, 'log', '--all', '--no-merges', '--format=@@%cs\t%an\t%s\t%(trailers:key=Claude-Session,valueonly,separator=)', '--shortstat', '--', existsSync(join(R, r.dir)) && !statSync(join(R, r.dir)).isDirectory() ? r.dir : r.dir + '/'], { encoding: 'utf8', maxBuffer: 2e8 });
+    log = execFileSync('git', ['-C', R, 'log', '--all', '--no-merges', '--format=@@%cs\t%an\t%s\t%(trailers:key=Claude-Session,valueonly,separator=)\t%(trailers:key=Co-Authored-By,valueonly,separator=|)', '--shortstat', '--', existsSync(join(R, r.dir)) && !statSync(join(R, r.dir)).isDirectory() ? r.dir : r.dir + '/'], { encoding: 'utf8', maxBuffer: 2e8 });
   } catch { /* no history */ }
   const commits = [];
   for (const block of log.split('@@').slice(1)) {
     const [head, ...rest] = block.split('\n');
-    const [date, author, subject, session] = head.split('\t');
+    const [date, author, subject, session, coauth] = head.split('\t');
     if (/\[bot\]$/.test(author) || BOT.test(subject || '')) continue;
     const st = rest.join(' ');
     const n = (re) => +((st.match(re) || [])[1] || 0);
-    commits.push({ date, session: (session || '').trim(), lines: n(/(\d+) insertion/) + n(/(\d+) deletion/) });
+    const model = ((coauth || '').match(/Claude ((?:Opus|Fable|Sonnet|Haiku) [0-9.]+)/) || [])[1] || null;
+    commits.push({ date, session: (session || '').trim(), model, lines: n(/(\d+) insertion/) + n(/(\d+) deletion/) });
   }
   const dates = [...new Set(commits.map((c) => c.date))].sort();
   let returns = 0;
@@ -55,6 +56,9 @@ for (const r of rows) {
     dev_returns: returns,
     dev_lines: commits.reduce((a, c) => a + c.lines, 0),
     files, pages, tests,
+    // The model behind most of the site's attributed commits (trailers exist from 2026-06-17).
+    model: (() => { const c = {}; for (const x of commits) if (x.model) c[x.model] = (c[x.model] || 0) + 1; const top = Object.entries(c).sort((a, b) => b[1] - a[1])[0]; return top ? top[0] : null; })(),
+    model_share: (() => { const m = commits.filter((x) => x.model); return commits.length ? +(m.length / commits.length).toFixed(2) : 0; })(),
     has_instructions: existsSync(join(R, r.dir, 'CLAUDE.md')),
     own_host: ownDirs.has(r.dir),
   });

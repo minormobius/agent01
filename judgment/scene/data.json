@@ -34,7 +34,11 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 68
+   "depth": 68,
+   "era": "unrecorded",
+   "crowd_vintage": 100,
+   "depth_vintage": 64,
+   "commits_vintage": 48
   },
   {
    "site": "noise",
@@ -70,7 +74,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 59
+   "depth": 59,
+   "era": "unrecorded",
+   "crowd_vintage": 100,
+   "depth_vintage": 28,
+   "commits_vintage": 19
   },
   {
    "site": "novelty",
@@ -104,7 +112,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 64
+   "depth": 64,
+   "era": "unrecorded",
+   "crowd_vintage": 97,
+   "depth_vintage": 34,
+   "commits_vintage": 31
   },
   {
    "site": "orb",
@@ -138,7 +150,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 72
+   "depth": 72,
+   "era": "Opus 5.5",
+   "crowd_vintage": 100,
+   "depth_vintage": 81,
+   "commits_vintage": 96
   },
   {
    "site": "rite",
@@ -172,7 +188,11 @@
    "tests": 9,
    "instructions": true,
    "own_host": true,
-   "depth": 98
+   "depth": 98,
+   "era": "unrecorded",
+   "crowd_vintage": 98,
+   "depth_vintage": 98,
+   "commits_vintage": 96
   },
   {
    "site": "lexicon",
@@ -206,7 +226,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 58
+   "depth": 58,
+   "era": "unrecorded",
+   "crowd_vintage": 97,
+   "depth_vintage": 67,
+   "commits_vintage": 76
   },
   {
    "site": "foam.mino.mobi/dungeon",
@@ -240,7 +264,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 67
+   "depth": 67,
+   "era": "Opus 5",
+   "crowd_vintage": 100,
+   "depth_vintage": 71,
+   "commits_vintage": 96
   },
   {
    "site": "tjs.mino.mobi/brut",
@@ -274,7 +302,11 @@
    "tests": 9,
    "instructions": false,
    "own_host": false,
-   "depth": 85
+   "depth": 85,
+   "era": "Opus 5",
+   "crowd_vintage": 97,
+   "depth_vintage": 90,
+   "commits_vintage": 89
   },
   {
    "site": "mappa",
@@ -310,7 +342,11 @@
    "tests": 4,
    "instructions": true,
    "own_host": true,
-   "depth": 95
+   "depth": 95,
+   "era": "unrecorded",
+   "crowd_vintage": 100,
+   "depth_vintage": 97,
+   "commits_vintage": 100
   },
   {
    "site": "meme",
@@ -344,7 +380,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 25
+   "depth": 25,
+   "era": "Opus 4.8",
+   "crowd_vintage": 100,
+   "depth_vintage": 19,
+   "commits_vintage": 4
   },
   {
    "site": "szilassi",
@@ -378,7 +418,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "Opus 5",
+   "crowd_vintage": 100,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "conjectures",
@@ -412,7 +456,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "Opus 4.8",
+   "crowd_vintage": 98,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "erdos",
@@ -446,7 +494,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 53
+   "depth": 53,
+   "era": "unrecorded",
+   "crowd_vintage": 95,
+   "depth_vintage": 57,
+   "commits_vintage": 64
   },
   {
    "site": "chaotic waterwheel",
@@ -480,7 +532,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 32
+   "depth": 32,
+   "era": "Opus 5",
+   "crowd_vintage": 97,
+   "depth_vintage": 28,
+   "commits_vintage": 8
   },
   {
    "site": "sharp",
@@ -514,7 +570,11 @@
    "tests": 4,
    "instructions": false,
    "own_host": false,
-   "depth": 66
+   "depth": 66,
+   "era": "Opus 5",
+   "crowd_vintage": 97,
+   "depth_vintage": 64,
+   "commits_vintage": 54
   },
   {
    "site": "cluster",
@@ -548,7 +608,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 79
+   "depth": 79,
+   "era": "unrecorded",
+   "crowd_vintage": 100,
+   "depth_vintage": 69,
+   "commits_vintage": 43
   },
   {
    "site": "judge",
@@ -582,7 +646,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 57
+   "depth": 57,
+   "era": "unrecorded",
+   "crowd_vintage": 94,
+   "depth_vintage": 24,
+   "commits_vintage": 25
   },
   {
    "site": "g",
@@ -618,7 +686,11 @@
    "tests": 4,
    "instructions": true,
    "own_host": true,
-   "depth": 96
+   "depth": 96,
+   "era": "unrecorded",
+   "crowd_vintage": 91,
+   "depth_vintage": 76,
+   "commits_vintage": 94
   },
   {
    "site": "moji",
@@ -652,7 +724,11 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 62
+   "depth": 62,
+   "era": "Opus 4.8",
+   "crowd_vintage": 96,
+   "depth_vintage": 58,
+   "commits_vintage": 44
   },
   {
    "site": "torus.mino.mobi/fortress",
@@ -686,7 +762,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 34
+   "depth": 34,
+   "era": "Opus 5",
+   "crowd_vintage": 94,
+   "depth_vintage": 24,
+   "commits_vintage": 26
   },
   {
    "site": "mole",
@@ -720,7 +800,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 94,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "games.mino.mobi/molt/cascade",
@@ -754,7 +838,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 26
+   "depth": 26,
+   "era": "Opus 5.5",
+   "crowd_vintage": 98,
+   "depth_vintage": 22,
+   "commits_vintage": 22
   },
   {
    "site": "poke.mino.mobi/qwop",
@@ -788,7 +876,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 56
+   "depth": 56,
+   "era": "Opus 5",
+   "crowd_vintage": 91,
+   "depth_vintage": 57,
+   "commits_vintage": 54
   },
   {
    "site": "bisk",
@@ -822,7 +914,11 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 88
+   "depth": 88,
+   "era": "unrecorded",
+   "crowd_vintage": 92,
+   "depth_vintage": 87,
+   "commits_vintage": 100
   },
   {
    "site": "density",
@@ -856,7 +952,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 55
+   "depth": 55,
+   "era": "unrecorded",
+   "crowd_vintage": 88,
+   "depth_vintage": 27,
+   "commits_vintage": 7
   },
   {
    "site": "mega.mino.mobi",
@@ -890,7 +990,11 @@
    "tests": 26,
    "instructions": true,
    "own_host": true,
-   "depth": 97
+   "depth": 97,
+   "era": "unrecorded",
+   "crowd_vintage": 88,
+   "depth_vintage": 79,
+   "commits_vintage": 81
   },
   {
    "site": "math.mino.mobi/traffic",
@@ -924,7 +1028,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 99,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "orbit",
@@ -958,7 +1066,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 34
+   "depth": 34,
+   "era": "Opus 5",
+   "crowd_vintage": 93,
+   "depth_vintage": 29,
+   "commits_vintage": 8
   },
   {
    "site": "math.mino.mobi/voronoi",
@@ -992,7 +1104,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "Opus 5",
+   "crowd_vintage": 86,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "poke.mino.mobi/griddle",
@@ -1026,7 +1142,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 51
+   "depth": 51,
+   "era": "Opus 5",
+   "crowd_vintage": 86,
+   "depth_vintage": 48,
+   "commits_vintage": 39
   },
   {
    "site": "tessera",
@@ -1060,7 +1180,11 @@
    "tests": 2,
    "instructions": false,
    "own_host": false,
-   "depth": 49
+   "depth": 49,
+   "era": "Opus 5.5",
+   "crowd_vintage": 96,
+   "depth_vintage": 53,
+   "commits_vintage": 61
   },
   {
    "site": "garden",
@@ -1094,7 +1218,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 90,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "kata.mino.mobi/orbital",
@@ -1128,7 +1256,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 34
+   "depth": 34,
+   "era": "Opus 5.5",
+   "crowd_vintage": 100,
+   "depth_vintage": 36,
+   "commits_vintage": 52
   },
   {
    "site": "morph",
@@ -1162,7 +1294,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "Opus 5",
+   "crowd_vintage": 93,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "strand",
@@ -1196,7 +1332,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 55
+   "depth": 55,
+   "era": "Opus 5.5",
+   "crowd_vintage": 93,
+   "depth_vintage": 62,
+   "commits_vintage": 61
   },
   {
    "site": "games.mino.mobi/cheshire",
@@ -1230,7 +1370,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 40
+   "depth": 40,
+   "era": "Opus 5.5",
+   "crowd_vintage": 93,
+   "depth_vintage": 40,
+   "commits_vintage": 61
   },
   {
    "site": "wild",
@@ -1264,7 +1408,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 24
+   "depth": 24,
+   "era": "unrecorded",
+   "crowd_vintage": 100,
+   "depth_vintage": 18,
+   "commits_vintage": 11
   },
   {
    "site": "bouncing ball chaos",
@@ -1298,7 +1446,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 49
+   "depth": 49,
+   "era": "Opus 5",
+   "crowd_vintage": 91,
+   "depth_vintage": 50,
+   "commits_vintage": 42
   },
   {
    "site": "phylo.mino.mobi",
@@ -1332,7 +1484,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 69
+   "depth": 69,
+   "era": "unrecorded",
+   "crowd_vintage": 75,
+   "depth_vintage": 46,
+   "commits_vintage": 71
   },
   {
    "site": "font",
@@ -1366,7 +1522,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 79
+   "depth": 79,
+   "era": "unrecorded",
+   "crowd_vintage": 97,
+   "depth_vintage": 91,
+   "commits_vintage": 90
   },
   {
    "site": "sticks",
@@ -1400,7 +1560,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 96,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "city",
@@ -1434,7 +1598,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 57
+   "depth": 57,
+   "era": "Opus 5.5",
+   "crowd_vintage": 90,
+   "depth_vintage": 57,
+   "commits_vintage": 42
   },
   {
    "site": "tetr",
@@ -1468,7 +1636,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 38
+   "depth": 38,
+   "era": "unrecorded",
+   "crowd_vintage": 94,
+   "depth_vintage": 54,
+   "commits_vintage": 66
   },
   {
    "site": "mega.mino.mobi/bees",
@@ -1502,7 +1674,11 @@
    "tests": 3,
    "instructions": false,
    "own_host": false,
-   "depth": 48
+   "depth": 48,
+   "era": "Opus 4.8",
+   "crowd_vintage": 94,
+   "depth_vintage": 60,
+   "commits_vintage": 66
   },
   {
    "site": "b.mino.mobi/groom",
@@ -1536,7 +1712,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 30
+   "depth": 30,
+   "era": "Opus 5",
+   "crowd_vintage": 81,
+   "depth_vintage": 19,
+   "commits_vintage": 2
   },
   {
    "site": "oneside",
@@ -1570,7 +1750,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 52
+   "depth": 52,
+   "era": "Opus 5.5",
+   "crowd_vintage": 87,
+   "depth_vintage": 56,
+   "commits_vintage": 50
   },
   {
    "site": "naught",
@@ -1604,7 +1788,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 28
+   "depth": 28,
+   "era": "Opus 5.5",
+   "crowd_vintage": 87,
+   "depth_vintage": 23,
+   "commits_vintage": 8
   },
   {
    "site": "glass",
@@ -1638,7 +1826,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "Opus 5",
+   "crowd_vintage": 91,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "b.mino.mobi/palm",
@@ -1672,7 +1864,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 85
+   "depth": 85,
+   "era": "Opus 5",
+   "crowd_vintage": 77,
+   "depth_vintage": 84,
+   "commits_vintage": 65
   },
   {
    "site": "silk",
@@ -1706,7 +1902,11 @@
    "tests": 3,
    "instructions": true,
    "own_host": true,
-   "depth": 58
+   "depth": 58,
+   "era": "Opus 5",
+   "crowd_vintage": 77,
+   "depth_vintage": 59,
+   "commits_vintage": 74
   },
   {
    "site": "math.mino.mobi/prop",
@@ -1740,7 +1940,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 91,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "hoop.mino.mobi/cylinder",
@@ -1774,7 +1978,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 91,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "signal",
@@ -1808,7 +2016,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 57
+   "depth": 57,
+   "era": "unrecorded",
+   "crowd_vintage": 89,
+   "depth_vintage": 50,
+   "commits_vintage": 14
   },
   {
    "site": "empathy",
@@ -1842,7 +2054,11 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 74
+   "depth": 74,
+   "era": "unrecorded",
+   "crowd_vintage": 87,
+   "depth_vintage": 66,
+   "commits_vintage": 39
   },
   {
    "site": "swarmread",
@@ -1876,7 +2092,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 22
+   "depth": 22,
+   "era": "unrecorded",
+   "crowd_vintage": 89,
+   "depth_vintage": 29,
+   "commits_vintage": 40
   },
   {
    "site": "bismuth",
@@ -1910,7 +2130,11 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 67
+   "depth": 67,
+   "era": "Opus 5",
+   "crowd_vintage": 89,
+   "depth_vintage": 67,
+   "commits_vintage": 81
   },
   {
    "site": "explore",
@@ -1944,7 +2168,11 @@
    "tests": 7,
    "instructions": true,
    "own_host": true,
-   "depth": 95
+   "depth": 95,
+   "era": "unrecorded",
+   "crowd_vintage": 85,
+   "depth_vintage": 64,
+   "commits_vintage": 63
   },
   {
    "site": "soil",
@@ -1978,7 +2206,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 88,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "bloom",
@@ -2012,7 +2244,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "Opus 5",
+   "crowd_vintage": 72,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "spooky",
@@ -2046,7 +2282,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 29
+   "depth": 29,
+   "era": "Opus 5.5",
+   "crowd_vintage": 84,
+   "depth_vintage": 24,
+   "commits_vintage": 8
   },
   {
    "site": "tjs.mino.mobi/brut/period",
@@ -2080,7 +2320,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 28
+   "depth": 28,
+   "era": "Opus 5.5",
+   "crowd_vintage": 82,
+   "depth_vintage": 24,
+   "commits_vintage": 22
   },
   {
    "site": "econ",
@@ -2114,7 +2358,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 52
+   "depth": 52,
+   "era": "unrecorded",
+   "crowd_vintage": 87,
+   "depth_vintage": 70,
+   "commits_vintage": 96
   },
   {
    "site": "tape",
@@ -2148,7 +2396,11 @@
    "tests": 1,
    "instructions": true,
    "own_host": true,
-   "depth": 48
+   "depth": 48,
+   "era": "Opus 5",
+   "crowd_vintage": 69,
+   "depth_vintage": 45,
+   "commits_vintage": 70
   },
   {
    "site": "explorer",
@@ -2182,7 +2434,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 43
+   "depth": 43,
+   "era": "Opus 5",
+   "crowd_vintage": 86,
+   "depth_vintage": 44,
+   "commits_vintage": 47
   },
   {
    "site": "biome.mino.mobi/balance",
@@ -2216,7 +2472,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 42
+   "depth": 42,
+   "era": "Opus 4.8",
+   "crowd_vintage": 85,
+   "depth_vintage": 50,
+   "commits_vintage": 50
   },
   {
    "site": "io",
@@ -2250,7 +2510,11 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 95
+   "depth": 95,
+   "era": "unrecorded",
+   "crowd_vintage": 85,
+   "depth_vintage": 96,
+   "commits_vintage": 98
   },
   {
    "site": "track",
@@ -2284,7 +2548,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 38
+   "depth": 38,
+   "era": "unrecorded",
+   "crowd_vintage": 95,
+   "depth_vintage": 32,
+   "commits_vintage": 61
   },
   {
    "site": "fractal",
@@ -2318,7 +2586,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 85,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "proofs",
@@ -2352,7 +2624,11 @@
    "tests": 8,
    "instructions": true,
    "own_host": true,
-   "depth": 86
+   "depth": 86,
+   "era": "Opus 5.5",
+   "crowd_vintage": 80,
+   "depth_vintage": 92,
+   "commits_vintage": 88
   },
   {
    "site": "ana.mino.mobi/fold",
@@ -2386,7 +2662,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 57
+   "depth": 57,
+   "era": "Opus 5.5",
+   "crowd_vintage": 97,
+   "depth_vintage": 68,
+   "commits_vintage": 80
   },
   {
    "site": "glitch",
@@ -2420,7 +2700,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "Opus 5",
+   "crowd_vintage": 89,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "mega.mino.mobi/bees/play",
@@ -2454,7 +2738,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 24
+   "depth": 24,
+   "era": "Opus 4.8",
+   "crowd_vintage": 84,
+   "depth_vintage": 22,
+   "commits_vintage": 10
   },
   {
    "site": "o.mino.mobi",
@@ -2488,7 +2776,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 36
+   "depth": 36,
+   "era": "Opus 5.5",
+   "crowd_vintage": 93,
+   "depth_vintage": 39,
+   "commits_vintage": 52
   },
   {
    "site": "kata.mino.mobi/tentacle",
@@ -2522,7 +2814,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 35
+   "depth": 35,
+   "era": "Opus 5.5",
+   "crowd_vintage": 93,
+   "depth_vintage": 37,
+   "commits_vintage": 38
   },
   {
    "site": "attractor bodies",
@@ -2556,7 +2852,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 31
+   "depth": 31,
+   "era": "Opus 5.5",
+   "crowd_vintage": 84,
+   "depth_vintage": 29,
+   "commits_vintage": 47
   },
   {
    "site": "spark",
@@ -2590,7 +2890,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 57
+   "depth": 57,
+   "era": "unrecorded",
+   "crowd_vintage": 81,
+   "depth_vintage": 65,
+   "commits_vintage": 66
   },
   {
    "site": "mino.mobi/iceberg",
@@ -2624,7 +2928,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 36
+   "depth": 36,
+   "era": "Opus 4.8",
+   "crowd_vintage": 81,
+   "depth_vintage": 41,
+   "commits_vintage": 59
   },
   {
    "site": "swarm",
@@ -2658,7 +2966,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 28
+   "depth": 28,
+   "era": "Opus 4.8",
+   "crowd_vintage": 81,
+   "depth_vintage": 28,
+   "commits_vintage": 10
   },
   {
    "site": "sci.mino.mobi/sonar",
@@ -2692,7 +3004,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 44
+   "depth": 44,
+   "era": "Opus 5.5",
+   "crowd_vintage": 77,
+   "depth_vintage": 45,
+   "commits_vintage": 33
   },
   {
    "site": "games.mino.mobi/molt/ouro",
@@ -2726,7 +3042,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 31
+   "depth": 31,
+   "era": "Opus 5.5",
+   "crowd_vintage": 77,
+   "depth_vintage": 28,
+   "commits_vintage": 50
   },
   {
    "site": "cube",
@@ -2760,7 +3080,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 30
+   "depth": 30,
+   "era": "Opus 4.8",
+   "crowd_vintage": 87,
+   "depth_vintage": 26,
+   "commits_vintage": 17
   },
   {
    "site": "colour cycle",
@@ -2794,7 +3118,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 83
+   "depth": 83,
+   "era": "Opus 5.5",
+   "crowd_vintage": 72,
+   "depth_vintage": 90,
+   "commits_vintage": 88
   },
   {
    "site": "games",
@@ -2828,7 +3156,11 @@
    "tests": 35,
    "instructions": true,
    "own_host": true,
-   "depth": 97
+   "depth": 97,
+   "era": "Opus 5.5",
+   "crowd_vintage": 72,
+   "depth_vintage": 99,
+   "commits_vintage": 98
   },
   {
    "site": "maestro.mino.mobi",
@@ -2862,7 +3194,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 63,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "clock.mino.mobi/emsim",
@@ -2896,7 +3232,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 52
+   "depth": 52,
+   "era": "unrecorded",
+   "crowd_vintage": 89,
+   "depth_vintage": 60,
+   "commits_vintage": 78
   },
   {
    "site": "infill",
@@ -2930,7 +3270,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 33
+   "depth": 33,
+   "era": "Opus 4.8",
+   "crowd_vintage": 79,
+   "depth_vintage": 36,
+   "commits_vintage": 40
   },
   {
    "site": "ana.mino.mobi/habitat",
@@ -2964,7 +3308,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 35
+   "depth": 35,
+   "era": "Opus 5.5",
+   "crowd_vintage": 89,
+   "depth_vintage": 38,
+   "commits_vintage": 38
   },
   {
    "site": "geb",
@@ -2998,7 +3346,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 34
+   "depth": 34,
+   "era": "Opus 4.8",
+   "crowd_vintage": 84,
+   "depth_vintage": 32,
+   "commits_vintage": 44
   },
   {
    "site": "fifty",
@@ -3032,7 +3384,11 @@
    "tests": 1,
    "instructions": true,
    "own_host": true,
-   "depth": 76
+   "depth": 76,
+   "era": "Opus 5",
+   "crowd_vintage": 84,
+   "depth_vintage": 80,
+   "commits_vintage": 85
   },
   {
    "site": "ratchet",
@@ -3066,7 +3422,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 71
+   "depth": 71,
+   "era": "unrecorded",
+   "crowd_vintage": 77,
+   "depth_vintage": 77,
+   "commits_vintage": 50
   },
   {
    "site": "tide.mino.mobi/ratchet",
@@ -3100,7 +3460,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 20
+   "depth": 20,
+   "era": "unrecorded",
+   "crowd_vintage": 77,
+   "depth_vintage": 25,
+   "commits_vintage": 10
   },
   {
    "site": "cards.mino.mobi/gem",
@@ -3134,7 +3498,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 84,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "anakata",
@@ -3168,7 +3536,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 58
+   "depth": 58,
+   "era": "Opus 5.5",
+   "crowd_vintage": 68,
+   "depth_vintage": 66,
+   "commits_vintage": 76
   },
   {
    "site": "foam4",
@@ -3202,7 +3574,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 46
+   "depth": 46,
+   "era": "Opus 5.5",
+   "crowd_vintage": 68,
+   "depth_vintage": 48,
+   "commits_vintage": 61
   },
   {
    "site": "poke.mino.mobi/qgol",
@@ -3236,7 +3612,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 51
+   "depth": 51,
+   "era": "Opus 5",
+   "crowd_vintage": 64,
+   "depth_vintage": 47,
+   "commits_vintage": 39
   },
   {
    "site": "fold",
@@ -3270,7 +3650,11 @@
    "tests": 1,
    "instructions": true,
    "own_host": true,
-   "depth": 38
+   "depth": 38,
+   "era": "Opus 5",
+   "crowd_vintage": 64,
+   "depth_vintage": 28,
+   "commits_vintage": 13
   },
   {
    "site": "lab",
@@ -3304,7 +3688,11 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 87
+   "depth": 87,
+   "era": "unrecorded",
+   "crowd_vintage": 82,
+   "depth_vintage": 68,
+   "commits_vintage": 100
   },
   {
    "site": "henderhead",
@@ -3338,7 +3726,11 @@
    "tests": 6,
    "instructions": true,
    "own_host": true,
-   "depth": 84
+   "depth": 84,
+   "era": "Opus 5",
+   "crowd_vintage": 78,
+   "depth_vintage": 82,
+   "commits_vintage": 69
   },
   {
    "site": "eigensite",
@@ -3372,7 +3764,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 26
+   "depth": 26,
+   "era": "Opus 5",
+   "crowd_vintage": 78,
+   "depth_vintage": 21,
+   "commits_vintage": 8
   },
   {
    "site": "continued fraction Fourier",
@@ -3406,7 +3802,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 48
+   "depth": 48,
+   "era": "Opus 5",
+   "crowd_vintage": 78,
+   "depth_vintage": 48,
+   "commits_vintage": 28
   },
   {
    "site": "grad",
@@ -3440,7 +3840,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "Opus 5.5",
+   "crowd_vintage": 78,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "fodder",
@@ -3474,7 +3878,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 24
+   "depth": 24,
+   "era": "unrecorded",
+   "crowd_vintage": 83,
+   "depth_vintage": 19,
+   "commits_vintage": 14
   },
   {
    "site": "ana.mino.mobi/mandelbract",
@@ -3508,7 +3916,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 32
+   "depth": 32,
+   "era": "Opus 5.5",
+   "crowd_vintage": 86,
+   "depth_vintage": 32,
+   "commits_vintage": 21
   },
   {
    "site": "four.mino.mobi/papers/p1/v1/paper",
@@ -3542,7 +3954,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": null
+   "depth": null,
+   "era": "Opus 5.5",
+   "crowd_vintage": 82,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "ana.mino.mobi/hilbert",
@@ -3576,7 +3992,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 33
+   "depth": 33,
+   "era": "Opus 5.5",
+   "crowd_vintage": 82,
+   "depth_vintage": 34,
+   "commits_vintage": 21
   },
   {
    "site": "math.mino.mobi/temperley-lieb",
@@ -3610,7 +4030,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 75,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "silk.mino.mobi/word",
@@ -3644,7 +4068,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 47
+   "depth": 47,
+   "era": "Opus 5",
+   "crowd_vintage": 59,
+   "depth_vintage": 42,
+   "commits_vintage": 65
   },
   {
    "site": "human",
@@ -3678,7 +4106,11 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 50
+   "depth": 50,
+   "era": "Opus 4.8",
+   "crowd_vintage": 80,
+   "depth_vintage": 48,
+   "commits_vintage": 29
   },
   {
    "site": "kata.mino.mobi/brut4",
@@ -3712,7 +4144,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 26
+   "depth": 26,
+   "era": "Opus 5.5",
+   "crowd_vintage": 78,
+   "depth_vintage": 23,
+   "commits_vintage": 6
   },
   {
    "site": "twelve",
@@ -3746,7 +4182,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 60
+   "depth": 60,
+   "era": "Opus 5.5",
+   "crowd_vintage": 63,
+   "depth_vintage": 66,
+   "commits_vintage": 42
   },
   {
    "site": "ziggurat",
@@ -3780,7 +4220,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 29
+   "depth": 29,
+   "era": "Opus 5.5",
+   "crowd_vintage": 63,
+   "depth_vintage": 26,
+   "commits_vintage": 8
   },
   {
    "site": "games.mino.mobi/iris4",
@@ -3814,7 +4258,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 47
+   "depth": 47,
+   "era": "Opus 5.5",
+   "crowd_vintage": 63,
+   "depth_vintage": 52,
+   "commits_vintage": 33
   },
   {
    "site": "read.mino.mobi/pendragon",
@@ -3848,7 +4296,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 64
+   "depth": 64,
+   "era": "unrecorded",
+   "crowd_vintage": 79,
+   "depth_vintage": 76,
+   "commits_vintage": 92
   },
   {
    "site": "redact",
@@ -3882,7 +4334,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 55
+   "depth": 55,
+   "era": "unrecorded",
+   "crowd_vintage": 79,
+   "depth_vintage": 61,
+   "commits_vintage": 64
   },
   {
    "site": "g.mino.mobi/garden/breed",
@@ -3916,7 +4372,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 79,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "swarmtext",
@@ -3950,7 +4410,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 23
+   "depth": 23,
+   "era": "unrecorded",
+   "crowd_vintage": 73,
+   "depth_vintage": 30,
+   "commits_vintage": 40
   },
   {
    "site": "aub",
@@ -3984,7 +4448,11 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 76
+   "depth": 76,
+   "era": "Opus 4.8",
+   "crowd_vintage": 73,
+   "depth_vintage": 81,
+   "commits_vintage": 71
   },
   {
    "site": "poke.mino.mobi/mimic",
@@ -4018,7 +4486,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 36
+   "depth": 36,
+   "era": "Opus 5",
+   "crowd_vintage": 56,
+   "depth_vintage": 27,
+   "commits_vintage": 26
   },
   {
    "site": "mood",
@@ -4052,7 +4524,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 30
+   "depth": 30,
+   "era": "Opus 5",
+   "crowd_vintage": 73,
+   "depth_vintage": 28,
+   "commits_vintage": 28
   },
   {
    "site": "g.mino.mobi/garden/metrics",
@@ -4086,7 +4562,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 75,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "fluoddity.mino.mobi/hot",
@@ -4120,7 +4600,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 41
+   "depth": 41,
+   "era": "unrecorded",
+   "crowd_vintage": 75,
+   "depth_vintage": 34,
+   "commits_vintage": 27
   },
   {
    "site": "rind.mino.mobi/foamview",
@@ -4154,7 +4638,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 27
+   "depth": 27,
+   "era": "unrecorded",
+   "crowd_vintage": 71,
+   "depth_vintage": 37,
+   "commits_vintage": 59
   },
   {
    "site": "ecumene",
@@ -4188,7 +4676,11 @@
    "tests": 4,
    "instructions": false,
    "own_host": false,
-   "depth": 62
+   "depth": 62,
+   "era": "Opus 5.5",
+   "crowd_vintage": 59,
+   "depth_vintage": 70,
+   "commits_vintage": 84
   },
   {
    "site": "foam",
@@ -4222,7 +4714,11 @@
    "tests": 3,
    "instructions": true,
    "own_host": true,
-   "depth": 80
+   "depth": 80,
+   "era": "Opus 5",
+   "crowd_vintage": 77,
+   "depth_vintage": 79,
+   "commits_vintage": 92
   },
   {
    "site": "lens",
@@ -4256,7 +4752,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "Opus 5",
+   "crowd_vintage": 77,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "jev",
@@ -4290,7 +4790,11 @@
    "tests": 9,
    "instructions": true,
    "own_host": false,
-   "depth": 82
+   "depth": 82,
+   "era": "Opus 5",
+   "crowd_vintage": 69,
+   "depth_vintage": 82,
+   "commits_vintage": 97
   },
   {
    "site": "foam.mino.mobi/dungeon/crawl",
@@ -4324,7 +4828,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 61
+   "depth": 61,
+   "era": "Opus 5",
+   "crowd_vintage": 53,
+   "depth_vintage": 63,
+   "commits_vintage": 81
   },
   {
    "site": "grown",
@@ -4358,7 +4866,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 47
+   "depth": 47,
+   "era": "Opus 5.5",
+   "crowd_vintage": 69,
+   "depth_vintage": 47,
+   "commits_vintage": 59
   },
   {
    "site": "ink",
@@ -4394,7 +4906,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 45
+   "depth": 45,
+   "era": "Opus 4.8",
+   "crowd_vintage": 69,
+   "depth_vintage": 50,
+   "commits_vintage": 75
   },
   {
    "site": "read.mino.mobi",
@@ -4428,7 +4944,11 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 97
+   "depth": 97,
+   "era": "unrecorded",
+   "crowd_vintage": 79,
+   "depth_vintage": 87,
+   "commits_vintage": 88
   },
   {
    "site": "kata.mino.mobi/amoeba",
@@ -4462,7 +4982,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 51
+   "depth": 51,
+   "era": "Opus 5.5",
+   "crowd_vintage": 76,
+   "depth_vintage": 60,
+   "commits_vintage": 73
   },
   {
    "site": "fluoddity.mino.mobi/torus",
@@ -4496,7 +5020,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 44
+   "depth": 44,
+   "era": "unrecorded",
+   "crowd_vintage": 73,
+   "depth_vintage": 39,
+   "commits_vintage": 48
   },
   {
    "site": "lumen4",
@@ -4532,7 +5060,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 50
+   "depth": 50,
+   "era": "Opus 5.5",
+   "crowd_vintage": 57,
+   "depth_vintage": 55,
+   "commits_vintage": 61
   },
   {
    "site": "cohomology",
@@ -4568,7 +5100,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 34
+   "depth": 34,
+   "era": "Opus 5",
+   "crowd_vintage": 74,
+   "depth_vintage": 29,
+   "commits_vintage": 4
   },
   {
    "site": "bismuth.mino.mobi/lab",
@@ -4602,7 +5138,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 53
+   "depth": 53,
+   "era": "Opus 5",
+   "crowd_vintage": 65,
+   "depth_vintage": 51,
+   "commits_vintage": 69
   },
   {
    "site": "sci.mino.mobi/mri/kspace",
@@ -4636,7 +5176,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 40
+   "depth": 40,
+   "era": "Opus 5",
+   "crowd_vintage": 50,
+   "depth_vintage": 35,
+   "commits_vintage": 26
   },
   {
    "site": "periodic-table",
@@ -4670,7 +5214,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 24
+   "depth": 24,
+   "era": "Opus 5",
+   "crowd_vintage": 65,
+   "depth_vintage": 19,
+   "commits_vintage": 8
   },
   {
    "site": "g.mino.mobi/syllis",
@@ -4704,7 +5252,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 67,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "fable.mino.mobi/drift",
@@ -4738,7 +5290,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 25
+   "depth": 25,
+   "era": "unrecorded",
+   "crowd_vintage": 67,
+   "depth_vintage": 33,
+   "commits_vintage": 28
   },
   {
    "site": "miniphim.mino.mobi/dice/4d",
@@ -4772,7 +5328,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": null
+   "depth": null,
+   "era": "Opus 5.5",
+   "crowd_vintage": 55,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "golf",
@@ -4806,7 +5366,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 23
+   "depth": 23,
+   "era": "Opus 4.8",
+   "crowd_vintage": 72,
+   "depth_vintage": 25,
+   "commits_vintage": 29
   },
   {
    "site": "airchat",
@@ -4842,7 +5406,11 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 79
+   "depth": 79,
+   "era": "unrecorded",
+   "crowd_vintage": 71,
+   "depth_vintage": 83,
+   "commits_vintage": 88
   },
   {
    "site": "pac",
@@ -4878,7 +5446,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 49
+   "depth": 49,
+   "era": "unrecorded",
+   "crowd_vintage": 74,
+   "depth_vintage": 51,
+   "commits_vintage": 89
   },
   {
    "site": "labglass",
@@ -4914,7 +5486,11 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 83
+   "depth": 83,
+   "era": "unrecorded",
+   "crowd_vintage": 50,
+   "depth_vintage": 83,
+   "commits_vintage": 100
   },
   {
    "site": "cards.mino.mobi/yum",
@@ -4948,7 +5524,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 74,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "scope",
@@ -4982,7 +5562,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 74,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "kata.mino.mobi/phase",
@@ -5016,7 +5600,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 30
+   "depth": 30,
+   "era": "Opus 5.5",
+   "crowd_vintage": 72,
+   "depth_vintage": 29,
+   "commits_vintage": 21
   },
   {
    "site": "kata.mino.mobi/house",
@@ -5050,7 +5638,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 27
+   "depth": 27,
+   "era": "Opus 5.5",
+   "crowd_vintage": 72,
+   "depth_vintage": 25,
+   "commits_vintage": 21
   },
   {
    "site": "farm",
@@ -5084,7 +5676,11 @@
    "tests": 10,
    "instructions": true,
    "own_host": true,
-   "depth": 72
+   "depth": 72,
+   "era": "Opus 5",
+   "crowd_vintage": 45,
+   "depth_vintage": 83,
+   "commits_vintage": 100
   },
   {
    "site": "arena",
@@ -5118,7 +5714,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "Opus 5",
+   "crowd_vintage": 45,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "descending",
@@ -5152,7 +5752,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 40
+   "depth": 40,
+   "era": "Opus 5.5",
+   "crowd_vintage": 61,
+   "depth_vintage": 37,
+   "commits_vintage": 59
   },
   {
    "site": "basket",
@@ -5186,7 +5790,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 63,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "name",
@@ -5220,7 +5828,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 36
+   "depth": 36,
+   "era": "Opus 4.8",
+   "crowd_vintage": 63,
+   "depth_vintage": 41,
+   "commits_vintage": 59
   },
   {
    "site": "descent",
@@ -5254,7 +5866,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 25
+   "depth": 25,
+   "era": "unrecorded",
+   "crowd_vintage": 63,
+   "depth_vintage": 33,
+   "commits_vintage": 40
   },
   {
    "site": "tjs.mino.mobi/orb/build",
@@ -5288,7 +5904,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 30
+   "depth": 30,
+   "era": "Opus 4.8",
+   "crowd_vintage": 63,
+   "depth_vintage": 31,
+   "commits_vintage": 28
   },
   {
    "site": "squares",
@@ -5322,7 +5942,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 71
+   "depth": 71,
+   "era": "Opus 4.8",
+   "crowd_vintage": 63,
+   "depth_vintage": 76,
+   "commits_vintage": 50
   },
   {
    "site": "ink",
@@ -5356,7 +5980,11 @@
    "tests": 2,
    "instructions": true,
    "own_host": true,
-   "depth": 75
+   "depth": 75,
+   "era": "Opus 5",
+   "crowd_vintage": 41,
+   "depth_vintage": 67,
+   "commits_vintage": 39
   },
   {
    "site": "kata.mino.mobi/cad4",
@@ -5390,7 +6018,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 65
+   "depth": 65,
+   "era": "Opus 5.5",
+   "crowd_vintage": 68,
+   "depth_vintage": 75,
+   "commits_vintage": 91
   },
   {
    "site": "paint",
@@ -5424,7 +6056,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 23
+   "depth": 23,
+   "era": "unrecorded",
+   "crowd_vintage": 69,
+   "depth_vintage": 22,
+   "commits_vintage": 3
   },
   {
    "site": "judgment",
@@ -5449,16 +6085,20 @@
    "norvid_replies": 0,
    "norvid_quotes": 0,
    "norvid_reposts": 0,
-   "commits": 15,
+   "commits": 16,
    "active_days": 2,
    "span_days": 1,
    "returns": 0,
-   "lines": 37959,
+   "lines": 41738,
    "pages": 8,
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 60
+   "depth": 60,
+   "era": "unrecorded",
+   "crowd_vintage": 38,
+   "depth_vintage": 33,
+   "commits_vintage": 57
   },
   {
    "site": "heilbronn",
@@ -5492,7 +6132,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 36
+   "depth": 36,
+   "era": "unrecorded",
+   "crowd_vintage": 69,
+   "depth_vintage": 29,
+   "commits_vintage": 14
   },
   {
    "site": "atmosphere",
@@ -5526,7 +6170,11 @@
    "tests": 12,
    "instructions": true,
    "own_host": true,
-   "depth": 97
+   "depth": 97,
+   "era": "unrecorded",
+   "crowd_vintage": 58,
+   "depth_vintage": 99,
+   "commits_vintage": 98
   },
   {
    "site": "hoop.mino.mobi/foamview",
@@ -5560,7 +6208,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 58,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "ana.mino.mobi/johnson",
@@ -5594,7 +6246,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 39
+   "depth": 39,
+   "era": "Opus 5.5",
+   "crowd_vintage": 62,
+   "depth_vintage": 43,
+   "commits_vintage": 62
   },
   {
    "site": "kata.mino.mobi/papers/r1/paper",
@@ -5628,7 +6284,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": null
+   "depth": null,
+   "era": "Opus 5.5",
+   "crowd_vintage": 62,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "ana.mino.mobi/fly",
@@ -5662,7 +6322,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 40
+   "depth": 40,
+   "era": "Opus 5.5",
+   "crowd_vintage": 62,
+   "depth_vintage": 46,
+   "commits_vintage": 52
   },
   {
    "site": "bucky",
@@ -5696,7 +6360,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 32
+   "depth": 32,
+   "era": "Opus 5.5",
+   "crowd_vintage": 52,
+   "depth_vintage": 30,
+   "commits_vintage": 22
   },
   {
    "site": "poll.mino.mobi/v/64099101-56bb-4e39-bb37-733184ee3502",
@@ -5730,7 +6398,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 75,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "poll.mino.mobi/poll/64099101-56bb-4e39-bb37-733184ee3502",
@@ -5764,7 +6436,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 75,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "katabasis",
@@ -5798,7 +6474,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 42
+   "depth": 42,
+   "era": "Opus 5.5",
+   "crowd_vintage": 52,
+   "depth_vintage": 44,
+   "commits_vintage": 70
   },
   {
    "site": "four.mino.mobi/fusion",
@@ -5832,7 +6512,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 72
+   "depth": 72,
+   "era": "Opus 5.5",
+   "crowd_vintage": 55,
+   "depth_vintage": 86,
+   "commits_vintage": 98
   },
   {
    "site": "proofs.mino.mobi/riemann/learn",
@@ -5866,7 +6550,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 62
+   "depth": 62,
+   "era": "Opus 5.5",
+   "crowd_vintage": 55,
+   "depth_vintage": 75,
+   "commits_vintage": 80
   },
   {
    "site": "dragon",
@@ -5900,7 +6588,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 40
+   "depth": 40,
+   "era": "Opus 4.8",
+   "crowd_vintage": 70,
+   "depth_vintage": 38,
+   "commits_vintage": 44
   },
   {
    "site": "math.mino.mobi/aztec",
@@ -5934,7 +6626,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 53,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "gacha",
@@ -5968,7 +6664,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 48
+   "depth": 48,
+   "era": "unrecorded",
+   "crowd_vintage": 53,
+   "depth_vintage": 66,
+   "commits_vintage": 71
   },
   {
    "site": "ar.mino.mobi/crystal",
@@ -6002,7 +6702,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 53,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "fable.mino.mobi/forge",
@@ -6036,7 +6740,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 23
+   "depth": 23,
+   "era": "unrecorded",
+   "crowd_vintage": 53,
+   "depth_vintage": 32,
+   "commits_vintage": 10
   },
   {
    "site": "biome.mino.mobi/cycles",
@@ -6070,7 +6778,11 @@
    "tests": 9,
    "instructions": false,
    "own_host": false,
-   "depth": 51
+   "depth": 51,
+   "era": "unrecorded",
+   "crowd_vintage": 53,
+   "depth_vintage": 70,
+   "commits_vintage": 85
   },
   {
    "site": "splice",
@@ -6104,7 +6816,11 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 77
+   "depth": 77,
+   "era": "unrecorded",
+   "crowd_vintage": 67,
+   "depth_vintage": 77,
+   "commits_vintage": 86
   },
   {
    "site": "accretion",
@@ -6138,7 +6854,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 29
+   "depth": 29,
+   "era": "Opus 5.5",
+   "crowd_vintage": 59,
+   "depth_vintage": 26,
+   "commits_vintage": 28
   },
   {
    "site": "clock.mino.mobi/scape",
@@ -6172,7 +6892,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 56
+   "depth": 56,
+   "era": "unrecorded",
+   "crowd_vintage": 71,
+   "depth_vintage": 29,
+   "commits_vintage": 44
   },
   {
    "site": "coin",
@@ -6206,7 +6930,11 @@
    "tests": 2,
    "instructions": false,
    "own_host": false,
-   "depth": 63
+   "depth": 63,
+   "era": "Opus 4.8",
+   "crowd_vintage": 67,
+   "depth_vintage": 61,
+   "commits_vintage": 68
   },
   {
    "site": "miniphim",
@@ -6240,7 +6968,11 @@
    "tests": 6,
    "instructions": true,
    "own_host": true,
-   "depth": 76
+   "depth": 76,
+   "era": "Opus 5.5",
+   "crowd_vintage": 47,
+   "depth_vintage": 81,
+   "commits_vintage": 80
   },
   {
    "site": "yarrow",
@@ -6274,7 +7006,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 48,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "duck",
@@ -6308,7 +7044,11 @@
    "tests": 4,
    "instructions": true,
    "own_host": true,
-   "depth": 85
+   "depth": 85,
+   "era": "unrecorded",
+   "crowd_vintage": 48,
+   "depth_vintage": 92,
+   "commits_vintage": 85
   },
   {
    "site": "feedgen",
@@ -6342,7 +7082,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 77
+   "depth": 77,
+   "era": "unrecorded",
+   "crowd_vintage": 48,
+   "depth_vintage": 84,
+   "commits_vintage": 82
   },
   {
    "site": "one coast",
@@ -6376,7 +7120,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 33
+   "depth": 33,
+   "era": "Opus 5.5",
+   "crowd_vintage": 47,
+   "depth_vintage": 31,
+   "commits_vintage": 22
   },
   {
    "site": "miniphim.mino.mobi/rhizome",
@@ -6410,7 +7158,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": null
+   "depth": null,
+   "era": "Opus 5.5",
+   "crowd_vintage": 47,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "clef",
@@ -6444,7 +7196,11 @@
    "tests": 1,
    "instructions": true,
    "own_host": true,
-   "depth": 86
+   "depth": 86,
+   "era": "Opus 5",
+   "crowd_vintage": 57,
+   "depth_vintage": 85,
+   "commits_vintage": 84
   },
   {
    "site": "cards.mino.mobi/collection/techtree",
@@ -6478,7 +7234,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 43
+   "depth": 43,
+   "era": "unrecorded",
+   "crowd_vintage": 61,
+   "depth_vintage": 47,
+   "commits_vintage": 61
   },
   {
    "site": "atlas",
@@ -6512,7 +7272,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 49
+   "depth": 49,
+   "era": "unrecorded",
+   "crowd_vintage": 64,
+   "depth_vintage": 52,
+   "commits_vintage": 48
   },
   {
    "site": "cards.mino.mobi/grow",
@@ -6546,7 +7310,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 61,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "gawain",
@@ -6582,7 +7350,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 57
+   "depth": 57,
+   "era": "unrecorded",
+   "crowd_vintage": 64,
+   "depth_vintage": 60,
+   "commits_vintage": 74
   },
   {
    "site": "skein",
@@ -6616,7 +7388,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 51
+   "depth": 51,
+   "era": "Opus 5.5",
+   "crowd_vintage": 43,
+   "depth_vintage": 52,
+   "commits_vintage": 22
   },
   {
    "site": "mino.mobi/kith",
@@ -6650,7 +7426,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 38
+   "depth": 38,
+   "era": "Opus 5.5",
+   "crowd_vintage": 51,
+   "depth_vintage": 42,
+   "commits_vintage": 38
   },
   {
    "site": "zest",
@@ -6684,7 +7464,11 @@
    "tests": 3,
    "instructions": true,
    "own_host": true,
-   "depth": 55
+   "depth": 55,
+   "era": "Opus 5",
+   "crowd_vintage": 38,
+   "depth_vintage": 51,
+   "commits_vintage": 59
   },
   {
    "site": "wormhole.mino.mobi/lab",
@@ -6718,7 +7502,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 38
+   "depth": 38,
+   "era": "Opus 4.8",
+   "crowd_vintage": 65,
+   "depth_vintage": 35,
+   "commits_vintage": 29
   },
   {
    "site": "kata.mino.mobi/octopus",
@@ -6752,7 +7540,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 26
+   "depth": 26,
+   "era": "Opus 5.5",
+   "crowd_vintage": 49,
+   "depth_vintage": 24,
+   "commits_vintage": 6
   },
   {
    "site": "kata.mino.mobi/lean",
@@ -6786,7 +7578,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 65
+   "depth": 65,
+   "era": "Opus 5.5",
+   "crowd_vintage": 41,
+   "depth_vintage": 73,
+   "commits_vintage": 92
   },
   {
    "site": "g.mino.mobi/fluoddity",
@@ -6820,7 +7616,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 60,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "orb",
@@ -6854,7 +7654,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 60,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "mmo",
@@ -6888,7 +7692,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 59
+   "depth": 59,
+   "era": "unrecorded",
+   "crowd_vintage": 60,
+   "depth_vintage": 66,
+   "commits_vintage": 80
   },
   {
    "site": "corn",
@@ -6922,7 +7730,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 53,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "viazovska",
@@ -6956,7 +7768,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 28
+   "depth": 28,
+   "era": "unrecorded",
+   "crowd_vintage": 60,
+   "depth_vintage": 25,
+   "commits_vintage": 22
   },
   {
    "site": "pizza",
@@ -6990,7 +7806,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 45,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "sci.mino.mobi/mri",
@@ -7024,7 +7844,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 52
+   "depth": 52,
+   "era": "Opus 5",
+   "crowd_vintage": 31,
+   "depth_vintage": 49,
+   "commits_vintage": 48
   },
   {
    "site": "table.mino.mobi/cairn",
@@ -7058,7 +7882,11 @@
    "tests": 8,
    "instructions": false,
    "own_host": false,
-   "depth": 65
+   "depth": 65,
+   "era": "Opus 5",
+   "crowd_vintage": 31,
+   "depth_vintage": 72,
+   "commits_vintage": 81
   },
   {
    "site": "photo.mino.mobi/pom",
@@ -7092,7 +7920,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "Opus 5",
+   "crowd_vintage": 31,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "chair44",
@@ -7126,7 +7958,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "Opus 5.5",
+   "crowd_vintage": 55,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "golem",
@@ -7160,7 +7996,11 @@
    "tests": 1,
    "instructions": true,
    "own_host": true,
-   "depth": 63
+   "depth": 63,
+   "era": "Opus 4.8",
+   "crowd_vintage": 63,
+   "depth_vintage": 64,
+   "commits_vintage": 58
   },
   {
    "site": "hopper",
@@ -7194,7 +8034,11 @@
    "tests": 1,
    "instructions": true,
    "own_host": true,
-   "depth": 63
+   "depth": 63,
+   "era": "Opus 5",
+   "crowd_vintage": 47,
+   "depth_vintage": 61,
+   "commits_vintage": 73
   },
   {
    "site": "ns",
@@ -7228,7 +8072,11 @@
    "tests": 2,
    "instructions": true,
    "own_host": true,
-   "depth": 67
+   "depth": 67,
+   "era": "Opus 5",
+   "crowd_vintage": 47,
+   "depth_vintage": 62,
+   "commits_vintage": 65
   },
   {
    "site": "astro",
@@ -7262,7 +8110,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 54,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "playground",
@@ -7296,7 +8148,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 55
+   "depth": 55,
+   "era": "unrecorded",
+   "crowd_vintage": 54,
+   "depth_vintage": 59,
+   "commits_vintage": 55
   },
   {
    "site": "splice.mino.mobi/game/gel",
@@ -7330,7 +8186,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 17
+   "depth": 17,
+   "era": "unrecorded",
+   "crowd_vintage": 54,
+   "depth_vintage": 13,
+   "commits_vintage": 3
   },
   {
    "site": "fable.mino.mobi/deal",
@@ -7364,7 +8224,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 23
+   "depth": 23,
+   "era": "unrecorded",
+   "crowd_vintage": 43,
+   "depth_vintage": 31,
+   "commits_vintage": 10
   },
   {
    "site": "inat",
@@ -7398,7 +8262,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 25
+   "depth": 25,
+   "era": "Opus 4.8",
+   "crowd_vintage": 43,
+   "depth_vintage": 24,
+   "commits_vintage": 10
   },
   {
    "site": "tjs.mino.mobi/orb/sketch",
@@ -7432,7 +8300,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 27
+   "depth": 27,
+   "era": "Opus 4.8",
+   "crowd_vintage": 43,
+   "depth_vintage": 25,
+   "commits_vintage": 10
   },
   {
    "site": "unit",
@@ -7466,7 +8338,11 @@
    "tests": 3,
    "instructions": true,
    "own_host": true,
-   "depth": 75
+   "depth": 75,
+   "era": "Opus 4.8",
+   "crowd_vintage": 61,
+   "depth_vintage": 80,
+   "commits_vintage": 68
   },
   {
    "site": "stress",
@@ -7500,7 +8376,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 27
+   "depth": 27,
+   "era": "Opus 5",
+   "crowd_vintage": 47,
+   "depth_vintage": 23,
+   "commits_vintage": 28
   },
   {
    "site": "equivelar",
@@ -7534,7 +8414,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "Opus 5",
+   "crowd_vintage": 47,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "coquelicots",
@@ -7568,7 +8452,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 33
+   "depth": 33,
+   "era": "Opus 5.5",
+   "crowd_vintage": 47,
+   "depth_vintage": 30,
+   "commits_vintage": 28
   },
   {
    "site": "a voice of arithmetic",
@@ -7602,7 +8490,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 85
+   "depth": 85,
+   "era": "Opus 5.5",
+   "crowd_vintage": 47,
+   "depth_vintage": 85,
+   "commits_vintage": 86
   },
   {
    "site": "four.mino.mobi/drift",
@@ -7636,7 +8528,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 40
+   "depth": 40,
+   "era": "Opus 5.5",
+   "crowd_vintage": 46,
+   "depth_vintage": 45,
+   "commits_vintage": 21
   },
   {
    "site": "duende radio",
@@ -7670,7 +8566,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 47
+   "depth": 47,
+   "era": "Opus 5.5",
+   "crowd_vintage": 43,
+   "depth_vintage": 55,
+   "commits_vintage": 38
   },
   {
    "site": "spec",
@@ -7704,7 +8604,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 88
+   "depth": 88,
+   "era": "Opus 4.8",
+   "crowd_vintage": 58,
+   "depth_vintage": 87,
+   "commits_vintage": 100
   },
   {
    "site": "civ.mino.mobi/view",
@@ -7738,7 +8642,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 61
+   "depth": 61,
+   "era": "Opus 4.8",
+   "crowd_vintage": 58,
+   "depth_vintage": 61,
+   "commits_vintage": 89
   },
   {
    "site": "tjs.mino.mobi/manifold",
@@ -7772,7 +8680,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 41
+   "depth": 41,
+   "era": "Opus 5",
+   "crowd_vintage": 23,
+   "depth_vintage": 32,
+   "commits_vintage": 39
   },
   {
    "site": "poke.mino.mobi/pong",
@@ -7806,7 +8718,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 53
+   "depth": 53,
+   "era": "Opus 5",
+   "crowd_vintage": 23,
+   "depth_vintage": 52,
+   "commits_vintage": 54
   },
   {
    "site": "atlas",
@@ -7840,7 +8756,11 @@
    "tests": 1,
    "instructions": true,
    "own_host": true,
-   "depth": 54
+   "depth": 54,
+   "era": "Opus 5",
+   "crowd_vintage": 38,
+   "depth_vintage": 54,
+   "commits_vintage": 51
   },
   {
    "site": "pulse",
@@ -7874,7 +8794,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 28
+   "depth": 28,
+   "era": "Opus 5",
+   "crowd_vintage": 38,
+   "depth_vintage": 24,
+   "commits_vintage": 28
   },
   {
    "site": "yijing",
@@ -7908,7 +8832,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 39,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "read.mino.mobi/iching",
@@ -7942,7 +8870,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 37
+   "depth": 37,
+   "era": "unrecorded",
+   "crowd_vintage": 39,
+   "depth_vintage": 49,
+   "commits_vintage": 78
   },
   {
    "site": "g.mino.mobi/geocast",
@@ -7976,7 +8908,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 39,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "org",
@@ -8010,7 +8946,11 @@
    "tests": 1,
    "instructions": true,
    "own_host": true,
-   "depth": 95
+   "depth": 95,
+   "era": "unrecorded",
+   "crowd_vintage": 66,
+   "depth_vintage": 72,
+   "commits_vintage": 56
   },
   {
    "site": "poll.mino.mobi/survey/5783ebec-366a-4e0c-b1ad-4dd7db399b74/vote",
@@ -8044,7 +8984,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 66,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "bakery",
@@ -8080,7 +9024,11 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 84
+   "depth": 84,
+   "era": "unrecorded",
+   "crowd_vintage": 25,
+   "depth_vintage": 89,
+   "commits_vintage": 86
   },
   {
    "site": "runner",
@@ -8114,7 +9062,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 43
+   "depth": 43,
+   "era": "unrecorded",
+   "crowd_vintage": 50,
+   "depth_vintage": 36,
+   "commits_vintage": 32
   },
   {
    "site": "splice.mino.mobi/game/evolve",
@@ -8148,7 +9100,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 18
+   "depth": 18,
+   "era": "unrecorded",
+   "crowd_vintage": 50,
+   "depth_vintage": 14,
+   "commits_vintage": 3
   },
   {
    "site": "four",
@@ -8182,7 +9138,11 @@
    "tests": 3,
    "instructions": true,
    "own_host": true,
-   "depth": 78
+   "depth": 78,
+   "era": "Opus 5.5",
+   "crowd_vintage": 39,
+   "depth_vintage": 86,
+   "commits_vintage": 100
   },
   {
    "site": "org",
@@ -8216,7 +9176,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 57
+   "depth": 57,
+   "era": "Opus 4.8",
+   "crowd_vintage": 52,
+   "depth_vintage": 51,
+   "commits_vintage": 44
   },
   {
    "site": "polis.mino.mobi/continent",
@@ -8250,7 +9214,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 24
+   "depth": 24,
+   "era": "Opus 4.8",
+   "crowd_vintage": 52,
+   "depth_vintage": 16,
+   "commits_vintage": 4
   },
   {
    "site": "horde",
@@ -8284,7 +9252,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 66
+   "depth": 66,
+   "era": "Opus 5",
+   "crowd_vintage": 52,
+   "depth_vintage": 64,
+   "commits_vintage": 17
   },
   {
    "site": "kata.mino.mobi/tailspin",
@@ -8318,7 +9290,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 31
+   "depth": 31,
+   "era": "Opus 5.5",
+   "crowd_vintage": 36,
+   "depth_vintage": 32,
+   "commits_vintage": 38
   },
   {
    "site": "mino.mobi/misfortune",
@@ -8352,7 +9328,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 29
+   "depth": 29,
+   "era": "Opus 5.5",
+   "crowd_vintage": 36,
+   "depth_vintage": 27,
+   "commits_vintage": 6
   },
   {
    "site": "ana.mino.mobi/coin",
@@ -8386,7 +9366,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 26
+   "depth": 26,
+   "era": "Opus 5.5",
+   "crowd_vintage": 36,
+   "depth_vintage": 24,
+   "commits_vintage": 6
   },
   {
    "site": "bsky",
@@ -8420,7 +9404,11 @@
    "tests": 20,
    "instructions": true,
    "own_host": true,
-   "depth": 91
+   "depth": 91,
+   "era": "Opus 5.5",
+   "crowd_vintage": 36,
+   "depth_vintage": 98,
+   "commits_vintage": 98
   },
   {
    "site": "solver",
@@ -8454,7 +9442,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 28
+   "depth": 28,
+   "era": "Opus 5",
+   "crowd_vintage": 33,
+   "depth_vintage": 26,
+   "commits_vintage": 28
   },
   {
    "site": "speakeasy",
@@ -8488,7 +9480,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 32
+   "depth": 32,
+   "era": "Opus 5.5",
+   "crowd_vintage": 33,
+   "depth_vintage": 28,
+   "commits_vintage": 8
   },
   {
    "site": "poll.mino.mobi/v/0ba5bfc6-5f83-4b09-9ac5-28129aef4134",
@@ -8522,7 +9518,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 33,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "poll.mino.mobi/poll/0ba5bfc6-5f83-4b09-9ac5-28129aef4134",
@@ -8556,7 +9556,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 33,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "ocr",
@@ -8590,7 +9594,11 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 68
+   "depth": 68,
+   "era": "unrecorded",
+   "crowd_vintage": 33,
+   "depth_vintage": 78,
+   "commits_vintage": 78
   },
   {
    "site": "mino.mobi/mappa/card",
@@ -8624,7 +9632,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 33,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "biome.mino.mobi/cycles/stability",
@@ -8658,7 +9670,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 33
+   "depth": 33,
+   "era": "unrecorded",
+   "crowd_vintage": 33,
+   "depth_vintage": 46,
+   "commits_vintage": 50
   },
   {
    "site": "biome.mino.mobi/atmosphere",
@@ -8692,7 +9708,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 32
+   "depth": 32,
+   "era": "unrecorded",
+   "crowd_vintage": 33,
+   "depth_vintage": 43,
+   "commits_vintage": 59
   },
   {
    "site": "zoom",
@@ -8726,7 +9746,11 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 91
+   "depth": 91,
+   "era": "unrecorded",
+   "crowd_vintage": 62,
+   "depth_vintage": 57,
+   "commits_vintage": 50
   },
   {
    "site": "uni",
@@ -8760,7 +9784,11 @@
    "tests": 1,
    "instructions": true,
    "own_host": true,
-   "depth": 65
+   "depth": 65,
+   "era": "Opus 4.8",
+   "crowd_vintage": 48,
+   "depth_vintage": 65,
+   "commits_vintage": 58
   },
   {
    "site": "fluoddity.mino.mobi/arena",
@@ -8794,7 +9822,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 40
+   "depth": 40,
+   "era": "unrecorded",
+   "crowd_vintage": 47,
+   "depth_vintage": 34,
+   "commits_vintage": 27
   },
   {
    "site": "ternary",
@@ -8828,7 +9860,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 30
+   "depth": 30,
+   "era": "unrecorded",
+   "crowd_vintage": 47,
+   "depth_vintage": 28,
+   "commits_vintage": 22
   },
   {
    "site": "kata.mino.mobi/fallline",
@@ -8862,7 +9898,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 29
+   "depth": 29,
+   "era": "Opus 5.5",
+   "crowd_vintage": 30,
+   "depth_vintage": 28,
+   "commits_vintage": 6
   },
   {
    "site": "shop",
@@ -8896,7 +9936,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "Opus 5",
+   "crowd_vintage": 17,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "unit.mino.mobi/color",
@@ -8930,7 +9974,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 28
+   "depth": 28,
+   "era": "Opus 5",
+   "crowd_vintage": 17,
+   "depth_vintage": 19,
+   "commits_vintage": 13
   },
   {
    "site": "math.mino.mobi/arnold",
@@ -8964,7 +10012,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "Opus 5",
+   "crowd_vintage": 28,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "csaszar",
@@ -8998,7 +10050,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "Opus 5",
+   "crowd_vintage": 28,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "obit",
@@ -9032,7 +10088,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 30
+   "depth": 30,
+   "era": "Opus 5.5",
+   "crowd_vintage": 36,
+   "depth_vintage": 26,
+   "commits_vintage": 8
   },
   {
    "site": "four-orrery",
@@ -9066,7 +10126,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 30
+   "depth": 30,
+   "era": "Opus 5.5",
+   "crowd_vintage": 36,
+   "depth_vintage": 26,
+   "commits_vintage": 33
   },
   {
    "site": "kata.mino.mobi/wire4",
@@ -9100,7 +10164,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 69
+   "depth": 69,
+   "era": "Opus 5.5",
+   "crowd_vintage": 27,
+   "depth_vintage": 82,
+   "commits_vintage": 94
   },
   {
    "site": "wormhole.mino.mobi/paper",
@@ -9134,7 +10202,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 68
+   "depth": 68,
+   "era": "Opus 4.8",
+   "crowd_vintage": 45,
+   "depth_vintage": 73,
+   "commits_vintage": 85
   },
   {
    "site": "math.mino.mobi/conjectures/generate",
@@ -9168,7 +10240,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "Opus 4.8",
+   "crowd_vintage": 45,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "poll",
@@ -9202,7 +10278,11 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 96
+   "depth": 96,
+   "era": "unrecorded",
+   "crowd_vintage": 57,
+   "depth_vintage": 67,
+   "commits_vintage": 75
   },
   {
    "site": "poll.mino.mobi/survey/11a98a8d-6768-4689-8c6b-d8a2dcd18f27/vote",
@@ -9236,7 +10316,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 57,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "kata.mino.mobi/wavelab",
@@ -9270,7 +10354,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 51
+   "depth": 51,
+   "era": "Opus 5.5",
+   "crowd_vintage": 24,
+   "depth_vintage": 58,
+   "commits_vintage": 58
   },
   {
    "site": "proteus",
@@ -9306,7 +10394,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 78
+   "depth": 78,
+   "era": "unrecorded",
+   "crowd_vintage": 41,
+   "depth_vintage": 81,
+   "commits_vintage": 80
   },
   {
    "site": "culhwch",
@@ -9342,7 +10434,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 56
+   "depth": 56,
+   "era": "unrecorded",
+   "crowd_vintage": 41,
+   "depth_vintage": 63,
+   "commits_vintage": 71
   },
   {
    "site": "splice.mino.mobi/table",
@@ -9376,7 +10472,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 21
+   "depth": 21,
+   "era": "unrecorded",
+   "crowd_vintage": 41,
+   "depth_vintage": 17,
+   "commits_vintage": 8
   },
   {
    "site": "web",
@@ -9410,7 +10510,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 38
+   "depth": 38,
+   "era": "unrecorded",
+   "crowd_vintage": 41,
+   "depth_vintage": 32,
+   "commits_vintage": 14
   },
   {
    "site": "read.mino.mobi/orfeo",
@@ -9444,7 +10548,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 50
+   "depth": 50,
+   "era": "unrecorded",
+   "crowd_vintage": 41,
+   "depth_vintage": 51,
+   "commits_vintage": 68
   },
   {
    "site": "fable.mino.mobi/morph",
@@ -9478,7 +10586,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 26
+   "depth": 26,
+   "era": "unrecorded",
+   "crowd_vintage": 27,
+   "depth_vintage": 36,
+   "commits_vintage": 28
   },
   {
    "site": "fable",
@@ -9512,7 +10624,11 @@
    "tests": 8,
    "instructions": true,
    "own_host": true,
-   "depth": 81
+   "depth": 81,
+   "era": "unrecorded",
+   "crowd_vintage": 27,
+   "depth_vintage": 87,
+   "commits_vintage": 88
   },
   {
    "site": "markov",
@@ -9546,7 +10662,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 26
+   "depth": 26,
+   "era": "unrecorded",
+   "crowd_vintage": 27,
+   "depth_vintage": 34,
+   "commits_vintage": 40
   },
   {
    "site": "reef.mino.mobi/model",
@@ -9580,7 +10700,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 27
+   "depth": 27,
+   "era": "Opus 4.8",
+   "crowd_vintage": 37,
+   "depth_vintage": 22,
+   "commits_vintage": 17
   },
   {
    "site": "fix",
@@ -9614,7 +10738,11 @@
    "tests": 1,
    "instructions": true,
    "own_host": true,
-   "depth": 62
+   "depth": 62,
+   "era": "Opus 4.8",
+   "crowd_vintage": 37,
+   "depth_vintage": 56,
+   "commits_vintage": 29
   },
   {
    "site": "civ.mino.mobi/timeline",
@@ -9648,7 +10776,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 39
+   "depth": 39,
+   "era": "Opus 4.8",
+   "crowd_vintage": 37,
+   "depth_vintage": 36,
+   "commits_vintage": 44
   },
   {
    "site": "civ.mino.mobi/claims",
@@ -9682,7 +10814,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 44
+   "depth": 44,
+   "era": "Opus 4.8",
+   "crowd_vintage": 37,
+   "depth_vintage": 48,
+   "commits_vintage": 76
   },
   {
    "site": "rant.mino.mobi/read/did:plc:7zre4plmd5jllccww575j6sb/3mrqdrsj5yu2g",
@@ -9716,7 +10852,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "Opus 5",
+   "crowd_vintage": 37,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "cad",
@@ -9750,7 +10890,11 @@
    "tests": 8,
    "instructions": true,
    "own_host": true,
-   "depth": 88
+   "depth": 88,
+   "era": "Opus 5",
+   "crowd_vintage": 24,
+   "depth_vintage": 88,
+   "commits_vintage": 92
   },
   {
    "site": "flow.mino.mobi",
@@ -9784,7 +10928,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 53,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "crafting automaton",
@@ -9818,7 +10966,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 34
+   "depth": 34,
+   "era": "Opus 5",
+   "crowd_vintage": 24,
+   "depth_vintage": 30,
+   "commits_vintage": 8
   },
   {
    "site": "polis.mino.mobi/morph",
@@ -9852,7 +11004,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 54
+   "depth": 54,
+   "era": "Opus 5.5",
+   "crowd_vintage": 32,
+   "depth_vintage": 58,
+   "commits_vintage": 70
   },
   {
    "site": "games.mino.mobi/molt/compute",
@@ -9886,7 +11042,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 24
+   "depth": 24,
+   "era": "Opus 5.5",
+   "crowd_vintage": 32,
+   "depth_vintage": 20,
+   "commits_vintage": 8
   },
   {
    "site": "proofs.mino.mobi/riemann",
@@ -9920,7 +11080,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 63
+   "depth": 63,
+   "era": "Opus 5.5",
+   "crowd_vintage": 22,
+   "depth_vintage": 77,
+   "commits_vintage": 85
   },
   {
    "site": "fipo.mino.mobi/pitch",
@@ -9954,7 +11118,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 26
+   "depth": 26,
+   "era": "Opus 4.8",
+   "crowd_vintage": 28,
+   "depth_vintage": 28,
+   "commits_vintage": 17
   },
   {
    "site": "polis.mino.mobi/city",
@@ -9988,7 +11156,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 48
+   "depth": 48,
+   "era": "Opus 4.8",
+   "crowd_vintage": 28,
+   "depth_vintage": 52,
+   "commits_vintage": 81
   },
   {
    "site": "mino.mobi/where-role",
@@ -10022,7 +11194,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "Opus 5",
+   "crowd_vintage": 28,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "borges",
@@ -10056,7 +11232,11 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 76
+   "depth": 76,
+   "era": "unrecorded",
+   "crowd_vintage": 22,
+   "depth_vintage": 88,
+   "commits_vintage": 96
   },
   {
    "site": "read.mino.mobi/geomancy",
@@ -10090,7 +11270,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 36
+   "depth": 36,
+   "era": "unrecorded",
+   "crowd_vintage": 22,
+   "depth_vintage": 47,
+   "commits_vintage": 93
   },
   {
    "site": "fable.mino.mobi/knack",
@@ -10124,7 +11308,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 27
+   "depth": 27,
+   "era": "unrecorded",
+   "crowd_vintage": 22,
+   "depth_vintage": 37,
+   "commits_vintage": 28
   },
   {
    "site": "list",
@@ -10158,7 +11346,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 43
+   "depth": 43,
+   "era": "Opus 4.8",
+   "crowd_vintage": 22,
+   "depth_vintage": 59,
+   "commits_vintage": 59
   },
   {
    "site": "music",
@@ -10192,7 +11384,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 69
+   "depth": 69,
+   "era": "unrecorded",
+   "crowd_vintage": 33,
+   "depth_vintage": 80,
+   "commits_vintage": 80
   },
   {
    "site": "weft",
@@ -10226,7 +11422,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 53
+   "depth": 53,
+   "era": "unrecorded",
+   "crowd_vintage": 33,
+   "depth_vintage": 53,
+   "commits_vintage": 84
   },
   {
    "site": "flows",
@@ -10260,7 +11460,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 55
+   "depth": 55,
+   "era": "unrecorded",
+   "crowd_vintage": 45,
+   "depth_vintage": 51,
+   "commits_vintage": 22
   },
   {
    "site": "ask.mino.mobi",
@@ -10294,7 +11498,11 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 76
+   "depth": 76,
+   "era": "unrecorded",
+   "crowd_vintage": 45,
+   "depth_vintage": 73,
+   "commits_vintage": 33
   },
   {
    "site": "hadwiger",
@@ -10328,7 +11536,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 47
+   "depth": 47,
+   "era": "unrecorded",
+   "crowd_vintage": 33,
+   "depth_vintage": 44,
+   "commits_vintage": 48
   },
   {
    "site": "szemeredi-trotter",
@@ -10362,7 +11574,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 37
+   "depth": 37,
+   "era": "unrecorded",
+   "crowd_vintage": 33,
+   "depth_vintage": 29,
+   "commits_vintage": 22
   },
   {
    "site": "splice.mino.mobi/game/build",
@@ -10396,7 +11612,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 18
+   "depth": 18,
+   "era": "unrecorded",
+   "crowd_vintage": 33,
+   "depth_vintage": 15,
+   "commits_vintage": 3
   },
   {
    "site": "curve",
@@ -10430,7 +11650,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 29
+   "depth": 29,
+   "era": "unrecorded",
+   "crowd_vintage": 33,
+   "depth_vintage": 24,
+   "commits_vintage": 32
   },
   {
    "site": "crossing",
@@ -10464,7 +11688,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 28
+   "depth": 28,
+   "era": "Opus 5.5",
+   "crowd_vintage": 28,
+   "depth_vintage": 22,
+   "commits_vintage": 8
   },
   {
    "site": "anabasis",
@@ -10498,7 +11726,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 46
+   "depth": 46,
+   "era": "Opus 5.5",
+   "crowd_vintage": 28,
+   "depth_vintage": 47,
+   "commits_vintage": 42
   },
   {
    "site": "b.mino.mobi/days",
@@ -10532,7 +11764,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 63
+   "depth": 63,
+   "era": "Opus 5.5",
+   "crowd_vintage": 16,
+   "depth_vintage": 73,
+   "commits_vintage": 67
   },
   {
    "site": "kata.mino.mobi/pull",
@@ -10566,7 +11802,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 63
+   "depth": 63,
+   "era": "Opus 5.5",
+   "crowd_vintage": 16,
+   "depth_vintage": 72,
+   "commits_vintage": 88
   },
   {
    "site": "miniphim.mino.mobi/handmade",
@@ -10600,7 +11840,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": null
+   "depth": null,
+   "era": "Opus 5.5",
+   "crowd_vintage": 16,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "mega.mino.mobi/bounty",
@@ -10634,7 +11878,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 38
+   "depth": 38,
+   "era": "unrecorded",
+   "crowd_vintage": 46,
+   "depth_vintage": 14,
+   "commits_vintage": 13
   },
   {
    "site": "war.mino.mobi",
@@ -10668,7 +11916,11 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 91
+   "depth": 91,
+   "era": "unrecorded",
+   "crowd_vintage": 46,
+   "depth_vintage": 60,
+   "commits_vintage": 38
   },
   {
    "site": "poll.mino.mobi/v/f61edb98-54b0-4999-9974-ca25d740fbde",
@@ -10702,7 +11954,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 46,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "poll.mino.mobi/poll/f61edb98-54b0-4999-9974-ca25d740fbde",
@@ -10736,7 +11992,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 46,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "names",
@@ -10770,7 +12030,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 54
+   "depth": 54,
+   "era": "Opus 4.8",
+   "crowd_vintage": 23,
+   "depth_vintage": 48,
+   "commits_vintage": 44
   },
   {
    "site": "tjs",
@@ -10804,7 +12068,11 @@
    "tests": 22,
    "instructions": true,
    "own_host": true,
-   "depth": 95
+   "depth": 95,
+   "era": "Opus 4.8",
+   "crowd_vintage": 23,
+   "depth_vintage": 98,
+   "commits_vintage": 97
   },
   {
    "site": "beelix",
@@ -10838,7 +12106,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 31
+   "depth": 31,
+   "era": "Opus 4.8",
+   "crowd_vintage": 18,
+   "depth_vintage": 33,
+   "commits_vintage": 28
   },
   {
    "site": "pod",
@@ -10872,7 +12144,11 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 70
+   "depth": 70,
+   "era": "Opus 4.8",
+   "crowd_vintage": 18,
+   "depth_vintage": 80,
+   "commits_vintage": 80
   },
   {
    "site": "hinton",
@@ -10906,7 +12182,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 33
+   "depth": 33,
+   "era": "Opus 5.5",
+   "crowd_vintage": 21,
+   "depth_vintage": 30,
+   "commits_vintage": 33
   },
   {
    "site": "read.mino.mobi/nera",
@@ -10940,7 +12220,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 51
+   "depth": 51,
+   "era": "Opus 5.5",
+   "crowd_vintage": 21,
+   "depth_vintage": 54,
+   "commits_vintage": 50
   },
   {
    "site": "miniphim.mino.mobi/rhizome/phase",
@@ -10974,7 +12258,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": null
+   "depth": null,
+   "era": "Opus 5.5",
+   "crowd_vintage": 21,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "which critters bzip thinks are alike",
@@ -11008,7 +12296,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 34
+   "depth": 34,
+   "era": "Opus 5.5",
+   "crowd_vintage": 21,
+   "depth_vintage": 32,
+   "commits_vintage": 8
   },
   {
    "site": "dweet",
@@ -11042,7 +12334,11 @@
    "tests": 8,
    "instructions": true,
    "own_host": false,
-   "depth": 86
+   "depth": 86,
+   "era": "Opus 5",
+   "crowd_vintage": 19,
+   "depth_vintage": 81,
+   "commits_vintage": 76
   },
   {
    "site": "unit.mino.mobi/chroma",
@@ -11076,7 +12372,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 26
+   "depth": 26,
+   "era": "Opus 5",
+   "crowd_vintage": 13,
+   "depth_vintage": 16,
+   "commits_vintage": 2
   },
   {
    "site": "the bommie",
@@ -11110,7 +12410,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 30
+   "depth": 30,
+   "era": "Opus 5.5",
+   "crowd_vintage": 19,
+   "depth_vintage": 26,
+   "commits_vintage": 8
   },
   {
    "site": "fluoddity",
@@ -11144,7 +12448,11 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 90
+   "depth": 90,
+   "era": "unrecorded",
+   "crowd_vintage": 19,
+   "depth_vintage": 92,
+   "commits_vintage": 94
   },
   {
    "site": "geometry",
@@ -11180,7 +12488,11 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 87
+   "depth": 87,
+   "era": "unrecorded",
+   "crowd_vintage": 19,
+   "depth_vintage": 85,
+   "commits_vintage": 90
   },
   {
    "site": "ask",
@@ -11214,7 +12526,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 54
+   "depth": 54,
+   "era": "unrecorded",
+   "crowd_vintage": 19,
+   "depth_vintage": 61,
+   "commits_vintage": 64
   },
   {
    "site": "ternary2",
@@ -11248,7 +12564,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 37
+   "depth": 37,
+   "era": "unrecorded",
+   "crowd_vintage": 19,
+   "depth_vintage": 36,
+   "commits_vintage": 39
   },
   {
    "site": "cards.mino.mobi/collection/tech",
@@ -11282,7 +12602,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 17
+   "depth": 17,
+   "era": "unrecorded",
+   "crowd_vintage": 37,
+   "depth_vintage": 11,
+   "commits_vintage": 0
   },
   {
    "site": "mol",
@@ -11316,7 +12640,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 19,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "agimet",
@@ -11350,7 +12678,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 19,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "guthkatz",
@@ -11384,7 +12716,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 44
+   "depth": 44,
+   "era": "unrecorded",
+   "crowd_vintage": 19,
+   "depth_vintage": 38,
+   "commits_vintage": 39
   },
   {
    "site": "elements",
@@ -11418,7 +12754,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 25
+   "depth": 25,
+   "era": "unrecorded",
+   "crowd_vintage": 19,
+   "depth_vintage": 20,
+   "commits_vintage": 14
   },
   {
    "site": "slice.mino.mobi",
@@ -11452,7 +12792,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 19,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "fluoddity.mino.mobi/gallery",
@@ -11486,7 +12830,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 44
+   "depth": 44,
+   "era": "unrecorded",
+   "crowd_vintage": 19,
+   "depth_vintage": 40,
+   "commits_vintage": 48
   },
   {
    "site": "g.mino.mobi/toruschess",
@@ -11520,7 +12868,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 19,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "judge.mino.mobi/sources",
@@ -11554,7 +12906,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 55
+   "depth": 55,
+   "era": "Opus 5.5",
+   "crowd_vintage": 11,
+   "depth_vintage": 67,
+   "commits_vintage": 73
   },
   {
    "site": "moji.mino.mobi/e/1f600",
@@ -11588,7 +12944,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "Opus 4.8",
+   "crowd_vintage": 18,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "civ.mino.mobi/fred",
@@ -11622,7 +12982,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 54
+   "depth": 54,
+   "era": "Opus 4.8",
+   "crowd_vintage": 18,
+   "depth_vintage": 53,
+   "commits_vintage": 68
   },
   {
    "site": "poll.mino.mobi/poll/214c1e5d-4bd4-425f-8d52-a77089c7be81",
@@ -11656,7 +13020,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 34,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "molt",
@@ -11690,7 +13058,11 @@
    "tests": 4,
    "instructions": false,
    "own_host": false,
-   "depth": 61
+   "depth": 61,
+   "era": "Opus 5.5",
+   "crowd_vintage": 16,
+   "depth_vintage": 68,
+   "commits_vintage": 78
   },
   {
    "site": "mino.mobi/toruschess",
@@ -11726,7 +13098,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 23
+   "depth": 23,
+   "era": "unrecorded",
+   "crowd_vintage": 34,
+   "depth_vintage": 5,
+   "commits_vintage": 6
   },
   {
    "site": "poll.mino.mobi/v/492056e4-9940-41c8-a28f-89ececf68565",
@@ -11760,7 +13136,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 34,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "poll.mino.mobi/poll/492056e4-9940-41c8-a28f-89ececf68565",
@@ -11794,7 +13174,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 34,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "mabinogi",
@@ -11828,7 +13212,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 18
+   "depth": 18,
+   "era": "unrecorded",
+   "crowd_vintage": 13,
+   "depth_vintage": 23,
+   "commits_vintage": 10
   },
   {
    "site": "vitamerlini",
@@ -11864,7 +13252,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 42
+   "depth": 42,
+   "era": "unrecorded",
+   "crowd_vintage": 13,
+   "depth_vintage": 54,
+   "commits_vintage": 90
   },
   {
    "site": "fable.mino.mobi/gyre",
@@ -11898,7 +13290,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 27
+   "depth": 27,
+   "era": "unrecorded",
+   "crowd_vintage": 13,
+   "depth_vintage": 37,
+   "commits_vintage": 28
   },
   {
    "site": "tide.mino.mobi/profile",
@@ -11932,7 +13328,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 20
+   "depth": 20,
+   "era": "unrecorded",
+   "crowd_vintage": 13,
+   "depth_vintage": 26,
+   "commits_vintage": 10
   },
   {
    "site": "biome.mino.mobi/sprite/muscle",
@@ -11966,7 +13366,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 36
+   "depth": 36,
+   "era": "Opus 4.8",
+   "crowd_vintage": 13,
+   "depth_vintage": 39,
+   "commits_vintage": 71
   },
   {
    "site": "read.mino.mobi/alch",
@@ -12000,7 +13404,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 52
+   "depth": 52,
+   "era": "Opus 5",
+   "crowd_vintage": 9,
+   "depth_vintage": 59,
+   "commits_vintage": 93
   },
   {
    "site": "conics out of sand",
@@ -12034,7 +13442,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 40
+   "depth": 40,
+   "era": "Opus 5",
+   "crowd_vintage": 16,
+   "depth_vintage": 38,
+   "commits_vintage": 42
   },
   {
    "site": "hyperball.mino.mobi",
@@ -12068,7 +13480,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 54
+   "depth": 54,
+   "era": "Opus 5.5",
+   "crowd_vintage": 8,
+   "depth_vintage": 65,
+   "commits_vintage": 73
   },
   {
    "site": "uni.mino.mobi/monster",
@@ -12102,7 +13518,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 26
+   "depth": 26,
+   "era": "Opus 4.8",
+   "crowd_vintage": 14,
+   "depth_vintage": 19,
+   "commits_vintage": 17
   },
   {
    "site": "uni.mino.mobi/moonshine",
@@ -12136,7 +13556,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 25
+   "depth": 25,
+   "era": "Opus 4.8",
+   "crowd_vintage": 14,
+   "depth_vintage": 21,
+   "commits_vintage": 4
   },
   {
    "site": "four.mino.mobi/atom/gravity",
@@ -12170,7 +13594,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 38
+   "depth": 38,
+   "era": "Opus 5.5",
+   "crowd_vintage": 10,
+   "depth_vintage": 39,
+   "commits_vintage": 33
   },
   {
    "site": "games.mino.mobi/plateau/foam",
@@ -12204,7 +13632,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 31
+   "depth": 31,
+   "era": "Opus 5.5",
+   "crowd_vintage": 10,
+   "depth_vintage": 29,
+   "commits_vintage": 50
   },
   {
    "site": "games.mino.mobi/atom4",
@@ -12238,7 +13670,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 65
+   "depth": 65,
+   "era": "Opus 5.5",
+   "crowd_vintage": 10,
+   "depth_vintage": 73,
+   "commits_vintage": 92
   },
   {
    "site": "games.mino.mobi/atom4/force",
@@ -12272,7 +13708,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": null
+   "depth": null,
+   "era": "Opus 5.5",
+   "crowd_vintage": 10,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "four.mino.mobi/atom/darbon",
@@ -12306,7 +13746,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 50
+   "depth": 50,
+   "era": "Opus 5.5",
+   "crowd_vintage": 10,
+   "depth_vintage": 56,
+   "commits_vintage": 73
   },
   {
    "site": "breeder",
@@ -12342,7 +13786,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 48
+   "depth": 48,
+   "era": "unrecorded",
+   "crowd_vintage": 7,
+   "depth_vintage": 48,
+   "commits_vintage": 59
   },
   {
    "site": "sweat",
@@ -12378,7 +13826,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 59
+   "depth": 59,
+   "era": "unrecorded",
+   "crowd_vintage": 13,
+   "depth_vintage": 23,
+   "commits_vintage": 29
   },
   {
    "site": "prism",
@@ -12412,7 +13864,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 7,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "poll.mino.mobi/v/6d710588-7e01-476e-81b6-c3400d23f367",
@@ -12446,7 +13902,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 26,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "poll.mino.mobi/poll/6d710588-7e01-476e-81b6-c3400d23f367",
@@ -12480,7 +13940,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 26,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "cards.mino.mobi/constellation",
@@ -12514,7 +13978,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 26,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "cat.mino.mobi",
@@ -12548,7 +14016,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 74
+   "depth": 74,
+   "era": "unrecorded",
+   "crowd_vintage": 7,
+   "depth_vintage": 65,
+   "commits_vintage": 55
   },
   {
    "site": "read.mino.mobi/owain",
@@ -12582,7 +14054,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 57
+   "depth": 57,
+   "era": "unrecorded",
+   "crowd_vintage": 7,
+   "depth_vintage": 60,
+   "commits_vintage": 71
   },
   {
    "site": "cards.mino.mobi",
@@ -12616,7 +14092,11 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 96
+   "depth": 96,
+   "era": "unrecorded",
+   "crowd_vintage": 18,
+   "depth_vintage": 82,
+   "commits_vintage": 69
   },
   {
    "site": "poll.mino.mobi/v/c13d8ee0-781e-4787-816c-342c81e65efe",
@@ -12650,7 +14130,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 18,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "poll.mino.mobi/poll/c13d8ee0-781e-4787-816c-342c81e65efe",
@@ -12684,7 +14168,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 18,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "poll.mino.mobi/v/fb4dd4fe-d27e-4ddc-951d-89d34d7e70d4",
@@ -12718,7 +14206,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 18,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "poll.mino.mobi/poll/fb4dd4fe-d27e-4ddc-951d-89d34d7e70d4",
@@ -12752,7 +14244,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 18,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "poll.mino.mobi/v/683f8c67-ba85-4e98-9d9a-7a65909d7328",
@@ -12786,7 +14282,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 18,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "poll.mino.mobi/poll/683f8c67-ba85-4e98-9d9a-7a65909d7328",
@@ -12820,7 +14320,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 18,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "four.mino.mobi/fusion/chart",
@@ -12854,7 +14358,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 28
+   "depth": 28,
+   "era": "Opus 5.5",
+   "crowd_vintage": 4,
+   "depth_vintage": 28,
+   "commits_vintage": 38
   },
   {
    "site": "four.mino.mobi/papers/p1/draft/paper",
@@ -12888,7 +14396,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": null
+   "depth": null,
+   "era": "Opus 5.5",
+   "crowd_vintage": 4,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "cards.mino.mobi/games/recipe",
@@ -12922,7 +14434,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 17
+   "depth": 17,
+   "era": "unrecorded",
+   "crowd_vintage": 7,
+   "depth_vintage": 22,
+   "commits_vintage": 10
   },
   {
    "site": "gen",
@@ -12956,7 +14472,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 62
+   "depth": 62,
+   "era": "unrecorded",
+   "crowd_vintage": 7,
+   "depth_vintage": 72,
+   "commits_vintage": 50
   },
   {
    "site": "fable.mino.mobi/puzz",
@@ -12990,7 +14510,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 27
+   "depth": 27,
+   "era": "unrecorded",
+   "crowd_vintage": 7,
+   "depth_vintage": 38,
+   "commits_vintage": 28
   },
   {
    "site": "fable.mino.mobi/flux",
@@ -13024,7 +14548,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 29
+   "depth": 29,
+   "era": "unrecorded",
+   "crowd_vintage": 7,
+   "depth_vintage": 41,
+   "commits_vintage": 40
   },
   {
    "site": "tabard",
@@ -13058,7 +14586,11 @@
    "tests": 10,
    "instructions": false,
    "own_host": false,
-   "depth": 37
+   "depth": 37,
+   "era": "unrecorded",
+   "crowd_vintage": 7,
+   "depth_vintage": 40,
+   "commits_vintage": 10
   },
   {
    "site": "read.mino.mobi/portrait",
@@ -13092,7 +14624,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 40
+   "depth": 40,
+   "era": "Opus 5",
+   "crowd_vintage": 6,
+   "depth_vintage": 36,
+   "commits_vintage": 13
   },
   {
    "site": "table",
@@ -13126,7 +14662,11 @@
    "tests": 10,
    "instructions": true,
    "own_host": true,
-   "depth": 66
+   "depth": 66,
+   "era": "Opus 5",
+   "crowd_vintage": 9,
+   "depth_vintage": 67,
+   "commits_vintage": 78
   },
   {
    "site": "office",
@@ -13160,7 +14700,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 93
+   "depth": 93,
+   "era": "Opus 5",
+   "crowd_vintage": 9,
+   "depth_vintage": 93,
+   "commits_vintage": 100
   },
   {
    "site": "cad.mino.mobi/docs",
@@ -13194,7 +14738,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "Opus 5",
+   "crowd_vintage": 9,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "studio",
@@ -13228,7 +14776,11 @@
    "tests": 1,
    "instructions": true,
    "own_host": true,
-   "depth": 91
+   "depth": 91,
+   "era": "Opus 5.5",
+   "crowd_vintage": 9,
+   "depth_vintage": 94,
+   "commits_vintage": 95
   },
   {
    "site": "mannequin",
@@ -13262,7 +14814,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 36
+   "depth": 36,
+   "era": "Opus 5.5",
+   "crowd_vintage": 9,
+   "depth_vintage": 33,
+   "commits_vintage": 59
   },
   {
    "site": "unique",
@@ -13296,7 +14852,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 52
+   "depth": 52,
+   "era": "Opus 4.8",
+   "crowd_vintage": 9,
+   "depth_vintage": 49,
+   "commits_vintage": 44
   },
   {
    "site": "ai-edu",
@@ -13330,7 +14890,11 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 83
+   "depth": 83,
+   "era": "Opus 4.8",
+   "crowd_vintage": 9,
+   "depth_vintage": 91,
+   "commits_vintage": 94
   },
   {
    "site": "civ.mino.mobi/dash",
@@ -13364,7 +14928,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 42
+   "depth": 42,
+   "era": "Opus 4.8",
+   "crowd_vintage": 9,
+   "depth_vintage": 42,
+   "commits_vintage": 68
   },
   {
    "site": "four-table",
@@ -13398,7 +14966,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 60
+   "depth": 60,
+   "era": "Opus 5.5",
+   "crowd_vintage": 2,
+   "depth_vintage": 65,
+   "commits_vintage": 82
   },
   {
    "site": "thread",
@@ -13432,7 +15004,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 28
+   "depth": 28,
+   "era": "Opus 5.5",
+   "crowd_vintage": 2,
+   "depth_vintage": 23,
+   "commits_vintage": 8
   },
   {
    "site": "read.mino.mobi/samhain",
@@ -13466,7 +15042,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 50
+   "depth": 50,
+   "era": "Opus 5.5",
+   "crowd_vintage": 2,
+   "depth_vintage": 54,
+   "commits_vintage": 61
   },
   {
    "site": "plateau",
@@ -13500,7 +15080,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 43
+   "depth": 43,
+   "era": "unrecorded",
+   "crowd_vintage": 2,
+   "depth_vintage": 37,
+   "commits_vintage": 59
   },
   {
    "site": "poll.mino.mobi/poll/ccabc857-c494-46b8-b1f8-4e0e52b00ac2",
@@ -13534,7 +15118,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 3,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "ship",
@@ -13570,7 +15158,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 32
+   "depth": 32,
+   "era": "unrecorded",
+   "crowd_vintage": 2,
+   "depth_vintage": 29,
+   "commits_vintage": 32
   },
   {
    "site": "jurassic",
@@ -13604,7 +15196,11 @@
    "tests": 1,
    "instructions": true,
    "own_host": true,
-   "depth": 39
+   "depth": 39,
+   "era": "Opus 5",
+   "crowd_vintage": 2,
+   "depth_vintage": 33,
+   "commits_vintage": 13
   },
   {
    "site": "time.mino.mobi/entry",
@@ -13638,7 +15234,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 62
+   "depth": 62,
+   "era": "unrecorded",
+   "crowd_vintage": 0,
+   "depth_vintage": 31,
+   "commits_vintage": 7
   },
   {
    "site": "poll.mino.mobi/v/ccabc857-c494-46b8-b1f8-4e0e52b00ac2",
@@ -13672,7 +15272,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 3,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "zoom.mino.mobi/communities",
@@ -13706,7 +15310,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 23
+   "depth": 23,
+   "era": "unrecorded",
+   "crowd_vintage": 3,
+   "depth_vintage": 5,
+   "commits_vintage": 0
   },
   {
    "site": "cards.mino.mobi/wikinatomy",
@@ -13740,7 +15348,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 8,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "cards.mino.mobi/gemwoo",
@@ -13774,7 +15386,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 8,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "wave.mino.mobi",
@@ -13808,7 +15424,11 @@
    "tests": 0,
    "instructions": true,
    "own_host": false,
-   "depth": 91
+   "depth": 91,
+   "era": "unrecorded",
+   "crowd_vintage": 8,
+   "depth_vintage": 100,
+   "commits_vintage": 100
   },
   {
    "site": "post01",
@@ -13844,7 +15464,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 54
+   "depth": 54,
+   "era": "unrecorded",
+   "crowd_vintage": 8,
+   "depth_vintage": 57,
+   "commits_vintage": 44
   },
   {
    "site": "fluoddity.mino.mobi/select",
@@ -13878,7 +15502,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 42
+   "depth": 42,
+   "era": "unrecorded",
+   "crowd_vintage": 2,
+   "depth_vintage": 37,
+   "commits_vintage": 39
   },
   {
    "site": "tablet",
@@ -13912,7 +15540,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "unrecorded",
+   "crowd_vintage": 1,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "wc",
@@ -13946,7 +15578,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 18
+   "depth": 18,
+   "era": "unrecorded",
+   "crowd_vintage": 1,
+   "depth_vintage": 23,
+   "commits_vintage": 10
   },
   {
    "site": "tetro",
@@ -13980,7 +15616,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 37
+   "depth": 37,
+   "era": "Opus 4.8",
+   "crowd_vintage": 1,
+   "depth_vintage": 40,
+   "commits_vintage": 28
   },
   {
    "site": "reef",
@@ -14014,7 +15654,11 @@
    "tests": 2,
    "instructions": true,
    "own_host": true,
-   "depth": 58
+   "depth": 58,
+   "era": "Opus 4.8",
+   "crowd_vintage": 2,
+   "depth_vintage": 58,
+   "commits_vintage": 76
   },
   {
    "site": "lathe",
@@ -14048,7 +15692,11 @@
    "tests": 2,
    "instructions": false,
    "own_host": false,
-   "depth": 41
+   "depth": 41,
+   "era": "Opus 5",
+   "crowd_vintage": 2,
+   "depth_vintage": 42,
+   "commits_vintage": 58
   },
   {
    "site": "wormhole.mino.mobi/p/868888246.f",
@@ -14082,7 +15730,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": "Opus 5",
+   "crowd_vintage": 2,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "stats",
@@ -14116,7 +15768,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 92
+   "depth": 92,
+   "era": "Opus 5",
+   "crowd_vintage": 2,
+   "depth_vintage": 95,
+   "commits_vintage": 81
   },
   {
    "site": "polis.mino.mobi",
@@ -14150,7 +15806,11 @@
    "tests": 6,
    "instructions": true,
    "own_host": true,
-   "depth": 93
+   "depth": 93,
+   "era": "Opus 5",
+   "crowd_vintage": 1,
+   "depth_vintage": 91,
+   "commits_vintage": 89
   },
   {
    "site": "the minormobius lectures",
@@ -14184,7 +15844,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 32
+   "depth": 32,
+   "era": "Opus 5.5",
+   "crowd_vintage": 1,
+   "depth_vintage": 29,
+   "commits_vintage": 28
   },
   {
    "site": "kata.mino.mobi/twist",
@@ -14218,7 +15882,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 51
+   "depth": 51,
+   "era": "Opus 5.5",
+   "crowd_vintage": 0,
+   "depth_vintage": 58,
+   "commits_vintage": 62
   },
   {
    "site": "wormhole",
@@ -14252,7 +15920,11 @@
    "tests": 6,
    "instructions": true,
    "own_host": true,
-   "depth": 88
+   "depth": 88,
+   "era": null,
+   "crowd_vintage": null,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "lattice",
@@ -14286,7 +15958,11 @@
    "tests": null,
    "instructions": null,
    "own_host": null,
-   "depth": null
+   "depth": null,
+   "era": null,
+   "crowd_vintage": null,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "sprite",
@@ -14320,7 +15996,11 @@
    "tests": 12,
    "instructions": false,
    "own_host": false,
-   "depth": 72
+   "depth": 72,
+   "era": null,
+   "crowd_vintage": null,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "meander",
@@ -14356,7 +16036,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 27
+   "depth": 27,
+   "era": null,
+   "crowd_vintage": null,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "gantry",
@@ -14390,7 +16074,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 51
+   "depth": 51,
+   "era": null,
+   "crowd_vintage": null,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "fathom",
@@ -14424,7 +16112,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 46
+   "depth": 46,
+   "era": null,
+   "crowd_vintage": null,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "diffract",
@@ -14460,7 +16152,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 20
+   "depth": 20,
+   "era": null,
+   "crowd_vintage": null,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "exterior",
@@ -14494,7 +16190,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 27
+   "depth": 27,
+   "era": null,
+   "crowd_vintage": null,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "crucible",
@@ -14528,7 +16228,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 20
+   "depth": 20,
+   "era": null,
+   "crowd_vintage": null,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "telegraph",
@@ -14562,7 +16266,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 73
+   "depth": 73,
+   "era": null,
+   "crowd_vintage": null,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "homeostasis",
@@ -14596,7 +16304,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 35
+   "depth": 35,
+   "era": null,
+   "crowd_vintage": null,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "trainer",
@@ -14630,7 +16342,11 @@
    "tests": 44,
    "instructions": false,
    "own_host": false,
-   "depth": 39
+   "depth": 39,
+   "era": null,
+   "crowd_vintage": null,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "manawydan",
@@ -14664,7 +16380,11 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 48
+   "depth": 48,
+   "era": null,
+   "crowd_vintage": null,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "ramsey",
@@ -14698,7 +16418,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 35
+   "depth": 35,
+   "era": null,
+   "crowd_vintage": null,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "seymour",
@@ -14732,7 +16456,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 27
+   "depth": 27,
+   "era": null,
+   "crowd_vintage": null,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "switchboard",
@@ -14766,7 +16494,11 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 69
+   "depth": 69,
+   "era": null,
+   "crowd_vintage": null,
+   "depth_vintage": null,
+   "commits_vintage": null
   },
   {
    "site": "fixture",
@@ -14800,7 +16532,11 @@
    "tests": 3,
    "instructions": false,
    "own_host": false,
-   "depth": 46
+   "depth": 46,
+   "era": null,
+   "crowd_vintage": null,
+   "depth_vintage": null,
+   "commits_vintage": null
   }
  ]
 }

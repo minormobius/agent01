@@ -14,6 +14,8 @@ node table.mjs   $OUT ~/chatter    # the per-site table (git record; corpus ment
 node analyse.mjs $OUT              # the questions, with rank correlations and bootstrap intervals
 node devpath.mjs $OUT              # each site's development path from git (bot commits and squashes excluded)
 node devanalyse.mjs $OUT           # development path vs each judge, partial correlations for exposure, hidden-effort list
+node vintage.mjs $OUT              # trends by launch month, E8 within vintage, reception per unit attention vs model era
+node publish.mjs $OUT              # writes ../scene/ (public columns only)
 ```
 
 Reception is measured as likes on the first post divided by the median likes of that month's

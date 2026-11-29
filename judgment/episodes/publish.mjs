@@ -13,6 +13,7 @@ const HERE = new URL('.', import.meta.url).pathname;
 const DEST = join(HERE, '..', 'scene');
 const ep = JSON.parse(readFileSync(join(OUT, 'episodes.json'), 'utf8'));
 const dp = Object.fromEntries(JSON.parse(readFileSync(join(OUT, 'devpath.json'), 'utf8')).map((d) => [d.key, d]));
+const vint = (() => { try { return Object.fromEntries(JSON.parse(readFileSync(join(OUT, 'vintage.json'), 'utf8')).map((v) => [v.key, v])); } catch { return {}; } })();
 const depth = Object.fromEntries(JSON.parse(readFileSync(join(OUT, 'joined.json'), 'utf8')).map((d) => [d.key, d.depth]));
 
 const rows = ep.map((r) => {
@@ -29,6 +30,10 @@ const rows = ep.map((r) => {
     returns: d.dev_returns ?? null, lines: d.dev_lines ?? null, pages: d.pages ?? null, tests: d.tests ?? null,
     instructions: d.has_instructions ?? null, own_host: d.own_host ?? null,
     depth: depth[r.key] == null ? null : Math.round(depth[r.key] * 100),
+    era: vint[r.key]?.era ?? null,
+    crowd_vintage: vint[r.key]?.crowd_pct == null ? null : Math.round(vint[r.key].crowd_pct * 100),
+    depth_vintage: vint[r.key]?.depth_pct == null ? null : Math.round(vint[r.key].depth_pct * 100),
+    commits_vintage: vint[r.key]?.commits_pct == null ? null : Math.round(vint[r.key].commits_pct * 100),
   };
 });
 rows.sort((a, b) => (b.crowd ?? -1) - (a.crowd ?? -1));
@@ -52,6 +57,10 @@ const COLS = [
   ['returns', 'Returns', 'num', 'Times work resumed after a gap of more than two weeks.'],
   ['own_host', 'Host', 'bool', 'Has its own host (its own deployed surface).'],
   ['depth', 'Depth', 'num', 'Development depth, as a percentile among sites with history: the mean rank of commits, sessions, days, span, returns and lines.'],
+  ['era', 'Era', 'text', 'The model era at the first post, from commit co-author trailers: unrecorded (before 2026-06-17), Opus 4.8, Opus 5 (from 2026-07-24), Opus 5.5 (from 2026-09-23).'],
+  ['crowd_vintage', 'Crowd v%', 'num', 'Crowd reception as a percentile among sites launched the same month (vintage). Removes any smooth trend in skill, models or audience.'],
+  ['depth_vintage', 'Depth v%', 'num', 'Development depth as a percentile among sites launched the same month.'],
+  ['commits_vintage', 'Work v%', 'num', 'Commits as a percentile among sites launched the same month: attention relative to its vintage.'],
 ];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const cell = (r, [k, , type]) => {
