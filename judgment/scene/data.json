@@ -5,6 +5,7 @@
   {
    "site": "draw",
    "key": "mino.mobi/draw",
+   "aliases": [],
    "url": "https://mino.mobi/draw",
    "live": true,
    "lives_at": null,
@@ -33,23 +34,26 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 67
+   "depth": 68
   },
   {
-   "site": "noise.mino.mobi",
-   "key": "noise.mino.mobi",
+   "site": "noise",
+   "key": "mino.mobi/noise",
+   "aliases": [
+    "noise.mino.mobi"
+   ],
    "url": "https://mino.mobi/noise",
    "live": true,
-   "lives_at": "mino.mobi/noise",
-   "listed": false,
-   "category": null,
-   "heat": null,
+   "lives_at": null,
+   "listed": true,
+   "category": "tools",
+   "heat": "cold",
    "first_post": "2026-03-10",
    "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mgobxmgaq22x",
-   "your_posts": 1,
+   "your_posts": 2,
    "crowd": 20.38,
    "crowd_best": 20.38,
-   "likes": 163,
+   "likes": 166,
    "reposts": 22,
    "replies": 9,
    "quotes": 8,
@@ -66,11 +70,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 58
+   "depth": 59
   },
   {
    "site": "novelty",
    "key": "mino.mobi/novelty",
+   "aliases": [],
    "url": "https://mino.mobi/novelty",
    "live": true,
    "lives_at": null,
@@ -99,11 +104,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 63
+   "depth": 64
   },
   {
    "site": "orb",
    "key": "games.mino.mobi/orb",
+   "aliases": [],
    "url": "https://games.mino.mobi/orb",
    "live": true,
    "lives_at": null,
@@ -132,11 +138,12 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 71
+   "depth": 72
   },
   {
    "site": "rite",
    "key": "rite.mino.mobi",
+   "aliases": [],
    "url": "https://rite.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -165,11 +172,12 @@
    "tests": 9,
    "instructions": true,
    "own_host": true,
-   "depth": 97
+   "depth": 98
   },
   {
    "site": "lexicon",
    "key": "rite.mino.mobi/lexicon",
+   "aliases": [],
    "url": "https://rite.mino.mobi/lexicon",
    "live": true,
    "lives_at": null,
@@ -198,11 +206,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 57
+   "depth": 58
   },
   {
    "site": "foam.mino.mobi/dungeon",
    "key": "foam.mino.mobi/dungeon",
+   "aliases": [],
    "url": "https://foam.mino.mobi/dungeon",
    "live": true,
    "lives_at": null,
@@ -231,11 +240,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 66
+   "depth": 67
   },
   {
    "site": "tjs.mino.mobi/brut",
    "key": "tjs.mino.mobi/brut",
+   "aliases": [],
    "url": "https://tjs.mino.mobi/brut",
    "live": true,
    "lives_at": null,
@@ -264,11 +274,14 @@
    "tests": 9,
    "instructions": false,
    "own_host": false,
-   "depth": 84
+   "depth": 85
   },
   {
    "site": "mappa",
    "key": "mino.mobi/mappa",
+   "aliases": [
+    "mappa.mino.mobi"
+   ],
    "url": "https://mino.mobi/mappa",
    "live": true,
    "lives_at": null,
@@ -277,17 +290,17 @@
    "heat": "hot",
    "first_post": "2026-06-08",
    "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mnqq3a6qxk2w",
-   "your_posts": 5,
+   "your_posts": 8,
    "crowd": 10.78,
    "crowd_best": 10.78,
-   "likes": 113,
+   "likes": 119,
    "reposts": 22,
-   "replies": 10,
+   "replies": 11,
    "quotes": 9,
-   "norvid_likes": 18,
+   "norvid_likes": 22,
    "norvid_replies": 11,
-   "norvid_quotes": 4,
-   "norvid_reposts": 5,
+   "norvid_quotes": 5,
+   "norvid_reposts": 7,
    "commits": 208,
    "active_days": 69,
    "span_days": 174,
@@ -302,6 +315,7 @@
   {
    "site": "meme",
    "key": "b.mino.mobi/meme",
+   "aliases": [],
    "url": "https://b.mino.mobi/meme",
    "live": true,
    "lives_at": null,
@@ -335,6 +349,7 @@
   {
    "site": "szilassi",
    "key": "math.mino.mobi/szilassi",
+   "aliases": [],
    "url": "https://math.mino.mobi/szilassi",
    "live": true,
    "lives_at": null,
@@ -354,20 +369,21 @@
    "norvid_replies": 0,
    "norvid_quotes": 1,
    "norvid_reposts": 1,
-   "commits": 4,
-   "active_days": 2,
-   "span_days": 1,
-   "returns": 0,
-   "lines": 2176,
-   "pages": 1,
-   "tests": 1,
-   "instructions": true,
-   "own_host": false,
-   "depth": 48
+   "commits": null,
+   "active_days": null,
+   "span_days": null,
+   "returns": null,
+   "lines": null,
+   "pages": null,
+   "tests": null,
+   "instructions": null,
+   "own_host": null,
+   "depth": null
   },
   {
    "site": "conjectures",
    "key": "math.mino.mobi/conjectures",
+   "aliases": [],
    "url": "https://math.mino.mobi/conjectures",
    "live": true,
    "lives_at": null,
@@ -387,20 +403,21 @@
    "norvid_replies": 2,
    "norvid_quotes": 1,
    "norvid_reposts": 1,
-   "commits": 4,
-   "active_days": 1,
-   "span_days": 0,
-   "returns": 0,
-   "lines": 8662,
-   "pages": 1,
-   "tests": 2,
-   "instructions": false,
-   "own_host": false,
-   "depth": 43
+   "commits": null,
+   "active_days": null,
+   "span_days": null,
+   "returns": null,
+   "lines": null,
+   "pages": null,
+   "tests": null,
+   "instructions": null,
+   "own_host": null,
+   "depth": null
   },
   {
    "site": "erdos",
    "key": "mino.mobi/erdos",
+   "aliases": [],
    "url": "https://mino.mobi/erdos",
    "live": true,
    "lives_at": null,
@@ -429,11 +446,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 52
+   "depth": 53
   },
   {
    "site": "chaotic waterwheel",
    "key": "henderhead.mino.mobi/wheel",
+   "aliases": [],
    "url": "https://henderhead.mino.mobi/wheel",
    "live": true,
    "lives_at": null,
@@ -467,6 +485,7 @@
   {
    "site": "sharp",
    "key": "rite.mino.mobi/sharp",
+   "aliases": [],
    "url": "https://rite.mino.mobi/sharp",
    "live": true,
    "lives_at": null,
@@ -500,6 +519,7 @@
   {
    "site": "cluster",
    "key": "mino.mobi/cluster",
+   "aliases": [],
    "url": "https://mino.mobi/cluster",
    "live": true,
    "lives_at": null,
@@ -533,6 +553,7 @@
   {
    "site": "judge",
    "key": "mino.mobi/judge",
+   "aliases": [],
    "url": "https://mino.mobi/judge",
    "live": true,
    "lives_at": null,
@@ -564,26 +585,29 @@
    "depth": 57
   },
   {
-   "site": "clock.mino.mobi",
-   "key": "clock.mino.mobi",
+   "site": "g",
+   "key": "g.mino.mobi",
+   "aliases": [
+    "clock.mino.mobi"
+   ],
    "url": "https://mino.mobi/clock",
    "live": true,
    "lives_at": "mino.mobi/clock",
-   "listed": false,
-   "category": null,
-   "heat": null,
+   "listed": true,
+   "category": "games",
+   "heat": "hot",
    "first_post": "2026-03-23",
    "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mhp3v3ubg22l",
-   "your_posts": 1,
+   "your_posts": 4,
    "crowd": 6.75,
    "crowd_best": 6.75,
-   "likes": 54,
+   "likes": 61,
    "reposts": 1,
    "replies": 5,
    "quotes": 1,
-   "norvid_likes": 7,
-   "norvid_replies": 2,
-   "norvid_quotes": 2,
+   "norvid_likes": 12,
+   "norvid_replies": 5,
+   "norvid_quotes": 3,
    "norvid_reposts": 1,
    "commits": 281,
    "active_days": 34,
@@ -599,6 +623,7 @@
   {
    "site": "moji",
    "key": "moji.mino.mobi",
+   "aliases": [],
    "url": "https://moji.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -627,44 +652,12 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 61
-  },
-  {
-   "site": "math.mino.mobi/meander",
-   "key": "math.mino.mobi/meander",
-   "url": "https://math.mino.mobi/meander",
-   "live": true,
-   "lives_at": null,
-   "listed": false,
-   "category": null,
-   "heat": null,
-   "first_post": "2026-06-06",
-   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mnlstbzmlc2k",
-   "your_posts": 1,
-   "crowd": 6.67,
-   "crowd_best": 6.67,
-   "likes": 60,
-   "reposts": 3,
-   "replies": 2,
-   "quotes": 2,
-   "norvid_likes": 0,
-   "norvid_replies": 0,
-   "norvid_quotes": 0,
-   "norvid_reposts": 0,
-   "commits": 3,
-   "active_days": 1,
-   "span_days": 0,
-   "returns": 0,
-   "lines": 1127,
-   "pages": 1,
-   "tests": 0,
-   "instructions": false,
-   "own_host": false,
-   "depth": 26
+   "depth": 62
   },
   {
    "site": "torus.mino.mobi/fortress",
    "key": "torus.mino.mobi/fortress",
+   "aliases": [],
    "url": "https://torus.mino.mobi/fortress",
    "live": true,
    "lives_at": null,
@@ -698,6 +691,7 @@
   {
    "site": "mole",
    "key": "g.mino.mobi/mole",
+   "aliases": [],
    "url": "https://g.mino.mobi/mole",
    "live": true,
    "lives_at": null,
@@ -731,6 +725,7 @@
   {
    "site": "games.mino.mobi/molt/cascade",
    "key": "games.mino.mobi/molt/cascade",
+   "aliases": [],
    "url": "https://games.mino.mobi/molt/cascade",
    "live": true,
    "lives_at": null,
@@ -764,6 +759,7 @@
   {
    "site": "poke.mino.mobi/qwop",
    "key": "poke.mino.mobi/qwop",
+   "aliases": [],
    "url": "https://poke.mino.mobi/qwop",
    "live": true,
    "lives_at": null,
@@ -797,6 +793,7 @@
   {
    "site": "bisk",
    "key": "bisk.mino.mobi",
+   "aliases": [],
    "url": "https://bisk.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -830,6 +827,7 @@
   {
    "site": "density",
    "key": "mino.mobi/density",
+   "aliases": [],
    "url": "https://mino.mobi/density",
    "live": true,
    "lives_at": null,
@@ -858,11 +856,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 54
+   "depth": 55
   },
   {
    "site": "mega.mino.mobi",
    "key": "mega.mino.mobi",
+   "aliases": [],
    "url": "https://mega.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -896,6 +895,7 @@
   {
    "site": "math.mino.mobi/traffic",
    "key": "math.mino.mobi/traffic",
+   "aliases": [],
    "url": "https://math.mino.mobi/traffic",
    "live": true,
    "lives_at": null,
@@ -915,20 +915,21 @@
    "norvid_replies": 0,
    "norvid_quotes": 1,
    "norvid_reposts": 2,
-   "commits": 5,
-   "active_days": 2,
-   "span_days": 1,
-   "returns": 0,
-   "lines": 513,
-   "pages": 1,
-   "tests": 0,
-   "instructions": false,
-   "own_host": false,
-   "depth": 36
+   "commits": null,
+   "active_days": null,
+   "span_days": null,
+   "returns": null,
+   "lines": null,
+   "pages": null,
+   "tests": null,
+   "instructions": null,
+   "own_host": null,
+   "depth": null
   },
   {
    "site": "orbit",
    "key": "b.mino.mobi/orbit",
+   "aliases": [],
    "url": "https://b.mino.mobi/orbit",
    "live": true,
    "lives_at": null,
@@ -962,6 +963,7 @@
   {
    "site": "math.mino.mobi/voronoi",
    "key": "math.mino.mobi/voronoi",
+   "aliases": [],
    "url": "https://math.mino.mobi/voronoi",
    "live": true,
    "lives_at": null,
@@ -981,20 +983,21 @@
    "norvid_replies": 0,
    "norvid_quotes": 2,
    "norvid_reposts": 2,
-   "commits": 1,
-   "active_days": 1,
-   "span_days": 0,
-   "returns": 0,
-   "lines": 2471,
-   "pages": 1,
-   "tests": 1,
-   "instructions": true,
-   "own_host": false,
-   "depth": 34
+   "commits": null,
+   "active_days": null,
+   "span_days": null,
+   "returns": null,
+   "lines": null,
+   "pages": null,
+   "tests": null,
+   "instructions": null,
+   "own_host": null,
+   "depth": null
   },
   {
    "site": "poke.mino.mobi/griddle",
    "key": "poke.mino.mobi/griddle",
+   "aliases": [],
    "url": "https://poke.mino.mobi/griddle",
    "live": true,
    "lives_at": null,
@@ -1028,6 +1031,7 @@
   {
    "site": "tessera",
    "key": "games.mino.mobi/tessera",
+   "aliases": [],
    "url": "https://games.mino.mobi/tessera",
    "live": true,
    "lives_at": null,
@@ -1061,6 +1065,7 @@
   {
    "site": "garden",
    "key": "g.mino.mobi/garden",
+   "aliases": [],
    "url": "https://g.mino.mobi/garden",
    "live": true,
    "lives_at": null,
@@ -1094,6 +1099,7 @@
   {
    "site": "kata.mino.mobi/orbital",
    "key": "kata.mino.mobi/orbital",
+   "aliases": [],
    "url": "https://kata.mino.mobi/orbital",
    "live": true,
    "lives_at": null,
@@ -1127,6 +1133,7 @@
   {
    "site": "morph",
    "key": "g.mino.mobi/morph",
+   "aliases": [],
    "url": "https://g.mino.mobi/morph",
    "live": true,
    "lives_at": null,
@@ -1158,41 +1165,9 @@
    "depth": null
   },
   {
-   "site": "cards.mino.mobi/collection/diffract",
-   "key": "cards.mino.mobi/collection/diffract",
-   "url": "https://cards.mino.mobi/collection/diffract",
-   "live": true,
-   "lives_at": null,
-   "listed": false,
-   "category": null,
-   "heat": null,
-   "first_post": "2026-06-07",
-   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mnnuru2d5k2j",
-   "your_posts": 1,
-   "crowd": 4.44,
-   "crowd_best": 4.44,
-   "likes": 40,
-   "reposts": 6,
-   "replies": 7,
-   "quotes": 1,
-   "norvid_likes": 0,
-   "norvid_replies": 0,
-   "norvid_quotes": 0,
-   "norvid_reposts": 0,
-   "commits": 1,
-   "active_days": 1,
-   "span_days": 0,
-   "returns": 0,
-   "lines": 605,
-   "pages": 0,
-   "tests": 0,
-   "instructions": false,
-   "own_host": false,
-   "depth": 20
-  },
-  {
    "site": "strand",
    "key": "games.mino.mobi/strand",
+   "aliases": [],
    "url": "https://games.mino.mobi/strand",
    "live": true,
    "lives_at": null,
@@ -1226,6 +1201,7 @@
   {
    "site": "games.mino.mobi/cheshire",
    "key": "games.mino.mobi/cheshire",
+   "aliases": [],
    "url": "https://games.mino.mobi/cheshire",
    "live": true,
    "lives_at": null,
@@ -1259,6 +1235,7 @@
   {
    "site": "wild",
    "key": "mino.mobi/wild",
+   "aliases": [],
    "url": "https://mino.mobi/wild",
    "live": true,
    "lives_at": null,
@@ -1292,6 +1269,7 @@
   {
    "site": "bouncing ball chaos",
    "key": "henderhead.mino.mobi/ball",
+   "aliases": [],
    "url": "https://henderhead.mino.mobi/ball",
    "live": true,
    "lives_at": null,
@@ -1325,6 +1303,7 @@
   {
    "site": "phylo.mino.mobi",
    "key": "phylo.mino.mobi",
+   "aliases": [],
    "url": "https://mino.mobi/phylo",
    "live": true,
    "lives_at": "mino.mobi/phylo",
@@ -1353,11 +1332,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 68
+   "depth": 69
   },
   {
    "site": "font",
    "key": "rite.mino.mobi/font",
+   "aliases": [],
    "url": "https://rite.mino.mobi/font",
    "live": true,
    "lives_at": null,
@@ -1391,6 +1371,7 @@
   {
    "site": "sticks",
    "key": "g.mino.mobi/sticks",
+   "aliases": [],
    "url": "https://g.mino.mobi/sticks",
    "live": true,
    "lives_at": null,
@@ -1424,6 +1405,7 @@
   {
    "site": "city",
    "key": "studio.mino.mobi/city",
+   "aliases": [],
    "url": "https://studio.mino.mobi/city",
    "live": true,
    "lives_at": null,
@@ -1457,6 +1439,7 @@
   {
    "site": "tetr",
    "key": "b.mino.mobi/tetr",
+   "aliases": [],
    "url": "https://b.mino.mobi/tetr",
    "live": true,
    "lives_at": null,
@@ -1490,6 +1473,7 @@
   {
    "site": "mega.mino.mobi/bees",
    "key": "mega.mino.mobi/bees",
+   "aliases": [],
    "url": "https://mega.mino.mobi/bees",
    "live": true,
    "lives_at": null,
@@ -1523,6 +1507,7 @@
   {
    "site": "b.mino.mobi/groom",
    "key": "b.mino.mobi/groom",
+   "aliases": [],
    "url": "https://b.mino.mobi/groom",
    "live": true,
    "lives_at": null,
@@ -1556,6 +1541,7 @@
   {
    "site": "oneside",
    "key": "games.mino.mobi/oneside",
+   "aliases": [],
    "url": "https://games.mino.mobi/oneside",
    "live": true,
    "lives_at": null,
@@ -1584,11 +1570,12 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 51
+   "depth": 52
   },
   {
    "site": "naught",
    "key": "games.mino.mobi/naught",
+   "aliases": [],
    "url": "https://games.mino.mobi/naught",
    "live": true,
    "lives_at": null,
@@ -1622,6 +1609,7 @@
   {
    "site": "glass",
    "key": "photo.mino.mobi/glass",
+   "aliases": [],
    "url": "https://photo.mino.mobi/glass",
    "live": true,
    "lives_at": null,
@@ -1655,6 +1643,7 @@
   {
    "site": "b.mino.mobi/palm",
    "key": "b.mino.mobi/palm",
+   "aliases": [],
    "url": "https://b.mino.mobi/palm",
    "live": true,
    "lives_at": null,
@@ -1683,11 +1672,12 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 84
+   "depth": 85
   },
   {
    "site": "silk",
    "key": "silk.mino.mobi",
+   "aliases": [],
    "url": "https://silk.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -1721,6 +1711,7 @@
   {
    "site": "math.mino.mobi/prop",
    "key": "math.mino.mobi/prop",
+   "aliases": [],
    "url": "https://math.mino.mobi/prop",
    "live": true,
    "lives_at": null,
@@ -1740,20 +1731,21 @@
    "norvid_replies": 0,
    "norvid_quotes": 0,
    "norvid_reposts": 1,
-   "commits": 4,
-   "active_days": 1,
-   "span_days": 0,
-   "returns": 0,
-   "lines": 2570,
-   "pages": 1,
-   "tests": 0,
-   "instructions": false,
-   "own_host": false,
-   "depth": 33
+   "commits": null,
+   "active_days": null,
+   "span_days": null,
+   "returns": null,
+   "lines": null,
+   "pages": null,
+   "tests": null,
+   "instructions": null,
+   "own_host": null,
+   "depth": null
   },
   {
    "site": "hoop.mino.mobi/cylinder",
    "key": "hoop.mino.mobi/cylinder",
+   "aliases": [],
    "url": "https://hoop.mino.mobi/cylinder/",
    "live": false,
    "lives_at": null,
@@ -1787,6 +1779,7 @@
   {
    "site": "signal",
    "key": "rite.mino.mobi/signal",
+   "aliases": [],
    "url": "https://rite.mino.mobi/signal",
    "live": true,
    "lives_at": null,
@@ -1820,6 +1813,7 @@
   {
    "site": "empathy",
    "key": "empath.mino.mobi",
+   "aliases": [],
    "url": "https://empath.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -1848,11 +1842,12 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 73
+   "depth": 74
   },
   {
    "site": "swarmread",
    "key": "fluoddity.mino.mobi/read",
+   "aliases": [],
    "url": "https://fluoddity.mino.mobi/read",
    "live": true,
    "lives_at": null,
@@ -1886,6 +1881,7 @@
   {
    "site": "bismuth",
    "key": "bismuth.mino.mobi",
+   "aliases": [],
    "url": "https://bismuth.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -1919,6 +1915,7 @@
   {
    "site": "explore",
    "key": "photo.mino.mobi",
+   "aliases": [],
    "url": "https://photo.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -1952,6 +1949,7 @@
   {
    "site": "soil",
    "key": "g.mino.mobi/soil",
+   "aliases": [],
    "url": "https://g.mino.mobi/soil",
    "live": true,
    "lives_at": null,
@@ -1985,6 +1983,7 @@
   {
    "site": "bloom",
    "key": "photo.mino.mobi/bloom",
+   "aliases": [],
    "url": "https://photo.mino.mobi/bloom",
    "live": true,
    "lives_at": null,
@@ -2018,6 +2017,7 @@
   {
    "site": "spooky",
    "key": "rite.mino.mobi/spooky",
+   "aliases": [],
    "url": "https://rite.mino.mobi/spooky",
    "live": true,
    "lives_at": null,
@@ -2051,6 +2051,7 @@
   {
    "site": "tjs.mino.mobi/brut/period",
    "key": "tjs.mino.mobi/brut/period",
+   "aliases": [],
    "url": "https://tjs.mino.mobi/brut/period",
    "live": true,
    "lives_at": null,
@@ -2084,6 +2085,7 @@
   {
    "site": "econ",
    "key": "hoop.mino.mobi/econ",
+   "aliases": [],
    "url": "https://hoop.mino.mobi/econ",
    "live": true,
    "lives_at": null,
@@ -2117,6 +2119,7 @@
   {
    "site": "tape",
    "key": "tape.mino.mobi",
+   "aliases": [],
    "url": "https://tape.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -2145,11 +2148,12 @@
    "tests": 1,
    "instructions": true,
    "own_host": true,
-   "depth": 47
+   "depth": 48
   },
   {
    "site": "explorer",
    "key": "ns.mino.mobi/explorer",
+   "aliases": [],
    "url": "https://ns.mino.mobi/explorer",
    "live": true,
    "lives_at": null,
@@ -2183,6 +2187,7 @@
   {
    "site": "biome.mino.mobi/balance",
    "key": "biome.mino.mobi/balance",
+   "aliases": [],
    "url": "https://biome.mino.mobi/balance",
    "live": true,
    "lives_at": null,
@@ -2216,6 +2221,7 @@
   {
    "site": "io",
    "key": "io.mino.mobi",
+   "aliases": [],
    "url": "https://io.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -2249,6 +2255,7 @@
   {
    "site": "track",
    "key": "mino.mobi/track",
+   "aliases": [],
    "url": "https://mino.mobi/track",
    "live": true,
    "lives_at": null,
@@ -2282,6 +2289,7 @@
   {
    "site": "fractal",
    "key": "photo.mino.mobi/fractal",
+   "aliases": [],
    "url": "https://photo.mino.mobi/fractal",
    "live": true,
    "lives_at": null,
@@ -2315,6 +2323,7 @@
   {
    "site": "proofs",
    "key": "proofs.mino.mobi",
+   "aliases": [],
    "url": "https://proofs.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -2343,11 +2352,12 @@
    "tests": 8,
    "instructions": true,
    "own_host": true,
-   "depth": 85
+   "depth": 86
   },
   {
    "site": "ana.mino.mobi/fold",
    "key": "ana.mino.mobi/fold",
+   "aliases": [],
    "url": "https://ana.mino.mobi/fold",
    "live": true,
    "lives_at": null,
@@ -2381,6 +2391,7 @@
   {
    "site": "glitch",
    "key": "photo.mino.mobi/glitch",
+   "aliases": [],
    "url": "https://photo.mino.mobi/glitch",
    "live": true,
    "lives_at": null,
@@ -2414,6 +2425,7 @@
   {
    "site": "mega.mino.mobi/bees/play",
    "key": "mega.mino.mobi/bees/play",
+   "aliases": [],
    "url": "https://mega.mino.mobi/bees/play",
    "live": true,
    "lives_at": null,
@@ -2447,6 +2459,7 @@
   {
    "site": "o.mino.mobi",
    "key": "o.mino.mobi",
+   "aliases": [],
    "url": "https://o.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -2475,11 +2488,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 35
+   "depth": 36
   },
   {
    "site": "kata.mino.mobi/tentacle",
    "key": "kata.mino.mobi/tentacle",
+   "aliases": [],
    "url": "https://kata.mino.mobi/tentacle",
    "live": true,
    "lives_at": null,
@@ -2508,11 +2522,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 34
+   "depth": 35
   },
   {
    "site": "attractor bodies",
    "key": "studio.mino.mobi/avatar",
+   "aliases": [],
    "url": "https://studio.mino.mobi/avatar",
    "live": true,
    "lives_at": null,
@@ -2546,6 +2561,7 @@
   {
    "site": "spark",
    "key": "b.mino.mobi/spark",
+   "aliases": [],
    "url": "https://b.mino.mobi/spark",
    "live": true,
    "lives_at": null,
@@ -2574,11 +2590,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 56
+   "depth": 57
   },
   {
    "site": "mino.mobi/iceberg",
    "key": "mino.mobi/iceberg",
+   "aliases": [],
    "url": "https://mino.mobi/iceberg",
    "live": true,
    "lives_at": null,
@@ -2612,6 +2629,7 @@
   {
    "site": "swarm",
    "key": "tjs.mino.mobi/swarm",
+   "aliases": [],
    "url": "https://tjs.mino.mobi/swarm",
    "live": true,
    "lives_at": null,
@@ -2645,6 +2663,7 @@
   {
    "site": "sci.mino.mobi/sonar",
    "key": "sci.mino.mobi/sonar",
+   "aliases": [],
    "url": "https://sci.mino.mobi/sonar",
    "live": true,
    "lives_at": null,
@@ -2678,6 +2697,7 @@
   {
    "site": "games.mino.mobi/molt/ouro",
    "key": "games.mino.mobi/molt/ouro",
+   "aliases": [],
    "url": "https://games.mino.mobi/molt/ouro",
    "live": true,
    "lives_at": null,
@@ -2711,6 +2731,7 @@
   {
    "site": "cube",
    "key": "tjs.mino.mobi/cube",
+   "aliases": [],
    "url": "https://tjs.mino.mobi/cube",
    "live": true,
    "lives_at": null,
@@ -2744,6 +2765,7 @@
   {
    "site": "colour cycle",
    "key": "studio.mino.mobi/cycle",
+   "aliases": [],
    "url": "https://studio.mino.mobi/cycle",
    "live": true,
    "lives_at": null,
@@ -2772,11 +2794,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 82
+   "depth": 83
   },
   {
    "site": "games",
    "key": "games.mino.mobi",
+   "aliases": [],
    "url": "https://games.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -2805,11 +2828,12 @@
    "tests": 35,
    "instructions": true,
    "own_host": true,
-   "depth": 96
+   "depth": 97
   },
   {
    "site": "maestro.mino.mobi",
    "key": "maestro.mino.mobi",
+   "aliases": [],
    "url": "https://mino.mobi/maestro",
    "live": true,
    "lives_at": "mino.mobi/maestro",
@@ -2843,6 +2867,7 @@
   {
    "site": "clock.mino.mobi/emsim",
    "key": "clock.mino.mobi/emsim",
+   "aliases": [],
    "url": "https://g.mino.mobi/emsim",
    "live": true,
    "lives_at": "g.mino.mobi/emsim",
@@ -2876,6 +2901,7 @@
   {
    "site": "infill",
    "key": "tjs.mino.mobi/infill",
+   "aliases": [],
    "url": "https://tjs.mino.mobi/infill",
    "live": true,
    "lives_at": null,
@@ -2909,6 +2935,7 @@
   {
    "site": "ana.mino.mobi/habitat",
    "key": "ana.mino.mobi/habitat",
+   "aliases": [],
    "url": "https://ana.mino.mobi/habitat",
    "live": true,
    "lives_at": null,
@@ -2942,6 +2969,7 @@
   {
    "site": "geb",
    "key": "tjs.mino.mobi/geb",
+   "aliases": [],
    "url": "https://tjs.mino.mobi/geb",
    "live": true,
    "lives_at": null,
@@ -2975,6 +3003,7 @@
   {
    "site": "fifty",
    "key": "fifty.mino.mobi",
+   "aliases": [],
    "url": "https://fifty.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -3008,6 +3037,7 @@
   {
    "site": "ratchet",
    "key": "games.mino.mobi/ratchet",
+   "aliases": [],
    "url": "https://games.mino.mobi/ratchet",
    "live": true,
    "lives_at": null,
@@ -3036,11 +3066,12 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 70
+   "depth": 71
   },
   {
    "site": "tide.mino.mobi/ratchet",
    "key": "tide.mino.mobi/ratchet",
+   "aliases": [],
    "url": "https://tide.mino.mobi/ratchet",
    "live": true,
    "lives_at": null,
@@ -3074,9 +3105,10 @@
   {
    "site": "cards.mino.mobi/gem",
    "key": "cards.mino.mobi/gem",
-   "url": "https://mino.mobi/cards/games/gem",
+   "aliases": [],
+   "url": "https://cards.mino.mobi/collection/gem",
    "live": true,
-   "lives_at": "mino.mobi/cards/games/gem",
+   "lives_at": "cards.mino.mobi/collection/gem",
    "listed": false,
    "category": null,
    "heat": null,
@@ -3107,6 +3139,7 @@
   {
    "site": "anakata",
    "key": "games.mino.mobi/anakata",
+   "aliases": [],
    "url": "https://games.mino.mobi/anakata",
    "live": true,
    "lives_at": null,
@@ -3140,6 +3173,7 @@
   {
    "site": "foam4",
    "key": "games.mino.mobi/foam4",
+   "aliases": [],
    "url": "https://games.mino.mobi/foam4",
    "live": true,
    "lives_at": null,
@@ -3173,6 +3207,7 @@
   {
    "site": "poke.mino.mobi/qgol",
    "key": "poke.mino.mobi/qgol",
+   "aliases": [],
    "url": "https://poke.mino.mobi/qgol",
    "live": true,
    "lives_at": null,
@@ -3201,11 +3236,12 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 50
+   "depth": 51
   },
   {
    "site": "fold",
    "key": "fold.mino.mobi",
+   "aliases": [],
    "url": "https://fold.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -3239,6 +3275,7 @@
   {
    "site": "lab",
    "key": "mino.mobi",
+   "aliases": [],
    "url": "https://mino.mobi",
    "live": true,
    "lives_at": null,
@@ -3267,11 +3304,12 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 86
+   "depth": 87
   },
   {
    "site": "henderhead",
    "key": "henderhead.mino.mobi",
+   "aliases": [],
    "url": "https://henderhead.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -3300,11 +3338,12 @@
    "tests": 6,
    "instructions": true,
    "own_host": true,
-   "depth": 83
+   "depth": 84
   },
   {
    "site": "eigensite",
    "key": "mino.mobi/eigensite",
+   "aliases": [],
    "url": "https://mino.mobi/eigensite",
    "live": true,
    "lives_at": null,
@@ -3338,6 +3377,7 @@
   {
    "site": "continued fraction Fourier",
    "key": "henderhead.mino.mobi/cf",
+   "aliases": [],
    "url": "https://henderhead.mino.mobi/cf",
    "live": true,
    "lives_at": null,
@@ -3371,6 +3411,7 @@
   {
    "site": "grad",
    "key": "math.mino.mobi/grad",
+   "aliases": [],
    "url": "https://math.mino.mobi/grad",
    "live": true,
    "lives_at": null,
@@ -3390,20 +3431,21 @@
    "norvid_replies": 1,
    "norvid_quotes": 0,
    "norvid_reposts": 1,
-   "commits": 1,
-   "active_days": 1,
-   "span_days": 0,
-   "returns": 0,
-   "lines": 1351,
-   "pages": 1,
-   "tests": 1,
-   "instructions": true,
-   "own_host": false,
-   "depth": 30
+   "commits": null,
+   "active_days": null,
+   "span_days": null,
+   "returns": null,
+   "lines": null,
+   "pages": null,
+   "tests": null,
+   "instructions": null,
+   "own_host": null,
+   "depth": null
   },
   {
    "site": "fodder",
    "key": "rite.mino.mobi/fodder",
+   "aliases": [],
    "url": "https://rite.mino.mobi/fodder",
    "live": true,
    "lives_at": null,
@@ -3437,6 +3479,7 @@
   {
    "site": "ana.mino.mobi/mandelbract",
    "key": "ana.mino.mobi/mandelbract",
+   "aliases": [],
    "url": "https://ana.mino.mobi/mandelbract",
    "live": true,
    "lives_at": null,
@@ -3470,6 +3513,7 @@
   {
    "site": "four.mino.mobi/papers/p1/v1/paper",
    "key": "four.mino.mobi/papers/p1/v1/paper",
+   "aliases": [],
    "url": "https://four.mino.mobi/papers/p1/v1/paper",
    "live": true,
    "lives_at": null,
@@ -3503,6 +3547,7 @@
   {
    "site": "ana.mino.mobi/hilbert",
    "key": "ana.mino.mobi/hilbert",
+   "aliases": [],
    "url": "https://ana.mino.mobi/hilbert",
    "live": true,
    "lives_at": null,
@@ -3536,6 +3581,7 @@
   {
    "site": "math.mino.mobi/temperley-lieb",
    "key": "math.mino.mobi/temperley-lieb",
+   "aliases": [],
    "url": "https://math.mino.mobi/temperley-lieb",
    "live": true,
    "lives_at": null,
@@ -3555,20 +3601,21 @@
    "norvid_replies": 0,
    "norvid_quotes": 0,
    "norvid_reposts": 0,
-   "commits": 8,
-   "active_days": 1,
-   "span_days": 0,
-   "returns": 0,
-   "lines": 1572,
-   "pages": 1,
-   "tests": 0,
-   "instructions": false,
-   "own_host": false,
-   "depth": 33
+   "commits": null,
+   "active_days": null,
+   "span_days": null,
+   "returns": null,
+   "lines": null,
+   "pages": null,
+   "tests": null,
+   "instructions": null,
+   "own_host": null,
+   "depth": null
   },
   {
    "site": "silk.mino.mobi/word",
    "key": "silk.mino.mobi/word",
+   "aliases": [],
    "url": "https://silk.mino.mobi/word",
    "live": true,
    "lives_at": null,
@@ -3602,6 +3649,7 @@
   {
    "site": "human",
    "key": "human.mino.mobi",
+   "aliases": [],
    "url": "https://human.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -3635,6 +3683,7 @@
   {
    "site": "kata.mino.mobi/brut4",
    "key": "kata.mino.mobi/brut4",
+   "aliases": [],
    "url": "https://kata.mino.mobi/brut4",
    "live": true,
    "lives_at": null,
@@ -3668,6 +3717,7 @@
   {
    "site": "twelve",
    "key": "games.mino.mobi/twelve",
+   "aliases": [],
    "url": "https://games.mino.mobi/twelve",
    "live": true,
    "lives_at": null,
@@ -3696,11 +3746,12 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 59
+   "depth": 60
   },
   {
    "site": "ziggurat",
    "key": "games.mino.mobi/ziggurat",
+   "aliases": [],
    "url": "https://games.mino.mobi/ziggurat",
    "live": true,
    "lives_at": null,
@@ -3734,6 +3785,7 @@
   {
    "site": "games.mino.mobi/iris4",
    "key": "games.mino.mobi/iris4",
+   "aliases": [],
    "url": "https://four.mino.mobi/iris",
    "live": true,
    "lives_at": "four.mino.mobi/iris",
@@ -3767,6 +3819,7 @@
   {
    "site": "read.mino.mobi/pendragon",
    "key": "read.mino.mobi/pendragon",
+   "aliases": [],
    "url": "https://read.mino.mobi/pendragon",
    "live": true,
    "lives_at": null,
@@ -3800,6 +3853,7 @@
   {
    "site": "redact",
    "key": "rite.mino.mobi/redact",
+   "aliases": [],
    "url": "https://rite.mino.mobi/redact",
    "live": true,
    "lives_at": null,
@@ -3833,6 +3887,7 @@
   {
    "site": "g.mino.mobi/garden/breed",
    "key": "g.mino.mobi/garden/breed",
+   "aliases": [],
    "url": "https://g.mino.mobi/garden/breed",
    "live": true,
    "lives_at": null,
@@ -3866,6 +3921,7 @@
   {
    "site": "swarmtext",
    "key": "fluoddity.mino.mobi/text",
+   "aliases": [],
    "url": "https://fluoddity.mino.mobi/text",
    "live": true,
    "lives_at": null,
@@ -3899,6 +3955,7 @@
   {
    "site": "aub",
    "key": "aub.mino.mobi",
+   "aliases": [],
    "url": "https://aub.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -3927,11 +3984,12 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 75
+   "depth": 76
   },
   {
    "site": "poke.mino.mobi/mimic",
    "key": "poke.mino.mobi/mimic",
+   "aliases": [],
    "url": "https://poke.mino.mobi/mimic",
    "live": true,
    "lives_at": null,
@@ -3965,6 +4023,7 @@
   {
    "site": "mood",
    "key": "b.mino.mobi/mood",
+   "aliases": [],
    "url": "https://b.mino.mobi/mood",
    "live": true,
    "lives_at": null,
@@ -3996,41 +4055,9 @@
    "depth": 30
   },
   {
-   "site": "breeder",
-   "key": "fluoddity.mino.mobi/breed.html",
-   "url": "https://fluoddity.mino.mobi/breed",
-   "live": true,
-   "lives_at": "fluoddity.mino.mobi/breed",
-   "listed": true,
-   "category": "games",
-   "heat": "warm",
-   "first_post": "2026-05-28",
-   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mmwymouhu22q",
-   "your_posts": 2,
-   "crowd": 2,
-   "crowd_best": 2,
-   "likes": 15,
-   "reposts": 1,
-   "replies": 2,
-   "quotes": 0,
-   "norvid_likes": 0,
-   "norvid_replies": 0,
-   "norvid_quotes": 0,
-   "norvid_reposts": 1,
-   "commits": 10,
-   "active_days": 4,
-   "span_days": 5,
-   "returns": 0,
-   "lines": 552,
-   "pages": 0,
-   "tests": 0,
-   "instructions": false,
-   "own_host": false,
-   "depth": 47
-  },
-  {
    "site": "g.mino.mobi/garden/metrics",
    "key": "g.mino.mobi/garden/metrics",
+   "aliases": [],
    "url": "https://g.mino.mobi/garden/metrics",
    "live": true,
    "lives_at": null,
@@ -4064,6 +4091,7 @@
   {
    "site": "fluoddity.mino.mobi/hot",
    "key": "fluoddity.mino.mobi/hot",
+   "aliases": [],
    "url": "https://fluoddity.mino.mobi/hot",
    "live": true,
    "lives_at": null,
@@ -4097,6 +4125,7 @@
   {
    "site": "rind.mino.mobi/foamview",
    "key": "rind.mino.mobi/foamview",
+   "aliases": [],
    "url": "https://rind.mino.mobi/foamview",
    "live": true,
    "lives_at": null,
@@ -4130,6 +4159,7 @@
   {
    "site": "ecumene",
    "key": "games.mino.mobi/ecumene",
+   "aliases": [],
    "url": "https://games.mino.mobi/ecumene",
    "live": true,
    "lives_at": null,
@@ -4163,6 +4193,7 @@
   {
    "site": "foam",
    "key": "foam.mino.mobi",
+   "aliases": [],
    "url": "https://foam.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -4191,11 +4222,12 @@
    "tests": 3,
    "instructions": true,
    "own_host": true,
-   "depth": 79
+   "depth": 80
   },
   {
    "site": "lens",
    "key": "photo.mino.mobi/lens",
+   "aliases": [],
    "url": "https://photo.mino.mobi/lens",
    "live": true,
    "lives_at": null,
@@ -4229,6 +4261,7 @@
   {
    "site": "jev",
    "key": "mega.mino.mobi/jev",
+   "aliases": [],
    "url": "https://mega.mino.mobi/jev",
    "live": true,
    "lives_at": null,
@@ -4257,11 +4290,12 @@
    "tests": 9,
    "instructions": true,
    "own_host": false,
-   "depth": 81
+   "depth": 82
   },
   {
    "site": "foam.mino.mobi/dungeon/crawl",
    "key": "foam.mino.mobi/dungeon/crawl",
+   "aliases": [],
    "url": "https://foam.mino.mobi/dungeon/crawl",
    "live": true,
    "lives_at": null,
@@ -4295,6 +4329,7 @@
   {
    "site": "grown",
    "key": "studio.mino.mobi/grown",
+   "aliases": [],
    "url": "https://studio.mino.mobi/grown",
    "live": true,
    "lives_at": null,
@@ -4323,23 +4358,26 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 46
+   "depth": 47
   },
   {
-   "site": "war.mino.mobi/ink",
-   "key": "war.mino.mobi/ink",
+   "site": "ink",
+   "key": "mino.mobi/wars/ink",
+   "aliases": [
+    "war.mino.mobi/ink"
+   ],
    "url": "https://war.mino.mobi/ink",
    "live": true,
-   "lives_at": null,
-   "listed": false,
-   "category": null,
-   "heat": null,
+   "lives_at": "war.mino.mobi/ink",
+   "listed": true,
+   "category": "data",
+   "heat": "hot",
    "first_post": "2026-06-22",
    "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3movouwd37c2t",
-   "your_posts": 3,
+   "your_posts": 4,
    "crowd": 1.89,
    "crowd_best": 1.89,
-   "likes": 32,
+   "likes": 34,
    "reposts": 3,
    "replies": 7,
    "quotes": 3,
@@ -4361,6 +4399,7 @@
   {
    "site": "read.mino.mobi",
    "key": "read.mino.mobi",
+   "aliases": [],
    "url": "https://read.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -4394,6 +4433,7 @@
   {
    "site": "kata.mino.mobi/amoeba",
    "key": "kata.mino.mobi/amoeba",
+   "aliases": [],
    "url": "https://kata.mino.mobi/amoeba",
    "live": true,
    "lives_at": null,
@@ -4427,6 +4467,7 @@
   {
    "site": "fluoddity.mino.mobi/torus",
    "key": "fluoddity.mino.mobi/torus",
+   "aliases": [],
    "url": "https://fluoddity.mino.mobi/torus",
    "live": true,
    "lives_at": null,
@@ -4446,26 +4487,29 @@
    "norvid_replies": 0,
    "norvid_quotes": 1,
    "norvid_reposts": 2,
-   "commits": 5,
+   "commits": 8,
    "active_days": 3,
-   "span_days": 111,
-   "returns": 2,
-   "lines": 1827,
-   "pages": 2,
+   "span_days": 4,
+   "returns": 0,
+   "lines": 509,
+   "pages": 0,
    "tests": 0,
-   "instructions": true,
+   "instructions": false,
    "own_host": false,
-   "depth": 72
+   "depth": 44
   },
   {
-   "site": "games.mino.mobi/lumen4",
-   "key": "games.mino.mobi/lumen4",
+   "site": "lumen4",
+   "key": "four.mino.mobi/lumen",
+   "aliases": [
+    "games.mino.mobi/lumen4"
+   ],
    "url": "https://four.mino.mobi/lumen",
    "live": true,
-   "lives_at": "four.mino.mobi/lumen",
-   "listed": false,
-   "category": null,
-   "heat": null,
+   "lives_at": null,
+   "listed": true,
+   "category": "data",
+   "heat": "warm",
    "first_post": "2026-10-24",
    "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3myltxatxg22n",
    "your_posts": 1,
@@ -4491,77 +4535,14 @@
    "depth": 50
   },
   {
-   "site": "lumen4",
-   "key": "four.mino.mobi/lumen",
-   "url": "https://four.mino.mobi/lumen",
-   "live": true,
-   "lives_at": null,
-   "listed": true,
-   "category": "data",
-   "heat": "warm",
-   "first_post": "2026-10-24",
-   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3myltxatxg22n",
-   "your_posts": 1,
-   "crowd": 1.83,
-   "crowd_best": 1.83,
-   "likes": 22,
-   "reposts": 3,
-   "replies": 3,
-   "quotes": 0,
-   "norvid_likes": 0,
-   "norvid_replies": 0,
-   "norvid_quotes": 0,
-   "norvid_reposts": 0,
-   "commits": 1,
-   "active_days": 1,
-   "span_days": 0,
-   "returns": 0,
-   "lines": 807,
-   "pages": 1,
-   "tests": 1,
-   "instructions": false,
-   "own_host": false,
-   "depth": 28
-  },
-  {
-   "site": "math.mino.mobi/cohomology",
-   "key": "math.mino.mobi/cohomology",
-   "url": "https://math.mino.mobi/cohomology",
-   "live": true,
-   "lives_at": null,
-   "listed": false,
-   "category": null,
-   "heat": null,
-   "first_post": "2026-07-28",
-   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mrokthiybv2v",
-   "your_posts": 1,
-   "crowd": 1.82,
-   "crowd_best": 1.82,
-   "likes": 20,
-   "reposts": 2,
-   "replies": 1,
-   "quotes": 0,
-   "norvid_likes": 0,
-   "norvid_replies": 0,
-   "norvid_quotes": 0,
-   "norvid_reposts": 0,
-   "commits": 1,
-   "active_days": 1,
-   "span_days": 0,
-   "returns": 0,
-   "lines": 2993,
-   "pages": 1,
-   "tests": 1,
-   "instructions": false,
-   "own_host": false,
-   "depth": 34
-  },
-  {
    "site": "cohomology",
    "key": "mino.mobi/cohomology",
-   "url": "https://mino.mobi/cohomology",
+   "aliases": [
+    "math.mino.mobi/cohomology"
+   ],
+   "url": "https://math.mino.mobi/cohomology",
    "live": true,
-   "lives_at": null,
+   "lives_at": "math.mino.mobi/cohomology",
    "listed": true,
    "category": "data",
    "heat": "hot",
@@ -4592,6 +4573,7 @@
   {
    "site": "bismuth.mino.mobi/lab",
    "key": "bismuth.mino.mobi/lab",
+   "aliases": [],
    "url": "https://bismuth.mino.mobi/lab",
    "live": true,
    "lives_at": null,
@@ -4611,20 +4593,21 @@
    "norvid_replies": 0,
    "norvid_quotes": 3,
    "norvid_reposts": 2,
-   "commits": 369,
-   "active_days": 44,
-   "span_days": 102,
+   "commits": 13,
+   "active_days": 4,
+   "span_days": 3,
    "returns": 0,
-   "lines": 107194,
-   "pages": 124,
+   "lines": 334,
+   "pages": 0,
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 86
+   "depth": 53
   },
   {
    "site": "sci.mino.mobi/mri/kspace",
    "key": "sci.mino.mobi/mri/kspace",
+   "aliases": [],
    "url": "https://sci.mino.mobi/mri/kspace",
    "live": true,
    "lives_at": null,
@@ -4658,6 +4641,7 @@
   {
    "site": "periodic-table",
    "key": "fin.mino.mobi/elements",
+   "aliases": [],
    "url": "https://fin.mino.mobi/elements",
    "live": true,
    "lives_at": null,
@@ -4691,6 +4675,7 @@
   {
    "site": "g.mino.mobi/syllis",
    "key": "g.mino.mobi/syllis",
+   "aliases": [],
    "url": "https://g.mino.mobi/syllis",
    "live": true,
    "lives_at": null,
@@ -4724,6 +4709,7 @@
   {
    "site": "fable.mino.mobi/drift",
    "key": "fable.mino.mobi/drift",
+   "aliases": [],
    "url": "https://fable.mino.mobi/drift",
    "live": true,
    "lives_at": null,
@@ -4752,11 +4738,12 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 24
+   "depth": 25
   },
   {
    "site": "miniphim.mino.mobi/dice/4d",
    "key": "miniphim.mino.mobi/dice/4d",
+   "aliases": [],
    "url": "https://miniphim.minomobi.com/dice/4d",
    "live": true,
    "lives_at": "miniphim.minomobi.com/dice/4d",
@@ -4790,6 +4777,7 @@
   {
    "site": "golf",
    "key": "duck.mino.mobi/golf",
+   "aliases": [],
    "url": "https://duck.mino.mobi/golf",
    "live": true,
    "lives_at": null,
@@ -4821,47 +4809,89 @@
    "depth": 23
   },
   {
-   "site": "yapchat.mino.mobi",
-   "key": "yapchat.mino.mobi",
+   "site": "airchat",
+   "key": "airchat.mino.mobi",
+   "aliases": [
+    "yapchat.mino.mobi"
+   ],
    "url": "https://yapchat.mino.mobi",
    "live": true,
-   "lives_at": null,
-   "listed": false,
-   "category": null,
-   "heat": null,
+   "lives_at": "yapchat.mino.mobi",
+   "listed": true,
+   "category": "bluesky",
+   "heat": "hot",
    "first_post": "2026-05-20",
    "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mmd2aqjwos2k",
-   "your_posts": 3,
+   "your_posts": 6,
    "crowd": 1.71,
    "crowd_best": 1.71,
-   "likes": 15,
+   "likes": 21,
    "reposts": 3,
-   "replies": 6,
+   "replies": 7,
    "quotes": 3,
-   "norvid_likes": 5,
-   "norvid_replies": 5,
-   "norvid_quotes": 0,
-   "norvid_reposts": 0,
-   "commits": null,
-   "active_days": null,
-   "span_days": null,
-   "returns": null,
-   "lines": null,
-   "pages": null,
-   "tests": null,
-   "instructions": null,
-   "own_host": null,
-   "depth": null
+   "norvid_likes": 19,
+   "norvid_replies": 22,
+   "norvid_quotes": 5,
+   "norvid_reposts": 3,
+   "commits": 28,
+   "active_days": 4,
+   "span_days": 67,
+   "returns": 1,
+   "lines": 5704,
+   "pages": 1,
+   "tests": 0,
+   "instructions": true,
+   "own_host": true,
+   "depth": 79
   },
   {
-   "site": "glass.mino.mobi",
-   "key": "glass.mino.mobi",
-   "url": "https://glass.mino.mobi",
+   "site": "pac",
+   "key": "torus.mino.mobi/pac",
+   "aliases": [
+    "clock.mino.mobi/pac"
+   ],
+   "url": "https://torus.mino.mobi/pac",
    "live": true,
    "lives_at": null,
-   "listed": false,
-   "category": null,
-   "heat": null,
+   "listed": true,
+   "category": "games",
+   "heat": "hot",
+   "first_post": "2026-04-01",
+   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mihjdq6hi22q",
+   "your_posts": 3,
+   "crowd": 1.71,
+   "crowd_best": 4.43,
+   "likes": 44,
+   "reposts": 5,
+   "replies": 9,
+   "quotes": 2,
+   "norvid_likes": 6,
+   "norvid_replies": 2,
+   "norvid_quotes": 1,
+   "norvid_reposts": 2,
+   "commits": 18,
+   "active_days": 2,
+   "span_days": 1,
+   "returns": 0,
+   "lines": 2595,
+   "pages": 1,
+   "tests": 0,
+   "instructions": false,
+   "own_host": false,
+   "depth": 49
+  },
+  {
+   "site": "labglass",
+   "key": "mino.mobi/labglass",
+   "aliases": [
+    "glass.mino.mobi"
+   ],
+   "url": "https://glass.mino.mobi",
+   "live": true,
+   "lives_at": "glass.mino.mobi",
+   "listed": true,
+   "category": "tools",
+   "heat": "cold",
    "first_post": "2026-02-26",
    "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mfrtdduocs22",
    "your_posts": 2,
@@ -4887,44 +4917,12 @@
    "depth": 83
   },
   {
-   "site": "clock.mino.mobi/pac",
-   "key": "clock.mino.mobi/pac",
-   "url": "https://torus.mino.mobi/pac",
-   "live": true,
-   "lives_at": "torus.mino.mobi/pac",
-   "listed": false,
-   "category": null,
-   "heat": null,
-   "first_post": "2026-04-01",
-   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mihjdq6hi22q",
-   "your_posts": 2,
-   "crowd": 1.71,
-   "crowd_best": 4.43,
-   "likes": 43,
-   "reposts": 5,
-   "replies": 8,
-   "quotes": 2,
-   "norvid_likes": 5,
-   "norvid_replies": 2,
-   "norvid_quotes": 0,
-   "norvid_reposts": 2,
-   "commits": 18,
-   "active_days": 2,
-   "span_days": 1,
-   "returns": 0,
-   "lines": 2595,
-   "pages": 1,
-   "tests": 0,
-   "instructions": false,
-   "own_host": false,
-   "depth": 49
-  },
-  {
    "site": "cards.mino.mobi/yum",
    "key": "cards.mino.mobi/yum",
-   "url": "https://mino.mobi/cards/games/yum",
+   "aliases": [],
+   "url": "https://cards.mino.mobi/games/yum",
    "live": true,
-   "lives_at": "mino.mobi/cards/games/yum",
+   "lives_at": "cards.mino.mobi/games/yum",
    "listed": false,
    "category": null,
    "heat": null,
@@ -4955,6 +4953,7 @@
   {
    "site": "scope",
    "key": "g.mino.mobi/scope",
+   "aliases": [],
    "url": "https://g.mino.mobi/scope",
    "live": true,
    "lives_at": null,
@@ -4986,41 +4985,9 @@
    "depth": null
   },
   {
-   "site": "labglass",
-   "key": "mino.mobi/labglass",
-   "url": "https://mino.mobi/labglass",
-   "live": true,
-   "lives_at": null,
-   "listed": true,
-   "category": "tools",
-   "heat": "cold",
-   "first_post": "2026-02-26",
-   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mfrtdduocs22",
-   "your_posts": 1,
-   "crowd": 1.71,
-   "crowd_best": 1.71,
-   "likes": 12,
-   "reposts": 0,
-   "replies": 1,
-   "quotes": 4,
-   "norvid_likes": 2,
-   "norvid_replies": 1,
-   "norvid_quotes": 0,
-   "norvid_reposts": 0,
-   "commits": 28,
-   "active_days": 5,
-   "span_days": 150,
-   "returns": 2,
-   "lines": 7261,
-   "pages": 1,
-   "tests": 0,
-   "instructions": true,
-   "own_host": true,
-   "depth": 83
-  },
-  {
    "site": "kata.mino.mobi/phase",
    "key": "kata.mino.mobi/phase",
+   "aliases": [],
    "url": "https://kata.mino.mobi/phase",
    "live": true,
    "lives_at": null,
@@ -5054,6 +5021,7 @@
   {
    "site": "kata.mino.mobi/house",
    "key": "kata.mino.mobi/house",
+   "aliases": [],
    "url": "https://kata.mino.mobi/house",
    "live": true,
    "lives_at": null,
@@ -5087,6 +5055,7 @@
   {
    "site": "farm",
    "key": "farm.mino.mobi",
+   "aliases": [],
    "url": "https://farm.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -5115,11 +5084,12 @@
    "tests": 10,
    "instructions": true,
    "own_host": true,
-   "depth": 71
+   "depth": 72
   },
   {
    "site": "arena",
    "key": "os.mino.mobi/arena/race-01",
+   "aliases": [],
    "url": "https://os.mino.mobi/arena/race-01",
    "live": true,
    "lives_at": null,
@@ -5153,6 +5123,7 @@
   {
    "site": "descending",
    "key": "studio.mino.mobi/descending",
+   "aliases": [],
    "url": "https://studio.mino.mobi/descending",
    "live": true,
    "lives_at": null,
@@ -5186,6 +5157,7 @@
   {
    "site": "basket",
    "key": "g.mino.mobi/basket",
+   "aliases": [],
    "url": "https://g.mino.mobi/basket",
    "live": true,
    "lives_at": null,
@@ -5219,6 +5191,7 @@
   {
    "site": "name",
    "key": "rite.mino.mobi/name",
+   "aliases": [],
    "url": "https://rite.mino.mobi/name",
    "live": true,
    "lives_at": null,
@@ -5252,6 +5225,7 @@
   {
    "site": "descent",
    "key": "mino.mobi/descent",
+   "aliases": [],
    "url": "https://mino.mobi/descent",
    "live": true,
    "lives_at": null,
@@ -5280,11 +5254,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 24
+   "depth": 25
   },
   {
    "site": "tjs.mino.mobi/orb/build",
    "key": "tjs.mino.mobi/orb/build",
+   "aliases": [],
    "url": "https://tjs.mino.mobi/orb/build",
    "live": true,
    "lives_at": null,
@@ -5318,6 +5293,7 @@
   {
    "site": "squares",
    "key": "b.mino.mobi/squares",
+   "aliases": [],
    "url": "https://b.mino.mobi/squares",
    "live": true,
    "lives_at": null,
@@ -5346,11 +5322,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 70
+   "depth": 71
   },
   {
    "site": "ink",
    "key": "ink.mino.mobi",
+   "aliases": [],
    "url": "https://ink.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -5379,11 +5356,12 @@
    "tests": 2,
    "instructions": true,
    "own_host": true,
-   "depth": 74
+   "depth": 75
   },
   {
    "site": "kata.mino.mobi/cad4",
    "key": "kata.mino.mobi/cad4",
+   "aliases": [],
    "url": "https://kata.mino.mobi/cad4",
    "live": true,
    "lives_at": null,
@@ -5412,11 +5390,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 64
+   "depth": 65
   },
   {
    "site": "paint",
    "key": "mino.mobi/paint",
+   "aliases": [],
    "url": "https://mino.mobi/paint",
    "live": true,
    "lives_at": null,
@@ -5450,6 +5429,7 @@
   {
    "site": "judgment",
    "key": "judge.mino.mobi",
+   "aliases": [],
    "url": "https://judge.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -5469,11 +5449,11 @@
    "norvid_replies": 0,
    "norvid_quotes": 0,
    "norvid_reposts": 0,
-   "commits": 14,
+   "commits": 15,
    "active_days": 2,
    "span_days": 1,
    "returns": 0,
-   "lines": 22064,
+   "lines": 37959,
    "pages": 8,
    "tests": 0,
    "instructions": true,
@@ -5483,6 +5463,7 @@
   {
    "site": "heilbronn",
    "key": "mino.mobi/heilbronn",
+   "aliases": [],
    "url": "https://mino.mobi/heilbronn",
    "live": true,
    "lives_at": null,
@@ -5516,6 +5497,7 @@
   {
    "site": "atmosphere",
    "key": "b.mino.mobi",
+   "aliases": [],
    "url": "https://b.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -5549,6 +5531,7 @@
   {
    "site": "hoop.mino.mobi/foamview",
    "key": "hoop.mino.mobi/foamview",
+   "aliases": [],
    "url": "https://hoop.mino.mobi/foamview/",
    "live": false,
    "lives_at": null,
@@ -5582,6 +5565,7 @@
   {
    "site": "ana.mino.mobi/johnson",
    "key": "ana.mino.mobi/johnson",
+   "aliases": [],
    "url": "https://ana.mino.mobi/johnson",
    "live": true,
    "lives_at": null,
@@ -5615,6 +5599,7 @@
   {
    "site": "kata.mino.mobi/papers/r1/paper",
    "key": "kata.mino.mobi/papers/r1/paper",
+   "aliases": [],
    "url": "https://kata.mino.mobi/papers/r1/paper",
    "live": true,
    "lives_at": null,
@@ -5648,6 +5633,7 @@
   {
    "site": "ana.mino.mobi/fly",
    "key": "ana.mino.mobi/fly",
+   "aliases": [],
    "url": "https://ana.mino.mobi/fly",
    "live": true,
    "lives_at": null,
@@ -5681,6 +5667,7 @@
   {
    "site": "bucky",
    "key": "games.mino.mobi/bucky",
+   "aliases": [],
    "url": "https://games.mino.mobi/bucky",
    "live": true,
    "lives_at": null,
@@ -5714,6 +5701,7 @@
   {
    "site": "poll.mino.mobi/v/64099101-56bb-4e39-bb37-733184ee3502",
    "key": "poll.mino.mobi/v/64099101-56bb-4e39-bb37-733184ee3502",
+   "aliases": [],
    "url": "https://poll.mino.mobi/v/64099101-56bb-4e39-bb37-733184ee3502",
    "live": true,
    "lives_at": null,
@@ -5747,6 +5735,7 @@
   {
    "site": "poll.mino.mobi/poll/64099101-56bb-4e39-bb37-733184ee3502",
    "key": "poll.mino.mobi/poll/64099101-56bb-4e39-bb37-733184ee3502",
+   "aliases": [],
    "url": "https://poll.mino.mobi/poll/64099101-56bb-4e39-bb37-733184ee3502",
    "live": true,
    "lives_at": null,
@@ -5780,6 +5769,7 @@
   {
    "site": "katabasis",
    "key": "games.mino.mobi/katabasis",
+   "aliases": [],
    "url": "https://games.mino.mobi/katabasis",
    "live": true,
    "lives_at": null,
@@ -5813,6 +5803,7 @@
   {
    "site": "four.mino.mobi/fusion",
    "key": "four.mino.mobi/fusion",
+   "aliases": [],
    "url": "https://four.mino.mobi/fusion",
    "live": true,
    "lives_at": null,
@@ -5841,11 +5832,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 71
+   "depth": 72
   },
   {
    "site": "proofs.mino.mobi/riemann/learn",
    "key": "proofs.mino.mobi/riemann/learn",
+   "aliases": [],
    "url": "https://proofs.mino.mobi/riemann/learn",
    "live": true,
    "lives_at": null,
@@ -5874,11 +5866,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 61
+   "depth": 62
   },
   {
    "site": "dragon",
    "key": "tjs.mino.mobi/dragon",
+   "aliases": [],
    "url": "https://tjs.mino.mobi/dragon",
    "live": true,
    "lives_at": null,
@@ -5912,6 +5905,7 @@
   {
    "site": "math.mino.mobi/aztec",
    "key": "math.mino.mobi/aztec",
+   "aliases": [],
    "url": "https://math.mino.mobi/aztec",
    "live": true,
    "lives_at": null,
@@ -5931,20 +5925,21 @@
    "norvid_replies": 0,
    "norvid_quotes": 0,
    "norvid_reposts": 0,
-   "commits": 3,
-   "active_days": 1,
-   "span_days": 0,
-   "returns": 0,
-   "lines": 548,
-   "pages": 1,
-   "tests": 0,
-   "instructions": false,
-   "own_host": false,
-   "depth": 24
+   "commits": null,
+   "active_days": null,
+   "span_days": null,
+   "returns": null,
+   "lines": null,
+   "pages": null,
+   "tests": null,
+   "instructions": null,
+   "own_host": null,
+   "depth": null
   },
   {
    "site": "gacha",
    "key": "biome.mino.mobi/gacha",
+   "aliases": [],
    "url": "https://biome.mino.mobi/gacha",
    "live": true,
    "lives_at": null,
@@ -5978,6 +5973,7 @@
   {
    "site": "ar.mino.mobi/crystal",
    "key": "ar.mino.mobi/crystal",
+   "aliases": [],
    "url": "https://ar.mino.mobi/crystal",
    "live": true,
    "lives_at": null,
@@ -6011,6 +6007,7 @@
   {
    "site": "fable.mino.mobi/forge",
    "key": "fable.mino.mobi/forge",
+   "aliases": [],
    "url": "https://fable.mino.mobi/forge",
    "live": true,
    "lives_at": null,
@@ -6044,6 +6041,7 @@
   {
    "site": "biome.mino.mobi/cycles",
    "key": "biome.mino.mobi/cycles",
+   "aliases": [],
    "url": "https://biome.mino.mobi/cycles",
    "live": true,
    "lives_at": null,
@@ -6077,6 +6075,7 @@
   {
    "site": "splice",
    "key": "splice.mino.mobi",
+   "aliases": [],
    "url": "https://splice.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -6105,44 +6104,12 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 76
-  },
-  {
-   "site": "bakery",
-   "key": "bake.mino.mobi",
-   "url": "https://bake.mino.mobi",
-   "live": true,
-   "lives_at": null,
-   "listed": true,
-   "category": "tools",
-   "heat": "cold",
-   "first_post": "2026-04-15",
-   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mjj6krf7as2v",
-   "your_posts": 3,
-   "crowd": 1.43,
-   "crowd_best": 1.43,
-   "likes": 15,
-   "reposts": 0,
-   "replies": 3,
-   "quotes": 0,
-   "norvid_likes": 3,
-   "norvid_replies": 2,
-   "norvid_quotes": 0,
-   "norvid_reposts": 0,
-   "commits": 27,
-   "active_days": 8,
-   "span_days": 155,
-   "returns": 3,
-   "lines": 6571,
-   "pages": 1,
-   "tests": 0,
-   "instructions": true,
-   "own_host": true,
-   "depth": 84
+   "depth": 77
   },
   {
    "site": "accretion",
    "key": "studio.mino.mobi/accretion",
+   "aliases": [],
    "url": "https://studio.mino.mobi/accretion",
    "live": true,
    "lives_at": null,
@@ -6176,6 +6143,7 @@
   {
    "site": "clock.mino.mobi/scape",
    "key": "clock.mino.mobi/scape",
+   "aliases": [],
    "url": "https://mino.mobi/scape",
    "live": true,
    "lives_at": "mino.mobi/scape",
@@ -6209,6 +6177,7 @@
   {
    "site": "coin",
    "key": "b.mino.mobi/coin",
+   "aliases": [],
    "url": "https://b.mino.mobi/coin",
    "live": true,
    "lives_at": null,
@@ -6237,11 +6206,12 @@
    "tests": 2,
    "instructions": false,
    "own_host": false,
-   "depth": 62
+   "depth": 63
   },
   {
    "site": "miniphim",
    "key": "miniphim.mino.mobi",
+   "aliases": [],
    "url": "https://miniphim.minomobi.com",
    "live": true,
    "lives_at": "miniphim.minomobi.com",
@@ -6270,11 +6240,12 @@
    "tests": 6,
    "instructions": true,
    "own_host": true,
-   "depth": 75
+   "depth": 76
   },
   {
    "site": "yarrow",
    "key": "g.mino.mobi/yarrow",
+   "aliases": [],
    "url": "https://g.mino.mobi/yarrow",
    "live": true,
    "lives_at": null,
@@ -6308,6 +6279,7 @@
   {
    "site": "duck",
    "key": "duck.mino.mobi",
+   "aliases": [],
    "url": "https://duck.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -6336,11 +6308,12 @@
    "tests": 4,
    "instructions": true,
    "own_host": true,
-   "depth": 84
+   "depth": 85
   },
   {
    "site": "feedgen",
    "key": "b.mino.mobi/feedgen",
+   "aliases": [],
    "url": "https://b.mino.mobi/feedgen",
    "live": true,
    "lives_at": null,
@@ -6369,11 +6342,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 76
+   "depth": 77
   },
   {
    "site": "one coast",
    "key": "games.mino.mobi/onecoast",
+   "aliases": [],
    "url": "https://games.mino.mobi/onecoast",
    "live": true,
    "lives_at": null,
@@ -6407,6 +6381,7 @@
   {
    "site": "miniphim.mino.mobi/rhizome",
    "key": "miniphim.mino.mobi/rhizome",
+   "aliases": [],
    "url": "https://miniphim.minomobi.com/rhizome",
    "live": true,
    "lives_at": "miniphim.minomobi.com/rhizome",
@@ -6440,6 +6415,7 @@
   {
    "site": "clef",
    "key": "clef.mino.mobi",
+   "aliases": [],
    "url": "https://clef.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -6468,11 +6444,12 @@
    "tests": 1,
    "instructions": true,
    "own_host": true,
-   "depth": 85
+   "depth": 86
   },
   {
    "site": "cards.mino.mobi/collection/techtree",
    "key": "cards.mino.mobi/collection/techtree",
+   "aliases": [],
    "url": "https://cards.mino.mobi/collection/techtree",
    "live": true,
    "lives_at": null,
@@ -6506,6 +6483,7 @@
   {
    "site": "atlas",
    "key": "rite.mino.mobi/atlas",
+   "aliases": [],
    "url": "https://rite.mino.mobi/atlas",
    "live": true,
    "lives_at": null,
@@ -6539,9 +6517,10 @@
   {
    "site": "cards.mino.mobi/grow",
    "key": "cards.mino.mobi/grow",
-   "url": "https://mino.mobi/cards/collection/grow",
+   "aliases": [],
+   "url": "https://cards.mino.mobi/collection/grow",
    "live": true,
-   "lives_at": "mino.mobi/cards/collection/grow",
+   "lives_at": "cards.mino.mobi/collection/grow",
    "listed": false,
    "category": null,
    "heat": null,
@@ -6570,44 +6549,14 @@
    "depth": null
   },
   {
-   "site": "read.mino.mobi/gawain",
-   "key": "read.mino.mobi/gawain",
-   "url": "https://read.mino.mobi/gawain",
-   "live": true,
-   "lives_at": null,
-   "listed": false,
-   "category": null,
-   "heat": null,
-   "first_post": "2026-05-29",
-   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mmxvncwxjk2s",
-   "your_posts": 1,
-   "crowd": 1.29,
-   "crowd_best": 1.29,
-   "likes": 9,
-   "reposts": 1,
-   "replies": 2,
-   "quotes": 1,
-   "norvid_likes": 0,
-   "norvid_replies": 1,
-   "norvid_quotes": 0,
-   "norvid_reposts": 0,
-   "commits": 14,
-   "active_days": 3,
-   "span_days": 4,
-   "returns": 0,
-   "lines": 7710,
-   "pages": 1,
-   "tests": 0,
-   "instructions": false,
-   "own_host": false,
-   "depth": 57
-  },
-  {
    "site": "gawain",
    "key": "mino.mobi/read/gawain",
-   "url": "https://mino.mobi/read/gawain",
+   "aliases": [
+    "read.mino.mobi/gawain"
+   ],
+   "url": "https://read.mino.mobi/gawain",
    "live": true,
-   "lives_at": null,
+   "lives_at": "read.mino.mobi/gawain",
    "listed": true,
    "category": "tools",
    "heat": "warm",
@@ -6638,6 +6587,7 @@
   {
    "site": "skein",
    "key": "games.mino.mobi/skein",
+   "aliases": [],
    "url": "https://games.mino.mobi/skein",
    "live": true,
    "lives_at": null,
@@ -6666,11 +6616,12 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 52
+   "depth": 51
   },
   {
    "site": "mino.mobi/kith",
    "key": "mino.mobi/kith",
+   "aliases": [],
    "url": "https://mino.mobi/kith",
    "live": true,
    "lives_at": null,
@@ -6704,6 +6655,7 @@
   {
    "site": "zest",
    "key": "zest.mino.mobi",
+   "aliases": [],
    "url": "https://zest.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -6737,6 +6689,7 @@
   {
    "site": "wormhole.mino.mobi/lab",
    "key": "wormhole.mino.mobi/lab",
+   "aliases": [],
    "url": "https://wormhole.mino.mobi/lab",
    "live": true,
    "lives_at": null,
@@ -6756,20 +6709,21 @@
    "norvid_replies": 0,
    "norvid_quotes": 0,
    "norvid_reposts": 0,
-   "commits": 369,
-   "active_days": 44,
-   "span_days": 102,
+   "commits": 3,
+   "active_days": 2,
+   "span_days": 1,
    "returns": 0,
-   "lines": 107194,
-   "pages": 124,
+   "lines": 267,
+   "pages": 0,
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 86
+   "depth": 38
   },
   {
    "site": "kata.mino.mobi/octopus",
    "key": "kata.mino.mobi/octopus",
+   "aliases": [],
    "url": "https://kata.mino.mobi/octopus",
    "live": true,
    "lives_at": null,
@@ -6803,6 +6757,7 @@
   {
    "site": "kata.mino.mobi/lean",
    "key": "kata.mino.mobi/lean",
+   "aliases": [],
    "url": "https://kata.mino.mobi/lean",
    "live": true,
    "lives_at": null,
@@ -6831,11 +6786,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 64
+   "depth": 65
   },
   {
    "site": "g.mino.mobi/fluoddity",
    "key": "g.mino.mobi/fluoddity",
+   "aliases": [],
    "url": "https://g.mino.mobi/fluoddity",
    "live": true,
    "lives_at": null,
@@ -6855,20 +6811,21 @@
    "norvid_replies": 1,
    "norvid_quotes": 5,
    "norvid_reposts": 0,
-   "commits": 50,
-   "active_days": 9,
-   "span_days": 97,
-   "returns": 2,
-   "lines": 13142,
-   "pages": 6,
-   "tests": 0,
-   "instructions": true,
-   "own_host": true,
-   "depth": 90
+   "commits": null,
+   "active_days": null,
+   "span_days": null,
+   "returns": null,
+   "lines": null,
+   "pages": null,
+   "tests": null,
+   "instructions": null,
+   "own_host": null,
+   "depth": null
   },
   {
    "site": "orb",
    "key": "photo.mino.mobi/orb",
+   "aliases": [],
    "url": "https://photo.mino.mobi/orb",
    "live": true,
    "lives_at": null,
@@ -6902,6 +6859,7 @@
   {
    "site": "mmo",
    "key": "mino.mobi/mmo",
+   "aliases": [],
    "url": "https://mino.mobi/mmo",
    "live": true,
    "lives_at": null,
@@ -6930,11 +6888,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 58
+   "depth": 59
   },
   {
    "site": "corn",
    "key": "g.mino.mobi/corn",
+   "aliases": [],
    "url": "https://g.mino.mobi/corn",
    "live": true,
    "lives_at": null,
@@ -6968,6 +6927,7 @@
   {
    "site": "viazovska",
    "key": "mino.mobi/viazovska",
+   "aliases": [],
    "url": "https://mino.mobi/viazovska",
    "live": true,
    "lives_at": null,
@@ -7001,6 +6961,7 @@
   {
    "site": "pizza",
    "key": "canvas.mino.mobi/pizza",
+   "aliases": [],
    "url": "https://canvas.mino.mobi/pizza",
    "live": true,
    "lives_at": null,
@@ -7020,20 +6981,21 @@
    "norvid_replies": 0,
    "norvid_quotes": 0,
    "norvid_reposts": 0,
-   "commits": 3,
-   "active_days": 1,
-   "span_days": 0,
-   "returns": 0,
-   "lines": 1261,
-   "pages": 1,
-   "tests": 0,
-   "instructions": false,
-   "own_host": false,
-   "depth": 27
+   "commits": null,
+   "active_days": null,
+   "span_days": null,
+   "returns": null,
+   "lines": null,
+   "pages": null,
+   "tests": null,
+   "instructions": null,
+   "own_host": null,
+   "depth": null
   },
   {
    "site": "sci.mino.mobi/mri",
    "key": "sci.mino.mobi/mri",
+   "aliases": [],
    "url": "https://sci.mino.mobi/mri",
    "live": true,
    "lives_at": null,
@@ -7067,6 +7029,7 @@
   {
    "site": "table.mino.mobi/cairn",
    "key": "table.mino.mobi/cairn",
+   "aliases": [],
    "url": "https://table.mino.mobi/cairn",
    "live": true,
    "lives_at": null,
@@ -7100,6 +7063,7 @@
   {
    "site": "photo.mino.mobi/pom",
    "key": "photo.mino.mobi/pom",
+   "aliases": [],
    "url": "https://photo.mino.mobi/pom",
    "live": true,
    "lives_at": null,
@@ -7133,6 +7097,7 @@
   {
    "site": "chair44",
    "key": "math.mino.mobi/chair44",
+   "aliases": [],
    "url": "https://math.mino.mobi/chair44",
    "live": true,
    "lives_at": null,
@@ -7152,20 +7117,21 @@
    "norvid_replies": 1,
    "norvid_quotes": 2,
    "norvid_reposts": 1,
-   "commits": 1,
-   "active_days": 1,
-   "span_days": 0,
-   "returns": 0,
-   "lines": 1502,
-   "pages": 1,
-   "tests": 1,
-   "instructions": true,
-   "own_host": false,
-   "depth": 30
+   "commits": null,
+   "active_days": null,
+   "span_days": null,
+   "returns": null,
+   "lines": null,
+   "pages": null,
+   "tests": null,
+   "instructions": null,
+   "own_host": null,
+   "depth": null
   },
   {
    "site": "golem",
    "key": "golem.mino.mobi",
+   "aliases": [],
    "url": "https://golem.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -7194,11 +7160,12 @@
    "tests": 1,
    "instructions": true,
    "own_host": true,
-   "depth": 62
+   "depth": 63
   },
   {
    "site": "hopper",
    "key": "hopper.mino.mobi",
+   "aliases": [],
    "url": "https://hopper.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -7232,6 +7199,7 @@
   {
    "site": "ns",
    "key": "ns.mino.mobi",
+   "aliases": [],
    "url": "https://ns.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -7265,6 +7233,7 @@
   {
    "site": "astro",
    "key": "photo.mino.mobi/astro",
+   "aliases": [],
    "url": "https://photo.mino.mobi/astro",
    "live": true,
    "lives_at": null,
@@ -7298,6 +7267,7 @@
   {
    "site": "playground",
    "key": "fluoddity.mino.mobi/play",
+   "aliases": [],
    "url": "https://fluoddity.mino.mobi/play",
    "live": true,
    "lives_at": null,
@@ -7326,11 +7296,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 54
+   "depth": 55
   },
   {
    "site": "splice.mino.mobi/game/gel",
    "key": "splice.mino.mobi/game/gel",
+   "aliases": [],
    "url": "https://splice.mino.mobi/game/gel",
    "live": true,
    "lives_at": null,
@@ -7359,11 +7330,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 18
+   "depth": 17
   },
   {
    "site": "fable.mino.mobi/deal",
    "key": "fable.mino.mobi/deal",
+   "aliases": [],
    "url": "https://fable.mino.mobi/deal",
    "live": true,
    "lives_at": null,
@@ -7397,6 +7369,7 @@
   {
    "site": "inat",
    "key": "biome.mino.mobi/inat",
+   "aliases": [],
    "url": "https://biome.mino.mobi/inat",
    "live": true,
    "lives_at": null,
@@ -7430,6 +7403,7 @@
   {
    "site": "tjs.mino.mobi/orb/sketch",
    "key": "tjs.mino.mobi/orb/sketch",
+   "aliases": [],
    "url": "https://tjs.mino.mobi/orb/sketch",
    "live": true,
    "lives_at": null,
@@ -7458,11 +7432,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 26
+   "depth": 27
   },
   {
    "site": "unit",
    "key": "unit.mino.mobi",
+   "aliases": [],
    "url": "https://unit.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -7491,11 +7466,12 @@
    "tests": 3,
    "instructions": true,
    "own_host": true,
-   "depth": 74
+   "depth": 75
   },
   {
    "site": "stress",
    "key": "ns.mino.mobi/stress",
+   "aliases": [],
    "url": "https://ns.mino.mobi/stress",
    "live": true,
    "lives_at": null,
@@ -7529,6 +7505,7 @@
   {
    "site": "equivelar",
    "key": "math.mino.mobi/equivelar",
+   "aliases": [],
    "url": "https://math.mino.mobi/equivelar",
    "live": true,
    "lives_at": null,
@@ -7548,20 +7525,21 @@
    "norvid_replies": 0,
    "norvid_quotes": 0,
    "norvid_reposts": 0,
-   "commits": 1,
-   "active_days": 1,
-   "span_days": 0,
-   "returns": 0,
-   "lines": 2132,
-   "pages": 1,
-   "tests": 1,
-   "instructions": true,
-   "own_host": false,
-   "depth": 33
+   "commits": null,
+   "active_days": null,
+   "span_days": null,
+   "returns": null,
+   "lines": null,
+   "pages": null,
+   "tests": null,
+   "instructions": null,
+   "own_host": null,
+   "depth": null
   },
   {
    "site": "coquelicots",
    "key": "studio.mino.mobi/coquelicots",
+   "aliases": [],
    "url": "https://studio.mino.mobi/coquelicots",
    "live": true,
    "lives_at": null,
@@ -7595,6 +7573,7 @@
   {
    "site": "a voice of arithmetic",
    "key": "studio.mino.mobi/voice",
+   "aliases": [],
    "url": "https://studio.mino.mobi/voice",
    "live": true,
    "lives_at": null,
@@ -7623,11 +7602,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 84
+   "depth": 85
   },
   {
    "site": "four.mino.mobi/drift",
    "key": "four.mino.mobi/drift",
+   "aliases": [],
    "url": "https://four.mino.mobi/drift",
    "live": true,
    "lives_at": null,
@@ -7661,6 +7641,7 @@
   {
    "site": "duende radio",
    "key": "studio.mino.mobi/radio",
+   "aliases": [],
    "url": "https://studio.mino.mobi/radio",
    "live": true,
    "lives_at": null,
@@ -7694,6 +7675,7 @@
   {
    "site": "spec",
    "key": "mino.mobi/spec",
+   "aliases": [],
    "url": "https://mino.mobi/spec",
    "live": true,
    "lives_at": null,
@@ -7722,11 +7704,12 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 87
+   "depth": 88
   },
   {
    "site": "civ.mino.mobi/view",
    "key": "civ.mino.mobi/view",
+   "aliases": [],
    "url": "https://civ.mino.mobi/view",
    "live": true,
    "lives_at": null,
@@ -7755,11 +7738,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 60
+   "depth": 61
   },
   {
    "site": "tjs.mino.mobi/manifold",
    "key": "tjs.mino.mobi/manifold",
+   "aliases": [],
    "url": "https://tjs.mino.mobi/manifold",
    "live": true,
    "lives_at": null,
@@ -7793,6 +7777,7 @@
   {
    "site": "poke.mino.mobi/pong",
    "key": "poke.mino.mobi/pong",
+   "aliases": [],
    "url": "https://poke.mino.mobi/pong",
    "live": true,
    "lives_at": null,
@@ -7826,6 +7811,7 @@
   {
    "site": "atlas",
    "key": "atlas.mino.mobi",
+   "aliases": [],
    "url": "https://atlas.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -7859,6 +7845,7 @@
   {
    "site": "pulse",
    "key": "ns.mino.mobi/pulse",
+   "aliases": [],
    "url": "https://ns.mino.mobi/pulse",
    "live": true,
    "lives_at": null,
@@ -7892,6 +7879,7 @@
   {
    "site": "yijing",
    "key": "g.mino.mobi/yijing",
+   "aliases": [],
    "url": "https://g.mino.mobi/yijing",
    "live": true,
    "lives_at": null,
@@ -7925,6 +7913,7 @@
   {
    "site": "read.mino.mobi/iching",
    "key": "read.mino.mobi/iching",
+   "aliases": [],
    "url": "https://read.mino.mobi/iching",
    "live": true,
    "lives_at": null,
@@ -7958,6 +7947,7 @@
   {
    "site": "g.mino.mobi/geocast",
    "key": "g.mino.mobi/geocast",
+   "aliases": [],
    "url": "https://g.mino.mobi/geocast",
    "live": true,
    "lives_at": null,
@@ -7991,6 +7981,7 @@
   {
    "site": "org",
    "key": "org.mino.mobi",
+   "aliases": [],
    "url": "https://org.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -8024,6 +8015,7 @@
   {
    "site": "poll.mino.mobi/survey/5783ebec-366a-4e0c-b1ad-4dd7db399b74/vote",
    "key": "poll.mino.mobi/survey/5783ebec-366a-4e0c-b1ad-4dd7db399b74/vote",
+   "aliases": [],
    "url": "https://poll.mino.mobi/survey/5783ebec-366a-4e0c-b1ad-4dd7db399b74/vote",
    "live": true,
    "lives_at": null,
@@ -8055,25 +8047,28 @@
    "depth": null
   },
   {
-   "site": "bakery.mino.mobi",
-   "key": "bakery.mino.mobi",
+   "site": "bakery",
+   "key": "bake.mino.mobi",
+   "aliases": [
+    "bakery.mino.mobi"
+   ],
    "url": "https://bakery.minomobi.com",
    "live": true,
    "lives_at": "bakery.minomobi.com",
-   "listed": false,
-   "category": null,
-   "heat": null,
+   "listed": true,
+   "category": "tools",
+   "heat": "cold",
    "first_post": "2026-02-20",
    "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mfbgoy43ws2a",
-   "your_posts": 4,
+   "your_posts": 7,
    "crowd": 0.86,
    "crowd_best": 8.43,
-   "likes": 70,
+   "likes": 85,
    "reposts": 7,
-   "replies": 12,
+   "replies": 15,
    "quotes": 9,
-   "norvid_likes": 2,
-   "norvid_replies": 1,
+   "norvid_likes": 5,
+   "norvid_replies": 3,
    "norvid_quotes": 0,
    "norvid_reposts": 1,
    "commits": 27,
@@ -8090,6 +8085,7 @@
   {
    "site": "runner",
    "key": "mino.mobi/runner",
+   "aliases": [],
    "url": "https://mino.mobi/runner",
    "live": true,
    "lives_at": null,
@@ -8123,6 +8119,7 @@
   {
    "site": "splice.mino.mobi/game/evolve",
    "key": "splice.mino.mobi/game/evolve",
+   "aliases": [],
    "url": "https://splice.mino.mobi/game/evolve",
    "live": true,
    "lives_at": null,
@@ -8156,6 +8153,7 @@
   {
    "site": "four",
    "key": "four.mino.mobi",
+   "aliases": [],
    "url": "https://four.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -8189,6 +8187,7 @@
   {
    "site": "org",
    "key": "rite.mino.mobi/org",
+   "aliases": [],
    "url": "https://rite.mino.mobi/org",
    "live": true,
    "lives_at": null,
@@ -8222,6 +8221,7 @@
   {
    "site": "polis.mino.mobi/continent",
    "key": "polis.mino.mobi/continent",
+   "aliases": [],
    "url": "https://polis.mino.mobi/continent",
    "live": true,
    "lives_at": null,
@@ -8255,6 +8255,7 @@
   {
    "site": "horde",
    "key": "games.mino.mobi/horde",
+   "aliases": [],
    "url": "https://games.mino.mobi/horde",
    "live": true,
    "lives_at": null,
@@ -8283,11 +8284,12 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 65
+   "depth": 66
   },
   {
    "site": "kata.mino.mobi/tailspin",
    "key": "kata.mino.mobi/tailspin",
+   "aliases": [],
    "url": "https://kata.mino.mobi/tailspin",
    "live": true,
    "lives_at": null,
@@ -8321,6 +8323,7 @@
   {
    "site": "mino.mobi/misfortune",
    "key": "mino.mobi/misfortune",
+   "aliases": [],
    "url": "https://mino.mobi/misfortune",
    "live": true,
    "lives_at": null,
@@ -8349,11 +8352,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 28
+   "depth": 29
   },
   {
    "site": "ana.mino.mobi/coin",
    "key": "ana.mino.mobi/coin",
+   "aliases": [],
    "url": "https://ana.mino.mobi/coin",
    "live": true,
    "lives_at": null,
@@ -8387,6 +8391,7 @@
   {
    "site": "bsky",
    "key": "bsky.mino.mobi",
+   "aliases": [],
    "url": "https://bsky.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -8415,11 +8420,12 @@
    "tests": 20,
    "instructions": true,
    "own_host": true,
-   "depth": 90
+   "depth": 91
   },
   {
    "site": "solver",
    "key": "ns.mino.mobi/solver",
+   "aliases": [],
    "url": "https://ns.mino.mobi/solver",
    "live": true,
    "lives_at": null,
@@ -8453,6 +8459,7 @@
   {
    "site": "speakeasy",
    "key": "studio.mino.mobi/speakeasy",
+   "aliases": [],
    "url": "https://studio.mino.mobi/speakeasy",
    "live": true,
    "lives_at": null,
@@ -8486,6 +8493,7 @@
   {
    "site": "poll.mino.mobi/v/0ba5bfc6-5f83-4b09-9ac5-28129aef4134",
    "key": "poll.mino.mobi/v/0ba5bfc6-5f83-4b09-9ac5-28129aef4134",
+   "aliases": [],
    "url": "https://poll.mino.mobi/v/0ba5bfc6-5f83-4b09-9ac5-28129aef4134",
    "live": true,
    "lives_at": null,
@@ -8519,6 +8527,7 @@
   {
    "site": "poll.mino.mobi/poll/0ba5bfc6-5f83-4b09-9ac5-28129aef4134",
    "key": "poll.mino.mobi/poll/0ba5bfc6-5f83-4b09-9ac5-28129aef4134",
+   "aliases": [],
    "url": "https://poll.mino.mobi/poll/0ba5bfc6-5f83-4b09-9ac5-28129aef4134",
    "live": true,
    "lives_at": null,
@@ -8552,6 +8561,7 @@
   {
    "site": "ocr",
    "key": "ocr.mino.mobi",
+   "aliases": [],
    "url": "https://ocr.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -8580,11 +8590,12 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 67
+   "depth": 68
   },
   {
    "site": "mino.mobi/mappa/card",
    "key": "mino.mobi/mappa/card",
+   "aliases": [],
    "url": "https://mino.mobi/mappa/card",
    "live": true,
    "lives_at": null,
@@ -8618,6 +8629,7 @@
   {
    "site": "biome.mino.mobi/cycles/stability",
    "key": "biome.mino.mobi/cycles/stability",
+   "aliases": [],
    "url": "https://biome.mino.mobi/cycles/stability",
    "live": true,
    "lives_at": null,
@@ -8651,9 +8663,10 @@
   {
    "site": "biome.mino.mobi/atmosphere",
    "key": "biome.mino.mobi/atmosphere",
-   "url": "https://b.mino.mobi",
-   "live": true,
-   "lives_at": "b.mino.mobi",
+   "aliases": [],
+   "url": "https://biome.mino.mobi/atmosphere/",
+   "live": false,
+   "lives_at": null,
    "listed": false,
    "category": null,
    "heat": null,
@@ -8679,11 +8692,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 31
+   "depth": 32
   },
   {
    "site": "zoom",
    "key": "zoom.mino.mobi",
+   "aliases": [],
    "url": "https://zoom.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -8712,11 +8726,12 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 90
+   "depth": 91
   },
   {
    "site": "uni",
    "key": "uni.mino.mobi",
+   "aliases": [],
    "url": "https://uni.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -8750,6 +8765,7 @@
   {
    "site": "fluoddity.mino.mobi/arena",
    "key": "fluoddity.mino.mobi/arena",
+   "aliases": [],
    "url": "https://fluoddity.mino.mobi/arena",
    "live": true,
    "lives_at": null,
@@ -8769,20 +8785,21 @@
    "norvid_replies": 0,
    "norvid_quotes": 2,
    "norvid_reposts": 2,
-   "commits": 0,
-   "active_days": 0,
-   "span_days": 0,
+   "commits": 5,
+   "active_days": 3,
+   "span_days": 5,
    "returns": 0,
-   "lines": 0,
+   "lines": 223,
    "pages": 0,
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": null
+   "depth": 40
   },
   {
    "site": "ternary",
    "key": "mino.mobi/ternary",
+   "aliases": [],
    "url": "https://mino.mobi/ternary",
    "live": true,
    "lives_at": null,
@@ -8816,6 +8833,7 @@
   {
    "site": "kata.mino.mobi/fallline",
    "key": "kata.mino.mobi/fallline",
+   "aliases": [],
    "url": "https://kata.mino.mobi/fallline",
    "live": true,
    "lives_at": null,
@@ -8849,6 +8867,7 @@
   {
    "site": "shop",
    "key": "photo.mino.mobi/shop",
+   "aliases": [],
    "url": "https://photo.mino.mobi/shop",
    "live": true,
    "lives_at": null,
@@ -8882,6 +8901,7 @@
   {
    "site": "unit.mino.mobi/color",
    "key": "unit.mino.mobi/color",
+   "aliases": [],
    "url": "https://unit.mino.mobi/color",
    "live": true,
    "lives_at": null,
@@ -8915,6 +8935,7 @@
   {
    "site": "math.mino.mobi/arnold",
    "key": "math.mino.mobi/arnold",
+   "aliases": [],
    "url": "https://math.mino.mobi/arnold",
    "live": true,
    "lives_at": null,
@@ -8934,20 +8955,21 @@
    "norvid_replies": 0,
    "norvid_quotes": 0,
    "norvid_reposts": 0,
-   "commits": 2,
-   "active_days": 1,
-   "span_days": 0,
-   "returns": 0,
-   "lines": 1860,
-   "pages": 1,
-   "tests": 1,
-   "instructions": true,
-   "own_host": false,
-   "depth": 34
+   "commits": null,
+   "active_days": null,
+   "span_days": null,
+   "returns": null,
+   "lines": null,
+   "pages": null,
+   "tests": null,
+   "instructions": null,
+   "own_host": null,
+   "depth": null
   },
   {
    "site": "csaszar",
    "key": "math.mino.mobi/csaszar",
+   "aliases": [],
    "url": "https://math.mino.mobi/csaszar",
    "live": true,
    "lives_at": null,
@@ -8967,20 +8989,21 @@
    "norvid_replies": 0,
    "norvid_quotes": 0,
    "norvid_reposts": 0,
-   "commits": 2,
-   "active_days": 2,
-   "span_days": 1,
-   "returns": 0,
-   "lines": 2039,
-   "pages": 1,
-   "tests": 1,
-   "instructions": true,
-   "own_host": false,
-   "depth": 44
+   "commits": null,
+   "active_days": null,
+   "span_days": null,
+   "returns": null,
+   "lines": null,
+   "pages": null,
+   "tests": null,
+   "instructions": null,
+   "own_host": null,
+   "depth": null
   },
   {
    "site": "obit",
    "key": "b.mino.mobi/obit",
+   "aliases": [],
    "url": "https://b.mino.mobi/obit",
    "live": true,
    "lives_at": null,
@@ -9014,6 +9037,7 @@
   {
    "site": "four-orrery",
    "key": "four.mino.mobi/orrery",
+   "aliases": [],
    "url": "https://four.mino.mobi/orrery",
    "live": true,
    "lives_at": null,
@@ -9047,6 +9071,7 @@
   {
    "site": "kata.mino.mobi/wire4",
    "key": "kata.mino.mobi/wire4",
+   "aliases": [],
    "url": "https://kata.mino.mobi/wire4",
    "live": true,
    "lives_at": null,
@@ -9075,11 +9100,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 68
+   "depth": 69
   },
   {
    "site": "wormhole.mino.mobi/paper",
    "key": "wormhole.mino.mobi/paper",
+   "aliases": [],
    "url": "https://wormhole.mino.mobi/paper",
    "live": true,
    "lives_at": null,
@@ -9108,11 +9134,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 67
+   "depth": 68
   },
   {
    "site": "math.mino.mobi/conjectures/generate",
    "key": "math.mino.mobi/conjectures/generate",
+   "aliases": [],
    "url": "https://math.mino.mobi/conjectures/generate",
    "live": true,
    "lives_at": null,
@@ -9132,20 +9159,21 @@
    "norvid_replies": 2,
    "norvid_quotes": 0,
    "norvid_reposts": 0,
-   "commits": 2,
-   "active_days": 1,
-   "span_days": 0,
-   "returns": 0,
-   "lines": 482,
-   "pages": 0,
-   "tests": 0,
-   "instructions": false,
-   "own_host": false,
-   "depth": 28
+   "commits": null,
+   "active_days": null,
+   "span_days": null,
+   "returns": null,
+   "lines": null,
+   "pages": null,
+   "tests": null,
+   "instructions": null,
+   "own_host": null,
+   "depth": null
   },
   {
    "site": "poll",
    "key": "poll.mino.mobi",
+   "aliases": [],
    "url": "https://poll.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -9174,11 +9202,12 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 95
+   "depth": 96
   },
   {
    "site": "poll.mino.mobi/survey/11a98a8d-6768-4689-8c6b-d8a2dcd18f27/vote",
    "key": "poll.mino.mobi/survey/11a98a8d-6768-4689-8c6b-d8a2dcd18f27/vote",
+   "aliases": [],
    "url": "https://poll.mino.mobi/survey/11a98a8d-6768-4689-8c6b-d8a2dcd18f27/vote",
    "live": true,
    "lives_at": null,
@@ -9212,6 +9241,7 @@
   {
    "site": "kata.mino.mobi/wavelab",
    "key": "kata.mino.mobi/wavelab",
+   "aliases": [],
    "url": "https://kata.mino.mobi/wavelab",
    "live": true,
    "lives_at": null,
@@ -9240,47 +9270,17 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 50
-  },
-  {
-   "site": "poke.mino.mobi/proteus",
-   "key": "poke.mino.mobi/proteus",
-   "url": "https://poke.mino.mobi/proteus",
-   "live": true,
-   "lives_at": null,
-   "listed": false,
-   "category": null,
-   "heat": null,
-   "first_post": "2026-05-18",
-   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mm5uban7qc2p",
-   "your_posts": 2,
-   "crowd": 0.57,
-   "crowd_best": 2.29,
-   "likes": 20,
-   "reposts": 1,
-   "replies": 1,
-   "quotes": 0,
-   "norvid_likes": 0,
-   "norvid_replies": 0,
-   "norvid_quotes": 1,
-   "norvid_reposts": 1,
-   "commits": 18,
-   "active_days": 4,
-   "span_days": 97,
-   "returns": 1,
-   "lines": 5056,
-   "pages": 1,
-   "tests": 1,
-   "instructions": false,
-   "own_host": false,
-   "depth": 77
+   "depth": 51
   },
   {
    "site": "proteus",
    "key": "mino.mobi/pokemon/proteus",
-   "url": "https://mino.mobi/pokemon/proteus",
+   "aliases": [
+    "poke.mino.mobi/proteus"
+   ],
+   "url": "https://poke.mino.mobi/proteus",
    "live": true,
-   "lives_at": null,
+   "lives_at": "poke.mino.mobi/proteus",
    "listed": true,
    "category": "games",
    "heat": "hot",
@@ -9306,11 +9306,14 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 77
+   "depth": 78
   },
   {
    "site": "culhwch",
    "key": "mino.mobi/read/culhwch",
+   "aliases": [
+    "read.mino.mobi/culhwch"
+   ],
    "url": "https://mino.mobi/read/culhwch",
    "live": true,
    "lives_at": null,
@@ -9339,11 +9342,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 55
+   "depth": 56
   },
   {
    "site": "splice.mino.mobi/table",
    "key": "splice.mino.mobi/table",
+   "aliases": [],
    "url": "https://splice.mino.mobi/table",
    "live": true,
    "lives_at": null,
@@ -9377,6 +9381,7 @@
   {
    "site": "web",
    "key": "rite.mino.mobi/web",
+   "aliases": [],
    "url": "https://rite.mino.mobi/web",
    "live": true,
    "lives_at": null,
@@ -9405,11 +9410,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 37
+   "depth": 38
   },
   {
    "site": "read.mino.mobi/orfeo",
    "key": "read.mino.mobi/orfeo",
+   "aliases": [],
    "url": "https://read.mino.mobi/orfeo",
    "live": true,
    "lives_at": null,
@@ -9443,6 +9449,7 @@
   {
    "site": "fable.mino.mobi/morph",
    "key": "fable.mino.mobi/morph",
+   "aliases": [],
    "url": "https://fable.mino.mobi/morph",
    "live": true,
    "lives_at": null,
@@ -9476,6 +9483,7 @@
   {
    "site": "fable",
    "key": "fable.mino.mobi",
+   "aliases": [],
    "url": "https://fable.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -9509,6 +9517,7 @@
   {
    "site": "markov",
    "key": "mino.mobi/markov",
+   "aliases": [],
    "url": "https://mino.mobi/markov",
    "live": true,
    "lives_at": null,
@@ -9537,11 +9546,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 25
+   "depth": 26
   },
   {
    "site": "reef.mino.mobi/model",
    "key": "reef.mino.mobi/model",
+   "aliases": [],
    "url": "https://reef.mino.mobi/model",
    "live": true,
    "lives_at": null,
@@ -9575,6 +9585,7 @@
   {
    "site": "fix",
    "key": "fix.mino.mobi",
+   "aliases": [],
    "url": "https://fix.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -9608,6 +9619,7 @@
   {
    "site": "civ.mino.mobi/timeline",
    "key": "civ.mino.mobi/timeline",
+   "aliases": [],
    "url": "https://civ.mino.mobi/timeline",
    "live": true,
    "lives_at": null,
@@ -9641,6 +9653,7 @@
   {
    "site": "civ.mino.mobi/claims",
    "key": "civ.mino.mobi/claims",
+   "aliases": [],
    "url": "https://civ.mino.mobi/claims",
    "live": true,
    "lives_at": null,
@@ -9674,6 +9687,7 @@
   {
    "site": "rant.mino.mobi/read/did:plc:7zre4plmd5jllccww575j6sb/3mrqdrsj5yu2g",
    "key": "rant.mino.mobi/read/did:plc:7zre4plmd5jllccww575j6sb/3mrqdrsj5yu2g",
+   "aliases": [],
    "url": "https://rant.mino.mobi/read/did:plc:7zre4plmd5jllccww575j6sb/3mrqdrsj5yu2g",
    "live": true,
    "lives_at": null,
@@ -9707,6 +9721,7 @@
   {
    "site": "cad",
    "key": "cad.mino.mobi",
+   "aliases": [],
    "url": "https://cad.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -9735,11 +9750,12 @@
    "tests": 8,
    "instructions": true,
    "own_host": true,
-   "depth": 87
+   "depth": 88
   },
   {
    "site": "flow.mino.mobi",
    "key": "flow.mino.mobi",
+   "aliases": [],
    "url": "https://mino.mobi/flow",
    "live": true,
    "lives_at": "mino.mobi/flow",
@@ -9773,6 +9789,7 @@
   {
    "site": "crafting automaton",
    "key": "henderhead.mino.mobi/craft",
+   "aliases": [],
    "url": "https://henderhead.mino.mobi/craft",
    "live": true,
    "lives_at": null,
@@ -9806,6 +9823,7 @@
   {
    "site": "polis.mino.mobi/morph",
    "key": "polis.mino.mobi/morph",
+   "aliases": [],
    "url": "https://polis.mino.mobi/morph",
    "live": true,
    "lives_at": null,
@@ -9839,6 +9857,7 @@
   {
    "site": "games.mino.mobi/molt/compute",
    "key": "games.mino.mobi/molt/compute",
+   "aliases": [],
    "url": "https://games.mino.mobi/molt/compute",
    "live": true,
    "lives_at": null,
@@ -9872,6 +9891,7 @@
   {
    "site": "proofs.mino.mobi/riemann",
    "key": "proofs.mino.mobi/riemann",
+   "aliases": [],
    "url": "https://proofs.mino.mobi/riemann",
    "live": true,
    "lives_at": null,
@@ -9905,6 +9925,7 @@
   {
    "site": "fipo.mino.mobi/pitch",
    "key": "fipo.mino.mobi/pitch",
+   "aliases": [],
    "url": "https://fipo.mino.mobi/pitch",
    "live": true,
    "lives_at": null,
@@ -9938,6 +9959,7 @@
   {
    "site": "polis.mino.mobi/city",
    "key": "polis.mino.mobi/city",
+   "aliases": [],
    "url": "https://polis.mino.mobi/city",
    "live": true,
    "lives_at": null,
@@ -9971,6 +9993,7 @@
   {
    "site": "mino.mobi/where-role",
    "key": "mino.mobi/where-role",
+   "aliases": [],
    "url": "https://mino.mobi/where-role",
    "live": true,
    "lives_at": null,
@@ -10004,6 +10027,7 @@
   {
    "site": "borges",
    "key": "borges.mino.mobi",
+   "aliases": [],
    "url": "https://borges.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -10037,6 +10061,7 @@
   {
    "site": "read.mino.mobi/geomancy",
    "key": "read.mino.mobi/geomancy",
+   "aliases": [],
    "url": "https://read.mino.mobi/geomancy",
    "live": true,
    "lives_at": null,
@@ -10070,6 +10095,7 @@
   {
    "site": "fable.mino.mobi/knack",
    "key": "fable.mino.mobi/knack",
+   "aliases": [],
    "url": "https://fable.mino.mobi/knack",
    "live": true,
    "lives_at": null,
@@ -10103,6 +10129,7 @@
   {
    "site": "list",
    "key": "rite.mino.mobi/list",
+   "aliases": [],
    "url": "https://rite.mino.mobi/list",
    "live": true,
    "lives_at": null,
@@ -10136,6 +10163,7 @@
   {
    "site": "music",
    "key": "mino.mobi/music",
+   "aliases": [],
    "url": "https://mino.mobi/music",
    "live": true,
    "lives_at": null,
@@ -10164,11 +10192,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 68
+   "depth": 69
   },
   {
    "site": "weft",
    "key": "mino.mobi/weft",
+   "aliases": [],
    "url": "https://mino.mobi/weft",
    "live": true,
    "lives_at": null,
@@ -10202,6 +10231,7 @@
   {
    "site": "flows",
    "key": "mino.mobi/flows",
+   "aliases": [],
    "url": "https://mino.mobi/flows",
    "live": true,
    "lives_at": null,
@@ -10235,6 +10265,7 @@
   {
    "site": "ask.mino.mobi",
    "key": "ask.mino.mobi",
+   "aliases": [],
    "url": "https://ask.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -10263,11 +10294,12 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 75
+   "depth": 76
   },
   {
    "site": "hadwiger",
    "key": "mino.mobi/hadwiger",
+   "aliases": [],
    "url": "https://mino.mobi/hadwiger",
    "live": true,
    "lives_at": null,
@@ -10301,6 +10333,7 @@
   {
    "site": "szemeredi-trotter",
    "key": "mino.mobi/szemeredi-trotter",
+   "aliases": [],
    "url": "https://mino.mobi/szemeredi-trotter",
    "live": true,
    "lives_at": null,
@@ -10329,11 +10362,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 36
+   "depth": 37
   },
   {
    "site": "splice.mino.mobi/game/build",
    "key": "splice.mino.mobi/game/build",
+   "aliases": [],
    "url": "https://splice.mino.mobi/game/build",
    "live": true,
    "lives_at": null,
@@ -10367,6 +10401,7 @@
   {
    "site": "curve",
    "key": "mino.mobi/curve",
+   "aliases": [],
    "url": "https://mino.mobi/curve",
    "live": true,
    "lives_at": null,
@@ -10400,6 +10435,7 @@
   {
    "site": "crossing",
    "key": "proofs.mino.mobi/crossing",
+   "aliases": [],
    "url": "https://proofs.mino.mobi/crossing",
    "live": true,
    "lives_at": null,
@@ -10428,11 +10464,12 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 27
+   "depth": 28
   },
   {
    "site": "anabasis",
    "key": "games.mino.mobi/anabasis",
+   "aliases": [],
    "url": "https://games.mino.mobi/anabasis",
    "live": true,
    "lives_at": null,
@@ -10466,6 +10503,7 @@
   {
    "site": "b.mino.mobi/days",
    "key": "b.mino.mobi/days",
+   "aliases": [],
    "url": "https://b.mino.mobi/days",
    "live": true,
    "lives_at": null,
@@ -10499,6 +10537,7 @@
   {
    "site": "kata.mino.mobi/pull",
    "key": "kata.mino.mobi/pull",
+   "aliases": [],
    "url": "https://kata.mino.mobi/pull",
    "live": true,
    "lives_at": null,
@@ -10527,11 +10566,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 62
+   "depth": 63
   },
   {
    "site": "miniphim.mino.mobi/handmade",
    "key": "miniphim.mino.mobi/handmade",
+   "aliases": [],
    "url": "https://miniphim.minomobi.com/handmade",
    "live": true,
    "lives_at": "miniphim.minomobi.com/handmade",
@@ -10565,6 +10605,7 @@
   {
    "site": "mega.mino.mobi/bounty",
    "key": "mega.mino.mobi/bounty",
+   "aliases": [],
    "url": "https://mino.mobi/bounty",
    "live": true,
    "lives_at": "mino.mobi/bounty",
@@ -10598,6 +10639,7 @@
   {
    "site": "war.mino.mobi",
    "key": "war.mino.mobi",
+   "aliases": [],
    "url": "https://war.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -10631,6 +10673,7 @@
   {
    "site": "poll.mino.mobi/v/f61edb98-54b0-4999-9974-ca25d740fbde",
    "key": "poll.mino.mobi/v/f61edb98-54b0-4999-9974-ca25d740fbde",
+   "aliases": [],
    "url": "https://poll.mino.mobi/v/f61edb98-54b0-4999-9974-ca25d740fbde",
    "live": true,
    "lives_at": null,
@@ -10664,6 +10707,7 @@
   {
    "site": "poll.mino.mobi/poll/f61edb98-54b0-4999-9974-ca25d740fbde",
    "key": "poll.mino.mobi/poll/f61edb98-54b0-4999-9974-ca25d740fbde",
+   "aliases": [],
    "url": "https://poll.mino.mobi/poll/f61edb98-54b0-4999-9974-ca25d740fbde",
    "live": true,
    "lives_at": null,
@@ -10697,6 +10741,7 @@
   {
    "site": "names",
    "key": "rite.mino.mobi/names",
+   "aliases": [],
    "url": "https://rite.mino.mobi/names",
    "live": true,
    "lives_at": null,
@@ -10725,44 +10770,12 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 53
-  },
-  {
-   "site": "mappa.mino.mobi",
-   "key": "mappa.mino.mobi",
-   "url": "https://mappa.mino.mobi",
-   "live": true,
-   "lives_at": null,
-   "listed": false,
-   "category": null,
-   "heat": null,
-   "first_post": "2026-07-22",
-   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mr77wusxgc2b",
-   "your_posts": 3,
-   "crowd": 0.36,
-   "crowd_best": 0.36,
-   "likes": 6,
-   "reposts": 0,
-   "replies": 1,
-   "quotes": 0,
-   "norvid_likes": 4,
-   "norvid_replies": 0,
-   "norvid_quotes": 1,
-   "norvid_reposts": 2,
-   "commits": 208,
-   "active_days": 69,
-   "span_days": 174,
-   "returns": 2,
-   "lines": 10305,
-   "pages": 2,
-   "tests": 4,
-   "instructions": true,
-   "own_host": true,
-   "depth": 95
+   "depth": 54
   },
   {
    "site": "tjs",
    "key": "tjs.mino.mobi",
+   "aliases": [],
    "url": "https://tjs.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -10796,6 +10809,7 @@
   {
    "site": "beelix",
    "key": "tjs.mino.mobi/beelix",
+   "aliases": [],
    "url": "https://tjs.mino.mobi/beelix",
    "live": true,
    "lives_at": null,
@@ -10829,6 +10843,7 @@
   {
    "site": "pod",
    "key": "pod.mino.mobi",
+   "aliases": [],
    "url": "https://pod.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -10857,11 +10872,12 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 69
+   "depth": 70
   },
   {
    "site": "hinton",
    "key": "games.mino.mobi/hinton",
+   "aliases": [],
    "url": "https://games.mino.mobi/hinton",
    "live": true,
    "lives_at": null,
@@ -10895,6 +10911,7 @@
   {
    "site": "read.mino.mobi/nera",
    "key": "read.mino.mobi/nera",
+   "aliases": [],
    "url": "https://read.mino.mobi/nera",
    "live": true,
    "lives_at": null,
@@ -10928,6 +10945,7 @@
   {
    "site": "miniphim.mino.mobi/rhizome/phase",
    "key": "miniphim.mino.mobi/rhizome/phase",
+   "aliases": [],
    "url": "https://miniphim.minomobi.com/rhizome/phase",
    "live": true,
    "lives_at": "miniphim.minomobi.com/rhizome/phase",
@@ -10961,6 +10979,7 @@
   {
    "site": "which critters bzip thinks are alike",
    "key": "henderhead.mino.mobi/bzip",
+   "aliases": [],
    "url": "https://henderhead.mino.mobi/bzip",
    "live": true,
    "lives_at": null,
@@ -10994,6 +11013,7 @@
   {
    "site": "dweet",
    "key": "bsky.mino.mobi/dweet",
+   "aliases": [],
    "url": "https://bsky.mino.mobi/dweet",
    "live": true,
    "lives_at": null,
@@ -11022,11 +11042,12 @@
    "tests": 8,
    "instructions": true,
    "own_host": false,
-   "depth": 85
+   "depth": 86
   },
   {
    "site": "unit.mino.mobi/chroma",
    "key": "unit.mino.mobi/chroma",
+   "aliases": [],
    "url": "https://unit.mino.mobi/chroma",
    "live": true,
    "lives_at": null,
@@ -11060,6 +11081,7 @@
   {
    "site": "the bommie",
    "key": "studio.mino.mobi/bommie",
+   "aliases": [],
    "url": "https://studio.mino.mobi/bommie",
    "live": true,
    "lives_at": null,
@@ -11091,41 +11113,9 @@
    "depth": 30
   },
   {
-   "site": "noise",
-   "key": "mino.mobi/noise",
-   "url": "https://mino.mobi/noise",
-   "live": true,
-   "lives_at": null,
-   "listed": true,
-   "category": "tools",
-   "heat": "cold",
-   "first_post": "2026-09-29",
-   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mwmsejvahk2v",
-   "your_posts": 1,
-   "crowd": 0.3,
-   "crowd_best": 0.3,
-   "likes": 3,
-   "reposts": 0,
-   "replies": 0,
-   "quotes": 0,
-   "norvid_likes": 1,
-   "norvid_replies": 0,
-   "norvid_quotes": 1,
-   "norvid_reposts": 1,
-   "commits": 7,
-   "active_days": 3,
-   "span_days": 37,
-   "returns": 1,
-   "lines": 1833,
-   "pages": 1,
-   "tests": 0,
-   "instructions": false,
-   "own_host": false,
-   "depth": 58
-  },
-  {
    "site": "fluoddity",
    "key": "fluoddity.mino.mobi",
+   "aliases": [],
    "url": "https://fluoddity.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -11157,8 +11147,45 @@
    "depth": 90
   },
   {
+   "site": "geometry",
+   "key": "mino.mobi/geometry",
+   "aliases": [
+    "math.mino.mobi"
+   ],
+   "url": "https://mino.mobi/geometry",
+   "live": true,
+   "lives_at": null,
+   "listed": true,
+   "category": "data",
+   "heat": "hot",
+   "first_post": "2026-05-23",
+   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mmihaqlc3s26",
+   "your_posts": 3,
+   "crowd": 0.29,
+   "crowd_best": 0.36,
+   "likes": 7,
+   "reposts": 1,
+   "replies": 1,
+   "quotes": 1,
+   "norvid_likes": 2,
+   "norvid_replies": 2,
+   "norvid_quotes": 1,
+   "norvid_reposts": 2,
+   "commits": 30,
+   "active_days": 17,
+   "span_days": 165,
+   "returns": 4,
+   "lines": 1560,
+   "pages": 1,
+   "tests": 0,
+   "instructions": true,
+   "own_host": true,
+   "depth": 87
+  },
+  {
    "site": "ask",
    "key": "rite.mino.mobi/ask",
+   "aliases": [],
    "url": "https://rite.mino.mobi/ask",
    "live": true,
    "lives_at": null,
@@ -11187,11 +11214,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 53
+   "depth": 54
   },
   {
    "site": "ternary2",
    "key": "mino.mobi/ternary2",
+   "aliases": [],
    "url": "https://mino.mobi/ternary2",
    "live": true,
    "lives_at": null,
@@ -11225,6 +11253,7 @@
   {
    "site": "cards.mino.mobi/collection/tech",
    "key": "cards.mino.mobi/collection/tech",
+   "aliases": [],
    "url": "https://cards.mino.mobi/collection/tech",
    "live": true,
    "lives_at": null,
@@ -11258,6 +11287,7 @@
   {
    "site": "mol",
    "key": "g.mino.mobi/mol",
+   "aliases": [],
    "url": "https://g.mino.mobi/mol",
    "live": true,
    "lives_at": null,
@@ -11291,6 +11321,7 @@
   {
    "site": "agimet",
    "key": "fin.mino.mobi/agimet",
+   "aliases": [],
    "url": "https://fin.mino.mobi/agimet",
    "live": true,
    "lives_at": null,
@@ -11324,6 +11355,7 @@
   {
    "site": "guthkatz",
    "key": "mino.mobi/guthkatz",
+   "aliases": [],
    "url": "https://mino.mobi/guthkatz",
    "live": true,
    "lives_at": null,
@@ -11357,6 +11389,7 @@
   {
    "site": "elements",
    "key": "mino.mobi/elements",
+   "aliases": [],
    "url": "https://mino.mobi/elements",
    "live": true,
    "lives_at": null,
@@ -11388,41 +11421,9 @@
    "depth": 25
   },
   {
-   "site": "geometry",
-   "key": "mino.mobi/geometry",
-   "url": "https://mino.mobi/geometry",
-   "live": true,
-   "lives_at": null,
-   "listed": true,
-   "category": "data",
-   "heat": "hot",
-   "first_post": "2026-05-23",
-   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mmihaqlc3s26",
-   "your_posts": 1,
-   "crowd": 0.29,
-   "crowd_best": 0.29,
-   "likes": 2,
-   "reposts": 0,
-   "replies": 0,
-   "quotes": 1,
-   "norvid_likes": 0,
-   "norvid_replies": 0,
-   "norvid_quotes": 0,
-   "norvid_reposts": 0,
-   "commits": 30,
-   "active_days": 17,
-   "span_days": 165,
-   "returns": 4,
-   "lines": 1560,
-   "pages": 1,
-   "tests": 0,
-   "instructions": true,
-   "own_host": true,
-   "depth": 86
-  },
-  {
    "site": "slice.mino.mobi",
    "key": "slice.mino.mobi",
+   "aliases": [],
    "url": "https://mino.mobi/slice",
    "live": true,
    "lives_at": "mino.mobi/slice",
@@ -11456,6 +11457,7 @@
   {
    "site": "fluoddity.mino.mobi/gallery",
    "key": "fluoddity.mino.mobi/gallery",
+   "aliases": [],
    "url": "https://fluoddity.mino.mobi/gallery",
    "live": true,
    "lives_at": null,
@@ -11484,44 +11486,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 43
-  },
-  {
-   "site": "mino.mobi/toruschess",
-   "key": "mino.mobi/toruschess",
-   "url": "https://mino.mobi/toruschess",
-   "live": true,
-   "lives_at": null,
-   "listed": false,
-   "category": null,
-   "heat": null,
-   "first_post": "2026-05-31",
-   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mn6c24anfs2g",
-   "your_posts": 1,
-   "crowd": 0.29,
-   "crowd_best": 0.29,
-   "likes": 2,
-   "reposts": 0,
-   "replies": 1,
-   "quotes": 1,
-   "norvid_likes": 5,
-   "norvid_replies": 3,
-   "norvid_quotes": 1,
-   "norvid_reposts": 0,
-   "commits": null,
-   "active_days": null,
-   "span_days": null,
-   "returns": null,
-   "lines": null,
-   "pages": null,
-   "tests": null,
-   "instructions": null,
-   "own_host": null,
-   "depth": null
+   "depth": 44
   },
   {
    "site": "g.mino.mobi/toruschess",
    "key": "g.mino.mobi/toruschess",
+   "aliases": [],
    "url": "https://g.mino.mobi/toruschess",
    "live": true,
    "lives_at": null,
@@ -11555,6 +11525,7 @@
   {
    "site": "judge.mino.mobi/sources",
    "key": "judge.mino.mobi/sources",
+   "aliases": [],
    "url": "https://judge.mino.mobi/sources",
    "live": true,
    "lives_at": null,
@@ -11588,6 +11559,7 @@
   {
    "site": "moji.mino.mobi/e/1f600",
    "key": "moji.mino.mobi/e/1f600",
+   "aliases": [],
    "url": "https://moji.mino.mobi/e/1f600",
    "live": true,
    "lives_at": null,
@@ -11621,6 +11593,7 @@
   {
    "site": "civ.mino.mobi/fred",
    "key": "civ.mino.mobi/fred",
+   "aliases": [],
    "url": "https://civ.mino.mobi/fred",
    "live": true,
    "lives_at": null,
@@ -11649,11 +11622,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 53
+   "depth": 54
   },
   {
    "site": "poll.mino.mobi/poll/214c1e5d-4bd4-425f-8d52-a77089c7be81",
    "key": "poll.mino.mobi/poll/214c1e5d-4bd4-425f-8d52-a77089c7be81",
+   "aliases": [],
    "url": "https://poll.mino.mobi/poll/214c1e5d-4bd4-425f-8d52-a77089c7be81",
    "live": true,
    "lives_at": null,
@@ -11687,6 +11661,7 @@
   {
    "site": "molt",
    "key": "games.mino.mobi/molt",
+   "aliases": [],
    "url": "https://games.mino.mobi/molt",
    "live": true,
    "lives_at": null,
@@ -11718,8 +11693,45 @@
    "depth": 61
   },
   {
+   "site": "mino.mobi/toruschess",
+   "key": "mino.mobi/toruschess",
+   "aliases": [
+    "clock.mino.mobi/toruschess"
+   ],
+   "url": "https://mino.mobi/toruschess",
+   "live": true,
+   "lives_at": null,
+   "listed": false,
+   "category": null,
+   "heat": null,
+   "first_post": "2026-03-30",
+   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3micnellz2s2v",
+   "your_posts": 2,
+   "crowd": 0.25,
+   "crowd_best": 0.29,
+   "likes": 4,
+   "reposts": 1,
+   "replies": 2,
+   "quotes": 2,
+   "norvid_likes": 7,
+   "norvid_replies": 5,
+   "norvid_quotes": 2,
+   "norvid_reposts": 3,
+   "commits": 2,
+   "active_days": 1,
+   "span_days": 0,
+   "returns": 0,
+   "lines": 677,
+   "pages": 1,
+   "tests": 0,
+   "instructions": false,
+   "own_host": false,
+   "depth": 23
+  },
+  {
    "site": "poll.mino.mobi/v/492056e4-9940-41c8-a28f-89ececf68565",
    "key": "poll.mino.mobi/v/492056e4-9940-41c8-a28f-89ececf68565",
+   "aliases": [],
    "url": "https://poll.mino.mobi/v/492056e4-9940-41c8-a28f-89ececf68565",
    "live": true,
    "lives_at": null,
@@ -11753,6 +11765,7 @@
   {
    "site": "poll.mino.mobi/poll/492056e4-9940-41c8-a28f-89ececf68565",
    "key": "poll.mino.mobi/poll/492056e4-9940-41c8-a28f-89ececf68565",
+   "aliases": [],
    "url": "https://poll.mino.mobi/poll/492056e4-9940-41c8-a28f-89ececf68565",
    "live": true,
    "lives_at": null,
@@ -11784,41 +11797,9 @@
    "depth": null
   },
   {
-   "site": "clock.mino.mobi/toruschess",
-   "key": "clock.mino.mobi/toruschess",
-   "url": "https://mino.mobi/toruschess",
-   "live": true,
-   "lives_at": "mino.mobi/toruschess",
-   "listed": false,
-   "category": null,
-   "heat": null,
-   "first_post": "2026-03-30",
-   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3micnellz2s2v",
-   "your_posts": 1,
-   "crowd": 0.25,
-   "crowd_best": 0.25,
-   "likes": 2,
-   "reposts": 1,
-   "replies": 1,
-   "quotes": 1,
-   "norvid_likes": 2,
-   "norvid_replies": 2,
-   "norvid_quotes": 1,
-   "norvid_reposts": 3,
-   "commits": 2,
-   "active_days": 1,
-   "span_days": 0,
-   "returns": 0,
-   "lines": 677,
-   "pages": 1,
-   "tests": 0,
-   "instructions": false,
-   "own_host": false,
-   "depth": 23
-  },
-  {
    "site": "mabinogi",
    "key": "mino.mobi/read/mabinogi",
+   "aliases": [],
    "url": "https://mino.mobi/read/mabinogi",
    "live": true,
    "lives_at": null,
@@ -11850,44 +11831,14 @@
    "depth": 18
   },
   {
-   "site": "read.mino.mobi/vitamerlini",
-   "key": "read.mino.mobi/vitamerlini",
-   "url": "https://read.mino.mobi/vitamerlini",
-   "live": true,
-   "lives_at": null,
-   "listed": false,
-   "category": null,
-   "heat": null,
-   "first_post": "2026-06-02",
-   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mndkostgak27",
-   "your_posts": 1,
-   "crowd": 0.22,
-   "crowd_best": 0.22,
-   "likes": 2,
-   "reposts": 0,
-   "replies": 0,
-   "quotes": 0,
-   "norvid_likes": 0,
-   "norvid_replies": 0,
-   "norvid_quotes": 0,
-   "norvid_reposts": 0,
-   "commits": 22,
-   "active_days": 1,
-   "span_days": 0,
-   "returns": 0,
-   "lines": 4729,
-   "pages": 1,
-   "tests": 0,
-   "instructions": false,
-   "own_host": false,
-   "depth": 42
-  },
-  {
    "site": "vitamerlini",
    "key": "mino.mobi/read/vitamerlini",
-   "url": "https://mino.mobi/read/vitamerlini",
+   "aliases": [
+    "read.mino.mobi/vitamerlini"
+   ],
+   "url": "https://read.mino.mobi/vitamerlini",
    "live": true,
-   "lives_at": null,
+   "lives_at": "read.mino.mobi/vitamerlini",
    "listed": true,
    "category": "tools",
    "heat": "hot",
@@ -11918,6 +11869,7 @@
   {
    "site": "fable.mino.mobi/gyre",
    "key": "fable.mino.mobi/gyre",
+   "aliases": [],
    "url": "https://fable.mino.mobi/gyre",
    "live": true,
    "lives_at": null,
@@ -11951,6 +11903,7 @@
   {
    "site": "tide.mino.mobi/profile",
    "key": "tide.mino.mobi/profile",
+   "aliases": [],
    "url": "https://tide.mino.mobi/profile",
    "live": true,
    "lives_at": null,
@@ -11984,6 +11937,7 @@
   {
    "site": "biome.mino.mobi/sprite/muscle",
    "key": "biome.mino.mobi/sprite/muscle",
+   "aliases": [],
    "url": "https://biome.mino.mobi/sprite/muscle",
    "live": true,
    "lives_at": null,
@@ -12017,6 +11971,7 @@
   {
    "site": "read.mino.mobi/alch",
    "key": "read.mino.mobi/alch",
+   "aliases": [],
    "url": "https://read.mino.mobi/alch",
    "live": true,
    "lives_at": null,
@@ -12048,74 +12003,9 @@
    "depth": 52
   },
   {
-   "site": "ink",
-   "key": "mino.mobi/wars/ink",
-   "url": "https://mino.mobi/wars/ink",
-   "live": true,
-   "lives_at": null,
-   "listed": true,
-   "category": "data",
-   "heat": "hot",
-   "first_post": "2026-08-25",
-   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mtwwuun4sc2t",
-   "your_posts": 1,
-   "crowd": 0.2,
-   "crowd_best": 0.2,
-   "likes": 2,
-   "reposts": 0,
-   "replies": 0,
-   "quotes": 0,
-   "norvid_likes": 0,
-   "norvid_replies": 0,
-   "norvid_quotes": 0,
-   "norvid_reposts": 0,
-   "commits": 9,
-   "active_days": 1,
-   "span_days": 0,
-   "returns": 0,
-   "lines": 4223,
-   "pages": 1,
-   "tests": 0,
-   "instructions": false,
-   "own_host": false,
-   "depth": 45
-  },
-  {
-   "site": "ship",
-   "key": "g.mino.mobi/ship",
-   "url": "https://g.mino.mobi/ship",
-   "live": true,
-   "lives_at": null,
-   "listed": true,
-   "category": "games",
-   "heat": "hot",
-   "first_post": "2026-09-14",
-   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mviwm727i22i",
-   "your_posts": 1,
-   "crowd": 0.2,
-   "crowd_best": 0.2,
-   "likes": 2,
-   "reposts": 1,
-   "replies": 1,
-   "quotes": 1,
-   "norvid_likes": 3,
-   "norvid_replies": 3,
-   "norvid_quotes": 1,
-   "norvid_reposts": 1,
-   "commits": null,
-   "active_days": null,
-   "span_days": null,
-   "returns": null,
-   "lines": null,
-   "pages": null,
-   "tests": null,
-   "instructions": null,
-   "own_host": null,
-   "depth": null
-  },
-  {
    "site": "conics out of sand",
    "key": "henderhead.mino.mobi/sand",
+   "aliases": [],
    "url": "https://henderhead.mino.mobi/sand",
    "live": true,
    "lives_at": null,
@@ -12149,6 +12039,7 @@
   {
    "site": "hyperball.mino.mobi",
    "key": "hyperball.mino.mobi",
+   "aliases": [],
    "url": "https://hyperball.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -12182,6 +12073,7 @@
   {
    "site": "uni.mino.mobi/monster",
    "key": "uni.mino.mobi/monster",
+   "aliases": [],
    "url": "https://uni.mino.mobi/monster",
    "live": true,
    "lives_at": null,
@@ -12210,11 +12102,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 27
+   "depth": 26
   },
   {
    "site": "uni.mino.mobi/moonshine",
    "key": "uni.mino.mobi/moonshine",
+   "aliases": [],
    "url": "https://uni.mino.mobi/moonshine",
    "live": true,
    "lives_at": null,
@@ -12248,6 +12141,7 @@
   {
    "site": "four.mino.mobi/atom/gravity",
    "key": "four.mino.mobi/atom/gravity",
+   "aliases": [],
    "url": "https://four.mino.mobi/atom/gravity",
    "live": true,
    "lives_at": null,
@@ -12276,11 +12170,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 39
+   "depth": 38
   },
   {
    "site": "games.mino.mobi/plateau/foam",
    "key": "games.mino.mobi/plateau/foam",
+   "aliases": [],
    "url": "https://games.mino.mobi/plateau/foam",
    "live": true,
    "lives_at": null,
@@ -12314,6 +12209,7 @@
   {
    "site": "games.mino.mobi/atom4",
    "key": "games.mino.mobi/atom4",
+   "aliases": [],
    "url": "https://four.mino.mobi/atom",
    "live": true,
    "lives_at": "four.mino.mobi/atom",
@@ -12347,6 +12243,7 @@
   {
    "site": "games.mino.mobi/atom4/force",
    "key": "games.mino.mobi/atom4/force",
+   "aliases": [],
    "url": "https://four.mino.mobi/atom/force",
    "live": true,
    "lives_at": "four.mino.mobi/atom/force",
@@ -12380,6 +12277,7 @@
   {
    "site": "four.mino.mobi/atom/darbon",
    "key": "four.mino.mobi/atom/darbon",
+   "aliases": [],
    "url": "https://four.mino.mobi/atom/darbon",
    "live": true,
    "lives_at": null,
@@ -12411,74 +12309,81 @@
    "depth": 50
   },
   {
-   "site": "g",
-   "key": "g.mino.mobi",
-   "url": "https://g.mino.mobi",
+   "site": "breeder",
+   "key": "fluoddity.mino.mobi/breed.html",
+   "aliases": [
+    "fluoddity.mino.mobi/breed"
+   ],
+   "url": "https://fluoddity.mino.mobi/breed",
+   "live": true,
+   "lives_at": "fluoddity.mino.mobi/breed",
+   "listed": true,
+   "category": "games",
+   "heat": "warm",
+   "first_post": "2026-05-28",
+   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mmvc5t7quc2b",
+   "your_posts": 3,
+   "crowd": 0.14,
+   "crowd_best": 2,
+   "likes": 16,
+   "reposts": 1,
+   "replies": 3,
+   "quotes": 0,
+   "norvid_likes": 0,
+   "norvid_replies": 0,
+   "norvid_quotes": 0,
+   "norvid_reposts": 1,
+   "commits": 10,
+   "active_days": 4,
+   "span_days": 5,
+   "returns": 0,
+   "lines": 552,
+   "pages": 0,
+   "tests": 0,
+   "instructions": false,
+   "own_host": false,
+   "depth": 48
+  },
+  {
+   "site": "sweat",
+   "key": "mino.mobi/sweat",
+   "aliases": [
+    "sweat.mino.mobi"
+   ],
+   "url": "https://mino.mobi/sweat",
    "live": true,
    "lives_at": null,
    "listed": true,
-   "category": "games",
-   "heat": "hot",
-   "first_post": "2026-04-11",
-   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mjaq2qq4tc2i",
-   "your_posts": 3,
+   "category": "tools",
+   "heat": "cold",
+   "first_post": "2026-02-28",
+   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mfveeg33os2d",
+   "your_posts": 2,
    "crowd": 0.14,
-   "crowd_best": 0.36,
-   "likes": 7,
+   "crowd_best": 0.14,
+   "likes": 2,
    "reposts": 0,
-   "replies": 0,
+   "replies": 2,
    "quotes": 0,
-   "norvid_likes": 5,
+   "norvid_likes": 4,
    "norvid_replies": 3,
    "norvid_quotes": 1,
    "norvid_reposts": 0,
-   "commits": 4,
-   "active_days": 3,
-   "span_days": 56,
+   "commits": 7,
+   "active_days": 2,
+   "span_days": 52,
    "returns": 1,
-   "lines": 120,
-   "pages": 0,
-   "tests": 0,
-   "instructions": true,
-   "own_host": true,
-   "depth": 61
-  },
-  {
-   "site": "airchat",
-   "key": "airchat.mino.mobi",
-   "url": "https://airchat.mino.mobi",
-   "live": true,
-   "lives_at": null,
-   "listed": true,
-   "category": "bluesky",
-   "heat": "hot",
-   "first_post": "2026-05-21",
-   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mmf4okoqz226",
-   "your_posts": 3,
-   "crowd": 0.14,
-   "crowd_best": 0.43,
-   "likes": 6,
-   "reposts": 0,
-   "replies": 1,
-   "quotes": 0,
-   "norvid_likes": 14,
-   "norvid_replies": 17,
-   "norvid_quotes": 5,
-   "norvid_reposts": 3,
-   "commits": 28,
-   "active_days": 4,
-   "span_days": 67,
-   "returns": 1,
-   "lines": 5704,
+   "lines": 2615,
    "pages": 1,
    "tests": 0,
-   "instructions": true,
-   "own_host": true,
-   "depth": 78
+   "instructions": false,
+   "own_host": false,
+   "depth": 59
   },
   {
    "site": "prism",
    "key": "photo.mino.mobi/prism",
+   "aliases": [],
    "url": "https://photo.mino.mobi/prism",
    "live": true,
    "lives_at": null,
@@ -12510,41 +12415,9 @@
    "depth": null
   },
   {
-   "site": "sweat.mino.mobi",
-   "key": "sweat.mino.mobi",
-   "url": "https://mino.mobi/sweat",
-   "live": true,
-   "lives_at": "mino.mobi/sweat",
-   "listed": false,
-   "category": null,
-   "heat": null,
-   "first_post": "2026-02-28",
-   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mfveeg33os2d",
-   "your_posts": 1,
-   "crowd": 0.14,
-   "crowd_best": 0.14,
-   "likes": 1,
-   "reposts": 0,
-   "replies": 1,
-   "quotes": 0,
-   "norvid_likes": 0,
-   "norvid_replies": 0,
-   "norvid_quotes": 0,
-   "norvid_reposts": 0,
-   "commits": 7,
-   "active_days": 2,
-   "span_days": 52,
-   "returns": 1,
-   "lines": 2615,
-   "pages": 1,
-   "tests": 0,
-   "instructions": false,
-   "own_host": false,
-   "depth": 58
-  },
-  {
    "site": "poll.mino.mobi/v/6d710588-7e01-476e-81b6-c3400d23f367",
    "key": "poll.mino.mobi/v/6d710588-7e01-476e-81b6-c3400d23f367",
+   "aliases": [],
    "url": "https://poll.mino.mobi/v/6d710588-7e01-476e-81b6-c3400d23f367",
    "live": true,
    "lives_at": null,
@@ -12578,6 +12451,7 @@
   {
    "site": "poll.mino.mobi/poll/6d710588-7e01-476e-81b6-c3400d23f367",
    "key": "poll.mino.mobi/poll/6d710588-7e01-476e-81b6-c3400d23f367",
+   "aliases": [],
    "url": "https://poll.mino.mobi/poll/6d710588-7e01-476e-81b6-c3400d23f367",
    "live": true,
    "lives_at": null,
@@ -12611,9 +12485,10 @@
   {
    "site": "cards.mino.mobi/constellation",
    "key": "cards.mino.mobi/constellation",
-   "url": "https://mino.mobi/cards/games/constellation",
+   "aliases": [],
+   "url": "https://cards.mino.mobi/games/constellation",
    "live": true,
-   "lives_at": "mino.mobi/cards/games/constellation",
+   "lives_at": "cards.mino.mobi/games/constellation",
    "listed": false,
    "category": null,
    "heat": null,
@@ -12642,41 +12517,9 @@
    "depth": null
   },
   {
-   "site": "read.mino.mobi/culhwch",
-   "key": "read.mino.mobi/culhwch",
-   "url": "https://read.mino.mobi/culhwch",
-   "live": true,
-   "lives_at": null,
-   "listed": false,
-   "category": null,
-   "heat": null,
-   "first_post": "2026-05-27",
-   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mmuc26s3k22n",
-   "your_posts": 1,
-   "crowd": 0.14,
-   "crowd_best": 0.14,
-   "likes": 1,
-   "reposts": 0,
-   "replies": 0,
-   "quotes": 1,
-   "norvid_likes": 1,
-   "norvid_replies": 0,
-   "norvid_quotes": 0,
-   "norvid_reposts": 0,
-   "commits": 13,
-   "active_days": 4,
-   "span_days": 6,
-   "returns": 0,
-   "lines": 2438,
-   "pages": 1,
-   "tests": 0,
-   "instructions": false,
-   "own_host": false,
-   "depth": 55
-  },
-  {
    "site": "cat.mino.mobi",
    "key": "cat.mino.mobi",
+   "aliases": [],
    "url": "https://mino.mobi/cat",
    "live": true,
    "lives_at": "mino.mobi/cat",
@@ -12708,41 +12551,9 @@
    "depth": 74
   },
   {
-   "site": "fluoddity.mino.mobi/breed",
-   "key": "fluoddity.mino.mobi/breed",
-   "url": "https://fluoddity.mino.mobi/breed",
-   "live": true,
-   "lives_at": null,
-   "listed": false,
-   "category": null,
-   "heat": null,
-   "first_post": "2026-05-28",
-   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mmvc5t7quc2b",
-   "your_posts": 1,
-   "crowd": 0.14,
-   "crowd_best": 0.14,
-   "likes": 1,
-   "reposts": 0,
-   "replies": 1,
-   "quotes": 0,
-   "norvid_likes": 0,
-   "norvid_replies": 0,
-   "norvid_quotes": 0,
-   "norvid_reposts": 0,
-   "commits": 10,
-   "active_days": 4,
-   "span_days": 5,
-   "returns": 0,
-   "lines": 552,
-   "pages": 0,
-   "tests": 0,
-   "instructions": false,
-   "own_host": false,
-   "depth": 47
-  },
-  {
    "site": "read.mino.mobi/owain",
    "key": "read.mino.mobi/owain",
+   "aliases": [],
    "url": "https://read.mino.mobi/owain",
    "live": true,
    "lives_at": null,
@@ -12776,6 +12587,7 @@
   {
    "site": "cards.mino.mobi",
    "key": "cards.mino.mobi",
+   "aliases": [],
    "url": "https://cards.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -12809,6 +12621,7 @@
   {
    "site": "poll.mino.mobi/v/c13d8ee0-781e-4787-816c-342c81e65efe",
    "key": "poll.mino.mobi/v/c13d8ee0-781e-4787-816c-342c81e65efe",
+   "aliases": [],
    "url": "https://poll.mino.mobi/v/c13d8ee0-781e-4787-816c-342c81e65efe",
    "live": true,
    "lives_at": null,
@@ -12842,6 +12655,7 @@
   {
    "site": "poll.mino.mobi/poll/c13d8ee0-781e-4787-816c-342c81e65efe",
    "key": "poll.mino.mobi/poll/c13d8ee0-781e-4787-816c-342c81e65efe",
+   "aliases": [],
    "url": "https://poll.mino.mobi/poll/c13d8ee0-781e-4787-816c-342c81e65efe",
    "live": true,
    "lives_at": null,
@@ -12875,6 +12689,7 @@
   {
    "site": "poll.mino.mobi/v/fb4dd4fe-d27e-4ddc-951d-89d34d7e70d4",
    "key": "poll.mino.mobi/v/fb4dd4fe-d27e-4ddc-951d-89d34d7e70d4",
+   "aliases": [],
    "url": "https://poll.mino.mobi/v/fb4dd4fe-d27e-4ddc-951d-89d34d7e70d4",
    "live": true,
    "lives_at": null,
@@ -12908,6 +12723,7 @@
   {
    "site": "poll.mino.mobi/poll/fb4dd4fe-d27e-4ddc-951d-89d34d7e70d4",
    "key": "poll.mino.mobi/poll/fb4dd4fe-d27e-4ddc-951d-89d34d7e70d4",
+   "aliases": [],
    "url": "https://poll.mino.mobi/poll/fb4dd4fe-d27e-4ddc-951d-89d34d7e70d4",
    "live": true,
    "lives_at": null,
@@ -12941,6 +12757,7 @@
   {
    "site": "poll.mino.mobi/v/683f8c67-ba85-4e98-9d9a-7a65909d7328",
    "key": "poll.mino.mobi/v/683f8c67-ba85-4e98-9d9a-7a65909d7328",
+   "aliases": [],
    "url": "https://poll.mino.mobi/v/683f8c67-ba85-4e98-9d9a-7a65909d7328",
    "live": true,
    "lives_at": null,
@@ -12974,6 +12791,7 @@
   {
    "site": "poll.mino.mobi/poll/683f8c67-ba85-4e98-9d9a-7a65909d7328",
    "key": "poll.mino.mobi/poll/683f8c67-ba85-4e98-9d9a-7a65909d7328",
+   "aliases": [],
    "url": "https://poll.mino.mobi/poll/683f8c67-ba85-4e98-9d9a-7a65909d7328",
    "live": true,
    "lives_at": null,
@@ -13007,6 +12825,7 @@
   {
    "site": "four.mino.mobi/fusion/chart",
    "key": "four.mino.mobi/fusion/chart",
+   "aliases": [],
    "url": "https://four.mino.mobi/fusion/chart",
    "live": true,
    "lives_at": null,
@@ -13040,6 +12859,7 @@
   {
    "site": "four.mino.mobi/papers/p1/draft/paper",
    "key": "four.mino.mobi/papers/p1/draft/paper",
+   "aliases": [],
    "url": "https://four.mino.mobi/papers/p1/draft/paper",
    "live": true,
    "lives_at": null,
@@ -13073,6 +12893,7 @@
   {
    "site": "cards.mino.mobi/games/recipe",
    "key": "cards.mino.mobi/games/recipe",
+   "aliases": [],
    "url": "https://cards.mino.mobi/games/recipe",
    "live": true,
    "lives_at": null,
@@ -13104,74 +12925,9 @@
    "depth": 17
   },
   {
-   "site": "math.mino.mobi",
-   "key": "math.mino.mobi",
-   "url": "https://math.mino.mobi",
-   "live": true,
-   "lives_at": null,
-   "listed": false,
-   "category": null,
-   "heat": null,
-   "first_post": "2026-06-26",
-   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mp5z7hmgps2m",
-   "your_posts": 2,
-   "crowd": 0.11,
-   "crowd_best": 0.36,
-   "likes": 5,
-   "reposts": 1,
-   "replies": 1,
-   "quotes": 0,
-   "norvid_likes": 2,
-   "norvid_replies": 2,
-   "norvid_quotes": 1,
-   "norvid_reposts": 2,
-   "commits": 30,
-   "active_days": 17,
-   "span_days": 165,
-   "returns": 4,
-   "lines": 1560,
-   "pages": 1,
-   "tests": 0,
-   "instructions": true,
-   "own_host": true,
-   "depth": 86
-  },
-  {
-   "site": "pac",
-   "key": "torus.mino.mobi/pac",
-   "url": "https://torus.mino.mobi/pac",
-   "live": true,
-   "lives_at": null,
-   "listed": true,
-   "category": "games",
-   "heat": "hot",
-   "first_post": "2026-06-05",
-   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mnky3n4tks2k",
-   "your_posts": 1,
-   "crowd": 0.11,
-   "crowd_best": 0.11,
-   "likes": 1,
-   "reposts": 0,
-   "replies": 1,
-   "quotes": 0,
-   "norvid_likes": 1,
-   "norvid_replies": 0,
-   "norvid_quotes": 1,
-   "norvid_reposts": 0,
-   "commits": 18,
-   "active_days": 2,
-   "span_days": 1,
-   "returns": 0,
-   "lines": 2595,
-   "pages": 1,
-   "tests": 0,
-   "instructions": false,
-   "own_host": false,
-   "depth": 49
-  },
-  {
    "site": "gen",
    "key": "games.mino.mobi/gen",
+   "aliases": [],
    "url": "https://games.mino.mobi/gen",
    "live": true,
    "lives_at": null,
@@ -13205,6 +12961,7 @@
   {
    "site": "fable.mino.mobi/puzz",
    "key": "fable.mino.mobi/puzz",
+   "aliases": [],
    "url": "https://fable.mino.mobi/puzz",
    "live": true,
    "lives_at": null,
@@ -13238,6 +12995,7 @@
   {
    "site": "fable.mino.mobi/flux",
    "key": "fable.mino.mobi/flux",
+   "aliases": [],
    "url": "https://fable.mino.mobi/flux",
    "live": true,
    "lives_at": null,
@@ -13271,6 +13029,7 @@
   {
    "site": "tabard",
    "key": "hoop-archive.mino.mobi/v095",
+   "aliases": [],
    "url": "https://hoop-archive.mino.mobi/v095",
    "live": true,
    "lives_at": null,
@@ -13304,6 +13063,7 @@
   {
    "site": "read.mino.mobi/portrait",
    "key": "read.mino.mobi/portrait",
+   "aliases": [],
    "url": "https://read.mino.mobi/portrait",
    "live": true,
    "lives_at": null,
@@ -13332,11 +13092,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 41
+   "depth": 40
   },
   {
    "site": "table",
    "key": "table.mino.mobi",
+   "aliases": [],
    "url": "https://table.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -13370,6 +13131,7 @@
   {
    "site": "office",
    "key": "mino.mobi/office",
+   "aliases": [],
    "url": "https://mino.mobi/office",
    "live": true,
    "lives_at": null,
@@ -13403,6 +13165,7 @@
   {
    "site": "cad.mino.mobi/docs",
    "key": "cad.mino.mobi/docs",
+   "aliases": [],
    "url": "https://cad.mino.mobi/docs",
    "live": true,
    "lives_at": null,
@@ -13422,20 +13185,21 @@
    "norvid_replies": 0,
    "norvid_quotes": 0,
    "norvid_reposts": 0,
-   "commits": 255,
-   "active_days": 79,
-   "span_days": 280,
-   "returns": 3,
-   "lines": 13682,
-   "pages": 0,
-   "tests": 0,
-   "instructions": false,
-   "own_host": false,
-   "depth": 97
+   "commits": null,
+   "active_days": null,
+   "span_days": null,
+   "returns": null,
+   "lines": null,
+   "pages": null,
+   "tests": null,
+   "instructions": null,
+   "own_host": null,
+   "depth": null
   },
   {
    "site": "studio",
    "key": "studio.mino.mobi",
+   "aliases": [],
    "url": "https://studio.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -13464,11 +13228,12 @@
    "tests": 1,
    "instructions": true,
    "own_host": true,
-   "depth": 90
+   "depth": 91
   },
   {
    "site": "mannequin",
    "key": "studio.mino.mobi/figure",
+   "aliases": [],
    "url": "https://studio.mino.mobi/figure",
    "live": true,
    "lives_at": null,
@@ -13502,6 +13267,7 @@
   {
    "site": "unique",
    "key": "b.mino.mobi/unique",
+   "aliases": [],
    "url": "https://b.mino.mobi/unique",
    "live": true,
    "lives_at": null,
@@ -13535,6 +13301,7 @@
   {
    "site": "ai-edu",
    "key": "ai.mino.mobi",
+   "aliases": [],
    "url": "https://ai.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -13563,11 +13330,12 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 82
+   "depth": 83
   },
   {
    "site": "civ.mino.mobi/dash",
    "key": "civ.mino.mobi/dash",
+   "aliases": [],
    "url": "https://civ.mino.mobi/dash",
    "live": true,
    "lives_at": null,
@@ -13601,6 +13369,7 @@
   {
    "site": "four-table",
    "key": "four.mino.mobi/table",
+   "aliases": [],
    "url": "https://four.mino.mobi/table",
    "live": true,
    "lives_at": null,
@@ -13629,11 +13398,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 59
+   "depth": 60
   },
   {
    "site": "thread",
    "key": "b.mino.mobi/thread",
+   "aliases": [],
    "url": "https://b.mino.mobi/thread",
    "live": true,
    "lives_at": null,
@@ -13667,6 +13437,7 @@
   {
    "site": "read.mino.mobi/samhain",
    "key": "read.mino.mobi/samhain",
+   "aliases": [],
    "url": "https://read.mino.mobi/samhain",
    "live": true,
    "lives_at": null,
@@ -13698,41 +13469,9 @@
    "depth": 50
   },
   {
-   "site": "sweat",
-   "key": "mino.mobi/sweat",
-   "url": "https://mino.mobi/sweat",
-   "live": true,
-   "lives_at": null,
-   "listed": true,
-   "category": "tools",
-   "heat": "cold",
-   "first_post": "2026-11-24",
-   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3n2zfaq5qzc2n",
-   "your_posts": 1,
-   "crowd": 0.06,
-   "crowd_best": 0.06,
-   "likes": 1,
-   "reposts": 0,
-   "replies": 1,
-   "quotes": 0,
-   "norvid_likes": 4,
-   "norvid_replies": 3,
-   "norvid_quotes": 1,
-   "norvid_reposts": 0,
-   "commits": 7,
-   "active_days": 2,
-   "span_days": 52,
-   "returns": 1,
-   "lines": 2615,
-   "pages": 1,
-   "tests": 0,
-   "instructions": false,
-   "own_host": false,
-   "depth": 58
-  },
-  {
    "site": "plateau",
    "key": "games.mino.mobi/plateau",
+   "aliases": [],
    "url": "https://games.mino.mobi/plateau",
    "live": true,
    "lives_at": null,
@@ -13766,6 +13505,7 @@
   {
    "site": "poll.mino.mobi/poll/ccabc857-c494-46b8-b1f8-4e0e52b00ac2",
    "key": "poll.mino.mobi/poll/ccabc857-c494-46b8-b1f8-4e0e52b00ac2",
+   "aliases": [],
    "url": "https://poll.mino.mobi/poll/ccabc857-c494-46b8-b1f8-4e0e52b00ac2",
    "live": true,
    "lives_at": null,
@@ -13797,8 +13537,45 @@
    "depth": null
   },
   {
+   "site": "ship",
+   "key": "g.mino.mobi/ship",
+   "aliases": [
+    "mino.mobi/clock/ship"
+   ],
+   "url": "https://mino.mobi/clock/ship",
+   "live": true,
+   "lives_at": "mino.mobi/clock/ship",
+   "listed": true,
+   "category": "games",
+   "heat": "hot",
+   "first_post": "2026-05-21",
+   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mmewxp6hp22o",
+   "your_posts": 2,
+   "crowd": 0,
+   "crowd_best": 0.2,
+   "likes": 2,
+   "reposts": 1,
+   "replies": 2,
+   "quotes": 1,
+   "norvid_likes": 3,
+   "norvid_replies": 3,
+   "norvid_quotes": 1,
+   "norvid_reposts": 1,
+   "commits": 6,
+   "active_days": 1,
+   "span_days": 0,
+   "returns": 0,
+   "lines": 1565,
+   "pages": 1,
+   "tests": 0,
+   "instructions": false,
+   "own_host": false,
+   "depth": 32
+  },
+  {
    "site": "jurassic",
    "key": "jurassic.mino.mobi",
+   "aliases": [],
    "url": "https://jurassic.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -13832,6 +13609,7 @@
   {
    "site": "time.mino.mobi/entry",
    "key": "time.mino.mobi/entry",
+   "aliases": [],
    "url": "https://time.mino.mobi/entry",
    "live": true,
    "lives_at": null,
@@ -13860,11 +13638,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 61
+   "depth": 62
   },
   {
    "site": "poll.mino.mobi/v/ccabc857-c494-46b8-b1f8-4e0e52b00ac2",
    "key": "poll.mino.mobi/v/ccabc857-c494-46b8-b1f8-4e0e52b00ac2",
+   "aliases": [],
    "url": "https://poll.mino.mobi/v/ccabc857-c494-46b8-b1f8-4e0e52b00ac2",
    "live": true,
    "lives_at": null,
@@ -13898,6 +13677,7 @@
   {
    "site": "zoom.mino.mobi/communities",
    "key": "zoom.mino.mobi/communities",
+   "aliases": [],
    "url": "https://zoom.mino.mobi/communities",
    "live": true,
    "lives_at": null,
@@ -13931,9 +13711,10 @@
   {
    "site": "cards.mino.mobi/wikinatomy",
    "key": "cards.mino.mobi/wikinatomy",
-   "url": "https://mino.mobi/cards/games/wikinatomy",
+   "aliases": [],
+   "url": "https://cards.mino.mobi/collection/wikinatomy",
    "live": true,
-   "lives_at": "mino.mobi/cards/games/wikinatomy",
+   "lives_at": "cards.mino.mobi/collection/wikinatomy",
    "listed": false,
    "category": null,
    "heat": null,
@@ -13964,9 +13745,10 @@
   {
    "site": "cards.mino.mobi/gemwoo",
    "key": "cards.mino.mobi/gemwoo",
-   "url": "https://mino.mobi/cards/games/gemwoo",
+   "aliases": [],
+   "url": "https://cards.mino.mobi/collection/gemwoo",
    "live": true,
-   "lives_at": "mino.mobi/cards/games/gemwoo",
+   "lives_at": "cards.mino.mobi/collection/gemwoo",
    "listed": false,
    "category": null,
    "heat": null,
@@ -13997,6 +13779,7 @@
   {
    "site": "wave.mino.mobi",
    "key": "wave.mino.mobi",
+   "aliases": [],
    "url": "https://mino.mobi/wave",
    "live": true,
    "lives_at": "mino.mobi/wave",
@@ -14025,47 +13808,17 @@
    "tests": 0,
    "instructions": true,
    "own_host": false,
-   "depth": 90
-  },
-  {
-   "site": "read.mino.mobi/post01",
-   "key": "read.mino.mobi/post01",
-   "url": "https://read.mino.mobi/post01",
-   "live": true,
-   "lives_at": null,
-   "listed": false,
-   "category": null,
-   "heat": null,
-   "first_post": "2026-04-29",
-   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mkmdy6xwr22f",
-   "your_posts": 1,
-   "crowd": 0,
-   "crowd_best": 0,
-   "likes": 0,
-   "reposts": 0,
-   "replies": 0,
-   "quotes": 0,
-   "norvid_likes": 0,
-   "norvid_replies": 0,
-   "norvid_quotes": 0,
-   "norvid_reposts": 0,
-   "commits": 13,
-   "active_days": 3,
-   "span_days": 2,
-   "returns": 0,
-   "lines": 3526,
-   "pages": 1,
-   "tests": 0,
-   "instructions": false,
-   "own_host": false,
-   "depth": 53
+   "depth": 91
   },
   {
    "site": "post01",
    "key": "mino.mobi/read/post01",
-   "url": "https://mino.mobi/read/post01",
+   "aliases": [
+    "read.mino.mobi/post01"
+   ],
+   "url": "https://read.mino.mobi/post01",
    "live": true,
-   "lives_at": null,
+   "lives_at": "read.mino.mobi/post01",
    "listed": true,
    "category": "tools",
    "heat": "hot",
@@ -14091,44 +13844,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 53
-  },
-  {
-   "site": "mino.mobi/clock/ship",
-   "key": "mino.mobi/clock/ship",
-   "url": "https://mino.mobi/clock/ship",
-   "live": true,
-   "lives_at": null,
-   "listed": false,
-   "category": null,
-   "heat": null,
-   "first_post": "2026-05-21",
-   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3mmewxp6hp22o",
-   "your_posts": 1,
-   "crowd": 0,
-   "crowd_best": 0,
-   "likes": 0,
-   "reposts": 0,
-   "replies": 1,
-   "quotes": 0,
-   "norvid_likes": 0,
-   "norvid_replies": 0,
-   "norvid_quotes": 0,
-   "norvid_reposts": 0,
-   "commits": 6,
-   "active_days": 1,
-   "span_days": 0,
-   "returns": 0,
-   "lines": 1565,
-   "pages": 1,
-   "tests": 0,
-   "instructions": false,
-   "own_host": false,
-   "depth": 31
+   "depth": 54
   },
   {
    "site": "fluoddity.mino.mobi/select",
    "key": "fluoddity.mino.mobi/select",
+   "aliases": [],
    "url": "https://fluoddity.mino.mobi/select",
    "live": true,
    "lives_at": null,
@@ -14162,6 +13883,7 @@
   {
    "site": "tablet",
    "key": "g.mino.mobi/tablet",
+   "aliases": [],
    "url": "https://g.mino.mobi/tablet",
    "live": true,
    "lives_at": null,
@@ -14195,6 +13917,7 @@
   {
    "site": "wc",
    "key": "rite.mino.mobi/wc",
+   "aliases": [],
    "url": "https://rite.mino.mobi/wc",
    "live": true,
    "lives_at": null,
@@ -14228,6 +13951,7 @@
   {
    "site": "tetro",
    "key": "fable.mino.mobi/tetro",
+   "aliases": [],
    "url": "https://fable.mino.mobi/tetro",
    "live": true,
    "lives_at": null,
@@ -14261,6 +13985,7 @@
   {
    "site": "reef",
    "key": "reef.mino.mobi",
+   "aliases": [],
    "url": "https://reef.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -14294,6 +14019,7 @@
   {
    "site": "lathe",
    "key": "b.mino.mobi/lathe",
+   "aliases": [],
    "url": "https://b.mino.mobi/lathe",
    "live": true,
    "lives_at": null,
@@ -14327,6 +14053,7 @@
   {
    "site": "wormhole.mino.mobi/p/868888246.f",
    "key": "wormhole.mino.mobi/p/868888246.f",
+   "aliases": [],
    "url": "https://wormhole.mino.mobi/p/868888246.f",
    "live": true,
    "lives_at": null,
@@ -14360,6 +14087,7 @@
   {
    "site": "stats",
    "key": "mino.mobi/stats",
+   "aliases": [],
    "url": "https://mino.mobi/stats",
    "live": true,
    "lives_at": null,
@@ -14388,11 +14116,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 91
+   "depth": 92
   },
   {
    "site": "polis.mino.mobi",
    "key": "polis.mino.mobi",
+   "aliases": [],
    "url": "https://polis.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -14421,11 +14150,12 @@
    "tests": 6,
    "instructions": true,
    "own_host": true,
-   "depth": 92
+   "depth": 93
   },
   {
    "site": "the minormobius lectures",
    "key": "studio.mino.mobi/lecture",
+   "aliases": [],
    "url": "https://studio.mino.mobi/lecture",
    "live": true,
    "lives_at": null,
@@ -14459,6 +14189,7 @@
   {
    "site": "kata.mino.mobi/twist",
    "key": "kata.mino.mobi/twist",
+   "aliases": [],
    "url": "https://kata.mino.mobi/twist",
    "live": true,
    "lives_at": null,
@@ -14492,6 +14223,7 @@
   {
    "site": "wormhole",
    "key": "wormhole.mino.mobi",
+   "aliases": [],
    "url": "https://wormhole.mino.mobi",
    "live": true,
    "lives_at": null,
@@ -14520,11 +14252,12 @@
    "tests": 6,
    "instructions": true,
    "own_host": true,
-   "depth": 87
+   "depth": 88
   },
   {
    "site": "lattice",
    "key": "g.mino.mobi/lattice",
+   "aliases": [],
    "url": "https://g.mino.mobi/lattice",
    "live": true,
    "lives_at": null,
@@ -14558,6 +14291,7 @@
   {
    "site": "sprite",
    "key": "mega.mino.mobi/sprite",
+   "aliases": [],
    "url": "https://mega.mino.mobi/sprite",
    "live": true,
    "lives_at": null,
@@ -14586,11 +14320,14 @@
    "tests": 12,
    "instructions": false,
    "own_host": false,
-   "depth": 71
+   "depth": 72
   },
   {
    "site": "meander",
    "key": "mino.mobi/meander",
+   "aliases": [
+    "math.mino.mobi/meander"
+   ],
    "url": "https://mino.mobi/meander",
    "live": true,
    "lives_at": null,
@@ -14619,11 +14356,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 26
+   "depth": 27
   },
   {
    "site": "gantry",
    "key": "tjs.mino.mobi/gantry",
+   "aliases": [],
    "url": "https://tjs.mino.mobi/gantry",
    "live": true,
    "lives_at": null,
@@ -14657,6 +14395,7 @@
   {
    "site": "fathom",
    "key": "games.mino.mobi/fathom",
+   "aliases": [],
    "url": "https://games.mino.mobi/fathom",
    "live": true,
    "lives_at": null,
@@ -14685,11 +14424,48 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 45
+   "depth": 46
+  },
+  {
+   "site": "diffract",
+   "key": "mino.mobi/cards/collection/diffract.html",
+   "aliases": [
+    "cards.mino.mobi/collection/diffract"
+   ],
+   "url": "https://mino.mobi/cards/collection/diffract",
+   "live": true,
+   "lives_at": "mino.mobi/cards/collection/diffract",
+   "listed": true,
+   "category": "data",
+   "heat": "hot",
+   "first_post": "2024-01-24",
+   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3kjqmgtg7m22w",
+   "your_posts": 2,
+   "crowd": null,
+   "crowd_best": 4.44,
+   "likes": 51,
+   "reposts": 10,
+   "replies": 8,
+   "quotes": 1,
+   "norvid_likes": 0,
+   "norvid_replies": 0,
+   "norvid_quotes": 0,
+   "norvid_reposts": 0,
+   "commits": 1,
+   "active_days": 1,
+   "span_days": 0,
+   "returns": 0,
+   "lines": 605,
+   "pages": 0,
+   "tests": 0,
+   "instructions": false,
+   "own_host": false,
+   "depth": 20
   },
   {
    "site": "exterior",
    "key": "ns.mino.mobi/exterior",
+   "aliases": [],
    "url": "https://ns.mino.mobi/exterior",
    "live": true,
    "lives_at": null,
@@ -14723,6 +14499,7 @@
   {
    "site": "crucible",
    "key": "mino.mobi/crucible",
+   "aliases": [],
    "url": "https://mino.mobi/crucible",
    "live": true,
    "lives_at": null,
@@ -14756,6 +14533,7 @@
   {
    "site": "telegraph",
    "key": "games.mino.mobi/telegraph",
+   "aliases": [],
    "url": "https://games.mino.mobi/telegraph",
    "live": true,
    "lives_at": null,
@@ -14784,11 +14562,12 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 72
+   "depth": 73
   },
   {
    "site": "homeostasis",
    "key": "neuro.mino.mobi/homeostasis",
+   "aliases": [],
    "url": "https://neuro.mino.mobi/homeostasis",
    "live": true,
    "lives_at": null,
@@ -14822,6 +14601,7 @@
   {
    "site": "trainer",
    "key": "hoop-archive.mino.mobi/v100",
+   "aliases": [],
    "url": "https://hoop-archive.mino.mobi/v100",
    "live": true,
    "lives_at": null,
@@ -14855,6 +14635,7 @@
   {
    "site": "manawydan",
    "key": "mino.mobi/read/manawydan",
+   "aliases": [],
    "url": "https://mino.mobi/read/manawydan",
    "live": true,
    "lives_at": null,
@@ -14883,11 +14664,12 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 47
+   "depth": 48
   },
   {
    "site": "ramsey",
    "key": "proofs.mino.mobi/ramsey",
+   "aliases": [],
    "url": "https://proofs.mino.mobi/ramsey",
    "live": true,
    "lives_at": null,
@@ -14921,6 +14703,7 @@
   {
    "site": "seymour",
    "key": "proofs.mino.mobi/seymour",
+   "aliases": [],
    "url": "https://proofs.mino.mobi/seymour",
    "live": true,
    "lives_at": null,
@@ -14952,41 +14735,9 @@
    "depth": 27
   },
   {
-   "site": "diffract",
-   "key": "mino.mobi/cards/collection/diffract.html",
-   "url": "https://mino.mobi/cards/collection/diffract",
-   "live": true,
-   "lives_at": "mino.mobi/cards/collection/diffract",
-   "listed": true,
-   "category": "data",
-   "heat": "hot",
-   "first_post": "2024-01-24",
-   "first_post_url": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/post/3kjqmgtg7m22w",
-   "your_posts": 1,
-   "crowd": null,
-   "crowd_best": null,
-   "likes": 11,
-   "reposts": 4,
-   "replies": 1,
-   "quotes": 0,
-   "norvid_likes": 0,
-   "norvid_replies": 0,
-   "norvid_quotes": 0,
-   "norvid_reposts": 0,
-   "commits": 1,
-   "active_days": 1,
-   "span_days": 0,
-   "returns": 0,
-   "lines": 605,
-   "pages": 0,
-   "tests": 0,
-   "instructions": false,
-   "own_host": false,
-   "depth": 20
-  },
-  {
    "site": "switchboard",
    "key": "games.mino.mobi/switchboard",
+   "aliases": [],
    "url": "https://games.mino.mobi/switchboard",
    "live": true,
    "lives_at": null,
@@ -15015,11 +14766,12 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 68
+   "depth": 69
   },
   {
    "site": "fixture",
    "key": "mega.mino.mobi/sprite/fixture",
+   "aliases": [],
    "url": "https://mega.mino.mobi/sprite/fixture",
    "live": true,
    "lives_at": null,

@@ -6,6 +6,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 import { siteKey } from './site-key.mjs';
 
 const OUT = process.argv[2], CORPUS = process.argv[3];
@@ -37,7 +38,9 @@ function dirOf(key) {
   if (host === 'mino.mobi') tries.push(path);
   const label = host.replace(/\.mino\.mobi$/, '');
   tries.push(path ? `${label}/${path}` : label);
-  if (path) { tries.push(path); tries.push(`${label}/site/${path}`, `lab/www/${label}/${path}`); }
+  // A bare path at the repo root belongs to mino.mobi itself, never to a subdomain
+  // (bismuth.mino.mobi/lab is not the lab factory at lab/).
+  if (path) tries.push(`${label}/site/${path}`, `lab/www/${label}/${path}`);
   for (const t of tries) if (t && everPaths.has(t)) return t;
   for (const t of tries) if (t && everPaths.has(t + '.html')) return t + '.html';
   return null;
@@ -50,7 +53,7 @@ const gitDates = (dir) => { try { return execFileSync('git', ['-C', R, 'log', '-
 const asUrl = (k) => 'https://' + k + (k.includes('/') && !/\.[a-z0-9]{2,5}$/i.test(k) ? '/' : '');
 const byName = new Map(cat.map((e) => [e.n.toLowerCase(), e]));
 async function probe(u) {
-  try { const res = await fetch(u, { redirect: 'follow', signal: AbortSignal.timeout(15000) }); return { status: res.status, final: res.url }; }
+  try { const res = await fetch(u, { redirect: 'follow', signal: AbortSignal.timeout(15000) }); const body = res.status === 200 ? await res.text() : ''; return { status: res.status, final: res.url, hash: body.length > 400 ? createHash('sha256').update(body).digest('hex').slice(0, 16) : null }; }
   catch { return { status: 0, final: null }; }
 }
 async function live(key) {
@@ -58,9 +61,10 @@ async function live(key) {
   const tries = [asUrl(key), asUrl(key.replace(/^([^/]*)mino\.mobi/, '$1minomobi.com'))];
   if (catBy.get(key)) tries.push(catBy.get(key).u);
   if (!rest.length) tries.push(`https://mino.mobi/${label}/`);
-  if (byName.get(last)) tries.push(byName.get(last).u);
+  const named = byName.get(last);
+  if (named && (siteKey(named.u) || '').split('/').pop().replace(/\.mino\.mobi$/, '') === last) tries.push(named.u);
   let first = null;
-  for (const u of [...new Set(tries)]) { const r = await probe(u); if (!first) first = r; if (r.status === 200) return { status: 200, final: r.final.replace(/^https:\/\//, '').replace(/\/$/, '') }; }
+  for (const u of [...new Set(tries)]) { const r = await probe(u); if (!first) first = r; if (r.status === 200) return { status: 200, hash: r.hash, final: r.final.replace(/^https:\/\//, '').replace(/\/$/, '') }; }
   return { status: first?.status ?? 0, final: null };
 }
 
@@ -88,34 +92,67 @@ const parentOf = (k) => k.split('/').slice(0, -1).join('/');
 for (const k of keys.filter((k) => liveness[k].status !== 200 && k.includes('/'))) {
   const leaf = k.split('/').pop();
   const homes = new Set(keys.filter((s) => s !== k && liveness[s].final && s.split('/')[0] === k.split('/')[0]).map((s) => parentOf(liveness[s].final)));
-  for (const h of homes) { const r = await probe('https://' + h + '/' + leaf + '/'); if (r.status === 200) { liveness[k] = { status: 200, final: r.final.replace(/^https:\/\//, '').replace(/\/$/, '') }; break; } }
+  for (const h of homes) { const r = await probe('https://' + h + '/' + leaf + '/'); if (r.status === 200) { liveness[k] = { status: 200, hash: r.hash, final: r.final.replace(/^https:\/\//, '').replace(/\/$/, '') }; break; } }
 }
 
-const rows = [];
+// One site can carry several URLs: served at two addresses from one folder (math.mino.mobi/cohomology
+// and mino.mobi/cohomology), or posted before and after a move (noise.mino.mobi -> mino.mobi/noise).
+// Rows that share an exact code folder or a live address are one site. Every folder lookup here is
+// exact (the folder's last segment is the page's), so pages of a series are never merged by their host.
+const dirs = Object.fromEntries(keys.map((k) => [k, dirOf(k)]));
+const parent = Object.fromEntries(keys.map((k) => [k, k]));
+const find = (k) => (parent[k] === k ? k : (parent[k] = find(parent[k])));
+const union = (a, b) => { parent[find(a)] = find(b); };
+const byDir = new Map(), byLive = new Map();
 for (const k of keys) {
-  const r = sites.get(k);
-  r.posts.sort((a, b) => a.at.localeCompare(b.at));
-  const first = r.posts[0];
+  if (dirs[k]) { if (byDir.has(dirs[k])) union(k, byDir.get(dirs[k])); else byDir.set(dirs[k], k); }
+  const addr = (liveness[k]?.status === 200 && liveness[k].final ? liveness[k].final : k).toLowerCase();
+  if (byLive.has(addr)) union(k, byLive.get(addr)); else byLive.set(addr, k);
+}
+// Identical pages on different hosts are one site served twice (math.mino.mobi/cohomology and
+// mino.mobi/cohomology), unless the page is just its host's front page returned for any path.
+const rootHash = {};
+for (const h of new Set(keys.map((k) => (liveness[k]?.final || k).split('/')[0]))) rootHash[h] = (await probe('https://' + h + '/')).hash;
+const byHash = new Map();
+for (const k of keys) {
+  const l = liveness[k]; if (!l?.hash) continue; const host = (l.final || k).split('/')[0];
+  if (l.hash === rootHash[host] && (l.final || k).includes('/')) continue;
+  const other = byHash.get(l.hash);
+  if (other && other.host !== host) union(k, other.k); else if (!other) byHash.set(l.hash, { k, host });
+}
+const groups = new Map();
+for (const k of keys) { const g = find(k); if (!groups.has(g)) groups.set(g, []); groups.get(g).push(k); }
+// The row's identity: the catalogued member if any, else the one already at its live address, else the shortest.
+const primary = (ks) => ks.find((k) => catBy.get(k)) || ks.find((k) => liveness[k]?.final?.toLowerCase() === k) || [...ks].sort((a, b) => a.length - b.length)[0];
+
+const rows = [];
+for (const ks of groups.values()) {
+  const k = primary(ks), set = new Set(ks);
+  const posts = [...new Map(ks.flatMap((x) => sites.get(x).posts).map((p) => [p.uri, p])).values()].sort((a, b) => a.at.localeCompare(b.at));
+  const jc = { like: 0, reply: 0, quote: 0, repost: 0 };
+  for (const kind of Object.keys(judge)) jc[kind] = judge[kind].filter((x) => x.sites.some((s) => set.has(s))).length;
+  const first = posts[0];
   const rel = (p) => { const c = counts[p.uri]; const b = baseline[p.at.slice(0, 7)]?.median_likes; return c && b ? c.like / b : null; };
-  const sum = (f) => r.posts.reduce((a, p) => a + (counts[p.uri]?.[f] || 0), 0);
-  const rels = r.posts.map(rel).filter((x) => x != null);
-  const dir = dirOf(k); const gd = dir ? gitDates(dir) : [];
+  const sum = (f) => posts.reduce((a, p) => a + (counts[p.uri]?.[f] || 0), 0);
+  const rels = posts.map(rel).filter((x) => x != null);
+  const dir = ks.map((x) => dirs[x]).find(Boolean) || null; const gd = dir ? gitDates(dir) : [];
   const e = catBy.get(k);
+  const lv = ks.map((x) => liveness[x]).find((l) => l?.status === 200) || liveness[k];
   rows.push({
-    site: e?.n && e.n !== k ? e.n : k, key: k, url: liveness[k]?.final ? 'https://' + liveness[k].final : asUrl(k),
+    site: e?.n && e.n !== k ? e.n : k, key: k, aliases: ks.filter((x) => x !== k), url: lv?.final ? 'https://' + lv.final : asUrl(k),
     listed: !!e, heat: e?.a || null, born: e?.b || null, category: e?.c || null, dir,
-    live: liveness[k]?.status ?? 0, lives_at: liveness[k]?.final && liveness[k].final.toLowerCase() !== k ? liveness[k].final : null,
+    live: lv?.status ?? 0, lives_at: lv?.final && lv.final.toLowerCase() !== k ? lv.final : null,
     first_post: first.at.slice(0, 10), first_post_url: 'https://bsky.app/profile/' + first.uri.split('/')[2] + '/post/' + first.uri.split('/').pop(),
-    principal_posts: r.posts.length,
-    promo_span_days: Math.round((Date.parse(r.posts.at(-1).at) - Date.parse(first.at)) / 864e5),
+    principal_posts: posts.length,
+    promo_span_days: Math.round((Date.parse(posts.at(-1).at) - Date.parse(first.at)) / 864e5),
     first_post_rel_likes: rel(first) == null ? null : +rel(first).toFixed(2), best_rel_likes: rels.length ? +Math.max(...rels).toFixed(2) : null,
     likes: sum('like'), reposts: sum('repost'), replies: sum('reply'), quotes: sum('quote'),
-    judge: r.judge, judge_engaged: Object.values(r.judge).some((v) => v > 0), judge_words: r.judge.reply + r.judge.quote,
+    judge: jc, judge_engaged: Object.values(jc).some((v) => v > 0), judge_words: jc.reply + jc.quote,
     commits: gd.length, commits_after_first_post: gd.filter((d) => d > first.at.slice(0, 10)).length,
-    last_commit: gd[0] || null, corpus_mentions: turns.filter((t) => t.includes(k)).length,
+    last_commit: gd[0] || null, corpus_mentions: turns.filter((t) => ks.some((x) => t.includes(x))).length,
   });
 }
 rows.sort((a, b) => b.principal_posts - a.principal_posts);
 writeFileSync(join(OUT, 'episodes.json'), JSON.stringify(rows, null, 1));
 const st = {}; for (const r of rows) st[r.live] = (st[r.live] || 0) + 1;
-console.log('sites', rows.length, '| catalogued', rows.filter((r) => r.listed).length, '| judge engaged', rows.filter((r) => r.judge_engaged).length, '| code found', rows.filter((r) => r.dir).length, '| with git history', rows.filter((r) => r.commits).length, '| live status', JSON.stringify(st));
+console.log('sites', rows.length, '| merged from', keys.length, 'URLs', '| catalogued', rows.filter((r) => r.listed).length, '| judge engaged', rows.filter((r) => r.judge_engaged).length, '| code found', rows.filter((r) => r.dir).length, '| with git history', rows.filter((r) => r.commits).length, '| live status', JSON.stringify(st));

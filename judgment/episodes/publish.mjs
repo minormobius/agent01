@@ -18,7 +18,7 @@ const depth = Object.fromEntries(JSON.parse(readFileSync(join(OUT, 'joined.json'
 const rows = ep.map((r) => {
   const d = dp[r.key] || {};
   return {
-    site: r.site, key: r.key, url: r.url, live: r.live === 200, lives_at: r.lives_at,
+    site: r.site, key: r.key, aliases: r.aliases || [], url: r.url, live: r.live === 200, lives_at: r.lives_at,
     listed: r.listed, category: r.category, heat: r.heat,
     first_post: r.first_post, first_post_url: r.first_post_url,
     your_posts: r.principal_posts,
@@ -34,7 +34,7 @@ const rows = ep.map((r) => {
 rows.sort((a, b) => (b.crowd ?? -1) - (a.crowd ?? -1));
 
 const COLS = [
-  ['site', 'Site', 'text', 'The site as the person posted it (its catalogue name where it has one), linking to where it lives now. ↪ marks a site that has moved since (hover for the new address); “not found” marks one that no longer answers.'],
+  ['site', 'Site', 'text', 'The site as the person posted it (its catalogue name where it has one), linking to where it lives now. ↪ marks a site that has moved since (hover for the new address); “not found” marks one that no longer answers. +1 marks a site posted under more than one URL (hover to see them): the same page served at two addresses, or posted before and after a move.'],
   ['listed', 'Catalogued', 'bool', 'Listed in the mino.mobi catalogue. Many sites are not, especially pages within a series; that says nothing about whether they are live.'],
   ['category', 'Category', 'text', 'Catalogue category.'],
   ['first_post', 'First post', 'text', 'The person’s first post about it; links to the post.'],
@@ -56,7 +56,7 @@ const COLS = [
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const cell = (r, [k, , type]) => {
   const v = r[k];
-  if (k === 'site') return `<th scope="row" title="${esc(r.key)}"><a href="${esc(r.url)}">${esc(v)}</a>${r.lives_at ? ` <span class="moved" title="now at ${esc(r.lives_at)}" aria-label="moved to ${esc(r.lives_at)}">↪</span>` : ''}${r.live ? '' : ' <span class="gone">not found</span>'}</th>`;
+  if (k === 'site') return `<th scope="row" title="${esc(r.key)}"><a href="${esc(r.url)}">${esc(v)}</a>${r.lives_at ? ` <span class="moved" title="now at ${esc(r.lives_at)}" aria-label="moved to ${esc(r.lives_at)}">↪</span>` : ''}${r.aliases.length ? ` <span class="moved" title="also posted as ${esc(r.aliases.join(', '))}" aria-label="also posted as ${esc(r.aliases.join(', '))}">+${r.aliases.length}</span>` : ''}${r.live ? '' : ' <span class="gone">not found</span>'}</th>`;
   if (k === 'first_post') return `<td data-v="${esc(v)}">${r.first_post_url ? `<a href="${esc(r.first_post_url)}">${esc(v)}</a>` : esc(v)}</td>`;
   if (type === 'bool') return `<td data-v="${v ? 1 : 0}">${v == null ? '' : v ? 'yes' : ''}</td>`;
   if (type === 'num') return `<td class="n" data-v="${v ?? ''}">${v == null ? '—' : esc(v)}</td>`;
@@ -120,7 +120,7 @@ table.scene th[aria-sort="descending"] button::after { content: '▼'; }
 <main id="main">
 <h1>The scene as judge</h1>
 <p class="lede">Every site the person posted about in 2026, ${rows.length} rows: how the crowd received it, how <a href="https://bsky.app/profile/norvid-studies.bsky.social">norvid-studies</a> engaged with it, and how it was developed. The analysis is <a href="/testbed/#e8">E8 on the testbed</a>.</p>
-<p class="muted small">Built ${stamp} from the person’s and norvid-studies’ public Bluesky repositories and the repo’s public git history. Download: <a href="data.json">JSON</a> · <a href="data.csv" download>CSV</a>. A site is the URL the person posted, so each page in a series is its own row. A post counts as being about a site if it links it or names it by a coined name. Every URL was checked live on the build date.</p>
+<p class="muted small">Built ${stamp} from the person’s and norvid-studies’ public Bluesky repositories and the repo’s public git history. Download: <a href="data.json">JSON</a> · <a href="data.csv" download>CSV</a>. A site is the URL the person posted, so each page in a series is its own row; URLs that are the same site (one code folder, one live address, or identical pages on two hosts) are merged. A post counts as being about a site if it links it or names it by a coined name. Every URL was checked live on the build date.</p>
 
 <details class="key"><summary>What each column means</summary>
 <dl>${COLS.map(([, label, , help]) => `<div><dt>${esc(label)}</dt><dd>${esc(help)}</dd></div>`).join('')}</dl>
