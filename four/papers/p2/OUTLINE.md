@@ -183,8 +183,11 @@ a carried rate; where the climb ends rests on A2's masses.
     endings.** The one-zone galaxies are in the data; their gas's Z mostly measures the gas left, so p is quoted.
     What metals do to 4D opacity is computed (`fusion/tools/metals4.mjs` → `data/metals4.json`, the book's ions 4–23):
     Z 0.01–0.02 of the first stars' light ash moves it −0.4% to +4.2%, but the rock row ×1.03–6.5 at the centre and up to
-    ×14 in the outer layers, so a rock-rich second generation may differ (first version wrong: bound–free had dropped out). *To do (D):* the galaxy's composition against age as a band in section 5; second-generation stars
-    on that gas (a first look: `data/gen2.json`).
+    ×14 in the outer layers, so a rock-rich second generation may differ (first version wrong: bound–free had dropped out). **Section 5, first version (2026-11-29):** the galaxy's composition against age as a band (`fusion/tools/galaxy4.mjs` →
+    `data/galaxy4.json`, figure 4): inflow, outflow, star formation time and mass function declared beside the endings;
+    Z 0.01 marked as the edge of what is computed, past which the gas's own stars are no longer first-generation.
+    *To do (D):* second-generation mass ladders (evolve4-29, Z 0.02 and 0.1 of the band, s 1.5152 and 1.55) fed back into
+    the galaxy, so it follows its gas past that edge (a first look: `data/gen2.json`).
 15. **The heavy elements.** No neutron source (section 6), so no slow capture; what explosions make. **open.**
 16. **What planets are made of.** The hand-off to the Earth roadmap (rock, ocean, air). **open.**
 

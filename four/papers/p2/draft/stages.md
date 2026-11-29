@@ -5,7 +5,7 @@
      to provenance.json, never here. -->
 
 The model in this paper was not written down once and run. It was built in stages, from
-2026-11-11 to 2026-11-27. Each stage replaced a guess, a convention or a cruder method with something computed,
+2026-11-11 to 2026-11-29. Each stage replaced a guess, a convention or a cruder method with something computed,
 then ran the cascade again. The main text gives only the final method. This supplement records the route, for two
 reasons.
 
@@ -15,14 +15,14 @@ artefact of a cruder step. Some did not survive. A cycle on ceryllium-8 was foun
 good within two days, and only the last of those rests on something that cannot move: a variational bound.
 
 Second, a sequence of improvements can look like tuning until the answer looks right. Against that, each stage below
-states whether a decision rule was fixed before its results came in. 14 of the 17 stages had
+states whether a decision rule was fixed before its results came in. 14 of the 18 stages had
 none: their results were read as they came. That is said plainly rather than reconstructed after the fact.
 
 **What enters this record.** A stage enters when it changed a stated result, when it was a check that could have
 failed, or when it introduced or replaced a convention. Bugs found and fixed on the way are not stages; they are in the
 code's history. Each stage lists what it replaced and by what, the runs behind it, what moved (with the earlier value
 and where it was recorded), and what held. The earlier values are historical: by their nature they are no longer in the
-data. Of the 50 entries, 23 are marked ✓: the value given is recomputed from the committed data each
+data. Of the 52 entries, 24 are marked ✓: the value given is recomputed from the committed data each
 time the paper is built, and the build stops if they disagree. 0 marked ⧗ waits on a run in progress.
 
 ### S1.1 Proton + proton computed (2026-11-11)
@@ -264,4 +264,18 @@ time the paper is built, and the build stops if they disagree. 0 marked ⧗ wait
 | what held | |
 |---|---|
 | ours' lives where the core doesn't grow | 0.6, 0.8, 1, 2 and 3 M☉ within 1% between the criteria |
+
+### S1.18 The galaxy as its own model: inflow, outflow and the edge of what is computed (2026-11-29)
+
+**Replaced:** yields4.mjs's one-zone galaxies: a closed box (no gas in or out), quoted for what the gas holds after 3 Gyr near our strength. **By:** fusion/tools/galaxy4.mjs: one zone with primordial inflow (none, modest, strong) and outflow (none, 1×, 3× the star formation rate) declared and carried as a band with the star formation time, the mass function, the endings and the core-edge criterion's lives (864 galaxies a strength); and the gas's age at Z 0.01 marked as where its own stars stop being first-generation ones.
+
+**Decision rule, fixed before the results:** the PI's (2026-11-29): the galaxy's own choices are declared and carried as a band; past Z 0.01 the curves are what a galaxy of first stars alone would do, not this world's galaxy.
+
+| what moved | before | after |
+|---|---|---|
+| what the gas holds near our strength after 3 Gyr (elements past helium, by mass) | 0.14–0.16 (a closed box forming stars from all its gas each Gyr) | at the middle choice (inflow as much again as the start, outflow 1×, stars from a third of the gas a Gyr); a closed box leaves little gas, and its Z mostly measures how little ✓ |
+
+| what held | |
+|---|---|
+| what the stars return | the galaxy reads yields4.json's returns and lives as they are; p is unchanged |
 

@@ -589,6 +589,17 @@ for games, and this is a modelling programme with publications to come. The game
   with the heavy band at Z 0.02 and 0.1 (`gen2=band Z2=<Z>`, parts default seeds+kappa: a comma can't pass plan.mjs's
   regex), grav=1 ledoux=0.02, tag g3 (files `-lp-g2band-Z<Z>-sk-eg-ld0.02-tg3`), 26 commands. Sandbox start check at
   1.25 M_Ch: both Z start and run (Z 0.02: Xc 0.694 at 3.46 Gyr; Z 0.1: Xc 0.631 at 8.49 Gyr; books ≤ 0.1%).
+  **Section 5 v1 (A done, 2026-11-29):** `fusion/tools/galaxy4.mjs` → `papers/p2/data/galaxy4.json` (432 galaxies a
+  strength: α 2.35/1.9 × τ 1/3 × inflow A 0/1/3 × outflow η 0/1/3 × g 1/1.25/1.5 × w 0.03/0.3 × lives Ledoux/Schwarzschild;
+  f held at 30, it moved nothing), figure 4 `figures/galaxy.mjs`, text `text/abundances.md`, tokens and gates
+  `build.mjs galaxyNumbers()`, provenance stage `galaxy` (galaxyZ3). Gas starts at H 0.75 (evolve.mjs's primordial gas;
+  a first version used 0.7497). **Binning gotcha:** a mass bin dying at one instant turns the first burst's deaths into
+  pulses, and late on, with little gas left, into dips (s 1.5152 Z at 60 Gyr read 0.090; really 0.118). Each bin's stars
+  now die evenly over the lives across its width, via running sums (as fast as before). The steps that remain are each
+  ladder's lightest computed star starting to die (lighter stars are locked away). Results near our strength at the
+  middle choice: Z 0.0012–0.0016 at 1 Gyr, 0.024–0.025 at 3, 0.084–0.095 at 10; 0.014–0.51 over every choice at 10 Gyr
+  (closed box 0.30–0.33); 99% band; Y falls (ΔY/ΔZ −0.35); Z 0.01 at 0.7–2.5 Gyr over every choice; s 1.7 passes it in
+  196/432; s 1.8 never. Next (B): collect evolve4-29, then feed metal-dependent lives and returns into galaxy4 (v2).
   **The liquid drop, checked (PI, 2026-11-22: "liquid drop first, let's get somewhere defensible there"):**
   `fusion/tools/dropcheck.mjs <mass_1.mas20>` → `papers/p2/data/dropcheck.json` (AME2020 from
   www-nds.iaea.org/amdc/ame2020/mass_1.mas20.txt; measured values only). It builds drops with nuclei.mjs bake's own

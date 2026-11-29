@@ -83,7 +83,7 @@ export function numbers() {
   // window C: the lifetimes (data/lifetimes.json from fusion/tools/lifetimes4.mjs) and the energy law (fusion/eps4.json)
   Object.assign(t, lifeNumbers(t, SN, nameOf));
   // stars that age: our Sun by atom/tools/evolve.mjs against standard solar models (data/evolvecheck.json, fusion/tools/suncheck.mjs)
-  Object.assign(t, ageNumbers(), opacityNumbers(), ages4Numbers(), bracketNumbers(), ash4Numbers(), yields4Numbers(), egravNumbers(), statusNumbers(), methodNumbers());
+  Object.assign(t, ageNumbers(), opacityNumbers(), ages4Numbers(), bracketNumbers(), galaxyNumbers(), ash4Numbers(), yields4Numbers(), egravNumbers(), statusNumbers(), methodNumbers());
   for (const k of Object.keys(t)) if (typeof t[k] === "string") t[k] = t[k].replace(/(\d)-(\d)/g, "$1–$2").replace(/^-/, "−");
   // the provenance ledger, checked against the data (the supplement's S1); after the dash pass, which would turn its
   // nuclide names (5-11), dates and run names into ranges
@@ -281,6 +281,36 @@ function ages4Numbers() {
 }
 /* the edge of a stirred core (data/bracket4.json, fusion/tools/bracket4.mjs): every star on Ledoux beside Schwarzschild
    and the earlier production runs; the text's claims are gated here */
+/* section 5, abundances over time (data/galaxy4.json, fusion/tools/galaxy4.mjs): the one-zone galaxy of first-generation
+   stars, its middle choice and its band over every declared choice; gates hold the text's claims */
+function galaxyNumbers() {
+  const D = J("galaxy4.json"), at = (x, t) => x.middle.rows.find((r) => r.t === t), sg = (v) => String(Number((+v).toPrecision(2)));
+  const rg = (vs) => { const lo = sg(Math.min(...vs)), hi = sg(Math.max(...vs)); return lo === hi ? lo : `${lo}–${hi}`; }, pct = (v) => `${Number((100 * v).toPrecision(2))}%`, prg = (vs) => { const lo = pct(Math.min(...vs)), hi = pct(Math.max(...vs)); return lo === hi ? lo : `${lo.replace("%", "")}–${hi}`; };
+  const grp = (lo, hi) => { const g = D.strengths.filter((x) => x.s >= lo - 1e-9 && x.s <= hi + 1e-9); if (!g.length) throw new Error(`galaxy4: no strength in ${lo}–${hi}`); return g; };
+  const near = grp(0, 1.55), mid = grp(1.6, 1.65), s17 = grp(1.7, 1.7), s18 = grp(1.8, 1.8), knob = (g, k, v) => g.map((x) => x.knob[k].find((q) => q.v === v).Z);
+  const Z = (g, t) => g.map((x) => +at(x, t).Z), z10 = Z(near, 10), b10 = near.map((x) => x.band.find((b) => b.t === 10));
+  const closed = knob(near, "A", 0), strong = knob(near, "A", 3), eta3 = knob(near, "eta", 3), alpha = knob(near, "alpha", 1.9), g1 = knob(near, "g", 1), sw = knob(near, "lives", "schwarzschild");
+  if (closed.some((v, i) => v <= z10[i]) || strong.some((v, i) => v >= z10[i]) || eta3.some((v, i) => v >= z10[i])) throw new Error("galaxy4: the text says no inflow raises Z and strong inflow and outflow lower it");
+  const livesMove = Math.max(...sw.map((v, i) => Math.abs(v / z10[i] - 1))), aMove = Math.min(...closed.map((v, i) => v / z10[i]));
+  if (livesMove > 0.1 || aMove < 2) throw new Error("galaxy4: the text says the galaxy's inflow moves Z far more than the boundary criterion's lives");
+  const g10 = (g, k) => g.map((x) => at(x, 10).groups[k]);
+  if (g10(near, "band").some((v) => v < 0.9)) throw new Error("galaxy4: the gas's metals near our strength are no longer mostly the equilibrium band");
+  const lightEl = [...new Set(mid.flatMap((x) => Object.keys(at(x, 10).light).map(Number)))].sort((a, b) => a - b);
+  const a0 = D.strengths.find((x) => x.s === 1.5152); if (!a0) throw new Error("galaxy4: no s 1.5152");
+  const Y0 = 1 - D.x0, r10 = at(a0, 10); if (!(r10.Y < Y0)) throw new Error("galaxy4: the text says helium falls as the metals rise");
+  const e01 = (g) => g.map((x) => x.middle.edge["0.01"]), all = near.flatMap((x) => x.runs.map((r) => r.edge["0.01"]));
+  if (all.some((v) => v == null) || e01(mid).some((v) => v == null)) throw new Error("galaxy4: the text says every galaxy near our strength, and the middle choice at s 1.6–1.65, passes Z 0.01");
+  const c17 = s17[0].runs.filter((r) => r.edge["0.01"] != null).length;
+  if (s18.some((x) => x.runs.some((r) => r.edge["0.01"] != null))) throw new Error("galaxy4: the text says the gas at s 1.8 never passes Z 0.01");
+  if (!(c17 > 0 && c17 < s17[0].runs.length)) throw new Error("galaxy4: the text says the gas at s 1.7 passes Z 0.01 in some of the choices");
+  const nr = [...new Set(D.strengths.map((x) => x.runs.length))]; if (nr.length !== 1) throw new Error("galaxy4: the strengths ran different numbers of galaxies");
+  return { gxG: Gs(D.G), gxX0: String(D.x0), gxZ1: rg(Z(near, 1)), gxZ3: rg(Z(near, 3)), gxZ10: rg(z10), gxZ10b: rg(Z(mid, 10)), gxZ10c: rg(Z(s17, 10)), gxZ10d: rg(Z(s18, 10)),
+    gxBand10: `${sg(Math.min(...b10.map((b) => b.Zlo)))}–${sg(Math.max(...b10.map((b) => b.Zhi)))}`, gxClosed: rg(closed), gxStrong: rg(strong), gxEta3: rg(eta3), gxAlpha: rg(alpha), gxG1: rg(g1),
+    gxLives: pct(livesMove), gxBandShare: prg(g10(near, "band")), gxRock: prg(g10(near, "rock")), gxLight: prg(g10(near, "light")), gxLightB: prg(g10(mid, "light")),
+    gxLightBel: lightEl.length > 1 ? `elements ${lightEl[0]}–${lightEl.at(-1)}` : `element ${lightEl[0]}`, gxLightC: prg(g10(s17, "light")),
+    gxY0: Y0.toFixed(3), gxY10: r10.Y.toFixed(3), gxZ10a: sg(r10.Z), gxDYDZ: `${((r10.Y - Y0) / +r10.Z).toFixed(2)}`.replace("-", "−"),
+    gxEdgeMid: rg(e01(near)), gxEdge: rg(all), gxEdgeB: rg(e01(mid)), gxEdgeC: `${c17} of the ${s17[0].runs.length}`, gxRuns: String(nr[0]) };
+}
 function bracketNumbers() {
   const B = J("bracket4.json"), both = B.stars.filter((x) => x.vsSchwarzschild != null), close = both.filter((x) => Math.abs(x.vsSchwarzschild) <= 0.02), held = both.filter((x) => Math.abs(x.vsSchwarzschild) > 0.02);
   const pc = (x) => `${Math.round(Math.abs(100 * x))}%`, sig = (x) => String(Number(x.toPrecision(2)));
@@ -326,6 +356,7 @@ const PCHECKS = {
   nseBandAfter: () => { const r = J("nse4.json").runs; return `${Math.min(...r.map((x) => x.afterDecay.band80[0]))}–${Math.max(...r.map((x) => x.afterDecay.band80[1]))}`; },
   egravOurs: () => { const o = J("egrav.json").ours; return `${o.sun.maxAbsPct.toPrecision(2)}/${o.m2.maxAbsPct.toPrecision(2)}`; },
   bracketMoved: () => { const b = J("bracket4.json").stars.filter((x) => x.vsSchwarzschild != null); return `${b.filter((x) => Math.abs(x.vsSchwarzschild) > 0.02).length}/${b.length}`; },
+  galaxyZ3: () => { const z = J("galaxy4.json").strengths.filter((x) => x.s <= 1.55).map((x) => +x.middle.rows.find((r) => r.t === 3).Z), r = (v) => String(Number(v.toPrecision(2))); return `${r(Math.min(...z))}–${r(Math.max(...z))}`; },
   ages4Half: () => { const S = J("ages4.json").summary; return `${S.halfMin.toFixed(1)}–${S.halfMax.toFixed(0)}`; },
   opalSunRho: () => J("mistcheck.json").sets.opal.sun457.rhoc,
   opalHalfR: () => { const M = J("mistcheck.json").sets, v = ["1", "1.25", "1.6", "2", "3"].map((m) => M.opal.stars[m].ratio.halfR); return `${Math.min(...v).toFixed(2)}–${Math.max(...v).toFixed(2)}`; },

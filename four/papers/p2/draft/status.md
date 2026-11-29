@@ -8,7 +8,7 @@
 The forces that decide it are not given, so the paper narrows them in windows: how strong the nucleon force is (its
 strength $s$, with 1.5152 the value nearest ours), how strong the weak force is, and how strong gravity is ($G$, in
 multiples of ours). The latest stretch of work aged the stars themselves, shell by shell, instead of judging their
-lives from a frozen zero-age core. Five things came out of it.
+lives from a frozen zero-age core, and then put them in a galaxy. Six things came out of it.
 
 1. **Sun-like stars live far longer than assumed.** Of the 29 Sun analogues, 28 burn half their central
    hydrogen in 9.1–148 Gyr, 2.0–32 times the 4.6 Gyr the earlier convention gave every one of
@@ -26,7 +26,7 @@ lives from a frozen zero-age core. Five things came out of it.
    elements around 116–122 (finding 4), and it does far more. Its ions keep many bound electrons even at the centre:
    1% of it raises the opacity 1.8–5.8 times along the analogues, 2% 2.6–9.7 times. The same analogue built with
    2% of the band comes out 3.5–3.9 times fainter and burns its hydrogen at 0.32–0.36 of the primordial pace; with 10%,
-   about what the gas holds after 3 Gyr near our strength (0.14–0.16), 11.2–16.1 times fainter at 0.08–0.13 of the pace.
+   about what a galaxy's gas holds near our strength by 10 Gyr (finding 6: 0.084–0.095), 11.2–16.1 times fainter at 0.08–0.13 of the pace.
    **Near our strength the second generation is faint, cool and very long-lived.**
 4. **What comes back is heavy, and less of it the further the strength is from ours.** Stars heavy enough to grow a
    Chandrasekhar-mass core explode. A 4D core gets hot enough to light its ash only at that mass itself, far denser than
@@ -47,6 +47,13 @@ lives from a frozen zero-age core. Five things came out of it.
    regrows into the gradient it left behind, Ledoux's lives are up to 50% shorter. The ages quoted are Ledoux's,
    with Schwarzschild's beside them. Near our strength ($s$ = 1.5152) the runs stop where the stirred core switches off as
    its oitrogen runs out, so those ages are lower bounds.
+6. **A galaxy of these stars fills its gas with the heavy band within a few gigayears.** Put the first stars in a
+   one-zone galaxy, with how fast it forms stars, how much gas falls in and is blown out, and the spread of star masses
+   all declared and varied ([section 5](abundances.html)). Near our strength the gas is 0.0012–0.0016 elements past helium at
+   1 Gyr and 0.084–0.095 at 10 Gyr at the middle choice (0.014–0.51 over every choice), 99% of it the
+   equilibrium band; its helium falls as its metals rise. It passes 1% metals at 0.7–2.5 Gyr over every choice, and
+   past that the stars it makes are no longer the first generation the galaxy is built from: they burn several times
+   more slowly. What the gas holds after that waits on the second-generation stars now being aged.
 
 What is still declared rather than computed is the stars' lives after hydrogen: how their cores grow, and which end
 as dead remnants and which explode. That decides what goes back into the gas for the next generation, and it is the
@@ -131,6 +138,11 @@ Each line says how it stands: **computed** (the book's own calculation, checked 
   rock row (elements 13–23) 1%. Equilibrium makes elements 132–139, which decay to 116–122
   (1.5 MeV a nucleon). Only 1–4% is the light ash the stars held (9–30% with strong winds). 5 of the 29 short-lived stars stopped or were cut short of exhaustion (at most
   0.24 of their central hydrogen left) and are carried on at their last rate.
+- **The gas against age** (computed on a declared galaxy, first-generation stars only; [section 5](abundances.html)).
+  432 one-zone galaxies at each strength. Near our strength the gas is 0.084–0.095 metals at 10 Gyr at the middle
+  choice, 0.014–0.51 over every choice, most of the spread from inflow and outflow; 99% of the metals are
+  the equilibrium band and 0.3–0.49% light ash (4.2–4.8% at 1.6–1.65). It passes Z 0.01 at 0.7–2.5 Gyr, past
+  which the galaxy is no longer self-consistent: its own stars would burn 0.32–0.36 as fast at 2% metals.
 
 ## What it means
 
@@ -167,8 +179,11 @@ once aged than any other, and stalls early: the zero-age choice of analogue is n
    half; a solver that holds them through the switch-off would turn those bounds into lives.
 3. **Second-generation stars, whole lives** (the compute runner). The first look above covers one analogue's zero age
    and first 3 Gyr, the heavy band included; next, its whole life, the other strengths, the gas's actual
-   metal share over time, and the band's spectral lines, which the opacity above leaves out.
-4. **Writing it up.** Sections 4 and 5 (abundances over time) from the data above, and the outline brought up to date.
+   metal share over time, and the band's spectral lines, which the opacity above leaves out. Mass ladders at 2% and 10%
+   of the band are running at the two strengths nearest ours; their lives and returns go into the galaxy of section 5, so
+   it can follow its gas past 1% metals.
+4. **Writing it up.** Sections 4 and 5 are drafted from the data above (section 5 in its first version, first-generation
+   stars only); next, the outline brought up to date and the paper read through whole.
 
 ## How it was built
 

@@ -561,6 +561,30 @@
      "where": "bracket4.json"
     }
    ]
+  },
+  {
+   "id": "galaxy",
+   "date": "2026-11-29",
+   "title": "The galaxy as its own model: inflow, outflow and the edge of what is computed",
+   "replaced": "yields4.mjs's one-zone galaxies: a closed box (no gas in or out), quoted for what the gas holds after 3 Gyr near our strength",
+   "by": "fusion/tools/galaxy4.mjs: one zone with primordial inflow (none, modest, strong) and outflow (none, 1×, 3× the star formation rate) declared and carried as a band with the star formation time, the mass function, the endings and the core-edge criterion's lives (864 galaxies a strength); and the gas's age at Z 0.01 marked as where its own stars stop being first-generation ones",
+   "runs": [],
+   "rule": "the PI's (2026-11-29): the galaxy's own choices are declared and carried as a band; past Z 0.01 the curves are what a galaxy of first stars alone would do, not this world's galaxy",
+   "moved": [
+    {
+     "claim": "what the gas holds near our strength after 3 Gyr (elements past helium, by mass)",
+     "before": "0.14–0.16 (a closed box forming stars from all its gas each Gyr)",
+     "after": "at the middle choice (inflow as much again as the start, outflow 1×, stars from a third of the gas a Gyr); a closed box leaves little gas, and its Z mostly measures how little",
+     "check": "galaxyZ3",
+     "now": "0.024–0.025"
+    }
+   ],
+   "held": [
+    {
+     "claim": "what the stars return",
+     "value": "the galaxy reads yields4.json's returns and lives as they are; p is unchanged"
+    }
+   ]
   }
  ]
 }
