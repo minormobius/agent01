@@ -1,24 +1,67 @@
 {
- "run": "evolve4-28e",
- "why": "The 12 Sun analogues, leg 5: the 8 Schwarzschild tracks still burning, for the side-by-side column (every Ledoux track has ended; G 1e-20 s 1.55 stopped late on both criteria, Xc 0.037 and 0.047).",
+ "run": "evolve4-29",
+ "why": "Section 5's second generation (PI 2026-11-29): mass ladders at G 1e-17, s 1.5152 and 1.55, born from gas carrying the first generation's heavy equilibrium band at Z 0.02 and 0.1 (gen2=band, seeds and opacity), aged to the end on the final run's settings (grav=1, ledoux=0.02), tag g3. Gives the galaxy metal-dependent lives and returns.",
  "minutes": 330,
  "groups": [
   {
-   "name": "ev28e-00",
+   "name": "ev29-00",
    "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-11 1.55 0.3454988376 grav=1 tag=v2",
-    "node four/atom/tools/evolve.mjs four 1e-11 1.6 0.2827259057 grav=1 tag=v2",
-    "node four/atom/tools/evolve.mjs four 1e-14 1.55 0.4964746464 grav=1 tag=v2",
-    "node four/atom/tools/evolve.mjs four 1e-14 1.6 0.4623049801 grav=1 tag=v2"
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 0.5 gen2=band Z2=0.02 grav=1 ledoux=0.02 tag=g3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 0.7811811944 gen2=band Z2=0.02 grav=1 ledoux=0.02 tag=g3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1 gen2=band Z2=0.02 grav=1 ledoux=0.02 tag=g3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1.25 gen2=band Z2=0.02 grav=1 ledoux=0.02 tag=g3"
    ]
   },
   {
-   "name": "ev28e-01",
+   "name": "ev29-01",
    "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-14 1.65 0.4078252203 grav=1 tag=v2",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 0.7811811944 grav=1 tag=v2",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.55 0.974202789 grav=1 tag=v2",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.6 0.92445044 grav=1 tag=v2"
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1.6 gen2=band Z2=0.02 grav=1 ledoux=0.02 tag=g3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 2 gen2=band Z2=0.02 grav=1 ledoux=0.02 tag=g3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 2.5 gen2=band Z2=0.02 grav=1 ledoux=0.02 tag=g3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.55 0.974202789 gen2=band Z2=0.02 grav=1 ledoux=0.02 tag=g3"
+   ]
+  },
+  {
+   "name": "ev29-02",
+   "cmds": [
+    "node four/atom/tools/evolve.mjs four 1e-17 1.55 1.25 gen2=band Z2=0.02 grav=1 ledoux=0.02 tag=g3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.55 1.6 gen2=band Z2=0.02 grav=1 ledoux=0.02 tag=g3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.55 2 gen2=band Z2=0.02 grav=1 ledoux=0.02 tag=g3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.55 2.5 gen2=band Z2=0.02 grav=1 ledoux=0.02 tag=g3"
+   ]
+  },
+  {
+   "name": "ev29-03",
+   "cmds": [
+    "node four/atom/tools/evolve.mjs four 1e-17 1.55 4 gen2=band Z2=0.02 grav=1 ledoux=0.02 tag=g3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 0.5 gen2=band Z2=0.1 grav=1 ledoux=0.02 tag=g3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 0.7811811944 gen2=band Z2=0.1 grav=1 ledoux=0.02 tag=g3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1 gen2=band Z2=0.1 grav=1 ledoux=0.02 tag=g3"
+   ]
+  },
+  {
+   "name": "ev29-04",
+   "cmds": [
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1.25 gen2=band Z2=0.1 grav=1 ledoux=0.02 tag=g3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1.6 gen2=band Z2=0.1 grav=1 ledoux=0.02 tag=g3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 2 gen2=band Z2=0.1 grav=1 ledoux=0.02 tag=g3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 2.5 gen2=band Z2=0.1 grav=1 ledoux=0.02 tag=g3"
+   ]
+  },
+  {
+   "name": "ev29-05",
+   "cmds": [
+    "node four/atom/tools/evolve.mjs four 1e-17 1.55 0.974202789 gen2=band Z2=0.1 grav=1 ledoux=0.02 tag=g3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.55 1.25 gen2=band Z2=0.1 grav=1 ledoux=0.02 tag=g3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.55 1.6 gen2=band Z2=0.1 grav=1 ledoux=0.02 tag=g3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.55 2 gen2=band Z2=0.1 grav=1 ledoux=0.02 tag=g3"
+   ]
+  },
+  {
+   "name": "ev29-06",
+   "cmds": [
+    "node four/atom/tools/evolve.mjs four 1e-17 1.55 2.5 gen2=band Z2=0.1 grav=1 ledoux=0.02 tag=g3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.55 4 gen2=band Z2=0.1 grav=1 ledoux=0.02 tag=g3"
    ]
   }
  ]

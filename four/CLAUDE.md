@@ -581,6 +581,14 @@ for games, and this is a modelling programme with publications to come. The game
   the largest gaps are now analogues: G 10⁻¹⁴ s 1.65 −50% (29.2 against 58.5 Gyr), s 1.6 −42%, G 10⁻¹⁷ s 1.6 −35%,
   G 10⁻¹¹ s 1.6 −21%. 15 Ledoux lives are lower bounds. Paper 2, the status page and the stars chapter rebuilt (their
   numbers are read from bracket4.json); provenance 'final' bracketMoved 18/45.
+  **Section 5 begun (PI, 2026-11-29: "yep love it, you can go"): abundances over time.** Plan: (A, sandbox) the galaxy as its
+  own tool — one zone, inflow and outflow as declared choices (none / modest / strong), mass function slopes 2.35 and 1.9,
+  lives from the aged ladders with Schwarzschild's as the band's other edge, composition by element against age to
+  60 Gyr, the time the gas turns metal-rich enough to change its own stars marked as the edge of what's computed;
+  (B, runner) **evolve4-29**: second-generation mass ladders at G 10⁻¹⁷, s 1.5152 (0.5–2.5 M_Ch) and 1.55 (0.97–4), born
+  with the heavy band at Z 0.02 and 0.1 (`gen2=band Z2=<Z>`, parts default seeds+kappa: a comma can't pass plan.mjs's
+  regex), grav=1 ledoux=0.02, tag g3 (files `-lp-g2band-Z<Z>-sk-eg-ld0.02-tg3`), 26 commands. Sandbox start check at
+  1.25 M_Ch: both Z start and run (Z 0.02: Xc 0.694 at 3.46 Gyr; Z 0.1: Xc 0.631 at 8.49 Gyr; books ≤ 0.1%).
   **The liquid drop, checked (PI, 2026-11-22: "liquid drop first, let's get somewhere defensible there"):**
   `fusion/tools/dropcheck.mjs <mass_1.mas20>` → `papers/p2/data/dropcheck.json` (AME2020 from
   www-nds.iaea.org/amdc/ame2020/mass_1.mas20.txt; measured values only). It builds drops with nuclei.mjs bake's own
