@@ -8,10 +8,12 @@ private session corpus.
 OUT=~/judge-data; mkdir -p $OUT
 # 1. Both public repos as CAR files (packages/homunculus/harvest.mjs fetchCar):
 #    the person's account -> $OUT/principal.car, the named judge's account -> $OUT/judge.car
-node extract.mjs $OUT              # site-linking posts, threads, the judge's likes/replies/quotes/reposts
+node extract.mjs $OUT              # posts about a site (links, or a coined site name), threads, the judge's likes/replies/quotes/reposts
 node counts.mjs  $OUT              # public like/repost/reply/quote counts + a monthly baseline
 node table.mjs   $OUT ~/chatter    # the per-site table (git record; corpus mentions if the corpus is fetched)
 node analyse.mjs $OUT              # the questions, with rank correlations and bootstrap intervals
+node devpath.mjs $OUT              # each site's development path from git (bot commits and squashes excluded)
+node devanalyse.mjs $OUT           # development path vs each judge, partial correlations for exposure, hidden-effort list
 ```
 
 Reception is measured as likes on the first post divided by the median likes of that month's

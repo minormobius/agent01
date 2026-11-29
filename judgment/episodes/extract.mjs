@@ -29,12 +29,24 @@ const urlsOf = (v) => {
   for (const m of String(v.text || '').matchAll(/(?:https?:\/\/)?(?:[a-z0-9-]+\.)*(?:mino\.mobi|minomobi\.com)(?:\/[^\s)\]]*)?/gi)) out.push(m[0]);
   return out;
 };
+// A name counts as evidence only if the person had practically never used the word before the
+// site existed (at most twice in all posts before its birth date): coined names pass, common words don't.
+const allPosts = P.collections.get('app.bsky.feed.post') || [];
+const cand = new Map(cat.filter((e) => e.n.length >= 6 && /^[a-z0-9-]+$/i.test(e.n)).map((e) => [e.n.toLowerCase(), e]));
+const before = new Map([...cand.keys()].map((k) => [k, 0]));
+const wordRe = /[a-z][a-z0-9-]{5,}/g;
+for (const { value } of allPosts) for (const w of new Set((String(value.text || '').toLowerCase().match(wordRe)) || [])) { const e = cand.get(w); if (e && e.b && String(value.createdAt) < e.b) before.set(w, before.get(w) + 1); }
+const NAMEABLE = new Map([...cand].filter(([w, e]) => e.b && before.get(w) <= 2).map(([w, e]) => [w, e.n]));
 const PDID = P.did, posts = P.collections.get('app.bsky.feed.post') || [];
 const byUri = new Map();
 for (const { rkey, value } of posts) {
   const uri = `at://${PDID}/app.bsky.feed.post/${rkey}`;
   const root = value.reply?.root?.uri || uri;
   const sites = [...new Set(urlsOf(value).map(siteOf).filter(Boolean))];
+  // A launch posted as a screenshot or video carries no link: also match a distinctive site name
+  // (6+ letters, not an English word in common use) said in the text. Marked, so it can be excluded.
+  const named = (value.text || '').toLowerCase().match(/[a-z][a-z0-9-]{5,}/g) || [];
+  for (const w of new Set(named)) if (NAMEABLE.has(w) && !sites.includes(NAMEABLE.get(w))) sites.push(NAMEABLE.get(w));
   byUri.set(uri, { uri, root, at: value.createdAt, sites, text: value.text || '' });
 }
 // A thread is about every site any principal post in it links.
