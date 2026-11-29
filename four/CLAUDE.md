@@ -618,6 +618,20 @@ for games, and this is a modelling programme with publications to come. The game
   4D at 101–136); the sandbox nse4.mjs repeated it unawares. The nuclei chapter now has "How far to trust the drop"
   (`gennuclei.py` `DC_text`, from dropcheck.json), and the stars chapter and landing widen "103–137" to "perhaps as far as
   250"; provenance stage `drop`; the status page's and abundance page's correction notes give the band.
+- **two worlds at `/compare/`** (PI, 2026-11-29: "a comparative histogram over z number, the 4d world … against ours, and a
+  high level table highlighting the differences in dimensionality of course but also the fundamental forces"):
+  `compare/compare.js` draws only. A two-panel histogram by nuclear charge (log mass fraction, bars from 10⁻¹⁰): the Sun
+  (Asplund 2009) above, paper 2 section 5's galaxy gas below at the middle choice, any strength and kept age (1, 2, 3, 10,
+  30 Gyr), all mass or metals only; hover/tap gives both elements at a charge; a readout warns past the gas's Z 0.01 edge;
+  a table view. Below it a static table of the two worlds (dimensions, light, charge law, table, chemistry, strong force,
+  light nuclei, neutrons, weak force, first minutes, gravity law and strength, burning, lives, explosions, where burning
+  ends, the gas, the next stars), each line tagged computed / chosen / carried / open; the gas row and the prose's metal
+  shares are filled from the data. Facts gathered from papers 1–2 and ATOM⁴; **G is called open** (the rock argument
+  gives ~3 × 10⁻¹⁷, the stellar-surface one ~10⁻⁷; the repo states both). **Generated** `compare/data.js` from
+  `fusion/tools/compare4.mjs` (seconds): H and He from the galaxy rows, light ash by element (galaxy4 keeps every element
+  for the middle choice), the band spread as nse4's `postDecay` (via abundance/data.js), the rock row as the middle
+  yield's rock products. Rerun after `galaxy4.mjs` or `abund4.mjs`. Catalogue `four-compare`; the hub's line sits beside
+  the abundance page's.
 - **how stars burn at `/fusion/`** (PI, 2026-11-12: "teach me how fusion works"): our own world's burning stages as a
   teaching widget, the anchor for 4D's. `fusion/js/net.js` (no DOM) is a reaction network on REACLIB: **generated**
   `fusion/reaclib.js` (`fusion/tools/extract.py <reaclib file>`, from pynucastro's snapshot `reaclib_default2_20250330`,

@@ -19,7 +19,7 @@
        star several times fainter and slower (gen2.json), the galaxy is no longer self-consistent: `edge` gives the age
        at which each band crosses Z 0.001, 0.01 and 0.02.
    Out: per strength and choice, the gas fraction, X, Y and Z, and the metals by group (light ash: elements 3–16 by
-   element; the equilibrium band; the rock row) at kept ages to 60 Gyr; the middle choice's full track; and per strength
+   element, above 10⁻³ of the metals, every one for the middle choice; the equilibrium band; the rock row) at kept ages to 60 Gyr; the middle choice's full track; and per strength
    the band over every choice.
      node four/fusion/tools/galaxy4.mjs   → papers/p2/data/galaxy4.json */
 import { readFileSync, writeFileSync } from "node:fs";
@@ -71,7 +71,7 @@ function run(ladder, o, keepTrack = false) {
     const Z = Object.entries(el).reduce((a, [k, v]) => a + (isMetal(k) ? v : 0), 0) / gas;
     for (const e of EDGES) if (edge[e] == null && Z >= e) edge[e] = +t.toFixed(2);
     const snap = () => { const mz = Z * gas, grp = { light: 0, band: (el.band ?? 0) / mz, rock: (el.rock ?? 0) / mz }, light = {};
-      for (const [k, v] of Object.entries(el)) if (+k >= 3) { grp.light += v / mz; if (v / mz > 1e-3) light[k] = +(v / mz).toFixed(4); }
+      for (const [k, v] of Object.entries(el)) if (+k >= 3) { grp.light += v / mz; if (v / mz > (keepTrack ? 1e-9 : 1e-3)) light[k] = keepTrack ? +(v / mz).toPrecision(4) : +(v / mz).toFixed(4); }
       return { t: +t.toFixed(2), gas: +gas.toFixed(4), X: +((el[1] ?? 0) / gas).toFixed(4), Y: +((el[2] ?? 0) / gas).toFixed(4), Z: +Z.toExponential(3),
         groups: Object.fromEntries(Object.entries(grp).map(([k, v]) => [k, +(mz > 0 ? v : 0).toFixed(4)])), light }; };
     if (KEEP.some((k) => Math.abs(t - k) < DT / 2)) rows.push(snap());

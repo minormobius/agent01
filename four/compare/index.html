@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#07080c" />
+<meta name="description" content="Our world and the four-dimensional one side by side: what a galaxy's gas is made of, element by element, our Sun against a galaxy of the first 4D stars; and how the two worlds differ, from the number of dimensions through each of the four forces to where their stars stop making elements." />
+<title>Four · two worlds</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="../atom/css/atom4.css" />
+<style>
+  header, section.wide { max-width: 1100px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 6px 0; font: 12px var(--mono); color: var(--dim); }
+  .bar .k { min-width: 9em; }
+  .seg { margin: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+  .seg button { font-size: 11.5px; padding: 4px 9px; }
+  .readout { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin: 12px 0; font: 13px/1.65 var(--mono); color: var(--dim); }
+  .readout b { color: var(--text); } .warn { color: #ffd166; }
+  #chart { position: relative; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 8px 6px 4px; }
+  #chart .sc { overflow-x: auto; -webkit-overflow-scrolling: touch; } #chart svg { display: block; width: 100%; min-width: 700px; height: auto; }
+  #chart .grid { stroke: #262833; stroke-width: 1; } #chart .axis { stroke: #4a4d5a; stroke-width: 1; }
+  #chart .tick { fill: var(--dim); font: 12px var(--mono); } #chart .plab { fill: var(--text); font: 600 13px var(--mono); }
+  #chart .note { fill: var(--text); font: 12px var(--mono); } #chart .mark { stroke: var(--dim); stroke-width: 1; }
+  #chart .bar.d3 { fill: var(--d3); } #chart .bar.d4 { fill: var(--d4); } #chart .hl { fill: #ffffff14; stroke: #ffffff40; }
+  #tip { position: absolute; display: none; pointer-events: none; background: #07080cf0; border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; font: 12px/1.5 var(--mono); color: var(--dim); max-width: 330px; z-index: 3; }
+  #tip b { color: var(--text); } .sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; } .sw.d3 { background: var(--d3); } .sw.d4 { background: var(--d4); }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 18px; font: 12px var(--mono); color: var(--dim); margin: 8px 2px 0; }
+  details.more { margin: 8px 0; } details.more summary { cursor: pointer; font: 12px var(--mono); color: var(--dim); }
+  .rank { font: 12px/1.5 var(--mono); color: var(--dim); border-collapse: collapse; width: 100%; } .rank td, .rank th { padding: 1px 6px; text-align: left; } .rank .v { text-align: right; color: var(--text); white-space: nowrap; }
+  .tv { max-height: 360px; overflow: auto; }
+  .worlds { width: 100%; border-collapse: collapse; font: 13.5px/1.5 var(--sans); margin: 10px 0; }
+  .worlds th { font: 600 11px var(--mono); color: var(--dim); text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--border); letter-spacing: 0.06em; }
+  .worlds td { padding: 9px 8px; border-bottom: 1px solid #1a1c25; vertical-align: top; color: #c9c3b8; }
+  .worlds td:first-child { font: 600 12.5px var(--mono); color: var(--text); width: 13%; }
+  .worlds td.o { width: 27%; } .worlds td.f { width: 46%; } .worlds td.t { width: 14%; }
+  .worlds tr.grp td { font: 600 11px var(--mono); color: var(--dim); letter-spacing: 0.08em; padding-top: 18px; border-bottom: none; }
+  .tag { display: inline-block; font: 600 10.5px var(--mono); border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; margin: 0 4px 3px 0; color: var(--text); white-space: nowrap; }
+  .tag.computed { border-color: #6fe0ff80; } .tag.chosen { border-color: #c9a6ff80; } .tag.carried { border-color: #ffb46b80; } .tag.open { border-color: #ffd16680; } .tag.declared { border-color: #c9a6ff80; }
+  .worlds a { color: var(--text); }
+  @media (max-width: 760px) {
+    .worlds thead { display: none; } .worlds tr { display: block; border-bottom: 1px solid var(--border); padding: 8px 0; } .worlds td { display: block; width: auto !important; border: none; padding: 2px 4px; }
+    .worlds td.o::before { content: "ours · "; color: var(--d3); font: 600 11px var(--mono); } .worlds td.f::before { content: "4D · "; color: var(--d4); font: 600 11px var(--mono); }
+    .worlds tr.grp { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <nav class="chapters"><a href="../" class="home">FOUR</a><a href="../table/">the table</a><a href="../abundance/">what the first stars made</a><a href="../atom/">ATOM⁴</a><a href="../papers/">papers</a></nav>
+  <h2>four.mino.mobi · side by side</h2>
+  <h1 class="ch">Two worlds</h1>
+  <p class="lede">Our universe has three dimensions of space. This one has four, and almost nothing carries over unchanged: each force had to be chosen again, and the choices run all the way down to what the stars make. Below, first the result at the end of that chain, then the chain itself.</p>
+</header>
+<section class="wide">
+  <h3 class="sub">What a galaxy's gas is made of, element by element</h3>
+  <p class="small">Each bar is one element, by its nuclear charge Z (the number of protons), on a log scale. <b class="d3">Above:</b> our Sun, whose gas is about nine billion years of our galaxy's stars. <b class="d4">Below:</b> the gas of a four-dimensional galaxy built from its first stars (<a href="../papers/p2/draft/abundances" style="color: var(--text)">paper 2, section 5</a>), at the middle of every declared choice about the galaxy. Hover or tap for both elements at a charge; on a narrow screen the chart scrolls sideways.</p>
+  <div class="bar"><span class="k">nuclear strength s</span><div class="seg" id="c-s"></div></div>
+  <div class="bar"><span class="k">galaxy's age</span><div class="seg" id="c-t"></div></div>
+  <div class="bar"><span class="k">show</span><div class="seg" id="c-mode"></div></div>
+  <div id="chart"><div id="tip"></div></div>
+  <div class="key"><span><span class="sw d3"></span>our Sun (Asplund et al. 2009)</span><span><span class="sw d4"></span>4D galaxy gas, first-generation stars</span><span>bars start at 10⁻¹⁰</span></div>
+  <div class="readout" id="readout"></div>
+  <details class="more"><summary>the numbers as a table</summary><div class="tv" id="tview"></div></details>
+  <p><b>What it shows.</b> Both worlds start with hydrogen and helium, and both turn a little of it into heavier elements in their stars. Ours makes a spread: oxygen and carbon most, then a long run down to iron, where an exploding star's burning ends, and traces past it from neutron capture. The four-dimensional stars near our nuclear strength make almost one thing: a narrow band of very heavy elements, 116–122, which is where nuclear burning ends in four dimensions. Light nuclei there hold equal numbers of protons and neutrons so hard that no star has spare neutrons to capture, and helium-4s stick together in pairs, so an exploding core burns past everything lighter. The gas also grows richer in metals than ours (<span id="p-z4">—</span> by mass after ten billion years near our strength, against the Sun's <span id="p-zs">—</span>), and its helium falls as its metals rise, the opposite of ours. From s = 1.6 up the stars make less of it, and by s = 1.8, where their burning mostly stops at helium, almost none.</p>
+  <p><b>Read it with three cautions.</b> (1) <b>Same charge is not same chemistry.</b> Element 8 in four dimensions is not oxygen: its electrons fill different shells. <a href="../abundance/" style="color: var(--text)">What the first stars made</a> sets each 4D element beside the element of ours it behaves like. (2) <b>Not like for like.</b> The Sun's gas is every generation of our galaxy's stars; the 4D gas is its first generation only. Past about 1% metals (1–2.5 Gyr near our strength) the gas makes stars that burn several times more slowly, which this galaxy doesn't yet follow, so its later amounts are what first stars alone would make. (3) <b>Where the band sits is the least certain step.</b> It rests on a liquid-drop model of 4D nuclei, which could put it anywhere from about element 100 to 250; the band's place is computed, its exact position is not settled.</p>
+
+  <h3 class="sub">How the two worlds differ</h3>
+  <p class="small">Each line says how the 4D side stands, in the book's terms: <span class="tag computed">computed</span> by the book's own solvers, checked on our world where a check exists; <span class="tag chosen">chosen</span>, a stated choice; <span class="tag carried">carried</span> over from ours; <span class="tag open">open</span>.</p>
+  <table class="worlds">
+    <thead><tr><th></th><th>OURS</th><th>FOUR DIMENSIONS</th><th>STATUS</th></tr></thead>
+    <tbody>
+      <tr class="grp"><td colspan="4">SPACE</td></tr>
+      <tr><td>Dimensions</td><td class="o">Three of space, one of time</td><td class="f">Four of space, one of time. The force between charges acts at once across space, an absolute "now"; relativity is given up for that force only, and the free electron keeps its own (<a href="../papers/p1/draft/paper">paper 1</a>).</td><td class="t"><span class="tag chosen">chosen</span></td></tr>
+      <tr><td>Light</td><td class="o">Dims as 1/r²; a flash arrives and is gone</td><td class="f">Dims as 1/r³; a flash leaves a negative wake behind it, and a lens's first dark ring sits at 1.43 λ/D against our 1.22 (<a href="../lumen/">Lumen⁴</a>).</td><td class="t"><span class="tag computed">computed</span></td></tr>
+
+      <tr class="grp"><td colspan="4">ELECTROMAGNETISM AND ATOMS</td></tr>
+      <tr><td>Charge law</td><td class="o">Potential 1/r, which is Gauss's law in three dimensions</td><td class="f">Gauss's law in four dimensions gives 1/r², under which no atom has a ground state. The potential is instead pinned at 1/r, the one power law whose orbitals of different angular momentum share a shell. The price: no shell theorem, no Faraday cage, and a neutral atom is felt from outside.</td><td class="t"><span class="tag chosen">chosen</span></td></tr>
+      <tr><td>Strength of charge</td><td class="o">Fine-structure constant 1/137</td><td class="f">Small, like ours; ours is used.</td><td class="t"><span class="tag carried">carried</span></td></tr>
+      <tr><td>Periodic table</td><td class="o">Rows of 2, 8, 8, 18, 18, 32, 32; noble gases at 2, 10, 18, 36, 54, 86</td><td class="f">Rows of 2, 10, 10, 28, 28, 60; noble gases at 2, 12, 22, 50, 78, 138. 140 elements solved: 88 behave like one of ours, 52 are new (<a href="../table/">the table</a>).</td><td class="t"><span class="tag computed">computed</span></td></tr>
+      <tr><td>Chemistry</td><td class="o">—</td><td class="f">Bonds to hydrogen 0.46–0.80 as strong as ours, other bonds about as strong; closed-shell atoms attract each other permanently. Hund's first rule breaks for some d and f fillings.</td><td class="t"><span class="tag computed">computed</span></td></tr>
+
+      <tr class="grp"><td colspan="4">THE STRONG FORCE AND NUCLEI</td></tr>
+      <tr><td>Strength</td><td class="o">s = 1 binds the deuteron, not the diproton</td><td class="f">Ours leaves the deuteron unbound (four dimensions add a barrier even with no angular momentum), so the force must be at least 23% stronger. The window where the deuteron binds and the diproton doesn't is s 1.40–1.89 (Minnesota force); s = 1.5152 binds the deuteron as ours does and is the strength used nearest ours.</td><td class="t"><span class="tag computed">window computed</span><span class="tag chosen">s chosen</span></td></tr>
+      <tr><td>Light nuclei</td><td class="o">Masses 5 and 8 unbound: helium burning needs carbon's Hoyle state</td><td class="f">Mass 5 unbound, mass 8 bound (ceryllium-8): two helium-4s hold together, so helium burns with no Hoyle state. The closed shell is five helium-4s, so pxygen-20 plays our oxygen-16's part.</td><td class="t"><span class="tag computed">computed</span></td></tr>
+      <tr><td>Neutrons</td><td class="o">Neutron-rich isotopes live; stars capture spare neutrons slowly</td><td class="f">Equal numbers of protons and neutrons held far harder (a neutron pair's extra binding 6–33 MeV against our ~5): neutron-rich isotopes decay in milliseconds, so stars have no neutron source and no slow capture.</td><td class="t"><span class="tag computed">computed</span></td></tr>
+
+      <tr class="grp"><td colspan="4">THE WEAK FORCE AND THE FIRST MINUTES</td></tr>
+      <tr><td>Strength</td><td class="o">Fermi's constant G<sub>F</sub></td><td class="f">The coupling has different units in four dimensions, so ours can't simply be carried over: as strong as ours at its own scale, it leaves a universe of helium. Hydrogen survives the first minutes only if it is about as strong as ours at the electron's energies; that is the choice used (neutron life 4.2 hours).</td><td class="t"><span class="tag computed">window computed</span><span class="tag chosen">strength chosen</span></td></tr>
+      <tr><td>The first minutes</td><td class="o">About 75% hydrogen, 25% helium</td><td class="f">Hydrogen and helium, nothing heavier; helium 12–60% across the window, depending on gravity's clock. The stars here start at hydrogen 75%, helium 25%.</td><td class="t"><span class="tag computed">computed</span><span class="tag chosen">start chosen</span></td></tr>
+
+      <tr class="grp"><td colspan="4">GRAVITY</td></tr>
+      <tr><td>Law</td><td class="o">Potential 1/r (Newton)</td><td class="f">Pinned at 1/r like the charge law, so a star has a ground state. Under four-dimensional Gauss (1/r²) no orbit is stable.</td><td class="t"><span class="tag chosen">chosen</span></td></tr>
+      <tr><td>Strength</td><td class="o">G</td><td class="f">Not settled. Stars are computed at 10⁻¹¹ to 10⁻²⁰ of ours, the element results at 10⁻¹⁷. An Earth-sized planet of 4D rock would put it near 3 × 10⁻¹⁷; stars with stirred outer layers, as our Sun has, would put it near 10⁻⁷.</td><td class="t"><span class="tag open">open, scanned</span></td></tr>
+
+      <tr class="grp"><td colspan="4">STARS AND WHAT THEY MAKE</td></tr>
+      <tr><td>Hydrogen burning</td><td class="o">Proton–proton chains and the CNO cycle; a Sun-like core makes only helium</td><td class="f">Proton–proton chains only: no CNO-like cycle exists at any strength. Near our strength a core climbs past helium while still burning hydrogen: 7–28% of a Sun-like star ends past helium.</td><td class="t"><span class="tag computed">computed</span></td></tr>
+      <tr><td>Lives</td><td class="o">The Sun burns half its central hydrogen in about 4.6 billion years</td><td class="f">Sun-like stars (a declared stand-in) burn half theirs in 9–148 billion years: time is not what limits this universe (<a href="../papers/p2/draft/status">paper 2</a>).</td><td class="t"><span class="tag computed">computed</span></td></tr>
+      <tr><td>Explosions</td><td class="o">Cores near 1.4 solar masses; burning ends at nickel-56, which decays to iron</td><td class="f">A core lights its ash only at the Chandrasekhar mass itself, far denser than our exploding white dwarfs, and burns almost wholly to equilibrium. The lightest stars that explode are 1.6–2.5 Chandrasekhar masses, depending on the strength (at the middle choice for how far a core grows after its hydrogen, which is declared).</td><td class="t"><span class="tag computed">computed on declared endings</span></td></tr>
+      <tr><td>Where burning ends</td><td class="o">The iron peak, elements 26–28</td><td class="f">A band: elements 132–139 made, decaying to 116–122. Its place rests on the liquid drop, which allows anywhere from about element 100 to 250.</td><td class="t"><span class="tag computed">computed</span><span class="tag open">place uncertain</span></td></tr>
+      <tr><td>A galaxy's gas</td><td class="o" id="w-ours">—</td><td class="f" id="w-four">—</td><td class="t"><span class="tag computed">computed on a declared galaxy</span></td></tr>
+      <tr><td>The next stars</td><td class="o">Born from richer gas, a little dimmer</td><td class="f">Born with 2% of the heavy band, a Sun-like star is 3.5–3.9 times fainter and burns its hydrogen at about a third of the pace: the second generation is faint, cool and very long-lived. Being aged now.</td><td class="t"><span class="tag computed">one star</span><span class="tag open">ladders running</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub">How this was made</h3>
+  <p class="small">Ours: Asplund, Grevesse, Sauval &amp; Scott 2009 (<a href="https://doi.org/10.1146/annurev.astro.46.060407.145222" style="color: var(--text)">ARA&amp;A 47, 481</a>), table 1, as mass fractions. 4D: <code>fusion/tools/galaxy4.mjs</code>, the one-zone galaxy of paper 2's section 5 at its middle choice (stars forming from a third of the gas each Gyr, inflow as much again as the start on a five-Gyr decline, outflow as much as forms stars, ours' mass function, cores grown by a quarter after their hydrogen); the equilibrium band spread over its elements as <code>nse4.mjs</code> computes it, the rock row as the stars' net yield's. This page's data: <code>fusion/tools/compare4.mjs</code> → <code>compare/data.js</code>. The table's lines come from <a href="../papers/p1/draft/paper" style="color: var(--text)">paper 1</a>, <a href="../papers/p2/draft/status" style="color: var(--text)">paper 2's status page</a> and <a href="../atom/" style="color: var(--text)">ATOM⁴</a>, where each is worked out.</p>
+  <p class="foot"><a href="../">Four</a> · <a href="../table/">the table of four dimensions</a> · <a href="../abundance/">what the first stars made</a> · <a href="../papers/p2/draft/abundances">paper 2, section 5</a></p>
+</section>
+<script type="module" src="compare.js"></script>
+</body>
+</html>

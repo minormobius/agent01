@@ -3641,6 +3641,15 @@
    "parent": "four"
   },
   {
+   "id": "four-compare",
+   "name": "four-compare",
+   "url": "https://four.mino.mobi/compare/",
+   "cat": "data",
+   "commits": 2,
+   "age": "warm",
+   "parent": "four"
+  },
+  {
    "id": "four-abundance",
    "name": "four-abundance",
    "url": "https://four.mino.mobi/abundance/",

@@ -295,7 +295,7 @@ function galaxyNumbers() {
   if (livesMove > 0.1 || aMove < 2) throw new Error("galaxy4: the text says the galaxy's inflow moves Z far more than the boundary criterion's lives");
   const g10 = (g, k) => g.map((x) => at(x, 10).groups[k]);
   if (g10(near, "band").some((v) => v < 0.9)) throw new Error("galaxy4: the gas's metals near our strength are no longer mostly the equilibrium band");
-  const lightEl = [...new Set(mid.flatMap((x) => Object.keys(at(x, 10).light).map(Number)))].sort((a, b) => a - b);
+  const lightEl = [...new Set(mid.flatMap((x) => Object.entries(at(x, 10).light).filter(([, v]) => v > 1e-3).map(([k]) => +k)))].sort((a, b) => a - b);
   const a0 = D.strengths.find((x) => x.s === 1.5152); if (!a0) throw new Error("galaxy4: no s 1.5152");
   const Y0 = 1 - D.x0, r10 = at(a0, 10); if (!(r10.Y < Y0)) throw new Error("galaxy4: the text says helium falls as the metals rise");
   const e01 = (g) => g.map((x) => x.middle.edge["0.01"]), all = near.flatMap((x) => x.runs.map((r) => r.edge["0.01"]));
