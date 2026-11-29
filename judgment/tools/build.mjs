@@ -102,6 +102,7 @@ section.fn > h3 { font-size: 1.05rem; font-family: var(--sans); margin-top: 1.5r
       <li><a href="/field/">Field</a></li>
       <li><a href="/tools/" aria-current="page">Tools</a></li>
       <li><a href="/reviews/">Reviews</a></li>
+      <li><a href="/scene/">Scene</a></li>
     </ul>
   </nav>
 </header>

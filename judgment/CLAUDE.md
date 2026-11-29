@@ -32,6 +32,7 @@ meaningful agency over it, and cultivating the judgment that responsibility dema
 | `/tools/` | registry of supervisory tools: 112 built here (four systems), 27 proposed by the literature, by function; the architecture they suggest | **generated** from `tools/registry.json` by `tools/build.mjs` (`--check` for staleness) |
 | `/reviews/` | external reviews filed verbatim (`reviews/audit-NNN.md`) with a disposition and reason for each recommendation | hand-written |
 | (not served) `episodes/` | E8's pipeline: per-site reception, a named judge's engagement, git and corpus joined; outputs written OUTSIDE the repo (README) | code only, `.assetsignore`d |
+| `/scene/` | E8's table: every site posted about, crowd reception, norvid-studies' engagement, development path; JSON + CSV | **generated** by `episodes/publish.mjs <OUT>` from the pipeline's outputs (public columns only; the corpus-derived column is dropped) |
 | `/sources/` | the annotated bibliography, filterable | **generated** from `sources/library.json` |
 | `/sources/library.csv`, `.bib` | the same list as a spreadsheet and as BibTeX | **generated** |
 | `/sources/library.json` | the source of truth, also public | hand-edited |

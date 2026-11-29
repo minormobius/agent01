@@ -40,7 +40,7 @@ for (const r of sites.values()) {
   const e = catBy[r.site];
   rows.push({
     site: r.site, listed: !!e, heat: e?.a || 'unlisted', born: e?.b || null, category: e?.c || null, dir,
-    first_post: first.at.slice(0, 10), principal_posts: r.posts.length,
+    first_post: first.at.slice(0, 10), first_post_url: 'https://bsky.app/profile/' + first.uri.split('/')[2] + '/post/' + first.uri.split('/').pop(), url: e?.u || null, principal_posts: r.posts.length,
     promo_span_days: Math.round((Date.parse(r.posts.at(-1).at) - Date.parse(first.at)) / 864e5),
     first_post_rel_likes: rel(first) == null ? null : +rel(first).toFixed(2), best_rel_likes: rels.length ? +Math.max(...rels).toFixed(2) : null,
     likes: sum('like'), reposts: sum('repost'), replies: sum('reply'), quotes: sum('quote'),
