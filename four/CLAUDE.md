@@ -652,6 +652,17 @@ for games, and this is a modelling programme with publications to come. The game
   metal mass ×2–3 (the band stays 94–98% of it, where v1's light ash from late low-mass deaths dilutes it to 68–88%). So
   v2's late Z, like the closed box's, mostly measures how little gas is left; the meaningful change is the early ~30%
   slowdown. Over every choice at 10 Gyr: 0.016–0.39 (s 1.5152), 0.019–0.44 (1.55).
+  **PI, 2026-11-30: keep both curves** ("significantly different information"): figure 4 draws v2 dashed beside v1 at s ≤ 1.55,
+  a dotted line at Z 0.1 (v2 computed to there), and the caption says so. Section 5's prose for v2 is still to write.
+  **The empty middle (PI: "why are the middle z numbers excluded rather than rare?").** The 4D gas has nothing between
+  element ~24 and ~108 because no channel in the model makes them. Robust: equilibrium skips them (along the trusted drop
+  B/A climbs 31.7 MeV at A 56 → 37.3 at 100 → 42.6 at 274 → 43.0 at 388, so splitting one band nucleus into two of A 137
+  costs ~800 MeV against kT 0.4–0.9; nse4.mjs, every nucleus to A 900, finds nothing below element 124 before decay), no
+  neutron source (no s-process), no fission below Z ≈ 245. Not modelled: incomplete explosive burning in thinner outer
+  layers (the explode model burns a core at one density to equilibrium or one fusion step, ash with itself, reaching only
+  element 23), heavier stars' advanced burning and collapse, spallation. So the middle is a valley of uncomputed depth,
+  not excluded; an explosion with a density profile, burning each layer at its own density, would set it. The compare
+  page carries this as caution (4).
   **The liquid drop, checked (PI, 2026-11-22: "liquid drop first, let's get somewhere defensible there"):**
   `fusion/tools/dropcheck.mjs <mass_1.mas20>` → `papers/p2/data/dropcheck.json` (AME2020 from
   www-nds.iaea.org/amdc/ame2020/mass_1.mas20.txt; measured values only). It builds drops with nuclei.mjs bake's own
@@ -678,8 +689,9 @@ for games, and this is a modelling programme with publications to come. The game
   a table view. Below it a static table of the two worlds (dimensions, light, charge law, table, chemistry, strong force,
   light nuclei, neutrons, weak force, first minutes, gravity law and strength, burning, lives, explosions, where burning
   ends, the gas, the next stars), each line tagged computed / chosen / carried / open; the gas row and the prose's metal
-  shares are filled from the data. Facts gathered from papers 1–2 and ATOM⁴; **G is called open** (the rock argument
-  gives ~3 × 10⁻¹⁷, the stellar-surface one ~10⁻⁷; the repo states both). **Generated** `compare/data.js` from
+  shares are filled from the data. Facts gathered from papers 1–2 and ATOM⁴. **G is chosen in effect at 10⁻¹⁷** (PI,
+  2026-11-30: "all our calcs are gravity specific so a change is expensive. That's an effective decision"); the rock argument
+  (~3 × 10⁻¹⁷) and the stellar-surface one (~10⁻⁷) are still stated beside it. **Generated** `compare/data.js` from
   `fusion/tools/compare4.mjs` (seconds): H and He from the galaxy rows, light ash by element (galaxy4 keeps every element
   for the middle choice), the band spread as nse4's `postDecay` (via abundance/data.js), the rock row as the middle
   yield's rock products. Rerun after `galaxy4.mjs` or `abund4.mjs`. Catalogue `four-compare`; the hub's line sits beside

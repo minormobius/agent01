@@ -48,11 +48,13 @@ machinery at the two strengths nearest ours. With their lives and returns the ga
 its stars, and the question this section is for — how far the gas fills, and how fast, once its stars feel what it holds
 — can be answered.
 
-![**The gas of a galaxy of first-generation stars.** Its share of elements past helium against age at G = 10^−17^, a line
-per strength of the nucleon force at the middle choice. The shaded band spans every declared choice at the two strengths
-nearest ours. Past the dashed line at 1% the galaxy's own stars burn more slowly than the first-generation stars it is built
-from, which this version does not yet follow. The late steps (s = 1.6 near 30 Gyr, 1.65 near 40, 1.55 and 1.7 past 50)
-are where each ladder's lightest computed star begins to die; lighter stars are locked away.](../figures/galaxy.svg)
+![**A galaxy's gas.** Its share of elements past helium against age at G = 10^−17^, a line per strength of the nucleon
+force at the middle choice. Solid: a galaxy of first-generation stars alone; the shaded band spans every declared choice at
+the two strengths nearest ours. Past the dashed line at 1% the galaxy's own stars burn more slowly than the first-generation
+stars the solid lines are built from. Dashed, at those two strengths: the same galaxy with its own metals slowing its stars
+(second-generation stars aged with 2% and 10% of the band), computed to the dotted line at 10%; their returns are still
+the first generation's. The late steps (s = 1.6 near 30 Gyr, 1.65 near 40, 1.55 and 1.7 past 50) are where each ladder's
+lightest computed star begins to die; lighter stars are locked away.](../figures/galaxy.svg)
 
 ## 5.1 Methods
 
