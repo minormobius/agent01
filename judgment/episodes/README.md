@@ -16,6 +16,7 @@ node devpath.mjs $OUT              # each site's development path from git (bot 
 node devanalyse.mjs $OUT           # development path vs each judge, partial correlations for exposure, hidden-effort list
 node vintage.mjs $OUT              # trends by launch month, E8 within vintage, reception per unit attention vs model era
 node iteration.mjs $OUT            # the kind of each return after launch (iterkind.mjs: built out, fixed, polished); one-go share
+node afterlife.mjs $OUT            # who else linked to each site on Bluesky, and when (Constellation backlink index)
 node publish.mjs $OUT              # writes ../scene/ (public columns only)
 node maps.mjs                      # writes ../maps/ from ../scene/data.json
 node iterkind.mjs                  # the commit sorter's known answers

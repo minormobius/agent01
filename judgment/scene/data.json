@@ -2455,8 +2455,8 @@
    "depth_vintage": 74,
    "commits_vintage": 88,
    "first_go": 8,
-   "built_out": 52,
-   "fixed": 21,
+   "built_out": 54,
+   "fixed": 19,
    "polished": 7
   },
   {
@@ -2842,8 +2842,8 @@
    "depth_vintage": 97,
    "commits_vintage": 100,
    "first_go": 46,
-   "built_out": 117,
-   "fixed": 3,
+   "built_out": 118,
+   "fixed": 2,
    "polished": 2
   },
   {
@@ -4175,8 +4175,8 @@
    "depth_vintage": 46,
    "commits_vintage": 63,
    "first_go": 0,
-   "built_out": 21,
-   "fixed": 4,
+   "built_out": 22,
+   "fixed": 3,
    "polished": 2
   },
   {
@@ -5422,8 +5422,8 @@
    "depth_vintage": 83,
    "commits_vintage": 97,
    "first_go": 4,
-   "built_out": 49,
-   "fixed": 20,
+   "built_out": 56,
+   "fixed": 13,
    "polished": 5
   },
   {
@@ -5858,8 +5858,8 @@
    "depth_vintage": 35,
    "commits_vintage": 26,
    "first_go": 98,
-   "built_out": 0,
-   "fixed": 1,
+   "built_out": 1,
+   "fixed": 0,
    "polished": 0
   },
   {
@@ -8919,8 +8919,8 @@
    "depth_vintage": 73,
    "commits_vintage": 85,
    "first_go": 93,
-   "built_out": 0,
-   "fixed": 1,
+   "built_out": 1,
+   "fixed": 0,
    "polished": 0
   },
   {
@@ -9736,8 +9736,8 @@
    "depth_vintage": 87,
    "commits_vintage": 100,
    "first_go": 19,
-   "built_out": 251,
-   "fixed": 30,
+   "built_out": 262,
+   "fixed": 19,
    "polished": 8
   },
   {
@@ -9908,8 +9908,8 @@
    "depth_vintage": 58,
    "commits_vintage": 59,
    "first_go": 90,
-   "built_out": 0,
-   "fixed": 1,
+   "built_out": 1,
+   "fixed": 0,
    "polished": 0
   },
   {
@@ -11501,8 +11501,8 @@
    "depth_vintage": 82,
    "commits_vintage": 94,
    "first_go": 34,
-   "built_out": 21,
-   "fixed": 1,
+   "built_out": 22,
+   "fixed": 0,
    "polished": 0
   },
   {
@@ -13354,8 +13354,8 @@
    "depth_vintage": 74,
    "commits_vintage": 88,
    "first_go": 57,
-   "built_out": 7,
-   "fixed": 1,
+   "built_out": 8,
+   "fixed": 0,
    "polished": 2
   },
   {
@@ -16632,8 +16632,8 @@
    "depth_vintage": 94,
    "commits_vintage": 100,
    "first_go": 77,
-   "built_out": 128,
-   "fixed": 6,
+   "built_out": 131,
+   "fixed": 3,
    "polished": 3
   },
   {
@@ -16933,8 +16933,8 @@
    "depth_vintage": 66,
    "commits_vintage": 84,
    "first_go": 53,
-   "built_out": 5,
-   "fixed": 2,
+   "built_out": 6,
+   "fixed": 1,
    "polished": 0
   },
   {

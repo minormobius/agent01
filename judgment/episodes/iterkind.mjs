@@ -11,7 +11,10 @@
 export const KINDS = ['expand', 'fix', 'polish', 'plumbing', 'touch'];
 
 const PLUMBING = /take ownership|\bdeploy|wrangler|workflow|\bregistry\b|\bcatalogu|\bregister\b|\bmigrat|\brename|\bmove[sd]? (to|into|under)|claude\.md|instruction file|\breadme|\boauth\b|asset bundle|\broute\b|custom domain|\bdns\b|preflight|regenerat|\bsync\b|\bmerge\b|\bci\b|selftest|\bredirect/i;
-const FIX = /\bfix|\bbug|\bbroke|crash|\bthrows?\b|\bthrew\b|no longer|regress|\bwrong\b|was missing|\bmissing\b|overstated|understated|correct(ed|ion|s)?\b|\brestore|\brevert|\bstale\b|\bagain\b|glitch|\bhang|\bleak|flicker|off[- ]by[- ]one|\bstuck\b|\bblank\b|\bfail(s|ed|ing)?\b|\berror|\bguard|\bhonou?r|said "|instead of|\bactually\b|backwards|\bso (that )?(it|the|a|an) [\w-]+( [\w-]+)? (works|populates|loads|shows|appears|renders)|\baudit\b/i;
+const FIX = /\bfix|\bbug|\bbroke|crash|\bthrows?\b|\bthrew\b|no longer|regress|\bwrong\b|was missing|\bmissing\b|overstated|understated|correct(ed|ion|s)?\b|\brestore|\brevert|\bstale\b|\bagain\b|glitch|\bhang|\bleak|flicker|off[- ]by[- ]one|\bstuck\b|\bblank\b|failing silently|fail(s|ed)? to (load|run|build|render|start)|\berror|\bguard|\bhonou?r|said "|backwards|\bso (that )?(it|the|a|an) [\w-]+( [\w-]+)? (works|populates|loads|shows|appears|renders)|the audit findings|the fixes it found/i;
+// Not fix words here, though they look like it: "failed", "audit", "actually", "instead of". In this
+// repo they mostly mark research reporting a negative result or a revision ("search v2 failed",
+// "the literature audit's revisions"), which is building, not repair.
 const POLISH = /faster|\bspeed|\bperf\b|performance|\bquicker|\bmobile|\bphone|\bios\b|android|\btouch\b|\btap\b|\blayout|spacing|contrast|dark mode|\ba11y|accessib|readab|legib|font size|tooltip|\bscroll|\bzoom|resiz|\balign|overflow|wording|\bcopy edit|\btidy|clean(er|ed|s)? up|\bpolish|\bsmooth|\bseams?\b|even out|strip(ped|s)? back|simplif|sits under|consisten|keeps up|shareable|\bnicer|\bclearer|\bkeyboard|shortcut|\bfocus\b|\bcontrols?\b|\bsettings?\b|\bcompact|\btighten|\blighter|\bcrisper|\bresponsive|\blegend|\blabels?\b|\bhover/i;
 
 export function kindOf({ subject = '', lines = 0 }) {
@@ -40,6 +43,11 @@ export const CASES = [
   ['lab: minomobi.com/miniphim/ redirects to miniphim.minomobi.com until 2027-01-04', 12, 'plumbing'],
   ['lab: the handle is live, and the account-creation ordering was backwards', 30, 'fix'],
   ['/orb: walk into quote embeds so a quote-archive thread populates', 25, 'fix'],
+  ['jev plans: search v2 failed (published); v3 registered (market-neutral books, funding)', 200, 'expand'],
+  ['four/p1: the literature audit\'s revisions, and Hartree–Fock as a second method (§5.12, §6.6)', 300, 'expand'],
+  ['perp: new surface — what a perpetual future actually costs', 400, 'expand'],
+  ['lab: poly.pizza 403s the runner — retry, and stop failing silently', 40, 'fix'],
+  ['Fix TORUS_R/TORUS_r temporal dead zone — hoist before gravity LUT', 10, 'fix'],
   ['ana/mandelbract: Tan Lei\'s twist; zoom that keeps up; shareable views', 30, 'polish'],
 ];
 
