@@ -13,7 +13,8 @@ const SCENE = JSON.parse(readFileSync(join(HERE, '..', 'scene', 'data.json'), 'u
 const DEST = join(HERE, '..', 'maps');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-const pts = SCENE.rows.filter((r) => r.depth_vintage != null && r.crowd_vintage != null).map((r) => ({
+const hubs = SCENE.rows.filter((r) => r.hub);
+const pts = SCENE.rows.filter((r) => !r.hub && r.depth_vintage != null && r.crowd_vintage != null).map((r) => ({
   n: r.site, k: r.key, u: r.url, x: r.depth_vintage, y: r.crowd_vintage,
   nv: (r.norvid_likes || 0) + (r.norvid_replies || 0) + (r.norvid_quotes || 0) + (r.norvid_reposts || 0),
   c: r.commits, d: r.active_days, p: r.your_posts, cr: r.crowd, e: r.era, m: (r.first_post || '').slice(0, 7),
@@ -99,7 +100,7 @@ main { max-width: 64rem; }
 <p class="lede">The <a href="/scene/">scene table</a> drawn as maps. The first sets the work that went into a site against how it was received.</p>
 
 <h2 id="craft-pop">Craft against pop</h2>
-<p><strong>Slop to craft</strong> (left to right) is development depth: commits, days worked, span, returns after a break, and lines changed. <strong>Esoteric to pop</strong> (bottom to top) is the crowd’s reception of the first post. Both are percentiles among sites launched the same month, so the year’s rise in skill and model capability doesn’t tilt the map. ${pts.length} sites with both measures.</p>
+<p><strong>Slop to craft</strong> (left to right) is development depth: commits, days worked, span, returns after a break, and lines changed. <strong>Esoteric to pop</strong> (bottom to top) is the crowd’s reception of the first post. Both are percentiles among sites launched the same month, so the year’s rise in skill and model capability doesn’t tilt the map. ${pts.length} sites with both measures; hubs are listed separately below.</p>
 
 <ul class="stats" aria-label="Sites in each quadrant">
 ${Object.entries(Q).map(([k, q]) => `<li><b>${inQ(k).length}</b><span>${esc(q.name)}: ${esc(q.blurb)}. norvid-studies engaged with ${nvShare(k)}%.</span></li>`).join('\n')}
@@ -123,6 +124,9 @@ ${Object.entries(Q).map(([k, q]) => `<li><b>${inQ(k).length}</b><span>${esc(q.na
 <div class="quads">
 ${Object.entries(Q).map(([k, q]) => `<section aria-labelledby="q-${k}"><h3 id="q-${k}">${esc(q.name)} <span class="muted small">${inQ(k).length}</span></h3><p>${esc(q.blurb)}; ordered from the corner inward.</p><ol>${(() => { const [cx, cy] = corner[k]; return inQ(k).sort((a, b) => Math.hypot(a.x - cx, a.y - cy) - Math.hypot(b.x - cx, b.y - cy)).map((p) => `<li><a href="${esc(p.u)}">${esc(p.n)}</a></li>`).join(''); })()}</ol></section>`).join('\n')}
 </div>
+<h3 id="hubs">Hubs, not placed</h3>
+<p>${hubs.length} sites are hubs: their folders hold other sites the person posted about separately (rite.mino.mobi holds font, lexicon, atlas, names and more). A hub’s own history is mostly upkeep of its shell, spread over months, which would read as craft it isn’t, and its launch post announces a whole suite. Its children are placed on the map as themselves.</p>
+<p class="small">${hubs.map((h) => `<a href="${esc(h.url)}">${esc(h.site)}</a>`).join(' · ')}</p>
 </main>
 <footer class="site-footer"><p>Built from <a href="/scene/data.json">the scene table</a>. judge.mino.mobi is part of <a href="https://mino.mobi">mino.mobi</a>.</p></footer>
 <script>

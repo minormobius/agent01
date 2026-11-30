@@ -3,7 +3,7 @@
 // mentions in the private session corpus.
 //
 //   node table.mjs <OUT> [CORPUS_CLONE]
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -45,7 +45,10 @@ function dirOf(key) {
   for (const t of tries) if (t && everPaths.has(t + '.html')) return t + '.html';
   return null;
 }
-const gitDates = (dir) => { try { return execFileSync('git', ['-C', R, 'log', '--all', '--format=%cs', '--', dir], { encoding: 'utf8', maxBuffer: 1e8 }).trim().split('\n').filter(Boolean); } catch { return []; } };
+// A hub's own history excludes folders that are other sites in the table: rite.mino.mobi gathered a
+// dozen independent projects (font, lexicon, atlas, ...), each its own row; their commits are theirs.
+let nestedOf = () => [];
+const gitDates = (dir) => { try { return execFileSync('git', ['-C', R, 'log', '--all', '--format=%cs', '--', dir, ...nestedOf(dir).map((d) => ':(exclude)' + d)], { encoding: 'utf8', maxBuffer: 1e8 }).trim().split('\n').filter(Boolean); } catch { return []; } };
 
 // Is the site live? Try every form it could have: as posted (no trailing slash on a file), on the
 // other zone (mino.mobi and minomobi.com are separate), at the catalogue's URL, and at the hub path
@@ -120,6 +123,14 @@ for (const k of keys) {
   const other = byHash.get(l.hash);
   if (other && other.host !== host) union(k, other.k); else if (!other) byHash.set(l.hash, { k, host });
 }
+const allDirs = [...new Set(Object.values(dirs).filter(Boolean))];
+// (Not used for exclusion: a sub-page of one site, like ns's explainers, is part of that site. Kept for reference.)
+const pageDirsUnder = (dir) => { const out = []; const root = join(R, dir);
+  const go = (p, depth) => { if (depth > 4 || !existsSync(p) || !statSync(p).isDirectory()) return;
+    for (const n of readdirSync(p)) { if (n.startsWith('.') || n === 'node_modules') continue; const q = join(p, n);
+      if (statSync(q).isDirectory()) { if (existsSync(join(q, 'index.html'))) out.push(q.slice(R.length + 1)); else go(q, depth + 1); } } };
+  go(root, 0); return out; };
+nestedOf = (dir) => allDirs.filter((d) => d !== dir && d.startsWith(dir + '/'));
 const groups = new Map();
 for (const k of keys) { const g = find(k); if (!groups.has(g)) groups.set(g, []); groups.get(g).push(k); }
 // The row's identity: the catalogued member if any, else the one already at its live address, else the shortest.
