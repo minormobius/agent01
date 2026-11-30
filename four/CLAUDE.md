@@ -609,6 +609,10 @@ for games, and this is a modelling programme with publications to come. The game
   4.0 (s 1.55); at Z 0.1, ×4–9, the most at the lightest (1.0 M_Ch ×9.1 at s 1.5152, 0.97 ×7.7 at 1.55; 2.5 ×3.8–4.0;
   4.0 ×1.6). Zero-age light ×0.22–0.34 at Z 0.02 (sandbox analogue 0.26–0.28), ×0.07–0.24 at 0.1. So the exploding masses
   (≥ 1.6 M_Ch at g 1.25) take 3–6× longer to die once the gas holds the band: the galaxy past Z 0.01 slows by about that.
+  **evolve4-29 leg 2 (evolve4-29b, collected 2026-11-30 02:48Z):** clean (books worst 3.0%, one 3-model run over 3% at s 1.55
+  4.0 M_Ch Z 0.02; no stop). 6 of 26 ended (s 1.5152 1.0 M_Ch at Z 0.1 reached 200 Gyr at Xc 0.38); the rest at Xc 0.05–0.29.
+  Time to half the central hydrogen against gen 1: Z 0.02 ×2.6–3.6 (0.97–2.5 M_Ch), ×1.7 at 4.0; Z 0.1 ×3.6–8.2 (2.5 → 1.25
+  M_Ch), ×1.7 at 4.0. evolve4-29c resumes the 20.
   **The liquid drop, checked (PI, 2026-11-22: "liquid drop first, let's get somewhere defensible there"):**
   `fusion/tools/dropcheck.mjs <mass_1.mas20>` → `papers/p2/data/dropcheck.json` (AME2020 from
   www-nds.iaea.org/amdc/ame2020/mass_1.mas20.txt; measured values only). It builds drops with nuclei.mjs bake's own
