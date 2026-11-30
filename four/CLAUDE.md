@@ -625,6 +625,15 @@ for games, and this is a modelling programme with publications to come. The game
   checkpoint does not re-solve, residual 1.1, as gen 1's twin's did at Xc 0.054): lower bounds. Book excursions in two
   stars where cores regrow (s 1.55 2.0 Z 0.02 31% and 4.0 Z 0.02 110%, three models each), under the bar. evolve4-29d
   resumes 16.
+  **evolve4-29 leg 4 (evolve4-29d, collected 2026-11-30 14:36Z):** 23 of 26 ended. **Whole lives, gen 2 over gen 1 (s 1.55):** Z 0.02
+  0.97 M_Ch ×3.43, 1.25 ×3.67, 1.6 ×3.31 (14.8 against 4.47 Gyr), 2.0 ×2.89 (4.73 / 1.64); Z 0.1 1.25 ×8.02 (115 / 14.3), 1.6
+  ×6.02 (26.9 / 4.47), 2.0 ×4.30 (7.03 / 1.64), 4.0 ×1.63 (0.142 / 0.0875). s 1.5152 (gen 1's lives there are lower bounds
+  at switch-offs, so compare halves): Z 0.02 ×2.6–3.6, Z 0.1 ×3.7–8.2; gen 2 reached exhaustion at 1.0 M_Ch Z 0.02 (156.6 Gyr)
+  and 2.0 Z 0.1 (6.34). New stops, all with the stirred core off: s 1.5152 1.25 (Z 0.1), 1.6, 2.0, 2.5 (Z 0.02) at Xc
+  0.063–0.068, the family's point; s 1.55 2.5 Z 0.1 at Xc 0.153 (as its Z 0.02 twin at 0.164). **s 1.5152 2.5 Z 0.1 is stuck**:
+  cut by leg 3's clock at Xc 0.168, its checkpoint fails to resume (the leg's command errored after 148 s); a lower bound
+  (≥ 1.553 Gyr). `requeue.mjs` now takes `skip=<s>/<m>/<Z>,…` for such stars. evolve4-29e: the last two (s 1.55 4.0 Z 0.02
+  at Xc 0.002; s 1.5152 1.6 Z 0.1 at 0.058).
   **The liquid drop, checked (PI, 2026-11-22: "liquid drop first, let's get somewhere defensible there"):**
   `fusion/tools/dropcheck.mjs <mass_1.mas20>` → `papers/p2/data/dropcheck.json` (AME2020 from
   www-nds.iaea.org/amdc/ame2020/mass_1.mas20.txt; measured values only). It builds drops with nuclei.mjs bake's own
