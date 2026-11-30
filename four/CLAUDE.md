@@ -634,6 +634,12 @@ for games, and this is a modelling programme with publications to come. The game
   cut by leg 3's clock at Xc 0.168, its checkpoint fails to resume (the leg's command errored after 148 s); a lower bound
   (≥ 1.553 Gyr). `requeue.mjs` now takes `skip=<s>/<m>/<Z>,…` for such stars. evolve4-29e: the last two (s 1.55 4.0 Z 0.02
   at Xc 0.002; s 1.5152 1.6 Z 0.1 at 0.058).
+  **evolve4-29 complete (leg 5, evolve4-29e, collected 2026-11-30 16:41Z).** The last two exhausted (s 1.5152 1.6 Z 0.1 24.1 Gyr;
+  s 1.55 4.0 Z 0.02 0.147). Of 26: 11 to central exhaustion, 7 past the 200 Gyr limit, 7 late stops with the stirred core
+  off and 1 stuck (s 1.5152 2.5 Z 0.1), lower bounds. `gen2cmp.mjs` now gives each generation's life or bound and the
+  ratio's kind. **Where both lives exist (s 1.55), the half-hydrogen ratio matches the whole-life ratio to ~10%** (3.48 /
+  3.42, 3.54 / 3.66, 3.43 / 3.31, 3.13 / 2.88, 1.68 / 1.68 at Z 0.02; 7.29 / 8.04, 6.42 / 6.02, 4.82 / 4.29, 1.67 / 1.62
+  at 0.1), so the half ratio carries the slowdown where gen 1's life is a lower bound (all of s 1.5152).
   **The liquid drop, checked (PI, 2026-11-22: "liquid drop first, let's get somewhere defensible there"):**
   `fusion/tools/dropcheck.mjs <mass_1.mas20>` → `papers/p2/data/dropcheck.json` (AME2020 from
   www-nds.iaea.org/amdc/ame2020/mass_1.mas20.txt; measured values only). It builds drops with nuclei.mjs bake's own
