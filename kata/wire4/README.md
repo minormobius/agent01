@@ -85,7 +85,10 @@ on the first discretisation, and got 190.8.
 the eigenvalues nearest five points up the frequency axis (0, 0.35, 0.7, 1.2, 2.0), 50 × 40 mesh, 2.5 h. The least
 stable is m = 0 at β = 2.5, −0.0069. Next the steady m = 1 mode, −0.054 at β = 1.75. Everything oscillating is at
 −0.115 or below, and those rows (frequency 0.80, the same for every m) are the truncated domain's free-stream modes.
-`data/first-188.json`.
+`data/first-188.json`. **Rerun 2026-11-30** (the recheck's F07: the first file kept one winner per (m, β) and could
+not bound the oscillating modes): every eigenvalue and each solve's outcome are now saved. 360 solves, none failed,
+2160 eigenvalues; largest steady −0.0069 (m = 0), −0.054 (m = 1), −0.143 (m = 2, 3); largest oscillating −0.1153, at
+β = 0 for every m. Four processes, one per m (`first4.py 188 50 40 <m>`, then `first4.py merge 188`): 35 min.
 
 **What this is not.** A linear result on one code. The β terms were not checked against an independent
 implementation (the m terms are, through the sphere thresholds, and β enters the equations the same way). It says

@@ -121,3 +121,9 @@ lost with its container before this recheck arrived; the rerun will settle it.
 
 **Byline (2026-11-30).** The auditor of both passes is Astra, credited as on the rope paper by the PI's decision:
 Claude · Astra · minor mobius.
+
+**F07 closed by rerun (2026-11-30).** `first4.py` at Re 188 again, saving everything: 360 shifted solves, none
+failed, 2160 eigenvalues. Largest steady growth −0.0069 (m = 0, β = 2.5), then −0.054 (m = 1); largest oscillating
+−0.1153, at β = 0 and the same for every m, which marks it as a mode of the truncated domain. The number the recheck
+objected to turns out to be the right one, but it is now read from data that can support it. The paper states the
+bound again, as a bound over the returned eigenvalues. Not audited.

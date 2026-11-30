@@ -104,8 +104,9 @@ triangular mesh in a rectangle (25 D upstream and to the side, 50 D downstream),
 {{p3g188}}, {{p3g190}}, {{p3g192}}, {{p3g194}}, {{p3g200}} at Re 188 to 200, crossing {{p3cross}}; {{p3fnodes}} nodes:
 crossing {{p3fcross}}. `first4.py` at Re 188 (m 0 to 3, 18 wavenumbers 0 to 8, shifts at frequencies 0, 0.35, 0.7,
 1.2, 2.0): largest growth returned {{firstBest}} (m = 0, β = {{firstBeta}}); largest for m = 1, {{firstM1}} (steady, β = {{firstM1beta}}).
-The saved file holds only the least stable eigenvalue at each (m, β), so it gives no bound on oscillating modes
-(second audit, F07); `first4.py` now keeps every eigenvalue and each solve's outcome, and has not been rerun.
+Rerun 2026-11-30 after the second audit's F07, keeping every eigenvalue and each solve's outcome
+(`data/first-188.json`: rows carry `eigs`, `steady`, `osc`, `solved`): {{firstSolves}} solves, {{firstFailed}} failed, {{firstEigs}}
+eigenvalues; largest oscillating growth {{firstOsc}}. A bound over what the solver returned, not over the spectrum.
 Both are our code on the same library. Still wanted from an auditor: any method that shares neither.
 
 **A cheap independent route** that needs no eigen-solver: time-step the 4D equations for one Fourier mode in w
