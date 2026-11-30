@@ -1,0 +1,21 @@
+$ node four/atom/tools/evolve.mjs four 1e-17 1.55 2.5 gen2=band Z2=0.1 grav=1 ledoux=0.02 tag=g3
+4D G 1e-17 s 1.55 2.500 M_Ch: resumed at 1.7377 Gyr from /home/runner/work/agent01/agent01/data/tmp/atom4-mainseq/evolve-four-1e-17-1.55-2.500-lp-g2band-Z0.1-sk-eg-ld0.02-tg3.ckpt.json
+4D G 1e-17 s 1.55 2.500 M_Ch 1.741 Gyr: L 1.1584e+46 W, R 2.6379e+8 m, Teff 63816 K, Tc 49.59 MK, ρc 4.666e+16 kg/m⁴, Xc 0.1616, stirred core 0.000, pp 2.4%, half the light inside q 0.317, burnt/radiated 1.0014, contraction -0.00% of L
+4D G 1e-17 s 1.55 2.500 M_Ch 1.741 Gyr: L 1.1633e+46 W, R 2.6384e+8 m, Teff 63862 K, Tc 49.58 MK, ρc 4.657e+16 kg/m⁴, Xc 0.1615, stirred core 0.000, pp 2.4%, half the light inside q 0.317, burnt/radiated 1.0102, contraction -0.00% of L
+4D G 1e-17 s 1.55 2.500 M_Ch 1.742 Gyr: L 1.1681e+46 W, R 2.6403e+8 m, Teff 63887 K, Tc 49.54 MK, ρc 4.697e+16 kg/m⁴, Xc 0.1613, stirred core 0.000, pp 2.4%, half the light inside q 0.317, burnt/radiated 1.0095, contraction -0.00% of L
+4D G 1e-17 s 1.55 2.500 M_Ch 1.743 Gyr: L 1.1748e+46 W, R 2.6426e+8 m, Teff 63927 K, Tc 49.61 MK, ρc 4.728e+16 kg/m⁴, Xc 0.1608, stirred core 0.000, pp 2.4%, half the light inside q 0.317, burnt/radiated 1.0082, contraction -0.00% of L
+4D G 1e-17 s 1.55 2.500 M_Ch 1.744 Gyr: L 1.1895e+46 W, R 2.6489e+8 m, Teff 63995 K, Tc 49.68 MK, ρc 4.835e+16 kg/m⁴, Xc 0.1599, stirred core 0.000, pp 2.4%, half the light inside q 0.320, burnt/radiated 1.0074, contraction -0.00% of L
+4D G 1e-17 s 1.55 2.500 M_Ch 1.748 Gyr: L 1.2186e+46 W, R 2.6605e+8 m, Teff 64137 K, Tc 49.90 MK, ρc 5.016e+16 kg/m⁴, Xc 0.1581, stirred core 0.000, pp 2.4%, half the light inside q 0.320, burnt/radiated 1.0053, contraction -0.00% of L
+4D G 1e-17 s 1.55 2.500 M_Ch 1.751 Gyr: L 1.2517e+46 W, R 2.6742e+8 m, Teff 64284 K, Tc 50.00 MK, ρc 5.251e+16 kg/m⁴, Xc 0.1565, stirred core 0.000, pp 2.3%, half the light inside q 0.322, burnt/radiated 1.0078, contraction -0.00% of L
+4D G 1e-17 s 1.55 2.500 M_Ch 1.751 Gyr: L 1.2584e+46 W, R 2.6756e+8 m, Teff 64332 K, Tc 49.92 MK, ρc 5.267e+16 kg/m⁴, Xc 0.1564, stirred core 0.000, pp 2.3%, half the light inside q 0.322, burnt/radiated 1.0173, contraction -0.00% of L
+4D G 1e-17 s 1.55 2.500 M_Ch 1.751 Gyr: L 1.2630e+46 W, R 2.6768e+8 m, Teff 64362 K, Tc 49.94 MK, ρc 5.287e+16 kg/m⁴, Xc 0.1562, stirred core 0.000, pp 2.3%, half the light inside q 0.322, burnt/radiated 1.0161, contraction -0.00% of L
+4D G 1e-17 s 1.55 2.500 M_Ch 1.752 Gyr: L 1.2670e+46 W, R 2.6780e+8 m, Teff 64384 K, Tc 49.97 MK, ρc 5.306e+16 kg/m⁴, Xc 0.1560, stirred core 0.000, pp 2.3%, half the light inside q 0.322, burnt/radiated 1.0163, contraction -0.00% of L
+4D G 1e-17 s 1.55 2.500 M_Ch 1.752 Gyr: L 1.2752e+46 W, R 2.6815e+8 m, Teff 64418 K, Tc 50.02 MK, ρc 5.365e+16 kg/m⁴, Xc 0.1556, stirred core 0.000, pp 2.3%, half the light inside q 0.322, burnt/radiated 1.0154, contraction 0.00% of L
+4D G 1e-17 s 1.55 2.500 M_Ch 1.754 Gyr: L 1.2910e+46 W, R 2.6877e+8 m, Teff 64487 K, Tc 50.16 MK, ρc 5.463e+16 kg/m⁴, Xc 0.1549, stirred core 0.000, pp 2.3%, half the light inside q 0.325, burnt/radiated 1.0145, contraction -0.00% of L
+4D G 1e-17 s 1.55 2.500 M_Ch 1.757 Gyr: L 1.3249e+46 W, R 2.7017e+8 m, Teff 64620 K, Tc 50.45 MK, ρc 5.683e+16 kg/m⁴, Xc 0.1535, stirred core 0.000, pp 2.3%, half the light inside q 0.325, burnt/radiated 1.0130, contraction -0.00% of L
+4D G 1e-17 s 1.55 2.500 M_Ch: stopped at 1.757 Gyr, Xc 0.1535 (the star didn't solve on a smaller step)
+wrote /home/runner/work/agent01/agent01/data/tmp/atom4-mainseq/evolve-four-1e-17-1.55-2.500-lp-g2band-Z0.1-sk-eg-ld0.02-tg3.json (2594 s, 940 models; no solution past Xc 0.1535)
+(node:2355) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/runner/work/agent01/agent01/four/atom/js/mainseq.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/runner/work/agent01/agent01/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

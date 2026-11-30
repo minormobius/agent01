@@ -1,0 +1,21 @@
+$ node four/atom/tools/evolve.mjs four 1e-17 1.5152 2.5 gen2=band Z2=0.02 grav=1 ledoux=0.02 tag=g3
+4D G 1e-17 s 1.5152 2.500 M_Ch: resumed at 1.2742 Gyr from /home/runner/work/agent01/agent01/data/tmp/atom4-mainseq/evolve-four-1e-17-1.5152-2.500-lp-g2band-Z0.02-sk-eg-ld0.02-tg3.ckpt.json
+4D G 1e-17 s 1.5152 2.500 M_Ch 1.275 Gyr: L 2.1846e+46 W, R 3.1012e+8 m, Teff 65747 K, Tc 64.82 MK, ρc 1.263e+17 kg/m⁴, Xc 0.0761, stirred core 0.000, pp 1.3%, half the light inside q 0.246, burnt/radiated 0.9983, contraction -0.01% of L
+4D G 1e-17 s 1.5152 2.500 M_Ch 1.275 Gyr: L 2.2025e+46 W, R 3.1092e+8 m, Teff 65752 K, Tc 64.79 MK, ρc 1.285e+17 kg/m⁴, Xc 0.0752, stirred core 0.000, pp 1.3%, half the light inside q 0.246, burnt/radiated 0.9990, contraction -0.01% of L
+4D G 1e-17 s 1.5152 2.500 M_Ch 1.276 Gyr: L 2.2194e+46 W, R 3.1166e+8 m, Teff 65759 K, Tc 64.81 MK, ρc 1.307e+17 kg/m⁴, Xc 0.0743, stirred core 0.000, pp 1.3%, half the light inside q 0.244, burnt/radiated 0.9992, contraction -0.01% of L
+4D G 1e-17 s 1.5152 2.500 M_Ch 1.277 Gyr: L 2.2525e+46 W, R 3.1327e+8 m, Teff 65749 K, Tc 64.72 MK, ρc 1.362e+17 kg/m⁴, Xc 0.0726, stirred core 0.000, pp 1.3%, half the light inside q 0.237, burnt/radiated 0.9973, contraction -0.01% of L
+4D G 1e-17 s 1.5152 2.500 M_Ch 1.279 Gyr: L 2.2888e+46 W, R 3.1493e+8 m, Teff 65752 K, Tc 64.79 MK, ρc 1.408e+17 kg/m⁴, Xc 0.0710, stirred core 0.000, pp 1.3%, half the light inside q 0.234, burnt/radiated 0.9990, contraction -0.01% of L
+4D G 1e-17 s 1.5152 2.500 M_Ch 1.280 Gyr: L 2.3263e+46 W, R 3.1661e+8 m, Teff 65755 K, Tc 64.89 MK, ρc 1.455e+17 kg/m⁴, Xc 0.0695, stirred core 0.000, pp 1.2%, half the light inside q 0.232, burnt/radiated 1.0003, contraction -0.01% of L
+4D G 1e-17 s 1.5152 2.500 M_Ch 1.281 Gyr: L 2.3649e+46 W, R 3.1834e+8 m, Teff 65757 K, Tc 65.02 MK, ρc 1.505e+17 kg/m⁴, Xc 0.0680, stirred core 0.000, pp 1.2%, half the light inside q 0.230, burnt/radiated 1.0016, contraction -0.01% of L
+4D G 1e-17 s 1.5152 2.500 M_Ch 1.281 Gyr: L 2.3766e+46 W, R 3.1876e+8 m, Teff 65769 K, Tc 64.88 MK, ρc 1.521e+17 kg/m⁴, Xc 0.0678, stirred core 0.000, pp 1.2%, half the light inside q 0.230, burnt/radiated 1.0092, contraction -0.01% of L
+4D G 1e-17 s 1.5152 2.500 M_Ch 1.282 Gyr: L 2.3869e+46 W, R 3.1916e+8 m, Teff 65778 K, Tc 64.96 MK, ρc 1.529e+17 kg/m⁴, Xc 0.0675, stirred core 0.000, pp 1.2%, half the light inside q 0.230, burnt/radiated 1.0078, contraction -0.01% of L
+4D G 1e-17 s 1.5152 2.500 M_Ch 1.282 Gyr: L 2.4051e+46 W, R 3.2000e+8 m, Teff 65773 K, Tc 65.07 MK, ρc 1.555e+17 kg/m⁴, Xc 0.0668, stirred core 0.000, pp 1.2%, half the light inside q 0.230, burnt/radiated 1.0064, contraction -0.01% of L
+4D G 1e-17 s 1.5152 2.500 M_Ch 1.283 Gyr: L 2.4251e+46 W, R 3.2092e+8 m, Teff 65770 K, Tc 65.16 MK, ρc 1.582e+17 kg/m⁴, Xc 0.0661, stirred core 0.000, pp 1.2%, half the light inside q 0.230, burnt/radiated 1.0073, contraction -0.01% of L
+4D G 1e-17 s 1.5152 2.500 M_Ch 1.283 Gyr: L 2.4381e+46 W, R 3.2149e+8 m, Teff 65769 K, Tc 65.13 MK, ρc 1.601e+17 kg/m⁴, Xc 0.0657, stirred core 0.000, pp 1.2%, half the light inside q 0.230, burnt/radiated 1.0101, contraction -0.02% of L
+4D G 1e-17 s 1.5152 2.500 M_Ch 1.284 Gyr: L 2.4487e+46 W, R 3.2192e+8 m, Teff 65774 K, Tc 65.21 MK, ρc 1.610e+17 kg/m⁴, Xc 0.0654, stirred core 0.000, pp 1.2%, half the light inside q 0.230, burnt/radiated 1.0105, contraction -0.01% of L
+4D G 1e-17 s 1.5152 2.500 M_Ch: stopped at 1.284 Gyr, Xc 0.0654 (the star didn't solve on a smaller step)
+wrote /home/runner/work/agent01/agent01/data/tmp/atom4-mainseq/evolve-four-1e-17-1.5152-2.500-lp-g2band-Z0.02-sk-eg-ld0.02-tg3.json (1809 s, 889 models; no solution past Xc 0.0654)
+(node:2372) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/runner/work/agent01/agent01/four/atom/js/mainseq.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/runner/work/agent01/agent01/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
