@@ -1,0 +1,12 @@
+{
+ "group": "ev29b-05",
+ "status": [
+  {
+   "cmd": "node four/atom/tools/evolve.mjs four 1e-17 1.55 4 gen2=band Z2=0.1 grav=1 ledoux=0.02 tag=g3",
+   "code": null,
+   "signal": "SIGTERM",
+   "cut": true,
+   "seconds": 19800
+  }
+ ]
+}

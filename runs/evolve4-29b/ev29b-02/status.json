@@ -1,0 +1,33 @@
+{
+ "group": "ev29b-02",
+ "status": [
+  {
+   "cmd": "node four/atom/tools/evolve.mjs four 1e-17 1.55 2 gen2=band Z2=0.02 grav=1 ledoux=0.02 tag=g3",
+   "code": null,
+   "signal": "SIGTERM",
+   "cut": true,
+   "seconds": 19800
+  },
+  {
+   "cmd": "node four/atom/tools/evolve.mjs four 1e-17 1.55 2.5 gen2=band Z2=0.02 grav=1 ledoux=0.02 tag=g3",
+   "code": null,
+   "signal": "SIGTERM",
+   "cut": true,
+   "seconds": 19800
+  },
+  {
+   "cmd": "node four/atom/tools/evolve.mjs four 1e-17 1.55 4 gen2=band Z2=0.02 grav=1 ledoux=0.02 tag=g3",
+   "code": null,
+   "signal": "SIGTERM",
+   "cut": true,
+   "seconds": 19800
+  },
+  {
+   "cmd": "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1 gen2=band Z2=0.1 grav=1 ledoux=0.02 tag=g3",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 524
+  }
+ ]
+}
