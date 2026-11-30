@@ -41,7 +41,7 @@ Scheduled (cron): **11** workers. Reading secrets: **25**. Calling third-party h
 | `human` | human | stateful | D1 atpolls-db | — | — | — |
 | `imp` | imp | stateful | DO Ballot, → mino-auth | — | — | cdn.bsky.app, plc.directory, public.api.bsky.app |
 | `io` | io | stateful | D1 atpolls-db | 0 * * * * | ADMIN_KEY, ATPROTO_SERVICE_DID, ATPROTO_SERVICE_HANDLE, ATPROTO_SERVICE_PASSWORD, ATPROTO_SERVICE_PDS, SWEEP_REPLY | bsky.social, constellation.microcosm.blue, plc.directory, public.api.bsky.app |
-| `mail` | mail | stateful | DO Mailbox | 23 1,5,9,13,17,21 * * *, */2 * * * * | EMAIL, GH_TOKEN, LAB_TOKEN, PRINCIPAL | api.delve.town, api.github.com |
+| `mail` | mail | stateful | DO Mailbox | 23 1,5,9,13,17,21 * * *, */2 * * * *, 23 3 * * * | EMAIL, GH_TOKEN, LAB_TOKEN, PRINCIPAL | api.delve.town, api.github.com |
 | `mega` | mega | stateful | DO PreregLog | 25 1,13 * * * | TYPESAFE_API_KEY | api.hyperliquid.xyz |
 | `mino-auth` | auth | stateful | D1 mino-auth-db | — | — | — |
 | `mino-bsky-bot` | bsky-bot | stateful | DO SiteRegistry | * * * * * | BLUESKY_APP_PASSWORD, BLUESKY_HANDLE, GITHUB_TOKEN, PRIOR_HANDLES | api.github.com, bsky.social, plc.directory, public.api.bsky.app |

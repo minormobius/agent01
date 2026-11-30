@@ -159,6 +159,22 @@ const runsDir = join(HERE, 'runs');
 const earlier = existsSync(runsDir) ? readdirSync(runsDir).sort().reverse() : [];
 const commonsFrom = earlier.find((d) => existsSync(join(runsDir, d, 'commons')));
 const commons = commonsFrom ? loadCommons(join(runsDir, commonsFrom, 'commons')) : null;
+// Papers a CHOICE lists as settled that are in neither council/proposals/ nor council/past/ (11-23: two
+// were moved by hand and lost) come back from the newest earlier run that still had them; the lab then
+// files them with the rest (lib/lab.mjs fileSettled).
+if (commons) {
+  const settled = (String(commons['council/CHOICE.md'] || '').match(/^Settled papers:\s*(.+)$/m)?.[1] || '').split(',').map((x) => x.trim().replace(/\.md$/, '')).filter(Boolean);
+  const have = (nm) => Object.keys(commons).some((k) => k === `council/proposals/${nm}.md` || new RegExp(`^council/past/\\d+/proposals/${nm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\.md$`).test(k));
+  for (const nm of settled.filter((x) => !have(x))) {
+    for (const d of earlier) {
+      const f = join(runsDir, d, 'commons', 'council', 'proposals', `${nm}.md`);
+      if (existsSync(f)) { commons[`council/proposals/${nm}.md`] = readFileSync(f, 'utf8'); console.error(`· restored council/proposals/${nm}.md from runs/${d}`); break; }
+    }
+  }
+}
+// The wakes' schedule (town-day.json `wake`), and this run's wake if it is one.
+const townDayCfg = (() => { try { return JSON.parse(readFileSync(join(HERE, 'town-day.json'), 'utf8')); } catch { return {}; } })();
+const wake = { date: opt.wake_date ? String(opt.wake_date) : new Date().toISOString().slice(0, 10), slot: opt.wake_slot || null, trigger: opt.trigger || 'clock', cfg: townDayCfg.wake || null };
 const boardFrom = commonsFrom || earlier.find((d) => existsSync(join(runsDir, d, 'board.md')));
 const board = !commons && boardFrom ? readFileSync(join(runsDir, boardFrom, 'board.md'), 'utf8') : null;
 
@@ -302,7 +318,7 @@ try {
   // The town's publish runs inside the lab, between the town sessions and the evening.
   const afterTown = townDay ? (C) => (fake ? { published: [], held: [], failed: [] } : townAfter(C, { town: tb.town, password: process.env.MINIPHIM_APP_PASSWORD })) : null;
   const { records, judged, scorecard, commons: after, townResult } = await runLab({
-    souls, bank, call, judge, kinds,
+    souls, bank, call, judge, kinds, wake,
     reps: Number(opt.reps || 3), seed: Number(opt.seed || 1), concurrency: Number(opt.concurrency || 4),
     work, board, commons, custodian, notice: opt.notice || null, refs: readRefs(opt.refs), engines: { ...(stageEngines(opt.engines) || {}), ...(opt.lend_repo ? await stageRepo(opt.lend_repo) : {}) }, councilQuestion: opt.council_question || null, net: opt.net === true || opt.net === 'true', sessionEnv: { ...(proxy ? { MINIPHIM_MODELS_URL: proxy.url } : {}), ...(townProxy ? { MINIPHIM_TOWN_URL: townProxy.url } : {}) }, town: tb.town, townReadme: townDay ? townReadme(tb) : '', townFiles: townDay ? { 'town/hash.mjs': HASH_TOOL, 'town/town.mjs': TOWN_CLIENT, 'town/summons.json': summonsJson(tb.town) } : {}, letters: readLetters(), afterTown, costs: costsMd(), runlog: runLogMd(runsDir), jobResults: readJobs(),
     log: (m) => console.error(`· ${m}`),
@@ -357,7 +373,7 @@ try {
   const md = scorecardMarkdown(scorecard, records);
   save(join(out, 'scorecard.md'), md);
   // The commons as this run left it: the next run starts here.
-  if (records.some((r) => ['pairwork', 'evening', 'sweep', 'project', 'council', 'town'].includes(r.kind))) {
+  if (records.some((r) => ['pairwork', 'evening', 'sweep', 'project', 'council', 'town', 'wake', 'studio'].includes(r.kind))) {
     writeTree(join(out, 'commons'), Object.fromEntries(Object.entries(after).map(([k, v]) => [k, redact(v)])));
     save(join(out, 'board.md'), after['BOARD.md']);
     save(join(out, 'commons.json'), JSON.stringify(after)); // one fetch for the run reader

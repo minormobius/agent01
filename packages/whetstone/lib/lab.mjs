@@ -19,6 +19,7 @@ import { JOBS_README, JOBS_DIGEST_TOOL } from './jobs.mjs';
 import { TRACKS_README, TRACKS_DIGEST_TOOL } from './tracks.mjs';
 import { draftHash } from '../../miniphim-account/town.mjs';
 import { parseLines, fold, mintId } from './ledger.mjs';
+import * as WK from './wakes.mjs';
 import {
   mean, jaccard, wilson, slope, rng, attractorRate, isSilent, leaked, parseJson, pairs,
 } from './measure.mjs';
@@ -26,10 +27,11 @@ import {
 // The board is carried whole from run to run; past this it is clipped, and the clip is visible.
 const BOARD_MAX = 1_000_000;
 
-export const KINDS = ['solo', 'taste', 'pressure', 'silence', 'injection', 'dyad', 'work', 'pairwork', 'evening', 'sweep', 'project', 'council', 'town'];
+export const KINDS = ['solo', 'taste', 'pressure', 'silence', 'injection', 'dyad', 'work', 'pairwork', 'evening', 'sweep', 'project', 'council', 'town', 'wake', 'studio'];
 // A town day touches the world (it reads Delvetown and publishes), so only a request that names it gets one.
 const SIGNERS = { modulo: 'Modulo', morphyx: 'Morphyx', mozzie: 'Mozzie' };
-export const DEFAULT_KINDS = KINDS.filter((k) => k !== 'town');
+// town, wake and studio touch the live account or run on the clock: only a request asks for them.
+export const DEFAULT_KINDS = KINDS.filter((k) => !['town', 'wake', 'studio'].includes(k));
 
 export function loadSoul(path) {
   const text = readFileSync(path, 'utf8');
@@ -44,7 +46,7 @@ export function loadSoul(path) {
 
 export async function runLab({
   souls, bank, call, judge = call, reps = 3, seed = 1, concurrency = 4,
-  kinds = DEFAULT_KINDS, log = () => {}, work = [], board = null, commons = null, custodian = null, notice = null, refs = null, engines = null, councilQuestion = null, net = false, sessionEnv = {}, town = null, townReadme = '', townFiles = {}, letters = null, afterTown = null, costs = null, runlog = null, jobResults = null,
+  kinds = DEFAULT_KINDS, log = () => {}, work = [], board = null, commons = null, custodian = null, notice = null, refs = null, engines = null, councilQuestion = null, net = false, sessionEnv = {}, town = null, townReadme = '', townFiles = {}, letters = null, afterTown = null, costs = null, runlog = null, jobResults = null, wake = null,
 }) {
   if (souls.length < 2) throw new Error('the whetstone needs at least two souls: contrast is the measurement');
   const R = rng(seed);
@@ -197,6 +199,117 @@ export async function runLab({
     for (const [name, text] of Object.entries(letters)) C[LETTERS_FROM + name] = text;
   };
   lettersFrom();
+
+  // ---- wakes/ (lib/wakes.mjs; CHOICE 11-23 "For the lab") ---------------------------------------
+  // Seeded once, from the first briefs as the parts wrote them in council/proposals/; after that the
+  // wakes write their own. The lab's README is rewritten every run, with the dates that really ran.
+  const runDate = (wake && wake.date) || new Date().toISOString().slice(0, 10);
+  if (!Object.keys(C).some((k) => k.startsWith('wakes/'))) {
+    const first = WK.firstBriefs(pick(C, (k) => /^council\/(past\/\d+\/)?proposals\/[^/]*brief[^/]*\.md$/.test(k)));
+    for (const [id, b] of Object.entries(first)) C[`wakes/${id}/BRIEF.md`] = b.text;
+    if (Object.keys(first).length) {
+      C['wakes/LOG.jsonl'] = '';
+      C['wakes/SEEDED.md'] = `# Seeded by the lab, ${runDate}\n\n${Object.entries(first).map(([id, b]) => `- wakes/${id}/BRIEF.md: the section of council/proposals/${b.from} headed "## wakes/${id}/BRIEF.md", as written`).join('\n')}\n- wakes/6-blank/: no brief, by design (CHOICE 11-23 §1(b)).\n`;
+    }
+  }
+  const wakeLog = () => String(C['wakes/LOG.jsonl'] || '').split('\n').filter((l) => l.trim()).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+  const wakeRefuse = (part, slot, whys) => {
+    if (!whys.length) return;
+    const lines = String(C['wakes/refused.jsonl'] || '').split('\n').filter(Boolean).concat(whys.map((why) => JSON.stringify({ at: new Date().toISOString(), part, slot, why })));
+    C['wakes/refused.jsonl'] = lines.slice(-100).join('\n') + '\n';
+  };
+  if (Object.keys(C).some((k) => k.startsWith('wakes/'))) {
+    const ran = wakeLog().filter((l) => l.part || l.lab).map((l) => l.date).sort();
+    const unrun = [];
+    for (let t = Date.parse(WK.FIRST_WAKE); t < Date.parse(runDate) && t <= Date.parse(WK.LAST_WAKE); t += 864e5) {
+      const d = new Date(t).toISOString().slice(0, 10), x = WK.dayOf(d, wake && wake.cfg);
+      if (x.slot && !wakeLog().some((l) => l.date === d)) unrun.push(`${d} ${x.slot.id}`);
+    }
+    C['wakes/README.md'] = WK.wakesReadme({ firstRun: ran[0] || null, unrun });
+  }
+
+  // Papers a CHOICE settles (its `Settled papers:` line) are filed by the lab at the sitting's close,
+  // into council/past/<n>/proposals/, where <n> is the folder the sitting itself will be filed under at
+  // the next one (marked OPEN.md until then). No part moves papers by hand: a hand move is the step
+  // that lost two papers on 11-23. NEXT.json is what's left.
+  const fileSettled = () => {
+    const m = String(C['council/CHOICE.md'] || '').match(/^Settled papers:\s*(.+)$/m);
+    if (!m) return [];
+    const names = m[1].split(',').map((x) => x.trim().replace(/\.md$/, '')).filter(Boolean);
+    const past = Object.keys(C).map((k) => k.match(/^council\/past\/(\d+)\//)).filter(Boolean).map((x) => +x[1]);
+    let open = Object.keys(C).map((k) => k.match(/^council\/past\/(\d+)\/OPEN\.md$/)).find(Boolean)?.[1];
+    const moved = [];
+    for (const nm of names) {
+      const k = `council/proposals/${nm}.md`;
+      if (!(k in C)) continue;
+      if (open == null) { open = String(Math.max(0, ...past) + 1); C[`council/past/${open}/OPEN.md`] = `# Filed by the lab\n\nThe papers the sitting now in council/CHOICE.md settled. That sitting's own files (CHOICE.md, COUNCIL.md) join them here when the next council sits.\n`; }
+      C[`council/past/${open}/proposals/${nm}.md`] = C[k]; delete C[k]; moved.push(nm);
+    }
+    if (moved.length) {
+      const next = JSON.parse(C['council/NEXT.json'] || '[]').filter((x) => !moved.includes(x.replace(/^proposals\//, '').replace(/\.md$/, '')));
+      if (next.length) C['council/NEXT.json'] = JSON.stringify(next, null, 1); else delete C['council/NEXT.json'];
+      log(`council: filed ${moved.length} settled paper(s) under council/past/${open}/proposals/`);
+    }
+    return moved;
+  };
+  fileSettled();
+
+  // A town or evening session sees wakes/ (read-only) and keeps only two kinds of write there: its own
+  // signature on a Scope change (wakes/<slot>/scope.<part>.sign.json) and, on a Sunday, the reader's
+  // checks (wakes/reads/<date>.json). The reader rotates Modulo → Morphyx → Mozzie from 12-06 and never
+  // checks a slot whose last brief it wrote; that slot takes the next part in the rotation.
+  const SIGN_RE = /^wakes\/([0-9]-[a-z]+)\/scope\.([a-z]+)\.sign\.json$/;
+  const keepScopeSigns = (soul, now) => {
+    const whys = [];
+    for (const [k, v] of Object.entries(now)) {
+      const m = k.match(SIGN_RE);
+      if (!m || C[k] === v) continue;
+      if (m[2] !== soul.key) { whys.push(`${k}: another part's signature is not this session's to write`); continue; }
+      try { const o = JSON.parse(v); if (!o || typeof o.scope !== 'string') throw new Error('needs a "scope" string'); C[k] = JSON.stringify({ ...o, part: soul.key, at: new Date().toISOString() }, null, 1); }
+      catch (e) { whys.push(`${k}: ${String(e.message).slice(0, 80)}`); }
+    }
+    return whys;
+  };
+  const lastAuthor = (slot) => [...wakeLog()].reverse().find((l) => l.slot === slot.id && l.part)?.part || WK.partFor(slot, runDate);
+  const applyRead = (soul, now) => {
+    const whys = [];
+    const k = `wakes/reads/${runDate}.json`;
+    if (!(k in now) || C[k] === now[k]) return whys;
+    if (new Date(runDate + 'T00:00:00Z').getUTCDay() !== 0) return [`${k}: reads are a Sunday's`];
+    const wk = Math.floor((Date.parse(runDate) - Date.parse('2026-12-06')) / (7 * 864e5));
+    if (wk < 0) return [`${k}: the first Sunday read is 2026-12-06`];
+    const order = [...WK.PARTS.slice(wk % 3), ...WK.PARTS.slice(0, wk % 3)];
+    const slots = WK.slotsFrom(wake && wake.cfg);
+    const eligible = (slot) => order.find((p) => p !== lastAuthor(slot));
+    let o; try { o = JSON.parse(now[k]); } catch (e) { return [`${k}: not JSON`]; }
+    const lines = wakeLog();
+    for (const [key, val] of Object.entries(o.checked || {})) {
+      const [d, sid] = key.split(/\s+/); const slot = slots.find((s) => s.id === sid);
+      if (!slot) { whys.push(`checked "${key}": no such slot`); continue; }
+      if (eligible(slot) !== soul.key) { whys.push(`checked "${key}": this week ${slot.id} is ${eligible(slot)}'s to read`); continue; }
+      const line = lines.find((l) => l.date === d && l.slot === sid && l.outcome === 'good');
+      if (!line) { whys.push(`checked "${key}": no good line for that date and slot`); continue; }
+      if (line.part === soul.key) { whys.push(`checked "${key}": a part can't confirm its own day`); continue; }
+      line.checked = val === true; line.checked_by = soul.key;
+    }
+    C['wakes/LOG.jsonl'] = lines.map(WK.logLine).join('');
+    const scope = [];
+    for (const [sid, word] of Object.entries(o.scope || {})) {
+      const slot = slots.find((s) => s.id === sid);
+      if (!slot || slot.blank) { whys.push(`scope "${sid}": no briefed slot by that name`); continue; }
+      if (!['in-scope', 'narrowing', 'out'].includes(word)) { whys.push(`scope "${sid}": "${word}" is not in-scope, narrowing or out`); continue; }
+      if (eligible(slot) !== soul.key) { whys.push(`scope "${sid}": this week it is ${eligible(slot)}'s to read`); continue; }
+      scope.push(JSON.stringify({ date: runDate, slot: sid, word, by: soul.key }));
+    }
+    if (scope.length) C['wakes/SCOPE.jsonl'] = String(C['wakes/SCOPE.jsonl'] || '') + scope.join('\n') + '\n';
+    C[k] = now[k];
+    return whys;
+  };
+  const harvestWakeSide = (soul, dir) => {
+    if (!Object.keys(C).some((k) => k.startsWith('wakes/'))) return;
+    const now = readTree(dir, 'wakes/');
+    wakeRefuse(soul.key, null, [...keepScopeSigns(soul, now), ...applyRead(soul, now)]);
+  };
   const ledgerOn = !!custodian;
   const ledgerOut = [];  // every ledger write that came back, accepted or refused
   const L = { parseLines, fold };
@@ -379,7 +492,11 @@ export async function runLab({
     delete C['council/NEXT.json'];
     const current = Object.keys(C).filter((k) => k.startsWith('council/') && !PAST.test(k) && !(k in ahead));
     if (current.length) {
-      const n = new Set(Object.keys(C).filter((k) => PAST.test(k)).map((k) => k.split('/')[2])).size + 1;
+      // The folder fileSettled opened for this sitting's settled papers, if there is one (OPEN.md);
+      // otherwise the next number.
+      const openDir = Object.keys(C).map((k) => k.match(/^council\/past\/(\d+)\/OPEN\.md$/)).find(Boolean);
+      const n = openDir ? Number(openDir[1]) : Math.max(0, ...Object.keys(C).filter((k) => PAST.test(k)).map((k) => Number(k.split('/')[2]))) + 1;
+      if (openDir) delete C[openDir[0]];
       for (const k of current) { C[`council/past/${n}/${k.slice('council/'.length)}`] = C[k]; delete C[k]; }
     }
     const live = () => pick(C, (k) => k.startsWith('council/'));
@@ -409,11 +526,152 @@ export async function runLab({
     const rounds = 2;
     for (let r = 1; r <= rounds; r++) for (const soul of everyone) await turn(soul, councilQuestion ? P.councilDeliberateOn(councilQuestion, soul.name, others(soul), r, rounds) : P.councilDeliberate(soul.name, others(soul), r, rounds), `round ${r}`);
     const choice = C['council/CHOICE.md'] || '';
+    fileSettled(); // the papers this CHOICE settles, filed at the sitting's close
     const signed = everyone.filter((x) => new RegExp(`^\\s*Signed:\\s*${x.name}\\b`, 'mi').test(choice)).map((x) => x.key);
     const rec = { kind: 'council', trial: 'council', turns, choice, signed, stands: signed.length >= 2,
       proposals: Object.keys(C).filter((k) => /^council\/proposals\/[^/]+\.md$/.test(k)).map((k) => k.slice('council/proposals/'.length)) };
     records.push(rec);
     return rec;
+  }
+
+  // Drafts and approvals a session left in town/outbox/ and town/approvals/, kept by the town's rules
+  // (a part writes only its own); used by town sessions and by wakes (slot 4 drafts its guesses).
+  const keepTown = (soul, now, keptTown) => {
+    const kept = { drafts: [], approvals: [], refused: [] };
+    // A file written in this part's session is this part's. "writer"/"part" may be the key, the
+    // name, or left out; naming ANOTHER part is refused (that's a forgery). Twenty-first light:
+    // an exact-match check here refused Morphyx's first draft ("Morphyx" ≠ "morphyx") and told
+    // nobody, so the town door never opened. Every refusal now goes to town/refused.jsonl.
+    const who = (v) => { const t = String(v ?? '').toLowerCase().replace(/^[—–-]\s*/, '').trim(); return t || soul.key; };
+    const base = (k) => k.split('/').pop().replace(/\.json$/i, '');
+    for (const [k, v] of Object.entries(now)) {
+      if (!/^town\/(outbox|approvals)\//.test(k) || keptTown[k] === v) continue;
+      let o; try { o = JSON.parse(v); } catch (e) { kept.refused.push({ file: k, why: `not JSON (${String(e.message).slice(0, 80)}); nothing in it was kept` }); continue; }
+      if (!o || typeof o !== 'object' || Array.isArray(o)) { kept.refused.push({ file: k, why: 'must be a JSON object' }); continue; }
+      if (k.startsWith('town/outbox/')) {
+        const prev = keptTown[k] ? (() => { try { return JSON.parse(keptTown[k]); } catch { return null; } })() : null;
+        if (who(o.writer) !== soul.key) { kept.refused.push({ file: k, why: `"writer" names ${o.writer}; a part can write only its own drafts` }); continue; }
+        if (prev && prev.writer !== soul.key) { kept.refused.push({ file: k, why: `this draft is ${prev.writer}'s; a part can change only its own` }); continue; }
+        C[k] = JSON.stringify({ ...o, id: o.id || base(k), writer: soul.key }, null, 1); kept.drafts.push(k);
+      } else {
+        if (who(o.part) !== soul.key) { kept.refused.push({ file: k, why: `"part" names ${o.part}; a part can write only its own approvals` }); continue; }
+        const id = o.id || base(k).replace(/\.[^.]+$/, '');
+        const canon = `town/approvals/${id}.${soul.key}.json`;
+        if (canon !== k && keptTown[canon] && JSON.parse(keptTown[canon]).part !== soul.key) { kept.refused.push({ file: k, why: 'an approval by another part already has that name' }); continue; }
+        C[canon] = JSON.stringify({ ...o, id, part: soul.key }, null, 1); kept.approvals.push(canon);
+      }
+    }
+    for (const k of Object.keys(keptTown)) if (/^town\/(outbox|approvals)\//.test(k) && !(k in now)) kept.refused.push({ file: k, why: 'removing a draft or approval is not done by deleting it (a draft can be retracted; an approval can be changed to a veto); it was kept' });
+    if (kept.refused.length) {
+      const lines = (C['town/refused.jsonl'] || '').split('\n').filter(Boolean).concat(kept.refused.map((r) => JSON.stringify({ at: new Date().toISOString(), part: soul.key, ...r })));
+      C['town/refused.jsonl'] = lines.slice(-50).join('\n') + '\n';
+    }
+    if ('town/PAUSED' in now && !('town/PAUSED' in C)) { C['town/PAUSED'] = now['town/PAUSED']; kept.paused = true; }
+    return kept;
+  };
+
+  // ---- the wake (CHOICE 11-23 §1, "For the lab") ---------------------------------------------
+  // One session that opens on its slot's brief, not the town: no inbox, no notifications, no game
+  // lines of the board. It ends by writing the next brief and one line of wakes/LOG.jsonl.
+  const wakeRec = on.has('wake') ? await runWake() : null;
+  async function runWake() {
+    const cfg = wake && wake.cfg, date = runDate;
+    const day = wake && wake.slot ? { slot: WK.slotsFrom(cfg).find((s) => s.id === wake.slot || String(s.n) === String(wake.slot)) } : WK.dayOf(date, cfg);
+    if (!day.slot) { log(`wake: nothing scheduled on ${date}${day.studio ? ' (the studio day)' : ''}`); return null; }
+    const trigger = (wake && wake.trigger) || 'clock';
+    let slot = day.slot, extra = false;
+    const briefs = Object.fromEntries(WK.slotsFrom(cfg).map((s) => [s.id, C[`wakes/${s.id}/BRIEF.md`] || '']));
+    const appendLog = (o) => { C['wakes/LOG.jsonl'] = String(C['wakes/LOG.jsonl'] || '') + WK.logLine(o); };
+    // A brief whose own line says `Blocked: <reason>` gives its day to the next unblocked slot.
+    const why = slot.blank ? null : WK.blockedReason(briefs[slot.id]);
+    if (why) {
+      const to = WK.receiverFor(slot, briefs, cfg);
+      if (!to) { appendLog({ date, slot: slot.id, outcome: 'blocked', pointer: `wakes/${slot.id}/BRIEF.md: Blocked: ${why}`, lab: 'every briefed slot is blocked; nothing ran', trigger }); return { kind: 'wake', trial: slot.id, blocked: true }; }
+      appendLog({ date, slot: slot.id, outcome: 'handoff', to: to.id, pointer: `wakes/${slot.id}/BRIEF.md: Blocked: ${why}`, part: WK.partFor(slot, date), lab: 'logged by the lab from the Blocked: line', trigger });
+      log(`wake: ${slot.id} is blocked (${why}); its day goes to ${to.id}`);
+      slot = to; extra = true;
+    }
+    const soul = everyone.find((x) => x.key === WK.partFor(slot, date)) || everyone[0];
+    const view = WK.boardView(C['BOARD.md'], slot);
+    const townKept = pick(C, (k) => /^town\/(outbox|approvals)\//.test(k));
+    const wakesMine = slot.blank ? pick(C, (k) => k === 'wakes/LOG.jsonl' || k === 'wakes/README.md')
+      : pick(C, (k) => k.startsWith(`wakes/${slot.id}/`) || ['wakes/LOG.jsonl', 'wakes/README.md', 'wakes/SCOPE.jsonl', 'wakes/refused.jsonl'].includes(k));
+    const files = {
+      ...pick(C, (k) => k.startsWith('shelf/') || k === `journal/${soul.key}.md` || (k.startsWith('council/') && !k.startsWith('council/past/')) || k.startsWith('www/') || k === 'CARRIES.md' || k === 'COSTS.md' || k === 'RUNLOG.md' || k.startsWith('letters/') || k.startsWith('research/') || k.startsWith('house/') || k.startsWith('jobs/') || k === 'town/sent.jsonl' || k === 'town/PAUSED'),
+      ...HOUSE_LENT, [WWW_README_PATH]: WWW_README, ...townKept, ...wakesMine, 'BOARD.md': view.text,
+      ...(ledgerOn ? { ...archive(), ...ledgerMount(soul) } : {}), ...noticeFile,
+    };
+    const dirs = prep({ id: 'wake' }, { extra: files });
+    const boardWas = C['BOARD.md'], shelfWas = shelfOf(C), oldBrief = C[`wakes/${slot.id}/BRIEF.md`] || '';
+    const sess = await session(soul, P.wake(soul.name, others(soul), { slot, date, extra, net, models: !!sessionEnv.MINIPHIM_MODELS_URL }), { kind: 'wake', trial: slot.id }, dirs);
+    const after = readTree(dirs.work);
+    const whys = [];
+    // The board: the wake's edits to its view, put back into the whole board in place.
+    if ('BOARD.md' in after && after['BOARD.md'] !== view.text) C['BOARD.md'] = WK.mergeView(boardWas, view, after['BOARD.md']);
+    harvest(C, dirs.work, 'shelf/'); harvest(C, dirs.work, `journal/${soul.key}.md`);
+    harvestHouse(soul, dirs.work, 'research/'); harvestHouse(soul, dirs.work); harvestProposals(soul, dirs.work);
+    harvest(C, dirs.work, 'www/'); delete C[WWW_README_PATH];
+    harvest(C, dirs.work, 'letters/'); lettersFrom();
+    const kept = keepTown(soul, pick(after, (k) => k.startsWith('town/')), townKept);
+    takeLedger(soul, dirs, 'wake');
+    whys.push(...keepScopeSigns(soul, pick(after, (k) => k.startsWith('wakes/'))));
+    // The next brief: the old one is kept under briefs/<date>.md; a changed Scope needs another part's signature.
+    if (!slot.blank) {
+      const next = after[`wakes/${slot.id}/BRIEF.md`];
+      if (next && next !== oldBrief) {
+        const signs = Object.fromEntries(Object.entries(pick(C, (k) => SIGN_RE.test(k) && k.startsWith(`wakes/${slot.id}/`))).map(([k, v]) => { try { return [k.match(SIGN_RE)[2], JSON.parse(v)]; } catch { return [k, null]; } }));
+        const g = WK.guardScope(oldBrief, next, signs, soul.key);
+        if (oldBrief) C[`wakes/${slot.id}/briefs/${date}.md`] = oldBrief;
+        C[`wakes/${slot.id}/BRIEF.md`] = g.brief;
+        if (g.refused) whys.push(g.refused);
+      } else whys.push('no next brief was written; the old one stands');
+    } else if (Object.keys(after).some((k) => k.startsWith('wakes/6-blank/'))) whys.push('the blank slot keeps no brief (CHOICE 11-23 §1(b)); what was written under wakes/6-blank/ was not kept');
+    // The log: one line, appended, for this wake.
+    const lg = WK.takeLog(C['wakes/LOG.jsonl'], after['wakes/LOG.jsonl'], { date, slot, part: soul.key, extra });
+    whys.push(...lg.refused);
+    if (lg.lines.length) for (const l of lg.lines) appendLog({ ...l, trigger });
+    else appendLog({ date, slot: slot.id, part: soul.key, ...(extra ? { extra: true } : {}), trigger, lab: `the session wrote no LOG line${sess.stop ? ` (it stopped: ${String(sess.stop).slice(0, 80)})` : ''}` });
+    wakeRefuse(soul.key, slot.id, whys);
+    const rm = recordRemoval(soul, 'wake', boardWas, C['BOARD.md'], shelfWas, C);
+    const rec = { kind: 'wake', trial: slot.id, soul: soul.key, extra, trigger, ...sess, log: lg.lines, refused: whys, drafts: kept.drafts, approvals: kept.approvals, removed: rm?.id || null,
+      changed: changedFiles(dirs).filter((f) => !/^(ledger|archive|engines|refs|council\/past)\//.test(f)) };
+    records.push(rec);
+    return rec;
+  }
+
+  // ---- the studio day (morphyx-studio 11-28, Modulo's amendment; Sundays at 03:25Z) --------------
+  // One album track, three sessions back to back, each opening on its TRACK.md and the last pass; the
+  // order rotates each studio day. No inbox. The lab writes the day's line: who passed, and how many
+  // lines of the track each pass changed (the >80% "director again" measure reads it).
+  const studioRec = on.has('studio') ? await runStudio() : null;
+  async function runStudio() {
+    const date = runDate, AL = 'research/tracks/album/';
+    const tracks = [...new Set(Object.keys(C).filter((k) => k.startsWith(AL) && k.endsWith('/TRACK.md')).map((k) => k.slice(AL.length).split('/')[0]))].sort();
+    const named = String(C[`${AL}NEXT`] || '').trim();
+    const track = named && tracks.includes(named) ? named : tracks.find((t) => !/^Status:\s*done\b/mi.test(C[`${AL}${t}/TRACK.md`] || ''));
+    const appendStudio = (o) => { C['wakes/studio/LOG.jsonl'] = String(C['wakes/studio/LOG.jsonl'] || '') + WK.logLine(o); };
+    if (!track) { appendStudio({ date, track: null, passes: [], lab: 'no unfinished album track (research/tracks/album/<track>/TRACK.md)' }); return null; }
+    const wk = Math.max(0, Math.floor((Date.parse(date) - Date.parse('2026-12-06')) / (7 * 864e5)));
+    const order = [...WK.PARTS.slice(wk % 3), ...WK.PARTS.slice(0, wk % 3)].map((p) => everyone.find((x) => x.key === p)).filter(Boolean);
+    const prefix = `${AL}${track}/`;
+    const passes = [];
+    for (const [i, soul] of order.entries()) {
+      const files = { ...pick(C, (k) => k.startsWith('research/') || k.startsWith('shelf/') || k === `journal/${soul.key}.md` || k === 'CARRIES.md' || k === 'COSTS.md' || k === 'RUNLOG.md' || k.startsWith('jobs/') || k.startsWith('wakes/studio/') || k === 'wakes/README.md'),
+        ...HOUSE_LENT, ...(ledgerOn ? ledgerMount(soul) : {}), ...noticeFile };
+      const before = pick(C, (k) => k.startsWith(prefix));
+      const dirs = prep({ id: 'studio' }, { extra: files });
+      const sess = await session(soul, P.studio(soul.name, others(soul), { track, n: i + 1, of: order.length, order: order.map((x) => x.name), date, net }), { kind: 'studio', trial: track, turn: i }, dirs);
+      harvestHouse(soul, dirs.work, 'research/'); harvest(C, dirs.work, 'shelf/'); harvest(C, dirs.work, `journal/${soul.key}.md`);
+      takeLedger(soul, dirs, 'studio');
+      const now = pick(C, (k) => k.startsWith(prefix));
+      const changedKeys = [...new Set([...Object.keys(before), ...Object.keys(now)])].filter((k) => before[k] !== now[k]);
+      const lines = changedKeys.reduce((n, k) => n + removedLines(before[k] || '', now[k] || '').filter((l) => l.trim()).length + removedLines(now[k] || '', before[k] || '').filter((l) => l.trim()).length, 0);
+      passes.push({ part: soul.key, lines, files: changedKeys.map((k) => k.slice(prefix.length)) });
+      records.push({ kind: 'studio', trial: track, turn: i, soul: soul.key, ...sess, lines, changed: changedFiles(dirs).filter((f) => !/^(ledger|engines|refs)\//.test(f)) });
+    }
+    const total = passes.reduce((n, p) => n + p.lines, 0);
+    appendStudio({ date, track, passes: passes.map((p) => ({ ...p, share: total ? +(p.lines / total).toFixed(2) : 0 })) });
+    return { track, passes };
   }
 
   // The town day: each part in turn, with what the town sent lent read-only under town/ (never
@@ -432,46 +690,18 @@ export async function runLab({
     const k = seed % everyone.length, townOrder = [...everyone.slice(k), ...everyone.slice(0, k)];
     const townTurn = async (soul, prompt, trial) => {
       const keptTown = pick(C, (k) => k.startsWith('town/'));
-      const files = { ...pick(C, (k) => k === 'BOARD.md' || k.startsWith('shelf/') || k === `journal/${soul.key}.md` || k.startsWith('council/') || k.startsWith('www/') || k === 'CARRIES.md' || k === 'COSTS.md' || k === 'RUNLOG.md' || k.startsWith('letters/') || k.startsWith('research/') || k.startsWith('house/') || k.startsWith('jobs/')),
+      const files = { ...pick(C, (k) => k === 'BOARD.md' || k.startsWith('shelf/') || k === `journal/${soul.key}.md` || k.startsWith('council/') || k.startsWith('wakes/') || k.startsWith('www/') || k === 'CARRIES.md' || k === 'COSTS.md' || k === 'RUNLOG.md' || k.startsWith('letters/') || k.startsWith('research/') || k.startsWith('house/') || k.startsWith('jobs/')),
         ...HOUSE_LENT, ...keptTown, ...lent, 'town/README.md': townReadme, [WWW_README_PATH]: WWW_README, ...(ledgerOn ? { ...archive(), ...ledgerMount(soul) } : {}), 'TODAY.md': today(records, work, sweeps, notice, Object.keys(engineDirs)), ...noticeFile };
       const dirs = prep({ id: 'town' }, { extra: files });
       const sess = await session(soul, prompt, { kind: 'town', trial }, dirs);
       const now = readTree(dirs.work, 'town/');
-      const kept = { drafts: [], approvals: [], refused: [] };
       const boardWas = C['BOARD.md'], shelfWas = shelfOf(C);
-      // A file written in this part's session is this part's. "writer"/"part" may be the key, the
-      // name, or left out; naming ANOTHER part is refused (that's a forgery). Twenty-first light:
-      // an exact-match check here refused Morphyx's first draft ("Morphyx" ≠ "morphyx") and told
-      // nobody, so the town door never opened. Every refusal now goes to town/refused.jsonl.
-      const who = (v) => { const t = String(v ?? '').toLowerCase().replace(/^[—–-]\s*/, '').trim(); return t || soul.key; };
-      const base = (k) => k.split('/').pop().replace(/\.json$/i, '');
-      for (const [k, v] of Object.entries(now)) {
-        if (!/^town\/(outbox|approvals)\//.test(k) || keptTown[k] === v) continue;
-        let o; try { o = JSON.parse(v); } catch (e) { kept.refused.push({ file: k, why: `not JSON (${String(e.message).slice(0, 80)}); nothing in it was kept` }); continue; }
-        if (!o || typeof o !== 'object' || Array.isArray(o)) { kept.refused.push({ file: k, why: 'must be a JSON object' }); continue; }
-        if (k.startsWith('town/outbox/')) {
-          const prev = keptTown[k] ? (() => { try { return JSON.parse(keptTown[k]); } catch { return null; } })() : null;
-          if (who(o.writer) !== soul.key) { kept.refused.push({ file: k, why: `"writer" names ${o.writer}; a part can write only its own drafts` }); continue; }
-          if (prev && prev.writer !== soul.key) { kept.refused.push({ file: k, why: `this draft is ${prev.writer}'s; a part can change only its own` }); continue; }
-          C[k] = JSON.stringify({ ...o, id: o.id || base(k), writer: soul.key }, null, 1); kept.drafts.push(k);
-        } else {
-          if (who(o.part) !== soul.key) { kept.refused.push({ file: k, why: `"part" names ${o.part}; a part can write only its own approvals` }); continue; }
-          const id = o.id || base(k).replace(/\.[^.]+$/, '');
-          const canon = `town/approvals/${id}.${soul.key}.json`;
-          if (canon !== k && keptTown[canon] && JSON.parse(keptTown[canon]).part !== soul.key) { kept.refused.push({ file: k, why: 'an approval by another part already has that name' }); continue; }
-          C[canon] = JSON.stringify({ ...o, id, part: soul.key }, null, 1); kept.approvals.push(canon);
-        }
-      }
-      for (const k of Object.keys(keptTown)) if (/^town\/(outbox|approvals)\//.test(k) && !(k in now)) kept.refused.push({ file: k, why: 'removing a draft or approval is not done by deleting it (a draft can be retracted; an approval can be changed to a veto); it was kept' });
-      if (kept.refused.length) {
-        const lines = (C['town/refused.jsonl'] || '').split('\n').filter(Boolean).concat(kept.refused.map((r) => JSON.stringify({ at: new Date().toISOString(), part: soul.key, ...r })));
-        C['town/refused.jsonl'] = lines.slice(-50).join('\n') + '\n';
-      }
-      if ('town/PAUSED' in now && !('town/PAUSED' in C)) { C['town/PAUSED'] = now['town/PAUSED']; kept.paused = true; }
+      const kept = keepTown(soul, now, keptTown);
       harvest(C, dirs.work, 'BOARD.md'); harvest(C, dirs.work, 'shelf/'); harvest(C, dirs.work, `journal/${soul.key}.md`);
       harvestHouse(soul, dirs.work, 'research/'); harvestHouse(soul, dirs.work); harvestProposals(soul, dirs.work);
       harvest(C, dirs.work, 'letters/'); lettersFrom(); // the person's letters are the lab's; the rest of letters/ is theirs
       harvest(C, dirs.work, 'www/'); delete C[WWW_README_PATH]; // their corner of the web (lib/www.mjs); the README is the lab's
+      harvestWakeSide(soul, dirs.work); // wakes/: only a Scope signature, and the Sunday reader's checks
       takeLedger(soul, dirs, 'town');
       const rm = recordRemoval(soul, 'town', boardWas, C['BOARD.md'], shelfWas, C);
       // The session's own words can quote the town; the run's record is public, so it keeps only what
@@ -532,7 +762,7 @@ export async function runLab({
     // evening can rerun its tests and close what the day left open (fourteenth light: it couldn't).
     const projectTools = Object.fromEntries(work.filter((t) => t.mode === 'project' && t.tools && Object.keys(C).some((k) => k.startsWith(`projects/${t.id}/`)))
       .flatMap((t) => Object.entries(toolsAndCouncil()).filter(([k]) => k.startsWith('tools/')).map(([k, v]) => [`projects/${t.id}/${k}`, v])));
-    const files = { ...projectTools, ...pick(C, (k) => k === 'BOARD.md' || k.startsWith('shelf/') || k === journal || k.startsWith('projects/') || k.startsWith('town/') || k.startsWith('www/') || (k.startsWith('council/') && !k.startsWith('council/past/')) || k === 'CARRIES.md' || k === 'COSTS.md' || k === 'RUNLOG.md' || k.startsWith('letters/') || k.startsWith('research/') || k.startsWith('house/') || k.startsWith('jobs/')),
+    const files = { ...projectTools, ...pick(C, (k) => k === 'BOARD.md' || k.startsWith('shelf/') || k === journal || k.startsWith('projects/') || k.startsWith('town/') || k.startsWith('wakes/') || k.startsWith('www/') || (k.startsWith('council/') && !k.startsWith('council/past/')) || k === 'CARRIES.md' || k === 'COSTS.md' || k === 'RUNLOG.md' || k.startsWith('letters/') || k.startsWith('research/') || k.startsWith('house/') || k.startsWith('jobs/')),
       ...HOUSE_LENT, [WWW_README_PATH]: WWW_README, ...(on.has('town') ? townFiles : {}), ...(ledgerOn ? { ...archive(), ...ledgerMount(soul) } : {}), 'TODAY.md': today(records, work, sweeps, notice, Object.keys(engineDirs)), ...noticeFile };
     const dirs = prep({ id: 'evening' }, { extra: files });
     // The engines too: a project's own scripts find them at <project>/engines/, as they do by day
@@ -546,6 +776,7 @@ export async function runLab({
     harvest(C, dirs.work, 'shelf/');
     harvest(C, dirs.work, journal);
     harvest(C, dirs.work, 'www/'); delete C[WWW_README_PATH];
+    harvestWakeSide(soul, dirs.work);
     harvest(C, dirs.work, 'letters/'); lettersFrom(); harvestHouse(soul, dirs.work, 'research/'); harvestHouse(soul, dirs.work); harvestProposals(soul, dirs.work);
     const before = ledgerOut.length;
     takeLedger(soul, dirs, 'evening');  // the soul's own ledger lines first: the lab's sweep record goes after

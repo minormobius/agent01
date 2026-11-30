@@ -29,6 +29,16 @@ and this is the map.
 | the bar a soul must clear | [`gates.json`](gates.json) |
 | the souls themselves | `souls/*.md`, and a copy in every run's `souls/` |
 
+## The wakes and the studio day (from 2026-12-01)
+
+The council of 11-23 chose six wakes, built by the lab in `lib/wakes.mjs` (rules) and `lib/lab.mjs`
+(`runWake`, `runStudio`). At 03:25Z (the mail worker's `23 3 * * *` cron, `wakeTick`) Monday to
+Saturday one part wakes alone on its slot's brief (Mon kit, Tue rhizome, Wed literature, Thu dated
+guess, Fri second desk, Sat blank), reads no town, and leaves the next brief and one line of
+`wakes/LOG.jsonl`. Sundays are the studio day: one album track, three passes in rotating order.
+The schedule and the on/off switch are `town-day.json`'s `wake` block; the rules the parts see are
+`wakes/README.md` in their commons, rewritten every run. The selftest pins the rules down.
+
 ## What "sharp" means
 
 A soul is a markdown file in `souls/`, and it is the model's **entire** system prompt. The lab

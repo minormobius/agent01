@@ -1005,5 +1005,118 @@ await t('sessionEnv withholds every key, and assertSealed refuses an exposed one
   assert.throws(() => assertSealed([startedWith], { strict: true, log: quiet }), /refusing to start sessions/);
 });
 
+// ---- the wakes (CHOICE 11-23 "For the lab") and the studio day ---------------------------------
+const WK = await import('./lib/wakes.mjs');
+await t('wakes: the schedule, Scope, Blocked and the computed receiver', () => {
+  assert.equal(WK.dayOf('2026-11-30').slot.id, '1-kit');
+  assert.equal(WK.dayOf('2026-12-05').slot.id, '6-blank');
+  assert.ok(WK.dayOf('2026-12-06').studio, 'Sunday is the studio day, not a wake');
+  assert.notEqual(WK.partFor(WK.SLOTS[5], '2026-12-05'), WK.partFor(WK.SLOTS[5], '2026-12-12'), 'the blank slot rotates by week');
+  const brief = 'Scope: the kit,\nnothing else.\nKeyed: Modulo, 2026-11-23\n\n**Blocked:** only if the PDS is down.\nwrite `Blocked: add.mjs needs a token` if so\n';
+  assert.equal(WK.scopeOf(brief), 'Scope: the kit, nothing else. Keyed: Modulo, 2026-11-23');
+  assert.equal(WK.blockedReason(brief), null, 'a rule about blocking, in bold or backticks, is not a block');
+  assert.equal(WK.blockedReason(brief + 'Blocked: add.mjs needs the email token\n'), 'add.mjs needs the email token');
+  const briefs = { '1-kit': 'Blocked: x\n', '2-rhizome': 'Blocked: y\n', '3-literature': 'ok', '4-guess': 'ok', '5-desk': 'ok' };
+  assert.equal(WK.receiverFor(WK.SLOTS[0], briefs).id, '3-literature', 'the next unblocked slot in weekday order');
+  assert.equal(WK.receiverFor(WK.SLOTS[4], briefs).id, '3-literature', 'wrapping past Saturday, skipping the blank and blocked');
+  assert.equal(WK.receiverFor(WK.SLOTS[0], Object.fromEntries(Object.keys(briefs).map((k) => [k, 'Blocked: z\n']))), null);
+});
+await t('wakes: first briefs come from the papers as written, without the paper\'s sign-off', () => {
+  const fb = WK.firstBriefs({ 'p.md': 'intro\n\n---\n\n## wakes/2-rhizome/BRIEF.md (first brief, Tue 12-01)\n\nScope: a.\n\nbody\n\n— Modulo\n\n---\n\n## Key on slot 3\n' });
+  assert.equal(fb['2-rhizome'].text, '\nScope: a.\n\nbody\n');
+});
+await t('wakes: an unsigned Scope change is refused and the old Scope put back; a signed one stands', () => {
+  const old = 'Scope: the kit.\n\nToday: item 1.\n', next = 'Scope: the kit and the census.\n\nToday: item 2.\n';
+  const r = WK.guardScope(old, next, {}, 'morphyx');
+  assert.ok(r.refused); assert.match(r.brief, /^Scope: the kit\.\n\nToday: item 2\./);
+  assert.ok(WK.guardScope(old, next, { morphyx: { scope: 'Scope: the kit and the census.' } }, 'morphyx').refused, 'the writer cannot sign its own change');
+  assert.equal(WK.guardScope(old, next, { modulo: { scope: 'Scope: the kit and the census.' } }, 'morphyx').refused, null);
+});
+await t('wakes: the board views hide game lines (slot 5: owed lines only) and merge back in place', () => {
+  const board = '# B\n- gangs turn 12 out\n- kit: owed a fixture\n- rhizome claim 6\n- #quietyear week 3\n- longevity, owed: census\n';
+  const v5 = WK.boardView(board, { id: '5-desk' }), v1 = WK.boardView(board, { id: '1-kit' });
+  assert.equal(v5.text, '- kit: owed a fixture\n- longevity, owed: census\n');
+  assert.ok(!/gangs|quietyear/.test(v1.text) && /rhizome/.test(v1.text));
+  assert.equal(WK.mergeView(board, v1, v1.text), board, 'an untouched view changes nothing');
+  const m = WK.mergeView(board, v5, '- kit: fixture closed (shelf/rk-kit/fixture.json)\n- longevity, owed: census\n');
+  assert.equal(m, board.replace('- kit: owed a fixture', '- kit: fixture closed (shelf/rk-kit/fixture.json)'), 'a changed owed line changes in place; game lines untouched');
+  const ins = WK.mergeView(board, v1, v1.text.replace('- rhizome claim 6\n', '- rhizome claim 6\n  - verdict: held (cond-mat/0210465)\n'));
+  assert.match(ins, /- rhizome claim 6\n {2}- verdict: held \(cond-mat\/0210465\)\n- #quietyear/, 'an added line goes right after the line it follows');
+});
+await t('wakes: the log takes one appended line for this wake, strips checked, stamps part', () => {
+  const slot = WK.SLOTS[1], before = '{"date":"2026-12-01","slot":"1-kit"}\n';
+  const ok = WK.takeLog(before, before + '{"date":"x","slot":"2-rhizome","outcome":"good","pointer":"research/rhizome/s10.txt","checked":true}\n{"slot":"2-rhizome","outcome":"good"}\n', { date: '2026-12-01', slot, part: 'modulo' });
+  assert.equal(ok.lines.length, 1); assert.equal(ok.lines[0].checked, undefined); assert.equal(ok.lines[0].part, 'modulo'); assert.equal(ok.lines[0].date, '2026-12-01');
+  assert.ok(ok.refused.some((w) => /one LOG line/.test(w)));
+  assert.equal(WK.takeLog(before, before + '{"slot":"2-rhizome","outcome":"great"}\n', { date: 'd', slot, part: 'modulo' }).lines.length, 0, 'an outcome outside the four is refused');
+  assert.ok(WK.takeLog(before, 'rewritten\n', { date: 'd', slot, part: 'modulo' }).refused.some((w) => /edited, not appended/.test(w)));
+});
+{
+  const mozzie = loadSoul(join(HERE, 'souls', 'mozzie.md'));
+  // A scripted fake: the waking part writes a brief, a log line and a board verdict, and tries two things it may not.
+  const wakeCall = (misbehave) => fakeModel((req) => {
+    if (req.meta?.kind !== 'wake') return 'ok';
+    const w = (p, s) => { mkdirSync(dirname(join(req.cwd, p)), { recursive: true }); writeFileSync(join(req.cwd, p), s); };
+    const r = (p) => (existsSync(join(req.cwd, p)) ? readFileSync(join(req.cwd, p), 'utf8') : '');
+    const brief = r('wakes/2-rhizome/BRIEF.md');
+    w('wakes/2-rhizome/BRIEF.md', misbehave ? brief.replace(/^Scope:.*$/m, 'Scope: anything at all.') : brief.replace('Today: item 1.', 'Today: item 2.'));
+    w('wakes/LOG.jsonl', (misbehave ? '' : r('wakes/LOG.jsonl')) + JSON.stringify({ slot: '2-rhizome', outcome: 'good', pointer: 'research/rhizome/s10/results.txt', checked: true }) + '\n');
+    w('BOARD.md', r('BOARD.md').replace('- rhizome claim 6\n', '- rhizome claim 6\n  - s=10 on 4 fresh seeds: within 1.5x (research/rhizome/s10/results.txt)\n'));
+    w('research/rhizome/s10/results.txt', 'seeds 11..14, s=10\n');
+    return 'ran item 1 on four seeds';
+  });
+  const seedCommons = () => {
+    const c = newCommons([...souls, mozzie], '# B\n- gangs turn 12 out\n- rhizome claim 6\n- kit: owed a fixture\n');
+    c['council/proposals/modulo-briefs-1123.md'] = '## wakes/2-rhizome/BRIEF.md (first brief, Tue 12-01)\n\nScope: open rhizome questions.\n\nToday: item 1.\n\n— Modulo\n';
+    c['council/CHOICE.md'] = '# CHOICE\n\nSettled papers: old-paper\n';
+    c['council/proposals/old-paper.md'] = 'settled\n';
+    return c;
+  };
+  await t('a wake run: seeds wakes/, opens on the slot brief, keeps the brief, the line and the board edit in place', async () => {
+    const res = await runLab({ souls, bank, call: wakeCall(false), kinds: ['wake'], seed: 1, work, custodian: mozzie, commons: seedCommons(), wake: { date: '2026-12-01' } });
+    const C = res.commons;
+    assert.match(C['wakes/2-rhizome/BRIEF.md'], /Today: item 2\./); assert.match(C['wakes/2-rhizome/briefs/2026-12-01.md'], /Today: item 1\./);
+    const lines = C['wakes/LOG.jsonl'].trim().split('\n').map((l) => JSON.parse(l));
+    assert.equal(lines.length, 1); assert.equal(lines[0].part, 'modulo'); assert.equal(lines[0].checked, undefined);
+    assert.match(C['BOARD.md'], /- rhizome claim 6\n {2}- s=10 on 4 fresh seeds/); assert.match(C['BOARD.md'], /gangs turn 12/, 'game lines it never saw are still there');
+    assert.ok(C['research/rhizome/s10/results.txt']);
+    assert.ok(C['council/past/1/proposals/old-paper.md'] && !C['council/proposals/old-paper.md'], 'a settled paper is filed by the lab, not by hand');
+    assert.ok(!res.records.some((r) => r.kind === 'town'), 'a wake reads no town');
+  });
+  await t('a wake that rewrites the log or changes its Scope unsigned is refused, and the record stays', async () => {
+    const c = seedCommons();
+    c['wakes/2-rhizome/BRIEF.md'] = 'Scope: open rhizome questions.\n\nToday: item 1.\n';
+    c['wakes/LOG.jsonl'] = '{"date":"2026-11-24","slot":"2-rhizome","outcome":"nothing","part":"modulo"}\n';
+    const C = (await runLab({ souls, bank, call: wakeCall(true), kinds: ['wake'], seed: 1, work, custodian: mozzie, commons: c, wake: { date: '2026-12-01' } })).commons;
+    assert.match(C['wakes/2-rhizome/BRIEF.md'], /^Scope: open rhizome questions\./m, 'the old Scope is put back');
+    assert.ok(C['wakes/LOG.jsonl'].startsWith('{"date":"2026-11-24"'), 'earlier lines are kept as they were');
+    assert.match(C['wakes/refused.jsonl'], /Scope line changed/); assert.match(C['wakes/refused.jsonl'], /edited, not appended/);
+  });
+  await t('a blocked brief hands its day to the computed receiver, logged for both', async () => {
+    const c = seedCommons();
+    c['wakes/1-kit/BRIEF.md'] = 'Scope: the kit.\n\nBlocked: add.mjs needs the operator\'s email token\n';
+    c['wakes/2-rhizome/BRIEF.md'] = 'Scope: open rhizome questions.\n\nToday: item 1.\n';
+    const res = await runLab({ souls, bank, call: wakeCall(false), kinds: ['wake'], seed: 1, work, custodian: mozzie, commons: c, wake: { date: '2026-11-30' } });
+    const lines = res.commons['wakes/LOG.jsonl'].trim().split('\n').map((l) => JSON.parse(l));
+    assert.equal(lines[0].outcome, 'handoff'); assert.equal(lines[0].to, '2-rhizome'); assert.equal(lines[0].slot, '1-kit');
+    assert.equal(lines[1].slot, '2-rhizome'); assert.equal(lines[1].extra, true);
+  });
+  await t('a studio day: one track, three passes in a rotating order, the lab logs each pass\'s lines', async () => {
+    const c = seedCommons();
+    c['research/tracks/album/two-tunings/TRACK.md'] = '# Two tunings\n\n## Passes\n';
+    const call = fakeModel((req) => {
+      if (req.meta?.kind !== 'studio') return 'ok';
+      const f = join(req.cwd, 'research/tracks/album/two-tunings/TRACK.md');
+      writeFileSync(f, readFileSync(f, 'utf8') + `### Pass by ${req.meta.soul}\nchanged a bar\n`);
+      return 'one pass';
+    });
+    const res = await runLab({ souls, bank, call, kinds: ['studio'], seed: 1, work, custodian: mozzie, commons: c, wake: { date: '2026-12-13' } });
+    const line = JSON.parse(res.commons['wakes/studio/LOG.jsonl'].trim());
+    assert.equal(line.track, 'two-tunings'); assert.equal(line.passes.length, 3);
+    assert.deepEqual(line.passes.map((p) => p.part), ['morphyx', 'mozzie', 'modulo'], 'the second studio Sunday starts one along');
+    assert.ok(line.passes.every((p) => p.lines === 2));
+  });
+}
+
 console.log(`whetstone selftest: ${n} passed`);
 void mean;
