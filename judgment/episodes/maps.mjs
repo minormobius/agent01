@@ -23,6 +23,7 @@ const rows = SCENE.rows.filter((r) => !r.hub && r.first_post >= '2026-02').map((
   li: r.likes, rp: r.replies, qu: r.quotes,
   nl: r.norvid_likes || 0, nr: r.norvid_replies || 0, nq: r.norvid_quotes || 0, ns: r.norvid_reposts || 0,
   c: r.commits, ad: r.active_days, sp: r.span_days, rt: r.returns, ins: r.instructions ? 1 : 0, host: r.own_host ? 1 : 0, t: r.tests,
+  fg: r.first_go, bo: r.built_out, fx: r.fixed, po: r.polished,
 }));
 
 const AXES = {
@@ -34,6 +35,8 @@ const AXES = {
   commitment: { label: 'Commitment', lo: 'sketch', hi: 'committed', what: 'costly signs it was meant to last: its own instructions file, its own host, tests' },
   advocacy: { label: 'Advocacy', lo: 'launched once', hi: 'championed', what: 'how many posts the person made about it' },
   leverage: { label: 'Leverage', lo: 'overbuilt', hi: 'punches above', what: 'reception percentile minus craft percentile: more reception than the work would predict' },
+  onego: { label: 'One go', lo: 'reworked', hi: 'one go', what: 'the share of all the lines it changed that landed by the day of its first post' },
+  repair: { label: 'Repair', lo: 'built out', hi: 'repaired', what: 'of the commits after launch, the share that fixed or polished it rather than added to it (only sites that were returned to)' },
   time: { label: 'Time', lo: 'early', hi: 'late', what: 'the launch date, February to November 2026 (not a percentile)' },
 };
 const PRESETS = [
@@ -44,6 +47,8 @@ const PRESETS = [
   ['pop', 'talk', 'Liked × argued'],
   ['time', 'craft', 'The year'],
   ['craft', 'leverage', 'Leverage'],
+  ['onego', 'pop', 'One go × liked'],
+  ['repair', 'critic', 'Built out or repaired'],
 ];
 
 const html = `<!DOCTYPE html>
@@ -182,6 +187,8 @@ ${Object.entries(AXES).map(([, a]) => `<div style="margin-bottom:0.4rem"><dt sty
     commitment: (r) => (r.c ? r.ins + r.host + (r.t > 0 ? 1 : 0) + Math.min(r.c, 50) / 1000 : null),
     advocacy: (r) => r.p,
     leverage: (r) => (r.dv == null || r.cv == null ? null : r.cv - r.dv),
+    onego: (r) => r.fg,
+    repair: (r) => (r.bo + r.fx + r.po ? (r.fx + r.po) / (r.bo + r.fx + r.po) : null),
   };
   const byMonth = {}; for (const r of ROWS) (byMonth[r.m] ||= []).push(r);
   const pctCache = {};

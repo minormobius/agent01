@@ -15,7 +15,10 @@ node analyse.mjs $OUT              # the questions, with rank correlations and b
 node devpath.mjs $OUT              # each site's development path from git (bot commits and squashes excluded)
 node devanalyse.mjs $OUT           # development path vs each judge, partial correlations for exposure, hidden-effort list
 node vintage.mjs $OUT              # trends by launch month, E8 within vintage, reception per unit attention vs model era
+node iteration.mjs $OUT            # the kind of each return after launch (iterkind.mjs: built out, fixed, polished); one-go share
 node publish.mjs $OUT              # writes ../scene/ (public columns only)
+node maps.mjs                      # writes ../maps/ from ../scene/data.json
+node iterkind.mjs                  # the commit sorter's known answers
 ```
 
 Reception is measured as likes on the first post divided by the median likes of that month's

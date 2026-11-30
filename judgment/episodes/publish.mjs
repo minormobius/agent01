@@ -14,6 +14,7 @@ const DEST = join(HERE, '..', 'scene');
 const ep = JSON.parse(readFileSync(join(OUT, 'episodes.json'), 'utf8'));
 const dp = Object.fromEntries(JSON.parse(readFileSync(join(OUT, 'devpath.json'), 'utf8')).map((d) => [d.key, d]));
 const vint = (() => { try { return Object.fromEntries(JSON.parse(readFileSync(join(OUT, 'vintage.json'), 'utf8')).map((v) => [v.key, v])); } catch { return {}; } })();
+const iter = (() => { try { return Object.fromEntries(JSON.parse(readFileSync(join(OUT, 'iteration.json'), 'utf8')).map((v) => [v.key, v])); } catch { return {}; } })();
 const depth = Object.fromEntries(JSON.parse(readFileSync(join(OUT, 'joined.json'), 'utf8')).map((d) => [d.key, d.depth]));
 
 const rows = ep.map((r) => {
@@ -35,6 +36,9 @@ const rows = ep.map((r) => {
     crowd_vintage: vint[r.key]?.crowd_pct == null ? null : Math.round(vint[r.key].crowd_pct * 100),
     depth_vintage: vint[r.key]?.depth_pct == null ? null : Math.round(vint[r.key].depth_pct * 100),
     commits_vintage: vint[r.key]?.commits_pct == null ? null : Math.round(vint[r.key].commits_pct * 100),
+    // iteration.mjs: how much was done by launch day, and what the returns after it were
+    first_go: iter[r.key]?.first_go == null ? null : Math.round(iter[r.key].first_go * 100),
+    built_out: iter[r.key]?.post_expand ?? null, fixed: iter[r.key]?.post_fix ?? null, polished: iter[r.key]?.post_polish ?? null,
   };
 });
 rows.sort((a, b) => (b.crowd ?? -1) - (a.crowd ?? -1));
@@ -52,7 +56,7 @@ const COLS = [
   ['norvid_likes', 'nv likes', 'num', 'norvid-studies’ likes on the threads about it.'],
   ['norvid_replies', 'nv replies', 'num', 'norvid-studies’ replies on those threads.'],
   ['norvid_quotes', 'nv quotes', 'num', 'norvid-studies’ quote posts of those threads, plus links they posted to it directly.'],
-  ['commits', 'Commits', 'num', 'Commits touching it (bots and squashed merges excluded).'],
+  ['commits', 'Commits', 'num', 'Commits touching it that a person prompted or typed (bots, the lab factory, the daily digests and squashed merges excluded).'],
   ['active_days', 'Days', 'num', 'Distinct days it was worked on.'],
   ['span_days', 'Span', 'num', 'Days from first to last commit.'],
   ['returns', 'Returns', 'num', 'Times work resumed after a gap of more than two weeks.'],
@@ -60,6 +64,10 @@ const COLS = [
   ['depth', 'Depth', 'num', 'Development depth, as a percentile among sites with history: the mean rank of commits, sessions, days, span, returns and lines.'],
   ['hub', 'Hub', 'bool', 'A hub: its folder holds other sites the person posted about separately (rite holds font, lexicon, atlas and more). Its figures count only commits that were mostly about the hub’s own files; its children are their own rows.'],
   ['era', 'Era', 'text', 'The model era at the first post, from commit co-author trailers: unrecorded (before 2026-06-17), Opus 4.8, Opus 5 (from 2026-07-24), Opus 5.5 (from 2026-09-23).'],
+  ['first_go', 'By launch %', 'num', 'Share of all the lines it changed that landed by the day of its first post. 100 = done in one go.'],
+  ['built_out', 'Built out', 'num', 'Commits after launch that added to it (new features, pages, content). Sorted from the commit subject by episodes/iterkind.mjs, about 92% agreement with a hand check.'],
+  ['fixed', 'Fixed', 'num', 'Commits after launch that repaired it: a bug, a wrong number, something that stopped working.'],
+  ['polished', 'Polished', 'num', 'Commits after launch that made it nicer to use: speed, mobile, layout, controls, wording.'],
   ['crowd_vintage', 'Crowd v%', 'num', 'Crowd reception as a percentile among sites launched the same month (vintage). Removes any smooth trend in skill, models or audience.'],
   ['depth_vintage', 'Depth v%', 'num', 'Development depth as a percentile among sites launched the same month.'],
   ['commits_vintage', 'Work v%', 'num', 'Commits as a percentile among sites launched the same month: attention relative to its vintage.'],

@@ -7,6 +7,7 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
+import { classifyActor } from '../../scripts/lib/gitlog.mjs';
 
 const OUT = process.argv[2];
 const R = new URL('../..', import.meta.url).pathname.replace(/\/$/, '');
@@ -34,12 +35,12 @@ const pageDirsUnder = (dir) => { const out = []; const root = join(R, dir);
       if (statSync(q).isDirectory()) { if (existsSync(join(q, 'index.html'))) out.push(q.slice(R.length + 1)); else go(q, depth + 1); } } };
   go(root, 0); return out; };
 const nestedOf = (dir) => allDirs.filter((d) => d !== dir && d.startsWith(dir + '/'));
-const out = [];
+const out = [], perCommit = [];
 for (const r of rows) {
   if (!r.dir) { out.push({ key: r.key }); continue; }
   let log = '';
   try {
-    log = execFileSync('git', ['-C', R, 'log', '--all', '--no-merges', '--format=@@%cs\t%an\t%s\t%(trailers:key=Claude-Session,valueonly,separator=)\t%(trailers:key=Co-Authored-By,valueonly,separator=|)', '--shortstat', '--', existsSync(join(R, r.dir)) && !statSync(join(R, r.dir)).isDirectory() ? r.dir : r.dir + '/', ...nestedOf(r.dir).map((d) => ':(exclude)' + d)], { encoding: 'utf8', maxBuffer: 2e8 });
+    log = execFileSync('git', ['-C', R, 'log', '--all', '--no-merges', '--format=@@%cs\t%an\t%ae\t%s\t%(trailers:key=Claude-Session,valueonly,separator=)\t%(trailers:key=Co-Authored-By,valueonly,separator=|)', '--shortstat', '--summary', '--', existsSync(join(R, r.dir)) && !statSync(join(R, r.dir)).isDirectory() ? r.dir : r.dir + '/', ...nestedOf(r.dir).map((d) => ':(exclude)' + d)], { encoding: 'utf8', maxBuffer: 2e8 });
   } catch { /* no history */ }
   const commits = [];
   // For a hub, a commit counts only if most of the lines it changed inside the hub's folder are the
@@ -56,17 +57,21 @@ for (const r of rows) {
       hubOwn.set(h.trim(), own > sub ? own : -1);
     }
     log = '';
-    try { log = execFileSync('git', ['-C', R, 'log', '--all', '--no-merges', '--format=@@%cs\t%an\t%s\t%(trailers:key=Claude-Session,valueonly,separator=)\t%(trailers:key=Co-Authored-By,valueonly,separator=|)\t%H', '--', r.dir + '/'], { encoding: 'utf8', maxBuffer: 2e8 }); } catch { /* none */ }
+    try { log = execFileSync('git', ['-C', R, 'log', '--all', '--no-merges', '--format=@@%cs\t%an\t%ae\t%s\t%(trailers:key=Claude-Session,valueonly,separator=)\t%(trailers:key=Co-Authored-By,valueonly,separator=|)\t%H', '--summary', '--', r.dir + '/'], { encoding: 'utf8', maxBuffer: 2e8 }); } catch { /* none */ }
   }
   for (const block of log.split('@@').slice(1)) {
     const [head, ...rest] = block.split('\n');
-    const [date, author, subject, session, coauth, hash] = head.split('\t');
+    const [date, author, email, subject, session, coauth, hash] = head.split('\t');
     if (hubOwn && !(hubOwn.get((hash || '').trim()) > 0)) continue;
-    if (/\[bot\]$/.test(author) || BOT.test(subject || '')) continue;
+    // Only work a person prompted or typed: the repo's actor taxonomy (scripts/lib/gitlog.mjs) by email,
+    // which catches bisk-bot's digests and lab-factory's tenant builds; the subject rule stays as a backstop.
+    const actor = classifyActor(email, author);
+    if ((actor !== 'agent' && actor !== 'human') || BOT.test(subject || '')) continue;
     const st = rest.join(' ');
     const n = (re) => +((st.match(re) || [])[1] || 0);
     const model = ((coauth || '').match(/Claude ((?:Opus|Fable|Sonnet|Haiku) [0-9.]+)/) || [])[1] || null;
-    commits.push({ date, session: (session || '').trim(), model, lines: hubOwn ? hubOwn.get((hash || '').trim()) : n(/(\d+) insertion/) + n(/(\d+) deletion/) });
+    const created = rest.filter((l) => / create mode \d+ /.test(l) && !nested.some((d) => l.includes(' ' + d + '/'))).length;
+    commits.push({ date, session: (session || '').trim(), model, subject, created, ins: hubOwn ? null : n(/(\d+) insertion/), del: hubOwn ? null : n(/(\d+) deletion/), lines: hubOwn ? hubOwn.get((hash || '').trim()) : n(/(\d+) insertion/) + n(/(\d+) deletion/) });
   }
   const dates = [...new Set(commits.map((c) => c.date))].sort();
   let returns = 0;
@@ -74,6 +79,7 @@ for (const r of rows) {
   let files = 0, pages = 0, tests = 0;
   const skip = nestedOf(r.dir).map((d) => join(R, d));
   walk(join(R, r.dir), (p, n) => { if (skip.some((d) => p === d || p.startsWith(d + '/') || p.startsWith(d + '.'))) return; files++; if (n === 'index.html') pages++; if (/selftest|\.test\.m?js$/.test(n)) tests++; });
+  perCommit.push({ key: r.key, commits: commits.map(({ date, session, model, subject, created, ins, del, lines }) => ({ date, session, model, subject, created, ins, del, lines })) });
   out.push({
     key: r.key,
     dev_commits: commits.length,
@@ -92,4 +98,6 @@ for (const r of rows) {
   });
 }
 writeFileSync(join(OUT, 'devpath.json'), JSON.stringify(out, null, 1));
+// Every commit, kept for iteration.mjs (what kind of work each return was). Subjects are public git history.
+writeFileSync(join(OUT, 'devcommits.json'), JSON.stringify(perCommit));
 console.log('devpath: sites', out.length, '| hubs with nested sites excluded', rows.filter((r) => r.dir && nestedOf(r.dir).length).length, '| with history', out.filter((o) => o.dev_commits).length);

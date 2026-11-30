@@ -38,8 +38,12 @@
    "hub": false,
    "era": "unrecorded",
    "crowd_vintage": 100,
-   "depth_vintage": 65,
-   "commits_vintage": 50
+   "depth_vintage": 64,
+   "commits_vintage": 50,
+   "first_go": 88,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 2
   },
   {
    "site": "noise",
@@ -79,8 +83,12 @@
    "hub": false,
    "era": "unrecorded",
    "crowd_vintage": 100,
-   "depth_vintage": 28,
-   "commits_vintage": 19
+   "depth_vintage": 27,
+   "commits_vintage": 19,
+   "first_go": 100,
+   "built_out": 1,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "novelty",
@@ -118,8 +126,12 @@
    "hub": false,
    "era": "unrecorded",
    "crowd_vintage": 97,
-   "depth_vintage": 35,
-   "commits_vintage": 38
+   "depth_vintage": 36,
+   "commits_vintage": 38,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 1
   },
   {
    "site": "orb",
@@ -158,7 +170,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 100,
    "depth_vintage": 82,
-   "commits_vintage": 98
+   "commits_vintage": 98,
+   "first_go": 47,
+   "built_out": 9,
+   "fixed": 2,
+   "polished": 4
   },
   {
    "site": "rite",
@@ -197,7 +213,11 @@
    "era": "unrecorded",
    "crowd_vintage": 98,
    "depth_vintage": 94,
-   "commits_vintage": 86
+   "commits_vintage": 88,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "lexicon",
@@ -235,8 +255,12 @@
    "hub": false,
    "era": "unrecorded",
    "crowd_vintage": 97,
-   "depth_vintage": 67,
-   "commits_vintage": 76
+   "depth_vintage": 68,
+   "commits_vintage": 78,
+   "first_go": 64,
+   "built_out": 3,
+   "fixed": 1,
+   "polished": 0
   },
   {
    "site": "foam.mino.mobi/dungeon",
@@ -274,8 +298,12 @@
    "hub": true,
    "era": "Opus 5",
    "crowd_vintage": 100,
-   "depth_vintage": 65,
-   "commits_vintage": 78
+   "depth_vintage": 66,
+   "commits_vintage": 78,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "tjs.mino.mobi/brut",
@@ -313,8 +341,12 @@
    "hub": true,
    "era": "Opus 5",
    "crowd_vintage": 97,
-   "depth_vintage": 90,
-   "commits_vintage": 93
+   "depth_vintage": 91,
+   "commits_vintage": 93,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "mappa",
@@ -355,7 +387,11 @@
    "era": "unrecorded",
    "crowd_vintage": 100,
    "depth_vintage": 98,
-   "commits_vintage": 100
+   "commits_vintage": 100,
+   "first_go": 45,
+   "built_out": 24,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "meme",
@@ -394,7 +430,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 100,
    "depth_vintage": 19,
-   "commits_vintage": 4
+   "commits_vintage": 4,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "szilassi",
@@ -433,7 +473,11 @@
    "era": "Opus 5",
    "crowd_vintage": 100,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "conjectures",
@@ -472,7 +516,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 98,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "erdos",
@@ -511,7 +559,11 @@
    "era": "unrecorded",
    "crowd_vintage": 95,
    "depth_vintage": 57,
-   "commits_vintage": 64
+   "commits_vintage": 64,
+   "first_go": 97,
+   "built_out": 1,
+   "fixed": 1,
+   "polished": 0
   },
   {
    "site": "chaotic waterwheel",
@@ -550,7 +602,11 @@
    "era": "Opus 5",
    "crowd_vintage": 97,
    "depth_vintage": 30,
-   "commits_vintage": 8
+   "commits_vintage": 8,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "sharp",
@@ -589,7 +645,11 @@
    "era": "Opus 5",
    "crowd_vintage": 97,
    "depth_vintage": 67,
-   "commits_vintage": 62
+   "commits_vintage": 62,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "cluster",
@@ -628,7 +688,11 @@
    "era": "unrecorded",
    "crowd_vintage": 100,
    "depth_vintage": 69,
-   "commits_vintage": 43
+   "commits_vintage": 43,
+   "first_go": 77,
+   "built_out": 1,
+   "fixed": 2,
+   "polished": 0
   },
   {
    "site": "judge",
@@ -666,8 +730,12 @@
    "hub": false,
    "era": "unrecorded",
    "crowd_vintage": 94,
-   "depth_vintage": 25,
-   "commits_vintage": 28
+   "depth_vintage": 26,
+   "commits_vintage": 28,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 1
   },
   {
    "site": "g",
@@ -694,11 +762,11 @@
    "norvid_replies": 5,
    "norvid_quotes": 3,
    "norvid_reposts": 1,
-   "commits": 214,
-   "active_days": 28,
+   "commits": 213,
+   "active_days": 27,
    "span_days": 135,
    "returns": 3,
-   "lines": 73181,
+   "lines": 71216,
    "pages": 31,
    "tests": 4,
    "instructions": true,
@@ -707,8 +775,12 @@
    "hub": true,
    "era": "unrecorded",
    "crowd_vintage": 91,
-   "depth_vintage": 78,
-   "commits_vintage": 94
+   "depth_vintage": 81,
+   "commits_vintage": 100,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "moji",
@@ -746,8 +818,12 @@
    "hub": false,
    "era": "Opus 4.8",
    "crowd_vintage": 96,
-   "depth_vintage": 59,
-   "commits_vintage": 47
+   "depth_vintage": 58,
+   "commits_vintage": 46,
+   "first_go": 99,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "torus.mino.mobi/fortress",
@@ -786,7 +862,11 @@
    "era": "Opus 5",
    "crowd_vintage": 94,
    "depth_vintage": 24,
-   "commits_vintage": 26
+   "commits_vintage": 26,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "mole",
@@ -825,7 +905,11 @@
    "era": "unrecorded",
    "crowd_vintage": 94,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "games.mino.mobi/molt/cascade",
@@ -864,7 +948,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 98,
    "depth_vintage": 22,
-   "commits_vintage": 22
+   "commits_vintage": 22,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "poke.mino.mobi/qwop",
@@ -903,7 +991,11 @@
    "era": "Opus 5",
    "crowd_vintage": 91,
    "depth_vintage": 57,
-   "commits_vintage": 56
+   "commits_vintage": 56,
+   "first_go": 99,
+   "built_out": 1,
+   "fixed": 1,
+   "polished": 0
   },
   {
    "site": "bisk",
@@ -928,21 +1020,25 @@
    "norvid_replies": 7,
    "norvid_quotes": 8,
    "norvid_reposts": 6,
-   "commits": 324,
-   "active_days": 186,
-   "span_days": 188,
-   "returns": 0,
-   "lines": 626942,
+   "commits": 12,
+   "active_days": 4,
+   "span_days": 131,
+   "returns": 3,
+   "lines": 23684,
    "pages": 2,
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 88,
+   "depth": 89,
    "hub": false,
    "era": "unrecorded",
    "crowd_vintage": 92,
-   "depth_vintage": 87,
-   "commits_vintage": 100
+   "depth_vintage": 86,
+   "commits_vintage": 69,
+   "first_go": 7,
+   "built_out": 3,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "density",
@@ -981,7 +1077,11 @@
    "era": "unrecorded",
    "crowd_vintage": 88,
    "depth_vintage": 26,
-   "commits_vintage": 7
+   "commits_vintage": 7,
+   "first_go": 98,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 1
   },
   {
    "site": "mega.mino.mobi",
@@ -1019,8 +1119,12 @@
    "hub": true,
    "era": "unrecorded",
    "crowd_vintage": 88,
-   "depth_vintage": 60,
-   "commits_vintage": 44
+   "depth_vintage": 61,
+   "commits_vintage": 44,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "math.mino.mobi/traffic",
@@ -1059,7 +1163,11 @@
    "era": "unrecorded",
    "crowd_vintage": 99,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "orbit",
@@ -1098,7 +1206,11 @@
    "era": "Opus 5",
    "crowd_vintage": 93,
    "depth_vintage": 32,
-   "commits_vintage": 8
+   "commits_vintage": 8,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "math.mino.mobi/voronoi",
@@ -1137,7 +1249,11 @@
    "era": "Opus 5",
    "crowd_vintage": 86,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "poke.mino.mobi/griddle",
@@ -1176,7 +1292,11 @@
    "era": "Opus 5",
    "crowd_vintage": 86,
    "depth_vintage": 48,
-   "commits_vintage": 41
+   "commits_vintage": 41,
+   "first_go": 99,
+   "built_out": 1,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "tessera",
@@ -1215,7 +1335,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 96,
    "depth_vintage": 53,
-   "commits_vintage": 61
+   "commits_vintage": 61,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "garden",
@@ -1254,7 +1378,11 @@
    "era": "unrecorded",
    "crowd_vintage": 90,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "kata.mino.mobi/orbital",
@@ -1293,7 +1421,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 100,
    "depth_vintage": 38,
-   "commits_vintage": 55
+   "commits_vintage": 55,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "morph",
@@ -1332,7 +1464,11 @@
    "era": "Opus 5",
    "crowd_vintage": 93,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "strand",
@@ -1371,7 +1507,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 93,
    "depth_vintage": 62,
-   "commits_vintage": 61
+   "commits_vintage": 61,
+   "first_go": 88,
+   "built_out": 2,
+   "fixed": 1,
+   "polished": 1
   },
   {
    "site": "games.mino.mobi/cheshire",
@@ -1410,7 +1550,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 93,
    "depth_vintage": 40,
-   "commits_vintage": 61
+   "commits_vintage": 61,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "wild",
@@ -1449,7 +1593,11 @@
    "era": "unrecorded",
    "crowd_vintage": 100,
    "depth_vintage": 18,
-   "commits_vintage": 11
+   "commits_vintage": 11,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "bouncing ball chaos",
@@ -1488,7 +1636,11 @@
    "era": "Opus 5",
    "crowd_vintage": 91,
    "depth_vintage": 53,
-   "commits_vintage": 43
+   "commits_vintage": 43,
+   "first_go": 99,
+   "built_out": 1,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "phylo.mino.mobi",
@@ -1527,7 +1679,11 @@
    "era": "unrecorded",
    "crowd_vintage": 75,
    "depth_vintage": 44,
-   "commits_vintage": 71
+   "commits_vintage": 71,
+   "first_go": 100,
+   "built_out": 1,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "font",
@@ -1566,7 +1722,11 @@
    "era": "unrecorded",
    "crowd_vintage": 97,
    "depth_vintage": 92,
-   "commits_vintage": 90
+   "commits_vintage": 90,
+   "first_go": 23,
+   "built_out": 9,
+   "fixed": 2,
+   "polished": 0
   },
   {
    "site": "sticks",
@@ -1605,7 +1765,11 @@
    "era": "unrecorded",
    "crowd_vintage": 96,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "city",
@@ -1644,7 +1808,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 90,
    "depth_vintage": 58,
-   "commits_vintage": 42
+   "commits_vintage": 42,
+   "first_go": 94,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "tetr",
@@ -1683,7 +1851,11 @@
    "era": "unrecorded",
    "crowd_vintage": 94,
    "depth_vintage": 54,
-   "commits_vintage": 69
+   "commits_vintage": 69,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "mega.mino.mobi/bees",
@@ -1722,7 +1894,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 94,
    "depth_vintage": 59,
-   "commits_vintage": 62
+   "commits_vintage": 62,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "b.mino.mobi/groom",
@@ -1761,7 +1937,11 @@
    "era": "Opus 5",
    "crowd_vintage": 81,
    "depth_vintage": 19,
-   "commits_vintage": 2
+   "commits_vintage": 2,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "oneside",
@@ -1800,7 +1980,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 87,
    "depth_vintage": 56,
-   "commits_vintage": 50
+   "commits_vintage": 50,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "naught",
@@ -1839,7 +2023,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 87,
    "depth_vintage": 23,
-   "commits_vintage": 8
+   "commits_vintage": 8,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "glass",
@@ -1878,7 +2066,11 @@
    "era": "Opus 5",
    "crowd_vintage": 91,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "b.mino.mobi/palm",
@@ -1917,7 +2109,11 @@
    "era": "Opus 5",
    "crowd_vintage": 77,
    "depth_vintage": 84,
-   "commits_vintage": 69
+   "commits_vintage": 69,
+   "first_go": 99,
+   "built_out": 2,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "silk",
@@ -1956,7 +2152,11 @@
    "era": "Opus 5",
    "crowd_vintage": 77,
    "depth_vintage": 53,
-   "commits_vintage": 56
+   "commits_vintage": 56,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "math.mino.mobi/prop",
@@ -1995,7 +2195,11 @@
    "era": "unrecorded",
    "crowd_vintage": 91,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "hoop.mino.mobi/cylinder",
@@ -2034,7 +2238,11 @@
    "era": "unrecorded",
    "crowd_vintage": 91,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "signal",
@@ -2072,8 +2280,12 @@
    "hub": false,
    "era": "unrecorded",
    "crowd_vintage": 89,
-   "depth_vintage": 50,
-   "commits_vintage": 14
+   "depth_vintage": 49,
+   "commits_vintage": 14,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "empathy",
@@ -2112,7 +2324,11 @@
    "era": "unrecorded",
    "crowd_vintage": 87,
    "depth_vintage": 66,
-   "commits_vintage": 40
+   "commits_vintage": 40,
+   "first_go": 96,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "swarmread",
@@ -2151,7 +2367,11 @@
    "era": "unrecorded",
    "crowd_vintage": 89,
    "depth_vintage": 29,
-   "commits_vintage": 41
+   "commits_vintage": 41,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "bismuth",
@@ -2190,7 +2410,11 @@
    "era": "Opus 5",
    "crowd_vintage": 89,
    "depth_vintage": 69,
-   "commits_vintage": 81
+   "commits_vintage": 81,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "explore",
@@ -2228,8 +2452,12 @@
    "hub": false,
    "era": "unrecorded",
    "crowd_vintage": 85,
-   "depth_vintage": 70,
-   "commits_vintage": 81
+   "depth_vintage": 74,
+   "commits_vintage": 88,
+   "first_go": 8,
+   "built_out": 52,
+   "fixed": 21,
+   "polished": 7
   },
   {
    "site": "soil",
@@ -2268,7 +2496,11 @@
    "era": "unrecorded",
    "crowd_vintage": 88,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "bloom",
@@ -2307,7 +2539,11 @@
    "era": "Opus 5",
    "crowd_vintage": 72,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "spooky",
@@ -2346,7 +2582,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 84,
    "depth_vintage": 24,
-   "commits_vintage": 8
+   "commits_vintage": 8,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "tjs.mino.mobi/brut/period",
@@ -2385,7 +2625,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 82,
    "depth_vintage": 24,
-   "commits_vintage": 22
+   "commits_vintage": 22,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "econ",
@@ -2424,7 +2668,11 @@
    "era": "unrecorded",
    "crowd_vintage": 87,
    "depth_vintage": 71,
-   "commits_vintage": 97
+   "commits_vintage": 97,
+   "first_go": 84,
+   "built_out": 12,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "tape",
@@ -2463,7 +2711,11 @@
    "era": "Opus 5",
    "crowd_vintage": 69,
    "depth_vintage": 46,
-   "commits_vintage": 74
+   "commits_vintage": 74,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "explorer",
@@ -2502,7 +2754,11 @@
    "era": "Opus 5",
    "crowd_vintage": 86,
    "depth_vintage": 48,
-   "commits_vintage": 53
+   "commits_vintage": 53,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "biome.mino.mobi/balance",
@@ -2541,7 +2797,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 85,
    "depth_vintage": 50,
-   "commits_vintage": 52
+   "commits_vintage": 52,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "io",
@@ -2579,8 +2839,12 @@
    "hub": false,
    "era": "unrecorded",
    "crowd_vintage": 85,
-   "depth_vintage": 96,
-   "commits_vintage": 98
+   "depth_vintage": 97,
+   "commits_vintage": 100,
+   "first_go": 46,
+   "built_out": 117,
+   "fixed": 3,
+   "polished": 2
   },
   {
    "site": "track",
@@ -2619,7 +2883,11 @@
    "era": "unrecorded",
    "crowd_vintage": 95,
    "depth_vintage": 32,
-   "commits_vintage": 61
+   "commits_vintage": 61,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "fractal",
@@ -2658,7 +2926,11 @@
    "era": "unrecorded",
    "crowd_vintage": 85,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "proofs",
@@ -2697,7 +2969,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 80,
    "depth_vintage": 85,
-   "commits_vintage": 74
+   "commits_vintage": 74,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "ana.mino.mobi/fold",
@@ -2736,7 +3012,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 97,
    "depth_vintage": 69,
-   "commits_vintage": 83
+   "commits_vintage": 83,
+   "first_go": 59,
+   "built_out": 4,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "glitch",
@@ -2775,7 +3055,11 @@
    "era": "Opus 5",
    "crowd_vintage": 89,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "mega.mino.mobi/bees/play",
@@ -2814,7 +3098,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 84,
    "depth_vintage": 22,
-   "commits_vintage": 10
+   "commits_vintage": 10,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "o.mino.mobi",
@@ -2853,7 +3141,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 93,
    "depth_vintage": 41,
-   "commits_vintage": 55
+   "commits_vintage": 55,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "kata.mino.mobi/tentacle",
@@ -2892,7 +3184,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 93,
    "depth_vintage": 38,
-   "commits_vintage": 41
+   "commits_vintage": 41,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "attractor bodies",
@@ -2931,7 +3227,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 84,
    "depth_vintage": 32,
-   "commits_vintage": 53
+   "commits_vintage": 53,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "spark",
@@ -2970,7 +3270,11 @@
    "era": "unrecorded",
    "crowd_vintage": 81,
    "depth_vintage": 66,
-   "commits_vintage": 69
+   "commits_vintage": 69,
+   "first_go": 99,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "mino.mobi/iceberg",
@@ -3009,7 +3313,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 81,
    "depth_vintage": 42,
-   "commits_vintage": 62
+   "commits_vintage": 62,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "swarm",
@@ -3048,7 +3356,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 81,
    "depth_vintage": 28,
-   "commits_vintage": 10
+   "commits_vintage": 10,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "sci.mino.mobi/sonar",
@@ -3087,7 +3399,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 77,
    "depth_vintage": 45,
-   "commits_vintage": 33
+   "commits_vintage": 33,
+   "first_go": 49,
+   "built_out": 1,
+   "fixed": 0,
+   "polished": 1
   },
   {
    "site": "games.mino.mobi/molt/ouro",
@@ -3126,7 +3442,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 77,
    "depth_vintage": 28,
-   "commits_vintage": 50
+   "commits_vintage": 50,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "cube",
@@ -3164,8 +3484,12 @@
    "hub": false,
    "era": "Opus 4.8",
    "crowd_vintage": 87,
-   "depth_vintage": 26,
-   "commits_vintage": 17
+   "depth_vintage": 27,
+   "commits_vintage": 17,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "colour cycle",
@@ -3204,7 +3528,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 72,
    "depth_vintage": 91,
-   "commits_vintage": 89
+   "commits_vintage": 89,
+   "first_go": 56,
+   "built_out": 7,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "games",
@@ -3243,7 +3571,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 72,
    "depth_vintage": 98,
-   "commits_vintage": 96
+   "commits_vintage": 96,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "maestro.mino.mobi",
@@ -3282,7 +3614,11 @@
    "era": "unrecorded",
    "crowd_vintage": 63,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "clock.mino.mobi/emsim",
@@ -3321,7 +3657,11 @@
    "era": "unrecorded",
    "crowd_vintage": 89,
    "depth_vintage": 60,
-   "commits_vintage": 78
+   "commits_vintage": 78,
+   "first_go": 97,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 1
   },
   {
    "site": "infill",
@@ -3360,7 +3700,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 79,
    "depth_vintage": 36,
-   "commits_vintage": 41
+   "commits_vintage": 41,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "ana.mino.mobi/habitat",
@@ -3399,7 +3743,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 89,
    "depth_vintage": 40,
-   "commits_vintage": 41
+   "commits_vintage": 41,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "geb",
@@ -3438,7 +3786,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 84,
    "depth_vintage": 33,
-   "commits_vintage": 47
+   "commits_vintage": 46,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "fifty",
@@ -3477,7 +3829,11 @@
    "era": "Opus 5",
    "crowd_vintage": 84,
    "depth_vintage": 81,
-   "commits_vintage": 85
+   "commits_vintage": 84,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "ratchet",
@@ -3516,7 +3872,11 @@
    "era": "unrecorded",
    "crowd_vintage": 77,
    "depth_vintage": 78,
-   "commits_vintage": 52
+   "commits_vintage": 52,
+   "first_go": 0,
+   "built_out": 3,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "tide.mino.mobi/ratchet",
@@ -3555,7 +3915,11 @@
    "era": "unrecorded",
    "crowd_vintage": 77,
    "depth_vintage": 25,
-   "commits_vintage": 10
+   "commits_vintage": 10,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "cards.mino.mobi/gem",
@@ -3594,7 +3958,11 @@
    "era": "unrecorded",
    "crowd_vintage": 84,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "anakata",
@@ -3633,7 +4001,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 68,
    "depth_vintage": 66,
-   "commits_vintage": 78
+   "commits_vintage": 78,
+   "first_go": 66,
+   "built_out": 7,
+   "fixed": 0,
+   "polished": 1
   },
   {
    "site": "foam4",
@@ -3672,7 +4044,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 68,
    "depth_vintage": 48,
-   "commits_vintage": 61
+   "commits_vintage": 61,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "poke.mino.mobi/qgol",
@@ -3711,7 +4087,11 @@
    "era": "Opus 5",
    "crowd_vintage": 64,
    "depth_vintage": 47,
-   "commits_vintage": 41
+   "commits_vintage": 41,
+   "first_go": 100,
+   "built_out": 1,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "fold",
@@ -3750,7 +4130,11 @@
    "era": "Opus 5",
    "crowd_vintage": 64,
    "depth_vintage": 29,
-   "commits_vintage": 13
+   "commits_vintage": 13,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "lab",
@@ -3775,21 +4159,25 @@
    "norvid_replies": 44,
    "norvid_quotes": 76,
    "norvid_reposts": 17,
-   "commits": 348,
-   "active_days": 43,
-   "span_days": 101,
-   "returns": 0,
-   "lines": 98047,
+   "commits": 36,
+   "active_days": 10,
+   "span_days": 72,
+   "returns": 1,
+   "lines": 3707,
    "pages": 124,
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 87,
+   "depth": 88,
    "hub": false,
    "era": "unrecorded",
    "crowd_vintage": 82,
-   "depth_vintage": 70,
-   "commits_vintage": 100
+   "depth_vintage": 46,
+   "commits_vintage": 63,
+   "first_go": 0,
+   "built_out": 21,
+   "fixed": 4,
+   "polished": 2
   },
   {
    "site": "henderhead",
@@ -3828,7 +4216,11 @@
    "era": "Opus 5",
    "crowd_vintage": 78,
    "depth_vintage": 49,
-   "commits_vintage": 53
+   "commits_vintage": 53,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "eigensite",
@@ -3867,7 +4259,11 @@
    "era": "Opus 5",
    "crowd_vintage": 78,
    "depth_vintage": 24,
-   "commits_vintage": 8
+   "commits_vintage": 8,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "continued fraction Fourier",
@@ -3906,7 +4302,11 @@
    "era": "Opus 5",
    "crowd_vintage": 78,
    "depth_vintage": 51,
-   "commits_vintage": 28
+   "commits_vintage": 28,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "grad",
@@ -3945,7 +4345,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 78,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "fodder",
@@ -3984,7 +4388,11 @@
    "era": "unrecorded",
    "crowd_vintage": 83,
    "depth_vintage": 19,
-   "commits_vintage": 14
+   "commits_vintage": 14,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "ana.mino.mobi/mandelbract",
@@ -4023,7 +4431,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 86,
    "depth_vintage": 34,
-   "commits_vintage": 24
+   "commits_vintage": 24,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "four.mino.mobi/papers/p1/v1/paper",
@@ -4062,7 +4474,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 82,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "ana.mino.mobi/hilbert",
@@ -4101,7 +4517,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 82,
    "depth_vintage": 36,
-   "commits_vintage": 24
+   "commits_vintage": 24,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "math.mino.mobi/temperley-lieb",
@@ -4140,7 +4560,11 @@
    "era": "unrecorded",
    "crowd_vintage": 75,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "silk.mino.mobi/word",
@@ -4179,7 +4603,11 @@
    "era": "Opus 5",
    "crowd_vintage": 59,
    "depth_vintage": 44,
-   "commits_vintage": 69
+   "commits_vintage": 69,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "human",
@@ -4204,21 +4632,25 @@
    "norvid_replies": 0,
    "norvid_quotes": 1,
    "norvid_reposts": 0,
-   "commits": 3,
-   "active_days": 2,
-   "span_days": 7,
+   "commits": 2,
+   "active_days": 1,
+   "span_days": 0,
    "returns": 0,
-   "lines": 2234,
+   "lines": 43,
    "pages": 9,
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 51,
+   "depth": 26,
    "hub": false,
    "era": "Opus 4.8",
    "crowd_vintage": 80,
-   "depth_vintage": 48,
-   "commits_vintage": 31
+   "depth_vintage": 18,
+   "commits_vintage": 17,
+   "first_go": 0,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "kata.mino.mobi/brut4",
@@ -4257,7 +4689,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 78,
    "depth_vintage": 24,
-   "commits_vintage": 8
+   "commits_vintage": 8,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "twelve",
@@ -4296,7 +4732,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 63,
    "depth_vintage": 66,
-   "commits_vintage": 42
+   "commits_vintage": 42,
+   "first_go": 91,
+   "built_out": 1,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "ziggurat",
@@ -4335,7 +4775,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 63,
    "depth_vintage": 26,
-   "commits_vintage": 8
+   "commits_vintage": 8,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "games.mino.mobi/iris4",
@@ -4374,7 +4818,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 63,
    "depth_vintage": 52,
-   "commits_vintage": 33
+   "commits_vintage": 33,
+   "first_go": 51,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "read.mino.mobi/pendragon",
@@ -4413,7 +4861,11 @@
    "era": "unrecorded",
    "crowd_vintage": 79,
    "depth_vintage": 77,
-   "commits_vintage": 96
+   "commits_vintage": 98,
+   "first_go": 25,
+   "built_out": 31,
+   "fixed": 2,
+   "polished": 0
   },
   {
    "site": "redact",
@@ -4452,7 +4904,11 @@
    "era": "unrecorded",
    "crowd_vintage": 79,
    "depth_vintage": 61,
-   "commits_vintage": 64
+   "commits_vintage": 64,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "g.mino.mobi/garden/breed",
@@ -4491,7 +4947,11 @@
    "era": "unrecorded",
    "crowd_vintage": 79,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "swarmtext",
@@ -4530,7 +4990,11 @@
    "era": "unrecorded",
    "crowd_vintage": 73,
    "depth_vintage": 30,
-   "commits_vintage": 41
+   "commits_vintage": 41,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "aub",
@@ -4564,12 +5028,16 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 77,
+   "depth": 76,
    "hub": false,
    "era": "Opus 4.8",
    "crowd_vintage": 73,
    "depth_vintage": 81,
-   "commits_vintage": 73
+   "commits_vintage": 73,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "poke.mino.mobi/mimic",
@@ -4608,7 +5076,11 @@
    "era": "Opus 5",
    "crowd_vintage": 56,
    "depth_vintage": 27,
-   "commits_vintage": 26
+   "commits_vintage": 26,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "mood",
@@ -4647,7 +5119,11 @@
    "era": "Opus 5",
    "crowd_vintage": 73,
    "depth_vintage": 31,
-   "commits_vintage": 28
+   "commits_vintage": 28,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "g.mino.mobi/garden/metrics",
@@ -4686,7 +5162,11 @@
    "era": "unrecorded",
    "crowd_vintage": 75,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "fluoddity.mino.mobi/hot",
@@ -4725,7 +5205,11 @@
    "era": "unrecorded",
    "crowd_vintage": 75,
    "depth_vintage": 34,
-   "commits_vintage": 27
+   "commits_vintage": 27,
+   "first_go": 63,
+   "built_out": 4,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "rind.mino.mobi/foamview",
@@ -4764,7 +5248,11 @@
    "era": "unrecorded",
    "crowd_vintage": 71,
    "depth_vintage": 38,
-   "commits_vintage": 62
+   "commits_vintage": 62,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "ecumene",
@@ -4803,7 +5291,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 59,
    "depth_vintage": 71,
-   "commits_vintage": 87
+   "commits_vintage": 87,
+   "first_go": 99,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 1
   },
   {
    "site": "foam",
@@ -4837,12 +5329,16 @@
    "tests": 3,
    "instructions": true,
    "own_host": true,
-   "depth": 78,
+   "depth": 79,
    "hub": true,
    "era": "Opus 5",
    "crowd_vintage": 77,
    "depth_vintage": 79,
-   "commits_vintage": 94
+   "commits_vintage": 94,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "lens",
@@ -4881,7 +5377,11 @@
    "era": "Opus 5",
    "crowd_vintage": 77,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "jev",
@@ -4915,12 +5415,16 @@
    "tests": 9,
    "instructions": true,
    "own_host": false,
-   "depth": 82,
+   "depth": 83,
    "hub": false,
    "era": "Opus 5",
    "crowd_vintage": 69,
    "depth_vintage": 83,
-   "commits_vintage": 97
+   "commits_vintage": 97,
+   "first_go": 4,
+   "built_out": 49,
+   "fixed": 20,
+   "polished": 5
   },
   {
    "site": "foam.mino.mobi/dungeon/crawl",
@@ -4959,7 +5463,11 @@
    "era": "Opus 5",
    "crowd_vintage": 53,
    "depth_vintage": 64,
-   "commits_vintage": 85
+   "commits_vintage": 85,
+   "first_go": 43,
+   "built_out": 9,
+   "fixed": 2,
+   "polished": 0
   },
   {
    "site": "grown",
@@ -4998,7 +5506,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 69,
    "depth_vintage": 52,
-   "commits_vintage": 68
+   "commits_vintage": 68,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "ink",
@@ -5039,7 +5551,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 69,
    "depth_vintage": 51,
-   "commits_vintage": 77
+   "commits_vintage": 77,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "read.mino.mobi",
@@ -5077,8 +5593,12 @@
    "hub": true,
    "era": "unrecorded",
    "crowd_vintage": 79,
-   "depth_vintage": 80,
-   "commits_vintage": 69
+   "depth_vintage": 84,
+   "commits_vintage": 75,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "kata.mino.mobi/amoeba",
@@ -5117,7 +5637,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 76,
    "depth_vintage": 62,
-   "commits_vintage": 74
+   "commits_vintage": 74,
+   "first_go": 90,
+   "built_out": 4,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "fluoddity.mino.mobi/torus",
@@ -5155,8 +5679,12 @@
    "hub": false,
    "era": "unrecorded",
    "crowd_vintage": 73,
-   "depth_vintage": 40,
-   "commits_vintage": 50
+   "depth_vintage": 39,
+   "commits_vintage": 50,
+   "first_go": 70,
+   "built_out": 4,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "lumen4",
@@ -5197,7 +5725,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 57,
    "depth_vintage": 55,
-   "commits_vintage": 61
+   "commits_vintage": 61,
+   "first_go": 51,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "cohomology",
@@ -5238,7 +5770,11 @@
    "era": "Opus 5",
    "crowd_vintage": 74,
    "depth_vintage": 30,
-   "commits_vintage": 4
+   "commits_vintage": 4,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "bismuth.mino.mobi/lab",
@@ -5277,7 +5813,11 @@
    "era": "Opus 5",
    "crowd_vintage": 65,
    "depth_vintage": 54,
-   "commits_vintage": 73
+   "commits_vintage": 73,
+   "first_go": 70,
+   "built_out": 6,
+   "fixed": 0,
+   "polished": 3
   },
   {
    "site": "sci.mino.mobi/mri/kspace",
@@ -5316,7 +5856,11 @@
    "era": "Opus 5",
    "crowd_vintage": 50,
    "depth_vintage": 35,
-   "commits_vintage": 26
+   "commits_vintage": 26,
+   "first_go": 98,
+   "built_out": 0,
+   "fixed": 1,
+   "polished": 0
   },
   {
    "site": "periodic-table",
@@ -5355,7 +5899,11 @@
    "era": "Opus 5",
    "crowd_vintage": 65,
    "depth_vintage": 21,
-   "commits_vintage": 8
+   "commits_vintage": 8,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "g.mino.mobi/syllis",
@@ -5394,7 +5942,11 @@
    "era": "unrecorded",
    "crowd_vintage": 67,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "fable.mino.mobi/drift",
@@ -5433,7 +5985,11 @@
    "era": "unrecorded",
    "crowd_vintage": 67,
    "depth_vintage": 33,
-   "commits_vintage": 28
+   "commits_vintage": 28,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "miniphim.mino.mobi/dice/4d",
@@ -5472,7 +6028,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 55,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "golf",
@@ -5510,8 +6070,12 @@
    "hub": false,
    "era": "Opus 4.8",
    "crowd_vintage": 72,
-   "depth_vintage": 25,
-   "commits_vintage": 31
+   "depth_vintage": 26,
+   "commits_vintage": 30,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "airchat",
@@ -5551,8 +6115,12 @@
    "hub": false,
    "era": "unrecorded",
    "crowd_vintage": 71,
-   "depth_vintage": 83,
-   "commits_vintage": 90
+   "depth_vintage": 84,
+   "commits_vintage": 92,
+   "first_go": 52,
+   "built_out": 6,
+   "fixed": 1,
+   "polished": 3
   },
   {
    "site": "pac",
@@ -5593,7 +6161,11 @@
    "era": "unrecorded",
    "crowd_vintage": 74,
    "depth_vintage": 51,
-   "commits_vintage": 89
+   "commits_vintage": 89,
+   "first_go": 98,
+   "built_out": 0,
+   "fixed": 2,
+   "polished": 0
   },
   {
    "site": "labglass",
@@ -5634,7 +6206,11 @@
    "era": "unrecorded",
    "crowd_vintage": 50,
    "depth_vintage": 83,
-   "commits_vintage": 100
+   "commits_vintage": 100,
+   "first_go": 95,
+   "built_out": 1,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "cards.mino.mobi/yum",
@@ -5673,7 +6249,11 @@
    "era": "unrecorded",
    "crowd_vintage": 74,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "scope",
@@ -5712,7 +6292,11 @@
    "era": "unrecorded",
    "crowd_vintage": 74,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "kata.mino.mobi/phase",
@@ -5751,7 +6335,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 72,
    "depth_vintage": 30,
-   "commits_vintage": 24
+   "commits_vintage": 24,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "kata.mino.mobi/house",
@@ -5790,7 +6378,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 72,
    "depth_vintage": 27,
-   "commits_vintage": 24
+   "commits_vintage": 24,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "farm",
@@ -5815,21 +6407,25 @@
    "norvid_replies": 0,
    "norvid_quotes": 0,
    "norvid_reposts": 0,
-   "commits": 43,
-   "active_days": 6,
-   "span_days": 6,
+   "commits": 31,
+   "active_days": 5,
+   "span_days": 4,
    "returns": 0,
-   "lines": 16352,
+   "lines": 16119,
    "pages": 2,
    "tests": 10,
    "instructions": true,
    "own_host": true,
-   "depth": 73,
+   "depth": 72,
    "hub": false,
    "era": "Opus 5",
    "crowd_vintage": 45,
-   "depth_vintage": 83,
-   "commits_vintage": 100
+   "depth_vintage": 82,
+   "commits_vintage": 100,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "arena",
@@ -5868,7 +6464,11 @@
    "era": "Opus 5",
    "crowd_vintage": 45,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "descending",
@@ -5907,7 +6507,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 61,
    "depth_vintage": 41,
-   "commits_vintage": 68
+   "commits_vintage": 68,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "basket",
@@ -5946,7 +6550,11 @@
    "era": "unrecorded",
    "crowd_vintage": 63,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "name",
@@ -5985,7 +6593,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 63,
    "depth_vintage": 42,
-   "commits_vintage": 62
+   "commits_vintage": 62,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "descent",
@@ -6024,7 +6636,11 @@
    "era": "unrecorded",
    "crowd_vintage": 63,
    "depth_vintage": 33,
-   "commits_vintage": 41
+   "commits_vintage": 41,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "tjs.mino.mobi/orb/build",
@@ -6063,7 +6679,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 63,
    "depth_vintage": 32,
-   "commits_vintage": 28
+   "commits_vintage": 28,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "squares",
@@ -6102,7 +6722,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 63,
    "depth_vintage": 76,
-   "commits_vintage": 52
+   "commits_vintage": 52,
+   "first_go": 90,
+   "built_out": 1,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "ink",
@@ -6141,7 +6765,11 @@
    "era": "Opus 5",
    "crowd_vintage": 41,
    "depth_vintage": 69,
-   "commits_vintage": 41
+   "commits_vintage": 41,
+   "first_go": 87,
+   "built_out": 1,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "kata.mino.mobi/cad4",
@@ -6180,7 +6808,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 68,
    "depth_vintage": 77,
-   "commits_vintage": 91
+   "commits_vintage": 91,
+   "first_go": 57,
+   "built_out": 17,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "paint",
@@ -6219,7 +6851,11 @@
    "era": "unrecorded",
    "crowd_vintage": 69,
    "depth_vintage": 22,
-   "commits_vintage": 3
+   "commits_vintage": 3,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "judgment",
@@ -6244,21 +6880,25 @@
    "norvid_replies": 0,
    "norvid_quotes": 0,
    "norvid_reposts": 0,
-   "commits": 16,
+   "commits": 18,
    "active_days": 3,
    "span_days": 2,
    "returns": 0,
-   "lines": 40279,
+   "lines": 44821,
    "pages": 8,
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 66,
+   "depth": 67,
    "hub": true,
    "era": "unrecorded",
    "crowd_vintage": 38,
    "depth_vintage": 37,
-   "commits_vintage": 57
+   "commits_vintage": 57,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "heilbronn",
@@ -6297,7 +6937,11 @@
    "era": "unrecorded",
    "crowd_vintage": 69,
    "depth_vintage": 29,
-   "commits_vintage": 14
+   "commits_vintage": 14,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "atmosphere",
@@ -6336,7 +6980,11 @@
    "era": "unrecorded",
    "crowd_vintage": 58,
    "depth_vintage": 96,
-   "commits_vintage": 93
+   "commits_vintage": 93,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "hoop.mino.mobi/foamview",
@@ -6375,7 +7023,11 @@
    "era": "unrecorded",
    "crowd_vintage": 58,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "ana.mino.mobi/johnson",
@@ -6414,7 +7066,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 62,
    "depth_vintage": 45,
-   "commits_vintage": 65
+   "commits_vintage": 65,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "kata.mino.mobi/papers/r1/paper",
@@ -6453,7 +7109,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 62,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "ana.mino.mobi/fly",
@@ -6492,7 +7152,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 62,
    "depth_vintage": 48,
-   "commits_vintage": 55
+   "commits_vintage": 55,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "bucky",
@@ -6531,7 +7195,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 52,
    "depth_vintage": 30,
-   "commits_vintage": 22
+   "commits_vintage": 22,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "poll.mino.mobi/v/64099101-56bb-4e39-bb37-733184ee3502",
@@ -6570,7 +7238,11 @@
    "era": "unrecorded",
    "crowd_vintage": 75,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "poll.mino.mobi/poll/64099101-56bb-4e39-bb37-733184ee3502",
@@ -6609,7 +7281,11 @@
    "era": "unrecorded",
    "crowd_vintage": 75,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "katabasis",
@@ -6648,7 +7324,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 52,
    "depth_vintage": 44,
-   "commits_vintage": 70
+   "commits_vintage": 70,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "four.mino.mobi/fusion",
@@ -6687,7 +7367,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 55,
    "depth_vintage": 87,
-   "commits_vintage": 100
+   "commits_vintage": 100,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "proofs.mino.mobi/riemann/learn",
@@ -6721,12 +7405,16 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 63,
+   "depth": 62,
    "hub": false,
    "era": "Opus 5.5",
    "crowd_vintage": 55,
    "depth_vintage": 76,
-   "commits_vintage": 83
+   "commits_vintage": 83,
+   "first_go": 93,
+   "built_out": 1,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "dragon",
@@ -6765,7 +7453,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 70,
    "depth_vintage": 39,
-   "commits_vintage": 47
+   "commits_vintage": 46,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "math.mino.mobi/aztec",
@@ -6804,7 +7496,11 @@
    "era": "unrecorded",
    "crowd_vintage": 53,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "gacha",
@@ -6843,7 +7539,11 @@
    "era": "unrecorded",
    "crowd_vintage": 53,
    "depth_vintage": 67,
-   "commits_vintage": 73
+   "commits_vintage": 73,
+   "first_go": 51,
+   "built_out": 2,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "ar.mino.mobi/crystal",
@@ -6882,7 +7582,11 @@
    "era": "unrecorded",
    "crowd_vintage": 53,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "fable.mino.mobi/forge",
@@ -6921,7 +7625,11 @@
    "era": "unrecorded",
    "crowd_vintage": 53,
    "depth_vintage": 32,
-   "commits_vintage": 10
+   "commits_vintage": 10,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "biome.mino.mobi/cycles",
@@ -6960,7 +7668,11 @@
    "era": "unrecorded",
    "crowd_vintage": 53,
    "depth_vintage": 71,
-   "commits_vintage": 87
+   "commits_vintage": 87,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "splice",
@@ -6999,7 +7711,11 @@
    "era": "unrecorded",
    "crowd_vintage": 67,
    "depth_vintage": 77,
-   "commits_vintage": 88
+   "commits_vintage": 90,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "accretion",
@@ -7038,7 +7754,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 59,
    "depth_vintage": 29,
-   "commits_vintage": 28
+   "commits_vintage": 28,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "clock.mino.mobi/scape",
@@ -7076,8 +7796,12 @@
    "hub": false,
    "era": "unrecorded",
    "crowd_vintage": 71,
-   "depth_vintage": 30,
-   "commits_vintage": 50
+   "depth_vintage": 31,
+   "commits_vintage": 50,
+   "first_go": 50,
+   "built_out": 8,
+   "fixed": 6,
+   "polished": 2
   },
   {
    "site": "coin",
@@ -7116,7 +7840,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 67,
    "depth_vintage": 62,
-   "commits_vintage": 71
+   "commits_vintage": 70,
+   "first_go": 16,
+   "built_out": 2,
+   "fixed": 1,
+   "polished": 1
   },
   {
    "site": "miniphim",
@@ -7155,7 +7883,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 47,
    "depth_vintage": 82,
-   "commits_vintage": 82
+   "commits_vintage": 82,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "yarrow",
@@ -7194,7 +7926,11 @@
    "era": "unrecorded",
    "crowd_vintage": 48,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "duck",
@@ -7233,7 +7969,11 @@
    "era": "unrecorded",
    "crowd_vintage": 48,
    "depth_vintage": 93,
-   "commits_vintage": 87
+   "commits_vintage": 87,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "feedgen",
@@ -7272,7 +8012,11 @@
    "era": "unrecorded",
    "crowd_vintage": 48,
    "depth_vintage": 85,
-   "commits_vintage": 84
+   "commits_vintage": 84,
+   "first_go": 62,
+   "built_out": 1,
+   "fixed": 1,
+   "polished": 0
   },
   {
    "site": "one coast",
@@ -7311,7 +8055,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 47,
    "depth_vintage": 31,
-   "commits_vintage": 22
+   "commits_vintage": 22,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "miniphim.mino.mobi/rhizome",
@@ -7350,7 +8098,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 47,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "clef",
@@ -7389,7 +8141,11 @@
    "era": "Opus 5",
    "crowd_vintage": 57,
    "depth_vintage": 86,
-   "commits_vintage": 84
+   "commits_vintage": 84,
+   "first_go": 48,
+   "built_out": 12,
+   "fixed": 1,
+   "polished": 4
   },
   {
    "site": "cards.mino.mobi/collection/techtree",
@@ -7428,7 +8184,11 @@
    "era": "unrecorded",
    "crowd_vintage": 61,
    "depth_vintage": 47,
-   "commits_vintage": 61
+   "commits_vintage": 61,
+   "first_go": 90,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "atlas",
@@ -7467,7 +8227,11 @@
    "era": "unrecorded",
    "crowd_vintage": 64,
    "depth_vintage": 52,
-   "commits_vintage": 50
+   "commits_vintage": 50,
+   "first_go": 99,
+   "built_out": 1,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "cards.mino.mobi/grow",
@@ -7506,7 +8270,11 @@
    "era": "unrecorded",
    "crowd_vintage": 61,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "gawain",
@@ -7547,7 +8315,11 @@
    "era": "unrecorded",
    "crowd_vintage": 64,
    "depth_vintage": 61,
-   "commits_vintage": 74
+   "commits_vintage": 76,
+   "first_go": 97,
+   "built_out": 2,
+   "fixed": 2,
+   "polished": 0
   },
   {
    "site": "skein",
@@ -7586,7 +8358,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 43,
    "depth_vintage": 52,
-   "commits_vintage": 22
+   "commits_vintage": 22,
+   "first_go": 100,
+   "built_out": 1,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "mino.mobi/kith",
@@ -7625,7 +8401,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 51,
    "depth_vintage": 44,
-   "commits_vintage": 41
+   "commits_vintage": 41,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "zest",
@@ -7664,7 +8444,11 @@
    "era": "Opus 5",
    "crowd_vintage": 38,
    "depth_vintage": 52,
-   "commits_vintage": 63
+   "commits_vintage": 63,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "wormhole.mino.mobi/lab",
@@ -7702,8 +8486,12 @@
    "hub": false,
    "era": "Opus 4.8",
    "crowd_vintage": 65,
-   "depth_vintage": 35,
-   "commits_vintage": 31
+   "depth_vintage": 36,
+   "commits_vintage": 30,
+   "first_go": 83,
+   "built_out": 2,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "kata.mino.mobi/octopus",
@@ -7742,7 +8530,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 49,
    "depth_vintage": 25,
-   "commits_vintage": 8
+   "commits_vintage": 8,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "kata.mino.mobi/lean",
@@ -7781,7 +8573,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 41,
    "depth_vintage": 73,
-   "commits_vintage": 92
+   "commits_vintage": 92,
+   "first_go": 89,
+   "built_out": 5,
+   "fixed": 1,
+   "polished": 0
   },
   {
    "site": "g.mino.mobi/fluoddity",
@@ -7820,7 +8616,11 @@
    "era": "unrecorded",
    "crowd_vintage": 60,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "orb",
@@ -7859,7 +8659,11 @@
    "era": "unrecorded",
    "crowd_vintage": 60,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "mmo",
@@ -7898,7 +8702,11 @@
    "era": "unrecorded",
    "crowd_vintage": 60,
    "depth_vintage": 66,
-   "commits_vintage": 80
+   "commits_vintage": 82,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "corn",
@@ -7937,7 +8745,11 @@
    "era": "unrecorded",
    "crowd_vintage": 53,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "viazovska",
@@ -7976,7 +8788,11 @@
    "era": "unrecorded",
    "crowd_vintage": 60,
    "depth_vintage": 25,
-   "commits_vintage": 22
+   "commits_vintage": 22,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "pizza",
@@ -8015,7 +8831,11 @@
    "era": "unrecorded",
    "crowd_vintage": 45,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "sci.mino.mobi/mri",
@@ -8054,7 +8874,11 @@
    "era": "Opus 5",
    "crowd_vintage": 31,
    "depth_vintage": 45,
-   "commits_vintage": 41
+   "commits_vintage": 41,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "table.mino.mobi/cairn",
@@ -8093,7 +8917,11 @@
    "era": "Opus 5",
    "crowd_vintage": 31,
    "depth_vintage": 73,
-   "commits_vintage": 85
+   "commits_vintage": 85,
+   "first_go": 93,
+   "built_out": 0,
+   "fixed": 1,
+   "polished": 0
   },
   {
    "site": "photo.mino.mobi/pom",
@@ -8132,7 +8960,11 @@
    "era": "Opus 5",
    "crowd_vintage": 31,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "chair44",
@@ -8171,7 +9003,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 55,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "golem",
@@ -8209,8 +9045,12 @@
    "hub": false,
    "era": "Opus 4.8",
    "crowd_vintage": 63,
-   "depth_vintage": 66,
-   "commits_vintage": 61
+   "depth_vintage": 65,
+   "commits_vintage": 60,
+   "first_go": 81,
+   "built_out": 1,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "hopper",
@@ -8249,7 +9089,11 @@
    "era": "Opus 5",
    "crowd_vintage": 47,
    "depth_vintage": 64,
-   "commits_vintage": 76
+   "commits_vintage": 76,
+   "first_go": 47,
+   "built_out": 10,
+   "fixed": 0,
+   "polished": 1
   },
   {
    "site": "ns",
@@ -8288,7 +9132,11 @@
    "era": "Opus 5",
    "crowd_vintage": 47,
    "depth_vintage": 27,
-   "commits_vintage": 43
+   "commits_vintage": 43,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "astro",
@@ -8327,7 +9175,11 @@
    "era": "unrecorded",
    "crowd_vintage": 54,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "playground",
@@ -8366,7 +9218,11 @@
    "era": "unrecorded",
    "crowd_vintage": 54,
    "depth_vintage": 59,
-   "commits_vintage": 57
+   "commits_vintage": 57,
+   "first_go": 97,
+   "built_out": 0,
+   "fixed": 1,
+   "polished": 1
   },
   {
    "site": "splice.mino.mobi/game/gel",
@@ -8405,7 +9261,11 @@
    "era": "unrecorded",
    "crowd_vintage": 54,
    "depth_vintage": 13,
-   "commits_vintage": 3
+   "commits_vintage": 3,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "fable.mino.mobi/deal",
@@ -8444,7 +9304,11 @@
    "era": "unrecorded",
    "crowd_vintage": 43,
    "depth_vintage": 31,
-   "commits_vintage": 10
+   "commits_vintage": 10,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "inat",
@@ -8483,7 +9347,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 43,
    "depth_vintage": 24,
-   "commits_vintage": 10
+   "commits_vintage": 10,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "tjs.mino.mobi/orb/sketch",
@@ -8522,7 +9390,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 43,
    "depth_vintage": 25,
-   "commits_vintage": 10
+   "commits_vintage": 10,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "unit",
@@ -8560,8 +9432,12 @@
    "hub": true,
    "era": "Opus 4.8",
    "crowd_vintage": 61,
-   "depth_vintage": 78,
-   "commits_vintage": 71
+   "depth_vintage": 77,
+   "commits_vintage": 70,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "stress",
@@ -8600,7 +9476,11 @@
    "era": "Opus 5",
    "crowd_vintage": 47,
    "depth_vintage": 26,
-   "commits_vintage": 28
+   "commits_vintage": 28,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "equivelar",
@@ -8639,7 +9519,11 @@
    "era": "Opus 5",
    "crowd_vintage": 47,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "coquelicots",
@@ -8678,7 +9562,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 47,
    "depth_vintage": 33,
-   "commits_vintage": 28
+   "commits_vintage": 28,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "a voice of arithmetic",
@@ -8717,7 +9605,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 47,
    "depth_vintage": 87,
-   "commits_vintage": 86
+   "commits_vintage": 86,
+   "first_go": 93,
+   "built_out": 17,
+   "fixed": 1,
+   "polished": 0
   },
   {
    "site": "four.mino.mobi/drift",
@@ -8756,7 +9648,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 46,
    "depth_vintage": 46,
-   "commits_vintage": 24
+   "commits_vintage": 24,
+   "first_go": 99,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "duende radio",
@@ -8795,7 +9691,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 43,
    "depth_vintage": 57,
-   "commits_vintage": 41
+   "commits_vintage": 41,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "spec",
@@ -8820,11 +9720,11 @@
    "norvid_replies": 1,
    "norvid_quotes": 2,
    "norvid_reposts": 1,
-   "commits": 626,
+   "commits": 628,
    "active_days": 103,
    "span_days": 137,
    "returns": 0,
-   "lines": 31792,
+   "lines": 31796,
    "pages": 1,
    "tests": 1,
    "instructions": false,
@@ -8834,7 +9734,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 58,
    "depth_vintage": 87,
-   "commits_vintage": 100
+   "commits_vintage": 100,
+   "first_go": 19,
+   "built_out": 251,
+   "fixed": 30,
+   "polished": 8
   },
   {
    "site": "civ.mino.mobi/view",
@@ -8872,8 +9776,12 @@
    "hub": false,
    "era": "Opus 4.8",
    "crowd_vintage": 58,
-   "depth_vintage": 61,
-   "commits_vintage": 90
+   "depth_vintage": 62,
+   "commits_vintage": 90,
+   "first_go": 99,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "tjs.mino.mobi/manifold",
@@ -8912,7 +9820,11 @@
    "era": "Opus 5",
    "crowd_vintage": 23,
    "depth_vintage": 34,
-   "commits_vintage": 41
+   "commits_vintage": 41,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "poke.mino.mobi/pong",
@@ -8951,7 +9863,11 @@
    "era": "Opus 5",
    "crowd_vintage": 23,
    "depth_vintage": 52,
-   "commits_vintage": 56
+   "commits_vintage": 56,
+   "first_go": 94,
+   "built_out": 1,
+   "fixed": 0,
+   "polished": 1
   },
   {
    "site": "atlas",
@@ -8990,7 +9906,11 @@
    "era": "Opus 5",
    "crowd_vintage": 38,
    "depth_vintage": 58,
-   "commits_vintage": 59
+   "commits_vintage": 59,
+   "first_go": 90,
+   "built_out": 0,
+   "fixed": 1,
+   "polished": 0
   },
   {
    "site": "pulse",
@@ -9029,7 +9949,11 @@
    "era": "Opus 5",
    "crowd_vintage": 38,
    "depth_vintage": 27,
-   "commits_vintage": 28
+   "commits_vintage": 28,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "yijing",
@@ -9068,7 +9992,11 @@
    "era": "unrecorded",
    "crowd_vintage": 39,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "read.mino.mobi/iching",
@@ -9107,7 +10035,11 @@
    "era": "unrecorded",
    "crowd_vintage": 39,
    "depth_vintage": 50,
-   "commits_vintage": 79
+   "commits_vintage": 79,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "g.mino.mobi/geocast",
@@ -9146,7 +10078,11 @@
    "era": "unrecorded",
    "crowd_vintage": 39,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "org",
@@ -9184,8 +10120,12 @@
    "hub": false,
    "era": "unrecorded",
    "crowd_vintage": 66,
-   "depth_vintage": 78,
-   "commits_vintage": 63
+   "depth_vintage": 81,
+   "commits_vintage": 69,
+   "first_go": 84,
+   "built_out": 10,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "poll.mino.mobi/survey/5783ebec-366a-4e0c-b1ad-4dd7db399b74/vote",
@@ -9224,7 +10164,11 @@
    "era": "unrecorded",
    "crowd_vintage": 66,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "bakery",
@@ -9260,12 +10204,16 @@
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 85,
+   "depth": 86,
    "hub": false,
    "era": "unrecorded",
    "crowd_vintage": 25,
    "depth_vintage": 89,
-   "commits_vintage": 86
+   "commits_vintage": 86,
+   "first_go": 56,
+   "built_out": 7,
+   "fixed": 3,
+   "polished": 1
   },
   {
    "site": "runner",
@@ -9303,8 +10251,12 @@
    "hub": false,
    "era": "unrecorded",
    "crowd_vintage": 50,
-   "depth_vintage": 36,
-   "commits_vintage": 32
+   "depth_vintage": 35,
+   "commits_vintage": 32,
+   "first_go": 99,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "splice.mino.mobi/game/evolve",
@@ -9343,7 +10295,11 @@
    "era": "unrecorded",
    "crowd_vintage": 50,
    "depth_vintage": 14,
-   "commits_vintage": 3
+   "commits_vintage": 3,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "four",
@@ -9382,7 +10338,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 39,
    "depth_vintage": 86,
-   "commits_vintage": 100
+   "commits_vintage": 100,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "org",
@@ -9421,7 +10381,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 52,
    "depth_vintage": 51,
-   "commits_vintage": 47
+   "commits_vintage": 46,
+   "first_go": 99,
+   "built_out": 1,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "polis.mino.mobi/continent",
@@ -9459,8 +10423,12 @@
    "hub": false,
    "era": "Opus 4.8",
    "crowd_vintage": 52,
-   "depth_vintage": 16,
-   "commits_vintage": 4
+   "depth_vintage": 17,
+   "commits_vintage": 4,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "horde",
@@ -9499,7 +10467,11 @@
    "era": "Opus 5",
    "crowd_vintage": 52,
    "depth_vintage": 64,
-   "commits_vintage": 17
+   "commits_vintage": 17,
+   "first_go": 94,
+   "built_out": 1,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "kata.mino.mobi/tailspin",
@@ -9538,7 +10510,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 36,
    "depth_vintage": 33,
-   "commits_vintage": 41
+   "commits_vintage": 41,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "mino.mobi/misfortune",
@@ -9577,7 +10553,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 36,
    "depth_vintage": 28,
-   "commits_vintage": 8
+   "commits_vintage": 8,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "ana.mino.mobi/coin",
@@ -9616,7 +10596,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 36,
    "depth_vintage": 25,
-   "commits_vintage": 8
+   "commits_vintage": 8,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "bsky",
@@ -9655,7 +10639,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 36,
    "depth_vintage": 97,
-   "commits_vintage": 97
+   "commits_vintage": 97,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "solver",
@@ -9694,7 +10682,11 @@
    "era": "Opus 5",
    "crowd_vintage": 33,
    "depth_vintage": 28,
-   "commits_vintage": 28
+   "commits_vintage": 28,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "speakeasy",
@@ -9733,7 +10725,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 33,
    "depth_vintage": 31,
-   "commits_vintage": 8
+   "commits_vintage": 8,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "poll.mino.mobi/v/0ba5bfc6-5f83-4b09-9ac5-28129aef4134",
@@ -9772,7 +10768,11 @@
    "era": "unrecorded",
    "crowd_vintage": 33,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "poll.mino.mobi/poll/0ba5bfc6-5f83-4b09-9ac5-28129aef4134",
@@ -9811,7 +10811,11 @@
    "era": "unrecorded",
    "crowd_vintage": 33,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "ocr",
@@ -9850,7 +10854,11 @@
    "era": "unrecorded",
    "crowd_vintage": 33,
    "depth_vintage": 79,
-   "commits_vintage": 79
+   "commits_vintage": 79,
+   "first_go": 99,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "mino.mobi/mappa/card",
@@ -9889,7 +10897,11 @@
    "era": "unrecorded",
    "crowd_vintage": 33,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "biome.mino.mobi/cycles/stability",
@@ -9928,7 +10940,11 @@
    "era": "unrecorded",
    "crowd_vintage": 33,
    "depth_vintage": 47,
-   "commits_vintage": 52
+   "commits_vintage": 52,
+   "first_go": 97,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "biome.mino.mobi/atmosphere",
@@ -9967,7 +10983,11 @@
    "era": "unrecorded",
    "crowd_vintage": 33,
    "depth_vintage": 44,
-   "commits_vintage": 62
+   "commits_vintage": 62,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "zoom",
@@ -10005,8 +11025,12 @@
    "hub": true,
    "era": "unrecorded",
    "crowd_vintage": 62,
-   "depth_vintage": 61,
-   "commits_vintage": 56
+   "depth_vintage": 62,
+   "commits_vintage": 56,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "uni",
@@ -10045,7 +11069,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 48,
    "depth_vintage": 59,
-   "commits_vintage": 31
+   "commits_vintage": 30,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "fluoddity.mino.mobi/arena",
@@ -10084,7 +11112,11 @@
    "era": "unrecorded",
    "crowd_vintage": 47,
    "depth_vintage": 34,
-   "commits_vintage": 27
+   "commits_vintage": 27,
+   "first_go": 97,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "ternary",
@@ -10123,7 +11155,11 @@
    "era": "unrecorded",
    "crowd_vintage": 47,
    "depth_vintage": 28,
-   "commits_vintage": 22
+   "commits_vintage": 22,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "kata.mino.mobi/fallline",
@@ -10162,7 +11198,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 30,
    "depth_vintage": 29,
-   "commits_vintage": 8
+   "commits_vintage": 8,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "shop",
@@ -10201,7 +11241,11 @@
    "era": "Opus 5",
    "crowd_vintage": 17,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "unit.mino.mobi/color",
@@ -10240,7 +11284,11 @@
    "era": "Opus 5",
    "crowd_vintage": 17,
    "depth_vintage": 19,
-   "commits_vintage": 13
+   "commits_vintage": 13,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "math.mino.mobi/arnold",
@@ -10279,7 +11327,11 @@
    "era": "Opus 5",
    "crowd_vintage": 28,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "csaszar",
@@ -10318,7 +11370,11 @@
    "era": "Opus 5",
    "crowd_vintage": 28,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "obit",
@@ -10357,7 +11413,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 36,
    "depth_vintage": 26,
-   "commits_vintage": 8
+   "commits_vintage": 8,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "four-orrery",
@@ -10396,7 +11456,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 36,
    "depth_vintage": 26,
-   "commits_vintage": 33
+   "commits_vintage": 33,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "kata.mino.mobi/wire4",
@@ -10435,7 +11499,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 27,
    "depth_vintage": 82,
-   "commits_vintage": 94
+   "commits_vintage": 94,
+   "first_go": 34,
+   "built_out": 21,
+   "fixed": 1,
+   "polished": 0
   },
   {
    "site": "wormhole.mino.mobi/paper",
@@ -10474,7 +11542,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 45,
    "depth_vintage": 74,
-   "commits_vintage": 85
+   "commits_vintage": 84,
+   "first_go": 63,
+   "built_out": 5,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "math.mino.mobi/conjectures/generate",
@@ -10513,7 +11585,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 45,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "poll",
@@ -10538,21 +11614,25 @@
    "norvid_replies": 0,
    "norvid_quotes": 0,
    "norvid_reposts": 0,
-   "commits": 143,
-   "active_days": 32,
+   "commits": 142,
+   "active_days": 31,
    "span_days": 168,
    "returns": 2,
-   "lines": 26765,
+   "lines": 26751,
    "pages": 1,
    "tests": 0,
    "instructions": true,
    "own_host": true,
-   "depth": 96,
+   "depth": 97,
    "hub": false,
    "era": "unrecorded",
    "crowd_vintage": 57,
-   "depth_vintage": 72,
-   "commits_vintage": 88
+   "depth_vintage": 76,
+   "commits_vintage": 94,
+   "first_go": 75,
+   "built_out": 38,
+   "fixed": 5,
+   "polished": 0
   },
   {
    "site": "poll.mino.mobi/survey/11a98a8d-6768-4689-8c6b-d8a2dcd18f27/vote",
@@ -10591,7 +11671,11 @@
    "era": "unrecorded",
    "crowd_vintage": 57,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "kata.mino.mobi/wavelab",
@@ -10630,7 +11714,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 24,
    "depth_vintage": 59,
-   "commits_vintage": 61
+   "commits_vintage": 61,
+   "first_go": 100,
+   "built_out": 1,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "proteus",
@@ -10671,7 +11759,11 @@
    "era": "unrecorded",
    "crowd_vintage": 41,
    "depth_vintage": 81,
-   "commits_vintage": 80
+   "commits_vintage": 82,
+   "first_go": 64,
+   "built_out": 2,
+   "fixed": 1,
+   "polished": 0
   },
   {
    "site": "culhwch",
@@ -10712,7 +11804,11 @@
    "era": "unrecorded",
    "crowd_vintage": 41,
    "depth_vintage": 63,
-   "commits_vintage": 71
+   "commits_vintage": 73,
+   "first_go": 91,
+   "built_out": 4,
+   "fixed": 1,
+   "polished": 0
   },
   {
    "site": "splice.mino.mobi/table",
@@ -10751,7 +11847,11 @@
    "era": "unrecorded",
    "crowd_vintage": 41,
    "depth_vintage": 17,
-   "commits_vintage": 8
+   "commits_vintage": 8,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "web",
@@ -10789,8 +11889,12 @@
    "hub": false,
    "era": "unrecorded",
    "crowd_vintage": 41,
-   "depth_vintage": 32,
-   "commits_vintage": 14
+   "depth_vintage": 31,
+   "commits_vintage": 14,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "read.mino.mobi/orfeo",
@@ -10829,7 +11933,11 @@
    "era": "unrecorded",
    "crowd_vintage": 41,
    "depth_vintage": 51,
-   "commits_vintage": 68
+   "commits_vintage": 69,
+   "first_go": 94,
+   "built_out": 1,
+   "fixed": 1,
+   "polished": 0
   },
   {
    "site": "fable.mino.mobi/morph",
@@ -10868,7 +11976,11 @@
    "era": "unrecorded",
    "crowd_vintage": 27,
    "depth_vintage": 37,
-   "commits_vintage": 28
+   "commits_vintage": 28,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "fable",
@@ -10907,7 +12019,11 @@
    "era": "unrecorded",
    "crowd_vintage": 27,
    "depth_vintage": 61,
-   "commits_vintage": 41
+   "commits_vintage": 41,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "markov",
@@ -10946,7 +12062,11 @@
    "era": "unrecorded",
    "crowd_vintage": 27,
    "depth_vintage": 35,
-   "commits_vintage": 41
+   "commits_vintage": 41,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "reef.mino.mobi/model",
@@ -10984,8 +12104,12 @@
    "hub": false,
    "era": "Opus 4.8",
    "crowd_vintage": 37,
-   "depth_vintage": 22,
-   "commits_vintage": 17
+   "depth_vintage": 23,
+   "commits_vintage": 17,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "fix",
@@ -11024,7 +12148,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 37,
    "depth_vintage": 57,
-   "commits_vintage": 31
+   "commits_vintage": 30,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "civ.mino.mobi/timeline",
@@ -11062,8 +12190,12 @@
    "hub": false,
    "era": "Opus 4.8",
    "crowd_vintage": 37,
-   "depth_vintage": 36,
-   "commits_vintage": 47
+   "depth_vintage": 37,
+   "commits_vintage": 46,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "civ.mino.mobi/claims",
@@ -11101,8 +12233,12 @@
    "hub": false,
    "era": "Opus 4.8",
    "crowd_vintage": 37,
-   "depth_vintage": 48,
-   "commits_vintage": 78
+   "depth_vintage": 49,
+   "commits_vintage": 77,
+   "first_go": 94,
+   "built_out": 2,
+   "fixed": 1,
+   "polished": 0
   },
   {
    "site": "rant.mino.mobi/read/did:plc:7zre4plmd5jllccww575j6sb/3mrqdrsj5yu2g",
@@ -11141,7 +12277,11 @@
    "era": "Opus 5",
    "crowd_vintage": 37,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "cad",
@@ -11180,7 +12320,11 @@
    "era": "Opus 5",
    "crowd_vintage": 24,
    "depth_vintage": 89,
-   "commits_vintage": 95
+   "commits_vintage": 95,
+   "first_go": 92,
+   "built_out": 7,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "flow.mino.mobi",
@@ -11219,7 +12363,11 @@
    "era": "unrecorded",
    "crowd_vintage": 53,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "crafting automaton",
@@ -11258,7 +12406,11 @@
    "era": "Opus 5",
    "crowd_vintage": 24,
    "depth_vintage": 32,
-   "commits_vintage": 8
+   "commits_vintage": 8,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "polis.mino.mobi/morph",
@@ -11292,12 +12444,16 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 55,
+   "depth": 54,
    "hub": false,
    "era": "Opus 5.5",
    "crowd_vintage": 32,
    "depth_vintage": 58,
-   "commits_vintage": 70
+   "commits_vintage": 70,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "games.mino.mobi/molt/compute",
@@ -11336,7 +12492,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 32,
    "depth_vintage": 20,
-   "commits_vintage": 8
+   "commits_vintage": 8,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "proofs.mino.mobi/riemann",
@@ -11375,7 +12535,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 22,
    "depth_vintage": 28,
-   "commits_vintage": 8
+   "commits_vintage": 8,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "fipo.mino.mobi/pitch",
@@ -11400,21 +12564,25 @@
    "norvid_replies": 0,
    "norvid_quotes": 1,
    "norvid_reposts": 0,
-   "commits": 2,
-   "active_days": 1,
+   "commits": 0,
+   "active_days": 0,
    "span_days": 0,
    "returns": 0,
-   "lines": 1605,
+   "lines": 0,
    "pages": 1,
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 27,
+   "depth": null,
    "hub": false,
    "era": "Opus 4.8",
    "crowd_vintage": 28,
-   "depth_vintage": 28,
-   "commits_vintage": 17
+   "depth_vintage": null,
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "polis.mino.mobi/city",
@@ -11452,8 +12620,12 @@
    "hub": false,
    "era": "Opus 4.8",
    "crowd_vintage": 28,
-   "depth_vintage": 52,
-   "commits_vintage": 81
+   "depth_vintage": 53,
+   "commits_vintage": 80,
+   "first_go": 74,
+   "built_out": 2,
+   "fixed": 1,
+   "polished": 0
   },
   {
    "site": "mino.mobi/where-role",
@@ -11492,7 +12664,11 @@
    "era": "Opus 5",
    "crowd_vintage": 28,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "borges",
@@ -11531,7 +12707,11 @@
    "era": "unrecorded",
    "crowd_vintage": 22,
    "depth_vintage": 89,
-   "commits_vintage": 97
+   "commits_vintage": 97,
+   "first_go": 90,
+   "built_out": 4,
+   "fixed": 2,
+   "polished": 0
   },
   {
    "site": "read.mino.mobi/geomancy",
@@ -11570,7 +12750,11 @@
    "era": "unrecorded",
    "crowd_vintage": 22,
    "depth_vintage": 47,
-   "commits_vintage": 95
+   "commits_vintage": 95,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "fable.mino.mobi/knack",
@@ -11609,7 +12793,11 @@
    "era": "unrecorded",
    "crowd_vintage": 22,
    "depth_vintage": 38,
-   "commits_vintage": 28
+   "commits_vintage": 28,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "list",
@@ -11648,7 +12836,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 22,
    "depth_vintage": 60,
-   "commits_vintage": 62
+   "commits_vintage": 62,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "music",
@@ -11687,7 +12879,11 @@
    "era": "unrecorded",
    "crowd_vintage": 33,
    "depth_vintage": 80,
-   "commits_vintage": 80
+   "commits_vintage": 82,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "weft",
@@ -11726,7 +12922,11 @@
    "era": "unrecorded",
    "crowd_vintage": 33,
    "depth_vintage": 54,
-   "commits_vintage": 84
+   "commits_vintage": 86,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "flows",
@@ -11765,7 +12965,11 @@
    "era": "unrecorded",
    "crowd_vintage": 45,
    "depth_vintage": 51,
-   "commits_vintage": 22
+   "commits_vintage": 22,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "ask.mino.mobi",
@@ -11804,7 +13008,11 @@
    "era": "unrecorded",
    "crowd_vintage": 45,
    "depth_vintage": 73,
-   "commits_vintage": 33
+   "commits_vintage": 33,
+   "first_go": 98,
+   "built_out": 0,
+   "fixed": 1,
+   "polished": 0
   },
   {
    "site": "hadwiger",
@@ -11843,7 +13051,11 @@
    "era": "unrecorded",
    "crowd_vintage": 33,
    "depth_vintage": 44,
-   "commits_vintage": 50
+   "commits_vintage": 50,
+   "first_go": 99,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "szemeredi-trotter",
@@ -11882,7 +13094,11 @@
    "era": "unrecorded",
    "crowd_vintage": 33,
    "depth_vintage": 29,
-   "commits_vintage": 22
+   "commits_vintage": 22,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "splice.mino.mobi/game/build",
@@ -11920,8 +13136,12 @@
    "hub": false,
    "era": "unrecorded",
    "crowd_vintage": 33,
-   "depth_vintage": 15,
-   "commits_vintage": 3
+   "depth_vintage": 14,
+   "commits_vintage": 3,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "curve",
@@ -11960,7 +13180,11 @@
    "era": "unrecorded",
    "crowd_vintage": 33,
    "depth_vintage": 24,
-   "commits_vintage": 32
+   "commits_vintage": 32,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "crossing",
@@ -11999,7 +13223,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 28,
    "depth_vintage": 22,
-   "commits_vintage": 8
+   "commits_vintage": 8,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "anabasis",
@@ -12038,7 +13266,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 28,
    "depth_vintage": 47,
-   "commits_vintage": 42
+   "commits_vintage": 42,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "b.mino.mobi/days",
@@ -12077,7 +13309,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 16,
    "depth_vintage": 74,
-   "commits_vintage": 70
+   "commits_vintage": 70,
+   "first_go": 1,
+   "built_out": 4,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "kata.mino.mobi/pull",
@@ -12116,7 +13352,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 16,
    "depth_vintage": 74,
-   "commits_vintage": 88
+   "commits_vintage": 88,
+   "first_go": 57,
+   "built_out": 7,
+   "fixed": 1,
+   "polished": 2
   },
   {
    "site": "miniphim.mino.mobi/handmade",
@@ -12155,7 +13395,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 16,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "mega.mino.mobi/bounty",
@@ -12194,7 +13438,11 @@
    "era": "unrecorded",
    "crowd_vintage": 46,
    "depth_vintage": 14,
-   "commits_vintage": 13
+   "commits_vintage": 13,
+   "first_go": 54,
+   "built_out": 1,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "war.mino.mobi",
@@ -12232,8 +13480,12 @@
    "hub": true,
    "era": "unrecorded",
    "crowd_vintage": 46,
-   "depth_vintage": 57,
-   "commits_vintage": 28
+   "depth_vintage": 59,
+   "commits_vintage": 28,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "poll.mino.mobi/v/f61edb98-54b0-4999-9974-ca25d740fbde",
@@ -12272,7 +13524,11 @@
    "era": "unrecorded",
    "crowd_vintage": 46,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "poll.mino.mobi/poll/f61edb98-54b0-4999-9974-ca25d740fbde",
@@ -12311,7 +13567,11 @@
    "era": "unrecorded",
    "crowd_vintage": 46,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "names",
@@ -12349,8 +13609,12 @@
    "hub": false,
    "era": "Opus 4.8",
    "crowd_vintage": 23,
-   "depth_vintage": 49,
-   "commits_vintage": 47
+   "depth_vintage": 50,
+   "commits_vintage": 46,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "tjs",
@@ -12388,8 +13652,12 @@
    "hub": true,
    "era": "Opus 4.8",
    "crowd_vintage": 23,
-   "depth_vintage": 93,
-   "commits_vintage": 90
+   "depth_vintage": 92,
+   "commits_vintage": 90,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "beelix",
@@ -12428,7 +13696,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 18,
    "depth_vintage": 33,
-   "commits_vintage": 28
+   "commits_vintage": 28,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "pod",
@@ -12467,7 +13739,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 18,
    "depth_vintage": 81,
-   "commits_vintage": 82
+   "commits_vintage": 82,
+   "first_go": 99,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "hinton",
@@ -12506,7 +13782,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 21,
    "depth_vintage": 30,
-   "commits_vintage": 33
+   "commits_vintage": 33,
+   "first_go": 0,
+   "built_out": 1,
+   "fixed": 0,
+   "polished": 2
   },
   {
    "site": "read.mino.mobi/nera",
@@ -12545,7 +13825,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 21,
    "depth_vintage": 54,
-   "commits_vintage": 50
+   "commits_vintage": 50,
+   "first_go": 99,
+   "built_out": 1,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "miniphim.mino.mobi/rhizome/phase",
@@ -12584,7 +13868,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 21,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "which critters bzip thinks are alike",
@@ -12618,12 +13906,16 @@
    "tests": 1,
    "instructions": false,
    "own_host": false,
-   "depth": 35,
+   "depth": 34,
    "hub": false,
    "era": "Opus 5.5",
    "crowd_vintage": 21,
    "depth_vintage": 32,
-   "commits_vintage": 8
+   "commits_vintage": 8,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "dweet",
@@ -12662,7 +13954,11 @@
    "era": "Opus 5",
    "crowd_vintage": 19,
    "depth_vintage": 83,
-   "commits_vintage": 78
+   "commits_vintage": 78,
+   "first_go": 86,
+   "built_out": 4,
+   "fixed": 2,
+   "polished": 0
   },
   {
    "site": "unit.mino.mobi/chroma",
@@ -12701,7 +13997,11 @@
    "era": "Opus 5",
    "crowd_vintage": 13,
    "depth_vintage": 16,
-   "commits_vintage": 2
+   "commits_vintage": 2,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "the bommie",
@@ -12740,7 +14040,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 19,
    "depth_vintage": 28,
-   "commits_vintage": 8
+   "commits_vintage": 8,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "fluoddity",
@@ -12778,8 +14082,12 @@
    "hub": true,
    "era": "unrecorded",
    "crowd_vintage": 19,
-   "depth_vintage": 92,
-   "commits_vintage": 94
+   "depth_vintage": 93,
+   "commits_vintage": 96,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "geometry",
@@ -12819,8 +14127,12 @@
    "hub": false,
    "era": "unrecorded",
    "crowd_vintage": 19,
-   "depth_vintage": 85,
-   "commits_vintage": 92
+   "depth_vintage": 87,
+   "commits_vintage": 94,
+   "first_go": 55,
+   "built_out": 16,
+   "fixed": 0,
+   "polished": 1
   },
   {
    "site": "ask",
@@ -12858,8 +14170,12 @@
    "hub": false,
    "era": "unrecorded",
    "crowd_vintage": 19,
-   "depth_vintage": 61,
-   "commits_vintage": 64
+   "depth_vintage": 62,
+   "commits_vintage": 64,
+   "first_go": 65,
+   "built_out": 3,
+   "fixed": 1,
+   "polished": 0
   },
   {
    "site": "ternary2",
@@ -12898,7 +14214,11 @@
    "era": "unrecorded",
    "crowd_vintage": 19,
    "depth_vintage": 36,
-   "commits_vintage": 40
+   "commits_vintage": 40,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "cards.mino.mobi/collection/tech",
@@ -12937,7 +14257,11 @@
    "era": "unrecorded",
    "crowd_vintage": 37,
    "depth_vintage": 11,
-   "commits_vintage": 0
+   "commits_vintage": 0,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "mol",
@@ -12976,7 +14300,11 @@
    "era": "unrecorded",
    "crowd_vintage": 19,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "agimet",
@@ -13015,7 +14343,11 @@
    "era": "unrecorded",
    "crowd_vintage": 19,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "guthkatz",
@@ -13054,7 +14386,11 @@
    "era": "unrecorded",
    "crowd_vintage": 19,
    "depth_vintage": 38,
-   "commits_vintage": 40
+   "commits_vintage": 40,
+   "first_go": 99,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "elements",
@@ -13093,7 +14429,11 @@
    "era": "unrecorded",
    "crowd_vintage": 19,
    "depth_vintage": 20,
-   "commits_vintage": 14
+   "commits_vintage": 14,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "slice.mino.mobi",
@@ -13132,7 +14472,11 @@
    "era": "unrecorded",
    "crowd_vintage": 19,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "fluoddity.mino.mobi/gallery",
@@ -13171,7 +14515,11 @@
    "era": "unrecorded",
    "crowd_vintage": 19,
    "depth_vintage": 40,
-   "commits_vintage": 50
+   "commits_vintage": 50,
+   "first_go": 96,
+   "built_out": 1,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "g.mino.mobi/toruschess",
@@ -13210,7 +14558,11 @@
    "era": "unrecorded",
    "crowd_vintage": 19,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "judge.mino.mobi/sources",
@@ -13249,7 +14601,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 11,
    "depth_vintage": 73,
-   "commits_vintage": 79
+   "commits_vintage": 79,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "moji.mino.mobi/e/1f600",
@@ -13288,7 +14644,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 18,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "civ.mino.mobi/fred",
@@ -13326,8 +14686,12 @@
    "hub": false,
    "era": "Opus 4.8",
    "crowd_vintage": 18,
-   "depth_vintage": 53,
-   "commits_vintage": 71
+   "depth_vintage": 54,
+   "commits_vintage": 70,
+   "first_go": 99,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "poll.mino.mobi/poll/214c1e5d-4bd4-425f-8d52-a77089c7be81",
@@ -13366,7 +14730,11 @@
    "era": "unrecorded",
    "crowd_vintage": 34,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "molt",
@@ -13405,7 +14773,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 16,
    "depth_vintage": 69,
-   "commits_vintage": 80
+   "commits_vintage": 80,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "mino.mobi/toruschess",
@@ -13445,8 +14817,12 @@
    "hub": false,
    "era": "unrecorded",
    "crowd_vintage": 34,
-   "depth_vintage": 5,
-   "commits_vintage": 6
+   "depth_vintage": 4,
+   "commits_vintage": 6,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "poll.mino.mobi/v/492056e4-9940-41c8-a28f-89ececf68565",
@@ -13485,7 +14861,11 @@
    "era": "unrecorded",
    "crowd_vintage": 34,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "poll.mino.mobi/poll/492056e4-9940-41c8-a28f-89ececf68565",
@@ -13524,7 +14904,11 @@
    "era": "unrecorded",
    "crowd_vintage": 34,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "mabinogi",
@@ -13563,7 +14947,11 @@
    "era": "unrecorded",
    "crowd_vintage": 13,
    "depth_vintage": 23,
-   "commits_vintage": 10
+   "commits_vintage": 10,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "vitamerlini",
@@ -13604,7 +14992,11 @@
    "era": "unrecorded",
    "crowd_vintage": 13,
    "depth_vintage": 54,
-   "commits_vintage": 90
+   "commits_vintage": 90,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "fable.mino.mobi/gyre",
@@ -13643,7 +15035,11 @@
    "era": "unrecorded",
    "crowd_vintage": 13,
    "depth_vintage": 37,
-   "commits_vintage": 28
+   "commits_vintage": 28,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "tide.mino.mobi/profile",
@@ -13682,7 +15078,11 @@
    "era": "unrecorded",
    "crowd_vintage": 13,
    "depth_vintage": 26,
-   "commits_vintage": 10
+   "commits_vintage": 10,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "biome.mino.mobi/sprite/muscle",
@@ -13721,7 +15121,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 13,
    "depth_vintage": 39,
-   "commits_vintage": 73
+   "commits_vintage": 73,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "read.mino.mobi/alch",
@@ -13760,7 +15164,11 @@
    "era": "Opus 5",
    "crowd_vintage": 9,
    "depth_vintage": 60,
-   "commits_vintage": 96
+   "commits_vintage": 96,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "conics out of sand",
@@ -13799,7 +15207,11 @@
    "era": "Opus 5",
    "crowd_vintage": 16,
    "depth_vintage": 40,
-   "commits_vintage": 43
+   "commits_vintage": 43,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "hyperball.mino.mobi",
@@ -13838,7 +15250,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 8,
    "depth_vintage": 67,
-   "commits_vintage": 74
+   "commits_vintage": 74,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "uni.mino.mobi/monster",
@@ -13876,8 +15292,12 @@
    "hub": false,
    "era": "Opus 4.8",
    "crowd_vintage": 14,
-   "depth_vintage": 19,
-   "commits_vintage": 17
+   "depth_vintage": 20,
+   "commits_vintage": 17,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "uni.mino.mobi/moonshine",
@@ -13915,8 +15335,12 @@
    "hub": false,
    "era": "Opus 4.8",
    "crowd_vintage": 14,
-   "depth_vintage": 21,
-   "commits_vintage": 4
+   "depth_vintage": 22,
+   "commits_vintage": 4,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "four.mino.mobi/atom/gravity",
@@ -13955,7 +15379,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 10,
    "depth_vintage": 39,
-   "commits_vintage": 33
+   "commits_vintage": 33,
+   "first_go": 92,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "games.mino.mobi/plateau/foam",
@@ -13994,7 +15422,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 10,
    "depth_vintage": 29,
-   "commits_vintage": 50
+   "commits_vintage": 50,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "games.mino.mobi/atom4",
@@ -14033,7 +15465,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 10,
    "depth_vintage": 74,
-   "commits_vintage": 92
+   "commits_vintage": 92,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "games.mino.mobi/atom4/force",
@@ -14072,7 +15508,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 10,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "four.mino.mobi/atom/darbon",
@@ -14111,7 +15551,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 10,
    "depth_vintage": 57,
-   "commits_vintage": 74
+   "commits_vintage": 74,
+   "first_go": 97,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "breeder",
@@ -14152,7 +15596,11 @@
    "era": "unrecorded",
    "crowd_vintage": 7,
    "depth_vintage": 49,
-   "commits_vintage": 60
+   "commits_vintage": 60,
+   "first_go": 89,
+   "built_out": 3,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "sweat",
@@ -14193,7 +15641,11 @@
    "era": "unrecorded",
    "crowd_vintage": 13,
    "depth_vintage": 21,
-   "commits_vintage": 29
+   "commits_vintage": 29,
+   "first_go": 93,
+   "built_out": 1,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "prism",
@@ -14232,7 +15684,11 @@
    "era": "unrecorded",
    "crowd_vintage": 7,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "poll.mino.mobi/v/6d710588-7e01-476e-81b6-c3400d23f367",
@@ -14271,7 +15727,11 @@
    "era": "unrecorded",
    "crowd_vintage": 26,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "poll.mino.mobi/poll/6d710588-7e01-476e-81b6-c3400d23f367",
@@ -14310,7 +15770,11 @@
    "era": "unrecorded",
    "crowd_vintage": 26,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "cards.mino.mobi/constellation",
@@ -14349,7 +15813,11 @@
    "era": "unrecorded",
    "crowd_vintage": 26,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "cat.mino.mobi",
@@ -14388,7 +15856,11 @@
    "era": "unrecorded",
    "crowd_vintage": 7,
    "depth_vintage": 66,
-   "commits_vintage": 57
+   "commits_vintage": 57,
+   "first_go": 45,
+   "built_out": 1,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "read.mino.mobi/owain",
@@ -14426,8 +15898,12 @@
    "hub": false,
    "era": "unrecorded",
    "crowd_vintage": 7,
-   "depth_vintage": 60,
-   "commits_vintage": 71
+   "depth_vintage": 61,
+   "commits_vintage": 73,
+   "first_go": 94,
+   "built_out": 2,
+   "fixed": 1,
+   "polished": 0
   },
   {
    "site": "cards.mino.mobi",
@@ -14465,8 +15941,12 @@
    "hub": true,
    "era": "unrecorded",
    "crowd_vintage": 18,
-   "depth_vintage": 83,
-   "commits_vintage": 75
+   "depth_vintage": 86,
+   "commits_vintage": 81,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "poll.mino.mobi/v/c13d8ee0-781e-4787-816c-342c81e65efe",
@@ -14505,7 +15985,11 @@
    "era": "unrecorded",
    "crowd_vintage": 18,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "poll.mino.mobi/poll/c13d8ee0-781e-4787-816c-342c81e65efe",
@@ -14544,7 +16028,11 @@
    "era": "unrecorded",
    "crowd_vintage": 18,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "poll.mino.mobi/v/fb4dd4fe-d27e-4ddc-951d-89d34d7e70d4",
@@ -14583,7 +16071,11 @@
    "era": "unrecorded",
    "crowd_vintage": 18,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "poll.mino.mobi/poll/fb4dd4fe-d27e-4ddc-951d-89d34d7e70d4",
@@ -14622,7 +16114,11 @@
    "era": "unrecorded",
    "crowd_vintage": 18,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "poll.mino.mobi/v/683f8c67-ba85-4e98-9d9a-7a65909d7328",
@@ -14661,7 +16157,11 @@
    "era": "unrecorded",
    "crowd_vintage": 18,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "poll.mino.mobi/poll/683f8c67-ba85-4e98-9d9a-7a65909d7328",
@@ -14700,7 +16200,11 @@
    "era": "unrecorded",
    "crowd_vintage": 18,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "four.mino.mobi/fusion/chart",
@@ -14739,7 +16243,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 4,
    "depth_vintage": 29,
-   "commits_vintage": 41
+   "commits_vintage": 41,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "four.mino.mobi/papers/p1/draft/paper",
@@ -14778,7 +16286,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 4,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "cards.mino.mobi/games/recipe",
@@ -14817,7 +16329,11 @@
    "era": "unrecorded",
    "crowd_vintage": 7,
    "depth_vintage": 22,
-   "commits_vintage": 10
+   "commits_vintage": 10,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "gen",
@@ -14856,7 +16372,11 @@
    "era": "unrecorded",
    "crowd_vintage": 7,
    "depth_vintage": 73,
-   "commits_vintage": 52
+   "commits_vintage": 52,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "fable.mino.mobi/puzz",
@@ -14895,7 +16415,11 @@
    "era": "unrecorded",
    "crowd_vintage": 7,
    "depth_vintage": 38,
-   "commits_vintage": 28
+   "commits_vintage": 28,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "fable.mino.mobi/flux",
@@ -14934,7 +16458,11 @@
    "era": "unrecorded",
    "crowd_vintage": 7,
    "depth_vintage": 41,
-   "commits_vintage": 41
+   "commits_vintage": 41,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "tabard",
@@ -14973,7 +16501,11 @@
    "era": "unrecorded",
    "crowd_vintage": 7,
    "depth_vintage": 41,
-   "commits_vintage": 10
+   "commits_vintage": 10,
+   "first_go": 0,
+   "built_out": 1,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "read.mino.mobi/portrait",
@@ -15012,7 +16544,11 @@
    "era": "Opus 5",
    "crowd_vintage": 6,
    "depth_vintage": 36,
-   "commits_vintage": 13
+   "commits_vintage": 13,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "table",
@@ -15051,7 +16587,11 @@
    "era": "Opus 5",
    "crowd_vintage": 9,
    "depth_vintage": 47,
-   "commits_vintage": 53
+   "commits_vintage": 53,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "office",
@@ -15076,11 +16616,11 @@
    "norvid_replies": 3,
    "norvid_quotes": 0,
    "norvid_reposts": 1,
-   "commits": 170,
-   "active_days": 69,
+   "commits": 169,
+   "active_days": 68,
    "span_days": 139,
    "returns": 1,
-   "lines": 11342,
+   "lines": 11323,
    "pages": 1,
    "tests": 1,
    "instructions": false,
@@ -15090,7 +16630,11 @@
    "era": "Opus 5",
    "crowd_vintage": 9,
    "depth_vintage": 94,
-   "commits_vintage": 100
+   "commits_vintage": 100,
+   "first_go": 77,
+   "built_out": 128,
+   "fixed": 6,
+   "polished": 3
   },
   {
    "site": "cad.mino.mobi/docs",
@@ -15129,7 +16673,11 @@
    "era": "Opus 5",
    "crowd_vintage": 9,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "studio",
@@ -15168,7 +16716,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 9,
    "depth_vintage": 92,
-   "commits_vintage": 92
+   "commits_vintage": 92,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "mannequin",
@@ -15207,7 +16759,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 9,
    "depth_vintage": 37,
-   "commits_vintage": 68
+   "commits_vintage": 68,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "unique",
@@ -15246,7 +16802,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 9,
    "depth_vintage": 50,
-   "commits_vintage": 47
+   "commits_vintage": 46,
+   "first_go": 66,
+   "built_out": 2,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "ai-edu",
@@ -15285,7 +16845,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 9,
    "depth_vintage": 93,
-   "commits_vintage": 97
+   "commits_vintage": 97,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "civ.mino.mobi/dash",
@@ -15323,8 +16887,12 @@
    "hub": false,
    "era": "Opus 4.8",
    "crowd_vintage": 9,
-   "depth_vintage": 42,
-   "commits_vintage": 71
+   "depth_vintage": 43,
+   "commits_vintage": 70,
+   "first_go": 95,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "four-table",
@@ -15363,7 +16931,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 2,
    "depth_vintage": 66,
-   "commits_vintage": 84
+   "commits_vintage": 84,
+   "first_go": 53,
+   "built_out": 5,
+   "fixed": 2,
+   "polished": 0
   },
   {
    "site": "thread",
@@ -15402,7 +16974,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 2,
    "depth_vintage": 23,
-   "commits_vintage": 8
+   "commits_vintage": 8,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "read.mino.mobi/samhain",
@@ -15441,7 +17017,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 2,
    "depth_vintage": 55,
-   "commits_vintage": 61
+   "commits_vintage": 61,
+   "first_go": 91,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "plateau",
@@ -15480,7 +17060,11 @@
    "era": "unrecorded",
    "crowd_vintage": 2,
    "depth_vintage": 32,
-   "commits_vintage": 40
+   "commits_vintage": 40,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "poll.mino.mobi/poll/ccabc857-c494-46b8-b1f8-4e0e52b00ac2",
@@ -15519,7 +17103,11 @@
    "era": "unrecorded",
    "crowd_vintage": 3,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "ship",
@@ -15560,7 +17148,11 @@
    "era": "unrecorded",
    "crowd_vintage": 2,
    "depth_vintage": 29,
-   "commits_vintage": 32
+   "commits_vintage": 32,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "jurassic",
@@ -15599,7 +17191,11 @@
    "era": "Opus 5",
    "crowd_vintage": 2,
    "depth_vintage": 33,
-   "commits_vintage": 13
+   "commits_vintage": 13,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "time.mino.mobi/entry",
@@ -15638,7 +17234,11 @@
    "era": "unrecorded",
    "crowd_vintage": 0,
    "depth_vintage": 31,
-   "commits_vintage": 7
+   "commits_vintage": 7,
+   "first_go": 99,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "poll.mino.mobi/v/ccabc857-c494-46b8-b1f8-4e0e52b00ac2",
@@ -15677,7 +17277,11 @@
    "era": "unrecorded",
    "crowd_vintage": 3,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "zoom.mino.mobi/communities",
@@ -15715,8 +17319,12 @@
    "hub": false,
    "era": "unrecorded",
    "crowd_vintage": 3,
-   "depth_vintage": 5,
-   "commits_vintage": 0
+   "depth_vintage": 4,
+   "commits_vintage": 0,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "cards.mino.mobi/wikinatomy",
@@ -15755,7 +17363,11 @@
    "era": "unrecorded",
    "crowd_vintage": 8,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "cards.mino.mobi/gemwoo",
@@ -15794,7 +17406,11 @@
    "era": "unrecorded",
    "crowd_vintage": 8,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "wave.mino.mobi",
@@ -15833,7 +17449,11 @@
    "era": "unrecorded",
    "crowd_vintage": 8,
    "depth_vintage": 100,
-   "commits_vintage": 100
+   "commits_vintage": 100,
+   "first_go": 99,
+   "built_out": 1,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "post01",
@@ -15874,7 +17494,11 @@
    "era": "unrecorded",
    "crowd_vintage": 8,
    "depth_vintage": 57,
-   "commits_vintage": 44
+   "commits_vintage": 44,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "fluoddity.mino.mobi/select",
@@ -15912,8 +17536,12 @@
    "hub": false,
    "era": "unrecorded",
    "crowd_vintage": 2,
-   "depth_vintage": 38,
-   "commits_vintage": 40
+   "depth_vintage": 37,
+   "commits_vintage": 40,
+   "first_go": 96,
+   "built_out": 1,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "tablet",
@@ -15952,7 +17580,11 @@
    "era": "unrecorded",
    "crowd_vintage": 1,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "wc",
@@ -15991,7 +17623,11 @@
    "era": "unrecorded",
    "crowd_vintage": 1,
    "depth_vintage": 23,
-   "commits_vintage": 10
+   "commits_vintage": 10,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "tetro",
@@ -16030,7 +17666,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 1,
    "depth_vintage": 41,
-   "commits_vintage": 28
+   "commits_vintage": 28,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "reef",
@@ -16069,7 +17709,11 @@
    "era": "Opus 4.8",
    "crowd_vintage": 2,
    "depth_vintage": 54,
-   "commits_vintage": 61
+   "commits_vintage": 60,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "lathe",
@@ -16108,7 +17752,11 @@
    "era": "Opus 5",
    "crowd_vintage": 2,
    "depth_vintage": 42,
-   "commits_vintage": 61
+   "commits_vintage": 60,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "wormhole.mino.mobi/p/868888246.f",
@@ -16147,7 +17795,11 @@
    "era": "Opus 5",
    "crowd_vintage": 2,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "stats",
@@ -16186,7 +17838,11 @@
    "era": "Opus 5",
    "crowd_vintage": 2,
    "depth_vintage": 96,
-   "commits_vintage": 85
+   "commits_vintage": 85,
+   "first_go": 18,
+   "built_out": 6,
+   "fixed": 1,
+   "polished": 0
   },
   {
    "site": "polis.mino.mobi",
@@ -16225,7 +17881,11 @@
    "era": "Opus 5",
    "crowd_vintage": 1,
    "depth_vintage": 91,
-   "commits_vintage": 89
+   "commits_vintage": 89,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "the minormobius lectures",
@@ -16264,7 +17924,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 1,
    "depth_vintage": 32,
-   "commits_vintage": 28
+   "commits_vintage": 28,
+   "first_go": 100,
+   "built_out": 0,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "kata.mino.mobi/twist",
@@ -16303,7 +17967,11 @@
    "era": "Opus 5.5",
    "crowd_vintage": 0,
    "depth_vintage": 59,
-   "commits_vintage": 65
+   "commits_vintage": 65,
+   "first_go": 63,
+   "built_out": 3,
+   "fixed": 0,
+   "polished": 0
   },
   {
    "site": "wormhole",
@@ -16342,7 +18010,11 @@
    "era": null,
    "crowd_vintage": null,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "lattice",
@@ -16381,7 +18053,11 @@
    "era": null,
    "crowd_vintage": null,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "sprite",
@@ -16420,7 +18096,11 @@
    "era": null,
    "crowd_vintage": null,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "meander",
@@ -16461,7 +18141,11 @@
    "era": null,
    "crowd_vintage": null,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "gantry",
@@ -16495,12 +18179,16 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 52,
+   "depth": 51,
    "hub": false,
    "era": null,
    "crowd_vintage": null,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "fathom",
@@ -16539,7 +18227,11 @@
    "era": null,
    "crowd_vintage": null,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "diffract",
@@ -16575,12 +18267,16 @@
    "tests": 0,
    "instructions": false,
    "own_host": false,
-   "depth": 20,
+   "depth": 21,
    "hub": false,
    "era": null,
    "crowd_vintage": null,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "exterior",
@@ -16619,7 +18315,11 @@
    "era": null,
    "crowd_vintage": null,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "crucible",
@@ -16658,7 +18358,11 @@
    "era": null,
    "crowd_vintage": null,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "telegraph",
@@ -16697,7 +18401,11 @@
    "era": null,
    "crowd_vintage": null,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "homeostasis",
@@ -16736,7 +18444,11 @@
    "era": null,
    "crowd_vintage": null,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "trainer",
@@ -16775,7 +18487,11 @@
    "era": null,
    "crowd_vintage": null,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "manawydan",
@@ -16814,7 +18530,11 @@
    "era": null,
    "crowd_vintage": null,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "ramsey",
@@ -16853,7 +18573,11 @@
    "era": null,
    "crowd_vintage": null,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "seymour",
@@ -16892,7 +18616,11 @@
    "era": null,
    "crowd_vintage": null,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "switchboard",
@@ -16931,7 +18659,11 @@
    "era": null,
    "crowd_vintage": null,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   },
   {
    "site": "fixture",
@@ -16970,7 +18702,11 @@
    "era": null,
    "crowd_vintage": null,
    "depth_vintage": null,
-   "commits_vintage": null
+   "commits_vintage": null,
+   "first_go": null,
+   "built_out": null,
+   "fixed": null,
+   "polished": null
   }
  ]
 }
