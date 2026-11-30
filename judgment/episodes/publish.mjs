@@ -123,6 +123,7 @@ table.scene th[aria-sort="descending"] button::after { content: '▼'; }
       <li><a href="/tools/">Tools</a></li>
       <li><a href="/reviews/">Reviews</a></li>
       <li><a href="/scene/" aria-current="page">Scene</a></li>
+      <li><a href="/maps/">Maps</a></li>
     </ul>
   </nav>
 </header>

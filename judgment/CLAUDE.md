@@ -33,6 +33,7 @@ meaningful agency over it, and cultivating the judgment that responsibility dema
 | `/reviews/` | external reviews filed verbatim (`reviews/audit-NNN.md`) with a disposition and reason for each recommendation | hand-written |
 | (not served) `episodes/` | E8's pipeline: per-site reception, a named judge's engagement, git and corpus joined, development paths (devpath), the vintage control (vintage.mjs); outputs written OUTSIDE the repo (README) | code only, `.assetsignore`d |
 | `/scene/` | E8's table: every site posted about, crowd reception, norvid-studies' engagement, development path; JSON + CSV | **generated** by `episodes/publish.mjs <OUT>` from the pipeline's outputs (public columns only; the corpus-derived column is dropped) |
+| `/maps/` | maps of the sites from the scene table; first: craft (depth) against pop (crowd), within-vintage percentiles | **generated** by `episodes/maps.mjs` from `scene/data.json` (public data only) |
 | `/sources/` | the annotated bibliography, filterable | **generated** from `sources/library.json` |
 | `/sources/library.csv`, `.bib` | the same list as a spreadsheet and as BibTeX | **generated** |
 | `/sources/library.json` | the source of truth, also public | hand-edited |
