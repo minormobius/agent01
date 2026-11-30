@@ -640,6 +640,18 @@ for games, and this is a modelling programme with publications to come. The game
   ratio's kind. **Where both lives exist (s 1.55), the half-hydrogen ratio matches the whole-life ratio to ~10%** (3.48 /
   3.42, 3.54 / 3.66, 3.43 / 3.31, 3.13 / 2.88, 1.68 / 1.68 at Z 0.02; 7.29 / 8.04, 6.42 / 6.02, 4.82 / 4.29, 1.67 / 1.62
   at 0.1), so the half ratio carries the slowdown where gen 1's life is a lower bound (all of s 1.5152).
+  **Section 5 v2, computed (2026-11-30; not yet in the text).** `fusion/tools/gen2lives4.mjs <gen-1 dir> <gen-2 dir>` →
+  `papers/p2/data/gen2lives.json` (per s, Z, mass: r = the half-hydrogen ratio, the gen-2 life or bound; half vs whole
+  ratio over 9 pairs, worst 12%). `galaxy4.mjs gen2=papers/p2/data/gen2lives.json` → also `data/galaxy4-gen2.json` (s
+  1.5152, 1.55): each step's new stars split into born-metal classes 0 / 0.02 / 0.1, linearly in the gas's Z (all in 0.1
+  above it, `edge["0.1"]`), each class dying on gen-1 lives × r(m) (a gen-2 star past the 200 Gyr limit takes 200, a lower
+  bound); returns still gen 1's products (declared). v1 is the one-class case: all 25 920 v1 rows identical after the
+  refactor; EDGES gained 0.1. **Result, middle choice:** Z at 10 Gyr 0.084 → 0.062 (s 1.5152), 0.095 → 0.068 (1.55); metal
+  mass in the gas 30–35% lower at 5–10 Gyr; Z 0.1 at 15.5 / 14.6 Gyr (v1 14.7 / 11.0). **After ~15 Gyr the gas is ≤ 2% of
+  the start (0.4% at 30 Gyr)**, and v2's delayed deaths put their metals into that remnant: Z at 30 Gyr 0.11 → 0.22–0.25,
+  metal mass ×2–3 (the band stays 94–98% of it, where v1's light ash from late low-mass deaths dilutes it to 68–88%). So
+  v2's late Z, like the closed box's, mostly measures how little gas is left; the meaningful change is the early ~30%
+  slowdown. Over every choice at 10 Gyr: 0.016–0.39 (s 1.5152), 0.019–0.44 (1.55).
   **The liquid drop, checked (PI, 2026-11-22: "liquid drop first, let's get somewhere defensible there"):**
   `fusion/tools/dropcheck.mjs <mass_1.mas20>` → `papers/p2/data/dropcheck.json` (AME2020 from
   www-nds.iaea.org/amdc/ame2020/mass_1.mas20.txt; measured values only). It builds drops with nuclei.mjs bake's own
