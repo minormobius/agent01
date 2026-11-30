@@ -97,3 +97,24 @@ old "what is not established" list and the provenance that ran through sections 
 (figure 5, sensitivity against Reynolds number for the bare bodies and the probes), drawn from data already in the
 paper. Section numbers elsewhere in this file are those of the draft being discussed at the time; old → new:
 2 → 3, 3 → 1, 4 → 2, 5 → 3, 6 → 4, 7 → 5, 8 → 6, 9 → 7, 10 → 8. `AUDIT.md` is unchanged.
+
+## The recheck of 2026-11-29 (against `13c0468dc`, draft 5) and draft 6
+
+The same independent auditor. **Closed:** F01, F02, F04 and the three minor repairs; F03 superseded by the computed
+ribbon. **Newly reproduced:** the cylinder's Nusselt number at Re 0.25, 1, 10, 40 (own base flow and thermal
+assembly, same element family and library and the same outer boundary: within 0.004%); six of the ribbon's station
+problems (within 0.2%, worst in the narrowest channel); and the sheet's heat balance, all 32 rows, by adaptive
+collocation from our station tables (P within 0.000143%). **Inspected, not rerun:** `alt4.py`'s crossings (recomputed
+from the stored rows: 191.0629, 190.9898, 192.6274), the mode search, the finer tube mesh, the wider ribbon.
+**Not revalidated:** the nonlinear wake, symmetry-breaking stability in the tube, the ribbon's tube flow.
+
+| finding | what it said | what draft 6 does |
+|---|---|---|
+| F05 (medium) | section 8 marked the sphere's bubble length and m = 1 threshold as reproduced; the first audit reproduced drag only, sampled the heat loss, and fed the wire's balance our Nu table | the row is split; the heat and instrument rows state those scopes |
+| F06 (medium) | the ribbon is a thermal model with a prescribed source P(1 + θ) at fixed area-mean θ, with no electrical problem behind it, yet P was defined globally as a measured current and the abstract treated the ribbon as a probe; and the source is not "uniform heating" (1.96 times stronger on the axis than at the rim at R = 100, Re 1) | the conventions, abstract, summary table, section 6 (retitled, with a paragraph on what P means) and section 7 say thermal model, prescribed law, area-mean temperature; "uniform" is gone; the electrical problem is listed as missing |
+| F07 (medium) | "nothing oscillating above −0.1153" cannot be inferred from `first-188.json`, which keeps one winner per (m, β); failed shifts are not recorded | the bound is removed from text, values and audit sheet; the claim is "no growing mode returned"; `first4.py` now saves every eigenvalue, steady and oscillating maxima, and each solve's outcome. **Not rerun** (2.5 h): the stored file is the old format |
+| C04 | the abstract's 0.05 "at Re 1" is a secant over 0.5 to 1 | the abstract says so |
+| C05 | the audit sheet's opening still said nothing outside the study checks A2 | corrected |
+
+No computed number changed in draft 6. The log of the Re 188 search, which would have shown any failed shift, was
+lost with its container before this recheck arrived; the rerun will settle it.

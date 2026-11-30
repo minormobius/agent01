@@ -71,7 +71,7 @@ export const V = {
   V.p3cross = f1(cross("P3", 0.05, 190, 192)); V.p3fcross = f1(cross("P3", 0.035, 190, 192)); V.miniCross = f1(cross("MINI", 0.025, 192, 200)); V.miniG192 = sg(ar("MINI", 0.025, 192).growth); V.miniG200 = sg(ar("MINI", 0.025, 200).growth);
   V.p3m1 = sg(ar("P3", 0.05, 212).m1_beta0); V.p3cd200 = f3(ar("P3", 0.05, 200).cd);
   const F = J("first-188.json"), top = (m, osc) => Math.max(...F.rows.filter((r) => r.m === m && (!osc || Math.abs(r.freq) > 1e-6)).map((r) => r.growth)), at = (m) => F.rows.filter((r) => r.m === m).reduce((a, b) => (b.growth > a.growth ? b : a));
-  V.firstN = String(F.rows.length); V.firstBest = sg(top(0)); V.firstBeta = String(at(0).beta); V.firstM1 = sg(top(1)); V.firstM1beta = String(at(1).beta); V.firstOsc = sg(Math.max(top(0, 1), top(1, 1), top(2, 1), top(3, 1)));
+  V.firstN = String(F.rows.length); V.firstBest = sg(top(0)); V.firstBeta = String(at(0).beta); V.firstM1 = sg(top(1)); V.firstM1beta = String(at(1).beta);
   const tc = J("tube-100-R5.json"), tf = J("tube-100-R5-fine.json"), nuA = (t) => heat(t).Q[0][0] / Math.PI, M = J("anem-mesh.json").rows, pr = Math.max(...[0, 30, 300, 3000].map((L) => { const q = M.filter((r) => r.Lam === L); return Math.abs(q[1].P / q[0].P - 1); }));
   V.meshTc = String(Math.round(tc.ntets / 1000)); V.meshTf = String(Math.round(tf.ntets / 1000)); V.meshBubC = f3(tc.bub[0]); V.meshBubF = f3(tf.bub[0]); V.meshNuC = f3(nuA("100-R5")); V.meshNuF = f3(nuA("100-R5-fine")); V.meshP = (100 * pr).toFixed(2) + "%";
   const w = (Lam) => RIB.wider.find((r) => r.Lam === Lam), n = (Lam) => RIB.check.find((r) => r.Lam === Lam && r.Re === 10);

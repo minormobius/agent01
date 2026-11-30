@@ -1,10 +1,10 @@
 # A hot wire in four dimensions
 
-*Draft 5, 2026-11-29. Audited in part: section 8 lists, result by result, what an independent auditor reproduced on 2026-11-27 and what is ours alone. Draft 5 rearranges draft 4 and changes no number; `REVIEW.md` has the history.*
+*Draft 6, 2026-11-30. Audited in part, twice: section 8 lists, result by result, what an independent auditor reproduced on 2026-11-27 and on 2026-11-29, and what is ours alone. Draft 6 applies the second audit's three findings and changes no computed number; `REVIEW.md` has the history.*
 
 ## Abstract
 
-A hot-wire anemometer reads a flow by the cooling of a heated wire. We ask what that instrument is in four spatial dimensions. One fact organises the answer: an endless body in a stream behaves as the ball it is across the stream, so a 4D wire is a sphere at each place along it, and the body that is our hot wire is a 4D ribbon. Two consequences are computed. The wire's wake has an instability that a sphere's cannot have, a steady ripple along the wire at a Reynolds number of 191, below the sphere's own first instability at 212. And the wire is a poor anemometer at low speed, because a sphere loses heat even to still fluid: across a pipe 200 diameters wide its reading changes 0.05% for each 1% of flow at a Reynolds number of 1, where a ribbon of the same metal manages 0.12%, held back in its turn by conduction into its rim. An independent audit reproduced the instability, the heat-loss check and the wire instrument; the ribbon has not been audited.
+A hot-wire anemometer reads a flow by the cooling of a heated wire. We ask what that instrument is in four spatial dimensions. One fact organises the answer: an endless body in a stream behaves as the ball it is across the stream, so a 4D wire is a sphere at each place along it, and the body that is our hot wire is a 4D ribbon. Two consequences are computed. The wire's wake has an instability that a sphere's cannot have, a steady ripple along the wire at a Reynolds number of 191, below the sphere's own first instability at 212. And the wire is a poor anemometer at low speed, because a sphere loses heat even to still fluid: across a pipe 200 diameters wide its reading changes 0.05% for each 1% of flow, averaged over Reynolds numbers from 0.5 to 1, where a thermal model of a ribbon of the same metal, heated by a prescribed law and held at a fixed mean temperature, gives 0.12%; it is held back in its turn by conduction into its rim. An independent audit reproduced the instability's growth rates, the heat-loss calculations and the two heat balances. The ribbon's electrical problem (contacts, current paths, what resistance is measured) is not posed here.
 
 ## 1. The question, and the rule that answers it
 
@@ -20,7 +20,7 @@ The two bodies differ most at low speed. A sphere in still fluid loses heat stea
 | at each station it is the flow past | a sphere | a cylinder (our hot wire) |
 | heat loss to still, unbounded fluid | Nusselt number 2 | none |
 | sensitivity of the bare heat loss at Re 1 | 0.09 | 0.31 |
-| sensitivity as a probe of one metal, pipe 200 across, Re 0.5 to 1 | 0.05 | 0.12 |
+| sensitivity as a probe of one metal (the ribbon: a thermal model, section 6), pipe 200 across, Re 0.5 to 1 | 0.05 | 0.12 |
 | the same, pipe 500 across | 0.05 | 0.21 |
 | what holds the probe back | the fluid's conduction (the floor of 2) | the metal's conduction, into the rim |
 | first instability of the uniform wake | a steady ripple along the wire, Re ≈ 191 | our cylinder's (not computed here) |
@@ -29,7 +29,7 @@ What the rule does not say is whether the flow stays the same all along the body
 
 **What has been done before.** Fluids have been taken to four dimensions: turbulence in a periodic box [SNTG] [GW] [BHC], a turbulent channel given a formal fourth coordinate, in which four-dimensional disturbances grow [N], thermal convection [PTS], and slow flow past a hypersphere [B2] [D]. Flow past a body at finite Reynolds number has been simulated too: Kawamura computed the flow round a four-dimensional sphere in a four-dimensional duct at Reynolds numbers of 100 and 3000 [Ka1], and round a hypercube at 40, 200 and 2000 [Ka2]. Those bodies are finite in every direction. What we add is the body that is endless in one direction, the instability of its wake along its length, and what the body's shape does to an anemometer; on those we found nothing. `PRIOR-ART.md` lists what was searched, and what the audit found that our search had missed.
 
-**Conventions.** Lengths are in body thicknesses (the wire's diameter, the ribbon's thickness). The Reynolds number Re is on that thickness and the undisturbed speed of the stream at the body; in a pipe, where the speed varies along the body, it is on the speed at the pipe's axis. The fluid is incompressible with constant properties and Prandtl number 0.7. The *reading* P is the current squared, made dimensionless, that holds a probe's resistance at 1.5 of its cold value. The *sensitivity* n is the percentage change in a reading, or in a heat loss, for each 1% of flow; King's law at high speed has n = 0.5. Probes are of one metal throughout, conducting 5700 times as well as the fluid.
+**Conventions.** Lengths are in body thicknesses (the wire's diameter, the ribbon's thickness). The Reynolds number Re is on that thickness and the undisturbed speed of the stream at the body; in a pipe, where the speed varies along the body, it is on the speed at the pipe's axis. The fluid is incompressible with constant properties and Prandtl number 0.7. For the wire, the *reading* P is the current squared, made dimensionless, that holds its resistance at 1.5 of its cold value. For the ribbon P is not a measured current: it is the amplitude of a prescribed heating law that holds the sheet's area-mean temperature rise at the same level (section 6), and we call it a reading only by analogy. The *sensitivity* n is the percentage change in a reading, or in a heat loss, for each 1% of flow; King's law at high speed has n = 0.5. Probes are of one metal throughout, conducting 5700 times as well as the fluid.
 
 ## 2. The wire's wake in a uniform stream
 
@@ -47,7 +47,7 @@ What the rule does not say is whether the flow stays the same all along the body
 | the audit's separate implementation, same kind of element | −0.0066 | −0.0019 | +0.0027 | +0.0073 | 190.8 |
 | ours: cubic elements, unstructured mesh in a rectangle | −0.0072 | −0.0025 | +0.0022 | +0.0067 | 191.1 |
 
-The three rows agree on the threshold to 0.2%. Section 8 says what each does and does not test, and gives the mesh and domain checks. The search for any other mode that might go first (m = 0 to 3, steady and oscillating) found none: just below the threshold, at Re 188, the next least stable mode after this one is the steady one-lobed mode at −0.0540, against −0.0069.
+The three rows agree on the threshold to 0.2%. Section 8 says what each does and does not test, and gives the mesh and domain checks. Our searches for any other mode that might go first (m = 0 to 3, shifts placed for steady and for oscillating modes) found no growing mode: just below the threshold, at Re 188, the largest growth rate returned is this mode's, −0.0069, and the largest for m = 1 is −0.0540. These are sampled searches, not a complete spectrum.
 
 The one-lobed mode, which is the sphere's, is also helped by the extra direction: its threshold falls from 212 to about 207, at a wavelength of 4 diameters.
 
@@ -145,13 +145,15 @@ a result of the audit (the operator is self-adjoint), which we confirmed against
 
 These profiles are stand-ins; we did not compute an entrance flow.
 
-## 6. The ribbon as an instrument
+## 6. The ribbon: a thermal model of the instrument
 
 **In principle.** An endless ribbon in an unbounded 4D stream is, per area, exactly our hot wire: King's law, no conduction floor, the cylinder's sensitivities of section 4. In n dimensions an endless body long in n − 3 directions has a sphere's floor and one long in n − 2 has none. But the absence of a floor needs the fluid to be unbounded: a cylinder inside a concentric cold boundary 200 diameters across has a Nusselt number of 2/ln 200 = 0.38 at rest. A pipe is not unbounded, so the ribbon has to be computed with the wall in.
 
-**The model.** Let the ribbon span a disc of the pipe, meeting the wall along a circle; it then has a rim and no free edges. At a distance s from the pipe's axis it sits in a plane where the wall is at ±H, H = √(R² − s²), and the undisturbed stream is plane Poiseuille flow of that half-height with centre speed 1 − s²/R². So each station of a ribbon is a cylinder on the centreline of a channel with cold walls (figure 6a). We solved that two-dimensional problem station by station and put the result into the sheet's energy balance, Λ (1/s)(sθ′)′ + P (1 + θ) − π Nu(s) θ = 0 with θ = 0 at the rim, heating taken uniform over the sheet. A ribbon's Λ is the conductivity ratio times π/4: 4500 for our metal.
+**The model.** Let the ribbon span a disc of the pipe, meeting the wall along a circle; it then has a rim and no free edges. At a distance s from the pipe's axis it sits in a plane where the wall is at ±H, H = √(R² − s²), and the undisturbed stream is plane Poiseuille flow of that half-height with centre speed 1 − s²/R². So each station of a ribbon is a cylinder on the centreline of a channel with cold walls (figure 6a). We solved that two-dimensional problem station by station and put the result into the sheet's energy balance, Λ (1/s)(sθ′)′ + P (1 + θ) − π Nu(s) θ = 0 with θ = 0 at the rim. A ribbon's Λ is the conductivity ratio times π/4: 4500 for our metal.
 
-**Result.** With the sensitivity taken from half each Reynolds number up to it:
+**What P means here.** The source P (1 + θ) is prescribed. It is what a current density that is the same everywhere would dissipate in a metal whose resistivity rises with temperature, and it is not uniform heating: where the sheet is hot it is heated more (at Re 1 in the pipe 200 across the audit finds θ = 0.96 on the axis, so the source there is 1.96 times its value at the cold rim). P is set so that the area mean of θ is 0.5. No contacts, no electric potential and no terminal resistance are in the model, so this is a thermal model of a ribbon probe and not yet an instrument: whether any arrangement of electrodes delivers this source, and what its terminals would read, is a separate problem that we did not pose. Every ribbon number below is conditional on this source law and this control variable.
+
+**Result.** With the sensitivity (of P, at fixed area-mean temperature) taken from half each Reynolds number up to it:
 
 | Re | 0.5 | 1 | 10 | 40 |
 |---|---|---|---|---|
@@ -164,7 +166,7 @@ These profiles are stand-ins; we did not compute an entrance flow.
 
 [[fig:5]]
 
-The ribbon is the sharper instrument at low speed: 2.9 times the wire's sensitivity at Re 0.5 in the narrower pipe and 5.4 times in the wider, falling to 1.1 and 1.3 times at Re 40 (figure 5). From Re 0.25 to 40 its reading rises by a factor of 2.6 and 3.9 in the two pipes, the wire's by 2.0 and 2.1.
+Under this heating law the ribbon model is the more sensitive at low speed: 2.9 times the wire's sensitivity at Re 0.5 in the narrower pipe and 5.4 times in the wider, falling to 1.1 and 1.3 times at Re 40 (figure 5). From Re 0.25 to 40 its reading rises by a factor of 2.6 and 3.9 in the two pipes, the wire's by 2.0 and 2.1.
 
 **Why it falls short of the cylinder.** It does not reach the bare cylinder's 0.31, and the reason is the mirror image of the wire's trouble. The ribbon's weak heat loss at low speed, which is what makes it sensitive, also makes it lose to conduction along itself: at Re 0.25 in the 200-wide pipe 69% of its heat goes into the rim, where the wire of the same length loses a fifth to the wall. So the wire is held back by the fluid's conduction and the ribbon by the metal's. The ribbon wants a pipe several hundred thicknesses across or a poorer conductor: with a tenth the conductivity, in the 500-wide pipe, n runs from 0.19 to 0.37 with 89% of the heat going to the stream.
 
@@ -172,7 +174,7 @@ The ribbon is the sharper instrument at low speed: 2.9 times the wire's sensitiv
 
 [[fig:6]]
 
-**What the model leaves out:** how a current is fed through a disc, and so what resistance is measured (we took the heating uniform); a ribbon narrower than the pipe, with free edges; the vortex street, which the symmetry we impose excludes and which begins near Re 47 for a free cylinder; and variation along the sheet, which the station picture ignores.
+**What the model leaves out:** the electrical problem, as said above; a ribbon narrower than the pipe, with free edges; the vortex street, which the symmetry we impose excludes and which begins near Re 47 for a free cylinder; and variation along the sheet, which the station picture ignores.
 
 ## 7. What four dimensions changes, and what it does not
 
@@ -182,25 +184,26 @@ Three things in this paper depend on the number of dimensions, and each comes fr
 - *The heat loss.* A wire's is a sphere's, with a floor of 2 that the stream adds to; a ribbon's is a cylinder's, with none. Hot-wire anemometry in our world works because our wire is the second kind of body. In four dimensions the wire is the first kind.
 - *The geometry of the pipe.* The mean speed is 2/5 of the centreline speed and a diameter averages 5/3 of the mean, so a probe along a diameter is further from reading the flow rate than ours is.
 
-Three things do not depend on it. Conduction to the supports limits the short wire here exactly as it does ours, by the same length √(Λ/πNu). The remedy, a long thin probe, is the same. And the trade that follows is the same in kind: whatever makes a probe lose little heat to a slow stream makes it lose more through its own metal, so the wire of four dimensions is blunt but well insulated from the wall, and the ribbon sharp but leaky at the rim. For the same metal the ribbon wins at Re 1 by a factor of 2.2 to 3.8, depending on the pipe; that is the practical content of the rule, and it is smaller than the rule alone suggests.
+Three things do not depend on it. Conduction to the supports limits the short wire here exactly as it does ours, by the same length √(Λ/πNu). The remedy, a long thin probe, is the same. And the trade that follows is the same in kind: whatever makes a probe lose little heat to a slow stream makes it lose more through its own metal, so the wire of four dimensions is blunt but well insulated from the wall, and the ribbon sharp but leaky at the rim. For the same metal the ribbon's thermal model wins at Re 1 by a factor of 2.2 to 3.8, depending on the pipe; that is the practical content of the rule, and it is smaller than the rule alone suggests.
 
 ## 8. How each result was checked
 
-The audit of 2026-11-27 was done by an independent auditor with their own implementations, working from `AUDIT.md`. "Ours" means this study's code only.
+The audits of 2026-11-27 and 2026-11-29 were done by an independent auditor with their own implementations, working from `AUDIT.md`. "Ours" means this study's code only. "Reproduced" is to the tolerances of that sheet, and where the auditor's code shares a method or an input with ours the row says so.
 
 | result | our own checks | the audit | what is still missing |
 |---|---|---|---|
 | The pipe's relations (section 3) | derived, and checked numerically | reproduced | Brenner's paper [B1] was not read beyond its title |
-| The sphere's drag, bubble and threshold at 212 (section 2) | against published values [F] [NA] | reproduced | |
-| The ripple's threshold, Re ≈ 191 | mesh 50 × 40: −0.0021 at Re 190 and +0.0202 at 200; finer: −0.0020, +0.0204; domain doubled: −0.0023, +0.0200. Cubic elements on an unstructured rectangle (25 diameters upstream and to the side, 50 downstream): crossing 191.1 with 20422 nodes, 191.0 with 29536, and the sphere's own mode still stable at 212 (−0.0022). A low-order element (linear with a bubble, one mesh): 192.6 | reproduced, crossing 190.8, real to rounding; same kind of element and outer boundary as ours, so it tests the equations and their assembly | a method that shares neither our code nor our finite-element library |
-| That it is the first mode | two searches: m = 0 to 3, β to 12; and at Re 188, 72 sets (18 values of β to 8, five frequencies to 2): next steady mode −0.0540, nothing oscillating above −0.1153 | not checked | an independent search |
+| The sphere's drag (section 2) | against published values [F] | reproduced | |
+| The sphere's bubble length and its threshold at 212 | against published values [F] [NA] [SF] | not independently rerun | an independent m = 1 eigenproblem |
+| The ripple's threshold, Re ≈ 191 | mesh 50 × 40: −0.0021 at Re 190 and +0.0202 at 200; finer: −0.0020, +0.0204; domain doubled: −0.0023, +0.0200. Cubic elements on an unstructured rectangle (25 diameters upstream and to the side, 50 downstream): crossing 191.1 with 20422 nodes, 191.0 with 29536, and the sphere's own mode still stable at 212 (−0.0022). A low-order element (linear with a bubble, one mesh): 192.6 | reproduced, crossing 190.8, real to rounding; same kind of element and outer boundary as ours, so it tests the equations and their assembly | a method that shares neither our code nor our finite-element library; the cubic-element runs were inspected by the second audit, not rerun |
+| That it is the first mode | two searches: m = 0 to 3, β to 12; and at Re 188, 72 sets (18 values of β to 8, five frequencies to 2): no growing mode returned; largest growth for m = 1, −0.0540 | not rerun. The second audit found that the saved search keeps only the least stable eigenvalue at each (m, β), so it cannot bound the oscillating modes, and that it does not record whether every shifted solve converged | a search that keeps every eigenvalue and each solve's outcome (`first4.py` now does; not yet rerun); an independent search |
 | The saturated ripple and its tilt near 209 | one code; the tilt calculation sees only the fastest mode | not rerun | where shedding begins; the state above 209 |
 | The bulge in the tube (section 3) | two codes that share only the equations agree on the model problem to 0.06 diameters at worst. Re 100 on 114 thousand tetrahedra against 62 thousand: bubble 0.792 against 0.785, Nusselt number 6.829 against 6.830, reading within 0.05% | not rerun | stability outside the imposed symmetries; the other Reynolds numbers on a second mesh; another tube radius |
 | The pulse | one run, coarse along the wire, no wall | not rerun | an observation only |
-| The sphere's heat loss (section 4) | three meshes, 0.02%; published values to 0.9%; the tube's code on a uniform stream gives 5.396 and 6.918 at Re 50 and 100, within 0.2% | reproduced | the published values were read at second hand [M]; whether they are for Prandtl number 0.7 or 0.72 is uncertain, and 0.8% rides on it |
-| The wire instrument (section 5) | the row-of-spheres picture against the tube runs, as quoted there | reproduced; the weighting formula is the audit's own | an entrance flow |
-| The cylinder's heat loss | against the measured law [CW], within 1.8% | not audited | [CW] read at first hand: its coefficients are quoted as usually given |
-| The ribbon instrument (section 6) | the station picture against the ribbon in the true tube, ten thicknesses across (where it blocks 15% of the pipe), Re 10, 20, 40: axis Nusselt numbers 1.97, 2.51, 3.27 against 1.89, 2.47, 3.27; reading 0.96 of the tube's at worst for Λ = 30, 0.994 for 300, 0.9992 for 3000. Fifteen across, Re 10: 1.90 against 1.86; 0.966, 0.993, 0.9990 | not audited | any tube run near the calibration's widths of 200 and 500; the gap for a poor conductor closes slowly with width (0.962 to 0.966), because the error sits in the outer stations |
+| The sphere's heat loss (section 4) | three meshes, 0.02%; published values to 0.9%; the tube's code on a uniform stream gives 5.396 and 6.918 at Re 50 and 100, within 0.2% | sampled values reproduced, on a finite domain | the published values were read at second hand [M]; whether they are for Prandtl number 0.7 or 0.72 is uncertain, and 0.8% rides on it |
+| The wire instrument (section 5) | the row-of-spheres picture against the tube runs, as quoted there | the heat balance reproduced, with our table of the sphere's Nusselt number as its input; the weighting formula is the audit's own | an entrance flow |
+| The cylinder's heat loss | against the measured law [CW], within 1.8% | reproduced to 0.004% at Re 0.25, 1, 10 and 40 by a separate implementation (the same element family and library, the same outer boundary) | a different method or a domain study; [CW] read at first hand: its coefficients are quoted as usually given |
+| The ribbon instrument (section 6) | the station picture against the ribbon in the true tube, ten thicknesses across (where it blocks 15% of the pipe), Re 10, 20, 40: axis Nusselt numbers 1.97, 2.51, 3.27 against 1.89, 2.47, 3.27; reading 0.96 of the tube's at worst for Λ = 30, 0.994 for 300, 0.9992 for 3000. Fifteen across, Re 10: 1.90 against 1.86; 0.966, 0.993, 0.9990 | six station problems reproduced within 0.2%; the sheet's heat balance reproduced by a different method (collocation) in all 32 cases to 0.0002%, given our station tables. The tube runs and the full station tables were not rerun | the electrical problem (section 6); any tube run near the calibration's widths of 200 and 500; the gap for a poor conductor closes slowly with width (0.962 to 0.966), because the error sits in the outer stations |
 | Novelty | a search of the open web, arXiv and three indexes | found Kawamura's two papers, which our search had missed | the paywalled literature, anything before 1980, textbooks' exercises |
 
 Two questions nobody has asked, and we did not answer. Where a 4D wire's wake begins to oscillate. And whether laminar 4D pipe flow survives to the pipe Reynolds numbers at which a wire of useful sensitivity would work (some thousands): our own pipe's laminar flow is linearly stable and gives way near 2000 only because it is disturbed [ABH].

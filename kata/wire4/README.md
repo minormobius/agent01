@@ -586,7 +586,7 @@ rim and the strip's for an isothermal slice. So the check supports the method at
 thicknesses across, which is the hardest case for it; it should improve with width, and that is not shown.
 
 **The energy balance** is section 11's on a sheet: Λ (1/s)(sθ′)′ + P(1 + θ) − π Nu(s) θ = 0, θ = 0 at the rim,
-Λ = (k_ribbon/k_fluid)·π/4, heating taken uniform per area. For the same metal a ribbon's Λ is 1.5 times a wire's.
+Λ = (k_ribbon/k_fluid)·π/4, with a prescribed source P(1 + θ) and P set by the area mean of θ: a thermal model, with no contacts, potential or terminal resistance in it (the recheck of 2026-11-29, F06; the source is 1.96 times stronger on the axis than at the rim at R = 100, Re 1). For the same metal a ribbon's Λ is 1.5 times a wire's.
 
 **The calibration.** Same metal as section 12's wire (Λ 3000 for the wire, 4500 for the ribbon), resistance held at
 1.5 of cold, Reynolds number on the thickness and the centreline speed. n is d ln P / d ln Re between neighbouring

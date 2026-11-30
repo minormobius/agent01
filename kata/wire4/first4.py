@@ -1,7 +1,9 @@
 """Is the rippled mode the FIRST to go? Just below its threshold, search every azimuthal wavenumber m = 0..3, a fine
 grid of wavenumbers along the wire, and shifts for steady and for oscillating modes, and record the least stable
-mode found at each (m, beta). The claim holds if nothing grows.
-    python first4.py Re [Nr=50] [Nt=40]   ->  data/first-<Re>.json   (~20 min)
+mode found at each (m, beta), the least stable steady and oscillating ones separately, every eigenvalue returned,
+and whether each shifted solve converged (the audit of 2026-11-29, F07: the winner alone cannot bound the
+oscillating modes). The claim holds if nothing grows; it is a sampled search, not a complete spectrum.
+    python first4.py Re [Nr=50] [Nt=40]   ->  data/first-<Re>.json   (~2.5 h)
 Rows near -0.13 to -0.17 that are the same for every m are the truncated domain's free-stream modes."""
 import sys, json, time, numpy as np
 from wake4 import Wake
@@ -11,12 +13,14 @@ W = Wake(Nr=Nr, Nt=Nt); g = None; rows = []; t0 = time.time()
 for R in sorted(set([1, 10, 40, 100, 150, Re])): g = W.base(R, g)
 for m in range(4):
     for beta in BETAS:
-        best = None
+        best = None; allv = []; ok = []
         for sh in SHIFTS:
             try: e = W.eig(g[0], g[1], Re, m, beta, shift=sh, k=6)
-            except Exception as ex: print("eig failed", m, beta, sh, ex); continue
+            except Exception as ex: print("eig failed", m, beta, sh, ex); ok.append(False); continue
+            ok.append(True); allv += [[float(v.real), float(v.imag)] for v in e]
             e = e[np.argsort(-e.real)][0]
             if best is None or e.real > best.real: best = e
-        rows.append(dict(m=m, beta=beta, growth=float(best.real), freq=float(abs(best.imag)))); print(f"Re {Re:g} m {m} beta {beta:<5} growth {best.real:+.4f} freq {abs(best.imag):.3f}  {time.time() - t0:.0f}s", flush=True)
+        st = [v[0] for v in allv if abs(v[1]) < 1e-6]; os_ = [v[0] for v in allv if abs(v[1]) >= 1e-6]
+        rows.append(dict(m=m, beta=beta, growth=float(best.real), freq=float(abs(best.imag)), steady=max(st) if st else None, osc=max(os_) if os_ else None, solved=ok, eigs=allv)); print(f"Re {Re:g} m {m} beta {beta:<5} growth {best.real:+.4f} freq {abs(best.imag):.3f}  {time.time() - t0:.0f}s", flush=True)
         json.dump(dict(Re=Re, Nr=Nr, Nt=Nt, betas=BETAS, shifts=[[s.real, s.imag] if isinstance(s, complex) else [s, 0] for s in SHIFTS], rows=rows), open(f"data/first-{Re:g}.json", "w"))
 print("largest growth found:", max(r["growth"] for r in rows))

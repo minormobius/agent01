@@ -2,8 +2,8 @@
 
 For an independent auditor with their own code and their own machine. Each item is a self-contained problem, the
 numbers we got, and the tolerance within which we would call it reproduced. Items are ordered by how much the paper
-leans on them. **A2 is the one that matters most**: it is the paper's headline, it rests on one code, and nothing
-outside this study checks it. A1 is its sanity check and has literature values. A4 and A5 are cheap (minutes).
+leans on them. **A2 is the one that matters most**: it is the paper's headline. The audit of 2026-11-27 reproduced it with a separate
+implementation of the same element family (see A2); a method that shares no code or library with ours is still wanted. A1 is its sanity check and has literature values. A4 and A5 are cheap (minutes).
 A6 and A7 are expensive and optional.
 
 This file is generated (`node kata/papers/w1/build.mjs` from `audit.src.md`): the numbers are read from the same
@@ -103,7 +103,9 @@ another domain.
 triangular mesh in a rectangle (25 D upstream and to the side, 50 D downstream), 20422 nodes a component:
 −0.0072, −0.0025, +0.0022, +0.0067, +0.0199 at Re 188 to 200, crossing 191.1; 29536 nodes:
 crossing 191.0. `first4.py` at Re 188 (m 0 to 3, 18 wavenumbers 0 to 8, shifts at frequencies 0, 0.35, 0.7,
-1.2, 2.0): least stable −0.0069 (m = 0, β = 2.5), then −0.0540 (m = 1, steady, β = 1.75).
+1.2, 2.0): largest growth returned −0.0069 (m = 0, β = 2.5); largest for m = 1, −0.0540 (steady, β = 1.75).
+The saved file holds only the least stable eigenvalue at each (m, β), so it gives no bound on oscillating modes
+(second audit, F07); `first4.py` now keeps every eigenvalue and each solve's outcome, and has not been rerun.
 Both are our code on the same library. Still wanted from an auditor: any method that shares neither.
 
 **A cheap independent route** that needs no eigen-solver: time-step the 4D equations for one Fourier mode in w
@@ -206,7 +208,7 @@ factor 8m(m + 2)/Re on the diameter and mean speed; Nusselt number for developed
 2(m + 4)(m + 6)/(5m + 12) (48/11 for m = 2). And the line average of the profile along a diameter is 2/3 of the
 centreline speed for every m, so it is (m + 2)/3 of the mean: 4/3 in our pipe, 5/3 in the 4D one.
 
-## A9. The cylinder (added after the audit of 2026-11-27; not audited)
+## A9. The cylinder (added after the audit of 2026-11-27; reproduced by the audit of 2026-11-29)
 
 **Problem.** Steady plane flow past a circular cylinder of diameter 1 in a uniform stream, symmetric about the
 stream's axis; and its heat loss as in A4, with Nu = (heat per length) / (π k ΔT). Outer boundary 200 D away.
@@ -219,7 +221,12 @@ At Re 40: C_D 1.500, recirculation length 2.24. Collis & Williams's measured law
 (0.24 + 0.56 Re^0.45) is within 1.8% of ours from Re 0.25 to 40. **Agreement:** Nu within 1% for Re ≥ 1; the
 low-Re values depend on the outer boundary (an 800 D domain lowers Nu by 0.8% at Re 0.1).
 
-## A10. The ribbon (added after the audit; not audited)
+## A10. The ribbon: a thermal model (added after the first audit; audited in part 2026-11-29)
+
+**Scope (second audit, F06).** P here is the amplitude of a prescribed source P(1 + θ) at a fixed area mean of θ,
+not a terminal current: there is no electrode geometry or potential solve. The audit of 2026-11-29 reproduced six
+station problems (within 0.2%) and all 32 rows of the heat balance (within 0.0002%, by collocation, from our
+station tables). It did not rerun the full station tables or the tube check.
 
 **The station problem.** A cylinder of diameter 1 on the centreline of a plane channel of half-height H, no-slip
 cold walls, inflow U₀ (1 − y²/H²), T = 1 on the cylinder and 0 on the walls and at inflow; steady, symmetric about
