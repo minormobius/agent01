@@ -9163,6 +9163,16 @@
    "discovered": true
   },
   {
+   "id": "judgment/synthesis",
+   "name": "synthesis",
+   "url": "https://judge.mino.mobi/synthesis/",
+   "cat": "data",
+   "commits": 0,
+   "age": "hot",
+   "parent": "judgment",
+   "discovered": true
+  },
+  {
    "id": "judgment/testbed",
    "name": "testbed",
    "url": "https://judge.mino.mobi/testbed/",
