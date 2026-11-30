@@ -613,6 +613,18 @@ for games, and this is a modelling programme with publications to come. The game
   4.0 M_Ch Z 0.02; no stop). 6 of 26 ended (s 1.5152 1.0 M_Ch at Z 0.1 reached 200 Gyr at Xc 0.38); the rest at Xc 0.05–0.29.
   Time to half the central hydrogen against gen 1: Z 0.02 ×2.6–3.6 (0.97–2.5 M_Ch), ×1.7 at 4.0; Z 0.1 ×3.6–8.2 (2.5 → 1.25
   M_Ch), ×1.7 at 4.0. evolve4-29c resumes the 20.
+  **evolve4-29 leg 3 (evolve4-29c, collected 2026-11-30 08:40Z).** The container had been reset and the scratch tools lost, so
+  they now live in the repo: `atom/tools/ladder/legsum.mjs <dir>` (a leg per star), `requeue.mjs <full queue> <dir> <suffix>
+  <run> "<why>"` (unfinished = no finished file, or a checkpoint further than it), `gen2cmp.mjs <gen-1 dir> <gen-2 dir>`
+  (age at a quarter, half and all of the central hydrogen, gen 2 over gen 1), and `evolve4-29.json`, the full queue as first
+  pushed. Gen-1 Ledoux tracks for the comparison come from atom4-data's history (newest commit holding each file,
+  `git fetch --depth=60 origin atom4-data`): only the latest run's files sit at its tip. 10 of 26 ended. **First whole lives:**
+  s 1.55 0.97 M_Ch at Z 0.02 174 Gyr against gen 1's 50.9 (×3.4), 1.25 M_Ch 52.4 against 14.3 (×3.7). Two late stops, both
+  with the stirred core already off and the centre burning out radiatively (steps shrinking to nothing): s 1.5152 1.25 M_Ch
+  Z 0.02 at Xc 0.068 (47.17 Gyr; the s 1.5152 family's switch-off point) and s 1.55 2.5 Z 0.02 at Xc 0.164 (1.394 Gyr; its
+  checkpoint does not re-solve, residual 1.1, as gen 1's twin's did at Xc 0.054): lower bounds. Book excursions in two
+  stars where cores regrow (s 1.55 2.0 Z 0.02 31% and 4.0 Z 0.02 110%, three models each), under the bar. evolve4-29d
+  resumes 16.
   **The liquid drop, checked (PI, 2026-11-22: "liquid drop first, let's get somewhere defensible there"):**
   `fusion/tools/dropcheck.mjs <mass_1.mas20>` → `papers/p2/data/dropcheck.json` (AME2020 from
   www-nds.iaea.org/amdc/ame2020/mass_1.mas20.txt; measured values only). It builds drops with nuclei.mjs bake's own
