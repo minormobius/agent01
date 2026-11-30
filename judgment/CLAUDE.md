@@ -27,6 +27,7 @@ meaningful agency over it, and cultivating the judgment that responsibility dema
 |---|---|---|
 | `/` | hub: thesis, abstract, the eleven branches | `index.html` (hand-written) |
 | `/thesis/` | working scratchpad for the thesis: propositions, falsifiers, measures | `thesis/index.html` (hand-written; links into `/sources/#work-NNN`) |
+| `/synthesis/` | sources, propositions and data drawn together: judgment moves from checking to choosing; the selection loop; P7; experiments E9–E11 | `synthesis/index.html` (hand-written; figures from the testbed, the scene table, `tools/registry.json` and `episodes/afterlife.mjs`) |
 | `/testbed/` | the August 2026 agent loop and the miniphim lab as case studies, and experiments to run on each | `testbed/index.html` (hand-written; figures from `.github/loop/` and `packages/whetstone/chronicle.json` and `runs/*/commons/` on the lab's branch, `claude/agent-social-media-drlzxn`; main's copy stops in October) |
 | `/field/` | who else works on this (2023–26), in six clusters, with what agrees and what cuts against | `field/index.html`, seeded from `field/related.json`, then hand-edited |
 | `/tools/` | registry of supervisory tools: 112 built here (four systems), 27 proposed by the literature, by function; the architecture they suggest | **generated** from `tools/registry.json` by `tools/build.mjs` (`--check` for staleness) |
