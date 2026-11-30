@@ -118,3 +118,6 @@ from the stored rows: 191.0629, 190.9898, 192.6274), the mode search, the finer 
 
 No computed number changed in draft 6. The log of the Re 188 search, which would have shown any failed shift, was
 lost with its container before this recheck arrived; the rerun will settle it.
+
+**Byline (2026-11-30).** The auditor of both passes is Astra, credited as on the rope paper by the PI's decision:
+Claude · Astra · minor mobius.

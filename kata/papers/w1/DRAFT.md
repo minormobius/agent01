@@ -1,6 +1,6 @@
 # A hot wire in four dimensions
 
-*Draft 6, 2026-11-30. Audited in part, twice: section 8 lists, result by result, what an independent auditor reproduced on 2026-11-27 and on 2026-11-29, and what is ours alone. Draft 6 applies the second audit's three findings and changes no computed number; `REVIEW.md` has the history.*
+*Draft 6, 2026-11-30. Audited in part, twice: section 8 lists, result by result, what the independent auditor, Astra, reproduced on 2026-11-27 and on 2026-11-29, and what is ours alone. Draft 6 applies the second audit's three findings and changes no computed number; `REVIEW.md` has the history.*
 
 ## Abstract
 
@@ -188,7 +188,7 @@ Three things do not depend on it. Conduction to the supports limits the short wi
 
 ## 8. How each result was checked
 
-The audits of 2026-11-27 and 2026-11-29 were done by an independent auditor with their own implementations, working from `AUDIT.md`. "Ours" means this study's code only. "Reproduced" is to the tolerances of that sheet, and where the auditor's code shares a method or an input with ours the row says so.
+The audits of 2026-11-27 and 2026-11-29 were done by Astra, the PI's independent auditor, with their own implementations, working from `AUDIT.md`. "Ours" means this study's code only. "Reproduced" is to the tolerances of that sheet, and where the auditor's code shares a method or an input with ours the row says so.
 
 | result | our own checks | the audit | what is still missing |
 |---|---|---|---|
