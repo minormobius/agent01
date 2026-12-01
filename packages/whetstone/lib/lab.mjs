@@ -605,7 +605,13 @@ export async function runLab({
     };
     const dirs = prep({ id: 'wake' }, { extra: files });
     const boardWas = C['BOARD.md'], shelfWas = shelfOf(C), oldBrief = C[`wakes/${slot.id}/BRIEF.md`] || '';
-    const sess = await session(soul, P.wake(soul.name, others(soul), { slot, date, extra, net, models: !!sessionEnv.MINIPHIM_MODELS_URL }), { kind: 'wake', trial: slot.id }, dirs);
+    const sess = await session(soul, P.wake(soul.name, others(soul), { slot, date, extra, net, models: !!sessionEnv.MINIPHIM_MODELS_URL, minutes: (wake && wake.minutes) || 40 }), { kind: 'wake', trial: slot.id }, dirs);
+    // Cut off at the limit with no LOG line: one short closing turn, same part, same folder.
+    let closing = null;
+    if (sess.stop === 'timeout' && !WK.takeLog(C['wakes/LOG.jsonl'], readTree(dirs.work)['wakes/LOG.jsonl'], { date, slot, part: soul.key }).lines.length) {
+      log(`wake: ${slot.id} reached its time limit with no LOG line; a closing turn`);
+      closing = await session(soul, P.wakeClose(soul.name, { slot, date }), { kind: 'wake', trial: `${slot.id} close` }, dirs);
+    }
     const after = readTree(dirs.work);
     const whys = [];
     // The board: the wake's edits to its view, put back into the whole board in place.
@@ -635,7 +641,7 @@ export async function runLab({
     else appendLog({ date, slot: slot.id, part: soul.key, ...(extra ? { extra: true } : {}), trigger, lab: `the session wrote no LOG line${sess.stop ? ` (it stopped: ${String(sess.stop).slice(0, 80)})` : ''}` });
     wakeRefuse(soul.key, slot.id, whys);
     const rm = recordRemoval(soul, 'wake', boardWas, C['BOARD.md'], shelfWas, C);
-    const rec = { kind: 'wake', trial: slot.id, soul: soul.key, extra, trigger, ...sess, log: lg.lines, refused: whys, drafts: kept.drafts, approvals: kept.approvals, removed: rm?.id || null,
+    const rec = { kind: 'wake', trial: slot.id, soul: soul.key, extra, trigger, ...sess, closing: closing ? { stop: closing.stop, output: closing.output } : null, log: lg.lines, refused: whys, drafts: kept.drafts, approvals: kept.approvals, removed: rm?.id || null,
       changed: changedFiles(dirs).filter((f) => !/^(ledger|archive|engines|refs|council\/past)\//.test(f)) };
     records.push(rec);
     return rec;

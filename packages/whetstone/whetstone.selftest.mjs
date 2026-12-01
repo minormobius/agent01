@@ -1092,6 +1092,26 @@ await t('wakes: the log takes one appended line for this wake, strips checked, s
     assert.ok(C['wakes/LOG.jsonl'].startsWith('{"date":"2026-11-24"'), 'earlier lines are kept as they were');
     assert.match(C['wakes/refused.jsonl'], /Scope line changed/); assert.match(C['wakes/refused.jsonl'], /edited, not appended/);
   });
+  await t('a wake cut off at its time limit with no LOG line gets a closing turn that writes it', async () => {
+    const c = seedCommons(); c['wakes/2-rhizome/BRIEF.md'] = 'Scope: open rhizome questions.\n\nToday: item 1.\n';
+    const prompts = [];
+    const call = async (req) => {
+      if (req.meta?.kind !== 'wake') return { text: 'ok', cost: 0, rate: [], trace: [], turns: 0, stop: null };
+      prompts.push(req.prompt);
+      if (/close of the/.test(req.prompt)) {
+        const lp = join(req.cwd, 'wakes/LOG.jsonl'); writeFileSync(lp, (existsSync(lp) ? readFileSync(lp, 'utf8') : '') + '{"slot":"2-rhizome","outcome":"good","pointer":"research/rhizome/s10-fresh/ (n=7)"}\n');
+        writeFileSync(join(req.cwd, 'wakes/2-rhizome/BRIEF.md'), 'Scope: open rhizome questions.\n\nToday: finish seeds 8-10.\n');
+        return { text: 'logged', cost: 0, rate: [], trace: [], turns: 1, stop: null };
+      }
+      return { text: '', cost: 0, rate: [], trace: [], turns: 9, stop: 'timeout' };
+    };
+    const res = await runLab({ souls, bank, call, kinds: ['wake'], seed: 1, work, custodian: mozzie, commons: c, wake: { date: '2026-12-01', minutes: 40 } });
+    assert.match(prompts[0], /about 40 minutes/, 'the wake is told its time');
+    assert.equal(prompts.length, 2, "one closing turn");
+    const line = JSON.parse(res.commons['wakes/LOG.jsonl'].trim());
+    assert.equal(line.outcome, 'good'); assert.equal(line.part, 'modulo');
+    assert.match(res.commons['wakes/2-rhizome/BRIEF.md'], /finish seeds 8-10/);
+  });
   await t('a blocked brief hands its day to the computed receiver, logged for both', async () => {
     const c = seedCommons();
     c['wakes/1-kit/BRIEF.md'] = 'Scope: the kit.\n\nBlocked: add.mjs needs the operator\'s email token\n';

@@ -174,7 +174,7 @@ if (commons) {
 }
 // The wakes' schedule (town-day.json `wake`), and this run's wake if it is one.
 const townDayCfg = (() => { try { return JSON.parse(readFileSync(join(HERE, 'town-day.json'), 'utf8')); } catch { return {}; } })();
-const wake = { date: opt.wake_date ? String(opt.wake_date) : new Date().toISOString().slice(0, 10), slot: opt.wake_slot || null, trigger: opt.trigger || 'clock', cfg: townDayCfg.wake || null };
+const wake = { date: opt.wake_date ? String(opt.wake_date) : new Date().toISOString().slice(0, 10), slot: opt.wake_slot || null, trigger: opt.trigger || 'clock', cfg: townDayCfg.wake || null, minutes: Number(opt.work_timeout_min || 20) };
 const boardFrom = commonsFrom || earlier.find((d) => existsSync(join(runsDir, d, 'board.md')));
 const board = !commons && boardFrom ? readFileSync(join(runsDir, boardFrom, 'board.md'), 'utf8') : null;
 
