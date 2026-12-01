@@ -93,7 +93,7 @@ function run(ladder, o, keepTrack = false, classes = [{ Z: 0 }]) {
       return { t: +t.toFixed(2), gas: +gas.toFixed(4), X: +((el[1] ?? 0) / gas).toFixed(4), Y: +((el[2] ?? 0) / gas).toFixed(4), Z: +Z.toExponential(3),
         groups: Object.fromEntries(Object.entries(grp).map(([k, v]) => [k, +(mz > 0 ? v : 0).toFixed(4)])), light }; };
     if (KEEP.some((k) => Math.abs(t - k) < DT / 2)) rows.push(snap());
-    if (keepTrack && n % 25 === 0) track.push({ t: +t.toFixed(2), Z: +Z.toExponential(3), gas: +gas.toFixed(4) });
+    if (keepTrack && n % 25 === 0) track.push({ t: +t.toFixed(2), Z: +Z.toExponential(3), gas: +gas.toPrecision(4) });
   }
   return { rows, edge, ...(keepTrack ? { track } : {}) };
 }

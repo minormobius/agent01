@@ -309,7 +309,40 @@ function galaxyNumbers() {
     gxLives: pct(livesMove), gxBandShare: prg(g10(near, "band")), gxRock: prg(g10(near, "rock")), gxLight: prg(g10(near, "light")), gxLightB: prg(g10(mid, "light")),
     gxLightBel: lightEl.length > 1 ? `elements ${lightEl[0]}–${lightEl.at(-1)}` : `element ${lightEl[0]}`, gxLightC: prg(g10(s17, "light")),
     gxY0: Y0.toFixed(3), gxY10: r10.Y.toFixed(3), gxZ10a: sg(r10.Z), gxDYDZ: `${((r10.Y - Y0) / +r10.Z).toFixed(2)}`.replace("-", "−"),
-    gxEdgeMid: rg(e01(near)), gxEdge: rg(all), gxEdgeB: rg(e01(mid)), gxEdgeC: `${c17} of the ${s17[0].runs.length}`, gxRuns: String(nr[0]) };
+    gxEdgeMid: rg(e01(near)), gxEdge: rg(all), gxEdgeB: rg(e01(mid)), gxEdgeC: `${c17} of the ${s17[0].runs.length}`, gxRuns: String(nr[0]), ...galaxyV2Numbers(D, near, at, sg, rg) };
+}
+/* section 5's second half: the gas's own metals slowing its stars (data/gen2lives.json, data/galaxy4-gen2.json), the gas by
+   element against the Sun (compare/data.js, figure 6) and why its middle is empty (the trusted drop in data/dropcheck.json,
+   data/nse4.json); gates hold the text's claims */
+function galaxyV2Numbers(D, near, at, sg, rg) {
+  const L2 = J("gen2lives.json"), D2 = J("galaxy4-gen2.json"), pct = (v) => `${Math.round(100 * v)}%`;
+  // a range of shares as "a–b%" (one value when both ends agree); d: significant digits, else whole per cent
+  const prange = (vs, d) => { const f = (v) => String(d ? Number((100 * v).toPrecision(d)) : Math.round(100 * v)), a = f(Math.min(...vs)), b = f(Math.max(...vs)); return a === b ? `${a}%` : `${a}–${b}%`; };
+  const rs = (Z) => Object.values(L2.strengths).flatMap((x) => x[String(Z)].filter((r) => r.r != null).map((r) => r.r)), rgx = (v) => `${Math.min(...v).toFixed(1)}–${Math.max(...v).toFixed(1)}`;
+  if ([...rs(0.02), ...rs(0.1)].some((r) => r < 1)) throw new Error("gen2lives: a second-generation star burns faster than the first: the text says slower");
+  if (!(L2.check.worst < 0.15)) throw new Error(`gen2lives: the half ratio misses the whole-life ratio by ${L2.check.worst}: the text says it carries it`);
+  const n2 = D2.strengths.filter((x) => x.s <= 1.55), m1 = (t) => near.map((x) => at(x, t)), m2 = (t) => n2.map((x) => at(x, t));
+  const less = [5, 10].flatMap((t) => m1(t).map((r, i) => 1 - (+m2(t)[i].Z * m2(t)[i].gas) / (+r.Z * r.gas)));
+  if (m2(10).some((r, i) => +r.Z >= +m1(10)[i].Z) || less.some((v) => v <= 0)) throw new Error("galaxy4-gen2: the text says the slower galaxy holds less metal early");
+  if (m2(30).some((r, i) => +r.Z <= +m1(30)[i].Z)) throw new Error("galaxy4-gen2: the text says the slower galaxy's share is higher late");
+  if (m1(20).some((r) => r.gas > 0.05)) throw new Error("galaxy4: the text says the gas is a few per cent of the start by 20 Gyr");
+  const e01 = (g) => g.map((x) => x.middle.edge["0.1"]); if ([...e01(near), ...e01(n2)].some((v) => v == null)) throw new Error("galaxy4: the text says the gas reaches 10% at the middle choice");
+  // the gas by element at 10 Gyr, s 1.5152, the middle choice: the empty stretch (figure 6)
+  const CM = JSON.parse(readFileSync(path.join(here, "../../compare/data.js"), "utf8").replace(/^[\s\S]*?export const COMPARE = /, "").replace(/;\s*$/, ""));
+  const x10 = CM.four.find((x) => x.s === 1.5152).ages.find((a) => a.t === 10).x, zs = x10.filter(([z, v]) => z > 2 && v > 1e-10).map(([z]) => z), lo = Math.max(...zs.filter((z) => z < 100)) + 1, hi = Math.min(...zs.filter((z) => z >= 100)) - 1;
+  if (!(hi - lo > 50)) throw new Error("compare: the gas's empty middle is no longer wide: rewrite section 5's figure 6 text");
+  // the trusted drop: binding per nucleon along the most bound charge, and where fission opens on the stable line
+  const c = J("dropcheck.json").four.find((x) => x.force === "MN" && x.s === 1.5152 && x.b === 1.4).coeff, Bd = (A, Z) => c.av * A - c.as * A ** 0.75 - (c.ac * Z * (Z - 1)) / A ** 0.25 - (c.aa * (A - 2 * Z) ** 2) / A;
+  const bpn = (A) => { let b = -1e9; for (let Z = 1; Z < A; Z++) b = Math.max(b, Bd(A, Z)); return (b / A).toFixed(1); }, stable = (A) => { let z = 1, b = -1e9; for (let Z = 1; Z < A; Z++) { const v = Bd(A, Z) + 0.782 * Z; if (v > b) { b = v; z = Z; } } return z; };
+  let fiss = null; for (let A = 100; A < 1400 && fiss == null; A += 2) { const Z = stable(A); if (Z % 2 === 0 && 2 * Bd(A / 2, Z / 2) - Bd(A, Z) > 0) fiss = Z; }
+  if (!(+bpn(100) < +bpn(274))) throw new Error("dropcheck: binding per nucleon no longer rises to the band: rewrite section 5's middle");
+  if (!(fiss > 200)) throw new Error("dropcheck: fission opens below element 200: the text says the band's nuclei don't split");
+  const nseLow = Math.min(...Object.keys(J("nse4.json").preDecay).map(Number));
+  return { g2r02: rgx(rs(0.02)), g2r10: rgx(rs(0.1)), g2chk: pct(L2.check.worst), g2chkN: String(L2.check.pairs),
+    gx2Z10: rg(m2(10).map((r) => +r.Z)), gx2Less: prange(less), gx2Edge01: rg(e01(n2)), gxEdge01: rg(e01(near)),
+    gx2Z30: rg(m2(30).map((r) => +r.Z)), gxZ30: rg(m1(30).map((r) => +r.Z)), gxGas20: prange(m1(20).map((r) => r.gas), 2), gxGas30: prange(m1(30).map((r) => r.gas), 2),
+    gx2Band30: prange(m2(30).map((r) => r.groups.band)), gxBand30: prange(m1(30).map((r) => r.groups.band)),
+    gxGapLo: String(lo), gxGapHi: String(hi), bpn56: bpn(56), bpn100: bpn(100), bpn274: bpn(274), nseLowest: String(nseLow), fissionZ: String(Math.round(fiss / 5) * 5) };
 }
 function bracketNumbers() {
   const B = J("bracket4.json"), both = B.stars.filter((x) => x.vsSchwarzschild != null), close = both.filter((x) => Math.abs(x.vsSchwarzschild) <= 0.02), held = both.filter((x) => Math.abs(x.vsSchwarzschild) > 0.02);
@@ -356,6 +389,7 @@ const PCHECKS = {
   nseBandAfter: () => { const r = J("nse4.json").runs; return `${Math.min(...r.map((x) => x.afterDecay.band80[0]))}–${Math.max(...r.map((x) => x.afterDecay.band80[1]))}`; },
   egravOurs: () => { const o = J("egrav.json").ours; return `${o.sun.maxAbsPct.toPrecision(2)}/${o.m2.maxAbsPct.toPrecision(2)}`; },
   bracketMoved: () => { const b = J("bracket4.json").stars.filter((x) => x.vsSchwarzschild != null); return `${b.filter((x) => Math.abs(x.vsSchwarzschild) > 0.02).length}/${b.length}`; },
+  galaxyV2Z10: () => { const z = J("galaxy4-gen2.json").strengths.filter((x) => x.s <= 1.55).map((x) => +x.middle.rows.find((r) => r.t === 10).Z), r = (v) => String(Number(v.toPrecision(2))); return `${r(Math.min(...z))}–${r(Math.max(...z))}`; },
   galaxyZ3: () => { const z = J("galaxy4.json").strengths.filter((x) => x.s <= 1.55).map((x) => +x.middle.rows.find((r) => r.t === 3).Z), r = (v) => String(Number(v.toPrecision(2))); return `${r(Math.min(...z))}–${r(Math.max(...z))}`; },
   ages4Half: () => { const S = J("ages4.json").summary; return `${S.halfMin.toFixed(1)}–${S.halfMax.toFixed(0)}`; },
   opalSunRho: () => J("mistcheck.json").sets.opal.sun457.rhoc,
@@ -411,7 +445,7 @@ function page(name, md) {
   // say how far each source has been checked, as paper 1 does: a source checked only as another cites it is marked
   for (const r of JSON.parse(readFileSync(path.join(here, "refs.json"), "utf8")).refs.filter((x) => x.status === "secondary"))
     body = body.replace(new RegExp(`(<div id="ref-${r.key}"[^>]*>[\\s\\S]*?)(</div>)`), `$1 <em class="unchecked">(Checked as ${r.via.replace(/ \(.*$/, "")} cites it; the chapter itself is not online.)</em>$2`);
-  const title = (md.match(/^# (.+)$/m) || [, name])[1];
+  const title = (md.match(/^# (.+)$/m) || [, name])[1].replace(/\s*\{[^}]*\}\s*$/, "");
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -429,13 +463,27 @@ function page(name, md) {
 <div class="p-body single">
 ${body}
 </div>
-<div class="p-source">Generated from <code>papers/p2/text/${name}</code>: every number in it is read by <code>build.mjs</code> from the computed data or the solvers, so this text says what the code does.</div>
+<div class="p-source">Generated from <code>papers/p2/text/${name === "paper.md" ? "*.md" : name}</code>: every number in it is read by <code>build.mjs</code> from the computed data or the solvers, so this text says what the code does.</div>
 </article>
 </body>
 </html>
 `;
 }
 
+/* the paper as one reading draft (PI, 2026-12-01: "let's write it up"): the abstract, sections 1–6 in order (intro, windows,
+   lifetimes, ageing, abundances, discussion) under one title and byline, each section's own headings demoted a level and
+   anchored; the methods page and supplement S1 stay their own pages, linked at the end. Built from the filled drafts. */
+const PAPER = ["intro.md", "windows.md", "lifetimes.md", "ageing.md", "abundances.md", "discussion.md"];
+export const TITLE2 = "Choosing the nuclear and gravitational laws for four dimensions: how its stars burn and what they make";
+function assemblePaper(filled) {
+  const clean = (md) => md.replace(/<!--[\s\S]*?-->\n?/g, "").trim();
+  const sec = (md, n) => clean(md).replace(/^# (.+)$/m, `## ${n} · $1 {#sec-${n}}`).split("\n").map((l, i) => (i > 0 && /^##+ /.test(l) ? `#${l}` : l)).join("\n");
+  const abs = clean(filled.get("abstract.md")).replace(/^# Abstract\s*/, "");
+  return [`<!-- Generated by papers/p2/build.mjs from text/*.md: the paper, abstract to section 6. Methods and supplement S1 are their own pages. -->`,
+    `# ${TITLE2} {.p-title}`, "", "::: p-authors\nClaude · Astra · minor mobius\n:::", "", "::: p-affils\nfour.mino.mobi\n:::", "",
+    "## Abstract {.unnumbered}", "", abs, "", ...PAPER.map((f, i) => sec(filled.get(f), i + 1) + "\n"),
+    "## Methods and supplement {.unnumbered}", "", "How each link of the chain is modelled, with its checks on our world, its code and what it leaves out, is [how the stars are modelled](methods.html). Every stage that changed a result, checked one or replaced a convention, with its runs and what it moved, is [supplement S1](stages.html). Where the work stands, in one page, is [the status page](status.html).", ""].join("\n");
+}
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const t = numbers(); mkdirSync(DRAFT, { recursive: true }); const stale = [], refs = references(), keys = new Set(refs.map((r) => r.id));
   if (!process.argv.includes("--check")) writeFileSync(CSL, JSON.stringify(refs, null, 1));
@@ -443,5 +491,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const name of sections()) { const md = fill(readFileSync(path.join(TEXT, name), "utf8"), t), out = path.join(DRAFT, name), html = out.replace(/\.md$/, ".html");
     if (process.argv.includes("--check")) { const ok = existsSync(out) && readFileSync(out, "utf8") === md && existsSync(html) && readFileSync(html, "utf8").includes(stamp(name, md)); if (!ok) stale.push(name); continue; }
     writeFileSync(out, md); writeFileSync(html, page(name, md)); console.log(`wrote draft/${name} and .html`); }
+  { const filled = new Map(sections().map((n) => [n, fill(readFileSync(path.join(TEXT, n), "utf8"), t)])), md = assemblePaper(filled), out = path.join(DRAFT, "paper.md"), html = out.replace(/\.md$/, ".html");
+    if (process.argv.includes("--check")) { if (!(existsSync(out) && readFileSync(out, "utf8") === md && existsSync(html) && readFileSync(html, "utf8").includes(stamp("paper.md", md)))) stale.push("paper.md"); }
+    else { writeFileSync(out, md); writeFileSync(html, page("paper.md", md)); console.log("wrote draft/paper.md and .html (the reading draft)"); } }
   if (process.argv.includes("--check")) { if (stale.length) { console.error(`papers/p2 drafts stale: ${stale.join(", ")} (node four/papers/p2/build.mjs)`); process.exit(1); } console.log("papers/p2 drafts current"); }
 }

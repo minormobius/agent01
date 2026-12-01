@@ -1,4 +1,4 @@
-# Stars that age: our Sun first
+# Stars that age: our Sun first, then four dimensions
 
 <!-- Paper 2, section 4 (draft): ageing a star, checked on our own Sun before four-dimensional stars are aged the same
      way. Every double-braced token is read by build.mjs from data/evolvecheck.json (fusion/tools/suncheck.mjs); write
@@ -43,12 +43,24 @@ difference that accounts for would need a reference model without it, which thes
 temperature and density of the settled zero-age star (0.1 Gyr, {{setTc}} MK), fresh gas would take {{clockSet}} Gyr,
 a factor of {{clockSetR}}. Section 3 took {{clockS3R}}, from a zero-age Sun built under a simpler burning law. The
 factor depends on what counts as zero age. The run's very first star, before its helium-3 and carbon-12 have come
-into balance, sits at {{freshTc}} MK and would take {{clockFresh}} Gyr, a factor of only {{clockFreshR}}. Ageing the four-dimensional analogues themselves removes the convention. They are aged on this machinery with the
+into balance, sits at {{freshTc}} MK and would take {{clockFresh}} Gyr, a factor of only {{clockFreshR}}.
+
+## 4.2 Results in four dimensions
+
+**The aged lives.** Ageing the four-dimensional analogues themselves removes the convention. They are aged on this machinery with the
 charge law's plasma (screening under the pinned $1/r$ and the lens vacuum's cutoff on light), the energy of contraction
-in the structure (4.2.5) and the edge of each stirred core set by Ledoux's criterion (4.2.6). Of the {{a4grid}} Sun
+in the structure (4.3.5) and the edge of each stirred core set by Ledoux's criterion (4.3.6). Of the {{a4grid}} Sun
 analogues section 3 found, {{a4n}} burn half their central hydrogen, in {{a4min}}–{{a4max}} Gyr: {{a4rlo}}–{{a4rhi}}
 times the 4.6 Gyr section 3 gave them.{{a4rest}} From G = 10⁻¹⁴ to 10⁻²⁰ the slowest sit at the strength nearest ours,
 s = 1.5152: {{a4s15}} Gyr.
+
+![**Figure 3. The four-dimensional Sun analogues, aged.** For each strength of the nucleon force (horizontal) and each
+gravity (a line per $G$, in multiples of ours), the time the centre takes to burn half its hydrogen, on Ledoux's edge
+for the stirred core. Each point is shaded by how much of the star is past helium when its run ends. A dashed ring marks
+a run that stops where its stirred core switches off, a lower bound; the lowest stops just short of half its hydrogen.
+A small diamond on a stem gives the same star on Schwarzschild's edge where the two differ by more than 2%: the gap is
+where a core that shrank grows back into the hydrogen-richer layers it left (the edge of a stirred core, below). The
+dashed line is the 4.6 Gyr section 3's convention gave every analogue.](../figures/ages.svg)
 
 **Where the stirred core switches off.** At that strength {{a4nStall}} analogues stop at the same point in the core's
 chemistry, at G = {{a4stGs}}. The centre has burnt all its helium and holds, by mass, hydrogen {{a4cH}}, pxygen
@@ -116,8 +128,8 @@ this world's iron or the rock row (elements 13–23), by how far the core expand
 mass ladders at G = 10^−17^ hold {{yN}} stars at {{yNs}} strengths. Of the {{yShort}} that die within 30 Gyr,
 {{yReached}} reached central hydrogen 10⁻³; the other {{yCarried}} stopped or were cut with at most {{yXcMax}} of it left,
 and their lives are carried on at their last rate (most of them at s = 1.5152, where a stirred core switched off, so
-their processed cores are lower bounds too). At $g$ = 1.25 the lightest star that explodes (figure 3a) is {{yExA}} M~Ch~ at
-s ≤ 1.55, {{yExB}} at 1.6–1.65 and {{yExC}} at 1.7. The net yield $p$ (figure 3b), the elements past helium returned per unit of
+their processed cores are lower bounds too). At $g$ = 1.25 the lightest star that explodes (figure 4a) is {{yExA}} M~Ch~ at
+s ≤ 1.55, {{yExB}} at 1.6–1.65 and {{yExC}} at 1.7. The net yield $p$ (figure 4b), the elements past helium returned per unit of
 mass locked away in remnants and in stars still burning, taken over a mass function $m^{-\alpha}$ (α = {{mAlphas}})
 from 0.25 to 2.5 M~Ch~ for the stars that die within {{mTgs}} Gyr, is {{yPA}} at s ≤ 1.55, {{yPB}} at 1.6–1.65,
 {{yPC}} at 1.7 and {{yPD}} at 1.8. Most of that band comes from $g$, which sets which masses explode. What comes
@@ -140,7 +152,7 @@ least certain reach: held to our own masses and to the book's light 4D nuclei, i
 same stars is in the data. Its gas's own share of metals mostly measures how little gas is left, so $p$ is the
 number to carry. The second generation built from that gas comes next.
 
-![**Figure 3. What the first stars give back, at G = 10^−17^ × ours.** (a) Each aged star of the mass ladders
+![**Figure 4. What the first stars give back, at G = 10^−17^ × ours.** (a) Each aged star of the mass ladders
 (vertical: its mass in Chandrasekhar masses) at each strength $s$ of the nucleon force, filled by its share past helium
 when its run ends; a dashed outline marks a star whose run was cut short of exhaustion and whose life is carried on at
 its last rate. Below the solid line a star outlives 30 Gyr and its mass stays locked away (the dashed grey line: 10
@@ -182,14 +194,14 @@ a few per cent of the light against OPAL's. Both fall short of MIST's luminosity
 the same tables, so that shortfall is not the opacity. Where it comes from is open. MIST's helium settling matters more
 in a metal-poor star, whose stirred envelope is thin. Its equation of state is another difference.
 
-## 4.2 Methods
+## 4.3 Methods
 
-### 4.2.1 The star
+### 4.3.1 The star
 
 The star is section 3's solver: hydrostatic and thermal equilibrium, Fermi–Dirac electrons, convection at the
 adiabatic gradient, our opacity. Its composition may now vary with mass. The energy comes from burning. The slow
 contraction's share, $\varepsilon_\mathrm{grav}$, is left out of the runs whose results are above, where it is small;
-it is added where a core changes fast (4.2.5). The composition
+it is added where a core changes fast (4.3.5). The composition
 lives on a fixed grid in $q = m/M$, 401 points spaced as $q = (j/400)^{1.5}$, finer at the centre.
 
 With OPAL's opacity, the tables are read in $\log T$ and $\log R$ ($R = \rho/T_6^3$) by cubic interpolation, linearly in
@@ -200,7 +212,7 @@ inward in $\ln P$ at fixed $L$ to 3 × 10⁵ K, where the interior takes over. I
 at 3 × 10⁵ K, so the fit point moves smoothly with $R$ and $L$. Every star is settled for 10⁶ yr before its clock
 starts, so that its carbon-12 and helium-3 come into balance, as MIST's zero age is taken after them.
 
-### 4.2.2 The burning
+### 4.3.2 The burning
 
 Each shell carries its own protons, helium-3, helium-4 and carbon, nitrogen and oxygen isotopes. It burns on every
 REACLIB reaction of the pp chains and the CN and NO cycles [@cyburt2010], with weak screening by Debye–Hückel
@@ -210,7 +222,7 @@ structure. Helium-3 is evolved, because outside the Sun's centre it never reache
 implicitly (backward Euler with Newton) at its own temperature and density. In the structure each shell's energy is a
 local power law in $\rho$ and $T$, refitted at each solution until the luminosity settles to 10⁻⁴.
 
-### 4.2.3 Stirring and stepping
+### 4.3.3 Stirring and stepping
 
 A region the solver stirs burns as one zone, on the mass-weighted mean of its shells' rate constants. Each flux is
 linear in its rate constant, so that is exact while the zone stays mixed. Burning each shell on its own over a step
@@ -221,7 +233,7 @@ burnt over it matches what the half-way star radiated to 0.3%. Otherwise it is h
 stayed within {{balLo}}–{{balHi}}. To 4.57 Gyr that took {{nMod}} models. Tightening the check to 0.1% ({{nModFine}}
 models) moves $L$ by {{dLfine}}% and $X_c$ by {{dXfine}}.
 
-### 4.2.4 The references
+### 4.3.4 The references
 
 Bahcall, Pinsonneault & Basu's standard model (BP2000) gives $L$, $R$ and $T_\mathrm{eff}$ against age in its tables
 1–3, the centre's hydrogen in its §III.4 and the present centre in its table 5 [@bahcall2001]. Model S is the present
@@ -229,7 +241,7 @@ Sun, read from its authors' model file [@jcd1996]. Its abundances, ε and κ ser
 the present centre's helium and metals [@vinyoles2017, table 4]. Every number used is kept in `data/ssm-ref.json` and
 `data/modelS.json` with its locator.
 
-### 4.2.5 The energy of contraction
+### 4.3.5 The energy of contraction
 
 A layer that contracts releases heat; one that expands takes it in. Per unit mass that is
 $\varepsilon_\mathrm{grav} = -\mathrm{d}u/\mathrm{d}t + (P/\rho^2)\,\mathrm{d}\rho/\mathrm{d}t$ at fixed mass coordinate. The
@@ -247,7 +259,7 @@ a set fraction of the thermal time $GM^2/RL$ back. Steps are halved if the centr
 checkpoint keeps its reference, and a resumed star is re-solved against it.
 
 
-### 4.2.6 The edge of a stirred core
+### 4.3.6 The edge of a stirred core
 
 The structure marks a layer stirred where its temperature gradient reaches the adiabatic one (Schwarzschild's
 criterion), and each stirred run of the composition grid is mixed to one composition. Ledoux's criterion is applied at

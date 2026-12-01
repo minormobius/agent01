@@ -5,7 +5,7 @@
      to provenance.json, never here. -->
 
 The model in this paper was not written down once and run. It was built in stages, from
-2026-11-11 to 2026-11-29. Each stage replaced a guess, a convention or a cruder method with something computed,
+2026-11-11 to 2026-11-30. Each stage replaced a guess, a convention or a cruder method with something computed,
 then ran the cascade again. The main text gives only the final method. This supplement records the route, for two
 reasons.
 
@@ -15,14 +15,14 @@ artefact of a cruder step. Some did not survive. A cycle on ceryllium-8 was foun
 good within two days, and only the last of those rests on something that cannot move: a variational bound.
 
 Second, a sequence of improvements can look like tuning until the answer looks right. Against that, each stage below
-states whether a decision rule was fixed before its results came in. 14 of the 18 stages had
+states whether a decision rule was fixed before its results came in. 14 of the 19 stages had
 none: their results were read as they came. That is said plainly rather than reconstructed after the fact.
 
 **What enters this record.** A stage enters when it changed a stated result, when it was a check that could have
 failed, or when it introduced or replaced a convention. Bugs found and fixed on the way are not stages; they are in the
 code's history. Each stage lists what it replaced and by what, the runs behind it, what moved (with the earlier value
 and where it was recorded), and what held. The earlier values are historical: by their nature they are no longer in the
-data. Of the 52 entries, 24 are marked ✓: the value given is recomputed from the committed data each
+data. Of the 54 entries, 25 are marked ✓: the value given is recomputed from the committed data each
 time the paper is built, and the build stops if they disagree. 0 marked ⧗ waits on a run in progress.
 
 ### S1.1 Proton + proton computed (2026-11-11)
@@ -278,4 +278,18 @@ time the paper is built, and the build stops if they disagree. 0 marked ⧗ wait
 | what held | |
 |---|---|
 | what the stars return | the galaxy reads yields4.json's returns and lives as they are; p is unchanged |
+
+### S1.19 The second generation's lives, fed back: the gas's own metals slow its stars (2026-11-30)
+
+**Replaced:** a galaxy built from first-generation stars alone, whatever gas they are born from, self-consistent only to 1% metals. **By:** mass ladders of second-generation stars born with the equilibrium band at 2% and 10% (evolve.mjs gen2=band, s 1.5152 and 1.55, aged to the end on the final run's settings); their half-hydrogen time over the first generation's (gen2lives4.mjs) scales each born-metal class's lives in galaxy4.mjs; returns still the first generation's. **Runs:** `evolve4-29 to -29e (26 stars, tag g3)`.
+
+**Decision rule, fixed before the results:** the PI's (2026-11-29, 2026-11-30): both curves kept, the first-generation galaxy beside the slower one; the slower one computed to 10% metals.
+
+| what moved | before | after |
+|---|---|---|
+| what the gas holds near our strength at 10 Gyr, the middle choice (elements past helium, by mass) | 0.084–0.095 (first-generation stars alone) | with the gas's own metals slowing its stars ✓ |
+
+| what held | |
+|---|---|
+| the first-generation galaxy | the slower galaxy's one-class case reproduces it in every row |
 

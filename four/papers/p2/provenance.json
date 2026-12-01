@@ -585,6 +585,32 @@
      "value": "the galaxy reads yields4.json's returns and lives as they are; p is unchanged"
     }
    ]
+  },
+  {
+   "id": "gen2",
+   "date": "2026-11-30",
+   "title": "The second generation's lives, fed back: the gas's own metals slow its stars",
+   "replaced": "a galaxy built from first-generation stars alone, whatever gas they are born from, self-consistent only to 1% metals",
+   "by": "mass ladders of second-generation stars born with the equilibrium band at 2% and 10% (evolve.mjs gen2=band, s 1.5152 and 1.55, aged to the end on the final run's settings); their half-hydrogen time over the first generation's (gen2lives4.mjs) scales each born-metal class's lives in galaxy4.mjs; returns still the first generation's",
+   "runs": [
+    "evolve4-29 to -29e (26 stars, tag g3)"
+   ],
+   "rule": "the PI's (2026-11-29, 2026-11-30): both curves kept, the first-generation galaxy beside the slower one; the slower one computed to 10% metals",
+   "moved": [
+    {
+     "claim": "what the gas holds near our strength at 10 Gyr, the middle choice (elements past helium, by mass)",
+     "before": "0.084–0.095 (first-generation stars alone)",
+     "after": "with the gas's own metals slowing its stars",
+     "check": "galaxyV2Z10",
+     "now": "0.062–0.068"
+    }
+   ],
+   "held": [
+    {
+     "claim": "the first-generation galaxy",
+     "value": "the slower galaxy's one-class case reproduces it in every row"
+    }
+   ]
   }
  ]
 }

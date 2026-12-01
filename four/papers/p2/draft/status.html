@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="c8ca9079b70b0079ae57ea080673c6486685d3b9f1e6048529ca16ba10be9a29" />
+<meta name="source-sha256" content="5f55cb76dd330deeb0f0ae90b0d13ea08bb72ef78cfb065a47c73e570c5cd557" />
 <title>Paper 2 · Paper 2: where it stands</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../../p1/paper.css" />
@@ -105,9 +105,11 @@ href="abundances.html">section 5</a>). Near our strength the gas is
 the middle choice (0.014–0.51 over every choice), 99% of it the
 equilibrium band; its helium falls as its metals rise. It passes 1%
 metals at 0.7–2.5 Gyr over every choice, and past that the stars it
-makes are no longer the first generation the galaxy is built from: they
-burn several times more slowly. What the gas holds after that waits on
-the second-generation stars now being aged.</li>
+makes are born with the band and burn 1.7–3.6 times more slowly at 2% of
+it, 1.7–8.2 at 10%. Fed back into the galaxy, that slows it: 0.062–0.068
+metals at 10 Gyr instead of 0.084–0.095. Between the lightest burnt ash
+and the band the gas holds nothing: no process in the model makes
+elements 24–108, a valley whose depth is still to compute.</li>
 </ol>
 <p>What is still declared rather than computed is the stars’ lives after
 hydrogen: how their cores grow, and which end as dead remnants and which
@@ -119,7 +121,7 @@ later-generation star, and the true counterpart is chosen downstream of
 planetary-system formation and the molecular work.</p>
 <figure>
 <img src="../figures/ages.svg"
-alt="The four-dimensional Sun analogues, aged. For each strength of the nucleon force (horizontal) and each strength of gravity (a line per G, in multiples of ours), the time the star’s centre takes to burn half its hydrogen. Each point is shaded by how much of the star is past helium when its run ends. The dashed rings mark the runs that stop where their stirred core switches off; the lower one stops just short of half its hydrogen. The dashed line is the 4.6 Gyr every analogue was given before the stars were aged." />
+alt="The four-dimensional Sun analogues, aged. For each strength of the nucleon force (horizontal) and each strength of gravity (a line per G, in multiples of ours), the time the star’s centre takes to burn half its hydrogen. Each point is shaded by how much of the star is past helium when its run ends. The dashed rings mark the runs that stop where their stirred core switches off (lower bounds); the lowest stops just short of half its hydrogen. Diamonds give the same star on Schwarzschild’s edge where it differs by more than 2%. The dashed line is the 4.6 Gyr every analogue was given before the stars were aged." />
 <figcaption aria-hidden="true"><strong>The four-dimensional Sun
 analogues, aged.</strong> For each strength of the nucleon force
 (horizontal) and each strength of gravity (a line per
@@ -127,9 +129,10 @@ analogues, aged.</strong> For each strength of the nucleon force
 in multiples of ours), the time the star’s centre takes to burn half its
 hydrogen. Each point is shaded by how much of the star is past helium
 when its run ends. The dashed rings mark the runs that stop where their
-stirred core switches off; the lower one stops just short of half its
-hydrogen. The dashed line is the 4.6 Gyr every analogue was given before
-the stars were aged.</figcaption>
+stirred core switches off (lower bounds); the lowest stops just short of
+half its hydrogen. Diamonds give the same star on Schwarzschild’s edge
+where it differs by more than 2%. The dashed line is the 4.6 Gyr every
+analogue was given before the stars were aged.</figcaption>
 </figure>
 <figure>
 <img src="../figures/fates.svg"
@@ -239,6 +242,15 @@ Elements past helium: 7–28% of the star at
 ≤ 1.55, 0.3–20% at 1.6–1.65 (element 6, darbon, element 8 and oitrogen),
 0.2–0.5% at 1.7, and at most 0.04% from 1.75 up, where stars burn
 hydrogen to helium and stop.</li>
+<li><strong>The second generation’s lives</strong> (computed;
+evolve4-29, mass ladders at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+= 1.5152 and 1.55 born with 2% and 10% of the band, aged to the end on
+section 4’s machinery; <a href="abundances.html">section 5</a>). Time to
+burn half the central hydrogen ×1.7–3.6 the first generation’s at 2%,
+×1.7–8.2 at 10%, matching the whole-life ratio to within 12% where both
+ran to the end. In the galaxy: 30–34% less metal in the gas over its
+first ten gigayears.</li>
 <li><strong>The second generation, a first look</strong> (computed; one
 analogue, zero age and the first 3 Gyr). The star built with the metals
 in its starting composition (as seed nuclei in the burning network) and
@@ -340,18 +352,20 @@ sandbox first). Near our strength every run stops there, so the ages of
 the stars nearest ours are lower bounds. Relaxation follows the star
 further but with its energy books off by half; a solver that holds them
 through the switch-off would turn those bounds into lives.</li>
-<li><strong>Second-generation stars, whole lives</strong> (the compute
-runner). The first look above covers one analogue’s zero age and first 3
-Gyr, the heavy band included; next, its whole life, the other strengths,
-the gas’s actual metal share over time, and the band’s spectral lines,
-which the opacity above leaves out. Mass ladders at 2% and 10% of the
-band are running at the two strengths nearest ours; their lives and
-returns go into the galaxy of section 5, so it can follow its gas past
-1% metals.</li>
-<li><strong>Writing it up.</strong> Sections 4 and 5 are drafted from
-the data above (section 5 in its first version, first-generation stars
-only); next, the outline brought up to date and the paper read through
-whole.</li>
+<li><strong>What the second generation gives back</strong> (sandbox,
+then the runner). Its lives are computed and fed into the galaxy; what
+it returns is not yet: the slower galaxy returns the first generation’s
+products. Its processed cores are in the ladders’ tracks, so this is a
+yields run on them, not new stars. Also the band’s spectral lines, which
+the opacity above leaves out.</li>
+<li><strong>The depth of the valley</strong> (sandbox). An explosion
+with a density profile, each layer burnt at its own density, would set
+how much matter lands between the rock row and the band, where the model
+now puts none.</li>
+<li><strong>Writing it up.</strong> Sections 2–5 are drafted from the
+data above and assembled into one reading draft (<a
+href="paper.html">the paper</a>); next, read through whole and golfed
+down.</li>
 </ol>
 <h2 id="how-it-was-built">How it was built</h2>
 <p>How each link is modelled (the techniques, their checks on our world,

@@ -95,7 +95,7 @@ hundredfold by mid-mass, which left Newton's method ill-conditioned there. A New
 centre at {{opTc}} MK (the standard model's {{bpTc}} [@bahcall2001]), and 1–3 M☉ stars at half their central hydrogen
 have {{mLlo}}–{{mLhi}} of the published tracks' luminosity and {{mTlo}}–{{mThi}} of their surface temperature
 [@choi2016; @dotter2016]. **Code:** `atom/js/mainseq.js` (the solver, the gas, the 4D opacity), `atom/js/envelope.js`
-and `atom/js/opal.js` (ours). **Detail:** sections 3.2.2 and 4.2.1.
+and `atom/js/opal.js` (ours). **Detail:** sections 3.2.2 and 4.3.1.
 
 ## 6 The charge law in the plasma
 
@@ -125,14 +125,14 @@ and temperature, refitted until the luminosity settles. Every star is first **se
 dimensions), so its burning's intermediate nuclei come into balance before the clock starts. Runs checkpoint
 themselves and resume. **Checked:** our Sun (section 4): its light against the standard model to its present age, its
 central hydrogen's exhaustion against the textbook's. **The energy a contracting core releases**
-($\varepsilon_\mathrm{grav}$) is in every run quoted (section 4.2.5); it moves our Sun by at most {{egSun}}%, and a step it
+($\varepsilon_\mathrm{grav}$) is in every run quoted (section 4.3.5); it moves our Sun by at most {{egSun}}%, and a step it
 fails is re-solved without it. **A stirred core's edge** is Ledoux's: the core mixes in a layer only while its hydrogen
 is within 0.02 of the core's own, so a core cannot regrow into the gradient it left; every star is also run on
-Schwarzschild's criterion, and the two bracket semiconvective mixing (section 4.2.6, `fusion/tools/bracket4.mjs`).
+Schwarzschild's criterion, and the two bracket semiconvective mixing (section 4.3.6, `fusion/tools/bracket4.mjs`).
 Also left out, as in many first models of ours:
 overshoot past the convective edge, element diffusion, rotation and mass loss on the main sequence. **Code:**
 `atom/tools/evolve.mjs`; collected by `fusion/tools/ages4.mjs` (each run's finished file or checkpoint, whichever got
-further). **Detail:** sections 4.2.1–4.2.6.
+further). **Detail:** sections 4.3.1–4.3.6.
 
 ## 8 What a star holds, and how it ends
 

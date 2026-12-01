@@ -14,7 +14,7 @@ let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-fa
 // (a) t½ against M at G = GA
 { const L = 60, R = 470, T = 34, B = 400, x0 = Math.log10(0.13), x1 = Math.log10(5), y0 = -3, y1 = 5;
   const X = (m) => L + ((Math.log10(m) - x0) / (x1 - x0)) * (R - L), Y = (t) => B - ((Math.log10(t) - y0) / (y1 - y0)) * (B - T);
-  s += `<text x="${L}" y="${T - 14}" font-weight="600">(a) how long a core takes to burn half its hydrogen, G = ${GA} × ours</text>`;
+  s += `<text x="${L}" y="${T - 14}" font-weight="600">(a) how long a core takes to burn half its hydrogen, G = 10${String(Math.round(Math.log10(GA))).replace("-", "⁻").split("").map((c) => "⁰¹²³⁴⁵⁶⁷⁸⁹"["0123456789".indexOf(c)] ?? c).join("")} × ours</text>`;
   for (const t of [4.6, sunT]) s += `<line x1="${L}" x2="${R}" y1="${Y(t)}" y2="${Y(t)}" stroke="#888" stroke-dasharray="${t === 4.6 ? "2 3" : "6 3"}"/><text x="${R - 4}" y="${Y(t) - 4}" text-anchor="end" font-size="10" fill="#555">${t === 4.6 ? "4.6 Gyr" : `${sunT.toFixed(1)} Gyr: our zero-age Sun's core`}</text>`;
   S.forEach((sv, i) => { for (const mass of ["ladder", "grid"]) { const r = D.runs.find((q) => q.G === GA && q.s === sv && q.mass === mass); if (!r?.stars) continue;
       const pts = r.stars.filter((x) => x.thGyr != null && x.thGyr > 10 ** y0 && x.thGyr < 10 ** y1).map((x) => `${X(x.m).toFixed(1)},${Y(x.thGyr).toFixed(1)}`); if (pts.length < 2) continue;
@@ -26,7 +26,9 @@ let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-fa
   S.forEach((sv, i) => { const lx = L + 8 + (i % 4) * 100, ly = B + 52 + Math.floor(i / 4) * 14; s += `<line x1="${lx}" x2="${lx + 16}" y1="${ly - 4}" y2="${ly - 4}" stroke="${SC[i]}" stroke-width="2"/><text x="${lx + 20}" y="${ly}" font-size="10">s ${sv}</text>`; });
   s += `<text x="${R}" y="${B + 80}" text-anchor="end" font-size="10" fill="#555">dashed: Brink's grid masses, where they differ</text>`; }
 // (b) G × s: our Sun's analogue
-{ const L = 580, R = 900, T = 34, B = 400, X = (i) => L + ((i + 0.5) / S.length) * (R - L), Y = (j) => T + ((j + 0.5) / GS.length) * (B - T);
+// panel b's rows: only the gravities where some strength has an analogue in the masses computed (10⁻²³ has none)
+const GSB = GS.filter((g) => D.runs.some((q) => q.G === g && q.sun));
+{ const GS = GSB, L = 580, R = 900, T = 34, B = 400, X = (i) => L + ((i + 0.5) / S.length) * (R - L), Y = (j) => T + ((j + 0.5) / GS.length) * (B - T);
   s += `<text x="${L - 40}" y="${T - 14}" font-weight="600">(b) our Sun's analogue: what its centre burns to</text>`;
   const half = (cx, cy, r, side, fill) => `<path d="M ${cx} ${cy - r} A ${r} ${r} 0 0 ${side < 0 ? 0 : 1} ${cx} ${cy + r} Z" fill="${fill}" stroke="#333" stroke-width="0.6"/>`;
   GS.forEach((g, j) => { s += `<text x="${L - 8}" y="${Y(j) + 4}" text-anchor="end">10${"⁻"}${String(-Math.log10(g)).split("").map((c) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c]).join("")}</text>`;
