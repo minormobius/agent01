@@ -1,10 +1,10 @@
 {
- "generated": "2026-11-30T16:57:50.486Z",
+ "generated": "2026-12-01T23:54:46.552Z",
  "span": {
   "from": 1683849600000,
-  "to": 1796054400000,
-  "hours": 30599,
-  "years": 3.493
+  "to": 1796166000000,
+  "hours": 30630,
+  "years": 3.497
  },
  "parameters": {
   "baseline": 0.0000125,
@@ -12,59 +12,59 @@
   "note": "Hyperliquid, per hour"
  },
  "premium": {
-  "mean": 0.00003222,
+  "mean": 0.00003185,
   "distribution": {
    "0": -0.0016246,
    "1": 0.00528466,
-   "0.01": -0.00066878,
-   "0.05": -0.00055114,
-   "0.25": -0.00039622,
-   "0.5": -0.00010752,
-   "0.75": 0.00039335,
-   "0.95": 0.00097821,
-   "0.99": 0.00142646
+   "0.01": -0.00066869,
+   "0.05": -0.00055126,
+   "0.25": -0.00039629,
+   "0.5": -0.00010827,
+   "0.75": 0.00039249,
+   "0.95": 0.00097801,
+   "0.99": 0.00142637
   },
-  "sharePositive": 0.4363
+  "sharePositive": 0.4359
  },
  "clamp": {
-  "sharePinnedAtBaseline": 0.521,
-  "shareOutsideBand": 0.3037,
-  "modelErrorMedian": 5.7e-7,
-  "modelErrorP99": 0.000811573,
+  "sharePinnedAtBaseline": 0.5211,
+  "shareOutsideBand": 0.3035,
+  "modelErrorMedian": 5.5e-7,
+  "modelErrorP99": 0.0008112932,
   "modelErrorMax": 0.00418658,
   "pinRateByDepth": [
    {
     "withinBp": 5,
-    "hours": 20940,
-    "pinned": 0.7224
+    "hours": 20968,
+    "pinned": 0.7223
    },
    {
     "withinBp": 3.5,
-    "hours": 12853,
-    "pinned": 0.9087
+    "hours": 12867,
+    "pinned": 0.9088
    },
    {
     "withinBp": 2.5,
-    "hours": 8638,
+    "hours": 8647,
     "pinned": 0.9439
    },
    {
     "withinBp": 1.5,
-    "hours": 5118,
+    "hours": 5120,
     "pinned": 0.9615
    }
   ]
  },
  "carry": {
-  "cumulative": 0.48601,
-  "annualised": 0.139137,
-  "shareLongsPaid": 0.8723
+  "cumulative": 0.486287,
+  "annualised": 0.139075,
+  "shareLongsPaid": 0.8724
  },
  "correlation": {
   "note": "premium_t vs log return. lag<0 = past, lag>0 = future.",
   "lags": {
    "0": 0.004,
-   "1": 0.0052,
+   "1": 0.0051,
    "3": 0.0018,
    "6": 0.0057,
    "24": 0.0072,
@@ -74,19 +74,19 @@
   },
   "trailing": {
    "1": 0.004,
-   "6": 0.0694,
-   "24": 0.0933,
-   "72": 0.2176,
+   "6": 0.0693,
+   "24": 0.0929,
+   "72": 0.2174,
    "168": 0.3505
   },
   "forward": {
    "1": 0.0055,
-   "6": 0.0115,
-   "24": 0.0279,
-   "72": 0.0305,
+   "6": 0.0114,
+   "24": 0.0273,
+   "72": 0.0303,
    "168": 0.0456
   },
-  "samples": 30589
+  "samples": 30620
  },
  "regimes": [
   {
@@ -115,11 +115,11 @@
   },
   {
    "year": 2026,
-   "hours": 8009,
-   "meanPremium": -0.00035207,
-   "fundingPaid": 0.050843,
-   "annualised": 0.05561,
-   "sharePositive": 0.0616
+   "hours": 8040,
+   "meanPremium": -0.00035199,
+   "fundingPaid": 0.05112,
+   "annualised": 0.055698,
+   "sharePositive": 0.0613
   }
  ]
 }
