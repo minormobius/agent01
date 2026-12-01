@@ -326,9 +326,19 @@ Never add that rule yourself. After `--write`: `preflight --fix`, commit, push. 
 surfaces whose workflows didn't fire on the push (`workflow_dispatch`), a few at a time, and check
 each host.
 
+**Each branch's registry is its own copy, and it goes stale.** A handover is recorded on the branch
+that takes the surface and nowhere else until branches merge. On 2026-12-01 this branch named the wrong
+owner for nine surfaces, the landing among them (it deploys from `claude/focused-knuth-f0oawl`). The
+truth is where each deploy last ran from:
+
+```bash
+node scripts/owners.mjs            # surfaces whose last deploy ran from a branch this registry doesn't name
+node scripts/owners.mjs --write    # reconcile this registry to the deployers, then preflight --fix
+```
+
 **An owning branch is infrastructure.** Deleting one strands every surface it owns (`missing`
 in deploy-drift, preflight fails). `claude/landing-page-merge-candidate-8sp0fv` owns ~15
-surfaces (ns, math, finance, torus, fifty and the ten route conversions of 2026-09-23), so it
+surfaces (ns, finance, torus, fifty and the ten route conversions of 2026-09-23; math has since moved), so it
 **outlives its pull request**. Merge its PR; do not delete the branch. Follow-up work on
 those surfaces is a push to that branch, not to `main`.
 
@@ -489,6 +499,7 @@ here, you want to push to a branch the workflow recognises.
 | deploy green, live site unchanged | `wrangler.jsonc` `name` ≠ domain owner | the golden rule — check the log binds `(custom domain)` |
 | deploy green, live site missing work that is on `main` | the owning branch forked from trunk and never came back — Static Assets republished a stale manifest | `node scripts/deploy-drift.mjs` |
 | `git merge` says "unrelated histories" | the sandbox clone is shallow, not a real fork | `git fetch --unshallow`, then re-check |
+| a push to the registry's owner deploys nothing, or the live site matches no branch you know | another branch took the surface; your registry copy is stale | `node scripts/owners.mjs` |
 | push didn't deploy | branch not in the workflow's triggers, or paths untouched | check the registry entry, then `gen-deploy-triggers --write` |
 | worker 500s for no reason | compatibility-date drift | that surface's own `wrangler.jsonc` |
 | D1 error about a missing column | migration not applied | `d1-migrate.yml`, or let the deploy workflow apply it |

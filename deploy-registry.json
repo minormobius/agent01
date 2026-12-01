@@ -89,10 +89,10 @@
       "endpoint": "minomobi.com / mino.mobi (landing)",
       "binding": "pages",
       "type": "frontend",
-      "branch": "claude/landing-page-merge-candidate-8sp0fv",
+      "branch": "claude/focused-knuth-f0oawl",
       "uses": [],
       "provides": "landing",
-      "status": "OWNERSHIP (2026-09-23): taken by claude/landing-page-merge-candidate-8sp0fv from claude/landing-page-architecture-1igui5 with scripts/take-ownership.mjs (no work of the old owner lost). MANAGED — Cloudflare Pages project agent01, Direct Upload, production branch main. Deployed by .github/workflows/deploy-root.yml, which stages the tree with .assetsignore applied by hand before uploading (wrangler pages deploy does not honour .assetsignore).",
+      "status": "RECONCILED (2026-12-01): this branch's copy still named claude/landing-page-merge-candidate-8sp0fv; the surface's last successful push deploy ran from claude/focused-knuth-f0oawl, whose own registry records the handover. OWNERSHIP (2026-09-23): taken by claude/landing-page-merge-candidate-8sp0fv from claude/landing-page-architecture-1igui5 with scripts/take-ownership.mjs (no work of the old owner lost). MANAGED — Cloudflare Pages project agent01, Direct Upload, production branch main. Deployed by .github/workflows/deploy-root.yml, which stages the tree with .assetsignore applied by hand before uploading (wrangler pages deploy does not honour .assetsignore).",
       "serves": [
         "(landing index)",
         "cluster",
@@ -175,7 +175,7 @@
       "dir": "b",
       "endpoint": "b.mino.mobi",
       "type": "frontend",
-      "branch": "claude/orb-chapter-report",
+      "branch": "claude/focused-knuth-f0oawl",
       "uses": [],
       "provides": null,
       "paths": [
@@ -200,19 +200,19 @@
         "obit"
       ],
       "note": "Portal to every Bluesky tool here\u2014feeds, network maps, account analysis, and the shared OAuth worker in one place. (full description: b/CLAUDE.md) Also hosts orbit at /orbit (closest-circle guessing game + a whole-history closeness matrix read out of CAR files) and mood at /mood (a jev mood ring \u2014 the tone of the last ten posts as one colour band each around the avatar, read by TypeSafe's decision-only model) palm at /palm (six stylometric lines off a whole repo, as percentiles against an offline pool \u2014 explicitly not an AI detector; b/palm/car-stream.js is a pure-JS streaming CAR reader that handles a 90MB repo where the buffering paths OOM) and thread at /thread (paste a post URL, read the whole reply tree with the author's own chain kept unbroken, plus a wall of every post it quoted) and sleuth at /sleuth (a thousand of any account's posts indexed in-tab with TF-IDF for instant keyless search; bring your own API key and the retrieved posts become RAG context, or generate a dossier of themes, narrative arcs and a personality read with every claim cited back to a post).",
-      "status": "OWNERSHIP (2026-10-08): taken by claude/orb-chapter-report from claude/mutual-closeness-game-earzue with scripts/take-ownership.mjs (no work of the old owner lost). HANDOVER 2026-09-19 — from claude/bsky-follow-grooming-gjkops to claude/mutual-closeness-game-earzue, which brought /orbit. The manifest check was run first and is the only one that matters for a handover here (Workers Static Assets replaces the whole manifest, it does not merge): the b/ FILE LIST is identical between the two branches — nothing can be dropped by republishing from here — and where the contents differ this branch is the NEWER one, because it is cut from main and the old owner predates main's feedgen/hose split (b/feedgen/pipeline.js now imports packages/feedgen/match.js). The old owner also still carries a deploy-b.yml naming itself, so a push there touching b/** would deploy b from a branch that no longer owns it until it takes this commit. Earlier: RECONCILED 2026-08-15 — two branches developed b/ in parallel; claude/image-manipulation-platform-g5puxy has the STALE b/ and must never deploy this surface."
+      "status": "RECONCILED (2026-12-01): this branch's copy still named claude/orb-chapter-report; the surface's last successful push deploy ran from claude/focused-knuth-f0oawl, whose own registry records the handover. OWNERSHIP (2026-10-08): taken by claude/orb-chapter-report from claude/mutual-closeness-game-earzue with scripts/take-ownership.mjs (no work of the old owner lost). HANDOVER 2026-09-19 — from claude/bsky-follow-grooming-gjkops to claude/mutual-closeness-game-earzue, which brought /orbit. The manifest check was run first and is the only one that matters for a handover here (Workers Static Assets replaces the whole manifest, it does not merge): the b/ FILE LIST is identical between the two branches — nothing can be dropped by republishing from here — and where the contents differ this branch is the NEWER one, because it is cut from main and the old owner predates main's feedgen/hose split (b/feedgen/pipeline.js now imports packages/feedgen/match.js). The old owner also still carries a deploy-b.yml naming itself, so a push there touching b/** would deploy b from a branch that no longer owns it until it takes this commit. Earlier: RECONCILED 2026-08-15 — two branches developed b/ in parallel; claude/image-manipulation-platform-g5puxy has the STALE b/ and must never deploy this surface."
     },
     {
       "surface": "auth",
       "dir": "workers/auth",
       "endpoint": "auth.mino.mobi",
       "type": "backend",
-      "branch": "claude/browser-cad-ideation-ollmd3",
+      "branch": "claude/focused-knuth-f0oawl",
       "uses": [
         "mino-auth-db"
       ],
       "provides": "auth.mino.mobi",
-      "status": "HANDED OVER 2026-09-11 to claude/browser-cad-ideation-ollmd3 for cad.mino.mobi (com.minomobi.cad.part, com.minomobi.cad.revision). That tree's workers/auth was byte-identical to main's, which is the union: main's 80 collections (78 live \u2014 main's com.minomobi.hopper.run and app.bsky.graph.follow had never been deployed by the previous owner, claude/bsky-app-view-feasibility-8sdflz) plus the two cad ones = 82, nothing dropped, every origin kept. check-auth-scope green at handover.",
+      "status": "RECONCILED (2026-12-01): this branch's copy still named claude/browser-cad-ideation-ollmd3; the surface's last successful push deploy ran from claude/focused-knuth-f0oawl, whose own registry records the handover. HANDED OVER 2026-09-11 to claude/browser-cad-ideation-ollmd3 for cad.mino.mobi (com.minomobi.cad.part, com.minomobi.cad.revision). That tree's workers/auth was byte-identical to main's, which is the union: main's 80 collections (78 live \u2014 main's com.minomobi.hopper.run and app.bsky.graph.follow had never been deployed by the previous owner, claude/bsky-app-view-feasibility-8sdflz) plus the two cad ones = 82, nothing dropped, every origin kept. check-auth-scope green at handover.",
       "paths": [
         "workers/auth/**"
       ],
@@ -754,7 +754,7 @@
       "dir": "rite",
       "endpoint": "rite.mino.mobi",
       "type": "fullstack",
-      "branch": "claude/rite-deploy-font-jblfj2",
+      "branch": "claude/focused-knuth-f0oawl",
       "uses": [
         "atpolls-db"
       ],
@@ -767,7 +767,7 @@
         "poll/apps/api/migrations/0017_signal.sql"
       ],
       "cohesion": "integrated",
-      "status": "OWNERSHIP (2026-09-25): taken by claude/rite-deploy-font-jblfj2 from claude/syllable-word-generator-yhw8wj with scripts/take-ownership.mjs (no work of the old owner lost). "
+      "status": "RECONCILED (2026-12-01): this branch's copy still named claude/rite-deploy-font-jblfj2; the surface's last successful push deploy ran from claude/focused-knuth-f0oawl, whose own registry records the handover. OWNERSHIP (2026-09-25): taken by claude/rite-deploy-font-jblfj2 from claude/syllable-word-generator-yhw8wj with scripts/take-ownership.mjs (no work of the old owner lost). "
     },
     {
       "surface": "pod",
@@ -905,10 +905,10 @@
       ],
       "endpoint": "math.mino.mobi",
       "type": "frontend",
-      "branch": "claude/3d-einstein-tile-math-n4t93d",
+      "branch": "claude/math-label-and-law",
       "uses": [],
       "provides": null,
-      "status": "OWNERSHIP (2026-09-24): taken by claude/3d-einstein-tile-math-n4t93d from claude/landing-page-merge-candidate-8sp0fv with scripts/take-ownership.mjs (no work of the old owner lost). MANAGED — additive launch via deploy-math.yml (Worker `math`, custom_domain math.mino.mobi). Members are STAGED from root at build time, not moved; root still serves the canonical mino.mobi/<x>/ URLs so nothing breaks. OWNERSHIP 2026-09-23: taken by claude/landing-page-merge-candidate-8sp0fv (from claude/szilassi-polyhedron-3d-cmwpb9, byte-identical over every member dir at handover). ns was folded in as a member the same morning and split back out that afternoon onto its own route; math/_redirects forwards math.mino.mobi/ns/* to ns.mino.mobi. OWNERSHIP 2026-09-24: taken by claude/3d-einstein-tile-math-n4t93d via take-ownership.mjs (every owner commit on the surface's paths reachable; no D lines against the owner over any staged dir), to ship /chair44/.",
+      "status": "RECONCILED (2026-12-01): this branch's copy still named claude/3d-einstein-tile-math-n4t93d; the surface's last successful push deploy ran from claude/math-label-and-law, whose own registry records the handover. OWNERSHIP (2026-09-24): taken by claude/3d-einstein-tile-math-n4t93d from claude/landing-page-merge-candidate-8sp0fv with scripts/take-ownership.mjs (no work of the old owner lost). MANAGED — additive launch via deploy-math.yml (Worker `math`, custom_domain math.mino.mobi). Members are STAGED from root at build time, not moved; root still serves the canonical mino.mobi/<x>/ URLs so nothing breaks. OWNERSHIP 2026-09-23: taken by claude/landing-page-merge-candidate-8sp0fv (from claude/szilassi-polyhedron-3d-cmwpb9, byte-identical over every member dir at handover). ns was folded in as a member the same morning and split back out that afternoon onto its own route; math/_redirects forwards math.mino.mobi/ns/* to ns.mino.mobi. OWNERSHIP 2026-09-24: taken by claude/3d-einstein-tile-math-n4t93d via take-ownership.mjs (every owner commit on the surface's paths reachable; no D lines against the owner over any staged dir), to ship /chair44/.",
       "op": "encapsulation",
       "note": "Hub for the extremal-geometry pack. Family-resemblance table sortable by era, technique, status \u2014 and an explicit roadmap of next entries (szemer\u00e9di\u2013trotter, heilbronn, borsuk, viazovska, ...)\u2026 (full description: geometry/CLAUDE.md)",
       "paths": [
@@ -986,7 +986,7 @@
       "dir": "proofs",
       "endpoint": "proofs.mino.mobi",
       "type": "frontend",
-      "branch": "claude/3d-einstein-tile-math-n4t93d",
+      "branch": "claude/brave-allen-3un2fh",
       "uses": [],
       "provides": null,
       "paths": [
@@ -994,7 +994,7 @@
         ".github/workflows/deploy-proofs.yml"
       ],
       "note": "Independent index of the openai/math release (2026-10-06: 722 model-written papers in 372 result families), every family with its claim, Lean status and a widgetization tier (A computable \u00b7 B illustrative \u00b7 C card), plus interactive pages built the math-pack way (engine module + node selftest) for the A results. Thin assets Worker (worker `proofs`, plain route proofs.mino.mobi/*) \u2014 no build step at deploy, no D1, no secrets; data.js/abstracts.json are generated by proofs/build.mjs from a clone of the release and committed\u2026 (full description: proofs/CLAUDE.md)",
-      "status": "ROUTE SURFACE (new 2026-10-06), plain route { pattern: \"proofs.mino.mobi/*\", zone_name: \"mino.mobi\" } like ns — no custom-domain slot. deploy-proofs.yml runs scripts/route-dns.mjs, then fails unless the host serves. Owned by claude/3d-einstein-tile-math-n4t93d (also the math owner). First page: /crossing/ (family 165, Harary–Hill + Zarankiewicz)."
+      "status": "RECONCILED (2026-12-01): this branch's copy still named claude/3d-einstein-tile-math-n4t93d; the surface's last successful push deploy ran from claude/brave-allen-3un2fh, whose own registry records the handover. ROUTE SURFACE (new 2026-10-06), plain route { pattern: \"proofs.mino.mobi/*\", zone_name: \"mino.mobi\" } like ns — no custom-domain slot. deploy-proofs.yml runs scripts/route-dns.mjs, then fails unless the host serves. Owned by claude/3d-einstein-tile-math-n4t93d (also the math owner). First page: /crossing/ (family 165, Harary–Hill + Zarankiewicz)."
     },
     {
       "surface": "canvas",
@@ -1362,7 +1362,8 @@
       "dir": "wormhole",
       "endpoint": "wormhole.mino.mobi",
       "type": "frontend",
-      "branch": "claude/academic-wormhole-roulette-lpuqfq",
+      "branch": "claude/wormhole-marginalia",
+      "status": "RECONCILED (2026-12-01): this branch's copy still named claude/academic-wormhole-roulette-lpuqfq; the surface's last successful push deploy ran from claude/wormhole-marginalia, whose own registry records the handover.",
       "uses": [],
       "provides": null,
       "paths": [
@@ -1695,7 +1696,7 @@
       "dir": "bsky",
       "endpoint": "bsky.mino.mobi",
       "type": "frontend",
-      "branch": "claude/dweet-gear-systems-5e28b4",
+      "branch": "claude/focused-knuth-f0oawl",
       "uses": [],
       "provides": null,
       "paths": [
@@ -1706,7 +1707,7 @@
         "packages/oauth-client/auth.js"
       ],
       "note": "An AppView with no database\u2026 (full description: bsky/CLAUDE.md) ALSO serves dweet at **bsky.mino.mobi/dweet/** \u2014 a feed of 256-character canvas animations, each one a com.minomobi.dweet.dweet record in its author's own repo, with a GLSL shim that also runs demosky.app's mainImage dialect. It is a PATH on this worker, not a subdomain: dweet.mino.mobi cannot be bound because zone mino.mobi is at Cloudflare's limit of 100 Workers custom domains per zone (run #43, code 100122), so the custom_domain route was removed to keep deploys green. worker.js keeps a hostname dispatch for that host, inert until a domain is freed and the route re-added. The surface executes untrusted code, so its isolation is asserted by bsky/dweet/sandbox.selftest.mjs \u2014 read bsky/dweet/CLAUDE.md before changing anything that touches a frame.",
-      "status": "OWNERSHIP (2026-09-25): taken by claude/dweet-gear-systems-5e28b4 from claude/dwitter-animation-feed-rufn9o with scripts/take-ownership.mjs (no work of the old owner lost). OWNERSHIP, newest first — and READ THIS BEFORE THE NEXT HANDOVER. 2026-09-22: owner is claude/dwitter-animation-feed-rufn9o (dweet), at the principal's instruction. 2026-09-11: claude/bsky-shuffle-quote-feature-fqo19l (shuffle quote, paste-to-attach). Before that: claude/bsky-app-view-feasibility-8sdflz, which still owns the auth surface. THE TRAP: each handover edits this field on ITS OWN branch, so the registry as seen from main names a STALE owner. Checking a candidate tree against main and against the owner main names is NOT sufficient — on 2026-09-22 that exact mistake shipped run #43 from a tree missing lib/shuffle.js and lib/attach.js, and because Workers Static Assets replaces the whole manifest it rolled shuffle quote and paste-to-attach off the live site until a merge restored them. Before taking this surface, find the branch that actually produced the last successful deploy-bsky run and diff bsky/ against THAT. Domain bsky.mino.mobi was attached by the first deploy from the feasibility branch; VERIFY the run log still binds `bsky.mino.mobi (custom domain)` (golden rule). The auth surface did NOT move, so a push here touching workers/auth/** fires nothing and com.minomobi.dweet.dweet sits staged and unshipped; sign-in therefore cannot grant dweet's scope yet. [Reconciled by the 2026-09-23 merge candidate: auth is owned by claude/browser-cad-ideation-ollmd3 (since 2026-09-11), whose tree carries com.minomobi.dweet.dweet; whether it has DEPLOYED is for the deploy-auth run log to say.] scripts/check-auth-scope.mjs refuses an auth deploy from ANY of these branches: the LIVE ceiling is 86 collections and carries a com.minomobi.cad.* family main lacks, so main is 6 behind production and every branch inherits that. Recover those 6 from auth.mino.mobi/client-metadata.json before shipping any scope change.",
+      "status": "RECONCILED (2026-12-01): this branch's copy still named claude/dweet-gear-systems-5e28b4; the surface's last successful push deploy ran from claude/focused-knuth-f0oawl, whose own registry records the handover. OWNERSHIP (2026-09-25): taken by claude/dweet-gear-systems-5e28b4 from claude/dwitter-animation-feed-rufn9o with scripts/take-ownership.mjs (no work of the old owner lost). OWNERSHIP, newest first — and READ THIS BEFORE THE NEXT HANDOVER. 2026-09-22: owner is claude/dwitter-animation-feed-rufn9o (dweet), at the principal's instruction. 2026-09-11: claude/bsky-shuffle-quote-feature-fqo19l (shuffle quote, paste-to-attach). Before that: claude/bsky-app-view-feasibility-8sdflz, which still owns the auth surface. THE TRAP: each handover edits this field on ITS OWN branch, so the registry as seen from main names a STALE owner. Checking a candidate tree against main and against the owner main names is NOT sufficient — on 2026-09-22 that exact mistake shipped run #43 from a tree missing lib/shuffle.js and lib/attach.js, and because Workers Static Assets replaces the whole manifest it rolled shuffle quote and paste-to-attach off the live site until a merge restored them. Before taking this surface, find the branch that actually produced the last successful deploy-bsky run and diff bsky/ against THAT. Domain bsky.mino.mobi was attached by the first deploy from the feasibility branch; VERIFY the run log still binds `bsky.mino.mobi (custom domain)` (golden rule). The auth surface did NOT move, so a push here touching workers/auth/** fires nothing and com.minomobi.dweet.dweet sits staged and unshipped; sign-in therefore cannot grant dweet's scope yet. [Reconciled by the 2026-09-23 merge candidate: auth is owned by claude/browser-cad-ideation-ollmd3 (since 2026-09-11), whose tree carries com.minomobi.dweet.dweet; whether it has DEPLOYED is for the deploy-auth run log to say.] scripts/check-auth-scope.mjs refuses an auth deploy from ANY of these branches: the LIVE ceiling is 86 collections and carries a com.minomobi.cad.* family main lacks, so main is 6 behind production and every branch inherits that. Recover those 6 from auth.mino.mobi/client-metadata.json before shipping any scope change.",
       "serves": [
         "dweet"
       ]
@@ -1836,7 +1837,7 @@
       "dir": "studio",
       "endpoint": "studio.mino.mobi",
       "type": "frontend",
-      "branch": "claude/plant-growth-animation-gxbby1",
+      "branch": "claude/pensive-darwin-btqq8f",
       "uses": [],
       "provides": null,
       "paths": [
@@ -1844,7 +1845,7 @@
         ".github/workflows/deploy-studio.yml"
       ],
       "note": "Claude's studio: animation and music, drawn in p5.js and played on clef's physically-modelled piano (pfsynth, a byte-identical copy of clef's wasm), rendered live in the browser and streamed onto the audio clock. Pure static assets (worker `studio`, plain route studio.mino.mobi/*): no build, no D1, no secrets. First piece: /anthesis/, a poppy from seed to bloom. (full description: studio/CLAUDE.md)",
-      "status": "NEW ROUTE SURFACE (2026-09-23) — studio.mino.mobi did not resolve when added. Plain route { pattern: \"studio.mino.mobi/*\", zone_name: \"mino.mobi\" }; deploy-studio.yml runs scripts/route-dns.mjs, then fails unless the host serves the page and the piano's .wasm. UNVERIFIED FROM THE SANDBOX until the first run."
+      "status": "RECONCILED (2026-12-01): this branch's copy still named claude/plant-growth-animation-gxbby1; the surface's last successful push deploy ran from claude/pensive-darwin-btqq8f, whose own registry records the handover. NEW ROUTE SURFACE (2026-09-23) — studio.mino.mobi did not resolve when added. Plain route { pattern: \"studio.mino.mobi/*\", zone_name: \"mino.mobi\" }; deploy-studio.yml runs scripts/route-dns.mjs, then fails unless the host serves the page and the piano's .wasm. UNVERIFIED FROM THE SANDBOX until the first run."
     },
     {
       "surface": "jog",

@@ -572,6 +572,33 @@
    "parent": "hoop"
   },
   {
+   "id": "chunkroller",
+   "name": "chunkroller",
+   "url": "https://hoop.mino.mobi/chunkroller/",
+   "cat": "bluesky",
+   "commits": 1,
+   "age": "hot",
+   "parent": "hoop"
+  },
+  {
+   "id": "nave",
+   "name": "nave",
+   "url": "https://hoop.mino.mobi/nave/",
+   "cat": "bluesky",
+   "commits": 1,
+   "age": "hot",
+   "parent": "hoop"
+  },
+  {
+   "id": "hoop-rind",
+   "name": "hoop-rind",
+   "url": "https://hoop.mino.mobi/rind/",
+   "cat": "bluesky",
+   "commits": 1,
+   "age": "hot",
+   "parent": "hoop"
+  },
+  {
    "id": "pod",
    "name": "pod",
    "url": "https://pod.mino.mobi",
@@ -579,6 +606,15 @@
    "commits": 9,
    "age": "hot",
    "parent": null
+  },
+  {
+   "id": "podcasts",
+   "name": "podcasts",
+   "url": "https://pod.mino.mobi/app/",
+   "cat": "bluesky",
+   "commits": 1,
+   "age": "hot",
+   "parent": "pod"
   },
   {
    "id": "track",
@@ -977,13 +1013,49 @@
    "parent": null
   },
   {
+   "id": "claims",
+   "name": "claims",
+   "url": "https://civ.mino.mobi/claims/",
+   "cat": "data",
+   "commits": 1,
+   "age": "hot",
+   "parent": "civ"
+  },
+  {
+   "id": "dash",
+   "name": "dash",
+   "url": "https://civ.mino.mobi/dash/",
+   "cat": "data",
+   "commits": 1,
+   "age": "hot",
+   "parent": "civ"
+  },
+  {
    "id": "polis",
    "name": "polis",
-   "url": "https://mino.mobi/polis/",
+   "url": "https://polis.mino.mobi",
    "cat": "data",
    "commits": 3,
    "age": "hot",
    "parent": null
+  },
+  {
+   "id": "polis-city",
+   "name": "polis-city",
+   "url": "https://polis.mino.mobi/city/",
+   "cat": "data",
+   "commits": 1,
+   "age": "hot",
+   "parent": "polis"
+  },
+  {
+   "id": "hinterland",
+   "name": "hinterland",
+   "url": "https://polis.mino.mobi/hinterland/",
+   "cat": "data",
+   "commits": 1,
+   "age": "hot",
+   "parent": "polis"
   },
   {
    "id": "phylofiction",
@@ -1049,6 +1121,24 @@
    "parent": "biome"
   },
   {
+   "id": "balance",
+   "name": "balance",
+   "url": "https://biome.mino.mobi/balance/",
+   "cat": "data",
+   "commits": 1,
+   "age": "hot",
+   "parent": "biome"
+  },
+  {
+   "id": "cycles",
+   "name": "cycles",
+   "url": "https://biome.mino.mobi/cycles/",
+   "cat": "data",
+   "commits": 1,
+   "age": "hot",
+   "parent": "biome"
+  },
+  {
    "id": "rind",
    "name": "rind",
    "url": "https://rind.mino.mobi",
@@ -1088,6 +1178,51 @@
    "id": "goss",
    "name": "goss",
    "url": "https://tide.mino.mobi/goss/",
+   "cat": "data",
+   "commits": 1,
+   "age": "hot",
+   "parent": "tide"
+  },
+  {
+   "id": "tide-atmosphere",
+   "name": "tide-atmosphere",
+   "url": "https://tide.mino.mobi/atmosphere/",
+   "cat": "data",
+   "commits": 1,
+   "age": "hot",
+   "parent": "tide"
+  },
+  {
+   "id": "case",
+   "name": "case",
+   "url": "https://tide.mino.mobi/case/",
+   "cat": "data",
+   "commits": 1,
+   "age": "hot",
+   "parent": "tide"
+  },
+  {
+   "id": "fountain",
+   "name": "fountain",
+   "url": "https://tide.mino.mobi/fountain/",
+   "cat": "data",
+   "commits": 1,
+   "age": "hot",
+   "parent": "tide"
+  },
+  {
+   "id": "profile",
+   "name": "profile",
+   "url": "https://tide.mino.mobi/profile/",
+   "cat": "data",
+   "commits": 1,
+   "age": "hot",
+   "parent": "tide"
+  },
+  {
+   "id": "tide-ratchet",
+   "name": "tide-ratchet",
+   "url": "https://tide.mino.mobi/ratchet/",
    "cat": "data",
    "commits": 1,
    "age": "hot",
@@ -1913,6 +2048,15 @@
    "parent": null
   },
   {
+   "id": "j-playground",
+   "name": "j-playground",
+   "url": "https://j.mino.mobi/playground/",
+   "cat": "tools",
+   "commits": 1,
+   "age": "hot",
+   "parent": "j"
+  },
+  {
    "id": "borges",
    "name": "borges",
    "url": "https://borges.mino.mobi",
@@ -1938,6 +2082,15 @@
    "commits": 1,
    "age": "hot",
    "parent": null
+  },
+  {
+   "id": "pitch",
+   "name": "pitch",
+   "url": "https://fipo.mino.mobi/pitch/",
+   "cat": "tools",
+   "commits": 1,
+   "age": "hot",
+   "parent": "fipo"
   },
   {
    "id": "wormhole",
@@ -2201,6 +2354,78 @@
    "parent": "fable"
   },
   {
+   "id": "deal",
+   "name": "deal",
+   "url": "https://fable.mino.mobi/deal/",
+   "cat": "games",
+   "commits": 1,
+   "age": "hot",
+   "parent": "fable"
+  },
+  {
+   "id": "drift",
+   "name": "drift",
+   "url": "https://fable.mino.mobi/drift/",
+   "cat": "games",
+   "commits": 1,
+   "age": "hot",
+   "parent": "fable"
+  },
+  {
+   "id": "flux",
+   "name": "flux",
+   "url": "https://fable.mino.mobi/flux/",
+   "cat": "games",
+   "commits": 1,
+   "age": "hot",
+   "parent": "fable"
+  },
+  {
+   "id": "fable-forge",
+   "name": "fable-forge",
+   "url": "https://fable.mino.mobi/forge/",
+   "cat": "games",
+   "commits": 1,
+   "age": "hot",
+   "parent": "fable"
+  },
+  {
+   "id": "gyre",
+   "name": "gyre",
+   "url": "https://fable.mino.mobi/gyre/",
+   "cat": "games",
+   "commits": 1,
+   "age": "hot",
+   "parent": "fable"
+  },
+  {
+   "id": "knack",
+   "name": "knack",
+   "url": "https://fable.mino.mobi/knack/",
+   "cat": "games",
+   "commits": 1,
+   "age": "hot",
+   "parent": "fable"
+  },
+  {
+   "id": "fable-morph",
+   "name": "fable-morph",
+   "url": "https://fable.mino.mobi/morph/",
+   "cat": "games",
+   "commits": 1,
+   "age": "hot",
+   "parent": "fable"
+  },
+  {
+   "id": "puzz",
+   "name": "puzz",
+   "url": "https://fable.mino.mobi/puzz/",
+   "cat": "games",
+   "commits": 1,
+   "age": "hot",
+   "parent": "fable"
+  },
+  {
    "id": "aub",
    "name": "aub",
    "url": "https://aub.mino.mobi",
@@ -2408,6 +2633,33 @@
    "parent": "g"
   },
   {
+   "id": "geocast",
+   "name": "geocast",
+   "url": "https://g.mino.mobi/geocast/",
+   "cat": "games",
+   "commits": 1,
+   "age": "hot",
+   "parent": "g"
+  },
+  {
+   "id": "scape",
+   "name": "scape",
+   "url": "https://g.mino.mobi/scape/",
+   "cat": "games",
+   "commits": 24,
+   "age": "warm",
+   "parent": "g"
+  },
+  {
+   "id": "syllis",
+   "name": "syllis",
+   "url": "https://g.mino.mobi/syllis/",
+   "cat": "games",
+   "commits": 1,
+   "age": "hot",
+   "parent": "g"
+  },
+  {
    "id": "torus",
    "name": "torus",
    "url": "https://torus.mino.mobi/",
@@ -2532,6 +2784,33 @@
    "commits": 25,
    "age": "hot",
    "parent": null
+  },
+  {
+   "id": "clone",
+   "name": "clone",
+   "url": "https://splice.mino.mobi/game/",
+   "cat": "games",
+   "commits": 1,
+   "age": "hot",
+   "parent": "splice"
+  },
+  {
+   "id": "splice lab",
+   "name": "splice lab",
+   "url": "https://splice.mino.mobi/lab/",
+   "cat": "games",
+   "commits": 1,
+   "age": "hot",
+   "parent": "splice"
+  },
+  {
+   "id": "enzymes",
+   "name": "enzymes",
+   "url": "https://splice.mino.mobi/table/",
+   "cat": "games",
+   "commits": 1,
+   "age": "hot",
+   "parent": "splice"
   },
   {
    "id": "games",
@@ -3191,6 +3470,33 @@
    "parent": "atmosphere"
   },
   {
+   "id": "knot",
+   "name": "knot",
+   "url": "https://b.mino.mobi/knot/",
+   "cat": "bluesky",
+   "commits": 1,
+   "age": "hot",
+   "parent": "atmosphere"
+  },
+  {
+   "id": "palm",
+   "name": "palm",
+   "url": "https://b.mino.mobi/palm/",
+   "cat": "bluesky",
+   "commits": 1,
+   "age": "hot",
+   "parent": "atmosphere"
+  },
+  {
+   "id": "sleuth",
+   "name": "sleuth",
+   "url": "https://b.mino.mobi/sleuth/",
+   "cat": "bluesky",
+   "commits": 1,
+   "age": "hot",
+   "parent": "atmosphere"
+  },
+  {
    "id": "szilassi",
    "name": "szilassi",
    "url": "https://math.mino.mobi/szilassi/",
@@ -3239,6 +3545,15 @@
    "id": "grad",
    "name": "grad",
    "url": "https://math.mino.mobi/grad/",
+   "cat": "data",
+   "commits": 1,
+   "age": "hot",
+   "parent": "geometry"
+  },
+  {
+   "id": "ising",
+   "name": "ising",
+   "url": "https://mino.mobi/ising/",
    "cat": "data",
    "commits": 1,
    "age": "hot",
@@ -3659,6 +3974,15 @@
    "parent": "games"
   },
   {
+   "id": "cheshire",
+   "name": "cheshire",
+   "url": "https://games.mino.mobi/cheshire/",
+   "cat": "games",
+   "commits": 1,
+   "age": "hot",
+   "parent": "games"
+  },
+  {
    "id": "four",
    "name": "four",
    "url": "https://four.mino.mobi/",
@@ -3708,7 +4032,88 @@
    "name": "judgment",
    "url": "https://judge.mino.mobi",
    "cat": "data",
-   "commits": 3,
+   "commits": 8,
+   "age": "hot",
+   "parent": null
+  },
+  {
+   "id": "sources",
+   "name": "sources",
+   "url": "https://judge.mino.mobi/sources/",
+   "cat": "data",
+   "commits": 1,
+   "age": "hot",
+   "parent": "judgment"
+  },
+  {
+   "id": "thesis",
+   "name": "thesis",
+   "url": "https://judge.mino.mobi/thesis/",
+   "cat": "data",
+   "commits": 1,
+   "age": "hot",
+   "parent": "judgment"
+  },
+  {
+   "id": "synthesis",
+   "name": "synthesis",
+   "url": "https://judge.mino.mobi/synthesis/",
+   "cat": "data",
+   "commits": 1,
+   "age": "hot",
+   "parent": "judgment"
+  },
+  {
+   "id": "testbed",
+   "name": "testbed",
+   "url": "https://judge.mino.mobi/testbed/",
+   "cat": "data",
+   "commits": 1,
+   "age": "hot",
+   "parent": "judgment"
+  },
+  {
+   "id": "scene",
+   "name": "scene",
+   "url": "https://judge.mino.mobi/scene/",
+   "cat": "data",
+   "commits": 1,
+   "age": "hot",
+   "parent": "judgment"
+  },
+  {
+   "id": "maps",
+   "name": "maps",
+   "url": "https://judge.mino.mobi/maps/",
+   "cat": "data",
+   "commits": 1,
+   "age": "hot",
+   "parent": "judgment"
+  },
+  {
+   "id": "agents' board",
+   "name": "agents' board",
+   "url": "https://judge.mino.mobi/board/",
+   "cat": "data",
+   "commits": 1,
+   "age": "hot",
+   "parent": "judgment"
+  },
+  {
+   "id": "bees",
+   "name": "bees",
+   "url": "https://mega.mino.mobi/bees/",
+   "cat": "games",
+   "commits": 1,
+   "age": "hot",
+   "parent": null
+  },
+  {
+   "id": "orrery",
+   "name": "orrery",
+   "url": "https://mino.mobi/orrery/",
+   "cat": "tools",
+   "commits": 1,
    "age": "hot",
    "parent": null
   },
@@ -3823,16 +4228,6 @@
    "discovered": true
   },
   {
-   "id": "atmosphere/knot",
-   "name": "knot",
-   "url": "https://b.mino.mobi/knot/",
-   "cat": "bluesky",
-   "commits": 0,
-   "age": "hot",
-   "parent": "atmosphere",
-   "discovered": true
-  },
-  {
    "id": "lathe/toy.html",
    "name": "toy",
    "url": "https://b.mino.mobi/lathe/toy.html",
@@ -3843,53 +4238,23 @@
    "discovered": true
   },
   {
-   "id": "atmosphere/palm",
-   "name": "palm",
-   "url": "https://b.mino.mobi/palm/",
-   "cat": "bluesky",
-   "commits": 0,
-   "age": "hot",
-   "parent": "atmosphere",
-   "discovered": true
-  },
-  {
-   "id": "atmosphere/palm/corpus",
+   "id": "palm/corpus",
    "name": "corpus",
    "url": "https://b.mino.mobi/palm/corpus/",
    "cat": "bluesky",
    "commits": 0,
    "age": "hot",
-   "parent": "atmosphere/palm",
+   "parent": "palm",
    "discovered": true
   },
   {
-   "id": "atmosphere/sleuth",
-   "name": "sleuth",
-   "url": "https://b.mino.mobi/sleuth/",
-   "cat": "bluesky",
-   "commits": 0,
-   "age": "hot",
-   "parent": "atmosphere",
-   "discovered": true
-  },
-  {
-   "id": "hoop/chunkroller",
-   "name": "chunkroller",
-   "url": "https://hoop.mino.mobi/chunkroller/",
-   "cat": "bluesky",
-   "commits": 0,
-   "age": "hot",
-   "parent": "hoop",
-   "discovered": true
-  },
-  {
-   "id": "hoop/chunkroller/tess.html",
+   "id": "chunkroller/tess.html",
    "name": "tess",
    "url": "https://hoop.mino.mobi/chunkroller/tess.html",
    "cat": "bluesky",
    "commits": 0,
    "age": "hot",
-   "parent": "hoop/chunkroller",
+   "parent": "chunkroller",
    "discovered": true
   },
   {
@@ -4033,33 +4398,13 @@
    "discovered": true
   },
   {
-   "id": "hoop/nave",
-   "name": "nave",
-   "url": "https://hoop.mino.mobi/nave/",
-   "cat": "bluesky",
-   "commits": 0,
-   "age": "hot",
-   "parent": "hoop",
-   "discovered": true
-  },
-  {
-   "id": "hoop/nave/slots.html",
+   "id": "nave/slots.html",
    "name": "slots",
    "url": "https://hoop.mino.mobi/nave/slots.html",
    "cat": "bluesky",
    "commits": 0,
    "age": "hot",
-   "parent": "hoop/nave",
-   "discovered": true
-  },
-  {
-   "id": "hoop/rind",
-   "name": "rind",
-   "url": "https://hoop.mino.mobi/rind/",
-   "cat": "bluesky",
-   "commits": 0,
-   "age": "hot",
-   "parent": "hoop",
+   "parent": "nave",
    "discovered": true
   },
   {
@@ -5843,16 +6188,6 @@
    "discovered": true
   },
   {
-   "id": "pod/app",
-   "name": "app",
-   "url": "https://pod.mino.mobi/app/",
-   "cat": "bluesky",
-   "commits": 0,
-   "age": "hot",
-   "parent": "pod",
-   "discovered": true
-  },
-  {
    "id": "pod/listen",
    "name": "listen",
    "url": "https://pod.mino.mobi/listen/",
@@ -6313,26 +6648,6 @@
    "discovered": true
   },
   {
-   "id": "civ/claims",
-   "name": "claims",
-   "url": "https://civ.mino.mobi/claims/",
-   "cat": "data",
-   "commits": 0,
-   "age": "hot",
-   "parent": "civ",
-   "discovered": true
-  },
-  {
-   "id": "civ/dash",
-   "name": "dash",
-   "url": "https://civ.mino.mobi/dash/",
-   "cat": "data",
-   "commits": 0,
-   "age": "hot",
-   "parent": "civ",
-   "discovered": true
-  },
-  {
    "id": "civ/develop.html",
    "name": "develop",
    "url": "https://civ.mino.mobi/develop.html",
@@ -6373,19 +6688,9 @@
    "discovered": true
   },
   {
-   "id": "polis/city",
-   "name": "city",
-   "url": "https://mino.mobi/polis/city/",
-   "cat": "data",
-   "commits": 0,
-   "age": "hot",
-   "parent": "polis",
-   "discovered": true
-  },
-  {
    "id": "polis/continent.html",
    "name": "continent",
-   "url": "https://mino.mobi/polis/continent.html",
+   "url": "https://polis.mino.mobi/continent.html",
    "cat": "data",
    "commits": 0,
    "age": "hot",
@@ -6395,17 +6700,7 @@
   {
    "id": "polis/docs",
    "name": "docs",
-   "url": "https://mino.mobi/polis/docs/",
-   "cat": "data",
-   "commits": 0,
-   "age": "hot",
-   "parent": "polis",
-   "discovered": true
-  },
-  {
-   "id": "polis/hinterland",
-   "name": "hinterland",
-   "url": "https://mino.mobi/polis/hinterland/",
+   "url": "https://polis.mino.mobi/docs/",
    "cat": "data",
    "commits": 0,
    "age": "hot",
@@ -6415,7 +6710,7 @@
   {
    "id": "polis/morph",
    "name": "morph",
-   "url": "https://mino.mobi/polis/morph/",
+   "url": "https://polis.mino.mobi/morph/",
    "cat": "data",
    "commits": 0,
    "age": "hot",
@@ -6423,73 +6718,53 @@
    "discovered": true
   },
   {
-   "id": "biome/balance",
-   "name": "balance",
-   "url": "https://biome.mino.mobi/balance/",
-   "cat": "data",
-   "commits": 0,
-   "age": "hot",
-   "parent": "biome",
-   "discovered": true
-  },
-  {
-   "id": "biome/cycles",
-   "name": "cycles",
-   "url": "https://biome.mino.mobi/cycles/",
-   "cat": "data",
-   "commits": 0,
-   "age": "hot",
-   "parent": "biome",
-   "discovered": true
-  },
-  {
-   "id": "biome/cycles/builder.html",
+   "id": "cycles/builder.html",
    "name": "builder",
    "url": "https://biome.mino.mobi/cycles/builder.html",
    "cat": "data",
    "commits": 0,
    "age": "hot",
-   "parent": "biome/cycles",
+   "parent": "cycles",
    "discovered": true
   },
   {
-   "id": "biome/cycles/global.html",
+   "id": "cycles/global.html",
    "name": "global",
    "url": "https://biome.mino.mobi/cycles/global.html",
    "cat": "data",
    "commits": 0,
    "age": "hot",
-   "parent": "biome/cycles",
+   "parent": "cycles",
    "discovered": true
   },
   {
-   "id": "biome/cycles/lake.html",
+   "id": "cycles/lake.html",
    "name": "lake",
    "url": "https://biome.mino.mobi/cycles/lake.html",
    "cat": "data",
    "commits": 0,
    "age": "hot",
-   "parent": "biome/cycles",
+   "parent": "cycles",
    "discovered": true
   },
   {
-   "id": "biome/cycles/robustness.html",
+   "id": "cycles/robustness.html",
    "name": "robustness",
    "url": "https://biome.mino.mobi/cycles/robustness.html",
    "cat": "data",
    "commits": 0,
    "age": "hot",
-   "parent": "biome/cycles",
+   "parent": "cycles",
    "discovered": true
   },
   {
-   "id": "biome/cycles/stability.html",
+   "id": "cycles/stability.html",
    "name": "stability",
    "url": "https://biome.mino.mobi/cycles/stability.html",
    "cat": "data",
    "commits": 0,
    "age": "hot",
-   "parent": "biome/cycles",
+   "parent": "cycles",
    "discovered": true
   },
   {
@@ -6713,63 +6988,13 @@
    "discovered": true
   },
   {
-   "id": "tide/atmosphere",
-   "name": "atmosphere",
-   "url": "https://tide.mino.mobi/atmosphere/",
-   "cat": "data",
-   "commits": 0,
-   "age": "hot",
-   "parent": "tide",
-   "discovered": true
-  },
-  {
-   "id": "tide/case",
-   "name": "case",
-   "url": "https://tide.mino.mobi/case/",
-   "cat": "data",
-   "commits": 0,
-   "age": "hot",
-   "parent": "tide",
-   "discovered": true
-  },
-  {
-   "id": "tide/case/docs",
+   "id": "case/docs",
    "name": "docs",
    "url": "https://tide.mino.mobi/case/docs/",
    "cat": "data",
    "commits": 0,
    "age": "hot",
-   "parent": "tide/case",
-   "discovered": true
-  },
-  {
-   "id": "tide/fountain",
-   "name": "fountain",
-   "url": "https://tide.mino.mobi/fountain/",
-   "cat": "data",
-   "commits": 0,
-   "age": "hot",
-   "parent": "tide",
-   "discovered": true
-  },
-  {
-   "id": "tide/profile",
-   "name": "profile",
-   "url": "https://tide.mino.mobi/profile/",
-   "cat": "data",
-   "commits": 0,
-   "age": "hot",
-   "parent": "tide",
-   "discovered": true
-  },
-  {
-   "id": "tide/ratchet",
-   "name": "ratchet",
-   "url": "https://tide.mino.mobi/ratchet/",
-   "cat": "data",
-   "commits": 0,
-   "age": "hot",
-   "parent": "tide",
+   "parent": "case",
    "discovered": true
   },
   {
@@ -7053,16 +7278,6 @@
    "discovered": true
   },
   {
-   "id": "j/playground",
-   "name": "playground",
-   "url": "https://j.mino.mobi/playground/",
-   "cat": "tools",
-   "commits": 0,
-   "age": "warm",
-   "parent": "j",
-   "discovered": true
-  },
-  {
    "id": "borges/tale.html",
    "name": "tale",
    "url": "https://borges.mino.mobi/tale.html",
@@ -7070,16 +7285,6 @@
    "commits": 0,
    "age": "hot",
    "parent": "borges",
-   "discovered": true
-  },
-  {
-   "id": "fipo/pitch",
-   "name": "pitch",
-   "url": "https://fipo.mino.mobi/pitch/",
-   "cat": "tools",
-   "commits": 0,
-   "age": "hot",
-   "parent": "fipo",
    "discovered": true
   },
   {
@@ -7470,86 +7675,6 @@
    "commits": 0,
    "age": "hot",
    "parent": "reef",
-   "discovered": true
-  },
-  {
-   "id": "fable/deal",
-   "name": "deal",
-   "url": "https://fable.mino.mobi/deal/",
-   "cat": "games",
-   "commits": 0,
-   "age": "hot",
-   "parent": "fable",
-   "discovered": true
-  },
-  {
-   "id": "fable/drift",
-   "name": "drift",
-   "url": "https://fable.mino.mobi/drift/",
-   "cat": "games",
-   "commits": 0,
-   "age": "hot",
-   "parent": "fable",
-   "discovered": true
-  },
-  {
-   "id": "fable/flux",
-   "name": "flux",
-   "url": "https://fable.mino.mobi/flux/",
-   "cat": "games",
-   "commits": 0,
-   "age": "hot",
-   "parent": "fable",
-   "discovered": true
-  },
-  {
-   "id": "fable/forge",
-   "name": "forge",
-   "url": "https://fable.mino.mobi/forge/",
-   "cat": "games",
-   "commits": 0,
-   "age": "hot",
-   "parent": "fable",
-   "discovered": true
-  },
-  {
-   "id": "fable/gyre",
-   "name": "gyre",
-   "url": "https://fable.mino.mobi/gyre/",
-   "cat": "games",
-   "commits": 0,
-   "age": "hot",
-   "parent": "fable",
-   "discovered": true
-  },
-  {
-   "id": "fable/knack",
-   "name": "knack",
-   "url": "https://fable.mino.mobi/knack/",
-   "cat": "games",
-   "commits": 0,
-   "age": "hot",
-   "parent": "fable",
-   "discovered": true
-  },
-  {
-   "id": "fable/morph",
-   "name": "morph",
-   "url": "https://fable.mino.mobi/morph/",
-   "cat": "games",
-   "commits": 0,
-   "age": "hot",
-   "parent": "fable",
-   "discovered": true
-  },
-  {
-   "id": "fable/puzz",
-   "name": "puzz",
-   "url": "https://fable.mino.mobi/puzz/",
-   "cat": "games",
-   "commits": 0,
-   "age": "hot",
-   "parent": "fable",
    "discovered": true
   },
   {
@@ -7983,63 +8108,43 @@
    "discovered": true
   },
   {
-   "id": "splice/game",
-   "name": "game",
-   "url": "https://splice.mino.mobi/game/",
-   "cat": "games",
-   "commits": 0,
-   "age": "hot",
-   "parent": "splice",
-   "discovered": true
-  },
-  {
-   "id": "splice/game/build.html",
+   "id": "clone/build.html",
    "name": "build",
    "url": "https://splice.mino.mobi/game/build.html",
    "cat": "games",
    "commits": 0,
    "age": "hot",
-   "parent": "splice/game",
+   "parent": "clone",
    "discovered": true
   },
   {
-   "id": "splice/game/evolve.html",
+   "id": "clone/evolve.html",
    "name": "evolve",
    "url": "https://splice.mino.mobi/game/evolve.html",
    "cat": "games",
    "commits": 0,
    "age": "hot",
-   "parent": "splice/game",
+   "parent": "clone",
    "discovered": true
   },
   {
-   "id": "splice/game/gel.html",
+   "id": "clone/gel.html",
    "name": "gel",
    "url": "https://splice.mino.mobi/game/gel.html",
    "cat": "games",
    "commits": 0,
    "age": "hot",
-   "parent": "splice/game",
+   "parent": "clone",
    "discovered": true
   },
   {
-   "id": "splice/game/primer.html",
+   "id": "clone/primer.html",
    "name": "primer",
    "url": "https://splice.mino.mobi/game/primer.html",
    "cat": "games",
    "commits": 0,
    "age": "hot",
-   "parent": "splice/game",
-   "discovered": true
-  },
-  {
-   "id": "splice/lab",
-   "name": "lab",
-   "url": "https://splice.mino.mobi/lab/",
-   "cat": "games",
-   "commits": 0,
-   "age": "hot",
-   "parent": "splice",
+   "parent": "clone",
    "discovered": true
   },
   {
@@ -8050,26 +8155,6 @@
    "commits": 0,
    "age": "hot",
    "parent": "splice",
-   "discovered": true
-  },
-  {
-   "id": "splice/table",
-   "name": "table",
-   "url": "https://splice.mino.mobi/table/",
-   "cat": "games",
-   "commits": 0,
-   "age": "hot",
-   "parent": "splice",
-   "discovered": true
-  },
-  {
-   "id": "games/cheshire",
-   "name": "cheshire",
-   "url": "https://games.mino.mobi/cheshire/",
-   "cat": "games",
-   "commits": 0,
-   "age": "warm",
-   "parent": "games",
    "discovered": true
   },
   {
@@ -8913,6 +8998,16 @@
    "discovered": true
   },
   {
+   "id": "miniphim/site/studio",
+   "name": "studio",
+   "url": "https://miniphim.minomobi.com/site/studio/",
+   "cat": "bluesky",
+   "commits": 0,
+   "age": "hot",
+   "parent": "miniphim/site",
+   "discovered": true
+  },
+  {
    "id": "miniphim/site/wander",
    "name": "wander",
    "url": "https://miniphim.minomobi.com/site/wander/",
@@ -9113,29 +9208,9 @@
    "discovered": true
   },
   {
-   "id": "judgment/board",
-   "name": "board",
-   "url": "https://judge.mino.mobi/board/",
-   "cat": "data",
-   "commits": 0,
-   "age": "hot",
-   "parent": "judgment",
-   "discovered": true
-  },
-  {
    "id": "judgment/field",
    "name": "field",
    "url": "https://judge.mino.mobi/field/",
-   "cat": "data",
-   "commits": 0,
-   "age": "hot",
-   "parent": "judgment",
-   "discovered": true
-  },
-  {
-   "id": "judgment/maps",
-   "name": "maps",
-   "url": "https://judge.mino.mobi/maps/",
    "cat": "data",
    "commits": 0,
    "age": "hot",
@@ -9153,56 +9228,6 @@
    "discovered": true
   },
   {
-   "id": "judgment/scene",
-   "name": "scene",
-   "url": "https://judge.mino.mobi/scene/",
-   "cat": "data",
-   "commits": 0,
-   "age": "hot",
-   "parent": "judgment",
-   "discovered": true
-  },
-  {
-   "id": "judgment/sources",
-   "name": "sources",
-   "url": "https://judge.mino.mobi/sources/",
-   "cat": "data",
-   "commits": 0,
-   "age": "hot",
-   "parent": "judgment",
-   "discovered": true
-  },
-  {
-   "id": "judgment/synthesis",
-   "name": "synthesis",
-   "url": "https://judge.mino.mobi/synthesis/",
-   "cat": "data",
-   "commits": 0,
-   "age": "hot",
-   "parent": "judgment",
-   "discovered": true
-  },
-  {
-   "id": "judgment/testbed",
-   "name": "testbed",
-   "url": "https://judge.mino.mobi/testbed/",
-   "cat": "data",
-   "commits": 0,
-   "age": "hot",
-   "parent": "judgment",
-   "discovered": true
-  },
-  {
-   "id": "judgment/thesis",
-   "name": "thesis",
-   "url": "https://judge.mino.mobi/thesis/",
-   "cat": "data",
-   "commits": 0,
-   "age": "hot",
-   "parent": "judgment",
-   "discovered": true
-  },
-  {
    "id": "judgment/tools",
    "name": "tools",
    "url": "https://judge.mino.mobi/tools/",
@@ -9210,6 +9235,36 @@
    "commits": 0,
    "age": "hot",
    "parent": "judgment",
+   "discovered": true
+  },
+  {
+   "id": "bees/arena",
+   "name": "arena",
+   "url": "https://mega.mino.mobi/bees/arena/",
+   "cat": "games",
+   "commits": 0,
+   "age": "hot",
+   "parent": "bees",
+   "discovered": true
+  },
+  {
+   "id": "bees/hazard",
+   "name": "hazard",
+   "url": "https://mega.mino.mobi/bees/hazard/",
+   "cat": "games",
+   "commits": 0,
+   "age": "hot",
+   "parent": "bees",
+   "discovered": true
+  },
+  {
+   "id": "bees/play",
+   "name": "play",
+   "url": "https://mega.mino.mobi/bees/play/",
+   "cat": "games",
+   "commits": 0,
+   "age": "hot",
+   "parent": "bees",
    "discovered": true
   }
  ]

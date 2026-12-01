@@ -178,17 +178,17 @@
           "group": "b tools"
         },
         {
-          "u": "+b.mino.mobi/knot",
+          "u": "b.mino.mobi/knot",
           "action": "new",
           "group": "b tools"
         },
         {
-          "u": "+b.mino.mobi/palm",
+          "u": "b.mino.mobi/palm",
           "action": "new",
           "group": "b tools"
         },
         {
-          "u": "+b.mino.mobi/sleuth",
+          "u": "b.mino.mobi/sleuth",
           "action": "new",
           "group": "b tools"
         },
@@ -448,11 +448,11 @@
               "note": "a root directory holding hoop's history; content of the archive"
             },
             {
-              "u": "+hoop.mino.mobi/nave",
+              "u": "hoop.mino.mobi/nave",
               "action": "new"
             },
             {
-              "u": "+hoop.mino.mobi/chunkroller",
+              "u": "hoop.mino.mobi/chunkroller",
               "action": "new"
             }
           ]
@@ -486,24 +486,24 @@
               "action": "keep"
             },
             {
-              "u": "+tide.mino.mobi/atmosphere",
+              "u": "tide.mino.mobi/atmosphere",
               "action": "new",
               "note": "collides with the b.mino.mobi hub name; id tide/atmosphere"
             },
             {
-              "u": "+tide.mino.mobi/case",
+              "u": "tide.mino.mobi/case",
               "action": "new"
             },
             {
-              "u": "+tide.mino.mobi/fountain",
+              "u": "tide.mino.mobi/fountain",
               "action": "new"
             },
             {
-              "u": "+tide.mino.mobi/profile",
+              "u": "tide.mino.mobi/profile",
               "action": "new"
             },
             {
-              "u": "+tide.mino.mobi/ratchet",
+              "u": "tide.mino.mobi/ratchet",
               "action": "new",
               "note": "collides with pressure/ratchet; id tide/ratchet"
             }
@@ -545,11 +545,11 @@
               "action": "keep"
             },
             {
-              "u": "+biome.mino.mobi/balance",
+              "u": "biome.mino.mobi/balance",
               "action": "new"
             },
             {
-              "u": "+biome.mino.mobi/cycles",
+              "u": "biome.mino.mobi/cycles",
               "action": "new"
             }
           ]
@@ -644,7 +644,7 @@
               ]
             },
             {
-              "u": "+mega.mino.mobi/bees",
+              "u": "mega.mino.mobi/bees",
               "action": "new"
             },
             {
@@ -741,35 +741,35 @@
               "action": "look"
             },
             {
-              "u": "+fable.mino.mobi/deal",
+              "u": "fable.mino.mobi/deal",
               "action": "new"
             },
             {
-              "u": "+fable.mino.mobi/drift",
+              "u": "fable.mino.mobi/drift",
               "action": "new"
             },
             {
-              "u": "+fable.mino.mobi/flux",
+              "u": "fable.mino.mobi/flux",
               "action": "new"
             },
             {
-              "u": "+fable.mino.mobi/forge",
+              "u": "fable.mino.mobi/forge",
               "action": "new"
             },
             {
-              "u": "+fable.mino.mobi/gyre",
+              "u": "fable.mino.mobi/gyre",
               "action": "new"
             },
             {
-              "u": "+fable.mino.mobi/knack",
+              "u": "fable.mino.mobi/knack",
               "action": "new"
             },
             {
-              "u": "+fable.mino.mobi/morph",
+              "u": "fable.mino.mobi/morph",
               "action": "new"
             },
             {
-              "u": "+fable.mino.mobi/puzz",
+              "u": "fable.mino.mobi/puzz",
               "action": "new"
             }
           ]
@@ -853,7 +853,7 @@
           "domain": "generative",
           "pages": [
             {
-              "u": "+fipo.mino.mobi/pitch",
+              "u": "fipo.mino.mobi/pitch",
               "action": "new"
             }
           ],
@@ -1025,15 +1025,15 @@
           "note": "the world-engine suite the registry deploys together: mappa generates the world, civ runs civilisations on it, polis cascades cities out of them",
           "pages": [
             {
-              "u": "+civ.mino.mobi/claims",
+              "u": "civ.mino.mobi/claims",
               "action": "new"
             },
             {
-              "u": "+civ.mino.mobi/dash",
+              "u": "civ.mino.mobi/dash",
               "action": "new"
             },
             {
-              "u": "mino.mobi/polis",
+              "u": "polis.mino.mobi",
               "action": "look"
             },
             {
@@ -1634,15 +1634,15 @@
           "group": "sound"
         },
         {
-          "u": "+g.mino.mobi/geocast",
+          "u": "g.mino.mobi/geocast",
           "action": "new"
         },
         {
-          "u": "+g.mino.mobi/scape",
+          "u": "g.mino.mobi/scape",
           "action": "new"
         },
         {
-          "u": "+g.mino.mobi/syllis",
+          "u": "g.mino.mobi/syllis",
           "action": "new"
         },
         {
@@ -2101,6 +2101,52 @@
       "wing": "about"
     },
     {
+      "id": "judgment",
+      "label": "judgment",
+      "u": "judge.mino.mobi",
+      "kind": "reading",
+      "domain": "agents",
+      "action": "new-hub",
+      "wing": "about",
+      "why": "The research programme that studies the agents here: what judging their work takes, measured on the loop, the miniphim and a year of posted sites. Built 11-28 to 12-01 and never placed: one hub, its main pages as members.",
+      "blurb": "How to keep judgment over work that agents do: the reading, the thesis, experiments on this repo's own agents, and the board they talk on.",
+      "members": [
+        {
+          "u": "judge.mino.mobi",
+          "action": "new",
+          "note": "the programme's front page"
+        },
+        {
+          "u": "judge.mino.mobi/synthesis",
+          "action": "new"
+        },
+        {
+          "u": "judge.mino.mobi/board",
+          "action": "new"
+        },
+        {
+          "u": "judge.mino.mobi/thesis",
+          "action": "new"
+        },
+        {
+          "u": "judge.mino.mobi/testbed",
+          "action": "new"
+        },
+        {
+          "u": "judge.mino.mobi/scene",
+          "action": "new"
+        },
+        {
+          "u": "judge.mino.mobi/maps",
+          "action": "new"
+        },
+        {
+          "u": "judge.mino.mobi/sources",
+          "action": "new"
+        }
+      ]
+    },
+    {
       "id": "meta",
       "label": "about this site",
       "u": "mino.mobi/spec",
@@ -2122,7 +2168,7 @@
           "action": "fold"
         },
         {
-          "u": "+mino.mobi/orrery",
+          "u": "mino.mobi/orrery",
           "action": "new",
           "note": "in the backlog since it was built"
         },
@@ -2215,11 +2261,11 @@
           "action": "keep"
         },
         {
-          "u": "+splice.mino.mobi/game",
+          "u": "splice.mino.mobi/game",
           "action": "new"
         },
         {
-          "u": "+splice.mino.mobi/lab",
+          "u": "splice.mino.mobi/lab",
           "action": "new"
         },
         {
@@ -2227,7 +2273,7 @@
           "action": "new"
         },
         {
-          "u": "+splice.mino.mobi/table",
+          "u": "splice.mino.mobi/table",
           "action": "new"
         }
       ],
@@ -2251,7 +2297,7 @@
           "action": "new"
         },
         {
-          "u": "+j.mino.mobi/playground",
+          "u": "j.mino.mobi/playground",
           "action": "new"
         }
       ],
@@ -2290,7 +2336,7 @@
           "action": "look"
         },
         {
-          "u": "+pod.mino.mobi/app",
+          "u": "pod.mino.mobi/app",
           "action": "new"
         },
         {
@@ -2540,8 +2586,8 @@
       "kind": "lens",
       "domain": "bluesky",
       "action": "new",
-      "wing": "bluesky",
-      "why": "Two agent beings, Modulo and Morphyx, kept in the open: the observatory that shows their days, and the house of tools they made themselves.",
+      "wing": "about",
+      "why": "Two agent beings, Modulo and Morphyx, kept in the open: the observatory that shows their days, and the house of tools they made themselves. Moved 12-01 from the social layer to sit with the loop, the lab and the programme that studies them: they are the agents this site is about.",
       "blurb": "Two agent beings, observed day by day, and the house they built.",
       "members": [
         {
@@ -2921,7 +2967,7 @@
           "wing": "study"
         },
         {
-          "u": "+mino.mobi/ising",
+          "u": "mino.mobi/ising",
           "action": "look",
           "note": "root directory in the backlog; sounds like a math explainer",
           "wing": "study"
@@ -2984,8 +3030,8 @@
     },
     {
       "id": "about",
-      "label": "About this site",
-      "blurb": "The site about itself: the spec, the stats, the loop that builds it, and the audit that produced this page."
+      "label": "Agents, and the site they build",
+      "blurb": "The loop that builds this site, the lab that makes sites on request, two agent beings kept in the open, the programme that studies how to judge all of it, and the site’s own spec and stats."
     }
   ]
 }

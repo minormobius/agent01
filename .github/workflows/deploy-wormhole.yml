@@ -2,7 +2,7 @@ name: Deploy wormhole (academic wormhole roulette)
 
 on:
   push:
-    branches: ['claude/academic-wormhole-roulette-lpuqfq']
+    branches: ['claude/wormhole-marginalia']
     paths:
       - 'wormhole/**'
       - 'packages/dataviz/**'
