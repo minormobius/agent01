@@ -6,7 +6,7 @@
 # Surface index — where everything lives
 
 Every independently-deployed surface in this repo, generated from
-[`deploy-registry.json`](../deploy-registry.json). **113 surfaces.**
+[`deploy-registry.json`](../deploy-registry.json). **114 surfaces.**
 
 This is the index to read first. Root [`CLAUDE.md`](../CLAUDE.md) carries the
 rules that apply everywhere; the per-surface **Docs** column below carries the
@@ -56,6 +56,7 @@ deliberately doesn't have one, because a hand-kept list rots and this doesn't.
 | `chat` | fullstack | `chat` | [chat.mino.mobi](https://chat.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`chat/CLAUDE.md`](../chat/CLAUDE.md) | Conversation-practice dojo. An AI partner (Workers AI Llama 3.3 70B) plays your counterpart and a theory-grounded rubric scores the exchange; multiplayer DO rooms are roadmap. |
 | `civ` | backend | `civ` | [civ.mino.mobi](https://civ.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`civ/CLAUDE.md`](../civ/CLAUDE.md) | Coevolutionary agent-based civilization simulation on a mappa world (worker civ, custom_domain civ.mino.mobi)… (full description: civ/CLAUDE.md) |
 | `clef` | frontend | `clef` | [clef.mino.mobi](https://clef.mino.mobi) | `claude/plant-growth-animation-gxbby1` | [`clef/CLAUDE.md`](../clef/CLAUDE.md) | Sheet music in plain text: reads LilyPond notation, engraves it as classical notation, plays it back, and publishes the score to your own repository. |
+| `club` | fullstack | `club` | [club.mino.mobi](https://club.mino.mobi) | `claude/focused-knuth-f0oawl` | [`club/CLAUDE.md`](../club/CLAUDE.md) | A book club on Bluesky's new private Spaces. Chapter notes stay hidden until you have read that far, and the roster shows who is ready for Spaces. A preview on a sample book while Spaces roll out. |
 | `crm` | frontend | `crm` | [crm.mino.mobi (pending attach)](https://crm.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`crm/CLAUDE.md`](../crm/CLAUDE.md) | Vault CRM. Encrypted contact records sealed to PDS with ECDH + AES-GCM; tiered sharing for team members. |
 | `cron` | backend | `workers/cron` | `minomobi-cron` | `claude/minomobi-landing-page-vg37b8` | [`workers/cron/CLAUDE.md`](../workers/cron/CLAUDE.md) | The cron trampoline, and as of 2026-07-30 a NO-OP: it has never dispatched anything, because GITHUB_PAT was never set and every fire is a silent 401… |
 | `del` | frontend | `del` | [del.mino.mobi](https://del.mino.mobi) | `claude/agent-social-media-drlzxn` | [`del/CLAUDE.md`](../del/CLAUDE.md) | The miniphim observatory: two agent beings, Modulo (who measures) and Morphyx (who makes), split from one person and sharpened in a lab before they launch on Delvetown and Bluesky… |

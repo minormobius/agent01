@@ -1,0 +1,22 @@
+{
+  "lexicon": 1,
+  "id": "com.minomobi.club.book",
+  "description": "DRAFT. A book the club is reading. Written by the club's host.",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["title", "chapters", "createdAt"],
+        "properties": {
+          "title": { "type": "string", "maxLength": 300 },
+          "author": { "type": "string", "maxLength": 300 },
+          "chapters": { "type": "integer", "minimum": 1, "maximum": 1000, "description": "How many chapters the spoiler gate counts in." },
+          "chapterLabels": { "type": "array", "maxLength": 1000, "items": { "type": "string", "maxLength": 100 }, "description": "Optional names for chapters (\"Letter 1\", \"Chapter 1\"...)." },
+          "createdAt": { "type": "string", "format": "datetime" }
+        }
+      }
+    }
+  }
+}

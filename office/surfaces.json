@@ -194,6 +194,15 @@
    "parent": null
   },
   {
+   "id": "club",
+   "name": "club",
+   "url": "https://club.mino.mobi/",
+   "cat": "bluesky",
+   "commits": 6,
+   "age": "hot",
+   "parent": null
+  },
+  {
    "id": "wheel of misfortune",
    "name": "wheel of misfortune",
    "url": "https://mino.mobi/misfortune/",

@@ -282,6 +282,17 @@
       "d": "Your Bluesky circle. Handle in, circle out: you in the middle, your closest 24 in two rings, ranked by every like, repost, reply and quote between you over 20 days. No sign-in, no app password, nothing stored; a shareable card with the numbers behind it."
     },
     {
+      "n": "club",
+      "u": "https://club.mino.mobi/",
+      "c": "bluesky",
+      "k": 6,
+      "a": "hot",
+      "t": "2026-12-01",
+      "b": "2026-12-01",
+      "surface": "club",
+      "d": "A book club on Bluesky's new private Spaces. Chapter notes stay hidden until you have read that far, and the roster shows who is ready for Spaces. A preview on a sample book while Spaces roll out."
+    },
+    {
       "n": "wheel of misfortune",
       "u": "https://mino.mobi/misfortune/",
       "c": "games",

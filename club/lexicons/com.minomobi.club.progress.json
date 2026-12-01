@@ -1,0 +1,20 @@
+{
+  "lexicon": 1,
+  "id": "com.minomobi.club.progress",
+  "description": "DRAFT. How far a member has read in one book. One record per member per book, keyed by the book record's rkey, so updating it replaces it.",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "any",
+      "record": {
+        "type": "object",
+        "required": ["book", "chapter", "updatedAt"],
+        "properties": {
+          "book": { "type": "string", "maxLength": 512, "description": "The book record's at:space URI." },
+          "chapter": { "type": "integer", "minimum": 0, "description": "Chapters finished. 0 = not started; equal to the book's chapters = finished." },
+          "updatedAt": { "type": "string", "format": "datetime" }
+        }
+      }
+    }
+  }
+}
