@@ -1787,23 +1787,56 @@
    "side": 1,
    "correct": true,
    "earnedBps": 47.98
+  },
+  {
+   "asset": "BTC",
+   "closes_ms": 1796040000000,
+   "closes_utc": "2026-11-30T12:00:00.000Z",
+   "r": -0.267,
+   "past": 213.49,
+   "fwd": -96.37,
+   "side": -1,
+   "correct": true,
+   "earnedBps": 96.37
+  },
+  {
+   "asset": "ETH",
+   "closes_ms": 1796040000000,
+   "closes_utc": "2026-11-30T12:00:00.000Z",
+   "r": -0.267,
+   "past": 169.56,
+   "fwd": -11.44,
+   "side": -1,
+   "correct": true,
+   "earnedBps": 11.44
+  },
+  {
+   "asset": "SOL",
+   "closes_ms": 1796040000000,
+   "closes_utc": "2026-11-30T12:00:00.000Z",
+   "r": -0.267,
+   "past": 125.55,
+   "fwd": -5.6,
+   "side": -1,
+   "correct": true,
+   "earnedBps": 5.6
   }
  ],
- "updated_utc": "2026-11-30T10:09:13.542Z",
+ "updated_utc": "2026-12-01T04:01:39.145Z",
  "verdict": {
-  "n": 162,
-  "right": 68,
-  "accuracy": 0.41975308641975306,
-  "p": 0.9832138739401213,
-  "grossBps": -23.656728395061727,
-  "netBps": -33.056728395061725,
+  "n": 165,
+  "right": 71,
+  "accuracy": 0.4303030303030303,
+  "p": 0.9693108364453804,
+  "grossBps": -22.539272727272728,
+  "netBps": -31.93927272727273,
   "claim": null,
-  "status": "162 of the 200 predictions the registration requires before any claim — 38 to go."
+  "status": "165 of the 200 predictions the registration requires before any claim — 35 to go."
  },
  "accrual": {
   "measured_per_day": 1.75,
   "measured_against": "208 days of 1h candles, BTC/ETH/SOL, the registered rule",
   "spec_note_is_wrong": "known_weaknesses says 2 per asset per day and ~33 days; it is 1 per asset per day, the gate passes 64.7%, and n=200 is about 114 days. The spec file is left frozen."
  },
- "eta_days": 22
+ "eta_days": 20
 }
