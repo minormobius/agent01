@@ -9113,6 +9113,16 @@
    "discovered": true
   },
   {
+   "id": "judgment/board",
+   "name": "board",
+   "url": "https://judge.mino.mobi/board/",
+   "cat": "data",
+   "commits": 0,
+   "age": "hot",
+   "parent": "judgment",
+   "discovered": true
+  },
+  {
    "id": "judgment/field",
    "name": "field",
    "url": "https://judge.mino.mobi/field/",
