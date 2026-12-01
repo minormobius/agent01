@@ -82,7 +82,7 @@ function readout(y) {
   const g = y.groups, Zs = A.sun.bulk, live = [];
   live.push(`At s ${y.s}${y.s === 1.5152 ? " (our strength)" : ""} with cores growing ×${y.g}, the first stars return <b class="d4">${y.p.toPrecision(2)}</b> of the mass they lock away as metals (the net yield p).`);
   live.push(`Of that, <b>${pct(g.peak)}</b> burnt to equilibrium in exploding cores, <b>${pct(g.rock)}</b> to the rock row, and <b>${pct(g.ash)}</b> is ash returned unburnt.`);
-  live.push(`For scale: our Sun's gas is <b class="d3">${pct(Zs.Z)}</b> metals (Z ${Zs.Z}, the present photosphere; ${Zs.protosolar.Z} when it formed), after many generations. A galaxy that has turned half its gas into stars holds about 0.7 p, if each generation's metals mix back in at once (the closed box).`);
+  live.push(`For scale: our Sun's gas is <b class="d3">${pct(Zs.Z)}</b> metals (Z ${Zs.Z}, the present photosphere; ${Zs.protosolar.Z} when it formed), after many generations. A four-dimensional galaxy's gas, followed for 60 billion years (paper 2, section 5), holds 8–10% metals near our strength after 10 billion years at the middle choice, almost all of it the equilibrium band; with the slower second generation fed back, about a third less.`);
   if (g.extrapolated > 0.05) live.push(`<span class="warn">At this strength ${pct(g.extrapolated)} of the metals are the rock-row products of ash below element 8, past the rows heavy computes (8 and up): placed by moving element 8's row down, so which elements they are is uncertain.</span>`);
   $("readout").innerHTML = live.join(" ");
 }

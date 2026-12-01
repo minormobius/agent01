@@ -117,6 +117,13 @@ function labels(M, s, w, h, W, K, st) {
 }
 /* ——— the readout and the profile ——— */
 const ageTxt = (t) => (t == null ? "—" : t === 0 ? "0" : t >= 1 ? `${t.toPrecision(3)} billion years` : t >= 1e-3 ? `${(t * 1e3).toPrecision(3)} million years` : `${Math.round(t * 1e9).toLocaleString("en")} years`);
+// how a track ends: a whole main sequence, or a lower bound (the run outlived its age limit, or stopped where a stirred core
+// switched off or the energy books parted, before the centre's hydrogen ran out)
+const endTxt = (tr) => /below 0\.001/.test(tr.stopped ?? "") ? `of a main sequence that ends at ${ageTxt(tr.tEnd)}`
+  : /tmax|limit/.test(tr.stopped ?? "") ? `of a main sequence that lasts more than ${ageTxt(tr.tEnd)} (run to its age limit)`
+  : tr.stopped ? `of a main sequence that lasts at least ${ageTxt(tr.tEnd)} (the run stops there, with ${(100 * lastSnap(tr).Xc).toFixed(1)}% of the centre's hydrogen left)`
+  : `of a main sequence that ends at ${ageTxt(tr.tEnd)}`;
+const lastSnap = (tr) => tr.snaps[tr.snaps.length - 1];
 function readout() {
   const st = star(), q = seq(), tr = track(); if (!st) return; const four = state.world === "four";
   const massTxt = (four ? `${st.m} M<sub>Ch</sub> <span class="dim">(${sci(st.Mkg / MSUN)} of our Suns' mass; a 4D star holds far more matter)</span>` : `${st.m} M☉`) + (tr ? ` <span class="sunflag" style="color:#9fe3b0;border-color:#5aa86f">aged</span>` : "");
@@ -124,7 +131,7 @@ function readout() {
   const outer = st.layers.envNote ? `<span class="dim">${st.layers.envNote}</span>` : deep ? `deep: stirred from ${deep.bot.toFixed(2)} R to the surface` : thin ? `none to speak of: a wafer holding ${sci(thin.mass, 1)} of the mass` : "none";
   const rows = [["mass", massTxt], ["radius", four ? `${sci(st.R / 1e3)} km` : `${(st.R / RSUN).toFixed(2)} R☉`], ["luminosity", `${sci(st.L)} W${four ? "" : ` (${(st.L / LSUN).toPrecision(2)} L☉)`}`],
     ["surface", `<i class="sw" style="background:rgb(${st.colour.join(",")})"></i>${st.Teff.toLocaleString("en")} K`], ["centre", `${(st.Tc / 1e6).toFixed(1)} million K${st.rhoc ? `, ${sci(st.rhoc)} kg/m${four ? "⁴" : "³"}` : ""}`],
-    ...(tr ? [["age", `${ageTxt(st.t)} <span class="dim">of a main sequence that ends at ${ageTxt(tr.tEnd)}${tr.ref ? ` (MIST: ${ageTxt(tr.ref.tmsGyr)})` : ""}</span>`], ["centre's hydrogen", `${(100 * st.Xc).toFixed(1)}% by mass <span class="dim">(born with ${(100 * tr.X0).toFixed(1)}%)</span>`]]
+    ...(tr ? [["age", `${ageTxt(st.t)} <span class="dim">${endTxt(tr)}${tr.ref ? ` (MIST: ${ageTxt(tr.ref.tmsGyr)})` : ""}</span>`], ["centre's hydrogen", `${(100 * st.Xc).toFixed(1)}% by mass <span class="dim">(born with ${(100 * tr.X0).toFixed(1)}%)</span>`]]
       : [["core clock (zero age)", st.thGyr == null ? (four ? "<span class=dim>never halves (not by 10²² s)</span>" : "<span class=dim>—</span>") : `half its core's hydrogen in ${sci(st.thGyr)} billion years`]]),
     ["convective core", st.layers.cc > 0.02 ? `${(100 * st.qcc).toFixed(0)}% of the mass, out to ${st.layers.cc.toFixed(2)} R` : "none"], ["outer stirring", outer]];
   $("readout").innerHTML = rows.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join("");
@@ -132,7 +139,7 @@ function readout() {
   $("tosun").disabled = !q.sunM; $("mass").max = q.stars.length - 1; $("mass").value = state.i; $("massval").innerHTML = four ? `${st.m} M<sub>Ch</sub>` : `${st.m} M☉`; $("isSun").hidden = state.i !== sunIdx || !q.sunM;
   // the age row, and the aged masses as chips that jump there
   $("agerow").hidden = !tr; if (tr) { $("age").max = tr.snaps.length - 1; $("age").value = Math.min(state.age, tr.snaps.length - 1); $("ageval").textContent = ageTxt(st.t);
-    $("agenote").textContent = st.t === 0 ? "zero age" : st.Xc < 0.002 ? "central hydrogen gone: the main sequence ends here" : `${(100 * (1 - st.Xc / tr.X0)).toFixed(0)}% of the centre's hydrogen burnt`; }
+    $("agenote").textContent = st.t === 0 ? "zero age" : st.Xc < 0.002 ? "central hydrogen gone: the main sequence ends here" : st === lastSnap(tr) && tr.stopped && !/below 0\.001/.test(tr.stopped) ? "the run stops here: the life is longer than this (a lower bound)" : `${(100 * (1 - st.Xc / tr.X0)).toFixed(0)}% of the centre's hydrogen burnt`; }
   const ms = Object.values(tracks()).filter((t) => t.snaps?.length > 1).map((t) => t.m).sort((a, b) => a - b); $("agedrow").hidden = !ms.length;
   $("agechips").innerHTML = ms.map((m) => `<button data-m="${m}" class="${tr && tr.m === m ? "on" : ""}">${m} ${four ? "M_Ch" : "M☉"}</button>`).join("");
   profile(st); reference(st, tr);

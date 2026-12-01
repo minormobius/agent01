@@ -663,6 +663,20 @@ for games, and this is a modelling programme with publications to come. The game
   element 23), heavier stars' advanced burning and collapse, spallation. So the middle is a valley of uncomputed depth,
   not excluded; an explosion with a density profile, burning each layer at its own density, would set it. The compare
   page carries this as caution (4).
+  **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
+  and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
+  the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,
+  each section's headings demoted and anchored; methods and S1 stay their own pages (`PAPER`, `TITLE2`). Figures: 1
+  windows, 2 lifetimes (10⁻²³ row dropped), 3 the aged analogues (`ages.mjs`, now in section 4, Schwarzschild diamonds where
+  > 2% apart), 4 fates, 5 galaxy (panel b the gas left; galaxy4 keeps the track's gas to 4 significant figures), 6 the gas
+  by element against the Sun (`elements.mjs`, from compare/data.js). Section 4's 4D results are 4.2, methods 4.3;
+  section 5 has 5.1 results / 5.2 methods. Tokens `galaxyV2Numbers()` (g2r02/10, gx2*, gxGap*, bpn*, nseLowest, fissionZ,
+  computed from dropcheck.json's trusted drop: B/A 31.7 / 37.3 / 42.6 at A 56 / 100 / 274, fission opening at Z 244);
+  provenance stage `gen2` (galaxyV2Z10). **Site sweep (an audit against the drafts):** the hub and catalogue blurbs
+  (abundance, strong, fusion, table, papers), /compare/ (next-stars row, caution 2), /papers/ (the whole draft linked),
+  /star/ (`endTxt`: lower-bound lives said as such, from aged.js `stopped`), /strong/ (its chain labelled the zero-age
+  convention), /fusion/ (4D notes), /abundance/ (the galaxy, not the closed box), and ATOM⁴'s generators (gennuclei,
+  genpages, genstars, gengas: the band, not "element 103–137, this world's iron"; G chosen in effect; ash numbers).
   **The liquid drop, checked (PI, 2026-11-22: "liquid drop first, let's get somewhere defensible there"):**
   `fusion/tools/dropcheck.mjs <mass_1.mas20>` → `papers/p2/data/dropcheck.json` (AME2020 from
   www-nds.iaea.org/amdc/ame2020/mass_1.mas20.txt; measured values only). It builds drops with nuclei.mjs bake's own

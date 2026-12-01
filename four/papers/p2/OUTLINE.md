@@ -28,11 +28,13 @@ be ours (4D's s-wave barrier unbinds our deuteron); a window of strengths binds 
 inside it light nuclei are solved from the force itself. **The weak force** can't simply be ours either: its coupling
 has different units, and the natural gauge choice leaves a universe of helium. Hydrogen survives the first minutes only
 if it is about as strong as ours at the electron's energies. **Gravity** is pinned at 1/r like the charge law, and its
-strength is open, set by the planets' rock. With these, 4D's first minutes leave hydrogen and helium; two helium-4s hold
+strength is chosen in effect at 10⁻¹⁷ of ours, where every star and element is computed. With these, 4D's first minutes leave hydrogen and helium; two helium-4s hold
 together, so helium burning needs no Hoyle state; no CNO-like cycle exists, and a Sun-paced core at the strength where
 the deuteron binds as ours climbs past helium to gluorine-22; light nuclei hold N = Z far harder than ours, so no neutron
-source and no slow neutron capture. *(To come: how long stars live, which elements a galaxy holds and when, and whether
-any of it collapses.)*
+source and no slow neutron capture. Aged, Sun-like stars near our strength halve their central hydrogen in 9–148 Gyr;
+cores that reach the Chandrasekhar mass explode and burn to an equilibrium band far up the table (116–122 after decay),
+and a galaxy's gas fills with that band in a few gigayears, its second generation slower. *(Still to come: whether any
+of it collapses.)* The written abstract is `text/abstract.md`.
 
 ## The spine: windows that narrow (PI, 2026-11-13: "attacking the problem with narrower and narrower windows of feasibility … narratively powerful")
 
@@ -76,7 +78,7 @@ a carried rate; where the climb ends rests on A2's masses.
    `weak-window.json`. **In the network (A1 done):** p + p ×0.023 (s = 1.5152) to ×9.1 (1.85) ours at the
    electron-matched G₄, β decays ~13× slower; the weak and strong strengths trade through p + p (section 10). *To do:*
    the window's upper edge (C).
-4. **Gravity: pinned, its strength open.** The same choice as the charge law (1/r, so a star has a ground state);
+4. **Gravity: pinned, its strength chosen in effect at 10⁻¹⁷** (PI, 2026-11-30: every element result is computed there). The same choice as the charge law (1/r, so a star has a ground state);
    stars under three laws (`js/stars.js`); the Chandrasekhar mass closes in pinned 4D (N_Ch = 1.52 α_G^(−4/3),
    `js/gscale.js`); G set by an Earth-like planet's rock density (≈ 3 × 10⁻¹⁷ G). **computed / chosen.** The early
    universe's clock t₁ is gravity's and is scanned (0.01–100 s). *Holds it up:* the gravity and stars chapters, selftest
@@ -123,7 +125,7 @@ a carried rate; where the climb ends rests on A2's masses.
     the stage temperature a convention** (the Sun's pace) for figure 1, retired by C (section 12).
 11. **Helium and beyond.** Two helium-4s → ceryllium-8 directly, no three-body bottleneck; ceryllium + itself at 0.27
     GK, a flash not a runaway; element 6 (mass 12) as the ash; the heavy stages to the rock row and equilibrium's end
-    (elements 101–137 by the liquid drop). **computed / carried** (nuclei.mjs heburn, cerburn, heavy, runaway,
+    (made as elements 132–139, decaying to 116–122, on the trusted drop; anywhere from about 100 to 250 over the drop's reach). **computed / carried** (nuclei.mjs heburn, cerburn, heavy, runaway,
     explode). *To do:* heavy stages in the network; the nucleon channel.
 
 ## Part IV — Stars
@@ -153,12 +155,15 @@ a carried rate; where the climb ends rests on A2's masses.
     shell on the network (`fusion/js/shell4.js`), stirred zones mixed, energy-checked steps; ours checked first against
     Model S, BP2001 and MIST (OPAL and the book's own opacity). With the charge law's plasma (screening under the pinned
     1/r, the lens vacuum's cutoff), runs evolve4-1 … 4-7: 28 of the 29 analogues in gravity.json halve their central
-    hydrogen in 10.6–177 Gyr, 2.3–39× the 4.6 Gyr convention (`data/ages4.json`, figure on the status page). Two runs at
-    s 1.5152 (G 10⁻¹¹, 10⁻¹⁴) stop when the core's oitrogen runs out (helium gone, pxygen 0.59): physical, not numerical.
-    **2026-11-21: ε_grav is in the solver** (`grav=1`, section 4.2.5, `data/egrav.json`): ours barely moves (Sun ≤ 0.1%,
-    2 M☉ ≤ 0.14%); both stalled analogues pass the stall (+1.5 Gyr, +150 Myr), the core switching off and the centre
-    cooling and contracting, then stop again where a stirred core re-forms (open: real or the method's edge). What the aged stars hold (`data/ash4.json`): 9–30% past helium at s ≤ 1.55, 2–20% at
-    1.6–1.65, ≤ 4% above. **computed; the life after hydrogen not computed.**
+    hydrogen in 10.6–177 Gyr in that first set. **The final run (2026-11-27, evolve4-26 → 28):** every star rerun from
+    zero age with the energy of contraction, a new quadrature for pinned gravity, stirred cores burnt as one zone, and the
+    stirred core's edge by Ledoux's criterion, each beside the same star on Schwarzschild's (the no-overshoot limits of
+    semiconvective mixing): 28 of 29 analogues halve in 9.1–148 Gyr, 2.0–32× the convention (`data/ages4.json`, figure 3);
+    27 of 45 stars compared agree to 2% between the criteria, 18 are shorter on Ledoux, by up to 50% (`data/bracket4.json`).
+    Near our strength the runs stop where a stirred core switches off as its oitrogen runs out, so those ages are lower
+    bounds (open: real or the method's edge). What the aged stars hold (`data/ash4.json`): 7–28% past helium at
+    s ≤ 1.55, 0.3–20% at 1.6–1.65, 0.2–0.5% at 1.7, at most 0.04% from 1.75. **computed; the life after hydrogen not
+    computed.**
 13. **Which stars do what.** How far each core mass burns (`js/burning.js`, ours to 40% in mass), stirred cores, which
     explode and when (`nuclei.mjs cores`, `explode`). **computed / rough.** *To do (C):* post-main-sequence growth.
     **2026-11-18:** `fusion/tools/yields4.mjs` reworks it on the aged stars: the processed core at the run's end, its
@@ -166,29 +171,38 @@ a carried rate; where the climb ends rests on A2's masses.
     s 1.5152 ladder has the 1.6–2.5 M_Ch stars exploding. **evolve4-10 (collected 2026-11-18):** ladders at six strengths
     (s 1.5152–1.8, 0.25–4 M_Ch); at g 1.25 the lightest exploding star is 1.6 M_Ch at s ≤ 1.55, 2 at 1.6–1.65, 2.5 at
     1.7. **declared endings** (evolve4-11 finishes the 12 stars cut short of exhaustion). The real fix is ε_grav in the
-    structure (the giant phase computed): now in, and the first star past exhaustion (s 1.5152, 1.25 M_Ch) is running;
-    over 200 Myr its hydrogen-free core grows 0.026 → 0.16 M_Ch and the star swells ×1.8 (**provisional**).
+    structure (the giant phase computed): now in, and the first star past exhaustion (s 1.5152, 1.25 M_Ch, on the earlier
+    runs' track) was carried 220 Myr: its hydrogen-free core grows 0.026 → 0.29 M_Ch and the star swells ×410 into a red
+    giant; paused, its burning shell narrower than the composition grid (**provisional**).
 
 ## Part V — Abundances over time
 
 14. **What stars give back.** `nuclei.mjs giveback`, `starmix`: declared mass function and lifetimes, reported as a
     band. **rough.** **2026-11-18:** `yields4.mjs`'s net yield p (metals returned per mass locked; closed-box
     Z = p ln(1/μ)) on the aged ladders (`data/yields4.json`, section 4's "What they give back", provenance `yields4`): over
-    every declared choice p 0.042–0.17 at s ≤ 1.55, 0.011–0.086 at 1.6–1.65, ≤ 0.027 at 1.7, ≤ 0.0015 at 1.8; at the
+    every declared choice (the final run's tracks) p 0.041–0.17 at s ≤ 1.55, 0.011–0.093 at 1.6–1.65, 0.00022–0.013 at
+    1.7, 0.00011–0.0008 at 1.8; at the
     middle choice 73–95% the rock row, 3–5% light ash (13–29% with 30% winds). **Revised 2026-11-24 (stage
-    `equilibrium`):** every exploding core burns as one at the limit, so 95–98% of p at the middle choice is
-    equilibrium and the rock row ~1%; equilibrium is a band (elements 132–139, decayed to 116–122, `nse4.mjs`), not one
+    `equilibrium`):** every exploding core burns as one at the limit, so most of p is equilibrium (68–100% at s ≤ 1.55
+    over the choices, 95% from 1.6 up at the middle choice) and the rock row ~1%; equilibrium is a band (elements 132–139, decayed to 116–122, `nse4.mjs`), not one
     nucleus. p itself is unchanged. All strengths on one mass range,
     0.25–2.5 M_Ch (a first version took each ladder's own span and gave p > 1 at s 1.55). **computed on declared
-    endings.** The one-zone galaxies are in the data; their gas's Z mostly measures the gas left, so p is quoted.
+    endings.** (The closed-box galaxies once quoted here are superseded by section 5's galaxy.)
     What metals do to 4D opacity is computed (`fusion/tools/metals4.mjs` → `data/metals4.json`, the book's ions 4–23):
-    Z 0.01–0.02 of the first stars' light ash moves it −0.4% to +4.2%, but the rock row ×1.03–6.5 at the centre and up to
-    ×14 in the outer layers, so a rock-rich second generation may differ (first version wrong: bound–free had dropped out). **Section 5, first version (2026-11-29):** the galaxy's composition against age as a band (`fusion/tools/galaxy4.mjs` →
+    Z 0.01–0.02 of the first stars' light ash moves it −0.8% to +5.3%, the rock row ×1.02–6.4 at the centre and up to ×14 in
+    the outer layers, and the band that actually returns ×1.8–5.8 at 1% and ×2.6–9.7 at 2% (the book's ions to element 125;
+    first version wrong: bound–free had dropped out). **Section 5, first version (2026-11-29):** the galaxy's composition against age as a band (`fusion/tools/galaxy4.mjs` →
     `data/galaxy4.json`, figure 4): inflow, outflow, star formation time and mass function declared beside the endings;
     Z 0.01 marked as the edge of what is computed, past which the gas's own stars are no longer first-generation.
-    *To do (D):* second-generation mass ladders (evolve4-29, Z 0.02 and 0.1 of the band, s 1.5152 and 1.55) fed back into
-    the galaxy, so it follows its gas past that edge (a first look: `data/gen2.json`).
-15. **The heavy elements.** No neutron source (section 6), so no slow capture; what explosions make. **open.**
+    **Section 5, second version (2026-11-30, PI: "keep both curves"):** second-generation mass ladders (evolve4-29, born
+    with 2% and 10% of the band, s 1.5152 and 1.55, all 26 ended) take ×1.7–3.6 and ×1.7–8.2 as long to burn half their
+    central hydrogen (`data/gen2lives.json`, matching whole lives to 12%); fed back by born-metal class, the gas holds
+    30–34% less metal over its first 10 Gyr (`data/galaxy4-gen2.json`, figure 5 dashed). Figure 6: the gas by element
+    beside the Sun, with nothing between elements 24 and 108 (equilibrium skips them, no neutron source, one-density
+    explosions: a valley of uncomputed depth). **computed on a declared galaxy; the second generation's returns not yet.**
+15. **The heavy elements.** No neutron source (section 6), so no slow capture. What explosions make is computed: a core
+    lights only at the Chandrasekhar mass and burns 97–100% to equilibrium, the band at 116–122 after decay. **computed;
+    the band's place uncertain (100–250), the valley's depth open.**
 16. **What planets are made of.** The hand-off to the Earth roadmap (rock, ocean, air). **open.**
 
 ## Part VI — Does it hold together (B)
@@ -210,6 +224,10 @@ in advance, and each current value recomputed from the data at every build. Add 
   bound, negative by ≥ 15.7 MeV at every strength. The claim now rests on a bound, not on a choice of mass model.
 - **"6 helium-4s unbound past pxygen-20" (2026-11-13):** an artefact of mixing the grid's clusters with the ladder's
   cores; bound in either consistent model.
+- **"This world's iron is element 137" and "mostly the rock row" (2026-11-18 → 22, retracted 2026-11-24):** cores
+  above the Chandrasekhar mass that cannot stand had been burnt at lower density, which made the rock row, and
+  equilibrium had been placed on the drop's single most bound nucleus. Every core lights at the limit and burns to
+  equilibrium, which is a band (132–139, decaying to 116–122). Stage `equilibrium` in S1.
 - **The weak force "as ours" (prior to 2026-11-13):** kept as a choice inside the window, but its numbers move: the
   neutron 879 → ~15 000 s, freeze-out computed, the helium left higher (section 8).
 
@@ -220,13 +238,20 @@ in advance, and each current value recomputed from the data at every build. Add 
 3. The first minutes: helium left against G₄ and the clock.
 4. Hydrogen burning's ash against s (the network sweep).
 5. **Drawn as figure 2, and written up** (`text/lifetimes.md` → `draft/lifetimes.html`, section 3: results, caption, methods 3.2.1–3.2.8) (`figures/lifetimes.svg`): core half-life against mass per strength at G = 10⁻¹⁷, and our Sun's analogue across G × s coloured by what its own centre burns to, under both mass models (identical since the bound) (C).
-6. **Drawn as figure 3** (section 4's "What they give back", and the status page) (`figures/fates.mjs` →
+6. **Drawn as figure 4** (section 4's "What they give back", and the status page) (`figures/fates.mjs` →
    `figures/fates.svg`, from `data/yields4.json`): the third strength plane, after the windows and the lives. (a) star
-   mass against s at G 10⁻¹⁷: locked away (outlives 30 Gyr), dies and returns its envelope, explodes and returns the
-   rock row, the explosion boundary drawn as the band over core growth g; each ladder star filled by its share past
+   mass against s at G 10⁻¹⁷: locked away (outlives 30 Gyr), dies and returns its envelope, explodes and returns its
+   equilibrium band, the explosion boundary drawn as the band over core growth g; each ladder star filled by its share past
    helium, cut runs outlined dashed. (b) the net yield p against s (the band over every choice, the middle choice as a
-   line) and its make-up (rock row, iron, light ash). One gravity only: a G × s version needs ladders at other G.
-7. Composition against age (D).
+   line) and its make-up (equilibrium decayed to 116–122, rock row, light ash). One gravity only: a G × s version needs
+   ladders at other G.
+7. **Drawn as figure 3** (section 4): the aged Sun analogues' half-hydrogen times against s, a line per G, shaded by what
+   they hold, switch-off stops ringed as lower bounds, Schwarzschild's edge as diamonds where it differs (`figures/ages.mjs`).
+8. **Drawn as figure 5** (section 5): the gas's metals against age, first-generation (solid, the band over every choice)
+   and with the second generation's lives (dashed), and the gas left (`figures/galaxy.mjs`).
+9. **Drawn as figure 6** (section 5): the gas by element beside our Sun (`figures/elements.mjs`, from `compare/data.js`).
+10. The methods page's chain (`figures/pipeline.mjs`), and `figures/gravity.mjs` (a planet's year and the analogue's
+    surface against G, the rock's band), not yet placed in the paper.
 
 ## Companion objects
 
@@ -242,7 +267,8 @@ in advance, and each current value recomputed from the data at every build. Add 
 - [ ] A2 at least bracketed: tensor force or its effect estimated; the Brink/ladder spread reported on every claim it
       touches. *Done for the masses (masses-1: one model adopted, the other the band's edge, both tested on ours); the
       network and figure 1 carry both; 5-11, the one mass they split on, decided by the free-cluster bound. Open: the tensor force.*
-- [ ] C: lifetimes computed (the Sun-pace convention retired or stated as the comparison it is). *First cut done (lifetimes-1): zero-age cores. Ageing built and checked on our Sun (section 4, evolvecheck.json); the 4D analogues aged in evolve4-1, pending. The post-main-sequence still to come.*
-- [ ] D: one composition-against-age band.
+- [x] C: lifetimes computed (the Sun-pace convention retired or stated as the comparison it is). *Zero-age cores (lifetimes-1), then every analogue and the G 10⁻¹⁷ ladders aged on the final run (Ledoux, Schwarzschild beside). The post-main-sequence still to come.*
+- [x] D: one composition-against-age band. *Section 5: the galaxy over every declared choice, and the second generation fed back.*
 - [ ] B: each stability claim tagged proved, argued or open.
-- [ ] A build like paper 1's (`build.mjs`: tokens from the bake, a claim ledger with gates) once the claims settle.
+- [x] A build like paper 1's (`build.mjs`: tokens from the data, gates on the claims, the provenance ledger S1, and the
+      sections assembled into one reading draft, `draft/paper.html`).

@@ -5598,7 +5598,7 @@
       "b": "2026-11-12",
       "p": "four",
       "surface": "four",
-      "d": "How our stars burn, stage by stage, as cartoon nuclei that react in the order and proportions the real reaction rates give: the Sun's proton–proton chains, the CNO cycle, helium burning through the Hoyle state, then carbon, neon, oxygen and silicon burning to nickel-56. A reaction network on 149 REACLIB rates runs each stage from the last one's ash; the chart of nuclides shows where matter is flowing, and a primer shows why fusion is hard at all: the Coulomb barrier, tunnelling and the Gamow window. Our world first, as the anchor for four dimensions.",
+      "d": "How our stars burn, stage by stage, as cartoon nuclei that react in the order and proportions the real reaction rates give: the Sun's proton–proton chains, the CNO cycle, helium burning through the Hoyle state, then carbon, neon, oxygen and silicon burning to nickel-56. A reaction network on 149 REACLIB rates runs each stage from the last one's ash; the chart of nuclides shows where matter is flowing, and a primer shows why fusion is hard at all: the Coulomb barrier, tunnelling and the Gamow window. Our world first, as the anchor; then switch the world to four dimensions and watch its stages: hydrogen at the Sun's pace, helium with no Hoyle state, and ceryllium.",
       "tags": [
         "canvas",
         "math"
@@ -5630,7 +5630,7 @@
       "b": "2026-11-11",
       "p": "four",
       "surface": "four",
-      "d": "Turn up the strong force in a four-dimensional universe and see what it decides. Our own strength doesn't hold a deuteron there, so it is a choice, across a window from where the deuteron first binds to where two protons would bind on their own. Slide it and watch the deuteron's binding cross the two thresholds that matter (0.78 and 1.80 MeV), the first step of hydrogen burning go from impossible to ten million times faster, and a Sun-like star's core change from burning to oitrogen and pxygen at 15 million kelvin to stopping at helium near 2 million. Every number is computed from the same nucleon force, and the full chain is run at nine strengths: past helium only up to about s = 1.55.",
+      "d": "Turn up the strong force in a four-dimensional universe and see what it decides. Our own strength doesn't hold a deuteron there, so it is a choice, across a window from where the deuteron first binds to where two protons would bind on their own. Slide it and watch the deuteron's binding cross the two thresholds that matter (0.78 and 1.80 MeV), the first step of hydrogen burning go from impossible to ten million times faster, and a Sun-like star's core change from burning to oitrogen and pxygen at 15 million kelvin to stopping at helium near 2 million. Every number is computed from the same nucleon force, and the full chain is run at nine strengths, at the Sun's pace (the zero-age convention): past helium only up to about s = 1.55. Aged as real stars, cores climb past helium a little further, to s = 1.65.",
       "tags": [
         "canvas",
         "math"
@@ -5678,7 +5678,7 @@
       "b": "2026-11-22",
       "p": "four",
       "surface": "four",
-      "d": "What the first stars of a four-dimensional universe give back, element by element, set on both periodic tables beside our Sun's metals (Asplund et al. 2009). Each 4D element sits where its counterpart sits in ours. Our Sun's metals are three-quarters our second row, oxygen and carbon above all; near our nuclear strength the first 4D stars put almost nothing there, making instead the row below and, from exploding cores, an element far down the table. Set the strong force's strength and how much a star's core grows, and see what moves.",
+      "d": "What the first stars of a four-dimensional universe give back, element by element, set on both periodic tables beside our Sun's metals (Asplund et al. 2009). Each 4D element sits where its counterpart sits in ours. Our Sun's metals are three-quarters our second row, oxygen and carbon above all; near our nuclear strength the first 4D stars put almost nothing there: their exploding cores burn to equilibrium, which in four dimensions lies far up the table, a band of elements 116–122 after decay. Set the strong force's strength and how much a star's core grows, and see what moves.",
       "tags": [
         "canvas",
         "math"
@@ -5809,7 +5809,7 @@
       "b": "2026-10-26",
       "p": "four",
       "surface": "four",
-      "d": "The periodic table of four dimensions, big: all 78 elements as ATOM⁴'s solver finds them, in rows of 2, 10, 10, 28 and 28. The 54 that do what one of ours does take its name with the first letter moved on (iydrogen, darbon, pxygen, oitrogen). The 24 that do nothing ours does are marked new, among them the two either side of darbon, where our carbon alone sits in both places. Our own table sits beside it, linked both ways, with each element's configuration, ionization, size, hydride and electron cloud.",
+      "d": "The periodic table of four dimensions, big: all 140 elements as ATOM⁴'s solver finds them, in rows of 2, 10, 10, 28, 28 and 60. The 88 that do what one of ours does take its name with the first letter moved on (iydrogen, darbon, pxygen, oitrogen). The 52 that do nothing ours does are marked new, among them the two either side of darbon, where our carbon alone sits in both places. Our own table sits beside it, linked both ways, with each element's configuration, ionization, size, hydride and electron cloud.",
       "tags": [
         "canvas",
         "math"
@@ -5889,7 +5889,7 @@
       "b": "2026-11-04",
       "p": "four",
       "surface": "four",
-      "d": "How a physics paper gets made, in the open: paper 1, a periodic table for four dimensions, from solver to bake to data. Its seven claims are recomputed from the baked table on every build, and a test fails the build if one stops holding. 21 references, each marked by how far it's been checked (Crossref corrected four). A reproduction anyone can run gets the same numbers to the last digit. Plus a journal of what happened and what's still to do before a word of prose.",
+      "d": "How a physics paper gets made, in the open: paper 1, a periodic table for four dimensions, from solver to bake to data. Its seven claims are recomputed from the baked table on every build, and a test fails the build if one stops holding. 21 references, each marked by how far it's been checked (Crossref corrected four). A reproduction anyone can run gets the same numbers to the last digit. Plus a journal of what happened and what's still to do before a word of prose. Paper 2, on the nuclear and gravitational laws and what four-dimensional stars make, is drafted beside it.",
       "tags": [
         "math"
       ]
