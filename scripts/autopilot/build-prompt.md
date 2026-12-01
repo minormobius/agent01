@@ -33,10 +33,10 @@ _Regenerated 2026-12-01 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-12-01, 100 members / 236 posts):
+**Neighborhood spark** (bisk 2026-12-01, 100 members / 250 posts):
 - Mood: Fair 🌤 (trust)
-- Distinctive words: llm, languid, cryptography
-- Top post: "If anyone who works at BlueSky or knows someone that works at BlueSky is up DM me please. I have an urgent thing to repo" — @jdp.extropian.net
+- Distinctive words: llm, cryptography, idk
+- Top post: "okay what? GPT Sol just noted that it is...going to take a smoke break???" — @hailey.at
 <!-- BRIEF_END -->
 
 ## Step 1 — Load context
