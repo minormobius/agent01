@@ -76,5 +76,9 @@ export const V = {
   V.meshTc = String(Math.round(tc.ntets / 1000)); V.meshTf = String(Math.round(tf.ntets / 1000)); V.meshBubC = f3(tc.bub[0]); V.meshBubF = f3(tf.bub[0]); V.meshNuC = f3(nuA("100-R5")); V.meshNuF = f3(nuA("100-R5-fine")); V.meshP = (100 * pr).toFixed(2) + "%";
   const w = (Lam) => RIB.wider.find((r) => r.Lam === Lam), n = (Lam) => RIB.check.find((r) => r.Lam === Lam && r.Re === 10);
   V.wideCk30 = f3(w(30).strip / w(30).tube); V.wideCk300 = f3(w(300).strip / w(300).tube); V.wideCk3000 = f4(w(3000).strip / w(3000).tube); V.narrowCk30 = f3(n(30).strip / n(30).tube); V.wideT = f2(w(30).nu_axis_tube); V.wideStr = f2(w(30).nu_axis_strip); }
+/* the ribbon with contacts (wire4/relec4.py -> ribbon-elec-R*.json): the terminal current squared at a terminal resistance of 1.5 cold */
+{ const key = { "prescribed": "pre", "hub a=10 insulated": "hubI", "hub a=10 cold": "hubC", "hub a=2 insulated": "hub2I", "arcs 15 deg": "a15", "arcs 45 deg": "a45", "arcs 75 deg": "a75" };
+  for (const R of [100, 250]) { const E = J(`ribbon-elec-R${R}.json`).rows; for (const [c, k] of Object.entries(key)) for (const Re of [1, 10]) { const r = E.find((q) => q.case === c && q.Re === Re); V[`el${R}_${k}_${Re}`] = f2(r.n); if (Re === 1) V[`elS${R}_${k}`] = pc(r.stream); }
+    const g = (c) => E.find((q) => q.case === c && q.Re === 1).n; V["elKeep" + R] = pc(g("arcs 45 deg") / g("prescribed")); V["elX" + R] = f1(g("arcs 45 deg") / (Math.log(W(R, 3000, 1).P / W(R, 3000, 0.5).P) / Math.log(2))); } }
 export function fill(text, vals = V) { const missing = []; return { out: text.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vals ? vals[k] : (missing.push(k), m))), missing }; }
 if (process.argv[1] && process.argv[1].endsWith("values.mjs")) console.log(V);

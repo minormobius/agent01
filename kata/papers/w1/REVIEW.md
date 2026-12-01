@@ -127,3 +127,11 @@ failed, 2160 eigenvalues. Largest steady growth −0.0069 (m = 0, β = 2.5), the
 −0.1153, at β = 0 and the same for every m, which marks it as a mode of the truncated domain. The number the recheck
 objected to turns out to be the right one, but it is now read from data that can support it. The paper states the
 bound again, as a bound over the returned eigenvalues. Not audited.
+
+## After the recheck: the ribbon with contacts (2026-12-01)
+
+F06 said the ribbon was a thermal model until its electrical problem was specified. `wire4/relec4.py` specifies it
+for two families of ideal contacts (two opposite arcs on the rim; a hub on the axis against the rim), solving the
+potential with the temperature and reading the terminal current at fixed terminal resistance. No arrangement reaches
+the prescribed model's sensitivity; arcs of ±45° keep about nine tenths of it, which is still 2 to 3.4 times the
+wire's at Re 1. Section 6 has the table. Ours, not audited; contacts and leads are not bodies in the flow.

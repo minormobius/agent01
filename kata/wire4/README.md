@@ -636,6 +636,17 @@ the ribbon by half closes a tenth of the gap for a poor conductor, because the e
 the ribbon is thick) are left out and the last value held. A ribbon narrower than the pipe, with free edges, was not
 computed. Pr 0.7; one mesh for the ribbon's tube runs.
 
+**With contacts (`relec4.py`, 2026-12-01; the recheck's F06).** The balance above prescribes its source. `relec4.py`
+puts contacts on the sheet and solves the potential with the temperature (σ = 1/(1 + θ), Joule heat σ|∇V|², the
+reading the terminal current squared at a terminal resistance of 1.5 cold). *Arcs*: two rim contacts opposite each
+other, each ±α, the rest of the rim insulated; finite elements on the disc (8 321 nodes; 2 113 gives the same n to
+three figures). *Hub*: a contact disc of radius a on the axis, the rim the other contact; one-dimensional. Sensitivity
+from Re 0.5 to 1, pipe 200 across (500 across in brackets): prescribed 0.117 (0.207); arcs ±45° 0.105 (0.183), ±15°
+0.088 (0.134), ±75° 0.087 (0.162); hub a = 10 with a lead carrying no heat 0.105 (0.151), held cold 0.066; hub a = 2
+0.079 and 0.061. The wire: 0.054. So the prescribed model is an upper estimate, the best plain pair of contacts
+keeps about 0.9 of it, and the ribbon still beats the wire by 2 to 3.4 times at Re 1. Ideal contacts (no resistance,
+no leads in the stream), two families only. `data/ribbon-elec-R100.json`, `-R250.json`; ~15 min each.
+
 ## Running it
 
 ```bash
@@ -662,6 +673,7 @@ RESUME=1 FRAMES=25 ../../venv/bin/python shear4.py 280 10 255 0.015 28 50 40 && 
 ../../venv/bin/python first4.py 188                       # every mode just below the threshold, ~2.5 h -> data/first-188.json
 OUT=data/anem-mesh.json ../../venv/bin/python anem4.py 0.5 0,30,300,3000 100-R5 100-R5-fine   # the tube's mesh check
 ../../venv/bin/python ribbon4.py check 30,300,3000 7.5    # the wider ribbon (after tube4.py 10 7.5 60 0.01 ribbon and heat4.py)
+../../venv/bin/python relec4.py 100 && ../../venv/bin/python relec4.py 250   # the ribbon with contacts, ~15 min each -> data/ribbon-elec-R*.json
 ../../venv/bin/python export4.py nl 210 && ../../venv/bin/python export4.py mode 200   # what the page reads
 ```
 

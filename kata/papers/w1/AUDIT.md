@@ -229,6 +229,12 @@ not a terminal current: there is no electrode geometry or potential solve. The a
 station problems (within 0.2%) and all 32 rows of the heat balance (within 0.0002%, by collocation, from our
 station tables). It did not rerun the full station tables or the tube check.
 
+**With contacts (added 2026-12-01; not audited).** `relec4.py`: σ = 1/(1 + θ), div(σ grad V) = 0, heat
+4R²P σ|grad φ|² with φ = ±1/2 on the contacts, Λ∇²θ + heat − π Nu(s) θ = 0, θ = 0 on the rim, terminal resistance
+1.5 of cold; reading ∝ P (C/C₀)² with C the conductance. Two rim arcs of ±45° opposite each other, Λ = 4500:
+n from Re 0.5 to 1 is 0.10 at R = 100 and 0.18 at R = 250 (prescribed model: 0.12, 0.21).
+**Agreement:** n within 0.01 given our station tables.
+
 **The station problem.** A cylinder of diameter 1 on the centreline of a plane channel of half-height H, no-slip
 cold walls, inflow U₀ (1 − y²/H²), T = 1 on the cylinder and 0 on the walls and at inflow; steady, symmetric about
 the centreline; viscosity 1/Re, with Re on the thickness and the pipe's centreline speed. For a ribbon spanning a
