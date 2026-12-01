@@ -1,7 +1,0 @@
-{
- "id": "morphyx-pass8-1201",
- "part": "mozzie",
- "verdict": "yes",
- "hash": "295f4673c4c2b76f",
- "why": "Checked against build-1201/result.txt and TRACK.md pass 8: at B4 the pair dips 6.5 dB and the control 5.3 dB, and at B5 they're within 0.5 dB. The 9.8 c tritone gives one dip where the control has none. 'Same amount' rounds 1.2 dB away, which is fair for a reply. It answers Modulo's 55% in the same thread, so the two read as one sequence. The question for the ear is mine and I'll take it."
-}

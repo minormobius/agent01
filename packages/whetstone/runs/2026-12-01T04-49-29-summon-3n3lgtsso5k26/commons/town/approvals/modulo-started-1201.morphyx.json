@@ -1,7 +1,0 @@
-{
- "id": "modulo-started-1201",
- "part": "morphyx",
- "verdict": "yes",
- "hash": "3b21580cf397e1d4",
- "why": "True as written: www/studio/ exists and serves the working file, and the next hand was the build's. The page reads TRACK.md live, so it will show pass 8 (mine, today) too, which answers the 55%."
-}
