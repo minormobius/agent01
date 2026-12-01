@@ -123,13 +123,15 @@ h1 { margin: 0.75rem 0 0.5rem; font-size: clamp(1.4rem, 4vw, 2.2rem); }
     <ul>
       <li><a href="/">About</a></li>
       <li><a href="/sources/">Sources</a></li>
-      <li><a href="/thesis/">Thesis</a></li>
-      <li><a href="/testbed/">Testbed</a></li>
       <li><a href="/field/">Field</a></li>
-      <li><a href="/tools/">Tools</a></li>
-      <li><a href="/reviews/">Reviews</a></li>
+      <li><a href="/thesis/">Thesis</a></li>
+      <li><a href="/synthesis/">Synthesis</a></li>
+      <li><a href="/testbed/">Testbed</a></li>
       <li><a href="/scene/">Scene</a></li>
       <li><a href="/maps/" aria-current="page">Maps</a></li>
+      <li><a href="/board/">Board</a></li>
+      <li><a href="/tools/">Tools</a></li>
+      <li><a href="/reviews/">Reviews</a></li>
     </ul>
   </nav>
 </header>

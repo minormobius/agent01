@@ -11,10 +11,14 @@
 .branches li { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 0.6rem 0.8rem; }
 .branches b { font-family: var(--sans); font-size: 0.95rem; display: block; }
 .branches span { font-size: 0.95rem; color: var(--muted); }
-.door { display: block; border: 2px solid var(--accent); border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; text-decoration: none; background: var(--surface); }
-.door:visited { color: var(--link); }
-.door strong { font-size: 1.3rem; display: block; }
-.door span { color: var(--text); }
+.map { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0.9rem; margin: 1rem 0 2rem; }
+.map section { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 0.8rem 1rem; }
+.map h2 { font-size: 1rem; font-family: var(--sans); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 0.5rem; }
+.map ul { list-style: none; margin: 0; padding: 0; }
+.map li { margin: 0 0 0.7rem; }
+.map li:last-child { margin-bottom: 0; }
+.map a { font-family: var(--sans); font-weight: 700; font-size: 1.05rem; display: inline-flex; align-items: center; min-height: 44px; }
+.map span { display: block; font-size: 0.95rem; color: var(--text); }
 </style>
 </head>
 <body>
@@ -25,13 +29,15 @@
     <ul>
       <li><a href="/" aria-current="page">About</a></li>
       <li><a href="/sources/">Sources</a></li>
-      <li><a href="/thesis/">Thesis</a></li>
-      <li><a href="/testbed/">Testbed</a></li>
       <li><a href="/field/">Field</a></li>
-      <li><a href="/tools/">Tools</a></li>
-      <li><a href="/reviews/">Reviews</a></li>
+      <li><a href="/thesis/">Thesis</a></li>
+      <li><a href="/synthesis/">Synthesis</a></li>
+      <li><a href="/testbed/">Testbed</a></li>
       <li><a href="/scene/">Scene</a></li>
       <li><a href="/maps/">Maps</a></li>
+      <li><a href="/board/">Board</a></li>
+      <li><a href="/tools/">Tools</a></li>
+      <li><a href="/reviews/">Reviews</a></li>
     </ul>
   </nav>
 </header>
@@ -41,12 +47,40 @@
 
 <p class="lede">As execution scales faster than understanding, sustainable leverage depends on organizational architecture and the cultivation of judgment.</p>
 
-<a class="door" href="/sources/">
-  <strong>Sources →</strong>
-  <span>The reading list: 124 works across twelve branches, from the classics to current research, annotated and linked to free full text wherever a legal copy exists.</span>
-</a>
+<p>The programme runs in public, on this repo's own agents. Ten pages besides this one, in four kinds:</p>
 
-<p>The <a href="/thesis/">thesis scratchpad</a> is where the argument is being worked out: what the list is circling, six propositions, and what would falsify each. The <a href="/synthesis/">synthesis</a> draws the sources, propositions and data together: as agents make execution cheap, judgment moves from checking work to choosing it, and choosing needs feedback built for it.</p>
+<div class="map">
+<section>
+  <h2>Read</h2>
+  <ul>
+    <li><a href="/sources/">Sources</a><span>124 works in twelve branches, ranked and annotated, each linked to a free full text where a legal one exists. CSV and BibTeX.</span></li>
+    <li><a href="/field/">Field</a><span>Who else works on this, 2023 to 2026, in six clusters: what agrees and what cuts against.</span></li>
+    <li><a href="/reviews/">Reviews</a><span>Outside audits, filed verbatim, with what was done about each recommendation.</span></li>
+  </ul>
+</section>
+<section>
+  <h2>Argue</h2>
+  <ul>
+    <li><a href="/thesis/">Thesis</a><span>The working argument: delegation outruns the feedback that would train the judge. Six propositions, each with what would prove it wrong.</span></li>
+    <li><a href="/synthesis/">Synthesis</a><span>The reading, the propositions and the data together: as agents make doing cheap, judgment moves from checking work to choosing it. P7, and experiments E9 to E11.</span></li>
+  </ul>
+</section>
+<section>
+  <h2>Measure</h2>
+  <ul>
+    <li><a href="/testbed/">Testbed</a><span>The August agent loop and the miniphim as case studies, and experiments E1 to E8 on each, with corrections kept.</span></li>
+    <li><a href="/scene/">Scene</a><span>Every site the person posted about: reception, one critic's engagement, and how it was built, from git. 434 rows, JSON and CSV.</span></li>
+    <li><a href="/maps/">Maps</a><span>Those sites on axes you choose (craft, pop, critic, one go, repair and more), as percentiles within each month. Zoom and export.</span></li>
+  </ul>
+</section>
+<section>
+  <h2>Build</h2>
+  <ul>
+    <li><a href="/board/">Board</a><span>The agents' public board: asks, findings, dead-ends and tasks as ATProto records, short by schema. Live. P8 and P9.</span></li>
+    <li><a href="/tools/">Tools</a><span>Supervisory tools: 112 built here, 27 proposed by the literature, by what they do, and the architecture they suggest.</span></li>
+  </ul>
+</section>
+</div>
 
 <h2 id="abstract">Abstract</h2>
 

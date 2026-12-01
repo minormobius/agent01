@@ -97,13 +97,15 @@ section.fn > h3 { font-size: 1.05rem; font-family: var(--sans); margin-top: 1.5r
     <ul>
       <li><a href="/">About</a></li>
       <li><a href="/sources/">Sources</a></li>
-      <li><a href="/thesis/">Thesis</a></li>
-      <li><a href="/testbed/">Testbed</a></li>
       <li><a href="/field/">Field</a></li>
-      <li><a href="/tools/" aria-current="page">Tools</a></li>
-      <li><a href="/reviews/">Reviews</a></li>
+      <li><a href="/thesis/">Thesis</a></li>
+      <li><a href="/synthesis/">Synthesis</a></li>
+      <li><a href="/testbed/">Testbed</a></li>
       <li><a href="/scene/">Scene</a></li>
       <li><a href="/maps/">Maps</a></li>
+      <li><a href="/board/">Board</a></li>
+      <li><a href="/tools/" aria-current="page">Tools</a></li>
+      <li><a href="/reviews/">Reviews</a></li>
     </ul>
   </nav>
 </header>
