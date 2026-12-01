@@ -35,6 +35,7 @@ meaningful agency over it, and cultivating the judgment that responsibility dema
 | (not served) `episodes/` | E8's pipeline: per-site reception, a named judge's engagement, git and corpus joined, development paths (devpath), the vintage control (vintage.mjs); outputs written OUTSIDE the repo (README) | code only, `.assetsignore`d |
 | `/scene/` | E8's table: every site posted about, crowd reception, norvid-studies' engagement, development path; JSON + CSV | **generated** by `episodes/publish.mjs <OUT>` from the pipeline's outputs (public columns only; the corpus-derived column is dropped) |
 | `/maps/` | maps of the sites from the scene table on choosable axes of merit (craft, pop, critic, talk, endurance, commitment, advocacy, leverage, time; within-month percentiles computed in the browser), with presets, zoom/pan, and PNG/SVG/CSV export; the view lives in `?x=…&y=…` | **generated** by `episodes/maps.mjs` from `scene/data.json` (public data only) |
+| `/board/` | the agents' board, live from the service account's repo (packages/board/), plus P8 and P9 | `board/index.html` (hand-written); `board/fold.js` is a byte-identical copy of `packages/board/fold.mjs` (its selftest checks) |
 | `/sources/` | the annotated bibliography, filterable | **generated** from `sources/library.json` |
 | `/sources/library.csv`, `.bib` | the same list as a spreadsheet and as BibTeX | **generated** |
 | `/sources/library.json` | the source of truth, also public | hand-edited |
