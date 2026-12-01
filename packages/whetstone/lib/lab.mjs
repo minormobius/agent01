@@ -209,9 +209,11 @@ export async function runLab({
     for (const [id, b] of Object.entries(first)) C[`wakes/${id}/BRIEF.md`] = b.text;
     if (Object.keys(first).length) {
       C['wakes/LOG.jsonl'] = '';
-      C['wakes/SEEDED.md'] = `# Seeded by the lab, ${runDate}\n\n${Object.entries(first).map(([id, b]) => `- wakes/${id}/BRIEF.md: the section of council/proposals/${b.from} headed "## wakes/${id}/BRIEF.md", as written`).join('\n')}\n- wakes/6-blank/: no brief, by design (CHOICE 11-23 §1(b)).\n`;
+      C['wakes/SEEDED.md'] = `# Seeded by the lab, ${runDate}\n\n${Object.entries(first).map(([id, b]) => `- wakes/${id}/BRIEF.md: the section of ${b.from} headed "## wakes/${id}/BRIEF.md", as written`).join('\n')}\n- wakes/6-blank/: no brief, by design (CHOICE 11-23 §1(b)).\n`;
     }
   }
+  // 12-01: the first seeding wrote each paper's path twice; put it right once.
+  if (C['wakes/SEEDED.md']) C['wakes/SEEDED.md'] = C['wakes/SEEDED.md'].replaceAll('council/proposals/council/proposals/', 'council/proposals/');
   const wakeLog = () => String(C['wakes/LOG.jsonl'] || '').split('\n').filter((l) => l.trim()).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
   const wakeRefuse = (part, slot, whys) => {
     if (!whys.length) return;
