@@ -7,8 +7,8 @@
 | tier | meaning | workers |
 |---|---|---|
 | **static** | no code: Static Assets hands out files | 36 |
-| **thin** | code that only forwards to the assets (a fallback, a redirect) | 27 |
-| **api** | real request handlers, no storage of its own | 24 |
+| **thin** | code that only forwards to the assets (a fallback, a redirect) | 26 |
+| **api** | real request handlers, no storage of its own | 25 |
 | **stateful** | binds D1 / KV / R2 / Durable Objects / queues / containers — holds data | 29 |
 
 Scheduled (cron): **11** workers. Reading secrets: **25**. Calling third-party hosts: **37**.
@@ -63,6 +63,7 @@ Scheduled (cron): **11** workers. Reading secrets: **25**. Calling third-party h
 | `cad` | cad | api | → parts | — | — | bsky.social, developer.mozilla.org, plc.directory, public.api.bsky.app |
 | `chat` | chat | api | ai | — | — | — |
 | `civ` | civ | api | — | — | — | plc.directory, public.api.bsky.app |
+| `club` | club | api | — | — | — | plc.directory, public.api.bsky.app |
 | `cluster-batch` | **unregistered** | api | — | — | — | public.api.bsky.app |
 | `duffel-proxy` | duffel-proxy | api | — | — | DUFFEL_TOKEN | — |
 | `fifty` | fifty | api | — | — | — | bsky.social |
@@ -85,7 +86,6 @@ Scheduled (cron): **11** workers. Reading secrets: **25**. Calling third-party h
 | `bisk` | bisk | thin | — | — | — | — |
 | `cable` | cable | thin | — | — | — | — |
 | `clef` | clef | thin | — | — | — | www.mutopiaproject.org |
-| `club` | club | thin | — | — | — | plc.directory, public.api.bsky.app |
 | `duck` | duck | thin | — | — | — | — |
 | `fable` | fable | thin | — | — | — | — |
 | `fix` | fix | thin | — | — | — | — |
