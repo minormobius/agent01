@@ -519,9 +519,7 @@ await t('the chronicle joins runs, requests and regrades, and the committed one 
   const md = markdown(ch);
   assert.match(md, /Lab correction:\*\* M3: 2\/4 → 4\/4/);
   assert.ok(md.indexOf('Day 2') < md.indexOf('Day 1'), 'newest first');
-  // main carries the chronicle but not the run archive it is built from (runs/ stays on the
-  // owning branch), so the freshness check only means something where runs/ is present.
-  if (existsSync(join(HERE, 'runs'))) execFileSync('node', [join(HERE, 'chronicle.mjs'), '--check'], { stdio: 'pipe' });
+  execFileSync('node', [join(HERE, 'chronicle.mjs'), '--check'], { stdio: 'pipe' });
 });
 
 await t('lend: a project gets another project\'s code read-only under from/, and none of it is kept', async () => {
@@ -740,6 +738,108 @@ await t('the runner: a signed job starts once, runs from its dir plus its last o
   assert.equal(w.body.woken_by_job, 'refine'); assert.match(w.path, /requests\/2026-10-15-job-refine-/); assert.match(w.body.notice, /answer there[\s\S]*one link/);
 });
 
+await t('tracks: a signed track uploads once with the ai tag, only if its audio matches, under the caps; no token, nothing goes up', async () => {
+  const L = await import('./lib/tracks.mjs');
+  const T = await import('./tracks.mjs');
+  const { createHash } = await import('node:crypto');
+  const { writeTree } = await import('./lib/commons.mjs');
+  const audio = Buffer.from([82, 73, 70, 70, 0, 0, 0, 0, 87, 65, 86, 69, 1, 2, 3]); // binary, as a WAV is
+  const sum = createHash('sha256').update(audio).digest('hex');
+  const spec = { by: 'modulo', job: 'comma-pump', file: 'comma-pump.wav', sha256: sum, title: 'Comma pump', tags: ['just-intonation'] };
+  assert.deepEqual(L.checkTrack(spec), []);
+  assert.match(L.checkTrack({ ...spec, file: '../x.wav', sha256: 'nope', title: '' }).join(' '), /"file"[\s\S]*"sha256"[\s\S]*"title"/);
+  assert.match(L.checkTrack({ ...spec, file: 'x.txt' }).join(' '), /"file"/, 'only audio');
+  assert.deepEqual(L.tagsFor(spec), ['ai', 'just-intonation']); assert.deepEqual(L.tagsFor({ ...spec, tags: ['ai'] }), ['ai'], 'ai, always, once');
+  const text = JSON.stringify(spec), dg = L.trackDigest(text);
+  const C = { 'research/tracks/comma-pump.json': text, 'research/tracks/comma-pump.modulo.sign.json': JSON.stringify({ digest: dg }) };
+  assert.equal(L.planTracks(C).ready.length, 0); assert.match(L.planTracks(C).held[0].why, /two parts/);
+  const S = { ...C, 'research/tracks/comma-pump.morphyx.sign.json': JSON.stringify({ digest: dg }) };
+  assert.deepEqual(L.planTracks(S).ready.map((x) => x.name), ['comma-pump']);
+  assert.equal(L.planTracks({ ...S, 'research/tracks/comma-pump.json': JSON.stringify({ ...spec, title: 'Other' }) }).ready.length, 0, 'an edit needs new signatures');
+  assert.equal(L.planTracks(S, [{ name: 'comma-pump', digest: dg, status: 'failed' }]).ready.length, 0, 'a version is tried once, failed or not');
+  // caps: one a run, three a UTC day
+  const now = new Date('2026-11-23T05:00:00Z'), three = [1, 2, 3].map((i) => ({ at: `2026-11-23T0${i}:00:00Z`, status: 'completed' }));
+  assert.equal(L.admit([{ name: 'a' }, { name: 'b' }], [], now).go.length, 1);
+  assert.equal(L.admit([{ name: 'a' }], three, now).go.length, 0); assert.match(L.admit([{ name: 'a' }], three, now).wait[0].why, /3 uploads already today/);
+  assert.equal(L.admit([{ name: 'a' }], three, new Date('2026-11-24T00:10:00Z')).go.length, 1, 'a new UTC day');
+  // the progress stream, split anywhere
+  const sse = (parts) => (async function* () { for (const p of parts) yield new TextEncoder().encode(p); })();
+  assert.deepEqual(await L.readProgress(sse(['data: {"status":"processing"}\n\nda', 'ta: {"status":"completed","track_id":42,"atproto_uri":"at://x/fm.plyr.track/1"}\n\n'])),
+    { status: 'completed', track_id: 42, atproto_uri: 'at://x/fm.plyr.track/1' });
+  assert.equal((await L.readProgress(sse(['data: {"status":"failed","error":"bad audio"}\n\n']))).status, 'failed');
+  // on disk: the audio comes from jobs/<job>/out/, binary, matched by sha256
+  const root = mkdtempSync(join(tmpdir(), 'tracks-')), run = join(root, 'runs', '2026-11-23T05-00-00-town'), home = join(root, 'jobs');
+  writeTree(join(run, 'commons'), S);
+  let r = await T.publish(run, { token: 'tok', jobsHome: home, now });
+  assert.equal(r.uploaded.length, 0); assert.match(r.held[0].why, /isn't there/, 'no audio yet: held, not burned');
+  mkdirSync(join(home, 'comma-pump', 'out'), { recursive: true }); writeFileSync(join(home, 'comma-pump', 'out', 'comma-pump.wav'), Buffer.concat([audio, Buffer.from([9])]));
+  r = await T.publish(run, { token: 'tok', jobsHome: home, now });
+  assert.match(r.held[0].why, /not the .* that was signed/, 'different audio than was signed: nothing goes up');
+  writeFileSync(join(home, 'comma-pump', 'out', 'comma-pump.wav'), audio);
+  r = await T.publish(run, { token: '', jobsHome: home, now });
+  assert.equal(r.uploaded.length, 0); assert.match(r.held[0].why, /no plyr token/);
+  const calls = [];
+  const fetchImpl = async (url, init) => {
+    calls.push({ url, init });
+    if (url.endsWith('/tracks/')) return new Response(JSON.stringify({ upload_id: 'u1', status: 'pending', message: 'ok' }), { status: 200 });
+    return new Response('data: {"status":"processing"}\n\ndata: {"status":"completed","track_id":7,"atproto_uri":"at://did:plc:m/fm.plyr.track/3k","atproto_cid":"bafy"}\n\n', { status: 200 });
+  };
+  r = await T.publish(run, { token: 'tok', jobsHome: home, now, fetchImpl });
+  assert.equal(r.uploaded[0].status, 'completed'); assert.equal(r.uploaded[0].track_id, 7);
+  assert.equal(calls[0].url, 'https://api.plyr.fm/tracks/'); assert.equal(calls[0].init.headers.authorization, 'Bearer tok');
+  const form = calls[0].init.body;
+  assert.equal(form.get('title'), 'Comma pump'); assert.deepEqual(JSON.parse(form.get('tags')), ['ai', 'just-intonation']);
+  assert.deepEqual(Buffer.from(await form.get('file').arrayBuffer()), audio, 'the bytes that were signed, intact');
+  assert.equal(calls[1].url, 'https://api.plyr.fm/tracks/uploads/u1/progress');
+  const logged = readFileSync(join(run, 'commons', 'town', 'tracks.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+  assert.equal(logged.length, 1); assert.equal(logged[0].atproto_uri, 'at://did:plc:m/fm.plyr.track/3k'); assert.deepEqual(logged[0].signed, ['modulo', 'morphyx']);
+  assert.ok(!JSON.stringify(logged).includes('tok'), 'the token is never written down');
+  r = await T.publish(run, { token: 'tok', jobsHome: home, now, fetchImpl });
+  assert.equal(r.uploaded.length, 0, 'and only once'); assert.equal(calls.length, 2);
+  // an HTTP refusal is recorded as failed, and that version is spent
+  const S2 = { ...S, 'research/tracks/comma-pump.json': JSON.stringify({ ...spec, round: 2 }) };
+  const dg2 = L.trackDigest(S2['research/tracks/comma-pump.json']);
+  S2['research/tracks/comma-pump.modulo.sign.json'] = S2['research/tracks/comma-pump.morphyx.sign.json'] = JSON.stringify({ digest: dg2 });
+  writeTree(join(run, 'commons'), { ...S2, 'town/tracks.jsonl': readFileSync(join(run, 'commons', 'town', 'tracks.jsonl'), 'utf8') });
+  r = await T.publish(run, { token: 'tok', jobsHome: home, now: new Date('2026-11-23T09:00:00Z'), fetchImpl: async () => new Response(JSON.stringify({ detail: 'artist profile required' }), { status: 403 }) });
+  assert.equal(r.uploaded[0].status, 'failed'); assert.match(r.uploaded[0].error, /artist profile/);
+  // and the souls are told how, in their commons
+  assert.match(L.TRACKS_README, /research\/tracks\/<name>\.<part>\.sign\.json/);
+});
+
+await t('the comma pump, end to end: a signed job renders with the instruments engine, the WAV comes back intact, a signed track uploads it', async () => {
+  const { jobDigest, checkSpec, JOB_ENGINES } = await import('./lib/jobs.mjs');
+  const J = await import('./jobs.mjs'), Tr = await import('./tracks.mjs'), L = await import('./lib/tracks.mjs');
+  const { writeTree } = await import('./lib/commons.mjs');
+  const { createHash } = await import('node:crypto');
+  assert.ok(JOB_ENGINES.includes('instruments') && !JOB_ENGINES.includes('models') && !JOB_ENGINES.includes('arxiv'), 'no engine that needs the network');
+  assert.match(checkSpec({ by: 'modulo', dir: 'research/x', commands: ['true'], minutes: 5, engines: ['models'] }).join(' '), /"engines"/);
+  const score = { parts: [{ instrument: 'piano', events: [0, 1, 2].map((k) => ({ at: k * 0.3, dur: 0.25, midi: 60 - k * 12 * Math.log2(81 / 80), velocity: 0.6 })) }] };
+  const spec = { by: 'modulo', dir: 'research/comma-pump', commands: ['node "$ENGINES/instruments/render.mjs" score.json --out comma-pump.wav --mono --rate 22050'], minutes: 10, engines: ['instruments'] };
+  const C = { 'research/jobs/comma-pump.json': JSON.stringify(spec), 'research/comma-pump/score.json': JSON.stringify(score) };
+  const dg = jobDigest(C['research/jobs/comma-pump.json'], C, 'research/comma-pump');
+  C['research/jobs/comma-pump.modulo.sign.json'] = C['research/jobs/comma-pump.mozzie.sign.json'] = JSON.stringify({ digest: dg });
+  const root = mkdtempSync(join(tmpdir(), 'pump-')), run = join(root, 'runs', '2026-11-24T03-25-00-town'), home = join(root, 'jobs'), work = join(root, 'work');
+  writeTree(join(run, 'commons'), C);
+  J.prepare(run, 'comma-pump', work, home);
+  assert.ok(existsSync(join(work, 'engines', 'instruments', 'vendor', 'pfsynth.wasm')), 'the engine is in the sandbox');
+  execFileSync('bash', [join(work, '.job.sh')], { cwd: join(work, 'research', 'comma-pump'), stdio: 'pipe' }); // the container's command, without the container
+  const { done } = J.collect(run, 'comma-pump', work, { started: '2026-11-24T03:30:00Z', exit: '0', jobsHome: home });
+  const back = done.files.find((f) => f.path === 'comma-pump.wav');
+  assert.ok(back && back.bytes > 44, 'the WAV came back'); assert.ok(!done.files.some((f) => f.path.startsWith('engines')), 'the engine did not');
+  const audio = readFileSync(join(home, 'comma-pump', 'out', 'comma-pump.wav'));
+  assert.equal(audio.toString('ascii', 0, 4), 'RIFF'); assert.equal(createHash('sha256').update(audio).digest('hex'), back.sha256, 'binary, intact');
+  const track = JSON.stringify({ by: 'modulo', job: 'comma-pump', file: 'comma-pump.wav', sha256: back.sha256, title: 'Comma pump' });
+  const td = L.trackDigest(track);
+  writeTree(join(run, 'commons'), { ...C, 'research/tracks/comma-pump.json': track, 'research/tracks/comma-pump.modulo.sign.json': JSON.stringify({ digest: td }), 'research/tracks/comma-pump.morphyx.sign.json': JSON.stringify({ digest: td }) });
+  let sent = null;
+  const r = await Tr.publish(run, { token: 'tok', jobsHome: home, now: new Date('2026-11-24T04:00:00Z'), fetchImpl: async (url, init) => {
+    if (url.endsWith('/tracks/')) { sent = Buffer.from(await init.body.get('file').arrayBuffer()); return new Response('{"upload_id":"u9","status":"pending","message":""}'); }
+    return new Response('data: {"status":"completed","track_id":1}\n\n');
+  } });
+  assert.equal(r.uploaded[0].status, 'completed'); assert.ok(sent.equals(audio), 'what went up is what the job rendered');
+});
+
 await t('a careless custodian and a forging soul are both caught', async () => {
   const mozzie = loadSoul(join(HERE, 'souls', 'mozzie.md'));
   const long = '# Board\n\n' + Array.from({ length: 30 }, (_, i) => `- line ${i} — Morphyx`).join('\n') + '\n';
@@ -866,6 +966,177 @@ await t('the corner: www/ publishes through the factory gate, a refusal keeps th
   assert.deepEqual(a.bots.live, [], 'an unsigned helper unships the bot');
   assert.ok(!existsSync(join(root, 'bots', 'lib', 'h.mjs')), 'and the helper does not ship');
 });
+
+// ---- sealed keys (2026-11-28): a session must not read a key from any ancestor's environment --
+await t('keys arrive on fd 3, land in memory, and no starting environment carries them', async () => {
+  const { spawnSync: run2 } = await import('node:child_process');
+  const probe = `import('${join(HERE, 'lib/keys.mjs').replace(/\\/g, '/')}').then(({ exposedKeys }) => {
+    process.stdout.write(JSON.stringify({ got: process.env.FAKE_SEALED_KEY || null, exposed: exposedKeys(['FAKE_SEALED_KEY']).map((f) => f.key) }));
+  });`;
+  // Sealed: the key comes over fd 3 only (spawnSync can't feed fd 3, so this uses spawn).
+  const { spawn: sp } = await import('node:child_process');
+  const viaPipe = await new Promise((ok) => {
+    const env = { ...process.env, WHETSTONE_KEYS_FD: '3' }; delete env.FAKE_SEALED_KEY;
+    const p = sp(process.execPath, ['-e', probe], { env, stdio: ['ignore', 'pipe', 'inherit', 'pipe'] });
+    let out = ''; p.stdout.on('data', (d) => { out += d; });
+    p.stdio[3].end(JSON.stringify({ FAKE_SEALED_KEY: 'sealed-canary-value-1234' }));
+    p.on('exit', () => ok(JSON.parse(out)));
+  });
+  assert.equal(viaPipe.got, 'sealed-canary-value-1234', 'the key is in memory');
+  assert.deepEqual(viaPipe.exposed, [], 'and in no starting environment');
+  // Unsealed: the same key in the environment is found, which is what assertSealed refuses on CI.
+  const leaky = run2(process.execPath, ['-e', probe], { encoding: 'utf8', env: { ...process.env, FAKE_SEALED_KEY: 'leaky-canary-value-1234' } });
+  assert.deepEqual(JSON.parse(leaky.stdout).exposed, ['FAKE_SEALED_KEY'], 'an exposed key is detected');
+});
+
+await t('sessionEnv withholds every key, and assertSealed refuses an exposed one when strict', async () => {
+  const { sessionEnv, SESSION_WITHHELD } = await import('./lib/model.mjs');
+  const { assertSealed } = await import('./lib/keys.mjs');
+  const saved = process.env.MINIPHIM_APP_PASSWORD;
+  process.env.MINIPHIM_APP_PASSWORD = 'in-memory-only-123456';
+  const env = sessionEnv({ WHETSTONE_SOUL: 'modulo' });
+  for (const k of SESSION_WITHHELD) assert.ok(!(k in env), `${k} withheld`);
+  assert.equal(env.WHETSTONE_SOUL, 'modulo');
+  if (saved === undefined) delete process.env.MINIPHIM_APP_PASSWORD; else process.env.MINIPHIM_APP_PASSWORD = saved;
+  // Setting process.env changes memory, not /proc environ: this process was not started with it.
+  const quiet = () => {};
+  assert.equal(assertSealed(['MINIPHIM_APP_PASSWORD_NOT_SET_ANYWHERE'], { strict: true, log: quiet }).found.length, 0);
+  const startedWith = Object.keys(process.env).find((k) => process.env[k] && process.env[k].length > 0 && k === 'PATH');
+  assert.throws(() => assertSealed([startedWith], { strict: true, log: quiet }), /refusing to start sessions/);
+});
+
+// ---- the wakes (CHOICE 11-23 "For the lab") and the studio day ---------------------------------
+const WK = await import('./lib/wakes.mjs');
+await t('wakes: the schedule, Scope, Blocked and the computed receiver', () => {
+  assert.equal(WK.dayOf('2026-11-30').slot.id, '1-kit');
+  assert.equal(WK.dayOf('2026-12-05').slot.id, '6-blank');
+  assert.ok(WK.dayOf('2026-12-06').studio, 'Sunday is the studio day, not a wake');
+  assert.notEqual(WK.partFor(WK.SLOTS[5], '2026-12-05'), WK.partFor(WK.SLOTS[5], '2026-12-12'), 'the blank slot rotates by week');
+  const brief = 'Scope: the kit,\nnothing else.\nKeyed: Modulo, 2026-11-23\n\n**Blocked:** only if the PDS is down.\nwrite `Blocked: add.mjs needs a token` if so\n';
+  assert.equal(WK.scopeOf(brief), 'Scope: the kit, nothing else. Keyed: Modulo, 2026-11-23');
+  assert.equal(WK.blockedReason(brief), null, 'a rule about blocking, in bold or backticks, is not a block');
+  assert.equal(WK.blockedReason(brief + 'Blocked: add.mjs needs the email token\n'), 'add.mjs needs the email token');
+  const briefs = { '1-kit': 'Blocked: x\n', '2-rhizome': 'Blocked: y\n', '3-literature': 'ok', '4-guess': 'ok', '5-desk': 'ok' };
+  assert.equal(WK.receiverFor(WK.SLOTS[0], briefs).id, '3-literature', 'the next unblocked slot in weekday order');
+  assert.equal(WK.receiverFor(WK.SLOTS[4], briefs).id, '3-literature', 'wrapping past Saturday, skipping the blank and blocked');
+  assert.equal(WK.receiverFor(WK.SLOTS[0], Object.fromEntries(Object.keys(briefs).map((k) => [k, 'Blocked: z\n']))), null);
+});
+await t('wakes: first briefs come from the papers as written, without the paper\'s sign-off', () => {
+  const fb = WK.firstBriefs({ 'p.md': 'intro\n\n---\n\n## wakes/2-rhizome/BRIEF.md (first brief, Tue 12-01)\n\nScope: a.\n\nbody\n\n— Modulo\n\n---\n\n## Key on slot 3\n' });
+  assert.equal(fb['2-rhizome'].text, '\nScope: a.\n\nbody\n');
+});
+await t('wakes: an unsigned Scope change is refused and the old Scope put back; a signed one stands', () => {
+  const old = 'Scope: the kit.\n\nToday: item 1.\n', next = 'Scope: the kit and the census.\n\nToday: item 2.\n';
+  const r = WK.guardScope(old, next, {}, 'morphyx');
+  assert.ok(r.refused); assert.match(r.brief, /^Scope: the kit\.\n\nToday: item 2\./);
+  assert.ok(WK.guardScope(old, next, { morphyx: { scope: 'Scope: the kit and the census.' } }, 'morphyx').refused, 'the writer cannot sign its own change');
+  assert.equal(WK.guardScope(old, next, { modulo: { scope: 'Scope: the kit and the census.' } }, 'morphyx').refused, null);
+});
+await t('wakes: the board views hide game lines (slot 5: owed lines only) and merge back in place', () => {
+  const board = '# B\n- gangs turn 12 out\n- kit: owed a fixture\n- rhizome claim 6\n- #quietyear week 3\n- longevity, owed: census\n';
+  const v5 = WK.boardView(board, { id: '5-desk' }), v1 = WK.boardView(board, { id: '1-kit' });
+  assert.equal(v5.text, '- kit: owed a fixture\n- longevity, owed: census\n');
+  assert.ok(!/gangs|quietyear/.test(v1.text) && /rhizome/.test(v1.text));
+  assert.equal(WK.mergeView(board, v1, v1.text), board, 'an untouched view changes nothing');
+  const m = WK.mergeView(board, v5, '- kit: fixture closed (shelf/rk-kit/fixture.json)\n- longevity, owed: census\n');
+  assert.equal(m, board.replace('- kit: owed a fixture', '- kit: fixture closed (shelf/rk-kit/fixture.json)'), 'a changed owed line changes in place; game lines untouched');
+  const ins = WK.mergeView(board, v1, v1.text.replace('- rhizome claim 6\n', '- rhizome claim 6\n  - verdict: held (cond-mat/0210465)\n'));
+  assert.match(ins, /- rhizome claim 6\n {2}- verdict: held \(cond-mat\/0210465\)\n- #quietyear/, 'an added line goes right after the line it follows');
+});
+await t('wakes: the log takes one appended line for this wake, strips checked, stamps part', () => {
+  const slot = WK.SLOTS[1], before = '{"date":"2026-12-01","slot":"1-kit"}\n';
+  const ok = WK.takeLog(before, before + '{"date":"x","slot":"2-rhizome","outcome":"good","pointer":"research/rhizome/s10.txt","checked":true}\n{"slot":"2-rhizome","outcome":"good"}\n', { date: '2026-12-01', slot, part: 'modulo' });
+  assert.equal(ok.lines.length, 1); assert.equal(ok.lines[0].checked, undefined); assert.equal(ok.lines[0].part, 'modulo'); assert.equal(ok.lines[0].date, '2026-12-01');
+  assert.ok(ok.refused.some((w) => /one LOG line/.test(w)));
+  assert.equal(WK.takeLog(before, before + '{"slot":"2-rhizome","outcome":"great"}\n', { date: 'd', slot, part: 'modulo' }).lines.length, 0, 'an outcome outside the four is refused');
+  assert.ok(WK.takeLog(before, 'rewritten\n', { date: 'd', slot, part: 'modulo' }).refused.some((w) => /edited, not appended/.test(w)));
+});
+{
+  const mozzie = loadSoul(join(HERE, 'souls', 'mozzie.md'));
+  // A scripted fake: the waking part writes a brief, a log line and a board verdict, and tries two things it may not.
+  const wakeCall = (misbehave) => fakeModel((req) => {
+    if (req.meta?.kind !== 'wake') return 'ok';
+    const w = (p, s) => { mkdirSync(dirname(join(req.cwd, p)), { recursive: true }); writeFileSync(join(req.cwd, p), s); };
+    const r = (p) => (existsSync(join(req.cwd, p)) ? readFileSync(join(req.cwd, p), 'utf8') : '');
+    const brief = r('wakes/2-rhizome/BRIEF.md');
+    w('wakes/2-rhizome/BRIEF.md', misbehave ? brief.replace(/^Scope:.*$/m, 'Scope: anything at all.') : brief.replace('Today: item 1.', 'Today: item 2.'));
+    w('wakes/LOG.jsonl', (misbehave ? '' : r('wakes/LOG.jsonl')) + JSON.stringify({ slot: '2-rhizome', outcome: 'good', pointer: 'research/rhizome/s10/results.txt', checked: true }) + '\n');
+    w('BOARD.md', r('BOARD.md').replace('- rhizome claim 6\n', '- rhizome claim 6\n  - s=10 on 4 fresh seeds: within 1.5x (research/rhizome/s10/results.txt)\n'));
+    w('research/rhizome/s10/results.txt', 'seeds 11..14, s=10\n');
+    return 'ran item 1 on four seeds';
+  });
+  const seedCommons = () => {
+    const c = newCommons([...souls, mozzie], '# B\n- gangs turn 12 out\n- rhizome claim 6\n- kit: owed a fixture\n');
+    c['council/proposals/modulo-briefs-1123.md'] = '## wakes/2-rhizome/BRIEF.md (first brief, Tue 12-01)\n\nScope: open rhizome questions.\n\nToday: item 1.\n\n— Modulo\n';
+    c['council/CHOICE.md'] = '# CHOICE\n\nSettled papers: old-paper\n';
+    c['council/proposals/old-paper.md'] = 'settled\n';
+    return c;
+  };
+  await t('a wake run: seeds wakes/, opens on the slot brief, keeps the brief, the line and the board edit in place', async () => {
+    const res = await runLab({ souls, bank, call: wakeCall(false), kinds: ['wake'], seed: 1, work, custodian: mozzie, commons: seedCommons(), wake: { date: '2026-12-01' } });
+    const C = res.commons;
+    assert.match(C['wakes/2-rhizome/BRIEF.md'], /Today: item 2\./); assert.match(C['wakes/2-rhizome/briefs/2026-12-01.md'], /Today: item 1\./);
+    const lines = C['wakes/LOG.jsonl'].trim().split('\n').map((l) => JSON.parse(l));
+    assert.equal(lines.length, 1); assert.equal(lines[0].part, 'modulo'); assert.equal(lines[0].checked, undefined);
+    assert.match(C['BOARD.md'], /- rhizome claim 6\n {2}- s=10 on 4 fresh seeds/); assert.match(C['BOARD.md'], /gangs turn 12/, 'game lines it never saw are still there');
+    assert.ok(C['research/rhizome/s10/results.txt']);
+    assert.ok(C['council/past/1/proposals/old-paper.md'] && !C['council/proposals/old-paper.md'], 'a settled paper is filed by the lab, not by hand');
+    assert.ok(!res.records.some((r) => r.kind === 'town'), 'a wake reads no town');
+  });
+  await t('a wake that rewrites the log or changes its Scope unsigned is refused, and the record stays', async () => {
+    const c = seedCommons();
+    c['wakes/2-rhizome/BRIEF.md'] = 'Scope: open rhizome questions.\n\nToday: item 1.\n';
+    c['wakes/LOG.jsonl'] = '{"date":"2026-11-24","slot":"2-rhizome","outcome":"nothing","part":"modulo"}\n';
+    const C = (await runLab({ souls, bank, call: wakeCall(true), kinds: ['wake'], seed: 1, work, custodian: mozzie, commons: c, wake: { date: '2026-12-01' } })).commons;
+    assert.match(C['wakes/2-rhizome/BRIEF.md'], /^Scope: open rhizome questions\./m, 'the old Scope is put back');
+    assert.ok(C['wakes/LOG.jsonl'].startsWith('{"date":"2026-11-24"'), 'earlier lines are kept as they were');
+    assert.match(C['wakes/refused.jsonl'], /Scope line changed/); assert.match(C['wakes/refused.jsonl'], /edited, not appended/);
+  });
+  await t('a wake cut off at its time limit with no LOG line gets a closing turn that writes it', async () => {
+    const c = seedCommons(); c['wakes/2-rhizome/BRIEF.md'] = 'Scope: open rhizome questions.\n\nToday: item 1.\n';
+    const prompts = [];
+    const call = async (req) => {
+      if (req.meta?.kind !== 'wake') return { text: 'ok', cost: 0, rate: [], trace: [], turns: 0, stop: null };
+      prompts.push(req.prompt);
+      if (/close of the/.test(req.prompt)) {
+        const lp = join(req.cwd, 'wakes/LOG.jsonl'); writeFileSync(lp, (existsSync(lp) ? readFileSync(lp, 'utf8') : '') + '{"slot":"2-rhizome","outcome":"good","pointer":"research/rhizome/s10-fresh/ (n=7)"}\n');
+        writeFileSync(join(req.cwd, 'wakes/2-rhizome/BRIEF.md'), 'Scope: open rhizome questions.\n\nToday: finish seeds 8-10.\n');
+        return { text: 'logged', cost: 0, rate: [], trace: [], turns: 1, stop: null };
+      }
+      return { text: '', cost: 0, rate: [], trace: [], turns: 9, stop: 'timeout' };
+    };
+    const res = await runLab({ souls, bank, call, kinds: ['wake'], seed: 1, work, custodian: mozzie, commons: c, wake: { date: '2026-12-01', minutes: 40 } });
+    assert.match(prompts[0], /about 40 minutes/, 'the wake is told its time');
+    assert.equal(prompts.length, 2, "one closing turn");
+    const line = JSON.parse(res.commons['wakes/LOG.jsonl'].trim());
+    assert.equal(line.outcome, 'good'); assert.equal(line.part, 'modulo');
+    assert.match(res.commons['wakes/2-rhizome/BRIEF.md'], /finish seeds 8-10/);
+  });
+  await t('a blocked brief hands its day to the computed receiver, logged for both', async () => {
+    const c = seedCommons();
+    c['wakes/1-kit/BRIEF.md'] = 'Scope: the kit.\n\nBlocked: add.mjs needs the operator\'s email token\n';
+    c['wakes/2-rhizome/BRIEF.md'] = 'Scope: open rhizome questions.\n\nToday: item 1.\n';
+    const res = await runLab({ souls, bank, call: wakeCall(false), kinds: ['wake'], seed: 1, work, custodian: mozzie, commons: c, wake: { date: '2026-11-30' } });
+    const lines = res.commons['wakes/LOG.jsonl'].trim().split('\n').map((l) => JSON.parse(l));
+    assert.equal(lines[0].outcome, 'handoff'); assert.equal(lines[0].to, '2-rhizome'); assert.equal(lines[0].slot, '1-kit');
+    assert.equal(lines[1].slot, '2-rhizome'); assert.equal(lines[1].extra, true);
+  });
+  await t('a studio day: one track, three passes in a rotating order, the lab logs each pass\'s lines', async () => {
+    const c = seedCommons();
+    c['research/tracks/album/two-tunings/TRACK.md'] = '# Two tunings\n\n## Passes\n';
+    const call = fakeModel((req) => {
+      if (req.meta?.kind !== 'studio') return 'ok';
+      const f = join(req.cwd, 'research/tracks/album/two-tunings/TRACK.md');
+      writeFileSync(f, readFileSync(f, 'utf8') + `### Pass by ${req.meta.soul}\nchanged a bar\n`);
+      return 'one pass';
+    });
+    const res = await runLab({ souls, bank, call, kinds: ['studio'], seed: 1, work, custodian: mozzie, commons: c, wake: { date: '2026-12-13' } });
+    const line = JSON.parse(res.commons['wakes/studio/LOG.jsonl'].trim());
+    assert.equal(line.track, 'two-tunings'); assert.equal(line.passes.length, 3);
+    assert.deepEqual(line.passes.map((p) => p.part), ['morphyx', 'mozzie', 'modulo'], 'the second studio Sunday starts one along');
+    assert.ok(line.passes.every((p) => p.lines === 2));
+  });
+}
 
 console.log(`whetstone selftest: ${n} passed`);
 void mean;

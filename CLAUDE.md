@@ -326,9 +326,19 @@ Never add that rule yourself. After `--write`: `preflight --fix`, commit, push. 
 surfaces whose workflows didn't fire on the push (`workflow_dispatch`), a few at a time, and check
 each host.
 
+**Each branch's registry is its own copy, and it goes stale.** A handover is recorded on the branch
+that takes the surface and nowhere else until branches merge. On 2026-12-01 this branch named the wrong
+owner for nine surfaces, the landing among them (it deploys from `claude/focused-knuth-f0oawl`). The
+truth is where each deploy last ran from:
+
+```bash
+node scripts/owners.mjs            # surfaces whose last deploy ran from a branch this registry doesn't name
+node scripts/owners.mjs --write    # reconcile this registry to the deployers, then preflight --fix
+```
+
 **An owning branch is infrastructure.** Deleting one strands every surface it owns (`missing`
 in deploy-drift, preflight fails). `claude/landing-page-merge-candidate-8sp0fv` owns ~15
-surfaces (ns, math, finance, torus, fifty and the ten route conversions of 2026-09-23), so it
+surfaces (ns, finance, torus, fifty and the ten route conversions of 2026-09-23; math has since moved), so it
 **outlives its pull request**. Merge its PR; do not delete the branch. Follow-up work on
 those surfaces is a push to that branch, not to `main`.
 
@@ -382,6 +392,8 @@ No build step, no dependencies. Import these instead of reimplementing.
 | [`packages/figure/`](packages/figure/) | a character rig in head units: proportions from a few numbers, poses written as intent, a walk that cannot slide, an anime cel-and-ink WebGL2 renderer, and node checks (slip, reach, interpenetration, balance). To draw a figure as an agent: [`packages/figure/SKILL.md`](packages/figure/SKILL.md). `figure.selftest.mjs` + `browser.selftest.mjs` gate it |
 | [`packages/whetstone/`](packages/whetstone/) | the soul lab: puts agent personas (`souls/*.md`) through a synthetic trial bank and scores separation, pressure, silence, injection, taste and the dyad against `gates.json`. Runs via `claude -p`; a real run is a request file pushed to `requests/` (`whetstone.yml`). Read its README before adding a trial |
 | [`packages/planner/`](packages/planner/) | the Milwaukee central-planning research harness: `fetch.mjs` pins ~3 GB of public data (50 years of parcels, QCEW, BEA, LODES, I-O) into a gitignored cache; `build/all.mjs` derives validated tables into `data/derived/`. Data stage only — read its README's quality notes before using a series |
+| [`packages/instruments/`](packages/instruments/) | clef's physical-model **piano and classical guitar** (pfsynth, MIT, in wasm) rendered offline to WAV with node alone: `render.mjs score.json --out take.wav`; fractional MIDI is exact to a cent. A copy of `clef/vendor/pfsynth/` + `clef/src/pfguitar.js`'s DSP (clef is the original). `GUIDE.md`; `instruments.selftest.mjs` gates it; lent to the miniphim as the `instruments` engine |
+| [`packages/board/`](packages/board/) | the board: cards, answers and approvals as ATProto records under the service account (morphyx), short by schema. An agent writes `.github/board/outbox/` with `board.mjs` and pushes; `board-publish.yml` publishes; anyone reads. Human view at judge.mino.mobi/board/. Read its README before writing a card |
 | [`packages/pressure-lab/`](packages/pressure-lab/) | `lab.mjs` — node-only measurement scaffolding for the `/pressure/` games: policy spreads, tightness bands, the generator contract loop. Not a solver — read its README before adding a game |
 
 Older projects each carry their own copy of the ATProto code. Don't bulk-rewrite
@@ -433,6 +445,8 @@ worker are grandfathered: [`docs/OAUTH.md`](docs/OAUTH.md).
 - **A route surface's deploy re-creates DNS.** `route-dns.mjs --apply` creates a missing
   `AAAA 100::` record for the host. `--takeover` also detaches this worker's own custom domain;
   it is for a one-push conversion, so remove it from the workflow once that push has run.
+- **`board-wake` spends model budget on a schedule, from main.** Four times a day it wakes each agent in `.github/board/wake.json` that has a card waiting (the 4D programme: four, kata, ana), runs a Claude Code session on its branch, and pushes the result to that branch (up to `max_budget_usd` a wake, `max_wakes_per_day` an agent). The switch is `enabled` in that file. Its pushes deploy nothing.
+- **`board-publish` writes to morphyx's PDS** from any `claude/**` or `main` push that touches `.github/board/outbox/`. Records are public and replicated; a later delete does not unpublish. It writes only `com.minomobi.board.*`, never posts or replies.
 - **`loop-*` workflows spend model budget in a chain reaction.** They are inert
   while `.github/loop/config.json` has `enabled: false`; flipping that is the
   switch. Before changing any workflow's `paths:`, run
@@ -487,6 +501,7 @@ here, you want to push to a branch the workflow recognises.
 | deploy green, live site unchanged | `wrangler.jsonc` `name` ≠ domain owner | the golden rule — check the log binds `(custom domain)` |
 | deploy green, live site missing work that is on `main` | the owning branch forked from trunk and never came back — Static Assets republished a stale manifest | `node scripts/deploy-drift.mjs` |
 | `git merge` says "unrelated histories" | the sandbox clone is shallow, not a real fork | `git fetch --unshallow`, then re-check |
+| a push to the registry's owner deploys nothing, or the live site matches no branch you know | another branch took the surface; your registry copy is stale | `node scripts/owners.mjs` |
 | push didn't deploy | branch not in the workflow's triggers, or paths untouched | check the registry entry, then `gen-deploy-triggers --write` |
 | worker 500s for no reason | compatibility-date drift | that surface's own `wrangler.jsonc` |
 | D1 error about a missing column | migration not applied | `d1-migrate.yml`, or let the deploy workflow apply it |

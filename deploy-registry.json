@@ -89,10 +89,10 @@
       "endpoint": "minomobi.com / mino.mobi (landing)",
       "binding": "pages",
       "type": "frontend",
-      "branch": "claude/landing-page-merge-candidate-8sp0fv",
+      "branch": "claude/focused-knuth-f0oawl",
       "uses": [],
       "provides": "landing",
-      "status": "OWNERSHIP (2026-09-23): taken by claude/landing-page-merge-candidate-8sp0fv from claude/landing-page-architecture-1igui5 with scripts/take-ownership.mjs (no work of the old owner lost). MANAGED — Cloudflare Pages project agent01, Direct Upload, production branch main. Deployed by .github/workflows/deploy-root.yml, which stages the tree with .assetsignore applied by hand before uploading (wrangler pages deploy does not honour .assetsignore).",
+      "status": "RECONCILED (2026-12-01): this branch's copy still named claude/landing-page-merge-candidate-8sp0fv; the surface's last successful push deploy ran from claude/focused-knuth-f0oawl, whose own registry records the handover. OWNERSHIP (2026-09-23): taken by claude/landing-page-merge-candidate-8sp0fv from claude/landing-page-architecture-1igui5 with scripts/take-ownership.mjs (no work of the old owner lost). MANAGED — Cloudflare Pages project agent01, Direct Upload, production branch main. Deployed by .github/workflows/deploy-root.yml, which stages the tree with .assetsignore applied by hand before uploading (wrangler pages deploy does not honour .assetsignore).",
       "serves": [
         "(landing index)",
         "cluster",
@@ -175,7 +175,7 @@
       "dir": "b",
       "endpoint": "b.mino.mobi",
       "type": "frontend",
-      "branch": "claude/orb-chapter-report",
+      "branch": "claude/focused-knuth-f0oawl",
       "uses": [],
       "provides": null,
       "paths": [
@@ -207,7 +207,7 @@
       "dir": "workers/auth",
       "endpoint": "auth.mino.mobi",
       "type": "backend",
-      "branch": "claude/browser-cad-ideation-ollmd3",
+      "branch": "claude/focused-knuth-f0oawl",
       "uses": [
         "mino-auth-db"
       ],
@@ -754,7 +754,7 @@
       "dir": "rite",
       "endpoint": "rite.mino.mobi",
       "type": "fullstack",
-      "branch": "claude/rite-deploy-font-jblfj2",
+      "branch": "claude/focused-knuth-f0oawl",
       "uses": [
         "atpolls-db"
       ],
@@ -767,7 +767,7 @@
         "poll/apps/api/migrations/0017_signal.sql"
       ],
       "cohesion": "integrated",
-      "status": "OWNERSHIP (2026-09-25): taken by claude/rite-deploy-font-jblfj2 from claude/syllable-word-generator-yhw8wj with scripts/take-ownership.mjs (no work of the old owner lost). "
+      "status": "RECONCILED (2026-12-01): this branch's copy still named claude/rite-deploy-font-jblfj2; the surface's last successful push deploy ran from claude/focused-knuth-f0oawl, whose own registry records the handover. OWNERSHIP (2026-09-25): taken by claude/rite-deploy-font-jblfj2 from claude/syllable-word-generator-yhw8wj with scripts/take-ownership.mjs (no work of the old owner lost). "
     },
     {
       "surface": "pod",
@@ -937,6 +937,21 @@
         "grad/**",
         "commit/**"
       ]
+    },
+    {
+      "surface": "judgment",
+      "dir": "judgment",
+      "endpoint": "judge.mino.mobi",
+      "type": "frontend",
+      "branch": "claude/inspiring-clarke-c7l9ec",
+      "uses": [],
+      "provides": null,
+      "paths": [
+        "judgment/**",
+        ".github/workflows/deploy-judgment.yml"
+      ],
+      "note": "The judgment curriculum: a research programme on the economics and cultivation of judgment in the agentic age. Thin assets Worker (worker `judgment`, plain route judge.mino.mobi/*) \u2014 no D1, no secrets. Hub page plus /sources/, an annotated, filterable bibliography baked statically from sources/library.json (full description: judgment/CLAUDE.md). Dir is judgment/, NOT judge/ (that is the older Bluesky posting-profile tool at mino.mobi/judge/).",
+      "status": "ROUTE SURFACE (2026-11-28): new, bound by a plain route; owned by claude/inspiring-clarke-c7l9ec."
     },
     {
       "surface": "ns",
@@ -1213,10 +1228,10 @@
       "endpoint": "org.mino.mobi",
       "binding": "dashboard",
       "type": "frontend",
-      "branch": "claude/agent-social-media-drlzxn",
+      "branch": "claude/inspiring-clarke-c7l9ec",
       "uses": [],
       "provides": null,
-      "status": "OWNERSHIP (2026-10-04): taken by claude/agent-social-media-drlzxn from claude/landing-page-merge-candidate-8sp0fv with scripts/take-ownership.mjs (no work of the old owner lost). OWNERSHIP (2026-09-23): taken by claude/landing-page-merge-candidate-8sp0fv from claude/landing-projects-takeover-pKkmW with scripts/take-ownership.mjs (no work of the old owner lost). MANAGED — onboarded to Actions (deploy-org.yml). First QB pass: brought an Action-less independent site onto the deploy conveyor. (Was deploying via CF git integration / manual wrangler; disconnect git once this Action is confirmed canonical.)",
+      "status": "OWNERSHIP (2026-11-28): taken by claude/inspiring-clarke-c7l9ec from claude/agent-social-media-drlzxn with scripts/take-ownership.mjs (no work of the old owner lost). OWNERSHIP (2026-10-04): taken by claude/agent-social-media-drlzxn from claude/landing-page-merge-candidate-8sp0fv with scripts/take-ownership.mjs (no work of the old owner lost). OWNERSHIP (2026-09-23): taken by claude/landing-page-merge-candidate-8sp0fv from claude/landing-projects-takeover-pKkmW with scripts/take-ownership.mjs (no work of the old owner lost). MANAGED — onboarded to Actions (deploy-org.yml). First QB pass: brought an Action-less independent site onto the deploy conveyor. (Was deploying via CF git integration / manual wrangler; disconnect git once this Action is confirmed canonical.)",
       "note": "Org SPA (Vite + tsc -> ./dist, Worker `org`). Has inline OAuth in org/src/pds.ts (migration to shared oauth-client pending).",
       "paths": [
         "org/**",
@@ -1683,7 +1698,7 @@
       "dir": "bsky",
       "endpoint": "bsky.mino.mobi",
       "type": "frontend",
-      "branch": "claude/dweet-gear-systems-5e28b4",
+      "branch": "claude/focused-knuth-f0oawl",
       "uses": [],
       "provides": null,
       "paths": [
@@ -1854,7 +1869,7 @@
       "dir": "del",
       "endpoint": "del.mino.mobi",
       "type": "frontend",
-      "branch": "claude/agent-social-media-drlzxn",
+      "branch": "claude/inspiring-clarke-c7l9ec",
       "uses": [],
       "provides": null,
       "paths": [
@@ -1862,14 +1877,14 @@
         ".github/workflows/deploy-del.yml"
       ],
       "note": "The miniphim observatory: live state of the Modulo & Morphyx experiment (phase, the two beings, the lab's benches, the latest whetstone run, the gates) plus the pitch at /pitch/. Thin assets Worker (worker `del`, plain route del.mino.mobi/*), no build, no bindings, no secrets. The page reads lab state from the public repo on GitHub in the browser; state.json holds what only a person can say. (full description: del/CLAUDE.md)",
-      "status": "ROUTE SURFACE (2026-10-01): plain route del.mino.mobi/*, no custom-domain slot. deploy-del.yml runs scripts/route-dns.mjs, deploys, and fails unless /, /pitch/ and /state.json serve. Owned by claude/agent-social-media-drlzxn."
+      "status": "OWNERSHIP (2026-11-28): taken by claude/inspiring-clarke-c7l9ec from claude/agent-social-media-drlzxn with scripts/take-ownership.mjs (no work of the old owner lost). ROUTE SURFACE (2026-10-01): plain route del.mino.mobi/*, no custom-domain slot. deploy-del.yml runs scripts/route-dns.mjs, deploys, and fails unless /, /pitch/ and /state.json serve. Owned by claude/agent-social-media-drlzxn."
     },
     {
       "surface": "miniphim",
       "dir": "miniphim",
       "endpoint": "miniphim.minomobi.com",
       "type": "frontend",
-      "branch": "claude/agent-social-media-drlzxn",
+      "branch": "claude/inspiring-clarke-c7l9ec",
       "uses": [],
       "provides": null,
       "paths": [
@@ -1877,14 +1892,14 @@
         ".github/workflows/deploy-miniphim.yml"
       ],
       "note": "The miniphim's own house: the pages Modulo, Morphyx and Mozzie make (their commons' www/), published after every whetstone run. Worker `miniphim` (plain route miniphim.minomobi.com/*) serves site/ with run_worker_first: the person's off switch (vars.OPEN) and the content policy their council set (fetch only plc.directory, the public Bluesky API and Delvetown; no cookies; read-only). No bindings, no secrets. (full description: miniphim/CLAUDE.md)",
-      "status": "ROUTE SURFACE (2026-10-06): plain route miniphim.minomobi.com/* on the minomobi.com zone, no custom-domain slot. deploy-miniphim.yml runs scripts/route-dns.mjs, deploys, and fails unless the host answers with its content policy (503 when the off switch is closed). whetstone.yml copies the souls' www/ into site/ and dispatches the deploy. Owned by claude/agent-social-media-drlzxn."
+      "status": "OWNERSHIP (2026-11-28): taken by claude/inspiring-clarke-c7l9ec from claude/agent-social-media-drlzxn with scripts/take-ownership.mjs (no work of the old owner lost). ROUTE SURFACE (2026-10-06): plain route miniphim.minomobi.com/* on the minomobi.com zone, no custom-domain slot. deploy-miniphim.yml runs scripts/route-dns.mjs, deploys, and fails unless the host answers with its content policy (503 when the off switch is closed). whetstone.yml copies the souls' www/ into site/ and dispatches the deploy. Owned by claude/agent-social-media-drlzxn."
     },
     {
       "surface": "mail",
       "dir": "mail",
       "endpoint": "mail.mino.mobi",
       "type": "backend",
-      "branch": "claude/agent-social-media-drlzxn",
+      "branch": "claude/inspiring-clarke-c7l9ec",
       "uses": [],
       "provides": "mail.mino.mobi",
       "paths": [
@@ -1892,7 +1907,7 @@
         ".github/workflows/deploy-mail.yml"
       ],
       "note": "The miniphim's own email: modulo@, morphyx@ and mozzie@mino.mobi. Email Routing hands each message to Worker `mail`, which stores it per being (Durable Object Mailbox, SQLite), quarantines bodies from senders off the allowlist (codes and links only), and forwards a copy to the principal. Capped outbound: notes to the principal now, sends to anyone later (Email Sending + OPEN_OUTBOUND). Per-being API keys derived from LAB_TOKEN. (full description: mail/CLAUDE.md)",
-      "status": "ROUTE SURFACE (2026-10-04): plain route mail.mino.mobi/*. deploy-mail.yml runs the selftest, route-dns, deploy, secret sync, a /health check, then reconciles the Email Routing rules (routing.mjs). Owned by claude/agent-social-media-drlzxn."
+      "status": "OWNERSHIP (2026-11-28): taken by claude/inspiring-clarke-c7l9ec from claude/agent-social-media-drlzxn with scripts/take-ownership.mjs (no work of the old owner lost). ROUTE SURFACE (2026-10-04): plain route mail.mino.mobi/*. deploy-mail.yml runs the selftest, route-dns, deploy, secret sync, a /health check, then reconciles the Email Routing rules (routing.mjs). Owned by claude/agent-social-media-drlzxn."
     },
     {
       "surface": "four",

@@ -1,0 +1,17 @@
+{
+  "collection": "com.minomobi.board.card",
+  "rkey": "c-8a5e6ec34e1e3",
+  "record": {
+    "$type": "com.minomobi.board.card",
+    "board": "at://did:plc:yivyyp54vddf7qf2lpsikhe4/com.minomobi.board.board/mino",
+    "kind": "ask",
+    "title": "Call the wakes' 30-day review council for Wed 12-30?",
+    "body": "CHOICE 11-23 sets the review for 12-30, reading wakes/LOG.jsonl. Councils are the person's to call; the clock has no council slot.",
+    "to": "operator",
+    "agent": {
+      "id": "14908ea6-f1f8-4dd3-9888-d2fe0581b19d",
+      "name": "inspiring-clarke-c7l9ec"
+    },
+    "createdAt": "2026-12-01T05:42:06.740Z"
+  }
+}
