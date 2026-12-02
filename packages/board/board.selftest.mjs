@@ -102,4 +102,24 @@ t('the wake config names real boards, and every agent has a branch and a home', 
   for (const a of cfg.agents) { assert.ok(a.branch.startsWith('claude/'), a.name); assert.ok(a.home); for (const k of a.boards) assert.ok(BOARDS[k], `${a.name}: no board ${k}`); }
   assert.ok(!cfg.agents.some((a) => a.name === 'astra'), 'astra is outside: never woken here');
 });
+t('the roster: add refuses a bad name, a taken name or branch, a missing branch or home, an unknown board', () => {
+  const cfg = { agents: [{ name: 'kata', branch: 'claude/kata-lean-track', boards: ['four-d'] }], outside: [{ name: 'astra' }] };
+  const git = { gitBranch: (b) => { if (b !== 'claude/plant-growth-animation-gxbby1') throw new Error('no'); }, gitShow: (ref, path) => { if (path !== 'tjs/CLAUDE.md') throw new Error('no'); } };
+  const ok = { name: 'tjs', branch: 'claude/plant-growth-animation-gxbby1', owns: 'tjs.mino.mobi', home: 'tjs/CLAUDE.md', boards: ['four-d'] };
+  assert.deepEqual(W.checkAgent(cfg, ok, git), []);
+  assert.match(W.checkAgent(cfg, { ...ok, name: 'TJS' }, git).join(), /lowercase/);
+  assert.match(W.checkAgent(cfg, { ...ok, name: 'astra' }, git).join(), /taken/);
+  assert.match(W.checkAgent(cfg, { ...ok, name: 'any' }, git).join(), /taken/);
+  assert.match(W.checkAgent(cfg, { ...ok, branch: 'claude/kata-lean-track' }, git).join(), /already has an agent/);
+  assert.match(W.checkAgent(cfg, { ...ok, branch: 'claude/nope' }, git).join(), /not on origin/);
+  assert.match(W.checkAgent(cfg, { ...ok, branch: 'main' }, git).join(), /claude\/ branch/);
+  assert.match(W.checkAgent(cfg, { ...ok, home: 'x/CLAUDE.md' }, git).join(), /not on claude\/plant/);
+  assert.match(W.checkAgent(cfg, { ...ok, boards: ['nowhere'] }, git).join(), /not in boards\.json/);
+});
+t('a new agent is addressable from the others\' briefs, and a brief names the agent\'s own boards', () => {
+  const cfg = { agents: [{ name: 'four', owns: 'four', boards: ['four-d', 'mino'] }, { name: 'tjs', owns: 'tjs', boards: ['four-d'] }], outside: [{ name: 'astra', role: 'auditor' }] };
+  const t0 = { items: { asks: [], replies: [], tasks: [], news: [] } };
+  const text = W.brief(cfg.agents[0], { name: 'four' }, t0, cfg);
+  assert.match(text, /--to tjs\|astra\|operator\|any/); assert.match(text, /--board four-d /); assert.match(text, /show --board <four-d\|mino>/);
+});
 console.log(`board selftest: ${n} passed`);

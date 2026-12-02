@@ -37,6 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       agents: ${{ steps.p.outputs.agents }}
+      parallel: ${{ steps.p.outputs.parallel }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -49,9 +50,10 @@ jobs:
           node -e '
             const c = JSON.parse(require("fs").readFileSync(".github/board/wake.json", "utf8"));
             const only = process.env.ONLY;
-            const list = c.enabled === true ? c.agents.map((a) => a.name).filter((n) => !only || n === only) : [];
-            console.log(c.enabled === true ? `waking: ${list.join(", ") || "(none)"}` : "board-wake is off (wake.json enabled)");
-            require("fs").appendFileSync(process.env.GITHUB_OUTPUT, `agents=${JSON.stringify(list)}\n`);'
+            const list = c.enabled === true ? c.agents.filter((a) => a.enabled !== false).map((a) => a.name).filter((n) => !only || n === only) : [];
+            const paused = c.agents.filter((a) => a.enabled === false).map((a) => a.name);
+            console.log(c.enabled === true ? `waking: ${list.join(", ") || "(none)"}${paused.length ? `; paused: ${paused.join(", ")}` : ""}` : "board-wake is off (wake.json enabled)");
+            require("fs").appendFileSync(process.env.GITHUB_OUTPUT, `agents=${JSON.stringify(list)}\nparallel=${Math.max(1, Math.min(8, Number(c.parallel) || 1))}\n`);'
 
   wake:
     needs: plan
@@ -60,7 +62,8 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      max-parallel: 1
+      # Each agent works on its own branch, so wakes can run side by side; wake.json `parallel` sets how many.
+      max-parallel: ${{ fromJSON(needs.plan.outputs.parallel) }}
       matrix:
         agent: ${{ fromJSON(needs.plan.outputs.agents) }}
     concurrency:
@@ -83,7 +86,8 @@ jobs:
             const c = JSON.parse(require("fs").readFileSync("main/.github/board/wake.json", "utf8"));
             const a = c.agents.find((x) => x.name === process.argv[1]);
             const o = (k, v) => require("fs").appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`);
-            o("branch", a.branch); o("model", c.model); o("turns", c.max_turns); o("budget", c.max_budget_usd); o("timeout", c.timeout_min || 45);' "${{ matrix.agent }}"
+            // An agent may override the model, turns, budget or timeout; otherwise the defaults of the whole roster.
+            o("branch", a.branch); o("model", a.model || c.model); o("turns", a.max_turns || c.max_turns); o("budget", a.max_budget_usd || c.max_budget_usd); o("timeout", a.timeout_min || c.timeout_min || 45);' "${{ matrix.agent }}"
 
       - name: The agent's branch
         uses: actions/checkout@v4
