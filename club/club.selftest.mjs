@@ -2,7 +2,7 @@
 // The roster, assembling the club from members' records, the spoiler gate, the
 // record shapes, the lexicons, and the sign-in scope.
 import { readFileSync, readdirSync } from 'node:fs';
-import { CLUB, NSID, SCOPE, roster, pdsOf, gate, standings, assemble, rkeyOf, validBook, validProgress, validNote, parseSchedule, schedulePoint, chapterName, cleanTitle, authorFrom, milestones, rangeName, discussion, expectedChapter } from './club.js';
+import { CLUB, NSID, SCOPE, roster, pdsOf, gate, standings, assemble, rkeyOf, validBook, validProgress, validNote, parseSchedule, schedulePoint, chapterName, cleanTitle, authorFrom, milestones, rangeName, discussion, expectedChapter, SPACE, SPACE_SCOPE, MANAGE_SCOPE, PUBLIC_SCOPE } from './club.js';
 
 let fails = 0, passes = 0;
 const ok = (c, m) => { if (c) passes++; else { fails++; console.error('✗ ' + m); } };
@@ -69,7 +69,14 @@ const lex = readdirSync(here + 'lexicons').map((f) => JSON.parse(readFileSync(he
 ok(lex.map((l) => l.id).sort().join() === Object.values(NSID).sort().join(), 'one lexicon per collection, no others');
 ok(lex.every((l) => l.lexicon === 1 && l.defs.main.type === 'record'), 'all three are records');
 const scopeTs = readFileSync(here + '../workers/auth/src/oauth/scope.ts', 'utf8');
-ok(SCOPE === `atproto repo:${NSID.book} repo:${NSID.progress} repo:${NSID.note} blob:image/* blob:audio/*`, 'the sign-in asks for the three club collections, image and audio uploads, and nothing else');
+ok(SCOPE === `atproto ${SPACE_SCOPE} blob:image/* blob:audio/*`, "a member signs in with the club's space grant and media uploads, and nothing else");
+ok(SPACE === 'at:space/did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.club.space/bskybc', "the club's space: the host's DID, the club type, key bskybc");
+ok(SPACE_SCOPE === 'space:com.minomobi.club.space?authority=*&collection=com.minomobi.club.book&collection=com.minomobi.club.note&collection=com.minomobi.club.progress', 'the space grant names its collections, sorted (the canonical form)');
+ok(MANAGE_SCOPE === 'space:com.minomobi.club.space?manage=create&manage=update', 'the host may create and update the space');
+// the authorization server compares space: grants as exact strings with the ceiling
+const ceilingSpace = [...scopeTs.matchAll(/'(com\.minomobi\.club\.space\?[^']+)'/g)].map((m) => 'space:' + m[1]);
+ok(ceilingSpace.includes(SPACE_SCOPE) && ceilingSpace.includes(MANAGE_SCOPE), 'the auth ceiling declares both space grants verbatim (else sign-in fails at PAR)');
+ok(PUBLIC_SCOPE.split(' ').every((t) => scopeTs.includes(`'${t.slice(5)}'`)), 'the ceiling still declares the public club collections (the host needs them to move old records in)');
 ok(/'image\/\*'/.test(scopeTs.replace(/\s/g, '')) || scopeTs.includes("'image/*'"), "the auth ceiling declares image uploads");
 ok(scopeTs.includes("'audio/*'"), "the auth ceiling declares audio uploads (else a voice note fails at PAR)");
 ok(Object.values(NSID).every((n) => scopeTs.includes(`'${n}'`)), "the auth worker's ceiling declares every club collection (else sign-in fails at PAR)");

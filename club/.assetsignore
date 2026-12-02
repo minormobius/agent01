@@ -3,3 +3,6 @@ wrangler.jsonc
 worker.js
 *.selftest.mjs
 node_modules
+space.js
+package.json
+package-lock.json

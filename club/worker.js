@@ -1,19 +1,28 @@
 // club/worker.js — club.mino.mobi. Serves the static site, plus:
 //
-//   /api/club   the club, assembled: the members (the club's Bluesky list + its
-//               host), the host's current book, and every member's progress and
-//               notes on it. Read straight from each member's own repo with
-//               listRecords (public, unauthenticated); records from anyone not
-//               on the roster are never gathered. Cached 60 s; ?fresh=1 skips the
-//               cache (the page asks for that right after you post).
+//   GET  /api/club     the PUBLIC part only: the club's name, its members (the
+//                      club's Bluesky list + its host, with names and avatars,
+//                      all public already) and where its private space is.
+//                      Cached 60 s.
+//   POST /api/club     { token } → the whole club: current book, everyone's
+//                      progress, every note. `token` is a DELEGATION TOKEN the
+//                      signed-in member's own PDS minted for the club's space
+//                      (via auth.mino.mobi). Redeeming it at the space host is
+//                      the membership check: a stranger's is refused. Single-use,
+//                      so each request brings its own. Never cached.
+//   POST /api/blob     { token, repo, cid, mime } → one picture or voice note
+//                      from a member's repo in the space, verified against its
+//                      CID. Media in a space is not on the public blob endpoint.
 //
-// The worker never writes. Posting happens in the browser, through the shared
-// sign-in (auth.mino.mobi), into the poster's own repo.
-import { CLUB, NSID, roster, pdsOf, assemble } from './club.js';
+// Tokens travel in request bodies, never URLs, so they stay out of logs. The
+// worker holds no session and stores nothing; it never writes. Posting happens
+// in the browser, through the shared sign-in, into the poster's own space repo.
+import { CLUB, SPACE, roster, pdsOf } from './club.js';
+import { openReader, readClub, readBlob } from './space.js';
 
 const API = 'https://public.api.bsky.app/xrpc';
 const TTL = 60;
-const MAX_PAGES = 20;                      // 2,000 records per member per collection
+const json = (body, status = 200, extra = {}) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', ...extra } });
 
 async function j(url, ms = 8000) {
   const r = await fetch(url, { signal: AbortSignal.timeout(ms), headers: { accept: 'application/json' } });
@@ -21,20 +30,8 @@ async function j(url, ms = 8000) {
   return r.json();
 }
 
-async function listAll(pds, did, collection) {
-  const out = [];
-  let cursor = '';
-  for (let page = 0; page < MAX_PAGES; page++) {
-    const d = await j(`${pds.replace(/\/$/, '')}/xrpc/com.atproto.repo.listRecords?repo=${encodeURIComponent(did)}&collection=${collection}&limit=100${cursor ? '&cursor=' + encodeURIComponent(cursor) : ''}`).catch(() => null);
-    if (!d) break;
-    for (const r of d.records || []) out.push({ did, uri: r.uri, value: r.value });
-    cursor = d.cursor;
-    if (!cursor || !(d.records || []).length) break;
-  }
-  return out;
-}
-
-export async function buildClub() {
+/** The roster with profiles: public data only. */
+export async function buildRoster() {
   let cursor = '', items = [], list = null;
   do {
     const d = await j(`${API}/app.bsky.graph.getList?list=${encodeURIComponent(CLUB.list)}&limit=100${cursor ? '&cursor=' + encodeURIComponent(cursor) : ''}`);
@@ -46,42 +43,52 @@ export async function buildClub() {
     const d = await j(`${API}/app.bsky.actor.getProfiles?${dids.slice(i, i + 25).map((x) => 'actors=' + encodeURIComponent(x)).join('&')}`).catch(() => ({ profiles: [] }));
     for (const p of d.profiles || []) profiles.set(p.did, p);
   }
-  const pds = await Promise.all(dids.map((did) => (did.startsWith('did:web:') ? j(`https://${did.slice(8)}/.well-known/did.json`) : j(`https://plc.directory/${did}`)).then(pdsOf).catch(() => null)));
-  const books = [], progress = [], notes = [];
-  await Promise.all(dids.map(async (did, k) => {
-    if (!pds[k]) return;
-    const [b, p, n] = await Promise.all([
-      did === CLUB.owner ? listAll(pds[k], did, NSID.book) : [],
-      listAll(pds[k], did, NSID.progress),
-      listAll(pds[k], did, NSID.note),
-    ]);
-    books.push(...b); progress.push(...p); notes.push(...n);
-  }));
-  const club = assemble({ members: dids, books, progress, notes });
   return {
-    club: { name: list?.name || CLUB.name, description: list?.description || '', list: CLUB.list, host: CLUB.owner },
-    // pds rides along so the page can fetch a member's pictures and voice notes from where they live
-    members: dids.map((did, k) => { const p = profiles.get(did) || {}; return { did, handle: p.handle || null, displayName: p.displayName || null, avatar: p.avatar || null, host: did === CLUB.owner, pds: pds[k] || null }; }),
-    ...club,
-    checkedAt: new Date().toISOString(),
+    club: { name: list?.name || CLUB.name, description: list?.description || '', list: CLUB.list, host: CLUB.owner, space: SPACE },
+    members: dids.map((did) => { const p = profiles.get(did) || {}; return { did, handle: p.handle || null, displayName: p.displayName || null, avatar: p.avatar || null, host: did === CLUB.owner }; }),
   };
+}
+
+// The space host answers a token it will not honour with these; the page
+// shows "members only" for them rather than a raw error.
+const DENIED = /space not found|not a member|forbidden|invalid.?delegation|already been used|expired/i;
+
+async function privateClub(token) {
+  const pub = await buildRoster();
+  const reader = openReader(token);
+  const club = await readClub(reader, pub.members.map((m) => m.did));
+  return { ...pub, private: true, ...club, writers: undefined, checkedAt: new Date().toISOString() };
 }
 
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
-    if (url.pathname === '/api/club') {
+    if (url.pathname === '/api/club' && req.method === 'GET') {
       const cache = caches.default, key = new Request(url.origin + '/api/club');
-      let res = url.searchParams.has('fresh') ? null : await cache.match(key);
+      let res = await cache.match(key);
       if (!res) {
         try {
-          res = new Response(JSON.stringify(await buildClub()), { headers: { 'content-type': 'application/json', 'cache-control': `public, max-age=${TTL}` } });
+          res = json({ ...(await buildRoster()), private: true, book: null, progress: [], notes: [], checkedAt: new Date().toISOString() }, 200, { 'cache-control': `public, max-age=${TTL}` });
           ctx.waitUntil(cache.put(key, res.clone()));
-        } catch (e) {
-          return new Response(JSON.stringify({ error: String(e.message || e) }), { status: 502, headers: { 'content-type': 'application/json' } });
-        }
+        } catch (e) { return json({ error: String(e.message || e) }, 502); }
       }
       return res;
+    }
+    if ((url.pathname === '/api/club' || url.pathname === '/api/blob') && req.method === 'POST') {
+      let body;
+      try { body = await req.json(); } catch { return json({ error: 'expected JSON' }, 400); }
+      if (typeof body?.token !== 'string' || body.token.length < 20 || body.token.length > 8000) return json({ error: 'a delegation token is required' }, 400);
+      try {
+        if (url.pathname === '/api/club') return json(await privateClub(body.token), 200, { 'cache-control': 'no-store' });
+        const { repo, cid } = body;
+        if (!/^did:(plc|web):[a-zA-Z0-9._:%-]+$/.test(repo || '') || !/^b[a-z2-7]{20,}$/.test(cid || '')) return json({ error: 'repo and cid are required' }, 400);
+        const bytes = await readBlob(openReader(body.token), repo, cid);
+        const mime = /^(image|audio)\/[a-z0-9.+-]+$/i.test(body.mime || '') ? body.mime : 'application/octet-stream';
+        return new Response(bytes, { headers: { 'content-type': mime, 'cache-control': 'private, max-age=3600', 'x-content-type-options': 'nosniff' } });
+      } catch (e) {
+        const msg = String(e?.message || e);
+        return json({ error: DENIED.test(msg) ? 'members only' : msg, detail: msg.slice(0, 200) }, DENIED.test(msg) ? 403 : 502);
+      }
     }
     return env.ASSETS.fetch(req);
   },

@@ -50,6 +50,9 @@ button:disabled { opacity: .45; cursor: default; }
 .book .t { font-weight: 700; font-size: 1.15rem; }
 .book .a { color: var(--muted); font-size: .9rem; }
 .quiet { font: .74rem var(--mono); color: var(--muted); }
+.gate { border: 1px solid var(--rule); background: var(--paper); border-left: 4px solid var(--ink); border-radius: 6px; padding: .6rem .8rem; margin: .6rem 0; font: .8rem/1.5 var(--mono); }
+.gate p { margin: 0 0 .5rem; }
+.gate p:last-child { margin: 0; }
 
 /* the road: milestones as stations, members along it */
 .road { margin: .9rem 0 .3rem; user-select: none; }
@@ -142,6 +145,7 @@ code { font: .9em var(--mono); }
     <div id="acct"></div>
   </div>
   <div id="flash" class="flash" aria-live="polite"></div>
+  <div id="gate" class="gate hidden"></div>
 
   <div id="book" class="book"><span class="quiet">loading…</span></div>
   <details id="hostform" class="hostform hidden"><summary>set the club's book</summary>
@@ -154,6 +158,7 @@ code { font: .9em var(--mono); }
       <button>set book</button>
     </form>
   </details>
+  <div id="sync" class="hostform hidden"><button type="button" class="ghost" id="syncbtn" title="add anyone newly on the club's Bluesky list to the private space">update members from the list</button></div>
 
   <div id="road" class="road hidden"></div>
   <div id="where" class="where hidden">
@@ -164,9 +169,10 @@ code { font: .9em var(--mono); }
   <div id="talk"></div>
 
   <footer>
-    Members are the people on the club's Bluesky list, plus its host. Anyone can read; members post.
-    Your place in the book and your notes are records in <b>your own</b> Bluesky repo (<code>com.minomobi.club.*</code>):
-    public, like posts, and yours to delete. This site stores nothing.
+    Members are the people on the club's Bluesky list, plus its host, and only members can read the club.
+    It lives in a private atproto <b>Space</b>: your place in the book, your notes, pictures and voice notes stay in
+    <b>your own</b> repo, on your own server, readable only by the club. A Space is access control, not encryption:
+    members' servers and this site's server can read what is posted. This site stores nothing.
     <span id="members"></span> · <a href="https://mino.mobi/">mino.mobi</a>
   </footer>
 </main>

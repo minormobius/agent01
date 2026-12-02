@@ -64,7 +64,7 @@ Scheduled (cron): **11** workers. Reading secrets: **26**. Calling third-party h
 | `cad` | cad | api | → parts | — | — | bsky.social, developer.mozilla.org, plc.directory, public.api.bsky.app |
 | `chat` | chat | api | ai | — | — | — |
 | `civ` | civ | api | — | — | — | plc.directory, public.api.bsky.app |
-| `club` | club | api | — | — | — | plc.directory, public.api.bsky.app |
+| `club` | club | api | — | — | — | example.invalid, public.api.bsky.app |
 | `cluster-batch` | **unregistered** | api | — | — | — | public.api.bsky.app |
 | `duffel-proxy` | duffel-proxy | api | — | — | DUFFEL_TOKEN | — |
 | `fifty` | fifty | api | — | — | — | bsky.social |

@@ -1,10 +1,15 @@
 # club — club.mino.mobi
 
-A book club on Bluesky: chapter notes that stay hidden until you have read that
-far. Members sign in with the shared mino.mobi sign-in and post into **their
-own repos**. The site gathers the records and stores nothing. A "laser-focused
-wave": the same shape as wave (records in members' repos, gathered by an app),
-narrowed to one club and one book at a time.
+A **private** book club on Bluesky, in an atproto **Space**: chapter notes that
+stay hidden until you have read that far. Members sign in with the shared
+mino.mobi sign-in and post into **their own repos, inside the club's space**.
+Only members can read; the site stores nothing. A "laser-focused wave": records
+in members' repos gathered by an app, narrowed to one club and one book at a
+time.
+
+History: built 2026-12-01 as a Spaces preview; moved to public records on
+2026-12-02, when Spaces looked months away; then into a **member space** on
+2026-12-02, once it was clear Spaces had launched (public beta, 2026-12-01).
 
 ## Facts
 
@@ -13,16 +18,96 @@ narrowed to one club and one book at a time.
 | Surface | `club` |
 | Dir | `club/` |
 | Endpoint | `club.mino.mobi` (plain route, no custom-domain slot) |
-| Type | fullstack (assets + a small read-only worker) |
+| Type | fullstack (assets + a worker that reads the space with the Spaces SDK) |
 | Owning branch | `claude/focused-knuth-f0oawl` |
-| Deploy | `.github/workflows/deploy-club.yml`: selftest → `route-dns.mjs --apply` → `wrangler deploy` → fails unless the page and `/api/club` answer |
+| Deploy | `.github/workflows/deploy-club.yml`: selftest → `npm ci` (the worker bundles `@atproto/lex-space`) → `route-dns.mjs --apply` → `wrangler deploy` → fails unless the page and `/api/club` answer |
 
-## The records (public, in each member's own repo)
+## The space
+
+`SPACE` = `at:space/did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.club.space/bskybc`:
+a **member space** whose authority is the host (`CLUB.owner`). The space host is
+the host's PDS. Each member's records live in **their own repo in the space**,
+on their own PDS.
+
+- **Reading.** Reading other members' records takes a space credential, so
+  reading runs through the worker:
+  1. A signed-in member's page asks **their own PDS**, through auth.mino.mobi
+     (`/pds/space/getDelegationToken`), for a **delegation token**.
+  2. The page POSTs it to `/api/club`.
+  3. The worker (`space.js`, the official `@atproto/lex-space` `SpaceReader`)
+     redeems it at the space host for a credential. That redemption **is** the
+     membership check: a stranger's token is refused ("Space not found").
+  4. The worker reads every writer's repo who is also on the roster, and
+     `assemble()` builds the club.
+
+  Delegation tokens are **single-use** (a second redemption is refused), so
+  every request brings a fresh one, and the worker holds no session and
+  caches nothing private.
+- **Media.** Pictures and voice notes are not on the public blob endpoint (it
+  answers 400 for a space-referenced blob). Each one comes through
+  `POST /api/blob` with its own token, once per visit.
+- **Writing.** Writes go through the proxy as `com.atproto.space.{createRecord,
+  putRecord, deleteRecord}` to the member's own PDS. Blobs still upload with
+  `com.atproto.repo.uploadBlob` and are referenced from the space record.
+- **Membership.** It is the memberspace member list, managed by the host.
+  "open the club" puts everyone on the Bluesky list, and "update members from
+  the list" re-puts them. Anyone can write into a space repo of their own,
+  but only the roster's writers are read.
+- **Opening the club** (host, once), in `openClubSpace()`:
+  1. `createSpace` (memberspace);
+  2. `putMembers`;
+  3. copy the host's public `com.minomobi.club.*` records into the space
+     (book first; notes and progress re-pointed at the space book);
+  4. delete the public originals.
+
+  Every step is safe to re-run.
+
+### Scopes
+
+`SCOPE` = `atproto` + `SPACE_SCOPE` + `blob:image/* blob:audio/*`:
+
+```
+space:com.minomobi.club.space?authority=*&collection=com.minomobi.club.book&collection=com.minomobi.club.note&collection=com.minomobi.club.progress
+```
+
+- **Collections are named.** A bare `space:<type>` takes its collections from
+  the type's *published* lexicon, and ours is not published, so it would grant
+  no write targets.
+- **The host additionally needs `MANAGE_SCOPE`**
+  (`space:com.minomobi.club.space?manage=create&manage=update`) and
+  `PUBLIC_SCOPE` (`repo:` on the three collections, to move the old public
+  records in), asked for at "open the club".
+- **Strings must match exactly.** Both space strings are declared in the auth
+  ceiling (`workers/auth/src/oauth/scope.ts` `SPACE_SCOPES`). They are in the
+  canonical form `@atproto/oauth-scopes` prints, because the authorization
+  server compares them exactly; the selftest checks they match verbatim.
+- **Verified against Bluesky** on 2026-12-02, with real PARs (uncompleted, so
+  they grant nothing):
+  - bsky.social accepted the club's scope, the host's manage scope, and a plain
+    `repo:` scope from another site;
+  - adding `space:` to the ceiling broke nobody.
+
+### workerd needed a shim
+
+The SDK's DID resolver builds `new Request(url, { redirect: 'error' })`.
+workerd throws on **constructing** that, so no fetch wrapper can reach it. Node
+accepts it, which is why node tests passed.
+
+`space.js` replaces `Request` with a subclass that maps `'error'` to
+`'manual'`, only where the runtime refuses. A 3xx then fails the libraries' own
+response-must-be-OK checks.
+
+It was found by running `space.js` in local workerd (`wrangler dev`) against a
+local Spaces network. **Re-run that probe after upgrading
+`@atproto/lex-space`:** it read the book and notes and fetched a voice note
+through the space, reporting `runtime: Cloudflare-Workers`.
+
+## The records (in each member's own repo, in the space)
 
 | collection | who writes it | key | holds |
 |---|---|---|---|
 | `com.minomobi.club.book` | the host only (others' are ignored) | tid | title, author, chapter count; optional `chapterLabels` ("Nightside 1" … "Lake 13", for a book in parts numbered across the whole) and `schedule` (`[{chapter, by: YYYY-MM-DD}]`) |
-| `com.minomobi.club.progress` | each member | **the book's rkey** (one per member per book; moving the slider replaces it) | book URI, chapter, updatedAt |
+| `com.minomobi.club.progress` | each member | **the book's rkey** (one per member per book; moving the slider replaces it) | book URI (an `at:space/…` URI), chapter, updatedAt |
 | `com.minomobi.club.note` | each member | tid | book URI, chapter (omitted = general talk), text; optional `images` (≤ 4 blobs with alt text and aspect ratio) and `audio` (a voice note blob + `durationMs`). A note needs text or an attachment |
 
 The current book is the host's newest valid `book` record.
@@ -58,10 +143,10 @@ that exact text is the selftest's fixture.
 ## Pictures and voice notes (2026-12-02)
 
 Attachments are **blobs on the poster's own PDS**, referenced from the note
-record the way a Bluesky post references its images. The page fetches them
-straight from that PDS with `com.atproto.sync.getBlob`. Bluesky's PDSes send
-`access-control-allow-origin: *` on it, checked. `/api/club` carries each
-member's `pds` for exactly this.
+record the way a Bluesky post references its images. Since the club moved into
+the space they are **not public**: the page loads each through the worker
+(`POST /api/blob` with a fresh delegation token). That is `hydrateMedia()`,
+three at a time, kept as object URLs for the visit.
 
 - **Pictures** (`media.js` `shrinkImage`) are shrunk in the browser to a
   2000 px edge and a JPEG under 950 KB before upload: a 4.1 MB 3000×2000 PNG
@@ -93,9 +178,11 @@ a fake auth worker and a fake PDS blob store:
 
 | file | what it is |
 |---|---|
-| `club.js` | pure: `CLUB`, `NSID`, `SCOPE`, `roster`, `assemble` (raw records → the club), the spoiler `gate`, `standings`, record checks. Shared by worker and page |
-| `worker.js` | `/api/club`: the roster's profiles, the host's books, every member's progress and notes via public `listRecords`, assembled. Cached 60 s; `?fresh=1` skips the cache. Never writes |
-| `app.js`, `index.html` | sign-in, the host's book form, the chapter slider (debounced `putRecord`), the composer, delete-your-own, the gated feed |
+| `club.js` | pure: `CLUB`, `NSID`, `SPACE`, the scopes, `roster`, `assemble` (raw records → the club), the spoiler `gate`, `standings`, record checks, `blobCid` (JSON `$link` or the SDK's CID objects). Shared by worker and page |
+| `space.js` | worker side: `openReader(token)` (a `SpaceReader`), `readClub`, `readBlob`, the workerd `Request` shim. Needs `node_modules` (`npm ci`); the selftest does not import it |
+| `package.json`, `package-lock.json` | the worker's dependencies, pinned: `@atproto/lex` 0.8.0, `@atproto/lex-space` 0.1.0 |
+| `worker.js` | `GET /api/club` the public part (name, roster), cached 60 s; `POST /api/club {token}` the whole club; `POST /api/blob {token, repo, cid, mime}` one picture or voice note. Tokens in bodies, never URLs. Never writes |
+| `app.js`, `index.html` | sign-in, the gate (public / consent / nospace / open / error), opening the club, the host's book form, the road, the composer, delete-your-own, the milestone discussion, media hydration |
 | `auth.js`, `typeahead.js` | byte-identical copies of `packages/oauth-client/{auth,typeahead}.js`. `scripts/sync-dataviz.mjs` and the selftest keep them honest. **Never edit the copies** |
 | `media.js` | browser only: `shrinkImage`, `recorder` (MediaRecorder, auto-stop), `clock` |
 | `club.selftest.mjs` | roster, `assemble` (wrong book, non-members, junk, clamping), the gate, records, lexicons ↔ `NSID`, the scope, and that the auth ceiling declares every club collection |
@@ -107,50 +194,45 @@ on the list): `at://did:plc:7zre4plmd5jllccww575j6sb/app.bsky.graph.list/3kgxgxi
 "Bsky Book Club". The operator may swap in a better list from an older account;
 change `CLUB.list`.
 
-Anyone *can* write `com.minomobi.club.*` records to their own repo. Membership
-is enforced where it matters: the worker gathers records **only from the
-roster's repos**, and the page hides the composer from non-members. A stranger's
-notes never appear.
+Reading is enforced by the space: only members' tokens are honoured. Writing
+into a space repo of one's own is open to anyone. The worker reads **only
+writers on the roster**, and the page shows a non-member only the gate.
 
-## Sign-in
-
-`SCOPE` = `atproto` plus `repo:` on the three collections. The consent screen
-lists exactly those. The three collections are in the auth worker's
-`WRITE_COLLECTIONS` (`workers/auth/src/oauth/scope.ts`), and `club.mino.mobi`
-is in its `ALLOWED_ORIGINS`.
-
-Asking for a scope the live ceiling does not declare fails the whole sign-in
-at PAR. **Run `node scripts/check-auth-scope.mjs` before any auth change.** On
-2026-12-02 it read 90/90 before the club's three were added.
+## Checks
 
 **Syntax check app code as `.mjs`.** On 2026-12-02 a missing `}` passed `node --check app.js`, because this repo has no `"type": "module"` and node did not parse it as a module, but it broke the page in the browser. Copy to `.mjs` and check that.
 
-**How it was verified.** In Chromium, against a fake auth worker and a fake
-repo, with `/api/club` rebuilt from the captured writes by the real
-`assemble()`:
-- the host sets a book;
-- notes post;
-- a member's slider saves one progress record keyed by the book;
-- the gate opens notes as the chapter advances;
-- delete removes only your own note;
-- a non-member can read but gets no composer.
+**How it was verified** (2026-12-02):
+- **The read path** (`space.js`) against a **real local Spaces network**
+  (`@atproto/dev-env` 0.7.29), in node and in workerd:
+  - create the memberspace and put a member;
+  - each writes into their own space repo;
+  - read everything with a member's delegation token;
+  - fetch a voice note through the space;
+  - a stranger's token is refused;
+  - a stranger's own space-repo writes are ignored.
+- **The page**, in Chromium, against a fake auth worker, PDS and club
+  worker, through every gate state:
+  - signed out;
+  - an old session needing consent;
+  - the host opening the club, with 3 public records moved in and the
+    originals deleted;
+  - a member reading, saving progress and posting a picture;
+  - the host loading that picture through `/api/blob`;
+  - a stranger.
 
-Real OAuth against Bluesky can only be exercised by a person signing in.
+Real OAuth against Bluesky can only be exercised by a person signing in; the
+PAR checks above show bsky.social accepts the scopes.
 
-## Spaces, later
+## Keep in mind
 
-This began as a Spaces app. The decision record:
-- Spaces need each member's `#atproto_kem` key. On 2026-12-02 Bluesky was
-  publishing those at ~5,500 accounts a day per server (about 4%), so
-  roughly three months.
-- A member space suits the club; an atmosphere group needs a group host and
-  roles the club doesn't need.
-
-If privacy is ever wanted, the records already have the right shapes:
-1. Add a `"type": "space"` lexicon listing these three collections.
-2. Create a memberspace with the host as authority.
-3. Copy each member's records into their space repo.
-
-`@atproto/dev-env` (≥0.7.28) runs a local PDS with Spaces in under a second,
-and its accounts get their key immediately. That is the way to test it before
-real accounts are ready.
+- **A Space is access control, not encryption.** Members' PDSes, the space
+  host and this worker can read what is posted. The footer says so; keep
+  saying it.
+- **Accounts need `#atproto_kem` in their DID doc to sync space data.**
+  Bluesky published keys in batches, ~5% of accounts by 2026-12-02, but the
+  operator's key appeared once they had used a Spaces app. So keys seem to
+  be published on first use (inferred from the numbers, not documented). A
+  member whose key is missing may hit errors on first use; retry later.
+- **A local Spaces network** for testing: `@atproto/dev-env` ≥ 0.7.28 runs one
+  in under a second, and its accounts get keys immediately.

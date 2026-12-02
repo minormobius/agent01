@@ -1,0 +1,10 @@
+{
+  "name": "club",
+  "private": true,
+  "type": "module",
+  "description": "club.mino.mobi worker dependencies: the atproto Spaces SDK, bundled into the worker by wrangler. The page itself loads none of this.",
+  "dependencies": {
+    "@atproto/lex": "0.8.0",
+    "@atproto/lex-space": "0.1.0"
+  }
+}

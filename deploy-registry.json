@@ -985,8 +985,8 @@
         "club/**",
         ".github/workflows/deploy-club.yml"
       ],
-      "note": "club — a book club on Bluesky. Members (a Bluesky list + its host) sign in with the shared auth and post public com.minomobi.club.{book,progress,note} records into their own repos; worker `club` (plain route club.mino.mobi/*) gathers them from the roster's repos at /api/club (cached 60 s) and never writes. Chapter notes are spoiler-gated in the page. (full description: club/CLAUDE.md)",
-      "status": "ROUTE SURFACE (2026-12-01) — plain route, no custom-domain slot. deploy-club.yml runs the selftest, scripts/route-dns.mjs, wrangler deploy, then fails unless the page and /api/club answer. 2026-12-02: moved from a Spaces preview to public records (operator's call)."
+      "note": "club — a private book club on Bluesky in an atproto member space (at:space/<host>/com.minomobi.club.space/bskybc). Members (a Bluesky list + its host) write book/progress/note records into their own repos in the space through the shared auth; worker `club` (plain route club.mino.mobi/*) reads the space with @atproto/lex-space, credentialed by a single-use delegation token from a signed-in member's PDS (POST /api/club, POST /api/blob); GET /api/club is the public part only. Chapter notes are spoiler-gated by milestone. (full description: club/CLAUDE.md)",
+      "status": "ROUTE SURFACE (2026-12-01) — plain route, no custom-domain slot. deploy-club.yml runs the selftest, npm ci (the worker bundles the Spaces SDK), scripts/route-dns.mjs, wrangler deploy, then fails unless the page and /api/club answer. 2026-12-02: public records → a private member space."
     },
     {
       "surface": "ns",

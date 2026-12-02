@@ -58,7 +58,15 @@ export function validBook(r) {
 }
 export function validProgress(r) { return !!r && str(r.book, 512) && nat(r.chapter) && str(r.updatedAt, 64); }
 // a blob as listRecords returns it: { $type: 'blob', ref: { $link: cid }, mimeType, size }
-export const blobCid = (b) => (b && typeof b === 'object' ? (typeof b.ref?.$link === 'string' ? b.ref.$link : typeof b.cid === 'string' ? b.cid : null) : null);
+// (in JSON, from listRecords); the Spaces SDK hands records over decoded, where
+// `ref` is a CID object, so its string form is the CID too.
+export const blobCid = (b) => {
+  if (!b || typeof b !== 'object') return null;
+  const r = b.ref;
+  if (typeof r?.$link === 'string') return r.$link;
+  if (r && typeof r === 'object' && r.constructor !== Object && typeof r.toString === 'function') { const s = r.toString(); return /^b[a-z2-7]{20,}$/.test(s) ? s : null; }
+  return typeof b.cid === 'string' ? b.cid : null;
+};
 const isBlob = (b, kind, max) => !!blobCid(b) && typeof b.mimeType === 'string' && b.mimeType.startsWith(kind + '/') && (b.size === undefined || (Number.isInteger(b.size) && b.size <= max));
 export function validNote(r) {
   if (!r || !str(r.book, 512) || !str(r.createdAt, 64) || !(r.chapter === undefined || nat(r.chapter))) return false;
@@ -70,9 +78,25 @@ export function validNote(r) {
 }
 
 export const NSID = { book: 'com.minomobi.club.book', progress: 'com.minomobi.club.progress', note: 'com.minomobi.club.note' };
+// ── the club's space (atproto Spaces) ────────────────────────────────────────
+// A member space with the host as its authority. The key names the club.
+export const SPACE_TYPE = 'com.minomobi.club.space';
+export const SKEY = 'bskybc';
+export const SPACE = `at:space/${CLUB.owner}/${SPACE_TYPE}/${SKEY}`;
+// Permissions, in the canonical form @atproto/oauth-scopes prints, because the
+// authorization server compares them exactly with the ceiling declared in
+// workers/auth/src/oauth/scope.ts (SPACE_SCOPES). Collections are named: the
+// space type's lexicon is not published, so a bare space:<type> grant would
+// carry no write targets.
+export const SPACE_SCOPE = `space:${SPACE_TYPE}?authority=*&collection=${NSID.book}&collection=${NSID.note}&collection=${NSID.progress}`;
+export const MANAGE_SCOPE = `space:${SPACE_TYPE}?manage=create&manage=update`;
 // uploads ride on blob: scopes; a note with pictures or a voice note needs them
 export const MEDIA_SCOPE = 'blob:image/* blob:audio/*';
-export const SCOPE = `atproto repo:${NSID.book} repo:${NSID.progress} repo:${NSID.note} ${MEDIA_SCOPE}`;
+// what a member signs in with. The host additionally needs MANAGE_SCOPE (asked
+// once, when creating the club or adding members) and, to move the club's old
+// public records into the space, repo: on the three collections (PUBLIC_SCOPE).
+export const SCOPE = `atproto ${SPACE_SCOPE} ${MEDIA_SCOPE}`;
+export const PUBLIC_SCOPE = `repo:${NSID.book} repo:${NSID.progress} repo:${NSID.note}`;
 export const rkeyOf = (uri) => String(uri || '').split('/').pop();
 
 /**

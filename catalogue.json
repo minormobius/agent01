@@ -290,7 +290,7 @@
       "t": "2026-12-01",
       "b": "2026-12-01",
       "surface": "club",
-      "d": "A book club on Bluesky. The host sets the book, members move their chapter and post notes, and notes stay hidden until you have read that far. Everything lives in members' own repos; the site stores nothing."
+      "d": "A private book club on Bluesky. The host sets the book and its schedule, members mark their place and post notes, pictures and voice notes by milestone, and each stretch opens once you have read it. It lives in an atproto Space, in members' own repos; the site stores nothing."
     },
     {
       "n": "wheel of misfortune",

@@ -1,5 +1,9 @@
-// club/app.js — club.mino.mobi. Reads the assembled club from /api/club and
-// posts through the shared sign-in into the reader's own repo:
+// club/app.js — club.mino.mobi. The club lives in a private atproto SPACE (a
+// member space; the host is its authority). The page reads the public part from
+// GET /api/club; a signed-in member's page asks their own PDS (through
+// auth.mino.mobi) for a single-use delegation token and hands it to POST
+// /api/club, which reads the whole club with it. Writes go through the shared
+// sign-in into the member's own repo IN THE SPACE (com.atproto.space.*):
 //   the host sets the book (com.minomobi.club.book), optionally from the club's
 //     announcement post (parts + "Ch N by Mon D" deadlines);
 //   members mark where they are (com.minomobi.club.progress, rkey = the book's:
@@ -9,7 +13,7 @@
 import { AuthClient } from './auth.js';
 import { attachHandleTypeahead } from './typeahead.js';
 import { shrinkImage, recorder, recordingType, clock, MAX_VOICE_MS } from './media.js';
-import { NSID, SCOPE, MEDIA_SCOPE, rkeyOf, chapterName, rangeName, schedulePoint, milestones, discussion, expectedChapter, parseSchedule, cleanTitle, authorFrom } from './club.js';
+import { NSID, SCOPE, MEDIA_SCOPE, SPACE, SPACE_SCOPE, MANAGE_SCOPE, PUBLIC_SCOPE, rkeyOf, chapterName, rangeName, schedulePoint, milestones, discussion, expectedChapter, parseSchedule, cleanTitle, authorFrom } from './club.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -28,11 +32,45 @@ const isHost = () => !!(me && C && me.did === C.club.host);
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const day = (iso, long = false) => new Date(iso + 'T12:00:00').toLocaleDateString([], long ? { weekday: 'short', month: 'short', day: 'numeric' } : { month: 'short', day: 'numeric' });
 
-async function load(fresh = false) {
-  const r = await fetch('/api/club' + (fresh ? '?fresh=1' : ''));
+// ── the space ────────────────────────────────────────────────────────────────
+// where this reader stands: 'public' (signed out, or not on the list), 'consent'
+// (signed in from before the club was private: approve once), 'nospace' (the
+// host has not opened the club's space yet), 'open', or 'error'
+let gate = 'public', gateErr = '';
+async function pdsCall(path, { method = 'GET', params, body } = {}) {
+  const q = params ? '?' + new URLSearchParams(params) : '';
+  const res = await auth.request('/pds/' + path + q, method === 'GET' ? {} : { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok) { const e = new Error(j.message || j.error || `HTTP ${res.status}`); e.code = j.error || ''; e.status = res.status; throw e; }
+  return j;
+}
+// a fresh, single-use delegation token for the club's space, minted by MY PDS
+const spaceToken = () => pdsCall('space/getDelegationToken', { params: { space: SPACE } }).then((j) => j.token);
+// a write into my own repo in the space; the proxy fills in `repo`
+const spaceWrite = (op, collection, record, rkey) => pdsCall('space/' + op, { method: 'POST', body: { space: SPACE, collection, ...(rkey ? { rkey } : {}), ...(record ? { record } : {}) } });
+const notFound = (e) => /SpaceNotFound|space not found/i.test(`${e.code} ${e.message}`);
+
+async function load() {
+  const r = await fetch('/api/club');
   const d = await r.json();
   if (d.error) throw new Error(d.error);
   C = d;
+  gate = 'public'; gateErr = '';
+  if (me && member(me.did)) {
+    if (!auth.hasScope(SPACE_SCOPE)) gate = 'consent';
+    else {
+      try {
+        const token = await spaceToken();
+        const pr = await fetch('/api/club', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token }) });
+        const pd = await pr.json();
+        if (!pr.ok) throw Object.assign(new Error(pd.detail || pd.error), { status: pr.status, code: pd.error });
+        C = pd; gate = 'open';
+      } catch (e) {
+        gate = notFound(e) ? 'nospace' : /scope/i.test(e.message) ? 'consent' : 'error';
+        gateErr = e.message;
+      }
+    }
+  }
   if (me) me.avatar = member(me.did)?.avatar || me.avatar;
   const p = me && C.progress.find((x) => x.did === me.did);
   if (p) mine = p.chapter;
@@ -44,6 +82,13 @@ function draw() {
   $('clubname').textContent = C.club.name;
   drawAccount();
   $('members').textContent = `${C.members.length} member${C.members.length === 1 ? '' : 's'}`;
+  drawGate();
+  if (gate !== 'open') {
+    for (const id of ['road', 'where', 'hostform']) $(id).classList.add('hidden');
+    $('book').innerHTML = '<span class="quiet">🔒 A private book club.</span>';
+    $('pace').textContent = ''; $('talk').innerHTML = '';
+    return;
+  }
   const B = C.book;
   $('hostform').classList.toggle('hidden', !isHost());
   if (isHost() && !B) $('hostform').open = true;
@@ -106,13 +151,39 @@ function drawRoad() {
 function shortName(B, n) { const l = chapterName(B, n); const m = /^(\S)\S*\s+(\d+)$/.exec(l); return m && B.chapterLabels ? m[1] + m[2] : `ch ${n}`; }
 
 // ── discussion, by milestone ─────────────────────────────────────────────────
-// a member's pictures and voice notes live on their own PDS; fetch them from there
-const blobUrl = (did, cid) => { const pds = member(did)?.pds; return pds && cid ? `${pds.replace(/\/$/, '')}/xrpc/com.atproto.sync.getBlob?did=${encodeURIComponent(did)}&cid=${encodeURIComponent(cid)}` : ''; };
+// Pictures and voice notes in a space are not on any public endpoint: each comes
+// through the worker (POST /api/blob) with its own single-use token, once, as it
+// is drawn, and is kept as an object URL for the rest of the visit.
+const blobs = new Map();                 // cid -> object URL
+const blobAttrs = (n, cid, mime) => (blobs.get(cid) || n.local?.[cid] ? `src="${esc(blobs.get(cid) || n.local[cid])}"` : `data-repo="${esc(n.author)}" data-cid="${esc(cid)}" data-mime="${esc(mime || '')}"`);
 function mediaHtml(n) {
   const imgs = (n.images || []).filter((i) => i.cid);
-  const pics = imgs.length ? `<div class="pics n${imgs.length}">${imgs.map((i) => { const u = n.local?.[i.cid] || blobUrl(n.author, i.cid); return `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="${esc(i.alt)}" loading="lazy"${i.w && i.h ? ` width="${i.w}" height="${i.h}"` : ''}></a>`; }).join('')}</div>` : '';
-  const voice = n.audio?.cid ? `<div class="voice"><audio controls preload="none" src="${esc(n.local?.[n.audio.cid] || blobUrl(n.author, n.audio.cid))}"></audio><span>${esc(clock(n.audio.durationMs))}</span></div>` : '';
+  const pics = imgs.length ? `<div class="pics n${imgs.length}">${imgs.map((i) => `<img ${blobAttrs(n, i.cid, i.mime || 'image/jpeg')} alt="${esc(i.alt)}"${i.w && i.h ? ` width="${i.w}" height="${i.h}"` : ''}>`).join('')}</div>` : '';
+  const voice = n.audio?.cid ? `<div class="voice"><audio controls preload="none" ${blobAttrs(n, n.audio.cid, n.audio.mime)}></audio><span>${esc(clock(n.audio.durationMs))}</span></div>` : '';
   return pics + voice;
+}
+let hydrating = 0;
+async function hydrateMedia() {
+  const todo = [...document.querySelectorAll('[data-cid]:not([data-loading])')];
+  const next = async () => {
+    const el = todo.shift(); if (!el) return;
+    el.dataset.loading = '1';
+    const cid = el.dataset.cid;
+    try {
+      let url = blobs.get(cid);
+      if (!url) {
+        const token = await spaceToken();
+        const r = await fetch('/api/blob', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token, repo: el.dataset.repo, cid, mime: el.dataset.mime }) });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        url = URL.createObjectURL(await r.blob());
+        blobs.set(cid, url);
+      }
+      for (const same of document.querySelectorAll(`[data-cid="${CSS.escape(cid)}"]`)) { same.src = url; same.removeAttribute('data-cid'); }
+    } catch { el.removeAttribute('data-loading'); el.title = "couldn't load this"; }
+    return next();
+  };
+  hydrating++;
+  try { await Promise.all([next(), next(), next()]); } finally { hydrating--; }
 }
 function noteHtml(n) {
   const m = member(n.author);
@@ -158,16 +229,80 @@ function drawTalk() {
     parts.push(`<section class="ms${current ? ' current' : ''}" data-k="${s.i}"><header data-toggle="${s.i}"><span class="n">${esc(s.name)}</span><span class="d">${esc(due)} · ${s.notes.length} note${s.notes.length === 1 ? '' : 's'}</span></header>${show ? `<div class="body">${s.notes.map(noteHtml).join('') || '<p class="quiet">No notes yet.</p>'}${addHtml(s.end, `on ${s.name}…`)}</div>` : ''}</section>`);
   }
   $('talk').innerHTML = parts.join('');
+  if (gate === 'open') hydrateMedia();
+}
+
+// ── the gate: what a reader who cannot see the club yet is told ──────────────
+function drawGate() {
+  const g = $('gate');
+  const msg = {
+    public: !me ? 'This club is private. Members sign in to read and post.' : "You're signed in, but not on the club's list, so the club stays closed to you. Ask the host.",
+    consent: 'The club has moved into a private space. Approve it once and you are back in.',
+    nospace: isHost() ? "The club's private space isn't open yet. Opening it creates the space, adds everyone on the club's list, and moves your earlier public club records into it." : "The host hasn't opened the club's private space yet.",
+    error: `Couldn't open the club: ${gateErr}`,
+    open: '',
+  }[gate];
+  const btn = gate === 'consent' ? '<button id="approve">approve</button>' : gate === 'nospace' && isHost() ? '<button id="openspace">open the club</button>' : gate === 'error' ? '<button class="ghost" id="retry">try again</button>' : '';
+  g.innerHTML = msg ? `<p>${esc(msg)}</p>${btn}` : '';
+  g.classList.toggle('hidden', !msg);
+  $('sync').classList.toggle('hidden', !(gate === 'open' && isHost()));
+}
+
+// The host opens the club: create the member space, add the list, and move the
+// club's earlier public records (book, notes, progress) into it. Each step can
+// be re-run safely: an existing space is kept, members are put (not added
+// twice), and only records still in the public collections are moved.
+async function openClubSpace() {
+  const need = `atproto ${SPACE_SCOPE} ${MANAGE_SCOPE} ${PUBLIC_SCOPE} ${MEDIA_SCOPE}`;
+  if (!auth.hasScope(need)) { await auth.ensureScope(need); return; }
+  const say = (t) => { $('gate').innerHTML = `<p>${esc(t)}</p>`; };
+  try {
+    say('creating the private space…');
+    try { await pdsCall('space/createSpace', { method: 'POST', body: { spaceType: SPACE.split('/')[2], skey: SPACE.split('/')[3], policy: { $type: 'com.atproto.memberspace.policy' } } }); }
+    catch (e) { if (!/exist|already/i.test(`${e.code} ${e.message}`)) throw e; }
+    say('adding the members…');
+    await putMembers();
+    say('moving the earlier public records in…');
+    const moved = await movePublicRecords();
+    flash(`the club is private now${moved ? ` · ${moved} earlier record${moved > 1 ? 's' : ''} moved in` : ''}`);
+    await load();
+  } catch (e) { gate = 'error'; gateErr = e.message; drawGate(); }
+}
+async function putMembers() {
+  const others = C.members.map((m) => m.did).filter((d) => d !== C.club.host);
+  for (let i = 0; i < others.length; i += 100) {
+    await pdsCall('memberspace/putMembers', { method: 'POST', body: { space: SPACE, members: others.slice(i, i + 100).map((did) => ({ did, read: true, write: true })) } });
+  }
+  return others.length;
+}
+async function movePublicRecords() {
+  const all = async (col) => { const out = []; let cursor; do { const r = await auth.pds.listRecords(col, 100, cursor); out.push(...(r.records || [])); cursor = r.cursor; } while (cursor); return out; };
+  const [books, notes, progress] = await Promise.all([all(NSID.book), all(NSID.note), all(NSID.progress)]);
+  const map = new Map();                                   // public book URI -> space book URI
+  for (const b of books.sort((a, c) => (rkeyOf(a.uri) < rkeyOf(c.uri) ? -1 : 1))) {
+    const r = await spaceWrite('createRecord', NSID.book, b.value, rkeyOf(b.uri));
+    map.set(b.uri, r.uri);
+  }
+  for (const n of notes) {
+    const v = { ...n.value, book: map.get(n.value.book) || n.value.book };
+    await spaceWrite('createRecord', NSID.note, v, rkeyOf(n.uri));
+  }
+  for (const p of progress) {
+    const to = map.get(p.value.book);
+    if (!to) continue;                                     // progress on a book that did not come along
+    await spaceWrite('putRecord', NSID.progress, { ...p.value, book: to }, rkeyOf(to));
+  }
+  // only once every copy is in: delete the public originals
+  for (const [col, list] of [[NSID.note, notes], [NSID.progress, progress], [NSID.book, books]]) for (const r of list) await auth.pds.deleteRecord(col, rkeyOf(r.uri));
+  return books.length + notes.length + progress.length;
 }
 
 // ── posting ──────────────────────────────────────────────────────────────────
 function flash(text, err = false) { $('flash').textContent = text; $('flash').className = err ? 'flash err' : 'flash'; clearTimeout(flash.t); flash.t = setTimeout(() => { $('flash').textContent = ''; }, 4000); }
-// Text needs only the repo: scopes; pictures and voice notes also need blob: uploads.
-// A session from before media existed has only the former, so uploads ask once.
-const REPO_SCOPE = SCOPE.replace(' ' + MEDIA_SCOPE, '');
+// Text needs the space: grant; pictures and voice notes also need blob: uploads.
 async function canPost(withMedia = false) {
   if (!me) { flash('Sign in first.', true); return false; }
-  const need = withMedia ? SCOPE : REPO_SCOPE;
+  const need = withMedia ? SCOPE : `atproto ${SPACE_SCOPE}`;
   if (!auth.hasScope(need)) { await auth.ensureScope(need); return false; }   // re-consent, then back here
   return true;
 }
@@ -191,7 +326,7 @@ function setMine(ch) {
   saveT = setTimeout(async () => {
     if (!(await canPost())) return;
     try {
-      await auth.pds.putRecord(NSID.progress, C.book.rkey, { $type: NSID.progress, book: C.book.uri, chapter: mine, updatedAt: new Date().toISOString() });
+      await spaceWrite('putRecord', NSID.progress, { $type: NSID.progress, book: C.book.uri, chapter: mine, updatedAt: new Date().toISOString() }, C.book.rkey);
       const p = C.progress.find((x) => x.did === me.did);
       if (p) p.chapter = mine; else C.progress.push({ did: me.did, chapter: mine });
       flash(`saved: through ${$('chv').textContent}`);
@@ -219,7 +354,7 @@ $('talk').addEventListener('click', async (e) => {
   if (!b || !(await canPost())) return;
   if (!confirm('Delete this note from your repo?')) return;
   try {
-    await auth.pds.deleteRecord(NSID.note, rkeyOf(b.dataset.uri));
+    await spaceWrite('deleteRecord', NSID.note, null, rkeyOf(b.dataset.uri));
     C.notes = C.notes.filter((n) => n.uri !== b.dataset.uri);
     drawTalk();
   } catch (err) { flash(`couldn't delete: ${err.message}`, true); }
@@ -295,7 +430,7 @@ $('talk').addEventListener('submit', async (e) => {
       rec.audio = { blob, durationMs: d.audio.durationMs };
       local[blob.ref.$link] = d.audio.url;
     }
-    const r = await auth.pds.createRecord(NSID.note, rec);
+    const r = await spaceWrite('createRecord', NSID.note, rec);
     C.notes.push({ uri: r.uri, author: me.did, chapter: rec.chapter ?? null, text, createdAt: rec.createdAt, local,
       images: (rec.images || []).map((i) => ({ cid: i.image.ref.$link, alt: i.alt, w: i.aspectRatio.width, h: i.aspectRatio.height })),
       audio: rec.audio ? { cid: rec.audio.blob.ref.$link, durationMs: rec.audio.durationMs } : null });
@@ -333,7 +468,7 @@ $('hostform').addEventListener('submit', async (e) => {
   if (author) rec.author = author;
   // the post's parts and deadlines ride along unless the chapter count was changed by hand
   if (parsed && parsed.chapters === chapters) { if (parsed.chapterLabels) rec.chapterLabels = parsed.chapterLabels; rec.schedule = parsed.schedule; }
-  try { await auth.pds.createRecord(NSID.book, rec); flash('book set'); $('hostform').open = false; await load(true); }
+  try { await spaceWrite('createRecord', NSID.book, rec); flash('book set'); $('hostform').open = false; await load(); }
   catch (err) { flash(`couldn't set the book: ${err.message}`, true); }
 });
 
@@ -345,6 +480,15 @@ document.addEventListener('submit', (e) => {
   if (h) auth.login(h, { scope: SCOPE });
 });
 document.addEventListener('click', async (e) => {
+  if (e.target.id === 'approve') { await auth.ensureScope(SCOPE); return; }
+  if (e.target.id === 'openspace') { await openClubSpace(); return; }
+  if (e.target.id === 'retry') { await load(); return; }
+  if (e.target.id === 'syncbtn') {
+    const need = `atproto ${SPACE_SCOPE} ${MANAGE_SCOPE}`;
+    if (!auth.hasScope(need)) { await auth.ensureScope(need); return; }
+    try { const n = await putMembers(); flash(`members updated from the list (${n})`); } catch (err) { flash(`couldn't update members: ${err.message}`, true); }
+    return;
+  }
   if (e.target.closest('#mebtn')) { $('menu').classList.toggle('hidden'); return; }
   if (e.target.id === 'signout') { await auth.logout(); me = null; await load(); return; }
   if ($('menu') && !e.target.closest('#menu')) $('menu').classList.add('hidden');
