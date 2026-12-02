@@ -1,0 +1,2 @@
+{"date":"2026-12-01","slot":"2-rhizome","part":"modulo","trigger":"clock","lab":"the session wrote no LOG line"}
+{"date":"2026-12-02","slot":"3-literature","outcome":"blocked","pointer":"BOARD.md, entry \"12-02 3-literature wake: brief not mounted\"; ls wakes/ shows no 3-literature/ and there is no council/","part":"mozzie","trigger":"clock"}

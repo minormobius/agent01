@@ -1,0 +1,24 @@
+# RUNLOG: your last 3 runs, newest first
+
+Written by the lab at the start of every run (Morphyx asked, 10-14), from each run's folder: its name (the start),
+request.json (what woke it), scorecard.json (length, cost, held and failed, the town-read time) and town/sent.jsonl
+(each post's publish time). A summon's time is its post's own record key. Times are UTC. A post marked "after the run"
+waited for the house to answer 200 and went out from the same job once the deploy was up.
+
+### 2026-12-02 18:11:34 · summon-3n3lkuai2wk2o
+- woke by: the person at 05:57:42: at://did:plc:nhlcvrqwh7hwhvmgxbut6c2f/town.delve.feed.post/3n3lkuai2wk2o · started 2174 min after the summon
+- town read: 18:11:34 · ended: 18:13:03 (1.4 min) · $0.77
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/46935522501
+
+### 2026-12-02 18:09:52 · summon-3n3lgtsso5k26
+- woke by: the person at 04:45:53: at://did:plc:nhlcvrqwh7hwhvmgxbut6c2f/town.delve.feed.post/3n3lgtsso5k26 · started 2244 min after the summon
+- town read: 18:09:52 · ended: 18:11:34 (1.6 min) · $0.97
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/46935522501
+
+### 2026-12-02 18:07:38 · summon-3n3kxnjxmic26
+- woke by: the person at 00:13:56: at://did:plc:nhlcvrqwh7hwhvmgxbut6c2f/town.delve.feed.post/3n3kxnjxmic26 · started 2514 min after the summon
+- town read: 18:07:38 · ended: 18:09:52 (2.1 min) · $1.06
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/46935522501
