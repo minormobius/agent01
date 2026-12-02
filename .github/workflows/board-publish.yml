@@ -13,7 +13,7 @@ name: board-publish
 on:
   push:
     branches: ['claude/**', 'main']
-    paths: ['.github/board/outbox/**']
+    paths: ['.github/board/outbox/**', 'packages/board/boards.json']
 
 permissions:
   contents: read
@@ -52,7 +52,6 @@ jobs:
           echo "list=$list" >> "$GITHUB_OUTPUT"
 
       - name: Publish
-        if: steps.files.outputs.list != ''
         env:
           BOARD_HANDLE: ${{ secrets.BLUESKY_MORPHYX_HANDLE }}
           BOARD_PASSWORD: ${{ secrets.BLUESKY_MORPHYX_APP_PASSWORD }}

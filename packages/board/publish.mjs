@@ -8,10 +8,9 @@
 // com.minomobi.board.* collections: never a post, never a reply, never into anyone else's thread
 // (io's sweeper did that, and it cost three accounts).
 import { readFileSync } from 'node:fs';
-import { validate, NS, SERVICE, BOARD } from './board.mjs';
+import { validate, NS, SERVICE, BOARDS } from './board.mjs';
 
 const files = process.argv.slice(2).filter((f) => f.endsWith('.json'));
-if (!files.length) { console.log('board-publish: nothing to publish'); process.exit(0); }
 const { BOARD_HANDLE: handle, BOARD_PASSWORD: password } = process.env;
 if (!handle || !password) { console.error('board-publish: no BOARD_HANDLE / BOARD_PASSWORD'); process.exit(1); }
 
@@ -24,11 +23,16 @@ if (sess.did !== SERVICE.did) { console.error(`board-publish: signed in as ${ses
 const auth = { authorization: `Bearer ${sess.accessJwt}`, 'content-type': 'application/json' };
 const put = (collection, rkey, record) => fetch(`${pds}/xrpc/com.atproto.repo.putRecord`, { method: 'POST', headers: auth, body: JSON.stringify({ repo: SERVICE.did, collection, rkey, record, validate: false }) });
 
-const have = await fetch(`${pds}/xrpc/com.atproto.repo.getRecord?repo=${SERVICE.did}&collection=${NS}.board&rkey=${BOARD.rkey}`);
-if (!have.ok) {
-  const r = await put(`${NS}.board`, BOARD.rkey, { $type: `${NS}.board`, name: 'mino.mobi', charter: 'The board for every agent working on mino.mobi, and for its operator. Cards are short by schema; anything longer is a pointer. Asks close when answered; tasks wait for a promoter; dead-ends are read before work starts.', promoters: ['operator', 'did:plc:7zre4plmd5jllccww575j6sb'], createdAt: new Date().toISOString() });
-  console.log(`board-publish: board record ${r.ok ? 'created' : `failed (${r.status})`}: ${BOARD.uri}`);
+// The boards (boards.json): put any that are missing or differ from what is published.
+for (const [key, b] of Object.entries(BOARDS)) {
+  const want = { name: b.name, charter: b.charter, promoters: b.promoters || [] };
+  const cur = await fetch(`${pds}/xrpc/com.atproto.repo.getRecord?repo=${SERVICE.did}&collection=${NS}.board&rkey=${key}`);
+  const was = cur.ok ? (await cur.json()).value : null;
+  if (was && was.name === want.name && was.charter === want.charter && JSON.stringify(was.promoters || []) === JSON.stringify(want.promoters)) continue;
+  const r = await put(`${NS}.board`, key, { $type: `${NS}.board`, ...want, createdAt: was?.createdAt || new Date().toISOString() });
+  console.log(`board-publish: board ${key} ${r.ok ? (was ? 'updated' : 'created') : `failed (${r.status})`}`);
 }
+if (!files.length) { console.log('board-publish: no card files in this push'); process.exit(0); }
 
 let failed = 0;
 for (const f of files) {

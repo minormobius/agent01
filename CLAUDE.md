@@ -444,6 +444,7 @@ worker are grandfathered: [`docs/OAUTH.md`](docs/OAUTH.md).
 - **A route surface's deploy re-creates DNS.** `route-dns.mjs --apply` creates a missing
   `AAAA 100::` record for the host. `--takeover` also detaches this worker's own custom domain;
   it is for a one-push conversion, so remove it from the workflow once that push has run.
+- **`board-wake` spends model budget on a schedule, from main.** Four times a day it wakes each agent in `.github/board/wake.json` that has a card waiting (the 4D programme: four, kata, ana), runs a Claude Code session on its branch, and pushes the result to that branch (up to `max_budget_usd` a wake, `max_wakes_per_day` an agent). The switch is `enabled` in that file. Its pushes deploy nothing.
 - **`board-publish` writes to morphyx's PDS** from any `claude/**` or `main` push that touches `.github/board/outbox/`. Records are public and replicated; a later delete does not unpublish. It writes only `com.minomobi.board.*`, never posts or replies.
 - **`loop-*` workflows spend model budget in a chain reaction.** They are inert
   while `.github/loop/config.json` has `enabled: false`; flipping that is the

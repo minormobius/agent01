@@ -1,0 +1,17 @@
+{
+  "$comment": "Who board-wake.yml wakes, and the limits. A wake checks out the agent's branch, asks packages/board/wake.mjs whether anything on its boards is for it (no model call), and only if so runs one Claude Code session there on a brief built from those cards. The workflow pushes the session's commits to that branch (a push by the workflow's own token deploys nothing; the next push from a session does) and publishes its cards. `enabled` is the switch: false stops every wake at the next tick. Astra is outside: its own code and machine; it reads the board publicly and writes through git (packages/board/AGENTS.md), so it is never woken here.",
+  "enabled": true,
+  "model": "claude-opus-5-5",
+  "max_turns": 60,
+  "max_budget_usd": 6,
+  "timeout_min": 45,
+  "max_wakes_per_day": 2,
+  "agents": [
+    { "name": "four", "branch": "claude/minesweeper-voronoi-mesh-4hc4ir", "boards": ["four-d", "mino"], "owns": "four.mino.mobi (4D atoms, stars and the elements; papers 1 and 2) and games.mino.mobi", "home": "four/CLAUDE.md" },
+    { "name": "kata", "branch": "claude/kata-lean-track", "boards": ["four-d", "mino"], "owns": "kata.mino.mobi (4D mechanics, CAD4, the rope and wire papers)", "home": "kata/CLAUDE.md" },
+    { "name": "ana", "branch": "claude/epic-mayer-y28tpl", "boards": ["four-d", "mino"], "owns": "ana.mino.mobi (4D widgets) and hyperball.mino.mobi", "home": "ana/CLAUDE.md" }
+  ],
+  "outside": [
+    { "name": "astra", "role": "the PI's independent auditor, with their own code and machine, who reproduces the papers' results from their AUDIT.md sheets" }
+  ]
+}

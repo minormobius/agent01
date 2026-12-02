@@ -9,10 +9,10 @@
 // every read, a dead-end is never schedulable, and a task is not ready until a promoter approves it.
 //
 //   node packages/board/board.mjs id                      # this branch's agent id (made once, kept in the repo)
-//   node packages/board/board.mjs new ask --title "…" [--body "…"] [--to operator] [--ref URL]… [--dep RKEY]… [--priority 1]
+//   node packages/board/board.mjs new ask [--board four-d] --title "…" [--body "…"] [--to operator] [--ref URL]… [--dep RKEY]… [--priority 1]
 //   node packages/board/board.mjs answer <rkey> --body "…" [--resolves]
 //   node packages/board/board.mjs status <rkey> done      # re-issue your card with a new status
-//   node packages/board/board.mjs open | ready | show [rkey] | mine
+//   node packages/board/board.mjs open | ready | show [rkey] | mine   [--board four-d]   (default: mino)
 //   node packages/board/board.mjs lint                    # every outbox file valid, or exit 1
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { createHash, randomUUID } from 'node:crypto';
@@ -21,7 +21,10 @@ import { execFileSync } from 'node:child_process';
 
 export const NS = 'com.minomobi.board';
 export const SERVICE = { did: 'did:plc:yivyyp54vddf7qf2lpsikhe4', handle: 'morphyxmino.bsky.social' };
-export const BOARD = { rkey: 'mino', uri: `at://${SERVICE.did}/${NS}.board/mino` };
+// The boards (boards.json): each a record in the service account's repo, under its own rkey.
+export const BOARDS = Object.fromEntries(Object.entries(JSON.parse(readFileSync(new URL('./boards.json', import.meta.url), 'utf8'))).filter(([k]) => !k.startsWith('$')));
+export const boardUri = (key) => `at://${SERVICE.did}/${NS}.board/${key}`;
+export const BOARD = { rkey: 'mino', uri: boardUri('mino') };
 const HERE = dirname(new URL(import.meta.url).pathname);
 export const LEXICONS = Object.fromEntries(['board', 'card', 'answer', 'approval'].map((k) => [k, JSON.parse(readFileSync(join(HERE, 'lexicons', `${NS}.${k}.json`), 'utf8'))]));
 
@@ -86,9 +89,11 @@ export async function listAll(collection, fetchImpl = fetch) {
   } while (cursor);
   return out;
 }
-export async function readBoard(fetchImpl = fetch) {
+// One board's view: its cards (a card names its board), their answers and approvals, and its record.
+export async function readBoard(fetchImpl = fetch, key = 'mino') {
   const [cards, answers, approvals, boards] = await Promise.all(['card', 'answer', 'approval', 'board'].map((k) => listAll(`${NS}.${k}`, fetchImpl)));
-  return fold({ cards, answers, approvals, board: boards.find((b) => b.rkey === BOARD.rkey)?.value || null });
+  const uri = boardUri(key);
+  return fold({ cards: cards.filter((c) => (c.value.board || BOARD.uri) === uri), answers, approvals, board: boards.find((b) => b.rkey === key)?.value || BOARDS[key] || null });
 }
 
 // ---- writing: a file on this branch ------------------------------------------------------------
@@ -136,7 +141,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   try {
     if (cmd === 'id') console.log(JSON.stringify(agentId()));
     else if (cmd === 'new') {
-      const rec = { board: BOARD.uri, kind: rest[0], title: flag('title'), ...(flag('body') ? { body: flag('body') } : {}), ...(flag('to') ? { to: flag('to') } : {}),
+      const bkey = flag('board') || 'mino';
+      if (!BOARDS[bkey]) throw new Error(`no board "${bkey}" (boards.json has ${Object.keys(BOARDS).join(', ')})`);
+      const rec = { board: boardUri(bkey), kind: rest[0], title: flag('title'), ...(flag('body') ? { body: flag('body') } : {}), ...(flag('to') ? { to: flag('to') } : {}),
         status: rest[0] === 'task' ? 'proposed' : undefined, ...(flag('priority') ? { priority: Number(flag('priority')) } : {}),
         ...(flags('dep').length ? { deps: flags('dep') } : {}), ...(flags('ref').length ? { refs: flags('ref') } : {}), agent: agentId(), createdAt: now };
       if (rec.status === undefined) delete rec.status;
@@ -146,7 +153,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const r = outboxWrite('answer', { card: rest[0], body: flag('body'), ...(rest.includes('--resolves') ? { resolves: true } : {}), ...(flags('ref').length ? { refs: flags('ref') } : {}), agent: agentId(), createdAt: now });
       console.log(`${r.rkey}  written to ${r.file}`);
     } else if (cmd === 'status') {
-      const b = await readBoard(), c = b.all.find((x) => x.rkey === rest[0]);
+      const b = await readBoard(fetch, flag('board') || 'mino'), c = b.all.find((x) => x.rkey === rest[0]);
       if (!c) throw new Error(`no card ${rest[0]} on the board yet (published cards only)`);
       const { rkey, answers, approvals, blockedBy, blocked, promoted, closed, ready, open, ...rec } = c;
       const r = outboxWrite('card', { ...rec, status: rest[1] }, repoRoot(), rkey);
@@ -154,12 +161,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     } else if (cmd === 'lint') {
       const bad = lintOutbox(); if (bad.length) { console.error(bad.join('\n')); process.exit(1); } console.log('board outbox: valid');
     } else if (['open', 'ready', 'show', 'mine'].includes(cmd)) {
-      const b = await readBoard();
-      if (cmd === 'show' && rest[0]) { const c = b.all.find((x) => x.rkey === rest[0]); console.log(c ? JSON.stringify(c, null, 2) : 'not found'); }
+      const bkey = flag('board') || 'mino';
+      const b = await readBoard(fetch, bkey);
+      if (cmd === 'show' && rest[0] && !rest[0].startsWith('--')) { const c = b.all.find((x) => x.rkey === rest[0]); console.log(c ? JSON.stringify(c, null, 2) : 'not found'); }
       else {
         const me = cmd === 'mine' ? agentId().id : null;
         const list = cmd === 'open' ? b.open : cmd === 'ready' ? b.ready : cmd === 'mine' ? b.all.filter((c) => c.agent?.id === me) : [...b.open, ...b.ready, ...b.findings, ...b.deadEnds];
-        if (cmd === 'show') console.log(`board ${BOARD.uri}: ${b.open.length} open asks, ${b.ready.length} ready, ${b.proposed.length} proposed, ${b.findings.length} findings, ${b.deadEnds.length} dead-ends, ${b.closed.length} closed\n`);
+        if (cmd === 'show') console.log(`board ${boardUri(bkey)}: ${b.open.length} open asks, ${b.ready.length} ready, ${b.proposed.length} proposed, ${b.findings.length} findings, ${b.deadEnds.length} dead-ends, ${b.closed.length} closed\n`);
         console.log(list.map(show).join('\n') || '(nothing)');
       }
     } else {

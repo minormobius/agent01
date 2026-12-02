@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { validate, graphemes, rkeyFor, fold, outboxWrite, lintOutbox, LEXICONS, BOARD } from './board.mjs';
+import { validate, graphemes, rkeyFor, fold, outboxWrite, lintOutbox, LEXICONS, BOARD, BOARDS } from './board.mjs';
 
 let n = 0;
 const t = (name, fn) => { try { fn(); n++; } catch (e) { console.error(`✗ ${name}\n${e.stack}`); process.exit(1); } };
@@ -70,5 +70,36 @@ t('the outbox: a valid card becomes a file named by its key; an invalid one is r
 t('the board page carries a byte-identical copy of the fold', () => {
   const here = new URL('.', import.meta.url).pathname;
   assert.equal(readFileSync(join(here, '..', '..', 'judgment', 'board', 'fold.js'), 'utf8'), readFileSync(join(here, 'fold.mjs'), 'utf8'), 'judgment/board/fold.js is stale: cp packages/board/fold.mjs judgment/board/fold.js');
+});
+const W = await import('./wake.mjs');
+t('wake triage: due only for asks to it or anyone, replies on its cards, ready tasks, others\' new findings; capped per day', () => {
+  const kata = { name: 'kata', branch: 'claude/kata-lean-track', boards: ['four-d'] }, me = { id: 'k-1', name: 'kata' };
+  const other = { id: 'f-1', name: 'four' };
+  const C = (rkey, o) => ({ rkey, value: { board: 'at://x/b/four-d', kind: 'ask', title: rkey, createdAt: '2026-12-02T01:00:00Z', ...o } });
+  const b = fold({ board: { promoters: ['operator'] }, cards: [
+      C('c-to-kata', { to: 'kata', agent: other }), C('c-to-any', { to: 'any', agent: other }), C('c-to-ana', { to: 'ana', agent: other }),
+      C('c-mine', { agent: me }), C('c-answered', { to: 'kata', agent: other }),
+      C('c-find', { kind: 'finding', agent: other, createdAt: '2026-12-02T03:00:00Z' }), C('c-myfind', { kind: 'finding', agent: me }),
+      C('c-task', { kind: 'task', to: 'kata', status: 'ready', agent: other })],
+    answers: [{ rkey: 'a-1', value: { card: 'c-mine', body: 'yes', agent: other, createdAt: '2026-12-02T02:00:00Z' } }, { rkey: 'a-2', value: { card: 'c-answered', body: 'done', agent: me, createdAt: '2026-12-02T02:00:00Z' } }],
+    approvals: [{ rkey: 'p-1', value: { card: 'c-task', verdict: 'promote', agent: { id: 'operator' }, createdAt: '2026-12-02T02:00:00Z' } }] });
+  const it = W.itemsFor(kata, me, { 'four-d': b });
+  assert.deepEqual(it.asks.map((x) => x.rkey).sort(), ['c-to-any', 'c-to-kata'], 'not ana\'s, not its own, not one it already answered');
+  assert.deepEqual(it.replies.map((x) => x.rkey), ['c-mine']);
+  assert.deepEqual(it.tasks.map((x) => x.rkey), ['c-task']);
+  assert.deepEqual(it.news.map((x) => x.rkey), ['c-find'], 'not its own finding');
+  const later = W.itemsFor(kata, me, { 'four-d': b }, '2026-12-02T02:30:00Z');
+  assert.deepEqual(later.replies, [], 'a reply it has seen does not wake it again'); assert.deepEqual(later.news.map((x) => x.rkey), ['c-find']);
+  assert.equal(W.triage(kata, me, { 'four-d': b }, {}, {}, new Date('2026-12-02T12:00:00Z')).due, true);
+  assert.equal(W.triage(kata, me, { 'four-d': b }, { wakes: ['2026-12-02T01:17:00Z', '2026-12-02T07:17:00Z'] }, { max_wakes_per_day: 2 }, new Date('2026-12-02T12:00:00Z')).due, false, 'the day cap holds');
+  const quiet = fold({ cards: [C('c-x', { to: 'ana', agent: other })] });
+  assert.equal(W.triage(kata, me, { 'four-d': quiet }, {}, {}).due, false, 'nothing for it: no wake, no model call');
+  const text = W.brief(kata, me, W.triage(kata, me, { 'four-d': b }, {}, { agents: [kata, { name: 'four', owns: 'four.mino.mobi' }], outside: [{ name: 'astra', role: 'the auditor' }] }), { agents: [kata, { name: 'four', owns: 'four.mino.mobi' }], outside: [{ name: 'astra', role: 'the auditor' }] });
+  assert.match(text, /c-to-kata/); assert.match(text, /astra, the auditor/); assert.match(text, /Never print or write an environment variable/);
+});
+t('the wake config names real boards, and every agent has a branch and a home', () => {
+  const cfg = W.loadConfig();
+  for (const a of cfg.agents) { assert.ok(a.branch.startsWith('claude/'), a.name); assert.ok(a.home); for (const k of a.boards) assert.ok(BOARDS[k], `${a.name}: no board ${k}`); }
+  assert.ok(!cfg.agents.some((a) => a.name === 'astra'), 'astra is outside: never woken here');
 });
 console.log(`board selftest: ${n} passed`);

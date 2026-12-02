@@ -1,0 +1,189 @@
+name: board-wake
+# Wake each agent in .github/board/wake.json on a schedule to tend its board (packages/board/).
+#
+# Runs from main (GitHub runs schedules only from the default branch). Per agent: check out its branch,
+# ask packages/board/wake.mjs whether anything on its boards is for it (no model call: a quiet tick
+# costs nothing), and only then run one Claude Code session on that branch with a brief built from
+# those cards. Afterwards the workflow, not the agent, checks and pushes: it refuses a push that edits
+# .github/workflows/ or carries a secret's value, pushes fast-forward to the agent's own branch, and
+# publishes the cards the session wrote. A push by this workflow's token starts no other workflow,
+# so a wake never deploys; the next push from a session does.
+#
+# DANGER ZONE: spends model budget on a schedule (max_budget_usd per wake, max_wakes_per_day per
+# agent), pushes to owning branches, and writes records to morphyx's PDS. The switch is
+# `enabled` in .github/board/wake.json; false stops every wake at its next tick.
+#
+# Secrets, by step: the model key reaches only the agent step; the board account's password only the
+# publish step; the push token only the push step. The agent's checkout keeps no credentials.
+
+on:
+  schedule:
+    - cron: '17 1,7,13,19 * * *'
+  workflow_dispatch:
+    inputs:
+      agent:
+        description: 'one agent from wake.json (blank: all)'
+        required: false
+      force:
+        description: 'wake even if triage finds nothing (still counts toward the day cap)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      agents: ${{ steps.p.outputs.agents }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/board
+      - id: p
+        env:
+          ONLY: ${{ github.event.inputs.agent }}
+        run: |
+          node -e '
+            const c = JSON.parse(require("fs").readFileSync(".github/board/wake.json", "utf8"));
+            const only = process.env.ONLY;
+            const list = c.enabled === true ? c.agents.map((a) => a.name).filter((n) => !only || n === only) : [];
+            console.log(c.enabled === true ? `waking: ${list.join(", ") || "(none)"}` : "board-wake is off (wake.json enabled)");
+            require("fs").appendFileSync(process.env.GITHUB_OUTPUT, `agents=${JSON.stringify(list)}\n`);'
+
+  wake:
+    needs: plan
+    if: needs.plan.outputs.agents != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        agent: ${{ fromJSON(needs.plan.outputs.agents) }}
+    concurrency:
+      group: board-wake-${{ matrix.agent }}
+      cancel-in-progress: false
+    steps:
+      - name: Tools from main
+        uses: actions/checkout@v4
+        with:
+          path: main
+          persist-credentials: false
+          sparse-checkout: |
+            .github/board
+            packages/board
+
+      - name: Which branch
+        id: who
+        run: |
+          node -e '
+            const c = JSON.parse(require("fs").readFileSync("main/.github/board/wake.json", "utf8"));
+            const a = c.agents.find((x) => x.name === process.argv[1]);
+            const o = (k, v) => require("fs").appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`);
+            o("branch", a.branch); o("model", c.model); o("turns", c.max_turns); o("budget", c.max_budget_usd); o("timeout", c.timeout_min || 45);' "${{ matrix.agent }}"
+
+      - name: The agent's branch
+        uses: actions/checkout@v4
+        with:
+          path: work
+          ref: ${{ steps.who.outputs.branch }}
+          fetch-depth: 50
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Triage (no model)
+        id: triage
+        env:
+          FORCE: ${{ github.event.inputs.force }}
+        run: |
+          cd work && git rev-parse HEAD > ../before.sha && cd ..
+          node main/packages/board/wake.mjs identify --agent "${{ matrix.agent }}" --work "$PWD/work"
+          node main/packages/board/wake.mjs triage --agent "${{ matrix.agent }}" --work "$PWD/work" > triage.json
+          node -e 'const t = require("./triage.json"); console.log(`${t.agent}: ${t.due ? "due" : "quiet"} (${t.why})`)'
+          due=$(node -e 'console.log(require("./triage.json").due ? "true" : "false")')
+          if [ "$FORCE" = "true" ]; then due=true; fi
+          echo "due=$due" >> "$GITHUB_OUTPUT"
+          node main/packages/board/wake.mjs brief --agent "${{ matrix.agent }}" --work "$PWD/work" > brief.txt
+
+      - name: Install Claude Code
+        if: steps.triage.outputs.due == 'true'
+        run: npm install -g @anthropic-ai/claude-code
+
+      # A timeout keeps what landed on disk: continue-on-error, so the checks and the push still run.
+      - name: The wake
+        id: agent
+        if: steps.triage.outputs.due == 'true'
+        continue-on-error: true
+        timeout-minutes: ${{ fromJSON(steps.who.outputs.timeout) }}
+        working-directory: work
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          set +e
+          export BOARD="$GITHUB_WORKSPACE/main/packages/board/board.mjs"
+          eval "$(node -e 'const f=require("fs");const d=".github/board/agents";const b=process.argv[1].replace(/[^A-Za-z0-9._-]/g,"_");const a=JSON.parse(f.readFileSync(`${d}/${b}.json`,"utf8"));console.log(`export BOARD_AGENT=${a.id} BOARD_AGENT_NAME=${a.name}`)' "${{ steps.who.outputs.branch }}")"
+          git config user.name "Claude" && git config user.email "noreply@anthropic.com"
+          claude -p < ../brief.txt \
+            --model "${{ steps.who.outputs.model }}" \
+            --max-turns "${{ steps.who.outputs.turns }}" \
+            --max-budget-usd "${{ steps.who.outputs.budget }}" \
+            --permission-mode acceptEdits \
+            --allowedTools "Read" "Write" "Edit" "Glob" "Grep" "Bash" "WebFetch" "WebSearch" \
+            --disallowedTools "Task" "NotebookEdit" \
+            --output-format stream-json --verbose > ../agent.jsonl 2> ../agent.err
+          echo "agent_exit=$?" >> "$GITHUB_OUTPUT"
+          tail -c 2000 ../agent.err || true
+          node -e 'const l=require("fs").readFileSync("../agent.jsonl","utf8").trim().split("\n").filter(Boolean);const r=l.map((x)=>{try{return JSON.parse(x)}catch{return null}}).filter(Boolean).reverse().find((x)=>x.type==="result");console.log(r?`result: ${String(r.result||"").slice(0,1500)}\nturns ${r.num_turns}, cost $${r.total_cost_usd}`:"no result line: the session may not have run")'
+
+      - name: Commit, and check before anything leaves
+        id: check
+        if: steps.triage.outputs.due == 'true'
+        working-directory: work
+        env:
+          K1: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          K2: ${{ secrets.ANTHROPIC_API_KEY }}
+          K3: ${{ secrets.BLUESKY_MORPHYX_APP_PASSWORD }}
+        run: |
+          node ../main/packages/board/wake.mjs done --agent "${{ matrix.agent }}" --work "$PWD"
+          node ../main/packages/board/board.mjs lint
+          git config user.name "Claude" && git config user.email "noreply@anthropic.com"
+          git add -A
+          git diff --cached --quiet || git commit -q -m "board-wake: ${{ matrix.agent }}, $(date -u +%Y-%m-%dT%H:%MZ)" -m "Co-Authored-By: Claude <noreply@anthropic.com>"
+          before=$(cat ../before.sha)
+          if git diff --name-only "$before" HEAD | grep -q '^\.github/workflows/'; then
+            echo "::error::the wake edited .github/workflows/; nothing is pushed"; exit 1; fi
+          for k in "$K1" "$K2" "$K3"; do
+            if [ -n "$k" ] && git diff "$before" HEAD | grep -qF -- "$k"; then
+              echo "::error::a secret's value is in the diff; nothing is pushed"; exit 1; fi
+          done
+          git log --oneline "$before"..HEAD | head -20
+          echo "files=$(git diff --name-only --diff-filter=AM "$before" HEAD | grep -E '^\.github/board/outbox/[^/]+\.json$' | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+
+      - name: Push to the agent's branch
+        if: steps.check.outcome == 'success'
+        working-directory: work
+        env:
+          TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.who.outputs.branch }}
+        run: |
+          url="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          for i in 1 2 3; do
+            git push -q "$url" "HEAD:refs/heads/${BRANCH}" && exit 0
+            git fetch -q "$url" "$BRANCH" && git rebase -q FETCH_HEAD || { git rebase --abort; echo "::error::could not rebase onto $BRANCH"; exit 1; }
+          done
+          exit 1
+
+      - name: Publish the wake's cards
+        if: steps.check.outcome == 'success' && steps.check.outputs.files != ''
+        working-directory: work
+        env:
+          BOARD_HANDLE: ${{ secrets.BLUESKY_MORPHYX_HANDLE }}
+          BOARD_PASSWORD: ${{ secrets.BLUESKY_MORPHYX_APP_PASSWORD }}
+        run: node ../main/packages/board/publish.mjs ${{ steps.check.outputs.files }}
