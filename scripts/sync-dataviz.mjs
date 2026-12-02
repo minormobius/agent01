@@ -59,6 +59,7 @@ const EXTRA = [
   ["packages/atproto/car.js", "rite/lib/atproto/car.js"],
   // club.mino.mobi signs in through the shared worker and posts to members' repos
   ["packages/oauth-client/auth.js", "club/auth.js"],
+  ["packages/oauth-client/typeahead.js", "club/typeahead.js"],
   // handle typeahead on every handle field, through the cad gateway
   ["packages/oauth-client/typeahead.js", "packages/cad/vendor/typeahead.js"],
   ["packages/oauth-client/typeahead.js", "parts/site/vendor/typeahead.js"],

@@ -166,3 +166,62 @@ export function authorFrom(text) {
   const m = /\bread ([A-Z][A-Za-z'’-]+(?: (?:[A-Z]\.|[A-Z][A-Za-z'’-]+)){1,3})/.exec(PLAIN(String(text || '')));
   return m ? m[1].replace(/ [A-Z]\.$/, '') : '';
 }
+
+// ── milestones: the organising principle ────────────────────────────────────
+/**
+ * The book cut into the stretches the schedule sets: [{ i, start, end, by }].
+ * A stretch runs from the chapter after the previous deadline through this one.
+ * Chapters past the last deadline form a final undated stretch. A book with no
+ * schedule is one stretch.
+ */
+export function milestones(book) {
+  if (!book) return [];
+  const ms = [...(book.schedule || [])].filter((m) => m.chapter >= 1 && m.chapter <= book.chapters).sort((a, b) => a.chapter - b.chapter);
+  const out = [];
+  let start = 1;
+  for (const m of ms) { if (m.chapter < start) continue; out.push({ i: out.length, start, end: m.chapter, by: m.by }); start = m.chapter + 1; }
+  if (start <= book.chapters) out.push({ i: out.length, start, end: book.chapters, by: null });
+  return out;
+}
+
+/** "Nightside 1–3", "Nightside 12 – Lake 4", "chapters 4–7", "Lake 13". */
+export function rangeName(book, a, b) {
+  const la = chapterName(book, a), lb = chapterName(book, b);
+  if (a === b) return la;
+  const pa = /^(.*?)\s*(\d+)$/.exec(la), pb = /^(.*?)\s*(\d+)$/.exec(lb);
+  if (pa && pb && pa[1] === pb[1]) return `${pa[1] === 'chapter' ? 'chapters' : pa[1]} ${pa[2]}–${pb[2]}`;
+  return `${la} – ${lb}`;
+}
+
+/**
+ * Notes grouped by milestone. A note on chapter c lives in the stretch that
+ * contains c. A stretch opens once you have read through its LAST chapter, so
+ * nothing in it can spoil what you have not read. A note with no chapter is
+ * general talk. Your own notes always show.
+ */
+export function discussion(book, notes, mine, me = null) {
+  const ms = milestones(book);
+  const general = [], sections = ms.map((m) => ({ ...m, name: rangeName(book, m.start, m.end), open: mine >= m.end, notes: [], locked: 0 }));
+  const byTime = (a, b) => String(a.createdAt).localeCompare(String(b.createdAt));
+  for (const n of [...notes].sort(byTime)) {
+    if (!Number.isInteger(n.chapter)) { general.push(n); continue; }
+    const s = sections.find((x) => n.chapter >= x.start && n.chapter <= x.end);
+    if (!s) continue;
+    if (s.open || (me && n.author === me)) s.notes.push(n); else s.locked++;
+  }
+  return { general, sections };
+}
+
+/** Where the schedule says a reader should be on `today` (YYYY-MM-DD), as a
+ *  fractional chapter: linear between deadlines, from 0 on the day the book was set. */
+export function expectedChapter(book, today) {
+  const pts = [[String(book.createdAt || '').slice(0, 10), 0], ...milestones(book).filter((m) => m.by).map((m) => [m.by, m.end])].filter((p) => /^\d{4}-\d{2}-\d{2}$/.test(p[0]));
+  if (pts.length < 2) return null;
+  const t = Date.parse(today + 'T12:00:00Z');
+  const ts = pts.map(([d, c]) => [Date.parse(d + 'T12:00:00Z'), c]);
+  if (t <= ts[0][0]) return 0;
+  for (let k = 1; k < ts.length; k++) {
+    if (t <= ts[k][0]) { const [t0, c0] = ts[k - 1], [t1, c1] = ts[k]; return c0 + (c1 - c0) * ((t - t0) / Math.max(1, t1 - t0)); }
+  }
+  return ts.at(-1)[1];
+}

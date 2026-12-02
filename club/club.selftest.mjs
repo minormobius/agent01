@@ -2,7 +2,7 @@
 // The roster, assembling the club from members' records, the spoiler gate, the
 // record shapes, the lexicons, and the sign-in scope.
 import { readFileSync, readdirSync } from 'node:fs';
-import { CLUB, NSID, SCOPE, roster, pdsOf, gate, standings, assemble, rkeyOf, validBook, validProgress, validNote, parseSchedule, schedulePoint, chapterName, cleanTitle, authorFrom } from './club.js';
+import { CLUB, NSID, SCOPE, roster, pdsOf, gate, standings, assemble, rkeyOf, validBook, validProgress, validNote, parseSchedule, schedulePoint, chapterName, cleanTitle, authorFrom, milestones, rangeName, discussion, expectedChapter } from './club.js';
 
 let fails = 0, passes = 0;
 const ok = (c, m) => { if (c) passes++; else { fails++; console.error('✗ ' + m); } };
@@ -107,6 +107,28 @@ const sp = schedulePoint(L.schedule, '2026-12-19');
 ok(sp.due.chapter === 7 && sp.next.chapter === 11, 'on Dec 19: Nightside 7 was due, Nightside 11 is next');
 ok(schedulePoint(L.schedule, '2026-12-11').next.chapter === 3, 'a deadline is still "next" on its own day');
 ok(schedulePoint(L.schedule, '2027-02-01').next === null, 'after the last deadline there is no next');
+
+// ── milestones: the stretches, their names, the discussion, the pace ─────────
+const LB = { ...L, createdAt: '2026-12-02T00:00:00Z' };
+const MS = milestones(LB);
+ok(MS.map((m) => `${m.start}-${m.end}`).join() === '1-3,4-7,8-11,12-13,14-17,18-20,21-23,24-26', 'eight stretches cover the book with no gap');
+ok(MS.map((m) => rangeName(LB, m.start, m.end)).join('|') === 'Nightside 1–3|Nightside 4–7|Nightside 8–11|Nightside 12–13|Lake 1–4|Lake 5–7|Lake 8–10|Lake 11–13', 'stretches named within their part');
+ok(rangeName(LB, 12, 15) === 'Nightside 12 – Lake 2' && rangeName({ chapters: 9 }, 4, 7) === 'chapters 4–7', 'a range across parts, and in a plain book');
+ok(milestones({ chapters: 10, schedule: [{ chapter: 4, by: '2027-01-01' }] }).map((m) => `${m.start}-${m.end}:${m.by}`).join() === '1-4:2027-01-01,5-10:null', 'chapters past the last deadline form an undated stretch');
+ok(milestones({ chapters: 5 }).length === 1, 'no schedule: one stretch');
+const DN = [
+  { author: A, chapter: 2, text: 'in 1-3', createdAt: '1' }, { author: A, chapter: 5, text: 'in 4-7', createdAt: '2' },
+  { author: A, text: 'general', createdAt: '3' }, { author: H, chapter: 20, text: 'host ahead', createdAt: '4' },
+];
+const D3 = discussion(LB, DN, 3, H);
+ok(D3.general.length === 1 && D3.sections[0].open && D3.sections[0].notes.length === 1, 'through chapter 3: the first stretch is open');
+ok(!D3.sections[1].open && D3.sections[1].locked === 1 && D3.sections[1].notes.length === 0, 'mid-stretch is not enough: 4-7 stays locked at chapter 3');
+ok(!discussion(LB, DN, 6, H).sections[1].open && discussion(LB, DN, 7, H).sections[1].open, 'a stretch opens on its last chapter, not before');
+ok(D3.sections[5].notes.length === 1 && D3.sections[5].locked === 0, 'your own notes show even in a locked stretch');
+ok(expectedChapter(LB, '2026-12-02') === 0 && expectedChapter(LB, '2026-12-11') === 3 && expectedChapter(LB, '2027-02-01') === 26, 'pace: 0 on the day it was set, on each deadline exactly, done after the last');
+ok(Math.abs(expectedChapter(LB, '2026-12-14') - (3 + 4 * 3 / 7)) < 1e-9, 'pace: linear between deadlines');
+ok(expectedChapter({ chapters: 5, createdAt: now }, '2027-01-01') === null, 'no schedule, no pace');
+ok(readFileSync(here + 'typeahead.js', 'utf8') === readFileSync(here + '../packages/oauth-client/typeahead.js', 'utf8'), 'typeahead.js is a byte-identical copy of packages/oauth-client/typeahead.js');
 
 console.log(fails ? `✗ ${fails} failed, ${passes} passed` : `✓ club selftest: ${passes} passed`);
 process.exit(fails ? 1 : 0);

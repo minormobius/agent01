@@ -43,17 +43,17 @@ chapters, 8 deadlines from Dec 11 to Jan 29. It came from
 `at://did:plc:7zre4plmd5jllccww575j6sb/app.bsky.feed.post/3n3knwfpjec27`, and
 that exact text is the selftest's fixture.
 
-The page shows:
-- the next deadline;
-- a "you're behind" note once one passes;
-- the deadlines as ticks on every progress bar, with members behind in red;
-- chapter names everywhere. Lexicons live in
-`club/lexicons/`.
+**The page is organised by milestone** (2026-12-02 redesign, the operator's call: "discussion should be by milestone, that's the organizing principle"):
+- **The road.** The schedule is a bar with:
+  - the deadlines as stations, labelled "Dec 11 / N3" and alternating between two rows so close deadlines never collide;
+  - the part names over their stretch;
+  - a *today* marker where `expectedChapter()` says the club should be (linear between deadlines, from 0 on the day the book was set);
+  - every member's avatar at their chapter, side by side when they share one.
 
-**These are public.** Anyone can read them from a member's repo, like posts.
-The operator decided this on 2026-12-02: privacy was never the point. The
-spoiler gate is a courtesy in the page, not access control, and the footer
-says so plainly.
+  Tapping the bar or ◀ ▶ sets where you are.
+- **Where you are** is one `progress` record per member per book (rkey = the book's rkey). Every change overwrites it, 0.7 s after the last tap, so a run of taps is one write. Nothing locks: the latest value wins, and the PDS keeps only the current one (each change does go out on the firehose).
+- **Discussion by milestone.** `milestones()` cuts the book into the stretches between deadlines; chapters past the last deadline form an undated final stretch. `discussion()` files each note into the stretch containing its chapter. A stretch **opens once you've read through its last chapter**, so nothing in it can spoil what you haven't read. Locked stretches show only a count, your own notes always show, and General is for notes with no chapter. Posting into a stretch writes `chapter = the stretch's last chapter`.
+- **Header.** A small title, and the avatar top-right when signed in (a tap opens sign-out). Signed out, it shows a handle box with typeahead: `typeahead.js`, a synced copy of `packages/oauth-client/typeahead.js`, pointed at `public.api.bsky.app`.
 
 ## Files
 
@@ -62,7 +62,7 @@ says so plainly.
 | `club.js` | pure: `CLUB`, `NSID`, `SCOPE`, `roster`, `assemble` (raw records → the club), the spoiler `gate`, `standings`, record checks. Shared by worker and page |
 | `worker.js` | `/api/club`: the roster's profiles, the host's books, every member's progress and notes via public `listRecords`, assembled. Cached 60 s; `?fresh=1` skips the cache. Never writes |
 | `app.js`, `index.html` | sign-in, the host's book form, the chapter slider (debounced `putRecord`), the composer, delete-your-own, the gated feed |
-| `auth.js` | byte-identical copy of `packages/oauth-client/auth.js`. `scripts/sync-dataviz.mjs` and the selftest keep it honest. **Never edit the copy** |
+| `auth.js`, `typeahead.js` | byte-identical copies of `packages/oauth-client/{auth,typeahead}.js`. `scripts/sync-dataviz.mjs` and the selftest keep them honest. **Never edit the copies** |
 | `club.selftest.mjs` | roster, `assemble` (wrong book, non-members, junk, clamping), the gate, records, lexicons ↔ `NSID`, the scope, and that the auth ceiling declares every club collection |
 
 ## Membership
@@ -87,6 +87,8 @@ is in its `ALLOWED_ORIGINS`.
 Asking for a scope the live ceiling does not declare fails the whole sign-in
 at PAR. **Run `node scripts/check-auth-scope.mjs` before any auth change.** On
 2026-12-02 it read 90/90 before the club's three were added.
+
+**Syntax check app code as `.mjs`.** On 2026-12-02 a missing `}` passed `node --check app.js`, because this repo has no `"type": "module"` and node did not parse it as a module, but it broke the page in the browser. Copy to `.mjs` and check that.
 
 **How it was verified.** In Chromium, against a fake auth worker and a fake
 repo, with `/api/club` rebuilt from the captured writes by the real

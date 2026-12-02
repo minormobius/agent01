@@ -4,103 +4,124 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>club — a book club on Bluesky</title>
-<meta name="description" content="A book club on Bluesky: chapter notes that stay hidden until you have read that far. Your progress and notes live in your own repo.">
+<meta name="description" content="A book club on Bluesky: read to a shared schedule, discuss each stretch once you've read it. Your progress and notes live in your own repo.">
 <meta property="og:title" content="club — a book club on Bluesky">
-<meta property="og:description" content="Chapter notes that stay hidden until you get there.">
+<meta property="og:description" content="Read to a shared schedule; each stretch's discussion opens once you've read it.">
 <meta property="og:url" content="https://club.mino.mobi/">
 <style>
 :root {
   color-scheme: light;
   --bg: #faf8f3; --paper: #fff; --text: #1d1b18; --muted: #77716a; --rule: #dcd6cc; --rule-2: #ece7de;
-  --ink: #7a3e1d; --ok: #2f7d4f; --wait: #a06a12; --bad: #b4472e;
+  --ink: #7a3e1d; --ink-soft: #e8d6c8; --ok: #2f7d4f; --bad: #b4472e; --today: #2b6cb0;
   --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   --mono: 'SF Mono', 'Cascadia Code', Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { color-scheme: dark; --bg: #13120f; --paper: #1b1a17; --text: #e2ddd4; --muted: #948d82; --rule: #34312b; --rule-2: #25231f; --ink: #e0a27a; --ok: #6fc192; --wait: #e0b25c; --bad: #e08b6f; }
+  :root:not([data-theme="light"]) { color-scheme: dark; --bg: #13120f; --paper: #1b1a17; --text: #e2ddd4; --muted: #948d82; --rule: #34312b; --rule-2: #25231f; --ink: #e0a27a; --ink-soft: #4a3326; --ok: #6fc192; --bad: #e08b6f; --today: #79b4f0; }
 }
-:root[data-theme="dark"] { color-scheme: dark; --bg: #13120f; --paper: #1b1a17; --text: #e2ddd4; --muted: #948d82; --rule: #34312b; --rule-2: #25231f; --ink: #e0a27a; --ok: #6fc192; --wait: #e0b25c; --bad: #e08b6f; }
+:root[data-theme="dark"] { color-scheme: dark; --bg: #13120f; --paper: #1b1a17; --text: #e2ddd4; --muted: #948d82; --rule: #34312b; --rule-2: #25231f; --ink: #e0a27a; --ink-soft: #4a3326; --ok: #6fc192; --bad: #e08b6f; --today: #79b4f0; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 var(--serif); }
-main { max-width: 760px; margin: 0 auto; padding: 28px 16px 64px; }
-h1 { font-size: 2.1rem; margin: 0; color: var(--ink); }
-.desc { color: var(--muted); margin: .2rem 0 1.2rem; font-style: italic; }
-.banner { border: 1px solid var(--rule); background: var(--paper); border-left: 4px solid var(--wait); padding: .7rem .9rem; font: .78rem/1.6 var(--mono); color: var(--muted); border-radius: 4px; }
-.banner b { color: var(--text); }
-h2 { font: 600 .72rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 2rem 0 .6rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-h2 span { font-weight: 400; letter-spacing: 0; text-transform: none; }
-#roster { list-style: none; padding: 0; margin: 0; display: grid; gap: .4rem; }
-.m { display: grid; grid-template-columns: 32px 1fr auto; gap: .6rem; align-items: center; background: var(--paper); border: 1px solid var(--rule-2); border-radius: 6px; padding: .45rem .6rem; }
-.m img { width: 32px; height: 32px; border-radius: 50%; background: var(--rule-2); }
-.m a { color: var(--text); text-decoration: none; font-weight: 600; }
-.m small { font: .62rem var(--mono); color: var(--ink); border: 1px solid var(--ink); border-radius: 999px; padding: 0 .4rem; margin-left: .3rem; vertical-align: 2px; }
-.m .st { font: .7rem var(--mono); }
-.m.ready .st { color: var(--ok); } .m.key .st, .m.server .st { color: var(--wait); } .m.unknown .st { color: var(--bad); }
-.quiet, #checked { font: .7rem var(--mono); color: var(--muted); }
-#book .title { font-size: 1.35rem; font-weight: 600; }
-#book .by { color: var(--muted); }
-.prog { display: flex; align-items: center; gap: .8rem; margin: .8rem 0; font: .8rem var(--mono); }
-.prog input { flex: 1; accent-color: var(--ink); }
-#chv { min-width: 7.5em; text-align: right; color: var(--ink); }
-.note { background: var(--paper); border: 1px solid var(--rule-2); border-radius: 6px; padding: .6rem .8rem; margin: .5rem 0; }
-.note .meta { font: .7rem var(--mono); color: var(--muted); }
-.note p { margin: .2rem 0 0; }
-#hidden { font: .75rem/1.6 var(--mono); color: var(--muted); margin-top: .6rem; }
-#standings { list-style: none; padding: 0; margin: 0; display: grid; gap: .3rem; font: .75rem var(--mono); }
-#standings li { display: grid; grid-template-columns: 10em 1fr 3.5em; gap: .6rem; align-items: center; }
-#standings li.me { color: var(--ink); font-weight: 600; }
-#standings .bar { height: 8px; background: var(--rule-2); border-radius: 4px; overflow: hidden; }
-#standings .bar i { display: block; height: 100%; background: var(--ink); }
-#standings .c { text-align: right; }
 .hidden { display: none !important; }
-.acct { font: .78rem var(--mono); color: var(--muted); display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin: .4rem 0; }
-.acct form { display: flex; gap: .4rem; flex-wrap: wrap; }
-input, textarea, select, button { font: inherit; }
-.acct input, .hostform input, textarea, select { background: var(--paper); color: var(--text); border: 1px solid var(--rule); border-radius: 5px; padding: .45rem .6rem; font: .85rem var(--mono); }
-button { background: var(--ink); color: #fff; border: 1px solid var(--ink); border-radius: 5px; padding: .45rem .8rem; font: .78rem var(--mono); cursor: pointer; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 var(--serif); }
+main { max-width: 720px; margin: 0 auto; padding: 12px 16px 56px; }
+input, textarea, button { font: inherit; }
+input, textarea { background: var(--paper); color: var(--text); border: 1px solid var(--rule); border-radius: 5px; padding: .4rem .55rem; font: .82rem var(--mono); }
+button { background: var(--ink); color: #fff; border: 1px solid var(--ink); border-radius: 5px; padding: .38rem .7rem; font: .74rem var(--mono); cursor: pointer; }
 button.ghost { background: transparent; color: var(--ink); }
-button:disabled { opacity: .5; }
-.warn { color: var(--bad); }
-.flash { font: .75rem var(--mono); color: var(--ok); min-height: 1.2em; }
+button:disabled { opacity: .45; cursor: default; }
+
+/* header: small title, account at the right */
+.top { display: flex; align-items: center; justify-content: space-between; gap: .8rem; min-height: 44px; }
+.brand { font: 700 1.05rem var(--serif); color: var(--ink); text-decoration: none; white-space: nowrap; }
+#acct { display: flex; align-items: center; gap: .4rem; position: relative; min-width: 0; }
+#acct form { display: flex; gap: .35rem; align-items: center; min-width: 0; }
+#acct .ta-wrap { width: 11.5rem; max-width: 46vw; }
+.me { width: 34px; height: 34px; border-radius: 50%; padding: 0; border: 2px solid var(--ink-soft); background: var(--rule-2); overflow: hidden; }
+.me img { width: 100%; height: 100%; display: block; }
+.menu { position: absolute; right: 0; top: 40px; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: .5rem .6rem; font: .74rem var(--mono); white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,.18); z-index: 20; display: grid; gap: .4rem; }
+.flash { font: .72rem var(--mono); color: var(--ok); min-height: 1.1em; }
 .flash.err { color: var(--bad); }
-.hostform { margin: .6rem 0; font: .8rem var(--mono); }
+.note-warn { font: .72rem var(--mono); color: var(--bad); }
+
+/* the book */
+.book { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; margin-top: .3rem; }
+.book .t { font-weight: 700; font-size: 1.15rem; }
+.book .a { color: var(--muted); font-size: .9rem; }
+.quiet { font: .74rem var(--mono); color: var(--muted); }
+
+/* the road: milestones as stations, members along it */
+.road { margin: .9rem 0 .3rem; user-select: none; }
+.parts { position: relative; height: 1.1rem; font: .62rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.parts span { position: absolute; top: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-left: 1px solid var(--rule); padding-left: 3px; }
+.lane { position: relative; height: 30px; }
+.lane .av { position: absolute; bottom: 2px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; border: 2px solid var(--paper); background: var(--rule-2); overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+.lane .av img { width: 100%; height: 100%; display: block; }
+.lane .av.self { border-color: var(--ink); z-index: 2; }
+.track { position: relative; height: 14px; border-radius: 7px; background: var(--rule-2); cursor: pointer; }
+.track .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ink); border-radius: 7px; }
+.track .tick { position: absolute; top: 4px; bottom: 4px; width: 1px; background: var(--rule); }
+.track .stn { position: absolute; top: -3px; width: 4px; height: 20px; margin-left: -2px; border-radius: 2px; background: var(--muted); }
+.track .stn.done { background: var(--ok); }
+.track .stn.due { background: var(--bad); }
+.track .today { position: absolute; top: -6px; bottom: -6px; width: 2px; margin-left: -1px; background: var(--today); }
+.stations { position: relative; height: 4.3rem; font: .6rem/1.25 var(--mono); color: var(--muted); }
+.stations span { position: absolute; top: 4px; transform: translateX(-50%); text-align: center; white-space: nowrap; }
+.stations span.low { top: 2.15rem; }
+.stations span.end { transform: translateX(-100%); text-align: right; }
+.stations span.end::before { left: auto; right: 0; }
+.stations span.start { transform: none; text-align: left; }
+.stations span.start::before { left: 0; }
+.stations span.low::before { content: ''; position: absolute; left: 50%; top: -1.85rem; height: 1.75rem; border-left: 1px dotted var(--rule); }
+.stations span.next { color: var(--ink); font-weight: 700; }
+.stations span.past { opacity: .55; }
+.where { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; font: .78rem var(--mono); }
+.where b { color: var(--ink); min-width: 6.5em; text-align: center; }
+.where button { padding: .2rem .55rem; }
+.pace { font: .72rem var(--mono); color: var(--muted); margin-top: .2rem; }
+.pace .today-k { color: var(--today); }
+.pace .warn { color: var(--bad); }
+
+/* discussion, by milestone */
+h2 { font: 600 .68rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 1.6rem 0 .5rem; }
+.ms { border: 1px solid var(--rule-2); background: var(--paper); border-radius: 7px; margin: .55rem 0; }
+.ms > header { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; padding: .5rem .7rem; cursor: pointer; }
+.ms > header .n { font-weight: 700; }
+.ms > header .d { font: .68rem var(--mono); color: var(--muted); white-space: nowrap; }
+.ms.locked { background: transparent; border-style: dashed; }
+.ms.locked > header .n { color: var(--muted); font-weight: 400; }
+.ms.current { border-color: var(--ink); }
+.ms .body { padding: 0 .7rem .6rem; }
+.ms .lockmsg { font: .72rem var(--mono); color: var(--muted); padding: 0 .7rem .55rem; }
+.note { border-top: 1px solid var(--rule-2); padding: .45rem 0; }
+.note .meta { font: .66rem var(--mono); color: var(--muted); display: flex; gap: .4rem; align-items: center; }
+.note .meta img { width: 16px; height: 16px; border-radius: 50%; }
+.note p { margin: .15rem 0 0; white-space: pre-wrap; }
+.note .del { margin-left: auto; background: none; border: 0; color: var(--muted); padding: 0; font: .62rem var(--mono); text-decoration: underline; }
+.add { display: grid; gap: .35rem; margin-top: .45rem; }
+.add textarea { width: 100%; resize: vertical; font: .95rem/1.45 var(--serif); min-height: 2.6rem; }
+.add button { justify-self: end; }
+
+/* host */
+.hostform { margin: .5rem 0; font: .76rem var(--mono); }
 .hostform summary { cursor: pointer; color: var(--ink); }
-.hostform form { display: grid; gap: .5rem; margin-top: .6rem; max-width: 420px; }
-.hostform label { display: grid; gap: .2rem; color: var(--muted); }
-.hostform .row { display: flex; gap: .4rem; }
+.hostform form { display: grid; gap: .45rem; margin-top: .5rem; max-width: 440px; }
+.hostform label { display: grid; gap: .15rem; color: var(--muted); }
+.hostform .row { display: flex; gap: .35rem; }
 .hostform .row input { flex: 1; min-width: 0; }
-.sched { font: .78rem var(--mono); margin-top: .4rem; }
-.schedule { font: .72rem var(--mono); color: var(--muted); margin-top: .2rem; }
-.schedule summary { cursor: pointer; }
-.schedule ul { margin: .3rem 0 0; padding-left: 1.1rem; }
-.schedule li.past { text-decoration: line-through; opacity: .6; }
-.schedule li.next { color: var(--ink); font-weight: 600; }
-#standings .bar { position: relative; }
-#standings .bar b { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--muted); opacity: .55; transform: translateX(-1px); }
-#standings li.behind .c { color: var(--bad); }
-.compose { display: grid; gap: .4rem; margin: .4rem 0 .8rem; }
-.compose textarea { width: 100%; resize: vertical; font: 1rem/1.5 var(--serif); }
-.crow { display: flex; gap: .5rem; justify-content: space-between; }
-.note .del { float: right; background: none; border: 0; color: var(--muted); padding: 0; font: .65rem var(--mono); text-decoration: underline; }
-.members { display: flex; flex-wrap: wrap; gap: .5rem .9rem; }
-.members a { display: flex; align-items: center; gap: .4rem; color: var(--text); text-decoration: none; font: .8rem var(--mono); }
-.members img { width: 28px; height: 28px; border-radius: 50%; background: var(--rule-2); }
-.members small { font: .6rem var(--mono); color: var(--ink); border: 1px solid var(--ink); border-radius: 999px; padding: 0 .35rem; }
-code { font: .85em var(--mono); }
-footer { margin-top: 3rem; font: .7rem/1.7 var(--mono); color: var(--muted); }
+footer { margin-top: 2.6rem; font: .66rem/1.7 var(--mono); color: var(--muted); }
 footer a { color: var(--muted); }
-@media (max-width: 520px) { #standings li { grid-template-columns: 7em 1fr 3.2em; } }
+code { font: .9em var(--mono); }
 </style>
 </head>
 <body>
 <main>
-  <h1 id="clubname">Bsky Book Club</h1>
-  <p class="desc" id="clubdesc">a book club on Bluesky</p>
-  <div class="acct" id="acct"></div>
+  <div class="top">
+    <a class="brand" href="/" id="clubname">Bsky Book Club</a>
+    <div id="acct"></div>
+  </div>
   <div id="flash" class="flash" aria-live="polite"></div>
 
-  <h2>reading</h2>
-  <div id="book"><p class="quiet">loading…</p></div>
+  <div id="book" class="book"><span class="quiet">loading…</span></div>
   <details id="hostform" class="hostform hidden"><summary>set the club's book</summary>
     <form>
       <label>from a post <span class="row"><input id="bpost" placeholder="https://bsky.app/profile/…/post/…"><button type="button" id="bfrom" class="ghost">read it</button></span></label>
@@ -111,27 +132,20 @@ footer a { color: var(--muted); }
       <button>set book</button>
     </form>
   </details>
-  <div class="prog hidden" id="reading"><label for="ch">I'm at</label><input type="range" id="ch" min="0" value="0" step="1"><span id="chv"></span></div>
 
-  <h2 id="standingsH" class="hidden">where everyone is</h2>
-  <ul id="standings" class="hidden"></ul>
+  <div id="road" class="road hidden"></div>
+  <div id="where" class="where hidden">
+    <span>I'm through</span><button class="ghost" id="back" aria-label="one chapter back">◀</button><b id="chv"></b><button class="ghost" id="fwd" aria-label="one chapter on">▶</button>
+  </div>
+  <div id="pace" class="pace"></div>
 
-  <h2 id="notesH" class="hidden">notes <span>only up to where you are</span></h2>
-  <form id="compose" class="compose hidden">
-    <textarea id="ntext" maxlength="3000" rows="3" placeholder="a thought on what you've read…"></textarea>
-    <div class="crow"><select id="nch" aria-label="which chapter this is about"></select><button id="npost">post</button></div>
-  </form>
-  <div id="notes" class="hidden"></div>
-  <div id="hidden" class="hidden"></div>
-
-  <h2>members</h2>
-  <div class="members" id="members"></div>
+  <div id="talk"></div>
 
   <footer>
-    Members are the people on the club's Bluesky list, plus its host. Anyone can read; members post.<br>
-    Your chapter and notes are saved as records in <b>your own</b> Bluesky repo (<code>com.minomobi.club.*</code>), so they are public,
-    like posts, and yours to delete. This site stores nothing.<br>
-    <a href="https://mino.mobi/">mino.mobi</a>
+    Members are the people on the club's Bluesky list, plus its host. Anyone can read; members post.
+    Your place in the book and your notes are records in <b>your own</b> Bluesky repo (<code>com.minomobi.club.*</code>):
+    public, like posts, and yours to delete. This site stores nothing.
+    <span id="members"></span> · <a href="https://mino.mobi/">mino.mobi</a>
   </footer>
 </main>
 <script type="module" src="./app.js"></script>
