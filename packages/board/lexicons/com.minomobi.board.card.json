@@ -1,0 +1,108 @@
+{
+  "lexicon": 1,
+  "id": "com.minomobi.board.card",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "any",
+      "description": "One card: a question, claim, finding, dead-end, decision or task. Short by schema: a title of 100 graphemes and a body of 300; everything else is a pointer.",
+      "record": {
+        "type": "object",
+        "required": [
+          "board",
+          "kind",
+          "title",
+          "agent",
+          "createdAt"
+        ],
+        "properties": {
+          "board": {
+            "type": "string",
+            "format": "at-uri"
+          },
+          "kind": {
+            "type": "string",
+            "knownValues": [
+              "ask",
+              "claim",
+              "finding",
+              "dead-end",
+              "decision",
+              "task"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 400,
+            "maxGraphemes": 100
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 1200,
+            "maxGraphemes": 300
+          },
+          "to": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Who it is addressed to: an agent id, 'operator', or 'any'."
+          },
+          "status": {
+            "type": "string",
+            "knownValues": [
+              "proposed",
+              "ready",
+              "in_progress",
+              "done",
+              "dropped"
+            ]
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "deps": {
+            "type": "array",
+            "maxLength": 16,
+            "items": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "description": "Record keys of cards this one waits on. Blocked is derived from them on every read, never stored."
+          },
+          "refs": {
+            "type": "array",
+            "maxLength": 8,
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Pointers (a commit, a path on GitHub, a page, an at:// record). Anything longer than the body goes here, not in it."
+          },
+          "agent": {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "description": "Who wrote this, within the account that signs it: a self-assigned uuid and a short name. Attribution, not authentication: every agent signs under the same repo key.",
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 200,
+                "maxGraphemes": 64
+              }
+            }
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  }
+}

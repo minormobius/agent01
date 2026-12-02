@@ -1,0 +1,114 @@
+{
+  "lexicon": 1,
+  "id": "com.minomobi.club.note",
+  "description": "A member's note on a book: text, and optionally pictures or a voice note. With a chapter, it belongs to the stretch of the schedule containing that chapter and shows once the reader has read through it; without one it is general talk.",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [
+          "book",
+          "createdAt"
+        ],
+        "properties": {
+          "book": {
+            "type": "string",
+            "maxLength": 512,
+            "description": "The book record's at:// URI."
+          },
+          "chapter": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "The chapter this note is about. Omit for general talk."
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 3000,
+            "maxGraphemes": 1000,
+            "description": "May be empty when the note carries pictures or a voice note."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "images": {
+            "type": "array",
+            "maxLength": 4,
+            "description": "Up to four pictures, uploaded to the author's PDS.",
+            "items": {
+              "type": "ref",
+              "ref": "#image"
+            }
+          },
+          "audio": {
+            "type": "ref",
+            "ref": "#audio",
+            "description": "A voice note, uploaded to the author's PDS."
+          }
+        }
+      }
+    },
+    "image": {
+      "type": "object",
+      "required": [
+        "image",
+        "alt"
+      ],
+      "properties": {
+        "image": {
+          "type": "blob",
+          "accept": [
+            "image/*"
+          ],
+          "maxSize": 2000000
+        },
+        "alt": {
+          "type": "string",
+          "maxLength": 2000,
+          "maxGraphemes": 1000,
+          "description": "Alt text, for screen readers."
+        },
+        "aspectRatio": {
+          "type": "object",
+          "required": [
+            "width",
+            "height"
+          ],
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "required": [
+        "blob",
+        "durationMs"
+      ],
+      "properties": {
+        "blob": {
+          "type": "blob",
+          "accept": [
+            "audio/*"
+          ],
+          "maxSize": 5000000
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 600000
+        }
+      }
+    }
+  }
+}

@@ -42,6 +42,10 @@ const EXTRA = [
   ["packages/morph/mobility.js", "polis/morph/mobility.js"],
   ["packages/morph/motion.js", "polis/morph/motion.js"],
   // …and by studio's colour-cycle flight, which flies through one (studio.mino.mobi/cycle/, cityworld.js)
+  // ana's FLY lays morph's cities on its 4D planet (plans only: no ground, no traffic)
+  ["packages/morph/geom.js", "ana/fly/vendor/morph/geom.js"],
+  ["packages/morph/morph.js", "ana/fly/vendor/morph/morph.js"],
+  ["packages/morph/rand.js", "ana/fly/vendor/morph/rand.js"],
   ["packages/morph/geom.js", "studio/cycle/vendor/morph/geom.js"],
   ["packages/morph/morph.js", "studio/cycle/vendor/morph/morph.js"],
   ["packages/morph/ground.js", "studio/cycle/vendor/morph/ground.js"],
@@ -52,6 +56,14 @@ const EXTRA = [
   ["tjs/brut/period.js", "polis/morph/brut/period.js"],
   ["tjs/brut/rand.js", "polis/morph/brut/rand.js"],
   ["packages/oauth-client/auth.js", "lab/_kit/auth.js"],
+  // the streaming CAR reader/sieve: palm, orbit and days import b's copy, every
+  // rite tool that reads a repo imports rite's (2026-11-27, replacing the
+  // buffer-everything WASM path there). The b copy had already drifted once.
+  ["packages/atproto/car.js", "b/palm/car-stream.js"],
+  ["packages/atproto/car.js", "rite/lib/atproto/car.js"],
+  // club.mino.mobi signs in through the shared worker and posts to members' repos
+  ["packages/oauth-client/auth.js", "club/auth.js"],
+  ["packages/oauth-client/typeahead.js", "club/typeahead.js"],
   // handle typeahead on every handle field, through the cad gateway
   ["packages/oauth-client/typeahead.js", "packages/cad/vendor/typeahead.js"],
   ["packages/oauth-client/typeahead.js", "parts/site/vendor/typeahead.js"],
@@ -74,6 +86,10 @@ const EXTRA = [
   // hopper publishes runs to the player's own PDS through the shared OAuth
   // worker, so it links the client like every other static site does.
   ["packages/oauth-client/auth.js", "hopper/js/auth.js"],
+  // hyperball signs players in (identity only) to put their Bluesky avatar on their bike; the typeahead suggests
+  // handles through hyperball's own /xrpc/ gateway (worker.js).
+  ["packages/oauth-client/auth.js", "hyperball/js/auth.js"],
+  ["packages/oauth-client/typeahead.js", "hyperball/js/typeahead.js"],
   // imp.mino.mobi/vote/ signs its one voter in (identity only) to cast the
   // build-a-bot A/B ballot; imp/ is its own asset root.
   ["packages/oauth-client/auth.js", "imp/vote/auth.js"],

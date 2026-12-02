@@ -1,0 +1,1105 @@
+[
+ {
+  "type": "journal-article",
+  "title": "Systematic investigation of scattering problems with the resonating-group method",
+  "author": [
+   {
+    "given": "D.R.",
+    "family": "Thompson"
+   },
+   {
+    "given": "M.",
+    "family": "Lemere"
+   },
+   {
+    "given": "Y.C.",
+    "family": "Tang"
+   }
+  ],
+  "container-title": "Nuclear Physics A",
+  "volume": "286",
+  "issue": "1",
+  "page": "53-66",
+  "issued": {
+   "date-parts": [
+    [
+     1977,
+     8
+    ]
+   ]
+  },
+  "publisher": "Elsevier BV",
+  "id": "thompson1977",
+  "DOI": "10.1016/0375-9474(77)90007-0"
+ },
+ {
+  "type": "journal-article",
+  "title": "Versuch einer Theorie der β-Strahlen. I",
+  "author": [
+   {
+    "given": "E.",
+    "family": "Fermi"
+   }
+  ],
+  "container-title": "Zeitschrift f�r Physik",
+  "volume": "88",
+  "issue": "3-4",
+  "page": "161-177",
+  "issued": {
+   "date-parts": [
+    [
+     1934,
+     3
+    ]
+   ]
+  },
+  "publisher": "Springer Science and Business Media LLC",
+  "id": "fermi1934",
+  "DOI": "10.1007/BF01351864"
+ },
+ {
+  "type": "paper-conference",
+  "title": "Alpha cluster model",
+  "author": [
+   {
+    "family": "Brink",
+    "given": "D. M."
+   }
+  ],
+  "container-title": "Proceedings of the International School of Physics “Enrico Fermi”, Course 36 (Varenna)",
+  "page": "247",
+  "issued": {
+   "date-parts": [
+    [
+     1966
+    ]
+   ]
+  },
+  "id": "brink1966"
+ },
+ {
+  "type": "journal-article",
+  "title": "Nuclear Constitution and the Interpretation of Fission Phenomena",
+  "author": [
+   {
+    "given": "David Lawrence",
+    "family": "Hill"
+   },
+   {
+    "given": "John Archibald",
+    "family": "Wheeler"
+   }
+  ],
+  "container-title": "Physical Review",
+  "volume": "89",
+  "issue": "5",
+  "page": "1102-1145",
+  "issued": {
+   "date-parts": [
+    [
+     1953,
+     3,
+     1
+    ]
+   ]
+  },
+  "publisher": "American Physical Society (APS)",
+  "id": "hill1953",
+  "DOI": "10.1103/PhysRev.89.1102"
+ },
+ {
+  "type": "journal-article",
+  "title": "Microscopic clustering in light nuclei",
+  "author": [
+   {
+    "given": "Martin",
+    "family": "Freer"
+   },
+   {
+    "given": "Hisashi",
+    "family": "Horiuchi"
+   },
+   {
+    "given": "Yoshiko",
+    "family": "Kanada-En’yo"
+   },
+   {
+    "given": "Dean",
+    "family": "Lee"
+   },
+   {
+    "given": "Ulf-G.",
+    "family": "Meißner"
+   }
+  ],
+  "container-title": "Reviews of Modern Physics",
+  "volume": "90",
+  "issue": "3",
+  "issued": {
+   "date-parts": [
+    [
+     2018,
+     8,
+     28
+    ]
+   ]
+  },
+  "publisher": "American Physical Society (APS)",
+  "page": "035004",
+  "id": "freer2018",
+  "DOI": "10.1103/RevModPhys.90.035004"
+ },
+ {
+  "type": "journal-article",
+  "title": "The JINA REACLIB database: its recent updates and impact on type-I X-ray bursts",
+  "author": [
+   {
+    "given": "Richard H.",
+    "family": "Cyburt"
+   },
+   {
+    "given": "A. Matthew",
+    "family": "Amthor"
+   },
+   {
+    "given": "Ryan",
+    "family": "Ferguson"
+   },
+   {
+    "given": "Zach",
+    "family": "Meisel"
+   },
+   {
+    "given": "Karl",
+    "family": "Smith"
+   },
+   {
+    "given": "Scott",
+    "family": "Warren"
+   },
+   {
+    "given": "Alexander",
+    "family": "Heger"
+   },
+   {
+    "given": "R. D.",
+    "family": "Hoffman"
+   },
+   {
+    "given": "Thomas",
+    "family": "Rauscher"
+   },
+   {
+    "given": "Alexander",
+    "family": "Sakharuk"
+   },
+   {
+    "given": "Hendrik",
+    "family": "Schatz"
+   },
+   {
+    "given": "F. K.",
+    "family": "Thielemann"
+   },
+   {
+    "given": "Michael",
+    "family": "Wiescher"
+   }
+  ],
+  "container-title": "The Astrophysical Journal Supplement Series",
+  "volume": "189",
+  "issue": "1",
+  "page": "240-252",
+  "issued": {
+   "date-parts": [
+    [
+     2010,
+     6,
+     30
+    ]
+   ]
+  },
+  "publisher": "American Astronomical Society",
+  "id": "cyburt2010",
+  "DOI": "10.1088/0067-0049/189/1/240"
+ },
+ {
+  "type": "journal-article",
+  "title": "pynucastro: A Python Library for Nuclear Astrophysics",
+  "author": [
+   {
+    "given": "Alexander I.",
+    "family": "Smith"
+   },
+   {
+    "given": "Eric T.",
+    "family": "Johnson"
+   },
+   {
+    "given": "Zhi",
+    "family": "Chen"
+   },
+   {
+    "given": "Kiran",
+    "family": "Eiden"
+   },
+   {
+    "given": "Donald E.",
+    "family": "Willcox"
+   },
+   {
+    "given": "Brendan",
+    "family": "Boyd"
+   },
+   {
+    "given": "Lyra",
+    "family": "Cao"
+   },
+   {
+    "given": "Christopher J.",
+    "family": "DeGrendele"
+   },
+   {
+    "given": "Michael",
+    "family": "Zingale"
+   }
+  ],
+  "container-title": "The Astrophysical Journal",
+  "volume": "947",
+  "issue": "2",
+  "page": "65",
+  "issued": {
+   "date-parts": [
+    [
+     2023,
+     4,
+     1
+    ]
+   ]
+  },
+  "publisher": "American Astronomical Society",
+  "id": "smith2023",
+  "DOI": "10.3847/1538-4357/acbaff"
+ },
+ {
+  "type": "journal-article",
+  "title": "The AME 2020 atomic mass evaluation (II). Tables, graphs and references*",
+  "author": [
+   {
+    "given": "Meng",
+    "family": "Wang"
+   },
+   {
+    "given": "W.J.",
+    "family": "Huang"
+   },
+   {
+    "given": "F.G.",
+    "family": "Kondev"
+   },
+   {
+    "given": "G.",
+    "family": "Audi"
+   },
+   {
+    "given": "S.",
+    "family": "Naimi"
+   }
+  ],
+  "container-title": "Chinese Physics C",
+  "volume": "45",
+  "issue": "3",
+  "page": "030003",
+  "issued": {
+   "date-parts": [
+    [
+     2021,
+     3,
+     1
+    ]
+   ]
+  },
+  "publisher": "IOP Publishing",
+  "id": "wang2021",
+  "DOI": "10.1088/1674-1137/abddaf"
+ },
+ {
+  "type": "journal-article",
+  "title": "Solar fusion cross sections. II. The pp chain and CNO cycles",
+  "author": [
+   {
+    "given": "E. G.",
+    "family": "Adelberger"
+   },
+   {
+    "given": "A.",
+    "family": "García"
+   },
+   {
+    "given": "R. G. Hamish",
+    "family": "Robertson"
+   },
+   {
+    "given": "K. A.",
+    "family": "Snover"
+   },
+   {
+    "given": "A. B.",
+    "family": "Balantekin"
+   },
+   {
+    "given": "K.",
+    "family": "Heeger"
+   },
+   {
+    "given": "M. J.",
+    "family": "Ramsey-Musolf"
+   },
+   {
+    "given": "D.",
+    "family": "Bemmerer"
+   },
+   {
+    "given": "A.",
+    "family": "Junghans"
+   },
+   {
+    "given": "C. A.",
+    "family": "Bertulani"
+   },
+   {
+    "given": "J.-W.",
+    "family": "Chen"
+   },
+   {
+    "given": "H.",
+    "family": "Costantini"
+   },
+   {
+    "given": "P.",
+    "family": "Prati"
+   },
+   {
+    "given": "M.",
+    "family": "Couder"
+   },
+   {
+    "given": "E.",
+    "family": "Uberseder"
+   },
+   {
+    "given": "M.",
+    "family": "Wiescher"
+   },
+   {
+    "given": "R.",
+    "family": "Cyburt"
+   },
+   {
+    "given": "B.",
+    "family": "Davids"
+   },
+   {
+    "given": "S. J.",
+    "family": "Freedman"
+   },
+   {
+    "given": "M.",
+    "family": "Gai"
+   },
+   {
+    "given": "D.",
+    "family": "Gazit"
+   },
+   {
+    "given": "L.",
+    "family": "Gialanella"
+   },
+   {
+    "given": "G.",
+    "family": "Imbriani"
+   },
+   {
+    "given": "U.",
+    "family": "Greife"
+   },
+   {
+    "given": "M.",
+    "family": "Hass"
+   },
+   {
+    "given": "W. C.",
+    "family": "Haxton"
+   },
+   {
+    "given": "T.",
+    "family": "Itahashi"
+   },
+   {
+    "given": "K.",
+    "family": "Kubodera"
+   },
+   {
+    "given": "K.",
+    "family": "Langanke"
+   },
+   {
+    "given": "D.",
+    "family": "Leitner"
+   },
+   {
+    "given": "M.",
+    "family": "Leitner"
+   },
+   {
+    "given": "P.",
+    "family": "Vetter"
+   },
+   {
+    "given": "L.",
+    "family": "Winslow"
+   },
+   {
+    "given": "L. E.",
+    "family": "Marcucci"
+   },
+   {
+    "given": "T.",
+    "family": "Motobayashi"
+   },
+   {
+    "given": "A.",
+    "family": "Mukhamedzhanov"
+   },
+   {
+    "given": "R. E.",
+    "family": "Tribble"
+   },
+   {
+    "given": "Kenneth M.",
+    "family": "Nollett"
+   },
+   {
+    "given": "F. M.",
+    "family": "Nunes"
+   },
+   {
+    "given": "T.-S.",
+    "family": "Park"
+   },
+   {
+    "given": "P. D.",
+    "family": "Parker"
+   },
+   {
+    "given": "R.",
+    "family": "Schiavilla"
+   },
+   {
+    "given": "E. C.",
+    "family": "Simpson"
+   },
+   {
+    "given": "C.",
+    "family": "Spitaleri"
+   },
+   {
+    "given": "F.",
+    "family": "Strieder"
+   },
+   {
+    "given": "H.-P.",
+    "family": "Trautvetter"
+   },
+   {
+    "given": "K.",
+    "family": "Suemmerer"
+   },
+   {
+    "given": "S.",
+    "family": "Typel"
+   }
+  ],
+  "container-title": "Reviews of Modern Physics",
+  "volume": "83",
+  "issue": "1",
+  "page": "195-245",
+  "issued": {
+   "date-parts": [
+    [
+     2011,
+     4,
+     12
+    ]
+   ]
+  },
+  "publisher": "American Physical Society (APS)",
+  "id": "adelberger2011",
+  "DOI": "10.1103/RevModPhys.83.195"
+ },
+ {
+  "type": "journal-article",
+  "title": "The effects of He I λ10830 on helium abundance determinations",
+  "author": [
+   {
+    "given": "Erik",
+    "family": "Aver"
+   },
+   {
+    "given": "Keith A.",
+    "family": "Olive"
+   },
+   {
+    "given": "Evan D.",
+    "family": "Skillman"
+   }
+  ],
+  "container-title": "Journal of Cosmology and Astroparticle Physics",
+  "volume": "2015",
+  "issue": "07",
+  "page": "011-011",
+  "issued": {
+   "date-parts": [
+    [
+     2015,
+     7,
+     7
+    ]
+   ]
+  },
+  "publisher": "IOP Publishing",
+  "id": "aver2015",
+  "DOI": "10.1088/1475-7516/2015/07/011"
+ },
+ {
+  "type": "journal-article",
+  "title": "A New Generation of Standard Solar Models",
+  "author": [
+   {
+    "given": "Núria",
+    "family": "Vinyoles"
+   },
+   {
+    "given": "Aldo M.",
+    "family": "Serenelli"
+   },
+   {
+    "given": "Francesco L.",
+    "family": "Villante"
+   },
+   {
+    "given": "Sarbani",
+    "family": "Basu"
+   },
+   {
+    "given": "Johannes",
+    "family": "Bergström"
+   },
+   {
+    "given": "M. C.",
+    "family": "Gonzalez-Garcia"
+   },
+   {
+    "given": "Michele",
+    "family": "Maltoni"
+   },
+   {
+    "given": "Carlos",
+    "family": "Peña-Garay"
+   },
+   {
+    "given": "Ningqiang",
+    "family": "Song"
+   }
+  ],
+  "container-title": "The Astrophysical Journal",
+  "volume": "835",
+  "issue": "2",
+  "page": "202",
+  "issued": {
+   "date-parts": [
+    [
+     2017,
+     1,
+     31
+    ]
+   ]
+  },
+  "publisher": "American Astronomical Society",
+  "id": "vinyoles2017",
+  "DOI": "10.3847/1538-4357/835/2/202"
+ },
+ {
+  "type": "journal-article",
+  "title": "Review of Particle Physics",
+  "author": [
+   {
+    "literal": "Particle Data Group"
+   }
+  ],
+  "container-title": "Physical Review D",
+  "volume": "110",
+  "issue": "3",
+  "issued": {
+   "date-parts": [
+    [
+     2024,
+     8,
+     1
+    ]
+   ]
+  },
+  "publisher": "American Physical Society (APS)",
+  "page": "030001",
+  "id": "pdg2024",
+  "DOI": "10.1103/PhysRevD.110.030001"
+ },
+ {
+  "type": "report",
+  "title": "Stellar structure and evolution",
+  "author": [
+   {
+    "family": "Pols",
+    "given": "Onno"
+   }
+  ],
+  "publisher": "Utrecht University (MSc lecture notes)",
+  "URL": "https://www.astro.ru.nl/~onnop/education/stev_utrecht_notes/",
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     11,
+     14
+    ]
+   ]
+  },
+  "id": "pols2026"
+ },
+ {
+  "type": "journal-article",
+  "title": "Solar Models: Current Epoch and Time Dependences, Neutrinos, and Helioseismological Properties",
+  "author": [
+   {
+    "given": "John N.",
+    "family": "Bahcall"
+   },
+   {
+    "given": "M. H.",
+    "family": "Pinsonneault"
+   },
+   {
+    "given": "Sarbani",
+    "family": "Basu"
+   }
+  ],
+  "container-title": "The Astrophysical Journal",
+  "volume": "555",
+  "issue": "2",
+  "page": "990-1012",
+  "issued": {
+   "date-parts": [
+    [
+     2001,
+     7,
+     10
+    ]
+   ]
+  },
+  "publisher": "American Astronomical Society",
+  "id": "bahcall2001",
+  "DOI": "10.1086/321493"
+ },
+ {
+  "type": "journal-article",
+  "title": "The Current State of Solar Modeling",
+  "author": [
+   {
+    "given": "J.",
+    "family": "Christensen-Dalsgaard"
+   },
+   {
+    "given": "W.",
+    "family": "Däppen"
+   },
+   {
+    "given": "S. V.",
+    "family": "Ajukov"
+   },
+   {
+    "given": "E. R.",
+    "family": "Anderson"
+   },
+   {
+    "given": "H. M.",
+    "family": "Antia"
+   },
+   {
+    "given": "S.",
+    "family": "Basu"
+   },
+   {
+    "given": "V. A.",
+    "family": "Baturin"
+   },
+   {
+    "given": "G.",
+    "family": "Berthomieu"
+   },
+   {
+    "given": "B.",
+    "family": "Chaboyer"
+   },
+   {
+    "given": "S. M.",
+    "family": "Chitre"
+   },
+   {
+    "given": "A. N.",
+    "family": "Cox"
+   },
+   {
+    "given": "P.",
+    "family": "Demarque"
+   },
+   {
+    "given": "J.",
+    "family": "Donatowicz"
+   },
+   {
+    "given": "W. A.",
+    "family": "Dziembowski"
+   },
+   {
+    "given": "M.",
+    "family": "Gabriel"
+   },
+   {
+    "given": "D. O.",
+    "family": "Gough"
+   },
+   {
+    "given": "D. B.",
+    "family": "Guenther"
+   },
+   {
+    "given": "J. A.",
+    "family": "Guzik"
+   },
+   {
+    "given": "J. W.",
+    "family": "Harvey"
+   },
+   {
+    "given": "F.",
+    "family": "Hill"
+   },
+   {
+    "given": "G.",
+    "family": "Houdek"
+   },
+   {
+    "given": "C. A.",
+    "family": "Iglesias"
+   },
+   {
+    "given": "A. G.",
+    "family": "Kosovichev"
+   },
+   {
+    "given": "J. W.",
+    "family": "Leibacher"
+   },
+   {
+    "given": "P.",
+    "family": "Morel"
+   },
+   {
+    "given": "C. R.",
+    "family": "Proffitt"
+   },
+   {
+    "given": "J.",
+    "family": "Provost"
+   },
+   {
+    "given": "J.",
+    "family": "Reiter"
+   },
+   {
+    "given": "E. J.",
+    "family": "Rhodes"
+   },
+   {
+    "given": "F. J.",
+    "family": "Rogers"
+   },
+   {
+    "given": "I. W.",
+    "family": "Roxburgh"
+   },
+   {
+    "given": "M. J.",
+    "family": "Thompson"
+   },
+   {
+    "given": "R. K.",
+    "family": "Ulrich"
+   }
+  ],
+  "container-title": "Science",
+  "volume": "272",
+  "issue": "5266",
+  "page": "1286-1292",
+  "issued": {
+   "date-parts": [
+    [
+     1996,
+     5,
+     31
+    ]
+   ]
+  },
+  "publisher": "American Association for the Advancement of Science (AAAS)",
+  "id": "jcd1996",
+  "DOI": "10.1126/science.272.5266.1286"
+ },
+ {
+  "type": "journal-article",
+  "title": "Updated Opal Opacities",
+  "author": [
+   {
+    "given": "Carlos A.",
+    "family": "Iglesias"
+   },
+   {
+    "given": "Forrest J.",
+    "family": "Rogers"
+   }
+  ],
+  "container-title": "The Astrophysical Journal",
+  "volume": "464",
+  "page": "943",
+  "issued": {
+   "date-parts": [
+    [
+     1996,
+     6
+    ]
+   ]
+  },
+  "publisher": "American Astronomical Society",
+  "id": "iglesias1996",
+  "DOI": "10.1086/177381"
+ },
+ {
+  "type": "journal-article",
+  "title": "Low‐Temperature Opacities",
+  "author": [
+   {
+    "given": "Jason W.",
+    "family": "Ferguson"
+   },
+   {
+    "given": "David R.",
+    "family": "Alexander"
+   },
+   {
+    "given": "France",
+    "family": "Allard"
+   },
+   {
+    "given": "Travis",
+    "family": "Barman"
+   },
+   {
+    "given": "Julia G.",
+    "family": "Bodnarik"
+   },
+   {
+    "given": "Peter H.",
+    "family": "Hauschildt"
+   },
+   {
+    "given": "Amanda",
+    "family": "Heffner‐Wong"
+   },
+   {
+    "given": "Akemi",
+    "family": "Tamanai"
+   }
+  ],
+  "container-title": "The Astrophysical Journal",
+  "volume": "623",
+  "issue": "1",
+  "page": "585-596",
+  "issued": {
+   "date-parts": [
+    [
+     2005,
+     4,
+     10
+    ]
+   ]
+  },
+  "publisher": "American Astronomical Society",
+  "id": "ferguson2005",
+  "DOI": "10.1086/428642"
+ },
+ {
+  "type": "journal-article",
+  "title": "The Chemical Composition of the Sun",
+  "author": [
+   {
+    "given": "Martin",
+    "family": "Asplund"
+   },
+   {
+    "given": "Nicolas",
+    "family": "Grevesse"
+   },
+   {
+    "given": "A. Jacques",
+    "family": "Sauval"
+   },
+   {
+    "given": "Pat",
+    "family": "Scott"
+   }
+  ],
+  "container-title": "Annual Review of Astronomy and Astrophysics",
+  "volume": "47",
+  "issue": "1",
+  "page": "481-522",
+  "issued": {
+   "date-parts": [
+    [
+     2009,
+     9,
+     1
+    ]
+   ]
+  },
+  "publisher": "Annual Reviews",
+  "id": "asplund2009",
+  "DOI": "10.1146/annurev.astro.46.060407.145222"
+ },
+ {
+  "type": "journal-article",
+  "title": "MESA ISOCHRONES AND STELLAR TRACKS (MIST). I. SOLAR-SCALED MODELS",
+  "author": [
+   {
+    "given": "Jieun",
+    "family": "Choi"
+   },
+   {
+    "given": "Aaron",
+    "family": "Dotter"
+   },
+   {
+    "given": "Charlie",
+    "family": "Conroy"
+   },
+   {
+    "given": "Matteo",
+    "family": "Cantiello"
+   },
+   {
+    "given": "Bill",
+    "family": "Paxton"
+   },
+   {
+    "given": "Benjamin D.",
+    "family": "Johnson"
+   }
+  ],
+  "container-title": "The Astrophysical Journal",
+  "volume": "823",
+  "issue": "2",
+  "page": "102",
+  "issued": {
+   "date-parts": [
+    [
+     2016,
+     5,
+     26
+    ]
+   ]
+  },
+  "publisher": "American Astronomical Society",
+  "id": "choi2016",
+  "DOI": "10.3847/0004-637X/823/2/102"
+ },
+ {
+  "type": "journal-article",
+  "title": "MESA ISOCHRONES AND STELLAR TRACKS (MIST) 0: METHODS FOR THE CONSTRUCTION OF STELLAR ISOCHRONES",
+  "author": [
+   {
+    "given": "Aaron",
+    "family": "Dotter"
+   }
+  ],
+  "container-title": "The Astrophysical Journal Supplement Series",
+  "volume": "222",
+  "issue": "1",
+  "page": "8",
+  "issued": {
+   "date-parts": [
+    [
+     2016,
+     1,
+     1
+    ]
+   ]
+  },
+  "publisher": "American Astronomical Society",
+  "id": "dotter2016",
+  "DOI": "10.3847/0067-0049/222/1/8"
+ },
+ {
+  "type": "journal-article",
+  "title": "MODULES FOR EXPERIMENTS IN STELLAR ASTROPHYSICS (MESA)",
+  "author": [
+   {
+    "given": "Bill",
+    "family": "Paxton"
+   },
+   {
+    "given": "Lars",
+    "family": "Bildsten"
+   },
+   {
+    "given": "Aaron",
+    "family": "Dotter"
+   },
+   {
+    "given": "Falk",
+    "family": "Herwig"
+   },
+   {
+    "given": "Pierre",
+    "family": "Lesaffre"
+   },
+   {
+    "given": "Frank",
+    "family": "Timmes"
+   }
+  ],
+  "container-title": "The Astrophysical Journal Supplement Series",
+  "volume": "192",
+  "issue": "1",
+  "page": "3",
+  "issued": {
+   "date-parts": [
+    [
+     2010,
+     12,
+     15
+    ]
+   ]
+  },
+  "publisher": "American Astronomical Society",
+  "id": "paxton2011",
+  "DOI": "10.1088/0067-0049/192/1/3"
+ }
+]

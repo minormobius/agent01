@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "club",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  // club.mino.mobi — a book club on atproto Spaces. Static site + a small worker:
+  // /api/roster builds the members list (the club's Bluesky list + its host) with
+  // each member's Spaces readiness, cached. No bindings beyond ASSETS yet; the
+  // club's sync (space credential, member repos) arrives with the Spaces beta.
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // A PLAIN ROUTE, not a custom domain: costs none of the zone's 100 slots. It makes
+  // no DNS, so deploy-club.yml runs scripts/route-dns.mjs first.
+  "routes": [
+    { "pattern": "club.mino.mobi/*", "zone_name": "mino.mobi" }
+  ]
+}
