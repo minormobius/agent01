@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#07080c" />
-<meta name="description" content="Four: a universe with four dimensions of space, worked out. The model (paper 1, a periodic table for four dimensions; ATOM⁴, the position; the table; the code) and the widgets for making sense of it, here, on kata and in the arcade." />
+<meta name="description" content="Four: a universe with four dimensions of space, worked out. The papers (a periodic table for four dimensions; how its stars burn and what they make; rope and a hot wire on kata), the model (ATOM⁴, the table, the code) and the widgets for making sense of it, here, on kata, on ana and in the arcade." />
 <title>Four — a universe with four dimensions of space</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="atom/css/atom4.css" />
@@ -21,19 +21,37 @@
   ul.links b { display: block; font: 700 13px var(--mono); color: var(--text); }
   ul.links span { display: block; font-size: 13px; line-height: 1.45; color: var(--dim); }
   ul.links i { font-style: normal; font: 600 11px var(--mono); color: var(--d3); margin-left: 6px; }
+  ul.links i.ana, .card i.site { color: var(--d4); }
+  .card i.site { font-style: normal; font: 600 11px var(--mono); margin-left: 8px; color: var(--d3); }
 </style>
 </head>
 <body>
 <header>
   <h2>four.mino.mobi</h2>
   <h1>FOUR</h1>
-  <p class="lede">A universe with <b>four dimensions of space</b>, worked out: what its light does, what its atoms are, which molecule is its water, and how they hold together. It's computed wherever it can be, with solvers written for any dimension, and every solver is checked first on our own world, where the answers are known.</p>
+  <p class="lede">A universe with <b>four dimensions of space</b>, worked out: what its light does, what its atoms are, which molecule is its water, how its stars burn and which elements they make. It's computed wherever it can be, with solvers written for any dimension, and every solver is checked first on our own world, where the answers are known.</p>
 </header>
 <section>
   <a class="card lead" href="papers/p1/draft/paper.html"><h3>Start here: paper 1 · a periodic table for four dimensions</h3><ul style="list-style: none; padding-left: 0;">
       <li>The argument and the main results in six pages. Gauss's law gives a big, flat four-dimensional world no atoms, so the law between charges is pinned at 1/r. Then the atoms are solved: rows of 2, 10, 10, 28 and 28, a hardest-held electron that belongs to a full d shell rather than a noble gas, Hund's first rule broken, neutral atoms that pull from afar, and Pauli's exclusion derived rather than assumed.</li>
     </ul><span class="go">read the paper →</span></a>
   <p class="read" style="margin: 0 0 6px;"><a href="papers/p1/v1/paper.html" style="color: var(--text)">version 1</a> (frozen, to cite and share) · <a href="papers/p1/draft/supplement.html" style="color: var(--text)">the supplement</a> (the arguments and methods in full) · <a href="papers/p1/draft/paper.pdf" style="color: var(--text)">PDF</a> · <a href="papers/" style="color: var(--text)">how it's made</a> · <a href="https://tangled.org/morphyxmino.bsky.social/four-atom" style="color: var(--text)">the code (MIT)</a></p>
+  <div class="cards">
+    <a class="card" href="papers/p2/draft/paper.html"><h3>Paper 2 · how its stars burn and what they make</h3><ul>
+      <li>Three more laws chosen before any element can be counted: a window of strengths for the strong force, a weak force about as strong as ours at the electron, and gravity pinned at 1/r with its strength chosen in effect at 10⁻¹⁷ of ours.</li>
+      <li>Two helium-4s bind, so helium burns with no Hoyle state, and no CNO cycle exists at any strength. Sun-like stars, aged shell by shell, take 9–148 billion years to burn half their central hydrogen.</li>
+      <li>Exploding stars burn to equilibrium far up the table, so a galaxy's gas fills with a band of very heavy elements, 116–122, and nothing between about 24 and 108. Two figures are live: tap them to step the gas through time or to choose a galaxy.</li>
+    </ul><span class="go">read the draft →</span></a>
+    <a class="card" href="https://kata.mino.mobi/papers/r1/paper"><h3>Rope after the knot<i class="site">kata</i></h3><ul>
+      <li>Knots untie in four dimensions, but rope doesn't go with them. What four dimensions takes away is one thread catching on another; twist, grip, braiding and making fast each come back when one of the two parts is a surface.</li>
+      <li>Fibres in a thin closed hose are worth 1.01–1.91 times the same fibres loose, per weight. The drawn ropes wake up as turnable CAD⁴ models.</li>
+    </ul><span class="go">read the paper →</span></a>
+    <a class="card" href="https://kata.mino.mobi/papers/w1/paper"><h3>A hot wire in four dimensions<i class="site">kata</i></h3><ul>
+      <li>A 4D wire in a stream is a sphere at every place along it, so its wake has an instability no sphere has, a steady ripple at Reynolds number 191, and it makes a poor anemometer at low speed. The body that is our hot wire is a 4D ribbon.</li>
+      <li>Audited in part three times by the independent auditor; the paper lists, result by result, what was reproduced.</li>
+    </ul><span class="go">read the paper →</span></a>
+  </div>
+  <p class="read" style="margin: 6px 0 6px;"><a href="papers/p2/draft/paper.html" style="color: var(--text)">paper 2</a> is a draft, not yet audited: <a href="papers/p2/draft/status.html" style="color: var(--text)">where it stands</a> · <a href="papers/p2/draft/methods.html" style="color: var(--text)">its methods</a> · <a href="https://kata.mino.mobi/papers/r1/full" style="color: var(--text)">rope's full account</a> · <a href="https://kata.mino.mobi/" style="color: var(--text)">kata</a>, the mechanics of four dimensions, writes its own papers on its own branch</p>
 
   <h3 class="part">The model</h3>
   <p class="part">Where the numbers come from: every result is computed by the solvers, checked against our own world first, and stated with what it rests on.</p>
@@ -47,7 +65,7 @@
       <li>The official position on this universe, every conclusion on one page, and seventeen chapters of working: geometry, the force, light, motion and spin, gravity, hydrogen, the table, shapes, darbon, the forces between molecules, Xater, which molecule is the water, how hard it is to search, gases, nuclei, stars and planetary systems.</li>
     </ul><span class="go">read the position →</span></a>
     <a class="card" href="papers/"><h3>Papers · how one gets made</h3><ul>
-      <li>Paper 1 in the open: its claims recomputed from the solver on every build, its references checked one by one, its audits and their answers, and a journal of everything that happened to it.</li>
+      <li>Papers 1 and 2 in the open: their claims recomputed from the solvers on every build, their references checked one by one, the audits and their answers, and a journal of everything that happened to paper 1.</li>
     </ul><span class="go">watch it being made →</span></a>
     <a class="card" href="atom/methods.html"><h3>Methods · how the book is computed</h3><ul>
       <li>One panel per method: what it does, the checks that hold it, its cost and its limits. Every long run on GitHub's runners, in a ledger.</li>
@@ -56,7 +74,7 @@
   </div>
 
   <h3 class="part">Making sense of it</h3>
-  <p class="part">Widgets for building an intuition: things to turn, slice, fly and play. Some run on the model's own code; others are built on the same geometry. They live here, on <a href="https://kata.mino.mobi/" style="color: var(--text)">kata</a> and in <a href="https://games.mino.mobi/" style="color: var(--text)">the arcade</a>.</p>
+  <p class="part">Widgets for building an intuition: things to turn, slice, fly and play. Some run on the model's own code; others are built on the same geometry. They live here, on <a href="https://kata.mino.mobi/" style="color: var(--text)">kata</a> (mechanics), on <a href="https://ana.mino.mobi/" style="color: var(--text)">ana</a> (single objects and ideas to turn and slice) and in <a href="https://games.mino.mobi/" style="color: var(--text)">the arcade</a>.</p>
 
   <h4 class="group">Charges, light and atoms</h4>
   <ul class="links">
@@ -68,6 +86,7 @@
     <li><a href="iris/"><b>IRIS⁴</b><span>Walk a four-dimensional landscape after rain and shape the rainbow by turning into w.</span></a></li>
     <li><a href="plasma/"><b>Plasma</b><span>A magnetic field made of two planes, frozen into flowing gas, and a dynamo that grows faster than ours.</span></a></li>
     <li><a href="https://kata.mino.mobi/wavelab/"><b>WAVELAB<i>kata</i></b><span>Water waves on a surface with three directions in it: a pebble dropped out of your slice, rings appearing from nowhere.</span></a></li>
+    <li><a href="https://ana.mino.mobi/prism/"><b>PRISM<i class="ana">ana</i></b><span>Light puzzles: a 4D prism bends light only in its triangle's plane, so turn that plane to hold w and the beam goes ana, over a wall that fills our space.</span></a></li>
   </ul>
 
   <h4 class="group">Nuclei and stars</h4>
@@ -94,6 +113,11 @@
     <li><a href="https://games.mino.mobi/anabasis/"><b>Anabasis<i>arcade</i></b><span>A climb with two gravities, down in z and kata in w: you stand only where you're held from both.</span></a></li>
     <li><a href="https://games.mino.mobi/katabasis/"><b>KATABASIS<i>arcade</i></b><span>A cave in four dimensions by lamplight, seen from one slice; flip a wall to swing into ana or kata.</span></a></li>
     <li><a href="https://games.mino.mobi/plateau/"><b>PLATEAU<i>arcade</i></b><span>Flight through a four-dimensional foam from the cockpit, where every turn is a double rotation.</span></a></li>
+    <li><a href="https://ana.mino.mobi/fly/"><b>FLY<i class="ana">ana</i></b><span>Fly round a four-dimensional planet, a 3-sphere 8 km round with lakes, hills and two cities, turning ana and kata as well as left and right.</span></a></li>
+    <li><a href="https://ana.mino.mobi/habitat/"><b>HOPF HABITAT<i class="ana">ana</i></b><span>A space station for four-dimensional people: a hollow 3-sphere spun in two planes at once, the same gravity on every square metre of floor, no axis and no poles.</span></a></li>
+    <li><a href="https://ana.mino.mobi/moonlet/"><b>MOONLET<i class="ana">ana</i></b><span>The habitat's outside: a ball of rock 100 m across whose surface is a closed 3D world. Ride a bicycle round it on real forces.</span></a></li>
+    <li><a href="https://hyperball.mino.mobi/"><b>HYPERBALL<i class="ana">ana</i></b><span>Bike-ball in four dimensions, 2v2 against bots, round the inside of a hollow 3-sphere, scoring into a spherinder goal.</span></a></li>
+    <li><a href="https://kata.mino.mobi/house/"><b>HOUSE<i>kata</i></b><span>Walk through a four-dimensional room: the floor is a volume, there are eight walls, and the door hangs on a plane.</span></a></li>
   </ul>
 
   <h4 class="group">Shapes and solids</h4>
@@ -101,6 +125,20 @@
     <li><a href="https://games.mino.mobi/foam4/"><b>Foam⁴<i>arcade</i></b><span>A four-dimensional Voronoi foam one 3D slice at a time, Kelvin's 4D foam and the 24-cell's among them.</span></a></li>
     <li><a href="https://games.mino.mobi/ziggurat/"><b>ZIGGURAT<i>arcade</i></b><span>The hopping-pyramid game one dimension up, on a staircase of tesseracts.</span></a></li>
     <li><a href="https://kata.mino.mobi/cad4/"><b>CAD⁴<i>kata</i></b><span>A solid modeller for four dimensions: shapes climbed by extrude and revolve, then cut, joined and measured.</span></a></li>
+    <li><a href="https://kata.mino.mobi/brut4/"><b>BRUT⁴<i>kata</i></b><span>A brutalist building generator in four dimensions, with an engineer: floors that are volumes on a 3D lattice of columns, and a stair to the roof.</span></a></li>
+    <li><a href="https://ana.mino.mobi/fold/"><b>FOLD<i class="ana">ana</i></b><span>Origami one dimension up: a tesseract cut into eight hinged cubes and folded back through w, all 261 nets.</span></a></li>
+    <li><a href="https://ana.mino.mobi/johnson/"><b>JOHNSON<i class="ana">ana</i></b><span>The 92 Johnson solids, and what the idea becomes in four dimensions, where the boundary pieces are solids themselves.</span></a></li>
+    <li><a href="https://ana.mino.mobi/chora/"><b>PARTICLE-CHORA<i class="ana">ana</i></b><span>Particles pulled to a centre and pushing apart settle into polytopes: 5 make the 5-cell, 8 the 16-cell, 120 the 600-cell.</span></a></li>
+    <li><a href="https://ana.mino.mobi/coin/"><b>COIN<i class="ana">ana</i></b><span>The one-sided coin: the real projective plane, which crosses itself in our space and fits in 4D.</span></a></li>
+    <li><a href="https://ana.mino.mobi/hilbert/"><b>HILBERT<i class="ana">ana</i></b><span>One unbroken path through every cell of the tesseract, down to a million cells; cut its tubes with your slice.</span></a></li>
+    <li><a href="https://ana.mino.mobi/mandelbract/"><b>MANDELBRACT<i class="ana">ana</i></b><span>The Mandelbrot set in four dimensions, four ways, each giving something up; in one the Mandelbrot and every Julia set are planes through one object.</span></a></li>
+  </ul>
+
+  <h4 class="group">Rope and flow</h4>
+  <ul class="links">
+    <li><a href="https://kata.mino.mobi/twist/"><b>TWIST<i>kata</i></b><span>Why you can't spin yarn in four dimensions: seven elastic fibres twisted and pulled in 3D and 4D. Ours holds its twist; the 4D one sheds it.</span></a></li>
+    <li><a href="https://kata.mino.mobi/pull/"><b>PULL<i>kata</i></b><span>A tensile bench for four-dimensional rope: every species pulled to failure against a single strand. The rope paper's instrument.</span></a></li>
+    <li><a href="https://kata.mino.mobi/wire4/"><b>WIRE⁴<i>kata</i></b><span>The wake of a wire in four dimensions: across it a sphere's wake, along it a ripple a sphere cannot have. The hot-wire paper's flows, sliced live.</span></a></li>
   </ul>
 
   <h4 class="group">Soft matter and life</h4>
@@ -114,7 +152,7 @@
     <li><a href="https://kata.mino.mobi/ooze/"><b>OOZE<i>kata</i></b><span>Pilot a 4D amoeba to the exit, steering on its smell sphere, ana and kata included.</span></a></li>
   </ul>
 
-  <p class="foot"><a href="papers/p1/draft/paper.html">paper 1</a> · <a href="table/">the table</a> · <a href="atom/">ATOM⁴</a> · <a href="papers/">papers</a> · <a href="atom/methods.html">methods</a> · <a href="fields/">fields</a> · <a href="lumen/">Lumen⁴</a> · <a href="iris/">IRIS⁴</a> · <a href="plasma/">plasma</a> · <a href="orrery/">orrery</a> · <a href="drift/">drift golf</a> · <a href="fusion/">how stars burn</a> · <a href="strong/">strong force</a> · <a href="https://kata.mino.mobi/">kata</a> · <a href="https://games.mino.mobi/">the arcade</a></p>
+  <p class="foot"><a href="papers/p1/draft/paper.html">paper 1</a> · <a href="papers/p2/draft/paper.html">paper 2</a> · <a href="table/">the table</a> · <a href="atom/">ATOM⁴</a> · <a href="papers/">papers</a> · <a href="atom/methods.html">methods</a> · <a href="fields/">fields</a> · <a href="lumen/">Lumen⁴</a> · <a href="iris/">IRIS⁴</a> · <a href="plasma/">plasma</a> · <a href="orrery/">orrery</a> · <a href="drift/">drift golf</a> · <a href="fusion/">how stars burn</a> · <a href="strong/">strong force</a> · <a href="star/">a star, cut open</a> · <a href="compare/">two worlds</a> · <a href="abundance/">what the first stars made</a> · <a href="https://kata.mino.mobi/">kata</a> · <a href="https://ana.mino.mobi/">ana</a> · <a href="https://games.mino.mobi/">the arcade</a></p>
 </section>
 </body>
 </html>

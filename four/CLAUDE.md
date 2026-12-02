@@ -30,7 +30,9 @@ for games, and this is a modelling programme with publications to come. The game
 (Foam⁴, PLATEAU, KATABASIS, Anakata, Anabasis, Hinton) stay in the arcade, and the hub links to them.
 
 - **the hub at `/`**: `index.html`, in two halves (PI, 2026-11-11). Paper 1 leads, as the front door (the paper, the
-  supplement, the PDF, how it's made, the code). **The model**: the table, ATOM⁴, papers, methods. **Making sense of it**:
+  supplement, the PDF, how it's made, the code). Under it the papers row (PI, 2026-12-02): paper 2's draft and the two kata papers (rope R1, hot wire
+  W1; linked live on kata.mino.mobi, by title: kata numbers them in the mino.mobi journal, which collides with ours). Ana (ana.mino.mobi,
+  hyperball) has widgets, no papers; its widgets sit in the groups tagged `ana`, and kata's paper labs in "Rope and flow". **The model**: the table, ATOM⁴, papers, methods. **Making sense of it**:
   the widgets, grouped by what they teach (charges, light and atoms; moving through four dimensions; shapes and solids;
   soft matter and life), whether they live here, on kata.mino.mobi (its own branch; linked live, not copied) or in the
   arcade. A new widget anywhere gets a line in its group. It borrows ATOM⁴'s stylesheet (`atom/css/atom4.css`).
