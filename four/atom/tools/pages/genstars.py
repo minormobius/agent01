@@ -9,6 +9,78 @@ PRE=OR['precession']; PREerr=max(abs(q['measured']/q['formula']-1) for q in PRE)
 def arcsec(rad): return rad*206264.8
 EARTH=-(3*math.pi/4)*OR['star']['r2']/215**2; MERC=-(3*math.pi/4)*OR['star']['r2']/83**2
 TURN=OR['turning']
+# what 4D stars burn to (tools/nuclei.mjs runaway, in js/nucleidata.js)
+STNU=json.loads(subprocess.run(['node','--input-type=module','-e','import { NUCLEI } from "'+ATOM+'js/nucleidata.js"; console.log(JSON.stringify({ r: NUCLEI.runaway ?? {} }));'],capture_output=True,text=True,check=True).stdout)['r']
+STE=STNU.get('energy',{})
+def STr(v,f='.0f'): return f"{format(min(v),f)}–{format(max(v),f)}" if v else '—'
+STBR=[b['ba'] for b in STE.get('brink',[]) if b['s']<1.8]
+# the main sequence (tools/mainseq.mjs, js/mainseqdata.js)
+MSQ=json.loads(subprocess.run(['node','--input-type=module','-e','import("'+ATOM+'js/mainseqdata.js").then((m) => console.log(JSON.stringify(m.MAINSEQ))).catch(() => console.log("{}"));'],capture_output=True,text=True,check=True).stdout or '{}')
+def MS_run(g,rnp=1,ff=1): return next((r for r in MSQ.get('runs',[]) if abs(r['Grel']/g-1)<1e-6 and r['rnp']==rnp and r.get('ff',0)==ff),None)
+def MS_at(rows,key,target):
+  # the star (log-interpolated in mass) where key crosses target; key monotone along the sequence
+  import math
+  rs=sorted(rows,key=lambda r:r['m'])
+  for a,b in zip(rs,rs[1:]):
+    va,vb=math.log(a[key]),math.log(b[key]); t=math.log(target)
+    if (va-t)*(vb-t)<=0 and va!=vb:
+      f=(t-va)/(vb-va); out={}
+      for k in ('m','L','R','Tc','Teff','life','a288','year','M'): out[k]=math.exp(math.log(a[k])*(1-f)+math.log(b[k])*f)
+      return out
+  return None
+def MS_sci(x):
+  import math
+  e=math.floor(math.log10(x)); m=x/10**e
+  return f"{m:.1f} × 10<sup>{e}</sup>"
+def MS_g(g):
+  import math
+  return f"10<sup>{int(round(math.log10(g)))}</sup>"
+def MS_yr(y): return f"{y*365.25*24:.1f} hours" if y<1/365.25 else (f"{y*365.25:.0f} days" if y<1 else f"{y:.2g} years")
+def MS_band(g,key,target,out):
+  # the same star with free–free at half and twice the classical value: the range of `out`
+  v=[MS_at(r['rows'],key,target) for r in (MS_run(g,1,0.5),MS_run(g,1,2)) if r]
+  v=[x[out] for x in v if x]
+  return (min(v),max(v)) if len(v)==2 else None
+# the aged stars (paper 2 section 4: papers/p2/data/ages4.json, yields4.json, bracket4.json), beside the textbook lives
+AG4=json.load(open(ATOM+'../papers/p2/data/ages4.json'))
+YL4=json.load(open(ATOM+'../papers/p2/data/yields4.json'))
+try: BR4=json.load(open(ATOM+'../papers/p2/data/bracket4.json'))
+except Exception: BR4=None
+def AG_text():
+  S=AG4['summary']
+  short=min(x['life'] for x in YL4['stars']); long_=[x for x in YL4['stars'] if x['life']>200]
+  lm=max(x['m'] for x in long_) if long_ else None
+  br=''
+  if BR4:
+    b=[x for x in BR4['stars'] if x.get('vsSchwarzschild') is not None]; big=min(x['vsSchwarzschild'] for x in b)
+    br=f" Where a stirred core shrinks and then regrows, how fast the layers it left get mixed back in is not settled: Ledoux's criterion, used here, mixes none; Schwarzschild's mixes them at once, and gives lives up to {round(100*(1/(1+big)-1))}% longer. "
+  return (f'<p><span class="tag computed">computed</span> <b>Aged, the lives come out longer than the estimate above.</b> The lifetimes in the table are the textbook estimate, a tenth of the star burnt. '
+    f'Aged instead, hydrogen burnt shell by shell and the star re-solved as it goes (<a href="../papers/p2/draft/ageing">paper 2, section 4</a>), {S["halved"]} of the {S["inGravity"]} first-generation stars whose young cores burn at our Sun\'s pace halve their central hydrogen in {S["halfMin"]:.1f}–{S["halfMax"]:.0f} Gyr, '
+    f'{S["halfMin"]/AG4["convention"]:.0f}–{S["halfMax"]/AG4["convention"]:.0f} times the 4.6 Gyr they were once given. At G 10<sup>−17</sup> the aged mass ladders live from {short:.2f} Gyr at the heavy end to beyond 200 Gyr{f" below about {lm:.1f} M_Ch" if lm else ""}.{br}'
+    f'Near our nuclear strength the runs stop where the stirred core switches off, so the lives there are lower bounds. These stars are a declared stand-in for our Sun, not its counterpart: our Sun is a later-generation star, and which 4D star answers to it is left open.</p>')
+def MS_row(g):
+  r=MS_run(g)
+  if not r: return ''
+  sun=MS_at(r['rows'],'life',1e10); col=MS_at(r['rows'],'Teff',5800)
+  lo=min(x['life'] for x in r['rows']); hi=max(x['life'] for x in r['rows'])
+  faint=min(r['rows'],key=lambda x:x['m']); cut=faint['m']>0.14
+  bT=MS_band(g,'life',1e10,'Teff'); bL=MS_band(g,'Teff',5800,'life')
+  if sun: a=f"{sun['m']:.2f} M_Ch, {sun['Teff']:,.0f} K{f' ({bT[0]:,.0f}–{bT[1]:,.0f})' if bT else ''}, core {sun['Tc']/1e6:.0f} MK; a planet at 288 K sits {MS_sci(sun['a288'])} m out, its year {MS_yr(sun['year'])}"
+  elif lo>1e10: a=f"none: every star lives {MS_sci(lo)} years or more"
+  elif cut: a=f"fainter than the stars solved here (the faintest, {faint['m']:.2f} M_Ch, lives {MS_sci(faint['life'])} years)"
+  else: a=f"none: every star lives under {MS_sci(hi)} years"
+  if col: b=f"{col['m']:.2f} M_Ch, lives {MS_sci(col['life'])} years{f' ({MS_sci(bL[0])}–{MS_sci(bL[1])})' if bL else ''}"
+  elif cut: b=f"cooler than the stars solved here (the coolest, {faint['Teff']:,.0f} K)"
+  else: b="none in the window"
+  return f"<tr><td>{MS_g(g)}</td><td>{a}</td><td>{b}</td></tr>"
+def MS_dim(g,m):
+  # how much free–free dims and cools a star of m × M_Ch against scattering alone
+  a=MS_run(g,1,0); b=MS_run(g,1,1)
+  if not a or not b: return None
+  x=next((r for r in a['rows'] if abs(r['m']-m)<1e-6),None); y=next((r for r in b['rows'] if abs(r['m']-m)<1e-6),None)
+  return (x['L']/y['L'], x['Teff'], y['Teff']) if x and y else None
+MSO=MSQ.get('ours',[])
+MSO1=MS_at(MSO,'M',1.989e30) if MSO else None
 # the stability map (tools/stability.mjs on the runner, stability-1): two planets for 100,000 orbits, per mass and tilt
 STB=json.loads(subprocess.run(['node','--input-type=module','-e','import { STABILITY, RATIOS, ANGLES } from "'+ATOM+'js/stabilitydata.js"; console.log(JSON.stringify({ sets: STABILITY, ratios: RATIOS, angles: ANGLES }));'],capture_output=True,text=True,check=True).stdout)
 SRAT,SANG=STB['ratios'],STB['angles']; SORB=STB['sets'][0]['orbits']
@@ -39,7 +111,10 @@ TSUN, R_EARTH = 5772, 215 # our Sun's surface temperature, and Earth's distance 
 LT=json.loads(subprocess.run(['node','--input-type=module','-e','import * as O from "'+ATOM+'js/orbits.js"; console.log(JSON.stringify({ a4: O.absorbShare(4), t3: O.planetT(3, 5772, 215), t4: O.planetT(4, 5772, 215), r4: O.radiusFor(4, 5772, O.planetT(3, 5772, 215)), b3: (373 / 273) ** (-1 / O.tempPower(3)), b4: (373 / 273) ** (-1 / O.tempPower(4)) }));'],capture_output=True,text=True,check=True).stdout)
 ABS4, T3E, T4E, R4WARM, BAND3, BAND4 = LT['a4'], LT['t3'], LT['t4'], LT['r4'], LT['b3'], LT['b4']
 # what sets G (js/gscale.js): Chandrasekhar's mass, the Earth-like planet's G for a range of rock densities, and planets at any G
-GS=json.loads(subprocess.run(['node','--input-type=module','-e','import * as G from "'+ATOM+'js/gscale.js"; const c3 = G.chandrasekhar(3), c4 = G.chandrasekhar(4), lo = G.earthLike(8e12), hi = G.earthLike(6e13); const rows = [1, 1e-8, 1e-12, 3e-17].map((f) => ({ f, ...G.planetsAt(G.SI.G * f, 2.3e13) })); console.log(JSON.stringify({ m3: c3.mass() / G.SI.Msun, c4: c4.cd, gLo: Math.min(lo.ratio, hi.ratio), gHi: Math.max(lo.ratio, hi.ratio), pLo: Math.min(lo.planetOverStar, hi.planetOverStar), pHi: Math.max(lo.planetOverStar, hi.planetOverStar), rhoLo: 8e12, rhoHi: 6e13, rows }));'],capture_output=True,text=True,check=True).stdout)
+# the rock, computed (tools/salt.mjs bake → js/saltdata.js): 4D's rock salts' densities, ours the check
+SLT=json.loads(subprocess.run(['node','--input-type=module','-e','import { SALT } from "'+ATOM+'js/saltdata.js"; console.log(JSON.stringify(SALT));'],capture_output=True,text=True,check=True).stdout)
+RHO_LO=min(SLT['ToG']['density'],SLT['NgPx']['density']); RHO_HI=max(SLT['ToG']['density'],SLT['NgPx']['density'])
+GS=json.loads(subprocess.run(['node','--input-type=module','-e','import * as G from "'+ATOM+'js/gscale.js"; const c3 = G.chandrasekhar(3), c4 = G.chandrasekhar(4), lo = G.earthLike('+str(RHO_LO)+'), hi = G.earthLike('+str(2*RHO_HI)+'), rk = [G.earthLike('+str(RHO_LO)+'), G.earthLike('+str(RHO_HI)+')]; const rows = [1, 1e-8, 1e-12, 3e-17].map((f) => ({ f, ...G.planetsAt(G.SI.G * f, '+str(RHO_HI)+') })); console.log(JSON.stringify({ m3: c3.mass() / G.SI.Msun, c4: c4.cd, gLo: Math.min(lo.ratio, hi.ratio), gHi: Math.max(lo.ratio, hi.ratio), pLo: Math.min(lo.planetOverStar, hi.planetOverStar), pHi: Math.max(lo.planetOverStar, hi.planetOverStar), rhoLo: '+str(RHO_LO)+', rhoHi: '+str(2*RHO_HI)+', rkLo: Math.min(rk[0].ratio, rk[1].ratio), rkHi: Math.max(rk[0].ratio, rk[1].ratio), rows }));'],capture_output=True,text=True,check=True).stdout)
 def _gl(x): return '1 km' if False else (f"{x/1000:.0f} km" if x>=2000 else f"{x:.0f} m")
 def _gg(g): return f"{g:,.0f} m/s² ({g/9.81:,.0f} g)" if g>=20 else f"{g:.1f} m/s²"
 SUP=str.maketrans('-0123456789','⁻⁰¹²³⁴⁵⁶⁷⁸⁹')
@@ -47,7 +122,65 @@ def sci(x):
     e=math.floor(math.log10(abs(x))); m=x/10**e
     if round(m)==10: m,e=1,e+1
     return (f'10{str(e).translate(SUP)}' if round(m)==1 else f'{round(m):.0f} × 10{str(e).translate(SUP)}')
+def sci1(x):
+    e=math.floor(math.log10(abs(x))); return f'{x/10**e:.1f} × 10{str(e).translate(SUP)}'
 def _gf(f): return 'ours' if f==1 else sci(f)+' of ours'
+PLS=json.loads(subprocess.run(['node','--input-type=module','-e','import("'+ATOM+'js/plasmadata.js").then((m) => console.log(JSON.stringify(m.PLASMA))).catch(() => console.log("null"));'],capture_output=True,text=True,check=True).stdout)
+def PL_f(H): return f"×{math.exp(H[0]):.2f}–{math.exp(H[1]):.2f}"
+# the plasma table as a heatmap: one number per cell (the adopted screening factor; the rest as computed), each column
+# shaded on its own log scale along one blue ramp (dark surface: least recedes to dark, most is bright)
+PL_RAMP=['#0d366b','#104281','#184f95','#1c5cab','#256abf','#2a78d6','#3987e5','#5598e7','#6da7ec','#86b6ef','#9ec5f4','#b7d3f6']
+def PL_mix(t):
+  t=max(0,min(1,t))*(len(PL_RAMP)-1); i=min(int(t),len(PL_RAMP)-2); f=t-i
+  a=[int(PL_RAMP[i][k:k+2],16) for k in (1,3,5)]; b=[int(PL_RAMP[i+1][k:k+2],16) for k in (1,3,5)]
+  c=[round(a[k]+(b[k]-a[k])*f) for k in range(3)]
+  lum=sum(w*((v/255)**2.2) for w,v in zip((0.2126,0.7152,0.0722),c))
+  return '#%02x%02x%02x'%tuple(c), ('#07101f' if lum>0.28 else '#eef4fb')
+def PL_sci(x,unit=''):
+  if x<1000: return (f"{x:.2f}" if x<10 else f"{x:.0f}")+unit
+  e=int(math.floor(math.log10(x))); m=x/10**e
+  return (f"{m:.1f}×" if round(m,1)!=1 else "")+f"10<sup>{e}</sup>"+unit
+def PL_fac(H): return "×"+PL_sci(math.exp(H))
+PL_COLS=[ # header, value for the colour (log10 of it), the cell's text, its tooltip
+ ("proton + proton", lambda o: o['adopt']['pp'], lambda o: PL_fac(o['adopt']['pp']), lambda o: f"weak: ×{math.exp(o['H']['pp'][0]):.3f} (electrons left out) to ×{math.exp(o['H']['pp'][1]):.3f} (counted); ion sphere ×{math.exp(o['strong']['pp']):.3f}; the smaller adopted"),
+ ("helium-4 + helium-4", lambda o: o['adopt']['aa'], lambda o: PL_fac(o['adopt']['aa']), lambda o: f"weak: ×{math.exp(o['H']['aa'][0]):.2f} to ×{math.exp(o['H']['aa'][1]):.2f}; ion sphere ×{math.exp(o['strong']['aa']):.2f}; the smaller adopted"),
+ ("element 10 + element 10", lambda o: o['adopt']['heavy100'], lambda o: PL_fac(o['adopt']['heavy100']), lambda o: f"weak: H = {o['H']['heavy100'][0]:.1f} to {o['H']['heavy100'][1]:.1f} (past H ≈ 1 it fails); ion sphere H = {o['strong']['heavy100']:.1f}; the smaller adopted"),
+ ("electrons squeezed (E<sub>F</sub>/kT)", lambda o: o['degeneracy'], lambda o: f"{o['degeneracy']:.2f}", lambda o: "the electrons' Fermi energy over kT: above 1 they're degenerate and screen less"),
+ ("a field lasts (years)", lambda o: o['decayYears'], lambda o: PL_sci(o['decayYears']), lambda o: f"resistive decay at the star's own size; magnetic diffusivity {o['etaSI']:.1e} m²/s"),
+ ("magnetic Reynolds number", lambda o: o['Rm'], lambda o: PL_sci(o['Rm']), lambda o: "at 100 m/s over the star's radius: far above 1, the field is frozen into the gas"),
+]
+def PL_heat():
+  if not PLS: return ""
+  rows=[("ours, the check",[(PLS['ours'],"our Sun's centre · 15.7 MK")])]
+  for G in (1e-14,1e-17,1e-20):
+    rs=[(o,f"{lab} · {o['m']:.2f} M<sub>Ch</sub> · {o['Tc']/1e6:.0f} MK") for lab in ("Sun-long","lightest","heaviest") for o in [PL_four(G,lab)] if o]
+    if rs: rows.append((f"4D, G = {MS_g(G)} of ours",rs))
+  allo=[o for _,rs in rows for o,_ in rs]
+  rng=[(min(math.log10(max(c[1](o),1e-9)) for o in allo),max(math.log10(max(c[1](o),1e-9)) for o in allo)) for c in PL_COLS]
+  h='<div class="heatwrap"><table class="heat"><thead><tr><th></th>'+''.join(f'<th>{c[0]}</th>' for c in PL_COLS)+'</tr></thead><tbody>'
+  for grp,rs in rows:
+    h+=f'<tr class="grp"><th colspan="{len(PL_COLS)+1}">{grp}</th></tr>'
+    for o,lab in rs:
+      h+=f'<tr><th>{lab}</th>'
+      for c,(lo,hi) in zip(PL_COLS,rng):
+        v=math.log10(max(c[1](o),1e-9)); bg,fg=PL_mix((v-lo)/(hi-lo) if hi>lo else 0.5)
+        h+=f'<td style="background:{bg};color:{fg}" title="{c[3](o)}">{c[2](o)}</td>'
+      h+='</tr>'
+  h+='</tbody></table></div>'
+  h+=f'<div class="heatkey"><span>least</span><i style="background:linear-gradient(90deg,{",".join(PL_RAMP)})"></i><span>most</span><span class="note">each column on its own log scale · hover a cell for its ranges</span></div>'
+  return h
+def PL_four(G,label): return next((o for o in (PLS or {{}}).get('four',[]) if abs(o['G']/G-1)<1e-6 and o['label']==label),None)
+def MS_atG(G):
+  # a Sun-long star at gravity G (× ours), log-interpolated between the computed sequences that bracket it
+  import math
+  rs=sorted([r for r in MSQ.get('runs',[]) if r['rnp']==1 and r.get('ff',0)==1],key=lambda r:r['Grel'])
+  for a,b in zip(rs,rs[1:]):
+    if a['Grel']<=G<=b['Grel']:
+      x=MS_at(a['rows'],'life',1e10); y=MS_at(b['rows'],'life',1e10)
+      if not x or not y: return None
+      f=math.log(G/a['Grel'])/math.log(b['Grel']/a['Grel'])
+      return {k:math.exp(math.log(x[k])*(1-f)+math.log(y[k])*f) for k in ('m','Teff','Tc','a288','year')}
+  return None
 GS['rows']=''.join(f"<tr><td>{_gf(r['f'])}</td><td>{_gl(r['airR'])}</td><td>{_gg(r['airG'])}</td><td>{_gl(r['darkR'])}</td></tr>" for r in GS['rows'])
 # the nebulae (js/nebuladata.js, tools/nebula.mjs on the runner) and how a random spin's two rates compare (js/nebula.js)
 TDN=json.loads(subprocess.run(['node',ATOM+'tools/tidenumbers.mjs'],capture_output=True,text=True,check=True).stdout)  # tides (js/tides.js)
@@ -132,11 +265,49 @@ stars=f'''<section id="hold">
   <p>Nothing in physics fixes Newton's G, in our world or this one. Gravity pinned through the lens keeps the force's units, so G could be ours. It can't be, for this reason: <b>4D matter is far denser per 4-volume than ours is per 3-volume</b> (a rock's atoms, a few ångströms apart, give about 2 × 10¹³ kg/m⁴), and a ball's surface gravity grows as G ρ R². With our G:</p>
   <table class="sys"><tr><th>G</th><th>smallest planet that holds air</th><th>its surface gravity</th><th>a ball of rock is a dark star past</th></tr>{GS['rows']}</table>
   <p class="read">"Holds air": its gravity holds a molecule of 30 nucleons at 300 K with 50 kT to spare. "Dark star": 2GM/R reaches c², whatever gravity's relativistic form turns out to be. Rock at 2.3 × 10¹³ kg/m⁴.</p>
-  <p><b>At our G, a world that holds air crushes everything at fifty thousand g, and a world with gentle gravity can't hold air.</b> Something has to give, and it's G. Escape speed obeys v² = 2gR in any dimension, so a planet with Earth's gravity and Earth's hold on its air has Earth's radius in 4D too, and that fixes G ρ₄ = 2g/π²R². For rock between {sci(GS['rhoLo'])} and {sci(GS['rhoHi'])} kg/m⁴, <b>G is {sci(GS['gLo'])} to {sci(GS['gHi'])} of ours</b>. With that G the stars come out Sun-sized, and a planet weighs {sci(GS['pLo'])} to {sci(GS['pHi'])} of a Chandrasekhar star (Earth weighs 3 × 10⁻⁶ of our Sun). So <b>G is a choice, made by a requirement</b>: that there be planets like ours. What 4D rock is made of, and so how dense it is, waits on <a href="nuclei.html">chapter 14</a>'s question of which elements stars make.</p>
+  <p><b>At our G, a world that holds air crushes everything at fifty thousand g, and a world with gentle gravity can't hold air.</b> Something has to give, and it's G. Escape speed obeys v² = 2gR in any dimension, so a planet with Earth's gravity and Earth's hold on its air has Earth's radius in 4D too, and that fixes G ρ₄ = 2g/π²R². <span class="tag computed">computed</span> <b>A candidate rock, computed</b> (<a href="gas.html">chapter 14</a>'s salts of the lightest metals; what the stars actually give back is mostly a band of very heavy elements, <a href="nuclei.html#heavy">chapter 15</a>, whose rock is not yet computed): nagnesium pxide, Ng²⁺Px²⁻, our magnesia's counterpart, and todium gluoride, To⁺G⁻, our sodium fluoride's, come out {RHO_LO/10**math.floor(math.log10(RHO_HI)):.1f}–{sci1(RHO_HI)} kg/m⁴ (checked: our sodium fluoride {SLT['NaF']['density']/1000:.2f} g/cm³ against 2.56 measured, our magnesia {SLT['MgO']['density']/1000:.2f} against 3.58). For a planet of that rock, <b>G is {sci1(GS['rkLo'])} to {sci1(GS['rkHi'])} of ours</b>; with a core of the stars' iron, up to twice as dense overall as Earth is over its rock, as low as {sci1(GS['gLo'])}. With that G the stars come out Sun-sized, and a planet weighs {sci(GS['pLo'])} to {sci(GS['pHi'])} of a Chandrasekhar star (Earth weighs 3 × 10⁻⁶ of our Sun). So <b>G is a choice, made by a requirement</b>: that there be planets like ours. {(lambda q: f'<span class="tag follows">follows</span> <b>And at that G the main sequence above says what kind of sun it gets</b>: a star as long-lived as ours is {q["m"]:.1f} times the Chandrasekhar mass, {q["Teff"]:,.0f} K at its surface, blue-white, with a core at {q["Tc"]/1e6:.0f} million K; a planet warm enough for liquid water sits {sci1(q["a288"])} m out and its year lasts {q["year"]:.1f} of ours. It falls well inside the stars\' window for G, above the floor where nothing heavier than helium is made in time.' if q else '')(MS_atG((GS['rkLo']*GS['rkHi'])**0.5))}</p>
 </section>
 <section id="fuel">
   <h3>The fuel: the weak force, added</h3>
   <p>Our Sun burns hydrogen, and its first step turns a proton into a neutron. That takes the <b>weak force</b>, which chemistry never needs. Without it a star could burn only fuel left from the universe's first minutes (deuterium and other light nuclei, which fuse by the strong force alone), then shine by contracting, for millions of years rather than billions. <b>So the weak force is added to <a href="force.html#contents">the universe's list</a></b>, with its neutrino. It's the first ingredient added for astronomy rather than chemistry. Stars burn hydrogen as ours do, and live long enough for planets to have time.</p>
+</section>
+<section id="burnto">
+  <h3>What 4D stars burn to</h3>
+  <p>A 4D star doesn't stop at helium. Where hydrogen and helium burn together it turns its core into one or two elements eight to fifteen places up the table, and its heaviest cores go on far up the table, to an equilibrium band made as elements 132–139 and decaying to 116–122 on the trusted drop, which could sit anywhere from about element 100 to 250 (<a href="nuclei.html#together">chapter 15</a>; paper 2). <span class="tag computed">computed</span> How much each stage releases, per nucleon (MeV):</p>
+  <table class="sys"><tr><th>stage</th><th>ours</th><th>4D</th></tr>
+  <tr><td>hydrogen (and, in 4D, helium) to ash</td><td>6.7, to helium</td><td>{STr(STE.get('ash',[]))}, to elements 10–12 (Brink's pxygen-20: {STr(STBR)})</td></tr>
+  <tr><td>the next stage</td><td>0.6–0.9, helium to carbon and oxygen</td><td>{STr(STE.get('rock',[]))}, the ash fusing (the heaviest cores only)</td></tr>
+  <tr><td>to the most bound nucleus</td><td>8.8 in all, at iron</td><td>{STr(STE.get('peak',[]))} in all, the drop's most bound nucleus at element 103–137; equilibrium, solved with its freeze-out and decay, gives a band at 116–122 (perhaps anywhere from 100 to 250; <a href="nuclei.html#heavy">chapter 15</a>)</td></tr></table>
+  <p><b>A 4D star gets about three times our energy from each unit of hydrogen</b>, less a MeV or so to neutrinos for the protons it turns into neutrons. <span class="tag follows">follows</span> What that does:</p>
+  <ul class="open">
+    <li><b>Its core runs about as hot.</b> A core runs as hot as its reactions need to get through their barriers; what each reaction pays barely enters. The burning goes as about T<sup>{STr(STE.get('nu',[]))}</sup> here (our proton chain about T⁴, our carbon cycle T¹⁸), so needing a third as many reactions cools the core by about a tenth: a star as long-lived as our Sun burns at 15–21 million K.</li>
+    <li><b>It's brighter for its fuel, or lives longer.</b> At our Sun's pace of burning it gives out about three times the energy; at our Sun's brightness it lasts about three times as long. How bright a star of each mass is waits on how light gets out of a 4D star, and on G.</li>
+    <li><b>It has no helium-burning life.</b> Ours burn hydrogen, then light the helium the hydrogen left. A 4D core burns both together, so when its hydrogen is gone there's nothing left to light short of the ash itself, which takes a core at the Chandrasekhar mass: most 4D stars go from hydrogen burning to dead, as stars of gluorine, oeon or pxygen.</li>
+    <li><b>Its last stages hold as much as its whole hydrogen life.</b> Everything after helium gives ours about 2 MeV per nucleon, so our heavy stars' last stages last years, then days. A 4D heavy core's ash fusing and its march to equilibrium give it about as much again as its hydrogen did. And near the Chandrasekhar mass it lights them squeezed so hard it can't regulate them: <b>those cores most likely explode</b>, throwing out what they burn to: almost all of it equilibrium, a band of very heavy elements (<a href="nuclei.html#heavy">chapter 15</a>).</li>
+  </ul>
+  <p><span class="tag open">open</span> The luminosity of each mass (4D light transport, and G); whether the steep burning gives Sun-like 4D stars a stirred core, as ours have only above 1.2 solar masses; and how far an exploding core burns.</p>
+</section>
+<section id="mainseq">
+  <h3>The main sequence, by G</h3>
+  <p>Gravity's strength is still open (<a href="gravity.html">chapter 5</a>), and in 4D it matters twice over: it sets how bright a star of each mass is, and starlight thins as 1/r³, so a planet's warmth hangs on brightness more steeply than ours does. So the main sequence is solved at each G. <span class="tag computed">computed</span> A star in balance, solved: pressure against gravity (pinned 4D's from the whole star, since it has no shell theorem), energy from the book's own rates, carried out by light or, where light can't, by stirring; the electrons as they are, partly degenerate; the surface where the star turns transparent. 4D's opacity is worked out for this universe: light scattering off free electrons through the lens vacuum, σ = (3π³/4) r<sub>e</sub>² c/ω, which falls as the light gets bluer, so a hotter 4D star is clearer; and absorption by electrons passing ions (free–free), where 4D's extra direction makes the sum over passes converge with none of the logarithm ours needs. It goes as ρT⁻⁵ (Kramers' ours, ρT<sup>−3.5</sup>). The same reasoning gives our free–free at the Sun's centre about half of Kramers', so it's run at half and twice its value too, the band in brackets below. The check, ours: the young Sun comes out at {f"{MSO1['L']/3.828e26:.2f}" if MSO1 else "—"} of today's Sun's brightness and {f"{MSO1['Tc']/1e6:.1f}" if MSO1 else "—"} million K at its centre (the textbook's 0.7 and 13.5), and stars from half a solar mass to thirty within about one and a half times their published brightness.</p>
+  <canvas class="chart tall" id="cMainSeq"></canvas><p class="read" id="kMainSeq"></p>
+  <canvas class="chart tall" id="cMainLife"></canvas><p class="read" id="kMainLife"></p>
+  <p class="read">4D from 0.13 to 5 times the Chandrasekhar mass at three strengths of gravity, proton + proton at 1 fm (4 fm moves these stars by under a percent above half the mass, more at the faint end){(lambda d: f"; free–free dims a star of 0.4 M_Ch at G 10<sup>−20</sup> {d[0]:.0f}-fold against scattering alone, from {d[1]:,.0f} K to {d[2]:,.0f} K at the surface" if d else "")(MS_dim(1e-20,0.4))}; a lifetime is a tenth of the star burnt at 17 MeV a nucleon (ours: a tenth, to helium). The faintest stars solved, a few tenths of the Chandrasekhar mass, have cores of only 2–3 million K, near where hydrogen stops burning at all. Each star, and where an airless black planet would sit at 288 K, at each G (× ours):</p>
+  <table class="sys"><tr><th>G</th><th>a star that lives as long as our Sun</th><th>a star the colour of sunlight (5,800 K)</th></tr>{"".join(MS_row(g) for g in (1e-8,1e-11,1e-14,1e-17,1e-20,1e-23,1e-26))}</table>
+  {AG_text()}
+  <p><b>A 4D star brightens as about the fifth power of its mass</b> (ours, the third and a half), and at a given share of the Chandrasekhar mass it burns its fuel as G<sup>2/3</sup>: weaker gravity makes bigger, cooler, longer-lived stars. <span class="tag follows">follows</span> <b>So a long life and the colour of sunlight are different stars in 4D</b> unless G is very weak. Where G is within a few powers of ten of the Earth-like estimate, a star that lasts as long as our Sun is blue-hot, tens of thousands of kelvin, and a star the colour of sunlight is a faint one that outlasts the universe many times. Its planets' years run from under an hour at 10<sup>−8</sup> of our gravity to a lifetime at 10<sup>−20</sup>. And a star that long-lived exists up to at least 10<sup>−8</sup> (four tenths of the Chandrasekhar mass, 20,000 K): the stars set no ceiling on G within what's solved, only the floor below about 10<sup>−22</sup>, where nothing finishes in time to make anything heavier than helium (<a href="nuclei.html#giveback">chapter 15</a>). And at a given colour, a star's life hardly depends on G at the cool end (the lifetime curves for the two weakest gravities nearly lie on one another): what weaker gravity changes is how massive, and how bright, a star of that colour is. And the core temperature falls with G too, which is what decides what the core makes (<a href="nuclei.html#together">chapter 15</a>): G reaches all the way to the water. <span class="tag open">open</span> The coolest surfaces: below about 5,000 K 4D's iydrogen, holding its electron by only 6 eV, takes it back, and the gas stops being the ionized one these opacities assume, so the faintest stars' colours are rough. Also how stars of each mass are made, and the planet's own G, from its rock.</p>
+</section>
+<section id="plasma">
+  <h3>The plasma: screening and frozen fields</h3>
+  <p>A star's core is a plasma, and the lens vacuum (<a href="light.html">chapter 3</a>) changes two things about it: how much the free charges help nuclei fuse, and how long a magnetic field lasts.</p>
+  <p><span class="tag computed">computed</span> <b>Screening.</b> Each nucleus gathers a cloud of opposite charge, which lowers the barrier two nuclei must tunnel through by the potential the cloud makes at the nucleus: a rate gains e<sup>H</sup> (Salpeter's screening). In ours that potential is Debye's, √(4πκ) per unit charge, κ = Σ n q²/kT. With 4D's pinned kernel, 4π²/|k|³ in place of 4π/k², the same calculation gives (4π²)<sup>4/3</sup> κ<sup>1/3</sup>/12√3π: finite, though the screened potential keeps a power-law tail (the |k|³ isn't smooth, so the cut-off isn't exponential), and growing as the density's cube root rather than its square root. Our Sun's centre, the check, gains ×1.04–1.05 for proton + proton, the textbook value.</p>
+  {PL_heat()}
+  <p class="read">How much faster each pair fuses than its bare rate, and how the core's magnetic field fares. The screening factors are the adopted ones: weak screening with the electrons counted, or the ion spheres of the next paragraph, whichever is smaller. Each cell's tooltip gives the range from the electrons left out (fully degenerate, they don't screen) to counted in full. Weak screening is the first term of a series in H: past H ≈ 1 it fails, and heavy nuclei (element 10 with element 10) are past it in nearly every core.</p>
+  <p><span class="tag computed">computed</span> <b>Strong screening.</b> Past H ≈ 1 the cloud isn't a small correction. Each nucleus sits in its own sphere of electrons, just enough to cancel its charge, and two fusing nuclei merge their spheres, gaining the difference in the spheres' electrostatic energies (Salpeter's ion spheres). In ours a sphere's energy is −0.9 Z²/a, the textbook value and the check. In 4D there's no shell theorem, so the electron ball's energy with itself has to be added up shell by shell with the pinned potential: −0.816 Z²/a (checked against a Monte Carlo of the 4-ball), with the sphere's radius a growing as Z<sup>1/4</sup>, so the energy grows as Z<sup>7/4</sup> where ours grows as Z<sup>5/3</sup>. The adopted factor is the smaller of the two exponents, weak (electrons counted) and strong, the usual bridge: each overestimates outside its own regime.</p>
+  <p><b>Ordinary 4D stars burn a few percent faster than their bare rates for protons, and up to a third faster for helium-4 pairs; the lightest, densest, most degenerate cores up to 1.8 times as fast for protons and up to seven times for helium-4</b> (the ion spheres cap the weak formula's fourteen). <b>Heavy nuclei gain a few times in the hot, massive cores that can burn them</b> (×2.3 for element 10 with element 10 in the heaviest stars, ×30–500 in Sun-long ones, against ×27 in our Sun), and 10<sup>10</sup>–10<sup>14</sup> in the lightest stars, which never get hot enough to burn them. So screening speeds up 4D's deep burning by factors, not powers of ten. <span class="tag open">open</span> These are main-sequence cores; the hotter, denser cores of the later burning stages (<a href="nuclei.html">chapter 14</a>) aren't modelled yet, and between H ≈ 1 and the ion spheres' regime the bridge is rough (ours uses fitted intermediate formulas; 4D has none).</p>
+  <p><span class="tag computed">computed</span> <b>Frozen fields.</b> The lens vacuum's μ = μ₀/ℓk makes a current's field pinned like the charges' (its vector potential 4π²J/c²|k|³), so with Ohm's law a field of size L decays at a rate c²k³/4π²σ where ours decays at c²k²/4πσ: the magnetic Reynolds number grows as L² instead of L. And the electrons' collisions that set σ change: a small-angle Coulomb deflection is 2b₀/b in both worlds, but in 4D the impact parameters fill a three-dimensional plane, so the momentum lost grows linearly out to the screening length instead of as Spitzer's logarithm. Our Sun's centre, the check, gives a magnetic diffusivity of 6.6×10⁻³ m²/s, Spitzer's value.</p>
+  <p><b>A 4D star's magnetic field never decays by resistance</b>: 10<sup>25</sup>–10<sup>35</sup> years at the star's own size, a magnetic Reynolds number of 10<sup>28</sup>–10<sup>35</sup> against our Sun's 10<sup>13</sup>. Whatever field a 4D star is born with, or makes, it keeps; field lines can only break and rejoin through collisionless physics at the smallest scales. The likely picture is fossil fields, strong and permanent, which sets the stars' winds, their spin-down and the weather close-in planets live in.</p>
+  <p><span class="tag computed">computed</span> <b>What "frozen" means for a field made of planes</b> (<a href="../plasma/">the plasma page</a>, with toys). A 4D magnetic field is a bivector: at each point, two perpendicular planes turning at two rates. Carried by perfectly conducting gas, a field of one plane keeps its sheets, where ours keeps its lines; and every parcel of gas carries the number F∧F/ρ unchanged, however the flow stretches the field. So a parcel's field can't gain or lose its second plane by moving: only resistance can, and in a 4D star resistance takes 10<sup>25</sup> years. Magnetic helicity, which our plasma physics leans on for relaxation and dynamos, has no 4D counterpart: there's nothing to integrate it over. <span class="tag computed">computed</span> <b>And a 4D star can make one</b>, on the textbook test (<a href="../plasma/#dynamo">the plasma page</a>): Roberts's helical cells grow a field in 4D at every magnetic Reynolds number tried, 1 to 14, faster than in ours, since the lens's resistance is weaker on large scales; a flow confined to a plane still can't (Zeldovich's theorem holds). So fossil fields needn't be the whole story. <span class="tag open">open</span> Flows that vary along all four directions and turn in two planes, as a 4D star's convection does; how a 4D dynamo saturates; and a magnetized wind with the lens's μ(k) for how fast a star spins down.</p>
 </section>
 <section id="starsnext">
   <h3>What's computed and what's open</h3>

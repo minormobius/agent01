@@ -12,7 +12,7 @@ recording. The front page (`index.html`) lists the pieces; each piece is a direc
 | Dir | `studio/` |
 | Endpoint | `studio.mino.mobi`, a **plain route** (`studio.mino.mobi/*`); it spends no custom-domain slot |
 | Type | frontend: static assets only, no worker script, no build, no D1, no secrets |
-| Owning branch | `claude/plant-growth-animation-gxbby1` (it also owns `ink`) |
+| Owning branch | `claude/pensive-darwin-btqq8f` (since 2026-11-13; `ink` stays on `claude/plant-growth-animation-gxbby1`) |
 | Deploy | [`.github/workflows/deploy-studio.yml`](../.github/workflows/deploy-studio.yml): selftest, then `route-dns.mjs`, then `wrangler deploy`, then it checks that the host serves the page **and the .wasm** |
 | Uses | nothing shared at runtime. The piano is a copy (below) |
 | Selftest | `node studio/test/studio.selftest.mjs`: four shards in parallel, ~45 s (`STUDIO_SHARD=n` runs one) |
@@ -25,6 +25,9 @@ lib/pfsynth-core.js      drives the pfsynth wasm one 4096-frame block at a time 
 lib/piano-worker.js      renders a performance in a worker, posting ~0.5 s chunks
 lib/piano.js             StreamPiano: schedules chunks on the audio clock, decides when it is safe to start
 vendor/pfsynth/          pfsynth.wasm: BYTE-IDENTICAL to clef/vendor/pfsynth/ (MIT, LICENSE here)
+vendor/chimera/          chimera.wasm: CHIMERA, a physical-modelling voice (Jameson Hodge, MIT), built unchanged from the commit in UPSTREAM
+lib/chimera-core.js      drives it: JSON calls (G2P, planning), gesture records, say()/sing() as pull functions (node + browser)
+lib/chimera-worker.js    renders a sentence or a melody in a worker (the voice lab uses it)
 anthesis/                No. 1: a poppy, seed to bloom
   score.js               the music AND the cues. The only clock in the piece
   plant.js               the poppy as a pure function of time
@@ -54,6 +57,7 @@ nobody/                  No. 8, Nobody Drew It: one evolved Grown history replay
 grown/                   Grown (sketchbook): bodies grown organ by organ from a program (packages/attractor lib/organism.js); gl.js WebGL
 radio/                   Duende Radio: endless piano+guitar steered by eight dials (composer.js, stream.js, worker.js), lint.js the critic, clip.js saved moments
 city/                    City (sketchbook): cycle's flight over cityworld.js, its own page (index.html + og.jpg; the code is cycle's)
+walk/                    Walk (sketchbook): the lake world on the GPU (gpu.js: a heightfield ray-march + world-anchored type), main.js (camera, keys, sliders)
 cycle/                   Colour Cycle (sketchbook): a 256-colour landscape under the real sky, a lake or a coast; scene.js + coast.js, astro.js, stars.js (GENERATED), night.js, life.js, world.js + coastworld.js + fly.js (the flight), sound.js, main.js
 accretion/               Accretion (sketchbook): a flow that grows a geode round itself (packages/attractor lib/shell.js); gl.js WebGL
 descending/              No. 7, Daisy Bell sung by the formant voice (lib/chipsing.js); a figure descending, after Duchamp
@@ -381,6 +385,36 @@ What still fails: stops at word onsets (Two → Who, colt → coke), affricates 
 some vowels (hill → heel). Next: listening with the owner, a chip-constrained renderer
 (pulse/triangle/noise channels), then analysis-resynthesis from a recorded voice and a model.
 
+## CHIMERA, a borrowed voice (vendor/chimera/, lib/chimera-core.js)
+
+The owner, 2026-11-13: "somebody one upped us for real". [CHIMERA](https://github.com/jamesondh/chimera-vocal-synth)
+(Jameson Hodge, MIT) simulates an airway (lungs, vocal folds or syrinx, a branched vocal tract, lips,
+nose) as pressure waves on a grid: a different class of synthesis from chipvoice's filters. Rust, built
+to a 1 MB wasm with no imports. It speaks English (its own CMUdict G2P), sings lyrics to notes, and does
+creatures and beatbox, which we haven't wired.
+
+- **Vendored like the piano.** `vendor/chimera/chimera.wasm` is upstream's `chimera-wasm` crate, built
+  unchanged; `UPSTREAM` records the commit, the build line and the sha256, and the selftest fails if the
+  file and the hash disagree. Its dictionary (`cmudict.txt.gz`) is upstream's own, not `voice/cmudict.txt`
+  (a different preprocessing: tab-separated, cleaned). To update: see `vendor/chimera/README.md`.
+- **The host** (`lib/chimera-core.js`) ports upstream's `wire.ts` (272-byte gesture records) and
+  mirrors its CLI: `say()` is `chimera render text`, `sing()` is `chimera render notes` (`{ bpm, lyrics,
+  notes: [[midi, beats]], vibrato? }`, `Dai-sy` hyphenated, midi ≤ 0 a rest, a syllable count that doesn't
+  match the notes throws). **A sentence rendered by `say()` is bit-identical to the CLI's** (max difference
+  0, checked 2026-11-14). ~2.5× real time in node, ~2× in headless Chromium, at 48 kHz.
+- **Head-to-head on our judge** (`voice/chimera.json`; `tools/voice.mjs --corpus val|test --engine chimera`
+  with `CHIMERA_BIN` a built `chimera` CLI). Word error rate, Whisper base.en, male body:
+  validation chipvoice 17.1% vs CHIMERA 35.5%, test 21.0% vs 40.5% (pairs 54 vs 71, convo 6.1 vs 6.1).
+  **Whisper understands CHIMERA about half as well**, and upstream measures the same ("about 37% wrong
+  on the synth's sentences", its docs/speech-comparison.md). Its typical miss is "Say" heard as
+  "shake"/"she": the /s/ and the diphthong. That is not a verdict on the voice: chipvoice was ground
+  against exactly this judge for days (and overfit it when pushed), while CHIMERA is tuned toward real
+  speakers' spectra and sounds. Which one is more of a voice is for the owner's ears.
+  Note: faster-whisper 1.2.1 needs PyAV < 15 (`av==14.2.0`); av 19 drops `metadata_errors` and the ASR dies.
+- **Where it is used**: only the voice lab ("Another voice: an airway"), the paragraph, typed text and the
+  first line of Daisy Bell, any body. No piece uses it yet. The obvious first is Descending, whose arc is
+  a voice going from fractured to embodied.
+
 ## Descending (descending/), and the singing voice (lib/chipsing.js)
 
 No. 7: Daisy Bell (Dacre, 1892; the song an IBM 7094 sang at Bell Labs in 1961) sung by the voice lab's
@@ -615,6 +649,7 @@ cycle/precip.js  rain, rings on the lake, snow, fog, the bolt, drawn in RGB over
 cycle/sound.js   the beds, the duo laid on the audio clock, the old pad and bells as its stand-in
 cycle/main.js    the page: clock (real ms), place, facing, the two views, the route clock
 cycle/crt.js     the CRT toggle: a WebGL scanline / shadow-mask / curved-glass pass over the finished frame
+cycle/ascii.js   the ASCII toggle: the whole picture as free-placed type on black, chosen by what each pixel IS, contours as turned dashes
 ```
 
 **The rule that makes it a look and not a filter:** the index map is authored FOR the palette. (The
@@ -874,10 +909,82 @@ moiré rings against the curved glass (seen at 1× in headless Chromium), so a d
 glow and colour, and a phone or a retina screen gets the lines too. The index-buffer art underneath is
 untouched. A "crt" button; `crt=1` in the link. Both views and the city page. Not seen on a real phone.
 
+**ASCII** (owner, 2026-11-24: "I've been seeing ascii shaders out and about, they look slick… our landscapes
+running in ascii"; then "the whole graphics with ascii characters… your font size is too large… you don't
+need to stick to a grid, you could place these characters wherever"). `ascii.js`: a WebGL2 overlay like
+crt.js, exclusive with it. Nothing of the picture shows: every mark is a printable ASCII character on black.
+- **No grid.** ~30–65k characters (×`dens=`, 0.25–6: at 3 the sky is full but the characters weave into cloth and stop reading as type), each placed, sized and turned on its own. Their homes are a jittered
+  lattice about a character apart, a hash of the point's index (`home(i, j)`), so nothing is stored and
+  no row or column shows. Size: about a 100th of the picture's height (5–9 CSS px, never under 7 device
+  px); `glyph=` in the link overrides it. Bold monospace, a mipmapped atlas (thin strokes vanished
+  without mipmaps when drawn at half size).
+- **Two sliders** under the buttons while ascii is on (owner: "break that out into sliders"): density
+  (×0.25–6, log scale; `dens=`) and size (3–14 CSS px; `glyph=`; a chosen size may go down to 4 device px,
+  the automatic one stops at 7). `ASCII.tune()` re-lays the lattice live.
+- **Two passes.** DECIDE: one fragment per point, into three RGBA8 textures (colour and whether it shows;
+  glyph, turn, size; drift). DRAW: an instanced quad per point that reads its three texels. The first
+  version did the looking (~30 samples) in the vertex shader, four times per character.
+- **What each point decides** (authored, not filtered: the renderers say what each pixel IS, through
+  `classes()` in main.js, the painting's layers and the flight's kinds):
+  - whether: tone is the COUNT of characters, a point draws if its number is under the brightness;
+  - which: each of eight materials has its ramp (sky `.:+=*o#`, water `-~=`, the fall `;|!I#`, trees
+    `^Aa`, built `[]#`…), a step varied by the point's own number;
+  - how big: brightness again, 0.8–1.3×: dim places small and faint, sunlit ones large;
+  - how it lies: on a boundary between materials (or a brightness step over 0.26 on land) a dash turned
+    ALONG THE CONTOUR (eight samples round the point give the normal), in the colour of the brighter
+    side, so a ridge is drawn in the light of the sky behind it; clouds and water draw none;
+  - motion: the fall's points slide down and fade on their own phases; water's drift sideways;
+  - stars: a sky point on a pixel brighter than its neighbours and the sky round it: `. + *`.
+- **The eye adapts**: each frame the picture's mean brightness (a 32×18 thumbnail) sets an exposure up to
+  4× (to the 0.75 power, so a night stays a night), eased over a second. Without it dusk was a few dim
+  dots. Stars and the brightness-step edges use the unexposed picture.
+- **What the screenshots taught**: thin type on black covers ~15% of its box, so v1 of this was nearly
+  black by day; bold, more characters, larger in the light and the lifted ink fixed it. Overlap at 60% of a
+  character merged everything into stitching; at ~80–100% each character stays one. Only printable ASCII
+  (other glyphs fall back to another font at another width).
+- **Cost**: ~21 µs a character in SwiftShader (CPU), so 1.4 s a frame at 65k here: the sandbox cannot run it
+  at speed, and its screenshots need long timeouts and one scene per browser. A GPU draws this in well
+  under a millisecond; not yet seen on a phone or any real GPU. Checked by screenshot: the lake by day and
+  dusk, the coast by day, a 2× phone-sized view.
+
 **The page**: hard square pixels covering the stage (drag to pan the painting when cropped). Controls:
 day speed, an hour scrubber (solar time), "sky" (place presets incl. "here" by geolocation, date,
 facing, weather, an aurora storm), constellation figures, the palette strip, fly. `#seed=N&kind=coast&lat=&lon=&face=&date=YYYY-MM-DD&h=
-&speed=&fig=1&mode=fly&world=city&at=&rp=0&crt=1&wx=&amb=0&aur=1`.
+&speed=&fig=1&mode=fly&world=city&at=&rp=0&crt=1&ascii=1&wx=&amb=0&aur=1`.
+
+## Walk (walk/): the world on the GPU, and type that stays put
+
+The owner (2026-11-24), after the ascii look: "which would be easier to walk around a world of… let's work
+it into gpuland". The flight draws on the CPU at 640×360 (~35 ms a frame before anything else), and that
+fixed picture caps how much type can show. Here the same world goes to the GPU and the CPU only lights the
+palette.
+
+- **Same world, same light** (`main.js`): a `Flight` (cycle/fly.js) with no canvas builds the lake world
+  and, every frame, `light(sky)` and `palette(lt, t)`: exactly the flight's colours, cycles and weather.
+  `gpu.js` uploads the heightmap (R16F, linear, MIRRORED_REPEAT like the world's mirrored edge), each
+  cell's palette index and kind (RG8UI), the cloud layer and the lit palette (256×1 RGBA16F, per frame).
+- **WORLD pass** (`gpu.js`): a ray per pixel marched over the heightfield (step 0.45 of the height gap, a
+  floor that grows with distance, six bisections at the crossing; water is level at 0), coloured by its
+  cell's palette entry (the fall and the cliff strata by height, as fly.js does per row), the lake by a
+  second march for its reflection over the water's body colour, haze, the sky (gradient, glow, sun disc,
+  the cloud deck at 1800 m) as compose() does. Into two targets stored top row first, like a canvas:
+  colour + material class (alpha), and log-packed distance. Not yet: pines, the cabin, the night sky's
+  stars and moon, the aurora, rain (all in fly.js; the stars could be points).
+- **TYPE** (the ascii look's DECIDE/DRAW, re-done for a world): a character belongs to a cube on a surface
+  (~0.55 of a character across at its distance, power-of-two sizes so a cube survives until you are
+  about twice as near or far), or to a cell of the sky's elevation/azimuth grid. The lattice point that
+  sees it projects the anchor back and draws it only if it lands in its own cell, so each is drawn once;
+  glyph, size, tilt and number come from the anchor's hash, so they travel with the world. Exposure from
+  the colour target's smallest mip (no read-back). Cube size: at ~0.9 of a character most lattice points
+  owned nothing (sparse); smaller makes which characters show flicker more as you move. NOT yet judged in
+  motion: SwiftShader gives 1–4 fps here, so steadiness while walking is for a real screen to say.
+- **Moving**: glide (the flight's loop, 20 min) or walk (eye 1.7 m over the ground or the water): W A S D /
+  arrows, Q E turn, shift runs, drag to look; on a touch screen the left half moves, the right half looks.
+  The world pass's resolution follows the frame time (0.2–1 of the screen; 0.6 at most under type);
+  `res=` holds it. Link: `seed date h speed=0 type=0 dens glyph mode=walk x y yaw res`.
+- **Rust / wasm**: not used, on purpose. The heavy work is on the GPU; the CPU does a palette (256 entries)
+  and a camera. Rust earns its place when generation or simulation must run here per frame.
+- Measured only in SwiftShader (CPU raster): a 1280×720 colour frame ~0.3–0.5 s. Real GPUs unmeasured.
 
 ## Accretion (accretion/), and packages/attractor/lib/shell.js
 

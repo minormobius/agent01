@@ -22,7 +22,7 @@
   // The clock (src/clock.mjs): a town day every four hours for the miniphim, at :23 past 01, 05, 09, 13, 17, 21 UTC.
   // It commits the day's request from packages/whetstone/town-day.json with GH_TOKEN (a contents-only
   // token, LAB_DISPATCH_TOKEN). Off: "enabled": false in that file.
-  "triggers": { "crons": ["23 1,5,9,13,17,21 * * *", "*/2 * * * *"] },
+  "triggers": { "crons": ["23 1,5,9,13,17,21 * * *", "*/2 * * * *", "23 3 * * *"] },
   // miniphim@ is the board's address: one account for the three of them (Delvetown, 2026-10-04).
   "vars": {
     "DOMAIN": "mino.mobi",
@@ -38,7 +38,7 @@
     "SENDS_PER_DAY": "2",
     "OPEN_OUTBOUND": "false",
     "CLOCK_REPO": "minormobius/agent01",
-    "CLOCK_BRANCH": "claude/agent-social-media-drlzxn"
+    "CLOCK_BRANCH": "claude/inspiring-clarke-c7l9ec"
   }
   // Secrets (deploy-mail.yml syncs them from GitHub Actions secrets of the same purpose):
   //   LAB_TOKEN  — MAIL_LAB_TOKEN: the lab's key; each being's API token is HMAC(LAB_TOKEN, being)

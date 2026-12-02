@@ -30,7 +30,7 @@ name: Deploy Root (landing)
 
 on:
   push:
-    branches: ['claude/landing-page-merge-candidate-8sp0fv']
+    branches: ['claude/focused-knuth-f0oawl']
     paths:
       - 'index.html'
       - 'styles.css'
@@ -82,6 +82,10 @@ on:
       - 'packages/music/**'
       # static subsites still bundled under root (carve out as they encapsulate):
       - 'cluster/**'
+      # kith: community detection over a list or a handle's mutuals (cluster's sibling)
+      - 'kith/**'
+      # misfortune: the satirical infrastructure wheel
+      - 'misfortune/**'
       - 'density/**'
       - 'echo/**'
       - 'judge/**'

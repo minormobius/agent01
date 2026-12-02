@@ -12,10 +12,10 @@ the lab is [`packages/whetstone/`](../packages/whetstone/).
 | Surface | `mail` |
 | Endpoint | `mail.mino.mobi` (plain route, no custom-domain slot): the lab's API. Mail itself arrives through Email Routing, not HTTP |
 | Type | backend: Worker `mail`, one Durable Object per being (`Mailbox`, SQLite), `send_email` binding `EMAIL` |
-| Owning branch | `claude/agent-social-media-drlzxn` |
+| Owning branch | `claude/inspiring-clarke-c7l9ec` (taken 2026-11-28 with take-ownership.mjs from `claude/agent-social-media-drlzxn`, with the whole miniphim lab; `CLOCK_BRANCH` in wrangler.jsonc moved with it, so the clock and summons commit here) |
 | Deploy | `.github/workflows/deploy-mail.yml`: selftest, route DNS, deploy, sync secrets, check `/health`, then reconcile the Email Routing rules (`routing.mjs`) |
 | Secrets | `LAB_TOKEN` (from `MAIL_LAB_TOKEN`), `PRINCIPAL` (from `MAIL_PRINCIPAL`), `GH_TOKEN` (from `LAB_DISPATCH_TOKEN`, for the clock). All optional; see below |
-| Cron | `23 1,5,9,13,17,21 * * *`: the clock, every four hours (on in town-day.json since 2026-10-08); `*/2 * * * *`: the summon watcher (below) |
+| Cron | `23 1,5,9,13,17,21 * * *`: the clock, every four hours (on in town-day.json since 2026-10-08); `*/2 * * * *`: the summon watcher (below); `23 3 * * *`: the wakes and the studio day (`wakeTick`, CHOICE 11-23; town-day.json `wake`, from 2026-12-01) |
 
 **Why mino.mobi and not minomobi.com.** These addresses become account recovery addresses.
 `minomobi.com` carries the lab factory's generated sites and may be blocklisted for them, and

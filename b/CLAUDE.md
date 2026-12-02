@@ -15,7 +15,7 @@ Portal to every Bluesky tool here—feeds, network maps, account analysis, and t
 | Dir | `b/` |
 | Endpoint | `b.mino.mobi` |
 | Type | frontend |
-| Owning branch | `claude/orb-chapter-report` |
+| Owning branch | `claude/focused-knuth-f0oawl` (since 2026-11-23) |
 | Deploy | `.github/workflows/deploy-b.yml` |
 | Uses | — |
 | Provides | — |
@@ -848,9 +848,213 @@ the media mix in the validated five-slot categorical palette with counts in the
 legend, hover tooltips built with `textContent`, and the full artist list as a
 table.
 
+## days — the whole repo as a contribution chart
+
+`/days` streams an account's entire repo and draws one GitHub-shaped grid per
+year; clicking a day opens "who they were then". Added 2026-11-23.
+
+| file | what it is |
+|---|---|
+| `days/repoindex.js` | the download: every MST key counted into its day as it streams; posts decoded and kept; `dayRecords()` fetches one day of a collection; `tidAt()` |
+| `days/calendar.js` | pure: year grids, levels, streaks, cumulative totals, handle history, neighbours |
+| `days/app.js` | identity, the 6 h IndexedDB cache, the grid, the day view |
+| `days/days.selftest.mjs` | TIDs both ways, DST/leap/year boundaries, grid placement, levels, streaks, handle history, and the reader on a hand-built CAR (including palm's like trap) |
+
+**The whole calendar comes from KEYS.** Almost every rkey is a TID, the
+microsecond the record was minted, so each MST key is counted into its day the
+moment its node streams past and is then dropped. Only posts are decoded and
+kept. Measured on a 90 MB / 245k-record repo: 6.4 s, **149 MB peak heap**.
+Keeping a summary of every record (the first version) peaked at **623 MB**,
+a dead phone tab. Don't put the likes back in the index.
+
+**A day's likes, reposts and follows are fetched when the day is opened.**
+`listRecords` is ordered by rkey and a TID is a time, so `cursor=tidAt(endOfDay)`
+starts exactly at the end of that day and paging stops when a record falls
+before its start. Checked exact against the calendar on a 1,994-like day.
+
+**Who they were that day** is assembled honestly, and the page says which part is which:
+- the **handle that day** is real history, from `plc.directory/<did>/log/audit`
+  (nullified ops skipped, key rotations that keep the handle collapsed);
+- the **totals so far** count what the repo holds TODAY that was made by then:
+  deleted posts and undone likes are not in it;
+- the **avatar and name are today's**: a repo keeps only the current profile
+  record, so there is no past bio to show, and the page does not pretend.
+
+Two rules in `calendar.js` that are pinned by the selftest: colour levels are
+nearest-rank quartiles of the ACTIVE days, and **the busiest day is always the
+darkest square** (stated as a rule; with a handful of active days every
+quartile cut can land on the maximum). Days are the viewer's local calendar,
+walked with Date's own arithmetic so a DST change never skips or doubles one;
+the cache key includes the time zone for the same reason.
+
+Reuses palm's CAR primitives (`palm/car-stream.js`) and orbit's anchored post
+sniff (`orbit/repo-scan.js`): a fifth filter, not a fifth reader.
+
+**A day reads as a feed.** Its own posts are drawn instantly from the repo,
+then upgraded in place from `getPosts` (25 per call, parallel): avatar, images
+and galleries, video posters, link cards, quoted posts and counts, all through
+`thread/thread.js` `extractMedia` (one embed parser, the one that knows
+`app.bsky.embed.gallery`). Media is NOT stored in the index, on purpose: it
+would cost memory on every post to serve the few days anyone opens. The handle
+on each of the account's own cards is the one it had that day. A post the
+AppView will not return keeps the repo's text. Liked and reposted posts are the
+same cards. A reply carries **show the thread**, which fetches
+`getPostThread(depth 0, parentHeight 30)` and draws the parents root-first
+above it; a deleted or blocked parent is drawn as a gap, never skipped, since
+skipping would join two posts that were never adjacent. Video posters open the
+post on bsky.app (HLS plays natively only in Safari). Four headline tiles, no
+current streak.
+
+**Liked and reposted start folded** (a `<details>` per section, "liked · 62"):
+they are other people's posts, and a busy day holds hundreds, so scrolling the
+day's own posts must never run on into them unannounced. They are fetched on
+first open only (checked: zero like requests until opened, one on open, none on
+re-open). Followed stays open; it is a row of faces. A round **↑** button
+appears once you are a screen down and returns to the top.
+
+### Search — words and meaning, over the account's own posts
+
+Added 2026-11-24. The repo is already in memory, so search is free to add: a
+box above the grid, and the calendar re-lights to show **the days a thing came
+up**. Four tiles swap to posts matched / days / first said / peak day. Results
+are cards (hydrated 30 at a time) with the matched words marked; a result's
+date opens its day with that post outlined and centred, paging past `SHOW` if
+the hit is the 300th post of a busy day. `?q=` and `&sm=meaning` deep-link.
+
+| file | what it is |
+|---|---|
+| `days/search.js` | keyword: inverted index, BM25 (k1 1.2, b 0.75), AND, `"phrase"`, `-exclude`, the word being typed matches as a prefix (cap 64) |
+| `days/embed.js` | Model2Vec static embeddings: BERT WordPiece tokenizer, mean pool, int8 post vectors, top-k heap |
+| `days/search.worker.js` | both indexes in a module worker, so typing never waits on the main thread |
+| `days/model/` | `potion-base-8M` quantised to int8 rows with a per-row scale (7.7 MB) + vocab; `wordpiece.fixture.json` for parity |
+
+**Plain JS, not Rust/WASM — decided by measurement.** On `minormobius`
+(52,431 posts): keyword index 0.5 s, queries 0.1–30 ms; model load + embedding
+every post **1.5 s in Chromium**; a meaning query ~20 ms. WASM would add a
+toolchain and a staging step to shave a second off a one-time cost.
+
+**Static embeddings, no neural model at query time** (the operator's call; a
+transformer is the follow-on). Model2Vec is a lookup table: a text's vector is
+the mean of its tokens' rows. So meaning search finds *topic and vocabulary*
+neighbours, not paraphrase — "missing someone who died" surfaces "What am I
+missing". `potion-base-8M` was chosen over `potion-retrieval-32M` because
+they tied on this account's posts and it is a quarter the size.
+
+**The tokenizer is held to HuggingFace's.** The JS WordPiece matches the HF
+tokenizer on 52,431/52,431 real posts (checked offline) and on the 52 tricky
+cases in the fixture (accents, CJK, punctuation, >100-char words → [UNK]);
+embeddings agree to cosine ≥ 0.9997 after int8. `days.selftest.mjs` gates
+both, plus every keyword rule. Meaning lights the top 250 by cosine, counted
+per day; a query of nothing but unknown words says so rather than ranking noise.
+
+### Top posts — the whole history by what other people did with it
+
+Added 2026-11-27. **top posts**, next to the search box, lists every post by
+the interactions it drew: likes, reposts, replies and quotes, **each counting
+1** (o's rule). Chips switch to a single kind. The calendar re-lights by what
+each day's posts drew. Search results gain a **most interactions** sort.
+`?top=all|like|repost|reply|quote` deep-links.
+
+**The repo has no counts.** A post record holds only its own text, and every
+like, repost, reply or quote is someone else's record. So the counts come from
+the AppView via `getPosts`, 25 posts a call, newest first, 10 calls in
+flight, retrying 429s and 5xx with backoff. Measured on 52k posts:
+- ~75 calls/s from node, about **30 s** for 2,100 calls;
+- **~80 s** from the sandbox's proxied Chromium (the proxy, as o found);
+- then **cached per account for 6 h** (`<did>|eng2` in IndexedDB), so a
+  revisit is ready ~1 s after the repo.
+
+The list re-ranks live while counting, but only while the reader is on its
+first page; re-sorting under someone's thumb is rude. Posts the AppView will
+not return (deleted, taken down) are left out of the ranking, never counted
+as real zeros.
+
+**The AppView sometimes reports `quoteCount: -1`.** In the `Uint32Array`s
+`engage.js` keeps, that wrapped to 4,294,967,295 and made one post the best of
+all time. Counts are clamped at 0 on the way in, and the selftest plants a -1.
+The cache key was bumped to `eng2` so no poisoned local cache survives.
+
+| file | what it is |
+|---|---|
+| `days/engage.js` | pure: the count arrays, ranking, per-day sums, batches, the cache form |
+
+### Bingo — a card drawn from the whole history
+
+Added 2026-11-27. The **bingo** button by the search box deals a 5×5 card for
+the account. Half the squares are things they **say** far more than Bluesky
+does; half are **topics** they keep coming back to. The centre is the free
+space (their surest saying). Squares are daubed when posts from **today / this
+week / this month** hit them, and complete lines read BINGO. Tap a square for
+its posts: a saying runs as a real keyword search, a topic lists its cluster
+with the post nearest the centre first. `?bingo=<seed>` reproduces a card, and
+**new card** re-deals in ~0.3 s. The PNG copies with alt text using o's
+clipboard rule: `image/png` + `text/html`, and **no `text/plain`**.
+
+| file | what it is |
+|---|---|
+| `days/bingo.js` | pure: terms, log-odds sayings, SIF content vectors, spherical k-means, topic naming, the deal, lines |
+| `days/bingo-bg.txt` | the background: document frequencies from ~390k English firehose posts (1.4 MB, 0.5 MB gzipped, fetched only when a card is opened). `.txt` on purpose: Cloudflare compresses text/plain, and served the `.tsv` it started as at full size |
+| `days/build-bingo-bg.mjs` | rebuilds it from Jetstream (node, network, by hand) |
+
+**SAYS: weighted log-odds against the firehose.** A term is scored with
+Monroe, Colaresi & Quinn's informative-Dirichlet log-odds z, then ranked by
+z × log(ratio). z alone ranks by certainty, which crowns merely frequent
+words; the ratio rewards the signature. A term must be a habit, not a burst:
+its post and day floors scale with history size (`floors()`), so 50k posts
+need 12 distinct days and dril's 727 need 3. Bigrams never cross punctuation,
+and a bigram with a function word in it is glue ("yes i"), not a phrase. A
+phrase absorbs its own words when most of their uses are inside it. A term too
+rare to be in the background has only a floor for a ratio, so its square says
+**rare elsewhere**, not ×833.
+
+**The background is aggregate and thresholded.** It keeps a term only if 5
+different authors (8 for a phrase) used it in the sample. Exact duplicate
+texts are dropped and each author counts at most 5 times per term, so a bot
+cannot make a word "ordinary". Nothing one person said ships. The selftest
+checks that the header states the author floor.
+
+**ON: topics need their own vectors, and that was the lesson.** Clustering
+Model2Vec's own sentence vectors gave clusters of *register*, not subject:
+"maybe", "yes", "ooh". On a 20-word post the plain mean is mostly chatter.
+Fixed in two steps, both from SIF (Arora, Liang & Ma 2017):
+- each word is weighted a/(a+p(w)), with p taken from the same background, so
+  "the" weighs 0.003 and "earthsea" 1;
+- the top **uncentred** singular direction is projected out. It must be
+  uncentred: centring first removes the top *principal* component, which on an
+  account with three subjects is the axis separating two of them. The selftest
+  plants exactly that case and failed until this was right.
+
+Spherical k-means (k-means++, K up to 64 and ~40 posts per cluster at least)
+fits on a 6k sample over the leading 96 dimensions. Model2Vec's dimensions come
+out of a PCA, so they are ordered by variance. Centroids are then recomputed at
+full width from the members. Clusters seen on too few days are dropped.
+
+**A centroid is not a word, so a topic is named twice.** The *label* is a word
+the cluster's own posts use: concentrated there (lift ≥ 2 over the account),
+rare on Bluesky (SIF weight ≥ 0.12, so "into" can't win), and nearest the
+centroid in the model's token space. The *example* is the medoid, the real
+post nearest the centroid, which leads the list when the square is tapped. A
+topic may not take a name that is (part of) any saying, so a "gotta" cluster
+is how they talk, not what about. It also may not take a name that means a
+better-visited topic's name (word cosine ≥ 0.45: "divine" after "god").
+
+**Measured** (node; Chromium is similar):
+- 52k posts: sayings 1.2 s, content vectors 1.4 s, topics 2.1 s. That is ~5 s
+  for the first card in the browser while the meaning index loads alongside.
+- A re-deal: 0.3 s.
+- jay.bsky.team (40k records): 1.4 s.
+- dril (727 records): 0.35 s.
+
+A thin history pads with **blank** squares and says so. Blanks are never
+daubed; only the centre is free.
+
+Known soft spot: a big reply-chatter cluster can still be named for its
+rarest chat word ("thx", "uhhh" on a developer's card). That is arguably a fair
+bingo square, but it is the place to look first if the topics read wrong.
+
 ## Deploying
 
-Pushes to `claude/orb-chapter-report` that touch this surface's paths trigger [`.github/workflows/deploy-b.yml`](../.github/workflows/deploy-b.yml).
+Pushes to `claude/focused-knuth-f0oawl` that touch this surface's paths trigger [`.github/workflows/deploy-b.yml`](../.github/workflows/deploy-b.yml).
 The sandbox cannot reach Cloudflare — **push to a trigger branch, don't `wrangler deploy` locally**.
 Read [`docs/DEPLOYS.md`](../docs/DEPLOYS.md) first, especially the golden rule:
 the `wrangler.jsonc` `name` must be the worker that owns the live custom domain,
@@ -858,6 +1062,11 @@ or the deploy goes green while the site never changes.
 
 ⚠️ **`main` does NOT deploy this surface.** The workflow lists exactly one
 branch and main is not it. This line used to claim otherwise.
+
+**It changed hands on 2026-11-23**, from `claude/orb-chapter-report` to
+`claude/focused-knuth-f0oawl`, which brought `/days`. Checked against the commit
+behind the last green `deploy-b` (run #69, `4d3f775c`), not just the branch
+tip: no difference anywhere under `b/`, so nothing the live site ships is lost.
 
 **It changed hands on 2026-10-08**, from `claude/mutual-closeness-game-earzue`
 to `claude/orb-chapter-report`, which brought `/obit`. Done with

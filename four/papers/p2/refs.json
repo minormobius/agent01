@@ -1,0 +1,189 @@
+{
+ "about": "Paper 2's sources. status: read = the claim the text takes from it was checked in the source itself; index = the bibliographic record checked (Crossref), the content not; secondary = checked only as another source cites it. Each says what the text uses it for. refs-crossref.mjs caches each DOI's Crossref record (CSL JSON) in data/crossref.json; build.mjs makes draft/references.json from both.",
+ "refs": [
+  {
+   "key": "thompson1977",
+   "doi": "10.1016/0375-9474(77)90007-0",
+   "status": "index",
+   "for": "the Minnesota nucleon force (its parameters, as atom/js/nuclear.js MN carries them)"
+  },
+  {
+   "key": "fermi1934",
+   "doi": "10.1007/BF01351864",
+   "status": "index",
+   "for": "the contact theory of beta decay",
+   "csl": {
+    "title": "Versuch einer Theorie der β-Strahlen. I"
+   }
+  },
+  {
+   "key": "brink1966",
+   "doi": null,
+   "status": "secondary",
+   "for": "the alpha-cluster (Bloch-Brink) wave function",
+   "via": "freer2018 (its reference Brink 1966a)",
+   "csl": {
+    "type": "paper-conference",
+    "title": "Alpha cluster model",
+    "author": [
+     {
+      "family": "Brink",
+      "given": "D. M."
+     }
+    ],
+    "container-title": "Proceedings of the International School of Physics “Enrico Fermi”, Course 36 (Varenna)",
+    "page": "247",
+    "issued": {
+     "date-parts": [
+      [
+       1966
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "hill1953",
+   "doi": "10.1103/PhysRev.89.1102",
+   "status": "index",
+   "for": "the generator-coordinate (Hill-Wheeler) method"
+  },
+  {
+   "key": "freer2018",
+   "doi": "10.1103/RevModPhys.90.035004",
+   "status": "read",
+   "for": "the review of microscopic clustering; Brink 1966's reference, checked in its bibliography (arXiv:1705.06192)"
+  },
+  {
+   "key": "cyburt2010",
+   "doi": "10.1088/0067-0049/189/1/240",
+   "status": "index",
+   "for": "the REACLIB rate library",
+   "csl": {
+    "title": "The JINA REACLIB database: its recent updates and impact on type-I X-ray bursts"
+   }
+  },
+  {
+   "key": "smith2023",
+   "doi": "10.3847/1538-4357/acbaff",
+   "status": "index",
+   "for": "pynucastro, whose REACLIB snapshot (reaclib_default2_20250330) the network reads"
+  },
+  {
+   "key": "wang2021",
+   "doi": "10.1088/1674-1137/abddaf",
+   "status": "read",
+   "for": "AME2020 masses: all 30 binding energies the mass check uses, checked to 2 keV against the AMDC's mass_1.mas20"
+  },
+  {
+   "key": "adelberger2011",
+   "doi": "10.1103/RevModPhys.83.195",
+   "status": "read",
+   "for": "S11(0) = 4.01(1 ± 0.009) × 10^-25 MeV b and Λ² = 7.035 (arXiv:1004.2318, checked in the text)",
+   "csl": {
+    "title": "Solar fusion cross sections. II. The pp chain and CNO cycles"
+   }
+  },
+  {
+   "key": "aver2015",
+   "doi": "10.1088/1475-7516/2015/07/011",
+   "status": "read",
+   "for": "Y_p = 0.2449 ± 0.0040 (arXiv:1503.08146)"
+  },
+  {
+   "key": "vinyoles2017",
+   "doi": "10.3847/1538-4357/835/2/202",
+   "status": "read",
+   "for": "the Sun's pp and pep neutrino fluxes, 5.98 × 10^10 and 1.44 × 10^8 cm^-2 s^-1 (table 6, arXiv:1611.09867): pep/pp = 0.24%; and the B16-GS98 centre Y_C 0.6328, Z_C 0.0200 (table 4, arXiv:1611.09867v4), so X_C 0.347"
+  },
+  {
+   "key": "pdg2024",
+   "doi": "10.1103/PhysRevD.110.030001",
+   "status": "read",
+   "for": "the neutron's mean life, 878.4 ± 0.5 s (the 2024 baryon summary table; 879.4 ± 0.6 in 2020)",
+   "csl": {
+    "author": [
+     {
+      "literal": "Particle Data Group"
+     }
+    ],
+    "page": "030001"
+   }
+  },
+  {
+   "key": "pols2026",
+   "doi": null,
+   "status": "read",
+   "for": "temperature exponents ε_pp ∝ T⁴ and ε_CNO ∝ T¹⁸, the CNO exponent 23 → 13 for T₇ 1–5 (§6.4.1, eq. 6.51); zero-age stars have a convective core for M > 1.2 M☉ (§9.2.2). Read in the chapter PDFs (chapter5-6.pdf, chapter9-11.pdf). The notes carry no date; the key's year is when they were read, and the entry prints n.d. with that access date.",
+   "csl": {
+    "type": "report",
+    "title": "Stellar structure and evolution",
+    "author": [
+     {
+      "family": "Pols",
+      "given": "Onno"
+     }
+    ],
+    "publisher": "Utrecht University (MSc lecture notes)",
+    "URL": "https://www.astro.ru.nl/~onnop/education/stev_utrecht_notes/",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       11,
+       14
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "key": "bahcall2001",
+   "doi": "10.1086/321493",
+   "status": "read",
+   "for": "the standard solar model through time (BP2000): L(t)/L☉ and R(t)/R☉ (tables 2 and 1), X_c 0.708 → 0.340 → 0.145 → 0.008 at 0, 4.57, 6.5 and 8 Gyr (§III.4), the present centre Tc 15.696 MK, ρc 152.7 g/cm³, Y_init 0.2735, Z_init 0.0188 (table 5); read in the arXiv HTML of astro-ph/0010346v2, tables parsed from it by script (data/ssm-ref.json)"
+  },
+  {
+   "key": "jcd1996",
+   "doi": "10.1126/science.272.5266.1286",
+   "status": "index",
+   "for": "Model S, the present Sun used as a profile (centre, X(q), ε, κ): taken from the authors model file fgong.l5bi.d.15c (users-phys.au.dk/jcd/solar_models/) and its format notes, not from the paper (data/modelS.json)"
+  },
+  {
+   "key": "iglesias1996",
+   "doi": "10.1086/177381",
+   "status": "index",
+   "for": "OPAL's Rosseland mean opacities, as distributed by MESA (a09 tables, Asplund 2009 mixture), used as our world's measured opacity (atom/js/opaldata.js)"
+  },
+  {
+   "key": "ferguson2005",
+   "doi": "10.1086/428642",
+   "status": "index",
+   "for": "the low-temperature opacities below log T 3.75 (MESA's lowT_fa05_a09p tables)"
+  },
+  {
+   "key": "asplund2009",
+   "doi": "10.1146/annurev.astro.46.060407.145222",
+   "status": "read",
+   "for": "the solar mixture: of the OPAL tables, of the book's metal opacity (fusion/tools/ions3.mjs, whose 15 values from memory match table 1 exactly, checked 2026-11-22), and our side of four/abundance/ (fusion/tools/solar.mjs reads table 1 from the paper's LaTeX source, arXiv:0909.0948, and reproduces its present-day Z = 0.0134)"
+  },
+  {
+   "key": "choi2016",
+   "doi": "10.3847/0004-637X/823/2/102",
+   "status": "index",
+   "for": "MIST v1.2 tracks, the published yardstick (data/mist.json, data/mist-m4.json)"
+  },
+  {
+   "key": "dotter2016",
+   "doi": "10.3847/0067-0049/222/1/8",
+   "status": "index",
+   "for": "MIST's equivalent evolutionary points (EEP 202 to 454, the main sequence)"
+  },
+  {
+   "key": "paxton2011",
+   "doi": "10.1088/0067-0049/192/1/3",
+   "status": "index",
+   "for": "MESA, whose kap_data distribution of OPAL and Ferguson tables we read"
+  }
+ ]
+}
