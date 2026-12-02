@@ -279,7 +279,24 @@ const RPC_SCOPES = [
   'app.bsky.feed.getFeedSkeleton?aud=*',
 ];
 
+// Space scopes (atproto Spaces, public beta 2026-12-01): `space:<type>?…`.
+// Grants on permissioned data, by space type. Each names its collections
+// explicitly: a bare `space:<type>` only gets its collections by resolving the
+// type's published lexicon, and a type nobody published would grant no write
+// targets at all. Written in the canonical form @atproto/oauth-scopes prints
+// (collections sorted, default actions omitted), because the authorization
+// server compares these strings exactly. Ceiling only: NOT in UNIFIED_SCOPE,
+// so a site that asks for no scope never sees a Spaces line on its consent.
+//   club.mino.mobi — a member writes book/note/progress into any club space
+//   (authority=*), and the host creates its own club and manages members
+//   (manage=create,update on its own spaces).
+const SPACE_SCOPES = [
+  'com.minomobi.club.space?authority=*&collection=com.minomobi.club.book&collection=com.minomobi.club.note&collection=com.minomobi.club.progress',
+  'com.minomobi.club.space?manage=create&manage=update',
+];
+
 const repoTokens = WRITE_COLLECTIONS.map((c) => `repo:${c}`);
+const spaceTokens = SPACE_SCOPES.map((s) => `space:${s}`);
 const blobTokens = BLOB_TYPES.map((m) => `blob:${m}`);
 const rpcTokens = RPC_SCOPES.map((m) => `rpc:${m}`);
 
@@ -290,4 +307,4 @@ export const UNIFIED_SCOPE = ['atproto', ...repoTokens, ...blobTokens, ...rpcTok
  * Ceiling declared in client-metadata.json. UNIFIED_SCOPE plus transition:generic
  * for the grandfathered sites (fluoddity, mmo) that still request it explicitly.
  */
-export const METADATA_SCOPE = ['atproto', 'transition:generic', ...repoTokens, ...blobTokens, ...rpcTokens].join(' ');
+export const METADATA_SCOPE = ['atproto', 'transition:generic', ...repoTokens, ...blobTokens, ...rpcTokens, ...spaceTokens].join(' ');
