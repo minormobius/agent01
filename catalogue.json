@@ -259,6 +259,51 @@
       "d": "Find your tightest circle. The largest group of your follows who all mutually follow each other."
     },
     {
+      "n": "kith",
+      "u": "https://mino.mobi/kith/",
+      "c": "bluesky",
+      "k": 10,
+      "a": "hot",
+      "t": "2026-11-13",
+      "b": "2026-11-13",
+      "p": "cluster",
+      "surface": "root",
+      "d": "The communities inside a crowd. Give it a Bluesky list or a handle's mutuals; it finds the groups, measures how tight each is against a random graph, shows how the confederation splits as you ask for finer resolution, and names the people who bridge them."
+    },
+    {
+      "n": "o",
+      "u": "https://o.mino.mobi/",
+      "c": "bluesky",
+      "k": 10,
+      "a": "hot",
+      "t": "2026-11-23",
+      "b": "2026-11-23",
+      "surface": "o",
+      "d": "Your Bluesky circle. Handle in, circle out: you in the middle, your closest 24 in two rings, ranked by every like, repost, reply and quote between you over 20 days. No sign-in, no app password, nothing stored; a shareable card with the numbers behind it."
+    },
+    {
+      "n": "club",
+      "u": "https://club.mino.mobi/",
+      "c": "bluesky",
+      "k": 6,
+      "a": "hot",
+      "t": "2026-12-01",
+      "b": "2026-12-01",
+      "surface": "club",
+      "d": "A book club on Bluesky. The host sets the book, members move their chapter and post notes, and notes stay hidden until you have read that far. Everything lives in members' own repos; the site stores nothing."
+    },
+    {
+      "n": "wheel of misfortune",
+      "u": "https://mino.mobi/misfortune/",
+      "c": "games",
+      "k": 10,
+      "a": "hot",
+      "t": "2026-11-18",
+      "b": "2026-11-18",
+      "surface": "root",
+      "d": "The game show for the end times. Spin a giant glittering wheel of critical-infrastructure misfortune: the red wedges already happened this month (dated and sourced), the rest are jokes. Pegs ping, the needle flaps, and you get a shareable card of your postmodern horror."
+    },
+    {
       "n": "wild",
       "u": "https://mino.mobi/wild/",
       "c": "bluesky",
@@ -552,6 +597,18 @@
       "b": "2026-06-07",
       "p": "atmosphere",
       "surface": "b"
+    },
+    {
+      "n": "days",
+      "u": "https://b.mino.mobi/days/",
+      "c": "bluesky",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-11-23",
+      "b": "2026-11-23",
+      "p": "atmosphere",
+      "surface": "b",
+      "d": "Every day of a Bluesky account as a contribution chart, built from its whole repository. Click any day to see who they were then: their handle that day, their totals so far, and what they posted, liked, reposted and followed."
     },
     {
       "n": "gc",
