@@ -5736,6 +5736,198 @@
       ]
     },
     {
+      "n": "ana",
+      "u": "https://ana.mino.mobi/",
+      "c": "data",
+      "k": 3,
+      "a": "hot",
+      "t": "2026-11-12",
+      "b": "2026-11-12",
+      "surface": "ana",
+      "d": "Four-dimensional widgets. Ana and kata are Hinton's words for the two ways along the fourth direction of space; this is a shelf of small instruments for looking that way, each a single object or idea in four dimensions that you turn, slice and read numbers off, with its 2D and 3D versions beside it to calibrate your eye. Each widget's mathematics is held to the page's claims by a selftest. First, the Hilbert curve on the unit tesseract.",
+      "tags": [
+        "canvas",
+        "math",
+        "index"
+      ]
+    },
+    {
+      "n": "ana-hilbert",
+      "u": "https://ana.mino.mobi/hilbert/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-12",
+      "b": "2026-11-12",
+      "p": "ana",
+      "surface": "ana",
+      "d": "The Hilbert curve on the unit tesseract: one unbroken path through every cell of a 4D grid, each step to a face-neighbour, sixteen turned copies of the order below at every order, up to a million cells, drawn as hypertubes you can thicken. See its shadow (w folded in by perspective, as shaded tubes), or ray-trace your 3D slice through the hypertubes and watch them cut into capsules and blobs; twist the slice into w with the pad and move it ana and kata with the lever, kata's controls. Scrub along the path to read each cell's index as base-16 digits. Skilling's construction; selftested, the slice's walk against brute force.",
+      "tags": [
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "ana-mandelbract",
+      "u": "https://ana.mino.mobi/mandelbract/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-12",
+      "b": "2026-11-12",
+      "p": "ana",
+      "surface": "ana",
+      "d": "The Mandelbrot set in four dimensions, four ways, since no 4D number system does what the complex numbers do: the (c, z₀) space, where the Mandelbrot set and every Julia set are perpendicular planes of one object and twisting your slice turns one into the other; the bicomplex set, which falls apart into the Mandelbrot set times itself; the quaternion set, the Mandelbrot set spun round its axis; and the hyperbulb, the Mandelbulb's trick a dimension up. Your 3D slice sphere-traced on each set's distance estimate, or the 2D plane through it, cut open, twisted with kata's pad and lever, double-tap to fly in. Selftested, each set against its claim.",
+      "tags": [
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "ana-habitat",
+      "u": "https://ana.mino.mobi/habitat/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-12",
+      "b": "2026-11-12",
+      "p": "ana",
+      "surface": "ana",
+      "d": "A space station for four-dimensional people: a hollow 3-sphere spun at equal rates in two planes, which gives every square metre of its floor the same spin gravity, straight down, with no axis and no poles (impossible in 3D). Walk its inside in first person through your 3D slice, with the land rising all round you and the Hopf circles the floor travels along painted as roads. Drop and throw balls on exact trajectories: drops land against the spin as in a cylinder, throws across the spin swerve the same way in every direction and can curve out of your slice into w. Its hull carries a third of a cylinder's stress. Then ride its roads on a bike: heavier with the spin, weightless against it at the floor's speed, and dead straight across it a 27° lean all the way round, which you can turn into w so the world stays level while you lean into a direction you can't see. Tracks are laid on their driest line, bridged where they can't dodge the lakes, with kerbs teal on the ana side and pink on the kata side; lettered landmark towers and a minimap of the whole floor as a ball you spin. On four's pinned 4D physics; selftested.",
+      "tags": [
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "ana-moonlet",
+      "u": "https://ana.mino.mobi/moonlet/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-14",
+      "b": "2026-11-14",
+      "p": "ana",
+      "surface": "ana",
+      "d": "A bicycle on the outside of a tiny 4D moon: a 4-ball of rock 100 m in radius, with hills, whose surface is a closed three-dimensional world (a 3-sphere), held only by its own microgravity, 0.5 m/s² on four's pinned law. The ride is a force simulation summed every step: gravity, a cold-gas rocket whose mass flow gives Tsiolkovsky's Δv, the ground's normal force solved from the contact and the surface's curvature (so it lets go of you over a crest, or at the 7.07 m/s orbital speed, with no rule saying when), and tyres inside their friction circle; in the air only reaction wheels turn you. A slalom of ten gates set right, ana, left and kata of the course: on a 3D ground a gate is a ring of posts, and your slice cuts it at two, coloured teal ana and pink kata of its centre to steer by. Force arrows on the bike, a forecast of every flight and where it lands, an autopilot that circularizes orbits. Its roads are tubes forming the Hopf link and a trefoil knot, linked on its 3D surface (Gauss's linking integral measures −1, −3, −2) though nothing can be knotted in the 4D space it floats in; two moons orbit in completely orthogonal planes. Ray-traced in your 3D slice with a 4D sun and shadows; 50 selftested claims.",
+      "tags": [
+        "webgl",
+        "math"
+      ]
+    },
+    {
+      "n": "ana-johnson",
+      "u": "https://ana.mino.mobi/johnson/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-16",
+      "b": "2026-11-16",
+      "p": "ana",
+      "surface": "ana",
+      "d": "The 92 Johnson solids, the convex polyhedra with regular faces that aren't uniform, each spun and zoomed with faces coloured by polygon, its family, volume and circumsphere; the coordinates (from David McCooey's Visual Polyhedra) checked from scratch by a convex hull, regular faces to 3·10⁻¹² and closed-form volumes. All 92 seated at once, in miniature, on the 92 faces of the snub dodecahedron (no Johnson solid has more than 62): the 12 gyrate and diminished rhombicosidodecahedra on its pentagons, every other family on one connected patch of triangles; tap a seat and its solid flies out and turns. Then the idea in four dimensions, where it splits: every cell regular (the Blind polytopes) or every 2D face regular (the unclassified CRF polychora). Prisms over any of the 92, pyramids and bipyramids over the five that allow them, the 5-cell, 16-cell, icosahedral pyramid, 600-cell and snub 24-cell, seen as a 3D slice tinted teal and rose by how each cell leans into w, or as a shadow, with CAD⁴'s twist pad and ana/kata lever. And an atlas of the 600-cell's diminishings: cut vertices off one by one (each turns 20 tetrahedra into an icosahedron), offered only the genuinely different next cuts under its 14,400 symmetries, with the census by number of cuts recomputed from scratch by Burnside's lemma (it sums to the published 314,248,344; most at 13 cuts; the snub 24-cell the only one with 24).",
+      "tags": [
+        "webgl",
+        "math"
+      ]
+    },
+    {
+      "n": "ana-fold",
+      "u": "https://ana.mino.mobi/fold/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-16",
+      "b": "2026-11-16",
+      "p": "ana",
+      "surface": "ana",
+      "d": "Origami one dimension up. The tesseract's eight cubes, hinged along shared squares, lie flat in our space as a net and fold back up through the fourth dimension: all 82,944 choices of 7 hinges (the spanning trees of K₂,₂,₂,₂) unfold without overlap into 261 different nets, Turney's count (455 counting mirror images apart), Dalí's Corpus Hypercubus among them. Pick any and fold it, each cube turning a quarter turn about the plane of its hinge square: in the shadow the cubes swing out into w and close into the tesseract's cube in a cube; in the slice a cube leaves our space through its hinge square at once. The 24-cell too, which unlike the tesseract has unfoldings that collide: fold the overlapping one found by search and watch the two octahedra that share space pull apart into w, or draw random unfoldings and count how often they collide. The duoprisms, a p-gon times a q-gon for p and q from 3 to 12: two linked rings of prisms, every unfolding a net for the small ones, some overlapping from 6,6 up. The grand antiprism (Conway and Guy, 1965), the one convex uniform polytope that no kaleidoscope of mirrors can build: 320 cells, two linked rings of ten pentagonal antiprisms with 300 tetrahedra between, built from the 600-cell; its winding unfoldings overlap, its bushy ones are nets. Fold any of them all at once and cells cross mid-fold; ring by ring they don't, in every case sampled. And the mirror fold: half a turn in a plane containing w lands the snub dodecahedron, or one of the five chiral Johnson solids J44–J48, on its own mirror image, which no rotation in 3D can do. Exact motions, rigid and hinged, checked by a selftest.",
+      "tags": [
+        "webgl",
+        "math"
+      ]
+    },
+    {
+      "n": "ana-prism",
+      "u": "https://ana.mino.mobi/prism/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-19",
+      "b": "2026-11-19",
+      "p": "ana",
+      "surface": "ana",
+      "d": "Light puzzles in four dimensions. Turn 4D prisms (a triangle times a square, bending light only in the triangle's plane) and mirrors to steer a beam ana and kata: bend it into w to reach a target off in w, send it over a wall that fills our space from edge to edge, split white light into a rainbow that runs along w so no single slice shows all three colours, and turn a corner in two planes. Real ray optics: Snell's law in vector form (the same in any dimension), total internal reflection, mirrors, dispersion in a dense flint glass. In the shadow every beam shows whole; in the slice a beam is a spark where it pierces our space, ringed by which way it's heading. A selftest holds Snell's law on random rays in 4D, the prism's least deviation, and every level solvable.",
+      "tags": [
+        "webgl",
+        "math"
+      ]
+    },
+    {
+      "n": "ana-coin",
+      "u": "https://ana.mino.mobi/coin/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-20",
+      "b": "2026-11-20",
+      "p": "ana",
+      "surface": "ana",
+      "d": "The one-sided coin, after Alpha's note on the Möbius-coin thread. A coin is a squashed sphere; glue every point to the one straight through the centre and it becomes the real projective plane: closed, no edge, one side, heads is tails half-turned (the R on heads reads upside down and mirrored from below). Slide the gluing in 4D, where (x² − y², 2xy, 2xz, 2yz) takes each point and its opposite to one place and no others, so the surface never crosses itself; turn it through w and watch its shadow cross itself instead; walk pole to pole and come home in half the distance, mirrored; flip it and get heads every time, entropy 0 bits. A selftest checks the gluing, the inverse, the smoothness and the walk.",
+      "tags": [
+        "webgl",
+        "math"
+      ]
+    },
+    {
+      "n": "ana-chora",
+      "u": "https://ana.mino.mobi/chora/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-20",
+      "b": "2026-11-20",
+      "p": "ana",
+      "surface": "ana",
+      "d": "Jeffrey Ventrella's particle-hedra (Bridges 2024), ported and run one dimension up. Particles pulled toward a centre and pushing each other apart settle into polyhedra: 4 a tetrahedron, 6 an octahedron, 12 an icosahedron, but 8 not a cube. Tiers of particles with one-sided pushes build duals and Archimedean solids, including the paper's Figure 8 run with its own numbers. In 4D: 5 particles make the 5-cell, 8 the 16-cell, 120 the 600-cell; 16 do not make a tesseract, but on a 16-cell seed they do, and the two tiers on one sphere are the 24-cell. A swarm of 24 usually stops just short of the 24-cell; shake it and it finds it. Live simulation, shadow or slice, each tier identified as it settles, every claim held by a selftest.",
+      "tags": [
+        "webgl",
+        "math"
+      ]
+    },
+    {
+      "n": "ana-fly",
+      "u": "https://ana.mino.mobi/fly/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-25",
+      "b": "2026-11-25",
+      "p": "ana",
+      "surface": "ana",
+      "d": "Fly round a four-dimensional planet, in the vein of the studio's colour cycle. Its ground is a 3-sphere 8 km round: fly straight any way and you are home in 8 km. You see the slice through you that holds forward, right and up, a small curved planet drawn in Voxel Space as Comanche drew its hills, lit by a 4D sun with a night side; you turn ana and kata as well as left and right. Two cities stand on it. One is laid out by a four-dimensional planner: streets are sheets, blocks are cubes of eight plots, and the town is a ball round its core with towers in the middle, so its plots average 206 m from the core where the same plots laid flat would average 539 m (storeys and the height cap from BRUT⁴). The other, for contrast, is one of the studio's flat plans (packages/morph) copied in layers across w: a city along its plan, a row of slabs across it. Ghost skylines show the land 150 m ana and kata of you; a map lays the ground round you flat; beacons hang off in w and show only as the slice of them you are in. A selftest holds the curved renderer to a finely marched ray.",
+      "tags": [
+        "webgl",
+        "math"
+      ]
+    },
+    {
+      "n": "hyperball",
+      "u": "https://hyperball.mino.mobi/",
+      "c": "games",
+      "k": 3,
+      "a": "hot",
+      "t": "2026-11-12",
+      "b": "2026-11-12",
+      "surface": "hyperball",
+      "d": "Bike-ball in four dimensions, 2v2 against bots by default (1v1, 3v3 and solo practice too). Ride a 4D bicycle round the inside of a hollow 3-sphere (its floor a whole three-dimensional world), jump and boost, and knock a ball into a spherinder goal at the far pole. Chasing a ball in four dimensions is hard, so ball lock turns your 3D slice to hold it (a single point is always in some slice through you), and a path painted on the floor runs to where you'll meet it, its kerbs teal on the ana side and pink on the kata side. Arcade gravity or true spin with Coriolis. Vaporwave arena, neon grid, a striped sun at the centre.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
+    },
+    {
       "n": "four-table",
       "u": "https://four.mino.mobi/table/",
       "c": "data",
