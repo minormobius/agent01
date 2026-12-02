@@ -1,0 +1,25 @@
+# Not part of the site: instructions for whoever works on this surface, and the tests behind the pages.
+# assets.directory is this dir, so without these lines they'd be served.
+CLAUDE.md
+test/
+*/test/
+wrangler.jsonc
+papers/*/test/
+# wire4's study scripts and the nonlinear runs' raw states (the page reads only data/mode-*, data/flow-*)
+wire4/*.py
+wire4/*.mjs
+wire4/data/nl-*
+wire4/data/scan-*
+wire4/data/thresholds.txt
+wire4/data/sec-*
+wire4/data/shear-*
+wire4/data/tube-*
+wire4/data/heat-*
+wire4/data/anem*
+wire4/data/nu-*
+wire4/data/ribbon-*
+wire4/data/strip-*
+wire4/data/alt.json
+wire4/data/stab-*
+wire4/data/first-*
+papers/w1/*.py

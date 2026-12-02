@@ -63,7 +63,7 @@ window.SPEC_CURATED = {
     moji: 'reference', uni: 'reference', unit: 'reference', fix: 'reference',
     atlas: 'science',
     read: 'reading', rite: 'reading', chat: 'reading', tape: 'reading', judgment: 'reading',
-    math: 'math', 'ai-edu': 'math', ns: 'math', proofs: 'math', henderhead: 'math', four: 'math', ana: 'math', hyperball: 'games',
+    math: 'math', 'ai-edu': 'math', ns: 'math', proofs: 'math', henderhead: 'math', four: 'math', ana: 'math', hyperball: 'games', kata: 'games',
     cell: 'science',
   },
 

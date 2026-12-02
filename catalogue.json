@@ -6877,6 +6877,380 @@
       "tags": [
         "map"
       ]
+    },
+    {
+      "n": "kata",
+      "u": "https://kata.mino.mobi/",
+      "c": "games",
+      "k": 3,
+      "a": "hot",
+      "t": "2026-10-31",
+      "b": "2026-10-31",
+      "surface": "kata",
+      "d": "Four dimensions, ridden. A bicycle squeezes the world down a dimension: forward in one direction, turning in one plane, steering by leaning. In four dimensions a line has two directions across it, so a bicycle's lean has a direction as well as a size, and nothing in gravity picks it. Vehicles you pilot through a 4D world, starting with the track, then a tricycle you balance in w alone, then the bicycle.",
+      "tags": [
+        "games",
+        "canvas",
+        "math",
+        "index"
+      ]
+    },
+    {
+      "n": "kata-lean",
+      "u": "https://kata.mino.mobi/lean/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-10-31",
+      "b": "2026-10-31",
+      "p": "kata",
+      "surface": "kata",
+      "d": "A track in four dimensions, walked in first person: a curve made wide in both directions across it, a tube of tarmac marked out on the flat floor of a closed basin you can't climb out of. Its bends turn partly into w, and the plane of each bend turns as you go round, a torsion no road on our ground has. The readout splits the bend between your slice and the direction you can't see, and a map you turn shows the whole ground in x, z and w with the track at its true thickness. Selftested, including a flood proving the basin is closed.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-tailspin",
+      "u": "https://kata.mino.mobi/tailspin/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-01",
+      "b": "2026-11-01",
+      "p": "kata",
+      "surface": "kata",
+      "d": "The Cheshire cat rides a bicycle through four dimensions, and ten levels teach you to lean into w. The stick is the lean: right turns right, up leans ana, down kata, into the direction you can't see, and the kerbs turn teal or rose where the track leaves your slice. Each level is ridden first by an oracle with a reaction delay, and scored out of 10 for timing, out-of-plane bending, twist and lean, every level harder than the last; made courses for any seed, and today's.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-fallline",
+      "u": "https://kata.mino.mobi/fallline/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-01",
+      "b": "2026-11-01",
+      "p": "kata",
+      "surface": "kata",
+      "d": "Mountain biking in four dimensions: the Cheshire cat rides down a hill whose ground runs in x, z and w, on marked trails benched into the slope, its speed set by the grade and its lean by your stick. From the fourth of eight hills there is more than one way to the bottom; an oracle rides every way down, par is its quickest, and each hill is scored out of 10 for timing, out-of-plane bending, lean and speed. Made hills for any seed; the ground painted with Kelvin's foam in 4D or the tesseract grid.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-wake",
+      "u": "https://kata.mino.mobi/wake/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-01",
+      "b": "2026-11-01",
+      "p": "kata",
+      "surface": "kata",
+      "d": "A boat on a four-dimensional lake, helmed by the Cheshire cat. The stick is the rudder and a turn can go ana as easily as right; a boat heels two ways, so its righting is a 2×2 matrix: three hulls in a triangle are steady every way, a catamaran is tender in w, and an ordinary one-hulled boat capsizes at once. Kelvin's 19.47° wake becomes a cone your slice cuts. Eight courses round buoys and islands, each ridden by an oracle for par and a difficulty out of 10; made courses for any seed.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-wavelab",
+      "u": "https://kata.mino.mobi/wavelab/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-01",
+      "b": "2026-11-01",
+      "p": "kata",
+      "surface": "kata",
+      "d": "Water waves in four dimensions, solved exactly: every plane wave on a 3D water surface turned at its own frequency (the same ω² = g k tanh(k h) as ours), an inverse 3D FFT each frame. Two views: the water in your slice, and the whole 3D surface with your slice through it. A pebble's ring is a sphere and fades faster than ours; one dropped out of your slice appears from nowhere; in shallow water the pulse leaves flat water behind it (Huygens' principle); swell from ana looks too fast for its length; and the standing waves of a round pond are the orbitals.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-orbital",
+      "u": "https://kata.mino.mobi/orbital/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-02",
+      "b": "2026-11-02",
+      "p": "kata",
+      "surface": "kata",
+      "d": "Hydrogen's electron cloud in four dimensions, solved exactly on ATOM⁴'s terms (the force pinned at 1/r): 1 s, 4 p and 9 d orbitals against our 1, 3 and 5, rendered in a 3D slice you twist into w and move ana and kata, beside the same orbital in our atom. p_w is invisible through the nucleus; some d orbitals slice to p's whose sign says which side they're on; one is two rings in perpendicular planes. A dartboard of sampled electrons shows what r means: densest at the nucleus, likeliest 2.25 bohr out.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-squid",
+      "u": "https://kata.mino.mobi/squid/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-02",
+      "b": "2026-11-02",
+      "p": "kata",
+      "surface": "kata",
+      "d": "Jet through an open four-dimensional sea with no down, as a squid. The funnel aims three ways (right, up and ana) where ours aims two; the arms trail like an arrow's feathers for stability, and folded they trade it for speed against the Munk moment, which turns a long body broadside. Two hundred glowing jellies as 4D balls that shrink as you leave their slice and glow as halos just out of it, eight giants on the axes for a compass, and a chase through eight of them.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-tentacle",
+      "u": "https://kata.mino.mobi/tentacle/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-03",
+      "b": "2026-11-03",
+      "p": "kata",
+      "surface": "kata",
+      "d": "A tentacle lab: a muscular hydrostat, an arm with no bones, moved by muscle alone at constant volume, in 3D and then in 4D, as a Cosserat rod with longitudinal, transverse and helical muscles. Kata's arm has seven strains a segment to our four, its twist muscles leave bald lines by the hairy ball theorem, and your slice cuts a writhing arm into separate pieces that swell, merge and vanish. With physics: mass, water drag and self-contact, suckers in staggered rows (in 4D a spiral round a cap of the skin's 2-sphere), a whip and a limp arm, and an overhand knot that jams in 3D and slips out through w in 4D.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-octopus",
+      "u": "https://kata.mino.mobi/octopus/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-03",
+      "b": "2026-11-03",
+      "p": "kata",
+      "surface": "kata",
+      "d": "Eight muscular arms on a head, in 3D and in 4D, each with mass, water drag and suckers, all eight in one solve so they press on one another and drape over the head. In 4D the arms root at a cube's corners round the mouth, 70.5 degrees apart with three nearest neighbours each, and your slice cuts them into pieces. A swimming stroke, fast close and slow open, pushes the body because drag goes as speed squared; run backwards it pushes the other way. Sprawl, writhe, sweep, flare, grab and reach.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-phase",
+      "u": "https://kata.mino.mobi/phase/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-04",
+      "b": "2026-11-04",
+      "p": "kata",
+      "surface": "kata",
+      "d": "PHASELAB: two liquids un-mixing in 3D and in 4D side by side, Cahn-Hilliard solved spectrally on 32 cubed and 32 to the fourth grids. The coarsening and the interface per volume don't care about dimension; curvature does. A 4D droplet is squeezed half again as hard by its own surface (measured 1.45 against 0.99), the same small droplet that grows in our liquid dissolves in 4D, and a quarter-minority that breaks into pieces in 3D stays one connected network in 4D.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-lamp",
+      "u": "https://kata.mino.mobi/lamp/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-04",
+      "b": "2026-11-04",
+      "p": "kata",
+      "surface": "kata",
+      "d": "LAVALAMP: a lava lamp in the classic glass, in 3D and in 4D side by side; the 4D glass is the same profile turned round its axis with a 3-ball across, so sliding your slice through w slims the whole lamp. Wax and liquid, immiscible, a heater below and a cool top, creeping flow, surface tension and heat. In 4D a rippled thread of wax pinches off where ours straightens (a thread breaks when kR is under the square root of 2, not 1, because its surface curves two ways round it), and a hot blob loses half its heat in about half the time.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-cell",
+      "u": "https://kata.mino.mobi/cell/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-05",
+      "b": "2026-11-05",
+      "p": "kata",
+      "surface": "kata",
+      "d": "CELL: a cell's membrane in 3D and in 4D side by side, with pressure inside and a contractile cortex pulling on it. Reach a pseudopod, contract the rear, run a contraction wave, throw a bleb, or divide it. The same tension squeezes a 4D cell half again as hard (Laplace's law is P = 3 sigma / R there, not 2 sigma / R), and a contractile ring that pinches ours in two only dents a 4D cell; dividing one takes a whole belt, a 2-sphere's worth of cortex. On a floor it crawls (its cortex flows rearward and grips) and hunts food by smell; in 4D the smell falls as 1 / r squared, so its horizon is a third as far.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-amoeba",
+      "u": "https://kata.mino.mobi/amoeba/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-06",
+      "b": "2026-11-06",
+      "p": "kata",
+      "surface": "kata",
+      "d": "AMOEBA: an amoeba built from its mechanics. Its membrane is one closed mesh, remeshed as it flows, pulled in by its cortex, held at its volume by its pressure, with an excitable signalling medium on it that fires in patches: actin pushes pseudopods out where it fires, myosin squeezes the rear, and it sticks to the floor. Long feet, branching, wandering outlines; it smells food and engulfs it. In 4D too: the membrane a remeshed mesh of tetrahedra, seen as your 3D slice through it, its feet leaving the slice through w.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-ooze",
+      "u": "https://kata.mino.mobi/ooze/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-07",
+      "b": "2026-11-07",
+      "p": "kata",
+      "surface": "kata",
+      "d": "OOZE: pilot a 4D amoeba across a 3D floor to the exit. Steer by pressing the smell sphere, ana and kata included; every pseudopod costs energy, so eat on the way; walls that stop short in w are only passed through w. Ten levels that each teach one thing, then levels grown from seeds, every one checked solvable by an oracle, and the ten flown through the real simulation by a bot.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-brut4",
+      "u": "https://kata.mino.mobi/brut4/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-12",
+      "b": "2026-11-12",
+      "p": "kata",
+      "surface": "kata",
+      "d": "BRUT⁴: a brutalist building generator in four dimensions, with an engineer. One seed, one building: floors that are volumes on a 3D lattice of columns, tiers that step back to terraces, a stair to the roof. The engineer sizes the columns, because a column of our proportions is good for two storeys there against twenty-three here. Walk through it from inside one 3D slice.",
+      "tags": [
+        "games",
+        "webgl",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-house",
+      "u": "https://kata.mino.mobi/house/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-12",
+      "b": "2026-11-12",
+      "p": "kata",
+      "surface": "kata",
+      "d": "HOUSE: walk through a four-dimensional room. Its floor is a volume, it has eight walls, its doorway is a hole in three directions and its door hangs on a plane. You see one 3D slice from inside and turn to bring the direction you can't see in front of you. The room is a CAD⁴ part: the picture and the walls you bump into come from the same feature tree.",
+      "tags": [
+        "games",
+        "webgl",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-pull",
+      "u": "https://kata.mino.mobi/pull/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-13",
+      "b": "2026-11-13",
+      "p": "kata",
+      "surface": "kata",
+      "d": "PULL: a tensile bench for four-dimensional rope. Every species pulled to failure in one model, against a single strand: twisted yarn (none in 4D), yarn spun round a ribbon, hooped bundles, and continuous filament from the spinneret, loose and sheathed. Fibres slip where friction gives out and snap at their weak spots; a gripped bundle comes out stronger than the sum of its fibres.",
+      "tags": [
+        "math",
+        "canvas",
+        "simulation"
+      ]
+    },
+    {
+      "n": "kata-wire4",
+      "u": "https://kata.mino.mobi/wire4/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-19",
+      "b": "2026-11-19",
+      "p": "kata",
+      "surface": "kata",
+      "d": "WIRE⁴: the wake of a wire in four dimensions. Across the wire it is a sphere's wake; along the wire it ripples, an instability a sphere cannot have, starting at a Reynolds number of about 191 where a sphere's wake holds until 212. Two slices of a computed flow, with tracers.",
+      "tags": [
+        "math",
+        "canvas",
+        "simulation"
+      ]
+    },
+    {
+      "n": "kata-twist",
+      "u": "https://kata.mino.mobi/twist/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-12",
+      "b": "2026-11-12",
+      "p": "kata",
+      "surface": "kata",
+      "d": "TWIST: why you can't spin yarn in four dimensions. The same seven elastic fibres, twisted and pulled, simulated in 3D and in 4D. Ours holds its twist and squeezes its core, which is where a rope's friction comes from. The 4D one slips every whole turn off through the spare direction and squeezes nothing.",
+      "tags": [
+        "math",
+        "canvas",
+        "simulation"
+      ]
+    },
+    {
+      "n": "kata-cad4",
+      "u": "https://kata.mino.mobi/cad4/",
+      "c": "tools",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-10",
+      "b": "2026-11-10",
+      "p": "kata",
+      "surface": "kata",
+      "d": "CAD⁴: a solid-modelling kernel for four dimensions. A part is a feature tree in JSON: shapes start in 1D and 2D and climb by product, extrude and revolve, then cut, join, blend and drill. It measures 4-volume, boundary, centroid and inertia in six planes, checks an assembly for interference through a motion, and exports any 3D slice as STL. In the library: a hinge whose pin is a plane, two linked rings that part without touching, and the ring-and-sphere lock that does hold.",
+      "tags": [
+        "cad",
+        "webgl",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-volley",
+      "u": "https://kata.mino.mobi/volley/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-10",
+      "b": "2026-11-10",
+      "p": "kata",
+      "surface": "kata",
+      "d": "VOLLEY: a game of orientation. An archer on a 4D bicycle hunts the many, who live in a single 3D slice of the arena. You steer in four dimensions and see only your own slice, so you have to find them: ride to their world and turn until your slice holds them, then tap to shoot. In their world they see you and shoot back. A demo.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
     }
   ],
   "notListed": [
