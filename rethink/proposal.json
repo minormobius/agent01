@@ -196,6 +196,14 @@
           "u": "b.mino.mobi/obit",
           "action": "new",
           "group": "threads"
+        },
+        {
+          "u": "b.mino.mobi/days",
+          "action": "new"
+        },
+        {
+          "u": "mino.mobi/kith",
+          "action": "new"
         }
       ],
       "wing": "bluesky"
@@ -704,6 +712,10 @@
               "action": "look"
             }
           ]
+        },
+        {
+          "u": "hoop.mino.mobi/rind",
+          "action": "new"
         }
       ],
       "blurb": "One modelling project with eight faces: the game (hoop), the structure (rind), the thermodynamics (tide), the end-cap (iris), the closed ecology (biome), flight (duck), the megaprojects (mega) and the foam you can walk through. Can the life-support loop close at all?",
@@ -1338,6 +1350,14 @@
           "action": "new",
           "group": "computable results",
           "note": "Sidorenko's conjecture broken: the 35-vertex pattern on a triangulated sphere, its finite certificate, and exact counts in small hosts"
+        },
+        {
+          "u": "proofs.mino.mobi/riemann",
+          "action": "new"
+        },
+        {
+          "u": "proofs.mino.mobi/riemann/learn",
+          "action": "new"
         }
       ],
       "blurb": "A machine-made math collection, sorted for people: every one of 372 results with its claim and its verification status, and interactive pages that recompute what can be recomputed.",
@@ -1856,6 +1876,10 @@
           "u": "games.mino.mobi/naught",
           "action": "new",
           "group": "in four dimensions"
+        },
+        {
+          "u": "games.mino.mobi/cheshire",
+          "action": "new"
         }
       ],
       "wing": "play"
@@ -2009,6 +2033,10 @@
         {
           "u": "mino.mobi/cards/collection/diffract.html",
           "action": "look"
+        },
+        {
+          "u": "cards.mino.mobi/polity",
+          "action": "new"
         }
       ],
       "wing": "play"
@@ -2421,6 +2449,202 @@
         {
           "u": "four.mino.mobi/table",
           "action": "new"
+        },
+        {
+          "u": "four.mino.mobi/fusion",
+          "action": "new"
+        },
+        {
+          "u": "four.mino.mobi/fusion/chart",
+          "action": "new"
+        },
+        {
+          "u": "four.mino.mobi/strong",
+          "action": "new"
+        },
+        {
+          "u": "four.mino.mobi/star",
+          "action": "new"
+        },
+        {
+          "u": "four.mino.mobi/compare",
+          "action": "new"
+        },
+        {
+          "u": "four.mino.mobi/abundance",
+          "action": "new"
+        },
+        {
+          "u": "four.mino.mobi/plasma",
+          "action": "new"
+        },
+        {
+          "u": "four.mino.mobi/drift",
+          "action": "new"
+        },
+        {
+          "u": "four.mino.mobi/papers",
+          "action": "new"
+        }
+      ]
+    },
+    {
+      "id": "ana",
+      "label": "ana",
+      "u": "ana.mino.mobi",
+      "kind": "explainer",
+      "domain": "science",
+      "action": "new",
+      "wing": "study",
+      "why": "Four's sibling: small instruments for looking along the fourth direction, each one object turned, sliced and read off beside its 2D and 3D versions. No shared code with four or kata.",
+      "blurb": "Small 4D instruments: curves, solids, origami and light puzzles, each beside its 2D and 3D versions.",
+      "members": [
+        {
+          "u": "ana.mino.mobi",
+          "action": "new",
+          "note": "the door"
+        },
+        {
+          "u": "ana.mino.mobi/hilbert",
+          "action": "new"
+        },
+        {
+          "u": "ana.mino.mobi/mandelbract",
+          "action": "new"
+        },
+        {
+          "u": "ana.mino.mobi/habitat",
+          "action": "new"
+        },
+        {
+          "u": "ana.mino.mobi/moonlet",
+          "action": "new"
+        },
+        {
+          "u": "ana.mino.mobi/johnson",
+          "action": "new"
+        },
+        {
+          "u": "ana.mino.mobi/fold",
+          "action": "new"
+        },
+        {
+          "u": "ana.mino.mobi/prism",
+          "action": "new"
+        },
+        {
+          "u": "ana.mino.mobi/coin",
+          "action": "new"
+        },
+        {
+          "u": "ana.mino.mobi/chora",
+          "action": "new"
+        },
+        {
+          "u": "ana.mino.mobi/fly",
+          "action": "new"
+        }
+      ]
+    },
+    {
+      "id": "kata",
+      "label": "kata",
+      "u": "kata.mino.mobi",
+      "kind": "game",
+      "domain": "games",
+      "action": "new",
+      "wing": "play",
+      "why": "Four dimensions, ridden and handled: vehicles, creatures and benches in a 4D world, from the bicycle to the octopus to a 4D CAD kernel. The play side of four; the wire paper's instruments live here too.",
+      "blurb": "Four dimensions, ridden: bicycles, boats, squids and amoebas, and the benches that measure them.",
+      "members": [
+        {
+          "u": "kata.mino.mobi",
+          "action": "new",
+          "note": "the door"
+        },
+        {
+          "u": "kata.mino.mobi/lean",
+          "action": "new"
+        },
+        {
+          "u": "kata.mino.mobi/tailspin",
+          "action": "new"
+        },
+        {
+          "u": "kata.mino.mobi/fallline",
+          "action": "new"
+        },
+        {
+          "u": "kata.mino.mobi/wake",
+          "action": "new"
+        },
+        {
+          "u": "kata.mino.mobi/wavelab",
+          "action": "new"
+        },
+        {
+          "u": "kata.mino.mobi/orbital",
+          "action": "new"
+        },
+        {
+          "u": "kata.mino.mobi/squid",
+          "action": "new"
+        },
+        {
+          "u": "kata.mino.mobi/tentacle",
+          "action": "new"
+        },
+        {
+          "u": "kata.mino.mobi/octopus",
+          "action": "new"
+        },
+        {
+          "u": "kata.mino.mobi/phase",
+          "action": "new"
+        },
+        {
+          "u": "kata.mino.mobi/lamp",
+          "action": "new"
+        },
+        {
+          "u": "kata.mino.mobi/cell",
+          "action": "new"
+        },
+        {
+          "u": "kata.mino.mobi/amoeba",
+          "action": "new"
+        },
+        {
+          "u": "kata.mino.mobi/ooze",
+          "action": "new"
+        },
+        {
+          "u": "kata.mino.mobi/brut4",
+          "action": "new"
+        },
+        {
+          "u": "kata.mino.mobi/house",
+          "action": "new"
+        },
+        {
+          "u": "kata.mino.mobi/pull",
+          "action": "new"
+        },
+        {
+          "u": "kata.mino.mobi/wire4",
+          "action": "new"
+        },
+        {
+          "u": "kata.mino.mobi/twist",
+          "action": "new"
+        },
+        {
+          "u": "kata.mino.mobi/cad4",
+          "action": "new"
+        },
+        {
+          "u": "kata.mino.mobi/volley",
+          "action": "new"
         }
       ]
     },
@@ -2577,6 +2801,10 @@
           "u": "studio.mino.mobi/figure",
           "action": "new",
           "group": "instruments"
+        },
+        {
+          "u": "studio.mino.mobi/walk",
+          "action": "new"
         }
       ]
     },
@@ -2993,6 +3221,35 @@
           "domain": "tools",
           "wing": "bench",
           "note": "Imp (DSPy in Elixir) measured from outside; the A/B ballot lives at /vote/"
+        },
+        {
+          "u": "hyperball.mino.mobi",
+          "action": "new",
+          "kind": "game",
+          "domain": "games",
+          "wing": "play",
+          "note": "bike-ball inside a hollow 3-sphere; rooms with friends"
+        },
+        {
+          "u": "o.mino.mobi",
+          "action": "new",
+          "kind": "lens",
+          "domain": "bluesky",
+          "wing": "bluesky"
+        },
+        {
+          "u": "club.mino.mobi",
+          "action": "new",
+          "kind": "app",
+          "domain": "bluesky",
+          "wing": "bluesky"
+        },
+        {
+          "u": "mino.mobi/misfortune",
+          "action": "new",
+          "kind": "game",
+          "domain": "games",
+          "wing": "play"
         }
       ]
     }
