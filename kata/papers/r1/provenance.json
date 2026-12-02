@@ -1,0 +1,238 @@
+{
+ "note": "Every data file the paper's numbers are read from (papers/r1/values.mjs). status is the convergence record of the pulls behind the file, where the study wrote one.",
+ "files": [
+  {
+   "file": "kata/pull/data/braid.json",
+   "madeBy": "kata/pull/braid.mjs",
+   "bytes": 3072,
+   "sha256": "233db6f7fa19432b6b7343f23391bc1a937ea647def4e3c3216c7234869a63eb",
+   "status": null
+  },
+  {
+   "file": "kata/pull/data/cable.json",
+   "madeBy": "kata/pull/cable.mjs",
+   "bytes": 8751,
+   "sha256": "ecfc3b131284c383aa609282e74f0536d89a3b98d4c3f35393709437c2ab3e26",
+   "status": null
+  },
+  {
+   "file": "kata/pull/data/closure-10.json",
+   "madeBy": "kata/pull/closure.mjs",
+   "bytes": 11212,
+   "sha256": "0b34bc89a5a5faa12a01d131c064a4a92cebe54e9a93279f64484cc187da6484",
+   "status": {
+    "pulls": 4030,
+    "worstLeft": 14537938.933354313,
+    "stalled": 19754,
+    "worstResidual": 9.157226174658518e-7
+   }
+  },
+  {
+   "file": "kata/pull/data/closure-5.json",
+   "madeBy": "kata/pull/closure.mjs",
+   "bytes": 11185,
+   "sha256": "67fbd95e8575c0731070565fbddae7ca0db3c4803fa2bee002f47ac1f513cb89",
+   "status": {
+    "pulls": 4030,
+    "worstLeft": 985554.0105317849,
+    "stalled": 19747,
+    "worstResidual": 7.203160221720337e-7
+   }
+  },
+  {
+   "file": "kata/pull/data/corner.json",
+   "madeBy": "kata/pull/corner.mjs",
+   "bytes": 930,
+   "sha256": "ee3de4f7821575bcf1ac75ec1a1faafc32ef5aa732024ca157f061c7620cb8b8",
+   "status": {
+    "worstLeft": 0.9999998269726029,
+    "stalled": 4411,
+    "pulls": 1540,
+    "worstResidual": 9.478847347007061e-7
+   }
+  },
+  {
+   "file": "kata/pull/data/gauge.json",
+   "madeBy": "kata/pull/gauge.mjs",
+   "bytes": 3238,
+   "sha256": "26d34871bab45116de028600f7992a5c0a6b3d64118544ca0b09c287455efdba",
+   "status": null
+  },
+  {
+   "file": "kata/pull/data/map-10.json",
+   "madeBy": "kata/pull/map.mjs",
+   "bytes": 3957,
+   "sha256": "1f2d17f7d0fd1a9748921ca29bb935f28927d74b413385c4ac8938b80eb5b2f6",
+   "status": {
+    "pulls": 2110,
+    "worstLeft": 14537938.933354313,
+    "stalled": 8952,
+    "worstResidual": 9.278915080192761e-7
+   }
+  },
+  {
+   "file": "kata/pull/data/map-20.json",
+   "madeBy": "kata/pull/map.mjs",
+   "bytes": 3968,
+   "sha256": "077323e0dd45c34c8376c45c0c1f962c5ce90d8206a7e5390bec3be20e022fbf",
+   "status": {
+    "pulls": 2110,
+    "worstLeft": 605862.7060754969,
+    "stalled": 9657,
+    "worstResidual": 9.950892407619425e-7
+   }
+  },
+  {
+   "file": "kata/pull/data/map-3.json",
+   "madeBy": "kata/pull/map.mjs",
+   "bytes": 3944,
+   "sha256": "9dee71d4920bf4e6027c78b932f3fa8a308fa01135e0f4fac33449207d1cd659",
+   "status": {
+    "pulls": 2110,
+    "worstLeft": 0.9999999470147238,
+    "stalled": 6600,
+    "worstResidual": 5.168110167629632e-7
+   }
+  },
+  {
+   "file": "kata/pull/data/map-5.json",
+   "madeBy": "kata/pull/map.mjs",
+   "bytes": 3953,
+   "sha256": "fac29ed45e280e78507bbaeedc515d88519f694447a8ca0ef36081ef179d5d5b",
+   "status": {
+    "pulls": 2110,
+    "worstLeft": 845673.7884394333,
+    "stalled": 8484,
+    "worstResidual": 6.5540264797357e-7
+   }
+  },
+  {
+   "file": "kata/pull/data/poisson.json",
+   "madeBy": "kata/pull/poisson.mjs",
+   "bytes": 1890,
+   "sha256": "15a4e8fdacc1485aa82b41204739a9e9dfe6473cecabc1fc7cc29be8c3e49bfc",
+   "status": null
+  },
+  {
+   "file": "kata/pull/data/press.json",
+   "madeBy": "kata/pull/press.mjs",
+   "bytes": 5818,
+   "sha256": "34de5b2168ecec6b48526e754848aba9ad4349c4061aea80d1fb7b38d80dea95",
+   "status": null
+  },
+  {
+   "file": "kata/pull/data/samples.json",
+   "madeBy": "kata/pull/sample.mjs",
+   "bytes": 37413,
+   "sha256": "3242aa9f3d22496eedef521e36ff23444a169457f87d2c60467cdab413a095a2",
+   "status": null
+  },
+  {
+   "file": "kata/pull/data/sens.json",
+   "madeBy": "kata/pull/sens.mjs",
+   "bytes": 6871,
+   "sha256": "53322f9678a1eb4ba82d15dd627f649346671e80471e7551f3cc296482aa3d2e",
+   "status": null
+  },
+  {
+   "file": "kata/pull/data/sheath.json",
+   "madeBy": "kata/pull/sheath.mjs",
+   "bytes": 11714,
+   "sha256": "a980cc530c35ce78af5a3bee95c045ee7943e348fedbdd2e2123b1b4240c1657",
+   "status": null
+  },
+  {
+   "file": "kata/pull/data/size-3-1.json",
+   "madeBy": "kata/pull/size.mjs",
+   "bytes": 1047,
+   "sha256": "f34713d57cabb763779470537a3286bfadb423aac4ec1f3b431ec324da201350",
+   "status": {
+    "pulls": 170,
+    "worstLeft": 0.9977519660383912,
+    "stalled": 281,
+    "worstResidual": 1.7290415686904215e-7
+   }
+  },
+  {
+   "file": "kata/pull/data/size-3-2.json",
+   "madeBy": "kata/pull/size.mjs",
+   "bytes": 1062,
+   "sha256": "e91b8cfaee54871b19fce493912cb78dbcae2f8a0463e4f5dbe6a90685082fec",
+   "status": {
+    "pulls": 170,
+    "worstLeft": 0.9999955965364715,
+    "stalled": 1158,
+    "worstResidual": 2.5485155123392e-7
+   }
+  },
+  {
+   "file": "kata/pull/data/size-3-3.json",
+   "madeBy": "kata/pull/size.mjs",
+   "bytes": 1066,
+   "sha256": "dfcd67f0c125db032f45128d927ec737c29203edb2673366ce8cdd6ea033c169",
+   "status": {
+    "pulls": 170,
+    "worstLeft": 0.999536355581102,
+    "stalled": 2001,
+    "worstResidual": 8.022362869384645e-7
+   }
+  },
+  {
+   "file": "kata/pull/data/size-3-4.json",
+   "madeBy": "kata/pull/size.mjs",
+   "bytes": 934,
+   "sha256": "b83a312080ad9772766fb5d4e1dde6ad460214c6af8eac2ea78774b0767b13b1",
+   "status": {
+    "pulls": 170,
+    "worstLeft": 0.9999365288290973,
+    "stalled": 2597,
+    "worstResidual": 9.303941717320717e-7
+   }
+  },
+  {
+   "file": "kata/pull/data/size-4-1.json",
+   "madeBy": "kata/pull/size.mjs",
+   "bytes": 1051,
+   "sha256": "354e734167e03208f5c7cc556df1f263dcb08501164278c5880e88e9500e3eee",
+   "status": {
+    "pulls": 170,
+    "worstLeft": 0.9990913016616062,
+    "stalled": 716,
+    "worstResidual": 2.3022333120172002e-7
+   }
+  },
+  {
+   "file": "kata/pull/data/size-4-2.json",
+   "madeBy": "kata/pull/size.mjs",
+   "bytes": 1037,
+   "sha256": "736b58e86a07f6981dc8286b75b0f52de1341cf84a8f7c2f9535226f2cea5870",
+   "status": {
+    "pulls": 170,
+    "worstLeft": 1000,
+    "stalled": 2385,
+    "worstResidual": 8.90420674416444e-7
+   }
+  },
+  {
+   "file": "kata/twist/data/hosed.json",
+   "madeBy": "kata/twist/hosed.mjs",
+   "bytes": 4841,
+   "sha256": "d44020395ded7422b950debac11f04f3f4b3ed473a630e3fd4c2c6364fccd580",
+   "status": null
+  },
+  {
+   "file": "kata/twist/data/twist.json",
+   "madeBy": "kata/twist/bake.mjs",
+   "bytes": 16912,
+   "sha256": "ad76f99eaef65d870674ee03243793fc9b2603ee0fe7808a58851f1480f095fa",
+   "status": null
+  },
+  {
+   "file": "kata/twist/data/walls.json",
+   "madeBy": "kata/twist/walls.mjs",
+   "bytes": 2909,
+   "sha256": "e11767fe3f209bc852dd37681fa97623208d8be73da850e6beefeafdb1d5f67a",
+   "status": null
+  }
+ ]
+}

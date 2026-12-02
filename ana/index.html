@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#07080c" />
+<meta name="description" content="ana — four-dimensional widgets. Small instruments for looking at the fourth direction of space, turned, sliced and read off. First, the Hilbert curve on the unit tesseract." />
+<title>ana — four-dimensional widgets</title>
+<link rel="icon" href="data:," />
+<style>
+:root { --bg: #07080c; --panel: #0e1017; --text: #e9e4da; --dim: #9a958c; --border: #262833; --ice: #6fe0ff; --gold: #ffd27a; --rose: #ff86c6;
+  --mono: ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace; --sans: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); }
+main { max-width: 760px; margin: 0 auto; padding: calc(40px + env(safe-area-inset-top)) 20px 60px; }
+h1 { font: 800 56px/1 var(--mono); letter-spacing: 0.14em; margin: 0 0 6px; }
+h1 span { background: linear-gradient(90deg, var(--ice), #b88cff, var(--rose), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sub { font: 600 12px var(--mono); color: var(--dim); letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 28px; }
+p { line-height: 1.6; color: #c9c3b8; } p b { color: var(--text); }
+h2 { font: 700 12px var(--mono); color: var(--dim); letter-spacing: 0.1em; text-transform: uppercase; margin: 36px 0 12px; }
+.cards { display: grid; gap: 12px; }
+.card { display: grid; grid-template-columns: 1fr; border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; background: var(--panel); color: inherit; text-decoration: none; }
+a.card:hover { border-color: var(--gold); }
+.card h3 { font: 800 18px var(--mono); letter-spacing: 0.08em; margin: 0 0 6px; display: flex; gap: 10px; align-items: baseline; }
+.card h3 sup { font-size: 11px; color: var(--ice); }
+.card h3 em { font: 600 10px var(--mono); font-style: normal; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--border); color: var(--dim); }
+.card h3 em.live { color: var(--ice); border-color: var(--ice); }
+.card p { margin: 0; font-size: 14px; }
+ul { padding-left: 20px; color: #c9c3b8; line-height: 1.6; } li { margin-bottom: 6px; } li b { color: var(--text); }
+code { font: 13px var(--mono); color: var(--gold); }
+footer { margin-top: 40px; font: 11px/1.6 var(--mono); color: var(--dim); } footer a { color: var(--text); }
+</style>
+</head>
+<body>
+<main>
+  <h1><span>ana</span></h1>
+  <p class="sub">four-dimensional widgets</p>
+  <p><b>Ana</b> and <b>kata</b> are Hinton's words for the two ways along the fourth direction of space, the way up and down are the two along the third. This is a shelf of small instruments for looking that way: each one a single object or idea in four dimensions that you can turn, slice through and read numbers off, with the 2D and 3D versions beside it to calibrate your eye.</p>
+  <p>Every widget's mathematics lives in a module with no page attached, and a node selftest holds it to what the page claims.</p>
+
+  <h2>Widgets</h2>
+  <div class="cards">
+    <a class="card" href="hilbert/">
+      <h3><span>HILBERT<sup>4</sup></span> <em class="live">turn it</em></h3>
+      <p>One unbroken path through every cell of the unit tesseract, each step to a cell that shares a face. Cut every cell in sixteen and the path becomes sixteen turned copies of itself, joined end to end, down to a million cells. See its shadow, or cut its hypertubes with your 3D slice and watch them appear as blobs, swell and vanish; twist the slice into w with the pad and move it ana and kata with the lever. Thicken the tubes to read it, and scrub along the path to read each cell's place as base-16 digits, one per level of the nesting. The same code draws the square and the cube.</p>
+    </a>
+    <a class="card" href="mandelbract/">
+      <h3><span>MANDELBRACT</span> <em class="live">four ways</em></h3>
+      <p>The Mandelbrot set in four dimensions. There is no 4D number system that does what the complex numbers do, so it splits four ways, each giving something up. The honest one is the (c, z₀) space, where the Mandelbrot set and every Julia set are perpendicular planes through one object: twist your slice and one turns into the other. Then the bicomplex set (the Mandelbrot set times itself), the quaternion set (it, spun round), and the hyperbulb (the Mandelbulb's trick, a dimension up). Sphere-traced solids, cut open to show the plane inside.</p>
+    </a>
+    <a class="card" href="habitat/">
+      <h3><span>HOPF HABITAT</span> <em class="live">walk it</em></h3>
+      <p>The first megastructure: a space station for four-dimensional people. Spin a hollow 3-sphere at equal rates in two planes at once and every square metre of its floor gets the same gravity, straight down: no axis, no poles, a whole three-dimensional world with no edge. Walk it, drop and throw balls: a throw across the spin swerves the same way whichever way you face, and can curve out of your slice into w. And ride its roads on a bike: heavier with the spin, weightless against it at the floor's speed, and straight across it you lean 27° the whole way round, which you can turn into a lean into w, a direction you can't see. Its hull carries a third of a cylinder's stress, so it can be three times as big.</p>
+    </a>
+    <a class="card" href="moonlet/">
+      <h3><span>MOONLET</span> <em class="live">ride it</em></h3>
+      <p>The habitat's outside, and nothing spinning: a ball of rock 100 m across whose surface is a whole closed three-dimensional world, held together by its own microgravity. Ride a bicycle round it on real forces, summed every step: gravity, the ground's push (solved from the contact, so it lets go of you over a crest or at the 7 m/s orbital speed), tyres inside their friction circle, and a cold-gas rocket whose fuel runs out by Tsiolkovsky. Run a slalom of gates set right, left, ana and kata of the course, steering by their posts' colours; fly, orbit, or burn past escape. Its roads are a Hopf link and a trefoil knot: tied on its 3D surface, though nothing can be knotted in the 4D space around it.</p>
+    </a>
+    <a class="card" href="johnson/">
+      <h3><span>JOHNSON</span> <em class="live">cut it</em></h3>
+      <p>The 92 convex solids with regular faces that aren't uniform, every one spun and zoomed, all 92 seated together on the 92 faces of the snub dodecahedron (each family on its own patch; tap a seat and its solid flies out), and what the idea becomes in four dimensions. There the boundary pieces are solids themselves, and "regular" splits: every cell regular gives the Blind polytopes, every face regular the unclassified CRF polychora. Build prisms and pyramids over the 92 (only five get a pyramid), slice them, twist the slice into w. Then walk the atlas of the 600-cell's diminishings, cutting vertex by vertex (each cut turns 20 tetrahedra into an icosahedron) and choosing only among genuinely different next cuts, through all 314,248,344 shapes, counted here from scratch: most at 13 cuts, and only the snub 24-cell at 24.</p>
+    </a>
+    <a class="card" href="fold/">
+      <h3><span>FOLD</span> <em class="live">fold it</em></h3>
+      <p>Origami one dimension up. A tesseract cut along its squares lies in our space as eight hinged cubes, and folds back up through the fourth dimension: 82,944 ways to choose the hinges, 261 different nets (Dalí's cross among them), every one folding shut. Watch the cubes swing out of our space in the shadow, or vanish through their hinge squares in the slice. Then the 24-cell, where some unfoldings collide: fold one up and watch the two overlapping octahedra pull apart into w. Then the duoprisms, a p-gon times a q-gon: two rings of prisms that fold up into two linked circles, all-net when small, not from 6,6 up. Then the grand antiprism, the one uniform polytope no kaleidoscope can make: two necklaces of pentagonal antiprisms linked through each other with 300 tetrahedra between, unfolded into 320 hinged cells. Then the mirror fold: turn a left-handed solid half a turn through w and it lands as its own mirror image, a move no turn in 3D can make.</p>
+    </a>
+    <a class="card" href="prism/">
+      <h3><span>PRISM</span> <em class="live">aim it</em></h3>
+      <p>Light puzzles in four dimensions. Snell's law doesn't care how many dimensions there are, but the room does: a 4D prism (a triangle times a square) bends light only in its triangle's plane, so turn that plane to hold w and the beam goes ana. Send it over a wall that fills our space from edge to edge, split white light into a rainbow that runs along w, turn a corner in two planes. In the shadow every beam shows whole; in the slice a beam is a spark where it pierces our space.</p>
+    </a>
+    <a class="card" href="coin/">
+      <h3><span>COIN</span> <em class="live">flip it</em></h3>
+      <p>The one-sided coin. Glue every point of a coin to the point straight through it and you get the real projective plane: no edge, one side, heads is tails half-turned. It can't sit in our space without crossing itself, but it fits in 4D: slide the gluing and watch each point meet its opposite, turn it through w, walk from pole to pole and come home mirrored. Flip it: heads, every time. Entropy 0 bits.</p>
+    </a>
+    <a class="card" href="chora/">
+      <h3><span>PARTICLE-CHORA</span> <em class="live">drop them in</em></h3>
+      <p>Jeffrey Ventrella's particle-hedra, one dimension up. Particles pulled to a centre and pushing each other apart settle into polyhedra: 12 into an icosahedron, but 8 not into a cube. Stack tiers of particles that ignore the next tier and you build duals and Archimedean solids. In 4D: 5 make the 5-cell, 8 the 16-cell, 120 the 600-cell; 16 don't make a tesseract, but on a 16-cell seed they do, and the two together are the 24-cell. Shake a stuck swarm of 24 until it finds it.</p>
+    </a>
+    <a class="card" href="fly/">
+      <h3><span>FLY</span> <em class="live">take off</em></h3>
+      <p>Fly round a four-dimensional planet. Its ground is a 3-sphere 8 km round, with lakes, hills, a night side, and two cities: one laid out by a four-dimensional planner (streets are sheets, blocks are cubes, towers at the core of a ball of town), and one of the studio's flat plans copied in layers across w, for contrast. You see the slice through you that holds forward, right and up, drawn the way Comanche drew its hills, and you can turn ana and kata as well as left and right. Ghost skylines show the land just ana and kata of you, the sun lights slopes that face ana, a map shows the 3D floor and your track, and beacons hang off in w: turn until you're in their slice, then fly through.</p>
+    </a>
+  </div>
+
+  <footer>ana.mino.mobi · siblings: <a href="https://four.mino.mobi/">four</a>, a universe with four dimensions of space, worked out · <a href="https://kata.mino.mobi/">kata</a>, four dimensions, ridden · <a href="https://hyperball.mino.mobi/">hyperball</a>, bike-ball in the Hopf habitat</footer>
+</main>
+</body>
+</html>

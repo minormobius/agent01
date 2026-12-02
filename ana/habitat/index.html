@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#07080c" />
+<meta name="description" content="The Hopf habitat — a space station for four-dimensional people: a hollow 3-sphere spun at equal rates in two planes, with the same spin gravity on every square metre of its floor. Walk it, drop and throw balls, and watch them curve out of your slice." />
+<title>HOPF HABITAT — ana</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="css/habitat.css" />
+</head>
+<body>
+<div class="app">
+  <div class="stage">
+    <canvas id="gl" aria-label="Your 3D slice of the inside of a spinning 3-sphere habitat: the floor rising all round you, towers, the sun at the centre"></canvas>
+    <canvas id="ov" aria-hidden="true"></canvas>
+    <div class="hud">
+      <a class="home" href="../">ana</a>
+      <span class="title">HOPF HABITAT</span>
+    </div>
+    <div class="mapbox" id="mapbox" title="the whole floor, a ball on your own axes: drag to spin it">
+      <canvas id="map" aria-label="map of the habitat's floor as a ball: lakes, the track, landmarks, home"></canvas>
+      <div class="mapbtns"><button id="mapout">−</button><button id="mapin">+</button><button id="mapbig">⤢</button></div>
+    </div>
+    <div class="ridehud" id="ridehud"></div>
+    <div class="leangauge" id="leangauge"></div>
+    <div class="quick">
+      <button id="throw">throw</button><button id="drop">drop</button>
+    </div>
+    <div id="twist" class="pad" aria-label="twist your slice into w"><div id="twistKnob"></div><span>twist into w</span></div>
+    <div id="walk" class="pad walkpad" aria-label="walk, or on the bike the throttle"><div id="walkKnob"></div><span class="walklbl">walk</span><span class="thrlbl">throttle</span></div>
+    <div id="ana" class="lever" aria-label="step ana and kata"><div id="anaKnob"></div><b>ana</b><i>kata</i></div>
+    <div class="nogl" id="nogl" hidden>This page needs WebGL2, which this browser doesn't offer.</div>
+  </div>
+
+  <div class="panel">
+    <div class="bike">
+      <div class="row"><label>ride a bike</label><button class="ghost small ridingonly" id="getoff">get off</button><button class="ghost small ridingonly" id="reverse">turn round</button></div>
+      <div class="row ridingonly"><button class="ghost small" id="hidew">put the lean in w</button><button class="ghost small" id="showr">put it in view</button></div>
+      <div class="row presets" id="tracks">
+        <button class="ghost" data-k="spin">with the spin</button><button class="ghost" data-k="against">against it</button>
+        <button class="ghost" data-k="across">across it</button><button class="ghost" data-k="diagonal">at 45°</button>
+        <button class="ghost" data-k="slalom">slalom</button>
+      </div>
+      <div class="row col"><label><span>speed <span id="bikeOut">12 m/s</span></span></label><input type="range" id="bikespeed" min="0" max="45" step="0.5" value="12" /></div>
+    </div>
+    <div class="readout" id="live"></div>
+    <div class="readout result" id="result"></div>
+    <div class="row col">
+      <label><span>throw at <span id="speedOut"></span></span><span class="chk"><input type="checkbox" id="slow" /><span>slow motion</span></span></label>
+      <input type="range" id="speed" min="2" max="40" value="15" />
+    </div>
+    <div class="row col">
+      <label><span>drop from <span id="dropOut"></span>, ahead of you</span><button class="ghost small" id="clear">clear balls</button></label>
+      <input type="range" id="droph" min="2" max="60" value="20" />
+    </div>
+    <div class="row col">
+      <label><span>radius <span id="radiusOut"></span></span><button class="ghost small" id="square">face spinward</button></label>
+      <input type="range" id="radius" min="0" max="1000" value="300" />
+    </div>
+    <div class="row col">
+      <label><span>gravity <span id="gravOut"></span></span></label>
+      <input type="range" id="grav" min="10" max="200" value="100" />
+    </div>
+    <p class="spec" id="spec"></p>
+
+    <details open>
+      <summary>what you're standing in</summary>
+      <p>A space station for four-dimensional people. Our stations spin to make gravity, and spinning has a flaw: there's an axis. A spinning cylinder has gravity on its curved floor and none on its ends; a spinning sphere has full gravity at its equator and none at its poles.</p>
+      <p>In four dimensions a body can spin in two planes at once, and at equal rates something happens that can't in ours: every point is carried round a circle at the same speed, and every point's spin gravity points straight away from the centre. So a hollow <b>3-sphere</b> spun this way has the same gravity, straight down, on every square metre of its floor. No axis, no poles, no ends. Its floor is a whole three-dimensional world, finite, without an edge: walk straight in any direction and you come home.</p>
+      <p>Each point is carried round a great circle, the <b>Hopf circles</b>, and no two of them meet. They're painted here as roads; the gold one is the circle you're standing on, the way the floor is moving. The arrow (top right) shows where spinward lies; its bar, how much of it is in w, out of your slice.</p>
+      <div class="chart" id="chart"></div>
+    </details>
+    <details open>
+      <summary>the map</summary>
+      <p>The floor is a three-dimensional world, so the map (top right) is a ball. Each point sits at its walking distance from you, in the direction you'd walk to reach it, on your own axes: forward (the white arrow), right, and <b class="ana">ana</b> (the teal tick), so the map turns as you do. The whole habitat fits in the ball; its rim is the point exactly opposite you. Lakes are blue clouds; the track is teal where it runs ana of you and pink where kata, dashed on bridges; the 24 towers are lettered landmarks in their own colours (A and B stand in lakes: lighthouses); home is the gold ring. Drag the map to spin it, ⤢ to make it big. In the view, tags float over the towers ahead with how far, and ▲ ▼ for ana and kata of your slice.</p>
+    </details>
+    <details open>
+      <summary>ride</summary>
+      <p>Each track is laid through where you're standing. The bike follows it and leans the way a balancing rider would: so the ground's push runs along its frame. The <b>walk pad</b> (or W S) is the throttle.</p>
+      <p><b>With the spin</b>, your speed adds to the floor's and you're heavier; you never lean. <b>Against it</b>, lighter, and at the floor's own speed (about 54 m/s in a 300 m habitat; make it smaller to reach it) you float: from outside you're standing still and the habitat is turning under you.</p>
+      <p><b>Across the spin</b>, the road is dead straight and you still have to lean, hard, the whole way round: Coriolis pushes you sideways. It pushes the same way at every point of the road, toward one turn of your heading. You start with that side to your right, so the world rolls. Now hold the <b>twist pad</b> sideways and turn your slice until the lean lies in w: the world stops rolling, you ride upright as far as you can see, and you're leaning 27° into a direction you can't look.</p>
+      <p>Any straight road keeps the same angle to the spin all the way round, so it rides the same everywhere. The <b>slalom</b> doesn't: it weaves left and right and through w.</p>
+      <p>Each track is laid on the driest line it can take from where you mount (the spin road has no choice), and crosses what lakes it can't miss on bridges. The road is a tube in the three-dimensional floor: its edge is <b class="ana">teal</b> on the side that's ana of your slice and <b class="kata">pink</b> on the kata side, white where it's in your slice, so you see the track turning into w before you can see it go.</p>
+    </details>
+    <details>
+      <summary>throw something</summary>
+      <p>Seen from outside, anything you let go of flies in a straight line, and the floor turns under it. From inside it curves. <b>Drop</b> a ball and it lands a little against the spin, exactly as in a spinning cylinder of the same size (it's the same problem). <b>Throw</b> one along the spin and it doesn't swerve; it only rises or falls short. Throw it across the spin and it swerves sideways, the same amount whichever way you throw, always turned the same way. In a cylinder, a throw along the axis goes straight; here there's no direction that does.</p>
+      <p>And the swerve can be in w. Turn so your hidden direction lies across the spin (<b>face spinward</b> does it), throw across, and the ball curves ana or kata, out of your slice. Your slice still cuts it while it's within its radius of you; past that it's a ring, labelled with how far off it is. Step after it with the lever.</p>
+      <p>Walking, you're heavier going spinward and lighter going against it (your speed adds to the floor's), the same as in a cylinder; walking across the spin you're very slightly heavier, by your own speed squared over the radius.</p>
+    </details>
+    <details>
+      <summary>could it be built?</summary>
+      <p>The hull carries its own spin weight evenly, so a thin 3-sphere shell's stress is <b>σ = pR/3t</b>, a third of a cylinder's pR/t. For the same material and gravity, the Hopf habitat can be three times the radius:</p>
+      <table class="stress" id="stress"></table>
+      <p class="k">The hull alone, carrying nothing else, no safety factor, and assuming 4D materials are as strong for their weight as ours. Four hasn't worked out its solids' strengths yet.</p>
+    </details>
+    <details>
+      <summary>controls and checks</summary>
+      <p>Drag to look. The <b>walk</b> pad (or W A S D, shift to run) walks you, and on a bike it's the throttle; the <b>twist</b> pad (J L I K) turns your slice into w; the <b>lever</b> (R F) steps you ana and kata. Space or double-tap throws, G drops, Z faces spinward.</p>
+      <p>Checked by <code>test/habitat.selftest.mjs</code>: every point of the equal double rotation accelerates straight at the centre, so the floor's gravity is the same at 500 random points (and an unequal one isn't); exact flights match a numerical integration in the spinning frame; a drop lands the same distance antispinward everywhere, matching the cylinder worked separately; a throw along the spin doesn't swerve and one across it swerves the same in all directions, always turned the same way; the weights walking; the hull's force balance, σ = pR/3t, by sampling; the Hopf circles never meet and stay the same distance apart; a 6.5 km walk keeps your frame true. On the bike: every great circle keeps the same angle to the spin all the way round; the spin never pushes along any track; with the spin no lean and (ωR + v)²/R; against it at the floor's speed, weightless; across it a constant lean, tan φ = 2ωv/(ω²R + v²/R), toward J of your heading; the slalom closes and its lean swings.</p>
+    </details>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
