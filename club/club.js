@@ -50,7 +50,12 @@ export function standings(progress, chapters) {
 // ── records (the shapes in club/lexicons/, checked) ──────────────────────────
 const str = (x, max) => typeof x === 'string' && x.length > 0 && x.length <= max;
 const nat = (x) => Number.isInteger(x) && x >= 0;
-export function validBook(r) { return !!r && str(r.title, 300) && (r.author === undefined || str(r.author, 300)) && Number.isInteger(r.chapters) && r.chapters >= 1 && r.chapters <= 1000 && str(r.createdAt, 64); }
+export function validBook(r) {
+  if (!r || !str(r.title, 300) || !(r.author === undefined || str(r.author, 300)) || !Number.isInteger(r.chapters) || r.chapters < 1 || r.chapters > 1000 || !str(r.createdAt, 64)) return false;
+  if (r.chapterLabels !== undefined && !(Array.isArray(r.chapterLabels) && r.chapterLabels.length <= r.chapters && r.chapterLabels.every((l) => typeof l === 'string' && l.length <= 100))) return false;
+  if (r.schedule !== undefined && !(Array.isArray(r.schedule) && r.schedule.length <= 200 && r.schedule.every((m) => Number.isInteger(m.chapter) && m.chapter >= 1 && m.chapter <= r.chapters && /^\d{4}-\d{2}-\d{2}$/.test(m.by)))) return false;
+  return true;
+}
 export function validProgress(r) { return !!r && str(r.book, 512) && nat(r.chapter) && str(r.updatedAt, 64); }
 export function validNote(r) { return !!r && str(r.book, 512) && str(r.text, 3000) && (r.chapter === undefined || nat(r.chapter)) && str(r.createdAt, 64); }
 
@@ -81,4 +86,83 @@ export function assemble({ members, books = [], progress = [], notes = [] }) {
     .filter((n) => isMember.has(n.did) && validNote(n.value) && n.value.book === book.uri && (n.value.chapter === undefined || n.value.chapter <= book.chapters))
     .map((n) => ({ uri: n.uri, author: n.did, chapter: n.value.chapter ?? null, text: n.value.text, createdAt: n.value.createdAt }));
   return { book, progress: [...latest.values()], notes: ns };
+}
+
+// ── chapters with names, and a schedule ──────────────────────────────────────
+/** "Nightside 3" for chapter 3 of a book whose labels say so; "chapter 3" otherwise. */
+export function chapterName(book, n) {
+  if (!n) return 'not started';
+  const l = book?.chapterLabels?.[n - 1];
+  return l || `chapter ${n}`;
+}
+
+/**
+ * Where the schedule stands on `today` (YYYY-MM-DD): the milestone that was due
+ * most recently (`due`, what everyone should have read by now) and the next
+ * one (`next`). Milestones are { chapter, by }.
+ */
+export function schedulePoint(schedule, today) {
+  const ms = [...(schedule || [])].sort((a, b) => a.by.localeCompare(b.by));
+  let due = null, next = null;
+  for (const m of ms) { if (m.by < today) due = m; else { next = m; break; } }
+  return { due, next };
+}
+
+const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+const PLAIN = (s) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+/**
+ * Read a club announcement post into a book:
+ *
+ *   Nightside               ← a part: a line with no "by"
+ *   Ch 3 by Dec 11          ← a milestone in that part
+ *   ...
+ *   Lake
+ *   Ch 4 by Jan 8
+ *
+ * A part runs to its last milestone's chapter; chapters are numbered across
+ * the whole book ("Lake ch. 4" = chapter 17 when Nightside has 13). Dates take
+ * the post's year and roll into the next year when the month goes backwards.
+ * Returns null when no milestone is found.
+ */
+export function parseSchedule(text, postedAt, { title = '', author = '' } = {}) {
+  const lines = String(text || '').split('\n').map((l) => PLAIN(l).trim()).filter(Boolean);
+  const MS = /^ch(?:apter)?\.?\s*(\d+)\s+by\s+([a-z]{3})[a-z]*\.?\s+(\d{1,2})\b/i;
+  const parts = [];
+  let cur = null;
+  for (const l of lines) {
+    const m = MS.exec(l);
+    if (m) {
+      if (!cur) { cur = { name: '', milestones: [] }; parts.push(cur); }
+      cur.milestones.push({ ch: +m[1], mon: MONTHS[m[2].toLowerCase()], day: +m[3] });
+    } else if (l.length <= 40 && !/[.:!?#@]$|https?:/.test(l) && !/^#/.test(l)) {
+      cur = { name: l, milestones: [] }; parts.push(cur);
+    }
+  }
+  const real = parts.filter((p) => p.milestones.length && p.milestones.every((m) => m.mon));
+  if (!real.length) return null;
+  let year = new Date(postedAt || Date.now()).getUTCFullYear(), lastMon = 0, offset = 0;
+  const labels = [], schedule = [];
+  for (const p of real) {
+    const n = Math.max(...p.milestones.map((m) => m.ch));
+    for (let i = 1; i <= n; i++) labels.push(p.name ? `${p.name} ${i}` : `chapter ${offset + i}`);
+    for (const m of p.milestones) {
+      if (m.mon < lastMon) year++;
+      lastMon = m.mon;
+      schedule.push({ chapter: offset + m.ch, by: `${year}-${String(m.mon).padStart(2, '0')}-${String(m.day).padStart(2, '0')}` });
+    }
+    offset += n;
+  }
+  const book = { title: title || real.map((p) => p.name).filter(Boolean).join(' + ') || 'untitled', chapters: offset, schedule };
+  if (real.some((p) => p.name)) book.chapterLabels = labels;
+  if (author) book.author = author;
+  return book;
+}
+
+/** A book title from a link card's title: "Litany of the Long Sun (The Book of the Long Sun #1-2)" → "Litany of the Long Sun". */
+export const cleanTitle = (t) => String(t || '').replace(/\s*\([^)]*\)\s*$/, '').replace(/\s+by\s+.+$/i, '').trim();
+
+/** The author an announcement names: "time to read Gene Wolfe." → "Gene Wolfe". */
+export function authorFrom(text) {
+  const m = /\bread ([A-Z][A-Za-z'’-]+(?: (?:[A-Z]\.|[A-Z][A-Za-z'’-]+)){1,3})/.exec(PLAIN(String(text || '')));
+  return m ? m[1].replace(/ [A-Z]\.$/, '') : '';
 }

@@ -67,6 +67,17 @@ button:disabled { opacity: .5; }
 .hostform summary { cursor: pointer; color: var(--ink); }
 .hostform form { display: grid; gap: .5rem; margin-top: .6rem; max-width: 420px; }
 .hostform label { display: grid; gap: .2rem; color: var(--muted); }
+.hostform .row { display: flex; gap: .4rem; }
+.hostform .row input { flex: 1; min-width: 0; }
+.sched { font: .78rem var(--mono); margin-top: .4rem; }
+.schedule { font: .72rem var(--mono); color: var(--muted); margin-top: .2rem; }
+.schedule summary { cursor: pointer; }
+.schedule ul { margin: .3rem 0 0; padding-left: 1.1rem; }
+.schedule li.past { text-decoration: line-through; opacity: .6; }
+.schedule li.next { color: var(--ink); font-weight: 600; }
+#standings .bar { position: relative; }
+#standings .bar b { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--muted); opacity: .55; transform: translateX(-1px); }
+#standings li.behind .c { color: var(--bad); }
 .compose { display: grid; gap: .4rem; margin: .4rem 0 .8rem; }
 .compose textarea { width: 100%; resize: vertical; font: 1rem/1.5 var(--serif); }
 .crow { display: flex; gap: .5rem; justify-content: space-between; }
@@ -92,6 +103,8 @@ footer a { color: var(--muted); }
   <div id="book"><p class="quiet">loading…</p></div>
   <details id="hostform" class="hostform hidden"><summary>set the club's book</summary>
     <form>
+      <label>from a post <span class="row"><input id="bpost" placeholder="https://bsky.app/profile/…/post/…"><button type="button" id="bfrom" class="ghost">read it</button></span></label>
+      <div id="bpreview" class="quiet"></div>
       <label>title <input id="btitle" maxlength="300" required></label>
       <label>author <input id="bauthor" maxlength="300"></label>
       <label>chapters <input id="bchapters" type="number" min="1" max="1000" required></label>

@@ -35,12 +35,38 @@
               "type": "string",
               "maxLength": 100
             },
-            "description": "Optional names for chapters (\"Letter 1\", \"Chapter 1\"...)."
+            "description": "Optional names for chapters, in order (\"Nightside 1\" \u2026 \"Lake 13\"), so a book in parts can be numbered across the whole."
           },
           "createdAt": {
             "type": "string",
             "format": "datetime"
+          },
+          "schedule": {
+            "type": "array",
+            "maxLength": 200,
+            "description": "Reading deadlines: by each date, read through that chapter (numbered across the whole book).",
+            "items": {
+              "type": "ref",
+              "ref": "#milestone"
+            }
           }
+        }
+      }
+    },
+    "milestone": {
+      "type": "object",
+      "required": [
+        "chapter",
+        "by"
+      ],
+      "properties": {
+        "chapter": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "by": {
+          "type": "string",
+          "description": "YYYY-MM-DD, the day the reading is due."
         }
       }
     }

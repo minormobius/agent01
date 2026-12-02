@@ -21,11 +21,33 @@ narrowed to one club and one book at a time.
 
 | collection | who writes it | key | holds |
 |---|---|---|---|
-| `com.minomobi.club.book` | the host only (others' are ignored) | tid | title, author, chapter count |
+| `com.minomobi.club.book` | the host only (others' are ignored) | tid | title, author, chapter count; optional `chapterLabels` ("Nightside 1" … "Lake 13", for a book in parts numbered across the whole) and `schedule` (`[{chapter, by: YYYY-MM-DD}]`) |
 | `com.minomobi.club.progress` | each member | **the book's rkey** (one per member per book; moving the slider replaces it) | book URI, chapter, updatedAt |
 | `com.minomobi.club.note` | each member | tid | book URI, chapter (omitted = general talk), text |
 
-The current book is the host's newest valid `book` record. Lexicons live in
+The current book is the host's newest valid `book` record.
+
+**Setting a book from the announcement post.** The host form's *from a post*
+box takes a bsky.app post link. It reads the post through the public API and
+`parseSchedule()` turns it into a book:
+- the title comes from its link card (`cleanTitle` drops the parenthetical);
+- the author from "read <Name>" (`authorFrom`);
+- parts from bare heading lines;
+- deadlines from `Ch N by Mon D` lines.
+
+A part runs to its last deadline's chapter. Dates take the post's year and roll
+over when the month goes backwards.
+
+The first book (2026-12-02) is *Litany of the Long Sun*: Nightside + Lake, 26
+chapters, 8 deadlines from Dec 11 to Jan 29. It came from
+`at://did:plc:7zre4plmd5jllccww575j6sb/app.bsky.feed.post/3n3knwfpjec27`, and
+that exact text is the selftest's fixture.
+
+The page shows:
+- the next deadline;
+- a "you're behind" note once one passes;
+- the deadlines as ticks on every progress bar, with members behind in red;
+- chapter names everywhere. Lexicons live in
 `club/lexicons/`.
 
 **These are public.** Anyone can read them from a member's repo, like posts.

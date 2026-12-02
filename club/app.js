@@ -5,7 +5,7 @@
 //   and write notes (com.minomobi.club.note).
 // Notes past your chapter are counted, not shown (club.js `gate`).
 import { AuthClient } from './auth.js';
-import { NSID, SCOPE, gate, standings, rkeyOf } from './club.js';
+import { NSID, SCOPE, gate, standings, rkeyOf, chapterName, schedulePoint, parseSchedule, cleanTitle, authorFrom } from './club.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -44,11 +44,11 @@ function draw() {
     return;
   }
   for (const id of ['reading', 'standingsH', 'standings', 'notesH', 'notes', 'hidden']) $(id).classList.remove('hidden');
-  $('book').innerHTML = `<div class="title">${esc(B.title)}</div><div class="by">${B.author ? esc(B.author) + ' · ' : ''}${B.chapters} chapters</div>`;
+  $('book').innerHTML = `<div class="title">${esc(B.title)}</div><div class="by">${B.author ? esc(B.author) + ' · ' : ''}${B.chapters} chapters</div>${scheduleHtml(B)}`;
   $('ch').max = String(B.chapters);
   $('ch').value = String(mine);
   $('compose').classList.toggle('hidden', !isMember());
-  $('nch').innerHTML = `<option value="">general</option>` + Array.from({ length: B.chapters }, (_, i) => `<option value="${i + 1}">chapter ${i + 1}</option>`).join('');
+  $('nch').innerHTML = `<option value="">general</option>` + Array.from({ length: B.chapters }, (_, i) => `<option value="${i + 1}">${esc(chapterName(B, i + 1))}</option>`).join('');
   $('nch').value = mine > 0 ? String(Math.min(mine, B.chapters)) : '';
   drawReading();
 }
@@ -61,19 +61,34 @@ function drawAccount() {
 
 function drawReading() {
   const B = C.book;
-  $('chv').textContent = mine === 0 ? 'not started' : mine >= B.chapters ? 'finished' : `chapter ${mine}`;
+  $('chv').textContent = mine === 0 ? 'not started' : mine >= B.chapters ? 'finished' : chapterName(B, mine);
   const g = gate(C.notes, mine, me?.did);
   $('notes').innerHTML = g.shown.map((n) => `
-    <article class="note"><div class="meta"><b>${esc(name(n.author))}</b> · ${n.chapter == null ? 'general' : 'chapter ' + n.chapter} · ${new Date(n.createdAt).toLocaleDateString([], { month: 'short', day: 'numeric' })}
+    <article class="note"><div class="meta"><b>${esc(name(n.author))}</b> · ${n.chapter == null ? 'general' : esc(chapterName(B, n.chapter))} · ${new Date(n.createdAt).toLocaleDateString([], { month: 'short', day: 'numeric' })}
       ${me && n.author === me.did ? `<button class="del" data-uri="${esc(n.uri)}" title="delete this note">delete</button>` : ''}</div><p>${esc(n.text)}</p></article>`).join('')
     || '<p class="quiet">Nothing yet for where you are.</p>';
   $('hidden').innerHTML = g.hiddenTotal
-    ? `🔒 ${g.hiddenTotal} note${g.hiddenTotal > 1 ? 's' : ''} from further on, hidden until you get there: ${g.hidden.map((h) => `ch. ${h.chapter}${h.count > 1 ? ' ×' + h.count : ''}`).join(', ')}`
+    ? `🔒 ${g.hiddenTotal} note${g.hiddenTotal > 1 ? 's' : ''} from further on, hidden until you get there: ${g.hidden.map((h) => `${esc(chapterName(B, h.chapter))}${h.count > 1 ? ' ×' + h.count : ''}`).join(', ')}`
     : mine >= B.chapters && C.notes.length ? 'You have finished. Every note is open.' : '';
   const rows = C.progress.filter((p) => !me || p.did !== me.did).map((p) => ({ author: p.did, name: name(p.did), chapter: p.chapter }));
   rows.push({ author: 'me', name: me ? 'you' : 'you (not saved)', chapter: mine });
   const s = standings(rows, B.chapters);
-  $('standings').innerHTML = s.rows.map((r) => `<li${r.author === 'me' ? ' class="me"' : ''}><span class="n">${esc(r.name)}</span><span class="bar"><i style="width:${(100 * r.chapter / B.chapters).toFixed(1)}%"></i></span><span class="c">${r.chapter}/${B.chapters}</span></li>`).join('');
+  // the schedule's ticks on every bar, and who is behind the reading that is already due
+  const { due } = schedulePoint(B.schedule, today());
+  const ticks = (B.schedule || []).map((m) => `<b style="left:${(100 * m.chapter / B.chapters).toFixed(1)}%" title="${esc(chapterName(B, m.chapter))} by ${esc(m.by)}"></b>`).join('');
+  $('standings').innerHTML = s.rows.map((r) => `<li class="${r.author === 'me' ? 'me' : ''}${due && r.chapter < due.chapter ? ' behind' : ''}"><span class="n">${esc(r.name)}</span><span class="bar"><i style="width:${(100 * r.chapter / B.chapters).toFixed(1)}%"></i>${ticks}</span><span class="c" title="${esc(chapterName(B, r.chapter))}">${r.chapter}/${B.chapters}</span></li>`).join('');
+}
+
+// ── the schedule ─────────────────────────────────────────────────────────────
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const day = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+function scheduleHtml(B) {
+  if (!B.schedule?.length) return '';
+  const { due, next } = schedulePoint(B.schedule, today());
+  const head = next ? `next: <b>${esc(chapterName(B, next.chapter))}</b> by ${esc(day(next.by))}` : 'the schedule is done';
+  const behind = due && mine < due.chapter ? ` <span class="warn">· you're behind: ${esc(chapterName(B, due.chapter))} was due ${esc(day(due.by))}</span>` : '';
+  const rows = [...B.schedule].sort((a, b) => a.by.localeCompare(b.by)).map((m) => `<li class="${m.by < today() ? 'past' : ''}${next && m === next ? ' next' : ''}">${esc(day(m.by))} · ${esc(chapterName(B, m.chapter))}</li>`).join('');
+  return `<div class="sched">${head}${behind}</div><details class="schedule"><summary>schedule</summary><ul>${rows}</ul></details>`;
 }
 
 // ── posting ──────────────────────────────────────────────────────────────────
@@ -88,6 +103,7 @@ let saveT = null;
 $('ch').addEventListener('input', () => {
   mine = parseInt($('ch').value, 10) || 0;
   drawReading();
+  if (C.book.schedule?.length) { const box = $('book').querySelector('.sched'); if (box) box.outerHTML = scheduleHtml(C.book).replace(/<details[\s\S]*$/, ''); }
   try { localStorage.setItem(LOCAL + ':' + C.book.rkey, String(mine)); } catch { /* fine */ }
   if (!isMember()) return;
   clearTimeout(saveT);
@@ -130,6 +146,26 @@ $('notes').addEventListener('click', async (e) => {
   } catch (err) { flash(`couldn't delete: ${err.message}`, true); }
 });
 
+// "from a post": read a club announcement (parts + "Ch 3 by Dec 11" lines) into the form
+let parsed = null;
+$('bfrom').addEventListener('click', async () => {
+  const m = /profile\/([^/]+)\/post\/([a-z0-9]+)/i.exec($('bpost').value.trim());
+  if (!m) { flash('Paste a bsky.app post link.', true); return; }
+  try {
+    const actor = m[1].startsWith('did:') ? m[1] : (await (await fetch(`https://public.api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle=${encodeURIComponent(m[1])}`)).json()).did;
+    const t = await (await fetch(`https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=${encodeURIComponent(`at://${actor}/app.bsky.feed.post/${m[2]}`)}&depth=0&parentHeight=0`)).json();
+    const p = t.thread?.post;
+    if (!p) throw new Error('post not found');
+    const text = p.record?.text || '';
+    const card = p.embed?.external || p.embed?.media?.external;
+    const author = authorFrom(text);
+    parsed = parseSchedule(text, p.record?.createdAt, { title: cleanTitle(card?.title), author });
+    if (!parsed) { flash('No "Ch N by Mon D" lines in that post.', true); return; }
+    $('btitle').value = parsed.title; $('bauthor').value = parsed.author || ''; $('bchapters').value = String(parsed.chapters);
+    $('bpreview').innerHTML = `${parsed.chapters} chapters${parsed.chapterLabels ? ` (${esc(parsed.chapterLabels[0])} … ${esc(parsed.chapterLabels.at(-1))})` : ''} · ${parsed.schedule.length} deadlines: ` + parsed.schedule.map((s) => `${esc(chapterName(parsed, s.chapter))} by ${esc(day(s.by))}`).join(', ');
+  } catch (err) { flash(`couldn't read that post: ${err.message}`, true); }
+});
+
 $('hostform').addEventListener('submit', async (e) => {
   e.preventDefault();
   if (!isHost() || !(await canPost())) return;
@@ -137,6 +173,8 @@ $('hostform').addEventListener('submit', async (e) => {
   if (!title || !(chapters >= 1)) { flash('A book needs a title and a chapter count.', true); return; }
   const rec = { $type: NSID.book, title, chapters, createdAt: new Date().toISOString() };
   if (author) rec.author = author;
+  // the post's parts and deadlines ride along unless the chapter count was changed by hand
+  if (parsed && parsed.chapters === chapters) { if (parsed.chapterLabels) rec.chapterLabels = parsed.chapterLabels; rec.schedule = parsed.schedule; }
   try { await auth.pds.createRecord(NSID.book, rec); flash('book set'); await load(true); }
   catch (err) { flash(`couldn't set the book: ${err.message}`, true); }
 });

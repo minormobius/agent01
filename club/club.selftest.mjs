@@ -2,7 +2,7 @@
 // The roster, assembling the club from members' records, the spoiler gate, the
 // record shapes, the lexicons, and the sign-in scope.
 import { readFileSync, readdirSync } from 'node:fs';
-import { CLUB, NSID, SCOPE, roster, pdsOf, gate, standings, assemble, rkeyOf, validBook, validProgress, validNote } from './club.js';
+import { CLUB, NSID, SCOPE, roster, pdsOf, gate, standings, assemble, rkeyOf, validBook, validProgress, validNote, parseSchedule, schedulePoint, chapterName, cleanTitle, authorFrom } from './club.js';
 
 let fails = 0, passes = 0;
 const ok = (c, m) => { if (c) passes++; else { fails++; console.error('✗ ' + m); } };
@@ -72,6 +72,41 @@ ok(SCOPE === `atproto repo:${NSID.book} repo:${NSID.progress} repo:${NSID.note}`
 const scopeTs = readFileSync(here + '../workers/auth/src/oauth/scope.ts', 'utf8');
 ok(Object.values(NSID).every((n) => scopeTs.includes(`'${n}'`)), "the auth worker's ceiling declares every club collection (else sign-in fails at PAR)");
 ok(readFileSync(here + 'auth.js', 'utf8') === readFileSync(here + '../packages/oauth-client/auth.js', 'utf8'), 'auth.js is a byte-identical copy of packages/oauth-client/auth.js');
+
+// ── a club announcement post → a book with parts and deadlines ───────────────
+// The real one (2026-11-30): Litany of the Long Sun = Nightside + Lake.
+const POST = `𝔽ℝ𝕀𝔼ℕ𝔻𝕊 𝕆𝔽 𝔹𝕆𝕆𝕂 ℂ𝕃𝕌𝔹
+
+It is yet again time to read Gene Wolfe. In this episode, we dive into The Book of the Long Sun, starting with Litany:
+
+Nightside
+Ch 3 by Dec 11
+Ch 7 by Dec 18
+Ch 11 by Dec 25
+Ch 13 by Jan 1
+
+Lake
+Ch 4 by Jan 8
+Ch 7 by Jan 15
+Ch 10 by Jan 22
+Ch 13 by Jan 29
+
+#bskybc`;
+const L = parseSchedule(POST, '2026-11-30T21:19:56.829Z', { title: cleanTitle('Litany of the Long Sun (The Book of the Long Sun #1-2)'), author: 'Gene Wolfe' });
+ok(L && L.title === 'Litany of the Long Sun' && L.author === 'Gene Wolfe', 'title from the link card, parenthetical dropped');
+ok(L.chapters === 26 && L.chapterLabels.length === 26 && L.chapterLabels[0] === 'Nightside 1' && L.chapterLabels[13] === 'Lake 1', 'two parts of 13, numbered across the book');
+ok(L.schedule.map((m) => `${m.chapter}@${m.by}`).join() === '3@2026-12-11,7@2026-12-18,11@2026-12-25,13@2027-01-01,17@2027-01-08,20@2027-01-15,23@2027-01-22,26@2027-01-29', 'eight deadlines; "Lake ch 4" is chapter 17; January rolls into 2027');
+ok(validBook({ ...L, createdAt: now }), 'the parsed book is a valid book record');
+ok(!validBook({ ...L, createdAt: now, schedule: [{ chapter: 27, by: '2027-01-01' }] }) && !validBook({ ...L, createdAt: now, schedule: [{ chapter: 3, by: 'Dec 11' }] }), 'a deadline past the end, or not a date, is refused');
+ok(parseSchedule('no deadlines here\njust words', now) === null, 'a post with no "Ch N by" lines is not a schedule');
+const one = parseSchedule('Ch 5 by Mar 3\nCh 10 by Mar 10', '2027-02-01T00:00:00Z', { title: 'X' });
+ok(one.chapters === 10 && !one.chapterLabels && one.schedule[1].by === '2027-03-10', 'a book without parts: plain chapter numbers');
+ok(authorFrom(POST) === 'Gene Wolfe' && authorFrom('time to read Ursula K. Le Guin again') === 'Ursula K. Le Guin' && authorFrom('nothing') === '', 'the author an announcement names, without the full stop after it');
+ok(chapterName(L, 17) === 'Lake 4' && chapterName({ chapters: 5 }, 2) === 'chapter 2' && chapterName(L, 0) === 'not started', 'chapter names');
+const sp = schedulePoint(L.schedule, '2026-12-19');
+ok(sp.due.chapter === 7 && sp.next.chapter === 11, 'on Dec 19: Nightside 7 was due, Nightside 11 is next');
+ok(schedulePoint(L.schedule, '2026-12-11').next.chapter === 3, 'a deadline is still "next" on its own day');
+ok(schedulePoint(L.schedule, '2027-02-01').next === null, 'after the last deadline there is no next');
 
 console.log(fails ? `✗ ${fails} failed, ${passes} passed` : `✓ club selftest: ${passes} passed`);
 process.exit(fails ? 1 : 0);
