@@ -8,7 +8,8 @@
 // A milestone's discussion opens once you have read through its last chapter.
 import { AuthClient } from './auth.js';
 import { attachHandleTypeahead } from './typeahead.js';
-import { NSID, SCOPE, rkeyOf, chapterName, rangeName, schedulePoint, milestones, discussion, expectedChapter, parseSchedule, cleanTitle, authorFrom } from './club.js';
+import { shrinkImage, recorder, recordingType, clock, MAX_VOICE_MS } from './media.js';
+import { NSID, SCOPE, MEDIA_SCOPE, rkeyOf, chapterName, rangeName, schedulePoint, milestones, discussion, expectedChapter, parseSchedule, cleanTitle, authorFrom } from './club.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -105,12 +106,41 @@ function drawRoad() {
 function shortName(B, n) { const l = chapterName(B, n); const m = /^(\S)\S*\s+(\d+)$/.exec(l); return m && B.chapterLabels ? m[1] + m[2] : `ch ${n}`; }
 
 // ── discussion, by milestone ─────────────────────────────────────────────────
+// a member's pictures and voice notes live on their own PDS; fetch them from there
+const blobUrl = (did, cid) => { const pds = member(did)?.pds; return pds && cid ? `${pds.replace(/\/$/, '')}/xrpc/com.atproto.sync.getBlob?did=${encodeURIComponent(did)}&cid=${encodeURIComponent(cid)}` : ''; };
+function mediaHtml(n) {
+  const imgs = (n.images || []).filter((i) => i.cid);
+  const pics = imgs.length ? `<div class="pics n${imgs.length}">${imgs.map((i) => { const u = n.local?.[i.cid] || blobUrl(n.author, i.cid); return `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="${esc(i.alt)}" loading="lazy"${i.w && i.h ? ` width="${i.w}" height="${i.h}"` : ''}></a>`; }).join('')}</div>` : '';
+  const voice = n.audio?.cid ? `<div class="voice"><audio controls preload="none" src="${esc(n.local?.[n.audio.cid] || blobUrl(n.author, n.audio.cid))}"></audio><span>${esc(clock(n.audio.durationMs))}</span></div>` : '';
+  return pics + voice;
+}
 function noteHtml(n) {
   const m = member(n.author);
   return `<div class="note"><div class="meta">${m?.avatar ? `<img src="${esc(thumb(m.avatar))}" alt="">` : ''}<b>${esc(name(n.author))}</b><span>${esc(new Date(n.createdAt).toLocaleDateString([], { month: 'short', day: 'numeric' }))}</span>
-    ${me && n.author === me.did ? `<button class="del" data-uri="${esc(n.uri)}">delete</button>` : ''}</div><p>${esc(n.text)}</p></div>`;
+    ${me && n.author === me.did ? `<button class="del" data-uri="${esc(n.uri)}">delete</button>` : ''}</div>${n.text ? `<p>${esc(n.text)}</p>` : ''}${mediaHtml(n)}</div>`;
 }
-const addHtml = (key, label) => (isMember() ? `<form class="add" data-ch="${key}"><textarea maxlength="3000" placeholder="${esc(label)}"></textarea><button>post</button></form>` : '');
+
+// ── drafts: a section's text, pictures and voice note survive every redraw ───
+// (moving your chapter redraws the discussion). Text also survives a sign-in
+// round trip, in sessionStorage; attachments are only ever picked after the
+// upload permission is in hand, so they never have to.
+const drafts = new Map();          // key ('' = general, else the stretch's last chapter) -> { text, images: [], audio }
+const draft = (key) => { if (!drafts.has(key)) { let text = ''; try { text = sessionStorage.getItem('club:draft:' + key) || ''; } catch { /* fine */ } drafts.set(key, { text, images: [], audio: null }); } return drafts.get(key); };
+function attachHtml(d) {
+  const ims = d.images.map((im, k) => `<span class="att"><img src="${esc(im.url)}" alt=""><input data-alt="${k}" maxlength="2000" placeholder="describe it" value="${esc(im.alt)}"><button type="button" class="x" data-rmimg="${k}" aria-label="remove picture">×</button></span>`).join('');
+  const au = d.audio ? `<span class="att aud"><audio controls src="${esc(d.audio.url)}"></audio><span>${esc(clock(d.audio.durationMs))}</span><button type="button" class="x" data-rmaud aria-label="remove voice note">×</button></span>` : '';
+  return ims + au;
+}
+const canRecord = () => recordingType() !== null;
+function addHtml(key, label) {
+  if (!isMember()) return '';
+  const d = draft(String(key));
+  return `<form class="add" data-ch="${key}"><textarea maxlength="3000" placeholder="${esc(label)}">${esc(d.text)}</textarea>
+    <div class="atts">${attachHtml(d)}</div>
+    <div class="tools"><button type="button" class="ghost" data-pick ${d.images.length >= 4 ? 'disabled' : ''} title="add pictures (up to 4)">📷</button><input type="file" accept="image/*" multiple hidden>
+    ${canRecord() ? `<button type="button" class="ghost rec" data-rec ${d.audio ? 'disabled' : ''} title="record a voice note (up to ${MAX_VOICE_MS / 60000} min)">🎙</button>` : ''}<span class="rect"></span>
+    <button class="post">post</button></div></form>`;
+}
 
 function drawTalk() {
   const B = C.book, D = discussion(B, C.notes, mine, me?.did);
@@ -132,10 +162,20 @@ function drawTalk() {
 
 // ── posting ──────────────────────────────────────────────────────────────────
 function flash(text, err = false) { $('flash').textContent = text; $('flash').className = err ? 'flash err' : 'flash'; clearTimeout(flash.t); flash.t = setTimeout(() => { $('flash').textContent = ''; }, 4000); }
-async function canPost() {
+// Text needs only the repo: scopes; pictures and voice notes also need blob: uploads.
+// A session from before media existed has only the former, so uploads ask once.
+const REPO_SCOPE = SCOPE.replace(' ' + MEDIA_SCOPE, '');
+async function canPost(withMedia = false) {
   if (!me) { flash('Sign in first.', true); return false; }
-  if (!auth.hasScope(SCOPE)) { await auth.ensureScope(SCOPE); return false; }   // re-consent, then back here
+  const need = withMedia ? SCOPE : REPO_SCOPE;
+  if (!auth.hasScope(need)) { await auth.ensureScope(need); return false; }   // re-consent, then back here
   return true;
+}
+async function mediaAllowed() {
+  if (auth.hasScope(MEDIA_SCOPE)) return true;
+  if (!confirm('To add pictures or voice notes, Bluesky needs to let this site upload files to your account. You will come straight back here.')) return false;
+  await auth.ensureScope(SCOPE);
+  return false;
 }
 
 // Where I am. One record per member per book (rkey = the book's), overwritten on
@@ -184,22 +224,86 @@ $('talk').addEventListener('click', async (e) => {
     drawTalk();
   } catch (err) { flash(`couldn't delete: ${err.message}`, true); }
 });
+$('talk').addEventListener('input', (e) => {
+  const f = e.target.closest('.add'); if (!f) return;
+  const d = draft(f.dataset.ch);
+  if (e.target.matches('textarea')) { d.text = e.target.value; try { sessionStorage.setItem('club:draft:' + f.dataset.ch, d.text); } catch { /* fine */ } }
+  if (e.target.dataset.alt !== undefined) d.images[+e.target.dataset.alt].alt = e.target.value;
+});
+const redrawAtts = (f) => { const d = draft(f.dataset.ch); f.querySelector('.atts').innerHTML = attachHtml(d); f.querySelector('[data-pick]').disabled = d.images.length >= 4; const r = f.querySelector('[data-rec]'); if (r) r.disabled = !!d.audio; };
+$('talk').addEventListener('change', async (e) => {
+  const f = e.target.closest('.add'); if (!f || e.target.type !== 'file') return;
+  const d = draft(f.dataset.ch);
+  for (const file of [...e.target.files].slice(0, 4 - d.images.length)) {
+    try { const s = await shrinkImage(file); d.images.push({ ...s, url: URL.createObjectURL(s.blob), alt: '' }); }
+    catch (err) { flash(err.message, true); }
+  }
+  e.target.value = '';
+  redrawAtts(f);
+});
+let rec = null;
+$('talk').addEventListener('click', async (e) => {
+  const f = e.target.closest('.add'); if (!f) return;
+  const d = draft(f.dataset.ch);
+  if (e.target.closest('[data-pick]')) { if (await mediaAllowed()) f.querySelector('input[type=file]').click(); return; }
+  if (e.target.closest('[data-rmimg]')) { const k = +e.target.closest('[data-rmimg]').dataset.rmimg; URL.revokeObjectURL(d.images[k].url); d.images.splice(k, 1); redrawAtts(f); return; }
+  if (e.target.closest('[data-rmaud]')) { URL.revokeObjectURL(d.audio.url); d.audio = null; redrawAtts(f); return; }
+  const rb = e.target.closest('[data-rec]');
+  if (!rb) return;
+  const tick = f.querySelector('.rect');
+  if (rec?.recording) {                                            // stop
+    const out = await rec.stop(); rec = null;
+    rb.classList.remove('on'); rb.textContent = '🎙'; tick.textContent = '';
+    if (out.durationMs < 600) { flash('too short to keep', true); return; }
+    d.audio = { ...out, url: URL.createObjectURL(out.blob) };
+    redrawAtts(f);
+    return;
+  }
+  if (!(await mediaAllowed())) return;
+  rec = recorder({ onTick: (ms) => { tick.textContent = `● ${clock(ms)} / ${clock(MAX_VOICE_MS)}`; }, onAutoStop: () => rb.click() });
+  try { await rec.start(); rb.classList.add('on'); rb.textContent = '■'; tick.textContent = '● 0:00'; }
+  catch (err) { rec = null; flash(`couldn't record: ${err.message || err}`, true); }
+});
 $('talk').addEventListener('submit', async (e) => {
   const f = e.target.closest('.add');
   if (!f) return;
   e.preventDefault();
+  const d = draft(f.dataset.ch);
   const text = f.querySelector('textarea').value.trim();
-  if (!text || !(await canPost())) return;
-  const rec = { $type: NSID.note, book: C.book.uri, text, createdAt: new Date().toISOString() };
-  if (f.dataset.ch) rec.chapter = parseInt(f.dataset.ch, 10);
-  f.querySelector('button').disabled = true;
+  const media = d.images.length > 0 || !!d.audio;
+  if (!text && !media) return;
+  if (d.images.some((im) => !im.alt.trim()) && !confirm('Some pictures have no description. Post anyway?')) return;
+  if (!(await canPost(media))) return;
+  const btn = f.querySelector('.post');
+  btn.disabled = true;
   try {
+    const rec = { $type: NSID.note, book: C.book.uri, text, createdAt: new Date().toISOString() };
+    if (f.dataset.ch) rec.chapter = parseInt(f.dataset.ch, 10);
+    const local = {};                                   // show what we just sent without waiting on the PDS
+    if (d.images.length) {
+      btn.textContent = 'uploading…';
+      rec.images = [];
+      for (const im of d.images) {
+        const blob = await auth.pds.uploadBlob(im.blob, 'image/jpeg');   // returns the blob ref itself
+        rec.images.push({ image: blob, alt: im.alt.trim(), aspectRatio: { width: im.width, height: im.height } });
+        local[blob.ref.$link] = im.url;
+      }
+    }
+    if (d.audio) {
+      btn.textContent = 'uploading…';
+      const blob = await auth.pds.uploadBlob(d.audio.blob, d.audio.mime);
+      rec.audio = { blob, durationMs: d.audio.durationMs };
+      local[blob.ref.$link] = d.audio.url;
+    }
     const r = await auth.pds.createRecord(NSID.note, rec);
-    C.notes.push({ uri: r.uri, author: me.did, chapter: rec.chapter ?? null, text, createdAt: rec.createdAt });
+    C.notes.push({ uri: r.uri, author: me.did, chapter: rec.chapter ?? null, text, createdAt: rec.createdAt, local,
+      images: (rec.images || []).map((i) => ({ cid: i.image.ref.$link, alt: i.alt, w: i.aspectRatio.width, h: i.aspectRatio.height })),
+      audio: rec.audio ? { cid: rec.audio.blob.ref.$link, durationMs: rec.audio.durationMs } : null });
     if (rec.chapter) open.add(milestones(C.book).find((m) => rec.chapter >= m.start && rec.chapter <= m.end)?.i);
+    drafts.delete(f.dataset.ch); try { sessionStorage.removeItem('club:draft:' + f.dataset.ch); } catch { /* fine */ }
     drawTalk();
     flash('posted');
-  } catch (err) { flash(`couldn't post: ${err.message}`, true); f.querySelector('button').disabled = false; }
+  } catch (err) { flash(`couldn't post: ${err.message}`, true); btn.disabled = false; btn.textContent = 'post'; }
 });
 
 // ── the host: set a book, optionally from the announcement post ──────────────

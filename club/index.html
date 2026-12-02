@@ -101,7 +101,27 @@ h2 { font: 600 .68rem var(--mono); letter-spacing: .12em; text-transform: upperc
 .note .del { margin-left: auto; background: none; border: 0; color: var(--muted); padding: 0; font: .62rem var(--mono); text-decoration: underline; }
 .add { display: grid; gap: .35rem; margin-top: .45rem; }
 .add textarea { width: 100%; resize: vertical; font: .95rem/1.45 var(--serif); min-height: 2.6rem; }
-.add button { justify-self: end; }
+.tools { display: flex; align-items: center; gap: .35rem; }
+.tools .post { margin-left: auto; }
+.tools .ghost { padding: .25rem .5rem; font-size: .95rem; line-height: 1; }
+.tools .rec.on { background: var(--bad); border-color: var(--bad); color: #fff; }
+.rect { font: .7rem var(--mono); color: var(--bad); }
+.atts { display: flex; flex-wrap: wrap; gap: .4rem; }
+.atts:empty { display: none; }
+.att { position: relative; display: grid; gap: .2rem; width: 104px; }
+.att img { width: 104px; height: 78px; object-fit: cover; border-radius: 5px; background: var(--rule-2); }
+.att input { font-size: .66rem; padding: .2rem .3rem; width: 100%; }
+.att.aud { width: auto; display: flex; align-items: center; gap: .4rem; font: .7rem var(--mono); color: var(--muted); }
+.att.aud audio { height: 32px; max-width: 220px; }
+.att .x { position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; padding: 0; border-radius: 50%; font: .8rem/1 var(--mono); }
+.att.aud .x { position: static; }
+.pics { display: grid; gap: 4px; margin-top: .35rem; grid-template-columns: 1fr 1fr; max-width: 520px; }
+.pics.n1 { grid-template-columns: 1fr; }
+.pics a { display: block; }
+.pics img { width: 100%; height: auto; max-height: 420px; object-fit: cover; border-radius: 6px; background: var(--rule-2); display: block; }
+.pics.n2 img, .pics.n3 img, .pics.n4 img { aspect-ratio: 4 / 3; height: auto; }
+.voice { display: flex; align-items: center; gap: .5rem; margin-top: .35rem; font: .7rem var(--mono); color: var(--muted); }
+.voice audio { height: 34px; max-width: 100%; }
 
 /* host */
 .hostform { margin: .5rem 0; font: .76rem var(--mono); }

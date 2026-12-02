@@ -57,10 +57,22 @@ export function validBook(r) {
   return true;
 }
 export function validProgress(r) { return !!r && str(r.book, 512) && nat(r.chapter) && str(r.updatedAt, 64); }
-export function validNote(r) { return !!r && str(r.book, 512) && str(r.text, 3000) && (r.chapter === undefined || nat(r.chapter)) && str(r.createdAt, 64); }
+// a blob as listRecords returns it: { $type: 'blob', ref: { $link: cid }, mimeType, size }
+export const blobCid = (b) => (b && typeof b === 'object' ? (typeof b.ref?.$link === 'string' ? b.ref.$link : typeof b.cid === 'string' ? b.cid : null) : null);
+const isBlob = (b, kind, max) => !!blobCid(b) && typeof b.mimeType === 'string' && b.mimeType.startsWith(kind + '/') && (b.size === undefined || (Number.isInteger(b.size) && b.size <= max));
+export function validNote(r) {
+  if (!r || !str(r.book, 512) || !str(r.createdAt, 64) || !(r.chapter === undefined || nat(r.chapter))) return false;
+  if (r.text !== undefined && typeof r.text !== 'string') return false;
+  if ((r.text || '').length > 3000) return false;
+  if (r.images !== undefined && !(Array.isArray(r.images) && r.images.length <= 4 && r.images.every((i) => i && isBlob(i.image, 'image', 2000000) && typeof i.alt === 'string' && i.alt.length <= 2000))) return false;
+  if (r.audio !== undefined && !(r.audio && isBlob(r.audio.blob, 'audio', 5000000) && Number.isInteger(r.audio.durationMs) && r.audio.durationMs >= 0 && r.audio.durationMs <= 600000)) return false;
+  return !!((r.text || '').trim() || r.images?.length || r.audio);   // a note says something
+}
 
 export const NSID = { book: 'com.minomobi.club.book', progress: 'com.minomobi.club.progress', note: 'com.minomobi.club.note' };
-export const SCOPE = `atproto repo:${NSID.book} repo:${NSID.progress} repo:${NSID.note}`;
+// uploads ride on blob: scopes; a note with pictures or a voice note needs them
+export const MEDIA_SCOPE = 'blob:image/* blob:audio/*';
+export const SCOPE = `atproto repo:${NSID.book} repo:${NSID.progress} repo:${NSID.note} ${MEDIA_SCOPE}`;
 export const rkeyOf = (uri) => String(uri || '').split('/').pop();
 
 /**
@@ -84,7 +96,12 @@ export function assemble({ members, books = [], progress = [], notes = [] }) {
   }
   const ns = notes
     .filter((n) => isMember.has(n.did) && validNote(n.value) && n.value.book === book.uri && (n.value.chapter === undefined || n.value.chapter <= book.chapters))
-    .map((n) => ({ uri: n.uri, author: n.did, chapter: n.value.chapter ?? null, text: n.value.text, createdAt: n.value.createdAt }));
+    .map((n) => ({
+      uri: n.uri, author: n.did, chapter: n.value.chapter ?? null, text: n.value.text || '', createdAt: n.value.createdAt,
+      // media stays on the author's PDS; the page fetches it from there by CID
+      images: (n.value.images || []).map((i) => ({ cid: blobCid(i.image), mime: i.image.mimeType, alt: i.alt, w: i.aspectRatio?.width || null, h: i.aspectRatio?.height || null })),
+      audio: n.value.audio ? { cid: blobCid(n.value.audio.blob), mime: n.value.audio.blob.mimeType, durationMs: n.value.audio.durationMs } : null,
+    }));
   return { book, progress: [...latest.values()], notes: ns };
 }
 

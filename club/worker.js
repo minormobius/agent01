@@ -60,7 +60,8 @@ export async function buildClub() {
   const club = assemble({ members: dids, books, progress, notes });
   return {
     club: { name: list?.name || CLUB.name, description: list?.description || '', list: CLUB.list, host: CLUB.owner },
-    members: dids.map((did) => { const p = profiles.get(did) || {}; return { did, handle: p.handle || null, displayName: p.displayName || null, avatar: p.avatar || null, host: did === CLUB.owner }; }),
+    // pds rides along so the page can fetch a member's pictures and voice notes from where they live
+    members: dids.map((did, k) => { const p = profiles.get(did) || {}; return { did, handle: p.handle || null, displayName: p.displayName || null, avatar: p.avatar || null, host: did === CLUB.owner, pds: pds[k] || null }; }),
     ...club,
     checkedAt: new Date().toISOString(),
   };

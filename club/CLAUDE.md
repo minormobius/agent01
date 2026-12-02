@@ -23,7 +23,7 @@ narrowed to one club and one book at a time.
 |---|---|---|---|
 | `com.minomobi.club.book` | the host only (others' are ignored) | tid | title, author, chapter count; optional `chapterLabels` ("Nightside 1" … "Lake 13", for a book in parts numbered across the whole) and `schedule` (`[{chapter, by: YYYY-MM-DD}]`) |
 | `com.minomobi.club.progress` | each member | **the book's rkey** (one per member per book; moving the slider replaces it) | book URI, chapter, updatedAt |
-| `com.minomobi.club.note` | each member | tid | book URI, chapter (omitted = general talk), text |
+| `com.minomobi.club.note` | each member | tid | book URI, chapter (omitted = general talk), text; optional `images` (≤ 4 blobs with alt text and aspect ratio) and `audio` (a voice note blob + `durationMs`). A note needs text or an attachment |
 
 The current book is the host's newest valid `book` record.
 
@@ -55,6 +55,40 @@ that exact text is the selftest's fixture.
 - **Discussion by milestone.** `milestones()` cuts the book into the stretches between deadlines; chapters past the last deadline form an undated final stretch. `discussion()` files each note into the stretch containing its chapter. A stretch **opens once you've read through its last chapter**, so nothing in it can spoil what you haven't read. Locked stretches show only a count, your own notes always show, and General is for notes with no chapter. Posting into a stretch writes `chapter = the stretch's last chapter`.
 - **Header.** A small title, and the avatar top-right when signed in (a tap opens sign-out). Signed out, it shows a handle box with typeahead: `typeahead.js`, a synced copy of `packages/oauth-client/typeahead.js`, pointed at `public.api.bsky.app`.
 
+## Pictures and voice notes (2026-12-02)
+
+Attachments are **blobs on the poster's own PDS**, referenced from the note
+record the way a Bluesky post references its images. The page fetches them
+straight from that PDS with `com.atproto.sync.getBlob`. Bluesky's PDSes send
+`access-control-allow-origin: *` on it, checked. `/api/club` carries each
+member's `pds` for exactly this.
+
+- **Pictures** (`media.js` `shrinkImage`) are shrunk in the browser to a
+  2000 px edge and a JPEG under 950 KB before upload: a 4.1 MB 3000×2000 PNG
+  became 947 KB. Up to 4 per note. Alt text is asked for, and posting without
+  it needs a confirm.
+- **Voice notes** (`recorder`) use MediaRecorder at 32 kbps Opus: about 240 KB
+  a minute, capped at 3 minutes. Chrome and Firefox record `audio/webm`,
+  Safari `audio/mp4`. A reference PDS (`@atproto/dev-env` 0.7.29) accepted
+  and served both. Chrome's webm carries no duration header, so the player
+  cannot show a total; the page prints `durationMs` beside it.
+- **Scopes.** Uploads need `blob:image/*` and `blob:audio/*`, which are already
+  in the auth ceiling. `SCOPE` includes them for new sign-ins. A session from
+  before media existed has only the `repo:` scopes. Text still posts on it, but
+  tapping 📷 or 🎙 explains and re-consents **before** a file is picked, so
+  nothing attached is lost to the redirect.
+- **Drafts** (text, pictures, voice) are kept per section across the redraws
+  that moving your chapter causes. Text also survives a sign-in round trip
+  (sessionStorage).
+
+Verified in Chromium with a fake microphone (`--use-fake-device-for-media-stream`),
+a fake auth worker and a fake PDS blob store:
+- the picture shrank and uploaded with its alt text;
+- the recording uploaded;
+- the note record was right;
+- the other member saw the picture and got a playable voice note;
+- an old session was asked to re-consent with the full scope.
+
 ## Files
 
 | file | what it is |
@@ -63,6 +97,7 @@ that exact text is the selftest's fixture.
 | `worker.js` | `/api/club`: the roster's profiles, the host's books, every member's progress and notes via public `listRecords`, assembled. Cached 60 s; `?fresh=1` skips the cache. Never writes |
 | `app.js`, `index.html` | sign-in, the host's book form, the chapter slider (debounced `putRecord`), the composer, delete-your-own, the gated feed |
 | `auth.js`, `typeahead.js` | byte-identical copies of `packages/oauth-client/{auth,typeahead}.js`. `scripts/sync-dataviz.mjs` and the selftest keep them honest. **Never edit the copies** |
+| `media.js` | browser only: `shrinkImage`, `recorder` (MediaRecorder, auto-stop), `clock` |
 | `club.selftest.mjs` | roster, `assemble` (wrong book, non-members, junk, clamping), the gate, records, lexicons ↔ `NSID`, the scope, and that the auth ceiling declares every club collection |
 
 ## Membership

@@ -68,8 +68,10 @@ ok(validNote({ book: 'at://x', text: 'hi', createdAt: now }) && validNote({ book
 const lex = readdirSync(here + 'lexicons').map((f) => JSON.parse(readFileSync(here + 'lexicons/' + f, 'utf8')));
 ok(lex.map((l) => l.id).sort().join() === Object.values(NSID).sort().join(), 'one lexicon per collection, no others');
 ok(lex.every((l) => l.lexicon === 1 && l.defs.main.type === 'record'), 'all three are records');
-ok(SCOPE === `atproto repo:${NSID.book} repo:${NSID.progress} repo:${NSID.note}`, 'the sign-in asks for the three club collections and nothing else');
 const scopeTs = readFileSync(here + '../workers/auth/src/oauth/scope.ts', 'utf8');
+ok(SCOPE === `atproto repo:${NSID.book} repo:${NSID.progress} repo:${NSID.note} blob:image/* blob:audio/*`, 'the sign-in asks for the three club collections, image and audio uploads, and nothing else');
+ok(/'image\/\*'/.test(scopeTs.replace(/\s/g, '')) || scopeTs.includes("'image/*'"), "the auth ceiling declares image uploads");
+ok(scopeTs.includes("'audio/*'"), "the auth ceiling declares audio uploads (else a voice note fails at PAR)");
 ok(Object.values(NSID).every((n) => scopeTs.includes(`'${n}'`)), "the auth worker's ceiling declares every club collection (else sign-in fails at PAR)");
 ok(readFileSync(here + 'auth.js', 'utf8') === readFileSync(here + '../packages/oauth-client/auth.js', 'utf8'), 'auth.js is a byte-identical copy of packages/oauth-client/auth.js');
 
@@ -129,6 +131,20 @@ ok(expectedChapter(LB, '2026-12-02') === 0 && expectedChapter(LB, '2026-12-11') 
 ok(Math.abs(expectedChapter(LB, '2026-12-14') - (3 + 4 * 3 / 7)) < 1e-9, 'pace: linear between deadlines');
 ok(expectedChapter({ chapters: 5, createdAt: now }, '2027-01-01') === null, 'no schedule, no pace');
 ok(readFileSync(here + 'typeahead.js', 'utf8') === readFileSync(here + '../packages/oauth-client/typeahead.js', 'utf8'), 'typeahead.js is a byte-identical copy of packages/oauth-client/typeahead.js');
+
+// ── pictures and voice notes ─────────────────────────────────────────────────
+const IMG = { $type: 'blob', ref: { $link: 'bafkreiimage' }, mimeType: 'image/jpeg', size: 400000 };
+const AUD = { $type: 'blob', ref: { $link: 'bafkreiaudio' }, mimeType: 'audio/webm', size: 240000 };
+ok(validNote({ book: 'at://x', text: '', images: [{ image: IMG, alt: 'a map of the Whorl' }], createdAt: now }), 'a picture alone is a note');
+ok(validNote({ book: 'at://x', audio: { blob: AUD, durationMs: 42000 }, createdAt: now }), 'a voice note alone is a note');
+ok(!validNote({ book: 'at://x', text: '  ', createdAt: now }), 'blank text with nothing attached is not a note');
+ok(!validNote({ book: 'at://x', text: 'x', images: Array(5).fill({ image: IMG, alt: '' }), createdAt: now }), 'at most four pictures');
+ok(!validNote({ book: 'at://x', text: 'x', images: [{ image: { ...IMG, mimeType: 'audio/webm' }, alt: '' }], createdAt: now }), 'a picture must be an image');
+ok(!validNote({ book: 'at://x', text: 'x', images: [{ image: { ...IMG, size: 3000000 }, alt: '' }], createdAt: now }), 'a picture over 2 MB is refused');
+ok(!validNote({ book: 'at://x', audio: { blob: { ...AUD, mimeType: 'image/png' }, durationMs: 1 }, createdAt: now }) && !validNote({ book: 'at://x', audio: { blob: AUD, durationMs: 700000 }, createdAt: now }), 'a voice note must be audio, at most ten minutes');
+const withMedia = assemble({ members: [H, A], books, notes: [{ did: A, uri: `at://${A}/${NSID.note}/m`, value: { book: cur, chapter: 2, text: '', images: [{ image: IMG, alt: 'map', aspectRatio: { width: 4, height: 3 } }], audio: { blob: AUD, durationMs: 9000 }, createdAt: now } }] });
+const mn = withMedia.notes[0];
+ok(mn && mn.images[0].cid === 'bafkreiimage' && mn.images[0].alt === 'map' && mn.images[0].w === 4 && mn.audio.cid === 'bafkreiaudio' && mn.audio.mime === 'audio/webm' && mn.audio.durationMs === 9000, 'pictures and voice notes reach the page as CIDs on the author\'s PDS');
 
 console.log(fails ? `✗ ${fails} failed, ${passes} passed` : `✓ club selftest: ${passes} passed`);
 process.exit(fails ? 1 : 0);
