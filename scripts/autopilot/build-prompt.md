@@ -33,7 +33,7 @@ _Regenerated 2026-12-02 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-12-02, 99 members / 213 posts):
+**Neighborhood spark** (bisk 2026-12-02, 99 members / 214 posts):
 - Mood: Overcast ☁ (trust)
 - Distinctive words: shibbi, nvidia, personhood
 - Top post: "GO TIME" — @segyges.bsky.social
