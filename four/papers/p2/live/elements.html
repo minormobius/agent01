@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Paper 2 · figure 6, live</title>
+<link rel="icon" href="data:," />
+<style>
+  :root { --ink: #1a1a1a; --dim: #666; --rule: #e4e4e4; --sun: #E69F00; --four: #0072B2; }
+  html, body { margin: 0; background: #fff; color: var(--ink); font: 13px/1.45 system-ui, -apple-system, sans-serif; }
+  .w { padding: 8px 10px 10px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 3px 0; }
+  .bar .k { color: var(--dim); min-width: 5.2em; font-size: 12px; }
+  .bar button { font: 12px system-ui, sans-serif; padding: 3px 8px; border-radius: 6px; border: 1px solid #ccc; background: #fff; color: var(--ink); cursor: pointer; }
+  .bar button.on { border-color: var(--four); color: var(--four); font-weight: 600; }
+  #play { border-color: var(--four); color: var(--four); }
+  svg { display: block; width: 100%; height: auto; touch-action: manipulation; cursor: pointer; user-select: none; }
+  .grid { stroke: #eee; } .axis { stroke: #333; } .tick { fill: #555; font-size: 11px; } .plab { font: 600 12px system-ui, sans-serif; fill: var(--ink); }
+  .note { fill: #333; font-size: 11px; } .mark { stroke: #555; }
+  .bar4 { fill: var(--four); transition: y .45s ease, height .45s ease; } .barS { fill: var(--sun); }
+  #read { margin-top: 4px; color: var(--dim); font-size: 12.5px; } #read b { color: var(--ink); } .warn { color: #a05a00; }
+  #tip { position: fixed; display: none; pointer-events: none; background: #fff; border: 1px solid #bbb; border-radius: 6px; padding: 5px 8px; font-size: 12px; box-shadow: 0 2px 6px #0002; z-index: 3; }
+  .hint { color: var(--dim); font-size: 11.5px; }
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="bar"><span class="k">galaxy's age</span><span id="ages"></span><button id="play" type="button">▶ play</button></div>
+  <div class="bar"><span class="k">strength s</span><span id="ss"></span></div>
+  <div class="bar"><span class="k">show</span><span id="mode"></span></div>
+  <div id="chart"></div>
+  <div id="read"></div>
+  <div class="hint">Tap the chart to step through time; hover a bar for its element.</div>
+</div>
+<div id="tip"></div>
+<script type="module">
+/* Paper 2, figure 6 made live: the four-dimensional galaxy's gas element by element against our Sun, stepped through
+   the galaxy's age. Draws only: the numbers are compare/data.js (fusion/tools/compare4.mjs), the same the static figure
+   (figures/elements.mjs) and four.mino.mobi/compare/ use. */
+import { COMPARE as C } from "../../../compare/data.js";
+import { TABLE } from "../../../atom/js/tablec.js";
+import { names, OURS } from "../../../atom/js/names.js";
+const $ = (id) => document.getElementById(id), N4 = names(TABLE, 4), OUR = new Map(OURS.map((o) => [o.Z, o]));
+const name3 = (z) => OUR.get(z)?.name ?? (z <= 92 ? `element ${z}` : null), name4 = (z) => N4.get(z)?.name ?? `element ${z} (new)`;
+const ZMAX = 140, LO = -10, W = 800, L = 58, R = 12, PH = 150, GAP = 34, T = 22, H = T + 2 * PH + GAP + 34, bw = (W - L - R) / ZMAX, X = (z) => L + (z - 1) * bw;
+const sup = (e) => String(e).replace("-", "−").split("").map((c) => "⁰¹²³⁴⁵⁶⁷⁸⁹"["0123456789".indexOf(c)] ?? (c === "−" ? "⁻" : c)).join("");
+const fmt = (v) => (v >= 0.01 ? `${+(100 * v).toPrecision(3)}%` : v >= 1e-4 ? `${+(100 * v).toPrecision(2)}%` : `${v.toExponential(1).replace("e", " × 10^")}`.replace(/\^(-?\d+)/, (m, e) => sup(e)));
+const S = { s: 1.5152, i: 3, mode: "all" }, AGES = C.four[0].ages.map((a) => a.t);
+const four = () => C.four.find((x) => x.s === S.s), age = () => four().ages[S.i];
+const mix = (pairs) => { const m = new Map(pairs); if (S.mode === "all") return m; const z = [...m].filter(([k]) => k > 2).reduce((t, [, v]) => t + v, 0); return new Map([...m].filter(([k]) => k > 2).map(([k, v]) => [k, v / z])); };
+const Yp = (y0) => (v) => y0 + PH * (1 - (Math.max(Math.log10(v), LO) - LO) / -LO);
+// the frame: axes, the Sun's panel, the 4D panel's bars (one rect per charge, so a step in time animates)
+function frame() {
+  const Y0 = Yp(T), Y1 = Yp(T + PH + GAP); let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mass fraction by nuclear charge, our Sun above and the four-dimensional galaxy's gas below">`;
+  for (const [y0, Y, who] of [[T, Y0, "Our Sun (Asplund et al. 2009)"], [T + PH + GAP, Y1, ""]]) {
+    for (let e = LO; e <= 0; e += 2) s += `<line class="grid" x1="${L}" x2="${W - R}" y1="${Y(10 ** e)}" y2="${Y(10 ** e)}"/><text class="tick" x="${L - 5}" y="${Y(10 ** e) + 4}" text-anchor="end">${e === 0 ? "1" : "10" + sup(e)}</text>`;
+    s += `<line class="axis" x1="${L}" x2="${W - R}" y1="${y0 + PH}" y2="${y0 + PH}"/><text class="plab" x="${L + 4}" y="${y0 - 6}" ${who ? "" : 'id="lab4"'}>${who}</text>`; }
+  s += `<g id="sun"></g>`; for (let z = 1; z <= ZMAX; z++) s += `<rect class="bar4" data-z="${z}" x="${(X(z) + 0.5).toFixed(1)}" width="${Math.max(bw - 1, 1).toFixed(1)}" y="${T + 2 * PH + GAP}" height="0"/>`;
+  for (const z of [1, 20, 40, 60, 80, 100, 120, 140]) s += `<text class="tick" x="${X(z) + bw / 2}" y="${H - 16}" text-anchor="middle">${z}</text>`;
+  s += `<text class="tick" x="${(L + W - R) / 2}" y="${H - 2}" text-anchor="middle">nuclear charge Z</text><rect id="hit" x="0" y="0" width="${W}" height="${H}" fill="transparent"/></svg>`;
+  $("chart").innerHTML = s;
+}
+function chips(id, vals, key, label) { $(id).innerHTML = vals.map((v, i) => `<button type="button" data-v="${i}" class="${(key === "i" ? S.i === i : S[key] === v) ? "on" : ""}">${label(v)}</button>`).join("");
+  $(id).querySelectorAll("button").forEach((b) => b.onclick = () => { S[key] = key === "i" ? +b.dataset.v : vals[+b.dataset.v]; draw(); }); }
+function draw() {
+  chips("ages", AGES, "i", (t) => `${t} Gyr`); chips("ss", C.four.map((x) => x.s), "s", (v) => (v === 1.5152 ? "1.5152 (ours)" : v)); chips("mode", ["all", "metals"], "mode", (v) => (v === "all" ? "all mass" : "metals only"));
+  const sun = mix(C.sun.x), A = age(), m4 = mix(A.x), Y0 = Yp(T), Y1 = Yp(T + PH + GAP), base = T + 2 * PH + GAP;
+  $("sun").innerHTML = [...sun].filter(([z, v]) => z <= ZMAX && v > 0).map(([z, v]) => { const y = Y0(v); return y < T + PH - 0.5 ? `<rect class="barS" data-z="${z}" x="${(X(z) + 0.5).toFixed(1)}" width="${Math.max(bw - 1, 1).toFixed(1)}" y="${y.toFixed(1)}" height="${(T + PH - y).toFixed(1)}"/>` : ""; }).join("");
+  document.querySelectorAll(".bar4").forEach((r) => { const v = m4.get(+r.dataset.z) ?? 0, y = v > 0 ? Y1(v) : base; r.setAttribute("y", y.toFixed(1)); r.setAttribute("height", Math.max(0, base - y).toFixed(1)); });
+  $("lab4").textContent = `Four-dimensional galaxy's gas at ${A.t} Gyr (s = ${S.s}, middle choice, first-generation stars)`;
+  const F = four(), Z = A.x.filter(([z]) => z > 2).reduce((t, [, v]) => t + v, 0), top = [...mix(A.x)].filter(([z]) => z > 2).sort((p, q) => q[1] - p[1]).slice(0, 3);
+  $("read").innerHTML = `At <b>${A.t} Gyr</b> the gas is <b>${fmt(Z)}</b> metals (every declared galaxy: ${fmt(A.Zlo)}–${fmt(A.Zhi)}); most of them ${top.map(([z, v]) => `${name4(z)} ${S.mode === "metals" ? fmt(v) : fmt(v / Z)}`).join(", ")} of the metals. Our Sun: ${fmt(C.sun.Z)}.` +
+    (F.edge != null && A.t > F.edge ? ` <span class="warn">Past 1% metals (at ${F.edge} Gyr) the gas's own stars burn slower than these first-generation ones, so the amounts are what first stars alone would make.</span>` : "");
+  post();
+}
+const post = () => parent !== window && parent.postMessage({ liveHeight: document.querySelector(".w").offsetHeight + 4 }, "*");
+frame(); draw();
+// tap the chart to step through time; the play button runs it
+let timer = null; const step = () => { S.i = (S.i + 1) % AGES.length; draw(); };
+$("chart").addEventListener("click", step);
+$("play").onclick = () => { if (timer) { clearInterval(timer); timer = null; $("play").textContent = "▶ play"; return; } S.i = 0; draw(); $("play").textContent = "❚❚ pause"; timer = setInterval(() => { if (S.i === AGES.length - 1) { clearInterval(timer); timer = null; $("play").textContent = "▶ play"; return; } step(); }, 1100); };
+// hover a bar (a mouse) for both worlds at that charge
+const tip = $("tip"); $("chart").addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; const svg = $("chart").querySelector("svg"), r = svg.getBoundingClientRect(), z = Math.min(ZMAX, Math.max(1, Math.floor(((e.clientX - r.left) / r.width * W - L) / bw) + 1));
+  const a = mix(C.sun.x).get(z), b = mix(age().x).get(z); tip.style.display = "block"; tip.innerHTML = `<b>Z = ${z}</b><br>ours: ${a ? `${name3(z)} ${fmt(a)}` : "none in the Sun"}<br>4D: ${b ? `${name4(z)} ${fmt(b)}` : "none in this gas"}`;
+  tip.style.left = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 4) + "px"; tip.style.top = e.clientY + 12 + "px"; });
+$("chart").addEventListener("pointerleave", () => (tip.style.display = "none"));
+addEventListener("resize", post);
+</script>
+</body>
+</html>

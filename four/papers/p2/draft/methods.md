@@ -67,8 +67,9 @@ half-life on a grid (`fusion/tools/eps4.mjs`); the ageing below burns shell by s
 **What:** a star in hydrostatic and thermal balance. **How:** the four structure equations in $d$ dimensions, in the
 mass $m$ inside radius $r$, with $S_d$ the area of the unit sphere ($2\pi^2$ in four dimensions):
 
-$$ \frac{dr}{dm} = \frac{1}{S_d r^{d-1}\rho}, \quad \frac{dP}{dm} = -\frac{g}{S_d r^{d-1}}, \quad
-\frac{dT}{dm} = \nabla\,\frac{T}{P}\frac{dP}{dm}, \quad \frac{dL}{dm} = \varepsilon , $$
+$$\frac{dr}{dm} = \frac{1}{S_d r^{d-1}\rho}, \qquad \frac{dP}{dm} = -\frac{g}{S_d r^{d-1}},$$
+
+$$\frac{dT}{dm} = \nabla\,\frac{T}{P}\frac{dP}{dm}, \qquad \frac{dL}{dm} = \varepsilon ,$$
 
 with $\nabla$ the radiative gradient or, where radiation cannot carry the flux, the adiabatic one, $2/(d+2)$
 (Schwarzschild's criterion for the temperature gradient; no overshoot; what a stirred core mixes is Ledoux's, below). They are solved by **shooting**: integrated from the centre and from the

@@ -92,13 +92,17 @@ mean particle mass outweighs the excess of the radiative over the adiabatic grad
 The two are the limits, without overshoot, of semiconvective mixing, none and instant, so a star mixing such layers at
 any finite rate lies between them. Of the {{bN}} four-dimensional stars aged to their end both ways, {{bClose}} agree to
 within 2%. Every other one is shorter under Ledoux: {{bMidN}} by {{bMidLo}}–{{bMidHi}}, and {{bBigN}} by
-{{bBigLo}}–{{bBigHi}} ({{bBigList}}). In each, at some point in its life the unstable region runs past the mixed core
+{{bBigLo}}–{{bBigHi}} (the table below). In each, at some point in its life the unstable region runs past the mixed core
 into hydrogen-richer layers that Ledoux holds back. What that costs a star is not simply how far it runs: up to
 {{bRegrowMax}} of the mass, in stars that agree as well as in those that do not. Our own stars move the same way and less: {{bOursMove}}. Under Schwarzschild one star, at G = 10^−17^, s = 1.65 and 2.0 M~Ch~, mixes its regrowing core into
 fresh hydrogen in a single step and its run stops; under Ledoux it lives {{b165}} Gyr. The ages quoted are Ledoux's, the
 side that carries every star cleanly, with Schwarzschild's beside them in `data/bracket4.json`. Neither side has
 overshoot, which in our own stars above about 1.2 M☉ mixes past the convective edge and lengthens their lives; it would
 lengthen the regrowing stars' further still.
+
+{{bTable}}
+
+Table: **The stars whose lives the edge of a stirred core moves by more than 2%**, largest first: each star's life to central hydrogen 10⁻³ on Ledoux's edge and on Schwarzschild's (`data/bracket4.json`).
 
 **Past the end of the hydrogen (provisional).** On the earlier runs' track, with the energy of contraction added, the ladder
 star that sits on the explosion line (s = 1.5152, 1.25 M~Ch~) has been carried {{egPmyr}} Myr past the end of its central hydrogen (in the final run it stops earlier, at its second

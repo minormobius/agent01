@@ -677,6 +677,20 @@ for games, and this is a modelling programme with publications to come. The game
   /star/ (`endTxt`: lower-bound lives said as such, from aged.js `stopped`), /strong/ (its chain labelled the zero-age
   convention), /fusion/ (4D notes), /abundance/ (the galaxy, not the closed box), and ATOM⁴'s generators (gennuclei,
   genpages, genstars, gengas: the band, not "element 103–137, this world's iron"; G chosen in effect; ash numbers).
+  **Reading on a phone, and live figures (PI, 2026-12-02: kata's wire paper as the model).** `build.mjs` `page()` runs
+  every page through `papers/p2/glossary.mjs` `linkTerms` (a term's first appearance a page links its Wikipedia article;
+  outside links, code, maths, headings, the references; numbered placeholders so a later term can't match inside an
+  earlier link; check a new title answers 200 before adding it), lifts a table's caption out as `p.tcap` and wraps the
+  table in a scrolling `.table-wrap` (a phone scrolls the table; the caption wraps). **No `aligned` in display maths:**
+  Chromium's MathML ignores `columnalign`, so an aligned block spreads its columns across the page; split long equations
+  into separate `$$` lines. Section 4's list of stars the edge moves is a table (`bTable`, from bracket4.json, "shorter
+  by" next to the mass so it shows on a phone). **Live figures** (`LIVE` in build.mjs: figure name → `live/<page>`): the
+  static SVG stays (print, PDF); a "▶ live" button or a tap on the picture swaps in an iframe of `papers/p2/live/<page>`,
+  "picture" swaps back, one live at a time; the page posts `{liveHeight}` (its `.w`'s height, not the document's, which
+  never shrinks below the frame) and the frame fits it. `live/elements.html` (figure 6: age chips, play, tap the chart to
+  step through time, the bars animate; reads compare/data.js) and `live/galaxy.html` (figure 5: every declared choice a
+  button, v1/v2 where computed, the band and the middle track; reads **generated** `live/galaxy-data.js`, 383 kB, from
+  `fusion/tools/galaxylive4.mjs`: rerun it after `galaxy4.mjs`).
   **The liquid drop, checked (PI, 2026-11-22: "liquid drop first, let's get somewhere defensible there"):**
   `fusion/tools/dropcheck.mjs <mass_1.mas20>` → `papers/p2/data/dropcheck.json` (AME2020 from
   www-nds.iaea.org/amdc/ame2020/mass_1.mas20.txt; measured values only). It builds drops with nuclei.mjs bake's own

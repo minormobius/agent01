@@ -128,7 +128,9 @@ against the evaluated 7.035 of the same review).
 Weak rates are Fermi's contact theory [@fermi1934] in $d$ dimensions (`atom/js/weak.js`). The coupling $G_d$ has units of
 mass$^{-(d-1)}$, and a decay's rate is
 
-$$\Gamma = \frac{G_d^2\, m_e^{2d-1}\, |M|^2\, \Omega_d^2\, f_d(W_0)}{(2\pi)^{2d-1}}, \qquad f_d(W_0) = \int_1^{W_0} p^{\,d-2}\, W\, (W_0 - W)^{d-1}\, dW,$$
+$$\Gamma = \frac{G_d^2\, m_e^{2d-1}\, |M|^2\, \Omega_d^2\, f_d(W_0)}{(2\pi)^{2d-1}},$$
+
+$$f_d(W_0) = \int_1^{W_0} p^{\,d-2}\, W\, (W_0 - W)^{d-1}\, dW,$$
 
 with $W$ the electron's energy and $p$ its momentum in units of $m_e$, $\Omega_d$ the unit sphere's area, and no Fermi
 function (it costs 7% on our neutron). The free neutron's $|M|^2 = |V_{ud}|^2(1 + 3g_A^2)$ is kept as ours: in 4D the

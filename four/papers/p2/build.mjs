@@ -9,6 +9,7 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { linkTerms } from "./glossary.mjs";
 import { deuteron, MN } from "../../atom/js/nuclear.js";
 import * as W from "../../atom/js/weak.js";
 import { firstMinutes, OURS } from "../../atom/js/bbn.js";
@@ -358,6 +359,9 @@ function bracketNumbers() {
   if (!r || r.ledoux?.bound || r.schwarzschild?.bound !== "stop") throw new Error("bracket4: the text says G 1e-17 s 1.65 2.0 stops under Schwarzschild and finishes under Ledoux");
   const sc = (dX) => { const v = B.scan?.runs.find((x) => x.dX === dX); if (!v) throw new Error(`bracket4: no tolerance-scan run at ΔX ${dX}`); return f(v.Xc, 3); };
   return { bN: String(both.length), bClose: String(close.length), bMidN: String(midd.length), bMidLo: pc(Math.max(...hv(midd))), bMidHi: pc(Math.min(...hv(midd))), bBigN: String(big.length), bBigList: big.map(name).join("; "),
+    // every star the edge moves by more than 2%, as a table: gravity, strength, mass, both lives, the difference
+    bTable: ["| $G$ (× ours) | $s$ | mass (M~Ch~) | Ledoux shorter by | Ledoux (Gyr) | Schwarzschild (Gyr) |", "|---|---|---|---|---|---|",
+      ...held.slice().sort((a, b) => a.vsSchwarzschild - b.vsSchwarzschild).map((x) => `| ${Gs(x.G)} | ${x.s} | ${x.m} | ${pc(x.vsSchwarzschild)} | ${sig(x.ledoux.life)} | ${sig(x.schwarzschild.life)} |`)].join("\n"),
     bBigLo: pc(Math.max(...hv(big))), bBigHi: pc(Math.min(...hv(big))), bRegrowMax: sig(Math.max(...both.map((x) => x.regrow))), bProdLo: pc(Math.max(...pv)), bProdHi: pc(Math.min(...pv)),
     bOursMove: `${mv.map((x) => `${pc(x.vsSchwarzschild)} shorter at ${x.m} M☉`).join(" and ")}, ${still.map((x) => x.m).join(", ").replace(/, ([^,]*)$/, " and $1")} M☉ within 1%, and ${B.ours.filter((x) => x.ledoux?.bound === "limit").map((x) => x.m).join(" and ")} M☉ outliving the 20 Gyr limit either way`, b165: sig(r.ledoux.life),
     bScan01: sc(0.01), bScan02: sc(0.02), bScan05: sc(0.05), bScanSw: sc(null) };
@@ -438,7 +442,7 @@ function references() {
 const CSL = path.join(DRAFT, "references.json");
 const fill = (src, t) => src.replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in t)) throw new Error(`unknown token {{${k}}}`); return t[k]; });
 const sections = () => readdirSync(TEXT).filter((x) => x.endsWith(".md")).sort();
-const stamp = (name, md) => sha(md + ["windows.json", "masscheck.json", "lifetimes.json", "evolvecheck.json", "crossref.json"].map((f) => readFileSync(path.join(here, "data", f), "utf8")).join("") + readFileSync(path.join(here, "provenance.json"), "utf8") + readFileSync(path.join(here, "refs.json"), "utf8"));
+const stamp = (name, md) => sha(md + readFileSync(path.join(here, "glossary.mjs"), "utf8") + ["windows.json", "masscheck.json", "lifetimes.json", "evolvecheck.json", "crossref.json"].map((f) => readFileSync(path.join(here, "data", f), "utf8")).join("") + readFileSync(path.join(here, "provenance.json"), "utf8") + readFileSync(path.join(here, "refs.json"), "utf8"));
 
 function page(name, md) {
   let body = execFileSync("pandoc", ["-f", "markdown", "-t", "html5", "--mathml", "--citeproc", `--bibliography=${CSL}`, "-M", "link-citations=true", "-M", "link-bibliography=true", "-M", "reference-section-title=References"], { input: md.replace(/<!--[\s\S]*?-->\n?/g, ""), encoding: "utf8" });
@@ -446,6 +450,11 @@ function page(name, md) {
   for (const r of JSON.parse(readFileSync(path.join(here, "refs.json"), "utf8")).refs.filter((x) => x.status === "secondary"))
     body = body.replace(new RegExp(`(<div id="ref-${r.key}"[^>]*>[\\s\\S]*?)(</div>)`), `$1 <em class="unchecked">(Checked as ${r.via.replace(/ \(.*$/, "")} cites it; the chapter itself is not online.)</em>$2`);
   const title = (md.match(/^# (.+)$/m) || [, name])[1].replace(/\s*\{[^}]*\}\s*$/, "");
+  // first mentions of general terms linked to Wikipedia (glossary.mjs); tables that scroll on a phone instead of
+  // squeezing; figures with a live version woken by a tap (the picture stays for print and PDF: kata's ropes paper)
+  body = linkTerms(body).replace(/<table([^>]*)>\s*<caption>([\s\S]*?)<\/caption>/g, '<p class="tcap">$2</p><table$1>')
+    .replace(/<table/g, '<div class="table-wrap"><table').replace(/<\/table>/g, "</table></div>");
+  for (const [fig, live] of Object.entries(LIVE)) body = body.replace(new RegExp(`<img src="\\.\\./figures/${fig}\\.svg"`, "g"), `<img data-live="../live/${live}" src="../figures/${fig}.svg"`);
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -455,6 +464,7 @@ function page(name, md) {
 <title>Paper 2 · ${title.replace(/[<>&]/g, "")}</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../../p1/paper.css" />
+<style>${PAGE_CSS}</style>
 </head>
 <body>
 <div class="toolbar"><span class="brand"><a href="../../">four · papers</a></span><span>paper 2 · draft section</span><span class="grow" style="flex:1"></span><a href="../OUTLINE.md">outline</a></div>
@@ -465,10 +475,26 @@ ${body}
 </div>
 <div class="p-source">Generated from <code>papers/p2/text/${name === "paper.md" ? "*.md" : name}</code>: every number in it is read by <code>build.mjs</code> from the computed data or the solvers, so this text says what the code does.</div>
 </article>
+<script>${LIVE_JS}</script>
 </body>
 </html>
 `;
 }
+/* which figures have a live version (papers/p2/live/) */
+const LIVE = { elements: "elements.html", galaxy: "galaxy.html" };
+const PAGE_CSS = `a.wk{color:inherit;text-decoration:underline dotted #999;text-underline-offset:3px}a.wk:hover{color:#1f6fb4;text-decoration-style:solid}
+.tcap{font-size:.92em;margin:16px 0 4px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0;max-width:100%}.table-wrap table{margin:0 auto;border-collapse:collapse}.table-wrap th,.table-wrap td{padding:3px 8px;white-space:nowrap}
+math[display="block"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.live-fig{position:relative}.live-fig img[data-live]{cursor:pointer}.live-fig .wake{position:absolute;right:8px;top:8px;font:12px system-ui,sans-serif;padding:3px 9px;border-radius:6px;border:1px solid #1f6fb4;background:#fff;color:#1f6fb4;cursor:pointer}
+.live-fig iframe{display:block;width:100%;border:1px solid #ddd;border-radius:6px;background:#fff}
+@media (max-width:640px){.p-body{font-size:15px}.table-wrap{font-size:12px}}
+@media print{a.wk{text-decoration:none}.live-fig .wake{display:none}}`;
+/* tap a live figure (or its button) and it becomes the live version; "picture" puts the figure back. One at a time. The
+   live page reports its height (postMessage {liveHeight}) so the frame fits it. */
+const LIVE_JS = `(()=>{let on=null;const off=()=>{if(on){on.f.remove();on.b.remove();on.i.style.display="";on.w.style.display="";on=null}};
+document.querySelectorAll("img[data-live]").forEach(i=>{const p=i.parentNode;p.classList.add("live-fig");const w=document.createElement("button");w.type="button";w.className="wake";w.textContent="▶ live";w.title="Make this figure live";p.prepend(w);w.addEventListener("click",()=>i.click())});
+document.addEventListener("click",e=>{const i=e.target.closest("img[data-live]");if(!i)return;off();const f=document.createElement("iframe"),b=document.createElement("button"),w=i.parentNode.querySelector(".wake");f.src=i.dataset.live;f.title=(i.alt||"figure")+" (live)";f.style.height=Math.max(i.offsetHeight,360)+"px";b.type="button";b.className="wake";b.textContent="picture";b.addEventListener("click",ev=>{ev.stopPropagation();off()});i.style.display="none";if(w)w.style.display="none";i.after(f);i.parentNode.prepend(b);on={f,b,i,w:w||b}});
+addEventListener("message",e=>{if(on&&e.source===on.f.contentWindow&&e.data&&e.data.liveHeight)on.f.style.height=Math.ceil(e.data.liveHeight)+"px"})})();`;
 
 /* the paper as one reading draft (PI, 2026-12-01: "let's write it up"): the abstract, sections 1–6 in order (intro, windows,
    lifetimes, ageing, abundances, discussion) under one title and byline, each section's own headings demoted a level and

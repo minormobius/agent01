@@ -3,10 +3,17 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="271fa5ead6f193c1b8327647dbfb2954f0863ee18f006c837c144253fcf30d44" />
+<meta name="source-sha256" content="728676eea2f72c0235970342565c8244d90ed9378a4b60be8735aa3a905a088b" />
 <title>Paper 2 · Supplement S1: how the model was built, and what each stage changed</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../../p1/paper.css" />
+<style>a.wk{color:inherit;text-decoration:underline dotted #999;text-underline-offset:3px}a.wk:hover{color:#1f6fb4;text-decoration-style:solid}
+.tcap{font-size:.92em;margin:16px 0 4px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0;max-width:100%}.table-wrap table{margin:0 auto;border-collapse:collapse}.table-wrap th,.table-wrap td{padding:3px 8px;white-space:nowrap}
+math[display="block"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.live-fig{position:relative}.live-fig img[data-live]{cursor:pointer}.live-fig .wake{position:absolute;right:8px;top:8px;font:12px system-ui,sans-serif;padding:3px 9px;border-radius:6px;border:1px solid #1f6fb4;background:#fff;color:#1f6fb4;cursor:pointer}
+.live-fig iframe{display:block;width:100%;border:1px solid #ddd;border-radius:6px;background:#fff}
+@media (max-width:640px){.p-body{font-size:15px}.table-wrap{font-size:12px}}
+@media print{a.wk{text-decoration:none}.live-fig .wake{display:none}}</style>
 </head>
 <body>
 <div class="toolbar"><span class="brand"><a href="../../">four · papers</a></span><span>paper 2 · draft section</span><span class="grow" style="flex:1"></span><a href="../OUTLINE.md">outline</a></div>
@@ -46,13 +53,13 @@ they disagree. 0 marked ⧗ waits on a run in progress.</p>
 <h3 id="s1.1-proton-proton-computed-2026-11-11">S1.1 Proton + proton
 computed (2026-11-11)</h3>
 <p><strong>Replaced:</strong> a nuclear size guessed for p + p (4 fm).
-<strong>By:</strong> the overlap of the deuteron and the protons’
-Coulomb scattering state from the same strong force, scaled by our S(0)
+<strong>By:</strong> the overlap of the <a class="wk" href="https://en.wikipedia.org/wiki/Deuterium" title="Wikipedia: Deuterium">deuteron</a> and the protons’
+Coulomb scattering state from the same <a class="wk" href="https://en.wikipedia.org/wiki/Strong_interaction" title="Wikipedia: Strong interaction">strong force</a>, scaled by our S(0)
 (nuclear.js ppOverlap; ppfusion.mjs). <strong>Runs:</strong>
 <code>strength-scan-1</code>, <code>strength-scan-2</code>.</p>
 <p><strong>Decision rule:</strong> none was fixed in advance; the
 stage’s results were read as they came.</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -72,8 +79,8 @@ stage’s results were read as they came.</p>
 <td>3.68 fm (Malfliet–Tjon), 3.73 fm (Minnesota)</td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -91,7 +98,7 @@ stage’s results were read as they came.</p>
 fm formula</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3
 id="s1.2-a-nuclide-network-in-place-of-ratio-burning-2026-11-12">S1.2 A
 nuclide network in place of ratio burning (2026-11-12)</h3>
@@ -101,7 +108,7 @@ protons and neutrons, its binding assembled from helium-4 clusters,
 rates computed or carried from ours (nuc4.mjs, rates4.mjs, net4.js).</p>
 <p><strong>Decision rule:</strong> none was fixed in advance; the
 stage’s results were read as they came.</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -121,7 +128,7 @@ stage’s results were read as they came.</p>
 <td>found, closed by 5-11 + p → ⁴He + ⁸Ce</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="s1.3-neutron-rich-clusters-computed-2026-11-12">S1.3
 Neutron-rich clusters computed (2026-11-12)</h3>
 <p><strong>Replaced:</strong> the triton-, helion- and deuteron-like
@@ -131,7 +138,7 @@ in Brink’s grid (brink.js clusterOnCoreGrid; nuclei.mjs plusmore).
 <strong>Runs:</strong> <code>plusmore-1</code>.</p>
 <p><strong>Decision rule:</strong> none was fixed in advance; the
 stage’s results were read as they came.</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -156,8 +163,8 @@ stage’s results were read as they came.</p>
 <td>pxygen-20 72%, 9-19 19%, 9-18 8%</td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -171,20 +178,20 @@ stage’s results were read as they came.</p>
 <tbody>
 <tr class="odd">
 <td>light 4D nuclei hold N = Z harder than ours; no neutron-rich isotope
-survives hydrogen or helium burning</td>
+survives hydrogen or <a class="wk" href="https://en.wikipedia.org/wiki/Triple-alpha_process" title="Wikipedia: Triple-alpha process">helium burning</a></td>
 <td>two-neutron isotopes β⁻-unstable with 7–34 MeV endpoints</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="s1.4-4ds-own-weak-force-in-the-network-2026-11-13">S1.4 4D’s own
 weak force in the network (2026-11-13)</h3>
-<p><strong>Replaced:</strong> our weak force’s rates carried unchanged.
+<p><strong>Replaced:</strong> our <a class="wk" href="https://en.wikipedia.org/wiki/Weak_interaction" title="Wikipedia: Weak interaction">weak force</a>’s rates carried unchanged.
 <strong>By:</strong> Fermi’s contact theory in 4 + 1 dimensions, matched
-to ours at the electron (weak.js; every β decay and p + p × its own
+to ours at the electron (weak.js; every <a class="wk" href="https://en.wikipedia.org/wiki/Beta_decay" title="Wikipedia: Beta decay">β decay</a> and p + p × its own
 phase-space ratio).</p>
 <p><strong>Decision rule:</strong> none was fixed in advance; the
 stage’s results were read as they came.</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -210,8 +217,8 @@ stage’s results were read as they came.</p>
 <td>~15 000 s</td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -228,7 +235,7 @@ stage’s results were read as they came.</p>
 <td>at every weak strength swept (G₄ × 10^±0.8)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="s1.5-one-consistent-mass-model-checked-on-ours-2026-11-13">S1.5
 One consistent mass model, checked on ours (2026-11-13)</h3>
 <p><strong>Replaced:</strong> a mixed table (the grid’s clusters on the
@@ -239,7 +246,7 @@ checked against AME2020 on ours. <strong>Runs:</strong>
 <code>masses-1</code>.</p>
 <p><strong>Decision rule:</strong> none was fixed in advance; the
 stage’s results were read as they came.</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -270,7 +277,7 @@ MeV), closed in the grid</td>
 <td>12 of 56 points split between the two models, all at s ≤ 1.6</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="s1.6-the-free-cluster-bound-2026-11-13">S1.6 The free-cluster
 bound (2026-11-13)</h3>
 <p><strong>Replaced:</strong> a choice between the two mass models for
@@ -282,7 +289,7 @@ as fusion/qbound4.json.</p>
 variational bound: the computed Q can only fall as the basis grows, so a
 negative bound closes the channel whatever the basis; checked first on
 ours, where it must lie above the measured 8.59 MeV.</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -307,8 +314,8 @@ ours, where it must lie above the measured 8.59 MeV.</p>
 <td>0 of 56 ✓</td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -329,7 +336,7 @@ ours, where it must lie above the measured 8.59 MeV.</p>
 <td>14 past helium, 15 helium, 27 helium-3 ✓</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="s1.7-stars-in-place-of-the-suns-pace-2026-11-13">S1.7 Stars in
 place of the Sun’s pace (2026-11-13)</h3>
 <p><strong>Replaced:</strong> a burning core’s temperature set by a
@@ -340,7 +347,7 @@ calibrated on ours. <strong>Runs:</strong> <code>lifetimes-1</code>,
 <code>gravity-1</code>, <code>starcut-1</code>.</p>
 <p><strong>Decision rule:</strong> none was fixed in advance; the
 stage’s results were read as they came.</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -366,8 +373,8 @@ convention</td>
 <td>helium-3 gives way to helium as G falls to 10⁻²⁰</td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -384,7 +391,7 @@ convention</td>
 <td>every sequence has stars whose core takes Gyr</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Convention introduced:</strong> the Sun analogue: the 4D star
 whose zero-age core, at fixed T and ρ, halves its hydrogen in as long as
 ours: 11.1 Gyr, our zero-age centre burnt by REACLIB; the real centre
@@ -399,7 +406,7 @@ surface.js), checked on ours. <strong>Runs:</strong>
 <code>gravity-1</code>.</p>
 <p><strong>Decision rule:</strong> none was fixed in advance; the
 stage’s results were read as they came.</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -425,8 +432,8 @@ would be oeon)</td>
 <td>bound by ≥ 12.3 meV (s-wave CI, variational)</td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -448,14 +455,14 @@ Berrington</td>
 <td>under both H⁻ calibrations (×1 and ×0.43) ✓</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="s1.9-stars-that-age-2026-11-15">S1.9 Stars that age
 (2026-11-15)</h3>
 <p><strong>Replaced:</strong> zero-age stars, and the clock factor that
 stood in for their lives. <strong>By:</strong> each shell burnt on the
 network at its own conditions, stirred zones mixed, energy-checked steps
 (evolve.mjs, shell.js, shell4.js); ours checked layer by layer against
-standard solar models. <strong>Runs:</strong> <code>evolve4-1</code>,
+<a class="wk" href="https://en.wikipedia.org/wiki/Standard_solar_model" title="Wikipedia: Standard solar model">standard solar models</a>. <strong>Runs:</strong> <code>evolve4-1</code>,
 <code>evolve4-2</code>, <code>evolve4-3</code>, <code>evolve4-4</code>,
 <code>evolve4-5</code>, <code>evolve4-6</code>,
 <code>evolve4-7</code>.</p>
@@ -463,7 +470,7 @@ standard solar models. <strong>Runs:</strong> <code>evolve4-1</code>,
 accepted only if what the shells burnt matches what the star radiated to
 0.3%; ours is calibrated as standard solar models are (X₀ to L☉ at 4.57
 Gyr) and judged on everything else.</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -492,13 +499,13 @@ only by evolve.mjs firstShell, evolve4-6), burns far faster and stops
 0.5% short of half at 2.56 Gyr (evolve4-7), where G 10⁻¹⁴ s 1.5152 also
 stops: the core’s helium gone and its oitrogen nearly so, the stirred
 core collapsing faster than a thermal-balance solver follows, with
-screening under the pinned 1/r and the lens vacuum’s opacity cutoff; s
+screening under the pinned 1/r and the lens vacuum’s <a class="wk" href="https://en.wikipedia.org/wiki/Opacity" title="Wikipedia: Opacity">opacity</a> cutoff; s
 1.5152 slowest (43, 125, 177 Gyr at G 10⁻¹⁴, 10⁻¹⁷, 10⁻²⁰) (as evolve4-1
 to -7 had it; the final run’s lives are in stage ‘final’)</td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="table-wrap"><table>
 <thead>
 <tr class="header">
 <th>what held</th>
@@ -515,21 +522,21 @@ to -7 had it; the final run’s lives are in stage ‘final’)</td>
 <td>9.0 Gyr against Pols’s 9 ✓</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="s1.10-what-the-aged-first-generation-holds-2026-11-18">S1.10
 What the aged first generation holds (2026-11-18)</h3>
 <p><strong>Replaced:</strong> 4D stars taken as primordial throughout:
 no element past helium in their gas or their opacity.
 <strong>By:</strong> each aged analogue’s last kept profile summed
 element by element (fusion/tools/ash4.mjs), the first step of the 4D
-metals route; the book’s 4D metal opacity built beside it (ions3.mjs 4,
+<a class="wk" href="https://en.wikipedia.org/wiki/Metallicity" title="Wikipedia: Metallicity">metals</a> route; the book’s 4D metal opacity built beside it (ions3.mjs 4,
 photoshape.mjs, metals.js prep4), not yet in any star.
 <strong>Runs:</strong> <code>evolve4-3</code>, <code>evolve4-4</code>,
 <code>evolve4-5</code>, <code>evolve4-6</code>,
 <code>evolve4-7</code>.</p>
 <p><strong>Decision rule:</strong> none was fixed in advance; the
 stage’s results were read as they came.</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -552,7 +559,7 @@ gluorine; 2–20% at s 1.6–1.65, at most 0.14% from s 1.75 up; not yet
 what they return to the gas</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="s1.11-opacity-measured-and-computed-2026-11-16">S1.11 Opacity,
 measured and computed (2026-11-16)</h3>
 <p><strong>Replaced:</strong> ours’ textbook opacity (electron
@@ -567,7 +574,7 @@ the book’s atom, checked against OPAL (opal.js, envelope.js, metals.js,
 ions3.mjs, kappacheck.mjs, mistcheck.mjs).</p>
 <p><strong>Decision rule:</strong> none was fixed in advance; the
 stage’s results were read as they came.</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -593,8 +600,8 @@ MIST’s</td>
 <td>with OPAL and the envelope ✓</td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -616,7 +623,7 @@ along Model S (no lines)</td>
 <td>45–61% ✓</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="s1.12-what-the-first-generation-gives-back-2026-11-18">S1.12
 What the first generation gives back (2026-11-18)</h3>
 <p><strong>Replaced:</strong> returns judged on zero-age stars
@@ -625,8 +632,8 @@ at zero age). <strong>By:</strong> the aged mass ladders at G 1e-17 (six
 strengths, 0.25–4 M_Ch): each star’s processed core at its run’s end and
 its return under declared endings (core growth g 1/1.25/1.5; dead
 remnants returning their envelope and w 3%/30% of the core’s ash;
-explosion at the Chandrasekhar mass with nuclei.mjs explode’s burn
-shares, expansion f 30/100), then the net yield p on a mass function
+explosion at the <a class="wk" href="https://en.wikipedia.org/wiki/Chandrasekhar_limit" title="Wikipedia: Chandrasekhar limit">Chandrasekhar mass</a> with nuclei.mjs explode’s burn
+shares, expansion f 30/100), then the net yield p on a <a class="wk" href="https://en.wikipedia.org/wiki/Initial_mass_function" title="Wikipedia: Initial mass function">mass function</a>
 (alpha 2.35/1.9, 0.25–2.5 M_Ch at every strength, stars dying within
 10/30 Gyr) and one-zone galaxies (fusion/tools/yields4.mjs). A first
 pass on the s 1.5152 ladder alone (p 0.027–0.14) was superseded before
@@ -639,7 +646,7 @@ primordial ash on top of them (gas Z above 1). <strong>Runs:</strong>
 <code>evolve4-13</code>.</p>
 <p><strong>Decision rule:</strong> none was fixed in advance; the
 stage’s results were read as they came.</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -675,8 +682,8 @@ choices iron is 15–63% of p at s ≤ 1.55. From s 1.6 up the rock row
 stays most of it</td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="table-wrap"><table>
 <thead>
 <tr class="header">
 <th>what held</th>
@@ -689,7 +696,7 @@ stays most of it</td>
 <td>undefined</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="s1.13-where-an-exploding-cores-ash-goes-2026-11-24">S1.13 Where
 an exploding core’s ash goes (2026-11-24)</h3>
 <p><strong>Replaced:</strong> an exploding core’s burn shares taken from
@@ -705,11 +712,11 @@ only within 4 × 10⁻⁴ of the Chandrasekhar mass, at ~7 × 10²⁷ kg/m⁴
 (electron Fermi momentum ~50 m_e c, ours ~10), so it burns 97–100% to
 equilibrium at explode’s f 30–100 (calibrated on ours); the rock row
 takes over only at f ~10⁴–10⁵ (scan, 2026-11-24). Equilibrium spread by
-fusion/tools/nse4.mjs: 4D nuclear statistical equilibrium on the trusted
+fusion/tools/nse4.mjs: 4D <a class="wk" href="https://en.wikipedia.org/wiki/Silicon-burning_process" title="Wikipedia: Silicon-burning process">nuclear statistical equilibrium</a> on the trusted
 MN s 1.5152 b 1.4 drop (Y_e 0.5, ground states, helium-4 at its computed
 binding) at that density over f and a declared freeze-out 5–10 GK, then
 β-decay at fixed mass to the most bound charge (m_n − m_H ours,
-declared); no alpha decay, fission or proton emission open on the masses
+declared); no alpha decay, <a class="wk" href="https://en.wikipedia.org/wiki/Nuclear_fission" title="Wikipedia: Nuclear fission">fission</a> or proton emission open on the masses
 that carry it. The same at-the-limit row in nuclei.mjs cores (the book’s
 chapter 15 table). yields4.mjs on the same inputs reproduced the
 published yields4.json byte for byte before the change..
@@ -717,7 +724,7 @@ published yields4.json byte for byte before the change..
 <code>sandbox: nse4.mjs (6 conditions); nuclei.mjs explode's f scan at the limit; yields4.mjs on the bake folder's 40 G 1e-17 ladder stars; nuclei.mjs cores on the restored cache, spliced into nucleidata.js</code>.</p>
 <p><strong>Decision rule:</strong> none was fixed in advance; the
 stage’s results were read as they came.</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -745,7 +752,7 @@ at element 137</td>
 253–290) ✓</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3
 id="s1.14-what-the-heavy-band-does-to-the-next-generation-2026-11-25">S1.14
 What the heavy band does to the next generation (2026-11-25)</h3>
@@ -770,7 +777,7 @@ rebuilt from one current-code set.. <strong>Runs:</strong>
 <code>sandbox: ions3.mjs 4 113-125 (13 elements, every ion); metals4.mjs on the eight G 1e-17 Sun analogues; evolve.mjs four 1e-17 1.5152 sun tmax=3: primordial, held and rock (s, sk, k) at Z 0.02, band (k, sk) at Z 0.02 and 0.1</code>.</p>
 <p><strong>Decision rule:</strong> none was fixed in advance; the
 stage’s results were read as they came.</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -798,14 +805,14 @@ outside, at Z 0.01)</td>
 times fainter and much slower ✓</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="s1.15-the-energy-of-contraction-2026-11-21">S1.15 The energy of
 contraction (2026-11-21)</h3>
 <p><strong>Replaced:</strong> stars in complete equilibrium: every
 shell’s light from its burning alone, no energy from contraction, so two
 runs (s 1.5152, G 1e-14 and 1e-11) stopped in the oitrogen stall.
 <strong>By:</strong> ε_grav = -du/dt + (P/ρ²)dρ/dt with u = (d/2)P/ρ
-(ideal ions, non-relativistic Fermi–Dirac electrons), implicit in each
+(ideal ions, non-relativistic <a class="wk" href="https://en.wikipedia.org/wiki/Fermi%E2%80%93Dirac_statistics" title="Wikipedia: Fermi–Dirac statistics">Fermi–Dirac</a> electrons), implicit in each
 trial’s ρ and P against a reference model at least 1% away in central
 density (evolve.mjs grav=1, behind a switch, so no quoted result moved);
 checked on ours first. Three simpler forms failed and are recorded in
@@ -817,7 +824,7 @@ source (noise). <strong>Runs:</strong>
 <code>evolve4-21 (the same star on into a red giant, by relaxation with the envelope's partial-ionization gas in the structure; cut at the runner's deadline with its energy books 0.76–0.97, the burning shell under-resolved: provisional)</code>.</p>
 <p><strong>Decision rule:</strong> none was fixed in advance; the
 stage’s results were read as they came.</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -841,8 +848,8 @@ centre cooling, contracting and reheating), then stop again where a
 stirred core re-forms, which is open ✓</td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="table-wrap"><table>
 <thead>
 <tr class="header">
 <th>what held</th>
@@ -859,7 +866,7 @@ stirred core re-forms, which is open ✓</td>
 <td>undefined</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="s1.16-the-liquid-drop-checked-2026-11-22">S1.16 The liquid drop,
 checked (2026-11-22)</h3>
 <p><strong>Replaced:</strong> the heavy end of 4D’s burning
@@ -880,7 +887,7 @@ sandbox repeat). <strong>Runs:</strong>
 <code>sandbox: dropcheck.mjs on AME2020 (mass_1.mas20)</code>.</p>
 <p><strong>Decision rule:</strong> none was fixed in advance; the
 stage’s results were read as they came.</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -907,8 +914,8 @@ the book’s light 4D nuclei puts it at 324–402, which ours says lands
 low</td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="table-wrap"><table>
 <thead>
 <tr class="header">
 <th>what held</th>
@@ -925,12 +932,12 @@ low</td>
 <td>undefined</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3
 id="s1.17-the-final-main-sequence-ledouxs-edge-contraction-on-2026-11-27">S1.17
 The final main sequence: Ledoux’s edge, contraction on (2026-11-27)</h3>
 <p><strong>Replaced:</strong> lives from runs in complete equilibrium
-(no energy of contraction), an older quadrature for the pinned gravity,
+(no <a class="wk" href="https://en.wikipedia.org/wiki/Kelvin%E2%80%93Helmholtz_mechanism" title="Wikipedia: Kelvin–Helmholtz mechanism">energy of contraction</a>), an older quadrature for the pinned gravity,
 stirred cores burnt shell by shell, and the stirred core’s edge by
 Schwarzschild’s criterion alone. <strong>By:</strong> every 4D star and
 ours’ OPAL set rerun from zero age with all of it in (evolve.mjs grav=1,
@@ -946,7 +953,7 @@ limits of semiconvective mixing. <strong>Runs:</strong>
 (2026-11-25, 2026-11-27): Ledoux the main column, Schwarzschild beside
 it; a run that stops before central hydrogen 10⁻³ gives a lower bound,
 marked.</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -988,8 +995,8 @@ switch-offs, so their processed cores are lower bounds) ✓</td>
 switch-offs, so their processed cores are lower bounds) ✓</td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -1006,7 +1013,7 @@ switch-offs, so their processed cores are lower bounds) ✓</td>
 <td>0.6, 0.8, 1, 2 and 3 M☉ within 1% between the criteria</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3
 id="s1.18-the-galaxy-as-its-own-model-inflow-outflow-and-the-edge-of-what-is-computed-2026-11-29">S1.18
 The galaxy as its own model: inflow, outflow and the edge of what is
@@ -1023,7 +1030,7 @@ marked as where its own stars stop being first-generation ones.</p>
 (2026-11-29): the galaxy’s own choices are declared and carried as a
 band; past Z 0.01 the curves are what a galaxy of first stars alone
 would do, not this world’s galaxy.</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -1047,8 +1054,8 @@ stars from a third of the gas a Gyr); a closed box leaves little gas,
 and its Z mostly measures how little ✓</td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -1066,7 +1073,7 @@ and its Z mostly measures how little ✓</td>
 unchanged</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3
 id="s1.19-the-second-generations-lives-fed-back-the-gass-own-metals-slow-its-stars-2026-11-30">S1.19
 The second generation’s lives, fed back: the gas’s own metals slow its
@@ -1083,7 +1090,7 @@ generation’s. <strong>Runs:</strong>
 <p><strong>Decision rule, fixed before the results:</strong> the PI’s
 (2026-11-29, 2026-11-30): both curves kept, the first-generation galaxy
 beside the slower one; the slower one computed to 10% metals.</p>
-<table>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -1104,8 +1111,8 @@ beside the slower one; the slower one computed to 10% metals.</p>
 <td>with the gas’s own metals slowing its stars ✓</td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
@@ -1122,10 +1129,14 @@ beside the slower one; the slower one computed to 10% metals.</p>
 <td>the slower galaxy’s one-class case reproduces it in every row</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 
 </div>
 <div class="p-source">Generated from <code>papers/p2/text/stages.md</code>: every number in it is read by <code>build.mjs</code> from the computed data or the solvers, so this text says what the code does.</div>
 </article>
+<script>(()=>{let on=null;const off=()=>{if(on){on.f.remove();on.b.remove();on.i.style.display="";on.w.style.display="";on=null}};
+document.querySelectorAll("img[data-live]").forEach(i=>{const p=i.parentNode;p.classList.add("live-fig");const w=document.createElement("button");w.type="button";w.className="wake";w.textContent="▶ live";w.title="Make this figure live";p.prepend(w);w.addEventListener("click",()=>i.click())});
+document.addEventListener("click",e=>{const i=e.target.closest("img[data-live]");if(!i)return;off();const f=document.createElement("iframe"),b=document.createElement("button"),w=i.parentNode.querySelector(".wake");f.src=i.dataset.live;f.title=(i.alt||"figure")+" (live)";f.style.height=Math.max(i.offsetHeight,360)+"px";b.type="button";b.className="wake";b.textContent="picture";b.addEventListener("click",ev=>{ev.stopPropagation();off()});i.style.display="none";if(w)w.style.display="none";i.after(f);i.parentNode.prepend(b);on={f,b,i,w:w||b}});
+addEventListener("message",e=>{if(on&&e.source===on.f.contentWindow&&e.data&&e.data.liveHeight)on.f.style.height=Math.ceil(e.data.liveHeight)+"px"})})();</script>
 </body>
 </html>

@@ -3,10 +3,17 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="ee14f7dac1750bfd3cea7075340466d67b5e1cb0eefa063269d9e982c566a154" />
+<meta name="source-sha256" content="f0cd6ef4291be68077ac683a34b78641efa2ac3c8205c8b583bc49739f86d432" />
 <title>Paper 2 · Introduction</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../../p1/paper.css" />
+<style>a.wk{color:inherit;text-decoration:underline dotted #999;text-underline-offset:3px}a.wk:hover{color:#1f6fb4;text-decoration-style:solid}
+.tcap{font-size:.92em;margin:16px 0 4px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0;max-width:100%}.table-wrap table{margin:0 auto;border-collapse:collapse}.table-wrap th,.table-wrap td{padding:3px 8px;white-space:nowrap}
+math[display="block"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.live-fig{position:relative}.live-fig img[data-live]{cursor:pointer}.live-fig .wake{position:absolute;right:8px;top:8px;font:12px system-ui,sans-serif;padding:3px 9px;border-radius:6px;border:1px solid #1f6fb4;background:#fff;color:#1f6fb4;cursor:pointer}
+.live-fig iframe{display:block;width:100%;border:1px solid #ddd;border-radius:6px;background:#fff}
+@media (max-width:640px){.p-body{font-size:15px}.table-wrap{font-size:12px}}
+@media print{a.wk{text-decoration:none}.live-fig .wake{display:none}}</style>
 </head>
 <body>
 <div class="toolbar"><span class="brand"><a href="../../">four · papers</a></span><span>paper 2 · draft section</span><span class="grow" style="flex:1"></span><a href="../OUTLINE.md">outline</a></div>
@@ -14,32 +21,32 @@
 <div class="p-venue">four.mino.mobi · paper 2 · in preparation</div>
 <div class="p-body single">
 <h1 id="introduction">Introduction</h1>
-<p>A universe with four dimensions of space needs its laws chosen,
+<p>A universe with <a class="wk" href="https://en.wikipedia.org/wiki/Four-dimensional_space" title="Wikipedia: Four-dimensional space">four dimensions of space</a> needs its laws chosen,
 because ours do not carry over unchanged. Paper 1 chose the law between
 charges: Gauss’s law in four dimensions gives a potential falling as
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/r^2</annotation></semantics></math>,
 under which no atom has a ground state, so the potential is pinned at
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">1/r</annotation></semantics></math>,
-and from it the book built a periodic table of 140 elements. Atoms alone
+and from it the book built a <a class="wk" href="https://en.wikipedia.org/wiki/Periodic_table" title="Wikipedia: Periodic table">periodic table</a> of 140 elements. Atoms alone
 don’t say which of those elements a world holds. That takes nuclei to
 make them, stars to burn them and time for the stars to give them back,
 and in four dimensions each of those rests on a law that has to be
-chosen again: the strong force that binds nuclei, the weak force that
+chosen again: the <a class="wk" href="https://en.wikipedia.org/wiki/Strong_interaction" title="Wikipedia: Strong interaction">strong force</a> that binds nuclei, the <a class="wk" href="https://en.wikipedia.org/wiki/Weak_interaction" title="Wikipedia: Weak interaction">weak force</a> that
 turns neutrons into protons, and gravity, which holds stars
 together.</p>
 <p>This paper makes those choices and follows them to the end. It is
 told as a sequence of windows, each constraint drawn on the same plane
 and each cutting what the last one left. Section 2 lays out the plane of
 the strong and weak forces’ strengths and the first constraints on it:
-which strengths bind a deuteron, open the slow first step of hydrogen
-burning, leave hydrogen behind after the first minutes, and burn it in a
+which strengths bind a <a class="wk" href="https://en.wikipedia.org/wiki/Deuterium" title="Wikipedia: Deuterium">deuteron</a>, open the slow first step of hydrogen
+burning, leave hydrogen behind after the <a class="wk" href="https://en.wikipedia.org/wiki/Big_Bang_nucleosynthesis" title="Wikipedia: Big Bang nucleosynthesis">first minutes</a>, and burn it in a
 core. Section 3 builds stars at each strength of gravity and asks
 whether any burns as slowly as our Sun, and what a star like our Sun
 makes at its centre. Section 4 ages those stars shell by shell, after
 checking the same machinery on our own Sun against the standard solar
 models, and asks what they hold when their hydrogen runs out and what
 they give back when they die. Section 5 puts them in a galaxy, follows
-its gas for 60 billion years and feeds the gas’s own metals back into
+its gas for 60 billion years and feeds the gas’s own <a class="wk" href="https://en.wikipedia.org/wiki/Metallicity" title="Wikipedia: Metallicity">metals</a> back into
 the stars it makes. Section 6 says what this universe’s elements look
 like as a result, and what is still open.</p>
 <p>Two rules run through it. Our own world is the check: every method is
@@ -58,5 +65,9 @@ in supplement S1.</p>
 </div>
 <div class="p-source">Generated from <code>papers/p2/text/intro.md</code>: every number in it is read by <code>build.mjs</code> from the computed data or the solvers, so this text says what the code does.</div>
 </article>
+<script>(()=>{let on=null;const off=()=>{if(on){on.f.remove();on.b.remove();on.i.style.display="";on.w.style.display="";on=null}};
+document.querySelectorAll("img[data-live]").forEach(i=>{const p=i.parentNode;p.classList.add("live-fig");const w=document.createElement("button");w.type="button";w.className="wake";w.textContent="▶ live";w.title="Make this figure live";p.prepend(w);w.addEventListener("click",()=>i.click())});
+document.addEventListener("click",e=>{const i=e.target.closest("img[data-live]");if(!i)return;off();const f=document.createElement("iframe"),b=document.createElement("button"),w=i.parentNode.querySelector(".wake");f.src=i.dataset.live;f.title=(i.alt||"figure")+" (live)";f.style.height=Math.max(i.offsetHeight,360)+"px";b.type="button";b.className="wake";b.textContent="picture";b.addEventListener("click",ev=>{ev.stopPropagation();off()});i.style.display="none";if(w)w.style.display="none";i.after(f);i.parentNode.prepend(b);on={f,b,i,w:w||b}});
+addEventListener("message",e=>{if(on&&e.source===on.f.contentWindow&&e.data&&e.data.liveHeight)on.f.style.height=Math.ceil(e.data.liveHeight)+"px"})})();</script>
 </body>
 </html>

@@ -92,13 +92,36 @@ mean particle mass outweighs the excess of the radiative over the adiabatic grad
 The two are the limits, without overshoot, of semiconvective mixing, none and instant, so a star mixing such layers at
 any finite rate lies between them. Of the 45 four-dimensional stars aged to their end both ways, 27 agree to
 within 2%. Every other one is shorter under Ledoux: 7 by 2%–9%, and 11 by
-10%–50% (G = 10^−11^, s = 1.6, 0.2827 M~Ch~; G = 10^−11^, s = 1.65, 0.2316 M~Ch~; G = 10^−14^, s = 1.6, 0.4623 M~Ch~; G = 10^−14^, s = 1.65, 0.4078 M~Ch~; G = 10^−17^, s = 1.6, 0.9245 M~Ch~; G = 10^−17^, s = 1.65, 0.9024 M~Ch~; G = 10^−17^, s = 1.7, 1.25 M~Ch~; G = 10^−17^, s = 1.7, 1.6 M~Ch~; G = 10^−17^, s = 1.7, 2 M~Ch~; G = 10^−17^, s = 1.8, 4 M~Ch~; G = 10^−20^, s = 1.7, 2.41 M~Ch~). In each, at some point in its life the unstable region runs past the mixed core
+10%–50% (the table below). In each, at some point in its life the unstable region runs past the mixed core
 into hydrogen-richer layers that Ledoux holds back. What that costs a star is not simply how far it runs: up to
 0.084 of the mass, in stars that agree as well as in those that do not. Our own stars move the same way and less: 5% shorter at 1.25 M☉ and 6% shorter at 1.6 M☉, 1, 2 and 3 M☉ within 1%, and 0.6 and 0.8 M☉ outliving the 20 Gyr limit either way. Under Schwarzschild one star, at G = 10^−17^, s = 1.65 and 2.0 M~Ch~, mixes its regrowing core into
 fresh hydrogen in a single step and its run stops; under Ledoux it lives 1.5 Gyr. The ages quoted are Ledoux's, the
 side that carries every star cleanly, with Schwarzschild's beside them in `data/bracket4.json`. Neither side has
 overshoot, which in our own stars above about 1.2 M☉ mixes past the convective edge and lengthens their lives; it would
 lengthen the regrowing stars' further still.
+
+| $G$ (× ours) | $s$ | mass (M~Ch~) | Ledoux shorter by | Ledoux (Gyr) | Schwarzschild (Gyr) |
+|---|---|---|---|---|---|
+| 10^−14^ | 1.65 | 0.4078 | 50% | 29 | 58 |
+| 10^−14^ | 1.6 | 0.4623 | 42% | 17 | 29 |
+| 10^−17^ | 1.7 | 1.6 | 36% | 1.8 | 2.9 |
+| 10^−17^ | 1.6 | 0.9245 | 35% | 31 | 48 |
+| 10^−17^ | 1.7 | 2 | 31% | 0.78 | 1.1 |
+| 10^−17^ | 1.8 | 4 | 30% | 0.046 | 0.065 |
+| 10^−17^ | 1.7 | 1.25 | 28% | 6 | 8.3 |
+| 10^−20^ | 1.7 | 2.41 | 24% | 30 | 39 |
+| 10^−17^ | 1.65 | 0.9024 | 23% | 39 | 50 |
+| 10^−11^ | 1.6 | 0.2827 | 21% | 17 | 22 |
+| 10^−11^ | 1.65 | 0.2316 | 10% | 34 | 38 |
+| 10^−17^ | 1.7 | 2.5 | 9% | 0.42 | 0.47 |
+| 10^−17^ | 1.8 | 2.5 | 8% | 0.36 | 0.39 |
+| 10^−17^ | 1.65 | 1.25 | 8% | 11 | 12 |
+| 10^−17^ | 1.65 | 2.5 | 8% | 0.62 | 0.67 |
+| 10^−17^ | 1.6 | 1.25 | 5% | 12 | 12 |
+| 10^−17^ | 1.7 | 0.8229 | 2% | 55 | 56 |
+| 10^−17^ | 1.55 | 1.6 | 2% | 4.5 | 4.6 |
+
+Table: **The stars whose lives the edge of a stirred core moves by more than 2%**, largest first: each star's life to central hydrogen 10⁻³ on Ledoux's edge and on Schwarzschild's (`data/bracket4.json`).
 
 **Past the end of the hydrogen (provisional).** On the earlier runs' track, with the energy of contraction added, the ladder
 star that sits on the explosion line (s = 1.5152, 1.25 M~Ch~) has been carried 220 Myr past the end of its central hydrogen (in the final run it stops earlier, at its second

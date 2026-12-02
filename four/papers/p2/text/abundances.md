@@ -89,7 +89,7 @@ own metals slowing its stars (second-generation stars aged with 2% and 10% of th
 share of the galaxy's starting mass: what the share in (a) is a share of.](../figures/galaxy.svg)
 
 ![**Figure 6. What the gas is made of, element by element, beside our Sun.** Each bar is one element by its nuclear
-charge, its share of the mass on a log scale from 10^−10^. (a) Our Sun (Asplund et al. 2009 [@asplund2009]), which holds
+charge, its share of the mass on a log scale from 10^−10^. (a) Our Sun [@asplund2009], which holds
 about nine billion years of our galaxy's stars. (b) The four-dimensional galaxy's gas at 10 Gyr, at s = 1.5152 and the
 middle choice, first-generation stars alone (so past 1% metals: the amounts are what first stars alone would make; the
 shape is the point). Our stars burn up to the iron peak and capture neutrons past it; four-dimensional stars leave light
