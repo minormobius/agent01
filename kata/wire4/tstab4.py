@@ -3,7 +3,10 @@
 tube4.py keeps three symmetries: no dependence on the angle phi round the (x, w) plane, no swirl, and a mirror at
 w = 0. This steps the LINEARISED equations about a saved tube state for a disturbance outside them:
 
-    (u_x, u_rho, u_w)(x, rho, w) cos(m phi),  u_phi = v(x, rho, w) sin(m phi)        m = 0, 1, 2, ...
+    (u_x, u_rho, u_w)(x, rho, w) cos(m phi),  u_phi = -v(x, rho, w) sin(m phi)       m = 1, 2, ...
+    m = 0: the same three components with no phi dependence, and v is the swirl u_phi itself (it uncouples)
+(the sign is the one under which a uniform sideways velocity, u_rho = cos phi, u_phi = -sin phi, is the regular branch
+s = u_rho + v; the audit of 2026-12-02, S01)
     parity = even: mirrored at w = 0 as the base flow is;  odd: antisymmetric there (u_w even, the rest odd)
 
 m = 0 even without swirl is the family tube4.py already computed; m = 0 with v alone is pure swirl; m = 0 odd, and
@@ -13,6 +16,10 @@ gives the axis conditions: m = 1: a = 0, s free; otherwise both zero; u_x, u_w a
 
 The disturbance is renormalised every time unit and the growth rate read from the energy, log(E_n / E_{n-1}) / 2.
 A real leading eigenvalue gives a constant; a complex pair gives an oscillation about the growth rate.
+
+Not yet validated: before any growth rate from this is believed it needs a known-limit check (a sphere in a uniform
+stream, against wake4.py's m = 1 eigenvalue) and a time-step check. `cg_failures` in the output counts velocity solves
+that did not converge; a run with any is not to be used.
 
     python tstab4.py <tag> m [parity=even] [T=100] [dt=0.01]    ->  data/stab-<tag>-m<m>-<parity>.json
 """
@@ -97,18 +104,18 @@ rng = np.random.default_rng(1); X = b2.doflocs
 z = [rng.standard_normal(n2) * np.exp(-((X[0] - 1.5) ** 2 + X[1] ** 2) / 4) for _ in range(4)]
 for c in range(4): z[c][fix[c]] = 0.0
 u = from_sa(z); u /= np.sqrt(energy(u)); um = u.copy(); p = np.zeros(n1); phi = np.zeros(n1); phim = np.zeros(n1)
-hist = []; nsteps = int(round(T / dt)); every = int(round(1.0 / dt)); out = f"data/stab-{tag}-m{mm}-{par}.json"; Eprev = None
+bad = 0; hist = []; nsteps = int(round(T / dt)); every = int(round(1.0 / dt)); out = f"data/stab-{tag}-m{mm}-{par}.json"; Eprev = None
 print(f"setup {time.time()-t0:.0f}s", flush=True)
 for n in range(nsteps + 1):
     if n % every == 0 and n:
-        E = energy(u); g = 0.5 * np.log(E)                       # the energy was 1 a time unit ago
+        E = energy(u); g = 0.5 * np.log(E) / (every * dt)        # the energy was 1 every*dt ago (S02)
         dv = M1lu.solve(-div(u)); share = [float(u[c] @ (M @ u[c]) / E) for c in range(4)]
         hist.append(dict(t=n * dt, growth=float(g), div=float(np.sqrt(dv @ (M1 @ dv) / E)), share=share))
         print(f"t {n*dt:6.1f} growth {g:+.5f}  div {hist[-1]['div']:.1e}  energy in x, rho, v, w: " + " ".join(f"{s:.2f}" for s in share) + f"  {time.time()-t0:.0f}s", flush=True)
         if not np.isfinite(E): print("blew up"); break
         s = 1.0 / np.sqrt(E); u *= s; um *= s; p *= s; phi *= s; phim *= s
         tail = [h["growth"] for h in hist[-20:]]
-        json.dump(dict(tag=tag, Re=Re, R=R, m=mm, parity=par, dt=dt, growth=float(np.mean(tail)), spread=float(np.max(tail) - np.min(tail)), hist=hist), open(out, "w"))
+        json.dump(dict(tag=tag, Re=Re, R=R, m=mm, parity=par, dt=dt, cg_failures=bad, growth=float(np.mean(tail)), spread=float(np.max(tail) - np.min(tail)), hist=hist), open(out, "w"))
     if n == nsteps: break
     ue = 2 * u - um if n else u
     N = conv(ue); ps = p + (4 * phi - phim) / 3
@@ -117,6 +124,7 @@ for n in range(nsteps + 1):
     r = to_sa(rhs); x0 = to_sa(ue); zn = []
     for c in range(4):
         f = free[c]; x, info = spl.cg(Aff[c], r[c][f], x0=x0[c][f], M=Pre[c], rtol=1e-9, atol=0, maxiter=400)
+        if info != 0: bad += 1; print(f"step {n}: CG did not converge on component {c} (info {info})", flush=True)
         y = np.zeros(n2); y[f] = x; zn.append(y)
     un = from_sa(zn)
     phin = np.zeros(n1); phin[pfree] = Llu.solve((a0 * div(un))[pfree])

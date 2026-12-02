@@ -135,3 +135,26 @@ for two families of ideal contacts (two opposite arcs on the rim; a hub on the a
 potential with the temperature and reading the terminal current at fixed terminal resistance. No arrangement reaches
 the prescribed model's sensitivity; arcs of ±45° keep about nine tenths of it, which is still 2 to 3.4 times the
 wire's at Re 1. Section 6 has the table. Ours, not audited; contacts and leads are not bodies in the flow.
+
+## The contact-revision audit of 2026-12-02 (against `8a4faf026`) and draft 7
+
+Astra again. **Closed:** F05, F06 (for the stated ideal-contact problem), F07 (as a data-record and reporting issue),
+C04, C05. **Newly reproduced:** the ribbon with contacts. The hub by adaptive collocation on the annulus, the arcs by
+simultaneous Newton iteration for temperature, potential and source amplitude on the audit's own meshes (our P2
+elements and library, so a test of assembly, coupling and iteration, not of the method). 32 hub cases and 24 arc
+cases: sensitivities within 0.000420 (hubs) and 0.000318 (arcs) of ours; arcs of ±45° give 0.10478, 0.20225 at
+R = 100 and 0.18280, 0.27688 at R = 250 against our 0.10482, 0.20236, 0.18296, 0.27720. All 2160 returned eigenvalues
+of the rerun mode search were checked (they may repeat across shifts; they are not 2160 distinct modes).
+
+| note | what it said | what draft 7 does |
+|---|---|---|
+| C06 | "the best, arcs of ±45°" is not true across all contacts: at R = 100 the insulated hub of radius 10 has n = 0.1053 against 0.1048; and the prescribed model lying above the tested cases is not a bound | the text says best width of arc, says the hub does as well in the narrower pipe, and says "above every case tried, which is not a bound" |
+| C07 | the status line said draft 6 changed no computed number | rewritten; this is draft 7 |
+| C08 | the insulated hub's stencil put zero flux at a − ds/2, a first-order error (0.8% in P for the smallest hub; sensitivities within 0.0005) | the balance is now taken over the half cell at s = a; both tables recomputed |
+| C09 | "to 0.004%" for the cylinder should be "within 0.005%" | changed |
+| S01–S03 (`tstab4.py`, no result claimed) | the header's sign convention was wrong (the code has u_phi = −v sin mφ, consistently); the growth rate ignored the actual interval; CG failures were ignored | header corrected, growth divided by the interval, failures counted and printed. The script is still unvalidated and has produced no number in the paper |
+| contact solver | should reject an exhausted Picard iteration | it now raises |
+
+Not recomputed by the audit, as before: the full 4D flows, the full station tables, the nonlinear wake, and stability
+outside the tube's imposed symmetries. The tube stability runs started on 2026-12-01 were lost with their container at
+t ≈ 37 of 100, still decaying and unsettled; nothing is claimed from them.

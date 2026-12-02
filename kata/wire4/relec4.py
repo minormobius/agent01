@@ -27,7 +27,7 @@ def hub(R, Lam, s_tab, nu_tab, a, cold, tau=0.5, N=4000):
     s = np.linspace(a, R, N + 1); ds = s[1] - s[0]; h = np.pi * np.interp(s, s_tab, nu_tab); src = (a / s) ** 2
     n0 = 1 if cold else 0; idx = np.arange(n0, N); n = len(idx)               # unknowns: nodes n0 .. N-1 (theta(R) = 0)
     sm = s[idx] - ds / 2; sp_ = s[idx] + ds / 2; lo = -Lam * sm / (s[idx] * ds ** 2); up = -Lam * sp_ / (s[idx] * ds ** 2); di = -(lo + up)
-    if not cold: di[0] = -up[0] * 1.0; lo[0] = 0.0; up[0] = up[0]; di[0] = -up[0]     # insulated hub: no flux through s = a - ds/2
+    if not cold: lo[0] = 0.0; up[0] = -Lam * (a + ds / 2) / (ds * (a + ds / 4) * ds / 2); di[0] = -up[0]     # insulated hub: no flux at s = a, the balance taken over the half cell [a, a + ds/2] (second order; the audit of 2026-12-02, C08)
     wr = ds / s; wr[0] /= 2; wr[-1] /= 2; wr = wr / np.log(R / a)                    # resistance weight
     wa = 2 * s * ds; wa[0] /= 2; wa[-1] /= 2                                         # area weight (over 2 pi / 2)
     def sol(P):
@@ -67,6 +67,7 @@ class Arcs:
                 q = asm(LinearForm(lambda v, w: 4 * R * R * P * w["s"] * (w["g"].grad[0] ** 2 + w["g"].grad[1] ** 2) * v), b, s=sig, g=g)
                 new = solve(*condense(A0, q, D=self.rim)); dlt = float(np.abs(new - th).max()); th = new
                 if dlt < 1e-8: break
+            else: raise RuntimeError(f"Picard iteration did not converge at P = {P:g} (last change {dlt:.1e})")
             warm[0] = th; phi, C = self.potential(th); return th, C, phi
         f = lambda P: C0 / state(P)[1] - 1 - tau
         hi = 1e-2

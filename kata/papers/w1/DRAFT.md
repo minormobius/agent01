@@ -1,6 +1,7 @@
 # A hot wire in four dimensions
 
-*Draft 6, 2026-11-30. Audited in part, twice: section 8 lists, result by result, what the independent auditor, Astra, reproduced on 2026-11-27 and on 2026-11-29, and what is ours alone. Draft 6 applies the second audit's three findings and changes no computed number; `REVIEW.md` has the history.*
+*Draft 7, 2026-12-02. Audited in part, three times: section 8 lists, result by result, what the independent auditor, Astra, reproduced on 2026-11-27, 2026-11-29 and 2026-12-02, and what is ours alone. Draft 6 added the ribbon with contacts (section 6), which the third audit reproduced; draft 7 applies that audit's small repairs. `REVIEW.md` has the history.*
+
 
 ## Abstract
 
@@ -178,15 +179,15 @@ Under this heating law the ribbon model is the more sensitive at low speed: 2.9 
 
 | | pipe 200: Re 1 | Re 10 | to the stream at Re 1 | pipe 500: Re 1 | Re 10 | to the stream at Re 1 |
 |---|---|---|---|---|---|---|
-| prescribed heating (the model above) | 0.12 | 0.23 | 37% | 0.21 | 0.31 | 69% |
-| arcs, α = 45° | 0.10 | 0.20 | 31% | 0.18 | 0.28 | 61% |
-| arcs, α = 15° | 0.09 | 0.16 | 27% | 0.13 | 0.20 | 52% |
-| arcs, α = 75° | 0.09 | 0.17 | 28% | 0.16 | 0.26 | 58% |
-| hub, lead carrying no heat | 0.11 | 0.20 | 53% | 0.15 | 0.23 | 92% |
-| hub held cold | 0.07 | 0.14 | 26% | 0.13 | 0.19 | 59% |
-| the wire | 0.05 | 0.19 | | 0.05 | 0.19 | |
+| prescribed heating (the model above) | 0.117 | 0.227 | 37% | 0.207 | 0.310 | 69% |
+| arcs, α = 45° | 0.105 | 0.202 | 31% | 0.183 | 0.277 | 61% |
+| arcs, α = 15° | 0.088 | 0.161 | 27% | 0.134 | 0.201 | 52% |
+| arcs, α = 75° | 0.087 | 0.171 | 28% | 0.162 | 0.256 | 58% |
+| hub, lead carrying no heat | 0.105 | 0.203 | 52% | 0.151 | 0.228 | 92% |
+| hub held cold | 0.066 | 0.143 | 26% | 0.126 | 0.193 | 59% |
+| the wire | 0.054 | 0.186 | | 0.055 | 0.189 | |
 
-No arrangement we tried reaches the prescribed model, and the best, arcs of ±45°, keeps 89% of its sensitivity at Re 1 in the narrower pipe and 88% in the wider: 1.9 and 3.3 times the wire's. Narrow contacts crowd the current, and so the heat, against the cold rim; wide ones short the sheet's hot middle; a hub heats a small patch that conduction then spreads, and a cold hub is a second rim. So the prescribed model is an upper estimate that a plain pair of contacts comes within about a tenth of, and the conclusion that a ribbon beats a wire at low speed survives the electrical problem. These contacts are ideal (no resistance or heat capacity of their own, no leads in the stream), and only these two families were tried.
+None of the arrangements we tried reaches the prescribed model. The best width of arc, ±45°, keeps 89% of its sensitivity at Re 1 in the narrower pipe and 88% in the wider: 1.9 and 3.3 times the wire's. Narrow contacts crowd the current, and so the heat, against the cold rim; wide ones short the sheet's hot middle; a hub heats a small patch that conduction then spreads, and a cold hub is a second rim. A hub whose lead carries no heat does as well as the arcs in the narrower pipe and worse in the wider. So the prescribed model lies above every case tried (which is not a bound, and nothing here was optimised), a plain pair of contacts comes within about a tenth of it, and the conclusion that a ribbon beats a wire at low speed survives the electrical problem. These contacts are ideal (no resistance or heat capacity of their own, no leads in the stream), and only these two families were tried.
 
 **What the model leaves out:** contacts and leads as real bodies; a ribbon narrower than the pipe, with free edges; the vortex street, which the symmetry we impose excludes and which begins near Re 47 for a free cylinder; and variation along the sheet, which the station picture ignores.
 
@@ -216,8 +217,8 @@ The audits of 2026-11-27 and 2026-11-29 were done by Astra, the PI's independent
 | The pulse | one run, coarse along the wire, no wall | not rerun | an observation only |
 | The sphere's heat loss (section 4) | three meshes, 0.02%; published values to 0.9%; the tube's code on a uniform stream gives 5.396 and 6.918 at Re 50 and 100, within 0.2% | sampled values reproduced, on a finite domain | the published values were read at second hand [M]; whether they are for Prandtl number 0.7 or 0.72 is uncertain, and 0.8% rides on it |
 | The wire instrument (section 5) | the row-of-spheres picture against the tube runs, as quoted there | the heat balance reproduced, with our table of the sphere's Nusselt number as its input; the weighting formula is the audit's own | an entrance flow |
-| The cylinder's heat loss | against the measured law [CW], within 1.8% | reproduced to 0.004% at Re 0.25, 1, 10 and 40 by a separate implementation (the same element family and library, the same outer boundary) | a different method or a domain study; [CW] read at first hand: its coefficients are quoted as usually given |
-| The ribbon instrument (section 6) | the station picture against the ribbon in the true tube, ten thicknesses across (where it blocks 15% of the pipe), Re 10, 20, 40: axis Nusselt numbers 1.97, 2.51, 3.27 against 1.89, 2.47, 3.27; reading 0.96 of the tube's at worst for Λ = 30, 0.994 for 300, 0.9992 for 3000. Fifteen across, Re 10: 1.90 against 1.86; 0.966, 0.993, 0.9990 | six station problems reproduced within 0.2%; the sheet's heat balance reproduced by a different method (collocation) in all 32 cases to 0.0002%, given our station tables. The tube runs and the full station tables were not rerun | the electrical problem with contacts was added on 2026-12-01 (`relec4.py`, two families of ideal contacts; ours, not audited); any tube run near the calibration's widths of 200 and 500; the gap for a poor conductor closes slowly with width (0.962 to 0.966), because the error sits in the outer stations |
+| The cylinder's heat loss | against the measured law [CW], within 1.8% | reproduced within 0.005% at Re 0.25, 1, 10 and 40 by a separate implementation (the same element family and library, the same outer boundary) | a different method or a domain study; [CW] read at first hand: its coefficients are quoted as usually given |
+| The ribbon instrument (section 6) | the station picture against the ribbon in the true tube, ten thicknesses across (where it blocks 15% of the pipe), Re 10, 20, 40: axis Nusselt numbers 1.97, 2.51, 3.27 against 1.89, 2.47, 3.27; reading 0.96 of the tube's at worst for Λ = 30, 0.994 for 300, 0.9992 for 3000. Fifteen across, Re 10: 1.90 against 1.86; 0.966, 0.993, 0.9990 | six station problems reproduced within 0.2%; the sheet's heat balance reproduced by a different method (collocation) in all 32 cases to 0.0002%, given our station tables. The tube runs and the full station tables were not rerun | the electrical problem with contacts was added on 2026-12-01 (`relec4.py`, two families of ideal contacts) and reproduced on 2026-12-02: the audit's own solvers (collocation for the hub; Newton's iteration on its own meshes for the arcs, with our elements and library) agree with every sensitivity to 0.0005, given our station tables. Still missing: contacts and leads as bodies in the flow; any tube run near the calibration's widths of 200 and 500; the gap for a poor conductor closes slowly with width (0.962 to 0.966), because the error sits in the outer stations |
 | Novelty | a search of the open web, arXiv and three indexes | found Kawamura's two papers, which our search had missed | the paywalled literature, anything before 1980, textbooks' exercises |
 
 Two questions nobody has asked, and we did not answer. Where a 4D wire's wake begins to oscillate. And whether laminar 4D pipe flow survives to the pipe Reynolds numbers at which a wire of useful sensitivity would work (some thousands): our own pipe's laminar flow is linearly stable and gives way near 2000 only because it is disturbed [ABH].
