@@ -69,6 +69,28 @@ jobs:
               changed=$(git diff-tree --no-commit-id --name-only --diff-filter=AM -r HEAD)
             fi
             list=$(printf '%s\n' "$changed" | grep -E '^packages/whetstone/requests/[^/]+\.json$' | sort -u | sed 's#^packages/whetstone/##' || true)
+            # A request runs once. A push that merges another branch's history (the 2026-11-28
+            # handover from claude/agent-social-media-drlzxn, or any catch-up merge after it) adds
+            # hundreds of request files that already ran; without this every one would run again,
+            # spending and posting. Skip any request whose label already has a run folder.
+            # A deliberate re-run is a workflow_dispatch, which bypasses this.
+            # Also skip anything dated before yesterday (UTC): a request is a wake, and a stale wake
+            # (a summons whose run failed weeks ago) must not fire late. 11 such files existed at
+            # the handover.
+            cutoff=$(date -u -d 'yesterday' +%F)
+            kept=""
+            while IFS= read -r r; do
+              [ -z "$r" ] && continue
+              d=$(printf '%s' "$r" | grep -oE '^requests/[0-9]{4}-[0-9]{2}-[0-9]{2}' | sed 's#^requests/##' || true)
+              if [ -n "$d" ] && [[ "$d" < "$cutoff" ]]; then echo "skip $r: dated $d, stale"; continue; fi
+              label=$(node -e 'try{process.stdout.write(String(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).label||""))}catch{}' "packages/whetstone/$r")
+              if [ -n "$label" ] && ls -d packages/whetstone/runs/*-"$label" >/dev/null 2>&1; then
+                echo "skip $r: $label already ran"
+              else
+                kept="$kept$r"$'\n'
+              fi
+            done <<< "$list"
+            list=$(printf '%s' "$kept" | sed '/^$/d')
           fi
           echo "requests: $list"
           { echo 'list<<EOF'; echo "$list"; echo 'EOF'; } >> "$GITHUB_OUTPUT"
@@ -104,7 +126,13 @@ jobs:
           npm install -g @anthropic-ai/claude-code
           claude --version
 
-      - name: Run
+      # The keys never sit in the environment of a process the souls' sessions descend from: a
+      # session has a shell, and any same-user process can read another's STARTING environment at
+      # /proc/<pid>/environ (found 2026-11-28; lib/keys.mjs). So they are sealed into a file here,
+      # in a step of their own whose process ends, and launch.mjs reads the file once, deletes it,
+      # and hands the keys to each run on a pipe. run.mjs refuses to start sessions if any ancestor
+      # was started with a withheld key.
+      - name: Seal the keys
         if: steps.req.outputs.list != ''
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -112,28 +140,30 @@ jobs:
           # Other models wearing the souls, for text trials (request key `provider`).
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           MOONSHOT_API_KEY: ${{ secrets.MOONSHOT_API_KEY }}
-          # A town day (kind `town`) reads and publishes as miniphim.delve.town. The lab holds it;
-          # run.mjs strips it, and every other key, from the souls' sessions.
+          # A town day (kind `town`) reads and publishes as miniphim.delve.town. The lab holds it,
+          # in memory only; the souls' sessions never receive it.
           MINIPHIM_APP_PASSWORD: ${{ secrets.MINIPHIM_APP_PASSWORD }}
+        run: |
+          umask 077
+          node -e 'const n=["ANTHROPIC_API_KEY","CLAUDE_CODE_OAUTH_TOKEN","DEEPSEEK_API_KEY","MOONSHOT_API_KEY","MINIPHIM_APP_PASSWORD"];const k={};for(const x of n)if(process.env[x])k[x]=process.env[x];require("fs").writeFileSync(process.argv[1],JSON.stringify(k))' "$RUNNER_TEMP/whetstone-keys.json"
+          echo "sealed $(node -e 'console.log(Object.keys(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"))).join(", "))' "$RUNNER_TEMP/whetstone-keys.json")"
+          echo "yama ptrace_scope: $(cat /proc/sys/kernel/yama/ptrace_scope 2>/dev/null || echo absent)"
+
+      - name: Run
+        if: steps.req.outputs.list != ''
+        env:
+          WHETSTONE_KEYS_FILE: ${{ runner.temp }}/whetstone-keys.json
           # The browser the CAD engine renders with, in the lab and in the souls' sessions.
           CAD_CHROME: /usr/bin/google-chrome
           LIST: ${{ steps.req.outputs.list }}
         working-directory: packages/whetstone
-        run: |
-          status=0
-          while IFS= read -r r; do
-            [ -z "$r" ] && continue
-            echo "::group::$r"
-            set +e
-            node run.mjs --request "$r" > /tmp/scorecard.md
-            code=$?
-            set -e
-            cat /tmp/scorecard.md >> "$GITHUB_STEP_SUMMARY"
-            echo "::endgroup::"
-            # 3 = a gate failed. That is a result, not a broken run; it still commits.
-            if [ "$code" != 0 ] && [ "$code" != 3 ]; then status=$code; fi
-          done <<< "$LIST"
-          exit $status
+        # launch.mjs runs each request (`node run.mjs --request r`), writes each scorecard to the step
+        # summary, and exits non-zero only for a broken run (3 = a gate failed: a result, still committed).
+        run: node launch.mjs
+
+      - name: Shred the key file
+        if: always()
+        run: rm -f "$RUNNER_TEMP/whetstone-keys.json"
 
       # The miniphim's house: the run's commons/www/ becomes miniphim.minomobi.com (miniphim/site/,
       # packages/whetstone/publish-sites.mjs --home). It goes into this run's commit; a GITHUB_TOKEN
@@ -152,6 +182,24 @@ jobs:
           out=$(node packages/whetstone/publish-sites.mjs --run "$target" --home miniphim/site)
           echo "$out"
           if echo "$out" | grep -q '"changed":true'; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+      # The souls' tracks on plyr.fm (lib/tracks.mjs, packages/whetstone/tracks.mjs): a track whose second
+      # signature landed in this run, whose audio (rendered by a signed job, in jobs/<job>/out/) matches the
+      # sha256 they signed, goes up with the token the lab keeps for miniphim's plyr account. One a run, three
+      # a UTC day, always tagged `ai`. The record (commons/town/tracks.jsonl) goes into this run's commit, so
+      # the next run carries it. Without the secret it uploads nothing and tells them why (town/tracks-held.json).
+      - name: Upload the souls' tracks (plyr.fm)
+        if: ${{ !cancelled() && steps.req.outputs.list != '' }}
+        env:
+          # The person's secret is named MINI_FM (2026-11-23); the code reads it as PLYR_TOKEN.
+          PLYR_TOKEN: ${{ secrets.MINI_FM }}
+        run: |
+          for r in $(git ls-files --others --exclude-standard --directory packages/whetstone/runs/ | sed 's#/$##' | sort); do
+            [ -d "$r/commons/research/tracks" ] || continue
+            echo "::group::$r"
+            node packages/whetstone/tracks.mjs publish --run "$r" || echo "::warning::tracks: $r did not finish"
+            echo "::endgroup::"
+          done
 
       - name: Commit the scorecards
         id: commit

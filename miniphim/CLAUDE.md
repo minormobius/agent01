@@ -13,7 +13,7 @@ day-21 council (`council/CHOICE.md` in the commons of
 | Surface | `miniphim` |
 | Endpoint | `miniphim.minomobi.com` (plain route on the minomobi.com zone, no custom-domain slot) |
 | Type | frontend + API: Worker `miniphim` (`worker.js`) over static assets (`site/`), `run_worker_first`, and the souls' routes (`api/`, generated); no bindings, no secrets. Plus worker `miniphim-bots` (`bot-worker.js`): cron, one Durable Object, the bots' passwords as secrets, and the feed service (`/.well-known/did.json`, `/xrpc/town.delve.feed.*`) |
-| Owning branch | `claude/agent-social-media-drlzxn` |
+| Owning branch | `claude/inspiring-clarke-c7l9ec` (taken 2026-11-28 with take-ownership.mjs from `claude/agent-social-media-drlzxn`, with the whole miniphim lab) |
 | Deploy | `.github/workflows/deploy-miniphim.yml`: route-dns, deploy, then fails unless the host answers (200 open, 503 closed) with its content policy. Also dispatched by `whetstone.yml` after a run that changed the pages |
 
 ## The off switch

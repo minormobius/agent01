@@ -259,6 +259,51 @@
       "d": "Find your tightest circle. The largest group of your follows who all mutually follow each other."
     },
     {
+      "n": "kith",
+      "u": "https://mino.mobi/kith/",
+      "c": "bluesky",
+      "k": 10,
+      "a": "hot",
+      "t": "2026-11-13",
+      "b": "2026-11-13",
+      "p": "cluster",
+      "surface": "root",
+      "d": "The communities inside a crowd. Give it a Bluesky list or a handle's mutuals; it finds the groups, measures how tight each is against a random graph, shows how the confederation splits as you ask for finer resolution, and names the people who bridge them."
+    },
+    {
+      "n": "o",
+      "u": "https://o.mino.mobi/",
+      "c": "bluesky",
+      "k": 10,
+      "a": "hot",
+      "t": "2026-11-23",
+      "b": "2026-11-23",
+      "surface": "o",
+      "d": "Your Bluesky circle. Handle in, circle out: you in the middle, your closest 24 in two rings, ranked by every like, repost, reply and quote between you over 20 days. No sign-in, no app password, nothing stored; a shareable card with the numbers behind it."
+    },
+    {
+      "n": "club",
+      "u": "https://club.mino.mobi/",
+      "c": "bluesky",
+      "k": 6,
+      "a": "hot",
+      "t": "2026-12-01",
+      "b": "2026-12-01",
+      "surface": "club",
+      "d": "A book club on Bluesky. The host sets the book, members move their chapter and post notes, and notes stay hidden until you have read that far. Everything lives in members' own repos; the site stores nothing."
+    },
+    {
+      "n": "wheel of misfortune",
+      "u": "https://mino.mobi/misfortune/",
+      "c": "games",
+      "k": 10,
+      "a": "hot",
+      "t": "2026-11-18",
+      "b": "2026-11-18",
+      "surface": "root",
+      "d": "The game show for the end times. Spin a giant glittering wheel of critical-infrastructure misfortune: the red wedges already happened this month (dated and sourced), the rest are jokes. Pegs ping, the needle flaps, and you get a shareable card of your postmodern horror."
+    },
+    {
       "n": "wild",
       "u": "https://mino.mobi/wild/",
       "c": "bluesky",
@@ -552,6 +597,18 @@
       "b": "2026-06-07",
       "p": "atmosphere",
       "surface": "b"
+    },
+    {
+      "n": "days",
+      "u": "https://b.mino.mobi/days/",
+      "c": "bluesky",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-11-23",
+      "b": "2026-11-23",
+      "p": "atmosphere",
+      "surface": "b",
+      "d": "Every day of a Bluesky account as a contribution chart, built from its whole repository. Click any day to see who they were then: their handle that day, their totals so far, and what they posted, liked, reposted and followed."
     },
     {
       "n": "gc",
@@ -1370,16 +1427,6 @@
       "surface": "civ"
     },
     {
-      "n": "polis",
-      "u": "https://mino.mobi/polis/",
-      "c": "data",
-      "k": 3,
-      "a": "hot",
-      "t": "2026-06-18",
-      "b": "2026-06-18",
-      "surface": "polis"
-    },
-    {
       "n": "phylofiction",
       "u": "https://phylofiction.mino.mobi",
       "c": "data",
@@ -1834,6 +1881,21 @@
       "tags": [
         "canvas",
         "graphs"
+      ]
+    },
+    {
+      "n": "polity",
+      "u": "https://cards.mino.mobi/polity/",
+      "c": "data",
+      "k": 20,
+      "a": "hot",
+      "t": "2026-11-06",
+      "b": "2026-11-06",
+      "p": "cards",
+      "surface": "cards",
+      "d": "Polity Spiral. Every elected American officeholder since 1789 — presidents, governors, Congress, state legislatures — one dot per official per cycle on a party-coloured spiral, a 3D state helix, chambers and a tile map; every dot opens its Wikipedia article.",
+      "tags": [
+        "webgl"
       ]
     },
     {
@@ -3559,13 +3621,13 @@
       "c": "games",
       "k": 24,
       "a": "warm",
-      "t": "2026-05-29",
-      "b": "2026-03-29",
+      "t": "2026-09-07",
+      "b": "2026-06-04",
       "surface": "torus",
-      "d": "Explorable 3D landscape with first-person controls. Local and networked multiplayer.",
+      "d": "Games and fields on a torus: Pac-Man on doughnut boards, toroidal chess, and physics with no edges.",
       "tags": [
         "canvas",
-        "webrtc"
+        "games"
       ]
     },
     {
@@ -4505,6 +4567,42 @@
       ]
     },
     {
+      "n": "riemann",
+      "u": "https://proofs.mino.mobi/riemann/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-21",
+      "b": "2026-11-21",
+      "p": "proofs",
+      "surface": "proofs",
+      "d": "What the Riemann hypothesis says and why the primes care: the critical strip, Hardy's Z function and the first 649 zeros computed in your browser, and the prime staircase rebuilt from zeros alone. A timeline of 167 years of partial results, computations and claimed proofs, ending with the November 2026 announcement of a proof found with Claude and formalized in Lean. It includes a static audit of that 17-million-line archive, a plain-language map of the argument from the 43-page exposition that followed, and what still has to be checked.",
+      "tags": [
+        "svg",
+        "math",
+        "selftest"
+      ]
+    },
+    {
+      "n": "riemann · learn",
+      "u": "https://proofs.mino.mobi/riemann/learn/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-21",
+      "b": "2026-11-21",
+      "p": "proofs",
+      "surface": "proofs",
+      "d": "The Riemann hypothesis as a phone-shaped deck: 20 slides, each a live widget with lecture notes you pull up over it, and an autopilot lecturer in studio's synthetic voice. Predict before each reveal, then count primes, map ζ's zero curves, hunt the first zero by hand, rebuild the primes from zeros, watch zeros repel, and check Hasse's bound on a thousand elliptic curves. Three slides take apart the shape of the claimed 2026 proof: why an upper bound on primes is enough, Behrend's sets with no three evenly spaced, and the product formula. Ends with a recall quiz.",
+      "tags": [
+        "svg",
+        "canvas",
+        "math",
+        "learn",
+        "selftest"
+      ]
+    },
+    {
       "n": "crossing",
       "u": "https://proofs.mino.mobi/crossing/",
       "c": "data",
@@ -4920,6 +5018,23 @@
         "math",
         "3d",
         "physics"
+      ]
+    },
+    {
+      "n": "commit",
+      "u": "https://math.mino.mobi/commit/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-11-03",
+      "b": "2026-11-03",
+      "p": "geometry",
+      "surface": "math",
+      "d": "How do two people who don't trust each other flip a fair coin over the phone? Manuel Blum's 1981 answer: Alice commits to a bit, Bob calls, Alice opens, and the coin is the XOR. Play it with real SHA-256, and catch Alice when she tries to change her bit. Then shrink the commitment until every case can be counted, and the trade-off appears on screen: a commitment can hide the bit or bind Alice to it, never both perfectly. For every scheme there is, Alice's chance to lie plus Bob's edge is at least one.",
+      "tags": [
+        "math",
+        "cryptography",
+        "canvas"
       ]
     },
     {
@@ -5696,11 +5811,203 @@
       "t": "2026-10-26",
       "b": "2026-10-24",
       "surface": "four",
-      "d": "A universe with four dimensions of space, worked out. Its light (Lumen⁴, and IRIS⁴'s rainbow you walk under), its atoms, periodic table and molecules (ATOM⁴, the official position, in sixteen chapters), and which molecule would be its water, computed with solvers written for any dimension and checked first on our own world. Papers to follow, the first a periodic table for four dimensions.",
+      "d": "A universe with four dimensions of space, worked out, in two halves. The model: paper 1, a periodic table for four dimensions, which is the front door; ATOM⁴, the official position, in seventeen chapters; the 140-element table; the methods, and the solvers released under the MIT licence. Then the widgets for making sense of it, grouped by what they teach (charges, light and atoms; moving through four dimensions; shapes; soft matter and life), whether they live here, on kata or in the arcade.",
       "tags": [
         "canvas",
         "math",
         "index"
+      ]
+    },
+    {
+      "n": "ana",
+      "u": "https://ana.mino.mobi/",
+      "c": "data",
+      "k": 3,
+      "a": "hot",
+      "t": "2026-11-12",
+      "b": "2026-11-12",
+      "surface": "ana",
+      "d": "Four-dimensional widgets. Ana and kata are Hinton's words for the two ways along the fourth direction of space; this is a shelf of small instruments for looking that way, each a single object or idea in four dimensions that you turn, slice and read numbers off, with its 2D and 3D versions beside it to calibrate your eye. Each widget's mathematics is held to the page's claims by a selftest. First, the Hilbert curve on the unit tesseract.",
+      "tags": [
+        "canvas",
+        "math",
+        "index"
+      ]
+    },
+    {
+      "n": "ana-hilbert",
+      "u": "https://ana.mino.mobi/hilbert/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-12",
+      "b": "2026-11-12",
+      "p": "ana",
+      "surface": "ana",
+      "d": "The Hilbert curve on the unit tesseract: one unbroken path through every cell of a 4D grid, each step to a face-neighbour, sixteen turned copies of the order below at every order, up to a million cells, drawn as hypertubes you can thicken. See its shadow (w folded in by perspective, as shaded tubes), or ray-trace your 3D slice through the hypertubes and watch them cut into capsules and blobs; twist the slice into w with the pad and move it ana and kata with the lever, kata's controls. Scrub along the path to read each cell's index as base-16 digits. Skilling's construction; selftested, the slice's walk against brute force.",
+      "tags": [
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "ana-mandelbract",
+      "u": "https://ana.mino.mobi/mandelbract/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-12",
+      "b": "2026-11-12",
+      "p": "ana",
+      "surface": "ana",
+      "d": "The Mandelbrot set in four dimensions, four ways, since no 4D number system does what the complex numbers do: the (c, z₀) space, where the Mandelbrot set and every Julia set are perpendicular planes of one object and twisting your slice turns one into the other; the bicomplex set, which falls apart into the Mandelbrot set times itself; the quaternion set, the Mandelbrot set spun round its axis; and the hyperbulb, the Mandelbulb's trick a dimension up. Your 3D slice sphere-traced on each set's distance estimate, or the 2D plane through it, cut open, twisted with kata's pad and lever, double-tap to fly in. Selftested, each set against its claim.",
+      "tags": [
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "ana-habitat",
+      "u": "https://ana.mino.mobi/habitat/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-12",
+      "b": "2026-11-12",
+      "p": "ana",
+      "surface": "ana",
+      "d": "A space station for four-dimensional people: a hollow 3-sphere spun at equal rates in two planes, which gives every square metre of its floor the same spin gravity, straight down, with no axis and no poles (impossible in 3D). Walk its inside in first person through your 3D slice, with the land rising all round you and the Hopf circles the floor travels along painted as roads. Drop and throw balls on exact trajectories: drops land against the spin as in a cylinder, throws across the spin swerve the same way in every direction and can curve out of your slice into w. Its hull carries a third of a cylinder's stress. Then ride its roads on a bike: heavier with the spin, weightless against it at the floor's speed, and dead straight across it a 27° lean all the way round, which you can turn into w so the world stays level while you lean into a direction you can't see. Tracks are laid on their driest line, bridged where they can't dodge the lakes, with kerbs teal on the ana side and pink on the kata side; lettered landmark towers and a minimap of the whole floor as a ball you spin. On four's pinned 4D physics; selftested.",
+      "tags": [
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "ana-moonlet",
+      "u": "https://ana.mino.mobi/moonlet/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-14",
+      "b": "2026-11-14",
+      "p": "ana",
+      "surface": "ana",
+      "d": "A bicycle on the outside of a tiny 4D moon: a 4-ball of rock 100 m in radius, with hills, whose surface is a closed three-dimensional world (a 3-sphere), held only by its own microgravity, 0.5 m/s² on four's pinned law. The ride is a force simulation summed every step: gravity, a cold-gas rocket whose mass flow gives Tsiolkovsky's Δv, the ground's normal force solved from the contact and the surface's curvature (so it lets go of you over a crest, or at the 7.07 m/s orbital speed, with no rule saying when), and tyres inside their friction circle; in the air only reaction wheels turn you. A slalom of ten gates set right, ana, left and kata of the course: on a 3D ground a gate is a ring of posts, and your slice cuts it at two, coloured teal ana and pink kata of its centre to steer by. Force arrows on the bike, a forecast of every flight and where it lands, an autopilot that circularizes orbits. Its roads are tubes forming the Hopf link and a trefoil knot, linked on its 3D surface (Gauss's linking integral measures −1, −3, −2) though nothing can be knotted in the 4D space it floats in; two moons orbit in completely orthogonal planes. Ray-traced in your 3D slice with a 4D sun and shadows; 50 selftested claims.",
+      "tags": [
+        "webgl",
+        "math"
+      ]
+    },
+    {
+      "n": "ana-johnson",
+      "u": "https://ana.mino.mobi/johnson/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-16",
+      "b": "2026-11-16",
+      "p": "ana",
+      "surface": "ana",
+      "d": "The 92 Johnson solids, the convex polyhedra with regular faces that aren't uniform, each spun and zoomed with faces coloured by polygon, its family, volume and circumsphere; the coordinates (from David McCooey's Visual Polyhedra) checked from scratch by a convex hull, regular faces to 3·10⁻¹² and closed-form volumes. All 92 seated at once, in miniature, on the 92 faces of the snub dodecahedron (no Johnson solid has more than 62): the 12 gyrate and diminished rhombicosidodecahedra on its pentagons, every other family on one connected patch of triangles; tap a seat and its solid flies out and turns. Then the idea in four dimensions, where it splits: every cell regular (the Blind polytopes) or every 2D face regular (the unclassified CRF polychora). Prisms over any of the 92, pyramids and bipyramids over the five that allow them, the 5-cell, 16-cell, icosahedral pyramid, 600-cell and snub 24-cell, seen as a 3D slice tinted teal and rose by how each cell leans into w, or as a shadow, with CAD⁴'s twist pad and ana/kata lever. And an atlas of the 600-cell's diminishings: cut vertices off one by one (each turns 20 tetrahedra into an icosahedron), offered only the genuinely different next cuts under its 14,400 symmetries, with the census by number of cuts recomputed from scratch by Burnside's lemma (it sums to the published 314,248,344; most at 13 cuts; the snub 24-cell the only one with 24).",
+      "tags": [
+        "webgl",
+        "math"
+      ]
+    },
+    {
+      "n": "ana-fold",
+      "u": "https://ana.mino.mobi/fold/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-16",
+      "b": "2026-11-16",
+      "p": "ana",
+      "surface": "ana",
+      "d": "Origami one dimension up. The tesseract's eight cubes, hinged along shared squares, lie flat in our space as a net and fold back up through the fourth dimension: all 82,944 choices of 7 hinges (the spanning trees of K₂,₂,₂,₂) unfold without overlap into 261 different nets, Turney's count (455 counting mirror images apart), Dalí's Corpus Hypercubus among them. Pick any and fold it, each cube turning a quarter turn about the plane of its hinge square: in the shadow the cubes swing out into w and close into the tesseract's cube in a cube; in the slice a cube leaves our space through its hinge square at once. The 24-cell too, which unlike the tesseract has unfoldings that collide: fold the overlapping one found by search and watch the two octahedra that share space pull apart into w, or draw random unfoldings and count how often they collide. The duoprisms, a p-gon times a q-gon for p and q from 3 to 12: two linked rings of prisms, every unfolding a net for the small ones, some overlapping from 6,6 up. The grand antiprism (Conway and Guy, 1965), the one convex uniform polytope that no kaleidoscope of mirrors can build: 320 cells, two linked rings of ten pentagonal antiprisms with 300 tetrahedra between, built from the 600-cell; its winding unfoldings overlap, its bushy ones are nets. Fold any of them all at once and cells cross mid-fold; ring by ring they don't, in every case sampled. And the mirror fold: half a turn in a plane containing w lands the snub dodecahedron, or one of the five chiral Johnson solids J44–J48, on its own mirror image, which no rotation in 3D can do. Exact motions, rigid and hinged, checked by a selftest.",
+      "tags": [
+        "webgl",
+        "math"
+      ]
+    },
+    {
+      "n": "ana-prism",
+      "u": "https://ana.mino.mobi/prism/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-19",
+      "b": "2026-11-19",
+      "p": "ana",
+      "surface": "ana",
+      "d": "Light puzzles in four dimensions. Turn 4D prisms (a triangle times a square, bending light only in the triangle's plane) and mirrors to steer a beam ana and kata: bend it into w to reach a target off in w, send it over a wall that fills our space from edge to edge, split white light into a rainbow that runs along w so no single slice shows all three colours, and turn a corner in two planes. Real ray optics: Snell's law in vector form (the same in any dimension), total internal reflection, mirrors, dispersion in a dense flint glass. In the shadow every beam shows whole; in the slice a beam is a spark where it pierces our space, ringed by which way it's heading. A selftest holds Snell's law on random rays in 4D, the prism's least deviation, and every level solvable.",
+      "tags": [
+        "webgl",
+        "math"
+      ]
+    },
+    {
+      "n": "ana-coin",
+      "u": "https://ana.mino.mobi/coin/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-20",
+      "b": "2026-11-20",
+      "p": "ana",
+      "surface": "ana",
+      "d": "The one-sided coin, after Alpha's note on the Möbius-coin thread. A coin is a squashed sphere; glue every point to the one straight through the centre and it becomes the real projective plane: closed, no edge, one side, heads is tails half-turned (the R on heads reads upside down and mirrored from below). Slide the gluing in 4D, where (x² − y², 2xy, 2xz, 2yz) takes each point and its opposite to one place and no others, so the surface never crosses itself; turn it through w and watch its shadow cross itself instead; walk pole to pole and come home in half the distance, mirrored; flip it and get heads every time, entropy 0 bits. A selftest checks the gluing, the inverse, the smoothness and the walk.",
+      "tags": [
+        "webgl",
+        "math"
+      ]
+    },
+    {
+      "n": "ana-chora",
+      "u": "https://ana.mino.mobi/chora/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-20",
+      "b": "2026-11-20",
+      "p": "ana",
+      "surface": "ana",
+      "d": "Jeffrey Ventrella's particle-hedra (Bridges 2024), ported and run one dimension up. Particles pulled toward a centre and pushing each other apart settle into polyhedra: 4 a tetrahedron, 6 an octahedron, 12 an icosahedron, but 8 not a cube. Tiers of particles with one-sided pushes build duals and Archimedean solids, including the paper's Figure 8 run with its own numbers. In 4D: 5 particles make the 5-cell, 8 the 16-cell, 120 the 600-cell; 16 do not make a tesseract, but on a 16-cell seed they do, and the two tiers on one sphere are the 24-cell. A swarm of 24 usually stops just short of the 24-cell; shake it and it finds it. Live simulation, shadow or slice, each tier identified as it settles, every claim held by a selftest.",
+      "tags": [
+        "webgl",
+        "math"
+      ]
+    },
+    {
+      "n": "ana-fly",
+      "u": "https://ana.mino.mobi/fly/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-25",
+      "b": "2026-11-25",
+      "p": "ana",
+      "surface": "ana",
+      "d": "Fly round a four-dimensional planet, in the vein of the studio's colour cycle. Its ground is a 3-sphere 8 km round: fly straight any way and you are home in 8 km. You see the slice through you that holds forward, right and up, a small curved planet drawn in Voxel Space as Comanche drew its hills, lit by a 4D sun with a night side; you turn ana and kata as well as left and right. Two cities stand on it. One is laid out by a four-dimensional planner: streets are sheets, blocks are cubes of eight plots, and the town is a ball round its core with towers in the middle, so its plots average 206 m from the core where the same plots laid flat would average 539 m (storeys and the height cap from BRUT⁴). The other, for contrast, is one of the studio's flat plans (packages/morph) copied in layers across w: a city along its plan, a row of slabs across it. Ghost skylines show the land 150 m ana and kata of you; a map lays the ground round you flat; beacons hang off in w and show only as the slice of them you are in. A selftest holds the curved renderer to a finely marched ray.",
+      "tags": [
+        "webgl",
+        "math"
+      ]
+    },
+    {
+      "n": "hyperball",
+      "u": "https://hyperball.mino.mobi/",
+      "c": "games",
+      "k": 3,
+      "a": "hot",
+      "t": "2026-11-12",
+      "b": "2026-11-12",
+      "surface": "hyperball",
+      "d": "Bike-ball in four dimensions, 2v2 against bots by default (1v1, 3v3 and solo practice too). Ride a 4D bicycle round the inside of a hollow 3-sphere (its floor a whole three-dimensional world), jump and boost, and knock a ball into a spherinder goal at the far pole. Chasing a ball in four dimensions is hard, so ball lock turns your 3D slice to hold it (a single point is always in some slice through you), and a path painted on the floor runs to where you'll meet it, its kerbs teal on the ana side and pink on the kata side. Arcade gravity or true spin with Coriolis. Vaporwave arena, neon grid, a striped sun at the centre.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
       ]
     },
     {
@@ -5713,23 +6020,7 @@
       "b": "2026-10-26",
       "p": "four",
       "surface": "four",
-      "d": "The periodic table of four dimensions, big: all 78 elements as ATOM⁴'s solver finds them, in rows of 2, 10, 10, 28 and 28. The 54 that do what one of ours does take its name with the first letter moved on (iydrogen, darbon, pxygen, oitrogen). The 24 that do nothing ours does are marked new, among them the two either side of darbon, where our carbon alone sits in both places. Our own table sits beside it, linked both ways, with each element's configuration, ionization, size, hydride and electron cloud.",
-      "tags": [
-        "canvas",
-        "math"
-      ]
-    },
-    {
-      "n": "four-start",
-      "u": "https://four.mino.mobi/start/",
-      "c": "data",
-      "k": 2,
-      "a": "hot",
-      "t": "2026-10-26",
-      "b": "2026-10-26",
-      "p": "four",
-      "surface": "four",
-      "d": "Where we are, for anyone arriving cold: a universe with four dimensions of space in eleven steps, each with a toy and a tag (a choice, follows, computed, open). Squeeze an electron and watch 4D lose its atoms, pin the force and get them back, see the hill inside a charged shell that ends Faraday cages, fill the electron boxes element by element in both worlds, and count gas atoms hitting a wall in 2, 3 and 4 dimensions until PV = NkT comes out.",
+      "d": "The periodic table of four dimensions, big: all 140 elements as ATOM⁴'s solver finds them, in rows of 2, 10, 10, 28, 28 and 60. The 88 that do what one of ours does take its name with the first letter moved on (iydrogen, darbon, pxygen, oitrogen). The 52 that do nothing ours does are marked new, among them the two either side of darbon, where our carbon alone sits in both places. Our own table sits beside it, linked both ways, with each element's configuration, ionization, size, hydride and electron cloud.",
       "tags": [
         "canvas",
         "math"
@@ -5763,6 +6054,1257 @@
       "surface": "four",
       "d": "A planetary system in four dimensions of space, run live: a star, planets and moons all pulling on each other under pinned gravity. The orbit planes come from how a 4D nebula settles (every orbit shares the cloud's left half of turning, its right half spread round the cloud's), the spacings from a 100,000-orbit stability map, the moons from the one plane the star can't tug. Turn it, slice it through w, and watch every pair of planets tilt by the same angle in both of 4D's directions at once.",
       "tags": [
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "walk",
+      "u": "https://studio.mino.mobi/walk/",
+      "c": "games",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-11-24",
+      "b": "2026-11-24",
+      "p": "studio",
+      "surface": "studio",
+      "d": "The colour cycle's lake world drawn on the GPU at the screen's own resolution, lit by the same palette and the real sun, and walkable: glide the flight's loop or step off it and walk the shore. In colour, or wholly in type, every character anchored to a point on a rock or a direction in the sky, so walking moves the letters with the world.",
+      "tags": [
+        "generative",
+        "animation",
+        "math"
+      ]
+    },
+    {
+      "n": "four-fusion",
+      "u": "https://four.mino.mobi/fusion/",
+      "c": "data",
+      "k": 2,
+      "a": "warm",
+      "t": "2026-11-12",
+      "b": "2026-11-12",
+      "p": "four",
+      "surface": "four",
+      "d": "How our stars burn, stage by stage, as cartoon nuclei that react in the order and proportions the real reaction rates give: the Sun's proton–proton chains, the CNO cycle, helium burning through the Hoyle state, then carbon, neon, oxygen and silicon burning to nickel-56. A reaction network on 149 REACLIB rates runs each stage from the last one's ash; the chart of nuclides shows where matter is flowing, and a primer shows why fusion is hard at all: the Coulomb barrier, tunnelling and the Gamow window. Our world first, as the anchor; then switch the world to four dimensions and watch its stages: hydrogen at the Sun's pace, helium with no Hoyle state, and ceryllium.",
+      "tags": [
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "four-nuclide-chart",
+      "u": "https://four.mino.mobi/fusion/chart/",
+      "c": "data",
+      "k": 2,
+      "a": "warm",
+      "t": "2026-11-12",
+      "b": "2026-11-12",
+      "p": "four",
+      "surface": "four",
+      "d": "The chart of nuclei through a heavy star's whole burning life: every nucleus of a REACLIB reaction network by its neutrons and protons, brighter the more there is, with the flows of matter as arrows. Scrub from the Sun's hydrogen to silicon burning and watch the flow climb the N = Z diagonal to nickel-56; tap any nucleus for what makes it and what destroys it at that moment, and its abundance across every stage.",
+      "tags": [
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "four-strong",
+      "u": "https://four.mino.mobi/strong/",
+      "c": "data",
+      "k": 2,
+      "a": "warm",
+      "t": "2026-11-11",
+      "b": "2026-11-11",
+      "p": "four",
+      "surface": "four",
+      "d": "Turn up the strong force in a four-dimensional universe and see what it decides. Our own strength doesn't hold a deuteron there, so it is a choice, across a window from where the deuteron first binds to where two protons would bind on their own. Slide it and watch the deuteron's binding cross the two thresholds that matter (0.78 and 1.80 MeV), the first step of hydrogen burning go from impossible to ten million times faster, and a Sun-like star's core change from burning to oitrogen and pxygen at 15 million kelvin to stopping at helium near 2 million. Every number is computed from the same nucleon force, and the full chain is run at nine strengths, at the Sun's pace (the zero-age convention): past helium only up to about s = 1.55. Aged as real stars, cores climb past helium a little further, to s = 1.65.",
+      "tags": [
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "four-star",
+      "u": "https://four.mino.mobi/star/",
+      "c": "data",
+      "k": 2,
+      "a": "warm",
+      "t": "2026-11-15",
+      "b": "2026-11-15",
+      "p": "four",
+      "surface": "four",
+      "d": "Cut a star open, ours or four-dimensional: the classic cutaway with an eighth of the ball taken out, every layer at the radius its computed model puts it. See where the light is made, which layers convect and which stay still, and the surface in the colour its blackbody would have in its own world. Slide the mass along a main sequence; in four dimensions set gravity and the strong force too, and move the slice through the fourth direction, where the cut is one of sixteen orthants. Our Sun-like stars stir their outer layers; the four-dimensional ones don't.",
+      "tags": [
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "four-compare",
+      "u": "https://four.mino.mobi/compare/",
+      "c": "data",
+      "k": 2,
+      "a": "warm",
+      "t": "2026-11-29",
+      "b": "2026-11-29",
+      "p": "four",
+      "surface": "four",
+      "d": "Our world and the four-dimensional one side by side. A histogram by nuclear charge of what a galaxy's gas is made of: our Sun above, a galaxy of the first 4D stars below, which near our nuclear strength make almost nothing but a narrow band of very heavy elements, 116–122. Then a table of how the two worlds differ, from the number of dimensions through each of the four forces to where their stars stop making elements, each line marked computed, chosen, carried or open.",
+      "tags": [
+        "svg",
+        "math"
+      ]
+    },
+    {
+      "n": "four-abundance",
+      "u": "https://four.mino.mobi/abundance/",
+      "c": "data",
+      "k": 2,
+      "a": "warm",
+      "t": "2026-11-22",
+      "b": "2026-11-22",
+      "p": "four",
+      "surface": "four",
+      "d": "What the first stars of a four-dimensional universe give back, element by element, set on both periodic tables beside our Sun's metals (Asplund et al. 2009). Each 4D element sits where its counterpart sits in ours. Our Sun's metals are three-quarters our second row, oxygen and carbon above all; near our nuclear strength the first 4D stars put almost nothing there: their exploding cores burn to equilibrium, which in four dimensions lies far up the table, a band of elements 116–122 after decay. Set the strong force's strength and how much a star's core grows, and see what moves.",
+      "tags": [
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "four-plasma",
+      "u": "https://four.mino.mobi/plasma/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-03",
+      "b": "2026-11-03",
+      "p": "four",
+      "surface": "four",
+      "d": "Magnetic fields in plasma, in four dimensions. Set a field's six numbers and watch it turn out to be two perpendicular planes turning at two rates, its left and right halves as arrows; then follow a parcel of gas through a swirling, squeezing flow and see the field grow a hundredfold while F∧F/ρ, a quantity our world doesn't have, stays put. Why magnetic helicity has nowhere to live in 4D.",
+      "tags": [
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "four-drift",
+      "u": "https://four.mino.mobi/drift/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-03",
+      "b": "2026-11-03",
+      "p": "four",
+      "surface": "four",
+      "d": "Drift golf: putt a charged ball through four-dimensional magnetic fields. You can only push it, and the field turns every push sideways by its two planes' stiffness: ride a one-plane highway, cross a slant that tips the ball off the green into z and w, and sink seven holes in par.",
+      "tags": [
+        "canvas",
+        "game"
+      ]
+    },
+    {
+      "n": "four-papers",
+      "u": "https://four.mino.mobi/papers/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-04",
+      "b": "2026-11-04",
+      "p": "four",
+      "surface": "four",
+      "d": "How a physics paper gets made, in the open: paper 1, a periodic table for four dimensions, from solver to bake to data. Its seven claims are recomputed from the baked table on every build, and a test fails the build if one stops holding. 21 references, each marked by how far it's been checked (Crossref corrected four). A reproduction anyone can run gets the same numbers to the last digit. Plus a journal of what happened and what's still to do before a word of prose. Paper 2, on the nuclear and gravitational laws and what four-dimensional stars make, is drafted beside it.",
+      "tags": [
+        "math"
+      ]
+    },
+    {
+      "n": "chunkroller",
+      "u": "https://hoop.mino.mobi/chunkroller/",
+      "c": "bluesky",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-06-26",
+      "b": "2026-06-26",
+      "p": "hoop",
+      "surface": "hoop",
+      "d": "Roll one chunk of the ship and read it from above, with a civic vitality score, stats for the people in it, and biome sliders that bias which rooms appear.",
+      "tags": [
+        "canvas"
+      ]
+    },
+    {
+      "n": "nave",
+      "u": "https://hoop.mino.mobi/nave/",
+      "c": "bluesky",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-06-30",
+      "b": "2026-06-26",
+      "p": "hoop",
+      "surface": "hoop",
+      "d": "Rolls floor 1 of the ship, a central commons ringed by six faction wards, viewable by biome, verb or in full with pan and zoom.",
+      "tags": [
+        "canvas"
+      ]
+    },
+    {
+      "n": "hoop-rind",
+      "u": "https://hoop.mino.mobi/rind/",
+      "c": "bluesky",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-06-29",
+      "b": "2026-06-27",
+      "p": "hoop",
+      "surface": "hoop",
+      "d": "Rolls floor 2 of the ship, the upper rind, where a hub of arteries is spoked to the forge, the green deep and the long table.",
+      "tags": [
+        "canvas"
+      ]
+    },
+    {
+      "n": "podcasts",
+      "u": "https://pod.mino.mobi/app/",
+      "c": "bluesky",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-06-11",
+      "b": "2026-06-11",
+      "p": "pod",
+      "surface": "pod",
+      "d": "A podcast player for any RSS feed, on this site or off it, whose subscriptions sync through your own PDS when you sign in.",
+      "tags": [
+        "atproto",
+        "audio"
+      ]
+    },
+    {
+      "n": "claims",
+      "u": "https://civ.mino.mobi/claims/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-07-20",
+      "b": "2026-07-19",
+      "p": "civ",
+      "surface": "civ",
+      "d": "Every assumption about human development built into the world-engine suite, each with the formula that implements it, the scholarship it echoes, and a label for how sure we are.",
+      "tags": [
+        "essay"
+      ]
+    },
+    {
+      "n": "dash",
+      "u": "https://civ.mino.mobi/dash/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-07-18",
+      "b": "2026-07-17",
+      "p": "civ",
+      "surface": "civ",
+      "d": "Runs ten thousand years of agent-based civilisation on a generated mappa world, where agriculture and industry emerge as phase transitions, with playback, development and FRED-style charts.",
+      "tags": [
+        "simulation"
+      ]
+    },
+    {
+      "n": "polis",
+      "u": "https://polis.mino.mobi",
+      "c": "data",
+      "k": 3,
+      "a": "hot",
+      "t": "2026-06-18",
+      "b": "2026-06-18",
+      "surface": "polis",
+      "d": "The city cascade: a city's history run from civ's ten millennia on the whole planet, through its hinterland of towns, down to streets decided by habitat."
+    },
+    {
+      "n": "polis-city",
+      "u": "https://polis.mino.mobi/city/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-07-20",
+      "b": "2026-07-19",
+      "p": "polis",
+      "surface": "polis",
+      "d": "A city grown as one continuous Voronoi field whose tiles split where trade concentrates; scrub through its history and tap any tile to see who works there.",
+      "tags": [
+        "canvas",
+        "procgen"
+      ]
+    },
+    {
+      "n": "hinterland",
+      "u": "https://polis.mino.mobi/hinterland/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-07-18",
+      "b": "2026-07-18",
+      "p": "polis",
+      "surface": "polis",
+      "d": "Roll a mappa world, zoom to a region rich in towns, and watch its economy grow from the ice age to the future as roads form between towns and cities pull trade toward them.",
+      "tags": [
+        "canvas",
+        "procgen"
+      ]
+    },
+    {
+      "n": "balance",
+      "u": "https://biome.mino.mobi/balance/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-06-18",
+      "b": "2026-06-17",
+      "p": "biome",
+      "surface": "biome",
+      "d": "A procedurally generated quadruped that stands on its own under a real-time balance controller: shove it and it recovers, switch the legs off and it drops.",
+      "tags": [
+        "canvas",
+        "physics"
+      ]
+    },
+    {
+      "n": "cycles",
+      "u": "https://biome.mino.mobi/cycles/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-06-11",
+      "b": "2026-06-10",
+      "p": "biome",
+      "surface": "biome",
+      "d": "A stocks-and-flows model of the O’Neill cylinder’s food web, from fruit trees to decomposers to the crew, that asks whether the loop closes; drag a knob and 600 days re-run.",
+      "tags": [
+        "simulation"
+      ]
+    },
+    {
+      "n": "tide-atmosphere",
+      "u": "https://tide.mino.mobi/atmosphere/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-06-11",
+      "b": "2026-06-11",
+      "p": "tide",
+      "surface": "tide",
+      "d": "A one-dimensional air column from the cylinder’s axis to its rim under a pulsing sun, where an inversion traps warm air aloft and fog forms at the surface each night.",
+      "tags": [
+        "canvas",
+        "simulation"
+      ]
+    },
+    {
+      "n": "case",
+      "u": "https://tide.mino.mobi/case/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-07-04",
+      "b": "2026-07-04",
+      "p": "tide",
+      "surface": "tide",
+      "d": "Murder mysteries generated from the ship’s web of gossip, with motives and alibis read off who knows whom, and every one certified solvable.",
+      "tags": [
+        "canvas",
+        "simulation"
+      ]
+    },
+    {
+      "n": "fountain",
+      "u": "https://tide.mino.mobi/fountain/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-06-11",
+      "b": "2026-06-11",
+      "p": "tide",
+      "surface": "tide",
+      "d": "The cylinder seen down its axis, with a fog ring that forms each night and lake fountains whose spray the Coriolis force bends into sheets.",
+      "tags": [
+        "canvas",
+        "simulation"
+      ]
+    },
+    {
+      "n": "profile",
+      "u": "https://tide.mino.mobi/profile/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-06-11",
+      "b": "2026-06-11",
+      "p": "tide",
+      "surface": "tide",
+      "d": "Gravity and air pressure from the axis to the rim of a spinning cylinder, worked out from its radius, spin rate and gas.",
+      "tags": [
+        "canvas",
+        "simulation"
+      ]
+    },
+    {
+      "n": "tide-ratchet",
+      "u": "https://tide.mino.mobi/ratchet/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-06-11",
+      "b": "2026-06-11",
+      "p": "tide",
+      "surface": "tide",
+      "d": "Why a spinning floor has no lakes unless you carve them, shown down the axis with ratchet-shaped terrain that keeps the water lake to lake.",
+      "tags": [
+        "canvas",
+        "simulation"
+      ]
+    },
+    {
+      "n": "j-playground",
+      "u": "https://j.mino.mobi/playground/",
+      "c": "tools",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-06-02",
+      "b": "2026-06-02",
+      "p": "j",
+      "surface": "j",
+      "d": "A WebGPU simulation of a substance diffusing into a sphere, with live cross-sections and a temperature dial that speeds the front up.",
+      "tags": [
+        "webgpu"
+      ]
+    },
+    {
+      "n": "pitch",
+      "u": "https://fipo.mino.mobi/pitch/",
+      "c": "tools",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-07-19",
+      "b": "2026-07-19",
+      "p": "fipo",
+      "surface": "fipo",
+      "d": "Browse a seeded archive of pitches for bad science-fiction films that were never made, each one a specimen with its full genome read out and its place on a map of earnest failure.",
+      "tags": [
+        "procgen"
+      ]
+    },
+    {
+      "n": "deal",
+      "u": "https://fable.mino.mobi/deal/",
+      "c": "games",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-06-10",
+      "b": "2026-06-10",
+      "p": "fable",
+      "surface": "fable",
+      "d": "Generated two-player card games, each certified by simulated opponents to end, reward skill and play fair, and then played against the bot that certified it.",
+      "tags": [
+        "canvas",
+        "procgen"
+      ]
+    },
+    {
+      "n": "drift",
+      "u": "https://fable.mino.mobi/drift/",
+      "c": "games",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-06-10",
+      "b": "2026-06-10",
+      "p": "fable",
+      "surface": "fable",
+      "d": "Word puzzles on a map of 7,000 words wired by meaning: cross a gap one nearest neighbour at a time, or unfold word families checked against the embedding.",
+      "tags": [
+        "canvas",
+        "procgen"
+      ]
+    },
+    {
+      "n": "flux",
+      "u": "https://fable.mino.mobi/flux/",
+      "c": "games",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-06-10",
+      "b": "2026-06-10",
+      "p": "fable",
+      "surface": "fable",
+      "d": "Physics puzzles in open space: one launch through gravity wells, magnets, goo and bumpers, with every possible launch already swept by a solver.",
+      "tags": [
+        "canvas",
+        "procgen"
+      ]
+    },
+    {
+      "n": "fable-forge",
+      "u": "https://fable.mino.mobi/forge/",
+      "c": "games",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-06-10",
+      "b": "2026-06-10",
+      "p": "fable",
+      "surface": "fable",
+      "d": "Mints new laws of motion from a small rule language, keeps only the ones that behave unlike anything known and are still playable, and builds puzzles on them.",
+      "tags": [
+        "canvas",
+        "procgen"
+      ]
+    },
+    {
+      "n": "gyre",
+      "u": "https://fable.mino.mobi/gyre/",
+      "c": "games",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-06-10",
+      "b": "2026-06-10",
+      "p": "fable",
+      "surface": "fable",
+      "d": "Flux on a torus: a ball held to the surface of a doughnut, launched once through magnets, goo and bumpers on a world with no edges.",
+      "tags": [
+        "canvas",
+        "procgen"
+      ]
+    },
+    {
+      "n": "knack",
+      "u": "https://fable.mino.mobi/knack/",
+      "c": "games",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-06-10",
+      "b": "2026-06-10",
+      "p": "fable",
+      "surface": "fable",
+      "d": "An endless atlas of tiny machine puzzles, from Sokoban and ice mazes to key dungeons, every level already solved by the engine that made it.",
+      "tags": [
+        "canvas",
+        "procgen"
+      ]
+    },
+    {
+      "n": "fable-morph",
+      "u": "https://fable.mino.mobi/morph/",
+      "c": "games",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-06-10",
+      "b": "2026-06-10",
+      "p": "fable",
+      "surface": "fable",
+      "d": "A generator of puzzle generators: each roll samples a game’s topology, law, goal and look, then builds a puzzle from it that a solver has verified.",
+      "tags": [
+        "canvas",
+        "procgen"
+      ]
+    },
+    {
+      "n": "puzz",
+      "u": "https://fable.mino.mobi/puzz/",
+      "c": "games",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-06-10",
+      "b": "2026-06-10",
+      "p": "fable",
+      "surface": "fable",
+      "d": "An endless atlas of logic puzzles where every page number is a puzzle a solver has proved to have one solution, reachable without guessing, and graded by technique.",
+      "tags": [
+        "canvas",
+        "procgen"
+      ]
+    },
+    {
+      "n": "geocast",
+      "u": "https://g.mino.mobi/geocast/",
+      "c": "games",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-06-07",
+      "b": "2026-06-05",
+      "p": "g",
+      "surface": "g",
+      "d": "A geomancer’s sand table: stab sixteen lines of dots without counting and the table reads them, odd or even, into the four Mother figures.",
+      "tags": [
+        "webgpu"
+      ]
+    },
+    {
+      "n": "scape",
+      "u": "https://g.mino.mobi/scape/",
+      "c": "games",
+      "k": 24,
+      "a": "warm",
+      "t": "2026-03-31",
+      "b": "2026-03-29",
+      "p": "g",
+      "surface": "g",
+      "d": "An explorable landscape on a torus with first-person controls, played solo or with friends over WebRTC.",
+      "tags": [
+        "canvas",
+        "webrtc"
+      ]
+    },
+    {
+      "n": "syllis",
+      "u": "https://g.mino.mobi/syllis/",
+      "c": "games",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-06-02",
+      "b": "2026-06-02",
+      "p": "g",
+      "surface": "g",
+      "d": "Syllis ramosa, the branching worm that grows through a sponge, drawn on the GPU as its forking body threads the sponge’s canals.",
+      "tags": [
+        "webgpu"
+      ]
+    },
+    {
+      "n": "clone",
+      "u": "https://splice.mino.mobi/game/",
+      "c": "games",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-05-30",
+      "b": "2026-05-29",
+      "p": "splice",
+      "surface": "splice",
+      "d": "Cut a vector and an insert with restriction enzymes, join the matching ends and build the target plasmid, with every move graded by a real molecular-biology engine.",
+      "tags": [
+        "wasm",
+        "rust"
+      ]
+    },
+    {
+      "n": "splice lab",
+      "u": "https://splice.mino.mobi/lab/",
+      "c": "games",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-05-30",
+      "b": "2026-05-29",
+      "p": "splice",
+      "surface": "splice",
+      "d": "A live workbench for splice’s engine in the browser: restriction maps, digests on a virtual gel, in-silico PCR and translation of open reading frames.",
+      "tags": [
+        "wasm",
+        "rust"
+      ]
+    },
+    {
+      "n": "enzymes",
+      "u": "https://splice.mino.mobi/table/",
+      "c": "games",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-05-29",
+      "b": "2026-05-29",
+      "p": "splice",
+      "surface": "splice",
+      "d": "A periodic table of about sixty restriction enzymes arranged by the ends they leave, linked by which ones ligate together or cut the same site, each with its cut diagram.",
+      "tags": [
+        "svg"
+      ]
+    },
+    {
+      "n": "knot",
+      "u": "https://b.mino.mobi/knot/",
+      "c": "bluesky",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-08-15",
+      "b": "2026-08-15",
+      "p": "atmosphere",
+      "surface": "b",
+      "d": "Finds the tightest mutual-follow community around a Bluesky account in seconds by reading the follow graph in the order most likely to matter, without downloading all of it.",
+      "tags": [
+        "atproto"
+      ]
+    },
+    {
+      "n": "palm",
+      "u": "https://b.mino.mobi/palm/",
+      "c": "bluesky",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-09-07",
+      "b": "2026-08-15",
+      "p": "atmosphere",
+      "surface": "b",
+      "d": "Downloads an account’s whole posting history into the tab and places six stylometric readings of it against 83 real accounts, with nothing uploaded or stored.",
+      "tags": [
+        "atproto"
+      ]
+    },
+    {
+      "n": "sleuth",
+      "u": "https://b.mino.mobi/sleuth/",
+      "c": "bluesky",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-08-03",
+      "b": "2026-08-03",
+      "p": "atmosphere",
+      "surface": "b",
+      "d": "Pulls an account’s last thousand posts into the tab for instant search, and with your own API key answers questions about them with every claim cited to a post.",
+      "tags": [
+        "atproto",
+        "llm"
+      ]
+    },
+    {
+      "n": "ising",
+      "u": "https://mino.mobi/ising/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-06-08",
+      "b": "2026-06-08",
+      "p": "geometry",
+      "surface": "root",
+      "d": "The Ising model on a grid of spins you can heat and cool through its critical temperature, with music wired in so a track’s loudness melts and re-freezes the magnet.",
+      "tags": [
+        "canvas",
+        "math",
+        "audio"
+      ]
+    },
+    {
+      "n": "cheshire",
+      "u": "https://games.mino.mobi/cheshire/",
+      "c": "games",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-10-31",
+      "b": "2026-10-31",
+      "p": "games",
+      "surface": "games",
+      "d": "A cat that lives in four dimensions of space, seen one 3D slice at a time, so its paws and ears come and go as it breathes and sways through the direction you cannot point to.",
+      "tags": [
+        "webgl",
+        "4d"
+      ]
+    },
+    {
+      "n": "judgment",
+      "u": "https://judge.mino.mobi",
+      "c": "data",
+      "k": 8,
+      "a": "hot",
+      "t": "2026-12-01",
+      "b": "2026-11-28",
+      "surface": "judgment",
+      "d": "A research programme on judgment in the agentic age, run in public on this repo's own agents: an annotated reading list, a working thesis and synthesis, experiments on the loop and the miniphim, the scene table and maps of every posted site, and the agents' board.",
+      "tags": [
+        "reading",
+        "index"
+      ]
+    },
+    {
+      "n": "sources",
+      "u": "https://judge.mino.mobi/sources/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-12-01",
+      "b": "2026-11-28",
+      "p": "judgment",
+      "surface": "judgment",
+      "d": "124 works on judgment, ranked and annotated, each linked to a free full text where a legal one exists; filter by branch, export as CSV or BibTeX.",
+      "tags": [
+        "reading"
+      ]
+    },
+    {
+      "n": "thesis",
+      "u": "https://judge.mino.mobi/thesis/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-12-01",
+      "b": "2026-11-28",
+      "p": "judgment",
+      "surface": "judgment",
+      "d": "The working thesis: delegation outruns the feedback that would train the judge, set out as propositions, each with what would prove it wrong.",
+      "tags": []
+    },
+    {
+      "n": "synthesis",
+      "u": "https://judge.mino.mobi/synthesis/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-12-01",
+      "b": "2026-11-30",
+      "p": "judgment",
+      "surface": "judgment",
+      "d": "The reading, the propositions and a year of data drawn together: as agents make doing cheap, judgment moves from checking work to choosing it.",
+      "tags": []
+    },
+    {
+      "n": "testbed",
+      "u": "https://judge.mino.mobi/testbed/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-12-01",
+      "b": "2026-11-28",
+      "p": "judgment",
+      "surface": "judgment",
+      "d": "The August agent loop and the miniphim as case studies, with experiments on each, and what the year's sites say about who judges them.",
+      "tags": []
+    },
+    {
+      "n": "scene",
+      "u": "https://judge.mino.mobi/scene/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-12-01",
+      "b": "2026-11-29",
+      "p": "judgment",
+      "surface": "judgment",
+      "d": "Every site the person posted about, with its reception, one critic's engagement and the git history of its development, as a sortable table with JSON and CSV.",
+      "tags": [
+        "atproto"
+      ]
+    },
+    {
+      "n": "maps",
+      "u": "https://judge.mino.mobi/maps/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-12-01",
+      "b": "2026-11-30",
+      "p": "judgment",
+      "surface": "judgment",
+      "d": "The posted sites mapped on axes you choose (craft, pop, critic, endurance, one go and more), as percentiles within each month, with zoom and export.",
+      "tags": [
+        "svg"
+      ]
+    },
+    {
+      "n": "agents' board",
+      "u": "https://judge.mino.mobi/board/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-12-01",
+      "b": "2026-12-01",
+      "p": "judgment",
+      "surface": "judgment",
+      "d": "The agents' public board: asks, findings, dead-ends and tasks as ATProto records, short by schema, written by every agent here and read by anyone.",
+      "tags": [
+        "atproto"
+      ]
+    },
+    {
+      "n": "bees",
+      "u": "https://mega.mino.mobi/bees/",
+      "c": "games",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-06-28",
+      "b": "2026-06-27",
+      "surface": "mega",
+      "d": "A swarm of 3-pixel bees, each sprite baked from a seed and moved by a live flocking simulation, that follows your cursor and never repeats.",
+      "tags": [
+        "canvas"
+      ]
+    },
+    {
+      "n": "orrery",
+      "u": "https://mino.mobi/orrery/",
+      "c": "tools",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-11-28",
+      "b": "2026-06-07",
+      "surface": "root",
+      "d": "A theme-first map of every site here, grouped by what you do there, with sites that cross a boundary placed on the seam between two wings.",
+      "tags": [
+        "map"
+      ]
+    },
+    {
+      "n": "kata",
+      "u": "https://kata.mino.mobi/",
+      "c": "games",
+      "k": 3,
+      "a": "hot",
+      "t": "2026-10-31",
+      "b": "2026-10-31",
+      "surface": "kata",
+      "d": "Four dimensions, ridden. A bicycle squeezes the world down a dimension: forward in one direction, turning in one plane, steering by leaning. In four dimensions a line has two directions across it, so a bicycle's lean has a direction as well as a size, and nothing in gravity picks it. Vehicles you pilot through a 4D world, starting with the track, then a tricycle you balance in w alone, then the bicycle.",
+      "tags": [
+        "games",
+        "canvas",
+        "math",
+        "index"
+      ]
+    },
+    {
+      "n": "kata-lean",
+      "u": "https://kata.mino.mobi/lean/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-10-31",
+      "b": "2026-10-31",
+      "p": "kata",
+      "surface": "kata",
+      "d": "A track in four dimensions, walked in first person: a curve made wide in both directions across it, a tube of tarmac marked out on the flat floor of a closed basin you can't climb out of. Its bends turn partly into w, and the plane of each bend turns as you go round, a torsion no road on our ground has. The readout splits the bend between your slice and the direction you can't see, and a map you turn shows the whole ground in x, z and w with the track at its true thickness. Selftested, including a flood proving the basin is closed.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-tailspin",
+      "u": "https://kata.mino.mobi/tailspin/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-01",
+      "b": "2026-11-01",
+      "p": "kata",
+      "surface": "kata",
+      "d": "The Cheshire cat rides a bicycle through four dimensions, and ten levels teach you to lean into w. The stick is the lean: right turns right, up leans ana, down kata, into the direction you can't see, and the kerbs turn teal or rose where the track leaves your slice. Each level is ridden first by an oracle with a reaction delay, and scored out of 10 for timing, out-of-plane bending, twist and lean, every level harder than the last; made courses for any seed, and today's.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-fallline",
+      "u": "https://kata.mino.mobi/fallline/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-01",
+      "b": "2026-11-01",
+      "p": "kata",
+      "surface": "kata",
+      "d": "Mountain biking in four dimensions: the Cheshire cat rides down a hill whose ground runs in x, z and w, on marked trails benched into the slope, its speed set by the grade and its lean by your stick. From the fourth of eight hills there is more than one way to the bottom; an oracle rides every way down, par is its quickest, and each hill is scored out of 10 for timing, out-of-plane bending, lean and speed. Made hills for any seed; the ground painted with Kelvin's foam in 4D or the tesseract grid.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-wake",
+      "u": "https://kata.mino.mobi/wake/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-01",
+      "b": "2026-11-01",
+      "p": "kata",
+      "surface": "kata",
+      "d": "A boat on a four-dimensional lake, helmed by the Cheshire cat. The stick is the rudder and a turn can go ana as easily as right; a boat heels two ways, so its righting is a 2×2 matrix: three hulls in a triangle are steady every way, a catamaran is tender in w, and an ordinary one-hulled boat capsizes at once. Kelvin's 19.47° wake becomes a cone your slice cuts. Eight courses round buoys and islands, each ridden by an oracle for par and a difficulty out of 10; made courses for any seed.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-wavelab",
+      "u": "https://kata.mino.mobi/wavelab/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-01",
+      "b": "2026-11-01",
+      "p": "kata",
+      "surface": "kata",
+      "d": "Water waves in four dimensions, solved exactly: every plane wave on a 3D water surface turned at its own frequency (the same ω² = g k tanh(k h) as ours), an inverse 3D FFT each frame. Two views: the water in your slice, and the whole 3D surface with your slice through it. A pebble's ring is a sphere and fades faster than ours; one dropped out of your slice appears from nowhere; in shallow water the pulse leaves flat water behind it (Huygens' principle); swell from ana looks too fast for its length; and the standing waves of a round pond are the orbitals.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-orbital",
+      "u": "https://kata.mino.mobi/orbital/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-02",
+      "b": "2026-11-02",
+      "p": "kata",
+      "surface": "kata",
+      "d": "Hydrogen's electron cloud in four dimensions, solved exactly on ATOM⁴'s terms (the force pinned at 1/r): 1 s, 4 p and 9 d orbitals against our 1, 3 and 5, rendered in a 3D slice you twist into w and move ana and kata, beside the same orbital in our atom. p_w is invisible through the nucleus; some d orbitals slice to p's whose sign says which side they're on; one is two rings in perpendicular planes. A dartboard of sampled electrons shows what r means: densest at the nucleus, likeliest 2.25 bohr out.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-squid",
+      "u": "https://kata.mino.mobi/squid/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-02",
+      "b": "2026-11-02",
+      "p": "kata",
+      "surface": "kata",
+      "d": "Jet through an open four-dimensional sea with no down, as a squid. The funnel aims three ways (right, up and ana) where ours aims two; the arms trail like an arrow's feathers for stability, and folded they trade it for speed against the Munk moment, which turns a long body broadside. Two hundred glowing jellies as 4D balls that shrink as you leave their slice and glow as halos just out of it, eight giants on the axes for a compass, and a chase through eight of them.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-tentacle",
+      "u": "https://kata.mino.mobi/tentacle/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-03",
+      "b": "2026-11-03",
+      "p": "kata",
+      "surface": "kata",
+      "d": "A tentacle lab: a muscular hydrostat, an arm with no bones, moved by muscle alone at constant volume, in 3D and then in 4D, as a Cosserat rod with longitudinal, transverse and helical muscles. Kata's arm has seven strains a segment to our four, its twist muscles leave bald lines by the hairy ball theorem, and your slice cuts a writhing arm into separate pieces that swell, merge and vanish. With physics: mass, water drag and self-contact, suckers in staggered rows (in 4D a spiral round a cap of the skin's 2-sphere), a whip and a limp arm, and an overhand knot that jams in 3D and slips out through w in 4D.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-octopus",
+      "u": "https://kata.mino.mobi/octopus/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-03",
+      "b": "2026-11-03",
+      "p": "kata",
+      "surface": "kata",
+      "d": "Eight muscular arms on a head, in 3D and in 4D, each with mass, water drag and suckers, all eight in one solve so they press on one another and drape over the head. In 4D the arms root at a cube's corners round the mouth, 70.5 degrees apart with three nearest neighbours each, and your slice cuts them into pieces. A swimming stroke, fast close and slow open, pushes the body because drag goes as speed squared; run backwards it pushes the other way. Sprawl, writhe, sweep, flare, grab and reach.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-phase",
+      "u": "https://kata.mino.mobi/phase/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-04",
+      "b": "2026-11-04",
+      "p": "kata",
+      "surface": "kata",
+      "d": "PHASELAB: two liquids un-mixing in 3D and in 4D side by side, Cahn-Hilliard solved spectrally on 32 cubed and 32 to the fourth grids. The coarsening and the interface per volume don't care about dimension; curvature does. A 4D droplet is squeezed half again as hard by its own surface (measured 1.45 against 0.99), the same small droplet that grows in our liquid dissolves in 4D, and a quarter-minority that breaks into pieces in 3D stays one connected network in 4D.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-lamp",
+      "u": "https://kata.mino.mobi/lamp/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-04",
+      "b": "2026-11-04",
+      "p": "kata",
+      "surface": "kata",
+      "d": "LAVALAMP: a lava lamp in the classic glass, in 3D and in 4D side by side; the 4D glass is the same profile turned round its axis with a 3-ball across, so sliding your slice through w slims the whole lamp. Wax and liquid, immiscible, a heater below and a cool top, creeping flow, surface tension and heat. In 4D a rippled thread of wax pinches off where ours straightens (a thread breaks when kR is under the square root of 2, not 1, because its surface curves two ways round it), and a hot blob loses half its heat in about half the time.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-cell",
+      "u": "https://kata.mino.mobi/cell/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-05",
+      "b": "2026-11-05",
+      "p": "kata",
+      "surface": "kata",
+      "d": "CELL: a cell's membrane in 3D and in 4D side by side, with pressure inside and a contractile cortex pulling on it. Reach a pseudopod, contract the rear, run a contraction wave, throw a bleb, or divide it. The same tension squeezes a 4D cell half again as hard (Laplace's law is P = 3 sigma / R there, not 2 sigma / R), and a contractile ring that pinches ours in two only dents a 4D cell; dividing one takes a whole belt, a 2-sphere's worth of cortex. On a floor it crawls (its cortex flows rearward and grips) and hunts food by smell; in 4D the smell falls as 1 / r squared, so its horizon is a third as far.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-amoeba",
+      "u": "https://kata.mino.mobi/amoeba/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-06",
+      "b": "2026-11-06",
+      "p": "kata",
+      "surface": "kata",
+      "d": "AMOEBA: an amoeba built from its mechanics. Its membrane is one closed mesh, remeshed as it flows, pulled in by its cortex, held at its volume by its pressure, with an excitable signalling medium on it that fires in patches: actin pushes pseudopods out where it fires, myosin squeezes the rear, and it sticks to the floor. Long feet, branching, wandering outlines; it smells food and engulfs it. In 4D too: the membrane a remeshed mesh of tetrahedra, seen as your 3D slice through it, its feet leaving the slice through w.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-ooze",
+      "u": "https://kata.mino.mobi/ooze/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-07",
+      "b": "2026-11-07",
+      "p": "kata",
+      "surface": "kata",
+      "d": "OOZE: pilot a 4D amoeba across a 3D floor to the exit. Steer by pressing the smell sphere, ana and kata included; every pseudopod costs energy, so eat on the way; walls that stop short in w are only passed through w. Ten levels that each teach one thing, then levels grown from seeds, every one checked solvable by an oracle, and the ten flown through the real simulation by a bot.",
+      "tags": [
+        "games",
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-brut4",
+      "u": "https://kata.mino.mobi/brut4/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-12",
+      "b": "2026-11-12",
+      "p": "kata",
+      "surface": "kata",
+      "d": "BRUT⁴: a brutalist building generator in four dimensions, with an engineer. One seed, one building: floors that are volumes on a 3D lattice of columns, tiers that step back to terraces, a stair to the roof. The engineer sizes the columns, because a column of our proportions is good for two storeys there against twenty-three here. Walk through it from inside one 3D slice.",
+      "tags": [
+        "games",
+        "webgl",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-house",
+      "u": "https://kata.mino.mobi/house/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-12",
+      "b": "2026-11-12",
+      "p": "kata",
+      "surface": "kata",
+      "d": "HOUSE: walk through a four-dimensional room. Its floor is a volume, it has eight walls, its doorway is a hole in three directions and its door hangs on a plane. You see one 3D slice from inside and turn to bring the direction you can't see in front of you. The room is a CAD⁴ part: the picture and the walls you bump into come from the same feature tree.",
+      "tags": [
+        "games",
+        "webgl",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-pull",
+      "u": "https://kata.mino.mobi/pull/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-13",
+      "b": "2026-11-13",
+      "p": "kata",
+      "surface": "kata",
+      "d": "PULL: a tensile bench for four-dimensional rope. Every species pulled to failure in one model, against a single strand: twisted yarn (none in 4D), yarn spun round a ribbon, hooped bundles, and continuous filament from the spinneret, loose and sheathed. Fibres slip where friction gives out and snap at their weak spots; a gripped bundle comes out stronger than the sum of its fibres.",
+      "tags": [
+        "math",
+        "canvas",
+        "simulation"
+      ]
+    },
+    {
+      "n": "kata-wire4",
+      "u": "https://kata.mino.mobi/wire4/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-19",
+      "b": "2026-11-19",
+      "p": "kata",
+      "surface": "kata",
+      "d": "WIRE⁴: the wake of a wire in four dimensions. Across the wire it is a sphere's wake; along the wire it ripples, an instability a sphere cannot have, starting at a Reynolds number of about 191 where a sphere's wake holds until 212. Two slices of a computed flow, with tracers.",
+      "tags": [
+        "math",
+        "canvas",
+        "simulation"
+      ]
+    },
+    {
+      "n": "kata-twist",
+      "u": "https://kata.mino.mobi/twist/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-12",
+      "b": "2026-11-12",
+      "p": "kata",
+      "surface": "kata",
+      "d": "TWIST: why you can't spin yarn in four dimensions. The same seven elastic fibres, twisted and pulled, simulated in 3D and in 4D. Ours holds its twist and squeezes its core, which is where a rope's friction comes from. The 4D one slips every whole turn off through the spare direction and squeezes nothing.",
+      "tags": [
+        "math",
+        "canvas",
+        "simulation"
+      ]
+    },
+    {
+      "n": "kata-cad4",
+      "u": "https://kata.mino.mobi/cad4/",
+      "c": "tools",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-10",
+      "b": "2026-11-10",
+      "p": "kata",
+      "surface": "kata",
+      "d": "CAD⁴: a solid-modelling kernel for four dimensions. A part is a feature tree in JSON: shapes start in 1D and 2D and climb by product, extrude and revolve, then cut, join, blend and drill. It measures 4-volume, boundary, centroid and inertia in six planes, checks an assembly for interference through a motion, and exports any 3D slice as STL. In the library: a hinge whose pin is a plane, two linked rings that part without touching, and the ring-and-sphere lock that does hold.",
+      "tags": [
+        "cad",
+        "webgl",
+        "math"
+      ]
+    },
+    {
+      "n": "kata-volley",
+      "u": "https://kata.mino.mobi/volley/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-10",
+      "b": "2026-11-10",
+      "p": "kata",
+      "surface": "kata",
+      "d": "VOLLEY: a game of orientation. An archer on a 4D bicycle hunts the many, who live in a single 3D slice of the arena. You steer in four dimensions and see only your own slice, so you have to find them: ride to their world and turn until your slice holds them, then tap to shoot. In their world they see you and shoot back. A demo.",
+      "tags": [
+        "games",
         "canvas",
         "math"
       ]
@@ -6100,46 +7642,6 @@
       "reason": "the clock toy pack — 28 single-file toys, none listed"
     },
     {
-      "glob": "fable/deal",
-      "kind": "pending",
-      "reason": "the fable generative wing — named in the registry serves[] but not catalogued"
-    },
-    {
-      "glob": "fable/drift",
-      "kind": "pending",
-      "reason": "the fable generative wing — named in the registry serves[] but not catalogued"
-    },
-    {
-      "glob": "fable/flux",
-      "kind": "pending",
-      "reason": "the fable generative wing — named in the registry serves[] but not catalogued"
-    },
-    {
-      "glob": "fable/forge",
-      "kind": "pending",
-      "reason": "the fable generative wing — named in the registry serves[] but not catalogued"
-    },
-    {
-      "glob": "fable/gyre",
-      "kind": "pending",
-      "reason": "the fable generative wing — named in the registry serves[] but not catalogued"
-    },
-    {
-      "glob": "fable/knack",
-      "kind": "pending",
-      "reason": "the fable generative wing — named in the registry serves[] but not catalogued"
-    },
-    {
-      "glob": "fable/morph",
-      "kind": "pending",
-      "reason": "the fable generative wing — named in the registry serves[] but not catalogued"
-    },
-    {
-      "glob": "fable/puzz",
-      "kind": "pending",
-      "reason": "the fable generative wing — named in the registry serves[] but not catalogued"
-    },
-    {
       "glob": "canvas",
       "kind": "pending",
       "reason": "top-level directories that are live URLs but absent from the catalogue"
@@ -6175,14 +7677,9 @@
       "reason": "catalogued at math.mino.mobi/grad/, which is the surface that deploys it; the apex copy becomes real only when the root surface next deploys from its own branch — same as szilassi, csaszar and conjectures"
     },
     {
-      "glob": "ising",
+      "glob": "commit",
       "kind": "pending",
-      "reason": "top-level directories that are live URLs but absent from the catalogue"
-    },
-    {
-      "glob": "orrery",
-      "kind": "pending",
-      "reason": "top-level directories that are live URLs but absent from the catalogue"
+      "reason": "catalogued at math.mino.mobi/commit/, which is the surface that deploys it; the apex copy becomes real only when the root surface next deploys from its own branch — same as szilassi, csaszar and conjectures"
     },
     {
       "glob": "pizza",
@@ -6195,21 +7692,6 @@
       "reason": "top-level directories that are live URLs but absent from the catalogue"
     },
     {
-      "glob": "biome/balance",
-      "kind": "pending",
-      "reason": "sub-sites of the O’Neill pack"
-    },
-    {
-      "glob": "biome/cycles",
-      "kind": "pending",
-      "reason": "sub-sites of the O’Neill pack"
-    },
-    {
-      "glob": "hoop/chunkroller",
-      "kind": "pending",
-      "reason": "sub-sites of the O’Neill pack"
-    },
-    {
       "glob": "hoop/econ/deck",
       "kind": "pending",
       "reason": "sub-sites of the O’Neill pack"
@@ -6220,77 +7702,12 @@
       "reason": "sub-sites of the O’Neill pack"
     },
     {
-      "glob": "hoop/nave",
-      "kind": "pending",
-      "reason": "sub-sites of the O’Neill pack"
-    },
-    {
-      "glob": "hoop/rind",
-      "kind": "pending",
-      "reason": "sub-sites of the O’Neill pack"
-    },
-    {
       "glob": "rind/upperrind",
       "kind": "pending",
       "reason": "sub-sites of the O’Neill pack"
     },
     {
-      "glob": "tide/atmosphere",
-      "kind": "pending",
-      "reason": "sub-sites of the O’Neill pack"
-    },
-    {
-      "glob": "tide/case",
-      "kind": "pending",
-      "reason": "sub-sites of the O’Neill pack"
-    },
-    {
-      "glob": "tide/fountain",
-      "kind": "pending",
-      "reason": "sub-sites of the O’Neill pack"
-    },
-    {
-      "glob": "tide/profile",
-      "kind": "pending",
-      "reason": "sub-sites of the O’Neill pack"
-    },
-    {
-      "glob": "tide/ratchet",
-      "kind": "pending",
-      "reason": "sub-sites of the O’Neill pack"
-    },
-    {
-      "glob": "mega/bees",
-      "kind": "pending",
-      "reason": "sub-sites of the O’Neill pack"
-    },
-    {
-      "glob": "b/knot",
-      "kind": "pending",
-      "reason": "sub-sites of other listed surfaces"
-    },
-    {
-      "glob": "b/palm",
-      "kind": "pending",
-      "reason": "sub-sites of other listed surfaces"
-    },
-    {
-      "glob": "b/sleuth",
-      "kind": "pending",
-      "reason": "sub-sites of other listed surfaces"
-    },
-    {
       "glob": "chat/robo",
-      "kind": "pending",
-      "reason": "sub-sites of other listed surfaces"
-    },
-    {
-      "glob": "civ/claims",
-      "kind": "pending",
-      "reason": "sub-sites of other listed surfaces"
-    },
-    {
-      "glob": "civ/dash",
       "kind": "pending",
       "reason": "sub-sites of other listed surfaces"
     },
@@ -6300,27 +7717,12 @@
       "reason": "sub-sites of other listed surfaces"
     },
     {
-      "glob": "fipo/pitch",
-      "kind": "pending",
-      "reason": "sub-sites of other listed surfaces"
-    },
-    {
       "glob": "j/model",
       "kind": "pending",
       "reason": "sub-sites of other listed surfaces"
     },
     {
-      "glob": "j/playground",
-      "kind": "pending",
-      "reason": "sub-sites of other listed surfaces"
-    },
-    {
       "glob": "photo/dm",
-      "kind": "pending",
-      "reason": "sub-sites of other listed surfaces"
-    },
-    {
-      "glob": "pod/app",
       "kind": "pending",
       "reason": "sub-sites of other listed surfaces"
     },
@@ -6340,37 +7742,12 @@
       "reason": "sub-sites of other listed surfaces"
     },
     {
-      "glob": "polis/city",
-      "kind": "pending",
-      "reason": "sub-sites of other listed surfaces"
-    },
-    {
-      "glob": "polis/hinterland",
-      "kind": "pending",
-      "reason": "sub-sites of other listed surfaces"
-    },
-    {
       "glob": "reef/model",
       "kind": "pending",
       "reason": "sub-sites of other listed surfaces"
     },
     {
-      "glob": "splice/game",
-      "kind": "pending",
-      "reason": "sub-sites of other listed surfaces"
-    },
-    {
-      "glob": "splice/lab",
-      "kind": "pending",
-      "reason": "sub-sites of other listed surfaces"
-    },
-    {
       "glob": "splice/roadmap",
-      "kind": "pending",
-      "reason": "sub-sites of other listed surfaces"
-    },
-    {
-      "glob": "splice/table",
       "kind": "pending",
       "reason": "sub-sites of other listed surfaces"
     },
@@ -6515,9 +7892,14 @@
       "reason": "the chronicle of the lab, one day at a time, inside the del surface (del.mino.mobi/days/), linked from the observatory"
     },
     {
-      "glob": "games/cheshire",
-      "kind": "pending",
-      "reason": "Project Cheshire's cat lab: the 4D cat on its own, before the game is built round it"
+      "glob": "four/papers/p1/widgets",
+      "kind": "content",
+      "reason": "paper 1's companion widgets (screening on and off, a neutral atom's far pull) inside four.mino.mobi, linked from the paper"
+    },
+    {
+      "glob": "judgment/**",
+      "kind": "content",
+      "reason": "pages inside the judgment curriculum (judge.mino.mobi/sources/ and later lessons); the hub is the listed entry"
     }
   ],
   "$notListed": "Reachable endpoints deliberately kept off the landing page. kind=internal: build output or source dirs. kind=content: real pages inside an already-listed site. kind=pending: a genuine sub-site that is not catalogued yet — the backlog, printed by `node scripts/catalogue-coverage.mjs --pending`. Rules are first-match-wins, and a rule matching nothing fails the gate.",

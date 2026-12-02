@@ -1,0 +1,74 @@
+{
+  "lexicon": 1,
+  "id": "com.minomobi.club.book",
+  "description": "A book the club is reading. Written by the club's host; the club reads only its host's.",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [
+          "title",
+          "chapters",
+          "createdAt"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "author": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "chapters": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "description": "How many chapters the spoiler gate counts in."
+          },
+          "chapterLabels": {
+            "type": "array",
+            "maxLength": 1000,
+            "items": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "description": "Optional names for chapters, in order (\"Nightside 1\" \u2026 \"Lake 13\"), so a book in parts can be numbered across the whole."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "schedule": {
+            "type": "array",
+            "maxLength": 200,
+            "description": "Reading deadlines: by each date, read through that chapter (numbered across the whole book).",
+            "items": {
+              "type": "ref",
+              "ref": "#milestone"
+            }
+          }
+        }
+      }
+    },
+    "milestone": {
+      "type": "object",
+      "required": [
+        "chapter",
+        "by"
+      ],
+      "properties": {
+        "chapter": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "by": {
+          "type": "string",
+          "description": "YYYY-MM-DD, the day the reading is due."
+        }
+      }
+    }
+  }
+}

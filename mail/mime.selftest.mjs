@@ -100,6 +100,30 @@ t('a being\'s key is standard HMAC-SHA256, as the Worker computes it with WebCry
   n++;
 }
 
+// The wakes (CHOICE 11-23): 03:23Z, Mon-Sat a slot, Sunday the studio; off unless wake.enabled; only between first and last.
+{
+  const { wakeRequestFor, wakeTick, WAKE_CRON } = await import('./src/clock.mjs');
+  const tmpl = { enabled: true, souls: 'modulo,morphyx', custodian: 'mozzie', kinds: 'town', summon: { enabled: true }, net: true,
+    wake: { enabled: true, first: '2026-11-30', last: '2026-12-29', request: { work_timeout_min: 40 }, studio: { enabled: true } } };
+  assert.equal(WAKE_CRON, '23 3 * * *');
+  const tue = wakeRequestFor(tmpl, new Date('2026-12-01T03:23:00Z'));
+  assert.equal(tue.path, 'packages/whetstone/requests/2026-12-01-wake-2026-12-01-2-rhizome.json');
+  assert.equal(tue.body.kinds, 'wake'); assert.equal(tue.body.wake_date, '2026-12-01'); assert.equal(tue.body.work_timeout_min, 40);
+  assert.equal(tue.body.wake, undefined); assert.equal(tue.body.summon, undefined); assert.equal(tue.body.custodian, 'mozzie');
+  assert.equal(wakeRequestFor(tmpl, new Date('2026-12-05T03:23:00Z')).body.label, 'wake-2026-12-05-6-blank');
+  assert.equal(wakeRequestFor(tmpl, new Date('2026-12-06T03:23:00Z')).body.kinds, 'studio');
+  assert.match(wakeRequestFor(tmpl, new Date('2026-12-30T03:23:00Z')).skip, /outside/);
+  assert.match(wakeRequestFor({ ...tmpl, wake: { ...tmpl.wake, enabled: false } }, new Date('2026-12-01T03:23:00Z')).skip, /off/);
+  assert.match(wakeRequestFor({ ...tmpl, wake: { ...tmpl.wake, studio: { enabled: false } } }, new Date('2026-12-06T03:23:00Z')).skip, /studio/);
+  const gh = (files) => async (url, o = {}) => { const p = decodeURIComponent(url.split('/contents/')[1].split('?')[0]);
+    if ((o.method || 'GET') === 'PUT') return { ok: true, json: async () => ({}) };
+    return p in files ? { ok: true, json: async () => ({ content: Buffer.from(files[p]).toString('base64') }) } : { ok: false, status: 404 }; };
+  const env = { GH_TOKEN: 't', CLOCK_REPO: 'o/r', CLOCK_BRANCH: 'b' };
+  assert.match((await wakeTick(env, new Date('2026-12-01T03:23:00Z'), gh({ 'packages/whetstone/town-day.json': JSON.stringify(tmpl) }))).committed, /2-rhizome\.json$/);
+  assert.match((await wakeTick(env, new Date('2026-12-01T03:23:00Z'), gh({ 'packages/whetstone/town-day.json': JSON.stringify(tmpl), [tue.path]: '{}' }))).skipped, /already exists/);
+  n++;
+}
+
 // The summon: a post of the person's that addresses the account, newer than the last answered.
 {
   const D = MINIPHIM_DID;

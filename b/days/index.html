@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>days — every day of a Bluesky account, from its whole repo</title>
+<meta name="description" content="A contribution chart of everything a Bluesky account ever did, built from its entire repository. Click any day to see who they were then: their handle that day, their totals so far, and what they posted, liked, reposted and followed.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="days — every day of a Bluesky account">
+<meta property="og:description" content="The whole repo as a contribution chart. Click a day, see who they were.">
+<meta property="og:url" content="https://b.mino.mobi/days/">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #faf9f6; --paper: #ffffff; --text: #1a1a1a; --muted: #777; --rule: #d8d6d0; --rule-2: #ecebe7;
+  --sky: #1a82c4; --warn: #b4472e;
+  --l0: #ebe9e4; --l1: #86b6ef; --l2: #3987e5; --l3: #1c5cab; --l4: #0d366b;
+  --mono: 'SF Mono', 'Cascadia Code', 'Fira Code', Menlo, monospace;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0f0f0f; --paper: #171716; --text: #d4d4d4; --muted: #888; --rule: #333; --rule-2: #232321;
+    --sky: #6ec1e4; --warn: #e08b6f;
+    --l0: #232321; --l1: #184f95; --l2: #2a78d6; --l3: #6da7ec; --l4: #b7d3f6;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f0f0f; --paper: #171716; --text: #d4d4d4; --muted: #888; --rule: #333; --rule-2: #232321;
+  --sky: #6ec1e4; --warn: #e08b6f;
+  --l0: #232321; --l1: #184f95; --l2: #2a78d6; --l3: #6da7ec; --l4: #b7d3f6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6;
+       -webkit-font-smoothing: antialiased; max-width: 1000px; margin: 0 auto; padding: 2.2rem 16px 6rem; }
+a { color: var(--sky); }
+.crumb { font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+.crumb:hover { color: var(--sky); }
+h1 { font-size: 2.6rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.05; margin-top: 1.2rem; }
+.tagline { font-family: var(--mono); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-top: .5rem; }
+.lede { color: var(--muted); margin-top: 1rem; max-width: 66ch; }
+.lede b { color: var(--text); font-weight: 600; }
+form { margin: 1.8rem 0 .6rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+input[type=text] { flex: 1 1 240px; min-width: 0; font: .95rem var(--mono); padding: .7rem .85rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); color: var(--text); }
+input[type=text]:focus { outline: none; border-color: var(--sky); }
+button { font: .8rem var(--mono); letter-spacing: .04em; padding: .7rem 1.1rem; border: 1px solid var(--sky); border-radius: 6px; background: var(--sky); color: #fff; cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+button.ghost { background: none; color: var(--sky); }
+button.small { padding: .35rem .7rem; font-size: .72rem; }
+.hidden { display: none !important; }
+.status { font: .76rem var(--mono); color: var(--muted); min-height: 1.3rem; }
+.status.err { color: var(--warn); }
+.bar { height: 3px; background: var(--rule-2); border-radius: 2px; overflow: hidden; margin: .4rem 0 1rem; }
+.bar i { display: block; height: 100%; width: 0; background: var(--sky); transition: width .2s; }
+
+.who { display: flex; gap: .9rem; align-items: center; margin: 1.4rem 0 .4rem; }
+.who img { width: 56px; height: 56px; border-radius: 50%; background: var(--rule-2); flex: none; }
+.who .n { font-size: 1.3rem; font-weight: 600; line-height: 1.2; }
+.who .h { font: .8rem var(--mono); color: var(--muted); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: .6rem; margin: 1rem 0; }
+.tile { border: 1px solid var(--rule); border-radius: 8px; padding: .6rem .8rem; background: var(--paper); }
+.tile .v { font: 700 1.25rem var(--mono); line-height: 1.15; }
+.tile .l { font: .58rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: .2rem; }
+.tile .s { font: .66rem var(--mono); color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 .8rem; }
+.chip { font: .72rem var(--mono); padding: .35rem .7rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper); color: var(--text); cursor: pointer; }
+.chip[aria-pressed="true"] { border-color: var(--sky); color: var(--sky); }
+
+.year { margin: .3rem 0 .9rem; }
+.year h3 { font: 600 .78rem var(--mono); color: var(--muted); margin-bottom: .2rem; }
+.year h3 span { font-weight: 400; }
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+svg.cal { display: block; }
+svg.cal rect.c { cursor: pointer; }
+svg.cal rect.c:hover { stroke: var(--text); stroke-width: 1; }
+svg.cal rect.sel { stroke: var(--text); stroke-width: 2; }
+svg.cal text { font: 9px var(--mono); fill: var(--muted); }
+.legend { display: flex; align-items: center; gap: 4px; font: .66rem var(--mono); color: var(--muted); justify-content: flex-end; margin: -.2rem 0 1rem; flex-wrap: wrap; }
+.legend i { width: 11px; height: 11px; border-radius: 2px; display: inline-block; }
+
+.day { border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); padding: 1rem 1rem 1.2rem; margin-top: 1rem; scroll-margin-top: 1rem; }
+.day .top { display: flex; justify-content: space-between; gap: .6rem; align-items: baseline; flex-wrap: wrap; }
+.day h2 { font-size: 1.35rem; font-weight: 600; }
+.day .nav { display: flex; gap: .4rem; }
+.then { display: flex; gap: .8rem; align-items: center; margin: .8rem 0; }
+.then img { width: 44px; height: 44px; border-radius: 50%; background: var(--rule-2); flex: none; }
+.then .h { font: 600 .95rem var(--mono); }
+.then .m { font: .7rem var(--mono); color: var(--muted); }
+.note { font-size: .82rem; color: var(--muted); }
+h4 { font: 600 .7rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 1.2rem 0 .4rem; }
+.txt { white-space: pre-wrap; overflow-wrap: anywhere; }
+/* the day, as a feed */
+.feed { border-top: 1px solid var(--rule-2); }
+.card { display: flex; gap: .7rem; padding: .75rem 0; border-bottom: 1px solid var(--rule-2); }
+.card .av img { width: 40px; height: 40px; border-radius: 50%; background: var(--rule-2); display: block; }
+.card.compact .av img { width: 28px; height: 28px; }
+.card .main { min-width: 0; flex: 1; }
+.card .meta { font-size: .86rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card .meta b { font-weight: 600; }
+.card .meta span, .card .meta a { font: .72rem var(--mono); color: var(--muted); text-decoration: none; }
+.card .meta a:hover { text-decoration: underline; }
+.card[data-pending] .txt { opacity: .85; }
+.card .counts { display: flex; gap: 1.1rem; font: .7rem var(--mono); color: var(--muted); margin-top: .4rem; }
+.replyto { background: none; border: 0; padding: 0; margin: .15rem 0 .1rem; font: .7rem var(--mono); color: var(--sky); cursor: pointer; }
+.replyto:hover { text-decoration: underline; }
+.card .thread { border-left: 2px solid var(--rule); padding-left: .7rem; margin: .4rem 0 .6rem; }
+.card .thread .card { padding: .5rem 0; }
+.card .thread .card:last-child { border-bottom: 0; }
+.imgs { display: grid; gap: 3px; margin-top: .5rem; border-radius: 10px; overflow: hidden; max-width: 520px; }
+.imgs.n2, .imgs.n4 { grid-template-columns: 1fr 1fr; }
+.imgs.n3 { grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; }
+.imgs.n3 a:first-child { grid-row: span 2; }
+.imgs a { display: block; background: var(--rule-2); min-height: 0; }
+.imgs.n1 a { max-height: 520px; }
+.imgs:not(.n1) a { aspect-ratio: 1; }
+.imgs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vid { display: block; position: relative; margin-top: .5rem; max-width: 520px; border-radius: 10px; overflow: hidden; background: #000; }
+.vid img { width: 100%; display: block; max-height: 420px; object-fit: contain; }
+.vid span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 2.2rem; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+.ext { display: flex; gap: .7rem; margin-top: .5rem; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; color: var(--text); text-decoration: none; max-width: 520px; }
+.ext img { width: 96px; min-height: 72px; object-fit: cover; flex: none; background: var(--rule-2); }
+.ext > div { padding: .5rem .6rem .5rem 0; min-width: 0; font-size: .86rem; }
+.ext .h { font: .66rem var(--mono); color: var(--muted); }
+.quote { margin-top: .5rem; border: 1px solid var(--rule); border-radius: 10px; padding: .55rem .7rem; max-width: 520px; font-size: .9rem; }
+.quote .meta { font-size: .8rem; display: flex; gap: .35rem; align-items: center; white-space: nowrap; overflow: hidden; }
+.quote .meta img { width: 18px; height: 18px; border-radius: 50%; }
+.gone { font: .72rem var(--mono); color: var(--muted); padding: .5rem 0; border-bottom: 1px solid var(--rule-2); }
+.gone a { color: var(--muted); }
+.lede { margin-top: 2.4rem; }
+.fold { margin-top: 1.2rem; border-top: 1px solid var(--rule-2); }
+.fold summary { cursor: pointer; list-style: none; padding: .7rem 0; font: 600 .7rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary::after { content: ' ▸'; }
+.fold[open] summary::after { content: ' ▾'; }
+.fold summary:hover { color: var(--sky); }
+.totop { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: 44px; height: 44px; padding: 0; border-radius: 50%;
+  font: 600 1.1rem var(--mono); box-shadow: 0 6px 18px -6px rgba(0,0,0,.35); z-index: 10; }
+.totop.hidden { display: none; }
+.search { margin: .4rem 0 .9rem; }
+.srow { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.srow input { flex: 1 1 220px; min-width: 0; font: .95rem var(--mono); padding: .6rem .8rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); color: var(--text); }
+.srow input:focus { outline: none; border-color: var(--sky); }
+.srow input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; }
+.seg button { background: var(--paper); color: var(--muted); border: 0; border-radius: 0; padding: .45rem .8rem; font: .72rem var(--mono); }
+.seg button[aria-pressed="true"] { background: var(--sky); color: #fff; }
+.sstat { font: .68rem var(--mono); color: var(--muted); margin-top: .35rem; min-height: 1em; }
+.results { margin-top: .6rem; }
+.rhead { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+.rhead .chips { margin: 0; }
+.card mark { background: rgba(255, 214, 10, .45); color: inherit; border-radius: 2px; padding: 0 1px; }
+.card.hit { box-shadow: inset 3px 0 0 var(--sky); padding-left: .6rem; }
+.faces { display: flex; flex-wrap: wrap; gap: .4rem .8rem; }
+.faces a { display: flex; align-items: center; gap: .35rem; font: .72rem var(--mono); color: var(--text); text-decoration: none; }
+.faces img { width: 24px; height: 24px; border-radius: 50%; background: var(--rule-2); }
+.more { font: .7rem var(--mono); color: var(--muted); margin-top: .4rem; }
+/* bingo */
+.bingo { margin: .4rem 0 1.4rem; }
+.bhead { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; margin-bottom: .6rem; }
+.bhead h4 { margin: 0; font: 600 .7rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.bctl { display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; }
+.bgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; max-width: 640px; margin: 0 auto; }
+.bgrid .col { text-align: center; font: 800 clamp(1.3rem, 5vw, 2.2rem) var(--serif); color: var(--sky); line-height: 1; padding-bottom: 2px; }
+.sq { position: relative; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem;
+  padding: 4px; background: var(--paper); color: var(--text); border: 1.5px solid var(--rule); border-radius: 6px; cursor: pointer; overflow: hidden;
+  font: 600 clamp(.58rem, 2.3vw, .9rem) var(--mono); line-height: 1.15; text-align: center; word-break: break-word; hyphens: auto; }
+.sq .s { font: 400 clamp(.48rem, 1.7vw, .62rem) var(--mono); color: var(--muted); }
+.sq.on { border-style: dashed; font-style: italic; }
+.sq.centre { border-color: var(--sky); }
+.sq:hover, .sq[aria-pressed="true"] { border-color: var(--sky); }
+.sq[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--sky); }
+.sq.daub::after { content: ''; position: absolute; inset: 14%; border-radius: 50%; background: rgba(230, 57, 70, .30); pointer-events: none; }
+.sq.line { background: rgba(255, 214, 10, .22); }
+.bnote { font: .68rem var(--mono); color: var(--muted); margin: .6rem auto 0; max-width: 640px; line-height: 1.6; }
+.bnote b { color: var(--text); }
+@media (max-width: 600px) { .sq .wide { display: none; } }
+.rhead .cnt { font-weight: 400; color: var(--muted); text-transform: none; letter-spacing: 0; }
+.srow button[aria-pressed="true"] { background: var(--sky); color: #fff; border-color: var(--sky); }
+.bingo .banner { font: 800 1.1rem var(--serif); color: var(--warn); letter-spacing: .04em; }
+footer { margin-top: 3rem; font: .68rem var(--mono); color: var(--muted); line-height: 1.7; }
+</style>
+</head>
+<body>
+<a class="crumb" href="/">b.mino.mobi</a>
+<h1>days</h1>
+<div class="tagline">every day of an account, from its whole repo</div>
+
+
+<form id="f">
+  <input type="text" id="h" placeholder="handle.bsky.social" autocomplete="off" spellcheck="false" autocapitalize="off" data-bsky-typeahead>
+  <button id="go" type="submit">read</button>
+  <button id="stop" type="button" class="ghost hidden">stop</button>
+</form>
+<div class="status" id="status" aria-live="polite"></div>
+<div class="bar"><i id="prog"></i></div>
+
+<section id="out" class="hidden">
+  <div class="who" id="who"></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="search hidden" id="searchbar">
+    <div class="srow">
+      <input type="search" id="sq" placeholder="search their posts" aria-label="search their posts" autocomplete="off" spellcheck="false">
+      <button type="button" id="sclear" class="ghost small hidden" aria-label="clear the search">clear</button>
+      <div class="seg" role="group" aria-label="search by">
+        <button type="button" data-sm="words" aria-pressed="true">words</button><button type="button" data-sm="meaning" aria-pressed="false">meaning</button>
+      </div>
+      <button type="button" id="topgo" class="ghost small" aria-pressed="false" title="every post, by likes, reposts, replies and quotes">top posts</button>
+      <button type="button" id="bingogo" class="ghost small" title="a bingo card of what they say and what they keep coming back to">bingo</button>
+    </div>
+    <div class="sstat" id="sstat"></div>
+  </div>
+  <section class="bingo hidden" id="bingo" aria-live="polite"></section>
+  <div class="chips" id="chips" role="group" aria-label="what to count"></div>
+  <div id="years"></div>
+  <div class="legend" id="legend"></div>
+  <section class="results hidden" id="results"></section>
+  <section class="day hidden" id="day" aria-live="polite"></section>
+</section>
+
+<p class="lede">Downloads an account's <b>entire repository</b> (every post, like, repost and follow it still holds) and lays it out as a
+  contribution chart. <b>Click any day</b> to see who they were then: their handle that day, their totals so far, and what they posted,
+  liked, reposted and followed.</p>
+
+<footer>
+  Read straight from the account's own repository (com.atproto.sync.getRepo) in your browser. No sign-in; nothing leaves this tab
+  except requests to Bluesky's public services. Days are in your time zone. A record's day is its TID: the moment it was minted.
+  Only what the repo still holds is counted: deleted posts and undone likes are gone from it. Handles come from the account's
+  public identity log at plc.directory. Avatars and names are today's: a repo keeps no history of them.
+  Cached for 6 hours in this browser.
+</footer>
+<script src="/lib/handle-typeahead.js"></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
