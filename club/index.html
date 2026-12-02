@@ -21,6 +21,8 @@
 }
 :root[data-theme="dark"] { color-scheme: dark; --bg: #13120f; --paper: #1b1a17; --text: #e2ddd4; --muted: #948d82; --rule: #34312b; --rule-2: #25231f; --ink: #e0a27a; --ink-soft: #4a3326; --ok: #6fc192; --bad: #e08b6f; --today: #79b4f0; }
 * { box-sizing: border-box; }
+/* no double-tap zoom (the ◀ ▶ steppers get tapped in runs); pinch-zoom stays */
+html, body, button, a, input, textarea, .track { touch-action: manipulation; }
 .hidden { display: none !important; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 var(--serif); }
 main { max-width: 720px; margin: 0 auto; padding: 12px 16px 56px; }
