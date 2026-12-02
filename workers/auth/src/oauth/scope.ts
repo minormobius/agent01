@@ -70,6 +70,13 @@ const WRITE_COLLECTIONS = [
   'com.minomobi.cad.post',
   'com.minomobi.cad.comment',
   'com.minomobi.cad.vote',
+  // club (club.mino.mobi) — a book club. The host's `book` names what the club
+  // reads; each member's `progress` (rkey = the book's rkey) and `note`s live in
+  // their own repo, public. The site gathers them from the roster's repos and
+  // ignores anyone not on it; it never writes on anyone's behalf.
+  'com.minomobi.club.book',
+  'com.minomobi.club.progress',
+  'com.minomobi.club.note',
   // org / calendar
   'com.minomobi.cal.event',
   // cards

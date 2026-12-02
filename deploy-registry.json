@@ -960,14 +960,16 @@
       "endpoint": "club.mino.mobi",
       "type": "fullstack",
       "branch": "claude/focused-knuth-f0oawl",
-      "uses": [],
+      "uses": [
+        "auth.mino.mobi"
+      ],
       "provides": null,
       "paths": [
         "club/**",
         ".github/workflows/deploy-club.yml"
       ],
-      "note": "club — a private book club on atproto Spaces. Members are a Bluesky list plus its host. Worker `club` (plain route club.mino.mobi/*) serves the site and /api/roster (members with their Spaces readiness: server build + #atproto_kem key), cached 10 min. Reading view is spoiler-gated by chapter; runs on a sample book until the Spaces beta carries real notes. Draft lexicons com.minomobi.club.{space,book,progress,note}. (full description: club/CLAUDE.md)",
-      "status": "ROUTE SURFACE (2026-12-01) — new; plain route, no custom-domain slot. deploy-club.yml runs the selftest, scripts/route-dns.mjs, wrangler deploy, then fails unless the page and /api/roster answer."
+      "note": "club — a book club on Bluesky. Members (a Bluesky list + its host) sign in with the shared auth and post public com.minomobi.club.{book,progress,note} records into their own repos; worker `club` (plain route club.mino.mobi/*) gathers them from the roster's repos at /api/club (cached 60 s) and never writes. Chapter notes are spoiler-gated in the page. (full description: club/CLAUDE.md)",
+      "status": "ROUTE SURFACE (2026-12-01) — plain route, no custom-domain slot. deploy-club.yml runs the selftest, scripts/route-dns.mjs, wrangler deploy, then fails unless the page and /api/club answer. 2026-12-02: moved from a Spaces preview to public records (operator's call)."
     },
     {
       "surface": "ns",

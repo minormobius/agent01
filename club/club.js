@@ -1,6 +1,12 @@
 // club/club.js — the book club's rules, pure: no DOM, no network.
-// Imported by the worker (roster, readiness) and by the page (spoiler gate),
-// and held to answers by club.selftest.mjs.
+// Imported by the worker (roster, assembling the club from members' records)
+// and by the page (the spoiler gate), and held to answers by club.selftest.mjs.
+//
+// Everything is public atproto records in each member's own repo:
+//   com.minomobi.club.book      the host's: what the club is reading
+//   com.minomobi.club.progress  a member's chapter, rkey = the book's rkey
+//   com.minomobi.club.note      a member's note, on a chapter or general
+// Anyone can write those collections; only the roster's records are gathered.
 
 /** The club. Membership is the Bluesky list plus the owner, who is not on it. */
 export const CLUB = {
@@ -14,24 +20,6 @@ export function roster(listDids, owner = CLUB.owner) {
   const out = [], seen = new Set();
   for (const d of [owner, ...listDids]) if (d && !seen.has(d)) { seen.add(d); out.push(d); }
   return out;
-}
-
-/**
- * Is this member able to use Spaces yet? Two things must both be true:
- *  - their PDS runs a Spaces-enabled build (its /xrpc/_health carries
- *    `spacesMigration`), and
- *  - their DID document publishes the `#atproto_kem` key. Without it an
- *    account cannot sync space data (atproto spaces alpha notes, 2026-10).
- * Bluesky's own hosts publish keys in batches; a self-hosted PDS needs an update.
- */
-export function readiness({ health, didDoc, error } = {}) {
-  if (error) return { state: 'unknown', why: error };
-  const kem = (didDoc?.verificationMethod || []).some((v) => String(v.id || '').endsWith('#atproto_kem'));
-  // health: undefined = no PDS known, null = the host did not answer; neither says the server is old
-  const server = health == null ? null : !!health.spacesMigration;
-  if (server === false) return { state: 'server', why: 'their server does not run Spaces yet' };
-  if (!kem) return { state: 'key', why: server ? 'server is ready; waiting for their key to be published' : 'waiting for their key to be published' };
-  return { state: 'ready', why: 'ready for Spaces' };
 }
 
 export const pdsOf = (didDoc) => (didDoc?.service || []).find((s) => s.id === '#atproto_pds' || String(s.id).endsWith('#atproto_pds') || s.type === 'AtprotoPersonalDataServer')?.serviceEndpoint || null;
@@ -65,3 +53,32 @@ const nat = (x) => Number.isInteger(x) && x >= 0;
 export function validBook(r) { return !!r && str(r.title, 300) && (r.author === undefined || str(r.author, 300)) && Number.isInteger(r.chapters) && r.chapters >= 1 && r.chapters <= 1000 && str(r.createdAt, 64); }
 export function validProgress(r) { return !!r && str(r.book, 512) && nat(r.chapter) && str(r.updatedAt, 64); }
 export function validNote(r) { return !!r && str(r.book, 512) && str(r.text, 3000) && (r.chapter === undefined || nat(r.chapter)) && str(r.createdAt, 64); }
+
+export const NSID = { book: 'com.minomobi.club.book', progress: 'com.minomobi.club.progress', note: 'com.minomobi.club.note' };
+export const SCOPE = `atproto repo:${NSID.book} repo:${NSID.progress} repo:${NSID.note}`;
+export const rkeyOf = (uri) => String(uri || '').split('/').pop();
+
+/**
+ * The club as the page sees it, from raw records:
+ *   books    [{ uri, value }]           from the HOST's repo only
+ *   progress [{ did, uri, value }]      from every roster member
+ *   notes    [{ did, uri, value }]      from every roster member
+ * The current book is the host's newest valid one (TIDs sort by time). Progress
+ * and notes count only for that book, only from members, only if well formed.
+ */
+export function assemble({ members, books = [], progress = [], notes = [] }) {
+  const isMember = new Set(members);
+  const valid = books.filter((b) => validBook(b.value)).sort((a, b) => (rkeyOf(a.uri) < rkeyOf(b.uri) ? 1 : -1));
+  const book = valid[0] ? { uri: valid[0].uri, rkey: rkeyOf(valid[0].uri), ...valid[0].value } : null;
+  if (!book) return { book: null, progress: [], notes: [] };
+  const latest = new Map();
+  for (const p of progress) {
+    if (!isMember.has(p.did) || !validProgress(p.value) || p.value.book !== book.uri) continue;
+    const had = latest.get(p.did);
+    if (!had || String(p.value.updatedAt) > String(had.updatedAt)) latest.set(p.did, { did: p.did, chapter: Math.min(p.value.chapter, book.chapters), updatedAt: p.value.updatedAt });
+  }
+  const ns = notes
+    .filter((n) => isMember.has(n.did) && validNote(n.value) && n.value.book === book.uri && (n.value.chapter === undefined || n.value.chapter <= book.chapters))
+    .map((n) => ({ uri: n.uri, author: n.did, chapter: n.value.chapter ?? null, text: n.value.text, createdAt: n.value.createdAt }));
+  return { book, progress: [...latest.values()], notes: ns };
+}

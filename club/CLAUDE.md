@@ -1,9 +1,10 @@
 # club — club.mino.mobi
 
-A private book club on atproto **Spaces**: chapter notes that stay hidden until
-you have read that far. Started 2026-12-01, the day the Spaces developer beta
-was due. Until members' accounts are ready, it is a **preview**: a live roster
-plus a reading view on a sample book.
+A book club on Bluesky: chapter notes that stay hidden until you have read that
+far. Members sign in with the shared mino.mobi sign-in and post into **their
+own repos**. The site gathers the records and stores nothing. A "laser-focused
+wave": the same shape as wave (records in members' repos, gathered by an app),
+narrowed to one club and one book at a time.
 
 ## Facts
 
@@ -12,75 +13,85 @@ plus a reading view on a sample book.
 | Surface | `club` |
 | Dir | `club/` |
 | Endpoint | `club.mino.mobi` (plain route, no custom-domain slot) |
-| Type | fullstack (assets + a small worker) |
+| Type | fullstack (assets + a small read-only worker) |
 | Owning branch | `claude/focused-knuth-f0oawl` |
-| Deploy | `.github/workflows/deploy-club.yml`: selftest → `route-dns.mjs --apply` → `wrangler deploy` → fails unless the page and `/api/roster` answer |
+| Deploy | `.github/workflows/deploy-club.yml`: selftest → `route-dns.mjs --apply` → `wrangler deploy` → fails unless the page and `/api/club` answer |
+
+## The records (public, in each member's own repo)
+
+| collection | who writes it | key | holds |
+|---|---|---|---|
+| `com.minomobi.club.book` | the host only (others' are ignored) | tid | title, author, chapter count |
+| `com.minomobi.club.progress` | each member | **the book's rkey** (one per member per book; moving the slider replaces it) | book URI, chapter, updatedAt |
+| `com.minomobi.club.note` | each member | tid | book URI, chapter (omitted = general talk), text |
+
+The current book is the host's newest valid `book` record. Lexicons live in
+`club/lexicons/`.
+
+**These are public.** Anyone can read them from a member's repo, like posts.
+The operator decided this on 2026-12-02: privacy was never the point. The
+spoiler gate is a courtesy in the page, not access control, and the footer
+says so plainly.
 
 ## Files
 
 | file | what it is |
 |---|---|
-| `club.js` | pure: `CLUB` (the list + the host), `roster`, `readiness`, the spoiler `gate`, `standings`, record checks. Imported by both the worker and the page |
-| `worker.js` | `/api/roster`: list members + host, profiles, DID docs, each PDS's `/xrpc/_health`, as one cached (10 min) answer. A PDS's health endpoint sends no CORS header, so this cannot be done from the browser |
-| `app.js`, `index.html` | roster + reading view. The chapter is remembered in localStorage only |
-| `sample.js` | the preview: *Frankenstein* (public domain) and **invented** readers. Never put a real member's name on a sample note |
-| `lexicons/` | **draft** `com.minomobi.club.{space,book,progress,note}` |
-| `club.selftest.mjs` | roster, readiness, the gate, standings, record shapes, lexicons |
+| `club.js` | pure: `CLUB`, `NSID`, `SCOPE`, `roster`, `assemble` (raw records → the club), the spoiler `gate`, `standings`, record checks. Shared by worker and page |
+| `worker.js` | `/api/club`: the roster's profiles, the host's books, every member's progress and notes via public `listRecords`, assembled. Cached 60 s; `?fresh=1` skips the cache. Never writes |
+| `app.js`, `index.html` | sign-in, the host's book form, the chapter slider (debounced `putRecord`), the composer, delete-your-own, the gated feed |
+| `auth.js` | byte-identical copy of `packages/oauth-client/auth.js`. `scripts/sync-dataviz.mjs` and the selftest keep it honest. **Never edit the copy** |
+| `club.selftest.mjs` | roster, `assemble` (wrong book, non-members, junk, clamping), the gate, records, lexicons ↔ `NSID`, the scope, and that the auth ceiling declares every club collection |
 
 ## Membership
 
 Members are **the club's Bluesky list plus its host** (`CLUB.owner`, who is not
-on the list). The list is `at://did:plc:7zre4plmd5jllccww575j6sb/app.bsky.graph.list/3kgxgxi27mj27`
-("Bsky Book Club"; one member when this was built). The operator expects to
-swap in a better list from an older account later: change `CLUB.list`.
+on the list): `at://did:plc:7zre4plmd5jllccww575j6sb/app.bsky.graph.list/3kgxgxi27mj27`,
+"Bsky Book Club". The operator may swap in a better list from an older account;
+change `CLUB.list`.
 
-The decision of record (2026-12-01): **a member space, not an atmosphere
-group.**
-- A *space* (protocol; atproto.com/guides/spaces) is a container with one
-  authority DID and binary membership. `memberspace` = the authority plus the
-  people it invites, and any ordinary account can create one.
-- An *atmosphere group* (community spec, atmospheregroups.org,
-  `org.atgrp.*`) is a DID owning several spaces plus roles, join policies and
-  moderation. It needs a **group host** (reference: `bluesky-social/group-host`,
-  Rust + SQLite), which ordinary PDSes do not run and Workers cannot host.
+Anyone *can* write `com.minomobi.club.*` records to their own repo. Membership
+is enforced where it matters: the worker gathers records **only from the
+roster's repos**, and the page hides the composer from non-members. A stranger's
+notes never appear.
 
-A book club does not need roles, and groups are built out of spaces, so
-upgrading later stays open. The Bluesky list becomes the source of **invites**:
-membership is whatever the space authority grants, not a live list check.
+## Sign-in
 
-## Readiness (what `/api/roster` reports)
+`SCOPE` = `atproto` plus `repo:` on the three collections. The consent screen
+lists exactly those. The three collections are in the auth worker's
+`WRITE_COLLECTIONS` (`workers/auth/src/oauth/scope.ts`), and `club.mino.mobi`
+is in its `ALLOWED_ORIGINS`.
 
-A member can use Spaces only when both:
-1. their PDS runs a Spaces build: its `/xrpc/_health` carries
-   `spacesMigration`;
-2. their DID document publishes `#atproto_kem`.
+Asking for a scope the live ceiling does not declare fails the whole sign-in
+at PAR. **Run `node scripts/check-auth-scope.mjs` before any auth change.** On
+2026-12-02 it read 90/90 before the club's three were added.
 
-On 2026-11-30, every Bluesky host checked (inkcap, shiitake, amanita,
-puffball, morel) was on the Spaces build. bsky.social ("entryway") was
-publishing keys in batches, at 2–13% per host. Neither member had a key yet.
+**How it was verified.** In Chromium, against a fake auth worker and a fake
+repo, with `/api/club` rebuilt from the captured writes by the real
+`assemble()`:
+- the host sets a book;
+- notes post;
+- a member's slider saves one progress record keyed by the book;
+- the gate opens notes as the chapter advances;
+- delete removes only your own note;
+- a non-member can read but gets no composer.
 
-An unreachable host is **not** reported as an old server.
+Real OAuth against Bluesky can only be exercised by a person signing in.
 
-## Not built yet (waits on the Spaces beta docs/SDK)
+## Spaces, later
 
-- **Sign-in with `space:` scopes.** The auth worker (`workers/auth`, also
-  owned here) does not parse or declare `space:` scopes. It needs to:
-  - add the club's space type to the metadata ceiling;
-  - run the delegation-token → space-credential step;
-  - hold the app's P-256 key that credentials bind to.
+This began as a Spaces app. The decision record:
+- Spaces need each member's `#atproto_kem` key. On 2026-12-02 Bluesky was
+  publishing those at ~5,500 accounts a day per server (about 4%), so
+  roughly three months.
+- A member space suits the club; an atmosphere group needs a group host and
+  roles the club doesn't need.
 
-  Space records are not `repo:` collections, so `WRITE_COLLECTIONS` is not
-  where they go.
-- **The club's space itself.** Its authority will be the host's account. It
-  is created with `createSpace` (memberspace), and list members are invited.
-- **Sync.** There is no firehose for spaces. The worker will:
-  - hold a space credential;
-  - pull each member's space repo on change notifications;
-  - serve the assembled club (D1).
+If privacy is ever wanted, the records already have the right shapes:
+1. Add a `"type": "space"` lexicon listing these three collections.
+2. Create a memberspace with the host as authority.
+3. Copy each member's records into their space repo.
 
-  This means our server can read the club's notes. The footer says Spaces
-  are access control, not encryption; keep saying it.
-
-Endpoint names in proposal 0016 had already changed by the October alpha
-(`authorizeSpaceSync` → key material in `getSpaceCredential`). Check the
-live docs before writing any call.
+`@atproto/dev-env` (≥0.7.28) runs a local PDS with Spaces in under a second,
+and its accounts get their key immediately. That is the way to test it before
+real accounts are ready.

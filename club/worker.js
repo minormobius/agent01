@@ -1,18 +1,19 @@
 // club/worker.js — club.mino.mobi. Serves the static site, plus:
 //
-//   /api/roster   the club's members (the Bluesky list + the owner) with each
-//                 one's Spaces readiness: whose server runs Spaces, whose key
-//                 has been published. Built here rather than in the browser
-//                 because a PDS's /xrpc/_health sends no CORS header, and one
-//                 cached answer beats every visitor asking every member's host.
-//                 Cached 10 minutes. Public data only; no sign-in, no secrets.
+//   /api/club   the club, assembled: the members (the club's Bluesky list + its
+//               host), the host's current book, and every member's progress and
+//               notes on it. Read straight from each member's own repo with
+//               listRecords (public, unauthenticated); records from anyone not
+//               on the roster are never gathered. Cached 60 s; ?fresh=1 skips the
+//               cache (the page asks for that right after you post).
 //
-// When Spaces reach beta this worker grows the club's sync: it will hold a space
-// credential and pull each member's space repo. Until then it stores nothing.
-import { CLUB, roster, readiness, pdsOf } from './club.js';
+// The worker never writes. Posting happens in the browser, through the shared
+// sign-in (auth.mino.mobi), into the poster's own repo.
+import { CLUB, NSID, roster, pdsOf, assemble } from './club.js';
 
 const API = 'https://public.api.bsky.app/xrpc';
-const TTL = 600;
+const TTL = 60;
+const MAX_PAGES = 20;                      // 2,000 records per member per collection
 
 async function j(url, ms = 8000) {
   const r = await fetch(url, { signal: AbortSignal.timeout(ms), headers: { accept: 'application/json' } });
@@ -20,7 +21,20 @@ async function j(url, ms = 8000) {
   return r.json();
 }
 
-export async function buildRoster() {
+async function listAll(pds, did, collection) {
+  const out = [];
+  let cursor = '';
+  for (let page = 0; page < MAX_PAGES; page++) {
+    const d = await j(`${pds.replace(/\/$/, '')}/xrpc/com.atproto.repo.listRecords?repo=${encodeURIComponent(did)}&collection=${collection}&limit=100${cursor ? '&cursor=' + encodeURIComponent(cursor) : ''}`).catch(() => null);
+    if (!d) break;
+    for (const r of d.records || []) out.push({ did, uri: r.uri, value: r.value });
+    cursor = d.cursor;
+    if (!cursor || !(d.records || []).length) break;
+  }
+  return out;
+}
+
+export async function buildClub() {
   let cursor = '', items = [], list = null;
   do {
     const d = await j(`${API}/app.bsky.graph.getList?list=${encodeURIComponent(CLUB.list)}&limit=100${cursor ? '&cursor=' + encodeURIComponent(cursor) : ''}`);
@@ -32,19 +46,22 @@ export async function buildRoster() {
     const d = await j(`${API}/app.bsky.actor.getProfiles?${dids.slice(i, i + 25).map((x) => 'actors=' + encodeURIComponent(x)).join('&')}`).catch(() => ({ profiles: [] }));
     for (const p of d.profiles || []) profiles.set(p.did, p);
   }
-  const docs = await Promise.all(dids.map((did) => (did.startsWith('did:web:') ? j(`https://${did.slice(8)}/.well-known/did.json`) : j(`https://plc.directory/${did}`)).catch((e) => ({ error: e.message }))));
-  const hosts = new Map();
-  for (const d of docs) { const p = pdsOf(d); if (p) hosts.set(p, null); }
-  await Promise.all([...hosts.keys()].map(async (h) => hosts.set(h, await j(`${h.replace(/\/$/, '')}/xrpc/_health`, 6000).catch(() => null))));
-  const members = dids.map((did, k) => {
-    const p = profiles.get(did) || {}, doc = docs[k], pds = pdsOf(doc);
-    const r = readiness(doc.error ? { error: doc.error } : { health: pds ? hosts.get(pds) : undefined, didDoc: doc });
-    return { did, handle: p.handle || null, displayName: p.displayName || null, avatar: p.avatar || null, owner: did === CLUB.owner, host: pds ? new URL(pds).host : null, ...r };
-  });
+  const pds = await Promise.all(dids.map((did) => (did.startsWith('did:web:') ? j(`https://${did.slice(8)}/.well-known/did.json`) : j(`https://plc.directory/${did}`)).then(pdsOf).catch(() => null)));
+  const books = [], progress = [], notes = [];
+  await Promise.all(dids.map(async (did, k) => {
+    if (!pds[k]) return;
+    const [b, p, n] = await Promise.all([
+      did === CLUB.owner ? listAll(pds[k], did, NSID.book) : [],
+      listAll(pds[k], did, NSID.progress),
+      listAll(pds[k], did, NSID.note),
+    ]);
+    books.push(...b); progress.push(...p); notes.push(...n);
+  }));
+  const club = assemble({ members: dids, books, progress, notes });
   return {
-    club: { name: list?.name || CLUB.name, description: list?.description || '', list: CLUB.list },
-    members,
-    ready: members.filter((m) => m.state === 'ready').length,
+    club: { name: list?.name || CLUB.name, description: list?.description || '', list: CLUB.list, host: CLUB.owner },
+    members: dids.map((did) => { const p = profiles.get(did) || {}; return { did, handle: p.handle || null, displayName: p.displayName || null, avatar: p.avatar || null, host: did === CLUB.owner }; }),
+    ...club,
     checkedAt: new Date().toISOString(),
   };
 }
@@ -52,12 +69,12 @@ export async function buildRoster() {
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
-    if (url.pathname === '/api/roster') {
-      const cache = caches.default, key = new Request(url.origin + '/api/roster');
-      let res = await cache.match(key);
+    if (url.pathname === '/api/club') {
+      const cache = caches.default, key = new Request(url.origin + '/api/club');
+      let res = url.searchParams.has('fresh') ? null : await cache.match(key);
       if (!res) {
         try {
-          res = new Response(JSON.stringify(await buildRoster()), { headers: { 'content-type': 'application/json', 'cache-control': `public, max-age=${TTL}` } });
+          res = new Response(JSON.stringify(await buildClub()), { headers: { 'content-type': 'application/json', 'cache-control': `public, max-age=${TTL}` } });
           ctx.waitUntil(cache.put(key, res.clone()));
         } catch (e) {
           return new Response(JSON.stringify({ error: String(e.message || e) }), { status: 502, headers: { 'content-type': 'application/json' } });

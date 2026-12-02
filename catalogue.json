@@ -290,7 +290,7 @@
       "t": "2026-12-01",
       "b": "2026-12-01",
       "surface": "club",
-      "d": "A book club on Bluesky's new private Spaces. Chapter notes stay hidden until you have read that far, and the roster shows who is ready for Spaces. A preview on a sample book while Spaces roll out."
+      "d": "A book club on Bluesky. The host sets the book, members move their chapter and post notes, and notes stay hidden until you have read that far. Everything lives in members' own repos; the site stores nothing."
     },
     {
       "n": "wheel of misfortune",

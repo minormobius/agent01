@@ -41,7 +41,7 @@ jobs:
       - name: Verify club.mino.mobi serves (route)
         run: |
           for attempt in 1 2 3 4 5 6 7 8; do
-            if curl -fsS https://club.mino.mobi/ | grep -qi 'book club' && curl -fsS https://club.mino.mobi/api/roster | grep -q '"members"'; then
+            if curl -fsS https://club.mino.mobi/ | grep -qi 'book club' && curl -fsS https://club.mino.mobi/api/club | grep -q '"members"'; then
               echo "✓ club.mino.mobi is live"; exit 0
             fi
             echo "  attempt $attempt: not yet, sleeping…"; sleep 8

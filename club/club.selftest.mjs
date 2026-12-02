@@ -1,50 +1,77 @@
 // club.selftest.mjs — node club/club.selftest.mjs
-// The roster, the readiness verdict, the spoiler gate, and the record shapes.
+// The roster, assembling the club from members' records, the spoiler gate, the
+// record shapes, the lexicons, and the sign-in scope.
 import { readFileSync, readdirSync } from 'node:fs';
-import { CLUB, roster, readiness, pdsOf, gate, standings, validBook, validProgress, validNote } from './club.js';
-import { SAMPLE_BOOK, SAMPLE_NOTES } from './sample.js';
+import { CLUB, NSID, SCOPE, roster, pdsOf, gate, standings, assemble, rkeyOf, validBook, validProgress, validNote } from './club.js';
 
 let fails = 0, passes = 0;
 const ok = (c, m) => { if (c) passes++; else { fails++; console.error('✗ ' + m); } };
 const here = new URL('.', import.meta.url).pathname;
 
-// roster: the owner is a member though not on the list, first and once
+// roster: the host is a member though not on the list, first and once
 ok(roster(['did:plc:a', 'did:plc:b']).join() === `${CLUB.owner},did:plc:a,did:plc:b`, 'the host leads the roster though not on the list');
 ok(roster([CLUB.owner, 'did:plc:a', 'did:plc:a', null]).join() === `${CLUB.owner},did:plc:a`, 'each member once; blanks dropped');
+ok(pdsOf({ service: [{ id: '#atproto_pds', serviceEndpoint: 'https://x.host' }] }) === 'https://x.host', 'the PDS comes from the DID document');
 
-// readiness: server AND key
-const doc = (kem) => ({ verificationMethod: [{ id: 'did:plc:x#atproto' }, ...(kem ? [{ id: 'did:plc:x#atproto_kem' }] : [])], service: [{ id: '#atproto_pds', serviceEndpoint: 'https://shiitake.us-east.host.bsky.network' }] });
-const spacesHealth = { version: 'x', spacesMigration: { total: 1 } };
-ok(readiness({ health: spacesHealth, didDoc: doc(true) }).state === 'ready', 'spaces server + published key = ready');
-ok(readiness({ health: spacesHealth, didDoc: doc(false) }).state === 'key', 'spaces server, no key yet = waiting for the key');
-ok(readiness({ health: { version: '0.4' }, didDoc: doc(true) }).state === 'server', 'a server without Spaces is the blocker even with a key');
-ok(readiness({ health: null, didDoc: doc(false) }).state === 'key', 'an unreachable host does not claim the server is old');
-ok(readiness({ error: '404' }).state === 'unknown', 'an unresolvable DID is unknown, never ready');
-ok(pdsOf(doc(false)) === 'https://shiitake.us-east.host.bsky.network', 'the PDS comes from the DID document');
+// assembling the club from raw records
+const H = CLUB.owner, A = 'did:plc:a', X = 'did:plc:stranger';
+const now = '2026-12-02T00:00:00Z';
+const bookUri = (rk) => `at://${H}/${NSID.book}/${rk}`;
+const books = [
+  { uri: bookUri('3aaa'), value: { title: 'Old book', chapters: 10, createdAt: now } },
+  { uri: bookUri('3bbb'), value: { title: 'Frankenstein', author: 'Mary Shelley', chapters: 24, createdAt: now } },
+  { uri: bookUri('3ccc'), value: { title: '', chapters: 5, createdAt: now } },          // invalid: no title
+];
+const cur = bookUri('3bbb');
+const progress = [
+  { did: A, uri: `at://${A}/${NSID.progress}/3bbb`, value: { book: cur, chapter: 7, updatedAt: '2026-12-02T01:00:00Z' } },
+  { did: A, uri: `at://${A}/${NSID.progress}/3aaa`, value: { book: bookUri('3aaa'), chapter: 9, updatedAt: now } },   // another book
+  { did: H, uri: `at://${H}/${NSID.progress}/3bbb`, value: { book: cur, chapter: 99, updatedAt: now } },             // past the end
+  { did: X, uri: `at://${X}/${NSID.progress}/3bbb`, value: { book: cur, chapter: 3, updatedAt: now } },              // not a member
+];
+const notes = [
+  { did: A, uri: `at://${A}/${NSID.note}/1`, value: { book: cur, chapter: 3, text: 'three', createdAt: now } },
+  { did: H, uri: `at://${H}/${NSID.note}/2`, value: { book: cur, text: 'general', createdAt: now } },
+  { did: X, uri: `at://${X}/${NSID.note}/3`, value: { book: cur, chapter: 1, text: 'spam from a stranger', createdAt: now } },
+  { did: A, uri: `at://${A}/${NSID.note}/4`, value: { book: bookUri('3aaa'), chapter: 1, text: 'old book', createdAt: now } },
+  { did: A, uri: `at://${A}/${NSID.note}/5`, value: { book: cur, chapter: 30, text: 'past the last chapter', createdAt: now } },
+  { did: A, uri: `at://${A}/${NSID.note}/6`, value: { book: cur, text: '', createdAt: now } },
+];
+const c = assemble({ members: [H, A], books, progress, notes });
+ok(c.book && c.book.title === 'Frankenstein' && c.book.rkey === '3bbb', "the current book is the host's newest valid one");
+ok(c.progress.length === 2 && c.progress.find((p) => p.did === A).chapter === 7, "progress counts only the current book's, from members");
+ok(c.progress.find((p) => p.did === H).chapter === 24, 'progress past the end is clamped to the last chapter');
+ok(c.notes.map((n) => n.text).sort().join('|') === 'general|three', 'notes: current book only, members only, valid only');
+ok(!c.notes.some((n) => n.author === X), "a stranger's records are never gathered");
+ok(assemble({ members: [H], books: [{ uri: `at://${A}/${NSID.book}/3zzz`, value: books[1].value }].filter(() => false) }).book === null, 'no book: nothing else assembles');
+ok(rkeyOf(cur) === '3bbb', 'rkeyOf');
 
 // the spoiler gate
-const g0 = gate(SAMPLE_NOTES, 0);
-ok(g0.shown.every((n) => n.chapter == null) && g0.hiddenTotal === SAMPLE_NOTES.filter((n) => n.chapter != null).length, 'not started: only general talk shows');
-const g7 = gate(SAMPLE_NOTES, 7);
-ok(g7.shown.every((n) => n.chapter == null || n.chapter <= 7) && g7.hidden.every((h) => h.chapter > 7), 'at chapter 7: nothing from 8 on is shown');
-ok(g7.shown.some((n) => n.chapter === 7), 'the chapter you are on is open');
-ok(gate(SAMPLE_NOTES, SAMPLE_BOOK.chapters).hiddenTotal === 0, 'finished: every note open');
-ok(gate([{ author: 'me', chapter: 20, text: 'x' }], 3, 'me').shown.length === 1, 'your own notes always show');
-ok(g7.shown.map((n) => n.chapter ?? -1).every((c, i, a) => i === 0 || a[i - 1] <= c), 'notes in chapter order');
-
+const N = [
+  { author: A, chapter: null, text: 'g', createdAt: '1' }, { author: A, chapter: 1, text: 'c1', createdAt: '2' },
+  { author: A, chapter: 7, text: 'c7', createdAt: '3' }, { author: A, chapter: 10, text: 'c10', createdAt: '4' }, { author: H, chapter: 20, text: 'mine', createdAt: '5' },
+];
+ok(gate(N, 0).shown.map((n) => n.text).join() === 'g' && gate(N, 0).hiddenTotal === 4, 'not started: only general talk shows');
+const g7 = gate(N, 7);
+ok(g7.shown.map((n) => n.text).join() === 'g,c1,c7' && g7.hidden.map((h) => h.chapter).join() === '10,20', 'at chapter 7: 7 is open, 10 and 20 are counted, not shown');
+ok(gate(N, 3, H).shown.some((n) => n.text === 'mine'), 'your own notes always show');
+ok(gate(N, 24).hiddenTotal === 0, 'finished: every note open');
 const st = standings([{ author: 'a', chapter: 30 }, { author: 'b', chapter: 4 }, { author: 'c', chapter: 'x' }], 24);
 ok(st.rows[0].chapter === 24 && st.rows.length === 2 && st.slowest === 4 && st.finished === 1, 'standings clamp, skip junk, find the slowest');
 
 // records
-const now = '2026-12-01T00:00:00Z';
 ok(validBook({ title: 'F', chapters: 24, createdAt: now }) && !validBook({ title: 'F', chapters: 0, createdAt: now }), 'book shape');
 ok(validProgress({ book: 'at://x', chapter: 0, updatedAt: now }) && !validProgress({ book: 'at://x', chapter: -1, updatedAt: now }), 'progress shape');
 ok(validNote({ book: 'at://x', text: 'hi', createdAt: now }) && validNote({ book: 'at://x', text: 'hi', chapter: 3, createdAt: now }) && !validNote({ book: 'at://x', text: '', createdAt: now }), 'note shape (chapter optional)');
 
-// lexicons parse, are marked draft, and the space type is a space
+// lexicons match the collections, and the sign-in asks for exactly those
 const lex = readdirSync(here + 'lexicons').map((f) => JSON.parse(readFileSync(here + 'lexicons/' + f, 'utf8')));
-ok(lex.length === 4 && lex.every((l) => l.lexicon === 1 && /^com\.minomobi\.club\./.test(l.id) && /DRAFT/.test(l.description)), 'four draft lexicons in com.minomobi.club.*');
-ok(lex.find((l) => l.id === 'com.minomobi.club.space').defs.main.type === 'space', 'the club is a space type');
+ok(lex.map((l) => l.id).sort().join() === Object.values(NSID).sort().join(), 'one lexicon per collection, no others');
+ok(lex.every((l) => l.lexicon === 1 && l.defs.main.type === 'record'), 'all three are records');
+ok(SCOPE === `atproto repo:${NSID.book} repo:${NSID.progress} repo:${NSID.note}`, 'the sign-in asks for the three club collections and nothing else');
+const scopeTs = readFileSync(here + '../workers/auth/src/oauth/scope.ts', 'utf8');
+ok(Object.values(NSID).every((n) => scopeTs.includes(`'${n}'`)), "the auth worker's ceiling declares every club collection (else sign-in fails at PAR)");
+ok(readFileSync(here + 'auth.js', 'utf8') === readFileSync(here + '../packages/oauth-client/auth.js', 'utf8'), 'auth.js is a byte-identical copy of packages/oauth-client/auth.js');
 
 console.log(fails ? `✗ ${fails} failed, ${passes} passed` : `✓ club selftest: ${passes} passed`);
 process.exit(fails ? 1 : 0);

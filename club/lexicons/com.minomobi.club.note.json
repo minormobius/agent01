@@ -1,19 +1,38 @@
 {
   "lexicon": 1,
   "id": "com.minomobi.club.note",
-  "description": "DRAFT. A member's note on a book. With a chapter, it is shown only to members who have reached that chapter; without one it is general talk.",
+  "description": "A member's note on a book. With a chapter, it is shown only to members who have reached that chapter; without one it is general talk.",
   "defs": {
     "main": {
       "type": "record",
       "key": "tid",
       "record": {
         "type": "object",
-        "required": ["book", "text", "createdAt"],
+        "required": [
+          "book",
+          "text",
+          "createdAt"
+        ],
         "properties": {
-          "book": { "type": "string", "maxLength": 512, "description": "The book record's at:space URI." },
-          "chapter": { "type": "integer", "minimum": 0, "description": "The chapter this note is about. Omit for general talk." },
-          "text": { "type": "string", "maxLength": 3000, "maxGraphemes": 1000 },
-          "createdAt": { "type": "string", "format": "datetime" }
+          "book": {
+            "type": "string",
+            "maxLength": 512,
+            "description": "The book record's at:// URI."
+          },
+          "chapter": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "The chapter this note is about. Omit for general talk."
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 3000,
+            "maxGraphemes": 1000
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
         }
       }
     }

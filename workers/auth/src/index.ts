@@ -50,6 +50,7 @@ const ALLOWED_ORIGINS = [
   'https://farm-next.mino.mobi',   // the testing table — petition experiments, same save, same scopes
   'https://loop.mino.mobi',
   'https://cad.mino.mobi',         // the browser CAD — saves parts to the designer's own repo
+  'https://club.mino.mobi',        // the book club — books, progress and chapter notes in each member's repo
   'https://parts.mino.mobi',       // communities of CAD parts — mounted at cad.mino.mobi/parts/ today (zone domain ceiling); kept for the day it gets its own host
 ];
 
