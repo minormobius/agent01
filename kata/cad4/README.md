@@ -91,7 +91,7 @@ comes back. The fake chain runs its whole path; the lock and both real chains mo
 ## The library
 
 Ball, tesseract, spherinder, cubinder, duocylinder, tiger, ring, and a bracket (plate, blended boss, three drilled
-holes), then twenty-seven assemblies (the picker groups everything by kind: shapes, parts and joints, chains, cloth, bundles and ropes, braids, knots and twist, machines, buildings) that are the reason to have a 4D workshop:
+holes), then thirty assemblies (the picker groups everything by kind: shapes, parts and joints, chains, cloth, bundles and ropes, braids, knots and twist, machines, instruments, buildings) that are the reason to have a 4D workshop:
 
 - **hinge.** A 4D door turns in a plane about a plane, so the pin is a disc times a square, not a rod. Swung from 0°
   to 150° the leaves never touch; folded flat, or with a pin 0.04 too fat, the fit turns red.
@@ -138,6 +138,11 @@ holes), then twenty-seven assemblies (the picker groups everything by kind: shap
   one, down to the hand. One parameter, `lift`: the load rises by it, the hand comes down by twice it, the wheels
   turn with the rope, and the rope's length does not change (15.805, to rounding). Twice the travel is half the pull:
   that is built into the rope's path, not measured from forces, which nothing here has.
+- **hot wire, hot ribbon, ribbon with contacts** (instruments; the bodies of `papers/w1`). A 4D pipe along x whose
+  cross-section is a ball, cut open above the `open` slider. The wire lies along w, so the slice you start in shows a
+  ball in the stream, which is all the flow sees of it; turn toward w and it is a rod. The ribbon is a disc × disc: a
+  rod in every slice through the pipe's axis, as our hot wire is. The third adds the two rim contacts the paper's
+  electrical calculation uses, arcs whose width is the `span` slider.
 - **room.** The first building: a floor that is a volume, eight walls, a doorway that is a hole in three directions,
   a door lying on the wall's face and hung on a plane, two windows, a table on four legs. [HOUSE](../house/) walks
   through it, using this tree for both the picture and the collisions.

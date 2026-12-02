@@ -15,6 +15,28 @@ const SHEATH = (() => { const R = 0.58, h = 0.09, t = 0.04, LAT = [-50, 0, 50], 
   const turn = (of) => ({ op: "rotate", plane: [2, 3], deg: 90, of: { op: "revolve", axis: 0, of } });
   return { hoops: turn({ op: "union", of: [0, 1, 2].map(hoop) }), bands: turn({ op: "union", of: [0, 1, 2].map(band) }) }; })();
 
+/* THE HOT WIRE (papers/w1): a 4D pipe is long along x and its cross-section is a 3-ball in (y, z, w). The wall is cut
+   away above y = open so the inside shows. Lengths are in units of 2.5 wire diameters: pipe radius 2, wire radius 0.2,
+   which is the paper's tube (radius 5 diameters). */
+const PIPE = (() => { const R = 2, L = 3, T = 0.08, inside = { op: "product", of: [{ op: "interval", h: L + 1 }, { op: "ball", dim: 3, r: R }] };
+  const wall = { op: "cut", of: [{ op: "product", of: [{ op: "interval", h: L }, { op: "ball", dim: 3, r: R + T }] }, inside, { op: "move", by: [0, "open+5", 0, 0], of: { op: "box", size: [20, 10, 20, 20] } }] };
+  return { R, inside, wall, params: { open: 0.6 }, ranges: { open: [-2.1, 2.1] } }; })();
+const HOT = {
+  hotwire: { title: "hot wire in a 4D pipe", note: "The pipe runs along x and its cross-section is a ball. The wire lies across it along w, the direction you start without, so your slice cuts it once and you see a ball in the stream: that is all the flow ever sees of it, at every place along its length, which is why a 4D wire has a sphere's wake and a sphere's heat loss. Turn your slice toward w and the ball draws out into the rod it is. The wall is cut away above the open slider.",
+    params: { ...PIPE.params }, ranges: { ...PIPE.ranges },
+    parts: { pipe: PIPE.wall, wire: { op: "intersect", of: [{ op: "product", of: [{ op: "ball", dim: 3, r: 0.2 }, { op: "interval", h: PIPE.R + 1 }] }, PIPE.inside] } },
+    show: ["wire", "pipe"], check: [["wire", "pipe"]] },
+  hotribbon: { title: "hot ribbon in a 4D pipe", note: "The body that behaves as our hot wire does. A ribbon is long two ways, z and w: it spans a whole disc of the pipe's cross-section and meets the wall along a circle, its rim. It is round in the other two, x and y, so the stream can pass it only above or below, as it passes a wire in our world. Your slice shows a rod across a pipe, which is exactly our instrument; turn toward w and the rod is still a rod, because the ribbon goes that way too.",
+    params: { ...PIPE.params }, ranges: { ...PIPE.ranges },
+    parts: { pipe: PIPE.wall, ribbon: { op: "intersect", of: [{ op: "product", of: [{ op: "disc", r: 0.2 }, { op: "disc", r: PIPE.R }] }, PIPE.inside] } },
+    show: ["ribbon", "pipe"], check: [["ribbon", "pipe"]] },
+  ribboncontacts: (() => { const R = PIPE.R, tc = 0.22, ring = { op: "cut", of: [{ op: "disc", r: R }, { op: "disc", r: R - tc }] }, pad = (sgn) => ({ op: "intersect", of: [{ op: "product", of: [{ op: "disc", r: 0.3 }, { op: "intersect", of: [ring, { op: "move", by: [sgn * R, 0], of: { op: "rect", size: [R, "4*span"] } }] }] }, PIPE.inside] });
+    return { title: "hot ribbon with its contacts", note: "The ribbon wired up, as the paper's last calculation has it. Two contacts sit on the rim, opposite each other across z, each an arc of the rim's circle; the current crosses the sheet from one to the other and heats it. The span slider sets how much of the rim each contact covers (0.71 is the paper's best, an arc of 45 degrees either side). Turn toward w to see that a contact is an arc and not a pad: narrow ones crowd the current against the cold rim, wide ones short the hot middle.",
+      params: { ...PIPE.params, span: 0.707 }, ranges: { ...PIPE.ranges, span: [0.26, 0.97] },
+      parts: { pipe: PIPE.wall, ribbon: { op: "intersect", of: [{ op: "product", of: [{ op: "disc", r: 0.2 }, { op: "disc", r: R - tc }] }, PIPE.inside] }, plus: pad(1), minus: pad(-1) },
+      show: ["ribbon", "plus", "minus", "pipe"], check: [["ribbon", "pipe"], ["plus", "minus"], ["plus", "ribbon"], ["minus", "ribbon"]], path: [{ span: 0.26 }, { span: 0.97 }] }; })(),
+};
+
 /* TACKLE: a fixed block above, a moving block below, one rope: made fast to the beam, down and under the moving sheave,
    up and over the fixed one, down to the hand. Raise the load by `lift` and the hand comes down twice that. */
 const TACKLE = (() => { const f = (v) => +v.toFixed(4), U = [1.6, 1.6], L0 = [-0.4, -1.6], N = 12, pts = [[-1.4, 3.34, 0, 0]];
@@ -395,6 +417,7 @@ export const PARTS = {
     },
     show: ["ground", "house", "door", "pin", "table"], check: [["door", "house"], ["door", "ground"]], path: [{ open: 0 }, { open: 110 }] },
   spinneret: SPIN,
+  ...HOT,
   ...ROPES,
   ...BRAIDS,
   ...KNOTS,
@@ -410,6 +433,7 @@ export const GROUPS = [
   ["braids", ["hosebraid", "ribbonbraid", "maypole", "ribbonpole"]],
   ["knots and twist", ["knot", "tubeknot", "tubeyarn", "borromean"]],
   ["machines", ["pulley", "tackle", "spool", "spinneret"]],
+  ["instruments", ["hotwire", "hotribbon", "ribboncontacts"]],
   ["buildings", ["room"]],
 ];
 export const ORDER = GROUPS.flatMap((g) => g[1]);

@@ -225,7 +225,7 @@ Two questions nobody has asked, and we did not answer. Where a 4D wire's wake be
 
 ## Reproducing this
 
-The codes are in `kata/wire4/` of the repository behind kata.mino.mobi, with a README that records each computation and its limits. `AUDIT.md` beside this paper states each numbered claim as a self-contained problem with the values to reproduce and the tolerance we would call agreement. The instrument model, wire and ribbon, runs live at kata.mino.mobi/wire4/.
+The codes are in `kata/wire4/` of the repository behind kata.mino.mobi, with a README that records each computation and its limits. `AUDIT.md` beside this paper states each numbered claim as a self-contained problem with the values to reproduce and the tolerance we would call agreement. The instrument model, wire and ribbon, runs live at kata.mino.mobi/wire4/. The three bodies (the wire in the pipe, the ribbon in the pipe, the ribbon with its contacts) are solid models in kata.mino.mobi/cad4/, under instruments, where the slice can be turned to see why a wire is a ball to the stream and a ribbon a rod.
 
 ## References
 
