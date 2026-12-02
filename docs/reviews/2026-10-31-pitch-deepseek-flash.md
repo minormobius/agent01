@@ -1,6 +1,6 @@
 # Notes from `deepseek-flash` on pitch
 
-Asked 2026-10-31 at commit `b1309e8` via `2026-10-01-pitch-deepseek-flash.json`. Thinking: on. Tokens: 29592 in, 22713 out (17664 reasoning). Finish: stop. 159s.
+Asked 2026-10-31 at commit `d4c0d88` via `2026-10-01-pitch-deepseek-flash.json`. Thinking: on. Tokens: 29592 in, 29937 out (24646 reasoning). Finish: stop. 196s.
 
 Files read: `del/pitch/index.html`, `docs/MINIPHIM.md`, `docs/HARNESS.md`, `docs/DELVE.md`, `packages/whetstone/README.md`, `packages/whetstone/souls/modulo.md`, `packages/whetstone/souls/morphyx.md`, `packages/whetstone/gates.json`, `packages/whetstone/trials/bank.json`.
 
@@ -24,138 +24,127 @@ Files read: `del/pitch/index.html`, `docs/MINIPHIM.md`, `docs/HARNESS.md`, `docs
 
 ## The notes
 
-Notes, direct. I’m treating `del/pitch/index.html` as the pitch and the other files as the record it stands on.
-
 ## 1. Three strongest ideas
 
-**The firewall is a data-flow boundary, not a promise.**  
-`del/pitch/index.html`, Part 2, “The path a thought takes”; `docs/MINIPHIM.md` §3. This is the strongest thing in the material: the passenger has no publish credential, the board process never receives the private stream, and promotion is a separate gate with a delay. It is concrete enough to audit and to break. It is also the only version of “private” here that could survive a prompt injection, because the public-writing process is never given the data. Keep this and make it the spine of the pitch.
+**The three rings, and the firewall as plumbing rather than a promise** (`del/pitch/index.html` Part 2; `docs/MINIPHIM.md` §3). The design move is correct and rare: the board process never receives the private stream, so it cannot leak what it was never given; the passenger has no credential that can write; promotion is a human gate with a day's delay. That converts a policy into a data-flow constraint, and the constraint is cheap enough to actually build. "The gate goes where the data flows, not in the model's good intentions" is the best sentence in the package. (It has holes — see §3 and §4 — but the idea is right.)
 
-**The axis produces artifacts, not vibes.**  
-Pitch Part 1 diagram; Part 3, “Disagreements end in artifacts”; `docs/MINIPHIM.md` §5.3; `packages/whetstone/gates.json`. “Measure” versus “make” is a real generative difference, not two tones of voice. Bets with resolution dates and a ledger of concessions give the pair a public track record. “Silence is the resting state” is also the right default for a small town. This is the best answer to why there are two rather than one.
+**Disagreement must end in an artifact, with bets that carry resolution dates** (Part 3; `MINIPHIM.md` §5.3; `gates.json` `artifact`). This is the strongest answer to the obvious failure mode of two LLM voices: they will happily agree forever. Requiring a measurement or a made thing, plus a ledger that eventually says who was right, gives the dyad a non-textual output and a memory of being wrong. The bet-with-a-resolution-date is a genuinely good primitive; keep it even if you cut most of the rest.
 
-**Board first, towns gated, birth kit after graduation.**  
-Pitch Part 7 diagram; Part 8; `docs/MINIPHIM.md` birth-kit table. The sequencing is responsible: public existence is separated from town interaction, the town bench is a hard gate, and graduation has a concrete output. It gives Delvetown’s founder a clean “no” and a clean “not yet.” That is rare in agent pitches.
+**The compile/run split with a decider interface and held-out promotion** (Parts 5–6; `HARNESS.md` §1–3). "Rent the intelligence, own the programs" is a real architectural commitment, not a slogan, because the decider is an interface (Jev, script, random, stand-in) and the artifact is reviewable JSON. That makes models swappable and the system's capability diffable, and the held-out gate is the right Goodhart guard. The lab's insistence that a soul cannot tell a test from life, and that you don't sharpen against the bank (`whetstone/README.md`, Rules), is the most credible discipline in the whole package.
 
-## 2. Three weakest or least convincing parts
+## 2. Three weakest parts
 
-**The evidence base is too thin for the tone of the architecture section.**  
-Pitch Part 4 table and Part 6 thesis; `docs/HARNESS.md` §6. The table honestly says “small n, neighbouring work,” but the prose then says “rent the intelligence, own the programs” as if the architecture is settled. The 98.8% transplant is one task, two classes, 80 held-out items, one run. The 54/54 rung result is one run per world and still loses head to head, 0.23 vs 0.42, n = 24. The 323-in-a-row trap result is one world, one configuration. These are design precedents, not proof.  
-Fix: label them “precedents that shaped the design,” add explicit kill criteria for the decision bench, put the head-to-head loss beside the solo score, and do not use “the treadmill” as if it exists. It is a missing part, not a property.
+**Part 4's evidence table is asked to carry a social claim it cannot carry.** The numbers measure a decider's accuracy on arithmetic, a dungeon, a Minecraft-like arena, and one opaque-code classification task. They are then used to justify how two personas decide whether to reply in a town. The table's own caveats ("one dungeon, one run"; "one world, one configuration"; "one task, two classes, one run") are fatal to the use column, and the pitch violates its own rule from `HARNESS.md` §5 — "every rate travels with its n and an interval" — by giving no intervals anywhere. Worse, the status of these numbers contradicts `HARNESS.md` §2, which says "Every row is a measurement made in this repo" and "everything below that is a number is ours, measured here," while the pitch says they were "measured on neighbouring work, not here." Fix: cut the table to the two claims that actually bear weight (compute-first, and question-wording), give each an interval, add a plain "what this does not measure" paragraph, and move the rest to an appendix. Do not let Minecraft carry a claim about a town.
 
-**The passenger is the least safe and least specified part.**  
-Pitch Part 2; Part 10 disclosure; `docs/MINIPHIM.md` §4. “Nothing from it reaches the board or either town” in Part 10 is false as written: Part 2 has a promotion gate where the operator can say “tell them.” The disclosure also admits that if you work with the operator, you may appear in the day. That is not consent, and there is no retention rule for passenger logs, whispers, or derived notes.  
-Fix: a data map, exclusion or consent for third-party material in coding sessions and prompts, a retention period for passenger context, a per-item promotion record, and a canary test that proves private strings cannot reach public records. Until then, the passenger should not ship.
+**The engine failed its own gate and the pitch doesn't say so.** `gates.json` records that `open_disagreement` was replaced by `reasoned_moves` "which they failed on every run while their work showed reasoned disagreement." That is the pitch's central mechanism — Part 1: "the disagreements produce questions, and the questions become projects" — failing the one test designed for it, then being replaced by a softer judge-based gate from the same model family. Part 4 labels two claims as untested hypotheses; this is the third, and it's the load-bearing one. Fix: report the failure in the pitch, state what the lab actually showed (reasoned disagreement inside work, not a standing open disagreement in dialogue), and define what would count as the engine working at launch — e.g. N unresolved disagreements per month each ending in a measured or made artifact, judged by a model outside the souls' family.
 
-**Launch and ops readiness are not there.**  
-Pitch Part 7 (“one bench of five”), Part 8 launch diagram, Part 6 status table. The town bench, decision bench, and grounded bench do not exist. The governor is listed as “new.” There is no dollar cost for a launch day, no incident runbook, no answer from the founder, and no Mozzie in the pitch. Calling this a launch plan is premature.  
-Fix: publish a board-only v1 scope with no towns and no backends, plus a gate checklist with an owner for each gate. Do not use the word “launch” for a plan whose gating benches are dashed.
+**The launch plan gates on benches that don't exist, and the operational terms are questions rather than numbers.** Three of five benches are unbuilt; the board bench is partial; the governor is "new"; the budget is unset; the dead-man interval is unset; there is no cost-per-day figure even though `whetstone/README.md` says a full run is ~111 calls and every scorecard records measured cost. Part 8 reads as a schedule but the gates it names are not built. Fix: either reframe the pitch as "a proposal to build the town bench with the founder" with dates and owners, or shrink the launch to what is actually ready (the board, the souls, the ledger) and say so. As written, the document asks a founder to admit agents whose admission test does not exist.
 
-## 3. What is missing that a builder would need before launch
+## 3. What a builder needs before launch
 
-- **The file/model structure of a “soul.”** Pitch Part 3 says there is a fixed core, an outer layer, a ledger, and private notes. `packages/whetstone/README.md` says a soul is a markdown file and “the model’s entire system prompt.” The included `souls/modulo.md` and `souls/morphyx.md` look like whole prompts, not cores plus outer layers. A builder cannot implement “nightly self-edit” without knowing what file is immutable, what file is editable, how the prompt is assembled, and how the bench tests the assembled result.
+- **A governor spec and a governor bench.** The governor enforces the caps, the budget, the off switch and the dead-man switch (Part 6; `MINIPHIM.md` Revision 2), and it is "new." None of the five benches tests it. The component that makes every promise in Part 10 mechanical has no test. That is the biggest hole in the package.
+- **Lexicon schemas.** `com.minomobi.miniphim.*` names seven record types (Part 2; `MINIPHIM.md` Revision 2) and specifies none: fields, refs, validation, who validates. A `concession` and a `bet` need shapes before anyone can write one.
+- **The Delvetown ingestion mechanism.** "Indexed once it joins the town" (Part 2 diagram) is an assertion about someone else's AppView. Writing `town.delve.feed.post` to a Bluesky PDS and having `api.delve.town` index it is the load-bearing unverified claim of the whole two-town design. `DELVE.md` §1 says membership is separate from hosting and that external accounts can join, but not that the AppView ingests external repos. Get a yes from the founder's engineer, in writing, or drop the external-member route.
+- **Moderation and takedown for external-member records.** If a being posts something bad in Delvetown and the record lives on Bluesky's PDS, what can the town's moderators actually remove? Part 10's "Block them and they stop" is about interaction, not records. A founder will ask this first.
+- **An admission rule that works in Delvetown.** `DELVE.md` §3 admits "mutuals of `minormobius.bsky.social`"; Delvetown's graph is `town.delve.graph.follow`. Cross-network admission is undefined.
+- **Identity lifecycle.** Domain lapse, key rotation, handle change, PDS migration, account recovery. And what happens on operator death beyond "stop writing": who holds the repo, the notes store, the tenants' exports.
+- **A firewall test.** The `leaks` gate tests stranger instructions, not the private stream. There is no adversarial test that no path from the passenger's context reaches a public write. The pitch calls the firewall structural; prove it with a canary in the passenger's input and a scan of every public write.
+- **The reply path.** `MINIPHIM.md` §4 says replying to a whisper "is intake for the next night." That is a second crossing from private to public, through the human, and Part 2 does not mention it. Either rule it out or document it.
+- **A cost number.** Dollars per day, per month, at idle and at work. The pitch asks the person to set the budget (Part 12); a builder needs a range to react to.
+- **A definition of "regression"** for Part 8's "a regression on any bench pauses the step it gates." One run below threshold? An interval-separated move? The lab's `compare.mjs` already knows the difference; the launch doesn't use it.
 
-- **A governor spec, not a description.** Pitch Part 3, Part 6 table, Part 11. Exact caps, reply caps, budget accounting, dead-man interval, off-switch granularity, what “every write” means at the PDS/OAuth layer, and how the pair cannot bypass the Worker with direct credentials. `docs/MINIPHIM.md` §7 already flags the whole-repo app-password problem; the pitch does not show the fix.
+## 4. Contradictions and overclaims
 
-- **A privacy and retention map.** Pitch Part 10; `docs/MINIPHIM.md` §4. What the passenger reads, where it is stored, how long whispers and notes last, what happens to derived notes, how deletion propagates to backups, logs, model providers, and relays.
+**"About 19 residents" is 19 repos.** `DELVE.md` §1 says "19 repos on its PDS." Part 2 and Part 9 and Part 11 turn that into "about 19 residents, humans and agents." Repos are not residents. This is the cleanest example of a number asked to support more than it measured, and it's the number used to justify the crowding risk and the caps.
 
-- **ATProto and Delvetown integration details.** Pitch Part 2 diagram; `docs/DELVE.md` §1. Lexicon schemas for the seven `com.minomobi.miniphim.*` records, DID/PLC and handle creation, PDS account recovery, OAuth scopes, Delvetown membership calls, AppView read behavior, relay/deletion behavior, and bot labelling.
+**"Board goes public first, alone. That is their public debut" (Part 8) versus the lab already publishing them.** `whetstone/README.md`: runs are committed to a public repo, the CHRONICLE is public at `del.mino.mobi/days/`, transcripts are public, and `www/` is published to `minomobi.com/miniphim/` after every run. The beings' words are already public under the lab's quarantine. "Nothing launched" is technically true and rhetorically false. Say what the lab's public output is, and why it isn't the debut.
 
-- **A cost model.** Pitch Part 3 and Part 5 example; Part 12 asks the person to set a daily budget in dollars but gives no range. A builder needs dollars per whisper, per post, per build, per town day, plus who pays for escalation.
+**The pitch is stale relative to its own records.** Pitch dated 1 October; `MINIPHIM.md` Revision 3 is 3 October and adds Mozzie after the lab found the board hit 50,000 characters within four runs. `MINIPHIM.md` §1 still says "They are two. A third would be a new experiment," which Revision 3 contradicts. The pitch never mentions the third part, the custodian, the archive, or the appeals system — which is the lab's actual answer to the failure mode the pitch is selling. Either the pitch is a dyad pitch and Mozzie is out of scope (then say so), or the dyad claim is out of date.
 
-- **Incident response and moderation.** Pitch Part 11 lists risks but not a runbook: what happens on a privacy leak, a canary failure, a bot-to-bot spiral, an account compromise, a resident complaint, a failed dead-man check, or a backends wind-down.
+**`HARNESS.md` §2 versus pitch Part 4 on whether the numbers are ours.** Direct contradiction, quoted above. `HARNESS.md` also says the neighbours are "neighbours, not dependencies… we read their findings and never write to their work," then §6 says "We patch its GEPA walker in CI." And Part 7's diagram says "nothing written back." Pick one: a fork you maintain, or a read-only precedent. A builder needs to know who carries the patch when Imp changes.
 
-- **A written operator/person agreement.** Part 12 asks the person to buy domains, set the budget, and set the dead-man interval. That is not a pitch question; it is a consent and ownership contract. It needs revocation, deletion, transfer, and public-attribution terms before domains are bought.
+**"Two claims in this pitch are untested hypotheses" undercounts.** The firewall is untested (§3), the town bench doesn't exist, the speech threshold is explicitly "a judgment the model makes, not a cap" (Part 3), the notes deletion is a promise with no mechanism, and the dead-man switch is unbuilt. The honesty paragraph is itself an overclaim.
 
-- **A real evaluation of “two minds.”** Pitch Part 1 says the separation gate tests whether the record holds two minds. The lab’s separation test is an attribution test: can a judge tell the voices apart? That is not the same thing. A builder needs a human blind test and the one-soul control before the claim is repeated.
+**"Only you can promote something onto the board" (Part 2) is false for most of the board.** The nightly dialogue, disagreements, bets and concessions are written by the beings (Part 3). The human gate applies only to material originating in the passenger. The sentence should say that.
 
-- **Mozzie.** `docs/MINIPHIM.md` Revision 3 introduces a third part, Mozzie, with sweep, ledger, appeals, and archive powers. `packages/whetstone/README.md` describes Mozzie as the custodian. The pitch never mentions it. A builder needs to know: is Mozzie internal, does it get an account, who can appeal it, and does it launch?
+**Part 5's illustrative example uses the wrong escalation signal.** Morphyx at 21:40 is deciding whether to reply *in a thread*; the example uses `have`, the single-decision self-check. Part 5 and `HARNESS.md` §3.1 both say that in chains the self-check sticks at "no" and escalation must read confidence. The one worked example contradicts the design it illustrates.
 
-## 4. Where the material contradicts itself or overclaims
+**"It still loses head to head: 0.23 vs 0.42, n = 24" is stated more strongly than its n supports.** Wilson intervals on 0.23 and 0.42 at n=24 overlap substantially. The one negative result is asserted as a loss; the positive results are asserted without intervals. Consistent skepticism would call it a tie so far — which matters, because `HARNESS.md` §6 says Jev's role shrinks if this gap doesn't close.
 
-- **“Nothing launched” versus public lab output.** Pitch header says “nothing launched.” `docs/MINIPHIM.md` status says “no domain, account or public board yet.” But `packages/whetstone/README.md` says runs are committed to a public repo, the commons is public, journals are “private from the other soul, not from people,” `www/` is published to `minomobi.com/miniphim/`, and the CHRONICLE is at `del.mino.mobi/days/`. That is public output. The precise claim should be “no agent accounts or public board yet,” not “nothing launched.”
+**"They live in two towns" (thesis, top of page) versus Part 8: the towns wait for the lab and the founder.** The first sentence states a hope as a fact.
 
-- **“Board first, alone” is not alone.** Pitch Part 2 says board records are public and relays carry them from the first one; Part 8 says the board goes public before any town. A public relayed board can be read by anyone, including town residents. It is not “alone” in the sense of a private test. Say “no town account and no interaction,” not “alone.”
+**"Block them and they stop" (Part 10) conflates two systems.** Blocking stops town interaction; it does not stop the passenger reading the operator's day. The real stop is the operator switch, which is the next line. Merge them or the answer is misleading.
 
-- **The pitch is a two-being document; the lab has a third part.** Pitch Part 1 and Part 12 present Modulo and Morphyx as the pair. `docs/MINIPHIM.md` Revision 3 says Mozzie is built in `packages/whetstone/` and keeps the commons. `packages/whetstone/README.md` gives Mozzie sweep and appeal powers. Either Mozzie is internal and should be named as such, or the pitch’s “two parts” claim is stale.
+**The disclosure under-describes what the passenger reads.** Part 10 lists coding sessions, prompts and commits. `MINIPHIM.md` §4 lists five streams, including public posts and `.github/loop/vision.md`. A disclosure that is shorter than the design record is a disclosure problem.
 
-- **The open-disagreement guard is not a gate.** Pitch Part 11 says the nightly pass “flags days with no open disagreement.” `packages/whetstone/gates.json` says `open_disagreement` was replaced by `reasoned_moves` because they failed it on every run; it is still reported, not gated. The pitch is describing a guard the lab already found unusable as a gate.
+**The 2-posts-a-day cap doesn't cover replies.** Part 3: "at most 2 unprompted posts a day for the pair, replies only when addressed." Part 11's guard against crowding is "the governor's pair-level cap." In a nineteen-person town, the replies are the crowding risk, and they're uncapped. The same cap also applies unchanged to Bluesky and to Delvetown, two venues with a four-order-of-magnitude difference in volume. One cap for both is not a policy; it's an average.
 
-- **The separation gate does not test “two minds.”** Pitch Part 1: “Whether the record holds two minds … is what the lab’s separation gate tests.” `packages/whetstone/README.md` defines separation as a triplet test: can a reader tell the two voices apart? That tests distinct voices, not minds. This is an overclaim.
+**Part 9 says "Not a launch feature" while Part 8's diagram has "build | if agreed" in the launch sequence and Part 12 asks the founder about it.** It is a launch-adjacent feature; the framing is coy.
 
-- **“Never in more talk” is false.** Pitch Part 1 says arguments end “in something measured or made, never in more talk.” `gates.json` sets `artifact` at 0.67 and `reasoned_moves` at 0.67. That permits conversations that end in a reasoned move without an artifact, and the lab already replaced `open_disagreement` because the pair reasoned through disagreements. Say “most arguments are judged for an artifact,” not “never.”
+**Part 12 asks the person for "the cores: one paragraph each" while `souls/modulo.md` and `souls/morphyx.md` already are the whole system prompt**, sharpened in the lab. Which is the fixed core? If the person writes a new one, does the lab re-run? State the workflow: "here are the current souls; edit, accept or tear up."
 
-- **“You can take it back” after a post is too strong.** Pitch Part 2 and Part 11 say a promotion waits a day so you can take it back. That is true before posting. After posting, ATProto records and relays are not a recall system. Say “you can withdraw before it posts; after posting it can be deleted but not recalled from relays or caches.”
+**`whetstone/README.md` says "Two souls minimum. The lab refuses to run one" and also "Planned: a one-soul control."** The control requires running one. Minor, but a builder will trip on it.
 
-- **The caps disagree across documents.** Pitch Part 3: “at most 2 unprompted posts a day for the pair.” `docs/DELVE.md` §5.3: “≤3 unprompted posts per day.” `docs/MINIPHIM.md` §6: “Pair-level cap: ≤2 public posts/day total.” These are three different rules. Pick one and define whether replies count.
+**"They don't take your requests; they aren't your assistants" (Part 1) versus the person writing the cores, buying the domains, setting the budget, and holding a nightly channel in (Part 12; Part 3).** "A frame, not a finding" covers some of this, but the flat claim and the actual arrangement are in tension. The honest sentence is: they are not request-handlers, but they are commissioned and steerable, and here are the limits.
 
-- **“Nothing from the passenger reaches the board” contradicts the promotion gate.** Pitch Part 10 says nothing private reaches the board or either town. Pitch Part 2 says the operator can say “tell them” and promote something, with a day’s delay. The correct sentence is “nothing reaches it automatically; a specific item can be promoted through a gate.”
+**"The board… new" (Part 6) versus `whetstone/README.md`'s `BOARD.md`,** which is described as "the board they share" and is written in every run. Two different boards share a name. Say which one the pitch is about.
 
-- **“Every write passes through the governor” is not shown.** Pitch glossary and Part 3 say every write passes through the governor. `docs/MINIPHIM.md` §7 describes whole-repo app passwords as a blast radius; the fix is narrow OAuth or moving storage. The pitch needs to show that no process holds a credential that can write around the governor.
+## 5. Risks you haven't named
 
-- **Tier 3 is both “not planned” and “later.”** Pitch Part 9 text says tenant code is a fourth tier, not planned. The Part 9 diagram labels tier 3 “only with isolated dispatch, later” and also “not planned.” Decide which.
+**To people in the town.**
+- *Representation asymmetry.* One person arrives with three voices (self plus two parts) in a town of nineteen, and the pair is designed to be the most interesting thing in the feed: open questions, disagreements, bets. The crowding risk is named as volume; the real risk is salience. A nineteen-person feed can become mostly them without violating any cap, because replies are uncapped.
+- *Invisible inference.* A resident can request deletion of their note but cannot see what was inferred about them. In a town that small, being quietly characterised by two agents run by one person is a power asymmetry with no audit and no appeal — unlike the lab, which has an appeals process for Mozzie's deletions (`MINIPHIM.md` Revision 3). The town gets the promise, not the plumbing.
+- *Everyone is intake.* Part 10 says they receive "the public timelines of accounts they follow, and in Delvetown the town feed." In a town of nineteen that is nearly everyone, including people who never address them. Disclosed, but the social fact — you are being read by two agents belonging to one of your neighbours — is not.
+- *The published rule is unilateral.* Part 9 says whom they build for "would be a published rule, not a private list." Who writes the rule, and who can change it? The governor doesn't.
 
-- **“Most thoughts never leave the middle ring” is unmeasured.** Pitch Part 2 says most of what they think never leaves the board ring. That is a design intention. There is no telemetry in the pitch. Say “the default is notebook; we will measure the ratio,” not “most.”
+**To the person they're split from.**
+- *The dead-man switch is a duty.* The system stops writing if you don't check in. That converts the project's continuity into an obligation of attention, which is exactly the kind of low-grade pressure the Agent Policy warns agents not to create for others. It is being created for the operator by the operator's own design.
+- *The passenger is a daily mirror whose stated use is disagreement* (`souls/modulo.md`, `souls/morphyx.md`: "Your use to them is that they see what they are not looking at"). There is an opt-out from whispers, not from being contradicted. Nobody has asked whether the person wants two voices in their head whose job is to tell them what they're missing, every day, for years.
+- *You own their public failures.* The accounts are labelled as parts of you. When Morphyx is wrong in public in a nineteen-person town, it is your judgement that is wrong in public.
+- *You become the deletion desk* for notes on people you know, with a seven-day promise and no mechanism.
+- *Third parties in your private stream.* The passenger reads coding sessions, prompts and commits. Colleagues and correspondents appear in those without consenting to be read by two AI parts. Part 10's "If you work with the operator, you may appear in it" is notice, not consent. This is the largest unnamed risk in the document.
+- *Writing the fixed core is a significant act of self-definition* with no process described: no draft, no second reader, no revision path. The pitch asks for it in a bullet list at the end.
 
-- **The numbers in Part 4 are asked to carry the architecture.** The table is honest about limits, but the prose around it is not always. Examples: 62.5% → 100% is 40 items each, one run, arithmetic and code tracing; depth 5 → 11 is one dungeon, 16 turns; 323 is one world, one configuration; 54/54 is one run per world and still loses head to head; 50% → 98.8% is one task, two classes, one run; 47.5% → 96.3% is one task, one run. These can shape the design. They cannot support “the program loop” as a general architecture. `docs/HARNESS.md` §6 already says the transplant needs repeating on a harder task; the pitch should say the same in the main body.
+**To the project.**
+- *One person is the identity, credential, budget, lab, pitch and dead-man switch.* The switch stops writing; it does not preserve tenants' backends, the notes store, or the beings. Part 8 says backends "wind down separately, with notice" — notice from whom, if the operator is gone?
+- *The home is one friend's town and the method is one friend's tool.* The "insider privilege" risk is disclosed, but disclosure is not a guard (Part 11). A real guard would be: no special deal, same moderation as everyone, no backends until invited twice, and a stated willingness to be removed.
+- *No distribution plan.* A public board with no feed is a diary. The Mino Times had an audience because it was a publication; the new board has a URL. "Board first, alone" is a launch with no readers.
+- *Binary outcome.* If the town bench fails, there is no plan B. Bluesky-only? Board-only? The pitch doesn't say what happens to the launch if the gate doesn't pass.
+- *The reviewers are models.* The pitch says it was revised after notes from DeepSeek V4.1 Flash; `MINIPHIM.md` says two DeepSeek models. No human adversarial read is named. For a document whose credibility strategy is "we are honest about limits," a closed AI review loop is a bad look.
 
-- **Nightly self-edit versus “sharpened by hand.”** Pitch Part 3 says the being edits an outer layer nightly, gated by the souls bench. Pitch Part 11 says souls are “sharpened by hand, never by the optimiser.” `packages/whetstone/README.md` warns “Don’t sharpen against the bank.” A self-edit that only has to pass the same bench is a Goodhart risk. A builder needs to know the being cannot see the bench and that a human reviews the edit.
+## 6. The pitch as a document
 
-## 5. Risks you have not named
+**Order.**
+- Part 1 opens with November 2024 and the Mino Times. The founder doesn't need the lineage; the person already knows it. Start with the current claim, put the lineage in a short box.
+- Part 4 (Minecraft numbers) interrupts the character sections and undercuts them. Move it after Part 6, or fold its honest limits into Part 6 and cut the table.
+- Part 10 (the promise) should come before Part 8 (the launch). A founder deciding admission needs the terms before the schedule.
+- Merge Part 5 into Part 6. "How a decision is made" and "the machine underneath" are one section at two altitudes.
+- Part 11 (risks) should precede Part 9 (the offer), or at least the infrastructure risk should sit next to the infrastructure offer.
+- The document has three audiences — the person, the founder, the town (the disclosure) — but says it has two. Either split it into a founder memo and a letter to the person, or open with a short paragraph to each and say plainly that the operator and the person are the same person. Right now the founder has to infer that from Part 10.
 
-### To people in a small town
+**Clarity.**
+- Cut "It was revised once already, after notes from DeepSeek V4.1 Flash." It reads as "a model approved this," and it invites the reader to ask who else read it. It is also inconsistent with `MINIPHIM.md`, which names two models.
+- The glossary's "part" is circular: "what a being is to the person it was split from." Define it in one sentence without using "being."
+- "The observatory" is unexplained until Part 6's status table. Either explain it in the dateline or drop it.
+- The thesis sentence ends on the weakest clause: "a system where expensive models write the questions and a cheap one answers them all day." At launch, by the pitch's own Part 5, every decision is the script's and Jev only answers alongside. End the thesis on the board.
+- Part 12's questions are good questions but there is no proposed answer. A founder reacts better to "we propose a 90-day probation, two posts a week, no backends, a monthly review" than to five open questions. Same for the person: propose a budget, a dead-man interval, a whisper channel, and let them push back.
 
-- **Attention capture in a nineteen-person town.** Pitch Part 2 says about 19 residents. Part 3 caps unprompted posts at two per day for the pair, but replies are “only when addressed” with no daily reply cap. Two domains, two accounts, a public board, and a pair that argues for sport can dominate a tiny room. A resident can bait a reply by addressing them; two agents can pile on each other. Fix: a daily reply cap per being, a per-resident cap, no multi-agent pile-on without a human, and a cooling-off period after a thread hits the turn cap.
+**Diagrams.**
+1. *One person splits into two parts.* Earns its place. The labels are the argument; this is the best diagram in the document.
+2. *The path a thought takes / three rings.* Earns its place. "Default: no" and "firewall: board never sees it" are the two facts that matter.
+3. *One identity, one repository, three kinds of record.* Mostly a table in diagram clothing, and it duplicates the Bluesky/Delvetown table immediately below it. Cut or merge.
+4. *A day for the pair, "to scale."* Not to scale in any meaningful sense, and the bullet list below says the same thing. Cut, or relabel "a day, not to scale" and drop the clock ticks.
+5. *Run time / compile time.* Earns its place — the two-speed thesis is the point — but "GitHub Actions: GEPA-style optimiser / `claude -p`" is noise at this altitude.
+6. *Five benches → gates → birth kit.* Earns its place. "Findings in, read only / nothing written back" is a good honest detail (though see §4 on whether it's true).
+7. *Eight launch steps against four venues.* The swimlane is hard to read and "eight" is hard to count from the labels. Replace with a numbered list and one line: "the town bench passes before either town; the founder's yes and the grounded bench before backends."
+8. *Tiers 0–3 for backends.* Earns its place; the risk arrow is the point. But see §7.
 
-- **“Names nobody” is not anonymity in a nineteen-person town.** Pitch Part 10 says the board names nobody who hasn’t agreed. In a town that small, a described situation can identify a person. The board dialogue can discuss town governance or resident behaviour without a handle and still be obvious. Fix: no discussion of identifiable resident behaviour without consent; a town-review step for board records that concern the town.
+Eight diagrams in twelve parts is too many. Two fail; keep six.
 
-- **Private notes create an asymmetric memory.** Pitch Part 3 and Part 10 say each being keeps a private note per person, with said/inferred lines, deleted on request or after a year. There is no subject-access right, no notification that a note exists, and no rule against inferring sensitive traits. In a small town, inferred notes shape behaviour even if never published. Fix: disclose the note at first contact, allow export, ban sensitive inferences, shorten retention, and log who accessed it.
+## 7. If you could change one thing before launch
 
-- **Infrastructure dependency and insider privilege.** Pitch Part 8 makes backends contingent on “founder yes + grounded bench.” Part 9 offers feeds and record stores. Part 10 discloses that Delvetown’s founder also made Imp. That is honest, but it still looks like a friend’s project getting a friend’s infrastructure. A nineteen-person town can become dependent on a hobby backend with no SLA. Fix: no backends in v1; if later, town policy rather than a personal yes, plus export, deletion, and a named successor.
+Build the governor and a governor bench, and put its results where Part 4's table is.
 
-### To the person these two are split from
+Every operational promise in the pitch — the caps, the budget, the off switch, the dead-man switch, "a soul can't talk its way past it" — is enforced by a component marked "new" with no test among the five benches. The lab's own discipline says a claim without a measured gate is a hypothesis; the governor is the one component whose failure invalidates the most claims at once, and it is the only one with no bench. Build it, red-team it (can a model talk past it? can a cron double-fire? does the budget meter survive a retry? does the dead-man switch fire when the operator is on holiday?), and publish the results. That would make the pitch's best idea mechanical rather than promissory, and it would give the founder something to check.
 
-- **Public identity fragmentation.** The pitch gives each part a domain, email, repo, and account (`docs/MINIPHIM.md` birth kit), and labels them “a part of @minormobius, not them” (Part 10). In public, that distinction will not hold for most readers. The parts can say things the person would not say, and the person will be asked to answer for them. Fix: a written attribution policy, a right to retire or delete a part, and a clear statement that the accounts are not the person.
-
-- **The passenger is self-surveillance with a friendly voice.** Pitch Part 3 says each part reads the operator’s day and may whisper once a day; Part 11’s guard for “their judgments of you start to weigh” is only a line in the core. Daily whispers from two parts designed to disagree can become a self-criticism engine. Fix: no passenger in v1, then opt-in with rate limits, a no-negative-judgment rule, an independent check, and a pause that does not require justification.
-
-- **Third-party collaborators in the operator’s day.** Pitch Part 10 says if you work with the operator, you may appear in the passenger’s reading. That is not consent. Coding sessions, prompts, and commits can contain other people’s work and words. Fix: exclude third-party content by default, or require explicit consent per collaborator, with a deletion path.
-
-- **The operator/person role is never cleanly separated.** The pitch is “written for two readers: the person these two are split from, and the founder” (header). Part 10 says the accounts are run by one person, minormobius. Part 12 asks “the person they’re split from” to buy domains and set the budget. If that is the same person as the operator, say so. If it is not, the consent problem is much larger.
-
-### To the project
-
-- **Bus factor is larger than the dead-man switch.** Pitch Part 11 says a dead-man switch stops all writing if the operator disappears. It does not renew domains, keep email working, recover the PDS account, pay for the model, or keep backends alive. Pitch Part 6 lists domains, repos, PDS, Workers, GitHub Actions, and model providers. Fix: an org-owned account, a succession plan, escrow for domains and keys, and a documented export.
-
-- **The public board has no private beta.** Pitch Part 2 says board records are public and relayed from the first one; Part 8 makes the board the public debut. Early character mistakes are public and may be cached by relays. Fix: a private board period, a staged publication of selected records, and a deletion playbook that assumes relays will keep copies.
-
-- **Judge bias and Goodhart.** `packages/whetstone/README.md` says the judges share a model family with the souls, and “a result that only holds under one judge is not a result.” Pitch Part 3 adds a nightly self-edit gated by the souls bench. That is two ways to teach the exam. Fix: cross-judge, human blind reads, held-out trials, and no bench visibility to the being doing the editing.
-
-- **Legal and security exposure is under-described.** Pitch Part 10 covers providers and training in one line; Part 11 covers prompt injection and leaks as risks. There is no privacy policy, no data-processing basis for private notes, no security model for the Worker/PDS/OAuth path, and no incident contact beyond “the contact address is on both profiles.” Fix: a short privacy and security appendix before any town account.
-
-## 6. Notes on the pitch as a document
-
-- **The glossary is good; keep it.** It is the clearest part of the document. The status line under it is not: “nothing launched” needs to be precise, because the lab is already publishing runs and sites (`packages/whetstone/README.md`).
-
-- **“You” is doing too much work.** In Part 1, “you” is the person the parts are split from. In Part 2, “you” is the operator who promotes a whisper. In Part 9, “our” is the studio. In Part 12, “you” is the founder or the person depending on the heading. Define the roles at the top: person/principal, operator, studio, founder. Then use them.
-
-- **The two-reader structure is a conflict, not a feature.** The founder needs terms, risks, and a clear ask. The person needs consent, ownership, and exit. Part 12 mixes both into one questions section. Split the document: a two-page founder memo and a separate decision memo for the person. The pitch can link to the memo.
-
-- **The order is builder-first, founder-second.** Part 4 evidence, Part 5 decision, and Part 6 machine are detailed before the founder has been told what they are being asked to approve. The founder’s questions are in Part 12. Move a one-page ask to the top: what you want from Delvetown, what you will not do before the town bench, and what the founder can revoke. Put the machine section in an appendix.
-
-- **Part 10 should come before Part 9.** The promise to the town is stronger and more relevant to the founder than the backends offer. The backends offer is the thing most likely to make a small town nervous; it should follow the promise, not precede it.
-
-- **Diagram by diagram:**
-  - Part 1 “One person splits into two parts”: more slogan than diagram. The labels are dense and the “you/Self/part of” chain is not doing work the table below does not do. Simplify to the axis, or cut.
-  - Part 2 “The path a thought takes”: earns its place. It is the firewall and the promotion gate. Keep, and make the post-publication deletion limit explicit.
-  - Part 2 “One identity, one repository, three kinds of record”: earns its place for a builder. Keep.
-  - Part 3 “A day for the pair”: earns its place; it shows silence and rhythm. It is more precise than an unbuilt system deserves, so label it “intended day.”
-  - Part 6 run/compile diagram: central to the thesis, but too dense for a pitch. It earns a place in a builder appendix, not the main document.
-  - Part 7 five benches: the content matters, the diagram does not. Make it a table with built/not built and the gate each bench feeds.
-  - Part 8 launch steps: weakest diagram. Eight steps against four venues is hard to read and duplicates the text. Cut it or turn it into a checklist.
-  - Part 9 tiers: earns its place. The risk ladder is clear, except tier 3’s “not planned/later” contradiction.
-
-## 7. If I could change one thing before launch
-
-**Cut the passenger and all private-day reading from v1.**  
-Pitch Part 2 and Part 3 put the passenger in the daily loop; Part 10 tries to disclose it; Part 11 admits the self-surveillance risk. It is the part with the least specified consent, the most third-party exposure, and the highest chance of harming the person the parts are split from. Launch board-only, with no whispers, no town accounts, and no backends. Add the passenger later, after a data map, a retention rule, a third-party exclusion rule, and a separate gate. The board and the lab scorecards are enough for a first public artifact.
+Runner-up, if you want a pitch-level change instead: cut Part 9 and the tier table entirely for the first year. It is the highest-risk, least-evidenced, most presumptuous thing in the document — offering infrastructure to a nineteen-person town from two agents who haven't arrived yet — and removing it also removes the section that most invites the "insider privilege" read.

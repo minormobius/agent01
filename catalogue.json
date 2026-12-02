@@ -5764,7 +5764,7 @@
       "t": "2026-10-26",
       "b": "2026-10-24",
       "surface": "four",
-      "d": "A universe with four dimensions of space, worked out. Its light (Lumen⁴, and IRIS⁴'s rainbow you walk under), its atoms, periodic table and molecules (ATOM⁴, the official position, in sixteen chapters), and which molecule would be its water, computed with solvers written for any dimension and checked first on our own world. Papers to follow, the first a periodic table for four dimensions.",
+      "d": "A universe with four dimensions of space, worked out, in two halves. The model: paper 1, a periodic table for four dimensions, which is the front door; ATOM⁴, the official position, in seventeen chapters; the 140-element table; the methods, and the solvers released under the MIT licence. Then the widgets for making sense of it, grouped by what they teach (charges, light and atoms; moving through four dimensions; shapes; soft matter and life), whether they live here, on kata or in the arcade.",
       "tags": [
         "canvas",
         "math",
@@ -5973,23 +5973,7 @@
       "b": "2026-10-26",
       "p": "four",
       "surface": "four",
-      "d": "The periodic table of four dimensions, big: all 78 elements as ATOM⁴'s solver finds them, in rows of 2, 10, 10, 28 and 28. The 54 that do what one of ours does take its name with the first letter moved on (iydrogen, darbon, pxygen, oitrogen). The 24 that do nothing ours does are marked new, among them the two either side of darbon, where our carbon alone sits in both places. Our own table sits beside it, linked both ways, with each element's configuration, ionization, size, hydride and electron cloud.",
-      "tags": [
-        "canvas",
-        "math"
-      ]
-    },
-    {
-      "n": "four-start",
-      "u": "https://four.mino.mobi/start/",
-      "c": "data",
-      "k": 2,
-      "a": "hot",
-      "t": "2026-10-26",
-      "b": "2026-10-26",
-      "p": "four",
-      "surface": "four",
-      "d": "Where we are, for anyone arriving cold: a universe with four dimensions of space in eleven steps, each with a toy and a tag (a choice, follows, computed, open). Squeeze an electron and watch 4D lose its atoms, pin the force and get them back, see the hill inside a charged shell that ends Faraday cages, fill the electron boxes element by element in both worlds, and count gas atoms hitting a wall in 2, 3 and 4 dimensions until PV = NkT comes out.",
+      "d": "The periodic table of four dimensions, big: all 140 elements as ATOM⁴'s solver finds them, in rows of 2, 10, 10, 28, 28 and 60. The 88 that do what one of ours does take its name with the first letter moved on (iydrogen, darbon, pxygen, oitrogen). The 52 that do nothing ours does are marked new, among them the two either side of darbon, where our carbon alone sits in both places. Our own table sits beside it, linked both ways, with each element's configuration, ionization, size, hydride and electron cloud.",
       "tags": [
         "canvas",
         "math"
@@ -6041,6 +6025,149 @@
       "tags": [
         "generative",
         "animation",
+        "math"
+      ]
+    },
+    {
+      "n": "four-fusion",
+      "u": "https://four.mino.mobi/fusion/",
+      "c": "data",
+      "k": 2,
+      "a": "warm",
+      "t": "2026-11-12",
+      "b": "2026-11-12",
+      "p": "four",
+      "surface": "four",
+      "d": "How our stars burn, stage by stage, as cartoon nuclei that react in the order and proportions the real reaction rates give: the Sun's proton–proton chains, the CNO cycle, helium burning through the Hoyle state, then carbon, neon, oxygen and silicon burning to nickel-56. A reaction network on 149 REACLIB rates runs each stage from the last one's ash; the chart of nuclides shows where matter is flowing, and a primer shows why fusion is hard at all: the Coulomb barrier, tunnelling and the Gamow window. Our world first, as the anchor; then switch the world to four dimensions and watch its stages: hydrogen at the Sun's pace, helium with no Hoyle state, and ceryllium.",
+      "tags": [
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "four-nuclide-chart",
+      "u": "https://four.mino.mobi/fusion/chart/",
+      "c": "data",
+      "k": 2,
+      "a": "warm",
+      "t": "2026-11-12",
+      "b": "2026-11-12",
+      "p": "four",
+      "surface": "four",
+      "d": "The chart of nuclei through a heavy star's whole burning life: every nucleus of a REACLIB reaction network by its neutrons and protons, brighter the more there is, with the flows of matter as arrows. Scrub from the Sun's hydrogen to silicon burning and watch the flow climb the N = Z diagonal to nickel-56; tap any nucleus for what makes it and what destroys it at that moment, and its abundance across every stage.",
+      "tags": [
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "four-strong",
+      "u": "https://four.mino.mobi/strong/",
+      "c": "data",
+      "k": 2,
+      "a": "warm",
+      "t": "2026-11-11",
+      "b": "2026-11-11",
+      "p": "four",
+      "surface": "four",
+      "d": "Turn up the strong force in a four-dimensional universe and see what it decides. Our own strength doesn't hold a deuteron there, so it is a choice, across a window from where the deuteron first binds to where two protons would bind on their own. Slide it and watch the deuteron's binding cross the two thresholds that matter (0.78 and 1.80 MeV), the first step of hydrogen burning go from impossible to ten million times faster, and a Sun-like star's core change from burning to oitrogen and pxygen at 15 million kelvin to stopping at helium near 2 million. Every number is computed from the same nucleon force, and the full chain is run at nine strengths, at the Sun's pace (the zero-age convention): past helium only up to about s = 1.55. Aged as real stars, cores climb past helium a little further, to s = 1.65.",
+      "tags": [
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "four-star",
+      "u": "https://four.mino.mobi/star/",
+      "c": "data",
+      "k": 2,
+      "a": "warm",
+      "t": "2026-11-15",
+      "b": "2026-11-15",
+      "p": "four",
+      "surface": "four",
+      "d": "Cut a star open, ours or four-dimensional: the classic cutaway with an eighth of the ball taken out, every layer at the radius its computed model puts it. See where the light is made, which layers convect and which stay still, and the surface in the colour its blackbody would have in its own world. Slide the mass along a main sequence; in four dimensions set gravity and the strong force too, and move the slice through the fourth direction, where the cut is one of sixteen orthants. Our Sun-like stars stir their outer layers; the four-dimensional ones don't.",
+      "tags": [
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "four-compare",
+      "u": "https://four.mino.mobi/compare/",
+      "c": "data",
+      "k": 2,
+      "a": "warm",
+      "t": "2026-11-29",
+      "b": "2026-11-29",
+      "p": "four",
+      "surface": "four",
+      "d": "Our world and the four-dimensional one side by side. A histogram by nuclear charge of what a galaxy's gas is made of: our Sun above, a galaxy of the first 4D stars below, which near our nuclear strength make almost nothing but a narrow band of very heavy elements, 116–122. Then a table of how the two worlds differ, from the number of dimensions through each of the four forces to where their stars stop making elements, each line marked computed, chosen, carried or open.",
+      "tags": [
+        "svg",
+        "math"
+      ]
+    },
+    {
+      "n": "four-abundance",
+      "u": "https://four.mino.mobi/abundance/",
+      "c": "data",
+      "k": 2,
+      "a": "warm",
+      "t": "2026-11-22",
+      "b": "2026-11-22",
+      "p": "four",
+      "surface": "four",
+      "d": "What the first stars of a four-dimensional universe give back, element by element, set on both periodic tables beside our Sun's metals (Asplund et al. 2009). Each 4D element sits where its counterpart sits in ours. Our Sun's metals are three-quarters our second row, oxygen and carbon above all; near our nuclear strength the first 4D stars put almost nothing there: their exploding cores burn to equilibrium, which in four dimensions lies far up the table, a band of elements 116–122 after decay. Set the strong force's strength and how much a star's core grows, and see what moves.",
+      "tags": [
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "four-plasma",
+      "u": "https://four.mino.mobi/plasma/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-03",
+      "b": "2026-11-03",
+      "p": "four",
+      "surface": "four",
+      "d": "Magnetic fields in plasma, in four dimensions. Set a field's six numbers and watch it turn out to be two perpendicular planes turning at two rates, its left and right halves as arrows; then follow a parcel of gas through a swirling, squeezing flow and see the field grow a hundredfold while F∧F/ρ, a quantity our world doesn't have, stays put. Why magnetic helicity has nowhere to live in 4D.",
+      "tags": [
+        "canvas",
+        "math"
+      ]
+    },
+    {
+      "n": "four-drift",
+      "u": "https://four.mino.mobi/drift/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-03",
+      "b": "2026-11-03",
+      "p": "four",
+      "surface": "four",
+      "d": "Drift golf: putt a charged ball through four-dimensional magnetic fields. You can only push it, and the field turns every push sideways by its two planes' stiffness: ride a one-plane highway, cross a slant that tips the ball off the green into z and w, and sink seven holes in par.",
+      "tags": [
+        "canvas",
+        "game"
+      ]
+    },
+    {
+      "n": "four-papers",
+      "u": "https://four.mino.mobi/papers/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-11-04",
+      "b": "2026-11-04",
+      "p": "four",
+      "surface": "four",
+      "d": "How a physics paper gets made, in the open: paper 1, a periodic table for four dimensions, from solver to bake to data. Its seven claims are recomputed from the baked table on every build, and a test fails the build if one stops holding. 21 references, each marked by how far it's been checked (Crossref corrected four). A reproduction anyone can run gets the same numbers to the last digit. Plus a journal of what happened and what's still to do before a word of prose. Paper 2, on the nuclear and gravitational laws and what four-dimensional stars make, is drafted beside it.",
+      "tags": [
         "math"
       ]
     }
@@ -6800,6 +6927,11 @@
       "glob": "games/cheshire",
       "kind": "pending",
       "reason": "Project Cheshire's cat lab: the 4D cat on its own, before the game is built round it"
+    },
+    {
+      "glob": "four/papers/p1/widgets",
+      "kind": "content",
+      "reason": "paper 1's companion widgets (screening on and off, a neutral atom's far pull) inside four.mino.mobi, linked from the paper"
     }
   ],
   "$notListed": "Reachable endpoints deliberately kept off the landing page. kind=internal: build output or source dirs. kind=content: real pages inside an already-listed site. kind=pending: a genuine sub-site that is not catalogued yet — the backlog, printed by `node scripts/catalogue-coverage.mjs --pending`. Rules are first-match-wins, and a rule matching nothing fails the gate.",

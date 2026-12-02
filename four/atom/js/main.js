@@ -3,7 +3,7 @@
    periodic table is baked into ./table.js by tools/bake.mjs, since solving 114 atoms takes minutes. */
 import { hydrogen, orbitals, k4 } from "./atom.js";
 import * as F from "./fields.js";
-import { TABLE, RPLOT, SHELL_COUNTERFACTUAL } from "./table.js";
+import { TABLE, RPLOT, SHELL_COUNTERFACTUAL } from "./tablec.js";
 import { lineColour, colourOf, planck } from "../../lumen/js/optics.js";
 import { fineSplit, harmonicDim } from "./turning.js";
 import * as MG from "./magnet.js";
@@ -72,9 +72,9 @@ const range = (a, b, n, log = false) => Array.from({ length: n }, (_, i) => (log
 /* the motion chapter's magnetic atoms: unpaired electrons by element, Hund's first rule on the solver's configurations */
 function drawMagnet() {
   const pts = (d) => TABLE[d].map((a) => [a.Z, MG.unpaired(a, d)]);
-  chart($("cMagnet"), { key: "kMagnet", x: [0, 78], y: [0, 11], xl: "atomic number Z", yl: "unpaired electrons", series: [
+  chart($("cMagnet"), { key: "kMagnet", x: [0, TABLE[4].length], y: [0, 11], xl: "atomic number Z", yl: "unpaired electrons", series: [
     { pts: pts(3), c: C3, w: 1.5, label: "ours (to Z = 36)" }, { pts: pts(3), c: C3, dots: true },
-    { pts: pts(4), c: C4, w: 1.5, label: "4D (to Z = 78)" }, { pts: pts(4), c: C4, dots: true }] });
+    { pts: pts(4), c: C4, w: 1.5, label: `4D (to Z = ${TABLE[4].length})` }, { pts: pts(4), c: C4, dots: true }] });
 }
 /* ------------------------------------------------------------- 1 · no ground state under 1/r² */
 function drawPin() {
@@ -129,7 +129,7 @@ function drawSpec() {
 let dim = 4, sel = { 3: 6, 4: 7 };
 function drawTable() {
   const { W, rows, cells } = layout(TABLE, dim), pt = $("pt");
-  const cw = W > 20 ? 26 : 30; pt.style.setProperty("--cw", cw + "px");
+  const cw = W > 28 ? 22 : W > 20 ? 26 : 30; pt.style.setProperty("--cw", cw + "px");
   pt.style.gridTemplateColumns = `18px repeat(${W}, ${cw}px)`; pt.innerHTML = "";
   for (let r = 0; r < rows; r++) { const lab = document.createElement("div"); lab.className = "lab"; lab.textContent = r + 1; lab.style.gridRow = r + 1; lab.style.gridColumn = 1; pt.appendChild(lab); }
   for (const c of cells) {
@@ -142,7 +142,7 @@ function drawTable() {
     b.onclick = () => { sel[dim] = el.Z; drawTable(); };
     pt.appendChild(b);
   }
-  const lg = [["s", "#2b1d38", "s block"], ["p", "#13283a", "p block"], ["d", "#1d3022", "d block"]];
+  const lg = [["s", "#2b1d38", "s block"], ["p", "#13283a", "p block"], ["d", "#1d3022", "d block"], ...(cells.some((c) => c.block === "f") ? [["f", "#3a2a14", "f block (row 6's, drawn below)"]] : [])];
   $("ptLegend").innerHTML = lg.map(([, c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join("") + `<span><i style="box-shadow: inset 0 0 0 1px #6fe0ff88"></i>noble gas</span>` + (dim === 3 ? `<span><i style="background:${BAD};border-radius:50%"></i>the solver disagrees with reality</span>` : "");
   drawDetail(cells.find((c) => c.el.Z === sel[dim]));
 }
@@ -193,13 +193,13 @@ function drawRoutes() {
   const a = F.propagatorPower(1, 4), delta = F.scalingDim(a, 4), floor = F.unitarityFloor(4), m = F.nonlinearExponent(4);
   const R = [
     ["1 · Keep it local and relativistic", "A local, linear, relativistic field equation for a massless field has 1/k² (□A = J). That gives 1/r² in 4D, full stop. Higher powers of □ (fourth-order equations) give 1/k⁴: a logarithm in 4D, not 1/r.", "Impossible. 1/k³ isn't a whole number of derivatives."],
-    ["2 · Keep relativity, give up locality: □^(3/2)", `Use the operator □^(3/2), a fractional power, which acts across a distance. The static potential is 1/r. The coupling becomes dimensionless, like our fine-structure constant. But positive probabilities require the propagator to be a positive sum of particles' 1/(p² + m²), and no such sum is more singular than 1/p². Equivalently the field's scaling dimension is <b>${delta}</b>, below the unitarity bound of <b>${floor}</b>.`, "Ghosts: states of negative probability. Light has no photon, only a continuum (an 'unparticle')."],
-    ["3 · Keep locality in time, give up relativity: a strange vacuum", "Keep Maxwell's equations but give empty space a permittivity that grows with wavenumber, ε(k) = ε₀ ℓ k. Statics: 1/(ℓ k³), which is 1/r. A new fundamental length ℓ appears.", `Light disperses like deep-water waves, ω = c√(k/ℓ). Long waves outrun short ones without limit, so there's no speed of light and no relativity.`],
+    ["2 · Keep relativity, give up locality: the wave operator to the power 3/2", `Raise Maxwell's wave operator, k² − ω²/c² in Fourier space, to the power 3/2. A fractional power acts across a distance. The static potential is 1/r. The coupling becomes dimensionless, like our fine-structure constant. But positive probabilities require the propagator to be a positive sum of particles' 1/(p² + m²), and no such sum is more singular than 1/p². Equivalently the field's scaling dimension is <b>${delta}</b>, below the unitarity bound of <b>${floor}</b>.`, "Ghosts: states of negative probability. Light has no photon, only a continuum (an 'unparticle')."],
+    ["3 · Keep locality in time, give up relativity: a strange vacuum (the route we take)", "Keep Maxwell's equations but give empty space a permittivity that grows with wavenumber, ε(k) = ε₀ ℓ k. Statics: 1/(ℓ k³), which is 1/r. A new fundamental length ℓ appears. The permittivity fixes the statics; the vacuum's magnetic response is still free, and it decides how light travels.", `With the permeability left at μ₀, light disperses like deep-water waves, ω = c√(k/ℓ). Long waves outrun short ones without limit, so there's no speed of light and no relativity. That is the flaw the lens vacuum, below, removes.`],
     ["4 · Keep everything but superposition: a nonlinear vacuum", `Make Gauss's law nonlinear, ∇·(|E|^(m−2) E) = ρ, as some modified gravity theories do. m = ${m} gives a 1/r potential in 4D.`, "Fields of two charges don't add. Light doesn't pass through light, and the solver above (which adds clouds) would be wrong too."],
     ["5 · Keep all four, make the fourth dimension small", "A compact fourth dimension of circumference ℓ (below). Far from a charge the field has filled it and falls as 1/r.", "Then atoms bigger than ℓ are 3D atoms. It's how our world could hide extra dimensions. It doesn't give 4D chemistry."],
-    ["6 · Ours: the lens vacuum", `Route 3, finished. Give the vacuum both ε(k) = ε₀ ℓ k <b>and</b> μ(k) = μ₀ / ℓk. Then the fields D/ε₀ and μ₀H obey Maxwell's equations in empty 4D space exactly: that's light, and it's Lumen⁴'s light, at speed c at every wavelength. What pushes a charge is that light seen through a lens, E = (D/ε₀)/ℓk, which blurs it across space with a 1/r³ kernel. Statics: 1/(ℓ k³), the pinned 1/r. The energy is never negative, so there are no ghosts, and fields still add.`, "relativity, for electromagnetism. The lens acts across all of space at once, so there's an absolute now: a charge feels another's change instantly, a little, everywhere. One length, ℓ, sets the strength."],
+    ["Route 3, as this universe has it: the lens vacuum", `Four routes fail outright, so we take route 3 and remove its flaw. The permeability is free, so choose μ(k) = μ₀ / ℓk alongside ε(k) = ε₀ ℓ k. Then the fields D/ε₀ and μ₀H obey Maxwell's equations in empty 4D space exactly: that's light, and it's Lumen⁴'s light, at speed c at every wavelength. What pushes a charge is that light seen through a lens, E = (D/ε₀)/ℓk, which blurs it across space with a 1/r³ kernel. Statics: 1/(ℓ k³), the pinned 1/r. The energy is never negative, so there are no ghosts, and fields still add.`, "relativity, for electromagnetism. The lens acts across all of space at once, so there's an absolute now: a charge feels another's change instantly, a little, everywhere. One length, ℓ, sets the strength."],
   ];
-  $("routes").innerHTML = R.map(([t, p, c], i) => `<div class="route${i === 5 ? " chosen" : ""}"><h5>${t}</h5><p>${p}</p><p class="cost">${i === 5 ? "we pay" : "costs"}: ${c}</p></div>`).join("");
+  $("routes").innerHTML = R.map(([t, p, c], i) => `<div class="route${i === 5 ? " chosen" : ""}"><h5>${t}</h5><p>${p}</p><p class="cost">${i === 5 ? "we pay" : i === 2 ? "as it stands" : "costs"}: ${c}</p></div>`).join("");
 }
 function drawShell() {
   const ss = range(0.001, 3, 400);
@@ -431,6 +431,30 @@ function drawNebula() {
 }
 if ($("cNebula")) import("./nebuladata.js").then(({ NEBULA }) => { NEB = NEBULA; drawNebula(); import("./nebulaviz.js").then((m) => m.buildNebula(NEBULA)); });
 
+/* the stars chapter's main sequence (js/mainseqdata.js, from js/mainseq.js): ours, and 4D at three strengths of gravity
+   (G an ordered quantity, so one ice hue stepped light to dark as G falls; proton + proton at 1 fm, free–free at its
+   classical value), each curve labelled */
+let MSQ = null;
+const MSQ_C = { "1e-14": "#e2f8ff", "1e-20": "#4cc6e8", "1e-26": "#1f7896" }, lg10 = Math.log10;
+function drawMainSeq() {
+  if (!MSQ) return;
+  const runs = Object.keys(MSQ_C).map((g) => ({ g, run: MSQ.runs.find((r) => r.Grel === +g && r.rnp === 1 && (r.ff ?? 0) === 1) })).filter((x) => x.run), ours = MSQ.ours;
+  const all = [...ours, ...runs.flatMap((x) => x.run.rows)], T = [Math.min(...all.map((r) => r.Teff)) * 0.8, Math.max(...all.map((r) => r.Teff)) * 1.2];
+  // a label at a curve's end (right-aligned) or start (left-aligned), just above it
+  const lab = (o, pts, text, c, start) => { const g = $(o.id).getContext("2d"), [x, y] = start ? pts[0] : pts.at(-1); g.font = "11px ui-monospace, Menlo, monospace"; g.fillStyle = c; g.textAlign = start ? "left" : "right"; g.textBaseline = "bottom"; g.fillText(text, o.X(x) + (start ? 4 : -4), o.Y(y) - 3); };
+  const gname = (g) => `G 10${String(Math.log10(+g)).replace("-", "⁻").replace(/\d/g, (d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d])}`;
+  for (const [id, key, yl, val, yr, extra] of [["cMainSeq", "kMainSeq", "log₁₀ brightness (W)", (r) => lg10(r.L), null, null], ["cMainLife", "kMainLife", "log₁₀ lifetime (years)", (r) => lg10(r.life), null, 10]]) {
+    if (!$(id)) continue;
+    const series = [{ pts: ours.map((r) => [r.Teff, val(r)]), c: C3, label: "ours, 0.5–30 M☉" }, ...runs.map((x) => ({ pts: x.run.rows.map((r) => [r.Teff, val(r)]), c: MSQ_C[x.g], label: `4D, ${gname(x.g)} × ours` }))];
+    if (extra) series.push({ pts: [[T[0], extra], [T[1], extra]], c: DIM, dash: [4, 4], label: "our Sun's life" });
+    const ys = series.flatMap((s) => s.pts.map((p) => p[1])), y = yr || [Math.floor(Math.min(...ys)) - 1, Math.ceil(Math.max(...ys)) + 1];
+    const o = chart($(id), { key, x: T, logx: true, y, xl: "surface temperature (K)", yl, series }); o.id = id;
+    // on the lifetime chart the curves cross our Sun's line near their hot ends, so the cooler ones are labelled at their start
+    lab(o, series[0].pts, "ours", C3, !!extra); for (const [k, x] of runs.entries()) lab(o, series[k + 1].pts, gname(x.g), MSQ_C[x.g], !!extra && x.g !== "1e-14");
+  }
+}
+if ($("cMainSeq")) import("./mainseqdata.js").then(({ MAINSEQ }) => { MSQ = MAINSEQ; drawMainSeq(); });
+
 /* the force chapter: atoms don't collapse, their energies grow as Thomas–Fermi's Z^(5/2) in 4D, Z^(7/3) in 3D */
 function energySlope(d, a, b) {
   const xs = [], ys = []; for (const el of TABLE[d]) if (el.Z >= a && el.Z <= b) { xs.push(Math.log(el.Z)); ys.push(Math.log(-el.E)); }
@@ -441,7 +465,7 @@ function drawScaling() { $("rScaling").innerHTML = `The solver's total energies,
 
 /* ------------------------------------------------------------- wiring: each chapter draws what it has */
 if ($("dimSel")) $("dimSel").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; dim = +b.dataset.d; for (const x of $("dimSel").children) x.classList.toggle("on", x === b); drawTable(); });
-const DRAW = [["cGeoSpread", drawGeometry], ["cPin", drawPin], ["cLevels", drawLevels], ["cSpec", drawSpec], ["pt", drawTable], ["cIon", drawTrends], ["chemText", drawChem], ["routes", drawRoutes], ["cShell", drawShell], ["cScreen", drawScreen], ["cCompact", drawCompact], ["skies", drawSky], ["fineTab", drawFine], ["nobleForces", drawForces], ["wellTab", drawWells], ["rScaling", drawScaling], ["dispTab", drawDisp], ["xaterTab", drawXater], ["censusTab", drawCensus], ["cGasSpeeds", drawGasSpeeds], ["cGasB2", drawGasB2], ["cGasFar", drawGasFar], ["cGasFridge", drawGasFridge], ["gasTab", drawGasTab], ["cCoexist", drawCoexist], ["cStarProfile", drawStars], ["cOrbitNudge", drawOrbitNudge], ["cOrbitTurn", drawOrbitTurn], ["cNebula", drawNebula], ["cMagnet", drawMagnet]];
+const DRAW = [["cGeoSpread", drawGeometry], ["cPin", drawPin], ["cLevels", drawLevels], ["cSpec", drawSpec], ["pt", drawTable], ["cIon", drawTrends], ["chemText", drawChem], ["routes", drawRoutes], ["cShell", drawShell], ["cScreen", drawScreen], ["cCompact", drawCompact], ["skies", drawSky], ["fineTab", drawFine], ["nobleForces", drawForces], ["wellTab", drawWells], ["rScaling", drawScaling], ["dispTab", drawDisp], ["xaterTab", drawXater], ["censusTab", drawCensus], ["cGasSpeeds", drawGasSpeeds], ["cGasB2", drawGasB2], ["cGasFar", drawGasFar], ["cGasFridge", drawGasFridge], ["gasTab", drawGasTab], ["cCoexist", drawCoexist], ["cStarProfile", drawStars], ["cOrbitNudge", drawOrbitNudge], ["cOrbitTurn", drawOrbitTurn], ["cNebula", drawNebula], ["cMainSeq", drawMainSeq], ["cMagnet", drawMagnet]];
 function drawAll() { for (const [id, f] of DRAW) if ($(id)) f(); }
 let rt = 0; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { drawAll(); [...tiles, ...turnTiles].forEach((t) => t.draw()); }, 120); });
 /* links into the old one-page version land on the chapter that holds them now */
