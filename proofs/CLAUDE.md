@@ -14,8 +14,8 @@ that have something real to recompute. Repo-wide rules are in
 | Surface | `proofs` |
 | Dir | `proofs/` |
 | Endpoint | `proofs.mino.mobi`, a **plain route** (no custom-domain slot) |
-| Worker | `proofs`, thin assets Worker: no script, no bindings, no secrets |
-| Owning branch | `claude/3d-einstein-tile-math-n4t93d` (also owns `math`) |
+| Worker | `proofs`: static assets plus `worker.js`, which adds one endpoint, `POST /api/ask` (Gemini first, then Workers AI: `AI` binding, `ASK_LIMIT` rate limit). One secret, `GEMINI_API_KEY`, which is optional. No storage |
+| Owning branch | `claude/brave-allen-3un2fh` (taken over 2026-11-21 for `/riemann/`; `math` stays on `claude/3d-einstein-tile-math-n4t93d`) |
 | Deploy | `.github/workflows/deploy-proofs.yml`: route DNS, then `wrangler deploy`, then fail unless the host serves |
 
 ## Files
@@ -28,6 +28,7 @@ that have something real to recompute. Repo-wide rules are in
 | `assessment.json` | the editorial layer: tier, effort, page idea, related site pages, built `page` | hand (seeded by model readers) |
 | `build.mjs` | joins the release with `assessment.json` | hand |
 | `crossing/`, `hadamard/`, `seymour/`, `catalan/`, `mub/`, `petty/`, `ramsey/`, `sidorenko/` | the built pages (families 165, 179, 173, 005, 266, 088, 189, 161), one section each below | hand |
+| `riemann/` | the Riemann hypothesis page. It is **not** a release family; the landing links it by hand above the built pages | hand (+ generated `zeros.js`, `audit.json`) |
 | `.assetsignore` | keeps `CLAUDE.md`, `build.mjs`, `assessment.json` and `wrangler.jsonc` off the web | hand |
 
 ## Rebuilding the data
@@ -409,3 +410,211 @@ page quotes `faces` and `main` verbatim, and `FACES` is the Lean list.
 - **The drawing** is a Tutte embedding with outer face 19, reweighted 4
   rounds by edge length. Any positive weights stay crossing-free, and the
   selftest checks it.
+
+## `/riemann/`: the Riemann hypothesis, and the November 2026 claim
+
+```bash
+node proofs/riemann/riemann.selftest.mjs           # ~2 s, 3756 checks
+node proofs/riemann/riemann.selftest.mjs --write   # rewrites zeros.js
+node proofs/riemann/audit.mjs --src <lean dir> --write   # rewrites audit.json
+```
+
+This is not a family of the openai/math release. It was built after a claimed
+proof of RH and GRH (alpo.ge/remark.pdf, 2026-11-20, "working with Claude")
+went round Bluesky. It explains RH, computes it, gives a history of attempts,
+and states plainly what has been checked about the claim. The landing links
+it with a hand-written card above the built pages, because `build.mjs` only
+knows release families. Family 003 (quasi-RH, Re s > 7/8) is its nearest
+relative and is cross-linked.
+
+- **The engine is `riemann/riemann.js`**, imported by the page and the
+  selftest. ζ uses Euler–Maclaurin with 20 Bernoulli terms, and N is chosen
+  so |s + 40| ≤ πN, so every term shrinks about 4×. Below Re s = −½ it goes
+  through the functional equation. θ comes from complex log Γ (Stirling
+  after shifting Re z ≥ 12) with principal logs, which makes θ continuous
+  rather than wrapped. Z(t) = Re(e^{iθ} ζ(½+it)).
+- **The selftest is independent where it can be.** It checks known values
+  (ζ(2), ζ(3), ζ(½), ζ(−1), trivial zeros), the functional equation at 40
+  random points, θ against its asymptotic series, Im(e^{iθ}ζ) = 0 along the
+  line, the first ten zeros against Odlyzko to 1e-9, N(100) = 29 and
+  N(1000) = 649, and the count against θ(T)/π + 1 at every gap. It also
+  checks that `zeros.js` is byte-for-byte what the engine finds. Zeros come
+  from sign changes at step 0.05, refined by bisection. The step is well
+  under the closest pair below 1000, and a miss would show as 648.
+- **The explicit formula** uses the ψ₀ convention (half the jump at a prime
+  power). With 649 zeros the mean error on [10, 100] is about 0.06.
+- **The classical zero-free region** is drawn with the shape σ > 1 − 1/(R log t)
+  and R = 5.558691 (Mossinghoff–Trudgian–Yang). The 7/8 band is family
+  003's *claim*, drawn in the claim colour.
+- **`audit.json` is a static read of the claim's Lean archive** (14 parts,
+  about 240 MB compressed and 1.4 GB unpacked: 175,187 files and 17.4M lines,
+  Lean v4.33.1, Mathlib pinned). `audit.mjs` reads text only. Nothing from
+  the archive was built or run; it is third-party, so keep it that way. The
+  archive is **not** vendored. Findings: `Main.lean` proves
+  `riemannHypothesis : RiemannHypothesis` (Mathlib's definition) plus four
+  GRH statements in `Statements.lean`, which imports only Mathlib. There are
+  zero `axiom`, `sorry`, `admit`, `native_decide`, `implemented_by`,
+  `extern`, `opaque` or `unsafe` uses. Custom tactics (`kexactB`, `kcopy`)
+  and an `addDecl`-based copier exist, but they all pass terms to the
+  kernel. The `run_cmd` lines only edit a library-suggestion deny list.
+- **The page must keep saying "unverified"** until someone reports a build
+  with `#print axioms` and an independent replay. Once that happens, update
+  the 2026 tab, the timeline's last entry and the tagline together. Do not
+  add RH to `/conjectures/` as solved before it is accepted.
+
+### `/riemann/learn/`: the deck
+
+A phone-shaped deck of 20 slides. Each slide is a live widget (`mount(el, ctx)`
+in the `SLIDES` array) with a notes sheet over it. The sheet peeks with a
+title, a caption, an optional **predict** card (commit to an answer, then the
+reveal) and a **do** task (`ctx.done()` ticks it). Drag or tap the handle to
+open the lecture notes. Swiping sideways on the sheet or using ← → turns the
+page; the widget area is left alone so sliders keep their gestures. `#n` deep-links
+a slide. Progress, predictions and quiz answers stay in localStorage
+(`riemann-learn-v1`, every access in try/catch).
+
+- **One engine.** The deck imports `../riemann.js` and `../zeros.js` and
+  computes nothing of its own beyond a sieve to 10⁶ (prefix counts) and
+  plotting. The selftest also covers what only the deck uses: `li` (Ramanujan
+  series, held to li(10⁶)), π(10⁶) = 78498, unfolded gaps (mean 1, < 3% below
+  0.2), the Wigner surmise, and `ecCount` (Legendre symbols against brute force
+  for p < 60, Hasse on every sampled curve to 200, and y² = x³ − x having
+  p + 1 points for p ≡ 3 mod 4).
+- **The ζ map** (slide 5) draws the Re ζ = 0 and Im ζ = 0 curves as
+  sign-change pixels on a grid at 1.5 px per cell. Zeros are where they cross.
+  A plain |ζ| heatmap was tried first and failed: the plane is drawn
+  anisotropically (3 units of σ against 35 of t), so holes smear into
+  horizontal bands.
+- **Slide 12's crossover** is `offLineCrossover(β)` in the engine. With
+  L = ln x it is the larger root of (β − ½)L = ln L, found by bisection. It is
+  `null` for β ≥ ½ + 1/e ≈ 0.868, where x^β is already bigger at every x. An
+  earlier fixed-point iteration ran to ln of a negative there and drew NaN;
+  autopilot's sweep to β = 0.9 found it.
+- **Slide 13's σ = 1 bar** is drawn at x itself and labelled o(x). There is no
+  fudge constant; the de la Vallée Poussin saving depends on an unspecified c.
+- The last content slide reads `../audit.json`, so the deck and the reference
+  page always agree about the 2026 claim.
+- **Slides 16–18 explain the 2026 argument's shape, not its truth.** They are
+  drawn from the 43-page exposition (Ye Yu with Gemini, from
+  `lsernau/grh-lean`; unendorsed by its credited authors). Slide 16 shows
+  that one zero off the line is a wave that swings both ways, so a one-sided
+  bound suffices (`offLineWave`, `ceilingBreach`). Slide 17 is Behrend's set
+  with no three terms in progression (`behrendSpheres`, `behrendSet`,
+  `has3AP`; every sphere is brute-force checked in the selftest). Slide 18 is
+  the product formula (`placesOf`). The reference page's 2026 tab carries the
+  four-layer map. **The site explains what was done; it does not try to
+  verify it** (owner, 2026-11-28). Keep "unverified" everywhere until someone
+  else reports a build.
+
+**The format has laws: [`riemann/learn/LAWS.md`](riemann/learn/LAWS.md).** Read
+them before adding a slide or starting another deck. The machine-checkable ones
+are enforced by:
+
+```bash
+node proofs/riemann/learn/browser.selftest.mjs   # ~33 s, 300 checks, real Chromium at 390 px
+```
+
+It walks every slide. For every chart it sweeps the pointer diagonally,
+requiring a tooltip and different points, then checks that the keyboard steps
+the cursor and does not turn the page. It also cycles the theme toggle (the
+background and the chart strokes must change, and the choice must survive a
+reload), checks the sheet's peek height and the absence of horizontal scroll,
+and requires zero console errors in both themes. It serves `proofs/riemann/`
+itself on a random port. Preflight runs it as a slow selftest whenever
+`proofs/riemann/learn/` changes. Without Playwright it skips with exit 0.
+
+- **`learn/kit.js` holds the format's shared parts**: `frame`/`axes`/`path`,
+  `cursor()` (law 3), `tip()` and `theme` (law 4). `cursor(svg, f, series,
+  {snap: 'x'|'y'|'xy'})` must be called after every redraw. It snaps to the
+  `pts` it is given, so give it the points the chart was drawn from, with an
+  optional third element as the display label. Duplicate x values make the
+  keyboard cursor look stuck (slide 2 had this from rounding a log grid), so
+  dedupe.
+- **The theme** is `data-theme` on `<html>` (absent means follow the system),
+  stored as `proofs-theme`. The CSS defines dark tokens twice: under
+  `@media (prefers-color-scheme: dark) :root:not([data-theme="light"])` and
+  under `:root[data-theme="dark"]`. Canvas code must ask `theme.isDark()`,
+  never `matchMedia`, or it ignores the toggle.
+- **No text selection from a chart drag.** On phones a press-and-drag across
+  a chart used to select its SVG axis labels, a stray highlight. Charts are
+  now `user-select: none` with `-webkit-touch-callout: none` (deck CSS plus
+  `noSelect()`, which `cursor()` applies and the ζ map's canvas calls). Touch
+  `pointerdown` is `preventDefault`ed, but mouse is not, so a click still
+  focuses the chart for the keyboard. `.sheet .sbody` is explicitly
+  selectable. The selftest drags corner to corner over every chart and
+  requires an empty selection, and it requires that the caption can still be
+  selected.
+- **The ζ map's cursor** redraws only the SVG overlay. Recomputing the map on
+  every pointer move costs about 400 ms. Its data points are the grid cells.
+- **Headings** must name their section (law 14). A lint in
+  `riemann.selftest.mjs` fails teaser headings and teaser slide titles.
+- **The chatbot** (law 15) is `proofs/worker.js`, `POST /api/ask`. It asks
+  **Gemini first** (`gemini-flash-latest` through `:streamGenerateContent?alt=sse`,
+  with the key in the `x-goog-api-key` header; `GEMINI_MODEL` overrides the
+  model). On any Gemini failure it falls back to **Llama 3.3 70B on Workers
+  AI** (`@cf/meta/llama-3.3-70b-instruct-fp8-fast`, the same model `chat/`
+  uses). After a 429 it skips Gemini for Google's `retryDelay` (60 s by
+  default) in that isolate. Both streams leave the worker in one format: a
+  first event `{provider, model, label, fellBack?}`, then
+  `{"response": …}` events. Gemini's thought parts are dropped.
+  - **The key is its own Google project's**, synced from the repo secret
+    `GEMINI_API_KEY_PROOFS` by `deploy-proofs.yml`. Never reuse
+    `GEMINI_API_KEY`: `b` and `hoop` live on that project's free quota, which
+    is about 20 requests a day for Flash as of November 2026. Without the
+    secret, Workers AI answers alone.
+  - **Free tier versus billing.** On Gemini's unpaid tier Google may use
+    prompts to improve its products, and the free tier may not serve users in
+    the EEA, Switzerland or the UK. A billing-enabled project avoids both.
+    The panel tells readers their question goes to Google or Cloudflare.
+  - **Workers AI's stream carries each token twice.** One copy is `response`,
+    which turns numeric tokens into JSON numbers and loses the space before
+    them ("In1933"). The other is OpenAI-style `choices[0].delta.content`, which
+    has the exact text. `normalizeWorkersAI()` re-encodes the stream as
+    `{"response": <delta text>}`, using `response` only when there is no
+    delta. So every token reaches the client as a string, and the client
+    doesn't have to guess about spaces (an earlier version did, and got it
+    wrong).
+- **Serving and context.** Static assets are matched first, so the script only
+  sees requests no file matched. The context is
+  `riemann/learn/context.txt` (about 36 KB, about 10k tokens, under the
+  model's 24k window), generated by `learn/build-context.mjs` from the deck's
+  `SLIDES` source text, the reference page's panes and timeline, and
+  `audit.json`. **Re-run it whenever a slide, the reference page or the audit
+  changes**; `riemann.selftest.mjs` fails while it is stale. Adding another
+  deck means a context file and an entry in `DECKS` in `worker.js`. The
+  rate limit is a `ratelimits` binding (`ASK_LIMIT`, 8 per 60 s per IP), and
+  `wrangler deploy --dry-run` lists it. `worker.js` and `build-context.mjs`
+  are in `.assetsignore`.
+
+```bash
+node proofs/worker.selftest.mjs                    # guards, Gemini path and fallback, stream normalising, against fakes, 32 checks
+node proofs/riemann/learn/build-context.mjs        # rewrite context.txt
+```
+
+- **Autopilot** (law 16): the **▶ lecture** button plays the deck with
+  studio's formant voice. The pieces:
+  - `learn/lecture.js` is the script. Each slide has lines `{say, text?,
+    drive?, click?, hover?, wait?}`.
+  - `learn/narration.js` is GENERATED by `build-narration.mjs`: the lexicon
+    from studio's CMU dictionary via `studio/tools/voice-lex.mjs`, plus
+    `EXTRA` for Stepanov and Deligne, and each line's length.
+  - `learn/voice.worker.js` renders a line at 16 kHz off the main thread
+    (about 76 ms for a 5 s line) while the previous one plays.
+  - `learn/vendor/chipvoice/` is a byte-identical copy of
+    `studio/lib/chipvoice{,-profile,-fit}.js`, with the CMU licence.
+    `riemann.selftest.mjs` fails if it drifts from studio's, so when studio
+    retunes the voice, copy the three files again and rerun
+    `build-narration.mjs`, because line lengths change.
+  - The lecture is 69 lines, about 8 minutes of speech.
+  - Pause and restart work by a token: every await in `lectureLoop` checks it.
+  - Synthetic events from `act()` are untrusted, which is how a real touch
+    is told apart from autopilot's own (`e.isTrusted`).
+  - If audio can't start, each line waits its `DUR` in silence, so the
+    lecture still runs with subtitles.
+
+```bash
+node proofs/riemann/learn/build-narration.mjs      # rewrite narration.js after editing lecture.js
+```
+
+- The reference page (`riemann/index.html`) predates the laws: its charts have
+  no cursor and it has no theme toggle.

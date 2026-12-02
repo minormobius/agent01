@@ -1,0 +1,616 @@
+{
+ "about": "Paper 2's provenance ledger: how the model was built, stage by stage, and what each stage changed. Hand-kept. A stage enters when it changed a stated result, when it was a check that could have failed, or when it replaced a convention; bugs fixed on the way stay in the code history and four/CLAUDE.md. 'before' values are historical (they are no longer in the data) and name where they were recorded; every 'now' with a check is recomputed from the committed data by build.mjs, which stops if they disagree. 'rule' is the decision rule fixed before the stage's results came in, or null when none was, which the supplement then says.",
+ "stages": [
+  {
+   "id": "pp",
+   "date": "2026-11-11",
+   "title": "Proton + proton computed",
+   "replaced": "a nuclear size guessed for p + p (4 fm)",
+   "by": "the overlap of the deuteron and the protons' Coulomb scattering state from the same strong force, scaled by our S(0) (nuclear.js ppOverlap; ppfusion.mjs)",
+   "runs": [
+    "strength-scan-1",
+    "strength-scan-2"
+   ],
+   "rule": null,
+   "moved": [
+    {
+     "claim": "the 4D effective p + p radius where the deuteron binds as ours",
+     "before": "4 fm (guessed)",
+     "after": "3.68 fm (Malfliet–Tjon), 3.73 fm (Minnesota)",
+     "where": "four/CLAUDE.md, 'Proton + proton, computed'"
+    }
+   ],
+   "held": [
+    {
+     "claim": "the method on ours: Λ² and the Sun's rate",
+     "value": "Λ² 7.04 (realistic 7.035); the Sun's rate within 3% of the old 2.4 fm formula",
+     "where": "ppfusion.mjs check"
+    }
+   ]
+  },
+  {
+   "id": "net4",
+   "date": "2026-11-12",
+   "title": "A nuclide network in place of ratio burning",
+   "replaced": "a zone network of capture ratios to p + p (burning.js burnNetwork)",
+   "by": "every light 4D nucleus by protons and neutrons, its binding assembled from helium-4 clusters, rates computed or carried from ours (nuc4.mjs, rates4.mjs, net4.js)",
+   "runs": [],
+   "rule": null,
+   "moved": [
+    {
+     "claim": "a CNO-like cycle on ceryllium-8",
+     "before": "none (the ratio network had no (p,α) branches)",
+     "after": "found, closed by 5-11 + p → ⁴He + ⁸Ce",
+     "where": "four/CLAUDE.md, 'The 4D network'; withdrawn in the next stage"
+    }
+   ],
+   "held": []
+  },
+  {
+   "id": "clusters",
+   "date": "2026-11-12",
+   "title": "Neutron-rich clusters computed",
+   "replaced": "the triton-, helion- and deuteron-like clusters' binding to a core, interpolated between the nucleon's and helium-4's",
+   "by": "two and three nucleons on k helium-4s in Brink's grid (brink.js clusterOnCoreGrid; nuclei.mjs plusmore)",
+   "runs": [
+    "plusmore-1"
+   ],
+   "rule": null,
+   "moved": [
+    {
+     "claim": "the ceryllium cycle",
+     "before": "open (the interpolated cluster)",
+     "after": "closed: Q(5-11 + p) −24 to −62 MeV over s",
+     "where": "four/CLAUDE.md; reopened two stages later"
+    },
+    {
+     "claim": "a Sun-paced core at s = 1.5152",
+     "before": "the cycle's helium",
+     "after": "pxygen-20 72%, 9-19 19%, 9-18 8%",
+     "where": "four/CLAUDE.md"
+    }
+   ],
+   "held": [
+    {
+     "claim": "light 4D nuclei hold N = Z harder than ours; no neutron-rich isotope survives hydrogen or helium burning",
+     "value": "two-neutron isotopes β⁻-unstable with 7–34 MeV endpoints",
+     "where": "plusmore-1"
+    }
+   ]
+  },
+  {
+   "id": "weak",
+   "date": "2026-11-13",
+   "title": "4D's own weak force in the network",
+   "replaced": "our weak force's rates carried unchanged",
+   "by": "Fermi's contact theory in 4 + 1 dimensions, matched to ours at the electron (weak.js; every β decay and p + p × its own phase-space ratio)",
+   "runs": [],
+   "rule": null,
+   "moved": [
+    {
+     "claim": "the hydrogen-burning core's temperature at the Sun's pace, s = 1.5152",
+     "before": "16.1 MK",
+     "after": "18.5 MK",
+     "where": "four/CLAUDE.md, '4D's own weak force'"
+    },
+    {
+     "claim": "the neutron's life under 'the weak force as ours'",
+     "before": "879 s",
+     "after": "~15 000 s",
+     "where": "OUTLINE.md, 'Retracted on the way'"
+    }
+   ],
+   "held": [
+    {
+     "claim": "s = 1.5152 climbs past pxygen-20",
+     "value": "at every weak strength swept (G₄ × 10^±0.8)",
+     "where": "four/CLAUDE.md"
+    }
+   ]
+  },
+  {
+   "id": "masses",
+   "date": "2026-11-13",
+   "title": "One consistent mass model, checked on ours",
+   "replaced": "a mixed table (the grid's clusters on the ladder's cores)",
+   "by": "the ladder's nuclei with every grid separation scaled to the ladder's helium-4 separation from the same core (adopted), and the grid alone as the band's other edge; both checked against AME2020 on ours",
+   "runs": [
+    "masses-1"
+   ],
+   "rule": null,
+   "moved": [
+    {
+     "claim": "12-24 (six helium-4s)",
+     "before": "unbound past pxygen-20",
+     "after": "bound in both consistent models",
+     "where": "OUTLINE.md, 'Retracted on the way'"
+    },
+    {
+     "claim": "the ceryllium cycle",
+     "before": "closed",
+     "after": "open again in the adopted model at s ≤ 1.6 (Q +10.9, +8.6, +4.6 MeV), closed in the grid",
+     "where": "OUTLINE.md"
+    },
+    {
+     "claim": "hydrogen burning at the network's 56 points",
+     "before": "one model",
+     "after": "12 of 56 points split between the two models, all at s ≤ 1.6",
+     "where": "four/CLAUDE.md, 'The windows plane'"
+    }
+   ],
+   "held": []
+  },
+  {
+   "id": "bound",
+   "date": "2026-11-13",
+   "title": "The free-cluster bound",
+   "replaced": "a choice between the two mass models for the one reaction they disagreed on",
+   "by": "a variational upper bound on Q(5-11 + p → ⁴He + ⁸Ce), every cluster free to move (brink.js freeClusterGCM; nuclei.mjs qbound) — run in the sandbox, kept as fusion/qbound4.json",
+   "runs": [],
+   "rule": "a variational bound: the computed Q can only fall as the basis grows, so a negative bound closes the channel whatever the basis; checked first on ours, where it must lie above the measured 8.59 MeV",
+   "moved": [
+    {
+     "claim": "the ceryllium cycle",
+     "before": "open at s ≤ 1.6 in the adopted model",
+     "after": "closed at every strength",
+     "check": "qboundMax4",
+     "now": -18.71,
+     "tol": 0.01,
+     "unit": "MeV (the least negative 4D bound)"
+    },
+    {
+     "claim": "points where the two mass models give different stars",
+     "before": "12 of 56",
+     "after": "0 of 56",
+     "check": "windowSplits",
+     "now": 0,
+     "tol": 0
+    }
+   ],
+   "held": [
+    {
+     "claim": "the bound is honest on ours",
+     "value": "≤ 12.25 MeV against 8.59 measured",
+     "check": "qboundOurs",
+     "now": 12.249,
+     "tol": 0.001
+    },
+    {
+     "claim": "hydrogen burning's sorting by the core's temperature",
+     "value": "14 past helium, 15 helium, 27 helium-3",
+     "check": "windowKinds",
+     "now": "14/15/27"
+    }
+   ]
+  },
+  {
+   "id": "stars",
+   "date": "2026-11-13",
+   "title": "Stars in place of the Sun's pace",
+   "replaced": "a burning core's temperature set by a convention (half its hydrogen in 4.6 Gyr at the network's reference density)",
+   "by": "zero-age main sequences on the network as an absolute energy law (eps4.mjs, mainseq.mjs net), and a Sun analogue calibrated on ours",
+   "runs": [
+    "lifetimes-1",
+    "gravity-1",
+    "starcut-1"
+   ],
+   "rule": null,
+   "moved": [
+    {
+     "claim": "s = 1.65",
+     "before": "helium (the convention)",
+     "after": "past helium (elements 6–8): real cores are hotter than the convention",
+     "where": "four/CLAUDE.md, 'Window C'"
+    },
+    {
+     "claim": "s = 1.8–1.85",
+     "before": "stranded as helium-3",
+     "after": "helium-3 gives way to helium as G falls to 10⁻²⁰",
+     "where": "four/CLAUDE.md"
+    }
+   ],
+   "held": [
+    {
+     "claim": "long-lived stars at every point computed",
+     "value": "every sequence has stars whose core takes Gyr",
+     "where": "lifetimes.json"
+    }
+   ],
+   "convention": {
+    "claim": "the Sun analogue: the 4D star whose zero-age core, at fixed T and ρ, halves its hydrogen in as long as ours",
+    "value": "11.1 Gyr, our zero-age centre burnt by REACLIB; the real centre took 4.6 (a clock factor of 2.41)",
+    "check": "oursFixedHalf",
+    "now": 11.13,
+    "tol": 0.01,
+    "replacedBy": "ageing"
+   }
+  },
+  {
+   "id": "surface",
+   "date": "2026-11-14",
+   "title": "Gravity's tug from the stars' surfaces",
+   "replaced": "G pinned by an Earth-like planet of 4D rock (~3 × 10⁻¹⁷ × ours)",
+   "by": "Carter's coincidence made 4D: does a Sun analogue stir its outer layers? Photoionization, H⁻ and free–free from the book's own atoms (photo.js, hminus.mjs, eh.js, surface.js), checked on ours",
+   "runs": [
+    "gravity-1"
+   ],
+   "rule": null,
+   "moved": [
+    {
+     "claim": "what fixes G",
+     "before": "the rock (an Earth-like planet isn't the right test: its oceans would be oeon)",
+     "after": "Carter's surface test pulls G strong, closing near 10⁻⁷ × ours",
+     "where": "four/CLAUDE.md, 'The surface test'"
+    },
+    {
+     "claim": "4D H⁻",
+     "before": "unbound (paper 1 v1, local exchange)",
+     "after": "bound by ≥ 12.3 meV (s-wave CI, variational)",
+     "where": "four/CLAUDE.md; paper 1's draft to be corrected"
+    }
+   ],
+   "held": [
+    {
+     "claim": "the machinery on ours: H⁻ free–free against Bell & Berrington",
+     "value": "1.01–1.36, nothing fitted",
+     "check": "ffRange",
+     "now": "1.01–1.36"
+    },
+    {
+     "claim": "no 4D Sun analogue stirs its envelope",
+     "value": "under both H⁻ calibrations (×1 and ×0.43)",
+     "check": "analogueStirs",
+     "now": 0
+    }
+   ]
+  },
+  {
+   "id": "ageing",
+   "date": "2026-11-15",
+   "title": "Stars that age",
+   "replaced": "zero-age stars, and the clock factor that stood in for their lives",
+   "by": "each shell burnt on the network at its own conditions, stirred zones mixed, energy-checked steps (evolve.mjs, shell.js, shell4.js); ours checked layer by layer against standard solar models",
+   "runs": [
+    "evolve4-1",
+    "evolve4-2",
+    "evolve4-3",
+    "evolve4-4",
+    "evolve4-5",
+    "evolve4-6",
+    "evolve4-7"
+   ],
+   "rule": "a step is accepted only if what the shells burnt matches what the star radiated to 0.3%; ours is calibrated as standard solar models are (X₀ to L☉ at 4.57 Gyr) and judged on everything else",
+   "moved": [
+    {
+     "claim": "the clock factor (fixed zero-age centre over aged centre), on ours",
+     "before": "2.41 (assumed)",
+     "after": "1.99 (computed, from the settled zero-age centre)",
+     "check": "clockSettled",
+     "now": 1.99,
+     "tol": 0.01
+    },
+    {
+     "claim": "the 4D Sun analogue's life",
+     "before": "as long as ours, by the convention",
+     "after": "28 of the 29 analogues in gravity.json (G 10⁻¹¹–10⁻²⁰) halve their central hydrogen in the range below; the 29th, G 10⁻¹¹ s 1.5152 (started only by evolve.mjs firstShell, evolve4-6), burns far faster and stops 0.5% short of half at 2.56 Gyr (evolve4-7), where G 10⁻¹⁴ s 1.5152 also stops: the core's helium gone and its oitrogen nearly so, the stirred core collapsing faster than a thermal-balance solver follows, with screening under the pinned 1/r and the lens vacuum's opacity cutoff; s 1.5152 slowest (43, 125, 177 Gyr at G 10⁻¹⁴, 10⁻¹⁷, 10⁻²⁰) (as evolve4-1 to -7 had it; the final run's lives are in stage 'final')",
+     "unit": "Gyr (the convention: 4.6)",
+     "then": "10.6–177"
+    }
+   ],
+   "held": [
+    {
+     "claim": "ours' centre today",
+     "value": "15.73 MK against BP2000's 15.70",
+     "check": "oursTcNow",
+     "now": 15.73,
+     "tol": 0.01
+    },
+    {
+     "claim": "ours' central hydrogen exhausted",
+     "value": "9.0 Gyr against Pols's 9",
+     "check": "oursExhaust",
+     "now": 9.0,
+     "tol": 0.05
+    }
+   ]
+  },
+  {
+   "id": "ash4",
+   "date": "2026-11-18",
+   "title": "What the aged first generation holds",
+   "replaced": "4D stars taken as primordial throughout: no element past helium in their gas or their opacity",
+   "by": "each aged analogue's last kept profile summed element by element (fusion/tools/ash4.mjs), the first step of the 4D metals route; the book's 4D metal opacity built beside it (ions3.mjs 4, photoshape.mjs, metals.js prep4), not yet in any star",
+   "runs": [
+    "evolve4-3",
+    "evolve4-4",
+    "evolve4-5",
+    "evolve4-6",
+    "evolve4-7"
+   ],
+   "rule": null,
+   "moved": [
+    {
+     "claim": "elements past helium in an aged analogue at s ≤ 1.55, as a share of its mass",
+     "before": "none (primordial, by convention)",
+     "after": "what the stars hold when their runs end, mostly oitrogen, pxygen, gluorine; 2–20% at s 1.6–1.65, at most 0.14% from s 1.75 up; not yet what they return to the gas",
+     "then": "9–30%"
+    }
+   ],
+   "held": []
+  },
+  {
+   "id": "opacity",
+   "date": "2026-11-16",
+   "title": "Opacity, measured and computed",
+   "replaced": "ours' textbook opacity (electron scattering + Kramers) in the interior and a τ = ⅔ surface on the interior's fully ionized gas",
+   "by": "(a) OPAL's tables (Iglesias & Rogers 1996; Ferguson et al. 2005; Asplund 2009 mixture, MIST's own) as measured input inside and in a mixing-length envelope integrated on the surface model's gas, the Sun calibrated on X0 and α; (b) the book's own opacity, a Born–Elwert free–free and the metals' bound–free and free–free from every ion of fifteen elements solved by the book's atom, checked against OPAL (opal.js, envelope.js, metals.js, ions3.mjs, kappacheck.mjs, mistcheck.mjs)",
+   "runs": [],
+   "rule": null,
+   "moved": [
+    {
+     "claim": "our Sun's central density at 4.57 Gyr",
+     "before": "18% under BP2000 (Kramers opacity; evolvecheck.json)",
+     "after": "2% under (OPAL, envelope, X0 0.7068, α 1.61)",
+     "check": "opalSunRho",
+     "now": 149.4,
+     "tol": 0.5,
+     "unit": "g/cm³ (BP2000 152)"
+    },
+    {
+     "claim": "radii of our 1–3 M☉ stars at half their central hydrogen, over MIST's",
+     "before": "0.63–0.94 (Kramers)",
+     "after": "with OPAL and the envelope",
+     "check": "opalHalfR",
+     "now": "0.90–0.99"
+    }
+   ],
+   "held": [
+    {
+     "claim": "the book's metal-free opacity against OPAL's along Model S",
+     "value": "within 2–9% (Gaunt factor 1: 20–49% over)",
+     "check": "freeOverOpal0",
+     "now": "1.02–1.09"
+    },
+    {
+     "claim": "the book's ions supply at least this share of OPAL's metal opacity along Model S (no lines)",
+     "value": "45–61%",
+     "check": "metShareLo",
+     "now": 0.45,
+     "tol": 0.01
+    }
+   ]
+  },
+  {
+   "id": "yields4",
+   "date": "2026-11-18",
+   "title": "What the first generation gives back",
+   "replaced": "returns judged on zero-age stars (nuclei.mjs giveback, starmix, cores: declared lifetimes, stirred cores at zero age)",
+   "by": "the aged mass ladders at G 1e-17 (six strengths, 0.25–4 M_Ch): each star's processed core at its run's end and its return under declared endings (core growth g 1/1.25/1.5; dead remnants returning their envelope and w 3%/30% of the core's ash; explosion at the Chandrasekhar mass with nuclei.mjs explode's burn shares, expansion f 30/100), then the net yield p on a mass function (alpha 2.35/1.9, 0.25–2.5 M_Ch at every strength, stars dying within 10/30 Gyr) and one-zone galaxies (fusion/tools/yields4.mjs). A first pass on the s 1.5152 ladder alone (p 0.027–0.14) was superseded before it was committed; two slips found on the way: ladders starting at the analogue mass left out the low-mass stars that lock mass away (p above 1 at s 1.55), and the galaxy gave a star born with metals its full primordial ash on top of them (gas Z above 1)",
+   "runs": [
+    "evolve4-8",
+    "evolve4-9",
+    "evolve4-10",
+    "evolve4-11",
+    "evolve4-12",
+    "evolve4-13"
+   ],
+   "rule": null,
+   "moved": [
+    {
+     "claim": "the net yield p at s ≤ 1.55, over every declared choice",
+     "before": "none computed on aged stars (zero-age giveback: declared lifetimes)",
+     "after": "mostly the rock row from exploding cores; much smaller from s 1.7 up. evolve4-11 to -13 carried all 12 cut stars to the end (28 of 29 short-lived stars reached Xc 10⁻³; s 1.65 4 M_Ch stops at Xc 0.0033), and the last stretch mattered: ash grew by up to a quarter (s 1.55, 2.5 M_Ch: 33% to 41% of the star) and turned heavier (elements 12–15 leading), which raised p's band at s ≤ 1.55 from 0.042–0.17 (evolve4-10; 0.048–0.23 after evolve4-11) and, at s 1.55, iron's share of p from 1% to 19%. An exploding core's ash is now burnt element by element on explode's rows, weighted by mass (it had taken the leading element's row for all of it, so the split jumped when the lead flipped). The last star in (s 1.5152, 1.25 M_Ch) grew a core just over the Chandrasekhar mass at g 1.25, so it explodes at the middle choice too, and a core only just at the limit burns mostly to iron: at s 1.5152 the middle choice returns iron and the rock row about equally (p 0.095 → 0.15), and over the choices iron is 15–63% of p at s ≤ 1.55. From s 1.6 up the rock row stays most of it",
+     "then": "0.049–0.25"
+    }
+   ],
+   "held": [
+    "from s 1.6 up the rock row is most of what explosions return (86–98% of p at the middle choice); near our strength it shares that with this world's iron"
+   ]
+  },
+  {
+   "id": "equilibrium",
+   "date": "2026-11-24",
+   "title": "Where an exploding core's ash goes",
+   "replaced": "an exploding core's burn shares taken from nuclei.mjs explode's row nearest the core's paper mass (rows up to 1.1 M_Ch: cores that cannot stand above the limit, contracting hot to ignition at lower density), and the share burnt to equilibrium placed on the Minnesota drop's single most bound nucleus (element 137, mass 274); the iron near our strength came out 23% / 47% / 24% of p at g 1 / 1.25 / 1.5, not monotonic, and the rock row most of the rest",
+   "by": "every exploding core burnt as explode's core at the limit (its 0.9999 row): a 4D core reaches its ash's ignition temperature only within 4 × 10⁻⁴ of the Chandrasekhar mass, at ~7 × 10²⁷ kg/m⁴ (electron Fermi momentum ~50 m_e c, ours ~10), so it burns 97–100% to equilibrium at explode's f 30–100 (calibrated on ours); the rock row takes over only at f ~10⁴–10⁵ (scan, 2026-11-24). Equilibrium spread by fusion/tools/nse4.mjs: 4D nuclear statistical equilibrium on the trusted MN s 1.5152 b 1.4 drop (Y_e 0.5, ground states, helium-4 at its computed binding) at that density over f and a declared freeze-out 5–10 GK, then β-decay at fixed mass to the most bound charge (m_n − m_H ours, declared); no alpha decay, fission or proton emission open on the masses that carry it. The same at-the-limit row in nuclei.mjs cores (the book's chapter 15 table). yields4.mjs on the same inputs reproduced the published yields4.json byte for byte before the change.",
+   "runs": [
+    "sandbox: nse4.mjs (6 conditions); nuclei.mjs explode's f scan at the limit; yields4.mjs on the bake folder's 40 G 1e-17 ladder stars; nuclei.mjs cores on the restored cache, spliced into nucleidata.js"
+   ],
+   "rule": null,
+   "moved": [
+    {
+     "claim": "what exploding cores return near our strength",
+     "before": "the rock row and this world's iron in comparable amounts, the iron at element 137",
+     "after": "almost all equilibrium (the rest light ash from winds), the rock row ~1%",
+     "check": "yieldsEquilibriumMid",
+     "now": "98%"
+    },
+    {
+     "claim": "where the equilibrium share ends",
+     "before": "one nucleus, element 137 (mass 274)",
+     "after": "a band: elements 132–139 at equilibrium, decayed to 116–122 (mass 253–290)",
+     "check": "nseBandAfter",
+     "now": "116–122"
+    }
+   ]
+  },
+  {
+   "id": "band",
+   "date": "2026-11-25",
+   "title": "What the heavy band does to the next generation",
+   "replaced": "the second generation's opacity computed only for the light ash and the rock row (the book's ions stop at element 23), while the exploding stars return mostly elements around 116–122 (stage equilibrium): what the first stars' metals do to the next generation was open",
+   "by": "every ion of elements 113–125 (99.9% of the band) from the book's atom (fusion/tools/ions3.mjs 4 113-125 → atom/js/iondata4h.js; local exchange, non-relativistic, all converged), the 4D hydrogen-like bound–free shapes extended to n = 8 (photoshape.mjs; the old keys unchanged), metals.js addIons4 so the pages never load them; metals4.mjs's band mix (nse4.json postDecay); evolve.mjs gen2=band (opacity, and with seeds the mass in the network's inert top species 16-32) and a zero-age continuation in the metals' opacity for stars much more opaque than their primordial first star. Relativity estimated by scaling every level by the 4D hydrogen-like Dirac–Coulomb ratio (screened charge, or pessimistically its mean with the bare charge): the band's opacity effect moves ≤2.6%. metals4.json and the held/rock cases reproduced or moved ≤2.3% first; gen2.json rebuilt from one current-code set.",
+   "runs": [
+    "sandbox: ions3.mjs 4 113-125 (13 elements, every ion); metals4.mjs on the eight G 1e-17 Sun analogues; evolve.mjs four 1e-17 1.5152 sun tmax=3: primordial, held and rock (s, sk, k) at Z 0.02, band (k, sk) at Z 0.02 and 0.1"
+   ],
+   "rule": null,
+   "moved": [
+    {
+     "claim": "what the first stars' metals do to the next generation's opacity",
+     "before": "open past element 23 (the rock row: ×1.5 at the centre, up to ×8.6 outside, at Z 0.01)",
+     "after": "the band raises it at every depth",
+     "check": "metalsBand1",
+     "now": "1.8–5.8"
+    },
+    {
+     "claim": "the second-generation Sun analogue near our strength",
+     "before": "with 2% of the rock row, 31% fainter (the first look)",
+     "after": "with the heavy band that actually returns, several to more than ten times fainter and much slower",
+     "check": "gen2BandFainter",
+     "now": "3.5–3.9/11.2–16.1"
+    }
+   ]
+  },
+  {
+   "id": "egrav",
+   "date": "2026-11-21",
+   "title": "The energy of contraction",
+   "replaced": "stars in complete equilibrium: every shell's light from its burning alone, no energy from contraction, so two runs (s 1.5152, G 1e-14 and 1e-11) stopped in the oitrogen stall",
+   "by": "ε_grav = -du/dt + (P/ρ²)dρ/dt with u = (d/2)P/ρ (ideal ions, non-relativistic Fermi–Dirac electrons), implicit in each trial's ρ and P against a reference model at least 1% away in central density (evolve.mjs grav=1, behind a switch, so no quoted result moved); checked on ours first. Three simpler forms failed and are recorded in the code: a grid reference (its interpolation noise swamped the burning), a one-step baseline (the shooting went stiff) and a lagged source (noise)",
+   "runs": [
+    "sandbox: ours 1 and 2 M☉ on OPAL with and without; the two stalled analogues resumed from their checkpoints",
+    "evolve4-14 (one star past exhaustion)",
+    "evolve4-21 (the same star on into a red giant, by relaxation with the envelope's partial-ionization gas in the structure; cut at the runner's deadline with its energy books 0.76–0.97, the burning shell under-resolved: provisional)"
+   ],
+   "rule": null,
+   "moved": [
+    {
+     "claim": "the oitrogen stall",
+     "before": "physical, not numerical: no star in complete equilibrium past it (section 4; ages4.json stall)",
+     "after": "it was the missing contraction energy: with it both analogues pass the stall and live 1.5 Gyr and 150 Myr more (the stirred core off, the centre cooling, contracting and reheating), then stop again where a stirred core re-forms, which is open",
+     "check": "egravOurs",
+     "now": "0.099/0.14"
+    }
+   ],
+   "held": [
+    "every quoted age and yield (they were computed without it and end at the stall or at exhaustion)",
+    "our Sun and a 2 M☉ star: ε_grav moves them by at most 0.1% and 0.14% (the check's value: the largest change in per cent for each)"
+   ]
+  },
+  {
+   "id": "drop",
+   "date": "2026-11-22",
+   "title": "The liquid drop, checked",
+   "replaced": "the heavy end of 4D's burning (equilibrium's end, the stable line, how heavy a stable nucleus gets) read off the trusted liquid drops untested: 'element 103–137, this world's iron'; the abundance page placed its equilibrium share at element 137",
+   "by": "fusion/tools/dropcheck.mjs: the drop built by nuclei.mjs bake's construction (through its own exports, reproducing the baked drops exactly) for ours and held to AME2020's measured masses; the trusted 4D drop held to the network's light nuclei (the adopted ladder model, mass 8–32) beside ours' drop against our ladder; the heavy end with the carried surface thickness ×0.7–1.3 and the three-nucleon range; and a second route, a drop fitted only to light N = Z nuclei, tested on ours and run on 4D's ladder. A first-generation equilibrium share placed on one nucleus was also wrong in itself: equilibrium makes about ten elements (the book's tools/nse.mjs, and a sandbox repeat)",
+   "runs": [
+    "sandbox: dropcheck.mjs on AME2020 (mass_1.mas20)"
+   ],
+   "rule": null,
+   "moved": [
+    {
+     "claim": "where 4D's burning ends",
+     "before": "element 103–137 on the trusted drops (the nuclei and stars chapters); element 137 on the abundance page",
+     "after": "somewhere about element 100–250 (mass ~200–500): ours built the same way finds the iron region but low (N = Z peak mass 46 against 56; light fits 40–44); the trusted 4D drop gives only 49–59% of the binding the book computes for its light nuclei (ours: 100–103%); its peak runs 192–356 with the carried surface thickness and 556 at b = 1; a fit to the book's light 4D nuclei puts it at 324–402, which ours says lands low",
+     "where": "papers/p2/data/dropcheck.json; the nuclei chapter's 'How far to trust the drop'"
+    }
+   ],
+   "held": [
+    "the drops' stable line in ours: within three charges of the measured one to mass 240",
+    "what holds whatever the drop: equilibrium keeps equal protons and neutrons, so its nuclei sit proton-rich of the stable line and decay toward it; nuclei far heavier than ours stay stable (fission and alpha decay open only far past ours on every drop)"
+   ]
+  },
+  {
+   "id": "final",
+   "date": "2026-11-27",
+   "title": "The final main sequence: Ledoux's edge, contraction on",
+   "replaced": "lives from runs in complete equilibrium (no energy of contraction), an older quadrature for the pinned gravity, stirred cores burnt shell by shell, and the stirred core's edge by Schwarzschild's criterion alone",
+   "by": "every 4D star and ours' OPAL set rerun from zero age with all of it in (evolve.mjs grav=1, the stirred-core zone model, ledoux=0.02: the core takes a layer only within 0.02 in hydrogen of its mixed mean; ε_grav re-solved off for a step it fails; resumes under KHMIN), and each star rerun again on Schwarzschild beside it (bracket4.mjs): the two are the no-overshoot limits of semiconvective mixing",
+   "runs": [
+    "evolve4-26 to -26c (Schwarzschild, tag v2)",
+    "evolve4-27 to -27f (Ledoux, tag v3)",
+    "evolve4-28 (the 12 analogues the list had left out, both)"
+   ],
+   "rule": "the PI's (2026-11-25, 2026-11-27): Ledoux the main column, Schwarzschild beside it; a run that stops before central hydrogen 10⁻³ gives a lower bound, marked",
+   "moved": [
+    {
+     "claim": "the 4D Sun analogue's life",
+     "before": "10.6–177 Gyr (complete equilibrium, Schwarzschild, the old gravity quadrature)",
+     "after": "the range below; the s 1.5152 analogues stop where their stirred core switches off (lower bounds)",
+     "check": "ages4Half",
+     "now": "9.1–148",
+     "unit": "Gyr"
+    },
+    {
+     "claim": "how many stars' lives the boundary criterion moves by more than 2%",
+     "before": "not asked (Schwarzschild only)",
+     "after": "those whose unstable region runs past the mixed core into hydrogen-richer layers; Ledoux always the shorter",
+     "check": "bracketMoved",
+     "now": "18/45",
+     "unit": "stars moved / compared"
+    },
+    {
+     "claim": "elements past helium in an aged analogue at s ≤ 1.55, as a share of its mass",
+     "before": "9–30%",
+     "after": "from the final run's tracks (the s 1.5152 ladder stars stop at core switch-offs, so their processed cores are lower bounds)",
+     "check": "ash4Heavy",
+     "now": "7–28%"
+    },
+    {
+     "claim": "the net yield p at s ≤ 1.55, over every declared choice",
+     "before": "0.049–0.25",
+     "after": "from the final run's tracks (the s 1.5152 ladder stars stop at core switch-offs, so their processed cores are lower bounds)",
+     "check": "yields4P",
+     "now": "0.041–0.17"
+    }
+   ],
+   "held": [
+    {
+     "claim": "ours' lives where the core doesn't grow",
+     "value": "0.6, 0.8, 1, 2 and 3 M☉ within 1% between the criteria",
+     "where": "bracket4.json"
+    }
+   ]
+  },
+  {
+   "id": "galaxy",
+   "date": "2026-11-29",
+   "title": "The galaxy as its own model: inflow, outflow and the edge of what is computed",
+   "replaced": "yields4.mjs's one-zone galaxies: a closed box (no gas in or out), quoted for what the gas holds after 3 Gyr near our strength",
+   "by": "fusion/tools/galaxy4.mjs: one zone with primordial inflow (none, modest, strong) and outflow (none, 1×, 3× the star formation rate) declared and carried as a band with the star formation time, the mass function, the endings and the core-edge criterion's lives (864 galaxies a strength); and the gas's age at Z 0.01 marked as where its own stars stop being first-generation ones",
+   "runs": [],
+   "rule": "the PI's (2026-11-29): the galaxy's own choices are declared and carried as a band; past Z 0.01 the curves are what a galaxy of first stars alone would do, not this world's galaxy",
+   "moved": [
+    {
+     "claim": "what the gas holds near our strength after 3 Gyr (elements past helium, by mass)",
+     "before": "0.14–0.16 (a closed box forming stars from all its gas each Gyr)",
+     "after": "at the middle choice (inflow as much again as the start, outflow 1×, stars from a third of the gas a Gyr); a closed box leaves little gas, and its Z mostly measures how little",
+     "check": "galaxyZ3",
+     "now": "0.024–0.025"
+    }
+   ],
+   "held": [
+    {
+     "claim": "what the stars return",
+     "value": "the galaxy reads yields4.json's returns and lives as they are; p is unchanged"
+    }
+   ]
+  },
+  {
+   "id": "gen2",
+   "date": "2026-11-30",
+   "title": "The second generation's lives, fed back: the gas's own metals slow its stars",
+   "replaced": "a galaxy built from first-generation stars alone, whatever gas they are born from, self-consistent only to 1% metals",
+   "by": "mass ladders of second-generation stars born with the equilibrium band at 2% and 10% (evolve.mjs gen2=band, s 1.5152 and 1.55, aged to the end on the final run's settings); their half-hydrogen time over the first generation's (gen2lives4.mjs) scales each born-metal class's lives in galaxy4.mjs; returns still the first generation's",
+   "runs": [
+    "evolve4-29 to -29e (26 stars, tag g3)"
+   ],
+   "rule": "the PI's (2026-11-29, 2026-11-30): both curves kept, the first-generation galaxy beside the slower one; the slower one computed to 10% metals",
+   "moved": [
+    {
+     "claim": "what the gas holds near our strength at 10 Gyr, the middle choice (elements past helium, by mass)",
+     "before": "0.084–0.095 (first-generation stars alone)",
+     "after": "with the gas's own metals slowing its stars",
+     "check": "galaxyV2Z10",
+     "now": "0.062–0.068"
+    }
+   ],
+   "held": [
+    {
+     "claim": "the first-generation galaxy",
+     "value": "the slower galaxy's one-class case reproduces it in every row"
+    }
+   ]
+  }
+ ]
+}

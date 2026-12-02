@@ -31,6 +31,45 @@ export async function townTick(env, now = new Date(), fetchImpl = fetch) {
   return put.ok ? { committed: path } : { failed: `GitHub answered ${put.status}` };
 }
 
+// ---- the wakes (CHOICE 11-23) and the studio day -------------------------------------------------
+// At 03:23Z the clock commits one more request: Monday to Saturday the day's wake (Mon 1-kit, Tue
+// 2-rhizome, Wed 3-literature, Thu 4-guess, Fri 5-desk, Sat 6-blank), Sunday the studio day. Both read
+// town-day.json's `wake` block: off unless "enabled": true, wakes only between `first` and `last`,
+// the studio only if wake.studio.enabled. The run itself (packages/whetstone/lib/lab.mjs) knows the slots.
+export const WAKE_CRON = '23 3 * * *';
+const WAKE_SLOTS = { 1: '1-kit', 2: '2-rhizome', 3: '3-literature', 4: '4-guess', 5: '5-desk', 6: '6-blank' };
+export function wakeRequestFor(template, now) {
+  const w = template.wake || {};
+  if (w.enabled !== true) return { skip: 'the wakes are off (town-day.json wake.enabled)' };
+  const date = now.toISOString().slice(0, 10), wd = now.getUTCDay();
+  const { enabled, $comment, kinds_by_hour, summon, wake, ...rest } = template;
+  const seed = (Number(date.replace(/-/g, '')) % 100000) * 7 + wd;
+  if (wd === 0) {
+    if (!(w.studio && w.studio.enabled === true)) return { skip: 'no studio day (town-day.json wake.studio.enabled)' };
+    const label = `studio-${date}`;
+    return { path: `packages/whetstone/requests/${date}-${label}.json`, body: { ...rest, ...(w.request || {}), ...(w.studio.request || {}), kinds: 'studio', label, wake_date: date, seed } };
+  }
+  if ((w.first && date < w.first) || (w.last && date > w.last)) return { skip: `${date} is outside the wakes (${w.first}..${w.last})` };
+  const slot = ((w.slots || []).find((s) => s.day === wd) || {}).id || WAKE_SLOTS[wd];
+  const label = `wake-${date}-${slot}`;
+  return { path: `packages/whetstone/requests/${date}-${label}.json`, body: { ...rest, ...(w.request || {}), kinds: 'wake', label, wake_date: date, seed } };
+}
+export async function wakeTick(env, now = new Date(), fetchImpl = fetch) {
+  if (!env.GH_TOKEN || !env.CLOCK_REPO || !env.CLOCK_BRANCH) return { skipped: 'the clock has no token or repo' };
+  const api = `https://api.github.com/repos/${env.CLOCK_REPO}/contents/`;
+  const headers = { authorization: `Bearer ${env.GH_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'mino-mail-clock' };
+  const t = await fetchImpl(`${api}packages/whetstone/town-day.json?ref=${encodeURIComponent(env.CLOCK_BRANCH)}`, { headers });
+  if (!t.ok) return { skipped: `template: GitHub answered ${t.status}` };
+  const template = JSON.parse(unb64((await t.json()).content));
+  const r = wakeRequestFor(template, now);
+  if (r.skip) return { skipped: r.skip };
+  const exists = await fetchImpl(`${api}${r.path}?ref=${encodeURIComponent(env.CLOCK_BRANCH)}`, { headers });
+  if (exists.ok) return { skipped: `${r.path} already exists` };
+  const put = await fetchImpl(`${api}${r.path}`, { method: 'PUT', headers: { ...headers, 'content-type': 'application/json' },
+    body: JSON.stringify({ message: `whetstone: ${r.body.label} (the clock)`, branch: env.CLOCK_BRANCH, content: b64(JSON.stringify(r.body, null, 2) + '\n') }) });
+  return put.ok ? { committed: r.path } : { failed: `GitHub answered ${put.status}` };
+}
+
 // ---- the summon --------------------------------------------------------------------------
 // The person summons the miniphim by mentioning them. Every two minutes this reads the person's
 // public posts on Delvetown (no password: the AppView serves them to anyone) and, if one addresses

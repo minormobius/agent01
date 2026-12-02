@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synthesis — judgment</title>
+<meta name="description" content="Sources, propositions and data drawn together: as agents make execution cheap, judgment moves from checking work to choosing it, and choosing gets the worst feedback. A design for scaling it, a seventh proposition, and three experiments.">
+<link rel="stylesheet" href="/judge.css">
+<style>
+.thesis { font-size: 1.3rem; line-height: 1.45; border-left: 4px solid var(--accent); padding: 0.25rem 0 0.25rem 1rem; margin: 1.5rem 0; }
+.draft { font-family: var(--sans); font-size: 0.95rem; background: var(--warn-bg); color: var(--warn); padding: 0.5rem 0.75rem; border-radius: 4px; display: inline-block; margin: 0 0 1rem; }
+.prop { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 1rem 1.1rem; margin: 1.25rem 0; }
+.prop h3 { margin-top: 0; }
+.prop dt { font-family: var(--sans); font-weight: 600; font-size: 0.9rem; margin-top: 0.6rem; }
+.prop dd { margin: 0.15rem 0 0; }
+table { border-collapse: collapse; width: 100%; font-size: 1rem; margin: 1rem 0 1.5rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.5rem; border-bottom: 1px solid var(--rule); }
+th { font-family: var(--sans); font-size: 0.9rem; }
+.table-wrap { overflow-x: auto; }
+ol.steps > li { margin-bottom: 0.9rem; }
+.num { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="home" href="/">judgment</a>
+  <nav aria-label="Site">
+    <ul>
+      <li><a href="/">About</a></li>
+      <li><a href="/sources/">Sources</a></li>
+      <li><a href="/field/">Field</a></li>
+      <li><a href="/thesis/">Thesis</a></li>
+      <li><a href="/synthesis/" aria-current="page">Synthesis</a></li>
+      <li><a href="/testbed/">Testbed</a></li>
+      <li><a href="/scene/">Scene</a></li>
+      <li><a href="/maps/">Maps</a></li>
+      <li><a href="/board/">Board</a></li>
+      <li><a href="/tools/">Tools</a></li>
+      <li><a href="/reviews/">Reviews</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<h1>Synthesis</h1>
+<p class="draft">Written 30 November 2026, after the first pass through the data. It argues with <a href="/thesis/">the thesis</a> and proposes a seventh proposition.</p>
+
+<p>The programme has three bodies of material: a <a href="/sources/">reading list</a> about how judgment is formed and kept, <a href="/thesis/">six propositions</a> about why delegation outruns it, and a year of data on <a href="/scene/">434 sites</a> made with agents, along with <a href="/testbed/">two experiments in autonomy</a> and <a href="/tools/">112 supervisory tools</a>. Read together, they say something none of them says alone.</p>
+
+<p class="thesis">As agents make execution cheap, judgment moves from <em>checking</em> work to <em>choosing</em> it: what to make, what to champion, what to come back to. Choosing gets the worst feedback of any judgment, because you never see what you didn’t make. Agents can fix that too: they make the road not taken cheap enough to build. Scaling judgment means scaling selection, and the way to scale selection is to give it feedback.</p>
+
+<h2 id="record">1. What the record shows</h2>
+
+<ol class="steps">
+  <li><strong>Execution stopped being the bottleneck.</strong> Commits per site fell from a median of 15–26 in February–April to 4–6 from June, with no loss of reception. 65% of sites were never substantively returned to after launch. Returns build rather than repair, roughly six to one (1,064 commits built out, 112 fixed, 63 polished). Only 13% of sites needed a fix in their first month, and that rate is not falling with newer models: the floor was already high. (<a href="/testbed/#e8">E8</a>, vintage control and iteration addenda.)</li>
+  <li><strong>Without a person choosing, scale produced mediocrity.</strong> The August loop scaled production naively and got <a href="/testbed/#shows">extremely mediocre results</a>. The miniphim do little when woken by the clock and well when woken by a request: <a href="/testbed/#miniphim">the request carries the judgment</a>. In both experiments, what autonomy lacked was not the ability to do the work. It was something to tell it which work was worth doing.</li>
+  <li><strong>The person’s choices are consistent with each other and invisible to every outside judge.</strong> Development depth, return visits, commitment (an instruction file, a host, tests) and advocacy (the person’s posts about a site) correlate with each other at 0.2–0.4. Against the crowd’s reception, depth is 0.04. The one outside judge who comments regularly agrees with the crowd (0.31) and not with depth (0.06 once the person’s own posting is held fixed). On <a href="/maps/">the maps</a> this shows as two clusters with almost nothing between them.</li>
+  <li><strong>The tools point at the old bottleneck.</strong> Of the 112 supervisory tools catalogued in this repo, 49 verify work or check the checkers and 19 govern. 7 set direction. They were necessary: verification is why one-shot work became trustworthy enough to ship. Having succeeded, it moved the bottleneck somewhere they don’t reach.</li>
+</ol>
+
+<h2 id="wicked">2. Why choosing is the wicked part</h2>
+<p>Kahneman and Klein (<a href="/sources/#work-010">#010</a>) and Hogarth (<a href="/sources/#work-008">#008</a>) ask what feedback a judgment gets. Asked of choosing what to make, the answer is: almost none that can be trusted.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Feedback the person gets on a choice</th><th scope="col">Why it can’t calibrate them</th></tr></thead>
+<tbody>
+<tr><td>How the crowd received it</td><td>It measures popularity. It is blind to craft (0.04), and the posting itself drives it.</td></tr>
+<tr><td>Whether they kept working on it</td><td>Circular: it is their own attention, made visible.</td></tr>
+<tr><td>What would have happened with another choice</td><td>Never observed. The sites not made leave no trace. This is the censoring that makes editors, curators and investors so hard to train.</td></tr>
+<tr><td>Whether anyone used it later</td><td>The only outside criterion, and sparse. 29 of 298 sites launched before October were ever linked by anyone else. Reception at launch predicts it: 20% of sites in the top third were linked by someone else later, against 5% in the bottom third. Sites returned to after launch were linked twice as often (14% against 7%), but use may cause the return rather than the reverse.</td></tr>
+</tbody></table></div>
+<p>The audit’s distinction (<a href="/reviews/">Audit 002</a>, now in P4) shows where this leaves the person’s judgment. Its <strong>reliability</strong> is visible: the person’s signals agree with each other. <strong>Consensus</strong> is near zero, which proves nothing either way. <strong>Predictive validity</strong> has just become measurable and is weak, on few cases. <strong>Discovery</strong> can’t be measured at all without counterfactuals. That is the trap of the thesis, §2, measured: at the level where this person now works, the record cannot say whether their judgment is good.</p>
+
+<h2 id="design">3. A design: the selection loop</h2>
+<p>The thesis already says how leverage scales: when the work produces the feedback that trains the person judging it. Applied to choosing, that means four parts. Each is cheap, and most of the instruments exist.</p>
+<ol class="steps">
+  <li><strong>Forecast at launch.</strong> When a site is first posted, write one line: expected reception (above or below an ordinary post), whether norvid-studies will engage, whether the person will return within 60 days, whether anyone else will link or use it within 90. The <a href="/scene/">scene</a> pipeline now scores all four without anyone’s help. That makes every launch a scored prediction at the level where the person actually works, which is P2 at its cheapest: about thirty seconds a launch. Forecasting research (Tetlock’s tournaments, not yet on the list) says this is how calibration is built where feedback is slow.</li>
+  <li><strong>Build the road not taken.</strong> Choosing is untrainable because the alternatives stay unseen. Agents remove that excuse. Have agents write twenty briefs. The person ranks them, then builds the top few <em>and</em> a random few from the bottom half, one go each, shipped the same way. Then compare. This is March’s exploration (<a href="/sources/#work-025">#025</a>) and Hume’s comparison across many works (<a href="/sources/#work-002">#002</a>), made affordable. The repo’s bake-off already rebuilds old briefs blind. Pointed at choosing, it would answer the question the person keeps asking: would the slop have done as well?</li>
+  <li><strong>A model of the person’s taste, with an audit sample.</strong> Have the person label blind pairs of sites, matched on investment and reception so the label carries what neither signal does, and learn a judge of their taste from those labels. Measure it by agreement on held-out pairs and by whether its picks do well later. Then delegate choosing in tiers. The model proposes and ranks; the person audits a random sample (acceptance sampling, as in quality control), and the model’s authority widens where its picks hold up. This is P6 made concrete: the person sets taste in the slow layer and audits there, while the fast layers generate. The miniphim’s clock wakes are the place to try it, since an idle wake is exactly a selector with nothing to go on.</li>
+  <li><strong>Make use visible.</strong> P3 says architecture decides where <em>failure</em> becomes visible. The same is true of <em>value</em>. A site leaves a trace of use only if it was built to. draw and palm have share buttons, and they account for most of the outside links in the whole record (428 and 208 accounts). Sites that save to the visitor’s own account leave records the relay can count. A share action, or a record saved to the user’s account, should be part of the definition of done, because without it success can’t be seen. Add a page-view counter that skips bots, from now on, and <a href="https://github.com/minormobius/agent01/blob/claude/inspiring-clarke-c7l9ec/scripts/site-smoke.mjs">a smoke test</a> so “still works” is known rather than assumed.</li>
+</ol>
+
+<h2 id="p7">4. A seventh proposition</h2>
+<div class="prop" id="P7">
+<h3>P7. Judgment migrates to selection, and selection can be de-censored</h3>
+<p>As the cost of execution falls, the scarce judgment moves from whether work is right to which work is worth doing. Feedback on that choice is censored, because alternatives go unseen, so it doesn’t calibrate by itself. Agents make alternatives cheap enough to build, and that turns choosing from a wicked environment into a kind one.</p>
+<dl>
+<dt>Sources</dt><dd>Simon on attention in an information-rich world (<a href="/sources/#work-053">#053</a>), March (<a href="/sources/#work-025">#025</a>), Karpik on valuing singular goods (<a href="/sources/#work-029">#029</a>), Lamont on evaluation (<a href="/sources/#work-078">#078</a>), Hume (<a href="/sources/#work-002">#002</a>), Kahneman and Klein (<a href="/sources/#work-010">#010</a>), Bainbridge (<a href="/sources/#work-001">#001</a>), turned upstream.</dd>
+<dt>Counts against it</dt><dd>
+Sites built from briefs the person ranked low, made with the same effort, do as well on use, survival and the person’s own blind ratings as sites from briefs they ranked high. That would mean selection adds nothing over chance among agent-generated candidates, and the best policy is the person’s stated preference: more one-go work, shipped widely, with use measured afterwards. Either result is worth having.
+Or: forecasts at launch don’t become better calibrated over months of scoring.</dd>
+<dt>Design consequence</dt><dd>Put the supervision budget into instruments for choosing: forecasts, counterfactual builds, a taste model and traces of use. Not into a fiftieth verifier.</dd>
+</dl>
+</div>
+
+<h2 id="experiments">5. Three experiments, in order</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col"></th><th scope="col">Experiment</th><th scope="col">Cost</th><th scope="col">Answers</th></tr></thead>
+<tbody>
+<tr><td>E9</td><td><strong>Launch forecasts.</strong> One line at each first post; the pipeline scores it at 30, 60 and 90 days.</td><td>Seconds per launch; it runs itself.</td><td>Is the person calibrated about their own work, and does scoring improve it? (P2, P7)</td></tr>
+<tr><td>E10</td><td><strong>Chosen against random.</strong> 20 agent-written briefs; the person ranks them; build the top 5 and a random 5 from the bottom half, one go each; ship them identically; compare at 60 days.</td><td>Ten one-go builds and an hour of ranking.</td><td>Does the person’s choosing beat chance? (P7’s falsifier)</td></tr>
+<tr><td>E11</td><td><strong>Taste model.</strong> 200 blind pairs labelled by the person, matched on investment and reception; train; test on held-out pairs and on E10’s results.</td><td>A few hours of labelling.</td><td>Can the person’s taste be learned well enough to audit rather than make every choice? (P4, P6)</td></tr>
+</tbody></table></div>
+<p>Then give the model to the miniphim’s clock wakes, and see whether an idle wake becomes a good one.</p>
+
+<h2 id="revisions">6. What this does to the six</h2>
+<ul>
+  <li><strong>P1 and P3</strong> were written about checking. They still hold, but they describe a bottleneck this record has largely got past. P3 gains a twin: architecture decides where value becomes visible.</li>
+  <li><strong>P2</strong> applies most where feedback is worst, which is at selection, not task delegation. E9 tests it there.</li>
+  <li><strong>P4</strong> becomes the centre. Taste is the faculty that scales or doesn’t, and its four kinds of validity are now partly measurable.</li>
+  <li><strong>P5</strong> gets a new risk: choosing by appetite, building what is fun to build. Forecasts and the random arm of E10 are the check.</li>
+  <li><strong>P6</strong> gets its mechanism. The slow layer is where taste lives, and it delegates through a model plus an audit sample.</li>
+</ul>
+
+<h2 id="limits">7. Limits</h2>
+<p>One person, one year, one scene. Reception is a weak criterion and use is sparse. The finding that choosing matters more than checking may be specific to small, self-contained web projects, where one-go work is usually good enough. It would not carry to work where a single error is costly (money, safety, health). There, P1 and P3 remain the bottleneck. The numbers are rank correlations on a few hundred sites, with intervals on <a href="/testbed/#e8">the testbed</a>.</p>
+</main>
+<footer class="site-footer"><p>judge.mino.mobi is part of <a href="https://mino.mobi">mino.mobi</a>.</p></footer>
+</body>
+</html>

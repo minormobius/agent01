@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#07080c" />
+<meta name="description" content="MOONLET — ride a bicycle round the outside of a tiny 3-sphere world held by its own microgravity. Ride faster and you get lighter; the rocket takes you into orbit. Its roads are a Hopf link and a trefoil knot: knotted on its three-dimensional surface, though nothing can be knotted in the 4D space around it." />
+<title>MOONLET — ana</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="css/moonlet.css" />
+</head>
+<body>
+<div class="app">
+  <div class="stage">
+    <canvas id="gl" aria-label="Your 3D slice of a small four-dimensional moon: its curved surface, your bike, the roads, beacons, two little moons in orbit"></canvas>
+    <canvas id="ov" aria-hidden="true"></canvas>
+    <div class="hud">
+      <a class="home" href="../">ana</a>
+      <span class="title">MOONLET</span>
+    </div>
+    <div class="state" id="state"></div>
+    <div class="gauges" id="gauges"></div>
+    <div class="banner" id="banner"></div>
+    <div class="mapbox"><canvas id="map" aria-label="map of the whole moonlet as a ball on your own axes: roads, beacons, you, your forecast"></canvas></div>
+    <div class="twist" id="twist" aria-label="twist your slice into w"><div id="twistKnob"></div><span>twist into w</span></div>
+    <div class="stick" id="stick" aria-label="steer: right and left, up for ana, down for kata"><div id="stickKnob"></div><span class="a">ana</span><span class="k">kata</span></div>
+    <button class="circ" id="bcirc" hidden>HOLD: CIRCULARIZE</button>
+    <div class="btns">
+      <button id="bburn">ROCKET</button><button id="bjump">JUMP</button>
+      <button id="bbrake" class="small">BRAKE</button><button id="bgo" class="small">GO</button>
+    </div>
+    <div class="nogl" id="nogl" hidden>This page needs WebGL2, which this browser doesn't offer.</div>
+  </div>
+
+  <div class="panel">
+    <div class="readout" id="live"></div>
+    <div class="readout" id="hunt"></div>
+    <div class="btnrow"><button class="ghost" id="home">back to the start</button><button class="ghost" id="again">start again</button></div>
+    <div class="row"><label>play</label><div class="seg" id="mode"><button data-v="slalom" class="on">slalom</button><button data-v="beacons">beacon hunt</button></div></div>
+    <div class="row"><label>slice</label><div class="seg" id="lock"><button data-v="free" class="on">free</button><button data-v="target">follows the target</button></div></div>
+    <div class="row"><label>SAS</label><div class="seg" id="sas"><button data-v="true" class="on">wheels down</button><button data-v="false">off</button></div></div>
+    <div class="row"><label>steering</label><div class="seg" id="limiter"><button data-v="true" class="on">grip limiter</button><button data-v="false">raw</button></div></div>
+    <div class="row"><label>forces</label><div class="seg" id="forces"><button data-v="true" class="on">show</button><button data-v="false">hide</button></div></div>
+    <div class="row"><label>forecast</label><div class="seg" id="fore"><button data-v="true" class="on">on</button><button data-v="false">off</button></div></div>
+    <div class="row"><label>pedals</label><div class="seg" id="auto"><button data-v="false" class="on">held</button><button data-v="true">always on</button></div></div>
+    <p class="keys"><b>W</b> pedal · <b>S</b> brake · <b>A D</b> steer right and left · <b>Q E</b> steer kata and ana · <b>space</b> jump · <b>shift</b> rocket (along the nose) · in the air: <b>W S</b> pitch the nose down and up, <b>A D Q E</b> turn it (reaction wheels) · <b>C</b> hold to circularize · <b>J L</b> twist your slice · <b>H</b> back to the pad.</p>
+
+    <details open>
+      <summary>what's calculated</summary>
+      <p>The moonlet is a ball of rock in four dimensions, 100 m in radius, with hills. Its surface is a <b>3-sphere</b>: a whole three-dimensional world, closed up on itself. Nothing spins it: what holds you down is its own gravity, four's pinned law (the pull falls as 1/r², so orbits close, as ours do), 0.5 m/s² at the surface, a twentieth of Earth's.</p>
+      <p>You and the bike are 100 kg plus up to 2 kg of nitrogen. Every 1/120 s the page adds up the forces on you, ground or air, and steps you on: <b>gravity</b>, GMm/r² toward the centre; the <b>rocket</b>, 180 N along the nose, burning 0.25 kg/s, so you get lighter and a full tank is 14.2 m/s of Δv (Tsiolkovsky: vₑ ln(m₀/m₁)); the <b>ground</b>, whatever push keeps you on the surface given how it curves under you, solved each step; and the <b>tyres</b>, pedals (300 W), brakes and the sideways force that makes the bike go where it points, never more than μ times the ground's push. Show <b>forces</b> to see the four as arrows.</p>
+      <p>What falls out: riding round the curve takes v²/R of the pull, so the ground pushes less the faster you go, and the tyres grip less. At 7.07 m/s it pushes nothing and you're in orbit; the pedals get you there only in the limit, closing in over a minute. A hill's crest curves away faster than the sphere, so the ground lets go of you there sooner: over a slalom kicker at 3.6 m/s or more, you fly. Gravity on a slope slows you climbing and speeds you down (the selftest holds energy to a thousandth). Turn harder than the grip and the tyres slide; the <b>grip limiter</b> (like traction control) holds the handlebars to what they can grip; <b>raw</b> lets you slide.</p>
+      <p>In the air nothing turns you but the reaction wheels, at the rates you command: <b>W S</b> pitch the nose, the stick turns it. Point it and burn. <b>SAS</b> uses the same wheels to keep your wheels toward the ground (never the nose); off, you stay however you were turned. Land on your wheels at under 3 m/s or crash and bounce. The forecast line is where you'll fly with the rocket off, the ✕ where you'll come down. <b>Circularize</b> is an autopilot: it turns the nose to the Δv that makes your orbit circular and burns. Refuel standing on the pad.</p>
+    </details>
+    <details open>
+      <summary>the slalom</summary>
+      <p>Ten gates along ring 1, each set 4 m off the course: right, ana, left, kata, round and round. On a three-dimensional ground a gate is a <b>ring of posts</b> round its centre, across the course, and you have to go through the disk inside it. Your slice cuts the ring at two posts, coloured like the kerbs: teal where they stand ana of the gate's centre, pink kata, white when your slice runs through the middle. A gate set ana of the course is invisible until you lean ana toward it; then pink posts appear (you're still kata of its centre: keep leaning ana) and whiten as you line up. Three kickers on the course will throw you if you're fast. Miss a gate: +5 s.</p>
+    </details>
+    <details open>
+      <summary>steering through the roads</summary>
+      <p>The moonlet's surface is three-dimensional, so a road on it is a <b>tube</b>, 5 m across, round its centre line: there's room beside it to your right and left, and ana and kata of it too. Your view is a slice, and it cuts across the tube. Its kerbs are coloured by which side of the centre they lie on, against your slice (tailspin's trick): <b class="t">teal</b> where they're ana of it, <b class="p">pink</b> kata, white where your slice runs through the middle. So: <b>teal kerbs, lean kata</b> (Q, or the stick down); <b>pink kerbs, lean ana</b> (E, stick up); white, and the dashed centre line appears, you're on it. Off-centre, the tube looks narrower: at 2.5 m out it's gone. (Ball-lock style turning of your slice changes which way is ana, so set <b>slice</b> to free to steer by colour.)</p>
+    </details>
+    <details>
+      <summary>knots on a three-dimensional world</summary>
+      <p>The roads are two great circles in completely orthogonal planes (ice and violet) and a gold <b>trefoil knot</b> on the torus halfway between them. On the moonlet's surface, a three-dimensional world, they're tied as tight as rope: the two circles are <b>linked once</b> (the Hopf link) and the trefoil winds three times round one and twice round the other. The selftest measures it with Gauss's linking integral: −1.000, −3.000, −2.000.</p>
+      <p>Yet in the four-dimensional space the moonlet sits in, nothing can be knotted: there's a whole extra direction to lift any piece of a string over any other. A knot needs exactly three dimensions round it. The moonlet's skin has three, so its roads are knotted; the space it floats in has four, so the same curves, seen from there, are just loops. Ride ring 1 and you go round ring 2 once; fly up into orbit and you can leave them all behind.</p>
+      <p>The two little moons orbit at one height in those same two orthogonal planes. Each is always exactly √2 times its orbit's radius from the other, and they never meet: two orthogonal planes in four dimensions share only their centre point.</p>
+    </details>
+    <details>
+      <summary>how it's drawn</summary>
+      <p>One fragment shader ray-traces your three-dimensional slice (your forward, up and right; the fourth way, w, hidden) of the rock, the roads, the beacons, the moons and your bike, all as four-dimensional shapes: its wheels are rings in the plane of its heading and its up. The sun is a direction in four dimensions, so the light falls on the true 4D surface and shadows are cast through 4D. The overlay projects the forecast and the beacons into your slice: teal where they lie ana of it, pink kata. With <b>slice follows the beacon</b> your across-directions turn slowly about your heading so the next beacon stays in your slice; free, you twist it with the pad or J and L.</p>
+      <p>Checked: <code>test/moonlet.selftest.mjs</code> holds the speeds, the weight, the grip (five minutes of pedalling never pushes harder than it, never reaches orbit), a straight ride coming back round, a jump against Kepler, a skimming orbit, the forecast against the flight, escape, landings, the circularizer, the linking numbers, and the moons.</p>
+    </details>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

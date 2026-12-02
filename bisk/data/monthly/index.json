@@ -1,5 +1,12 @@
 [
   {
+    "month": "2026-11",
+    "label": "November 2026",
+    "generatedAt": "2026-12-02T00:36:48.022Z",
+    "editions": 30,
+    "builders": 12
+  },
+  {
     "month": "2026-10",
     "label": "October 2026",
     "generatedAt": "2026-11-01T12:12:11.295Z",

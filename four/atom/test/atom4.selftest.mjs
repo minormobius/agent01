@@ -105,7 +105,8 @@ for (const d of [3, 4]) {
 /* 7 · the 4D table's shape */
 {
   const n4 = TABLE[4].filter((el) => P.isNoble(el, 4)).map((el) => el.Z), lay = P.layout(TABLE, 4);
-  ok(n4.join() === "2,12,22,50,78" && lay.periods.map((p) => p.length).join() === "2,10,10,28,28", `4D noble gases ${n4.join(", ")}, rows of 2, 10, 10, 28, 28 (s² p⁸ closes a ten-electron shell)`);
+  ok(n4.join() === "2,12,22,50,78,138" && lay.periods.map((p) => p.length).join() === "2,10,10,28,28,60,2" && lay.cells.filter((c) => c.block === "f").map((c) => c.el.Z).join() === Array.from({ length: 32 }, (_, i) => 81 + i).join(),
+    `4D noble gases ${n4.join(", ")}, rows of 2, 10, 10, 28, 28, 60 and the seventh begun (s² p⁸ closes a ten-electron shell), the sixth's f block 81–112 drawn as a band`);
   ok(TABLE[4][6].config === "1s2 2s2 2p3" && /carbon-like/.test(P.role(TABLE[4][6], 4, lay.cells[6])), "element 7 is 4D's carbon: s² p³, five outer electrons, half a shell");
   ok(lay.cells.every((c) => c.col >= 1 && c.col <= lay.W) && new Set(lay.cells.map((c) => c.row * 100 + c.col)).size === lay.cells.length, `4D layout: ${lay.W} columns, no two elements in one cell`);
 }
@@ -132,6 +133,7 @@ for (const d of [3, 4]) {
 {
   ok(F.propagatorPower(1, 3) === 1 && F.propagatorPower(2, 4) === 1 && F.propagatorPower(1, 4) === 1.5, "Maxwell's 1/k² gives 1/r in 3D and 1/r² in 4D; 1/r in 4D needs 1/k³");
   ok(F.unitary(1, 3) && F.unitary(1, 4) && !F.unitary(1.5, 4) && F.scalingDim(1.5, 4) === 1 && F.unitarityFloor(4) === 1.5, "a = 1 meets the unitarity bound in any dimension; a = 3/2 in 4+1 has Δ = 1 < 3/2");
+  ok(F.fieldStrengthDim(1, 3) === 2 && F.fieldStrengthFloor(3) === 2 && F.fieldStrengthDim(1.5, 4) === 2 && F.fieldStrengthFloor(4) === 3, "the field strength: Maxwell in 3+1 sits on its bound (2); the pinned law's in 4+1 has dimension 2 < 3 (Heydeman et al. 2020)");
   ok(F.laplacianPowerCoeff(-1, 3) === 0 && F.laplacianPowerCoeff(-1, 4) === -1 && F.laplacianPowerCoeff(-2, 4) === 0 && F.fluxGrowth(3) === 0 && F.fluxGrowth(4) === 1, "1/r is harmonic in 3D, not in 4D (∇² 1/r = −1/r³), where 1/r² is; its flux grows as r");
   // the shell theorem, by brute force: average the point potential over a sphere and compare with shellPotential
   let worst3 = 0, worst4 = 0; const gauss = normal(rng(11));
@@ -504,17 +506,17 @@ function G4rank(pts) { return G.rank(pts.slice(1).map((p) => p.map((v, i) => v -
     `the cluster census covers 3–7 molecules for all three, each with ≥ 300 starts: minima sorted, the looser floor ≤ the count, Chao1 ≥ minima found (${rows.length} searches)`);
 }
 
-/* 26 · the names (js/names.js): the chapters' names where they gave one, 24 new elements, symbols unique and none of ours */
+/* 26 · the names (js/names.js): the chapters' names where they gave one, 52 new elements, symbols unique and none of ours */
 {
   const { names, OURS } = await import(path.join(here, "../js/names.js")), { TABLE } = await import(path.join(here, "../js/table.js"));
   const N = names(TABLE, 4), all = [...N.values()], at = (Z) => N.get(Z);
   const kept = { 1: "iydrogen", 3: "mithium", 7: "darbon", 9: "oitrogen", 10: "pxygen", 13: "todium" };
   const syms = all.filter((e) => e.sym).map((e) => e.sym), ours = new Set(OURS.map((o) => o.sym));
-  ok(Object.entries(kept).every(([Z, n]) => at(+Z).name === n) && at(6).isNew && at(8).isNew && all.filter((e) => e.isNew).length === 24 && all.length === 78
-    && new Set(all.filter((e) => e.ours).map((e) => e.ours.Z)).size === 54 && new Set(syms).size === syms.length
+  ok(Object.entries(kept).every(([Z, n]) => at(+Z).name === n) && at(6).isNew && at(8).isNew && all.filter((e) => e.isNew).length === 52 && all.length === 140
+    && new Set(all.filter((e) => e.ours).map((e) => e.ours.Z)).size === 88 && new Set(syms).size === syms.length
     && syms.filter((s) => ours.has(s)).every((s) => s === "H") && at(7).sym === "D" && at(10).sym === "Px" && at(3).sym === "Mi"
     && [...names(TABLE, 3).values()].every((e) => !e.isNew && e.name === OURS[e.Z - 1].name),
-    `the 4D elements' names: 54 answer to our 54, one each (mithium, darbon, oitrogen, pxygen, todium as the chapters call them), 24 are new, elements 6 and 8 among them; symbols unique, none of ours but iydrogen's H`);
+    `the 4D elements' names: 88 answer to our 88, one each (mithium, darbon, oitrogen, pxygen, todium as the chapters call them), 52 are new, elements 6 and 8 among them; symbols unique, none of ours but iydrogen's H`);
 }
 
 /* 27 · the filling diagram (four/table/filling.js): Madelung's diagonals, with 4D's capacities, are the order the
@@ -524,20 +526,24 @@ function G4rank(pts) { return G.rank(pts.slice(1).map((p) => p.map((v, i) => v -
   const F = await import(path.join(here, "../../table/filling.js")), { TABLE } = await import(path.join(here, "../js/table.js"));
   const seen = []; for (const el of TABLE[4]) for (const o of el.orb) if (!seen.includes(o.s)) seen.push(o.s);
   const order4 = F.order(4).map((q) => q.name), first = order4.slice(0, seen.length);
-  let lend = 0, onlyD = true;
+  let lend = 0, onlyD = true; const past = [];
+  // the order each subshell first fills to half its capacity (single atoms lending an electron don't move it)
+  const half = new Map(); for (const el of TABLE[4]) for (const [sh, k] of F.parseConfig(el.config)) if (!half.has(sh) && k >= F.capacity("spdf".indexOf(sh.at(-1)), 4) / 2) half.set(sh, el.Z);
+  const byHalf = [...half.keys()].sort((a, b) => half.get(a) - half.get(b));
   for (const el of TABLE[4]) {
     const occ = F.parseConfig(el.config), plain = new Map(); let left = el.Z;
     for (const q of F.order(4)) { if (!left) break; const k = Math.min(left, q.cap); plain.set(q.name, k); left -= k; }
     const diff = [...new Set([...occ.keys(), ...plain.keys()])].filter((sh) => (occ.get(sh) ?? 0) !== (plain.get(sh) ?? 0));
+    if (diff.length && el.Z > 78) { past.push(el.Z); continue; }
     if (diff.length) { lend++; onlyD = onlyD && diff.every((sh) => /[sd]$/.test(sh)) && diff.some((sh) => sh.endsWith("d") && occ.get(sh) > plain.get(sh)); }
   }
-  ok(seen.every((sh, i) => sh === first[i]) && F.nobles(4, 5).join() === "2,12,22,50,78" && F.nobles(3, 5).join() === "2,10,18,36,54" && lend === 20 && onlyD,
-    `4D fills along our diagonals (${seen.join(" ")}), each box holding 2(l + 1)²: rows close at ${F.nobles(4, 5).join(", ")}; the ${lend} atoms off the plain filling are d-block atoms lending s electrons to d`);
+  ok(byHalf.every((sh, i) => sh === order4[i]) && F.nobles(4, 6).join() === "2,12,22,50,78,138" && F.nobles(3, 5).join() === "2,10,18,36,54" && lend === 20 && onlyD,
+    `4D fills along our diagonals (${byHalf.join(" ")}, each by when it's half full), each box holding 2(l + 1)²: rows close at ${F.nobles(4, 6).join(", ")}; to 78 the ${lend} atoms off the plain filling are d-block atoms lending s electrons to d; past it ${past.length} more (${past.join(", ")})`);
 }
 
-/* 28 · the pages outside ATOM⁴'s chapters (where we are, the big table): every element their scripts draw into exists */
+/* 28 · the pages outside ATOM⁴'s chapters (the big table, fields, Bluminium, Hund): every element their scripts draw into exists */
 {
-  for (const [page, script] of [["../../start/index.html", "../../start/start.js"], ["../../table/index.html", "../../table/viewer.js"], ["../../fields/index.html", "../../fields/fields.js"]]) {
+  for (const [page, script] of [["../../table/index.html", "../../table/viewer.js"], ["../../fields/index.html", "../../fields/fields.js"], ["../bluminium.html", "../js/bluminium.js"], ["../hund.html", "../js/hundpage.js"]]) {
     const html = fs.readFileSync(path.join(here, page), "utf8"), js = fs.readFileSync(path.join(here, script), "utf8");
     const want = [...new Set([...js.matchAll(/\$\(\s*["'`]([A-Za-z0-9_-]+)["'`]\s*\)/g)].map((m) => m[1]))], ids = new Set([...(html + js).matchAll(/id="([^"]+)"/g)].map((m) => m[1])); // the page's, and those the script writes itself
     const missing = want.filter((id) => !ids.has(id) && !/\$\{/.test(id));
@@ -1006,6 +1012,367 @@ function G4rank(pts) { return G.rank(pts.slice(1).map((p) => p.map((v, i) => v -
   let m = toy.Yp + 4 * toy.Ya, m9 = toy.Z[9] * 19; for (let Z = 4; Z <= 20; Z++) m += toy.Z[Z] * A(Z);
   ok(Math.abs(pp.shalf * 0.75 - 1) < 0.01 && Math.abs(pp.Ya - (0.0625 + (0.75 - pp.Yp) / 4)) < 1e-9 && Math.abs(m - 1) < 1e-8 && m9 / m > 0.95,
     `burning together: proton–proton alone halves the hydrogen at s = ${pp.shalf.toFixed(4)} (exact ${(1 / 0.75).toFixed(4)}), the network keeps mass to ${Math.abs(m - 1).toExponential(0)}, and fast captures below element 9 pile the zone at element 9 (${((100 * m9) / m).toFixed(1)}% of its mass)`);
+}
+
+/* 56 · the main sequence in any d (js/mainseq.js, the stars chapter): light's constants in 3D (a and σ, CODATA), the
+   tabulated Fermi–Dirac electrons against burning.js's direct pressure in both worlds, and Eddington's homology: radiative
+   stars of constant opacity burning as ρT⁴ brighten as M³ (two stars solved by the shooting method) */
+{
+  const MS = await import(path.join(here, "../js/mainseq.js")), BUx = await import(path.join(here, "../js/burning.js"));
+  const comp = { X: 0.7, Y: 0.28, Z: 0.02 }, kappa = () => 0.04, eps = (rho, T) => 1e-37 * rho * T ** 4, M = 1.989e30, G = 6.6743e-11;
+  const a = MS.star({ d: 3, M, G, comp, eps, kappa }, [Math.log(2e16), Math.log(1.5e7), Math.log(7e8), Math.log(4e26)]), b = a.ok ? MS.star({ d: 3, M: 2 * M, G, comp, eps, kappa }, a.p.map((v, i) => v + [0, 0.1, 0.3, 2.0][i])) : { ok: false };
+  const eosErr = Math.max(...[[3, 1e30, 1e7], [3, 1e33, 1e7], [3, 1e32, 3e6], [4, 1e40, 1e7], [4, 1e44, 1e7]].map(([d, ne, T]) => Math.abs(MS.electronP(d, ne, T) / BUx.electronPressure(d, ne, T) - 1)));
+  const ratio = a.ok && b.ok ? b.L / a.L : NaN;
+  ok(Math.abs(MS.aRad(3) / 7.565733e-16 - 1) < 1e-5 && Math.abs(MS.sigmaSB(3) / 5.670374e-8 - 1) < 1e-5 && eosErr < 0.005 && Math.abs(ratio / 8 - 1) < 0.1,
+    `the main sequence: light's a and σ to 10⁻⁵, the tabulated electrons within ${(100 * eosErr).toFixed(2)}% of Fermi–Dirac, and doubling a radiative star's mass brightens it ${ratio.toFixed(2)}× (Eddington's homology: 8)`);
+  // relaxation (js/relax.js) solves the same equations on a mesh all at once: from the shot star's profile it lands on
+  // the same star, to the mesh's second-order error (3×10⁻⁴ at 400 nodes)
+  const RX = await import(path.join(here, "../js/relax.js")), rx = a.ok ? RX.relax({ d: 3, M, G, comp, eps, kappa }, a.prof, { N: 400 }) : { ok: false };
+  const rxErr = rx.ok ? Math.max(...["L", "R", "Pc", "Tc"].map((k) => Math.abs(rx[k] / a[k] - 1))) : NaN;
+  ok(rx.ok && rxErr < 1e-3, `relaxation from the shot star's profile: ${rx.ok ? `the same star to ${rxErr.toExponential(1)} (L, R, Pc, Tc) in ${rx.it} Newton steps` : `failed (${rx.why})`}`);
+}
+
+/* 57 · liquid and vapour by Gibbs-ensemble Monte Carlo (js/gibbs.js, the liquids): a box's energy is md.js's Ewald sum
+   plus the short-range pairs, the hard core between opposite charges and the pairs' uniform tail, checked on NIST's SPC/E reference configuration; and after
+   displacements, turns, transfers and volume moves in 3D and 4D, the running energies equal a fresh sum */
+{
+  const GB = await import(path.join(here, "../js/gibbs.js")), MD = await import(path.join(here, "../js/md.js")), A = 1.8897261, q = 0.4238, th = (109.47 * Math.PI) / 180;
+  const kindOf = (d) => ({ sites: [{ q: -2 * q, t: "X", at: Array(d).fill(0) }, { q, t: "H", at: [A * Math.cos(th / 2), A * Math.sin(th / 2), ...Array(d - 2).fill(0)] }, { q, t: "H", at: [A * Math.cos(th / 2), -A * Math.sin(th / 2), ...Array(d - 2).fill(0)] }] });
+  const pairs = { "X|X": { lj: [0.6502 / 2625.4996, 3.166 * A] } };
+  const lines = fs.readFileSync(path.join(here, "fixtures/nist-spce-1.txt"), "utf8").trim().split("\n"), M = +lines[1], L = 20 * A, xs = [];
+  for (let i = 0; i < 3 * M; i++) { const f = lines[2 + i].trim().split(/\s+/); xs.push([+f[1] * A, +f[2] * A, +f[3] * A]); }
+  const g = new GB.Gibbs({ d: 3, kind: kindOf(3), pairs, N: [M, 20], V: [L ** 3, 2 * L ** 3], seed: 4 });
+  g.box[0].mols = Array.from({ length: M }, (_, m) => ({ c: Float64Array.from(xs[3 * m]), off: [0, 1, 2].map((s) => Float64Array.from(xs[3 * m + s], (v, k) => { const u = v - xs[3 * m][k]; return u - L * Math.round(u / L); })) })); g.setup(0); // unwrapped: the file wraps some hydrogens
+  const B = g.box[0], X = Float64Array.from(xs.flat()), Q = Float64Array.from(xs.map((_, i) => (i % 3 ? q : -2 * q))), exs = []; for (let m = 0; m < M; m++) exs.push([3 * m, 3 * m + 1], [3 * m, 3 * m + 2], [3 * m + 1, 3 * m + 2]);
+  let E = new MD.Ewald(3, L, { alpha: B.al, rc: B.rc, nmax: 6 }).compute(X, Q, new Float64Array(9 * M), exs).E;
+  for (let a = 0; a < M; a++) for (let b = a + 1; b < M; b++) { const r = xs[3 * a].map((v, k) => { const u = v - xs[3 * b][k]; return u - L * Math.round(u / L); }); const r2 = r.reduce((t, v) => t + v * v, 0); if (r2 < B.rc ** 2) E += MD.shortPair(pairs["X|X"], r2)[0]; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { if ((i === 0) === (j === 0)) continue; const u = xs[3 * a + i].map((v, k) => { const w = v - xs[3 * b + j][k]; return w - L * Math.round(w / L); }), s2 = u.reduce((t, v) => t + v * v, 0); if (s2 < B.rc ** 2) E += 0.01 * (2.25 / s2) ** 6; } } // and the hard core between opposite charges
+  let I = 0; for (let k = 0, h = (40 * B.rc - B.rc) / 200000; k <= 200000; k++) { const r = B.rc + k * h; I += (k === 0 || k === 200000 ? 0.5 : 1) * MD.shortPair(pairs["X|X"], r * r)[0] * 4 * Math.PI * r * r * h; }
+  E += (M * M * I) / (2 * L ** 3);
+  const Eg = B.E; let drift = 0, moved = 0;
+  for (const [d, N, T] of [[3, [M, 20], 500], [4, [24, 12], 900]]) {
+    const h = d === 3 ? g : new GB.Gibbs({ d, kind: kindOf(4), pairs, N, V: [24 * 6.3 ** 4, 12 * 5 * 6.3 ** 4], seed: 9 });
+    for (let c = 0; c < 2; c++) h.cycle(T * 3.166811563e-6, 30);
+    moved += h.moved || 0; for (const b of [0, 1]) { const e = h.box[b].E; drift = Math.max(drift, Math.abs(h.check(b)) / (1 + Math.abs(e))); }
+  }
+  ok(Math.abs(Eg / E - 1) < 1e-6 && drift < 1e-9 && moved > 0, `Gibbs Monte Carlo: NIST's SPC/E configuration's energy as md.js's Ewald sum plus pairs and tail (${(Eg / E - 1).toExponential(1)}), and the running energies after ${moved} transfers and every other move equal a fresh sum (${drift.toExponential(1)})`);
+}
+
+/* 58 · the independent audit's failure contracts (four.mino.mobi audit, report 01): a Hartree–Fock run cut off after one
+   iteration must say it didn't converge (it used to report its exhausted budget as convergence); the main sequence's
+   tabulated electron pressure must not jump at the table's edges (it used to fall to an ideal gas past the dense edge,
+   losing 99.9% of the pressure at 10⁶ K) */
+{
+  const GA = await import(path.join(here, "../js/gauss.js")), MS = await import(path.join(here, "../js/mainseq.js")), res = [];
+  for (const d of [3, 4]) { const R = d === 3 ? 1.4 : 3.0, z = Array(d).fill(0), atoms = [{ Z: 1, at: z }, { Z: 1, at: [R, ...z.slice(1)] }], basis = [[0, [13.0, 1.96, 0.44, 0.122]], [1, [0.8]]];
+    const sh = atoms.flatMap((a, k) => GA.shellsFor(a, basis).map((x) => ({ ...x, atom: k }))), one = GA.hartreeFock(atoms, sh, d, { nAlpha: 1, nBeta: 1, maxIter: 1 }), full = GA.hartreeFock(atoms, sh, d, { nAlpha: 1, nBeta: 1 });
+    res.push(!one.converged && full.converged); }
+  const jump = Math.max(...[[3, 1e36, 1e6], [4, 1e50, 1e6], [3, 1e30, 1e3], [4, 1e40, 1e3]].map(([d, ne, T], i) => i < 2 ? Math.abs(MS.electronP(d, ne * 1.0002, T) / MS.electronP(d, ne * 0.9998, T) - 1) : Math.abs(MS.electronP(d, ne, T * 0.9998) / MS.electronP(d, ne, T * 1.0002) - 1)));
+  ok(res.every(Boolean) && jump < 0.005, `the audit's contracts: a one-iteration Hartree–Fock run reports no convergence in 3D and 4D, the full one converges; the stellar electron pressure moves at most ${(100 * jump).toFixed(2)}% across the table's dense and cold edges`);
+}
+
+/* 59 · unrestricted MP2 (js/gauss.js ump2, for open shells: atoms with unpaired electrons, triplet molecules): on a
+   closed shell it must be closed-shell MP2 exactly, in 3D and 4D, and on an open shell it must lower the energy */
+{
+  const GA = await import(path.join(here, "../js/gauss.js")), diffs = []; let lower = true;
+  for (const d of [3, 4]) { const z = Array(d).fill(0), R = d === 3 ? 1.733 : 2.8, atoms = [{ Z: 9, at: z }, { Z: 1, at: [R, ...z.slice(1)] }], basis = (Z) => (Z === 1 ? [[0, [13.0, 1.96, 0.44, 0.122]], [1, [0.8]]] : [[0, [1200, 180, 41, 11.6, 3.7, 1.2, 0.4, 0.13]], [1, [17, 3.9, 1.1, 0.3]], [2, [1.2]]]);
+    const sh = atoms.flatMap((a, k) => GA.shellsFor(a, basis(a.Z)).map((x) => ({ ...x, atom: k }))), one = GA.oneElectron(sh, atoms, d), ERI = GA.twoElectron(sh, d, one.F), r = GA.hartreeFock(atoms, sh, d, { nAlpha: 5, nBeta: 5, ints: { one, ERI } });
+    diffs.push(Math.abs(GA.mp2(r, ERI, { frozen: 1 }).E2 - GA.ump2(r, ERI, { frozen: 1 }).E2));
+    const at = [atoms[0]], sa = GA.shellsFor(at[0], basis(9)).map((x) => ({ ...x, atom: 0 })), o1 = GA.oneElectron(sa, at, d), E1 = GA.twoElectron(sa, d, o1.F), ra = GA.hartreeFock(at, sa, d, { nAlpha: 5, nBeta: 4, ints: { one: o1, ERI: E1 } });
+    lower = lower && ra.converged && GA.ump2(ra, E1, { frozen: 1 }).E2 < 0; }
+  ok(Math.max(...diffs) < 1e-12 && lower, `unrestricted MP2: on a closed shell it is closed-shell MP2 to ${Math.max(...diffs).toExponential(0)} hartree in both worlds, and it lowers an open-shell atom's energy`);
+}
+
+/* 60 · a stellar plasma under the lens vacuum (js/plasma.js, the stars chapter): the screening cloud's potential at a
+   nucleus, −q∫d^dk/(2π)^d G²κ/(1 + Gκ), against its closed forms (ours Debye's √(4πκ), 4D (4π²)^{4/3}κ^{1/3}/12√3π),
+   by quadrature in both worlds */
+{
+  const PL = await import(path.join(here, "../js/plasma.js")), errs = [];
+  for (const d of [3, 4]) for (const kappa of [1e-4, 0.03, 2]) {
+    const c = PL.kernelC(d), S = d === 3 ? 4 * Math.PI : 2 * Math.PI ** 2, f = (k) => { const G = c / k ** (d - 1); return (k ** (d - 1) * G * G * kappa) / (1 + G * kappa); };
+    const scale = PL.screeningLength(d, kappa), M = 400000; let I = 0; for (let i = 0; i < M; i++) { const t = (i + 0.5) / M, k = (t / (1 - t)) / scale; I += f(k) / (scale * (1 - t) ** 2); } I /= M; // k = x/(1−x) over (0, ∞)
+    errs.push(Math.abs((-S * I) / (2 * Math.PI) ** d / PL.inducedPotential(d, kappa) - 1));
+  }
+  ok(Math.max(...errs) < 1e-4, `plasma screening: the cloud's potential at a nucleus matches Debye's √(4πκ) in ours and (4π²)^{4/3}κ^{1/3}/12√3π in 4D, by quadrature, to ${Math.max(...errs).toExponential(1)}`);
+}
+{ // strong screening's ion sphere: ours −0.9 Z²/a (Salpeter), 4D's against a Monte Carlo of the 4-ball's ⟨1/|r − r'|⟩
+  const PL = await import(path.join(here, "../js/plasma.js"));
+  let seed = 987; const rnd = () => { seed ^= seed << 13; seed >>>= 0; seed ^= seed >>> 17; seed ^= seed << 5; seed >>>= 0; return seed / 4294967296; }, pt = () => { for (;;) { const x = [0, 0, 0, 0].map(() => 2 * rnd() - 1); if (x.reduce((s, v) => s + v * v, 0) < 1) return x; } };
+  let inv = 0; const M = 400000; for (let i = 0; i < M; i++) { const a = pt(), b = pt(); inv += 1 / Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2], a[3] - b[3]); }
+  const mc4 = -4 / 3 + 0.5 * (inv / M), e3 = Math.abs(PL.ionSphereCoef(3) + 0.9), e4 = Math.abs(PL.ionSphereCoef(4) / mc4 - 1);
+  ok(e3 < 1e-4 && e4 < 5e-3, `plasma ion sphere: ours −0.9 Z²/a to ${e3.toExponential(0)}; 4D ${PL.ionSphereCoef(4).toFixed(4)} against a Monte Carlo ${mc4.toFixed(4)}`);
+}
+
+/* 61 · 4D's cloud terms in the liquid tools: md.js's damped C f_n(Br)/r^k pair (its force against a finite difference),
+   tools/molff.mjs's fitted field carrying them (against the terms written out: q c/r³ and −3cc′/r⁵ per site pair), and
+   gibbs.js cutting short-range terms by molecule (its running energy against a fresh sum after moves) */
+{
+  const MD = await import(path.join(here, "../js/md.js")), MF = await import(path.join(here, "../tools/molff.mjs")), { MOLS } = await import(path.join(here, "../tools/molpair.mjs")), { Gibbs } = await import(path.join(here, "../js/gibbs.js"));
+  let fe = 0; for (const [n, k] of [[3, 3], [5, 5]]) for (const r of [2, 4, 9]) { const p = { ttr: [n, 1.3, -0.7, k] }, h = 1e-5, f = MD.shortPair(p, r * r)[1] * r, fd = -(MD.shortPair(p, (r + h) ** 2)[0] - MD.shortPair(p, (r - h) ** 2)[0]) / (2 * h); fe = Math.max(fe, Math.abs(f / fd - 1)); }
+  const M = MOLS.PxGl2, P = [-0.3, 5, 4.5, 4, 20, 30, 40, -2, 1.5], ttd = (n, x) => { let t = 1, s = 1; for (let k = 1; k <= n; k++) { t *= x / k; s += t; } return 1 - Math.exp(-x) * s; };
+  const { pairs } = MF.termsOf(P, M), qq = (i) => (i ? P[0] : -2 * P[0]), cl = (i) => (i ? P[8] : P[7]), key = (i, j) => (i && j ? "L|L" : !i && !j ? "X|X" : "X|L");
+  let rnd = 7; const u = () => ((rnd = (rnd * 16807) % 2147483647) / 2147483647) * 6 - 3, A = [0, 1, 2].map(() => [u(), u(), u(), u()]), Bm = [0, 1, 2].map(() => [u() + 8, u(), u(), u()]); let Ex = 0;
+  A.forEach((a, i) => Bm.forEach((b, j) => { const r = Math.hypot(...a.map((x, k) => x - b[k])), tt = (pairs[key(i, j)].sum ?? [pairs[key(i, j)]])[0], bb = tt.tt[1]; Ex += (qq(i) * qq(j)) / r + MD.shortPair(tt, r * r)[0] + (ttd(3, bb * r) * (qq(i) * cl(j) + cl(i) * qq(j))) / r ** 3 - (ttd(5, bb * r) * 3 * cl(i) * cl(j)) / r ** 5; }));
+  const de = Math.abs(MF.modelEnergy(P, M, A, Bm) / Ex - 1);
+  const kind = { sites: [{ m: 1, q: -0.6, t: "X", at: [0, 0, 0, 0] }, { m: 1, q: 0.3, t: "L", at: [2, 1, 0, 0] }, { m: 1, q: 0.3, t: "L", at: [-2, 1, 0, 0] }], constraints: [[0, 1], [0, 2], [1, 2]] };
+  const g = new Gibbs({ d: 4, kind, pairs, N: [40, 4], V: [40 * 9 ** 4, 80 * 9 ** 4], seed: 3, group: true }); for (let c = 0; c < 3; c++) g.cycle(0.01, 20, { volume: true });
+  const drift = Math.max(Math.abs(g.check(0)), Math.abs(g.check(1)));
+  ok(fe < 1e-6 && de < 1e-12 && drift < 1e-9, `4D cloud terms: damped C f_n/r^k force to ${fe.toExponential(0)}; the fitted field's pairs equal the written-out terms to ${de.toExponential(0)}; Gibbs with a molecule cut-off keeps its running energy to ${drift.toExponential(0)} hartree`);
+}
+
+/* 62 · magnetic fields in plasma (js/mhd.js, the plasma page): every 4D bivector is two planes at rates |l| ± |r| from its
+   left and right halves (the canonical form rebuilds it); ideal flow carries F as a 2-form, its Lie derivative equal to
+   d(i_v F) for a closed F (Cartan); and along a parcel integrated through a swirling, compressing flow, F∧F/ρ stays put
+   while the field grows, and a simple field stays simple */
+{
+  const M = await import(path.join(here, "../js/mhd.js"));
+  let seed = 11; const u = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1; let rebuilt = 0, rates = 0;
+  for (let t = 0; t < 120; t++) {
+    const c = Array.from({ length: 6 }, u); if (t % 4 === 0) { c[5] = c[0]; c[4] = -c[1]; c[3] = c[2]; } // all left, the degenerate case
+    const F = M.fromSix(c), cf = M.canonical(F), R = [0, 1, 2, 3].map((i) => [0, 1, 2, 3].map((j) => cf.a * (cf.v[i] * cf.u[j] - cf.u[i] * cf.v[j]) + cf.b * (cf.x[i] * cf.w[j] - cf.w[i] * cf.x[j])));
+    rebuilt = Math.max(rebuilt, ...R.flat().map((x, k) => Math.abs(x - F.flat()[k]))); rates = Math.max(rates, Math.abs(cf.a ** 2 + cf.b ** 2 - M.size2(F)), Math.abs(cf.a * cf.b - M.pf(F)));
+  }
+  const A = (x) => [Math.sin(x[1] + 0.3 * x[2]), Math.cos(x[2]) * x[3], Math.sin(x[0] * x[3]), Math.cos(x[0] + x[1])], hh = 1e-4;
+  const Ff = (x) => { const dA = [0, 1, 2, 3].map((k) => { const p = A(x.map((q, i) => q + (i === k ? hh : 0))), m = A(x.map((q, i) => q - (i === k ? hh : 0))); return p.map((z, j) => (z - m[j]) / (2 * hh)); }); return [0, 1, 2, 3].map((i) => [0, 1, 2, 3].map((j) => dA[i][j] - dA[j][i])); };
+  const lc = M.lieAndCartan(Ff, M.FLOWS.cells, 0.4, [0.2, 0.4, -0.3, 0.7], 1e-3), cartan = Math.max(...lc.lie.flat().map((x, k) => Math.abs(x - lc.cartan.flat()[k])));
+  const two = M.carry(M.FLOWS.cells, 0.4, [0.3, -0.5, 0.8, 0.1], M.fromSix([1, 0, 0, 0, 0, 0.4]), 8, 120, 16), one = M.carry(M.FLOWS.swirl, 0.4, [0.3, -0.5, 0.8, 0.1], M.fromSix([0, 0.6, 0.6, 0.2, 0.2, 0]), 8, 120, 16);
+  const drift = Math.max(...two.map((r) => Math.abs(r.s / two[0].s - 1))), grew = Math.max(...two.map((r) => r.a)) / two[0].a, stays = Math.max(...one.map((r) => Math.abs(r.b) / r.a));
+  ok(rebuilt < 1e-12 && rates < 1e-12 && cartan < 1e-5 && drift < 1e-6 && grew > 20 && stays < 1e-9,
+    `4D field anatomy and frozen flux: two planes at |l| ± |r| rebuild every bivector to ${rebuilt.toExponential(0)}; ℒ_v F = d(i_v F) to ${cartan.toExponential(0)}; along a parcel F∧F/ρ held to ${drift.toExponential(0)} while the field grew ×${grew.toFixed(0)}, and a simple field's second rate stayed under ${stays.toExponential(0)}`);
+}
+
+/* 63 · kinematic dynamos (js/dynamo.js, the plasma page): with no flow a field decays at exactly ηk² in ours and η|k|³ in
+   4D under the lens; a planar flow can't make one (Zeldovich's theorem); Roberts's helical cells can, in both worlds */
+{
+  const D = await import(path.join(here, "../js/dynamo.js"));
+  const none4 = D.growth({ d: 4, flow: D.FLOWS.none, kz: 0.5, kw: 0.5, eta: 0.2, N: 8, T: 30 }).rate, exact4 = -0.2 * Math.pow(0.5, 1.5);
+  const none3 = D.growth({ d: 3, flow: D.FLOWS.none, kz: 0.5, eta: 0.4, N: 8, T: 30 }).rate, exact3 = -0.4 * 0.25;
+  const rob3 = D.growth({ d: 3, flow: D.FLOWS.roberts, kz: 0.45, eta: 0.2, N: 16, T: 24 }).rate, rob4 = D.growth({ d: 4, flow: D.FLOWS.roberts, kz: 0.45, eta: 0.2, N: 16, T: 24 }).rate;
+  const flat4 = D.growth({ d: 4, flow: D.FLOWS.planar, kz: 0.45, kw: 0.3, eta: 0.2, N: 16, T: 24 }).rate;
+  ok(Math.abs(none4 / exact4 - 1) < 0.02 && Math.abs(none3 / exact3 - 1) < 0.02 && rob3 > 0.1 && rob4 > rob3 && flat4 < 0,
+    `kinematic dynamos: free decay at η|k|³ in 4D (${none4.toFixed(4)} against ${exact4.toFixed(4)}) and ηk² in ours; Roberts's cells grow a field (ours ${rob3.toFixed(3)}, 4D ${rob4.toFixed(3)} at Rm 5), a planar flow doesn't (${flat4.toFixed(3)})`);
+}
+
+/* 64 · a charge in 4D fields (js/drift.js, drift golf): unpushed in a field of two planes it stays within 2|v|/b of where it
+   started (a perfect bottle: no field lines to leave along); pushed, it drifts at −F⁻¹E; in a one-plane field a push along
+   the free sheet runs away as E t; and every hole of the course can be played in par (its recorded way round, replayed) */
+{
+  const D = await import(path.join(here, "../js/drift.js"));
+  const F = D.bivector({ xy: 2, zw: 0.7 }), v0 = [0.3, -0.5, 0.8, 0.4]; let st = { x: [0, 0, 0, 0], v: v0 }, mx = 0;
+  for (let i = 0; i < 40000; i++) { st = D.step(st, () => F, [0, 0, 0, 0], 0, 0.005); mx = Math.max(mx, Math.hypot(...st.x)); }
+  const bound = (2 * Math.hypot(...v0)) / 0.7, kept = Math.abs(Math.hypot(...st.v) / Math.hypot(...v0) - 1);
+  const E = [0.5, 0.2, 0, 0]; st = { x: [0, 0, 0, 0], v: [0, 0, 0, 0] }; for (let t = 0; t < 200; t += 0.005) st = D.step(st, () => F, E, 0, 0.005);
+  const vd = D.driftVelocity(F, E, 0), dErr = Math.max(...st.x.map((x, i) => Math.abs(x / 200 - vd[i])));
+  const S = D.bivector({ zw: 3 }); st = { x: [0, 0, 0, 0], v: [0, 0, 0, 0] }; for (let t = 0; t < 10; t += 0.005) st = D.step(st, () => S, E, 0, 0.005);
+  const run = Math.abs(Math.hypot(...st.v) / (Math.hypot(...E) * 10) - 1);
+  const holes = D.HOLES.map((h) => { let x = [...h.tee, 0, 0]; for (const [deg, s] of h.proof) { const r = D.stroke(h, x, (deg * Math.PI) / 180, s, { every: 1000 }); if (r.holed) return true; if (r.off) return false; x = r.end; } return false; });
+  ok(mx < bound && kept < 1e-6 && dErr < 3e-3 && D.driftVelocity(S, E, 0) === null && run < 1e-3 && holes.every(Boolean) && D.HOLES.every((h) => h.proof.length <= h.par),
+    `a charge in 4D fields: trapped by two planes within ${mx.toFixed(2)} of a ${bound.toFixed(2)} bound, its speed kept to ${kept.toExponential(0)}; drift −F⁻¹E to ${dErr.toExponential(0)}; a one-plane field's free sheet runs away as E t; all ${D.HOLES.length} drift-golf holes played in par`);
+}
+
+/* 65 · ionic crystals (js/ionic.js, for Bl₂Px₃): the Ewald sums of 1/r and 4D's charge–cloud 1/r³ in a cell of any shape.
+   Point charges on the alternating lattice give Madelung's constant in both worlds (1.7475646, 1.8393991) and the anion's
+   site potential 2M/a; and every slope, ions and cell, matches its finite difference on a skewed, distorted 4D salt with
+   clouds and a Born–Mayer short range */
+{
+  const { Ionic } = await import(path.join(here, "../js/ionic.js")), MAD = { 3: 1.7475646, 4: 1.8393991 }; let mad = 0, pot = 0;
+  for (const d of [3, 4]) { const I = new Ionic({ d, species: [{ q: 1, S: 0, T: 0 }, { q: -1, S: 0, T: 0 }], short: () => [0, 0] }), a = 3, H = Array.from({ length: d }, (_, i) => Array.from({ length: d }, (_, j) => (i === j ? 2 * a : 0))), x = [], kinds = [];
+    for (let m = 0; m < 2 ** d; m++) { const c = Array.from({ length: d }, (_, i) => (m >> i) & 1); x.push(...c.map((v) => v * a)); kinds.push(c.reduce((t, v) => t + v, 0) % 2); }
+    const e = I.energy(H, Float64Array.from(x), kinds, 2 ** (d - 1)); mad = Math.max(mad, Math.abs((-e.E * a) / MAD[d] - 1));
+    const phi = I.sitePotentials(H, Float64Array.from(x), kinds); pot = Math.max(pot, Math.abs((phi[kinds.indexOf(1)] * a) / MAD[d] - 1)); }
+  const sp = [{ q: 2, S: 6, T: 20 }, { q: -2, S: 14, T: 70 }], bm = (A, b) => (r) => [A * Math.exp(-b * r), -b * A * Math.exp(-b * r)];
+  const BM = [[bm(40, 2.2), bm(90, 2.1)], [bm(90, 2.1), bm(200, 2)]], I = new Ionic({ d: 4, species: sp, short: (a, b, r) => BM[a][b](r) });
+  let sd = 5; const u = () => ((sd = (sd * 16807) % 2147483647) / 2147483647) - 0.5, a0 = 3.9, H = Array.from({ length: 4 }, (_, i) => Array.from({ length: 4 }, (_, j) => (i === j ? 2 * a0 : j < i ? 0.4 * u() : 0))), x = [], kinds = [];
+  for (let m = 0; m < 16; m++) { const c = Array.from({ length: 4 }, (_, i) => (m >> i) & 1); x.push(...c.map((v) => v * a0 + 0.3 * u())); kinds.push(c.reduce((t, v) => t + v, 0) % 2); }
+  const X = Float64Array.from(x), e = I.energy(H, X, kinds, 8, true), h = 1e-5; let slope = 0;
+  for (const k of [0, 7, 22, 41, 63]) { const p = X.slice(), m = X.slice(); p[k] += h; m[k] -= h; slope = Math.max(slope, Math.abs((I.energy(H, p, kinds, 8).E - I.energy(H, m, kinds, 8).E) / (2 * h) - e.gx[k])); }
+  for (const [b, c] of [[0, 0], [2, 1], [3, 3], [3, 0]]) { const p = H.map((r) => r.slice()), m = H.map((r) => r.slice()); p[b][c] += h; m[b][c] -= h; slope = Math.max(slope, Math.abs((I.energy(p, X, kinds, 8).E - I.energy(m, X, kinds, 8).E) / (2 * h) - e.gH[b][c])); }
+  ok(mad < 1e-6 && pot < 1e-6 && slope < 1e-7 && e.clouds !== 0,
+    `ionic crystals: Madelung's constants by Ewald to ${mad.toExponential(0)}, the anion's site potential to ${pot.toExponential(0)}, every slope (ions and cell, with 4D's charge–cloud sum) to ${slope.toExponential(0)} hartree/bohr`);
+}
+
+/* 66 · plane waves in any dimension (js/pw.js, js/pseudo.js: the quantum referee for crystals). The mixed-radix FFT against a
+   direct transform; the d-dimensional transforms against closed forms (e^(−r) → 12π²/(1+q²)^(5/2) in 4D) and the Bessel
+   factor j₁ against 2J₂(x)/x; a Gaussian well in a periodic box against the radial solver (ours, converged from above);
+   the ions' Ewald energy independent of the split in both worlds, 4D's leaking cores included; and our neon's
+   Troullier–Martins channels giving back the all-electron levels */
+{
+  const PW = await import(path.join(here, "../js/pw.js")), PS = await import(path.join(here, "../js/pseudo.js"));
+  let fe = 0; for (const dims of [[6, 10], [3, 5, 4], [4, 3, 2, 5]]) { const n = dims.reduce((a, b) => a * b, 1), re = Float64Array.from({ length: n }, (_, i) => Math.sin(1.3 * i) + 0.1 * i), im = Float64Array.from({ length: n }, (_, i) => Math.cos(0.7 * i)), r0 = re.slice(), i0 = im.slice(); PW.fftn(re, im, dims, false);
+    const idx = (k) => { const v = []; for (let a = dims.length - 1; a >= 0; a--) { v[a] = k % dims[a]; k = Math.floor(k / dims[a]); } return v; };
+    for (let k = 0; k < n; k++) { const kk = idx(k); let sr = 0, si = 0; for (let j = 0; j < n; j++) { const jj = idx(j); let ph = 0; for (let a = 0; a < dims.length; a++) ph -= (2 * Math.PI * kk[a] * jj[a]) / dims[a]; sr += r0[j] * Math.cos(ph) - i0[j] * Math.sin(ph); si += r0[j] * Math.sin(ph) + i0[j] * Math.cos(ph); } fe = Math.max(fe, Math.hypot(sr - re[k], si - im[k])); } }
+  const { R } = await import(path.join(here, "../js/atom.js")), ex = Float64Array.from(R, (r) => Math.exp(-r));
+  const ft = Math.max(...[0, 1, 2].map((q) => Math.abs(PS.hankel(4, 0, ex, q) / ((12 * Math.PI ** 2) / (1 + q * q) ** 2.5) - 1)), ...[0, 1].map((q) => Math.abs(PS.hankel(3, 0, ex, q) / ((8 * Math.PI) / (1 + q * q) ** 2) - 1))), jb = Math.abs(PS.jl(4, 1, 3) - 0.32406084039059413);
+  // a Gaussian well, one electron, no Hartree or exchange: periodic box against the radial solver
+  const A = 3, b = 1.2, Vg = Float64Array.from(R, (r) => -A * Math.exp(-(r * r) / (b * b))), erad = PS.solveAny(Vg, 0, 0, 3).e;
+  const wpw = new PW.PW({ d: 3, H: [[12, 0, 0], [0, 12, 0], [0, 0, 12]], atoms: [{ x: [0, 0, 0], sp: "g" }], species: { g: { Z: 0, vloc: (q) => -A * (Math.sqrt(Math.PI) * b) ** 3 * Math.exp(-(q * q * b * b) / 4), alphaZ: -A * (Math.sqrt(Math.PI) * b) ** 3, proj: [] } }, ecut: 10, nelec: 2, nbands: 1 });
+  const ew = wpw.scf({ hartree: false, exchange: false, maxIter: 2 }).states[0].e[0];
+  // the ions' energy against the Ewald split (rc 12 and 20): 3D point ions, 4D with leaking cores
+  const H4 = [[6, 0, 0, 0], [1, 5.5, 0, 0], [0.5, -0.7, 6.2, 0], [0.3, 0.4, -0.2, 5.8]], at4 = [{ x: [0, 0, 0, 0], sp: "A" }, { x: [2.9, 1.1, 3.1, 2.7], sp: "B" }, { x: [4, 3.5, 1, 1], sp: "B" }];
+  const sp4 = { A: { Z: 3, S: 0.9, T: 1.4, vloc: () => 0, alphaZ: 0, proj: [] }, B: { Z: 8, S: 0.26, T: 0.2, vloc: () => 0, alphaZ: 0, proj: [] } };
+  const P4 = new PW.PW({ d: 4, H: H4, atoms: at4, species: sp4, ecut: 0.5, nelec: 2, nbands: 1 }), P3 = new PW.PW({ d: 3, H: [[5, 0, 0], [1, 6, 0], [0.5, -0.3, 5.5]], atoms: [{ x: [0, 0, 0], sp: "A" }, { x: [2, 2.5, 2.2], sp: "B" }], species: { A: { Z: 3, vloc: () => 0, alphaZ: 0, proj: [] }, B: { Z: 6, vloc: () => 0, alphaZ: 0, proj: [] } }, ecut: 0.5, nelec: 2, nbands: 1 });
+  const ewd = Math.max(Math.abs(P4.ewaldEnergy(12) - P4.ewaldEnergy(20)), Math.abs(P3.ewaldEnergy(10) - P3.ewaldEnergy(20)));
+  const kw = Math.abs(PW.kgrid([[5, 0, 0], [1, 5, 0], [0, 0, 6]], [3, 2, 2]).reduce((t, k) => t + k.w, 0) - 1);
+  // our neon's pseudopotential: each screened channel gives back its all-electron level
+  const ne = PS.makePseudo({ Z: 10, d: 3, core: { "1s": 2 }, valence: { "2s": 2, "2p": 6 }, rc: { 0: 1.5, 1: 1.5 }, local: 1 }), sh = ne.ae.sh;
+  const pse = Math.max(...Object.values(ne.chans).map((ch) => Math.abs(PS.solveAny(ch.Vscr, ch.l, 0, 3).e - ne.ae.es[sh.findIndex((s) => s.name === ch.name)])));
+  // transferability with the nonlinear core correction: stripping our Al to Al³⁺, pseudo against all-electron (0.6 eV off without it)
+  const { kernel: Kf, hartree: Hf, N: NN, H: HH } = await import(path.join(here, "../js/atom.js")), EXd = PW.EXCHANGE[3], SPd = PW.SPHERE[3];
+  const exf = (r) => -EXd * Math.pow(Math.max(r, 0), 4 / 3), vxf = (r) => -(4 / 3) * EXd * Math.pow(Math.max(r, 0), 1 / 3), rhoOf = (Q) => Float64Array.from(Q, (q, j) => q / (HH * R[j] * SPd * R[j] ** 2));
+  const Etot = (Q, es, pc) => { const VH = Hf(Kf(3), Q), rho = rhoOf(Q); let e = es; for (let j = 0; j < NN; j++) { const w = HH * R[j] * SPd * R[j] ** 2; e += -0.5 * Q[j] * VH[j] + w * (exf(rho[j] + pc[j]) - exf(pc[j])) - Q[j] * vxf(rho[j] + pc[j]); } return e; };
+  const alPs = PS.makePseudo({ Z: 13, d: 3, core: { "1s": 2, "2s": 2, "2p": 6 }, valence: { "3s": 2, "3p": 1 }, rc: { 0: 2.1, 1: 2.3 }, local: 1, nlcc: true });
+  const psTot = (occ) => { let Q = new Float64Array(NN), es = {}; for (let it = 0; it < 300; it++) { const VH = Hf(Kf(3), Q), rho = rhoOf(Q), Qn = new Float64Array(NN);
+      for (const [l, o] of Object.entries(occ)) { if (!o) continue; const V = Float64Array.from(alPs.chans[l].Vion, (v, j) => v + VH[j] + vxf(rho[j] + alPs.rhoc[j])), q = PS.solveAny(V, +l, 0, 3); es[l] = q.e; for (let j = 0; j < NN; j++) Qn[j] += o * q.u[j] ** 2 * R[j] * HH; }
+      Q = Float64Array.from(Q, (q, j) => 0.6 * q + 0.4 * Qn[j]); }
+    return Etot(Q, Object.entries(occ).reduce((t, [l, o]) => t + (o ? o * es[l] : 0), 0), alPs.rhoc); };
+  const aeE = (spec) => { const a = PS.aeAtom(13, spec, 3); let es = 0; a.sh.forEach((_, i) => { if (a.occ[i]) es += a.occ[i] * a.es[i]; }); const VH = Hf(Kf(3), a.Q), rho = rhoOf(a.Q); let e = es; for (let j = 0; j < NN; j++) e += -0.5 * a.Q[j] * VH[j] + HH * R[j] * SPd * R[j] ** 2 * exf(rho[j]) - a.Q[j] * vxf(rho[j]); return e; };
+  const core = { "1s": 2, "2s": 2, "2p": 6 }, dAE = aeE(core) - aeE({ ...core, "3s": 2, "3p": 1 }), dPS = psTot({ 0: 0, 1: 0 }) - psTot({ 0: 2, 1: 1 }), tr = Math.abs(dPS - dAE) * 27.2114;
+  // the electrostatics end to end, exact: 4D model atoms (point nucleus, a Gaussian core as the pseudo-ion's leaking cloud,
+  // a Gaussian valence on the grid) in two boxes differ by exactly the lattice sum of their pair interaction
+  const Zn = 6, Nc = 2, Nv = 4, bb = 4, aa = 1, K4 = (k) => (4 * Math.PI ** 2) / k ** 3, rhoA = (k) => Zn - Nc * Math.exp(-(k * k) / (4 * bb)) - Nv * Math.exp(-(k * k) / (4 * aa));
+  const Eint = (Rr) => { let t = 0; const hk = 0.002; for (let k = hk / 2; k < 30; k += hk) { const x = k * Rr, r = rhoA(k); t += 0.5 * (r * r - Zn * Zn) * PS.jl(4, 0, x) * hk; } return (Zn * Zn) / Rr + t; };
+  const lat = (L) => { let t = 0; const M = 4; for (let i = -M; i <= M; i++) for (let j = -M; j <= M; j++) for (let k = -M; k <= M; k++) for (let l = -M; l <= M; l++) { const r2 = i * i + j * j + k * k + l * l; if (r2 && r2 <= M * M) t += 0.5 * Eint(Math.sqrt(r2) * L); } const St = Nc * (2 / bb) + Nv * (2 / aa); return t + 0.5 * ((-3 * St * St) / 64) * (2 * Math.PI ** 2) / (M * L) / L ** 4; };
+  const box4 = (L) => { const P = new PW.PW({ d: 4, H: Array.from({ length: 4 }, (_, i) => Array.from({ length: 4 }, (_, j) => (i === j ? L : 0))), atoms: [{ x: [0, 0, 0, 0], sp: "X" }], species: { X: { Z: Zn - Nc, S: Nc * (2 / bb), T: Nc * (24 / (4 * bb * bb)), vloc: (k) => K4(k) * (-Zn + Nc * Math.exp(-(k * k) / (4 * bb))), alphaZ: 0, proj: [] } }, ecut: 12, nelec: Nv, nbands: 2 });
+    const VL = P.localG(); let e = P.ewald; for (let j = 0; j < P.ntot; j++) { const rv = (Nv / P.vol) * Math.exp(-P.G2[j] / (4 * aa)); e += P.vol * VL.re[j] * rv + (j && P.G2[j] > 0 ? 0.5 * P.vol * K4(Math.sqrt(P.G2[j])) * rv * rv : 0); } return e - lat(L); };
+  const es4 = Math.abs(box4(7) - box4(8));
+  // a pseudo-ion's α Z, ∫(v + Z/r [+ S/8r³ in 4D]) d^d r, must not depend on where the integral stops: in ours that needs the
+  // all-electron atom converged on its far density (else exchange leaves a tail), in 4D the ion's moment taken as the core's
+  // plus what the pseudo-valence lacks of the true valence's ⟨r²⟩ (else a 1/r³ tail makes it grow without bound)
+  const alphaCut = (ps) => { const f = Float64Array.from(R, (r, j) => ps.Vloc[j] + ps.Zv / r + (ps.d === 4 ? ps.c / r ** 3 : 0)), at = (rm) => { let u = R.length; while (u > 1 && R[u - 1] > rm) u--; return PS.hankel(ps.d, 0, f, 0, u); }; return Math.abs(at(40) - at(25)); };
+  const aDrift = Math.max(alphaCut(PS.makePseudo({ Z: 8, d: 3, core: { "1s": 2 }, valence: { "2s": 2, "2p": 4 }, rc: { 0: 1.45, 1: 1.45 }, local: 1 })), alphaCut(PS.makePseudo({ Z: 10, d: 4, core: { "1s": 2 }, valence: { "2s": 2, "2p": 6 }, rc: { 0: 1.6, 1: 1.6 }, local: 1 })));
+  ok(fe < 1e-9 && ft < 2e-4 && jb < 1e-7 && ew > erad && ew - erad < 3e-3 && ewd < 2e-5 && kw < 1e-12 && pse < 1e-5 && tr < 0.05 && es4 < 2e-5 && aDrift < 1e-2,
+    `plane waves: the FFT to ${fe.toExponential(0)}, 4D/3D radial transforms to ${ft.toExponential(0)}, a Gaussian well ${ew.toFixed(5)} above the radial ${erad.toFixed(5)}, the ions' energy split-independent to ${ewd.toExponential(0)} (4D cores leaking), neon's pseudo-levels to ${pse.toExponential(0)}, Al → Al³⁺ through the core-corrected pseudopotential to ${(tr * 1000).toFixed(0)} meV of all-electron (${(dAE * 27.2114).toFixed(2)} eV), 4D electrostatics with leaking cores box-independent after the exact lattice sum to ${es4.toExponential(0)}, oxygen's and pxygen's α Z settled to ${aDrift.toExponential(0)} past 25 bohr`);
+}
+
+/* 67 · paper 1's companion data (papers/p1/build.mjs) is what the bake gives, and the claims the outline makes of it
+   still hold: the 4D noble gases at 2, 12, 22, 50, 78, 138, and 32 of our 36 ground configurations. And its
+   references (papers/p1/refs.json) are well formed, every read or index entry carrying a DOI or a source; and every
+   claim in its ledger (ledger.json: rows against the generalized Madelung rule, the noble gases as ionization peaks, 4D
+   hydrogen, our 32 of 36, partial screening, the far pull) still holds as recomputed from the bake */
+{
+  const { build, checkRefs } = await import(path.join(here, "../../papers/p1/build.mjs")), { files, t3, t4, ledger } = build(), { bad: badRefs } = checkRefs();
+  const fs = await import("node:fs"), stale = [...files].filter(([rel, text]) => { const q = path.join(here, "../../papers/p1", rel); return !fs.existsSync(q) || fs.readFileSync(q, "utf8") !== text; }).map(([rel]) => rel);
+  const nobles = t4.filter((r) => r.noble).map((r) => r.Z).join(","), hits = t3.filter((r) => r.config_match).length;
+  ok(!badRefs.length, `paper 1 refs.json: ${badRefs.join("; ")}`);
+  const { stalePages } = await import(path.join(here, "../../papers/p1/page.mjs")), stale2 = stalePages();
+  ok(!stale2.length, `paper 1 pages: ${stale2.length ? `stale (${stale2.join(", ")}): run node four/papers/p1/page.mjs` : "every draft section rendered from its current source"}`);
+  const broken = ledger.claims.filter((c) => !c.holds);
+  ok(!broken.length, `paper 1 ledger: ${ledger.claims.length - broken.length} of ${ledger.claims.length} claims hold${broken.length ? `; broken: ${broken.map((c) => `${c.id} (${c.value})`).join("; ")}` : ""}`);
+  ok(!stale.length && nobles === "2,12,22,50,78,138" && hits === 32 && t4.length === 140,
+    `paper 1 data: ${stale.length ? `stale (${stale.join(", ")}): run node four/papers/p1/build.mjs` : "current"}, 4D noble gases ${nobles}, ${hits} of ${t3.length} configurations, ${t4.length} elements`);
+}
+
+/* 69 · the site's table agrees with paper 1's main table: js/terms.js (tools/terms.mjs) against data/termtable.json */
+{
+  const { TABLE: TC, HUNDSPIN } = await import("../js/tablec.js"), fs = await import("node:fs"), TT = JSON.parse(fs.readFileSync(path.join(here, "../../papers/p1/data/termtable.json"), "utf8")).rows;
+  const bad = TT.filter((r) => { const e = TC[4][r.Z - 1]; return e.config !== r.config || Math.abs(e.E - r.E_hartree) > 1e-5 || (r.ion_hartree != null && Math.abs(e.ion - r.ion_hartree) > 1e-5); });
+  ok(!bad.length && HUNDSPIN[4][81].config !== TC[4][81].config, `the site's table is paper 1's main table (${TT.length} term-corrected elements${bad.length ? `; differ: ${bad.map((r) => r.Z).join(", ")}: run node four/atom/tools/terms.mjs bake` : ""})`);
+}
+
+/* 68 · the Bluminium viewer's solver (js/multiplet.js): spin by counting across M_S blocks agrees with ⟨S²⟩ from the
+   eigenvectors (4D d², 81 determinants), and ruby's baked s, β give back the two measured levels it was fitted to */
+{
+  const { BLUMINIUM: BL } = await import("../js/bluminiumdata.js"), { levels, levelsByVectors, firsts } = await import("../js/multiplet.js");
+  const o = BL.dopants.find((x) => x.n === 2), key = (L) => L.multiplets.map((x) => `${x.eV.toFixed(4)}:${x.mult}x${x.g}`).join(" ");
+  const same = [0, 1, BL.ruby.s].every((sv) => key(levels(9, 2, o.on["z2-0"][0].leak, sv, { m: 9, A: BL.A4 }, o.F, BL.ruby.beta)) === key(levelsByVectors(9, 2, o.on["z2-0"][0].leak, sv, { m: 9, A: BL.A4 }, o.F, BL.ruby.beta)));
+  const free = levels(9, 2, o.on["z2-0"][0].leak, 0, { m: 9, A: BL.A4 }, o.F, 1).multiplets[0];
+  const cr = BL.ours.find((x) => x.Z === 24), f = firsts(levels(5, 3, cr.H, BL.ruby.s, { m: 5, A: BL.A3 }, cr.F, BL.ruby.beta), [3, 2]);
+  ok(same && free.mult === 1 && free.g === 10 && Math.abs(f.allowed_eV - 2.23) < 1e-3 && Math.abs(f.flip_eV - 1.786) < 1e-3,
+    `the Bluminium solver: block counting matches ⟨S²⟩ (${same}), free 4D d² ground a singlet ×${free.g} (Hund's first rule fails), ruby at the baked s, β: ⁴T₂ ${f.allowed_eV.toFixed(3)}, ²E ${f.flip_eV.toFixed(3)} eV`);
+}
+
+/* 70 · the big table's "Inside the atom" (table/profiles.json, tools/profiles.mjs bake) is the site's table: every 4D
+   element in its configuration, each subshell's radial probability integrating to one electron */
+{
+  const fs = await import("node:fs"), { TABLE: TC } = await import("../js/tablec.js");
+  const PR = JSON.parse(fs.readFileSync(path.join(here, "../../table/profiles.json"), "utf8")), r = PR.r;
+  const wrong = PR.atoms.filter((a) => a.config !== TC[4][a.Z - 1].config).map((a) => a.Z);
+  let worst = 0; for (const a of PR.atoms) for (const q of a.sub) { let n = 0; for (let i = 1; i < r.length; i++) n += 0.5 * (q.P[i] * r[i] + q.P[i - 1] * r[i - 1]) * Math.log(r[i] / r[i - 1]) * q.k / 999; worst = Math.max(worst, Math.abs(n - 1)); }
+  // the ions' files (bake <q>): each ion in the configuration paper 1's searches found for it
+  const IONS = new Map(JSON.parse(fs.readFileSync(path.join(here, "../../papers/p1/data/ions.json"), "utf8")).rows.filter((x) => x.D === 4).map((x) => [x.Z, x]));
+  const ionNote = []; for (const [q, f] of [[1, "p1"], [2, "p2"], [3, "p3"], [-1, "m1"]]) { const fp = path.join(here, `../../table/profiles-${f}.json`); if (!fs.existsSync(fp)) continue;
+    const IP = JSON.parse(fs.readFileSync(fp, "utf8")), bad = IP.atoms.filter((a) => IONS.get(a.Z)?.ions?.[q]?.config !== a.config).map((a) => a.Z); if (bad.length) wrong.push(...bad.map((z) => `${z}(${q})`)); ionNote.push(`${IP.atoms.length} at ${q > 0 ? "+" : "−"}${Math.abs(q)}`); }
+  ok(PR.atoms.length === TC[4].length && !wrong.length && worst < 0.02,
+    `the table's profiles: ${PR.atoms.length} elements${wrong.length ? `, configurations differ for ${wrong.join(", ")} (node four/atom/tools/profiles.mjs bake)` : ", every configuration the table's"}; each subshell holds one electron to ${(100 * worst).toFixed(2)} %; ions ${ionNote.join(", ") || "none"}, each in its searched configuration`);
+}
+
+/* 71 · the Hartree–Fock atom (js/hf.js), paper 1's second table: the numerical Hartree–Fock limits of our Ne and N ⁴S
+   (Richardson from h = 0.02 and 0.01), and 4D element 12, 1s² 2s² 2p⁸, where gauss.js in a large even-tempered basis agrees
+   to 4 × 10⁻⁶ (−102.965895) */
+{
+  const { hfAtom } = await import("../js/hf.js"), c = (s) => s.split(" ").map((t) => { const m = t.match(/^(\d)([spdf])(\d+)$/); return { n: +m[1], l: "spdf".indexOf(m[2]), q: +m[3] }; });
+  const x = (D, Z, s) => { const a = hfAtom(D, Z, c(s), { grid: { h: 0.02 } }), b = hfAtom(D, Z, c(s), { grid: { h: 0.01 } }); return (4 * b.E - a.E) / 3; };
+  const ne = x(3, 10, "1s2 2s2 2p6"), n = x(3, 7, "1s2 2s2 2p3"), e12 = hfAtom(4, 12, c("1s2 2s2 2p8"), { grid: { h: 0.02 } }).E; // 4D is converged at h = 0.02 (to 2 × 10⁻⁶)
+  ok(Math.abs(ne + 128.547098) < 2e-6 && Math.abs(n + 54.400934) < 2e-6 && Math.abs(e12 + 102.9659) < 1e-5,
+    `the Hartree–Fock atom: Ne ${ne.toFixed(6)} (−128.547098), N ⁴S ${n.toFixed(6)} (−54.400934); 4D element 12 ${e12.toFixed(6)} (gauss.js −102.965895)`);
+}
+
+/* 72 · a law 1/r^η other than 1/r (paper 1's bracket, tools/etatable.mjs): η = 1 is untouched (the exchange constant is
+   A₄, the kernel k4); under η = 0.5 and 1.5 the exchange constant's closed form (Weber–Schafheitlin) and the one-electron
+   atom, whose exchange cancels its own exactly, agree with laws.js's independent solver */
+{
+  const A = await import("../js/atom.js"), K = await import("../js/kernel.js"), L = await import("../../papers/p1/laws.js");
+  const sh = A.subshells(4), h1 = sh.map((s, i) => (i === 0 ? 1 : 0));
+  const hyd = [0.5, 1.5].map((eta) => ({ eta, scf: A.scf(1, h1, 4, { exchange: true, eta }).E, ref: L.levels((r) => -Math.pow(r, -eta), 0, 0, 4) }));
+  const c1 = A.exchangeConst(4, 1) === A.EXCHANGE[4] && Math.abs(2 * Math.pow(16 * Math.PI ** 2, 0.25) * A.j2Integral(1) / A.EXCHANGE[4] - 1) < 1e-12;
+  const jq = Math.abs(A.j2Integral(1.5) - 0.0570133) < 2e-7 && Math.abs(A.j2Integral(0.5) - 0.1374957) < 2e-7; // quadrature of ∫x^(−1−η)J₂² (accurate J₂, analytic tail)
+  const kk = Math.abs(K.k4eta(0.7, 1) - K.k4(0.7)) < 1e-9 && K.k4eta(0, 1.5) === 1 && Math.abs(K.k4eta(1, 1.5) - K.k4eta(1, 1.5, 20000)) < 1e-5;
+  ok(c1 && jq && kk && hyd.every((h) => Math.abs(h.scf - h.ref) < 2e-6),
+    `a law 1/r^η: exchange constant at η = 1 is A₄ ${c1 ? "exactly" : "NOT"}; ∫x^(−1−η)J₂² ${jq ? "matches quadrature" : "off"} at η = 0.5, 1.5; kernel ${kk ? "k4 at η = 1, converged at t = 1" : "off"}; one electron ${hyd.map((h) => `η = ${h.eta}: ${h.scf.toFixed(6)} (laws.js ${h.ref.toFixed(6)})`).join(", ")}`);
+}
+
+/* 73 · Pauli's exclusion derived (js/pauli.js, paper 1 appendix F.6): the 4 + 1 Dirac Hamiltonian has the levels ±E, twice
+   each; with commutators N electrons can share one negative-energy packet, and the pinned 1/r between them, bounded by
+   Cauchy–Schwarz on the packet's amplitude, can't stop the energy falling by mc² an electron: no ground state */
+{
+  const P = await import("../js/pauli.js");
+  let s = 0x5eed1234; const rnd = () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const gauss = () => Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd());
+  // the Dirac Hamiltonian: H_D² = E², traceless (so ±E twice each), its negative-energy projector of rank 2, and the rest spinor's weight
+  let dirac = 0, proj = 0, wt = 0; const chi = P.restNegative();
+  for (let i = 0; i < 20; i++) { const p = [0, 1, 2, 3].map(() => gauss() * 200), E = P.diracE(p), H = P.diracH(p), M = P.negProjector(p);
+    dirac = Math.max(dirac, P.msize(P.mlin(P.mmul(H, H), P.I4, 1, -E * E)) / (E * E), Math.abs(H.reduce((t, r, j) => t + r[j][0], 0)) / E);
+    proj = Math.max(proj, P.msize(P.mlin(P.mmul(M, M), M, 1, -1)), Math.abs(M.reduce((t, r, j) => t + r[j][0], 0) - 2));
+    wt = Math.max(wt, Math.abs(P.vdot(chi, P.mapply(M, chi))[0] - (1 + P.C_LIGHT ** 2 / E) / 2)); }
+  // the pinned 1/r between two Gaussian clouds of width b, by sampling: √π/(4b), so 4π²/k³ is 1/r's transform in 4D
+  const b = 0.8, nmc = 60000; let J = 0; for (let i = 0; i < nmc; i++) J += 1 / Math.hypot(...[0, 1, 2, 3].map(() => (gauss() - gauss()) * b)); J /= nmc;
+  // the bound on a spinor packet's density, at the Compton width where its spin structure matters: |ρ̂(k)| ≤ e^(−b²k²/2)/ν
+  const bc = 1 / P.C_LIGHT, pk = P.packet(bc), kv = [1 / bc, 0, 0, 0]; let re = 0, im = 0;
+  for (let i = 0; i < 20000; i++) { const p = [0, 1, 2, 3].map(() => gauss() / (2 * bc)), q = p.map((x, j) => x + kv[j]);
+    const u = P.mapply(P.negProjector(p), chi), v = P.mapply(P.negProjector(q), chi), d = P.vdot(u, v), f = Math.exp(-bc * bc * (2 * p[0] * kv[0] + kv[0] * kv[0]));
+    re += d[0] * f; im += d[1] * f; }
+  const rho = Math.hypot(re, im) / 20000 / pk.nu, rhoMax = Math.exp(-0.5) / pk.nu;
+  // N bosonic electrons at b = N²: below −N mc² + √π/2, falling by mc² an electron
+  const bs = [1, 10, 100, 1000].map((N) => P.boseBound(N)), falls = bs.every((r) => r.E <= r.floor + 1e-9 && r.kinetic <= -(P.C_LIGHT ** 2) * (1 - 1e-12)) && Math.abs(bs[3].E / 1000 / P.C_LIGHT ** 2 + 1) < 1e-6;
+  ok(dirac < 1e-12 && proj < 1e-12 && wt < 1e-12 && Math.abs(J / P.gaussianRepulsion(b) - 1) < 0.01 && rho <= rhoMax * 1.02 && rho > 0.5 * rhoMax && falls,
+    `Pauli derived: H_D² = E² to ${dirac.toExponential(0)}, P₋ rank 2, ν = (1 + mc²/E)/2; 1/r between Gaussian clouds ${(J / P.gaussianRepulsion(b)).toFixed(4)} × √π/4b; spinor packet |ρ̂| ${rho.toFixed(3)} ≤ ${rhoMax.toFixed(3)}; bosons at N = 1000: ${(bs[3].E / 1000 / P.C_LIGHT ** 2).toFixed(6)} mc² an electron, no floor`);
+}
+
+/* 74 · proton + proton → deuteron from the strong force (js/nuclear.js ppOverlap, tools/ppfusion.mjs): on ours the overlap
+   of the deuteron with the two protons' Coulomb scattering state gives the measured matrix element, Λ² ≈ 7.0; in 4D at
+   the strength where the deuteron binds as ours the overlap is finite and positive, and the positron's phase space
+   closes below a deuteron binding of 1.80 MeV */
+{
+  const N = await import("../js/nuclear.js");
+  const d3 = N.deuteron(3, N.MN, 1), l2 = N.lambda2(N.ppOverlap({ d: 3, F: N.MN, s: 1, E: 0.002 }), d3.gamma);
+  const d4 = N.deuteron(4, N.MN, 1.5152), o4 = N.ppOverlap({ d: 4, F: N.MN, s: 1.5152, E: 0.003 });
+  const closed = N.leptonF(1.80) === 0 && N.leptonF(1.81) > 0 && Math.abs(N.leptonF(2.224566) / N.leptonF(2.224566) - 1) < 1e-12;
+  ok(Math.abs(l2 - 7.035) < 0.1 && Math.abs(d3.B - 2.20) < 0.02 && Math.abs(d4.B - 2.2246) < 0.01 && o4.M > 0 && isFinite(o4.M) && closed,
+    `proton + proton from the strong force: ours Λ² ${l2.toFixed(3)} (realistic forces 7.035), deuteron ${d3.B.toFixed(3)} MeV; 4D deuteron as ours ${d4.B.toFixed(4)} MeV, overlap ${o4.M.toExponential(2)}; no deuteron by e⁺ below 1.80 MeV`);
+}
+
+/* 75 · the weak force in d dimensions (js/weak.js, the roadmap's A1): Fermi's contact theory with d-dimensional phase
+   space. On ours, no Fermi function: the neutron lives 945 s (measured 879, the Coulomb and radiative corrections left
+   out), and the neutron–proton rates against the expansion (clock 0.74 s at T = 1 MeV, before e± annihilation) freeze
+   out at 0.80 MeV and leave Y = 0.241 (measured 0.245). In 4D the phase space is p²W(W₀ − W)³ and the lower edge of the
+   weak window (the first minutes leave half the hydrogen) scales as the clock^(−1/2) */
+{
+  const W = await import("../js/weak.js"), B = await import("../js/bbn.js");
+  const tau = W.neutronLife(3, W.GF), nf = W.neutronFraction(3, W.GF, { t1: 0.74 }), Y = B.firstMinutes({ d: 3, B: 2.2246, Tf: nf.Tf, tau }).Y;
+  const f4 = W.phaseSpace(4, 3), f4q = (() => { let s = 0; const n = 20000; for (let i = 0; i < n; i++) { const w = 1 + (2 * (i + 0.5)) / n; s += (w * w - 1) * w * (3 - w) ** 3; } return (2 * s) / n; })();
+  const y4 = (G, t1) => { const n = W.neutronFraction(4, G, { t1 }); return B.firstMinutes({ d: 4, B: 2.2246, t1, Tf: n.Tf, tau: W.neutronLife(4, G) }).Y; };
+  const g = W.G4_REF * 10 ** 4.43, scale = y4(g, 1) - y4(g * Math.sqrt(10), 0.1); // the edge moves by √10 per decade of clock
+  ok(Math.abs(tau - 945) < 10 && Math.abs(nf.Tf - 0.8) < 0.02 && Math.abs(Y - 0.241) < 0.01 && Math.abs(f4 / f4q - 1) < 1e-4 && Math.abs(scale) < 0.02 && Math.abs(W.omega(4) - 2 * Math.PI ** 2) < 1e-12,
+    `the weak force in d dimensions: ours' neutron ${tau.toFixed(0)} s (no Fermi function; measured 879), freeze-out ${nf.Tf.toFixed(3)} MeV, Y ${Y.toFixed(3)} (measured 0.245); 4D phase space checked, the weak window's edge ∝ clock^(−1/2) (ΔY ${scale.toFixed(3)})`);
 }
 
 console.log(fails ? `\n✗ ${fails} of ${checks} atom4 checks failed` : `atom4: ${checks} checks in ${((Date.now() - t0) / 1000).toFixed(0)} s\n\n✓ atom4 selftest passed`);

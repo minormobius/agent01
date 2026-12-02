@@ -1,4 +1,4 @@
-/* Stages the tangled mirror of four.mino.mobi's solvers (tangled.org/morphyxmino.bsky.social/four, MIT): the no-DOM
+/* Stages the tangled mirror of four.mino.mobi's solvers (tangled.org/morphyxmino.bsky.social/four-atom, MIT): the no-DOM
    modules at their own paths (so their imports work unchanged), a known-answer test assembled from the site's
    selftest blocks that check methods rather than baked data, its one fixture, the README and the licence.
      node four/mirror/build.mjs <outdir>        # stage into outdir (it must not exist, or be empty)
@@ -12,9 +12,11 @@ import { execFileSync } from "node:child_process";
 
 const here = path.dirname(fileURLToPath(import.meta.url)), FOUR = path.join(here, "..");
 /* what ships: every solver module, none that reads baked data, and the 4D viewer (tile.js, for a browser) */
-export const MODULES = ["kernel", "atom", "gauss", "md", "landscape", "ffmodel", "gas", "forces", "polytopes", "turning", "geometry", "stars", "orbits", "nebula", "fields", "nuclear", "brink", "bbn", "burning", "dirac", "gscale", "tile"].map((m) => `atom/js/${m}.js`).concat(["lumen/js/optics.js"]);
+export const MODULES = ["kernel", "atom", "gauss", "md", "landscape", "ffmodel", "gas", "forces", "polytopes", "turning", "geometry", "stars", "orbits", "nebula", "fields", "nuclear", "brink", "bbn", "burning", "mainseq", "gibbs", "plasma", "dirac", "gscale", "tile", "mhd", "dynamo", "drift", "ionic", "pw", "pseudo", "periodic", "hf", "pauli", "weak"].map((m) => `atom/js/${m}.js`).concat(["lumen/js/optics.js", "atom/tools/bake.mjs", "papers/p1/reproduce.mjs", "papers/p1/laws.js"]);
+/* paper 1's data, which papers/p1/reproduce.mjs checks the solver against */
+export const DATA = ["papers/p1/data/table3.json", "papers/p1/data/table4.json", "papers/p1/data/table4-hundspin.json", "papers/p1/data/README.md", "papers/p1/refs.json"];
 /* the selftest's blocks that check a method against known answers without the site's baked data (by number) */
-export const BLOCKS = [1, 2, 3, 9, 10, 11, 12, 13, 21, 33, 35, 36, 37, 38, 43, 51, 52, 53, 54, 55];
+export const BLOCKS = [1, 2, 3, 9, 10, 11, 12, 13, 21, 33, 35, 36, 37, 38, 43, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 71, 72, 73, 74, 75];
 
 export function stage(out) {
   mkdirSync(out, { recursive: true }); if (readdirSync(out).length) throw new Error(`${out} isn't empty`);
@@ -62,7 +64,8 @@ process.exit(fails ? 1 : 0);
   writeFileSync(path.join(out, "atom/test/methods.selftest.mjs"), test);
   copyFileSync(path.join(FOUR, "atom/test/fixtures/nist-spce-1.txt"), path.join(out, "atom/test/fixtures/nist-spce-1.txt"));
   for (const f of ["README.md", "LICENSE"]) copyFileSync(path.join(here, f), path.join(out, f));
-  writeFileSync(path.join(out, "package.json"), JSON.stringify({ name: "four", private: true, type: "module", license: "MIT", description: "Solvers for any number of dimensions, from four.mino.mobi", scripts: { test: "node atom/test/methods.selftest.mjs" } }, null, 2) + "\n");
+  for (const f of DATA) { mkdirSync(path.join(out, path.dirname(f)), { recursive: true }); copyFileSync(path.join(FOUR, f), path.join(out, f)); }
+  writeFileSync(path.join(out, "package.json"), JSON.stringify({ name: "four-atom", private: true, type: "module", license: "MIT", description: "Solvers for any number of dimensions, from four.mino.mobi", scripts: { test: "node atom/test/methods.selftest.mjs" } }, null, 2) + "\n");
   return out;
 }
 

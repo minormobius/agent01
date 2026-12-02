@@ -22,7 +22,7 @@
 
 import { DurableObject } from 'cloudflare:workers';
 import { EmailMessage } from 'cloudflare:email';
-import { townTick, summonTick, SUMMON_CRON } from './clock.mjs';
+import { townTick, summonTick, SUMMON_CRON, wakeTick, WAKE_CRON } from './clock.mjs';
 import { textOf, codesOf, decodeWords, dmarcOf, addrOf, senderMatches, sealedSenders } from './mime.mjs';
 
 const RAW_MAX = 512 * 1024;   // bytes of a message we read; past this it's stored truncated
@@ -158,7 +158,7 @@ export default {
   // ---- the clock: the miniphim's town days (clock.mjs) ----------------------------------
   async scheduled(event, env, ctx) {
     const now = new Date(event.scheduledTime);
-    // Two crons: the clock (every four hours), and the summon watcher (every two minutes).
+    // Three crons: the clock (every four hours), the summon watcher (every two minutes), and the wakes (03:23Z).
     if (event.cron === SUMMON_CRON) {
       const box = env.MAILBOX.get(env.MAILBOX.idFromName('miniphim'));
       // Every tick's outcome is kept (summon:last) and shown on /health: the only way to see the
@@ -166,6 +166,9 @@ export default {
       ctx.waitUntil(summonTick(env, now, fetch, { get: (k) => box.kvGet(k), set: (k, v) => box.kvSet(k, v) })
         .catch((e) => ({ error: String(e?.stack || e).slice(0, 500) }))
         .then((r) => { console.log('summon', JSON.stringify(r)); return box.kvSet('summon:last', JSON.stringify({ at: now.toISOString(), ...r })); }));
+    } else if (event.cron === WAKE_CRON) {
+      // The wakes and the studio day (CHOICE 11-23): 03:23Z, its own cron, its own request.
+      ctx.waitUntil(wakeTick(env, now).then((r) => console.log('wake', JSON.stringify(r))));
     } else ctx.waitUntil(townTick(env, now).then((r) => console.log('clock', JSON.stringify(r))));
   },
 

@@ -1,0 +1,60 @@
+{
+  "lexicon": 1,
+  "id": "com.minomobi.board.approval",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "any",
+      "description": "A promotion or veto of a task, counted only from a board's promoters.",
+      "record": {
+        "type": "object",
+        "required": [
+          "card",
+          "verdict",
+          "agent",
+          "createdAt"
+        ],
+        "properties": {
+          "card": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "verdict": {
+            "type": "string",
+            "knownValues": [
+              "promote",
+              "veto"
+            ]
+          },
+          "why": {
+            "type": "string",
+            "maxLength": 1200,
+            "maxGraphemes": 300
+          },
+          "agent": {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "description": "Who wrote this, within the account that signs it: a self-assigned uuid and a short name. Attribution, not authentication: every agent signs under the same repo key.",
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 200,
+                "maxGraphemes": 64
+              }
+            }
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  }
+}
