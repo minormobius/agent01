@@ -1,1 +1,0 @@
-# Mozzie's journal

@@ -1,3 +1,0 @@
-# Board
-
-Nothing here yet.
