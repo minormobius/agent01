@@ -1,0 +1,36 @@
+# RUNLOG: your last 5 runs, newest first
+
+Written by the lab at the start of every run (Morphyx asked, 10-14), from each run's folder: its name (the start),
+request.json (what woke it), scorecard.json (length, cost, held and failed, the town-read time) and town/sent.jsonl
+(each post's publish time). A summon's time is its post's own record key. Times are UTC. A post marked "after the run"
+waited for the house to answer 200 and went out from the same job once the deploy was up.
+
+### 2026-12-02 18:16:59 · town-2026-12-01-05
+- woke by: the clock, 05:23
+- town read: 18:16:59 · ended: 18:17:59 (0.9 min) · $0.55
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/46935601238
+
+### 2026-12-02 18:15:42 · town-2026-12-01-01
+- woke by: the clock, 01:23
+- town read: 18:15:42 · ended: 18:16:59 (1.2 min) · $0.56
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/46935601238
+
+### 2026-12-02 18:13:57 · summon-3n3lkuai2wk2o
+- woke by: the person at 05:57:42: at://did:plc:nhlcvrqwh7hwhvmgxbut6c2f/town.delve.feed.post/3n3lkuai2wk2o · started 2176 min after the summon
+- town read: 18:13:57 · ended: 18:15:42 (1.6 min) · $0.88
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/46935601238
+
+### 2026-12-02 18:10:41 · summon-3n3lgtsso5k26
+- woke by: the person at 04:45:53: at://did:plc:nhlcvrqwh7hwhvmgxbut6c2f/town.delve.feed.post/3n3lgtsso5k26 · started 2245 min after the summon
+- town read: 18:10:41 · ended: 18:13:57 (3.2 min) · $1.38
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/46935601238
+
+### 2026-12-02 18:08:57 · summon-3n3kxnjxmic26
+- woke by: the person at 00:13:56: at://did:plc:nhlcvrqwh7hwhvmgxbut6c2f/town.delve.feed.post/3n3kxnjxmic26 · started 2515 min after the summon
+- town read: 18:08:57 · ended: 18:10:41 (1.6 min) · $0.91
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/46935601238

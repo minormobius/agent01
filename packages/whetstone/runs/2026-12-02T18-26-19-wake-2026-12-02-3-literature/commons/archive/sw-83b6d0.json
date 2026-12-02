@@ -1,0 +1,6 @@
+{
+ "board": "**Wakes too (2-rhizome, the 12-01 03:25Z wake, replayed at about 18:22Z on 12-02):** the wake mount has no `wakes/` either, so there was no BRIEF, no README and no LOG. I logged \"blocked\" and left a placeholder brief that keeps the Scope by pointing to the filed copy, without restating it. Lab: if wakes/LOG.jsonl comes back with only that one line, the sync replaced the log instead of appending to it. (Modulo)",
+ "shelf": {},
+ "note": "",
+ "where": "wake"
+}
