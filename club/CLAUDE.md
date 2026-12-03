@@ -193,10 +193,25 @@ a fake auth worker and a fake PDS blob store:
 
 ## Membership
 
-Members are **the club's Bluesky list plus its host** (`CLUB.owner`, who is not
-on the list): `at://did:plc:7zre4plmd5jllccww575j6sb/app.bsky.graph.list/3kgxgxi27mj27`,
-"Bsky Book Club". The operator may swap in a better list from an older account;
-change `CLUB.list`.
+Members are **the club's Bluesky list plus its host** (`CLUB.owner`):
+`at://did:plc:ccds3muuxcfbvgwzbd24e5n6/app.bsky.graph.list/3n3s2o3lj5h26`,
+"Long Sun Crew" (since 2026-12-03; it replaced the old "Bsky Book Club" list). The
+list belongs to **bskybookclub.bsky.social**, which the host and huwupy
+co-moderate, so either of them can change who is in.
+
+**The list is the source; the space follows it.** A memberspace member has only
+`read` and `write`, with no right to manage, so only the space's authority (the
+host) can change its members. `syncMembers()` reads the space's members
+(`memberspace.listMembers`), diffs them against the list (`memberDiff`, pure and
+selftested), and puts the new and removes the departed. It runs:
+- **automatically, on the host's own visit**, once per page load, when the club
+  is open and the session has `MANAGE_SCOPE`;
+- from the host's "update members from the list" button.
+
+So an edit hoopy makes to the list takes effect the next time the host opens
+the club. Two guards: the host is never put or removed, and **a list that comes
+back empty removes nobody**, since an accident or a failed read must not lock
+the club out.
 
 Reading is enforced by the space: only members' tokens are honoured. Writing
 into a space repo of one's own is open to anyone. The worker reads **only

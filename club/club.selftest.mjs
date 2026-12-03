@@ -2,7 +2,7 @@
 // The roster, assembling the club from members' records, the spoiler gate, the
 // record shapes, the lexicons, and the sign-in scope.
 import { readFileSync, readdirSync } from 'node:fs';
-import { CLUB, NSID, SCOPE, roster, pdsOf, gate, standings, assemble, rkeyOf, validBook, validProgress, validNote, parseSchedule, schedulePoint, chapterName, cleanTitle, authorFrom, milestones, rangeName, discussion, expectedChapter, SPACE, SPACE_SCOPE, MANAGE_SCOPE, PUBLIC_SCOPE } from './club.js';
+import { CLUB, NSID, SCOPE, roster, pdsOf, gate, standings, assemble, rkeyOf, validBook, validProgress, validNote, parseSchedule, schedulePoint, chapterName, cleanTitle, authorFrom, milestones, rangeName, discussion, expectedChapter, SPACE, SPACE_SCOPE, MANAGE_SCOPE, PUBLIC_SCOPE, memberDiff } from './club.js';
 
 let fails = 0, passes = 0;
 const ok = (c, m) => { if (c) passes++; else { fails++; console.error('✗ ' + m); } };
@@ -156,5 +156,14 @@ const withMedia = assemble({ members: [H, A], books, notes: [{ did: A, uri: `at:
 const mn = withMedia.notes[0];
 ok(mn && mn.images[0].cid === 'bafkreiimage' && mn.images[0].alt === 'map' && mn.images[0].w === 4 && mn.audio.cid === 'bafkreiaudio' && mn.audio.mime === 'audio/webm' && mn.audio.durationMs === 9000, 'pictures and voice notes reach the page as CIDs on the author\'s PDS');
 
+// the space follows the list: add who joined, remove who left, never the host
+{
+  const H = CLUB.owner;
+  const d = memberDiff([H, 'did:plc:a', 'did:plc:b'], ['did:plc:b', 'did:plc:gone', H], H);
+  ok(JSON.stringify(d) === JSON.stringify({ add: ['did:plc:a'], remove: ['did:plc:gone'] }), 'memberDiff adds the new and removes the departed');
+  ok(memberDiff([H], ['did:plc:a', 'did:plc:b'], H).remove.length === 0, 'an empty list removes nobody (an accident must not lock the club out)');
+  ok(!memberDiff(['did:plc:a'], [H], H).remove.includes(H) && !memberDiff([H, 'did:plc:a'], [], H).add.includes(H), 'the host is never put or removed');
+  ok(CLUB.list === 'at://did:plc:ccds3muuxcfbvgwzbd24e5n6/app.bsky.graph.list/3n3s2o3lj5h26', 'the club reads the Long Sun Crew list');
+}
 console.log(fails ? `✗ ${fails} failed, ${passes} passed` : `✓ club selftest: ${passes} passed`);
 process.exit(fails ? 1 : 0);

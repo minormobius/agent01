@@ -13,7 +13,7 @@
 import { AuthClient } from './auth.js';
 import { attachHandleTypeahead } from './typeahead.js';
 import { shrinkImage, recorder, recordingType, clock, MAX_VOICE_MS } from './media.js';
-import { NSID, SCOPE, MEDIA_SCOPE, SPACE, SPACE_SCOPE, MANAGE_SCOPE, PUBLIC_SCOPE, rkeyOf, chapterName, rangeName, schedulePoint, milestones, discussion, expectedChapter, parseSchedule, cleanTitle, authorFrom } from './club.js';
+import { NSID, SCOPE, MEDIA_SCOPE, SPACE, SPACE_SCOPE, MANAGE_SCOPE, PUBLIC_SCOPE, rkeyOf, chapterName, rangeName, schedulePoint, milestones, discussion, expectedChapter, parseSchedule, cleanTitle, authorFrom, memberDiff } from './club.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -76,6 +76,7 @@ async function load() {
   if (p) mine = p.chapter;
   else { try { mine = parseInt(localStorage.getItem(LOCAL + ':' + (C.book?.rkey || '')) || '0', 10) || 0; } catch { mine = 0; } }
   draw();
+  autoSync();
 }
 
 function draw() {
@@ -268,12 +269,31 @@ async function openClubSpace() {
     await load();
   } catch (e) { gate = 'error'; gateErr = e.message; drawGate(); }
 }
-async function putMembers() {
-  const others = C.members.map((m) => m.did).filter((d) => d !== C.club.host);
-  for (let i = 0; i < others.length; i += 100) {
-    await pdsCall('memberspace/putMembers', { method: 'POST', body: { space: SPACE, members: others.slice(i, i + 100).map((did) => ({ did, read: true, write: true })) } });
+async function putMembers(dids = C.members.map((m) => m.did).filter((d) => d !== C.club.host)) {
+  for (let i = 0; i < dids.length; i += 100) {
+    await pdsCall('memberspace/putMembers', { method: 'POST', body: { space: SPACE, members: dids.slice(i, i + 100).map((did) => ({ did, read: true, write: true })) } });
   }
-  return others.length;
+  return dids.length;
+}
+/** Make the space's members match the list: add who is new, remove who left. Host only. */
+async function syncMembers() {
+  const current = []; let cursor;
+  do {
+    const r = await pdsCall('memberspace/listMembers', { params: { space: SPACE, limit: 100, ...(cursor ? { cursor } : {}) } });
+    current.push(...(r.members || []).map((m) => m.did)); cursor = r.cursor;
+  } while (cursor);
+  const { add, remove } = memberDiff(C.members.map((m) => m.did), current, C.club.host);
+  if (add.length) await putMembers(add);
+  for (let i = 0; i < remove.length; i += 100) await pdsCall('memberspace/removeMembers', { method: 'POST', body: { space: SPACE, dids: remove.slice(i, i + 100) } });
+  return { add: add.length, remove: remove.length };
+}
+const syncNote = ({ add, remove }) => (add || remove ? `members updated from the list: ${add} added, ${remove} removed` : 'members already match the list');
+let synced = false;
+/** On the host's own visit, quietly bring the space in line with the list. */
+async function autoSync() {
+  if (synced || !me || me.did !== C.club.host || gate !== 'open' || !auth.hasScope(MANAGE_SCOPE)) return;
+  synced = true;
+  try { const r = await syncMembers(); if (r.add || r.remove) flash(syncNote(r)); } catch (e) { console.warn('member sync', e); }
 }
 async function movePublicRecords() {
   const all = async (col) => { const out = []; let cursor; do { const r = await auth.pds.listRecords(col, 100, cursor); out.push(...(r.records || [])); cursor = r.cursor; } while (cursor); return out; };
@@ -486,7 +506,7 @@ document.addEventListener('click', async (e) => {
   if (e.target.id === 'syncbtn') {
     const need = `atproto ${SPACE_SCOPE} ${MANAGE_SCOPE}`;
     if (!auth.hasScope(need)) { await auth.ensureScope(need); return; }
-    try { const n = await putMembers(); flash(`members updated from the list (${n})`); } catch (err) { flash(`couldn't update members: ${err.message}`, true); }
+    try { flash(syncNote(await syncMembers())); } catch (err) { flash(`couldn't update members: ${err.message}`, true); }
     return;
   }
   if (e.target.closest('#mebtn')) { $('menu').classList.toggle('hidden'); return; }

@@ -8,12 +8,29 @@
 //   com.minomobi.club.note      a member's note, on a chapter or general
 // Anyone can write those collections; only the roster's records are gathered.
 
-/** The club. Membership is the Bluesky list plus the owner, who is not on it. */
+/** The club. Membership is the Bluesky list plus the owner (who may also be on it).
+ *  The list ("Long Sun Crew", 2026-12-03) belongs to bskybookclub.bsky.social, an
+ *  account the host and huwupy co-moderate, so either can change who is in. */
 export const CLUB = {
   name: 'Bsky Book Club',
-  list: 'at://did:plc:7zre4plmd5jllccww575j6sb/app.bsky.graph.list/3kgxgxi27mj27',
+  list: 'at://did:plc:ccds3muuxcfbvgwzbd24e5n6/app.bsky.graph.list/3n3s2o3lj5h26',
   owner: 'did:plc:7zre4plmd5jllccww575j6sb',
 };
+
+/**
+ * What to change so the space's members match the roster. The host is the
+ * space's authority and is never put or removed. An empty list (only the host
+ * left) removes nobody: a list emptied by accident, or a failed read, must not
+ * lock the whole club out. `current` is the space's member DIDs.
+ */
+export function memberDiff(rosterDids, current, host = CLUB.owner) {
+  const want = new Set(rosterDids.filter((d) => d && d !== host));
+  const have = new Set(current.filter((d) => d && d !== host));
+  return {
+    add: [...want].filter((d) => !have.has(d)),
+    remove: want.size ? [...have].filter((d) => !want.has(d)) : [],
+  };
+}
 
 /** Members in order: the owner first, then the list's order, each DID once. */
 export function roster(listDids, owner = CLUB.owner) {
