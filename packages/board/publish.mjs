@@ -34,13 +34,18 @@ for (const [key, b] of Object.entries(BOARDS)) {
 }
 if (!files.length) { console.log('board-publish: no card files in this push'); process.exit(0); }
 
-let failed = 0;
+let failed = 0, total = 0;
 for (const f of files) {
   let o; try { o = JSON.parse(readFileSync(f, 'utf8')); } catch { console.error(`✗ ${f}: not JSON`); failed++; continue; }
+  // A batch file (the review page sends one per review) holds { records: [{ collection, rkey, record }] }.
+  const items = Array.isArray(o.records) ? o.records : [o];
+  for (const o of items) {
+  total++;
   const kind = String(o.collection || '').replace(`${NS}.`, '');
   const { $type, ...rec } = o.record || {};
   const bad = ['card', 'answer', 'approval'].includes(kind) ? validate(kind, rec) : [`collection ${o.collection} is not one an agent writes`];
-  if (o.rkey !== f.split('/').pop().replace(/\.json$/, '')) bad.push('rkey must match the file name');
+  if (items.length === 1 && !Array.isArray(JSON.parse(readFileSync(f, 'utf8')).records) && o.rkey !== f.split('/').pop().replace(/\.json$/, '')) bad.push('rkey must match the file name');
+  if (!/^[A-Za-z0-9._:~-]{1,64}$/.test(String(o.rkey || ''))) bad.push(`rkey "${o.rkey}" is not a record key`);
   if (bad.length) { console.error(`✗ ${f}\n  ${bad.join('\n  ')}`); failed++; continue; }
   // A push that merges another branch re-lists that branch's files; a record already up as written is left alone.
   const cur = await fetch(`${pds}/xrpc/com.atproto.repo.getRecord?repo=${SERVICE.did}&collection=${o.collection}&rkey=${o.rkey}`);
@@ -48,6 +53,7 @@ for (const f of files) {
   const r = await put(o.collection, o.rkey, { $type: o.collection, ...rec });
   if (r.ok) { const j = await r.json(); console.log(`✓ ${j.uri}  (${rec.agent?.name || rec.agent?.id}: ${rec.title || rec.body?.slice(0, 60) || rec.verdict})`); }
   else { console.error(`✗ ${f}: putRecord ${r.status} ${(await r.text()).slice(0, 200)}`); failed++; }
+  }
 }
-console.log(`board-publish: ${files.length - failed} of ${files.length} published to ${SERVICE.handle}`);
+console.log(`board-publish: ${total - failed} of ${total} record(s) from ${files.length} file(s) published to ${SERVICE.handle}`);
 process.exit(failed ? 1 : 0);

@@ -1,6 +1,6 @@
 // board.selftest.mjs — the caps, the record keys, and the fold's rules.   node packages/board/board.selftest.mjs
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { validate, graphemes, rkeyFor, fold, outboxWrite, lintOutbox, LEXICONS, BOARD, BOARDS } from './board.mjs';
@@ -121,5 +121,33 @@ t('a new agent is addressable from the others\' briefs, and a brief names the ag
   const t0 = { items: { asks: [], replies: [], tasks: [], news: [] } };
   const text = W.brief(cfg.agents[0], { name: 'four' }, t0, cfg);
   assert.match(text, /--to tjs\|astra\|operator\|any/); assert.match(text, /--board four-d /); assert.match(text, /show --board <four-d\|mino>/);
+});
+t('a review comment: anchored, validated, open until resolved, and grouped by page in the owner\'s brief', () => {
+  const anchor = { url: 'https://kata.mino.mobi/papers/w1/paper', exact: 'Paper 3 of the mino.mobi journal', prefix: 'mobius', suffix: '(paper 2', source: 'claude/kata-lean-track:kata/papers/w1/paper.html@e875762c6' };
+  const op = { id: 'operator', name: 'operator' };
+  assert.deepEqual(validate('card', card({ kind: 'comment', to: 'kata', anchor, agent: op })), []);
+  assert.match(validate('card', card({ kind: 'comment', anchor: { url: anchor.url } })).join(), /anchor\.exact is required/);
+  assert.match(validate('card', card({ kind: 'comment', anchor: { ...anchor, exact: 'q'.repeat(501) } })).join(), /anchor\.exact is 501 graphemes/);
+  assert.match(validate('card', card({ kind: 'comment', anchor: { ...anchor, colour: 'x' } })).join(), /anchor\.colour is not a field/);
+  const recs = (xs) => xs.map(([rkey, value]) => ({ rkey, value }));
+  const b = fold({ cards: recs([['c-r1', card({ kind: 'comment', to: 'kata', title: 'w1: say the regime', body: 'Say which flow regime first.', anchor, agent: op })], ['c-r2', card({ kind: 'comment', to: 'kata', title: 'w1: done', anchor, agent: op })]]),
+    answers: recs([['a-r2', { card: 'c-r2', body: 'fixed in 1a2b3c', resolves: true, agent: { id: 'k', name: 'kata' }, createdAt: '2026-12-03T06:00:00Z' }]]) });
+  assert.deepEqual(b.open.map((c) => c.rkey), ['c-r1'], 'a resolved comment is closed');
+  const kata = { name: 'kata', branch: 'claude/kata-lean-track', boards: ['four-d'] };
+  const t1 = W.triage(kata, { name: 'kata' }, { 'four-d': b }, {}, {});
+  assert.equal(t1.due, true);
+  const text = W.brief(kata, { name: 'kata' }, t1, { agents: [kata] });
+  assert.match(text, /## Review comments on your documents \(1\)/);
+  assert.match(text, /### https:\/\/kata\.mino\.mobi\/papers\/w1\/paper/);
+  assert.match(text, /on “Paper 3 of the mino\.mobi journal” \(claude\/kata-lean-track:kata\/papers\/w1\/paper\.html@e875762c6\)/);
+  assert.doesNotMatch(text, /## Asks waiting/, 'comments are not listed twice');
+});
+t('a batch file (the review page sends one) lints record by record', () => {
+  const root = mkdtempSync(join(tmpdir(), 'board-batch-'));
+  const dir = join(root, '.github', 'board', 'outbox'); mkdirSync(dir, { recursive: true });
+  const good = { collection: 'com.minomobi.board.card', rkey: 'c-1', record: { $type: 'com.minomobi.board.card', ...card({ kind: 'comment', anchor: { url: 'https://kata.mino.mobi/x', exact: 'q' } }) } };
+  writeFileSync(join(dir, 'review-1.json'), JSON.stringify({ records: [good, { ...good, rkey: 'c-2', record: { ...good.record, title: 'z'.repeat(101) } }] }));
+  const bad = lintOutbox(root);
+  assert.equal(bad.length, 1); assert.match(bad[0], /review-1\.json\[1\]: title is 101 graphemes/);
 });
 console.log(`board selftest: ${n} passed`);

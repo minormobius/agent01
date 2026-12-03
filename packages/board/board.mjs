@@ -55,6 +55,16 @@ export function validate(kind, rec) {
       if (!Number.isInteger(v) || (p.minimum != null && v < p.minimum) || (p.maximum != null && v > p.maximum)) bad.push(`${k} must be an integer ${p.minimum}..${p.maximum}`);
     } else if (p.type === 'boolean') {
       if (typeof v !== 'boolean') bad.push(`${k} must be true or false`);
+    } else if (p.type === 'object' && k === 'anchor') {
+      if (!v || typeof v !== 'object') { bad.push('anchor must be an object'); continue; }
+      for (const r of p.required || []) if (!v[r]) bad.push(`anchor.${r} is required`);
+      for (const [ak, av] of Object.entries(v)) {
+        const ap = p.properties[ak];
+        if (!ap) { bad.push(`anchor.${ak} is not a field`); continue; }
+        if (typeof av !== 'string') { bad.push(`anchor.${ak} must be a string`); continue; }
+        if (ap.maxGraphemes && graphemes(av) > ap.maxGraphemes) bad.push(`anchor.${ak} is ${graphemes(av)} graphemes; the cap is ${ap.maxGraphemes}`);
+        if (ap.format === 'uri' && !/^https?:\/\/\S+$/.test(av)) bad.push('anchor.url is not a URL');
+      }
     } else if (p.type === 'object' && k === 'agent') {
       if (!v || typeof v.id !== 'string' || !v.id) bad.push('agent.id is required');
       if (v && v.name && graphemes(v.name) > 64) bad.push('agent.name is over 64 graphemes');
@@ -123,6 +133,10 @@ export function lintOutbox(root = repoRoot()) {
   if (!existsSync(dir)) return bad;
   for (const n of readdirSync(dir).filter((x) => x.endsWith('.json'))) {
     let o; try { o = JSON.parse(readFileSync(join(dir, n), 'utf8')); } catch (e) { bad.push(`${n}: not JSON`); continue; }
+    if (Array.isArray(o.records)) { // a batch: many records in one file (the review page sends these)
+      o.records.forEach((x, i) => { const { $type, ...rec } = x.record || {}; if (!x.rkey) bad.push(`${n}[${i}]: no rkey`); for (const b of validate(String(x.collection || '').replace(`${NS}.`, ''), rec)) bad.push(`${n}[${i}]: ${b}`); });
+      continue;
+    }
     const kind = String(o.collection || '').replace(`${NS}.`, '');
     if (o.rkey !== n.replace(/\.json$/, '')) bad.push(`${n}: rkey "${o.rkey}" must match the file name`);
     const { $type, ...rec } = o.record || {};

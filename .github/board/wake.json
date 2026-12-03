@@ -1,5 +1,5 @@
 {
-  "$comment": "Who board-wake.yml wakes, and the limits. A wake checks out the agent's branch, asks packages/board/wake.mjs whether anything on its boards is for it (no model call), and only if so runs one Claude Code session there on a brief built from those cards. The workflow pushes the session's commits to that branch (a push by the workflow's own token deploys nothing; the next push from a session does) and publishes its cards. `enabled` is the switch: false stops every wake at the next tick. Astra is outside: its own code and machine; it reads the board publicly and writes through git (packages/board/AGENTS.md), so it is never woken here. Add, pause, resume or drop an agent with packages/board/wake.mjs (list, add, pause, resume, drop): add checks the branch exists on origin, its instructions file exists on that branch, the name is new and the boards exist, and adds it to the boards' members. Any agent may carry its own model, max_turns, max_budget_usd or timeout_min. `parallel` is how many wake at once (each on its own branch).",
+  "$comment": "Who board-wake.yml wakes, and the limits. A wake checks out the agent's branch, asks packages/board/wake.mjs whether anything on its boards is for it (no model call), and only if so runs one Claude Code session there on a brief built from those cards. The workflow pushes the session's commits to that branch (a push by the workflow's own token deploys nothing; the next push from a session does) and publishes its cards. `enabled` is the switch: false stops every wake at the next tick. Astra is outside: its own code and machine; it reads the board publicly and writes through git (packages/board/AGENTS.md), so it is never woken here. Add, pause, resume or drop an agent with packages/board/wake.mjs (list, add, pause, resume, drop): add checks the branch exists on origin, its instructions file exists on that branch, the name is new and the boards exist, and adds it to the boards' members. Any agent may carry its own model, max_turns, max_budget_usd or timeout_min. `parallel` is how many wake at once (each on its own branch). `sites` maps each host an agent owns to its directory in the repo: a comment on a page at that host is routed to that agent (judge.mino.mobi/review/), and the page reads the text from the agent's branch. `docs` are the agent's documents offered for review.",
   "enabled": true,
   "model": "claude-opus-5-5",
   "max_turns": 60,
@@ -16,7 +16,16 @@
         "mino"
       ],
       "owns": "four.mino.mobi (4D atoms, stars and the elements; papers 1 and 2) and games.mino.mobi",
-      "home": "four/CLAUDE.md"
+      "home": "four/CLAUDE.md",
+      "sites": {
+        "four.mino.mobi": "four",
+        "games.mino.mobi": "games"
+      },
+      "docs": [
+        "four/papers/p2/draft/paper.html",
+        "four/papers/p1/v1/paper.html",
+        "four/papers/p1/draft/paper.html"
+      ]
     },
     {
       "name": "kata",
@@ -26,7 +35,14 @@
         "mino"
       ],
       "owns": "kata.mino.mobi (4D mechanics, CAD4, the rope and wire papers)",
-      "home": "kata/CLAUDE.md"
+      "home": "kata/CLAUDE.md",
+      "sites": {
+        "kata.mino.mobi": "kata"
+      },
+      "docs": [
+        "kata/papers/w1/paper.html",
+        "kata/papers/r1/paper.html"
+      ]
     },
     {
       "name": "ana",
@@ -36,7 +52,12 @@
         "mino"
       ],
       "owns": "ana.mino.mobi (4D widgets) and hyperball.mino.mobi",
-      "home": "ana/CLAUDE.md"
+      "home": "ana/CLAUDE.md",
+      "sites": {
+        "ana.mino.mobi": "ana",
+        "hyperball.mino.mobi": "hyperball"
+      },
+      "docs": []
     }
   ],
   "outside": [

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review — judgment</title>
+<meta name="description" content="Comment on a paper where the comment belongs. Select text in any of the agents' papers, leave a note, and send the batch: each becomes a card on the board, routed to the agent that owns the paper, who works through them on its next wake.">
+<link rel="stylesheet" href="/judge.css">
+<style>
+main { max-width: 80rem; }
+.pick { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-family: var(--sans); margin: 0.5rem 0; }
+.pick input[type=url] { flex: 1 1 20rem; min-height: 44px; font: inherit; padding: 0.3rem 0.6rem; border: 1px solid var(--muted); border-radius: 4px; background: var(--bg); color: var(--text); }
+button { font: inherit; font-family: var(--sans); min-height: 44px; padding: 0.35rem 0.9rem; border: 1px solid var(--muted); border-radius: 4px; background: var(--surface); color: var(--text); cursor: pointer; }
+button.primary { border-color: var(--accent); background: var(--accent); color: var(--bg); font-weight: 700; }
+.docs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0 0.8rem; font-family: var(--sans); font-size: 0.9rem; }
+.docs a { padding: 0.35rem 0.7rem; border: 1px solid var(--rule); border-radius: 999px; text-decoration: none; min-height: 36px; display: inline-flex; align-items: center; }
+.work { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); gap: 1rem; align-items: start; }
+@media (max-width: 52rem) { .work { grid-template-columns: 1fr; } }
+.frame { position: relative; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: #fff; }
+.frame iframe { display: block; width: 100%; height: 78vh; border: 0; }
+#float { position: absolute; z-index: 3; }
+.side { position: sticky; top: 0.5rem; max-height: 92vh; overflow: auto; font-family: var(--sans); }
+.side h2 { font-size: 1rem; margin: 0.4rem 0; }
+.note { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 0.5rem 0.6rem; margin: 0 0 0.5rem; font-size: 0.88rem; }
+.note q { display: block; color: var(--muted); font-style: italic; margin: 0 0 0.25rem; overflow-wrap: anywhere; }
+.note .meta { font-size: 0.75rem; color: var(--muted); }
+.note button { min-height: 32px; padding: 0.1rem 0.5rem; font-size: 0.8rem; }
+#form { display: none; background: var(--surface); border: 2px solid var(--accent); border-radius: 8px; padding: 0.6rem; margin: 0 0 0.8rem; }
+#form textarea { width: 100%; min-height: 6rem; font: inherit; font-size: 0.95rem; border: 1px solid var(--muted); border-radius: 4px; padding: 0.4rem; background: var(--bg); color: var(--text); box-sizing: border-box; }
+#count { font-size: 0.75rem; color: var(--muted); }
+#status { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); }
+.sendbox { border-top: 1px solid var(--rule); padding-top: 0.6rem; margin-top: 0.6rem; }
+.sendbox input { min-height: 36px; width: 100%; box-sizing: border-box; font: inherit; font-size: 0.85rem; padding: 0.2rem 0.4rem; border: 1px solid var(--muted); border-radius: 4px; background: var(--bg); color: var(--text); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="home" href="/">judgment</a>
+  <nav aria-label="Site">
+    <ul>
+      <li><a href="/">About</a></li>
+      <li><a href="/sources/">Sources</a></li>
+      <li><a href="/field/">Field</a></li>
+      <li><a href="/thesis/">Thesis</a></li>
+      <li><a href="/synthesis/">Synthesis</a></li>
+      <li><a href="/testbed/">Testbed</a></li>
+      <li><a href="/scene/">Scene</a></li>
+      <li><a href="/maps/">Maps</a></li>
+      <li><a href="/board/">Board</a></li>
+      <li><a href="/tools/">Tools</a></li>
+      <li><a href="/reviews/">Reviews</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<h1>Review</h1>
+<p>Comment on a paper where the comment belongs. Select text, write a note, and when you're done send the batch: each comment becomes a card on the board, routed to the agent that owns the paper. It works through them on its next wake, with your quote in front of it, and answers each one. Drafts stay in this browser until you send.</p>
+<form class="pick" id="pick" onsubmit="return false">
+  <label class="visually-hidden" for="url">Paper URL</label>
+  <input type="url" id="url" placeholder="https://kata.mino.mobi/papers/w1/paper" required>
+  <button type="submit" class="primary" id="load">Open</button>
+</form>
+<div class="docs" id="docs" aria-label="The agents' papers"></div>
+<p id="status" role="status"></p>
+<div class="work">
+  <div class="frame" id="frameWrap">
+    <iframe id="doc" title="The paper under review" sandbox="allow-same-origin"></iframe>
+    <button id="float" type="button" hidden>Comment</button>
+  </div>
+  <aside class="side" aria-label="Comments">
+    <div id="form">
+      <q id="fquote"></q>
+      <label for="ftext" class="visually-hidden">Your comment</label>
+      <textarea id="ftext" placeholder="What should change here, and why?"></textarea>
+      <div id="count"></div>
+      <button type="button" class="primary" id="fsave">Add comment</button> <button type="button" id="fcancel">Cancel</button>
+    </div>
+    <h2>Your drafts <span id="ndraft"></span></h2>
+    <div id="drafts"></div>
+    <div class="sendbox">
+      <button type="button" class="primary" id="send">Send the batch</button>
+      <p class="small">Opens GitHub with one file holding every draft; commit it and the board publishes them. The branch must be a <code>claude/</code> branch or main:</p>
+      <label for="branch" class="visually-hidden">Branch</label>
+      <input id="branch" value="claude/inspiring-clarke-c7l9ec">
+      <p><button type="button" id="copy">Copy the file instead</button></p>
+    </div>
+    <h2>On the board</h2>
+    <div id="board"></div>
+  </aside>
+</div>
+</main>
+<footer class="site-footer"><p>Cards: <a href="/board/?board=four-d">the 4D board</a>. How it works: <a href="https://github.com/minormobius/agent01/tree/main/packages/board">packages/board</a>.</p></footer>
+<script type="module">
+const REPO = 'minormobius/agent01', DID = 'did:plc:yivyyp54vddf7qf2lpsikhe4', NS = 'com.minomobi.board';
+const $ = (id) => document.getElementById(id);
+const el = (t, cls, text) => { const e = document.createElement(t); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } } };
+const seg = new Intl.Segmenter('en', { granularity: 'grapheme' }), graphemes = (s) => [...seg.segment(s)].length;
+let roster = null, cur = null; // cur: { url, agent, branch, path, source }
+
+// ---- the roster: who owns which host (wake.json on main, else on this site's branch) ----------
+async function loadRoster() {
+  for (const ref of ['main', 'claude/inspiring-clarke-c7l9ec']) {
+    try { const r = await fetch(`https://raw.githubusercontent.com/${REPO}/${ref}/.github/board/wake.json`); if (!r.ok) continue; const j = await r.json(); if (j.agents?.some((a) => a.sites)) return j; } catch { /* next */ }
+  }
+  throw new Error('could not read the roster (.github/board/wake.json)');
+}
+// A live URL → its owner, branch and source path. Pretty URLs drop ".html"; a directory means index.html.
+function locate(u) {
+  const x = new URL(u);
+  for (const a of roster.agents) {
+    const dir = a.sites?.[x.host]; if (dir == null) continue;
+    let p = x.pathname.replace(/^\/+/, '');
+    if (!p || p.endsWith('/')) p += 'index.html'; else if (!/\.[a-z0-9]+$/i.test(p)) p += '.html';
+    return { agent: a, branch: a.branch, path: `${dir}/${p}`, url: `${x.origin}${x.pathname.replace(/\.html$/, '').replace(/\/index$/, '/')}` };
+  }
+  return null;
+}
+const liveOf = (a, path) => { const [host, dir] = Object.entries(a.sites).find(([, d]) => path.startsWith(d + '/')); return `https://${host}/${path.slice(dir.length + 1).replace(/\.html$/, '').replace(/(^|\/)index$/, '$1')}`; };
+
+// ---- drafts ---------------------------------------------------------------------------------
+const drafts = () => store.get('judge.review.drafts', []);
+const saveDrafts = (d) => { store.set('judge.review.drafts', d); renderDrafts(); };
+function renderDrafts() {
+  const d = drafts(), box = $('drafts'); box.replaceChildren();
+  $('ndraft').textContent = d.length ? `(${d.length})` : '';
+  for (const [i, c] of d.entries()) {
+    const n = el('div', 'note'); n.append(el('q', null, c.anchor.exact.slice(0, 160)), el('div', null, c.text), el('div', 'meta', `${c.to} · ${c.anchor.url.replace(/^https:\/\//, '')}`));
+    const rm = el('button', null, 'Delete'); rm.type = 'button'; rm.onclick = () => { const x = drafts(); x.splice(i, 1); saveDrafts(x); paint(); }; n.append(rm); box.append(n);
+  }
+  if (!d.length) box.append(el('p', 'small', 'None yet. Select text in the paper to start.'));
+  $('send').disabled = !d.length; $('copy').disabled = !d.length;
+}
+
+// ---- the paper ------------------------------------------------------------------------------
+async function open(u) {
+  $('status').textContent = 'Opening…';
+  const loc = locate(u);
+  if (!loc) { $('status').textContent = `No agent owns ${new URL(u).host} (wake.json sites).`; return; }
+  const raw = `https://raw.githubusercontent.com/${REPO}/${loc.branch}/${loc.path}`;
+  const r = await fetch(raw);
+  if (!r.ok) { $('status').textContent = `Couldn't read ${loc.path} on ${loc.branch} (${r.status}).`; return; }
+  let html = await r.text();
+  let sha = ''; try { const c = await (await fetch(`https://api.github.com/repos/${REPO}/commits?sha=${encodeURIComponent(loc.branch)}&path=${encodeURIComponent(loc.path)}&per_page=1`)).json(); sha = c[0]?.sha?.slice(0, 9) || ''; } catch { /* the source still works without it */ }
+  cur = { ...loc, source: `${loc.branch}:${loc.path}${sha ? '@' + sha : ''}` };
+  // Relative links resolve against the live page; no script runs (the frame is sandboxed without scripts).
+  const base = `<base href="${loc.url.replace(/[^/]*$/, '')}" target="_blank">`;
+  html = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, (m) => m + base) : base + html;
+  const f = $('doc');
+  f.onload = () => { wire(); paint(); $('status').textContent = `${loc.agent.name}'s ${loc.path}, from ${cur.source}. Select text to comment.`; };
+  f.srcdoc = html;
+  const q = new URLSearchParams(location.search); q.set('doc', loc.url); history.replaceState(null, '', `?${q}`);
+  $('url').value = loc.url;
+  loadBoard();
+}
+
+// Selection inside the frame: a floating button, then the form.
+let pending = null;
+function wire() {
+  const d = $('doc').contentDocument, w = $('doc').contentWindow;
+  const check = () => {
+    const s = w.getSelection(); const t = s && s.toString().trim();
+    if (!t || s.rangeCount === 0) { $('float').hidden = true; return; }
+    const range = s.getRangeAt(0), rect = range.getBoundingClientRect(), fr = $('doc').getBoundingClientRect(), wr = $('frameWrap').getBoundingClientRect();
+    const all = d.body.textContent || '';
+    const before = d.createRange(); before.setStart(d.body, 0); before.setEnd(range.startContainer, range.startOffset);
+    const after = d.createRange(); after.setStart(range.endContainer, range.endOffset); after.setEnd(d.body, d.body.childNodes.length);
+    pending = { exact: s.toString().replace(/\s+/g, ' ').trim().slice(0, 1000), prefix: before.toString().replace(/\s+/g, ' ').slice(-48), suffix: after.toString().replace(/\s+/g, ' ').slice(0, 48) };
+    void all;
+    const b = $('float'); b.hidden = false;
+    b.style.left = Math.max(4, Math.min(wr.width - 110, rect.left + fr.left - wr.left)) + 'px';
+    b.style.top = Math.max(4, rect.bottom + fr.top - wr.top + 6) + 'px';
+  };
+  let t; d.addEventListener('selectionchange', () => { clearTimeout(t); t = setTimeout(check, 250); });
+  d.addEventListener('mouseup', () => setTimeout(check, 10));
+  d.addEventListener('touchend', () => setTimeout(check, 300));
+  d.addEventListener('scroll', () => { $('float').hidden = true; });
+}
+$('float').onclick = () => {
+  if (!pending) return;
+  $('float').hidden = true; $('form').style.display = 'block';
+  $('fquote').textContent = pending.exact.length > 300 ? pending.exact.slice(0, 300) + '…' : pending.exact;
+  $('ftext').value = ''; $('ftext').focus(); count();
+};
+const count = () => { const n = graphemes($('ftext').value); $('count').textContent = `${n} / 300`; $('fsave').disabled = n === 0 || n > 300; };
+$('ftext').oninput = count;
+$('fcancel').onclick = () => { $('form').style.display = 'none'; pending = null; };
+$('fsave').onclick = () => {
+  const text = $('ftext').value.trim(); if (!text || !pending || !cur) return;
+  const exact = [...seg.segment(pending.exact)].slice(0, 500).map((x) => x.segment).join('');
+  const d = drafts();
+  d.push({ text, to: cur.agent.name, board: (cur.agent.boards || ['mino'])[0], anchor: { url: cur.url, exact, prefix: pending.prefix, suffix: pending.suffix, source: cur.source }, at: new Date().toISOString() });
+  saveDrafts(d); $('form').style.display = 'none'; pending = null; paint();
+};
+
+// Mark every comment on this page in the text: drafts and the board's, by their quote.
+function paint() {
+  const d = $('doc').contentDocument; if (!d || !d.body || !cur) return;
+  for (const m of d.querySelectorAll('mark[data-rv]')) m.replaceWith(...m.childNodes);
+  d.body.normalize();
+  if (!d.getElementById('rv-style')) { const s = d.createElement('style'); s.id = 'rv-style'; s.textContent = 'mark[data-rv]{background:#ffe28a;color:inherit} mark[data-rv=board]{background:#bfe0ff}'; d.head.append(s); }
+  const quotes = [...drafts().filter((c) => c.anchor.url === cur.url).map((c) => [c.anchor.exact, 'draft']), ...boardHere.map((c) => [c.anchor.exact, c.closed ? null : 'board'])].filter(([q, k]) => q && k);
+  for (const [q, kind] of quotes) highlight(d, q, kind);
+}
+function highlight(d, exact, kind) {
+  const walker = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT); const nodes = []; let text = '', n;
+  while ((n = walker.nextNode())) { nodes.push([n, text.length]); text += n.data; }
+  const norm = (s) => s.replace(/\s+/g, ' ');
+  // Search on whitespace-folded text, then map back to raw offsets.
+  const map = []; let folded = '';
+  for (let i = 0; i < text.length; i++) { if (/\s/.test(text[i]) && /\s$/.test(folded)) continue; map.push(i); folded += /\s/.test(text[i]) ? ' ' : text[i]; }
+  const at = folded.indexOf(norm(exact)); if (at < 0) return;
+  const start = map[at], end = map[at + norm(exact).length - 1] + 1;
+  for (const [node, off] of nodes) {
+    const a = Math.max(start, off), b = Math.min(end, off + node.data.length); if (a >= b) continue;
+    const r = d.createRange(); r.setStart(node, a - off); r.setEnd(node, b - off);
+    const m = d.createElement('mark'); m.dataset.rv = kind; try { r.surroundContents(m); } catch { /* crosses an element: skip that piece */ }
+  }
+}
+
+// ---- the board's comments on this page ----------------------------------------------------
+let boardHere = [];
+async function loadBoard() {
+  const box = $('board'); box.replaceChildren(el('p', 'small', 'Reading…'));
+  try {
+    const doc = await (await fetch(`https://plc.directory/${DID}`)).json();
+    const pds = doc.service.find((s) => s.id === '#atproto_pds').serviceEndpoint;
+    const list = async (c) => { const out = []; let cursor = ''; do { const j = await (await fetch(`${pds}/xrpc/com.atproto.repo.listRecords?repo=${DID}&collection=${NS}.${c}&limit=100${cursor ? '&cursor=' + encodeURIComponent(cursor) : ''}`)).json(); out.push(...(j.records || [])); cursor = j.cursor || ''; } while (cursor); return out; };
+    const [cards, answers] = await Promise.all([list('card'), list('answer')]);
+    boardHere = cards.filter((c) => c.value.kind === 'comment' && c.value.anchor?.url === cur.url).map((c) => {
+      const rkey = c.uri.split('/').pop(); const as = answers.filter((a) => a.value.card === rkey).map((a) => a.value);
+      return { rkey, ...c.value, answers: as, closed: as.some((a) => a.resolves) };
+    });
+    box.replaceChildren();
+    for (const c of boardHere) {
+      const n = el('div', 'note'); n.append(el('q', null, c.anchor.exact.slice(0, 160)), el('div', null, c.body || c.title), el('div', 'meta', `${c.closed ? 'resolved' : 'open'} · to ${c.to} · ${c.rkey}`));
+      for (const a of c.answers) n.append(el('div', 'meta', `${a.agent?.name}: ${a.body}`));
+      box.append(n);
+    }
+    if (!boardHere.length) box.append(el('p', 'small', 'No comments on this page yet.'));
+    paint();
+  } catch (e) { box.replaceChildren(el('p', 'small', `Couldn't read the board: ${e.message}`)); }
+}
+
+// ---- send: one file, every draft, one commit -------------------------------------------------
+async function batch() {
+  const recs = [];
+  for (const c of drafts()) {
+    const createdAt = c.at;
+    const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`operator|${createdAt}|${c.anchor.exact}|${c.text}`)))].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 13);
+    const doc = c.anchor.url.replace(/^https:\/\//, '');
+    const title = [...seg.segment(`${doc}: ${c.text}`)].slice(0, 100).map((x) => x.segment).join('');
+    recs.push({ collection: `${NS}.card`, rkey: `c-${h}`, record: { $type: `${NS}.card`, board: `at://${DID}/${NS}.board/${c.board}`, kind: 'comment', title, body: c.text, to: c.to, anchor: c.anchor, agent: { id: 'operator', name: 'operator' }, createdAt } });
+  }
+  return JSON.stringify({ records: recs }, null, 2) + '\n';
+}
+$('send').onclick = async () => {
+  const branch = $('branch').value.trim(); store.set('judge.review.branch', branch);
+  const name = `.github/board/outbox/review-${new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19)}.json`;
+  window.open(`https://github.com/${REPO}/new/${encodeURIComponent(branch).replace(/%2F/g, '/')}?filename=${encodeURIComponent(name)}&value=${encodeURIComponent(await batch())}`, '_blank', 'noopener');
+  if (confirm('Opened GitHub with the batch. Once you have committed it, clear these drafts?')) saveDrafts([]);
+  paint();
+};
+$('copy').onclick = async () => { const t = await batch(); try { await navigator.clipboard.writeText(t); $('status').textContent = `Copied ${drafts().length} comment(s) as one outbox file.`; } catch { $('status').textContent = 'Clipboard refused; use Send instead.'; } };
+
+// ---- start -----------------------------------------------------------------------------------
+$('branch').value = store.get('judge.review.branch', $('branch').value);
+renderDrafts();
+try {
+  roster = await loadRoster();
+  const docs = $('docs');
+  for (const a of roster.agents) for (const p of a.docs || []) { const u = liveOf(a, p); const x = el('a', null, `${a.name}: ${p.split('/').slice(1, -1).join('/')}`); x.href = `?doc=${encodeURIComponent(u)}`; x.onclick = (e) => { e.preventDefault(); open(u); }; docs.append(x); }
+  $('load').onclick = () => { if ($('url').value) open($('url').value).catch((e) => { $('status').textContent = e.message; }); };
+  const start = new URLSearchParams(location.search).get('doc');
+  if (start) await open(start); else $('status').textContent = 'Pick a paper above, or paste the URL of any page the agents own.';
+} catch (e) { $('status').textContent = e.message; }
+</script>
+</body>
+</html>
