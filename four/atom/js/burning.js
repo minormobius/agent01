@@ -36,13 +36,27 @@ export function chandraMass(d, { G, mue = 2 }) {
    density comes out n_e */
 const ECONST = (d) => ((2 * SD[d]) / (2 * Math.PI * SI.hbar) ** d) * (SI.me * SI.c) ** d;
 export function electronPressure(d, ne, T) {
-  const th = (SI.k * T) / (SI.me * SI.c ** 2), A = ECONST(d), N = 120;
-  const integ = (mu, wantP) => { const emax = Math.max(mu, 0) + 60 * th, xmax = Math.sqrt((emax + 1) ** 2 - 1); let s = 0;
+  const th = (SI.k * T) / (SI.me * SI.c ** 2), A = ECONST(d);
+  const integ = (mu, wantP, N = 120) => { const emax = Math.max(mu, 0) + 60 * th, xmax = Math.sqrt((emax + 1) ** 2 - 1); let s = 0;
     for (let i = 0; i < N; i++) { const x = (xmax * (i + 0.5)) / N, e = Math.sqrt(1 + x * x) - 1, z = (e - mu) / th, f = z > 700 ? 0 : 1 / (Math.exp(z) + 1); s += (wantP ? (x * x) / (d * Math.sqrt(1 + x * x)) : 1) * x ** (d - 1) * f; }
     return s * (xmax / N); };
   const target = ne / A; let lo = -200 * th - 1, hi = 50; // μ in units of m_e c²
-  for (let it = 0; it < 46; it++) { const m = (lo + hi) / 2; if (integ(m, false) < target) lo = m; else hi = m; }
-  return A * SI.me * SI.c ** 2 * integ((lo + hi) / 2, true);
+  // the root must lie in the bracket (audit 2026-12-03, F01: a fixed ceiling of 50 m_e c² silently returned the pressure
+  // at the ceiling for denser electrons, p_F ≳ 51 m_e c, and a core read the missing pressure as heat). Inside the old
+  // bracket nothing changes, bit for bit; outside it the bracket grows until it holds the root, the quadrature is fine
+  // enough for the Fermi edge (≥ 8 nodes per kT across the occupied range), and a density not met stops the caller
+  const inside = integ(hi, false) >= target && integ(lo, false) <= target;
+  let N = 120;
+  if (!inside) {
+    for (let k = 0; k < 200 && integ(hi, false) < target; k++) hi = 2 * hi + 1;
+    for (let k = 0; k < 200 && integ(lo, false) > target; k++) lo = 2 * lo - 1;
+    const xmax = Math.sqrt((Math.max(hi, 0) + 60 * th + 1) ** 2 - 1); N = Math.min(200000, Math.max(2400, Math.ceil((8 * xmax) / Math.min(th, 1))));
+    if (!(integ(hi, false, N) >= target && integ(lo, false, N) <= target)) throw new Error(`electronPressure: no chemical potential gives n_e = ${ne} at T = ${T} (d ${d})`);
+  }
+  for (let it = 0; it < (inside ? 46 : 80); it++) { const m = (lo + hi) / 2; if (integ(m, false, N) < target) lo = m; else hi = m; }
+  const mu = (lo + hi) / 2;
+  if (!inside && Math.abs(integ(mu, false, N) / target - 1) > 1e-6) throw new Error(`electronPressure: density residual ${integ(mu, false, N) / target - 1} at n_e = ${ne}, T = ${T} (d ${d})`);
+  return A * SI.me * SI.c ** 2 * integ(mu, true, N);
 }
 /* the central temperature (K) of a core of mass M (kg) at radius R (m): P_c = n_i kT + P_e(n_e, T), solved for T
    (−Infinity where the electrons alone, cold, already exceed P_c) */

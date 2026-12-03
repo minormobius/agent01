@@ -30,7 +30,7 @@ const Bd = (A, Z) => x.av * A - x.as * A ** 0.75 - (x.ac * Z * (Z - 1)) / A ** 0
 const PL = polytrope("pinned4", 2, { N: 300 });
 function coreRho(m, Tign, mui) { const M = m * BU.chandraMass(d, { G: 1e-20, mue: 2 }), Mt = PL.M, Rc = Math.pow(M / (Mt * 2 * SI.mu * (SI.me * SI.c / SI.hbar) ** d), 1 / d);
   for (let i = 30; i >= -12; i -= 0.05) { const R = Rc * Math.pow(10, i / 6); if (BU.coreT(d, M, R, { G: 1e-20, mue: 2, mui }) >= Tign) return M / (Mt * R ** d); } return null; }
-const ash = N.heavy.rows.filter((r) => r.Z >= 9 && r.Z <= 12), rhoIgn = ash.map((r) => coreRho(0.9999, r.T, r.A)), RHO = Math.exp(rhoIgn.reduce((t, v) => t + Math.log(v), 0) / rhoIgn.length);
+const ash = N.heavy.rows.filter((r) => r.Z >= 9 && r.Z <= 12), rhoIgn = ash.map((r) => { const v = coreRho(0.9999, r.T, r.A); if (v == null) throw new Error(`nse4: no hydrostatic core at 0.9999 M_Ch reaches element ${r.Z}'s ignition temperature (${(r.T / 1e9).toFixed(2)} GK). The ignition density this tool used came from an electron pressure capped outside its solver's range (audit F01, 2026-12-03); with it corrected the core never ignites below the limit, so this tool needs an ending (collapse) model before it can run. nse4.json is kept as computed under the old pressure.`); return v; }), RHO = Math.exp(rhoIgn.reduce((t, v) => t + Math.log(v), 0) / rhoIgn.length);
 const FS = [30, 100], TS = [5e9, 7e9, 10e9];
 
 // the species and the equilibrium

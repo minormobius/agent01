@@ -21,6 +21,49 @@ strength $s$ multiplies the attractive terms of a nucleon force borrowed from ou
 (A2); $G$ is gravity's strength in multiples of ours. The book's names for four-dimensional elements (ceryllium,
 oitrogen, gluorine) are paper 1's; where a problem needs one it gives the nucleus by charge and mass, Z-A.
 
+## The audit of 2026-12-03 {#audit-2026-12-03}
+
+Astra's first independent audit reproduced A1, A2, A3's calculation, A7 and A4's single helium-4, and found six
+problems. Its verdict: do not freeze the explosion and abundance conclusions. What each finding is, and where it stands:
+
+**F01 (blocking): the electron pressure capped silently near the limit. Fixed in code; its consequences are open.**
+The pressure solver bracketed the electrons' chemical potential only up to 50 $m_ec^2$. A core at the density we quoted
+for ignition (~7 × 10^27^ kg/m⁴, Fermi momentum ~52 $m_ec$) lies past that, so the pressure was capped, and the core's
+temperature, solved from $P_c = n_ikT + P_e$, read the missing pressure as heat. The solver now widens its bracket,
+refines its quadrature and throws if it cannot match the density (ATOM⁴ selftest 54b holds cold degeneracy to 0.2% at
+Fermi momenta 40–200 $m_ec$ and continuity across the old edge); every ordinary star's pressure is unchanged bit for bit.
+Corrected, the hottest hydrostatic core below the limit reaches about 1.2–1.3 GK, short of the 2.6–7.4 GK the ash
+needs, so **no core ignites its ash below the Chandrasekhar mass**. The explosion's shares, the equilibrium band's
+density, the yields, the galaxy's metals and the second generation's mix all assumed that ignition. They are kept as
+computed and marked conditional throughout (abstract, sections 4–6, status page); what replaces them needs a model of
+the collapse. The book's burning stages below 1.3 GK do not move; its last stage (element 20 ash, 1.44 GK) can no
+longer be reached by a hydrostatic core.
+
+**F02 (high): the gas's composition in the four-dimensional equation of state. Open.** Every non-proton charge up to 2
+is counted as helium-4, the electron fraction is always $(1+X)/2$, and the heavy charge is passed where a mass fraction
+is expected; the density solve can return without a bracket. Fixing it means explicit $Y_\mathrm{ion}$, $Y_e$ and
+$\sum Z^2X/A$, then rerunning representative stars. Not done yet: it needs runner time.
+
+**F03 (high): "Ledoux" is a stand-in. Text corrected; the criterion itself is not implemented.** The rule that runs
+holds a layer out of the stirred core when its hydrogen differs from the core's by more than 0.02. Section 4 now says
+so, and no longer claims the two criteria bracket semiconvective mixing; the gap between them is read as a sensitivity.
+
+**F04 (medium): the burning is first order. Text corrected.** Each burn is backward Euler inside a predictor–corrector,
+so the scheme is first order in the step; section 4.3.3 and the methods page said second order.
+
+**F05 (medium): the energy books' tolerance is a target, not a bound. Text corrected; per-run accounts to publish.** A
+step is held to 0.3% unless the mismatch is structural, and a run stops only after 10 models in a row
+past 8%; both pages now say so. Publishing each run's books is to do.
+
+**F06 (medium): the collectors rejected the final runs' file names. Fixed.** `ages4.mjs` and `yields4.mjs` now read a
+run by the metadata in its file (`fusion/tools/runset.mjs`), take `criterion=`, and stop on an empty set, mixed criteria
+or the same star twice. The committed tables were collected from renamed copies and are unaffected.
+
+**Referee questions.** The abstract's "no cycle … at any strength" is narrowed to the route computed, in the adopted
+model. "None of these moves the main finding" is withdrawn from section 6. Still open: a timescale check for $Y_e$ = 0.5
+and no electron captures in the core; carrying OPAL's band (a calculation, not a measurement) through to the lives; and
+the fixed $\nabla_\mathrm{ad}$ = 1/3.
+
 ---
 
 ## A1. The strong window: two nucleons in four dimensions
@@ -66,7 +109,7 @@ and on both the strength that binds the deuteron as ours sits inside it, but it 
 ($s_{nn}/s_d$ = 1.22 against Minnesota's 1.35). The paper quotes every strength on Minnesota's shape. A
 third shape fitted to our scattering would test how much "narrow" depends on the borrowing.
 
-**Audit status:** not yet audited.
+**Audit status:** reproduced (Astra, 2026-12-03). The edges move with the box: at $R$ = 160 fm they come out 1.39988 and 1.89029, so quote them to the box used.
 
 ## A2. The first minutes: where half the hydrogen survives
 
@@ -117,7 +160,7 @@ missing Fermi function costs.
 outlasts the first minutes only if the weak force is about as strong as ours at the electron's energies rests on where
 these edges sit against $G_F/m_e$.
 
-**Audit status:** not yet audited.
+**Audit status:** reproduced (Astra, 2026-12-03).
 
 ## A3. The equilibrium band: where four-dimensional explosions put the heavy elements
 
@@ -157,7 +200,7 @@ generation's opacity all rest on it.
 density at which a core at the four-dimensional Chandrasekhar mass reaches its ash's ignition temperature, which needs
 A6's star).
 
-**Audit status:** not yet audited.
+**Audit status:** the calculation reproduces (Astra, 2026-12-03), but its physical input is withdrawn: the ignition density came from the capped electron pressure (F01, below). `nse4.mjs` now stops with that reason rather than run on it. Blocked until the stars' ending is modelled.
 
 ## A4. No cycle like our CNO cycle: the free-cluster bound
 
@@ -195,7 +238,7 @@ back, a cycle needing no earlier stars. The paper's statements that no such cycl
 climb past helium instead, would fall. A calculation beyond Brink's model with the same force would be the stronger
 test: on ours the bound sits 3.7 MeV above the measured $Q$, so this model's own error is several MeV.
 
-**Audit status:** not yet audited.
+**Audit status:** the single helium-4's energy reproduced (Astra, 2026-12-03); the bound itself not yet redone.
 
 ## A5. Our Sun on the machinery that ages every star
 
@@ -247,9 +290,9 @@ stirred core's edge, 27 of 45 stars agree to 2% and the rest part by up to 50%.
 less ("time is not what limits this universe" falls), or if their cores did not climb past helium while burning hydrogen.
 
 **Run:** `node four/atom/tools/evolve.mjs four 1e-17 1.5152 sun grav=1 ledoux=0.02` (hours; it checkpoints and resumes
-itself; drop `ledoux` for Schwarzschild's edge). `node four/fusion/tools/ages4.mjs <its directory>` collects it.
+itself; drop `ledoux` for Schwarzschild's edge). `node four/fusion/tools/ages4.mjs <its directory> criterion=ledoux` collects it.
 
-**Audit status:** not yet audited.
+**Audit status:** not yet audited. (Collecting it once failed on our side: `ages4.mjs` rejected the `-lp-eg-ld0.02` file names the run writes, F06, now fixed; pass `criterion=ledoux`.)
 
 ## A7. A galaxy from the star table
 
@@ -285,7 +328,7 @@ Helium falls as the metals rise: $\Delta Y/\Delta Z$ = −0.35.
 metals follow what the stars return (A3, A6). At this middle choice near our strength the paper has $Z$ = 0.084–0.095 at 10 Gyr; over every declared
 galaxy choice (inflow, outflow, mass function, pace, the stars' endings) it spans 0.014–0.51, carried as a band.
 
-**Audit status:** not yet audited.
+**Audit status:** reproduced from the star table (Astra, 2026-12-03), and conditional: every metal it counts comes from explosions that rest on the withdrawn ignition (F01).
 
 ---
 
@@ -305,7 +348,7 @@ Everything is node 22 with no dependencies, run from the repository root:
 node -e 'import("./four/atom/js/nuclear.js").then(m => console.log(m.window(4, m.MN), m.window(3, m.MN)))'
 # A2 (about 10 minutes; writes four/papers/p2/data/windows.json)
 node four/fusion/tools/windows4.mjs
-# A3 (minutes)
+# A3 (minutes; since the 2026-12-03 audit it stops: no core below the limit ignites, F01)
 node four/fusion/tools/nse4.mjs
 # A4 (hours each; the second is ours)
 node four/atom/tools/nuclei.mjs qbound 4 1.5152 960
@@ -315,6 +358,7 @@ node four/atom/tools/evolve.mjs ours 1 0.01 X0=0.687
 node four/fusion/tools/suncheck.mjs
 # A6 (hours; drop ledoux= for Schwarzschild's edge)
 node four/atom/tools/evolve.mjs four 1e-17 1.5152 sun grav=1 ledoux=0.02
+node four/fusion/tools/ages4.mjs <its directory> criterion=ledoux
 # A7 (minutes)
 node four/fusion/tools/galaxy4.mjs
 # then every number on this page and in the paper, re-read from what those wrote

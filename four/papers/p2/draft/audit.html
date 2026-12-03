@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="8174180292d4b6c7ec4a5a4305c33214596af12826e2622021264deb1dfe5de0" />
+<meta name="source-sha256" content="77c69cea541f1cda6139b4971dd2ee71cc1c75a4d24bcdfc35d66e3b8e384af4" />
 <title>Paper 4 · Audit sheet: what to reproduce, and what would count as agreement</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../../p1/paper.css" />
 <style>a.wk{color:inherit;text-decoration:underline dotted #999;text-underline-offset:3px}a.wk:hover{color:#1f6fb4;text-decoration-style:solid}
 .tcap{font-size:.92em;margin:16px 0 4px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0;max-width:100%}.table-wrap table{margin:0 auto;border-collapse:collapse}.table-wrap th,.table-wrap td{padding:3px 8px;white-space:nowrap}
-math[display="block"]{overflow-x:auto;overflow-y:hidden;max-width:100%}pre{overflow-x:auto;max-width:100%}
+math[display="block"]{overflow-x:auto;overflow-y:hidden;max-width:100%}pre{overflow-x:auto;max-width:100%}.p-notice,.status-note blockquote,blockquote{border-left:4px solid #c0392b;background:rgba(192,57,43,.08);padding:.6em 1em;margin:1em 0}
 .live-fig{position:relative}.live-fig img[data-live]{cursor:pointer}.live-fig .wake{position:absolute;right:8px;top:8px;font:12px system-ui,sans-serif;padding:3px 9px;border-radius:6px;border:1px solid #1f6fb4;background:#fff;color:#1f6fb4;cursor:pointer}
 .live-fig iframe{display:block;width:100%;border:1px solid #ddd;border-radius:6px;background:#fff}
 @media (max-width:640px){.p-body{font-size:15px}.table-wrap{font-size:12px}}
@@ -58,6 +58,80 @@ is gravity’s strength in multiples of ours. The book’s names for
 four-dimensional elements (ceryllium, oitrogen, gluorine) are paper 1’s;
 where a problem needs one it gives the nucleus by charge and mass,
 Z-A.</p>
+<h2 id="audit-2026-12-03">The audit of 2026-12-03</h2>
+<p>Astra’s first independent audit reproduced A1, A2, A3’s calculation,
+A7 and A4’s single helium-4, and found six problems. Its verdict: do not
+freeze the explosion and abundance conclusions. What each finding is,
+and where it stands:</p>
+<p><strong>F01 (blocking): the electron pressure capped silently near
+the limit. Fixed in code; its consequences are open.</strong> The
+pressure solver bracketed the electrons’ chemical potential only up to
+50
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>e</mi></msub><msup><mi>c</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">m_ec^2</annotation></semantics></math>.
+A core at the density we quoted for ignition (~7 × 10<sup>27</sup>
+kg/m⁴, Fermi momentum ~52
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>e</mi></msub><mi>c</mi></mrow><annotation encoding="application/x-tex">m_ec</annotation></semantics></math>)
+lies past that, so the pressure was capped, and the core’s temperature,
+solved from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>c</mi></msub><mo>=</mo><msub><mi>n</mi><mi>i</mi></msub><mi>k</mi><mi>T</mi><mo>+</mo><msub><mi>P</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">P_c = n_ikT + P_e</annotation></semantics></math>,
+read the missing pressure as heat. The solver now widens its bracket,
+refines its quadrature and throws if it cannot match the density (ATOM⁴
+selftest 54b holds cold <a class="wk" href="https://en.wikipedia.org/wiki/Electron_degeneracy_pressure" title="Wikipedia: Electron degeneracy pressure">degeneracy</a> to 0.2% at Fermi momenta 40–200
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>e</mi></msub><mi>c</mi></mrow><annotation encoding="application/x-tex">m_ec</annotation></semantics></math>
+and continuity across the old edge); every ordinary star’s pressure is
+unchanged bit for bit. Corrected, the hottest hydrostatic core below the
+limit reaches about 1.2–1.3 GK, short of the 2.6–7.4 GK the ash needs,
+so <strong>no core ignites its ash below the Chandrasekhar
+mass</strong>. The explosion’s shares, the equilibrium band’s density,
+the yields, the galaxy’s <a class="wk" href="https://en.wikipedia.org/wiki/Metallicity" title="Wikipedia: Metallicity">metals</a> and the second generation’s mix all
+assumed that ignition. They are kept as computed and marked conditional
+throughout (abstract, sections 4–6, status page); what replaces them
+needs a model of the collapse. The book’s burning stages below 1.3 GK do
+not move; its last stage (element 20 ash, 1.44 GK) can no longer be
+reached by a hydrostatic core.</p>
+<p><strong>F02 (high): the gas’s composition in the four-dimensional
+equation of state. Open.</strong> Every non-proton charge up to 2 is
+counted as helium-4, the electron fraction is always
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(1+X)/2</annotation></semantics></math>,
+and the heavy charge is passed where a mass fraction is expected; the
+density solve can return without a bracket. Fixing it means explicit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow></msub><annotation encoding="application/x-tex">Y_\mathrm{ion}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mi>e</mi></msub><annotation encoding="application/x-tex">Y_e</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msup><mi>Z</mi><mn>2</mn></msup><mi>X</mi><mi>/</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">\sum Z^2X/A</annotation></semantics></math>,
+then rerunning representative stars. Not done yet: it needs runner
+time.</p>
+<p><strong>F03 (high): “Ledoux” is a stand-in. Text corrected; the
+criterion itself is not implemented.</strong> The rule that runs holds a
+layer out of the stirred core when its hydrogen differs from the core’s
+by more than 0.02. Section 4 now says so, and no longer claims the two
+criteria bracket semiconvective mixing; the gap between them is read as
+a sensitivity.</p>
+<p><strong>F04 (medium): the burning is first order. Text
+corrected.</strong> Each burn is backward Euler inside a
+predictor–corrector, so the scheme is first order in the step; section
+4.3.3 and the methods page said second order.</p>
+<p><strong>F05 (medium): the energy books’ tolerance is a target, not a
+bound. Text corrected; per-run accounts to publish.</strong> A step is
+held to 0.3% unless the mismatch is structural, and a run stops only
+after 10 models in a row past 8%; both pages now say so. Publishing each
+run’s books is to do.</p>
+<p><strong>F06 (medium): the collectors rejected the final runs’ file
+names. Fixed.</strong> <code>ages4.mjs</code> and
+<code>yields4.mjs</code> now read a run by the metadata in its file
+(<code>fusion/tools/runset.mjs</code>), take <code>criterion=</code>,
+and stop on an empty set, mixed criteria or the same star twice. The
+committed tables were collected from renamed copies and are
+unaffected.</p>
+<p><strong>Referee questions.</strong> The abstract’s “no cycle … at any
+strength” is narrowed to the route computed, in the adopted model. “None
+of these moves the main finding” is withdrawn from section 6. Still
+open: a timescale check for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mi>e</mi></msub><annotation encoding="application/x-tex">Y_e</annotation></semantics></math>
+= 0.5 and no <a class="wk" href="https://en.wikipedia.org/wiki/Electron_capture" title="Wikipedia: Electron capture">electron captures</a> in the core; carrying OPAL’s band (a
+calculation, not a measurement) through to the lives; and the fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>∇</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><annotation encoding="application/x-tex">\nabla_\mathrm{ad}</annotation></semantics></math>
+= 1/3.</p>
 <hr />
 <h2 id="a1.-the-strong-window-two-nucleons-in-four-dimensions">A1. The
 strong window: two nucleons in four dimensions</h2>
@@ -143,7 +217,7 @@ bisection in
 <th>(c)
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mrow><mi>n</mi><mi>n</mi></mrow></msub><annotation encoding="application/x-tex">s_{nn}</annotation></semantics></math></th>
 <th>(d) positron route</th>
-<th>(d) <a class="wk" href="https://en.wikipedia.org/wiki/Electron_capture" title="Wikipedia: Electron capture">electron capture</a></th>
+<th>(d) electron capture</th>
 <th>(e) binding at
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mrow><mi>n</mi><mi>n</mi></mrow></msub><annotation encoding="application/x-tex">s_{nn}</annotation></semantics></math></th>
 </tr>
@@ -185,7 +259,11 @@ Malfliet–Tjon’s
 = 1.22 against Minnesota’s 1.35). The paper quotes every strength on
 Minnesota’s shape. A third shape fitted to our scattering would test how
 much “narrow” depends on the borrowing.</p>
-<p><strong>Audit status:</strong> not yet audited.</p>
+<p><strong>Audit status:</strong> reproduced (Astra, 2026-12-03). The
+edges move with the box: at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+= 160 fm they come out 1.39988 and 1.89029, so quote them to the box
+used.</p>
 <h2 id="a2.-the-first-minutes-where-half-the-hydrogen-survives">A2. The
 first minutes: where half the hydrogen survives</h2>
 <p><strong>Problem.</strong> Fermi’s contact theory in
@@ -322,7 +400,7 @@ more than about a decade. The paper’s statement that hydrogen outlasts
 the <a class="wk" href="https://en.wikipedia.org/wiki/Big_Bang_nucleosynthesis" title="Wikipedia: Big Bang nucleosynthesis">first minutes</a> only if the <a class="wk" href="https://en.wikipedia.org/wiki/Weak_interaction" title="Wikipedia: Weak interaction">weak force</a> is about as strong as ours at
 the electron’s energies rests on where these edges sit against
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>F</mi></msub><mi>/</mi><msub><mi>m</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">G_F/m_e</annotation></semantics></math>.</p>
-<p><strong>Audit status:</strong> not yet audited.</p>
+<p><strong>Audit status:</strong> reproduced (Astra, 2026-12-03).</p>
 <h2
 id="a3.-the-equilibrium-band-where-four-dimensional-explosions-put-the-heavy-elements">A3.
 The equilibrium band: where four-dimensional explosions put the heavy
@@ -415,7 +493,7 @@ the mass range within 10 in
 conditions left most of the mass as nucleons and helium-4, or landed
 below about
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
-= 100: the abstract’s band of very heavy elements, the galaxy’s <a class="wk" href="https://en.wikipedia.org/wiki/Metallicity" title="Wikipedia: Metallicity">metals</a>
+= 100: the abstract’s band of very heavy elements, the galaxy’s metals
 (A7) and the second generation’s <a class="wk" href="https://en.wikipedia.org/wiki/Opacity" title="Wikipedia: Opacity">opacity</a> all rest on it.</p>
 <p><strong>Not tested here:</strong> the drop’s coefficients (from
 four-dimensional nuclear matter with a three-nucleon force of range 1.4
@@ -424,7 +502,11 @@ paper declares) and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ρ</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">n</mi></mrow></msub><annotation encoding="application/x-tex">\rho_\mathrm{ign}</annotation></semantics></math>
 (the density at which a core at the four-dimensional <a class="wk" href="https://en.wikipedia.org/wiki/Chandrasekhar_limit" title="Wikipedia: Chandrasekhar limit">Chandrasekhar mass</a>
 reaches its ash’s ignition temperature, which needs A6’s star).</p>
-<p><strong>Audit status:</strong> not yet audited.</p>
+<p><strong>Audit status:</strong> the calculation reproduces (Astra,
+2026-12-03), but its physical input is withdrawn: the ignition density
+came from the capped electron pressure (F01, below).
+<code>nse4.mjs</code> now stops with that reason rather than run on it.
+Blocked until the stars’ ending is modelled.</p>
 <h2 id="a4.-no-cycle-like-our-cno-cycle-the-free-cluster-bound">A4. No
 cycle like our CNO cycle: the free-cluster bound</h2>
 <p><strong>Problem.</strong> Brink’s model of helium-4 clusters <span
@@ -543,7 +625,8 @@ force would be the stronger test: on ours the bound sits 3.7 MeV above
 the measured
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>,
 so this model’s own error is several MeV.</p>
-<p><strong>Audit status:</strong> not yet audited.</p>
+<p><strong>Audit status:</strong> the single helium-4’s energy
+reproduced (Astra, 2026-12-03); the bound itself not yet redone.</p>
 <h2 id="a5.-our-sun-on-the-machinery-that-ages-every-star">A5. Our Sun
 on the machinery that ages every star</h2>
 <p><strong>Problem.</strong> In your own <a class="wk" href="https://en.wikipedia.org/wiki/Stellar_evolution" title="Wikipedia: Stellar evolution">stellar evolution</a> code, evolve
@@ -659,9 +742,12 @@ not climb past helium while burning hydrogen.</p>
 <code>node four/atom/tools/evolve.mjs four 1e-17 1.5152 sun grav=1 ledoux=0.02</code>
 (hours; it checkpoints and resumes itself; drop <code>ledoux</code> for
 Schwarzschild’s edge).
-<code>node four/fusion/tools/ages4.mjs &lt;its directory&gt;</code>
+<code>node four/fusion/tools/ages4.mjs &lt;its directory&gt; criterion=ledoux</code>
 collects it.</p>
-<p><strong>Audit status:</strong> not yet audited.</p>
+<p><strong>Audit status:</strong> not yet audited. (Collecting it once
+failed on our side: <code>ages4.mjs</code> rejected the
+<code>-lp-eg-ld0.02</code> file names the run writes, F06, now fixed;
+pass <code>criterion=ledoux</code>.)</p>
 <h2 id="a7.-a-galaxy-from-the-star-table">A7. A galaxy from the star
 table</h2>
 <p><strong>Problem.</strong> One zone of gas, mass 1 at
@@ -839,7 +925,9 @@ strength the paper has
 = 0.084–0.095 at 10 Gyr; over every declared galaxy choice (inflow,
 outflow, mass function, pace, the stars’ endings) it spans 0.014–0.51,
 carried as a band.</p>
-<p><strong>Audit status:</strong> not yet audited.</p>
+<p><strong>Audit status:</strong> reproduced from the star table (Astra,
+2026-12-03), and conditional: every metal it counts comes from
+explosions that rest on the withdrawn ignition (F01).</p>
 <hr />
 <h2 id="what-this-sheet-does-not-test">What this sheet does not
 test</h2>
@@ -862,7 +950,7 @@ root:</p>
 node -e &#39;import(&quot;./four/atom/js/nuclear.js&quot;).then(m =&gt; console.log(m.window(4, m.MN), m.window(3, m.MN)))&#39;
 # A2 (about 10 minutes; writes four/papers/p2/data/windows.json)
 node four/fusion/tools/windows4.mjs
-# A3 (minutes)
+# A3 (minutes; since the 2026-12-03 audit it stops: no core below the limit ignites, F01)
 node four/fusion/tools/nse4.mjs
 # A4 (hours each; the second is ours)
 node four/atom/tools/nuclei.mjs qbound 4 1.5152 960
@@ -872,6 +960,7 @@ node four/atom/tools/evolve.mjs ours 1 0.01 X0=0.687
 node four/fusion/tools/suncheck.mjs
 # A6 (hours; drop ledoux= for Schwarzschild&#39;s edge)
 node four/atom/tools/evolve.mjs four 1e-17 1.5152 sun grav=1 ledoux=0.02
+node four/fusion/tools/ages4.mjs &lt;its directory&gt; criterion=ledoux
 # A7 (minutes)
 node four/fusion/tools/galaxy4.mjs
 # then every number on this page and in the paper, re-read from what those wrote

@@ -3,17 +3,14 @@
    cut (checkpoints), the time the centre takes to burn half its hydrogen, and to 10⁻³ where reached.
      node four/fusion/tools/ages4.mjs <dir of evolve-four-*-lp*.json> [run names…]   → papers/p2/data/ages4.json
    Section 3's convention gave every analogue a half-life of 4.6 Gyr (ours'). */
+import { runSet } from "./runset.mjs";
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 
-const [dir, ...runs] = process.argv.slice(2), seen = new Set(), stars = [];
+const args = process.argv.slice(2), dir = args.find((a) => !a.includes("=")), kv = Object.fromEntries(args.filter((a) => a.includes("=")).map((a) => a.split("="))), stars = [];
 const at = (T, x) => { for (let i = 1; i < T.length; i++) if (T[i].Xc <= x && T[i - 1].Xc > x) { const a = T[i - 1], b = T[i]; return a.tGyr + ((b.tGyr - a.tGyr) * (a.Xc - x)) / (a.Xc - b.Xc); } return null; };
-// a run's finished file and its checkpoint: take whichever reached further (a run resumed after it once "stopped" leaves
-// the old finished file behind, its checkpoint ahead)
-const recs = new Map(); for (const f of readdirSync(dir).filter((x) => /^evolve-four-.*-lp(\.ckpt)?\.json$/.test(x))) { const key = f.replace(".ckpt", ""), j = JSON.parse(readFileSync(`${dir}/${f}`, "utf8")), end = j.track?.at(-1)?.tGyr ?? -1, o = recs.get(key);
-  if (!o || end > o.end + 1e-9 || (Math.abs(end - o.end) <= 1e-9 && !f.includes("ckpt"))) recs.set(key, { f, end }); } // a tie: the finished file says how it ended
-for (const { f } of recs.values()) {
-  const key = f.replace(".ckpt", ""); if (seen.has(key)) continue; seen.add(key);
-  const [, G, s, m] = key.match(/^evolve-four-([^-]+e-\d+)-([\d.]+)-([\d.]+)-lp\.json$/) ?? []; if (!G) continue;
+// each star once, known by its own file's metadata; a run's finished file and its checkpoint, whichever reached further
+// (runset.mjs: stops on an empty set, mixed edge criteria without criterion=, or the same star twice)
+for (const { f, G, s, m } of runSet(dir, { criterion: kv.criterion ?? null })) {
   const j = JSON.parse(readFileSync(`${dir}/${f}`, "utf8")), T = j.track; if (!T?.length || T.at(-1).Xc >= 0.7499) continue;
   const X0 = T[0].Xc, half = at(T, X0 / 2), last = T.at(-1);
   // a run that stopped with no solution: how its last Gyr went (the stirred core's peak against its end, the centre's

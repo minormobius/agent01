@@ -10,6 +10,11 @@ strength $s$, with 1.5152 the value nearest ours), how strong the weak force is,
 multiples of ours). The latest stretch of work aged the stars themselves, shell by shell, instead of judging their
 lives from a frozen zero-age core, and then put them in a galaxy. Six things came out of it.
 
+> **Under revision after audit (2026-12-03).** An independent audit found that the electron pressure behind the stars'
+> ending failed silently near the Chandrasekhar mass (finding F01); corrected, no hydrostatic core below the limit
+> ignites its ash. So findings 4–6 below, and the second generation's mix in finding 3, are conditional on an ending not
+> yet modelled. The audit's six findings and what has been done about each: [the audit sheet](audit.html#audit-2026-12-03).
+
 1. **Sun-like stars live far longer than assumed.** Of the 29 Sun analogues, 28 burn half their central
    hydrogen in 9.1–148 Gyr, 2.0–32 times the 4.6 Gyr the earlier convention gave every one of
    them. Time is not what limits this universe.

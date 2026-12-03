@@ -32,8 +32,13 @@ much of what returns is the band, is declared and carried as a band; one star ha
 hydrogen, and it stopped before its core's fate was settled. Near our strength the runs stop where a stirred core switches off, so those ages are lower
 bounds. Where the band sits rests on a liquid-drop model of four-dimensional nuclei, which allows anywhere from about
 element 100 to 250. How deep the valley in the middle of the table is would take an explosion with a density profile.
-And what second-generation stars give back is not yet computed. None of these moves the main finding: a four-dimensional
-universe makes its heavy elements in one place, far up the table, and makes them slowly.
+And what second-generation stars give back is not yet computed. Above all, how a star ends once its core reaches the
+Chandrasekhar mass is open: the independent audit of 2026-12-03 found that the electron pressure we used failed silently
+at the densities of a core near the limit, and with it corrected no hydrostatic core below the limit reaches its ash's
+ignition temperature. The explosion, its yields, the galaxy's gas and the second generation's mix all assume that
+ignition, so they are conditional on it, and the main finding is: *if* the cores that reach the limit explode and burn
+to equilibrium, a four-dimensional universe makes its heavy elements in one place, far up the table, and makes them
+slowly. Whether they do needs a model of the collapse itself.
 
 **What comes next.** The gas a planet forms from is about three-quarters hydrogen, a fifth helium, and a band of heavy
 elements most of which, 117–120, have no counterpart among ours. What those elements do with hydrogen and with each

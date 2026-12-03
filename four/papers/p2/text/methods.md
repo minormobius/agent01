@@ -119,10 +119,11 @@ pressure correction [@pols2026]. **Code:** `atom/js/screen.js`, `atom/js/mainseq
 **What:** the star's life, hydrogen burnt shell by shell. **How:** the composition lives on {{mNQ1}} points in the
 mass, spaced as $q = (j/{{mNQ}})^{1.5}$ to be finer at the centre. Each step burns every shell implicitly at its own
 temperature and density; a region the solver finds stirred (convective) burns as one zone, on its shells'
-mass-weighted rate constants, so the stirring feeds the centre. Each step is second-order: half a step's burning,
-re-solve, then the whole step at that half-way star. **A step is kept only if what the shells burnt matches what the
-star radiated to {{mBal}}**, else it is halved, unless halving leaves the mismatch where it was, which marks it as
-structural rather than an error of the step. In the structure each shell's energy is a local power law in density
+mass-weighted rate constants, so the stirring feeds the centre. Each step is a predictor–corrector (half a step's burning, re-solve, then the whole step at
+that half-way star), each burn backward Euler, so first order in the step. **A step is kept only if what the shells
+burnt matches what the star radiated to {{mBal}}**, else it is halved, unless halving leaves the mismatch where it was,
+which marks it as structural rather than an error of the step (later steps are judged against that level); a run stops
+if the mismatch stays above {{mBalMax}} for {{mBalRun}} models in a row. In the structure each shell's energy is a local power law in density
 and temperature, refitted until the luminosity settles. Every star is first **settled** ({{mSettle}} years in four
 dimensions), so its burning's intermediate nuclei come into balance before the clock starts. Runs checkpoint
 themselves and resume. **Checked:** our Sun (section 4): its light against the standard model to its present age, its
@@ -144,9 +145,10 @@ life after hydrogen, so its end is a set of stated choices. The star's **process
 touched; shell burning afterwards grows it by $g$ = {{mGs}}. A core that stays under the Chandrasekhar mass ends as a
 dead remnant, and the star returns its envelope plus a share $w$ = {{mWs}} of the core's ash by winds. A core that
 reaches the Chandrasekhar mass explodes and returns everything, its ash burnt as `atom/tools/nuclei.mjs explode` finds:
-equilibrium, the rock row (elements 13–23) or unburnt, by how hot each shell gets, for a core at the limit itself (a
-4D core reaches its ash's ignition temperature only within a few parts in ten thousand of it, so every core that
-grows to the limit ignites there). That calculation's one free number, how far the core expands before the burning
+equilibrium, the rock row (elements 13–23) or unburnt, by how hot each shell gets, for a core at the limit itself (this assumed that a 4D core reaches its ash's ignition temperature within a few parts in ten thousand of the limit;
+the audit of 2026-12-03 found that result came from an electron pressure capped outside its solver's range, and with
+it corrected no hydrostatic core below the limit ignites its ash, so everything from here on is conditional on an
+ending not yet modelled). That calculation's one free number, how far the core expands before the burning
 reaches it ($f$ = {{mFs}}), is calibrated on our own exploding white dwarfs; the rock row would take over only at $f$
 a hundred to a thousand times larger. Equilibrium's products: 4D nuclear statistical equilibrium (Saha in four
 dimensions, ground states, Y~e~ = 0.5) on the Minnesota liquid drop at $s$ = 1.5152 with helium-4 at its computed

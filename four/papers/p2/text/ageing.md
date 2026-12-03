@@ -87,10 +87,12 @@ older quadrature for the pinned gravity and stirred cores burnt shell by shell, 
 
 **The edge of a stirred core.** A stirred core that shrinks leaves behind it a gradient of composition, hydrogen
 rising outward through the layers it once mixed. If later the core wants to grow again, Schwarzschild's criterion mixes
-those layers in as soon as they turn unstable, fresh hydrogen with them; Ledoux's holds them while their gradient of
-mean particle mass outweighs the excess of the radiative over the adiabatic gradient. Every star here is aged both ways.
-The two are the limits, without overshoot, of semiconvective mixing, none and instant, so a star mixing such layers at
-any finite rate lies between them. Of the {{bN}} four-dimensional stars aged to their end both ways, {{bClose}} agree to
+those layers in as soon as they turn unstable, fresh hydrogen with them. Ledoux's criterion would hold them while their
+gradient of mean particle mass outweighs the excess of the radiative over the adiabatic gradient; we do not implement
+it. What runs instead is a stand-in: the stirred core takes a layer only while that layer's hydrogen is within 0.02 of
+the core's mixed mean, and leaves the rest of the unstable run unmixed. Below, "Ledoux" names that rule. Every star here
+is aged both ways, and the gap between the two is a measure of how much the edge's treatment matters, not a bracket on
+semiconvective mixing: the stand-in is not shown to be a limit of it, and overshoot is in neither. Of the {{bN}} four-dimensional stars aged to their end both ways, {{bClose}} agree to
 within 2%. Every other one is shorter under Ledoux: {{bMidN}} by {{bMidLo}}–{{bMidHi}}, and {{bBigN}} by
 {{bBigLo}}–{{bBigHi}} (the table below). In each, at some point in its life the unstable region runs past the mixed core
 into hydrogen-richer layers that Ledoux holds back. What that costs a star is not simply how far it runs: up to
@@ -141,7 +143,11 @@ from 0.25 to 2.5 M~Ch~ for the stars that die within {{mTgs}} Gyr, is {{yPA}} at
 back is heavy: the exploding cores' burnt ash, with little of the light ash the stars held. A 4D core gets hot enough
 to light its ash only at the Chandrasekhar mass itself, within a few parts in ten thousand of it, where it is far
 denser than our exploding white dwarfs (its electrons' Fermi momentum about fifty times their mass, ours about ten),
-so every core that reaches the limit burns almost wholly to equilibrium. That is {{yIronA}} of $p$ at s ≤ 1.55 over
+so every core that reaches the limit burns almost wholly to equilibrium. **That ignition is withdrawn (audit F01,
+2026-12-03):** the electron pressure there was computed outside its solver's range and capped silently, and the core's
+temperature took up the missing pressure as heat; corrected, no hydrostatic core below the limit gets hotter than about
+1.3 GK, short of the 2.6–7.4 GK its ash needs. The yields below assume that such a core explodes and burns to
+equilibrium all the same; they are conditional on how it ends, which is open. That is {{yIronA}} of $p$ at s ≤ 1.55 over
 the choices (the rest is light ash from dead stars' winds, most where winds take 30% of a core) and {{yIronB}} from
 s = 1.6 up at the middle choice (α = 2.35, $g$ = 1.25, $w$ = 3%, stars dying within 30 Gyr).
 The rock row (elements 13–23) is {{yRockMid}} of it there; it would take over only if a core expanded a hundred to a
@@ -232,9 +238,13 @@ local power law in $\rho$ and $T$, refitted at each solution until the luminosit
 A region the solver stirs burns as one zone, on the mass-weighted mean of its shells' rate constants. Each flux is
 linear in its rate constant, so that is exact while the zone stays mixed. Burning each shell on its own over a step
 starves a convective core's centre of the fuel the stirring brings in: in its first few tens of millions of years, our Sun's carbon-12 burning
-stirs up to a tenth of its mass. Each step is second-order: burn half a step at the present star's conditions,
-re-solve, then burn the whole step at that half-way star's conditions. A step is accepted only if what the shells
-burnt over it matches what the half-way star radiated to 0.3%. Otherwise it is halved. Over the Sun's life the ratio
+stirs up to a tenth of its mass. Each step is a predictor–corrector: burn half a step at the present star's conditions,
+re-solve, then burn the whole step at that half-way star's conditions. Each burn is backward Euler, so the scheme is
+first order in the step, and its accuracy is set by the check that follows and by halving the step, not by its order.
+A step is accepted only if what the shells burnt over it matches what the half-way star radiated to {{mBal}}; otherwise
+it is halved, unless halving leaves the mismatch where it was, which marks it as structural, and later steps are judged
+against that level. A run stops if the mismatch stays above {{mBalMax}} for {{mBalRun}} models in a row. So 0.3% is the
+target, not a bound every model meets: section 4's books report the worst models. Over the Sun's life the ratio
 stayed within {{balLo}}–{{balHi}}. To 4.57 Gyr that took {{nMod}} models. Tightening the check to 0.1% ({{nModFine}}
 models) moves $L$ by {{dLfine}}% and $X_c$ by {{dXfine}}.
 

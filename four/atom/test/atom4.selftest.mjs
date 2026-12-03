@@ -1002,6 +1002,20 @@ function G4rank(pts) { return G.rank(pts.slice(1).map((p) => p.map((v, i) => v -
     `a core's highest temperature: the electrons' hot and cold limits to ${Math.max(...lim.map((x) => Math.abs(x - 1))).toExponential(0)} in both worlds, G dropping out, and our helium core at 0.29 M_Ch reaching ${(he / 1e8).toFixed(2)} × 10⁸ K`);
 }
 
+/* 54b · the electrons past the old search ceiling (audit 2026-12-03, F01): at p_F = 40–200 m_e c in both worlds the
+   pressure meets cold degeneracy's (the density is met, not capped), it runs on smoothly across the old ceiling's
+   p_F ≈ 51, and a core at 0.9999 of the Chandrasekhar mass peaks near 1.3 billion K, not the ~175 the capped solver
+   gave, so no hydrostatic 4D core below the limit lights its ash (3.6–7.4 billion K) */
+{
+  const BU = await import(path.join(here, "../js/burning.js")), SI = { hbar: 1.054571817e-34, c: 2.99792458e8, me: 9.1093837015e-31 }, VD = { 3: (4 * Math.PI) / 3, 4: Math.PI ** 2 / 2 };
+  const neOf = (d, x) => 2 * VD[d] * Math.pow((x * SI.me * SI.c) / (2 * Math.PI * SI.hbar), d);
+  const cold = [3, 4].flatMap((d) => [40, 50, 52, 60, 200].map((x) => Math.abs(BU.electronPressure(d, neOf(d, x), 1e8) / BU.degeneracyPressure(d, neOf(d, x)) - 1)));
+  const step = [3, 4].map((d) => { const a = BU.electronPressure(d, neOf(d, 50.9), 1e8) / BU.degeneracyPressure(d, neOf(d, 50.9)), b = BU.electronPressure(d, neOf(d, 51.1), 1e8) / BU.degeneracyPressure(d, neOf(d, 51.1)); return Math.abs(a - b); });
+  const peak = BU.maxCoreT(4, 0.9999, { mue: 2, mui: 24, G: 1e-20 });
+  ok(Math.max(...cold) < 2e-3 && Math.max(...step) < 1e-3 && peak > 1e9 && peak < 1.5e9,
+    `dense electrons: cold degeneracy met to ${Math.max(...cold).toExponential(0)} at p_F 40–200 m_e c in both worlds, smooth across the old ceiling (${Math.max(...step).toExponential(0)}), and a 4D core at 0.9999 M_Ch peaking at ${(peak / 1e9).toFixed(2)} × 10⁹ K`);
+}
+
 /* 55 · a zone burning hydrogen and helium together (js/burning.js burnNetwork, the nuclei chapter): with proton–proton
    alone the hydrogen goes as Y₀/(1 + Y₀ s), half at s = 1/Y₀, and every pair of protons lost makes half a helium-4; with
    the whole network, mass is kept; and where captures run fast below element 9 and slow from it, the zone ends at element 9 */

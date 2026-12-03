@@ -9,6 +9,10 @@ Claude · Astra · minor mobius
 four.mino.mobi
 :::
 
+::: p-notice
+**Under revision after audit (2026-12-03).** An independent audit found that the electron pressure behind the stars' ending failed silently near the Chandrasekhar mass; corrected, no hydrostatic core below the limit ignites its ash. Everything from the explosions on (their yields, section 5's galaxy and the second generation's mix) is conditional on an ending not yet modelled. The audit's findings and what has been done about each are on [the audit sheet](audit.html#audit-2026-12-03).
+:::
+
 ## Abstract {.unnumbered}
 
 Paper 1 chose a charge law for a universe with four dimensions of space and built its periodic table. Which of those
@@ -18,13 +22,15 @@ binds the deuteron and not the diproton ($s$ = 1.4002–1.8909 times ours, 1.515
 force cannot simply be carried over either, since its coupling has other units, and hydrogen survives the first minutes
 only if it is about as strong as ours at the electron's energies. Gravity is pinned at $1/r$ like the charge law, and its
 strength is chosen in effect at 10^−17^ of ours, where every element result is computed. Light nuclei are solved from
-the force: two helium-4s bind, so helium burns with no Hoyle state, and no cycle like our CNO cycle exists at any
-strength. Aged shell by shell, stars like our Sun near our strength burn half their central hydrogen in
-9.1–148 Gyr and turn 7–28% of themselves into heavier elements while doing it. Stars that grow a
-Chandrasekhar-mass core explode at that mass and burn almost wholly to nuclear equilibrium, which in four dimensions lies
-far up the table: elements 132–139, decaying to 116–122. A galaxy of these stars fills its gas with that band,
-0.084–0.095 of the gas by mass after 10 Gyr near our strength, and with almost nothing between the lightest ash and the
-band. Stars born from that gas burn 1.7–3.6 times more slowly at 2% of it, and fed back, they slow the galaxy by
+the force: two helium-4s bind, so helium burns with no Hoyle state, and at every strength computed the one route to a
+cycle like our CNO cycle, through ceryllium-8, is closed in the adopted nuclear model. Aged shell by shell, stars like our Sun near our strength burn half their central hydrogen in
+9.1–148 Gyr and turn 7–28% of themselves into heavier elements while doing it. **What follows is
+conditional (audit of 2026-12-03):** we had assumed that a core grown to the Chandrasekhar mass ignites its ash there,
+but with the electron pressure corrected no hydrostatic four-dimensional core below the limit reaches its ash's
+ignition temperature, so how these stars end is open. *If* such a core explodes and burns to nuclear equilibrium, that
+lies far up the table: elements 132–139, decaying to 116–122; a galaxy of these stars would fill its gas with
+that band, 0.084–0.095 of the gas by mass after 10 Gyr near our strength, with almost nothing between the lightest ash and
+the band, and stars born from that gas burn 1.7–3.6 times more slowly at 2% of it, slowing the galaxy by
 30–34%. What is computed, what is carried from our world and what is chosen is said at every step.
 
 ## 1 · Introduction {#sec-1}
@@ -566,10 +572,12 @@ older quadrature for the pinned gravity and stirred cores burnt shell by shell, 
 
 **The edge of a stirred core.** A stirred core that shrinks leaves behind it a gradient of composition, hydrogen
 rising outward through the layers it once mixed. If later the core wants to grow again, Schwarzschild's criterion mixes
-those layers in as soon as they turn unstable, fresh hydrogen with them; Ledoux's holds them while their gradient of
-mean particle mass outweighs the excess of the radiative over the adiabatic gradient. Every star here is aged both ways.
-The two are the limits, without overshoot, of semiconvective mixing, none and instant, so a star mixing such layers at
-any finite rate lies between them. Of the 45 four-dimensional stars aged to their end both ways, 27 agree to
+those layers in as soon as they turn unstable, fresh hydrogen with them. Ledoux's criterion would hold them while their
+gradient of mean particle mass outweighs the excess of the radiative over the adiabatic gradient; we do not implement
+it. What runs instead is a stand-in: the stirred core takes a layer only while that layer's hydrogen is within 0.02 of
+the core's mixed mean, and leaves the rest of the unstable run unmixed. Below, "Ledoux" names that rule. Every star here
+is aged both ways, and the gap between the two is a measure of how much the edge's treatment matters, not a bracket on
+semiconvective mixing: the stand-in is not shown to be a limit of it, and overshoot is in neither. Of the 45 four-dimensional stars aged to their end both ways, 27 agree to
 within 2%. Every other one is shorter under Ledoux: 7 by 2%–9%, and 11 by
 10%–50% (the table below). In each, at some point in its life the unstable region runs past the mixed core
 into hydrogen-richer layers that Ledoux holds back. What that costs a star is not simply how far it runs: up to
@@ -639,7 +647,11 @@ from 0.25 to 2.5 M~Ch~ for the stars that die within 10 and 30 Gyr, is 0.041–0
 back is heavy: the exploding cores' burnt ash, with little of the light ash the stars held. A 4D core gets hot enough
 to light its ash only at the Chandrasekhar mass itself, within a few parts in ten thousand of it, where it is far
 denser than our exploding white dwarfs (its electrons' Fermi momentum about fifty times their mass, ours about ten),
-so every core that reaches the limit burns almost wholly to equilibrium. That is 68–100% of $p$ at s ≤ 1.55 over
+so every core that reaches the limit burns almost wholly to equilibrium. **That ignition is withdrawn (audit F01,
+2026-12-03):** the electron pressure there was computed outside its solver's range and capped silently, and the core's
+temperature took up the missing pressure as heat; corrected, no hydrostatic core below the limit gets hotter than about
+1.3 GK, short of the 2.6–7.4 GK its ash needs. The yields below assume that such a core explodes and burns to
+equilibrium all the same; they are conditional on how it ends, which is open. That is 68–100% of $p$ at s ≤ 1.55 over
 the choices (the rest is light ash from dead stars' winds, most where winds take 30% of a core) and 95% from
 s = 1.6 up at the middle choice (α = 2.35, $g$ = 1.25, $w$ = 3%, stars dying within 30 Gyr).
 The rock row (elements 13–23) is 1% of it there; it would take over only if a core expanded a hundred to a
@@ -730,9 +742,13 @@ local power law in $\rho$ and $T$, refitted at each solution until the luminosit
 A region the solver stirs burns as one zone, on the mass-weighted mean of its shells' rate constants. Each flux is
 linear in its rate constant, so that is exact while the zone stays mixed. Burning each shell on its own over a step
 starves a convective core's centre of the fuel the stirring brings in: in its first few tens of millions of years, our Sun's carbon-12 burning
-stirs up to a tenth of its mass. Each step is second-order: burn half a step at the present star's conditions,
-re-solve, then burn the whole step at that half-way star's conditions. A step is accepted only if what the shells
-burnt over it matches what the half-way star radiated to 0.3%. Otherwise it is halved. Over the Sun's life the ratio
+stirs up to a tenth of its mass. Each step is a predictor–corrector: burn half a step at the present star's conditions,
+re-solve, then burn the whole step at that half-way star's conditions. Each burn is backward Euler, so the scheme is
+first order in the step, and its accuracy is set by the check that follows and by halving the step, not by its order.
+A step is accepted only if what the shells burnt over it matches what the half-way star radiated to 0.3%; otherwise
+it is halved, unless halving leaves the mismatch where it was, which marks it as structural, and later steps are judged
+against that level. A run stops if the mismatch stays above 8% for 10 models in a row. So 0.3% is the
+target, not a bound every model meets: section 4's books report the worst models. Over the Sun's life the ratio
 stayed within 0.997–1.003. To 4.57 Gyr that took 203 models. Tightening the check to 0.1% (662
 models) moves $L$ by 0.1% and $X_c$ by 0.0010.
 
@@ -936,8 +952,13 @@ much of what returns is the band, is declared and carried as a band; one star ha
 hydrogen, and it stopped before its core's fate was settled. Near our strength the runs stop where a stirred core switches off, so those ages are lower
 bounds. Where the band sits rests on a liquid-drop model of four-dimensional nuclei, which allows anywhere from about
 element 100 to 250. How deep the valley in the middle of the table is would take an explosion with a density profile.
-And what second-generation stars give back is not yet computed. None of these moves the main finding: a four-dimensional
-universe makes its heavy elements in one place, far up the table, and makes them slowly.
+And what second-generation stars give back is not yet computed. Above all, how a star ends once its core reaches the
+Chandrasekhar mass is open: the independent audit of 2026-12-03 found that the electron pressure we used failed silently
+at the densities of a core near the limit, and with it corrected no hydrostatic core below the limit reaches its ash's
+ignition temperature. The explosion, its yields, the galaxy's gas and the second generation's mix all assume that
+ignition, so they are conditional on it, and the main finding is: *if* the cores that reach the limit explode and burn
+to equilibrium, a four-dimensional universe makes its heavy elements in one place, far up the table, and makes them
+slowly. Whether they do needs a model of the collapse itself.
 
 **What comes next.** The gas a planet forms from is about three-quarters hydrogen, a fifth helium, and a band of heavy
 elements most of which, 117–120, have no counterpart among ours. What those elements do with hydrogen and with each

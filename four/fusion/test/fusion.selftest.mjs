@@ -56,4 +56,17 @@ ok(t.pp > t.cno && t.cno > t.he && t.he > t.c && t.c > t.ne && t.c > t.o && t.o 
   const { model } = await import("../js/net4.js"), mn = model(1.5152), X0 = { "1-1": 0.75, "2-4": 0.25 }, Xn = mn.toX(mn.run({ T: mn.sunPace(X0), X0, fuel: "1-1" }).Y)[mn.idx["2-4"]], Xw = W.toX(L4[0].Y)[W.IDX["2-4"]];
   ok(W.WORLD === "4d" && c.he === 0.25 && L4.length === 3 && L4.every((R) => Math.abs(mass(R.Y) - 1) < 1e-6) && Math.abs(Xw - Xn) < 0.02, `the widget's 4D world: three stages, mass kept, the first leaving helium ${Xw.toFixed(3)} as net4 alone gives (${Xn.toFixed(3)})`);
   const c0 = Lf.decode(""); ok(W.WORLD === "ours" && Lf.runLife(c0).length === 7, "an address without a world is ours again: seven stages"); }
+/* the collectors' run set (fusion/tools/runset.mjs; audit 2026-12-03, F06): the names evolve.mjs actually writes are read,
+   a checkpoint pairs with its finished file, and an empty set, mixed edge criteria or one star twice stop the collector */
+{ const { runSet } = await import("../tools/runset.mjs"), fs = await import("node:fs"), os = await import("node:os"), pth = await import("node:path");
+  const d = fs.mkdtempSync(pth.join(os.tmpdir(), "runset-")), put = (f, j) => fs.writeFileSync(pth.join(d, f), JSON.stringify(j));
+  const run = (o, t) => ({ Grel: 1e-17, s: 1.5152, m: 0.974202789, ff: 1, plasma: true, grav: true, ledoux: 0.02, ...o, track: [{ tGyr: 0, Xc: 0.75 }, { tGyr: t, Xc: 0.3 }] });
+  put("evolve-four-1e-17-1.5152-0.9742-lp-eg-ld0.02.json", run({}, 5)); put("evolve-four-1e-17-1.5152-0.9742-lp-eg-ld0.02.ckpt.json", run({}, 7));
+  put("evolve-four-1e-17-1.55-1.000-lp-eg-ld0.02-tv3.json", run({ s: 1.55, m: 1 }, 4)); put("evolve-four-1e-17-1.5152-0.9742-lp-g2band-Z0.02-eg-ld0.02.json", run({ gen2: { Z: 0.02 } }, 9));
+  const R = runSet(d), a = R.find((r) => r.s === 1.5152), throws = (fn) => { try { fn(); return false; } catch { return true; } };
+  put("evolve-four-1e-17-1.6-1.000-lp-eg.json", run({ s: 1.6, m: 1, ledoux: undefined }, 3)); const mixed = throws(() => runSet(d)), sch = runSet(d, { criterion: "schwarzschild" }).length;
+  put("evolve-four-1e-17-1.55-1.000-lp-eg-ld0.02-tv4.json", run({ s: 1.55, m: 1 }, 4)); const twice = throws(() => runSet(d, { criterion: "ledoux" }));
+  const e = fs.mkdtempSync(pth.join(os.tmpdir(), "runset-")), empty = throws(() => runSet(e)); fs.rmSync(d, { recursive: true }); fs.rmSync(e, { recursive: true });
+  ok(R.length === 2 && a.m === 0.9742 && a.end === 7 && a.f.includes("ckpt") && mixed && sch === 1 && twice && empty,
+    "the collectors' run set: evolve.mjs's own names read by metadata (gen2 left out), the further of a run's files taken, and an empty set, mixed criteria or one star twice refused"); }
 console.log(fails ? `\n✗ ${fails} failed` : "\n✓ fusion selftest passed"); process.exit(fails ? 1 : 0);

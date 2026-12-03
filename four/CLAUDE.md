@@ -680,6 +680,20 @@ for games, and this is a modelling programme with publications to come. The game
   on a token that is NaN, undefined or Infinity (it caught the methods page's `mLoose` printing "NaN × 10NaN" after
   evolve.mjs's `loose` became an env override, and S1's ledger printing "undefined" rows for held entries written as
   plain sentences).
+  **Astra's first audit (2026-12-03) and what it changed.** F01 (blocking): `burning.js` `electronPressure` bracketed μ
+  only to 50 m_ec², so past p_F ≈ 51 m_ec it capped silently and `coreT` read the missing pressure as heat. Fixed: inside
+  the old bracket the result is bit-identical (every star's EOS table unchanged); outside it widens the bracket, refines
+  the quadrature and throws if it can't match n_e (selftest 54b). Corrected, no hydrostatic 4D core below M_Ch gets past
+  ~1.2–1.3 GK, so the ash never ignites (2.6–7.4 GK): **the explosion chain (explode shares, nse4, yields4's explosions,
+  abund4, galaxy4, compare4, gen 2's mix) is conditional, kept as computed, and blocked until an ending (collapse) model
+  exists.** `nse4.mjs` now stops with that reason; don't regenerate nse4.json. nucleidata.js's heavy rows (massFor
+  0.99958) and the element-20 burning stage (1.44 GK) are stale; stages to element 18 (1.24 GK) are unchanged. F06: the
+  collectors parse runs through `fusion/tools/runset.mjs` (metadata, not file-name regexes; `criterion=ledoux|schwarzschild`;
+  stops on empty, mixed or duplicate sets; checkpoint vs finished by whichever got further). F03/F04/F05 corrected in the
+  text ("Ledoux" is the 0.02 hydrogen-matching stand-in, not a bracket on semiconvection; backward Euler, first order;
+  `mBalMax`/`mBalRun` read from evolve.mjs). F02 (the 4D EOS's composition: every Z ≤ 2 non-proton as helium-4,
+  Y_e = (1+X)/2, Z passed as a mass fraction, an unbracketed density shortcut) is open and needs reruns. The reading
+  draft, status page and hub carry the notice; the audit sheet's "audit of 2026-12-03" section tracks each finding.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,
