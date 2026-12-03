@@ -90,8 +90,12 @@ do it; you do not need to do anything but the first step below:
 that it was refused, and carry on. Attaching it later in the session
 is fine, because every ship rewrites the whole session's file.
 
-**Hooks can stop running, and then nothing says so.** In one session (2026-11-28 to 12-03) every
-hook went quiet after the first turn: no prompt logged, no ship, no warning. If
+**Hooks can stop running, and then nothing says so.** The hooks live in this repo's
+`.claude/settings.json`, which loads only while the session's root is this repo. Attaching chatter
+moves the root up to the folder that holds both checkouts, and from then on no hook loads: no
+prompt logged, no ship, no warning (found 2026-12-03; one session's hooks died the minute it
+attached chatter, five days before). `node packages/homunculus/user-hooks.mjs` copies them into
+`~/.claude/settings.json`, which loads anywhere; it's opt-in, run it only when the operator says so. If
 `packages/homunculus/log/prompts.jsonl` hasn't grown since the principal's last message, the hooks
 aren't running; ship by hand with `node packages/homunculus/ship-session.mjs --now`, which ships the
 newest transcript and prints `shipped` or `NOT SHIPPED` (exit 1).

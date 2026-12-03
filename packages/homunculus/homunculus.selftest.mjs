@@ -22,6 +22,7 @@ import { remoteBranches, inboxOnBranch, branchesWithInbox, readInbox } from './b
 import { rowsFrom } from './collect-branches.mjs';
 import { sessionRecord, CONFIG, newestTranscript } from './ship-session.mjs';
 import { verdict as shipVerdict } from './ship-check.mjs';
+import { userHooks, merge as mergeHooks, install as installHooks } from './user-hooks.mjs';
 
 const ROWS = [
   // 13 words of prose, top-level. Root of the one self-thread.
@@ -518,6 +519,25 @@ console.log('\nship-session record');
   check('--now ships the newest transcript', newestTranscript(root)?.session_id, 'new');
   check('--now with no transcripts ships nothing', newestTranscript(join(root, 'none')), null);
   rmSync(root, { recursive: true, force: true });
+}
+
+console.log('\nuser-level hooks (opt-in; for when the root moves out of the repo)');
+{
+  const h = userHooks('/r/agent01');
+  check('each user hook stands down while the repo is the project', h.Stop.every((x) => x.command.startsWith('[ "$CLAUDE_PROJECT_DIR" = "/r/agent01" ] ||')), true);
+  check('with absolute paths', h.Stop[0].command.includes('node "/r/agent01/packages/homunculus/ship-session.mjs"'), true);
+  const theirs = { model: 'x', hooks: { Stop: [{ hooks: [{ type: 'command', command: 'echo mine' }] }] } };
+  const once = mergeHooks(theirs, h), twice = mergeHooks(once, h);
+  check("merging keeps the user's own settings and hooks", once.model === 'x' && once.hooks.Stop[0].hooks[0].command === 'echo mine', true);
+  check('merging twice changes nothing', JSON.stringify(twice), JSON.stringify(once));
+  check('a moved repo replaces the old entries', mergeHooks(once, userHooks('/elsewhere')).hooks.Stop.flatMap((g) => g.hooks).filter((x) => x.command.includes('/r/agent01')).length, 0);
+  const f = join(tmpdir(), `uh-${process.pid}.json`);
+  writeFileSync(f, '{ not json');
+  check('an unparseable settings file is left alone', installHooks(f, '/r') === false && readFileSync(f, 'utf8') === '{ not json', true);
+  rmSync(f, { force: true });
+  check('a fresh file is written', installHooks(f, '/r'), true);
+  check('then left as is', installHooks(f, '/r'), false);
+  rmSync(f, { force: true });
 }
 
 console.log('\nship-check (loud fail)');
