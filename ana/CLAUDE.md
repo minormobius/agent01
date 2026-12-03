@@ -153,6 +153,12 @@ One static site: no build, no worker script, no bindings (worker `ana`, assets o
   your frame at the closest point), beacons, `local` (log map). `js/main.js`: view, overlay (the path in the view, its
   shadow and posts, the flight-path marker, call-outs), the path scope (`scope`: right, ana, height against time), the
   heading-up map. See [`fly/README.md`](fly/README.md).
+- **WING⁴ at `/wing4/`** (no page yet): ana's part of kata's paper W2 (`kata/papers/w2/PLAN.md` on
+  `claude/kata-lean-track`: P2, P6–P9). `js/planform.js` (no DOM) is P2: the broadside added mass M′ of a flat
+  planform in 3D, by the hypersingular screen equation in weak form (linear elements on a graded ring mesh, inner
+  integral exact, Dunavant-7 outer, Cholesky; a lower bound, Richardson N → 2N). `tools/p2.mjs` (~4 min) writes
+  `data/p2.json`, which kata's `values.mjs` reads a copy of. Independent of kata's code by design. See
+  [`wing4/README.md`](wing4/README.md).
 
 ## Checks
 
@@ -166,6 +172,7 @@ node ana/prism/test/optics.selftest.mjs             # <1 s: Snell on 2,000 rando
 node ana/coin/test/coin.selftest.mjs               # <1 s: glued (f(p) = f(−p)), one-to-one via the inverse, smooth, the walk comes back mirrored, the half-turned picture, 0 bits
 node ana/chora/test/particles.selftest.mjs          # ~3 s: the identifier, the paper's 3D results and Figure 8, 5/8/16/24/120 in 4D, shaking to the 24-cell, the tiers; the eigen-solver, stiffness vs finite differences, silent modes, a mode swung in the sim, the 600-cell's 23 notes
 node ana/fly/test/fly.selftest.mjs                  # ~5 s: vendored morph identical, the tesseract map, grids = noise, the native city thick every way (sheets, bid-rent, ball vs disc), the layers, curved Voxel skyline vs a fine ray, ghosts, home after a great circle, orthonormal frame, never under ground, beacons, the predicted path (exact, closed turns, impact, closest approach)
+node ana/wing4/test/planform.selftest.mjs           # ~5 s: the edge formula, Lamb's disc from below, the √ jump, ellipses vs E(k), the tabulated square, the data file
 node ana/moonlet/test/moonlet.selftest.mjs           # ~10 s: normal force vs Newton, energy over a hill, crest launches, the friction circle, pedalling vs the force balance, Tsiolkovsky, orbits vs Kepler, the forecast, landings, SAS, the slalom ridden, linking numbers
 ```
 

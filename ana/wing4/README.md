@@ -1,0 +1,44 @@
+# WING⁴ — the 4D wing's numbers (W2, ana's part)
+
+Not a widget yet: the no-DOM maths and data behind kata's paper W2 (*a wing in four dimensions*), whose plan is
+`kata/papers/w2/PLAN.md` on `claude/kata-lean-track`. ana owns P2, P6–P9 there; this directory holds them as they
+land. Nothing here imports kata's code: P2 is meant to be a second, independent route to the number the paper rests on.
+
+## P2 — the best planform (2026-12-03, first pass)
+
+**Question.** Kata's P1: a 4D wing's least induced drag is D_i = L² / (2 U² M′), M′ the added mass of its planform
+(a flat plate in 3D) moving broadside. At fixed span area, which planform has the largest M′?
+
+**Method** (`js/planform.js`). The hypersingular screen equation in its weak form,
+(1/4π) ∫∫ ∇g(x)·∇v(x′)/|x − x′| = ∫ v, g the potential jump (zero on the rim), M′ = ∫ g. Linear elements on a ring
+mesh graded toward the rim; the inner integral exact (a sum over edges), the outer by Dunavant's 7-point rule; dense
+Cholesky. Galerkin on a maximum principle, so each M′ is a lower bound; Richardson from N = 8 and 16 (error ∝ N⁻²,
+seen on the disc). `node ana/wing4/tools/p2.mjs` (~4 min) writes `data/p2.json`.
+
+**Checks** (`test/planform.selftest.mjs`, ~5 s): the disc gives Lamb's (8/3)ρa³ from below; the jump is
+(4/π)√(a² − r²); three ellipses match (4π/3)ρab²/E(k) to < 0.01%; the square matches the tabulated broadside
+coefficient (C_A = 0.579 → 0.4547 ρs³; we get 0.4548).
+
+**Result.** Merit = M′ at the unit disc's span area, over the disc's. Induced drag at equal lift, span area and
+speed goes as 1/merit.
+
+| planform | merit | induced drag vs disc |
+|---|---|---|
+| disc | **1.000** | 1 |
+| ellipse b/a = 0.75 | 0.985 | +1.6% |
+| ellipse b/a = 0.5 | 0.917 | +9% |
+| ellipse b/a = 0.25 | 0.732 | +37% |
+| square | 0.950 | +5% |
+| rectangle 2:1 | 0.889 | +12% |
+| rectangle 4:1 | 0.720 | +39% |
+| annulus, inner/outer 0.25 | 0.744 | +34% |
+| annulus, inner/outer 0.5 | 0.542 | +85% |
+| annulus, inner/outer 0.75 | 0.351 | ×2.8 |
+
+**Reading.** The round planform is the best of these, confirming kata's pencil estimate; the margin over a square is
+5%. The ring wing is a poor 4D wing at equal span area: the hole costs more than the longer rim gains.
+
+**Caveats.** Rectangles are less sure than the rest (~1%): the ring mesh maps the disc's rings onto them, so their
+corners get thin triangles, and the 4:1 run is not monotone from below. Ten shapes are not a proof that the disc is
+optimal; that would be a variational argument (for the Dirichlet analogue, capacity, it is Pólya–Szegő), not more
+rows. M′ is P1's quantity; whether D_i = L²/(2U²M′) holds is P1's and P4's to settle, not this file's.
