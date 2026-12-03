@@ -27,7 +27,7 @@ meaningful agency over it, and cultivating the judgment that responsibility dema
 |---|---|---|
 | `/` | hub: a map of the eleven pages in four kinds (read, argue, measure, build), the abstract, the twelve branches | `index.html` (hand-written). The site nav is the same eleven links on every page, in the same order; four pages are generated, so change it in `sources/build.mjs`, `tools/build.mjs`, `episodes/publish.mjs` and `episodes/maps.mjs` too |
 | `/thesis/` | working scratchpad for the thesis: propositions, falsifiers, measures | `thesis/index.html` (hand-written; links into `/sources/#work-NNN`) |
-| `/synthesis/` | sources, propositions and data drawn together: judgment moves from checking to choosing; the selection loop; P7; experiments E9–E11 | `synthesis/index.html` (hand-written; figures from the testbed, the scene table, `tools/registry.json` and `episodes/afterlife.mjs`) |
+| `/synthesis/` | sources, propositions and data drawn together: judgment moves from checking to choosing; the selection loop; P7; experiments E9–E11; a dated log of lessons marked by provenance (measured here, built here, operator from outside); P10 (an anchor is context) and E12 | `synthesis/index.html` (hand-written; figures from the testbed, the scene table, `tools/registry.json` and `episodes/afterlife.mjs`) |
 | `/testbed/` | the August 2026 agent loop and the miniphim lab as case studies, and experiments to run on each | `testbed/index.html` (hand-written; figures from `.github/loop/` and `packages/whetstone/chronicle.json` and `runs/*/commons/` on the lab's branch, `claude/agent-social-media-drlzxn`; main's copy stops in October) |
 | `/field/` | who else works on this (2023–26), in six clusters, with what agrees and what cuts against | `field/index.html`, seeded from `field/related.json`, then hand-edited |
 | `/tools/` | registry of supervisory tools: 112 built here (four systems), 27 proposed by the literature, by function; the architecture they suggest | **generated** from `tools/registry.json` by `tools/build.mjs` (`--check` for staleness) |
@@ -40,6 +40,21 @@ meaningful agency over it, and cultivating the judgment that responsibility dema
 | `/sources/` | the annotated bibliography, filterable | **generated** from `sources/library.json` |
 | `/sources/library.csv`, `.bib` | the same list as a spreadsheet and as BibTeX | **generated** |
 | `/sources/library.json` | the source of truth, also public | hand-edited |
+
+## The lessons log
+
+`/synthesis/#lessons` is a running log, newest first, and lessons are folded in as they come, not saved
+up. A row is: the date, the lesson in one bold sentence plus what happened, where it came from, the
+propositions it bears on, and what was done about it. Mark the source honestly:
+
+- **measured here**: a figure anyone can check in the repo or on these pages;
+- **built here**: a mechanism running in public;
+- **operator, from outside**: the operator's report of their professional work. It can't be checked here,
+  but the judge is the same person. Treat it as a hypothesis until it is rebuilt here, then add a row
+  saying so.
+
+A lesson that suggests a new proposition gets a `.prop` block under the table (a candidate until tested),
+with what would count against it and how the board or the scene would measure it.
 
 ## Editing the sources
 

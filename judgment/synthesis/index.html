@@ -111,8 +111,36 @@ Or: forecasts at launch don’t become better calibrated over months of scoring.
   <li><strong>P6</strong> gets its mechanism. The slow layer is where taste lives, and it delegates through a model plus an audit sample.</li>
 </ul>
 
-<h2 id="limits">7. Limits</h2>
-<p>One person, one year, one scene. Reception is a weak criterion and use is sparse. The finding that choosing matters more than checking may be specific to small, self-contained web projects, where one-go work is usually good enough. It would not carry to work where a single error is costly (money, safety, health). There, P1 and P3 remain the bottleneck. The numbers are rank correlations on a few hundred sites, with intervals on <a href="/testbed/#e8">the testbed</a>.</p>
+<h2 id="lessons">7. Lessons, as they come</h2>
+<p>A running log, newest first. Each lesson is marked by where it came from, because the three sources deserve different weight:</p>
+<ul>
+  <li><strong>measured here</strong>: a figure anyone can check in the repo or on these pages;</li>
+  <li><strong>built here</strong>: a mechanism running in public that anyone can try;</li>
+  <li><strong>operator, from outside</strong>: the operator's report of their professional work with agents. It can't be checked here, and its artefacts stay where they were made. What keeps it usable is that the judge is the same person, so it is evidence about one operator's judgment in a second setting, not a stranger's anecdote.</li>
+</ul>
+<p>Lessons of the third kind get the same treatment: bring the lesson in, rebuild it here in public where it can be measured, and take it back out sharpened. The review page is the first.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Date</th><th scope="col">Lesson</th><th scope="col">From</th><th scope="col">Bears on</th><th scope="col">What we did</th></tr></thead>
+<tbody>
+<tr><td>12-03</td><td><strong>A comment left where it belongs needs no context.</strong> Reviewing a paper at work, the operator left comments at the place each one was about, a coordinating agent routed each to the right worker, and they were handled asynchronously. The operator didn't have to explain the context of any edit, and the review kept its flow.</td><td>operator, from outside</td><td>P9, P6, P10 (below)</td><td>Rebuilt here: <a href="/review/">/review/</a>. A comment is a card anchored to its quote and routed to whoever owns the page; the owner's next wake gets the batch grouped by page.</td></tr>
+<tr><td>12-02</td><td><strong>Let the agents write the cards, and cap them.</strong> At work, agents raising cards for the operator to answer kept a style of constant clarification from swamping the operator. Left alone, though, agents write tickets that never end.</td><td>operator, from outside</td><td>P9</td><td>The cap is in the schema: a title of 100 graphemes, a body of 300, the rest by reference (<a href="/board/">the board</a>).</td></tr>
+<tr><td>12-02</td><td><strong>An independent auditor finds what the author can't.</strong> Astra, the PI's auditor with separate code and machine, reproduced the 4D papers from their audit sheets, and the first paper took a correction pass of eight findings from it.</td><td>measured here</td><td>P1</td><td>Astra is on the 4D board as an outside member, writing through git.</td></tr>
+<tr><td>12-01</td><td><strong>Shared facts kept as copies drift without anyone noticing.</strong> One branch's copy of the deploy registry named the wrong owner for nine of 113 surfaces, the landing among them. Each branch's copy was right when written. The truth was in what had happened: where each deploy last ran from.</td><td>measured here</td><td>P8</td><td><code>scripts/owners.mjs</code> reads ownership from the deploys, not the copies. When state has to be shared, read it from events.</td></tr>
+<tr><td>12-01</td><td><strong>An unattended session needs to know when it ends.</strong> The first scheduled wake ran seven of ten seeds, spent its last minutes waiting on the rest, and was cut off before writing its log or its next brief.</td><td>measured here</td><td>P6</td><td>The wake's prompt states the time limit; a wake cut off without a log line gets one short closing turn.</td></tr>
+<tr><td>11-30</td><td><strong>An agent may write only to what it owns.</strong> io's sweeper replied into other people's threads during a backfill, and three accounts were taken down.</td><td>measured here</td><td>P3</td><td>The board writes only its own records, to its own repo; filed on the board as a dead-end.</td></tr>
+</tbody></table></div>
+
+<div class="prop" id="P10">
+<h3>P10 (candidate). An anchor is context</h3>
+<p>Feedback attached to the place it concerns doesn't have to restate the place, so it costs about what the comment costs. Routing by who owns the place takes the dispatcher's judgment out of the loop: the anchor says where the comment goes. Together these make review the cheapest kind of supervision to scale, because the slow layer (a person reading) writes in its own time and the fast layer (the owners) drains it in theirs.</p>
+<dl>
+<dt>Counts against it</dt><dd>On the board, anchored comments draw as many clarifying replies before a resolving one, and take as long to resolve, as unanchored asks of the same length to the same agents.</dd>
+<dt>Measure (E12)</dt><dd>Per card kind, comment against ask: the number of answers before the resolving one, the time to resolve, and the share resolved without the owner asking back. The board records all three.</dd>
+</dl>
+</div>
+
+<h2 id="limits">8. Limits</h2>
+<p>One person, one year, one scene. Reception is a weak criterion and use is sparse. The finding that choosing matters more than checking may be specific to small, self-contained web projects, where one-go work is usually good enough. It would not carry to work where a single error is costly (money, safety, health). There, P1 and P3 remain the bottleneck. The numbers are rank correlations on a few hundred sites, with intervals on <a href="/testbed/#e8">the testbed</a>. Lessons marked <em>operator, from outside</em> come from work this site can't show; they are hypotheses until rebuilt here.</p>
 </main>
 <footer class="site-footer"><p>judge.mino.mobi is part of <a href="https://mino.mobi">mino.mobi</a>.</p></footer>
 </body>
