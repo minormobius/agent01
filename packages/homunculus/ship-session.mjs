@@ -115,7 +115,11 @@ async function main() {
   const path = transcriptPath(payload);
   if (!path) return;
   let branch = null;
-  try { branch = git(['rev-parse', '--abbrev-ref', 'HEAD'], REPO, 5000); } catch {}
+  // The branch of the checkout it runs in (an old session runs a borrowed copy of this script from its
+  // own checkout), else of the repo this script sits in.
+  for (const dir of [process.cwd(), REPO]) {
+    try { const b = git(['rev-parse', '--abbrev-ref', 'HEAD'], dir, 5000); if (b && b !== 'HEAD') { branch = b; break; } } catch {}
+  }
   const record = sessionRecord(payload, readFileSync(path, 'utf8').split('\n'), {
     source: { repo: CONFIG.source, branch },
     now: new Date().toISOString(),
