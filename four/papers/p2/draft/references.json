@@ -34,6 +34,35 @@
  },
  {
   "type": "journal-article",
+  "title": "Solution of the Faddeev equations for the triton problem using local two-particle interactions",
+  "author": [
+   {
+    "given": "R.A.",
+    "family": "Malfliet"
+   },
+   {
+    "given": "J.A.",
+    "family": "Tjon"
+   }
+  ],
+  "container-title": "Nuclear Physics A",
+  "volume": "127",
+  "issue": "1",
+  "page": "161-168",
+  "issued": {
+   "date-parts": [
+    [
+     1969,
+     4
+    ]
+   ]
+  },
+  "publisher": "Elsevier BV",
+  "id": "malfliet1969",
+  "DOI": "10.1016/0375-9474(69)90775-1"
+ },
+ {
+  "type": "journal-article",
   "title": "Versuch einer Theorie der β-Strahlen. I",
   "author": [
    {

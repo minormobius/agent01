@@ -20,7 +20,7 @@ still the first generation's.](../figures/pipeline.svg)
 ## 1 The forces
 
 Three forces are not given by four dimensions and have to be chosen. The nucleon force is taken as one of two
-standard shapes from our world, Minnesota's and Malfliet–Tjon's, with its attraction multiplied by a strength $s$; the
+standard shapes from our world, Minnesota's [@thompson1977] and Malfliet–Tjon's [@malfliet1969], with its attraction multiplied by a strength $s$; the
 weak force is Fermi's contact theory in 4 + 1 dimensions [@fermi1934] with its own coupling $G_4$; gravity is pinned
 at $1/r$ like the charge law, with strength $G$ in multiples of ours. None is fitted to a wanted outcome. Each is
 scanned, and the paper reports where in each scan a universe can burn hydrogen at all: the windows of

@@ -4,8 +4,18 @@
   {
    "key": "thompson1977",
    "doi": "10.1016/0375-9474(77)90007-0",
-   "status": "index",
-   "for": "the Minnesota nucleon force (its parameters, as atom/js/nuclear.js MN carries them)"
+   "status": "secondary",
+   "for": "the Minnesota nucleon force (its parameters, as atom/js/nuclear.js MN carries them)",
+   "via": "arXiv:1106.3557 table I (and arXiv:1611.06765), which quote the parameters V0R 200.0 MeV, κR 1.487 fm⁻²; V0t 178.0, κt 0.639; V0s 91.85, κs 0.465, exactly as nuclear.js MN carries them; the original is not open (checked 2026-12-03; its Crossref record checked too)",
+   "viaShort": "arXiv:1106.3557"
+  },
+  {
+   "key": "malfliet1969",
+   "doi": "10.1016/0375-9474(69)90775-1",
+   "status": "secondary",
+   "for": "the Malfliet–Tjon nucleon force, the second shape the strength is scanned on (atom/js/nuclear.js MT)",
+   "via": "arXiv:1705.03446 (MT I–III as Friar et al. quote it: V_A 513.968 and 626.885, V_R 1438.72 MeV fm, ranges 1.55 and 3.11 fm⁻¹) and arXiv:nucl-th/9805018 table I (V_R 1438.4812 MeV fm). nuclear.js carries V_A 513.9718 / 626.8932 and V_R 1438.4812, within 0.02% of the first; MT-V 1458.047 / 578.089. The original is not open (checked 2026-12-03)",
+   "viaShort": "arXiv:1705.03446"
   },
   {
    "key": "fermi1934",
@@ -40,7 +50,9 @@
       ]
      ]
     }
-   }
+   },
+   "closed": "the chapter itself is not online",
+   "viaShort": "Freer et al. 2018"
   },
   {
    "key": "hill1953",
@@ -57,8 +69,8 @@
   {
    "key": "cyburt2010",
    "doi": "10.1088/0067-0049/189/1/240",
-   "status": "index",
-   "for": "the REACLIB rate library",
+   "status": "read",
+   "for": "the REACLIB rate library: the seven-parameter fit λ = exp(a0 + Σ_{i=1..5} a_i T9^((2i−5)/3) + a6 ln T9), its eq. 1, which fusion/js/net.js evaluates term for term (read 2026-12-03, the authors' copy at uhra.herts.ac.uk/id/eprint/3835)",
    "csl": {
     "title": "The JINA REACLIB database: its recent updates and impact on type-I X-ray bursts"
    }
@@ -66,8 +78,8 @@
   {
    "key": "smith2023",
    "doi": "10.3847/1538-4357/acbaff",
-   "status": "index",
-   "for": "pynucastro, whose REACLIB snapshot (reaclib_default2_20250330) the network reads"
+   "status": "read",
+   "for": "pynucastro, whose REACLIB snapshot (reaclib_default2_20250330) the network reads (arXiv:2210.09965 §2: pynucastro reads REACLIB, citing Cyburt et al. 2010, and evaluates its sets by the same seven-coefficient fit, its eq. 4; the snapshot's name is pynucastro's file, later than the paper)"
   },
   {
    "key": "wang2021",
@@ -147,19 +159,19 @@
    "key": "jcd1996",
    "doi": "10.1126/science.272.5266.1286",
    "status": "index",
-   "for": "Model S, the present Sun used as a profile (centre, X(q), ε, κ): taken from the authors model file fgong.l5bi.d.15c (users-phys.au.dk/jcd/solar_models/) and its format notes, not from the paper (data/modelS.json)"
+   "for": "Model S, the present Sun used as a profile (centre, X(q), ε, κ): taken from the authors model file fgong.l5bi.d.15c (users-phys.au.dk/jcd/solar_models/) and its format notes, not from the paper (data/modelS.json) (the paper not read: closed, and ADS unreachable on 2026-12-03)"
   },
   {
    "key": "iglesias1996",
    "doi": "10.1086/177381",
    "status": "index",
-   "for": "OPAL's Rosseland mean opacities, as distributed by MESA (a09 tables, Asplund 2009 mixture), used as our world's measured opacity (atom/js/opaldata.js)"
+   "for": "OPAL's Rosseland mean opacities, as distributed by MESA (a09 tables, Asplund 2009 mixture), used as our world's measured opacity (atom/js/opaldata.js) (the paper itself not read: ADS was unreachable on 2026-12-03 and the publisher's page is closed; MESA's paper, read, names it as the tables' source, and the tables are read directly)"
   },
   {
    "key": "ferguson2005",
    "doi": "10.1086/428642",
-   "status": "index",
-   "for": "the low-temperature opacities below log T 3.75 (MESA's lowT_fa05_a09p tables)"
+   "status": "read",
+   "for": "the low-temperature opacities below log T 3.75 (MESA's lowT_fa05_a09p tables) (arXiv:astro-ph/0502045, abstract: tables from 30 000 K down to 500 K, with molecules and grains; read 2026-12-03)"
   },
   {
    "key": "asplund2009",
@@ -170,20 +182,20 @@
   {
    "key": "choi2016",
    "doi": "10.3847/0004-637X/823/2/102",
-   "status": "index",
-   "for": "MIST v1.2 tracks, the published yardstick (data/mist.json, data/mist-m4.json)"
+   "status": "read",
+   "for": "MIST v1.2 tracks, the published yardstick (data/mist.json, data/mist-m4.json) (arXiv:1604.08592 table 3: the primary EEPs, ZAMS and TAMS among them; the paper describes MIST v1.0, and v1.2 is the later release whose files we read)"
   },
   {
    "key": "dotter2016",
    "doi": "10.3847/0067-0049/222/1/8",
-   "status": "index",
-   "for": "MIST's equivalent evolutionary points (EEP 202 to 454, the main sequence)"
+   "status": "read",
+   "for": "MIST's equivalent evolutionary points (EEP 202 to 454, the main sequence) (arXiv:1601.05144 §2.1: ZAMS the first point where hydrogen burning gives 99.9% of the light, TAMS central hydrogen 10⁻¹²; the numbers 202 and 454 are the EEP files' own; read 2026-12-03)"
   },
   {
    "key": "paxton2011",
    "doi": "10.1088/0067-0049/192/1/3",
-   "status": "index",
-   "for": "MESA, whose kap_data distribution of OPAL and Ferguson tables we read"
+   "status": "read",
+   "for": "MESA, whose kap_data distribution of OPAL and Ferguson tables we read (arXiv:1009.1622 §4.3: Ferguson et al. 2005 for 2.7 ≤ log T ≤ 4.5, OPAL (Iglesias & Rogers 1993, 1996) for 3.75 ≤ log T ≤ 8.7. The blend over log T 3.80–3.88 is MESA's default, kap_blend_logT_lower/upper_bdy in its kap.defaults, not the paper; read 2026-12-03)"
   }
  ]
 }

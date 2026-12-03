@@ -448,7 +448,7 @@ function page(name, md) {
   let body = execFileSync("pandoc", ["-f", "markdown", "-t", "html5", "--mathml", "--citeproc", `--bibliography=${CSL}`, "-M", "link-citations=true", "-M", "link-bibliography=true", "-M", "reference-section-title=References"], { input: md.replace(/<!--[\s\S]*?-->\n?/g, ""), encoding: "utf8" });
   // say how far each source has been checked, as paper 1 does: a source checked only as another cites it is marked
   for (const r of JSON.parse(readFileSync(path.join(here, "refs.json"), "utf8")).refs.filter((x) => x.status === "secondary"))
-    body = body.replace(new RegExp(`(<div id="ref-${r.key}"[^>]*>[\\s\\S]*?)(</div>)`), `$1 <em class="unchecked">(Checked as ${r.via.replace(/ \(.*$/, "")} cites it; the chapter itself is not online.)</em>$2`);
+    body = body.replace(new RegExp(`(<div id="ref-${r.key}"[^>]*>[\\s\\S]*?)(</div>)`), `$1 <em class="unchecked">(Checked as ${r.viaShort ?? r.via.replace(/ \(.*$/, "")} quotes it; ${r.closed ?? "the original is not open"}.)</em>$2`);
   const title = (md.match(/^# (.+)$/m) || [, name])[1].replace(/\s*\{[^}]*\}\s*$/, "");
   // first mentions of general terms linked to Wikipedia (glossary.mjs); tables that scroll on a phone instead of
   // squeezing; figures with a live version woken by a tap (the picture stays for print and PDF: kata's ropes paper)

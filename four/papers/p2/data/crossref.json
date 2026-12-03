@@ -27110,5 +27110,286 @@
     ]
    ]
   }
+ },
+ "10.1016/0375-9474(69)90775-1": {
+  "indexed": {
+   "date-parts": [
+    [
+     2026,
+     11,
+     26
+    ]
+   ],
+   "date-time": "2026-11-26T21:14:30Z",
+   "timestamp": 1795727670421,
+   "version": "4.11.3"
+  },
+  "reference-count": 15,
+  "publisher": "Elsevier BV",
+  "issue": "1",
+  "license": [
+   {
+    "start": {
+     "date-parts": [
+      [
+       1969,
+       4,
+       1
+      ]
+     ],
+     "date-time": "1969-04-01T00:00:00Z",
+     "timestamp": -23760000000
+    },
+    "content-version": "tdm",
+    "delay-in-days": 0,
+    "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+   }
+  ],
+  "content-domain": {
+   "domain": [],
+   "crossmark-restriction": false
+  },
+  "published-print": {
+   "date-parts": [
+    [
+     1969,
+     4
+    ]
+   ]
+  },
+  "DOI": "10.1016/0375-9474(69)90775-1",
+  "type": "journal-article",
+  "created": {
+   "date-parts": [
+    [
+     2002,
+     11,
+     12
+    ]
+   ],
+   "date-time": "2002-11-12T07:20:52Z",
+   "timestamp": 1037085652000
+  },
+  "page": "161-168",
+  "source": "Crossref",
+  "is-referenced-by-count": 587,
+  "title": "Solution of the Faddeev equations for the triton problem using local two-particle interactions",
+  "prefix": "10.1016",
+  "volume": "127",
+  "author": [
+   {
+    "given": "R.A.",
+    "family": "Malfliet",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "J.A.",
+    "family": "Tjon",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "member": "78",
+  "reference": [
+   {
+    "key": "10.1016/0375-9474(69)90775-1_BIB1_1",
+    "first-page": "1459",
+    "volume": "39",
+    "author": "Faddeev",
+    "year": "1960",
+    "journal-title": "ZhETF"
+   },
+   {
+    "key": "10.1016/0375-9474(69)90775-1_BIB1_2",
+    "first-page": "1014",
+    "volume": "12",
+    "author": "Faddeev",
+    "year": "1961",
+    "journal-title": "JETP (Sov. Phys.)"
+   },
+   {
+    "key": "10.1016/0375-9474(69)90775-1_BIB1_3",
+    "series-title": "Mathematical aspects of the three-body problem in the quantum scattering theory",
+    "author": "Faddeev",
+    "year": "1963"
+   },
+   {
+    "key": "10.1016/0375-9474(69)90775-1_BIB2",
+    "unstructured": "L. M. Delves and A. C. Phillips, The present status of the nuclear three-body problem, to be published in Rev. Mod. Phys."
+   },
+   {
+    "key": "10.1016/0375-9474(69)90775-1_BIB3",
+    "doi-asserted-by": "crossref",
+    "first-page": "1362",
+    "DOI": "10.1103/PhysRev.169.1362",
+    "volume": "169",
+    "author": "Ball",
+    "year": "1968",
+    "journal-title": "Phys. Rev."
+   },
+   {
+    "key": "10.1016/0375-9474(69)90775-1_BIB4_1",
+    "unstructured": "T. A. Osborn, SLAC Report no. 79;"
+   },
+   {
+    "key": "10.1016/0375-9474(69)90775-1_BIB4_2",
+    "author": "Osborn",
+    "year": "1968",
+    "journal-title": "Ph.D. thesis"
+   },
+   {
+    "key": "10.1016/0375-9474(69)90775-1_BIB4_3",
+    "article-title": "Calculations of the three-nucleon low-energy parameters",
+    "author": "Noyes",
+    "year": "1968",
+    "journal-title": "SLAC Report no. 409"
+   },
+   {
+    "key": "10.1016/0375-9474(69)90775-1_BIB5",
+    "doi-asserted-by": "crossref",
+    "first-page": "195",
+    "DOI": "10.1016/0370-2693(68)90269-4",
+    "volume": "27B",
+    "author": "Humberston",
+    "year": "1968",
+    "journal-title": "Phys. Lett."
+   },
+   {
+    "key": "10.1016/0375-9474(69)90775-1_BIB6",
+    "doi-asserted-by": "crossref",
+    "first-page": "21",
+    "DOI": "10.1016/0021-9991(66)90010-6",
+    "volume": "1",
+    "author": "Schwartz",
+    "year": "1966",
+    "journal-title": "J. Comp. Phys."
+   },
+   {
+    "key": "10.1016/0375-9474(69)90775-1_BIB7",
+    "doi-asserted-by": "crossref",
+    "first-page": "B1085",
+    "DOI": "10.1103/PhysRev.139.B1085",
+    "volume": "139",
+    "author": "Ahmadzadeh",
+    "year": "1965",
+    "journal-title": "Phys. Rev."
+   },
+   {
+    "key": "10.1016/0375-9474(69)90775-1_BIB8",
+    "series-title": "Angular momentum in quantum mechanics",
+    "author": "Edmonds",
+    "year": "1957"
+   },
+   {
+    "key": "10.1016/0375-9474(69)90775-1_BIB9",
+    "volume": "vol. I",
+    "author": "Breit",
+    "year": "1967"
+   },
+   {
+    "key": "10.1016/0375-9474(69)90775-1_BIB10",
+    "doi-asserted-by": "crossref",
+    "first-page": "B75",
+    "DOI": "10.1103/PhysRev.137.B75",
+    "volume": "137",
+    "author": "Tabakin",
+    "year": "1965",
+    "journal-title": "Phys. Rev."
+   },
+   {
+    "key": "10.1016/0375-9474(69)90775-1_BIB11",
+    "first-page": "195",
+    "article-title": "Theoretical nuclear physics",
+    "author": "Blatt",
+    "year": "1952"
+   }
+  ],
+  "container-title": "Nuclear Physics A",
+  "original-title": [],
+  "language": "en",
+  "link": [
+   {
+    "URL": "https://api.elsevier.com/content/article/PII:0375947469907751?httpAccept=text/xml",
+    "content-type": "text/xml",
+    "content-version": "vor",
+    "intended-application": "text-mining"
+   },
+   {
+    "URL": "https://api.elsevier.com/content/article/PII:0375947469907751?httpAccept=text/plain",
+    "content-type": "text/plain",
+    "content-version": "vor",
+    "intended-application": "text-mining"
+   }
+  ],
+  "deposited": {
+   "date-parts": [
+    [
+     2019,
+     4,
+     3
+    ]
+   ],
+   "date-time": "2019-04-03T12:52:01Z",
+   "timestamp": 1554295921000
+  },
+  "score": 1,
+  "resource": {
+   "primary": {
+    "URL": "https://linkinghub.elsevier.com/retrieve/pii/0375947469907751"
+   }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+   "date-parts": [
+    [
+     1969,
+     4
+    ]
+   ]
+  },
+  "references-count": 15,
+  "journal-issue": {
+   "issue": "1",
+   "published-print": {
+    "date-parts": [
+     [
+      1969,
+      4
+     ]
+    ]
+   }
+  },
+  "alternative-id": [
+   "0375947469907751"
+  ],
+  "URL": "http://dx.doi.org/10.1016/0375-9474(69)90775-1",
+  "relation": {},
+  "ISSN": [
+   "0375-9474"
+  ],
+  "subject": [],
+  "container-title-short": "Nuclear Physics A",
+  "published": {
+   "date-parts": [
+    [
+     1969,
+     4
+    ]
+   ]
+  }
  }
 }
