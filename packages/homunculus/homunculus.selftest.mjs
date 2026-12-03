@@ -20,6 +20,7 @@ import { ingest } from './ingest-prompts.mjs';
 import { remoteBranches, inboxOnBranch, branchesWithInbox, readInbox } from './branch-corpus.mjs';
 import { rowsFrom } from './collect-branches.mjs';
 import { sessionRecord, CONFIG } from './ship-session.mjs';
+import { verdict as shipVerdict } from './ship-check.mjs';
 
 const ROWS = [
   // 13 words of prose, top-level. Root of the one self-thread.
@@ -506,6 +507,19 @@ console.log('\nship-session record');
   check('tool output never reaches the record', JSON.stringify(rec).includes('SECRET FILE CONTENTS'), false);
   check('a session with no principal turn ships nothing', sessionRecord({ session_id: 's2' }, [lines[3]]), null);
   check('the corpus repo is not the public source repo', CONFIG.repo !== CONFIG.source, true);
+}
+
+console.log('\nship-check (loud fail)');
+{
+  const bad = { ok: false, why: 'cannot reach x: refused' };
+  const v = shipVerdict({ session_id: 's1' }, bad, null);
+  check('a failed ship blocks the stop with instructions', /add_repo with owner "minormobius", repo "chatter", access "push"/.test(v?.reason), true);
+  check('a good ship says nothing', shipVerdict({ session_id: 's1' }, { ok: true }, null), null);
+  check('no state yet says nothing', shipVerdict({ session_id: 's1' }, null, null), null);
+  check('never while already continuing from a Stop hook', shipVerdict({ session_id: 's1', stop_hook_active: true }, bad, null), null);
+  check('the same failure is said once', shipVerdict({ session_id: 's1' }, bad, { key: v.key }), null);
+  check('a new failure is said again', shipVerdict({ session_id: 's1' }, { ok: false, why: 'push failed' }, { key: v.key }) !== null, true);
+  check('a new session is told again', shipVerdict({ session_id: 's2' }, bad, { key: v.key }) !== null, true);
 }
 
 console.log(failures ? `\n${failures} failure(s)\n` : '\nall passed\n');

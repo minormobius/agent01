@@ -85,8 +85,9 @@ do it; you do not need to do anything but the first step below:
   (gitignored, `.assetsignore`d, lost with the container).
 
 **At the start of a session, attach the corpus repo:** `add_repo` with owner `minormobius`, repo
-`chatter`, access `push`. Without it the shipper cannot clone. It logs one line to
-`packages/homunculus/log/ship.log` and does nothing else. Attaching it later in the session
+`chatter`, access `push`. Without it the shipper cannot clone. A third hook,
+`ship-check.mjs`, then blocks your stop once and tells you so: attach the repo, or say in one line
+that it was refused, and carry on. Attaching it later in the session
 is fine, because every ship rewrites the whole session's file.
 
 **agent01 is public and must never carry a transcript.** The shipper only writes to its own

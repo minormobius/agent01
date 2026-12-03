@@ -66,7 +66,15 @@ turn:
 
 The file is rewritten each turn, so the last push holds the whole
 conversation. It never touches this repo's git state, and it never fails a
-turn: problems go to `log/ship.log`.
+turn: problems go to `log/ship.log`, and the outcome to `log/ship.state.json`.
+
+**Failures are loud (since 2026-12-03).** The shipper runs async, so nothing it reports reaches the
+session, and for two months most sessions shipped their first message and then failed every turn after,
+unseen (20 of the first 34 corpus files stop at one prompt). `ship-check.mjs` is a second Stop hook, in
+the foreground: when the last ship failed it blocks the stop once and tells the agent to attach the
+corpus repo, or to tell the user in one line if it can't. It says each distinct failure once per session
+(`log/ship.warned.json`) and never fires while the agent is already continuing because of a Stop hook,
+so it can't loop. It reads the previous turn's outcome, so the warning arrives one turn late.
 
 The corpus repo is a **separate private repo** because agent01 is public. It
 must be attached to the session with push access (root `CLAUDE.md` says so).
