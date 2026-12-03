@@ -211,6 +211,7 @@ ok(mn && mn.images[0].cid === 'bafkreiimage' && mn.images[0].alt === 'map' && mn
   eq([O.thread.replies.length, O.thread.hiddenReplies], [1, 1], 'and the chapter-20 reply stays held back');
   eq(focus(B, notes, later.uri, 7).state, 'locked', 'a link straight to the chapter-20 reply stays locked at 7');
   eq(focus(B, notes, root.uri, 3, 'did:plc:a').state, 'open', 'your own thread always opens for you');
+  eq(focus(B, notes, root.uri, 3, null).state, 'locked', 'the same link, as a reader at your place (the page offers this as a preview on your own note)');
 eq(focus(B, notes, later.uri, 3, 'did:plc:b').state, 'locked', "your reply under someone else's locked note stays locked: opening it would show their note");
 }
 

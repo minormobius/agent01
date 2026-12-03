@@ -202,6 +202,14 @@ cannot read the array form of `run_worker_first`), in Chromium:
 - signed out saw only the chapter;
 - the copied link was right.
 
+
+**Your own note never locks for you**, since `canSee` exempts your own notes, so
+the author could never see the lock card. On your own note, when a reader at
+your current place would be locked out (`focus(..., me = null)`), the focus view
+offers **👁 see it as a reader through ch. N does**: the same lock card, dashed and
+labelled a preview, its unlock button disabled. Move your place on the road and
+the preview follows. Purely a view; it writes nothing.
+
 ## Pictures and voice notes (2026-12-02)
 
 Attachments are **blobs on the poster's own PDS**, referenced from the note

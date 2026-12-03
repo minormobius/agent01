@@ -193,19 +193,30 @@ let replying = null;                    // the uri of the note being answered, i
 const linkTo = () => { const l = parseNoteLink(location.pathname); return l ? `${SPACE}/${l.did}/${NSID.note}/${l.rkey}` : null; };
 let focusUri = linkTo();
 const linkChapter = () => { const c = parseInt(new URLSearchParams(location.search).get('c') || '', 10); return c > 0 ? c : null; };
-function unfocus() { focusUri = null; replying = null; history.pushState(null, '', '/'); drawGate(); drawTalk(); scrollTo({ top: 0 }); }
+function unfocus() { focusUri = null; replying = null; asReader = false; history.pushState(null, '', '/'); drawGate(); drawTalk(); scrollTo({ top: 0 }); }
 addEventListener('popstate', () => { focusUri = linkTo(); if (C) { drawGate(); if (gate === 'open' && C.book) drawTalk(); } });
+// Your own notes always open for you, so on your own note the lock is shown as a
+// PREVIEW: what a reader at your current place on the road would get.
+let asReader = false;
+function lockHtml(B, F, preview) {
+  return `<div class="lockcard${preview ? ' preview' : ''}">${preview ? `<p class="quiet">👁 Preview: what a member through ${esc(chapterName(B, mine))} sees. <button type="button" class="ghost" data-asreader="0">back to your view</button></p>` : ''}
+    <p>🔒 This discussion is about <b>${esc(chapterName(B, F.need))}</b> and everything before it. You're through <b>${esc(chapterName(B, mine))}</b>.</p>
+    <p class="quiet">Read on and move your place on the road above, and it opens here. Nothing in it can spoil what you haven't read.</p>
+    ${isMember() ? `<button data-reach="${F.need}"${preview ? ' disabled title="a preview: your own note is already open to you"' : ''}>I've read through ${esc(chapterName(B, F.need))}</button>` : ''}</div>`;
+}
 function focusHtml() {
   const B = C.book, F = focus(B, C.notes, focusUri, mine, me?.did);
   const back = '<a class="back" href="/" data-unfocus>← all discussion</a>';
   if (F.state === 'missing') return `${back}<p class="quiet">This note was deleted, or it isn't in this club.</p>`;
-  if (F.state === 'locked') {
-    return `${back}<div class="lockcard"><p>🔒 This discussion is about <b>${esc(chapterName(B, F.need))}</b> and everything before it. You're through <b>${esc(chapterName(B, mine))}</b>.</p>
-      <p class="quiet">Read on and move your place on the road above, and it opens here. Nothing in it can spoil what you haven't read.</p>
-      ${isMember() ? `<button data-reach="${F.need}">I've read through ${esc(chapterName(B, F.need))}</button>` : ''}</div>`;
-  }
+  if (F.state === 'locked') return back + lockHtml(B, F, false);
+  const R = me ? focus(B, C.notes, focusUri, mine, null) : F;        // the same link, for someone else at your place
+  if (asReader && R.state === 'locked') return back + lockHtml(B, R, true);
+  const own = me && noteBy(focusUri)?.author === me.did;
+  const hint = !own ? '' : R.state === 'locked'
+    ? `<p class="quiet owncue">This is yours, so it's always open to you. <button type="button" class="ghost" data-asreader="1">👁 see it as a reader through ${esc(chapterName(B, mine))} does</button></p>`
+    : `<p class="quiet owncue">This is yours. A reader through ${esc(chapterName(B, mine))} can read it too; move your place back on the road to preview the lock.</p>`;
   const sk = Number.isInteger(F.thread.chapter) ? String(sectionEnd(B, F.thread.chapter)) : '';
-  return `${back}<section class="ms focusview"><div class="body">${noteHtml(F.thread, sk)}</div></section>`;
+  return `${back}${hint}<section class="ms focusview"><div class="body">${noteHtml(F.thread, sk)}</div></section>`;
 }
 const noteBy = (uri) => C.notes.find((x) => x.uri === uri);
 const clip = (t, n) => (t.length > n ? t.slice(0, n - 1) + '…' : t);
@@ -424,6 +435,8 @@ $('talk').addEventListener('click', async (e) => {
   const tg = e.target.closest('[data-toggle]');
   if (tg) { const i = +tg.dataset.toggle; if (open.has(i)) open.delete(i); else open.add(i); drawTalk(); return; }
   if (e.target.closest('[data-unfocus]')) { e.preventDefault(); unfocus(); return; }
+  const ar = e.target.closest('[data-asreader]');
+  if (ar) { asReader = ar.dataset.asreader === '1'; drawTalk(); return; }
   const reach = e.target.closest('[data-reach]');
   if (reach) { setMine(+reach.dataset.reach); return; }
   const sh = e.target.closest('[data-share]');
