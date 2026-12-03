@@ -12,7 +12,7 @@
  *  The list ("Long Sun Crew", 2026-12-03) belongs to bskybookclub.bsky.social, an
  *  account the host and huwupy co-moderate, so either can change who is in. */
 export const CLUB = {
-  name: 'Bsky Book Club',
+  name: 'Long Sun Crew',
   list: 'at://did:plc:ccds3muuxcfbvgwzbd24e5n6/app.bsky.graph.list/3n3s2o3lj5h26',
   owner: 'did:plc:7zre4plmd5jllccww575j6sb',
 };
@@ -327,4 +327,46 @@ export function expectedChapter(book, today) {
     if (t <= ts[k][0]) { const [t0, c0] = ts[k - 1], [t1, c1] = ts[k]; return c0 + (c1 - c0) * ((t - t0) / Math.max(1, t1 - t0)); }
   }
   return ts.at(-1)[1];
+}
+
+// ── one note, by link: share a locked discussion on the public timeline ──────
+// A link names the note and, optionally, the chapter it is on (`?c=`), which the
+// sharer chose to say in public. It never carries a word of the note: the words
+// live only in the space, and only a member who has read that far sees them.
+export const ORIGIN = 'https://club.mino.mobi';
+
+/** "/n/<did>/<rkey>" → { did, rkey }, else null. */
+export function parseNoteLink(pathname) {
+  const m = /^\/n\/(did:(?:plc|web):[a-zA-Z0-9._:%-]+)\/([a-zA-Z0-9._~:-]{1,64})\/?$/.exec(String(pathname || ''));
+  return m ? { did: m[1], rkey: m[2] } : null;
+}
+
+/** The shareable link for a note: its stretch's last chapter rides along, so the card can say "spoilers through …". */
+export function noteLink(book, n) {
+  const [did, , rkey] = String(n.uri).split('/').slice(-3);
+  const c = Number.isInteger(n.chapter) ? sectionEnd(book, n.chapter) : null;
+  return `${ORIGIN}/n/${did}/${rkey}${c ? `?c=${c}` : ''}`;
+}
+
+/**
+ * What a reader who followed a link to `uri` may see.
+ *   { state: 'missing' }                       deleted, or not this club's
+ *   { state: 'locked', need, note }            read through chapter `need` first
+ *   { state: 'open', thread, target }          the whole thread, gated reply by reply
+ * The thread is the note's whole conversation: a reply opens at its root.
+ */
+export function focus(book, notes, uri, mine, me = null) {
+  const byUri = new Map(notes.map((n) => [n.uri, n]));
+  const target = byUri.get(uri);
+  if (!target) return { state: 'missing' };
+  const root = (target.reply && byUri.get(target.reply.root)) || target;
+  if (!canSee(book, root, mine, me) || !canSee(book, target, mine, me)) {
+    const ch = chapterFor(root.chapter, target.chapter);
+    return { state: 'locked', need: sectionEnd(book, ch), note: target };
+  }
+  // the root is visible to this reader, so their own discussion holds its thread, gated reply by reply
+  const D = discussion(book, notes, mine, me);
+  const thread = [...D.general, ...D.sections.flatMap((s) => s.notes)].find((t) => t.uri === root.uri);
+  if (!thread) return { state: 'missing' };
+  return { state: 'open', thread, target: uri };
 }

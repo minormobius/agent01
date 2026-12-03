@@ -10,6 +10,11 @@
 //                      (via auth.mino.mobi). Redeeming it at the space host is
 //                      the membership check: a stranger's is refused. Single-use,
 //                      so each request brings its own. Never cached.
+//   GET  /n/<did>/<rkey>  one note's page, for links shared on the public
+//                      timeline: the app with a link card saying which chapter the
+//                      note is about (from `?c=`, which the sharer chose to
+//                      publish) and never a word of it. The page itself shows the
+//                      note only to a member who has read that far.
 //   POST /api/blob     { token, repo, cid, mime } → one picture or voice note
 //                      from a member's repo in the space, verified against its
 //                      CID. Media in a space is not on the public blob endpoint.
@@ -17,7 +22,7 @@
 // Tokens travel in request bodies, never URLs, so they stay out of logs. The
 // worker holds no session and stores nothing; it never writes. Posting happens
 // in the browser, through the shared sign-in, into the poster's own space repo.
-import { CLUB, SPACE, roster, pdsOf } from './club.js';
+import { CLUB, SPACE, roster, pdsOf, parseNoteLink } from './club.js';
 import { openReader, readClub, readBlob } from './space.js';
 
 const API = 'https://public.api.bsky.app/xrpc';
@@ -60,6 +65,24 @@ async function privateClub(token) {
   return { ...pub, private: true, ...club, writers: undefined, checkedAt: new Date().toISOString() };
 }
 
+const attr = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/** The app at /n/<did>/<rkey>, with <base href="/"> so its relative assets resolve, and a card that spoils nothing. */
+async function notePage(req, url, env) {
+  const page = await env.ASSETS.fetch(new Request(url.origin + '/', { headers: req.headers }));
+  const c = parseInt(url.searchParams.get('c') || '', 10);
+  const where = c > 0 && c < 10000 ? `chapter ${c}` : null;
+  const title = where ? `Spoilers through ${where} · ${CLUB.name}` : `A note in ${CLUB.name}`;
+  const desc = `A discussion in the book club's private space${where ? `, about ${where} and everything before it` : ''}. Members who have read that far can open it; nobody else sees a word.`;
+  const meta = `<base href="/"><meta name="description" content="${attr(desc)}"><meta property="og:type" content="article"><meta property="og:title" content="${attr(title)}"><meta property="og:description" content="${attr(desc)}"><meta property="og:url" content="${attr(url.origin + url.pathname + url.search)}"><meta name="robots" content="noindex">`;
+  const res = new HTMLRewriter()
+    .on('meta[name="description"], meta[property^="og:"]', { element(e) { e.remove(); } })
+    .on('title', { element(e) { e.setInnerContent(title); } })
+    .on('head', { element(e) { e.prepend(meta, { html: true }); } })
+    .transform(page);
+  return new Response(res.body, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' } });
+}
+
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
@@ -90,6 +113,7 @@ export default {
         return json({ error: DENIED.test(msg) ? 'members only' : msg, detail: msg.slice(0, 200) }, DENIED.test(msg) ? 403 : 502);
       }
     }
+    if (req.method === 'GET' && parseNoteLink(url.pathname)) return notePage(req, url, env);
     return env.ASSETS.fetch(req);
   },
 };

@@ -2,7 +2,7 @@
 // The roster, assembling the club from members' records, the spoiler gate, the
 // record shapes, the lexicons, and the sign-in scope.
 import { readFileSync, readdirSync } from 'node:fs';
-import { CLUB, NSID, SCOPE, roster, pdsOf, gate, standings, assemble, rkeyOf, validBook, validProgress, validNote, parseSchedule, schedulePoint, chapterName, cleanTitle, authorFrom, milestones, rangeName, discussion, expectedChapter, SPACE, SPACE_SCOPE, MANAGE_SCOPE, PUBLIC_SCOPE, memberDiff, canSee, chapterFor, sectionEnd } from './club.js';
+import { CLUB, NSID, SCOPE, roster, pdsOf, gate, standings, assemble, rkeyOf, validBook, validProgress, validNote, parseSchedule, schedulePoint, chapterName, cleanTitle, authorFrom, milestones, rangeName, discussion, expectedChapter, SPACE, SPACE_SCOPE, MANAGE_SCOPE, PUBLIC_SCOPE, memberDiff, canSee, chapterFor, sectionEnd, parseNoteLink, noteLink, focus } from './club.js';
 
 let fails = 0, passes = 0;
 const ok = (c, m) => { if (c) passes++; else { fails++; console.error('✗ ' + m); } };
@@ -186,6 +186,32 @@ ok(mn && mn.images[0].cid === 'bafkreiimage' && mn.images[0].alt === 'map' && mn
   eq([asm.notes[0].reply, asm.notes[0].quote], [{ root: 'at:space/r', parent: 'at:space/p' }, 'at:space/q'], 'assemble carries reply and quote as URIs');
   const noteLex = lex.find((l) => l.id === NSID.note);
   ok(noteLex.defs.main.record.properties.reply && noteLex.defs.main.record.properties.quote, 'the note lexicon declares reply and quote');
+}
+
+// one note by link: the public sees where it is, never what it says
+{
+  const B = { chapters: 26, schedule: [{ chapter: 3, by: '2026-12-11' }, { chapter: 7, by: '2026-12-18' }, { chapter: 26, by: '2027-01-29' }] };
+  const SP = 'at:space/did:plc:h/com.minomobi.club.space/bskybc';
+  const N = (o) => ({ author: 'did:plc:a', text: 't', createdAt: '2026-12-03T00:00:00Z', chapter: null, reply: null, quote: null, ...o });
+  eq(parseNoteLink('/n/did:plc:abc123/3lxyz'), { did: 'did:plc:abc123', rkey: '3lxyz' }, 'a note link parses');
+  eq(parseNoteLink('/n/evil/3lxyz'), null, 'a link must name a DID');
+  eq(parseNoteLink('/'), null, 'the front page is not a note');
+  const root = N({ uri: `${SP}/did:plc:a/com.minomobi.club.note/r1`, chapter: 5, text: 'Silk sees the Outsider' });
+  eq(noteLink(B, root), 'https://club.mino.mobi/n/did:plc:a/r1?c=7', 'the link names the stretch it is in, not its words');
+  ok(!noteLink(B, root).includes(root.text), 'and never the text');
+  const reply = N({ uri: `${SP}/did:plc:b/com.minomobi.club.note/r2`, author: 'did:plc:b', chapter: 5, reply: { root: root.uri, parent: root.uri } });
+  const later = N({ uri: `${SP}/did:plc:b/com.minomobi.club.note/r3`, author: 'did:plc:b', chapter: 20, reply: { root: root.uri, parent: root.uri } });
+  const notes = [root, reply, later];
+  eq(focus(B, notes, 'nope', 26).state, 'missing', 'a deleted note says so');
+  const L = focus(B, notes, reply.uri, 3);
+  eq([L.state, L.need], ['locked', 7], 'a reader at 3 following a link to a chapter-5 reply must read through 7');
+  ok(!JSON.stringify(L).includes('"replies"'), 'a locked focus carries no thread');
+  const O = focus(B, notes, reply.uri, 7);
+  eq([O.state, O.thread.uri, O.target], ['open', root.uri, reply.uri], 'at 7 the link opens the whole thread, from its root');
+  eq([O.thread.replies.length, O.thread.hiddenReplies], [1, 1], 'and the chapter-20 reply stays held back');
+  eq(focus(B, notes, later.uri, 7).state, 'locked', 'a link straight to the chapter-20 reply stays locked at 7');
+  eq(focus(B, notes, root.uri, 3, 'did:plc:a').state, 'open', 'your own thread always opens for you');
+eq(focus(B, notes, later.uri, 3, 'did:plc:b').state, 'locked', "your reply under someone else's locked note stays locked: opening it would show their note");
 }
 
 // the space follows the list: add who joined, remove who left, never the host

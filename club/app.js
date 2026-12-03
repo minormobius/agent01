@@ -13,7 +13,7 @@
 import { AuthClient } from './auth.js';
 import { attachHandleTypeahead } from './typeahead.js';
 import { shrinkImage, recorder, recordingType, clock, MAX_VOICE_MS } from './media.js';
-import { NSID, SCOPE, MEDIA_SCOPE, SPACE, SPACE_SCOPE, MANAGE_SCOPE, PUBLIC_SCOPE, rkeyOf, chapterName, rangeName, schedulePoint, milestones, discussion, expectedChapter, parseSchedule, cleanTitle, authorFrom, memberDiff, canSee, chapterFor } from './club.js';
+import { NSID, SCOPE, MEDIA_SCOPE, SPACE, SPACE_SCOPE, MANAGE_SCOPE, PUBLIC_SCOPE, rkeyOf, chapterName, rangeName, schedulePoint, milestones, discussion, expectedChapter, parseSchedule, cleanTitle, authorFrom, memberDiff, canSee, chapterFor, sectionEnd, parseNoteLink, noteLink, focus } from './club.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -188,6 +188,25 @@ async function hydrateMedia() {
 }
 // ── a note, as on Bluesky: reply and quote under it, its thread beneath ──────
 let replying = null;                    // the uri of the note being answered, if any
+// A link to one note (/n/<did>/<rkey>) opens it alone: the thread if this reader
+// has read that far, a lock with the road above it if not.
+const linkTo = () => { const l = parseNoteLink(location.pathname); return l ? `${SPACE}/${l.did}/${NSID.note}/${l.rkey}` : null; };
+let focusUri = linkTo();
+const linkChapter = () => { const c = parseInt(new URLSearchParams(location.search).get('c') || '', 10); return c > 0 ? c : null; };
+function unfocus() { focusUri = null; replying = null; history.pushState(null, '', '/'); drawGate(); drawTalk(); scrollTo({ top: 0 }); }
+addEventListener('popstate', () => { focusUri = linkTo(); if (C) { drawGate(); if (gate === 'open' && C.book) drawTalk(); } });
+function focusHtml() {
+  const B = C.book, F = focus(B, C.notes, focusUri, mine, me?.did);
+  const back = '<a class="back" href="/" data-unfocus>← all discussion</a>';
+  if (F.state === 'missing') return `${back}<p class="quiet">This note was deleted, or it isn't in this club.</p>`;
+  if (F.state === 'locked') {
+    return `${back}<div class="lockcard"><p>🔒 This discussion is about <b>${esc(chapterName(B, F.need))}</b> and everything before it. You're through <b>${esc(chapterName(B, mine))}</b>.</p>
+      <p class="quiet">Read on and move your place on the road above, and it opens here. Nothing in it can spoil what you haven't read.</p>
+      ${isMember() ? `<button data-reach="${F.need}">I've read through ${esc(chapterName(B, F.need))}</button>` : ''}</div>`;
+  }
+  const sk = Number.isInteger(F.thread.chapter) ? String(sectionEnd(B, F.thread.chapter)) : '';
+  return `${back}<section class="ms focusview"><div class="body">${noteHtml(F.thread, sk)}</div></section>`;
+}
 const noteBy = (uri) => C.notes.find((x) => x.uri === uri);
 const clip = (t, n) => (t.length > n ? t.slice(0, n - 1) + '…' : t);
 const face = (did) => { const m = member(did); return m?.avatar ? `<img src="${esc(thumb(m.avatar))}" alt="">` : ''; };
@@ -209,7 +228,7 @@ function noteHtml(n, sk = '', inThread = false) {
   const kids = C.notes.filter((x) => x.reply?.parent === n.uri).length;
   const can = isMember() && gate === 'open';
   const own = me && n.author === me.did;
-  const acts = `<div class="acts">${can ? `<button type="button" class="act" data-reply="${esc(n.uri)}" title="reply">💬 ${kids || ''}</button><button type="button" class="act" data-quote="${esc(n.uri)}" data-sk="${esc(sk)}" title="quote">❝ quote</button>` : kids ? `<span class="act">💬 ${kids}</span>` : ''}${own ? `<button class="del" data-uri="${esc(n.uri)}">delete</button>` : ''}</div>`;
+  const acts = `<div class="acts">${can ? `<button type="button" class="act" data-reply="${esc(n.uri)}" title="reply">💬 ${kids || ''}</button><button type="button" class="act" data-quote="${esc(n.uri)}" data-sk="${esc(sk)}" title="quote">❝ quote</button><button type="button" class="act" data-share="${esc(n.uri)}" title="a link to this note that spoils nothing">🔗 link</button>` : kids ? `<span class="act">💬 ${kids}</span>` : ''}${own ? `<button class="del" data-uri="${esc(n.uri)}">delete</button>` : ''}</div>`;
   const card = `<div class="note${inThread ? ' reply' : ''}" data-uri="${esc(n.uri)}">${parent ? `<div class="re">replying to ${esc(name(parent.author))}</div>` : orphan ? `<div class="re">replying to a deleted note</div>` : ''}<div class="meta">${face(n.author)}<b>${esc(name(n.author))}</b><span>${esc(new Date(n.createdAt).toLocaleDateString([], { month: 'short', day: 'numeric' }))}</span></div>${n.text ? `<p>${esc(n.text)}</p>` : ''}${mediaHtml(n)}${n.quote ? quoteHtml(n.quote) : ''}${acts}</div>`;
   if (inThread) return card + (replying === n.uri ? replyBox(n) : '');
   const thread = n.replies?.length || n.hiddenReplies
@@ -241,6 +260,12 @@ function addHtml(key, label, { ch = key, root = '', parent = '', cancel = false 
 }
 
 function drawTalk() {
+  if (focusUri) {
+    $('talk').innerHTML = focusHtml();
+    document.querySelector(`.note[data-uri="${CSS.escape(focusUri)}"]`)?.classList.add('target');
+    if (gate === 'open') hydrateMedia();
+    return;
+  }
   const B = C.book, D = discussion(B, C.notes, mine, me?.did);
   const { next } = schedulePoint(B.schedule, today());
   const parts = [`<h2>discussion</h2>`, `<section class="ms" data-k="general"><header><span class="n">General</span><span class="d">not tied to a chapter</span></header><div class="body">${D.general.map((n) => noteHtml(n, '')).join('')}${addHtml('', 'anything not tied to a chapter…')}</div></section>`];
@@ -270,7 +295,9 @@ function drawGate() {
     open: '',
   }[gate];
   const btn = gate === 'consent' ? '<button id="approve">approve</button>' : gate === 'nospace' && isHost() ? '<button id="openspace">open the club</button>' : gate === 'error' ? '<button class="ghost" id="retry">try again</button>' : '';
-  g.innerHTML = msg ? `<p>${esc(msg)}</p>${btn}` : '';
+  const c = linkChapter();
+  const via = focusUri && gate !== 'open' ? `This link is to one note in the club's private space${c ? `, about chapter ${c} and everything before it` : ''}. ` : '';
+  g.innerHTML = msg ? `<p>${esc(via + msg)}</p>${btn}` : '';
   g.classList.toggle('hidden', !msg);
   $('sync').classList.toggle('hidden', !(gate === 'open' && isHost()));
 }
@@ -396,10 +423,23 @@ $('road').addEventListener('keydown', (e) => {
 $('talk').addEventListener('click', async (e) => {
   const tg = e.target.closest('[data-toggle]');
   if (tg) { const i = +tg.dataset.toggle; if (open.has(i)) open.delete(i); else open.add(i); drawTalk(); return; }
+  if (e.target.closest('[data-unfocus]')) { e.preventDefault(); unfocus(); return; }
+  const reach = e.target.closest('[data-reach]');
+  if (reach) { setMine(+reach.dataset.reach); return; }
+  const sh = e.target.closest('[data-share]');
+  if (sh) {
+    const n = noteBy(sh.dataset.share), url = noteLink(C.book, n);
+    const about = Number.isInteger(n.chapter) ? `it says only that it's about ${chapterName(C.book, sectionEnd(C.book, n.chapter))}` : "it says nothing about what's in it";
+    try {
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ url, title: `${C.club.name}: a discussion` });
+      else { await navigator.clipboard.writeText(url); flash(`link copied · ${about}`); }
+    } catch (err) { if (err.name !== 'AbortError') prompt('Copy this link:', url); }
+    return;
+  }
   const rb = e.target.closest('[data-reply]');
   if (rb) { replying = replying === rb.dataset.reply ? null : rb.dataset.reply; drawTalk(); focusForm('r:' + rb.dataset.reply); return; }
   const qb = e.target.closest('[data-quote]');
-  if (qb) { draft(qb.dataset.sk).quote = qb.dataset.quote; replying = null; drawTalk(); focusForm(qb.dataset.sk); return; }
+  if (qb) { draft(qb.dataset.sk).quote = qb.dataset.quote; replying = null; if (focusUri) unfocus(); else drawTalk(); focusForm(qb.dataset.sk); return; }
   if (e.target.closest('[data-cancel]')) { replying = null; drawTalk(); return; }
   if (e.target.closest('[data-rmq]')) { const f = e.target.closest('.add'); draft(f.dataset.key).quote = null; redrawAtts(f); return; }
   const go = e.target.closest('[data-goto]');

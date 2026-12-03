@@ -168,6 +168,40 @@ Pure in `club.js` (`discussion` threads, `canSee`, `chapterFor`,
 - a member at chapter 3 saw the thread and the quote, and the planted
   chapter-20 reply's text appeared nowhere on their page.
 
+## A link to one note (2026-12-03)
+
+The use case: someone starts a discussion in a locked stretch and links to it
+on the public timeline. Each note has **🔗 link**, which copies
+`club.mino.mobi/n/<did>/<rkey>?c=<chapter>` (`noteLink`).
+
+- **The card spoils nothing.** The worker serves `/n/*` (`run_worker_first`)
+  as the app with a rewritten head: "Spoilers through chapter 7 · Long Sun
+  Crew" and a line saying members who have read that far can open it. `?c=`
+  is the stretch's last chapter, which the sharer chose to publish; the
+  note's words never leave the space. It also adds `<base href="/">` so the
+  page's relative assets resolve from `/n/…`.
+- **The page shows the note alone** (`focus()` in `club.js`, pure and
+  selftested), with the road above it, so the slider comes along:
+  - a member who has read far enough sees the whole thread from its root,
+    with the linked note highlighted, and later replies still gated;
+  - one who hasn't sees a lock card naming the chapter, and "I've read
+    through chapter 7", which saves their progress and opens it. Moving the
+    road does the same;
+  - signed out, or not a member, the gate names only the chapter;
+  - "← all discussion" goes back to `/`, and back/forward work.
+- A link to your own reply under someone else's locked note stays locked:
+  opening it would show their note.
+
+Checked against the real worker in workerd (`npx wrangler@4 dev`; wrangler 3
+cannot read the array form of `run_worker_first`), in Chromium:
+- the card's tags were right;
+- a member at chapter 3 had none of three planted texts anywhere in the DOM,
+  pressed "I've read through", and progress was written at 7;
+- the thread opened with the target highlighted and the chapter-20 reply
+  still held back;
+- signed out saw only the chapter;
+- the copied link was right.
+
 ## Pictures and voice notes (2026-12-02)
 
 Attachments are **blobs on the poster's own PDS**, referenced from the note
@@ -209,7 +243,7 @@ a fake auth worker and a fake PDS blob store:
 | `club.js` | pure: `CLUB`, `NSID`, `SPACE`, the scopes, `roster`, `assemble` (raw records → the club), the spoiler `gate`, `standings`, record checks, `blobCid` (JSON `$link` or the SDK's CID objects). Shared by worker and page |
 | `space.js` | worker side: `openReader(token)` (a `SpaceReader`), `readClub`, `readBlob`, the workerd `Request` shim. Needs `node_modules` (`npm ci`); the selftest does not import it |
 | `package.json`, `package-lock.json` | the worker's dependencies, pinned: `@atproto/lex` 0.8.0, `@atproto/lex-space` 0.1.0 |
-| `worker.js` | `GET /api/club` the public part (name, roster), cached 60 s; `POST /api/club {token}` the whole club; `POST /api/blob {token, repo, cid, mime}` one picture or voice note. Tokens in bodies, never URLs. Never writes |
+| `worker.js` | `GET /n/<did>/<rkey>` the app with a spoiler-free link card; `GET /api/club` the public part (name, roster), cached 60 s; `POST /api/club {token}` the whole club; `POST /api/blob {token, repo, cid, mime}` one picture or voice note. Tokens in bodies, never URLs. Never writes |
 | `app.js`, `index.html` | sign-in, the gate (public / consent / nospace / open / error), opening the club, the host's book form, the road, the composer, delete-your-own, the milestone discussion, media hydration |
 | `auth.js`, `typeahead.js` | byte-identical copies of `packages/oauth-client/{auth,typeahead}.js`. `scripts/sync-dataviz.mjs` and the selftest keep them honest. **Never edit the copies** |
 | `media.js` | browser only: `shrinkImage`, `recorder` (MediaRecorder, auto-stop), `clock` |
