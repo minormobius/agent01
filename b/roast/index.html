@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>roast — a mean year in review</title>
+<meta name="description" content="Your Bluesky year in review, but mean. Posts that got zero likes, your biggest flop, who you reply to too much, and what you were doing at 3am.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="roast — a mean year in review">
+<meta property="og:description" content="Your Bluesky year, read back to you without mercy. Posts that got zero likes, your biggest flop, your 3am habit.">
+<meta property="og:url" content="https://b.mino.mobi/roast/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0e0d0c; --text: #f3eee6; --muted: #9a948b; --rule: #34312d; --sky: #ff5a3c; --sky-faint: #2a1a16;
+  --mono: 'SF Mono', 'Cascadia Code', Menlo, monospace;
+  --sans: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased;
+       max-width: 900px; margin: 0 auto; padding: 2rem 16px 5rem; touch-action: manipulation; }
+a { color: inherit; }
+.crumb { font: .68rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+h1 { font-family: 'Anton', var(--sans); font-weight: 400; font-size: clamp(3.4rem, 14vw, 7rem); line-height: .95; letter-spacing: .01em; margin-top: 1rem; color: var(--sky); text-transform: uppercase; }
+.lede { color: var(--muted); margin-top: .7rem; max-width: 56ch; font-weight: 500; line-height: 1.5; }
+form { margin: 1.6rem 0 .5rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+input, select { font: 500 1rem var(--sans); padding: .75rem .9rem; border: 1px solid var(--rule); border-radius: 8px; background: #161514; color: var(--text); }
+input { flex: 1 1 240px; min-width: 0; }
+input:focus, select:focus { outline: none; border-color: var(--sky); }
+button { font: 800 .95rem var(--sans); padding: .75rem 1.2rem; border: 0; border-radius: 8px; background: var(--sky); color: #140805; cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+.status { font: .78rem var(--mono); color: var(--muted); min-height: 1.3rem; margin-top: .4rem; }
+.status.err { color: var(--sky); }
+.fine { font-size: .8rem; color: var(--muted); margin-top: .5rem; line-height: 1.5; }
+.hidden { display: none !important; }
+
+#deck { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 1.6rem; }
+.card { container-type: inline-size; position: relative; background: var(--c-bg); color: var(--c-fg); border-radius: 14px;
+        aspect-ratio: 5 / 3; padding: 4.2cqw 4.6cqw 3.4cqw; display: flex; flex-direction: column; }
+@media (max-width: 560px) { .card { aspect-ratio: 4 / 5; } }
+.card header { display: flex; align-items: center; gap: 2.4cqw; font-weight: 800; font-size: max(13px, 3.2cqw); line-height: 1; }
+.card header .mark { font-family: 'Anton'; font-weight: 400; }
+.card h2 { font-weight: 800; font-size: max(17px, 5.4cqw); line-height: 1.05; margin-top: 1.6cqw; letter-spacing: -.01em; }
+.card .big { font-family: 'Anton', var(--sans); font-weight: 400; line-height: .9; letter-spacing: -.005em; margin: 1.5cqw 0 1cqw; font-size: calc(var(--k) * 1cqw); flex: none; }
+.card blockquote { font-weight: 500; font-size: max(13px, 3cqw); line-height: 1.3; border-left: .7cqw solid currentColor; padding-left: 2cqw; margin: .5cqw 0 1.6cqw; opacity: .92;
+                   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.card blockquote a { text-decoration: none; }
+.card p { font-weight: 500; font-size: max(15px, 4.1cqw); line-height: 1.22; margin-top: auto; max-width: 92%; }
+.card .tools { position: absolute; top: 3.4cqw; right: 3.6cqw; display: flex; gap: 6px; opacity: .0; transition: opacity .15s; }
+.card:hover .tools, .card:focus-within .tools { opacity: 1; }
+@media (hover: none) { .card .tools { opacity: .85; } }
+.card .tools button { background: rgba(0,0,0,.22); color: inherit; font: 800 .72rem var(--sans); padding: .38rem .6rem; border-radius: 6px; }
+.end { text-align: center; margin-top: 1.4rem; }
+.end button { margin: .3rem; }
+</style>
+</head>
+<body>
+<a class="crumb" href="/">← b.mino.mobi</a>
+<h1>Roast</h1>
+<p class="lede">Your year on Bluesky, read back to you without mercy. Every number is real, from public data. The captions are not nice.</p>
+<form id="go" autocomplete="off">
+  <input id="handle" type="text" placeholder="handle.bsky.social" data-bsky-typeahead spellcheck="false" autocapitalize="none" aria-label="Bluesky handle">
+  <select id="year" aria-label="Year"></select>
+  <button id="run" type="submit">Roast me</button>
+</form>
+<div class="status" id="status"></div>
+<p class="fine">Reads public posts with their like counts, and the account's own likes. Nothing is stored, posted or sent anywhere but Bluesky's public API. Hours are in your time zone. Be nice to your friends; roast yourself.</p>
+<div id="deck"></div>
+<div class="end hidden" id="end">
+  <button id="saveall" type="button">Save every card</button>
+  <button id="copylink" type="button">Copy link</button>
+</div>
+<script src="/lib/handle-typeahead.js"></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

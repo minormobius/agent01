@@ -1052,6 +1052,40 @@ Known soft spot: a big reply-chatter cluster can still be named for its
 rarest chat word ("thx", "uhhh" on a developer's card). That is arguably a fair
 bingo square, but it is the place to look first if the topics read wrong.
 
+## roast — a mean year in review
+
+`/roast` (added 2026-12-03) is a Spotify-Wrapped-shaped deck of full-bleed cards
+for any handle and year, with unkind captions. It started from a hand-made card
+someone posted ("Posts that got zero likes: 263, about one in five"); run on
+that account, `/roast` says **264** (one more post since). Every card saves or
+copies as a 1500×900 PNG drawn by hand on a canvas (not a screenshot), with
+`b.mino.mobi/roast` in the corner.
+
+| file | what it is |
+|---|---|
+| `roast/roast.js` | pure: posts in, cards out. Every number and every caption |
+| `roast/feed.js` | the reads: `yearOfPosts` (getAuthorFeed, `posts_with_replies`), `likesGiven` (the account's own like records via listRecords), `normalise` |
+| `roast/app.js` | the page and the canvas PNG. Decides nothing |
+| `roast/roast.selftest.mjs` | **run it before touching the above** |
+
+- **Counts come from the author feed, not the repo.** The repo holds no like
+  counts (a like is someone else's record), and getAuthorFeed is the one read
+  that carries them alongside the posts: one call per 100 posts. minormobius
+  (8,160 posts in 2026) takes ~25 s; a 4-a-day account ~4 s. Reposts are
+  counted from the feed's `reasonRepost` items and never treated as posts.
+- **Likes given** are counted from the account's own `app.bsky.feed.like`
+  records, newest first, stopping at the year's start, capped at 25k. A capped
+  count shows `+`, and **a capped count never claims you give less than you
+  get** (that caption was wrong on the first real run; the selftest pins it).
+- **A card with nothing to say is left out**, never faked: no flop card
+  without a zero-like original worth roasting, no reply-target card under
+  three replies, no timing card unless the best hour really beats the busiest.
+- **The captions roast posting, never the person**: volume, timing, reach,
+  habits. Keep it that way. They are picked per handle with a stable hash, so
+  re-running says the same thing.
+- Hours are the viewer's local time. A future-dated `createdAt` reads at its
+  index time, and a `-1` count from the AppView is clamped to 0 (both pinned).
+
 ## Deploying
 
 Pushes to `claude/focused-knuth-f0oawl` that touch this surface's paths trigger [`.github/workflows/deploy-b.yml`](../.github/workflows/deploy-b.yml).
