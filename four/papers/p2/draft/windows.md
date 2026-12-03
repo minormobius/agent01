@@ -1,6 +1,6 @@
 # The windows: which strong and weak forces let a four-dimensional universe burn hydrogen
 
-<!-- Paper 2, section 2 (draft): the technical content and methods for figure 1. Every double-braced token is read by build.mjs
+<!-- Paper 4, section 2 (draft): the technical content and methods for figure 1. Every double-braced token is read by build.mjs
      from data/windows.json, data/masscheck.json or the solvers; write numbers as tokens, never by hand. -->
 
 A universe with four dimensions of space has to choose its nuclear forces; nothing carries ours over. The book fixes the
@@ -28,8 +28,8 @@ deuterium is made, but slowly. The figure shades the whole strip, where $p + p$ 
 
 **The first minutes.** The universe's first minutes turn every neutron that survives them into helium-4. A weak force
 too feeble freezes the neutrons out of balance with the protons while there are still many of them, and the universe
-starts as mostly helium. For each clock of the first minutes (the universe's age when it is 1 MeV hot, which gravity sets
-and the book has not yet fixed) the coloured line marks where exactly half the hydrogen survives; above it more does.
+starts as mostly helium. For each clock of the first minutes (the universe's age when it is 1 MeV hot, which gravity sets,
+and which this section leaves open) the coloured line marks where exactly half the hydrogen survives; above it more does.
 The lines are flat in $s$, and they step down by exactly half a decade in $G_4$ for every decade of the clock:
 $\log_{10} G_4 / (G_F/M_W) = 5.43, 4.93, 4.43, 3.93, 3.43$ at clocks of
 0.01, 0.1, 1, 10, 100 s (a slope of 0.500 per decade; each line flat in $s$ to 0.004 wherever $p + p$ is open). Both

@@ -456,7 +456,7 @@ const ALPHA_FS = 1 / 137.035999;
    l = 2 harmonics (5 ours, 9 in 4D) */
 export function e2Width(d, u2, u0, h, Egamma) { let I = 0; for (let i = 0; i < Math.min(u2.length, u0.length); i++) { const r = (i + 1) * h; I += u2[i] * u0[i] * r * r * h; } const N2 = d === 3 ? 5 : 9, w = Egamma / 197.327; return 197.327 * E2RATE[d] * ALPHA_FS * w ** 5 * I * I * (1 - 1 / d) / N2; }
 export { boundStates, scatterU };
-/* proton + proton → deuteron + e⁺ + ν, its nuclear part from the strong force alone, in either world (paper 2's start;
+/* proton + proton → deuteron + e⁺ + ν, its nuclear part from the strong force alone, in either world (paper 4's start;
    it replaces the guessed "nuclear size" the burning runs carried, 1 to 4 fm). The rate of a weak conversion from a
    two-proton state ψ_E (the s-wave of a unit plane wave, Coulomb, the strong singlet force and in 4D the s-wave's own
    centrifugal term all solved exactly by scatterU) into the deuteron (the triplet force, boundStates) is

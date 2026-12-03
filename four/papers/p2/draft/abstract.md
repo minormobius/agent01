@@ -1,6 +1,6 @@
 # Abstract
 
-<!-- Paper 2's abstract (draft). Every double-braced token is read by build.mjs; write numbers as tokens, never by hand. -->
+<!-- Paper 4's abstract (draft). Every double-braced token is read by build.mjs; write numbers as tokens, never by hand. -->
 
 Paper 1 chose a charge law for a universe with four dimensions of space and built its periodic table. Which of those
 elements exist, and in what amounts, takes nuclei, stars and time, and in four dimensions three more laws have to be

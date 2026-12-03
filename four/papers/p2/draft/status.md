@@ -1,10 +1,10 @@
-# Paper 2: where it stands
+# Paper 4: where it stands
 
-<!-- The status page for paper 2 (fusion, stars, abundances and gravity in four dimensions): what is established, what
+<!-- The status page for paper 4 (fusion, stars, abundances and gravity in four dimensions): what is established, what
      it means, what comes next. Every number is a token read by build.mjs from the committed data, so the page moves
      when a run lands; write numbers as tokens, never by hand. Rewrite the prose when a result changes its meaning. -->
 
-**In one screen.** Paper 2 asks what kind of stars a four-dimensional universe would have, and what they would make.
+**In one screen.** Paper 4 asks what kind of stars a four-dimensional universe would have, and what they would make.
 The forces that decide it are not given, so the paper narrows them in windows: how strong the nucleon force is (its
 strength $s$, with 1.5152 the value nearest ours), how strong the weak force is, and how strong gravity is ($G$, in
 multiples of ours). The latest stretch of work aged the stars themselves, shell by shell, instead of judging their
@@ -85,7 +85,7 @@ equilibrium (decayed to elements 116–122), the rock row (elements 13–23), an
 ## What is established
 
 Each line says how it stands: **computed** (the book's own calculation, checked where a check exists), **carried**
-(taken from our world), **declared** (a stated choice) or **provisional** (computed, waiting on a run).
+(taken from our world), **declared** (a stated choice) or **a first look** (computed once, not carried through).
 
 - **Our Sun first, as the check** (computed; [section 4](ageing.html)). The ageing machinery burns 0.96–1.04
   times Model S's energy on its own conditions, puts our Sun's centre at 15.73 MK against the standard model's
@@ -112,10 +112,10 @@ Each line says how it stands: **computed** (the book's own calculation, checked 
 - **The edge of a stirred core** (computed; section 4). Ledoux against Schwarzschild over 45 stars aged both ways:
   27 within 2%, 7 shorter by 2%–9% and 11 by 10%–50% under Ledoux;
   ours 5% shorter at 1.25 M☉ and 6% shorter at 1.6 M☉, 1, 2 and 3 M☉ within 1%, and 0.6 and 0.8 M☉ outliving the 20 Gyr limit either way.
-- **Past the end of the hydrogen** (provisional; one star, paused, on the earlier runs' track). The 1.25 M~Ch~ star on the explosion line, carried
+- **Past the end of the hydrogen** (a first look; one star, on the earlier runs' track, stopped). The 1.25 M~Ch~ star on the explosion line, carried
   220 Myr past it into a red giant: its hydrogen-free core grows from 0.026 to 0.29 M~Ch~ and the star
   swells ×410, its surface cooling to 2,400 K. Whether the core reaches the 1 M~Ch~ it needs to explode is not
-  settled yet, and the last stretch's energy books are off (the shells burn 0.76–0.97 of what the structure
+  settled, and the last stretch's energy books are off (the shells burn 0.76–0.97 of what the structure
   assumes): the burning shell has outgrown the composition grid's resolution.
 - **What the first stars hold** (computed; section 4). Elements past helium: 7–28% of the star at $s$ ≤ 1.55,
   0.3–20% at 1.6–1.65 (element 6, darbon, element 8 and oitrogen), 0.2–0.5% at 1.7, and at most 0.04% from 1.75 up, where stars burn hydrogen to
@@ -174,7 +174,7 @@ once aged than any other, and stalls early: the zero-age choice of analogue is n
 
 ## What comes next
 
-1. **Following cores past the end of the hydrogen** (the compute runner; one star, paused on the composition grid's resolution of the burning shell). The energy of contraction
+1. **Following cores past the end of the hydrogen** (the compute runner; one star followed so far, stopped where its burning shell outgrew the composition grid). The energy of contraction
    is now in the solver. The mass ladders are done: 24 of the 29 stars that die within 30 Gyr reach
    the end of their central hydrogen. What is left declared is how their cores grow afterwards, which sets which stars
    explode and so how much of what they return is the heavy equilibrium band. The first star past it, the one on the

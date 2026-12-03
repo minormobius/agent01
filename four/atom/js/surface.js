@@ -1,4 +1,4 @@
-/* A star's outer layers in d dimensions, no DOM: whether they stir. Paper 2's Carter test made 4D: a Sun-like star whose
+/* A star's outer layers in d dimensions, no DOM: whether they stir. Paper 4's Carter test made 4D: a Sun-like star whose
    hydrogen recombines below its photosphere turns convective there (ionization lowers ∇_ad and raises the opacity), and
    whether it does is a fact about the atoms (their binding against the photosphere's temperature and density), not a
    choice. SI throughout.

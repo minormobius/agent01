@@ -1,6 +1,6 @@
 # Abundances over time: the gas a galaxy's stars leave
 
-<!-- Paper 2, section 5: the composition of a galaxy's gas against age, from section 4's aged stars (data/galaxy4.json,
+<!-- Paper 4, section 5: the composition of a galaxy's gas against age, from section 4's aged stars (data/galaxy4.json,
      fusion/tools/galaxy4.mjs; figure 5, figures/galaxy.mjs), with the second generation's lives fed back
      (data/gen2lives.json, fusion/tools/gen2lives4.mjs; data/galaxy4-gen2.json), and the gas by element beside our Sun
      (figure 6, figures/elements.mjs, from compare/data.js). Every double-braced token is read by build.mjs; write numbers

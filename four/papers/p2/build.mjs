@@ -1,4 +1,4 @@
-/* Paper 2's text: each section's source (text/*.md) has every number as a {{token}}, read here from the computed data
+/* Paper 4's text: each section's source (text/*.md) has every number as a {{token}}, read here from the computed data
    (data/windows.json from fusion/tools/windows4.mjs, data/masscheck.json from fusion/tools/masscheck.mjs) and from the
    solvers themselves (atom/js/weak.js, nuclear.js, bbn.js), so the text says what the code does; an unknown token stops
    the build. Writes draft/<section>.md and, with pandoc, draft/<section>.html on paper 1's stylesheet.
@@ -461,15 +461,15 @@ function page(name, md) {
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="source-sha256" content="${stamp(name, md)}" />
-<title>Paper 2 · ${title.replace(/[<>&]/g, "")}</title>
+<title>Paper 4 · ${title.replace(/[<>&]/g, "")}</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../../p1/paper.css" />
 <style>${PAGE_CSS}</style>
 </head>
 <body>
-<div class="toolbar"><span class="brand"><a href="../../">four · papers</a></span><span>paper 2 · draft section</span><span class="grow" style="flex:1"></span><a href="../OUTLINE.md">outline</a></div>
+<div class="toolbar"><span class="brand"><a href="../../">four · papers</a></span><span>paper 4 · draft section</span><span class="grow" style="flex:1"></span><a href="../OUTLINE.md">outline</a></div>
 <article class="sheet">
-<div class="p-venue">four.mino.mobi · paper 2 · in preparation</div>
+<div class="p-venue">four.mino.mobi · paper 4 of the mino.mobi journal · in preparation</div>
 <div class="p-body single">
 ${body}
 </div>

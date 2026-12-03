@@ -1,11 +1,11 @@
 # How the stars are modelled
 
-<!-- Paper 2's methods overview: the modelling chain from the forces to a galaxy's gas, one technique per link, what it
+<!-- Paper 4's methods overview: the modelling chain from the forces to a galaxy's gas, one technique per link, what it
      is checked against, where its code lives and what it leaves out. The sections' own methods (2.2, 3.2, 4.2) hold
      the detail; this page ties them together and covers what they don't yet (the 4D ageing, the plasma, the metals, the
      yields). Every number is a token: the code's own constants are read from the code by build.mjs methodNumbers(). -->
 
-Paper 2 builds four-dimensional stars from the bottom up: from a choice of forces, through the nuclei those forces
+Paper 4 builds four-dimensional stars from the bottom up: from a choice of forces, through the nuclei those forces
 bind and the reactions between them, to stars that burn and age, what those stars make, and what they give back to
 the gas the next stars form from. Every link is a calculation written for any number of dimensions and run first on
 our own world, where the answer is known, before it is run in four. This page walks the chain one link at a time:
@@ -13,8 +13,9 @@ what each link computes, how, what it is checked against, where its code lives, 
 
 ![**The modelling chain.** Each link's technique and its code (in the repository under `four/`). The colour says how
 it stands: computed by the book's own physics and checked on our world, partly carried from our world, a set of
-declared choices carried as a band, or provisional while runs finish. The dashed arrow is the loop not yet closed: the
-gas's metals feeding a second generation of stars, so far as a first look.](../figures/pipeline.svg)
+declared choices carried as a band. The dashed arrow is the loop closed in part: the gas's metals slow the second
+generation's stars, and those slower lives are fed back into the galaxy, but what the second generation gives back is
+still the first generation's.](../figures/pipeline.svg)
 
 ## 1 The forces
 

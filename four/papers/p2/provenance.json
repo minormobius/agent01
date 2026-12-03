@@ -1,5 +1,5 @@
 {
- "about": "Paper 2's provenance ledger: how the model was built, stage by stage, and what each stage changed. Hand-kept. A stage enters when it changed a stated result, when it was a check that could have failed, or when it replaced a convention; bugs fixed on the way stay in the code history and four/CLAUDE.md. 'before' values are historical (they are no longer in the data) and name where they were recorded; every 'now' with a check is recomputed from the committed data by build.mjs, which stops if they disagree. 'rule' is the decision rule fixed before the stage's results came in, or null when none was, which the supplement then says.",
+ "about": "Paper 4's provenance ledger: how the model was built, stage by stage, and what each stage changed. Hand-kept. A stage enters when it changed a stated result, when it was a check that could have failed, or when it replaced a convention; bugs fixed on the way stay in the code history and four/CLAUDE.md. 'before' values are historical (they are no longer in the data) and name where they were recorded; every 'now' with a check is recomputed from the committed data by build.mjs, which stops if they disagree. 'rule' is the decision rule fixed before the stage's results came in, or null when none was, which the supplement then says.",
  "stages": [
   {
    "id": "pp",

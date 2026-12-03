@@ -665,6 +665,10 @@ for games, and this is a modelling programme with publications to come. The game
   element 23), heavier stars' advanced burning and collapse, spallation. So the middle is a valley of uncomputed depth,
   not excluded; an explosion with a density profile, burning each layer at its own density, would set it. The compare
   page carries this as caution (4).
+  **The stars paper is journal paper 4 (PI, 2026-12-03: "pubdate is probably what matters"):** the mino.mobi journal
+  numbers by publication, kata's rope (2) and hot wire (3) first. Every page, the paper's chrome and the generators say
+  paper 4; its directory stays `papers/p2/` (links) and notes below still say paper 2. The runs ledger (`js/ledger.js`,
+  from atom4-data's queue files) keeps the old name in its records.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,

@@ -1,6 +1,6 @@
 # Supplement S1: how the model was built, and what each stage changed
 
-<!-- Paper 2, supplement S1 (draft). The ledger below is rendered by build.mjs from papers/p2/provenance.json, and every
+<!-- Paper 4, supplement S1 (draft). The ledger below is rendered by build.mjs from papers/p2/provenance.json, and every
      entry marked ✓ is recomputed from the committed data at each build, which stops if the two disagree. Add a stage
      to provenance.json, never here. -->
 

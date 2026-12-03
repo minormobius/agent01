@@ -82,8 +82,8 @@ deuterium is made, but slowly. The figure shades the whole strip, where $p + p$ 
 
 **The first minutes.** The universe's first minutes turn every neutron that survives them into helium-4. A weak force
 too feeble freezes the neutrons out of balance with the protons while there are still many of them, and the universe
-starts as mostly helium. For each clock of the first minutes (the universe's age when it is 1 MeV hot, which gravity sets
-and the book has not yet fixed) the coloured line marks where exactly half the hydrogen survives; above it more does.
+starts as mostly helium. For each clock of the first minutes (the universe's age when it is 1 MeV hot, which gravity sets,
+and which this section leaves open) the coloured line marks where exactly half the hydrogen survives; above it more does.
 The lines are flat in $s$, and they step down by exactly half a decade in $G_4$ for every decade of the clock:
 $\log_{10} G_4 / (G_F/M_W) = 5.43, 4.93, 4.43, 3.93, 3.43$ at clocks of
 0.01, 0.1, 1, 10, 100 s (a slope of 0.500 per decade; each line flat in $s$ to 0.004 wherever $p + p$ is open). Both
@@ -307,8 +307,9 @@ Section 2 asked which forces let hydrogen burn and set the burning core's temper
 half the hydrogen in 4.6 billion years, at the network's own reference density. This section replaces that convention
 with stars. For each strength $s$ of the nuclear force and each strength $G$ of gravity, it builds the main sequence of
 four-dimensional stars, burning by the reaction network of section 2. It asks two questions: does any star burn as
-slowly as ours, and what does the centre of the one that matches our Sun turn its hydrogen into? Gravity is the one
-force the book has not yet fixed, so here it is an axis, 10^−11^, 10^−14^, 10^−17^, 10^−20^, 10^−23^ times ours.
+slowly as ours, and what does the centre of the one that matches our Sun turn its hydrogen into? Gravity's strength is
+an axis here, 10^−11^, 10^−14^, 10^−17^, 10^−20^, 10^−23^ times ours; the element results from section 4 on are computed at 10^−17^ of ours, which
+chooses it in effect.
 
 ### 3.1 Results
 
@@ -601,7 +602,7 @@ lengthen the regrowing stars' further still.
 
 Table: **The stars whose lives the edge of a stirred core moves by more than 2%**, largest first: each star's life to central hydrogen 10⁻³ on Ledoux's edge and on Schwarzschild's (`data/bracket4.json`).
 
-**Past the end of the hydrogen (provisional).** On the earlier runs' track, with the energy of contraction added, the ladder
+**Past the end of the hydrogen (a first look, one star).** On the earlier runs' track, with the energy of contraction added, the ladder
 star that sits on the explosion line (s = 1.5152, 1.25 M~Ch~) has been carried 220 Myr past the end of its central hydrogen (in the final run it stops earlier, at its second
 core switch-off, above). Its
 hydrogen-free core grows from 0.026 to 0.29 M~Ch~, faster as it goes. The star swells ×410 in radius and
@@ -612,8 +613,9 @@ giant's deep convective envelope reaches down into matter the old convective cor
 the processed region (now out to 0.89 M~Ch~) no longer marks a core. The last stretch is not yet trustworthy: the
 hydrogen-burning shell has narrowed to a few cells of the composition grid, and over the last hundred models the shells
 burn between 0.76 and 0.97 of the nuclear power the structure assumes. Whether the core reaches the
-Chandrasekhar mass, which decides whether the star explodes and so tests the declared core growth above, is still
-open: the run is paused until the composition grid resolves the shell.
+Chandrasekhar mass, which decides whether the star explodes and so tests the declared core growth above, is
+open: the run was stopped there, and carrying it on needs a composition grid that resolves the shell, which has not
+been built.
 
 **What the aged stars hold.** Summed over each analogue's last kept profile, the elements past helium are 7–28% of
 its mass at s ≤ 1.55, mostly element 8, oitrogen, pxygen and gluorine; 0.3–20% at s = 1.6–1.65, element 6, darbon, element 8 and oitrogen; 0.2–0.5% at s = 1.7, none above 1%;
@@ -931,7 +933,7 @@ generation is a galaxy of faint, cool, very long-lived stars in gas rich in elem
 
 **What is not settled.** How far a star's core grows after its hydrogen, which decides which stars explode and so how
 much of what returns is the band, is declared and carried as a band; one star has been followed past the end of its
-hydrogen and is paused. Near our strength the runs stop where a stirred core switches off, so those ages are lower
+hydrogen, and it stopped before its core's fate was settled. Near our strength the runs stop where a stirred core switches off, so those ages are lower
 bounds. Where the band sits rests on a liquid-drop model of four-dimensional nuclei, which allows anywhere from about
 element 100 to 250. How deep the valley in the middle of the table is would take an explosion with a density profile.
 And what second-generation stars give back is not yet computed. None of these moves the main finding: a four-dimensional

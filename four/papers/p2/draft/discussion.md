@@ -1,6 +1,6 @@
 # What this universe's elements look like
 
-<!-- Paper 2, section 6 (draft). Every double-braced token is read by build.mjs; write numbers as tokens, never by hand. -->
+<!-- Paper 4, section 6 (draft). Every double-braced token is read by build.mjs; write numbers as tokens, never by hand. -->
 
 **A narrow nuclear window, then generous stars.** The strong force has to be 1.4002 times ours or more, on the force used here, for
 a four-dimensional deuteron to bind, and the weak force has to be about as strong as ours at the electron's energies for
@@ -29,7 +29,7 @@ generation is a galaxy of faint, cool, very long-lived stars in gas rich in elem
 
 **What is not settled.** How far a star's core grows after its hydrogen, which decides which stars explode and so how
 much of what returns is the band, is declared and carried as a band; one star has been followed past the end of its
-hydrogen and is paused. Near our strength the runs stop where a stirred core switches off, so those ages are lower
+hydrogen, and it stopped before its core's fate was settled. Near our strength the runs stop where a stirred core switches off, so those ages are lower
 bounds. Where the band sits rests on a liquid-drop model of four-dimensional nuclei, which allows anywhere from about
 element 100 to 250. How deep the valley in the middle of the table is would take an explosion with a density profile.
 And what second-generation stars give back is not yet computed. None of these moves the main finding: a four-dimensional

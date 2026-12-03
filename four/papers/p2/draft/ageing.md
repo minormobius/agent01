@@ -1,6 +1,6 @@
 # Stars that age: our Sun first, then four dimensions
 
-<!-- Paper 2, section 4 (draft): ageing a star, checked on our own Sun before four-dimensional stars are aged the same
+<!-- Paper 4, section 4 (draft): ageing a star, checked on our own Sun before four-dimensional stars are aged the same
      way. Every double-braced token is read by build.mjs from data/evolvecheck.json (fusion/tools/suncheck.mjs); write
      numbers as tokens, never by hand. -->
 
@@ -123,7 +123,7 @@ lengthen the regrowing stars' further still.
 
 Table: **The stars whose lives the edge of a stirred core moves by more than 2%**, largest first: each star's life to central hydrogen 10⁻³ on Ledoux's edge and on Schwarzschild's (`data/bracket4.json`).
 
-**Past the end of the hydrogen (provisional).** On the earlier runs' track, with the energy of contraction added, the ladder
+**Past the end of the hydrogen (a first look, one star).** On the earlier runs' track, with the energy of contraction added, the ladder
 star that sits on the explosion line (s = 1.5152, 1.25 M~Ch~) has been carried 220 Myr past the end of its central hydrogen (in the final run it stops earlier, at its second
 core switch-off, above). Its
 hydrogen-free core grows from 0.026 to 0.29 M~Ch~, faster as it goes. The star swells ×410 in radius and
@@ -134,8 +134,9 @@ giant's deep convective envelope reaches down into matter the old convective cor
 the processed region (now out to 0.89 M~Ch~) no longer marks a core. The last stretch is not yet trustworthy: the
 hydrogen-burning shell has narrowed to a few cells of the composition grid, and over the last hundred models the shells
 burn between 0.76 and 0.97 of the nuclear power the structure assumes. Whether the core reaches the
-Chandrasekhar mass, which decides whether the star explodes and so tests the declared core growth above, is still
-open: the run is paused until the composition grid resolves the shell.
+Chandrasekhar mass, which decides whether the star explodes and so tests the declared core growth above, is
+open: the run was stopped there, and carrying it on needs a composition grid that resolves the shell, which has not
+been built.
 
 **What the aged stars hold.** Summed over each analogue's last kept profile, the elements past helium are 7–28% of
 its mass at s ≤ 1.55, mostly element 8, oitrogen, pxygen and gluorine; 0.3–20% at s = 1.6–1.65, element 6, darbon, element 8 and oitrogen; 0.2–0.5% at s = 1.7, none above 1%;

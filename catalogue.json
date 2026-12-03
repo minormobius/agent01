@@ -5811,7 +5811,7 @@
       "t": "2026-10-26",
       "b": "2026-10-24",
       "surface": "four",
-      "d": "A universe with four dimensions of space, worked out. The papers: paper 1, a periodic table for four dimensions, which is the front door; paper 2, how its stars burn and which elements they make; and kata's rope and hot-wire papers. The model: ATOM⁴, the official position, in seventeen chapters; the 140-element table; the methods, and the solvers released under the MIT licence. Then the widgets for making sense of it, grouped by what they teach (charges, light and atoms; nuclei and stars; moving through four dimensions; shapes; rope and flow; soft matter and life), whether they live here, on kata, on ana or in the arcade.",
+      "d": "A universe with four dimensions of space, worked out. The papers: paper 1, a periodic table for four dimensions, which is the front door; paper 4, how its stars burn and which elements they make; and kata's rope and hot-wire papers. The model: ATOM⁴, the official position, in seventeen chapters; the 140-element table; the methods, and the solvers released under the MIT licence. Then the widgets for making sense of it, grouped by what they teach (charges, light and atoms; nuclei and stars; moving through four dimensions; shapes; rope and flow; soft matter and life), whether they live here, on kata, on ana or in the arcade.",
       "tags": [
         "canvas",
         "math",
@@ -6213,7 +6213,7 @@
       "b": "2026-11-04",
       "p": "four",
       "surface": "four",
-      "d": "How a physics paper gets made, in the open: paper 1, a periodic table for four dimensions, from solver to bake to data. Its seven claims are recomputed from the baked table on every build, and a test fails the build if one stops holding. 21 references, each marked by how far it's been checked (Crossref corrected four). A reproduction anyone can run gets the same numbers to the last digit. Plus a journal of what happened and what's still to do before a word of prose. Paper 2, on the nuclear and gravitational laws and what four-dimensional stars make, is drafted beside it.",
+      "d": "How a physics paper gets made, in the open: paper 1, a periodic table for four dimensions, from solver to bake to data. Its seven claims are recomputed from the baked table on every build, and a test fails the build if one stops holding. 21 references, each marked by how far it's been checked (Crossref corrected four). A reproduction anyone can run gets the same numbers to the last digit. Plus a journal of what happened and what's still to do before a word of prose. Paper 4, on the nuclear and gravitational laws and what four-dimensional stars make, is drafted beside it.",
       "tags": [
         "math"
       ]

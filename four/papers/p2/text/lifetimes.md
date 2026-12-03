@@ -1,14 +1,15 @@
 # Stars that live: how long a four-dimensional star burns, and what a star like our Sun makes
 
-<!-- Paper 2, section 3 (draft): the technical content and methods for figure 2. Every double-braced token is read by build.mjs
+<!-- Paper 4, section 3 (draft): the technical content and methods for figure 2. Every double-braced token is read by build.mjs
      from data/lifetimes.json, fusion/eps4.json or the solvers; write numbers as tokens, never by hand. -->
 
 Section 2 asked which forces let hydrogen burn and set the burning core's temperature by a convention: our Sun's pace,
 half the hydrogen in 4.6 billion years, at the network's own reference density. This section replaces that convention
 with stars. For each strength $s$ of the nuclear force and each strength $G$ of gravity, it builds the main sequence of
 four-dimensional stars, burning by the reaction network of section 2. It asks two questions: does any star burn as
-slowly as ours, and what does the centre of the one that matches our Sun turn its hydrogen into? Gravity is the one
-force the book has not yet fixed, so here it is an axis, {{GList}} times ours.
+slowly as ours, and what does the centre of the one that matches our Sun turn its hydrogen into? Gravity's strength is
+an axis here, {{GList}} times ours; the element results from section 4 on are computed at {{gxG}} of ours, which
+chooses it in effect.
 
 ## 3.1 Results
 

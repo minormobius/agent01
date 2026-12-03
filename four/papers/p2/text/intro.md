@@ -1,6 +1,6 @@
 # Introduction
 
-<!-- Paper 2, section 1 (draft). Every double-braced token is read by build.mjs; write numbers as tokens, never by hand. -->
+<!-- Paper 4, section 1 (draft). Every double-braced token is read by build.mjs; write numbers as tokens, never by hand. -->
 
 A universe with four dimensions of space needs its laws chosen, because ours do not carry over unchanged. Paper 1 chose
 the law between charges: Gauss's law in four dimensions gives a potential falling as $1/r^2$, under which no atom has a

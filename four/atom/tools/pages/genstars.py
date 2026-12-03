@@ -41,7 +41,7 @@ def MS_band(g,key,target,out):
   v=[MS_at(r['rows'],key,target) for r in (MS_run(g,1,0.5),MS_run(g,1,2)) if r]
   v=[x[out] for x in v if x]
   return (min(v),max(v)) if len(v)==2 else None
-# the aged stars (paper 2 section 4: papers/p2/data/ages4.json, yields4.json, bracket4.json), beside the textbook lives
+# the aged stars (paper 4 section 4: papers/p2/data/ages4.json, yields4.json, bracket4.json), beside the textbook lives
 AG4=json.load(open(ATOM+'../papers/p2/data/ages4.json'))
 YL4=json.load(open(ATOM+'../papers/p2/data/yields4.json'))
 try: BR4=json.load(open(ATOM+'../papers/p2/data/bracket4.json'))
@@ -55,7 +55,7 @@ def AG_text():
     b=[x for x in BR4['stars'] if x.get('vsSchwarzschild') is not None]; big=min(x['vsSchwarzschild'] for x in b)
     br=f" Where a stirred core shrinks and then regrows, how fast the layers it left get mixed back in is not settled: Ledoux's criterion, used here, mixes none; Schwarzschild's mixes them at once, and gives lives up to {round(100*(1/(1+big)-1))}% longer. "
   return (f'<p><span class="tag computed">computed</span> <b>Aged, the lives come out longer than the estimate above.</b> The lifetimes in the table are the textbook estimate, a tenth of the star burnt. '
-    f'Aged instead, hydrogen burnt shell by shell and the star re-solved as it goes (<a href="../papers/p2/draft/ageing">paper 2, section 4</a>), {S["halved"]} of the {S["inGravity"]} first-generation stars whose young cores burn at our Sun\'s pace halve their central hydrogen in {S["halfMin"]:.1f}–{S["halfMax"]:.0f} Gyr, '
+    f'Aged instead, hydrogen burnt shell by shell and the star re-solved as it goes (<a href="../papers/p2/draft/ageing">paper 4, section 4</a>), {S["halved"]} of the {S["inGravity"]} first-generation stars whose young cores burn at our Sun\'s pace halve their central hydrogen in {S["halfMin"]:.1f}–{S["halfMax"]:.0f} Gyr, '
     f'{S["halfMin"]/AG4["convention"]:.0f}–{S["halfMax"]/AG4["convention"]:.0f} times the 4.6 Gyr they were once given. At G 10<sup>−17</sup> the aged mass ladders live from {short:.2f} Gyr at the heavy end to beyond 200 Gyr{f" below about {lm:.1f} M_Ch" if lm else ""}.{br}'
     f'Near our nuclear strength the runs stop where the stirred core switches off, so the lives there are lower bounds. These stars are a declared stand-in for our Sun, not its counterpart: our Sun is a later-generation star, and which 4D star answers to it is left open.</p>')
 def MS_row(g):
@@ -273,7 +273,7 @@ stars=f'''<section id="hold">
 </section>
 <section id="burnto">
   <h3>What 4D stars burn to</h3>
-  <p>A 4D star doesn't stop at helium. Where hydrogen and helium burn together it turns its core into one or two elements eight to fifteen places up the table, and its heaviest cores go on far up the table, to an equilibrium band made as elements 132–139 and decaying to 116–122 on the trusted drop, which could sit anywhere from about element 100 to 250 (<a href="nuclei.html#together">chapter 15</a>; paper 2). <span class="tag computed">computed</span> How much each stage releases, per nucleon (MeV):</p>
+  <p>A 4D star doesn't stop at helium. Where hydrogen and helium burn together it turns its core into one or two elements eight to fifteen places up the table, and its heaviest cores go on far up the table, to an equilibrium band made as elements 132–139 and decaying to 116–122 on the trusted drop, which could sit anywhere from about element 100 to 250 (<a href="nuclei.html#together">chapter 15</a>; paper 4). <span class="tag computed">computed</span> How much each stage releases, per nucleon (MeV):</p>
   <table class="sys"><tr><th>stage</th><th>ours</th><th>4D</th></tr>
   <tr><td>hydrogen (and, in 4D, helium) to ash</td><td>6.7, to helium</td><td>{STr(STE.get('ash',[]))}, to elements 10–12 (Brink's pxygen-20: {STr(STBR)})</td></tr>
   <tr><td>the next stage</td><td>0.6–0.9, helium to carbon and oxygen</td><td>{STr(STE.get('rock',[]))}, the ash fusing (the heaviest cores only)</td></tr>

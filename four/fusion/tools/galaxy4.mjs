@@ -1,4 +1,4 @@
-/* A galaxy's gas against age (paper 2 section 5, abundances over time; PI 2026-11-29): one zone of gas, stars forming
+/* A galaxy's gas against age (paper 4 section 5, abundances over time; PI 2026-11-29): one zone of gas, stars forming
    from it, each aged star giving back what yields4.mjs says it returns when its aged life ends. Everything about the
    galaxy itself is declared and carried as a band; what the stars do is computed.
      · the gas starts primordial (hydrogen 0.75, helium-4 0.25: what evolve.mjs gives every first-generation star) at mass 1;

@@ -1,4 +1,4 @@
-# Paper 2 — outline, claim map and gaps
+# Paper 4 — outline, claim map and gaps
 
 **Status: framed 2026-11-13 (PI: "the fusion, stars, abundance, gravity paper … the right spot to collect and draft
 these results").** Nothing is prose yet. This file is where the nuclear and stellar results are collected as they land,

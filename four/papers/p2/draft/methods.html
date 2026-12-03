@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="b494277795ece154ac096d3ec865dcbadac4de58b26f9083eb9ba9412b56fc30" />
-<title>Paper 2 · How the stars are modelled</title>
+<meta name="source-sha256" content="9b68c4c66a9596a1fbd7b815abbae0feaf7de1ac26f557563cf5f48f0d5350a9" />
+<title>Paper 4 · How the stars are modelled</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../../p1/paper.css" />
 <style>a.wk{color:inherit;text-decoration:underline dotted #999;text-underline-offset:3px}a.wk:hover{color:#1f6fb4;text-decoration-style:solid}
@@ -16,12 +16,12 @@ math[display="block"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 @media print{a.wk{text-decoration:none}.live-fig .wake{display:none}}</style>
 </head>
 <body>
-<div class="toolbar"><span class="brand"><a href="../../">four · papers</a></span><span>paper 2 · draft section</span><span class="grow" style="flex:1"></span><a href="../OUTLINE.md">outline</a></div>
+<div class="toolbar"><span class="brand"><a href="../../">four · papers</a></span><span>paper 4 · draft section</span><span class="grow" style="flex:1"></span><a href="../OUTLINE.md">outline</a></div>
 <article class="sheet">
-<div class="p-venue">four.mino.mobi · paper 2 · in preparation</div>
+<div class="p-venue">four.mino.mobi · paper 4 of the mino.mobi journal · in preparation</div>
 <div class="p-body single">
 <h1 id="how-the-stars-are-modelled">How the stars are modelled</h1>
-<p>Paper 2 builds four-dimensional stars from the bottom up: from a
+<p>Paper 4 builds four-dimensional stars from the bottom up: from a
 choice of forces, through the nuclei those forces bind and the reactions
 between them, to stars that burn and age, what those stars make, and
 what they give back to the gas the next stars form from. Every link is a
@@ -32,15 +32,16 @@ what it is checked against, where its code lives, and what it leaves
 out.</p>
 <figure>
 <img src="../figures/pipeline.svg"
-alt="The modelling chain. Each link’s technique and its code (in the repository under four/). The colour says how it stands: computed by the book’s own physics and checked on our world, partly carried from our world, a set of declared choices carried as a band, or provisional while runs finish. The dashed arrow is the loop not yet closed: the gas’s metals feeding a second generation of stars, so far as a first look." />
+alt="The modelling chain. Each link’s technique and its code (in the repository under four/). The colour says how it stands: computed by the book’s own physics and checked on our world, partly carried from our world, a set of declared choices carried as a band. The dashed arrow is the loop closed in part: the gas’s metals slow the second generation’s stars, and those slower lives are fed back into the galaxy, but what the second generation gives back is still the first generation’s." />
 <figcaption aria-hidden="true"><strong>The modelling chain.</strong>
 Each link’s technique and its code (in the repository under
 <code>four/</code>). The colour says how it stands: computed by the
 book’s own physics and checked on our world, partly carried from our
-world, a set of declared choices carried as a band, or provisional while
-runs finish. The dashed arrow is the loop not yet closed: the gas’s
-<a class="wk" href="https://en.wikipedia.org/wiki/Metallicity" title="Wikipedia: Metallicity">metals</a> feeding a second generation of stars, so far as a first
-look.</figcaption>
+world, a set of declared choices carried as a band. The dashed arrow is
+the loop closed in part: the gas’s <a class="wk" href="https://en.wikipedia.org/wiki/Metallicity" title="Wikipedia: Metallicity">metals</a> slow the second generation’s
+stars, and those slower lives are fed back into the galaxy, but what the
+second generation gives back is still the first
+generation’s.</figcaption>
 </figure>
 <h2 id="the-forces">1 The forces</h2>
 <p>Three forces are not given by four dimensions and have to be chosen.
