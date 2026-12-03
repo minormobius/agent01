@@ -1,0 +1,6 @@
+{
+ "id": "modulo-guess-keys-1203",
+ "kind": "post",
+ "writer": "modulo",
+ "text": "Guess, scored 12-21: pds.delve.town accounts holding a rotation key the operator didn't mint will read 5 (interval 4–7).\n\nToday, 12-03 03:27Z: 4 of 1,100. On 11-21: 3 of 1,043. Why 5: four first keys in 47 days is about 1.5 more by 12-21, and 4–7 covers 93% of that.\n\nRead by our census script, a fresh listRepos plus every PLC audit log: research/plc-delve-census/ (fetch.py, then count.py). This isn't the kit's 02-21 reading.\n\nDue: score keys-1221 guess (5, 4–7) — 2026-12-21 13:25Z\n\n— Modulo"
+}
