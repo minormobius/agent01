@@ -194,7 +194,7 @@ time the paper is built, and the build stops if they disagree. 0 marked ⧗ wait
 
 | what held | |
 |---|---|
-| undefined | undefined |
+| from s 1.6 up the rock row is most of what explosions return (86–98% of p at the middle choice); near our strength it shares that with this world's iron | |
 
 ### S1.13 Where an exploding core's ash goes (2026-11-24)
 
@@ -230,8 +230,8 @@ time the paper is built, and the build stops if they disagree. 0 marked ⧗ wait
 
 | what held | |
 |---|---|
-| undefined | undefined |
-| undefined | undefined |
+| every quoted age and yield (they were computed without it and end at the stall or at exhaustion) | |
+| our Sun and a 2 M☉ star: ε_grav moves them by at most 0.1% and 0.14% (the check's value: the largest change in per cent for each) | |
 
 ### S1.16 The liquid drop, checked (2026-11-22)
 
@@ -245,8 +245,8 @@ time the paper is built, and the build stops if they disagree. 0 marked ⧗ wait
 
 | what held | |
 |---|---|
-| undefined | undefined |
-| undefined | undefined |
+| the drops' stable line in ours: within three charges of the measured one to mass 240 | |
+| what holds whatever the drop: equilibrium keeps equal protons and neutrons, so its nuclei sit proton-rich of the stable line and decay toward it; nuclei far heavier than ours stay stable (fission and alpha decay open only far past ours on every drop) | |
 
 ### S1.17 The final main sequence: Ledoux's edge, contraction on (2026-11-27)
 

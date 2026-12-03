@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="source-sha256" content="8174180292d4b6c7ec4a5a4305c33214596af12826e2622021264deb1dfe5de0" />
+<title>Paper 4 · Audit sheet: what to reproduce, and what would count as agreement</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="../../p1/paper.css" />
+<style>a.wk{color:inherit;text-decoration:underline dotted #999;text-underline-offset:3px}a.wk:hover{color:#1f6fb4;text-decoration-style:solid}
+.tcap{font-size:.92em;margin:16px 0 4px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0;max-width:100%}.table-wrap table{margin:0 auto;border-collapse:collapse}.table-wrap th,.table-wrap td{padding:3px 8px;white-space:nowrap}
+math[display="block"]{overflow-x:auto;overflow-y:hidden;max-width:100%}pre{overflow-x:auto;max-width:100%}
+.live-fig{position:relative}.live-fig img[data-live]{cursor:pointer}.live-fig .wake{position:absolute;right:8px;top:8px;font:12px system-ui,sans-serif;padding:3px 9px;border-radius:6px;border:1px solid #1f6fb4;background:#fff;color:#1f6fb4;cursor:pointer}
+.live-fig iframe{display:block;width:100%;border:1px solid #ddd;border-radius:6px;background:#fff}
+@media (max-width:640px){.p-body{font-size:15px}.table-wrap{font-size:12px}}
+@media print{a.wk{text-decoration:none}.live-fig .wake{display:none}}</style>
+</head>
+<body>
+<div class="toolbar"><span class="brand"><a href="../../">four · papers</a></span><span>paper 4 · draft section</span><span class="grow" style="flex:1"></span><a href="../OUTLINE.md">outline</a></div>
+<article class="sheet">
+<div class="p-venue">four.mino.mobi · paper 4 of the mino.mobi journal · in preparation</div>
+<div class="p-body single">
+<h1
+id="audit-sheet-what-to-reproduce-and-what-would-count-as-agreement">Audit
+sheet: what to reproduce, and what would count as agreement</h1>
+<p>For an independent auditor with their own code and their own machine.
+Each item is a self-contained problem, the numbers we got, and the
+tolerance within which we would call it reproduced. Items are ordered by
+how much the paper leans on them. <strong>A1 is what every later number
+sits on</strong>: each star, explosion and galaxy in the paper is
+computed at the strength it finds. <strong>A3 is the paper’s
+headline</strong>: where four-dimensional explosions put the heavy
+elements. A1, A2, A3 and A7 are cheap (seconds to minutes). A4 and A5
+take a few hours of a model you may already have. A6 cannot be redone
+without rebuilding the four-dimensional star; it says what to run of
+ours and what would overturn the paper.</p>
+<p>This page is generated (<code>node four/papers/p2/build.mjs</code>
+from <code>text/audit.md</code>): its numbers are read from the same
+data files and code as the paper’s, and the inputs each problem states
+are read from the code that ran. Please report the numbers you get, not
+only pass or fail, and anything in a problem statement that was
+ambiguous.</p>
+<p>Conventions throughout:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℏ</mi><mo>=</mo><mi>c</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\hbar = c = 1</annotation></semantics></math>
+where a formula says so; energies in MeV, lengths in fm,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ℏ</mi><mn>2</mn></msup><mi>/</mi><msub><mi>m</mi><mi>N</mi></msub></mrow><annotation encoding="application/x-tex">\hbar^2/m_N</annotation></semantics></math>
+= 41.47106 MeV
+fm<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>2</mn></msup><annotation encoding="application/x-tex">^2</annotation></semantics></math>
+for every nucleon (proton and neutron alike); “four dimensions” is four
+dimensions of space. The strength
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+multiplies the attractive terms of a nucleon force borrowed from our
+world (A1);
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mn>4</mn></msub><annotation encoding="application/x-tex">G_4</annotation></semantics></math>
+is the weak coupling (A2);
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+is gravity’s strength in multiples of ours. The book’s names for
+four-dimensional elements (ceryllium, oitrogen, gluorine) are paper 1’s;
+where a problem needs one it gives the nucleus by charge and mass,
+Z-A.</p>
+<hr />
+<h2 id="a1.-the-strong-window-two-nucleons-in-four-dimensions">A1. The
+strong window: two nucleons in four dimensions</h2>
+<p><strong>Problem.</strong> Two nucleons in <a class="wk" href="https://en.wikipedia.org/wiki/Four-dimensional_space" title="Wikipedia: Four-dimensional space">four dimensions of space</a>,
+in an s-wave, interacting through the Minnesota force <span
+class="citation" data-cites="thompson1977">(<a href="#ref-thompson1977"
+role="doc-biblioref">Thompson, Lemere, and Tang 1977</a>)</span> with
+its attraction multiplied by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+in fm,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+in MeV):</p>
+<ul>
+<li>triplet (the <a class="wk" href="https://en.wikipedia.org/wiki/Deuterium" title="Wikipedia: Deuterium">deuteron</a>’s channel):
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>200</mn><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mo>−</mo><mn>1.487</mn><msup><mi>r</mi><mn>2</mn></msup></mrow></msup><mo>−</mo><mi>s</mi><mo>⋅</mo><mn>178</mn><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mo>−</mo><mn>0.639</mn><msup><mi>r</mi><mn>2</mn></msup></mrow></msup></mrow><annotation encoding="application/x-tex">V_t(r) = 200\,e^{-1.487 r^2} - s \cdot 178\,e^{-0.639 r^2}</annotation></semantics></math></li>
+<li>singlet (the dineutron’s):
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>200</mn><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mo>−</mo><mn>1.487</mn><msup><mi>r</mi><mn>2</mn></msup></mrow></msup><mo>−</mo><mi>s</mi><mo>⋅</mo><mn>91.85</mn><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mo>−</mo><mn>0.465</mn><msup><mi>r</mi><mn>2</mn></msup></mrow></msup></mrow><annotation encoding="application/x-tex">V_s(r) = 200\,e^{-1.487 r^2} - s \cdot 91.85\,e^{-0.465 r^2}</annotation></semantics></math></li>
+</ul>
+<p>In
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+dimensions, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><msup><mi>r</mi><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow></msup><mi>R</mi></mrow><annotation encoding="application/x-tex">u = r^{(d-1)/2} R</annotation></semantics></math>,
+the radial equation is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mfrac><msup><mi>ℏ</mi><mn>2</mn></msup><msub><mi>m</mi><mi>N</mi></msub></mfrac><mspace width="0.167em"></mspace><mi>u</mi><mi>″</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">[</mo><mfrac><msup><mi>ℏ</mi><mn>2</mn></msup><msub><mi>m</mi><mi>N</mi></msub></mfrac><mspace width="0.167em"></mspace><mfrac><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>−</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mn>4</mn><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>u</mi><mo>=</mo><mi>E</mi><mspace width="0.167em"></mspace><mi>u</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">-\frac{\hbar^2}{m_N}\,u&#39;&#39; + \left[\frac{\hbar^2}{m_N}\,\frac{(d-1)(d-3)}{4r^2} + V(r)\right] u = E\,u ,</annotation></semantics></math></p>
+<p>so in four dimensions the s-wave carries a barrier
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>3</mn><mn>4</mn></mfrac><mspace width="0.167em"></mspace><msup><mi>ℏ</mi><mn>2</mn></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>m</mi><mi>N</mi></msub><msup><mi>r</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\tfrac34\,\hbar^2/(m_N r^2)</annotation></semantics></math>
+that ours does not. No Coulomb force. Find</p>
+<ol type="a">
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>d</mi></msub><annotation encoding="application/x-tex">s_d</annotation></semantics></math>,
+the smallest
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+at which the triplet has a bound state;</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mo>⊕</mo></msub><annotation encoding="application/x-tex">s_\oplus</annotation></semantics></math>,
+the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+at which the triplet binds by our deuteron’s 2.2246 MeV;</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mrow><mi>n</mi><mi>n</mi></mrow></msub><annotation encoding="application/x-tex">s_{nn}</annotation></semantics></math>,
+the smallest
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+at which the singlet has a bound state;</li>
+<li>the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+at which the triplet binds by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>m</mi><mi>n</mi></msub><mo>−</mo><msub><mi>m</mi><mi>p</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>m</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">(m_n - m_p) + m_e</annotation></semantics></math>
+= 1.804 MeV (proton + proton’s <a class="wk" href="https://en.wikipedia.org/wiki/Positron_emission" title="Wikipedia: Positron emission">positron</a> route opens) and by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>m</mi><mi>n</mi></msub><mo>−</mo><msub><mi>m</mi><mi>p</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>m</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">(m_n - m_p) - m_e</annotation></semantics></math>
+= 0.782 MeV (the electron-capture route);</li>
+<li>the triplet’s binding just below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mrow><mi>n</mi><mi>n</mi></mrow></msub><annotation encoding="application/x-tex">s_{nn}</annotation></semantics></math>.</li>
+</ol>
+<p><strong>Check on ours first.</strong> The same problem with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">d = 3</annotation></semantics></math>
+gives 0.8205, 1.0010 and 1.0888 for (a)–(c): the force binds our
+deuteron as measured at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+= 1.0010 and leaves our dineutron unbound at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+= 1, as it was fitted to.</p>
+<p><strong>What we found</strong> (<code>atom/js/nuclear.js</code>,
+<code>window</code> and <code>deuteron</code>; finite differences at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+= 0.01 fm to 80 fm, every eigenvalue by Sturm bisection, each edge by
+bisection in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>):</p>
+<div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>(a)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>d</mi></msub><annotation encoding="application/x-tex">s_d</annotation></semantics></math></th>
+<th>(b)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mo>⊕</mo></msub><annotation encoding="application/x-tex">s_\oplus</annotation></semantics></math></th>
+<th>(c)
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mrow><mi>n</mi><mi>n</mi></mrow></msub><annotation encoding="application/x-tex">s_{nn}</annotation></semantics></math></th>
+<th>(d) positron route</th>
+<th>(d) <a class="wk" href="https://en.wikipedia.org/wiki/Electron_capture" title="Wikipedia: Electron capture">electron capture</a></th>
+<th>(e) binding at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mrow><mi>n</mi><mi>n</mi></mrow></msub><annotation encoding="application/x-tex">s_{nn}</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>four dimensions</td>
+<td>1.4002</td>
+<td>1.5152</td>
+<td>1.8909</td>
+<td>1.4984</td>
+<td>1.4516</td>
+<td>16.5 MeV</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Agreement:</strong> each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+within 0.002; (e) within 0.3 MeV.</p>
+<p><strong>It would overturn the paper</strong> if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mrow><mi>n</mi><mi>n</mi></mrow></msub><mo>≤</mo><msub><mi>s</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">s_{nn} \le s_d</annotation></semantics></math>
+(no strength binds the deuteron without also binding two like nucleons,
+so no slow weak step paces hydrogen burning), or if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mo>⊕</mo></msub><annotation encoding="application/x-tex">s_\oplus</annotation></semantics></math>
+fell outside
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>s</mi><mi>d</mi></msub><mo>,</mo><msub><mi>s</mi><mrow><mi>n</mi><mi>n</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(s_d, s_{nn})</annotation></semantics></math>:
+every star, explosion and galaxy past section 2 is computed at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+= 1.5152.</p>
+<p><strong>The shape is a borrowing, and the numbers belong to
+it.</strong> Malfliet and Tjon’s force <span class="citation"
+data-cites="malfliet1969">(<a href="#ref-malfliet1969"
+role="doc-biblioref">Malfliet and Tjon 1969</a>)</span> (MT-III and
+MT-I), fitted to the same scattering, gives 1.2292, 1.2986 and 1.4993
+for (a)–(c). The window exists on both, and on both the strength that
+binds the deuteron as ours sits inside it, but it is narrower on
+Malfliet–Tjon’s
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mrow><mi>n</mi><mi>n</mi></mrow></msub><mi>/</mi><msub><mi>s</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">s_{nn}/s_d</annotation></semantics></math>
+= 1.22 against Minnesota’s 1.35). The paper quotes every strength on
+Minnesota’s shape. A third shape fitted to our scattering would test how
+much “narrow” depends on the borrowing.</p>
+<p><strong>Audit status:</strong> not yet audited.</p>
+<h2 id="a2.-the-first-minutes-where-half-the-hydrogen-survives">A2. The
+first minutes: where half the hydrogen survives</h2>
+<p><strong>Problem.</strong> Fermi’s contact theory in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+= 4 with coupling
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mn>4</mn></msub><annotation encoding="application/x-tex">G_4</annotation></semantics></math>
+(MeV<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo>−</mo><mn>3</mn></mrow></msup><annotation encoding="application/x-tex">^{-3}</annotation></semantics></math>).
+With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℏ</mi><mo>=</mo><mi>c</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\hbar = c = 1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Ω</mi><mn>4</mn></msub><mo>=</mo><mn>2</mn><msup><mi>π</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\Omega_4 = 2\pi^2</annotation></semantics></math>
+the area of the unit sphere, the rate per neutron of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mi>ν</mi><mo>→</mo><mi>p</mi><mo>+</mo><msup><mi>e</mi><mo>−</mo></msup></mrow><annotation encoding="application/x-tex">n + \nu \to p + e^-</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><msup><mi>e</mi><mo>+</mo></msup><mo>→</mo><mi>p</mi><mo>+</mo><mover><mi>ν</mi><mo accent="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">n + e^+ \to p + \bar\nu</annotation></semantics></math>
+in a thermal bath at temperature
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Γ</mi><mrow><mi>n</mi><mi>p</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><msubsup><mi>G</mi><mn>4</mn><mn>2</mn></msubsup><mspace width="0.167em"></mspace><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>M</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mspace width="0.167em"></mspace><msubsup><mi>Ω</mi><mn>4</mn><mn>2</mn></msubsup></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>7</mn></msup></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">[</mo><mspace width="0.167em"></mspace><msub><mi>I</mi><mi>ν</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mo>−</mo><msub><mi>m</mi><mi>e</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msub><mi>I</mi><mi>e</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">]</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>E</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\Gamma_{np}(T) = \frac{G_4^2\,|M|^2\,\Omega_4^2}{(2\pi)^7} \int_0^\infty \big[\,I_\nu(E) + \theta(E - m_e)\, I_{e}(E)\,\big]\, dE ,</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>ν</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>E</mi><mn>3</mn></msup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.278em"></mspace><mi>p</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mo>+</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mo>+</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">[</mo><mn>1</mn><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mo>+</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">]</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">I_\nu(E) = E^3 f(E)\; p(E{+}Q)^2\, (E{+}Q)\, \big[1 - f(E{+}Q)\big],</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>e</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>p</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>E</mi><mspace width="0.167em"></mspace><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.278em"></mspace><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mo>+</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mspace width="0.167em"></mspace><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">[</mo><mn>1</mn><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mo>+</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">]</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">I_{e}(E) = p(E)^2\, E\, f(E)\; (E{+}Q)^3\, \big[1 - f(E{+}Q)\big],</annotation></semantics></math></p>
+<p>with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>e</mi><mrow><mi>E</mi><mi>/</mi><mi>T</mi></mrow></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(E) = 1/(e^{E/T} + 1)</annotation></semantics></math>
+(no chemical potentials),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msqrt><mrow><msup><mi>E</mi><mn>2</mn></msup><mo>−</mo><msubsup><mi>m</mi><mi>e</mi><mn>2</mn></msubsup></mrow></msqrt></mrow><annotation encoding="application/x-tex">p(E) = \sqrt{E^2 - m_e^2}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><msub><mi>m</mi><mi>n</mi></msub><mo>−</mo><msub><mi>m</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">Q = m_n - m_p</annotation></semantics></math>
+= 1.29333236 MeV,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>e</mi></msub><annotation encoding="application/x-tex">m_e</annotation></semantics></math>
+= 0.51099895 MeV, and the free neutron’s
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>M</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>V</mi><mrow><mi>u</mi><mi>d</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>3</mn><msubsup><mi>g</mi><mi>A</mi><mn>2</mn></msubsup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">|M|^2 = |V_{ud}|^2 (1 + 3 g_A^2)</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>V</mi><mrow><mi>u</mi><mi>d</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><annotation encoding="application/x-tex">|V_{ud}|^2</annotation></semantics></math>
+= 0.94741 and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>A</mi></msub><annotation encoding="application/x-tex">g_A</annotation></semantics></math>
+= 1.2754.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mi>ν</mi></msub><annotation encoding="application/x-tex">I_\nu</annotation></semantics></math>
+is the <a class="wk" href="https://en.wikipedia.org/wiki/Neutrino" title="Wikipedia: Neutrino">neutrino</a>’s capture
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
+its energy),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mi>e</mi></msub><annotation encoding="application/x-tex">I_e</annotation></semantics></math>
+the positron’s
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
+its total energy). The reverse rate is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Γ</mi><mrow><mi>p</mi><mi>n</mi></mrow></msub><mo>=</mo><msub><mi>Γ</mi><mrow><mi>n</mi><mi>p</mi></mrow></msub><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mo>−</mo><mi>Q</mi><mi>/</mi><mi>T</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\Gamma_{pn} = \Gamma_{np}\, e^{-Q/T}</annotation></semantics></math>.
+The clock is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><msub><mi>t</mi><mn>1</mn></msub><mspace width="0.167em"></mspace><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">V</mi></mrow><mi>/</mi><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>5</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">t = t_1\,(1\ \mathrm{MeV}/T)^{5/2}</annotation></semantics></math>,
+the radiation-dominated law in four dimensions, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mn>1</mn></msub><annotation encoding="application/x-tex">t_1</annotation></semantics></math>
+free. Integrate the neutron fraction,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>X</mi><mi>/</mi><mi>d</mi><mi>t</mi><mo>=</mo><mo>−</mo><msub><mi>Γ</mi><mrow><mi>n</mi><mi>p</mi></mrow></msub><mi>X</mi><mo>+</mo><msub><mi>Γ</mi><mrow><mi>p</mi><mi>n</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">dX/dt = -\Gamma_{np} X + \Gamma_{pn}(1 - X)</annotation></semantics></math>,
+from equilibrium at high temperature until it stops changing.</p>
+<ol type="a">
+<li><p>For each clock
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mn>1</mn></msub><annotation encoding="application/x-tex">t_1</annotation></semantics></math>
+= 0.01, 0.1, 1, 10, 100 s, find the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mn>4</mn></msub><annotation encoding="application/x-tex">G_4</annotation></semantics></math>
+at which the frozen
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+is 1/4. If no neutron decayed before deuterium forms, every neutron
+would end in helium-4 and that is where half the hydrogen survives.
+Quote
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>10</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>G</mi><mn>4</mn></msub><mi>/</mi><msub><mi>G</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\log_{10}(G_4/G_\mathrm{ref})</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><mo>=</mo><msub><mi>G</mi><mi>F</mi></msub><mi>/</mi><msub><mi>M</mi><mi>W</mi></msub></mrow><annotation encoding="application/x-tex">G_\mathrm{ref} = G_F/M_W</annotation></semantics></math>
+= 1.45 × 10<sup>−16</sup>
+MeV<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo>−</mo><mn>3</mn></mrow></msup><annotation encoding="application/x-tex">^{-3}</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>F</mi></msub><annotation encoding="application/x-tex">G_F</annotation></semantics></math>
+= 1.1664 × 10<sup>−11</sup>
+MeV<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><annotation encoding="application/x-tex">^{-2}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>W</mi></msub><annotation encoding="application/x-tex">M_W</annotation></semantics></math>
+= 80377 MeV).</p></li>
+<li><p>The free neutron’s lifetime in four dimensions, from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Γ</mi><mo>=</mo><msubsup><mi>G</mi><mn>4</mn><mn>2</mn></msubsup><mspace width="0.167em"></mspace><msubsup><mi>m</mi><mi>e</mi><mn>7</mn></msubsup><mspace width="0.167em"></mspace><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>M</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mspace width="0.167em"></mspace><msubsup><mi>Ω</mi><mn>4</mn><mn>2</mn></msubsup><mspace width="0.167em"></mspace><msub><mi>f</mi><mn>4</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>W</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>7</mn></msup></mrow><annotation encoding="application/x-tex">\Gamma = G_4^2\, m_e^7\, |M|^2\, \Omega_4^2\, f_4(W_0)/(2\pi)^7</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>4</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>W</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>1</mn><msub><mi>W</mi><mn>0</mn></msub></msubsup><msup><mi>p</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>W</mi><mspace width="0.167em"></mspace><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>W</mi><mn>0</mn></msub><mo>−</mo><mi>W</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">f_4(W_0) = \int_1^{W_0} p^2\, W\,(W_0 - W)^3\, dW</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+the electron’s energy and momentum in units of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>e</mi></msub><annotation encoding="application/x-tex">m_e</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>0</mn></msub><mo>=</mo><mi>Q</mi><mi>/</mi><msub><mi>m</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">W_0 = Q/m_e</annotation></semantics></math>,
+no Fermi function), at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>4</mn></msub><mo>=</mo><msub><mi>G</mi><mi>F</mi></msub><mi>/</mi><msub><mi>m</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">G_4 = G_F/m_e</annotation></semantics></math>;
+and the same formula in three dimensions
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>3</mn></msub><mo>=</mo><mo>∫</mo><mi>p</mi><mspace width="0.167em"></mspace><mi>W</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>W</mi><mn>0</mn></msub><mo>−</mo><mi>W</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>d</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">f_3 = \int p\, W (W_0 - W)^2 dW</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Ω</mi><mn>3</mn></msub><mo>=</mo><mn>4</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">\Omega_3 = 4\pi</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>5</mn></msup><annotation encoding="application/x-tex">(2\pi)^5</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>m</mi><mi>e</mi><mn>5</mn></msubsup><annotation encoding="application/x-tex">m_e^5</annotation></semantics></math>)
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>F</mi></msub><annotation encoding="application/x-tex">G_F</annotation></semantics></math>.</p></li>
+</ol>
+<p><strong>What we found</strong> (<code>atom/js/weak.js</code>,
+<code>neutronFraction</code> and <code>neutronLife</code>;
+<code>atom/js/bbn.js</code>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>clock
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mn>1</mn></msub><annotation encoding="application/x-tex">t_1</annotation></semantics></math>
+(s)</th>
+<th>0.01, 0.1, 1, 10, 100</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>edge,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>10</mn></msub><msub><mi>G</mi><mn>4</mn></msub><mi>/</mi><msub><mi>G</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\log_{10} G_4/G_\mathrm{ref}</annotation></semantics></math></td>
+<td>5.43, 4.93, 4.43, 3.93, 3.43</td>
+</tr>
+</tbody>
+</table></div>
+<p>A slope of 0.500 decades of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mn>4</mn></msub><annotation encoding="application/x-tex">G_4</annotation></semantics></math>
+per decade of clock; the freeze-out temperature at the edge is 1.18 MeV
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mi>/</mi><mo>ln</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">Q/\ln 3</annotation></semantics></math>
+= 1.18). Our edge is where helium
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">Y = 1/2</annotation></semantics></math>
+with the neutron’s decay up to the deuterium bottleneck included, on the
+plane’s grid and interpolated linearly in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><msub><mi>G</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">\log G_4</annotation></semantics></math>.
+At the edge the neutron lives 6 days, far longer than that wait, so
+(a)’s
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">X = 1/4</annotation></semantics></math>
+should land on it within the tolerance. (b): 4.2 hours at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>4</mn></msub><mo>=</mo><msub><mi>G</mi><mi>F</mi></msub><mi>/</mi><msub><mi>m</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">G_4 = G_F/m_e</annotation></semantics></math>
+(5.20 on the scale above); ours 945 s, against the measured 878.4 s
+<span class="citation" data-cites="pdg2024">(<a href="#ref-pdg2024"
+role="doc-biblioref">Particle Data Group 2024</a>)</span>, the 7% the
+missing Fermi function costs.</p>
+<p><strong>Agreement:</strong> each edge within 0.03 decades; the slope
+within 0.01; lifetimes within 1%.</p>
+<p><strong>It would overturn the paper</strong> if the edges moved by
+more than about a decade. The paper’s statement that hydrogen outlasts
+the <a class="wk" href="https://en.wikipedia.org/wiki/Big_Bang_nucleosynthesis" title="Wikipedia: Big Bang nucleosynthesis">first minutes</a> only if the <a class="wk" href="https://en.wikipedia.org/wiki/Weak_interaction" title="Wikipedia: Weak interaction">weak force</a> is about as strong as ours at
+the electron’s energies rests on where these edges sit against
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>F</mi></msub><mi>/</mi><msub><mi>m</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">G_F/m_e</annotation></semantics></math>.</p>
+<p><strong>Audit status:</strong> not yet audited.</p>
+<h2
+id="a3.-the-equilibrium-band-where-four-dimensional-explosions-put-the-heavy-elements">A3.
+The equilibrium band: where four-dimensional explosions put the heavy
+elements</h2>
+<p><strong>Problem.</strong> Nuclear statistical equilibrium in four
+dimensions, ground states only.</p>
+<ul>
+<li><strong>Species:</strong> free neutrons and protons; helium-4 with
+binding 73.06 MeV; and every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo>,</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(Z, A)</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>≤</mo><mi>A</mi><mo>≤</mo><mn>900</mn></mrow><annotation encoding="application/x-tex">5 \le A \le 900</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>Z</mi><mo>−</mo><mi>A</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>A</mi><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">|Z - A/2| \le A/6</annotation></semantics></math>
+whose binding from the <a class="wk" href="https://en.wikipedia.org/wiki/Liquid_drop_model" title="Wikipedia: Liquid drop model">liquid drop</a>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>a</mi><mi>v</mi></msub><mi>A</mi><mo>−</mo><msub><mi>a</mi><mi>s</mi></msub><msup><mi>A</mi><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow></msup><mo>−</mo><msub><mi>a</mi><mi>c</mi></msub><mspace width="0.167em"></mspace><mfrac><mrow><mi>Z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>A</mi><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow></msup></mfrac><mo>−</mo><msub><mi>a</mi><mi>a</mi></msub><mspace width="0.167em"></mspace><mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>−</mo><mn>2</mn><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>A</mi></mfrac></mrow><annotation encoding="application/x-tex">B(A, Z) = a_v A - a_s A^{3/4} - a_c\,\frac{Z(Z-1)}{A^{1/4}} - a_a\,\frac{(A - 2Z)^2}{A}</annotation></semantics></math>
+is positive, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>v</mi></msub><annotation encoding="application/x-tex">a_v</annotation></semantics></math>
+= 90.424,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>s</mi></msub><annotation encoding="application/x-tex">a_s</annotation></semantics></math>
+= 151.066,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>c</mi></msub><annotation encoding="application/x-tex">a_c</annotation></semantics></math>
+= 0.7343 and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>a</mi></msub><annotation encoding="application/x-tex">a_a</annotation></semantics></math>
+= 84.453 MeV. (In four dimensions a nucleus’s volume grows as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>4</mn></msup><annotation encoding="application/x-tex">R^4</annotation></semantics></math>,
+so its surface goes as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow></msup><annotation encoding="application/x-tex">A^{3/4}</annotation></semantics></math>
+and its radius as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow></msup><annotation encoding="application/x-tex">A^{1/4}</annotation></semantics></math>.)</li>
+<li><strong>Abundances:</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>i</mi></msub><mo>=</mo><msup><mi>A</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><msup><mn>2</mn><mrow><mo>−</mo><mi>A</mi></mrow></msup><mspace width="0.167em"></mspace><msubsup><mi>n</mi><mi>Q</mi><mrow><mspace width="0.167em"></mspace><mn>1</mn><mo>−</mo><mi>A</mi></mrow></msubsup><mspace width="0.167em"></mspace><msubsup><mi>n</mi><mi>p</mi><mi>Z</mi></msubsup><msubsup><mi>n</mi><mi>n</mi><mi>N</mi></msubsup><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><msub><mi>B</mi><mi>i</mi></msub><mi>/</mi><mi>k</mi><mi>T</mi></mrow></msup></mrow><annotation encoding="application/x-tex">n_i = A^{2}\, 2^{-A}\, n_Q^{\,1-A}\, n_p^{Z} n_n^{N}\, e^{B_i/kT}</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>Q</mi></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>m</mi><mi>u</mi></msub><mi>k</mi><mi>T</mi><mi>/</mi><mn>2</mn><mi>π</mi><msup><mi>ℏ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">n_Q = (m_u kT/2\pi\hbar^2)^{2}</annotation></semantics></math>,
+a number per
+m<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>4</mn></msup><annotation encoding="application/x-tex">^4</annotation></semantics></math>
+(<a class="wk" href="https://en.wikipedia.org/wiki/Saha_ionization_equation" title="Wikipedia: Saha ionization equation">Saha</a>’s equation in four dimensions;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mo>−</mo><mi>A</mi></mrow></msup><annotation encoding="application/x-tex">2^{-A}</annotation></semantics></math>
+is the free nucleons’ spin weight, each nucleus in its ground state with
+weight 1).</li>
+<li><strong>Constraints:</strong> mass density
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><msub><mi>m</mi><mi>u</mi></msub><mo>∑</mo><mi>A</mi><mspace width="0.167em"></mspace><msub><mi>n</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\rho = m_u \sum A\,n_i</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mi>e</mi></msub><annotation encoding="application/x-tex">Y_e</annotation></semantics></math>
+= 0.5
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi>Z</mi><msub><mi>n</mi><mi>i</mi></msub><mo>=</mo><mo>∑</mo><mi>N</mi><msub><mi>n</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\sum Z n_i = \sum N n_i</annotation></semantics></math>;
+no electron captures).</li>
+<li><strong>Conditions:</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><msub><mi>ρ</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">n</mi></mrow></msub><mi>/</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">\rho = \rho_\mathrm{ign}/f</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ρ</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">n</mi></mrow></msub><annotation encoding="application/x-tex">\rho_\mathrm{ign}</annotation></semantics></math>
+= 6.93 × 10<sup>27</sup> kg
+m<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo>−</mo><mn>4</mn></mrow></msup><annotation encoding="application/x-tex">^{-4}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+= 30 and 100;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+= 5, 7, 10 GK. Six conditions.</li>
+</ul>
+<p>For each, report the share of the mass in nuclei with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>≥</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">A \ge 5</annotation></semantics></math>
+and the band of charge holding the middle 80% of that mass (10th to 90th
+percentile of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>,
+by mass). Then take each mass number to the charge that minimizes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>−</mo><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>Z</mi><mo>×</mo><mn>0.782</mn></mrow><annotation encoding="application/x-tex">M(A, Z) = -B(A, Z) - Z \times 0.782</annotation></semantics></math>
+MeV (β-decay at fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>;
+0.782 MeV is our
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>n</mi></msub><mo>−</mo><msub><mi>m</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">m_n - m_H</annotation></semantics></math>)
+and report the band again.</p>
+<p><strong>Check on ours first.</strong> The same construction with a
+textbook three-dimensional drop puts mass 56’s stable end at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+= 25 (iron is 26; the drop has no pairing term).</p>
+<p><strong>What we found</strong> (<code>fusion/tools/nse4.mjs</code> →
+<code>data/nse4.json</code>): in all six conditions essentially all the
+mass is in nuclei past helium. The middle 80% lies at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+= 132–139 and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+= 253–290, and after β-decay at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+= 116–122. The decay releases about 1.5 MeV per nucleon.</p>
+<p><strong>Agreement:</strong> each band’s edges within 2 in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>;
+the mass range within 10 in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>.</p>
+<p><strong>It would overturn the paper</strong> if equilibrium at these
+conditions left most of the mass as nucleons and helium-4, or landed
+below about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+= 100: the abstract’s band of very heavy elements, the galaxy’s <a class="wk" href="https://en.wikipedia.org/wiki/Metallicity" title="Wikipedia: Metallicity">metals</a>
+(A7) and the second generation’s <a class="wk" href="https://en.wikipedia.org/wiki/Opacity" title="Wikipedia: Opacity">opacity</a> all rest on it.</p>
+<p><strong>Not tested here:</strong> the drop’s coefficients (from
+four-dimensional nuclear matter with a three-nucleon force of range 1.4
+fm; other ranges move the band from about element 100 to 250, which the
+paper declares) and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ρ</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">n</mi></mrow></msub><annotation encoding="application/x-tex">\rho_\mathrm{ign}</annotation></semantics></math>
+(the density at which a core at the four-dimensional <a class="wk" href="https://en.wikipedia.org/wiki/Chandrasekhar_limit" title="Wikipedia: Chandrasekhar limit">Chandrasekhar mass</a>
+reaches its ash’s ignition temperature, which needs A6’s star).</p>
+<p><strong>Audit status:</strong> not yet audited.</p>
+<h2 id="a4.-no-cycle-like-our-cno-cycle-the-free-cluster-bound">A4. No
+cycle like our CNO cycle: the free-cluster bound</h2>
+<p><strong>Problem.</strong> Brink’s model of helium-4 clusters <span
+class="citation" data-cites="brink1966">(<a href="#ref-brink1966"
+role="doc-biblioref">Brink 1966</a>)</span> in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+dimensions. Each cluster’s nucleons share one Gaussian orbital
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>R</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>ν</mi><mi>/</mi><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>d</mi><mi>/</mi><mn>4</mn></mrow></msup><msup><mi>e</mi><mrow><mo>−</mo><mi>ν</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow></msup></mrow><annotation encoding="application/x-tex">\phi_R(r) = (2\nu/\pi)^{d/4} e^{-\nu (r - R)^2}</annotation></semantics></math>
+about its centre
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>.
+A nucleus is the Slater determinant of all its nucleons, so the Pauli
+principle is exact. The force is Minnesota’s with an exchange mixture,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>V</mi><mi>R</mi></msub><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>P</mi><mi>σ</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>V</mi><mi>t</mi></msub><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>P</mi><mi>σ</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>V</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>⋅</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><mi>u</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>P</mi><mi>r</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">[V_R + \tfrac12(1 + P^\sigma) V_t + \tfrac12(1 - P^\sigma) V_s] \cdot \tfrac12[u + (2 - u) P^r]</annotation></semantics></math>,
+the three Gaussians of A1 with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>t</mi></msub><annotation encoding="application/x-tex">V_t</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>s</mi></msub><annotation encoding="application/x-tex">V_s</annotation></semantics></math>
+multiplied by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>,
+plus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mn>2</mn></msup><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">e^2/r</annotation></semantics></math>
+between protons (the charge law is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">1/r</annotation></semantics></math>
+in both worlds). The centre of mass’s
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mspace width="0.167em"></mspace><msup><mi>ℏ</mi><mn>2</mn></msup><mi>ν</mi><mi>/</mi><mn>2</mn><msub><mi>m</mi><mi>N</mi></msub></mrow><annotation encoding="application/x-tex">d\,\hbar^2\nu/2m_N</annotation></semantics></math>
+is subtracted. Take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">d = 4</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+= 1.5152,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+= 0.938 (set on our beryllium-8) and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>
+= 0.6678
+fm<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><annotation encoding="application/x-tex">^{-2}</annotation></semantics></math>
+(the width that minimizes a lone helium-4’s energy). Compute</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">E(\alpha)</annotation></semantics></math>,
+one helium-4;</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">E(2\alpha)</annotation></semantics></math>,
+two helium-4s (ceryllium-8), angular-momentum-projected to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">J = 0</annotation></semantics></math>
+and converged in Hill–Wheeler over their separation;</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>α</mi><mo>+</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">E(2\alpha + t)</annotation></semantics></math>,
+two helium-4s and a triton (one proton and two neutrons on a third
+centre): nucleus 5-11, by Hill–Wheeler over as many placements of the
+three centres as you can afford.</li>
+</ul>
+<p>Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>α</mi><mo>+</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q = E(2\alpha + t) - E(2\alpha) - E(\alpha)</annotation></semantics></math>
+is the energy released by 5-11 + p → ⁴He + ceryllium-8, the step that
+would close a cycle. Any finite basis gives an upper bound on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>α</mi><mo>+</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">E(2\alpha + t)</annotation></semantics></math>,
+so it gives an upper bound on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>.</p>
+<p><strong>What we found</strong> (<code>atom/js/brink.js</code>
+<code>freeClusterGCM</code>;
+<code>node four/atom/tools/nuclei.mjs qbound 4 1.5152 960</code>;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+placements, every centre free, drawn at random and screened by each
+one’s own energy):
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">E(\alpha)</annotation></semantics></math>
+= −73.93,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">E(2\alpha)</annotation></semantics></math>
+= −173.31,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>α</mi><mo>+</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo></mrow><annotation encoding="application/x-tex">E(2\alpha + t) \le</annotation></semantics></math>
+−262.98 at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+= 480 and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≤</mo><annotation encoding="application/x-tex">\le</annotation></semantics></math>
+−265.95 at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+= 960, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>≤</mo></mrow><annotation encoding="application/x-tex">Q \le</annotation></semantics></math>
+−15.7 and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≤</mo><annotation encoding="application/x-tex">\le</annotation></semantics></math>
+−18.7 MeV. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+= 480 and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+= 1.5152 … 1.85:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>≤</mo></mrow><annotation encoding="application/x-tex">Q \le</annotation></semantics></math>
+−15.7, −20.6, −27.9, −35.5, −43.5, −51.8, −60.5, −69.5 MeV. Ours
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">d = 3</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+= 1,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>
+= 0.3030):
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">E(\alpha)</annotation></semantics></math>
+= −24.69,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi></mi><mn>8</mn></msup><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">e</mi></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">E(^8\mathrm{Be})</annotation></semantics></math>
+= −49.29,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi></mi><mn>11</mn></msup><mi mathvariant="normal">B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo></mrow><annotation encoding="application/x-tex">E(^{11}\mathrm{B}) \le</annotation></semantics></math>
+−61.73, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi></mi><mn>11</mn></msup><mi mathvariant="normal">B</mi><mo>+</mo><mi>p</mi><mo>→</mo><mn>3</mn><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo></mrow><annotation encoding="application/x-tex">Q(^{11}\mathrm{B} + p \to 3\alpha) \le</annotation></semantics></math>
+12.25 MeV, against the measured 8.59: a bound above the truth, as it
+must be.</p>
+<p><strong>Agreement:</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">E(\alpha)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">E(2\alpha)</annotation></semantics></math>
+within 0.05 MeV; a better-converged
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>α</mi><mo>+</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">E(2\alpha + t)</annotation></semantics></math>
+below ours, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+at or below −18.7.</p>
+<p><strong>It would overturn the paper</strong> if a converged
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+came out positive anywhere in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+= 1.5152–1.85. Primordial helium would then make its own catalyst (two
+helium-4s bind as ceryllium-8, and protons climb from there to 5-11) and
+get it back, a cycle needing no earlier stars. The paper’s statements
+that no such cycle exists, and that the hottest cores climb past helium
+instead, would fall. A calculation beyond Brink’s model with the same
+force would be the stronger test: on ours the bound sits 3.7 MeV above
+the measured
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>,
+so this model’s own error is several MeV.</p>
+<p><strong>Audit status:</strong> not yet audited.</p>
+<h2 id="a5.-our-sun-on-the-machinery-that-ages-every-star">A5. Our Sun
+on the machinery that ages every star</h2>
+<p><strong>Problem.</strong> In your own <a class="wk" href="https://en.wikipedia.org/wiki/Stellar_evolution" title="Wikipedia: Stellar evolution">stellar evolution</a> code, evolve
+1 M☉ from the zero-age <a class="wk" href="https://en.wikipedia.org/wiki/Main_sequence" title="Wikipedia: Main sequence">main sequence</a> with:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+= 0.02, the initial hydrogen
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mn>0</mn></msub><annotation encoding="application/x-tex">X_0</annotation></semantics></math>
+chosen so the luminosity is L☉ at 4.57 Gyr (as <a class="wk" href="https://en.wikipedia.org/wiki/Standard_solar_model" title="Wikipedia: Standard solar model">standard solar models</a> set
+their helium);</li>
+<li>opacity in
+cm<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>2</mn></msup><annotation encoding="application/x-tex">^2</annotation></semantics></math>
+g<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">^{-1}</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>
+in g
+cm<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo>−</mo><mn>3</mn></mrow></msup><annotation encoding="application/x-tex">^{-3}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+in K), electron scattering and Kramers’ free–free and bound–free laws
+(guillotine factor 10), no tables:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mn>0.2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>3.68</mn><mo>×</mo><msup><mn>10</mn><mn>22</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>4.34</mn><mo>×</mo><msup><mn>10</mn><mn>24</mn></msup><mi>Z</mi><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>ρ</mi><mspace width="0.167em"></mspace><msup><mi>T</mi><mrow><mo>−</mo><mn>7</mn><mi>/</mi><mn>2</mn></mrow></msup><mo>;</mo></mrow><annotation encoding="application/x-tex">\kappa = 0.2(1 + X) + \left[3.68 \times 10^{22}(1 - Z) + 4.34 \times 10^{24} Z\right](1 + X)\,\rho\,T^{-7/2};</annotation></semantics></math></li>
+<li>ideal ions, <a class="wk" href="https://en.wikipedia.org/wiki/Fermi%E2%80%93Dirac_statistics" title="Wikipedia: Fermi–Dirac statistics">Fermi–Dirac</a> electrons and radiation, no Coulomb
+correction to the pressure;</li>
+<li>the pp chains and the <a class="wk" href="https://en.wikipedia.org/wiki/CNO_cycle" title="Wikipedia: CNO cycle">CNO cycle</a> at REACLIB’s rates <span
+class="citation" data-cites="cyburt2010">(<a href="#ref-cyburt2010"
+role="doc-biblioref">Cyburt et al. 2010</a>)</span>, with weak
+screening;</li>
+<li>where radiation cannot carry the flux, the adiabatic gradient (no
+mixing-length theory); the photosphere at optical depth 2/3;</li>
+<li>no diffusion, no <a class="wk" href="https://en.wikipedia.org/wiki/Convective_overshoot" title="Wikipedia: Convective overshoot">overshoot</a>, no rotation, no mass loss.</li>
+</ul>
+<p>Report
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mn>0</mn></msub><annotation encoding="application/x-tex">X_0</annotation></semantics></math>;
+the centre’s temperature, density and hydrogen at 4.57 Gyr;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>8</mn><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">y</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>4.57</mn><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">y</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L(8\ \mathrm{Gyr})/L(4.57\ \mathrm{Gyr})</annotation></semantics></math>;
+and the age at which the centre’s hydrogen falls to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup><annotation encoding="application/x-tex">10^{-3}</annotation></semantics></math>.</p>
+<p><strong>What we found</strong>
+(<code>node four/atom/tools/evolve.mjs ours 1 0.01 X0=0.687</code>;
+<code>fusion/tools/suncheck.mjs</code>):
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mn>0</mn></msub><annotation encoding="application/x-tex">X_0</annotation></semantics></math>
+= 0.687; at 4.57 Gyr
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>c</mi></msub><annotation encoding="application/x-tex">T_c</annotation></semantics></math>
+= 15.73 MK,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ρ</mi><mi>c</mi></msub><annotation encoding="application/x-tex">\rho_c</annotation></semantics></math>
+= 126 g
+cm<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mrow><mo>−</mo><mn>3</mn></mrow></msup><annotation encoding="application/x-tex">^{-3}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>c</mi></msub><annotation encoding="application/x-tex">X_c</annotation></semantics></math>
+= 0.365;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>8</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>4.57</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L(8)/L(4.57)</annotation></semantics></math>
+= 1.53;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>c</mi></msub><mo>=</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">X_c = 10^{-3}</annotation></semantics></math>
+at 9.0 Gyr. For context, the standard models with OPAL and diffusion:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mn>0</mn></msub><annotation encoding="application/x-tex">X_0</annotation></semantics></math>
+= 0.708,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>c</mi></msub><annotation encoding="application/x-tex">T_c</annotation></semantics></math>
+= 15.70 MK,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ρ</mi><mi>c</mi></msub><annotation encoding="application/x-tex">\rho_c</annotation></semantics></math>
+= 153,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>c</mi></msub><annotation encoding="application/x-tex">X_c</annotation></semantics></math>
+= 0.340,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>8</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>4.57</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L(8)/L(4.57)</annotation></semantics></math>
+= 1.36 <span class="citation" data-cites="bahcall2001">(<a
+href="#ref-bahcall2001" role="doc-biblioref">Bahcall, Pinsonneault, and
+Basu 2001</a>)</span>.</p>
+<p><strong>Agreement:</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mn>0</mn></msub><annotation encoding="application/x-tex">X_0</annotation></semantics></math>
+within 0.01;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>c</mi></msub><annotation encoding="application/x-tex">T_c</annotation></semantics></math>
+within 2%;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ρ</mi><mi>c</mi></msub><annotation encoding="application/x-tex">\rho_c</annotation></semantics></math>
+within 5%;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>c</mi></msub><annotation encoding="application/x-tex">X_c</annotation></semantics></math>
+within 0.02;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>8</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>4.57</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L(8)/L(4.57)</annotation></semantics></math>
+within 0.05; the exhaustion age within 0.5 Gyr.</p>
+<p><strong>It would overturn the paper</strong> only through A6: every
+four-dimensional life is aged on this machinery, and our own world is
+where it can be checked. A disagreement here at the same inputs would
+say the machinery is wrong. Our Sun brightening faster than the standard
+models after 5 Gyr (12.0% apart at 8 Gyr) is the place we would look
+first.</p>
+<p><strong>Audit status:</strong> not yet audited.</p>
+<h2
+id="a6.-the-four-dimensional-sun-analogues-lives-our-code-expensive">A6.
+The four-dimensional Sun analogues’ lives (our code; expensive)</h2>
+<p><strong>Problem.</strong> Not self-contained: a four-dimensional star
+needs the four-dimensional gas, the opacity computed from paper 1’s lens
+vacuum, gravity pinned at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">1/r</annotation></semantics></math>
+with no shell theorem, the network of section 2 and the charge law’s
+plasma. The methods page states each, and an independent
+four-dimensional structure code is the test we would most like and least
+expect. Short of it, re-run ours: each star is deterministic, and a run
+on another machine should reproduce its age to within its step
+control.</p>
+<p><strong>What we found:</strong> of the 29 Sun analogues, 28 burn half
+their central hydrogen, in 9.1–148 Gyr. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+= 1.5152 and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+= 10<sup>−14</sup>, 10<sup>−17</sup> and 10<sup>−20</sup> of ours: 37,
+105, 148 Gyr. On Ledoux’s and Schwarzschild’s criteria for the stirred
+core’s edge, 27 of 45 stars agree to 2% and the rest part by up to
+50%.</p>
+<p><strong>Agreement:</strong> a re-run’s half-hydrogen age within
+1%.</p>
+<p><strong>It would overturn the paper</strong> if Sun analogues near
+our strength burned half their central hydrogen in a few Gyr or less
+(“time is not what limits this universe” falls), or if their cores did
+not climb past helium while burning hydrogen.</p>
+<p><strong>Run:</strong>
+<code>node four/atom/tools/evolve.mjs four 1e-17 1.5152 sun grav=1 ledoux=0.02</code>
+(hours; it checkpoints and resumes itself; drop <code>ledoux</code> for
+Schwarzschild’s edge).
+<code>node four/fusion/tools/ages4.mjs &lt;its directory&gt;</code>
+collects it.</p>
+<p><strong>Audit status:</strong> not yet audited.</p>
+<h2 id="a7.-a-galaxy-from-the-star-table">A7. A galaxy from the star
+table</h2>
+<p><strong>Problem.</strong> One zone of gas, mass 1 at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+= 0, hydrogen 0.75 and helium-4 0.25 by mass. Stars form at
+gas<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>/</mi><mi>τ</mi></mrow><annotation encoding="application/x-tex">/\tau</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>
+= 3 Gyr, on a <a class="wk" href="https://en.wikipedia.org/wiki/Initial_mass_function" title="Wikipedia: Initial mass function">mass function</a>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>N</mi><mi>/</mi><mi>d</mi><mi>m</mi><mo>∝</mo><msup><mi>m</mi><mrow><mo>−</mo><mn>2.35</mn></mrow></msup></mrow><annotation encoding="application/x-tex">dN/dm \propto m^{-2.35}</annotation></semantics></math>
+over 0.25–2.5 M<sub>Ch</sub>. Primordial gas flows in at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mi>/</mi><msub><mi>τ</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi>/</mi><msub><mi>τ</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow></msup></mrow><annotation encoding="application/x-tex">(A/\tau_\mathrm{in})\,e^{-t/\tau_\mathrm{in}}</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+= 1 and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><annotation encoding="application/x-tex">\tau_\mathrm{in}</annotation></semantics></math>
+= 5 Gyr, and gas flows out, as it is, at 1 times the star formation
+rate. Each star lives and returns as the table says (interpolate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>ln</mo><annotation encoding="application/x-tex">\ln</annotation></semantics></math>
+life and each return linearly in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">\ln m</annotation></semantics></math>
+between its masses). A star born with metals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+returns the table’s products times
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1 - Z)</annotation></semantics></math>
+plus its born metals unchanged; the gas’s metals do not change the
+stars’ lives. The table is the aged first generation at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+= 1.5152 and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+= 10<sup>−17</sup> of ours, under the middle post-main-sequence choice,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+= 1.25,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+= 3% and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+= 30 (each a fraction of the star’s mass: what stays in the remnant,
+then what is returned, by kind; “the band” is the part of what is past
+helium that is the equilibrium band, A3):</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>mass (M<sub>Ch</sub>)</th>
+<th>life (Gyr)</th>
+<th>end</th>
+<th>remnant</th>
+<th>hydrogen</th>
+<th>helium</th>
+<th>past helium</th>
+<th>the band</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.25</td>
+<td>521000</td>
+<td>dies</td>
+<td>0.0395</td>
+<td>0.7203</td>
+<td>0.2401</td>
+<td>0.0000</td>
+<td>0.0000</td>
+</tr>
+<tr class="even">
+<td>0.5</td>
+<td>4040</td>
+<td>dies</td>
+<td>0.1332</td>
+<td>0.6499</td>
+<td>0.2166</td>
+<td>0.0002</td>
+<td>0.0000</td>
+</tr>
+<tr class="odd">
+<td>0.7812</td>
+<td>356</td>
+<td>dies</td>
+<td>0.3740</td>
+<td>0.4670</td>
+<td>0.1556</td>
+<td>0.0034</td>
+<td>0.0000</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>43.3</td>
+<td>dies</td>
+<td>0.7601</td>
+<td>0.1713</td>
+<td>0.0571</td>
+<td>0.0115</td>
+<td>0.0000</td>
+</tr>
+<tr class="odd">
+<td>1.25</td>
+<td>16.6</td>
+<td>dies</td>
+<td>0.5390</td>
+<td>0.3412</td>
+<td>0.1137</td>
+<td>0.0060</td>
+<td>0.0000</td>
+</tr>
+<tr class="even">
+<td>1.6</td>
+<td>4.15</td>
+<td>explodes</td>
+<td>0.0000</td>
+<td>0.5197</td>
+<td>0.1209</td>
+<td>0.3590</td>
+<td>0.3580</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>1.49</td>
+<td>explodes</td>
+<td>0.0000</td>
+<td>0.5260</td>
+<td>0.1246</td>
+<td>0.3491</td>
+<td>0.3482</td>
+</tr>
+<tr class="even">
+<td>2.5</td>
+<td>0.547</td>
+<td>explodes</td>
+<td>0.0000</td>
+<td>0.5323</td>
+<td>0.1281</td>
+<td>0.3392</td>
+<td>0.3383</td>
+</tr>
+</tbody>
+</table></div>
+<p>Report the gas’s mass,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+at 10 Gyr.</p>
+<p><strong>What we found</strong> (<code>fusion/tools/galaxy4.mjs</code>
+→ <code>data/galaxy4.json</code>; steps of 0.02 Gyr, 120 bins in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">\ln m</annotation></semantics></math>,
+each bin’s stars dying evenly over the lives across its width): gas
+0.077,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+= 0.695,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>
+= 0.221,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+= 0.0839. Helium falls as the metals rise:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>Y</mi><mi>/</mi><mi>Δ</mi><mi>Z</mi></mrow><annotation encoding="application/x-tex">\Delta Y/\Delta Z</annotation></semantics></math>
+= −0.35.</p>
+<p><strong>Agreement:</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+within 10%;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>
+within 0.005.</p>
+<p><strong>It would overturn the paper</strong> only through the table:
+this item checks the galaxy’s bookkeeping, and the galaxy’s metals
+follow what the stars return (A3, A6). At this middle choice near our
+strength the paper has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+= 0.084–0.095 at 10 Gyr; over every declared galaxy choice (inflow,
+outflow, mass function, pace, the stars’ endings) it spans 0.014–0.51,
+carried as a band.</p>
+<p><strong>Audit status:</strong> not yet audited.</p>
+<hr />
+<h2 id="what-this-sheet-does-not-test">What this sheet does not
+test</h2>
+<p>Each is declared in the paper and carried as a band or a stated
+choice, not computed: how far a star’s core grows after its hydrogen,
+and the share its winds return (the post-main-sequence choices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>);
+how far an exploding core expands before burning reaches it
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>,
+calibrated on our <a class="wk" href="https://en.wikipedia.org/wiki/Type_Ia_supernova" title="Wikipedia: Type Ia supernova">exploding white dwarfs</a>); the freeze-out band 5–10 GK;
+the baryons per photon and the first minutes’ clock (A2’s
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mn>1</mn></msub><annotation encoding="application/x-tex">t_1</annotation></semantics></math>
+is an axis); and what a star born with the band gives back.</p>
+<h2 id="running-our-codes-instead">Running our codes instead</h2>
+<p>Everything is node 22 with no dependencies, run from the repository
+root:</p>
+<pre><code># A1 (seconds)
+node -e &#39;import(&quot;./four/atom/js/nuclear.js&quot;).then(m =&gt; console.log(m.window(4, m.MN), m.window(3, m.MN)))&#39;
+# A2 (about 10 minutes; writes four/papers/p2/data/windows.json)
+node four/fusion/tools/windows4.mjs
+# A3 (minutes)
+node four/fusion/tools/nse4.mjs
+# A4 (hours each; the second is ours)
+node four/atom/tools/nuclei.mjs qbound 4 1.5152 960
+node four/atom/tools/nuclei.mjs qbound 3 1 960
+# A5 (hours)
+node four/atom/tools/evolve.mjs ours 1 0.01 X0=0.687
+node four/fusion/tools/suncheck.mjs
+# A6 (hours; drop ledoux= for Schwarzschild&#39;s edge)
+node four/atom/tools/evolve.mjs four 1e-17 1.5152 sun grav=1 ledoux=0.02
+# A7 (minutes)
+node four/fusion/tools/galaxy4.mjs
+# then every number on this page and in the paper, re-read from what those wrote
+node four/papers/p2/build.mjs</code></pre>
+<p>A check that no longer holds stops the last step.</p>
+<h1 class="unnumbered" id="bibliography">References</h1>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="list">
+<div id="ref-bahcall2001" class="csl-entry" role="listitem">
+Bahcall, John N., M. H. Pinsonneault, and Sarbani Basu. 2001.
+<span>“Solar Models: Current Epoch and Time Dependences, Neutrinos, and
+Helioseismological Properties.”</span> <em>The Astrophysical
+Journal</em>. American Astronomical Society. <a
+href="https://doi.org/10.1086/321493">https://doi.org/10.1086/321493</a>.
+</div>
+<div id="ref-brink1966" class="csl-entry" role="listitem">
+Brink, D. M. 1966. <span>“Alpha Cluster Model.”</span> In
+<em>Proceedings of the International School of Physics <span>“Enrico
+Fermi,”</span> Course 36 (Varenna)</em>, 247.
+ <em class="unchecked">(Checked as Freer et al. 2018 quotes it; the chapter itself is not online.)</em></div>
+<div id="ref-cyburt2010" class="csl-entry" role="listitem">
+Cyburt, Richard H., A. Matthew Amthor, Ryan Ferguson, Zach Meisel, Karl
+Smith, Scott Warren, Alexander Heger, et al. 2010. <span>“The JINA
+REACLIB Database: Its Recent Updates and Impact on Type-I X-Ray
+Bursts.”</span> <em>The Astrophysical Journal Supplement Series</em>.
+American Astronomical Society. <a
+href="https://doi.org/10.1088/0067-0049/189/1/240">https://doi.org/10.1088/0067-0049/189/1/240</a>.
+</div>
+<div id="ref-malfliet1969" class="csl-entry" role="listitem">
+Malfliet, R.A., and J.A. Tjon. 1969. <span>“Solution of the Faddeev
+Equations for the Triton Problem Using Local Two-Particle
+Interactions.”</span> <em>Nuclear Physics A</em>. Elsevier BV. <a
+href="https://doi.org/10.1016/0375-9474(69)90775-1">https://doi.org/10.1016/0375-9474(69)90775-1</a>.
+ <em class="unchecked">(Checked as arXiv:1705.03446 quotes it; the original is not open.)</em></div>
+<div id="ref-pdg2024" class="csl-entry" role="listitem">
+Particle Data Group. 2024. <span>“Review of Particle Physics.”</span>
+<em>Physical Review D</em>. American Physical Society (APS). <a
+href="https://doi.org/10.1103/PhysRevD.110.030001">https://doi.org/10.1103/PhysRevD.110.030001</a>.
+</div>
+<div id="ref-thompson1977" class="csl-entry" role="listitem">
+Thompson, D.R., M. Lemere, and Y.C. Tang. 1977. <span>“Systematic
+Investigation of Scattering Problems with the Resonating-Group
+Method.”</span> <em>Nuclear Physics A</em>. Elsevier BV. <a
+href="https://doi.org/10.1016/0375-9474(77)90007-0">https://doi.org/10.1016/0375-9474(77)90007-0</a>.
+ <em class="unchecked">(Checked as arXiv:1106.3557 quotes it; the original is not open.)</em></div>
+</div>
+
+</div>
+<div class="p-source">Generated from <code>papers/p2/text/audit.md</code>: every number in it is read by <code>build.mjs</code> from the computed data or the solvers, so this text says what the code does.</div>
+</article>
+<script>(()=>{let on=null;const off=()=>{if(on){on.f.remove();on.b.remove();on.i.style.display="";on.w.style.display="";on=null}};
+document.querySelectorAll("img[data-live]").forEach(i=>{const p=i.parentNode;p.classList.add("live-fig");const w=document.createElement("button");w.type="button";w.className="wake";w.textContent="▶ live";w.title="Make this figure live";p.prepend(w);w.addEventListener("click",()=>i.click())});
+document.addEventListener("click",e=>{const i=e.target.closest("img[data-live]");if(!i)return;off();const f=document.createElement("iframe"),b=document.createElement("button"),w=i.parentNode.querySelector(".wake");f.src=i.dataset.live;f.title=(i.alt||"figure")+" (live)";f.style.height=Math.max(i.offsetHeight,360)+"px";b.type="button";b.className="wake";b.textContent="picture";b.addEventListener("click",ev=>{ev.stopPropagation();off()});i.style.display="none";if(w)w.style.display="none";i.after(f);i.parentNode.prepend(b);on={f,b,i,w:w||b}});
+addEventListener("message",e=>{if(on&&e.source===on.f.contentWindow&&e.data&&e.data.liveHeight)on.f.style.height=Math.ceil(e.data.liveHeight)+"px"})})();</script>
+</body>
+</html>

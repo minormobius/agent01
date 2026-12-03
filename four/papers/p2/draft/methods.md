@@ -78,7 +78,7 @@ surface (Runge–Kutta with step doubling) to meet at a fitting mass, with Newto
 temperature, the radius and the luminosity, and a line search. In four dimensions the solutions meet at 0.2 of
 the mass (ours at 0.5): in a cool four-dimensional core a change in the central temperature grows several
 hundredfold by mid-mass, which left Newton's method ill-conditioned there. A Newton stall below a residual of
-NaN × 10NaN counts as solved, the floor the gravity table's noise sets.
+5 × 10⁻⁴ counts as solved, the floor the gravity table's noise sets.
 
 - **Gravity** is pinned at $1/r$, which has no shell theorem: the pull at a radius depends on all the mass, inside and
   out. It is summed over the whole profile with the book's four-dimensional shell kernel, written as a factor $f(m)$ on

@@ -669,6 +669,17 @@ for games, and this is a modelling programme with publications to come. The game
   numbers by publication, kata's rope (2) and hot wire (3) first. Every page, the paper's chrome and the generators say
   paper 4; its directory stays `papers/p2/` (links) and notes below still say paper 2. The runs ledger (`js/ledger.js`,
   from atom4-data's queue files) keeps the old name in its records.
+  **Paper 4's audit sheet (PI, 2026-12-03, for the auditor Astra):** `papers/p2/text/audit.md` → `draft/audit.{md,html}`,
+  built with the sections (it is not in the reading draft; the paper's end, the status page and the hub link it). Kata's
+  W1 pattern: each item a self-contained problem, our numbers, an agreement tolerance, "it would overturn the paper if",
+  and an audit status, ordered by how much the paper leans on them (A1 the strong window, A2 the first minutes, A3 the
+  equilibrium band, A4 the free-cluster bound, A5 our Sun on the ageing machinery, A6 the 4D lives, A7 a galaxy from the
+  star table). The inputs each problem states (Minnesota's terms, the drop's coefficients, the weak constants, Brink's
+  u and ν, the star table) are tokens from `build.mjs auditNumbers()`, read from the code and data that ran, so a refit
+  re-states the problem. When Astra reports, change that item's status line in the source. `fill()` now stops the build
+  on a token that is NaN, undefined or Infinity (it caught the methods page's `mLoose` printing "NaN × 10NaN" after
+  evolve.mjs's `loose` became an env override, and S1's ledger printing "undefined" rows for held entries written as
+  plain sentences).
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,

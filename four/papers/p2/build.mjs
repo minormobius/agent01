@@ -10,7 +10,9 @@ import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { linkTerms } from "./glossary.mjs";
-import { deuteron, MN } from "../../atom/js/nuclear.js";
+import { deuteron, MN, MT, HB2M, window as nnWindow } from "../../atom/js/nuclear.js";
+import { bestNu } from "../../atom/js/brink.js";
+import { NUCLEI } from "../../atom/js/nucleidata.js";
 import * as W from "../../atom/js/weak.js";
 import { firstMinutes, OURS } from "../../atom/js/bbn.js";
 import { NAME4 } from "../../fusion/js/world.js";
@@ -84,7 +86,7 @@ export function numbers() {
   // window C: the lifetimes (data/lifetimes.json from fusion/tools/lifetimes4.mjs) and the energy law (fusion/eps4.json)
   Object.assign(t, lifeNumbers(t, SN, nameOf));
   // stars that age: our Sun by atom/tools/evolve.mjs against standard solar models (data/evolvecheck.json, fusion/tools/suncheck.mjs)
-  Object.assign(t, ageNumbers(), opacityNumbers(), ages4Numbers(), bracketNumbers(), galaxyNumbers(), ash4Numbers(), yields4Numbers(), egravNumbers(), statusNumbers(), methodNumbers());
+  Object.assign(t, ageNumbers(), opacityNumbers(), ages4Numbers(), bracketNumbers(), galaxyNumbers(), ash4Numbers(), yields4Numbers(), egravNumbers(), statusNumbers(), methodNumbers(), auditNumbers());
   for (const k of Object.keys(t)) if (typeof t[k] === "string") t[k] = t[k].replace(/(\d)-(\d)/g, "$1–$2").replace(/^-/, "−");
   // the provenance ledger, checked against the data (the supplement's S1); after the dash pass, which would turn its
   // nuclide names (5-11), dates and run names into ranges
@@ -236,6 +238,31 @@ function statusNumbers() {
     m4HeldLo: sg(hl), m4HeldHi: sg(hh), m4RockCore: xr(at(qs[0])), m4RockOut: xr(at(qs.at(-1))), m4OutQ: f(qs.at(-1), 1), lpPPlo: f(Math.min(...span("ppScreen", 0)), 2), lpPPhi: f(Math.max(...span("ppScreen", 1)), 2),
     lpOpHi: f(Math.max(...span("factor", 1)), 2), lpDPlo: f(100 * Math.min(...span("dPgas", 0)), 1).replace("-", "−"), lpDPhi: f(100 * Math.max(...span("dPgas", 1)), 1).replace("-", "−") };
 }
+/* the audit sheet's numbers (text/audit.md): the inputs each problem states, read from the code and data that ran, so
+   the sheet hands an auditor what was actually used; and two checks the paper itself does not quote (the window on
+   Malfliet–Tjon's shape, the same window in three dimensions) */
+function auditNumbers() {
+  const src = (rel) => readFileSync(path.join(here, rel), "utf8"), g = (x, n) => String(+x.toPrecision(n));
+  const mt = nnWindow(4, MT), mn4 = nnWindow(4, MN), mn3 = nnWindow(3, MN), [R, At, As] = [MN.triplet.terms[0], MN.triplet.terms[1], MN.singlet.terms[1]];
+  const dr = NUCLEI.forces.MN.drops.find((q) => q.s === 1.5152 && q.b === 1.4), NS = J("nse4.json");
+  if (!dr?.well?.trusted || NS.drop.s !== dr.s || NS.drop.b !== dr.b) throw new Error("audit: nse4.json's drop is not nucleidata's trusted MN s 1.5152 b 1.4 drop");
+  const u = +(src("../../atom/tools/nuclei.mjs").match(/u = ([\d.]+), nu = BR\.bestNu/) ?? [])[1]; if (!(u > 0)) throw new Error("audit: qbound's u not found in nuclei.mjs");
+  const QB = JSON.parse(src("../../fusion/qbound4.json")).bounds, qb = (d, s, K) => { const q = QB.find((x) => x.d === d && Math.abs(x.s - s) < 1e-4 && x.K === K); if (!q) throw new Error(`audit: no qbound d ${d} s ${s} K ${K}`); return q; };
+  const q480 = qb(4, 1.5152, 480), q960 = qb(4, 1.5152, 960), q3 = qb(3, 1, 960), e = (x) => f(x, 2).replace("-", "−");
+  const GX = JSON.parse(src("data/galaxy4.json")), mid = GX.middle, a0 = GX.strengths.find((x) => x.s === 1.5152), r10 = a0.middle.rows.find((r) => r.t === 10);
+  if (!r10) throw new Error("audit: galaxy4.json has no t = 10 row at s 1.5152");
+  const Y = J("yields4.json"), stars = Y.stars.filter((x) => x.s === 1.5152).sort((a, b) => a.m - b.m);
+  const row = (x) => { const c = x.choices.find((q) => q.g === mid.g && q.w === mid.w && q.f === mid.f); if (!c) throw new Error(`audit: no middle choice for m ${x.m}`);
+    const met = Object.entries(c.returned).filter(([k]) => +k > 2).reduce((t, [, v]) => t + v, 0) + (c.iron ?? 0) + (c.rock ?? 0);
+    return `| ${x.m} | ${g(x.life, 3)} | ${c.fate === "explodes" ? "explodes" : "dies"} | ${f(c.remnant, 4)} | ${f(c.returned["1"] ?? 0, 4)} | ${f(c.returned["2"] ?? 0, 4)} | ${f(met, 4)} | ${f(c.iron ?? 0, 4)} |`; };
+  const starTable = ["| mass (M~Ch~) | life (Gyr) | end | remnant | hydrogen | helium | past helium | the band |", "|---|---|---|---|---|---|---|---|", ...stars.map(row)].join("\n");
+  return { auWinMN: f(mn4.diproton / mn4.deuteron, 2), auWinMT: f(mt.diproton / mt.deuteron, 2), auMTdeut: f(mt.deuteron, 4), auMTours: f(mt.ours, 4), auMTdip: f(mt.diproton, 4), au3deut: f(mn3.deuteron, 4), au3ours: f(mn3.ours, 4), au3dip: f(mn3.diproton, 4),
+    auHB2M: String(HB2M), auVR: String(R.V), auKR: String(R.m), auVt: String(-At.V), auKt: String(At.m), auVs: String(-As.V), auKs: String(As.m),
+    auQnp: String(W.Q_NP), auMe: String(W.ME), auGA: String(W.GA), auVud2: String(W.VUD2), auGF: sci(W.GF, 5), auMW: String(W.MW),
+    auAv: f(dr.av, 3), auAs: f(dr.as, 3), auAc: f(dr.ac, 4), auAa: f(dr.aa, 3), auBa: f(NS.helium4, 2), auRho: sci(NS.rhoIgnition, 3), auFs: NS.f.join(" and "), auTs: NS.T.map((x) => x / 1e9).join(", "), auZ56: String(NS.oursA56stableZ),
+    auU: String(u), auNu4: f(bestNu(4, 1.5152), 4), auNu3: f(bestNu(3, 1), 4), auEa4: e(q480.Ea), auE24: e(q480.E2), auE2t480: e(q480.E2t), auE2t960: e(q960.E2t), auEa3: e(q3.Ea), auE23: e(q3.E2), auE2t3: e(q3.E2t),
+    auQ3gap: f(q3.Qupper - J("masscheck.json").q11B.real, 1), auMidG: String(mid.g), auMidW: `${Math.round(100 * mid.w)}%`, auMidF: String(mid.f), auStars: starTable, auMidAlpha: String(mid.alpha), auMidTau: String(mid.tau), auMidA: String(mid.A), auMidEta: String(mid.eta), auGas10: f(r10.gas, 3), auZ10: f(r10.Z, 4), auY10: f(r10.Y, 3), auX10: f(r10.X, 3) };
+}
 /* the methods page's numbers (text/methods.md), read from the code that runs, so the page can't drift from it: a pattern
    that stops matching stops the build */
 function methodNumbers() {
@@ -243,7 +270,7 @@ function methodNumbers() {
   const ev = "../../atom/tools/evolve.mjs", y4 = "../../fusion/tools/yields4.mjs", list = (a) => (a.length < 3 ? a.join(" and ") : `${a.slice(0, -1).join(", ")} and ${a.at(-1)}`);
   const arr = (rel, name) => JSON.parse(grab(rel, new RegExp(`for \\(const ${name} of (\\[[^\\]]+\\])`), `the ${name} choices`));
   const nq = +grab(ev, /const NQ = (?:\+\(args\.find\(\(a\) => a\.startsWith\("nq="\)\)\?\.slice\(3\) \?\? )?(\d+)/, "NQ"), bal = +grab(ev, /BALTOL = \+\(process\.env\.BALTOL \?\? ([\d.]+)\)/, "BALTOL");
-  const four = grab(ev, /(Tburn: [^,]+, loose: [^,]+, fit: [^,]+),/, "the 4D world's constants"), tb = +four.match(/Tburn: ([\d.e+-]+)/)[1], lo = +four.match(/loose: ([\d.e+-]+)/)[1], fit4 = +four.match(/fit: ([\d.]+)/)[1];
+  const four = grab(ev, /(Tburn: [^,]+, loose: [^,]+, fit: [^,]+),/, "the 4D world's constants"), tb = +four.match(/Tburn: ([\d.e+-]+)/)[1], lo = +four.match(/loose: (?:\+\(process\.env\.LOOSE \?\? )?([\d.]+(?:e[-+]?\d+)?)/)[1], fit4 = +four.match(/fit: ([\d.]+)/)[1];
   const fit3 = +grab("../../atom/js/mainseq.js", /opts\.fit \?\? ([\d.]+)/, "ours' fit"), settle = +grab(ev, /settle: \+\(kv\.settle \?\? ([\d.e+]+)\)/, "the 4D settle");
   const sci = (x) => { const e = Math.floor(Math.log10(x)), m = x / 10 ** e; return `${m === 1 ? "" : `${+m.toPrecision(3)} × `}10${String(e).replace("-", "⁻").replace(/\d/g, (d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d])}`; };
   const pc = (x) => `${+(100 * x).toPrecision(3)}%`;
@@ -422,7 +449,7 @@ function provenance() {
     const lines = [`### S1.${i + 1} ${s.title} (${s.date})`, "", `**Replaced:** ${s.replaced}. **By:** ${s.by}.${s.runs.length ? ` **Runs:** ${s.runs.map((r) => `\`${r}\``).join(", ")}.` : ""}`, "",
       s.rule ? `**Decision rule, fixed before the results:** ${s.rule}.` : "**Decision rule:** none was fixed in advance; the stage's results were read as they came.", ""];
     if (s.moved?.length) { lines.push("| what moved | before | after |", "|---|---|---|"); for (const e of s.moved) lines.push(`| ${e.claim} | ${e.before} | ${e.after}${mark(e)} |`); lines.push(""); }
-    if (s.held?.length) { lines.push("| what held | |", "|---|---|"); for (const e of s.held) lines.push(`| ${e.claim} | ${e.value}${mark(e)} |`); lines.push(""); }
+    if (s.held?.length) { lines.push("| what held | |", "|---|---|"); for (const e of s.held) lines.push(typeof e === "string" ? `| ${e} | |` : `| ${e.claim} | ${e.value}${mark(e)} |`); lines.push(""); }
     if (s.convention) lines.push(`**Convention introduced:** ${s.convention.claim}: ${s.convention.value}${mark(s.convention)}.${s.convention.replacedBy ? ` Replaced in S1.${P.stages.findIndex((x) => x.id === s.convention.replacedBy) + 1}.` : ""}`, "");
     return lines.join("\n"); }).join("\n");
   const all = P.stages.flatMap((s) => [...(s.moved ?? []), ...(s.held ?? []), ...(s.convention ? [s.convention] : [])]);
@@ -440,7 +467,7 @@ function references() {
     return { ...keep, ...(r.csl ?? {}), id: r.key, ...(r.doi ? { DOI: r.doi } : {}) }; });
 }
 const CSL = path.join(DRAFT, "references.json");
-const fill = (src, t) => src.replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in t)) throw new Error(`unknown token {{${k}}}`); return t[k]; });
+const fill = (src, t) => src.replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in t)) throw new Error(`unknown token {{${k}}}`); if (/NaN|undefined|Infinity/.test(String(t[k]))) throw new Error(`token {{${k}}} is ${t[k]}: its source moved`); return t[k]; });
 const sections = () => readdirSync(TEXT).filter((x) => x.endsWith(".md")).sort();
 const stamp = (name, md) => sha(md + readFileSync(path.join(here, "glossary.mjs"), "utf8") + ["windows.json", "masscheck.json", "lifetimes.json", "evolvecheck.json", "crossref.json"].map((f) => readFileSync(path.join(here, "data", f), "utf8")).join("") + readFileSync(path.join(here, "provenance.json"), "utf8") + readFileSync(path.join(here, "refs.json"), "utf8"));
 
@@ -484,7 +511,7 @@ ${body}
 const LIVE = { elements: "elements.html", galaxy: "galaxy.html" };
 const PAGE_CSS = `a.wk{color:inherit;text-decoration:underline dotted #999;text-underline-offset:3px}a.wk:hover{color:#1f6fb4;text-decoration-style:solid}
 .tcap{font-size:.92em;margin:16px 0 4px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0;max-width:100%}.table-wrap table{margin:0 auto;border-collapse:collapse}.table-wrap th,.table-wrap td{padding:3px 8px;white-space:nowrap}
-math[display="block"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+math[display="block"]{overflow-x:auto;overflow-y:hidden;max-width:100%}pre{overflow-x:auto;max-width:100%}
 .live-fig{position:relative}.live-fig img[data-live]{cursor:pointer}.live-fig .wake{position:absolute;right:8px;top:8px;font:12px system-ui,sans-serif;padding:3px 9px;border-radius:6px;border:1px solid #1f6fb4;background:#fff;color:#1f6fb4;cursor:pointer}
 .live-fig iframe{display:block;width:100%;border:1px solid #ddd;border-radius:6px;background:#fff}
 @media (max-width:640px){.p-body{font-size:15px}.table-wrap{font-size:12px}}
@@ -508,7 +535,7 @@ function assemblePaper(filled) {
   return [`<!-- Generated by papers/p2/build.mjs from text/*.md: the paper, abstract to section 6. Methods and supplement S1 are their own pages. -->`,
     `# ${TITLE2} {.p-title}`, "", "::: p-authors\nClaude · Astra · minor mobius\n:::", "", "::: p-affils\nfour.mino.mobi\n:::", "",
     "## Abstract {.unnumbered}", "", abs, "", ...PAPER.map((f, i) => sec(filled.get(f), i + 1) + "\n"),
-    "## Methods and supplement {.unnumbered}", "", "How each link of the chain is modelled, with its checks on our world, its code and what it leaves out, is [how the stars are modelled](methods.html). Every stage that changed a result, checked one or replaced a convention, with its runs and what it moved, is [supplement S1](stages.html). Where the work stands, in one page, is [the status page](status.html).", ""].join("\n");
+    "## Methods and supplement {.unnumbered}", "", "How each link of the chain is modelled, with its checks on our world, its code and what it leaves out, is [how the stars are modelled](methods.html). Every stage that changed a result, checked one or replaced a convention, with its runs and what it moved, is [supplement S1](stages.html). Where the work stands, in one page, is [the status page](status.html). What an independent auditor would reproduce, with our numbers and the tolerance we would call agreement, is [the audit sheet](audit.html).", ""].join("\n");
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const t = numbers(); mkdirSync(DRAFT, { recursive: true }); const stale = [], refs = references(), keys = new Set(refs.map((r) => r.id));

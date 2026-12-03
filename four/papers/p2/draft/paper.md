@@ -945,4 +945,4 @@ other decides what a four-dimensional planet is made of, and that is the next pa
 
 ## Methods and supplement {.unnumbered}
 
-How each link of the chain is modelled, with its checks on our world, its code and what it leaves out, is [how the stars are modelled](methods.html). Every stage that changed a result, checked one or replaced a convention, with its runs and what it moved, is [supplement S1](stages.html). Where the work stands, in one page, is [the status page](status.html).
+How each link of the chain is modelled, with its checks on our world, its code and what it leaves out, is [how the stars are modelled](methods.html). Every stage that changed a result, checked one or replaced a convention, with its runs and what it moved, is [supplement S1](stages.html). Where the work stands, in one page, is [the status page](status.html). What an independent auditor would reproduce, with our numbers and the tolerance we would call agreement, is [the audit sheet](audit.html).

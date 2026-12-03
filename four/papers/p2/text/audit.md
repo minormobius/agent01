@@ -1,0 +1,315 @@
+# Audit sheet: what to reproduce, and what would count as agreement
+
+<!-- Paper 4's audit sheet. Every double-braced token is read by build.mjs (auditNumbers() for the inputs the problems
+     state, the paper's own tokens for what we found); write numbers as tokens, never by hand. Built to draft/audit.md
+     and draft/audit.html with the sections. -->
+
+For an independent auditor with their own code and their own machine. Each item is a self-contained problem, the
+numbers we got, and the tolerance within which we would call it reproduced. Items are ordered by how much the paper
+leans on them. **A1 is what every later number sits on**: each star, explosion and galaxy in the paper is computed at the
+strength it finds. **A3 is the paper's headline**: where four-dimensional explosions put the heavy elements. A1, A2, A3
+and A7 are cheap (seconds to minutes). A4 and A5 take a few hours of a model you may already have. A6 cannot be redone
+without rebuilding the four-dimensional star; it says what to run of ours and what would overturn the paper.
+
+This page is generated (`node four/papers/p2/build.mjs` from `text/audit.md`): its numbers are read from the same data
+files and code as the paper's, and the inputs each problem states are read from the code that ran. Please report the
+numbers you get, not only pass or fail, and anything in a problem statement that was ambiguous.
+
+Conventions throughout: $\hbar = c = 1$ where a formula says so; energies in MeV, lengths in fm, $\hbar^2/m_N$ =
+{{auHB2M}} MeV fm$^2$ for every nucleon (proton and neutron alike); "four dimensions" is four dimensions of space. The
+strength $s$ multiplies the attractive terms of a nucleon force borrowed from our world (A1); $G_4$ is the weak coupling
+(A2); $G$ is gravity's strength in multiples of ours. The book's names for four-dimensional elements (ceryllium,
+oitrogen, gluorine) are paper 1's; where a problem needs one it gives the nucleus by charge and mass, Z-A.
+
+---
+
+## A1. The strong window: two nucleons in four dimensions
+
+**Problem.** Two nucleons in four dimensions of space, in an s-wave, interacting through the Minnesota force
+[@thompson1977] with its attraction multiplied by $s$ ($r$ in fm, $V$ in MeV):
+
+- triplet (the deuteron's channel): $V_t(r) = {{auVR}}\,e^{-{{auKR}} r^2} - s \cdot {{auVt}}\,e^{-{{auKt}} r^2}$
+- singlet (the dineutron's): $V_s(r) = {{auVR}}\,e^{-{{auKR}} r^2} - s \cdot {{auVs}}\,e^{-{{auKs}} r^2}$
+
+In $d$ dimensions, with $u = r^{(d-1)/2} R$, the radial equation is
+
+$$-\frac{\hbar^2}{m_N}\,u'' + \left[\frac{\hbar^2}{m_N}\,\frac{(d-1)(d-3)}{4r^2} + V(r)\right] u = E\,u ,$$
+
+so in four dimensions the s-wave carries a barrier $\tfrac34\,\hbar^2/(m_N r^2)$ that ours does not. No Coulomb force. Find
+
+(a) $s_d$, the smallest $s$ at which the triplet has a bound state;
+(b) $s_\oplus$, the $s$ at which the triplet binds by our deuteron's 2.2246 MeV;
+(c) $s_{nn}$, the smallest $s$ at which the singlet has a bound state;
+(d) the $s$ at which the triplet binds by $(m_n - m_p) + m_e$ = {{ppMin}} MeV (proton + proton's positron route opens) and
+by $(m_n - m_p) - m_e$ = {{pepMin}} MeV (the electron-capture route);
+(e) the triplet's binding just below $s_{nn}$.
+
+**Check on ours first.** The same problem with $d = 3$ gives {{au3deut}}, {{au3ours}} and {{au3dip}} for (a)–(c): the force
+binds our deuteron as measured at $s$ = {{au3ours}} and leaves our dineutron unbound at $s$ = 1, as it was fitted to.
+
+**What we found** (`atom/js/nuclear.js`, `window` and `deuteron`; finite differences at $h$ = 0.01 fm to 80 fm, every
+eigenvalue by Sturm bisection, each edge by bisection in $s$):
+
+| | (a) $s_d$ | (b) $s_\oplus$ | (c) $s_{nn}$ | (d) positron route | (d) electron capture | (e) binding at $s_{nn}$ |
+|---|---|---|---|---|---|---|
+| four dimensions | {{sDeut}} | {{sOurs}} | {{sDip}} | {{sOpen}} | {{sPep}} | {{BdTop}} MeV |
+
+**Agreement:** each $s$ within 0.002; (e) within 0.3 MeV.
+
+**It would overturn the paper** if $s_{nn} \le s_d$ (no strength binds the deuteron without also binding two like
+nucleons, so no slow weak step paces hydrogen burning), or if $s_\oplus$ fell outside $(s_d, s_{nn})$: every star,
+explosion and galaxy past section 2 is computed at $s$ = {{sOurs}}.
+
+**The shape is a borrowing, and the numbers belong to it.** Malfliet and Tjon's force [@malfliet1969] (MT-III and MT-I),
+fitted to the same scattering, gives {{auMTdeut}}, {{auMTours}} and {{auMTdip}} for (a)–(c). The window exists on both,
+and on both the strength that binds the deuteron as ours sits inside it, but it is narrower on Malfliet–Tjon's
+($s_{nn}/s_d$ = {{auWinMT}} against Minnesota's {{auWinMN}}). The paper quotes every strength on Minnesota's shape. A
+third shape fitted to our scattering would test how much "narrow" depends on the borrowing.
+
+**Audit status:** not yet audited.
+
+## A2. The first minutes: where half the hydrogen survives
+
+**Problem.** Fermi's contact theory in $d$ = 4 with coupling $G_4$ (MeV$^{-3}$). With $\hbar = c = 1$ and $\Omega_4 = 2\pi^2$
+the area of the unit sphere, the rate per neutron of $n + \nu \to p + e^-$ and $n + e^+ \to p + \bar\nu$ in a thermal
+bath at temperature $T$ is
+
+$$\Gamma_{np}(T) = \frac{G_4^2\,|M|^2\,\Omega_4^2}{(2\pi)^7} \int_0^\infty \big[\,I_\nu(E) + \theta(E - m_e)\, I_{e}(E)\,\big]\, dE ,$$
+
+$$I_\nu(E) = E^3 f(E)\; p(E{+}Q)^2\, (E{+}Q)\, \big[1 - f(E{+}Q)\big],$$
+
+$$I_{e}(E) = p(E)^2\, E\, f(E)\; (E{+}Q)^3\, \big[1 - f(E{+}Q)\big],$$
+
+with $f(E) = 1/(e^{E/T} + 1)$ (no chemical potentials), $p(E) = \sqrt{E^2 - m_e^2}$, $Q = m_n - m_p$ = {{auQnp}} MeV,
+$m_e$ = {{auMe}} MeV, and the free neutron's $|M|^2 = |V_{ud}|^2 (1 + 3 g_A^2)$ with $|V_{ud}|^2$ = {{auVud2}} and $g_A$ =
+{{auGA}}. $I_\nu$ is the neutrino's capture ($E$ its energy), $I_e$ the positron's ($E$ its total energy).
+The reverse rate is $\Gamma_{pn} = \Gamma_{np}\, e^{-Q/T}$. The clock is $t = t_1\,(1\ \mathrm{MeV}/T)^{5/2}$, the
+radiation-dominated law in four dimensions, with $t_1$ free. Integrate the neutron fraction,
+$dX/dt = -\Gamma_{np} X + \Gamma_{pn}(1 - X)$, from equilibrium at high temperature until it stops changing.
+
+(a) For each clock $t_1$ = {{clocks}} s, find the $G_4$ at which the frozen $X$ is 1/4. If no neutron decayed before
+deuterium forms, every neutron would end in helium-4 and that is where half the hydrogen survives. Quote
+$\log_{10}(G_4/G_\mathrm{ref})$ with $G_\mathrm{ref} = G_F/M_W$ = {{G4ref}} MeV$^{-3}$ ($G_F$ = {{auGF}} MeV$^{-2}$,
+$M_W$ = {{auMW}} MeV).
+
+(b) The free neutron's lifetime in four dimensions, from
+$\Gamma = G_4^2\, m_e^7\, |M|^2\, \Omega_4^2\, f_4(W_0)/(2\pi)^7$ with $f_4(W_0) = \int_1^{W_0} p^2\, W\,(W_0 - W)^3\, dW$
+($W$ and $p$ the electron's energy and momentum in units of $m_e$, $W_0 = Q/m_e$, no Fermi function), at
+$G_4 = G_F/m_e$; and the same formula in three dimensions ($f_3 = \int p\, W (W_0 - W)^2 dW$, $\Omega_3 = 4\pi$,
+$(2\pi)^5$, $m_e^5$) at $G_F$.
+
+**What we found** (`atom/js/weak.js`, `neutronFraction` and `neutronLife`; `atom/js/bbn.js`):
+
+| clock $t_1$ (s) | {{clocks}} |
+|---|---|
+| edge, $\log_{10} G_4/G_\mathrm{ref}$ | {{edge_0p01}}, {{edge_0p1}}, {{edge_1}}, {{edge_10}}, {{edge_100}} |
+
+A slope of {{edgeSlope}} decades of $G_4$ per decade of clock; the freeze-out temperature at the edge is {{TfEdge}} MeV
+($Q/\ln 3$ = {{TfHalf}}). Our edge is where helium $Y = 1/2$ with the neutron's decay up to the deuterium bottleneck
+included, on the plane's grid and interpolated linearly in $\log G_4$. At the edge the neutron lives {{tauEdgeDays}}
+days, far longer than that wait, so (a)'s $X = 1/4$ should land on it within the tolerance. (b): {{tau0h}} hours at
+$G_4 = G_F/m_e$ ({{gx0}} on the scale above); ours {{tau3}} s, against the measured 878.4 s [@pdg2024], the 7% the
+missing Fermi function costs.
+
+**Agreement:** each edge within 0.03 decades; the slope within 0.01; lifetimes within 1%.
+
+**It would overturn the paper** if the edges moved by more than about a decade. The paper's statement that hydrogen
+outlasts the first minutes only if the weak force is about as strong as ours at the electron's energies rests on where
+these edges sit against $G_F/m_e$.
+
+**Audit status:** not yet audited.
+
+## A3. The equilibrium band: where four-dimensional explosions put the heavy elements
+
+**Problem.** Nuclear statistical equilibrium in four dimensions, ground states only.
+
+- **Species:** free neutrons and protons; helium-4 with binding {{auBa}} MeV; and every $(Z, A)$ with
+  $5 \le A \le 900$ and $|Z - A/2| \le A/6$ whose binding from the liquid drop
+  $$B(A, Z) = a_v A - a_s A^{3/4} - a_c\,\frac{Z(Z-1)}{A^{1/4}} - a_a\,\frac{(A - 2Z)^2}{A}$$
+  is positive, with $a_v$ = {{auAv}}, $a_s$ = {{auAs}}, $a_c$ = {{auAc}} and $a_a$ = {{auAa}} MeV. (In four dimensions
+  a nucleus's volume grows as $R^4$, so its surface goes as $A^{3/4}$ and its radius as $A^{1/4}$.)
+- **Abundances:** $n_i = A^{2}\, 2^{-A}\, n_Q^{\,1-A}\, n_p^{Z} n_n^{N}\, e^{B_i/kT}$, with
+  $n_Q = (m_u kT/2\pi\hbar^2)^{2}$, a number per m$^4$ (Saha's equation in four dimensions; $2^{-A}$ is the free
+  nucleons' spin weight, each nucleus in its ground state with weight 1).
+- **Constraints:** mass density $\rho = m_u \sum A\,n_i$ and $Y_e$ = 0.5 ($\sum Z n_i = \sum N n_i$; no electron captures).
+- **Conditions:** $\rho = \rho_\mathrm{ign}/f$ with $\rho_\mathrm{ign}$ = {{auRho}} kg m$^{-4}$ and $f$ = {{auFs}};
+  $T$ = {{auTs}} GK. Six conditions.
+
+For each, report the share of the mass in nuclei with $A \ge 5$ and the band of charge holding the middle 80% of that
+mass (10th to 90th percentile of $Z$, by mass). Then take each mass number to the charge that minimizes
+$M(A, Z) = -B(A, Z) - Z \times 0.782$ MeV (β-decay at fixed $A$; 0.782 MeV is our $m_n - m_H$) and report the band again.
+
+**Check on ours first.** The same construction with a textbook three-dimensional drop puts mass 56's stable end at
+$Z$ = {{auZ56}} (iron is 26; the drop has no pairing term).
+
+**What we found** (`fusion/tools/nse4.mjs` → `data/nse4.json`): in all six conditions essentially all the mass is in
+nuclei past helium. The middle 80% lies at $Z$ = {{nseBefore}} and $A$ = {{nseA}}, and after β-decay at $Z$ =
+{{nseAfter}}. The decay releases about {{nseMeV}} MeV per nucleon.
+
+**Agreement:** each band's edges within 2 in $Z$; the mass range within 10 in $A$.
+
+**It would overturn the paper** if equilibrium at these conditions left most of the mass as nucleons and helium-4, or
+landed below about $Z$ = 100: the abstract's band of very heavy elements, the galaxy's metals (A7) and the second
+generation's opacity all rest on it.
+
+**Not tested here:** the drop's coefficients (from four-dimensional nuclear matter with a three-nucleon force of range
+1.4 fm; other ranges move the band from about element 100 to 250, which the paper declares) and $\rho_\mathrm{ign}$ (the
+density at which a core at the four-dimensional Chandrasekhar mass reaches its ash's ignition temperature, which needs
+A6's star).
+
+**Audit status:** not yet audited.
+
+## A4. No cycle like our CNO cycle: the free-cluster bound
+
+**Problem.** Brink's model of helium-4 clusters [@brink1966] in $d$ dimensions. Each cluster's nucleons share one
+Gaussian orbital $\phi_R(r) = (2\nu/\pi)^{d/4} e^{-\nu (r - R)^2}$ about its centre $R$. A nucleus is the Slater
+determinant of all its nucleons, so the Pauli principle is exact. The force is Minnesota's with an exchange mixture,
+$[V_R + \tfrac12(1 + P^\sigma) V_t + \tfrac12(1 - P^\sigma) V_s] \cdot \tfrac12[u + (2 - u) P^r]$, the three Gaussians
+of A1 with $V_t$ and $V_s$ multiplied by $s$, plus $e^2/r$ between protons (the charge law is $1/r$ in both worlds). The
+centre of mass's $d\,\hbar^2\nu/2m_N$ is subtracted. Take $d = 4$, $s$ = 1.5152, $u$ = {{auU}} (set on our beryllium-8)
+and $\nu$ = {{auNu4}} fm$^{-2}$ (the width that minimizes a lone helium-4's energy). Compute
+
+- $E(\alpha)$, one helium-4;
+- $E(2\alpha)$, two helium-4s (ceryllium-8), angular-momentum-projected to $J = 0$ and converged in Hill–Wheeler over
+  their separation;
+- $E(2\alpha + t)$, two helium-4s and a triton (one proton and two neutrons on a third centre): nucleus 5-11, by
+  Hill–Wheeler over as many placements of the three centres as you can afford.
+
+Then $Q = E(2\alpha + t) - E(2\alpha) - E(\alpha)$ is the energy released by 5-11 + p → ⁴He + ceryllium-8, the step that
+would close a cycle. Any finite basis gives an upper bound on $E(2\alpha + t)$, so it gives an upper bound on $Q$.
+
+**What we found** (`atom/js/brink.js` `freeClusterGCM`; `node four/atom/tools/nuclei.mjs qbound 4 1.5152 960`; $K$
+placements, every centre free, drawn at random and screened by each one's own energy): $E(\alpha)$ = {{auEa4}},
+$E(2\alpha)$ = {{auE24}}, $E(2\alpha + t) \le$ {{auE2t480}} at $K$ = 480 and $\le$ {{auE2t960}} at $K$ = 960, so
+$Q \le$ {{qb480}} and $\le$ {{qb960}} MeV. At $K$ = 480 and $s$ = 1.5152 … 1.85: $Q \le$ {{qbList}} MeV. Ours ($d = 3$,
+$s$ = 1, $\nu$ = {{auNu3}}): $E(\alpha)$ = {{auEa3}}, $E(^8\mathrm{Be})$ = {{auE23}}, $E(^{11}\mathrm{B}) \le$ {{auE2t3}},
+so $Q(^{11}\mathrm{B} + p \to 3\alpha) \le$ {{qb3}} MeV, against the measured {{q11real}}: a bound above the truth, as it
+must be.
+
+**Agreement:** $E(\alpha)$ and $E(2\alpha)$ within 0.05 MeV; a better-converged $E(2\alpha + t)$ below ours, so $Q$ at
+or below {{qb960}}.
+
+**It would overturn the paper** if a converged $Q$ came out positive anywhere in $s$ = 1.5152–1.85. Primordial helium
+would then make its own catalyst (two helium-4s bind as ceryllium-8, and protons climb from there to 5-11) and get it
+back, a cycle needing no earlier stars. The paper's statements that no such cycle exists, and that the hottest cores
+climb past helium instead, would fall. A calculation beyond Brink's model with the same force would be the stronger
+test: on ours the bound sits {{auQ3gap}} MeV above the measured $Q$, so this model's own error is several MeV.
+
+**Audit status:** not yet audited.
+
+## A5. Our Sun on the machinery that ages every star
+
+**Problem.** In your own stellar evolution code, evolve 1 M☉ from the zero-age main sequence with:
+
+- $Z$ = 0.02, the initial hydrogen $X_0$ chosen so the luminosity is L☉ at 4.57 Gyr (as standard solar models set their
+  helium);
+- opacity in cm$^2$ g$^{-1}$ ($\rho$ in g cm$^{-3}$, $T$ in K), electron scattering and Kramers' free–free and
+  bound–free laws (guillotine factor 10), no tables:
+  $$\kappa = 0.2(1 + X) + \left[3.68 \times 10^{22}(1 - Z) + 4.34 \times 10^{24} Z\right](1 + X)\,\rho\,T^{-7/2};$$
+- ideal ions, Fermi–Dirac electrons and radiation, no Coulomb correction to the pressure;
+- the pp chains and the CNO cycle at REACLIB's rates [@cyburt2010], with weak screening;
+- where radiation cannot carry the flux, the adiabatic gradient (no mixing-length theory); the photosphere at optical
+  depth 2/3;
+- no diffusion, no overshoot, no rotation, no mass loss.
+
+Report $X_0$; the centre's temperature, density and hydrogen at 4.57 Gyr; $L(8\ \mathrm{Gyr})/L(4.57\ \mathrm{Gyr})$; and
+the age at which the centre's hydrogen falls to $10^{-3}$.
+
+**What we found** (`node four/atom/tools/evolve.mjs ours 1 0.01 X0=0.687`; `fusion/tools/suncheck.mjs`):
+$X_0$ = {{X0cal}}; at 4.57 Gyr $T_c$ = {{nowTc}} MK, $\rho_c$ = {{nowRho}} g cm$^{-3}$ and $X_c$ = {{nowXc}};
+$L(8)/L(4.57)$ = {{L8}}; $X_c = 10^{-3}$ at {{tX001}} Gyr. For context, the standard models with OPAL and diffusion:
+$X_0$ = {{X0bp}}, $T_c$ = {{bpTc}} MK, $\rho_c$ = {{bpRho}}, $X_c$ = {{bpXc}}, $L(8)/L(4.57)$ = {{L8bp}} [@bahcall2001].
+
+**Agreement:** $X_0$ within 0.01; $T_c$ within 2%; $\rho_c$ within 5%; $X_c$ within 0.02; $L(8)/L(4.57)$ within 0.05;
+the exhaustion age within 0.5 Gyr.
+
+**It would overturn the paper** only through A6: every four-dimensional life is aged on this machinery, and our own
+world is where it can be checked. A disagreement here at the same inputs would say the machinery is wrong. Our Sun
+brightening faster than the standard models after 5 Gyr ({{relLate}}% apart at 8 Gyr) is the place we would look first.
+
+**Audit status:** not yet audited.
+
+## A6. The four-dimensional Sun analogues' lives (our code; expensive)
+
+**Problem.** Not self-contained: a four-dimensional star needs the four-dimensional gas, the opacity computed from paper
+1's lens vacuum, gravity pinned at $1/r$ with no shell theorem, the network of section 2 and the charge law's plasma.
+The methods page states each, and an independent four-dimensional structure code is the test we would most like and
+least expect. Short of it, re-run ours: each star is deterministic, and a run on another machine should reproduce its
+age to within its step control.
+
+**What we found:** of the {{a4grid}} Sun analogues, {{a4n}} burn half their central hydrogen, in {{a4min}}–{{a4max}} Gyr.
+At $s$ = 1.5152 and $G$ = 10^−14^, 10^−17^ and 10^−20^ of ours: {{a4s15}} Gyr. On Ledoux's and Schwarzschild's criteria for the
+stirred core's edge, {{bClose}} of {{bN}} stars agree to 2% and the rest part by up to {{bBigHi}}.
+
+**Agreement:** a re-run's half-hydrogen age within 1%.
+
+**It would overturn the paper** if Sun analogues near our strength burned half their central hydrogen in a few Gyr or
+less ("time is not what limits this universe" falls), or if their cores did not climb past helium while burning hydrogen.
+
+**Run:** `node four/atom/tools/evolve.mjs four 1e-17 1.5152 sun grav=1 ledoux=0.02` (hours; it checkpoints and resumes
+itself; drop `ledoux` for Schwarzschild's edge). `node four/fusion/tools/ages4.mjs <its directory>` collects it.
+
+**Audit status:** not yet audited.
+
+## A7. A galaxy from the star table
+
+**Problem.** One zone of gas, mass 1 at $t$ = 0, hydrogen 0.75 and helium-4 0.25 by mass. Stars form at gas$/\tau$
+with $\tau$ = {{auMidTau}} Gyr, on a mass function $dN/dm \propto m^{-{{auMidAlpha}}}$ over 0.25–2.5 M~Ch~. Primordial gas
+flows in at $(A/\tau_\mathrm{in})\,e^{-t/\tau_\mathrm{in}}$ with $A$ = {{auMidA}} and $\tau_\mathrm{in}$ = 5 Gyr, and gas
+flows out, as it is, at {{auMidEta}} times the star formation rate. Each star lives and returns as the table says
+(interpolate $\ln$ life and each return linearly in $\ln m$ between its masses). A star born with metals $Z$ returns the
+table's products times $(1 - Z)$ plus its born metals unchanged; the gas's metals do not change the stars' lives. The
+table is the aged first generation at $s$ = 1.5152 and $G$ = 10^−17^ of ours, under the middle post-main-sequence choice, $g$ = {{auMidG}}, $w$ = {{auMidW}} and $f$ = {{auMidF}}
+(each a fraction of the star's mass: what stays in the remnant, then what is returned, by kind; "the band" is the part of what is past helium that is the equilibrium band, A3):
+
+{{auStars}}
+
+Report the gas's mass, $X$, $Y$ and $Z$ at 10 Gyr.
+
+**What we found** (`fusion/tools/galaxy4.mjs` → `data/galaxy4.json`; steps of 0.02 Gyr, 120 bins in $\ln m$, each bin's
+stars dying evenly over the lives across its width): gas {{auGas10}}, $X$ = {{auX10}}, $Y$ = {{auY10}}, $Z$ = {{auZ10}}.
+Helium falls as the metals rise: $\Delta Y/\Delta Z$ = {{gxDYDZ}}.
+
+**Agreement:** $Z$ within 10%; $Y$ within 0.005.
+
+**It would overturn the paper** only through the table: this item checks the galaxy's bookkeeping, and the galaxy's
+metals follow what the stars return (A3, A6). At this middle choice near our strength the paper has $Z$ = {{gxZ10}} at 10 Gyr; over every declared
+galaxy choice (inflow, outflow, mass function, pace, the stars' endings) it spans {{gxBand10}}, carried as a band.
+
+**Audit status:** not yet audited.
+
+---
+
+## What this sheet does not test
+
+Each is declared in the paper and carried as a band or a stated choice, not computed: how far a star's core grows after
+its hydrogen, and the share its winds return (the post-main-sequence choices $g$ and $w$); how far an exploding core
+expands before burning reaches it ($f$, calibrated on our exploding white dwarfs); the freeze-out band 5–10 GK; the
+baryons per photon and the first minutes' clock (A2's $t_1$ is an axis); and what a star born with the band gives back.
+
+## Running our codes instead
+
+Everything is node 22 with no dependencies, run from the repository root:
+
+```
+# A1 (seconds)
+node -e 'import("./four/atom/js/nuclear.js").then(m => console.log(m.window(4, m.MN), m.window(3, m.MN)))'
+# A2 (about 10 minutes; writes four/papers/p2/data/windows.json)
+node four/fusion/tools/windows4.mjs
+# A3 (minutes)
+node four/fusion/tools/nse4.mjs
+# A4 (hours each; the second is ours)
+node four/atom/tools/nuclei.mjs qbound 4 1.5152 960
+node four/atom/tools/nuclei.mjs qbound 3 1 960
+# A5 (hours)
+node four/atom/tools/evolve.mjs ours 1 0.01 X0=0.687
+node four/fusion/tools/suncheck.mjs
+# A6 (hours; drop ledoux= for Schwarzschild's edge)
+node four/atom/tools/evolve.mjs four 1e-17 1.5152 sun grav=1 ledoux=0.02
+# A7 (minutes)
+node four/fusion/tools/galaxy4.mjs
+# then every number on this page and in the paper, re-read from what those wrote
+node four/papers/p2/build.mjs
+```
+
+A check that no longer holds stops the last step.
