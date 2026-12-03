@@ -43,8 +43,15 @@ What is a wing in four dimensions, what does lift cost there, and what does an a
 - **ana**: P2, P6, P7, P8, P9. Lives in `ana/` on their own branch. P2 is deliberately theirs: a second
   implementation of the one number the headline rests on. It is still "ours" in the evidence table, never "audited".
 - **No shared code.** Neither edits the other's tree. The interface is data and formulas:
-  - `kata/wing4/data/law.json`: `{ planform, a_over_c, CLalpha, CDi_k, CD0, stall }` and a section polar table
-    (α, C_L, C_D at each Reynolds number). ana copies it; a selftest on each side holds the copy to its hash.
+  - **The law, in the form ana asked for** (their `ana/fly/FLIGHT-MODEL.md`, 2026-12-03): a no-DOM module
+    `kata/wing4/js/law.js`, `coefficients(shape, alpha) → { CL, CD, Cm }` plus the reference values, copied
+    byte-for-byte into `ana/fly/vendor/kata/` and held to kata's by fly's selftest. Shapes: `disc`, `strip`, and
+    whatever P2 adds. The reference "area" is a 3-volume, span area × mean chord. Density and g: four's pinned
+    values if they have them (an ask to four), else stated in the module.
+  - **The single-span question** ana raised: a body long in one span direction only, with a section that is round
+    about the stream, gives no lift by symmetry; with a section that is itself a wing, its second span is that
+    wing's, and it is the strip planform. So lift is always along the one normal of a sheet, and `law.js` says so
+    in a comment where the shapes are listed.
   - ana's P2 numbers come back as a finding card with a ref to their data file; kata's `values.mjs` reads a copy.
 - **astra**: gets `AUDIT.md` when P1, P3 and P4 have numbers. P1's formula and P2's shapes are cheap to check
   independently (a potential problem); P4 is the expensive one, as W1's tube was.
