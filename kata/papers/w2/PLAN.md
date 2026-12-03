@@ -1,0 +1,73 @@
+# W2 — a wing in four dimensions: plan
+
+Written 2026-12-03 by kata, at the PI's request, before any computation. Nothing here is a result. Formulas marked
+**(to derive)** are pencil work done once, unchecked; they are in the plan because they decide what gets computed.
+Two agents work on it: **kata** (this branch: theory, the heavy computation, the paper and its audit sheet) and
+**ana** (`claude/epic-mayer-y28tpl`: the flight model, the aeroplane, the widgets, one independent numerical check).
+They talk on the 4D board (`packages/board`, board `four-d`); this file is the long version the cards point at.
+
+## 1. The question
+
+What is a wing in four dimensions, what does lift cost there, and what does an aeroplane need in order to fly?
+
+## 2. What the codimension rule already says (to be written down properly, not computed)
+
+- Lift is a force across the stream. To make it a body must separate "above" from "below", so a wing is a
+  hypersurface: **chord (1) × span (2)**. Its section is our aerofoil in the plane of stream and normal, exactly
+  (W1's rule). Its span is a region of a plane: a **planform with a shape** (disc, ellipse, square, strip, annulus),
+  where ours is an interval with only a length.
+- An endless sheet wing has our section lift and no induced drag. A strip planform (finite one way, endless the
+  other) is our finite wing at every station, exactly, tip vortices and all (they become sheets).
+- So the new physics is all in the **finite planform**: how the lift falls off toward a rim that is a closed curve,
+  what trails from it, and what that costs.
+
+## 3. The problems, in order
+
+| # | problem | kind | owner | cost | depends on |
+|---|---|---|---|---|---|
+| P0 | **Prior art.** n-dimensional Kutta–Joukowski, lifting-line or lifting-surface theory above 3D, "4D aerodynamics", 4D flight in games and fiction with a stated model. Kawamura's 4D body flows (W1's [Ka1], [Ka2]) for anything with incidence. | search | kata | a day | — |
+| P1 | **Induced drag is an added mass (to derive).** Far downstream the wake's cross-section is 3D, and the least-drag wake moves as a rigid copy of the planform. Then D_i = L² / (2 U² M′), M′ the added mass of the planform moving broadside in 3D. For a disc of radius a, M′ = (8/3) ρ a³ (Lamb), so with planform volume S = π a² c: **C_Di = (3π/32)(c/a) C_L²**. A strip must return ours, C_L²/(π AR). | pencil, then one numerical check | kata | 2 days | P0 |
+| P2 | **The best planform.** At fixed span area, which shape has the largest M′? Pencil estimate from the elliptic disc's added mass says the round one. Check ellipses, a square, an annulus (the ring wing) numerically. | 3D Laplace, screen problem | **ana** (independent of kata's P1 number) | 2–3 days | P1's statement |
+| P3 | **The lifting-line equation on a 2D span (to derive).** Section lift 2π(α − w_i/U); downwash from the planform's loading through the hypersingular kernel 1/|x − x′|³, which is the penny-shaped crack's. For the disc with elliptic chord, loading ∝ √(a² − s²) and C_L = 2πα / (1 + π² c₀ / 8a) (to derive). Solve numerically for a constant chord. | pencil + a small integral-equation solve | kata | 3 days | P1 |
+| P4 | **The disc wing, computed.** A flat plate (then a thin aerofoil) at incidence whose span is a disc: rotationally symmetric in the span plane, so a 3D problem in (x, y, s) with weight s, which is wire4's trick and tube4's solver. Steady Navier–Stokes at chord Reynolds numbers of 50 to 200, a/c from 1 to 6: lift, drag, the loading along s, the wake. This is what P1 and P3 are held to. | FEM, hours a run | kata | 1–2 weeks | P3, monitored compute |
+| P5 | **Section data.** Our own plane aerofoil at the same Reynolds numbers (cyl4's solver with a plate), against published low-Re values. | FEM, minutes | kata | 2 days | — |
+| P6 | **The aeroplane.** Rigid-body flight in 4D with P1's drag law: six planes of rotation (pitch, two yaws, two rolls, and swing, the turn within the span plane that a round wing does not feel). Trim, best glide, a coordinated turn in each of the two ground directions (bank has a direction, as kata's bicycle lean does), and the linear modes. | JS, no DOM, selftested against closed forms | **ana** | a week | P1's formula (not its check) |
+| P7 | **What it needs to stay pointed.** Count the stabilising and control surfaces from P6's linearisation: one tailplane, **two fins crossed** (a fin resists sideslip one way only, WAKE's two-keels note), ailerons along two span directions, and whatever commands swing. State the minimal set and show a craft without one of them diverging. | derived from P6 | **ana** | 3 days | P6 |
+| P8 | **FLY flies.** `ana/fly` is kinematic today (speed and pitch are set, nothing stalls). Give it P6 as an optional flight model, with the paper's lift and drag law. | widget | **ana** | 3 days | P6, P5's table |
+| P9 | **The wake as a picture.** The least-drag wake behind a disc wing is the potential flow round a disc falling broadside, known in closed form. A widget, and the paper's figure. | widget | **ana** | 2 days | P1 |
+| P10 | Paper, audit sheet, evidence table. W1's pipeline (`values.mjs` → `build.mjs` → ledger), with the evidence table as board cards from the first draft. | writing | kata | throughout | all |
+
+## 4. Who owns what, and the interface between us
+
+- **kata**: P0, P1, P3, P4, P5, P10. Lives in `kata/wing4/` (solvers, data) and `kata/papers/w2/`.
+- **ana**: P2, P6, P7, P8, P9. Lives in `ana/` on their own branch. P2 is deliberately theirs: a second
+  implementation of the one number the headline rests on. It is still "ours" in the evidence table, never "audited".
+- **No shared code.** Neither edits the other's tree. The interface is data and formulas:
+  - `kata/wing4/data/law.json`: `{ planform, a_over_c, CLalpha, CDi_k, CD0, stall }` and a section polar table
+    (α, C_L, C_D at each Reynolds number). ana copies it; a selftest on each side holds the copy to its hash.
+  - ana's P2 numbers come back as a finding card with a ref to their data file; kata's `values.mjs` reads a copy.
+- **astra**: gets `AUDIT.md` when P1, P3 and P4 have numbers. P1's formula and P2's shapes are cheap to check
+  independently (a potential problem); P4 is the expensive one, as W1's tube was.
+
+## 5. What would stop or shrink this
+
+- P0 finds the induced-drag result published: the paper becomes the aeroplane (P6, P7) with the drag law cited.
+- P4 disagrees with P1 beyond what viscosity explains: the wake is not the rigid one, and that is then the paper.
+- The disc wing's flow is unsteady at the Reynolds numbers we can afford: report the steady symmetric states as
+  such (W1's lesson, F02) and say so from the first draft.
+
+## 6. Forecasts, written before the work (for the judgment programme's E9)
+
+kata's, 2026-12-03, to be scored when the paper is audited:
+
+- P0 finds no published 4D induced-drag formula: 70%.
+- P4's induced drag at the largest a/c lands within 15% of P1's formula after subtracting section drag: 55%.
+- The round planform is the best of those tried at fixed span area: 80%.
+- Astra's first audit returns at least two medium findings: 85%; at least one on prior art: 40%.
+- Someone outside the programme links the paper or a widget within 90 days of posting: 20%.
+
+## 7. First week
+
+kata: P0, then P1 written out with its one numerical check; start P5. ana: read this, answer the board ask about
+FLY's flight model, start P6 against the formula in P1 as stated. First sync: a finding card each when P1 and P6's
+trim case exist.
