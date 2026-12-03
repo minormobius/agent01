@@ -13,7 +13,7 @@
 import { AuthClient } from './auth.js';
 import { attachHandleTypeahead } from './typeahead.js';
 import { shrinkImage, recorder, recordingType, clock, MAX_VOICE_MS } from './media.js';
-import { NSID, SCOPE, MEDIA_SCOPE, SPACE, SPACE_SCOPE, MANAGE_SCOPE, PUBLIC_SCOPE, rkeyOf, chapterName, rangeName, schedulePoint, milestones, discussion, expectedChapter, parseSchedule, cleanTitle, authorFrom, memberDiff } from './club.js';
+import { NSID, SCOPE, MEDIA_SCOPE, SPACE, SPACE_SCOPE, MANAGE_SCOPE, PUBLIC_SCOPE, rkeyOf, chapterName, rangeName, schedulePoint, milestones, discussion, expectedChapter, parseSchedule, cleanTitle, authorFrom, memberDiff, canSee, chapterFor } from './club.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -186,48 +186,74 @@ async function hydrateMedia() {
   hydrating++;
   try { await Promise.all([next(), next(), next()]); } finally { hydrating--; }
 }
-function noteHtml(n) {
-  const m = member(n.author);
-  return `<div class="note"><div class="meta">${m?.avatar ? `<img src="${esc(thumb(m.avatar))}" alt="">` : ''}<b>${esc(name(n.author))}</b><span>${esc(new Date(n.createdAt).toLocaleDateString([], { month: 'short', day: 'numeric' }))}</span>
-    ${me && n.author === me.did ? `<button class="del" data-uri="${esc(n.uri)}">delete</button>` : ''}</div>${n.text ? `<p>${esc(n.text)}</p>` : ''}${mediaHtml(n)}</div>`;
+// ── a note, as on Bluesky: reply and quote under it, its thread beneath ──────
+let replying = null;                    // the uri of the note being answered, if any
+const noteBy = (uri) => C.notes.find((x) => x.uri === uri);
+const clip = (t, n) => (t.length > n ? t.slice(0, n - 1) + '…' : t);
+const face = (did) => { const m = member(did); return m?.avatar ? `<img src="${esc(thumb(m.avatar))}" alt="">` : ''; };
+function quoteHtml(uri) {
+  const q = noteBy(uri);
+  if (!q) return `<div class="qt gone">a note that has been deleted</div>`;
+  if (!canSee(C.book, q, mine, me?.did)) return `<div class="qt gone">🔒 a note on ${esc(chapterName(C.book, q.chapter))}, hidden until you've read that far</div>`;
+  const extra = [q.images?.length ? `📷 ${q.images.length}` : '', q.audio ? '🎙 voice note' : ''].filter(Boolean).join(' · ');
+  return `<button type="button" class="qt" data-goto="${esc(q.uri)}"><span class="meta">${face(q.author)}<b>${esc(name(q.author))}</b>${Number.isInteger(q.chapter) ? `<span>${esc(shortName(C.book, q.chapter))}</span>` : ''}</span>${q.text ? `<span class="qtext">${esc(clip(q.text, 280))}</span>` : ''}${extra ? `<span class="qx">${esc(extra)}</span>` : ''}</button>`;
+}
+function replyBox(n) {
+  const root = n.reply && noteBy(n.reply.root) ? n.reply.root : n.uri;
+  const ch = chapterFor(noteBy(root)?.chapter, n.chapter);
+  return addHtml('r:' + n.uri, `reply to ${name(n.author)}…`, { ch: ch ?? '', root, parent: n.uri, cancel: true });
+}
+function noteHtml(n, sk = '', inThread = false) {
+  const parent = n.reply && n.reply.parent !== n.reply.root ? noteBy(n.reply.parent) : null;
+  const orphan = n.reply && !noteBy(n.reply.root);
+  const kids = C.notes.filter((x) => x.reply?.parent === n.uri).length;
+  const can = isMember() && gate === 'open';
+  const own = me && n.author === me.did;
+  const acts = `<div class="acts">${can ? `<button type="button" class="act" data-reply="${esc(n.uri)}" title="reply">💬 ${kids || ''}</button><button type="button" class="act" data-quote="${esc(n.uri)}" data-sk="${esc(sk)}" title="quote">❝ quote</button>` : kids ? `<span class="act">💬 ${kids}</span>` : ''}${own ? `<button class="del" data-uri="${esc(n.uri)}">delete</button>` : ''}</div>`;
+  const card = `<div class="note${inThread ? ' reply' : ''}" data-uri="${esc(n.uri)}">${parent ? `<div class="re">replying to ${esc(name(parent.author))}</div>` : orphan ? `<div class="re">replying to a deleted note</div>` : ''}<div class="meta">${face(n.author)}<b>${esc(name(n.author))}</b><span>${esc(new Date(n.createdAt).toLocaleDateString([], { month: 'short', day: 'numeric' }))}</span></div>${n.text ? `<p>${esc(n.text)}</p>` : ''}${mediaHtml(n)}${n.quote ? quoteHtml(n.quote) : ''}${acts}</div>`;
+  if (inThread) return card + (replying === n.uri ? replyBox(n) : '');
+  const thread = n.replies?.length || n.hiddenReplies
+    ? `<div class="replies">${(n.replies || []).map((r) => noteHtml(r, sk, true)).join('')}${n.hiddenReplies ? `<div class="quiet">🔒 ${n.hiddenReplies} more repl${n.hiddenReplies > 1 ? 'ies' : 'y'}, open at ${esc(chapterName(C.book, n.hiddenUntil))}</div>` : ''}</div>` : '';
+  return `<div class="thread">${card}${thread}${replying === n.uri ? replyBox(n) : ''}</div>`;
 }
 
 // ── drafts: a section's text, pictures and voice note survive every redraw ───
 // (moving your chapter redraws the discussion). Text also survives a sign-in
 // round trip, in sessionStorage; attachments are only ever picked after the
 // upload permission is in hand, so they never have to.
-const drafts = new Map();          // key ('' = general, else the stretch's last chapter) -> { text, images: [], audio }
-const draft = (key) => { if (!drafts.has(key)) { let text = ''; try { text = sessionStorage.getItem('club:draft:' + key) || ''; } catch { /* fine */ } drafts.set(key, { text, images: [], audio: null }); } return drafts.get(key); };
+const drafts = new Map();          // key ('' = general, a stretch's last chapter, or 'r:<uri>' for a reply) -> { text, images: [], audio, quote }
+const draft = (key) => { if (!drafts.has(key)) { let text = ''; try { text = sessionStorage.getItem('club:draft:' + key) || ''; } catch { /* fine */ } drafts.set(key, { text, images: [], audio: null, quote: null }); } return drafts.get(key); };
 function attachHtml(d) {
   const ims = d.images.map((im, k) => `<span class="att"><img src="${esc(im.url)}" alt=""><input data-alt="${k}" maxlength="2000" placeholder="describe it" value="${esc(im.alt)}"><button type="button" class="x" data-rmimg="${k}" aria-label="remove picture">×</button></span>`).join('');
   const au = d.audio ? `<span class="att aud"><audio controls src="${esc(d.audio.url)}"></audio><span>${esc(clock(d.audio.durationMs))}</span><button type="button" class="x" data-rmaud aria-label="remove voice note">×</button></span>` : '';
-  return ims + au;
+  const qt = d.quote ? `<span class="att qatt">${quoteHtml(d.quote)}<button type="button" class="x" data-rmq aria-label="remove quote">×</button></span>` : '';
+  return qt + ims + au;
 }
 const canRecord = () => recordingType() !== null;
-function addHtml(key, label) {
+function addHtml(key, label, { ch = key, root = '', parent = '', cancel = false } = {}) {
   if (!isMember()) return '';
   const d = draft(String(key));
-  return `<form class="add" data-ch="${key}"><textarea maxlength="3000" placeholder="${esc(label)}">${esc(d.text)}</textarea>
+  return `<form class="add${root ? ' replybox' : ''}" data-key="${esc(key)}" data-ch="${esc(ch)}"${root ? ` data-root="${esc(root)}" data-parent="${esc(parent)}"` : ''}><textarea maxlength="3000" placeholder="${esc(label)}">${esc(d.text)}</textarea>
     <div class="atts">${attachHtml(d)}</div>
     <div class="tools"><button type="button" class="ghost" data-pick ${d.images.length >= 4 ? 'disabled' : ''} title="add pictures (up to 4)">📷</button><input type="file" accept="image/*" multiple hidden>
     ${canRecord() ? `<button type="button" class="ghost rec" data-rec ${d.audio ? 'disabled' : ''} title="record a voice note (up to ${MAX_VOICE_MS / 60000} min)">🎙</button>` : ''}<span class="rect"></span>
-    <button class="post">post</button></div></form>`;
+    ${cancel ? '<button type="button" class="ghost" data-cancel>cancel</button>' : ''}<button class="post">${root ? 'reply' : 'post'}</button></div></form>`;
 }
 
 function drawTalk() {
   const B = C.book, D = discussion(B, C.notes, mine, me?.did);
   const { next } = schedulePoint(B.schedule, today());
-  const parts = [`<h2>discussion</h2>`, `<section class="ms" data-k="general"><header><span class="n">General</span><span class="d">not tied to a chapter</span></header><div class="body">${D.general.map(noteHtml).join('')}${addHtml('', 'anything not tied to a chapter…')}</div></section>`];
+  const parts = [`<h2>discussion</h2>`, `<section class="ms" data-k="general"><header><span class="n">General</span><span class="d">not tied to a chapter</span></header><div class="body">${D.general.map((n) => noteHtml(n, '')).join('')}${addHtml('', 'anything not tied to a chapter…')}</div></section>`];
   for (const s of D.sections) {
     const current = next && s.by === next.by;
     const show = s.open && (open.has(s.i) || current || s.notes.length);
     const due = s.by ? `due ${day(s.by, true)}` : 'unscheduled';
     if (!s.open) {
-      const mineIn = s.notes.length ? `<div class="body">${s.notes.map(noteHtml).join('')}</div>` : '';
+      const mineIn = s.notes.length ? `<div class="body">${s.notes.map((n) => noteHtml(n, String(s.end))).join('')}</div>` : '';
       parts.push(`<section class="ms locked${current ? ' current' : ''}"><header><span class="n">${esc(s.name)}</span><span class="d">${esc(due)}</span></header><div class="lockmsg">🔒 ${s.locked ? `${s.locked} note${s.locked > 1 ? 's' : ''} · ` : ''}opens when you've read through ${esc(chapterName(B, s.end))}</div>${mineIn}</section>`);
       continue;
     }
-    parts.push(`<section class="ms${current ? ' current' : ''}" data-k="${s.i}"><header data-toggle="${s.i}"><span class="n">${esc(s.name)}</span><span class="d">${esc(due)} · ${s.notes.length} note${s.notes.length === 1 ? '' : 's'}</span></header>${show ? `<div class="body">${s.notes.map(noteHtml).join('') || '<p class="quiet">No notes yet.</p>'}${addHtml(s.end, `on ${s.name}…`)}</div>` : ''}</section>`);
+    parts.push(`<section class="ms${current ? ' current' : ''}" data-k="${s.i}"><header data-toggle="${s.i}"><span class="n">${esc(s.name)}</span><span class="d">${esc(due)} · ${s.notes.length} note${s.notes.length === 1 ? '' : 's'}</span></header>${show ? `<div class="body">${s.notes.map((n) => noteHtml(n, String(s.end))).join('') || '<p class="quiet">No notes yet.</p>'}${addHtml(s.end, `on ${s.name}…`)}</div>` : ''}</section>`);
   }
   $('talk').innerHTML = parts.join('');
   if (gate === 'open') hydrateMedia();
@@ -370,6 +396,14 @@ $('road').addEventListener('keydown', (e) => {
 $('talk').addEventListener('click', async (e) => {
   const tg = e.target.closest('[data-toggle]');
   if (tg) { const i = +tg.dataset.toggle; if (open.has(i)) open.delete(i); else open.add(i); drawTalk(); return; }
+  const rb = e.target.closest('[data-reply]');
+  if (rb) { replying = replying === rb.dataset.reply ? null : rb.dataset.reply; drawTalk(); focusForm('r:' + rb.dataset.reply); return; }
+  const qb = e.target.closest('[data-quote]');
+  if (qb) { draft(qb.dataset.sk).quote = qb.dataset.quote; replying = null; drawTalk(); focusForm(qb.dataset.sk); return; }
+  if (e.target.closest('[data-cancel]')) { replying = null; drawTalk(); return; }
+  if (e.target.closest('[data-rmq]')) { const f = e.target.closest('.add'); draft(f.dataset.key).quote = null; redrawAtts(f); return; }
+  const go = e.target.closest('[data-goto]');
+  if (go) { const el = document.querySelector(`.note[data-uri="${CSS.escape(go.dataset.goto)}"]`); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('lit'); setTimeout(() => el.classList.remove('lit'), 1600); } return; }
   const b = e.target.closest('.del');
   if (!b || !(await canPost())) return;
   if (!confirm('Delete this note from your repo?')) return;
@@ -379,16 +413,20 @@ $('talk').addEventListener('click', async (e) => {
     drawTalk();
   } catch (err) { flash(`couldn't delete: ${err.message}`, true); }
 });
+function focusForm(key) {
+  const f = document.querySelector(`form.add[data-key="${CSS.escape(String(key))}"]`);
+  if (f) { f.scrollIntoView({ behavior: 'smooth', block: 'center' }); f.querySelector('textarea').focus({ preventScroll: true }); }
+}
 $('talk').addEventListener('input', (e) => {
   const f = e.target.closest('.add'); if (!f) return;
-  const d = draft(f.dataset.ch);
-  if (e.target.matches('textarea')) { d.text = e.target.value; try { sessionStorage.setItem('club:draft:' + f.dataset.ch, d.text); } catch { /* fine */ } }
+  const d = draft(f.dataset.key);
+  if (e.target.matches('textarea')) { d.text = e.target.value; try { sessionStorage.setItem('club:draft:' + f.dataset.key, d.text); } catch { /* fine */ } }
   if (e.target.dataset.alt !== undefined) d.images[+e.target.dataset.alt].alt = e.target.value;
 });
-const redrawAtts = (f) => { const d = draft(f.dataset.ch); f.querySelector('.atts').innerHTML = attachHtml(d); f.querySelector('[data-pick]').disabled = d.images.length >= 4; const r = f.querySelector('[data-rec]'); if (r) r.disabled = !!d.audio; };
+const redrawAtts = (f) => { const d = draft(f.dataset.key); f.querySelector('.atts').innerHTML = attachHtml(d); f.querySelector('[data-pick]').disabled = d.images.length >= 4; const r = f.querySelector('[data-rec]'); if (r) r.disabled = !!d.audio; };
 $('talk').addEventListener('change', async (e) => {
   const f = e.target.closest('.add'); if (!f || e.target.type !== 'file') return;
-  const d = draft(f.dataset.ch);
+  const d = draft(f.dataset.key);
   for (const file of [...e.target.files].slice(0, 4 - d.images.length)) {
     try { const s = await shrinkImage(file); d.images.push({ ...s, url: URL.createObjectURL(s.blob), alt: '' }); }
     catch (err) { flash(err.message, true); }
@@ -399,7 +437,7 @@ $('talk').addEventListener('change', async (e) => {
 let rec = null;
 $('talk').addEventListener('click', async (e) => {
   const f = e.target.closest('.add'); if (!f) return;
-  const d = draft(f.dataset.ch);
+  const d = draft(f.dataset.key);
   if (e.target.closest('[data-pick]')) { if (await mediaAllowed()) f.querySelector('input[type=file]').click(); return; }
   if (e.target.closest('[data-rmimg]')) { const k = +e.target.closest('[data-rmimg]').dataset.rmimg; URL.revokeObjectURL(d.images[k].url); d.images.splice(k, 1); redrawAtts(f); return; }
   if (e.target.closest('[data-rmaud]')) { URL.revokeObjectURL(d.audio.url); d.audio = null; redrawAtts(f); return; }
@@ -423,17 +461,21 @@ $('talk').addEventListener('submit', async (e) => {
   const f = e.target.closest('.add');
   if (!f) return;
   e.preventDefault();
-  const d = draft(f.dataset.ch);
+  const d = draft(f.dataset.key);
   const text = f.querySelector('textarea').value.trim();
   const media = d.images.length > 0 || !!d.audio;
-  if (!text && !media) return;
+  if (!text && !media && !d.quote) return;
   if (d.images.some((im) => !im.alt.trim()) && !confirm('Some pictures have no description. Post anyway?')) return;
   if (!(await canPost(media))) return;
   const btn = f.querySelector('.post');
   btn.disabled = true;
   try {
     const rec = { $type: NSID.note, book: C.book.uri, text, createdAt: new Date().toISOString() };
-    if (f.dataset.ch) rec.chapter = parseInt(f.dataset.ch, 10);
+    // filed at the latest of where it is posted, its thread, and what it quotes: never a spoiler
+    const ch = chapterFor(f.dataset.ch ? parseInt(f.dataset.ch, 10) : undefined, d.quote ? noteBy(d.quote)?.chapter : undefined);
+    if (ch !== undefined) rec.chapter = ch;
+    if (f.dataset.root) rec.reply = { root: { uri: f.dataset.root }, parent: { uri: f.dataset.parent } };
+    if (d.quote) rec.quote = { uri: d.quote };
     const local = {};                                   // show what we just sent without waiting on the PDS
     if (d.images.length) {
       btn.textContent = 'uploading…';
@@ -453,9 +495,11 @@ $('talk').addEventListener('submit', async (e) => {
     const r = await spaceWrite('createRecord', NSID.note, rec);
     C.notes.push({ uri: r.uri, author: me.did, chapter: rec.chapter ?? null, text, createdAt: rec.createdAt, local,
       images: (rec.images || []).map((i) => ({ cid: i.image.ref.$link, alt: i.alt, w: i.aspectRatio.width, h: i.aspectRatio.height })),
-      audio: rec.audio ? { cid: rec.audio.blob.ref.$link, durationMs: rec.audio.durationMs } : null });
+      audio: rec.audio ? { cid: rec.audio.blob.ref.$link, durationMs: rec.audio.durationMs } : null,
+      reply: rec.reply ? { root: rec.reply.root.uri, parent: rec.reply.parent.uri } : null, quote: rec.quote?.uri || null });
+    if (f.dataset.root) replying = null;
     if (rec.chapter) open.add(milestones(C.book).find((m) => rec.chapter >= m.start && rec.chapter <= m.end)?.i);
-    drafts.delete(f.dataset.ch); try { sessionStorage.removeItem('club:draft:' + f.dataset.ch); } catch { /* fine */ }
+    drafts.delete(f.dataset.key); try { sessionStorage.removeItem('club:draft:' + f.dataset.key); } catch { /* fine */ }
     drawTalk();
     flash('posted');
   } catch (err) { flash(`couldn't post: ${err.message}`, true); btn.disabled = false; btn.textContent = 'post'; }

@@ -91,6 +91,10 @@ export function validNote(r) {
   if ((r.text || '').length > 3000) return false;
   if (r.images !== undefined && !(Array.isArray(r.images) && r.images.length <= 4 && r.images.every((i) => i && isBlob(i.image, 'image', 2000000) && typeof i.alt === 'string' && i.alt.length <= 2000))) return false;
   if (r.audio !== undefined && !(r.audio && isBlob(r.audio.blob, 'audio', 5000000) && Number.isInteger(r.audio.durationMs) && r.audio.durationMs >= 0 && r.audio.durationMs <= 600000)) return false;
+  // threads and quotes, in app.bsky.feed.post's shape: reply.{root,parent}.uri, and the quoted note's uri
+  const ref = (x) => !!x && typeof x.uri === 'string' && x.uri.length <= 512 && x.uri.startsWith('at:');
+  if (r.reply !== undefined && !(r.reply && ref(r.reply.root) && ref(r.reply.parent))) return false;
+  if (r.quote !== undefined && !ref(r.quote)) return false;
   return !!((r.text || '').trim() || r.images?.length || r.audio);   // a note says something
 }
 
@@ -147,6 +151,8 @@ export function assemble({ members, books = [], progress = [], notes = [] }) {
       // media stays on the author's PDS; the page fetches it from there by CID
       images: (n.value.images || []).map((i) => ({ cid: blobCid(i.image), mime: i.image.mimeType, alt: i.alt, w: i.aspectRatio?.width || null, h: i.aspectRatio?.height || null })),
       audio: n.value.audio ? { cid: blobCid(n.value.audio.blob), mime: n.value.audio.blob.mimeType, durationMs: n.value.audio.durationMs } : null,
+      reply: n.value.reply ? { root: n.value.reply.root.uri, parent: n.value.reply.parent.uri } : null,
+      quote: n.value.quote?.uri || null,
     }));
   return { book, progress: [...latest.values()], notes: ns };
 }
@@ -266,13 +272,47 @@ export function discussion(book, notes, mine, me = null) {
   const ms = milestones(book);
   const general = [], sections = ms.map((m) => ({ ...m, name: rangeName(book, m.start, m.end), open: mine >= m.end, notes: [], locked: 0 }));
   const byTime = (a, b) => String(a.createdAt).localeCompare(String(b.createdAt));
+  const byUri = new Map(notes.map((n) => [n.uri, n]));
+  // A reply files under its root; one whose root is gone stands on its own.
+  const rootOf = (n) => (n.reply && n.reply.root !== n.uri && byUri.has(n.reply.root) ? n.reply.root : null);
+  const threads = new Map();
+  for (const n of notes) { const r = rootOf(n); if (r) { if (!threads.has(r)) threads.set(r, []); threads.get(r).push(n); } }
+  const withThread = (t) => {
+    const all = (threads.get(t.uri) || []).sort(byTime);
+    const seen = all.filter((n) => canSee(book, n, mine, me));
+    const hidden = all.filter((n) => !seen.includes(n));
+    return { ...t, replies: seen, hiddenReplies: hidden.length, hiddenUntil: hidden.length ? Math.min(...hidden.map((n) => sectionEnd(book, n.chapter))) : null };
+  };
   for (const n of [...notes].sort(byTime)) {
-    if (!Number.isInteger(n.chapter)) { general.push(n); continue; }
+    if (rootOf(n)) continue;
+    if (!Number.isInteger(n.chapter)) { general.push(withThread(n)); continue; }
     const s = sections.find((x) => n.chapter >= x.start && n.chapter <= x.end);
     if (!s) continue;
-    if (s.open || (me && n.author === me)) s.notes.push(n); else s.locked++;
+    if (s.open || (me && n.author === me)) s.notes.push(withThread(n)); else s.locked++;
   }
   return { general, sections };
+}
+
+/** The last chapter of the stretch holding `chapter`: what a reader must reach to see it. */
+export function sectionEnd(book, chapter) {
+  if (!Number.isInteger(chapter)) return 0;
+  return milestones(book).find((m) => chapter >= m.start && chapter <= m.end)?.end ?? chapter;
+}
+
+/** May this reader see this note without being spoiled? Their own always; general talk always. */
+export function canSee(book, n, mine, me = null) {
+  return !!n && ((me && n.author === me) || !Number.isInteger(n.chapter) || mine >= sectionEnd(book, n.chapter));
+}
+
+/**
+ * The chapter a new note is filed at: the latest of where it is posted, the
+ * thread it answers, and the note it quotes. So a reply or a quote never lands
+ * earlier than anything it carries, and can never spoil a reader who sees it.
+ * Undefined when none is tied to a chapter (general talk).
+ */
+export function chapterFor(...chapters) {
+  const c = chapters.filter(Number.isInteger);
+  return c.length ? Math.max(...c) : undefined;
 }
 
 /** Where the schedule says a reader should be on `today` (YYYY-MM-DD), as a

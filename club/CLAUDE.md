@@ -112,7 +112,7 @@ through the space, reporting `runtime: Cloudflare-Workers`.
 |---|---|---|---|
 | `com.minomobi.club.book` | the host only (others' are ignored) | tid | title, author, chapter count; optional `chapterLabels` ("Nightside 1" … "Lake 13", for a book in parts numbered across the whole) and `schedule` (`[{chapter, by: YYYY-MM-DD}]`) |
 | `com.minomobi.club.progress` | each member | **the book's rkey** (one per member per book; moving the slider replaces it) | book URI (an `at:space/…` URI), chapter, updatedAt |
-| `com.minomobi.club.note` | each member | tid | book URI, chapter (omitted = general talk), text; optional `images` (≤ 4 blobs with alt text and aspect ratio) and `audio` (a voice note blob + `durationMs`). A note needs text or an attachment |
+| `com.minomobi.club.note` | each member | tid | book URI, chapter (omitted = general talk), text; optional `images` (≤ 4 blobs with alt text and aspect ratio), `audio` (a voice note blob + `durationMs`), `reply` (`{root, parent}` each `{uri}`, as on `app.bsky.feed.post`) and `quote` (`{uri}` of another note). A note needs text, an attachment or a quote |
 
 The current book is the host's newest valid `book` record.
 
@@ -143,6 +143,30 @@ that exact text is the selftest's fixture.
 - **Where you are** is one `progress` record per member per book (rkey = the book's rkey). Every change overwrites it, 0.7 s after the last tap, so a run of taps is one write. Nothing locks: the latest value wins, and the PDS keeps only the current one (each change does go out on the firehose).
 - **Discussion by milestone.** `milestones()` cuts the book into the stretches between deadlines; chapters past the last deadline form an undated final stretch. `discussion()` files each note into the stretch containing its chapter. A stretch **opens once you've read through its last chapter**, so nothing in it can spoil what you haven't read. Locked stretches show only a count, your own notes always show, and General is for notes with no chapter. Posting into a stretch writes `chapter = the stretch's last chapter`.
 - **Header.** A small title, and the avatar top-right when signed in (a tap opens sign-out). Signed out, it shows a handle box with typeahead: `typeahead.js`, a synced copy of `packages/oauth-client/typeahead.js`, pointed at `public.api.bsky.app`.
+
+## Replies and quotes (2026-12-03)
+
+Notes thread the way Bluesky posts do, because it should feel familiar: each
+note has 💬 reply and ❝ quote. Replies show indented under the thread's
+first note, with "replying to X" when they answer a reply. A quote embeds the
+quoted note as a card; tapping it scrolls to the original.
+
+**Never a spoiler, and that took two rules:**
+- **Filing.** A reply or quote is filed at the latest chapter of where it is
+  posted, its thread, and what it quotes (`chapterFor`). Quoting a
+  chapter-20 note from the chapter-3 stretch files the new note at 20.
+- **Gating each part.** A reply files under its root's stretch, so each one is
+  gated on its own (`canSee`). One from a later chapter shows as "🔒 1 more
+  reply, open at chapter 26", and an embedded quote the reader can't see yet
+  says which chapter it is on, never what it says. A reply whose root was
+  deleted stands alone, marked "replying to a deleted note".
+
+Pure in `club.js` (`discussion` threads, `canSee`, `chapterFor`,
+`sectionEnd`), gated by the selftest. Checked in Chromium against the fake space:
+- a reply, a quote, and a quote of a chapter-20 note were written with the
+  right fields;
+- a member at chapter 3 saw the thread and the quote, and the planted
+  chapter-20 reply's text appeared nowhere on their page.
 
 ## Pictures and voice notes (2026-12-02)
 

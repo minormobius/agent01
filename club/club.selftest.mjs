@@ -2,10 +2,11 @@
 // The roster, assembling the club from members' records, the spoiler gate, the
 // record shapes, the lexicons, and the sign-in scope.
 import { readFileSync, readdirSync } from 'node:fs';
-import { CLUB, NSID, SCOPE, roster, pdsOf, gate, standings, assemble, rkeyOf, validBook, validProgress, validNote, parseSchedule, schedulePoint, chapterName, cleanTitle, authorFrom, milestones, rangeName, discussion, expectedChapter, SPACE, SPACE_SCOPE, MANAGE_SCOPE, PUBLIC_SCOPE, memberDiff } from './club.js';
+import { CLUB, NSID, SCOPE, roster, pdsOf, gate, standings, assemble, rkeyOf, validBook, validProgress, validNote, parseSchedule, schedulePoint, chapterName, cleanTitle, authorFrom, milestones, rangeName, discussion, expectedChapter, SPACE, SPACE_SCOPE, MANAGE_SCOPE, PUBLIC_SCOPE, memberDiff, canSee, chapterFor, sectionEnd } from './club.js';
 
 let fails = 0, passes = 0;
 const ok = (c, m) => { if (c) passes++; else { fails++; console.error('✗ ' + m); } };
+const eq = (a, b, m) => ok(JSON.stringify(a) === JSON.stringify(b), `${m} (got ${JSON.stringify(a)})`);
 const here = new URL('.', import.meta.url).pathname;
 
 // roster: the host is a member though not on the list, first and once
@@ -155,6 +156,37 @@ ok(!validNote({ book: 'at://x', audio: { blob: { ...AUD, mimeType: 'image/png' }
 const withMedia = assemble({ members: [H, A], books, notes: [{ did: A, uri: `at://${A}/${NSID.note}/m`, value: { book: cur, chapter: 2, text: '', images: [{ image: IMG, alt: 'map', aspectRatio: { width: 4, height: 3 } }], audio: { blob: AUD, durationMs: 9000 }, createdAt: now } }] });
 const mn = withMedia.notes[0];
 ok(mn && mn.images[0].cid === 'bafkreiimage' && mn.images[0].alt === 'map' && mn.images[0].w === 4 && mn.audio.cid === 'bafkreiaudio' && mn.audio.mime === 'audio/webm' && mn.audio.durationMs === 9000, 'pictures and voice notes reach the page as CIDs on the author\'s PDS');
+
+// threads and quotes: Bluesky's shape, and never a spoiler
+{
+  const B = { chapters: 26, schedule: [{ chapter: 3, by: '2026-12-11' }, { chapter: 7, by: '2026-12-18' }, { chapter: 26, by: '2027-01-29' }] };
+  const base = { book: 'at:space/x/book/1', createdAt: '2026-12-03T00:00:00Z', text: 'hi' };
+  const ref = (uri) => ({ uri });
+  ok(validNote({ ...base, reply: { root: ref('at:space/a'), parent: ref('at:space/b') }, quote: ref('at:space/c') }), 'a note may reply and quote');
+  ok(!validNote({ ...base, reply: { root: ref('at:space/a') } }), 'a reply needs both root and parent');
+  ok(!validNote({ ...base, quote: { uri: 'https://evil' } }), 'a quote must point at an at: URI');
+  eq(chapterFor(3, undefined, 20), 20, 'a reply quoting chapter 20 is filed at 20');
+  eq(chapterFor(undefined, undefined), undefined, 'general talk stays general');
+  eq(sectionEnd(B, 5), 7, 'chapter 5 opens with the stretch ending at 7');
+  const N = (o) => ({ author: 'did:plc:a', text: 't', createdAt: '2026-12-03T00:00:0' + (o.t || 0) + 'Z', chapter: null, reply: null, quote: null, ...o });
+  const root = N({ uri: 'r', chapter: 3, t: 1 });
+  const safe = N({ uri: 's', chapter: 3, t: 2, reply: { root: 'r', parent: 'r' } });
+  const deep = N({ uri: 'd', chapter: 20, t: 3, reply: { root: 'r', parent: 's' } });
+  const orphan = N({ uri: 'o', chapter: 3, t: 4, reply: { root: 'gone', parent: 'gone' } });
+  const D = discussion(B, [deep, orphan, safe, root], 3, 'did:plc:me');
+  const s1 = D.sections[0];
+  eq(s1.notes.map((n) => n.uri), ['r', 'o'], 'replies file under their root; a reply whose root is gone stands alone');
+  eq(s1.notes[0].replies.map((n) => n.uri), ['s'], 'a reader at chapter 3 sees the safe reply');
+  eq([s1.notes[0].hiddenReplies, s1.notes[0].hiddenUntil], [1, 26], 'and the chapter-20 reply is held back, saying until when');
+  eq(discussion(B, [deep, safe, root], 26, null).sections[0].notes[0].replies.length, 2, 'past chapter 26 the whole thread shows');
+  ok(discussion(B, [deep, root], 3, 'did:plc:a').sections[0].notes[0].replies.length === 1, 'your own reply always shows to you');
+  ok(canSee(B, N({ chapter: null }), 0) && !canSee(B, N({ chapter: 5 }), 3) && canSee(B, N({ chapter: 5 }), 7), 'canSee gates a quoted note by its stretch');
+  const asm = assemble({ members: ['did:plc:a'], books: [{ uri: 'at:space/x/book/1', value: { title: 'T', author: 'A', chapters: 26, createdAt: '2026-12-01T00:00:00Z' } }],
+    notes: [{ did: 'did:plc:a', uri: 'n1', value: { ...base, reply: { root: ref('at:space/r'), parent: ref('at:space/p') }, quote: ref('at:space/q') } }] });
+  eq([asm.notes[0].reply, asm.notes[0].quote], [{ root: 'at:space/r', parent: 'at:space/p' }, 'at:space/q'], 'assemble carries reply and quote as URIs');
+  const noteLex = lex.find((l) => l.id === NSID.note);
+  ok(noteLex.defs.main.record.properties.reply && noteLex.defs.main.record.properties.quote, 'the note lexicon declares reply and quote');
+}
 
 // the space follows the list: add who joined, remove who left, never the host
 {

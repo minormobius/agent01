@@ -46,9 +46,20 @@
             "type": "ref",
             "ref": "#audio",
             "description": "A voice note, uploaded to the author's PDS."
+          },
+          "reply": {
+            "type": "ref",
+            "ref": "#replyRef",
+            "description": "Set when this note answers another, as on app.bsky.feed.post: the thread's first note and the note answered."
+          },
+          "quote": {
+            "type": "ref",
+            "ref": "#noteRef",
+            "description": "Another club note this one quotes."
           }
         }
-      }
+      },
+      "description": ""
     },
     "image": {
       "type": "object",
@@ -107,6 +118,40 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 600000
+        }
+      }
+    },
+    "replyRef": {
+      "type": "object",
+      "required": [
+        "root",
+        "parent"
+      ],
+      "properties": {
+        "root": {
+          "type": "ref",
+          "ref": "#noteRef"
+        },
+        "parent": {
+          "type": "ref",
+          "ref": "#noteRef"
+        }
+      }
+    },
+    "noteRef": {
+      "type": "object",
+      "required": [
+        "uri"
+      ],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "maxLength": 512,
+          "description": "The note's URI (an at:space/\u2026 URI inside the club's space)."
+        },
+        "cid": {
+          "type": "string",
+          "format": "cid"
         }
       }
     }

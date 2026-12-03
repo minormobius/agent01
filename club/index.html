@@ -101,6 +101,21 @@ h2 { font: 600 .68rem var(--mono); letter-spacing: .12em; text-transform: upperc
 .note .meta { font: .66rem var(--mono); color: var(--muted); display: flex; gap: .4rem; align-items: center; }
 .note .meta img { width: 16px; height: 16px; border-radius: 50%; }
 .note p { margin: .15rem 0 0; white-space: pre-wrap; }
+.acts { display: flex; gap: .9rem; align-items: center; margin-top: .25rem; }
+.act { background: none; border: 0; padding: .1rem 0; color: var(--muted); font: .7rem var(--mono); cursor: pointer; }
+.act:hover { color: var(--ink); }
+.replies { margin-left: .55rem; padding-left: .75rem; border-left: 2px solid var(--rule-2); }
+.note.reply { border-top: 0; padding: .35rem 0; }
+.note .re { font: .62rem var(--mono); color: var(--muted); margin-bottom: .1rem; }
+.note.lit { background: var(--ink-soft); border-radius: 5px; transition: background .4s; }
+.qt { display: block; width: 100%; text-align: left; margin: .35rem 0 .1rem; padding: .4rem .55rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; cursor: pointer; }
+.qt .meta { margin-bottom: .1rem; }
+.qt .qtext { display: block; font-size: .9em; white-space: pre-wrap; }
+.qt .qx { display: block; font: .64rem var(--mono); color: var(--muted); margin-top: .15rem; }
+.qt.gone { font: .7rem var(--mono); color: var(--muted); cursor: default; }
+.att.qatt { display: flex; width: 100%; align-items: flex-start; gap: .3rem; }
+.att.qatt .qt { margin: 0; }
+.replybox { margin: .2rem 0 .5rem .55rem; padding-left: .75rem; border-left: 2px solid var(--ink-soft); }
 .note .del { margin-left: auto; background: none; border: 0; color: var(--muted); padding: 0; font: .62rem var(--mono); text-decoration: underline; }
 .add { display: grid; gap: .35rem; margin-top: .45rem; }
 .add textarea { width: 100%; resize: vertical; font: .95rem/1.45 var(--serif); min-height: 2.6rem; }
