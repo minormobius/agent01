@@ -10,6 +10,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { mkdirSync, writeFileSync, utimesSync } from 'node:fs';
 import { census, verdict } from './census.mjs';
 import { decodeCbor, readVarint, parseCar, readRepo } from './car.mjs';
@@ -19,7 +20,7 @@ import { distil, provenanceMode, redact, isRecoveryPrompt } from './capture-sess
 import { ingest } from './ingest-prompts.mjs';
 import { remoteBranches, inboxOnBranch, branchesWithInbox, readInbox } from './branch-corpus.mjs';
 import { rowsFrom } from './collect-branches.mjs';
-import { sessionRecord, CONFIG } from './ship-session.mjs';
+import { sessionRecord, CONFIG, newestTranscript } from './ship-session.mjs';
 import { verdict as shipVerdict } from './ship-check.mjs';
 
 const ROWS = [
@@ -507,6 +508,16 @@ console.log('\nship-session record');
   check('tool output never reaches the record', JSON.stringify(rec).includes('SECRET FILE CONTENTS'), false);
   check('a session with no principal turn ships nothing', sessionRecord({ session_id: 's2' }, [lines[3]]), null);
   check('the corpus repo is not the public source repo', CONFIG.repo !== CONFIG.source, true);
+}
+
+{
+  const root = join(tmpdir(), `ship-now-${process.pid}`);
+  mkdirSync(join(root, 'a'), { recursive: true }); mkdirSync(join(root, 'b'), { recursive: true });
+  writeFileSync(join(root, 'a', 'old.jsonl'), '{}'); writeFileSync(join(root, 'b', 'new.jsonl'), '{}'); writeFileSync(join(root, 'b', 'x.txt'), '');
+  utimesSync(join(root, 'a', 'old.jsonl'), 1, 1);
+  check('--now ships the newest transcript', newestTranscript(root)?.session_id, 'new');
+  check('--now with no transcripts ships nothing', newestTranscript(join(root, 'none')), null);
+  rmSync(root, { recursive: true, force: true });
 }
 
 console.log('\nship-check (loud fail)');

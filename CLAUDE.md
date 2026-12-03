@@ -90,6 +90,12 @@ do it; you do not need to do anything but the first step below:
 that it was refused, and carry on. Attaching it later in the session
 is fine, because every ship rewrites the whole session's file.
 
+**Hooks can stop running, and then nothing says so.** In one session (2026-11-28 to 12-03) every
+hook went quiet after the first turn: no prompt logged, no ship, no warning. If
+`packages/homunculus/log/prompts.jsonl` hasn't grown since the principal's last message, the hooks
+aren't running; ship by hand with `node packages/homunculus/ship-session.mjs --now`, which ships the
+newest transcript and prints `shipped` or `NOT SHIPPED` (exit 1).
+
 **agent01 is public and must never carry a transcript.** The shipper only writes to its own
 clone at `~/.cache/homunculus-corpus`, outside this repo. Don't copy transcripts into the
 working tree. `HOMUNCULUS_SHIP=0` in the environment turns shipping off for a session.
