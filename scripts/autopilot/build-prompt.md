@@ -33,9 +33,9 @@ _Regenerated 2026-12-03 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-12-03, 100 members / 317 posts):
+**Neighborhood spark** (bisk 2026-12-03, 100 members / 329 posts):
 - Mood: Fair 🌤 (trust)
-- Distinctive words: anthropic, forums, btw
+- Distinctive words: anthropic, cryptography, idk
 - Top post: "cloudflare ceo and plausibly the most credible person on earth for this specific subject rotate your ciphers asap" — @segyges.bsky.social
 <!-- BRIEF_END -->
 
