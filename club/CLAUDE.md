@@ -73,8 +73,12 @@ space:com.minomobi.club.space?authority=*&collection=com.minomobi.club.book&coll
 - **Collections are named.** A bare `space:<type>` takes its collections from
   the type's *published* lexicon, and ours is not published, so it would grant
   no write targets.
-- **The host additionally needs `MANAGE_SCOPE`**
-  (`space:com.minomobi.club.space?manage=create&manage=update`) and
+- **The host additionally needs `MANAGE_SCOPE`**: the same grant plus
+  `&manage=create&manage=update`. It repeats the collections on purpose: for
+  a `space:` grant naming none, bsky.social's consent page must fetch the
+  type's published lexicon, and with ours unpublished it failed with "Unable
+  to retrieve space declarations" (2026-12-03). PAR accepted the bare grant;
+  only the consent page caught it. The host also needs
   `PUBLIC_SCOPE` (`repo:` on the three collections, to move the old public
   records in), asked for at "open the club".
 - **Strings must match exactly.** Both space strings are declared in the auth

@@ -89,7 +89,12 @@ export const SPACE = `at:space/${CLUB.owner}/${SPACE_TYPE}/${SKEY}`;
 // space type's lexicon is not published, so a bare space:<type> grant would
 // carry no write targets.
 export const SPACE_SCOPE = `space:${SPACE_TYPE}?authority=*&collection=${NSID.book}&collection=${NSID.note}&collection=${NSID.progress}`;
-export const MANAGE_SCOPE = `space:${SPACE_TYPE}?manage=create&manage=update`;
+// The host's grant repeats the collections on purpose. The authorization
+// server's consent page must fetch the space type's declaration (its lexicon)
+// for any space: grant that names no collections, and ours is unpublished:
+// a bare `?manage=create&manage=update` failed with "Unable to retrieve space
+// declarations" (2026-12-03). Naming them makes the lookup optional.
+export const MANAGE_SCOPE = `${SPACE_SCOPE}&manage=create&manage=update`;
 // uploads ride on blob: scopes; a note with pictures or a voice note needs them
 export const MEDIA_SCOPE = 'blob:image/* blob:audio/*';
 // what a member signs in with. The host additionally needs MANAGE_SCOPE (asked

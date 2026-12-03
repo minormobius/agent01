@@ -72,7 +72,10 @@ const scopeTs = readFileSync(here + '../workers/auth/src/oauth/scope.ts', 'utf8'
 ok(SCOPE === `atproto ${SPACE_SCOPE} blob:image/* blob:audio/*`, "a member signs in with the club's space grant and media uploads, and nothing else");
 ok(SPACE === 'at:space/did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.club.space/bskybc', "the club's space: the host's DID, the club type, key bskybc");
 ok(SPACE_SCOPE === 'space:com.minomobi.club.space?authority=*&collection=com.minomobi.club.book&collection=com.minomobi.club.note&collection=com.minomobi.club.progress', 'the space grant names its collections, sorted (the canonical form)');
-ok(MANAGE_SCOPE === 'space:com.minomobi.club.space?manage=create&manage=update', 'the host may create and update the space');
+ok(MANAGE_SCOPE === 'space:com.minomobi.club.space?authority=*&collection=com.minomobi.club.book&collection=com.minomobi.club.note&collection=com.minomobi.club.progress&manage=create&manage=update', 'the host may create and update the space (canonical form)');
+// a space: grant naming no collections makes the consent page fetch the type's
+// unpublished lexicon and fail ("Unable to retrieve space declarations")
+ok([SPACE_SCOPE, MANAGE_SCOPE].every((s) => /[?&]collection=/.test(s)), 'every space grant the club asks for names its collections (else consent fails)');
 // the authorization server compares space: grants as exact strings with the ceiling
 const ceilingSpace = [...scopeTs.matchAll(/'(com\.minomobi\.club\.space\?[^']+)'/g)].map((m) => 'space:' + m[1]);
 ok(ceilingSpace.includes(SPACE_SCOPE) && ceilingSpace.includes(MANAGE_SCOPE), 'the auth ceiling declares both space grants verbatim (else sign-in fails at PAR)');

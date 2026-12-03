@@ -289,10 +289,17 @@ const RPC_SCOPES = [
 // so a site that asks for no scope never sees a Spaces line on its consent.
 //   club.mino.mobi — a member writes book/note/progress into any club space
 //   (authority=*), and the host creates its own club and manages members
-//   (manage=create,update on its own spaces).
+//   (manage=create,update), in a grant that also names the collections: a
+//   grant naming none makes the consent page resolve the type's lexicon.
 const SPACE_SCOPES = [
   'com.minomobi.club.space?authority=*&collection=com.minomobi.club.book&collection=com.minomobi.club.note&collection=com.minomobi.club.progress',
   'com.minomobi.club.space?manage=create&manage=update',
+  // 2026-12-03: the host's grant, with its collections named. bsky.social's
+  // consent page MUST resolve the declaration (lexicon) of any space grant that
+  // names no collections, and ours is unpublished, so the bare manage grant
+  // above failed with "Unable to retrieve space declarations". Kept (the ceiling
+  // only grows); the club no longer asks for it.
+  'com.minomobi.club.space?authority=*&collection=com.minomobi.club.book&collection=com.minomobi.club.note&collection=com.minomobi.club.progress&manage=create&manage=update',
 ];
 
 const repoTokens = WRITE_COLLECTIONS.map((c) => `repo:${c}`);
