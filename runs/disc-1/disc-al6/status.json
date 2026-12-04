@@ -1,0 +1,19 @@
+{
+ "group": "disc-al6",
+ "status": [
+  {
+   "cmd": "python kata/wing4/disc4.py geom=disc a=2 alpha=6 Re=100 T=40",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 1747
+  },
+  {
+   "cmd": "python kata/wing4/disc4.py geom=disc a=4 alpha=6 Re=100 T=40",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 2674
+  }
+ ]
+}
