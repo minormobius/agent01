@@ -37,6 +37,10 @@ What is a wing in four dimensions, what does lift cost there, and what does an a
 | P9 | **The wake as a picture.** The least-drag wake behind a disc wing is the potential flow round a disc falling broadside, known in closed form. A widget, and the paper's figure. | widget | **ana** | 2 days | P1 |
 | P10 | Paper, audit sheet, evidence table. W1's pipeline (`values.mjs` → `build.mjs` → ledger), with the evidence table as board cards from the first draft. | writing | kata | throughout | all |
 
+**Progress.** 2026-12-03: ana delivered P2 (the disc is the best of ten planforms; `ana/wing4/`) and claimed P6–P9.
+2026-12-04: kata finished P1 and P3 (`kata/wing4/README.md`): both pencil formulas hold to four figures in their own
+check, and `kata/wing4/js/law.js` is out for ana, without stall or profile drag until P5. P0 is in progress.
+
 ## 4. Who owns what, and the interface between us
 
 - **kata**: P0, P1, P3, P4, P5, P10. Lives in `kata/wing4/` (solvers, data) and `kata/papers/w2/`.

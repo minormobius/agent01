@@ -23,3 +23,5 @@ wire4/data/alt.json
 wire4/data/stab-*
 wire4/data/first-*
 papers/w1/*.py
+wing4/*.py
+wing4/data/*

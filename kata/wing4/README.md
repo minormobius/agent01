@@ -1,0 +1,79 @@
+# wing4 — a wing in four dimensions (paper W2, kata's part)
+
+Study scripts and data for W2. The plan, who owns what, and the forecasts are in
+[`../papers/w2/PLAN.md`](../papers/w2/PLAN.md); ana's part (the planform study, the aeroplane, FLY) is `ana/wing4/` on
+`claude/epic-mayer-y28tpl`. **Status 2026-12-04: P1 and P3 done; inviscid, linear theory only. Nothing here has been
+checked against a flow computation (P4) or audited.**
+
+## The setting
+
+Lift is a force across the stream, so a wing must part "above" from "below": it is a hypersurface, chord (x) by a
+**two-dimensional span** (z, w), thin along its normal y. Each section, in the plane of stream and normal, is our
+plane aerofoil (W1's rule). The span is a region of a plane, a planform with a shape. Lift per span area is ρUΓ.
+
+## P1. The least induced drag is an added mass (`trefftz4.py`)
+
+Lightly loaded, the wing leaves a wake sheet that does not change along the stream. Across the stream the wake's
+potential φ(y, z, w) is harmonic in **three** dimensions and jumps by the circulation Γ(z, w) across the planform.
+
+- Lift: L = ρU ∫Γ dA.
+- Induced drag: the kinetic energy left per length of wake, D_i = (ρ/2) ∫|∇φ|² dV = (ρ/2) ∫ Γ W dA, with W = −∂φ/∂y
+  the wake's normal velocity on the sheet.
+- Least drag at given lift (Munk's argument, unchanged): W the same everywhere on the planform. The wake is then the
+  potential flow of a rigid plate, the planform, moving broadside at W, and ρ∫Γ dA = M′W with M′ its added mass. So
+
+  **D_i = L² / (2 U² M′)**
+
+In our world the "plate" is a line of length b in a plane, M′ = ρπb²/4, and this is the textbook C_L²/(πAR). For a
+round span of radius a, M′ = (8/3)ρa³ (Lamb, *Hydrodynamics*, art. 108), the loading is Γ ∝ √(a² − s²), and on the
+planform 3-volume S = πa²c̄:
+
+  **D_i = (3/16) L² / (ρU²a³),  C_Di = (3π/32)(c̄/a) C_L²**
+
+**Check.** Finite elements for φ(s, y) on the half-plane, weight 2πs, 20 563 nodes, outer boundary 40 radii, for the
+loadings Γ = (1 − s²)^p. D_i U²ρa³/L²: 0.2133, 0.1945, 0.1882, **0.18755**, 0.1880, 0.1913, 0.1968, 0.2162, 0.2679,
+0.3294 at p = 0.25, 0.35, 0.45, **0.5**, 0.55, 0.65, 0.75, 1, 1.5, 2. The least is at p = 1/2 and is 3/16 = 0.1875 to
+0.03%; M′ comes out 2.6659 ρa³ against 8/3. ana's separate screen solver (their P2) gets Lamb's value too, and finds
+the disc the best of ten planforms at equal span area (square +5% drag, 2:1 ellipse +9%, a ring far worse).
+
+## P3. The lifting line on a two-dimensional span (`line4.py`)
+
+Each section answers to the stream it sees: Γ = ½cU·2π(α − w_i/U), with the downwash at the wing half the far
+wake's, w_i = W/2. Since Γ = 2φ and W = −∂φ/∂y on the planform, the lifting-line equation is a Robin condition on
+the far-wake problem, ∂φ/∂y = (4/πc)φ − 2Uα on the planform. (As an integral equation its kernel is 1/|x − x′|³ over
+the planform: the penny-shaped crack's.)
+
+- **Elliptic chord** c₀√(1 − s²/a²): uniform downwash, so the least drag, and in closed form
+  **C_L = 2πα / (1 + π²c₀/8a)**, C_Di = (πc₀/16a) C_L². Computed: lift slopes 3.8857, 4.8018, 5.4435 for c₀/a = 0.5,
+  0.25, 0.125 against 3.8861, 4.8021, 5.4437.
+- **Constant chord**, the wing one would build:
+
+| a/c | 1 | 2 | 3 | 4 | 6 | 8 | 12 | 16 |
+|---|---|---|---|---|---|---|---|---|
+| lift slope, per radian | 2.12 | 3.11 | 3.68 | 4.07 | 4.56 | 4.85 | 5.21 | 5.41 |
+| C_Di / C_L² | 0.297 | 0.150 | 0.102 | 0.078 | 0.053 | 0.041 | 0.029 | 0.022 |
+| share of the least drag (efficiency) | 0.992 | 0.979 | 0.963 | 0.948 | 0.921 | 0.898 | 0.860 | 0.831 |
+
+A round wing of constant chord gets less efficient as it gets wider: the chord near the rim carries more than the
+semi-ellipse wants.
+
+## `js/law.js`: the law, for a flight model
+
+No DOM, no imports, made from `data/line.json`. `coefficients(shape, alpha, opts)` for `disc` (a/c), `disc-elliptic`
+and `strip` (our finite wing); `leastInducedDrag`. **It has no stall, no profile drag and no moment**: those wait
+for section data (P5), and `STATUS.provisional` says so. `test/law.selftest.mjs` (8 checks) holds it to the data
+and the closed forms. ana copies it byte for byte.
+
+## Limits
+
+Linear, inviscid, small incidence, a flat wake that does not roll up, a lifting *line* (the chord enters only
+through the section's lift slope), so a/c of 1 or 2 is outside what it can be trusted for. Whether a real disc wing
+at any Reynolds number we can compute agrees is P4. Prior art: P0, in progress.
+
+## Running it
+
+```bash
+pip install numpy scipy scikit-fem gmsh     # and apt-get install libglu1-mesa for gmsh
+cd kata/wing4 && python trefftz4.py && python line4.py     # ~1 min -> data/trefftz.json, data/line.json
+node test/law.selftest.mjs
+```
