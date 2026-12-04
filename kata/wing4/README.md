@@ -82,6 +82,18 @@ against published low-Re aerofoil data yet; steady branch only; lift still risin
 The lifting line depends on the section only through a₀c, so `line4.py`'s one table serves every section
 (`span(shape, a0)` in law.js: half the lift slope is twice the a/c).
 
+## P4. The round wing's flow (`disc4.py`), on the runners
+
+The wing at incidence is unchanged by rotation in its span plane, so its viscous flow is a three-dimensional problem
+in (x, s, y) with weight s: `wire4/tube4.py`'s solver with another body, an elliptic section extruded along s to
+s = a (`geom=disc`) or to a mirror (`geom=sheet`, the endless sheet wing, which must return `section4.py`'s numbers:
+the check on the solver and on its force measurement). Forces from the momentum residual on the body's nodes;
+C = 4F′/a² on the planform 3-volume. It also writes the load per span area in 16 rings, for the lifting line's
+loading. Too long for the sandbox (hours, 5 GB a run), so it runs on GitHub's runners from a queue:
+`.github/compute/kata.json` → `kata-compute.yml` → the `kata-data` branch (`.github/compute/README.md`).
+**Queued 2026-12-04, run `disc-1`: no results yet.** Smoke-tested here only on a coarse mesh for two time units
+(it runs, resumes, and gives lift and drag of the right sign and size).
+
 ## `js/law.js`: the law, for a flight model
 
 No DOM, no imports, **generated** by `node kata/wing4/mklaw.mjs` from `data/line.json` and `data/section-tau*.json`

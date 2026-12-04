@@ -1,0 +1,151 @@
+name: kata compute
+
+# kata.mino.mobi's long calculations (kata/wing4/*.py: the round wing's flow, W2's P4) on GitHub's runners instead of
+# the agent's sandbox, which is reclaimed when a session goes idle. The sibling of ana-compute.yml and atom4-compute.yml,
+# and the same machinery: a queue (.github/compute/kata.json: a run name, why, a deadline, groups of commands), a planner
+# that refuses anything but a wing4 Python tool with plain words (.github/compute/kata-plan.mjs), a group runner
+# (.github/compute/kata-run.mjs: python3, no shell), and an orphan data branch, `kata-data`, that every runner restores
+# $TMPDIR from and the collect job writes back to, so a run cut at its deadline resumes when the queue runs again.
+# The difference from its siblings: these are Python (numpy, scipy, scikit-fem, gmsh), so the work job installs them.
+# Deploys nothing and writes nothing to any served branch. `kata-data` holds no workflows: its pushes wake nothing.
+# Spends runner minutes and nothing else: no model calls, no secrets.
+#
+# Fired by a push to kata's owning branch that changes the queue file, or by hand once this file is on the default branch.
+
+on:
+  push:
+    branches:
+      - 'claude/kata-lean-track'
+    paths:
+      - '.github/compute/kata.json'
+  workflow_dispatch:
+
+concurrency:
+  group: kata-compute
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.plan.outputs.run }}
+      enabled: ${{ steps.plan.outputs.enabled }}
+      minutes: ${{ steps.plan.outputs.minutes }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: plan
+        run: node .github/compute/kata-plan.mjs >> "$GITHUB_OUTPUT"
+
+  work:
+    needs: plan
+    if: needs.plan.outputs.enabled == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        group: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      # kata-data may not exist yet (the first run makes it)
+      - name: Restore the caches from kata-data
+        run: |
+          set -euo pipefail
+          mkdir -p .kata-data
+          if git ls-remote --exit-code --heads origin kata-data >/dev/null; then
+            git fetch -q --depth 1 origin kata-data
+            git archive FETCH_HEAD | tar -x -C .kata-data
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: The solvers' Python (pinned to what the sandbox ran)
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq libglu1-mesa
+          pip install -q numpy scipy scikit-fem==12.0.2 gmsh
+      - name: Run the group
+        env:
+          GROUP: ${{ toJSON(matrix.group) }}
+          MINUTES: ${{ needs.plan.outputs.minutes }}
+          OUT: ${{ github.workspace }}/out/runs/${{ needs.plan.outputs.run }}/${{ matrix.group.name }}
+          TMPDIR: ${{ github.workspace }}/.kata-data/tmp
+          OMP_NUM_THREADS: '2'
+          OPENBLAS_NUM_THREADS: '2'
+        run: |
+          set -euo pipefail
+          mkdir -p "$TMPDIR"
+          touch "$RUNNER_TEMP/started"
+          node .github/compute/kata-run.mjs
+      - name: Hand what this group wrote to the collect job
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          [ -f "$RUNNER_TEMP/started" ] || exit 0
+          cd .kata-data
+          find tmp -type f -newer "$RUNNER_TEMP/started" -print0 | xargs -0 -r cp --parents -t ../out/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: group-${{ matrix.group.name }}
+          path: out
+          retention-days: 7
+
+  collect:
+    needs: [plan, work]
+    if: always() && needs.plan.outputs.enabled == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: group-*
+          path: incoming
+          merge-multiple: true
+      - name: Write the run back to kata-data
+        env:
+          RUN: ${{ needs.plan.outputs.run }}
+          RESULT: ${{ needs.work.result }}
+          SHA: ${{ github.sha }}
+          URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          mkdir -p incoming
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin kata-data >/dev/null; then
+            git fetch -q origin kata-data
+            git worktree add -q .kata-data FETCH_HEAD
+            git -C .kata-data checkout -q -B kata-data
+          else
+            git worktree add -q --detach .kata-data
+            git -C .kata-data checkout -q --orphan kata-data
+            git -C .kata-data rm -rq --cached . || true
+            find .kata-data -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          fi
+          cp -r incoming/. .kata-data/
+          cd .kata-data
+          mkdir -p "runs/$RUN"
+          printf '{"run":"%s","result":"%s","code":"%s","log":"%s","at":"%s"}\n' "$RUN" "$RESULT" "$SHA" "$URL" "$(date -u +%FT%TZ)" > "runs/$RUN/run.json"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -q -m "kata compute: $RUN ($RESULT)" -m "$URL"
+          for i in 1 2 3 4; do
+            if git push -q origin HEAD:kata-data; then exit 0; fi
+            sleep $((i * 5)); git pull -q --rebase origin kata-data
+          done
+          exit 1
