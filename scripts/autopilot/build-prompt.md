@@ -33,10 +33,10 @@ _Regenerated 2026-12-04 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-12-04, 100 members / 297 posts):
+**Neighborhood spark** (bisk 2026-12-04, 100 members / 287 posts):
 - Mood: Fair 🌤 (trust)
-- Distinctive words: github, crypto, nvidia
-- Top post: "If you're wondering what P=NP means, it's short for: problem = no problem it just means everything is chill and you don'" — @samuel.fm
+- Distinctive words: qwen, github, nvidia
+- Top post: "What are they feeding these congressmen" — @eriskii.net
 <!-- BRIEF_END -->
 
 ## Step 1 — Load context
