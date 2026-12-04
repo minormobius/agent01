@@ -17,6 +17,7 @@
 // between them: a building is its footprint times a depth along that direction, kept or left out and its height varied
 // layer by layer.
 import { generate, standing, PRESENT } from '../vendor/morph/morph.js';
+import { network, traffic, carAt, CAR } from './traffic.js';
 
 export const L = 8192, R0 = L / (2 * Math.PI), M = 56;        // circumference, radius (~1304 m), grid nodes a side per cell
 export const W = 480, H = 270;
@@ -72,12 +73,13 @@ export function locate(P) {
   return { c, g };
 }
 export const MAT = { deep: 0, water: 1, sand: 2, grass: 3, forest: 4, scrub: 5, rock: 6, snow: 7 };
+const CARMAT = 16, ASPHALT = 17, PAVING = 18;
 const STYLE = { village: 8, medieval: 9, georgian: 10, haussmann: 11, villa: 12, modern: 13, glass: 14 };
 const dot4 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
 const norm4 = (a) => { const l = Math.hypot(...a); return a.map((x) => x / l); };
 
 /** The world: the grids (height, gradient, material), sea level, peaks, and the cities. */
-export function buildWorld(seed = 1, { cities = 2 } = {}) {
+export function buildWorld(seed = 1, { cities = 2, cars = 600 } = {}) {
   const NC = M * M * M, h = new Float32Array(8 * NC), dir = new Float32Array(8 * NC * 4);
   for (let c = 0; c < 8; c++) for (let k = 0; k < M; k++) for (let j = 0; j < M; j++) for (let i = 0; i < M; i++) {
     const n = c * NC + (k * M + j) * M + i, P = nodeDir(c, i, j, k); dir.set(P, n * 4); h[n] = rawHeight(P, seed);
@@ -130,6 +132,8 @@ export function buildWorld(seed = 1, { cities = 2 } = {}) {
   }
   const wd = { seed, h, grad, mat, sea, peaks, cities: [] };
   town.forEach((t, k) => wd.cities.push(k === 0 ? buildCity4(t.C, t.base, seed * 31 + k * 7 + 1) : buildCity(t.C, t.base, seed * 31 + k * 7 + 1)));
+  // traffic on the native city's road lattice (js/traffic.js)
+  for (const t of wd.cities) if (t.kind === 'native' && cars > 0) { t.net = network(t, CITY4); t.traffic = traffic(t.net, cars, seed); }
   return wd;
 }
 function mulberry(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -163,13 +167,19 @@ function buildCity(C, base, seed) {
   t.stats = cityStats(t);
   return t;
 }
+/** A point of a city's local (u, v, w) frame (metres from its core, gnomonic) as a unit 4-vector on the ground. */
+export function cityPoint(t, p) { const q = t.C.map((x, i) => x + (p[0] * t.e[0][i] + p[1] * t.e[1][i] + p[2] * t.e[2][i]) / R0), l = Math.hypot(...q); return q.map((x) => x / l); }
 /** Is there a building at this ground point (unit 4-vector)? Returns { top (m above datum), style, base, u, v, w,
  *  storey, ribbon } or null; u, v, w are the building's own axes (for the facade's bays). */
 export function buildingAt(wd, P) {
   for (const t of wd.cities) {
     const cc = dot4(P, t.C); if (cc < 0.94) continue;                         // within ~0.35 rad (~450 m)
     const u = (dot4(P, t.e[0]) / cc) * R0, v = (dot4(P, t.e[1]) / cc) * R0, w = (dot4(P, t.e[2]) / cc) * R0;   // gnomonic, at the city
-    if (t.kind === 'native') { const b = plotAt(t, u, v, w); if (b) return b; continue; }
+    if (t.kind === 'native') {
+      const b = plotAt(t, u, v, w); if (b) return b;
+      if (t.traffic) { const k = carAt(t.traffic, u, v, w); if (k) return { top: t.base + CAR.height, style: CARMAT, base: t.base, u: k.q[0], v: k.q[1], w: k.q[2], storey: 99, ribbon: false, car: k.car }; }
+      continue;
+    }
     const half = CITY.size / 2; if (Math.abs(u) >= half || Math.abs(v) >= half) continue;
     const id = t.raster[Math.floor((v + half) / CITY.cell) * t.N + Math.floor((u + half) / CITY.cell)]; if (!id) continue;
     const k = Math.round(w / CITY.layer); if (Math.abs(k) > (CITY.layers - 1) / 2) continue;
@@ -232,6 +242,26 @@ function plotAt(t, u, v, w) {
   if (out(l0, o0) || out(l1, o1) || out(l2, o2)) return null;
   return { top: t.base + lot.h, style: lot.style, base: t.base, u: q0, v: q1, w: q2, storey: CITY4.storey, ribbon: lot.ribbon };
 }
+/** The native city's ground surface at P: 2 on a road (within 4 m of a line where two street sheets cross), 1 on
+ *  the rest of a street sheet or the plaza, 0 elsewhere (a plot, or outside the city). For colour only. */
+function paving(wd, P) {
+  for (const t of wd.cities) {
+    if (t.kind !== 'native') continue;
+    const cc = dot4(P, t.C); if (cc < 0.94) continue;
+    const u = (dot4(P, t.e[0]) / cc) * R0, v = (dot4(P, t.e[1]) / cc) * R0, w = (dot4(P, t.e[2]) / cc) * R0, r = Math.sqrt(u * u + v * v + w * w);
+    if (r > CITY4.radius) continue;
+    if (r < CITY4.plaza) return 1;
+    let i1 = 0, d1 = Infinity, d2 = Infinity, i2 = 0;
+    for (let k = 0; k < t.D.length; k++) { const s = t.D[k].s, d = (u - s[0]) ** 2 + (v - s[1]) ** 2 + (w - s[2]) ** 2; if (d < d1) { d2 = d1; i2 = i1; d1 = d; i1 = k; } else if (d < d2) { d2 = d; i2 = k; } }
+    const A = t.D[i1], B = t.D[i2], sep = Math.hypot(A.s[0] - B.s[0], A.s[1] - B.s[1], A.s[2] - B.s[2]);
+    const border = (d2 - d1) / (2 * sep) < CITY4.street / 2;
+    const x = u - A.s[0], y = v - A.s[1], z = w - A.s[2], R = A.R, Pt = A.pitch, h = CITY4.street / 2;
+    let near = 0, inSheet = false;
+    for (let a = 0; a < 3; a++) { const q = R[a][0] * x + R[a][1] * y + R[a][2] * z, f = (((q - h) % Pt) + Pt) % Pt, d = Math.min(f, Pt - f); if (d < 4) near++; if (d < h) inSheet = true; }
+    return near >= 2 ? 2 : inSheet || border ? 1 : 0;
+  }
+  return 0;
+}
 /** A plot's building from its distance to the core: bid-rent height, style, setback; null if left empty. */
 function lotOf(t, k, a, b, c, r) {
   const x = r / CITY4.radius, h1 = hash4(a, b, c, k, t.seed), h2 = hash4(a, b, c, k, t.seed + 1);
@@ -279,7 +309,8 @@ export function ground(wd, P, withCity = true) {
   const jt = 0.25 + 0.5 * hash4(Math.floor(P[0] * 120), Math.floor(P[1] * 120), Math.floor(P[2] * 120), Math.floor(P[3] * 120), 5);
   const n = o + ((k + (w > jt ? 1 : 0)) * M + (j + (v > jt ? 1 : 0))) * M + (i + (u > jt ? 1 : 0));
   const b = withCity && wd.cities.length ? buildingAt(wd, P) : null;
-  return { e: b ? Math.max(land, b.top) : Math.max(land, wd.sea), land, n, g: [gx, gy, gz, gw], b };
+  const pave = withCity && !b ? paving(wd, P) : 0;
+  return { e: b ? Math.max(land, b.top) : Math.max(land, wd.sea), land, n, g: [gx, gy, gz, gw], b, mat: pave ? (pave === 2 ? ASPHALT : PAVING) : -1 };
 }
 export const heightAt = (wd, P) => ground(wd, P).e;
 /** Just the surface height at P (no gradient, no material): what the ray march needs at every step. */
@@ -296,9 +327,9 @@ export function surface(wd, P) {
 
 // ------------------------------------------------------------------ the palette: 16 materials × 16 shades
 const MATCOL = [[0.07, 0.2, 0.36], [0.16, 0.38, 0.55], [0.82, 0.74, 0.52], [0.36, 0.56, 0.26], [0.16, 0.36, 0.2], [0.5, 0.5, 0.32], [0.5, 0.46, 0.44], [0.94, 0.95, 0.98],
-  [0.78, 0.72, 0.6], [0.8, 0.7, 0.55], [0.62, 0.34, 0.26], [0.86, 0.8, 0.66], [0.9, 0.86, 0.78], [0.62, 0.62, 0.62], [0.44, 0.58, 0.68], [0.12, 0.14, 0.18]];
+  [0.78, 0.72, 0.6], [0.8, 0.7, 0.55], [0.62, 0.34, 0.26], [0.86, 0.8, 0.66], [0.9, 0.86, 0.78], [0.62, 0.62, 0.62], [0.44, 0.58, 0.68], [0.12, 0.14, 0.18], [0.98, 0.72, 0.16], [0.2, 0.21, 0.24], [0.56, 0.54, 0.5]];
 export const WINDOW = 15;
-export const PALETTE = (() => { const p = new Uint32Array(256); for (let m = 0; m < 16; m++) for (let s = 0; s < 16; s++) { const l = 0.16 + (1.05 * s) / 15, c = MATCOL[m].map((x) => Math.min(255, Math.round(255 * Math.min(1, x * l)))); p[m * 16 + s] = (255 << 24) | (c[2] << 16) | (c[1] << 8) | c[0]; } return p; })();
+export const PALETTE = (() => { const p = new Uint32Array(MATCOL.length * 16); for (let m = 0; m < MATCOL.length; m++) for (let s = 0; s < 16; s++) { const l = 0.16 + (1.05 * s) / 15, c = MATCOL[m].map((x) => Math.min(255, Math.round(255 * Math.min(1, x * l)))); p[m * 16 + s] = (255 << 24) | (c[2] << 16) | (c[1] << 8) | c[0]; } return p; })();
 
 // ------------------------------------------------------------------ the aircraft
 /** State: X (unit 4-vector: where you are, and up), F, R, A (tangent, orthonormal), alt (m above the datum), pitch,
@@ -391,7 +422,7 @@ export function render(wd, c, px, { sun = [0.5, 0.3, 0.5, 0.64], tint = 0 } = {}
       if (y < yb) {
         const gr = ground(wd, P);
         const water = !gr.b && gr.land < wd.sea, G = water ? [0, 0, 0, 0] : gr.g;
-        let m = gr.b ? gr.b.style : water ? (gr.land < wd.sea - 30 ? 0 : 1) : wd.mat[gr.n];
+        let m = gr.b ? gr.b.style : water ? (gr.land < wd.sea - 30 ? 0 : 1) : gr.mat >= 0 ? gr.mat : wd.mat[gr.n];
         // the 4D normal: up (P) less the gradient; lit against the sun; buildings lit as if level-topped
         const nl = Math.hypot(G[0], G[1], G[2], G[3], 1), lit = Math.max(0.12, (dot4(P, S) - dot4(G, S)) / nl);
         let shade = Math.max(0, Math.min(15, Math.round(lit * 13 + (dist < 900 ? (hash4(Math.floor(P[0] * 400), Math.floor(P[1] * 400), Math.floor(P[2] * 400), Math.floor(P[3] * 400), 77) - 0.5) * 2 : 0))));

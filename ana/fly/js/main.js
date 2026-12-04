@@ -1,11 +1,12 @@
 // FLY's page: the Voxel Space view (480×270, drawn pixelated), the overlay (ghost skylines, beacons, the HUD), and the
 // map of the 3D floor. Controls: a stick (pitch, turn), the ana/kata lever, the swing buttons, keys.
 import * as Y from './fly.js';
+import * as TR from './traffic.js';
 
 const $ = (id) => document.getElementById(id);
 const view = $('view'), vctx = view.getContext('2d'), ov = $('ov'), octx = ov.getContext('2d'), mapc = $('map'), mctx = mapc.getContext('2d');
 const img = vctx.createImageData(Y.W, Y.H), px = new Uint32Array(img.data.buffer);
-const S = { seed: 1, wd: null, c: null, beacons: [], next: 0, t0: 0, ghosts: true, tint: false, map: true, path: true, k: {}, pred: null, paused: false, ghost: null, frame: 0, myaw: 0.6, mpitch: 0.5, best: null, done: false };
+const S = { seed: 1, wd: null, c: null, beacons: [], next: 0, t0: 0, ghosts: true, tint: false, map: true, path: true, traffic: true, k: {}, pred: null, paused: false, ghost: null, frame: 0, myaw: 0.6, mpitch: 0.5, best: null, done: false };
 
 function newWorld(seed) {
   $('loading').hidden = false;
@@ -160,6 +161,8 @@ function drawMap() {
   for (const [a, b] of [[0, 1], [0, 2], [0, 4], [1, 3], [1, 5], [2, 3], [2, 6], [3, 7], [4, 5], [4, 6], [5, 7], [6, 7]]) { const P = [a, b].map((k) => pr([(k & 1 ? 1 : -1) * HALF, (k & 2 ? 1 : -1) * HALF, (k & 4 ? 1 : -1) * HALF])); mctx.beginPath(); mctx.moveTo(P[0][0], P[0][1]); mctx.lineTo(P[1][0], P[1][1]); mctx.stroke(); }
   for (const pk of S.wd.peaks) { if (c.X[0] * pk.P[0] + c.X[1] * pk.P[1] + c.X[2] * pk.P[2] + c.X[3] * pk.P[3] < 0.6) continue; const d = Y.local(c, pk.P); if (!inBox(d)) continue; const q = pr(d), t = Math.min(1, (pk.e - S.wd.sea - 120) / 120); mctx.fillStyle = `rgba(${200 + 55 * t},${190 + 50 * t},${180 + 60 * t},${0.35 + 0.5 * t})`; mctx.beginPath(); mctx.arc(q[0], q[1], 1 + 2 * t, 0, 7); mctx.fill(); }
   // the cities: their plan's square in its plane, and the layers across it
+  mctx.fillStyle = 'rgba(250,184,40,0.8)';
+  for (const t of S.wd.cities) if (t.traffic && Math.hypot(...Y.local(c, t.C)) < HALF * 1.4) for (const car of t.traffic.cars) { const q = pr(Y.local(c, Y.cityPoint(t, car.p))); mctx.fillRect(q[0] - 0.75, q[1] - 0.75, 1.5, 1.5); }
   for (const t of S.wd.cities) { const d = Y.local(c, t.C); if (Math.hypot(...d) > HALF * 1.6) continue; const q = pr(d); mctx.fillStyle = 'rgba(255,140,90,0.85)'; mctx.fillRect(q[0] - 4, q[1] - 4, 8, 8); mctx.fillStyle = '#ff9a6a'; mctx.font = '9px ui-monospace, Menlo, monospace'; mctx.fillText(t.kind === 'native' ? '4D city' : 'layered city', q[0] + 6, q[1] + 3); }
   const sq = [[1, 1], [1, -1], [-1, -1], [-1, 1]].map(([a, b]) => pr([a * 1200, b * 1200, 0]));
   mctx.fillStyle = 'rgba(255,210,122,0.12)'; mctx.strokeStyle = 'rgba(255,210,122,0.5)'; mctx.beginPath(); sq.forEach((q, i) => (i ? mctx.lineTo(q[0], q[1]) : mctx.moveTo(q[0], q[1]))); mctx.closePath(); mctx.fill(); mctx.stroke();
@@ -180,6 +183,7 @@ function info() {
   const n = S.beacons.length, t = ((S.doneAt || performance.now()) - S.t0) / 1000;
   row('beacon', S.done ? `all ${n}` : `${S.next + 1} of ${n}`); row('time', `${t.toFixed(1)} s`); if (S.best) row('best', `${S.best.toFixed(1)} s`);
   row('world', `seed ${S.seed}: a 3-sphere 8.2 km round (radius ${Math.round(Y.R0)} m), ${S.wd.cities.length} cities`);
+  for (const t of S.wd.cities) if (t.traffic) { const cs = t.traffic.cars, mv = cs.filter((c) => c.v > 0.5).length; row('traffic', `${cs.length} cars on the 4D city's ${t.net.edges.length / 2} roads (the lines where street sheets cross: three axes, six ways out of a crossing, lights in three phases); ${mv} moving`); }
   for (const t of S.wd.cities) {
     const st = t.stats;
     if (t.kind === 'native') row('4D city', `${st.plots} plots in a ball ${st.ballR} m round its core; mean ${Math.round(st.mean)} m to the core. The same plots laid flat would need a disc ${Math.round(st.flatR)} m round: mean ${Math.round(st.flatMean)} m`);
@@ -192,6 +196,7 @@ function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add(
 $('ghostB').onclick = () => { S.ghosts = !S.ghosts; $('ghostB').classList.toggle('on', S.ghosts); };
 $('tintB').onclick = () => { S.tint = !S.tint; $('tintB').classList.toggle('on', S.tint); };
 $('pathB').onclick = () => { S.path = !S.path; $('pathB').classList.toggle('on', S.path); };
+$('trafficB').onclick = () => { S.traffic = !S.traffic; $('trafficB').classList.toggle('on', S.traffic); };
 $('mapB').onclick = () => { S.map = !S.map; $('mapB').classList.toggle('on', S.map); };
 $('pauseB').onclick = () => { S.paused = !S.paused; $('pauseB').classList.toggle('on', S.paused); $('pauseB').textContent = S.paused ? 'fly' : 'pause'; };
 $('newB').onclick = () => newCourse();
@@ -235,6 +240,8 @@ function tick(now) {
       const b = S.beacons[S.next];
       if (b && Y.inside(S.c, b)) { S.next++; if (S.next === S.beacons.length) { S.done = true; S.doneAt = now; const t = (now - S.t0) / 1000; if (!S.best || t < S.best) S.best = t; toast(`course flown: ${t.toFixed(1)} s`); } else toast(`beacon ${S.next} ✓`); info(); }
       if (S.frame % 30 === 0) info();
+      // the native city's traffic (js/traffic.js): deterministic, stepped with the frame
+      if (S.traffic) for (const t of S.wd.cities) if (t.traffic) { let left = dt; while (left > 1e-6) { const h = Math.min(0.1, left); TR.step(t.traffic, h); left -= h; } }
     }
     if (S.path && (S.frame % 2 === 0 || !S.pred)) { S.pred = Y.predict(S.wd, S.c, S.k, { seconds: 10, dt: 0.1 }); const bb = S.beacons[S.next]; S.close = bb ? Y.closest(S.pred, bb) : null; }
     const fr = Y.render(S.wd, S.c, px, { tint: S.tint ? 1 : 0 });

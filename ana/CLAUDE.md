@@ -152,7 +152,9 @@ One static site: no build, no worker script, no bindings (worker `ana`, assets o
   together), `predict` (the flight itself, controls held, 10 s; ground under each point; impact) and `closest` (miss in
   your frame at the closest point), beacons, `local` (log map). `js/main.js`: view, overlay (the path in the view, its
   shadow and posts, the flight-path marker, call-outs), the path scope (`scope`: right, ana, height against time), the
-  heading-up map. See [`fly/README.md`](fly/README.md). Planned, nothing built: traffic on the city's street sheets with
+  heading-up map. `js/traffic.js` (no DOM): the native city's road lattice (where two street sheets cross; three axes,
+  six ways out) and 600 deterministic cars on it (IDM, three-phase lights, lanes offset along the next axis round),
+  seen by `buildingAt` through a spatial hash. See [`fly/README.md`](fly/README.md). Planned: those cars driven by
   OpenGigaflow's driving policy ([`fly/TRAFFIC.md`](fly/TRAFFIC.md)), and flight on kata's wing law ([`fly/FLIGHT-MODEL.md`](fly/FLIGHT-MODEL.md)).
 - **WING⁴ at `/wing4/`** (no page yet): ana's part of kata's paper W2 (`kata/papers/w2/PLAN.md` on
   `claude/kata-lean-track`: P2, P6–P9). `js/planform.js` (no DOM) is P2: the broadside added mass M′ of a flat
@@ -173,6 +175,7 @@ node ana/prism/test/optics.selftest.mjs             # <1 s: Snell on 2,000 rando
 node ana/coin/test/coin.selftest.mjs               # <1 s: glued (f(p) = f(−p)), one-to-one via the inverse, smooth, the walk comes back mirrored, the half-turned picture, 0 bits
 node ana/chora/test/particles.selftest.mjs          # ~3 s: the identifier, the paper's 3D results and Figure 8, 5/8/16/24/120 in 4D, shaking to the 24-cell, the tiers; the eigen-solver, stiffness vs finite differences, silent modes, a mode swung in the sim, the 600-cell's 23 notes
 node ana/fly/test/fly.selftest.mjs                  # ~5 s: vendored morph identical, the tesseract map, grids = noise, the native city thick every way (sheets, bid-rent, ball vs disc), the layers, curved Voxel skyline vs a fine ray, ghosts, home after a great circle, orthonormal frame, never under ground, beacons, the predicted path (exact, closed turns, impact, closest approach)
+node ana/fly/test/traffic.selftest.mjs              # ~14 s: roads in the open on 3 axes, 5 min of 600 cars (no overlap, on road, lights hold, no gridlock), light cycle, determinism, FLY sees the cars
 node ana/wing4/test/planform.selftest.mjs           # ~5 s: the edge formula, Lamb's disc from below, the √ jump, ellipses vs E(k), the tabulated square, the data file
 node ana/moonlet/test/moonlet.selftest.mjs           # ~10 s: normal force vs Newton, energy over a hill, crest launches, the friction circle, pedalling vs the force balance, Tsiolkovsky, orbits vs Kepler, the forecast, landings, SAS, the slalom ridden, linking numbers
 ```

@@ -1,6 +1,6 @@
 # Traffic in FLY's 4D city: the plan
 
-Written 2026-12-04. Nothing is built yet. The goal is to drive traffic through FLY's native 4D city with
+Written 2026-12-04. Built so far: deterministic traffic on the road lattice (`js/traffic.js`), the ground for step 2. The goal is to drive traffic through FLY's native 4D city with
 OpenGigaflow's driving policy (https://github.com/OpenGigaflow/OpenGigaflow, Apache-2.0), in the browser.
 
 ## What the policy is (read from its repo, commit of 2026-12-03)

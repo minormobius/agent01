@@ -74,7 +74,24 @@ The view (pixelated), the overlay (ghosts, beacon slices, the ana gauge, HUD), a
 flat from where you are (forward up the map, right and ana across), 3 km across, with peaks, cities, your track,
 beacons and the square of your view plane. ~2.3 s to build, ~28 fps in a headless browser.
 
+## Traffic (`js/traffic.js`, no DOM)
+
+In the native city the roads are the lines where two street sheets cross: a cubic lattice in the 3D ground, three
+axes, six ways out of a crossing (961 crossings, 2,116 roads in city 0). Every turn lies in one sheet, so every turn
+is a 2D turn. 600 cars drive it deterministically: IDM car-following on each lane, three-phase lights (one axis green
+9 s, then 2 s all-red, so a cycle of 33 s), a seeded choice of exit at each crossing, and a car past the stop line
+commits and clears. "Drive on the right" means nothing on a line in 3D ground (the plane across a road has no right),
+so a lane sits off the centre line along the next axis round (0 → 1 → 2 → 0), plus one way and minus the other.
+`buildingAt` sees each car as a 4.5 × 2 × 2 m box (1.5 m tall) through a spatial hash, so the view draws cars like
+any building, and the slice cuts them like everything else. Sheets are paved, the road lines asphalt. The traffic
+button stops and starts it; the map shows the cars as yellow dots. ~1 ms a step. The plan for OpenGigaflow's driving
+policy on these roads is in [`TRAFFIC.md`](TRAFFIC.md).
+
 ## Checks
+
+`node ana/fly/test/traffic.selftest.mjs` (~14 s): every road in the open along its whole length, three axes, six ways
+out; five simulated minutes with no car inside the one ahead, every car on a road, no two cars from different axes in a
+crossing at once, no gridlock; the light cycle; determinism; `buildingAt` sees each car and not the lane beside it.
 
 `node ana/fly/test/fly.selftest.mjs` (~5 s): the vendored morph is byte-identical; the tesseract map round-trips and
 the ground is continuous across its faces; the grids hold the noise; 14% sea; two cities, far apart, on level ground; the native
@@ -87,5 +104,5 @@ with nothing right or left, a dive's impact time matches flying it, closest appr
 
 ## Next
 
-A predicted path (where your turn rates take you, in the view and on the map), a velocity marker, land and buildings
-hiding beacons; then other aircraft as 4D objects you see only as slices, a lead indicator, dogfighting.
+Traffic driven by OpenGigaflow's policy ([`TRAFFIC.md`](TRAFFIC.md) steps 2–4); flight on kata's wing law
+([`FLIGHT-MODEL.md`](FLIGHT-MODEL.md)); land and buildings hiding beacons; other aircraft as 4D objects you see only as slices, a lead indicator, dogfighting.
