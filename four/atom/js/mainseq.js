@@ -111,7 +111,9 @@ function integrate(rhs, m0, m1, y0, { tol = 1e-6, h0 } = {}) {
   const step = (m, y, h) => { const k1 = rhs(m, y), k2 = rhs(m + h / 2, y.map((v, i) => v + (h / 2) * k1[i])), k3 = rhs(m + h / 2, y.map((v, i) => v + (h / 2) * k2[i])), k4 = rhs(m + h, y.map((v, i) => v + h * k3[i])); return y.map((v, i) => v + (h / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i])); };
   while (sgn * (m1 - m) > 0 && guard++ < 200000) {
     if (sgn * (m + h - m1) > 0) h = m1 - m;
-    const a = step(m, y, h), b = step(m + h / 2, step(m, y, h / 2), h / 2);
+    // a trial state the electrons' pressure can't be solved at (burning.js throws rather than cap, audit F01) is a failed
+    // step, as a non-finite one is: Newton's wild trials reach n_e ~ 10³⁰⁶, T ~ 10⁻²²⁰ K. Anything else still throws
+    let a, b; try { a = step(m, y, h); b = step(m + h / 2, step(m, y, h / 2), h / 2); } catch (e) { if (!String(e?.message).startsWith("electronPressure:")) throw e; a = b = [NaN]; }
     if (a.some((v) => !isFinite(v)) || b.some((v) => !isFinite(v))) { h /= 4; if (Math.abs(h) < 1e-30 * Math.abs(m1 - m0)) return { y: null, path }; continue; }
     const err = Math.max(...a.map((v, i) => Math.abs(v - b[i]) / (i === 3 ? Math.abs(b[3]) + Math.abs(y0[3] || 0) * 1e-6 + 1e-300 : 1)));
     if (err > tol && Math.abs(h) > 1e-14 * Math.abs(m1 - m0)) { h /= 2; continue; }

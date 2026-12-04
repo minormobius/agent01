@@ -700,7 +700,15 @@ for games, and this is a modelling programme with publications to come. The game
   searches (found 2026-12-04):** Newton's wild trials (T ~ 10³⁰ K, n_e = ∞) reached `electronPressure`, which now threw
   where the capped bracket had returned a number the integrator then rejected; G 10⁻¹⁴ s 1.55 died at zero age.
   `electronPressure` returns NaN for a non-finite n_e or T (the integrator shrinks the step on non-finite values); a
-  finite density it can't match still throws. Any rerun on the corrected code needs this. The reading
+  finite density it can't match still throws. Any rerun on the corrected code needs this. **Then three more (same day),
+  which had stuck the s 1.6 / 1.55 analogues at zero age for hours:** (1) past the old bracket the F01 path integrated on
+  up to 200 000 midpoint nodes a call; `edge` now splits at the Fermi edge (Simpson below μ − 40 kT, occupation taken as 1;
+  the midpoint at 8 nodes per kT across the edge), within 3 × 10⁻⁷ of the fine grid at p_F 52–1000 m_ec, 1 MK–100 GK,
+  both worlds, ~150× faster, and inside the old bracket unchanged bit for bit; (2) the bracket grew on the coarse
+  120-node integral, ~0.2% high near a cold edge, so it could stop short of the root (a spurious "no chemical potential"
+  at n_e ~ 10⁶⁶): it grows on the accurate one; (3) `mainseq.js` `integrate` treats an `electronPressure:` throw inside a
+  trial step as a failed (non-finite) step, since Newton's trials reach n_e ~ 10³⁰⁶ at T ~ 10⁻²²⁰ K; any other error still
+  throws. The pre-audit code (27f7145cc) starts G 10⁻¹⁴ s 1.6 in minutes; so does this. The reading
   draft, status page and hub carry the notice; the audit sheet's "audit of 2026-12-03" section tracks each finding.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
