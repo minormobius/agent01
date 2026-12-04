@@ -107,6 +107,12 @@ circle; the ghost at 0 m is the view's skyline exactly; the tilt; flying straigh
 predicted path is the flight to 0 m, a held turn closes in 2π/0.9 s and 133 m across, a held lever leaves the slice
 with nothing right or left, a dive's impact time matches flying it, closest approach on and 30 m ana off the path.
 
+`node ana/fly/test/law.selftest.mjs` (<1 s): `vendor/kata/law.js` is the copy recorded in `vendor/kata/SOURCE.json`
+(sha256, kata's branch and commit) and, where this tree has `kata/wing4/js/law.js`, that file byte for byte
+(`node ana/fly/tools/vendor-law.mjs --check` compares against kata's branch; without `--check` it re-vendors); the
+elliptic-chord disc's lift slope and least induced drag (3/16)L²/(ρU²a³) on S = πa² × (2/3)c₀; the strip's 1/(πAR);
+the round wing's table monotone; best glide under 2:1 at Re 200; C_L odd, C_D even; no Cm yet; the level-flight speed.
+
 ## Next
 
 Traffic driven by OpenGigaflow's policy ([`TRAFFIC.md`](TRAFFIC.md) steps 2–4); flight on kata's wing law

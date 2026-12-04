@@ -1,0 +1,8 @@
+{
+  "file": "law.js",
+  "from": "kata/wing4/js/law.js",
+  "branch": "claude/kata-lean-track",
+  "commit": "9861bf228a84a0cfed9fedac06fa0fac22402a60",
+  "sha256": "016bd54e54fe6e8320fc735b50dd5fc025eff9d138914face039748a74b396f6",
+  "note": "kata's generated W2 lift and drag law, byte for byte. Refresh with node ana/fly/tools/vendor-law.mjs; never edit the copy."
+}
