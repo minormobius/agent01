@@ -2,7 +2,7 @@
 
 Study scripts and data for W2. The plan, who owns what, and the forecasts are in
 [`../papers/w2/PLAN.md`](../papers/w2/PLAN.md); ana's part (the planform study, the aeroplane, FLY) is `ana/wing4/` on
-`claude/epic-mayer-y28tpl`. **Status 2026-12-04: P1 and P3 done; inviscid, linear theory only. Nothing here has been
+`claude/epic-mayer-y28tpl`. **Status 2026-12-04: P1, P3 and P5 done; the span is inviscid, linear theory, the section computed at Re 50 to 200. Nothing here has been
 checked against a flow computation (P4) or audited.**
 
 ## The setting
@@ -58,12 +58,38 @@ the planform: the penny-shaped crack's.)
 A round wing of constant chord gets less efficient as it gets wider: the chord near the rim carries more than the
 semi-ellipse wants.
 
+## P5. The section (`section4.py`)
+
+Steady plane Navier–Stokes flow past an elliptic section of chord 1 at incidence, the full plane (incidence breaks
+the symmetry `cyl4.py` assumes): Taylor–Hood on a gmsh mesh (~28 000 velocity nodes), outer circle 80 chords, the
+stream imposed where x ≤ 0 and traction-free beyond, Newton continued in Reynolds number, forces from the residual
+on the body's nodes. `python section4.py check`: a circle gives C_D 2.013 and 1.506 at Re 20 and 40 (`cyl4.py`, with
+its boundary 200 D away: 2.005, 1.500).
+
+| | Re 50 | Re 100 | Re 200 |
+|---|---|---|---|
+| lift slope per radian, 5% thick (from 4°) | 3.46 | 3.68 | 3.90 |
+| lift slope, 10% thick | 3.10 | 3.24 | 3.38 |
+| C_D at zero incidence, 5% / 10% | 0.574 / 0.610 | 0.384 / 0.412 | 0.259 / 0.281 |
+| best C_L/C_D of the section, 5% thick | 1.21 | 1.60 | 2.08 |
+
+So at the Reynolds numbers P4 can reach, the section lifts about half as well as thin-aerofoil theory says and
+nothing glides better than 2:1. Put under the lifting line's mean downwash, a round wing of a/c = 8 and our own wing
+of aspect ratio 8 reach best L/D of 1.96 and 1.97 at Re 200: the planform, and the dimension, hardly matter while
+the section's drag dominates. The doubled induced drag of P1 is a high-Reynolds-number statement. Not checked
+against published low-Re aerofoil data yet; steady branch only; lift still rising at 18° at Re 50 and 100.
+
+The lifting line depends on the section only through a₀c, so `line4.py`'s one table serves every section
+(`span(shape, a0)` in law.js: half the lift slope is twice the a/c).
+
 ## `js/law.js`: the law, for a flight model
 
-No DOM, no imports, made from `data/line.json`. `coefficients(shape, alpha, opts)` for `disc` (a/c), `disc-elliptic`
-and `strip` (our finite wing); `leastInducedDrag`. **It has no stall, no profile drag and no moment**: those wait
-for section data (P5), and `STATUS.provisional` says so. `test/law.selftest.mjs` (8 checks) holds it to the data
-and the closed forms. ana copies it byte for byte.
+No DOM, no imports, **generated** by `node kata/wing4/mklaw.mjs` from `data/line.json` and `data/section-tau*.json`
+(never edit it). `span(shape, a0)` is the lifting line; `coefficients(shape, alpha, opts)` adds a section: thin
+aerofoil by default, or `opts.section = { tau, Re }` for a computed one under the mean downwash (an approximation,
+exact only for the least-drag loading). No moment, nothing above Re 200: `STATUS.provisional` says so.
+`test/law.selftest.mjs` (14 checks) holds it to the data, the closed forms and the generator. ana copies it byte
+for byte.
 
 ## Limits
 
@@ -77,5 +103,7 @@ at any Reynolds number we can compute agrees is P4. Prior art: [`../papers/w2/PR
 ```bash
 pip install numpy scipy scikit-fem gmsh     # and apt-get install libglu1-mesa for gmsh
 cd kata/wing4 && python trefftz4.py && python line4.py     # ~1 min -> data/trefftz.json, data/line.json
+python section4.py check && python section4.py 0.05 && python section4.py 0.1   # ~10 min each -> data/section-tau*.json
+node mklaw.mjs                                             # -> js/law.js
 node test/law.selftest.mjs
 ```

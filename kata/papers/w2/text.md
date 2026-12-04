@@ -1,6 +1,6 @@
 # A wing in four dimensions
 
-*Draft 0, 2026-12-04. A working write-up, started while the work is under way so that nothing is lost: sections 2 to 4 are computed, sections 5 and 6 say what is not. Linear, inviscid theory only so far. Not audited. The plan and who is doing what are in `PLAN.md`.*
+*Draft 1, 2026-12-04. A working write-up, started while the work is under way so that nothing is lost: sections 2 to 5 are computed, sections 6 and 7 say what is not. Linear, inviscid theory only so far. Not audited. The plan and who is doing what are in `PLAN.md`.*
 
 ## Abstract
 
@@ -82,14 +82,32 @@ As an integral equation its kernel is 1/|x − x′|³ over the planform, the op
 
 A round wing of constant chord gets less efficient as it gets wider, losing {{lose16}} at a/c = 16: the chord near the rim carries more than the semi-ellipse wants, and there is more rim the wider the wing. A lifting line knows the chord only through the section's lift slope, so the columns at a/c of 1 and 2 are outside what it can be trusted for.
 
-## 5. What is not done
+## 5. The section, computed
+
+Sections 2 to 4 are inviscid. What a wing does also depends on its section, which by the rule is plane flow past an aerofoil and is the same in four dimensions as in ours. We computed it at the Reynolds numbers a later flow computation of the whole wing can reach: steady Navier–Stokes flow past an elliptic section, 5% and 10% thick, at chord Reynolds numbers of 50, 100 and 200 and incidences up to 18° (finite elements, {{secNodes}} velocity nodes, outer boundary 80 chords; the same code returns a circle's drag within 0.4% of our earlier solver's).
+
+| chord Reynolds number | 50 | 100 | 200 |
+|---|---|---|---|
+| lift slope per radian, 5% thick | {{a0_50}} | {{a0_100}} | {{a0_200}} |
+| the same, 10% thick | {{a0t_50}} | {{a0t_100}} | {{a0t_200}} |
+| drag coefficient at zero incidence, 5% thick | {{cd0_50}} | {{cd0_100}} | {{cd0_200}} |
+| lift coefficient at 10° and at 18°, 5% thick | {{cl10_50}}, {{cl18_50}} | {{cl10_100}}, {{cl18_100}} | {{cl10_200}}, {{cl18_200}} |
+| best lift over drag of the section alone | {{ldSec_50}} | {{ldSec_100}} | {{ldSec_200}} |
+| best lift over drag, round wing, a/c = 8 | {{ldDisc_50}} | {{ldDisc_100}} | {{ldDisc_200}} |
+| best lift over drag, our wing, aspect ratio 8 | {{ldStrip_50}} | {{ldStrip_100}} | {{ldStrip_200}} |
+
+At these Reynolds numbers a section's lift slope is about {{a0share}} of the inviscid 2π and its drag is large, so nothing glides better than about two to one, in four dimensions or in three. The last two rows put the section under the lifting line's mean downwash (an approximation: the downwash is uniform only for the least-drag loading): the round wing and our own wing of the same proportions differ by under 1%, because the drag is nearly all the section's. **So the cost of the fourth dimension that section 2 found, nearly twice the induced drag, is a statement about wings at high Reynolds number, where the section's drag is small. We cannot compute there.** These are steady solutions; whether the flow sheds at the higher incidences was not examined, and lift is still rising at 18° at the two lower Reynolds numbers.
+
+The lifting line knows the section only through the product of its lift slope and chord, so one table serves every section: a section with half the lift slope is the same problem as a wing of twice the a/c.
+
+## 6. What is not done
 
 - **A computed flow.** The round wing at incidence is rotationally symmetric in its span plane, so its viscous flow is a three-dimensional computation, as the wire's tube was. Until it is done, sections 2 and 4 are theory checked only against themselves.
-- **Section data.** No stall, no profile drag, no moment: the lift and drag law published for the flight model (`wing4/js/law.js`) carries none and says so.
+- **Section data above Re 200**, a moment, and unsteady stall. The law published for the flight model (`wing4/js/law.js`) carries the computed sections and says where they end.
 - **The aeroplane.** Trim, glide and turning (a bank has a direction as well as a size), which surfaces a 4D aircraft needs to stay pointed, and a flight model for the FLY widget are the second author's instance's work, under way.
 - **The wake's roll-up**, and whether the flat wake of section 2 is stable.
 
-## 6. How each result was checked
+## 7. How each result was checked
 
 | result | our own checks | independent of us | what is missing |
 |---|---|---|---|
@@ -97,6 +115,7 @@ A round wing of constant chord gets less efficient as it gets wider, losing {{lo
 | The round span: (3/16) L²/(ρU²a³) | finite elements: {{kHalf}}, the least of ten loadings; M′ = {{mPrime}} ρa³ against 8/3 | not audited. The second instance's boundary-element solver gives {{anaDisc}}; it shares no code with ours, but is the same hand in the sense that matters | an audit; Lamb's article read at first hand |
 | The best planform | none of ours; this is the second instance's computation alone, with three known cases reproduced | not audited | a second computation; a proof or a literature result |
 | The lifting line | the elliptic chord's closed form to four figures | not audited | a computed flow; lifting-surface corrections at small a/c |
+| The section | a circle's drag against our earlier solver (0.4%); zero lift at zero incidence; every Newton solve converged | not audited; not compared with published low-Reynolds-number aerofoil data | that comparison; a mesh and domain study; whether these steady flows are stable |
 | Prior art | a web search of about 35 queries (`PRIOR-ART.md`): Munk for the form; no wing theory above three dimensions found; a qualitative essay on 4D aircraft design [W] | not audited | paywalled, pre-1980, Russian and German literature; an independent search |
 
 ## References

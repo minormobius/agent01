@@ -17,5 +17,11 @@ export const V = { kHalf: f5(T.k_half), kErr: (100 * Math.abs(T.k_half / (3 / 16
 for (const c0 of [0.5, 0.25, 0.125]) { const k = String(c0).replace("0.", "p"); V["el" + k] = f4(le(c0).CLalpha); V["elx" + k] = f4(le(c0).CLalpha_pencil); }
 for (const ac of [1, 2, 3, 4, 6, 8, 12, 16]) { const r = lc(ac); V["cs" + ac] = f2(r.CLalpha); V["ck" + ac] = f3(r.CDi_over_CL2); V["ce" + ac] = f3(r.efficiency); }
 V.lose16 = (100 * (1 - lc(16).efficiency)).toFixed(0) + "%";
+/* the section (wing4/section4.py) and the law with it (wing4/js/law.js) */
+import { coefficients, SECTIONS } from "../../wing4/js/law.js";
+{ const sec = (tau, Re, al) => J(`section-tau${tau}.json`).rows.find((r) => r.Re === Re && r.alpha === al), best = (shape, Re) => { let b = 0; for (let d = 1; d <= 18; d += 0.25) { const r = coefficients(shape, (d * Math.PI) / 180, { section: { tau: 0.05, Re } }); b = Math.max(b, r.CL / r.CD); } return b; };
+  for (const Re of [50, 100, 200]) { V["a0_" + Re] = f2(SECTIONS["0.05@" + Re].a0); V["a0t_" + Re] = f2(SECTIONS["0.1@" + Re].a0); V["cd0_" + Re] = f3(sec(0.05, Re, 0).CD); V["cd0t_" + Re] = f3(sec(0.1, Re, 0).CD); V["cl10_" + Re] = f2(sec(0.05, Re, 10).CL); V["cl18_" + Re] = f2(sec(0.05, Re, 18).CL);
+    V["ldSec_" + Re] = f2(Math.max(...J("section-tau0.05.json").rows.filter((r) => r.Re === Re).map((r) => r.CL / r.CD))); V["ldDisc_" + Re] = f2(best({ kind: "disc", aOverC: 8 }, Re)); V["ldStrip_" + Re] = f2(best({ kind: "strip", AR: 8 }, Re)); }
+  V.secNodes = String(sec(0.05, 50, 0).nodes); V.a0share = (100 * SECTIONS["0.05@200"].a0 / (2 * Math.PI)).toFixed(0) + "%"; }
 export function fill(text, vals = V) { const missing = []; return { out: text.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vals ? vals[k] : (missing.push(k), m))), missing }; }
 if (process.argv[1] && process.argv[1].endsWith("values.mjs")) console.log(V);
