@@ -184,7 +184,7 @@ const auth = new AuthClient();
 const $ = (id) => document.getElementById(id);
 function who(user) {
   $('signedin').hidden = !user; $('handle').hidden = !!user;
-  if (user) $('signedin').textContent = `as @${user.handle}`;
+  if (user) $('signedin').textContent = `Signed in as @${user.handle} (your mino.mobi sign-in carries over from other sites)`;
   $('sign').textContent = user ? 'Sign and send' : 'Sign in with Bluesky';
 }
 auth.onAuthChange(who); auth.init().catch(() => who(null));
@@ -208,7 +208,11 @@ $('sign').onclick = async () => {
     decisions = {}; save();
     $('sent').textContent = `Signed and published ${n} decision${n === 1 ? '' : 's'} from @${user.handle}. Reloading…`;
     setTimeout(() => location.reload(), 1200);
-  } catch (e) { $('sent').textContent = `Couldn't sign: ${e.message}. Your decisions are kept; the GitHub route below still works.`; }
+  } catch (e) {
+    $('sent').textContent = /invalid_scope/.test(e.message)
+      ? "Couldn't sign: auth.mino.mobi doesn't allow board records yet (its scope list needs com.minomobi.board.*). Your decisions are kept; the GitHub route below works meanwhile."
+      : `Couldn't sign: ${e.message}. Your decisions are kept; the GitHub route below still works.`;
+  }
 };
 document.getElementById('copy').onclick = async () => { try { await navigator.clipboard.writeText(await batch()); document.getElementById('sent').textContent = 'Copied as one outbox file.'; } catch { document.getElementById('sent').textContent = 'Clipboard refused; use Send.'; } };
 tray();
