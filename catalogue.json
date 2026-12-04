@@ -5995,6 +5995,22 @@
       ]
     },
     {
+      "n": "ana-drive",
+      "u": "https://ana.mino.mobi/drive/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-04",
+      "b": "2026-12-04",
+      "p": "ana",
+      "surface": "ana",
+      "d": "Drive a car through a city laid out for four dimensions, by hand or on autopilot. Its ground is 3D, so a street is a sheet and a road is where two sheets cross: a lattice on three axes with six ways out of every crossing, and lights that give each axis its turn. You see the slice through your car that holds forward, right and up, so every turn leaves what you can see, partly right or left and partly ana or kata, and the slice turns with you onto a new street cut from the same city. Lanes sit along the diagonal between a road's two cross axes (a line in 3D ground has no right), so both lanes are in view. The buildings and 600 cars of traffic are FLY's native city, cut exactly: a WebGL renderer with shadows, facades by style, lane markings, day, evening and night, on a planet whose horizon is 70 m from the driver's seat. Links across the border sheets make the six districts one city to drive.",
+      "tags": [
+        "webgl",
+        "math"
+      ]
+    },
+    {
       "n": "hyperball",
       "u": "https://hyperball.mino.mobi/",
       "c": "games",

@@ -12,8 +12,12 @@ const onStreet = (p) => !Y.buildingAt(noCars, P4(p));
 {
   let bad = 0, samples = 0;
   for (const e of net.edges) { if (e.dir < 0) continue; const a = net.nodes[e.from].p; for (const f of [0, 0.25, 0.5, 0.75, 1]) { samples++; if (!onStreet(a.map((x, j) => x + e.e[j] * e.len * f))) bad++; } }
-  const deg = net.nodes.map((n) => n.out.length), six = deg.filter((d) => d === 6).length, axes = new Set(net.edges.map((e) => e.ax));
-  ok(bad === 0 && axes.size === 3 && six > net.nodes.length * 0.3, `the roads are the lines where street sheets cross: ${net.nodes.length} crossings, ${net.edges.length / 2} roads on 3 axes, all ${samples} points sampled along them in the open; ${six} crossings have all six ways out`);
+  const lit = net.nodes.filter((n) => !n.free), six = lit.filter((n) => n.out.filter((o) => net.edges[o].ax >= 0).length === 6).length, axes = new Set(net.edges.filter((e) => e.ax >= 0).map((e) => e.ax));
+  ok(bad === 0 && axes.size === 3 && six > lit.length * 0.3, `the roads are the lines where street sheets cross: ${lit.length} crossings, ${net.edges.length / 2} roads on 3 axes (${net.links} of them links across border sheets), all ${samples} points sampled along them in the open; ${six} crossings have all six ways out`);
+  // the links make one city: from any crossing you can drive to any other (strongly connected, on lanes)
+  const reach = (start, fwd) => { const seen = new Set([start]), st = [start]; while (st.length) { const n = st.pop(); for (const e of net.edges) { const [a, b] = fwd ? [e.from, e.to] : [e.to, e.from]; if (a === n && !seen.has(b)) { seen.add(b); st.push(b); } } } return seen; };
+  const f = reach(0, true), b = reach(0, false), both = [...f].filter((n) => b.has(n)).length, dist = new Set(net.nodes.map((n) => n.k));
+  ok(both / net.nodes.length > 0.97 && net.links >= dist.size - 1, `one city: ${net.links} links join its ${dist.size} districts; ${both} of ${net.nodes.length} crossings reach each other both ways`);
 }
 // run five minutes, watching everything
 const before = tr.cars.map((c) => ({ e: c.e, s: c.s })), passed = new Array(tr.cars.length).fill(0), lastE = tr.cars.map((c) => c.e);
@@ -27,7 +31,7 @@ for (let k = 0; k < 3000; k++) {
     // inside a crossing (within 3 m of its centre), two cars that came in on different axes at once (a car turning
     // out counts by the axis it came in on: its turn is part of that axis's green)
     const near = new Map();
-    for (const c of tr.cars) { const e = net.edges[c.e]; let n = -1, ax = e.ax; if (c.s < 3) { n = e.from; ax = c.inAx ?? e.ax; } else if (e.len - c.s < 3) n = e.to; if (n < 0) continue; const s = near.get(n) || new Set(); s.add(ax); near.set(n, s); }
+    for (const c of tr.cars) { const e = net.edges[c.e]; let n = -1, ax = e.ax; if (c.s < 3) { n = e.from; ax = c.inAx ?? e.ax; } else if (e.len - c.s < 3) n = e.to; if (n < 0 || net.nodes[n].free) continue; const s = near.get(n) || new Set(); s.add(ax); near.set(n, s); }
     for (const s of near.values()) if (s.size > 1) clash++;
   }
 }
@@ -35,7 +39,7 @@ tSim = performance.now() - tSim;
 const moved = passed.filter((x) => x > 0).length;
 ok(overlap === 0, `no car ever inside the one ahead: checked every second for 5 minutes, ${tr.cars.length} cars`);
 ok(offRoad === 0, `every car always on a road: ${checks} positions, none inside a building or a plot`);
-ok(clash === 0, `the lights hold: no two cars that came in on different axes inside a crossing at once (300 checks of ${net.nodes.length} crossings)`);
+ok(clash === 0, `the lights hold: no two cars that came in on different axes inside a crossing at once (300 checks of ${net.nodes.filter((n) => !n.free).length} crossings; the border crossings have none)`);
 ok(moved > tr.cars.length * 0.97 && crossLastMinute > tr.cars.length, `no gridlock: ${moved} of ${tr.cars.length} cars got through at least one crossing, and ${crossLastMinute} crossings were made in the fifth minute; 5 minutes simulated in ${Math.round(tSim)} ms`);
 // three-phase lights: each axis green 9 s of every 33, never two at once
 {
@@ -58,6 +62,22 @@ ok(moved > tr.cars.length * 0.97 && crossLastMinute > tr.cars.length, `no gridlo
     const e = net.edges[c.e], side = net.D[e.k].R[(e.ax + 2) % 3], q = c.p.map((x, j) => x + side[j] * 3); const b2 = Y.buildingAt(wd, P4(q)); if (!b2 || b2.car !== c) miss++;
   }
   ok(hit === tried && miss === tried, `FLY sees the cars: each car's centre is that car to buildingAt (${hit}/${tried}), 1.5 m tall; 3 m to its side is not (${miss}/${tried})`);
+}
+// routes: the shortest way between two crossings, each step an exit of the last; an autopilot car follows it there
+{
+  const w2 = Y.buildWorld(1), t2 = w2.cities[0], tr2 = t2.traffic, n2 = t2.net, me = tr2.cars[0];
+  T.drive(tr2, me, 'auto');
+  let goal = -1, far = 0; for (let i = 0; i < n2.nodes.length; i++) { const d = Math.hypot(...n2.nodes[i].p.map((x, j) => x - me.p[j])); if (!n2.nodes[i].free && d > far && n2.nodes[i].k !== n2.edges[me.e].k) { far = d; goal = i; } }
+  const r = T.route(n2, me.e, goal), chain = r && r.every((x, i) => T.exits(n2, i ? r[i - 1] : me.e).includes(x)) && n2.edges[r[r.length - 1]].to === goal;
+  me.plan = r; T.rechoose(tr2, me); let arrived = -1;
+  me.arrive = (_, c) => { if (arrived < 0 && n2.edges[c.prev].to === goal) arrived = tr2.t; };
+  for (let k = 0; k < 6000 && arrived < 0; k++) T.step(tr2, 0.1);
+  const len = r.reduce((a, x) => a + n2.edges[x].len, 0);
+  ok(chain && arrived > 0, `a route: ${r.length} roads, ${Math.round(len)} m, to the crossing farthest away in another district (${Math.round(far)} m off); on autopilot, through the lights, it arrives in ${Math.round(arrived)} s`);
+  // by hand: full throttle, lights ignored, still never inside the car ahead; reds counted
+  const hand = tr2.cars[1]; T.drive(tr2, hand, 'hand'); hand.ctl.throttle = 1; let over = 0, top = 0;
+  for (let k = 0; k < 1200; k++) { T.step(tr2, 0.1); top = Math.max(top, hand.v); for (const e of n2.edges) for (let i = 1; i < e.cars.length; i++) if (e.cars[i - 1].s - e.cars[i].s < T.CAR.length - 1e-6) over++; }
+  ok(over === 0 && top <= T.HAND.top && top > 10, `by hand: two minutes at full throttle, top speed ${top.toFixed(1)} m/s (limit ${T.HAND.top}), ${hand.reds || 0} red lights run, and still never inside the car ahead`);
 }
 console.log(`${fails ? '✗' : '✓'} traffic: ${passes} passed, ${fails} failed`);
 process.exit(fails ? 1 : 0);

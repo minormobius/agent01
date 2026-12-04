@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#07080c" />
+<meta name="description" content="DRIVE — a car in a city laid out in four dimensions. The ground is 3D, so streets are sheets and roads are the lines where two sheets cross: a lattice with six ways out of every crossing. Drive it by hand or on autopilot, through lights that give each of three axes its turn, and see the city as the slice through you that holds forward, right and up." />
+<title>DRIVE — ana</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="css/drive.css" />
+</head>
+<body class="is4">
+<div class="app">
+  <div class="stage" id="stage">
+    <canvas id="gl" aria-label="Your view: the slice of the 4D city through your car that holds forward, right and up"></canvas>
+    <canvas id="ov" aria-hidden="true"></canvas>
+    <canvas id="map" aria-label="The city's roads round you, heading up: white in your slice, teal ana of it, rose kata"></canvas>
+    <div id="bar">
+      <a class="home" href="../">ana</a>
+      <b>DRIVE</b>
+      <button type="button" id="autoB" class="on">autopilot</button>
+      <button type="button" id="viewB">view: chase</button>
+      <button type="button" id="timeB">day</button>
+      <button type="button" id="goalB">new destination</button>
+      <button type="button" id="mapB" class="on">map</button>
+    </div>
+    <div id="cap">You're driving in a city built for four dimensions. Its ground is 3D, so a street is a sheet and a road is where two sheets cross: six ways out of every crossing, four of them out of the slice you see, toward <b style="color:var(--ana)">ana</b> or <b style="color:var(--kata)">kata</b>. The autopilot is driving; press ↑ (or go) to take over, pick your turn on the pad, space to hand back.</div>
+    <div id="toast"></div>
+    <div id="padL">turn at the next crossing</div>
+    <canvas id="pad" aria-label="The next crossing's ways out: right and left across, ana up, kata down, straight on in the middle. Tap one to take it."></canvas>
+    <div id="swingB"><button id="swL" aria-label="swing your slice toward kata">↺</button><button id="sqB" aria-label="square the slice up">⊡</button><button id="swR" aria-label="swing your slice toward ana">↻</button></div>
+    <div id="pedals"><button id="brakeP" aria-label="brake">brake</button><button id="goP" aria-label="accelerate">go</button></div>
+    <div class="nogl" id="loading">laying out the city…</div>
+  </div>
+  <div class="panel">
+    <section>
+      <h2>DRIVE</h2>
+      <div id="facts" class="rows"></div>
+    </section>
+    <details open><summary>a city for four dimensions</summary>
+      <p>In four dimensions the ground under your wheels is <b>three-dimensional</b>. To divide a 3D ground into blocks, a street has to be a <b>sheet</b>, a slab 10 m thick, as a line divides a plane. So the blocks are cubes, each split into eight plots, and the city is a ball of town round its core: the same plots laid flat would sit two and a half times further out. Towers stand in the middle, villas at the edge (FLY's native city, <a href="../fly/">ana/fly</a>).</p>
+      <p>A <b>road</b> is where two sheets cross: a line. Roads run on three axes, so a crossing has <b>six ways out</b>: on, back, and four turns. Your eyes hold forward, right and up; the slice of the ground you see is a plane through your road, so of the four turns, none lies in it. Each one goes partly right or left and partly <b style="color:var(--ana)">ana</b> or <b style="color:var(--kata)">kata</b>, out of what you can see. Take one and the slice turns with you: a new street, new buildings, cut from the same city.</p>
+      <p>Driving on the right needs a right, and a line in 3D ground has a whole plane round it, with no right. So here a lane sits off the centre line along the diagonal between the road's two cross axes. The slice you see holds that diagonal, so both lanes, and the oncoming cars, are in view. <b>Swing</b> (↺ ↻, or Q and E) turns the slice round your road, and the street you see changes: at 45° you are looking straight down one of the sheets your road lies in, a wide paved square.</p>
+      <p>The lights give each axis its turn: green 9 s (amber at the end), then 2 s all red, so a cycle of 33 s. Between districts, whose grids are turned against each other, links run along the border sheets, with no lights.</p>
+    </details>
+    <details><summary>controls, and what's exact</summary>
+      <p><b>Keys</b>: ↑/W go, ↓/S brake (either takes the wheel from the autopilot); ←/→ choose your turn at the next crossing; space hands back to the autopilot; Q/E swing the slice, X squares it up; V the camera, N the time of day, R a new destination, P pause. <b>Touch</b>: go and brake bottom right, the turn pad bottom left (its dots are the next crossing's ways out: right and left across it, ana up, kata down, on in the middle).</p>
+      <p>Every building is a box in its district's grid; the slice cuts it in a polygon, raised straight up, so what you see is exactly what FLY's <code>buildingAt</code> says is there (the selftest compares them at 20,000 points). The same goes for the cars, which in 4D are boxes too. The slice of the planet is a sphere 1.3 km in radius: the street ahead drops away over the horizon, and from the driver's seat that horizon is 70 m off. The traffic is FLY's (<code>fly/js/traffic.js</code>): 600 cars on the lattice, following distances by the intelligent driver model, deterministic.</p>
+    </details>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

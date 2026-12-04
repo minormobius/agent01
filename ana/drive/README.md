@@ -1,0 +1,46 @@
+# DRIVE — ana.mino.mobi/drive/
+
+A car in FLY's native 4D city, driven by hand or on autopilot. The ground is 3D, so a street is a sheet and a road
+is where two sheets cross: a lattice on three axes, six ways out of a crossing. You see the slice through your car
+that holds forward, right and up.
+
+## Files
+
+- `js/scene.js` (no DOM): the slicing. In the city's gnomonic chart (fly.js `buildingAt`'s u, v, w) a hyperplane
+  through the planet's centre is exactly a plane, so `boxSection` cuts each building (a box in its district's grid,
+  from fly.js `cityBlocks`) in a convex polygon, clipped to its district's Voronoi cell less the border sheet, the
+  city's rim (a 64-gon) and the plaza (a tangent line). `world` puts an in-plane point at its place in the 3D slice:
+  direction (x/R0, k, y/R0), radius R0 + height, which is cityPoint seen in the slice's basis. `carSections` cuts the
+  cars (body, cabin, wheels: boxes in each lane's frame); `terrain` lays the land round you on a polar grid from
+  fly.js `ground`; `carView` is the driven car's pose with its turn through a crossing drawn as a curve (centre line a
+  quadratic over 7 m each side, frame slerped); `frameOf(edge, swing)` is the view's frame on a road.
+- `js/gl.js`: WebGL2. One sun with a 2048² shadow map (orthographic, 340 m round the car, normal-offset bias), the
+  sky, the ground (the city's paving worked out per pixel from the six districts' seeds and grids: asphalt where two
+  sheets cross, with the centre line, edges and stop lines; slabs on a sheet; lawn on a plot; the plaza; the land
+  from fly.js's materials past the rim), and the meshes: facades by style (storeys of 3.6 m, bays by style, glass
+  reflecting the sky, windows lit at night by hash), roofs, cars (paint, glass, lamps). `worldOf` in the shaders is
+  scene.js's `world`.
+- `js/main.js`: the page. The slicing plane goes through your car's centre and holds its road and (unswung) its
+  lane diagonal; it changes only when you turn or swing, and the buildings are re-cut then. The ground is re-laid
+  when the plane turns (coarse while turning) or you've gone 60 m. Signal gantries over your road show your axis's
+  light. The overlay draws the next crossing's ways out (gold: the one you'll take), the destination with its ana
+  offset, and the HUD; the turn pad shows the same exits by direction (right and left across, ana up, kata down);
+  the map is heading-up, roads coloured by how far ana or kata of your slice they run.
+
+The traffic is FLY's (`../fly/js/traffic.js`): `drive(tr, car, mode)` makes a car the driven one; `route` finds the
+way; `rechoose` applies a changed turn if the car hasn't committed to the crossing. By hand the lights are yours to
+keep (red lights run are counted), but you still can't drive into the car ahead.
+
+## Checks
+
+`node ana/drive/test/drive.selftest.mjs` (~13 s): in six slices the cut buildings agree with FLY's `buildingAt` at
+29,999 of 30,000 random points (the odd one where three districts meet) with every height right; `world` is
+cityPoint to 10⁻¹⁵; cut cars agree with `carAt`; 200 s of autopilot keeps the frame square and the car from jumping
+through 8 turns; the four turns at a full crossing are each half across and half ana/kata, and swung 45° two lie in
+the slice; both lanes lie in the default slice; the ground under the city is level and the land is fly.js's.
+
+## Next
+
+How the city looks: street trees and kerbs on the lawns, street lights as objects, varied roofs and set-backs, a
+finer facade vocabulary per district, reflections. The cars driven by OpenGigaflow's policy
+([`../fly/TRAFFIC.md`](../fly/TRAFFIC.md)).

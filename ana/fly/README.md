@@ -77,21 +77,26 @@ beacons and the square of your view plane. ~2.3 s to build, ~28 fps in a headles
 ## Traffic (`js/traffic.js`, no DOM)
 
 In the native city the roads are the lines where two street sheets cross: a cubic lattice in the 3D ground, three
-axes, six ways out of a crossing (961 crossings, 2,116 roads in city 0). Every turn lies in one sheet, so every turn
-is a 2D turn. 600 cars drive it deterministically: IDM car-following on each lane, three-phase lights (one axis green
-9 s, then 2 s all-red, so a cycle of 33 s), a seeded choice of exit at each crossing, and a car past the stop line
+axes, six ways out of a crossing (961 crossings in city 0). Every turn lies in one sheet, so every turn is a 2D
+turn. The districts' grids are turned against each other, so 83 links join them: a road run on to the border
+sheet's middle plane, along it, and into the next district's road (unlit crossings on the border). 600 cars drive it
+deterministically: IDM car-following on each lane, three-phase lights (one axis green 9 s, the last 2.5 amber, then
+2 s all-red, so a cycle of 33 s), a seeded choice of exit at each crossing, and a car past the stop line (8 m out)
 commits and clears. "Drive on the right" means nothing on a line in 3D ground (the plane across a road has no right),
-so a lane sits off the centre line along the next axis round (0 → 1 → 2 → 0), plus one way and minus the other.
-`buildingAt` sees each car as a 4.5 × 2 × 2 m box (1.5 m tall) through a spatial hash, so the view draws cars like
+so a lane sits off the centre line along the diagonal between the road's two cross axes, plus one way and minus the
+other: then one plane holds the road and both its lanes, the plane [DRIVE](../drive/) shows. One car can be driven
+(`drive`: by hand, or on autopilot along a `route`). `buildingAt` sees each car as a 4.5 × 2 × 2 m box (1.5 m tall,
+turned to its lane) through a spatial hash, so the view draws cars like
 any building, and the slice cuts them like everything else. Sheets are paved, the road lines asphalt. The traffic
 button stops and starts it; the map shows the cars as yellow dots. ~1 ms a step. The plan for OpenGigaflow's driving
 policy on these roads is in [`TRAFFIC.md`](TRAFFIC.md).
 
 ## Checks
 
-`node ana/fly/test/traffic.selftest.mjs` (~14 s): every road in the open along its whole length, three axes, six ways
-out; five simulated minutes with no car inside the one ahead, every car on a road, no two cars from different axes in a
-crossing at once, no gridlock; the light cycle; determinism; `buildingAt` sees each car and not the lane beside it.
+`node ana/fly/test/traffic.selftest.mjs` (~22 s): every road in the open along its whole length, three axes, six ways
+out; the links make one city (every crossing reaches every other); five simulated minutes with no car inside the one ahead, every car on a road, no two cars from different axes in a
+crossing at once, no gridlock; the light cycle; determinism; `buildingAt` sees each car and not the lane beside it;
+a route to the farthest crossing driven on autopilot; two minutes at full throttle by hand, never into the car ahead.
 
 `node ana/fly/test/fly.selftest.mjs` (~5 s): the vendored morph is byte-identical; the tesseract map round-trips and
 the ground is continuous across its faces; the grids hold the noise; 14% sea; two cities, far apart, on level ground; the native

@@ -133,7 +133,7 @@ export function buildWorld(seed = 1, { cities = 2, cars = 600 } = {}) {
   const wd = { seed, h, grad, mat, sea, peaks, cities: [] };
   town.forEach((t, k) => wd.cities.push(k === 0 ? buildCity4(t.C, t.base, seed * 31 + k * 7 + 1) : buildCity(t.C, t.base, seed * 31 + k * 7 + 1)));
   // traffic on the native city's road lattice (js/traffic.js)
-  for (const t of wd.cities) if (t.kind === 'native' && cars > 0) { t.net = network(t, CITY4); t.traffic = traffic(t.net, cars, seed); }
+  for (const t of wd.cities) if (t.kind === 'native' && cars > 0) { t.net = network(t, CITY4, (p) => !plotAt(t, p[0], p[1], p[2])); t.traffic = traffic(t.net, cars, seed); }
   return wd;
 }
 function mulberry(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -201,6 +201,7 @@ export function buildingAt(wd, P) {
  *  between two districts is a sheet too, so it is a street. Storeys 3.6 m and a cap on height, both from BRUT⁴
  *  (kata/brut4: a column under a 3D floor carries 8× the load per bay that it would under a 2D one, so 4D towers stop
  *  short of 3D ones). */
+export const STYLES = { village: 8, medieval: 9, georgian: 10, haussmann: 11, villa: 12, modern: 13, glass: 14 };
 export const CITY4 = { radius: 320, plaza: 22, street: 10, districts: 6, storey: 3.6, maxStoreys: 26 };
 function buildCity4(C, base, seed) {
   const e = tangentFrame(C), rnd = mulberry(seed * 131 + 7), D = [];
@@ -269,6 +270,29 @@ function lotOf(t, k, a, b, c, r) {
   const storeys = Math.max(1, Math.min(CITY4.maxStoreys, Math.round((2 + 30 * Math.exp(-r / 95)) * (0.65 + 0.7 * h2))));
   const style = r < 80 ? STYLE.glass : r < 150 ? STYLE.modern : r < 215 ? STYLE.haussmann : r < 265 ? STYLE.georgian : h2 < 0.5 ? STYLE.villa : STYLE.village;
   return { h: storeys * CITY4.storey, storeys, style, setback: 0.5 + 4 * x * x, joined: r < 130, ribbon: r < 150 };
+}
+/** Every building of a native city as a box in its district's grid: { k (district), lo, hi (the box in grid
+ *  coordinates q = R·(p − s)), h, storeys, style, ribbon, id }, for a renderer that slices them exactly. A building
+ *  stands only where its district is nearest and off the border sheet, outside the plaza and inside the city
+ *  (plotAt's rules); a box here may reach past those, so clip it by them. */
+export function cityBlocks(t) {
+  const out = [], st = CITY4.street;
+  t.D.forEach((A, k) => {
+    const P = A.pitch, half = (P - st) / 2, span = Math.ceil((CITY4.radius + 300) / P), reach = half * 0.87 + 1;
+    for (let c0 = -span; c0 <= span; c0++) for (let c1 = -span; c1 <= span; c1++) for (let c2 = -span; c2 <= span; c2++) for (let o = 0; o < 8; o++) {
+      const oo = [o & 1, (o >> 1) & 1, o >> 2], cc = [c0, c1, c2], g = cc.map((c, j) => c * P + st + (oo[j] + 0.5) * half);
+      const p = [0, 1, 2].map((j) => A.s[j] + A.R[0][j] * g[0] + A.R[1][j] * g[1] + A.R[2][j] * g[2]);
+      const r = Math.hypot(...p); if (r > CITY4.radius + reach) continue;
+      // near enough this district's cell to reach into it
+      let outside = 0; for (let j = 0; j < t.D.length; j++) { if (j === k) continue; const m = t.D[j].s.map((x, i) => x - A.s[i]), sep = Math.hypot(...m), d = (p[0] * m[0] + p[1] * m[1] + p[2] * m[2]) / sep - (t.D[j].s.reduce((a, x) => a + x * x, 0) - A.s.reduce((a, x) => a + x * x, 0)) / (2 * sep); outside = Math.max(outside, d); }
+      if (outside > reach) continue;
+      const lot = lotOf(t, k, c0 * 2 + oo[0], c1 * 2 + oo[1], c2 * 2 + oo[2], r); if (!lot) continue;
+      const sb = lot.setback, si = lot.joined ? 0 : sb, lo = [], hi = [];
+      for (let j = 0; j < 3; j++) { const base = cc[j] * P + st + oo[j] * half; lo.push(base + (oo[j] ? si : sb)); hi.push(base + (oo[j] ? half - sb : half - si)); }
+      out.push({ k, lo, hi, h: lot.h, storeys: lot.storeys, style: lot.style, ribbon: lot.ribbon, id: out.length });
+    }
+  });
+  return out;
 }
 /** The planner's numbers: plots built, mean distance from a plot to the core, and the same plots laid out flat (each
  *  plot's square, at the same share built, filling a disc round the core: mean distance ⅔ of the disc's radius). */
