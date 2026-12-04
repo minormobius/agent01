@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="77c69cea541f1cda6139b4971dd2ee71cc1c75a4d24bcdfc35d66e3b8e384af4" />
+<meta name="source-sha256" content="425ec351b4519a269758754b1179e6f3e6de0ea28815e22548890f003880d33e" />
 <title>Paper 4 · Audit sheet: what to reproduce, and what would count as agreement</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../../p1/paper.css" />
@@ -90,17 +90,24 @@ needs a model of the collapse. The book’s burning stages below 1.3 GK do
 not move; its last stage (element 20 ash, 1.44 GK) can no longer be
 reached by a hydrostatic core.</p>
 <p><strong>F02 (high): the gas’s composition in the four-dimensional
-equation of state. Open.</strong> Every non-proton charge up to 2 is
-counted as helium-4, the electron fraction is always
+equation of state. Fixed in code (2026-12-04); reruns in
+progress.</strong> Every non-proton charge up to 2 is counted as
+helium-4, the electron fraction is always
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(1+X)/2</annotation></semantics></math>,
 and the heavy charge is passed where a mass fraction is expected; the
-density solve can return without a bracket. Fixing it means explicit
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow></msub><annotation encoding="application/x-tex">Y_\mathrm{ion}</annotation></semantics></math>,
+density solve can return without a bracket. The four-dimensional stars
+now carry
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mi>e</mi></msub><annotation encoding="application/x-tex">Y_e</annotation></semantics></math>
 and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msup><mi>Z</mi><mn>2</mn></msup><mi>X</mi><mi>/</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">\sum Z^2X/A</annotation></semantics></math>,
-then rerunning representative stars. Not done yet: it needs runner
-time.</p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow></msub><annotation encoding="application/x-tex">Y_\mathrm{ion}</annotation></semantics></math>
+counted species by species (the <a class="wk" href="https://en.wikipedia.org/wiki/Opacity" title="Wikipedia: Opacity">opacity</a>’s electron count too), and the
+density solve widens its bracket instead of returning an unsolved guess.
+Measured on the final tracks’ profiles, the old counting was at most
+about 2% off in density in the heavy-ash cores near our strength, and
+6–20% off in the helium-3 layers of stars at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+≥ 1.65. Representative stars are being rerun on the corrected code; the
+lives quoted are the old code’s until they report.</p>
 <p><strong>F03 (high): “Ledoux” is a stand-in. Text corrected; the
 criterion itself is not implemented.</strong> The rule that runs holds a
 layer out of the stirred core when its hydrogen differs from the core’s
@@ -494,7 +501,7 @@ conditions left most of the mass as nucleons and helium-4, or landed
 below about
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
 = 100: the abstract’s band of very heavy elements, the galaxy’s metals
-(A7) and the second generation’s <a class="wk" href="https://en.wikipedia.org/wiki/Opacity" title="Wikipedia: Opacity">opacity</a> all rest on it.</p>
+(A7) and the second generation’s opacity all rest on it.</p>
 <p><strong>Not tested here:</strong> the drop’s coefficients (from
 four-dimensional nuclear matter with a three-nucleon force of range 1.4
 fm; other ranges move the band from about element 100 to 250, which the

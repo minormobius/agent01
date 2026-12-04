@@ -39,10 +39,13 @@ computed and marked conditional throughout (abstract, sections 4–6, status pag
 the collapse. The book's burning stages below 1.3 GK do not move; its last stage (element 20 ash, 1.44 GK) can no
 longer be reached by a hydrostatic core.
 
-**F02 (high): the gas's composition in the four-dimensional equation of state. Open.** Every non-proton charge up to 2
+**F02 (high): the gas's composition in the four-dimensional equation of state. Fixed in code (2026-12-04); reruns in progress.** Every non-proton charge up to 2
 is counted as helium-4, the electron fraction is always $(1+X)/2$, and the heavy charge is passed where a mass fraction
-is expected; the density solve can return without a bracket. Fixing it means explicit $Y_\mathrm{ion}$, $Y_e$ and
-$\sum Z^2X/A$, then rerunning representative stars. Not done yet: it needs runner time.
+is expected; the density solve can return without a bracket. The four-dimensional stars now carry $Y_e$ and $Y_\mathrm{ion}$ counted species by
+species (the opacity's electron count too), and the density solve widens its bracket instead of returning an unsolved
+guess. Measured on the final tracks' profiles, the old counting was at most about 2% off in density in the heavy-ash
+cores near our strength, and 6–20% off in the helium-3 layers of stars at $s$ ≥ 1.65. Representative stars are being
+rerun on the corrected code; the lives quoted are the old code's until they report.
 
 **F03 (high): "Ledoux" is a stand-in. Text corrected; the criterion itself is not implemented.** The rule that runs
 holds a layer out of the stirred core when its hydrogen differs from the core's by more than 0.02. Section 4 now says

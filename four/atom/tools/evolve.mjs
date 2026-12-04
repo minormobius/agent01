@@ -135,8 +135,10 @@ function fourWorld(Grel, s, ff = 1, plasma = false, gen2 = null) {
   if (gen2?.seeds) { const top = sh.SPEC.at(-1); for (const [z, share] of Object.entries(gen2.mix)) { const k = [`${z}-${2 * z}`, `${z}-${2 * z + 1}`, `${z}-${2 * z - 1}`].find((x) => sh.SPEC.includes(x)) ?? top; X0[k] = (X0[k] ?? 0) + gen2.Z * share; } }
   // kfPow: the metals' opacity factor raised to this power; 1 always, except while the zero-age solve continues in it
   const init = sh.fromX(X0), kf = gen2?.kappa ? kappaFactor4(gen2) : null; let kfPow = 1;
-  const parts = (y) => { let X = y[iP] * A[iP], He = 0, ions = 0, zz = 0; for (let i = 0; i < sh.NS; i++) { const x = y[i] * A[i]; zz += y[i] * Z[i] * Z[i]; if (i === iP) continue; if (Z[i] <= 2) He += x; else ions += y[i]; } return { X, He, ions, zz }; };
-  const comp = (y) => { const p = parts(y); return { X: p.X, Y: p.He, Z: 14 * p.ions }; }; // rhoOf counts ions as X + Y/4 + Z/14
+  const parts = (y) => { let X = y[iP] * A[iP], He = 0, ions = 0, zz = 0, ye = 0, yi = 0; for (let i = 0; i < sh.NS; i++) { const x = y[i] * A[i]; zz += y[i] * Z[i] * Z[i]; ye += y[i] * Z[i]; yi += y[i]; if (i === iP) continue; if (Z[i] <= 2) He += x; else ions += y[i]; } return { X, He, ions, zz, ye, yi }; };
+  // ye, yi: electrons and ions per nucleon mass, counted species by species (audit F02: X, Y, Z alone made every
+  // non-proton with Z ≤ 2 a helium-4 and every nucleus Z/A = 1/2); X, Y, Z stay for what reads them (the envelope's ratios)
+  const comp = (y) => { const p = parts(y); return { X: p.X, Y: p.He, Z: 14 * p.ions, ye: p.ye, yi: p.yi }; };
   // Tburn: shells cooler than this neither burn nor enter the structure's energy law. Ours' 2 MK sits far below the Sun's
   // burning; a 4D core at s 1.8–1.85 burns at 2.5–3.5 MK, so a 2 MK cut switched shells on and off as the star moved and
   // stalled the solve mid-life (evolve4-1/2, G 1e-11/1e-14). shell4.js gives nothing below 1 MK anyway.
@@ -146,9 +148,9 @@ function fourWorld(Grel, s, ff = 1, plasma = false, gen2 = null) {
   // ×300 by mid-mass, so the Jacobian went near-singular (P_c and T_c columns parallel) and Newton overshot: the mid-life
   // stall of evolve4-1/2. Meeting at 0.2 of the mass, the stalled G 1e-11 s 1.85 star runs on with no failed solve.
   return { name: `4D s ${s} G ${Grel} ff ${ff}`, d: 4, Tburn: 1e6, loose: +(process.env.LOOSE ?? 5e-4), fit: 0.2, G: G0 * Grel, pinned: true, Mch: fourNet(Grel, s, "ladder", ff).Mch, init: () => Float64Array.from(init), H: (y) => y[iP] * A[iP], comp,
-    kappa: (rho, T, y) => { const p = parts(y); return kappaFF4({ X: p.X, Y: p.zz - p.X, Z: 0 }, ff, { plasma })(rho, T) * (kf ? kf(rho, T) ** kfPow : 1); },
+    kappa: (rho, T, y) => { const p = parts(y); return kappaFF4({ X: p.X, Y: p.zz - p.X, Z: 0, ye: p.ye }, ff, { plasma })(rho, T) * (kf ? kf(rho, T) ** kfPow : 1); },
     ...(kf ? { setKfPow: (q) => { kfPow = q; } } : {}),
-    kcomp: (y) => { const p = parts(y); return { X: p.X, Y: p.zz - p.X, Z: 0 }; }, kappaC: (rho, T, c) => kappaFF4(c, ff, { plasma })(rho, T) * (kf ? kf(rho, T) ** kfPow : 1), // Y here carries Σ n Z² less hydrogen's
+    kcomp: (y) => { const p = parts(y); return { X: p.X, Y: p.zz - p.X, Z: 0, ye: p.ye }; }, kappaC: (rho, T, c) => kappaFF4(c, ff, { plasma })(rho, T) * (kf ? kf(rho, T) ** kfPow : 1), // Y here carries Σ n Z² less hydrogen's
     eps: (rho, T, y) => sh.eps(rho, T, y), dHdt: (rho, T, y) => sh.dYdt(rho, T, y)[iP] * A[iP],
     // a stirred zone's burning, one model for the structure and the burn. Species that live longer than the zone's turnover
     // are mixed (the zone's mean abundance); faster ones sit in local equilibrium, shell by shell, on top of those. The

@@ -52,8 +52,16 @@ export function rhoOf(d, P, T, comp) {
   // T = 0 (a trial integration whose ln T underflowed): the bisection below returns Infinity there (the ideal-gas guess is
   // infinite), after 37 pressures off the table's edge, each a direct Fermi–Dirac integral (~1 ms). Same answer, at once.
   if (!(T > 0)) return Infinity;
-  const ye = (1 + comp.X) / 2, yi = comp.X + comp.Y / 4 + comp.Z / 14, pe = peTable(d).at(T), Pof = (rho) => (rho / SI.mu) * yi * SI.k * T + pe((rho / SI.mu) * ye);
-  const r0 = (Pg * muOf(comp) * SI.mu) / (SI.k * T); let lo = r0 * 1e-3, hi = r0 * 1.0000001; if (Pof(hi) < Pg) return r0;
+  // electrons and ions per nucleon mass: a composition that knows them carries ye = Σ y Z and yi = Σ y (y per nucleon;
+  // evolve.mjs's 4D world does), else the old counting, every non-hydrogen nucleus with Z/A = 1/2, the Y part as helium-4
+  // and the Z part at A/(1 + Z) = 14 (audit F02, 2026-12-03: that counted 4D helium-3 as helium-4, 6–20% off in density
+  // where it piles up at s ≥ 1.65)
+  const exact = comp.ye != null && comp.yi != null, ye = exact ? comp.ye : (1 + comp.X) / 2, yi = exact ? comp.yi : comp.X + comp.Y / 4 + comp.Z / 14;
+  const pe = peTable(d).at(T), Pof = (rho) => (rho / SI.mu) * yi * SI.k * T + pe((rho / SI.mu) * ye);
+  const r0 = (Pg * (exact ? 1 / (ye + yi) : muOf(comp)) * SI.mu) / (SI.k * T); let lo = r0 * 1e-3, hi = r0 * 1.0000001;
+  // the ideal gas at the same particle count is the densest the gas can be, so Pof(r0) ≥ Pg whenever the count is
+  // right. Before F02 a mismatched count could leave Pof(r0) < Pg and this returned r0 unsolved; now the bracket widens
+  if (Pof(hi) < Pg) { for (let k = 0; k < 60 && Pof(hi) < Pg; k++) { lo = hi; hi *= 2; } if (!(Pof(hi) >= Pg)) return NaN; }
   for (let it = 0; it < 36; it++) { const m = Math.sqrt(lo * hi); if (Pof(m) < Pg) lo = m; else hi = m; } return Math.sqrt(lo * hi);
 }
 
@@ -93,7 +101,7 @@ const PLASMA4 = (() => { const cache = new Map(), W = (x) => (x ** 5 * Math.exp(
     return Math.exp(cell(i, j) * (1 - u) * (1 - w) + cell(i + 1, j) * u * (1 - w) + cell(i, j + 1) * (1 - u) * w + cell(i + 1, j + 1) * u * w); }; })();
 export const lensPlasma4 = (rho, T, X, nzOverN = 1) => { const ne = (rho / SI.mu) * ((1 + X) / 2), x0 = (SI.hbar * SI.c) / (SI.k * T), r = (rho / SI.mu) * nzOverN * ((4 * Math.PI ** 2) / 3) * (1 / 137.035999) * x0 ** 4;
   return PLASMA4(r, (4 * Math.PI ** 2 * (1 / 137.035999) * SI.hbar * SI.c * ne * x0 ** 3) / (SI.me * SI.c * SI.c)); };
-export const kappaFF4 = (comp, ff = 1, { plasma = false } = {}) => (rho, T) => { const nz = (rho / SI.mu) * (comp.X + comp.Y), ne = (rho / SI.mu) * ((1 + comp.X) / 2), x0 = (SI.hbar * SI.c) / (SI.k * T);
+export const kappaFF4 = (comp, ff = 1, { plasma = false } = {}) => (rho, T) => { const nz = (rho / SI.mu) * (comp.X + comp.Y), ne = (rho / SI.mu) * (comp.ye ?? (1 + comp.X) / 2), x0 = (SI.hbar * SI.c) / (SI.k * T);
   const B = ne * ((3 * Math.PI ** 3) / 4) * RE * RE * x0, r = ff * nz * ((4 * Math.PI ** 2) / 3) * (1 / 137.035999) * x0 ** 4, k = (B * ROSS4(r)) / rho;
   return plasma ? k * PLASMA4(r, (4 * Math.PI ** 2 * (1 / 137.035999) * SI.hbar * SI.c * ne * x0 ** 3) / (SI.me * SI.c * SI.c)) : k; };
 
@@ -141,7 +149,7 @@ export function equations(opts) {
       // (the 4D giant's, X 0.37 with Z 0.44 at m/M 0.47, where it sat 0.65× the interior's ρ at every T, μ not ionization)
       // ρ, κ and c_p take the interior physics' ratio between the local composition and the envelope's at the same (P, T):
       // exact where the gas is ionized, first order in its partial-ionization zones; an identity where nothing burnt
-      if (cm !== c0 && (Math.abs(cm.X - c0.X) > 1e-9 || Math.abs((cm.Y ?? 0) - (c0.Y ?? 0)) > 1e-9)) { const ri = wc < 1 ? rho : rhoOf(d, P, T, cm), r0 = rhoOf(d, P, T, c0); fr = ri / r0; fk = kappa(ri, T, m) / kappa(r0, T, M); }
+      if (cm !== c0 && (Math.abs(cm.X - c0.X) > 1e-9 || Math.abs((cm.Y ?? 0) - (c0.Y ?? 0)) > 1e-9 || Math.abs((cm.yi ?? 0) - (c0.yi ?? 0)) > 1e-9)) { const ri = wc < 1 ? rho : rhoOf(d, P, T, cm), r0 = rhoOf(d, P, T, c0); fr = ri / r0; fk = kappa(ri, T, m) / kappa(r0, T, M); }
       const rc = gs.rho * fr, kc = gs.kappa * fk, dTdmRad = (-d * kc * L) / (SI.c * (d + 1) * a * T ** d * S * S * r ** (2 * (d - 1))), grad = (dTdmRad * P) / (T * dPdm);
       const nc = cool.nabla(T, P, rc, g, kc, gs.gad, gs.delta, gs.cp / fr, grad).nab; if (!(rc > 0) || !Number.isFinite(nc)) return [NaN, NaN, NaN, NaN];
       if (wc === 1) { rho = rc; nab = nc; } else { rho = Math.exp((1 - wc) * Math.log(rho) + wc * Math.log(rc)); nab = (1 - wc) * nab + wc * nc; } }

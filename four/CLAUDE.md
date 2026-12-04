@@ -692,7 +692,11 @@ for games, and this is a modelling programme with publications to come. The game
   stops on empty, mixed or duplicate sets; checkpoint vs finished by whichever got further). F03/F04/F05 corrected in the
   text ("Ledoux" is the 0.02 hydrogen-matching stand-in, not a bracket on semiconvection; backward Euler, first order;
   `mBalMax`/`mBalRun` read from evolve.mjs). F02 (the 4D EOS's composition: every Z ≤ 2 non-proton as helium-4,
-  Y_e = (1+X)/2, Z passed as a mass fraction, an unbracketed density shortcut) is open and needs reruns. The reading
+  Y_e = (1+X)/2, an unbracketed density shortcut) is **fixed in code (2026-12-04)**: evolve.mjs's 4D `comp` carries
+  `ye`/`yi` counted species by species, `rhoOf` uses them when present (ours' {X, Y, Z} path unchanged), widens its bracket
+  instead of returning the ideal guess, and `kappaFF4`'s n_e takes `comp.ye`. Measured on the v3 tracks' profiles: ≤ 2% in
+  density in heavy-ash cores (s ≤ 1.6), 6–20% in the helium-3 layers (q 0.1–0.33) at s ≥ 1.65; the shortcut fired on 72 of
+  ~27 000 shells. Runs on the fixed code take `tag=f02` (sandbox trials: s 1.85/1.75/1.65/1.6 analogues). The reading
   draft, status page and hub carry the notice; the audit sheet's "audit of 2026-12-03" section tracks each finding.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
