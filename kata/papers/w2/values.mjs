@@ -23,5 +23,13 @@ import { coefficients, SECTIONS } from "../../wing4/js/law.js";
   for (const Re of [50, 100, 200]) { V["a0_" + Re] = f2(SECTIONS["0.05@" + Re].a0); V["a0t_" + Re] = f2(SECTIONS["0.1@" + Re].a0); V["cd0_" + Re] = f3(sec(0.05, Re, 0).CD); V["cd0t_" + Re] = f3(sec(0.1, Re, 0).CD); V["cl10_" + Re] = f2(sec(0.05, Re, 10).CL); V["cl18_" + Re] = f2(sec(0.05, Re, 18).CL);
     V["ldSec_" + Re] = f2(Math.max(...J("section-tau0.05.json").rows.filter((r) => r.Re === Re).map((r) => r.CL / r.CD))); V["ldDisc_" + Re] = f2(best({ kind: "disc", aOverC: 8 }, Re)); V["ldStrip_" + Re] = f2(best({ kind: "strip", AR: 8 }, Re)); }
   V.secNodes = String(sec(0.05, 50, 0).nodes); V.a0share = (100 * SECTIONS["0.05@200"].a0 / (2 * Math.PI)).toFixed(0) + "%"; }
+/* the round wing's flow (wing4/disc4.py, run disc-1 on the runners) against the section solver and the law */
+{ const dj = (g, a, al) => J(`disc-${g}-a${a}-al${al}-Re100-t0.1-h0.05.json`), sec = (al) => J("section-tau0.1.json").rows.find((r) => r.Re === 100 && r.alpha === al), law = (a, al) => coefficients({ kind: "disc", aOverC: a }, (al * Math.PI) / 180, { section: { tau: 0.1, Re: 100 } });
+  const s6 = dj("sheet", 4, 6), s0 = dj("sheet", 4, 0), pc1 = (x) => (100 * x).toFixed(1) + "%";
+  V.shCL = f3(s6.CL); V.shCD = f3(s6.CD); V.shCD0 = f3(s0.CD); V.seCL = f3(sec(6).CL); V.seCD = f3(sec(6).CD); V.seCD0 = f3(sec(0).CD); V.shErrL = pc1(Math.abs(s6.CL / sec(6).CL - 1)); V.shErrD = pc1(Math.max(Math.abs(s6.CD / sec(6).CD - 1), Math.abs(s0.CD / sec(0).CD - 1)));
+  for (const [a, al] of [[2, 6], [4, 6], [4, 10]]) { const d = dj("disc", a, al), l = law(a, al), k = `${a}_${al}`; V["dCL" + k] = f3(d.CL); V["dCD" + k] = f3(d.CD); V["lCL" + k] = f3(l.CL); V["lCD" + k] = f3(l.CD); V["dR" + k] = f2(d.CL / l.CL); V["dInd" + k] = pc1((l.k * d.CL * d.CL) / d.CD); }
+  V.dCD0 = f3(dj("disc", 4, 0).CD); V.dTets = String(Math.round(dj("disc", 4, 6).ntets / 1000)); V.dRate = dj("disc", 4, 6).hist.at(-1).rate.toExponential(0).replace("e-", " × 10⁻").replace("⁻4", "⁻⁴");
+  const d = dj("disc", 4, 6), mid = d.rings.slice(0, -1).map((x, i) => (x + d.rings[i + 1]) / 2 / 4), rel = d.load_y.map((x) => x / d.load_y[5]), at = (s) => { let b = 0; for (let i = 1; i < mid.length; i++) if (Math.abs(mid[i] - s) < Math.abs(mid[b] - s)) b = i; return rel[b]; };
+  V.ld72 = f2(at(0.72)); V.ld91 = f2(at(0.91)); V.ld97 = f2(at(0.97)); V.el72 = f2(Math.sqrt(1 - 0.72 ** 2)); V.el91 = f2(Math.sqrt(1 - 0.91 ** 2)); V.el97 = f2(Math.sqrt(1 - 0.97 ** 2)); }
 export function fill(text, vals = V) { const missing = []; return { out: text.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vals ? vals[k] : (missing.push(k), m))), missing }; }
 if (process.argv[1] && process.argv[1].endsWith("values.mjs")) console.log(V);

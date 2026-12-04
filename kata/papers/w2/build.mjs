@@ -41,7 +41,7 @@ function build() { const filled = fill(fs.readFileSync(path.join(here, "text.md"
 <meta property="og:title" content="${esc(title)}"><meta property="og:url" content="https://kata.mino.mobi/papers/w2/paper">
 <link rel="stylesheet" href="../r1/paper.css"><style>a.wk{color:inherit;text-decoration:underline dotted #999;text-underline-offset:3px}a.wk:hover{color:#1f6fb4;text-decoration-style:solid}@media print{a.wk{text-decoration:none}}</style></head><body>
 <div class="toolbar"><span class="brand"><a href="../../">kata</a></span><span>a wing in four dimensions · working draft</span><span class="grow" style="flex:1"></span><a href="../../wing4/">the wing, live</a><a href="PLAN.md">plan</a><a href="PRIOR-ART.md">prior art</a><a href="text.md">source</a></div>
-<article class="sheet"><div class="p-venue">kata.mino.mobi · working draft 1 · not audited</div><div class="p-body single">
+<article class="sheet"><div class="p-venue">kata.mino.mobi · working draft 2 · not audited</div><div class="p-body single">
 ${out.join("\n")}
 </div></article></body></html>`;
   return { md, html, missing: filled.missing, blocks: out.length }; }

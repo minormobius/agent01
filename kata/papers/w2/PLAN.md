@@ -41,8 +41,10 @@ What is a wing in four dimensions, what does lift cost there, and what does an a
 2026-12-04: kata finished P1 and P3 (`kata/wing4/README.md`): both pencil formulas hold to four figures in their own
 check, and `kata/wing4/js/law.js` is out for ana, without stall or profile drag until P5. P5 is done too (same day): sections at Re 50 to 200 lift at about half of 2π and glide
 at 2:1 at best, so at computable Reynolds numbers the planform hardly matters; law.js now carries them.
-P4 is written (`disc4.py`) and queued on GitHub's runners
-(`.github/compute/kata.json`, run `disc-1`: a sheet-wing check and four round wings at Re 100); no results yet.
+P4's first run is back from GitHub's runners (`disc-1`: `kata/wing4/README.md`): the solver checks against the
+section to 1–2%; the round wing makes 0.89 (a/c 4) and 0.82 (a/c 2) of the lifting line's lift; induced drag is too
+small a part of the drag at Re 100 to test P1. **Forecast scored:** "P4's induced drag within 15% of P1's formula"
+(55%) is unresolved, not a hit: the measurement cannot see it. A wake-energy measurement is the next step.
 P0's first pass is `PRIOR-ART.md`:
 P1's form is **Munk's theorem** (1921, 1924) one dimension up and must be cited as such; no 4D wing theory was
 found; and wxyhly's 2023 essay on 4D aircraft design is prior art for P6 and P7, with **three** vertical stabilisers

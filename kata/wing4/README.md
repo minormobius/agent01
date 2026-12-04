@@ -91,8 +91,22 @@ the check on the solver and on its force measurement). Forces from the momentum 
 C = 4F′/a² on the planform 3-volume. It also writes the load per span area in 16 rings, for the lifting line's
 loading. Too long for the sandbox (hours, 5 GB a run), so it runs on GitHub's runners from a queue:
 `.github/compute/kata.json` → `kata-compute.yml` → the `kata-data` branch (`.github/compute/README.md`).
-**Queued 2026-12-04, run `disc-1`: no results yet.** Smoke-tested here only on a coarse mesh for two time units
-(it runs, resumes, and gives lift and drag of the right sign and size).
+**Run `disc-1` (2026-12-04, Re 100, 10% section, h0 0.05; 30 to 45 min a solve on a runner):**
+
+| | C_L | C_D | against |
+|---|---|---|---|
+| sheet, 6° (the check) | 0.3372 | 0.4332 | `section4.py`: 0.334, 0.425 (+1%, +2%) |
+| sheet, 0° | 0.0006 | 0.4182 | 0, 0.412 (+1.5%) |
+| disc a = 2, 6° | 0.1858 | 0.4434 | law.js: 0.226, 0.425 (lift ratio 0.82) |
+| disc a = 4, 6° | 0.2377 | 0.4342 | 0.267, 0.426 (0.89) |
+| disc a = 4, 10° | 0.3817 | 0.4570 | 0.431, 0.451 (0.88) |
+| disc a = 4, 0° | 0.0003 | 0.4208 | the rim adds 0.6% to the sheet's drag |
+
+All steady (unchanged to four figures from t = 20 to 40), no CG failures. **Lift**: 0.89 of the lifting line's at
+a/c = 4 and 0.82 at 2. **Loading**: fuller than the semi-ellipse (0.92, 0.68, 0.52 of the centre's at 0.72, 0.91, 0.97
+of the radius). **Drag is no test of P1**: induced drag is 1 to 3% of the total here, the size of the check's error.
+Next: read the wake's cross-flow energy off the saved states (`kata-data`), which measures induced drag without
+going through the total; a finer mesh; a/c = 8.
 
 ## `js/law.js`: the law, for a flight model
 
