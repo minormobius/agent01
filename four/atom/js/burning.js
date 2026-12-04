@@ -36,6 +36,9 @@ export function chandraMass(d, { G, mue = 2 }) {
    density comes out n_e */
 const ECONST = (d) => ((2 * SD[d]) / (2 * Math.PI * SI.hbar) ** d) * (SI.me * SI.c) ** d;
 export function electronPressure(d, ne, T) {
+  // a non-finite density or temperature is a solver's wild trial, not a state: NaN lets the caller reject the step (the
+  // old capped bracket returned a finite number here; since F01's throw, zero-age searches died on it, 2026-12-04)
+  if (!Number.isFinite(ne) || !Number.isFinite(T)) return NaN;
   const th = (SI.k * T) / (SI.me * SI.c ** 2), A = ECONST(d);
   const integ = (mu, wantP, N = 120) => { const emax = Math.max(mu, 0) + 60 * th, xmax = Math.sqrt((emax + 1) ** 2 - 1); let s = 0;
     for (let i = 0; i < N; i++) { const x = (xmax * (i + 0.5)) / N, e = Math.sqrt(1 + x * x) - 1, z = (e - mu) / th, f = z > 700 ? 0 : 1 / (Math.exp(z) + 1); s += (wantP ? (x * x) / (d * Math.sqrt(1 + x * x)) : 1) * x ** (d - 1) * f; }
