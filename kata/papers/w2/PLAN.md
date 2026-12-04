@@ -39,7 +39,10 @@ What is a wing in four dimensions, what does lift cost there, and what does an a
 
 **Progress.** 2026-12-03: ana delivered P2 (the disc is the best of ten planforms; `ana/wing4/`) and claimed P6–P9.
 2026-12-04: kata finished P1 and P3 (`kata/wing4/README.md`): both pencil formulas hold to four figures in their own
-check, and `kata/wing4/js/law.js` is out for ana, without stall or profile drag until P5. P0 is in progress.
+check, and `kata/wing4/js/law.js` is out for ana, without stall or profile drag until P5. P0's first pass is `PRIOR-ART.md`:
+P1's form is **Munk's theorem** (1921, 1924) one dimension up and must be cited as such; no 4D wing theory was
+found; and wxyhly's 2023 essay on 4D aircraft design is prior art for P6 and P7, with **three** vertical stabilisers
+where this plan guessed two crossed fins. P7 must derive the count, not assume either.
 
 ## 4. Who owns what, and the interface between us
 

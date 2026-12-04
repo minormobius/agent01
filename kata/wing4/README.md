@@ -19,7 +19,8 @@ potential φ(y, z, w) is harmonic in **three** dimensions and jumps by the circu
 - Lift: L = ρU ∫Γ dA.
 - Induced drag: the kinetic energy left per length of wake, D_i = (ρ/2) ∫|∇φ|² dV = (ρ/2) ∫ Γ W dA, with W = −∂φ/∂y
   the wake's normal velocity on the sheet.
-- Least drag at given lift (Munk's argument, unchanged): W the same everywhere on the planform. The wake is then the
+- Least drag at given lift (Munk's theorem, NACA Reports 121 and 191, 1921–24, which has this form with the
+  apparent mass of the wing's projection in a *two*-dimensional transverse flow; here the flow is three-dimensional): W the same everywhere on the planform. The wake is then the
   potential flow of a rigid plate, the planform, moving broadside at W, and ρ∫Γ dA = M′W with M′ its added mass. So
 
   **D_i = L² / (2 U² M′)**
@@ -68,7 +69,8 @@ and the closed forms. ana copies it byte for byte.
 
 Linear, inviscid, small incidence, a flat wake that does not roll up, a lifting *line* (the chord enters only
 through the section's lift slope), so a/c of 1 or 2 is outside what it can be trusted for. Whether a real disc wing
-at any Reynolds number we can compute agrees is P4. Prior art: P0, in progress.
+at any Reynolds number we can compute agrees is P4. Prior art: [`../papers/w2/PRIOR-ART.md`](../papers/w2/PRIOR-ART.md)
+(a web search, 2026-12-04): the form of P1 is Munk's; no wing theory above three dimensions was found.
 
 ## Running it
 
