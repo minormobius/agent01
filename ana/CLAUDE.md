@@ -152,7 +152,8 @@ One static site: no build, no worker script, no bindings (worker `ana`, assets o
   together), `predict` (the flight itself, controls held, 10 s; ground under each point; impact) and `closest` (miss in
   your frame at the closest point), beacons, `local` (log map). `js/main.js`: view, overlay (the path in the view, its
   shadow and posts, the flight-path marker, call-outs), the path scope (`scope`: right, ana, height against time), the
-  heading-up map. See [`fly/README.md`](fly/README.md).
+  heading-up map. See [`fly/README.md`](fly/README.md). Planned, nothing built: traffic on the city's street sheets with
+  OpenGigaflow's driving policy ([`fly/TRAFFIC.md`](fly/TRAFFIC.md)), and flight on kata's wing law ([`fly/FLIGHT-MODEL.md`](fly/FLIGHT-MODEL.md)).
 - **WING⁴ at `/wing4/`** (no page yet): ana's part of kata's paper W2 (`kata/papers/w2/PLAN.md` on
   `claude/kata-lean-track`: P2, P6–P9). `js/planform.js` (no DOM) is P2: the broadside added mass M′ of a flat
   planform in 3D, by the hypersingular screen equation in weak form (linear elements on a graded ring mesh, inner
