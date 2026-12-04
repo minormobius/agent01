@@ -81,27 +81,36 @@ import { fold } from './fold.mjs';
 export { fold };
 
 // ---- reading: one public repo, no key ----------------------------------------------------------
-const PDS = { url: null };
-async function pdsUrl(fetchImpl) {
-  if (PDS.url) return PDS.url;
-  const doc = await (await fetchImpl(`https://plc.directory/${SERVICE.did}`)).json();
-  return (PDS.url = doc.service.find((s) => s.type === 'AtprotoPersonalDataServer' || s.id === '#atproto_pds').serviceEndpoint);
+const PDS = new Map();
+async function pdsUrl(fetchImpl, did = SERVICE.did) {
+  if (PDS.has(did)) return PDS.get(did);
+  const doc = await (await fetchImpl(did.startsWith('did:web:') ? `https://${did.slice(8)}/.well-known/did.json` : `https://plc.directory/${did}`)).json();
+  const url = doc.service.find((s) => s.type === 'AtprotoPersonalDataServer' || s.id === '#atproto_pds').serviceEndpoint;
+  PDS.set(did, url);
+  return url;
 }
-export async function listAll(collection, fetchImpl = fetch) {
-  const base = await pdsUrl(fetchImpl), out = [];
+// Every record of a collection in one repo (the service account's by default). Records from any other
+// repo carry `repo`, which fold() reads as the signer.
+export async function listAll(collection, fetchImpl = fetch, did = SERVICE.did) {
+  const base = await pdsUrl(fetchImpl, did), out = [];
   let cursor = '';
   do {
-    const r = await fetchImpl(`${base}/xrpc/com.atproto.repo.listRecords?repo=${SERVICE.did}&collection=${collection}&limit=100${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`);
+    const r = await fetchImpl(`${base}/xrpc/com.atproto.repo.listRecords?repo=${did}&collection=${collection}&limit=100${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`);
     if (!r.ok) throw new Error(`listRecords ${collection}: ${r.status}`);
     const j = await r.json();
-    for (const x of j.records || []) out.push({ rkey: x.uri.split('/').pop(), uri: x.uri, value: x.value });
+    for (const x of j.records || []) out.push({ rkey: x.uri.split('/').pop(), uri: x.uri, value: x.value, ...(did !== SERVICE.did ? { repo: did } : {}) });
     cursor = j.cursor || '';
   } while (cursor);
   return out;
 }
 // One board's view: its cards (a card names its board), their answers and approvals, and its record.
+// People who sign in write to their own repos; a board names them by DID among its promoters and members.
+export const peopleOf = (boards) => [...new Set(boards.flatMap((b) => [...(b.promoters || []), ...(b.members || [])]).filter((x) => /^did:/.test(x)))];
 export async function readBoard(fetchImpl = fetch, key = 'mino') {
-  const [cards, answers, approvals, boards] = await Promise.all(['card', 'answer', 'approval', 'board'].map((k) => listAll(`${NS}.${k}`, fetchImpl)));
+  const boards = await listAll(`${NS}.board`, fetchImpl);
+  const people = peopleOf([...boards.map((b) => b.value), ...Object.values(BOARDS)]);
+  const read = async (k) => (await Promise.all([listAll(`${NS}.${k}`, fetchImpl), ...people.map((d) => listAll(`${NS}.${k}`, fetchImpl, d).catch(() => []))])).flat(); // a person's repo that fails to read costs only that person's records
+  const [cards, answers, approvals] = await Promise.all(['card', 'answer', 'approval'].map(read));
   const uri = boardUri(key);
   return fold({ cards: cards.filter((c) => (c.value.board || BOARD.uri) === uri), answers, approvals, board: boards.find((b) => b.rkey === key)?.value || BOARDS[key] || null });
 }

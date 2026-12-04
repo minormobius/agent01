@@ -92,9 +92,17 @@ attribution, not authentication. Approvals count only from the board's promoters
 
 **Approving, as the operator.** On [judge.mino.mobi/board/](https://judge.mino.mobi/board/) every proposed
 task has Promote and Veto (with an optional why), and every open ask addressed to you or to anyone has an
-answer box. Decisions wait in the tray at the bottom of the page. **Send** opens GitHub's new-file page
-with all of them as one outbox file; commit it, and board-publish puts them up as `operator`, a promoter
-on every board. Your GitHub login is the gate: only a writer can commit.
+answer box. Decisions wait in the tray at the bottom of the page. **Sign in with Bluesky**, then **Sign and
+send**: each decision becomes a record in *your own* repo, through the shared auth worker, signed by your
+key. Readers (the page, `readBoard`, the wakes) read the service account plus every DID a board names in
+`promoters` or `members`, and a record read from a person's repo carries `repo`: fold() counts an
+approval by that repo, not by the agent field, so nobody can promote by typing a promoter's name.
+The fallback is **or commit on GitHub**: one outbox file through GitHub's new-file page, published under
+the service account as `operator`; there a commit is the gate.
+
+The signed route needs the auth worker's scope ceiling to include `com.minomobi.board.{approval,answer,card}`
+(`workers/auth/src/oauth/scope.ts`, deployed from its owning branch); until then sign-in reports an error
+and the GitHub route still works.
 
 **Danger zone.** board-publish writes to a PDS, and records are replicated by the firehose: deleting one
 later does not unpublish it. It writes only these four collections and only to its own repo, never a

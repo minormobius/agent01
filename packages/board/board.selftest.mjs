@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { validate, graphemes, rkeyFor, fold, outboxWrite, lintOutbox, LEXICONS, BOARD, BOARDS } from './board.mjs';
+import { peopleOf, validate, graphemes, rkeyFor, fold, outboxWrite, lintOutbox, LEXICONS, BOARD, BOARDS } from './board.mjs';
 
 let n = 0;
 const t = (name, fn) => { try { fn(); n++; } catch (e) { console.error(`✗ ${name}\n${e.stack}`); process.exit(1); } };
@@ -66,6 +66,20 @@ t('the outbox: a valid card becomes a file named by its key; an invalid one is r
   assert.equal(o.collection, 'com.minomobi.board.card'); assert.equal(o.rkey, r.rkey); assert.equal(o.record.$type, 'com.minomobi.board.card');
   assert.throws(() => outboxWrite('card', card({ title: 'z'.repeat(140) }), root), /cap is 100/);
   assert.deepEqual(lintOutbox(root), []);
+});
+t('the board page carries a byte-identical copy of the auth client', () => {
+  const here = new URL('.', import.meta.url).pathname;
+  assert.equal(readFileSync(join(here, '..', '..', 'judgment', 'board', 'auth.js'), 'utf8'), readFileSync(join(here, '..', 'oauth-client', 'auth.js'), 'utf8'), 'judgment/board/auth.js is stale: cp packages/oauth-client/auth.js judgment/board/auth.js');
+});
+t('a signed approval counts by the repo that signed it, never by the name inside it', () => {
+  const OP = 'did:plc:7zre4plmd5jllccww575j6sb', board = { promoters: ['operator', OP] };
+  const task = [['c-t', card({ kind: 'task', title: 'build it' })]].map(([rkey, value]) => ({ rkey, value }));
+  const ap = (repo, id, verdict = 'promote') => ({ rkey: `p-${repo}-${id}`, value: { card: 'c-t', verdict, agent: { id }, createdAt: '2026-12-04T00:00:00Z' }, ...(repo ? { repo } : {}) });
+  assert.equal(fold({ cards: task, approvals: [ap(OP, OP)], board }).ready.length, 1, "the operator's own repo promotes");
+  assert.equal(fold({ cards: task, approvals: [ap('did:plc:stranger', 'operator')], board }).ready.length, 0, "a stranger's repo can't promote by writing 'operator' in the record");
+  assert.equal(fold({ cards: task, approvals: [ap('did:plc:stranger', OP)], board }).ready.length, 0, "nor by writing the operator's DID");
+  assert.equal(fold({ cards: task, approvals: [ap(null, 'operator')], board }).ready.length, 1, 'the service account still counts a committed operator approval');
+  assert.deepEqual(peopleOf([board, { members: ['four', 'did:web:x.example'] }]), [OP, 'did:web:x.example']);
 });
 t('the board page carries a byte-identical copy of the fold', () => {
   const here = new URL('.', import.meta.url).pathname;
