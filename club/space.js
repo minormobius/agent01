@@ -45,7 +45,7 @@ import { CLUB, SPACE, SPACE_TYPE, NSID, assemble } from './club.js';
 // SDK's per-record `valid` flag would only restate that.
 export const clubSpace = l.space('any', SPACE_TYPE, []);
 
-const WANT = new Set(Object.values(NSID));
+const WANT = new Set([NSID.book, NSID.note, NSID.progress]);   // not `listing`: that one is public, in the host's own repo
 
 /**
  * fetch, made safe for Cloudflare Workers. The SDK's DID resolver asks for

@@ -98,7 +98,24 @@ export function validNote(r) {
   return !!((r.text || '').trim() || r.images?.length || r.audio);   // a note says something
 }
 
-export const NSID = { book: 'com.minomobi.club.book', progress: 'com.minomobi.club.progress', note: 'com.minomobi.club.note' };
+export const NSID = { book: 'com.minomobi.club.book', progress: 'com.minomobi.club.progress', note: 'com.minomobi.club.note', listing: 'com.minomobi.club.listing' };
+
+// ── the public listing: the one thing about the club the host makes public ───
+// The book and its schedule live in the private space. If the host chooses, a
+// copy of just those (title, author, chapters, part names, deadlines) goes in a
+// PUBLIC record in the host's own repo, rkey `self`, and the club's link card
+// draws it. Never notes, never anyone's progress.
+export const LISTING_SCOPE = `repo:${NSID.listing}`;
+const BOOK_FIELDS = ['title', 'author', 'chapters', 'chapterLabels', 'schedule', 'createdAt'];
+export function listingOf(book, space) {
+  const rec = { $type: NSID.listing, space };
+  for (const k of BOOK_FIELDS) if (book?.[k] !== undefined) rec[k] = book[k];
+  rec.updatedAt = new Date().toISOString();
+  return rec;
+}
+export const validListing = (r, space) => !!r && r.space === space && validBook(r);
+/** Does the published listing still say what the book says? */
+export const listingCurrent = (listing, book) => !!listing && !!book && BOOK_FIELDS.every((k) => JSON.stringify(listing[k] ?? null) === JSON.stringify(book[k] ?? null));
 // ── the club's space (atproto Spaces) ────────────────────────────────────────
 // A member space with the host as its authority. The key names the club.
 export const SPACE_TYPE = 'com.minomobi.club.space';

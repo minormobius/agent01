@@ -6,3 +6,5 @@ node_modules
 space.js
 package.json
 package-lock.json
+fonts
+card.js

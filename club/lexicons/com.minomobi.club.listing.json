@@ -1,0 +1,25 @@
+{
+  "lexicon": 1,
+  "id": "com.minomobi.club.listing",
+  "description": "A club's public listing, in its host's own repo: a copy of the book the club is reading and its schedule, published by choice so the club's link card can show it. The club itself (notes, progress) stays in its private space.",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "literal:self",
+      "record": {
+        "type": "object",
+        "required": ["space", "title", "chapters", "createdAt", "updatedAt"],
+        "properties": {
+          "space": { "type": "string", "maxLength": 512, "description": "The club's space (at:space/…)." },
+          "title": { "type": "string", "maxLength": 300 },
+          "author": { "type": "string", "maxLength": 300 },
+          "chapters": { "type": "integer", "minimum": 1, "maximum": 1000 },
+          "chapterLabels": { "type": "array", "maxLength": 1000, "items": { "type": "string", "maxLength": 100 } },
+          "schedule": { "type": "array", "maxLength": 200, "items": { "type": "ref", "ref": "com.minomobi.club.book#milestone" } },
+          "createdAt": { "type": "string", "format": "datetime", "description": "When the book was set." },
+          "updatedAt": { "type": "string", "format": "datetime" }
+        }
+      }
+    }
+  }
+}

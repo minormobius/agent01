@@ -210,6 +210,46 @@ offers **👁 see it as a reader through ch. N does**: the same lock card, dashe
 labelled a preview, its unlock button disabled. Move your place on the road and
 the preview follows. Purely a view; it writes nothing.
 
+## The link card (2026-12-04)
+
+A link to `club.mino.mobi` unfurls as a picture of the schedule: the book, the
+road with every deadline, *today*, and "Next: Nightside 1–3, by Fri, Dec 11".
+A note link (`/n/…?c=7`) gets the same road with the stretch its spoilers
+reach hatched, and "🔒 A note with spoilers through Nightside 7".
+
+**The schedule is in the private space, so the card can only draw it if the
+host publishes it.** The host's **show the book and schedule on the club's link
+card** button (next to "update members from the list") writes a public
+`com.minomobi.club.listing` record, rkey `self`, in the host's own repo: a
+copy of the book's title, author, chapters, part names and deadlines, and
+nothing else. It asks for `repo:com.minomobi.club.listing` (`LISTING_SCOPE`)
+on first use and confirms before publishing. Once on, it follows the book:
+`keepListing()` re-publishes on the host's next visit after the book or
+schedule changes (`listingCurrent`). The same button takes it off. Without a
+listing the card shows only the club's name and head count.
+
+- `card.js` (pure) turns the public facts into an SVG; `cardModel` decides
+  every word, `cardSvg` draws. The selftest pins the deadlines, the "next"
+  line, a note's stretch, title fitting and escaping.
+- The worker renders it with `@resvg/resvg-wasm` 2.6.2 and the fonts in
+  `fonts/` (Crimson Text, OFL; JetBrains Mono), imported as Data by the
+  `rules` in `wrangler.jsonc`. About 30 ms a card; cached at the edge.
+- `GET /` and `/index.html` now run the worker first: it rewrites the head
+  with the book's title, the next deadline and `og:image =
+  /card.png?v=<hash>`. The hash changes with the listing, the day and the
+  head count, so a re-shared link gets a fresh picture. Bluesky copies the
+  picture when a post is written, so an old post keeps its old card.
+- `readListing()` reads the record from the host's PDS (via plc.directory)
+  inside `buildRoster`, so `GET /api/club` carries `listing` (public anyway),
+  which is how the page knows whether the button is on.
+
+Checked: rendered in node and in workerd (`wrangler@4 dev`): the card, `/`'s
+tags, `/n/`'s `og:image`. In Chromium against the fake PDS: the button asked
+for the listing scope, then confirmed and wrote a valid listing; a schedule
+change re-published on the next visit; a member never sees the button; off
+deletes it. Not yet seen: a real listing on the live card, until the host
+turns it on.
+
 ## Pictures and voice notes (2026-12-02)
 
 Attachments are **blobs on the poster's own PDS**, referenced from the note
@@ -254,6 +294,7 @@ a fake auth worker and a fake PDS blob store:
 | `worker.js` | `GET /n/<did>/<rkey>` the app with a spoiler-free link card; `GET /api/club` the public part (name, roster), cached 60 s; `POST /api/club {token}` the whole club; `POST /api/blob {token, repo, cid, mime}` one picture or voice note. Tokens in bodies, never URLs. Never writes |
 | `app.js`, `index.html` | sign-in, the gate (public / consent / nospace / open / error), opening the club, the host's book form, the road, the composer, delete-your-own, the milestone discussion, media hydration |
 | `auth.js`, `typeahead.js` | byte-identical copies of `packages/oauth-client/{auth,typeahead}.js`. `scripts/sync-dataviz.mjs` and the selftest keep them honest. **Never edit the copies** |
+| `card.js` | pure: the link card as SVG (`cardModel`, `cardSvg`). `fonts/` holds its fonts (with `OFL.txt`) |
 | `media.js` | browser only: `shrinkImage`, `recorder` (MediaRecorder, auto-stop), `clock` |
 | `club.selftest.mjs` | roster, `assemble` (wrong book, non-members, junk, clamping), the gate, records, lexicons ↔ `NSID`, the scope, and that the auth ceiling declares every club collection |
 

@@ -77,6 +77,9 @@ const WRITE_COLLECTIONS = [
   'com.minomobi.club.book',
   'com.minomobi.club.progress',
   'com.minomobi.club.note',
+  // the club's public listing: the host's opt-in copy of the book and schedule,
+  // in their own repo (rkey self), drawn by the club's link card
+  'com.minomobi.club.listing',
   // org / calendar
   'com.minomobi.cal.event',
   // cards

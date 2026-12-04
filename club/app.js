@@ -13,7 +13,7 @@
 import { AuthClient } from './auth.js';
 import { attachHandleTypeahead } from './typeahead.js';
 import { shrinkImage, recorder, recordingType, clock, MAX_VOICE_MS } from './media.js';
-import { NSID, SCOPE, MEDIA_SCOPE, SPACE, SPACE_SCOPE, MANAGE_SCOPE, PUBLIC_SCOPE, rkeyOf, chapterName, rangeName, schedulePoint, milestones, discussion, expectedChapter, parseSchedule, cleanTitle, authorFrom, memberDiff, canSee, chapterFor, sectionEnd, parseNoteLink, noteLink, focus } from './club.js';
+import { NSID, SCOPE, MEDIA_SCOPE, SPACE, SPACE_SCOPE, MANAGE_SCOPE, PUBLIC_SCOPE, rkeyOf, chapterName, rangeName, schedulePoint, milestones, discussion, expectedChapter, parseSchedule, cleanTitle, authorFrom, memberDiff, canSee, chapterFor, sectionEnd, parseNoteLink, noteLink, focus, LISTING_SCOPE, listingOf, listingCurrent } from './club.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -77,6 +77,7 @@ async function load() {
   else { try { mine = parseInt(localStorage.getItem(LOCAL + ':' + (C.book?.rkey || '')) || '0', 10) || 0; } catch { mine = 0; } }
   draw();
   autoSync();
+  keepListing();
 }
 
 function draw() {
@@ -311,6 +312,27 @@ function drawGate() {
   g.innerHTML = msg ? `<p>${esc(via + msg)}</p>${btn}` : '';
   g.classList.toggle('hidden', !msg);
   $('sync').classList.toggle('hidden', !(gate === 'open' && isHost()));
+  drawCardBtn();
+}
+
+// ── the link card: the host may publish the book and schedule ────────────────
+// A public `listing` record in the host's own repo, which club.mino.mobi's link
+// card draws. Off until the host turns it on; once on, it follows the book.
+function drawCardBtn() {
+  const b = $('cardbtn'); if (!b) return;
+  b.classList.toggle('hidden', !(gate === 'open' && isHost() && C.book));
+  b.dataset.on = C.listing ? '1' : '0';
+  b.textContent = C.listing ? "take the book off the club's link card" : "show the book and schedule on the club's link card";
+}
+async function publishListing() {
+  const rec = listingOf(C.book, SPACE);
+  await auth.pds.putRecord(NSID.listing, 'self', rec);
+  C.listing = rec;
+}
+/** Once the host has published it, keep the listing in step with the book. */
+async function keepListing() {
+  if (!isHost() || gate !== 'open' || !C.book || !C.listing || listingCurrent(C.listing, C.book) || !auth.hasScope(LISTING_SCOPE)) return;
+  try { await publishListing(); flash("the club's link card now shows the current book"); } catch (e) { console.warn('listing', e); }
 }
 
 // The host opens the club: create the member space, add the list, and move the
@@ -600,6 +622,18 @@ document.addEventListener('click', async (e) => {
   if (e.target.id === 'approve') { await auth.ensureScope(SCOPE); return; }
   if (e.target.id === 'openspace') { await openClubSpace(); return; }
   if (e.target.id === 'retry') { await load(); return; }
+  if (e.target.id === 'cardbtn') {
+    if (!auth.hasScope(LISTING_SCOPE)) { await auth.ensureScope(`atproto ${LISTING_SCOPE}`); return; }
+    try {
+      if (e.target.dataset.on === '1') { await auth.pds.deleteRecord(NSID.listing, 'self'); C.listing = null; flash("the link card no longer shows the book"); }
+      else {
+        if (!confirm(`This publishes the book's title, author, chapter count and deadlines in a public record on your account, so club.mino.mobi's link card can show the schedule. Notes and everyone's progress stay private. Go ahead?`)) return;
+        await publishListing(); flash("the club's link card shows the book and schedule (sites that cached the old card may take a while)");
+      }
+    } catch (err) { flash(`couldn't change the link card: ${err.message}`, true); }
+    drawCardBtn();
+    return;
+  }
   if (e.target.id === 'syncbtn') {
     const need = `atproto ${SPACE_SCOPE} ${MANAGE_SCOPE}`;
     if (!auth.hasScope(need)) { await auth.ensureScope(need); return; }

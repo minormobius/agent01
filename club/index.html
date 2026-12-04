@@ -8,6 +8,10 @@
 <meta property="og:title" content="club — a book club on Bluesky">
 <meta property="og:description" content="Read to a shared schedule; each stretch's discussion opens once you've read it.">
 <meta property="og:url" content="https://club.mino.mobi/">
+<meta property="og:image" content="https://club.mino.mobi/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root {
   color-scheme: light;
@@ -180,7 +184,7 @@ code { font: .9em var(--mono); }
       <button>set book</button>
     </form>
   </details>
-  <div id="sync" class="hostform hidden"><button type="button" class="ghost" id="syncbtn" title="add anyone newly on the club's Bluesky list to the private space">update members from the list</button></div>
+  <div id="sync" class="hostform hidden"><button type="button" class="ghost" id="syncbtn" title="add anyone newly on the club's Bluesky list to the private space">update members from the list</button> <button type="button" class="ghost hidden" id="cardbtn" title="a public copy of the book and its deadlines, for the club's link card">show the book and schedule on the club's link card</button></div>
 
   <div id="road" class="road hidden"></div>
   <div id="where" class="where hidden">

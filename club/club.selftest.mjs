@@ -224,5 +224,32 @@ eq(focus(B, notes, later.uri, 3, 'did:plc:b').state, 'locked', "your reply under
   ok(!memberDiff(['did:plc:a'], [H], H).remove.includes(H) && !memberDiff([H, 'did:plc:a'], [], H).add.includes(H), 'the host is never put or removed');
   ok(CLUB.list === 'at://did:plc:ccds3muuxcfbvgwzbd24e5n6/app.bsky.graph.list/3n3s2o3lj5h26', 'the club reads the Long Sun Crew list');
 }
+// ── the link card (card.js): what it may say, and that it fits ───────────────
+{
+  const { cardModel, cardSvg, stationName, parts, fitTitle, shortDate } = await import('./card.js');
+  const { listingOf, validListing, listingCurrent, LISTING_SCOPE } = await import('./club.js');
+  const book = { ...L, createdAt: '2026-12-02T00:00:00Z' };
+  const m = cardModel({ name: 'Long Sun Crew', readers: 19, book, today: '2026-12-04' });
+  eq(m.book.stations.map((s) => s.date).join(), 'Dec 11,Dec 18,Dec 25,Jan 1,Jan 8,Jan 15,Jan 22,Jan 29', 'the card has every deadline');
+  eq(m.book.next, 'Next: Nightside 1–3, by Fri, Dec 11', 'and the next one, named');
+  eq(cardModel({ name: 'x', book, today: '2026-12-29' }).book.next, 'Next: Nightside 12–13, by Fri, Jan 1', 'mid-schedule, the next deadline moves on');
+  eq(cardModel({ name: 'x', book, today: '2027-02-01' }).book.next, 'Finished Fri, Jan 29', 'after the last deadline it says finished');
+  eq(cardModel({ name: 'x', book, today: '2026-12-04', c: 5 }).c.label, 'Nightside 7', "a note link's chapter is shown as its stretch's end");
+  eq(parts(book).map((p) => `${p.name}:${p.start}-${p.end}`).join(), 'Nightside:1-13,Lake:14-26', 'parts from chapter labels');
+  eq([stationName(book, 3), stationName(book, 17), stationName({ chapters: 9 }, 4)].join(), 'N3,L4,ch 4', 'station names');
+  eq(shortDate('2027-01-01'), 'Jan 1', 'dates read as calendar dates');
+  const long = fitTitle('The Very Long and Winding Title of a Book That Goes On and On Past Any Reasonable Length at All', 1040);
+  ok(long.lines.length <= 2 && long.size >= 44, 'a long title shrinks and wraps to two lines at most');
+  const svg = cardSvg(cardModel({ name: 'Long <Sun> & Crew', readers: 19, book: { ...book, title: 'A "quoted" <title>' }, today: '2026-12-04', c: 7 }));
+  ok(!/<title>|<Sun>/.test(svg) && svg.includes('&lt;title&gt;') && svg.includes('LONG &lt;SUN&gt; &amp; CREW'), 'the card escapes what it is given');
+  const bare = cardSvg(cardModel({ name: 'Long Sun Crew', readers: 1, book: null, today: '2026-12-04', c: 7 }));
+  ok(bare.includes('1 reader ·') && bare.includes('through chapter 7'), 'with nothing published, the card still names the club and a note link\'s chapter');
+  const rec = listingOf({ ...book, uri: 'at:space/x', rkey: 'r' }, SPACE);
+  ok(validListing(rec, SPACE) && !('uri' in rec) && !('rkey' in rec) && rec.$type === NSID.listing, 'a listing copies the book and nothing about where it lives in the space');
+  ok(!validListing(rec, 'at:space/someone/else') && !validListing({ ...rec, chapters: 0 }, SPACE), 'a listing for another space, or a broken one, is ignored');
+  ok(listingCurrent(rec, { ...book, uri: 'u' }) && !listingCurrent(rec, { ...book, schedule: book.schedule.slice(1) }), 'a changed schedule makes the listing stale');
+  eq(LISTING_SCOPE, 'repo:com.minomobi.club.listing', 'the listing scope');
+}
+
 console.log(fails ? `✗ ${fails} failed, ${passes} passed` : `✓ club selftest: ${passes} passed`);
 process.exit(fails ? 1 : 0);

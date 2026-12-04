@@ -10,8 +10,10 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/n/*"]
+    "run_worker_first": ["/api/*", "/n/*", "/", "/index.html", "/card.png"]
   },
+  // the link card's fonts, imported by worker.js as ArrayBuffers (resvg's wasm is bundled by default)
+  "rules": [{ "type": "Data", "globs": ["**/*.ttf"], "fallthrough": true }],
   // A PLAIN ROUTE, not a custom domain: costs none of the zone's 100 slots. It makes
   // no DNS, so deploy-club.yml runs scripts/route-dns.mjs first.
   "routes": [
