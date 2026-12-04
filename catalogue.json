@@ -7259,6 +7259,23 @@
       ]
     },
     {
+      "n": "kata-wing4",
+      "u": "https://kata.mino.mobi/wing4/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-04",
+      "b": "2026-12-04",
+      "p": "kata",
+      "surface": "kata",
+      "d": "WING⁴: a wing in four dimensions has a span of two dimensions, so its planform has a shape. Its least induced drag is a disc's added mass (Munk's theorem one dimension up) and the round wing is the best. A live lift and drag calculator and the planform comparison; linear theory, work in progress.",
+      "tags": [
+        "math",
+        "canvas",
+        "simulation"
+      ]
+    },
+    {
       "n": "kata-twist",
       "u": "https://kata.mino.mobi/twist/",
       "c": "data",

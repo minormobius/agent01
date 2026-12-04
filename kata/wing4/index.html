@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#07080c" />
+<meta name="description" content="WING⁴ — a wing in four dimensions has a span of two dimensions, so its planform has a shape. Its least induced drag is a disc's added mass, and the round wing is the best. A live calculator for the lift and drag law; work in progress, not audited." />
+<title>WING⁴ — kata.mino.mobi</title>
+<link rel="icon" href="data:," />
+<style>
+:root { --bg: #07080c; --panel: #0e1017; --text: #e9e4da; --dim: #9a958c; --border: #262833; --ice: #6fe0ff; --gold: #ffd27a; --rose: #ff86c6; --mono: ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace; --sans: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+* { box-sizing: border-box; } html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); }
+#bar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; border-bottom: 1px solid var(--border); font: 600 12px var(--mono); color: var(--dim); }
+#bar b { color: var(--text); font-size: 15px; letter-spacing: 0.12em; } a { color: var(--ice); } #bar a { color: var(--dim); }
+label { display: flex; gap: 8px; align-items: center; font: 600 12px var(--mono); color: var(--dim); } span.v { color: var(--gold); min-width: 3.4em; }
+select { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; font: 600 12px var(--mono); padding: 6px 10px; }
+input[type=range] { accent-color: var(--ice); width: 150px; }
+main { max-width: 900px; margin: 0 auto; padding: 14px 16px 50px; }
+h2 { font: 700 12px var(--mono); color: var(--dim); letter-spacing: 0.1em; text-transform: uppercase; margin: 22px 0 8px; } h2 em { color: var(--gold); font-style: normal; text-transform: none; letter-spacing: 0; }
+p { line-height: 1.6; color: #c9c3b8; max-width: 760px; } p b { color: var(--text); }
+.ctl { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 8px 0; }
+.out { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 10px 0; }
+.out div { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font: 12px var(--mono); color: var(--dim); } .out b { display: block; color: var(--text); font-size: 20px; margin-top: 4px; }
+svg { width: 100%; height: auto; display: block; border: 1px solid var(--border); border-radius: 10px; background: #0b0d13; }
+table { border-collapse: collapse; font: 13px var(--mono); margin: 8px 0; } td, th { padding: 4px 14px 4px 0; text-align: left; color: #c9c3b8; } th { color: var(--dim); font-weight: 600; } td.bar { width: 260px; } td.bar i { display: inline-block; height: 10px; background: var(--rose); border-radius: 2px; vertical-align: middle; }
+.note { border-left: 3px solid var(--gold); padding: 2px 0 2px 12px; color: var(--dim); font-size: 14px; }
+</style>
+</head>
+<body>
+<div id="bar"><b>WING⁴</b><a href="../">kata</a><a href="../papers/w2/paper.html">the write-up</a><a href="../papers/w2/PLAN.md">the plan</a><a href="README.md">notes</a></div>
+<main>
+  <p class="note">Work in progress, started 4 December 2026. Linear, inviscid theory only: nothing here has been held to a computed flow yet, and nothing is audited. The law has <b>no stall and no profile drag</b>; the slider for profile drag is yours to set, not a result.</p>
+
+  <h2>What a wing is, one dimension up</h2>
+  <p>Lift is a force across the stream, so a wing has to part the fluid above it from the fluid below. In four dimensions only a sheet does that: thin one way, a chord along the stream, and a <b>span of two dimensions</b>. Each section is our own aerofoil. But the span is now a region of a plane, so a wing's planform has a <b>shape</b> (round, square, a ring) where ours has only a length.</p>
+  <p>The cost of lift is the wake. Far behind the wing the wake's cross-section is three-dimensional, and the least drag comes when it moves like a rigid copy of the planform, a plate falling broadside. That is Munk's theorem of 1921 carried up a dimension, and for a round span of radius a it gives a least induced drag of (3/16) L² / (ρU²a³).</p>
+
+  <h2>The law <em>set a wing, read its lift and drag</em></h2>
+  <div class="ctl">
+    <label>planform <select id="kind"><option value="disc">round, constant chord</option><option value="disc-elliptic">round, elliptic chord (least drag)</option><option value="strip">strip: our own finite wing</option></select></label>
+    <label><span id="arL">span radius / chord</span> <span class="v" id="arV"></span><input type="range" id="ar" min="0" max="1" step="0.005" value="0.5" /></label>
+    <label>angle of attack <span class="v" id="alV"></span><input type="range" id="al" min="0" max="12" step="0.25" value="5" /></label>
+    <label>profile drag (yours) <span class="v" id="c0V"></span><input type="range" id="c0" min="0" max="0.05" step="0.001" value="0.01" /></label>
+  </div>
+  <div class="out"><div>lift slope, per radian<b id="oS"></b></div><div>lift coefficient<b id="oL"></b></div><div>induced drag coefficient<b id="oD"></b></div><div>lift over drag<b id="oR"></b></div><div>best lift over drag<b id="oB"></b></div></div>
+  <svg id="polar" viewBox="0 0 620 300"></svg>
+  <p>The curve is lift over drag against lift coefficient for the wing you set (gold) and for our own wing of the same span radius and chord (grey, dashed). At the same lift coefficient a round 4D wing pays nearly twice our wing's induced drag, so its best glide is about 0.73 of ours at the same profile drag.</p>
+
+  <h2>The best planform <em>at equal span area, lift and speed</em></h2>
+  <table id="plan"><tr><th>planform</th><th>induced drag against the disc's</th><th></th></tr></table>
+  <p>Computed by <a href="https://ana.mino.mobi/">ana</a>, a second instance working separately, with its own boundary-element solver. The round planform is the best of the ten, a square is within a twentieth of it, and a ring wing is poor: the hole costs more than the longer rim gains.</p>
+
+  <h2>What is not here yet</h2>
+  <p>A computed viscous flow past a round wing, to hold all of this to. Section data, so the law can have a real stall and profile drag. And the aeroplane: trim, glide, turning (in four dimensions a bank has a direction as well as a size), and how many fins it takes to stay pointed.</p>
+</main>
+<script type="module">
+import { coefficients } from "./js/law.js";
+const $ = (id) => document.getElementById(id), kind = $("kind"), ar = $("ar"), al = $("al"), c0 = $("c0");
+const ratio = () => { const k = kind.value, t = +ar.value; return k === "strip" ? 2 * Math.pow(12, t) : Math.pow(16, t); };            // strip: aspect ratio 2..24; disc: a/c 1..16
+const shape = () => { const r = ratio(), k = kind.value; return k === "disc" ? { kind: k, aOverC: r } : k === "disc-elliptic" ? { kind: k, aOverC0: r } : { kind: k, AR: r }; };
+const ours = () => { const r = ratio(), k = kind.value, AR = k === "strip" ? r : k === "disc" ? 2 * r : 2 * r * 1.5; return { kind: "strip", AR }; };      // our wing of span 2a and the same mean chord (an elliptic chord's mean is 2/3 of c0)
+function draw() { const s = shape(), a = (+al.value * Math.PI) / 180, opts = { CD0: +c0.value }, c = coefficients(s, a, opts), o = ours();
+  $("arL").textContent = kind.value === "strip" ? "aspect ratio" : kind.value === "disc" ? "span radius / chord" : "span radius / centre chord"; $("arV").textContent = ratio().toFixed(1); $("alV").textContent = (+al.value).toFixed(2) + "°"; $("c0V").textContent = (+c0.value).toFixed(3);
+  $("oS").textContent = c.slope.toFixed(2); $("oL").textContent = c.CL.toFixed(3); $("oD").textContent = (c.k * c.CL * c.CL).toFixed(4); $("oR").textContent = c.CD > 0 ? (c.CL / c.CD).toFixed(1) : "—"; $("oB").textContent = opts.CD0 > 0 ? (0.5 / Math.sqrt(c.k * opts.CD0)).toFixed(1) : "no limit";
+  const W = 620, H = 300, L = 54, R = 14, T = 12, B = 40, k2 = coefficients(o, a, opts).k, CLmax = 1.2, pts = (k) => { const p = []; for (let i = 1; i <= 60; i++) { const CL = (CLmax * i) / 60; p.push([CL, CL / (opts.CD0 + k * CL * CL)]); } return p; }, P1 = pts(c.k), P2 = pts(k2), ymax = Math.max(5, ...P1.map((q) => q[1]), ...P2.map((q) => q[1])) * 1.08;
+  const X = (x) => L + (x / CLmax) * (W - L - R), Y = (y) => T + (1 - Math.min(y, ymax) / ymax) * (H - T - B), path = (P) => P.map((q, i) => (i ? "L" : "M") + X(q[0]).toFixed(1) + " " + Y(q[1]).toFixed(1)).join(" ");
+  let g = ""; for (let i = 0; i <= 6; i++) { const x = (CLmax * i) / 6; g += `<line x1="${X(x)}" y1="${T}" x2="${X(x)}" y2="${H - B}" stroke="#1c1f2a"/><text x="${X(x)}" y="${H - B + 16}" fill="#9a958c" font-size="11" text-anchor="middle">${x.toFixed(1)}</text>`; }
+  for (let i = 0; i <= 4; i++) { const y = (ymax * i) / 4; g += `<line x1="${L}" y1="${Y(y)}" x2="${W - R}" y2="${Y(y)}" stroke="#1c1f2a"/><text x="${L - 6}" y="${Y(y) + 4}" fill="#9a958c" font-size="11" text-anchor="end">${y.toFixed(0)}</text>`; }
+  $("polar").innerHTML = g + `<text x="${(L + W - R) / 2}" y="${H - 8}" fill="#9a958c" font-size="12" text-anchor="middle">lift coefficient</text><text transform="translate(14 ${(T + H - B) / 2}) rotate(-90)" fill="#9a958c" font-size="12" text-anchor="middle">lift over drag</text><path d="${path(P2)}" fill="none" stroke="#8b8f9c" stroke-width="2" stroke-dasharray="6 5"/><path d="${path(P1)}" fill="none" stroke="#ffd27a" stroke-width="2.5"/>` + (c.CL <= CLmax && c.CD > 0 ? `<circle cx="${X(c.CL)}" cy="${Y(c.CL / c.CD)}" r="5" fill="#6fe0ff"/>` : ""); }
+for (const e of [kind, ar, al, c0]) e.addEventListener("input", draw); draw();
+fetch("data/p2-ana.json").then((r) => r.json()).then((d) => { const t = $("plan"); for (const r of d.rows) { if (r.shape === "disc") continue; const v = 1 / r.merit - 1, tr = document.createElement("tr"); tr.innerHTML = `<td>${r.shape.replace("b/a = ", "").replace("inner/outer = ", "inner/outer ")}</td><td>+${(100 * v).toFixed(v < 0.1 ? 1 : 0)}%</td><td class="bar"><i style="width:${Math.min(v, 2) * 130}px"></i></td>`; t.appendChild(tr); } }).catch(() => { $("plan").insertAdjacentHTML("afterend", "<p>The planform table could not be loaded.</p>"); });
+window.WING = { coefficients, shape, ratio };
+</script>
+</body>
+</html>

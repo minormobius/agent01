@@ -4559,6 +4559,15 @@
    "parent": "kata"
   },
   {
+   "id": "kata-wing4",
+   "name": "kata-wing4",
+   "url": "https://kata.mino.mobi/wing4/",
+   "cat": "data",
+   "commits": 2,
+   "age": "hot",
+   "parent": "kata"
+  },
+  {
    "id": "kata-twist",
    "name": "kata-twist",
    "url": "https://kata.mino.mobi/twist/",
