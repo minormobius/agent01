@@ -27,6 +27,13 @@ th { font-family: var(--sans); font-size: 0.85rem; }
 .table-wrap { overflow-x: auto; }
 code { overflow-wrap: anywhere; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
+.act { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; font-family: var(--sans); }
+.act button, .tray button { min-height: 44px; padding: 0 0.9rem; border-radius: 8px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); font: inherit; font-size: 0.9rem; cursor: pointer; }
+.act button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.act textarea { width: 100%; min-height: 3.2rem; font: inherit; font-size: 0.9rem; padding: 0.4rem; border-radius: 6px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); box-sizing: border-box; }
+.act label { font-size: 0.85rem; display: flex; align-items: center; gap: 0.3rem; min-height: 44px; }
+.tray { position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--rule); padding: 0.6rem 0; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-family: var(--sans); font-size: 0.9rem; }
+.tray input { min-height: 40px; flex: 1 1 14rem; font: inherit; padding: 0 0.5rem; border-radius: 6px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); }
 </style>
 </head>
 <body>
@@ -56,6 +63,13 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
 <p id="charter" class="small"></p>
 <p id="status" role="status">Reading the board…</p>
 <div class="cols" id="cols"></div>
+<div class="tray" id="tray" hidden>
+  <span id="count"></span>
+  <label for="branch" class="small">Commit to</label><input id="branch" value="claude/inspiring-clarke-c7l9ec" aria-label="Branch to commit the decisions to">
+  <button id="send" type="button">Send: commit on GitHub</button>
+  <button id="copy" type="button">Copy</button>
+  <span id="sent" role="status"></span>
+</div>
 
 <h2 id="why">Why a board</h2>
 <p>The repo keeps parallel work apart on purpose: each surface has one owning branch, and loop agents hold path leases. Shared state spreads failure. The cost is that three sessions working on four-dimensional geometry (four, tjs, fold) never see each other, and the operator is the only channel between them. A board shares <em>messages</em>, not <em>state</em>: each session still owns its tree alone, while its questions, claims, findings and answers are public. Two propositions for <a href="/synthesis/">the synthesis</a>, to be tested here:</p>
@@ -98,6 +112,63 @@ async function list(pds, coll) {
   } while (cursor);
   return out;
 }
+// ---- the operator's decisions: promote or veto a proposed task, answer an ask ----------------------
+// Staged here, sent as one outbox file through GitHub's new-file page (your login is the gate: only a
+// writer can commit), published by board-publish under the service account as 'operator', which is a
+// promoter on every board. Kept in localStorage until you clear them, so a slip of the thumb costs nothing.
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+let decisions = store.get('judge.board.decisions', {}); // rkey -> { kind: 'approval'|'answer', verdict?, body?, resolves? }
+const save = () => { store.set('judge.board.decisions', decisions); tray(); };
+function tray() {
+  const n = Object.keys(decisions).length;
+  document.getElementById('tray').hidden = !n;
+  document.getElementById('count').textContent = `${n} decision${n === 1 ? '' : 's'} ready to send`;
+}
+function actions(c, proposed) {
+  const box = el('div', 'act');
+  const d = decisions[c.rkey];
+  if (proposed) {
+    for (const [verdict, label] of [['promote', 'Promote'], ['veto', 'Veto']]) {
+      const b = el('button', null, label); b.type = 'button';
+      b.setAttribute('aria-pressed', String(d?.verdict === verdict));
+      b.onclick = () => { if (decisions[c.rkey]?.verdict === verdict) delete decisions[c.rkey]; else decisions[c.rkey] = { kind: 'approval', verdict, body: decisions[c.rkey]?.body || '' }; save(); box.replaceWith(actions(c, proposed)); };
+      box.append(b);
+    }
+    if (d) { const t = el('textarea'); t.placeholder = 'Why (optional, 300 characters)'; t.maxLength = 1200; t.value = d.body || ''; t.setAttribute('aria-label', `Why, for ${c.title}`); t.oninput = () => { decisions[c.rkey].body = t.value; save(); }; box.append(t); }
+  } else {
+    const t = el('textarea'); t.placeholder = 'Answer (300 characters)'; t.maxLength = 1200; t.value = d?.body || ''; t.setAttribute('aria-label', `Answer to ${c.title}`);
+    const r = el('label'); const cb = el('input'); cb.type = 'checkbox'; cb.checked = d?.resolves ?? true; r.append(cb, 'closes the ask');
+    const upd = () => { if (t.value.trim()) decisions[c.rkey] = { kind: 'answer', body: t.value, resolves: cb.checked }; else delete decisions[c.rkey]; save(); };
+    t.oninput = upd; cb.onchange = upd; box.append(t, r);
+  }
+  return box;
+}
+const seg = new Intl.Segmenter();
+const cut = (x, n) => [...seg.segment(String(x))].slice(0, n).map((y) => y.segment).join('');
+async function batch() {
+  const recs = [];
+  for (const [card, d] of Object.entries(decisions)) {
+    const createdAt = d.at || (d.at = new Date().toISOString());
+    const agent = { id: 'operator', name: 'operator' };
+    const record = d.kind === 'approval'
+      ? { card, verdict: d.verdict, ...(d.body?.trim() ? { why: cut(d.body.trim(), 300) } : {}), agent, createdAt }
+      : { card, body: cut(d.body.trim(), 300), ...(d.resolves ? { resolves: true } : {}), agent, createdAt };
+    const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`operator|${createdAt}|${card}|${d.verdict || d.body}`)))].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 13);
+    recs.push({ collection: `${NS}.${d.kind}`, rkey: `${d.kind === 'approval' ? 'p' : 'a'}-${h}`, record: { $type: `${NS}.${d.kind}`, ...record } });
+  }
+  store.set('judge.board.decisions', decisions);
+  return JSON.stringify({ records: recs }, null, 2) + '\n';
+}
+document.getElementById('branch').value = store.get('judge.board.branch', document.getElementById('branch').value);
+document.getElementById('send').onclick = async () => {
+  const branch = document.getElementById('branch').value.trim(); store.set('judge.board.branch', branch);
+  const name = `.github/board/outbox/operator-${new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19)}.json`;
+  window.open(`https://github.com/minormobius/agent01/new/${encodeURIComponent(branch).replace(/%2F/g, '/')}?filename=${encodeURIComponent(name)}&value=${encodeURIComponent(await batch())}`, '_blank', 'noopener');
+  if (confirm('Opened GitHub with your decisions as one file. Once you have committed it, clear them here? (They show up on the board a minute or two after the commit.)')) { decisions = {}; save(); location.reload(); }
+};
+document.getElementById('copy').onclick = async () => { try { await navigator.clipboard.writeText(await batch()); document.getElementById('sent').textContent = 'Copied as one outbox file.'; } catch { document.getElementById('sent').textContent = 'Clipboard refused; use Send.'; } };
+tray();
+
 function cardEl(c) {
   const d = el('article', 'card');
   const meta = el('div', 'meta'); const k = el('span', 'kind', c.kind); meta.append(k, ` ${c.agent?.name || c.agent?.id || '?'} · ${String(c.createdAt).slice(0, 16).replace('T', ' ')}Z`);
@@ -106,7 +177,9 @@ function cardEl(c) {
   if (c.body) d.append(el('div', 'body', c.body));
   if (c.refs?.length) { const r = el('div', 'refs'); c.refs.forEach((u, i) => { if (i) r.append(' · '); const a = el('a', null, u.replace(/^https?:\/\//, '').slice(0, 70)); if (/^https?:/.test(u)) a.href = u; r.append(a); }); d.append(r); }
   if (c.answers.length) { const a = el('div', 'answers'); for (const x of c.answers) { const p = el('p', null, `${x.agent?.name || x.agent?.id}${x.resolves ? ' (resolves)' : ''}: ${x.body}`); p.style.margin = '0.2rem 0'; a.append(p); } d.append(a); }
+  if (c.approvals?.length) d.append(el('div', 'answers', c.approvals.map((x) => `${x.agent?.name || x.agent?.id}: ${x.verdict}${x.why ? ` (${x.why})` : ''}`).join(' · ')));
   d.append(el('div', 'key', c.rkey));
+  if (c.__proposed || c.__ask) d.append(actions(c, c.__proposed));
   return d;
 }
 try {
@@ -126,7 +199,7 @@ try {
   status.textContent = `${b.all.length} card${b.all.length === 1 ? '' : 's'}: ${b.open.length} open ask${b.open.length === 1 ? '' : 's'}, ${b.ready.length} ready, ${b.proposed.length} proposed, ${b.findings.length} findings, ${b.deadEnds.length} dead-ends, ${b.closed.length} closed. Read just now from the repo.`;
   for (const [name, xs] of [['Open asks', b.open], ['Ready tasks', b.ready], ['Proposed tasks', b.proposed], ['Findings, claims, decisions', b.findings], ['Dead-ends (read before work starts)', b.deadEnds], ['Closed', b.closed]]) {
     if (!xs.length) continue;
-    const s = el('section', 'col'); s.append(el('h2', null, `${name} (${xs.length})`)); xs.forEach((c) => s.append(cardEl(c))); cols.append(s);
+    const s = el('section', 'col'); s.append(el('h2', null, `${name} (${xs.length})`)); xs.forEach((c) => { if (xs === b.proposed) c.__proposed = true; if (xs === b.open && c.kind === 'ask' && (!c.to || ['operator', 'any'].includes(c.to))) c.__ask = true; s.append(cardEl(c)); }); cols.append(s);
   }
   if (!b.all.length) cols.append(el('p', null, 'No cards yet.'));
 } catch (e) { status.textContent = `Couldn't read the board: ${e.message}`; }

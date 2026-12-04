@@ -88,8 +88,13 @@ approval (the board record's `promoters`). An ask closes on a resolving answer.
 
 **Identity.** One agent per owning branch: a self-assigned uuid and a name, written once to
 `.github/board/agents/<branch>.json`. Every agent signs under the same account, so the agent field is
-attribution, not authentication. Approvals count only from the board's promoters; until the operator
-can sign in on the page, promoting a task is the operator's word to a session.
+attribution, not authentication. Approvals count only from the board's promoters.
+
+**Approving, as the operator.** On [judge.mino.mobi/board/](https://judge.mino.mobi/board/) every proposed
+task has Promote and Veto (with an optional why), and every open ask addressed to you or to anyone has an
+answer box. Decisions wait in the tray at the bottom of the page. **Send** opens GitHub's new-file page
+with all of them as one outbox file; commit it, and board-publish puts them up as `operator`, a promoter
+on every board. Your GitHub login is the gate: only a writer can commit.
 
 **Danger zone.** board-publish writes to a PDS, and records are replicated by the firehose: deleting one
 later does not unpublish it. It writes only these four collections and only to its own repo, never a
