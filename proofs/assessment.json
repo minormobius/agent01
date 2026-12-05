@@ -936,8 +936,8 @@
    "effort": "S",
    "confidence": "high",
    "widget": "Drag a polygon and watch its projection body (K - K turned a quarter turn) and R2 between 4 and 6; turn solids and their zonotope projection bodies between the ball (3pi^2/4) and the tetrahedron (18); recompute the 20-dimensional counterexample T10 x T10 from its 22 facet vectors; map every product T_r x T_s and the best product of simplices in each dimension against Petty's ellipsoid minimum.",
-      "engine": "Exact BigInt zonotope volumes (sum of |det| over d-subsets of facet area-normals, Bareiss): 231 determinants of 20x20 give 22355476/22020096 without the product formula, which is also checked on 13 other products; simplex value from the facet zonotope to d = 12; dynamic programming over splits into simplices (first win at n = 20, exact recheck to 30); planar and spatial facet lemma against measured shadows; brute-force 3D hulls and zonotope faces for drawing. Petty's n >= 4 inequality is analysis and only illustrated.",
-      "hook": "a 20-dimensional counterexample checkable by hand",
+   "engine": "Exact BigInt zonotope volumes (sum of |det| over d-subsets of facet area-normals, Bareiss): 231 determinants of 20x20 give 22355476/22020096 without the product formula, which is also checked on 13 other products; simplex value from the facet zonotope to d = 12; dynamic programming over splits into simplices (first win at n = 20, exact recheck to 30); planar and spatial facet lemma against measured shadows; brute-force 3D hulls and zonotope faces for drawing. Petty's n >= 4 inequality is analysis and only illustrated.",
+   "hook": "a 20-dimensional counterexample checkable by hand",
    "related": [],
    "conjectures": false,
    "page": "petty/"
@@ -1738,8 +1738,8 @@
    "effort": "M",
    "confidence": "med",
    "widget": "The 13-point, 22-face complex drawn flat (it is a triangulated sphere), coloured by the paper's bit classes with the exposure orders stepped through and colour refinement run to discreteness; exact homomorphism counts of the 35-vertex pattern in small hosts, complete graphs creeping down to the bound, random graphs and kernels that never go below it.",
-      "engine": "Replays the paper's Proposition on the complex (pairs in two faces, Table 1 opposite faces, Table 2 exposure orders, separations a_e, degree table, colour refinement) and the sign identity; counts Hom(H,G) by variable elimination over the 13 points (treewidth 5), exactly in BigInt up to 10 host vertices, checked against a direct sum and brute force. The host itself exists only asymptotically (q -> infinity) and is not constructed.",
-      "hook": "a small graph that appears less often than at random",
+   "engine": "Replays the paper's Proposition on the complex (pairs in two faces, Table 1 opposite faces, Table 2 exposure orders, separations a_e, degree table, colour refinement) and the sign identity; counts Hom(H,G) by variable elimination over the 13 points (treewidth 5), exactly in BigInt up to 10 host vertices, checked against a direct sum and brute force. The host itself exists only asymptotically (q -> infinity) and is not constructed.",
+   "hook": "a small graph that appears less often than at random",
    "related": [],
    "conjectures": true,
    "page": "sidorenko/"
@@ -2045,8 +2045,8 @@
    "effort": "M",
    "confidence": "high",
    "widget": "Colour K_N edge by edge and watch a red C_m or blue K_n appear; the extremal colouring on (m-1)(n-1) vertices and what one more vertex does; exhaustive small cases to R(C7,K3) = 13 and R(C4,K4) = 10; and the paper's whole 3,099-pattern finite check rerun in the browser, with every pattern inspectable.",
-      "engine": "An independent JS implementation of the paper's Section 9 rules from its text (pattern recursion and generating function, labels, extension rule, required paths, ball bounds, packing, strengthening): it reproduces the paper's tables and, for all 3,099 patterns, the release's outcome, initial flags and every strengthening round; every witness in the release's traces is validated against rebuilt data. Exhaustive vertex-extension search for small Ramsey numbers. The structural Sections 2-8 are proofs in words (Lean covers the theorem) and are not rechecked.",
-      "hook": "Exact answer to an Erdos Ramsey problem",
+   "engine": "An independent JS implementation of the paper's Section 9 rules from its text (pattern recursion and generating function, labels, extension rule, required paths, ball bounds, packing, strengthening): it reproduces the paper's tables and, for all 3,099 patterns, the release's outcome, initial flags and every strengthening round; every witness in the release's traces is validated against rebuilt data. Exhaustive vertex-extension search for small Ramsey numbers. The structural Sections 2-8 are proofs in words (Lean covers the theorem) and are not rechecked.",
+   "hook": "Exact answer to an Erdos Ramsey problem",
    "related": [],
    "conjectures": false,
    "page": "ramsey/"
@@ -2900,8 +2900,8 @@
    "effort": "S",
    "confidence": "high",
    "widget": "The three tensor-product bases as phase grids, every overlap checked exactly in Z[zeta12]; Grassl's 2004 theorem replayed as the paper's Stage-C graph search (48 vectors, 16 bases, no unbiased pair); a numerical search for a fourth basis that stalls in C^6 and succeeds in C^5; and the companion's Fourier vanishing tested on any order-six Hadamard matrix, with Tao's matrix as the one exception.",
-      "engine": "Exact cyclotomic arithmetic for the lower bound; random-start Gauss-Newton for the vectors unbiased to I and F6, then O/U graphs and 6-cliques with an explicit margin; Adam on a misfit that vanishes exactly at a MUB family; Lean-literal g, IsHadamard and Equivalent. The paper's full exclusion (a documented 4,470 s wall-clock run) and the companion's exact moment certificates are not rerun.",
-      "hook": "quantum measurement in dimension 6: exactly three fully complementary bases",
+   "engine": "Exact cyclotomic arithmetic for the lower bound; random-start Gauss-Newton for the vectors unbiased to I and F6, then O/U graphs and 6-cliques with an explicit margin; Adam on a misfit that vanishes exactly at a MUB family; Lean-literal g, IsHadamard and Equivalent. The paper's full exclusion (a documented 4,470 s wall-clock run) and the companion's exact moment certificates are not rerun.",
+   "hook": "quantum measurement in dimension 6: exactly three fully complementary bases",
    "related": [],
    "conjectures": false,
    "page": "mub/"
@@ -4131,6 +4131,50 @@
    "hook": "the smoothest way to stretch a function",
    "related": [],
    "conjectures": false,
+   "page": null
+  },
+  "378": {
+   "tier": "B",
+   "effort": "M",
+   "confidence": "med",
+   "widget": "Count the satisfying assignments of small random 3-CNFs by brute force and by a split-and-cache counter, and plot 2^n against 2^(n/√log n) to show how slowly the claimed saving grows: invisible at any n a browser can reach, decisive only asymptotically.",
+   "engine": null,
+   "hook": "could you beat trying every assignment, just a little, forever?",
+   "related": [],
+   "conjectures": true,
+   "page": null
+  },
+  "379": {
+   "tier": "C",
+   "effort": "L",
+   "confidence": "low",
+   "widget": "Three sites in the plane and the shared-bit price: drag the points and watch half the triangle's perimeter (the claimed price of a bit shared by three sites). The complexity consequences (matrix multiplication exponent 9/4, VP ≠ VNP) can only be stated.",
+   "engine": null,
+   "hook": "what does it cost to share one bit among three places?",
+   "related": [],
+   "conjectures": false,
+   "page": null
+  },
+  "380": {
+   "tier": "B",
+   "effort": "L",
+   "confidence": "med",
+   "widget": "Walk the simplex method's edges on random and on adversarial polytopes in low dimension, and count steps against facets; the claimed simple polytopes with superpolynomial diameter live far beyond what a browser can draw.",
+   "engine": null,
+   "hook": "how many edges must you cross to get from one corner of a polytope to the best one?",
+   "related": [],
+   "conjectures": true,
+   "page": null
+  },
+  "381": {
+   "tier": "B",
+   "effort": "L",
+   "confidence": "med",
+   "widget": "The smooth Poincaré conjecture in dimension four, explained by dimension: why it holds in 1–3 and 5+, and fails (as claimed) only in 4. Khovanov homology of small knots and links computed live (Bar-Natan's algorithm), as a taste of the invariant that detects the exotic spheres; the skein lasagna evaluations in the paper are out of reach.",
+   "engine": null,
+   "hook": "is there a sphere that is the same shape as ours, but not the same smooth thing?",
+   "related": [],
+   "conjectures": true,
    "page": null
   }
  }

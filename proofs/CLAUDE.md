@@ -1,7 +1,7 @@
 # proofs — proofs.mino.mobi
 
 An independent index of the **openai/math** release (github.com/openai/math,
-2026-10-06): 722 model-written mathematics papers in 372 result families. For
+2026-10-06, updated 2026-12-04): 736 model-written mathematics papers in 376 result families. For
 every family it shows the claim, whether it has a Lean proof, and a
 *widgetization tier*. One by one, it adds interactive pages for the results
 that have something real to recompute. Repo-wide rules are in
@@ -22,7 +22,7 @@ that have something real to recompute. Repo-wide rules are in
 
 | file | what | edited by |
 |---|---|---|
-| `index.html` | the landing page: tiles, built pages, field × tier bars, filterable list of all 372 | hand |
+| `index.html` | the landing page: tiles, built pages, field × tier bars, filterable list of all 376 | hand |
 | `data.js` | `window.PROOFS`: every family joined with its assessment | **generated** by `build.mjs` |
 | `abstracts.json` | paper abstracts, fetched only when a card is opened | **generated** by `build.mjs` |
 | `assessment.json` | the editorial layer: tier, effort, page idea, related site pages, built `page` | hand (seeded by model readers) |
@@ -41,6 +41,16 @@ GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/openai/math ~/opena
 node proofs/build.mjs --src ~/openai-math          # writes data.js + abstracts.json
 node proofs/build.mjs --src ~/openai-math --check  # exit 1 if stale
 ```
+
+**Last rebuilt from `231fff3d8` (the 2026-12-04 update).** That update added
+families 378–381 and changed the Lean status of 14 others. Family 381 is exotic
+four-spheres; 380 is strongly polynomial LP plus a polynomial-Hirsch disproof;
+379 is Euclidean tensor geometry; 378 disproves ETH. Eleven families gained
+their first catalogued Lean proof (027, 032, 066, 075, 079, 103, 137, 157, 195,
+237, 301), and 049 and 130 gained a second. **342 (Donaldson's
+tamed-to-compatible) lost its catalogued Lean proof**, and 032 (CM Hodge) went
+from 8 papers to 5. New families need a hand-written entry under `families`
+in `assessment.json` before the build runs; it throws on a family without one.
 
 Preflight cannot run this, because the input is outside the repo. Re-run it
 whenever the release moves (it promises versioned corrections) or

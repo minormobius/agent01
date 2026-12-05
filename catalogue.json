@@ -4497,7 +4497,7 @@
       "t": "2026-10-06",
       "b": "2026-10-06",
       "surface": "proofs",
-      "d": "OpenAI's October 2026 release of 722 model-written mathematics papers, sorted for people. Each of its 372 results is shown with what it claims, whether it has a Lean proof, and whether it can become an interactive page: a computation the browser can rerun, a setting it can honestly simulate, or just a card. Search and filter by field. Starts with Turán's brickyard.",
+      "d": "OpenAI's 2026 release of model-written mathematics papers (722 in October, 736 after the 4 December update, including exotic four-spheres), sorted for people. Each of its 376 results is shown with what it claims, whether it has a Lean proof, and whether it can become an interactive page: a computation the browser can rerun, a setting it can honestly simulate, or just a card. Search and filter by field. Starts with Turán's brickyard.",
       "tags": [
         "math",
         "index",
