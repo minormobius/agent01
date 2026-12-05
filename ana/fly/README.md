@@ -31,13 +31,16 @@ the other night.
   ground is 3D, so a **street is a sheet** (it must divide the ground, as a line divides a plane; a 1D road in 3D
   ground would divide nothing). A block is a cube fronting on six sheets, split into eight octant plots, each fronting
   on three. The planner minimises distance to the core, so the city is a **ball**: N plots fill radius ∝ N^⅓, where a
-  flat city's disc grows as N^½ (`cityStats`: here ~5,100 plots, mean 206 m to the core; the same plots laid flat
-  would fill a disc 808 m round, mean 539 m). Bid-rent: storeys fall off with distance (towers within ~100 m, villas
-  past 265 m), plots stand empty more often further out, and in the core a block's octants close up into one stepped
-  mass. Districts are Voronoi cells round six seeds, each its own turned grid and block size (40 m in the core, 48–72
-  m outside); the bisector between two is a sheet, so a street. Storeys are 3.6 m and height is capped at 26 storeys,
+  flat city's disc grows as N^½ (`cityStats`: here ~3,800 buildings, mean 215 m to the core; the same plots laid flat
+  would fill a disc 768 m round, mean 512 m). **The plan is CORE⁴'s** ([`CORE4.md`](CORE4.md), `js/core4.js`): the
+  districts are the core and its 14 neighbours on the body-centred cubic lattice (Kelvin's cell: 8 near centres, 6
+  far), each its own turned grid and block size (40 m in the core, 48–72 m outside); the bisector between two is a
+  sheet, so a street. Land value is bid-rent from every centre at once plus a premium on the high streets, which are
+  grown: Physarum on the road lattice under gravity demand (`grow`). Value decides whether a plot is built, how tall,
+  and when it was rebuilt (the burgage cycle: medieval, georgian, haussmann, modern, glass, with the old town listed
+  and a fringe belt of parks where the wall stood). Storeys are 3.6 m and height is capped at 26 storeys,
   both from BRUT⁴ (`kata/brut4`, `kata.mino.mobi/brut4/`): under a 3D floor a column carries eight times the load per
-  bay that it does under a 2D one, so 4D towers stop short of ours. Ribbon windows in the core, bays outside.
+  bay that it does under a 2D one, so 4D towers stop short of ours. Ribbon windows on modern and glass, bays on the rest.
 - **The layered city** (`buildCity`), for contrast: `packages/morph` (the studio's city series: streets, plots, seven
   centuries of buildings), vendored byte for byte in `vendor/morph/` (geom, morph, rand; `scripts/sync-dataviz.mjs`
   keeps them so). A plan is flat and the ground is 3D, so the plan is laid in **7 layers across the third direction
@@ -98,7 +101,12 @@ out; the links make one city (every crossing reaches every other); five simulate
 crossing at once, no gridlock; the light cycle; determinism; `buildingAt` sees each car and not the lane beside it;
 a route to the farthest crossing driven on autopilot; two minutes at full throttle by hand, never into the car ahead.
 
-`node ana/fly/test/fly.selftest.mjs` (~5 s): the vendored morph is byte-identical; the tesseract map round-trips and
+`node ana/fly/test/core4.selftest.mjs` (~8 s): Kelvin's cell and Christaller's K = 7, 8, 15 in 3D; the transport
+principle's lattice at half spacing; a grid's detour 3/2 against 4/π; the 15 districts and their value peaks; the
+grown arterials (flux concentrating as roads adapt; the high streets reaching the near centres); the burgage cycle;
+the fringe belt; determinism.
+
+`node ana/fly/test/fly.selftest.mjs` (~6 s): the vendored morph is byte-identical; the tesseract map round-trips and
 the ground is continuous across its faces; the grids hold the noise; 14% sea; two cities, far apart, on level ground; the native
 city ~23–31% built on any plane through its core (the layered one 26% in its plan, 8% across it); streets are sheets;
 bid-rent heights and the BRUT⁴ cap; the ball against the flat disc; the layers; the curved renderer within 1 px of a ray marched every metre along its great

@@ -1,0 +1,201 @@
+# CORE⁴ — a theory of the four-dimensional urban core
+
+FLY and DRIVE share one city on a 4D planet. Until now its plan was a rule of thumb: towers in the middle, villas
+at the edge, and six districts thrown at random. This file derives the plan from the urban theory already in the
+repo, carried up one dimension:
+
+- `polis/THEORY.md`: the economy as a forcing on one graph Laplacian, bid-rent, agglomeration, Christaller, scaling,
+  Conzen.
+- `hoop/paint/flux.js` and `hoop/econ/FOAM.md`: roads as the superlevel set of grown trip flux.
+- `packages/morph`: streets, then plots, then buildings, and the waves that rebuild them.
+- `kata/brut4`: what a 4D frame can carry.
+
+The generator is `js/core4.js`. Every numbered claim below is checked by `test/core4.selftest.mjs` or
+`test/fly.selftest.mjs`. Where a claim comes from the literature and is not measured here, it says so.
+
+## 0. What changes when the ground is 3D
+
+A 4D planet's surface is a 3-sphere, so the ground under a city is three-dimensional: ahead, right and **ana**. Up
+is the fourth direction. Every object of a planner's map moves up one dimension:
+
+| on a 2D ground | on a 3D ground |
+|---|---|
+| a street divides the plane: a line | a street divides the ground: a **sheet** (codimension one), 10 m thick |
+| a road, where traffic runs: a line | a line, where two sheets cross |
+| a crossing: two roads, 4 ways out | a point where three sheets meet, **6 ways out** |
+| a block: a square | a **cube**, split into 8 octant plots; each plot fronts 3 sheets |
+| a ring road | a **shell** |
+| a sector (Hoyt) | a **cone**, measured in solid angle |
+| a market area: a hexagon | a **truncated octahedron** (§2) |
+
+Traffic still runs on lines, because a trip is a curve whatever the ground's dimension. So the streets (sheets) and
+the roads (lines) come apart in 4D: a street gives frontage and light, a road carries cars, and a block of the city
+fronts far more street than it does road.
+
+## 1. Size: a ball, not a disc
+
+**Alonso's monocentric city.** Take N households on equal plots, each commuting to the core at cost t a metre. The
+city fills out to the radius r_e where rent falls to the farm rent. Its land is a ball, not a disc:
+
+| | 2D ground | 3D ground |
+|---|---|---|
+| edge radius r_e | ∝ N^½ | ∝ N^⅓ |
+| rent at the core, t·r_e | ∝ N^½ | ∝ N^⅓ |
+| total land rent, ∫ t(r_e − r) dV | ∝ N^{3/2} | ∝ N^{4/3} |
+| mean commute | ⅔ r_e | ¾ r_e |
+
+So **a 4D core is cheaper and lower**. Core rent grows as the cube root of population, not the square root.
+Building height follows rent (Muth: capital per acre rises with land price), so for the same population the 4D
+core's towers are lower. The city is squat and wide-shouldered, not spiky.
+
+BRUT⁴ adds a hard ceiling. A column under a 3D floor carries a bay **cube** of floor (64 m³ a storey), so the load
+per bay rises eightfold while the section only halves. So 4D towers stop at 26 storeys of 3.6 m where 3D ones would
+go on. Both effects push the same way: **a 4D CBD is a broad plateau of mid-rise, not a spike.**
+
+Measured on seed 1: 3,845 buildings in a ball 320 m round, mean 215 m from the core. Laid flat at the same plot size
+and share, the same buildings would fill a disc 768 m round, mean 512 m. Tallest 26 storeys; 44 buildings of 20 or
+more.
+
+**Scaling (Bettencourt 2013, not measured here).** In his model a city of N people spread over D dimensions of
+ground, each moving on paths of dimension H, has:
+
+- social output ∝ N^{1+δ}, with δ = H / (D(D + H));
+- network volume ∝ N^{1−δ};
+- land ∝ N^{D/(D+H)}.
+
+| D | δ | output β | network | land |
+|---|---|---|---|---|
+| 2 | 1/6 | 1.167 | 0.833 | 2/3 |
+| 3 | **1/12** | **1.083** | **0.917** | **3/4** |
+
+This is the surprising one. A 4D city is more compact, but each doubling of its population buys **half** the
+superlinear bonus a 3D city's does, and its network economy is weaker. Mixing a population across three directions
+of ground costs more than across two. So 4D agglomeration is real but gentler: more centres of similar rank, and a
+less dominant core. §2 gives the same answer from geometry.
+
+## 2. Centres: Kelvin's cell, and K = 7, 8, 15
+
+Christaller's hexagons are the plane's best covering: every point within reach of a centre, with the least overlap.
+The best lattice covering of space is the **body-centred cubic** lattice. Its Voronoi cell is Kelvin's **truncated
+octahedron**: 14 faces (8 hexagons, 6 squares), 24 corners, each corner shared by 4 cells.
+
+Christaller's three principles count how many lower-order centres each higher one serves, K. On the plane: K = 3
+(market), 4 (transport), 7 (administration). Counted on Kelvin's cell:
+
+| principle | lower centres sit at | shared by | K in 2D | K in 3D |
+|---|---|---|---|---|
+| market | the cell's corners | 3 (2D), 4 (3D) | 1 + 6/3 = 3 | 1 + 24/4 = **7** |
+| transport | midway along the roads to neighbours | 2 | 1 + 6/2 = 4 | 1 + 14/2 = **8** |
+| administration | wholly inside: one per neighbour | 1 | 1 + 6 = 7 | 1 + 14 = **15** |
+
+The spacing from one order to the next is K^⅓ instead of √K. The transport principle comes out exact: the midpoints
+of a BCC centre's 14 roads are the same lattice at half the spacing, so K = 8 and the ratio is exactly 2
+(checked).
+
+**So the core has 14 neighbours, not 6:** 8 near ones (across the hexagons, a√3 out) and 6 farther ones (across the
+squares, 2a out). That is the plan's district map. The core is a Kelvin cell about 100 m in its inradius. The 8
+near centres are second-order towns (old villages the city reached early). The 6 far ones are third-order.
+Rank-size follows: one core, 8 of the next rank, then 6.
+
+## 3. Arterials: grown, not drawn, and a grid needs its diagonals more
+
+**A grid detours more in 3D.** On a square grid the trip along streets is |x| + |y| against the straight line.
+Averaged over directions that is 4/π = 1.27 on a plane, and |x| + |y| + |z| = **3/2** in 3D. The worst case is √2
+against **√3**. So diagonal avenues are worth more in a 4D city than a 3D one (checked by sampling).
+
+**Radials can't reach everything.** To keep every plot within s of a radial arterial out to radius r, a disc needs
+about 2πr/2s spokes; a ball needs about 4πr²/πs², growing as (r/s)². So a 4D city can't be a wheel. Its arterials
+must be **selected out of the lattice by use**.
+
+**Physarum does the selecting** (`hoop/paint/flux.js`'s thesis: roads are the superlevel set of the trip field).
+`grow` builds the road lattice and puts gravity demand on it: from every node, population ∝ 1 − 0.6·value, toward
+attraction ∝ value². Trips are routed by Dijkstra and their flux added up. Each road's conductance then moves
+toward (flux/mean)^μ, and the next round routes on the new costs.
+
+μ is the dial between grid and tree. On seed 1, the busiest 5% of roads carry:
+
+- 26% of the flux before the roads adapt;
+- **70%** once grown at μ = 1.4;
+- 60% at a sublinear μ = 0.5, which keeps parallel streets.
+
+The top 12% of roads are the **high streets**, and they form one network from the core to 5 of the 8 near centres.
+A plot whose corner node sits on a high street is worth up to 30% more (`front`).
+
+## 4. Land value: bid-rent from every centre at once
+
+Each centre k offers bid-rent wₖ·e^{−dₖ/λₖ}: the core w = 1, λ = 95 m; near centres 0.5 and 42 m; far ones 0.34 and
+34 m. These are Harris and Ullman's multiple nuclei. They combine as a probabilistic "or":
+
+  V = 1 − Πₖ (1 − wₖ e^{−dₖ/λₖ}),
+
+so the value is near 1 only at the core and never exceeds it. A second-order centre stands out as a local peak (0.57
+on seed 1). Then:
+
+  V ← 1 − (1 − V)(1 − 0.3·√flux)
+
+adds the high street. Everything downstream reads V:
+
+- **whether a plot is built**: kept with probability 0.3 + 0.68·V^0.4;
+- **how tall**: (1 + 27·V^1.15) storeys, jittered ±30%, capped by style and by BRUT⁴;
+- **when it was rebuilt** (§5).
+
+Hoyt's sectors become cones, and Burgess's rings become shells; neither is imposed. They appear wherever a centre's
+value and a grown arterial's coincide.
+
+## 5. Time: the burgage cycle, the fringe belt, and the old town
+
+Conzen's town plan is laid down in layers that last differently long: streets longest, then plots, then buildings.
+The plan generates it in that order. `packages/morph` already does so in 2D, and its rules carry over unchanged
+because they are about time, not space:
+
+- **Founded.** The town reaches a point in the year 1450 + 560·reach^1.15. reach is the distance from the core, or
+  from a near or far centre, which was a village from the start. That year chooses the first style:
+  - medieval inside the old wall, village outside it, before 1700;
+  - georgian to 1830;
+  - haussmann to 1905;
+  - then modern, or villa on cheap land.
+- **Waves.** Georgian (1780), haussmann (1870), modern (1960) and glass (2010) each rebuild a building at least 45
+  years old, with probability p·min(1, V/0.5)^1.6. That is the rent gap: dear land is rebuilt, cheap land isn't.
+  - Villas and villages resist (×0.3): cheap land has no reason to change.
+  - The **medieval old town is listed** and resists too (×0.35). So the CBD's glass grows *beside* a surviving old
+    town on land as dear as its own: 271 medieval buildings hold out on land worth 0.48 on seed 1. Without listing,
+    35 survived.
+- **The fringe belt.** Where growth stalled at the old wall (r = 122 m), a shell 22 m thick was taken by parks and
+  institutions and has stayed open. The built share runs 14% → 6% → 18% across it (checked). In 3D a belt of
+  thickness d at radius r costs a share 3(d/r_e)(r/r_e)² of the city's land, against 2(d/r_e)(r/r_e) for a 2D ring.
+  So a belt near the core is cheap in 4D and one near the edge is dear.
+
+Each style carries its own height cap, from how it is built: village and villa 3 storeys, medieval and georgian 5,
+haussmann 8, modern and glass 26.
+
+**The seed-1 city by style:** glass 745, haussmann 739, georgian 580, modern 348, medieval 271, village 177,
+villa 985. Mean land value is 0.35 under glass, 0.28 modern, 0.15 haussmann, 0.08 villa. Outside the old town, dear
+plots were last built in 1996 on average and cheap ones in 1925.
+
+## 6. The can of paint
+
+The look follows from the theory once every building knows **what it is, when it was built, what its land is worth,
+and whether it fronts a high street** (`cityBlocks` now carries `style`, `built`, `value` and `front`):
+
+- **Massing by value** (done). Joined terraces (medieval, georgian, haussmann, and the dearest glass) close up their
+  octants into one stepped block, as BRUT⁴'s tiers do. Modern stands free; villas sit in gardens.
+- **Palette by era** (to do). DRIVE already colours by style (`gl.js` `styleCol`). Next, each style gets its
+  materials: stone and slate for medieval, brick and stucco for georgian, cream ashlar and zinc for haussmann,
+  concrete for modern, glass and steel for glass. Weathering grows with 2026 − `built`.
+- **Ground floors by flux** (to do). `front` plots get shopfronts and lit ground floors, and their roads get the
+  arterial's paving: the high street reads before any sign does.
+- **Landmarks at centres.** Each centre is the peak of its own value hill. The core's plaza is a ball, and the
+  satellites are next (below).
+
+## 7. Next
+
+1. **Paint** (§6): style palettes and weathering in DRIVE's shader, shopfronts on `front`, arterial paving from
+   `grown`.
+2. **A square at every centre**: a small plaza ball at each of the 14, with the civic building facing it. This needs
+   DRIVE's plaza clip and ground shader to take a list of balls.
+3. **Diagonal avenues** (§3): a road through a district's grid along a body diagonal cuts the mean detour from 1.5.
+   It is the 4D Haussmann. The test is whether Physarum, offered diagonals, picks them.
+4. **Close the loop**: route the 600 cars by grown conductance as well as length, so traffic runs on the high streets
+   the city was planned around.
+5. **Measure 2D against 3D on one model**: `grow` on a 2D grid of the same population, giving Bettencourt's δ from
+   the flux itself rather than from his formula.

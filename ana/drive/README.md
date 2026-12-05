@@ -13,7 +13,8 @@ that holds forward, right and up.
   direction (x/R0, k, y/R0), radius R0 + height, which is cityPoint seen in the slice's basis. `carSections` cuts the
   cars (body, cabin, wheels: boxes in each lane's frame); `terrain` lays the land round you on a polar grid from
   fly.js `ground`; `carView` is the driven car's pose with its turn through a crossing drawn as a curve (centre line a
-  quadratic over 7 m each side, frame slerped); `frameOf(edge, swing)` is the view's frame on a road.
+  circular arc tangent to both roads, beginning 7 m before the crossing for a right angle and further for a sharper
+  turn, up to half a road; frame slerped); `frameOf(edge, swing)` is the view's frame on a road.
 - `js/gl.js`: WebGL2. One sun with a 2048² shadow map (orthographic, 340 m round the car, normal-offset bias), the
   sky, the ground (the city's paving worked out per pixel from the six districts' seeds and grids: asphalt where two
   sheets cross, with the centre line, edges and stop lines; slabs on a sheet; lawn on a plot; the plaza; the land

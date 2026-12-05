@@ -59,18 +59,18 @@ const me = tr.cars[0]; T.drive(tr, me, 'auto');
   T.drive(tr2, c, 'auto');
   const far = n2.nodes.reduce((b, n, i) => (!n.free && Math.hypot(...n.p.map((x, j) => x - c.p[j])) > Math.hypot(...n2.nodes[b].p.map((x, j) => x - c.p[j])) ? i : b), 0);
   c.plan = T.route(n2, c.e, far); T.rechoose(tr2, c);
-  let worstOrth = 0, worstTurn = 0, worstJump = 0, turns = 0, ana = 0, last = null, lastE = c.e, steps = 0;
+  let worstOrth = 0, worstTurn = 0, worstArc = 0, tightest = Infinity, hairpins = new Set(), worstJump = 0, turns = 0, ana = 0, last = null, lastE = c.e, steps = 0;
   for (let k = 0; k < 4000; k++) {
     T.step(tr2, 0.05); steps++;
     const v = S.carView(tr2, c, 0), [F, R, A] = v.frame;
     const m = [[F, F, 1], [R, R, 1], [A, A, 1], [F, R, 0], [F, A, 0], [R, A, 0]].reduce((x, [a, b, e]) => Math.max(x, Math.abs(dot(a, b) - e)), 0);
     const hand = dot([F[1] * R[2] - F[2] * R[1], F[2] * R[0] - F[0] * R[2], F[0] * R[1] - F[1] * R[0]], A);
     worstOrth = Math.max(worstOrth, m, Math.abs(hand - 1));
-    if (last) { worstTurn = Math.max(worstTurn, Math.acos(Math.min(1, dot(F, last.frame[0]))) / Math.max(c.v * 0.05, 1e-3)); worstJump = Math.max(worstJump, Math.hypot(...v.p.map((x, j) => x - last.p[j])) - c.v * 0.05 * 1.6); }
+    if (last) { const moved = Math.hypot(...v.p.map((x, j) => x - last.p[j])), along = Math.hypot(...v.cl.map((x, j) => x - last.cl[j])); if (along > 0.05) { const rate = Math.acos(Math.min(1, dot(F, last.frame[0]))) / along; if (v.radius) { worstArc = Math.max(worstArc, rate * v.radius); if (v.angle > 1.75) { hairpins.add(c.e); tightest = Math.min(tightest, v.radius); } } if (!v.angle || v.angle < 1.75) worstTurn = Math.max(worstTurn, rate); } worstJump = Math.max(worstJump, moved - c.v * 0.05 * 1.6); }
     if (c.e !== lastE) { const a = n2.edges[lastE], b = n2.edges[c.e]; if (dot(a.e, b.e) < 0.99) { turns++; if (Math.abs(dot(b.e, last.frame[2])) > 0.3) ana++; } lastE = c.e; }
     last = v;
   }
-  ok(worstOrth < 1e-9 && worstJump < 0.05 && worstTurn < 0.25 && turns > 2, `the view through ${steps * 0.05} s of autopilot and ${turns} turns (${ana} of them partly ana or kata): forward, right and ana stay square (${worstOrth.toExponential(1)}), the car never jumps, and the view turns at most ${worstTurn.toFixed(3)} rad a metre (a curve ${(1 / worstTurn).toFixed(1)} m round)`);
+  ok(worstOrth < 1e-9 && worstJump < 0.05 && worstTurn < 0.25 && worstArc < 1.2 && turns > 2, `the view through ${steps * 0.05} s of autopilot and ${turns} turns (${ana} of them partly ana or kata): forward, right and ana stay square (${worstOrth.toExponential(1)}), the car never jumps, and the view turns with each turn's arc (within ${Math.round(100 * (worstArc - 1))}% of its curvature: the whole frame turns, not only forward): at most ${worstTurn.toFixed(3)} rad a metre of road up to a right angle (a curve ${(1 / worstTurn).toFixed(1)} m round)${hairpins.size ? `, and ${hairpins.size} hairpin${hairpins.size > 1 ? 's' : ''} where a border link doubles back, ${tightest.toFixed(1)} m round` : ''}`);
 }
 // 5. the turns: at a crossing with all six ways, straight on the slice through the road and its lanes' diagonal
 //    holds none of the four turns (each half across, half ana or kata); swung 45°, two of them lie in it

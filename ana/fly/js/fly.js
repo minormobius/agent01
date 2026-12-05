@@ -18,6 +18,7 @@
 // layer by layer.
 import { generate, standing, PRESENT } from '../vendor/morph/morph.js';
 import { network, traffic, carAt, CAR } from './traffic.js';
+import { centres, grow, lot as planLot, PLAN } from './core4.js';
 
 export const L = 8192, R0 = L / (2 * Math.PI), M = 56;        // circumference, radius (~1304 m), grid nodes a side per cell
 export const W = 480, H = 270;
@@ -204,17 +205,11 @@ export function buildingAt(wd, P) {
 export const STYLES = { village: 8, medieval: 9, georgian: 10, haussmann: 11, villa: 12, modern: 13, glass: 14 };
 export const CITY4 = { radius: 320, plaza: 22, street: 10, districts: 6, storey: 3.6, maxStoreys: 26 };
 function buildCity4(C, base, seed) {
-  const e = tangentFrame(C), rnd = mulberry(seed * 131 + 7), D = [];
-  for (let k = 0; k < CITY4.districts; k++) {
-    // a random rotation from a random unit quaternion
-    let q = [gauss(rnd), gauss(rnd), gauss(rnd), gauss(rnd)]; const l = Math.hypot(...q); q = q.map((x) => x / l);
-    const [a, b, c, d] = q;
-    const Rm = [[a * a + b * b - c * c - d * d, 2 * (b * c - a * d), 2 * (b * d + a * c)], [2 * (b * c + a * d), a * a - b * b + c * c - d * d, 2 * (c * d - a * b)], [2 * (b * d - a * c), 2 * (c * d + a * b), a * a - b * b - c * c + d * d]];
-    let s = [0, 0, 0];
-    if (k) { const dir = [gauss(rnd), gauss(rnd), gauss(rnd)], dl = Math.hypot(...dir), r = 140 + rnd() * 120; s = dir.map((x) => (x / dl) * r); }
-    D.push({ s, R: Rm, pitch: k === 0 ? 40 : 48 + Math.floor(rnd() * 4) * 8 });
-  }
-  const t = { kind: 'native', name: 'native', C, e, base, seed, D };
+  // the plan is CORE⁴'s (js/core4.js, CORE4.md): the core and its 14 BCC neighbours as districts, bid-rent from every
+  // centre, arterials grown by Physarum on the road lattice, and buildings rebuilt in waves by the rent gap
+  const e = tangentFrame(C), rnd = mulberry(seed * 131 + 7), D = centres(rnd);
+  const t = { kind: 'native', name: 'native', C, e, base, seed, D, C4: CITY4, lots: new Map() };
+  t.grown = grow(t, CITY4);
   t.stats = cityStats(t);
   t.count = t.stats.plots;
   return t;
@@ -235,7 +230,7 @@ function plotAt(t, u, v, w) {
   // the plot's centre decides its fate (so every point of a plot agrees)
   const g0 = (c0 * P + st + (o0 + 0.5) * half), g1 = (c1 * P + st + (o1 + 0.5) * half), g2 = (c2 * P + st + (o2 + 0.5) * half);
   const pu = A.s[0] + R[0][0] * g0 + R[1][0] * g1 + R[2][0] * g2, pv = A.s[1] + R[0][1] * g0 + R[1][1] * g1 + R[2][1] * g2, pw = A.s[2] + R[0][2] * g0 + R[1][2] * g1 + R[2][2] * g2;
-  const lot = lotOf(t, i1, c0 * 2 + o0, c1 * 2 + o1, c2 * 2 + o2, Math.hypot(pu, pv, pw)); if (!lot) return null;
+  const lot = lotOf(t, i1, c0 * 2 + o0, c1 * 2 + o1, c2 * 2 + o2, [pu, pv, pw]); if (!lot) return null;
   // setback from the plot's edges: the building's footprint is a smaller cube
   // (in the core the octants close up on each other, so a block is one stepped mass, BRUT⁴'s tiers)
   const l0 = f0 - o0 * half, l1 = f1 - o1 * half, l2 = f2 - o2 * half, sb = lot.setback, si = lot.joined ? 0 : sb;
@@ -263,13 +258,14 @@ function paving(wd, P) {
   }
   return 0;
 }
-/** A plot's building from its distance to the core: bid-rent height, style, setback; null if left empty. */
-function lotOf(t, k, a, b, c, r) {
-  const x = r / CITY4.radius, h1 = hash4(a, b, c, k, t.seed), h2 = hash4(a, b, c, k, t.seed + 1);
-  if (r > CITY4.radius - 8 || h1 > 0.98 - 0.55 * x * x) return null;            // emptier further out
-  const storeys = Math.max(1, Math.min(CITY4.maxStoreys, Math.round((2 + 30 * Math.exp(-r / 95)) * (0.65 + 0.7 * h2))));
-  const style = r < 80 ? STYLE.glass : r < 150 ? STYLE.modern : r < 215 ? STYLE.haussmann : r < 265 ? STYLE.georgian : h2 < 0.5 ? STYLE.villa : STYLE.village;
-  return { h: storeys * CITY4.storey, storeys, style, setback: 0.5 + 4 * x * x, joined: r < 130, ribbon: r < 150 };
+/** A plot's building (CORE⁴'s `lot`, remembered per plot), its style as a STYLE code; null if left empty. */
+function lotOf(t, k, a, b, c, p) {
+  const key = `${k},${a},${b},${c}`;
+  if (t.lots.has(key)) return t.lots.get(key);
+  const L = planLot(t, k, a, b, c, p, (i) => hash4(a, b, c, k, t.seed + i));
+  const out = L && { ...L, name: L.style, style: STYLE[L.style] };
+  t.lots.set(key, out);
+  return out;
 }
 /** Every building of a native city as a box in its district's grid: { k (district), lo, hi (the box in grid
  *  coordinates q = R·(p − s)), h, storeys, style, ribbon, id }, for a renderer that slices them exactly. A building
@@ -286,10 +282,10 @@ export function cityBlocks(t) {
       // near enough this district's cell to reach into it
       let outside = 0; for (let j = 0; j < t.D.length; j++) { if (j === k) continue; const m = t.D[j].s.map((x, i) => x - A.s[i]), sep = Math.hypot(...m), d = (p[0] * m[0] + p[1] * m[1] + p[2] * m[2]) / sep - (t.D[j].s.reduce((a, x) => a + x * x, 0) - A.s.reduce((a, x) => a + x * x, 0)) / (2 * sep); outside = Math.max(outside, d); }
       if (outside > reach) continue;
-      const lot = lotOf(t, k, c0 * 2 + oo[0], c1 * 2 + oo[1], c2 * 2 + oo[2], r); if (!lot) continue;
+      const lot = lotOf(t, k, c0 * 2 + oo[0], c1 * 2 + oo[1], c2 * 2 + oo[2], p); if (!lot) continue;
       const sb = lot.setback, si = lot.joined ? 0 : sb, lo = [], hi = [];
       for (let j = 0; j < 3; j++) { const base = cc[j] * P + st + oo[j] * half; lo.push(base + (oo[j] ? si : sb)); hi.push(base + (oo[j] ? half - sb : half - si)); }
-      out.push({ k, lo, hi, h: lot.h, storeys: lot.storeys, style: lot.style, ribbon: lot.ribbon, id: out.length });
+      out.push({ k, lo, hi, h: lot.h, storeys: lot.storeys, style: lot.style, ribbon: lot.ribbon, value: lot.value, front: lot.front, built: lot.built, id: out.length });
     }
   });
   return out;
@@ -311,7 +307,7 @@ export function cityStats(t) {
       // in this district? (and not on its border street)
       let d1 = Infinity, i1 = -1; for (let j = 0; j < t.D.length; j++) { const s = t.D[j].s, d = (p[0] - s[0]) ** 2 + (p[1] - s[1]) ** 2 + (p[2] - s[2]) ** 2; if (d < d1) { d1 = d; i1 = j; } }
       if (i1 !== k) continue;
-      const lot = lotOf(t, k, c0 * 2 + o0, c1 * 2 + o1, c2 * 2 + o2, r); if (!lot) continue;
+      const lot = lotOf(t, k, c0 * 2 + o0, c1 * 2 + o1, c2 * 2 + o2, p); if (!lot) continue;
       n++; sum += r; area += half * half; maxH = Math.max(maxH, lot.h);
     }
   });

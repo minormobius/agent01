@@ -254,18 +254,26 @@ export function slerpFrame(f0, f1, u) {
 export const FIL = 7;
 export function carView(tr, c, swing) {
   const net = tr.net, e = net.edges[c.e], node = (E) => net.nodes[E.to].p;
-  const fil = (E) => Math.min(FIL, E.len / 2 - 0.1);
-  let inE = null, outE = null, u = 0;
-  if (c.s > e.len / 2 && c.next >= 0 && e.len - c.s < fil(e)) { inE = e; outE = net.edges[c.next]; u = (c.s - (e.len - fil(e))) / (2 * fil(e)); }
-  else if (c.prev >= 0 && net.edges[c.prev].to === e.from && c.s < fil(e)) { inE = net.edges[c.prev]; outE = e; u = 0.5 + c.s / (2 * fil(e)); }
+  // a sharper turn takes longer: FIL for a right angle, more for a hairpin, never past half a road
+  const fil = (E, th) => Math.min(FIL * Math.max(1, th / (Math.PI / 2)), E.len / 2 - 0.1);
+  const ang = (a, b) => Math.acos(Math.max(-1, Math.min(1, dot(a.e, b.e))));
+  // the turn begins f before the crossing and ends f after it, f the same on both roads
+  let inE = null, outE = null, u = 0, th = 0, f = 0;
+  const nx = c.next >= 0 ? net.edges[c.next] : null, pv = c.prev >= 0 ? net.edges[c.prev] : null;
+  const span = (a, b) => { th = ang(a, b); return (f = Math.min(fil(a, th), fil(b, th))); };
+  if (c.s > e.len / 2 && nx && e.len - c.s < span(e, nx)) { inE = e; outE = nx; u = (c.s - (e.len - f)) / (2 * f); }
+  else if (pv && pv.to === e.from && c.s < span(pv, e)) { inE = pv; outE = e; u = 0.5 + c.s / (2 * f); }
   if (!inE || dot(inE.e, outE.e) > 0.9999) {
     const a = net.nodes[e.from].p, cl = a.map((x, j) => x + e.e[j] * c.s);
     return { cl, p: cl.map((x, j) => x + e.o[j]), frame: frameOf(e, swing), turning: 0 };
   }
-  const n = node(inE), f = Math.min(fil(inE), fil(outE)), Pa = n.map((x, j) => x - inE.e[j] * f), Pb = n.map((x, j) => x + outE.e[j] * f);
-  const cl = [0, 1, 2].map((j) => (1 - u) ** 2 * Pa[j] + 2 * u * (1 - u) * n[j] + u * u * Pb[j]);
+  // a circular fillet tangent to both roads f from the crossing: radius f / tan(θ/2), the car facing along it
+  const n = node(inE), A = inE.e, Bv = outE.e, ab = dot(A, Bv);
+  const m0 = Bv.map((x, j) => x - A[j] * ab), ml = Math.hypot(...m0), M = m0.map((x) => x / ml);
+  const rho = f / Math.tan(th / 2), Pa = n.map((x, j) => x - A[j] * f), Cc = Pa.map((x, j) => x + M[j] * rho), q = th * u;
+  const cl = [0, 1, 2].map((j) => Cc[j] - M[j] * rho * Math.cos(q) + A[j] * rho * Math.sin(q));
   const o = [0, 1, 2].map((j) => inE.o[j] * (1 - u) + outE.o[j] * u);
-  return { cl, p: cl.map((x, j) => x + o[j]), frame: slerpFrame(frameOf(inE, swing), frameOf(outE, swing), u * u * (3 - 2 * u)), turning: Math.sin(Math.PI * u) };
+  return { cl, p: cl.map((x, j) => x + o[j]), frame: slerpFrame(frameOf(inE, swing), frameOf(outE, swing), u), turning: Math.sin(Math.PI * u), radius: rho, angle: th };
 }
 /** The 4D point of an in-plane point, for checks: cityPoint of fromPlane. */
 export const point4 = (t, pl, x, y) => cityPoint(t, fromPlane(pl, x, y));
