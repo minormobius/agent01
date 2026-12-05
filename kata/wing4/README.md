@@ -105,7 +105,19 @@ loading. Too long for the sandbox (hours, 5 GB a run), so it runs on GitHub's ru
 All steady (unchanged to four figures from t = 20 to 40), no CG failures. **Lift**: 0.89 of the lifting line's at
 a/c = 4 and 0.82 at 2. **Loading**: fuller than the semi-ellipse (0.92, 0.68, 0.52 of the centre's at 0.72, 0.91, 0.97
 of the radius). **Drag is no test of P1**: induced drag is 1 to 3% of the total here, the size of the check's error.
-Run `disc-2` (a finer mesh, a/c = 8, Re 200) was queued 2026-12-05.
+**Run `disc-2` (2026-12-05: a finer mesh on the section, a wider wing, a second Reynolds number; all at 6° unless said):**
+
+| | C_L | C_D | against |
+|---|---|---|---|
+| sheet, h0 0.03 | 0.3393 | 0.4319 | `section4.py`: 0.334, 0.425 (+1.5%, +1.6%); 0°: 0.4177 against 0.412 |
+| disc a = 4, h0 0.03 | 0.2399 | 0.4333 | h0 0.05: +0.9% lift, −0.2% drag; lift ratio 0.90 |
+| disc a = 8 | 0.2773 | 0.4321 | law.js: 0.294, 0.426 (lift ratio 0.94) |
+| sheet, Re 200 | 0.3479 | 0.3009 | `section4.py`: 0.346, 0.293 (+0.4%, +2.6%) |
+| disc a = 4, Re 200 | 0.2460 | 0.3004 | law.js: 0.275, 0.295 (lift ratio 0.89) |
+
+The lift ratio goes 0.82, 0.89, 0.94 at a/c = 2, 4, 8, and does not move with the mesh or the Reynolds number. The
+sheet check does **not** improve with the finer section mesh, so its 1.5% is something else; both forces sit high,
+the sign of a tight box (walls at 8 chords here, 80 in `section4.py`). Not tested: no run has varied the box.
 
 **The wake's energy (`trail4.py`, 2026-12-05).** P1 says induced drag is the kinetic energy left per length of wake
 in the cross-flow. `trail4.py` reads a saved state (`kata-data`'s `.npz`), samples the cross-flow in planes behind
@@ -123,6 +135,12 @@ Per C_L² it is the same at 6° and 10° to 5%, and 1.79 times as large at half 
 both scalings are P1's, measured in the near wake of a viscous flow, where it decays as it goes. A ratio under one
 proves little either way (the theorem's plane is far downstream in an inviscid flow, and a constant chord should cost
 a little more than the least, not less). ~2 min a state; needs the `.npz` from `kata-data`.
+
+On run `disc-2`'s states (6°, planes to x = 4): the finer mesh gives 0.00382 at x = 0.75 (+1.7%); a/c = 8 gives
+0.00265, 0.95 of the least and 1/1.89 of a/c = 4's per C_L² (P1: 1/2); Re 200 gives 0.00405, 0.91 of the least, and
+keeps 0.85 of it to x = 4 where Re 100 keeps 0.79. So the ratio climbs with width (0.81, 0.90, 0.95) and does not
+move with the Reynolds number: the shortfall is not mostly viscous loss ahead of the first plane, which is what we
+had guessed. What it is has no derivation yet. The a/c = 8 state takes ~15 min.
 
 ## `js/law.js`: the law, for a flight model
 

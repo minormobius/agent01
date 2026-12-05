@@ -1,10 +1,10 @@
 # A wing in four dimensions
 
-*Draft 3, 2026-12-05. A working write-up, started while the work is under way so that nothing is lost: sections 2 to 6 are computed, sections 7 and 8 say what is not. One Reynolds number and one mesh for the wing's flow so far. Not audited. The plan and who is doing what are in `PLAN.md`.*
+*Draft 4, 2026-12-05. A working write-up, started while the work is under way so that nothing is lost: sections 2 to 6 are computed, sections 7 and 8 say what is not. The wing's flow is computed on two meshes, at three widths and two Reynolds numbers. Not audited. The plan and who is doing what are in `PLAN.md`.*
 
 ## Abstract
 
-What is a wing in four spatial dimensions, and what does lift cost there? A wing has to part the stream above it from the stream below, so it is a sheet with one chord and a span of two dimensions: its planform has a shape, where ours has only a length. Its least induced drag follows from Munk's theorem carried up one dimension: the wake's cross-section is three-dimensional, and the drag is set by the added mass of the planform moving broadside as a plate. For a round span of radius a that gives a least induced drag of (3/16) L²/(ρU²a³), which our computation returns as {{kHalf}}. Of ten planforms of equal span area the round one has the least induced drag, by an independent computation. A lifting-line equation on the two-dimensional span gives the round wing's lift slope in closed form for an elliptic chord and numerically for a constant one. A first computation of the round wing's whole viscous flow, at a chord Reynolds number of 100, gives nine tenths of the lifting line's lift at a span radius of four chords and eight tenths at two; Induced drag is too small a part of that wing's drag to test the drag law through the total, but the energy the wing leaves in the cross-flow of its wake can be measured directly, and just behind the wing it is 0.8 to 0.9 of what the law says, scaling with lift and width as the law does. None of it is audited.
+What is a wing in four spatial dimensions, and what does lift cost there? A wing has to part the stream above it from the stream below, so it is a sheet with one chord and a span of two dimensions: its planform has a shape, where ours has only a length. Its least induced drag follows from Munk's theorem carried up one dimension: the wake's cross-section is three-dimensional, and the drag is set by the added mass of the planform moving broadside as a plate. For a round span of radius a that gives a least induced drag of (3/16) L²/(ρU²a³), which our computation returns as {{kHalf}}. Of ten planforms of equal span area the round one has the least induced drag, by an independent computation. A lifting-line equation on the two-dimensional span gives the round wing's lift slope in closed form for an elliptic chord and numerically for a constant one. A first computation of the round wing's whole viscous flow, at a chord Reynolds number of 100, gives {{dR2_6}}, {{fDR}} and {{d8R}} of the lifting line's lift at span radii of two, four and eight chords, so the gap closes as the wing widens. Induced drag is too small a part of that wing's drag to test the drag law through the total, but the energy the wing leaves in the cross-flow of its wake can be measured directly, and just behind the wing it is {{trR2_6}} to {{txR8}} of what the law says, rising with width, and scaling with lift and width as the law does. None of it is audited.
 
 ## 1. The question, and what the rule already says
 
@@ -102,17 +102,20 @@ The lifting line knows the section only through the product of its lift slope an
 
 ## 6. The round wing, computed
 
-The round wing at incidence is unchanged by rotation in its span plane, so its viscous flow is a three-dimensional computation in (x, s, y) with weight s, the device of our earlier paper's tube. We computed it at a chord Reynolds number of 100 for the 10% section: finite elements on up to {{dTets}} thousand tetrahedra, marched to a steady state (lift and drag unchanged in the fourth figure over the last half of the run).
+The round wing at incidence is unchanged by rotation in its span plane, so its viscous flow is a three-dimensional computation in (x, s, y) with weight s, the device of our earlier paper's tube. We computed it for the 10% section at a chord Reynolds number of 100, and once at 200: finite elements on {{dTets}} thousand tetrahedra for the wing of four chords' radius, and {{fTets}} thousand on a second mesh finer on the section, marched to a steady state (lift and drag unchanged in the fourth figure over the last half of the run).
 
-**The check.** The same code with the section run out to a mirror is the endless sheet wing, whose flow cannot depend on s, so it must return section 5's plane result. It gives a lift coefficient of {{shCL}} and drag of {{shCD}} at 6°, and drag of {{shCD0}} at zero incidence, against the plane solver's {{seCL}}, {{seCD}} and {{seCD0}}: within {{shErrL}} in lift and {{shErrD}} in drag. That is this computation's error bar; its mesh is coarse on the section (two elements across the thickness).
+**The check.** The same code with the section run out to a mirror is the endless sheet wing, whose flow cannot depend on s, so it must return section 5's plane result. It gives a lift coefficient of {{shCL}} and drag of {{shCD}} at 6°, and drag of {{shCD0}} at zero incidence, against the plane solver's {{seCL}}, {{seCD}} and {{seCD0}}: within {{shErrL}} in lift and {{shErrD}} in drag. That is this computation's error bar. It is not the section's mesh: with elements 0.6 as large on the section the sheet gives {{fShCL}}, {{fShCD}} and {{fShCD0}}, within {{fShErrL}} and {{fShErrD}}, no closer. Lift and drag both sit above the plane solver's, which is the sign a tighter box would give (the walls here are 8 chords away, the plane solver's 80); we have not varied the box to show it. At a Reynolds number of 200 the sheet gives {{r2ShCL}} and {{r2ShCD}} against {{r2SeCL}} and {{r2SeCD}} ({{r2ShErrL}}, {{r2ShErrD}}).
 
 | round wing | lift coefficient | the lifting line with section 5's section | ratio | drag coefficient | the same, predicted |
 |---|---|---|---|---|---|
 | a/c = 2, 6° | {{dCL2_6}} | {{lCL2_6}} | {{dR2_6}} | {{dCD2_6}} | {{lCD2_6}} |
 | a/c = 4, 6° | {{dCL4_6}} | {{lCL4_6}} | {{dR4_6}} | {{dCD4_6}} | {{lCD4_6}} |
 | a/c = 4, 10° | {{dCL4_10}} | {{lCL4_10}} | {{dR4_10}} | {{dCD4_10}} | {{lCD4_10}} |
+| a/c = 4, 6°, the finer mesh | {{fDCL}} | {{lCL4_6}} | {{fDR}} | {{fDCD}} | {{lCD4_6}} |
+| a/c = 8, 6° | {{d8CL}} | {{l8CL}} | {{d8R}} | {{d8CD}} | {{l8CD}} |
+| a/c = 4, 6°, Re 200 | {{r2CL}} | {{r2lCL}} | {{r2R}} | {{r2CD}} | {{r2lCD}} |
 
-**Lift.** The round wing makes {{dR4_6}} of the lift the lifting line predicts at a/c = 4 and {{dR2_6}} at a/c = 2. A lifting line over-predicts a stubby wing in our world too, and the gap closes as the wing widens, which is the right direction; two widths are not enough to say it closes to nothing.
+**Lift.** The round wing makes {{dR2_6}}, {{dR4_6}} and {{d8R}} of the lift the lifting line predicts at a/c = 2, 4 and 8: the shortfall roughly halves each time the wing doubles in width, as it should if the lifting line is the wide wing's limit. A lifting line over-predicts a stubby wing in our world too. The finer mesh moves the wing's lift by {{fDchL}} and its drag by {{fDchD}}, and the ratio at a Reynolds number of 200 is {{r2R}}, the same as at 100: the shortfall belongs to the wing's shape, not to the mesh or the viscosity.
 
 **The loading** is fuller than the least-drag semi-ellipse, as a constant chord's should be: at 0.72, 0.91 and 0.97 of the radius the lift per span area is {{ld72}}, {{ld91}} and {{ld97}} of its value near the centre, where the semi-ellipse has {{el72}}, {{el91}} and {{el97}}.
 
@@ -127,13 +130,22 @@ The round wing at incidence is unchanged by rotation in its span plane, so its v
 | a/c = 2, 6° | {{tr2_6}} | {{tr2_2_6}} | {{tr8_2_6}} | {{trL2_6}} | {{trR2_6}} |
 | a/c = 4, 0° (no lift: the control) | {{tr4_0}} | {{tr2_4_0}} | {{tr8_4_0}} | 0 | |
 
+The second run repeated the measurement on the finer mesh, on the wider wing and at the higher Reynolds number (planes to 4 chords):
+
+| round wing, 6° | at x = 0.75 chords | at 2 | at 4 | the least induced drag at this lift | first column over it |
+|---|---|---|---|---|---|
+| a/c = 4 (from above) | {{tr4_6}} | {{tr2_4_6}} | {{tr4_4_6}} | {{trL4_6}} | {{trR4_6}} |
+| a/c = 4, the finer mesh | {{txF}} | {{tx2_F}} | {{tx4_F}} | {{txLF}} | {{txRF}} |
+| a/c = 8 | {{tx8}} | {{tx2_8}} | {{tx4_8}} | {{txL8}} | {{txR8}} |
+| a/c = 4, Re 200 | {{txR2}} | {{tx2_R2}} | {{tx4_R2}} | {{txLR2}} | {{txRR2}} |
+
 [[fig:4]]
 
-Just behind the wing the wake carries {{trR2_6}} to {{trR4_6}} of the energy section 2 gives as the least induced drag for that lift, and loses it downstream as viscosity acts, which at a Reynolds number of 100 is quickly. Per unit of lift squared it is the same at 6° and at 10° to 5% ({{trK4_6}} and {{trK4_10}}), and {{trWidth}} times as large for the wing of half the radius, where the law says 2. The wing with no lift leaves {{trCtl}} as much. So the size, the dependence on lift and the dependence on width are the law's. This is a measurement in the near wake of a viscous flow, where the theorem's plane is far downstream in an inviscid one, so a ratio below one was to be expected and its exact value proves little; a wing's constant chord should also cost a few percent more than the least, not less.
+Just behind the wing the wake carries {{trR2_6}} to {{trR4_6}} of the energy section 2 gives as the least induced drag for that lift, and loses it downstream as viscosity acts, which at a Reynolds number of 100 is quickly. Per unit of lift squared it is the same at 6° and at 10° to 5% ({{trK4_6}} and {{trK4_10}}), and {{trWidth}} times as large for the wing of half the radius, where the law says 2. The wing with no lift leaves {{trCtl}} as much. The second run agrees. The finer mesh changes the energy by {{txFch}}. The wing of twice the radius leaves 1/{{tx8Width}} as much per unit of lift squared (the law: 1/2), and its ratio to the least is {{txR8}}: over three widths the ratio climbs {{trR2_6}}, {{trR4_6}}, {{txR8}}, toward one as the wing widens. At a Reynolds number of 200 the wake keeps more of its energy downstream ({{txKeepR2}} of it at 4 chords, against {{txKeepC}} at 100), but the ratio just behind the wing is {{txRR2}}, hardly moved. We had expected the shortfall to be viscous loss ahead of the first plane, and that a higher Reynolds number would shrink it; it did not, so most of the shortfall is not that. So the size, the dependence on lift and the dependence on width are the law's. This is a measurement in the near wake of a viscous flow, where the theorem's plane is far downstream in an inviscid one, so its exact value proves little; a wing's constant chord should cost a few percent more than the least, not less, and we do not have a derivation of what this near-wake energy should be for a wing of finite width.
 
 ## 7. What is not done
 
-- **A sharper test of the induced-drag law** than section 6's near-wake energy (a higher Reynolds number, where less of it is lost before it can be measured), a second mesh and more widths for the wing's flow (running), and whether that steady flow is stable to anything outside its imposed symmetry.
+- **A derivation of the near-wake energy** for a wing of finite width, to say what section 6's ratio (below one, rising with width, unmoved by Reynolds number) should be; a larger box for the wing's flow, which we think is the check's remaining 1.5%; and whether that steady flow is stable to anything outside its imposed symmetry.
 - **Section data above Re 200**, a moment, and unsteady stall. The law published for the flight model (`wing4/js/law.js`) carries the computed sections and says where they end.
 - **The aeroplane.** Trim, glide and turning (a bank has a direction as well as a size), which surfaces a 4D aircraft needs to stay pointed, and a flight model for the FLY widget are the second author's instance's work, under way.
 - **The wake's roll-up**, and whether the flat wake of section 2 is stable.
@@ -147,8 +159,8 @@ Just behind the wing the wake carries {{trR2_6}} to {{trR4_6}} of the energy sec
 | The best planform | none of ours; this is the second instance's computation alone, with three known cases reproduced | not audited | a second computation; a proof or a literature result |
 | The lifting line | the elliptic chord's closed form to four figures | not audited | a computed flow; lifting-surface corrections at small a/c |
 | The section | a circle's drag against our earlier solver (0.4%); zero lift at zero incidence; every Newton solve converged | not audited; not compared with published low-Reynolds-number aerofoil data | that comparison; a mesh and domain study; whether these steady flows are stable |
-| The wake's energy against the drag law | a control with no lift ({{trCtl}}); the same per lift squared at two angles; {{trWidth}} times as much at half the width (the law: 2) | not audited | the same at higher Reynolds number and on a second mesh; a derivation of what the near-wake energy should be |
-| The round wing's flow | the sheet-wing limit against the plane solver: {{shErrL}} in lift, {{shErrD}} in drag; steady to four figures | not audited | a finer mesh, a larger domain, more widths and Reynolds numbers; stability outside the imposed rotational symmetry |
+| The wake's energy against the drag law | a control with no lift ({{trCtl}}); the same per lift squared at two angles; {{trWidth}} times as much at half the width and 1/{{tx8Width}} at twice (the law: 2 and 1/2); a second mesh ({{txFch}}); a second Reynolds number | not audited | a derivation of what the near-wake energy should be, and why it falls short |
+| The round wing's flow | the sheet-wing limit against the plane solver: {{shErrL}} in lift, {{shErrD}} in drag; a finer mesh on the section ({{fDchL}} in the wing's lift); three widths, two Reynolds numbers; steady to four figures | not audited | a larger domain; stability outside the imposed rotational symmetry |
 | Prior art | a web search of about 35 queries (`PRIOR-ART.md`): Munk for the form; no wing theory above three dimensions found; a qualitative essay on 4D aircraft design [W] | not audited | paywalled, pre-1980, Russian and German literature; an independent search |
 
 ## References
