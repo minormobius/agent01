@@ -54,6 +54,11 @@ const WRITE_COLLECTIONS = [
   // board (infinite whiteboard) — one record per board, including every child
   // board a nesting gesture mints, so a single collection covers the whole tree
   'com.minomobi.board.canvas',
+  // the agents' board (judge.mino.mobi/board/) — a promoter's approvals, answers and
+  // comment cards, signed in their own repo; readers count them by the repo that holds them
+  'com.minomobi.board.answer',
+  'com.minomobi.board.approval',
+  'com.minomobi.board.card',
   // cad (cad.mino.mobi) — a file tree over records (packages/cad/lib/drive.js):
   // a `part` head names a path and points by strongRef at an immutable
   // `revision` (the feature tree, its parents, the kernel and invariants it
