@@ -715,7 +715,14 @@ for games, and this is a modelling programme with publications to come. The game
   "Yes queue the ledoux") reruns all 61 4D Ledoux ladder stars, `tag=f02` (files `-eg-ld0.02-tf02`), 16 groups
   (`final-ladder.mjs … tag=f02 noours`; ours untouched by F01/F02). The Schwarzschild column is not rerun (PI's call:
   rerun as a second wave, or keep labelled as the old code). Gate 3's panel (Astra: five cases, grid / step / mixing
-  threshold varied independently) is not in it and needs a grid option first. The reading
+  threshold varied independently) is not in it and needs a grid option first. **Leg 1 (run 47475626726, 330 min):** 10 of
+  61 finished, none stopped, books ≤ 2.5% (one 1-model run, G 10⁻¹⁷ s 1.8 4.0, at 9.8%); group ev30-06 lost its runner
+  and wrote nothing (G 10⁻¹⁷ s 1.65 at 1.25 / 1.6 / 2 / 2.5). Whole lives against v3: G 10⁻¹⁴ s 1.6 17.42 Gyr (+2.5%),
+  s 1.65 31.96 (+9.4%); G 10⁻¹⁷ s 1.7 0.823 / 1.25 / 1.6 / 2.0 +11.6 / +5.8 / +2.5 / +1.1%, s 1.8 2.5 / 4.0 +7.4 / +2.2%;
+  G 10⁻²⁰ s 1.7 +4.3%. At Xc 0.1 the unfinished helium-3 stars run +14 to +27% (G 10⁻¹¹ s 1.65 +26.9%); every s 1.5152 /
+  1.55 star is within ±1.3% at Xc 0.5. So F02 lengthens the late main sequence most where the helium-3 shell and the
+  convective core meet, and least near ours and at high mass. **evolve4-30b** requeues the 51 unfinished
+  (`requeue.mjs … lost=ev30-06`: a lost group's stars start fresh instead of erroring). The reading
   draft, status page and hub carry the notice; the audit sheet's "audit of 2026-12-03" section tracks each finding.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
