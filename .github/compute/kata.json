@@ -1,27 +1,32 @@
 {
- "run": "disc-1",
- "why": "W2's P4, first pass: the round wing's flow at chord Reynolds number 100. One group checks the solver (an endless sheet wing must return section4.py's lift and drag: C_L 0.334, C_D 0.425 at 6 degrees); two compute round wings of radius 2 and 4 chords at 6 degrees, and radius 4 at 0 and 10 degrees, to hold the lifting line and the induced-drag law to.",
+ "run": "disc-2",
+ "why": "W2's P4, second pass: is disc-1 converged and does the lift gap close? A finer mesh on the section (h0 0.03) for the sheet check and the a/c = 4 wing; a wider wing, a/c = 8; and a second Reynolds number, 200, for the sheet and the a/c = 4 wing. All at 6 degrees unless said.",
  "minutes": 330,
  "groups": [
   {
-   "name": "sheet",
+   "name": "sheet-fine",
    "cmds": [
-    "python kata/wing4/disc4.py geom=sheet alpha=6 Re=100 T=40",
-    "python kata/wing4/disc4.py geom=sheet alpha=0 Re=100 T=40"
+    "python kata/wing4/disc4.py geom=sheet alpha=6 Re=100 T=40 h0=0.03",
+    "python kata/wing4/disc4.py geom=sheet alpha=0 Re=100 T=40 h0=0.03"
    ]
   },
   {
-   "name": "disc-al6",
+   "name": "disc-a4-fine",
    "cmds": [
-    "python kata/wing4/disc4.py geom=disc a=2 alpha=6 Re=100 T=40",
-    "python kata/wing4/disc4.py geom=disc a=4 alpha=6 Re=100 T=40"
+    "python kata/wing4/disc4.py geom=disc a=4 alpha=6 Re=100 T=40 h0=0.03"
    ]
   },
   {
-   "name": "disc-a4",
+   "name": "disc-a8",
    "cmds": [
-    "python kata/wing4/disc4.py geom=disc a=4 alpha=0 Re=100 T=40",
-    "python kata/wing4/disc4.py geom=disc a=4 alpha=10 Re=100 T=40"
+    "python kata/wing4/disc4.py geom=disc a=8 alpha=6 Re=100 T=40"
+   ]
+  },
+  {
+   "name": "re200",
+   "cmds": [
+    "python kata/wing4/disc4.py geom=sheet alpha=6 Re=200 T=40",
+    "python kata/wing4/disc4.py geom=disc a=4 alpha=6 Re=200 T=40"
    ]
   }
  ]
