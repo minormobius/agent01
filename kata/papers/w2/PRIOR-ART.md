@@ -28,7 +28,8 @@ found two papers our search missed.
   computation was done; suggests a revolved wing "might significantly suppress wingtip vortices". The same author's
   Tesserxel flight simulator (opened) uses hand-tuned lift and drag per component. **This is prior art for the
   aeroplane (ana's P6, P7), and its count of fins differs from the plan's guess of two: that is now a question P7
-  must settle, not assume.**
+  must settle, not assume.** ana's pencil count (2026-12-04, `ana/wing4/P7-FINS.md`): two fins suffice for
+  stability, three surfaces are needed to command the three rotation planes a fin can act in; P6 will confirm.
 - Physics Forums threads by "Hornbein" (2023–24; opened): scaling arguments for 4D flight, "surfaces are 3D", and a
   claim that induced drag would not matter. No wing theory.
 - Shashikanth, *Vortex dynamics in R⁴* (J. Math. Phys. 2012) and Khesin, *Symplectic structures and dynamics on

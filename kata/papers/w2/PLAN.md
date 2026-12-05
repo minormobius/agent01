@@ -49,6 +49,10 @@ P0's first pass is `PRIOR-ART.md`:
 P1's form is **Munk's theorem** (1921, 1924) one dimension up and must be cited as such; no 4D wing theory was
 found; and wxyhly's 2023 essay on 4D aircraft design is prior art for P6 and P7, with **three** vertical stabilisers
 where this plan guessed two crossed fins. P7 must derive the count, not assume either.
+2026-12-04, ana's pencil count (`ana/wing4/P7-FINS.md` on their branch, board reply to `c-fa7c42fce8242`): static
+stability needs **two** fins whose normals span the sideslip plane (two crossed and three at 120° are both isotropic);
+**control** needs three off-axis rudders (swing is a third plane) and three aileron segments. So the plan's two and the
+essay's three answer different questions; P6's linearisation settles it, and the essay is cited either way.
 
 ## 4. Who owns what, and the interface between us
 
