@@ -114,7 +114,7 @@ globalThis.fetch = realFetch;
   e.ASSETS.fetch = async (u) => { const p = new URL(u.url || u).pathname; return p === '/exotic/context.txt' ? new Response(EX) : new Response('static ' + p); };
   const r = await worker.fetch(req({ deck: 'exotic', slide: 7, q: 'What is Khovanov homology?', history: [] }), e);
   const sys = e.calls[0]?.input.messages[0].content || '';
-  ok(r.status === 200 && sys.includes('Slide 7: Khovanov homology, computed live') && sys.includes('exotic spheres'), 'the exotic deck gets its own context and subject');
+  ok(r.status === 200 && sys.includes('Slide 7: Khovanov homology, computed from the drawing you see') && sys.includes('exotic spheres'), 'the exotic deck gets its own context and subject');
   ok(sys.includes('Never present the smooth four-dimensional Poincaré conjecture as settled') && !sys.includes('Riemann hypothesis has been proved'), 'the exotic deck gets its own honesty rule');
 }
 
