@@ -188,7 +188,7 @@ void main() {
   vec3 col; float wet = 0.; float glow = 0.;
   if (r < uRadius + 2. && abs(vH - uBase) < 0.05) {
     float h = uStreet * 0.5;
-    int sq = -1;
+    int sq = -1; bool road = false;
     for (int k = 0; k < 16; k++) { if (k >= uN) break; if (length(p - uSq[k].xyz) < uSq[k].w) { sq = k; break; } }
     if (sq >= 0) {
       // a square: rings of setts round its centre, a kerb of darker stone at its edge, a basin at the middle
@@ -212,6 +212,7 @@ void main() {
         vec2 t = vec2(dot(p, uF), dot(p, uR));
         col = vec3(0.6, 0.57, 0.52) * (0.92 + 0.08 * h21(floor(t / 1.2)));
       } else if (cnt >= 2) {
+        road = true;
         // asphalt: the core where two sheets cross. Markings: the centre line (dashed), the edges, the stop lines.
         col = vec3(0.15, 0.155, 0.17) * (0.85 + 0.25 * n21(vXY * 3.1)) ;
         if (cnt == 2) {
@@ -257,7 +258,7 @@ void main() {
       if (avd < 0.14 && mod(avt, 9.) < 5.) col = vec3(0.88);
       if (avd > 3.85 && avd < 4.0) col = vec3(0.82);
       glow = uNight * exp(-pow(mod(avt, 16.) - 8., 2.) / 18.) * 0.9;
-    } else if (avd < 6.5 && sq < 0) {
+    } else if (avd < 6.5 && sq < 0 && !road) {        // the verge and its trees stop at a crossing road
       col = vec3(0.55, 0.52, 0.47) * (0.9 + 0.1 * h21(floor(vXY / 0.7)));
       if (avd > 5.) { float tr = mod(avt, 9.) - 4.5; if (tr * tr + pow(avd - 5.7, 2.) < 1.1) col = vec3(0.16, 0.28, 0.12) * (0.8 + 0.4 * n21(vXY * 4.)); }   // the trees' crowns, from above
     }

@@ -248,8 +248,32 @@ and whether it fronts a high street** (`cityBlocks` now carries `style`, `built`
 5. **2D against 3D on one model** (§1). Alonso's exponents come out (0.46, 0.34); Bettencourt's do not, because the
    quantity differs.
 
-## 8. Next
+## 8. Next: bicycles and people
 
-- **A city that grows its own lattice**, so that network volume against N is the quantity Bettencourt meant.
-- **Avenues across far districts**, along the core's axes, where the grid's detour is worst.
-- **Buses on the bus lanes**, routed along the high streets.
+§0's table has a row this plan has not used yet. **A street is a sheet and a road is a line**, so the city has two
+networks of different dimension laid over each other:
+
+- **Cars** need lines: they run where two sheets cross, one way out of six at a crossing, and they queue.
+- **People on foot** need only a sheet. A sheet is a plane, so a pedestrian crosses it in any direction, and from any
+  point of it reaches every plot it fronts. On a 2D ground the pavement is a strip beside the road; here it is the
+  whole sheet, about 85% of the open ground. Walking is the city's dense network, driving its sparse one.
+- **Bicycles** sit between the two. A bike is fast enough to want lines, but it can leave them anywhere along a
+  sheet. The habitat's bike (`ana/habitat`, `ride`) already carries the 4D lean, a lean *vector* that can point
+  across the road or ana. So a cycle lane can be the bus lane's sheet: the slab of a high street's sheet nearest the
+  road.
+
+The plan, in order:
+
+1. **People as agents.** Each one has a home plot (residents per plot from its storeys and style) and a day: work
+   where value is high, shops on `front` plots, a square at the nearest centre. Trips are gravity trips on the same
+   value field `grow` uses, so the crowds fall where the plan says they should. They walk on sheets, cross roads
+   only at crossings, and wait for the lights.
+2. **Their bodies.** A 4D person stands in the 3D ground with some thickness ana, so the slice cuts them like a car
+   (`carSections`). They are drawn with `packages/figure`'s rig and its walk, which cannot slide.
+3. **A bicycle you ride.** DRIVE gets a third vehicle: the habitat's lean physics on CORE⁴'s roads, with cycle
+   lanes on the high streets. It is free to leave the road for a sheet.
+4. **Measure it.** What share of trips are short enough to walk? What does a 2D network of sheets do to walking
+   distance next to a 1D network of roads? (One prediction: walking detour on a sheet is √2 at worst, not √3.)
+
+Later: a city that grows its own lattice, so that network volume against N is Bettencourt's quantity; avenues across
+the far districts, along the core's axes; buses on the bus lanes.
