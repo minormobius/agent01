@@ -1,0 +1,33 @@
+{
+ "group": "ev30c-07",
+ "status": [
+  {
+   "cmd": "node four/atom/tools/evolve.mjs four 1e-20 1.65 2.53207971 grav=1 ledoux=0.02 tag=f02",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 2657
+  },
+  {
+   "cmd": "node four/atom/tools/evolve.mjs four 1e-11 1.55 0.3454988376 grav=1 ledoux=0.02 tag=f02",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 10294
+  },
+  {
+   "cmd": "node four/atom/tools/evolve.mjs four 1e-11 1.85 0.2021360801 grav=1 ledoux=0.02 tag=f02",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 5372
+  },
+  {
+   "cmd": "node four/atom/tools/evolve.mjs four 1e-14 1.55 0.4964746464 grav=1 ledoux=0.02 tag=f02",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 17154
+  }
+ ]
+}
