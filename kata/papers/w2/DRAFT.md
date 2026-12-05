@@ -1,6 +1,6 @@
 # A wing in four dimensions
 
-*Draft 4, 2026-12-05. A working write-up, started while the work is under way so that nothing is lost: sections 2 to 6 are computed, sections 7 and 8 say what is not. The wing's flow is computed on two meshes, at three widths and two Reynolds numbers. Not audited. The plan and who is doing what are in `PLAN.md`.*
+*Draft 5, 2026-12-05. A working write-up, started while the work is under way so that nothing is lost: sections 2 to 6 are computed, sections 7 and 8 say what is not. The wing's flow is computed on two meshes, in two boxes, at three widths and two Reynolds numbers. Not audited. The plan and who is doing what are in `PLAN.md`.*
 
 ## Abstract
 
@@ -104,7 +104,7 @@ The lifting line knows the section only through the product of its lift slope an
 
 The round wing at incidence is unchanged by rotation in its span plane, so its viscous flow is a three-dimensional computation in (x, s, y) with weight s, the device of our earlier paper's tube. We computed it for the 10% section at a chord Reynolds number of 100, and once at 200: finite elements on 138 thousand tetrahedra for the wing of four chords' radius, and 181 thousand on a second mesh finer on the section, marched to a steady state (lift and drag unchanged in the fourth figure over the last half of the run).
 
-**The check.** The same code with the section run out to a mirror is the endless sheet wing, whose flow cannot depend on s, so it must return section 5's plane result. It gives a lift coefficient of 0.337 and drag of 0.433 at 6°, and drag of 0.418 at zero incidence, against the plane solver's 0.334, 0.425 and 0.412: within 0.9% in lift and 1.9% in drag. That is this computation's error bar. It is not the section's mesh: with elements 0.6 as large on the section the sheet gives 0.339, 0.432 and 0.418, within 1.5% and 1.6%, no closer. Lift and drag both sit above the plane solver's, which is the sign a tighter box would give (the walls here are 8 chords away, the plane solver's 80); we have not varied the box to show it. At a Reynolds number of 200 the sheet gives 0.348 and 0.301 against 0.346 and 0.293 (0.4%, 2.6%).
+**The check.** The same code with the section run out to a mirror is the endless sheet wing, whose flow cannot depend on s, so it must return section 5's plane result. It gives a lift coefficient of 0.337 and drag of 0.433 at 6°, and drag of 0.418 at zero incidence, against the plane solver's 0.334, 0.425 and 0.412: within 0.9% in lift and 1.9% in drag. That is this computation's error bar. It is not the section's mesh: with elements 0.6 as large on the section the sheet gives 0.339, 0.432 and 0.418, within 1.5% and 1.6%, no closer. Lift and drag both sit above the plane solver's, which is the sign of a tight box (the walls here are 8 chords away, the plane solver's 80), and a third run confirmed it: with the walls twice as far the sheet gives 0.332, 0.430 and 0.414, which is −0.8% in lift and +1.0% and +0.5% in drag against the plane solver. About half the difference was the box. The round wing in the larger box changes by −0.6% in lift and −0.2% in drag, and its ratio to the lifting line stays 0.89. At a Reynolds number of 200 the sheet gives 0.348 and 0.301 against 0.346 and 0.293 (0.4%, 2.6%).
 
 | round wing | lift coefficient | the lifting line with section 5's section | ratio | drag coefficient | the same, predicted |
 |---|---|---|---|---|---|
@@ -145,7 +145,7 @@ Just behind the wing the wake carries 0.81 to 0.90 of the energy section 2 gives
 
 ## 7. What is not done
 
-- **A derivation of the near-wake energy** for a wing of finite width, to say what section 6's ratio (below one, rising with width, unmoved by Reynolds number) should be; a larger box for the wing's flow, which we think is the check's remaining 1.5%; and whether that steady flow is stable to anything outside its imposed symmetry.
+- **A derivation of the near-wake energy** for a wing of finite width, to say what section 6's ratio (below one, rising with width, unmoved by Reynolds number) should be; the check's remaining 1% in drag (the box accounted for about half of what there was); and whether that steady flow is stable to anything outside its imposed symmetry.
 - **Section data above Re 200**, a moment, and unsteady stall. The law published for the flight model (`wing4/js/law.js`) carries the computed sections and says where they end.
 - **The aeroplane.** Trim, glide and turning (a bank has a direction as well as a size), which surfaces a 4D aircraft needs to stay pointed, and a flight model for the FLY widget are the second author's instance's work, under way.
 - **The wake's roll-up**, and whether the flat wake of section 2 is stable.
@@ -160,7 +160,7 @@ Just behind the wing the wake carries 0.81 to 0.90 of the energy section 2 gives
 | The lifting line | the elliptic chord's closed form to four figures | not audited | a computed flow; lifting-surface corrections at small a/c |
 | The section | a circle's drag against our earlier solver (0.4%); zero lift at zero incidence; every Newton solve converged | not audited; not compared with published low-Reynolds-number aerofoil data | that comparison; a mesh and domain study; whether these steady flows are stable |
 | The wake's energy against the drag law | a control with no lift (9%); the same per lift squared at two angles; 1.79 times as much at half the width and 1/1.89 at twice (the law: 2 and 1/2); a second mesh (1.7%); a second Reynolds number | not audited | a derivation of what the near-wake energy should be, and why it falls short |
-| The round wing's flow | the sheet-wing limit against the plane solver: 0.9% in lift, 1.9% in drag; a finer mesh on the section (0.9% in the wing's lift); three widths, two Reynolds numbers; steady to four figures | not audited | a larger domain; stability outside the imposed rotational symmetry |
+| The round wing's flow | the sheet-wing limit against the plane solver: 0.9% in lift, 1.9% in drag; a finer mesh on the section (0.9% in the wing's lift); a box twice as large (−0.6%); three widths, two Reynolds numbers; steady to four figures | not audited | stability outside the imposed rotational symmetry |
 | Prior art | a web search of about 35 queries (`PRIOR-ART.md`): Munk for the form; no wing theory above three dimensions found; a qualitative essay on 4D aircraft design [W] | not audited | paywalled, pre-1980, Russian and German literature; an independent search |
 
 ## References

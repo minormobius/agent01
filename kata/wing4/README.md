@@ -117,7 +117,11 @@ of the radius). **Drag is no test of P1**: induced drag is 1 to 3% of the total 
 
 The lift ratio goes 0.82, 0.89, 0.94 at a/c = 2, 4, 8, and does not move with the mesh or the Reynolds number. The
 sheet check does **not** improve with the finer section mesh, so its 1.5% is something else; both forces sit high,
-the sign of a tight box (walls at 8 chords here, 80 in `section4.py`). Not tested: no run has varied the box.
+the sign of a tight box (walls at 8 chords here, 80 in `section4.py`).
+
+**Run `disc-3` (2026-12-05, walls twice as far: Hy 16, Lu 16, Ld 24, pad 16; tags end `-box2`)** confirms it. Sheet at 6°:
+0.3316, 0.4296 (−0.8%, +1.0% against `section4.py`); at 0°: 0.4138 (+0.5%). Disc a = 4: 0.2362, 0.4332 (−0.6%, −0.2%
+against the small box; lift ratio still 0.89). About half the check's difference was the box. The disc took 2.8 h.
 
 **The wake's energy (`trail4.py`, 2026-12-05).** P1 says induced drag is the kinetic energy left per length of wake
 in the cross-flow. `trail4.py` reads a saved state (`kata-data`'s `.npz`), samples the cross-flow in planes behind

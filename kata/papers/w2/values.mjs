@@ -47,5 +47,9 @@ export const TR = {};
   for (const [k, t, a] of [["F", "disc-a4-al6-Re100-t0.1-h0.03", 4], ["8", "disc-a8-al6-Re100-t0.1-h0.05", 8], ["R2", "disc-a4-al6-Re200-t0.1-h0.05", 4]]) { const d = T(t), at = (x) => d.planes.find((p) => p.x === x).C_rot, least = ((3 * Math.PI) / 32 / a) * d.CL * d.CL; TR[k] = { d, least };
     V["tx" + k] = f4(at(0.75)); V["tx2_" + k] = f4(at(2)); V["tx4_" + k] = f4(at(4)); V["txL" + k] = f4(least); V["txR" + k] = f2(at(0.75) / least); V["txK" + k] = f3(at(0.75) / (d.CL * d.CL)); V["txKeep" + k] = f2(at(4) / at(0.75)); }
   { const d = TR["4_6"].d, at = (x) => d.planes.find((p) => p.x === x).C_rot; V.tr4_4_6 = f4(at(4)); V.txKeepC = f2(at(4) / at(0.75)); V.txFch = ch(TR.F.d.planes[0].C_rot, at(0.75)); V.tx8Width = f2(at(0.75) / d.CL ** 2 / (TR["8"].d.planes[0].C_rot / TR["8"].d.CL ** 2)); } }
+/* run disc-3: the box, walls twice as far */
+{ const D = (t) => J(`disc-${t}-Re100-t0.1-h0.05-box2.json`), sec = (al) => J("section-tau0.1.json").rows.find((r) => r.Re === 100 && r.alpha === al), sg = (x) => (x >= 0 ? "+" : "−") + (100 * Math.abs(x)).toFixed(1) + "%", b6 = D("sheet-a4-al6"), b0 = D("sheet-a4-al0"), bd = D("disc-a4-al6"), dc = J("disc-disc-a4-al6-Re100-t0.1-h0.05.json");
+  V.bShCL = f3(b6.CL); V.bShCD = f3(b6.CD); V.bShCD0 = f3(b0.CD); V.bErrL = sg(b6.CL / sec(6).CL - 1); V.bErrD = sg(b6.CD / sec(6).CD - 1); V.bErrD0 = sg(b0.CD / sec(0).CD - 1);
+  V.bDCL = f3(bd.CL); V.bDCD = f3(bd.CD); V.bDchL = sg(bd.CL / dc.CL - 1); V.bDchD = sg(bd.CD / dc.CD - 1); V.bDR = f2(bd.CL / coefficients({ kind: "disc", aOverC: 4 }, (6 * Math.PI) / 180, { section: { tau: 0.1, Re: 100 } }).CL); }
 export function fill(text, vals = V) { const missing = []; return { out: text.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vals ? vals[k] : (missing.push(k), m))), missing }; }
 if (process.argv[1] && process.argv[1].endsWith("values.mjs")) console.log(V);

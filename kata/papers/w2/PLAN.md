@@ -49,8 +49,8 @@ the wake holds 0.90 (a/c 4, 6°), 0.86 (10°) and 0.81 (a/c 2) of P1's least ind
 measurement, which is not the one the forecast named, the forecast is a hit at the largest a/c and a miss at a/c 2.
 Run `disc-2` (same day) closed three of P4's gaps: a finer section mesh moves the wing's lift 0.9%; a/c = 8 makes
 0.94 of the lifting line's lift (0.82, 0.89, 0.94 over three widths) and leaves 0.95 of the least induced drag in
-its wake; Re 200 changes neither ratio. Still open in P4: the box size (the sheet check's 1.5% did not shrink with
-the mesh), a derivation of the near-wake energy, and stability outside the imposed symmetry.
+its wake; Re 200 changes neither ratio. Run `disc-3` doubled the box: the sheet check's difference halves (lift −0.8%, drag
++1.0% and +0.5%), the wing moves 0.6%. Still open in P4: a derivation of the near-wake energy, and stability outside the imposed symmetry.
 P0's first pass is `PRIOR-ART.md`:
 P1's form is **Munk's theorem** (1921, 1924) one dimension up and must be cited as such; no 4D wing theory was
 found; and wxyhly's 2023 essay on 4D aircraft design is prior art for P6 and P7, with **three** vertical stabilisers
