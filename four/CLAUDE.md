@@ -722,7 +722,13 @@ for games, and this is a modelling programme with publications to come. The game
   G 10⁻²⁰ s 1.7 +4.3%. At Xc 0.1 the unfinished helium-3 stars run +14 to +27% (G 10⁻¹¹ s 1.65 +26.9%); every s 1.5152 /
   1.55 star is within ±1.3% at Xc 0.5. So F02 lengthens the late main sequence most where the helium-3 shell and the
   convective core meet, and least near ours and at high mass. **evolve4-30b** requeues the 51 unfinished
-  (`requeue.mjs … lost=ev30-06`: a lost group's stars start fresh instead of erroring). The reading
+  (`requeue.mjs … lost=ev30-06`: a lost group's stars start fresh instead of erroring). **Leg b (run 47507546718):** all
+  13 groups ran; 25 of 61 finished, none stopped; books ≤ 3.2% except G 10⁻¹⁷ s 1.7 2.5 (two models at 12.3% near Xc
+  0.015, recovered to 0.03%). New whole lives against v3: G 10⁻¹¹ s 1.6 +7.0%, s 1.65 +26.4% (43.33 Gyr); G 10⁻¹⁴ s 1.75
+  / 1.8 / 1.85 +20.5 / +22.0 / +22.6%; G 10⁻¹⁷ s 1.75 0.82 +15.9%, s 1.8 1.25 / 1.6 / 2.0 +14.8 / +12.0 / +9.5%, s 1.85
+  +20.0%, s 1.7 2.0 / 4.0 +1.1 / −0.3%; G 10⁻²⁰ s 1.75 / 1.8 / 1.85 +10.8 / +14.9 / +17.2%. So the helium-3 stars live
+  10–26% longer under F02, and the ages and fates that rest on them move by that much. **evolve4-30c** requeues the 36
+  unfinished (9 groups). The reading
   draft, status page and hub carry the notice; the audit sheet's "audit of 2026-12-03" section tracks each finding.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from

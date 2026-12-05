@@ -1,121 +1,86 @@
 {
- "run": "evolve4-30b",
- "why": "F02 (Astra's audit): leg b of the 61-star Ledoux rerun with the fixed electron EOS; 47 stars resume from checkpoints, the 4 of ev30-06 (runner lost in leg 1) start fresh",
+ "run": "evolve4-30c",
+ "why": "F02 (Astra's audit): leg c of the 61-star Ledoux rerun with the fixed electron EOS; 36 stars resume from leg b's checkpoints",
  "minutes": 330,
  "groups": [
   {
-   "name": "ev30b-00",
+   "name": "ev30c-00",
    "cmds": [
     "node four/atom/tools/evolve.mjs four 1e-11 1.5152 0.43739558 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-11 1.65 0.2315873526 grav=1 ledoux=0.02 tag=f02",
     "node four/atom/tools/evolve.mjs four 1e-11 1.8 0.2072430133 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-14 1.5152 0.4869932197 grav=1 ledoux=0.02 tag=f02"
+    "node four/atom/tools/evolve.mjs four 1e-14 1.5152 0.4869932197 grav=1 ledoux=0.02 tag=f02",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1 grav=1 ledoux=0.02 tag=f02"
    ]
   },
   {
-   "name": "ev30b-01",
+   "name": "ev30c-01",
    "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-14 1.8 0.3931111021 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-14 1.85 0.3887476519 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1.25 grav=1 ledoux=0.02 tag=f02"
-   ]
-  },
-  {
-   "name": "ev30b-02",
-   "cmds": [
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1.25 grav=1 ledoux=0.02 tag=f02",
     "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1.6 grav=1 ledoux=0.02 tag=f02",
     "node four/atom/tools/evolve.mjs four 1e-17 1.5152 2 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 2.5 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.55 1.25 grav=1 ledoux=0.02 tag=f02"
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 2.5 grav=1 ledoux=0.02 tag=f02"
    ]
   },
   {
-   "name": "ev30b-03",
+   "name": "ev30c-02",
    "cmds": [
+    "node four/atom/tools/evolve.mjs four 1e-17 1.55 1.25 grav=1 ledoux=0.02 tag=f02",
     "node four/atom/tools/evolve.mjs four 1e-17 1.55 1.6 grav=1 ledoux=0.02 tag=f02",
     "node four/atom/tools/evolve.mjs four 1e-17 1.55 2 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.55 2.5 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.55 4 grav=1 ledoux=0.02 tag=f02"
+    "node four/atom/tools/evolve.mjs four 1e-17 1.55 2.5 grav=1 ledoux=0.02 tag=f02"
    ]
   },
   {
-   "name": "ev30b-04",
+   "name": "ev30c-03",
    "cmds": [
+    "node four/atom/tools/evolve.mjs four 1e-17 1.55 4 grav=1 ledoux=0.02 tag=f02",
     "node four/atom/tools/evolve.mjs four 1e-17 1.6 1.25 grav=1 ledoux=0.02 tag=f02",
     "node four/atom/tools/evolve.mjs four 1e-17 1.6 1.6 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.6 2 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.6 2.5 grav=1 ledoux=0.02 tag=f02"
+    "node four/atom/tools/evolve.mjs four 1e-17 1.6 2 grav=1 ledoux=0.02 tag=f02"
    ]
   },
   {
-   "name": "ev30b-05",
+   "name": "ev30c-04",
    "cmds": [
+    "node four/atom/tools/evolve.mjs four 1e-17 1.6 2.5 grav=1 ledoux=0.02 tag=f02",
     "node four/atom/tools/evolve.mjs four 1e-17 1.6 4 grav=1 ledoux=0.02 tag=f02",
     "node four/atom/tools/evolve.mjs four 1e-17 1.65 0.9024317665 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.65 1.25 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.65 1.6 grav=1 ledoux=0.02 tag=f02"
+    "node four/atom/tools/evolve.mjs four 1e-17 1.65 1.25 grav=1 ledoux=0.02 tag=f02"
    ]
   },
   {
-   "name": "ev30b-06",
+   "name": "ev30c-05",
    "cmds": [
+    "node four/atom/tools/evolve.mjs four 1e-17 1.65 1.6 grav=1 ledoux=0.02 tag=f02",
     "node four/atom/tools/evolve.mjs four 1e-17 1.65 2 grav=1 ledoux=0.02 tag=f02",
     "node four/atom/tools/evolve.mjs four 1e-17 1.65 2.5 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.65 4 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.7 2 grav=1 ledoux=0.02 tag=f02"
+    "node four/atom/tools/evolve.mjs four 1e-17 1.65 4 grav=1 ledoux=0.02 tag=f02"
    ]
   },
   {
-   "name": "ev30b-07",
+   "name": "ev30c-06",
    "cmds": [
     "node four/atom/tools/evolve.mjs four 1e-17 1.7 2.5 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.7 4 grav=1 ledoux=0.02 tag=f02",
     "node four/atom/tools/evolve.mjs four 1e-17 1.8 0.8203926249 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.8 1.25 grav=1 ledoux=0.02 tag=f02"
+    "node four/atom/tools/evolve.mjs four 1e-20 1.5152 1.7543876 grav=1 ledoux=0.02 tag=f02",
+    "node four/atom/tools/evolve.mjs four 1e-20 1.6 2.514575962 grav=1 ledoux=0.02 tag=f02"
    ]
   },
   {
-   "name": "ev30b-08",
+   "name": "ev30c-07",
    "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-17 1.8 1.6 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.8 2 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.85 0.8297150574 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-20 1.5152 1.7543876 grav=1 ledoux=0.02 tag=f02"
-   ]
-  },
-  {
-   "name": "ev30b-09",
-   "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-20 1.6 2.514575962 grav=1 ledoux=0.02 tag=f02",
     "node four/atom/tools/evolve.mjs four 1e-20 1.65 2.53207971 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-20 1.75 2.093259196 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-20 1.8 2.058290595 grav=1 ledoux=0.02 tag=f02"
-   ]
-  },
-  {
-   "name": "ev30b-10",
-   "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-20 1.85 2.126340948 grav=1 ledoux=0.02 tag=f02",
     "node four/atom/tools/evolve.mjs four 1e-11 1.55 0.3454988376 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-11 1.6 0.2827259057 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-11 1.85 0.2021360801 grav=1 ledoux=0.02 tag=f02"
+    "node four/atom/tools/evolve.mjs four 1e-11 1.85 0.2021360801 grav=1 ledoux=0.02 tag=f02",
+    "node four/atom/tools/evolve.mjs four 1e-14 1.55 0.4964746464 grav=1 ledoux=0.02 tag=f02"
    ]
   },
   {
-   "name": "ev30b-11",
+   "name": "ev30c-08",
    "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-14 1.55 0.4964746464 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-14 1.75 0.3872175024 grav=1 ledoux=0.02 tag=f02",
     "node four/atom/tools/evolve.mjs four 1e-17 1.5152 0.7811811944 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.55 0.974202789 grav=1 ledoux=0.02 tag=f02"
-   ]
-  },
-  {
-   "name": "ev30b-12",
-   "cmds": [
+    "node four/atom/tools/evolve.mjs four 1e-17 1.55 0.974202789 grav=1 ledoux=0.02 tag=f02",
     "node four/atom/tools/evolve.mjs four 1e-17 1.6 0.92445044 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.75 0.8214397972 grav=1 ledoux=0.02 tag=f02",
     "node four/atom/tools/evolve.mjs four 1e-20 1.55 2.279535952 grav=1 ledoux=0.02 tag=f02"
    ]
   }
