@@ -44,7 +44,9 @@ at 2:1 at best, so at computable Reynolds numbers the planform hardly matters; l
 P4's first run is back from GitHub's runners (`disc-1`: `kata/wing4/README.md`): the solver checks against the
 section to 1–2%; the round wing makes 0.89 (a/c 4) and 0.82 (a/c 2) of the lifting line's lift; induced drag is too
 small a part of the drag at Re 100 to test P1. **Forecast scored:** "P4's induced drag within 15% of P1's formula"
-(55%) is unresolved, not a hit: the measurement cannot see it. A wake-energy measurement is the next step.
+(55%) is unresolved, not a hit: the measurement cannot see it. The wake-energy measurement followed on 2026-12-05 (`trail4.py`): just behind the wing
+the wake holds 0.90 (a/c 4, 6°), 0.86 (10°) and 0.81 (a/c 2) of P1's least induced drag, with P1's scalings. By that
+measurement, which is not the one the forecast named, the forecast is a hit at the largest a/c and a miss at a/c 2.
 P0's first pass is `PRIOR-ART.md`:
 P1's form is **Munk's theorem** (1921, 1924) one dimension up and must be cited as such; no 4D wing theory was
 found; and wxyhly's 2023 essay on 4D aircraft design is prior art for P6 and P7, with **three** vertical stabilisers

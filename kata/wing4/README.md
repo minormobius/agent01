@@ -105,8 +105,24 @@ loading. Too long for the sandbox (hours, 5 GB a run), so it runs on GitHub's ru
 All steady (unchanged to four figures from t = 20 to 40), no CG failures. **Lift**: 0.89 of the lifting line's at
 a/c = 4 and 0.82 at 2. **Loading**: fuller than the semi-ellipse (0.92, 0.68, 0.52 of the centre's at 0.72, 0.91, 0.97
 of the radius). **Drag is no test of P1**: induced drag is 1 to 3% of the total here, the size of the check's error.
-Next: read the wake's cross-flow energy off the saved states (`kata-data`), which measures induced drag without
-going through the total; a finer mesh; a/c = 8.
+Run `disc-2` (a finer mesh, a/c = 8, Re 200) was queued 2026-12-05.
+
+**The wake's energy (`trail4.py`, 2026-12-05).** P1 says induced drag is the kinetic energy left per length of wake
+in the cross-flow. `trail4.py` reads a saved state (`kata-data`'s `.npz`), samples the cross-flow in planes behind
+the wing, removes its potential part (a viscous wake's inflow is not induced drag) and reports the rest's energy as a
+drag coefficient (`data/trail-*.json`):
+
+| | x = 0.75 | 2 | 8 | P1's least induced drag at this lift | ratio at 0.75 |
+|---|---|---|---|---|---|
+| a/c = 4, 6° | 0.00375 | 0.00335 | 0.00253 | 0.00416 | 0.90 |
+| a/c = 4, 10° | 0.00919 | 0.00831 | 0.00640 | 0.01073 | 0.86 |
+| a/c = 2, 6° | 0.00410 | 0.00348 | 0.00223 | 0.00508 | 0.81 |
+| a/c = 4, 0° (control) | 0.00034 | 0.00024 | 0.00007 | 0 | |
+
+Per C_L² it is the same at 6° and 10° to 5%, and 1.79 times as large at half the radius (P1: 2). So the size and
+both scalings are P1's, measured in the near wake of a viscous flow, where it decays as it goes. A ratio under one
+proves little either way (the theorem's plane is far downstream in an inviscid flow, and a constant chord should cost
+a little more than the least, not less). ~2 min a state; needs the `.npz` from `kata-data`.
 
 ## `js/law.js`: the law, for a flight model
 

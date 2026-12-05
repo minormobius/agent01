@@ -31,5 +31,10 @@ import { coefficients, SECTIONS } from "../../wing4/js/law.js";
   V.dCD0 = f3(dj("disc", 4, 0).CD); V.dTets = String(Math.round(dj("disc", 4, 6).ntets / 1000)); V.dRate = dj("disc", 4, 6).hist.at(-1).rate.toExponential(0).replace("e-", " × 10⁻").replace("⁻4", "⁻⁴");
   const d = dj("disc", 4, 6), mid = d.rings.slice(0, -1).map((x, i) => (x + d.rings[i + 1]) / 2 / 4), rel = d.load_y.map((x) => x / d.load_y[5]), at = (s) => { let b = 0; for (let i = 1; i < mid.length; i++) if (Math.abs(mid[i] - s) < Math.abs(mid[b] - s)) b = i; return rel[b]; };
   V.ld72 = f2(at(0.72)); V.ld91 = f2(at(0.91)); V.ld97 = f2(at(0.97)); V.el72 = f2(Math.sqrt(1 - 0.72 ** 2)); V.el91 = f2(Math.sqrt(1 - 0.91 ** 2)); V.el97 = f2(Math.sqrt(1 - 0.97 ** 2)); }
+/* the wake's cross-flow energy (wing4/trail4.py on run disc-1's saved states) against the drag law */
+export const TR = {};
+{ for (const [a, al] of [[4, 6], [4, 10], [4, 0], [2, 6]]) { const d = J(`trail-disc-a${a}-al${al}-Re100-t0.1-h0.05.json`), k = `${a}_${al}`, at = (x) => d.planes.find((p) => p.x === x).C_rot, least = ((3 * Math.PI) / 32 / a) * d.CL * d.CL; TR[k] = { d, least };
+    V["tr" + k] = f4(at(0.75)); V["tr2_" + k] = f4(at(2)); V["tr8_" + k] = f4(at(8)); if (al) { V["trL" + k] = f4(least); V["trR" + k] = f2(at(0.75) / least); V["trK" + k] = f3(at(0.75) / (d.CL * d.CL)); } }
+  V.trWidth = f2(TR["2_6"].d.planes[0].C_rot / TR["2_6"].d.CL ** 2 / (TR["4_6"].d.planes[0].C_rot / TR["4_6"].d.CL ** 2)); V.trCtl = (100 * TR["4_0"].d.planes[0].C_rot / TR["4_6"].d.planes[0].C_rot).toFixed(0) + "%"; }
 export function fill(text, vals = V) { const missing = []; return { out: text.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vals ? vals[k] : (missing.push(k), m))), missing }; }
 if (process.argv[1] && process.argv[1].endsWith("values.mjs")) console.log(V);

@@ -1,10 +1,10 @@
 # A wing in four dimensions
 
-*Draft 2, 2026-12-04. A working write-up, started while the work is under way so that nothing is lost: sections 2 to 6 are computed, sections 7 and 8 say what is not. One Reynolds number and one mesh for the wing's flow so far. Not audited. The plan and who is doing what are in `PLAN.md`.*
+*Draft 3, 2026-12-05. A working write-up, started while the work is under way so that nothing is lost: sections 2 to 6 are computed, sections 7 and 8 say what is not. One Reynolds number and one mesh for the wing's flow so far. Not audited. The plan and who is doing what are in `PLAN.md`.*
 
 ## Abstract
 
-What is a wing in four spatial dimensions, and what does lift cost there? A wing has to part the stream above it from the stream below, so it is a sheet with one chord and a span of two dimensions: its planform has a shape, where ours has only a length. Its least induced drag follows from Munk's theorem carried up one dimension: the wake's cross-section is three-dimensional, and the drag is set by the added mass of the planform moving broadside as a plate. For a round span of radius a that gives a least induced drag of (3/16) L²/(ρU²a³), which our computation returns as 0.18755. Of ten planforms of equal span area the round one has the least induced drag, by an independent computation. A lifting-line equation on the two-dimensional span gives the round wing's lift slope in closed form for an elliptic chord and numerically for a constant one. A first computation of the round wing's whole viscous flow, at a chord Reynolds number of 100, gives nine tenths of the lifting line's lift at a span radius of four chords and eight tenths at two; at that Reynolds number induced drag is too small a part of the whole to test the drag law. None of it is audited.
+What is a wing in four spatial dimensions, and what does lift cost there? A wing has to part the stream above it from the stream below, so it is a sheet with one chord and a span of two dimensions: its planform has a shape, where ours has only a length. Its least induced drag follows from Munk's theorem carried up one dimension: the wake's cross-section is three-dimensional, and the drag is set by the added mass of the planform moving broadside as a plate. For a round span of radius a that gives a least induced drag of (3/16) L²/(ρU²a³), which our computation returns as 0.18755. Of ten planforms of equal span area the round one has the least induced drag, by an independent computation. A lifting-line equation on the two-dimensional span gives the round wing's lift slope in closed form for an elliptic chord and numerically for a constant one. A first computation of the round wing's whole viscous flow, at a chord Reynolds number of 100, gives nine tenths of the lifting line's lift at a span radius of four chords and eight tenths at two; Induced drag is too small a part of that wing's drag to test the drag law through the total, but the energy the wing leaves in the cross-flow of its wake can be measured directly, and just behind the wing it is 0.8 to 0.9 of what the law says, scaling with lift and width as the law does. None of it is audited.
 
 ## 1. The question, and what the rule already says
 
@@ -116,11 +116,24 @@ The round wing at incidence is unchanged by rotation in its span plane, so its v
 
 **The loading** is fuller than the least-drag semi-ellipse, as a constant chord's should be: at 0.72, 0.91 and 0.97 of the radius the lift per span area is 0.92, 0.68 and 0.52 of its value near the centre, where the semi-ellipse has 0.69, 0.41 and 0.24.
 
-**Drag: not a test of section 2.** By the lifting line, induced drag is 1.1% of this wing's drag at 6° and 2.6% at 10°, the same size as the check's error. The computed drag exceeds the prediction by about that error and no more can be said. At zero incidence the round wing's drag coefficient is 0.421 against the sheet's 0.418: the rim costs little. Testing the induced-drag law needs either a Reynolds number at which the section's drag is small, which we cannot reach, or a measurement that does not go through the total drag, such as the kinetic energy of the wake's cross-flow; that is the next computation.
+**Total drag is not a test of section 2.** By the lifting line, induced drag is 1.1% of this wing's drag at 6° and 2.6% at 10°, the same size as the check's error. At zero incidence the round wing's drag coefficient is 0.421 against the sheet's 0.418: the rim costs little.
+
+**The wake's energy is.** Section 2 says the induced drag is the kinetic energy the wing leaves, per length of wake, in the flow across the stream. That can be read off the computed flow directly. In planes behind the wing we split the cross-flow into a potential part (a viscous wake draws fluid toward itself, which is not induced drag) and the rest, and took the energy of the rest as a drag coefficient:
+
+| round wing | just behind the wing (x = 0.75 chords) | at 2 chords | at 8 | section 2's least induced drag at this lift | first column over it |
+|---|---|---|---|---|---|
+| a/c = 4, 6° | 0.0038 | 0.0034 | 0.0025 | 0.0042 | 0.90 |
+| a/c = 4, 10° | 0.0092 | 0.0083 | 0.0064 | 0.0107 | 0.86 |
+| a/c = 2, 6° | 0.0041 | 0.0035 | 0.0022 | 0.0051 | 0.81 |
+| a/c = 4, 0° (no lift: the control) | 0.0003 | 0.0002 | 0.0001 | 0 | |
+
+[[fig:4]]
+
+Just behind the wing the wake carries 0.81 to 0.90 of the energy section 2 gives as the least induced drag for that lift, and loses it downstream as viscosity acts, which at a Reynolds number of 100 is quickly. Per unit of lift squared it is the same at 6° and at 10° to 5% (0.066 and 0.063), and 1.79 times as large for the wing of half the radius, where the law says 2. The wing with no lift leaves 9% as much. So the size, the dependence on lift and the dependence on width are the law's. This is a measurement in the near wake of a viscous flow, where the theorem's plane is far downstream in an inviscid one, so a ratio below one was to be expected and its exact value proves little; a wing's constant chord should also cost a few percent more than the least, not less.
 
 ## 7. What is not done
 
-- **A test of the induced-drag law** against a computed flow (section 6 could not make one), a second mesh and more widths for the wing's flow, and whether that steady flow is stable to anything outside its imposed symmetry.
+- **A sharper test of the induced-drag law** than section 6's near-wake energy (a higher Reynolds number, where less of it is lost before it can be measured), a second mesh and more widths for the wing's flow (running), and whether that steady flow is stable to anything outside its imposed symmetry.
 - **Section data above Re 200**, a moment, and unsteady stall. The law published for the flight model (`wing4/js/law.js`) carries the computed sections and says where they end.
 - **The aeroplane.** Trim, glide and turning (a bank has a direction as well as a size), which surfaces a 4D aircraft needs to stay pointed, and a flight model for the FLY widget are the second author's instance's work, under way.
 - **The wake's roll-up**, and whether the flat wake of section 2 is stable.
@@ -134,6 +147,7 @@ The round wing at incidence is unchanged by rotation in its span plane, so its v
 | The best planform | none of ours; this is the second instance's computation alone, with three known cases reproduced | not audited | a second computation; a proof or a literature result |
 | The lifting line | the elliptic chord's closed form to four figures | not audited | a computed flow; lifting-surface corrections at small a/c |
 | The section | a circle's drag against our earlier solver (0.4%); zero lift at zero incidence; every Newton solve converged | not audited; not compared with published low-Reynolds-number aerofoil data | that comparison; a mesh and domain study; whether these steady flows are stable |
+| The wake's energy against the drag law | a control with no lift (9%); the same per lift squared at two angles; 1.79 times as much at half the width (the law: 2) | not audited | the same at higher Reynolds number and on a second mesh; a derivation of what the near-wake energy should be |
 | The round wing's flow | the sheet-wing limit against the plane solver: 0.9% in lift, 1.9% in drag; steady to four figures | not audited | a finer mesh, a larger domain, more widths and Reynolds numbers; stability outside the imposed rotational symmetry |
 | Prior art | a web search of about 35 queries (`PRIOR-ART.md`): Munk for the form; no wing theory above three dimensions found; a qualitative essay on 4D aircraft design [W] | not audited | paywalled, pre-1980, Russian and German literature; an independent search |
 

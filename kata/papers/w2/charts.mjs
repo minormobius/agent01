@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { T, L, P } from "./values.mjs";
+import { T, L, P, TR } from "./values.mjs";
 const here = path.dirname(fileURLToPath(import.meta.url)), X_ = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"), INK = "#1c1c1c", DIM = "#777", C = ["#1f6fb4", "#c0392b", "#2e8b57", "#8e44ad"];
 const out = (name, svg) => { fs.mkdirSync(path.join(here, "fig"), { recursive: true }); fs.writeFileSync(path.join(here, "fig", name + ".svg"), svg); console.error("wrote fig/" + name + ".svg"); };
 function frame({ w = 620, h = 380, xl, yl, xr, yr, logx, xt, yt }) { const Lm = 62, R = 16, Tm = 14, B = 48, fx = (x) => (logx ? Math.log(x / xr[0]) / Math.log(xr[1] / xr[0]) : (x - xr[0]) / (xr[1] - xr[0])), X = (x) => Lm + fx(x) * (w - Lm - R), Y = (y) => Tm + (1 - (y - yr[0]) / (yr[1] - yr[0])) * (h - Tm - B);
@@ -21,3 +21,7 @@ function frame({ w = 620, h = 380, xl, yl, xr, yr, logx, xt, yt }) { const Lm = 
   out("planforms", s + "</svg>"); }
 { const f = frame({ xl: "span radius over chord, a/c", yl: "lift slope per radian (blue) · efficiency × 2π (green)", xr: [1, 16], yr: [0, 6.6], logx: true, xt: [1, 2, 4, 8, 16], yt: [0, 1, 2, 3, 4, 5, 6] }), sl = L.constant.map((r) => [r.a_over_c, r.CLalpha]), ef = L.constant.map((r) => [r.a_over_c, 2 * Math.PI * r.efficiency]), el = []; for (let i = 0; i <= 40; i++) { const ac = Math.pow(16, i / 40), c0 = 1.5 / ac; el.push([ac, 2 * Math.PI / (1 + Math.PI * Math.PI * c0 / 8)]); }
   out("slope", f.s + f.line([[1, 2 * Math.PI], [16, 2 * Math.PI]], "#999", "2 4") + f.line(el, C[0], "7 5") + f.line(sl, C[0]) + f.dots(sl, C[0]) + f.line(ef, C[2]) + f.dots(ef, C[2]) + f.text(1.1, 6.38, "2π: the section alone, and efficiency 1") + "</svg>"); }
+{ const f = frame({ xl: "distance behind the wing's centre, in chords", yl: "wake energy coefficient / C_L²", xr: [0, 8.5], yr: [0, 0.16], xt: [0, 2, 4, 6, 8], yt: [0, 0.04, 0.08, 0.12, 0.16] }), ser = (k) => TR[k].d.planes.map((p) => [p.x, p.C_rot / TR[k].d.CL ** 2]); let s = f.s;
+  for (const [a, col] of [[4, C[0]], [2, C[1]]]) s += f.line([[0, (3 * Math.PI) / 32 / a], [8.5, (3 * Math.PI) / 32 / a]], col, "6 4");
+  s += f.line(ser("4_6"), C[0]) + f.dots(ser("4_6"), C[0]) + f.line(ser("4_10"), C[2]) + f.dots(ser("4_10"), C[2]) + f.line(ser("2_6"), C[1]) + f.dots(ser("2_6"), C[1]);
+  out("trail", s + f.text(5.2, 0.152, "a/c = 2, 6°", C[1]) + f.text(5.2, 0.079, "a/c = 4: 6° blue, 10° green", C[0]) + "</svg>"); }

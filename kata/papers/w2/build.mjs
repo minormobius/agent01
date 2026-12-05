@@ -14,6 +14,7 @@ const here = path.dirname(fileURLToPath(import.meta.url)), CHECK = process.argv.
 const FIG = {
   1: { narrow: true, imgs: [["loading", ""]], cap: "Induced drag of a round span against the shape of its loading, Γ = (1 − s²/a²)^p, at given lift. The least is the semi-ellipse, p = 1/2, where the wake moves as a rigid disc; the line is 3/16." },
   2: { narrow: true, imgs: [["planforms", ""]], cap: "Induced drag of ten planforms of equal span area at equal lift, against the disc's (the second instance's boundary-element computation)." },
+  4: { narrow: true, imgs: [["trail", ""]], cap: "The energy of the wake's rotational cross-flow, as a drag coefficient over the lift coefficient squared, against distance behind the round wing (the trailing edge is at 0.5). Dashed: section 2's least induced drag, (3π/32)(c/a), for each width. The wake starts a little below the law and viscosity then eats it." },
   3: { narrow: true, imgs: [["slope", ""]], cap: "The round wing of constant chord by the lifting line: lift slope, and the share of the least possible induced drag it achieves, against span radius over chord. The dashed line is the elliptic chord's closed form at the same mean chord." },
 };
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -41,7 +42,7 @@ function build() { const filled = fill(fs.readFileSync(path.join(here, "text.md"
 <meta property="og:title" content="${esc(title)}"><meta property="og:url" content="https://kata.mino.mobi/papers/w2/paper">
 <link rel="stylesheet" href="../r1/paper.css"><style>a.wk{color:inherit;text-decoration:underline dotted #999;text-underline-offset:3px}a.wk:hover{color:#1f6fb4;text-decoration-style:solid}@media print{a.wk{text-decoration:none}}</style></head><body>
 <div class="toolbar"><span class="brand"><a href="../../">kata</a></span><span>a wing in four dimensions · working draft</span><span class="grow" style="flex:1"></span><a href="../../wing4/">the wing, live</a><a href="PLAN.md">plan</a><a href="PRIOR-ART.md">prior art</a><a href="text.md">source</a></div>
-<article class="sheet"><div class="p-venue">kata.mino.mobi · working draft 2 · not audited</div><div class="p-body single">
+<article class="sheet"><div class="p-venue">kata.mino.mobi · working draft 3 · not audited</div><div class="p-body single">
 ${out.join("\n")}
 </div></article></body></html>`;
   return { md, html, missing: filled.missing, blocks: out.length }; }
