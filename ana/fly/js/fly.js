@@ -18,7 +18,7 @@
 // layer by layer.
 import { generate, standing, PRESENT } from '../vendor/morph/morph.js';
 import { network, traffic, carAt, CAR } from './traffic.js';
-import { centres, grow, lot as planLot, PLAN } from './core4.js';
+import { centres, grow, planned, weigh, lot as planLot, squareAt, avenueDist, PLAN } from './core4.js';
 
 export const L = 8192, R0 = L / (2 * Math.PI), M = 56;        // circumference, radius (~1304 m), grid nodes a side per cell
 export const W = 480, H = 270;
@@ -75,7 +75,7 @@ export function locate(P) {
 }
 export const MAT = { deep: 0, water: 1, sand: 2, grass: 3, forest: 4, scrub: 5, rock: 6, snow: 7 };
 const CARMAT = 16, ASPHALT = 17, PAVING = 18;
-const STYLE = { village: 8, medieval: 9, georgian: 10, haussmann: 11, villa: 12, modern: 13, glass: 14 };
+const STYLE = { village: 8, medieval: 9, georgian: 10, haussmann: 11, villa: 12, modern: 13, glass: 14, civic: 19 };
 const dot4 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
 const norm4 = (a) => { const l = Math.hypot(...a); return a.map((x) => x / l); };
 
@@ -134,7 +134,7 @@ export function buildWorld(seed = 1, { cities = 2, cars = 600 } = {}) {
   const wd = { seed, h, grad, mat, sea, peaks, cities: [] };
   town.forEach((t, k) => wd.cities.push(k === 0 ? buildCity4(t.C, t.base, seed * 31 + k * 7 + 1) : buildCity(t.C, t.base, seed * 31 + k * 7 + 1)));
   // traffic on the native city's road lattice (js/traffic.js)
-  for (const t of wd.cities) if (t.kind === 'native' && cars > 0) { t.net = network(t, CITY4, (p) => !plotAt(t, p[0], p[1], p[2])); t.traffic = traffic(t.net, cars, seed); }
+  for (const t of wd.cities) if (t.kind === 'native' && cars > 0) { t.net = network(t, CITY4, (p) => !plotAt(t, p[0], p[1], p[2]), { diagonals: t.plan.keys, ties: t.plan.ties }); weigh(t.net, t.grown); t.traffic = traffic(t.net, cars, seed); }
   return wd;
 }
 function mulberry(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -202,21 +202,22 @@ export function buildingAt(wd, P) {
  *  between two districts is a sheet too, so it is a street. Storeys 3.6 m and a cap on height, both from BRUT⁴
  *  (kata/brut4: a column under a 3D floor carries 8× the load per bay that it would under a 2D one, so 4D towers stop
  *  short of 3D ones). */
-export const STYLES = { village: 8, medieval: 9, georgian: 10, haussmann: 11, villa: 12, modern: 13, glass: 14 };
+export const STYLES = { village: 8, medieval: 9, georgian: 10, haussmann: 11, villa: 12, modern: 13, glass: 14, civic: 19 };
 export const CITY4 = { radius: 320, plaza: 22, street: 10, districts: 6, storey: 3.6, maxStoreys: 26 };
 function buildCity4(C, base, seed) {
   // the plan is CORE⁴'s (js/core4.js, CORE4.md): the core and its 14 BCC neighbours as districts, bid-rent from every
   // centre, arterials grown by Physarum on the road lattice, and buildings rebuilt in waves by the rent gap
   const e = tangentFrame(C), rnd = mulberry(seed * 131 + 7), D = centres(rnd);
   const t = { kind: 'native', name: 'native', C, e, base, seed, D, C4: CITY4, lots: new Map() };
-  t.grown = grow(t, CITY4);
+  t.plan = planned(t);
+  t.grown = grow(t, CITY4, { diagonals: t.plan.keys, ties: t.plan.ties });
   t.stats = cityStats(t);
   t.count = t.stats.plots;
   return t;
 }
 /** The plot at local point (u, v, w) of a native city, or null on a street, a plaza, or an empty plot. */
 function plotAt(t, u, v, w) {
-  const r = Math.sqrt(u * u + v * v + w * w); if (r > CITY4.radius || r < CITY4.plaza) return null;
+  const r = Math.sqrt(u * u + v * v + w * w); if (r > CITY4.radius || squareAt(t.D, [u, v, w]) >= 0) return null;
   // nearest two district seeds; the bisector between them is a street
   let i1 = 0, d1 = Infinity, i2 = 0, d2 = Infinity;
   for (let k = 0; k < t.D.length; k++) { const s = t.D[k].s, d = (u - s[0]) ** 2 + (v - s[1]) ** 2 + (w - s[2]) ** 2; if (d < d1) { d2 = d1; i2 = i1; d1 = d; i1 = k; } else if (d < d2) { d2 = d; i2 = k; } }
@@ -246,7 +247,8 @@ function paving(wd, P) {
     const cc = dot4(P, t.C); if (cc < 0.94) continue;
     const u = (dot4(P, t.e[0]) / cc) * R0, v = (dot4(P, t.e[1]) / cc) * R0, w = (dot4(P, t.e[2]) / cc) * R0, r = Math.sqrt(u * u + v * v + w * w);
     if (r > CITY4.radius) continue;
-    if (r < CITY4.plaza) return 1;
+    if (squareAt(t.D, [u, v, w]) >= 0) return 1;
+    if (avenueDist(t, [u, v, w]) < 4.3) return 2;                                    // an avenue (CORE⁴)
     let i1 = 0, d1 = Infinity, d2 = Infinity, i2 = 0;
     for (let k = 0; k < t.D.length; k++) { const s = t.D[k].s, d = (u - s[0]) ** 2 + (v - s[1]) ** 2 + (w - s[2]) ** 2; if (d < d1) { d2 = d1; i2 = i1; d1 = d; i1 = k; } else if (d < d2) { d2 = d; i2 = k; } }
     const A = t.D[i1], B = t.D[i2], sep = Math.hypot(A.s[0] - B.s[0], A.s[1] - B.s[1], A.s[2] - B.s[2]);
@@ -303,7 +305,7 @@ export function cityStats(t) {
     for (let c0 = -span; c0 <= span; c0++) for (let c1 = -span; c1 <= span; c1++) for (let c2 = -span; c2 <= span; c2++) for (let o = 0; o < 8; o++) {
       const o0 = o & 1, o1 = (o >> 1) & 1, o2 = o >> 2, g = [c0 * P + st + (o0 + 0.5) * half, c1 * P + st + (o1 + 0.5) * half, c2 * P + st + (o2 + 0.5) * half];
       const p = [0, 1, 2].map((j) => A.s[j] + A.R[0][j] * g[0] + A.R[1][j] * g[1] + A.R[2][j] * g[2]);
-      const r = Math.hypot(...p); if (r > CITY4.radius || r < CITY4.plaza) continue;
+      const r = Math.hypot(...p); if (r > CITY4.radius || squareAt(t.D, p) >= 0) continue;
       // in this district? (and not on its border street)
       let d1 = Infinity, i1 = -1; for (let j = 0; j < t.D.length; j++) { const s = t.D[j].s, d = (p[0] - s[0]) ** 2 + (p[1] - s[1]) ** 2 + (p[2] - s[2]) ** 2; if (d < d1) { d1 = d; i1 = j; } }
       if (i1 !== k) continue;
@@ -347,7 +349,7 @@ export function surface(wd, P) {
 
 // ------------------------------------------------------------------ the palette: 16 materials × 16 shades
 const MATCOL = [[0.07, 0.2, 0.36], [0.16, 0.38, 0.55], [0.82, 0.74, 0.52], [0.36, 0.56, 0.26], [0.16, 0.36, 0.2], [0.5, 0.5, 0.32], [0.5, 0.46, 0.44], [0.94, 0.95, 0.98],
-  [0.78, 0.72, 0.6], [0.8, 0.7, 0.55], [0.62, 0.34, 0.26], [0.86, 0.8, 0.66], [0.9, 0.86, 0.78], [0.62, 0.62, 0.62], [0.44, 0.58, 0.68], [0.12, 0.14, 0.18], [0.98, 0.72, 0.16], [0.2, 0.21, 0.24], [0.56, 0.54, 0.5]];
+  [0.78, 0.72, 0.6], [0.8, 0.7, 0.55], [0.62, 0.34, 0.26], [0.86, 0.8, 0.66], [0.9, 0.86, 0.78], [0.62, 0.62, 0.62], [0.44, 0.58, 0.68], [0.12, 0.14, 0.18], [0.98, 0.72, 0.16], [0.2, 0.21, 0.24], [0.56, 0.54, 0.5], [0.9, 0.88, 0.82]];
 export const WINDOW = 15;
 export const PALETTE = (() => { const p = new Uint32Array(MATCOL.length * 16); for (let m = 0; m < MATCOL.length; m++) for (let s = 0; s < 16; s++) { const l = 0.16 + (1.05 * s) / 15, c = MATCOL[m].map((x) => Math.min(255, Math.round(255 * Math.min(1, x * l)))); p[m * 16 + s] = (255 << 24) | (c[2] << 16) | (c[1] << 8) | c[0]; } return p; })();
 

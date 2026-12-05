@@ -147,8 +147,11 @@ One static site: no build, no worker script, no bindings (worker `ana`, assets o
   eight octant plots, a ball of town, BRUT⁴'s 3.6 m storey and 26-storey cap; `cityStats` against the same plots laid
   flat). Its plan is **CORE⁴** (`js/core4.js`, theory in [`fly/CORE4.md`](fly/CORE4.md)): districts are the core and
   its 14 BCC neighbours (`centres`), land value is bid-rent from every centre (`prior`) plus the high streets grown by
-  Physarum on the road lattice (`grow`), and `lot` builds each plot by value and history (burgage-cycle waves, listed
-  old town, fringe belt), remembered per plot in `t.lots`. Second, a **layered** one from
+  Physarum on the road lattice (`grow`), diagonal avenues the planner lays (`planned`: Physarum never picks them),
+  a square with civic buildings at every centre (`squareAt`), and `lot` builds each plot by value and history
+  (burgage-cycle waves, listed old town, fringe belt), remembered per plot in `t.lots`. Cars route by the grown
+  conductance (`weigh`: `e.w`), and avenue crossings run four-phase lights. `lattice` grows the same model on a 2D
+  and a 3D grid to compare them. Second, a **layered** one from
   `packages/morph` (vendored byte-identical in `vendor/morph/`, kept by `scripts/sync-dataviz.mjs`), its plan in 7
   layers 64 m apart across the third direction, for contrast; `render` (Voxel Space along great circles, camera `tilt` = 0.8 × the horizon's
   dip, facades with windows, day and night), `skyline(d)` (ghosts, same steps as the view), `fly` (X and F turn
@@ -194,8 +197,8 @@ node ana/prism/test/optics.selftest.mjs             # <1 s: Snell on 2,000 rando
 node ana/coin/test/coin.selftest.mjs               # <1 s: glued (f(p) = f(−p)), one-to-one via the inverse, smooth, the walk comes back mirrored, the half-turned picture, 0 bits
 node ana/chora/test/particles.selftest.mjs          # ~3 s: the identifier, the paper's 3D results and Figure 8, 5/8/16/24/120 in 4D, shaking to the 24-cell, the tiers; the eigen-solver, stiffness vs finite differences, silent modes, a mode swung in the sim, the 600-cell's 23 notes
 node ana/fly/test/fly.selftest.mjs                  # ~5 s: vendored morph identical, the tesseract map, grids = noise, the native city thick every way (sheets, bid-rent, ball vs disc), the layers, curved Voxel skyline vs a fine ray, ghosts, home after a great circle, orthonormal frame, never under ground, beacons, the predicted path (exact, closed turns, impact, closest approach)
-node ana/fly/test/core4.selftest.mjs                # ~8 s: Kelvin's cell and Christaller's K = 7, 8, 15; a grid's detour 3/2 vs 4/π; the 15 districts' value peaks; grown arterials; the burgage cycle; the fringe belt; determinism
-node ana/fly/test/traffic.selftest.mjs              # ~22 s: roads in the open on 3 axes, one connected city, 5 min of 600 cars (no overlap, on road, lights hold, no gridlock), light cycle, determinism, FLY sees the cars, a route driven on autopilot, full throttle by hand
+node ana/fly/test/core4.selftest.mjs                # ~14 s: Kelvin's cell and Christaller's K = 7, 8, 15; a grid's detour 3/2 vs 4/π; one model on 2D and 3D grids; the 15 districts' value peaks; grown arterials; avenues planned, not grown; the burgage cycle; a square at every centre; the fringe belt; determinism
+node ana/fly/test/traffic.selftest.mjs              # ~22 s: roads in the open on 3 axes, one connected city, 5 min of 600 cars (no overlap, on road, lights hold, no gridlock), light cycle, determinism, FLY sees the cars, a route driven on autopilot, full throttle by hand, drivers following the high streets
 node ana/fly/test/law.selftest.mjs                  # <1 s: the vendored W2 law is the recorded copy (and kata's file, where present), its closed forms, glide under 2:1, level-flight speed
 node ana/drive/test/drive.selftest.mjs              # ~13 s: cut buildings vs buildingAt (30,000 points), world = cityPoint, cut cars vs carAt, 200 s of autopilot square and smooth (each turn a circular arc), the turns, both lanes in view, level ground
 node ana/wing4/test/planform.selftest.mjs           # ~5 s: the edge formula, Lamb's disc from below, the √ jump, ellipses vs E(k), the tabulated square, the data file

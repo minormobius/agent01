@@ -37,6 +37,7 @@ function build(seed = 1) {
   S.wd = Y.buildWorld(seed, { cities: 1, cars: 600 });
   S.t = S.wd.cities.find((c) => c.kind === 'native'); S.tr = S.t.traffic; S.net = S.t.net;
   S.city = SC.prepare(S.t, Y.cityBlocks(S.t));
+  if (R) R.setCity(SC.roadTexture(S.t), SC.avenueSegments(S.t));
   // you: the car nearest the core going outward, on autopilot
   let best = null, bd = Infinity;
   for (const c of S.tr.cars) { const e = S.net.edges[c.e]; if (e.ax < 0) continue; const d = Math.hypot(...c.p); if (d < bd && d > 40) { bd = d; best = c; } }
@@ -194,7 +195,7 @@ function frame(now) {
     sun, sunCol: tm.sunCol, sky: tm.sky, haze: tm.haze, camUp: up, night: tm.night, fogK: tm.fogK,
     paint: PAINT.flat(),
     head: { pos: sub(add(car, mul(up, 0.7)), cam), dir: fw },
-    city: { A: pl.A, F: pl.F, R: pl.R, da: pl.da, seeds: dd.flatMap((d) => d.s), rots: dd.flatMap((d) => [...d.R[0], ...d.R[1], ...d.R[2]]), pitch: dd.map((d) => d.pitch), radius: Y.CITY4.radius, plaza: Y.CITY4.plaza, street: Y.CITY4.street, base, sea: S.wd.sea, matcol: MATCOL8.flat() },
+    city: { A: pl.A, F: pl.F, R: pl.R, da: pl.da, seeds: dd.flatMap((d) => d.s), rots: dd.flatMap((d) => [...d.R[0], ...d.R[1], ...d.R[2]]), pitch: dd.map((d) => d.pitch), radius: Y.CITY4.radius, squares: dd.flatMap((d) => [...d.s, d.sq]), street: Y.CITY4.street, base, sea: S.wd.sea, matcol: MATCOL8.flat() },
   });
   S.cam = { cam, vp: M4.mul(proj, viewM), w, h, W, base, up, fw };
   overlay(); pad(); map(); facts(now);

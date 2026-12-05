@@ -12,8 +12,8 @@ const onStreet = (p) => !Y.buildingAt(noCars, P4(p));
 {
   let bad = 0, samples = 0;
   for (const e of net.edges) { if (e.dir < 0) continue; const a = net.nodes[e.from].p; for (const f of [0, 0.25, 0.5, 0.75, 1]) { samples++; if (!onStreet(a.map((x, j) => x + e.e[j] * e.len * f))) bad++; } }
-  const lit = net.nodes.filter((n) => !n.free), six = lit.filter((n) => n.out.filter((o) => net.edges[o].ax >= 0).length === 6).length, axes = new Set(net.edges.filter((e) => e.ax >= 0).map((e) => e.ax));
-  ok(bad === 0 && axes.size === 3 && six > lit.length * 0.3, `the roads are the lines where street sheets cross: ${lit.length} crossings, ${net.edges.length / 2} roads on 3 axes (${net.links} of them links across border sheets), all ${samples} points sampled along them in the open; ${six} crossings have all six ways out`);
+  const lit = net.nodes.filter((n) => !n.free), six = lit.filter((n) => n.out.filter((o) => net.edges[o].ax >= 0 && net.edges[o].ax < 3).length === 6).length, axes = new Set(net.edges.filter((e) => e.ax >= 0 && e.ax < 3).map((e) => e.ax)), av = net.edges.filter((e) => e.ax === 3).length / 2;
+  ok(bad === 0 && axes.size === 3 && six > lit.length * 0.3, `the roads are the lines where street sheets cross: ${lit.length} crossings, ${net.edges.length / 2} roads on 3 axes (${net.links} of them links across border sheets) and ${av} avenues (CORE⁴'s diagonals and their ties), all ${samples} points sampled along them in the open; ${six} crossings have all six ways out`);
   // the links make one city: from any crossing you can drive to any other (strongly connected, on lanes)
   const reach = (start, fwd) => { const seen = new Set([start]), st = [start]; while (st.length) { const n = st.pop(); for (const e of net.edges) { const [a, b] = fwd ? [e.from, e.to] : [e.to, e.from]; if (a === n && !seen.has(b)) { seen.add(b); st.push(b); } } } return seen; };
   const f = reach(0, true), b = reach(0, false), both = [...f].filter((n) => b.has(n)).length, dist = new Set(net.nodes.map((n) => n.k));
@@ -78,6 +78,21 @@ ok(moved > tr.cars.length * 0.97 && crossLastMinute > tr.cars.length, `no gridlo
   const hand = tr2.cars[1]; T.drive(tr2, hand, 'hand'); hand.ctl.throttle = 1; let over = 0, top = 0;
   for (let k = 0; k < 1200; k++) { T.step(tr2, 0.1); top = Math.max(top, hand.v); for (const e of n2.edges) for (let i = 1; i < e.cars.length; i++) if (e.cars[i - 1].s - e.cars[i].s < T.CAR.length - 1e-6) over++; }
   ok(over === 0 && top <= T.HAND.top && top > 10, `by hand: two minutes at full throttle, top speed ${top.toFixed(1)} m/s (limit ${T.HAND.top}), ${hand.reds || 0} red lights run, and still never inside the car ahead`);
+}
+// the drivers follow the high streets: exits are chosen by CORE⁴'s grown weight, so cars spend more of their time on
+// the heavy roads than uniform choice puts there, with no more of them standing
+{
+  const run = (flat) => {
+    const w2 = Y.buildWorld(1, { cities: 1, cars: 600 }), t2 = w2.cities[0], E = t2.net.edges;
+    E.forEach((e) => { e.heavy = e.w >= 2; if (flat) e.w = 1; });
+    const tr2 = flat ? T.traffic(t2.net, 600, 1) : t2.traffic;
+    let heavy = 0, n = 0, stopped = 0;
+    for (let k = 0; k < 1200; k++) { T.step(tr2, 0.1); if (k % 10 === 0) for (const c of tr2.cars) { n++; if (E[c.e].heavy) heavy++; if (c.v < 0.1) stopped++; } }
+    let hl = 0, l = 0; E.forEach((e) => { l += e.len; if (e.heavy) hl += e.len; });
+    return { share: heavy / n, stopped: stopped / n, len: hl / l };
+  };
+  const a = run(false), b = run(true);
+  ok(a.share > b.share + 0.08 && a.stopped < b.stopped + 0.05, `drivers follow the high streets: the roads CORE⁴ grew heaviest are ${Math.round(100 * a.len)}% of the length and hold ${Math.round(100 * a.share)}% of the cars' time (${Math.round(100 * b.share)}% if exits were chosen evenly), with ${Math.round(100 * a.stopped)}% of cars standing at any moment (${Math.round(100 * b.stopped)}% evenly)`);
 }
 console.log(`${fails ? '✗' : '✓'} traffic: ${passes} passed, ${fails} failed`);
 process.exit(fails ? 1 : 0);

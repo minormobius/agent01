@@ -25,6 +25,7 @@ export const STOP = 8;                                    // a car's centre stop
 export const HAND = { accel: 3.2, brake: 8, top: 24, drag: 0.012 };   // a driven car
 const CELL = 8;                                           // the spatial hash's cell, metres
 const MIN_LINK = 12;                                      // the shortest piece of a link
+export const DIAGS = [[1, 1, 1], [1, 1, -1], [1, -1, 1], [-1, 1, 1]];   // the four body diagonals of a grid (each both ways)
 
 function mulberry(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
@@ -36,7 +37,7 @@ const unit = (a) => mul(a, 1 / Math.hypot(...a));
  *  its rules C (fly.js's CITY4) and `open(p)`, true where the ground at local p is not a plot (for the links). A node
  *  sits where three street sheets cross (or, with `free`, on a border, unlit); an edge is one lane of a road, with
  *  its frame `fr` = [along, the lane's offset direction, the third]. Returns { nodes, edges, D }. */
-export function network(t, C, open = () => true) {
+export function network(t, C, open = () => true, { diagonals = null, ties = null } = {}) {
   const nodes = [], edges = [], index = new Map(), h = C.street / 2;
   const at = (A, a, b, c) => { const P = A.pitch, q = [a * P + h, b * P + h, c * P + h]; return [0, 1, 2].map((j) => A.s[j] + A.R[0][j] * q[0] + A.R[1][j] * q[1] + A.R[2][j] * q[2]); };
   const nearest = (p) => { let best = -1, bd = Infinity; for (let j = 0; j < t.D.length; j++) { const s = t.D[j].s, d = (p[0] - s[0]) ** 2 + (p[1] - s[1]) ** 2 + (p[2] - s[2]) ** 2; if (d < bd) { bd = d; best = j; } } return best; };
@@ -63,6 +64,29 @@ export function network(t, C, open = () => true) {
       const nb = [a, b, c]; nb[ax]++; const j = index.get(`${k},${nb.join(',')}`); if (j === undefined) continue;
       road(id, j, ax, k, t.D[k].R[ax], diag(t.D[k], ax));
     }
+  }
+  // diagonal avenues (CORE⁴): a road along a body diagonal of a district's grid, from crossing to crossing through
+  // the blocks between (cleared for it). `diagonals` is 'all' (every candidate, for growing) or a Set of keys
+  // `k,a,b,c,dx,dy,dz`. Axis 3: a crossing an avenue passes through gets a fourth phase in its lights.
+  if (diagonals) {
+    for (const [key, id] of index) {
+      const [k, a, b, c] = key.split(',').map(Number), R = t.D[k].R;
+      for (const [dx, dy, dz] of DIAGS) {
+        const dkey = `${k},${a},${b},${c},${dx},${dy},${dz}`;
+        if (diagonals !== 'all' && !diagonals.has(dkey)) continue;
+        const j = index.get(`${k},${a + dx},${b + dy},${c + dz}`); if (j === undefined) continue;
+        const e = unit(add(add(mul(R[0], dx), mul(R[1], dy)), mul(R[2], dz))), o = unit(sub(mul(R[0], dx), mul(R[1], dy)));
+        const first = edges.length; road(id, j, 3, k, e, o); edges[first].diag = edges[first + 1].diag = dkey;
+        if (diagonals !== 'all') nodes[id].ph = nodes[j].ph = 4;
+      }
+    }
+  }
+  // ties (CORE⁴): straight roads joining two districts' avenues across the border between them
+  if (ties) for (const tie of ties) {
+    const i = index.get(tie.a), j = index.get(tie.b); if (i === undefined || j === undefined) continue;
+    const e = unit(sub(nodes[j].p, nodes[i].p)); let o = cross(e, Math.abs(e[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0]); o = unit(o);
+    const first = edges.length; road(i, j, 3, nodes[i].k, e, o); edges[first].diag = edges[first + 1].diag = `tie:${tie.a}:${tie.b}`;
+    nodes[i].ph = nodes[j].ph = 4;
   }
   // the links across border sheets. A stub: a road that leaves its district's lattice, run on to the border's
   // middle plane. Two stubs reaching the same border are joined along that plane.
@@ -138,19 +162,24 @@ export function exits(net, ei) {
 }
 function pickExit(tr, c, ei) {
   if (c.choose) { const x = c.choose(tr, c, ei); if (x >= 0) return x; }
-  const pool = exits(tr.net, ei);
-  return pool[Math.floor(tr.rnd() * pool.length)];
+  // each road's weight `w` is how much the city's trips use it (CORE⁴'s grown conductance, 1 if unknown): drivers
+  // take a road in proportion, so the traffic runs on the high streets the city grew round
+  const pool = exits(tr.net, ei); let tot = 0;
+  for (const x of pool) tot += tr.net.edges[x].w ?? 1;
+  let r = tr.rnd() * tot;
+  for (const x of pool) { r -= tr.net.edges[x].w ?? 1; if (r < 0) return x; }
+  return pool[pool.length - 1];
 }
 /** Which axis has green at a crossing at time t (−1: all red, clearing). A border crossing is always green. */
 export function green(node, t) {
   if (node.free) return -2;
-  const cyc = LIGHT.green + LIGHT.clear, x = (((t + node.phase) % (3 * cyc)) + 3 * cyc) % (3 * cyc), ax = Math.floor(x / cyc);
+  const n = node.ph || 3, cyc = LIGHT.green + LIGHT.clear, x = (((t + node.phase) % (n * cyc)) + n * cyc) % (n * cyc), ax = Math.floor(x / cyc);
   return x - ax * cyc < LIGHT.green ? ax : -1;
 }
 /** What a driver coming in along axis ax sees: 'green', 'amber' (the last seconds of green) or 'red'. */
 export function light(node, t, ax) {
   if (node.free) return 'green';
-  const cyc = LIGHT.green + LIGHT.clear, x = (((t + node.phase) % (3 * cyc)) + 3 * cyc) % (3 * cyc), g = Math.floor(x / cyc), f = x - g * cyc;
+  const n = node.ph || 3, cyc = LIGHT.green + LIGHT.clear, x = (((t + node.phase) % (n * cyc)) + n * cyc) % (n * cyc), g = Math.floor(x / cyc), f = x - g * cyc;
   if (g !== ax || f >= LIGHT.green) return 'red';
   return f >= LIGHT.green - LIGHT.amber ? 'amber' : 'green';
 }
@@ -248,11 +277,13 @@ export function route(net, from, goal) {
   const E = net.edges.length, dist = new Float64Array(E).fill(Infinity), prev = new Int32Array(E).fill(-1), done = new Uint8Array(E);
   const heap = []; const push = (d, i) => { heap.push([d, i]); let k = heap.length - 1; while (k > 0) { const p = (k - 1) >> 1; if (heap[p][0] <= heap[k][0]) break; [heap[p], heap[k]] = [heap[k], heap[p]]; k = p; } };
   const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let k = 0; for (;;) { const l = 2 * k + 1, r = l + 1; let m = k; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === k) break; [heap[m], heap[k]] = [heap[k], heap[m]]; k = m; } } return top; };
-  for (const x of exits(net, from)) { dist[x] = net.edges[x].len; prev[x] = -1; push(dist[x], x); }
+  // the cost of a road: its length, less on a busy one (a driver takes the high street when it isn't far round)
+  const cost = (x) => net.edges[x].len / Math.sqrt(net.edges[x].w ?? 1);
+  for (const x of exits(net, from)) { dist[x] = cost(x); prev[x] = -1; push(dist[x], x); }
   while (heap.length) {
     const [d, i] = pop(); if (done[i]) continue; done[i] = 1;
     if (net.edges[i].to === goal) { const out = []; for (let k = i; k >= 0; k = prev[k]) out.push(k); return out.reverse(); }
-    for (const x of exits(net, i)) { const nd = d + net.edges[x].len; if (nd < dist[x]) { dist[x] = nd; prev[x] = i; push(nd, x); } }
+    for (const x of exits(net, i)) { const nd = d + cost(x); if (nd < dist[x]) { dist[x] = nd; prev[x] = i; push(nd, x); } }
   }
   return null;
 }

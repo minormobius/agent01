@@ -16,10 +16,14 @@ that holds forward, right and up.
   circular arc tangent to both roads, beginning 7 m before the crossing for a right angle and further for a sharper
   turn, up to half a road; frame slerped); `frameOf(edge, swing)` is the view's frame on a road.
 - `js/gl.js`: WebGL2. One sun with a 2048² shadow map (orthographic, 340 m round the car, normal-offset bias), the
-  sky, the ground (the city's paving worked out per pixel from the six districts' seeds and grids: asphalt where two
-  sheets cross, with the centre line, edges and stop lines; slabs on a sheet; lawn on a plot; the plaza; the land
-  from fly.js's materials past the rim), and the meshes: facades by style (storeys of 3.6 m, bays by style, glass
-  reflecting the sky, windows lit at night by hash), roofs, cars (paint, glass, lamps). `worldOf` in the shaders is
+  sky, the ground (the city's paving worked out per pixel from the 15 districts' seeds and grids: asphalt where two
+  sheets cross, with the centre line, edges and stop lines; the high streets, read from an R8 texture of grown flux
+  (`roadTexture`), darker with a double centre line, a red bus lane and closer lamps; the avenues (`avenueSegments`)
+  with setts verges and trees; slabs on a sheet; lawn on a plot; a setts square with a basin at every centre; the land
+  from fly.js's materials past the rim), and the meshes: facades by style and age (`packLook`: each style's own
+  materials and bays, soot and grime growing with 2026 − built, shopfronts with lit glazing and a fascia on high-street
+  plots, civic buildings in pale ashlar with round-headed windows, far facades drawn as their average), roofs by style,
+  cars (paint, glass, lamps). `worldOf` in the shaders is
   scene.js's `world`.
 - `js/main.js`: the page. The slicing plane goes through your car's centre and holds its road and (unswung) its
   lane diagonal; it changes only when you turn or swing, and the buildings are re-cut then. The ground is re-laid

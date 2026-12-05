@@ -2,8 +2,8 @@
 // holds forward, right and up. The city's ground is 3D, so the slice cuts it in a 2D plane; in the city's gnomonic
 // chart (local u, v, w, metres from its core: fly.js's buildingAt frame) a hyperplane through the planet's centre is
 // exactly a plane. So every building (a box in its district's grid, raised straight up) is cut in a convex polygon,
-// raised straight up; every car likewise. Nothing here is approximate except the plaza and the city's rim, which are
-// spheres (cut by a circle; the plaza's hole is closed by a tangent line, the rim by a 64-gon).
+// raised straight up; every car likewise. Nothing here is approximate except the squares and the city's rim, which are
+// spheres (cut by a circle; a square's hole is closed by a tangent line, the rim by a 64-gon).
 //
 // The plane: through the point p0, spanned by F (forward) and R (right); A = F × R is ana, the direction you can't
 // see. In-plane coordinates (x, y) = (p·F, p·R); the plane sits da = p0·A from the core along A.
@@ -93,7 +93,9 @@ export function prepare(t, blocks) {
 /** The buildings in the plane: [{ poly (CCW, in-plane), h, style, storeys, ribbon, id }]. */
 export function sections(city, pl) {
   const { t, blocks, cells, info } = city, out = [], rim = Math.sqrt(Math.max(0, CITY4.radius ** 2 - pl.da ** 2));
-  const hole = Math.abs(pl.da) < CITY4.plaza ? Math.sqrt(CITY4.plaza ** 2 - pl.da ** 2) : 0;
+  // the squares the plane cuts: each centre's ball is a circle in the plane
+  const holes = [];
+  for (const A of t.D) { const d = dot(A.s, pl.A) - pl.da; if (Math.abs(d) < A.sq) holes.push({ x: dot(A.s, pl.F), y: dot(A.s, pl.R), r: Math.sqrt(A.sq * A.sq - d * d) }); }
   const RIM = 64, rimR = rim / Math.cos(Math.PI / RIM);
   for (let i = 0; i < blocks.length; i++) {
     const b = blocks[i], inf = info[i], d = dot(inf.c, pl.A) - pl.da; if (Math.abs(d) > inf.r) continue;
@@ -104,12 +106,14 @@ export function sections(city, pl) {
       for (let k = 0; k < RIM && poly; k++) { const a = (2 * Math.PI * (k + 0.5)) / RIM; poly = clip(poly, Math.cos(a), Math.sin(a), rimR); }
       if (!poly) continue;
     }
-    if (hole && poly.some((p) => Math.hypot(p[0], p[1]) < hole)) {
-      let cx = 0, cy = 0; for (const p of poly) { cx += p[0]; cy += p[1]; } cx /= poly.length; cy /= poly.length;
-      const l = Math.hypot(cx, cy) || 1; poly = clip(poly, -cx / l, -cy / l, -hole); if (!poly) continue;
+    for (const H of holes) {
+      if (!poly.some((p) => Math.hypot(p[0] - H.x, p[1] - H.y) < H.r)) continue;
+      let cx = 0, cy = 0; for (const p of poly) { cx += p[0]; cy += p[1]; } cx = cx / poly.length - H.x; cy = cy / poly.length - H.y;
+      const l = Math.hypot(cx, cy) || 1; poly = clip(poly, -cx / l, -cy / l, -H.r - (cx * H.x + cy * H.y) / l); if (!poly) break;
     }
+    if (!poly) continue;
     if (area(poly) < 0.05) continue;
-    out.push({ poly, h: b.h, style: b.style, storeys: b.storeys, ribbon: b.ribbon, id: b.id });
+    out.push({ poly, h: b.h, style: b.style, storeys: b.storeys, ribbon: b.ribbon, front: b.front, built: b.built, id: b.id });
   }
   return out;
 }
@@ -182,9 +186,34 @@ export const hash1 = (n) => { let h = Math.imul(n ^ 0x9e3779b9, 0x85ebca6b); h =
 // kinds (material.w): 0 building, 1 car paint, 2 car glass, 3 tyres and trim, 4 lamp, 5 signal housing and poles
 export function buildingMesh(secs, mesh = new Mesh(1 << 15)) {
   mesh.reset();
-  for (const s of secs) mesh.prism(s.poly, 0, s.h, [s.style, hash1(s.id), s.ribbon ? 1 : 0, 0]);
+  // the third material slot packs what the paint needs: ribbon windows (bit 0), a shopfront on a high street (bit 1),
+  // and the age since it was last built, 0–63 for 0–315 years (bits 2 up)
+  for (const s of secs) mesh.prism(s.poly, 0, s.h, [s.style, hash1(s.id), packLook(s), 0]);
   return mesh;
 }
+
+export function packLook(s) {
+  const age = Math.max(0, Math.min(63, Math.round((2026 - (s.built ?? 2026)) / 5)));
+  return (s.ribbon ? 1 : 0) + (s.front ? 2 : 0) + 4 * age;
+}
+
+/** The roads' weights for the ground shader: one texel per road line (a district, an axis, the line's two cross
+ *  indices), the square root of the busiest grown flux on it, 0–255. Width (2S + 1)², height 3 × districts; the
+ *  cut (fly.js's high-street threshold) on the same scale. */
+export function roadTexture(t) {
+  const g = t.grown, S = 16, W = (2 * S + 1) ** 2, H = 3 * t.D.length, data = new Uint8Array(W * H);
+  g.net.edges.forEach((e, i) => {
+    if (e.ax < 0 || e.ax > 2 || e.diag) return;
+    const n = g.net.nodes[e.from]; if (!n.ijk) return;
+    const a1 = (e.ax + 1) % 3, a2 = (e.ax + 2) % 3, i1 = n.ijk[a1] + S, i2 = n.ijk[a2] + S;
+    if (i1 < 0 || i2 < 0 || i1 > 2 * S || i2 > 2 * S) return;
+    const v = Math.round(255 * Math.sqrt(g.flux[g.roadOf[i]] / g.max)), at = (e.k * 3 + e.ax) * W + i1 * (2 * S + 1) + i2;
+    if (v > data[at]) data[at] = v;
+  });
+  return { data, W, H, S, cut: Math.sqrt(g.cut) };
+}
+/** The avenues as segments in the city's local frame (fly/js/core4.js). */
+export { avenueSegments } from '../../fly/js/core4.js';
 
 /** The ground round (cx, cy) in the plane: a polar grid out to `reach` radians along the slice's sphere, with the
  *  land's height and material from fly.js (the city's plateau is level by construction). Vertices (x, y, height),
@@ -273,7 +302,16 @@ export function carView(tr, c, swing) {
   const rho = f / Math.tan(th / 2), Pa = n.map((x, j) => x - A[j] * f), Cc = Pa.map((x, j) => x + M[j] * rho), q = th * u;
   const cl = [0, 1, 2].map((j) => Cc[j] - M[j] * rho * Math.cos(q) + A[j] * rho * Math.sin(q));
   const o = [0, 1, 2].map((j) => inE.o[j] * (1 - u) + outE.o[j] * u);
-  return { cl, p: cl.map((x, j) => x + o[j]), frame: slerpFrame(frameOf(inE, swing), frameOf(outE, swing), u), turning: Math.sin(Math.PI * u), radius: rho, angle: th };
+  // the frame slerped from road to road, then turned (the least turn) so forward is the arc's tangent exactly
+  const fr = slerpFrame(frameOf(inE, swing), frameOf(outE, swing), u), T = [0, 1, 2].map((j) => A[j] * Math.cos(q) + M[j] * Math.sin(q));
+  return { cl, p: cl.map((x, j) => x + o[j]), frame: alignFrame(fr, T), turning: Math.sin(Math.PI * u), radius: rho, angle: th };
+}
+/** Turn a frame by the least rotation taking its forward to T (unit); the other two follow, so it stays square. */
+function alignFrame(fr, T) {
+  const F = fr[0], c = dot(F, T); if (c > 1 - 1e-12) return fr;
+  const ax = cross(F, T), s = Math.hypot(...ax), k = ax.map((x) => x / s);
+  const rot = (v) => { const kv = dot(k, v), x = cross(k, v); return v.map((vi, i) => vi * c + x[i] * s + k[i] * kv * (1 - c)); };
+  return [T, rot(fr[1]), rot(fr[2])];
 }
 /** The 4D point of an in-plane point, for checks: cityPoint of fromPlane. */
 export const point4 = (t, pl, x, y) => cityPoint(t, fromPlane(pl, x, y));

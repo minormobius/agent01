@@ -2,6 +2,7 @@
 // checked against the plan it is supposed to follow.
 import * as Y from '../js/fly.js';
 import * as P from '../js/core4.js';
+import * as T from '../js/traffic.js';
 let passes = 0, fails = 0;
 const ok = (c, msg) => { if (c) { passes++; console.log(`  ✓ ${msg}`); } else { fails++; console.log(`  ✗ ${msg}`); } };
 let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
@@ -37,6 +38,16 @@ let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483
   }
   ok(Math.abs(s3 / n - 1.5) < 0.005 && Math.abs(s2 / n - 4 / Math.PI) < 0.005 && w3 < Math.sqrt(3) + 1e-12 && w3 > 1.72, `a grid's detour: ${(s3 / n).toFixed(3)} on average in 3D (3/2), ${(s2 / n).toFixed(3)} in 2D (4/π); at worst √3 = 1.732 against √2. A 3D grid needs its diagonals more`);
 }
+// 2b. one model in 2D and 3D: N people on a square or cubic lattice, gravity demand, the same growth. The mean trip
+//     grows as N^(1/D); the 3D network detours more and concentrates more; the arterials grow sublinearly in both
+{
+  const sizes = [500, 1000, 2000, 4000], run = (D) => sizes.map((N) => P.lattice(D, N));
+  const a = run(2), b = run(3), ex = (rs, f) => P.slope(rs.map((r) => r.N), rs.map(f));
+  const t2 = ex(a, (r) => r.trip), t3 = ex(b, (r) => r.trip), r2 = ex(a, (r) => r.arterial), r3 = ex(b, (r) => r.arterial);
+  const d2 = a[a.length - 1].detour, d3 = b[b.length - 1].detour, c2 = a[a.length - 1].top5, c3 = b[b.length - 1].top5;
+  ok(Math.abs(t2 - 1 / 2) < 0.07 && Math.abs(t3 - 1 / 3) < 0.05 && d3 > d2 && c3 > c2 && r2 < 0.8 && r3 < 0.8,
+    `one model, two dimensions (N = ${sizes.join(', ')}): the mean trip grows as N^${t2.toFixed(2)} in 2D and N^${t3.toFixed(2)} in 3D (1/2 and 1/3); at N ≈ 4000 the grown network detours ${d2.toFixed(2)}× in 2D and ${d3.toFixed(2)}× in 3D, and its busiest 5% of roads carry ${Math.round(100 * c2)}% and ${Math.round(100 * c3)}% of the flux; the roads carrying 70% of the vehicle-distance grow as N^${r2.toFixed(2)} and N^${r3.toFixed(2)}`);
+}
 // 3. the city's districts are the core and its 14 neighbours, and land value peaks at each centre
 const wd = Y.buildWorld(1, { cities: 1, cars: 0 }), t = wd.cities[0], D = t.D;
 {
@@ -50,7 +61,8 @@ const wd = Y.buildWorld(1, { cities: 1, cars: 0 }), t = wd.cities[0], D = t.D;
 // 4. the arterials are grown: with μ > 1 Physarum concentrates the flux (μ < 1 spreads it), and the high streets
 //    form one network reaching from the core to most of the near centres
 {
-  const lo = P.grow(t, Y.CITY4, { mu: 0.5 }), hi = t.grown, one = P.grow(t, Y.CITY4, { rounds: 1 });
+  // on the bare lattice (no avenues), so the dial is measured alone
+  const lo = P.grow(t, Y.CITY4, { mu: 0.5 }), hi = P.grow(t, Y.CITY4), one = P.grow(t, Y.CITY4, { rounds: 1 });
   // the share of all flux carried by the busiest 5% of roads
   const top = (g) => { const f = g.net.edges.map((e, i) => i).filter((i) => g.roadOf[i] === i).map((i) => g.flux[i]).sort((a, b) => b - a); return f.slice(0, Math.round(f.length * 0.05)).reduce((a, b) => a + b, 0) / f.reduce((a, b) => a + b, 0); };
   const gl = top(lo), gh = top(hi), g1 = top(one);
@@ -62,17 +74,62 @@ const wd = Y.buildWorld(1, { cities: 1, cars: 0 }), t = wd.cities[0], D = t.D;
   const reach = D.filter((A) => A.order === 1).filter((A) => [...seen].some((i) => Math.hypot(...hi.net.nodes[i].p.map((x, j) => x - A.s[j])) < 45)).length;
   ok(gh > 2 * g1 && gh > gl + 0.05 && reach >= 5, `grown arterials: the busiest 5% of roads carry ${Math.round(100 * g1)}% of the flux before the roads adapt, ${Math.round(100 * gh)}% once grown (μ = ${P.PLAN.mu}), ${Math.round(100 * gl)}% if growth is sublinear (μ = 0.5, parallel streets kept); the high streets from the core reach ${reach} of the 8 near centres`);
 }
+// 4b. avenues are planned, not grown: offered every body diagonal (to be cleared first, so at half conductance), or
+//     even free, Physarum keeps to the lattice it has already reinforced; the planner's avenues (the core's 8
+//     diagonals to the near centres, theirs back, and a tie across each border) are then the busiest roads it has
+{
+  const offer = (unbuilt) => { const u0 = P.PLAN.unbuilt; P.PLAN.unbuilt = unbuilt; const a = P.avenues(t, Y.CITY4); P.PLAN.unbuilt = u0; return a; };
+  const half = offer(0.5), free = offer(1);
+  const g = t.grown, E = g.net.edges, roads = [];
+  E.forEach((e, i) => { if (g.roadOf[i] === i) roads.push({ f: g.flux[i], av: !!e.diag }); });
+  const tot = roads.reduce((a, r) => a + r.f, 0), avF = roads.filter((r) => r.av).reduce((a, r) => a + r.f, 0), avN = roads.filter((r) => r.av).length;
+  // the trips: mean route length over straight distance between crossings, with and without the avenues
+  const detour = (net) => {
+    const lit = net.nodes.map((n, i) => i).filter((i) => !net.nodes[i].free); let sum = 0, n = 0; let sd = 5;
+    const r = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+    for (let s = 0; s < 40; s++) {
+      const o = lit[Math.floor(r() * lit.length)], dist = new Float64Array(net.nodes.length).fill(Infinity); dist[o] = 0; const h = [[0, o]];
+      while (h.length) { h.sort((a, b) => b[0] - a[0]); const [d, u] = h.pop(); if (d > dist[u]) continue; for (const ei of net.nodes[u].out) { const e = net.edges[ei], nd = d + e.len; if (nd < dist[e.to]) { dist[e.to] = nd; h.push([nd, e.to]); } } }
+      for (let j = 0; j < 30; j++) { const q = lit[Math.floor(r() * lit.length)], st = Math.hypot(...net.nodes[q].p.map((x, i) => x - net.nodes[o].p[i])); if (st > 60 && isFinite(dist[q])) { sum += dist[q] / st; n++; } }
+    }
+    return sum / n;
+  };
+  const core = (net) => { // from the core's square to the near centres' squares
+    let sum = 0, n = 0; const near = (p) => net.nodes.reduce((b, nd, i) => (!nd.free && Math.hypot(...nd.p.map((x, j) => x - p[j])) < Math.hypot(...net.nodes[b].p.map((x, j) => x - p[j])) ? i : b), 0);
+    const o = near([0, 0, 0]), dist = new Float64Array(net.nodes.length).fill(Infinity); dist[o] = 0; const h = [[0, o]];
+    while (h.length) { h.sort((a, b) => b[0] - a[0]); const [d, u] = h.pop(); if (d > dist[u]) continue; for (const ei of net.nodes[u].out) { const e = net.edges[ei], nd = d + e.len; if (nd < dist[e.to]) { dist[e.to] = nd; h.push([nd, e.to]); } } }
+    for (const A of D) if (A.order === 1) { const q = near(A.s); sum += dist[q] / Math.hypot(...net.nodes[q].p.map((x, j) => x - net.nodes[o].p[j])); n++; }
+    return sum / n;
+  };
+  const bare = T.network(t, Y.CITY4), built = T.network(t, Y.CITY4, undefined, { diagonals: t.plan.keys, ties: t.plan.ties });
+  const d0 = detour(bare), d1 = detour(built), c0 = core(bare), c1 = core(built);
+  ok(half.lines.length === 0 && free.lines.length === 0 && avF / tot > 10 * (avN / roads.length) && c1 < c0 - 0.15,
+    `avenues are planned, not grown: offered all ${half.offered} body diagonals at half conductance, growth takes ${half.chosen}, and even free ${free.chosen}, never ${P.PLAN.avenue} in a line. The planner's ${avN} avenues are ${(100 * avN / roads.length).toFixed(1)}% of the roads and carry ${Math.round(100 * avF / tot)}% of the grown flux; the core to the near centres goes from ${c0.toFixed(2)}× the straight line to ${c1.toFixed(2)}× (any two crossings: ${d0.toFixed(2)}× → ${d1.toFixed(2)}×)`);
+}
 // 5. the burgage cycle: the dearer the land the later its building and the newer its style; villages and villas
 //    hold out on cheap land; no building passes its style's height
 {
   const L = [...t.lots.values()].filter(Boolean), mean = (xs, f) => xs.reduce((s, x) => s + f(x), 0) / xs.length;
   const byStyle = (s) => L.filter((b) => b.name === s);
   const vG = mean(byStyle('glass'), (b) => b.value), vM = mean(byStyle('modern'), (b) => b.value), vH = mean(byStyle('haussmann'), (b) => b.value), vV = mean(byStyle('villa'), (b) => b.value);
-  const caps = { village: 3, villa: 3, medieval: 5, georgian: 5, haussmann: 8, modern: 26, glass: 26 };
+  const caps = { village: 3, villa: 3, medieval: 5, georgian: 5, haussmann: 8, modern: 26, glass: 26, civic: 12 };
   const capped = L.every((b) => b.storeys <= caps[b.name]);
-  const free = L.filter((b) => b.name !== 'medieval'), dear = free.filter((b) => b.value > 0.45), cheap = free.filter((b) => b.value < 0.15), old = byStyle('medieval');
+  const free = L.filter((b) => b.name !== 'medieval' && b.name !== 'civic'), dear = free.filter((b) => b.value > 0.45), cheap = free.filter((b) => b.value < 0.15), old = byStyle('medieval');
   ok(vG > vM && vM > vH && vH > vV && capped && mean(dear, (b) => b.built) > mean(cheap, (b) => b.built) + 40 && old.length > 100 && mean(old, (b) => b.value) > vH,
-    `the burgage cycle: mean land value ${vG.toFixed(2)} under glass, ${vM.toFixed(2)} modern, ${vH.toFixed(2)} haussmann, ${vV.toFixed(2)} villas; outside the listed old town, dear plots (> 0.45) were last built in ${mean(dear, (b) => b.built).toFixed(0)} on average, cheap ones (< 0.15) in ${mean(cheap, (b) => b.built).toFixed(0)}; ${old.length} medieval buildings hold out on land worth ${mean(old, (b) => b.value).toFixed(2)}; every building within its style's height`);
+    `the burgage cycle: mean land value ${vG.toFixed(2)} under glass, ${vM.toFixed(2)} modern, ${vH.toFixed(2)} haussmann, ${vV.toFixed(2)} villas; outside the listed old town and civic buildings, dear plots (> 0.45) were last built in ${mean(dear, (b) => b.built).toFixed(0)} on average, cheap ones (< 0.15) in ${mean(cheap, (b) => b.built).toFixed(0)}; ${old.length} medieval buildings hold out on land worth ${mean(old, (b) => b.value).toFixed(2)}; every building within its style's height`);
+}
+// 5b. a square at every centre: open ground in a ball round it, and civic buildings facing it
+{
+  let open = 0, n = 0, faced = 0;
+  for (const A of D) {
+    for (let i = 0; i < 300; i++) {
+      const z = 2 * rnd() - 1, ang = 2 * Math.PI * rnd(), q = Math.sqrt(1 - z * z), r = A.sq * Math.cbrt(rnd()) * 0.98, p = [A.s[0] + q * Math.cos(ang) * r, A.s[1] + q * Math.sin(ang) * r, A.s[2] + z * r];
+      n++; const b = Y.buildingAt(wd, Y.cityPoint(t, p)); if (!b || b.car) open++;
+    }
+    if ([...t.lots.values()].some((b) => b && b.civic === D.indexOf(A))) faced++;
+  }
+  const civ = [...t.lots.values()].filter((b) => b && b.name === 'civic');
+  ok(open === n && faced >= D.length - 1, `a square at every centre: ${open} of ${n} points inside the ${D.length} squares (${P.PLAN.square.join(', ')} m round by order) are open ground, and ${faced} of them are faced by civic buildings (${civ.length} in all, listed since their town was founded)`);
 }
 // 6. the fringe belt: where the wall stood the town is held open, a shell of parks round the old town
 {

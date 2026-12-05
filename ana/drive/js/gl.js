@@ -53,58 +53,87 @@ in vec3 vRel, vN, vUp; in vec2 vUV; in vec4 vMat; in float vNz;
 ${LIGHT}
 uniform vec3 uPaint[12];
 out vec4 o;
-vec3 styleCol(float s) {
-  if (s < 8.5) return vec3(0.83, 0.71, 0.52);      // village: warm render
-  if (s < 9.5) return vec3(0.72, 0.62, 0.5);
-  if (s < 10.5) return vec3(0.6, 0.31, 0.24);      // georgian: brick
-  if (s < 11.5) return vec3(0.86, 0.8, 0.67);      // haussmann: cream stone
-  if (s < 12.5) return vec3(0.93, 0.91, 0.86);     // villa: white render
-  if (s < 13.5) return vec3(0.66, 0.66, 0.64);     // modern: concrete
-  return vec3(0.5, 0.62, 0.68);                    // glass
+// each style's materials, varied building to building by its seed (CORE⁴'s paint: a style is an era and a way of
+// building, so it is a family of colours, not one)
+vec3 styleCol(float s, float seed) {
+  float k = fract(seed * 7.13);
+  if (s < 8.5) return mix(mix(vec3(0.86, 0.74, 0.54), vec3(0.88, 0.66, 0.56), step(0.5, k)), vec3(0.9, 0.84, 0.68), step(0.8, k));   // village: ochre, pink, cream renders
+  if (s < 9.5) return mix(vec3(0.7, 0.64, 0.53), vec3(0.6, 0.58, 0.55), k);                                                            // medieval: buff to grey stone
+  if (s < 10.5) return k < 0.45 ? vec3(0.58, 0.27, 0.2) : k < 0.8 ? vec3(0.46, 0.27, 0.2) : vec3(0.78, 0.66, 0.44);                    // georgian: red, brown, yellow stock brick
+  if (s < 11.5) return mix(vec3(0.88, 0.82, 0.68), vec3(0.84, 0.78, 0.66), k);                                                          // haussmann: cream ashlar
+  if (s < 12.5) return mix(vec3(0.95, 0.93, 0.88), vec3(0.9, 0.86, 0.78), k);                                                           // villa: white render
+  if (s < 13.5) return mix(vec3(0.68, 0.67, 0.64), vec3(0.56, 0.55, 0.53), k);                                                          // modern: concrete
+  if (s < 14.5) return k < 0.4 ? vec3(0.42, 0.56, 0.64) : k < 0.7 ? vec3(0.4, 0.55, 0.5) : k < 0.88 ? vec3(0.5, 0.44, 0.36) : vec3(0.5, 0.52, 0.55);   // glass: blue, green, bronze, grey
+  return mix(vec3(0.93, 0.91, 0.86), vec3(0.86, 0.84, 0.8), k);                                                                       // civic: pale ashlar, marble
+}
+vec3 roofCol(float s, vec2 p, float seed) {
+  if (s < 9.5 || (s > 11.5 && s < 12.5)) return vec3(0.6, 0.3, 0.21) * (0.85 + 0.2 * n21(p * vec2(1.5, 6.)));     // clay tiles
+  if (s < 10.5) return vec3(0.27, 0.29, 0.32) * (0.85 + 0.2 * n21(p * vec2(1.2, 5.)));                              // slate
+  if (s < 11.5) return vec3(0.46, 0.52, 0.56) * (0.85 + 0.15 * n21(p * vec2(0.5, 4.)));                             // zinc
+  return vec3(0.42, 0.41, 0.4) * (0.8 + 0.3 * n21(p * 0.8));                                                      // gravel, lead
 }
 void main() {
   vec3 n = normalize(vN), up = normalize(vUp), V = normalize(-vRel);
   float kind = vMat.w, sh = shade();
   vec3 col; float spec = 0.; vec3 emit = vec3(0); float refl = 0.;
   if (kind < 0.5) {
-    float s = vMat.x, seed = vMat.y, ribbon = vMat.z;
-    vec3 base = styleCol(s) * (0.86 + 0.28 * seed);
+    float s = vMat.x, seed = vMat.y; int look = int(vMat.z + 0.5);
+    bool ribbon = (look & 1) == 1, front = (look & 2) == 2; float age = float(look >> 2) / 63.;   // 0–315 years
+    bool glass = s > 13.5 && s < 14.5, civic = s > 18.5;
+    vec3 base = styleCol(s, seed) * (0.9 + 0.2 * seed);
     if (vNz > 0.5) {
-      // roofs: gravel, or tiles on the villas and village houses
-      bool tiled = s < 9.5 || (s > 11.5 && s < 12.5);
-      vec2 p = vUV;
-      col = tiled ? vec3(0.6, 0.3, 0.21) * (0.85 + 0.2 * n21(p * vec2(1.5, 6.))) : vec3(0.42, 0.41, 0.4) * (0.8 + 0.3 * n21(p * 0.8));
-      if (!tiled && h21(floor(p / 6.) + seed) > 0.85) col = vec3(0.55, 0.57, 0.58);   // plant boxes on the roof
+      vec2 p = vUV; col = roofCol(s, p, seed);
+      if (s > 12.5 && h21(floor(p / 6.) + seed) > 0.85) col = vec3(0.55, 0.57, 0.58);   // plant on the flat roofs
+      col *= 1. - 0.25 * age * n21(p * 0.3);
       o = vec4(fog(light(col, n, up, sh, 1.), vRel), 1.); return;
     }
     // facades: storeys of 3.6 m, bays by style
     float st = 3.6, fl = floor(vUV.y / st), fy = vUV.y - fl * st;
-    float bw = s > 13.5 ? 1.6 : s > 12.5 ? 2.2 : s > 11.5 ? 4.6 : s > 10.5 ? 3.2 : s > 9.5 ? 3.0 : 3.4;
+    float bw = glass ? 1.6 : civic ? 4.2 : s > 12.5 ? 2.2 : s > 11.5 ? 4.6 : s > 10.5 ? 3.2 : s > 9.5 ? 3.0 : 3.4;
     float bx = floor(vUV.x / bw), fx = vUV.x - bx * bw;
-    bool win = false; float frame = 0.;
-    if (s > 13.5) { win = fx > 0.06 && fy > 0.35; frame = 0.2; }
-    else if (s > 12.5) { win = ribbon > 0.5 ? (fy > 0.95 && fy < 3.0 && fx > 0.05) : (fx > 0.35 && fx < bw - 0.35 && fy > 0.9 && fy < 2.9); }
-    else if (s > 11.5) { win = fx > 1.4 && fx < 3.2 && fy > 0.9 && fy < 2.5; }
-    else if (fl < 0.5 && s > 10.5) { win = fx > 0.3 && fx < bw - 0.3 && fy > 0.25 && fy < 3.1; }
-    else if (s > 10.5) { win = fx > 1.0 && fx < 2.2 && fy > 0.7 && fy < 3.0; if (fy > 0.45 && fy < 0.6 && mod(fl, 3.) < 0.5) col = vec3(0.1); }
-    else if (s > 9.5) { win = fx > 1.0 && fx < 2.0 && fy > 0.9 && fy < 2.7; frame = 0.08; }
-    else { win = fx > 1.2 && fx < 2.2 && fy > 1.0 && fy < 2.3; }
+    bool shop = front && fl < 0.5 && !glass && !civic && !(s > 11.5 && s < 12.5);
+    bool win = false;
+    if (shop) win = fx > 0.18 && fx < bw - 0.18 && fy > 0.2 && fy < 2.65;                     // a shop's window
+    else if (glass) win = fx > 0.06 && fy > 0.35;
+    else if (civic) win = fx > 1.3 && fx < 2.9 && fy > 0.7 && fy < 3.0 - 0.5 * pow(abs(fx - 2.1) / 0.8, 2.);   // tall, round-headed
+    else if (s > 12.5) win = ribbon ? (fy > 0.95 && fy < 3.0 && fx > 0.05) : (fx > 0.35 && fx < bw - 0.35 && fy > 0.9 && fy < 2.9);
+    else if (s > 11.5) win = fx > 1.4 && fx < 3.2 && fy > 0.9 && fy < 2.5;
+    else if (fl < 0.5 && s > 10.5) win = fx > 0.3 && fx < bw - 0.3 && fy > 0.25 && fy < 3.1;
+    else if (s > 10.5) win = fx > 1.0 && fx < 2.2 && fy > 0.7 && fy < 3.0;
+    else if (s > 9.5) win = fx > 1.0 && fx < 2.0 && fy > 0.9 && fy < 2.7;
+    else win = fx > 1.2 && fx < 2.2 && fy > 1.0 && fy < 2.3;
     float ao = 0.62 + 0.38 * smoothstep(0., 2.8, vUV.y);
+    // far off, a bay is under a pixel or two: draw the facade's average instead of aliasing its grid
+    float foot = length(vec2(fwidth(vUV.x), fwidth(vUV.y))), far = smoothstep(0.15 * bw, 0.45 * bw, foot);
+    float share = glass ? 0.8 : shop ? 0.5 : 0.3;
+    vec3 avg = mix(light(base * (1. - 0.21 * age) * (1. - 0.3 * age * exp(-vUV.y / 2.2)), n, up, sh, ao),
+                   mix(vec3(0.06, 0.07, 0.09), skyAt(reflect(-V, n)), 0.35) * (0.35 + 0.65 * sh) + vec3(1., 0.78, 0.45) * 0.34 * uNight, share);
+    if (far > 0.999) { o = vec4(fog(avg, vRel), 1.); return; }
     if (win) {
       float lit = step(0.55, h21(vec2(bx, fl) + seed * 17.)) * uNight;
       float fres = 0.15 + 0.85 * pow(1. - max(dot(n, V), 0.), 4.);
       vec3 inside = vec3(0.05, 0.06, 0.08) + 0.04 * h21(vec2(bx * 3., fl));
-      col = mix(inside, skyAt(reflect(-V, n)), fres * (s > 13.5 ? 0.9 : 0.6));
+      if (shop) { inside = vec3(0.32, 0.27, 0.2) * (0.6 + 0.6 * h21(vec2(bx, seed))); lit = 1.; }     // shops are lit, and you see in
+      col = mix(inside, skyAt(reflect(-V, n)), fres * (glass ? 0.9 : shop ? 0.35 : 0.6));
       spec = s > 12.5 ? 0.8 : 0.4;
-      emit = lit * vec3(1., 0.78, 0.45) * (0.5 + 0.5 * h21(vec2(fl, bx)));
+      emit = lit * vec3(1., 0.78, 0.45) * (0.5 + 0.5 * h21(vec2(fl, bx))) * (shop ? 0.4 + 0.9 * uNight : 1.);
       vec3 c = col * (0.35 + 0.65 * sh) + emit;
       vec3 hl = reflect(-uSun, n); c += uSunCol * pow(max(dot(hl, V), 0.), 80.) * spec * sh;
-      o = vec4(fog(c, vRel), 1.); return;
+      o = vec4(fog(mix(c, avg, far), vRel), 1.); return;
     }
     col = base * (0.94 + 0.12 * n21(vUV * vec2(0.7, 2.)));
-    if (s > 13.5) col = mix(col, vec3(0.75, 0.78, 0.8), 0.6);            // mullions
-    if (fy < 0.25 && s > 10.5 && s < 11.5) col *= 0.85;                    // the stone's string course
-    o = vec4(fog(light(col, n, up, sh, ao), vRel), 1.); return;
+    if (glass) col = mix(col, vec3(0.75, 0.78, 0.8), 0.6);                                    // mullions
+    if (fy < 0.25 && s > 10.5 && s < 11.5) col *= 0.85;                                      // the stone's string course
+    if (civic) { if (fx < 0.5 || fx > bw - 0.5) col *= 1.06; if (vUV.y < 1.0) col *= 0.82; }   // pilasters and a plinth
+    if (shop && fy > 2.7 && fy < 3.4) {                                                       // the fascia: the shop's colour and name
+      float c2 = fract(seed * 13.7 + bx * 0.37);
+      col = c2 < 0.25 ? vec3(0.1, 0.25, 0.18) : c2 < 0.5 ? vec3(0.38, 0.08, 0.1) : c2 < 0.75 ? vec3(0.08, 0.12, 0.26) : vec3(0.06);
+      if (fy > 2.9 && fy < 3.2 && fx > 0.6 && fx < bw - 0.6 && h21(vec2(floor(vUV.x * 3.), seed)) > 0.35) { col = vec3(0.85, 0.75, 0.45); emit = vec3(0.9, 0.75, 0.4) * uNight; }
+    }
+    // weathering: soot streaks down from the sills and grime at street level, both with age
+    col *= 1. - 0.28 * age * (0.5 + 0.5 * n21(vUV * vec2(1.7, 0.06)));
+    col *= 1. - 0.3 * age * exp(-vUV.y / 2.2);
+    o = vec4(fog(mix(light(col, n, up, sh, ao) + emit, avg, far), vRel), 1.); return;
   }
   if (kind < 1.5) {          // paint (the one you drive: gold)
     col = vMat.y > 0.5 ? vec3(0.98, 0.74, 0.2) : uPaint[int(vMat.x + 0.5)];
@@ -145,9 +174,11 @@ precision highp float;
 in vec3 vRel, vUp; in vec2 vXY; in float vMat, vH;
 ${LIGHT}
 uniform vec3 uA, uF, uR; uniform float uDa;
-uniform vec3 uSeed[6]; uniform mat3 uRot[6]; uniform float uPitch[6];
-uniform float uRadius, uPlaza, uStreet, uBase, uSea;
+uniform vec3 uSeed[16]; uniform mat3 uRot[16]; uniform float uPitch[16]; uniform vec4 uSq[16]; uniform int uN;
+uniform float uRadius, uStreet, uBase, uSea;
 uniform vec3 uMatCol[8];
+uniform sampler2D uRoads; uniform int uRoadS; uniform float uCut;   // the grown weight of each road line (CORE⁴)
+uniform vec3 uAvA[32], uAvB[32]; uniform int uAvN;                    // the avenues, as segments
 uniform vec3 uHeadPos, uHeadDir;
 out vec4 o;
 void main() {
@@ -157,14 +188,20 @@ void main() {
   vec3 col; float wet = 0.; float glow = 0.;
   if (r < uRadius + 2. && abs(vH - uBase) < 0.05) {
     float h = uStreet * 0.5;
-    if (r < uPlaza) {
-      float ring = fract(r / 2.4), ang = atan(p.y, p.x);
-      col = vec3(0.66, 0.63, 0.58) * (0.9 + 0.1 * h21(vec2(floor(r / 2.4), floor(ang * r / 2.))));
+    int sq = -1;
+    for (int k = 0; k < 16; k++) { if (k >= uN) break; if (length(p - uSq[k].xyz) < uSq[k].w) { sq = k; break; } }
+    if (sq >= 0) {
+      // a square: rings of setts round its centre, a kerb of darker stone at its edge, a basin at the middle
+      vec3 rp = p - uSq[sq].xyz; float rr = length(rp), R = uSq[sq].w;
+      vec2 t = vec2(dot(rp, uF), dot(rp, uR)); float ang = atan(t.y, t.x);
+      float ring = fract(rr / 2.4);
+      col = vec3(0.66, 0.63, 0.58) * (0.9 + 0.1 * h21(vec2(floor(rr / 2.4), floor(ang * rr / 2.) + float(sq) * 7.)));
       if (ring < 0.04) col *= 0.75;
-      if (abs(r - uPlaza + 0.6) < 0.5) col = vec3(0.5, 0.48, 0.45);
+      if (abs(rr - R + 0.6) < 0.5) col = vec3(0.5, 0.48, 0.45);
+      if (rr < 3.2) { col = rr < 2.7 ? vec3(0.16, 0.3, 0.36) : vec3(0.55, 0.53, 0.5); wet = rr < 2.7 ? 0.8 : 0.; }
     } else {
       int i1 = 0, i2 = 0; float d1 = 1e9, d2 = 1e9;
-      for (int k = 0; k < 6; k++) { vec3 dd = p - uSeed[k]; float d = dot(dd, dd); if (d < d1) { d2 = d1; i2 = i1; d1 = d; i1 = k; } else if (d < d2) { d2 = d; i2 = k; } }
+      for (int k = 0; k < 16; k++) { if (k >= uN) break; vec3 dd = p - uSeed[k]; float d = dot(dd, dd); if (d < d1) { d2 = d1; i2 = i1; d1 = d; i1 = k; } else if (d < d2) { d2 = d; i2 = k; } }
       float sep = length(uSeed[i1] - uSeed[i2]);
       bool border = (d2 - d1) / (2. * sep) < h;
       vec3 q = (p - uSeed[i1]) * uRot[i1]; float P = uPitch[i1];
@@ -182,12 +219,20 @@ void main() {
           vec2 cr = ax == 0 ? dd.yz : ax == 1 ? dd.xz : dd.xy;
           float along = ax == 0 ? q.x : ax == 1 ? q.y : q.z, ga = ax == 0 ? f.x : ax == 1 ? f.y : f.z;
           float tn = min(ga, P - ga), rho = length(cr), m = max(cr.x, cr.y);
+          // how busy this road is: its line's grown weight (the line: district, axis, its two cross indices)
+          int a1 = (ax + 1) % 3, a2 = (ax + 2) % 3, S = uRoadS;
+          int n1 = int(floor((q[a1] - h) / P + 0.5)) + S, n2 = int(floor((q[a2] - h) / P + 0.5)) + S;
+          float wgt = (n1 >= 0 && n2 >= 0 && n1 <= 2 * S && n2 <= 2 * S) ? texelFetch(uRoads, ivec2(n1 * (2 * S + 1) + n2, i1 * 3 + ax), 0).r : 0.;
+          bool high = wgt >= uCut, inPl = abs(dot(uRot[i1][ax], uA)) < 0.5;   // markings only on a road lying along the slice
+          if (high) col = vec3(0.12, 0.12, 0.13) * (0.9 + 0.15 * n21(vXY * 3.1));     // the high street: newer, darker asphalt
           col *= 1. - 0.18 * smoothstep(0.9, 0.2, abs(rho - 1.8)) * smoothstep(0.35, 0.,  abs(abs(cr.x - cr.y) - 0.0));
-          if (rho < 0.14 && mod(along, 7.) < 4. && tn > 6.) col = vec3(0.86, 0.68, 0.2);
+          if (high) { if (inPl && abs(rho - 0.22) < 0.09 && tn > 6.) col = vec3(0.9, 0.72, 0.2); }     // a double centre line
+          else if (rho < 0.14 && mod(along, 7.) < 4. && tn > 6.) col = vec3(0.86, 0.68, 0.2);
+          if (high && inPl && m > 3.7 && m < 4.5 && tn > 5.5) col = vec3(0.42, 0.16, 0.13) * (0.9 + 0.1 * n21(vXY * 2.));   // the bus lane's red edge
           if (m > 4.55 && m < 4.72 && tn > 5.5) col = vec3(0.82);
           if (tn > 5.2 && tn < 5.65) col = vec3(0.86);
-          // street lamps at night: pools of light along the road
-          glow = uNight * exp(-pow(mod(along, 24.) - 12., 2.) / 26.) * 0.55;
+          // street lamps at night: pools of light along the road, closer and brighter on a high street
+          glow = high ? uNight * exp(-pow(mod(along, 14.) - 7., 2.) / 16.) * 0.8 : uNight * exp(-pow(mod(along, 24.) - 12., 2.) / 26.) * 0.55;
         }
         wet = 0.1;
       } else if (cnt == 1) {
@@ -199,6 +244,22 @@ void main() {
       } else {
         col = vec3(0.28, 0.42, 0.2) * (0.75 + 0.4 * n21(vXY * 0.7)) * (0.9 + 0.1 * n21(vXY * 7.));     // lawn
       }
+    }
+    // the avenues: asphalt along each, with a dashed centre and white edges, a verge of setts and a row of trees
+    float avd = 1e9, avt = 0.;
+    for (int k = 0; k < 32; k++) {
+      if (k >= uAvN) break;
+      vec3 ab = uAvB[k] - uAvA[k]; float L = length(ab), tt = clamp(dot(p - uAvA[k], ab) / (L * L), 0., 1.);
+      float dk = length(p - uAvA[k] - ab * tt); if (dk < avd) { avd = dk; avt = tt * L; }
+    }
+    if (avd < 4.3 && sq < 0) {
+      col = vec3(0.14, 0.14, 0.15) * (0.88 + 0.2 * n21(vXY * 3.1)); wet = 0.1;
+      if (avd < 0.14 && mod(avt, 9.) < 5.) col = vec3(0.88);
+      if (avd > 3.85 && avd < 4.0) col = vec3(0.82);
+      glow = uNight * exp(-pow(mod(avt, 16.) - 8., 2.) / 18.) * 0.9;
+    } else if (avd < 6.5 && sq < 0) {
+      col = vec3(0.55, 0.52, 0.47) * (0.9 + 0.1 * h21(floor(vXY / 0.7)));
+      if (avd > 5.) { float tr = mod(avt, 9.) - 4.5; if (tr * tr + pow(avd - 5.7, 2.) < 1.1) col = vec3(0.16, 0.28, 0.12) * (0.8 + 0.4 * n21(vXY * 4.)); }   // the trees' crowns, from above
     }
   } else {
     int m = int(vMat + 0.5);
@@ -307,6 +368,17 @@ export class Renderer {
     gl.bufferSubData(gl.ARRAY_BUFFER, 0, data); b.n = mesh.n;
   }
   setBuildings(mesh) { this.upload(this.bld, mesh, this.gl.STATIC_DRAW); }
+  /** The roads' grown weights (scene.js roadTexture) and the avenues (scene.js avenueSegments). */
+  setCity(roads, avenues) {
+    const gl = this.gl; this.roads = roads; this.avenues = avenues;
+    this.roadTex = gl.createTexture(); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.roadTex);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, roads.W, roads.H, 0, gl.RED, gl.UNSIGNED_BYTE, roads.data);
+    for (const [p, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, p, v);
+    gl.activeTexture(gl.TEXTURE0);
+    this.avA = new Float32Array(96); this.avB = new Float32Array(96);
+    avenues.slice(0, 32).forEach(([a, b], i) => { this.avA.set(a, i * 3); this.avB.set(b, i * 3); });
+  }
   setDynamic(mesh) { this.upload(this.dyn, mesh, this.gl.DYNAMIC_DRAW); }
   setGround(ter) {
     const gl = this.gl; gl.bindVertexArray(null);
@@ -336,8 +408,13 @@ export class Renderer {
     gl.uniform1i(gu.uShadow, 0); gl.uniformMatrix4fv(gu.uLVP, false, f.lvp);
     const C = f.city; gl.uniform3fv(gu.uA, C.A); gl.uniform3fv(gu.uF, C.F); gl.uniform3fv(gu.uR, C.R); gl.uniform1f(gu.uDa, C.da);
     gl.uniform3fv(gu.uSeed, C.seeds); gl.uniformMatrix3fv(gu.uRot, false, C.rots); gl.uniform1fv(gu.uPitch, C.pitch);
-    gl.uniform1f(gu.uRadius, C.radius); gl.uniform1f(gu.uPlaza, C.plaza); gl.uniform1f(gu.uStreet, C.street); gl.uniform1f(gu.uBase, C.base); gl.uniform1f(gu.uSea, C.sea);
+    gl.uniform4fv(gu.uSq, C.squares); gl.uniform1i(gu.uN, C.pitch.length); gl.uniform1f(gu.uRadius, C.radius); gl.uniform1f(gu.uStreet, C.street); gl.uniform1f(gu.uBase, C.base); gl.uniform1f(gu.uSea, C.sea);
     gl.uniform3fv(gu.uMatCol, C.matcol); gl.uniform3fv(gu.uHeadPos, f.head.pos); gl.uniform3fv(gu.uHeadDir, f.head.dir);
+    if (this.roadTex) {
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.roadTex); gl.activeTexture(gl.TEXTURE0);
+      gl.uniform1i(gu.uRoads, 1); gl.uniform1i(gu.uRoadS, this.roads.S); gl.uniform1f(gu.uCut, this.roads.cut);
+      gl.uniform3fv(gu.uAvA, this.avA); gl.uniform3fv(gu.uAvB, this.avB); gl.uniform1i(gu.uAvN, Math.min(32, this.avenues.length));
+    } else gl.uniform1i(gu.uAvN, 0);
     gl.bindVertexArray(this.gnd.vao); gl.drawElements(gl.TRIANGLES, this.gnd.n, gl.UNSIGNED_INT, 0);
     // buildings and cars
     gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); gl.frontFace(gl.CW);

@@ -52,8 +52,8 @@ BRUT⁴ adds a hard ceiling. A column under a 3D floor carries a bay **cube** of
 per bay rises eightfold while the section only halves. So 4D towers stop at 26 storeys of 3.6 m where 3D ones would
 go on. Both effects push the same way: **a 4D CBD is a broad plateau of mid-rise, not a spike.**
 
-Measured on seed 1: 3,845 buildings in a ball 320 m round, mean 215 m from the core. Laid flat at the same plot size
-and share, the same buildings would fill a disc 768 m round, mean 512 m. Tallest 26 storeys; 44 buildings of 20 or
+Measured on seed 1: 4,350 plots in a ball 320 m round, mean 218 m from the core. Laid flat at the same plot size,
+the same plots would fill a disc 774 m round, mean 516 m. Tallest 26 storeys; 44 buildings of 20 or
 more.
 
 **Scaling (Bettencourt 2013, not measured here).** In his model a city of N people spread over D dimensions of
@@ -72,6 +72,21 @@ This is the surprising one. A 4D city is more compact, but each doubling of its 
 superlinear bonus a 3D city's does, and its network economy is weaker. Mixing a population across three directions
 of ground costs more than across two. So 4D agglomeration is real but gentler: more centres of similar rank, and a
 less dominant core. §2 gives the same answer from geometry.
+
+**Measured on one model** (`lattice` in `core4.js`). The same growth (gravity trips, Dijkstra, Physarum at μ = 1.4)
+runs on a square grid and a cubic grid of N = 500 to 4000 crossings, nothing else changed:
+
+| | 2D ground | 3D ground |
+|---|---|---|
+| mean trip length | ∝ N^0.46 (theory ½) | ∝ N^0.34 (theory ⅓) |
+| detour of the grown network at N ≈ 4000 | 1.67× | 2.17× |
+| flux carried by the busiest 5% of roads | 78% | 86% |
+| length of the roads carrying 70% of vehicle-distance | ∝ N^0.61 | ∝ N^0.56 |
+
+The first row is Alonso's ball, confirmed. The rest says a grown 3D network concentrates harder and detours more:
+there are more parallel paths to abandon. The last row does **not** reproduce Bettencourt's 0.833 and 0.917. It
+measures a different thing (the trunk of a tree grown on a fixed lattice, not the road volume of a city that grows
+its own), and the honest reading is that his exponents are not what this model computes.
 
 ## 2. Centres: Kelvin's cell, and K = 7, 8, 15
 
@@ -97,6 +112,11 @@ squares, 2a out). That is the plan's district map. The core is a Kelvin cell abo
 near centres are second-order towns (old villages the city reached early). The 6 far ones are third-order.
 Rank-size follows: one core, 8 of the next rank, then 6.
 
+**The grids are aligned to the lattice.** The core's street grid is turned so that its 8 body diagonals point at
+the 8 near centres and its 6 axes at the 6 far ones. Each near centre's grid is the core's, turned about the line
+back to the core by its own angle, so one of its body diagonals points straight home. That is what lets §3's
+avenues run diagonally without bending.
+
 ## 3. Arterials: grown, not drawn, and a grid needs its diagonals more
 
 **A grid detours more in 3D.** On a square grid the trip along streets is |x| + |y| against the straight line.
@@ -114,12 +134,33 @@ toward (flux/mean)^μ, and the next round routes on the new costs.
 
 μ is the dial between grid and tree. On seed 1, the busiest 5% of roads carry:
 
-- 26% of the flux before the roads adapt;
-- **70%** once grown at μ = 1.4;
-- 60% at a sublinear μ = 0.5, which keeps parallel streets.
+- 29% of the flux before the roads adapt;
+- **74%** once grown at μ = 1.4;
+- 67% at a sublinear μ = 0.5, which keeps parallel streets.
 
-The top 12% of roads are the **high streets**, and they form one network from the core to 5 of the 8 near centres.
+(These are measured on the bare lattice, without the planned avenues below.)
+
+The top 12% of roads are the **high streets**, and they form one network from the core to 7 of the 8 near centres.
 A plot whose corner node sits on a high street is worth up to 30% more (`front`).
+
+**Avenues are planned, not grown.** Offered every one of the 1,704 body diagonals through the blocks at half a
+built road's conductance, Physarum takes **none**. Offered them free, it takes 21, and never three in a line. A
+diagonal saves a long trip only once it runs the length of the city, and no one segment is worth building until
+the others exist. So growth never starts one: it is a planner's act, Haussmann's, not the market's.
+
+So the plan lays them. Along each body diagonal of the core that points at a near centre, and back from that
+centre along its own, an avenue runs crossing to crossing, and a straight **tie** joins the two across the
+district border. The two octant plots a diagonal passes through are cleared, and the block's other plots are set
+back 3 m and stand free (`flank`). Crossings on an avenue get a fourth phase in their lights.
+
+On seed 1 the planner's 31 avenue segments are 1.2% of the road length and carry **29%** of the grown flux. The trip
+from the core to a near centre falls from 1.89× the straight line to **1.01×**; between any two crossings, from
+1.64× to 1.51×.
+
+**Cars drive what grew.** Each road's grown conductance, over the median and clamped to ¼–4, is its weight. Drivers
+choose an exit in proportion to it, and route at cost length/√weight. The heaviest roads are 34% of the length and
+now hold 51% of the cars' time, against 34% if exits were chosen evenly. The share of cars standing at lights is
+unchanged at 36%.
 
 ## 4. Land value: bid-rent from every centre at once
 
@@ -168,9 +209,13 @@ because they are about time, not space:
 Each style carries its own height cap, from how it is built: village and villa 3 storeys, medieval and georgian 5,
 haussmann 8, modern and glass 26.
 
-**The seed-1 city by style:** glass 745, haussmann 739, georgian 580, modern 348, medieval 271, village 177,
-villa 985. Mean land value is 0.35 under glass, 0.28 modern, 0.15 haussmann, 0.08 villa. Outside the old town, dear
-plots were last built in 1996 on average and cheap ones in 1925.
+On seed 1, with the avenues and squares in, 260 medieval buildings hold out on land worth 0.49. Mean land value is
+0.35 under glass, 0.28 modern, 0.16 haussmann, 0.09 villa. Outside the old town and the civic buildings, dear plots
+were last built in 1990 on average and cheap ones in 1929.
+
+**A square at every centre.** Each of the 15 centres keeps a ball of open ground, 22 m round at the core, 14 m at a
+near centre and 10 m at a far one. The plots in a ring round it, most of them, are **civic** (a town hall, a
+church, a library): listed since their town was founded, pale ashlar, never rebuilt. 98 on seed 1.
 
 ## 6. The can of paint
 
@@ -179,23 +224,32 @@ and whether it fronts a high street** (`cityBlocks` now carries `style`, `built`
 
 - **Massing by value** (done). Joined terraces (medieval, georgian, haussmann, and the dearest glass) close up their
   octants into one stepped block, as BRUT⁴'s tiers do. Modern stands free; villas sit in gardens.
-- **Palette by era** (to do). DRIVE already colours by style (`gl.js` `styleCol`). Next, each style gets its
-  materials: stone and slate for medieval, brick and stucco for georgian, cream ashlar and zinc for haussmann,
-  concrete for modern, glass and steel for glass. Weathering grows with 2026 − `built`.
-- **Ground floors by flux** (to do). `front` plots get shopfronts and lit ground floors, and their roads get the
-  arterial's paving: the high street reads before any sign does.
-- **Landmarks at centres.** Each centre is the peak of its own value hill. The core's plaza is a ball, and the
-  satellites are next (below).
+- **Palette by era** (done). Each style has its own family of materials (`gl.js` `styleCol`): buff-to-grey stone
+  for medieval; red, brown and yellow stock brick for georgian; cream ashlar for haussmann; white render for villas;
+  concrete for modern; blue, green or bronze glass; pale ashlar for civic. Roofs follow: clay tiles, slate, zinc,
+  gravel. Window bays differ by style too, and civic windows are tall and round-headed.
+- **Weathering by age** (done). Each building carries 2026 − `built`. Soot streaks run down from the sills and
+  grime gathers at street level in proportion, and old roofs darken.
+- **Ground floors by flux** (done). A `front` plot's ground floor is a shop: wide glazing, lit at night, a fascia
+  in the shop's colour with its name lettered in gold.
+- **The arterial's paving** (done). The ground reads each road's grown flux from a texture. A high street gets
+  darker asphalt, a double centre line, a red bus lane and lamps twice as close. The avenues get a dashed centre,
+  a setts verge and trees, and each square is setts round a basin.
+- **Far facades** are drawn as their average (wall and glazing in proportion) once a bay is under a few pixels,
+  so the window grid fades instead of aliasing.
 
-## 7. Next
+## 7. What the five steps found
 
-1. **Paint** (§6): style palettes and weathering in DRIVE's shader, shopfronts on `front`, arterial paving from
-   `grown`.
-2. **A square at every centre**: a small plaza ball at each of the 14, with the civic building facing it. This needs
-   DRIVE's plaza clip and ground shader to take a list of balls.
-3. **Diagonal avenues** (§3): a road through a district's grid along a body diagonal cuts the mean detour from 1.5.
-   It is the 4D Haussmann. The test is whether Physarum, offered diagonals, picks them.
-4. **Close the loop**: route the 600 cars by grown conductance as well as length, so traffic runs on the high streets
-   the city was planned around.
-5. **Measure 2D against 3D on one model**: `grow` on a 2D grid of the same population, giving Bettencourt's δ from
-   the flux itself rather than from his formula.
+1. **Paint** (§6). Done.
+2. **A square at every centre** (§5). Done: 15 squares, faced by civic buildings.
+3. **Diagonal avenues** (§3). Physarum never picks them; the plan lays them, and they carry 29% of the flux on 1.2%
+   of the road.
+4. **Traffic on the grown roads** (§3). Done: the heaviest third of the roads holds half the cars' time.
+5. **2D against 3D on one model** (§1). Alonso's exponents come out (0.46, 0.34); Bettencourt's do not, because the
+   quantity differs.
+
+## 8. Next
+
+- **A city that grows its own lattice**, so that network volume against N is the quantity Bettencourt meant.
+- **Avenues across far districts**, along the core's axes, where the grid's detour is worst.
+- **Buses on the bus lanes**, routed along the high streets.

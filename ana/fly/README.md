@@ -31,12 +31,15 @@ the other night.
   ground is 3D, so a **street is a sheet** (it must divide the ground, as a line divides a plane; a 1D road in 3D
   ground would divide nothing). A block is a cube fronting on six sheets, split into eight octant plots, each fronting
   on three. The planner minimises distance to the core, so the city is a **ball**: N plots fill radius ∝ N^⅓, where a
-  flat city's disc grows as N^½ (`cityStats`: here ~3,800 buildings, mean 215 m to the core; the same plots laid flat
-  would fill a disc 768 m round, mean 512 m). **The plan is CORE⁴'s** ([`CORE4.md`](CORE4.md), `js/core4.js`): the
+  flat city's disc grows as N^½ (`cityStats`: here 4,350 plots, mean 218 m to the core; the same plots laid flat
+  would fill a disc 774 m round, mean 516 m). **The plan is CORE⁴'s** ([`CORE4.md`](CORE4.md), `js/core4.js`): the
   districts are the core and its 14 neighbours on the body-centred cubic lattice (Kelvin's cell: 8 near centres, 6
   far), each its own turned grid and block size (40 m in the core, 48–72 m outside); the bisector between two is a
   sheet, so a street. Land value is bid-rent from every centre at once plus a premium on the high streets, which are
-  grown: Physarum on the road lattice under gravity demand (`grow`). Value decides whether a plot is built, how tall,
+  grown: Physarum on the road lattice under gravity demand (`grow`). The diagonal avenues are not grown (offered
+  them, Physarum takes none): the planner lays one from the core toward each near centre and back (`planned`), and they
+  carry 29% of the flux on 1.2% of the road. Each centre keeps a square faced by civic buildings, and cars choose roads
+  by grown conductance. Value decides whether a plot is built, how tall,
   and when it was rebuilt (the burgage cycle: medieval, georgian, haussmann, modern, glass, with the old town listed
   and a fringe belt of parks where the wall stood). Storeys are 3.6 m and height is capped at 26 storeys,
   both from BRUT⁴ (`kata/brut4`, `kata.mino.mobi/brut4/`): under a 3D floor a column carries eight times the load per
@@ -99,12 +102,14 @@ policy on these roads is in [`TRAFFIC.md`](TRAFFIC.md).
 `node ana/fly/test/traffic.selftest.mjs` (~22 s): every road in the open along its whole length, three axes, six ways
 out; the links make one city (every crossing reaches every other); five simulated minutes with no car inside the one ahead, every car on a road, no two cars from different axes in a
 crossing at once, no gridlock; the light cycle; determinism; `buildingAt` sees each car and not the lane beside it;
-a route to the farthest crossing driven on autopilot; two minutes at full throttle by hand, never into the car ahead.
+a route to the farthest crossing driven on autopilot; two minutes at full throttle by hand, never into the car ahead;
+drivers spending half their time on the heaviest third of the roads.
 
-`node ana/fly/test/core4.selftest.mjs` (~8 s): Kelvin's cell and Christaller's K = 7, 8, 15 in 3D; the transport
-principle's lattice at half spacing; a grid's detour 3/2 against 4/π; the 15 districts and their value peaks; the
-grown arterials (flux concentrating as roads adapt; the high streets reaching the near centres); the burgage cycle;
-the fringe belt; determinism.
+`node ana/fly/test/core4.selftest.mjs` (~14 s): Kelvin's cell and Christaller's K = 7, 8, 15 in 3D; the transport
+principle's lattice at half spacing; a grid's detour 3/2 against 4/π; one growth model on a 2D and a 3D grid (trip
+length as N^0.46 and N^0.34); the 15 districts and their value peaks; the grown arterials (flux concentrating as roads
+adapt; the high streets reaching the near centres); avenues planned, not grown; the burgage cycle; a square and civic
+buildings at every centre; the fringe belt; determinism.
 
 `node ana/fly/test/fly.selftest.mjs` (~6 s): the vendored morph is byte-identical; the tesseract map round-trips and
 the ground is continuous across its faces; the grids hold the noise; 14% sea; two cities, far apart, on level ground; the native
