@@ -708,7 +708,14 @@ for games, and this is a modelling programme with publications to come. The game
   120-node integral, ~0.2% high near a cold edge, so it could stop short of the root (a spurious "no chemical potential"
   at n_e ~ 10⁶⁶): it grows on the accurate one; (3) `mainseq.js` `integrate` treats an `electronPressure:` throw inside a
   trial step as a failed (non-finite) step, since Newton's trials reach n_e ~ 10³⁰⁶ at T ~ 10⁻²²⁰ K; any other error still
-  throws. The pre-audit code (27f7145cc) starts G 10⁻¹⁴ s 1.6 in minutes; so does this. The reading
+  throws. The pre-audit code (27f7145cc) starts G 10⁻¹⁴ s 1.6 in minutes; so does this.
+  **F02's sandbox trials (2026-12-05), lives at fixed central hydrogen against the v3 tracks:** G 10⁻¹⁴ s 1.6 +2.1% (Xc 0.5)
+  → +2.6% (0.1), L −2.5 to −3.2%; helium-3 stars G 10⁻¹⁴ s 1.75 +1.9 / +10.9 / +18.2% and G 10⁻¹⁷ s 1.85 +5.0 / +9.1 /
+  +15.9 / +23.2% at Xc 0.5 / 0.25 / 0.1 / 0.01, L −4 to −5%. Past the 2% bar everywhere, so **evolve4-30** (PI, 2026-12-05:
+  "Yes queue the ledoux") reruns all 61 4D Ledoux ladder stars, `tag=f02` (files `-eg-ld0.02-tf02`), 16 groups
+  (`final-ladder.mjs … tag=f02 noours`; ours untouched by F01/F02). The Schwarzschild column is not rerun (PI's call:
+  rerun as a second wave, or keep labelled as the old code). Gate 3's panel (Astra: five cases, grid / step / mixing
+  threshold varied independently) is not in it and needs a grid option first. The reading
   draft, status page and hub carry the notice; the audit sheet's "audit of 2026-12-03" section tracks each finding.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
