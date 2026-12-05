@@ -1,0 +1,33 @@
+{
+ "group": "ev30-10",
+ "status": [
+  {
+   "cmd": "node four/atom/tools/evolve.mjs four 1e-17 1.8 4 grav=1 ledoux=0.02 tag=f02",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 8864
+  },
+  {
+   "cmd": "node four/atom/tools/evolve.mjs four 1e-17 1.85 0.8297150574 grav=1 ledoux=0.02 tag=f02",
+   "code": null,
+   "signal": "SIGTERM",
+   "cut": true,
+   "seconds": 19800
+  },
+  {
+   "cmd": "node four/atom/tools/evolve.mjs four 1e-20 1.5152 1.7543876 grav=1 ledoux=0.02 tag=f02",
+   "code": null,
+   "signal": "SIGTERM",
+   "cut": true,
+   "seconds": 19800
+  },
+  {
+   "cmd": "node four/atom/tools/evolve.mjs four 1e-20 1.6 2.514575962 grav=1 ledoux=0.02 tag=f02",
+   "code": null,
+   "signal": "SIGTERM",
+   "cut": true,
+   "seconds": 19800
+  }
+ ]
+}
