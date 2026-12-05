@@ -16,6 +16,10 @@ export const EXTRA = {
   milnor: 'M IH1 L N ER0',
   perelman: 'P EH1 R AH0 L M AH0 N',
   homology: 'HH AH0 M AA1 L AH0 JH IY0',
+  trefoil: 'T R EH1 F OY2 L',
+  smoothings: 'S M UW1 DH IH0 NG Z',
+  unknot: 'AH1 N N AA2 T',
+  invariants: 'IH2 N V EH1 R IY0 AH0 N T S',
 };
 
 export const LECTURE = [
@@ -52,18 +56,33 @@ export const LECTURE = [
     { say: 'In four dimensions they meet in points that will not go away.', drive: ['kdim', 5, 4] },
     { say: 'Freedman got around this for shapes. For smoothness, Donaldson showed that four dimensions really is different.' },
   ],
-  [ // 7 Khovanov homology, computed live
+  [ // 7 Khovanov homology, computed from the drawing you see
     { say: 'To tell smooth spheres apart, you need an invariant: something that does not change however you draw the object.' },
-    { say: 'Khovanov homology turns a knot drawing into a table of numbers. This page computes it live.', click: '[data-k="3_1"]' },
-    { say: 'Add a twist to the drawing, and the computation doubles, yet the table stays exactly the same.', click: '#kink' },
-    { say: 'A version of this for four dimensional spaces is one of the two tools the new papers use.' },
+    { say: 'Here is a trefoil, as a tube in space. Khovanov homology turns its drawing into the table of numbers below.', click: '[data-k="3_1"]' },
+    { say: 'Turn it. From some angles the drawing has more crossings. The table is computed again from each new drawing, and it does not change.', drive: ['kyaw', 0, 2.4] },
+    { say: 'Add a twist, and the computation doubles, yet the table stays exactly the same.', click: '#kink' },
   ],
-  [ // 8 The December 2026 claim
+  [ // 8 The cube of resolutions
+    { say: 'Where does the table come from? Every crossing can be smoothed away in two ways.' },
+    { say: 'Switch one, and the strands rejoin into separate circles.', click: '[data-x="0"]' },
+    { say: 'Switch another.', click: '[data-x="1"]' },
+    { say: 'Three crossings give eight smoothings, the corners of a cube. The cube below shows each corner with its number of circles.', click: '[data-x="1"]' },
+    { say: 'Each circle carries two states, and the maps along the edges merge or split circles. The homology of that whole system is the table on the last slide.', click: '[data-x="0"]' },
+  ],
+  [ // 9 A knotted string comes undone in four dimensions
+    { say: 'Now the fourth dimension. Push the pale strand through the other one.', drive: ['kpush', 0, 0.7] },
+    { say: 'It stops. The strands touch, just as they would for us.' },
+    { say: 'Now lift the strand into the fourth direction. Its colour shows how far.', drive: ['klift', 0, 1] },
+    { say: 'Push it through. Up there, the strands miss each other completely.', drive: ['kpush', 0, 1] },
+    { say: 'Set it down. The crossing has changed, and the trefoil is a plain loop: its table is the table of an unknot.', drive: ['klift', 1, 0] },
+    { say: 'So in four dimensions every knotted string comes undone. What can be knotted there is a surface, and that is where these invariants reach.' },
+  ],
+  [ // 10 The December 2026 claim
     { say: 'On December fourth, the open A I math release added six papers claiming that the smooth Poincare conjecture fails in four dimensions.', text: 'On 4 December, the OpenAI math release added six papers claiming that the smooth Poincaré conjecture fails in four dimensions.' },
     { say: 'One route uses Khovanov homology, and the other uses monopoles. A Lean proof states the headline result.' },
     { say: 'The papers are model written and not yet reviewed, and this site has not run the proof. Until experts and a build agree, it is a claim.' },
   ],
-  [ // 9 Recall quiz
-    { say: "That's the lecture. Try the five questions from memory, and tap ask if anything was unclear." },
+  [ // 11 Recall quiz
+    { say: "That's the lecture. Try the six questions from memory, and tap ask if anything was unclear." },
   ],
 ];

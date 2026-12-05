@@ -663,16 +663,19 @@ chatbot. The Riemann deck was the first; the shell was pulled out of it on
 ## `/exotic/` (family 381): spheres in higher dimensions, and the exotic four-sphere claim
 
 ```bash
-node proofs/exotic/exotic.selftest.mjs                 # ~1 s, 198 checks
+node proofs/exotic/exotic.selftest.mjs                 # ~2 s, 273 checks
 node proofs/deck/build-narration.mjs proofs/exotic     # after editing lecture.js
 node proofs/exotic/build-context.mjs                   # after editing a slide, or a rebuild of data.js
 ```
 
-A nine-slide deck built when the owner asked to "learn about hyper spheres"
+An eleven-slide deck built when the owner asked to "learn about hyper spheres"
 (2026-12-05). The ladder: ball volumes peaking at n = 5, slicing S³,
 stereographic projection, homeomorphic versus diffeomorphic (x³), Milnor's
 28 seven-spheres, why dimension four is special (general position and the
-Whitney trick), Khovanov homology computed live, then the claim and a quiz.
+Whitney trick), Khovanov homology computed from a knot you can turn, the cube
+of resolutions, a trefoil untied through the fourth dimension, then the claim
+and a quiz. Slides 7–9 were made "more visceral" on the owner's ask, after
+CAD⁴'s knot assemblies (`kata/cad4`, "a knot that isn't" / "a knot that is").
 
 - **The engine is `exotic.js`.** `khovanov(pd)` computes Khovanov homology over
   𝔽₂ from a Knot Atlas planar-diagram code. It builds the full cube of
@@ -690,11 +693,32 @@ Whitney trick), Khovanov homology computed live, then the claim and a quiz.
   the table unchanged. It also checks that 𝔽₂ rank is 2·det for these thin
   knots. The left trefoil's table is (0,−1), (0,−3), (−2,−5), (−2,−7), (−3,−7),
   (−3,−9).
+- **The knot figures come from `knot3d.js` (no DOM) and `tube.js` (canvas).**
+  Each knot is a closed curve (`CURVES`; 5₂ and 6₁ are built as twist knots, a
+  helix of m half-twists plus a clasp, through a Catmull–Rom spline). `diagram()`
+  reads a planar-diagram code off any view: crossings of the shadow, the nearer
+  strand on top, legs ordered counterclockwise from the incoming under-strand. So
+  the table on slide 7 is computed from the drawing on screen, and turning the
+  knot recomputes it (live up to 10 crossings; 12 take ~2 s). `smoothing()` draws
+  one corner of the cube with the engine's own pairing (legs 0–1/2–3 for a
+  0-smoothing). `curlIn()` draws a twist flat to the view, trying spots until it
+  adds exactly one crossing. `moved()` is CAD⁴'s move: a Gaussian bump of the
+  strand at the crossing nearest in depth lifts into w and pushes along the line
+  of sight to the far side; the page walks slider changes in small steps and
+  stops where the 4D clearance falls below the tube's diameter (0.1), as CAD⁴'s
+  ▶ run does. `tube.js` paints segments back to front with a backdrop-coloured
+  outline, so the over/under gaps come from the drawing itself.
+- **The selftest holds the figures to the engine.** Every curve's default view
+  shows its minimal crossing count and the Knot Atlas table (chirality
+  included: `MIRROR`); five other views and a drawn twist give the same table;
+  every drawn smoothing of 3₁, 4₁ and 5₂ has the engine's circle count; and the
+  4D move touches with no lift, clears by >0.3 when lifted, and leaves the
+  unknot's table.
 - **`THETA`** is the standard table of |Θₙ| for n ≤ 20, with n = 4 left as
   `null`. `bP(k)` computes the Kervaire–Milnor order from exact Bernoulli
   numbers (28, 992, 8128, 261632). The selftest checks that it divides the
   table's entries.
-- **Slide 8 is the claim, and it stays "unverified".** It quotes the
+- **Slide 10 is the claim, and it stays "unverified".** It quotes the
   comparator statement (`¬ SmoothConjectureFor 4`, standard axioms only) and
   reads the paper count from `../data.js`. Its notes give the history of
   candidate spheres later shown standard: Cappell–Shaneson (Akbulut 2010,

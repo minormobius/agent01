@@ -61,6 +61,45 @@ ok(map(X.khovanov(X.KNOTS['3_1'].pd)) !== map(X.khovanov([])), 'the trefoil is n
 // mirror: the left trefoil's table sits at negative degrees
 ok([...X.khovanov(X.KNOTS['3_1'].pd).keys()].every((k) => +k.split(',')[1] < 0), 'the left-handed trefoil lives in negative quantum degrees');
 
+// ---- knots as curves (knot3d.js): the drawing on screen is the code the table is computed from
+{
+  const K = await import('./knot3d.js');
+  const rank = (m) => [...m.values()].reduce((a, b) => a + b, 0);
+  const views = [[0.4, 0.3], [1.2, -0.5], [2.5, 0.9], [4.0, 0.2], [5.1, -1.1]];
+  for (const id of Object.keys(K.CURVES)) {
+    const want = map(X.khovanov(X.KNOTS[id].pd)), P = K.sample(id, 360);
+    const D0 = K.diagram(K.view(P, ...K.VIEW[id]));
+    ok(D0.pd.length === X.KNOTS[id].pd.length, `${id}: its default view shows the minimal ${X.KNOTS[id].pd.length} crossings (${D0.pd.length})`);
+    ok(map(X.khovanov(D0.pd)) === want, `${id}: the code read off the curve gives the Knot Atlas table (chirality included)`);
+    let tried = 0;
+    for (const v of views) { const D = K.diagram(K.view(P, ...v)); if (D.pd.length > 9) continue; tried++; ok(map(X.khovanov(D.pd)) === want, `${id}: turned to ${v}, its ${D.pd.length}-crossing drawing gives the same table`); }
+    ok(tried >= 2 || id === 'unknot', `${id}: at least two other views were computable (${tried})`);
+    const C = K.curlIn(P, ...K.VIEW[id]), DC = K.diagram(K.view(C, ...K.VIEW[id]));
+    ok(DC.pd.length === D0.pd.length + 1 && map(X.khovanov(DC.pd)) === want, `${id}: a drawn twist adds one crossing and leaves the table unchanged (${DC.pd.length})`);
+  }
+  for (const id of ['3_1', '4_1', '5_2']) {
+    const V = K.view(K.sample(id, 360), ...K.VIEW[id]), D = K.diagram(V), n = D.pd.length, N = 2 * n; let agree = 0;
+    for (let s = 0; s < 1 << n; s++) {
+      const par = Array.from({ length: N + 1 }, (_, x) => x), f = (x) => (par[x] === x ? x : (par[x] = f(par[x])));
+      D.pd.forEach(([i, j, k, l], c) => { if ((s >> c) & 1) { par[f(i)] = f(l); par[f(j)] = f(k); } else { par[f(i)] = f(j); par[f(k)] = f(l); } });
+      const want = new Set(Array.from({ length: N }, (_, e) => f(e + 1))).size, S = K.smoothing(V, D, s);
+      if (S.count === want && S.bridges.length === 2 * n && Object.keys(S.edges).length === N) agree++;
+    }
+    ok(agree === 1 << n, `${id}: every one of the ${1 << n} drawn smoothings has the engine's circle count (${agree})`);
+  }
+  // the 4D move (as in CAD⁴'s "a knot that isn't")
+  const site = K.moveSite('3_1'), TOUCH = 0.1, c = (l, p) => K.clearance(K.moved('3_1', site, l, p, 360, 0.5), site);
+  const steps = Array.from({ length: 41 }, (_, i) => i / 40);
+  ok(c(0, 0) > 3 * TOUCH, `the strands start well apart (${c(0, 0).toFixed(3)})`);
+  ok(Math.min(...steps.map((p) => c(0, p))) < TOUCH, `pushed with no lift, the strands touch (${Math.min(...steps.map((p) => c(0, p))).toFixed(3)})`);
+  ok(Math.min(...steps.map((p) => c(1, p))) > 3 * TOUCH, `lifted into w, they never come close (${Math.min(...steps.map((p) => c(1, p))).toFixed(3)})`);
+  ok(steps.every((p) => c(1, p) >= c(0, p) - 1e-9), 'lifting never brings them closer');
+  const shadow = (l, p) => X.khovanov(K.diagram(K.view(K.moved('3_1', site, l, p, 360, 0.5), ...K.VIEW['3_1'])).pd);
+  ok(map(shadow(0, 0)) === map(X.khovanov(X.KNOTS['3_1'].pd)), 'before the move: the trefoil');
+  ok(rank(shadow(0, 1)) === 2 && map(shadow(0, 1)) === map(X.khovanov([])), 'after lift, push and set down: the unknot');
+  ok(c(0, 1) > 3 * TOUCH, `set down after the push, the strands are apart again (${c(0, 1).toFixed(3)})`);
+}
+
 // ---- the deck: narration and context current, a script for every slide, headings that name their sections
 {
   const { spawnSync } = await import('node:child_process');

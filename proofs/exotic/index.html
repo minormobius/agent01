@@ -6,20 +6,24 @@
 <title>exotic — spheres, and the strangeness of four dimensions</title>
 <link rel="icon" href="data:,">
 <meta name="theme-color" content="#2a78d6">
-<meta name="description" content="Hyperspheres in nine phone-sized slides, each a live widget: ball volumes that peak in dimension five, slicing and projecting spheres, homeomorphic versus diffeomorphic, Milnor's 28 seven-spheres, why dimension four is special, and Khovanov homology computed live. Then the December 2026 claim that the smooth four-dimensional Poincaré conjecture is false (family 381 of the openai/math release): what it says, and what is and isn't checked.">
+<meta name="description" content="Hyperspheres in eleven phone-sized slides, each a live widget: ball volumes that peak in dimension five, slicing and projecting spheres, homeomorphic versus diffeomorphic, Milnor's 28 seven-spheres, why dimension four is special, Khovanov homology computed from a knot you can turn, the cube of resolutions, and a trefoil untied through the fourth dimension. Then the December 2026 claim that the smooth four-dimensional Poincaré conjecture is false (family 381 of the openai/math release): what it says, and what is and isn't checked.">
 <link rel="stylesheet" href="../deck/deck.css">
 <style>
 .fig { flex: 0 0 auto; height: 34%; padding: 0 0.6rem; }
 .fig svg { width: 100%; height: 100%; display: block; }
 .fig svg text { font-family: var(--mono); fill: var(--muted); }
 .kb { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.fig.tube { height: 36%; padding: 0; }
+.w .read b.sm { font-size: 0.85rem; }
 .lean { font-family: var(--mono); font-size: 0.62rem; background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 0.45rem; margin: 0.3rem 0.8rem; white-space: pre-wrap; color: var(--fg); }
 </style>
 </head>
 <body>
 <script type="module">
 import * as X from './exotic.js';
-import { css, frame, path, axes, cursor } from '../deck/kit.js';
+import { css, frame, path, axes, cursor, noSelect } from '../deck/kit.js';
+import * as K from './knot3d.js';
+import { turnable, drawResolution, mixCss } from './tube.js';
 import { runDeck, $, esc, knob, W } from '../deck/deck.js';
 import { LECTURE } from './lecture.js';
 import { DUR, LEXICON } from './narration.js';
@@ -201,37 +205,165 @@ const SLIDES = [
   },
 },
 {
-  ch: 'detecting', t: 'Khovanov homology, computed live',
-  cap: 'Khovanov homology turns a knot diagram into a table of numbers that doesn\'t depend on how the knot is drawn. Its graded Euler characteristic is the Jones polynomial. A version of it for 4-manifolds is one of the two tools the 2026 papers use to detect exotic spheres.',
+  ch: 'detecting', t: 'Khovanov homology, computed from the drawing you see',
+  cap: 'Khovanov homology turns a knot diagram into a table of numbers that doesn\'t depend on how the knot is drawn. Turn the knot and the drawing changes; the table is computed again from the new drawing and comes out the same.',
   pred: { q: 'Add a twist (a Reidemeister I move) to a knot\'s diagram. Does its Khovanov table change?', opts: ['yes', 'no'], a: 1, why: 'No. Khovanov homology is an invariant: the extra crossing doubles the size of the computation, and every new piece cancels. Try it.' },
-  do: 'Pick a knot, add a twist, and check that the table stays the same.',
-  notes: `<h3>The cube of resolutions, over 𝔽₂</h3><p>Each crossing of a diagram can be smoothed in two ways. For n crossings that gives 2ⁿ collections of circles, the "cube of resolutions". Each circle carries a two-dimensional space, neighbouring corners of the cube are joined by merge and split maps, and the homology of the resulting complex is Khovanov homology. This page computes it from the knot's planar-diagram code over the two-element field 𝔽₂, exactly, every time you choose a knot. A dot at (h, q) means a class in homological degree h and quantum degree q.</p><h3>Checks this page runs</h3><p>The selftest confirms three things. The Euler characteristic, Σ (−1)<sup>h</sup> q<sup>j</sup> rank, equals (q + q⁻¹)·V(q²), where the Jones polynomial V comes from a separate Kauffman-bracket computation. The Jones polynomials match the Knot Atlas. And adding a twist of either sign on any edge leaves the whole table unchanged. Over 𝔽₂ these thin knots have total rank twice their determinant.</p><h3>From knots to 4-manifolds</h3><p>Khovanov (2000) built the theory. Kronheimer and Mrowka (2011) showed it detects the unknot, and Rasmussen extracted from it an invariant with consequences for smooth 4-dimensional topology. Morrison, Walker and Wedrich extended it to 4-manifolds as "skein lasagna modules", and in 2024 Ren and Willis used those to tell apart exotic pairs of 4-manifolds. The first 2026 paper claims a rational skein lasagna computation that distinguishes homotopy 4-spheres from S⁴. That computation is far beyond what this page does.</p>`,
+  do: 'Turn a knot until its drawing has extra crossings, or add a twist, and check that the table stays the same.',
+  notes: `<h3>The drawing is read off the tube</h3><p>Each knot is a closed curve in space, sampled at a few hundred points. From whatever direction you have turned it to, the page finds where its shadow crosses itself and which strand is nearer to you, numbers the arcs between crossings, and writes the planar-diagram code. Khovanov homology is computed from that code, over the two-element field 𝔽₂, exactly. A dot at (h, q) means a class in homological degree h and quantum degree q. Past ten crossings the page stops computing live (each crossing doubles the work) and asks you to turn back.</p><h3>Checks this page runs</h3><p>The selftest reads each curve's diagram from several directions and requires the same table as the Knot Atlas code. The Euler characteristic, Σ (−1)<sup>h</sup> q<sup>j</sup> rank, equals (q + q⁻¹)·V(q²), where the Jones polynomial V comes from a separate Kauffman-bracket computation. A twist of either sign on any edge leaves the table unchanged. Over 𝔽₂ these thin knots have total rank twice their determinant.</p><h3>From knots to 4-manifolds</h3><p>Khovanov (2000) built the theory. Kronheimer and Mrowka (2011) showed it detects the unknot, and Rasmussen extracted from it an invariant with consequences for smooth 4-dimensional topology (two slides on). Morrison, Walker and Wedrich extended it to 4-manifolds as "skein lasagna modules", and in 2024 Ren and Willis used those to tell apart exotic pairs of 4-manifolds. The first 2026 paper claims a rational skein lasagna computation that distinguishes homotopy 4-spheres from S⁴. That computation is far beyond what this page does.</p>`,
   mount(el, ctx) {
     const ids = Object.keys(X.KNOTS);
-    el.innerHTML = W(`<div class="ctl"><div class="kb">${ids.map((id) => `<button class="b" data-k="${id}">${esc(X.KNOTS[id].name)}</button>`).join('')}<button class="b" id="kink">+ twist</button></div></div><div class="read"><div><b id="r1"></b><span>Jones polynomial V(t)</span></div><div><b id="r2"></b><span>total rank over 𝔽₂</span></div></div><div class="plot"><svg id="p"></svg></div>`);
-    let knot = '3_1', kink = false;
-    const draw = () => {
-      const pd = kink ? X.addKink(X.KNOTS[knot].pd.length ? X.KNOTS[knot].pd : [[1, 1, 2, 2]], 1, 1) : X.KNOTS[knot].pd;
-      const kh = X.khovanov(pd), V = X.jones(pd);
-      const pts = [...kh].map(([key, r]) => { const [h, q] = key.split(',').map(Number); return [h, q, `rank ${r} at h = ${h}, q = ${q}`]; }).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    el.innerHTML = W(`<div class="ctl"><div class="kb">${ids.map((id) => `<button class="b" data-k="${id}" title="${esc(X.KNOTS[id].name)}">${id === 'unknot' ? 'unknot' : id.replace('_', '').replace(/(\d)(\d)$/, (m, a, b) => a + '₀₁₂₃₄₅₆₇₈₉'[b])}</button>`).join('')}<button class="b" id="kink">+ twist</button></div>${knob('kyaw', 'turn', 0, 6.28, 0.02, 0)}</div><div class="fig tube" style="height:30%"><canvas id="kc" aria-label="the knot as a tube; drag to turn it"></canvas></div><div class="read"><div><b id="r0"></b><span>crossings</span></div><div><b id="r2"></b><span>rank over 𝔽₂</span></div><div><b id="r1" class="sm"></b><span id="r3">Jones polynomial V(t)</span></div></div><div class="plot"><svg id="p"></svg></div>`);
+    let knot = '3_1', kink = false, P = null, D = null, kh = null, timer = 0;
+    const cache = new Map(), LIVE = 10;
+    const view = turnable($('kc'), { yaw: 0, pitch: 0, onTurn: () => { $('kyaw').value = ((view.yaw % 6.28) + 6.28) % 6.28; picture(); }, onTurnEnd: table });
+    function curve() {
+      P = K.sample(knot, 360);
+      if (kink) P = K.curlIn(P, ...K.VIEW[knot]);
+      view.set(...K.VIEW[knot]); $('kyaw').value = K.VIEW[knot][0];
+    }
+    function picture() {
+      const V = K.view(P, view.yaw, view.pitch); D = K.diagram(V);
+      view.draw(V, { width: knot === '5_2' || knot === '6_1' ? 0.07 : 0.1 });
+      $('r0').textContent = D.pd.length;
+      $('kyawo').textContent = '';
+    }
+    function table() {
+      const n = D.pd.length, key = JSON.stringify(D.pd);
+      if (n > LIVE) { $('r2').textContent = '—'; $('r1').textContent = `${n} crossings: too many to compute live; turn back`; return; }
+      const t = cache.get(key) || { kh: X.khovanov(D.pd), V: X.jones(D.pd) }; cache.set(key, t); kh = t.kh;
+      const pts = [...kh].map(([k, r]) => { const [h, q] = k.split(',').map(Number); return [h, q, `rank ${r} at h = ${h}, q = ${q}`]; }).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
       const hs = pts.map((p) => p[0]), qs = pts.map((p) => p[1]);
       const f = frame($('p'), { x: [Math.min(-1, ...hs) - 0.6, Math.max(1, ...hs) + 0.6], y: [Math.min(...qs) - 1.5, Math.max(...qs) + 1.5] });
       const hx = []; for (let h = Math.min(-1, ...hs); h <= Math.max(1, ...hs); h++) hx.push([h, h]);
-      const qy = [...new Set(qs)].map((q) => [q, q]);
-      let g = axes(f, hx, qy, 'h', 'q');
+      let g = axes(f, hx, [...new Set(qs)].map((q) => [q, q]), 'h', 'q');
       for (const [h, q] of pts) g += `<circle cx="${f.X(h)}" cy="${f.Y(q)}" r="7" fill="${css('--accent')}"/><text x="${f.X(h)}" y="${f.Y(q) + 3.5}" font-size="9" text-anchor="middle" style="fill:${css('--bg')}">${kh.get(h + ',' + q)}</text>`;
       $('p').innerHTML = g;
       cursor($('p'), f, [{ name: 'Khovanov', color: css('--accent'), pts }], { snap: 'xy', head: (p) => `h = ${p[0]}, q = ${p[1]}` });
-      $('r1').textContent = X.polyString(V);
-      $('r2').textContent = [...kh.values()].reduce((a, b) => a + b, 0) + (kink ? ` · ${pd.length} crossings with the twist` : ` · ${pd.length} crossings`);
-      el.querySelectorAll('[data-k]').forEach((b) => b.classList.toggle('on', b.dataset.k === knot));
-      $('kink').classList.toggle('on', kink);
-      if (kink && knot !== 'unknot' && ctx.state.khBefore === knot) ctx.done();
-    };
-    el.querySelectorAll('[data-k]').forEach((b) => b.onclick = () => { knot = b.dataset.k; kink = false; ctx.state.khBefore = knot; draw(); });
-    $('kink').onclick = () => { kink = !kink; draw(); };
-    ctx.state.khBefore = knot;
-    draw(); return { resize: draw };
+      $('r1').textContent = X.polyString(t.V); $('r3').textContent = `Jones V(t) of the ${X.KNOTS[knot].name}`;
+      $('r2').textContent = [...kh.values()].reduce((a, b) => a + b, 0);
+      if (knot !== 'unknot' && n > X.KNOTS[knot].pd.length) ctx.done();
+    }
+    const all = () => { picture(); table(); el.querySelectorAll('[data-k]').forEach((b) => b.classList.toggle('on', b.dataset.k === knot)); $('kink').classList.toggle('on', kink); };
+    el.querySelectorAll('[data-k]').forEach((b) => b.onclick = () => { knot = b.dataset.k; kink = false; curve(); all(); });
+    $('kink').onclick = () => { kink = !kink; curve(); all(); };
+    $('kyaw').oninput = () => { view.set(+$('kyaw').value, view.pitch); picture(); clearTimeout(timer); timer = setTimeout(table, 160); };
+    curve(); all();
+    return { resize: all };
+  },
+},
+{
+  ch: 'detecting', t: 'The cube of resolutions: every way to smooth the crossings',
+  cap: 'Each crossing can be smoothed away in two ways, and the strands rejoin into separate circles. A knot with n crossings has 2ⁿ smoothings, the corners of a cube; Khovanov homology is built from the circles at every corner.',
+  pred: { q: 'The trefoil has three crossings. How many smoothings does it have?', opts: ['3', '6', '8'], a: 2, why: 'Eight: two choices at each of three crossings, 2 × 2 × 2. Each is a corner of a cube, and neighbouring corners differ at one crossing.' },
+  do: 'Switch crossings one at a time until every crossing has its 1-smoothing.',
+  notes: `<h3>Two smoothings of a crossing</h3><p>Cut a crossing out and there are two ways to reconnect its four ends without crossing: the 0-smoothing and the 1-smoothing. Which is which depends on which strand was on top, so the choice remembers the knot. Do it at every crossing and the diagram falls apart into circles. The picture is drawn from the same code the table is computed from, so its circle count is the engine's count for that corner.</p><h3>From circles to the table</h3><p>Each circle carries a two-dimensional space, spanned by 1 and x. A corner with c circles carries the tensor product, of dimension 2ᶜ. Along each edge of the cube one crossing changes from 0 to 1, which either merges two circles into one or splits one into two, and Khovanov's merge and split maps go along those edges. Adding up the maps with signs gives a chain complex: homological degree is the number of 1-smoothings, shifted by the number of negative crossings. Its homology is the table on the previous slide.</p><h3>Invariance: the extra half of the cube cancels</h3><p>Adding a twist doubles the cube. Bar-Natan's proof that the homology is unchanged shows that the new half cancels against part of the old, step by step, for each of the three Reidemeister moves.</p>`,
+  mount(el, ctx) {
+    el.innerHTML = W(`<div class="ctl"><div class="kb"><button class="b" data-c="3_1">trefoil</button><button class="b" data-c="4_1">figure-eight</button><span id="xs" class="kb"></span></div></div><div class="fig tube"><canvas id="rc" aria-label="one smoothing of the knot; tap a crossing to switch it"></canvas></div><div class="read"><div><b id="r0"></b><span>smoothing at each crossing</span></div><div><b id="r1"></b><span>circles</span></div><div><b id="r2"></b><span>1-smoothings (column)</span></div></div><div class="plot"><svg id="p"></svg></div>`);
+    let knot = '3_1', state = 0, V, D, n, order = [];
+    const pal = () => ['--accent', '--claim', '--good', '--muted', '--bad', '--faint'].map(css);
+    const pop = (v) => { let c = 0; while (v) { c += v & 1; v >>= 1; } return c; };
+    const bits = (v) => Array.from({ length: n }, (_, c) => (v >> c) & 1).join('');
+    const label = (c) => 'abcdef'[c];
+    function setKnot(id) {
+      knot = id; state = 0;
+      V = K.view(K.sample(knot, 360), ...K.VIEW[knot]); D = K.diagram(V); n = D.pd.length;
+      order = Array.from({ length: 1 << n }, (_, v) => v).sort((a, b) => pop(a) - pop(b) || a - b);
+      $('xs').innerHTML = D.crossings.map((_, c) => `<button class="b" data-x="${c}">${label(c)}</button>`).join('');
+      el.querySelectorAll('[data-x]').forEach((b) => b.onclick = () => flip(+b.dataset.x));
+      el.querySelectorAll('[data-c]').forEach((b) => b.classList.toggle('on', b.dataset.c === knot));
+    }
+    function flip(c) { state ^= 1 << c; draw(); }
+    let geo = null;
+    function draw() {
+      const S = K.smoothing(V, D, state);
+      geo = drawResolution($('rc'), S, D.crossings.map((c, i) => ({ x: c.x, y: c.y, label: label(i) })), pal());
+      el.querySelectorAll('[data-x]').forEach((b) => b.classList.toggle('on', (state >> +b.dataset.x) & 1));
+      $('r0').textContent = bits(state); $('r1').textContent = S.count; $('r2').textContent = pop(state);
+      // the cube: corners in columns by number of 1-smoothings, edges between corners one crossing apart
+      const col = new Map(); for (const v of order) { const r = pop(v); if (!col.has(r)) col.set(r, []); col.get(r).push(v); }
+      const at = new Map(); for (const [r, vs] of col) vs.forEach((v, j) => at.set(v, [r, j - (vs.length - 1) / 2]));
+      const counts = new Map(order.map((v) => [v, K.smoothing(V, D, v).count]));
+      const ymax = Math.max(...[...col.values()].map((vs) => (vs.length - 1) / 2)) + 0.7;
+      const f = frame($('p'), { x: [-0.5, n + 0.5], y: [-ymax, ymax], pad: { l: 14 } });
+      let g = axes(f, Array.from({ length: n + 1 }, (_, r) => [r, r]), [], '1-smoothings', '');
+      for (const v of order) for (let c = 0; c < n; c++) if (!((v >> c) & 1)) {
+        const w = v | (1 << c), [x0, y0] = at.get(v), [x1, y1] = at.get(w), merge = counts.get(w) < counts.get(v);
+        g += `<line x1="${f.X(x0)}" y1="${f.Y(y0)}" x2="${f.X(x1)}" y2="${f.Y(y1)}" stroke="${css(merge ? '--accent' : '--claim')}" stroke-opacity="0.45" stroke-width="1.5"/>`;
+      }
+      for (const v of order) { const [x, y] = at.get(v); g += `<circle cx="${f.X(x)}" cy="${f.Y(y)}" r="${v === state ? 10 : 8}" fill="${v === state ? css('--fg') : css('--panel')}" stroke="${css('--fg')}" stroke-width="1"/><text x="${f.X(x)}" y="${f.Y(y) + 3.5}" font-size="9" text-anchor="middle" style="fill:${v === state ? css('--bg') : css('--fg')}">${counts.get(v)}</text>`; }
+      g += `<text x="${f.W - 6}" y="${f.pad.t + 9}" font-size="9" text-anchor="end" style="fill:${css('--accent')}">merge</text><text x="${f.W - 6}" y="${f.pad.t + 21}" font-size="9" text-anchor="end" style="fill:${css('--claim')}">split</text>`;
+      $('p').innerHTML = g;
+      const pts = order.map((v) => [...at.get(v), `${bits(v)}: ${counts.get(v)} circle${counts.get(v) > 1 ? 's' : ''}`]);
+      cursor($('p'), f, [{ name: 'corner', color: css('--fg'), pts }], { snap: 'xy', head: (p) => `${p[0]} of ${n} crossings 1-smoothed` });
+      if (state === (1 << n) - 1) ctx.done();
+    }
+    // choosing a corner on the cube shows its circles
+    const pickFromCursor = () => setTimeout(() => { const st = $('p').__cur; if (st && st.i != null && order[st.i] !== undefined && order[st.i] !== state) { state = order[st.i]; draw(); } }, 0);
+    $('p').addEventListener('pointerup', pickFromCursor); $('p').addEventListener('keyup', (e) => { if (e.key.startsWith('Arrow') || e.key === 'Home' || e.key === 'End') pickFromCursor(); });
+    // a tap near a crossing in the picture switches it
+    $('rc').style.touchAction = 'manipulation'; noSelect($('rc'));
+    $('rc').addEventListener('click', (e) => {
+      if (!geo) return; const r = $('rc').getBoundingClientRect(), x = (e.clientX - r.left - geo.cx) / geo.scale, y = -(e.clientY - r.top - geo.cy) / geo.scale;
+      let best = -1, bd = 0.18; D.crossings.forEach((c, i) => { const d = Math.hypot(c.x - x, c.y - y); if (d < bd) { bd = d; best = i; } });
+      if (best >= 0) flip(best);
+    });
+    el.querySelectorAll('[data-c]').forEach((b) => b.onclick = () => { setKnot(b.dataset.c); draw(); });
+    setKnot('3_1'); draw();
+    return { resize: draw };
+  },
+},
+{
+  ch: 'detecting', t: 'A knotted string comes undone in four dimensions',
+  cap: 'In four dimensions a strand can be lifted into the extra direction, carried past another, and set down without touching it, so every knotted loop comes undone. What can be knotted in four dimensions is a surface, and that is where Khovanov homology reaches.',
+  pred: { q: 'Can a knotted loop of string always be untied without cutting it, if it may move in four dimensions?', opts: ['yes', 'no'], a: 0, why: 'Yes. Two curves in 4-space generically miss each other (1 + 1 − 4 < 0, slide 6), so one strand can pass the other. Try it: lift, push, set down.' },
+  do: 'Lift the pale strand into the fourth direction, push it through, and set it down.',
+  notes: `<h3>The move</h3><p>The trefoil sits in our three dimensions, at w = 0. One strand of a crossing is lifted into w, the direction you can't see (the tube's colour shows how far). Pushing changes its height z until it lies on the other side of the strand beneath, and then it is set down. With no lift the two strands would have to pass through each other, and the push stops where they touch. With the lift they never come close: the chart shows their closest approach in four dimensions along the push, with no lift and with full lift. After the move the crossing has changed, and the shadow's Khovanov table (rank 2) is the unknot's. This is CAD⁴'s assembly <a href="https://kata.mino.mobi/cad4/#knot" target="_blank" rel="noopener">"a knot that isn't"</a>, where the same move runs in a 4D solid modeller; <a href="https://kata.mino.mobi/cad4/#tubeknot" target="_blank" rel="noopener">"a knot that is"</a> revolves the trefoil into a tube, and that one stays knotted.</p><h3>Knots in four dimensions are surfaces</h3><p>Counting dimensions says why. Two curves in 4-space generically miss (1 + 1 − 4 &lt; 0), so a loop can always be untangled. Two surfaces generically meet in points (2 + 2 − 4 = 0), so a 2-sphere in 4-space can be knotted. Artin built the first examples in 1925 by spinning a knotted arc around a plane: the spun trefoil is a knotted 2-sphere. One of the 2026 papers claims a smoothly knotted 2-sphere in the standard S⁴ whose complement has infinite cyclic fundamental group.</p><h3>Rasmussen's invariant: Khovanov homology bounds surfaces in the 4-ball</h3><p>A knot in our space bounds surfaces in the 4-ball beneath it. Rasmussen (2010) extracted from Khovanov homology a number, s, that bounds the genus of any such smooth surface, which gave a combinatorial proof of Milnor's conjecture on torus knots, before then provable only by gauge theory. Freedman, Gompf, Morrison and Walker (2010) proposed hunting exotic 4-spheres this way: a knot that bounds a smooth disc in a homotopy 4-ball but not in the standard one would expose it. The 2026 Khovanov route uses the 4-manifold extension, skein lasagna modules (slide 7).</p>`,
+  mount(el, ctx) {
+    el.innerHTML = W(`<div class="ctl">${knob('klift', 'lift into w', 0, 1, 0.01, 0)}${knob('kpush', 'push through', 0, 1, 0.01, 0)}</div><div class="fig tube"><canvas id="wc" aria-label="a trefoil whose pale strand moves through the fourth dimension; drag to turn it"></canvas></div><div class="read"><div><b id="r0"></b><span>closest approach in 4D</span></div><div><b id="r1"></b><span>the knot, by Khovanov rank</span></div></div><div class="plot"><svg id="p"></svg></div>`);
+    const site = K.moveSite('3_1'), M = 360, TOUCH = 0.1, H = 0.5; // TOUCH: the drawn tube's diameter
+    let lift = 0, push = 0, blocked = false;
+    const view = turnable($('wc'), { yaw: K.VIEW['3_1'][0], pitch: K.VIEW['3_1'][1], onTurn: () => picture(), onTurnEnd: () => picture() });
+    const clear = (l, p) => K.clearance(K.moved('3_1', site, l, p, M, H), site);
+    // the curve against the push, computed once: no lift, full lift
+    const steps = Array.from({ length: 41 }, (_, i) => i / 40);
+    const s0 = steps.map((p) => [p, clear(0, p)]), s1 = steps.map((p) => [p, clear(1, p)]);
+    let rank = 6;
+    function picture() {
+      const P = K.moved('3_1', site, lift, push, M, H), wmax = H;
+      const near = (i) => { let x = (2 * Math.PI * i) / M - site.t; x = Math.atan2(Math.sin(x), Math.cos(x)); return Math.abs(x) < 0.9; };
+      const A = css('--accent'), C = css('--claim'), F = css('--faint');
+      const V = K.view(P, view.yaw, view.pitch);
+      view.draw(V, { width: 0.1, color: (i) => (near(i) ? (P[i][3] > 0.004 ? mixCss(F, C, Math.min(1, P[i][3] / wmax)) : F) : A) });
+      $('r0').textContent = (blocked ? 'touch · ' : '') + clear(lift, push).toFixed(2);
+      if (lift < 0.005) { const D = K.diagram(K.view(K.moved('3_1', site, 0, push, M, H), view.yaw, view.pitch)); rank = [...X.khovanov(D.pd).values()].reduce((a, b) => a + b, 0); }
+      $('r1').textContent = lift < 0.005 ? (rank === 2 ? 'unknot (2)' : rank === 6 ? 'trefoil (6)' : `rank ${rank}`) : 'off our space';
+    }
+    function chart() {
+      const f = frame($('p'), { x: [0, 1], y: [0, 0.6] });
+      let g = axes(f, [[0, '0'], [0.5, '½'], [1, '1']], [[0, '0'], [0.2, '0.2'], [0.4, '0.4'], [0.6, '0.6']], 'push', 'closest approach');
+      g += `<rect x="${f.pad.l}" y="${f.Y(TOUCH)}" width="${f.W - f.pad.l - f.pad.r}" height="${f.Y(0) - f.Y(TOUCH)}" fill="${css('--claim-faint')}"/><text x="${f.W - 12}" y="${f.Y(TOUCH) - 3}" font-size="9" text-anchor="end" style="fill:${css('--claim')}">the tubes touch</text>`;
+      g += `<path d="${path(s0, f.X, f.Y)}" fill="none" stroke="${css('--muted')}" stroke-width="1.6" stroke-dasharray="4 3"/><path d="${path(s1, f.X, f.Y)}" fill="none" stroke="${css('--accent')}" stroke-width="2"/>`;
+      g += `<line x1="${f.X(push)}" x2="${f.X(push)}" y1="${f.pad.t}" y2="${f.H - f.pad.b}" stroke="${css('--fg')}" stroke-opacity="0.5"/>`;
+      $('p').innerHTML = g;
+      cursor($('p'), f, [{ name: 'no lift', color: css('--muted'), pts: s0 }, { name: 'full lift', color: css('--accent'), pts: s1 }], { xfmt: (x) => `push = ${x.toFixed(3)}`, yfmt: (y) => y.toFixed(3) });
+    }
+    // walk from where we are toward what was asked, and stop short of contact (as CAD⁴'s ▶ run does)
+    function go(l1, p1) {
+      const n = Math.max(1, Math.ceil(Math.max(Math.abs(l1 - lift), Math.abs(p1 - push)) / 0.02)), l0 = lift, p0 = push; blocked = false;
+      for (let k = 1; k <= n; k++) {
+        const l = l0 + ((l1 - l0) * k) / n, p = p0 + ((p1 - p0) * k) / n;
+        if (clear(l, p) < TOUCH) { blocked = true; break; }
+        lift = l; push = p;
+      }
+      $('klift').value = lift; $('kpush').value = push;
+      $('klifto').textContent = lift.toFixed(2); $('kpusho').textContent = push.toFixed(2);
+      picture(); chart();
+      if (push > 0.99 && lift < 0.005 && rank === 2) ctx.done();
+    }
+    $('klift').oninput = () => go(+$('klift').value, push);
+    $('kpush').oninput = () => go(lift, +$('kpush').value);
+    go(0, 0);
+    return { resize: () => { picture(); chart(); } };
   },
 },
 {
@@ -254,9 +386,9 @@ const SLIDES = [
   },
 },
 {
-  ch: 'recall', t: 'Recall quiz: five questions',
+  ch: 'recall', t: 'Recall quiz: six questions',
   cap: 'Answer from memory. Each answer links back to its slide.',
-  do: 'Answer all five.',
+  do: 'Answer all six.',
   notes: `<h3>Retrieval practice</h3><p>Pulling an idea back out of memory fixes it far better than reading it again. Your answers stay in this browser only.</p>`,
   mount(el, ctx) {
     const Q = [
@@ -265,6 +397,7 @@ const SLIDES = [
       { q: 'How many smooth 7-spheres are there (with orientation)?', o: ['1', '7', '28'], a: 2, s: 4 },
       { q: 'Two surfaces in general position in 4-space meet in…', o: ['curves', 'isolated points', 'nowhere'], a: 1, s: 5 },
       { q: 'The graded Euler characteristic of Khovanov homology is…', o: ['the Alexander polynomial', 'the Jones polynomial', 'the determinant'], a: 1, s: 6 },
+      { q: 'Moving in four dimensions, a knotted loop of string…', o: ['stays knotted', 'can always be untied without cutting', 'can be untied only if it has three crossings'], a: 1, s: 8 },
     ];
     const ans = ctx.state.quiz || (ctx.state.quiz = {});
     const render = () => {
@@ -280,7 +413,7 @@ const SLIDES = [
 runDeck({
   key: 'exotic-learn-v1', chatKey: 'exotic-learn-chat-v1', deck: 'exotic',
   title: 'exotic · learn',
-  blurb: 'Nine slides on spheres in higher dimensions and the exotic four-sphere claim. Each is a live widget; the notes sit over it.',
+  blurb: 'Eleven slides on spheres in higher dimensions and the exotic four-sphere claim. Each is a live widget; the notes sit over it.',
   back: { href: '../', label: 'proofs' },
   SLIDES, LECTURE, DUR, LEXICON,
   chips: (s) => [`Explain "${s.t}" more simply`, 'What does this have to do with exotic four-spheres?', 'What should I take away from this slide?'],

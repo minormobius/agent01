@@ -73,19 +73,43 @@ Smale's proof of the Poincaré conjecture in dimensions ≥ 5 (the h-cobordism t
 ## Too little room, too much room
 In dimensions 3 and below every topological manifold has exactly one smooth structure (Moise, 1952). From dimension 5 up, surgery theory counts the smooth structures exactly. Four is the dimension in between, with enough room for wild behaviour and not enough to tame it.
 
-### Slide 7: Khovanov homology, computed live  (chapter: detecting)
-Caption: Khovanov homology turns a knot diagram into a table of numbers that doesn't depend on how the knot is drawn. Its graded Euler characteristic is the Jones polynomial. A version of it for 4-manifolds is one of the two tools the 2026 papers use to detect exotic spheres.
+### Slide 7: Khovanov homology, computed from the drawing you see  (chapter: detecting)
+Caption: Khovanov homology turns a knot diagram into a table of numbers that doesn't depend on how the knot is drawn. Turn the knot and the drawing changes; the table is computed again from the new drawing and comes out the same.
 Prediction asked: Add a twist (a Reidemeister I move) to a knot's diagram. Does its Khovanov table change? Options: yes / no. Answer: no. No. Khovanov homology is an invariant: the extra crossing doubles the size of the computation, and every new piece cancels. Try it.
-Task: Pick a knot, add a twist, and check that the table stays the same.
+Task: Turn a knot until its drawing has extra crossings, or add a twist, and check that the table stays the same.
 Notes:
-## The cube of resolutions, over 𝔽₂
-Each crossing of a diagram can be smoothed in two ways. For n crossings that gives 2ⁿ collections of circles, the "cube of resolutions". Each circle carries a two-dimensional space, neighbouring corners of the cube are joined by merge and split maps, and the homology of the resulting complex is Khovanov homology. This page computes it from the knot's planar-diagram code over the two-element field 𝔽₂, exactly, every time you choose a knot. A dot at (h, q) means a class in homological degree h and quantum degree q.
+## The drawing is read off the tube
+Each knot is a closed curve in space, sampled at a few hundred points. From whatever direction you have turned it to, the page finds where its shadow crosses itself and which strand is nearer to you, numbers the arcs between crossings, and writes the planar-diagram code. Khovanov homology is computed from that code, over the two-element field 𝔽₂, exactly. A dot at (h, q) means a class in homological degree h and quantum degree q. Past ten crossings the page stops computing live (each crossing doubles the work) and asks you to turn back.
 ## Checks this page runs
-The selftest confirms three things. The Euler characteristic, Σ (−1)^(h) q^(j) rank, equals (q + q⁻¹)·V(q²), where the Jones polynomial V comes from a separate Kauffman-bracket computation. The Jones polynomials match the Knot Atlas. And adding a twist of either sign on any edge leaves the whole table unchanged. Over 𝔽₂ these thin knots have total rank twice their determinant.
+The selftest reads each curve's diagram from several directions and requires the same table as the Knot Atlas code. The Euler characteristic, Σ (−1)^(h) q^(j) rank, equals (q + q⁻¹)·V(q²), where the Jones polynomial V comes from a separate Kauffman-bracket computation. A twist of either sign on any edge leaves the table unchanged. Over 𝔽₂ these thin knots have total rank twice their determinant.
 ## From knots to 4-manifolds
-Khovanov (2000) built the theory. Kronheimer and Mrowka (2011) showed it detects the unknot, and Rasmussen extracted from it an invariant with consequences for smooth 4-dimensional topology. Morrison, Walker and Wedrich extended it to 4-manifolds as "skein lasagna modules", and in 2024 Ren and Willis used those to tell apart exotic pairs of 4-manifolds. The first 2026 paper claims a rational skein lasagna computation that distinguishes homotopy 4-spheres from S⁴. That computation is far beyond what this page does.
+Khovanov (2000) built the theory. Kronheimer and Mrowka (2011) showed it detects the unknot, and Rasmussen extracted from it an invariant with consequences for smooth 4-dimensional topology (two slides on). Morrison, Walker and Wedrich extended it to 4-manifolds as "skein lasagna modules", and in 2024 Ren and Willis used those to tell apart exotic pairs of 4-manifolds. The first 2026 paper claims a rational skein lasagna computation that distinguishes homotopy 4-spheres from S⁴. That computation is far beyond what this page does.
 
-### Slide 8: The December 2026 claim: exotic four-spheres  (chapter: 2026)
+### Slide 8: The cube of resolutions: every way to smooth the crossings  (chapter: detecting)
+Caption: Each crossing can be smoothed away in two ways, and the strands rejoin into separate circles. A knot with n crossings has 2ⁿ smoothings, the corners of a cube; Khovanov homology is built from the circles at every corner.
+Prediction asked: The trefoil has three crossings. How many smoothings does it have? Options: 3 / 6 / 8. Answer: 8. Eight: two choices at each of three crossings, 2 × 2 × 2. Each is a corner of a cube, and neighbouring corners differ at one crossing.
+Task: Switch crossings one at a time until every crossing has its 1-smoothing.
+Notes:
+## Two smoothings of a crossing
+Cut a crossing out and there are two ways to reconnect its four ends without crossing: the 0-smoothing and the 1-smoothing. Which is which depends on which strand was on top, so the choice remembers the knot. Do it at every crossing and the diagram falls apart into circles. The picture is drawn from the same code the table is computed from, so its circle count is the engine's count for that corner.
+## From circles to the table
+Each circle carries a two-dimensional space, spanned by 1 and x. A corner with c circles carries the tensor product, of dimension 2ᶜ. Along each edge of the cube one crossing changes from 0 to 1, which either merges two circles into one or splits one into two, and Khovanov's merge and split maps go along those edges. Adding up the maps with signs gives a chain complex: homological degree is the number of 1-smoothings, shifted by the number of negative crossings. Its homology is the table on the previous slide.
+## Invariance: the extra half of the cube cancels
+Adding a twist doubles the cube. Bar-Natan's proof that the homology is unchanged shows that the new half cancels against part of the old, step by step, for each of the three Reidemeister moves.
+
+### Slide 9: A knotted string comes undone in four dimensions  (chapter: detecting)
+Caption: In four dimensions a strand can be lifted into the extra direction, carried past another, and set down without touching it, so every knotted loop comes undone. What can be knotted in four dimensions is a surface, and that is where Khovanov homology reaches.
+Prediction asked: Can a knotted loop of string always be untied without cutting it, if it may move in four dimensions? Options: yes / no. Answer: yes. Yes. Two curves in 4-space generically miss each other (1 + 1 − 4 < 0, slide 6), so one strand can pass the other. Try it: lift, push, set down.
+Task: Lift the pale strand into the fourth direction, push it through, and set it down.
+Notes:
+## The move
+The trefoil sits in our three dimensions, at w = 0. One strand of a crossing is lifted into w, the direction you can't see (the tube's colour shows how far). Pushing changes its height z until it lies on the other side of the strand beneath, and then it is set down. With no lift the two strands would have to pass through each other, and the push stops where they touch. With the lift they never come close: the chart shows their closest approach in four dimensions along the push, with no lift and with full lift. After the move the crossing has changed, and the shadow's Khovanov table (rank 2) is the unknot's. This is CAD⁴'s assembly "a knot that isn't", where the same move runs in a 4D solid modeller; "a knot that is" revolves the trefoil into a tube, and that one stays knotted.
+## Knots in four dimensions are surfaces
+Counting dimensions says why. Two curves in 4-space generically miss (1 + 1 − 4 < 0), so a loop can always be untangled. Two surfaces generically meet in points (2 + 2 − 4 = 0), so a 2-sphere in 4-space can be knotted. Artin built the first examples in 1925 by spinning a knotted arc around a plane: the spun trefoil is a knotted 2-sphere. One of the 2026 papers claims a smoothly knotted 2-sphere in the standard S⁴ whose complement has infinite cyclic fundamental group.
+## Rasmussen's invariant: Khovanov homology bounds surfaces in the 4-ball
+A knot in our space bounds surfaces in the 4-ball beneath it. Rasmussen (2010) extracted from Khovanov homology a number, s, that bounds the genus of any such smooth surface, which gave a combinatorial proof of Milnor's conjecture on torus knots, before then provable only by gauge theory. Freedman, Gompf, Morrison and Walker (2010) proposed hunting exotic 4-spheres this way: a knot that bounds a smooth disc in a homotopy 4-ball but not in the standard one would expose it. The 2026 Khovanov route uses the 4-manifold extension, skein lasagna modules (slide 7).
+
+### Slide 10: The December 2026 claim: exotic four-spheres  (chapter: 2026)
 Caption: On 4 December 2026 the openai/math release added six model-written papers claiming that the smooth four-dimensional Poincaré conjecture is false, by two independent routes, with a Lean proof of the headline statement.
 Task: Pull the sheet up and read what is claimed, and what would settle it.
 Notes:
@@ -98,9 +122,9 @@ The release's Comparator challenge, adapted from the Formal Conjectures project 
 ## Unverified
 The papers are model-written and not peer-reviewed, and this site did not run the Lean check. Candidate exotic 4-spheres have been proposed before, and several famous families were later shown to be standard: Cappell–Shaneson spheres (Akbulut 2010, Gompf 2010) and many Gluck twists. A claim here would settle a question open since the 1980s, so the bar for believing it is high. That bar is a successful Lean build with the right axioms, then human experts reading the arguments.
 
-### Slide 9: Recall quiz: five questions  (chapter: recall)
+### Slide 11: Recall quiz: six questions  (chapter: recall)
 Caption: Answer from memory. Each answer links back to its slide.
-Task: Answer all five.
+Task: Answer all six.
 Notes:
 ## Retrieval practice
 Pulling an idea back out of memory fixes it far better than reading it again. Your answers stay in this browser only.
