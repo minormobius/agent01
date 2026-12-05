@@ -1,0 +1,12 @@
+{
+ "group": "disc-a4-fine",
+ "status": [
+  {
+   "cmd": "python kata/wing4/disc4.py geom=disc a=4 alpha=6 Re=100 T=40 h0=0.03",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 1717
+  }
+ ]
+}
