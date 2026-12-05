@@ -1,32 +1,19 @@
 {
- "run": "disc-2",
- "why": "W2's P4, second pass: is disc-1 converged and does the lift gap close? A finer mesh on the section (h0 0.03) for the sheet check and the a/c = 4 wing; a wider wing, a/c = 8; and a second Reynolds number, 200, for the sheet and the a/c = 4 wing. All at 6 degrees unless said.",
+ "run": "disc-3",
+ "why": "W2's P4, the box: the sheet check's 1.5% against section4.py did not shrink with the section mesh (disc-2), and both forces sit high, the sign of a tight box. Walls twice as far (Hy 16, Lu 16, Ld 24; pad 16 for the disc) for the sheet at 6 and 0 degrees and for the a/c = 4 wing at 6 degrees. Re 100, h0 0.05.",
  "minutes": 330,
  "groups": [
   {
-   "name": "sheet-fine",
+   "name": "sheet-box",
    "cmds": [
-    "python kata/wing4/disc4.py geom=sheet alpha=6 Re=100 T=40 h0=0.03",
-    "python kata/wing4/disc4.py geom=sheet alpha=0 Re=100 T=40 h0=0.03"
+    "python kata/wing4/disc4.py geom=sheet alpha=6 Re=100 T=40 Hy=16 Lu=16 Ld=24 tag=sheet-a4-al6-Re100-t0.1-h0.05-box2",
+    "python kata/wing4/disc4.py geom=sheet alpha=0 Re=100 T=40 Hy=16 Lu=16 Ld=24 tag=sheet-a4-al0-Re100-t0.1-h0.05-box2"
    ]
   },
   {
-   "name": "disc-a4-fine",
+   "name": "disc-a4-box",
    "cmds": [
-    "python kata/wing4/disc4.py geom=disc a=4 alpha=6 Re=100 T=40 h0=0.03"
-   ]
-  },
-  {
-   "name": "disc-a8",
-   "cmds": [
-    "python kata/wing4/disc4.py geom=disc a=8 alpha=6 Re=100 T=40"
-   ]
-  },
-  {
-   "name": "re200",
-   "cmds": [
-    "python kata/wing4/disc4.py geom=sheet alpha=6 Re=200 T=40",
-    "python kata/wing4/disc4.py geom=disc a=4 alpha=6 Re=200 T=40"
+    "python kata/wing4/disc4.py geom=disc a=4 alpha=6 Re=100 T=40 Hy=16 Lu=16 Ld=24 pad=16 tag=disc-a4-al6-Re100-t0.1-h0.05-box2"
    ]
   }
  ]
