@@ -33,10 +33,10 @@ _Regenerated 2026-12-05 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-12-05, 100 members / 242 posts):
-- Mood: Overcast ☁ (trust)
-- Distinctive words: idk, qwen, mcp
-- Top post: "wow.." — @timkellogg.me
+**Neighborhood spark** (bisk 2026-12-05, 100 members / 205 posts):
+- Mood: Fair 🌤 (trust)
+- Distinctive words: idk, bluesky, tbh
+- Top post: "it is now safe to turn off your computer" — @sneptech.bsky.social
 <!-- BRIEF_END -->
 
 ## Step 1 — Load context
