@@ -6,205 +6,21 @@
 <title>riemann · learn — a deck you can touch</title>
 <link rel="icon" href="data:,">
 <meta name="theme-color" content="#2a78d6">
-<meta name="description" content="The Riemann hypothesis in 17 phone-sized slides, each one a live widget, with lecture notes you pull up over it. Count primes, hunt a zero of ζ by hand, rebuild the primes from zeros, watch zeros repel, check Hasse's bound on elliptic curves, then look at what is and isn't known about the November 2026 Lean claim.">
-<style>
-:root {
-  --bg: #fcfcfb; --fg: #0b0b0b; --muted: #52514e; --faint: #8f8e87; --rule: #dcdbd6;
-  --accent: #2a78d6; --accent-faint: rgba(42,120,214,0.13); --accent-tint: rgba(42,120,214,0.06);
-  --panel: #f3f3f0; --stage: #f7f7f4; --sheet: rgba(252,252,251,0.94);
-  --claim: #eb6834; --claim-faint: rgba(235,104,52,0.16);
-  --good: #1f7a3f; --good-faint: rgba(31,122,63,0.16); --bad: #b3261e;
-  --mono: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Menlo, monospace;
-  --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
-  --peek: 200px;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #1a1a19; --fg: #ffffff; --muted: #c3c2b7; --faint: #8f8e87; --rule: #34332f;
-    --accent: #3987e5; --accent-faint: rgba(57,135,229,0.18); --accent-tint: rgba(57,135,229,0.08);
-    --panel: #20201e; --stage: #121211; --sheet: rgba(32,32,30,0.95);
-    --claim: #d95926; --claim-faint: rgba(217,89,38,0.2);
-    --good: #6ec48f; --good-faint: rgba(110,196,143,0.16); --bad: #e66767;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #1a1a19; --fg: #ffffff; --muted: #c3c2b7; --faint: #8f8e87; --rule: #34332f;
-  --accent: #3987e5; --accent-faint: rgba(57,135,229,0.18); --accent-tint: rgba(57,135,229,0.08);
-  --panel: #20201e; --stage: #121211; --sheet: rgba(32,32,30,0.95);
-  --claim: #d95926; --claim-faint: rgba(217,89,38,0.2);
-  --good: #6ec48f; --good-faint: rgba(110,196,143,0.16); --bad: #e66767;
-}
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-:root { color-scheme: light; } :root[data-theme="dark"] { color-scheme: dark; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; } }
-.th { font-family: var(--mono); font-size: 0.6rem; background: var(--bg); color: var(--fg); border: 1px solid var(--rule); border-radius: 12px; padding: 0.2rem 0.55rem; cursor: pointer; min-height: 1.7rem; }
-/* autopilot: the lecturer's subtitle sits just above the sheet; the widget stays visible behind it */
-.lec { font-family: var(--mono); font-size: 0.6rem; background: var(--bg); color: var(--fg); border: 1px solid var(--accent); border-radius: 12px; padding: 0.2rem 0.6rem; cursor: pointer; min-height: 1.7rem; }
-.lec.on { background: var(--accent-tint); color: var(--accent); }
-.sub { position: absolute; left: 0.7rem; right: 0.7rem; bottom: calc(var(--peek) + 10px); z-index: 6; display: none; gap: 0.5rem; align-items: flex-end; pointer-events: none; }
-.sub.on { display: flex; }
-.sub p { flex: 1; margin: 0; padding: 0.45rem 0.65rem; border-radius: 10px; background: rgba(11,11,11,0.78); color: #fff; font-size: 0.9rem; line-height: 1.35; -webkit-user-select: text; user-select: text; pointer-events: auto; }
-.sub button { pointer-events: auto; font-family: var(--mono); font-size: 0.58rem; background: var(--bg); color: var(--fg); border: 1px solid var(--rule); border-radius: 10px; padding: 0.35rem 0.55rem; cursor: pointer; }
-/* the chatbot: a panel over the sheet; its text is selectable */
-.ask { font-family: var(--mono); font-size: 0.6rem; background: var(--accent); color: #fff; border: 1px solid var(--accent); border-radius: 12px; padding: 0.2rem 0.6rem; cursor: pointer; min-height: 1.7rem; }
-.chat { position: absolute; left: 0; right: 0; bottom: 0; height: 78%; z-index: 8; background: var(--bg); border-top: 1px solid var(--rule); border-radius: 18px 18px 0 0; box-shadow: 0 -10px 30px rgba(0,0,0,0.12); display: none; flex-direction: column; padding-bottom: env(safe-area-inset-bottom); }
-.chat.on { display: flex; }
-.chat .top { display: flex; align-items: baseline; gap: 0.5rem; padding: 0.6rem 0.9rem 0.4rem; border-bottom: 1px solid var(--rule); }
-.chat .top b { font-size: 0.95rem; }
-.chat .top small { font-family: var(--mono); font-size: 0.55rem; color: var(--muted); }
-.chat .top button { margin-left: auto; font-family: var(--mono); font-size: 0.6rem; background: none; border: 1px solid var(--rule); color: var(--fg); border-radius: 12px; padding: 0.25rem 0.6rem; cursor: pointer; }
-.msgs { flex: 1 1 auto; overflow-y: auto; padding: 0.5rem 0.9rem; font-size: 0.86rem; -webkit-user-select: text; user-select: text; overscroll-behavior: contain; }
-.msg { margin: 0.45rem 0; padding: 0.45rem 0.6rem; border-radius: 10px; max-width: 92%; white-space: pre-wrap; }
-.msg.user { background: var(--accent-tint); border: 1px solid var(--accent-faint); margin-left: auto; }
-.msg.assistant { background: var(--panel); border: 1px solid var(--rule); }
-.msg.err { background: var(--claim-faint); border: 1px solid var(--claim); }
-.msg .meta { display: block; font-family: var(--mono); font-size: 0.52rem; color: var(--muted); margin-bottom: 0.15rem; }
-.msg a { color: var(--accent); }
-.chips { display: flex; gap: 0.3rem; flex-wrap: wrap; padding: 0.3rem 0.9rem; }
-.chips button { font-family: var(--serif); font-size: 0.76rem; background: var(--panel); color: var(--fg); border: 1px solid var(--rule); border-radius: 14px; padding: 0.3rem 0.6rem; cursor: pointer; }
-.composer { display: flex; gap: 0.4rem; padding: 0.45rem 0.9rem 0.6rem; border-top: 1px solid var(--rule); }
-.composer textarea { flex: 1; resize: none; font-family: var(--serif); font-size: 0.9rem; background: var(--panel); color: var(--fg); border: 1px solid var(--rule); border-radius: 10px; padding: 0.45rem 0.55rem; min-height: 2.4rem; max-height: 6rem; }
-.composer button { font-family: var(--mono); font-size: 0.62rem; background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 0 0.8rem; cursor: pointer; }
-.composer button:disabled { opacity: 0.5; }
-/* law 5: a drag on a chart moves the cursor, it never starts a text selection; the notes stay selectable */
-.w .plot, .w .plot * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-.sheet .sbody { -webkit-user-select: text; user-select: text; }
-.w svg:focus-visible, .w canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-html, body { margin: 0; height: 100%; background: var(--panel); color: var(--fg); font-family: var(--serif); line-height: 1.45; -webkit-font-smoothing: antialiased; overscroll-behavior: none; }
-body { display: flex; align-items: center; justify-content: center; }
-.device { position: relative; width: 100vw; height: 100vh; height: 100dvh; background: var(--stage); overflow: hidden; display: flex; flex-direction: column; }
-@media (min-width: 720px) and (min-height: 640px) {
-  .device { width: min(410px, calc(92vh * 0.47)); height: min(880px, 92vh); border-radius: 34px; border: 1px solid var(--rule); box-shadow: 0 20px 60px rgba(0,0,0,0.12); }
-  .aside { display: block !important; }
-}
-.aside { display: none; position: fixed; left: 1.4rem; top: 1.4rem; max-width: 16rem; font-size: 0.8rem; color: var(--muted); }
-.aside a { color: var(--accent); text-decoration: none; }
-.aside .k { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; }
-.aside ol { padding-left: 1.2rem; margin: 0.5rem 0; font-size: 0.75rem; }
-.aside li { cursor: pointer; margin: 0.1rem 0; }
-.aside li.cur { color: var(--fg); font-weight: 700; }
-.aside li.done::marker { color: var(--good); }
-
-.bars { display: flex; gap: 3px; padding: calc(0.5rem + env(safe-area-inset-top)) 0.7rem 0.3rem; flex: 0 0 auto; }
-.bars i { flex: 1; height: 3px; border-radius: 2px; background: var(--rule); cursor: pointer; }
-.bars i.past { background: var(--accent); opacity: 0.55; }
-.bars i.cur { background: var(--accent); }
-.hdr { display: flex; align-items: baseline; gap: 0.5rem; padding: 0.15rem 0.8rem 0.35rem; flex: 0 0 auto; }
-.hdr a { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
-.hdr button { white-space: nowrap; flex: 0 0 auto; }
-.hdr .ch { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.06em; color: var(--accent); margin-left: auto; }
-
-.stage { position: relative; flex: 1 1 auto; min-height: 0; padding-bottom: var(--peek); transition: filter 0.25s; }
-.stage.dim { filter: saturate(0.4) opacity(0.5); }
-.w { position: absolute; inset: 0 0 var(--peek) 0; display: flex; flex-direction: column; }
-.w .ctl { flex: 0 0 auto; padding: 0.2rem 0.8rem 0; font-family: var(--mono); font-size: 0.62rem; color: var(--muted); }
-.w .read { display: flex; gap: 1rem; flex-wrap: wrap; align-items: baseline; padding: 0.1rem 0.8rem; font-family: var(--mono); }
-.w .read b { font-size: 1.25rem; color: var(--fg); }
-.w .read span { font-size: 0.58rem; color: var(--muted); display: block; }
-.w .plot { flex: 1 1 0; min-height: 0; position: relative; padding: 0 0.4rem 0.3rem; }
-.w svg, .w canvas { width: 100%; height: 100%; display: block; }
-.w svg text { font-family: var(--mono); fill: var(--muted); }
-.knob { display: grid; grid-template-columns: 3.6rem 1fr 4rem; align-items: center; gap: 0.35rem; }
-.knob label { font-family: var(--mono); font-size: 0.6rem; color: var(--muted); }
-.knob output { font-family: var(--mono); font-size: 0.64rem; text-align: right; color: var(--fg); }
-input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 1.8rem; background: none; margin: 0; touch-action: pan-y; }
-input[type=range]::-webkit-slider-runnable-track { height: 3px; background: var(--rule); border-radius: 2px; }
-input[type=range]::-moz-range-track { height: 3px; background: var(--rule); border-radius: 2px; }
-input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -11px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
-input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
-.btns { display: flex; gap: 0.3rem; flex-wrap: wrap; margin: 0.25rem 0; }
-button.b { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.02em; background: var(--bg); color: var(--fg); border: 1px solid var(--rule); border-radius: 6px; padding: 0.4rem 0.55rem; cursor: pointer; min-height: 2rem; }
-button.b.on { border-color: var(--accent); color: var(--accent); background: var(--accent-tint); }
-
-/* the notes sheet, over the widget */
-.sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--sheet); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--rule); border-radius: 18px 18px 0 0; display: flex; flex-direction: column; max-height: 90%; transition: height 0.28s cubic-bezier(.2,.8,.2,1); padding-bottom: env(safe-area-inset-bottom); z-index: 5; }
-.handle { flex: 0 0 auto; padding: 0.45rem 0 0.2rem; cursor: grab; touch-action: none; display: flex; justify-content: center; }
-.handle i { width: 2.4rem; height: 4px; border-radius: 2px; background: var(--faint); opacity: 0.6; }
-.sbody { flex: 1 1 auto; overflow-y: auto; padding: 0 1rem 0.4rem; overscroll-behavior: contain; }
-.sheet h2 { font-size: 1.15rem; margin: 0.05rem 0 0.25rem; line-height: 1.2; }
-.cap { font-size: 0.9rem; margin: 0 0 0.4rem; }
-.do { display: flex; gap: 0.45rem; align-items: flex-start; font-family: var(--mono); font-size: 0.64rem; color: var(--accent); background: var(--accent-tint); border: 1px solid var(--accent-faint); border-radius: 8px; padding: 0.4rem 0.55rem; margin: 0.2rem 0 0.45rem; }
-.do.done { color: var(--good); background: var(--good-faint); border-color: var(--good-faint); }
-.do .ic { font-weight: 700; }
-.pred { border: 1px solid var(--claim); background: var(--claim-faint); border-radius: 8px; padding: 0.45rem 0.55rem; margin: 0.2rem 0 0.45rem; font-size: 0.84rem; }
-.pred .k { font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--claim); }
-.pred .opts { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.35rem; }
-.pred button { font-family: var(--serif); font-size: 0.8rem; background: var(--bg); color: var(--fg); border: 1px solid var(--rule); border-radius: 6px; padding: 0.35rem 0.55rem; cursor: pointer; text-align: left; }
-.pred button.right { border-color: var(--good); background: var(--good-faint); }
-.pred button.wrong { border-color: var(--bad); opacity: 0.7; }
-.pred .why { margin-top: 0.35rem; font-size: 0.8rem; }
-.more { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); background: none; border: none; padding: 0.3rem 0; cursor: pointer; }
-.notes { font-size: 0.86rem; border-top: 1px solid var(--rule); margin-top: 0.3rem; padding-top: 0.2rem; }
-.notes h3 { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0.9rem 0 0.2rem; }
-.notes p { margin: 0.4rem 0; }
-.notes .eq { text-align: center; font-size: 0.95rem; margin: 0.5rem 0; }
-.notes a { color: var(--accent); text-decoration: none; }
-.notes code, .notes pre { font-family: var(--mono); font-size: 0.68rem; }
-.notes pre { background: var(--bg); border: 1px solid var(--rule); border-radius: 5px; padding: 0.45rem; overflow-x: auto; }
-.sheet.full .notes { display: block; }
-.sheet:not(.full) .notes { display: none; }
-.nav { display: flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.8rem 0.5rem; border-top: 1px solid var(--rule); flex: 0 0 auto; }
-.nav button { font-family: var(--mono); font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.05em; background: none; border: 1px solid var(--rule); color: var(--fg); border-radius: 18px; padding: 0.45rem 0.9rem; cursor: pointer; min-height: 2.2rem; }
-.nav button.next { margin-left: auto; background: var(--accent); color: #fff; border-color: var(--accent); }
-.nav .pos { font-family: var(--mono); font-size: 0.6rem; color: var(--muted); }
-.toast { position: absolute; left: 50%; top: 4.2rem; transform: translateX(-50%); background: var(--good); color: #fff; font-family: var(--mono); font-size: 0.62rem; padding: 0.35rem 0.7rem; border-radius: 14px; opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 9; }
-.toast.on { opacity: 1; }
-.quiz .q { margin: 0.4rem 0 0.7rem; }
-.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; padding: 0.3rem 0.8rem; }
-.tile { border: 1px solid var(--rule); border-radius: 8px; padding: 0.4rem 0.55rem; background: var(--bg); }
-.tile .v { font-family: var(--mono); font-size: 1.1rem; font-weight: 700; }
-.tile .l { font-family: var(--mono); font-size: 0.54rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-.chk { list-style: none; margin: 0; padding: 0.2rem 0.8rem; font-size: 0.8rem; }
-.chk li { padding: 0.25rem 0 0.25rem 1.4rem; position: relative; border-bottom: 1px solid var(--rule); }
-.chk li::before { position: absolute; left: 0; font-family: var(--mono); font-weight: 700; }
-.chk li.y::before { content: "✓"; color: var(--good); }
-.chk li.n::before { content: "○"; color: var(--claim); }
-</style>
+<meta name="description" content="The Riemann hypothesis in 20 phone-sized slides, each one a live widget, with lecture notes you pull up over it. Count primes, hunt a zero of ζ by hand, rebuild the primes from zeros, watch zeros repel, check Hasse's bound on elliptic curves, then look at what is and isn't known about the November 2026 Lean claim.">
+<link rel="stylesheet" href="../../deck/deck.css">
 </head>
 <body>
-<div class="aside">
-  <div class="k">riemann · learn</div>
-  <p>Twenty slides. Each is a live widget; the notes sit over it. Pull the sheet up for the lecture, tap <b>next</b> or use ← → keys.</p>
-  <ol id="toc"></ol>
-  <p><a href="../">← the reference page</a></p>
-</div>
-<div class="device" id="device">
-  <div class="bars" id="bars"></div>
-  <div class="hdr"><a href="../">← riemann</a><span class="ch" id="ch"></span><button class="lec" id="lectureBtn" aria-label="lecture mode: the deck plays itself, spoken">▶ lecture</button><button class="ask" id="askBtn" aria-label="ask a question about this slide">ask</button><button class="th" id="theme"></button></div>
-  <div class="stage" id="stage"></div>
-  <div class="toast" id="toast">done ✓</div>
-  <div class="sub" id="sub" aria-live="polite"><p id="subText"></p><button id="apStop" aria-label="stop the lecture">stop</button></div>
-  <div class="chat" id="chat" role="dialog" aria-label="ask about this deck">
-    <div class="top"><b>Ask about slide <span id="chatSlide">1</span></b><small>Gemini, or Llama when busy · answers from this deck · can be wrong</small><button id="chatClose">close</button></div>
-    <div class="msgs" id="msgs" aria-live="polite"></div>
-    <div class="chips" id="chips"></div>
-    <div class="composer"><textarea id="q" rows="1" maxlength="600" placeholder="Ask a follow-up…"></textarea><button id="send">ask</button></div>
-  </div>
-  <div class="sheet" id="sheet">
-    <div class="handle" id="handle"><i></i></div>
-    <div class="sbody" id="sbody"></div>
-    <div class="nav"><button id="prev">←</button><span class="pos" id="pos"></span><button class="next" id="next">next →</button></div>
-  </div>
-</div>
-
 <script type="module">
 import * as R from '../riemann.js';
 import { ZEROS } from '../zeros.js';
-import { css, frame, path, axes, cursor, tip, theme, noSelect } from './kit.js';
+import { css, frame, path, axes, cursor, tip, theme, noSelect } from '../../deck/kit.js';
+import { runDeck, $, esc, knob, W } from '../../deck/deck.js';
 import { LECTURE } from './lecture.js';
-import { DUR } from './narration.js';
+import { DUR, LEXICON } from './narration.js';
 
-const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
 const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 const pow10 = (e) => '10' + String(e).split('').map((c) => SUP[+c] ?? c).join('');
-
-// ----------------------------------------------------------- state ---
-const KEY = 'riemann-learn-v1';
-let S = { i: 0, done: {}, pred: {} };
-try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && typeof s.i === 'number') S = { ...S, ...s }; } catch {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 
 // ----------------------------------------------------------- data, lazily ---
 let _pi = null;     // prefix prime counts to 10⁶
@@ -216,10 +32,7 @@ const piTable = () => {
   return (_pi = c);
 };
 
-function knob(id, label, min, max, step, val) {
-  return `<div class="knob"><label for="${id}">${label}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output id="${id}o"></output></div>`;
-}
-const W = (html) => `<div class="w">${html}</div>`;
+
 
 // ----------------------------------------------------------- slides ---
 // Each slide: ch (chapter), t (title), cap (one-line caption), do (an action),
@@ -804,265 +617,25 @@ const SLIDES = [
       { q: 'Gaps between consecutive zeros look like…', o: ['random (Poisson)', 'random-matrix eigenvalues', 'all equal'], a: 1, s: 9 },
       { q: 'What has been checked about the November 2026 Lean proof?', o: ['It was built and verified', 'Its statement is Mathlib\'s RH and it has no sorry or axioms, but nobody has reported a build', 'Nothing'], a: 1, s: 18 },
     ];
-    const ans = S.quiz || (S.quiz = {});
+    const ans = ctx.state.quiz || (ctx.state.quiz = {});
     const render = () => {
       el.innerHTML = W(`<div class="ctl quiz" style="overflow-y:auto;flex:1 1 0;font-family:var(--serif);font-size:0.85rem;color:var(--fg)">` + Q.map((q, i) => `<div class="q pred" style="border-color:var(--rule);background:var(--bg)"><div>${esc(q.q)}</div><div class="opts">${q.o.map((o, j) => `<button data-q="${i}" data-o="${j}" class="${ans[i] === undefined ? '' : j === q.a ? 'right' : j === ans[i] ? 'wrong' : ''}">${esc(o)}</button>`).join('')}</div>${ans[i] !== undefined ? `<div class="why"><a href="#${q.s + 1}" style="color:var(--accent)">revisit slide ${q.s + 1} →</a></div>` : ''}</div>`).join('') +
         `<p style="font-family:var(--mono);font-size:0.7rem">${Object.keys(ans).length}/5 answered · ${Object.entries(ans).filter(([i, v]) => Q[i].a === v).length} right</p></div>`);
-      el.querySelectorAll('[data-q]').forEach((b) => b.onclick = () => { ans[+b.dataset.q] = +b.dataset.o; save(); render(); if (Object.keys(ans).length === 5) ctx.done(); });
+      el.querySelectorAll('[data-q]').forEach((b) => b.onclick = () => { ans[+b.dataset.q] = +b.dataset.o; ctx.save(); render(); if (Object.keys(ans).length === 5) ctx.done(); });
     };
     render(); return {};
   },
 },
 ];
 
-// ----------------------------------------------------------- the deck ---
-const stage = $('stage'), sheet = $('sheet'), sbody = $('sbody');
-let live = null, full = false;
-$('bars').innerHTML = SLIDES.map((_, i) => `<i data-i="${i}"></i>`).join('');
-$('bars').querySelectorAll('i').forEach((b) => b.onclick = () => go(+b.dataset.i));
-$('toc').innerHTML = SLIDES.map((s, i) => `<li data-i="${i}">${esc(s.t)}</li>`).join('');
-$('toc').querySelectorAll('li').forEach((li) => li.onclick = () => go(+li.dataset.i));
-
-function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); setTimeout(() => e.classList.remove('on'), 1300); }
-
-function setPeek() {
-  if (full) return;
-  // peek height = the sheet's content, capped
-  sheet.style.height = 'auto';
-  const h = Math.min(sheet.scrollHeight, $('device').clientHeight * 0.46);
-  sheet.style.height = h + 'px';
-  document.documentElement.style.setProperty('--peek', h + 'px');
-}
-function setFull(on) {
-  full = on;
-  sheet.classList.toggle('full', on);
-  stage.classList.toggle('dim', on);
-  if (on) { sheet.style.height = ($('device').clientHeight * 0.88) + 'px'; live?.onFull?.(); }
-  else { sbody.scrollTop = 0; requestAnimationFrame(setPeek); }
-  const m = sbody.querySelector('.more'); if (m) m.textContent = on ? '▾ close the notes' : '▴ lecture notes';
-}
-
-function renderSheet(i) {
-  const s = SLIDES[i];
-  const done = !!S.done[i];
-  let h = `<h2>${esc(s.t)}</h2><p class="cap">${esc(s.cap)}</p>`;
-  if (s.pred) {
-    const p = S.pred[i];
-    h += `<div class="pred"><div class="k">predict first</div>${esc(s.pred.q)}<div class="opts">${s.pred.opts.map((o, j) => `<button data-p="${j}" class="${p === undefined ? '' : j === s.pred.a ? 'right' : j === p ? 'wrong' : ''}">${esc(o)}</button>`).join('')}</div>${p !== undefined ? `<div class="why">${p === s.pred.a ? '✓ ' : ''}${esc(s.pred.why)}</div>` : ''}</div>`;
-  }
-  h += `<div class="do ${done ? 'done' : ''}"><span class="ic">${done ? '✓' : '→'}</span><span>${esc(s.do)}</span></div>`;
-  h += `<button class="more">${full ? '▾ close the notes' : '▴ lecture notes'}</button><div class="notes">${s.notes}</div>`;
-  sbody.innerHTML = h;
-  sbody.querySelector('.more').onclick = () => setFull(!full);
-  sbody.querySelectorAll('[data-p]').forEach((b) => b.onclick = () => { if (S.pred[i] !== undefined) return; S.pred[i] = +b.dataset.p; save(); renderSheet(i); requestAnimationFrame(setPeek); });
-}
-
-function go(i, how = {}) {
-  i = Math.max(0, Math.min(SLIDES.length - 1, i));
-  if (!how.auto && AP.on && i !== S.i) { AP.k = 0; if (!AP.paused) restartLecture(); }
-  live?.destroy?.();
-  S.i = i; save();
-  if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
-  if (full) setFull(false);
-  renderSheet(i);
-  $('ch').textContent = `${SLIDES[i].ch}`;
-  $('pos').textContent = `${i + 1} / ${SLIDES.length}`;
-  if ($('chat').classList.contains('on')) { $('chatSlide').textContent = i + 1; renderChips(); }
-  $('prev').disabled = i === 0;
-  $('next').textContent = i === SLIDES.length - 1 ? 'back to start' : 'next →';
-  $('bars').querySelectorAll('i').forEach((b, j) => { b.className = j < i ? 'past' : j === i ? 'cur' : ''; });
-  $('toc').querySelectorAll('li').forEach((li, j) => { li.classList.toggle('cur', j === i); li.classList.toggle('done', !!S.done[j]); });
-  setPeek();
-  stage.innerHTML = '';
-  const ctx = { done: () => { if (S.done[i] || (AP.on && !AP.paused)) return; S.done[i] = true; save(); toast('done ✓'); const d = sbody.querySelector('.do'); if (d) { d.classList.add('done'); d.querySelector('.ic').textContent = '✓'; } $('toc').querySelectorAll('li')[i]?.classList.add('done'); } };
-  requestAnimationFrame(() => { live = SLIDES[i].mount(stage, ctx) || {}; });
-}
-
-$('prev').onclick = () => go(S.i - 1);
-$('next').onclick = () => go(S.i === SLIDES.length - 1 ? 0 : S.i + 1);
-addEventListener('keydown', (e) => { if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return; if (e.key === 'Escape' && $('chat').classList.contains('on')) { closeChat(); return; } if (e.key === 'ArrowRight') go(S.i + 1); if (e.key === 'ArrowLeft') go(S.i - 1); if (e.key === 'Escape' && full) setFull(false); });
-addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1), 10); if (n && n - 1 !== S.i) go(n - 1); });
-
-// drag the sheet: up opens the notes, down closes; a horizontal swipe on the handle or caption turns the page
-{
-  let y0 = null, x0 = null, h0 = 0, moved = false;
-  const start = (e) => { const p = e.touches ? e.touches[0] : e; y0 = p.clientY; x0 = p.clientX; h0 = sheet.getBoundingClientRect().height; moved = false; sheet.style.transition = 'none'; };
-  const move = (e) => {
-    if (y0 === null) return; const p = e.touches ? e.touches[0] : e;
-    const dy = p.clientY - y0, dx = p.clientX - x0;
-    if (Math.abs(dy) > 6 && Math.abs(dy) > Math.abs(dx)) { moved = true; sheet.style.height = Math.max(80, Math.min($('device').clientHeight * 0.9, h0 - dy)) + 'px'; }
-  };
-  const end = (e) => {
-    if (y0 === null) return; const p = e.changedTouches ? e.changedTouches[0] : e;
-    const dy = p.clientY - y0, dx = p.clientX - x0; sheet.style.transition = '';
-    if (!moved && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(S.i + (dx < 0 ? 1 : -1));
-    else if (moved) setFull(dy < -40 ? true : dy > 40 ? false : full);
-    else setFull(!full);
-    y0 = null;
-  };
-  for (const el of [$('handle')]) { el.addEventListener('touchstart', start, { passive: true }); el.addEventListener('touchmove', move, { passive: true }); el.addEventListener('touchend', end); el.addEventListener('mousedown', start); }
-  addEventListener('mousemove', move); addEventListener('mouseup', (e) => { if (y0 !== null) end(e); });
-  // horizontal swipe anywhere on the caption area turns the page (not on the widget, which needs its own gestures)
-  let sx = null, sy = null;
-  sbody.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-  sbody.addEventListener('touchend', (e) => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy) && !full) go(S.i + (dx < 0 ? 1 : -1)); sx = null; });
-}
-
-let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (full) sheet.style.height = ($('device').clientHeight * 0.88) + 'px'; else setPeek(); live?.resize?.(); }, 120); });
-// ----------------------------------------------------------- autopilot ---
-// The deck plays itself: studio's formant voice (vendor/chipvoice) reads lecture.js line by line,
-// each line driving the widget (sweep a slider, press a button, place the cursor) while it is said.
-// Subtitles always. The reader's own touch, key or page turn takes over: a touch pauses, a page
-// turn restarts the lecture on that slide. Autopilot never ticks a task or answers a prediction.
-const AP = { on: false, paused: false, k: 0, token: 0, actx: null, src: null, anim: null };
-window.__autopilot = AP;   // for the browser selftest
-let voice = null, vid = 0;
-const pendingVoice = new Map(), voiceCache = new Map();
-function renderLine(text) {
-  if (!voice) {
-    voice = new Worker(new URL('./voice.worker.js', import.meta.url), { type: 'module' });
-    voice.onmessage = (e) => { pendingVoice.get(e.data.id)?.(e.data); pendingVoice.delete(e.data.id); };
-  }
-  return new Promise((res) => { const id = ++vid; pendingVoice.set(id, res); voice.postMessage({ id, text }); });
-}
-const audioFor = (s, k) => {
-  const line = LECTURE[s]?.[k]; if (!line) return null;
-  const key = s + ':' + k;
-  if (!voiceCache.has(key)) voiceCache.set(key, renderLine(line.say));
-  return voiceCache.get(key);
-};
-const sleep = (ms, token) => new Promise((r) => setTimeout(r, ms));
-function play(rendered, seconds, token) {
-  // falls back to silence of the line's length if audio is unavailable, so the lecture still runs
-  return new Promise((resolve) => {
-    const done = () => { AP.src = null; resolve(); };
-    try {
-      if (!AP.actx || !rendered?.audio) throw new Error('no audio');
-      const buf = AP.actx.createBuffer(1, rendered.audio.length, rendered.rate);
-      buf.copyToChannel(rendered.audio, 0);
-      const src = AP.actx.createBufferSource(), g = AP.actx.createGain();
-      g.gain.value = 0.9; src.buffer = buf; src.connect(g).connect(AP.actx.destination);
-      src.onended = done; AP.src = src; src.start();
-    } catch { AP.src = { stop: done }; setTimeout(() => { if (AP.src) done(); }, seconds * 1000); }
-  });
-}
-function stopSound() { const s = AP.src; AP.src = null; try { s?.stop(); } catch {} cancelAnimationFrame(AP.anim); }
-function chartEl() { return stage.querySelector('.w .plot svg:not([style*="pointer-events:none"]), .w .plot canvas'); }
-function act(line, seconds) {
-  if (line.click) stage.querySelector(line.click)?.click();
-  if (line.hover) {
-    const el = chartEl(), b = el?.getBoundingClientRect();
-    if (b) el.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerType: 'mouse', clientX: b.left + b.width * line.hover[0], clientY: b.top + b.height * line.hover[1] }));
-  }
-  if (line.drive) {
-    const [id, from, to] = line.drive, el = $(id); if (!el) return;
-    const t0 = performance.now(), T = Math.max(400, seconds * 850);
-    const step = (now) => {
-      const u = Math.min(1, (now - t0) / T), e = u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2;
-      el.value = from + (to - from) * e; el.dispatchEvent(new Event('input', { bubbles: true }));
-      if (u < 1) AP.anim = requestAnimationFrame(step);
-    };
-    AP.anim = requestAnimationFrame(step);
-  }
-}
-function showSub(text) { $('subText').textContent = text; $('sub').classList.toggle('on', !!text); }
-function lectureLabel() {
-  const b = $('lectureBtn');
-  b.textContent = !AP.on ? '▶ lecture' : AP.paused ? '▶ resume' : '❚❚ pause';
-  b.classList.toggle('on', AP.on);
-}
-async function lectureLoop(token) {
-  while (AP.on && !AP.paused && token === AP.token) {
-    const lines = LECTURE[S.i] || [];
-    if (AP.k >= lines.length) {
-      if (S.i >= SLIDES.length - 1) { stopLecture(); return; }
-      await sleep(900); if (token !== AP.token) return;
-      AP.k = 0; go(S.i + 1, { auto: true }); await sleep(500); if (token !== AP.token) return;
-      continue;
-    }
-    const s = S.i, k = AP.k, line = lines[k], seconds = DUR[s]?.[k] || 3;
-    audioFor(s, k + 1) || audioFor(s + 1, 0);           // render the next line while this one plays
-    const rendered = await audioFor(s, k); if (token !== AP.token) return;
-    showSub(line.text || line.say);
-    act(line, seconds);
-    await play(rendered, seconds, token); if (token !== AP.token) return;
-    if (line.wait) { await sleep(line.wait); if (token !== AP.token) return; }
-    AP.k++;
-  }
-}
-function startLecture() {
-  try { AP.actx = AP.actx || new (window.AudioContext || window.webkitAudioContext)(); AP.actx.resume?.(); } catch { AP.actx = null; }
-  if (full) setFull(false);
-  closeChat();
-  AP.on = true; AP.paused = false; lectureLabel(); lectureLoop(++AP.token);
-}
-function pauseLecture() { if (!AP.on || AP.paused) return; AP.paused = true; AP.token++; stopSound(); lectureLabel(); }
-function restartLecture() { AP.token++; stopSound(); AP.paused = false; lectureLabel(); setTimeout(() => lectureLoop(AP.token), 350); }
-function stopLecture() { AP.on = false; AP.paused = false; AP.token++; AP.k = 0; stopSound(); showSub(''); lectureLabel(); }
-$('lectureBtn').onclick = () => (!AP.on ? startLecture() : AP.paused ? (AP.paused = false, lectureLabel(), lectureLoop(++AP.token)) : pauseLecture());
-$('apStop').onclick = stopLecture;
-// the reader's own hands take over (synthetic events from act() are not trusted, so they don't count)
-for (const ev of ['pointerdown', 'keydown', 'wheel']) stage.addEventListener(ev, (e) => { if (e.isTrusted && AP.on && !AP.paused) pauseLecture(); }, { capture: true, passive: true });
-
-// ----------------------------------------------------------- the chatbot ---
-// POST /api/ask on the proofs worker: Llama 3.3 70B on Workers AI, with this deck's
-// text (context.txt) loaded server-side. We send only the question, the slide and
-// a short history. Answers stream back as server-sent events.
-const CHAT_KEY = 'riemann-learn-chat-v1';
-let chatLog = [];
-try { chatLog = JSON.parse(localStorage.getItem(CHAT_KEY) || '[]').slice(-30); } catch {}
-const saveChat = () => { try { localStorage.setItem(CHAT_KEY, JSON.stringify(chatLog.slice(-30))); } catch {} };
-const linkSlides = (t) => esc(t).replace(/\b[Ss]lides? (\d{1,2})\b/g, (m, n) => +n >= 1 && +n <= SLIDES.length ? `<a href="#${n}">${m}</a>` : m);
-function renderMsgs() {
-  $('msgs').innerHTML = chatLog.length ? chatLog.map((m) => `<div class="msg ${m.role}${m.err ? ' err' : ''}"><span class="meta">${m.role === 'user' ? `you · slide ${m.slide}` : `answer${m.by ? ' · ' + esc(m.by) : ''}`}</span>${linkSlides(m.content)}</div>`).join('')
-    : `<p style="color:var(--muted);font-size:0.8rem">Ask anything about this slide or the deck. The model has the whole deck, its notes and the reference page in front of it, and it answers from them first.</p><p style="color:var(--muted);font-size:0.72rem">Your question is sent to Google (Gemini) to answer, or to Cloudflare (Llama) when Gemini is busy. Don't include anything private.</p>`;
-  $('msgs').scrollTop = $('msgs').scrollHeight;
-}
-function renderChips() {
-  const t = SLIDES[S.i].t;
-  const chips = [`Explain "${t}" more simply`, 'Why does this matter for the primes?', 'What should I take away from this slide?'];
-  $('chips').innerHTML = chips.map((c) => `<button>${esc(c)}</button>`).join('');
-  $('chips').querySelectorAll('button').forEach((b) => b.onclick = () => sendQ(b.textContent));
-}
-function openChat() { pauseLecture(); $('chat').classList.add('on'); $('chatSlide').textContent = S.i + 1; renderChips(); renderMsgs(); setTimeout(() => $('q').focus(), 50); }
-function closeChat() { $('chat').classList.remove('on'); }
-let asking = false;
-async function sendQ(q) {
-  q = q.trim(); if (!q || asking) return;
-  asking = true; $('send').disabled = true; $('q').value = '';
-  const history = chatLog.filter((m) => !m.err).slice(-6).map(({ role, content }) => ({ role, content }));
-  chatLog.push({ role: 'user', content: q, slide: S.i + 1 });
-  const ans = { role: 'assistant', content: '' }; chatLog.push(ans); renderMsgs();
-  try {
-    const r = await fetch('/api/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ deck: 'riemann', slide: S.i + 1, q, history }) });
-    if (!r.ok) { let m = `The model did not answer (${r.status}).`; try { m = (await r.json()).error || m; } catch {} throw new Error(m); }
-    const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '';
-    for (;;) {
-      const { value, done } = await rd.read(); if (done) break;
-      buf += dec.decode(value, { stream: true });
-      let k; while ((k = buf.indexOf('\n')) >= 0) {
-        const line = buf.slice(0, k).trim(); buf = buf.slice(k + 1);
-        if (!line.startsWith('data:')) continue;
-        const data = line.slice(5).trim(); if (data === '[DONE]') continue;
-        // the worker sends every token as a string (it re-encodes Workers AI's stream from the exact
-        // delta text); String() and the != null test still keep a stray numeric 0
-        try { const j = JSON.parse(data); if (j.provider) { ans.by = j.label || j.provider; renderMsgs(); continue; } if (j.response != null && j.response !== '') { ans.content += String(j.response); renderMsgs(); } } catch {}
-      }
-    }
-    if (!ans.content.trim()) throw new Error('The model sent an empty answer. Try rephrasing.');
-  } catch (e) { ans.content = String(e.message || e); ans.err = true; }
-  saveChat(); renderMsgs(); asking = false; $('send').disabled = false;
-}
-$('askBtn').onclick = () => ($('chat').classList.contains('on') ? closeChat() : openChat());
-$('chatClose').onclick = closeChat;
-$('send').onclick = () => sendQ($('q').value);
-$('q').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendQ($('q').value); } });
-$('msgs').addEventListener('click', (e) => { if (e.target.tagName === 'A' && e.target.getAttribute('href')?.startsWith('#')) closeChat(); });
-
-theme.mount($('theme'));
-theme.onChange(() => live?.resize?.());
-const start = parseInt(location.hash.slice(1), 10);
-go(start ? start - 1 : S.i);
+runDeck({
+  key: 'riemann-learn-v1', chatKey: 'riemann-learn-chat-v1', deck: 'riemann',
+  title: 'riemann · learn',
+  blurb: 'Twenty slides. Each is a live widget; the notes sit over it. Pull the sheet up for the lecture, tap next or use ← → keys.',
+  back: { href: '../', label: 'riemann' },
+  SLIDES, LECTURE, DUR, LEXICON,
+  chips: (s) => [`Explain "${s.t}" more simply`, 'Why does this matter for the primes?', 'What should I take away from this slide?'],
+});
 </script>
 </body>
 </html>

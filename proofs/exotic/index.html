@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>exotic — spheres, and the strangeness of four dimensions</title>
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#2a78d6">
+<meta name="description" content="Hyperspheres in nine phone-sized slides, each a live widget: ball volumes that peak in dimension five, slicing and projecting spheres, homeomorphic versus diffeomorphic, Milnor's 28 seven-spheres, why dimension four is special, and Khovanov homology computed live. Then the December 2026 claim that the smooth four-dimensional Poincaré conjecture is false (family 381 of the openai/math release): what it says, and what is and isn't checked.">
+<link rel="stylesheet" href="../deck/deck.css">
+<style>
+.fig { flex: 0 0 auto; height: 34%; padding: 0 0.6rem; }
+.fig svg { width: 100%; height: 100%; display: block; }
+.fig svg text { font-family: var(--mono); fill: var(--muted); }
+.kb { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.lean { font-family: var(--mono); font-size: 0.62rem; background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 0.45rem; margin: 0.3rem 0.8rem; white-space: pre-wrap; color: var(--fg); }
+</style>
+</head>
+<body>
+<script type="module">
+import * as X from './exotic.js';
+import { css, frame, path, axes, cursor } from '../deck/kit.js';
+import { runDeck, $, esc, knob, W } from '../deck/deck.js';
+import { LECTURE } from './lecture.js';
+import { DUR, LEXICON } from './narration.js';
+
+const argmax = (r) => { let b = 0; for (let n = 1; n <= 40; n++) if (X.ballVolume(n, r) > X.ballVolume(b, r)) b = n; return b; };
+
+// ----------------------------------------------------------- slides ---
+const SLIDES = [
+{
+  ch: 'spheres', t: 'Balls and spheres in every dimension',
+  cap: 'A sphere is every point at distance 1 from a centre, in any number of dimensions. The unit ball inside it grows in volume up to dimension 5, then shrinks toward nothing.',
+  pred: { q: 'In which dimension does the unit ball have the largest volume?', opts: ['3', '5', 'it keeps growing'], a: 1, why: 'Dimension 5, with volume 8π²/15 ≈ 5.26. After that the factor 2π/n that each new pair of dimensions brings is less than 1, and the volume shrinks toward 0.' },
+  do: 'Find the dimension where the ball is biggest, then change the radius and find it again.',
+  notes: `<h3>Spheres and balls, named by their own dimension</h3><p>The n-ball is every point within distance r of a centre in n-space. Its boundary is the (n−1)-sphere: S¹ is the circle, S² the ordinary sphere surface, S³ the three-dimensional sphere that lives in 4-space, and S⁴ the four-dimensional sphere in 5-space that this deck is about. A sphere is named by its own dimension, not the space around it.</p><h3>The volume formula</h3><p class="eq">V<sub>n</sub> = π<sup>n/2</sup> / Γ(n/2 + 1),&nbsp;&nbsp; V<sub>n</sub> = (2π/n)·V<sub>n−2</sub></p><p>V₂ = π, V₃ = 4π/3, V₄ = π²/2, V₅ = 8π²/15. The boundary sphere's size is n·V<sub>n</sub>, which peaks two dimensions later, at n = 7 (the 6-sphere). Each step of two dimensions multiplies by 2π/n, which drops below 1 once n &gt; 6. So the unit ball peaks at n = 5 and then shrinks to 0, while the cube around it keeps volume 2ⁿ. In high dimensions almost all of a cube is in its corners.</p><h3>The radius moves the peak</h3><p>A ball of radius r has volume rⁿ·V<sub>n</sub>, so a larger radius pushes the peak to higher dimensions. "Which dimension is biggest" is a question about the unit of length, not about the dimensions.</p>`,
+  mount(el, ctx) {
+    el.innerHTML = W(`<div class="ctl">${knob('kn', 'dimension', 1, 20, 1, 3)}${knob('kr', 'radius', 0.5, 2, 0.05, 1)}</div><div class="read"><div><b id="r1"></b><span id="r1l">volume of the ball</span></div><div><b id="r2"></b><span>largest at</span></div><div><b id="r3"></b><span id="r3l">size of its boundary sphere</span></div></div><div class="plot"><svg id="p"></svg></div>`);
+    const draw = () => {
+      const n = +$('kn').value, r = +$('kr').value; $('kno').textContent = n; $('kro').textContent = r.toFixed(2);
+      const V = []; for (let d = 0; d <= 20; d++) V.push([d, X.ballVolume(d, r), X.ballVolume(d, r).toPrecision(4)]);
+      const top = Math.max(...V.map((p) => p[1])) * 1.12, best = argmax(r);
+      const f = frame($('p'), { x: [-0.5, 20.5], y: [0, top] });
+      let g = axes(f, [0, 5, 10, 15, 20].map((v) => [v, v]), [[0, 0], [top / 1.1, (top / 1.1).toPrecision(3)]], 'n', '');
+      const bw = (f.X(1) - f.X(0)) * 0.7;
+      for (const [d, v] of V) g += `<rect x="${f.X(d) - bw / 2}" y="${f.Y(v)}" width="${bw}" height="${f.Y(0) - f.Y(v)}" fill="${d === n ? css('--accent') : css('--accent-faint')}"/>`;
+      $('p').innerHTML = g;
+      cursor($('p'), f, [{ name: 'volume of the ball', color: css('--accent'), pts: V }], { xfmt: (d) => `dimension n = ${d}` });
+      $('r1').textContent = X.ballVolume(n, r).toPrecision(4); $('r1l').textContent = `volume of the ${n}-ball of radius ${r.toFixed(2)}`;
+      $('r2').textContent = `n = ${best}`;
+      $('r3').textContent = X.sphereSize(n - 1, r).toPrecision(4); $('r3l').textContent = `size of its boundary, S${n - 1 === 1 ? '¹' : n - 1 === 2 ? '²' : n - 1 === 3 ? '³' : '^' + (n - 1)}`;
+      if (n === best && Math.abs(r - 1) > 0.2 && ctx.state.sawUnitPeak) ctx.done();
+      if (n === 5 && Math.abs(r - 1) < 0.001) { ctx.state.sawUnitPeak = true; ctx.save(); }
+    };
+    $('kn').oninput = draw; $('kr').oninput = draw; draw(); return { resize: draw };
+  },
+},
+{
+  ch: 'spheres', t: 'Seeing S³ by slicing it',
+  cap: 'Slice a sphere with flat cuts and every slice is a smaller sphere one dimension down. A 3D creature watching S³ drift through its space sees a point grow into a ball-shaped sphere, then shrink away.',
+  pred: { q: 'A four-dimensional sphere drifts through our three-dimensional space. What would we see?', opts: ['a sphere that grows, then shrinks', 'a flat circle', 'nothing at all'], a: 0, why: 'A sphere that grows from a point, reaches full size, then shrinks back to a point and vanishes. Each moment shows one slice, and every slice of S³ is an ordinary 2-sphere.' },
+  do: 'Sweep the cut from one pole to the other.',
+  notes: `<h3>Every slice is a sphere</h3><p>Cut Sⁿ (in (n+1)-space) by the flat slab x<sub>n+1</sub> = h. What's left is the set of points with x₁² + … + xₙ² = 1 − h²: an (n−1)-sphere of radius √(1 − h²). Circles slice into pairs of points, ordinary spheres slice into circles, and S³ slices into ordinary spheres.</p><h3>The sizes</h3><p>The chart shows each slice's size against the height of the cut: the length of a circle slice of S², the area of a sphere slice of S³, and the volume of an S³-shaped slice of S⁴. The higher the dimension, the more the size piles up near the middle. That's the same effect that makes high-dimensional balls nearly all equator.</p><h3>A 4-manifold as a movie of 3D slices</h3><p>Topologists picture 4-manifolds exactly this way: as a movie of 3-dimensional slices. A knotted surface in 4-space is drawn as a sequence of knots and links that change from frame to frame. The 2026 papers' "sweep operators" (slide 7's notes) are tools of this kind.</p>`,
+  mount(el, ctx) {
+    el.innerHTML = W(`<div class="ctl">${knob('kh', 'cut height', -1, 1, 0.01, -0.6)}</div><div class="read"><div><b id="r1"></b><span>slice radius √(1 − h²)</span></div></div><div class="fig"><svg id="s"></svg></div><div class="plot"><svg id="p"></svg></div>`);
+    let lo = false, hi = false;
+    const draw = () => {
+      const h = +$('kh').value, rho = X.sliceRadius(h); $('kho').textContent = h.toFixed(2);
+      if (h < -0.95) lo = true; if (h > 0.95) hi = true;
+      // the figure: the slice of S³, a sphere of radius ρ, drawn shaded
+      const s = $('s'), b = s.getBoundingClientRect(), Wd = Math.max(200, b.width), Hd = Math.max(80, b.height), R = Hd * 0.42 * rho, cx = Wd / 2, cy = Hd / 2;
+      s.setAttribute('viewBox', `0 0 ${Wd} ${Hd}`);
+      s.innerHTML = `<defs><radialGradient id="sh" cx="0.35" cy="0.35" r="0.75"><stop offset="0" stop-color="${css('--bg')}"/><stop offset="1" stop-color="${css('--accent')}"/></radialGradient></defs><circle cx="${cx}" cy="${cy}" r="${Hd * 0.42}" fill="none" stroke="${css('--rule')}" stroke-dasharray="3 3"/>${R > 0.5 ? `<circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#sh)"/>` : `<circle cx="${cx}" cy="${cy}" r="2" fill="${css('--accent')}"/>`}<text x="${8}" y="${Hd - 6}" font-size="9">the slice we see: a sphere of radius ${rho.toFixed(2)}</text>`;
+      const S2 = [], S3 = [], S4 = [];
+      for (let i = 0; i <= 200; i++) { const x = -1 + i / 100, r = X.sliceRadius(x); S2.push([x, X.sphereSize(1, r), X.sphereSize(1, r).toFixed(3)]); S3.push([x, X.sphereSize(2, r), X.sphereSize(2, r).toFixed(3)]); S4.push([x, X.sphereSize(3, r), X.sphereSize(3, r).toFixed(3)]); }
+      const top = 2 * Math.PI ** 2 * 1.1;
+      const f = frame($('p'), { x: [-1, 1], y: [0, top] });
+      let g = axes(f, [[-1, '−1'], [0, '0'], [1, '1']], [[0, 0], [2 * Math.PI ** 2, '2π²']], 'h', 'slice size');
+      g += `<line x1="${f.X(h)}" x2="${f.X(h)}" y1="${f.pad.t}" y2="${f.H - f.pad.b}" stroke="${css('--fg')}" stroke-opacity="0.4"/>`;
+      g += `<text x="${f.W - 12}" y="${f.pad.t + 10}" font-size="9" text-anchor="end" style="fill:${css('--claim')}">S⁴: slices are S³</text><text x="${f.W - 12}" y="${f.pad.t + 22}" font-size="9" text-anchor="end" style="fill:${css('--accent')}">S³: slices are spheres</text><text x="${f.W - 12}" y="${f.pad.t + 34}" font-size="9" text-anchor="end">S²: slices are circles</text>`;
+      g += `<path d="${path(S2, f.X, f.Y)}" fill="none" stroke="${css('--muted')}" stroke-width="1.4"/><path d="${path(S3, f.X, f.Y)}" fill="none" stroke="${css('--accent')}" stroke-width="2"/><path d="${path(S4, f.X, f.Y)}" fill="none" stroke="${css('--claim')}" stroke-width="1.6"/>`;
+      $('p').innerHTML = g;
+      cursor($('p'), f, [{ name: 'S³: slice area', color: css('--accent'), pts: S3 }, { name: 'S²: slice length', color: css('--muted'), pts: S2 }, { name: 'S⁴: slice volume', color: css('--claim'), pts: S4 }], { xfmt: (x) => `h = ${x.toFixed(2)}` });
+      $('r1').textContent = rho.toFixed(3);
+      if (lo && hi) ctx.done();
+    };
+    $('kh').oninput = draw; draw(); return { resize: draw };
+  },
+},
+{
+  ch: 'spheres', t: 'Stereographic projection: Sⁿ is ℝⁿ plus one point',
+  cap: 'Shine a light from the north pole: every other point of the sphere casts a shadow on the flat space below. The north pole itself goes to infinity, so a sphere is flat space with one point added.',
+  pred: { q: 'Where does the north pole itself land?', opts: ['at 0', 'at infinity: the one extra point', 'it is removed'], a: 1, why: 'At infinity. Points near the north pole cast shadows further and further out, so Sⁿ is ℝⁿ with a single point at infinity glued on.' },
+  do: 'Push the point up to the north pole and watch its shadow run away.',
+  notes: `<h3>The map</h3><p>For the circle, the point at angle φ from the north pole N = (0, 1) casts its shadow from N onto the line y = 0 at x = cot(φ/2). The south pole lands at 0, the equator at ±1, and as φ → 0 the shadow runs off to infinity. The same formula, one coordinate at a time, identifies Sⁿ minus a point with ℝⁿ.</p><h3>An exotic S⁴ minus a point is an exotic ℝ⁴</h3><p>Taking one point out of S⁴ leaves ℝ⁴. So an exotic S⁴, if it exists, minus a point is a smooth ℝ⁴. Exotic ℝ⁴s are already known to exist: ℝⁿ has exactly one smooth structure for every n ≠ 4, and ℝ⁴ has uncountably many. That came out of Freedman's and Donaldson's work in the early 1980s (Gompf and Taubes showed there are uncountably many). It's one reason dimension 4 was suspected of hiding an exotic sphere.</p>`,
+  mount(el, ctx) {
+    el.innerHTML = W(`<div class="ctl">${knob('kp', 'angle from N', 0.05, 3.14, 0.01, 2)}</div><div class="read"><div><b id="r1"></b><span>where the shadow lands, cot(φ/2)</span></div></div><div class="fig"><svg id="s"></svg></div><div class="plot"><svg id="p"></svg></div>`);
+    const draw = () => {
+      const ph = +$('kp').value, x = X.stereo(ph); $('kpo').textContent = ph.toFixed(2);
+      const s = $('s'), b = s.getBoundingClientRect(), Wd = Math.max(200, b.width), Hd = Math.max(80, b.height);
+      s.setAttribute('viewBox', `0 0 ${Wd} ${Hd}`);
+      const R = Hd * 0.36, cx = Wd / 2, cy = Hd * 0.46, ly = cy;   // the line y = 0 through the centre
+      const P = [cx + R * Math.sin(ph), cy - R * Math.cos(ph)], N = [cx, cy - R], Sx = cx + R * x;
+      const clipX = Math.max(-40, Math.min(Wd + 40, Sx));
+      s.innerHTML = `<line x1="0" x2="${Wd}" y1="${ly}" y2="${ly}" stroke="${css('--rule')}"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${css('--fg')}" stroke-opacity="0.6"/>`
+        + `<line x1="${N[0]}" y1="${N[1]}" x2="${clipX}" y2="${N[1] + (ly - N[1]) * (clipX - N[0]) / (Sx - N[0] || 1e-9)}" stroke="${css('--claim')}" stroke-width="1.2"/>`
+        + `<circle cx="${N[0]}" cy="${N[1]}" r="4" fill="${css('--fg')}"/><text x="${N[0] + 6}" y="${N[1] - 4}" font-size="9">N</text>`
+        + `<circle cx="${P[0]}" cy="${P[1]}" r="5" fill="${css('--accent')}"/>${Math.abs(Sx - cx) < Wd ? `<circle cx="${Sx}" cy="${ly}" r="5" fill="${css('--claim')}"/>` : `<text x="${Sx > cx ? Wd - 6 : 6}" y="${ly - 6}" font-size="10" text-anchor="${Sx > cx ? 'end' : 'start'}" style="fill:${css('--claim')}">shadow off the page →</text>`}`;
+      const pts = []; for (let i = 0; i <= 300; i++) { const p = 0.05 + (3.14 - 0.05) * i / 300, v = X.stereo(p); pts.push([p, Math.min(10, v), v.toFixed(3)]); }
+      const f = frame($('p'), { x: [0.05, 3.14], y: [0, 10.5] });
+      let g = axes(f, [[0.05, '0'], [Math.PI / 2, 'π/2'], [3.14, 'π']], [[0, 0], [1, 1], [10, '10+']], 'φ', 'shadow x');
+      g += `<path d="${path(pts, f.X, f.Y)}" fill="none" stroke="${css('--accent')}" stroke-width="1.8"/><line x1="${f.X(ph)}" x2="${f.X(ph)}" y1="${f.pad.t}" y2="${f.H - f.pad.b}" stroke="${css('--fg')}" stroke-opacity="0.4"/>`;
+      $('p').innerHTML = g;
+      cursor($('p'), f, [{ name: 'shadow at', color: css('--accent'), pts }], { xfmt: (p) => `φ = ${p.toFixed(2)}` });
+      $('r1').textContent = x > 1e4 ? '≈ ∞' : x.toFixed(3);
+      if (ph < 0.1) ctx.done();
+    };
+    $('kp').oninput = draw; draw(); return { resize: draw };
+  },
+},
+{
+  ch: 'smooth', t: 'Same shape, different smooth thing',
+  cap: 'Two spaces are homeomorphic if one can be stretched onto the other continuously, and diffeomorphic if the stretching and its inverse are smooth. The map x ↦ x³ is a homeomorphism of the line but not a diffeomorphism.',
+  pred: { q: 'x ↦ x³ is a smooth, one-to-one map of the line onto itself. Is it a diffeomorphism?', opts: ['yes', 'no: its inverse is not smooth at 0'], a: 1, why: 'No. Its inverse, the cube root, has infinite slope at 0. Smoothness has to hold both ways, and here it fails at one point.' },
+  do: 'Move to x = 0 and read the inverse\'s slope.',
+  notes: `<h3>Homeomorphic and diffeomorphic</h3><p>A <b>homeomorphism</b> is a continuous bijection with a continuous inverse: the topologist's "same shape". A <b>diffeomorphism</b> is the same with "smooth" (infinitely differentiable) in place of "continuous". A smooth manifold is a space together with a choice of which functions count as smooth, its smooth structure.</p><h3>An exotic sphere</h3><p>An <b>exotic n-sphere</b> is a smooth manifold that is homeomorphic to Sⁿ but not diffeomorphic to it. No continuous deformation can make it smooth in the standard sphere's sense. The smooth Poincaré conjecture in dimension n says there are none: every smooth manifold that is homotopy equivalent to Sⁿ is diffeomorphic to it. In dimension 4, Freedman showed that homotopy equivalent to S⁴ already implies homeomorphic, so the question is only about smoothness.</p><h3>The line is not exotic</h3><p>Use x³ as a coordinate chart on the line and you get a different smooth structure on paper. It is still diffeomorphic to the standard line, by the map x ↦ x<sup>1/3</sup> between the two. "Exotic" means that no diffeomorphism exists at all, not just that one particular map fails.</p>`,
+  mount(el, ctx) {
+    el.innerHTML = W(`<div class="ctl">${knob('kx', 'x', -1, 1, 0.01, 0.6)}</div><div class="read"><div><b id="r1"></b><span>slope of x³</span></div><div><b id="r2"></b><span>slope of its inverse ∛x</span></div></div><div class="plot"><svg id="p"></svg></div>`);
+    const draw = () => {
+      const x = +$('kx').value; $('kxo').textContent = x.toFixed(2);
+      const F = [], G = []; for (let i = 0; i <= 200; i++) { const t = -1 + i / 100; F.push([t, t ** 3, (t ** 3).toFixed(3)]); G.push([t, Math.cbrt(t), Math.cbrt(t).toFixed(3)]); }
+      const f = frame($('p'), { x: [-1, 1], y: [-1.1, 1.1] });
+      let g = axes(f, [[-1, '−1'], [0, '0'], [1, '1']], [[-1, '−1'], [0, 0], [1, 1]], 'x', '');
+      g += `<line x1="${f.X(0)}" x2="${f.X(0)}" y1="${f.pad.t}" y2="${f.H - f.pad.b}" stroke="${css('--rule')}"/><line x1="${f.pad.l}" x2="${f.W - f.pad.r}" y1="${f.Y(0)}" y2="${f.Y(0)}" stroke="${css('--rule')}"/>`;
+      g += `<path d="${path(F, f.X, f.Y)}" fill="none" stroke="${css('--accent')}" stroke-width="2"/><path d="${path(G, f.X, f.Y)}" fill="none" stroke="${css('--claim')}" stroke-width="2"/>`;
+      g += `<line x1="${f.X(x)}" x2="${f.X(x)}" y1="${f.pad.t}" y2="${f.H - f.pad.b}" stroke="${css('--fg')}" stroke-opacity="0.4"/>`;
+      g += `<text x="${f.W - 12}" y="${f.Y(0.85)}" font-size="9" text-anchor="end" style="fill:${css('--claim')}">∛x</text><text x="${f.W - 12}" y="${f.Y(0.45)}" font-size="9" text-anchor="end" style="fill:${css('--accent')}">x³</text>`;
+      $('p').innerHTML = g;
+      cursor($('p'), f, [{ name: 'x³', color: css('--accent'), pts: F }, { name: '∛x', color: css('--claim'), pts: G }], { xfmt: (t) => `x = ${t.toFixed(2)}` });
+      $('r1').textContent = (3 * x * x).toFixed(4);
+      $('r2').textContent = Math.abs(x) < 0.005 ? '∞' : (1 / (3 * Math.cbrt(x * x))).toFixed(2);
+      if (Math.abs(x) < 0.02) ctx.done();
+    };
+    $('kx').oninput = draw; draw(); return { resize: draw };
+  },
+},
+{
+  ch: 'smooth', t: 'Exotic spheres exist: Milnor\'s 28 seven-spheres',
+  cap: 'In 1956 Milnor found smooth 7-spheres that are not the standard one. Kervaire and Milnor counted them: 28. Each dimension has its own count, and dimension 4 was the open case.',
+  pred: { q: 'How many different smooth 7-spheres are there (counting orientation)?', opts: ['1', '2', '28'], a: 2, why: '28, by Kervaire and Milnor (1963). Every one is homeomorphic to S⁷, and no two are diffeomorphic by an orientation-preserving map.' },
+  do: 'Find the first dimension with more than one smooth sphere.',
+  notes: `<h3>The groups of homotopy spheres</h3><p>Smooth homotopy n-spheres form a group Θ<sub>n</sub> under connected sum: cut a small ball out of each and glue along the boundary. The chart shows how many elements each has, on a log scale. These come from Kervaire–Milnor (1963) and later stable-homotopy computations. |Θ₇| = 28, |Θ₁₁| = 992, |Θ₁₅| = 16256, |Θ₁₉| = 523264.</p><h3>A formula from Bernoulli numbers</h3><p>Part of Θ<sub>4k−1</sub> is the subgroup bP<sub>4k</sub> of spheres that bound parallelizable manifolds. Its order is 2<sup>2k−2</sup>(2<sup>2k−1</sup> − 1)·num(4B<sub>2k</sub>/k), where B<sub>2k</sub> is a Bernoulli number. This page computes it exactly: 28, 992, 8128, 261632. In dimension 7 it is all of Θ₇.</p><h3>Where the conjecture is true</h3><p>The topological Poincaré conjecture is proved in every dimension: Smale (n ≥ 5, 1961), Freedman (n = 4, 1982) and Perelman (n = 3, 2003). The smooth version is true in dimensions 1, 2, 3, 5, 6, 12, 56 and 61, among those where it is known, and false in many others. Dimension 4 was the one case nobody could settle either way.</p>`,
+  mount(el, ctx) {
+    el.innerHTML = W(`<div class="ctl">${knob('kd', 'dimension', 1, 20, 1, 3)}</div><div class="read"><div><b id="r1"></b><span id="r1l">smooth spheres</span></div><div><b id="r2"></b><span id="r2l">bP part (Bernoulli)</span></div></div><div class="plot"><svg id="p"></svg></div>`);
+    const draw = () => {
+      const n = +$('kd').value; $('kdo').textContent = n;
+      const pts = []; for (let d = 1; d <= 20; d++) { const v = X.THETA[d]; pts.push([d, v == null ? 0 : Math.log10(v), v == null ? 'unknown (the open case)' : `${v.toLocaleString('en-US')} smooth ${d}-sphere${v > 1 ? 's' : ''}`]); }
+      const f = frame($('p'), { x: [0.4, 20.6], y: [0, 6.2] });
+      let g = axes(f, [1, 4, 7, 11, 15, 19].map((d) => [d, d]), [[0, '1'], [2, '10²'], [4, '10⁴'], [6, '10⁶']], 'n', '');
+      const bw = (f.X(1) - f.X(0)) * 0.7;
+      for (const [d, v] of pts) {
+        if (d === 4) { g += `<rect x="${f.X(d) - bw / 2}" y="${f.Y(6)}" width="${bw}" height="${f.Y(0) - f.Y(6)}" fill="none" stroke="${css('--claim')}" stroke-dasharray="3 3"/><text x="${f.X(d)}" y="${f.Y(6.05)}" font-size="11" text-anchor="middle" style="fill:${css('--claim')}">?</text>`; continue; }
+        g += `<rect x="${f.X(d) - bw / 2}" y="${f.Y(Math.max(v, 0.06))}" width="${bw}" height="${f.Y(0) - f.Y(Math.max(v, 0.06))}" fill="${d === n ? css('--accent') : css('--accent-faint')}"/>`;
+      }
+      $('p').innerHTML = g;
+      cursor($('p'), f, [{ name: '|Θ|', color: css('--accent'), pts }], { xfmt: (d) => `dimension ${d}` });
+      const v = X.THETA[n];
+      $('r1').textContent = v == null ? '?' : v.toLocaleString('en-US'); $('r1l').textContent = `smooth ${n}-spheres`;
+      if (n % 4 === 3 && n >= 7) { const b = X.bP((n + 1) / 4); $('r2').textContent = b.toLocaleString('en-US'); $('r2l').textContent = `bP${n + 1}, computed from the Bernoulli number B${(n + 1) / 2}`; }
+      else { $('r2').textContent = '—'; $('r2l').textContent = 'bP part (dimensions 7, 11, 15, 19)'; }
+      if (n === 7) ctx.done();
+    };
+    $('kd').oninput = draw; draw(); return { resize: draw };
+  },
+},
+{
+  ch: 'smooth', t: 'Dimension four: surfaces meet in points',
+  cap: 'In general position, a k-dimensional and an l-dimensional piece in n-space meet in dimension k + l − n. Two surfaces in 4-space meet in isolated points that can\'t simply be pushed apart, and that is where the higher-dimensional tools break down.',
+  pred: { q: 'Two 2-dimensional disks in 5-dimensional space, nudged into general position, meet in…', opts: ['a curve', 'points', 'nowhere'], a: 2, why: 'Nowhere: 2 + 2 − 5 < 0. In five or more dimensions surfaces slip past each other, which is the room the proofs in high dimensions need.' },
+  do: 'Set both pieces to dimension 2 and the space to 4.',
+  notes: `<h3>Counting dimensions</h3><p>In n-space a generic k-dimensional and l-dimensional piece meet in a set of dimension k + l − n, and miss entirely when that is negative. Two curves in the plane cross at points, and two curves in space miss. Two surfaces meet in curves in 3-space, at points in 4-space, and not at all in 5-space.</p><h3>The Whitney trick</h3><p>Smale's proof of the Poincaré conjecture in dimensions ≥ 5 (the h-cobordism theorem) cancels pairs of intersection points of 2-dimensional pieces. It does this by sliding across an embedded "Whitney disk", a 2-disk whose own self-intersections general position removes once n ≥ 5. In 4 dimensions the Whitney disk can intersect itself in points that won't go away, and the trick fails smoothly. Freedman (1982) made it work topologically with infinitely iterated Casson handles. Donaldson's gauge theory (1983) showed the smooth world really is different. That's why dimension four has exotic ℝ⁴s, and why its smooth Poincaré question stayed open.</p><h3>Too little room, too much room</h3><p>In dimensions 3 and below every topological manifold has exactly one smooth structure (Moise, 1952). From dimension 5 up, surgery theory counts the smooth structures exactly. Four is the dimension in between, with enough room for wild behaviour and not enough to tame it.</p>`,
+  mount(el, ctx) {
+    el.innerHTML = W(`<div class="ctl">${knob('ka', 'piece 1', 0, 3, 1, 1)}${knob('kb2', 'piece 2', 0, 3, 1, 1)}${knob('kdim', 'space', 2, 7, 1, 3)}</div><div class="read"><div><b id="r1"></b><span>where they meet</span></div></div><div class="plot"><svg id="p"></svg></div>`);
+    const say = (d) => (d < 0 ? 'nowhere' : d === 0 ? 'isolated points' : d === 1 ? 'curves' : d === 2 ? 'surfaces' : `${d}-dimensional pieces`);
+    const draw = () => {
+      const k = +$('ka').value, l = +$('kb2').value, n = +$('kdim').value; $('kao').textContent = k; $('kb2o').textContent = l; $('kdimo').textContent = n;
+      const pts = []; for (let d = 2; d <= 7; d++) { const v = X.genericDim(k, l, d); pts.push([d, v, `dimension ${v}: ${say(v)}`]); }
+      const f = frame($('p'), { x: [1.5, 7.5], y: [-6, 6] });
+      let g = axes(f, [2, 3, 4, 5, 6, 7].map((d) => [d, d]), [[-5, '−5'], [-1, '−1'], [0, '0'], [5, '5']], 'n', 'k + l − n');
+      g += `<rect x="${f.pad.l}" y="${f.Y(-0.5)}" width="${f.W - f.pad.l - f.pad.r}" height="${f.Y(-6) - f.Y(-0.5)}" fill="${css('--good-faint')}"/><text x="${f.W - 12}" y="${f.Y(-5.3)}" font-size="9" text-anchor="end" style="fill:${css('--good')}">they miss: room to move</text>`;
+      g += `<line x1="${f.pad.l}" x2="${f.W - f.pad.r}" y1="${f.Y(0)}" y2="${f.Y(0)}" stroke="${css('--claim')}" stroke-dasharray="4 3"/>`;
+      const bw = (f.X(1) - f.X(0)) * 0.6;
+      for (const [d, v] of pts) { const y0 = f.Y(0), y1 = f.Y(v === 0 ? 0.15 : v); g += `<rect x="${f.X(d) - bw / 2}" y="${Math.min(y0, y1)}" width="${bw}" height="${Math.max(2, Math.abs(y1 - y0))}" fill="${d === n ? css('--accent') : css('--accent-faint')}"/>`; }
+      $('p').innerHTML = g;
+      cursor($('p'), f, [{ name: 'they meet in', color: css('--accent'), pts }], { xfmt: (d) => `${k}- and ${l}-dimensional in ${d}-space` });
+      $('r1').textContent = say(X.genericDim(k, l, n));
+      if (k === 2 && l === 2 && n === 4) ctx.done();
+    };
+    for (const id of ['ka', 'kb2', 'kdim']) $(id).oninput = draw;
+    draw(); return { resize: draw };
+  },
+},
+{
+  ch: 'detecting', t: 'Khovanov homology, computed live',
+  cap: 'Khovanov homology turns a knot diagram into a table of numbers that doesn\'t depend on how the knot is drawn. Its graded Euler characteristic is the Jones polynomial. A version of it for 4-manifolds is one of the two tools the 2026 papers use to detect exotic spheres.',
+  pred: { q: 'Add a twist (a Reidemeister I move) to a knot\'s diagram. Does its Khovanov table change?', opts: ['yes', 'no'], a: 1, why: 'No. Khovanov homology is an invariant: the extra crossing doubles the size of the computation, and every new piece cancels. Try it.' },
+  do: 'Pick a knot, add a twist, and check that the table stays the same.',
+  notes: `<h3>The cube of resolutions, over 𝔽₂</h3><p>Each crossing of a diagram can be smoothed in two ways. For n crossings that gives 2ⁿ collections of circles, the "cube of resolutions". Each circle carries a two-dimensional space, neighbouring corners of the cube are joined by merge and split maps, and the homology of the resulting complex is Khovanov homology. This page computes it from the knot's planar-diagram code over the two-element field 𝔽₂, exactly, every time you choose a knot. A dot at (h, q) means a class in homological degree h and quantum degree q.</p><h3>Checks this page runs</h3><p>The selftest confirms three things. The Euler characteristic, Σ (−1)<sup>h</sup> q<sup>j</sup> rank, equals (q + q⁻¹)·V(q²), where the Jones polynomial V comes from a separate Kauffman-bracket computation. The Jones polynomials match the Knot Atlas. And adding a twist of either sign on any edge leaves the whole table unchanged. Over 𝔽₂ these thin knots have total rank twice their determinant.</p><h3>From knots to 4-manifolds</h3><p>Khovanov (2000) built the theory. Kronheimer and Mrowka (2011) showed it detects the unknot, and Rasmussen extracted from it an invariant with consequences for smooth 4-dimensional topology. Morrison, Walker and Wedrich extended it to 4-manifolds as "skein lasagna modules", and in 2024 Ren and Willis used those to tell apart exotic pairs of 4-manifolds. The first 2026 paper claims a rational skein lasagna computation that distinguishes homotopy 4-spheres from S⁴. That computation is far beyond what this page does.</p>`,
+  mount(el, ctx) {
+    const ids = Object.keys(X.KNOTS);
+    el.innerHTML = W(`<div class="ctl"><div class="kb">${ids.map((id) => `<button class="b" data-k="${id}">${esc(X.KNOTS[id].name)}</button>`).join('')}<button class="b" id="kink">+ twist</button></div></div><div class="read"><div><b id="r1"></b><span>Jones polynomial V(t)</span></div><div><b id="r2"></b><span>total rank over 𝔽₂</span></div></div><div class="plot"><svg id="p"></svg></div>`);
+    let knot = '3_1', kink = false;
+    const draw = () => {
+      const pd = kink ? X.addKink(X.KNOTS[knot].pd.length ? X.KNOTS[knot].pd : [[1, 1, 2, 2]], 1, 1) : X.KNOTS[knot].pd;
+      const kh = X.khovanov(pd), V = X.jones(pd);
+      const pts = [...kh].map(([key, r]) => { const [h, q] = key.split(',').map(Number); return [h, q, `rank ${r} at h = ${h}, q = ${q}`]; }).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      const hs = pts.map((p) => p[0]), qs = pts.map((p) => p[1]);
+      const f = frame($('p'), { x: [Math.min(-1, ...hs) - 0.6, Math.max(1, ...hs) + 0.6], y: [Math.min(...qs) - 1.5, Math.max(...qs) + 1.5] });
+      const hx = []; for (let h = Math.min(-1, ...hs); h <= Math.max(1, ...hs); h++) hx.push([h, h]);
+      const qy = [...new Set(qs)].map((q) => [q, q]);
+      let g = axes(f, hx, qy, 'h', 'q');
+      for (const [h, q] of pts) g += `<circle cx="${f.X(h)}" cy="${f.Y(q)}" r="7" fill="${css('--accent')}"/><text x="${f.X(h)}" y="${f.Y(q) + 3.5}" font-size="9" text-anchor="middle" style="fill:${css('--bg')}">${kh.get(h + ',' + q)}</text>`;
+      $('p').innerHTML = g;
+      cursor($('p'), f, [{ name: 'Khovanov', color: css('--accent'), pts }], { snap: 'xy', head: (p) => `h = ${p[0]}, q = ${p[1]}` });
+      $('r1').textContent = X.polyString(V);
+      $('r2').textContent = [...kh.values()].reduce((a, b) => a + b, 0) + (kink ? ` · ${pd.length} crossings with the twist` : ` · ${pd.length} crossings`);
+      el.querySelectorAll('[data-k]').forEach((b) => b.classList.toggle('on', b.dataset.k === knot));
+      $('kink').classList.toggle('on', kink);
+      if (kink && knot !== 'unknot' && ctx.state.khBefore === knot) ctx.done();
+    };
+    el.querySelectorAll('[data-k]').forEach((b) => b.onclick = () => { knot = b.dataset.k; kink = false; ctx.state.khBefore = knot; draw(); });
+    $('kink').onclick = () => { kink = !kink; draw(); };
+    ctx.state.khBefore = knot;
+    draw(); return { resize: draw };
+  },
+},
+{
+  ch: '2026', t: 'The December 2026 claim: exotic four-spheres',
+  cap: 'On 4 December 2026 the openai/math release added six model-written papers claiming that the smooth four-dimensional Poincaré conjecture is false, by two independent routes, with a Lean proof of the headline statement.',
+  do: 'Pull the sheet up and read what is claimed, and what would settle it.',
+  notes: `<h3>The six papers' claims</h3><p><b>Khovanov route.</b> Homotopy 4-spheres whose rational skein lasagna module tells them apart from S⁴; every handle decomposition of them needs both 1- and 3-handles. A companion paper builds the gluing theory, and a third finds a smoothly knotted 2-sphere in standard S⁴ with infinite cyclic knot group, with an exotic S¹×S³ and an exotic ℝ⁴ as by-products.</p><p><b>Monopole route.</b> A signed count of nonabelian monopoles, polynomial in how many copies of a sphere go into a connected sum, gives infinitely many pairwise different smooth S⁴s with Yamabe invariant at most −8√2·π. One of them has Yamabe invariant exactly −8√2·π, attained by no conformal class. The standard S⁴ has a positive Yamabe invariant, so the sign alone tells them apart.</p><p><b>Connected sums.</b> The monoid of smooth homotopy 4-spheres under connected sum contains a free cyclic submonoid and is not finitely generated.</p><h3>The Lean statement</h3><p>The release's Comparator challenge, adapted from the Formal Conjectures project and Mathlib's Poincaré formalization, is the theorem <code>¬ SmoothConjectureFor 4</code>: it is not true that every Hausdorff smooth 4-manifold homotopy equivalent to S⁴ is diffeomorphic to it. Only the standard axioms (propext, Classical.choice, Quot.sound) are allowed. The release's scope note says the Lean proof uses torus fillings and a nonabelian monopole count, and rules out a diffeomorphism directly without computing the Yamabe invariant.</p><h3>Unverified</h3><p>The papers are model-written and not peer-reviewed, and this site did not run the Lean check. Candidate exotic 4-spheres have been proposed before, and several famous families were later shown to be standard: Cappell–Shaneson spheres (Akbulut 2010, Gompf 2010) and many Gluck twists. A claim here would settle a question open since the 1980s, so the bar for believing it is high. That bar is a successful Lean build with the right axioms, then human experts reading the arguments.</p>`,
+  mount(el, ctx) {
+    el.innerHTML = W(`<div class="tiles" id="tl"><div class="tile"><div class="v">…</div><div class="l">loading the index</div></div></div><div class="lean">theorem smooth_dimension_four_false :
+  ¬ SmoothConjectureFor.{u} 4
+
+-- SmoothConjectureFor n: every Hausdorff smooth
+-- n-manifold M with M ≃ₕ 𝕊ⁿ is diffeomorphic to 𝕊ⁿ</div><ul class="chk" id="ck"><li class="y">the statement is Mathlib's framing of the smooth Poincaré conjecture</li><li class="y">only propext, Classical.choice, Quot.sound allowed</li><li class="n">built and kernel-checked here</li><li class="n">peer review of the six papers</li></ul>`);
+    import('../data.js').then(() => {
+      const fam = window.PROOFS?.families.find((x) => x.id === '381');
+      if (!fam) throw new Error('no family 381');
+      $('tl').innerHTML = `<div class="tile"><div class="v">${fam.papers.length}</div><div class="l">papers, model-written</div></div><div class="tile"><div class="v">${fam.lean ? 'yes' : 'no'}</div><div class="l">Lean, in the release's catalogue</div></div>`;
+    }).catch(() => { $('tl').innerHTML = '<div class="tile"><div class="v">6</div><div class="l">papers, model-written</div></div>'; });
+    return { onFull: () => ctx.done() };
+  },
+},
+{
+  ch: 'recall', t: 'Recall quiz: five questions',
+  cap: 'Answer from memory. Each answer links back to its slide.',
+  do: 'Answer all five.',
+  notes: `<h3>Retrieval practice</h3><p>Pulling an idea back out of memory fixes it far better than reading it again. Your answers stay in this browser only.</p>`,
+  mount(el, ctx) {
+    const Q = [
+      { q: 'In which dimension is the unit ball largest?', o: ['3', '5', '∞'], a: 1, s: 0 },
+      { q: 'An exotic sphere is…', o: ['a sphere with a different shape', 'homeomorphic to the sphere but not diffeomorphic to it', 'a sphere in a curved space'], a: 1, s: 3 },
+      { q: 'How many smooth 7-spheres are there (with orientation)?', o: ['1', '7', '28'], a: 2, s: 4 },
+      { q: 'Two surfaces in general position in 4-space meet in…', o: ['curves', 'isolated points', 'nowhere'], a: 1, s: 5 },
+      { q: 'The graded Euler characteristic of Khovanov homology is…', o: ['the Alexander polynomial', 'the Jones polynomial', 'the determinant'], a: 1, s: 6 },
+    ];
+    const ans = ctx.state.quiz || (ctx.state.quiz = {});
+    const render = () => {
+      el.innerHTML = W(`<div class="ctl quiz" style="overflow-y:auto;flex:1 1 0;font-family:var(--serif);font-size:0.85rem;color:var(--fg)">` + Q.map((q, i) => `<div class="q pred" style="border-color:var(--rule);background:var(--bg)"><div>${esc(q.q)}</div><div class="opts">${q.o.map((o, j) => `<button data-q="${i}" data-o="${j}" class="${ans[i] === undefined ? '' : j === q.a ? 'right' : j === ans[i] ? 'wrong' : ''}">${esc(o)}</button>`).join('')}</div>${ans[i] !== undefined ? `<div class="why"><a href="#${q.s + 1}" style="color:var(--accent)">revisit slide ${q.s + 1} →</a></div>` : ''}</div>`).join('') +
+        `<p style="font-family:var(--mono);font-size:0.7rem">${Object.keys(ans).length}/${Q.length} answered · ${Object.entries(ans).filter(([i, v]) => Q[i].a === v).length} right</p></div>`);
+      el.querySelectorAll('[data-q]').forEach((b) => b.onclick = () => { ans[+b.dataset.q] = +b.dataset.o; ctx.save(); render(); if (Object.keys(ans).length === Q.length) ctx.done(); });
+    };
+    render(); return {};
+  },
+},
+];
+
+runDeck({
+  key: 'exotic-learn-v1', chatKey: 'exotic-learn-chat-v1', deck: 'exotic',
+  title: 'exotic · learn',
+  blurb: 'Nine slides on spheres in higher dimensions and the exotic four-sphere claim. Each is a live widget; the notes sit over it.',
+  back: { href: '../', label: 'proofs' },
+  SLIDES, LECTURE, DUR, LEXICON,
+  chips: (s) => [`Explain "${s.t}" more simply`, 'What does this have to do with exotic four-spheres?', 'What should I take away from this slide?'],
+});
+</script>
+</body>
+</html>

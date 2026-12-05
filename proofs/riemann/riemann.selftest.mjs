@@ -180,11 +180,11 @@ for (const f of ['index.html', 'learn/index.html']) {
 {
   const { spawnSync } = await import('node:child_process');
   for (const f of ['chipvoice.js', 'chipvoice-profile.js', 'chipvoice-fit.js']) {
-    const ours = readFileSync(join(here, 'learn', 'vendor', 'chipvoice', f), 'utf8');
+    const ours = readFileSync(join(here, '..', 'deck', 'vendor', 'chipvoice', f), 'utf8');
     let theirs = null; try { theirs = readFileSync(join(here, '..', '..', 'studio', 'lib', f), 'utf8'); } catch {}
-    ok(theirs === null || ours === theirs, `learn/vendor/chipvoice/${f} is byte-identical to studio/lib/${f} (copy it again)`);
+    ok(theirs === null || ours === theirs, `proofs/deck/vendor/chipvoice/${f} is byte-identical to studio/lib/${f} (copy it again)`);
   }
-  const r = spawnSync(process.execPath, [join(here, 'learn', 'build-narration.mjs'), '--check'], { encoding: 'utf8' });
+  const r = spawnSync(process.execPath, [join(here, '..', 'deck', 'build-narration.mjs'), join(here, 'learn'), '--check'], { encoding: 'utf8' });
   ok(r.status === 0, `learn/narration.js is current (${(r.stderr || r.stdout).trim().split('\n').pop()})`);
   const { LECTURE } = await import('./learn/lecture.js');
   const slides = (readFileSync(join(here, 'learn', 'index.html'), 'utf8').match(/\n\s*ch: '/g) || []).length;

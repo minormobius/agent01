@@ -4171,11 +4171,11 @@
    "effort": "L",
    "confidence": "med",
    "widget": "The smooth Poincaré conjecture in dimension four, explained by dimension: why it holds in 1–3 and 5+, and fails (as claimed) only in 4. Khovanov homology of small knots and links computed live (Bar-Natan's algorithm), as a taste of the invariant that detects the exotic spheres; the skein lasagna evaluations in the paper are out of reach.",
-   "engine": null,
+   "engine": "Ball volumes and sphere sizes by the 2π/n recursion; slices and stereographic projection; Bernoulli numbers exactly (Akiyama–Tanigawa) for bP_{4k} = 2^{2k−2}(2^{2k−1}−1)·num(4B_{2k}/k), checked against the Θ_n table; Khovanov homology over F2 by the cube of resolutions from Knot Atlas PD codes, checked three ways (Euler characteristic = Jones polynomial from an independent Kauffman bracket; Jones matches the Knot Atlas; Reidemeister-I twists of either sign on every edge leave the table unchanged). The 2026 claim itself (skein lasagna modules, monopole counts) is out of reach and only described.",
    "hook": "is there a sphere that is the same shape as ours, but not the same smooth thing?",
    "related": [],
    "conjectures": true,
-   "page": null
+   "page": "exotic/"
   }
  }
 }

@@ -1,0 +1,69 @@
+// lecture.js — what autopilot's lecturer says on each slide of the exotic deck, and what it does
+// to the widget while saying it. Same format as the Riemann deck (see proofs/deck/LAWS.md, law 16).
+// EXTRA: pronunciations the CMU dictionary lacks, merged by proofs/deck/build-narration.mjs.
+
+export const EXTRA = {
+  khovanov: 'K AH0 V AA1 N AH0 F',
+  kervaire: 'K ER0 V EH1 R',
+  poincare: 'P W AA2 N K AA0 R EY1',
+  homeomorphic: 'HH OW2 M IY0 OW0 M AO1 R F IH0 K',
+  diffeomorphic: 'D IH2 F IY0 OW0 M AO1 R F IH0 K',
+  diffeomorphism: 'D IH2 F IY0 OW0 M AO1 R F IH2 Z AH0 M',
+  homeomorphism: 'HH OW2 M IY0 OW0 M AO1 R F IH2 Z AH0 M',
+  stereographic: 'S T EH2 R IY0 OW0 G R AE1 F IH0 K',
+  monopoles: 'M AA1 N AH0 P OW2 L Z',
+  lasagna: 'L AH0 Z AA1 N Y AH0',
+  milnor: 'M IH1 L N ER0',
+  perelman: 'P EH1 R AH0 L M AH0 N',
+  homology: 'HH AH0 M AA1 L AH0 JH IY0',
+};
+
+export const LECTURE = [
+  [ // 1 Balls and spheres in every dimension
+    { say: 'A sphere is every point at distance one from a centre.', drive: ['kn', 1, 8] },
+    { say: 'In any number of dimensions. The bars are the volume of the ball inside it.' },
+    { say: 'Guess where the ball is biggest.', wait: 2000 },
+    { say: 'Dimension five. After that, each new pair of dimensions shrinks it, and the ball fades toward nothing.', drive: ['kn', 8, 5] },
+  ],
+  [ // 2 Seeing S³ by slicing it
+    { say: 'You cannot see four dimensions, but you can slice them.' },
+    { say: 'Every slice of a sphere is a smaller sphere, one dimension down.', drive: ['kh', -1, 0] },
+    { say: 'So if a four dimensional sphere drifted through our space, we would see a point grow into a ball shaped sphere, and shrink away again.', drive: ['kh', 0, 1] },
+  ],
+  [ // 3 Stereographic projection
+    { say: 'Here is a second way in. Shine a light from the north pole.', drive: ['kp', 2.6, 1.6] },
+    { say: 'Every other point casts a shadow on the flat space below.' },
+    { say: 'As the point climbs toward the pole, its shadow runs off to infinity. A sphere is flat space with one point added at infinity.', drive: ['kp', 1.6, 0.08] },
+  ],
+  [ // 4 Same shape, different smooth thing
+    { say: 'Now the key distinction. Two spaces are homeomorphic if one can be stretched onto the other.' },
+    { say: 'They are diffeomorphic if the stretch and its inverse are both smooth.' },
+    { say: 'The map x cubed is a homeomorphism of the line, but its inverse, the cube root, has infinite slope at zero.', drive: ['kx', 0.6, 0] },
+    { say: 'An exotic sphere is homeomorphic to the sphere, but no diffeomorphism to it exists at all.' },
+  ],
+  [ // 5 Milnor's 28 seven-spheres
+    { say: 'Exotic spheres are real. In nineteen fifty six, Milnor found smooth seven spheres that are not the standard one.', text: 'Exotic spheres are real. In 1956, Milnor found smooth 7-spheres that are not the standard one.', drive: ['kd', 3, 7] },
+    { say: 'Kervaire and Milnor counted them. There are twenty eight.', text: 'Kervaire and Milnor counted them. There are 28.' },
+    { say: 'Every dimension has its own count, and some are huge. Dimension four was the one case nobody could settle.', drive: ['kd', 7, 19] },
+  ],
+  [ // 6 Dimension four: surfaces meet in points
+    { say: 'Why is four so hard? Count dimensions.' },
+    { say: 'Two surfaces in five dimensional space slip past each other, and that room is what the higher dimensional proofs need.', drive: ['kdim', 3, 5] },
+    { say: 'In four dimensions they meet in points that will not go away.', drive: ['kdim', 5, 4] },
+    { say: 'Freedman got around this for shapes. For smoothness, Donaldson showed that four dimensions really is different.' },
+  ],
+  [ // 7 Khovanov homology, computed live
+    { say: 'To tell smooth spheres apart, you need an invariant: something that does not change however you draw the object.' },
+    { say: 'Khovanov homology turns a knot drawing into a table of numbers. This page computes it live.', click: '[data-k="3_1"]' },
+    { say: 'Add a twist to the drawing, and the computation doubles, yet the table stays exactly the same.', click: '#kink' },
+    { say: 'A version of this for four dimensional spaces is one of the two tools the new papers use.' },
+  ],
+  [ // 8 The December 2026 claim
+    { say: 'On December fourth, the open A I math release added six papers claiming that the smooth Poincare conjecture fails in four dimensions.', text: 'On 4 December, the OpenAI math release added six papers claiming that the smooth Poincaré conjecture fails in four dimensions.' },
+    { say: 'One route uses Khovanov homology, and the other uses monopoles. A Lean proof states the headline result.' },
+    { say: 'The papers are model written and not yet reviewed, and this site has not run the proof. Until experts and a build agree, it is a claim.' },
+  ],
+  [ // 9 Recall quiz
+    { say: "That's the lecture. Try the five questions from memory, and tap ask if anything was unclear." },
+  ],
+];

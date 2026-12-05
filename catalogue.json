@@ -4505,6 +4505,24 @@
       ]
     },
     {
+      "n": "exotic",
+      "u": "https://proofs.mino.mobi/exotic/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-05",
+      "b": "2026-12-05",
+      "p": "proofs",
+      "surface": "proofs",
+      "d": "Spheres in higher dimensions and the strangeness of four, as a phone deck of live widgets with notes, an autopilot lecturer and a chatbot. The unit ball peaks in dimension five, S³ is seen by slicing it and the plane is a sphere minus a point. Then homeomorphic versus diffeomorphic, Milnor's 28 seven-spheres (with the Bernoulli formula computed exactly), why surfaces in four dimensions can't slip apart, and Khovanov homology of small knots computed live and checked against the Jones polynomial. It ends with the December 2026 claim (family 381) that the smooth four-dimensional Poincaré conjecture is false, which is unverified.",
+      "tags": [
+        "svg",
+        "math",
+        "learn",
+        "selftest"
+      ]
+    },
+    {
       "n": "riemann",
       "u": "https://proofs.mino.mobi/riemann/",
       "c": "data",

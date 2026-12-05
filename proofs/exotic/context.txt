@@ -1,0 +1,128 @@
+# Spheres in higher dimensions and exotic four-spheres: a deck at proofs.mino.mobi/exotic/
+
+## The deck, slide by slide
+
+### Slide 1: Balls and spheres in every dimension  (chapter: spheres)
+Caption: A sphere is every point at distance 1 from a centre, in any number of dimensions. The unit ball inside it grows in volume up to dimension 5, then shrinks toward nothing.
+Prediction asked: In which dimension does the unit ball have the largest volume? Options: 3 / 5 / it keeps growing. Answer: 5. Dimension 5, with volume 8π²/15 ≈ 5.26. After that the factor 2π/n that each new pair of dimensions brings is less than 1, and the volume shrinks toward 0.
+Task: Find the dimension where the ball is biggest, then change the radius and find it again.
+Notes:
+## Spheres and balls, named by their own dimension
+The n-ball is every point within distance r of a centre in n-space. Its boundary is the (n−1)-sphere: S¹ is the circle, S² the ordinary sphere surface, S³ the three-dimensional sphere that lives in 4-space, and S⁴ the four-dimensional sphere in 5-space that this deck is about. A sphere is named by its own dimension, not the space around it.
+## The volume formula
+V_n = π^(n/2) / Γ(n/2 + 1), V_n = (2π/n)·V_n−2
+V₂ = π, V₃ = 4π/3, V₄ = π²/2, V₅ = 8π²/15. The boundary sphere's size is n·V_n, which peaks two dimensions later, at n = 7 (the 6-sphere). Each step of two dimensions multiplies by 2π/n, which drops below 1 once n > 6. So the unit ball peaks at n = 5 and then shrinks to 0, while the cube around it keeps volume 2ⁿ. In high dimensions almost all of a cube is in its corners.
+## The radius moves the peak
+A ball of radius r has volume rⁿ·V_n, so a larger radius pushes the peak to higher dimensions. "Which dimension is biggest" is a question about the unit of length, not about the dimensions.
+
+### Slide 2: Seeing S³ by slicing it  (chapter: spheres)
+Caption: Slice a sphere with flat cuts and every slice is a smaller sphere one dimension down. A 3D creature watching S³ drift through its space sees a point grow into a ball-shaped sphere, then shrink away.
+Prediction asked: A four-dimensional sphere drifts through our three-dimensional space. What would we see? Options: a sphere that grows, then shrinks / a flat circle / nothing at all. Answer: a sphere that grows, then shrinks. A sphere that grows from a point, reaches full size, then shrinks back to a point and vanishes. Each moment shows one slice, and every slice of S³ is an ordinary 2-sphere.
+Task: Sweep the cut from one pole to the other.
+Notes:
+## Every slice is a sphere
+Cut Sⁿ (in (n+1)-space) by the flat slab x_n+1 = h. What's left is the set of points with x₁² + … + xₙ² = 1 − h²: an (n−1)-sphere of radius √(1 − h²). Circles slice into pairs of points, ordinary spheres slice into circles, and S³ slices into ordinary spheres.
+## The sizes
+The chart shows each slice's size against the height of the cut: the length of a circle slice of S², the area of a sphere slice of S³, and the volume of an S³-shaped slice of S⁴. The higher the dimension, the more the size piles up near the middle. That's the same effect that makes high-dimensional balls nearly all equator.
+## A 4-manifold as a movie of 3D slices
+Topologists picture 4-manifolds exactly this way: as a movie of 3-dimensional slices. A knotted surface in 4-space is drawn as a sequence of knots and links that change from frame to frame. The 2026 papers' "sweep operators" (slide 7's notes) are tools of this kind.
+
+### Slide 3: Stereographic projection: Sⁿ is ℝⁿ plus one point  (chapter: spheres)
+Caption: Shine a light from the north pole: every other point of the sphere casts a shadow on the flat space below. The north pole itself goes to infinity, so a sphere is flat space with one point added.
+Prediction asked: Where does the north pole itself land? Options: at 0 / at infinity: the one extra point / it is removed. Answer: at infinity: the one extra point. At infinity. Points near the north pole cast shadows further and further out, so Sⁿ is ℝⁿ with a single point at infinity glued on.
+Task: Push the point up to the north pole and watch its shadow run away.
+Notes:
+## The map
+For the circle, the point at angle φ from the north pole N = (0, 1) casts its shadow from N onto the line y = 0 at x = cot(φ/2). The south pole lands at 0, the equator at ±1, and as φ → 0 the shadow runs off to infinity. The same formula, one coordinate at a time, identifies Sⁿ minus a point with ℝⁿ.
+## An exotic S⁴ minus a point is an exotic ℝ⁴
+Taking one point out of S⁴ leaves ℝ⁴. So an exotic S⁴, if it exists, minus a point is a smooth ℝ⁴. Exotic ℝ⁴s are already known to exist: ℝⁿ has exactly one smooth structure for every n ≠ 4, and ℝ⁴ has uncountably many. That came out of Freedman's and Donaldson's work in the early 1980s (Gompf and Taubes showed there are uncountably many). It's one reason dimension 4 was suspected of hiding an exotic sphere.
+
+### Slide 4: Same shape, different smooth thing  (chapter: smooth)
+Caption: Two spaces are homeomorphic if one can be stretched onto the other continuously, and diffeomorphic if the stretching and its inverse are smooth. The map x ↦ x³ is a homeomorphism of the line but not a diffeomorphism.
+Prediction asked: x ↦ x³ is a smooth, one-to-one map of the line onto itself. Is it a diffeomorphism? Options: yes / no: its inverse is not smooth at 0. Answer: no: its inverse is not smooth at 0. No. Its inverse, the cube root, has infinite slope at 0. Smoothness has to hold both ways, and here it fails at one point.
+Task: Move to x = 0 and read the inverse's slope.
+Notes:
+## Homeomorphic and diffeomorphic
+A homeomorphism is a continuous bijection with a continuous inverse: the topologist's "same shape". A diffeomorphism is the same with "smooth" (infinitely differentiable) in place of "continuous". A smooth manifold is a space together with a choice of which functions count as smooth, its smooth structure.
+## An exotic sphere
+An exotic n-sphere is a smooth manifold that is homeomorphic to Sⁿ but not diffeomorphic to it. No continuous deformation can make it smooth in the standard sphere's sense. The smooth Poincaré conjecture in dimension n says there are none: every smooth manifold that is homotopy equivalent to Sⁿ is diffeomorphic to it. In dimension 4, Freedman showed that homotopy equivalent to S⁴ already implies homeomorphic, so the question is only about smoothness.
+## The line is not exotic
+Use x³ as a coordinate chart on the line and you get a different smooth structure on paper. It is still diffeomorphic to the standard line, by the map x ↦ x^(1/3) between the two. "Exotic" means that no diffeomorphism exists at all, not just that one particular map fails.
+
+### Slide 5: Exotic spheres exist: Milnor's 28 seven-spheres  (chapter: smooth)
+Caption: In 1956 Milnor found smooth 7-spheres that are not the standard one. Kervaire and Milnor counted them: 28. Each dimension has its own count, and dimension 4 was the open case.
+Prediction asked: How many different smooth 7-spheres are there (counting orientation)? Options: 1 / 2 / 28. Answer: 28. 28, by Kervaire and Milnor (1963). Every one is homeomorphic to S⁷, and no two are diffeomorphic by an orientation-preserving map.
+Task: Find the first dimension with more than one smooth sphere.
+Notes:
+## The groups of homotopy spheres
+Smooth homotopy n-spheres form a group Θ_n under connected sum: cut a small ball out of each and glue along the boundary. The chart shows how many elements each has, on a log scale. These come from Kervaire–Milnor (1963) and later stable-homotopy computations. |Θ₇| = 28, |Θ₁₁| = 992, |Θ₁₅| = 16256, |Θ₁₉| = 523264.
+## A formula from Bernoulli numbers
+Part of Θ_4k−1 is the subgroup bP_4k of spheres that bound parallelizable manifolds. Its order is 2^(2k−2)(2^(2k−1) − 1)·num(4B_2k/k), where B_2k is a Bernoulli number. This page computes it exactly: 28, 992, 8128, 261632. In dimension 7 it is all of Θ₇.
+## Where the conjecture is true
+The topological Poincaré conjecture is proved in every dimension: Smale (n ≥ 5, 1961), Freedman (n = 4, 1982) and Perelman (n = 3, 2003). The smooth version is true in dimensions 1, 2, 3, 5, 6, 12, 56 and 61, among those where it is known, and false in many others. Dimension 4 was the one case nobody could settle either way.
+
+### Slide 6: Dimension four: surfaces meet in points  (chapter: smooth)
+Caption: In general position, a k-dimensional and an l-dimensional piece in n-space meet in dimension k + l − n. Two surfaces in 4-space meet in isolated points that can't simply be pushed apart, and that is where the higher-dimensional tools break down.
+Prediction asked: Two 2-dimensional disks in 5-dimensional space, nudged into general position, meet in… Options: a curve / points / nowhere. Answer: nowhere. Nowhere: 2 + 2 − 5 < 0. In five or more dimensions surfaces slip past each other, which is the room the proofs in high dimensions need.
+Task: Set both pieces to dimension 2 and the space to 4.
+Notes:
+## Counting dimensions
+In n-space a generic k-dimensional and l-dimensional piece meet in a set of dimension k + l − n, and miss entirely when that is negative. Two curves in the plane cross at points, and two curves in space miss. Two surfaces meet in curves in 3-space, at points in 4-space, and not at all in 5-space.
+## The Whitney trick
+Smale's proof of the Poincaré conjecture in dimensions ≥ 5 (the h-cobordism theorem) cancels pairs of intersection points of 2-dimensional pieces. It does this by sliding across an embedded "Whitney disk", a 2-disk whose own self-intersections general position removes once n ≥ 5. In 4 dimensions the Whitney disk can intersect itself in points that won't go away, and the trick fails smoothly. Freedman (1982) made it work topologically with infinitely iterated Casson handles. Donaldson's gauge theory (1983) showed the smooth world really is different. That's why dimension four has exotic ℝ⁴s, and why its smooth Poincaré question stayed open.
+## Too little room, too much room
+In dimensions 3 and below every topological manifold has exactly one smooth structure (Moise, 1952). From dimension 5 up, surgery theory counts the smooth structures exactly. Four is the dimension in between, with enough room for wild behaviour and not enough to tame it.
+
+### Slide 7: Khovanov homology, computed live  (chapter: detecting)
+Caption: Khovanov homology turns a knot diagram into a table of numbers that doesn't depend on how the knot is drawn. Its graded Euler characteristic is the Jones polynomial. A version of it for 4-manifolds is one of the two tools the 2026 papers use to detect exotic spheres.
+Prediction asked: Add a twist (a Reidemeister I move) to a knot's diagram. Does its Khovanov table change? Options: yes / no. Answer: no. No. Khovanov homology is an invariant: the extra crossing doubles the size of the computation, and every new piece cancels. Try it.
+Task: Pick a knot, add a twist, and check that the table stays the same.
+Notes:
+## The cube of resolutions, over 𝔽₂
+Each crossing of a diagram can be smoothed in two ways. For n crossings that gives 2ⁿ collections of circles, the "cube of resolutions". Each circle carries a two-dimensional space, neighbouring corners of the cube are joined by merge and split maps, and the homology of the resulting complex is Khovanov homology. This page computes it from the knot's planar-diagram code over the two-element field 𝔽₂, exactly, every time you choose a knot. A dot at (h, q) means a class in homological degree h and quantum degree q.
+## Checks this page runs
+The selftest confirms three things. The Euler characteristic, Σ (−1)^(h) q^(j) rank, equals (q + q⁻¹)·V(q²), where the Jones polynomial V comes from a separate Kauffman-bracket computation. The Jones polynomials match the Knot Atlas. And adding a twist of either sign on any edge leaves the whole table unchanged. Over 𝔽₂ these thin knots have total rank twice their determinant.
+## From knots to 4-manifolds
+Khovanov (2000) built the theory. Kronheimer and Mrowka (2011) showed it detects the unknot, and Rasmussen extracted from it an invariant with consequences for smooth 4-dimensional topology. Morrison, Walker and Wedrich extended it to 4-manifolds as "skein lasagna modules", and in 2024 Ren and Willis used those to tell apart exotic pairs of 4-manifolds. The first 2026 paper claims a rational skein lasagna computation that distinguishes homotopy 4-spheres from S⁴. That computation is far beyond what this page does.
+
+### Slide 8: The December 2026 claim: exotic four-spheres  (chapter: 2026)
+Caption: On 4 December 2026 the openai/math release added six model-written papers claiming that the smooth four-dimensional Poincaré conjecture is false, by two independent routes, with a Lean proof of the headline statement.
+Task: Pull the sheet up and read what is claimed, and what would settle it.
+Notes:
+## The six papers' claims
+Khovanov route. Homotopy 4-spheres whose rational skein lasagna module tells them apart from S⁴; every handle decomposition of them needs both 1- and 3-handles. A companion paper builds the gluing theory, and a third finds a smoothly knotted 2-sphere in standard S⁴ with infinite cyclic knot group, with an exotic S¹×S³ and an exotic ℝ⁴ as by-products.
+Monopole route. A signed count of nonabelian monopoles, polynomial in how many copies of a sphere go into a connected sum, gives infinitely many pairwise different smooth S⁴s with Yamabe invariant at most −8√2·π. One of them has Yamabe invariant exactly −8√2·π, attained by no conformal class. The standard S⁴ has a positive Yamabe invariant, so the sign alone tells them apart.
+Connected sums. The monoid of smooth homotopy 4-spheres under connected sum contains a free cyclic submonoid and is not finitely generated.
+## The Lean statement
+The release's Comparator challenge, adapted from the Formal Conjectures project and Mathlib's Poincaré formalization, is the theorem ¬ SmoothConjectureFor 4: it is not true that every Hausdorff smooth 4-manifold homotopy equivalent to S⁴ is diffeomorphic to it. Only the standard axioms (propext, Classical.choice, Quot.sound) are allowed. The release's scope note says the Lean proof uses torus fillings and a nonabelian monopole count, and rules out a diffeomorphism directly without computing the Yamabe invariant.
+## Unverified
+The papers are model-written and not peer-reviewed, and this site did not run the Lean check. Candidate exotic 4-spheres have been proposed before, and several famous families were later shown to be standard: Cappell–Shaneson spheres (Akbulut 2010, Gompf 2010) and many Gluck twists. A claim here would settle a question open since the 1980s, so the bar for believing it is high. That bar is a successful Lean build with the right axioms, then human experts reading the arguments.
+
+### Slide 9: Recall quiz: five questions  (chapter: recall)
+Caption: Answer from memory. Each answer links back to its slide.
+Task: Answer all five.
+Notes:
+## Retrieval practice
+Pulling an idea back out of memory fixes it far better than reading it again. Your answers stay in this browser only.
+
+## Family 381 of the openai/math release (as of 231fff3d8): Exotic four-spheres and the smooth Poincaré conjecture
+The smooth four-dimensional Poincaré conjecture is false. Khovanov homology detects exotic four-spheres that require both one- and three-handles in every handle decomposition. It also detects a smoothly knotted two-sphere in standard S⁴ with infinite cyclic knot group. Nonabelian monopole degrees give infinitely many pairwise nondiffeomorphic smoothings of S⁴ with Yamabe invariant at most -8√2 π. One has invariant exactly -8√2 π, attained by no conformal class. This sphere generates a free cyclic submonoid of the connected-sum monoid of oriented smooth homotopy four-spheres. The full monoid is not finitely generated. In one infinite family, sums with no index in common are nondiffeomorphic unless both are empty, even when repetitions are allowed and orientations are forgotten.
+Lean: the release catalogues a formalized main result. This site did not run the Lean check.
+
+### Paper: Exotic four-spheres detected by Khovanov homology
+We disprove the smooth four-dimensional Poincaré conjecture. We construct homotopy four-spheres in which oppositely oriented pairs of parallel copies of a torus, taken in arbitrary multiplicity, give linearly independent classes in the rational skein lasagna module. Every handle decomposition requires both one- and three-handles. Removing the interior of a coordinate ball gives an exotic compact four-ball that admits no smooth embedding in standard S⁴. The handle and embedding obstructions persist under connected sum with any homotopy four-sphere. We identify a tensor category in annular Khovanov theory with graded representations of the arc group of PGL₂ and use this description to show that powers of a squared trace on the pieces remain independent after gluing.
+
+### Paper: Gluing, sweep operators and skein width in dimension four
+We construct a derived gluing theory for framed Khovanov skein lasagna modules. If surgery on r loops in \#ʳ(S¹× S³) gives a four-manifold W with finite first homology, the unlifted evaluation of its puncture at the empty link has cohomology of dimension |H₁(W;ℤ)| over ℂ. We deduce that if a homotopy four-sphere admits a handle decomposition without one-handles, the empty surface spans the cohomology of its puncture evaluation. The main tool is a family of operators obtained by sweeping auxiliary curves through the links on a cut. Torus sweeps satisfy rank-two trace identities. For tori and spheres, leading pole coefficients allow us to reduce the number of intersections with the sweeping surface. For manifolds with nonempty boundary we also bound the dimension of the subspace of the unlifted evaluation spanned in bidegree (0,0) by fillings of bounded skein width.
+
+### Paper: A smoothly knotted two-sphere with infinite cyclic knot group
+We disprove the smooth unknotting conjecture for two-knots. We construct a sphere in the standard smooth S⁴ with infinite cyclic knot group. It is topologically unknotted but bounds no smoothly embedded three-ball. Surgery on the sphere gives an exotic S¹× S³ that is not diffeomorphic to the connected sum of the standard product with any smooth homotopy four-sphere. The universal cover of the open knot complement is an exotic ℝ⁴. The obstruction comes from a framed torus in the knot exterior. In each finite cyclic cover of the surgery manifold, a Khovanov skein evaluation distinguishes the framed lifts of this torus and shows that none lies in a smooth four-ball.
+
+### Paper: Polynomial monopole degrees and infinitely many exotic four-spheres
+We prove that S⁴ has infinitely many pairwise nondiffeomorphic smoothings with Yamabe invariant at most -8√2 π. This gives a negative answer to the smooth four-dimensional Poincaré conjecture. On oriented rational homology four-spheres with odd-order first homology, we extend a signed count of nonabelian monopoles to a rational-valued invariant. It is polynomial in the multiplicities of homotopy spheres in a connected sum. This polynomiality lets us deduce infinitude from a single nonzero count computed in a companion paper.
+
+### Paper: The exact Yamabe invariant of an exotic four-sphere
+We construct a smooth homotopy four-sphere with Yamabe invariant -8√2 π. Every conformal class has strictly smaller Yamabe constant. The sign distinguishes this sphere from the standard one, disproving the smooth four-dimensional Poincaré conjecture. For the upper bound we prove that a nonabelian monopole degree is nonzero modulo three and rule out equality in the resulting scalar curvature estimate by a holonomy argument. For the lower bound we construct metrics that agree on exhausting compact sets with a complete Kähler–Einstein metric on an open surface.
+
+### Paper: The connected-sum monoid of smooth homotopy four-spheres
+The connected-sum monoid of oriented smooth homotopy four-spheres contains a free cyclic submonoid and is not finitely generated. We exhibit a sphere whose connected-sum powers are pairwise nondiffeomorphic, and an infinite family in which two sums with no index in common are nondiffeomorphic unless both are empty. Repetitions are allowed, and both distinctions persist after forgetting the orientations of the sums. The result on powers follows from polynomiality of a monopole degree. To distinguish sums, we use collisions of weights in Khovanov theory to recover arithmetic information from knot exteriors even when the decomposition of the manifold is forgotten.

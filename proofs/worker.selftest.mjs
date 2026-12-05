@@ -107,5 +107,16 @@ globalThis.fetch = realFetch;
   ok(text === 'In 1933, 0 left0', `exact delta text kept, numeric response-only token stringified (${JSON.stringify(text)})`);
   ok(ev.slice(1).every((x) => typeof x.response === 'string'), 'every token leaves the worker as a string'); }
 
+// ---- a second deck: its own context and its own honesty rule
+{
+  const EX = readFileSync(new URL('./exotic/context.txt', import.meta.url), 'utf8');
+  const e = env();
+  e.ASSETS.fetch = async (u) => { const p = new URL(u.url || u).pathname; return p === '/exotic/context.txt' ? new Response(EX) : new Response('static ' + p); };
+  const r = await worker.fetch(req({ deck: 'exotic', slide: 7, q: 'What is Khovanov homology?', history: [] }), e);
+  const sys = e.calls[0]?.input.messages[0].content || '';
+  ok(r.status === 200 && sys.includes('Slide 7: Khovanov homology, computed live') && sys.includes('exotic spheres'), 'the exotic deck gets its own context and subject');
+  ok(sys.includes('Never present the smooth four-dimensional Poincaré conjecture as settled') && !sys.includes('Riemann hypothesis has been proved'), 'the exotic deck gets its own honesty rule');
+}
+
 console.log(`${fail ? 'FAILED' : 'ok'}: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -7,4 +7,6 @@ wrangler.jsonc
 ramsey/build-traces.mjs
 worker.js
 riemann/learn/build-context.mjs
-riemann/learn/build-narration.mjs
+deck/build-narration.mjs
+deck/slides-text.mjs
+exotic/build-context.mjs

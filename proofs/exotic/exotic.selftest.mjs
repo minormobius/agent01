@@ -1,0 +1,87 @@
+// node proofs/exotic/exotic.selftest.mjs
+// Holds exotic.js to known values and to itself: ball volumes, the Kervaire–Milnor formula
+// against the Θ table, and Khovanov homology three ways (its Euler characteristic is the Jones
+// polynomial computed independently; the Jones polynomials match the Knot Atlas; a twist of either
+// sign leaves the whole table unchanged).
+import * as X from './exotic.js';
+
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } };
+const near = (a, b, tol, m) => ok(Math.abs(a - b) <= tol, `${m}: ${a} vs ${b}`);
+const t0 = Date.now();
+
+// ---- balls and spheres
+near(X.ballVolume(2), Math.PI, 1e-12, 'V2 = π');
+near(X.ballVolume(3), 4 * Math.PI / 3, 1e-12, 'V3 = 4π/3');
+near(X.ballVolume(5), 8 * Math.PI ** 2 / 15, 1e-12, 'V5 = 8π²/15');
+{ let best = 0; for (let n = 1; n <= 30; n++) if (X.ballVolume(n) > X.ballVolume(best)) best = n; ok(best === 5, `the unit ball is largest in dimension 5 (${best})`); }
+ok(X.ballVolume(30) < 1e-4, 'the unit ball shrinks toward 0');
+near(X.sphereSize(1), 2 * Math.PI, 1e-12, 'circumference of S¹');
+near(X.sphereSize(2), 4 * Math.PI, 1e-12, 'area of S²');
+near(X.sphereSize(3), 2 * Math.PI ** 2, 1e-12, 'size of S³ is 2π²');
+// slicing: integrating slice sizes recovers the sphere's size (S² from circles, with the slant factor 1/ρ)
+{ let s = 0, n = 200000; for (let i = 0; i < n; i++) { const h = -1 + 2 * (i + 0.5) / n, r = X.sliceRadius(h); s += X.sphereSize(1, r) / r * (2 / n); } near(s, 4 * Math.PI, 1e-3, 'circles of S² add up to its area'); }
+near(X.stereo(Math.PI), 0, 1e-12, 'the south pole lands at 0');
+near(X.stereo(Math.PI / 2), 1, 1e-12, 'the equator lands at ±1');
+ok(X.stereo(1e-6) > 1e5, 'near the north pole the shadow runs off to infinity');
+
+// ---- Kervaire–Milnor: bP_{4k} from Bernoulli numbers, and the Θ table
+const B = (n) => X.bernoulli(n).map(String).join('/');
+ok(B(2) === '1/6' && B(4) === '-1/30' && B(6) === '1/42' && B(8) === '-1/30' && B(10) === '5/66' && B(12) === '-691/2730', 'Bernoulli numbers B2…B12');
+ok(X.bP(2) === 28n && X.bP(3) === 992n && X.bP(4) === 8128n && X.bP(5) === 261632n, `bP₈ = 28, bP₁₂ = 992, bP₁₆ = 8128, bP₂₀ = 261632 (${[2, 3, 4, 5].map(X.bP)})`);
+for (const k of [2, 3, 4, 5]) ok(BigInt(X.THETA[4 * k - 1]) % X.bP(k) === 0n, `bP${4 * k} divides |Θ${4 * k - 1}|`);
+ok(X.THETA[7] === 28 && X.THETA[4] === null, 'Θ₇ has 28 elements; Θ₄ is the open case');
+ok(X.genericDim(2, 2, 4) === 0 && X.genericDim(2, 2, 5) < 0 && X.genericDim(1, 1, 3) < 0 && X.genericDim(1, 1, 2) === 0, 'general position');
+
+// ---- knots: signs, Jones, Khovanov
+const map = (m) => JSON.stringify([...m].sort((a, b) => (a[0] < b[0] ? -1 : 1)));
+const V = (obj) => new Map(Object.entries(obj).map(([e, c]) => [+e, c]));
+const KNOWN = {   // Knot Atlas, for the codes in KNOTS (3₁ there is the left-handed one)
+  '3_1': V({ '-4': -1, '-3': 1, '-1': 1 }),
+  '4_1': V({ '-2': 1, '-1': -1, 0: 1, 1: -1, 2: 1 }),
+  '5_1': V({ '-7': -1, '-6': 1, '-5': -1, '-4': 1, '-2': 1 }),
+  '5_2': V({ '-6': -1, '-5': 1, '-4': -1, '-3': 2, '-2': -1, '-1': 1 }),
+  '6_1': V({ '-4': 1, '-3': -1, '-2': 1, '-1': -2, 0: 2, 1: -1, 2: 1 }),
+};
+ok(X.crossingSign([1, 1, 2, 2], 2) === 1 && X.crossingSign([1, 2, 2, 1], 2) === -1, 'the two one-crossing twists have opposite signs');
+for (const [id, { pd }] of Object.entries(X.KNOTS)) {
+  const J = X.jones(pd), K = X.khovanov(pd);
+  if (KNOWN[id]) ok(map(J) === map(KNOWN[id]), `${id}: Jones polynomial ${X.polyString(J)} matches the Knot Atlas`);
+  ok(map(X.eulerChar(K)) === map(X.jonesHat(J)), `${id}: Euler characteristic of Khovanov homology is (q + q⁻¹)·V(q²)`);
+  const total = [...K.values()].reduce((a, b) => a + b, 0);
+  ok(total === 2 * X.determinant(J) || id === 'unknot' && total === 2, `${id}: total F2 rank ${total} = 2·det = ${2 * X.determinant(J)} (thin knots)`);
+  // invariance: a twist of either sign on every edge changes nothing
+  for (let e = 1; e <= 2 * pd.length; e++) for (const s of [1, -1]) {
+    const K2 = X.khovanov(X.addKink(pd, e, s));
+    ok(map(K2) === map(K), `${id}: a ${s > 0 ? 'positive' : 'negative'} twist on edge ${e} leaves Khovanov homology unchanged`);
+  }
+}
+ok(map(X.khovanov(X.KNOTS.unknot.pd)) === map(X.khovanov([[1, 1, 2, 2]])) && map(X.khovanov([[1, 2, 2, 1]])) === map(X.khovanov([])), 'one-crossing twists are unknots');
+ok(map(X.khovanov(X.KNOTS['3_1'].pd)) !== map(X.khovanov([])), 'the trefoil is not the unknot');
+// mirror: the left trefoil's table sits at negative degrees
+ok([...X.khovanov(X.KNOTS['3_1'].pd).keys()].every((k) => +k.split(',')[1] < 0), 'the left-handed trefoil lives in negative quantum degrees');
+
+// ---- the deck: narration and context current, a script for every slide, headings that name their sections
+{
+  const { spawnSync } = await import('node:child_process');
+  const { readFileSync } = await import('node:fs');
+  const { fileURLToPath } = await import('node:url');
+  const { dirname, join } = await import('node:path');
+  const here = dirname(fileURLToPath(import.meta.url));
+  const run = (...a) => spawnSync(process.execPath, a, { encoding: 'utf8' });
+  let r = run(join(here, '..', 'deck', 'build-narration.mjs'), here, '--check');
+  ok(r.status === 0, `exotic/narration.js is current (${(r.stderr || r.stdout).trim().split('\n').pop()})`);
+  r = run(join(here, 'build-context.mjs'), '--check');
+  ok(r.status === 0, `exotic/context.txt is current (${(r.stderr || r.stdout).trim()})`);
+  const html = readFileSync(join(here, 'index.html'), 'utf8');
+  const { LECTURE } = await import('./lecture.js');
+  const slides = (html.match(/\n\s*ch: '/g) || []).length;
+  ok(LECTURE.length === slides, `lecture.js has a script for every slide (${LECTURE.length} of ${slides})`);
+  for (const [i, lines] of LECTURE.entries()) for (const l of lines) ok(!/[0-9ζπσ√½³⁴]/.test(l.say), `slide ${i + 1}: "say" is words only: ${l.say}`);
+  const heads = [...html.matchAll(/<h[23]>([^<$]+)<\/h[23]>/g)].map((m) => m[1]);
+  for (const m of html.matchAll(/\bt: '((?:[^'\\]|\\.)+)'/g)) heads.push(m[1].replace(/\\'/g, "'"));
+  for (const h of heads) ok(!/^(why|what|how|watch|play|where to)\b/i.test(h.trim()) && !h.trim().endsWith('?'), `heading "${h}" should say what the section contains (law 14)`);
+}
+
+console.log(`${fail ? 'FAILED' : 'ok'}: ${pass} passed, ${fail} failed, ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+process.exit(fail ? 1 : 0);
