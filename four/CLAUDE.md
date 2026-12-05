@@ -728,7 +728,13 @@ for games, and this is a modelling programme with publications to come. The game
   / 1.8 / 1.85 +20.5 / +22.0 / +22.6%; G 10⁻¹⁷ s 1.75 0.82 +15.9%, s 1.8 1.25 / 1.6 / 2.0 +14.8 / +12.0 / +9.5%, s 1.85
   +20.0%, s 1.7 2.0 / 4.0 +1.1 / −0.3%; G 10⁻²⁰ s 1.75 / 1.8 / 1.85 +10.8 / +14.9 / +17.2%. So the helium-3 stars live
   10–26% longer under F02, and the ages and fates that rest on them move by that much. **evolve4-30c** requeues the 36
-  unfinished (9 groups). The reading
+  unfinished (9 groups). **Leg c (run 47539335354):** all 9 groups ran; 41 of 61 finished. The four 4D stops of v3
+  recur at the same central hydrogen, so they are not EOS artefacts: G 10⁻¹¹ / 10⁻¹⁴ s 1.5152 "no solution past Xc
+  0.375" (v3 0.378 / 0.373), G 10⁻¹¹ / 10⁻¹⁴ s 1.55 the books stop at Xc 0.106 / 0.099 (v3 0.106 / 0.097); their ages to
+  the stop move +5.0 / −5.5 / −0.6 / −1.0%. The G 10⁻¹⁷ / 10⁻²⁰ s 1.5152 stars have reached Xc ~0.375 too, where Xc
+  wanders by ±0.005 over the leg (a core mixing back hydrogen), so they may stop there as v3's 0.78 did. New whole lives:
+  G 10⁻¹¹ s 1.8 / 1.85 +29.3 / +27.8%, G 10⁻¹⁷ s 1.8 0.82 +18.3%, s 1.65 0.90 +3.2%; every s 1.55–1.65 star from 1.6 up
+  and G 10⁻²⁰ s 1.65 within ±0.8%. **evolve4-30d** requeues the 20 unfinished. The reading
   draft, status page and hub carry the notice; the audit sheet's "audit of 2026-12-03" section tracks each finding.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
