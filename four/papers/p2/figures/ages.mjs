@@ -8,7 +8,11 @@
      node four/papers/p2/figures/ages.mjs */
 import { readFileSync, writeFileSync } from "node:fs";
 const A = JSON.parse(readFileSync(new URL("../data/ages4.json", import.meta.url), "utf8")), H = JSON.parse(readFileSync(new URL("../data/ash4.json", import.meta.url), "utf8")), BR = JSON.parse(readFileSync(new URL("../data/bracket4.json", import.meta.url), "utf8"));
-const swHalf = (x) => BR.stars.find((y) => y.G === x.G && y.s === x.s && Math.abs(y.m / x.m - 1) < 0.01)?.schwarzschild?.half ?? null;
+// the Schwarzschild twin, drawn only where bracket4's own pair (each column on one code) differs by more than 2%: so the
+// diamond says what the edge does, not what a code change between the columns did (2026-12-06: the Ledoux column is on
+// the audited code, f02; Schwarzschild's waits on its rerun)
+const brOf = (x) => BR.stars.find((y) => y.G === x.G && y.s === x.s && Math.abs(y.m / x.m - 1) < 0.01);
+const swHalf = (x) => { const b = brOf(x), l = b?.ledoux?.half, w = b?.schwarzschild?.half; return l && w && Math.abs(w / l - 1) > 0.02 ? w : null; };
 // the analogues: the star at each (G, s) whose mass is gravity.json's Sun analogue (the G 1e-17 mass ladders are not)
 const SUNS = JSON.parse(readFileSync(new URL("../data/gravity.json", import.meta.url), "utf8")).runs.filter((r) => r.sun);
 const analog = (x) => SUNS.some((r) => r.G === x.G && r.s === x.s && Math.abs(x.m / r.sun.m - 1) < 0.01);
@@ -20,7 +24,7 @@ const shade = (f) => { const v = Math.round(255 - Math.min(1, f / 0.3) * 215); r
 const sup = (e) => String(e).replace("-", "−").split("").map((c) => "⁰¹²³⁴⁵⁶⁷⁸⁹"["0123456789".indexOf(c)] ?? (c === "−" ? "⁻" : c)).join("");
 let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Ht}" font-family="system-ui, sans-serif" font-size="12"><rect width="${W}" height="${Ht}" fill="#fff"/>`;
 s += `<text x="${L}" y="${T - 18}" font-weight="600">Four-dimensional Sun analogues, aged: how long the centre takes to burn half its hydrogen</text>`;
-const swCount = stars.filter((x) => x.half && swHalf(x) && Math.abs(swHalf(x) / x.half - 1) > 0.02).length;
+const swCount = stars.filter((x) => x.half && swHalf(x)).length;
 for (const t of [2, 5, 10, 20, 50, 100, 200]) s += `<line x1="${L}" x2="${R}" y1="${Y(t)}" y2="${Y(t)}" stroke="#eee"/><text x="${L - 6}" y="${Y(t) + 4}" text-anchor="end" fill="#555">${t}</text>`;
 s += `<line x1="${L}" x2="${R}" y1="${Y(4.6)}" y2="${Y(4.6)}" stroke="#888" stroke-dasharray="5 4"/><text x="${R - 4}" y="${Y(4.6) - 5}" text-anchor="end" fill="#666">4.6 Gyr: section 3's convention</text>`;
 for (const sv of S) s += `<text x="${X(sv)}" y="${B + 16}" text-anchor="middle" fill="#555">${sv}</text>`;
@@ -31,7 +35,7 @@ GS.forEach((g, i) => { const pts = stars.filter((x) => x.G === g).sort((a, b) =>
   const path = pts.filter((x) => x.half).map((x) => `${X(x.s).toFixed(1)},${Y(x.half).toFixed(1)}`); if (path.length > 1) s += `<polyline points="${path.join(" ")}" fill="none" stroke="${col}" stroke-width="1.6"/>`;
   for (const x of pts) { const h = H.stars.find((y) => y.G === x.G && y.s === x.s && Math.abs(y.m - x.m) < 1e-3), f = h?.heavyShare ?? 0, t = x.half ?? null, cy = t ? Y(t) : Y(x.lastGyr);
     if (!t) { s += `<text x="${X(x.s) + 12}" y="${cy + 4}" fill="${col}" font-size="11">stops at ${x.lastGyr} Gyr, ${(100 * x.stall?.short).toFixed(1)}% short of half</text>`; }
-    const sw = t && swHalf(x); if (sw && Math.abs(sw / t - 1) > 0.02) { const sy = Y(sw), cx = X(x.s) + 13; s += `<line x1="${cx}" x2="${cx}" y1="${cy.toFixed(1)}" y2="${sy.toFixed(1)}" stroke="${col}" stroke-width="1"/><path d="M${cx} ${(sy - 5).toFixed(1)} l5 5 l-5 5 l-5 -5 z" fill="#fff" stroke="${col}" stroke-width="1.5"/>`; }
+    const sw = t && swHalf(x); if (sw) { const sy = Y(sw), cx = X(x.s) + 13; s += `<line x1="${cx}" x2="${cx}" y1="${cy.toFixed(1)}" y2="${sy.toFixed(1)}" stroke="${col}" stroke-width="1"/><path d="M${cx} ${(sy - 5).toFixed(1)} l5 5 l-5 5 l-5 -5 z" fill="#fff" stroke="${col}" stroke-width="1.5"/>`; }
     s += `<circle cx="${X(x.s).toFixed(1)}" cy="${cy.toFixed(1)}" r="6" fill="${shade(f)}" stroke="${col}" stroke-width="2"/>`;
     if (x.stall) s += `<circle cx="${X(x.s).toFixed(1)}" cy="${cy.toFixed(1)}" r="10" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="2 2"/>`; }
   s += `<line x1="${R + 22}" x2="${R + 44}" y1="${T + 10 + 20 * i}" y2="${T + 10 + 20 * i}" stroke="${col}" stroke-width="2"/><text x="${R + 50}" y="${T + 14 + 20 * i}">G = 10${sup(Math.round(Math.log10(g)))} × ours</text>`; });

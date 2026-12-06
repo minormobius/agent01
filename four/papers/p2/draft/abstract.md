@@ -11,7 +11,7 @@ only if it is about as strong as ours at the electron's energies. Gravity is pin
 strength is chosen in effect at 10^−17^ of ours, where every element result is computed. Light nuclei are solved from
 the force: two helium-4s bind, so helium burns with no Hoyle state, and at every strength computed the one route to a
 cycle like our CNO cycle, through ceryllium-8, is closed in the adopted nuclear model. Aged shell by shell, stars like our Sun near our strength burn half their central hydrogen in
-9.1–148 Gyr and turn 7–28% of themselves into heavier elements while doing it. **What follows is
+9.6–147 Gyr and turn 7–27% of themselves into heavier elements while doing it. **What follows is
 conditional (audit of 2026-12-03):** we had assumed that a core grown to the Chandrasekhar mass ignites its ash there,
 but with the electron pressure corrected no hydrostatic four-dimensional core below the limit reaches its ash's
 ignition temperature, so how these stars end is open. *If* such a core explodes and burns to nuclear equilibrium, that

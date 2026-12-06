@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="6fcf679b309500e6b1faf0e0bb04e6185d014ddb6ab08484c30708a8c4a9a4a8" />
+<meta name="source-sha256" content="3061a294732c7cd40afaf3f5f1ae9652a9976fb9f8d9a26636278287ff0e918f" />
 <title>Paper 4 · Supplement S1: how the model was built, and what each stage changed</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../../p1/paper.css" />
@@ -24,7 +24,7 @@ math[display="block"]{overflow-x:auto;overflow-y:hidden;max-width:100%}pre{overf
 id="supplement-s1-how-the-model-was-built-and-what-each-stage-changed">Supplement
 S1: how the model was built, and what each stage changed</h1>
 <p>The model in this paper was not written down once and run. It was
-built in stages, from 2026-11-11 to 2026-11-30. Each stage replaced a
+built in stages, from 2026-11-11 to 2026-12-06. Each stage replaced a
 guess, a convention or a cruder method with something computed, then ran
 the cascade again. The main text gives only the final method. This
 supplement records the route, for two reasons.</p>
@@ -37,7 +37,7 @@ within two days, and only the last of those rests on something that
 cannot move: a variational bound.</p>
 <p>Second, a sequence of improvements can look like tuning until the
 answer looks right. Against that, each stage below states whether a
-decision rule was fixed before its results came in. 14 of the 19 stages
+decision rule was fixed before its results came in. 14 of the 20 stages
 had none: their results were read as they came. That is said plainly
 rather than reconstructed after the fact.</p>
 <p><strong>What enters this record.</strong> A stage enters when it
@@ -47,7 +47,7 @@ way are not stages; they are in the code’s history. Each stage lists
 what it replaced and by what, the runs behind it, what moved (with the
 earlier value and where it was recorded), and what held. The earlier
 values are historical: by their nature they are no longer in the data.
-Of the 54 entries, 25 are marked ✓: the value given is recomputed from
+Of the 58 entries, 25 are marked ✓: the value given is recomputed from
 the committed data each time the paper is built, and the build stops if
 they disagree. 0 marked ⧗ waits on a run in progress.</p>
 <h3 id="s1.1-proton-proton-computed-2026-11-11">S1.1 Proton + proton
@@ -992,7 +992,7 @@ marked.</p>
 <td>10.6–177 Gyr (complete equilibrium, Schwarzschild, the old gravity
 quadrature)</td>
 <td>the range below; the s 1.5152 analogues stop where their stirred
-core switches off (lower bounds) ✓</td>
+core switches off (lower bounds)</td>
 </tr>
 <tr class="even">
 <td>how many stars’ lives the boundary criterion moves by more than
@@ -1006,7 +1006,7 @@ hydrogen-richer layers; Ledoux always the shorter ✓</td>
 its mass</td>
 <td>9–30%</td>
 <td>from the final run’s tracks (the s 1.5152 ladder stars stop at core
-switch-offs, so their processed cores are lower bounds) ✓</td>
+switch-offs, so their processed cores are lower bounds)</td>
 </tr>
 <tr class="even">
 <td>the net yield p at s ≤ 1.55, over every declared choice</td>
@@ -1147,6 +1147,80 @@ beside the slower one; the slower one computed to 10% metals.</p>
 <tr class="odd">
 <td>the first-generation galaxy</td>
 <td>the slower galaxy’s one-class case reproduces it in every row</td>
+</tr>
+</tbody>
+</table></div>
+<h3
+id="s1.20-the-audited-gas-the-electron-pressure-past-p_f-51-m_ec-and-the-4d-composition-counted-species-by-species-2026-12-06">S1.20
+The audited gas: the electron pressure past p_F ≈ 51 m_ec and the 4D
+composition counted species by species (2026-12-06)</h3>
+<p><strong>Replaced:</strong> an electron pressure that capped silently
+past p_F ≈ 51 m_ec (F01), and a 4D equation of state that took every Z ≤
+2 non-proton as helium-4, with Y_e = (1+X)/2 and an unbracketed density
+shortcut (F02). <strong>By:</strong> burning.js’s electronPressure
+bracketed and integrated past the old cap (bit-identical inside it);
+evolve.mjs’s 4D composition carrying Y_e and the ions’ count species by
+species; every 4D Ledoux star rerun from zero age on it (tag f02). Ours’
+tracks and every number from runs not rerun stay as computed: the
+Schwarzschild column (until its rerun, tag f02s), the second generation
+and the explosion chain (blocked on an ending model).
+<strong>Runs:</strong>
+<code>evolve4-30 to -30g (Ledoux, tag f02)</code>.</p>
+<p><strong>Decision rule, fixed before the results:</strong> the audit’s
+(Astra, 2026-12-03, F01 and F02) and the PI’s (2026-12-05: “Yes queue
+the ledoux”; 2026-12-06: the regeneration and the Schwarzschild
+rerun).</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>what moved</th>
+<th>before</th>
+<th>after</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>the 4D Sun analogue’s life</td>
+<td>9.1–148 Gyr (helium-3 counted as helium-4 in the gas)</td>
+<td>the range below; the helium-3 stars live 10–29% longer to
+exhaustion, the stars near our strength 1–7% ✓</td>
+</tr>
+<tr class="even">
+<td>elements past helium in an aged analogue at s ≤ 1.55, as a share of
+its mass</td>
+<td>7–28%</td>
+<td>from the audited tracks; the s 1.5152 and s 1.55 analogues stop
+where the earlier tracks did (lower bounds) ✓</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>what held</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>where the earlier tracks stopped</td>
+<td>eleven of their twelve stops recur at the same central hydrogen on
+the audited gas (most to three or four figures; the twelfth, G 10⁻¹⁷ s
+1.5152 1.0, still burns): they are not the gas’s error</td>
+</tr>
+<tr class="even">
+<td>the opacity metals add</td>
+<td>metals4.json’s factors move in the fourth figure: the zero-age gas
+is hydrogen and helium-4, which the old gas counted right</td>
 </tr>
 </tbody>
 </table></div>

@@ -5,8 +5,8 @@
 **A narrow nuclear window, then generous stars.** The strong force has to be 1.4002 times ours or more, on the force used here, for
 a four-dimensional deuteron to bind, and the weak force has to be about as strong as ours at the electron's energies for
 hydrogen to outlast the first minutes. Inside those windows nothing is starved: long-lived stars exist at every gravity
-computed, and stars like our Sun near our strength take 9.1–148 Gyr to burn half their central hydrogen,
-2.0–32 times what a first convention gave them. Time is not what limits this universe.
+computed, and stars like our Sun near our strength take 9.6–147 Gyr to burn half their central hydrogen,
+2.1–32 times what a first convention gave them. Time is not what limits this universe.
 
 **Stars that burn past helium on the main sequence.** In our world a Sun-like star makes only helium while it burns
 hydrogen, and everything heavier waits for later stages. Near our strength a four-dimensional star climbs past helium in

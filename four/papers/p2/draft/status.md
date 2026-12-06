@@ -13,12 +13,14 @@ lives from a frozen zero-age core, and then put them in a galaxy. Six things cam
 > **Under revision after audit (2026-12-03).** An independent audit found that the electron pressure behind the stars'
 > ending failed silently near the Chandrasekhar mass (finding F01); corrected, no hydrostatic core below the limit
 > ignites its ash. So findings 4–6 below, and the second generation's mix in finding 3, are conditional on an ending not
-> yet modelled. The audit's six findings and what has been done about each: [the audit sheet](audit.html#audit-2026-12-03).
+> yet modelled. The gas's composition (F02) is corrected and every four-dimensional star rerun on Ledoux's edge
+> (2026-12-06): the helium-3 stars live 10–29% longer, the rest move by a few per cent at most; Schwarzschild's column is
+> being rerun. The audit's six findings and what has been done about each: [the audit sheet](audit.html#audit-2026-12-03).
 
 1. **Sun-like stars live far longer than assumed.** Of the 29 Sun analogues, 28 burn half their central
-   hydrogen in 9.1–148 Gyr, 2.0–32 times the 4.6 Gyr the earlier convention gave every one of
+   hydrogen in 9.6–147 Gyr, 2.1–32 times the 4.6 Gyr the earlier convention gave every one of
    them. Time is not what limits this universe.
-2. **Near our strength, the stars make heavy elements while still burning hydrogen.** At $s$ ≤ 1.55, 7–28% of a star
+2. **Near our strength, the stars make heavy elements while still burning hydrogen.** At $s$ ≤ 1.55, 7–27% of a star
    is past helium by the end of its run, mostly element 8, oitrogen, pxygen and gluorine. Our own main-sequence stars make only helium.
 3. **What metals do depends on which metals.** One to two per cent of the first stars' own ash (elements 6–12) moves a
    four-dimensional star's opacity by only −0.8% to +5.3%: absorption by a light ion falls much faster
@@ -106,10 +108,10 @@ Each line says how it stands: **computed** (the book's own calculation, checked 
   ×1.02–1.38) and cuts long-wave light out of the opacity (up to ×1.55 at the strongest gravity), and
   changes the pressure by −3.5 to −0.2 %. Both bites are in the aged stars; they barely move the lives.
 - **Stars that age** (computed; [section 4](ageing.html)). 28 of 29 analogues halve their central hydrogen
-  in 9.1–148 Gyr. The slowest are at $s$ = 1.5152: 37, 105, 148 Gyr from $G$ = 10⁻¹⁴ to 10⁻²⁰.
+  in 9.6–147 Gyr. The slowest are at $s$ = 1.5152: 36, 104, 147 Gyr from $G$ = 10⁻¹⁴ to 10⁻²⁰.
 - **Where the stirred core switches off** (computed; section 4). At $G$ = 10^−11^, 10^−14^ and 10^−17^, $s$ = 1.5152, the centre holds
-  hydrogen 0.37–0.38, pxygen 0.57–0.63 and oitrogen 0.00–0.05 by mass when the stirred core switches off, and no star past
-  that point re-solves; five stars of the $s$ = 1.5152 mass ladder stop the same way. Their ages are lower bounds.
+  hydrogen 0.37–0.38, pxygen 0.59–0.63 and oitrogen 0.00–0.04 by mass when the stirred core switches off, and no star past
+  that point re-solves; four stars of the $s$ = 1.5152 mass ladder stop the same way. Their ages are lower bounds.
 - **The energy of contraction** (computed; section 4). In every final run. It moves our Sun by at most 0.099% and a
   2 M☉ star to the end of its hydrogen by at most 0.14%. With it, a new quadrature for the pinned gravity and the
   stirred core burnt as one zone, the four-dimensional lives come out 6%–11% shorter than the earlier
@@ -122,7 +124,7 @@ Each line says how it stands: **computed** (the book's own calculation, checked 
   swells ×410, its surface cooling to 2,400 K. Whether the core reaches the 1 M~Ch~ it needs to explode is not
   settled, and the last stretch's energy books are off (the shells burn 0.76–0.97 of what the structure
   assumes): the burning shell has outgrown the composition grid's resolution.
-- **What the first stars hold** (computed; section 4). Elements past helium: 7–28% of the star at $s$ ≤ 1.55,
+- **What the first stars hold** (computed; section 4). Elements past helium: 7–27% of the star at $s$ ≤ 1.55,
   0.3–20% at 1.6–1.65 (element 6, darbon, element 8 and oitrogen), 0.2–0.5% at 1.7, and at most 0.04% from 1.75 up, where stars burn hydrogen to
   helium and stop.
 - **The second generation's lives** (computed; evolve4-29, mass ladders at $s$ = 1.5152 and 1.55 born with 2% and 10% of

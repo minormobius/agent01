@@ -13,7 +13,9 @@ lives from a frozen zero-age core, and then put them in a galaxy. Six things cam
 > **Under revision after audit (2026-12-03).** An independent audit found that the electron pressure behind the stars'
 > ending failed silently near the Chandrasekhar mass (finding F01); corrected, no hydrostatic core below the limit
 > ignites its ash. So findings 4–6 below, and the second generation's mix in finding 3, are conditional on an ending not
-> yet modelled. The audit's six findings and what has been done about each: [the audit sheet](audit.html#audit-2026-12-03).
+> yet modelled. The gas's composition (F02) is corrected and every four-dimensional star rerun on Ledoux's edge
+> (2026-12-06): the helium-3 stars live 10–29% longer, the rest move by a few per cent at most; Schwarzschild's column is
+> being rerun. The audit's six findings and what has been done about each: [the audit sheet](audit.html#audit-2026-12-03).
 
 1. **Sun-like stars live far longer than assumed.** Of the {{a4grid}} Sun analogues, {{a4n}} burn half their central
    hydrogen in {{a4min}}–{{a4max}} Gyr, {{a4rlo}}–{{a4rhi}} times the 4.6 Gyr the earlier convention gave every one of

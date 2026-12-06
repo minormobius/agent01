@@ -100,7 +100,12 @@ into hydrogen-richer layers that Ledoux holds back. What that costs a star is no
 fresh hydrogen in a single step and its run stops; under Ledoux it lives {{b165}} Gyr. The ages quoted are Ledoux's, the
 side that carries every star cleanly, with Schwarzschild's beside them in `data/bracket4.json`. Neither side has
 overshoot, which in our own stars above about 1.2 M☉ mixes past the convective edge and lengthens their lives; it would
-lengthen the regrowing stars' further still.
+lengthen the regrowing stars' further still. **One caveat, while a rerun goes on (2026-12-06):** the ages quoted
+are on the audited gas (audit F02: helium-3 and the electron count taken species by species), which lengthens the
+helium-3 stars' lives by 10–29%. The comparison in this paragraph and the table below is still between the two edges
+on the earlier gas, where both columns ran on the same code; Schwarzschild's column is being rerun on the audited gas,
+and the comparison will be redone from it. Set beside each other across the two codes, the helium-3 stars would read as
+longer under Ledoux than under Schwarzschild, which no edge does: it would be the gas, not the edge.
 
 {{bTable}}
 

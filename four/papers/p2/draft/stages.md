@@ -5,7 +5,7 @@
      to provenance.json, never here. -->
 
 The model in this paper was not written down once and run. It was built in stages, from
-2026-11-11 to 2026-11-30. Each stage replaced a guess, a convention or a cruder method with something computed,
+2026-11-11 to 2026-12-06. Each stage replaced a guess, a convention or a cruder method with something computed,
 then ran the cascade again. The main text gives only the final method. This supplement records the route, for two
 reasons.
 
@@ -15,14 +15,14 @@ artefact of a cruder step. Some did not survive. A cycle on ceryllium-8 was foun
 good within two days, and only the last of those rests on something that cannot move: a variational bound.
 
 Second, a sequence of improvements can look like tuning until the answer looks right. Against that, each stage below
-states whether a decision rule was fixed before its results came in. 14 of the 19 stages had
+states whether a decision rule was fixed before its results came in. 14 of the 20 stages had
 none: their results were read as they came. That is said plainly rather than reconstructed after the fact.
 
 **What enters this record.** A stage enters when it changed a stated result, when it was a check that could have
 failed, or when it introduced or replaced a convention. Bugs found and fixed on the way are not stages; they are in the
 code's history. Each stage lists what it replaced and by what, the runs behind it, what moved (with the earlier value
 and where it was recorded), and what held. The earlier values are historical: by their nature they are no longer in the
-data. Of the 54 entries, 25 are marked ✓: the value given is recomputed from the committed data each
+data. Of the 58 entries, 25 are marked ✓: the value given is recomputed from the committed data each
 time the paper is built, and the build stops if they disagree. 0 marked ⧗ waits on a run in progress.
 
 ### S1.1 Proton + proton computed (2026-11-11)
@@ -256,9 +256,9 @@ time the paper is built, and the build stops if they disagree. 0 marked ⧗ wait
 
 | what moved | before | after |
 |---|---|---|
-| the 4D Sun analogue's life | 10.6–177 Gyr (complete equilibrium, Schwarzschild, the old gravity quadrature) | the range below; the s 1.5152 analogues stop where their stirred core switches off (lower bounds) ✓ |
+| the 4D Sun analogue's life | 10.6–177 Gyr (complete equilibrium, Schwarzschild, the old gravity quadrature) | the range below; the s 1.5152 analogues stop where their stirred core switches off (lower bounds) |
 | how many stars' lives the boundary criterion moves by more than 2% | not asked (Schwarzschild only) | those whose unstable region runs past the mixed core into hydrogen-richer layers; Ledoux always the shorter ✓ |
-| elements past helium in an aged analogue at s ≤ 1.55, as a share of its mass | 9–30% | from the final run's tracks (the s 1.5152 ladder stars stop at core switch-offs, so their processed cores are lower bounds) ✓ |
+| elements past helium in an aged analogue at s ≤ 1.55, as a share of its mass | 9–30% | from the final run's tracks (the s 1.5152 ladder stars stop at core switch-offs, so their processed cores are lower bounds) |
 | the net yield p at s ≤ 1.55, over every declared choice | 0.049–0.25 | from the final run's tracks (the s 1.5152 ladder stars stop at core switch-offs, so their processed cores are lower bounds) ✓ |
 
 | what held | |
@@ -292,4 +292,20 @@ time the paper is built, and the build stops if they disagree. 0 marked ⧗ wait
 | what held | |
 |---|---|
 | the first-generation galaxy | the slower galaxy's one-class case reproduces it in every row |
+
+### S1.20 The audited gas: the electron pressure past p_F ≈ 51 m_ec and the 4D composition counted species by species (2026-12-06)
+
+**Replaced:** an electron pressure that capped silently past p_F ≈ 51 m_ec (F01), and a 4D equation of state that took every Z ≤ 2 non-proton as helium-4, with Y_e = (1+X)/2 and an unbracketed density shortcut (F02). **By:** burning.js's electronPressure bracketed and integrated past the old cap (bit-identical inside it); evolve.mjs's 4D composition carrying Y_e and the ions' count species by species; every 4D Ledoux star rerun from zero age on it (tag f02). Ours' tracks and every number from runs not rerun stay as computed: the Schwarzschild column (until its rerun, tag f02s), the second generation and the explosion chain (blocked on an ending model). **Runs:** `evolve4-30 to -30g (Ledoux, tag f02)`.
+
+**Decision rule, fixed before the results:** the audit's (Astra, 2026-12-03, F01 and F02) and the PI's (2026-12-05: "Yes queue the ledoux"; 2026-12-06: the regeneration and the Schwarzschild rerun).
+
+| what moved | before | after |
+|---|---|---|
+| the 4D Sun analogue's life | 9.1–148 Gyr (helium-3 counted as helium-4 in the gas) | the range below; the helium-3 stars live 10–29% longer to exhaustion, the stars near our strength 1–7% ✓ |
+| elements past helium in an aged analogue at s ≤ 1.55, as a share of its mass | 7–28% | from the audited tracks; the s 1.5152 and s 1.55 analogues stop where the earlier tracks did (lower bounds) ✓ |
+
+| what held | |
+|---|---|
+| where the earlier tracks stopped | eleven of their twelve stops recur at the same central hydrogen on the audited gas (most to three or four figures; the twelfth, G 10⁻¹⁷ s 1.5152 1.0, still burns): they are not the gas's error |
+| the opacity metals add | metals4.json's factors move in the fourth figure: the zero-age gas is hydrogen and helium-4, which the old gas counted right |
 

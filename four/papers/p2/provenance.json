@@ -527,9 +527,7 @@
      "claim": "the 4D Sun analogue's life",
      "before": "10.6–177 Gyr (complete equilibrium, Schwarzschild, the old gravity quadrature)",
      "after": "the range below; the s 1.5152 analogues stop where their stirred core switches off (lower bounds)",
-     "check": "ages4Half",
-     "now": "9.1–148",
-     "unit": "Gyr"
+     "then": "9.1–148"
     },
     {
      "claim": "how many stars' lives the boundary criterion moves by more than 2%",
@@ -543,8 +541,7 @@
      "claim": "elements past helium in an aged analogue at s ≤ 1.55, as a share of its mass",
      "before": "9–30%",
      "after": "from the final run's tracks (the s 1.5152 ladder stars stop at core switch-offs, so their processed cores are lower bounds)",
-     "check": "ash4Heavy",
-     "now": "7–28%"
+     "then": "7–28%"
     },
     {
      "claim": "the net yield p at s ≤ 1.55, over every declared choice",
@@ -609,6 +606,46 @@
     {
      "claim": "the first-generation galaxy",
      "value": "the slower galaxy's one-class case reproduces it in every row"
+    }
+   ]
+  },
+  {
+   "id": "audit",
+   "date": "2026-12-06",
+   "title": "The audited gas: the electron pressure past p_F ≈ 51 m_ec and the 4D composition counted species by species",
+   "replaced": "an electron pressure that capped silently past p_F ≈ 51 m_ec (F01), and a 4D equation of state that took every Z ≤ 2 non-proton as helium-4, with Y_e = (1+X)/2 and an unbracketed density shortcut (F02)",
+   "by": "burning.js's electronPressure bracketed and integrated past the old cap (bit-identical inside it); evolve.mjs's 4D composition carrying Y_e and the ions' count species by species; every 4D Ledoux star rerun from zero age on it (tag f02). Ours' tracks and every number from runs not rerun stay as computed: the Schwarzschild column (until its rerun, tag f02s), the second generation and the explosion chain (blocked on an ending model)",
+   "runs": [
+    "evolve4-30 to -30g (Ledoux, tag f02)"
+   ],
+   "rule": "the audit's (Astra, 2026-12-03, F01 and F02) and the PI's (2026-12-05: \"Yes queue the ledoux\"; 2026-12-06: the regeneration and the Schwarzschild rerun)",
+   "moved": [
+    {
+     "claim": "the 4D Sun analogue's life",
+     "before": "9.1–148 Gyr (helium-3 counted as helium-4 in the gas)",
+     "after": "the range below; the helium-3 stars live 10–29% longer to exhaustion, the stars near our strength 1–7%",
+     "check": "ages4Half",
+     "now": "9.6–147",
+     "unit": "Gyr"
+    },
+    {
+     "claim": "elements past helium in an aged analogue at s ≤ 1.55, as a share of its mass",
+     "before": "7–28%",
+     "after": "from the audited tracks; the s 1.5152 and s 1.55 analogues stop where the earlier tracks did (lower bounds)",
+     "check": "ash4Heavy",
+     "now": "7–27%"
+    }
+   ],
+   "held": [
+    {
+     "claim": "where the earlier tracks stopped",
+     "value": "eleven of their twelve stops recur at the same central hydrogen on the audited gas (most to three or four figures; the twelfth, G 10⁻¹⁷ s 1.5152 1.0, still burns): they are not the gas's error",
+     "where": "four/CLAUDE.md, the evolve4-30 legs"
+    },
+    {
+     "claim": "the opacity metals add",
+     "value": "metals4.json's factors move in the fourth figure: the zero-age gas is hydrogen and helium-4, which the old gas counted right",
+     "where": "metals4.json"
     }
    ]
   }

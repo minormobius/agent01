@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="425ec351b4519a269758754b1179e6f3e6de0ea28815e22548890f003880d33e" />
+<meta name="source-sha256" content="facfc3c21623299da11944b58373c30455c26b8354f13562b859647231a503f5" />
 <title>Paper 4 · Audit sheet: what to reproduce, and what would count as agreement</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../../p1/paper.css" />
@@ -90,9 +90,9 @@ needs a model of the collapse. The book’s burning stages below 1.3 GK do
 not move; its last stage (element 20 ash, 1.44 GK) can no longer be
 reached by a hydrostatic core.</p>
 <p><strong>F02 (high): the gas’s composition in the four-dimensional
-equation of state. Fixed in code (2026-12-04); reruns in
-progress.</strong> Every non-proton charge up to 2 is counted as
-helium-4, the electron fraction is always
+equation of state. Fixed in code (2026-12-04); the Ledoux column rerun
+(2026-12-06), Schwarzschild’s in progress.</strong> Every non-proton
+charge up to 2 is counted as helium-4, the electron fraction is always
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(1+X)/2</annotation></semantics></math>,
 and the heavy charge is passed where a mass fraction is expected; the
 density solve can return without a bracket. The four-dimensional stars
@@ -106,8 +106,15 @@ Measured on the final tracks’ profiles, the old counting was at most
 about 2% off in density in the heavy-ash cores near our strength, and
 6–20% off in the helium-3 layers of stars at
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
-≥ 1.65. Representative stars are being rerun on the corrected code; the
-lives quoted are the old code’s until they report.</p>
+≥ 1.65. Every four-dimensional star has been rerun on Ledoux’s edge with
+the corrected code (runs evolve4-30 to -30g): the helium-3 stars live
+10–29% longer to exhaustion, the stars near our strength 1–7%, the rest
+within about 1%, and eleven of the earlier tracks’ twelve stops recur at
+the same central hydrogen. Section 4’s ages and held ash are from these
+tracks (the ledger’s stage “audit”). Schwarzschild’s column is being
+rerun the same way; until it reports, the edge comparison stays on the
+earlier code, where both columns agree. The second generation and the
+explosion chain are not rerun (the latter is blocked by F01).</p>
 <p><strong>F03 (high): “Ledoux” is a stand-in. Text corrected; the
 criterion itself is not implemented.</strong> The rule that runs holds a
 layer out of the stirred core when its hydrogen differs from the core’s
@@ -731,12 +738,12 @@ expect. Short of it, re-run ours: each star is deterministic, and a run
 on another machine should reproduce its age to within its step
 control.</p>
 <p><strong>What we found:</strong> of the 29 Sun analogues, 28 burn half
-their central hydrogen, in 9.1–148 Gyr. At
+their central hydrogen, in 9.6–147 Gyr. At
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
 = 1.5152 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
-= 10<sup>−14</sup>, 10<sup>−17</sup> and 10<sup>−20</sup> of ours: 37,
-105, 148 Gyr. On Ledoux’s and Schwarzschild’s criteria for the stirred
+= 10<sup>−14</sup>, 10<sup>−17</sup> and 10<sup>−20</sup> of ours: 36,
+104, 147 Gyr. On Ledoux’s and Schwarzschild’s criteria for the stirred
 core’s edge, 27 of 45 stars agree to 2% and the rest part by up to
 50%.</p>
 <p><strong>Agreement:</strong> a re-run’s half-hydrogen age within

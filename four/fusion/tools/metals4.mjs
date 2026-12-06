@@ -9,11 +9,12 @@
      · the heavy equilibrium band exploding cores actually return (papers/p2/data/nse4.json postDecay, elements 113–125),
        its ions from atom/js/iondata4h.js (ions3.mjs 4 113-125; non-relativistic), added to metals.js with addIons4.
    Z = 0.01 and 0.02. No lines (bound–bound), as for ours' book opacity, where they are about half a metal's share.
-     node four/fusion/tools/metals4.mjs <dir of evolve-four-*-lp*.json> [G=1e-17]   → papers/p2/data/metals4.json */
-import { readFileSync, writeFileSync, readdirSync } from "node:fs";
+     node four/fusion/tools/metals4.mjs <dir of evolve-four-*-lp*.json> [G=1e-17] [criterion=ledoux|schwarzschild]   → papers/p2/data/metals4.json */
+import { readFileSync, writeFileSync } from "node:fs";
+import { runSet } from "./runset.mjs";
 import { world } from "../../atom/js/surface.js";
 
-const args = process.argv.slice(2), dir = args.find((a) => !a.includes("=")), GSEL = +(Object.fromEntries(args.filter((a) => a.includes("=")).map((a) => a.split("="))).G ?? 1e-17);
+const args = process.argv.slice(2), dir = args.find((a) => !a.includes("=")), KV = Object.fromEntries(args.filter((a) => a.includes("=")).map((a) => a.split("="))), GSEL = +(KV.G ?? 1e-17);
 const ASH = JSON.parse(readFileSync(new URL("../../papers/p2/data/ash4.json", import.meta.url), "utf8")).stars, ROCK = Object.fromEntries(Array.from({ length: 11 }, (_, i) => [13 + i, 1 / 11]));
 import { prep, addIons4 } from "../../atom/js/metals.js";
 import { IONS4H } from "../../atom/js/iondata4h.js";
@@ -23,11 +24,14 @@ const NSE = JSON.parse(readFileSync(new URL("../../papers/p2/data/nse4.json", im
 // just above an L edge has to exceed what free–free alone gives (a slip once dropped every edge and left free–free only)
 { const st = world(4, { X: 0.75, Y: 0.25 }).state(1e5, 1e13), bf = prep(st, 1e13, 0.02, 4, { 10: 1 }, { ff: false });
   if (!([30, 60, 120].some((w) => bf(w) > 0))) throw new Error("metals4: the 4D bound–free is zero: check atom/js/metals.js prep4"); }
-const rows = [], seen = new Set();
-for (const f of readdirSync(dir).filter((x) => /^evolve-four-.*-lp(\.ckpt)?\.json$/.test(x)).sort()) {
-  const key = f.replace(".ckpt", ""), [, G, s, m] = key.match(/^evolve-four-([^-]+e-\d+)-([\d.]+)-([\d.]+)-lp\.json$/) ?? []; if (!G || +G !== GSEL || seen.has(key)) continue;
+const rows = [], seen = new Set(), SUNS = JSON.parse(readFileSync(new URL("../../papers/p2/data/gravity.json", import.meta.url), "utf8")).runs.filter((r) => r.sun);
+// each star once by its own metadata (runset.mjs, audit F06; the old -lp name filter needed hand-renamed folders), in
+// file-name order; only the zero-age profile is read, which a run's finished file and checkpoint share
+const stemOf = (r) => r.f.replace(/-lp[-.].*$/, "");
+for (const { f, G, s, m } of runSet(dir, { criterion: KV.criterion ?? null }).filter((r) => r.G === GSEL).sort((p, q) => (stemOf(p) < stemOf(q) ? -1 : 1))) {
+  const key = `${G}|${s}|${m}`; if (seen.has(key)) continue;
   const a = ASH.find((x) => x.G === +G && x.s === +s && Math.abs(x.m - +m) < 1e-3); if (!a) continue; // analogues and the ladder ash4 counts
-  if (+G === 1e-17 && +s === 1.5152 && Math.abs(+m - 0.7812) > 0.01) continue; // the analogue only
+  if (!SUNS.some((r) => r.G === G && r.s === s && Math.abs(m / r.sun.m - 1) < 0.01)) continue; // the Sun analogues only (the G 1e-17 ladders are not; earlier runs had an analogues-only folder)
   seen.add(key); const P = JSON.parse(readFileSync(`${dir}/${f}`, "utf8")).profiles?.[0]; if (!P) continue;
   const held = Object.fromEntries(Object.entries(a.made).filter(([z]) => +z >= 4 && +z <= 23)), hs = Object.values(held).reduce((t, v) => t + v, 0);
   const mixes = { held: hs > 1e-4 ? Object.fromEntries(Object.entries(held).map(([z, v]) => [z, v / hs])) : null, rock: ROCK, band: BAND };

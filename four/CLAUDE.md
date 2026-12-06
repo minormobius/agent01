@@ -756,7 +756,22 @@ for games, and this is a modelling programme with publications to come. The game
   old `-lp`-name filter needed hand-renamed folders); bracket4 takes one column a folder, ours' OPAL runs by name
   (Ledoux by `-ld`), and `scan=keep` carries the committed scan. Check: on the v3 / v2 / production folders as atom4-data
   holds them (ours' Schwarzschild is `-tv2k`; `-tv2` ours stopped at 1 Myr), ages4, ash4 and bracket4 reproduce the committed
-  files byte for byte. Selftest: a bare checkpoint alone and beside a shorter finished twin. The reading
+  files byte for byte. Selftest: a bare checkpoint alone and beside a shorter finished twin. `metals4.mjs` likewise (runSet;
+  it now picks gravity.json's Sun analogues itself, where earlier runs relied on an analogues-only folder; byte for byte).
+  **The f02 regeneration (PI, 2026-12-06: "Pursue it! I'm on board").** Staged in scratch with no renaming: the Ledoux
+  column's `-tf02` 4D files plus ours' `-tv3` OPAL set (ours untouched by F01/F02). `ages4.mjs <dir> stuck=1e-17/1.55/2.5,
+  1e-17/1.5152/0.7812`, `ash4.mjs` (same), `metals4.mjs`, figures, `build.mjs`, `genpages.py`, and `starcut.mjs aged <dir>
+  -X0.7068-Z0.0143-opal-a1.61-s1e6-eg-ld0.02-tv3` on a folder where each checkpoint-only run is written as a finished-like
+  file (metadata by runSet's rules, M_Ch from a same-G sibling: it depends on G alone). Moved (ledger stage `audit`):
+  analogues halve in 9.6–147 Gyr (was 9.1–148), held ash past helium at s ≤ 1.55 7–27% (was 7–28%), metals4's factors in
+  the fourth figure (the zero-age gas is H and ⁴He, which the old gas counted right). **Not regenerated:** bracket4
+  stays on the v3 / v2 pair, since across codes every helium-3 star reads 15–29% *longer* on Ledoux than Schwarzschild
+  (no edge does that; it is F02); `figures/ages.mjs` now draws a Schwarzschild diamond only where bracket4's own pair
+  differs by > 2% (12 stars; across codes it drew 24). yields4 / abund4 / galaxy4 / gen2 stay as computed (the explosion
+  chain is blocked by F01; gen 2's ladders ran on the pre-F02 gas). The paper's notice, the status page, section 4 (a
+  caveat on the edge comparison) and the audit sheet's F02 entry say so. **evolve4-31** (queued once evolve4-30g clears):
+  the Schwarzschild column on the audited gas, the 61 commands of evolve4-30 without `ledoux=0.02`, `tag=f02s`; then
+  bracket4 from f02 / f02s and the ledger's bracketMoved. The reading
   draft, status page and hub carry the notice; the audit sheet's "audit of 2026-12-03" section tracks each finding.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
