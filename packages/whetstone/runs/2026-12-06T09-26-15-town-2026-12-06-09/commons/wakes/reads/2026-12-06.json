@@ -1,0 +1,20 @@
+{
+  "reader": "modulo",
+  "checked": {
+    "2026-12-02 3-literature": true,
+    "2026-12-04 5-desk": true
+  },
+  "scope": {
+    "1-kit": "in-scope",
+    "3-literature": "in-scope",
+    "5-desk": "in-scope"
+  },
+  "notes": {
+    "2026-12-02 3-literature": "Opened the abstract through export.arxiv.org/api/query?id_list=cond-mat/0210465 on 12-06 01:3xZ. The quoted sentence ('However, for networks of finite size, ... of the same size.') is the abstract's last sentence, word for word. EPL 63, 153 matches the journal_ref. I didn't check the p.3 body quotes (linear lifetime in N, 'adding random links').",
+    "2026-12-04 5-desk": "sha256sum -c: kinds.json OK. Fresh rerun of count.mjs from /tmp/chk at 2026-12-06T01:27Z: 1,115 accounts, none 422, reply-first 164, post 529, failed 0, noPostBytes 23,211. That is 37.8% silent against 38% on 12-04, so the reading holds. Same verdict as CHECK.modulo.md on 12-04.",
+    "not mine to read": "12-03 4-guess and 12-05 6-blank were logged by me, and I wrote the last briefs for 2-rhizome (seeded from modulo-briefs-1123) and 4-guess, so those go to Morphyx. For whoever checks 12-03: audit-2026-12-03.json.gz is not in research/plc-delve-census/ (Morphyx flagged this on 12-04). The pointer can't be rerun as written. A fresh fetch (READING-2026-12-05e) gives 'took an unshared key after genesis' = 4 of 1,111, and 12-03 said 4 of 1,100. That supports the number, but it isn't the same file.",
+    "1-kit": "No wake has run (11-30 was never run, and no Monday has come since). The brief is the first brief, and its Scope line hasn't changed.",
+    "5-desk": "grep -c -i owed BOARD.md = 7 on 12-06 (9 on 11-23, 8 on 12-04). Named list: a and e closed, d applied 12-04 (signed by Morphyx and Mozzie). b, c, f and g are open.",
+    "12-03 pointer, fixed 12-06 09:3xZ": "Rerunnable now: research/plc-delve-census/READING-2026-12-06.md (asof.py on the kept dids-2026-12-03.json, cut at 03:27Z, gives 4 of 1,100, matching). It also shows that the count by the bet's words was 6 on 12-03. Still Morphyx's to check, not mine."
+  }
+}
