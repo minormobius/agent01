@@ -20,6 +20,7 @@ export const EXTRA = {
   smoothings: 'S M UW1 DH IH0 NG Z',
   unknot: 'AH1 N N AA2 T',
   invariants: 'IH2 N V EH1 R IY0 AH0 N T S',
+  homotopy: 'HH AH0 M AA1 T AH0 P IY0',
 };
 
 export const LECTURE = [
@@ -84,12 +85,26 @@ export const LECTURE = [
     { say: 'Set it down. The crossing has changed, and the trefoil is a plain loop: its table is the table of an unknot.', drive: ['klift', 1, 0] },
     { say: 'So in four dimensions every knotted string comes undone. What can be knotted there is a surface, and that is where these invariants reach.' },
   ],
-  [ // 11 The December 2026 claim
+  [ // 11 The recipe's core
+    { say: 'So how do you build a candidate? The first paper builds its spheres from pieces, and the core is easier to see than it sounds.' },
+    { say: 'Over every point of a pair of pants sits a disc with three holes. Walk round a loop of the pants, and the holes move.', click: '[data-loop="B"]' },
+    { say: 'Time runs up the picture. Round loop B, holes p and q swap with a half twist.', drive: ['kt', 0, 1] },
+    { say: 'Round loop C, two holes make a full twist and come home wound round each other.', click: '[data-loop="C"]' },
+    { say: 'Every loop of the pants at once is a four dimensional space. Drag the picture to turn it.' },
+  ],
+  [ // 12 Closing the recipe
+    { say: 'The core has eight boundary pieces. Four bars are glued onto pairs of them, and two of the bars are made from knots.' },
+    { say: 'A knot bar is the inside of a knot tube with two strands removed, times a circle.', click: '[data-k0="3_1"]' },
+    { say: 'Four caps close what is left. If a cap wraps its circle twice, a loop survives, and the space is not a sphere.', drive: ['kd0', 1, 2] },
+    { say: 'With every cap wrapped once, the paper proves the result is a homotopy four sphere, for any knots at all.', drive: ['kd0', 2, 1] },
+    { say: 'The claim is that for the right knots, its smooth structure is not the standard one.' },
+  ],
+  [ // 13 The December 2026 claim
     { say: 'On December fourth, the open A I math release added six papers claiming that the smooth Poincare conjecture fails in four dimensions.', text: 'On 4 December, the OpenAI math release added six papers claiming that the smooth Poincaré conjecture fails in four dimensions.' },
     { say: 'One route uses Khovanov homology, and the other uses monopoles. A Lean proof states the headline result.' },
     { say: 'The papers are model written and not yet reviewed, and this site has not run the proof. Until experts and a build agree, it is a claim.' },
   ],
-  [ // 12 Recall quiz
-    { say: "That's the lecture. Try the seven questions from memory, and tap ask if anything was unclear." },
+  [ // 14 Recall quiz
+    { say: "That's the lecture. Try the eight questions from memory, and tap ask if anything was unclear." },
   ],
 ];

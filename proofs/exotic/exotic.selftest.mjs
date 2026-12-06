@@ -108,6 +108,35 @@ ok([...X.khovanov(X.KNOTS['3_1'].pd).keys()].every((k) => +k.split(',')[1] < 0),
   ok(c(0, 1) > 3 * TOUCH, `set down after the push, the strands are apart again (${c(0, 1).toFixed(3)})`);
 }
 
+// ---- the recipe (recipe.js), transcribed from the Khovanov paper's construction section
+{
+  const R = await import('./recipe.js');
+  const key = (a, b) => [Math.min(a, b), Math.max(a, b)].join('');
+  ok(R.SLOTS.length === 11 && R.SEAMS.length === 8, 'eight seams meeting along eleven slots');
+  const deg = R.SEAMS.map((s) => R.SLOTS.filter(([a, b]) => a === s.id || b === s.id).length);
+  ok(R.SEAMS.every((s, i) => deg[i] === (s.cable ? 2 : 3)), `six product seams over pants meet three slots; the two cable seams (annulus with a cone point) meet two (${deg})`);
+  const used = R.CIRCUITS.flatMap((c) => c.slots.map(([a, b]) => key(a, b))).sort();
+  ok(used.join() === R.SLOTS.map(([a, b]) => key(a, b)).sort().join() && new Set(used).size === 11, 'the four circuits use every slot exactly once');
+  for (const c of R.CIRCUITS) { const m = R.twistProduct(c); ok(m[0][0] === -1 && m[1][1] === -1 && m[0][1] === 0 && m[1][0] === 0, `circuit ${c.j}: the twist product is −I, as the paper states`); }
+  ok(R.BARS.map((b) => b.seams.join('')).join() === '03,12,45,67', 'bars pair seams 03, 12, 45, 67');
+  const perm = (l) => JSON.stringify(Object.entries(R.permutation(l)).sort());
+  ok(perm('B') === JSON.stringify([['p', 'q'], ['q', 'p'], ['y', 'y']]), 'round B, holes p and q change places');
+  ok(perm('C') === JSON.stringify([['p', 'p'], ['q', 'q'], ['y', 'y']]), 'round C (a full twist), every hole comes home');
+  ok(perm('A') === perm('B'), 'round A, p and q change places again (A undoes B then C)');
+  { let ok2 = true; for (const l of ['A', 'B', 'C']) for (let i = 0; i <= 40; i++) { const P = R.holesAt(l, i / 40), pts = Object.values(P); for (let a = 0; a < 3; a++) for (let b = a + 1; b < 3; b++) if (Math.hypot(pts[a][0] - pts[b][0], pts[a][1] - pts[b][1]) < 0.4) ok2 = false; if (pts.some(([x, z]) => (x / R.OUTER[0]) ** 2 + (z / R.OUTER[1]) ** 2 > 0.85)) ok2 = false; }
+    ok(ok2, 'the holes never collide and stay inside the fiber throughout every lap'); }
+  ok(R.closeUp([1, 1, 1, 1]).sphere && R.closeUp([1, 1, 1, 1]).pi1 === '1', 'all caps 1: trivial π₁, a homotopy sphere');
+  ok(R.closeUp([2, 1, 0, 3]).pi1 === 'ℤ/2 * ℤ * ℤ/3' && !R.closeUp([2, 1, 0, 3]).sphere, 'caps 2, 1, 0, 3: π₁ = ℤ/2 * ℤ * ℤ/3');
+  const K = await import('./knot3d.js');
+  for (const id of ['3_1', '4_1']) {
+    const P = K.sample(id, 300), [a, b] = R.parallelStrands(P, 0.07);
+    const d = Math.min(...a.map((p, i) => Math.hypot(p[0] - b[i][0], p[1] - b[i][1], p[2] - b[i][2])));
+    ok(Math.abs(d - 0.14) < 1e-6, `${id}: the knot bar's two strands stay 2r apart (${d.toFixed(4)})`);
+    const D = K.diagram(K.view(a, ...K.VIEW[id]));
+    ok(map(X.khovanov(D.pd)) === map(X.khovanov(X.KNOTS[id].pd)), `${id}: each strand is itself the knot`);
+  }
+}
+
 // ---- the deck: narration and context current, a script for every slide, headings that name their sections
 {
   const { spawnSync } = await import('node:child_process');

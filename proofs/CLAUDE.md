@@ -663,12 +663,12 @@ chatbot. The Riemann deck was the first; the shell was pulled out of it on
 ## `/exotic/` (family 381): spheres in higher dimensions, and the exotic four-sphere claim
 
 ```bash
-node proofs/exotic/exotic.selftest.mjs                 # ~3 s, 287 checks
+node proofs/exotic/exotic.selftest.mjs                 # ~3 s, 323 checks
 node proofs/deck/build-narration.mjs proofs/exotic     # after editing lecture.js
 node proofs/exotic/build-context.mjs                   # after editing a slide, or a rebuild of data.js
 ```
 
-A twelve-slide deck built when the owner asked to "learn about hyper spheres"
+A fourteen-slide deck built when the owner asked to "learn about hyper spheres"
 (2026-12-05). The ladder: ball volumes peaking at n = 5, slicing S³,
 stereographic projection, homeomorphic versus diffeomorphic (x³), the Poincaré conjecture stated
 and charted by dimension (slide 5, added when the owner said the deck never
@@ -721,7 +721,20 @@ CAD⁴'s knot assemblies (`kata/cad4`, "a knot that isn't" / "a knot that is").
   `null`. `bP(k)` computes the Kervaire–Milnor order from exact Bernoulli
   numbers (28, 992, 8128, 261632). The selftest checks that it divides the
   table's entries.
-- **Slide 11 is the claim, and it stays "unverified".** It quotes the
+- **Slides 11–12 are the claimed spheres' recipe, from the paper itself.**
+  `recipe.js` transcribes the construction section of "Exotic four-spheres
+  detected by Khovanov homology" (openai/math @ 231fff3d8,
+  `build/X-geometry.tex`): the four-holed-sphere bundle over a pair of pants
+  (monodromy: half-twist p,q round B, full twist q,y round C, their inverse
+  round A), its 8 seams and 11 slots, the bars 03/12 (knot bars), 45 (handle),
+  67 (cable), the four circuits with their twists k, and the proposition
+  π₁ = ℤ/d₀ * ℤ/d₁ * ℤ/d₂ * ℤ/d₃, χ = 2. Slide 11 draws the braid of the holes as
+  time runs up (spinnable); slide 12 the seam graph, the knot bar's knot with
+  its two parallel strands, and cap sliders. The selftest checks the
+  transcription against itself (slot cover, −I twist products, braid
+  permutations); it does not and cannot check the exoticness claim. Added when
+  the owner asked to "spin their strange space around".
+- **Slide 13 is the claim, and it stays "unverified".** It quotes the
   comparator statement (`¬ SmoothConjectureFor 4`, standard axioms only) and
   reads the paper count from `../data.js`. Its notes give the history of
   candidate spheres later shown standard: Cappell–Shaneson (Akbulut 2010,

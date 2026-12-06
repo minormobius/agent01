@@ -55,38 +55,41 @@ export function turnable(canvas, opts = {}) {
   }
   const toScreen = (p) => [cx + p[0] * scale, cy - p[1] * scale];
 
-  function draw(P, style = {}) {
-    last = [P, style];
+  function draw(P, style = {}) { drawMany([{ pts: P, color: style.color, width: style.width, open: style.open }], style); }
+  /** Several tubes in one depth order. items: [{ pts (viewed), color: css colour or i → colour, width, open, alpha }]. */
+  function drawMany(items, style = {}) {
+    last = [items, style, true];
     const { g, w, h } = size();
     const bg = backdrop(canvas), fg = css('--fg'), accent = css('--accent');
     g.clearRect(0, 0, w, h);
-    const W = (style.width || 0.055) * scale, M = P.length, closed = style.open ? M - 1 : M;
     const segs = [];
-    for (let i = 0; i < closed; i++) { const a = P[i], b = P[(i + 1) % M]; segs.push([(a[2] + b[2]) / 2, i]); }
+    items.forEach((it, k) => { const P = it.pts, M = P.length, n = it.open ? M - 1 : M; for (let i = 0; i < n; i++) segs.push([(P[i][2] + P[(i + 1) % M][2]) / 2, k, i]); });
     segs.sort((p, q) => p[0] - q[0]);
-    const colorAt = style.color || (() => accent);
     g.lineJoin = 'round';
-    for (const [z, i] of segs) {
+    for (const [z, k, i] of segs) {
+      const it = items[k], P = it.pts, M = P.length, W = (it.width || 0.055) * scale;
+      const c = typeof it.color === 'function' ? it.color(i) : it.color || accent;
       const a = toScreen(P[i]), b = toScreen(P[(i + 1) % M]);
       const depth = Math.max(0, Math.min(1, (1 - z) / 2)); // 0 near, 1 far
-      g.lineCap = 'butt'; g.strokeStyle = bg; g.lineWidth = W + 4;
+      g.globalAlpha = it.alpha ?? 1;
+      if (!it.flat) { g.lineCap = 'butt'; g.strokeStyle = bg; g.lineWidth = W + 4; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+      g.lineCap = 'round'; g.strokeStyle = mix(c, bg, depth * 0.45); g.lineWidth = W;
       g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
-      g.lineCap = 'round'; g.strokeStyle = mix(colorAt(i), bg, depth * 0.45); g.lineWidth = W;
-      g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
-      g.strokeStyle = mix(colorAt(i), '#ffffff', 0.45); g.globalAlpha = 0.55 * (1 - depth * 0.6); g.lineWidth = W * 0.28;
-      const o = W * 0.2;
-      g.beginPath(); g.moveTo(a[0] - o, a[1] - o); g.lineTo(b[0] - o, b[1] - o); g.stroke();
+      if (!it.flat) {
+        g.strokeStyle = mix(c, '#ffffff', 0.45); g.globalAlpha = (it.alpha ?? 1) * 0.55 * (1 - depth * 0.6); g.lineWidth = W * 0.28;
+        const o = W * 0.2; g.beginPath(); g.moveTo(a[0] - o, a[1] - o); g.lineTo(b[0] - o, b[1] - o); g.stroke();
+      }
       g.globalAlpha = 1;
     }
     for (const m of style.marks || []) {
       const [x, y] = toScreen([m.x, m.y]);
-      g.beginPath(); g.arc(x, y, Math.max(9, W * 0.9), 0, 2 * Math.PI);
+      if (m.text) { g.fillStyle = m.color || fg; g.font = '10px ' + css('--mono'); g.textAlign = 'center'; g.fillText(m.text, x, y); continue; }
+      g.beginPath(); g.arc(x, y, Math.max(9, 4), 0, 2 * Math.PI);
       g.lineWidth = 1.5; g.strokeStyle = m.on ? css('--claim') || fg : fg; g.globalAlpha = 0.75; g.stroke(); g.globalAlpha = 1;
-      if (m.label) { g.fillStyle = fg; g.font = '10px ' + css('--mono'); g.textAlign = 'center'; g.fillText(m.label, x, y - Math.max(12, W) - 2); }
     }
   }
   return {
-    draw, toScreen, redraw: () => last && draw(...last),
+    draw, drawMany, toScreen, redraw: () => last && drawMany(last[0], last[1]),
     get yaw() { return yaw; }, get pitch() { return pitch; },
     set(y, p) { yaw = y; pitch = p; },
   };

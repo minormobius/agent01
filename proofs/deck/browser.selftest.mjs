@@ -34,7 +34,7 @@ try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch {
 const DECKS = [
   { path: '/riemann/learn/', key: 'riemann-learn-v1', chatKey: 'riemann-learn-chat-v1', deck: 'riemann', slow: { 5: 900 },
     firstLine: "Let's start by counting primes.", firstSlider: 'kx', firstSliderLow: 50, chatSlide: 8, themeSlide: 8 },
-  { path: '/exotic/', key: 'exotic-learn-v1', chatKey: 'exotic-learn-chat-v1', deck: 'exotic', slow: { 8: 1500, 9: 900, 10: 1500 },
+  { path: '/exotic/', key: 'exotic-learn-v1', chatKey: 'exotic-learn-chat-v1', deck: 'exotic', slow: { 8: 1500, 9: 900, 10: 1500, 11: 900, 12: 900 },
     firstLine: 'A sphere is every point at distance one from a centre.', firstSlider: 'kn', firstSliderLow: 4, chatSlide: 5, themeSlide: 2 },
 ].filter((d) => existsSync(join(root, d.path, 'index.html')));
 

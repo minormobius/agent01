@@ -59,7 +59,7 @@ A closed n-manifold is a space that looks like ordinary n-dimensional space near
 ## Dimension by dimension
 Curves and surfaces were classified in the nineteenth century, so dimensions 1 and 2 are classical. Smale proved the topological version for n ≥ 5 in 1961, and Freedman proved it for n = 4 in 1982 (both won Fields Medals). Dimension 3, Poincaré's original question, was the last: Perelman proved it in 2003 using Hamilton's Ricci flow, and he declined both the Fields Medal and the Clay Millennium Prize. In dimensions up to 3 every topological manifold has exactly one smooth structure (Moise), so the smooth version comes for free there.
 ## The smooth version fails wherever Θₙ has more than one element
-From dimension 5 up, the smooth version is true exactly when the group Θₙ of smooth homotopy n-spheres has one element. Milnor's exotic 7-spheres (1956) were the first failure. The chart reads Θₙ from the table on the next slide: true in dimensions 5, 6 and 12 of those shown, false in the others. Dimension 4 is the exception: Freedman's theorem settles the topological question, but no one has found a smooth homotopy 4-sphere that isn't S⁴, nor proved that none exists. That is the smooth four-dimensional Poincaré conjecture, and the December 2026 papers (slide 11) claim it is false.
+From dimension 5 up, the smooth version is true exactly when the group Θₙ of smooth homotopy n-spheres has one element. Milnor's exotic 7-spheres (1956) were the first failure. The chart reads Θₙ from the table on the next slide: true in dimensions 5, 6 and 12 of those shown, false in the others. Dimension 4 is the exception: Freedman's theorem settles the topological question, but no one has found a smooth homotopy 4-sphere that isn't S⁴, nor proved that none exists. That is the smooth four-dimensional Poincaré conjecture, and the December 2026 papers (slide 13) claim it is false.
 
 ### Slide 6: Exotic spheres exist: Milnor's 28 seven-spheres  (chapter: smooth)
 Caption: In 1956 Milnor found smooth 7-spheres that are not the standard one. Kervaire and Milnor counted them: 28. Each dimension has its own count, and dimension 4 was the open case.
@@ -121,7 +121,31 @@ Counting dimensions says why. Two curves in 4-space generically miss (1 + 1 − 
 ## Rasmussen's invariant: Khovanov homology bounds surfaces in the 4-ball
 A knot in our space bounds surfaces in the 4-ball beneath it. Rasmussen (2010) extracted from Khovanov homology a number, s, that bounds the genus of any such smooth surface, which gave a combinatorial proof of Milnor's conjecture on torus knots, before then provable only by gauge theory. Freedman, Gompf, Morrison and Walker (2010) proposed hunting exotic 4-spheres this way: a knot that bounds a smooth disc in a homotopy 4-ball but not in the standard one would expose it. The 2026 Khovanov route uses the 4-manifold extension, skein lasagna modules (slide 8).
 
-### Slide 11: The December 2026 claim: exotic four-spheres  (chapter: 2026)
+### Slide 11: The recipe's core: a four-holed disc carried round a pair of pants  (chapter: 2026)
+Caption: The first 2026 paper builds its spheres from pieces. The core is four-dimensional because it is two-dimensional twice over: over each point of a pair of pants sits a disc with three holes, and going round a loop of the pants braids the holes.
+Prediction asked: Going once round loop B swaps holes p and q with a half-twist. Going round twice puts them… Options: back where they started, untwisted / back where they started, twisted once round each other. Answer: back where they started, twisted once round each other. Twisted. Two half-twists make a full twist: each hole is home, but their paths are wound round each other once, and that winding is part of the shape. Try loop C, which is exactly one full twist.
+Task: Go once round each of the three loops, B, C and A.
+Notes:
+## The picture: time runs upward and the holes trace tubes
+Time runs upward. Each horizontal slice is the fiber: a disc whose outer edge is the hole z, with inner holes p, q and y. As you go round one loop of the base (the small map at left), the holes move, and their paths are the coloured tubes. The bottom and top slices are the same fiber, glued with the holes in their new places. So this 3D picture is the part of the 4-dimensional core over one loop of the pants; the whole core is these pictures for every loop at once, which is why it needs four dimensions.
+## The three loops
+The paper (openai/math, "Exotic four-spheres detected by Khovanov homology", the section "The common boundary pattern and the marked exterior") prescribes the positive half-twist of p and q round loop B and the positive full twist of q and y round loop C. Round the third loop A the twist is forced: it undoes the other two. This page runs A as the full twist undone, then the half-twist undone (the paper's description, up to conjugation). After B or A, holes p and q have changed places, so the tube traced by p continues as q's on the next lap: the two form a single piece of the boundary, the paper's seam 0.
+## From this core to the boundary seams
+The core's boundary breaks into eight pieces the paper calls seams: the tubes of the holes (seams 0, 1, 2), the pieces over the three loops (3 to 7), with one corner filled in by a solid torus. Each seam is a circle bundle over a surface, and the seams meet along eleven tori. The next slide glues bars onto pairs of seams and caps the result.
+
+### Slide 12: Closing the recipe: knot bars and caps make a homotopy 4-sphere  (chapter: 2026)
+Caption: Four bars are glued onto pairs of the core's eight boundary pieces, and two of them are made from knots you choose. What is left of the boundary is four tori times circles, each closed by a cap; the paper proves the result passes every sphere test exactly when each cap wraps its circle once.
+Prediction asked: Swap the trefoil for a figure-eight in one knot bar. Does the result still pass every test for being a 4-sphere? Options: yes, for any knots / only for some knots. Answer: yes, for any knots. For any knots: the paper's proposition computes π₁ = ℤ/d₀ * ℤ/d₁ * ℤ/d₂ * ℤ/d₃ whatever the knots are, so with every cap set to 1 each X(K₀, K₁) is a homotopy 4-sphere. The knots decide which smooth structure you get, and the claim is that some choices are exotic.
+Task: Set a cap to anything but 1 and watch the sphere break, then set every cap back to 1.
+Notes:
+## The pieces in the diagram
+The eight circles are the core's boundary seams; double rings mark the two with an order-two exceptional fiber. A line between two seams is a slot, a torus where they meet, coloured by the circuit it belongs to. The dashed arcs are the four bars, glued along pairs of seams: 03 and 12 are knot bars, 45 a handle bar (a circle times a punctured torus times an interval), 67 a cable bar. Once the bars are on, the exposed boundary falls into four circuits that alternate between slots and bar strips. Each is a torus bundle over a circle; the paper shows each one's twist product is −I, which with its one orientation reversal makes the bundle a plain T² × S¹ (this page's selftest multiplies the matrices). A cap T² × D² is glued onto each, killing a loop that runs d_j times round the circle.
+## A knot bar
+Take a knot K, thicken it to a tube, and run two parallel strands inside the tube. The bar is everything in the tube except those two strands, times a circle: a 4-dimensional piece whose boundary remembers K. The picture shows the knot, faint, with its two strands. The paper's group computation works for any K, which is why every choice of knots gives a homotopy sphere (Proposition "Fillings of the knot bars"): π₁ is the free product of ℤ/d_j over the four caps, and the Euler characteristic is 2. With all d_j = 1 the space is simply connected with the homology of S⁴, so it is homotopy equivalent to S⁴, and by Freedman's theorem homeomorphic to it.
+## Which choices are claimed to be exotic
+The paper's headline spheres X_i put satellite knots K(p) in both knot bars, for pairs of primes p chosen in its Proposition "prime selection". K(p) is made from an unknotted four-plat whose crossing circle is replaced by the exterior of the (2, p) torus knot (5₁ in the picker is the (2, 5) torus knot, the companion of K(5); K(5) itself is not drawn here). For those spheres it claims a torus whose parallel copies are independent in the skein lasagna module, which cannot happen in standard S⁴. For the knots in this picker the paper claims nothing either way. This page computes the fundamental group from the paper's formula and draws the pieces; it does not compute the skein lasagna invariant, and nothing here checks the claim.
+
+### Slide 13: The December 2026 claim: exotic four-spheres  (chapter: 2026)
 Caption: On 4 December 2026 the openai/math release added six model-written papers claiming that the smooth four-dimensional Poincaré conjecture is false, by two independent routes, with a Lean proof of the headline statement.
 Task: Pull the sheet up and read what is claimed, and what would settle it.
 Notes:
@@ -134,9 +158,9 @@ The release's Comparator challenge, adapted from the Formal Conjectures project 
 ## Unverified
 The papers are model-written and not peer-reviewed, and this site did not run the Lean check. Candidate exotic 4-spheres have been proposed before, and several famous families were later shown to be standard: Cappell–Shaneson spheres (Akbulut 2010, Gompf 2010) and many Gluck twists. A claim here would settle a question open since the 1980s, so the bar for believing it is high. That bar is a successful Lean build with the right axioms, then human experts reading the arguments.
 
-### Slide 12: Recall quiz: seven questions  (chapter: recall)
+### Slide 14: Recall quiz: eight questions  (chapter: recall)
 Caption: Answer from memory. Each answer links back to its slide.
-Task: Answer all seven.
+Task: Answer all eight.
 Notes:
 ## Retrieval practice
 Pulling an idea back out of memory fixes it far better than reading it again. Your answers stay in this browser only.
