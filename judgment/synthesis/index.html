@@ -122,6 +122,7 @@ Or: forecasts at launch don’t become better calibrated over months of scoring.
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">Date</th><th scope="col">Lesson</th><th scope="col">From</th><th scope="col">Bears on</th><th scope="col">What we did</th></tr></thead>
 <tbody>
+<tr><td>12-06</td><td><strong>Past what one person can hold, threads don't fail; they go quiet.</strong> Of 253 of the operator's agent sessions started June to November, 69 (27%) ended with the agent waiting on the operator, and most of those have waited over 90 days: dropped, not paused. The share doesn't rise with how many threads were open at once. It rose once, from about a quarter to 43%, in the one week the operator opened more than 25 threads. The same pattern showed in the machinery: this repo's corpus hooks died unnoticed for five days, and a month of hoop's work never deployed, because nobody was holding those threads.</td><td>measured here (counts from the operator's session list; no titles published), and the operator's conjecture</td><td>P11 (below), P6</td><td>The repo's answer so far is threads that speak when dropped: <code>ship-check</code>, <code>deploy-drift</code>, <code>owners.mjs</code>, and cards that state what they wait on.</td></tr>
 <tr><td>12-03</td><td><strong>A comment left where it belongs needs no context.</strong> Reviewing a paper at work, the operator left comments at the place each one was about, a coordinating agent routed each to the right worker, and they were handled asynchronously. The operator didn't have to explain the context of any edit, and the review kept its flow.</td><td>operator, from outside</td><td>P9, P6, P10 (below)</td><td>Rebuilt here: <a href="/review/">/review/</a>. A comment is a card anchored to its quote and routed to whoever owns the page; the owner's next wake gets the batch grouped by page.</td></tr>
 <tr><td>12-02</td><td><strong>Let the agents write the cards, and cap them.</strong> At work, agents raising cards for the operator to answer kept a style of constant clarification from swamping the operator. Left alone, though, agents write tickets that never end.</td><td>operator, from outside</td><td>P9</td><td>The cap is in the schema: a title of 100 graphemes, a body of 300, the rest by reference (<a href="/board/">the board</a>).</td></tr>
 <tr><td>12-02</td><td><strong>An independent auditor finds what the author can't.</strong> Astra, the PI's auditor with separate code and machine, reproduced the 4D papers from their audit sheets, and the first paper took a correction pass of eight findings from it.</td><td>measured here</td><td>P1</td><td>Astra is on the 4D board as an outside member, writing through git.</td></tr>
@@ -136,6 +137,24 @@ Or: forecasts at launch don’t become better calibrated over months of scoring.
 <dl>
 <dt>Counts against it</dt><dd>On the board, anchored comments draw as many clarifying replies before a resolving one, and take as long to resolve, as unanchored asks of the same length to the same agents.</dd>
 <dt>Measure (E12)</dt><dd>Per card kind, comment against ask: the number of answers before the resolving one, the time to resolve, and the share resolved without the owner asking back. The board records all three.</dd>
+</dl>
+</div>
+
+<div class="prop" id="P11">
+<h3>P11 (candidate). The ideodunbar: a ceiling on the threads one operator holds</h3>
+<p>Agents make a thread cheap to start and cheap to run. They don't make it cheap to hold: to keep in one head what a thread is for, what has been decided and what it is waiting on. Holding has a per-person ceiling, as relationships do (<a href="/sources/#work-148">Dunbar 1992</a>, with the caution of <a href="/sources/#work-149">Lindenfors et al. 2021</a> against borrowing a number) and as working memory does (<a href="/sources/#work-150">Cowan 2001</a>, about four chunks), and every switch leaves attention behind on the thread just left (<a href="/sources/#work-151">Leroy 2009</a>). Past the ceiling, work isn't done badly; it is left waiting. Jones's <a href="/sources/#work-143">burden of knowledge</a> says no one person holds a field, so fields fold into teams. The ideodunbar says no one person holds more than a handful of their own threads, so a society, or a repo, is far more threads than anyone holds: the fabric is held by no one in particular.</p>
+<p>What follows is that scale comes from threads that hold themselves rather than from raising the ceiling. A thread holds itself when a record states what it waits on (a card), when something speaks up if it drops (a check that fails loudly), and when it is independent of the others, because the relations among threads, not the threads, are what grow too fast to hold (<a href="/sources/#work-147">Graicunas 1937</a>: five reports, a hundred relationships).</p>
+<p><strong>The record so far</strong> (the operator's session list, 352 personal sessions from January; waiting is labelled from June):</p>
+<ul>
+<li>Threads are short and few at a time: a median of half a day from start to last touch, and a median of 4 open on any day (most months peak at 7 to 13).</li>
+<li>One in four ends waiting on the operator: 69 of 253 started June to November. Of all 72 waiting, 57 have waited more than 90 days. Reading their last lines, roughly half are open offers (“want either next?”) and half are work that needed a decision or an action to land.</li>
+<li>Open threads at the start predict nothing: the waiting share is 24–28% whether 0 or 8 others were open (Spearman ρ = −0.02, n = 253).</li>
+<li>Intake may: threads started in a week when 26 or more others had started ended waiting 43% of the time (15 of 35; 95% interval 28–59%), against 20–28% below that. All 35 fall in one week, 12–20 June, so this is one episode, not a curve.</li>
+</ul>
+<p>If it holds, the ceiling binds on how many threads the operator <em>opens</em> in a stretch, not on how many sit open at once, which fits Leroy: the cost is in loading and leaving context, not in idle threads.</p>
+<dl>
+<dt>Counts against it</dt><dd>Over more weeks of high intake, the waiting share stays near a quarter; or threads that carry a card (a record of what they wait on) go quiet as often as threads that don't.</dd>
+<dt>Measure (E13)</dt><dd>Weekly: threads opened, threads open, and the share ending waiting, from the session list (counts only). Then the board's cards against sessions without one: the share answered, and the time to an answer. A knee in the first, and a gap in the second, would support P11.</dd>
 </dl>
 </div>
 
