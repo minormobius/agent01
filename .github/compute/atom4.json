@@ -1,14 +1,12 @@
 {
- "run": "evolve4-30f",
- "why": "F02 (Astra's audit): leg f of the 61-star Ledoux rerun with the fixed electron EOS; the last 3 stars resume (G 1e-17 s1.5152 0.78 skipped: its checkpoint no longer re-solves, a stop at Xc 0.3706 as v3's 0.3705)",
+ "run": "evolve4-30g",
+ "why": "F02 (Astra's audit): leg g of the 61-star Ledoux rerun; the last star, G 1e-17 s1.5152 1.0 (Xc 0.174; v3 reached 0.0241), resumes",
  "minutes": 330,
  "groups": [
   {
-   "name": "ev30f-00",
+   "name": "ev30g-00",
    "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1.6 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.55 0.974202789 grav=1 ledoux=0.02 tag=f02"
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1 grav=1 ledoux=0.02 tag=f02"
    ]
   }
  ]

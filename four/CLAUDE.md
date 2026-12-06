@@ -744,7 +744,10 @@ for games, and this is a modelling programme with publications to come. The game
   G 10⁻²⁰ s 1.5152 again reaches tmax 200 Gyr. One new stop: G 10⁻¹⁷ s 1.55 2.0, "no solution past Xc 0.0323" at 1.585 Gyr
   (v3 finished at 1.638, so −3.3% and a lower bound). G 10⁻¹⁷ s 1.5152 0.78's checkpoint no longer re-solves (resume
   stalls, residual 1.3 × 10⁻²): a stop at Xc 0.3706, 113.33 Gyr, as v3's 0.3705 — `skip=` from here on. **evolve4-30f**
-  runs the last 3 (G 10⁻¹⁷ s 1.5152 1.0 / 1.6 at Xc 0.245 / 0.121, s 1.55 0.97 at 0.007). The reading
+  runs the last 3 (G 10⁻¹⁷ s 1.5152 1.0 / 1.6 at Xc 0.245 / 0.121, s 1.55 0.97 at 0.007). **Leg f (run 47634310882):**
+  59 of 61 settled (the 0.78 skip counted as a stop): s 1.5152 1.6 stops at Xc 0.0689 as v3 did (3.863 Gyr, −0.7%), s 1.55
+  0.97 finishes at 50.543 Gyr (−0.7%). **evolve4-30g** runs the last, G 10⁻¹⁷ s 1.5152 1.0 (Xc 0.174 at 39.50 Gyr, ~0.07
+  a leg; v3 stopped at 0.0241, 42.83 Gyr). The reading
   draft, status page and hub carry the notice; the audit sheet's "audit of 2026-12-03" section tracks each finding.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
