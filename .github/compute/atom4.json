@@ -1,33 +1,14 @@
 {
- "run": "evolve4-30e",
- "why": "F02 (Astra's audit): leg e of the 61-star Ledoux rerun with the fixed electron EOS; the last 12 stars resume from leg d's checkpoints",
+ "run": "evolve4-30f",
+ "why": "F02 (Astra's audit): leg f of the 61-star Ledoux rerun with the fixed electron EOS; the last 3 stars resume (G 1e-17 s1.5152 0.78 skipped: its checkpoint no longer re-solves, a stop at Xc 0.3706 as v3's 0.3705)",
  "minutes": 330,
  "groups": [
   {
-   "name": "ev30e-00",
+   "name": "ev30f-00",
    "cmds": [
     "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1.25 grav=1 ledoux=0.02 tag=f02",
     "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1.6 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 2 grav=1 ledoux=0.02 tag=f02"
-   ]
-  },
-  {
-   "name": "ev30e-01",
-   "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-17 1.55 1.25 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.55 1.6 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.55 2 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.6 1.25 grav=1 ledoux=0.02 tag=f02"
-   ]
-  },
-  {
-   "name": "ev30e-02",
-   "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-20 1.5152 1.7543876 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 0.7811811944 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.55 0.974202789 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-20 1.55 2.279535952 grav=1 ledoux=0.02 tag=f02"
+    "node four/atom/tools/evolve.mjs four 1e-17 1.55 0.974202789 grav=1 ledoux=0.02 tag=f02"
    ]
   }
  ]
