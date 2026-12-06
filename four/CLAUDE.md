@@ -747,7 +747,16 @@ for games, and this is a modelling programme with publications to come. The game
   runs the last 3 (G 10⁻¹⁷ s 1.5152 1.0 / 1.6 at Xc 0.245 / 0.121, s 1.55 0.97 at 0.007). **Leg f (run 47634310882):**
   59 of 61 settled (the 0.78 skip counted as a stop): s 1.5152 1.6 stops at Xc 0.0689 as v3 did (3.863 Gyr, −0.7%), s 1.55
   0.97 finishes at 50.543 Gyr (−0.7%). **evolve4-30g** runs the last, G 10⁻¹⁷ s 1.5152 1.0 (Xc 0.174 at 39.50 Gyr, ~0.07
-  a leg; v3 stopped at 0.0241, 42.83 Gyr). The reading
+  a leg; v3 stopped at 0.0241, 42.83 Gyr). **The collectors, fixed before the f02 regeneration (2026-12-06):** F06's
+  `runset.mjs` silently dropped every checkpoint (evolve.mjs writes none of the run's metadata into it: `{S, t, dtLast, p,
+  at, …, track, profiles}`), so a cut run vanished and a checkpoint further than its finished file lost to it; a checkpoint
+  now takes its finished twin's metadata (bar `stopped`), or its file name's. `stuck=G/s/m,…` (ages4, ash4, yields4 via
+  runSet) makes a checkpoint that no longer re-solves a stop (`cut` is false; `stopped` says so). `ages4.mjs` had lost its
+  `runs` argument in F06 (a ReferenceError on every run); restored. `ash4.mjs` and `bracket4.mjs` read through runSet (the
+  old `-lp`-name filter needed hand-renamed folders); bracket4 takes one column a folder, ours' OPAL runs by name
+  (Ledoux by `-ld`), and `scan=keep` carries the committed scan. Check: on the v3 / v2 / production folders as atom4-data
+  holds them (ours' Schwarzschild is `-tv2k`; `-tv2` ours stopped at 1 Myr), ages4, ash4 and bracket4 reproduce the committed
+  files byte for byte. Selftest: a bare checkpoint alone and beside a shorter finished twin. The reading
   draft, status page and hub carry the notice; the audit sheet's "audit of 2026-12-03" section tracks each finding.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from

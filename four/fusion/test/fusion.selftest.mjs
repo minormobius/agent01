@@ -67,6 +67,13 @@ ok(t.pp > t.cno && t.cno > t.he && t.he > t.c && t.c > t.ne && t.c > t.o && t.o 
   put("evolve-four-1e-17-1.6-1.000-lp-eg.json", run({ s: 1.6, m: 1, ledoux: undefined }, 3)); const mixed = throws(() => runSet(d)), sch = runSet(d, { criterion: "schwarzschild" }).length;
   put("evolve-four-1e-17-1.55-1.000-lp-eg-ld0.02-tv4.json", run({ s: 1.55, m: 1 }, 4)); const twice = throws(() => runSet(d, { criterion: "ledoux" }));
   const e = fs.mkdtempSync(pth.join(os.tmpdir(), "runset-")), empty = throws(() => runSet(e)); fs.rmSync(d, { recursive: true }); fs.rmSync(e, { recursive: true });
-  ok(R.length === 2 && a.m === 0.9742 && a.end === 7 && a.f.includes("ckpt") && mixed && sch === 1 && twice && empty,
-    "the collectors' run set: evolve.mjs's own names read by metadata (gen2 left out), the further of a run's files taken, and an empty set, mixed criteria or one star twice refused"); }
+  // real checkpoints carry no metadata (evolve.mjs writes {S, t, dtLast, p, at, …, track, profiles}): one further than its
+  // finished twin takes the twin's, and one alone (cut before it ever stopped) its file name's
+  const c = fs.mkdtempSync(pth.join(os.tmpdir(), "runset-")), putc = (f, j) => fs.writeFileSync(pth.join(c, f), JSON.stringify(j)), bare = (t) => ({ S: 1, t, track: [{ tGyr: 0, Xc: 0.75 }, { tGyr: t, Xc: 0.2 }] });
+  putc("evolve-four-1e-17-1.6-1.250-lp-eg-ld0.02-tf02.json", { ...run({ s: 1.6, m: 1.25 }, 5), stopped: "no solution" }); putc("evolve-four-1e-17-1.6-1.250-lp-eg-ld0.02-tf02.ckpt.json", bare(8));
+  putc("evolve-four-1e-17-1.55-2.500-lp-eg-ld0.02-tf02.ckpt.json", bare(0.6));
+  const C = runSet(c, { criterion: "ledoux" }), c1 = C.find((r) => r.s === 1.6), c2 = C.find((r) => r.s === 1.55); fs.rmSync(c, { recursive: true });
+  ok(R.length === 2 && a.m === 0.9742 && a.end === 7 && a.f.includes("ckpt") && mixed && sch === 1 && twice && empty
+    && C.length === 2 && c1?.end === 8 && c1.j.ledoux === 0.02 && !c1.j.stopped && c2?.m === 2.5 && c2.G === 1e-17 && c2.j.ledoux === 0.02 && c2.j.plasma === true,
+    "the collectors' run set: evolve.mjs's own names read by metadata (gen2 left out), the further of a run's files taken (a bare checkpoint takes its twin's metadata, or its name's), and an empty set, mixed criteria or one star twice refused"); }
 console.log(fails ? `\n✗ ${fails} failed` : "\n✓ fusion selftest passed"); process.exit(fails ? 1 : 0);
