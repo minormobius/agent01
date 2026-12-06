@@ -671,7 +671,7 @@ chatbot. The Riemann deck was the first; the shell was pulled out of it on
 ## `/exotic/` (family 381): spheres in higher dimensions, and the exotic four-sphere claim
 
 ```bash
-node proofs/exotic/exotic.selftest.mjs                 # ~3.5 s, 617 checks
+node proofs/exotic/exotic.selftest.mjs                 # ~5 s, 618 checks
 node proofs/deck/build-narration.mjs proofs/exotic     # after editing lecture.js
 node proofs/exotic/build-context.mjs                   # after editing a slide, or a rebuild of data.js
 ```
@@ -784,6 +784,17 @@ CAD⁴'s knot assemblies (`kata/cad4`, "a knot that isn't" / "a knot that is").
   slow on a phone. The selftest checks the marching cut against the analytic
   chord at w = 0.5, a full turn of the frame giving back the level slice, and a
   tilted slice being finite.
+  **Laps ride on the mesh, not on positions (fixed 2026-12-06, the owner saw the
+  twist break at w = −0.29).** The braid's lap jumps 1 → 0 across each cut (B's: the
+  ray from B to the middle; and y = 0, where B's half and C's half meet). The fiber
+  on either side is the same set, differently labelled, but a mesh cell spanning a
+  cut interpolated between them and pinched the tunnels to B's centre: the left
+  chart's edge vertices sat at y = 0 exactly, and `lapAt`'s `by < 0` test gave some
+  of them C's lap. Now `baseChart`, `lapCircle` and `outerArcs` give each base vertex
+  its own `{ loop, t }` from its unwrapped angle, with the cut ray duplicated, and
+  `core4` passes it to `phi`. The selftest sweeps level slices and requires the
+  tunnels' cross-sections never to step more than 0.045 between neighbouring
+  heights (the pinch was 0.25; it is 0.027 now).
 - **Slide 15 is knot surgery: the knot dies in π₁ and survives in Seiberg–Witten.**
   The owner asked for "one such transformation, simpler than the example they
   give, where we can really represent the knot surviving", or, if none exists,

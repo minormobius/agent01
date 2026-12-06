@@ -68,8 +68,8 @@ export function lapAt(by, bw) {
 }
 /** Φ_b: the fiber over base point b, as a map of the resting fiber. A disc twist: rigid rotation inside
  *  radius `rigid` of the pair's midpoint, fading to nothing at `out`, by turns·2π·t counterclockwise. */
-export function phi(f, by, bw) {
-  const { loop, t } = lapAt(by, bw); if (t === 0) return f;
+export function phi(f, by, bw, lap) {
+  const { loop, t } = lap || lapAt(by, bw); if (t === 0) return f;
   const { m, turns } = TWIST[loop], dx = f[0] - m[0], dz = f[1] - m[1], r = Math.hypot(dx, dz);
   if (r >= TWIST.out) return f;
   const a = TAU * turns * t * (r <= TWIST.rigid ? 1 : ease((TWIST.out - r) / (TWIST.out - TWIST.rigid))), c = Math.cos(a), s = Math.sin(a);
@@ -77,7 +77,9 @@ export function phi(f, by, bw) {
 }
 /** The holes of the fiber over (by, bw), in fiber units: { p, q, y }. Equal to recipe.js's holesAt. */
 export function holesOver(by, bw) { const o = {}; for (const [k, v] of Object.entries(R.HOLES)) o[k] = phi(v, by, bw); return o; }
-const core4 = (f, b) => { const g = phi(f, b[0], b[1]); return [g[0] * FK, b[0] * YS, g[1] * FK, b[1]]; };
+// a base point may carry its own lap ({ loop, t }) as b[2]: the meshes below do, so a cell never blends the
+// fiber turned by the braid with the fiber at rest across a cut (the two are the same set, differently labelled)
+const core4 = (f, b) => { const g = phi(f, b[0], b[1], b[2]); return [g[0] * FK, b[0] * YS, g[1] * FK, b[1]]; };
 
 /** Where the level slice w = w0 cuts the base: intervals [y1, y2] with what bounds each end. */
 export function baseSlice(w0) {
@@ -108,6 +110,24 @@ function chart(c, r0, edge, nt, nr) {
   for (let i = 0; i < nt; i++) for (let j = 0; j < nr; j++) tris.push([id(i, j), id(i + 1, j), id(i + 1, j + 1)], [id(i, j), id(i + 1, j + 1), id(i, j + 1)]);
   return { verts, tris };
 }
+/** A polar chart of the base round a twist centre, its rays starting at angle a0 and NOT wrapping: the last
+ *  ray repeats the first, so the cut where the lap jumps from 1 back to 0 lies between two copies of a ray.
+ *  Each vertex carries its lap, from its unwrapped angle round the centre (the angle lapAt measures). */
+function baseChart(loop, r0, edge, nt, nr) {
+  const c = BASE[loop], a0 = loop === 'B' ? 0 : Math.PI, verts = [], tris = [];
+  for (let i = 0; i <= nt; i++) {
+    const th = a0 + (TAU * i) / nt, d = [Math.cos(th), Math.sin(th)], R1 = edge(c, d), lap = { loop, t: lapFrac((TAU * i) / nt) };
+    for (let j = 0; j <= nr; j++) { const rr = r0 + ((R1 - r0) * j) / nr; verts.push([c[0] + d[0] * rr, c[1] + d[1] * rr, lap]); }
+  }
+  const id = (i, j) => i * (nr + 1) + j;
+  for (let i = 0; i < nt; i++) for (let j = 0; j < nr; j++) tris.push([id(i, j), id(i + 1, j), id(i + 1, j + 1)], [id(i, j), id(i + 1, j + 1), id(i, j + 1)]);
+  return { verts, tris };
+}
+/** A base circle round a twist centre as an open curve from its cut round to its cut again, laps attached. */
+const lapCircle = (loop, r, n) => { const c = BASE[loop], a0 = loop === 'B' ? 0 : Math.PI; return { pts: Array.from({ length: n + 1 }, (_, i) => { const th = a0 + (TAU * i) / n; return [c[0] + r * Math.cos(th), c[1] + r * Math.sin(th), { loop, t: lapFrac((TAU * i) / n) }]; }), closed: false }; };
+/** The base's outer circle in two arcs, left (B's laps) and right (C's), each ending on y = 0 with its own copy. */
+const outerArcs = (n) => ['B', 'C'].map((loop) => ({ pts: Array.from({ length: n + 1 }, (_, i) => { const th = (loop === 'B' ? Math.PI / 2 : -Math.PI / 2) + (Math.PI * i) / n, by = loop === 'B' ? Math.min(0, Math.cos(th)) : Math.max(0, Math.cos(th)), bw = Math.sin(th);
+  return [by, bw, { loop, t: lapFrac(mod(loop === 'B' ? Math.atan2(bw, by - BASE.B[0]) : Math.atan2(-bw, -(by - BASE.C[0])))) }]; }), closed: false }));
 function joinMeshes(list) { const verts = [], tris = []; for (const m of list) { const o = verts.length; verts.push(...m.verts); for (const t of m.tris) tris.push(t.map((k) => k + o)); } return { verts, tris }; }
 const curve = (n, f, closed = true) => ({ pts: Array.from({ length: closed ? n : n + 1 }, (_, i) => f(closed ? (TAU * i) / n : i / n)), closed });
 const circleC = (c, r, n) => curve(n, (a) => [c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)]);
@@ -202,7 +222,7 @@ let BUILT = null;
 function build() {
   // the base: two polar charts, round B (left half) and round C (right half), meeting along y = 0 where the
   // braid rests, so the cuts agree there
-  const base = joinMeshes([chart(BASE.B, BASE.r, (c, d) => rayOut(c, d, 1, 1, undefined, 0), 20, 4), chart(BASE.C, BASE.r, (c, d) => rayOut(c, d, 1, 1, 0, undefined), 20, 4)]);
+  const base = joinMeshes([baseChart('B', BASE.r, (c, d) => rayOut(c, d, 1, 1, undefined, 0), 20, 4), baseChart('C', BASE.r, (c, d) => rayOut(c, d, 1, 1, 0, undefined), 20, 4)]);
   // the resting fiber: three polar charts, one round each hole, in vertical strips of the ellipse
   const [ea, eb] = R.OUTER, fib = joinMeshes([chart(H0.p, HOLE, (c, d) => rayOut(c, d, ea, eb, undefined, -0.5), 14, 3), chart(H0.q, HOLE, (c, d) => rayOut(c, d, ea, eb, -0.5, 0.5), 14, 3), chart(H0.y, HOLE, (c, d) => rayOut(c, d, ea, eb, 0.5, undefined), 14, 3)]);
   const plug = joinMeshes([chart(H0.q, 0.0001, () => HOLE, 12, 2)]);
@@ -210,14 +230,14 @@ function build() {
   const inDisc = (m) => (t) => { const c = ctr(t, fib); return Math.hypot(c[0] - m[0], c[1] - m[1]) < TWIST.rigid; };
   const outer = curve(20, (a) => [ea * Math.cos(a), eb * Math.sin(a)]);
   const hole = (h) => circleC(H0[h], HOLE, 10), discB = circleC(M1, TWIST.rigid, 28), discC = circleC(M2, TWIST.rigid, 28);
-  const A = circleC([0, 0], 1, 40), Bc = circleC(BASE.B, BASE.r, 20), Cc = circleC(BASE.C, BASE.r, 20);
+  const As = outerArcs(20), Bc = lapCircle('B', BASE.r, 20), Cc = lapCircle('C', BASE.r, 20);
   const wall = (fc) => (b, f) => core4(f, b), end = (f, b) => core4(f, b);
   const core = [
     patch3(base, outer, wall(), { key: 'seam2', alpha: 0.28 }),
     patch3(base, hole('p'), wall(), { key: 'seam0', alpha: 0.9 }),
     patch3(base, hole('q'), wall(), { key: 'seam0', alpha: 0.9 }),
     patch3(base, hole('y'), wall(), { key: 'seam1', alpha: 0.9 }),
-    patch3(fib, A, end, { key: 'seam3', alpha: 0.4 }),
+    ...As.map((A) => patch3(fib, A, end, { key: 'seam3', alpha: 0.4 })),
     patch3(fib, Bc, end, { key: 'seam4', alpha: 0.4, only: (t) => !inDisc(M1)(t) }),
     patch3(fib, Bc, end, { key: 'seam6', alpha: 0.55, only: inDisc(M1) }),
     patch3(fib, Cc, end, { key: 'seam5', alpha: 0.4, only: (t) => !inDisc(M2)(t) }),
@@ -225,7 +245,7 @@ function build() {
     patch3(plug, Cc, end, { key: 'corner', alpha: 0.95 }),
   ];
   const rim = (fc, bc, slot) => patch2(fc, bc, (f, b) => core4(f, b), { slot });
-  const slots = [rim(hole('p'), A, '0,3'), rim(hole('q'), A, '0,3'), rim(hole('y'), A, '1,3'), rim(outer, A, '2,3'),
+  const slots = [...As.flatMap((A) => [rim(hole('p'), A, '0,3'), rim(hole('q'), A, '0,3'), rim(hole('y'), A, '1,3'), rim(outer, A, '2,3')]),
     rim(hole('p'), Bc, '0,6'), rim(hole('q'), Bc, '0,6'), rim(hole('y'), Bc, '1,4'), rim(outer, Bc, '2,4'), rim(discB, Bc, '4,6'),
     rim(hole('p'), Cc, '0,5'), rim(hole('y'), Cc, '1,7'), rim(outer, Cc, '2,5'), rim(discC, Cc, '5,7')];
   // spun pieces: S¹ × H, (a, b, c) → (a, b, ρ cos φ, ρ sin φ), ρ = r₀ + c

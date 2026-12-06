@@ -260,6 +260,19 @@ ok([...X.khovanov(X.KNOTS['3_1'].pd).keys()].every((k) => +k.split(',')[1] < 0),
   for (const p of fam.papers) ok(Object.values(R.REFS).some((r) => r.url.includes(encodeURIComponent(p.dir).replace(/%2C/g, ','))), `the 2026 paper "${p.t}" is in the bibliography`);
 }
 
+// ---- the core's tunnels never jump: no cell blends the braided fiber with the resting one across a cut
+{
+  const F = await import('./four.js');
+  const section = (items, h) => { const pts = []; for (const it of items) for (const t of it.tris) for (let k = 0; k < 3; k++) { const a = t[k], b = t[(k + 1) % 3]; if ((a[1] - h) * (b[1] - h) < 0) { const u = (h - a[1]) / (b[1] - a[1]); pts.push([a[0] + u * (b[0] - a[0]), a[2] + u * (b[2] - a[2])]); } } return pts; };
+  const gap = (P, Q) => { let g = 0; for (const p of P) { let m = Infinity; for (const q of Q) m = Math.min(m, Math.hypot(p[0] - q[0], p[1] - q[1])); g = Math.max(g, m); } return g; };
+  let worst = [0];
+  for (let w = -0.9; w <= 0.91; w += 0.06) {
+    const items = F.sceneIn(0, F.ident(), w).items.filter((it) => it.kind === 'tris' && (it.key === 'seam0' || it.key === 'seam1'));
+    for (let h = -0.8; h < 0.8; h += 0.02) { const A = section(items, h), B = section(items, h + 0.01); if (A.length && B.length) { const g = Math.max(gap(A, B), gap(B, A)); if (g > worst[0]) worst = [g, w, h]; } }
+  }
+  ok(worst[0] < 0.045, `four.js: the tunnels move continuously through every level slice (worst step ${worst[0].toFixed(3)} at w ${(+worst[1] || 0).toFixed(2)}, y ${(+worst[2] || 0).toFixed(2)}; the pinch at the middle was 0.25)`);
+}
+
 // ---- the deck: narration and context current, a script for every slide, headings that name their sections
 {
   const { spawnSync } = await import('node:child_process');
