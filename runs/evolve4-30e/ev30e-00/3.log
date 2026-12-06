@@ -1,0 +1,15 @@
+$ node four/atom/tools/evolve.mjs four 1e-17 1.5152 2 grav=1 ledoux=0.02 tag=f02
+4D G 1e-17 s 1.5152 2.000 M_Ch: resumed at 1.3805 Gyr from /home/runner/work/agent01/agent01/data/tmp/atom4-mainseq/evolve-four-1e-17-1.5152-2.000-lp-eg-ld0.02-tf02.ckpt.json
+4D G 1e-17 s 1.5152 2.000 M_Ch 1.381 Gyr: L 1.3118e+46 W, R 2.7784e+8 m, Teff 63417 K, Tc 62.65 MK, ρc 2.235e+17 kg/m⁴, Xc 0.0687, stirred core 0.000, pp 1.3%, half the light inside q 0.248, burnt/radiated 1.0135, contraction -0.01% of L
+4D G 1e-17 s 1.5152 2.000 M_Ch 1.381 Gyr: L 1.3138e+46 W, R 2.7799e+8 m, Teff 63417 K, Tc 62.64 MK, ρc 2.240e+17 kg/m⁴, Xc 0.0686, stirred core 0.000, pp 1.3%, half the light inside q 0.248, burnt/radiated 1.0134, contraction -0.01% of L
+4D G 1e-17 s 1.5152 2.000 M_Ch 1.381 Gyr: L 1.3163e+46 W, R 2.7817e+8 m, Teff 63416 K, Tc 62.68 MK, ρc 2.245e+17 kg/m⁴, Xc 0.0684, stirred core 0.000, pp 1.3%, half the light inside q 0.248, burnt/radiated 1.0124, contraction -0.00% of L
+4D G 1e-17 s 1.5152 2.000 M_Ch 1.381 Gyr: L 1.3190e+46 W, R 2.7839e+8 m, Teff 63413 K, Tc 62.70 MK, ρc 2.253e+17 kg/m⁴, Xc 0.0682, stirred core 0.000, pp 1.3%, half the light inside q 0.248, burnt/radiated 1.0127, contraction -0.01% of L
+4D G 1e-17 s 1.5152 2.000 M_Ch 1.382 Gyr: L 1.3218e+46 W, R 2.7860e+8 m, Teff 63409 K, Tc 62.72 MK, ρc 2.262e+17 kg/m⁴, Xc 0.0680, stirred core 0.000, pp 1.3%, half the light inside q 0.248, burnt/radiated 1.0127, contraction -0.01% of L
+4D G 1e-17 s 1.5152 2.000 M_Ch 1.382 Gyr: L 1.3250e+46 W, R 2.7892e+8 m, Teff 63398 K, Tc 62.70 MK, ρc 2.280e+17 kg/m⁴, Xc 0.0678, stirred core 0.000, pp 1.3%, half the light inside q 0.248, burnt/radiated 1.0134, contraction -0.01% of L
+4D G 1e-17 s 1.5152 2.000 M_Ch 1.382 Gyr: L 1.3262e+46 W, R 2.7899e+8 m, Teff 63399 K, Tc 62.70 MK, ρc 2.282e+17 kg/m⁴, Xc 0.0677, stirred core 0.000, pp 1.3%, half the light inside q 0.248, burnt/radiated 1.0149, contraction -0.02% of L
+4D G 1e-17 s 1.5152 2.000 M_Ch: stopped at 1.382 Gyr, Xc 0.0677 (the star didn't solve on a smaller step)
+wrote /home/runner/work/agent01/agent01/data/tmp/atom4-mainseq/evolve-four-1e-17-1.5152-2.000-lp-eg-ld0.02-tf02.json (1637 s, 1106 models; no solution past Xc 0.0677)
+(node:2579) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/runner/work/agent01/agent01/four/atom/js/mainseq.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/runner/work/agent01/agent01/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
