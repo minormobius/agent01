@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#07080c" />
+<meta name="description" content="DRIVERS ED⁴: design a car for a four-dimensional world and learn to drive it. A wheel turns in a plane and holds a plane still, so its axle is a plate and the natural wheel is a drum; the ground is 3D, so a car needs four contacts not in one plane to stand; and its heading is a point on a sphere, steered with a stick. Cut the car with your slice, read its stability and steering geometry, then drive gates on an open lot by the sphere of orientation." />
+<title>DRIVERS ED — ana</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="../css/drive.css" />
+<style>
+  #view { touch-action: none; cursor: grab; image-rendering: auto; }
+  #map { cursor: pointer; }
+  #mapL { position: absolute; right: 10px; width: 190px; top: calc(242px + env(safe-area-inset-top)); text-align: center; font: 10px var(--mono); color: var(--dim); pointer-events: none; }
+  #stick { position: absolute; left: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); width: 128px; height: 128px; border-radius: 50%; background: rgba(7, 8, 12, 0.45); border: 2px solid rgba(255, 255, 255, 0.28); touch-action: none; cursor: grab; }
+  #stick.live { border-color: rgba(255, 210, 122, 0.75); }
+  .design #pedals, .design #padL { display: none; }
+  .panel .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 10px; }
+  .panel .tabs button { font: 600 12px var(--mono); background: rgba(7, 8, 12, 0.6); color: var(--text); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 8px; padding: 5px 9px; cursor: pointer; }
+  .panel .tabs button.on { border-color: var(--gold); color: var(--gold); }
+  .panel .tabs button.done::after { content: ' ✓'; color: var(--ana); }
+  .rows .bad { color: var(--bad); }
+  @media (max-width: 560px) { #mapL { width: 128px; top: calc(250px + env(safe-area-inset-top)); } #stick { width: 104px; height: 104px; } }
+</style>
+</head>
+<body class="is4 design" id="body">
+<div class="app">
+  <div class="stage" id="stage">
+    <canvas id="view" aria-label="The slice through your car that holds forward, up and your lateral: the car cut by it, and the lot"></canvas>
+    <canvas id="map" aria-label="The sphere of orientation: every direction of the 3D ground. Tap to switch between the windscreen view and the globe."></canvas>
+    <div id="mapL">windscreen · tap for globe</div>
+    <div id="bar">
+      <a class="home" href="../">drive</a>
+      <b>DRIVERS ED</b>
+      <div class="seg"><button type="button" id="designB" class="on">design</button><button type="button" id="driveB">drive</button></div>
+      <select id="layoutS" aria-label="wheel layout"></select>
+      <div class="seg"><button type="button" id="drumB" class="on">drums</button><button type="button" id="discB">discs</button></div>
+      <button type="button" id="xrayB">x-ray</button>
+      <button type="button" id="showB">show me</button>
+    </div>
+    <div id="cap"></div>
+    <div id="toast"></div>
+    <div id="padL">steer: right ↔ left, ana ↑ kata ↓</div>
+    <canvas id="stick" aria-label="The steering stick: push right or left to turn right or left, up to turn ana, down to turn kata, between to turn between. It springs back."></canvas>
+    <div id="swingB"><button id="swL" aria-label="swing your slice toward kata">↺</button><button id="sqB" aria-label="square the slice up">⊡</button><button id="swR" aria-label="swing your slice toward ana">↻</button></div>
+    <div id="pedals"><button id="brakeP" aria-label="brake">brake</button><button id="goP" aria-label="accelerate">go</button></div>
+  </div>
+  <div class="panel">
+    <section>
+      <h2 id="title">THE CAR</h2>
+      <div id="facts" class="rows"></div>
+    </section>
+    <section id="lessonsS" hidden>
+      <h2>LESSONS</h2>
+      <div class="tabs" id="lessons"></div>
+      <p id="brief"></p>
+    </section>
+    <section id="sliceS">
+      <h2>THE SLICE</h2>
+      <div class="slider"><span>swing</span><input type="range" id="phiR" min="-90" max="90" value="0" step="1" /><span id="phiV">0°</span></div>
+      <div class="slider"><span>ana</span><input type="range" id="w0R" min="-1.6" max="1.6" value="0" step="0.02" /><span id="w0V">0 m</span></div>
+    </section>
+    <details open><summary>the wheel, reinvented</summary>
+      <p>A rotation turns a plane. In three dimensions that leaves one line still, the axle. In four it leaves a whole <b>plane</b> still, so a wheel spinning in forward–up has a plate for an axle, and the natural wheel is a <b>drum</b>: a disc in forward–up times a square in right–ana. Cut by your slice it looks like an ordinary wheel, and where it meets the 3D ground it presses a patch, not a line.</p>
+      <p>To stand, a car's contacts must surround the point under its centre of mass in all three directions of the ground: four points not in one plane, where a 3D car needs three not in a line. Two drums, one at each end, already do it: <b>a two-drum 4D "bicycle" doesn't fall over</b>. Two thin discs do not; that is a real bicycle, and must be balanced.</p>
+      <p>Friction is μ times the load whatever the shape of the patch, so grip works as it does here. Steering does not. The heading can point anywhere in the 3D ground, a point on a <b>sphere</b>, so you steer with a stick: right–left and ana–kata. A turn is a rotation of the ground in the plane of your heading and the stick, and it holds a <b>line</b> still, the turn's axis. Every wheel must roll round that line, so all the axle plates must contain it (Ackermann, one dimension up). Wheels spread along the axis need no correction; wheels spread across it do.</p>
+      <p>And the twist. Turn right a quarter, ana a quarter, then back to your first heading: you face the way you began, but your right now points where ana was. The heading drew a triangle on the sphere, enclosing an eighth of it, and the car turned about its own heading by that much. Nobody steered that rotation; the turns made it. <a href="../../fly/CORE4.md">CORE⁴</a> · <a href="../VEHICLE.md">the theory</a></p>
+    </details>
+    <details><summary>controls</summary>
+      <p><b>Design</b>: drag the view to orbit the car; the stick steers its wheels so you can watch the geometry; the sliders swing the slice and slide it ana or kata through the car. <b>Drive</b>: W/S or go and brake; the arrow keys or the stick steer (→ right, ↑ ana); Q/E swing the slice, X squares it; G toggles the sphere; P pauses. <b>Show me</b> hands the wheel to the instructor.</p>
+      <p>The sphere's <b>windscreen</b> view is the whole sky of directions from the driver's seat: your heading at the centre, right to the right, ana up, and the rim directly behind you. Push the stick toward a dot and your heading moves onto it. The <b>globe</b> is the same sphere held still: your heading moves over it, carrying its right (white) and ana (teal) arrows, and the trail it leaves is what the twist measures.</p>
+    </details>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

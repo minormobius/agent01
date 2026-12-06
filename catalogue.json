@@ -6011,6 +6011,22 @@
       ]
     },
     {
+      "n": "ana-drive-ed",
+      "u": "https://ana.mino.mobi/drive/ed/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-06",
+      "b": "2026-12-06",
+      "p": "ana",
+      "surface": "ana",
+      "d": "Drivers ed for a four-dimensional car. A rotation turns a plane and holds a plane still, so a wheel's axle is a plate and the natural wheel is a drum (a disc times a square); the ground is 3D, so a car needs four contacts not in one plane to stand, and two drums already do it. Design mode cuts the car with your slice (swing it, slide it ana) and shows its footprint, how far it leans before it tips, its turn axis (a line, not a point) and Ackermann one dimension up. Drive mode teaches the stick: the heading is a point on a sphere, steered right-left and ana-kata, read from the sphere of orientation (a windscreen map of the whole sky, and a globe), through gates out of sight, ending with the twist: three quarter turns that turn you a quarter turn about your own heading.",
+      "tags": [
+        "math",
+        "game"
+      ]
+    },
+    {
       "n": "hyperball",
       "u": "https://hyperball.mino.mobi/",
       "c": "games",

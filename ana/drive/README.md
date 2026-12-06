@@ -36,6 +36,28 @@ The traffic is FLY's (`../fly/js/traffic.js`): `drive(tr, car, mode)` makes a ca
 way; `rechoose` applies a changed turn if the car hasn't committed to the crossing. By hand the lights are yours to
 keep (red lights run are counted), but you still can't drive into the car ahead.
 
+## DRIVERS ED (`ed/`)
+
+What a car is on a 3D ground, worked out in [`VEHICLE.md`](VEHICLE.md) and made into a page at `/drive/ed/`.
+
+- `ed/js/car4.js` (no DOM):
+  - `LAYOUTS`: two drums, trike⁴, octa, box; drum or thin-disc wheels.
+  - `stability`: the contacts' hull and the tip angle.
+  - `geometry`, `turnAxis`, `wheelHeadings`: the turn's axis line and Ackermann.
+  - `step`: the kinematic car, an exact arc, the frame turned in the plane (heading, stick).
+  - `twist`: holonomy against the great-circle path.
+  - `bearing`, `pilot`: the instructor.
+  - `LESSONS`, `gatesOf`.
+  - `part`, `carParts`, `cut`: each part is a product of two convex polygons, cut by the slice facet by facet.
+- `ed/js/main.js`: a 2D canvas renderer (painter's order, back faces dropped, every part convex).
+  - Design mode: orbit the car, x-ray its hidden wheels, show the footprint with hull, axis and wheel headings.
+  - Drive mode: a chase camera on an open lot; the grid is the 10 m sheets of all three ground directions where they
+    cross your slice; gates are 4D posts cut by the slice.
+  - The sphere of orientation: the windscreen (azimuthal, centred on the heading) and the globe (fixed, with the trail
+    and the right and ana arrows).
+  - The stick, with keyboard and touch.
+- It reuses DRIVE's `css/drive.css`.
+
 ## Checks
 
 `node ana/drive/test/drive.selftest.mjs` (~13 s): in six slices the cut buildings agree with FLY's `buildingAt` at
@@ -43,6 +65,11 @@ keep (red lights run are counted), but you still can't drive into the car ahead.
 cityPoint to 10⁻¹⁵; cut cars agree with `carAt`; 200 s of autopilot keeps the frame square and the car from jumping
 through 8 turns; the four turns at a full crossing are each half across and half ana/kata, and swung 45° two lie in
 the slice; both lanes lie in the default slice; the ground under the city is level and the land is fly.js's.
+
+`node ana/drive/test/ed.selftest.mjs` (<1 s): standing (four contacts not in a plane; two drums stand, two discs fall);
+a turn at constant lock closes its circle every way the stick points; the twist is exactly 90° for right, ana and
+back, and a small loop's twist is its area; Ackermann about the axis line; the cut drum, and which wheels each slice
+shows; the instructor completes every lesson in every car.
 
 ## Next
 
