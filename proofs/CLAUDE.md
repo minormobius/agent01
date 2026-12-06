@@ -671,12 +671,12 @@ chatbot. The Riemann deck was the first; the shell was pulled out of it on
 ## `/exotic/` (family 381): spheres in higher dimensions, and the exotic four-sphere claim
 
 ```bash
-node proofs/exotic/exotic.selftest.mjs                 # ~3 s, 380 checks
+node proofs/exotic/exotic.selftest.mjs                 # ~3.5 s, 440 checks
 node proofs/deck/build-narration.mjs proofs/exotic     # after editing lecture.js
 node proofs/exotic/build-context.mjs                   # after editing a slide, or a rebuild of data.js
 ```
 
-A sixteen-slide deck built when the owner asked to "learn about hyper spheres"
+A seventeen-slide deck built when the owner asked to "learn about hyper spheres"
 (2026-12-05). The ladder: ball volumes peaking at n = 5, slicing S³,
 stereographic projection, homeomorphic versus diffeomorphic (x³), the Poincaré conjecture stated
 and charted by dimension (slide 5, added when the owner said the deck never
@@ -784,7 +784,26 @@ CAD⁴'s knot assemblies (`kata/cad4`, "a knot that isn't" / "a knot that is").
   slow on a phone. The selftest checks the marching cut against the analytic
   chord at w = 0.5, a full turn of the frame giving back the level slice, and a
   tilted slice being finite.
-- **Slide 15 is the claim, and it stays "unverified".** It quotes the
+- **Slide 15 is knot surgery: the knot dies in π₁ and survives in Seiberg–Witten.**
+  The owner asked for "one such transformation, simpler than the example they
+  give, where we can really represent the knot surviving", or, if none exists,
+  the same thing shown failing. Fintushel–Stern knot surgery (1998, proven) is
+  both: X_K = (X − T × D²) ∪ S¹ × (S³ − νK), meridian μ glued to T's meridian.
+  In K3 (T an elliptic fibre, K3 − T simply connected) μ bounds a disc, the
+  Wirtinger relations pass x = 1 crossing to crossing, X_K is homeomorphic to K3,
+  and SW(X_K) = Δ_K(exp 2[T]). In S⁴ it fails three ways, all in the notes: μ
+  generates H₁(S⁴ − T) = ℤ (with the framing where T's push-offs don't link it,
+  H₁(X_K) = ℤ), [T] = 0 so t = 1 and Δ collapses to Δ(1) = 1, and S⁴ has no SW
+  invariant (b⁺ = 0, positive scalar curvature). `wirtinger(pd)` and
+  `alexander(pd)` (Fox calculus, fraction-free Bareiss over ℤ[t]) are in
+  `exotic.js`; the page reads arcs off the view you have turned to, colours the
+  tube by arc, draws a meridian ring per arc, and ▶ glue slides the capped
+  meridian (disc labelled as living in K3 − T) round the knot, each arc greying
+  and its ring shrinking as the front enters it. The selftest checks Δ for every
+  knot against the tables, from several views with twists, Δ(1) = 1, |Δ(−1)| =
+  det from Jones, symmetry, arcs = crossings, and that killing one meridian
+  forces every generator to 1 through the relations.
+- **Slide 16 is the claim, and it stays "unverified".** It quotes the
   comparator statement (`¬ SmoothConjectureFor 4`, standard axioms only) and
   reads the paper count from `../data.js`. Its notes give the history of
   candidate spheres later shown standard: Cappell–Shaneson (Akbulut 2010,

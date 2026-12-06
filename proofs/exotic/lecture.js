@@ -7,6 +7,10 @@ export const EXTRA = {
   kervaire: 'K ER0 V EH1 R',
   poincare: 'P W AA2 N K AA0 R EY1',
   ana: 'AA1 N AH0',
+  fintushel: 'F IH1 N T AH0 SH EH0 L',
+  seiberg: 'S AY1 B ER0 G',
+  witten: 'W IH1 T AH0 N',
+  "knot's": 'N AA1 T S',
   torus: 'T AO1 R AH0 S',
   kata: 'K AA1 T AH0',
   homeomorphic: 'HH OW2 M IY0 OW0 M AO1 R F IH0 K',
@@ -121,12 +125,20 @@ export const LECTURE = [
     { say: 'The pad on the left tilts the slice itself into the fourth direction, and the axes show where w now points. Square it up to come back.' },
     { say: 'Last, it relaxes onto a round ball. That squeeze is only a sketch. The claim is that no smooth one exists.', drive: ['kst', 0.8, 1] },
   ],
-  [ // 15 The December 2026 claim
+  [ // 15 Knot surgery: the knot dies and survives
+    { say: 'Here is one move where you can watch a knot survive. Cut a torus out of a four manifold, and glue in a circle times the outside of a knot.' },
+    { say: 'Each coloured arc of the tube is a generator of the knot group: a small loop around that arc.' },
+    { say: 'Glue it into K three. The knot\'s meridian is matched to a loop that bounds a disc there, so that generator becomes trivial.', drive: ['kg', 0, 0.2] },
+    { say: 'At every under crossing, the next generator is the last one conjugated, so it dies too. The death runs all the way round the knot.', drive: ['kg', 0.2, 1] },
+    { say: 'The topology has forgotten the knot: the result is homeomorphic to K three. But Seiberg Witten hands back the knot\'s Alexander polynomial, so it is a different smooth manifold.' },
+    { say: 'In the four sphere the same move fails. Every torus there is zero in homology, its meridian never dies, and there is no Seiberg Witten invariant to read. A simpler exotic four sphere would settle the conjecture by itself.' },
+  ],
+  [ // 16 The December 2026 claim
     { say: 'On December fourth, the open A I math release added six papers claiming that the smooth Poincare conjecture fails in four dimensions.', text: 'On 4 December, the OpenAI math release added six papers claiming that the smooth Poincaré conjecture fails in four dimensions.' },
     { say: 'One route uses Khovanov homology, and the other uses monopoles. A Lean proof states the headline result.' },
     { say: 'The papers are model written and not yet reviewed, and this site has not run the proof. Until experts and a build agree, it is a claim.' },
   ],
-  [ // 16 Recall quiz
+  [ // 17 Recall quiz
     { say: "That's the lecture. Try the eight questions from memory, and tap ask if anything was unclear." },
   ],
 ];

@@ -108,6 +108,34 @@ ok([...X.khovanov(X.KNOTS['3_1'].pd).keys()].every((k) => +k.split(',')[1] < 0),
   ok(c(0, 1) > 3 * TOUCH, `set down after the push, the strands are apart again (${c(0, 1).toFixed(3)})`);
 }
 
+// ---- knot surgery: the Wirtinger group dies, the Alexander polynomial survives
+{
+  const K3 = await import('./knot3d.js');
+  const ALEX = { unknot: [1], '3_1': [1, -1, 1], '4_1': [-1, 3, -1], '5_1': [1, -1, 1, -1, 1], '5_2': [2, -3, 2], '6_1': [-2, 5, -2] };
+  for (const [id, { pd }] of Object.entries(X.KNOTS)) {
+    const D = X.alexander(pd), want = JSON.stringify(ALEX[id]);
+    ok(JSON.stringify(D) === want, `Δ(${id}) by Fox calculus = ${want} (${JSON.stringify(D)})`);
+    ok(D.reduce((s, c) => s + c, 0) === 1, `Δ(${id})(1) = 1`);
+    ok(Math.abs(D.reduce((s, c, i) => s + c * (i % 2 ? -1 : 1), 0)) === X.determinant(X.jones(pd)), `|Δ(${id})(−1)| is the determinant, read off Jones`);
+    ok(JSON.stringify(D) === JSON.stringify(D.slice().reverse()), `Δ(${id}) is symmetric`);
+    const W = X.wirtinger(pd);
+    ok(W.arcs === Math.max(1, pd.length), `${id}: as many arcs as crossings (${W.arcs})`);
+    let mono = true; for (let e = 2; e <= 2 * pd.length; e++) if (W.arcOf[e] < W.arcOf[e - 1] && W.arcOf[e] !== 0) mono = false;
+    ok(mono, `${id}: arcs are numbered along the orientation`);
+    // killing one meridian kills the group: walk the relations from arc 0
+    const dead = new Set([0]); let grew = true;
+    while (grew) { grew = false; for (const r of W.rel) { if (dead.has(r.a) !== dead.has(r.b)) { dead.add(r.a); dead.add(r.b); grew = true; } } }
+    ok(dead.size === W.arcs, `${id}: one meridian set to 1 forces every generator to 1`);
+    const seen = new Set();
+    for (const [y, p] of [K3.VIEW[id], [0.7, 0.3], [2.1, -0.9]]) for (const kink of [0, 1]) {
+      let P = K3.sample(id, 360); if (kink) P = K3.curlIn(P, y, p);
+      seen.add(JSON.stringify(X.alexander(K3.diagram(K3.view(P, y, p)).pd)));
+    }
+    ok(seen.size === 1 && seen.has(want), `Δ(${id}) is the same read off the curve from every view, twisted or not (${[...seen]})`);
+  }
+  ok([...X.alexanderSym([-1, 3, -1])].join(';') === '-1,-1;0,3;1,-1', 'Δ symmetric form: 4₁ is −t⁻¹ + 3 − t');
+}
+
 // ---- the recipe (recipe.js), transcribed from the Khovanov paper's construction section
 {
   const R = await import('./recipe.js');

@@ -242,3 +242,67 @@ export function addKink(pd, e, sign) {
   out.push(sign > 0 ? [e, e + 2, e + 1, e + 1] : [e, e + 1, e + 1, e + 2]);
   return out;
 }
+
+// ---- the knot group and the Alexander polynomial -------------------------------------------------
+/** The Wirtinger presentation of a diagram. An arc runs from one undercrossing to the next, so at each
+ *  crossing X[i, j, k, l] the over-strand's edges j and l lie on one arc. Each arc gives a generator (a
+ *  meridian loop round it); each crossing a relation x_b = x_c^ε x_a x_c^−ε, a the incoming under-arc,
+ *  b the outgoing one, c the over-arc. Arcs are numbered 0.. in order along the orientation from edge 1.
+ *  Returns { arcs, arcOf (edge 1..2n → arc), rel: [{ a, b, c, eps }] }. */
+export function wirtinger(pd) {
+  const n = pd.length, N = 2 * n;
+  if (!n) return { arcs: 1, arcOf: [0], rel: [] };
+  const parent = Array.from({ length: N + 1 }, (_, x) => x);
+  const find = (x) => { while (parent[x] !== x) x = parent[x] = parent[parent[x]]; return x; };
+  for (const [, j, , l] of pd) parent[find(j)] = find(l);
+  const id = new Map(), arcOf = [0];
+  for (let e = 1; e <= N; e++) { const r = find(e); if (!id.has(r)) id.set(r, id.size); arcOf[e] = id.get(r); }
+  const rel = pd.map((x) => ({ a: arcOf[x[0]], b: arcOf[x[2]], c: arcOf[x[1]], eps: crossingSign(x, N) }));
+  return { arcs: id.size, arcOf, rel };
+}
+
+// polynomials in t as coefficient arrays, lowest degree first
+const ptrim = (p) => { let k = p.length; while (k > 1 && p[k - 1] === 0) k--; return p.slice(0, k); };
+const padd = (p, q, s = 1) => { const r = []; for (let i = 0; i < Math.max(p.length, q.length); i++) r.push((p[i] || 0) + s * (q[i] || 0)); return ptrim(r); };
+const pmul = (p, q) => { const r = new Array(p.length + q.length - 1).fill(0); p.forEach((a, i) => q.forEach((b, j) => { r[i + j] += a * b; })); return ptrim(r); };
+const pzero = (p) => p.length === 1 && p[0] === 0;
+function pdiv(p, q) { // exact division (Bareiss guarantees it)
+  p = ptrim(p); q = ptrim(q); if (pzero(p)) return [0];
+  const r = p.slice(), out = new Array(Math.max(1, p.length - q.length + 1)).fill(0), lq = q[q.length - 1];
+  for (let d = r.length - q.length; d >= 0; d--) { const c = r[d + q.length - 1] / lq; out[d] = c; for (let k = 0; k < q.length; k++) r[d + k] -= c * q[k]; }
+  return ptrim(out.map((c) => Math.round(c)));
+}
+/** det of a square matrix of polynomials, fraction-free (Bareiss). */
+function pdet(M) {
+  const m = M.length; if (!m) return [1];
+  M = M.map((r) => r.slice()); let prev = [1], sign = 1;
+  for (let k = 0; k < m; k++) {
+    let p = k; while (p < m && pzero(M[p][k])) p++;
+    if (p === m) return [0];
+    if (p !== k) { [M[p], M[k]] = [M[k], M[p]]; sign = -sign; }
+    for (let i = k + 1; i < m; i++) for (let j = k + 1; j < m; j++) M[i][j] = pdiv(padd(pmul(M[i][j], M[k][k]), pmul(M[i][k], M[k][j]), -1), prev);
+    prev = M[k][k];
+  }
+  return M[m - 1][m - 1].map((c) => sign * c);
+}
+
+/** The Alexander polynomial Δ(t) by Fox calculus on the Wirtinger presentation: the Jacobian of the
+ *  relations, abelianised (every generator ↦ t), with one row and one column struck out. Coefficients
+ *  lowest degree first, normalised so the lowest is the first entry and Δ(1) = +1. */
+export function alexander(pd) {
+  const { arcs, rel } = wirtinger(pd);
+  if (!rel.length) return [1];
+  const J = rel.map(() => Array.from({ length: arcs }, () => [0]));
+  // r = c a c⁻¹ b⁻¹ (ε = +1): ∂c = 1 − t, ∂a = t, ∂b = −1;  r = c⁻¹ a c b⁻¹, times t (ε = −1): ∂c = t − 1, ∂a = 1, ∂b = −t
+  rel.forEach(({ a, b, c, eps }, r) => {
+    const row = J[r], add = (g, p) => { row[g] = padd(row[g], p); };
+    if (eps > 0) { add(c, [1, -1]); add(a, [0, 1]); add(b, [-1]); } else { add(c, [-1, 1]); add(a, [1]); add(b, [0, -1]); }
+  });
+  let p = pdet(J.slice(0, -1).map((row) => row.slice(0, -1)));
+  let lo = 0; while (lo < p.length - 1 && p[lo] === 0) lo++;
+  p = p.slice(lo);
+  if (p.reduce((s, c) => s + c, 0) < 0) p = p.map((c) => -c);
+  return p.map((c) => c + 0);
+}
+/** Δ written symmetrically, Δ(t) = Δ(t⁻¹): a Map exponent → coefficient, exponents centred on 0. */
+export const alexanderSym = (D) => new Map(D.map((c, i) => [i - (D.length - 1) / 2, c]).filter(([, c]) => c));
