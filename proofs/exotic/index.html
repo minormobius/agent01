@@ -6,7 +6,7 @@
 <title>exotic — spheres, and the strangeness of four dimensions</title>
 <link rel="icon" href="data:,">
 <meta name="theme-color" content="#2a78d6">
-<meta name="description" content="Hyperspheres in fifteen phone-sized slides, each a live widget: ball volumes that peak in dimension five, slicing and projecting spheres, homeomorphic versus diffeomorphic, the Poincaré conjecture in every dimension, Milnor's 28 seven-spheres, why dimension four is special, Khovanov homology computed from a knot you can turn, the cube of resolutions, and a trefoil untied through the fourth dimension, and the claimed exotic spheres' recipe, rehearsed in two and three dimensions and then assembled piece by piece. Then the December 2026 claim that the smooth four-dimensional Poincaré conjecture is false (family 381 of the openai/math release): what it says, and what is and isn't checked.">
+<meta name="description" content="Hyperspheres in sixteen phone-sized slides, each a live widget: ball volumes that peak in dimension five, slicing and projecting spheres, homeomorphic versus diffeomorphic, the Poincaré conjecture in every dimension, Milnor's 28 seven-spheres, why dimension four is special, Khovanov homology computed from a knot you can turn, the cube of resolutions, and a trefoil untied through the fourth dimension, and the claimed exotic spheres' recipe, rehearsed in two and three dimensions then assembled piece by piece, and built in four dimensions as a slice you move through ana and kata. Then the December 2026 claim that the smooth four-dimensional Poincaré conjecture is false (family 381 of the openai/math release): what it says, and what is and isn't checked.">
 <link rel="stylesheet" href="../deck/deck.css">
 <style>
 .fig { flex: 0 0 auto; height: 34%; padding: 0 0.6rem; }
@@ -33,6 +33,7 @@ import * as K from './knot3d.js';
 import { turnable, drawResolution, mixCss } from './tube.js';
 import * as R from './recipe.js';
 import * as A from './assembly.js';
+import * as F from './four.js';
 const TAU = 2 * Math.PI;
 import { runDeck, $, esc, knob, W } from '../deck/deck.js';
 import { LECTURE } from './lecture.js';
@@ -163,7 +164,7 @@ const SLIDES = [
   cap: 'If a closed n-dimensional space can\'t be told from the n-sphere by shrinking loops and spheres inside it (it is a "homotopy sphere"), is it the sphere? The topological version asks for a homeomorphism, the smooth version for a diffeomorphism, and the answers differ by dimension.',
   pred: { q: 'The topological version is now proved in every dimension. Is the smooth version true everywhere too?', opts: ['yes', 'no'], a: 1, why: 'No. In dimension 7 there are 28 smooth spheres that are all homeomorphic to S⁷ (next slide), so the smooth version fails there. It fails in many dimensions and holds in a few, and dimension 4 is the one nobody has settled.' },
   do: 'Find the one dimension where the smooth version is still open.',
-  notes: `<h3>The statement, piece by piece</h3><p><b>A closed n-manifold</b> is a space that looks like ordinary n-dimensional space near each of its points, is finite in extent, and has no edge: a circle (n = 1), the surface of a ball or of a doughnut (n = 2), the 3-sphere of slides 2 and 3. <b>Homotopy equivalent to Sⁿ</b> means that no test built from continuous deformation tells it apart from the sphere. For n = 3 that comes down to Poincaré's own question (1904): every loop in the space can be shrunk to a point. A doughnut's surface fails that test (a loop around the hole can't shrink), and the 2-sphere passes. <b>The conjecture</b> says that passing these tests is enough: the space <i>is</i> the sphere. In the topological version, "is" means homeomorphic (slide 4: stretchable onto it). In the smooth version, for spaces with a smooth structure, it means diffeomorphic.</p><h3>Dimension by dimension</h3><p>Curves and surfaces were classified in the nineteenth century, so dimensions 1 and 2 are classical. Smale proved the topological version for n ≥ 5 in 1961, and Freedman proved it for n = 4 in 1982 (both won Fields Medals). Dimension 3, Poincaré's original question, was the last: Perelman proved it in 2003 using Hamilton's Ricci flow, and he declined both the Fields Medal and the Clay Millennium Prize. In dimensions up to 3 every topological manifold has exactly one smooth structure (Moise), so the smooth version comes for free there.</p><h3>The smooth version fails wherever Θₙ has more than one element</h3><p>From dimension 5 up, the smooth version is true exactly when the group Θₙ of smooth homotopy n-spheres has one element. Milnor's exotic 7-spheres (1956) were the first failure. The chart reads Θₙ from the table on the next slide: true in dimensions 5, 6 and 12 of those shown, false in the others. Dimension 4 is the exception: Freedman's theorem settles the topological question, but no one has found a smooth homotopy 4-sphere that isn't S⁴, nor proved that none exists. That is the <b>smooth four-dimensional Poincaré conjecture</b>, and the December 2026 papers (slide 14) claim it is false.</p>`,
+  notes: `<h3>The statement, piece by piece</h3><p><b>A closed n-manifold</b> is a space that looks like ordinary n-dimensional space near each of its points, is finite in extent, and has no edge: a circle (n = 1), the surface of a ball or of a doughnut (n = 2), the 3-sphere of slides 2 and 3. <b>Homotopy equivalent to Sⁿ</b> means that no test built from continuous deformation tells it apart from the sphere. For n = 3 that comes down to Poincaré's own question (1904): every loop in the space can be shrunk to a point. A doughnut's surface fails that test (a loop around the hole can't shrink), and the 2-sphere passes. <b>The conjecture</b> says that passing these tests is enough: the space <i>is</i> the sphere. In the topological version, "is" means homeomorphic (slide 4: stretchable onto it). In the smooth version, for spaces with a smooth structure, it means diffeomorphic.</p><h3>Dimension by dimension</h3><p>Curves and surfaces were classified in the nineteenth century, so dimensions 1 and 2 are classical. Smale proved the topological version for n ≥ 5 in 1961, and Freedman proved it for n = 4 in 1982 (both won Fields Medals). Dimension 3, Poincaré's original question, was the last: Perelman proved it in 2003 using Hamilton's Ricci flow, and he declined both the Fields Medal and the Clay Millennium Prize. In dimensions up to 3 every topological manifold has exactly one smooth structure (Moise), so the smooth version comes for free there.</p><h3>The smooth version fails wherever Θₙ has more than one element</h3><p>From dimension 5 up, the smooth version is true exactly when the group Θₙ of smooth homotopy n-spheres has one element. Milnor's exotic 7-spheres (1956) were the first failure. The chart reads Θₙ from the table on the next slide: true in dimensions 5, 6 and 12 of those shown, false in the others. Dimension 4 is the exception: Freedman's theorem settles the topological question, but no one has found a smooth homotopy 4-sphere that isn't S⁴, nor proved that none exists. That is the <b>smooth four-dimensional Poincaré conjecture</b>, and the December 2026 papers (slide 15) claim it is false.</p>`,
   mount(el, ctx) {
     el.innerHTML = W(`<div class="ctl">${knob('kpn', 'dimension n', 1, 20, 1, 3)}</div><div class="read"><div><b id="r1"></b><span>topological</span></div><div><b id="r2"></b><span>smooth</span></div></div><div class="stmt" id="st"></div><div class="plot"><svg id="p"></svg></div>`);
     const word = (ok) => (ok === null ? 'open' : ok ? 'true' : 'false');
@@ -603,6 +604,56 @@ const SLIDES = [
   },
 },
 {
+  ch: '2026', t: 'The recipe assembled in four dimensions: a 3D slice you move through ana and kata',
+  cap: 'Every piece of the recipe drawn as a real shape in four-space, seen the only way we can: one 3D slice at a time. The slider moves the slice along the fourth direction (ana is +w, kata is −w). Assemble it, then sweep through the finished thing.',
+  pred: { q: 'A piece flies in along the fourth direction, straight toward your slice. What do you see first?', opts: ['it slides in from the edge of the picture', 'nothing, then it appears out of nowhere and grows'], a: 1, why: 'It appears from nothing. A slice only shows what lies at its own w; a piece approaching in w is invisible until its nearest edge reaches the slice, then its cut grows, as a ball passing through a sheet of paper shows up as a dot that becomes a disc. Watch the caps arrive.' },
+  do: 'Assemble it to the end, then sweep ana/kata both ways through the finished assembly.',
+  notes: `<h3>Reading the picture</h3><p>Space here has four directions, x, y, z and w. The picture is the 3D slice w = (slider), and you can turn it. Everything you see is the cut of a 4-dimensional piece by that slice, so moving the slider is moving through the fourth dimension. Slide 2 did this to S³ one dimension down.</p><h3>The core (grey, then coloured as bars attach)</h3><p>The core is fiber × base, from the previous two slides. The fiber, a disc with holes p, q and y, lies flat in x and z. The base, a pair of pants (a disc with holes B and C), stands in y and w. A slice w = constant cuts the base along vertical lines, so it shows a stack of fibers: a solid with three tunnels that turn as you go up. Near the middle of ana/kata the slice passes through the base's holes B and C, and the stack breaks into three blocks. Above and below, it passes beside them, and the tunnels turn a quarter of the way one way at positive w and the other way at negative w. No single slice contains a whole lap round B: the half-twist is spread across the fourth direction, which is exactly why the core is 4-dimensional. Every surface of the slice belongs to one of the paper's eight seams: the tunnel walls are seams 0 (p and q, which the half-twist swaps) and 1 (y); the outer wall is seam 2; the top and bottom ends lie over the outer loop A (seam 3); the ends at the breaks lie over B and C, split into the part the twist leaves still (seams 4, 5) and the rotating disc round the twisting pair (seams 6, 7, the paper's order-two exceptional fibers). The circles where two of these surfaces meet are the eleven slots. At the break over C one tunnel end is plugged: that is the corner the paper fills.</p><h3>The bars</h3><p>Each bar lands on the pair of seams it glues to, and those surfaces take its colour. The knot bars 03 and 12 are S¹ × H(K): H(K) is a ball with two parallel strands of a knot removed (a trefoil in bar 03, a figure-eight in bar 12, the defaults of the previous slide), and the circle factor is made by spinning it round a plane in four-space. A slice cuts each circle of that spin twice, so a knot bar always shows up as two mirror copies, which slide together and vanish as you move ana or kata. The handle bar 45 is the same kind of thing with a solid figure eight (a thickened punctured torus). The cable bar 67 is the paper's cable seam times an interval: a solid torus with a tunnel winding twice round it (the path of the half-turning pair of holes), present for a stretch of w and then simply gone.</p><h3>The caps, and the honest limits</h3><p>Each cap is T² × D², a torus times a disc. In a slice it is a torus shell, thickest at the middle of its disc and thinning to nothing at its edge: sweep ana/kata to watch the skin thin out. Each cap closes one circuit of slots, which light up as it lands. Two things are not literal. The pieces sit side by side, matched by colour, instead of touching along their seams: the finished X is a closed 4-manifold, and a closed 4-manifold cannot fit inside four-dimensional space, any more than a sphere fits flat in a plane. And the last step, relaxing onto the round sphere (shown as half of S⁴, a 4-ball, whose slices are balls), is drawn by squeezing every point inward. Freedman's theorem says a continuous deformation onto S⁴ exists; nobody can write one down, and the claim is that no smooth one exists. Nothing in a picture can show that last part, because the difference is invisible to every slice: it is in which functions count as smooth.</p>`,
+  mount(el, ctx) {
+    el.innerHTML = W(`<div class="ctl"><div class="kb"><button class="b" id="asm4">▶ assemble</button><button class="b" id="sweep">⇅ sweep ana/kata</button></div>${knob('kw', 'ana/kata w', -1.2, 1.2, 0.01, 0)}${knob('kst', 'assembly', 0, 1, 0.005, 0)}</div><div class="fig tube" style="height:60%"><canvas id="fc" aria-label="the 3D slice of the four-dimensional assembly; drag to turn"></canvas></div><div class="read"><div><b id="r1" class="sm"></b><span id="r1s"></span></div></div>`);
+    let t = 0, w0 = 0, anim = 0;
+    const seen = ctx.state.four || (ctx.state.four = {});
+    const view = turnable($('fc'), { yaw: 0.55, pitch: 0.32, onTurn: () => picture(), onTurnEnd: () => picture() });
+    const S4 = 0.66;
+    function colours() {
+      return { bar03: css('--claim'), bar12: css('--good'), bar45: css('--accent'), bar67: mixCss(css('--accent'), css('--good'), 0.5), cap: css('--bad'), corner: css('--fg') };
+    }
+    function picture() {
+      const s = F.scene(t, w0), C = colours(), items = [], fg = css('--fg'), mu = css('--muted'), fa = css('--faint');
+      const P = (p) => F.squish(p, s.relax, w0).map((v) => v * S4), V = (L) => K.view(L.map(P), view.yaw, view.pitch);
+      const seamCol = (k) => { const m = +k.slice(4); return s.lit[m] ? C[s.lit[m]] : m <= 1 ? fg : mu; };
+      for (const it of s.items) {
+        if (it.kind === 'tris') items.push({ tris: it.tris.map(V), color: it.key.startsWith('seam') ? seamCol(it.key) : C[it.key], alpha: it.alpha });
+        else if (it.kind === 'rim') { const g = s.glow[it.slot]; items.push({ pts: V(it.pts), color: g ? C.cap : fa, width: g ? 0.026 : 0.012, flat: true }); }
+        else items.push({ pts: V(it.pts), color: it.key.startsWith('seam') ? seamCol(it.key) : C[it.key], width: it.width * S4 * (1 - 0.5 * s.relax), open: it.open, flat: it.flat, alpha: it.alpha });
+      }
+      if (s.relax > 0) { const r = F.ballRadius(w0) * S4; if (r > 0.01) items.push({ tris: sphereTris(r).map((T) => K.view(T, view.yaw, view.pitch)), color: mu, alpha: 0.22 * s.relax }); }
+      view.drawMany(items, { marks: [{ x: 0, y: -1.1, text: `slice w = ${w0.toFixed(2)}`, color: mu }] });
+      $('r1').textContent = s.stage;
+      $('r1s').textContent = s.present.length ? 'in this slice: ' + s.present.join(', ') : 'this slice misses every piece';
+      return s;
+    }
+    function sphereTris(r, nu = 18, nv = 9) {
+      const Q = (i, j) => { const th = (Math.PI * i) / nv, ph = (TAU * j) / nu; return [r * Math.sin(th) * Math.cos(ph), r * Math.cos(th), r * Math.sin(th) * Math.sin(ph)]; };
+      const out = []; for (let i = 0; i < nv; i++) for (let j = 0; j < nu; j++) out.push([Q(i, j), Q(i + 1, j), Q(i + 1, j + 1)], [Q(i, j), Q(i + 1, j + 1), Q(i, j + 1)]);
+      return out;
+    }
+    function all() {
+      $('kw').value = w0; $('kwo').textContent = w0.toFixed(2); $('kst').value = t; $('ksto').textContent = t.toFixed(2);
+      picture();
+      if (t >= F.TIMES.closed) { seen.closed = true; if (w0 > 0.45) seen.ana = true; if (w0 < -0.45) seen.kata = true; ctx.save(); }
+      if (seen.closed && seen.ana && seen.kata) ctx.done();
+    }
+    const run = (from, to, ms, set) => { cancelAnimationFrame(anim); const cv = $('fc'), t0 = performance.now(); const step = (now) => { if (!cv.isConnected) return; const u = Math.min(1, (now - t0) / ms); set(from + (to - from) * u, u); all(); if (u < 1) anim = requestAnimationFrame(step); }; anim = requestAnimationFrame(step); };
+    $('kw').oninput = () => { w0 = +$('kw').value; all(); };
+    $('kst').oninput = () => { t = +$('kst').value; all(); };
+    $('asm4').onclick = () => run(t >= 0.99 ? 0 : t, 1, 14000 * (1 - (t >= 0.99 ? 0 : t)), (v) => { t = v; });
+    $('sweep').onclick = () => run(0, 1, 7000, (v) => { w0 = 1.2 * Math.sin(TAU * v); });
+    all();
+    return { resize: all };
+  },
+},
+{
   ch: '2026', t: 'The December 2026 claim: exotic four-spheres',
   cap: 'On 4 December 2026 the openai/math release added six model-written papers claiming that the smooth four-dimensional Poincaré conjecture is false, by two independent routes, with a Lean proof of the headline statement.',
   do: 'Pull the sheet up and read what is claimed, and what would settle it.',
@@ -651,7 +702,7 @@ const SLIDES = [
 runDeck({
   key: 'exotic-learn-v1', chatKey: 'exotic-learn-chat-v1', deck: 'exotic',
   title: 'exotic · learn',
-  blurb: 'Fifteen slides on spheres in higher dimensions and the exotic four-sphere claim. Each is a live widget; the notes sit over it.',
+  blurb: 'Sixteen slides on spheres in higher dimensions and the exotic four-sphere claim. Each is a live widget; the notes sit over it.',
   back: { href: '../', label: 'proofs' },
   SLIDES, LECTURE, DUR, LEXICON,
   chips: (s) => [`Explain "${s.t}" more simply`, 'What does this have to do with exotic four-spheres?', 'What should I take away from this slide?'],

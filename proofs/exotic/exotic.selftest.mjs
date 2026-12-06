@@ -159,6 +159,46 @@ ok([...X.khovanov(X.KNOTS['3_1'].pd).keys()].every((k) => +k.split(',')[1] < 0),
   for (const d of [0, 1, 2, 3]) { const P = A.capCurve(d, 1); ok(Math.abs(wind(P, (p) => Math.atan2(p[2], p[0]))) === d && Math.abs(wind(P, (p) => Math.atan2(p[1], Math.hypot(p[0], p[2]) - A.TOR.R))) === 1, `the cap curve for d = ${d} winds ${d} times the long way and once the short way`); }
 }
 
+// ---- the recipe in four-space, sliced (four.js)
+{
+  const F = await import('./four.js'), R = await import('./recipe.js'), TAU = 2 * Math.PI;
+  const inBase = (y, w) => y * y + w * w <= 1 && Math.hypot(y - F.BASE.B[0], w) >= F.BASE.r && Math.hypot(y - F.BASE.C[0], w) >= F.BASE.r;
+  // the core's holes over the whole base: never touching, and continuous along every slice
+  let sep = Infinity, jump = 0;
+  for (let i = 0; i < 160; i++) for (let j = 0; j < 160; j++) { const y = -1 + (2 * i) / 159, w = -1 + (2 * j) / 159; if (y * y + w * w > 1) continue; const H = F.holesOver(y, w), P = [H.p, H.q, H.y]; for (let a = 0; a < 3; a++) for (let b = a + 1; b < 3; b++) sep = Math.min(sep, Math.hypot(P[a][0] - P[b][0], P[a][1] - P[b][1])); }
+  ok(sep > 4 * F.HOLE, `the three holes stay apart over the whole base (closest ${sep.toFixed(3)} > ${4 * F.HOLE})`);
+  for (const w of [-0.9, -0.4, -0.05, 0.02, 0.3, 0.85]) { let prev = null; for (let i = 0; i <= 3000; i++) { const y = -0.99 + (1.98 * i) / 3000; if (!inBase(y, w)) { prev = null; continue; } const H = F.holesOver(y, w), P = [H.p, H.q, H.y]; if (prev) for (const a of P) jump = Math.max(jump, Math.min(...prev.map((b) => Math.hypot(a[0] - b[0], a[1] - b[1])))); prev = P; } }
+  ok(jump < 0.01, `the holes move continuously up every slice (largest step ${jump.toFixed(4)})`);
+  // the monodromy: follow the holes once round a loop in the base, matching nearest each step
+  const lap = (c, r) => { let T = null, T0 = null; for (let i = 0; i <= 4000; i++) { const a = (TAU * i) / 4000, H = F.holesOver(c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)); if (!T) { T = { p: H.p, q: H.q, y: H.y }; T0 = { ...T }; continue; } const used = new Set(), P = [H.p, H.q, H.y]; for (const k of ['p', 'q', 'y']) { let b = -1, bd = Infinity; P.forEach((x, m) => { if (!used.has(m)) { const d = Math.hypot(x[0] - T[k][0], x[1] - T[k][1]); if (d < bd) { bd = d; b = m; } } }); used.add(b); T[k] = P[b]; } } return { end: T, start: T0 }; };
+  const near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 1e-6, Hm = R.HOLES;
+  const lb = lap(F.BASE.B, 0.35), lc = lap(F.BASE.C, 0.35), la = lap([0, 0], 0.97);
+  const swapped = (L, a, b, c) => near(L.end[a], L.start[b]) && near(L.end[b], L.start[a]) && near(L.end[c], L.start[c]);
+  ok(near(lb.start.p, Hm.p) && swapped(lb, 'p', 'q', 'y'), 'once round B in the 4D core: p and q change places (the half-twist)');
+  ok(['p', 'q', 'y'].every((k) => near(lc.end[k], lc.start[k])), 'once round C: every hole home (a full twist)');
+  ok(swapped(la, 'p', 'q', 'y'), 'once round the outside, A: p and q swapped, as B then C gives');
+  // the slice of the base and the seams and slots it shows
+  const b0 = F.baseSlice(0), b5 = F.baseSlice(0.5);
+  ok(b0.length === 3 && b0.map((v) => v.end1 + v.end2).join() === 'AB,BC,CA' && b5.length === 1 && F.baseSlice(1.05).length === 0, 'the slice w = 0 cuts the base in three pieces (between A, B, C); w = 0.5 in one; |w| > 1 misses it');
+  const c0 = F.coreSlice(0), slots = new Set(c0.filter((x) => x.kind === 'rim').map((x) => x.slot)), seams = new Set(c0.filter((x) => x.key && x.key.startsWith('seam')).map((x) => +x.key.slice(4)));
+  ok(slots.size === 11 && R.SLOTS.every(([i, j]) => slots.has(i + ',' + j)), 'the slice w = 0 shows all eleven slots as rims, and no others');
+  ok(seams.size === 8, 'and all eight seams as surfaces');
+  ok(c0.filter((x) => x.key === 'corner').length === 2 && F.coreSlice(0.5).every((x) => x.key !== 'corner'), 'the filled corner shows at the two ends over C and nowhere else');
+  // the bars: spun pieces show twice, mirror images; a cap's shell thins to nothing
+  const kb = F.barSlice(F.BARS4[0], 0, 0, 0, 0), zs = kb.filter((x) => x.kind === 'tube').flatMap((x) => x.pts.map((p) => p[2]));
+  ok(kb.length > 2 && Math.abs(Math.max(...zs) + Math.min(...zs)) < 1e-9 && zs.some((z) => z > 0) && zs.some((z) => z < 0), 'a knot bar S¹ × H(K) shows up twice in a slice, as mirror images');
+  ok(F.barSlice(F.BARS4[0], 0, 0, 0, F.BAR_SPIN + F.RB + 0.01).length === 0 && F.barSlice(F.BARS4[3], 0, 0, 0, F.CABLE_WHALF + 0.01).length === 0, 'past their extent in w, the bars are gone from the slice');
+  ok(F.capSlice(0, 0, 0, F.CAP.wHalf).length === 0 && F.capSlice(0, 0, 0, 0).length === 2, 'a cap T² × D² is a torus shell at the middle of its disc, and nothing past its edge');
+  // assembled: every seam has its bar, every slot its cap
+  const done = F.scene(F.TIMES.closed, 0);
+  ok(Object.keys(done.lit).length === 8 && Object.keys(done.glow).length === 11, 'assembled: all eight seams carry a bar, all eleven slots are closed by a cap');
+  ok(F.BARS4.every((b) => R.BARS.some((r) => r.seams.join() === b.seams.join())), 'the 4D bars glue onto the paper\'s seam pairs');
+  let fin = true, inside = true;
+  for (const t of [0, 0.1, 0.3, 0.5, 0.7, 0.85, 1]) for (const w of [-1.2, -0.6, -0.1, 0, 0.2, 0.7, 1.2]) { const sc = F.scene(t, w); for (const it of sc.items) for (const p of it.tris ? it.tris.flat() : it.pts) { if (!p.every(Number.isFinite)) fin = false; if (sc.relax === 1 && Math.hypot(...F.squish(p, 1, w)) > F.ballRadius(w) + 1e-9) inside = false; } }
+  ok(fin, 'every slice at every stage draws finite points');
+  ok(inside, 'relaxed, every point lies in the ball the slice cuts from the round 4-ball');
+}
+
 // ---- the deck: narration and context current, a script for every slide, headings that name their sections
 {
   const { spawnSync } = await import('node:child_process');

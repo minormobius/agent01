@@ -663,12 +663,12 @@ chatbot. The Riemann deck was the first; the shell was pulled out of it on
 ## `/exotic/` (family 381): spheres in higher dimensions, and the exotic four-sphere claim
 
 ```bash
-node proofs/exotic/exotic.selftest.mjs                 # ~3 s, 348 checks
+node proofs/exotic/exotic.selftest.mjs                 # ~3 s, 375 checks
 node proofs/deck/build-narration.mjs proofs/exotic     # after editing lecture.js
 node proofs/exotic/build-context.mjs                   # after editing a slide, or a rebuild of data.js
 ```
 
-A fifteen-slide deck built when the owner asked to "learn about hyper spheres"
+A sixteen-slide deck built when the owner asked to "learn about hyper spheres"
 (2026-12-05). The ladder: ball volumes peaking at n = 5, slicing S³,
 stereographic projection, homeomorphic versus diffeomorphic (x³), the Poincaré conjecture stated
 and charted by dimension (slide 5, added when the owner said the deck never
@@ -742,7 +742,24 @@ CAD⁴'s knot assemblies (`kata/cad4`, "a knot that isn't" / "a knot that is").
   transcription against itself (slot cover, −I twist products, braid
   permutations); it does not and cannot check the exoticness claim. Added when
   the owner asked to "spin their strange space around".
-- **Slide 14 is the claim, and it stays "unverified".** It quotes the
+- **Slide 14 builds the recipe in four-space (`four.js`), one 3D slice at a time.**
+  The owner asked for "3d you can split plus ana/kata controls" showing the
+  sphere assemble. Every piece is an honest embedding in ℝ⁴: the core is fiber
+  (x, z) × base pants (y, w), with the holes over each base point placed by
+  `recipe.js`'s braid (B's twist left of the middle, C's right of it, both at rest
+  near the middle, so it is continuous and the holes never meet); a slice is a
+  stack of fibers with turning tunnels, broken where it crosses B and C, and its
+  surfaces and rims are exactly the eight seams and eleven slots (the filled
+  corner shows as a plug at C). Knot and handle bars are S¹ × H spun round a
+  plane, so they slice twice; the cable bar is the cable seam (a solid torus with
+  a (2, 1) tunnel) × an interval of w; caps are T² × D² torus shells that thin
+  out across w. **What is not literal**, and the notes say so: pieces dock side
+  by side, matched by colour (a closed 4-manifold can't sit in ℝ⁴), and the final
+  relaxing onto a round 4-ball is a radial squeeze, labelled schematic. The
+  selftest checks the braid's monodromy round B, C and A in the 4D core, the
+  holes' separation and continuity, all 11 slots and 8 seams in the w = 0 slice,
+  the spun bars' mirror pairs, caps vanishing at their edge, and finiteness.
+- **Slide 15 is the claim, and it stays "unverified".** It quotes the
   comparator statement (`¬ SmoothConjectureFor 4`, standard axioms only) and
   reads the paper count from `../data.js`. Its notes give the history of
   candidate spheres later shown standard: Cappell–Shaneson (Akbulut 2010,

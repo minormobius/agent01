@@ -6,6 +6,9 @@ export const EXTRA = {
   khovanov: 'K AH0 V AA1 N AH0 F',
   kervaire: 'K ER0 V EH1 R',
   poincare: 'P W AA2 N K AA0 R EY1',
+  ana: 'AA1 N AH0',
+  torus: 'T AO1 R AH0 S',
+  kata: 'K AA1 T AH0',
   homeomorphic: 'HH OW2 M IY0 OW0 M AO1 R F IH0 K',
   diffeomorphic: 'D IH2 F IY0 OW0 M AO1 R F IH0 K',
   diffeomorphism: 'D IH2 F IY0 OW0 M AO1 R F IH2 Z AH0 M',
@@ -109,12 +112,20 @@ export const LECTURE = [
     { say: 'With every cap wrapped once, the paper proves the result is a homotopy four sphere, for any knots at all.', drive: ['kd0', 2, 1] },
     { say: 'The claim is that for the right knots, its smooth structure is not the standard one.' },
   ],
-  [ // 14 The December 2026 claim
+  [ // 14 The recipe assembled in four dimensions
+    { say: 'Now the real thing, in four dimensions. We can only see a three dimensional slice, and this slider moves it along the fourth direction.' },
+    { say: 'The core is a stack of fibers: a solid with three tunnels. Move ana, and the tunnels twist one way. Move kata, and they twist the other.', drive: ['kw', 0, 0.5] },
+    { say: 'The bars fly in, each onto a pair of seams. A piece coming along the fourth direction appears out of nowhere and grows.', drive: ['kst', 0, 0.45] },
+    { say: 'Four caps, each a torus times a disc, close the remaining circuits.', drive: ['kst', 0.45, 0.8] },
+    { say: 'Sweep through the finished assembly. Every piece is a real four dimensional shape, cut by the slice.', drive: ['kw', 0.5, -0.6] },
+    { say: 'Last, it relaxes onto a round ball. That squeeze is only a sketch. The claim is that no smooth one exists.', drive: ['kst', 0.8, 1] },
+  ],
+  [ // 15 The December 2026 claim
     { say: 'On December fourth, the open A I math release added six papers claiming that the smooth Poincare conjecture fails in four dimensions.', text: 'On 4 December, the OpenAI math release added six papers claiming that the smooth Poincaré conjecture fails in four dimensions.' },
     { say: 'One route uses Khovanov homology, and the other uses monopoles. A Lean proof states the headline result.' },
     { say: 'The papers are model written and not yet reviewed, and this site has not run the proof. Until experts and a build agree, it is a claim.' },
   ],
-  [ // 15 Recall quiz
+  [ // 16 Recall quiz
     { say: "That's the lecture. Try the eight questions from memory, and tap ask if anything was unclear." },
   ],
 ];
