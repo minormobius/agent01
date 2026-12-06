@@ -42,3 +42,23 @@ speed goes as 1/merit.
 corners get thin triangles, and the 4:1 run is not monotone from below. Ten shapes are not a proof that the disc is
 optimal; that would be a variational argument (for the Dirichlet analogue, capacity, it is Pólya–Szegő), not more
 rows. M′ is P1's quantity; whether D_i = L²/(2U²M′) holds is P1's and P4's to settle, not this file's.
+
+## P9 groundwork — is kata's wake shortfall the box? (2026-12-05)
+
+Kata's `trail4.py` (`kata/wing4/README.md` on `claude/kata-lean-track`) finds the round wing's near wake holding
+0.81, 0.90, 0.95 of P1's least induced drag at a/c = 2, 4, 8, independent of Re and mesh; box size was one open cause.
+The least-drag far wake is P9's closed form (disc of radius a falling broadside in the 3D cross-section), so the
+energy a box misses can be computed exactly: `node ana/wing4/tools/p9-box.mjs`.
+
+| half-width / a | outside a sphere | outside a cube |
+|---|---|---|
+| 1.5 | 4.5% | 2.6% |
+| 2 | 1.8% | 1.1% |
+| 3 | 0.53% | 0.31% |
+| 4 | 0.22% | 0.13% |
+
+The tail is the dipole's, 4/(9π)(a/R)³ (exact to 0.1% from R = 3a). **Reading.** Truncation costs ~1% at walls two
+radii out, an order below the shortfall. And with walls fixed in chords, a wider wing sits *closer* to them, so a box
+effect would grow with a/c; the shortfall shrinks. The shortfall goes as ≈ 0.38 c/a (0.19, 0.10, 0.05), first order
+in the lifting line's own small parameter, which points at the finite chord (a lifting-surface term, or the plane at
+x = 0.75c not yet being the theorem's far plane), not the box. Not derived; a pointer for kata's open question.
