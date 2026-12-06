@@ -2907,6 +2907,62 @@
       "note": "A lead, not yet assessed. Added 29 November 2026 from external Audit Note 002 (judge.mino.mobi/reviews/); the audit proposes the tier shown, the ranking is not yet changed.",
       "added": "2026-11-29",
       "proposed_tier": "lead"
+    },
+    {
+      "id": "work-143",
+      "rank": 125,
+      "tier": "N",
+      "branch": "economics",
+      "authors": [
+        "Benjamin F. Jones"
+      ],
+      "title": "The Burden of Knowledge and the “Death of the Renaissance Man”: Is Innovation Getting Harder?",
+      "year": "2009",
+      "relevance": "Why judgment is distributed: as knowledge accumulates, expertise narrows and work moves to teams",
+      "links": [
+        {
+          "url": "https://www.kellogg.northwestern.edu/faculty/jones-ben/htm/burdenofknowledge.pdf",
+          "kind": "full",
+          "label": "Author's copy (Kellogg, PDF)"
+        },
+        {
+          "url": "https://doi.org/10.1111/j.1467-937X.2008.00531.x",
+          "kind": "publisher",
+          "label": "DOI (Review of Economic Studies 76(1):283–317)"
+        }
+      ],
+      "status": "verified",
+      "note": "Six facts from US patent micro-data: age at first invention, specialization and team size all rise over time, and specialization and teamwork are greater in deeper fields; a model ties them to a growing educational burden. Bears on the thesis twice: it is the economic reason oversight can't rest on one person who checks everything, and agents that carry the knowledge burden would reverse its prediction (one person directing wide work again). Proposed tier A, beside Hayek (rank 24) and Galbraith (rank 31). Added 6 December 2026 from a Bluesky thread by @elucidating.extradimensional.space (bsky.app/profile/elucidating.extradimensional.space/post/3n3zhgkguhk2c), which cites it for the claim that no single accountable grand knower exists, even in principle.",
+      "added": "2026-12-06",
+      "proposed_tier": "A"
+    },
+    {
+      "id": "work-144",
+      "rank": 126,
+      "tier": "N",
+      "branch": "automation",
+      "authors": [
+        "Luciano Floridi"
+      ],
+      "title": "Technology’s In-Betweeness",
+      "year": "2013",
+      "relevance": "Third-order technology: machines with machines on both sides, and a human at most at the ends",
+      "links": [
+        {
+          "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3859237",
+          "kind": "full",
+          "label": "Author's upload (SSRN)"
+        },
+        {
+          "url": "https://doi.org/10.1007/s13347-013-0106-y",
+          "kind": "publisher",
+          "label": "DOI (Philosophy & Technology 26(2):111–115)"
+        }
+      ],
+      "status": "verified",
+      "note": "A short editorial: first-order technology sits between a human and nature, second-order between a human and other technology, third-order between technologies, with the human out of the loop. A clean vocabulary for agent-to-agent work (the board's agents and wakes are third-order, with the operator's approval as the one human gate). The fuller treatment is in Floridi's The Fourth Revolution (2014), ch. 2. Proposed tier B. SSRN refuses automated fetches, so the copy was confirmed through Crossref (10.2139/ssrn.3859237), not downloaded. Added 6 December 2026 from a Bluesky thread by @elucidating.extradimensional.space (bsky.app/profile/elucidating.extradimensional.space/post/3n3zhgkguhk2c), which cites it for the claim that no single accountable grand knower exists, even in principle.",
+      "added": "2026-12-06",
+      "proposed_tier": "B"
     }
   ]
 }
