@@ -6,7 +6,7 @@
 <title>exotic — spheres, and the strangeness of four dimensions</title>
 <link rel="icon" href="data:,">
 <meta name="theme-color" content="#2a78d6">
-<meta name="description" content="Hyperspheres in seventeen phone-sized slides, each a live widget: ball volumes that peak in dimension five, slicing and projecting spheres, homeomorphic versus diffeomorphic, the Poincaré conjecture in every dimension, Milnor's 28 seven-spheres, why dimension four is special, Khovanov homology computed from a knot you can turn, the cube of resolutions, and a trefoil untied through the fourth dimension, and the claimed exotic spheres' recipe, rehearsed in two and three dimensions then assembled piece by piece, and built in four dimensions as a slice you move through ana and kata. Then the December 2026 claim that the smooth four-dimensional Poincaré conjecture is false (family 381 of the openai/math release): what it says, and what is and isn't checked.">
+<meta name="description" content="Hyperspheres in eighteen phone-sized slides, each a live widget: ball volumes that peak in dimension five, slicing and projecting spheres, homeomorphic versus diffeomorphic, the Poincaré conjecture in every dimension, Milnor's 28 seven-spheres, why dimension four is special, Khovanov homology computed from a knot you can turn, the cube of resolutions, and a trefoil untied through the fourth dimension, and the claimed exotic spheres' recipe, rehearsed in two and three dimensions then assembled piece by piece, and built in four dimensions as a slice you move through ana and kata. Then the December 2026 claim that the smooth four-dimensional Poincaré conjecture is false (family 381 of the openai/math release): what it says, and what is and isn't checked.">
 <link rel="stylesheet" href="../deck/deck.css">
 <style>
 .fig { flex: 0 0 auto; height: 34%; padding: 0 0.6rem; }
@@ -22,6 +22,14 @@
 .stmt { padding: 0.1rem 0.8rem; font-family: var(--serif); font-size: 0.8rem; color: var(--fg); }
 .stmt p { margin: 0.2rem 0; }
 .stmt span { font-family: var(--mono); font-size: 0.62rem; color: var(--muted); }
+.w .biblio { overflow-y: auto; flex: 1 1 0; font-family: var(--serif); font-size: 0.78rem; color: var(--fg); line-height: 1.35; }
+.biblio h4 { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0.7rem 0 0.2rem; font-weight: normal; }
+.biblio ul, .notes ul.refs { margin: 0; padding-left: 1rem; }
+.biblio li, .notes ul.refs li { margin: 0.25rem 0; }
+.biblio a { color: var(--accent); text-decoration: none; }
+.biblio .on { font-family: var(--mono); font-size: 0.62rem; color: var(--muted); white-space: nowrap; }
+.biblio .on a { color: var(--muted); border: 1px solid var(--rule); border-radius: 3px; padding: 0 3px; }
+.notes ul.refs { font-size: 0.78rem; }
 .fig.four { position: relative; }
 .w .axes4 { position: absolute; right: 4px; top: 2px; left: auto; width: 72px; height: 72px; pointer-events: none; }
 .axes4 text { font-family: var(--mono); }
@@ -46,6 +54,7 @@ import { turnable, drawResolution, mixCss } from './tube.js';
 import * as R from './recipe.js';
 import * as A from './assembly.js';
 import * as F from './four.js';
+import * as REF from './refs.js';
 const TAU = 2 * Math.PI;
 import { runDeck, $, esc, knob, W } from '../deck/deck.js';
 import { LECTURE } from './lecture.js';
@@ -57,6 +66,7 @@ const argmax = (r) => { let b = 0; for (let n = 1; n <= 40; n++) if (X.ballVolum
 const SLIDES = [
 {
   ch: 'spheres', t: 'Balls and spheres in every dimension',
+  refs: ['dlmf'],
   cap: 'A sphere is every point at distance 1 from a centre, in any number of dimensions. The unit ball inside it grows in volume up to dimension 5, then shrinks toward nothing.',
   pred: { q: 'In which dimension does the unit ball have the largest volume?', opts: ['3', '5', 'it keeps growing'], a: 1, why: 'Dimension 5, with volume 8π²/15 ≈ 5.26. After that the factor 2π/n that each new pair of dimensions brings is less than 1, and the volume shrinks toward 0.' },
   do: 'Find the dimension where the ball is biggest, then change the radius and find it again.',
@@ -84,6 +94,7 @@ const SLIDES = [
 },
 {
   ch: 'spheres', t: 'Seeing S³ by slicing it',
+  refs: ['dlmf'],
   cap: 'Slice a sphere with flat cuts and every slice is a smaller sphere one dimension down. A 3D creature watching S³ drift through its space sees a point grow into a ball-shaped sphere, then shrink away.',
   pred: { q: 'A four-dimensional sphere drifts through our three-dimensional space. What would we see?', opts: ['a sphere that grows, then shrinks', 'a flat circle', 'nothing at all'], a: 0, why: 'A sphere that grows from a point, reaches full size, then shrinks back to a point and vanishes. Each moment shows one slice, and every slice of S³ is an ordinary 2-sphere.' },
   do: 'Sweep the cut from one pole to the other.',
@@ -147,6 +158,7 @@ const SLIDES = [
 },
 {
   ch: 'smooth', t: 'Same shape, different smooth thing',
+  refs: ['milnor56'],
   cap: 'Two spaces are homeomorphic if one can be stretched onto the other continuously, and diffeomorphic if the stretching and its inverse are smooth. The map x ↦ x³ is a homeomorphism of the line but not a diffeomorphism.',
   pred: { q: 'x ↦ x³ is a smooth, one-to-one map of the line onto itself. Is it a diffeomorphism?', opts: ['yes', 'no: its inverse is not smooth at 0'], a: 1, why: 'No. Its inverse, the cube root, has infinite slope at 0. Smoothness has to hold both ways, and here it fails at one point.' },
   do: 'Move to x = 0 and read the inverse\'s slope.',
@@ -173,6 +185,7 @@ const SLIDES = [
 },
 {
   ch: 'smooth', t: 'The Poincaré conjecture: a space that passes every sphere test is a sphere',
+  refs: ['smale61', 'freedman82', 'perelman02', 'perelman03a', 'perelman03b'],
   cap: 'If a closed n-dimensional space can\'t be told from the n-sphere by shrinking loops and spheres inside it (it is a "homotopy sphere"), is it the sphere? The topological version asks for a homeomorphism, the smooth version for a diffeomorphism, and the answers differ by dimension.',
   pred: { q: 'The topological version is now proved in every dimension. Is the smooth version true everywhere too?', opts: ['yes', 'no'], a: 1, why: 'No. In dimension 7 there are 28 smooth spheres that are all homeomorphic to S⁷ (next slide), so the smooth version fails there. It fails in many dimensions and holds in a few, and dimension 4 is the one nobody has settled.' },
   do: 'Find the one dimension where the smooth version is still open.',
@@ -208,6 +221,7 @@ const SLIDES = [
 },
 {
   ch: 'smooth', t: 'Exotic spheres exist: Milnor\'s 28 seven-spheres',
+  refs: ['milnor56', 'kervaireMilnor63'],
   cap: 'In 1956 Milnor found smooth 7-spheres that are not the standard one. Kervaire and Milnor counted them: 28. Each dimension has its own count, and dimension 4 was the open case.',
   pred: { q: 'How many different smooth 7-spheres are there (counting orientation)?', opts: ['1', '2', '28'], a: 2, why: '28, by Kervaire and Milnor (1963). Every one is homeomorphic to S⁷, and no two are diffeomorphic by an orientation-preserving map.' },
   do: 'Find the first dimension with more than one smooth sphere.',
@@ -237,6 +251,7 @@ const SLIDES = [
 },
 {
   ch: 'smooth', t: 'Dimension four: surfaces meet in points',
+  refs: ['freedman82', 'donaldson83'],
   cap: 'In general position, a k-dimensional and an l-dimensional piece in n-space meet in dimension k + l − n. Two surfaces in 4-space meet in isolated points that can\'t simply be pushed apart, and that is where the higher-dimensional tools break down.',
   pred: { q: 'Two 2-dimensional disks in 5-dimensional space, nudged into general position, meet in…', opts: ['a curve', 'points', 'nowhere'], a: 2, why: 'Nowhere: 2 + 2 − 5 < 0. In five or more dimensions surfaces slip past each other, which is the room the proofs in high dimensions need.' },
   do: 'Set both pieces to dimension 2 and the space to 4.',
@@ -264,6 +279,7 @@ const SLIDES = [
 },
 {
   ch: 'detecting', t: 'Khovanov homology, computed from the drawing you see',
+  refs: ['khovanov00', 'barNatan02', 'km11', 'mww22', 'rw24', 'katlas'],
   cap: 'Khovanov homology turns a knot diagram into a table of numbers that doesn\'t depend on how the knot is drawn. Turn the knot and the drawing changes; the table is computed again from the new drawing and comes out the same.',
   pred: { q: 'Add a twist (a Reidemeister I move) to a knot\'s diagram. Does its Khovanov table change?', opts: ['yes', 'no'], a: 1, why: 'No. Khovanov homology is an invariant: the extra crossing doubles the size of the computation, and every new piece cancels. Try it.' },
   do: 'Turn a knot until its drawing has extra crossings, or add a twist, and check that the table stays the same.',
@@ -311,6 +327,7 @@ const SLIDES = [
 },
 {
   ch: 'detecting', t: 'The cube of resolutions: every way to smooth the crossings',
+  refs: ['khovanov00', 'barNatan02'],
   cap: 'Each crossing can be smoothed away in two ways, and the strands rejoin into separate circles. A knot with n crossings has 2ⁿ smoothings, the corners of a cube; Khovanov homology is built from the circles at every corner.',
   pred: { q: 'The trefoil has three crossings. How many smoothings does it have?', opts: ['3', '6', '8'], a: 2, why: 'Eight: two choices at each of three crossings, 2 × 2 × 2. Each is a corner of a cube, and neighbouring corners differ at one crossing.' },
   do: 'Switch crossings one at a time until every crossing has its 1-smoothing.',
@@ -372,6 +389,7 @@ const SLIDES = [
 },
 {
   ch: 'detecting', t: 'A knotted string comes undone in four dimensions',
+  refs: ['rasmussen10', 'mww22'],
   cap: 'In four dimensions a strand can be lifted into the extra direction, carried past another, and set down without touching it, so every knotted loop comes undone. What can be knotted in four dimensions is a surface, and that is where Khovanov homology reaches.',
   pred: { q: 'Can a knotted loop of string always be untied without cutting it, if it may move in four dimensions?', opts: ['yes', 'no'], a: 0, why: 'Yes. Two curves in 4-space generically miss each other (1 + 1 − 4 < 0, slide 7), so one strand can pass the other. Try it: lift, push, set down.' },
   do: 'Lift the pale strand into the fourth direction, push it through, and set it down.',
@@ -426,6 +444,7 @@ const SLIDES = [
 },
 {
   ch: '2026', t: 'The recipe in two and three dimensions: caps glued onto a core make a sphere',
+  refs: ['oaiKh'],
   cap: 'The 2026 spheres are built by gluing caps onto a strange core. The same move works one and two dimensions down, where it can be drawn exactly: watch a strange surface with holes become a round sphere, then a solid doughnut become the 3-sphere.',
   pred: { q: 'Cap a solid doughnut by gluing along a curve that winds twice the long way round. Is the result the 3-sphere?', opts: ['yes', 'no'], a: 1, why: 'No. A loop that runs once round the doughnut can no longer be shrunk away, only its double can: π₁ = ℤ/2, and the space is ℝP³. Only a cap that winds once gives the sphere. The 4D recipe\'s cap sliders are this same choice, times a torus.' },
   do: 'Play both acts to the end, and in the second try a cap that winds twice.',
@@ -482,6 +501,7 @@ const SLIDES = [
 },
 {
   ch: '2026', t: 'The recipe\'s core: a four-holed disc carried round a pair of pants',
+  refs: ['oaiKh'],
   cap: 'The first 2026 paper builds its spheres from pieces. The core is four-dimensional because it is two-dimensional twice over: over each point of a pair of pants sits a disc with three holes, and going round a loop of the pants braids the holes.',
   pred: { q: 'Going once round loop B swaps holes p and q with a half-twist. Going round twice puts them…', opts: ['back where they started, untwisted', 'back where they started, twisted once round each other'], a: 1, why: 'Twisted. Two half-twists make a full twist: each hole is home, but their paths are wound round each other once, and that winding is part of the shape. Try loop C, which is exactly one full twist.' },
   do: 'Go once round each of the three loops, B, C and A.',
@@ -544,6 +564,7 @@ const SLIDES = [
 },
 {
   ch: '2026', t: 'Closing the recipe: knot bars and caps make a homotopy 4-sphere',
+  refs: ['oaiKh', 'oaiGlue'],
   cap: 'Four bars are glued onto pairs of the core\'s eight boundary pieces, and two of them are made from knots you choose. What is left of the boundary is four tori times circles, each closed by a cap; the paper proves the result passes every sphere test exactly when each cap wraps its circle once.',
   pred: { q: 'Swap the trefoil for a figure-eight in one knot bar. Does the result still pass every test for being a 4-sphere?', opts: ['yes, for any knots', 'only for some knots'], a: 0, why: 'For any knots: the paper\'s proposition computes π₁ = ℤ/d₀ * ℤ/d₁ * ℤ/d₂ * ℤ/d₃ whatever the knots are, so with every cap set to 1 each X(K₀, K₁) is a homotopy 4-sphere. The knots decide which smooth structure you get, and the claim is that some choices are exotic.' },
   do: 'Set a cap to anything but 1 and watch the sphere break, then set every cap back to 1.',
@@ -617,6 +638,7 @@ const SLIDES = [
 },
 {
   ch: '2026', t: 'The recipe assembled in four dimensions: a 3D slice you move through ana and kata',
+  refs: ['oaiKh'],
   cap: 'Every piece of the recipe drawn as a real shape in four-space, seen the only way we can: one 3D slice at a time. The pill moves the slice along the fourth direction (ana is +w, kata is −w), the pad tilts it into w, and the axes show where you are looking. Assemble it, then move through the finished thing.',
   pred: { q: 'A piece flies in along the fourth direction, straight toward your slice. What do you see first?', opts: ['it slides in from the edge of the picture', 'nothing, then it appears out of nowhere and grows'], a: 1, why: 'It appears from nothing. A slice only shows what lies at its own w; a piece approaching in w is invisible until its nearest edge reaches the slice, then its cut grows, as a ball passing through a sheet of paper shows up as a dot that becomes a disc. Watch the caps arrive.' },
   do: 'Assemble it to the end, then sweep ana/kata both ways through the finished assembly.',
@@ -713,6 +735,7 @@ const SLIDES = [
 },
 {
   ch: '2026', t: 'Knot surgery: the knot dies in the group and survives in the smooth structure',
+  refs: ['fs98', 'witten94', 'fox53', 'alexander28', 'katlas'],
   cap: 'Cut a torus out of a 4-manifold and glue in a circle times the outside of a knot. The knot\'s meridian is glued to a loop that bounds a disc, so the knot group collapses and the topology forgets the knot. A smooth invariant does not: Seiberg–Witten hands back the knot\'s Alexander polynomial. This is the mechanism on a real knot, done in K3, and then the same move tried in S⁴, where it fails.',
   pred: { q: 'Glue a knot into K3 so that its meridian bounds a disc and the knot group dies. Does the new manifold still remember the knot?', opts: ['no: with the group gone, nothing of the knot is left', 'yes: a smooth invariant still sees it'], a: 1, why: 'Yes. The manifold is homeomorphic to K3, so no topological measurement finds the knot, but its Seiberg–Witten invariant is K3\'s times the knot\'s Alexander polynomial. The topology forgets the knot and the smooth structure keeps it.' },
   do: 'Glue a knot into K3 and watch its group die and its polynomial appear; then glue it into S⁴.',
@@ -823,6 +846,7 @@ const SLIDES = [
 },
 {
   ch: '2026', t: 'The December 2026 claim: exotic four-spheres',
+  refs: ['oaiKh', 'oaiGlue', 'oaiKnot', 'oaiMono', 'oaiYamabe', 'oaiMonoid', 'oaiLean', 'cs76', 'gluck62', 'akbulut10', 'gompf10', 'fgmw10', 'chaKim24', 'mn22', 'rw24', 'manolescu26', 'k3list26'],
   cap: 'On 4 December 2026 the openai/math release added six model-written papers claiming that the smooth four-dimensional Poincaré conjecture is false, by two independent routes, with a Lean proof of the headline statement.',
   do: 'Pull the sheet up and read what is claimed, and what would settle it.',
   notes: `<h3>The six papers' claims</h3><p><b>Khovanov route.</b> Homotopy 4-spheres whose rational skein lasagna module tells them apart from S⁴; every handle decomposition of them needs both 1- and 3-handles. A companion paper builds the gluing theory, and a third finds a smoothly knotted 2-sphere in standard S⁴ with infinite cyclic knot group, with an exotic S¹×S³ and an exotic ℝ⁴ as by-products.</p><p><b>Monopole route.</b> A signed count of nonabelian monopoles, polynomial in how many copies of a sphere go into a connected sum, gives infinitely many pairwise different smooth S⁴s with Yamabe invariant at most −8√2·π. One of them has Yamabe invariant exactly −8√2·π, attained by no conformal class. The standard S⁴ has a positive Yamabe invariant, so the sign alone tells them apart.</p><p><b>Connected sums.</b> The monoid of smooth homotopy 4-spheres under connected sum contains a free cyclic submonoid and is not finitely generated.</p><h3>The Lean statement</h3><p>The release's Comparator challenge, adapted from the Formal Conjectures project and Mathlib's Poincaré formalization, is the theorem <code>¬ SmoothConjectureFor 4</code>: it is not true that every Hausdorff smooth 4-manifold homotopy equivalent to S⁴ is diffeomorphic to it. Only the standard axioms (propext, Classical.choice, Quot.sound) are allowed. The release's scope note says the Lean proof uses torus fillings and a nonabelian monopole count, and rules out a diffeomorphism directly without computing the Yamabe invariant.</p><h3>Unverified</h3><p>The papers are model-written and not peer-reviewed, and this site did not run the Lean check. Candidate exotic 4-spheres have been proposed before, and several famous families were later shown to be standard: Cappell–Shaneson spheres (Akbulut 2010, Gompf 2010) and many Gluck twists. A claim here would settle a question open since the 1980s, so the bar for believing it is high. That bar is a successful Lean build with the right axioms, then human experts reading the arguments.</p>`,
@@ -865,12 +889,27 @@ const SLIDES = [
     render(); return {};
   },
 },
+{
+  ch: 'sources', t: 'Sources: the papers behind every slide',
+  cap: 'Every paper, preprint and table the deck draws on, grouped by subject, each with the slides that use it. Each slide also lists its own sources at the end of its notes.',
+  do: 'Pull the sheet up to read how the links were checked.',
+  notes: `<h3>Every link checked against Crossref and arXiv</h3><p>Every DOI was resolved through Crossref, and every arXiv number through arXiv's own records, on 6 December 2026, and each one was matched to its title and authors. Where a journal version sits behind a paywall, an arXiv link to the open copy follows it. The six 2026 papers and the Lean scope note link to the openai/math repository at the commit this site indexes (231fff3d8). Those papers are model-written and have not been peer reviewed, and this site has not run their Lean proof.</p><h3>A slip in the 2026 paper's own references</h3><p>Checking those links turned up one wrong citation. The Khovanov paper's bibliography links Smale's generalized Poincaré conjecture to DOI 10.2307/1970234, which is a different paper in the same 1961 volume of the Annals (Harrold, on locally peripherally Euclidean spaces). Smale's paper is 10.2307/1970239, which is the link here. The slip does not touch the mathematics, but it is the kind of error that review catches.</p><h3>Not cited</h3><p>Slides 1 to 4 (ball volumes, slicing, stereographic projection, homeomorphic versus diffeomorphic) are textbook material, so they cite a reference work or a founding paper rather than a history.</p>`,
+  mount(el, ctx) {
+    const used = new Map();
+    SLIDES.forEach((s, i) => (s.refs || []).forEach((k) => { if (!used.has(k)) used.set(k, []); used.get(k).push(i + 1); }));
+    el.innerHTML = W(`<div class="ctl biblio">${REF.GROUPS.map(([g, title]) => `<h4>${esc(title)}</h4><ul>${Object.keys(REF.REFS).filter((k) => REF.REFS[k].g === g).map((k) => `<li>${REF.cite(k)} <span class="on">${(used.get(k) || []).map((n) => `<a href="#${n}">${n}</a>`).join(' ')}</span></li>`).join('')}</ul>`).join('')}</div>`);
+    return { onFull: () => ctx.done() };
+  },
+},
 ];
+
+// each slide's sources end its notes (refs.js holds them, checked against Crossref and arXiv)
+for (const s of SLIDES) if (s.refs?.length) s.notes += REF.sources(s.refs);
 
 runDeck({
   key: 'exotic-learn-v1', chatKey: 'exotic-learn-chat-v1', deck: 'exotic',
   title: 'exotic · learn',
-  blurb: 'Seventeen slides on spheres in higher dimensions and the exotic four-sphere claim. Each is a live widget; the notes sit over it.',
+  blurb: 'Eighteen slides on spheres in higher dimensions and the exotic four-sphere claim. Each is a live widget; the notes sit over it.',
   back: { href: '../', label: 'proofs' },
   SLIDES, LECTURE, DUR, LEXICON,
   chips: (s) => [`Explain "${s.t}" more simply`, 'What does this have to do with exotic four-spheres?', 'What should I take away from this slide?'],

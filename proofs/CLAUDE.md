@@ -671,12 +671,12 @@ chatbot. The Riemann deck was the first; the shell was pulled out of it on
 ## `/exotic/` (family 381): spheres in higher dimensions, and the exotic four-sphere claim
 
 ```bash
-node proofs/exotic/exotic.selftest.mjs                 # ~3.5 s, 440 checks
+node proofs/exotic/exotic.selftest.mjs                 # ~3.5 s, 617 checks
 node proofs/deck/build-narration.mjs proofs/exotic     # after editing lecture.js
 node proofs/exotic/build-context.mjs                   # after editing a slide, or a rebuild of data.js
 ```
 
-A seventeen-slide deck built when the owner asked to "learn about hyper spheres"
+An eighteen-slide deck built when the owner asked to "learn about hyper spheres"
 (2026-12-05). The ladder: ball volumes peaking at n = 5, slicing S³,
 stereographic projection, homeomorphic versus diffeomorphic (x³), the Poincaré conjecture stated
 and charted by dimension (slide 5, added when the owner said the deck never
@@ -809,5 +809,19 @@ CAD⁴'s knot assemblies (`kata/cad4`, "a knot that isn't" / "a knot that is").
   candidate spheres later shown standard: Cappell–Shaneson (Akbulut 2010,
   Gompf 2010) and Gluck twists. The chatbot's honesty rule for this deck
   forbids presenting the conjecture as settled.
+- **Slide 18 is the bibliography (`refs.js`, 2026-12-06, the owner's ask).** Each
+  reference is held once in `REFS` (authors, title, venue, a DOI or arXiv link, plus
+  an arXiv open copy when the primary is a journal); each slide names its keys in a
+  `refs: […]` line, the page appends a Sources section to that slide's notes, and
+  slide 18 lists them all by `GROUPS` with chips linking back to the slides. Every
+  DOI was resolved through Crossref and every arXiv number through arXiv's API, and
+  the 2026 paths were checked against an openai/math clone at 231fff3d8. That turned
+  up a slip in the Khovanov paper's own bibliography: its Smale DOI (10.2307/1970234)
+  is Harrold's paper; Smale's is 10.2307/1970239. The slide's notes say so. The selftest
+  holds every slide key to `REFS`, every entry to some slide, link shapes, Smale's
+  DOI, and all six release papers being present. **Add a reference only after
+  resolving it** (Crossref `api.crossref.org/works/<doi>`, arXiv
+  `export.arxiv.org/api/query?id_list=`); three DOIs written from memory were wrong.
+  The context carries the bibliography too (about 15.5k tokens now).
 - The context reads `../data.js` and `../abstracts.json`, so rebuild it after
   `build.mjs` runs.

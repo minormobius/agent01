@@ -238,6 +238,28 @@ ok([...X.khovanov(X.KNOTS['3_1'].pd).keys()].every((k) => +k.split(',')[1] < 0),
   ok(inside, 'relaxed, every point lies in the ball the slice cuts from the round 4-ball');
 }
 
+// ---- the references: every key a slide names exists, every entry is used, links have the right shape
+{
+  const R = await import('./refs.js');
+  const { readFileSync } = await import('node:fs');
+  const { fileURLToPath } = await import('node:url');
+  const { dirname, join } = await import('node:path');
+  const here = dirname(fileURLToPath(import.meta.url));
+  const html = readFileSync(join(here, 'index.html'), 'utf8');
+  const named = new Set();
+  for (const m of html.matchAll(/\n  refs: \[([^\]]*)\]/g)) for (const k of m[1].match(/'(\w+)'/g).map((x) => x.slice(1, -1))) { named.add(k); ok(k in R.REFS, `slide reference "${k}" is in refs.js`); }
+  const groups = new Set(R.GROUPS.map((g) => g[0]));
+  for (const [k, r] of Object.entries(R.REFS)) {
+    ok(named.has(k), `refs.js "${k}" is cited by some slide`);
+    ok(groups.has(r.g) && r.a && r.t && r.v, `refs.js "${k}" has a group, authors, title and venue`);
+    ok(/^https:\/\/(doi\.org\/10\.\d{4,5}\/\S+|arxiv\.org\/abs\/[\w./-]+\d|dlmf\.nist\.gov\/|katlas\.org\/|github\.com\/openai\/math\/blob\/main\/)/.test(r.url), `refs.js "${k}" links a DOI, arXiv, or a named source (${r.url})`);
+    if (r.arxiv) ok(/^https:\/\/arxiv\.org\/abs\//.test(r.arxiv), `refs.js "${k}" open copy is arXiv`);
+  }
+  ok(R.REFS.smale61.url.endsWith('10.2307/1970239'), "Smale's DOI is 1970239 (the Khovanov paper's 1970234 is Harrold's paper)");
+  const fam = JSON.parse(readFileSync(join(here, '..', 'data.js'), 'utf8').replace(/^[^{]*/, '').replace(/;?\s*$/, '')).families.find((f) => f.id === '381');
+  for (const p of fam.papers) ok(Object.values(R.REFS).some((r) => r.url.includes(encodeURIComponent(p.dir).replace(/%2C/g, ','))), `the 2026 paper "${p.t}" is in the bibliography`);
+}
+
 // ---- the deck: narration and context current, a script for every slide, headings that name their sections
 {
   const { spawnSync } = await import('node:child_process');

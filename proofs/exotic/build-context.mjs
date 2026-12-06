@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { slidesText } from '../deck/slides-text.mjs';
+import { REFS, GROUPS, plain } from './refs.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const deck = readFileSync(join(here, 'index.html'), 'utf8');
@@ -30,6 +31,14 @@ for (const p of fam.papers) {
   out.push('');
   out.push(`### Paper: ${p.t}`);
   const a = abstracts[p.dir]; if (a) out.push(a);
+}
+out.push('');
+out.push('## Bibliography (every link checked against Crossref or arXiv; the slide numbers say where each is used)');
+const used = new Map();
+for (const m of deck.matchAll(/\n  refs: \[([^\]]*)\]/g)) { const n = deck.slice(0, m.index).match(/\n  ch: '/g).length; for (const k of m[1].match(/'(\w+)'/g).map((x) => x.slice(1, -1))) { if (!used.has(k)) used.set(k, []); used.get(k).push(n); } }
+for (const [g, title] of GROUPS) {
+  out.push('', `### ${title}`);
+  for (const k of Object.keys(REFS)) if (REFS[k].g === g) out.push(`- ${plain(k)} [slides ${(used.get(k) || []).join(', ')}]`);
 }
 const body = out.join('\n') + '\n';
 const file = join(here, 'context.txt');

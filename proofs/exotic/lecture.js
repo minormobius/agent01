@@ -141,4 +141,7 @@ export const LECTURE = [
   [ // 17 Recall quiz
     { say: "That's the lecture. Try the eight questions from memory, and tap ask if anything was unclear." },
   ],
+  [ // 18 Sources
+    { say: 'Here are the sources, grouped by subject, each with the slides that use it. Every link was checked, and the twenty twenty six papers are marked as model written and not yet reviewed.' },
+  ],
 ];

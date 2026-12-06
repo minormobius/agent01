@@ -208,6 +208,17 @@ Notes:
 ## Retrieval practice
 Pulling an idea back out of memory fixes it far better than reading it again. Your answers stay in this browser only.
 
+### Slide 18: Sources: the papers behind every slide  (chapter: sources)
+Caption: Every paper, preprint and table the deck draws on, grouped by subject, each with the slides that use it. Each slide also lists its own sources at the end of its notes.
+Task: Pull the sheet up to read how the links were checked.
+Notes:
+## Every link checked against Crossref and arXiv
+Every DOI was resolved through Crossref, and every arXiv number through arXiv's own records, on 6 December 2026, and each one was matched to its title and authors. Where a journal version sits behind a paywall, an arXiv link to the open copy follows it. The six 2026 papers and the Lean scope note link to the openai/math repository at the commit this site indexes (231fff3d8). Those papers are model-written and have not been peer reviewed, and this site has not run their Lean proof.
+## A slip in the 2026 paper's own references
+Checking those links turned up one wrong citation. The Khovanov paper's bibliography links Smale's generalized Poincaré conjecture to DOI 10.2307/1970234, which is a different paper in the same 1961 volume of the Annals (Harrold, on locally peripherally Euclidean spaces). Smale's paper is 10.2307/1970239, which is the link here. The slip does not touch the mathematics, but it is the kind of error that review catches.
+## Not cited
+Slides 1 to 4 (ball volumes, slicing, stereographic projection, homeomorphic versus diffeomorphic) are textbook material, so they cite a reference work or a founding paper rather than a history.
+
 ## Family 381 of the openai/math release (as of 231fff3d8): Exotic four-spheres and the smooth Poincaré conjecture
 The smooth four-dimensional Poincaré conjecture is false. Khovanov homology detects exotic four-spheres that require both one- and three-handles in every handle decomposition. It also detects a smoothly knotted two-sphere in standard S⁴ with infinite cyclic knot group. Nonabelian monopole degrees give infinitely many pairwise nondiffeomorphic smoothings of S⁴ with Yamabe invariant at most -8√2 π. One has invariant exactly -8√2 π, attained by no conformal class. This sphere generates a free cyclic submonoid of the connected-sum monoid of oriented smooth homotopy four-spheres. The full monoid is not finitely generated. In one infinite family, sums with no index in common are nondiffeomorphic unless both are empty, even when repetitions are allowed and orientations are forgotten.
 Lean: the release catalogues a formalized main result. This site did not run the Lean check.
@@ -229,3 +240,51 @@ We construct a smooth homotopy four-sphere with Yamabe invariant -8√2 π. Ever
 
 ### Paper: The connected-sum monoid of smooth homotopy four-spheres
 The connected-sum monoid of oriented smooth homotopy four-spheres contains a free cyclic submonoid and is not finitely generated. We exhibit a sphere whose connected-sum powers are pairwise nondiffeomorphic, and an infinite family in which two sums with no index in common are nondiffeomorphic unless both are empty. Repetitions are allowed, and both distinctions persist after forgetting the orientations of the sums. The result on powers follows from polynomiality of a monopole degree. To distinguish sums, we use collisions of weights in Khovanov theory to recover arithmetic information from knot exteriors even when the decomposition of the manifold is forgotten.
+
+## Bibliography (every link checked against Crossref or arXiv; the slide numbers say where each is used)
+
+### Spheres and their smooth structures
+- NIST Digital Library of Mathematical Functions, "§5.19(iii), the n-dimensional sphere: volumes of balls and spheres", dlmf.nist.gov. https://dlmf.nist.gov/5.19#iii [slides 1, 2]
+- J. Milnor, "On manifolds homeomorphic to the 7-sphere", Ann. of Math. 64 (1956), 399–405. https://doi.org/10.2307/1969983 [slides 4, 6]
+- M. Kervaire, J. Milnor, "Groups of homotopy spheres: I", Ann. of Math. 77 (1963), 504–537. https://doi.org/10.2307/1970128 [slides 6]
+- S. Smale, "Generalized Poincaré's conjecture in dimensions greater than four", Ann. of Math. 74 (1961), 391–406. https://doi.org/10.2307/1970239 [slides 5]
+- G. Perelman, "The entropy formula for the Ricci flow and its geometric applications", arXiv:math/0211159 (2002). https://arxiv.org/abs/math/0211159 [slides 5]
+- G. Perelman, "Ricci flow with surgery on three-manifolds", arXiv:math/0303109 (2003). https://arxiv.org/abs/math/0303109 [slides 5]
+- G. Perelman, "Finite extinction time for the solutions to the Ricci flow on certain three-manifolds", arXiv:math/0307245 (2003). https://arxiv.org/abs/math/0307245 [slides 5]
+
+### Knots and Khovanov homology
+- J. W. Alexander, "Topological invariants of knots and links", Trans. Amer. Math. Soc. 30 (1928), 275–306. https://doi.org/10.1090/S0002-9947-1928-1501429-1 [slides 15]
+- R. H. Fox, "Free differential calculus. I: Derivation in the free group ring", Ann. of Math. 57 (1953), 547–560. https://doi.org/10.2307/1969736 [slides 15]
+- M. Khovanov, "A categorification of the Jones polynomial", Duke Math. J. 101 (2000), 359–426. https://doi.org/10.1215/S0012-7094-00-10131-7 (arXiv: https://arxiv.org/abs/math/9908171) [slides 8, 9]
+- D. Bar-Natan, "On Khovanov's categorification of the Jones polynomial", Algebr. Geom. Topol. 2 (2002), 337–370. https://doi.org/10.2140/agt.2002.2.337 (arXiv: https://arxiv.org/abs/math/0201043) [slides 8, 9]
+- J. Rasmussen, "Khovanov homology and the slice genus", Invent. Math. 182 (2010), 419–447. https://doi.org/10.1007/s00222-010-0275-6 (arXiv: https://arxiv.org/abs/math/0402131) [slides 10]
+- P. B. Kronheimer, T. S. Mrowka, "Khovanov homology is an unknot-detector", Publ. Math. IHÉS 113 (2011), 97–208. https://doi.org/10.1007/s10240-010-0030-y (arXiv: https://arxiv.org/abs/1005.4346) [slides 8]
+- D. Bar-Natan, S. Morrison et al., "The Knot Atlas: the Rolfsen knot table (the planar-diagram codes and Jones polynomials used here)", katlas.org. https://katlas.org/wiki/The_Rolfsen_Knot_Table [slides 8, 15]
+
+### Four-manifolds, gauge theory and knot surgery
+- M. H. Freedman, "The topology of four-dimensional manifolds", J. Differential Geom. 17 (1982), 357–453. https://doi.org/10.4310/jdg/1214437136 [slides 5, 7]
+- S. K. Donaldson, "An application of gauge theory to four-dimensional topology", J. Differential Geom. 18 (1983), 279–315. https://doi.org/10.4310/jdg/1214437665 [slides 7]
+- E. Witten, "Monopoles and four-manifolds", Math. Res. Lett. 1 (1994), 769–796. https://arxiv.org/abs/hep-th/9411102 [slides 15]
+- R. Fintushel, R. J. Stern, "Knots, links, and 4-manifolds", Invent. Math. 134 (1998), 363–400. https://doi.org/10.1007/s002220050268 (arXiv: https://arxiv.org/abs/dg-ga/9612014) [slides 15]
+- S. Morrison, K. Walker, P. Wedrich, "Invariants of 4-manifolds from Khovanov–Rozansky link homology", Geom. Topol. 26 (2022), 3367–3420. https://doi.org/10.2140/gt.2022.26.3367 (arXiv: https://arxiv.org/abs/1907.12194) [slides 8, 10]
+- C. Manolescu, I. Neithalath, "Skein lasagna modules for 2-handlebodies", J. Reine Angew. Math. 788 (2022), 37–76. https://doi.org/10.1515/crelle-2022-0021 [slides 16]
+- Q. Ren, M. Willis, "Khovanov homology and exotic 4-manifolds", arXiv:2402.10452 (2024; to appear in Ann. of Math.). https://arxiv.org/abs/2402.10452 [slides 8, 16]
+- C. Manolescu, "From knots to four-manifolds", Proc. ICM 2026, vol. 2, 154–179. https://doi.org/10.1137/25M1806703 [slides 16]
+- R. İ. Baykur, R. C. Kirby, D. Ruberman (eds.), "K3: a new problem list in low-dimensional topology", Math. Surveys Monogr. 295, AMS (2026). https://doi.org/10.1090/surv/295 [slides 16]
+
+### Candidate exotic 4-spheres, and how they fell
+- H. Gluck, "The embedding of two-spheres in the four-sphere", Trans. Amer. Math. Soc. 104 (1962), 308–333. https://doi.org/10.1090/S0002-9947-1962-0146807-0 [slides 16]
+- S. Cappell, J. Shaneson, "Some new four-manifolds", Ann. of Math. 104 (1976), 61–72. https://doi.org/10.2307/1971056 [slides 16]
+- S. Akbulut, "Cappell–Shaneson homotopy spheres are standard", Ann. of Math. 171 (2010), 2171–2175. https://doi.org/10.4007/annals.2010.171.2171 (arXiv: https://arxiv.org/abs/0907.0136) [slides 16]
+- R. E. Gompf, "More Cappell–Shaneson spheres are standard", Algebr. Geom. Topol. 10 (2010), 1665–1681. https://doi.org/10.2140/agt.2010.10.1665 (arXiv: https://arxiv.org/abs/0908.1914) [slides 16]
+- M. H. Freedman, R. E. Gompf, S. Morrison, K. Walker, "Man and machine thinking about the smooth 4-dimensional Poincaré conjecture", Quantum Topol. 1 (2010), 171–208. https://doi.org/10.4171/QT/5 [slides 16]
+- J. C. Cha, M. H. Kim, "Calegari's homotopy 4-spheres from fibered knots are standard", arXiv:2411.10051 (2024). https://arxiv.org/abs/2411.10051 [slides 16]
+
+### The December 2026 claim (model-written, not peer reviewed)
+- OpenAI, "Exotic four-spheres detected by Khovanov homology", openai/math, 4 Dec 2026. https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf [slides 11, 12, 13, 14, 16]
+- OpenAI, "Gluing, sweep operators and skein width in dimension four", openai/math, 4 Dec 2026. https://github.com/openai/math/blob/main/preprints/Gluing-sweep-operators-and-skein-width-in-dimension-four-December-4-2026/paper.pdf [slides 13, 16]
+- OpenAI, "A smoothly knotted two-sphere with infinite cyclic knot group", openai/math, 4 Dec 2026. https://github.com/openai/math/blob/main/preprints/A-smoothly-knotted-two-sphere-with-infinite-cyclic-knot-group-December-4-2026/paper.pdf [slides 16]
+- OpenAI, "Polynomial monopole degrees and infinitely many exotic four-spheres", openai/math, 4 Dec 2026. https://github.com/openai/math/blob/main/preprints/Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026/paper.pdf [slides 16]
+- OpenAI, "The exact Yamabe invariant of an exotic four-sphere", openai/math, 4 Dec 2026. https://github.com/openai/math/blob/main/preprints/The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026/paper.pdf [slides 16]
+- OpenAI, "The connected-sum monoid of smooth homotopy four-spheres", openai/math, 4 Dec 2026. https://github.com/openai/math/blob/main/preprints/The-connected-sum-monoid-of-smooth-homotopy-four-spheres-December-4-2026/paper.pdf [slides 16]
+- OpenAI, "Scope note for the Lean statement ¬ SmoothConjectureFor 4 (family 381)", openai/math, 4 Dec 2026. https://github.com/openai/math/blob/main/lean/docs/381.md [slides 16]
