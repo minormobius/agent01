@@ -24,9 +24,20 @@ p { line-height: 1.6; color: #c9c3b8; max-width: 760px; } p b { color: var(--tex
 svg { width: 100%; height: auto; display: block; border: 1px solid var(--border); border-radius: 10px; background: #0b0d13; }
 table { border-collapse: collapse; font: 13px var(--mono); margin: 8px 0; } td, th { padding: 4px 14px 4px 0; text-align: left; color: #c9c3b8; } th { color: var(--dim); font-weight: 600; } td.bar { width: 260px; } td.bar i { display: inline-block; height: 10px; background: var(--rose); border-radius: 2px; vertical-align: middle; }
 .note { border-left: 3px solid var(--gold); padding: 2px 0 2px 12px; color: var(--dim); font-size: 14px; }
-#view { width: 100%; height: min(68vh, 620px); display: block; border: 1px solid var(--border); border-radius: 10px; background: #0b0d13; touch-action: none; cursor: grab; }
-.legend { display: flex; align-items: center; gap: 10px; font: 12px var(--mono); color: var(--dim); margin: 8px 0; } .legend i { display: block; width: 180px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, rgb(41,143,255), rgb(214,209,199), rgb(255,84,61)); }
-#gone { color: var(--gold); font: 12px var(--mono); min-height: 1.4em; }
+#stage { position: relative; }
+#view { width: 100%; height: min(72vh, 680px); display: block; border: 1px solid var(--border); border-radius: 10px; background: #0b0d13; touch-action: none; cursor: grab; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font: 12px var(--mono); color: var(--dim); margin: 8px 0; } .legend i { display: block; width: 180px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, rgb(41,143,255), rgb(214,209,199), rgb(255,84,61)); }
+#gone { color: var(--gold); } .read { font: 12px var(--mono); color: var(--dim); margin: 4px 0; } .read b { color: var(--text); font-weight: 600; }
+button { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; font: 600 12px var(--mono); padding: 6px 10px; cursor: pointer; touch-action: manipulation; }
+/* CAD⁴'s pad and lever */
+.pad { position: absolute; left: 14px; bottom: 16px; width: 96px; height: 96px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.28); background: rgba(7, 8, 12, 0.35); touch-action: none; cursor: grab; }
+.pad.live, .lever.live { border-color: rgba(255, 210, 122, 0.75); }
+#twistKnob { position: absolute; left: 50%; top: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; background: rgba(255, 255, 255, 0.35); pointer-events: none; }
+.pad span { position: absolute; left: -10px; right: -10px; top: -17px; text-align: center; font: 10px var(--mono); color: var(--dim); pointer-events: none; }
+.lever { position: absolute; right: 14px; bottom: 26px; width: 42px; height: 112px; border-radius: 21px; border: 2px solid rgba(255, 255, 255, 0.28); background: linear-gradient(rgba(56, 242, 224, 0.18), rgba(7, 8, 12, 0.3) 50%, rgba(255, 102, 184, 0.18)); touch-action: none; cursor: ns-resize; }
+#anaKnob { position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; background: rgba(255, 255, 255, 0.35); pointer-events: none; }
+.lever b, .lever i { position: absolute; left: 0; right: 0; text-align: center; font: 600 10px var(--mono); font-style: normal; pointer-events: none; }
+.lever b { top: -15px; color: #38f2e0; } .lever i { bottom: -15px; color: #ff66b8; }
 </style>
 </head>
 <body>
@@ -34,35 +45,34 @@ table { border-collapse: collapse; font: 13px var(--mono); margin: 8px 0; } td, 
 <main>
   <p class="note" id="status">Loading a computed flow (4 MB)…</p>
   <div class="ctl">
-    <label>look at <select id="mode"><option value="along">a slice along the stream (x, y, z)</option><option value="across">a volume across the stream (y, z, w)</option></select></label>
-    <label><span id="cutname">slice at w =</span> <input type="range" id="cut" min="0" max="5" step="0.05" value="0" /><span class="v" id="cutv">0</span></label>
-  </div>
-  <div class="ctl">
-    <label><input type="checkbox" id="lines" checked /> streamlines</label>
+    <button type="button" id="presetAlong">⊞ along the stream (x, y, z)</button>
+    <button type="button" id="presetAcross">⊞ across the stream (y, z, w)</button>
+    <label><input type="checkbox" id="lines" checked /> flow lines</label>
     <label><input type="checkbox" id="skin" checked /> pressure on the wing</label>
     <label><input type="checkbox" id="sheet" /> pressure on a plane</label>
-    <label id="sheetzwrap">plane at z = <input type="range" id="sheetz" min="-5" max="5" step="0.1" value="0" /><span class="v" id="sheetzv">0</span></label>
     <label><input type="checkbox" id="spin" /> turn</label>
   </div>
-  <canvas id="view"></canvas>
-  <div class="legend"><span>suction</span><i></i><span>pressure</span><span style="margin-left:14px">saturates at a pressure coefficient of ±0.6</span></div>
-  <div id="gone"></div>
+  <div id="stage">
+    <canvas id="view" aria-label="Your three-dimensional slice of the four-dimensional flow"></canvas>
+    <div id="twist" class="pad" aria-label="twist your slice into the direction you cannot see"><div id="twistKnob"></div><span>twist the slice</span></div>
+    <div id="ana" class="lever" aria-label="move your slice ana and kata"><div id="anaKnob"></div><b>ana</b><i>kata</i></div>
+  </div>
+  <div class="read"><b id="slice"></b></div>
+  <div class="read"><span id="stream"></span> · <span id="res"></span> <span id="gone"></span></div>
+  <div class="legend"><span>suction</span><i></i><span>pressure</span><span>saturates at a pressure coefficient of ±0.6</span></div>
 
-  <div id="what-along">
-    <h2>What this is <em>the section diagram, one dimension up</em></h2>
-    <p>The textbook picture of a wing is its cross-section with streamlines drawn over it. A wing in four dimensions is a sheet with a chord along the stream and a <b>span of two dimensions</b>, here a disc. Cut the four-dimensional flow with the slice w = 0 and you get this: three dimensions, in which the round wing appears as a strip as wide as its diameter. On this slice the flow has no part pointing out of it, so <b>these are real streamlines</b>: fluid that starts in the slice stays in it. Gold lines start just above the wing, blue just below.</p>
-    <p><b>Move the slice</b> off centre and the strip narrows, because the slice now crosses the disc along a shorter chord of it; past the rim it misses the wing altogether, and you see only the air going round. Off centre the fluid does leave the slice, sideways in the direction you cannot see (inward over the top of the wing, outward beneath it); lines fade as they do.</p>
-    <p><b>Pressure on a plane</b> lays the familiar section picture into the slice: suction over the top, pressure beneath, at whatever span position you put the plane.</p>
-  </div>
-  <div id="what-across" style="display:none">
-    <h2>What this is <em>the wake, seen end on</em></h2>
-    <p>Stand in the stream and look at one station: everything at a single distance x behind the leading edge. In four dimensions that is a three-dimensional volume. Where it cuts the wing, the wing is a thin round plate. Behind the wing there is only what it left.</p>
-    <p>The lines are the flow <b>across</b> the stream in this volume: down through the middle where the wing pushed the air, up and round outside the rim. An aeroplane of ours leaves two trailing vortices, one from each tip. A round wing in four dimensions has one rim and no tips, and what it leaves is this: a <b>ring</b>, the same in every direction of the span. The cost of lift is the energy in this motion, which is why the wing's drag due to lift is the added mass of a disc (<a href="../">the law</a>).</p>
-    <p>These are <b>not paths fluid takes</b>. The fluid is passing through this volume at about the speed of the stream, and the motion drawn is a tenth of that or less. Slide the station back and the ring weakens as viscosity spreads it, quickly at this Reynolds number. The grey circle marks where the rim was.</p>
-  </div>
+  <h2>Handling it <em>the same tools as CAD⁴</em></h2>
+  <p>You are looking at a three-dimensional slice of a four-dimensional flow. <b>Drag</b> to look round it. <b>Two fingers</b> drag to pan and pinch to zoom (with a mouse: the wheel zooms, shift-drag or the right button pans). The <b>lever</b> moves the slice ana and kata, along the one direction you cannot see. The <b>pad</b> twists the slice into that direction, so you can turn continuously from one view to another; the line under the picture says which direction is hidden. Arrow keys twist, Q and E move.</p>
+  <p><b>The lines refit to the window.</b> Zoom in and they are redrawn closer together and in finer steps for the region you are looking at, down to the resolution of the computed field (about 0.03 chords at the section). Zoom in at the leading edge, or at the rim.</p>
+
+  <h2>What the lines are</h2>
+  <p>They follow the part of the fluid's velocity that lies in your slice. Gold lines start above the wing's plane, blue below.</p>
+  <p><b>Along the stream</b> (the first button) is the textbook section diagram one dimension up. The slice w = 0 cuts the round wing through its middle, where it appears as a strip as wide as its diameter. On that slice the flow has no part pointing out of it, so the lines are <b>real streamlines</b>. Move the slice with the lever and the strip narrows, because the slice now crosses the disc along a shorter chord of it; past the rim it misses the wing. Off centre the fluid does leave the slice (inward over the top of the wing, outward beneath it), and the lines are then only the in-slice part of its motion.</p>
+  <p><b>Across the stream</b> (the second button) hides the stream itself: the slice is everything at one distance x behind the leading edge, and the lever moves that station. Where it cuts the wing, the wing is a thin round plate. Behind the wing there is only what it left: air going down through the middle and up and round outside the rim. An aeroplane of ours leaves two trailing vortices, one from each tip. A round wing in four dimensions has one rim and no tips, and what it leaves is a <b>ring</b>, the same in every direction of the span. The cost of lift is the energy in this motion, which is why the wing's drag due to lift is the added mass of a disc (<a href="../">the law</a>). These lines are <b>not paths fluid takes</b>: the fluid passes through this slice at about the speed of the stream, and the motion drawn is a tenth of that or less.</p>
+  <p><b>Pressure on a plane</b> lays a sheet of pressure through the centre of your window. Along the stream that is the familiar picture: suction over the top, pressure beneath.</p>
 
   <h2>Where it comes from</h2>
-  <p>One steady solution of the Navier–Stokes equations for the whole round wing, by finite elements on about 140 thousand tetrahedra, run on GitHub's runners (<code>disc4.py</code>, run <code>disc-1</code>; sampled by <code>field4.py</code>). The flow is unchanged by rotation in the span plane, which is what lets three coordinates hold a four-dimensional field, and is also an assumption: nobody has checked that this steady flow is stable to disturbances without that symmetry. The solver agrees with a separate plane computation of the section to about 1% (<a href="../../papers/w2/paper.html">the write-up</a>, section 6). Not audited.</p>
+  <p>One steady solution of the Navier–Stokes equations for the whole round wing, by finite elements on about 140 thousand tetrahedra, run on GitHub's runners (<code>disc4.py</code>, run <code>disc-1</code>; sampled by <code>field4.py</code> onto a grid, between whose points the page interpolates). The flow is unchanged by rotation in the span plane, which is what lets three coordinates hold a four-dimensional field, and is also an assumption: nobody has checked that this steady flow is stable to disturbances without that symmetry. The solver agrees with a separate plane computation of the section to about 1% (<a href="../../papers/w2/paper.html">the write-up</a>, section 6). Not audited.</p>
 </main>
 <script type="module" src="../js/flow.js"></script>
 </body>

@@ -151,11 +151,22 @@ had guessed. What it is has no derivation yet. The a/c = 8 state takes ~15 min.
 `python field4.py <state.npz>` samples a `disc4.py` state for the browser: ux, us, uy and p on a stretched grid in
 (x, s, y) (127 × 91 × 53, fine at the section and the rim), and p on the skin (64 round the section × 49 radii), as
 Int16 in `data/field-<tag>.bin` with the axes in `.json`. It interpolates linearly in the mesh's own tetrahedra from
-the vertex values (its own point location: 6 s, where skfem's `probes` would take hours here). The page slices the
-four-dimensional field two ways: **w = w0**, drawn in (x, y, z), where the round wing is a strip and, on w = 0,
-streamlines are true ones; and **x = x0**, drawn in (y, z, w), where the flow across the stream is a ring round the
-rim (field lines of the cross-flow, not particle paths; the page says so). `test/flow.selftest.mjs` checks the field
-in node: the skin's pressure alone integrates to a lift coefficient of 0.402 against the run's 0.382.
+the vertex values (its own point location: 6 s, where skfem's `probes` would take hours here).
+
+The page handles the slice with **CAD⁴'s tools**: a frame of four orthonormal directions (three seen, one not) and an
+offset along the unseen one; the pad twists the frame, the lever moves the offset, two buttons square it up along
+the stream (x, y, z; the round wing is a strip, and on w = 0 the lines are true streamlines) or across it (y, z, w;
+the cross-flow is a ring round the rim). Drag orbits, two fingers pan and pinch, the wheel zooms. In `js/flow.js`:
+
+- `sliceLine` follows the **in-slice part** of the velocity (the page says when that is not a path fluid takes);
+- `wingInSlice` finds the wing in any slice by marching tetrahedra over the skin's own parameters (theta round the
+  section × the span disc), on which the slice is one linear equation;
+- `resolution(extent)` ties the seed lattice (a power of two, about a quarter of the window's half-height) and the
+  step to the window, so zooming in redraws the lines closer and finer, down to a step of 0.012.
+
+`test/flow.selftest.mjs` (15 checks, node only) covers the field (the skin's pressure alone integrates to a lift
+coefficient of 0.402 against the run's 0.382), the strip's width at w = 0 and w = 3, the plate, a twisted slice, and
+the refit.
 
 ## `js/law.js`: the law, for a flight model
 
