@@ -58,7 +58,8 @@ export function runDeck(cfg) {
 
   // ---------------------------------------------------------- the deck ---
   const stage = $('stage'), sheet = $('sheet'), sbody = $('sbody');
-  let live = null, full = false;
+  let live = null, full = false, mini = false; // mini: the sheet tucked away to its handle, the widget gets the screen
+  const MINI = 26; // the drag's floor
   $('bars').innerHTML = SLIDES.map((_, i) => `<i data-i="${i}"></i>`).join('');
   $('bars').querySelectorAll('i').forEach((b) => b.onclick = () => go(+b.dataset.i));
   $('toc').innerHTML = SLIDES.map((s, i) => `<li data-i="${i}">${esc(s.t)}</li>`).join('');
@@ -68,13 +69,22 @@ export function runDeck(cfg) {
 
   function setPeek() {
     if (full) return;
+    if (mini) { sheet.scrollTop = 0; const h = $('handle').offsetHeight + (sheet.querySelector('.nav')?.offsetHeight || 0) + 2; sheet.style.height = h + 'px'; document.documentElement.style.setProperty('--peek', h + 'px'); return; }
     // peek height = the sheet's content, capped (law 6)
     sheet.style.height = 'auto';
     const h = Math.min(sheet.scrollHeight, $('device').clientHeight * 0.46);
     sheet.style.height = h + 'px';
     document.documentElement.style.setProperty('--peek', h + 'px');
   }
+  // after the sheet moves, let the widget redraw at its new size (the height transition is 0.28 s)
+  const settle = () => { live?.resize?.(); setTimeout(() => live?.resize?.(), 320); };
+  function setMini(on) {
+    mini = on; if (on && full) setFull(false);
+    sheet.classList.toggle('mini', on); stage.classList.toggle('max', on);
+    setPeek(); settle();
+  }
   function setFull(on) {
+    if (on && mini) { mini = false; sheet.classList.remove('mini'); stage.classList.remove('max'); settle(); }
     full = on;
     sheet.classList.toggle('full', on);
     stage.classList.toggle('dim', on);
@@ -132,13 +142,17 @@ export function runDeck(cfg) {
     const move = (e) => {
       if (y0 === null) return; const p = e.touches ? e.touches[0] : e;
       const dy = p.clientY - y0, dx = p.clientX - x0;
-      if (Math.abs(dy) > 6 && Math.abs(dy) > Math.abs(dx)) { moved = true; sheet.style.height = Math.max(80, Math.min($('device').clientHeight * 0.9, h0 - dy)) + 'px'; }
+      if (Math.abs(dy) > 6 && Math.abs(dy) > Math.abs(dx)) { moved = true; sheet.style.height = Math.max(MINI, Math.min($('device').clientHeight * 0.9, h0 - dy)) + 'px'; }
     };
     const end = (e) => {
       if (y0 === null) return; const p = e.changedTouches ? e.changedTouches[0] : e;
       const dy = p.clientY - y0, dx = p.clientX - x0; sheet.style.transition = '';
       if (!moved && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(S.i + (dx < 0 ? 1 : -1));
-      else if (moved) setFull(dy < -40 ? true : dy > 40 ? false : full);
+      else if (moved) {
+        if (dy < -40) { if (mini) { setMini(false); if (dy < -200) setFull(true); } else setFull(true); }
+        else if (dy > 40) { if (full) { setFull(false); if (dy > 260) setMini(true); } else setMini(true); }
+        else if (full) setFull(true); else setPeek();
+      } else if (mini) setMini(false);
       else setFull(!full);
       y0 = null;
     };

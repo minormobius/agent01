@@ -644,6 +644,14 @@ chatbot. The Riemann deck was the first; the shell was pulled out of it on
   `ctx.state` and `ctx.save()`. The last two are for state a slide must
   keep, like the quiz's answers. Import `$`, `esc`, `knob` and `W` from
   `deck.js`, and the chart parts from `kit.js`.
+- **The sheet has three positions**: peek (default, law 6), full notes (drag
+  up), and tucked (drag down past the peek, added 2026-12-06 when the owner
+  wanted the geometry full screen). Tucked leaves the handle and the nav row;
+  `--peek` follows it, so `.w` grows, and `.stage.max` lets `.fig.tube` and
+  `.plot` take the freed height. A tap or an upward drag brings the peek back. It
+  is in memory only (not localStorage), so a reload always starts with the text,
+  and it carries across page turns. The widget's `resize` hook runs after the
+  move, so canvases must size themselves on every draw (`turnable` does).
 - **Charts go in `.plot`, diagrams in `.fig`.** Law 3's cursor and the browser
   test apply to every `.w .plot svg` and canvas. A geometric picture that isn't
   data (a sphere slice, a projection) lives in `.fig` and needs no cursor.
