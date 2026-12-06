@@ -63,11 +63,24 @@ export function turnable(canvas, opts = {}) {
     const bg = backdrop(canvas), fg = css('--fg'), accent = css('--accent');
     g.clearRect(0, 0, w, h);
     const segs = [];
-    items.forEach((it, k) => { const P = it.pts, M = P.length, n = it.open ? M - 1 : M; for (let i = 0; i < n; i++) segs.push([(P[i][2] + P[(i + 1) % M][2]) / 2, k, i]); });
+    items.forEach((it, k) => {
+      if (it.tris) { it.tris.forEach((t, i) => segs.push([(t[0][2] + t[1][2] + t[2][2]) / 3, k, i])); return; }
+      const P = it.pts, M = P.length, n = it.open ? M - 1 : M; for (let i = 0; i < n; i++) segs.push([(P[i][2] + P[(i + 1) % M][2]) / 2, k, i]);
+    });
     segs.sort((p, q) => p[0] - q[0]);
     g.lineJoin = 'round';
     for (const [z, k, i] of segs) {
-      const it = items[k], P = it.pts, M = P.length, W = (it.width || 0.055) * scale;
+      const it = items[k];
+      if (it.tris) { // a lit triangle, both sides, light from the viewer's upper left
+        const [p, q, r] = it.tris[i], u = q.map((v, m) => v - p[m]), v = r.map((x, m) => x - p[m]);
+        const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], L = Math.hypot(...n) || 1;
+        const lit = Math.abs((-0.35 * n[0] + 0.45 * n[1] + 0.82 * n[2]) / L);
+        const A = toScreen(p), B = toScreen(q), C = toScreen(r), c = mix(it.color || accent, bg, 0.55 - 0.5 * lit);
+        g.globalAlpha = it.alpha ?? 1; g.fillStyle = c; g.strokeStyle = c; g.lineWidth = 0.6;
+        g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B[0], B[1]); g.lineTo(C[0], C[1]); g.closePath(); g.fill(); g.stroke();
+        g.globalAlpha = 1; continue;
+      }
+      const P = it.pts, M = P.length, W = (it.width || 0.055) * scale;
       const c = typeof it.color === 'function' ? it.color(i) : it.color || accent;
       const a = toScreen(P[i]), b = toScreen(P[(i + 1) % M]);
       const depth = Math.max(0, Math.min(1, (1 - z) / 2)); // 0 near, 1 far

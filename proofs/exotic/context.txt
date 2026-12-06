@@ -59,7 +59,7 @@ A closed n-manifold is a space that looks like ordinary n-dimensional space near
 ## Dimension by dimension
 Curves and surfaces were classified in the nineteenth century, so dimensions 1 and 2 are classical. Smale proved the topological version for n ≥ 5 in 1961, and Freedman proved it for n = 4 in 1982 (both won Fields Medals). Dimension 3, Poincaré's original question, was the last: Perelman proved it in 2003 using Hamilton's Ricci flow, and he declined both the Fields Medal and the Clay Millennium Prize. In dimensions up to 3 every topological manifold has exactly one smooth structure (Moise), so the smooth version comes for free there.
 ## The smooth version fails wherever Θₙ has more than one element
-From dimension 5 up, the smooth version is true exactly when the group Θₙ of smooth homotopy n-spheres has one element. Milnor's exotic 7-spheres (1956) were the first failure. The chart reads Θₙ from the table on the next slide: true in dimensions 5, 6 and 12 of those shown, false in the others. Dimension 4 is the exception: Freedman's theorem settles the topological question, but no one has found a smooth homotopy 4-sphere that isn't S⁴, nor proved that none exists. That is the smooth four-dimensional Poincaré conjecture, and the December 2026 papers (slide 13) claim it is false.
+From dimension 5 up, the smooth version is true exactly when the group Θₙ of smooth homotopy n-spheres has one element. Milnor's exotic 7-spheres (1956) were the first failure. The chart reads Θₙ from the table on the next slide: true in dimensions 5, 6 and 12 of those shown, false in the others. Dimension 4 is the exception: Freedman's theorem settles the topological question, but no one has found a smooth homotopy 4-sphere that isn't S⁴, nor proved that none exists. That is the smooth four-dimensional Poincaré conjecture, and the December 2026 papers (slide 14) claim it is false.
 
 ### Slide 6: Exotic spheres exist: Milnor's 28 seven-spheres  (chapter: smooth)
 Caption: In 1956 Milnor found smooth 7-spheres that are not the standard one. Kervaire and Milnor counted them: 28. Each dimension has its own count, and dimension 4 was the open case.
@@ -121,7 +121,19 @@ Counting dimensions says why. Two curves in 4-space generically miss (1 + 1 − 
 ## Rasmussen's invariant: Khovanov homology bounds surfaces in the 4-ball
 A knot in our space bounds surfaces in the 4-ball beneath it. Rasmussen (2010) extracted from Khovanov homology a number, s, that bounds the genus of any such smooth surface, which gave a combinatorial proof of Milnor's conjecture on torus knots, before then provable only by gauge theory. Freedman, Gompf, Morrison and Walker (2010) proposed hunting exotic 4-spheres this way: a knot that bounds a smooth disc in a homotopy 4-ball but not in the standard one would expose it. The 2026 Khovanov route uses the 4-manifold extension, skein lasagna modules (slide 8).
 
-### Slide 11: The recipe's core: a four-holed disc carried round a pair of pants  (chapter: 2026)
+### Slide 11: The recipe in two and three dimensions: caps glued onto a core make a sphere  (chapter: 2026)
+Caption: The 2026 spheres are built by gluing caps onto a strange core. The same move works one and two dimensions down, where it can be drawn exactly: watch a strange surface with holes become a round sphere, then a solid doughnut become the 3-sphere.
+Prediction asked: Cap a solid doughnut by gluing along a curve that winds twice the long way round. Is the result the 3-sphere? Options: yes / no. Answer: no. No. A loop that runs once round the doughnut can no longer be shrunk away, only its double can: π₁ = ℤ/2, and the space is ℝP³. Only a cap that winds once gives the sphere. The 4D recipe's cap sliders are this same choice, times a torus.
+Task: Play both acts to the end, and in the second try a cap that winds twice.
+Notes:
+## Act 1: a surface
+The core is a pair of pants: a sphere with three holes, here in a squashed, twisted shape. Three discs glue onto its three boundary circles. Gluing changes nothing about what the space is if you then let it relax: the result is the 2-sphere. Nothing in the final round sphere remembers where the seams were; that is what it means for the recipe and the sphere to be the same space.
+## Act 2: a 3-space
+The core is a solid doughnut. Its boundary is a torus, and a cap (another solid doughnut) glues onto it so that the cap's disc fills a chosen curve on the torus: the curve winds d times the long way round and once the short way. If d = 1, the result is the 3-sphere, and the animation shows it: by stereographic projection (slide 3), S³ is all of space plus one point at infinity, and it is filled by nested tori. The ones inside the drawn torus make up the core; the ones outside, closing up through the vertical axis and the point at infinity, make up the cap. If d = 0 the cap fills only the short way round, the loop the long way survives, and the result is S² × S¹. If d = 2 only twice that loop dies (π₁ = ℤ/2, ℝP³); in general d gives the lens space L(d, 1) with π₁ = ℤ/d.
+## Act 3 is the paper's, and can't be drawn the same way
+In the 4D recipe each cap is T² × D², glued onto a boundary piece T² × S¹: act 2's move with a whole torus attached to every point (the paper draws its caps exactly this way, "with the torus factor suppressed"). Its four caps each wind d_j times, and π₁ = ℤ/d₀ * ℤ/d₁ * ℤ/d₂ * ℤ/d₃, which is act 2's answer four times over. With every d_j = 1 the result passes every test for S⁴, and Freedman's theorem says it can then be deformed continuously onto the round S⁴, just as acts 1 and 2 relax. The claim is that for the paper's knots this relaxing can never be made smooth. Acts 1 and 2 can't show that part, because in dimensions up to three every such space has only one smooth structure.
+
+### Slide 12: The recipe's core: a four-holed disc carried round a pair of pants  (chapter: 2026)
 Caption: The first 2026 paper builds its spheres from pieces. The core is four-dimensional because it is two-dimensional twice over: over each point of a pair of pants sits a disc with three holes, and going round a loop of the pants braids the holes.
 Prediction asked: Going once round loop B swaps holes p and q with a half-twist. Going round twice puts them… Options: back where they started, untwisted / back where they started, twisted once round each other. Answer: back where they started, twisted once round each other. Twisted. Two half-twists make a full twist: each hole is home, but their paths are wound round each other once, and that winding is part of the shape. Try loop C, which is exactly one full twist.
 Task: Go once round each of the three loops, B, C and A.
@@ -133,7 +145,7 @@ The paper (openai/math, "Exotic four-spheres detected by Khovanov homology", the
 ## From this core to the boundary seams
 The core's boundary breaks into eight pieces the paper calls seams: the tubes of the holes (seams 0, 1, 2), the pieces over the three loops (3 to 7), with one corner filled in by a solid torus. Each seam is a circle bundle over a surface, and the seams meet along eleven tori. The next slide glues bars onto pairs of seams and caps the result.
 
-### Slide 12: Closing the recipe: knot bars and caps make a homotopy 4-sphere  (chapter: 2026)
+### Slide 13: Closing the recipe: knot bars and caps make a homotopy 4-sphere  (chapter: 2026)
 Caption: Four bars are glued onto pairs of the core's eight boundary pieces, and two of them are made from knots you choose. What is left of the boundary is four tori times circles, each closed by a cap; the paper proves the result passes every sphere test exactly when each cap wraps its circle once.
 Prediction asked: Swap the trefoil for a figure-eight in one knot bar. Does the result still pass every test for being a 4-sphere? Options: yes, for any knots / only for some knots. Answer: yes, for any knots. For any knots: the paper's proposition computes π₁ = ℤ/d₀ * ℤ/d₁ * ℤ/d₂ * ℤ/d₃ whatever the knots are, so with every cap set to 1 each X(K₀, K₁) is a homotopy 4-sphere. The knots decide which smooth structure you get, and the claim is that some choices are exotic.
 Task: Set a cap to anything but 1 and watch the sphere break, then set every cap back to 1.
@@ -145,7 +157,7 @@ Take a knot K, thicken it to a tube, and run two parallel strands inside the tub
 ## Which choices are claimed to be exotic
 The paper's headline spheres X_i put satellite knots K(p) in both knot bars, for pairs of primes p chosen in its Proposition "prime selection". K(p) is made from an unknotted four-plat whose crossing circle is replaced by the exterior of the (2, p) torus knot (5₁ in the picker is the (2, 5) torus knot, the companion of K(5); K(5) itself is not drawn here). For those spheres it claims a torus whose parallel copies are independent in the skein lasagna module, which cannot happen in standard S⁴. For the knots in this picker the paper claims nothing either way. This page computes the fundamental group from the paper's formula and draws the pieces; it does not compute the skein lasagna invariant, and nothing here checks the claim.
 
-### Slide 13: The December 2026 claim: exotic four-spheres  (chapter: 2026)
+### Slide 14: The December 2026 claim: exotic four-spheres  (chapter: 2026)
 Caption: On 4 December 2026 the openai/math release added six model-written papers claiming that the smooth four-dimensional Poincaré conjecture is false, by two independent routes, with a Lean proof of the headline statement.
 Task: Pull the sheet up and read what is claimed, and what would settle it.
 Notes:
@@ -158,7 +170,7 @@ The release's Comparator challenge, adapted from the Formal Conjectures project 
 ## Unverified
 The papers are model-written and not peer-reviewed, and this site did not run the Lean check. Candidate exotic 4-spheres have been proposed before, and several famous families were later shown to be standard: Cappell–Shaneson spheres (Akbulut 2010, Gompf 2010) and many Gluck twists. A claim here would settle a question open since the 1980s, so the bar for believing it is high. That bar is a successful Lean build with the right axioms, then human experts reading the arguments.
 
-### Slide 14: Recall quiz: eight questions  (chapter: recall)
+### Slide 15: Recall quiz: eight questions  (chapter: recall)
 Caption: Answer from memory. Each answer links back to its slide.
 Task: Answer all eight.
 Notes:

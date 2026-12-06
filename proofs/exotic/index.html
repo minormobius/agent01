@@ -6,7 +6,7 @@
 <title>exotic — spheres, and the strangeness of four dimensions</title>
 <link rel="icon" href="data:,">
 <meta name="theme-color" content="#2a78d6">
-<meta name="description" content="Hyperspheres in fourteen phone-sized slides, each a live widget: ball volumes that peak in dimension five, slicing and projecting spheres, homeomorphic versus diffeomorphic, the Poincaré conjecture in every dimension, Milnor's 28 seven-spheres, why dimension four is special, Khovanov homology computed from a knot you can turn, the cube of resolutions, and a trefoil untied through the fourth dimension, and the claimed exotic spheres' recipe, piece by piece. Then the December 2026 claim that the smooth four-dimensional Poincaré conjecture is false (family 381 of the openai/math release): what it says, and what is and isn't checked.">
+<meta name="description" content="Hyperspheres in fifteen phone-sized slides, each a live widget: ball volumes that peak in dimension five, slicing and projecting spheres, homeomorphic versus diffeomorphic, the Poincaré conjecture in every dimension, Milnor's 28 seven-spheres, why dimension four is special, Khovanov homology computed from a knot you can turn, the cube of resolutions, and a trefoil untied through the fourth dimension, and the claimed exotic spheres' recipe, rehearsed in two and three dimensions and then assembled piece by piece. Then the December 2026 claim that the smooth four-dimensional Poincaré conjecture is false (family 381 of the openai/math release): what it says, and what is and isn't checked.">
 <link rel="stylesheet" href="../deck/deck.css">
 <style>
 .fig { flex: 0 0 auto; height: 34%; padding: 0 0.6rem; }
@@ -32,6 +32,7 @@ import { css, frame, path, axes, cursor, noSelect } from '../deck/kit.js';
 import * as K from './knot3d.js';
 import { turnable, drawResolution, mixCss } from './tube.js';
 import * as R from './recipe.js';
+import * as A from './assembly.js';
 const TAU = 2 * Math.PI;
 import { runDeck, $, esc, knob, W } from '../deck/deck.js';
 import { LECTURE } from './lecture.js';
@@ -162,7 +163,7 @@ const SLIDES = [
   cap: 'If a closed n-dimensional space can\'t be told from the n-sphere by shrinking loops and spheres inside it (it is a "homotopy sphere"), is it the sphere? The topological version asks for a homeomorphism, the smooth version for a diffeomorphism, and the answers differ by dimension.',
   pred: { q: 'The topological version is now proved in every dimension. Is the smooth version true everywhere too?', opts: ['yes', 'no'], a: 1, why: 'No. In dimension 7 there are 28 smooth spheres that are all homeomorphic to S⁷ (next slide), so the smooth version fails there. It fails in many dimensions and holds in a few, and dimension 4 is the one nobody has settled.' },
   do: 'Find the one dimension where the smooth version is still open.',
-  notes: `<h3>The statement, piece by piece</h3><p><b>A closed n-manifold</b> is a space that looks like ordinary n-dimensional space near each of its points, is finite in extent, and has no edge: a circle (n = 1), the surface of a ball or of a doughnut (n = 2), the 3-sphere of slides 2 and 3. <b>Homotopy equivalent to Sⁿ</b> means that no test built from continuous deformation tells it apart from the sphere. For n = 3 that comes down to Poincaré's own question (1904): every loop in the space can be shrunk to a point. A doughnut's surface fails that test (a loop around the hole can't shrink), and the 2-sphere passes. <b>The conjecture</b> says that passing these tests is enough: the space <i>is</i> the sphere. In the topological version, "is" means homeomorphic (slide 4: stretchable onto it). In the smooth version, for spaces with a smooth structure, it means diffeomorphic.</p><h3>Dimension by dimension</h3><p>Curves and surfaces were classified in the nineteenth century, so dimensions 1 and 2 are classical. Smale proved the topological version for n ≥ 5 in 1961, and Freedman proved it for n = 4 in 1982 (both won Fields Medals). Dimension 3, Poincaré's original question, was the last: Perelman proved it in 2003 using Hamilton's Ricci flow, and he declined both the Fields Medal and the Clay Millennium Prize. In dimensions up to 3 every topological manifold has exactly one smooth structure (Moise), so the smooth version comes for free there.</p><h3>The smooth version fails wherever Θₙ has more than one element</h3><p>From dimension 5 up, the smooth version is true exactly when the group Θₙ of smooth homotopy n-spheres has one element. Milnor's exotic 7-spheres (1956) were the first failure. The chart reads Θₙ from the table on the next slide: true in dimensions 5, 6 and 12 of those shown, false in the others. Dimension 4 is the exception: Freedman's theorem settles the topological question, but no one has found a smooth homotopy 4-sphere that isn't S⁴, nor proved that none exists. That is the <b>smooth four-dimensional Poincaré conjecture</b>, and the December 2026 papers (slide 13) claim it is false.</p>`,
+  notes: `<h3>The statement, piece by piece</h3><p><b>A closed n-manifold</b> is a space that looks like ordinary n-dimensional space near each of its points, is finite in extent, and has no edge: a circle (n = 1), the surface of a ball or of a doughnut (n = 2), the 3-sphere of slides 2 and 3. <b>Homotopy equivalent to Sⁿ</b> means that no test built from continuous deformation tells it apart from the sphere. For n = 3 that comes down to Poincaré's own question (1904): every loop in the space can be shrunk to a point. A doughnut's surface fails that test (a loop around the hole can't shrink), and the 2-sphere passes. <b>The conjecture</b> says that passing these tests is enough: the space <i>is</i> the sphere. In the topological version, "is" means homeomorphic (slide 4: stretchable onto it). In the smooth version, for spaces with a smooth structure, it means diffeomorphic.</p><h3>Dimension by dimension</h3><p>Curves and surfaces were classified in the nineteenth century, so dimensions 1 and 2 are classical. Smale proved the topological version for n ≥ 5 in 1961, and Freedman proved it for n = 4 in 1982 (both won Fields Medals). Dimension 3, Poincaré's original question, was the last: Perelman proved it in 2003 using Hamilton's Ricci flow, and he declined both the Fields Medal and the Clay Millennium Prize. In dimensions up to 3 every topological manifold has exactly one smooth structure (Moise), so the smooth version comes for free there.</p><h3>The smooth version fails wherever Θₙ has more than one element</h3><p>From dimension 5 up, the smooth version is true exactly when the group Θₙ of smooth homotopy n-spheres has one element. Milnor's exotic 7-spheres (1956) were the first failure. The chart reads Θₙ from the table on the next slide: true in dimensions 5, 6 and 12 of those shown, false in the others. Dimension 4 is the exception: Freedman's theorem settles the topological question, but no one has found a smooth homotopy 4-sphere that isn't S⁴, nor proved that none exists. That is the <b>smooth four-dimensional Poincaré conjecture</b>, and the December 2026 papers (slide 14) claim it is false.</p>`,
   mount(el, ctx) {
     el.innerHTML = W(`<div class="ctl">${knob('kpn', 'dimension n', 1, 20, 1, 3)}</div><div class="read"><div><b id="r1"></b><span>topological</span></div><div><b id="r2"></b><span>smooth</span></div></div><div class="stmt" id="st"></div><div class="plot"><svg id="p"></svg></div>`);
     const word = (ok) => (ok === null ? 'open' : ok ? 'true' : 'false');
@@ -411,6 +412,62 @@ const SLIDES = [
   },
 },
 {
+  ch: '2026', t: 'The recipe in two and three dimensions: caps glued onto a core make a sphere',
+  cap: 'The 2026 spheres are built by gluing caps onto a strange core. The same move works one and two dimensions down, where it can be drawn exactly: watch a strange surface with holes become a round sphere, then a solid doughnut become the 3-sphere.',
+  pred: { q: 'Cap a solid doughnut by gluing along a curve that winds twice the long way round. Is the result the 3-sphere?', opts: ['yes', 'no'], a: 1, why: 'No. A loop that runs once round the doughnut can no longer be shrunk away, only its double can: π₁ = ℤ/2, and the space is ℝP³. Only a cap that winds once gives the sphere. The 4D recipe\'s cap sliders are this same choice, times a torus.' },
+  do: 'Play both acts to the end, and in the second try a cap that winds twice.',
+  notes: `<h3>Act 1: a surface</h3><p>The core is a pair of pants: a sphere with three holes, here in a squashed, twisted shape. Three discs glue onto its three boundary circles. Gluing changes nothing about what the space is if you then let it relax: the result is the 2-sphere. Nothing in the final round sphere remembers where the seams were; that is what it means for the recipe and the sphere to be the same space.</p><h3>Act 2: a 3-space</h3><p>The core is a solid doughnut. Its boundary is a torus, and a cap (another solid doughnut) glues onto it so that the cap's disc fills a chosen curve on the torus: the curve winds d times the long way round and once the short way. If d = 1, the result is the 3-sphere, and the animation shows it: by stereographic projection (slide 3), S³ is all of space plus one point at infinity, and it is filled by nested tori. The ones inside the drawn torus make up the core; the ones outside, closing up through the vertical axis and the point at infinity, make up the cap. If d = 0 the cap fills only the short way round, the loop the long way survives, and the result is S² × S¹. If d = 2 only twice that loop dies (π₁ = ℤ/2, ℝP³); in general d gives the lens space L(d, 1) with π₁ = ℤ/d.</p><h3>Act 3 is the paper's, and can't be drawn the same way</h3><p>In the 4D recipe each cap is T² × D², glued onto a boundary piece T² × S¹: act 2's move with a whole torus attached to every point (the paper draws its caps exactly this way, "with the torus factor suppressed"). Its four caps each wind d_j times, and π₁ = ℤ/d₀ * ℤ/d₁ * ℤ/d₂ * ℤ/d₃, which is act 2's answer four times over. With every d_j = 1 the result passes every test for S⁴, and Freedman's theorem says it can then be deformed continuously onto the round S⁴, just as acts 1 and 2 relax. The claim is that for the paper's knots this relaxing can never be made smooth. Acts 1 and 2 can't show that part, because in dimensions up to three every such space has only one smooth structure.</p>`,
+  mount(el, ctx) {
+    el.innerHTML = W(`<div class="ctl"><div class="kb"><button class="b" data-act="1">act 1: a surface</button><button class="b" data-act="2">act 2: a 3-space</button><button class="b" id="play">▶ play</button></div>${knob('ks', 'step', 0, 1, 0.01, 0)}<div id="dk">${knob('kcd', 'cap winds', 0, 3, 1, 1)}</div></div><div class="fig tube" style="height:48%"><canvas id="ac" aria-label="the pieces being glued; drag to turn"></canvas></div><div class="read"><div><b id="r1" class="sm"></b><span id="r1s"></span></div><div><b id="r2"></b><span>π₁</span></div></div>`);
+    let act = 1, t = 0, anim = 0;
+    const seen = ctx.state.acts || (ctx.state.acts = {});
+    const view = turnable($('ac'), { yaw: 0.6, pitch: 0.45, onTurn: () => picture(), onTurnEnd: () => picture() });
+    const V = (P) => K.view(P, view.yaw, view.pitch);
+    function picture() {
+      const items = [], col = { core: css('--accent'), cap: css('--claim'), cap1: css('--good'), cap2: css('--muted') };
+      if (act === 1) {
+        const s = A.act1(t, 30), V1 = (P) => V(P.map((q) => q.map((x) => x * 0.7)));
+        for (const p of s.pieces) items.push({ tris: p.tris.map(V1), color: p.id < 0 ? col.core : [col.cap, col.cap1, col.cap2][p.id], alpha: 0.95 });
+        for (const sm of s.seams) if (s.fade < 1) items.push({ pts: V1(sm.pts), color: sm.side === 'core' ? css('--fg') : [col.cap, col.cap1, col.cap2][sm.id], width: 0.02, alpha: 1 - s.fade, flat: true });
+        view.drawMany(items);
+        $('r1').textContent = s.stage; $('r1s').textContent = 'a pair of pants (blue) and three discs';
+        $('r2').textContent = '1';
+      } else {
+        const d = +$('kcd').value, L = A.lens(d), show = Math.min(1, t / 0.25), trace = Math.max(0, Math.min(1, (t - 0.25) / 0.3)), open = Math.max(0, (t - 0.6) / 0.4);
+        if (d === 1 && open > 0) {
+          // S³ opening out: the nested tori, core side then cap side, and the cap's core through infinity
+          const etas = [0.2, 0.45, Math.PI / 4, 0.98, 1.1].filter((e, i) => i / 4 <= open * 1.05);
+          for (const e of etas) for (const c of A.cliffordTorus(e, 9, 64)) items.push({ pts: V(c.pts), color: e <= Math.PI / 4 + 1e-9 ? col.core : col.cap, width: e === Math.PI / 4 ? 0.016 : 0.01, alpha: 0.7, flat: true });
+          items.push({ pts: V([[0, -1.05, 0, 0], [0, 1.05, 0, 0]]), color: col.cap, width: 0.03, open: true });
+          items.push({ pts: V(Array.from({ length: 72 }, (_, i) => [A.SC * Math.cos((TAU * i) / 72), 0, A.SC * Math.sin((TAU * i) / 72), 0])), color: col.core, width: 0.03 });
+        } else {
+          items.push({ tris: A.torusTris(36, 14).map(V), color: col.core, alpha: 0.55 * show });
+          if (trace > 0) items.push({ pts: V(A.capCurve(d, trace)), color: col.cap, width: 0.04, open: true });
+          if (d !== 1 && open > 0) items.push({ pts: V(Array.from({ length: 72 }, (_, i) => [A.TOR.R * Math.cos((TAU * i) / 72), 0, A.TOR.R * Math.sin((TAU * i) / 72), 0])), color: css('--bad'), width: 0.05 * (0.6 + 0.4 * Math.sin(open * 12)) });
+        }
+        view.drawMany(items);
+        $('r1').textContent = t < 0.25 ? 'the core: a solid doughnut' : t < 0.6 ? 'the cap glues along this curve' : L.sphere ? 'it is S³: nested tori fill all of space' : `it is ${L.name}: the red loop survives`;
+        $('r1s').textContent = d === 1 ? 'inside the middle torus: the core (blue); outside, through ∞: the cap (orange)' : `the cap winds ${d} time${d === 1 ? '' : 's'} the long way: ${L.name}`;
+        $('r2').textContent = L.pi1;
+      }
+    }
+    function all() {
+      $('ks').value = t; $('kso').textContent = t.toFixed(2); $('kcdo').textContent = $('kcd').value;
+      $('dk').style.visibility = act === 2 ? 'visible' : 'hidden';
+      el.querySelectorAll('[data-act]').forEach((b) => b.classList.toggle('on', +b.dataset.act === act));
+      picture();
+      if (t > 0.99) { seen[act] = true; if (act === 2 && +$('kcd').value !== 1) seen.other = true; ctx.save(); }
+      if (seen[1] && seen[2] && seen.other) ctx.done();
+    }
+    el.querySelectorAll('[data-act]').forEach((b) => b.onclick = () => { act = +b.dataset.act; t = 0; all(); });
+    $('ks').oninput = () => { t = +$('ks').value; all(); };
+    $('kcd').oninput = () => all();
+    $('play').onclick = () => { cancelAnimationFrame(anim); const cv = $('ac'), t0 = performance.now(), from = t >= 0.99 ? 0 : t; const step = (now) => { if (!cv.isConnected) return; t = Math.min(1, from + (now - t0) / 6000); all(); if (t < 1) anim = requestAnimationFrame(step); }; anim = requestAnimationFrame(step); };
+    all();
+    return { resize: all };
+  },
+},
+{
   ch: '2026', t: 'The recipe\'s core: a four-holed disc carried round a pair of pants',
   cap: 'The first 2026 paper builds its spheres from pieces. The core is four-dimensional because it is two-dimensional twice over: over each point of a pair of pants sits a disc with three holes, and going round a loop of the pants braids the holes.',
   pred: { q: 'Going once round loop B swaps holes p and q with a half-twist. Going round twice puts them…', opts: ['back where they started, untwisted', 'back where they started, twisted once round each other'], a: 1, why: 'Twisted. Two half-twists make a full twist: each hole is home, but their paths are wound round each other once, and that winding is part of the shape. Try loop C, which is exactly one full twist.' },
@@ -480,9 +537,10 @@ const SLIDES = [
   notes: `<h3>The pieces in the diagram</h3><p>The eight circles are the core's boundary seams; double rings mark the two with an order-two exceptional fiber. A line between two seams is a slot, a torus where they meet, coloured by the circuit it belongs to. The dashed arcs are the four bars, glued along pairs of seams: 03 and 12 are knot bars, 45 a handle bar (a circle times a punctured torus times an interval), 67 a cable bar. Once the bars are on, the exposed boundary falls into four circuits that alternate between slots and bar strips. Each is a torus bundle over a circle; the paper shows each one's twist product is −I, which with its one orientation reversal makes the bundle a plain T² × S¹ (this page's selftest multiplies the matrices). A cap T² × D² is glued onto each, killing a loop that runs d_j times round the circle.</p><h3>A knot bar</h3><p>Take a knot K, thicken it to a tube, and run two parallel strands inside the tube. The bar is everything in the tube except those two strands, times a circle: a 4-dimensional piece whose boundary remembers K. The picture shows the knot, faint, with its two strands. The paper's group computation works for any K, which is why every choice of knots gives a homotopy sphere (Proposition "Fillings of the knot bars"): π₁ is the free product of ℤ/d_j over the four caps, and the Euler characteristic is 2. With all d_j = 1 the space is simply connected with the homology of S⁴, so it is homotopy equivalent to S⁴, and by Freedman's theorem homeomorphic to it.</p><h3>Which choices are claimed to be exotic</h3><p>The paper's headline spheres X_i put satellite knots K(p) in both knot bars, for pairs of primes p chosen in its Proposition "prime selection". K(p) is made from an unknotted four-plat whose crossing circle is replaced by the exterior of the (2, p) torus knot (5₁ in the picker is the (2, 5) torus knot, the companion of K(5); K(5) itself is not drawn here). For those spheres it claims a torus whose parallel copies are independent in the skein lasagna module, which cannot happen in standard S⁴. For the knots in this picker the paper claims nothing either way. This page computes the fundamental group from the paper's formula and draws the pieces; it does not compute the skein lasagna invariant, and nothing here checks the claim.</p>`,
   mount(el, ctx) {
     const ids = ['unknot', '3_1', '4_1', '5_1'], nm = (id) => (id === 'unknot' ? 'unknot' : id.replace('_', '').replace(/(\d)(\d)$/, (m, a, b) => a + '₀₁₂₃₄₅₆₇₈₉'[b]));
-    el.innerHTML = W(`<div class="ctl"><div class="kb">bar 03: ${ids.map((id) => `<button class="b" data-k0="${id}">${nm(id)}</button>`).join('')}</div><div class="kb">bar 12: ${ids.map((id) => `<button class="b" data-k1="${id}">${nm(id)}</button>`).join('')}</div><div class="caps">${[0, 1, 2, 3].map((j) => knob('kd' + j, `cap ${j}`, 0, 4, 1, 1)).join('')}</div></div><div class="fig duo tall"><svg id="sg" aria-label="the eight seams, eleven slots, four bars and four circuits"></svg><canvas id="kb" aria-label="the knot of the selected bar with its two parallel strands; drag to turn"></canvas></div><div class="read"><div><b id="r3" class="sm"></b><span id="r3s"></span></div><div><b id="r1"></b><span>π₁</span></div><div><b id="r2"></b><span>χ</span></div></div>`);
+    el.innerHTML = W(`<div class="ctl"><div class="kb">bar 03: ${ids.map((id) => `<button class="b" data-k0="${id}">${nm(id)}</button>`).join('')}</div><div class="kb">bar 12: ${ids.map((id) => `<button class="b" data-k1="${id}">${nm(id)}</button>`).join('')}<button class="b" id="asm">▶ assemble</button></div><div class="caps">${[0, 1, 2, 3].map((j) => knob('kd' + j, `cap ${j}`, 0, 4, 1, 1)).join('')}</div></div><div class="fig duo tall"><svg id="sg" aria-label="the eight seams, eleven slots, four bars and four circuits"></svg><canvas id="kb" aria-label="the knot of the selected bar with its two parallel strands; drag to turn"></canvas></div><div class="read"><div><b id="r3" class="sm"></b><span id="r3s"></span></div><div><b id="r1"></b><span>π₁</span></div><div><b id="r2"></b><span>χ</span></div></div>`);
     const knots = ctx.state.bars || (ctx.state.bars = { k0: '3_1', k1: '4_1' });
-    let showing = 'k0', hot = -1, broke = false;
+    let showing = 'k0', hot = -1, broke = false, a = 1, anim = 0;
+    const ph = (x, lo, hi) => Math.max(0, Math.min(1, (x - lo) / (hi - lo)));
     const view = turnable($('kb'), { yaw: 0.3, pitch: -0.4, onTurn: () => knotPic(), onTurnEnd: () => knotPic() });
     const circCol = () => ['--accent', '--claim', '--good', '--muted'].map(css);
     function knotPic() {
@@ -498,16 +556,27 @@ const SLIDES = [
       $('sg').setAttribute('viewBox', `0 0 ${Wd} ${Hd}`);
       const pos = R.SEAMS.map((s, i) => { const a = -Math.PI / 2 + (TAU * i) / 8; return [cx + rad * Math.cos(a), cy + rad * Math.sin(a)]; });
       const CC = circCol(), which = new Map(); R.CIRCUITS.forEach((c) => c.slots.forEach(([i, j]) => which.set(i + ',' + j, c.j)));
+      // assembly phases: seams 0–0.2, slots 0.2–0.4, bars 0.4–0.6, caps fly onto circuits 0.6–0.95
+      const pSeam = ph(a, 0, 0.2), pSlot = ph(a, 0.2, 0.4), pBar = ph(a, 0.4, 0.6);
       let g = '';
-      for (const [i, j] of R.SLOTS) { const c = which.get(i + ',' + j); g += `<line x1="${pos[i][0]}" y1="${pos[i][1]}" x2="${pos[j][0]}" y2="${pos[j][1]}" stroke="${CC[c]}" stroke-width="${c === hot ? 4.5 : 2.2}" stroke-opacity="${hot < 0 || c === hot ? 0.9 : 0.25}"/>`; }
-      for (const b of R.BARS) {
+      R.SLOTS.forEach(([i, j], n) => { const c = which.get(i + ',' + j), u = ph(pSlot * 11, n, n + 1); if (u <= 0) return;
+        g += `<line x1="${pos[i][0]}" y1="${pos[i][1]}" x2="${pos[i][0] + (pos[j][0] - pos[i][0]) * u}" y2="${pos[i][1] + (pos[j][1] - pos[i][1]) * u}" stroke="${CC[c]}" stroke-width="${c === hot ? 4.5 : 2.2}" stroke-opacity="${hot < 0 || c === hot ? 0.9 : 0.25}"/>`; });
+      R.BARS.forEach((b, n) => {
+        const u = ph(pBar * 4, n, n + 1); if (u <= 0) return;
         const [i, j] = b.seams, m = [(pos[i][0] + pos[j][0]) / 2, (pos[i][1] + pos[j][1]) / 2], out = [m[0] + (m[0] - cx) * 0.55, m[1] + (m[1] - cy) * 0.55];
-        g += `<path d="M${pos[i][0]},${pos[i][1]} Q${out[0]},${out[1]} ${pos[j][0]},${pos[j][1]}" fill="none" stroke="${css('--fg')}" stroke-width="1.3" stroke-dasharray="4 3" stroke-opacity="0.7"/>`;
+        g += `<path d="M${pos[i][0]},${pos[i][1]} Q${out[0]},${out[1]} ${pos[j][0]},${pos[j][1]}" pathLength="1" stroke-dasharray="${u} 1" fill="none" stroke="${css('--fg')}" stroke-width="1.5" stroke-opacity="0.75"/>`;
         const lab = b.kind === 'knot' ? nm(knots[b.label === 'K₀' ? 'k0' : 'k1']) : b.kind;
-        g += `<text x="${(m[0] + out[0]) / 2}" y="${(m[1] + out[1]) / 2 + 3}" font-size="9" text-anchor="middle" style="fill:${css('--fg')}">${lab}</text>`;
-      }
-      R.SEAMS.forEach((s, i) => { g += `<circle cx="${pos[i][0]}" cy="${pos[i][1]}" r="9" fill="${css('--panel')}" stroke="${css('--fg')}"/>${s.cable ? `<circle cx="${pos[i][0]}" cy="${pos[i][1]}" r="12" fill="none" stroke="${css('--fg')}" stroke-width="0.8"/>` : ''}<text x="${pos[i][0]}" y="${pos[i][1] + 3.5}" font-size="9" text-anchor="middle" style="fill:${css('--fg')}">${i}</text>`; });
-      g += `<text x="4" y="${Hd - 4}" font-size="9">seams, slots (by circuit), bars</text>`;
+        if (u >= 1) g += `<text x="${(m[0] + out[0]) / 2}" y="${(m[1] + out[1]) / 2 + 3}" font-size="9" text-anchor="middle" style="fill:${css('--fg')}">${lab}</text>`;
+      });
+      R.SEAMS.forEach((s, i) => { const u = ph(pSeam * 8, i, i + 1); if (u <= 0) return; g += `<g opacity="${u}"><circle cx="${pos[i][0]}" cy="${pos[i][1]}" r="9" fill="${css('--panel')}" stroke="${css('--fg')}"/>${s.cable ? `<circle cx="${pos[i][0]}" cy="${pos[i][1]}" r="12" fill="none" stroke="${css('--fg')}" stroke-width="0.8"/>` : ''}<text x="${pos[i][0]}" y="${pos[i][1] + 3.5}" font-size="9" text-anchor="middle" style="fill:${css('--fg')}">${i}</text></g>`; });
+      // the caps: one disc per circuit, flying in from outside to sit on its circuit
+      R.CIRCUITS.forEach((c, n) => {
+        const u = ph(a, 0.6 + n * 0.085, 0.6 + (n + 1) * 0.085); if (u <= 0) return;
+        const pts = c.slots.flatMap(([i, j]) => [pos[i], pos[j]]), ctr = [pts.reduce((s2, p) => s2 + p[0], 0) / pts.length, pts.reduce((s2, p) => s2 + p[1], 0) / pts.length];
+        const dir = [ctr[0] - cx || 0.01, ctr[1] - cy || 0.01], L = Math.hypot(...dir), far = [ctr[0] + (dir[0] / L) * Wd * (1 - u), ctr[1] + (dir[1] / L) * Wd * (1 - u)];
+        g += `<g opacity="${0.35 + 0.6 * u}"><circle cx="${far[0]}" cy="${far[1]}" r="${8 + 3 * (c.j === hot)}" fill="${CC[c.j]}" fill-opacity="0.35" stroke="${CC[c.j]}"/><text x="${far[0]}" y="${far[1] + 3}" font-size="8" text-anchor="middle" style="fill:${css('--fg')}">${+$('kd' + c.j).value}</text></g>`;
+      });
+      g += `<text x="4" y="${Hd - 4}" font-size="9">${a < 0.2 ? 'the core\'s eight seams' : a < 0.4 ? 'they meet along eleven tori' : a < 0.6 ? 'four bars glued on' : a < 1 ? 'four caps close the circuits' : 'discs are caps; the number is its winding'}</text>`;
       $('sg').innerHTML = g;
     }
     function all() {
@@ -515,6 +584,7 @@ const SLIDES = [
       d.forEach((v, j) => { $('kd' + j + 'o').textContent = v; });
       const c = R.closeUp(d);
       if (!c.sphere) broke = true;
+      if (a < 0.97) { $('r1').textContent = '…'; $('r2').textContent = '…'; $('r3').textContent = 'assembling'; $('r3').style.color = ''; $('r3s').textContent = 'not closed up yet'; graph(); knotPic(); return; }
       $('r1').textContent = c.pi1; $('r2').textContent = c.chi;
       $('r3').textContent = c.sphere ? 'a homotopy 4-sphere' : 'not a sphere';
       $('r3').style.color = css(c.sphere ? '--good' : '--bad');
@@ -527,6 +597,7 @@ const SLIDES = [
     el.querySelectorAll('[data-k0]').forEach((b) => b.onclick = () => { knots.k0 = b.dataset.k0; showing = 'k0'; ctx.save(); all(); });
     el.querySelectorAll('[data-k1]').forEach((b) => b.onclick = () => { knots.k1 = b.dataset.k1; showing = 'k1'; ctx.save(); all(); });
     for (const j of [0, 1, 2, 3]) $('kd' + j).oninput = () => { hot = j; all(); };
+    $('asm').onclick = () => { cancelAnimationFrame(anim); hot = -1; const cv = $('sg'), t0 = performance.now(); const step = (now) => { if (!cv.isConnected) return; a = Math.min(1, (now - t0) / 7000); all(); if (a < 1) anim = requestAnimationFrame(step); }; anim = requestAnimationFrame(step); };
     all();
     return { resize: all };
   },
@@ -564,7 +635,7 @@ const SLIDES = [
       { q: 'Two surfaces in general position in 4-space meet in…', o: ['curves', 'isolated points', 'nowhere'], a: 1, s: 6 },
       { q: 'The graded Euler characteristic of Khovanov homology is…', o: ['the Alexander polynomial', 'the Jones polynomial', 'the determinant'], a: 1, s: 7 },
       { q: 'Moving in four dimensions, a knotted loop of string…', o: ['stays knotted', 'can always be untied without cutting', 'can be untied only if it has three crossings'], a: 1, s: 9 },
-      { q: 'In the paper\'s recipe, the two knot bars can hold…', o: ['only unknots', 'any knots, and with every cap set to 1 the result is a homotopy 4-sphere', 'only the paper\'s satellite knots'], a: 1, s: 11 },
+      { q: 'In the paper\'s recipe, the two knot bars can hold…', o: ['only unknots', 'any knots, and with every cap set to 1 the result is a homotopy 4-sphere', 'only the paper\'s satellite knots'], a: 1, s: 12 },
     ];
     const ans = ctx.state.quiz || (ctx.state.quiz = {});
     const render = () => {
@@ -580,7 +651,7 @@ const SLIDES = [
 runDeck({
   key: 'exotic-learn-v1', chatKey: 'exotic-learn-chat-v1', deck: 'exotic',
   title: 'exotic · learn',
-  blurb: 'Fourteen slides on spheres in higher dimensions and the exotic four-sphere claim. Each is a live widget; the notes sit over it.',
+  blurb: 'Fifteen slides on spheres in higher dimensions and the exotic four-sphere claim. Each is a live widget; the notes sit over it.',
   back: { href: '../', label: 'proofs' },
   SLIDES, LECTURE, DUR, LEXICON,
   chips: (s) => [`Explain "${s.t}" more simply`, 'What does this have to do with exotic four-spheres?', 'What should I take away from this slide?'],

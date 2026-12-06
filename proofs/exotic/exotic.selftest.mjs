@@ -137,6 +137,28 @@ ok([...X.khovanov(X.KNOTS['3_1'].pd).keys()].every((k) => +k.split(',')[1] < 0),
   }
 }
 
+// ---- the recipe one and two dimensions down (assembly.js)
+{
+  const A = await import('./assembly.js');
+  const cr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const area = (tris) => tris.reduce((s2, t) => s2 + Math.hypot(...cr(t[1].map((v, k) => v - t[0][k]), t[2].map((v, k) => v - t[0][k]))) / 2, 0);
+  const end = A.act1(1, 30), all = end.pieces.flatMap((p) => p.tris);
+  ok(all.every((t) => t.every((q) => Math.abs(Math.hypot(...q) - 1) < 1e-9)), 'act 1 ends on the round unit sphere');
+  ok(Math.abs(area(all) - 4 * Math.PI) < 0.05, `the core and three caps tile the whole sphere (area ${area(all).toFixed(3)} vs 4π)`);
+  ok(end.pieces.length === 4 && end.pieces.every((p) => p.tris.length > 0), 'one core and three caps');
+  const start = A.act1(0, 30);
+  ok(start.seams.filter((x) => x.side === 'cap').every((cap, k) => { const core = start.seams.find((x) => x.side === 'core' && x.id === k); return Math.hypot(...cap.pts[0].map((v, m) => v - core.pts[0][m])) > 0.9; }), 'at the start each cap is apart from its hole');
+  ok(end.seams.filter((x) => x.side === 'cap').every((cap, k) => { const core = end.seams.find((x) => x.side === 'core' && x.id === k); return cap.pts.every((p, i) => Math.hypot(...p.map((v, m) => v - core.pts[i][m])) < 1e-9); }), 'at the end each cap\'s rim lies exactly on its hole\'s');
+  ok(A.lens(1).sphere && A.lens(0).pi1 === 'ℤ' && A.lens(2).pi1 === 'ℤ/2' && A.lens(3).name.includes('L(3, 1)'), 'caps winding 1, 0, 2, 3: S³, S² × S¹, ℝP³, L(3, 1)');
+  // the drawn core is exactly the middle Clifford torus, so the nested tori really continue it
+  const mid = A.cliffordTorus(Math.PI / 4, 6, 48).flatMap((c) => c.pts);
+  ok(mid.every((p) => { const rho = Math.hypot(p[0], p[2]); return Math.abs(Math.hypot(rho - A.TOR.R, p[1]) - A.TOR.r) < 1e-9; }), 'the middle Clifford torus, projected, is the drawn core\'s boundary');
+  for (const e of [0.2, 0.45, 0.98, 1.1]) { const P = A.cliffordTorus(e, 4, 24).flatMap((c) => c.pts), R0 = A.SC / Math.cos(e), r0 = A.SC * Math.tan(e);
+    ok(P.every((p) => Math.abs(Math.hypot(Math.hypot(p[0], p[2]) - R0, p[1]) - r0) < 1e-9), `the torus at η = ${e} is round, centre ${R0.toFixed(2)}, tube ${r0.toFixed(2)} (${e < Math.PI / 4 ? 'inside: core' : 'outside: cap'})`); }
+  const C1 = A.capCurve(1, 1), wind = (P, f) => { let w = 0; for (let i = 1; i < P.length; i++) { let d = f(P[i]) - f(P[i - 1]); d = Math.atan2(Math.sin(d), Math.cos(d)); w += d; } return Math.round(w / (2 * Math.PI)); };
+  for (const d of [0, 1, 2, 3]) { const P = A.capCurve(d, 1); ok(Math.abs(wind(P, (p) => Math.atan2(p[2], p[0]))) === d && Math.abs(wind(P, (p) => Math.atan2(p[1], Math.hypot(p[0], p[2]) - A.TOR.R))) === 1, `the cap curve for d = ${d} winds ${d} times the long way and once the short way`); }
+}
+
 // ---- the deck: narration and context current, a script for every slide, headings that name their sections
 {
   const { spawnSync } = await import('node:child_process');
