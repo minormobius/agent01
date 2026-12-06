@@ -6,7 +6,7 @@
 <title>exotic — spheres, and the strangeness of four dimensions</title>
 <link rel="icon" href="data:,">
 <meta name="theme-color" content="#2a78d6">
-<meta name="description" content="Hyperspheres in eleven phone-sized slides, each a live widget: ball volumes that peak in dimension five, slicing and projecting spheres, homeomorphic versus diffeomorphic, Milnor's 28 seven-spheres, why dimension four is special, Khovanov homology computed from a knot you can turn, the cube of resolutions, and a trefoil untied through the fourth dimension. Then the December 2026 claim that the smooth four-dimensional Poincaré conjecture is false (family 381 of the openai/math release): what it says, and what is and isn't checked.">
+<meta name="description" content="Hyperspheres in twelve phone-sized slides, each a live widget: ball volumes that peak in dimension five, slicing and projecting spheres, homeomorphic versus diffeomorphic, the Poincaré conjecture in every dimension, Milnor's 28 seven-spheres, why dimension four is special, Khovanov homology computed from a knot you can turn, the cube of resolutions, and a trefoil untied through the fourth dimension. Then the December 2026 claim that the smooth four-dimensional Poincaré conjecture is false (family 381 of the openai/math release): what it says, and what is and isn't checked.">
 <link rel="stylesheet" href="../deck/deck.css">
 <style>
 .fig { flex: 0 0 auto; height: 34%; padding: 0 0.6rem; }
@@ -15,6 +15,9 @@
 .kb { display: flex; flex-wrap: wrap; gap: 0.3rem; }
 .fig.tube { height: 36%; padding: 0; }
 .w .read b.sm { font-size: 0.85rem; }
+.stmt { padding: 0.1rem 0.8rem; font-family: var(--serif); font-size: 0.8rem; color: var(--fg); }
+.stmt p { margin: 0.2rem 0; }
+.stmt span { font-family: var(--mono); font-size: 0.62rem; color: var(--muted); }
 .lean { font-family: var(--mono); font-size: 0.62rem; background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 0.45rem; margin: 0.3rem 0.8rem; white-space: pre-wrap; color: var(--fg); }
 </style>
 </head>
@@ -64,7 +67,7 @@ const SLIDES = [
   cap: 'Slice a sphere with flat cuts and every slice is a smaller sphere one dimension down. A 3D creature watching S³ drift through its space sees a point grow into a ball-shaped sphere, then shrink away.',
   pred: { q: 'A four-dimensional sphere drifts through our three-dimensional space. What would we see?', opts: ['a sphere that grows, then shrinks', 'a flat circle', 'nothing at all'], a: 0, why: 'A sphere that grows from a point, reaches full size, then shrinks back to a point and vanishes. Each moment shows one slice, and every slice of S³ is an ordinary 2-sphere.' },
   do: 'Sweep the cut from one pole to the other.',
-  notes: `<h3>Every slice is a sphere</h3><p>Cut Sⁿ (in (n+1)-space) by the flat slab x<sub>n+1</sub> = h. What's left is the set of points with x₁² + … + xₙ² = 1 − h²: an (n−1)-sphere of radius √(1 − h²). Circles slice into pairs of points, ordinary spheres slice into circles, and S³ slices into ordinary spheres.</p><h3>The sizes</h3><p>The chart shows each slice's size against the height of the cut: the length of a circle slice of S², the area of a sphere slice of S³, and the volume of an S³-shaped slice of S⁴. The higher the dimension, the more the size piles up near the middle. That's the same effect that makes high-dimensional balls nearly all equator.</p><h3>A 4-manifold as a movie of 3D slices</h3><p>Topologists picture 4-manifolds exactly this way: as a movie of 3-dimensional slices. A knotted surface in 4-space is drawn as a sequence of knots and links that change from frame to frame. The 2026 papers' "sweep operators" (slide 7's notes) are tools of this kind.</p>`,
+  notes: `<h3>Every slice is a sphere</h3><p>Cut Sⁿ (in (n+1)-space) by the flat slab x<sub>n+1</sub> = h. What's left is the set of points with x₁² + … + xₙ² = 1 − h²: an (n−1)-sphere of radius √(1 − h²). Circles slice into pairs of points, ordinary spheres slice into circles, and S³ slices into ordinary spheres.</p><h3>The sizes</h3><p>The chart shows each slice's size against the height of the cut: the length of a circle slice of S², the area of a sphere slice of S³, and the volume of an S³-shaped slice of S⁴. The higher the dimension, the more the size piles up near the middle. That's the same effect that makes high-dimensional balls nearly all equator.</p><h3>A 4-manifold as a movie of 3D slices</h3><p>Topologists picture 4-manifolds exactly this way: as a movie of 3-dimensional slices. A knotted surface in 4-space is drawn as a sequence of knots and links that change from frame to frame. The 2026 papers' "sweep operators" are tools of this kind.</p>`,
   mount(el, ctx) {
     el.innerHTML = W(`<div class="ctl">${knob('kh', 'cut height', -1, 1, 0.01, -0.6)}</div><div class="read"><div><b id="r1"></b><span>slice radius √(1 − h²)</span></div></div><div class="fig"><svg id="s"></svg></div><div class="plot"><svg id="p"></svg></div>`);
     let lo = false, hi = false;
@@ -146,6 +149,41 @@ const SLIDES = [
       if (Math.abs(x) < 0.02) ctx.done();
     };
     $('kx').oninput = draw; draw(); return { resize: draw };
+  },
+},
+{
+  ch: 'smooth', t: 'The Poincaré conjecture: a space that passes every sphere test is a sphere',
+  cap: 'If a closed n-dimensional space can\'t be told from the n-sphere by shrinking loops and spheres inside it (it is a "homotopy sphere"), is it the sphere? The topological version asks for a homeomorphism, the smooth version for a diffeomorphism, and the answers differ by dimension.',
+  pred: { q: 'The topological version is now proved in every dimension. Is the smooth version true everywhere too?', opts: ['yes', 'no'], a: 1, why: 'No. In dimension 7 there are 28 smooth spheres that are all homeomorphic to S⁷ (next slide), so the smooth version fails there. It fails in many dimensions and holds in a few, and dimension 4 is the one nobody has settled.' },
+  do: 'Find the one dimension where the smooth version is still open.',
+  notes: `<h3>The statement, piece by piece</h3><p><b>A closed n-manifold</b> is a space that looks like ordinary n-dimensional space near each of its points, is finite in extent, and has no edge: a circle (n = 1), the surface of a ball or of a doughnut (n = 2), the 3-sphere of slides 2 and 3. <b>Homotopy equivalent to Sⁿ</b> means that no test built from continuous deformation tells it apart from the sphere. For n = 3 that comes down to Poincaré's own question (1904): every loop in the space can be shrunk to a point. A doughnut's surface fails that test (a loop around the hole can't shrink), and the 2-sphere passes. <b>The conjecture</b> says that passing these tests is enough: the space <i>is</i> the sphere. In the topological version, "is" means homeomorphic (slide 4: stretchable onto it). In the smooth version, for spaces with a smooth structure, it means diffeomorphic.</p><h3>Dimension by dimension</h3><p>Curves and surfaces were classified in the nineteenth century, so dimensions 1 and 2 are classical. Smale proved the topological version for n ≥ 5 in 1961, and Freedman proved it for n = 4 in 1982 (both won Fields Medals). Dimension 3, Poincaré's original question, was the last: Perelman proved it in 2003 using Hamilton's Ricci flow, and he declined both the Fields Medal and the Clay Millennium Prize. In dimensions up to 3 every topological manifold has exactly one smooth structure (Moise), so the smooth version comes for free there.</p><h3>The smooth version fails wherever Θₙ has more than one element</h3><p>From dimension 5 up, the smooth version is true exactly when the group Θₙ of smooth homotopy n-spheres has one element. Milnor's exotic 7-spheres (1956) were the first failure. The chart reads Θₙ from the table on the next slide: true in dimensions 5, 6 and 12 of those shown, false in the others. Dimension 4 is the exception: Freedman's theorem settles the topological question, but no one has found a smooth homotopy 4-sphere that isn't S⁴, nor proved that none exists. That is the <b>smooth four-dimensional Poincaré conjecture</b>, and the December 2026 papers (slide 11) claim it is false.</p>`,
+  mount(el, ctx) {
+    el.innerHTML = W(`<div class="ctl">${knob('kpn', 'dimension n', 1, 20, 1, 3)}</div><div class="read"><div><b id="r1"></b><span>topological</span></div><div><b id="r2"></b><span>smooth</span></div></div><div class="stmt" id="st"></div><div class="plot"><svg id="p"></svg></div>`);
+    const word = (ok) => (ok === null ? 'open' : ok ? 'true' : 'false');
+    const tone = (ok) => css(ok === null ? '--claim' : ok ? '--good' : '--bad');
+    const draw = () => {
+      const n = +$('kpn').value; $('kpno').textContent = n;
+      const r = X.poincare(n);
+      $('r1').textContent = word(r.top.ok); $('r1').style.color = tone(r.top.ok);
+      $('r2').textContent = word(r.smooth.ok); $('r2').style.color = tone(r.smooth.ok);
+      const S = `S<sup>${n}</sup>`;
+      $('st').innerHTML = `<p><b>Topological:</b> every closed ${n}-manifold homotopy equivalent to ${S} is <i>homeomorphic</i> to ${S}. <span>${esc(word(r.top.ok))}: ${esc(r.top.by)}.</span></p><p><b>Smooth:</b> every smooth one is <i>diffeomorphic</i> to ${S}. <span>${esc(word(r.smooth.ok))}: ${esc(r.smooth.by)}.</span></p>`;
+      const rows = Array.from({ length: 20 }, (_, i) => X.poincare(i + 1));
+      const f = frame($('p'), { x: [0.5, 20.5], y: [-0.7, 1.7], pad: { l: 74 } });
+      let g = axes(f, [1, 4, 5, 7, 10, 15, 20].map((d) => [d, d]), [], 'n', '');
+      g += `<text x="${f.pad.l - 6}" y="${f.Y(1) + 3}" font-size="9" text-anchor="end">topological</text><text x="${f.pad.l - 6}" y="${f.Y(0) + 3}" font-size="9" text-anchor="end">smooth</text>`;
+      const w = (f.X(2) - f.X(1)) * 0.86, h = Math.min(26, (f.Y(0) - f.Y(1)) * 0.5);
+      for (const r of rows) for (const [y, v] of [[1, r.top.ok], [0, r.smooth.ok]]) g += `<rect x="${f.X(r.n) - w / 2}" y="${f.Y(y) - h / 2}" width="${w}" height="${h}" rx="2" fill="${tone(v)}" fill-opacity="${r.n === n ? 0.95 : 0.4}"/>`;
+      g += `<rect x="${f.X(n) - w / 2 - 2}" y="${f.Y(1) - h / 2 - 3}" width="${w + 4}" height="${f.Y(0) - f.Y(1) + h + 6}" rx="3" fill="none" stroke="${css('--fg')}" stroke-width="1.2"/>`;
+      g += `<text x="${f.pad.l}" y="${f.Y(-0.55)}" font-size="9" style="fill:${css('--good')}">true</text><text x="${f.pad.l + 30}" y="${f.Y(-0.55)}" font-size="9" style="fill:${css('--bad')}">false</text><text x="${f.pad.l + 64}" y="${f.Y(-0.55)}" font-size="9" style="fill:${css('--claim')}">open (the 2026 claim: false)</text>`;
+      $('p').innerHTML = g;
+      cursor($('p'), f, [
+        { name: 'topological', color: css('--good'), pts: rows.map((r) => [r.n, 1, `${word(r.top.ok)}: ${r.top.by}`]) },
+        { name: 'smooth', color: tone(null), pts: rows.map((r) => [r.n, 0, `${word(r.smooth.ok)}: ${r.smooth.by}`]) },
+      ], { xfmt: (d) => `dimension ${d}` });
+      if (n === 4) ctx.done();
+    };
+    $('kpn').oninput = draw; draw(); return { resize: draw };
   },
 },
 {
@@ -315,9 +353,9 @@ const SLIDES = [
 {
   ch: 'detecting', t: 'A knotted string comes undone in four dimensions',
   cap: 'In four dimensions a strand can be lifted into the extra direction, carried past another, and set down without touching it, so every knotted loop comes undone. What can be knotted in four dimensions is a surface, and that is where Khovanov homology reaches.',
-  pred: { q: 'Can a knotted loop of string always be untied without cutting it, if it may move in four dimensions?', opts: ['yes', 'no'], a: 0, why: 'Yes. Two curves in 4-space generically miss each other (1 + 1 − 4 < 0, slide 6), so one strand can pass the other. Try it: lift, push, set down.' },
+  pred: { q: 'Can a knotted loop of string always be untied without cutting it, if it may move in four dimensions?', opts: ['yes', 'no'], a: 0, why: 'Yes. Two curves in 4-space generically miss each other (1 + 1 − 4 < 0, slide 7), so one strand can pass the other. Try it: lift, push, set down.' },
   do: 'Lift the pale strand into the fourth direction, push it through, and set it down.',
-  notes: `<h3>The move</h3><p>The trefoil sits in our three dimensions, at w = 0. One strand of a crossing is lifted into w, the direction you can't see (the tube's colour shows how far). Pushing changes its height z until it lies on the other side of the strand beneath, and then it is set down. With no lift the two strands would have to pass through each other, and the push stops where they touch. With the lift they never come close: the chart shows their closest approach in four dimensions along the push, with no lift and with full lift. After the move the crossing has changed, and the shadow's Khovanov table (rank 2) is the unknot's. This is CAD⁴'s assembly <a href="https://kata.mino.mobi/cad4/#knot" target="_blank" rel="noopener">"a knot that isn't"</a>, where the same move runs in a 4D solid modeller; <a href="https://kata.mino.mobi/cad4/#tubeknot" target="_blank" rel="noopener">"a knot that is"</a> revolves the trefoil into a tube, and that one stays knotted.</p><h3>Knots in four dimensions are surfaces</h3><p>Counting dimensions says why. Two curves in 4-space generically miss (1 + 1 − 4 &lt; 0), so a loop can always be untangled. Two surfaces generically meet in points (2 + 2 − 4 = 0), so a 2-sphere in 4-space can be knotted. Artin built the first examples in 1925 by spinning a knotted arc around a plane: the spun trefoil is a knotted 2-sphere. One of the 2026 papers claims a smoothly knotted 2-sphere in the standard S⁴ whose complement has infinite cyclic fundamental group.</p><h3>Rasmussen's invariant: Khovanov homology bounds surfaces in the 4-ball</h3><p>A knot in our space bounds surfaces in the 4-ball beneath it. Rasmussen (2010) extracted from Khovanov homology a number, s, that bounds the genus of any such smooth surface, which gave a combinatorial proof of Milnor's conjecture on torus knots, before then provable only by gauge theory. Freedman, Gompf, Morrison and Walker (2010) proposed hunting exotic 4-spheres this way: a knot that bounds a smooth disc in a homotopy 4-ball but not in the standard one would expose it. The 2026 Khovanov route uses the 4-manifold extension, skein lasagna modules (slide 7).</p>`,
+  notes: `<h3>The move</h3><p>The trefoil sits in our three dimensions, at w = 0. One strand of a crossing is lifted into w, the direction you can't see (the tube's colour shows how far). Pushing changes its height z until it lies on the other side of the strand beneath, and then it is set down. With no lift the two strands would have to pass through each other, and the push stops where they touch. With the lift they never come close: the chart shows their closest approach in four dimensions along the push, with no lift and with full lift. After the move the crossing has changed, and the shadow's Khovanov table (rank 2) is the unknot's. This is CAD⁴'s assembly <a href="https://kata.mino.mobi/cad4/#knot" target="_blank" rel="noopener">"a knot that isn't"</a>, where the same move runs in a 4D solid modeller; <a href="https://kata.mino.mobi/cad4/#tubeknot" target="_blank" rel="noopener">"a knot that is"</a> revolves the trefoil into a tube, and that one stays knotted.</p><h3>Knots in four dimensions are surfaces</h3><p>Counting dimensions says why. Two curves in 4-space generically miss (1 + 1 − 4 &lt; 0), so a loop can always be untangled. Two surfaces generically meet in points (2 + 2 − 4 = 0), so a 2-sphere in 4-space can be knotted. Artin built the first examples in 1925 by spinning a knotted arc around a plane: the spun trefoil is a knotted 2-sphere. One of the 2026 papers claims a smoothly knotted 2-sphere in the standard S⁴ whose complement has infinite cyclic fundamental group.</p><h3>Rasmussen's invariant: Khovanov homology bounds surfaces in the 4-ball</h3><p>A knot in our space bounds surfaces in the 4-ball beneath it. Rasmussen (2010) extracted from Khovanov homology a number, s, that bounds the genus of any such smooth surface, which gave a combinatorial proof of Milnor's conjecture on torus knots, before then provable only by gauge theory. Freedman, Gompf, Morrison and Walker (2010) proposed hunting exotic 4-spheres this way: a knot that bounds a smooth disc in a homotopy 4-ball but not in the standard one would expose it. The 2026 Khovanov route uses the 4-manifold extension, skein lasagna modules (slide 8).</p>`,
   mount(el, ctx) {
     el.innerHTML = W(`<div class="ctl">${knob('klift', 'lift into w', 0, 1, 0.01, 0)}${knob('kpush', 'push through', 0, 1, 0.01, 0)}</div><div class="fig tube"><canvas id="wc" aria-label="a trefoil whose pale strand moves through the fourth dimension; drag to turn it"></canvas></div><div class="read"><div><b id="r0"></b><span>closest approach in 4D</span></div><div><b id="r1"></b><span>the knot, by Khovanov rank</span></div></div><div class="plot"><svg id="p"></svg></div>`);
     const site = K.moveSite('3_1'), M = 360, TOUCH = 0.1, H = 0.5; // TOUCH: the drawn tube's diameter
@@ -386,18 +424,19 @@ const SLIDES = [
   },
 },
 {
-  ch: 'recall', t: 'Recall quiz: six questions',
+  ch: 'recall', t: 'Recall quiz: seven questions',
   cap: 'Answer from memory. Each answer links back to its slide.',
-  do: 'Answer all six.',
+  do: 'Answer all seven.',
   notes: `<h3>Retrieval practice</h3><p>Pulling an idea back out of memory fixes it far better than reading it again. Your answers stay in this browser only.</p>`,
   mount(el, ctx) {
     const Q = [
       { q: 'In which dimension is the unit ball largest?', o: ['3', '5', '∞'], a: 1, s: 0 },
       { q: 'An exotic sphere is…', o: ['a sphere with a different shape', 'homeomorphic to the sphere but not diffeomorphic to it', 'a sphere in a curved space'], a: 1, s: 3 },
-      { q: 'How many smooth 7-spheres are there (with orientation)?', o: ['1', '7', '28'], a: 2, s: 4 },
-      { q: 'Two surfaces in general position in 4-space meet in…', o: ['curves', 'isolated points', 'nowhere'], a: 1, s: 5 },
-      { q: 'The graded Euler characteristic of Khovanov homology is…', o: ['the Alexander polynomial', 'the Jones polynomial', 'the determinant'], a: 1, s: 6 },
-      { q: 'Moving in four dimensions, a knotted loop of string…', o: ['stays knotted', 'can always be untied without cutting', 'can be untied only if it has three crossings'], a: 1, s: 8 },
+      { q: 'The Poincaré conjecture says a closed space that can\'t be told from the sphere by shrinking loops and spheres…', o: ['is a sphere', 'has a hole', 'is four-dimensional'], a: 0, s: 4 },
+      { q: 'How many smooth 7-spheres are there (with orientation)?', o: ['1', '7', '28'], a: 2, s: 5 },
+      { q: 'Two surfaces in general position in 4-space meet in…', o: ['curves', 'isolated points', 'nowhere'], a: 1, s: 6 },
+      { q: 'The graded Euler characteristic of Khovanov homology is…', o: ['the Alexander polynomial', 'the Jones polynomial', 'the determinant'], a: 1, s: 7 },
+      { q: 'Moving in four dimensions, a knotted loop of string…', o: ['stays knotted', 'can always be untied without cutting', 'can be untied only if it has three crossings'], a: 1, s: 9 },
     ];
     const ans = ctx.state.quiz || (ctx.state.quiz = {});
     const render = () => {
@@ -413,7 +452,7 @@ const SLIDES = [
 runDeck({
   key: 'exotic-learn-v1', chatKey: 'exotic-learn-chat-v1', deck: 'exotic',
   title: 'exotic · learn',
-  blurb: 'Eleven slides on spheres in higher dimensions and the exotic four-sphere claim. Each is a live widget; the notes sit over it.',
+  blurb: 'Twelve slides on spheres in higher dimensions and the exotic four-sphere claim. Each is a live widget; the notes sit over it.',
   back: { href: '../', label: 'proofs' },
   SLIDES, LECTURE, DUR, LEXICON,
   chips: (s) => [`Explain "${s.t}" more simply`, 'What does this have to do with exotic four-spheres?', 'What should I take away from this slide?'],

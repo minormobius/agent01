@@ -36,6 +36,21 @@ const frac = (n, d = 1n) => { if (d < 0n) { n = -n; d = -d; } const g = gcd(n, d
 const fsub = (a, b) => frac(a[0] * b[1] - b[0] * a[1], a[1] * b[1]);
 const fmul = (a, b) => frac(a[0] * b[0], a[1] * b[1]);
 /** Bernoulli number B_n exactly, by the Akiyama–Tanigawa algorithm (B_1 = +1/2; only even n are used). */
+// ---- the Poincaré conjecture, dimension by dimension ---------------------------------------------
+// Topological: every closed n-manifold homotopy equivalent to Sⁿ is homeomorphic to it. Smooth: …
+// diffeomorphic to it. For n ≠ 4 the smooth answer is read off THETA (true exactly when |Θₙ| = 1);
+// in dimensions up to 3 smooth and topological agree (Moise), and n = 4 is the open case.
+export function poincare(n) {
+  const top = n <= 2 ? { ok: true, by: 'classical (curves and surfaces)' }
+    : n === 3 ? { ok: true, by: 'Perelman, 2003' }
+    : n === 4 ? { ok: true, by: 'Freedman, 1982' }
+    : { ok: true, by: 'Smale, 1961' };
+  if (n === 4) return { n, top, smooth: { ok: null, by: 'open; the December 2026 papers claim false' } };
+  if (n <= 3) return { n, top, smooth: { ok: true, by: 'same as topological in dimensions ≤ 3' } };
+  const t = THETA[n];
+  return { n, top, smooth: t === 1 ? { ok: true, by: 'Θ has one element: only the standard sphere' } : { ok: false, by: `${t} smooth ${n}-spheres` } };
+}
+
 export function bernoulli(n) {
   const a = [];
   for (let m = 0; m <= n; m++) {

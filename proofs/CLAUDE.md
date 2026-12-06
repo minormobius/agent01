@@ -663,18 +663,21 @@ chatbot. The Riemann deck was the first; the shell was pulled out of it on
 ## `/exotic/` (family 381): spheres in higher dimensions, and the exotic four-sphere claim
 
 ```bash
-node proofs/exotic/exotic.selftest.mjs                 # ~2 s, 273 checks
+node proofs/exotic/exotic.selftest.mjs                 # ~3 s, 287 checks
 node proofs/deck/build-narration.mjs proofs/exotic     # after editing lecture.js
 node proofs/exotic/build-context.mjs                   # after editing a slide, or a rebuild of data.js
 ```
 
-An eleven-slide deck built when the owner asked to "learn about hyper spheres"
+A twelve-slide deck built when the owner asked to "learn about hyper spheres"
 (2026-12-05). The ladder: ball volumes peaking at n = 5, slicing S³,
-stereographic projection, homeomorphic versus diffeomorphic (x³), Milnor's
+stereographic projection, homeomorphic versus diffeomorphic (x³), the Poincaré conjecture stated
+and charted by dimension (slide 5, added when the owner said the deck never
+said what it was; `poincare(n)` in the engine, smooth column read off
+`THETA`), Milnor's
 28 seven-spheres, why dimension four is special (general position and the
 Whitney trick), Khovanov homology computed from a knot you can turn, the cube
 of resolutions, a trefoil untied through the fourth dimension, then the claim
-and a quiz. Slides 7–9 were made "more visceral" on the owner's ask, after
+and a quiz. Slides 8–10 were made "more visceral" on the owner's ask, after
 CAD⁴'s knot assemblies (`kata/cad4`, "a knot that isn't" / "a knot that is").
 
 - **The engine is `exotic.js`.** `khovanov(pd)` computes Khovanov homology over
@@ -718,7 +721,7 @@ CAD⁴'s knot assemblies (`kata/cad4`, "a knot that isn't" / "a knot that is").
   `null`. `bP(k)` computes the Kervaire–Milnor order from exact Bernoulli
   numbers (28, 992, 8128, 261632). The selftest checks that it divides the
   table's entries.
-- **Slide 10 is the claim, and it stays "unverified".** It quotes the
+- **Slide 11 is the claim, and it stays "unverified".** It quotes the
   comparator statement (`¬ SmoothConjectureFor 4`, standard axioms only) and
   reads the paper count from `../data.js`. Its notes give the history of
   candidate spheres later shown standard: Cappell–Shaneson (Akbulut 2010,

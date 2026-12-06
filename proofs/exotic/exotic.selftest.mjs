@@ -33,6 +33,14 @@ for (const k of [2, 3, 4, 5]) ok(BigInt(X.THETA[4 * k - 1]) % X.bP(k) === 0n, `b
 ok(X.THETA[7] === 28 && X.THETA[4] === null, 'Θ₇ has 28 elements; Θ₄ is the open case');
 ok(X.genericDim(2, 2, 4) === 0 && X.genericDim(2, 2, 5) < 0 && X.genericDim(1, 1, 3) < 0 && X.genericDim(1, 1, 2) === 0, 'general position');
 
+// ---- the Poincaré conjecture by dimension
+{ const P = Array.from({ length: 20 }, (_, i) => X.poincare(i + 1));
+  ok(P.every((r) => r.top.ok === true), 'the topological version is true in every dimension 1–20');
+  ok(P[3].smooth.ok === null && P.filter((r) => r.smooth.ok === null).length === 1, 'the smooth version is open in dimension 4 only');
+  ok(P.filter((r) => r.n >= 5 && r.smooth.ok).map((r) => r.n).join() === '5,6,12', `smooth version true for n ≥ 5 exactly in 5, 6, 12 (of 5–20): ${P.filter((r) => r.n >= 5 && r.smooth.ok).map((r) => r.n)}`);
+  ok(P[6].smooth.ok === false && P[6].smooth.by.startsWith('28 '), 'dimension 7: false, 28 smooth spheres');
+  ok(P.slice(0, 3).every((r) => r.smooth.ok === true), 'dimensions 1–3: smooth agrees with topological'); }
+
 // ---- knots: signs, Jones, Khovanov
 const map = (m) => JSON.stringify([...m].sort((a, b) => (a[0] < b[0] ? -1 : 1)));
 const V = (obj) => new Map(Object.entries(obj).map(([e, c]) => [+e, c]));

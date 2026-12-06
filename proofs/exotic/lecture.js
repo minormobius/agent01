@@ -45,31 +45,38 @@ export const LECTURE = [
     { say: 'The map x cubed is a homeomorphism of the line, but its inverse, the cube root, has infinite slope at zero.', drive: ['kx', 0.6, 0] },
     { say: 'An exotic sphere is homeomorphic to the sphere, but no diffeomorphism to it exists at all.' },
   ],
-  [ // 5 Milnor's 28 seven-spheres
+  [ // 5 The Poincaré conjecture
+    { say: 'Now the question this whole deck circles. Suppose a closed space passes every test for being a sphere: every loop in it can shrink to a point, and so can every sphere inside it.' },
+    { say: 'Is it a sphere? That is the Poincare conjecture.' },
+    { say: 'Asked up to stretching, the answer is yes, in every dimension. Smale proved it above four, Freedman in four, and Perelman, last, in three.', drive: ['kpn', 3, 7] },
+    { say: 'Asked up to smoothness, the answer changes with dimension. In seven it is false: there are smooth spheres that are not the standard one.' },
+    { say: 'One dimension is still open.', wait: 2000 },
+  ],
+  [ // 6 Milnor's 28 seven-spheres
     { say: 'Exotic spheres are real. In nineteen fifty six, Milnor found smooth seven spheres that are not the standard one.', text: 'Exotic spheres are real. In 1956, Milnor found smooth 7-spheres that are not the standard one.', drive: ['kd', 3, 7] },
     { say: 'Kervaire and Milnor counted them. There are twenty eight.', text: 'Kervaire and Milnor counted them. There are 28.' },
     { say: 'Every dimension has its own count, and some are huge. Dimension four was the one case nobody could settle.', drive: ['kd', 7, 19] },
   ],
-  [ // 6 Dimension four: surfaces meet in points
+  [ // 7 Dimension four: surfaces meet in points
     { say: 'Why is four so hard? Count dimensions.' },
     { say: 'Two surfaces in five dimensional space slip past each other, and that room is what the higher dimensional proofs need.', drive: ['kdim', 3, 5] },
     { say: 'In four dimensions they meet in points that will not go away.', drive: ['kdim', 5, 4] },
     { say: 'Freedman got around this for shapes. For smoothness, Donaldson showed that four dimensions really is different.' },
   ],
-  [ // 7 Khovanov homology, computed from the drawing you see
+  [ // 8 Khovanov homology, computed from the drawing you see
     { say: 'To tell smooth spheres apart, you need an invariant: something that does not change however you draw the object.' },
     { say: 'Here is a trefoil, as a tube in space. Khovanov homology turns its drawing into the table of numbers below.', click: '[data-k="3_1"]' },
     { say: 'Turn it. From some angles the drawing has more crossings. The table is computed again from each new drawing, and it does not change.', drive: ['kyaw', 0, 2.4] },
     { say: 'Add a twist, and the computation doubles, yet the table stays exactly the same.', click: '#kink' },
   ],
-  [ // 8 The cube of resolutions
+  [ // 9 The cube of resolutions
     { say: 'Where does the table come from? Every crossing can be smoothed away in two ways.' },
     { say: 'Switch one, and the strands rejoin into separate circles.', click: '[data-x="0"]' },
     { say: 'Switch another.', click: '[data-x="1"]' },
     { say: 'Three crossings give eight smoothings, the corners of a cube. The cube below shows each corner with its number of circles.', click: '[data-x="1"]' },
     { say: 'Each circle carries two states, and the maps along the edges merge or split circles. The homology of that whole system is the table on the last slide.', click: '[data-x="0"]' },
   ],
-  [ // 9 A knotted string comes undone in four dimensions
+  [ // 10 A knotted string comes undone in four dimensions
     { say: 'Now the fourth dimension. Push the pale strand through the other one.', drive: ['kpush', 0, 0.7] },
     { say: 'It stops. The strands touch, just as they would for us.' },
     { say: 'Now lift the strand into the fourth direction. Its colour shows how far.', drive: ['klift', 0, 1] },
@@ -77,12 +84,12 @@ export const LECTURE = [
     { say: 'Set it down. The crossing has changed, and the trefoil is a plain loop: its table is the table of an unknot.', drive: ['klift', 1, 0] },
     { say: 'So in four dimensions every knotted string comes undone. What can be knotted there is a surface, and that is where these invariants reach.' },
   ],
-  [ // 10 The December 2026 claim
+  [ // 11 The December 2026 claim
     { say: 'On December fourth, the open A I math release added six papers claiming that the smooth Poincare conjecture fails in four dimensions.', text: 'On 4 December, the OpenAI math release added six papers claiming that the smooth Poincaré conjecture fails in four dimensions.' },
     { say: 'One route uses Khovanov homology, and the other uses monopoles. A Lean proof states the headline result.' },
     { say: 'The papers are model written and not yet reviewed, and this site has not run the proof. Until experts and a build agree, it is a claim.' },
   ],
-  [ // 11 Recall quiz
-    { say: "That's the lecture. Try the six questions from memory, and tap ask if anything was unclear." },
+  [ // 12 Recall quiz
+    { say: "That's the lecture. Try the seven questions from memory, and tap ask if anything was unclear." },
   ],
 ];
