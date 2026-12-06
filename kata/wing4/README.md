@@ -146,6 +146,17 @@ keeps 0.85 of it to x = 4 where Re 100 keeps 0.79. So the ratio climbs with widt
 move with the Reynolds number: the shortfall is not mostly viscous loss ahead of the first plane, which is what we
 had guessed. What it is has no derivation yet. The a/c = 8 state takes ~15 min.
 
+## The flow, drawn: `field4.py`, `js/flow.js`, `/wing4/flow/`
+
+`python field4.py <state.npz>` samples a `disc4.py` state for the browser: ux, us, uy and p on a stretched grid in
+(x, s, y) (127 × 91 × 53, fine at the section and the rim), and p on the skin (64 round the section × 49 radii), as
+Int16 in `data/field-<tag>.bin` with the axes in `.json`. It interpolates linearly in the mesh's own tetrahedra from
+the vertex values (its own point location: 6 s, where skfem's `probes` would take hours here). The page slices the
+four-dimensional field two ways: **w = w0**, drawn in (x, y, z), where the round wing is a strip and, on w = 0,
+streamlines are true ones; and **x = x0**, drawn in (y, z, w), where the flow across the stream is a ring round the
+rim (field lines of the cross-flow, not particle paths; the page says so). `test/flow.selftest.mjs` checks the field
+in node: the skin's pressure alone integrates to a lift coefficient of 0.402 against the run's 0.382.
+
 ## `js/law.js`: the law, for a flight model
 
 No DOM, no imports, **generated** by `node kata/wing4/mklaw.mjs` from `data/line.json` and `data/section-tau*.json`

@@ -7329,6 +7329,11 @@
   ],
   "notListed": [
     {
+      "glob": "kata/wing4/flow",
+      "kind": "content",
+      "reason": "the computed-flow viewer inside WING⁴ (kata.mino.mobi/wing4/flow/): streamlines and pressure round the round wing, in slices"
+    },
+    {
       "glob": "parts/site",
       "kind": "internal",
       "reason": "the served asset root of the parts surface (parts.mino.mobi); parts/ itself is the worker and the index library"

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#07080c" />
+<meta name="description" content="The computed flow round a wing in four dimensions, seen in three-dimensional slices: streamlines over the wing, the pressure on its skin, and the ring its wake leaves across the stream." />
+<title>WING⁴ flow — kata.mino.mobi</title>
+<link rel="icon" href="data:," />
+<style>
+:root { --bg: #07080c; --panel: #0e1017; --text: #e9e4da; --dim: #9a958c; --border: #262833; --ice: #6fe0ff; --gold: #ffd27a; --rose: #ff86c6; --mono: ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace; --sans: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+* { box-sizing: border-box; } html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); }
+#bar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; border-bottom: 1px solid var(--border); font: 600 12px var(--mono); color: var(--dim); }
+#bar b { color: var(--text); font-size: 15px; letter-spacing: 0.12em; } a { color: var(--ice); } #bar a { color: var(--dim); }
+label { display: flex; gap: 8px; align-items: center; font: 600 12px var(--mono); color: var(--dim); } span.v { color: var(--gold); min-width: 3.4em; }
+select { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; font: 600 12px var(--mono); padding: 6px 10px; }
+input[type=range] { accent-color: var(--ice); width: 150px; }
+main { max-width: 900px; margin: 0 auto; padding: 14px 16px 50px; }
+h2 { font: 700 12px var(--mono); color: var(--dim); letter-spacing: 0.1em; text-transform: uppercase; margin: 22px 0 8px; } h2 em { color: var(--gold); font-style: normal; text-transform: none; letter-spacing: 0; }
+p { line-height: 1.6; color: #c9c3b8; max-width: 760px; } p b { color: var(--text); }
+.ctl { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 8px 0; }
+.out { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 10px 0; }
+.out div { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font: 12px var(--mono); color: var(--dim); } .out b { display: block; color: var(--text); font-size: 20px; margin-top: 4px; }
+svg { width: 100%; height: auto; display: block; border: 1px solid var(--border); border-radius: 10px; background: #0b0d13; }
+table { border-collapse: collapse; font: 13px var(--mono); margin: 8px 0; } td, th { padding: 4px 14px 4px 0; text-align: left; color: #c9c3b8; } th { color: var(--dim); font-weight: 600; } td.bar { width: 260px; } td.bar i { display: inline-block; height: 10px; background: var(--rose); border-radius: 2px; vertical-align: middle; }
+.note { border-left: 3px solid var(--gold); padding: 2px 0 2px 12px; color: var(--dim); font-size: 14px; }
+#view { width: 100%; height: min(68vh, 620px); display: block; border: 1px solid var(--border); border-radius: 10px; background: #0b0d13; touch-action: none; cursor: grab; }
+.legend { display: flex; align-items: center; gap: 10px; font: 12px var(--mono); color: var(--dim); margin: 8px 0; } .legend i { display: block; width: 180px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, rgb(41,143,255), rgb(214,209,199), rgb(255,84,61)); }
+#gone { color: var(--gold); font: 12px var(--mono); min-height: 1.4em; }
+</style>
+</head>
+<body>
+<div id="bar"><b>WING⁴ · FLOW</b><a href="../">the law</a><a href="../../">kata</a><a href="../../papers/w2/paper.html">the write-up</a><a href="../README.md">notes</a></div>
+<main>
+  <p class="note" id="status">Loading a computed flow (4 MB)…</p>
+  <div class="ctl">
+    <label>look at <select id="mode"><option value="along">a slice along the stream (x, y, z)</option><option value="across">a volume across the stream (y, z, w)</option></select></label>
+    <label><span id="cutname">slice at w =</span> <input type="range" id="cut" min="0" max="5" step="0.05" value="0" /><span class="v" id="cutv">0</span></label>
+  </div>
+  <div class="ctl">
+    <label><input type="checkbox" id="lines" checked /> streamlines</label>
+    <label><input type="checkbox" id="skin" checked /> pressure on the wing</label>
+    <label><input type="checkbox" id="sheet" /> pressure on a plane</label>
+    <label id="sheetzwrap">plane at z = <input type="range" id="sheetz" min="-5" max="5" step="0.1" value="0" /><span class="v" id="sheetzv">0</span></label>
+    <label><input type="checkbox" id="spin" /> turn</label>
+  </div>
+  <canvas id="view"></canvas>
+  <div class="legend"><span>suction</span><i></i><span>pressure</span><span style="margin-left:14px">saturates at a pressure coefficient of ±0.6</span></div>
+  <div id="gone"></div>
+
+  <div id="what-along">
+    <h2>What this is <em>the section diagram, one dimension up</em></h2>
+    <p>The textbook picture of a wing is its cross-section with streamlines drawn over it. A wing in four dimensions is a sheet with a chord along the stream and a <b>span of two dimensions</b>, here a disc. Cut the four-dimensional flow with the slice w = 0 and you get this: three dimensions, in which the round wing appears as a strip as wide as its diameter. On this slice the flow has no part pointing out of it, so <b>these are real streamlines</b>: fluid that starts in the slice stays in it. Gold lines start just above the wing, blue just below.</p>
+    <p><b>Move the slice</b> off centre and the strip narrows, because the slice now crosses the disc along a shorter chord of it; past the rim it misses the wing altogether, and you see only the air going round. Off centre the fluid does leave the slice, sideways in the direction you cannot see (inward over the top of the wing, outward beneath it); lines fade as they do.</p>
+    <p><b>Pressure on a plane</b> lays the familiar section picture into the slice: suction over the top, pressure beneath, at whatever span position you put the plane.</p>
+  </div>
+  <div id="what-across" style="display:none">
+    <h2>What this is <em>the wake, seen end on</em></h2>
+    <p>Stand in the stream and look at one station: everything at a single distance x behind the leading edge. In four dimensions that is a three-dimensional volume. Where it cuts the wing, the wing is a thin round plate. Behind the wing there is only what it left.</p>
+    <p>The lines are the flow <b>across</b> the stream in this volume: down through the middle where the wing pushed the air, up and round outside the rim. An aeroplane of ours leaves two trailing vortices, one from each tip. A round wing in four dimensions has one rim and no tips, and what it leaves is this: a <b>ring</b>, the same in every direction of the span. The cost of lift is the energy in this motion, which is why the wing's drag due to lift is the added mass of a disc (<a href="../">the law</a>).</p>
+    <p>These are <b>not paths fluid takes</b>. The fluid is passing through this volume at about the speed of the stream, and the motion drawn is a tenth of that or less. Slide the station back and the ring weakens as viscosity spreads it, quickly at this Reynolds number. The grey circle marks where the rim was.</p>
+  </div>
+
+  <h2>Where it comes from</h2>
+  <p>One steady solution of the Navier–Stokes equations for the whole round wing, by finite elements on about 140 thousand tetrahedra, run on GitHub's runners (<code>disc4.py</code>, run <code>disc-1</code>; sampled by <code>field4.py</code>). The flow is unchanged by rotation in the span plane, which is what lets three coordinates hold a four-dimensional field, and is also an assumption: nobody has checked that this steady flow is stable to disturbances without that symmetry. The solver agrees with a separate plane computation of the section to about 1% (<a href="../../papers/w2/paper.html">the write-up</a>, section 6). Not audited.</p>
+</main>
+<script type="module" src="../js/flow.js"></script>
+</body>
+</html>
