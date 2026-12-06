@@ -33,10 +33,10 @@ _Regenerated 2026-12-06 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-12-06, 100 members / 213 posts):
+**Neighborhood spark** (bisk 2026-12-06, 100 members / 206 posts):
 - Mood: Fair 🌤 (trust)
-- Distinctive words: gta, bluesky, tbh
-- Top post: "we go now to our subgenre awards best roguelike: gta6 best dating sim: gta6 racing: gta6 hunting: gta6 fishing: gta6 rpg" — @segyges.bsky.social
+- Distinctive words: gta, idk, lmao
+- Top post: "" — @sneptech.bsky.social
 <!-- BRIEF_END -->
 
 ## Step 1 — Load context
