@@ -2963,6 +2963,184 @@
       "note": "A short editorial: first-order technology sits between a human and nature, second-order between a human and other technology, third-order between technologies, with the human out of the loop. A clean vocabulary for agent-to-agent work (the board's agents and wakes are third-order, with the operator's approval as the one human gate). The fuller treatment is in Floridi's The Fourth Revolution (2014), ch. 2. Proposed tier B. SSRN refuses automated fetches, so the copy was confirmed through Crossref (10.2139/ssrn.3859237), not downloaded. Added 6 December 2026 from a Bluesky thread by @elucidating.extradimensional.space (bsky.app/profile/elucidating.extradimensional.space/post/3n3zhgkguhk2c), which cites it for the claim that no single accountable grand knower exists, even in principle.",
       "added": "2026-12-06",
       "proposed_tier": "B"
+    },
+    {
+      "id": "work-145",
+      "rank": 127,
+      "tier": "N",
+      "branch": "economics",
+      "authors": [
+        "Stefan Wuchty",
+        "Benjamin F. Jones",
+        "Brian Uzzi"
+      ],
+      "title": "The Increasing Dominance of Teams in Production of Knowledge",
+      "year": "2007",
+      "relevance": "Across 19.9 million papers and 2.1 million patents, teams take over knowledge production and produce the most-cited work",
+      "links": [
+        {
+          "url": "https://www.kellogg.northwestern.edu/faculty/jones-ben/htm/Teams.ScienceExpress.pdf",
+          "kind": "full",
+          "label": "Author's copy (Kellogg, PDF)"
+        },
+        {
+          "url": "https://doi.org/10.1126/science.1136099",
+          "kind": "publisher",
+          "label": "DOI (Science 316(5827):1036–1039)"
+        }
+      ],
+      "status": "verified",
+      "note": "The empirical companion to Jones's burden of knowledge: team size rises in almost every field for fifty years, and team work is cited more. When one head can't hold a field, the field is held by many. Proposed tier B. Added 6 December 2026.",
+      "added": "2026-12-06",
+      "proposed_tier": "B"
+    },
+    {
+      "id": "work-146",
+      "rank": 128,
+      "tier": "N",
+      "branch": "economics",
+      "authors": [
+        "Nicholas Bloom",
+        "Charles I. Jones",
+        "John Van Reenen",
+        "Michael Webb"
+      ],
+      "title": "Are Ideas Getting Harder to Find?",
+      "year": "2020",
+      "relevance": "Research productivity falls about 5% a year: the same growth needs ever more researchers",
+      "links": [
+        {
+          "url": "https://web.stanford.edu/~chadj/IdeaPF.pdf",
+          "kind": "full",
+          "label": "Author's copy (Stanford, PDF)"
+        },
+        {
+          "url": "https://doi.org/10.1257/aer.20180338",
+          "kind": "publisher",
+          "label": "DOI (American Economic Review 110(4):1104–1144)"
+        }
+      ],
+      "status": "verified",
+      "note": "Measured in chips (Moore's law), crop yields, drugs and firms: holding growth constant takes a researcher count that doubles roughly every 13 years. The aggregate consequence of the knowledge burden, and the baseline against which agents that raise each person's reach would show up. Proposed tier B. Added 6 December 2026.",
+      "added": "2026-12-06",
+      "proposed_tier": "B"
+    },
+    {
+      "id": "work-147",
+      "rank": 129,
+      "tier": "N",
+      "branch": "organization",
+      "authors": [
+        "V. A. Graicunas"
+      ],
+      "title": "Relationship in Organization",
+      "year": "1937",
+      "relevance": "Span of control: a supervisor's relationships grow far faster than the people supervised",
+      "links": [
+        {
+          "url": "https://openlibrary.org/works/OL18323367W",
+          "kind": "catalog",
+          "label": "Open Library (in Gulick & Urwick, eds., Papers on the Science of Administration)"
+        }
+      ],
+      "status": "verified",
+      "note": "With n direct reports a supervisor must manage n(2^(n−1) + n − 1) relationships: direct, cross and group. 5 reports give 100, 6 give 222. First published in the Bulletin of the International Management Institute (1933). The closest classical statement of the operator's thread limit: what grows isn't the threads but the relations among them, which is why keeping agents' threads independent (as the board's design does) matters more than how many there are. Proposed tier A. Added 6 December 2026.",
+      "added": "2026-12-06",
+      "proposed_tier": "A"
+    },
+    {
+      "id": "work-148",
+      "rank": 130,
+      "tier": "N",
+      "branch": "cognition",
+      "authors": [
+        "R. I. M. Dunbar"
+      ],
+      "title": "Neocortex size as a constraint on group size in primates",
+      "year": "1992",
+      "relevance": "The origin of 'Dunbar's number': a cognitive ceiling on the relationships one mind can keep",
+      "links": [
+        {
+          "url": "https://doi.org/10.1016/0047-2484(92)90081-J",
+          "kind": "publisher",
+          "label": "DOI (Journal of Human Evolution 22(6):469–493)"
+        }
+      ],
+      "status": "verified",
+      "note": "Group size in primates tracks relative neocortex size; extrapolated to humans, about 150. Read with Lindenfors et al. (2021), which finds the human estimate unsupported. Useful here as the shape of the claim (a per-mind ceiling on live relations), not as a number. Proposed tier B. Added 6 December 2026.",
+      "added": "2026-12-06",
+      "proposed_tier": "B"
+    },
+    {
+      "id": "work-149",
+      "rank": 131,
+      "tier": "N",
+      "branch": "cognition",
+      "authors": [
+        "Patrik Lindenfors",
+        "Andreas Wartel",
+        "Johan Lind"
+      ],
+      "title": "‘Dunbar's number’ deconstructed",
+      "year": "2021",
+      "relevance": "The counterweight: the data give a 95% interval of roughly 2 to 520 for a human group-size limit",
+      "links": [
+        {
+          "url": "https://doi.org/10.1098/rsbl.2021.0158",
+          "kind": "full",
+          "label": "Open access, CC BY (Biology Letters 17(5):20210158)"
+        }
+      ],
+      "status": "verified",
+      "note": "Re-running Dunbar's comparative analysis with modern methods and data gives estimates too wide to name a number. A warning for any 'ideodunbar' claim: measure the operator's limit directly, don't borrow one. Proposed tier B. Added 6 December 2026.",
+      "added": "2026-12-06",
+      "proposed_tier": "B"
+    },
+    {
+      "id": "work-150",
+      "rank": 132,
+      "tier": "N",
+      "branch": "cognition",
+      "authors": [
+        "Nelson Cowan"
+      ],
+      "title": "The magical number 4 in short-term memory: A reconsideration of mental storage capacity",
+      "year": "2001",
+      "relevance": "Working memory holds about four chunks: a hard floor under how much context one person keeps active",
+      "links": [
+        {
+          "url": "https://doi.org/10.1017/S0140525X01003922",
+          "kind": "publisher",
+          "label": "DOI (Behavioral and Brain Sciences 24(1):87–114)"
+        }
+      ],
+      "status": "verified",
+      "note": "Revises Miller's seven to about four chunks once rehearsal and grouping are controlled for. The operator holds more than four threads only by chunking them, and a well-kept thread is one that chunks: a status line, a board card. Proposed tier B. Added 6 December 2026.",
+      "added": "2026-12-06",
+      "proposed_tier": "B"
+    },
+    {
+      "id": "work-151",
+      "rank": 133,
+      "tier": "N",
+      "branch": "attention",
+      "authors": [
+        "Sophie Leroy"
+      ],
+      "title": "Why is it so hard to do my work? The challenge of attention residue when switching between work tasks",
+      "year": "2009",
+      "relevance": "Switching threads leaves attention behind on the last one, and unfinished tasks leave the most",
+      "links": [
+        {
+          "url": "https://doi.org/10.1016/j.obhdp.2009.04.002",
+          "kind": "publisher",
+          "label": "DOI (Organizational Behavior and Human Decision Processes 109(2):168–181)"
+        }
+      ],
+      "status": "verified",
+      "note": "Experiments: people perform worse on a new task after leaving an unfinished one, unless the first was finished or the switch was under time pressure. The per-switch cost of holding many agent threads, and an argument for closing threads (or parking them in a record) rather than leaving them open. Proposed tier A. Added 6 December 2026.",
+      "added": "2026-12-06",
+      "proposed_tier": "A"
     }
   ]
 }
