@@ -769,9 +769,12 @@ for games, and this is a modelling programme with publications to come. The game
   (no edge does that; it is F02); `figures/ages.mjs` now draws a Schwarzschild diamond only where bracket4's own pair
   differs by > 2% (12 stars; across codes it drew 24). yields4 / abund4 / galaxy4 / gen2 stay as computed (the explosion
   chain is blocked by F01; gen 2's ladders ran on the pre-F02 gas). The paper's notice, the status page, section 4 (a
-  caveat on the edge comparison) and the audit sheet's F02 entry say so. **evolve4-31** (queued once evolve4-30g clears):
-  the Schwarzschild column on the audited gas, the 61 commands of evolve4-30 without `ledoux=0.02`, `tag=f02s`; then
-  bracket4 from f02 / f02s and the ledger's bracketMoved. The reading
+  caveat on the edge comparison) and the audit sheet's F02 entry say so. **Leg g (run 47667555880):** G 10⁻¹⁷ s 1.5152
+  1.0 still burns, Xc 0.174 → 0.112 at 41.09 Gyr (v3 stopped at 0.0241, 42.83), 0.4–0.6% younger than v3 at fixed Xc
+  (0.5 → 0.112). **evolve4-31** (queued 2026-12-06 21:35Z, 17 groups, 62 commands): the Schwarzschild column on the
+  audited gas, the 61 commands of evolve4-30 without `ledoux=0.02`, `tag=f02s` (ev31-00 … 15), plus that last Ledoux star
+  carried on (ev31-16); then bracket4 from f02 / f02s and the ledger's bracketMoved, and a small refresh of ages4 / ash4 /
+  `star/aged.js` once the Ledoux star lands. The reading
   draft, status page and hub carry the notice; the audit sheet's "audit of 2026-12-03" section tracks each finding.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
