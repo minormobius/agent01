@@ -1,10 +1,10 @@
 {
- "run": "evolve4-30d",
- "why": "F02 (Astra's audit): leg d of the 61-star Ledoux rerun with the fixed electron EOS; 20 stars resume from leg c's checkpoints",
+ "run": "evolve4-30e",
+ "why": "F02 (Astra's audit): leg e of the 61-star Ledoux rerun with the fixed electron EOS; the last 12 stars resume from leg d's checkpoints",
  "minutes": 330,
  "groups": [
   {
-   "name": "ev30d-00",
+   "name": "ev30e-00",
    "cmds": [
     "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1 grav=1 ledoux=0.02 tag=f02",
     "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1.25 grav=1 ledoux=0.02 tag=f02",
@@ -13,36 +13,18 @@
    ]
   },
   {
-   "name": "ev30d-01",
+   "name": "ev30e-01",
    "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 2.5 grav=1 ledoux=0.02 tag=f02",
     "node four/atom/tools/evolve.mjs four 1e-17 1.55 1.25 grav=1 ledoux=0.02 tag=f02",
     "node four/atom/tools/evolve.mjs four 1e-17 1.55 1.6 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.55 2 grav=1 ledoux=0.02 tag=f02"
+    "node four/atom/tools/evolve.mjs four 1e-17 1.55 2 grav=1 ledoux=0.02 tag=f02",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.6 1.25 grav=1 ledoux=0.02 tag=f02"
    ]
   },
   {
-   "name": "ev30d-02",
+   "name": "ev30e-02",
    "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-17 1.55 2.5 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.6 1.25 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.6 2.5 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.6 4 grav=1 ledoux=0.02 tag=f02"
-   ]
-  },
-  {
-   "name": "ev30d-03",
-   "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-17 1.65 1.25 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.65 2 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.65 4 grav=1 ledoux=0.02 tag=f02",
-    "node four/atom/tools/evolve.mjs four 1e-20 1.5152 1.7543876 grav=1 ledoux=0.02 tag=f02"
-   ]
-  },
-  {
-   "name": "ev30d-04",
-   "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-20 1.6 2.514575962 grav=1 ledoux=0.02 tag=f02",
+    "node four/atom/tools/evolve.mjs four 1e-20 1.5152 1.7543876 grav=1 ledoux=0.02 tag=f02",
     "node four/atom/tools/evolve.mjs four 1e-17 1.5152 0.7811811944 grav=1 ledoux=0.02 tag=f02",
     "node four/atom/tools/evolve.mjs four 1e-17 1.55 0.974202789 grav=1 ledoux=0.02 tag=f02",
     "node four/atom/tools/evolve.mjs four 1e-20 1.55 2.279535952 grav=1 ledoux=0.02 tag=f02"

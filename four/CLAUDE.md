@@ -734,7 +734,12 @@ for games, and this is a modelling programme with publications to come. The game
   the stop move +5.0 / −5.5 / −0.6 / −1.0%. The G 10⁻¹⁷ / 10⁻²⁰ s 1.5152 stars have reached Xc ~0.375 too, where Xc
   wanders by ±0.005 over the leg (a core mixing back hydrogen), so they may stop there as v3's 0.78 did. New whole lives:
   G 10⁻¹¹ s 1.8 / 1.85 +29.3 / +27.8%, G 10⁻¹⁷ s 1.8 0.82 +18.3%, s 1.65 0.90 +3.2%; every s 1.55–1.65 star from 1.6 up
-  and G 10⁻²⁰ s 1.65 within ±0.8%. **evolve4-30d** requeues the 20 unfinished. The reading
+  and G 10⁻²⁰ s 1.65 within ±0.8%. **evolve4-30d** requeues the 20 unfinished. **Leg d (run 47573676484):** 49 of 61
+  finished; the 8 new ones (G 10⁻¹⁷ s 1.55–1.65 at 1.25–4, G 10⁻²⁰ s 1.6) within −0.8 to +1.1% of v3, and v3's stops at
+  G 10⁻¹⁷ s 1.5152 2.5 (Xc 0.0678) and s 1.55 2.5 (0.0541) recur to four figures. The G 10⁻¹⁷ / 10⁻²⁰ s 1.5152 stars got
+  past Xc 0.375 (now 0.07–0.31), except 0.78, crawling at 0.371 where v3 stopped (0.3705) on steps now ~0.5 Gyr; G 10⁻¹⁷
+  s 1.55 1.25 had a core-mixing episode (Xc 0.039 → 0.085) and is burning down again. Slow stars make ~40–250 models a
+  leg. **evolve4-30e** requeues the last 12 (3 groups). The reading
   draft, status page and hub carry the notice; the audit sheet's "audit of 2026-12-03" section tracks each finding.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
