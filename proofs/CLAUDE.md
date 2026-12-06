@@ -671,7 +671,7 @@ chatbot. The Riemann deck was the first; the shell was pulled out of it on
 ## `/exotic/` (family 381): spheres in higher dimensions, and the exotic four-sphere claim
 
 ```bash
-node proofs/exotic/exotic.selftest.mjs                 # ~3 s, 375 checks
+node proofs/exotic/exotic.selftest.mjs                 # ~3 s, 380 checks
 node proofs/deck/build-narration.mjs proofs/exotic     # after editing lecture.js
 node proofs/exotic/build-context.mjs                   # after editing a slide, or a rebuild of data.js
 ```
@@ -767,6 +767,23 @@ CAD⁴'s knot assemblies (`kata/cad4`, "a knot that isn't" / "a knot that is").
   selftest checks the braid's monodromy round B, C and A in the 4D core, the
   holes' separation and continuity, all 11 slots and 8 seams in the w = 0 slice,
   the spun bars' mirror pairs, caps vanishing at their edge, and finiteness.
+  **The slice can lean (2026-12-06, the owner's ask: CAD⁴'s controls).** Each piece
+  is stored as its 4D boundary, (a surface mesh) × (a curve) as prisms, or (curve ×
+  curve) for the slots and strands; `cut()` finds where h = E[3]·p − off changes
+  sign (marching prisms → polygons, marching triangles → segments), so any frame E
+  works, with CAD⁴'s convention (E[0..2] span the slice, E[3] unseen; `turn` and
+  `lift` are its functions). The core is F × base with Φ_b a disc twist (rigid
+  inside radius 0.7 of the pair's midpoint, fading by 0.95), so the fiber mesh
+  moves with the holes. The page has CAD⁴'s spring-loaded **lever** (ana/kata,
+  rate control), **pad** (twist into w about screen across/up), **⊞ square**, and
+  the **axes overlay** (x, y, z, w projected into the slice, shrinking as they
+  lean out; w in the claim colour). Budget: about 9k triangles and 4k segments
+  assembled; slicing ~11 ms and painting ~50 ms in headless (software) Chromium.
+  `tube.js` caches colour mixes and skips the hairline stroke on see-through
+  surfaces (`thin`) for this. Mesh resolutions in `build()` are the knob if it is
+  slow on a phone. The selftest checks the marching cut against the analytic
+  chord at w = 0.5, a full turn of the frame giving back the level slice, and a
+  tilted slice being finite.
 - **Slide 15 is the claim, and it stays "unverified".** It quotes the
   comparator statement (`¬ SmoothConjectureFor 4`, standard axioms only) and
   reads the paper count from `../data.js`. Its notes give the history of

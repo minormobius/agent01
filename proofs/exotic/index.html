@@ -22,6 +22,18 @@
 .stmt { padding: 0.1rem 0.8rem; font-family: var(--serif); font-size: 0.8rem; color: var(--fg); }
 .stmt p { margin: 0.2rem 0; }
 .stmt span { font-family: var(--mono); font-size: 0.62rem; color: var(--muted); }
+.fig.four { position: relative; }
+.w .axes4 { position: absolute; right: 4px; top: 2px; left: auto; width: 72px; height: 72px; pointer-events: none; }
+.axes4 text { font-family: var(--mono); }
+.pad4, .lever4 { position: absolute; bottom: 8px; touch-action: none; border: 2px solid var(--rule); background: color-mix(in srgb, var(--bg) 55%, transparent); }
+.pad4 { left: 8px; width: 64px; height: 64px; border-radius: 50%; cursor: grab; }
+.pad4 i { position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; background: var(--faint); opacity: 0.8; pointer-events: none; }
+.pad4 span { position: absolute; left: -12px; right: -12px; top: -14px; text-align: center; font: 9px var(--mono); color: var(--muted); pointer-events: none; white-space: nowrap; }
+.lever4 { right: 10px; bottom: 20px; width: 32px; height: 84px; border-radius: 16px; cursor: ns-resize; background: linear-gradient(rgba(56, 242, 224, 0.2), color-mix(in srgb, var(--bg) 40%, transparent) 50%, rgba(255, 102, 184, 0.2)); }
+.lever4 i { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--faint); opacity: 0.85; pointer-events: none; }
+.lever4 b, .lever4 em { position: absolute; left: -6px; right: -6px; text-align: center; font: 600 9px var(--mono); font-style: normal; pointer-events: none; }
+.lever4 b { top: -13px; } .lever4 em { bottom: -13px; }
+.pad4.live, .lever4.live { border-color: var(--claim); }
 .lean { font-family: var(--mono); font-size: 0.62rem; background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 0.45rem; margin: 0.3rem 0.8rem; white-space: pre-wrap; color: var(--fg); }
 </style>
 </head>
@@ -605,30 +617,43 @@ const SLIDES = [
 },
 {
   ch: '2026', t: 'The recipe assembled in four dimensions: a 3D slice you move through ana and kata',
-  cap: 'Every piece of the recipe drawn as a real shape in four-space, seen the only way we can: one 3D slice at a time. The slider moves the slice along the fourth direction (ana is +w, kata is −w). Assemble it, then sweep through the finished thing.',
+  cap: 'Every piece of the recipe drawn as a real shape in four-space, seen the only way we can: one 3D slice at a time. The pill moves the slice along the fourth direction (ana is +w, kata is −w), the pad tilts it into w, and the axes show where you are looking. Assemble it, then move through the finished thing.',
   pred: { q: 'A piece flies in along the fourth direction, straight toward your slice. What do you see first?', opts: ['it slides in from the edge of the picture', 'nothing, then it appears out of nowhere and grows'], a: 1, why: 'It appears from nothing. A slice only shows what lies at its own w; a piece approaching in w is invisible until its nearest edge reaches the slice, then its cut grows, as a ball passing through a sheet of paper shows up as a dot that becomes a disc. Watch the caps arrive.' },
   do: 'Assemble it to the end, then sweep ana/kata both ways through the finished assembly.',
-  notes: `<h3>Reading the picture</h3><p>Space here has four directions, x, y, z and w. The picture is the 3D slice w = (slider), and you can turn it. Everything you see is the cut of a 4-dimensional piece by that slice, so moving the slider is moving through the fourth dimension. Slide 2 did this to S³ one dimension down.</p><h3>The core (grey, then coloured as bars attach)</h3><p>The core is fiber × base, from the previous two slides. The fiber, a disc with holes p, q and y, lies flat in x and z. The base, a pair of pants (a disc with holes B and C), stands in y and w. A slice w = constant cuts the base along vertical lines, so it shows a stack of fibers: a solid with three tunnels that turn as you go up. Near the middle of ana/kata the slice passes through the base's holes B and C, and the stack breaks into three blocks. Above and below, it passes beside them, and the tunnels turn a quarter of the way one way at positive w and the other way at negative w. No single slice contains a whole lap round B: the half-twist is spread across the fourth direction, which is exactly why the core is 4-dimensional. Every surface of the slice belongs to one of the paper's eight seams: the tunnel walls are seams 0 (p and q, which the half-twist swaps) and 1 (y); the outer wall is seam 2; the top and bottom ends lie over the outer loop A (seam 3); the ends at the breaks lie over B and C, split into the part the twist leaves still (seams 4, 5) and the rotating disc round the twisting pair (seams 6, 7, the paper's order-two exceptional fibers). The circles where two of these surfaces meet are the eleven slots. At the break over C one tunnel end is plugged: that is the corner the paper fills.</p><h3>The bars</h3><p>Each bar lands on the pair of seams it glues to, and those surfaces take its colour. The knot bars 03 and 12 are S¹ × H(K): H(K) is a ball with two parallel strands of a knot removed (a trefoil in bar 03, a figure-eight in bar 12, the defaults of the previous slide), and the circle factor is made by spinning it round a plane in four-space. A slice cuts each circle of that spin twice, so a knot bar always shows up as two mirror copies, which slide together and vanish as you move ana or kata. The handle bar 45 is the same kind of thing with a solid figure eight (a thickened punctured torus). The cable bar 67 is the paper's cable seam times an interval: a solid torus with a tunnel winding twice round it (the path of the half-turning pair of holes), present for a stretch of w and then simply gone.</p><h3>The caps, and the honest limits</h3><p>Each cap is T² × D², a torus times a disc. In a slice it is a torus shell, thickest at the middle of its disc and thinning to nothing at its edge: sweep ana/kata to watch the skin thin out. Each cap closes one circuit of slots, which light up as it lands. Two things are not literal. The pieces sit side by side, matched by colour, instead of touching along their seams: the finished X is a closed 4-manifold, and a closed 4-manifold cannot fit inside four-dimensional space, any more than a sphere fits flat in a plane. And the last step, relaxing onto the round sphere (shown as half of S⁴, a 4-ball, whose slices are balls), is drawn by squeezing every point inward. Freedman's theorem says a continuous deformation onto S⁴ exists; nobody can write one down, and the claim is that no smooth one exists. Nothing in a picture can show that last part, because the difference is invisible to every slice: it is in which functions count as smooth.</p>`,
+  notes: `<h3>Reading the picture</h3><p>Space here has four directions, x, y, z and w. The picture is a 3D slice, and you can turn it. Everything you see is the cut of a 4-dimensional piece by that slice, so moving the slice is moving through the fourth dimension. Slide 2 did this to S³ one dimension down.</p><h3>The controls, borrowed from CAD⁴</h3><p>The pill at the right is the lever: hold it up to move the slice ana, down to move it kata, faster the further you push; it springs back when you let go. The pad at the left twists the slice itself into the fourth direction, about what you see as across (push sideways) or up (push up and down), so the slice stops being a level w = constant and leans through the pieces. The axes at the top right show where x, y, z and w lie in your slice: an axis shrinks as it leans out of the slice, and once you twist, w (in gold) appears in the picture. ⊞ square stands the slice back up. The label under the picture says which slice you are in. Every cut, level or leaning, is computed the same way: each piece is stored as its 4-dimensional boundary, built from prisms, and the slice is found where it crosses them.</p><h3>The core (grey, then coloured as bars attach)</h3><p>The core is fiber × base, from the previous two slides. The fiber, a disc with holes p, q and y, lies flat in x and z. The base, a pair of pants (a disc with holes B and C), stands in y and w. A slice w = constant cuts the base along vertical lines, so it shows a stack of fibers: a solid with three tunnels that turn as you go up. Near the middle of ana/kata the slice passes through the base's holes B and C, and the stack breaks into three blocks. Above and below, it passes beside them, and the tunnels turn a quarter of the way one way at positive w and the other way at negative w. No single slice contains a whole lap round B: the half-twist is spread across the fourth direction, which is exactly why the core is 4-dimensional. Every surface of the slice belongs to one of the paper's eight seams: the tunnel walls are seams 0 (p and q, which the half-twist swaps) and 1 (y); the outer wall is seam 2; the top and bottom ends lie over the outer loop A (seam 3); the ends at the breaks lie over B and C, split into the part the twist leaves still (seams 4, 5) and the rotating disc round the twisting pair (seams 6, 7, the paper's order-two exceptional fibers). The circles where two of these surfaces meet are the eleven slots. At the break over C one tunnel end is plugged: that is the corner the paper fills.</p><h3>The bars</h3><p>Each bar lands on the pair of seams it glues to, and those surfaces take its colour. The knot bars 03 and 12 are S¹ × H(K): H(K) is a ball with two parallel strands of a knot removed (a trefoil in bar 03, a figure-eight in bar 12, the defaults of the previous slide), and the circle factor is made by spinning it round a plane in four-space. A slice cuts each circle of that spin twice, so a knot bar always shows up as two mirror copies, which slide together and vanish as you move ana or kata. The handle bar 45 is the same kind of thing with a solid figure eight (a thickened punctured torus). The cable bar 67 is the paper's cable seam times an interval: a solid torus with a tunnel winding twice round it (the path of the half-turning pair of holes), present for a stretch of w and then simply gone.</p><h3>The caps, and the honest limits</h3><p>Each cap is T² × D², a torus times a disc. In a slice it is a torus shell, thickest at the middle of its disc and thinning to nothing at its edge: sweep ana/kata to watch the skin thin out. Each cap closes one circuit of slots, which light up as it lands. Two things are not literal. The pieces sit side by side, matched by colour, instead of touching along their seams: the finished X is a closed 4-manifold, and a closed 4-manifold cannot fit inside four-dimensional space, any more than a sphere fits flat in a plane. And the last step, relaxing onto the round sphere (shown as half of S⁴, a 4-ball, whose slices are balls), is drawn by squeezing every point inward. Freedman's theorem says a continuous deformation onto S⁴ exists; nobody can write one down, and the claim is that no smooth one exists. Nothing in a picture can show that last part, because the difference is invisible to every slice: it is in which functions count as smooth.</p>`,
   mount(el, ctx) {
-    el.innerHTML = W(`<div class="ctl"><div class="kb"><button class="b" id="asm4">▶ assemble</button><button class="b" id="sweep">⇅ sweep ana/kata</button></div>${knob('kw', 'ana/kata w', -1.2, 1.2, 0.01, 0)}${knob('kst', 'assembly', 0, 1, 0.005, 0)}</div><div class="fig tube" style="height:60%"><canvas id="fc" aria-label="the 3D slice of the four-dimensional assembly; drag to turn"></canvas></div><div class="read"><div><b id="r1" class="sm"></b><span id="r1s"></span></div></div>`);
-    let t = 0, w0 = 0, anim = 0;
+    el.innerHTML = W(`<div class="ctl"><div class="kb"><button class="b" id="asm4">▶ assemble</button><button class="b" id="sweep">⇅ sweep</button><button class="b" id="square" title="square the slice up: back to w = constant">⊞ square</button></div>${knob('kw', 'ana/kata', -1.2, 1.2, 0.01, 0)}${knob('kst', 'assembly', 0, 1, 0.005, 0)}</div><div class="fig tube four" style="height:60%"><canvas id="fc" aria-label="the 3D slice of the four-dimensional assembly; drag to turn"></canvas><svg class="axes4" id="ax4" aria-hidden="true"></svg><div class="pad4" id="pad4" aria-label="twist your slice into w"><i></i><span>twist into w</span></div><div class="lever4" id="lev4" aria-label="move your slice ana and kata"><i></i><b>ana</b><em>kata</em></div></div><div class="read"><div><b id="r1" class="sm"></b><span id="r1s"></span></div></div>`);
+    let t = 0, anim = 0, E = F.ident(), off = 0;
     const seen = ctx.state.four || (ctx.state.four = {});
     const view = turnable($('fc'), { yaw: 0.55, pitch: 0.32, onTurn: () => picture(), onTurnEnd: () => picture() });
-    const S4 = 0.66;
+    const S4 = 0.66, ANA = '#38f2e0', KATA = '#ff66b8';
     function colours() {
       return { bar03: css('--claim'), bar12: css('--good'), bar45: css('--accent'), bar67: mixCss(css('--accent'), css('--good'), 0.5), cap: css('--bad'), corner: css('--fg') };
     }
+    const level = () => E[3].findIndex((x) => Math.abs(x) > 0.9995);
+    function sliceText() {
+      const n = E[3], m = level(), f2 = (x) => (Math.abs(x) < 0.005 ? '0' : x.toFixed(2));
+      return m >= 0 ? `slice: ${'xyzw'[m]} = ${f2(off * Math.sign(n[m]))}` : `slice ⟂ (${n.map(f2).join(', ')}) at ${f2(off)}`;
+    }
+    // the axes: where x, y, z and w lie in your slice, shorter the more they lean out of it (CAD⁴'s overlay)
+    function axes() {
+      const svg = $('ax4'), L = 26, c = 36, fg = css('--fg'), gold = css('--claim');
+      const it = [0, 1, 2, 3].map((a) => { const s3 = [E[0][a], E[1][a], E[2][a]], len = Math.hypot(...s3), [v] = K.view([s3], view.yaw, view.pitch); return { name: 'xyzw'[a], col: a === 3 ? gold : fg, len, x: v[0], y: v[1], z: v[2] }; }).sort((p, q) => p.z - q.z);
+      svg.innerHTML = `<circle cx="${c}" cy="${c}" r="2" fill="${fg}" opacity="0.5"/>` + it.filter((a) => a.len > 0.04).map((a) => `<g opacity="${(0.35 + 0.65 * a.len).toFixed(2)}"><line x1="${c}" y1="${c}" x2="${c + a.x * L}" y2="${c - a.y * L}" stroke="${a.col}" stroke-width="1.6"/><text x="${c + a.x * (L + 8)}" y="${c - a.y * (L + 8) + 3.5}" fill="${a.col}" font-size="10" font-weight="600" text-anchor="middle">${a.name}</text></g>`).join('');
+    }
     function picture() {
-      const s = F.scene(t, w0), C = colours(), items = [], fg = css('--fg'), mu = css('--muted'), fa = css('--faint');
-      const P = (p) => F.squish(p, s.relax, w0).map((v) => v * S4), V = (L) => K.view(L.map(P), view.yaw, view.pitch);
+      const s = F.sceneIn(t, E, off), C = colours(), items = [], fg = css('--fg'), mu = css('--muted'), fa = css('--faint');
+      const P = (p) => F.squish(p, s.relax, off).map((v) => v * S4), V = (L) => K.view(L.map(P), view.yaw, view.pitch);
       const seamCol = (k) => { const m = +k.slice(4); return s.lit[m] ? C[s.lit[m]] : m <= 1 ? fg : mu; };
+      const colOf = (k) => (k && k.startsWith('seam') ? seamCol(k) : C[k]);
       for (const it of s.items) {
-        if (it.kind === 'tris') items.push({ tris: it.tris.map(V), color: it.key.startsWith('seam') ? seamCol(it.key) : C[it.key], alpha: it.alpha });
-        else if (it.kind === 'rim') { const g = s.glow[it.slot]; items.push({ pts: V(it.pts), color: g ? C.cap : fa, width: g ? 0.026 : 0.012, flat: true }); }
-        else items.push({ pts: V(it.pts), color: it.key.startsWith('seam') ? seamCol(it.key) : C[it.key], width: it.width * S4 * (1 - 0.5 * s.relax), open: it.open, flat: it.flat, alpha: it.alpha });
+        if (it.kind === 'tris') items.push({ tris: it.tris.map(V), color: colOf(it.key), alpha: it.alpha, thin: it.alpha < 0.6 });
+        else if (it.slot) { const g = s.glow[it.slot]; for (const sg of it.segs) items.push({ pts: V(sg), color: g ? C.cap : fa, width: g ? 0.026 : 0.012, flat: true, open: true }); }
+        else for (const sg of it.segs) items.push({ pts: V(sg), color: colOf(it.key), width: it.width * S4 * (1 - 0.5 * s.relax), open: true, flat: it.flat });
       }
-      if (s.relax > 0) { const r = F.ballRadius(w0) * S4; if (r > 0.01) items.push({ tris: sphereTris(r).map((T) => K.view(T, view.yaw, view.pitch)), color: mu, alpha: 0.22 * s.relax }); }
-      view.drawMany(items, { marks: [{ x: 0, y: -1.1, text: `slice w = ${w0.toFixed(2)}`, color: mu }] });
+      if (s.relax > 0) { const r = F.ballRadius(off) * S4; if (r > 0.01) items.push({ tris: sphereTris(r).map((T) => K.view(T, view.yaw, view.pitch)), color: mu, alpha: 0.22 * s.relax }); }
+      view.drawMany(items, { marks: [{ x: 0, y: -1.1, text: sliceText(), color: mu }] });
+      axes();
       $('r1').textContent = s.stage;
       $('r1s').textContent = s.present.length ? 'in this slice: ' + s.present.join(', ') : 'this slice misses every piece';
       return s;
@@ -639,16 +664,49 @@ const SLIDES = [
       return out;
     }
     function all() {
-      $('kw').value = w0; $('kwo').textContent = w0.toFixed(2); $('kst').value = t; $('ksto').textContent = t.toFixed(2);
+      $('kw').value = off; $('kwo').textContent = off.toFixed(2); $('kst').value = t; $('ksto').textContent = t.toFixed(2);
       picture();
-      if (t >= F.TIMES.closed) { seen.closed = true; if (w0 > 0.45) seen.ana = true; if (w0 < -0.45) seen.kata = true; ctx.save(); }
+      if (t >= F.TIMES.closed) { seen.closed = true; if (off > 0.45) seen.ana = true; if (off < -0.45) seen.kata = true; ctx.save(); }
       if (seen.closed && seen.ana && seen.kata) ctx.done();
     }
     const run = (from, to, ms, set) => { cancelAnimationFrame(anim); const cv = $('fc'), t0 = performance.now(); const step = (now) => { if (!cv.isConnected) return; const u = Math.min(1, (now - t0) / ms); set(from + (to - from) * u, u); all(); if (u < 1) anim = requestAnimationFrame(step); }; anim = requestAnimationFrame(step); };
-    $('kw').oninput = () => { w0 = +$('kw').value; all(); };
+    $('kw').oninput = () => { off = +$('kw').value; all(); };
     $('kst').oninput = () => { t = +$('kst').value; all(); };
     $('asm4').onclick = () => run(t >= 0.99 ? 0 : t, 1, 14000 * (1 - (t >= 0.99 ? 0 : t)), (v) => { t = v; });
-    $('sweep').onclick = () => run(0, 1, 7000, (v) => { w0 = 1.2 * Math.sin(TAU * v); });
+    $('sweep').onclick = () => run(0, 1, 7000, (v) => { off = 1.2 * Math.sin(TAU * v); });
+    $('square').onclick = () => { E = F.ident(); all(); };
+    // CAD⁴'s two controls, spring-loaded: the lever moves the slice ana (up) and kata (down) while held, at a
+    // rate set by how far it is pushed; the pad twists the slice into w about what you see as across and up
+    const stick = { x: 0, y: 0 }, lever = { y: 0 };
+    let held = false, last = 0;
+    function tick(now) {
+      if (!$('fc').isConnected) return;
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (lever.y) off = Math.max(-1.2, Math.min(1.2, off + lever.y * 0.7 * dt));
+      if (stick.x || stick.y) {
+        const cy = Math.cos(view.yaw), sy = Math.sin(view.yaw), cp = Math.cos(view.pitch), sp = Math.sin(view.pitch);
+        if (stick.x) E = F.turn(E, F.lift(E, [cy, 0, sy]), E[3], stick.x * 1.1 * dt);
+        if (stick.y) E = F.turn(E, F.lift(E, [sp * sy, cp, -sp * cy]), E[3], stick.y * 1.1 * dt);
+      }
+      all();
+      if (held) requestAnimationFrame(tick);
+    }
+    const hold = () => { if (!held) { held = true; last = performance.now(); requestAnimationFrame(tick); } };
+    const release = () => { if (!lever.y && !stick.x && !stick.y) held = false; };
+    {
+      const pad = $('pad4'), pk = pad.querySelector('i'), lv = $('lev4'), lk = lv.querySelector('i');
+      const padMove = (e) => { const r = pad.getBoundingClientRect(); let x = ((e.clientX - r.left) / r.width) * 2 - 1, y = ((e.clientY - r.top) / r.height) * 2 - 1; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } stick.x = x; stick.y = -y; pk.style.transform = `translate(${x * 22}px, ${y * 22}px)`; };
+      const padEnd = () => { stick.x = stick.y = 0; pk.style.transform = ''; pad.classList.remove('live'); release(); };
+      pad.addEventListener('pointerdown', (e) => { e.stopPropagation(); pad.setPointerCapture?.(e.pointerId); pad.classList.add('live'); padMove(e); hold(); });
+      pad.addEventListener('pointermove', (e) => { if (pad.classList.contains('live')) padMove(e); });
+      pad.addEventListener('pointerup', padEnd); pad.addEventListener('pointercancel', padEnd);
+      const lvMove = (e) => { const r = lv.getBoundingClientRect(); const y = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1)); lever.y = -y; lk.style.transform = `translateY(${y * 30}px)`; };
+      const lvEnd = () => { lever.y = 0; lk.style.transform = ''; lv.classList.remove('live'); release(); };
+      lv.addEventListener('pointerdown', (e) => { e.stopPropagation(); lv.setPointerCapture?.(e.pointerId); lv.classList.add('live'); lvMove(e); hold(); });
+      lv.addEventListener('pointermove', (e) => { if (lv.classList.contains('live')) lvMove(e); });
+      lv.addEventListener('pointerup', lvEnd); lv.addEventListener('pointercancel', lvEnd);
+      lv.querySelector('b').style.color = ANA; lv.querySelector('em').style.color = KATA;
+    }
     all();
     return { resize: all };
   },

@@ -180,21 +180,32 @@ ok([...X.khovanov(X.KNOTS['3_1'].pd).keys()].every((k) => +k.split(',')[1] < 0),
   // the slice of the base and the seams and slots it shows
   const b0 = F.baseSlice(0), b5 = F.baseSlice(0.5);
   ok(b0.length === 3 && b0.map((v) => v.end1 + v.end2).join() === 'AB,BC,CA' && b5.length === 1 && F.baseSlice(1.05).length === 0, 'the slice w = 0 cuts the base in three pieces (between A, B, C); w = 0.5 in one; |w| > 1 misses it');
-  const c0 = F.coreSlice(0), slots = new Set(c0.filter((x) => x.kind === 'rim').map((x) => x.slot)), seams = new Set(c0.filter((x) => x.key && x.key.startsWith('seam')).map((x) => +x.key.slice(4)));
-  ok(slots.size === 11 && R.SLOTS.every(([i, j]) => slots.has(i + ',' + j)), 'the slice w = 0 shows all eleven slots as rims, and no others');
+  const s0 = F.scene(0, 0), slots = new Set(s0.items.filter((x) => x.slot).map((x) => x.slot)), seams = new Set(s0.items.filter((x) => x.key && x.key.startsWith('seam')).map((x) => +x.key.slice(4)));
+  ok(slots.size === 11 && R.SLOTS.every(([i, j]) => slots.has(i + ',' + j)), 'the slice w = 0 shows all eleven slots as curves, and no others');
   ok(seams.size === 8, 'and all eight seams as surfaces');
-  ok(c0.filter((x) => x.key === 'corner').length === 2 && F.coreSlice(0.5).every((x) => x.key !== 'corner'), 'the filled corner shows at the two ends over C and nowhere else');
-  // the bars: spun pieces show twice, mirror images; a cap's shell thins to nothing
-  const kb = F.barSlice(F.BARS4[0], 0, 0, 0, 0), zs = kb.filter((x) => x.kind === 'tube').flatMap((x) => x.pts.map((p) => p[2]));
-  ok(kb.length > 2 && Math.abs(Math.max(...zs) + Math.min(...zs)) < 1e-9 && zs.some((z) => z > 0) && zs.some((z) => z < 0), 'a knot bar S¹ × H(K) shows up twice in a slice, as mirror images');
-  ok(F.barSlice(F.BARS4[0], 0, 0, 0, F.BAR_SPIN + F.RB + 0.01).length === 0 && F.barSlice(F.BARS4[3], 0, 0, 0, F.CABLE_WHALF + 0.01).length === 0, 'past their extent in w, the bars are gone from the slice');
-  ok(F.capSlice(0, 0, 0, F.CAP.wHalf).length === 0 && F.capSlice(0, 0, 0, 0).length === 2, 'a cap T² × D² is a torus shell at the middle of its disc, and nothing past its edge');
-  // assembled: every seam has its bar, every slot its cap
-  const done = F.scene(F.TIMES.closed, 0);
-  ok(Object.keys(done.lit).length === 8 && Object.keys(done.glow).length === 11, 'assembled: all eight seams carry a bar, all eleven slots are closed by a cap');
+  const hasCorner = (w) => F.scene(0, w).items.some((x) => x.key === 'corner');
+  ok(hasCorner(0) && !hasCorner(0.5), 'the filled corner shows where the slice crosses C, and not beside it');
+  // the marching cut agrees with the analytic one: at w = 0.5 the core spans y = ±√(1 − w²) of the base
+  const ys = F.scene(0, 0.5).items.filter((x) => x.key === 'seam2').flatMap((x) => x.tris.flat().map((p) => p[1]));
+  ok(Math.abs(Math.max(...ys) / F.YS - Math.sqrt(0.75)) < 0.02 && Math.abs(Math.min(...ys) / F.YS + Math.sqrt(0.75)) < 0.02, `cut by marching prisms, the core at w = 0.5 spans the base's chord (${(Math.max(...ys) / F.YS).toFixed(3)} vs ${Math.sqrt(0.75).toFixed(3)})`);
+  // the bars: spun pieces show twice, mirror images; past their extent in w they are gone; a cap thins to nothing
+  const done = F.scene(F.TIMES.closed, 0.05), pl = F.placed(1), part = (w) => pl.find((x) => x.what === w);
+  const zs = done.items.filter((x) => x.key === 'bar03' && x.kind === 'segs').flatMap((x) => x.segs.flat().map((p) => p[2]));
+  ok(zs.length > 10 && Math.abs(Math.max(...zs) + Math.min(...zs)) < 1e-9 && Math.min(...zs) < -0.2, 'a knot bar S¹ × H(K) shows up twice in a level slice, as mirror images');
+  const cutAll = (pc, off, E = F.ident()) => pc.patches.flatMap((P) => F.cut(P, E, off, pc.Tr));
+  ok(cutAll(part('bar 03'), F.BAR_SPIN + F.RB + 0.01).length === 0 && cutAll(part('bar 67'), F.CABLE_WHALF + 0.01).length === 0, 'past their extent in w, the bars are gone from the slice');
+  ok(cutAll(part('cap 0'), F.CAP.wHalf + 0.01).length === 0 && cutAll(part('cap 0'), 0.1).length > 0, 'a cap T² × D² is a torus shell inside its disc, and nothing past its edge');
+  // a tilted slice: turning it back gives the level slice again, and a full turn changes nothing
+  let E1 = F.ident(); const n0 = F.scene(0.5, 0.23).items.reduce((a, x) => a + (x.tris || x.segs).length, 0);
+  for (let i = 0; i < 20; i++) E1 = F.turn(E1, [1, 0, 0, 0], [0, 0, 0, 1], TAU / 20);
+  const n1 = F.sceneIn(0.5, E1, 0.23).items.reduce((a, x) => a + (x.tris || x.segs).length, 0);
+  ok(n0 === n1 && E1.every((v, i) => v.every((x, k) => Math.abs(x - (i === k ? 1 : 0)) < 1e-9)), 'turning the slice once round the x–w plane brings back the same slice');
+  const tilt = F.sceneIn(0.79, F.turn(F.ident(), [1, 0, 0, 0], [0, 0, 0, 1], 0.6), 0);
+  ok(tilt.items.length > 0 && tilt.items.every((x) => (x.tris || x.segs).flat().every((p) => p.every(Number.isFinite))), 'a slice tilted into w cuts the pieces too, with finite points');
+  ok(Object.keys(F.scene(F.TIMES.closed, 0).lit).length === 8 && Object.keys(F.scene(F.TIMES.closed, 0).glow).length === 11, 'assembled: all eight seams carry a bar, all eleven slots are closed by a cap');
   ok(F.BARS4.every((b) => R.BARS.some((r) => r.seams.join() === b.seams.join())), 'the 4D bars glue onto the paper\'s seam pairs');
   let fin = true, inside = true;
-  for (const t of [0, 0.1, 0.3, 0.5, 0.7, 0.85, 1]) for (const w of [-1.2, -0.6, -0.1, 0, 0.2, 0.7, 1.2]) { const sc = F.scene(t, w); for (const it of sc.items) for (const p of it.tris ? it.tris.flat() : it.pts) { if (!p.every(Number.isFinite)) fin = false; if (sc.relax === 1 && Math.hypot(...F.squish(p, 1, w)) > F.ballRadius(w) + 1e-9) inside = false; } }
+  for (const t of [0, 0.1, 0.3, 0.5, 0.7, 0.85, 1]) for (const w of [-1.2, -0.6, -0.1, 0, 0.2, 0.7, 1.2]) { const sc = F.scene(t, w); for (const it of sc.items) for (const p of (it.tris || it.segs).flat()) { if (!p.every(Number.isFinite)) fin = false; if (sc.relax === 1 && Math.hypot(...F.squish(p, 1, w)) > F.ballRadius(w) + 1e-9) inside = false; } }
   ok(fin, 'every slice at every stage draws finite points');
   ok(inside, 'relaxed, every point lies in the ball the slice cuts from the round 4-ball');
 }

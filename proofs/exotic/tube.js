@@ -6,7 +6,10 @@
 import { css, noSelect } from '../deck/kit.js';
 import * as K from './knot3d.js';
 
-const mix = (a, b, t) => { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const A = p(hex(a)), B = p(hex(b)); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; };
+// colours are parsed once and mixes quantised to 1/32, so painting thousands of triangles stays cheap
+const RGB = new Map(), MIX = new Map();
+const rgbOf = (c) => { let v = RGB.get(c); if (!v) { const h = hex(c); v = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); RGB.set(c, v); } return v; };
+const mix = (a, b, t) => { const q = Math.round(Math.max(0, Math.min(1, t)) * 32), k = a + '|' + b + '|' + q; let v = MIX.get(k); if (!v) { const A = rgbOf(a), B = rgbOf(b); v = `rgb(${A.map((x, i) => Math.round(x + ((B[i] - x) * q) / 32)).join(',')})`; if (MIX.size > 4000) MIX.clear(); MIX.set(k, v); } return v; };
 function hex(c) {
   c = c.trim();
   if (c.startsWith('#') && c.length === 4) return '#' + [...c.slice(1)].map((x) => x + x).join('');
@@ -76,8 +79,9 @@ export function turnable(canvas, opts = {}) {
         const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], L = Math.hypot(...n) || 1;
         const lit = Math.abs((-0.35 * n[0] + 0.45 * n[1] + 0.82 * n[2]) / L);
         const A = toScreen(p), B = toScreen(q), C = toScreen(r), c = mix(it.color || accent, bg, 0.55 - 0.5 * lit);
-        g.globalAlpha = it.alpha ?? 1; g.fillStyle = c; g.strokeStyle = c; g.lineWidth = 0.6;
-        g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B[0], B[1]); g.lineTo(C[0], C[1]); g.closePath(); g.fill(); g.stroke();
+        g.globalAlpha = it.alpha ?? 1; g.fillStyle = c;
+        g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B[0], B[1]); g.lineTo(C[0], C[1]); g.closePath(); g.fill();
+        if (!it.thin) { g.strokeStyle = c; g.lineWidth = 0.6; g.stroke(); }
         g.globalAlpha = 1; continue;
       }
       const P = it.pts, M = P.length, W = (it.width || 0.055) * scale;

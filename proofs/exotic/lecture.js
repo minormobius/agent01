@@ -118,6 +118,7 @@ export const LECTURE = [
     { say: 'The bars fly in, each onto a pair of seams. A piece coming along the fourth direction appears out of nowhere and grows.', drive: ['kst', 0, 0.45] },
     { say: 'Four caps, each a torus times a disc, close the remaining circuits.', drive: ['kst', 0.45, 0.8] },
     { say: 'Sweep through the finished assembly. Every piece is a real four dimensional shape, cut by the slice.', drive: ['kw', 0.5, -0.6] },
+    { say: 'The pad on the left tilts the slice itself into the fourth direction, and the axes show where w now points. Square it up to come back.' },
     { say: 'Last, it relaxes onto a round ball. That squeeze is only a sketch. The claim is that no smooth one exists.', drive: ['kst', 0.8, 1] },
   ],
   [ // 15 The December 2026 claim
