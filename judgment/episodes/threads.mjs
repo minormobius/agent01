@@ -6,7 +6,7 @@
 // loop and merge-candidate squashes are excluded, and rebased copies count once (session + subject).
 // For P11 / E13 (judge.mino.mobi/synthesis/#P11). Output is written OUTSIDE the repo, like the rest.
 //
-//   node threads.mjs <OUT>     # reads <OUT>/principal.car, writes <OUT>/threads.json
+//   node threads.mjs <OUT>     # reads <OUT>/principal.car, writes <OUT>/threads.json and <OUT>/dump.json
 //
 // Known approximations: commits on any branch count, deployed or not; a site's first post is credited
 // with its whole history before it. The load side (threads live per day) comes from the operator's
@@ -53,9 +53,10 @@ const posts = postRows.filter((p) => p.sites.length)
 const dirCache = new Map(); const dOf = (k) => { if (!dirCache.has(k)) dirCache.set(k, dirOf(k)); return dirCache.get(k); };
 // root-level dir '' (the landing) would match everything: skip it
 const touches = (c, d) => c.files.some((f) => f === d || f.startsWith(d + '/'));
-const lastPost = new Map(), out = [];
+const lastPost = new Map(), out = [], dump = [];
 for (const p of posts) for (const s of p.sites) {
   const d = dOf(s); const prev = lastPost.get(s) ?? 0; lastPost.set(s, p.t);
+  if (d) dump.push({ t: p.t, top: p.top, site: s, prev, c: C.filter((c) => c.t <= p.t && touches(c, d)).map((c) => [c.t, c.session, c.actor[0]]) });
   if (!d) { out.push({ t: p.t, site: s, dir: null }); continue; }
   const inc = C.filter((c) => c.t > prev && c.t <= p.t && touches(c, d));
   out.push({ t: p.t, site: s, dir: d, first: prev === 0, commits: inc.length,
@@ -64,6 +65,8 @@ for (const p of posts) for (const s of p.sites) {
 const threads = {};
 for (const c of C) { if (c.actor !== 'agent' || !c.session) continue; const x = threads[c.session] ??= { a: c.t, b: c.t, n: 0, dirs: new Set() }; x.a = Math.min(x.a, c.t); x.b = Math.max(x.b, c.t); x.n++; c.dirs.forEach((d) => x.dirs.add(d)); }
 for (const x of Object.values(threads)) x.dirs = x.dirs.size;
+// For speccurve.py: every post with the full history of its directory, so any window can be cut.
+writeFileSync(OUT + '/dump.json', JSON.stringify({ posts: dump, commits: C.map((c) => [c.t, c.session, c.actor[0]]) }));
 writeFileSync(OUT + '/threads.json', JSON.stringify({ finishes: out, threads, unattributed: C.filter((c) => c.actor === 'agent' && !c.session).map((c) => c.t) }));
 const f = out.filter((x) => x.dir);
 console.log('site-posts', out.length, '| with a dir', f.length, '| with new work since last post', f.filter((x) => x.commits).length, '| first posts', f.filter((x) => x.first).length, '| threads', Object.keys(threads).length);

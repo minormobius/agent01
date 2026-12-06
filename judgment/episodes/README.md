@@ -17,6 +17,7 @@ node devanalyse.mjs $OUT           # development path vs each judge, partial cor
 node vintage.mjs $OUT              # trends by launch month, E8 within vintage, reception per unit attention vs model era
 node iteration.mjs $OUT            # the kind of each return after launch (iterkind.mjs: built out, fixed, polished); one-go share
 node threads.mjs $OUT              # each post as a finish: the commits it shows since that site's last post, and their threads (P11)
+python3 speccurve.py $OUT           # P11's specification curve: 300 analyses against time-preserving nulls (needs numpy, and $OUT/sessions.txt: counts only)
 node afterlife.mjs $OUT            # who else linked to each site on Bluesky, and when (Constellation backlink index)
 node publish.mjs $OUT              # writes ../scene/ (public columns only)
 node maps.mjs                      # writes ../maps/ from ../scene/data.json
