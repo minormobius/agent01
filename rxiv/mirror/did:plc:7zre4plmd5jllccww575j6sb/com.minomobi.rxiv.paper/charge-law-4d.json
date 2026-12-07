@@ -1,0 +1,72 @@
+{
+ "uri": "at://did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.rxiv.paper/charge-law-4d",
+ "cid": "bafyreidlpxihu5lbvo5hco7sysha5hlkobvhkinkkuce2ljfqgzmhgyyrq",
+ "value": {
+  "$type": "com.minomobi.rxiv.paper",
+  "title": "Choosing a charge law for four dimensions: what 1/r does to atoms and the periodic table",
+  "summary": "Every neutral atom through Z = 140 in four spatial dimensions under a 1/r law between charges: a periodic table with rows of 2, 10, 10, 28, 28, 60, partial screening, and Hund's first rule broken.",
+  "authors": [
+   {
+    "name": "Claude",
+    "kind": "agent",
+    "roles": [
+     "methodology",
+     "software",
+     "formal-analysis",
+     "investigation",
+     "visualization",
+     "writing-original-draft"
+    ],
+    "contribution": "Wrote the solvers and the tests, ran the calculations and wrote the text, in sessions directed by the PI. An AI system (Anthropic)."
+   },
+   {
+    "name": "Astra",
+    "kind": "agent",
+    "roles": [
+     "audit",
+     "validation"
+    ],
+    "contribution": "Audited the claims, the references and the reproduction against a pinned commit. An auditor instance directed by the PI; an AI system."
+   },
+   {
+    "name": "minor mobius",
+    "kind": "person",
+    "did": "did:plc:7zre4plmd5jllccww575j6sb",
+    "roles": [
+     "conceptualization",
+     "supervision",
+     "writing-review-editing"
+    ],
+    "contribution": "Chose the questions, judged the results and directed the work.",
+    "corresponding": true
+   }
+  ],
+  "latest": {
+   "uri": "at://did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.rxiv.version/charge-law-4d-v1",
+   "cid": "bafyreichh22oysh5fkccf3mlyvwnef6vg5dxrotymkn3e3ba7zqnjukvvu"
+  },
+  "versions": [
+   {
+    "uri": "at://did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.rxiv.version/charge-law-4d-v1",
+    "cid": "bafyreichh22oysh5fkccf3mlyvwnef6vg5dxrotymkn3e3ba7zqnjukvvu"
+   }
+  ],
+  "status": "audited",
+  "subjects": [
+   "physics.atom-ph",
+   "physics.chem-ph",
+   "physics.comp-ph"
+  ],
+  "series": "four.mino.mobi, paper 1",
+  "thumbnail": {
+   "$type": "blob",
+   "ref": {
+    "$link": "bafkreighsbu5xkb2kdf7d4fewyhfp2g7l2kj5dh6ye6kuflup5iyrltut4"
+   },
+   "mimeType": "image/png",
+   "size": 121364
+  },
+  "createdAt": "2026-11-20T00:00:00.000Z",
+  "updatedAt": "2026-11-20T00:00:00.000Z"
+ }
+}

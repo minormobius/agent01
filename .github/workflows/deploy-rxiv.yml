@@ -1,0 +1,56 @@
+name: Deploy rxiv (papers on the AT Protocol)
+
+on:
+  push:
+    branches: ['claude/hopeful-carson-z6wo62']
+    paths:
+      - 'rxiv/**'
+      - '.github/workflows/deploy-rxiv.yml'
+      - 'scripts/route-dns.mjs'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rxiv
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      # The mirror is content-addressed and the renderer escapes untrusted source: both are
+      # checked before anything ships.
+      - name: Selftest
+        run: node test/rxiv.selftest.mjs
+      - name: Install wrangler
+        run: npm install --no-save wrangler
+      # rxiv.mino.mobi is a plain route (no custom-domain slot), and a route makes no DNS.
+      - name: Ensure DNS for plain routes
+        run: node ../scripts/route-dns.mjs wrangler.jsonc --apply
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_DNS_TOKEN: ${{ secrets.CLOUDFLARE_DNS_TOKEN }}
+      - name: Deploy worker + assets
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # A green deploy is not proof: the check is the HOST answering, with the reader and the
+      # mirror both served (and tools/ not).
+      - name: Verify rxiv.mino.mobi serves (route)
+        working-directory: .
+        run: |
+          for attempt in 1 2 3 4 5 6 7 8; do
+            if curl -fsS https://rxiv.mino.mobi/ | grep -qi 'rxiv' \
+               && curl -fsS https://rxiv.mino.mobi/mirror/index.json | grep -q '"papers"'; then
+              echo "✓ rxiv.mino.mobi is live"
+              if curl -fsS https://rxiv.mino.mobi/tools/publish.mjs | grep -q 'createSession'; then
+                echo "✗ tools/ is being served: check .assetsignore"; exit 1
+              fi
+              exit 0
+            fi
+            echo "  attempt $attempt: not yet, sleeping…"; sleep 8
+          done
+          echo "✗ rxiv.mino.mobi did not serve within ~60s"; exit 1

@@ -1,0 +1,206 @@
+# rxiv: papers as AT Protocol records {.p-title}
+
+*Specification, draft 0.1, 2026-12-07. Lexicons `com.minomobi.rxiv.*`. The four schema files are at
+[/lexicons/](https://rxiv.mino.mobi/lexicons/com.minomobi.rxiv.version.json). Comments, objections and other readers
+are welcome; the reader at [rxiv.mino.mobi](https://rxiv.mino.mobi) is one implementation, not the definition.*
+
+## What this is for
+
+A preprint server keeps the PDF. That makes it a tombstone: you cannot re-render it, diff it, check its numbers or
+cite its fourth figure, and when the server goes the paper goes with it. rxiv keeps the **source**, as the authors
+wrote it, with every figure and data file the source reads, as records in **the authors' own repositories** on the AT
+Protocol. Three consequences follow from that:
+
+- **Nobody hosts the papers.** Each author's PDS does, as it hosts their posts. A reader such as this site holds
+  nothing. Anyone can build another, mirror the papers, or index them from the firehose.
+- **Every version is content-addressed.** A version record has a CID, and so does each blob it names. A citation that
+  pins the CID pins the exact bytes, and a reader can check every file it fetches against its address.
+- **The source is the paper.** A PDF is one rendering, which the authors may attach. Readers render the source, so
+  math, citations, links between documents and figures are live, and the text is there for search and machines.
+
+The design is for computational work where every number comes from code, so a version can name the commit that
+reproduces it. Nothing in the schema requires that.
+
+## The model
+
+| record | key | what it is | changes? |
+|---|---|---|---|
+| `com.minomobi.rxiv.paper` | a slug: `charge-law-4d` | the work: title, byline, a pointer to the latest version | rewritten for each version |
+| `com.minomobi.rxiv.version` | `<slug>-v<n>` | one version, whole: source, files, metadata | **never** |
+| `com.minomobi.rxiv.review` | tid | a review, audit, reproduction or comment, in the **reviewer's** repository | no |
+| `com.minomobi.rxiv.defs` | | shared types: author, file, figure, reference, code | |
+
+A paper record points at its versions with `strongRef`s (at-uri plus CID), so it says exactly which content each
+version is. A version points back at its paper with a plain at-uri, never a strongRef: the paper record changes with
+every version, and a strongRef to it would go stale at once.
+
+A reader's URL is `rxiv.mino.mobi/<handle>/<slug>` for the latest version, and `/<handle>/<slug>/v<n>` for one version.
+
+## A version
+
+The version record, in brief (the lexicon has the limits and the full descriptions):
+
+| field | |
+|---|---|
+| `paper`, `version` | the work it belongs to, and its number from 1 |
+| `title`, `abstract` | the abstract is in the source's format, so its math survives |
+| `authors` | `defs#author`: `name`, and optionally `kind` (`person`, `agent`, `group`), `did`, `orcid`, `affiliations`, CRediT `roles`, `contribution`, `corresponding` |
+| `status`, `statusNote` | `draft`, `preprint`, `audited`, `submitted`, `published`, `withdrawn`; and the status in the authors' words |
+| `subjects`, `keywords`, `license` | arXiv-style categories where they fit; an SPDX licence id |
+| **`source`** | `format`, `entry`, `bibliography`, `citationStyle`, and `files` |
+| `figures` | each figure's id, label, plain caption and panels, **lifted from the source** for indexes. The source is authoritative |
+| `cites` | each cited work's key and DOI, URL or at-uri, lifted from the bibliography so a citation graph can be built from the firehose alone |
+| `code` | `repo`, `commit`, `path`, `reproduce`: the commit whose code produces the paper's numbers, and the command that rebuilds it |
+| `links` | interactive companions, the paper's home page, a discussion |
+| `previous`, `changes` | the version this revises (strongRef), and what changed |
+
+**Agents are authors.** Much of this work is written by AI systems directed by a person. The byline says so:
+`kind: "agent"` and a `contribution` sentence, rather than a footnote or nothing.
+
+## The source
+
+`source` is a small project directory. `files` lists every file, each with a `path`, a `mimeType`, a `role` and
+exactly one of:
+
+- `text`: the contents, inline, for short text files (under 64 kB; publishers here inline under 8 kB and keep a
+  record well under 100 kB, since a PDS limits the size of a write);
+- `blob`: a blob reference, for everything else: figures, data, PDFs, and the long documents themselves.
+
+Each file may carry `sha256` and `size`. Roles: `document` (the entry and anything it includes), `supplement` (a
+further document a reader may show as its own page), `figure`, `bibliography`, `data`, `rendering` (the authors' own
+PDF or HTML, never the source of truth), `review` (a review history the authors attach), `style`, `other`.
+
+**Paths resolve against `files`.** An image `![](figures/1.svg)` in the source is the file whose path is
+`figures/1.svg`. A link to `supplement.html#app-f-1` is the document `supplement.md` when the version carries it, at
+the anchor `app-f-1`, so links between a paper's documents survive. A relative link to anything the version does not
+carry is an error: make it absolute.
+
+### `pandoc-markdown`
+
+[Pandoc's Markdown](https://pandoc.org/MANUAL.html#pandocs-markdown), which most scientific Markdown already is. A
+reader must support at least:
+
+- headings with attributes, `## 2 · Methods {#sec-2}`, and fenced divs, `::: {#id .class}`, nested;
+- TeX math, `$…$` and `$$…$$` (rendered here by Temml to MathML);
+- citations, `[@key]`, `[@a; @b, p. 3]`, `[-@key]` and in-text `@key`, against the bibliography's ids. A
+  `::: {#refs}` div places the bibliography;
+- pipe tables with `: caption {#tab-1}`, footnotes, `^sup^`, `~sub~`, `[spans]{.class}`;
+- **figures**: an image alone in a paragraph is a figure, its alt text the caption. A figure with several panels is a
+  div whose id starts `fig-`: each image is a panel (its alt text the panel's label), and the rest is the caption.
+  A panel may name a live, interactive version of itself:
+
+```markdown
+::: {#fig-1}
+![(a) cross-section at w = 0](fig/hoserope-a.webp){live="https://kata.mino.mobi/cad4/?embed#hoserope"}
+![(b) side view](fig/hoserope-c.webp)
+
+**Figure 1.** A hose encloses a bundle and a ring does not.
+:::
+```
+
+Raw HTML is never rendered: every source on the network is untrusted, so a reader escapes it.
+
+### `latex`
+
+The schema takes LaTeX as it is: the entry is the main `.tex`, `\input` and `\includegraphics` name paths in `files`,
+and the bibliography may be a `.bib`. This reader does not yet render LaTeX; it shows the source and the authors'
+rendering. A LaTeX reader is the next piece of work most worth someone's time.
+
+## The bibliography
+
+The file named by `source.bibliography` is `{"references": [reference, …]}`, or a bare CSL-JSON array. A
+`defs#reference` has the `id` the source cites, and a formatted `text`, a `csl` item, or both, with optional `doi`,
+`url`, `uri` (when the cited work is itself on ATProto) and `note`. It also has **`checked`**: how far the authors
+verified the source.
+
+| `checked` | meaning |
+|---|---|
+| `read` | the source itself was read |
+| `abstract` | only its abstract |
+| `index` | bibliographic details confirmed from a publisher's or index's record; the text not read |
+| `cited` | seen only as a citation in another work |
+| `memory` | not yet looked up |
+
+Readers should show it. A paper written with machine help ought to say which of its references a person or a model
+actually opened.
+
+`citationStyle` is `author-year`, `numeric` or `label`. `label` prints the key itself, `[Ka1]`, for papers whose
+references are tags.
+
+## Content addresses and verification
+
+Records and blobs are addressed as the PDS addresses them: a blob's CID is CIDv1, raw codec, SHA-256 of its bytes
+(`bafkrei…`); a record's is CIDv1, DAG-CBOR, SHA-256 of its canonical encoding (`bafyrei…`). A reader may fetch a blob
+from anywhere, whether the author's PDS, a mirror or a cache, and must accept it only if its bytes hash to the CID the
+record names. This reader does that for every file and says how many matched.
+
+## Citing a version
+
+Cite the version, not the paper: its at-uri, and its CID for an exact pin, which is a `com.atproto.repo.strongRef`.
+Another rxiv version citing it puts the at-uri in its bibliography entry's `uri`, and so in `cites`, where the
+citation graph can see it.
+
+## Reviews
+
+A review is a record in the **reviewer's** repository whose `subject` is a strongRef to the version read. `kind` is
+`review`, `audit` (claims checked against the code), `reproduction` (results recomputed), `comment`, `endorsement` or
+`erratum`; `verdict`, `findings` (each with an id, severity and status) and the `code` commit checked against are
+optional. Readers find reviews by backlink: this one asks [Constellation](https://constellation.microcosm.blue)
+for records of `com.minomobi.rxiv.review` whose `.subject.uri` is the version.
+
+**There is no confidential review here.** A record is public and replicated, and deleting it later does not
+unpublish it. Anything a reviewer would not sign does not belong in one. Authors who have a private review history
+can attach it as a file with role `review`, as this reader's first papers do.
+
+## Discovery
+
+There is no submission and no central index. A reader lists an author's papers by listing the
+`com.minomobi.rxiv.paper` collection in their repository; typing a handle on the front page does exactly that. An
+index of every paper on the network is a firehose consumer that keeps the records of these collections, and anyone
+can run one. Backlinks (reviews, citations by at-uri) come from a backlink index.
+
+## Publishing
+
+1. Write the paper. Put its figures and data beside it.
+2. Upload each binary or long file with `com.atproto.repo.uploadBlob`; keep the blob references it returns.
+3. Write the version with `com.atproto.repo.putRecord`: collection `com.minomobi.rxiv.version`, rkey
+   `<slug>-v1`. Note the CID it returns.
+4. Write the paper with `putRecord`: collection `com.minomobi.rxiv.paper`, rkey `<slug>`, `latest` and
+   `versions` the version's uri and CID.
+5. Open `rxiv.mino.mobi/<your handle>/<slug>`.
+
+A blob that no record references may be garbage-collected by the PDS, so write the version soon after the uploads.
+
+In the mino.mobi repository, `rxiv/tools/pack.mjs` does steps 1–2 offline: it turns a paper's directory into the
+records and blobs, with their CIDs, under `rxiv/mirror/`. `rxiv/tools/publish.mjs` does 2–4, checking that every CID
+the PDS returns is the one computed. The mirror is also what this reader shows for a paper not yet published.
+
+## Prior art, and what was taken from it
+
+- **OXA** ([`pub.oxa.document`](https://oxa.dev/articles/documentation/atproto-lexicon)) stores a document as a typed
+  tree of blocks with byte-range facets for inline markup, and references as CSL-JSON. It is a better format for
+  editing and for structured search. rxiv took its CSL-JSON references. It does not adopt the tree, because a
+  paper's source should round-trip to the tools that wrote it (Pandoc, LaTeX) unchanged. OXA's lexicon has no blobs,
+  so figures and data have nowhere to go yet. A converter from rxiv's Pandoc source to OXA blocks is straightforward,
+  and the two could coexist: an rxiv version could carry an OXA rendering as a file.
+- **at-scholarly-lexicons** ([tangled](https://tangled.org/renderg.host/at-scholarly-lexicons)) models the journal
+  around a manuscript: version, review, decision, editor, issue, publisher, with the manuscript itself a PDF blob.
+  rxiv took the version as its own record pinned by strongRef, ORCID and DID on authors, and an object for the
+  licence. It differs in three ways: the source rather than a PDF, no editorial machinery (a review is any signed
+  record, and decisions belong to whoever wants to make them), and back-references by plain at-uri, since the
+  manuscript's strongRefs to its versions and reviews, and theirs back to it, go stale whenever either changes.
+
+## Stability
+
+Draft 0.1. Until 1.0, fields may be added and nothing will be removed or change meaning; a reader should ignore
+fields it does not know. The lexicons will be published as `com.atproto.lexicon.schema` records once the domain's
+`_lexicon` record is in place.
+
+## Open questions
+
+- **LaTeX rendering** in the browser (or a server that renders on request and caches by CID).
+- **An index**: a firehose consumer that lists every paper on the network, with search over titles, abstracts and
+  `cites`.
+- **Endorsement and moderation**: whether reviews and labels are enough, or a reader needs lists of trusted reviewers.
+- **Big data**: the 50 MB blob limit is the PDS's. Data past it belongs in a data repository, linked from `links`.
+- **Licence by default**: the schema leaves it optional. Most open-science venues require one.

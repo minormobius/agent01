@@ -4586,6 +4586,15 @@
    "parent": "kata"
   },
   {
+   "id": "rxiv",
+   "name": "rxiv",
+   "url": "https://rxiv.mino.mobi",
+   "cat": "bluesky",
+   "commits": 3,
+   "age": "hot",
+   "parent": null
+  },
+  {
    "id": "poll/evaluation.html",
    "name": "evaluation",
    "url": "https://poll.mino.mobi/evaluation.html",

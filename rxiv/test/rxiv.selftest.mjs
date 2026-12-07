@@ -1,0 +1,141 @@
+/* rxiv.selftest.mjs: the reader's no-DOM parts and the mirror, checked.  node rxiv/test/rxiv.selftest.mjs  (~2 s)
+
+   1. cid.js reproduces live CIDs (fixtures/known-records.json: records with the CIDs their PDS gave them)
+   2. the lexicons are well formed, and every record in the mirror validates against them
+   3. the mirror is content-addressed: each blob hashes to its name, each record to its cid, every blob a record
+      names is present, every file a figure draws is in the version, and pack.mjs --check passes
+   4. pandoc.js renders what the papers use, and never passes HTML or a script URL through
+   5. cite.js prints the three styles */
+
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { execFileSync } from "node:child_process";
+import { blobCid, recordCid } from "../js/cid.js";
+import { render, safeUrl } from "../js/pandoc.js";
+import { makeCiter } from "../js/cite.js";
+
+const HERE = dirname(new URL(import.meta.url).pathname), RXIV = join(HERE, "..");
+let pass = 0, fail = 0;
+const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.error("✗ " + msg); } };
+const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
+
+/* 1 ── CIDs */
+for (const r of readJson(join(HERE, "fixtures/known-records.json")).records)
+  ok((await recordCid(r.value)) === r.cid, `recordCid of ${r.uri}`);
+ok((await blobCid(new TextEncoder().encode("hello world"))) === "bafkreifzjut3te2nhyekklss27nh3k72ysco7y32koao5eei66wof36n5e", "blobCid('hello world')");
+
+/* 2 ── lexicons, and a validator for the subset they use */
+const LEX = new Map();
+for (const f of readdirSync(join(RXIV, "lexicons"))) { const l = readJson(join(RXIV, "lexicons", f)); LEX.set(l.id, l); ok(f === l.id + ".json" && l.lexicon === 1, `lexicon file ${f}`); }
+LEX.set("com.atproto.repo.strongRef", { id: "com.atproto.repo.strongRef", defs: { main: { type: "object", required: ["uri", "cid"], properties: { uri: { type: "string", format: "at-uri" }, cid: { type: "string", format: "cid" } } } } });
+const graphemes = (s) => [...new Intl.Segmenter().segment(s)].length;
+function resolve(ref, from) {
+  const [nsid, def = "main"] = ref.startsWith("#") ? [from, ref.slice(1)] : ref.split("#");
+  const l = LEX.get(nsid); if (!l || !l.defs[def]) throw new Error("unresolved ref " + ref);
+  return [l.defs[def], nsid];
+}
+function validate(v, d, nsid, path, errs) {
+  if (d.type === "ref") { const [dd, n] = resolve(d.ref, nsid); return validate(v, dd, n, path, errs); }
+  if (d.type === "record") return validate(v, d.record, nsid, path, errs);
+  const bad = (m) => errs.push(`${path}: ${m}`);
+  switch (d.type) {
+    case "object":
+      if (typeof v !== "object" || v === null || Array.isArray(v)) return bad("not an object");
+      for (const k of d.required || []) if (!(k in v)) bad(`missing ${k}`);
+      for (const [k, x] of Object.entries(v)) {
+        if (k === "$type") continue;
+        if (!d.properties?.[k]) { bad(`unknown field ${k}`); continue; }
+        validate(x, d.properties[k], nsid, `${path}.${k}`, errs);
+      }
+      return;
+    case "array":
+      if (!Array.isArray(v)) return bad("not an array");
+      if (d.maxLength !== undefined && v.length > d.maxLength) bad(`more than ${d.maxLength} items`);
+      if (d.minLength !== undefined && v.length < d.minLength) bad(`fewer than ${d.minLength} items`);
+      v.forEach((x, i) => validate(x, d.items, nsid, `${path}[${i}]`, errs));
+      return;
+    case "string": {
+      if (typeof v !== "string") return bad("not a string");
+      const bytes = Buffer.byteLength(v);
+      if (d.maxLength !== undefined && bytes > d.maxLength) bad(`${bytes} bytes > ${d.maxLength}`);
+      if (d.maxGraphemes !== undefined && graphemes(v) > d.maxGraphemes) bad(`${graphemes(v)} graphemes > ${d.maxGraphemes}`);
+      if (d.format === "at-uri" && !/^at:\/\/[^/]+(\/[^/]+(\/[^/]+)?)?$/.test(v)) bad("not an at-uri");
+      if (d.format === "did" && !/^did:[a-z]+:[A-Za-z0-9._:%-]+$/.test(v)) bad("not a did");
+      if (d.format === "datetime" && !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?(Z|[+-]\d\d:\d\d)$/.test(v)) bad("not a datetime");
+      if (d.format === "uri" && !/^[a-z][a-z0-9+.-]*:\S+$/i.test(v)) bad("not a uri");
+      if (d.format === "cid" && !/^b[a-z2-7]{50,}$/.test(v)) bad("not a cid");
+      return;
+    }
+    case "integer": if (!Number.isInteger(v)) bad("not an integer"); else if (d.minimum !== undefined && v < d.minimum) bad("below minimum"); return;
+    case "boolean": if (typeof v !== "boolean") bad("not a boolean"); return;
+    case "unknown": if (typeof v !== "object" || v === null) bad("unknown must be an object"); return;
+    case "blob":
+      if (v?.$type !== "blob" || !v.ref?.$link || typeof v.mimeType !== "string" || !Number.isInteger(v.size)) return bad("not a blob ref");
+      if (d.maxSize && v.size > d.maxSize) bad(`blob ${v.size} > ${d.maxSize}`);
+      if (d.accept && !d.accept.some((a) => a === "*/*" || a === v.mimeType || (a.endsWith("/*") && v.mimeType.startsWith(a.slice(0, -1))))) bad(`blob type ${v.mimeType} not accepted`);
+      return;
+    default: bad("validator does not know type " + d.type);
+  }
+}
+for (const l of LEX.values()) for (const [name, d] of Object.entries(l.defs)) {
+  // every ref resolves
+  const walk = (x) => { if (x && typeof x === "object") { if (x.type === "ref") { try { resolve(x.ref, l.id); } catch (e) { ok(false, `${l.id}#${name}: ${e.message}`); } } Object.values(x).forEach(walk); } };
+  walk(d);
+}
+
+/* 3 ── the mirror (absent from the tangled copy, which carries the code alone) */
+const MIRROR = join(RXIV, "mirror");
+if (existsSync(join(MIRROR, "index.json"))) {
+const idx = readJson(join(MIRROR, "index.json"));
+for (const f of readdirSync(join(MIRROR, "blobs"))) ok((await blobCid(new Uint8Array(readFileSync(join(MIRROR, "blobs", f))))) === f, `mirror blob ${f} hashes to its name`);
+const blobsIn = (v, out = []) => { if (v && typeof v === "object") { if (v.$type === "blob") out.push(v.ref.$link); else Object.values(v).forEach((x) => blobsIn(x, out)); } return out; };
+const have = new Set(readdirSync(join(MIRROR, "blobs")));
+let records = 0;
+for (const col of readdirSync(join(MIRROR, idx.repo))) for (const f of readdirSync(join(MIRROR, idx.repo, col))) {
+  const rec = readJson(join(MIRROR, idx.repo, col, f)); records++;
+  ok(rec.value.$type === col, `${f}: $type is its collection`);
+  ok((await recordCid(rec.value)) === rec.cid, `${col}/${f}: cid`);
+  const errs = []; validate(rec.value, LEX.get(col).defs.main, col, col, errs);
+  ok(!errs.length, `${col}/${f} against its lexicon:\n    ${errs.slice(0, 8).join("\n    ")}`);
+  for (const c of blobsIn(rec.value)) ok(have.has(c), `${f} names blob ${c}, not in the mirror`);
+  ok(Buffer.byteLength(JSON.stringify(rec.value)) < 64 * 1024, `${f}: record under 64 kB`);
+  if (col.endsWith(".version")) {
+    const paths = new Set(rec.value.source.files.map((x) => x.path));
+    ok(paths.has(rec.value.source.entry) && paths.has(rec.value.source.bibliography), `${f}: entry and bibliography are files`);
+    for (const fig of rec.value.figures) for (const p of fig.panels) ok(paths.has(p.path), `${f}: figure ${fig.id} panel ${p.path} is a file`);
+    for (const x of rec.value.source.files) ok((x.text !== undefined) !== (x.blob !== undefined), `${f}: ${x.path} is text or blob, not both`);
+  }
+}
+ok(records === idx.papers.length * 2 || records > idx.papers.length, "mirror holds the papers and their versions");
+try { execFileSync("node", [join(RXIV, "tools/pack.mjs"), "--check"], { stdio: "pipe" }); ok(true); }
+catch (e) { ok(false, "pack.mjs --check: " + String(e.stderr).trim()); }
+} else console.log("(no mirror/: skipping its checks)");
+
+/* 4 ── the renderer */
+const R = (md, o) => render(md, o).html;
+ok(R("# T {#t .x}") === '<h1 id="t" class="x">T</h1>\n', "heading attributes");
+ok(R("a <script>alert(1)</script> b").includes("&lt;script&gt;"), "raw HTML escaped");
+ok(R("[x](javascript:alert(1))").includes('href="#"'), "javascript: link refused");
+ok(safeUrl("data:text/html,x") === "#" && safeUrl("https://a.b/c") === "https://a.b/c" && safeUrl("fig/a.svg") === "fig/a.svg", "safeUrl");
+ok(R("![c](a.svg){#fig-1}").startsWith('<figure id="fig-1"><img src="a.svg"'), "implicit figure");
+const fd = render("::: {#fig-2}\n![(a) x](a.webp){live=\"https://e.x/y\"}\n![(b) y](b.webp)\n\n**Figure 2.** Two.\n:::");
+ok(fd.figures[0].panels.length === 2 && fd.figures[0].panels[0].live === "https://e.x/y" && fd.html.includes("<figcaption><strong>Figure 2.</strong> Two.</figcaption>"), "figure div with panels and live link");
+ok(R("$x$ and $$y$$", { math: (t, d) => `[${d ? "D" : "i"}:${t}]` }) === "<p>[i:x] and [D:y]</p>\n", "inline and display math");
+ok(R("costs $5 and $6", { math: () => "M" }) === "<p>costs $5 and $6</p>\n", "dollars that are not math");
+const c = render("as @a said [@b; -@c, p. 3], mail x@y.z", { isKey: (k) => ["a", "b", "c"].includes(k) });
+ok(c.cited.join() === "a,b,c" && c.html.includes("mail x@y.z"), "citations found, emails left alone");
+ok(R("| a | b |\n|---|--:|\n| 1 | 2 |\n\n: cap\n  more {#tab-1}").includes('<table id="tab-1"><caption>cap\nmore</caption>'), "pipe table with a two-line caption");
+ok(R("- a\n- b\n  - c\n").includes("<li>b\n<ul>\n<li>c</li>"), "nested list");
+ok(R("x[^1]\n\n[^1]: note").includes('<li id="fn-1"><p>note'), "footnote");
+ok(R("H~2~O 10^3^").includes("H<sub>2</sub>O 10<sup>3</sup>"), "sub and sup");
+ok(R("[t](supplement.html#s-1)", { href: (u) => u.replace("supplement.html", "?doc=supplement.md") }).includes('href="?doc=supplement.md#s-1"'), "links rewritten by the reader");
+
+/* 5 ── citations */
+const refs = [{ id: "k1", csl: { author: [{ family: "Ehrenfest", given: "P." }], issued: { "date-parts": [[1918]] }, title: "T" } }, { id: "A1", text: "Daniels (1945)", checked: "read" }];
+ok(makeCiter(refs, "author-year").cite([{ key: "k1" }], "intext").includes("Ehrenfest (<a"), "author-year in text");
+ok(makeCiter(refs, "label").cite([{ key: "A1" }], "paren").includes(">A1</a>]"), "label style");
+ok(makeCiter(refs, "numeric").cite([{ key: "A1" }, { key: "k1" }], "paren").includes(">2</a>]"), "numeric style");
+ok(makeCiter(refs, "label").bibliography(["A1"]).includes("checked-read"), "checked status shown");
+
+console.log(`rxiv selftest: ${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);

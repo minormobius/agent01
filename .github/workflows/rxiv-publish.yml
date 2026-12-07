@@ -1,0 +1,48 @@
+name: rxiv publish (writes papers to a PDS)
+
+# DANGER ZONE: writes public com.minomobi.rxiv.* records and blobs to the repository named in
+# rxiv/tools/papers.json (`repo`). Records are replicated by the firehose; deleting one later does
+# not unpublish it. By hand only, and a dry run unless `apply` is ticked.
+#
+# Needs two secrets, which the operator adds: RXIV_HANDLE (the account's handle) and
+# RXIV_APP_PASSWORD (an app password of that account). publish.mjs refuses to write if the session
+# is any other account, and stops on the first CID the PDS returns that differs from rxiv/mirror/.
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Write for real (unticked: dry run)'
+        type: boolean
+        default: false
+      papers:
+        description: 'Paper slugs, space-separated (empty: all)'
+        type: string
+        default: ''
+
+concurrency:
+  group: rxiv-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rxiv
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Selftest (the mirror is what gets published)
+        run: node test/rxiv.selftest.mjs
+      - name: Publish
+        env:
+          RXIV_HANDLE: ${{ secrets.RXIV_HANDLE }}
+          RXIV_APP_PASSWORD: ${{ secrets.RXIV_APP_PASSWORD }}
+          PAPERS: ${{ inputs.papers }}
+        run: |
+          set -euo pipefail
+          if [ "${{ inputs.apply }}" = "true" ]; then node tools/publish.mjs --apply $PAPERS
+          else node tools/publish.mjs $PAPERS; fi

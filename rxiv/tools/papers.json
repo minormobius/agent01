@@ -1,0 +1,75 @@
+{
+  "$comment": "The papers rxiv carries from this repository: one entry per paper, one `versions` entry per version. pack.mjs turns each into records and blobs under rxiv/mirror/ (exactly what publish.mjs will put to `repo`); edit here, run `node rxiv/tools/pack.mjs`, commit. A version, once published, is never changed: a revision is a new entry in `versions` with a new `commit`.",
+  "repo": "did:plc:7zre4plmd5jllccww575j6sb",
+  "handle": "minormobius.bsky.social",
+  "papers": [
+    {
+      "rkey": "charge-law-4d",
+      "series": "four.mino.mobi, paper 1",
+      "summary": "Every neutral atom through Z = 140 in four spatial dimensions under a 1/r law between charges: a periodic table with rows of 2, 10, 10, 28, 28, 60, partial screening, and Hund's first rule broken.",
+      "subjects": ["physics.atom-ph", "physics.chem-ph", "physics.comp-ph"],
+      "keywords": ["four spatial dimensions", "periodic table", "density functional theory", "Hartree–Fock", "Hund's rules", "shell theorem"],
+      "thumbnail": "four/papers/p1/v1/og.png",
+      "links": [
+        { "url": "https://four.mino.mobi/table/", "title": "The 4D periodic table, live", "kind": "interactive" },
+        { "url": "https://four.mino.mobi/atom/", "title": "ATOM⁴: the solvers in the browser", "kind": "interactive" },
+        { "url": "https://four.mino.mobi/papers/", "title": "How the paper was made: the ledger and the audit rounds", "kind": "home" },
+        { "url": "https://tangled.org/morphyxmino.bsky.social/four-atom", "title": "The solvers alone, MIT", "kind": "code" }
+      ],
+      "versions": [
+        {
+          "version": 1,
+          "adapter": "four-p1",
+          "status": "audited",
+          "createdAt": "2026-11-20T00:00:00.000Z",
+          "code": { "repo": "https://github.com/minormobius/agent01", "commit": "df5b7471f95ee029879b3a21c8665ebea0eee332", "path": "four/papers/p1", "reproduce": "node four/papers/p1/build.mjs --check" }
+        }
+      ]
+    },
+    {
+      "rkey": "rope-4d",
+      "series": "kata.mino.mobi, paper R1",
+      "summary": "What four dimensions takes from rope is narrow: thread can no longer catch on thread. Every function returns when one part is a surface; a hose of filaments is worth most where the fibre is most scattered.",
+      "subjects": ["cond-mat.soft", "physics.class-ph", "math.GT"],
+      "keywords": ["four spatial dimensions", "rope", "fibre bundles", "twist", "braids", "general position"],
+      "thumbnail": "kata/papers/r1/og.png",
+      "links": [
+        { "url": "https://kata.mino.mobi/cad4/", "title": "CAD⁴: every rope in the paper, live", "kind": "interactive" },
+        { "url": "https://kata.mino.mobi/pull/", "title": "PULL: the tensile bench", "kind": "interactive" },
+        { "url": "https://kata.mino.mobi/twist/", "title": "TWIST: the bead-chain yarn", "kind": "interactive" },
+        { "url": "https://kata.mino.mobi/papers/r1/paper.html", "title": "The paper on its home site", "kind": "home" }
+      ],
+      "versions": [
+        {
+          "version": 1,
+          "adapter": "kata-r1",
+          "status": "audited",
+          "createdAt": "2026-11-19T00:00:00.000Z",
+          "code": { "repo": "https://github.com/minormobius/agent01", "commit": "df5b7471f95ee029879b3a21c8665ebea0eee332", "path": "kata/papers/r1", "reproduce": "node kata/papers/r1/build.mjs --check && node kata/papers/r1/test/ledger.selftest.mjs" }
+        }
+      ]
+    },
+    {
+      "rkey": "hot-wire-4d",
+      "series": "kata.mino.mobi, paper W1",
+      "summary": "A wire in a four-dimensional stream is a sphere at each station: its wake ripples along its length below the sphere's own first instability, and it makes a blunt anemometer, where a ribbon, our hot wire, does better.",
+      "subjects": ["physics.flu-dyn", "physics.ins-det"],
+      "keywords": ["four spatial dimensions", "hot-wire anemometry", "wake instability", "Nusselt number", "finite elements"],
+      "thumbnail": "kata/papers/w1/fig/sim-ripple.png",
+      "links": [
+        { "url": "https://kata.mino.mobi/wire4/", "title": "The instrument and the wake, live", "kind": "interactive" },
+        { "url": "https://kata.mino.mobi/cad4/#hotwire", "title": "The three bodies in CAD⁴", "kind": "interactive" },
+        { "url": "https://kata.mino.mobi/papers/w1/paper.html", "title": "The paper on its home site", "kind": "home" }
+      ],
+      "versions": [
+        {
+          "version": 1,
+          "adapter": "kata-w1",
+          "status": "audited",
+          "createdAt": "2026-12-02T00:00:00.000Z",
+          "code": { "repo": "https://github.com/minormobius/agent01", "commit": "df5b7471f95ee029879b3a21c8665ebea0eee332", "path": "kata/papers/w1", "reproduce": "node kata/papers/w1/build.mjs --check && node kata/papers/w1/test/ledger.selftest.mjs" }
+        }
+      ]
+    }
+  ]
+}

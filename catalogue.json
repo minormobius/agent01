@@ -7308,6 +7308,22 @@
         "canvas",
         "math"
       ]
+    },
+    {
+      "n": "rxiv",
+      "u": "https://rxiv.mino.mobi",
+      "c": "bluesky",
+      "k": 3,
+      "a": "hot",
+      "t": "2026-12-07",
+      "b": "2026-12-07",
+      "surface": "rxiv",
+      "d": "Papers as AT Protocol records. A paper's source, close to what its authors wrote (Pandoc Markdown with TeX math and citations), lives in the authors' own repository with every figure and data file beside it as a blob; this reader renders it in the browser, checks every byte against its content address, and shows which references the authors actually read. Lexicons and a spec anyone can build another reader from; the first three papers are the four-dimensional ones from four and kata.",
+      "tags": [
+        "atproto",
+        "math",
+        "index"
+      ]
     }
   ],
   "notListed": [
@@ -7900,6 +7916,11 @@
       "glob": "judgment/**",
       "kind": "content",
       "reason": "pages inside the judgment curriculum (judge.mino.mobi/sources/ and later lessons); the hub is the listed entry"
+    },
+    {
+      "glob": "rxiv/spec",
+      "kind": "content",
+      "reason": "rxiv's specification (rxiv.mino.mobi/spec/), SPEC.md rendered by the reader's own renderer; linked from every rxiv page"
     }
   ],
   "$notListed": "Reachable endpoints deliberately kept off the landing page. kind=internal: build output or source dirs. kind=content: real pages inside an already-listed site. kind=pending: a genuine sub-site that is not catalogued yet — the backlog, printed by `node scripts/catalogue-coverage.mjs --pending`. Rules are first-match-wins, and a rule matching nothing fails the gate.",

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The spec · rxiv</title>
+<meta name="description" content="rxiv's specification: com.minomobi.rxiv lexicons for papers as AT Protocol records, the source with its figures and data as blobs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%237a2c1a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='700' fill='%23fff' text-anchor='middle'%3Er%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/vendor/temml/Temml-Local.css">
+<link rel="stylesheet" href="/css/rxiv.css">
+</head>
+<body>
+<nav class="bar"><a class="brand" href="/">r<span>x</span>iv</a><span class="tag">open papers on the AT Protocol</span><span class="grow"></span><a href="/">papers</a><a href="/spec/">spec</a><a href="https://mino.mobi">mino.mobi</a></nav>
+<main><div class="doc"><article class="paper"><div class="body" id="body"><p class="muted">loading the spec…</p></div>
+<p class="small muted">This page is <a href="/spec/SPEC.md">SPEC.md</a>, rendered by the reader's own renderer. The lexicons:
+<a href="/lexicons/com.minomobi.rxiv.paper.json">paper</a>, <a href="/lexicons/com.minomobi.rxiv.version.json">version</a>,
+<a href="/lexicons/com.minomobi.rxiv.review.json">review</a>, <a href="/lexicons/com.minomobi.rxiv.defs.json">defs</a>.</p></article></div></main>
+<script type="module">
+import temml from "/vendor/temml/temml.mjs";
+import { render } from "/js/pandoc.js";
+const md = await (await fetch("/spec/SPEC.md")).text();
+const math = (t, d) => temml.renderToString(t, { displayMode: d, throwOnError: false });
+document.getElementById("body").innerHTML = render(md, { math }).html;
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+</script>
+</body>
+</html>

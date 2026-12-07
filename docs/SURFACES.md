@@ -6,7 +6,7 @@
 # Surface index — where everything lives
 
 Every independently-deployed surface in this repo, generated from
-[`deploy-registry.json`](../deploy-registry.json). **118 surfaces.**
+[`deploy-registry.json`](../deploy-registry.json). **119 surfaces.**
 
 This is the index to read first. Root [`CLAUDE.md`](../CLAUDE.md) carries the
 rules that apply everywhere; the per-surface **Docs** column below carries the
@@ -129,6 +129,7 @@ deliberately doesn't have one, because a hand-kept list rots and this doesn't.
 | `rind` | frontend | `rind` | [rind.mino.mobi](https://rind.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`rind/CLAUDE.md`](../rind/CLAUDE.md) | The STRUCTURE wing of the O'Neill cylinder modelling package (split out of hoop). Assets worker `rind` serving directory 'rind'… |
 | `rite` | fullstack | `rite` | [rite.mino.mobi](https://rite.mino.mobi) | `claude/focused-knuth-f0oawl` | [`rite/CLAUDE.md`](../rite/CLAUDE.md) | Sentence editing drill plus a dozen surfaces over Bluesky prose and English itself—fodder swipe deck, redactle, semantic search, atlas, lexicon lenses, list themes, link knowledge graph, signal mappin… |
 | `root` | frontend | `.` | [minomobi.com / mino.mobi (landing)](https://minomobi.com) | `claude/focused-knuth-f0oawl` | [`CLAUDE.md`](../CLAUDE.md) | Thread analysis. Tidy-tree canvas view of any Bluesky conversation with contributor weighting and YAML export for LLMs. |
+| `rxiv` | frontend | `rxiv` | [rxiv.mino.mobi](https://rxiv.mino.mobi) | `claude/hopeful-carson-z6wo62` | [`rxiv/CLAUDE.md`](../rxiv/CLAUDE.md) | Papers as AT Protocol records… |
 | `sci` | fullstack | `sci` | [sci.mino.mobi](https://sci.mino.mobi) | `claude/sci-surface-mri-research-ji1xf9` | [`sci/CLAUDE.md`](../sci/CLAUDE.md) | Scientific instruments taken apart, one page each, built around a solver you drive rather than an analogy that falls apart… |
 | `scores` | backend | `workers/scores` | [scores.mino.mobi](https://scores.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`workers/scores/CLAUDE.md`](../workers/scores/CLAUDE.md) | Shared multi-game leaderboard worker. One generic game_scores table (own D1: mino-scores-db) keyed by game slug; identity delegated to auth.mino.mobi bearer tokens… |
 | `silk` | frontend | `silk` | [silk.mino.mobi](https://silk.mino.mobi) | `claude/spiderweb-physarium-agent-ta17v4` | [`silk/CLAUDE.md`](../silk/CLAUDE.md) | An agent that weaves orb webs with no plan and no map — it holds eight numbers about its own body and reads everything else off the silk it has already hung, which makes the half-built web its scaffol… |

@@ -1,0 +1,424 @@
+{
+ "uri": "at://did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.rxiv.version/hot-wire-4d-v1",
+ "cid": "bafyreiccwbirwngy7yrwedikfqphwcohk7alhfscdhqmkji3jjnsr2qiv4",
+ "value": {
+  "$type": "com.minomobi.rxiv.version",
+  "paper": "at://did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.rxiv.paper/hot-wire-4d",
+  "version": 1,
+  "title": "A hot wire in four dimensions",
+  "abstract": "A hot-wire anemometer reads a flow by the cooling of a heated wire. We ask what that instrument is in four spatial dimensions. One fact organises the answer: an endless body in a stream behaves as the ball it is across the stream, so a 4D wire is a sphere at each place along it, and the body that is our hot wire is a 4D ribbon. Two consequences are computed. The wire's wake has an instability that a sphere's cannot have, a steady ripple along the wire at a Reynolds number of 191, below the sphere's own first instability at 212. And the wire is a poor anemometer at low speed, because a sphere loses heat even to still fluid: across a pipe 200 diameters wide its reading changes 0.05% for each 1% of flow, averaged over Reynolds numbers from 0.5 to 1, where a thermal model of a ribbon of the same metal, heated by a prescribed law and held at a fixed mean temperature, gives 0.12%; it is held back in its turn by conduction into its rim. An independent audit reproduced the instability's growth rates, the heat-loss calculations and the two heat balances. The ribbon's electrical problem (contacts, current paths, what resistance is measured) is posed for two contact arrangements, the better of which keeps about nine tenths of the model's sensitivity.",
+  "authors": [
+   {
+    "name": "Claude",
+    "kind": "agent",
+    "roles": [
+     "methodology",
+     "software",
+     "formal-analysis",
+     "investigation",
+     "visualization",
+     "writing-original-draft"
+    ],
+    "contribution": "Wrote the solvers and the tests, ran the calculations and wrote the text, in sessions directed by the PI. An AI system (Anthropic)."
+   },
+   {
+    "name": "Astra",
+    "kind": "agent",
+    "roles": [
+     "audit",
+     "validation"
+    ],
+    "contribution": "Audited the claims, the references and the reproduction against a pinned commit. An auditor instance directed by the PI; an AI system."
+   },
+   {
+    "name": "minor mobius",
+    "kind": "person",
+    "did": "did:plc:7zre4plmd5jllccww575j6sb",
+    "roles": [
+     "conceptualization",
+     "supervision",
+     "writing-review-editing"
+    ],
+    "contribution": "Chose the questions, judged the results and directed the work.",
+    "corresponding": true
+   }
+  ],
+  "status": "audited",
+  "statusNote": "Draft 7, 2026-12-02. Audited in part, three times: section 8 lists, result by result, what the independent auditor, Astra, reproduced on 2026-11-27, 2026-11-29 and 2026-12-02, and what is ours alone. Draft 6 added the ribbon with contacts (section 6), which the third audit reproduced; draft 7 applies that audit's small repairs. `REVIEW.md` has the history.",
+  "subjects": [
+   "physics.flu-dyn",
+   "physics.ins-det"
+  ],
+  "keywords": [
+   "four spatial dimensions",
+   "hot-wire anemometry",
+   "wake instability",
+   "Nusselt number",
+   "finite elements"
+  ],
+  "source": {
+   "format": "pandoc-markdown",
+   "entry": "paper.md",
+   "bibliography": "references.json",
+   "citationStyle": "label",
+   "files": [
+    {
+     "path": "fig/sim-ripple.png",
+     "mimeType": "image/png",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreiayppejjf5d3hndxczg5cmwvlldx5qqv2t2j53ix6o3cppeii7ui4"
+      },
+      "mimeType": "image/png",
+      "size": 153636
+     },
+     "sha256": "187bc89497a3d9da3b8b26e8996aad63bf610aea7a4f768bf9db13de4423f447",
+     "size": 153636
+    },
+    {
+     "path": "fig/growth-beta.svg",
+     "mimeType": "image/svg+xml",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreiheldyccn4l6bem3qpglp275zahsepeudyc6p6nm47wazrodb5k24"
+      },
+      "mimeType": "image/svg+xml",
+      "size": 4036
+     },
+     "sha256": "e458f021378bf048cdc1e65bf5fee407911e4a0f02f3fcd673f60662e187aad7",
+     "size": 4036
+    },
+    {
+     "path": "fig/growth-re.svg",
+     "mimeType": "image/svg+xml",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreib3ye2j5rgbgnnx55m62lcj4jr7ypiasmnnt7obwzj2ns7rxhsevu"
+      },
+      "mimeType": "image/svg+xml",
+      "size": 4049
+     },
+     "sha256": "3bc1349ec4c1335b7ef59ed2c49e263fc3d00931ad9fdc1b653a6cbf1b9e44ad",
+     "size": 4049
+    },
+    {
+     "path": "fig/sim-tube.png",
+     "mimeType": "image/png",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreic3h3l743pii7kwcy2hehcwxkb662goehonkohgre4mrjqveg2mqq"
+      },
+      "mimeType": "image/png",
+      "size": 112553
+     },
+     "sha256": "5b3ed7fe6de847d561634721c56ba83ef68ce21dcd538e68938c8a61521b4c84",
+     "size": 112553
+    },
+    {
+     "path": "fig/nusselt.svg",
+     "mimeType": "image/svg+xml",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreiaurjea7dywjcl42pxmtap7e67lgtnwsaujajhr5sg2b7c46vjhsi"
+      },
+      "mimeType": "image/svg+xml",
+      "size": 4953
+     },
+     "sha256": "148a480f8f164897cd3eec981ff27beb34db690289024f1ec8da0fc5cf552792",
+     "size": 4953
+    },
+    {
+     "path": "fig/calibration.svg",
+     "mimeType": "image/svg+xml",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreieik7umhioxpmcdufdie5bjhvchyxive3bw47ijaonxrmozzi5sim"
+      },
+      "mimeType": "image/svg+xml",
+      "size": 5525
+     },
+     "sha256": "8857e8c3a1d77b043a1468274293d447c5d1526c36e7d09039b78b1d9ca3b243",
+     "size": 5525
+    },
+    {
+     "path": "fig/sensitivity.svg",
+     "mimeType": "image/svg+xml",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreidkpynbvkoqtiseqsywi4sen2wfk5fuwvtclv4uch7n6lbnjhkrmu"
+      },
+      "mimeType": "image/svg+xml",
+      "size": 5536
+     },
+     "sha256": "6a7e1a1aa9d09a24484b16472446eac5574b4b56625d79411fedf2c2d49d5165",
+     "size": 5536
+    },
+    {
+     "path": "fig/sim-station.png",
+     "mimeType": "image/png",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreie2d44j62frmymhjwzdfglrywdv6eg6xynfhqa62xs3g22zzp3ryq"
+      },
+      "mimeType": "image/png",
+      "size": 361219
+     },
+     "sha256": "9a1f389f68b1661874db2329971c5875f10debe1a53c01ed5e5b36b59cbf71c4",
+     "size": 361219
+    },
+    {
+     "path": "fig/ribbon-stations.svg",
+     "mimeType": "image/svg+xml",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreigme3wpo7u423y6ixpyq3msyzin3dvycb4gogzyoyxymfvvsraumy"
+      },
+      "mimeType": "image/svg+xml",
+      "size": 7695
+     },
+     "sha256": "cc26ecf77e9cd6f1e45df886d92c650dd8eb81078671b38762f8616b59441466",
+     "size": 7695
+    },
+    {
+     "path": "paper.md",
+     "mimeType": "text/markdown",
+     "role": "document",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreidoigsnk34rdphg3acp4r5u7frralfpyrydebn4wkb3a74t72ljgy"
+      },
+      "mimeType": "text/markdown",
+      "size": 38952
+     },
+     "sha256": "6e41a4d56f911bce6d804fe47b4f963102cafc4703205bcb283b07f93fe96936",
+     "size": 38952
+    },
+    {
+     "path": "references.json",
+     "mimeType": "application/json",
+     "role": "bibliography",
+     "text": "{\n \"references\": [\n  {\n   \"id\": \"B1\",\n   \"text\": \"H. Brenner (1981), Poiseuille flow through n-dimensional hypercircular and hyperelliptic cylinders, *ZAMP* 32\",\n   \"checked\": \"index\",\n   \"note\": \"Content used: the n-dimensional pipe profile. Status: record seen; **paper not read**.\"\n  },\n  {\n   \"id\": \"BH\",\n   \"text\": \"D. Barkley & R. D. Henderson (1996), *J. Fluid Mech.* 322, doi:10.1017/S0022112096002777\",\n   \"doi\": \"10.1017/S0022112096002777\",\n   \"checked\": \"abstract\",\n   \"note\": \"Content used: the cylinder wake's spanwise instability at Re = 188.5 ± 1.0, wavelength 3.96 ± 0.02 D. Status: **abstract read by the auditor** (authors' repository), 2026-11-27.\"\n  },\n  {\n   \"id\": \"BGH\",\n   \"text\": \"D. Barkley, M. G. M. Gomes & R. D. Henderson (2002), *J. Fluid Mech.* 473, doi:10.1017/S002211200200232X\",\n   \"doi\": \"10.1017/S002211200200232X\",\n   \"checked\": \"read\",\n   \"note\": \"Content used: a steady three-dimensional instability of a recirculation region precedes unsteadiness. Status: **primary PDF read by the auditor**; supports the analogy, does not establish the wire's mechanism.\"\n  },\n  {\n   \"id\": \"Ka1\",\n   \"text\": \"T. Kawamura (2022), *Natural Science Report, Ochanomizu University* 72; T. Kawamura (2024), *Bulletin of Shiga Bunkyo Junior College* 26, doi:10.32125/0002000017\",\n   \"doi\": \"10.32125/0002000017\",\n   \"note\": \"Content used: finite-Reynolds flow past a 4-ball in a 4D duct (Re 100, 3000) and past a hypercube (Re 40, 200, 2000). Status: **read by the auditor** (primary text of the first; abstract and selected methods of the second); not read by us. Cited as prior art, not as benchmarks.\"\n  },\n  {\n   \"id\": \"Ka2\",\n   \"text\": \"T. Kawamura (2022), *Natural Science Report, Ochanomizu University* 72; T. Kawamura (2024), *Bulletin of Shiga Bunkyo Junior College* 26, doi:10.32125/0002000017\",\n   \"doi\": \"10.32125/0002000017\",\n   \"note\": \"Content used: finite-Reynolds flow past a 4-ball in a 4D duct (Re 100, 3000) and past a hypercube (Re 40, 200, 2000). Status: **read by the auditor** (primary text of the first; abstract and selected methods of the second); not read by us. Cited as prior art, not as benchmarks.\"\n  },\n  {\n   \"id\": \"MEB\",\n   \"text\": \"M. A. Miller, B. Estejab & S. C. C. Bailey (2014), *Exp. Fluids* 55:1735\",\n   \"checked\": \"read\",\n   \"note\": \"Content used: \\\"recommendations to keep l/d > 200 … have remained largely intact\\\", attributed to Ligrani & Bradshaw (1987). Status: **read** (PDF); the rule itself is second-hand.\"\n  },\n  {\n   \"id\": \"CW\",\n   \"text\": \"D. C. Collis & M. J. Williams (1959), Two-dimensional convection from heated wires at low Reynolds numbers, *J. Fluid Mech.* 6\",\n   \"note\": \"Content used: Nu = 0.24 + 0.56 Re^0.45 for 0.02 < Re < 44 (with a temperature-loading factor we set to 1). Status: **coefficients quoted from memory, not read**; the auditor read the publisher's abstract and could not retrieve the paper either. Since draft 3 the paper's cylinder numbers are our own computation (`wire4/cyl4.py`), and this law appears only as a comparison (section 7) (within 1.8% of ours from Re 0.25 to 40, which is some evidence the memory is right). Still to be checked at first hand before submission.\"\n  },\n  {\n   \"id\": \"F\",\n   \"text\": \"B. Fornberg (1988), Steady viscous flow past a sphere at high Reynolds numbers, *J. Fluid Mech.* 190\",\n   \"note\": \"Content used: C_D 1.085, 0.768 and wake lengths 0.87, 1.44 at Re 100, 200. Status: values as recorded in the study's notes when the solver was first validated (2026-11-19); **paper not read in this pass**.\"\n  },\n  {\n   \"id\": \"K\",\n   \"text\": \"L. V. King (1914), *Phil. Trans. R. Soc. A* 214\",\n   \"note\": \"Content used: the law's form. Status: **not read**.\"\n  },\n  {\n   \"id\": \"M\",\n   \"text\": \"A. Mhaisekar (2004), MS thesis, University of Cincinnati, Table 2 (p. 80)\",\n   \"checked\": \"read\",\n   \"note\": \"Content used: sphere Nusselt numbers at Re 50, 100, 200, 250: the thesis's own (5.4, 6.92, 9.17, 9.96) and those it quotes from Balachandar & Ha, *Phys. Fluids* 13 (2001) (5.4, 6.91, 9.12, 9.95). Status: **read** (open access, 2026-11-24). The Balachandar & Ha values are second-hand; the thesis labels the table Pr 0.7, while a search snippet gives Pr 0.72 for that group's work.\"\n  },\n  {\n   \"id\": \"NA\",\n   \"text\": \"R. Natarajan & A. Acrivos (1993), *J. Fluid Mech.* 254\",\n   \"checked\": \"abstract\",\n   \"note\": \"Content used: first (regular) bifurcation of the sphere wake at Re ≈ 210. Status: **abstract read**: critical Reynolds number 105 on the radius. Their Hopf value (277.5) is not in the abstract and the note does not use it.\"\n  },\n  {\n   \"id\": \"SF\",\n   \"text\": \"R. A. Schuh Frantz et al. (2025), *J. Fluid Mech.* 1018, A30\",\n   \"checked\": \"read\",\n   \"note\": \"Content used: collects the sphere's thresholds (212.6 Meliga et al. 2009; 212.4 Citro et al. 2017; their own 213.11; Hopf 280.7 and 271.8) and quotes the cylinder wake's spanwise instability at Re ≈ 189.. Status: **read** (open PDF); the collected values are second-hand.\"\n  },\n  {\n   \"id\": \"ABH\",\n   \"text\": \"M. Avila, D. Barkley & B. Hof (2023), *Annu. Rev. Fluid Mech.* 55\",\n   \"checked\": \"read\",\n   \"note\": \"Content used: pipe flow is linearly stable to at least Re 10⁷; transition from about 2000 when disturbed. Status: **read** (open copy).\"\n  },\n  {\n   \"id\": \"N\",\n   \"text\": \"the four-dimensional and n-dimensional fluid papers of section 1\",\n   \"checked\": \"index\",\n   \"note\": \"Content used: that they exist and what they treat. Status: abstracts read or indexed; see `PRIOR-ART.md`.\"\n  },\n  {\n   \"id\": \"PTS\",\n   \"text\": \"the four-dimensional and n-dimensional fluid papers of section 1\",\n   \"checked\": \"index\",\n   \"note\": \"Content used: that they exist and what they treat. Status: abstracts read or indexed; see `PRIOR-ART.md`.\"\n  },\n  {\n   \"id\": \"SNTG\",\n   \"text\": \"the four-dimensional and n-dimensional fluid papers of section 1\",\n   \"checked\": \"index\",\n   \"note\": \"Content used: that they exist and what they treat. Status: abstracts read or indexed; see `PRIOR-ART.md`.\"\n  },\n  {\n   \"id\": \"GW\",\n   \"text\": \"the four-dimensional and n-dimensional fluid papers of section 1\",\n   \"checked\": \"index\",\n   \"note\": \"Content used: that they exist and what they treat. Status: abstracts read or indexed; see `PRIOR-ART.md`.\"\n  },\n  {\n   \"id\": \"BHC\",\n   \"text\": \"the four-dimensional and n-dimensional fluid papers of section 1\",\n   \"checked\": \"index\",\n   \"note\": \"Content used: that they exist and what they treat. Status: abstracts read or indexed; see `PRIOR-ART.md`.\"\n  },\n  {\n   \"id\": \"B2\",\n   \"text\": \"the four-dimensional and n-dimensional fluid papers of section 1\",\n   \"checked\": \"index\",\n   \"note\": \"Content used: that they exist and what they treat. Status: abstracts read or indexed; see `PRIOR-ART.md`.\"\n  },\n  {\n   \"id\": \"D\",\n   \"text\": \"the four-dimensional and n-dimensional fluid papers of section 1\",\n   \"checked\": \"index\",\n   \"note\": \"Content used: that they exist and what they treat. Status: abstracts read or indexed; see `PRIOR-ART.md`.\"\n  }\n ]\n}",
+     "sha256": "36879c05a84e1c59c99aecba7fabe77b9107bd653ba82f9b8dda3e093c561ffc",
+     "size": 6984
+    },
+    {
+     "path": "AUDIT.md",
+     "mimeType": "text/markdown",
+     "role": "supplement",
+     "title": "The audit sheet: each claim as a problem to reproduce",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreibzkroyvrnaktpstkj2mjaxfc3kh7vltoc64jlttbm7du674cakra"
+      },
+      "mimeType": "text/markdown",
+      "size": 17771
+     },
+     "sha256": "39545d8ac5a054df29a93a6241728b6a3feab9b85ee25739859f1d3dfe080a88",
+     "size": 17771
+    },
+    {
+     "path": "REVIEW.md",
+     "mimeType": "text/markdown",
+     "role": "review",
+     "title": "The audits and what changed",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreig2lalvqtwcvrwwmk6esjeec3xp6c4vcnr6xfvjf62zho4t7s45gm"
+      },
+      "mimeType": "text/markdown",
+      "size": 15429
+     },
+     "sha256": "da5817584ec2ac6d662bc49248416eeff0b951363eb96a92fb593bb93fcb9d33",
+     "size": 15429
+    }
+   ]
+  },
+  "figures": [
+   {
+    "id": "fig-1",
+    "label": "Figure 1",
+    "caption": "Figure 1. The instability along the wire. (a) The computed wake past the threshold: a steady row of cells, the recirculation fat and thin by turns every 2.5 diameters along the wire, in a flow that is the same sphere wake at every station below Re 191. (b) At Re 200 the symmetric mode (m = 0) is unstable in a band round β = 2.5; the one-lobed mode is stable throughout. The two open points at β = 0 and 0.5 are the least stable symmetric modes the solver returned there: at β = 0 it is a mode of the truncated domain and not of the wake, and neither is joined to the branch. (c) The symmetric mode crosses zero at 191 and the one-lobed mode at 207; a sphere's first instability is at 212.",
+    "panels": [
+     {
+      "path": "fig/sim-ripple.png",
+      "label": "(a) The wake at Re 200 after the ripple has grown and settled: streamwise velocity in two planes across the wire and in the plane that holds the wire. Red is reversed flow and the black line its edge."
+     },
+     {
+      "path": "fig/growth-beta.svg",
+      "label": "(b) Growth rate against the wavenumber along the wire at Re 200"
+     },
+     {
+      "path": "fig/growth-re.svg",
+      "label": "(c) Growth rate of the fastest mode against Reynolds number"
+     }
+    ]
+   },
+   {
+    "id": "fig-2",
+    "label": "Figure 2",
+    "caption": "Figure 2. The wire in the tube at a centreline Reynolds number of 200: streamwise velocity in the plane that holds the wire and the pipe's axis, computed in the true geometry (the lower half is the mirror image the computation assumes). The stream is fastest on the axis and the recirculation gathers into one bulge there; nothing ripples.",
+    "panels": [
+     {
+      "path": "fig/sim-tube.png"
+     }
+    ]
+   },
+   {
+    "id": "fig-3",
+    "label": "Figure 3",
+    "caption": "Figure 3. Heat loss against flow. The sphere's Nusselt number, which is the 4D wire's per length, computed here; published sphere simulations; the wire in the tube, on the pipe's axis; and a cylinder's, computed the same way, which is the 4D ribbon's per area. The sphere's starts from 2 and the cylinder's from nothing.",
+    "panels": [
+     {
+      "path": "fig/nusselt.svg"
+     }
+    ]
+   },
+   {
+    "id": "fig-4",
+    "label": "Figure 4",
+    "caption": "Figure 4. The reading (current squared at constant wire temperature) over its value at Re 0.25, for a metal wire 10 and 200 diameters long across a 4D pipe and a ribbon of the same metal spanning pipes 200 and 500 thicknesses across, with the sphere's and the cylinder's heat loss alone for comparison. The short wire is flat because the wall takes its heat; the long wire is shallow because of the sphere's conduction floor; the ribbon falls short of the cylinder because of conduction to its rim.",
+    "panels": [
+     {
+      "path": "fig/calibration.svg"
+     }
+    ]
+   },
+   {
+    "id": "fig-5",
+    "label": "Figure 5",
+    "caption": "Figure 5. Sensitivity, the percentage change in reading for each 1% of flow, against Reynolds number. Dashed and dotted: the bare heat loss of a cylinder and of a sphere. Solid: probes of one metal across a pipe, the wire 200 diameters long and the ribbon spanning pipes 200 and 500 thicknesses across (points: taken between neighbouring computed Reynolds numbers). The ribbon lies between the wire and the cylinder it would be in an unbounded stream; a wider pipe moves it up.",
+    "panels": [
+     {
+      "path": "fig/sensitivity.svg"
+     }
+    ]
+   },
+   {
+    "id": "fig-6",
+    "label": "Figure 6",
+    "caption": "Figure 6. The ribbon, station by station. (a) Each station is a two-dimensional problem: a cylinder on the centreline of a channel whose cold walls are the pipe's. (b) Over most of the sheet the local heat loss follows the stream's speed. Within about one thickness of the rim, where the channel is under ten thicknesses high, the walls close in and the fluid conducts straight to them.",
+    "panels": [
+     {
+      "path": "fig/sim-station.png",
+      "label": "(a) One station of the ribbon: a cylinder between the pipe's walls (the dark bands), here five thicknesses away, at Re 10. Left, the flow; right, the temperature."
+     },
+     {
+      "path": "fig/ribbon-stations.svg",
+      "label": "(b) The local Nusselt number against distance from the rim, pipe 200 thicknesses across"
+     }
+    ]
+   }
+  ],
+  "cites": [
+   {
+    "key": "B1"
+   },
+   {
+    "key": "BH",
+    "doi": "10.1017/S0022112096002777"
+   },
+   {
+    "key": "BGH",
+    "doi": "10.1017/S002211200200232X"
+   },
+   {
+    "key": "Ka1",
+    "doi": "10.32125/0002000017"
+   },
+   {
+    "key": "Ka2",
+    "doi": "10.32125/0002000017"
+   },
+   {
+    "key": "MEB"
+   },
+   {
+    "key": "CW"
+   },
+   {
+    "key": "F"
+   },
+   {
+    "key": "K"
+   },
+   {
+    "key": "M"
+   },
+   {
+    "key": "NA"
+   },
+   {
+    "key": "SF"
+   },
+   {
+    "key": "ABH"
+   },
+   {
+    "key": "N"
+   },
+   {
+    "key": "PTS"
+   },
+   {
+    "key": "SNTG"
+   },
+   {
+    "key": "GW"
+   },
+   {
+    "key": "BHC"
+   },
+   {
+    "key": "B2"
+   },
+   {
+    "key": "D"
+   }
+  ],
+  "code": {
+   "repo": "https://github.com/minormobius/agent01",
+   "commit": "df5b7471f95ee029879b3a21c8665ebea0eee332",
+   "path": "kata/papers/w1",
+   "reproduce": "node kata/papers/w1/build.mjs --check && node kata/papers/w1/test/ledger.selftest.mjs"
+  },
+  "links": [
+   {
+    "url": "https://kata.mino.mobi/wire4/",
+    "title": "The instrument and the wake, live",
+    "kind": "interactive"
+   },
+   {
+    "url": "https://kata.mino.mobi/cad4/#hotwire",
+    "title": "The three bodies in CAD⁴",
+    "kind": "interactive"
+   },
+   {
+    "url": "https://kata.mino.mobi/papers/w1/paper.html",
+    "title": "The paper on its home site",
+    "kind": "home"
+   }
+  ],
+  "createdAt": "2026-12-02T00:00:00.000Z"
+ }
+}

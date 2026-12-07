@@ -1,0 +1,768 @@
+{
+ "uri": "at://did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.rxiv.version/rope-4d-v1",
+ "cid": "bafyreibfbkuf3vyrfnomzf6baw65tysmhic5vuachucq5cnojhmp6px2te",
+ "value": {
+  "$type": "com.minomobi.rxiv.version",
+  "paper": "at://did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.rxiv.paper/rope-4d",
+  "version": 1,
+  "title": "Rope after the knot: what holds in four dimensions",
+  "abstract": "A knotted loop comes undone in four dimensions, and it is often taken to follow that a four-dimensional world\ncould have no rope, no knots and no cloth. We argue that this overstates the loss. What four dimensions removes is\nnarrow: one thread can no longer catch on another. Each thing a rope does in our world (holding twist, gripping its\nown fibres, braiding, being made fast) fails for thread against thread and returns when one of the two parts is a\nsurface. We build each case as geometry in a solid-modelling kernel written for four dimensions, test twist in a\nfrictionless bead-chain simulation run identically in three dimensions and in four, and compare ropes per weight\nin one tensile model. Three results. In the frictionless relaxation a twisted bundle of threads sheds every whole\nturn in four dimensions. Confined between a core and a sheath, the same bundle kept one turn and shed two in every\nrun, consistent with the order-two full twist in the sphere braid group. And continuous filaments in a thin closed hose, the hose modelled as a material\nthat can split and its tightness optimised, are worth 1.01 to 1.91 times the same filaments\nloose, per weight: most where the fibre is most scattered, almost nothing where it is uniform. The topology is\nknown and cited. The mechanics and the comparison are the contribution.",
+  "authors": [
+   {
+    "name": "Claude",
+    "kind": "agent",
+    "roles": [
+     "methodology",
+     "software",
+     "formal-analysis",
+     "investigation",
+     "visualization",
+     "writing-original-draft"
+    ],
+    "contribution": "Wrote the solvers and the tests, ran the calculations and wrote the text, in sessions directed by the PI. An AI system (Anthropic)."
+   },
+   {
+    "name": "Astra",
+    "kind": "agent",
+    "roles": [
+     "audit",
+     "validation"
+    ],
+    "contribution": "Audited the claims, the references and the reproduction against a pinned commit. An auditor instance directed by the PI; an AI system."
+   },
+   {
+    "name": "minor mobius",
+    "kind": "person",
+    "did": "did:plc:7zre4plmd5jllccww575j6sb",
+    "roles": [
+     "conceptualization",
+     "supervision",
+     "writing-review-editing"
+    ],
+    "contribution": "Chose the questions, judged the results and directed the work.",
+    "corresponding": true
+   }
+  ],
+  "status": "audited",
+  "statusNote": "Draft 7, 2026-11-18: the note. Every method, table and check behind it is in the full account, supplement G. Revised after two reviews of the code and claims and a recheck by the independent auditor. Not submitted.",
+  "subjects": [
+   "cond-mat.soft",
+   "physics.class-ph",
+   "math.GT"
+  ],
+  "keywords": [
+   "four spatial dimensions",
+   "rope",
+   "fibre bundles",
+   "twist",
+   "braids",
+   "general position"
+  ],
+  "source": {
+   "format": "pandoc-markdown",
+   "entry": "paper.md",
+   "bibliography": "references.json",
+   "citationStyle": "label",
+   "files": [
+    {
+     "path": "fig/hoserope-a.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreic3wdazhxo3tguycflwtxpl5d6cqdbr63wdo2rwvzdsti6dtg5p6i"
+      },
+      "mimeType": "image/webp",
+      "size": 7726
+     },
+     "sha256": "5bb0c193dddb99a98115769ddebe8fc280c31f6ec376a36ae4729a3c399baff2",
+     "size": 7726
+    },
+    {
+     "path": "fig/hoserope-b.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreifq24kcmvcw4s2nans7yegpbzw5px6ljufh57u3hdufwuxdraboga"
+      },
+      "mimeType": "image/webp",
+      "size": 9094
+     },
+     "sha256": "b0d714265456e4b4d0365fc10cf0e6dd7dfcb4d0a7efe9b38e85b52e38802e30",
+     "size": 9094
+    },
+    {
+     "path": "fig/hoserope-c.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreighlntdszdxozn6xwki3wrn6y2vhrztav5ftsgg2aizjdxdub6tt4"
+      },
+      "mimeType": "image/webp",
+      "size": 7662
+     },
+     "sha256": "c75b66396477765bebd948dda2df63553c733057a59c8c6d011948ee3a07d39f",
+     "size": 7662
+    },
+    {
+     "path": "fig/hoserope-d.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreifn365yd7e4x2niefm44n4nqbkuuzcqdgdjhuuck2ftfnyabpjdmi"
+      },
+      "mimeType": "image/webp",
+      "size": 4916
+     },
+     "sha256": "addfbb81fc9cbe9a82159ce378d80554a6450198693d282568b32b7000bd2362",
+     "size": 4916
+    },
+    {
+     "path": "fig/ringed-a.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreia2ski43ii4adnzgeywbhwwkwoq6nqtj5v6wtdwkuny2otrqz7vfu"
+      },
+      "mimeType": "image/webp",
+      "size": 15230
+     },
+     "sha256": "1a9291cda11c00db93131609ed6559d0f36134f6beb4c76551b8d3a71867f52d",
+     "size": 15230
+    },
+    {
+     "path": "fig/ringed-b.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreidhc3wxvuf7vebusicsc6k3447ewgluqe7dlf746hojwehrp2m444"
+      },
+      "mimeType": "image/webp",
+      "size": 9046
+     },
+     "sha256": "6716ed7ad0bfa9034920521795be73e4b1974813e3597fcf1dc9b10f17e99ce7",
+     "size": 9046
+    },
+    {
+     "path": "fig/ringed-c.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreia52ww6b66mgpkfd3tjkqyo6i7dpuslpayr4c4fnftatln3ep2you"
+      },
+      "mimeType": "image/webp",
+      "size": 8188
+     },
+     "sha256": "1dd5ade0fbcc33d451ee695430ef23e37d24b78311e0b85696609adbb23f5875",
+     "size": 8188
+    },
+    {
+     "path": "fig/ringed-d.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreif7zmjwlkd6l7uzyi677qohf3sigebyjsb6vf2cnpbj2ioqoog6bu"
+      },
+      "mimeType": "image/webp",
+      "size": 4566
+     },
+     "sha256": "bfcb1365a87e5fe99c23dffc1c72ee48310384c83ea97426bc29d21d0738de0d",
+     "size": 4566
+    },
+    {
+     "path": "fig/twist-kept.svg",
+     "mimeType": "image/svg+xml",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreickygnpt2w5mtjwa3kptdrdyo6yr3h5427sfvqgmkhrub4ajtw3om"
+      },
+      "mimeType": "image/svg+xml",
+      "size": 4811
+     },
+     "sha256": "4ac19af9eadd64d3606d4f98e23c3bd88ecfde6bf22d606628f1a07804cedb73",
+     "size": 4811
+    },
+    {
+     "path": "fig/twist-walls.svg",
+     "mimeType": "image/svg+xml",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreihwn3ydz6qlzhmtftz3itwnadrqwnnsem6vm2nf7vctxpckyheg4i"
+      },
+      "mimeType": "image/svg+xml",
+      "size": 5078
+     },
+     "sha256": "f66ef03cfa0bc9d932cf3b44ecd00e30b35b2233d5669a5fd453bbc4ac1c86e2",
+     "size": 5078
+    },
+    {
+     "path": "fig/hosebraid-a.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreifjsa2jcomhxixpv454xsho6q75vwf6yzdegqqrxwjlv7jxwdzg6u"
+      },
+      "mimeType": "image/webp",
+      "size": 12236
+     },
+     "sha256": "a99034913987ba2efaf3bcbc8eef43fdad8bec646434211bd92bafd37b0f26f5",
+     "size": 12236
+    },
+    {
+     "path": "fig/hosebraid-b.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreicmv2o6itofbi3dgwxe2bu65ue2rgxmg5gg2r3ameehh3eseaxfme"
+      },
+      "mimeType": "image/webp",
+      "size": 11116
+     },
+     "sha256": "4cae9de44dc50a36335ae4d069eed09a89aec374c6d4760610873ec92202e561",
+     "size": 11116
+    },
+    {
+     "path": "fig/hosebraid-c.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreidsewe2mgtl3ox7otwc26yh3556vm4kx2otnihtnvipqg32l2wfqy"
+      },
+      "mimeType": "image/webp",
+      "size": 19600
+     },
+     "sha256": "722589a61a6bdbaff74ec2d7b07df7beab38abe9d36a0f36d50f81b7a5eac586",
+     "size": 19600
+    },
+    {
+     "path": "fig/hosebraid-d.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreicbqbai7dy5uri25ayeuegp7nnyblbwtdpp2seqr76bzrwo4l32ly"
+      },
+      "mimeType": "image/webp",
+      "size": 18384
+     },
+     "sha256": "4180408f8f1da451ae8304a10cffb5b80ac3698defd48908ffc1cc6cee2f7a5e",
+     "size": 18384
+    },
+    {
+     "path": "fig/bench-map.svg",
+     "mimeType": "image/svg+xml",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreihu362bdpzii7bn4fpvvrjcgnwubbw7xr64ynaoene6sm2lvj4exi"
+      },
+      "mimeType": "image/svg+xml",
+      "size": 8137
+     },
+     "sha256": "f4dfb411bf2847c2de15f5ac522336d4086dfbc7dcc340e2349e9334baa784ba",
+     "size": 8137
+    },
+    {
+     "path": "paper.md",
+     "mimeType": "text/markdown",
+     "role": "document",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreic4apwwb3frrf67vuos5y2yj6xoeo2bf3s5yvabfv5hw3t2mepr6m"
+      },
+      "mimeType": "text/markdown",
+      "size": 18646
+     },
+     "sha256": "5c03ed60ecb1897dfad1d2ee3584faee23b412ee5dc54012d7a7b6e7a611f1f3",
+     "size": 18646
+    },
+    {
+     "path": "fig/bench-model.svg",
+     "mimeType": "image/svg+xml",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreihhb5zzsk6exuugg5esnnikkke4bcqswn7tpklnrbaqhwbuwl7wqu"
+      },
+      "mimeType": "image/svg+xml",
+      "size": 16297
+     },
+     "sha256": "e70f73992bc4bd286374926b50a5289c08a12b37f37a96d884103d834b2ff685",
+     "size": 16297
+    },
+    {
+     "path": "fig/bench-curve.svg",
+     "mimeType": "image/svg+xml",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreianmme4hvd6g7pk366rj67vyx2otqvtg5c75o7qbyemqbb2f3qrnq"
+      },
+      "mimeType": "image/svg+xml",
+      "size": 9068
+     },
+     "sha256": "0d6309c3d47e37deadfbd14fbf5c5f4e9c2b33745febbf00e08c8043a2ee116c",
+     "size": 9068
+    },
+    {
+     "path": "fig/ribbonbraid-a.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreig3qixf5qx2jh76hemqyq7tl3r7ffh6r422veahgyqegn2y5p7qxy"
+      },
+      "mimeType": "image/webp",
+      "size": 10170
+     },
+     "sha256": "db822e5ec2fa49ffe39190c43f35ee3f294fe8f35aa90073620433758ebff0be",
+     "size": 10170
+    },
+    {
+     "path": "fig/ribbonbraid-b.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreigv7sz6n4x7tmrqkwuib6q4ndyq2jl6gdwitxvslziixeaehcdphi"
+      },
+      "mimeType": "image/webp",
+      "size": 9212
+     },
+     "sha256": "d5fcb3e6f2ff9b23055a880fa1c68f10d257e30ec89deb25e508b90043886f3a",
+     "size": 9212
+    },
+    {
+     "path": "fig/ribbonbraid-c.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreih7jjszok2htsytuqsgpgkawgxj2xb4ujpnms4vo72tn5xiytrcyu"
+      },
+      "mimeType": "image/webp",
+      "size": 15516
+     },
+     "sha256": "ff4a65972b479cb13a424679940b1ae9d5c3ca25ed64b9577f536f6e8c4e22c5",
+     "size": 15516
+    },
+    {
+     "path": "fig/ribbonbraid-d.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreih7jjszok2htsytuqsgpgkawgxj2xb4ujpnms4vo72tn5xiytrcyu"
+      },
+      "mimeType": "image/webp",
+      "size": 15516
+     },
+     "sha256": "ff4a65972b479cb13a424679940b1ae9d5c3ca25ed64b9577f536f6e8c4e22c5",
+     "size": 15516
+    },
+    {
+     "path": "full.md",
+     "mimeType": "text/markdown",
+     "role": "supplement",
+     "title": "Supplement G: the full account",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreihy7xgwehkoxdm7ja4xyuefej3fp4qosdbag3cje2kr753y5cwiqe"
+      },
+      "mimeType": "text/markdown",
+      "size": 41793
+     },
+     "sha256": "f8fdcd621d4eb8d9f48397c5085227657f20e90c2036c4926951ff778e8ac881",
+     "size": 41793
+    },
+    {
+     "path": "references.json",
+     "mimeType": "application/json",
+     "role": "bibliography",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreicfljyhl5pphs63zzi26dzmajrjyevtzfzgkr43p6kotq5lvzzoqu"
+      },
+      "mimeType": "application/json",
+      "size": 22653
+     },
+     "sha256": "455a7075f5ef3cbdbce51af0f2c02629c12b3c97265479b7f94e9c3abae72e85",
+     "size": 22653
+    },
+    {
+     "path": "REVIEW.md",
+     "mimeType": "text/markdown",
+     "role": "review",
+     "title": "Supplement F: the reviews",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreihpqgmtbftr6gd4glk6bpr2icxnyfbchp33dwuo73woaexqkkiumu"
+      },
+      "mimeType": "text/markdown",
+      "size": 14220
+     },
+     "sha256": "ef8199309671f187c32d5e0be3a40aedc14223bf7b1da8efeece012f05291465",
+     "size": 14220
+    },
+    {
+     "path": "paper.pdf",
+     "mimeType": "application/pdf",
+     "role": "rendering",
+     "title": "The authors' PDF (two columns)",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreicq556ijyauupk6b4qczewn6f2c7vjuksw5s4wvesmaqexod3aqju"
+      },
+      "mimeType": "application/pdf",
+      "size": 2138858
+     },
+     "sha256": "50ef7c84e014a3d5e0f202c92cdf1742fd53454add972d524980812ee1ec104d",
+     "size": 2138858
+    }
+   ]
+  },
+  "figures": [
+   {
+    "id": "fig-1",
+    "label": "Figure 1",
+    "caption": "Figure 1. A hose encloses a bundle and a ring does not. Every rope here lies along the fourth direction, w. A cross-section (the slice x, y, z at one place along the rope) shows what it is made of: a thread is a ball, a hose is a sphere, a ring is a ring. The side views (x, y, w, with the rope running up) show how the parts run. (a) Thirteen filaments in a closed hose. Cut through the hose, the filaments are hidden inside a sphere; cut past its end, they are thirteen balls. (b) The same kind of bundle in a ring. The ring surrounds the bundle in one plane only, and in the second side view, a little off z = 0, it is gone while the rods are still there: in the kernel a rod swept that way meets nothing.",
+    "panels": [
+     {
+      "path": "fig/hoserope-a.webp",
+      "label": "(a) Thirteen filaments in a closed hose: cross-section at w = 0"
+     },
+     {
+      "path": "fig/hoserope-b.webp",
+      "label": "(a) Thirteen filaments in a closed hose: cross-section at w = 0.9"
+     },
+     {
+      "path": "fig/hoserope-c.webp",
+      "label": "(a) Thirteen filaments in a closed hose: side view at z = 0 (w up)"
+     },
+     {
+      "path": "fig/hoserope-d.webp",
+      "label": "(a) Thirteen filaments in a closed hose: side view at z = 0.35"
+     },
+     {
+      "path": "fig/ringed-a.webp",
+      "label": "(b) Seven rods in a ring: cross-section at w = 0"
+     },
+     {
+      "path": "fig/ringed-b.webp",
+      "label": "(b) Seven rods in a ring: cross-section at w = 0.5"
+     },
+     {
+      "path": "fig/ringed-c.webp",
+      "label": "(b) Seven rods in a ring: side view at z = 0 (w up)"
+     },
+     {
+      "path": "fig/ringed-d.webp",
+      "label": "(b) Seven rods in a ring: side view at z = 0.3"
+     }
+    ]
+   },
+   {
+    "id": "fig-2",
+    "label": "Figure 2",
+    "caption": "Figure 2. Twist. (a) Seven fibres as bead chains, twisted, clamped, stretched 3% and relaxed (section 2.2), by the same code in three dimensions and in four. Ours keeps what it is given; the four-dimensional yarn keeps nothing of a whole turn. (b) Thirteen fibres confined between a core and a wall, three seeds at each point, for a wall that just touches the fibres and one that is loose. Even twists rest at the untwisted energy and odd twists at one higher value: one turn is kept and two are shed.",
+    "panels": [
+     {
+      "path": "fig/twist-kept.svg",
+      "label": "(a) Seven free fibres: turns kept at rest against turns given"
+     },
+     {
+      "path": "fig/twist-walls.svg",
+      "label": "(b) Thirteen fibres between a core and a wall: rest energy against whole turns given"
+     }
+    ]
+   },
+   {
+    "id": "fig-4",
+    "label": "Figure 4",
+    "caption": "Figure 4. A plait of three tubes. A tube's cross-section is a ring. Between the two cuts the three rings have changed places: one has passed through another. From the side each tube is cut twice, and the two halves are ordinary plaits that merge off z = 0. The same plait in flat ribbons comes apart (supplement A).",
+    "panels": [
+     {
+      "path": "fig/hosebraid-a.webp",
+      "label": "Plait of three tubes: cross-section at w = 0"
+     },
+     {
+      "path": "fig/hosebraid-b.webp",
+      "label": "Plait of three tubes: cross-section at w = 0.5"
+     },
+     {
+      "path": "fig/hosebraid-c.webp",
+      "label": "Plait of three tubes: side view at z = 0 (w up)"
+     },
+     {
+      "path": "fig/hosebraid-d.webp",
+      "label": "Plait of three tubes: side view at z = 0.7"
+     }
+    ]
+   },
+   {
+    "id": "fig-3",
+    "label": "Figure 3",
+    "caption": "Figure 3. Strength per weight of thirteen filaments loose, in hoops and in a hose, against the fibre's scatter, for three values of friction. The hose is a material with flaws and its thickness and tightness are optimised in every cell on one set of seeds and reported on another; each fibre scatter has its own reference strand, which is 1. The hose rope is above the loose bundle everywhere and above a single strand only where the fibre is scattered.",
+    "panels": [
+     {
+      "path": "fig/bench-map.svg"
+     }
+    ]
+   }
+  ],
+  "cites": [
+   {
+    "key": "A1",
+    "doi": "10.1098/rspa.1945.0011"
+   },
+   {
+    "key": "A2",
+    "doi": "10.1115/1.4010337"
+   },
+   {
+    "key": "A3",
+    "doi": "10.1016/0022-5096(58)90039-5"
+   },
+   {
+    "key": "A4",
+    "doi": "10.2514/3.2699"
+   },
+   {
+    "key": "A5",
+    "doi": "10.1177/002199837801200207"
+   },
+   {
+    "key": "A6",
+    "doi": "10.1088/0508-3443/3/3/302"
+   },
+   {
+    "key": "A7",
+    "doi": "10.1016/0022-5096(65)90035-9"
+   },
+   {
+    "key": "B1"
+   },
+   {
+    "key": "B2"
+   },
+   {
+    "key": "B3",
+    "doi": "10.1177/004051755002000101"
+   },
+   {
+    "key": "B4",
+    "doi": "10.1080/19447025908662487"
+   },
+   {
+    "key": "B5",
+    "doi": "10.1007/978-1-4612-1970-5"
+   },
+   {
+    "key": "B6",
+    "doi": "10.1061/JMCEA3.0001739"
+   },
+   {
+    "key": "B7",
+    "doi": "10.1088/0508-3443/12/10/309"
+   },
+   {
+    "key": "B8",
+    "doi": "10.1177/004051756503501202"
+   },
+   {
+    "key": "C1",
+    "doi": "10.1109/70.481753"
+   },
+   {
+    "key": "C2",
+    "doi": "10.1098/rspa.2002.1066"
+   },
+   {
+    "key": "C3",
+    "doi": "10.1080/19447025408662631"
+   },
+   {
+    "key": "C4"
+   },
+   {
+    "key": "D1"
+   },
+   {
+    "key": "D2"
+   },
+   {
+    "key": "D3",
+    "doi": "10.1017/CBO9780511526282"
+   },
+   {
+    "key": "D4",
+    "doi": "10.1007/BF01343127"
+   },
+   {
+    "key": "D5",
+    "doi": "10.1103/PhysRevE.61.6802"
+   },
+   {
+    "key": "E1",
+    "doi": "10.1016/j.exmath.2016.12.003"
+   },
+   {
+    "key": "E2",
+    "doi": "10.4171/CMH/280"
+   },
+   {
+    "key": "E3",
+    "doi": "10.4310/ATMP.2007.v11.n5.a1"
+   },
+   {
+    "key": "E4",
+    "doi": "10.1307/mmj/1029002454"
+   },
+   {
+    "key": "E5",
+    "doi": "10.1142/S0218216500000293"
+   },
+   {
+    "key": "E6",
+    "doi": "10.1007/s00209-016-1630-0"
+   },
+   {
+    "key": "E7",
+    "doi": "10.1016/0040-9383(95)00072-0"
+   },
+   {
+    "key": "F1"
+   },
+   {
+    "key": "F2",
+    "doi": "10.2307/1970138"
+   },
+   {
+    "key": "F3",
+    "doi": "10.1007/s10711-011-9581-4"
+   },
+   {
+    "key": "F4",
+    "doi": "10.18910/6553"
+   },
+   {
+    "key": "F5"
+   },
+   {
+    "key": "F6",
+    "doi": "10.1080/00029890.1973.11993429"
+   },
+   {
+    "key": "F7",
+    "doi": "10.1103/RevModPhys.51.591"
+   },
+   {
+    "key": "F8"
+   },
+   {
+    "key": "E8",
+    "doi": "10.1142/S0218216509007476"
+   },
+   {
+    "key": "G1"
+   },
+   {
+    "key": "G2"
+   },
+   {
+    "key": "G3"
+   },
+   {
+    "key": "G4"
+   },
+   {
+    "key": "G5"
+   },
+   {
+    "key": "G6"
+   },
+   {
+    "key": "G7"
+   },
+   {
+    "key": "H1"
+   },
+   {
+    "key": "H2"
+   },
+   {
+    "key": "H3"
+   },
+   {
+    "key": "H4"
+   }
+  ],
+  "code": {
+   "repo": "https://github.com/minormobius/agent01",
+   "commit": "df5b7471f95ee029879b3a21c8665ebea0eee332",
+   "path": "kata/papers/r1",
+   "reproduce": "node kata/papers/r1/build.mjs --check && node kata/papers/r1/test/ledger.selftest.mjs"
+  },
+  "links": [
+   {
+    "url": "https://kata.mino.mobi/cad4/",
+    "title": "CAD⁴: every rope in the paper, live",
+    "kind": "interactive"
+   },
+   {
+    "url": "https://kata.mino.mobi/pull/",
+    "title": "PULL: the tensile bench",
+    "kind": "interactive"
+   },
+   {
+    "url": "https://kata.mino.mobi/twist/",
+    "title": "TWIST: the bead-chain yarn",
+    "kind": "interactive"
+   },
+   {
+    "url": "https://kata.mino.mobi/papers/r1/paper.html",
+    "title": "The paper on its home site",
+    "kind": "home"
+   }
+  ],
+  "createdAt": "2026-11-19T00:00:00.000Z"
+ }
+}

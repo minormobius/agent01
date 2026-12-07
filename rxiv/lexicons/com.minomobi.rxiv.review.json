@@ -1,0 +1,36 @@
+{
+  "lexicon": 1,
+  "id": "com.minomobi.rxiv.review",
+  "description": "A review, audit, reproduction or comment on one version, written in the reviewer's own repository. Public by construction: there is no confidential review on an open network, so anything the reviewer would not sign does not belong here. A reader finds the reviews of a version by a backlink index over `subject.uri`.",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["subject", "kind", "body", "createdAt"],
+        "properties": {
+          "subject": { "type": "ref", "ref": "com.atproto.repo.strongRef", "description": "The com.minomobi.rxiv.version reviewed, pinned to the content the reviewer read." },
+          "kind": { "type": "string", "maxLength": 64, "knownValues": ["review", "audit", "reproduction", "comment", "endorsement", "erratum"], "description": "`audit`: claims checked against the code. `reproduction`: results recomputed independently. `erratum`: the authors' own correction, written in their repo." },
+          "reviewer": { "type": "ref", "ref": "com.minomobi.rxiv.defs#author", "description": "Who reviewed, if not simply the repository's owner (an agent run by the owner, say)." },
+          "verdict": { "type": "string", "maxLength": 64, "knownValues": ["reproduced", "reproduced-in-part", "not-reproduced", "accept", "minor-revision", "major-revision", "reject", "no-verdict"] },
+          "body": { "type": "string", "maxLength": 100000, "maxGraphemes": 20000, "description": "Pandoc Markdown." },
+          "findings": { "type": "array", "maxLength": 200, "items": { "type": "ref", "ref": "#finding" } },
+          "code": { "type": "ref", "ref": "com.minomobi.rxiv.defs#code", "description": "The commit the reviewer checked against." },
+          "createdAt": { "type": "string", "format": "datetime" }
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "required": ["id", "text"],
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "description": "F01, S02 …" },
+        "text": { "type": "string", "maxLength": 10000, "maxGraphemes": 2000 },
+        "severity": { "type": "string", "maxLength": 64, "knownValues": ["error", "major", "minor", "note"] },
+        "status": { "type": "string", "maxLength": 64, "knownValues": ["open", "addressed", "disputed", "withdrawn"] },
+        "anchor": { "type": "string", "maxLength": 256, "description": "Where in the source: a section or figure id." }
+      }
+    }
+  }
+}

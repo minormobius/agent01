@@ -64,7 +64,7 @@ window.SPEC_CURATED = {
     atlas: 'science',
     read: 'reading', rite: 'reading', chat: 'reading', tape: 'reading', judgment: 'reading',
     math: 'math', 'ai-edu': 'math', ns: 'math', proofs: 'math', henderhead: 'math', four: 'math', ana: 'math', hyperball: 'games', kata: 'games',
-    cell: 'science',
+    cell: 'science', rxiv: 'science',
   },
 
   // ----------------------------------------------- description capsules ----

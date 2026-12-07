@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rxiv",
+  "compatibility_date": "2026-12-01",
+  // rxiv: a reader for papers stored as com.minomobi.rxiv.* records on the AT Protocol.
+  // No worker script and no bindings: the directory IS the site. The reader fetches records
+  // and blobs from each author's PDS in the browser, falling back to mirror/.
+  // tools/, test/ and CLAUDE.md are kept out of the upload by .assetsignore.
+  "assets": {
+    "directory": ".",
+    // /<handle>/<slug>[/v<n>] are client-side routes: an unknown path serves index.html.
+    "not_found_handling": "single-page-application"
+  },
+  // A PLAIN ROUTE, not a custom domain (the golden rule; ns/ is the reference). A route
+  // makes no DNS, so deploy-rxiv.yml runs scripts/route-dns.mjs before wrangler deploy.
+  "routes": [
+    { "pattern": "rxiv.mino.mobi/*", "zone_name": "mino.mobi" }
+  ]
+}

@@ -1,0 +1,9 @@
+# Not part of the site. assets.directory is this dir, so anything not listed here is
+# served at the surface's public URL.
+CLAUDE.md
+package.json
+wrangler.jsonc
+tools
+test
+node_modules
+tangled

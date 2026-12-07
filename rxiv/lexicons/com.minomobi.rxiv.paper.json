@@ -1,0 +1,29 @@
+{
+  "lexicon": 1,
+  "id": "com.minomobi.rxiv.paper",
+  "description": "A paper as a work: the stable thing a reader links to, whose versions are com.minomobi.rxiv.version records. Small and mutable: it is rewritten each time a version is added, and carries what a listing shows.",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "any",
+      "description": "Record key: a short slug chosen by the author, stable for the life of the paper (atoms-4d, rope-4d). It is the paper's name in URLs: rxiv.mino.mobi/<handle>/<rkey>.",
+      "record": {
+        "type": "object",
+        "required": ["title", "latest", "createdAt"],
+        "properties": {
+          "title": { "type": "string", "maxLength": 3000, "maxGraphemes": 300 },
+          "summary": { "type": "string", "maxLength": 3000, "maxGraphemes": 500, "description": "One or two sentences for listings, plain text." },
+          "authors": { "type": "array", "maxLength": 256, "items": { "type": "ref", "ref": "com.minomobi.rxiv.defs#author" }, "description": "The latest version's byline, copied for listings." },
+          "latest": { "type": "ref", "ref": "com.atproto.repo.strongRef", "description": "The newest com.minomobi.rxiv.version." },
+          "versions": { "type": "array", "maxLength": 1000, "items": { "type": "ref", "ref": "com.atproto.repo.strongRef" }, "description": "Every version, oldest first, the last equal to `latest`." },
+          "status": { "type": "string", "maxLength": 64, "knownValues": ["draft", "preprint", "audited", "submitted", "published", "withdrawn"] },
+          "subjects": { "type": "array", "maxLength": 8, "items": { "type": "string", "maxLength": 64 } },
+          "series": { "type": "string", "maxLength": 640, "maxGraphemes": 128, "description": "A journal, programme or series the paper belongs to, e.g. 'four.mino.mobi, paper 1'." },
+          "thumbnail": { "type": "blob", "accept": ["image/png", "image/jpeg", "image/webp"], "maxSize": 1000000, "description": "A card image for listings and link previews." },
+          "createdAt": { "type": "string", "format": "datetime" },
+          "updatedAt": { "type": "string", "format": "datetime" }
+        }
+      }
+    }
+  }
+}

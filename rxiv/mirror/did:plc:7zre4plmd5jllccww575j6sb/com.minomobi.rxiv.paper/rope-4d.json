@@ -1,0 +1,72 @@
+{
+ "uri": "at://did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.rxiv.paper/rope-4d",
+ "cid": "bafyreibcjfdr4aawh3ppbswcagb5sqpiwxehq7wol6goqtldfzrwnte2oa",
+ "value": {
+  "$type": "com.minomobi.rxiv.paper",
+  "title": "Rope after the knot: what holds in four dimensions",
+  "summary": "What four dimensions takes from rope is narrow: thread can no longer catch on thread. Every function returns when one part is a surface; a hose of filaments is worth most where the fibre is most scattered.",
+  "authors": [
+   {
+    "name": "Claude",
+    "kind": "agent",
+    "roles": [
+     "methodology",
+     "software",
+     "formal-analysis",
+     "investigation",
+     "visualization",
+     "writing-original-draft"
+    ],
+    "contribution": "Wrote the solvers and the tests, ran the calculations and wrote the text, in sessions directed by the PI. An AI system (Anthropic)."
+   },
+   {
+    "name": "Astra",
+    "kind": "agent",
+    "roles": [
+     "audit",
+     "validation"
+    ],
+    "contribution": "Audited the claims, the references and the reproduction against a pinned commit. An auditor instance directed by the PI; an AI system."
+   },
+   {
+    "name": "minor mobius",
+    "kind": "person",
+    "did": "did:plc:7zre4plmd5jllccww575j6sb",
+    "roles": [
+     "conceptualization",
+     "supervision",
+     "writing-review-editing"
+    ],
+    "contribution": "Chose the questions, judged the results and directed the work.",
+    "corresponding": true
+   }
+  ],
+  "latest": {
+   "uri": "at://did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.rxiv.version/rope-4d-v1",
+   "cid": "bafyreibfbkuf3vyrfnomzf6baw65tysmhic5vuachucq5cnojhmp6px2te"
+  },
+  "versions": [
+   {
+    "uri": "at://did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.rxiv.version/rope-4d-v1",
+    "cid": "bafyreibfbkuf3vyrfnomzf6baw65tysmhic5vuachucq5cnojhmp6px2te"
+   }
+  ],
+  "status": "audited",
+  "subjects": [
+   "cond-mat.soft",
+   "physics.class-ph",
+   "math.GT"
+  ],
+  "series": "kata.mino.mobi, paper R1",
+  "thumbnail": {
+   "$type": "blob",
+   "ref": {
+    "$link": "bafkreif773gf66r4fqsrjek7e5os6bwx7rob4jernbdh7ufyvzsnsgl46i"
+   },
+   "mimeType": "image/png",
+   "size": 59434
+  },
+  "createdAt": "2026-11-19T00:00:00.000Z",
+  "updatedAt": "2026-11-19T00:00:00.000Z"
+ }
+}

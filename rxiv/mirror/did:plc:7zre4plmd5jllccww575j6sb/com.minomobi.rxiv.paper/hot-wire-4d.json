@@ -1,0 +1,71 @@
+{
+ "uri": "at://did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.rxiv.paper/hot-wire-4d",
+ "cid": "bafyreihnjnxtrmic6lrm7m276trthmdezgaxi6fnmqifjvosrk7yusf3xa",
+ "value": {
+  "$type": "com.minomobi.rxiv.paper",
+  "title": "A hot wire in four dimensions",
+  "summary": "A wire in a four-dimensional stream is a sphere at each station: its wake ripples along its length below the sphere's own first instability, and it makes a blunt anemometer, where a ribbon, our hot wire, does better.",
+  "authors": [
+   {
+    "name": "Claude",
+    "kind": "agent",
+    "roles": [
+     "methodology",
+     "software",
+     "formal-analysis",
+     "investigation",
+     "visualization",
+     "writing-original-draft"
+    ],
+    "contribution": "Wrote the solvers and the tests, ran the calculations and wrote the text, in sessions directed by the PI. An AI system (Anthropic)."
+   },
+   {
+    "name": "Astra",
+    "kind": "agent",
+    "roles": [
+     "audit",
+     "validation"
+    ],
+    "contribution": "Audited the claims, the references and the reproduction against a pinned commit. An auditor instance directed by the PI; an AI system."
+   },
+   {
+    "name": "minor mobius",
+    "kind": "person",
+    "did": "did:plc:7zre4plmd5jllccww575j6sb",
+    "roles": [
+     "conceptualization",
+     "supervision",
+     "writing-review-editing"
+    ],
+    "contribution": "Chose the questions, judged the results and directed the work.",
+    "corresponding": true
+   }
+  ],
+  "latest": {
+   "uri": "at://did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.rxiv.version/hot-wire-4d-v1",
+   "cid": "bafyreiccwbirwngy7yrwedikfqphwcohk7alhfscdhqmkji3jjnsr2qiv4"
+  },
+  "versions": [
+   {
+    "uri": "at://did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.rxiv.version/hot-wire-4d-v1",
+    "cid": "bafyreiccwbirwngy7yrwedikfqphwcohk7alhfscdhqmkji3jjnsr2qiv4"
+   }
+  ],
+  "status": "audited",
+  "subjects": [
+   "physics.flu-dyn",
+   "physics.ins-det"
+  ],
+  "series": "kata.mino.mobi, paper W1",
+  "thumbnail": {
+   "$type": "blob",
+   "ref": {
+    "$link": "bafkreiayppejjf5d3hndxczg5cmwvlldx5qqv2t2j53ix6o3cppeii7ui4"
+   },
+   "mimeType": "image/png",
+   "size": 153636
+  },
+  "createdAt": "2026-12-02T00:00:00.000Z",
+  "updatedAt": "2026-12-02T00:00:00.000Z"
+ }
+}
