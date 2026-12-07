@@ -1,6 +1,6 @@
 {
   "$comment": "A push to claude/hopeful-carson-z6wo62 that changes this file runs rxiv-publish.yml: a dry run unless apply is true. papers: slugs from rxiv/tools/papers.json, empty for all. Read the dry run's log before setting apply.",
-  "apply": true,
+  "apply": false,
   "papers": [],
-  "why": "first publication of the three papers to minomobi.com, so the reader serves them from the author's repository. Dry run 47764965640 read: 6 new records, 56 blobs (4.75 MB), nothing on the PDS before."
+  "why": "(reset after use) Last applied by run 47765315237 on 2026-12-07: the three papers' first publication to minomobi.com."
 }

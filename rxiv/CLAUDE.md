@@ -75,11 +75,13 @@ until that version is published that is fine, afterwards `publish.mjs` refuses i
 `did:plc:gd6m4mw3km2betcnbbs6362q`) and refuses a session for any other DID. Order: blobs, then versions,
 then papers, so a paper never points at a missing version. It checks every CID the PDS returns against the
 mirror and stops on a mismatch, skips records already there with the same CID, and never rewrites a version.
-The reader falls back to `mirror/` for anything the PDS does not have, and labels it "mirror".
+The three papers were first published on 2026-12-07 (run 47765315237); the reader shows them "from the author's
+repository · identical to the mirror". It falls back to `mirror/` for anything the PDS does not have, and labels it "mirror".
 
 To run it: by hand (`workflow_dispatch`), or by a push to this surface's branch that changes
 `.github/rxiv/publish-request.json` (`apply`, `papers`), because a dispatch only finds a workflow that is on the
-default branch. Commit the request with `apply: false` first and read the run's log; then set `apply: true`.
+default branch. Commit the request with `apply: false` first and read the run's log; then set `apply: true`. Set it
+back to `false` after the run, so a later edit to the file cannot publish by accident.
 
 ## Quirks
 
