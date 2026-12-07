@@ -77,4 +77,16 @@ for (let t = 0; t < 20; t++) {
   const hi = (N - BigInt('0x' + s.subarray(32).toString('hex'))).toString(16).padStart(64, '0');
   ok(!verifyOp({ ...r.op, sig: Buffer.concat([s.subarray(0, 32), Buffer.from(hi, 'hex')]).toString('base64url') }, me.did), 'high-S refused');
 }
-console.log(`selftest-recover ok: ${n} checks (real log, 20 synthetic DIDs with a host override undone)`);
+{ // a legacy `create` genesis, recorded bytes (did:plc:yk4dd2qkboz2yv6tpubpc6co, plc.directory 2026-12-07, 9 ops)
+  const leg = JSON.parse(readFileSync(new URL('./fixture-legacy-yk4dd2-audit.json', import.meta.url)));
+  const rows = checkLog(leg);
+  ok(leg[0].operation.type === 'create' && rows.length === 9 && rows.every(r => r.ok), 'legacy log re-verifies, all 9 ops');
+  ok(rows[0].signer && didOf(leg[0].operation) === leg[0].did, 'legacy genesis: signer found, did from genesis');
+  ok(rows.slice(1).every(r => r.signer), 'every later op has a signer');
+  const t = structuredClone(leg); t[0].operation.handle = 'evil.test';
+  ok(!checkLog(t).every(r => r.ok), 'tampered legacy genesis fails');
+  const t2 = structuredClone(leg); t2[0].operation.recoveryKey = t2[0].operation.signingKey = mk().did;
+  ok(!checkLog(t2)[1].ok || !checkLog(t2)[0].ok, 'legacy genesis with swapped keys fails');
+  let threw = false; try { recover(leg, mk().jwk, {}); } catch (e) { threw = /can sign nothing/.test(e.message); } ok(threw, 'stranger key refused on a legacy log');
+}
+console.log(`selftest-recover ok: ${n} checks (real log, legacy create log, 20 synthetic DIDs with a host override undone)`);
