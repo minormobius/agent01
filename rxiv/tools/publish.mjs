@@ -62,8 +62,8 @@ const auth = () => ({ authorization: `Bearer ${session.accessJwt}` });
 
 let problems = 0;
 for (const p of papers) {
-  const paper = JSON.parse(readFileSync(join(MIRROR, idx.repo, `${NS}.paper`, `${p.rkey}.json`), "utf8"));
-  const versions = paper.value.versions.map((ref) => JSON.parse(readFileSync(join(MIRROR, idx.repo, `${NS}.version`, `${ref.uri.split("/").pop()}.json`), "utf8")));
+  const paper = JSON.parse(readFileSync(join(MIRROR, idx.repo.replaceAll(":", "_"), `${NS}.paper`, `${p.rkey}.json`), "utf8"));
+  const versions = paper.value.versions.map((ref) => JSON.parse(readFileSync(join(MIRROR, idx.repo.replaceAll(":", "_"), `${NS}.version`, `${ref.uri.split("/").pop()}.json`), "utf8")));
   console.error(`\n${p.rkey}: ${versions.length} version(s)`);
 
   // blobs: every one the paper and its versions name

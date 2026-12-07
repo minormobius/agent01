@@ -13,7 +13,7 @@
 import temml from "../vendor/temml/temml.mjs";
 import { render, esc, plain } from "./pandoc.js";
 import { makeCiter, normalize } from "./cite.js";
-import { NS, identify, getRecord, listRecords, getBlob, backlinks, mirrorIndex, parseUri } from "./net.js";
+import { NS, identify, getRecord, listRecords, getBlob, backlinks, mirrorIndex, mirrorDir, parseUri } from "./net.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const main = $("#main");
@@ -232,7 +232,7 @@ async function paperView(actor, rkey, n = null, versionRec = null) {
     </article>
     <aside class="meta">
       <div class="meta-block"><h4>Versions</h4><div class="versions">${versionsHtml}</div></div>
-      <div class="meta-block"><h4>Record</h4><div class="mono small break">${esc(v.uri)}</div><div class="mono small break" title="content address of this version">cid ${esc(v.cid)}</div><div class="small">${fromNote}</div><div class="small" id="verified"></div><a class="small" href="/mirror/${esc(id.did)}/${NS}.version/${esc(parseUri(v.uri).rkey)}.json" target="_blank">${v.from === "mirror" ? "the record, as JSON" : ""}</a>${v.from === "network" && id.pds ? `<a class="small" target="_blank" rel="noopener" href="${esc(id.pds)}/xrpc/com.atproto.repo.getRecord?repo=${esc(id.did)}&collection=${NS}.version&rkey=${esc(parseUri(v.uri).rkey)}">the record, as JSON</a>` : ""}</div>
+      <div class="meta-block"><h4>Record</h4><div class="mono small break">${esc(v.uri)}</div><div class="mono small break" title="content address of this version">cid ${esc(v.cid)}</div><div class="small">${fromNote}</div><div class="small" id="verified"></div><a class="small" href="/mirror/${esc(mirrorDir(id.did))}/${NS}.version/${esc(parseUri(v.uri).rkey)}.json" target="_blank">${v.from === "mirror" ? "the record, as JSON" : ""}</a>${v.from === "network" && id.pds ? `<a class="small" target="_blank" rel="noopener" href="${esc(id.pds)}/xrpc/com.atproto.repo.getRecord?repo=${esc(id.did)}&collection=${NS}.version&rkey=${esc(parseUri(v.uri).rkey)}">the record, as JSON</a>` : ""}</div>
       ${links}${code}
       <div class="meta-block"><h4>Licence</h4>${V.license ? `<a href="${esc(V.license.url || "https://spdx.org/licenses/" + V.license.id)}" target="_blank" rel="noopener">${esc(V.license.id)}</a>` : `<span class="muted">none stated</span>`}</div>
       ${filesHtml}

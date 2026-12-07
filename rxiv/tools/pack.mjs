@@ -5,7 +5,7 @@
 
    rxiv/mirror/
      index.json                                  what the front page lists: one line per paper
-     <did>/<collection>/<rkey>.json              { uri, cid, value }: what com.atproto.repo.getRecord returns
+     <did, colons as _>/<collection>/<rkey>.json              { uri, cid, value }: what com.atproto.repo.getRecord returns
      blobs/<cid>                                 each blob's bytes, named by its CID
 
    The CIDs are the PDS's own (cid.js; checked against live records), so the mirror is content-addressed: a reader
@@ -31,6 +31,9 @@ const NS = "com.minomobi.rxiv";
 const te = new TextEncoder();
 
 const cfg = JSON.parse(readFileSync(join(HERE, "papers.json"), "utf8"));
+// The DID as a directory name with its colons as underscores: Workers Static Assets redirects any path with a ":" in a
+// loop (307 to %3A and back), so a mirror directory named "did:plc:…" can never be fetched.
+const DIR = cfg.repo.replaceAll(":", "_");
 const out = new Map(); // path under mirror → bytes
 const put = (p, bytes) => out.set(p, typeof bytes === "string" ? te.encode(bytes) : bytes);
 const json = (v) => JSON.stringify(v, null, 1) + "\n";
@@ -104,7 +107,7 @@ for (const p of cfg.papers) {
     const clean = JSON.parse(JSON.stringify(value)); // drop undefined, as the wire will
     const cid = await recordCid(clean);
     const uri = `at://${cfg.repo}/${NS}.version/${rkey}`;
-    put(`${cfg.repo}/${NS}.version/${rkey}.json`, json({ uri, cid, value: clean }));
+    put(`${DIR}/${NS}.version/${rkey}.json`, json({ uri, cid, value: clean }));
     versions.push({ ref: { uri, cid }, value: clean, inlined });
   }
   const latest = versions[versions.length - 1];
@@ -123,7 +126,7 @@ for (const p of cfg.papers) {
     updatedAt: latest.value.createdAt,
   };
   const cid = await recordCid(paper), uri = `at://${cfg.repo}/${NS}.paper/${p.rkey}`;
-  put(`${cfg.repo}/${NS}.paper/${p.rkey}.json`, json({ uri, cid, value: paper }));
+  put(`${DIR}/${NS}.paper/${p.rkey}.json`, json({ uri, cid, value: paper }));
   index.push({ uri, cid, rkey: p.rkey, handle: cfg.handle, title: paper.title, summary: paper.summary, authors: paper.authors.map((x) => x.name), series: paper.series, status: paper.status, subjects: paper.subjects, updatedAt: paper.updatedAt, thumbnail: paper.thumbnail?.ref.$link, latest: latest.ref, versions: versions.length });
   const files = latest.value.source.files;
   console.error(`${p.rkey}: v${latest.value.version} ${latest.ref.cid.slice(0, 16)}…, ${files.length} files (${files.filter((f) => f.text !== undefined).length} inline, ${latest.inlined} B), ${latest.value.figures.length} figures, ${latest.value.cites.length} cites`);
@@ -141,6 +144,9 @@ if (CHECK) {
   console.error("rxiv mirror is what the papers give");
 } else {
   for (const p of extra) rmSync(join(MIRROR, p));
+  // and any directory that leaves empty (git does not track one, but the deploy would upload nothing from it)
+  const prune = (d) => { for (const e of readdirSync(d, { withFileTypes: true })) if (e.isDirectory()) { prune(join(d, e.name)); if (!readdirSync(join(d, e.name)).length) rmSync(join(d, e.name), { recursive: true }); } };
+  if (existsSync(MIRROR)) prune(MIRROR);
   for (const [p, b] of out) { mkdirSync(dirname(join(MIRROR, p)), { recursive: true }); writeFileSync(join(MIRROR, p), b); }
   console.error(`wrote ${stale.length} of ${out.size} files to rxiv/mirror/, removed ${extra.length}`);
 }

@@ -91,8 +91,10 @@ for (const f of readdirSync(join(MIRROR, "blobs"))) ok((await blobCid(new Uint8A
 const blobsIn = (v, out = []) => { if (v && typeof v === "object") { if (v.$type === "blob") out.push(v.ref.$link); else Object.values(v).forEach((x) => blobsIn(x, out)); } return out; };
 const have = new Set(readdirSync(join(MIRROR, "blobs")));
 let records = 0;
-for (const col of readdirSync(join(MIRROR, idx.repo))) for (const f of readdirSync(join(MIRROR, idx.repo, col))) {
-  const rec = readJson(join(MIRROR, idx.repo, col, f)); records++;
+const DIR = idx.repo.replaceAll(":", "_");
+ok(!readdirSync(MIRROR).some((d) => d.includes(":")), "no colon in a mirror path (Static Assets redirects them in a loop)");
+for (const col of readdirSync(join(MIRROR, DIR))) for (const f of readdirSync(join(MIRROR, DIR, col))) {
+  const rec = readJson(join(MIRROR, DIR, col, f)); records++;
   ok(rec.value.$type === col, `${f}: $type is its collection`);
   ok((await recordCid(rec.value)) === rec.cid, `${col}/${f}: cid`);
   const errs = []; validate(rec.value, LEX.get(col).defs.main, col, col, errs);

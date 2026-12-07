@@ -16,6 +16,8 @@ const PLC = "https://plc.directory";
 const CONSTELLATION = "https://constellation.microcosm.blue";
 export const NS = "com.minomobi.rxiv";
 const MIRROR = "/mirror";
+// a DID as a mirror directory: colons as underscores (Static Assets redirects a path with ":" in a loop)
+export const mirrorDir = (did) => did.replaceAll(":", "_");
 
 const cache = new Map();
 const once = (k, f) => { if (!cache.has(k)) cache.set(k, f().catch((e) => { cache.delete(k); throw e; })); return cache.get(k); };
@@ -57,7 +59,7 @@ export function parseUri(uri) {
 export function getRecord(repo, collection, rkey) {
   return once(`rec:${repo}/${collection}/${rkey}`, async () => {
     const id = await identify(repo);
-    const mirror = getJson(`${MIRROR}/${id.did}/${collection}/${rkey}.json`).catch(() => null);
+    const mirror = getJson(`${MIRROR}/${mirrorDir(id.did)}/${collection}/${rkey}.json`).catch(() => null);
     let live = null, err = null;
     if (id.pds) {
       try { live = await getJson(`${id.pds}/xrpc/com.atproto.repo.getRecord?repo=${id.did}&collection=${collection}&rkey=${encodeURIComponent(rkey)}`); }
@@ -76,7 +78,7 @@ export async function listRecords(repo, collection) {
   const out = new Map();
   const idx = await mirrorIndex();
   if (collection === `${NS}.paper` && idx.repo === id.did)
-    await Promise.all(idx.papers.map(async (p) => { const r = await getJson(`${MIRROR}/${id.did}/${collection}/${p.rkey}.json`).catch(() => null); if (r) out.set(p.rkey, { ...r, from: "mirror" }); }));
+    await Promise.all(idx.papers.map(async (p) => { const r = await getJson(`${MIRROR}/${mirrorDir(id.did)}/${collection}/${p.rkey}.json`).catch(() => null); if (r) out.set(p.rkey, { ...r, from: "mirror" }); }));
   if (id.pds) {
     let cursor = "";
     try {

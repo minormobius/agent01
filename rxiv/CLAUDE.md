@@ -35,7 +35,7 @@ The design and every field: [`spec/SPEC.md`](spec/SPEC.md) (served at `/spec/`).
 | `js/cid.js` | blob CIDs (raw) and record CIDs (DAG-CBOR); proven against live records in `test/fixtures/` |
 | `js/net.js` | handle → DID → PDS; `getRecord`/`listRecords`/`getBlob` network-first with `mirror/` fallback; every blob verified; reviews via Constellation backlinks |
 | `vendor/temml/` | Temml 0.14.0 (MIT), TeX → MathML |
-| `mirror/` | **generated** by `tools/pack.mjs`: `index.json`, `<did>/<collection>/<rkey>.json` (`{uri, cid, value}`, the getRecord shape) and `blobs/<cid>` |
+| `mirror/` | **generated** by `tools/pack.mjs`: `index.json`, `<did with : as _>/<collection>/<rkey>.json` (`{uri, cid, value}`, the getRecord shape) and `blobs/<cid>` |
 | `tools/papers.json` | the papers this repo carries: slug, series, links, thumbnail, and one entry per version (status, date, the code commit) |
 | `tools/adapters.mjs` | turns each paper's directory (`four/papers/p1/v1`, `kata/papers/r1`, `kata/papers/w1`) into a source tree; the conversion rules for each are commented there |
 | `tools/publish.mjs` | puts the mirror to the PDS; see below |
@@ -68,6 +68,10 @@ Nothing has been published yet (2026-12-07): the reader falls back to `mirror/` 
 
 ## Quirks
 
+- **No `:` in a served path.** Workers Static Assets answers a path containing `:` with a 307 to `%3A`, and
+  for an asset that loops forever, so the mirror names its DID directory `did_plc_…` (`mirrorDir` in `net.js`;
+  the selftest fails on a colon). App routes with a DID in them redirect once to `%3A` and then load; the router
+  decodes them.
 - Console 400s from `getRecord` are expected while a paper is mirror-only: the PDS answers "not found" and
   the reader falls back.
 - Images in a source are discovered by a first render pass, not a regex (alt text contains brackets).
