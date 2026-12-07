@@ -49,6 +49,10 @@ jobs:
               if curl -fsS https://rxiv.mino.mobi/tools/publish.mjs | grep -q 'createSession'; then
                 echo "✗ tools/ is being served: check .assetsignore"; exit 1
               fi
+              # readers without JavaScript: the crawler files are real, and a paper page carries its text
+              curl -fsS https://rxiv.mino.mobi/llms.txt | grep -q '^# rxiv' || { echo "✗ llms.txt is not served"; exit 1; }
+              curl -fsS https://rxiv.mino.mobi/robots.txt | grep -q '^Sitemap:' || { echo "✗ robots.txt is not served"; exit 1; }
+              curl -fsS https://rxiv.mino.mobi/minomobi.com/charge-law-4d/ | grep -q 'citation_title' || { echo "✗ the static paper pages are not served"; exit 1; }
               exit 0
             fi
             echo "  attempt $attempt: not yet, sleeping…"; sleep 8

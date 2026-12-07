@@ -1,0 +1,123 @@
+{
+ "references": [
+  {
+   "id": "B1",
+   "text": "H. Brenner (1981), Poiseuille flow through n-dimensional hypercircular and hyperelliptic cylinders, *ZAMP* 32",
+   "checked": "index",
+   "note": "Content used: the n-dimensional pipe profile. Status: record seen; **paper not read**."
+  },
+  {
+   "id": "BH",
+   "text": "D. Barkley & R. D. Henderson (1996), *J. Fluid Mech.* 322, doi:10.1017/S0022112096002777",
+   "doi": "10.1017/S0022112096002777",
+   "checked": "abstract",
+   "note": "Content used: the cylinder wake's spanwise instability at Re = 188.5 ± 1.0, wavelength 3.96 ± 0.02 D. Status: **abstract read by the auditor** (authors' repository), 2026-11-27."
+  },
+  {
+   "id": "BGH",
+   "text": "D. Barkley, M. G. M. Gomes & R. D. Henderson (2002), *J. Fluid Mech.* 473, doi:10.1017/S002211200200232X",
+   "doi": "10.1017/S002211200200232X",
+   "checked": "read",
+   "note": "Content used: a steady three-dimensional instability of a recirculation region precedes unsteadiness. Status: **primary PDF read by the auditor**; supports the analogy, does not establish the wire's mechanism."
+  },
+  {
+   "id": "Ka1",
+   "text": "T. Kawamura (2022), *Natural Science Report, Ochanomizu University* 72; T. Kawamura (2024), *Bulletin of Shiga Bunkyo Junior College* 26, doi:10.32125/0002000017",
+   "doi": "10.32125/0002000017",
+   "note": "Content used: finite-Reynolds flow past a 4-ball in a 4D duct (Re 100, 3000) and past a hypercube (Re 40, 200, 2000). Status: **read by the auditor** (primary text of the first; abstract and selected methods of the second); not read by us. Cited as prior art, not as benchmarks."
+  },
+  {
+   "id": "Ka2",
+   "text": "T. Kawamura (2022), *Natural Science Report, Ochanomizu University* 72; T. Kawamura (2024), *Bulletin of Shiga Bunkyo Junior College* 26, doi:10.32125/0002000017",
+   "doi": "10.32125/0002000017",
+   "note": "Content used: finite-Reynolds flow past a 4-ball in a 4D duct (Re 100, 3000) and past a hypercube (Re 40, 200, 2000). Status: **read by the auditor** (primary text of the first; abstract and selected methods of the second); not read by us. Cited as prior art, not as benchmarks."
+  },
+  {
+   "id": "MEB",
+   "text": "M. A. Miller, B. Estejab & S. C. C. Bailey (2014), *Exp. Fluids* 55:1735",
+   "checked": "read",
+   "note": "Content used: \"recommendations to keep l/d > 200 … have remained largely intact\", attributed to Ligrani & Bradshaw (1987). Status: **read** (PDF); the rule itself is second-hand."
+  },
+  {
+   "id": "CW",
+   "text": "D. C. Collis & M. J. Williams (1959), Two-dimensional convection from heated wires at low Reynolds numbers, *J. Fluid Mech.* 6",
+   "note": "Content used: Nu = 0.24 + 0.56 Re^0.45 for 0.02 < Re < 44 (with a temperature-loading factor we set to 1). Status: **coefficients quoted from memory, not read**; the auditor read the publisher's abstract and could not retrieve the paper either. Since draft 3 the paper's cylinder numbers are our own computation (`wire4/cyl4.py`), and this law appears only as a comparison (section 7) (within 1.8% of ours from Re 0.25 to 40, which is some evidence the memory is right). Still to be checked at first hand before submission."
+  },
+  {
+   "id": "F",
+   "text": "B. Fornberg (1988), Steady viscous flow past a sphere at high Reynolds numbers, *J. Fluid Mech.* 190",
+   "note": "Content used: C_D 1.085, 0.768 and wake lengths 0.87, 1.44 at Re 100, 200. Status: values as recorded in the study's notes when the solver was first validated (2026-11-19); **paper not read in this pass**."
+  },
+  {
+   "id": "K",
+   "text": "L. V. King (1914), *Phil. Trans. R. Soc. A* 214",
+   "note": "Content used: the law's form. Status: **not read**."
+  },
+  {
+   "id": "M",
+   "text": "A. Mhaisekar (2004), MS thesis, University of Cincinnati, Table 2 (p. 80)",
+   "checked": "read",
+   "note": "Content used: sphere Nusselt numbers at Re 50, 100, 200, 250: the thesis's own (5.4, 6.92, 9.17, 9.96) and those it quotes from Balachandar & Ha, *Phys. Fluids* 13 (2001) (5.4, 6.91, 9.12, 9.95). Status: **read** (open access, 2026-11-24). The Balachandar & Ha values are second-hand; the thesis labels the table Pr 0.7, while a search snippet gives Pr 0.72 for that group's work."
+  },
+  {
+   "id": "NA",
+   "text": "R. Natarajan & A. Acrivos (1993), *J. Fluid Mech.* 254",
+   "checked": "abstract",
+   "note": "Content used: first (regular) bifurcation of the sphere wake at Re ≈ 210. Status: **abstract read**: critical Reynolds number 105 on the radius. Their Hopf value (277.5) is not in the abstract and the note does not use it."
+  },
+  {
+   "id": "SF",
+   "text": "R. A. Schuh Frantz et al. (2025), *J. Fluid Mech.* 1018, A30",
+   "checked": "read",
+   "note": "Content used: collects the sphere's thresholds (212.6 Meliga et al. 2009; 212.4 Citro et al. 2017; their own 213.11; Hopf 280.7 and 271.8) and quotes the cylinder wake's spanwise instability at Re ≈ 189.. Status: **read** (open PDF); the collected values are second-hand."
+  },
+  {
+   "id": "ABH",
+   "text": "M. Avila, D. Barkley & B. Hof (2023), *Annu. Rev. Fluid Mech.* 55",
+   "checked": "read",
+   "note": "Content used: pipe flow is linearly stable to at least Re 10⁷; transition from about 2000 when disturbed. Status: **read** (open copy)."
+  },
+  {
+   "id": "N",
+   "text": "the four-dimensional and n-dimensional fluid papers of section 1",
+   "checked": "index",
+   "note": "Content used: that they exist and what they treat. Status: abstracts read or indexed; see `PRIOR-ART.md`."
+  },
+  {
+   "id": "PTS",
+   "text": "the four-dimensional and n-dimensional fluid papers of section 1",
+   "checked": "index",
+   "note": "Content used: that they exist and what they treat. Status: abstracts read or indexed; see `PRIOR-ART.md`."
+  },
+  {
+   "id": "SNTG",
+   "text": "the four-dimensional and n-dimensional fluid papers of section 1",
+   "checked": "index",
+   "note": "Content used: that they exist and what they treat. Status: abstracts read or indexed; see `PRIOR-ART.md`."
+  },
+  {
+   "id": "GW",
+   "text": "the four-dimensional and n-dimensional fluid papers of section 1",
+   "checked": "index",
+   "note": "Content used: that they exist and what they treat. Status: abstracts read or indexed; see `PRIOR-ART.md`."
+  },
+  {
+   "id": "BHC",
+   "text": "the four-dimensional and n-dimensional fluid papers of section 1",
+   "checked": "index",
+   "note": "Content used: that they exist and what they treat. Status: abstracts read or indexed; see `PRIOR-ART.md`."
+  },
+  {
+   "id": "B2",
+   "text": "the four-dimensional and n-dimensional fluid papers of section 1",
+   "checked": "index",
+   "note": "Content used: that they exist and what they treat. Status: abstracts read or indexed; see `PRIOR-ART.md`."
+  },
+  {
+   "id": "D",
+   "text": "the four-dimensional and n-dimensional fluid papers of section 1",
+   "checked": "index",
+   "note": "Content used: that they exist and what they treat. Status: abstracts read or indexed; see `PRIOR-ART.md`."
+  }
+ ]
+}

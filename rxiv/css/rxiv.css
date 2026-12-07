@@ -194,3 +194,7 @@ ol.bib a { font-family: var(--sans); font-size: 12px; }
 .body canvas.pdf-figure { width: 100%; height: auto; display: block; background: #fff; }
 .body .panel canvas.pdf-figure { border: 1px solid var(--rule); border-radius: 3px; }
 .odd-figure { display: block; font: 13px var(--sans); padding: 18px; border: 1px dashed var(--rule); border-radius: 4px; }
+
+/* the plain ways into a paper: its source text, the authors' PDF, the record */
+.paper-head .get { margin: 10px 0 0; font-family: var(--sans); color: var(--soft); }
+.paper-head .get a { white-space: nowrap; }

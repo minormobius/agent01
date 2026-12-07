@@ -12,3 +12,21 @@
 /lexicons/*
   Access-Control-Allow-Origin: *
   Content-Type: application/json; charset=utf-8
+
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+
+/*.csv
+  Content-Type: text/csv; charset=utf-8
+
+/*.tex
+  Content-Type: text/plain; charset=utf-8
+
+/*.bib
+  Content-Type: text/plain; charset=utf-8
+
+/*.bbl
+  Content-Type: text/plain; charset=utf-8
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8

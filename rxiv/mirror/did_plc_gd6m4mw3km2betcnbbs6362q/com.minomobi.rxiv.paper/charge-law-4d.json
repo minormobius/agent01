@@ -1,6 +1,6 @@
 {
- "uri": "at://did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.rxiv.paper/charge-law-4d",
- "cid": "bafyreidlpxihu5lbvo5hco7sysha5hlkobvhkinkkuce2ljfqgzmhgyyrq",
+ "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.paper/charge-law-4d",
+ "cid": "bafyreibithgzpoowgq5tpnbxovn3b6i7stnoq6nvoxxhcbzi67tdpusbnm",
  "value": {
   "$type": "com.minomobi.rxiv.paper",
   "title": "Choosing a charge law for four dimensions: what 1/r does to atoms and the periodic table",
@@ -42,13 +42,13 @@
    }
   ],
   "latest": {
-   "uri": "at://did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.rxiv.version/charge-law-4d-v1",
-   "cid": "bafyreichh22oysh5fkccf3mlyvwnef6vg5dxrotymkn3e3ba7zqnjukvvu"
+   "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/charge-law-4d-v1",
+   "cid": "bafyreicxzebkaxowsc7sizcdcqovht3saasqlnetexkjhdgeje5enqhu6m"
   },
   "versions": [
    {
-    "uri": "at://did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.rxiv.version/charge-law-4d-v1",
-    "cid": "bafyreichh22oysh5fkccf3mlyvwnef6vg5dxrotymkn3e3ba7zqnjukvvu"
+    "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/charge-law-4d-v1",
+    "cid": "bafyreicxzebkaxowsc7sizcdcqovht3saasqlnetexkjhdgeje5enqhu6m"
    }
   ],
   "status": "audited",

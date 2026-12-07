@@ -7921,6 +7921,16 @@
       "glob": "rxiv/spec",
       "kind": "content",
       "reason": "rxiv's specification (rxiv.mino.mobi/spec/), SPEC.md rendered by the reader's own renderer; linked from every rxiv page"
+    },
+    {
+      "glob": "rxiv/minomobi.com/**",
+      "kind": "content",
+      "reason": "rxiv's static paper pages (rxiv.mino.mobi/minomobi.com/<paper>/), baked by rxiv/tools/prerender.mjs so readers without JavaScript get each paper whole; linked from the rxiv front page"
+    },
+    {
+      "glob": "rxiv/minomobi.com",
+      "kind": "content",
+      "reason": "the author page of minomobi.com on rxiv, baked by rxiv/tools/prerender.mjs; linked from every paper"
     }
   ],
   "$notListed": "Reachable endpoints deliberately kept off the landing page. kind=internal: build output or source dirs. kind=content: real pages inside an already-listed site. kind=pending: a genuine sub-site that is not catalogued yet — the backlog, printed by `node scripts/catalogue-coverage.mjs --pending`. Rules are first-match-wins, and a rule matching nothing fails the gate.",

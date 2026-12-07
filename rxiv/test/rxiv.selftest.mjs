@@ -113,6 +113,16 @@ for (const col of readdirSync(join(MIRROR, DIR))) for (const f of readdirSync(jo
 ok(records === idx.papers.length * 2 || records > idx.papers.length, "mirror holds the papers and their versions");
 try { execFileSync("node", [join(RXIV, "tools/pack.mjs"), "--check"], { stdio: "pipe" }); ok(true); }
 catch (e) { ok(false, "pack.mjs --check: " + String(e.stderr).trim()); }
+// the static pages readers without JavaScript get: current with the mirror, whole, and not the app shell
+try { execFileSync("node", [join(RXIV, "tools/prerender.mjs"), "--check"], { stdio: "pipe" }); ok(true); }
+catch (e) { ok(false, "prerender.mjs --check: " + String(e.stderr).trim()); }
+for (const p of idx.papers) {
+  const f = join(RXIV, idx.handle, p.rkey, "v1", "index.html");
+  const html = existsSync(f) ? readFileSync(f, "utf8") : "";
+  ok(html.includes("<h2") && html.length > 20000 && !/<main id="main"[^>]*>\s*<p class="muted">loading/.test(html), `${p.rkey}: static page carries the paper`);
+  ok(html.includes('name="citation_title"') && html.includes("/source/paper.md") && (!html.includes("<math") || html.includes('encoding="application/x-tex"')), `${p.rkey}: static page has citation meta, a source link, and the TeX of its math`);
+}
+for (const f of ["robots.txt", "sitemap.xml", "llms.txt"]) ok(existsSync(join(RXIV, f)) && !readFileSync(join(RXIV, f), "utf8").includes("<main"), `${f} is real, not the shell`);
 } else console.log("(no mirror/: skipping its checks)");
 
 /* 4 ── the renderer */

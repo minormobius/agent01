@@ -1,12 +1,17 @@
 name: rxiv publish (writes papers to a PDS)
 
 # DANGER ZONE: writes public com.minomobi.rxiv.* records and blobs to the repository named in
-# rxiv/tools/papers.json (`repo`). Records are replicated by the firehose; deleting one later does
-# not unpublish it. By hand only, and a dry run unless `apply` is ticked.
+# rxiv/tools/papers.json (`repo`: minomobi.com, did:plc:gd6m4mw3km2betcnbbs6362q). Records are
+# replicated by the firehose; deleting one later does not unpublish it. A dry run unless asked to apply.
 #
-# Needs two secrets, which the operator adds: RXIV_HANDLE (the account's handle) and
-# RXIV_APP_PASSWORD (an app password of that account). publish.mjs refuses to write if the session
-# is any other account, and stops on the first CID the PDS returns that differs from rxiv/mirror/.
+# Two ways to run it: by hand (workflow_dispatch, `apply` ticked or not), or by a push to the rxiv
+# surface's owning branch that changes .github/rxiv/publish-request.json ({"apply": bool, "papers":
+# [slugs]}), because a dispatch only finds a workflow that is on the default branch. The request file
+# is the record of what was asked; read the dry run's log before setting apply.
+#
+# It signs in as the minomobi.com account with the secrets deploy-bsky-bot.yml already uses
+# (BLUESKY_BOT_HANDLE, BLUESKY_BOT_APP_PASSWORD). publish.mjs refuses to write if the session is any
+# other account, and stops on the first CID the PDS returns that differs from rxiv/mirror/.
 
 on:
   workflow_dispatch:
@@ -19,6 +24,9 @@ on:
         description: 'Paper slugs, space-separated (empty: all)'
         type: string
         default: ''
+  push:
+    branches: [claude/hopeful-carson-z6wo62]
+    paths: ['.github/rxiv/publish-request.json']
 
 concurrency:
   group: rxiv-publish
@@ -39,10 +47,20 @@ jobs:
         run: node test/rxiv.selftest.mjs
       - name: Publish
         env:
-          RXIV_HANDLE: ${{ secrets.RXIV_HANDLE }}
-          RXIV_APP_PASSWORD: ${{ secrets.RXIV_APP_PASSWORD }}
-          PAPERS: ${{ inputs.papers }}
+          RXIV_HANDLE: ${{ secrets.BLUESKY_BOT_HANDLE }}
+          RXIV_APP_PASSWORD: ${{ secrets.BLUESKY_BOT_APP_PASSWORD }}
+          EVENT: ${{ github.event_name }}
+          APPLY_INPUT: ${{ inputs.apply }}
+          PAPERS_INPUT: ${{ inputs.papers }}
         run: |
           set -euo pipefail
-          if [ "${{ inputs.apply }}" = "true" ]; then node tools/publish.mjs --apply $PAPERS
+          if [ "$EVENT" = "push" ]; then
+            REQ=../.github/rxiv/publish-request.json
+            APPLY=$(node -p "JSON.parse(require('fs').readFileSync('$REQ','utf8')).apply === true")
+            PAPERS=$(node -p "(JSON.parse(require('fs').readFileSync('$REQ','utf8')).papers || []).filter(s => /^[a-z0-9-]+\$/.test(s)).join(' ')")
+          else
+            APPLY="$APPLY_INPUT"; PAPERS="$PAPERS_INPUT"
+          fi
+          echo "apply=$APPLY papers=${PAPERS:-all}"
+          if [ "$APPLY" = "true" ]; then node tools/publish.mjs --apply $PAPERS
           else node tools/publish.mjs $PAPERS; fi

@@ -34,7 +34,8 @@ A paper record points at its versions with `strongRef`s (at-uri plus CID), so it
 version is. A version points back at its paper with a plain at-uri, never a strongRef: the paper record changes with
 every version, and a strongRef to it would go stale at once.
 
-A reader's URL is `rxiv.mino.mobi/<handle>/<slug>` for the latest version, and `/<handle>/<slug>/v<n>` for one version.
+A reader's URL is `rxiv.mino.mobi/<handle>/<slug>` for the latest version, and `/<handle>/<slug>/v<n>` for one version. A version's
+other documents (a supplement, an attached review) are at `/<handle>/<slug>/v<n>/doc/<path>/`.
 
 ## A version
 
@@ -193,6 +194,15 @@ A blob that no record references may be garbage-collected by the PDS, so write t
 In the mino.mobi repository, `rxiv/tools/pack.mjs` does steps 1–2 offline: it turns a paper's directory into the
 records and blobs, with their CIDs, under `rxiv/mirror/`. `rxiv/tools/publish.mjs` does 2–4, checking that every CID
 the PDS returns is the one computed. The mirror is also what this reader shows for a paper not yet published.
+
+### Readers without JavaScript
+
+A reader should not need the reader. For the papers it carries, this site bakes static pages from the mirror
+(`rxiv/tools/prerender.mjs`): each version whole as HTML (math as MathML, its TeX kept in an
+`<annotation encoding="application/x-tex">`), with `citation_*` meta and schema.org JSON-LD; every text file of the
+version under `/<handle>/<slug>/v<n>/source/<path>`, exactly as the record holds it; and `robots.txt`, `sitemap.xml`
+and [`llms.txt`](https://rxiv.mino.mobi/llms.txt). A browser then redraws the page from the network. Any other
+author's paper is one `getRecord` away, which needs no reader at all.
 
 ## Prior art, and what was taken from it
 

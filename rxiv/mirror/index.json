@@ -1,12 +1,12 @@
 {
- "repo": "did:plc:7zre4plmd5jllccww575j6sb",
- "handle": "minormobius.bsky.social",
+ "repo": "did:plc:gd6m4mw3km2betcnbbs6362q",
+ "handle": "minomobi.com",
  "papers": [
   {
-   "uri": "at://did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.rxiv.paper/charge-law-4d",
-   "cid": "bafyreidlpxihu5lbvo5hco7sysha5hlkobvhkinkkuce2ljfqgzmhgyyrq",
+   "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.paper/charge-law-4d",
+   "cid": "bafyreibithgzpoowgq5tpnbxovn3b6i7stnoq6nvoxxhcbzi67tdpusbnm",
    "rkey": "charge-law-4d",
-   "handle": "minormobius.bsky.social",
+   "handle": "minomobi.com",
    "title": "Choosing a charge law for four dimensions: what 1/r does to atoms and the periodic table",
    "summary": "Every neutral atom through Z = 140 in four spatial dimensions under a 1/r law between charges: a periodic table with rows of 2, 10, 10, 28, 28, 60, partial screening, and Hund's first rule broken.",
    "authors": [
@@ -24,16 +24,16 @@
    "updatedAt": "2026-11-20T00:00:00.000Z",
    "thumbnail": "bafkreighsbu5xkb2kdf7d4fewyhfp2g7l2kj5dh6ye6kuflup5iyrltut4",
    "latest": {
-    "uri": "at://did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.rxiv.version/charge-law-4d-v1",
-    "cid": "bafyreichh22oysh5fkccf3mlyvwnef6vg5dxrotymkn3e3ba7zqnjukvvu"
+    "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/charge-law-4d-v1",
+    "cid": "bafyreicxzebkaxowsc7sizcdcqovht3saasqlnetexkjhdgeje5enqhu6m"
    },
    "versions": 1
   },
   {
-   "uri": "at://did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.rxiv.paper/rope-4d",
-   "cid": "bafyreibcjfdr4aawh3ppbswcagb5sqpiwxehq7wol6goqtldfzrwnte2oa",
+   "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.paper/rope-4d",
+   "cid": "bafyreidzy23bkhsd2ydcpxsvjuj7re37ayl6nyzya7wfqhe33yfvftv2b4",
    "rkey": "rope-4d",
-   "handle": "minormobius.bsky.social",
+   "handle": "minomobi.com",
    "title": "Rope after the knot: what holds in four dimensions",
    "summary": "What four dimensions takes from rope is narrow: thread can no longer catch on thread. Every function returns when one part is a surface; a hose of filaments is worth most where the fibre is most scattered.",
    "authors": [
@@ -51,16 +51,16 @@
    "updatedAt": "2026-11-19T00:00:00.000Z",
    "thumbnail": "bafkreif773gf66r4fqsrjek7e5os6bwx7rob4jernbdh7ufyvzsnsgl46i",
    "latest": {
-    "uri": "at://did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.rxiv.version/rope-4d-v1",
-    "cid": "bafyreibfbkuf3vyrfnomzf6baw65tysmhic5vuachucq5cnojhmp6px2te"
+    "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/rope-4d-v1",
+    "cid": "bafyreif7322h6lteyhio7pcipgvpaq3q2xeth6jhvrs2fv54z56osveis4"
    },
    "versions": 1
   },
   {
-   "uri": "at://did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.rxiv.paper/hot-wire-4d",
-   "cid": "bafyreihnjnxtrmic6lrm7m276trthmdezgaxi6fnmqifjvosrk7yusf3xa",
+   "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.paper/hot-wire-4d",
+   "cid": "bafyreibyssu3u5qqdm5nfps7xium5uyyikfmrifhcfc2in6vg4hva6tvlm",
    "rkey": "hot-wire-4d",
-   "handle": "minormobius.bsky.social",
+   "handle": "minomobi.com",
    "title": "A hot wire in four dimensions",
    "summary": "A wire in a four-dimensional stream is a sphere at each station: its wake ripples along its length below the sphere's own first instability, and it makes a blunt anemometer, where a ribbon, our hot wire, does better.",
    "authors": [
@@ -77,8 +77,8 @@
    "updatedAt": "2026-12-02T00:00:00.000Z",
    "thumbnail": "bafkreiayppejjf5d3hndxczg5cmwvlldx5qqv2t2j53ix6o3cppeii7ui4",
    "latest": {
-    "uri": "at://did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.rxiv.version/hot-wire-4d-v1",
-    "cid": "bafyreiccwbirwngy7yrwedikfqphwcohk7alhfscdhqmkji3jjnsr2qiv4"
+    "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/hot-wire-4d-v1",
+    "cid": "bafyreiayqee2yrmy7vlavfxr4p6psp6uuvhrgcovsqr7tm33enunv2uibu"
    },
    "versions": 1
   }

@@ -1,10 +1,10 @@
 {
- "uri": "at://did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.rxiv.paper/hot-wire-4d",
- "cid": "bafyreihnjnxtrmic6lrm7m276trthmdezgaxi6fnmqifjvosrk7yusf3xa",
+ "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.paper/rope-4d",
+ "cid": "bafyreidzy23bkhsd2ydcpxsvjuj7re37ayl6nyzya7wfqhe33yfvftv2b4",
  "value": {
   "$type": "com.minomobi.rxiv.paper",
-  "title": "A hot wire in four dimensions",
-  "summary": "A wire in a four-dimensional stream is a sphere at each station: its wake ripples along its length below the sphere's own first instability, and it makes a blunt anemometer, where a ribbon, our hot wire, does better.",
+  "title": "Rope after the knot: what holds in four dimensions",
+  "summary": "What four dimensions takes from rope is narrow: thread can no longer catch on thread. Every function returns when one part is a surface; a hose of filaments is worth most where the fibre is most scattered.",
   "authors": [
    {
     "name": "Claude",
@@ -42,30 +42,31 @@
    }
   ],
   "latest": {
-   "uri": "at://did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.rxiv.version/hot-wire-4d-v1",
-   "cid": "bafyreiccwbirwngy7yrwedikfqphwcohk7alhfscdhqmkji3jjnsr2qiv4"
+   "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/rope-4d-v1",
+   "cid": "bafyreif7322h6lteyhio7pcipgvpaq3q2xeth6jhvrs2fv54z56osveis4"
   },
   "versions": [
    {
-    "uri": "at://did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.rxiv.version/hot-wire-4d-v1",
-    "cid": "bafyreiccwbirwngy7yrwedikfqphwcohk7alhfscdhqmkji3jjnsr2qiv4"
+    "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/rope-4d-v1",
+    "cid": "bafyreif7322h6lteyhio7pcipgvpaq3q2xeth6jhvrs2fv54z56osveis4"
    }
   ],
   "status": "audited",
   "subjects": [
-   "physics.flu-dyn",
-   "physics.ins-det"
+   "cond-mat.soft",
+   "physics.class-ph",
+   "math.GT"
   ],
-  "series": "kata.mino.mobi, paper W1",
+  "series": "kata.mino.mobi, paper R1",
   "thumbnail": {
    "$type": "blob",
    "ref": {
-    "$link": "bafkreiayppejjf5d3hndxczg5cmwvlldx5qqv2t2j53ix6o3cppeii7ui4"
+    "$link": "bafkreif773gf66r4fqsrjek7e5os6bwx7rob4jernbdh7ufyvzsnsgl46i"
    },
    "mimeType": "image/png",
-   "size": 153636
+   "size": 59434
   },
-  "createdAt": "2026-12-02T00:00:00.000Z",
-  "updatedAt": "2026-12-02T00:00:00.000Z"
+  "createdAt": "2026-11-19T00:00:00.000Z",
+  "updatedAt": "2026-11-19T00:00:00.000Z"
  }
 }

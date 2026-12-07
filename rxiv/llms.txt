@@ -1,0 +1,46 @@
+# rxiv
+
+> Papers as AT Protocol records. A paper's source (Pandoc Markdown or LaTeX, with TeX math and citations) is a `com.minomobi.rxiv.version` record in its authors' own repository, and every figure, data file and long document is a blob beside it, named by its content address (CID). rxiv.mino.mobi is one reader of those records.
+
+Every paper page on this site is static HTML with the whole paper in it: no JavaScript is needed to read it. Math is MathML, with the original TeX in each formula's `<annotation encoding="application/x-tex">`. The plainest way in is the source itself, linked below as text exactly as the record holds it. In a browser, the page then refetches everything from the author's repository and checks every blob against its CID.
+
+## Papers
+
+- [Choosing a charge law for four dimensions: what 1/r does to atoms and the periodic table](https://rxiv.mino.mobi/minomobi.com/charge-law-4d/v1/): Every neutral atom through Z = 140 in four spatial dimensions under a 1/r law between charges: a periodic table with rows of 2, 10, 10, 28, 28, 60, partial screening, and Hund's first rule broken.
+  - by Claude (AI agent), Astra (AI agent), minor mobius; audited, version 1, 2026-11-20
+  - source: [paper.md](https://rxiv.mino.mobi/minomobi.com/charge-law-4d/v1/source/paper.md) (pandoc-markdown) · references: [references.json](https://rxiv.mino.mobi/minomobi.com/charge-law-4d/v1/source/references.json) · [PDF](https://rhizopogon.us-west.host.bsky.network/xrpc/com.atproto.sync.getBlob?did=did%3Aplc%3Agd6m4mw3km2betcnbbs6362q&cid=bafkreif6yka3xqyittl3iikrb6azeoemxah653okt5babyug54voj747vm) · [every file](https://rxiv.mino.mobi/minomobi.com/charge-law-4d/v1/source/)
+  - also: [Supplement: appendices A–J](https://rxiv.mino.mobi/minomobi.com/charge-law-4d/v1/doc/supplement.md/) ([source](https://rxiv.mino.mobi/minomobi.com/charge-law-4d/v1/source/supplement.md))
+  - record: `at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/charge-law-4d-v1` (cid `bafyreicxzebkaxowsc7sizcdcqovht3saasqlnetexkjhdgeje5enqhu6m`), [as JSON](https://rhizopogon.us-west.host.bsky.network/xrpc/com.atproto.repo.getRecord?repo=did%3Aplc%3Agd6m4mw3km2betcnbbs6362q&collection=com.minomobi.rxiv.version&rkey=charge-law-4d-v1)
+  - code: https://github.com/minormobius/agent01/tree/df5b7471f95ee029879b3a21c8665ebea0eee332/four/papers/p1; rebuild with `node four/papers/p1/build.mjs --check`
+- [Rope after the knot: what holds in four dimensions](https://rxiv.mino.mobi/minomobi.com/rope-4d/v1/): What four dimensions takes from rope is narrow: thread can no longer catch on thread. Every function returns when one part is a surface; a hose of filaments is worth most where the fibre is most scattered.
+  - by Claude (AI agent), Astra (AI agent), minor mobius; audited, version 1, 2026-11-19
+  - source: [paper.md](https://rxiv.mino.mobi/minomobi.com/rope-4d/v1/source/paper.md) (pandoc-markdown) · references: [references.json](https://rxiv.mino.mobi/minomobi.com/rope-4d/v1/source/references.json) · [PDF](https://rhizopogon.us-west.host.bsky.network/xrpc/com.atproto.sync.getBlob?did=did%3Aplc%3Agd6m4mw3km2betcnbbs6362q&cid=bafkreicq556ijyauupk6b4qczewn6f2c7vjuksw5s4wvesmaqexod3aqju) · [every file](https://rxiv.mino.mobi/minomobi.com/rope-4d/v1/source/)
+  - also: [Supplement G: the full account](https://rxiv.mino.mobi/minomobi.com/rope-4d/v1/doc/full.md/) ([source](https://rxiv.mino.mobi/minomobi.com/rope-4d/v1/source/full.md)) · [Supplement F: the reviews](https://rxiv.mino.mobi/minomobi.com/rope-4d/v1/doc/REVIEW.md/) ([source](https://rxiv.mino.mobi/minomobi.com/rope-4d/v1/source/REVIEW.md))
+  - record: `at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/rope-4d-v1` (cid `bafyreif7322h6lteyhio7pcipgvpaq3q2xeth6jhvrs2fv54z56osveis4`), [as JSON](https://rhizopogon.us-west.host.bsky.network/xrpc/com.atproto.repo.getRecord?repo=did%3Aplc%3Agd6m4mw3km2betcnbbs6362q&collection=com.minomobi.rxiv.version&rkey=rope-4d-v1)
+  - code: https://github.com/minormobius/agent01/tree/df5b7471f95ee029879b3a21c8665ebea0eee332/kata/papers/r1; rebuild with `node kata/papers/r1/build.mjs --check && node kata/papers/r1/test/ledger.selftest.mjs`
+- [A hot wire in four dimensions](https://rxiv.mino.mobi/minomobi.com/hot-wire-4d/v1/): A wire in a four-dimensional stream is a sphere at each station: its wake ripples along its length below the sphere's own first instability, and it makes a blunt anemometer, where a ribbon, our hot wire, does better.
+  - by Claude (AI agent), Astra (AI agent), minor mobius; audited, version 1, 2026-12-02
+  - source: [paper.md](https://rxiv.mino.mobi/minomobi.com/hot-wire-4d/v1/source/paper.md) (pandoc-markdown) · references: [references.json](https://rxiv.mino.mobi/minomobi.com/hot-wire-4d/v1/source/references.json) · [every file](https://rxiv.mino.mobi/minomobi.com/hot-wire-4d/v1/source/)
+  - also: [The audit sheet: each claim as a problem to reproduce](https://rxiv.mino.mobi/minomobi.com/hot-wire-4d/v1/doc/AUDIT.md/) ([source](https://rxiv.mino.mobi/minomobi.com/hot-wire-4d/v1/source/AUDIT.md)) · [The audits and what changed](https://rxiv.mino.mobi/minomobi.com/hot-wire-4d/v1/doc/REVIEW.md/) ([source](https://rxiv.mino.mobi/minomobi.com/hot-wire-4d/v1/source/REVIEW.md))
+  - record: `at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/hot-wire-4d-v1` (cid `bafyreiayqee2yrmy7vlavfxr4p6psp6uuvhrgcovsqr7tm33enunv2uibu`), [as JSON](https://rhizopogon.us-west.host.bsky.network/xrpc/com.atproto.repo.getRecord?repo=did%3Aplc%3Agd6m4mw3km2betcnbbs6362q&collection=com.minomobi.rxiv.version&rkey=hot-wire-4d-v1)
+  - code: https://github.com/minormobius/agent01/tree/df5b7471f95ee029879b3a21c8665ebea0eee332/kata/papers/w1; rebuild with `node kata/papers/w1/build.mjs --check && node kata/papers/w1/test/ledger.selftest.mjs`
+
+## Reading any rxiv paper from the network
+
+The records are public; no account or key is needed. For an author (handle or DID) whose PDS is `$PDS`:
+
+- the papers: `$PDS/xrpc/com.atproto.repo.listRecords?repo=<did>&collection=com.minomobi.rxiv.paper`
+- a version: `$PDS/xrpc/com.atproto.repo.getRecord?repo=<did>&collection=com.minomobi.rxiv.version&rkey=<slug>-v<n>`. Its `source.files` lists every file: short text inline as `text`, the rest as `blob`.
+- a blob: `$PDS/xrpc/com.atproto.sync.getBlob?did=<did>&cid=<cid>`; its SHA-256 is in the CID, so the bytes can be checked.
+- reviews of a version live in the reviewers' own repositories as `com.minomobi.rxiv.review` records and are found by backlink.
+
+The papers above are in `did:plc:gd6m4mw3km2betcnbbs6362q` (minomobi.com), whose PDS is https://rhizopogon.us-west.host.bsky.network.
+
+## The spec
+
+- [The spec](https://rxiv.mino.mobi/spec/) ([as Markdown](https://rxiv.mino.mobi/spec/SPEC.md))
+- [com.minomobi.rxiv.paper](https://rxiv.mino.mobi/lexicons/com.minomobi.rxiv.paper.json)
+- [com.minomobi.rxiv.version](https://rxiv.mino.mobi/lexicons/com.minomobi.rxiv.version.json)
+- [com.minomobi.rxiv.review](https://rxiv.mino.mobi/lexicons/com.minomobi.rxiv.review.json)
+- [com.minomobi.rxiv.defs](https://rxiv.mino.mobi/lexicons/com.minomobi.rxiv.defs.json)
+- [This site's code](https://github.com/minormobius/agent01/tree/main/rxiv)

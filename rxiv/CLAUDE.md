@@ -6,7 +6,8 @@ Papers as AT Protocol records. A paper's **source** (Pandoc Markdown, TeX math, 
 `com.minomobi.rxiv.version` record in its authors' own repository, with every figure, data file and
 long document beside it as a blob. This site is a reader: it fetches records and blobs from the
 author's PDS in the browser, checks every byte against its CID, and renders the source. It holds no
-papers itself, except `mirror/`, the content-addressed copy of the papers this repo publishes.
+papers itself, except `mirror/`, the content-addressed copy of the papers this repo publishes, and the
+static pages baked from it (below), so that a reader without JavaScript gets every paper whole.
 
 The design and every field: [`spec/SPEC.md`](spec/SPEC.md) (served at `/spec/`). The lexicons:
 [`lexicons/`](lexicons/).
@@ -22,14 +23,16 @@ The design and every field: [`spec/SPEC.md`](spec/SPEC.md) (served at `/spec/`).
 | Deploy | `.github/workflows/deploy-rxiv.yml`: selftest, `route-dns.mjs --apply`, `wrangler deploy`, then the host must serve `/` and `/mirror/index.json` and must **not** serve `/tools/` |
 | Publish | `.github/workflows/rxiv-publish.yml`, by hand, dry run unless `apply`. **Danger zone**: writes public records |
 | Tangled | `.github/workflows/mirror-rxiv-tangled.yml` → `morphyxmino.bsky.social/rxiv` (MIT; skipped with a notice until the repo exists) |
-| Bindings, secrets | none for the site. Publishing needs `RXIV_HANDLE`, `RXIV_APP_PASSWORD` |
+| Bindings, secrets | none for the site. Publishing signs in as **minomobi.com** with `BLUESKY_BOT_HANDLE` / `BLUESKY_BOT_APP_PASSWORD` (the bsky-bot's secrets), passed to `publish.mjs` as `RXIV_HANDLE` / `RXIV_APP_PASSWORD` |
+| Author repo | `minomobi.com`, `did:plc:gd6m4mw3km2betcnbbs6362q`, PDS `rhizopogon.us-west.host.bsky.network` (`papers.json` `repo`, `handle`, `pds`). The authors listed *in* each paper are unchanged: minor mobius by the principal's DID, Claude and Astra as agents |
 
 ## Layout
 
 | path | |
 |---|---|
-| `index.html` | the SPA shell; absolute paths, because every route serves it |
-| `js/app.js` | router and pages: `/`, `/<actor>`, `/<actor>/<slug>[/v<n>]`, `?doc=<path>` (another document of the version), `?file=<path>`, `/at/<did>/<collection>/<rkey>` |
+| `index.html` | **generated** (the front page, cards static). Also the SPA fallback for every unknown path, so absolute paths only |
+| `js/app.js` | router and pages: `/`, `/<actor>`, `/<actor>/<slug>[/v<n>]`, `/v<n>/doc/<path>` (another document of the version; `?doc=` also works), `?file=<path>`, `/at/<did>/<collection>/<rkey>`. On a prerendered page it leaves the static content up until its own render is ready (`data-prerendered` on `#main`) |
+| `js/page.js` | the markup of every page as strings, no DOM: the app and `prerender.mjs` both draw with it, so a static page and a live one cannot drift. Change a page here |
 | `js/pandoc.js` | the Pandoc-Markdown subset renderer, no DOM. **Raw HTML is always escaped and `safeUrl` refuses script and data URLs**: every source on the network is untrusted. Keep it that way |
 | `js/latex.js` | LaTeX → the same Pandoc Markdown, then rendered as above: macros, numbering and `\ref`, figures and subfigures, tables, natbib/biblatex citations, `.bib` (`parseBib`), `thebibliography`, a `.bbl` for a missing `.bib`. What it passes over is counted in `unknown` (logged by the reader). Hardened on three arXiv sources; add a failing construct to the selftest's 4b before fixing it |
 | `vendor/pdfjs/` | pdf.js 4.10.38 (Apache-2.0), loaded only for a paper with PDF figures, `isEvalSupported: false` |
@@ -40,9 +43,11 @@ The design and every field: [`spec/SPEC.md`](spec/SPEC.md) (served at `/spec/`).
 | `mirror/` | **generated** by `tools/pack.mjs`: `index.json`, `<did with : as _>/<collection>/<rkey>.json` (`{uri, cid, value}`, the getRecord shape) and `blobs/<cid>` |
 | `tools/papers.json` | the papers this repo carries: slug, series, links, thumbnail, and one entry per version (status, date, the code commit) |
 | `tools/adapters.mjs` | turns each paper's directory (`four/papers/p1/v1`, `kata/papers/r1`, `kata/papers/w1`) into a source tree; the conversion rules for each are commented there |
+| `tools/prerender.mjs` | **the static site** from `mirror/`: `index.html`, `<handle>/` (the author, each paper, each version, `doc/<path>/` for supplements and reviews, `source/<path>` for every text file as the record holds it), `spec/index.html`, `robots.txt`, `sitemap.xml`, `llms.txt`. Owns everything under `<handle>/`. Figures are `<img>`s on the PDS's `getBlob`, not copies |
 | `tools/publish.mjs` | puts the mirror to the PDS; see below |
 | `tools/serve.mjs` | local server with SPA fallback, `:8787` |
-| `test/rxiv.selftest.mjs` | CIDs, lexicon validation of every mirror record, mirror integrity, `pack --check`, renderer and citation units |
+| `test/rxiv.selftest.mjs` | CIDs, lexicon validation of every mirror record, mirror integrity, `pack --check`, `prerender --check` (and that each static page carries its paper), renderer and citation units |
+| `_redirects` | `/minormobius.bsky.social/*` → `/minomobi.com/*`: where the papers were going to live before they moved, unpublished |
 | `tangled/` | README and LICENSE for the Tangled copy |
 
 `.assetsignore` keeps `tools/`, `test/`, `tangled/`, this file, `package.json` and `wrangler.jsonc` off the site.
@@ -52,9 +57,13 @@ The design and every field: [`spec/SPEC.md`](spec/SPEC.md) (served at `/spec/`).
 A published version is **never** changed: its CID is what citations pin. So:
 
 - the paper's source changed → add a `versions` entry in `papers.json` (next number, new `code.commit`), run
-  `node rxiv/tools/pack.mjs`, run the selftest, commit, then run rxiv-publish (dry run, read it, then apply);
-- only the paper's card changed (summary, links, thumbnail) → edit `papers.json`, pack, publish: the paper
+  `node rxiv/tools/pack.mjs` then `node rxiv/tools/prerender.mjs`, run the selftest, commit, then run rxiv-publish
+  (dry run, read it, then apply);
+- only the paper's card changed (summary, links, thumbnail) → edit `papers.json`, pack, prerender, publish: the paper
   record is mutable, the versions are untouched.
+
+A page's look changed (`js/page.js`, `js/pandoc.js`, `js/cite.js`, `js/latex.js`, `spec/SPEC.md`) → run
+`prerender.mjs` too: the static pages are built with the same code, and the selftest fails while they are stale.
 
 `pack.mjs` is deterministic: `pack.mjs --check` (and the selftest) fails if `mirror/` is stale. A version
 whose source tree changed under an existing version number shows up as a CID change in `git diff mirror/`;
@@ -62,11 +71,15 @@ until that version is published that is fine, afterwards `publish.mjs` refuses i
 
 ## Publishing
 
-`publish.mjs` writes to the account named by `papers.json` `repo` (today the principal,
-`did:plc:7zre4plmd5jllccww575j6sb`) and refuses a session for any other DID. Order: blobs, then versions,
+`publish.mjs` writes to the account named by `papers.json` `repo` (minomobi.com,
+`did:plc:gd6m4mw3km2betcnbbs6362q`) and refuses a session for any other DID. Order: blobs, then versions,
 then papers, so a paper never points at a missing version. It checks every CID the PDS returns against the
 mirror and stops on a mismatch, skips records already there with the same CID, and never rewrites a version.
-Nothing has been published yet (2026-12-07): the reader falls back to `mirror/` and labels it "mirror".
+The reader falls back to `mirror/` for anything the PDS does not have, and labels it "mirror".
+
+To run it: by hand (`workflow_dispatch`), or by a push to this surface's branch that changes
+`.github/rxiv/publish-request.json` (`apply`, `papers`), because a dispatch only finds a workflow that is on the
+default branch. Commit the request with `apply: false` first and read the run's log; then set `apply: true`.
 
 ## Quirks
 

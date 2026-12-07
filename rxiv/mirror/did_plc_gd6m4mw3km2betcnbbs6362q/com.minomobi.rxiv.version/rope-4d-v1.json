@@ -1,9 +1,9 @@
 {
- "uri": "at://did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.rxiv.version/rope-4d-v1",
- "cid": "bafyreibfbkuf3vyrfnomzf6baw65tysmhic5vuachucq5cnojhmp6px2te",
+ "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/rope-4d-v1",
+ "cid": "bafyreif7322h6lteyhio7pcipgvpaq3q2xeth6jhvrs2fv54z56osveis4",
  "value": {
   "$type": "com.minomobi.rxiv.version",
-  "paper": "at://did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.rxiv.paper/rope-4d",
+  "paper": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.paper/rope-4d",
   "version": 1,
   "title": "Rope after the knot: what holds in four dimensions",
   "abstract": "A knotted loop comes undone in four dimensions, and it is often taken to follow that a four-dimensional world\ncould have no rope, no knots and no cloth. We argue that this overstates the loss. What four dimensions removes is\nnarrow: one thread can no longer catch on another. Each thing a rope does in our world (holding twist, gripping its\nown fibres, braiding, being made fast) fails for thread against thread and returns when one of the two parts is a\nsurface. We build each case as geometry in a solid-modelling kernel written for four dimensions, test twist in a\nfrictionless bead-chain simulation run identically in three dimensions and in four, and compare ropes per weight\nin one tensile model. Three results. In the frictionless relaxation a twisted bundle of threads sheds every whole\nturn in four dimensions. Confined between a core and a sheath, the same bundle kept one turn and shed two in every\nrun, consistent with the order-two full twist in the sphere braid group. And continuous filaments in a thin closed hose, the hose modelled as a material\nthat can split and its tightness optimised, are worth 1.01 to 1.91 times the same filaments\nloose, per weight: most where the fibre is most scattered, almost nothing where it is uniform. The topology is\nknown and cited. The mechanics and the comparison are the contribution.",

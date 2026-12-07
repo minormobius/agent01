@@ -1,9 +1,9 @@
 {
- "uri": "at://did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.rxiv.version/hot-wire-4d-v1",
- "cid": "bafyreiccwbirwngy7yrwedikfqphwcohk7alhfscdhqmkji3jjnsr2qiv4",
+ "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/hot-wire-4d-v1",
+ "cid": "bafyreiayqee2yrmy7vlavfxr4p6psp6uuvhrgcovsqr7tm33enunv2uibu",
  "value": {
   "$type": "com.minomobi.rxiv.version",
-  "paper": "at://did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.rxiv.paper/hot-wire-4d",
+  "paper": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.paper/hot-wire-4d",
   "version": 1,
   "title": "A hot wire in four dimensions",
   "abstract": "A hot-wire anemometer reads a flow by the cooling of a heated wire. We ask what that instrument is in four spatial dimensions. One fact organises the answer: an endless body in a stream behaves as the ball it is across the stream, so a 4D wire is a sphere at each place along it, and the body that is our hot wire is a 4D ribbon. Two consequences are computed. The wire's wake has an instability that a sphere's cannot have, a steady ripple along the wire at a Reynolds number of 191, below the sphere's own first instability at 212. And the wire is a poor anemometer at low speed, because a sphere loses heat even to still fluid: across a pipe 200 diameters wide its reading changes 0.05% for each 1% of flow, averaged over Reynolds numbers from 0.5 to 1, where a thermal model of a ribbon of the same metal, heated by a prescribed law and held at a fixed mean temperature, gives 0.12%; it is held back in its turn by conduction into its rim. An independent audit reproduced the instability's growth rates, the heat-loss calculations and the two heat balances. The ribbon's electrical problem (contacts, current paths, what resistance is measured) is posed for two contact arrangements, the better of which keeps about nine tenths of the model's sensitivity.",

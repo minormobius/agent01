@@ -1,0 +1,5 @@
+# rxiv: everything here is meant to be read, by people and by machines.
+User-agent: *
+Allow: /
+
+Sitemap: https://rxiv.mino.mobi/sitemap.xml

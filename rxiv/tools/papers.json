@@ -1,7 +1,8 @@
 {
   "$comment": "The papers rxiv carries from this repository: one entry per paper, one `versions` entry per version. pack.mjs turns each into records and blobs under rxiv/mirror/ (exactly what publish.mjs will put to `repo`); edit here, run `node rxiv/tools/pack.mjs`, commit. A version, once published, is never changed: a revision is a new entry in `versions` with a new `commit`.",
-  "repo": "did:plc:7zre4plmd5jllccww575j6sb",
-  "handle": "minormobius.bsky.social",
+  "repo": "did:plc:gd6m4mw3km2betcnbbs6362q",
+  "handle": "minomobi.com",
+  "pds": "https://rhizopogon.us-west.host.bsky.network",
   "papers": [
     {
       "rkey": "charge-law-4d",
