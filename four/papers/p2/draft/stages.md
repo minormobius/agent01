@@ -295,7 +295,7 @@ time the paper is built, and the build stops if they disagree. 0 marked ⧗ wait
 
 ### S1.20 The audited gas: the electron pressure past p_F ≈ 51 m_ec and the 4D composition counted species by species (2026-12-06)
 
-**Replaced:** an electron pressure that capped silently past p_F ≈ 51 m_ec (F01), and a 4D equation of state that took every Z ≤ 2 non-proton as helium-4, with Y_e = (1+X)/2 and an unbracketed density shortcut (F02). **By:** burning.js's electronPressure bracketed and integrated past the old cap (bit-identical inside it); evolve.mjs's 4D composition carrying Y_e and the ions' count species by species; every 4D Ledoux star rerun from zero age on it (tag f02). Ours' tracks and every number from runs not rerun stay as computed: the Schwarzschild column (until its rerun, tag f02s), the second generation and the explosion chain (blocked on an ending model). **Runs:** `evolve4-30 to -30g (Ledoux, tag f02)`.
+**Replaced:** an electron pressure that capped silently past p_F ≈ 51 m_ec (F01), and a 4D equation of state that took every Z ≤ 2 non-proton as helium-4, with Y_e = (1+X)/2 and an unbracketed density shortcut (F02). **By:** burning.js's electronPressure bracketed and integrated past the old cap (bit-identical inside it); evolve.mjs's 4D composition carrying Y_e and the ions' count species by species; every 4D Ledoux star rerun from zero age on it (tag f02). Ours' tracks and every number from runs not rerun stay as computed: the Schwarzschild column (until its rerun, tag f02s), the second generation and the explosion chain (blocked on an ending model). **Runs:** `evolve4-30 to -30g (Ledoux, tag f02); the last star carried on in evolve4-31 and -31b`.
 
 **Decision rule, fixed before the results:** the audit's (Astra, 2026-12-03, F01 and F02) and the PI's (2026-12-05: "Yes queue the ledoux"; 2026-12-06: the regeneration and the Schwarzschild rerun).
 
@@ -306,6 +306,6 @@ time the paper is built, and the build stops if they disagree. 0 marked ⧗ wait
 
 | what held | |
 |---|---|
-| where the earlier tracks stopped | eleven of their twelve stops recur at the same central hydrogen on the audited gas (most to three or four figures; the twelfth, G 10⁻¹⁷ s 1.5152 1.0, still burns): they are not the gas's error |
+| where the earlier tracks stopped | all twelve of their stops recur at the same central hydrogen on the audited gas (most to three or four figures; the last, G 10⁻¹⁷ s 1.5152 1.0, at 0.0245 against 0.0241): they are not the gas's error |
 | the opacity metals add | metals4.json's factors move in the fourth figure: the zero-age gas is hydrogen and helium-4, which the old gas counted right |
 

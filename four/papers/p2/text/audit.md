@@ -45,8 +45,8 @@ is expected; the density solve can return without a bracket. The four-dimensiona
 species (the opacity's electron count too), and the density solve widens its bracket instead of returning an unsolved
 guess. Measured on the final tracks' profiles, the old counting was at most about 2% off in density in the heavy-ash
 cores near our strength, and 6–20% off in the helium-3 layers of stars at $s$ ≥ 1.65. Every four-dimensional star has
-been rerun on Ledoux's edge with the corrected code (runs evolve4-30 to -30g): the helium-3 stars live 10–29% longer to
-exhaustion, the stars near our strength 1–7%, the rest within about 1%, and eleven of the earlier tracks' twelve stops
+been rerun on Ledoux's edge with the corrected code (runs evolve4-30 to -30g, the last star carried on in evolve4-31b): the helium-3 stars live 10–29% longer to
+exhaustion, the stars near our strength 1–7%, the rest within about 1%, and all twelve of the earlier tracks' stops
 recur at the same central hydrogen. Section 4's ages and held ash are from these tracks (the ledger's stage
 "audit"). Schwarzschild's column is being rerun the same way; until it reports, the edge comparison stays on the earlier
 code, where both columns agree. The second generation and the explosion chain are not rerun (the latter is blocked by

@@ -255,10 +255,24 @@
    "half": 25.24,
    "halfAfter": null,
    "exhaust": null,
-   "lastGyr": 39.5,
-   "lastXc": 0.1736,
+   "lastGyr": 42.5,
+   "lastXc": 0.0245,
    "Tc0": 17.73,
-   "state": "cut"
+   "state": "no solution past Xc 0.0245",
+   "stop": {
+    "qccPeak": 0.012,
+    "qccEnd": 0,
+    "overGyr": 1,
+    "rhoUp": 2.07,
+    "TcDown": 1.023,
+    "LUp": 1.488,
+    "short": 0,
+    "centre": {
+     "1": 0.0245,
+     "15": 0.6014,
+     "16": 0.3741
+    }
+   }
   },
   {
    "G": 1e-17,

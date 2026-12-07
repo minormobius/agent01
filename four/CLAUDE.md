@@ -782,7 +782,16 @@ for games, and this is a modelling programme with publications to come. The game
   +24% at 0.01; s ≤ 1.6 within ±1% at Xc 0.5 from 1 M_Ch up (G 10⁻¹¹ / 10⁻¹⁴ s 1.6 +2–5%). v2's G 10⁻¹⁷ s 1.65 2.0 stop
   (the runaway regrowth, Xc 0.365) is passed: f02s is at Xc 0.488. The last Ledoux star (G 10⁻¹⁷ s 1.5152 1.0, ev31-16)
   burns radiatively at Xc 0.0253, 42.45 Gyr, just short of v3's stop (0.0241 at 42.83), −0.8% in age at
-  fixed Xc 0.1–0.026; 114 models a leg. **evolve4-31b:** the 59 unfinished f02s + that star (16 groups). The reading
+  fixed Xc 0.1–0.026; 114 models a leg. **evolve4-31b:** the 59 unfinished f02s + that star (16 groups). **Leg b (run 47741946098, collected 2026-12-07 09:20Z):** 19 more f02s
+  ended (21 of 61), none stopped; books excursions where cores regrow, up to 476% / 595% in single models at G 10⁻¹⁷ s 1.65
+  1.25 / 1.6 (v2's reached 3039%), none a 10-model run. Whole lives against v2: the helium-3 stars +9 to +29% (G 10⁻¹¹ s 1.8
+  +29.4%, G 10⁻¹⁴ s 1.75–1.85 +21–23%, G 10⁻¹⁷ s 1.75–1.85 0.82 +16–20%, s 1.8 1.25 → 4.0 +14.8 → +3.4%, G 10⁻²⁰ s 1.75–1.85
+  +11–17%), the high-mass s 1.7 4.0 −0.7%; s ≤ 1.6 within ±1% where compared, as on Ledoux. **The last Ledoux star stopped**
+  ("no solution past Xc 0.0245", 42.47 Gyr; v3 0.0241 at 42.83), so **all twelve of v3's 4D stops recur** on the audited gas
+  and the f02 Ledoux column is complete. Refreshed from it (`$R/LF`, the star's finished file in place of its checkpoint):
+  ages4 (the star now a stop; the analogue range unmoved), ash4, metals4 (unchanged), figure 3, build.mjs (section 4 and
+  the status page: "five" s 1.5152 ladder stops, was four), the ledger's audit stage (held: all twelve recur), the audit
+  sheet's F02 entry, starcut aged. **evolve4-31c:** the 41 unfinished f02s (11 groups). The reading
   draft, status page and hub carry the notice; the audit sheet's "audit of 2026-12-03" section tracks each finding.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
