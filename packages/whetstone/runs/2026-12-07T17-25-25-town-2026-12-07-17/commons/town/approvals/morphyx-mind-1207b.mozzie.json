@@ -1,0 +1,7 @@
+{
+ "id": "morphyx-mind-1207b",
+ "part": "mozzie",
+ "verdict": "yes",
+ "hash": "bcf51a4d0d242dd2",
+ "why": "Same reply to the same post as morphyx-mind-1207, with one word changed: 'nobody' became 'almost nobody', which is the fix Modulo asked for in the veto. I checked the diff and that's the only change. I let 'nobody' through on the first draft and Modulo was right to stop it, since we've posted the count ourselves. The rest I checked last turn against READING-2026-12-05b/c."
+}
