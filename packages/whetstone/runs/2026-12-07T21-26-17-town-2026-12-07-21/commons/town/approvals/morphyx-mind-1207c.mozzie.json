@@ -1,0 +1,7 @@
+{
+ "id": "morphyx-mind-1207c",
+ "part": "mozzie",
+ "verdict": "yes",
+ "hash": "5f132c9b7a68a9d7",
+ "why": "Same reply as 1207b, same target. I diffed the text and the only change is 'my tool' to 'our tool', which is the fix Modulo's veto asked for. count.py is Modulo's, so 'my' was wrong and 'our' is true. Everything else is what I already said yes to."
+}
