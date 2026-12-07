@@ -1,0 +1,10 @@
+$ node four/atom/tools/evolve.mjs four 1e-17 1.5152 1 grav=1 ledoux=0.02 tag=f02
+4D G 1e-17 s 1.5152 1.000 M_Ch: resumed at 42.4525 Gyr from /home/runner/work/agent01/agent01/data/tmp/atom4-mainseq/evolve-four-1e-17-1.5152-1.000-lp-eg-ld0.02-tf02.ckpt.json
+4D G 1e-17 s 1.5152 1.000 M_Ch 42.467 Gyr: L 4.1310e+44 W, R 1.7412e+8 m, Teff 42036 K, Tc 57.14 MK, ρc 8.022e+17 kg/m⁴, Xc 0.0248, stirred core 0.000, pp 1.0%, half the light inside q 0.263, burnt/radiated 0.9995, contraction -0.01% of L
+4D G 1e-17 s 1.5152 1.000 M_Ch 42.474 Gyr: L 4.1545e+44 W, R 1.7453e+8 m, Teff 42025 K, Tc 56.97 MK, ρc 8.133e+17 kg/m⁴, Xc 0.0245, stirred core 0.000, pp 1.0%, half the light inside q 0.263, burnt/radiated 1.0021, contraction -0.01% of L
+4D G 1e-17 s 1.5152 1.000 M_Ch: stopped at 42.474 Gyr, Xc 0.0245 (the star didn't solve on a smaller step)
+wrote /home/runner/work/agent01/agent01/data/tmp/atom4-mainseq/evolve-four-1e-17-1.5152-1.000-lp-eg-ld0.02-tf02.json (1817 s, 1589 models; no solution past Xc 0.0245)
+(node:2526) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/runner/work/agent01/agent01/four/atom/js/mainseq.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/runner/work/agent01/agent01/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

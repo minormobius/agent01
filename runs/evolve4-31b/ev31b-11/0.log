@@ -1,0 +1,12 @@
+$ node four/atom/tools/evolve.mjs four 1e-20 1.75 2.093259196 grav=1 tag=f02s
+4D G 1e-20 s 1.75 2.093 M_Ch: resumed at 73.0999 Gyr from /home/runner/work/agent01/agent01/data/tmp/atom4-mainseq/evolve-four-1e-20-1.75-2.093-lp-eg-tf02s.ckpt.json
+4D G 1e-20 s 1.75 2.093 M_Ch 73.129 Gyr: L 6.1910e+47 W, R 8.0592e+9 m, Teff 18176 K, Tc 12.70 MK, ρc 5.638e+14 kg/m⁴, Xc 0.0014, stirred core 0.000, pp 98.5%, half the light inside q 0.152, burnt/radiated 0.9990, contraction -0.00% of L
+4D G 1e-20 s 1.75 2.093 M_Ch 73.157 Gyr: L 6.1983e+47 W, R 8.0640e+9 m, Teff 18173 K, Tc 12.64 MK, ρc 5.722e+14 kg/m⁴, Xc 0.0013, stirred core 0.000, pp 98.5%, half the light inside q 0.152, burnt/radiated 0.9988, contraction -0.00% of L
+4D G 1e-20 s 1.75 2.093 M_Ch 73.183 Gyr: L 6.2050e+47 W, R 8.0661e+9 m, Teff 18175 K, Tc 12.63 MK, ρc 5.738e+14 kg/m⁴, Xc 0.0012, stirred core 0.000, pp 98.5%, half the light inside q 0.152, burnt/radiated 0.9993, contraction -0.00% of L
+4D G 1e-20 s 1.75 2.093 M_Ch 73.207 Gyr: L 6.2115e+47 W, R 8.0679e+9 m, Teff 18176 K, Tc 12.62 MK, ρc 5.756e+14 kg/m⁴, Xc 0.0010, stirred core 0.000, pp 98.5%, half the light inside q 0.152, burnt/radiated 0.9990, contraction -0.00% of L
+4D G 1e-20 s 1.75 2.093 M_Ch 73.230 Gyr: L 6.2172e+47 W, R 8.0700e+9 m, Teff 18177 K, Tc 12.61 MK, ρc 5.772e+14 kg/m⁴, Xc 0.0009, stirred core 0.000, pp 98.5%, half the light inside q 0.152, burnt/radiated 0.9992, contraction -0.00% of L
+wrote /home/runner/work/agent01/agent01/data/tmp/atom4-mainseq/evolve-four-1e-20-1.75-2.093-lp-eg-tf02s.json (201 s, 390 models; central hydrogen below 0.001)
+(node:2572) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/runner/work/agent01/agent01/four/atom/js/mainseq.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/runner/work/agent01/agent01/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
