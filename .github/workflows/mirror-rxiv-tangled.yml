@@ -24,6 +24,7 @@ on:
       - 'rxiv/tools/**'
       - 'rxiv/test/**'
       - 'rxiv/tangled/**'
+      - 'rxiv/vendor/**'
       - 'rxiv/index.html'
       - '.github/workflows/mirror-rxiv-tangled.yml'
   workflow_dispatch:

@@ -31,6 +31,8 @@ The design and every field: [`spec/SPEC.md`](spec/SPEC.md) (served at `/spec/`).
 | `index.html` | the SPA shell; absolute paths, because every route serves it |
 | `js/app.js` | router and pages: `/`, `/<actor>`, `/<actor>/<slug>[/v<n>]`, `?doc=<path>` (another document of the version), `?file=<path>`, `/at/<did>/<collection>/<rkey>` |
 | `js/pandoc.js` | the Pandoc-Markdown subset renderer, no DOM. **Raw HTML is always escaped and `safeUrl` refuses script and data URLs**: every source on the network is untrusted. Keep it that way |
+| `js/latex.js` | LaTeX → the same Pandoc Markdown, then rendered as above: macros, numbering and `\ref`, figures and subfigures, tables, natbib/biblatex citations, `.bib` (`parseBib`), `thebibliography`, a `.bbl` for a missing `.bib`. What it passes over is counted in `unknown` (logged by the reader). Hardened on three arXiv sources; add a failing construct to the selftest's 4b before fixing it |
+| `vendor/pdfjs/` | pdf.js 4.10.38 (Apache-2.0), loaded only for a paper with PDF figures, `isEvalSupported: false` |
 | `js/cite.js` | references (CSL-JSON or `text`) in author-year, numeric, label styles, with `checked` badges |
 | `js/cid.js` | blob CIDs (raw) and record CIDs (DAG-CBOR); proven against live records in `test/fixtures/` |
 | `js/net.js` | handle → DID → PDS; `getRecord`/`listRecords`/`getBlob` network-first with `mirror/` fallback; every blob verified; reviews via Constellation backlinks |
@@ -76,4 +78,7 @@ Nothing has been published yet (2026-12-07): the reader falls back to `mirror/` 
   the reader falls back.
 - Images in a source are discovered by a first render pass, not a regex (alt text contains brackets).
 - `label` citation style prints the whole bibliography; the others print only what is cited.
-- `latex` is valid in the schema but not rendered: the reader shows the source and any `rendering` file.
+- A LaTeX version renders like a Markdown one because it *is* converted to Markdown first. `test/fixtures/latex/` is
+  the fixture; real arXiv sources are the better test (fetch `arxiv.org/e-print/<id>`, never commit them).
+- Inline math followed by a digit (`3$\times$3`) gets an invisible word joiner from the converter: Pandoc's rule is that
+  a `$` followed by a digit does not close math, and pandoc.js keeps it.

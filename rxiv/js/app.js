@@ -13,6 +13,7 @@
 import temml from "../vendor/temml/temml.mjs";
 import { render, esc, plain } from "./pandoc.js";
 import { makeCiter, normalize } from "./cite.js";
+import { latexToMarkdown, parseBib } from "./latex.js";
 import { NS, identify, getRecord, listRecords, getBlob, backlinks, mirrorIndex, mirrorDir, parseUri } from "./net.js";
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -176,9 +177,21 @@ async function paperView(actor, rkey, n = null, versionRec = null) {
   };
 
   main.innerHTML = `<p class="muted">loading the source (${files.length} files)…</p>`;
-  const [src, bibJson] = await Promise.all([text(doc), V.source.bibliography && byPath.get(V.source.bibliography) ? text(byPath.get(V.source.bibliography)).then(JSON.parse) : null]);
-  const style = V.source.citationStyle || "author-year";
-  const citer = makeCiter(bibJson ? normalize(bibJson) : [], style, inlineMd);
+  const latex = V.source.format === "latex" || /\.tex$/.test(doc.path);
+  const bibOf = async (f) => (/\.bib$/.test(f.path) ? parseBib(await text(f)) : normalize(JSON.parse(await text(f))));
+  let src = await text(doc), refList = [];
+  if (latex) {
+    // LaTeX is converted to the Markdown below, so it gets the same citations, figures and math. \input reads
+    // other .tex files of the version, and a .bbl stands in for a missing .bib, so fetch those first.
+    const texts = new Map(await Promise.all(files.filter((f) => /\.(tex|bbl)$/.test(f.path)).map(async (f) => [f.path, await text(f)])));
+    const conv = latexToMarkdown(src, { read: (p) => texts.get(p) ?? null, exists: (p) => byPath.has(p), bbl: doc.path.replace(/\.tex$/, ".bbl") });
+    src = conv.md;
+    const bibPaths = [V.source.bibliography, ...conv.bibFiles].filter((p, k, a) => p && byPath.has(p) && a.indexOf(p) === k);
+    refList = [...(await Promise.all(bibPaths.map((p) => bibOf(byPath.get(p))))).flat(), ...conv.bibitems];
+    if (Object.keys(conv.unknown).length) console.info("rxiv: LaTeX this reader passed over:", conv.unknown);
+  } else if (V.source.bibliography && byPath.get(V.source.bibliography)) refList = await bibOf(byPath.get(V.source.bibliography));
+  const style = V.source.citationStyle || (latex && !refList.some((r) => r.csl) ? "numeric" : "author-year");
+  const citer = makeCiter(refList, style, inlineMd);
 
   // figures: fetch every image the document names, by path, before rendering
   const imgPaths = new Set();
@@ -196,7 +209,7 @@ async function paperView(actor, rkey, n = null, versionRec = null) {
   };
   const out = render(src, {
     math, href, src: (p) => urls.get(p) || p,
-    isKey: citer.isKey, cite: citer.cite, bibliography: style === "label" ? () => citer.bibliography((bibJson ? normalize(bibJson) : []).map((r) => r.id)) : citer.bibliography,
+    isKey: citer.isKey, cite: citer.cite, bibliography: style === "label" ? () => citer.bibliography(refList.map((r) => r.id)) : citer.bibliography,
   });
 
   // the page
@@ -250,6 +263,12 @@ async function paperView(actor, rkey, n = null, versionRec = null) {
   if (V.statusNote) { const norm = (t) => t.replace(/\s+/g, " ").trim(); const note = norm($(".status-note")?.textContent || "");
     for (const p of [...body.children].slice(0, 4)) if (p.tagName === "P" && norm(p.textContent) === note) { p.remove(); break; } }
 
+  // figures a browser cannot draw in an <img>: a PDF is drawn with pdf.js (loaded only for a paper that has one,
+  // eval off), and EPS becomes a link to the file
+  const byUrl = new Map([...urls].map(([p, u]) => [u, byPath.get(p)]));
+  const odd = [...body.querySelectorAll("img")].map((img) => [img, byUrl.get(img.getAttribute("src"))]).filter(([, f]) => f && /pdf|postscript/.test(f.mimeType + f.path.slice(-4)));
+  if (odd.length) drawOddFigures(odd).catch((e) => console.warn("rxiv: a PDF figure did not draw:", e));
+
   // file links open the file (a blob, checked against its CID)
   main.querySelectorAll(`a[href*="?file="]`).forEach((a) => a.addEventListener("click", async (e) => {
     e.preventDefault(); e.stopPropagation();
@@ -278,3 +297,27 @@ async function paperView(actor, rkey, n = null, versionRec = null) {
 }
 
 route();
+
+async function drawOddFigures(list) {
+  let pdfjs = null;
+  for (const [img, f] of list) {
+    if (!/pdf/.test(f.mimeType) && !/\.pdf$/i.test(f.path)) {
+      const a = document.createElement("a"); a.href = img.src; a.download = f.path.split("/").pop(); a.className = "odd-figure";
+      a.textContent = `${f.path}: a PostScript figure, which a browser cannot draw. Download it.`;
+      img.replaceWith(a); continue;
+    }
+    if (!pdfjs) { pdfjs = await import("../vendor/pdfjs/pdf.min.mjs"); pdfjs.GlobalWorkerOptions.workerSrc = new URL("../vendor/pdfjs/pdf.worker.min.mjs", import.meta.url).href; }
+    const data = new Uint8Array(await (await fetch(img.src)).arrayBuffer());
+    const doc = await pdfjs.getDocument({ data, isEvalSupported: false, enableXfa: false }).promise;
+    const page = await doc.getPage(1);
+    const base = page.getViewport({ scale: 1 });
+    const width = Math.min(2400, Math.max(320, (img.parentElement?.clientWidth || 700) * (devicePixelRatio || 1)));
+    const vp = page.getViewport({ scale: width / base.width });
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(vp.width); canvas.height = Math.round(vp.height);
+    canvas.className = "pdf-figure"; canvas.setAttribute("role", "img"); canvas.setAttribute("aria-label", img.alt || f.path);
+    await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+    img.replaceWith(canvas);
+    doc.destroy();
+  }
+}

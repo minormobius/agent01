@@ -59,6 +59,7 @@ export function safeUrl(u) {
 
 // a citation key: pandoc's rule, letters/digits/_ then internal punctuation
 const KEY = String.raw`[\p{L}\p{N}_][\p{L}\p{N}_:.#$%&\-+?<>~/]*`;
+const BRACED = String.raw`\{[^{}\s]+\}`;
 const KEY_END = /[:.#$%&\-+?<>~/]+$/u; // trailing punctuation is not part of a key
 
 function findClose(s, i, open, close) {
@@ -93,13 +94,14 @@ function mathAt(s, i) {
 
 /* the inside of [...] as a citation cluster, or null: "see @a, p. 3; -@b" */
 function parseCluster(inner) {
-  if (!new RegExp(String.raw`(^|[\s;\[])-?@` + KEY, "u").test(inner)) return null;
+  if (!new RegExp(String.raw`(^|[\s;\[])-?@(${BRACED}|${KEY})`, "u").test(inner)) return null;
   const items = [];
   for (const part of inner.split(";")) {
-    const m = part.match(new RegExp(String.raw`^(.*?)(-?)@(${KEY})(.*)$`, "su"));
+    const m = part.match(new RegExp(String.raw`^(.*?)(-?)@(${BRACED}|${KEY})(.*)$`, "su"));
     if (!m) return null;
     let key = m[3], suffix = m[4];
-    const t = key.match(KEY_END); if (t) { key = key.slice(0, -t[0].length); suffix = t[0] + suffix; }
+    if (key[0] === "{") key = key.slice(1, -1);
+    else { const t = key.match(KEY_END); if (t) { key = key.slice(0, -t[0].length); suffix = t[0] + suffix; } }
     items.push({ key, prefix: m[1].trim(), suffix: suffix.trim().replace(/^,\s*/, ""), suppressAuthor: m[2] === "-" });
   }
   return items;
@@ -173,11 +175,13 @@ class Inline {
       }
       // in-text citation: @key, not inside a word (emails), optionally followed by [locator]
       if (c === "@" && !/[\p{L}\p{N}_]/u.test(s[i - 1] || "")) {
-        const m = s.slice(i + 1).match(new RegExp("^" + KEY, "u"));
+        const m = s.slice(i + 1).match(new RegExp("^(?:" + BRACED + "|" + KEY + ")", "u"));
         if (m) {
-          let key = m[0]; const t = key.match(KEY_END); if (t) key = key.slice(0, -t[0].length);
+          let key = m[0], len = key.length;
+          if (key[0] === "{") key = key.slice(1, -1);     // @{key++}: Pandoc's form for a key ending in punctuation
+          else { const t = key.match(KEY_END); if (t) { key = key.slice(0, -t[0].length); len = key.length; } }
           if (ctx.isKey(key)) {
-            let j = i + 1 + key.length, suffix = "";
+            let j = i + 1 + len, suffix = "";
             if (s[j] === " " && s[j + 1] === "[") { const e = findClose(s, j + 1, "[", "]"); if (e > 0 && !parseCluster(s.slice(j + 2, e))) { suffix = s.slice(j + 2, e); j = e + 1; } }
             emit(ctx.citeHtml([{ key, prefix: "", suffix, suppressAuthor: false }], "intext")); i = j; continue;
           }

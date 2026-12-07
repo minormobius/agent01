@@ -22,6 +22,7 @@ import { ADAPTERS, ROOT, mime } from "./adapters.mjs";
 import { blobCid, recordCid, sha256hex } from "../js/cid.js";
 import { render, plain } from "../js/pandoc.js";
 import { normalize } from "../js/cite.js";
+import { latexToMarkdown, parseBib } from "../js/latex.js";
 
 const HERE = dirname(new URL(import.meta.url).pathname);
 const MIRROR = join(HERE, "..", "mirror");
@@ -65,12 +66,20 @@ for (const p of cfg.papers) {
       files.push(entry);
     }
     // what the source shows: figures, and which references it cites (render every document once)
-    const docs = a.source.files.filter((f) => f.role === "document" || (f.role === "supplement" && f.path.endsWith(".md")));
-    const refs = normalize(JSON.parse(a.source.files.find((f) => f.path === a.source.bibliography).text));
+    // (a LaTeX source is converted first, exactly as the reader converts it)
+    const latex = a.source.format === "latex";
+    const textOf = (f) => (f.text !== undefined ? f.text : f.bytes ? new TextDecoder().decode(f.bytes) : null);
+    const byPath = new Map(a.source.files.map((f) => [f.path, f]));
+    const docs = a.source.files.filter((f) => f.path === a.source.entry || f.role === "supplement" && /\.(md|tex)$/.test(f.path) || !latex && f.role === "document");
+    const bibFile = byPath.get(a.source.bibliography);
+    const refs = !bibFile ? [] : /\.bib$/.test(bibFile.path) ? parseBib(textOf(bibFile)) : normalize(JSON.parse(textOf(bibFile)));
     const isKey = (k) => refs.some((r) => r.id === k);
     const figures = [], cited = new Set();
     for (const d of docs) {
-      const r = render(d.text, { isKey });
+      const md = latex && d.path.endsWith(".tex")
+        ? latexToMarkdown(textOf(d), { read: (q) => (byPath.has(q) ? textOf(byPath.get(q)) : null), exists: (q) => byPath.has(q), bbl: d.path.replace(/\.tex$/, ".bbl") }).md
+        : textOf(d);
+      const r = render(md, { isKey });
       r.cited.forEach((k) => cited.add(k));
       if (d.path === a.source.entry) for (const f of r.figures) if (f.id) figures.push(f);
     }

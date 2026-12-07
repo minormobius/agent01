@@ -38,7 +38,7 @@ function authorsLong(A = []) {
 export function formatCsl(c) {
   const parts = [];
   const who = authorsLong(c.author || c.editor);
-  parts.push(`${esc(who || c.publisher || "")}${who ? "." : ""} ${esc(String(year(c)))}.`);
+  parts.push(`${esc(who || c.publisher || "")}${who && !/\.$/.test(who) ? "." : ""} ${esc(String(year(c)))}.`);
   if (c.title) {
     const book = /book|thesis|report/.test(c.type || "");
     parts.push(book ? `<em>${esc(c.title)}</em>.` : `“${esc(c.title)}.”`);

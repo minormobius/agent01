@@ -18,7 +18,7 @@ Protocol. Three consequences follow from that:
 - **The source is the paper.** A PDF is one rendering, which the authors may attach. Readers render the source, so
   math, citations, links between documents and figures are live, and the text is there for search and machines.
 
-The design is for computational work where every number comes from code, so a version can name the commit that
+LaTeX and Pandoc Markdown are both first-class sources (see below). The design is for computational work where every number comes from code, so a version can name the commit that
 reproduces it. Nothing in the schema requires that.
 
 ## The model
@@ -102,9 +102,28 @@ Raw HTML is never rendered: every source on the network is untrusted, so a reade
 
 ### `latex`
 
-The schema takes LaTeX as it is: the entry is the main `.tex`, `\input` and `\includegraphics` name paths in `files`,
-and the bibliography may be a `.bib`. This reader does not yet render LaTeX; it shows the source and the authors'
-rendering. A LaTeX reader is the next piece of work most worth someone's time.
+LaTeX as authors write it: `entry` is the main `.tex`; `\input` and `\include` name other `.tex` files of the version;
+`\includegraphics` names figure files (with or without an extension, through `\graphicspath`); and the bibliography is
+a `.bib` named by `\bibliography` or `source.bibliography`, a `thebibliography` environment, or the `.bbl` beside the
+entry when the `.bib` is absent (as arXiv sources often ship). Put every file the build reads in `files`.
+
+A reader converts LaTeX to the Pandoc Markdown above and renders that, so a LaTeX paper gets what a Markdown one does.
+This reader's converter (`js/latex.js`) handles the subset papers use, not TeX itself:
+
+- `\newcommand`, `\renewcommand`, `\def`, `\let`, `\DeclareMathOperator` and etoolbox toggles, expanded everywhere, math
+  included; `\newtheorem`;
+- sections, starred or not, numbered as LaTeX numbers them, `\appendix` in letters, `\paragraph` as a run-in head;
+- all the usual math, `equation`, `align`, `gather`, `multline`, `alignat`, `eqnarray`, numbered, with `\label`, `\ref`,
+  `\eqref`, `\autoref` and `\cref` resolved to the numbers;
+- `figure` with `subfigure`, `\subfloat` and several `\includegraphics` as panels; `table` with `tabular`, `\multicolumn`
+  and booktabs rules, several tables to one environment; lists, quotes, verbatim and listings, theorems and proofs;
+- `\cite`, natbib's `\citep`, `\citet`, `\citeauthor`, `\citeyear` and biblatex's `\parencite`, `\textcite`, with pre-
+  and post-notes; footnotes, URLs, accents, quotes and dashes.
+
+An unknown command keeps the text of its last argument, and an unknown environment its contents; the reader counts
+both. Figures drawn in LaTeX (TikZ, `picture`) are not rendered, and say so where they stand. PDF figures are drawn
+in the page (by pdf.js); PostScript figures cannot be, so a version should carry a PDF, SVG or PNG beside an `.eps`.
+Tested on the sources of three widely read arXiv papers as well as the fixture in `test/fixtures/latex/`.
 
 ## The bibliography
 
@@ -198,7 +217,8 @@ fields it does not know. The lexicons will be published as `com.atproto.lexicon.
 
 ## Open questions
 
-- **LaTeX rendering** in the browser (or a server that renders on request and caches by CID).
+- **LaTeX beyond the subset**: packages that define their own syntax (TikZ, chemistry, algorithms) and macros kept
+  in a class or `.sty` file. A server that runs real TeX and caches its output by CID could do the rest.
 - **An index**: a firehose consumer that lists every paper on the network, with search over titles, abstracts and
   `cites`.
 - **Endorsement and moderation**: whether reviews and labels are enough, or a reader needs lists of trusted reviewers.

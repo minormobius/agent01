@@ -5,7 +5,8 @@
    3. the mirror is content-addressed: each blob hashes to its name, each record to its cid, every blob a record
       names is present, every file a figure draws is in the version, and pack.mjs --check passes
    4. pandoc.js renders what the papers use, and never passes HTML or a script URL through
-   5. cite.js prints the three styles */
+   5. cite.js prints the three styles
+   (4b: latex.js converts the fixture paper in fixtures/latex, and the constructs real arXiv sources taught it) */
 
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -13,6 +14,7 @@ import { execFileSync } from "node:child_process";
 import { blobCid, recordCid } from "../js/cid.js";
 import { render, safeUrl } from "../js/pandoc.js";
 import { makeCiter } from "../js/cite.js";
+import { latexToMarkdown, parseBib } from "../js/latex.js";
 
 const HERE = dirname(new URL(import.meta.url).pathname), RXIV = join(HERE, "..");
 let pass = 0, fail = 0;
@@ -133,6 +135,51 @@ ok(R("- a\n- b\n  - c\n").includes("<li>b\n<ul>\n<li>c</li>"), "nested list");
 ok(R("x[^1]\n\n[^1]: note").includes('<li id="fn-1"><p>note'), "footnote");
 ok(R("H~2~O 10^3^").includes("H<sub>2</sub>O 10<sup>3</sup>"), "sub and sup");
 ok(R("[t](supplement.html#s-1)", { href: (u) => u.replace("supplement.html", "?doc=supplement.md") }).includes('href="?doc=supplement.md#s-1"'), "links rewritten by the reader");
+
+/* 4b ── LaTeX: the fixture paper (test/fixtures/latex) converts to what pandoc.js renders, every reference resolved */
+{
+  const D = join(HERE, "fixtures/latex");
+  const read = (p) => { try { return readFileSync(join(D, p), "utf8"); } catch { return null; } };
+  const L = latexToMarkdown(read("main.tex"), { read, exists: (p) => existsSync(join(D, p)) });
+  const md = L.md, has = (t, m) => ok(md.includes(t), `latex: ${m}\n    wanted ${JSON.stringify(t)}`);
+  ok(L.title === "A Wire in Four Dimensions: Wakes and Anemometry" && L.authors.join() === "Ada Lovelace,Claude,minor mobius", "latex: title and authors (\\thanks dropped)");
+  ok(!/\?\?/.test(md) && !Object.keys(L.unknown).length, "latex: every \\ref resolves and nothing is passed over: " + JSON.stringify(L.unknown));
+  has("## 1 · Introduction {#sec-intro}", "\\input'ed section, numbered, with its label as id");
+  has("$\\mathbb{R}^4$", "\\newcommand expanded in math");
+  has("\\left\\lVert u \\right\\rVert", "a macro with an argument");
+  has("\\operatorname{tr} A", "\\DeclareMathOperator");
+  has("\\tag{1}$$", "equation numbered");
+  has("\\begin{align*}", "align written starred: Temml's own numbering would not match LaTeX's");
+  ok(/\\tag\{2\}\\\\ &\\le/.test(md) && !/\\tag\{3\}/.test(md), "align: one row numbered, the \\nonumber row not");
+  has("Equation\u00a0[(1)](#eq-ns)", "\\eqref");
+  has("panel\u00a0[1b](#fig-wake)", "a subfigure's label is its figure's number and letter");
+  has("**Theorem 1 (Decay).**", "theorem with its name");
+  has("::: {#fig-wake}\n![(a) Slice at $w=0$](fig/wake-a.svg)", "subfigures as panels, \\graphicspath and the .svg found for an extensionless path");
+  has("| fine | pending |", "\\multicolumn");
+  has(": **Table 1.** The grids. {#tab-grid}", "table caption and id");
+  has("See @batchelor1967 [p.\u00a03] and [see @johnson1999; @batchelor1967, ch.\u00a02]", "natbib \\citet and \\citep with pre- and post-notes");
+  has("Schrödinger’s and Poincaré’s", "accents and quotes");
+  has("“four”", "``…'' quotes");
+  has("Costs 5% of a run, or \\$3.", "\\% and \\$, the trailing comment dropped");
+  has("^[See Section\u00a0[2](#sec-method).]", "footnote with a forward reference");
+  has("## Appendix A · Proof details", "\\appendix letters");
+  has("::: {#refs}", "the bibliography placed");
+  ok(!/a comment line|an inline comment/.test(md) && /sphere---so its wake behaves/.test(md), "comments dropped without splitting the paragraph");
+  const bib = parseBib(read("refs.bib"));
+  const j = bib.find((r) => r.id === "johnson1999");
+  ok(bib.length === 2 && j.csl["container-title"] === "Journal of Fluid Mechanics" && j.csl.page === "19–70" && j.csl.author[1].family === "Patel" && j.doi && j.csl.title.includes("Reynolds"), "parseBib: @string, names, pages, doi, braces");
+  ok(bib[1].csl.author[0].family === "Batchelor" && bib[1].csl.author[0].given === "George Keith", "parseBib: First Last names");
+  // what real papers do that the fixture does not
+  const T = (tex) => latexToMarkdown(tex).md;
+  ok(T("a $\\text{3$\\times$3}$ b").includes("$\\text{3\\(\\times\\)3}$"), "latex: math inside \\text inside math");
+  ok(T("3$\\times$3 filters").includes("$\\times$\u20603"), "latex: math followed by a digit still closes");
+  ok(T("$\\hat\\mathbf{x}_0$").includes("\\hat{\\mathbf{x}}"), "latex: an accent on an unbraced command");
+  ok(T("\\newtoggle{hq}\\iftoggle{hq}{A}{B}").trim() === "B", "latex: etoolbox toggles");
+  ok(T("\\cite{flow++}").includes("[@{flow++}]") && render("[@{flow++}]", { isKey: (k) => k === "flow++", cite: (it) => it.map((x) => x.key).join() }).html.includes("flow++"), "latex: a key ending in punctuation, braced");
+  const two = T("\\begin{table}\\begin{tabular}{l}a\\\\\\end{tabular}\\caption{One}\\vspace{1em}\\label{t1}\\begin{tabular}{l}b\\\\\\end{tabular}\\caption{Two}\\label{t2}\\end{table}See \\ref{t1}, \\ref{t2}.");
+  ok(two.includes("[1](#tab-t1), [2](#tab-t2)"), "latex: two tables in one environment, each with its label");
+  ok(!R(T("x <b>y</b>")).includes("<b>") && R(T("\\href{javascript:alert(1)}{x}")).includes('href="#"'), "latex: no raw HTML, no script links");
+}
 
 /* 5 ── citations */
 const refs = [{ id: "k1", csl: { author: [{ family: "Ehrenfest", given: "P." }], issued: { "date-parts": [[1918]] }, title: "T" } }, { id: "A1", text: "Daniels (1945)", checked: "read" }];
