@@ -56,6 +56,7 @@ const refused = async (p, re) => { try { await p; return false; } catch (e) { re
     ['our key ranked second', evil({ rotationKeys: [op.rotationKeys[1], op.rotationKeys[0], op.rotationKeys[2]] }), /rotationKeys are/],
     ['host key dropped', evil({ rotationKeys: [op.rotationKeys[0], op.rotationKeys[1]] }), /rotationKeys are/],
     ['stale prev', evil({ prev: 'bafyreinotthehead' }), /prev is/],
+    ['extra top-level field', evil({ foo: 'bar' }), /fields are/],
     ['signed by our own key', { operation: signOp(op, fx.myJwk) }, /no rotation key/],
     ['tampered after signing', { operation: { ...op, alsoKnownAs: g.alsoKnownAs, services: op.services, rotationKeys: [...op.rotationKeys].reverse() } }, /rotationKeys are|no rotation key/],
   ];
@@ -83,4 +84,4 @@ const refused = async (p, re) => { try { await p; return false; } catch (e) { re
   const a = stub({ after: fx.auditAfter }); a.calls.submitted = true;
   ok((await add(a.f, { ...base, submit: true })).already === true, 'key already rank 0: nothing to do');
 }
-console.log(`selftest-add ok: ${n} checks (fixture exchange; 8 dishonest PDS replies refused unsent)`);
+console.log(`selftest-add ok: ${n} checks (fixture exchange; 9 dishonest PDS replies refused unsent)`);

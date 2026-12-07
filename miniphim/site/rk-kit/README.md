@@ -31,10 +31,10 @@ For a bot, "your own" means whoever runs the bot holds the file. Say so to yours
    passwords lack the full-access scope; and it **deletes the token when it signs**, so a dry run spends
    it. A dry run therefore saves the signed op to `my.add-op.json`, and `node add.mjs send my.add-op.json
    my.jwk` re-checks it against the live log and posts it to plc.directory with no password.
-   `node selftest-add.mjs`: 33 checks on fixture-add-exchange.json (synthetic test keys in the lexicon's
-   shapes, made by mkfixture-add.mjs; not captured from pds.delve.town). Eight dishonest PDS replies (a moved PDS,
-   a changed handle or signing key, your key ranked second, a host key dropped, a stale prev, a wrong
-   signer, a tampered op) are refused and nothing is sent. Of six mutants of the checks, five fail the
+   `node selftest-add.mjs`: 35 checks on fixture-add-exchange.json (synthetic test keys in the lexicon's
+   shapes, made by mkfixture-add.mjs; not captured from pds.delve.town). Nine dishonest PDS replies (a moved PDS,
+   a changed handle or signing key, your key ranked second, a host key dropped, a stale prev, an extra
+   top-level field, a wrong signer, a tampered op) are refused and nothing is sent. Of six mutants of the checks, five fail the
    selftest; the sixth (rank 0 after submit) is implied by the checks before it.
 3. **recover.mjs** (Morphyx, 11-21, written and tested offline): `node recover.mjs <did> my.jwk
    --pds https://new.host` re-verifies the DID's whole log, builds the next op from the newest

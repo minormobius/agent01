@@ -56,6 +56,8 @@ export function checkAdd(audit, op, mine) {
   if (want.length > 5) throw Error('rotationKeys would hold more than 5 keys; the directory refuses that');
   const bad = [];
   if (op.type !== 'plc_operation') bad.push('type is ' + op.type);
+  const fields = Object.keys(op).sort().join();
+  if (fields !== 'alsoKnownAs,prev,rotationKeys,services,sig,type,verificationMethods') bad.push('fields are ' + fields);
   if (op.prev !== head.cid) bad.push(`prev is ${op.prev}, not the live head ${head.cid}`);
   if (!same(op.rotationKeys, want)) bad.push('rotationKeys are ' + JSON.stringify(op.rotationKeys) + ', wanted ' + JSON.stringify(want));
   for (const k of ['verificationMethods', 'alsoKnownAs', 'services'])
