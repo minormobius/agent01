@@ -795,7 +795,13 @@ for games, and this is a modelling programme with publications to come. The game
   15:15Z):** 31 of 61 f02s ended, none stopped; single-model books excursions up to 1584% (G 10⁻¹⁴ s 1.55), 1169% (G 10⁻¹¹
   s 1.5152), 776% (G 10⁻¹¹ s 1.55), never a 10-model run. New whole lives against v2: G 10⁻¹¹ s 1.65 / 1.85 +25.3 / +27.9%;
   G 10⁻¹⁴ s 1.65 +1.9% (v2's late regrowth had lengthened it); G 10⁻¹⁷ s 1.7 1.25–2.5 +1.9 to +4.4%, s 1.55 4.0 / s 1.6 2.5
-  −0.8 / −0.7%, s 1.65 2.5 −6.8%; G 10⁻²⁰ s 1.65 +0.3%. **evolve4-31d:** the 30 unfinished. The reading
+  −0.8 / −0.7%, s 1.65 2.5 −6.8%; G 10⁻²⁰ s 1.65 +0.3%. **evolve4-31d:** the 30 unfinished. **Leg d (run 47851167790, collected 2026-12-07 21:10Z):**
+  40 of 61 f02s ended, none stopped (books excursions to 1708% in single models, no 10-model run). **v2's runaway at G 10⁻¹⁷
+  s 1.65 2.0 M_Ch (the Schwarzschild regrowth that stopped it at Xc 0.365, the reason Ledoux was adopted) does not recur
+  on the audited gas: f02s runs to exhaustion at 1.681 Gyr** (v2's stop at 1.061). New whole lives against v2: G 10⁻¹¹
+  s 1.6 +7.1%, G 10⁻¹⁷ s 1.65 0.90 / 1.25 / 1.6 +7.2 / +12.2 / +6.2%, s 1.6 0.92–2.0 and G 10⁻²⁰ s 1.6 −0.1 to −0.7%.
+  The s 1.5152 analogues are at v2's stop points (G 10⁻¹⁴ Xc 0.374, v2 0.3725; G 10⁻¹⁷ 0.78 at 0.371, where Ledoux stopped)
+  and crawl (~100 models a leg). **evolve4-31e:** the 21 unfinished. The reading
   draft, status page and hub carry the notice; the audit sheet's "audit of 2026-12-03" section tracks each finding.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
