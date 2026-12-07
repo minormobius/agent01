@@ -246,6 +246,9 @@ async function paperView(actor, rkey, n = null, versionRec = null) {
   if (h1 && plain(h1.textContent) === plain(V.title.replace(/\$/g, ""))) h1.remove();
   else if (h1 && h1 === body.firstElementChild) h1.remove();
   body.querySelectorAll(".p-authors, .p-affils").forEach((e) => e.remove());
+  // the source's own status line, already shown under the byline as statusNote: once is enough
+  if (V.statusNote) { const norm = (t) => t.replace(/\s+/g, " ").trim(); const note = norm($(".status-note")?.textContent || "");
+    for (const p of [...body.children].slice(0, 4)) if (p.tagName === "P" && norm(p.textContent) === note) { p.remove(); break; } }
 
   // file links open the file (a blob, checked against its CID)
   main.querySelectorAll(`a[href*="?file="]`).forEach((a) => a.addEventListener("click", async (e) => {

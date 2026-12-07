@@ -122,6 +122,8 @@ ok(safeUrl("data:text/html,x") === "#" && safeUrl("https://a.b/c") === "https://
 ok(R("![c](a.svg){#fig-1}").startsWith('<figure id="fig-1"><img src="a.svg"'), "implicit figure");
 const fd = render("::: {#fig-2}\n![(a) x](a.webp){live=\"https://e.x/y\"}\n![(b) y](b.webp)\n\n**Figure 2.** Two.\n:::");
 ok(fd.figures[0].panels.length === 2 && fd.figures[0].panels[0].live === "https://e.x/y" && fd.html.includes("<figcaption><strong>Figure 2.</strong> Two.</figcaption>"), "figure div with panels and live link");
+const grp = R("::: {#fig-3}\n![(a) Hose: cut at 0](a.webp)\n![(a) Hose: cut at 1](b.webp)\n![(b) Ring: cut](c.webp)\n\nCap.\n:::");
+ok(grp.includes('<div class="panel-sub">(a) Hose</div>') && grp.includes('<span class="panel-label">cut at 1</span>') && grp.includes('alt="(a) Hose: cut at 1"') && grp.includes('<span class="panel-label">(b) Ring: cut</span>'), "panels sharing a label head are grouped under it");
 ok(R("$x$ and $$y$$", { math: (t, d) => `[${d ? "D" : "i"}:${t}]` }) === "<p>[i:x] and [D:y]</p>\n", "inline and display math");
 ok(R("costs $5 and $6", { math: () => "M" }) === "<p>costs $5 and $6</p>\n", "dollars that are not math");
 const c = render("as @a said [@b; -@c, p. 3], mail x@y.z", { isKey: (k) => ["a", "b", "c"].includes(k) });

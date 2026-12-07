@@ -424,12 +424,25 @@ export function render(md, opts = {}) {
     const panels = imgs.map((r) => ({ path: r.url, label: plain(r.text), live: r.attr.kv.live || "" }));
     figures.push({ id, caption: plain(caption || ""), panels });
     const many = imgs.length > 1;
-    const body = imgs.map((r) => {
-      const img = inl.image(r);
+    const one = (r, label) => {
+      const img = inl.image(r);   // the alt text keeps the whole label
       const live = r.attr.kv.live ? ` <a class="live" href="${esc(safeUrl(r.attr.kv.live))}" target="_blank" rel="noopener">live ↗</a>` : "";
-      return many ? `<div class="panel">${img}${r.text ? `<span class="panel-label">${inl.render(r.text)}</span>` : ""}${live}</div>` : img + live;
-    }).join("");
-    return `<figure${attrHtml({ ...a, id }, many ? ["panels"] : [])}>${many ? `<div class="panel-grid n${Math.min(imgs.length, 4)}">${body}</div>` : body}${caption ? `<figcaption>${inl.render(caption)}</figcaption>` : ""}</figure>\n`;
+      return many ? `<div class="panel">${img}${label ? `<span class="panel-label">${inl.render(label)}</span>` : ""}${live}</div>` : img + live;
+    };
+    if (!many) return `<figure${attrHtml({ ...a, id })}>${one(imgs[0], imgs[0].text)}${caption ? `<figcaption>${inl.render(caption)}</figcaption>` : ""}</figure>\n`;
+    // Consecutive panels whose labels share a head ("(a) A hose: cut at w = 0", "(a) A hose: side view") are a
+    // row of their own: the head is printed once above them, and each panel keeps only its own part.
+    const head = (t) => { const i = t.indexOf(": "); return i > 0 ? t.slice(0, i) : null; };
+    const groups = [];
+    for (const r of imgs) { const h = head(r.text); const g = groups[groups.length - 1];
+      if (g && h !== null && g.head === h) g.rows.push(r); else groups.push({ head: h, rows: [r] }); }
+    const body = groups.map((g) => g.rows.length > 1 && g.head !== null
+      ? `<div class="panel-sub">${inl.render(g.head)}</div><div class="panel-grid n${Math.min(g.rows.length, 4)}">${g.rows.map((r) => one(r, r.text.slice(g.head.length + 2))).join("")}</div>`
+      : `<div class="panel-grid n${Math.min(g.rows.length, 4)}">${g.rows.map((r) => one(r, r.text)).join("")}</div>`);
+    // ungrouped single panels side by side stay one grid, as before
+    const merged = groups.every((g) => g.rows.length === 1)
+      ? `<div class="panel-grid n${Math.min(imgs.length, 4)}">${imgs.map((r) => one(r, r.text)).join("")}</div>` : body.join("");
+    return `<figure${attrHtml({ ...a, id }, ["panels"])}>${merged}${caption ? `<figcaption>${inl.render(caption)}</figcaption>` : ""}</figure>\n`;
   }
 
   function div(a, body) {
