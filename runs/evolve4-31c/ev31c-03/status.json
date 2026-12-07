@@ -1,0 +1,33 @@
+{
+ "group": "ev31c-03",
+ "status": [
+  {
+   "cmd": "node four/atom/tools/evolve.mjs four 1e-17 1.55 4 grav=1 tag=f02s",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 9882
+  },
+  {
+   "cmd": "node four/atom/tools/evolve.mjs four 1e-17 1.6 1.25 grav=1 tag=f02s",
+   "code": null,
+   "signal": "SIGTERM",
+   "cut": true,
+   "seconds": 19800
+  },
+  {
+   "cmd": "node four/atom/tools/evolve.mjs four 1e-17 1.6 1.6 grav=1 tag=f02s",
+   "code": null,
+   "signal": "SIGTERM",
+   "cut": true,
+   "seconds": 19800
+  },
+  {
+   "cmd": "node four/atom/tools/evolve.mjs four 1e-17 1.6 2 grav=1 tag=f02s",
+   "code": null,
+   "signal": "SIGTERM",
+   "cut": true,
+   "seconds": 19800
+  }
+ ]
+}
