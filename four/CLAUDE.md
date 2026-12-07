@@ -774,7 +774,15 @@ for games, and this is a modelling programme with publications to come. The game
   (0.5 → 0.112). **evolve4-31** (queued 2026-12-06 21:35Z, 17 groups, 62 commands): the Schwarzschild column on the
   audited gas, the 61 commands of evolve4-30 without `ledoux=0.02`, `tag=f02s` (ev31-00 … 15), plus that last Ledoux star
   carried on (ev31-16); then bracket4 from f02 / f02s and the ledger's bracketMoved, and a small refresh of ages4 / ash4 /
-  `star/aged.js` once the Ledoux star lands. The reading
+  `star/aged.js` once the Ledoux star lands. **evolve4-31 leg 1 (run 47703863957, collected 2026-12-07 03:25Z):**
+  all 17 groups ran; 2 of 61 f02s ended (G 10⁻¹⁷ s 1.5152 0.25 / 0.5 at the 200 Gyr limit), none stopped. Books ≤ 3.4%
+  but for core-regrowth excursions: G 10⁻¹⁴ s 1.65 63% (a 4-model run, under the 10-model bar), G 10⁻¹⁷ s 1.7 2.0 9.7%,
+  s 1.55 2.0 9.2%, s 1.65 1.25 8.7%. Against v2 at fixed Xc (`$S/cmp31.mjs`), F02 moves the Schwarzschild column as it
+  moved Ledoux: the helium-3 stars (s ≥ 1.7, and s 1.65 at low mass) +3–7% at Xc 0.5, +8–12% at 0.25, +14–38% at 0.1,
+  +24% at 0.01; s ≤ 1.6 within ±1% at Xc 0.5 from 1 M_Ch up (G 10⁻¹¹ / 10⁻¹⁴ s 1.6 +2–5%). v2's G 10⁻¹⁷ s 1.65 2.0 stop
+  (the runaway regrowth, Xc 0.365) is passed: f02s is at Xc 0.488. The last Ledoux star (G 10⁻¹⁷ s 1.5152 1.0, ev31-16)
+  burns radiatively at Xc 0.0253, 42.45 Gyr, just short of v3's stop (0.0241 at 42.83), −0.8% in age at
+  fixed Xc 0.1–0.026; 114 models a leg. **evolve4-31b:** the 59 unfinished f02s + that star (16 groups). The reading
   draft, status page and hub carry the notice; the audit sheet's "audit of 2026-12-03" section tracks each finding.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
