@@ -1,101 +1,75 @@
 {
- "run": "evolve4-31c",
- "why": "F02 (Astra audit): leg c of the Schwarzschild column on the audited gas (tag f02s), the unfinished of evolve4-31b.",
+ "run": "evolve4-31d",
+ "why": "F02 (Astra audit): leg d of the Schwarzschild column on the audited gas (tag f02s), the unfinished of evolve4-31c.",
  "minutes": 330,
  "groups": [
   {
-   "name": "ev31c-00",
+   "name": "ev31d-00",
    "cmds": [
     "node four/atom/tools/evolve.mjs four 1e-11 1.5152 0.43739558 grav=1 tag=f02s",
-    "node four/atom/tools/evolve.mjs four 1e-11 1.65 0.2315873526 grav=1 tag=f02s",
     "node four/atom/tools/evolve.mjs four 1e-14 1.5152 0.4869932197 grav=1 tag=f02s",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1 grav=1 tag=f02s"
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1 grav=1 tag=f02s",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1.25 grav=1 tag=f02s"
    ]
   },
   {
-   "name": "ev31c-01",
+   "name": "ev31d-01",
    "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1.25 grav=1 tag=f02s",
     "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1.6 grav=1 tag=f02s",
     "node four/atom/tools/evolve.mjs four 1e-17 1.5152 2 grav=1 tag=f02s",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 2.5 grav=1 tag=f02s"
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 2.5 grav=1 tag=f02s",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.55 1.25 grav=1 tag=f02s"
    ]
   },
   {
-   "name": "ev31c-02",
+   "name": "ev31d-02",
    "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-17 1.55 1.25 grav=1 tag=f02s",
     "node four/atom/tools/evolve.mjs four 1e-17 1.55 1.6 grav=1 tag=f02s",
     "node four/atom/tools/evolve.mjs four 1e-17 1.55 2 grav=1 tag=f02s",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.55 2.5 grav=1 tag=f02s"
+    "node four/atom/tools/evolve.mjs four 1e-17 1.55 2.5 grav=1 tag=f02s",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.6 1.25 grav=1 tag=f02s"
    ]
   },
   {
-   "name": "ev31c-03",
+   "name": "ev31d-03",
    "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-17 1.55 4 grav=1 tag=f02s",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.6 1.25 grav=1 tag=f02s",
     "node four/atom/tools/evolve.mjs four 1e-17 1.6 1.6 grav=1 tag=f02s",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.6 2 grav=1 tag=f02s"
-   ]
-  },
-  {
-   "name": "ev31c-04",
-   "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-17 1.6 2.5 grav=1 tag=f02s",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.6 2 grav=1 tag=f02s",
     "node four/atom/tools/evolve.mjs four 1e-17 1.6 4 grav=1 tag=f02s",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.65 0.9024317665 grav=1 tag=f02s",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.65 1.25 grav=1 tag=f02s"
+    "node four/atom/tools/evolve.mjs four 1e-17 1.65 0.9024317665 grav=1 tag=f02s"
    ]
   },
   {
-   "name": "ev31c-05",
+   "name": "ev31d-04",
    "cmds": [
+    "node four/atom/tools/evolve.mjs four 1e-17 1.65 1.25 grav=1 tag=f02s",
     "node four/atom/tools/evolve.mjs four 1e-17 1.65 1.6 grav=1 tag=f02s",
     "node four/atom/tools/evolve.mjs four 1e-17 1.65 2 grav=1 tag=f02s",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.65 2.5 grav=1 tag=f02s",
     "node four/atom/tools/evolve.mjs four 1e-17 1.65 4 grav=1 tag=f02s"
    ]
   },
   {
-   "name": "ev31c-06",
-   "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-17 1.7 1.25 grav=1 tag=f02s",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.7 1.6 grav=1 tag=f02s",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.7 2 grav=1 tag=f02s",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.7 2.5 grav=1 tag=f02s"
-   ]
-  },
-  {
-   "name": "ev31c-07",
+   "name": "ev31d-05",
    "cmds": [
     "node four/atom/tools/evolve.mjs four 1e-20 1.5152 1.7543876 grav=1 tag=f02s",
     "node four/atom/tools/evolve.mjs four 1e-20 1.6 2.514575962 grav=1 tag=f02s",
-    "node four/atom/tools/evolve.mjs four 1e-20 1.65 2.53207971 grav=1 tag=f02s",
-    "node four/atom/tools/evolve.mjs four 1e-11 1.55 0.3454988376 grav=1 tag=f02s"
+    "node four/atom/tools/evolve.mjs four 1e-11 1.55 0.3454988376 grav=1 tag=f02s",
+    "node four/atom/tools/evolve.mjs four 1e-11 1.6 0.2827259057 grav=1 tag=f02s"
    ]
   },
   {
-   "name": "ev31c-08",
+   "name": "ev31d-06",
    "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-11 1.6 0.2827259057 grav=1 tag=f02s",
-    "node four/atom/tools/evolve.mjs four 1e-11 1.85 0.2021360801 grav=1 tag=f02s",
     "node four/atom/tools/evolve.mjs four 1e-14 1.55 0.4964746464 grav=1 tag=f02s",
-    "node four/atom/tools/evolve.mjs four 1e-14 1.6 0.4623049801 grav=1 tag=f02s"
-   ]
-  },
-  {
-   "name": "ev31c-09",
-   "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-14 1.65 0.4078252203 grav=1 tag=f02s",
+    "node four/atom/tools/evolve.mjs four 1e-14 1.6 0.4623049801 grav=1 tag=f02s",
     "node four/atom/tools/evolve.mjs four 1e-17 1.5152 0.7811811944 grav=1 tag=f02s",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.55 0.974202789 grav=1 tag=f02s",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.6 0.92445044 grav=1 tag=f02s"
+    "node four/atom/tools/evolve.mjs four 1e-17 1.55 0.974202789 grav=1 tag=f02s"
    ]
   },
   {
-   "name": "ev31c-10",
+   "name": "ev31d-07",
    "cmds": [
+    "node four/atom/tools/evolve.mjs four 1e-17 1.6 0.92445044 grav=1 tag=f02s",
     "node four/atom/tools/evolve.mjs four 1e-20 1.55 2.279535952 grav=1 tag=f02s"
    ]
   }

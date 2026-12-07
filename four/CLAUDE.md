@@ -791,7 +791,11 @@ for games, and this is a modelling programme with publications to come. The game
   and the f02 Ledoux column is complete. Refreshed from it (`$R/LF`, the star's finished file in place of its checkpoint):
   ages4 (the star now a stop; the analogue range unmoved), ash4, metals4 (unchanged), figure 3, build.mjs (section 4 and
   the status page: "five" s 1.5152 ladder stops, was four), the ledger's audit stage (held: all twelve recur), the audit
-  sheet's F02 entry, starcut aged. **evolve4-31c:** the 41 unfinished f02s (11 groups). The reading
+  sheet's F02 entry, starcut aged. **evolve4-31c:** the 41 unfinished f02s (11 groups). **Leg c (run 47788767102, collected 2026-12-07
+  15:15Z):** 31 of 61 f02s ended, none stopped; single-model books excursions up to 1584% (G 10⁻¹⁴ s 1.55), 1169% (G 10⁻¹¹
+  s 1.5152), 776% (G 10⁻¹¹ s 1.55), never a 10-model run. New whole lives against v2: G 10⁻¹¹ s 1.65 / 1.85 +25.3 / +27.9%;
+  G 10⁻¹⁴ s 1.65 +1.9% (v2's late regrowth had lengthened it); G 10⁻¹⁷ s 1.7 1.25–2.5 +1.9 to +4.4%, s 1.55 4.0 / s 1.6 2.5
+  −0.8 / −0.7%, s 1.65 2.5 −6.8%; G 10⁻²⁰ s 1.65 +0.3%. **evolve4-31d:** the 30 unfinished. The reading
   draft, status page and hub carry the notice; the audit sheet's "audit of 2026-12-03" section tracks each finding.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
