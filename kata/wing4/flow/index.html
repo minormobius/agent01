@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="theme-color" content="#07080c" />
 <meta name="description" content="The computed flow round a wing in four dimensions, seen in three-dimensional slices: streamlines over the wing, the pressure on its skin, and the ring its wake leaves across the stream." />
 <title>WING⁴ flow — kata.mino.mobi</title>
@@ -24,13 +24,22 @@ p { line-height: 1.6; color: #c9c3b8; max-width: 760px; } p b { color: var(--tex
 svg { width: 100%; height: auto; display: block; border: 1px solid var(--border); border-radius: 10px; background: #0b0d13; }
 table { border-collapse: collapse; font: 13px var(--mono); margin: 8px 0; } td, th { padding: 4px 14px 4px 0; text-align: left; color: #c9c3b8; } th { color: var(--dim); font-weight: 600; } td.bar { width: 260px; } td.bar i { display: inline-block; height: 10px; background: var(--rose); border-radius: 2px; vertical-align: middle; }
 .note { border-left: 3px solid var(--gold); padding: 2px 0 2px 12px; color: var(--dim); font-size: 14px; }
-#stage { position: relative; }
-#view { width: 100%; height: min(72vh, 680px); display: block; border: 1px solid var(--border); border-radius: 10px; background: #0b0d13; touch-action: none; cursor: grab; }
+/* the object on a stage that stays put (the top two thirds of a phone; the left of a wide screen); everything else scrolls in the panel */
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { display: grid; grid-template-columns: 1fr min(420px, 40vw); grid-template-rows: 100%; height: 100dvh; }
+@media (orientation: portrait) { body { grid-template-columns: 100%; grid-template-rows: 66% 34%; } }
+#stage { position: relative; overflow: hidden; min-width: 0; min-height: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #0b0d13; touch-action: none; cursor: grab; }
+#bar { position: absolute; left: 0; right: 0; top: 0; border-bottom: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; white-space: nowrap; padding: calc(8px + env(safe-area-inset-top)) 12px 8px; background: linear-gradient(rgba(7, 8, 12, 0.85), rgba(7, 8, 12, 0)); pointer-events: none; } #bar a { pointer-events: auto; }
+#here { position: absolute; left: 12px; right: 12px; top: calc(38px + env(safe-area-inset-top)); font: 11px/1.5 var(--mono); color: var(--dim); pointer-events: none; text-shadow: 0 0 6px #07080c; } #here b { color: var(--text); font-weight: 600; }
+#panel { background: var(--panel); border-left: 1px solid var(--border); overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 12px 14px calc(30px + env(safe-area-inset-bottom)); min-height: 0; }
+@media (orientation: portrait) { #panel { border-left: 0; border-top: 1px solid var(--border); } }
+#panel p { font-size: 14px; } #panel h2 { margin-top: 18px; }
 .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font: 12px var(--mono); color: var(--dim); margin: 8px 0; } .legend i { display: block; width: 180px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, rgb(41,143,255), rgb(214,209,199), rgb(255,84,61)); }
 #gone { color: var(--gold); } .read { font: 12px var(--mono); color: var(--dim); margin: 4px 0; } .read b { color: var(--text); font-weight: 600; }
 button { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; font: 600 12px var(--mono); padding: 6px 10px; cursor: pointer; touch-action: manipulation; }
 /* CAD⁴'s pad and lever */
-.pad { position: absolute; left: 14px; bottom: 16px; width: 96px; height: 96px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.28); background: rgba(7, 8, 12, 0.35); touch-action: none; cursor: grab; }
+.pad { position: absolute; left: 14px; bottom: calc(16px + env(safe-area-inset-bottom) * 0); width: 96px; height: 96px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.28); background: rgba(7, 8, 12, 0.35); touch-action: none; cursor: grab; }
 .pad.live, .lever.live { border-color: rgba(255, 210, 122, 0.75); }
 #twistKnob { position: absolute; left: 50%; top: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; background: rgba(255, 255, 255, 0.35); pointer-events: none; }
 .pad span { position: absolute; left: -10px; right: -10px; top: -17px; text-align: center; font: 10px var(--mono); color: var(--dim); pointer-events: none; }
@@ -41,28 +50,30 @@ button { background: var(--panel); color: var(--text); border: 1px solid var(--b
 </style>
 </head>
 <body>
-<div id="bar"><b>WING⁴ · FLOW</b><a href="../">the law</a><a href="../../">kata</a><a href="../../papers/w2/paper.html">the write-up</a><a href="../README.md">notes</a></div>
-<main>
-  <p class="note" id="status">Loading a computed flow (4 MB)…</p>
+<div id="stage">
+  <canvas id="view" aria-label="Your three-dimensional slice of the four-dimensional flow"></canvas>
+  <div id="bar"><b>WING⁴ · FLOW</b><a href="../">the law</a><a href="../../">kata</a><a href="../../papers/w2/paper.html">the write-up</a><a href="../README.md">notes</a></div>
+  <div id="here"><b id="slice"></b><br /><span id="stream"></span> <span id="gone"></span></div>
+  <div id="twist" class="pad" aria-label="twist your slice into the direction you cannot see"><div id="twistKnob"></div><span>twist the slice</span></div>
+  <div id="ana" class="lever" aria-label="move your slice ana and kata"><div id="anaKnob"></div><b>ana</b><i>kata</i></div>
+</div>
+<div id="panel">
   <div class="ctl">
-    <button type="button" id="presetAlong">⊞ along the stream (x, y, z)</button>
-    <button type="button" id="presetAcross">⊞ across the stream (y, z, w)</button>
+    <button type="button" id="presetAlong">⊞ along the stream</button>
+    <button type="button" id="presetAcross">⊞ across the stream</button>
+  </div>
+  <div class="ctl">
     <label><input type="checkbox" id="lines" checked /> flow lines</label>
     <label><input type="checkbox" id="skin" checked /> pressure on the wing</label>
     <label><input type="checkbox" id="sheet" /> pressure on a plane</label>
     <label><input type="checkbox" id="spin" /> turn</label>
   </div>
-  <div id="stage">
-    <canvas id="view" aria-label="Your three-dimensional slice of the four-dimensional flow"></canvas>
-    <div id="twist" class="pad" aria-label="twist your slice into the direction you cannot see"><div id="twistKnob"></div><span>twist the slice</span></div>
-    <div id="ana" class="lever" aria-label="move your slice ana and kata"><div id="anaKnob"></div><b>ana</b><i>kata</i></div>
-  </div>
-  <div class="read"><b id="slice"></b></div>
-  <div class="read"><span id="stream"></span> · <span id="res"></span> <span id="gone"></span></div>
   <div class="legend"><span>suction</span><i></i><span>pressure</span><span>saturates at a pressure coefficient of ±0.6</span></div>
+  <div class="read" id="res"></div>
+  <p class="note" id="status">Loading a computed flow (4 MB)…</p>
 
   <h2>Handling it <em>the same tools as CAD⁴</em></h2>
-  <p>You are looking at a three-dimensional slice of a four-dimensional flow. <b>Drag</b> to look round it. <b>Two fingers</b> drag to pan and pinch to zoom (with a mouse: the wheel zooms, shift-drag or the right button pans). The <b>lever</b> moves the slice ana and kata, along the one direction you cannot see. The <b>pad</b> twists the slice into that direction, so you can turn continuously from one view to another; the line under the picture says which direction is hidden. Arrow keys twist, Q and E move.</p>
+  <p>You are looking at a three-dimensional slice of a four-dimensional flow. <b>Drag</b> to look round it. <b>Two fingers</b> drag to pan and pinch to zoom (with a mouse: the wheel zooms, shift-drag or the right button pans). The <b>lever</b> moves the slice ana and kata, along the one direction you cannot see. The <b>pad</b> twists the slice into that direction, so you can turn continuously from one view to another; the line at the top of the picture says which direction is hidden. Arrow keys twist, Q and E move.</p>
   <p><b>The lines refit to the window.</b> Zoom in and they are redrawn closer together and in finer steps for the region you are looking at, down to the resolution of the computed field (about 0.03 chords at the section). Zoom in at the leading edge, or at the rim.</p>
 
   <h2>What the lines are</h2>
@@ -73,7 +84,7 @@ button { background: var(--panel); color: var(--text); border: 1px solid var(--b
 
   <h2>Where it comes from</h2>
   <p>One steady solution of the Navier–Stokes equations for the whole round wing, by finite elements on about 140 thousand tetrahedra, run on GitHub's runners (<code>disc4.py</code>, run <code>disc-1</code>; sampled by <code>field4.py</code> onto a grid, between whose points the page interpolates). The flow is unchanged by rotation in the span plane, which is what lets three coordinates hold a four-dimensional field, and is also an assumption: nobody has checked that this steady flow is stable to disturbances without that symmetry. The solver agrees with a separate plane computation of the section to about 1% (<a href="../../papers/w2/paper.html">the write-up</a>, section 6). Not audited.</p>
-</main>
+</div>
 <script type="module" src="../js/flow.js"></script>
 </body>
 </html>
