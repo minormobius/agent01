@@ -1,0 +1,12 @@
+{
+ "group": "ev31h-03",
+ "status": [
+  {
+   "cmd": "node four/atom/tools/evolve.mjs four 1e-14 1.55 0.4964746464 grav=1 tag=f02s",
+   "code": null,
+   "signal": "SIGTERM",
+   "cut": true,
+   "seconds": 19800
+  }
+ ]
+}
