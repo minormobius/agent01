@@ -801,7 +801,12 @@ for games, and this is a modelling programme with publications to come. The game
   on the audited gas: f02s runs to exhaustion at 1.681 Gyr** (v2's stop at 1.061). New whole lives against v2: G 10⁻¹¹
   s 1.6 +7.1%, G 10⁻¹⁷ s 1.65 0.90 / 1.25 / 1.6 +7.2 / +12.2 / +6.2%, s 1.6 0.92–2.0 and G 10⁻²⁰ s 1.6 −0.1 to −0.7%.
   The s 1.5152 analogues are at v2's stop points (G 10⁻¹⁴ Xc 0.374, v2 0.3725; G 10⁻¹⁷ 0.78 at 0.371, where Ledoux stopped)
-  and crawl (~100 models a leg). **evolve4-31e:** the 21 unfinished. The reading
+  and crawl (~100 models a leg). **evolve4-31e:** the 21 unfinished. **Leg e (run 47919116168, collected 2026-12-08 03:05Z):** 45 of
+  61 f02s ended, none stopped. **Group ev31e-00 lost its runner at 78 min** ("lost communication with the server", as
+  ev30-06 did; its log is gone), so its four s 1.5152 stars (G 10⁻¹¹ 0.437, G 10⁻¹⁴ 0.487, G 10⁻¹⁷ 1.0 / 1.25) got nothing this
+  leg and resume from their earlier checkpoints. New whole lives against v2: G 10⁻¹⁴ s 1.6 +2.8%; G 10⁻¹⁷ s 1.55 1.25, s 1.6
+  / 1.65 4.0 −0.6 / −1.0 / −1.1%; G 10⁻²⁰ s 1.5152 to the 200 Gyr limit at Xc 0.291 (v2 0.294). **evolve4-31f:** the 16
+  unfinished, dealt one heavy s 1.5152 star a group (4 groups). The reading
   draft, status page and hub carry the notice; the audit sheet's "audit of 2026-12-03" section tracks each finding.
   **Side calculations after the audit (2026-12-08, sandbox, not in the paper).** (1) **The α scan** (PI: "yes scan it"): the
   electric force ×f enters the barrier only as Z₁Z₂e², so heavy's ignition (`nuclei.mjs heavy`: each ash element with
