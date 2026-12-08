@@ -806,7 +806,13 @@ for games, and this is a modelling programme with publications to come. The game
   ev30-06 did; its log is gone), so its four s 1.5152 stars (G 10⁻¹¹ 0.437, G 10⁻¹⁴ 0.487, G 10⁻¹⁷ 1.0 / 1.25) got nothing this
   leg and resume from their earlier checkpoints. New whole lives against v2: G 10⁻¹⁴ s 1.6 +2.8%; G 10⁻¹⁷ s 1.55 1.25, s 1.6
   / 1.65 4.0 −0.6 / −1.0 / −1.1%; G 10⁻²⁰ s 1.5152 to the 200 Gyr limit at Xc 0.291 (v2 0.294). **evolve4-31f:** the 16
-  unfinished, dealt one heavy s 1.5152 star a group (4 groups). The reading
+  unfinished, dealt one heavy s 1.5152 star a group (4 groups). **Leg f (run 47975570885, collected 2026-12-08 09:00Z):** all 4 groups ran;
+  53 of 61 f02s settled. **Three of v2's stops recur:** G 10⁻¹¹ s 1.5152 "no solution past Xc 0.3115" (v2 0.3126; age to the stop
+  −1.5%), G 10⁻¹⁴ s 1.5152 at Xc 0.3738 (v2 0.3725; −4.9%), and G 10⁻²⁰ s 1.55, whose checkpoint (Xc 0.044, 80.61 Gyr; v2
+  stopped at 0.047) no longer re-solves (the command errors after ~2 min, two legs running): `skip=` from here on. New whole
+  lives against v2, all near our strength: G 10⁻¹⁷ s 1.5152 2.0 / 2.5, s 1.55 0.97 / 2.0 / 2.5, s 1.6 1.25 −0.5 to −1.1%.
+  **evolve4-31g:** the last 7 (G 10⁻¹⁷ s 1.5152 0.78 / 1.0 / 1.25 / 1.6 at Xc 0.24 / 0.24 / 0.19 / 0.02, s 1.55 1.6 at 0.006,
+  G 10⁻¹¹ / 10⁻¹⁴ s 1.55 at 0.070 / 0.157), 4 groups. The reading
   draft, status page and hub carry the notice; the audit sheet's "audit of 2026-12-03" section tracks each finding.
   **Side calculations after the audit (2026-12-08, sandbox, not in the paper).** (1) **The α scan** (PI: "yes scan it"): the
   electric force ×f enters the barrier only as Z₁Z₂e², so heavy's ignition (`nuclei.mjs heavy`: each ash element with

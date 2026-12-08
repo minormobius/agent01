@@ -1,42 +1,33 @@
 {
- "run": "evolve4-31f",
- "why": "F02 (Astra audit): leg f of the Schwarzschild column on the audited gas (tag f02s), the unfinished of evolve4-31e (ev31e-00 lost its runner at 78 min; its four s1.5152 stars resume from their earlier checkpoints, spread one a group).",
+ "run": "evolve4-31g",
+ "why": "F02 (Astra audit): leg g of the Schwarzschild column on the audited gas (tag f02s), the unfinished of evolve4-31f; G 1e-20 s1.55 skipped (its checkpoint no longer re-solves: a stop at Xc 0.044, as v2's 0.047).",
  "minutes": 330,
  "groups": [
   {
-   "name": "ev31f-00",
+   "name": "ev31g-00",
    "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-11 1.5152 0.43739558 grav=1 tag=f02s",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1.6 grav=1 tag=f02s",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.55 2 grav=1 tag=f02s",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1 grav=1 tag=f02s",
+    "node four/atom/tools/evolve.mjs four 1e-11 1.55 0.3454988376 grav=1 tag=f02s"
+   ]
+  },
+  {
+   "name": "ev31g-01",
+   "cmds": [
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1.25 grav=1 tag=f02s",
     "node four/atom/tools/evolve.mjs four 1e-14 1.55 0.4964746464 grav=1 tag=f02s"
    ]
   },
   {
-   "name": "ev31f-01",
+   "name": "ev31g-02",
    "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-14 1.5152 0.4869932197 grav=1 tag=f02s",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 2 grav=1 tag=f02s",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.55 2.5 grav=1 tag=f02s",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1.6 grav=1 tag=f02s",
     "node four/atom/tools/evolve.mjs four 1e-17 1.5152 0.7811811944 grav=1 tag=f02s"
    ]
   },
   {
-   "name": "ev31f-02",
+   "name": "ev31g-03",
    "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1 grav=1 tag=f02s",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 2.5 grav=1 tag=f02s",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.6 1.25 grav=1 tag=f02s",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.55 0.974202789 grav=1 tag=f02s"
-   ]
-  },
-  {
-   "name": "ev31f-03",
-   "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1.25 grav=1 tag=f02s",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.55 1.6 grav=1 tag=f02s",
-    "node four/atom/tools/evolve.mjs four 1e-11 1.55 0.3454988376 grav=1 tag=f02s",
-    "node four/atom/tools/evolve.mjs four 1e-20 1.55 2.279535952 grav=1 tag=f02s"
+    "node four/atom/tools/evolve.mjs four 1e-17 1.55 1.6 grav=1 tag=f02s"
    ]
   }
  ]
