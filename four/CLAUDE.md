@@ -803,6 +803,25 @@ for games, and this is a modelling programme with publications to come. The game
   The s 1.5152 analogues are at v2's stop points (G 10⁻¹⁴ Xc 0.374, v2 0.3725; G 10⁻¹⁷ 0.78 at 0.371, where Ledoux stopped)
   and crawl (~100 models a leg). **evolve4-31e:** the 21 unfinished. The reading
   draft, status page and hub carry the notice; the audit sheet's "audit of 2026-12-03" section tracks each finding.
+  **Side calculations after the audit (2026-12-08, sandbox, not in the paper).** (1) **The α scan** (PI: "yes scan it"): the
+  electric force ×f enters the barrier only as Z₁Z₂e², so heavy's ignition (`nuclei.mjs heavy`: each ash element with
+  itself, barrier-only, at our O + O pace at 2 GK, 4D geometry) at Z₁ → fZ₁; the ceiling (`burning.js maxCoreT`, the hottest
+  a hydrostatic core below M_Ch gets: 0.88 / 1.14 / 1.28 / 1.42 GK at μ_i 8 / 16 / 24 / 40 at 0.9999 M_Ch, G-free) has no α.
+  Ignition GK at f = 1 / 0.8 / 0.6 / 0.5 / 0.4: element 6 1.10 / 0.80 / 0.52 / 0.40 / 0.28, 7 (darbon) 1.81 / 1.33 / 0.89 /
+  0.69 / 0.50, 8 2.62 / 1.95 / 1.32 / 1.02 / 0.75, 9 3.65 / 2.75 / 1.89 / 1.48 / 1.09, 10 (pxygen) 4.77 / 3.61 / 2.51 / 1.98
+  / 1.47, 12 7.45 / 5.72 / 4.04 / 3.23 / 2.44, 14 10.6 / 8.2 / 5.9 / 4.7 / 3.6 (≈ f^1.2–1.3, not f²: the target rate is held).
+  Lit below M_Ch today: elements 4–6 (cores ≥ 0.59 / 0.89 / 0.99 M_Ch); darbon from f ≈ 0.7, element 8 from 0.5, element 9
+  from 0.4; pxygen-20 needs f ≈ 0.33, element 14 ≈ 0.15–0.2. So the s ≤ 1.55 ash (elements 9–14) lights only at a third of
+  our α or less; the s 1.65–1.7 ash (elements 6–8, darbon leading) from 0.5–0.7. Whether a lit core runs away is not
+  computed. The trusted drop (MN s 1.5152 b 1.4) with a_c ×f: f = 1 reproduces A 274 (stable charge 120), the stable line's
+  most bound A 387 (43.0 MeV/n), fission from Z 243; at 0.7 / 0.5 / 0.4 the N = Z peak is A 392 / 549 / 686 (stable charge
+  173 / 244 / 307), fission from Z 339 / 465 / 574. Not touched: the strong window, p + p, the first minutes, opacity, the
+  star model (each moves with α). (2) **Abundances with no explosions** (the F01 floor): `yields4.mjs` with every core that
+  reaches M_Ch kept whole (envelope + w of the core's ash back, as a dead star), on the f02 Ledoux tracks, middle choice
+  (α 2.35, g 1.25, w 3%, 10 Gyr): p 0.0020 (s 1.5152), 0.0022 (1.55), 0.0017 (1.6), 0.0015 (1.65), 2 × 10⁻⁴ (1.7), 10⁻⁵ (1.8),
+  ≈ 10× higher at w 30%; with explosions (f02) 0.074 / 0.078 / 0.034 / 0.029 / 0.003 / 3 × 10⁻⁴ (v3 0.074 / 0.083: F02 barely
+  moves p). The floor's metals are light ash: at s ≤ 1.55 pxygen 19–20%, gluorine 18–20%, oeon 17%, oitrogen 16%, todium
+  14%, nagnesium 8–9%, element 8 2–7%; at 1.65 element 8 40%, darbon 38%, element 6 15%. No band, no rock row.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,
