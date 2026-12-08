@@ -1,33 +1,36 @@
 {
- "run": "evolve4-31g",
- "why": "F02 (Astra audit): leg g of the Schwarzschild column on the audited gas (tag f02s), the unfinished of evolve4-31f; G 1e-20 s1.55 skipped (its checkpoint no longer re-solves: a stop at Xc 0.044, as v2's 0.047).",
+ "run": "evolve4-31h",
+ "why": "Schwarzschild on the audited gas (tag f02s), leg h: the last 5 still burning, all helium-3 stars whose Ledoux tracks stop (G 1e-17 s 1.5152 0.78 / 1.0 / 1.25 at Xc 0.24 / 0.17 / 0.20, G 1e-11 / 1e-14 s 1.55 at 0.090 / 0.066); one star a group. G 1e-20 s 1.55 2.28 is skipped: its checkpoint no longer re-solves (Xc 0.044, as v2).",
  "minutes": 330,
  "groups": [
   {
-   "name": "ev31g-00",
+   "name": "ev31h-00",
    "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1 grav=1 tag=f02s",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1 grav=1 tag=f02s"
+   ]
+  },
+  {
+   "name": "ev31h-01",
+   "cmds": [
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1.25 grav=1 tag=f02s"
+   ]
+  },
+  {
+   "name": "ev31h-02",
+   "cmds": [
     "node four/atom/tools/evolve.mjs four 1e-11 1.55 0.3454988376 grav=1 tag=f02s"
    ]
   },
   {
-   "name": "ev31g-01",
+   "name": "ev31h-03",
    "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1.25 grav=1 tag=f02s",
     "node four/atom/tools/evolve.mjs four 1e-14 1.55 0.4964746464 grav=1 tag=f02s"
    ]
   },
   {
-   "name": "ev31g-02",
+   "name": "ev31h-04",
    "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1.6 grav=1 tag=f02s",
     "node four/atom/tools/evolve.mjs four 1e-17 1.5152 0.7811811944 grav=1 tag=f02s"
-   ]
-  },
-  {
-   "name": "ev31g-03",
-   "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-17 1.55 1.6 grav=1 tag=f02s"
    ]
   }
  ]

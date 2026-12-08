@@ -812,7 +812,12 @@ for games, and this is a modelling programme with publications to come. The game
   stopped at 0.047) no longer re-solves (the command errors after ~2 min, two legs running): `skip=` from here on. New whole
   lives against v2, all near our strength: G 10⁻¹⁷ s 1.5152 2.0 / 2.5, s 1.55 0.97 / 2.0 / 2.5, s 1.6 1.25 −0.5 to −1.1%.
   **evolve4-31g:** the last 7 (G 10⁻¹⁷ s 1.5152 0.78 / 1.0 / 1.25 / 1.6 at Xc 0.24 / 0.24 / 0.19 / 0.02, s 1.55 1.6 at 0.006,
-  G 10⁻¹¹ / 10⁻¹⁴ s 1.55 at 0.070 / 0.157), 4 groups. The reading
+  G 10⁻¹¹ / 10⁻¹⁴ s 1.55 at 0.070 / 0.157), 4 groups. **Leg g (run 48024468721, collected 2026-12-08 14:50Z):** all 4 groups
+  ran; 55 of 61 ended. G 10⁻¹⁷ s 1.5152 1.6 and s 1.55 1.6 finished, −0.7% each against v2. The 5 still burning are all
+  helium-3 stars whose Ledoux tracks stop, so none can enter the bracket's comparison: G 10⁻¹⁷ s 1.5152 1.0 (Xc 0.165, past
+  nothing yet: v2 stopped at 0.055), 0.78 (0.237, crawling: 34 models a leg; v2 stopped at 0.175), 1.25 (Xc wandered
+  0.18 → 0.23 → 0.20; v2 finished), G 10⁻¹¹ s 1.55 (wandering 0.08–0.10; v2 cut at 0.087), G 10⁻¹⁴ s 1.55 (0.157 → 0.066).
+  **evolve4-31h:** those 5, one a group. The bracket is rebuilt from f02 / f02s meanwhile (these 5 enter as lower bounds). The reading
   draft, status page and hub carry the notice; the audit sheet's "audit of 2026-12-03" section tracks each finding.
   **Side calculations after the audit (2026-12-08, sandbox, not in the paper).** (1) **The α scan** (PI: "yes scan it"): the
   electric force ×f enters the barrier only as Z₁Z₂e², so heavy's ignition (`nuclei.mjs heavy`: each ash element with
