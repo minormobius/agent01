@@ -139,7 +139,8 @@ for (const P of papers) {
       });
       const isEntry = doc.path === V.source.entry;
       const body = cleanBody(o.html, V, inlineMd(V.statusNote || "")).replace(/<img src=/g, '<img loading="lazy" src=');
-      const main = paperHtml({ paper: P.rec, v, handle: HANDLE, rkey: P.rkey, refs: P.refs, doc, body, toc: tocOf(o), inlineMd, fileHref, recordLinks, provenance, templateHref: `${base}/review.json` });
+      const main = paperHtml({ paper: P.rec, v, handle: HANDLE, rkey: P.rkey, refs: P.refs, doc, body, toc: tocOf(o), inlineMd, fileHref, recordLinks, provenance, templateHref: `${base}/review.json`,
+        printHref: `${isEntry ? `${base}/` : docHref(base, V, doc)}rxiv.pdf` });
       const pdf = pdfOf(V);
       const title = isEntry ? plain(V.title) : `${doc.title || doc.path} · ${plain(V.title)}`;
       const canonical = isEntry ? `${base}/` : docHref(base, V, doc);
@@ -217,7 +218,7 @@ llm.push(`# rxiv
 
 > Papers as AT Protocol records. A paper's source (Pandoc Markdown or LaTeX, with TeX math and citations) is a \`${NS}.version\` record in its authors' own repository, and every figure, data file and long document is a blob beside it, named by its content address (CID). rxiv.mino.mobi is one reader of those records.
 
-Every paper page on this site is static HTML with the whole paper in it: no JavaScript is needed to read it. Math is MathML, with the original TeX in each formula's \`<annotation encoding="application/x-tex">\`. The plainest way in is the source itself, linked below as text exactly as the record holds it. In a browser, the page then refetches everything from the author's repository and checks every blob against its CID.
+Every paper page on this site is static HTML with the whole paper in it, and has a PDF of itself beside it (\`rxiv.pdf\`): no JavaScript is needed to read it. Math is MathML, with the original TeX in each formula's \`<annotation encoding="application/x-tex">\`. The plainest way in is the source itself, linked below as text exactly as the record holds it. In a browser, the page then refetches everything from the author's repository and checks every blob against its CID.
 
 ## Papers
 `);
@@ -228,7 +229,7 @@ for (const P of papers) {
   const extra = readableDocs(V).filter((d) => d !== entry);
   llm.push(`- [${plain(V.title)}](${ORIGIN}${base}/): ${P.rec.value.summary || clip(V.abstract || "")}
   - by ${V.authors.map((a) => a.name + (a.kind === "agent" ? " (AI agent)" : "")).join(", ")}; ${V.status}, version ${V.version}, ${date(V.createdAt)}
-  - source: [${entry.path}](${fileHref(entry)}) (${V.source.format})${V.source.bibliography ? ` · references: [${V.source.bibliography}](${fileHref(V.source.files.find((f) => f.path === V.source.bibliography))})` : ""}${pdf ? ` · [PDF](${fileHref(pdf)})` : ""} · [every file](${ORIGIN}${base}/source/)
+  - source: [${entry.path}](${fileHref(entry)}) (${V.source.format})${V.source.bibliography ? ` · references: [${V.source.bibliography}](${fileHref(V.source.files.find((f) => f.path === V.source.bibliography))})` : ""} · [PDF](${ORIGIN}${base}/rxiv.pdf)${pdf ? ` · [the authors' PDF](${fileHref(pdf)})` : ""} · [every file](${ORIGIN}${base}/source/)
 ${extra.length ? `  - also: ${extra.map((d) => `[${d.title || d.path}](${ORIGIN}${docHref(base, V, d)}) ([source](${fileHref(d)}))`).join(" · ")}\n` : ""}  - to review it: [review.json](${ORIGIN}${base}/review.json), this version's review record ready to fill in
   - record: \`${v.uri}\` (cid \`${v.cid}\`), [as JSON](${getRecordUrl(PDS, DID, `${NS}.version`, v.uri.split("/").pop())})${V.code ? `\n  - code: ${V.code.commit && /github\.com/.test(V.code.repo) ? `${V.code.repo}/tree/${V.code.commit}/${V.code.path || ""}` : V.code.repo}${V.code.reproduce ? `; rebuild with \`${V.code.reproduce}\`` : ""}` : ""}`);
 }
@@ -267,7 +268,8 @@ ${LEX.map((l) => `- [${NS}.${l}](${ORIGIN}/lexicons/${NS}.${l}.json)`).join("\n"
 put("llms.txt", llm.join("\n"));
 
 /* ─────────── write, or check ─────────── */
-const owned = (p) => p.startsWith(`${HANDLE}/`);
+// rxiv.pdf beside a page is tools/print.mjs's (made at deploy, gitignored), not this script's
+const owned = (p) => p.startsWith(`${HANDLE}/`) && !p.endsWith("/rxiv.pdf");
 const onDisk = [];
 const walk = (d) => { for (const n of readdirSync(join(SITE_DIR, d))) { const p = d ? `${d}/${n}` : n; statSync(join(SITE_DIR, p)).isDirectory() ? walk(p) : onDisk.push(p); } };
 if (existsSync(join(SITE_DIR, HANDLE))) walk(HANDLE);

@@ -15,7 +15,7 @@
 
 import temml from "../vendor/temml/temml.mjs";
 import { render, esc, plain } from "./pandoc.js";
-import { card, homeHtml, authorHtml, paperHtml, cleanBody, tocOf, linkRewriter, readableDocs, getRecordUrl, reviewHtml, reviewsSummary, placedNotes, normalizeWithMap, locate, isTexOnly, texMatches, MATH, listHtml, VERDICT } from "./page.js";
+import { card, homeHtml, authorHtml, paperHtml, cleanBody, tocOf, linkRewriter, readableDocs, getRecordUrl, docHref, reviewHtml, reviewsSummary, placedNotes, normalizeWithMap, locate, isTexOnly, texMatches, MATH, listHtml, VERDICT } from "./page.js";
 import { makeCiter, normalize } from "./cite.js";
 import { latexToMarkdown, parseBib } from "./latex.js";
 import { NS, identify, getRecord, listRecords, getBlob, backlinks, mirrorIndex, mirrorDir, parseUri, getList } from "./net.js";
@@ -66,7 +66,7 @@ document.addEventListener("click", (e) => {
   const a = e.target.closest("a");
   if (!a || a.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey || a.hasAttribute("download")) return;
   const u = new URL(a.href, location.href);
-  if (u.origin !== location.origin || /\/source\/|\.(txt|xml|md|tex|bib|json)$/.test(u.pathname) || u.pathname.startsWith("/spec") || u.pathname.startsWith("/mirror") || u.pathname.startsWith("/lexicons")) return;
+  if (u.origin !== location.origin || /\/source\/|\.(txt|xml|md|tex|bib|json|pdf|csv)$/.test(u.pathname) || u.pathname.startsWith("/spec") || u.pathname.startsWith("/mirror") || u.pathname.startsWith("/lexicons")) return;
   if (u.pathname === location.pathname && u.search === location.search && u.hash) return; // an anchor in this page
   e.preventDefault();
   history.pushState(null, "", u.pathname + u.search + u.hash);
@@ -197,6 +197,8 @@ async function paperView(actor, rkey, n = null, versionRec = null, docFromPath =
   await Promise.all([...imgPaths].filter((p) => byPath.has(p)).map(async (p) => urls.set(p, await objectUrl(byPath.get(p)).catch(() => ""))));
 
   const fileHref = (f) => `${base}/?file=${encodeURIComponent(f.path)}`;
+  const mi = await mirrorIndex();
+  const ours = mi.repo === id.did && mi.handle === handle && (v.from === "mirror" || v.mirrorCid === v.cid); // a version this site baked
   const out = render(src, {
     math, href: linkRewriter(base, V, fileHref), src: (p) => urls.get(p) || p,
     isKey: citer.isKey, cite: citer.cite, bibliography: style === "label" ? () => citer.bibliography(refList.map((r) => r.id)) : citer.bibliography,
@@ -209,10 +211,13 @@ async function paperView(actor, rkey, n = null, versionRec = null, docFromPath =
     ? `<a target="_blank" rel="noopener" href="${esc(getRecordUrl(id.pds, id.did, `${NS}.version`, parseUri(v.uri).rkey))}">the record, as JSON</a>`
     : `<a target="_blank" href="/mirror/${esc(mirrorDir(id.did))}/${NS}.version/${esc(parseUri(v.uri).rkey)}.json">the record, as JSON (mirror)</a>`;
   draw(paperHtml({
-    paper, v, handle, rkey, refs, doc, inlineMd, fileHref, recordLinks, pinned, templateHref: null,
+    paper, v, handle, rkey, refs, doc, inlineMd, fileHref, recordLinks, pinned,
+    // the papers this site bakes have their print and their review template beside the static page (tools/print.mjs)
+    ...(ours ? { templateHref: `${base}/review.json`, printHref: `${docHref(base, V, doc)}rxiv.pdf` } : {}),
     body: cleanBody(out.html, V, inlineMd(V.statusNote || "")), toc: tocOf(out), provenance: fromNote,
   }));
   const body = $("#body");
+  main.querySelector("[data-print]")?.addEventListener("click", () => print());
 
   // figures a browser cannot draw in an <img>: a PDF is drawn with pdf.js (loaded only for a paper that has one,
   // eval off), and EPS becomes a link to the file

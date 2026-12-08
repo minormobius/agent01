@@ -20,7 +20,7 @@ The design and every field: [`spec/SPEC.md`](spec/SPEC.md) (served at `/spec/`).
 | Endpoint | `rxiv.mino.mobi` (plain route, no custom-domain slot) |
 | Worker | `rxiv`, assets only, `not_found_handling: single-page-application` |
 | Owning branch | `claude/hopeful-carson-z6wo62` |
-| Deploy | `.github/workflows/deploy-rxiv.yml`: selftest, `route-dns.mjs --apply`, `wrangler deploy`, then the host must serve `/` and `/mirror/index.json` and must **not** serve `/tools/` |
+| Deploy | `.github/workflows/deploy-rxiv.yml`: selftest, `tools/print.mjs` (Playwright, Chromium), `route-dns.mjs --apply`, `wrangler deploy`, then the host must serve `/` and `/mirror/index.json` and must **not** serve `/tools/` |
 | Publish | `.github/workflows/rxiv-publish.yml`, by hand, dry run unless `apply`. **Danger zone**: writes public records |
 | Tangled | `.github/workflows/mirror-rxiv-tangled.yml` → `morphyxmino.bsky.social/rxiv` (MIT; skipped with a notice until the repo exists) |
 | Bindings, secrets | none for the site. Publishing signs in as **minomobi.com** with `BLUESKY_BOT_HANDLE` / `BLUESKY_BOT_APP_PASSWORD` (the bsky-bot's secrets), passed to `publish.mjs` as `RXIV_HANDLE` / `RXIV_APP_PASSWORD` |
@@ -44,6 +44,7 @@ The design and every field: [`spec/SPEC.md`](spec/SPEC.md) (served at `/spec/`).
 | `tools/papers.json` | the papers this repo carries: slug, series, links, thumbnail, and one entry per version (status, date, the code commit) |
 | `tools/adapters.mjs` | turns each paper's directory (`four/papers/p1/v1`, `kata/papers/r1`, `kata/papers/w1`) into a source tree; the conversion rules for each are commented there |
 | `tools/prerender.mjs` | **the static site** from `mirror/`: `index.html`, `<handle>/` (the author, each paper, each version, `doc/<path>/` for supplements and reviews, `source/<path>` for every text file as the record holds it, `review.json`, a review of the version ready to fill in), `spec/index.html`, `robots.txt`, `sitemap.xml`, `llms.txt`. Owns everything under `<handle>/`. Figures are `<img>`s on the PDS's `getBlob`, not copies |
+| `tools/print.mjs` | rxiv's own PDF of every version and document page, `rxiv.pdf` beside its `index.html`: the static page printed by headless Chromium, JS off, by the print rules in `css/rxiv.css` (the same a browser's "Save as PDF" uses on any paper, which is what the reader offers for papers it did not bake). **Run at deploy, gitignored**: Chromium stamps the time, so a PDF is not reproducible and could never be pinned by CID; it is the reader's rendering, never a file of the version. An author's own PDF stays a `rendering` file of the version, linked as "the authors' PDF" |
 | `tools/publish.mjs` | puts the mirror to the PDS; see below |
 | `tools/serve.mjs` | local server with SPA fallback, `:8787` |
 | `test/fixtures/review.json` | a review of charge-law-4d v1 marked as a fixture: the selftest validates it and checks its quotations; use it with mocked Constellation and PDS answers to see the reader draw a review. Never publish it |

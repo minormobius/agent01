@@ -24,6 +24,13 @@ jobs:
       # checked before anything ships.
       - name: Selftest
         run: node test/rxiv.selftest.mjs
+      # rxiv's own PDF of every static paper page (rxiv.pdf beside it), printed by headless Chromium from the
+      # page itself. Not committed: a Chromium PDF stamps the time, so it is built here, every deploy.
+      - name: Print the papers
+        run: |
+          npm install --no-save --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+          node tools/print.mjs
       - name: Install wrangler
         run: npm install --no-save wrangler
       # rxiv.mino.mobi is a plain route (no custom-domain slot), and a route makes no DNS.
@@ -53,6 +60,7 @@ jobs:
               curl -fsS https://rxiv.mino.mobi/llms.txt | grep -q '^# rxiv' || { echo "✗ llms.txt is not served"; exit 1; }
               curl -fsS https://rxiv.mino.mobi/robots.txt | grep -q '^Sitemap:' || { echo "✗ robots.txt is not served"; exit 1; }
               curl -fsS https://rxiv.mino.mobi/minomobi.com/charge-law-4d/ | grep -q 'citation_title' || { echo "✗ the static paper pages are not served"; exit 1; }
+              curl -fsSI https://rxiv.mino.mobi/minomobi.com/charge-law-4d/v1/rxiv.pdf | grep -qi 'content-type: application/pdf' || { echo "✗ the papers' PDFs are not served"; exit 1; }
               exit 0
             fi
             echo "  attempt $attempt: not yet, sleeping…"; sleep 8

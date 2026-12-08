@@ -244,7 +244,9 @@ A reader should not need the reader. For the papers it carries, this site bakes 
 (`rxiv/tools/prerender.mjs`): each version whole as HTML (math as MathML, its TeX kept in an
 `<annotation encoding="application/x-tex">`), with `citation_*` meta and schema.org JSON-LD; every text file of the
 version under `/<handle>/<slug>/v<n>/source/<path>`, exactly as the record holds it; and `robots.txt`, `sitemap.xml`
-and [`llms.txt`](https://rxiv.mino.mobi/llms.txt). A browser then redraws the page from the network. Any other
+and [`llms.txt`](https://rxiv.mino.mobi/llms.txt). Each page also has a PDF of itself beside it (`rxiv.pdf`), printed
+by headless Chromium from the static page; it is the reader's rendering, not part of the record, since a published
+version never changes and a printed PDF is not byte-reproducible. A browser then redraws the page from the network. Any other
 author's paper is one `getRecord` away, which needs no reader at all.
 
 ## Prior art, and what was taken from it

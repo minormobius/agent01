@@ -107,7 +107,10 @@ export function paperHtml(o) {
   }).join(" ");
   const tabs = docs.length > 1 ? `<nav class="tabs">${docs.map((d) => `<a class="${d === doc ? "on" : ""}" href="${esc(docHref(base, V, d))}">${esc(d.path === V.source.entry ? "Paper" : d.title || d.path)}</a>`).join("")}</nav>` : "";
   // the plain ways in: the text this page was rendered from, the authors' PDF, the record itself
-  const get = `<p class="get small">Read it as <a href="${esc(fileHref(doc))}" type="${esc(doc.mimeType)}">source text (${esc(doc.path)})</a>${doc !== entry ? ` · <a href="${esc(fileHref(entry))}">the paper's source (${esc(entry.path)})</a>` : ""}${pdf ? ` · <a href="${esc(fileHref(pdf))}" type="application/pdf">PDF</a>` : ""} · ${o.recordLinks}</p>`;
+  // rxiv's own print of this page (tools/print.mjs, for the papers this site bakes), or else the browser's
+  const print = o.printHref ? `<a href="${esc(o.printHref)}" type="application/pdf">PDF</a>` : `<button type="button" class="linkish" data-print>print or save as PDF</button>`;
+  const get = `<p class="get small">Read it as <a href="${esc(fileHref(doc))}" type="${esc(doc.mimeType)}">source text (${esc(doc.path)})</a>${doc !== entry ? ` · <a href="${esc(fileHref(entry))}">the paper's source (${esc(entry.path)})</a>` : ""} · ${print}${pdf && doc === entry ? ` · <a href="${esc(fileHref(pdf))}" type="application/pdf">the authors' PDF</a>` : ""} · ${o.recordLinks}</p>`;
+  const url = `https://rxiv.mino.mobi${docHref(base, V, doc)}`;
   const code = V.code ? `<div class="meta-block"><h4>Code</h4><a href="${esc(V.code.commit && /github\.com/.test(V.code.repo) ? `${V.code.repo}/tree/${V.code.commit}/${V.code.path || ""}` : V.code.repo)}" target="_blank" rel="noopener">${esc(V.code.repo.replace(/^https?:\/\//, ""))}${V.code.path ? "/" + esc(V.code.path) : ""}</a>${V.code.commit ? `<div class="mono small">@ ${esc(V.code.commit.slice(0, 12))}</div>` : ""}${V.code.reproduce ? `<div class="small">rebuild: <code>${esc(V.code.reproduce)}</code></div>` : ""}</div>` : "";
   const links = V.links?.length ? `<div class="meta-block"><h4>Live</h4>${V.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener" class="ext">${esc(l.title || l.url)}</a>`).join("")}</div>` : "";
   const filesHtml = `<div class="meta-block"><h4>Files <span class="muted">(${files.length})</span></h4><ul class="files">${files.map((f) => `<li><a href="${esc(fileHref(f))}" data-file="${esc(f.path)}">${esc(f.path)}</a> <span class="muted">${esc(ROLE[f.role] || f.role || "")}, ${fmtBytes(f.size ?? (f.blob?.size || 0))}${f.text !== undefined ? ", inline" : ""}</span></li>`).join("")}</ul></div>`;
@@ -123,6 +126,7 @@ export function paperHtml(o) {
         <div class="byline">${authorsHtml}</div>
         ${V.statusNote ? `<p class="status-note">${inlineMd(V.statusNote)}</p>` : ""}
         ${get}
+        <p class="print-only">${esc(url)} · ${esc(v.uri)} · cid ${esc(v.cid)}${doc !== entry ? ` · ${esc(doc.title || doc.path)}` : ""}</p>
         ${o.pinned === false ? `<div class="notice">This version's record has changed since the paper pointed at it (CID ${esc(v.cid.slice(0, 14))}…).</div>` : ""}
         ${tabs}
       </header>

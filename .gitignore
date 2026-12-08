@@ -86,3 +86,4 @@ packages/cad/engine/target/
 # planner harness: raw public datasets (~6 GB), re-fetched by packages/planner/fetch.mjs
 packages/planner/data/raw/
 packages/planner/data/work/
+rxiv/**/rxiv.pdf
