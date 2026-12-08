@@ -74,7 +74,7 @@ ${NOTE}
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${ORIGIN}${esc(path)}">
 <link rel="icon" href="${ICON}">
-<link rel="stylesheet" href="/vendor/temml/Temml-Local.css">
+<link rel="stylesheet" href="/vendor/temml/Temml-Latin-Modern.css">
 <link rel="stylesheet" href="/css/rxiv.css">
 ${head}</head>
 <body>

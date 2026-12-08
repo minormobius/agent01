@@ -39,7 +39,7 @@ The design and every field: [`spec/SPEC.md`](spec/SPEC.md) (served at `/spec/`).
 | `js/cite.js` | references (CSL-JSON or `text`) in author-year, numeric, label styles, with `checked` badges |
 | `js/cid.js` | blob CIDs (raw) and record CIDs (DAG-CBOR); proven against live records in `test/fixtures/` |
 | `js/net.js` | handle → DID → PDS; `getRecord`/`listRecords`/`getBlob` network-first with `mirror/` fallback; every blob verified; reviews via Constellation backlinks; `getList` reads a Bluesky list from the public AppView |
-| `vendor/temml/` | Temml 0.14.0 (MIT), TeX → MathML |
+| `vendor/temml/` | Temml 0.14.0 (MIT), TeX → MathML, with its Latin Modern stylesheet and `latinmodernmath.woff2` (Latin Modern Math 1.959, GUST Font License; from temml.org, which is where Temml ships it, not npm). A browser fetches the font only on a page with math. Without it the print falls back to a sans italic on a machine with no math font, as the CI runner has |
 | `mirror/` | **generated** by `tools/pack.mjs`: `index.json`, `<did with : as _>/<collection>/<rkey>.json` (`{uri, cid, value}`, the getRecord shape) and `blobs/<cid>` |
 | `tools/papers.json` | the papers this repo carries: slug, series, links, thumbnail, and one entry per version (status, date, the code commit) |
 | `tools/adapters.mjs` | turns each paper's directory (`four/papers/p1/v1`, `kata/papers/r1`, `kata/papers/w1`) into a source tree; the conversion rules for each are commented there |
