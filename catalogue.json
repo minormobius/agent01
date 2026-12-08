@@ -6027,6 +6027,22 @@
       ]
     },
     {
+      "n": "ana-drive-steer",
+      "u": "https://ana.mino.mobi/drive/ed/steer/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-08",
+      "b": "2026-12-08",
+      "p": "ana",
+      "surface": "ana",
+      "d": "The steering mechanism of a four-dimensional car, drawn part by part. Steering never involves up (every steering motion turns the 3D ground about itself), so seen from up the whole mechanism is a 3D machine: a stick geared to two crossed racks moves a tie plate, each wheel's arm rides in a slot of the plate, and each knuckle turns on a gimbal (an outer pin along ana carrying an inner pin along right, which twists the wheel about its heading on the diagonals) or a constant-velocity joint (which doesn't). The linkage is solved exactly. Push the stick and watch what turns; a polar plot shows the Ackermann error and the twist for every direction of the stick, with scrub drag and steering effort for discs and drums.",
+      "tags": [
+        "math",
+        "game"
+      ]
+    },
+    {
       "n": "hyperball",
       "u": "https://hyperball.mino.mobi/",
       "c": "games",

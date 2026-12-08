@@ -180,7 +180,9 @@ One static site: no build, no worker script, no bindings (worker `ana`, assets o
   [`drive/VEHICLE.md`](drive/VEHICLE.md)). Drums (a disc × a square: the axle is a plate), standing on four contacts
   not in a plane, a heading on a sphere steered by a stick, the turn's axis line and Ackermann about it, the twist
   (holonomy). `ed/js/car4.js` (no DOM) and `ed/js/main.js` (2D canvas: design and drive modes, the sphere of
-  orientation). See [`drive/README.md`](drive/README.md).
+  orientation). **STEER at `/drive/ed/steer/`**: the steering mechanism as a solved linkage seen from up (stick,
+  crossed racks, tie plate, arms in slots, gimbal or CV knuckles), with Ackermann, twist, scrub and effort over every
+  stick direction (`ed/js/steer.js`, no DOM). See [`drive/README.md`](drive/README.md).
 - **WING⁴ at `/wing4/`** (no page yet): ana's part of kata's paper W2 (`kata/papers/w2/PLAN.md` on
   `claude/kata-lean-track`: P2, P6–P9). `js/planform.js` (no DOM) is P2: the broadside added mass M′ of a flat
   planform in 3D, by the hypersingular screen equation in weak form (linear elements on a graded ring mesh, inner
@@ -205,6 +207,7 @@ node ana/fly/test/core4.selftest.mjs                # ~14 s: Kelvin's cell and C
 node ana/fly/test/traffic.selftest.mjs              # ~22 s: roads in the open on 3 axes, one connected city, 5 min of 600 cars (no overlap, on road, lights hold, no gridlock), light cycle, determinism, FLY sees the cars, a route driven on autopilot, full throttle by hand, drivers following the high streets
 node ana/fly/test/law.selftest.mjs                  # <1 s: the vendored W2 law is the recorded copy (and kata's file, where present), its closed forms, glide under 2:1, level-flight speed
 node ana/drive/test/ed.selftest.mjs                 # <1 s: standing, closed turns, the twist (90° exactly), Ackermann on the axis line, the cut, every lesson driven
+node ana/drive/test/steer.selftest.mjs              # ~1 s: the linkage closes, which way wheels turn, CV vs gimbal twist, Ackermann arms by direction, drum vs disc cost
 node ana/drive/test/drive.selftest.mjs              # ~13 s: cut buildings vs buildingAt (30,000 points), world = cityPoint, cut cars vs carAt, 200 s of autopilot square and smooth (each turn a circular arc), the turns, both lanes in view, level ground
 node ana/wing4/test/planform.selftest.mjs           # ~5 s: the edge formula, Lamb's disc from below, the √ jump, ellipses vs E(k), the tabulated square, the data file
 node ana/moonlet/test/moonlet.selftest.mjs           # ~10 s: normal force vs Newton, energy over a hill, crest launches, the friction circle, pedalling vs the force balance, Tsiolkovsky, orbits vs Kepler, the forecast, landings, SAS, the slalom ridden, linking numbers

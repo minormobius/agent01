@@ -87,7 +87,89 @@ of each other need different ones (6.8° and 5.0° off at full lock if all four 
 all lie in one plate, or no axis satisfies them all and some scrub. The octa layout has its fixed wheels round the
 middle, so its pivot plate runs through the middle: front and rear steer against each other, and it turns in 2.6 m.
 
-## 5. The twist
+## 5. The steering mechanism
+
+§4 says what the wheels must do. This section says what makes them do it. The model is `ed/js/steer.js`, the page
+is STEER (`ed/steer/`, ana.mino.mobi/drive/ed/steer/), and the checks are `test/steer.selftest.mjs`.
+
+**Steering never involves up.** Every steering motion is a rotation of the 3D ground, so the whole mechanism lives
+in the ground. Seen from up, a 4D car's steering is a 3D machine, and STEER draws it as one, with ana as the screen's
+vertical.
+
+**The kingpin.**
+- A 3D wheel steers by turning forward toward right. That rotation holds the vertical line still, so a pin (a
+  cylinder bearing) carries it.
+- A 4D wheel must also turn forward toward ana, and any direction between.
+  - Turning toward right holds the (ana, up) plane still. Seen from up, that is a pin along ana.
+  - Turning toward ana holds (right, up) still: a pin along right.
+  - Turning between holds a plane between.
+- No one fixed pin serves every direction. What does is a ball in the 3D ground, stretched along up: a joint that
+  swivels any way within the ground and cannot tip.
+
+**That joint has three ways to turn, and steering wants two.** The third turns the knuckle about its own heading.
+There are two ways to deal with it:
+
+| joint | how it is built | twist |
+|---|---|---|
+| **gimbal** | an outer pin along ana carrying an inner pin along the ring's right, like a camera mount. Two real hinges. | They don't commute, so the knuckle twists about its heading: 2.6° at 17° + 17°. Measured over every direction of the stick at 80% lock on the box car, it is **zero steering straight right, left, ana or kata** and peaks at 5.7° on the diagonals. This is the holonomy of §7, inside the steering. |
+| **constant-velocity** | a ball that swings straight toward the stick, as a CV joint does on a drive shaft. One more mechanism. | Zero, every way. |
+
+A thin disc doesn't care about twist: its patch is nearly a point. A drum does, because a twisted patch lies partly
+across the turn (§6).
+
+**The linkage.**
+- A 3D knuckle has one way to turn, so one tie rod sets it.
+- A 4D knuckle has two, so its arm's end must be held in two directions. In STEER it rides in a slot of a **tie
+  plate**: free fore and aft, held right–left and ana–kata.
+- The plate is moved by **two crossed racks**, one along right and one along ana, each driven by a pinion geared to
+  the stick.
+- The plate moves against the stick, so arms reaching back turn the front wheels with the stick. Arms reaching
+  forward, as on the octa's rear wheel, turn theirs against it.
+- The linkage is solved exactly: Newton on each knuckle's two angles. It closes to 10⁻¹³ m in all four cars, both
+  joints, every stick position (checked).
+
+**The driver's end** needs two axes. The choices are:
+- a joystick, as here;
+- a yoke: turn it for right–left, push and pull for ana–kata, as a pilot steers two axes;
+- a steering ball turned in the hands, the sphere of orientation held.
+
+**Ackermann, measured.** Take the box car's four front wheels on one tie plate, at 80% lock, over every direction of
+the stick:
+
+| arms | worst wheel off the turn |
+|---|---|
+| straight back | 3.6–5.1° |
+| aimed at the centre of the fixed wheels' plate (the 3D rule) | **1.6–2.2°** |
+
+The aimed arms do better in every direction. The error is a four-leaf clover, worst on the diagonals. A single steered
+wheel is exact, and so is the octa's front and rear, which mirror each other.
+
+## 6. What wheels cost
+
+**A rigid drum scrubs in every turn, not only when steered.**
+- In a turn, points further from the turn's axis must travel faster. A drum has one spin rate, so the part of its
+  patch spread across the turn drags sideways.
+- The part spread along the axis costs nothing. But the stick can point any way, so some turn always runs across a
+  drum's width.
+- Fully sliding, the drag is about μ·width/4R of the load. At R = 10 m and μ = 0.9 that is 3.6% of the weight for
+  the two-drum car's 1.6 m drums, 1.1% for the box car's drums, and 0.4% for thin discs. Rolling resistance is about
+  1%.
+- STEER also counts the slide of any wheel off its ideal heading. Measured on the two-drum car at 80% lock: drums
+  scrub 5.3% of the weight, discs 0.5%.
+
+**Steering effort** is μN times the patch's mean distance from the joint's still plane. Swivelling the two-drum car's
+front drum at a standstill takes **2,350 N·m**, against 364 for a thin disc (1,200 kg, weight shared evenly).
+
+**So §3's table needs reading with this in mind.** Standing up never needed wide wheels. It needs contacts spread
+around the point under the weight. The efficient 4D car is **thin discs at the corners of a box or an octahedron**: it
+stands at 43–50° and scrubs a tenth as much. A wide drum earns its place only where a narrow base must not tip.
+
+If you want a drum's footprint without its loss:
+- **A split drum**: a row of thin discs on one plate axle, each free to spin, like dual wheels. Cornering is free;
+  swivelling still drags.
+- **A crowned tyre**, rounded in both sideways directions, which keeps the patch small.
+
+## 7. The twist
 
 The ground's rotations that keep up still are 3D rotations: three planes, (forward, right), (forward, ana) and
 (right, ana). Steering reaches the first two. **Nothing steers the third**: no wheel turns the car about its own
@@ -104,7 +186,7 @@ For a driver it means three things:
 - Undoing a twist takes a loop the other way round.
 - A car can park twisted however you like, though no wheel can turn it in place.
 
-## 6. Seeing it
+## 8. Seeing it
 
 You see the slice through the car that holds forward, up and one lateral direction. That lateral is right turned
 toward ana by the **swing**. Wheels off the slice are invisible:
@@ -121,10 +203,12 @@ DRIVERS ED's x-ray draws the hidden wheels dashed, teal ana of the slice and ros
 - **The globe**: the sphere held still. The heading moves over it carrying its right and ana arrows, and the trail it
   leaves is the loop the twist measures.
 
-## 7. Next
+## 9. Next
 
 - Put this car in DRIVE: drums and the stick on CORE⁴'s roads, its own lane in a tube's cross-section.
 - Dynamics: load on each contact, the friction ball, a car that slides and rolls over. The kinematic model above is
   the no-slip limit.
+- STEER's next parts: the CV joint's own mechanism, the gimbal with twist taken up by a third link, split drums, and
+  an arm geometry that beats the 3D rule on the diagonals.
 - The balanced bike: thin discs and the lean vector, as in the habitat.
 - People on foot on the sheets (`../fly/CORE4.md` §8).

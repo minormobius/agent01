@@ -57,6 +57,13 @@ What a car is on a 3D ground, worked out in [`VEHICLE.md`](VEHICLE.md) and made 
     and the right and ana arrows).
   - The stick, with keyboard and touch.
 - It reuses DRIVE's `css/drive.css`.
+- **STEER** (`ed/steer/`, `ed/js/steer.js`, `ed/js/steer-main.js`): the steering mechanism as a linkage, drawn in
+  the 3D ground seen from up.
+  - `knuckle` builds the gimbal or the CV joint; `twistOf` measures the twist.
+  - `rig` lays out the arms, `ack` blending straight back to aimed at the fixed plate's centre.
+  - `plateFor` turns the stick into rack travel; `solve` is Newton on each knuckle's two angles.
+  - `fit` finds the best common turn axis; `cost` gives scrub drag and swivel torque; `sweep` covers every stick
+    direction.
 
 ## Checks
 
@@ -70,6 +77,10 @@ the slice; both lanes lie in the default slice; the ground under the city is lev
 a turn at constant lock closes its circle every way the stick points; the twist is exactly 90° for right, ana and
 back, and a small loop's twist is its area; Ackermann about the axis line; the cut drum, and which wheels each slice
 shows; the instructor completes every lesson in every car.
+
+`node ana/drive/test/steer.selftest.mjs` (~1 s): the linkage closes everywhere; which way each wheel turns; the CV
+joint never twists, and the gimbal twists only off the axes; aimed arms beat straight ones in every direction, and a
+single or mirrored pair is exact; a drum costs more to steer and to corner than a disc.
 
 ## Next
 
