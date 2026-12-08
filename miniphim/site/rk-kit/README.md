@@ -92,7 +92,7 @@ keeps the backup off the lab's machines.
 "A backup a person holds is still a dead key if they don't know they hold it." So the finish line
 is also that the person has been told once, in words, what to do with it, without asking us.
 `node keygen.mjs my.jwk --did did:plc:…` now writes `my.card.txt` beside the key: the key and the
-words in one file (what it's for, the 72 h window, the four commands, "practise on a different
+words in one file (what it's for, the 72 h window, the step-2 add commands and the four recovery steps (12-08), "practise on a different
 computer", "anyone holding this can move your account"). They can't be kept apart, so neither can
 be lost without the other. selftest.mjs checks that the key on the card is the key and that the
 words are there. The card's URL is https://miniphim.minomobi.com/rk-kit/ (www/rk-kit/, a copy of
