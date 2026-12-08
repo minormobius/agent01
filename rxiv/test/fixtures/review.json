@@ -1,0 +1,91 @@
+{
+ "$type": "com.minomobi.rxiv.review",
+ "subject": {
+  "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/charge-law-4d-v1",
+  "cid": "bafyreicxzebkaxowsc7sizcdcqovht3saasqlnetexkjhdgeje5enqhu6m"
+ },
+ "paper": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.paper/charge-law-4d",
+ "kind": "review",
+ "verdict": "minor-revision",
+ "reviewer": {
+  "name": "Test Reviewer",
+  "kind": "agent",
+  "model": "example-model-1",
+  "tool": "a fixture: not a real review",
+  "operator": "did:plc:7zre4plmd5jllccww575j6sb",
+  "operatorName": "minor mobius"
+ },
+ "scope": {
+  "covered": [
+   "math",
+   "prose"
+  ],
+  "notCovered": [
+   "rerun",
+   "citations"
+  ],
+  "files": [
+   "paper.md"
+  ],
+  "method": "A fixture for the selftest and the browser check. It reads like a review so the reader has something to draw."
+ },
+ "checks": [
+  {
+   "id": "C01",
+   "claim": "The table has rows of 2, 10, 10, 28, 28, 60 elements.",
+   "status": "holds",
+   "how": "counted from the generalized Madelung order",
+   "target": {
+    "exact": "rows of 2, 10, 10, 28, 28, 60 elements"
+   }
+  },
+  {
+   "id": "C02",
+   "claim": "The radial equation in D dimensions.",
+   "status": "holds",
+   "how": "derived by hand",
+   "target": {
+    "exact": "$$-\\tfrac12\\,u'' + \\Big[\\frac{L(L+1)}{2r^2} + V(r)\\Big]\\,u = \\varepsilon\\,u, \\qquad L = l + \\frac{D-3}{2},$$"
+   }
+  },
+  {
+   "id": "C03",
+   "claim": "Hund's first rule is checked on every open subshell.",
+   "status": "not-checked",
+   "target": {
+    "section": "sec-5"
+   }
+  }
+ ],
+ "findings": [
+  {
+   "id": "F01",
+   "severity": "minor",
+   "text": "Say which exchange functional, here and not only in the supplement.",
+   "target": {
+    "exact": "self-consistently with local exchange",
+    "prefix": "neutral atom through",
+    "suffix": "cross-checked"
+   },
+   "suggestion": "self-consistently with local (Slater) exchange"
+  },
+  {
+   "id": "F02",
+   "severity": "question",
+   "text": "Is $1/r$ meant as the potential or the force law?",
+   "target": {
+    "exact": "In four dimensions $1/r$ is not harmonic"
+   }
+  },
+  {
+   "id": "F03",
+   "severity": "note",
+   "text": "A quote that does not occur in the paper stays in the review, unplaced.",
+   "target": {
+    "exact": "this sentence is nowhere in the paper"
+   }
+  }
+ ],
+ "body": "A fixture. **Not a real review**: it exists so the reader can be tested drawing one.",
+ "createdAt": "2026-12-08T00:00:00.000Z"
+}

@@ -6,6 +6,7 @@
      /<handle|did>/<paper>/v<n>      one version
        /doc/<path>                   another of its documents (a supplement, a review file); ?doc=<path> also works
      /at/<did>/<collection>/<rkey>   any rxiv record by its at-uri
+     /list/<handle|did>/<rkey>       a Bluesky list read as a journal: what its members reviewed and wrote
 
    Everything is rendered here from the records: the source by pandoc.js, math by Temml (to MathML), citations by
    cite.js, into the markup page.js draws (the same markup tools/prerender.mjs bakes into static pages for readers
@@ -14,10 +15,10 @@
 
 import temml from "../vendor/temml/temml.mjs";
 import { render, esc, plain } from "./pandoc.js";
-import { card, homeHtml, authorHtml, paperHtml, cleanBody, tocOf, linkRewriter, readableDocs, getRecordUrl } from "./page.js";
+import { card, homeHtml, authorHtml, paperHtml, cleanBody, tocOf, linkRewriter, readableDocs, getRecordUrl, reviewHtml, reviewsSummary, placedNotes, normalizeWithMap, locate, isTexOnly, texMatches, MATH, listHtml, VERDICT } from "./page.js";
 import { makeCiter, normalize } from "./cite.js";
 import { latexToMarkdown, parseBib } from "./latex.js";
-import { NS, identify, getRecord, listRecords, getBlob, backlinks, mirrorIndex, mirrorDir, parseUri } from "./net.js";
+import { NS, identify, getRecord, listRecords, getBlob, backlinks, mirrorIndex, mirrorDir, parseUri, getList } from "./net.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const main = $("#main");
@@ -54,6 +55,7 @@ function route() {
     if (col === `${NS}.paper`) return paperView(did, rkey).catch(fail);
     return fail(new Error(`rxiv shows ${NS}.* records; this is ${col}`));
   }
+  if (parts[0] === "list" && parts.length >= 3) return listView(parts[1], parts[2]).catch(fail);
   if (parts.length === 1) return author(parts[0]).catch(fail);
   const v = parts[2] && /^v(\d+)$/.exec(parts[2]);
   // /<actor>/<slug>/v<n>/doc/<path>: another document of the version, as a path (the prerendered pages use it)
@@ -77,6 +79,8 @@ function wireOpenBox() {
     e.preventDefault();
     let q = new FormData(e.target).get("q").trim();
     if (!q) return;
+    const bl = q.match(/bsky\.app\/profile\/([^/]+)\/lists\/([^/?#]+)/) || q.match(/^at:\/\/([^/]+)\/app\.bsky\.graph\.list\/([^/]+)$/);
+    if (bl) { history.pushState(null, "", `/list/${bl[1]}/${bl[2]}`); return route(); }
     q = q.replace(/^https?:\/\/[^/]+\//, "");
     const at = q.match(/^at:\/\/([^/]+)\/([^/]+)\/([^/]+)$/);
     const to = at ? (at[2] === `${NS}.paper` ? `/${at[1]}/${at[3]}` : `/at/${at[1]}/${at[2]}/${at[3]}`) : `/${q.replace(/^@/, "")}`;
@@ -114,6 +118,18 @@ async function author(actor) {
   records.sort((a, b) => (b.value.updatedAt || "").localeCompare(a.value.updatedAt || ""));
   draw(authorHtml(id, records.map((r) => card(r, id.handle, inlineMd)).join("")));
   hydrateThumbs();
+  // the reviews this repository wrote, each linked to the version it read
+  const { records: rv } = await listRecords(id.did, `${NS}.review`);
+  if (!rv.length) return;
+  rv.sort((a, b) => (b.value.createdAt || "").localeCompare(a.value.createdAt || ""));
+  const rows = await Promise.all(rv.map(async (r) => {
+    const s = r.value.subject?.uri ? parseUri(r.value.subject.uri) : null;
+    const ver = s ? await getRecord(s.repo, s.collection, s.rkey).catch(() => null) : null;
+    const [w, c] = VERDICT[r.value.verdict] || [r.value.kind, ""];
+    const href = ver ? `/${ver.id.handle || ver.id.did}/${parseUri(ver.value.paper).rkey}/v${ver.value.version}/#reviews` : `/at/${(r.value.subject?.uri || "").slice(5)}`;
+    return `<li><span class="verdict ${c}">${esc(w)}</span> <a href="${esc(href)}">${ver ? inlineMd(ver.value.title) : esc(r.value.subject?.uri || "?")}</a> <span class="muted small">${esc(r.value.kind)} · ${esc((r.value.createdAt || "").slice(0, 10))}${r.value.reviewer?.kind === "agent" ? ` · by ${esc(r.value.reviewer.name || "an agent")}${r.value.reviewer.model ? " (" + esc(r.value.reviewer.model) + ")" : ""}` : ""}</span></li>`;
+  }));
+  main.insertAdjacentHTML("beforeend", `<section><h2 class="rule">Reviews written here</h2><ul class="rv-list">${rows.join("")}</ul></section>`);
 }
 
 /* ─────────── a paper ─────────── */
@@ -193,7 +209,7 @@ async function paperView(actor, rkey, n = null, versionRec = null, docFromPath =
     ? `<a target="_blank" rel="noopener" href="${esc(getRecordUrl(id.pds, id.did, `${NS}.version`, parseUri(v.uri).rkey))}">the record, as JSON</a>`
     : `<a target="_blank" href="/mirror/${esc(mirrorDir(id.did))}/${NS}.version/${esc(parseUri(v.uri).rkey)}.json">the record, as JSON (mirror)</a>`;
   draw(paperHtml({
-    paper, v, handle, rkey, refs, doc, inlineMd, fileHref, recordLinks, pinned,
+    paper, v, handle, rkey, refs, doc, inlineMd, fileHref, recordLinks, pinned, templateHref: null,
     body: cleanBody(out.html, V, inlineMd(V.statusNote || "")), toc: tocOf(out), provenance: fromNote,
   }));
   const body = $("#body");
@@ -219,16 +235,122 @@ async function paperView(actor, rkey, n = null, versionRec = null, docFromPath =
 
   if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
 
-  // reviews written in other repositories, found by backlink; and review files the authors attached
-  const found = await backlinks(v.uri, `${NS}.review`, ".subject.uri");
+  // reviews written in other repositories, found by backlink: of any version (by .paper), and of this one by
+  // .subject.uri for a review that names no paper; then the responses to them
+  const paperUri = V.paper || paper.uri;
+  const links = [...await backlinks(paperUri, `${NS}.review`, ".paper"), ...await backlinks(v.uri, `${NS}.review`, ".subject.uri")];
+  const seen = new Set(), all = [];
+  for (const l of links) { const k = `${l.did}/${l.rkey}`; if (!seen.has(k)) { seen.add(k); all.push(l); } }
+  const records = (await Promise.all(all.map((l) => getRecord(l.did, l.collection, l.rkey).catch(() => null)))).filter((r) => r && r.value?.$type === `${NS}.review`);
+  const responses = new Map();
+  for (const l of await Promise.all(records.map((r) => backlinks(r.uri, `${NS}.review`, ".respondsTo.uri")))) for (const x of l) {
+    const rec = await getRecord(x.did, x.collection, x.rkey).catch(() => null);
+    if (rec) responses.set(rec.value.respondsTo.uri, [...(responses.get(rec.value.respondsTo.uri) || []), rec]);
+  }
+  const reviews = records.filter((r) => r.value.kind !== "response" || !r.value.respondsTo)
+    .sort((a, b) => (b.value.subject?.uri === v.uri) - (a.value.subject?.uri === v.uri) || (a.value.createdAt || "").localeCompare(b.value.createdAt || ""));
   const attached = files.filter((f) => f.role === "review");
-  const reviews = await Promise.all(found.map((l) => getRecord(l.did, l.collection, l.rkey).catch(() => null)));
-  const rv = reviews.filter(Boolean);
-  if (rv.length || attached.length) {
-    $("#reviews").innerHTML = `<h2>Reviews</h2>${rv.map((r) => `<div class="review"><div class="kicker">${esc(r.value.kind)}${r.value.verdict ? " · " + esc(r.value.verdict) : ""} · <a href="/${esc(r.id.did)}">${esc(r.value.reviewer?.name || r.id.handle || r.id.did)}</a> · ${esc((r.value.createdAt || "").slice(0, 10))}${r.value.subject.cid !== v.cid ? ` · <span class="warn">of another revision</span>` : ""}</div>${render(r.value.body, { math }).html}</div>`).join("")}
-      ${attached.length ? `<p class="muted">Attached by the authors: ${attached.map((f) => `<a href="${esc(linkRewriter(base, V, fileHref)(f.path))}">${esc(f.title || f.path)}</a>`).join(", ")}. Reviews written as <code>${NS}.review</code> records in a reviewer's own repository appear here by themselves.</p>` : ""}`;
+  const authorsDids = new Set([id.did, ...V.authors.map((a) => a.did).filter(Boolean)]);
+  const md = (t) => render(t || "", { math }).html;
+  // notes placed in the text: only from reviews of exactly this content
+  const here = reviews.map((r, i) => [r, i]).filter(([r]) => r.value.subject?.uri === v.uri && r.value.subject?.cid === v.cid);
+  const notes = placedNotes(here.map(([r]) => r), doc.path, V.source.entry).map((n) => ({ ...n, key: n.key.replace(/^\d+/, String(here[n.ri][1])), ri: here[n.ri][1] }));
+  if (reviews.length || attached.length) {
+    $("#reviews").innerHTML = `<h2>Reviews</h2>
+      ${reviews.length ? `<p class="small">${reviewsSummary(reviews)}${notes.length ? ` · <label><input type="checkbox" id="show-notes" checked> <span id="notes-count"></span> shown in the text</label>` : ""}</p>` : ""}
+      ${reviews.map((r, i) => reviewHtml({ r, i, version: v, md, inlineMd, notes, responses: responses.get(r.uri), authorsDids,
+        versionHref: (u) => `/${handle}/${rkey}/v${(u.match(/-v(\d+)$/) || [, 1])[1]}/`,
+        recordHref: r.id?.pds ? getRecordUrl(r.id.pds, r.id.did, `${NS}.review`, parseUri(r.uri).rkey) : null })).join("")}
+      ${attached.length ? `<p class="muted">Attached by the authors: ${attached.map((f) => `<a href="${esc(linkRewriter(base, V, fileHref)(f.path))}">${esc(f.title || f.path)}</a>`).join(", ")}.</p>` : ""}`;
+    const n = placeNotes(body, notes, reviews);
+    if ($("#notes-count")) $("#notes-count").textContent = `${n} note${n === 1 ? "" : "s"}`;
+    // a note whose quotation is not in the text keeps no link to it, and says so
+    $("#reviews").querySelectorAll("a.anno-back").forEach((a) => { if (!document.getElementById(a.getAttribute("href").slice(1))) a.outerHTML = `<span class="small muted" title="its quotation was not found in this text">(not placed)</span>`; });
+    $("#show-notes")?.addEventListener("change", (e) => body.classList.toggle("notes-off", !e.target.checked));
+    if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
   }
   showVerified();
+}
+
+/* Each review note that quotes the text gets a mark there and a numbered link to the note. The quote is found in
+   the text as rendered (page.js locate: whitespace, quotes and dashes folded, each formula one placeholder); a quote
+   of a formula alone marks that formula by its TeX. A note naming only a section marks the section's heading. A note
+   whose quote is not found stays in its review, unmarked. */
+function placeNotes(body, notes, reviews) {
+  // the body's text, with every formula as one MATH character
+  const segs = []; let raw = "";
+  const walk = (el) => {
+    for (const n of el.childNodes) {
+      if (n.nodeType === 3) { segs.push({ node: n, at: raw.length }); raw += n.data; }
+      else if (n.nodeType === 1 && n.localName === "math") { segs.push({ math: n, at: raw.length }); raw += MATH; }
+      else if (n.nodeType === 1 && !n.classList.contains("anno-ref")) walk(n);
+    }
+  };
+  walk(body);
+  const { s, map } = normalizeWithMap(raw);
+  const ref = (n) => { const a = document.createElement("a"); a.className = "anno-ref"; a.id = `anno-${n.n}`; a.href = `#rv-${n.ri}-${n.kind}-${n.key.split(":")[2]}`; a.textContent = n.n;
+    const r = reviews[n.ri].value; a.title = `${r.reviewer?.name || "review"}: ${(n.item.claim || n.item.text || "").slice(0, 200)}`; return a; };
+  const placed = [];
+  for (const n of notes) {
+    const t = n.target;
+    if (t.exact && isTexOnly(t.exact)) {
+      const m = [...body.querySelectorAll("math")].find((m) => texMatches(m.querySelector("annotation")?.textContent || "", t.exact));
+      if (m) { const mk = document.createElement("mark"); mk.className = `anno ${n.kind}`; m.replaceWith(mk); mk.append(m, ref(n)); }
+      continue;
+    }
+    const hit = t.exact ? locate(s, t) : null;
+    if (hit) { placed.push({ n, from: map[hit.start], to: map[hit.end - 1] + 1 }); continue; }
+    const h = t.section && document.getElementById(t.section);
+    if (h && body.contains(h)) h.append(ref(n));
+  }
+  // a formula inside a quotation is outlined, not wrapped
+  for (const { n, from, to } of placed) for (const g of segs) if (g.math && g.at >= from && g.at < to) g.math.classList.add("anno-math", n.kind);
+  // wrap from the end, so earlier offsets stay good; one <mark> per text node the quote crosses
+  placed.sort((a, b) => b.from - a.from);
+  for (const { n, from, to } of placed) {
+    let last = null;
+    for (const g of segs.filter((g) => g.node && g.at < to && g.at + g.node.data.length > from).reverse()) {
+      const a = Math.max(0, from - g.at), b = Math.min(g.node.data.length, to - g.at);
+      const r = document.createRange(); r.setStart(g.node, a); r.setEnd(g.node, b);
+      const mk = document.createElement("mark"); mk.className = `anno ${n.kind}`;
+      try { r.surroundContents(mk); } catch { continue; }
+      last ||= mk;
+    }
+    last?.after(ref(n));
+  }
+  return body.querySelectorAll("a.anno-ref").length;
+}
+
+/* ─────────── a list, read as a journal ─────────── */
+async function listView(actor, rkey) {
+  busy(`<p class="muted">reading the list…</p>`);
+  const who = await identify(actor);
+  const uri = `at://${who.did}/app.bsky.graph.list/${rkey}`;
+  const { list, members } = await getList(uri);
+  setTitle(list?.name || "list");
+  busy(`<p class="muted">reading ${members.length} members' repositories…</p>`);
+  // every member's papers and reviews, a few repositories at a time
+  const byPaper = new Map(), authored = [];
+  const queue = [...members];
+  await Promise.all(Array.from({ length: 8 }, async () => {
+    for (let m; (m = queue.shift()); ) {
+      const [p, r] = await Promise.all([listRecords(m.did, `${NS}.paper`).catch(() => ({ records: [] })), listRecords(m.did, `${NS}.review`).catch(() => ({ records: [] }))]);
+      for (const x of p.records) authored.push({ paper: x, handle: m.handle });
+      for (const x of r.records) {
+        const pu = x.value.paper || (x.value.subject?.uri ? (await getRecord(...Object.values(parseUri(x.value.subject.uri))).catch(() => null))?.value.paper : null);
+        if (!pu) continue;
+        byPaper.set(pu, [...(byPaper.get(pu) || []), { ...x, by: m.handle || m.did }]);
+      }
+    }
+  }));
+  const reviewed = (await Promise.all([...byPaper].map(async ([pu, reviews]) => {
+    const { repo, rkey: k } = parseUri(pu);
+    const paper = await getRecord(repo, `${NS}.paper`, k).catch(() => null);
+    return paper && { paper, handle: paper.id.handle, reviews, last: reviews.map((r) => r.value.createdAt || "").sort().pop() };
+  }))).filter(Boolean).sort((a, b) => b.last.localeCompare(a.last));
+  authored.sort((a, b) => (b.paper.value.updatedAt || "").localeCompare(a.paper.value.updatedAt || ""));
+  draw(listHtml({ list: list || {}, members, reviewed, authored, inlineMd, bskyUrl: `https://bsky.app/profile/${who.did}/lists/${rkey}` }));
+  hydrateThumbs();
 }
 
 route();

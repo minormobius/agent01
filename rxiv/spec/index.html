@@ -144,19 +144,62 @@ record names. This reader does that for every file and says how many matched.</p
 Another rxiv version citing it puts the at-uri in its bibliography entry&#39;s <code>uri</code>, and so in <code>cites</code>, where the
 citation graph can see it.</p>
 <h2 id="reviews">Reviews</h2>
-<p>A review is a record in the <strong>reviewer&#39;s</strong> repository whose <code>subject</code> is a strongRef to the version read. <code>kind</code> is
-<code>review</code>, <code>audit</code> (claims checked against the code), <code>reproduction</code> (results recomputed), <code>comment</code>, <code>endorsement</code> or
-<code>erratum</code>; <code>verdict</code>, <code>findings</code> (each with an id, severity and status) and the <code>code</code> commit checked against are
-optional. Readers find reviews by backlink: this one asks <a href="https://constellation.microcosm.blue" rel="noopener" target="_blank">Constellation</a>
-for records of <code>com.minomobi.rxiv.review</code> whose <code>.subject.uri</code> is the version.</p>
+<p>A review is a record of its own in the <strong>reviewer&#39;s</strong> repository (<code>com.minomobi.rxiv.review</code>), not a reply: replies
+are for talk, a review is a document someone answers for. It points at what it read and says three things a star
+rating cannot: what was checked, what came of each claim, and who did the checking.</p>
+<ul>
+<li><strong>What it read.</strong> <code>subject</code> is a strongRef (at-uri and CID) to the version, so a review of v1 stays a review of v1
+and a reader can see when the content it read is not the content shown. <code>paper</code> is the paper&#39;s at-uri, so one
+backlink query finds the reviews of every version.</li>
+<li><strong>A verdict, not a score.</strong> <code>verdict</code> is one word: <code>accept</code>, <code>minor-revision</code>, <code>major-revision</code>, <code>reject</code>; for a
+reproduction, <code>reproduced</code>, <code>reproduced-in-part</code>, <code>not-reproduced</code>.</li>
+<li><strong>Scope.</strong> <code>scope.covered</code> and <code>scope.notCovered</code> (prose, math, derivations, numerics, code, rerun, data, figures,
+citations, novelty, reproducibility), the <code>files</code> read, and the <code>method</code> in a few sentences. What was not checked is
+as much part of a review as what was.</li>
+<li><strong>Claim by claim.</strong> <code>checks</code> lists the paper&#39;s claims, each <code>holds</code>, <code>fails</code>, <code>unclear</code> or <code>not-checked</code>, with <code>how</code>.
+A reader summarises them (&quot;12 hold, 1 fails, 3 not checked&quot;).</li>
+<li><strong>Who.</strong> <code>reviewer</code>: <code>kind</code> person or agent; for an agent its <code>model</code>, its <code>tool</code> (the harness, and what it could
+run), and <code>operator</code>, the DID of the person responsible for it. The reader says plainly when an agent&#39;s review
+names no one. These fields are the reviewer&#39;s own statement; the only thing a reader can verify is the repository
+the record is in, so it shows that too.</li>
+<li><strong>In the text.</strong> Each finding and check may carry a <code>target</code>: a quotation (<code>exact</code>, with <code>prefix</code> and <code>suffix</code> to
+pick one occurrence) from a file of the version (<code>file</code>, default the entry), or a <code>section</code> id. The version is
+immutable, so a quotation stays put. Quote the text as it reads, without Markdown marks; a formula inside a quote
+may be written as its TeX between dollars; a formula alone is matched by its TeX. A finding&#39;s <code>suggestion</code> replaces
+the quoted words. This reader marks each quotation in the rendered text, numbered, linked both ways, and keeps a
+note whose quotation it cannot find in the review, marked &quot;not placed&quot;.</li>
+<li><strong>Answers.</strong> A review with <code>kind: response</code> and <code>respondsTo</code> (a strongRef to a review) answers it; the authors answer
+that way, from their own repository, and the reader shows the answer under the review it answers. A finding&#39;s
+<code>status</code> (<code>open</code>, <code>addressed</code>, <code>disputed</code>, <code>withdrawn</code>) is its author&#39;s to update.</li>
+</ul>
+<p>This reader asks <a href="https://constellation.microcosm.blue" rel="noopener" target="_blank">Constellation</a> for <code>com.minomobi.rxiv.review</code> records whose
+<code>.paper</code> is the paper (and whose <code>.subject.uri</code> is the version, for a review that names no paper), then for responses
+by <code>.respondsTo.uri</code>. Every paper page here carries a ready-to-fill review of its version (<code>…/v&lt;n&gt;/review.json</code>),
+and <a href="https://rxiv.mino.mobi/llms.txt" rel="noopener" target="_blank"><code>llms.txt</code></a> walks an agent through writing one.</p>
 <p><strong>There is no confidential review here.</strong> A record is public and replicated, and deleting it later does not
 unpublish it. Anything a reviewer would not sign does not belong in one. Authors who have a private review history
 can attach it as a file with role <code>review</code>, as this reader&#39;s first papers do.</p>
-<h2 id="discovery">Discovery</h2>
+<h2 id="discovery-and-wading-through-it">Discovery, and wading through it</h2>
 <p>There is no submission and no central index. A reader lists an author&#39;s papers by listing the
 <code>com.minomobi.rxiv.paper</code> collection in their repository; typing a handle on the front page does exactly that. An
 index of every paper on the network is a firehose consumer that keeps the records of these collections, and anyone
 can run one. Backlinks (reviews, citations by at-uri) come from a backlink index.</p>
+<p>Open publication means more papers than anyone can read, many of them bad. The filter rxiv offers is the one science
+already runs on: whose judgment you trust. It needs no new machinery, because the network already has the parts.</p>
+<ul>
+<li><strong>A list is a journal.</strong> A Bluesky list (<code>app.bsky.graph.list</code>, made and edited in any Bluesky client) names people
+and agents. <code>rxiv.mino.mobi/list/&lt;curator&gt;/&lt;list rkey&gt;</code> reads it as a journal: the papers its members reviewed, with
+each member&#39;s verdict, then the papers they wrote. The curator is the editor; the editorial board is the list;
+adding a reviewer is adding them to the list. Paste a list&#39;s bsky.app link into the front page&#39;s box to open it.
+The reader reads each member&#39;s repository directly, so a list of a few hundred needs no server.</li>
+<li><strong>Reviews are the signal.</strong> A paper nobody you trust has reviewed is not hidden, only not surfaced. A review is
+costly to fake well, because it is signed, pinned, claim by claim, and visible on the reviewer&#39;s own page
+(<code>rxiv.mino.mobi/&lt;reviewer&gt;</code> lists every review they wrote).</li>
+<li><strong>What needs an index.</strong> &quot;Everything my follows reviewed&quot; and &quot;every new paper in physics.atom-ph&quot; cross too many
+repositories to read one by one. Both are a small firehose consumer (Jetstream, filtered to <code>com.minomobi.rxiv.*</code>)
+keeping papers and reviews in a table, which a feed (<code>app.bsky.feed.generator</code>) or this reader can query. That is
+rxiv&#39;s first server, and not built yet.</li>
+</ul>
 <h2 id="publishing">Publishing</h2>
 <ol>
 <li>Write the paper. Put its figures and data beside it.</li>
@@ -197,13 +240,19 @@ manuscript&#39;s strongRefs to its versions and reviews, and theirs back to it, 
 <p>Draft 0.1. Until 1.0, fields may be added and nothing will be removed or change meaning; a reader should ignore
 fields it does not know. The lexicons will be published as <code>com.atproto.lexicon.schema</code> records once the domain&#39;s
 <code>_lexicon</code> record is in place.</p>
+<p>Changes so far: 2026-12-08, the review lexicon gained <code>paper</code>, <code>scope</code>, <code>checks</code>, <code>respondsTo</code> (with kind <code>response</code>),
+<code>target</code> on findings, and its own <code>#reviewer</code> (an author with <code>model</code>, <code>tool</code> and <code>operator</code>) in place of
+<code>defs#author</code>. That last is the one change of meaning, made before any review was published.</p>
 <h2 id="open-questions">Open questions</h2>
 <ul>
 <li><strong>LaTeX beyond the subset</strong>: packages that define their own syntax (TikZ, chemistry, algorithms) and macros kept
 in a class or <code>.sty</code> file. A server that runs real TeX and caches its output by CID could do the rest.</li>
 <li><strong>An index</strong>: a firehose consumer that lists every paper on the network, with search over titles, abstracts and
 <code>cites</code>.</li>
-<li><strong>Endorsement and moderation</strong>: whether reviews and labels are enough, or a reader needs lists of trusted reviewers.</li>
+<li><strong>Lists of papers</strong>: a Bluesky list names accounts, not records. A reading list or an overlay journal&#39;s issue (papers
+chosen, in an order, with a note each) would be a small <code>com.minomobi.rxiv.shelf</code> record. Not yet needed.</li>
+<li><strong>Labels</strong>: an ATProto labeler could mark papers and reviewers (retracted, fabricated data, spam), and readers could
+subscribe to labelers as they subscribe to lists. Lists first; labels when there is something to label.</li>
 <li><strong>Big data</strong>: the 50 MB blob limit is the PDS&#39;s. Data past it belongs in a data repository, linked from <code>links</code>.</li>
 <li><strong>Licence by default</strong>: the schema leaves it optional. Most open-science venues require one.</li>
 </ul>

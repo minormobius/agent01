@@ -125,6 +125,35 @@ for (const p of idx.papers) {
 for (const f of ["robots.txt", "sitemap.xml", "llms.txt"]) ok(existsSync(join(RXIV, f)) && !readFileSync(join(RXIV, f), "utf8").includes("<main"), `${f} is real, not the shell`);
 } else console.log("(no mirror/: skipping its checks)");
 
+/* 3b ── reviews: the fixture validates, a template validates once filled, quotes find their place */
+{
+  const { locate, normalizeWithMap, quoteText, MATH, texMatches, isTexOnly, reviewTemplate, reviewHtml, placedNotes } = await import("../js/page.js");
+  const fx = readJson(join(RXIV, "test/fixtures/review.json"));
+  let errs = []; validate(fx, LEX.get("com.minomobi.rxiv.review").defs.main, "com.minomobi.rxiv.review", "review", errs);
+  ok(!errs.length, `review fixture against its lexicon:\n    ${errs.join("\n    ")}`);
+  const vf = join(RXIV, "mirror/did_plc_gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/charge-law-4d-v1.json");
+  if (existsSync(vf)) {
+    const t = reviewTemplate(readJson(vf));
+    t.reviewer.operator = "did:plc:7zre4plmd5jllccww575j6sb"; t.createdAt = "2026-12-08T00:00:00.000Z";
+    errs = []; validate(t, LEX.get("com.minomobi.rxiv.review").defs.main, "com.minomobi.rxiv.review", "template", errs);
+    ok(!errs.length, `review template, filled, against its lexicon:\n    ${errs.join("\n    ")}`);
+  }
+  const txt = normalizeWithMap(`Gauss’s law gives charges a ${MATH} potential, under which no atom  has a ground state – no atom.`).s;
+  ok(locate(txt, { exact: "Gauss's law" })?.start === 0, "a quote finds its text across a typographic apostrophe");
+  ok(locate(txt, { exact: "$1/r^2$ potential, under which" }) !== null, "a quote with a formula finds it as one placeholder");
+  ok(locate(txt, { exact: "no atom", suffix: "has" })?.start === txt.indexOf("no atom has"), "suffix picks the occurrence");
+  ok(locate(txt, { exact: "no atom", prefix: "state -" })?.start === txt.lastIndexOf("no atom"), "prefix picks the occurrence");
+  ok(locate(txt, { exact: "ground **state** -- no" }) !== null, "emphasis and -- fold away");
+  ok(locate(txt, { exact: "nowhere at all" }) === null, "a quote that is not there places nothing");
+  ok(isTexOnly("$$x^2 + 1$$") && !isTexOnly("so $x$ is") && texMatches("x^{2} + 1", "$x^{2}+1$"), "a formula alone is matched by its TeX");
+  ok(quoteText("see [@ho2020; @b] and [the page](x.html)") === "see and the page", "citations and link targets drop from a quote");
+  const fake = { uri: "at://did:plc:aaaa/com.minomobi.rxiv.review/3k", cid: "bafy", id: { did: "did:plc:aaaa", handle: "x.test" }, value: { ...fx, body: "<script>alert(1)</script>", reviewer: { ...fx.reviewer, name: "<img src=x onerror=1>" } } };
+  const notes = placedNotes([fake], "paper.md", "paper.md");
+  ok(notes.length === 6, "every check and finding with a target in the entry is a note");
+  const html = reviewHtml({ r: fake, i: 0, version: { uri: fx.subject.uri, cid: fx.subject.cid }, md: (t) => render(t).html, inlineMd: (t) => render(t).html, notes, versionHref: () => "#" });
+  ok(!/<script|<img src=x/.test(html) && html.includes("&lt;img") && html.includes("minor revision") && html.includes("↑1"), "a review card escapes what it is given and links its notes");
+}
+
 /* 4 ── the renderer */
 const R = (md, o) => render(md, o).html;
 ok(R("# T {#t .x}") === '<h1 id="t" class="x">T</h1>\n', "heading attributes");

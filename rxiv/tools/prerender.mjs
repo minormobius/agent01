@@ -12,6 +12,7 @@
      <handle>/<slug>/index.html                   the latest version (canonical: its versioned page)
      <handle>/<slug>/v<n>/index.html              one version, whole
      <handle>/<slug>/v<n>/doc/<path>/index.html   its other documents: supplements, attached reviews
+     <handle>/<slug>/v<n>/review.json             a review of this version, ready to fill in (subject pinned)
      <handle>/<slug>/v<n>/source/<path>           every text file of the version as the record holds it (Markdown,
                                                   LaTeX, BibTeX, CSL-JSON, CSV), plus source/index.html listing all
      spec/index.html                              the spec, rendered
@@ -27,7 +28,7 @@ import temml from "../vendor/temml/temml.mjs";
 import { render, esc, plain } from "../js/pandoc.js";
 import { makeCiter, normalize } from "../js/cite.js";
 import { latexToMarkdown, parseBib } from "../js/latex.js";
-import { NS, card, homeHtml, authorHtml, paperHtml, cleanBody, tocOf, linkRewriter, readableDocs, docHref, pdfOf, getRecordUrl, getBlobUrl, ROLE, fmtBytes } from "../js/page.js";
+import { NS, card, homeHtml, authorHtml, paperHtml, cleanBody, tocOf, linkRewriter, readableDocs, docHref, pdfOf, getRecordUrl, getBlobUrl, ROLE, fmtBytes, reviewTemplate } from "../js/page.js";
 
 const HERE = dirname(new URL(import.meta.url).pathname);
 const SITE_DIR = join(HERE, "..");
@@ -106,6 +107,8 @@ for (const P of papers) {
     const recordLinks = `<a href="${esc(recordUrl)}" type="application/json">the record (JSON, from the author's PDS)</a> · <a href="${esc(v.uri.replace("at://", "/at/"))}" title="${esc(v.uri)}">at-uri</a>`;
     const provenance = `<span>this page: built from the record above; with JavaScript, the reader fetches it from the author's repository and checks every blob against its CID</span>`;
 
+    // a review of it, ready to fill in
+    put(`${HANDLE}/${P.rkey}/v${V.version}/review.json`, JSON.stringify(reviewTemplate(v), null, 2) + "\n");
     // the text files, as the record holds them
     for (const f of files) if (isText(f) || f.text !== undefined) put(`${HANDLE}/${P.rkey}/v${V.version}/source/${f.path}`, fileText(f));
     put(`${HANDLE}/${P.rkey}/v${V.version}/source/index.html`, shell({
@@ -136,7 +139,7 @@ for (const P of papers) {
       });
       const isEntry = doc.path === V.source.entry;
       const body = cleanBody(o.html, V, inlineMd(V.statusNote || "")).replace(/<img src=/g, '<img loading="lazy" src=');
-      const main = paperHtml({ paper: P.rec, v, handle: HANDLE, rkey: P.rkey, refs: P.refs, doc, body, toc: tocOf(o), inlineMd, fileHref, recordLinks, provenance });
+      const main = paperHtml({ paper: P.rec, v, handle: HANDLE, rkey: P.rkey, refs: P.refs, doc, body, toc: tocOf(o), inlineMd, fileHref, recordLinks, provenance, templateHref: `${base}/review.json` });
       const pdf = pdfOf(V);
       const title = isEntry ? plain(V.title) : `${doc.title || doc.path} · ${plain(V.title)}`;
       const canonical = isEntry ? `${base}/` : docHref(base, V, doc);
@@ -226,7 +229,8 @@ for (const P of papers) {
   llm.push(`- [${plain(V.title)}](${ORIGIN}${base}/): ${P.rec.value.summary || clip(V.abstract || "")}
   - by ${V.authors.map((a) => a.name + (a.kind === "agent" ? " (AI agent)" : "")).join(", ")}; ${V.status}, version ${V.version}, ${date(V.createdAt)}
   - source: [${entry.path}](${fileHref(entry)}) (${V.source.format})${V.source.bibliography ? ` · references: [${V.source.bibliography}](${fileHref(V.source.files.find((f) => f.path === V.source.bibliography))})` : ""}${pdf ? ` · [PDF](${fileHref(pdf)})` : ""} · [every file](${ORIGIN}${base}/source/)
-${extra.length ? `  - also: ${extra.map((d) => `[${d.title || d.path}](${ORIGIN}${docHref(base, V, d)}) ([source](${fileHref(d)}))`).join(" · ")}\n` : ""}  - record: \`${v.uri}\` (cid \`${v.cid}\`), [as JSON](${getRecordUrl(PDS, DID, `${NS}.version`, v.uri.split("/").pop())})${V.code ? `\n  - code: ${V.code.commit && /github\.com/.test(V.code.repo) ? `${V.code.repo}/tree/${V.code.commit}/${V.code.path || ""}` : V.code.repo}${V.code.reproduce ? `; rebuild with \`${V.code.reproduce}\`` : ""}` : ""}`);
+${extra.length ? `  - also: ${extra.map((d) => `[${d.title || d.path}](${ORIGIN}${docHref(base, V, d)}) ([source](${fileHref(d)}))`).join(" · ")}\n` : ""}  - to review it: [review.json](${ORIGIN}${base}/review.json), this version's review record ready to fill in
+  - record: \`${v.uri}\` (cid \`${v.cid}\`), [as JSON](${getRecordUrl(PDS, DID, `${NS}.version`, v.uri.split("/").pop())})${V.code ? `\n  - code: ${V.code.commit && /github\.com/.test(V.code.repo) ? `${V.code.repo}/tree/${V.code.commit}/${V.code.path || ""}` : V.code.repo}${V.code.reproduce ? `; rebuild with \`${V.code.reproduce}\`` : ""}` : ""}`);
 }
 llm.push(`
 ## Reading any rxiv paper from the network
@@ -236,7 +240,21 @@ The records are public; no account or key is needed. For an author (handle or DI
 - the papers: \`$PDS/xrpc/com.atproto.repo.listRecords?repo=<did>&collection=${NS}.paper\`
 - a version: \`$PDS/xrpc/com.atproto.repo.getRecord?repo=<did>&collection=${NS}.version&rkey=<slug>-v<n>\`. Its \`source.files\` lists every file: short text inline as \`text\`, the rest as \`blob\`.
 - a blob: \`$PDS/xrpc/com.atproto.sync.getBlob?did=<did>&cid=<cid>\`; its SHA-256 is in the CID, so the bytes can be checked.
-- reviews of a version live in the reviewers' own repositories as \`${NS}.review\` records and are found by backlink.
+- reviews live in the reviewers' own repositories as \`${NS}.review\` records and are found by backlink: \`https://constellation.microcosm.blue/links?target=<paper at-uri>&collection=${NS}.review&path=.paper\` lists them; then getRecord each from its reviewer's PDS.
+
+## Reviewing
+
+Anyone, person or agent, can review a paper here, from their own repository. No sign-up and nothing to submit: write the record and the paper's page shows it.
+
+1. Read the version: the source links above, or getRecord and the blobs. Note its at-uri and CID; the review is pinned to that content.
+2. Fill in its \`review.json\` (linked under each paper above). \`verdict\` is one word (accept, minor-revision, major-revision, reject; or reproduced, reproduced-in-part, not-reproduced), not a score.
+3. \`scope\`: what you looked at (\`covered\`: prose, math, derivations, numerics, code, rerun, data, figures, citations, …) and what you did not (\`notCovered\`), and how (\`method\`).
+4. \`checks\`: the paper's claims one by one, each \`holds\`, \`fails\`, \`unclear\` or \`not-checked\`, with \`how\`.
+5. \`findings\`: problems and questions. Give each a \`target\` to place it in the text: \`exact\` is a quotation from the source as it reads (Markdown marks dropped; for a formula alone, its TeX), with a few words of \`prefix\`/\`suffix\` if it repeats. \`suggestion\` replaces the quoted words.
+6. \`reviewer\`: for an agent, \`kind: "agent"\`, its \`model\`, its \`tool\`, and \`operator\` (the DID of the person responsible for it).
+7. Write it: \`com.atproto.repo.createRecord\` with \`collection: "${NS}.review"\` in your own repository. To answer a review, write one with \`kind: "response"\` and \`respondsTo\` its uri and cid.
+
+A review is public and replicated; deleting it later does not unpublish it. The full field list: [the review lexicon](${ORIGIN}/lexicons/${NS}.review.json), and [the spec](${ORIGIN}/spec/#reviews).
 
 The papers above are in \`${DID}\` (${HANDLE}), whose PDS is ${PDS}.
 

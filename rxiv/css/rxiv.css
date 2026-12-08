@@ -198,3 +198,35 @@ ol.bib a { font-family: var(--sans); font-size: 12px; }
 /* the plain ways into a paper: its source text, the authors' PDF, the record */
 .paper-head .get { margin: 10px 0 0; font-family: var(--sans); color: var(--soft); }
 .paper-head .get a { white-space: nowrap; }
+
+/* reviews: verdicts, scope, checks, findings, and the notes they place in the text */
+.verdict { font: 600 12px var(--sans); padding: 1px 7px; border-radius: 10px; border: 1px solid currentColor; color: var(--soft); white-space: nowrap; }
+.verdict.good, .st.good { color: var(--ok); } .verdict.warn, .st.warn, .sev.warn { color: var(--warn); } .verdict.bad, .st.bad, .sev.bad { color: #b3261e; }
+.review { background: var(--paper); }
+.rv-who { margin: 4px 0 8px; font-family: var(--sans); font-size: 14px; }
+.rv-scope { font: 13px var(--sans); color: var(--soft); margin: 6px 0 10px; }
+.rv-scope span { margin-right: 10px; }
+.rv-checks { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0 2px; }
+.rv-checks th { font: 600 11px var(--sans); text-transform: uppercase; letter-spacing: .04em; color: var(--faint); text-align: left; padding: 2px 6px; }
+.rv-checks td { border-top: 1px solid var(--rule); padding: 5px 6px; vertical-align: top; }
+.rv-checks td.st { font: 700 15px var(--sans); width: 1.4em; text-align: center; }
+.rv-findings { padding-left: 0; list-style: none; }
+.rv-findings li { margin: 10px 0; }
+.rv-findings li > div > p:first-child { display: inline; }
+.sev { font: 600 11px var(--sans); text-transform: uppercase; letter-spacing: .04em; color: var(--soft); }
+.suggest del { color: #b3261e; } .suggest ins { color: var(--ok); text-decoration: none; }
+.rv-response { border-left: 2px solid var(--accent-soft); margin: 10px 0 0 6px; padding-left: 12px; }
+.rv-foot { margin-top: 8px; }
+.rv-list { padding-left: 18px; } .rv-list li { margin: 6px 0; }
+mark.anno { background: #fff1a8; color: inherit; border-bottom: 2px solid #e5c100; padding: 0 1px; }
+mark.anno.finding { background: #ffe0d4; border-bottom-color: var(--accent); }
+@media (prefers-color-scheme: dark) { mark.anno { background: #4a4214; } mark.anno.finding { background: #4a2a1e; } }
+a.anno-ref { font: 700 10px var(--sans); vertical-align: super; margin-left: 1px; padding: 0 3px; border-radius: 6px; background: var(--accent); color: var(--paper); text-decoration: none; }
+.notes-off mark.anno { background: none; border: 0; } .notes-off a.anno-ref { display: none; }
+:target.review, .review :target { outline: 2px solid var(--accent); outline-offset: 2px; }
+.review-how { margin-top: 32px; font-size: 15px; color: var(--soft); }
+.review-how pre { max-height: 360px; overflow: auto; }
+.list-row { display: flex; flex-direction: column; gap: 6px; }
+.list-verdicts { display: flex; flex-wrap: wrap; gap: 4px; }
+math.anno-math { outline: 2px solid #e5c100; outline-offset: 1px; border-radius: 2px; } math.anno-math.finding { outline-color: var(--accent); }
+.notes-off math.anno-math { outline: 0; }

@@ -31,21 +31,22 @@ The design and every field: [`spec/SPEC.md`](spec/SPEC.md) (served at `/spec/`).
 | path | |
 |---|---|
 | `index.html` | **generated** (the front page, cards static). Also the SPA fallback for every unknown path, so absolute paths only |
-| `js/app.js` | router and pages: `/`, `/<actor>`, `/<actor>/<slug>[/v<n>]`, `/v<n>/doc/<path>` (another document of the version; `?doc=` also works), `?file=<path>`, `/at/<did>/<collection>/<rkey>`. On a prerendered page it leaves the static content up until its own render is ready (`data-prerendered` on `#main`) |
-| `js/page.js` | the markup of every page as strings, no DOM: the app and `prerender.mjs` both draw with it, so a static page and a live one cannot drift. Change a page here |
+| `js/app.js` | router and pages: `/`, `/<actor>`, `/<actor>/<slug>[/v<n>]`, `/v<n>/doc/<path>` (another document of the version; `?doc=` also works), `?file=<path>`, `/at/<did>/<collection>/<rkey>`, `/list/<curator>/<rkey>` (a Bluesky list read as a journal). Reviews are gathered by backlink (`.paper`, `.subject.uri`, then `.respondsTo.uri`) and their quoted notes placed in the text (`placeNotes`). On a prerendered page it leaves the static content up until its own render is ready (`data-prerendered` on `#main`) |
+| `js/page.js` | the markup of every page as strings, no DOM: the app and `prerender.mjs` both draw with it, so a static page and a live one cannot drift. Change a page here. Also the review pieces: `reviewHtml`, `reviewTemplate`, and `locate`/`normalizeWithMap`/`quoteText`, which find a reviewer's quotation in rendered text (unit-tested in the selftest's 3b) |
 | `js/pandoc.js` | the Pandoc-Markdown subset renderer, no DOM. **Raw HTML is always escaped and `safeUrl` refuses script and data URLs**: every source on the network is untrusted. Keep it that way |
 | `js/latex.js` | LaTeX → the same Pandoc Markdown, then rendered as above: macros, numbering and `\ref`, figures and subfigures, tables, natbib/biblatex citations, `.bib` (`parseBib`), `thebibliography`, a `.bbl` for a missing `.bib`. What it passes over is counted in `unknown` (logged by the reader). Hardened on three arXiv sources; add a failing construct to the selftest's 4b before fixing it |
 | `vendor/pdfjs/` | pdf.js 4.10.38 (Apache-2.0), loaded only for a paper with PDF figures, `isEvalSupported: false` |
 | `js/cite.js` | references (CSL-JSON or `text`) in author-year, numeric, label styles, with `checked` badges |
 | `js/cid.js` | blob CIDs (raw) and record CIDs (DAG-CBOR); proven against live records in `test/fixtures/` |
-| `js/net.js` | handle → DID → PDS; `getRecord`/`listRecords`/`getBlob` network-first with `mirror/` fallback; every blob verified; reviews via Constellation backlinks |
+| `js/net.js` | handle → DID → PDS; `getRecord`/`listRecords`/`getBlob` network-first with `mirror/` fallback; every blob verified; reviews via Constellation backlinks; `getList` reads a Bluesky list from the public AppView |
 | `vendor/temml/` | Temml 0.14.0 (MIT), TeX → MathML |
 | `mirror/` | **generated** by `tools/pack.mjs`: `index.json`, `<did with : as _>/<collection>/<rkey>.json` (`{uri, cid, value}`, the getRecord shape) and `blobs/<cid>` |
 | `tools/papers.json` | the papers this repo carries: slug, series, links, thumbnail, and one entry per version (status, date, the code commit) |
 | `tools/adapters.mjs` | turns each paper's directory (`four/papers/p1/v1`, `kata/papers/r1`, `kata/papers/w1`) into a source tree; the conversion rules for each are commented there |
-| `tools/prerender.mjs` | **the static site** from `mirror/`: `index.html`, `<handle>/` (the author, each paper, each version, `doc/<path>/` for supplements and reviews, `source/<path>` for every text file as the record holds it), `spec/index.html`, `robots.txt`, `sitemap.xml`, `llms.txt`. Owns everything under `<handle>/`. Figures are `<img>`s on the PDS's `getBlob`, not copies |
+| `tools/prerender.mjs` | **the static site** from `mirror/`: `index.html`, `<handle>/` (the author, each paper, each version, `doc/<path>/` for supplements and reviews, `source/<path>` for every text file as the record holds it, `review.json`, a review of the version ready to fill in), `spec/index.html`, `robots.txt`, `sitemap.xml`, `llms.txt`. Owns everything under `<handle>/`. Figures are `<img>`s on the PDS's `getBlob`, not copies |
 | `tools/publish.mjs` | puts the mirror to the PDS; see below |
 | `tools/serve.mjs` | local server with SPA fallback, `:8787` |
+| `test/fixtures/review.json` | a review of charge-law-4d v1 marked as a fixture: the selftest validates it and checks its quotations; use it with mocked Constellation and PDS answers to see the reader draw a review. Never publish it |
 | `test/rxiv.selftest.mjs` | CIDs, lexicon validation of every mirror record, mirror integrity, `pack --check`, `prerender --check` (and that each static page carries its paper), renderer and citation units |
 | `_redirects` | `/minormobius.bsky.social/*` → `/minomobi.com/*`: where the papers were going to live before they moved, unpublished |
 | `tangled/` | README and LICENSE for the Tangled copy |
@@ -97,3 +98,8 @@ back to `false` after the run, so a later edit to the file cannot publish by acc
   the fixture; real arXiv sources are the better test (fetch `arxiv.org/e-print/<id>`, never commit them).
 - Inline math followed by a digit (`3$\times$3`) gets an invisible word joiner from the converter: Pandoc's rule is that
   a `$` followed by a digit does not close math, and pandoc.js keeps it.
+- Reviews are not prerendered: they come from other people's repositories at read time, so a static page carries only
+  "Review this version" and its template. An agent without JavaScript finds reviews the way `llms.txt` says, through
+  Constellation.
+- A review's `reviewer` (name, model, operator) is what the reviewer *says*. The repository the record lives in is the only
+  verified identity, and the card always shows it.

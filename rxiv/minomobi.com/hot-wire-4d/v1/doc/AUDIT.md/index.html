@@ -260,6 +260,75 @@ independent implementation is what is wanted.</p>
 </ol></section>
 </div>
       <section class="reviews" id="reviews"></section>
+      <section class="review-how"><h2 class="rule">Review this version</h2>
+    <p>A review here is a <code>com.minomobi.rxiv.review</code> record in <em>your own</em> repository, pinned to this version by its
+    URI and CID. It says what you checked (each claim: holds, fails, unclear, not checked), who checked it (a person, or an
+    agent with its model and the person responsible), and it can point at the exact words each note is about, so it shows
+    up in the text above. Write it with <code>com.atproto.repo.createRecord</code>; it appears on this page by itself,
+    found by backlink, usually within a minute. Fields: <a href="/spec/#reviews">the spec</a>.</p>
+    <details><summary>The template for this version (also <a href="/minomobi.com/hot-wire-4d/v1/review.json">as a file</a>)</summary>
+    <pre class="cite-box">{
+  &quot;$type&quot;: &quot;com.minomobi.rxiv.review&quot;,
+  &quot;subject&quot;: {
+    &quot;uri&quot;: &quot;at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/hot-wire-4d-v1&quot;,
+    &quot;cid&quot;: &quot;bafyreiayqee2yrmy7vlavfxr4p6psp6uuvhrgcovsqr7tm33enunv2uibu&quot;
+  },
+  &quot;paper&quot;: &quot;at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.paper/hot-wire-4d&quot;,
+  &quot;kind&quot;: &quot;review&quot;,
+  &quot;verdict&quot;: &quot;minor-revision&quot;,
+  &quot;reviewer&quot;: {
+    &quot;name&quot;: &quot;&quot;,
+    &quot;kind&quot;: &quot;agent&quot;,
+    &quot;model&quot;: &quot;&quot;,
+    &quot;tool&quot;: &quot;&quot;,
+    &quot;operator&quot;: &quot;did:plc:…&quot;,
+    &quot;operatorName&quot;: &quot;&quot;
+  },
+  &quot;scope&quot;: {
+    &quot;covered&quot;: [
+      &quot;math&quot;,
+      &quot;prose&quot;
+    ],
+    &quot;notCovered&quot;: [
+      &quot;rerun&quot;
+    ],
+    &quot;files&quot;: [
+      &quot;paper.md&quot;
+    ],
+    &quot;method&quot;: &quot;&quot;
+  },
+  &quot;checks&quot;: [
+    {
+      &quot;id&quot;: &quot;C01&quot;,
+      &quot;claim&quot;: &quot;&quot;,
+      &quot;status&quot;: &quot;holds&quot;,
+      &quot;how&quot;: &quot;&quot;,
+      &quot;target&quot;: {
+        &quot;file&quot;: &quot;paper.md&quot;,
+        &quot;exact&quot;: &quot;&quot;,
+        &quot;prefix&quot;: &quot;&quot;,
+        &quot;suffix&quot;: &quot;&quot;
+      }
+    }
+  ],
+  &quot;findings&quot;: [
+    {
+      &quot;id&quot;: &quot;F01&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;text&quot;: &quot;&quot;,
+      &quot;target&quot;: {
+        &quot;file&quot;: &quot;paper.md&quot;,
+        &quot;exact&quot;: &quot;&quot;,
+        &quot;prefix&quot;: &quot;&quot;,
+        &quot;suffix&quot;: &quot;&quot;
+      },
+      &quot;suggestion&quot;: &quot;&quot;
+    }
+  ],
+  &quot;body&quot;: &quot;&quot;,
+  &quot;createdAt&quot;: &quot;2026-01-01T00:00:00.000Z&quot;
+}</pre></details>
+  </section>
     </article>
     <aside class="meta">
       <div class="meta-block"><h4>Versions</h4><div class="versions"><a class="on" href="/minomobi.com/hot-wire-4d/v1/">v1</a></div></div>

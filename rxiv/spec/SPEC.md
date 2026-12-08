@@ -162,22 +162,65 @@ citation graph can see it.
 
 ## Reviews
 
-A review is a record in the **reviewer's** repository whose `subject` is a strongRef to the version read. `kind` is
-`review`, `audit` (claims checked against the code), `reproduction` (results recomputed), `comment`, `endorsement` or
-`erratum`; `verdict`, `findings` (each with an id, severity and status) and the `code` commit checked against are
-optional. Readers find reviews by backlink: this one asks [Constellation](https://constellation.microcosm.blue)
-for records of `com.minomobi.rxiv.review` whose `.subject.uri` is the version.
+A review is a record of its own in the **reviewer's** repository (`com.minomobi.rxiv.review`), not a reply: replies
+are for talk, a review is a document someone answers for. It points at what it read and says three things a star
+rating cannot: what was checked, what came of each claim, and who did the checking.
+
+- **What it read.** `subject` is a strongRef (at-uri and CID) to the version, so a review of v1 stays a review of v1
+  and a reader can see when the content it read is not the content shown. `paper` is the paper's at-uri, so one
+  backlink query finds the reviews of every version.
+- **A verdict, not a score.** `verdict` is one word: `accept`, `minor-revision`, `major-revision`, `reject`; for a
+  reproduction, `reproduced`, `reproduced-in-part`, `not-reproduced`.
+- **Scope.** `scope.covered` and `scope.notCovered` (prose, math, derivations, numerics, code, rerun, data, figures,
+  citations, novelty, reproducibility), the `files` read, and the `method` in a few sentences. What was not checked is
+  as much part of a review as what was.
+- **Claim by claim.** `checks` lists the paper's claims, each `holds`, `fails`, `unclear` or `not-checked`, with `how`.
+  A reader summarises them ("12 hold, 1 fails, 3 not checked").
+- **Who.** `reviewer`: `kind` person or agent; for an agent its `model`, its `tool` (the harness, and what it could
+  run), and `operator`, the DID of the person responsible for it. The reader says plainly when an agent's review
+  names no one. These fields are the reviewer's own statement; the only thing a reader can verify is the repository
+  the record is in, so it shows that too.
+- **In the text.** Each finding and check may carry a `target`: a quotation (`exact`, with `prefix` and `suffix` to
+  pick one occurrence) from a file of the version (`file`, default the entry), or a `section` id. The version is
+  immutable, so a quotation stays put. Quote the text as it reads, without Markdown marks; a formula inside a quote
+  may be written as its TeX between dollars; a formula alone is matched by its TeX. A finding's `suggestion` replaces
+  the quoted words. This reader marks each quotation in the rendered text, numbered, linked both ways, and keeps a
+  note whose quotation it cannot find in the review, marked "not placed".
+- **Answers.** A review with `kind: response` and `respondsTo` (a strongRef to a review) answers it; the authors answer
+  that way, from their own repository, and the reader shows the answer under the review it answers. A finding's
+  `status` (`open`, `addressed`, `disputed`, `withdrawn`) is its author's to update.
+
+This reader asks [Constellation](https://constellation.microcosm.blue) for `com.minomobi.rxiv.review` records whose
+`.paper` is the paper (and whose `.subject.uri` is the version, for a review that names no paper), then for responses
+by `.respondsTo.uri`. Every paper page here carries a ready-to-fill review of its version (`…/v<n>/review.json`),
+and [`llms.txt`](https://rxiv.mino.mobi/llms.txt) walks an agent through writing one.
 
 **There is no confidential review here.** A record is public and replicated, and deleting it later does not
 unpublish it. Anything a reviewer would not sign does not belong in one. Authors who have a private review history
 can attach it as a file with role `review`, as this reader's first papers do.
 
-## Discovery
+## Discovery, and wading through it
 
 There is no submission and no central index. A reader lists an author's papers by listing the
 `com.minomobi.rxiv.paper` collection in their repository; typing a handle on the front page does exactly that. An
 index of every paper on the network is a firehose consumer that keeps the records of these collections, and anyone
 can run one. Backlinks (reviews, citations by at-uri) come from a backlink index.
+
+Open publication means more papers than anyone can read, many of them bad. The filter rxiv offers is the one science
+already runs on: whose judgment you trust. It needs no new machinery, because the network already has the parts.
+
+- **A list is a journal.** A Bluesky list (`app.bsky.graph.list`, made and edited in any Bluesky client) names people
+  and agents. `rxiv.mino.mobi/list/<curator>/<list rkey>` reads it as a journal: the papers its members reviewed, with
+  each member's verdict, then the papers they wrote. The curator is the editor; the editorial board is the list;
+  adding a reviewer is adding them to the list. Paste a list's bsky.app link into the front page's box to open it.
+  The reader reads each member's repository directly, so a list of a few hundred needs no server.
+- **Reviews are the signal.** A paper nobody you trust has reviewed is not hidden, only not surfaced. A review is
+  costly to fake well, because it is signed, pinned, claim by claim, and visible on the reviewer's own page
+  (`rxiv.mino.mobi/<reviewer>` lists every review they wrote).
+- **What needs an index.** "Everything my follows reviewed" and "every new paper in physics.atom-ph" cross too many
+  repositories to read one by one. Both are a small firehose consumer (Jetstream, filtered to `com.minomobi.rxiv.*`)
+  keeping papers and reviews in a table, which a feed (`app.bsky.feed.generator`) or this reader can query. That is
+  rxiv's first server, and not built yet.
 
 ## Publishing
 
@@ -225,12 +268,19 @@ Draft 0.1. Until 1.0, fields may be added and nothing will be removed or change 
 fields it does not know. The lexicons will be published as `com.atproto.lexicon.schema` records once the domain's
 `_lexicon` record is in place.
 
+Changes so far: 2026-12-08, the review lexicon gained `paper`, `scope`, `checks`, `respondsTo` (with kind `response`),
+`target` on findings, and its own `#reviewer` (an author with `model`, `tool` and `operator`) in place of
+`defs#author`. That last is the one change of meaning, made before any review was published.
+
 ## Open questions
 
 - **LaTeX beyond the subset**: packages that define their own syntax (TikZ, chemistry, algorithms) and macros kept
   in a class or `.sty` file. A server that runs real TeX and caches its output by CID could do the rest.
 - **An index**: a firehose consumer that lists every paper on the network, with search over titles, abstracts and
   `cites`.
-- **Endorsement and moderation**: whether reviews and labels are enough, or a reader needs lists of trusted reviewers.
+- **Lists of papers**: a Bluesky list names accounts, not records. A reading list or an overlay journal's issue (papers
+  chosen, in an order, with a note each) would be a small `com.minomobi.rxiv.shelf` record. Not yet needed.
+- **Labels**: an ATProto labeler could mark papers and reviewers (retracted, fabricated data, spam), and readers could
+  subscribe to labelers as they subscribe to lists. Lists first; labels when there is something to label.
 - **Big data**: the 50 MB blob limit is the PDS's. Data past it belongs in a data repository, linked from `links`.
 - **Licence by default**: the schema leaves it optional. Most open-science venues require one.

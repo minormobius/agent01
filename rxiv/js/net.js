@@ -116,3 +116,15 @@ export async function backlinks(target, collection, path) {
     return r.linking_records || [];
   } catch { return []; }
 }
+
+/* a Bluesky list (app.bsky.graph.list, any purpose) and its members, from the public AppView: { list, members } */
+export async function getList(uri) {
+  const members = []; let list = null, cursor = "";
+  do {
+    const r = await getJson(`${PUBLIC_API}/xrpc/app.bsky.graph.getList?${new URLSearchParams({ list: uri, limit: "100", ...(cursor ? { cursor } : {}) })}`);
+    list = r.list;
+    for (const it of r.items) members.push({ did: it.subject.did, handle: it.subject.handle, name: it.subject.displayName });
+    cursor = r.cursor || "";
+  } while (cursor && members.length < 1000);
+  return { list, members };
+}
