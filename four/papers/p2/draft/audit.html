@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="399cb657d5beaa21ead028ca6adb2b9780162659e7bcacdbe621cbfbe6990a26" />
+<meta name="source-sha256" content="4c441885fb7feaeb7b892332cfa8f119c0605afa3f311f2cae86170fd5704688" />
 <title>Paper 4 · Audit sheet: what to reproduce, and what would count as agreement</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../../p1/paper.css" />
@@ -91,7 +91,7 @@ not move; its last stage (element 20 ash, 1.44 GK) can no longer be
 reached by a hydrostatic core.</p>
 <p><strong>F02 (high): the gas’s composition in the four-dimensional
 equation of state. Fixed in code (2026-12-04); the Ledoux column rerun
-(2026-12-06), Schwarzschild’s in progress.</strong> Every non-proton
+(2026-12-06), Schwarzschild’s (2026-12-08).</strong> Every non-proton
 charge up to 2 is counted as helium-4, the electron fraction is always
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(1+X)/2</annotation></semantics></math>,
 and the heavy charge is passed where a mass fraction is expected; the
@@ -112,10 +112,15 @@ evolve4-31b): the helium-3 stars live 10–29% longer to exhaustion, the
 stars near our strength 1–7%, the rest within about 1%, and all twelve
 of the earlier tracks’ stops recur at the same central hydrogen. Section
 4’s ages and held ash are from these tracks (the ledger’s stage
-“audit”). Schwarzschild’s column is being rerun the same way; until it
-reports, the edge comparison stays on the earlier code, where both
-columns agree. The second generation and the explosion chain are not
-rerun (the latter is blocked by F01).</p>
+“audit”). Schwarzschild’s column is rerun the same way (evolve4-31 to
+-31h, tag f02s), and the edge comparison is redone on it: Ledoux is
+still the shorter side wherever the two differ, and the stars it moves
+by more than 2% are 18 of 45, as before; three of the earlier
+Schwarzschild stops recur, and its one runaway (G 10<sup>−17</sup>, s
+1.65, 2.0 M<sub>Ch</sub>) does not. Five stars whose Ledoux runs stop,
+so that they enter the comparison only as lower bounds, are being
+carried a last leg on Schwarzschild. The second generation and the
+explosion chain are not rerun (the latter is blocked by F01).</p>
 <p><strong>F03 (high): “Ledoux” is a stand-in. Text corrected; the
 criterion itself is not implemented.</strong> The rule that runs holds a
 layer out of the stirred core when its hydrogen differs from the core’s
@@ -746,7 +751,7 @@ their central hydrogen, in 9.6–147 Gyr. At
 = 10<sup>−14</sup>, 10<sup>−17</sup> and 10<sup>−20</sup> of ours: 36,
 104, 147 Gyr. On Ledoux’s and Schwarzschild’s criteria for the stirred
 core’s edge, 27 of 45 stars agree to 2% and the rest part by up to
-50%.</p>
+46%.</p>
 <p><strong>Agreement:</strong> a re-run’s half-hydrogen age within
 1%.</p>
 <p><strong>It would overturn the paper</strong> if Sun analogues near

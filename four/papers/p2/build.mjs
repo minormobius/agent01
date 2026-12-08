@@ -378,20 +378,21 @@ function bracketNumbers() {
   const pc = (x) => `${Math.round(Math.abs(100 * x))}%`, sig = (x) => String(Number(x.toPrecision(2)));
   if (held.some((x) => x.vsSchwarzschild > 0)) throw new Error("bracket4: a star lives longer on Ledoux than on Schwarzschild: the text says Ledoux is the shorter side");
   if (close.length < both.length / 2) throw new Error("bracket4: most stars no longer agree to 2% between the criteria: rewrite the text");
-  const big = held.filter((x) => x.vsSchwarzschild < -0.1), midd = held.filter((x) => x.vsSchwarzschild >= -0.1), hv = (a) => a.map((x) => x.vsSchwarzschild), pv = close.filter((x) => x.vsProduction != null).map((x) => x.vsProduction);
-  if (!pv.length || pv.some((x) => x > 0)) throw new Error("bracket4: a star now lives longer than in production: the text says shorter");
+  const big = held.filter((x) => x.vsSchwarzschild < -0.1), midd = held.filter((x) => x.vsSchwarzschild >= -0.1), hv = (a) => a.map((x) => x.vsSchwarzschild), pp = close.filter((x) => x.vsProduction != null), pv = pp.filter((x) => x.vsProduction < 0).map((x) => x.vsProduction), pl = pp.filter((x) => x.vsProduction > 0);
+  // the audited gas lengthens the helium-3 stars (F02): against production, only those at s ≥ 1.8 may come out longer
+  if (!pv.length || !pl.length || pl.some((x) => x.s < 1.8)) throw new Error("bracket4: the text says the stars at s ≥ 1.8 alone outlive production, the rest shorter");
   const name = (x) => `G = ${Gs(x.G)}, s = ${x.s}, ${x.m} M~Ch~`;
   const mv = B.ours.filter((x) => x.vsSchwarzschild != null && Math.abs(x.vsSchwarzschild) > 0.01), still = B.ours.filter((x) => x.vsSchwarzschild != null && Math.abs(x.vsSchwarzschild) <= 0.01);
   if (mv.some((x) => x.vsSchwarzschild > 0)) throw new Error("bracket4: one of ours lives longer on Ledoux");
   const r = B.stars.find((x) => x.G === 1e-17 && x.s === 1.65 && x.m === 2);
-  if (!r || r.ledoux?.bound || r.schwarzschild?.bound !== "stop") throw new Error("bracket4: the text says G 1e-17 s 1.65 2.0 stops under Schwarzschild and finishes under Ledoux");
+  if (!r || r.ledoux?.bound || r.schwarzschild?.bound || !(r.vsSchwarzschild < -0.02)) throw new Error("bracket4: the text says G 1e-17 s 1.65 2.0 finishes both ways on the audited gas, shorter under Ledoux");
   const sc = (dX) => { const v = B.scan?.runs.find((x) => x.dX === dX); if (!v) throw new Error(`bracket4: no tolerance-scan run at ΔX ${dX}`); return f(v.Xc, 3); };
   return { bN: String(both.length), bClose: String(close.length), bMidN: String(midd.length), bMidLo: pc(Math.max(...hv(midd))), bMidHi: pc(Math.min(...hv(midd))), bBigN: String(big.length), bBigList: big.map(name).join("; "),
     // every star the edge moves by more than 2%, as a table: gravity, strength, mass, both lives, the difference
     bTable: ["| $G$ (× ours) | $s$ | mass (M~Ch~) | Ledoux shorter by | Ledoux (Gyr) | Schwarzschild (Gyr) |", "|---|---|---|---|---|---|",
       ...held.slice().sort((a, b) => a.vsSchwarzschild - b.vsSchwarzschild).map((x) => `| ${Gs(x.G)} | ${x.s} | ${x.m} | ${pc(x.vsSchwarzschild)} | ${sig(x.ledoux.life)} | ${sig(x.schwarzschild.life)} |`)].join("\n"),
-    bBigLo: pc(Math.max(...hv(big))), bBigHi: pc(Math.min(...hv(big))), bRegrowMax: sig(Math.max(...both.map((x) => x.regrow))), bProdLo: pc(Math.max(...pv)), bProdHi: pc(Math.min(...pv)),
-    bOursMove: `${mv.map((x) => `${pc(x.vsSchwarzschild)} shorter at ${x.m} M☉`).join(" and ")}, ${still.map((x) => x.m).join(", ").replace(/, ([^,]*)$/, " and $1")} M☉ within 1%, and ${B.ours.filter((x) => x.ledoux?.bound === "limit").map((x) => x.m).join(" and ")} M☉ outliving the 20 Gyr limit either way`, b165: sig(r.ledoux.life),
+    bBigLo: pc(Math.max(...hv(big))), bBigHi: pc(Math.min(...hv(big))), bRegrowMax: sig(Math.max(...both.map((x) => x.regrow))), bProdLo: pc(Math.max(...pv)), bProdHi: pc(Math.min(...pv)), bProdHeLo: pc(Math.min(...pl.map((x) => x.vsProduction))), bProdHeHi: pc(Math.max(...pl.map((x) => x.vsProduction))),
+    bOursMove: `${mv.map((x) => `${pc(x.vsSchwarzschild)} shorter at ${x.m} M☉`).join(" and ")}, ${still.map((x) => x.m).join(", ").replace(/, ([^,]*)$/, " and $1")} M☉ within 1%, and ${B.ours.filter((x) => x.ledoux?.bound === "limit").map((x) => x.m).join(" and ")} M☉ outliving the 20 Gyr limit either way`, b165: pc(r.vsSchwarzschild), bMovedN: `${held.length} of ${both.length}`,
     bScan01: sc(0.01), bScan02: sc(0.02), bScan05: sc(0.05), bScanSw: sc(null) };
 }
 function ageNumbers() {
@@ -529,7 +530,7 @@ addEventListener("message",e=>{if(on&&e.source===on.f.contentWindow&&e.data&&e.d
    anchored; the methods page and supplement S1 stay their own pages, linked at the end. Built from the filled drafts. */
 const PAPER = ["intro.md", "windows.md", "lifetimes.md", "ageing.md", "abundances.md", "discussion.md"];
 export const TITLE2 = "Choosing the nuclear and gravitational laws for four dimensions: how its stars burn and what they make";
-const NOTICE = "::: p-notice\n**Under revision after audit (2026-12-03).** An independent audit found that the electron pressure behind the stars' ending failed silently near the Chandrasekhar mass; corrected, no hydrostatic core below the limit ignites its ash. Everything from the explosions on (their yields, section 5's galaxy and the second generation's mix) is conditional on an ending not yet modelled. The four-dimensional gas's composition is corrected too, and every star rerun on it (section 4's ages; Schwarzschild's column, for the edge comparison, is being rerun). The audit's findings and what has been done about each are on [the audit sheet](audit.html#audit-2026-12-03).\n:::";
+const NOTICE = "::: p-notice\n**Under revision after audit (2026-12-03).** An independent audit found that the electron pressure behind the stars' ending failed silently near the Chandrasekhar mass; corrected, no hydrostatic core below the limit ignites its ash. Everything from the explosions on (their yields, section 5's galaxy and the second generation's mix) is conditional on an ending not yet modelled. The four-dimensional gas's composition is corrected too, and every star rerun on it (section 4's ages, and Schwarzschild's column beside them for the edge comparison). The audit's findings and what has been done about each are on [the audit sheet](audit.html#audit-2026-12-03).\n:::";
 function assemblePaper(filled) {
   const clean = (md) => md.replace(/<!--[\s\S]*?-->\n?/g, "").trim();
   const sec = (md, n) => clean(md).replace(/^# (.+)$/m, `## ${n} · $1 {#sec-${n}}`).split("\n").map((l, i) => (i > 0 && /^##+ /.test(l) ? `#${l}` : l)).join("\n");

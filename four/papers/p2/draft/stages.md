@@ -22,7 +22,7 @@ none: their results were read as they came. That is said plainly rather than rec
 failed, or when it introduced or replaced a convention. Bugs found and fixed on the way are not stages; they are in the
 code's history. Each stage lists what it replaced and by what, the runs behind it, what moved (with the earlier value
 and where it was recorded), and what held. The earlier values are historical: by their nature they are no longer in the
-data. Of the 58 entries, 25 are marked ✓: the value given is recomputed from the committed data each
+data. Of the 59 entries, 25 are marked ✓: the value given is recomputed from the committed data each
 time the paper is built, and the build stops if they disagree. 0 marked ⧗ waits on a run in progress.
 
 ### S1.1 Proton + proton computed (2026-11-11)
@@ -257,7 +257,7 @@ time the paper is built, and the build stops if they disagree. 0 marked ⧗ wait
 | what moved | before | after |
 |---|---|---|
 | the 4D Sun analogue's life | 10.6–177 Gyr (complete equilibrium, Schwarzschild, the old gravity quadrature) | the range below; the s 1.5152 analogues stop where their stirred core switches off (lower bounds) |
-| how many stars' lives the boundary criterion moves by more than 2% | not asked (Schwarzschild only) | those whose unstable region runs past the mixed core into hydrogen-richer layers; Ledoux always the shorter ✓ |
+| how many stars' lives the boundary criterion moves by more than 2% | not asked (Schwarzschild only) | those whose unstable region runs past the mixed core into hydrogen-richer layers; Ledoux always the shorter |
 | elements past helium in an aged analogue at s ≤ 1.55, as a share of its mass | 9–30% | from the final run's tracks (the s 1.5152 ladder stars stop at core switch-offs, so their processed cores are lower bounds) |
 | the net yield p at s ≤ 1.55, over every declared choice | 0.049–0.25 | from the final run's tracks (the s 1.5152 ladder stars stop at core switch-offs, so their processed cores are lower bounds) ✓ |
 
@@ -295,7 +295,7 @@ time the paper is built, and the build stops if they disagree. 0 marked ⧗ wait
 
 ### S1.20 The audited gas: the electron pressure past p_F ≈ 51 m_ec and the 4D composition counted species by species (2026-12-06)
 
-**Replaced:** an electron pressure that capped silently past p_F ≈ 51 m_ec (F01), and a 4D equation of state that took every Z ≤ 2 non-proton as helium-4, with Y_e = (1+X)/2 and an unbracketed density shortcut (F02). **By:** burning.js's electronPressure bracketed and integrated past the old cap (bit-identical inside it); evolve.mjs's 4D composition carrying Y_e and the ions' count species by species; every 4D Ledoux star rerun from zero age on it (tag f02). Ours' tracks and every number from runs not rerun stay as computed: the Schwarzschild column (until its rerun, tag f02s), the second generation and the explosion chain (blocked on an ending model). **Runs:** `evolve4-30 to -30g (Ledoux, tag f02); the last star carried on in evolve4-31 and -31b`.
+**Replaced:** an electron pressure that capped silently past p_F ≈ 51 m_ec (F01), and a 4D equation of state that took every Z ≤ 2 non-proton as helium-4, with Y_e = (1+X)/2 and an unbracketed density shortcut (F02). **By:** burning.js's electronPressure bracketed and integrated past the old cap (bit-identical inside it); evolve.mjs's 4D composition carrying Y_e and the ions' count species by species; every 4D star rerun from zero age on it, Ledoux (tag f02) and Schwarzschild beside it (tag f02s). Ours' tracks and every number from runs not rerun stay as computed: the second generation and the explosion chain (blocked on an ending model). **Runs:** `evolve4-30 to -30g (Ledoux, tag f02); the last star carried on in evolve4-31 and -31b`, `evolve4-31 to -31h (Schwarzschild, tag f02s)`.
 
 **Decision rule, fixed before the results:** the audit's (Astra, 2026-12-03, F01 and F02) and the PI's (2026-12-05: "Yes queue the ledoux"; 2026-12-06: the regeneration and the Schwarzschild rerun).
 
@@ -303,6 +303,7 @@ time the paper is built, and the build stops if they disagree. 0 marked ⧗ wait
 |---|---|---|
 | the 4D Sun analogue's life | 9.1–148 Gyr (helium-3 counted as helium-4 in the gas) | the range below; the helium-3 stars live 10–29% longer to exhaustion, the stars near our strength 1–7% ✓ |
 | elements past helium in an aged analogue at s ≤ 1.55, as a share of its mass | 7–28% | from the audited tracks; the s 1.5152 and s 1.55 analogues stop where the earlier tracks did (lower bounds) ✓ |
+| how many stars' lives the boundary criterion moves by more than 2% | 18/45, Schwarzschild's column still on the earlier gas: across the two gases the helium-3 stars would have read as longer under Ledoux | both columns on the audited gas: the same count, two stars in and two out (G 10⁻¹⁷ s 1.65 1.6 and 2.0 in, s 1.65 2.5 and s 1.7 0.82 out); Ledoux always the shorter; v2's runaway at s 1.65 2.0 does not recur ✓ |
 
 | what held | |
 |---|---|

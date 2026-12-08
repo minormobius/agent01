@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="4dd51cafa648e697eb88ad099ce6750e75e0c08d92576bc1b868eef77b31fd2f" />
+<meta name="source-sha256" content="96bce07e26f9b28092d17ff54ee0c9c21ba0d1c30a7cb49dbe76b83383784ecc" />
 <title>Paper 4 · Supplement S1: how the model was built, and what each stage changed</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../../p1/paper.css" />
@@ -47,7 +47,7 @@ way are not stages; they are in the code’s history. Each stage lists
 what it replaced and by what, the runs behind it, what moved (with the
 earlier value and where it was recorded), and what held. The earlier
 values are historical: by their nature they are no longer in the data.
-Of the 58 entries, 25 are marked ✓: the value given is recomputed from
+Of the 59 entries, 25 are marked ✓: the value given is recomputed from
 the committed data each time the paper is built, and the build stops if
 they disagree. 0 marked ⧗ waits on a run in progress.</p>
 <h3 id="s1.1-proton-proton-computed-2026-11-11">S1.1 Proton + proton
@@ -999,7 +999,7 @@ core switches off (lower bounds)</td>
 2%</td>
 <td>not asked (Schwarzschild only)</td>
 <td>those whose unstable region runs past the mixed core into
-hydrogen-richer layers; Ledoux always the shorter ✓</td>
+hydrogen-richer layers; Ledoux always the shorter</td>
 </tr>
 <tr class="odd">
 <td>elements past helium in an aged analogue at s ≤ 1.55, as a share of
@@ -1160,12 +1160,12 @@ past p_F ≈ 51 m_ec (F01), and a 4D equation of state that took every Z ≤
 shortcut (F02). <strong>By:</strong> burning.js’s electronPressure
 bracketed and integrated past the old cap (bit-identical inside it);
 evolve.mjs’s 4D composition carrying Y_e and the ions’ count species by
-species; every 4D Ledoux star rerun from zero age on it (tag f02). Ours’
-tracks and every number from runs not rerun stay as computed: the
-Schwarzschild column (until its rerun, tag f02s), the second generation
-and the explosion chain (blocked on an ending model).
-<strong>Runs:</strong>
-<code>evolve4-30 to -30g (Ledoux, tag f02); the last star carried on in evolve4-31 and -31b</code>.</p>
+species; every 4D star rerun from zero age on it, Ledoux (tag f02) and
+Schwarzschild beside it (tag f02s). Ours’ tracks and every number from
+runs not rerun stay as computed: the second generation and the explosion
+chain (blocked on an ending model). <strong>Runs:</strong>
+<code>evolve4-30 to -30g (Ledoux, tag f02); the last star carried on in evolve4-31 and -31b</code>,
+<code>evolve4-31 to -31h (Schwarzschild, tag f02s)</code>.</p>
 <p><strong>Decision rule, fixed before the results:</strong> the audit’s
 (Astra, 2026-12-03, F01 and F02) and the PI’s (2026-12-05: “Yes queue
 the ledoux”; 2026-12-06: the regeneration and the Schwarzschild
@@ -1196,6 +1196,16 @@ its mass</td>
 <td>7–28%</td>
 <td>from the audited tracks; the s 1.5152 and s 1.55 analogues stop
 where the earlier tracks did (lower bounds) ✓</td>
+</tr>
+<tr class="odd">
+<td>how many stars’ lives the boundary criterion moves by more than
+2%</td>
+<td>18/45, Schwarzschild’s column still on the earlier gas: across the
+two gases the helium-3 stars would have read as longer under Ledoux</td>
+<td>both columns on the audited gas: the same count, two stars in and
+two out (G 10⁻¹⁷ s 1.65 1.6 and 2.0 in, s 1.65 2.5 and s 1.7 0.82 out);
+Ledoux always the shorter; v2’s runaway at s 1.65 2.0 does not recur
+✓</td>
 </tr>
 </tbody>
 </table></div>

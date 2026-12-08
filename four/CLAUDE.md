@@ -817,7 +817,16 @@ for games, and this is a modelling programme with publications to come. The game
   helium-3 stars whose Ledoux tracks stop, so none can enter the bracket's comparison: G 10⁻¹⁷ s 1.5152 1.0 (Xc 0.165, past
   nothing yet: v2 stopped at 0.055), 0.78 (0.237, crawling: 34 models a leg; v2 stopped at 0.175), 1.25 (Xc wandered
   0.18 → 0.23 → 0.20; v2 finished), G 10⁻¹¹ s 1.55 (wandering 0.08–0.10; v2 cut at 0.087), G 10⁻¹⁴ s 1.55 (0.157 → 0.066).
-  **evolve4-31h:** those 5, one a group. The bracket is rebuilt from f02 / f02s meanwhile (these 5 enter as lower bounds). The reading
+  **evolve4-31h:** those 5, one a group. **The bracket rebuilt on the audited gas (2026-12-08)** from f02 / f02s meanwhile
+  (these 5 enter as lower bounds; they stop on Ledoux, so none is compared): `bracket4.mjs ledoux=$R/LF schwarzschild=$R/SW2
+  production=$R/PR scan=keep stuck=1e-17/1.55/2.5,1e-17/1.5152/0.7812 stuckS=1e-20/1.55/2.279535952` (`stuckS=` new: a run
+  stuck on one criterion can still be burning on the other; SW2 = d31's f02s files + ours' tv2k). 45 compared, 27 within 2%,
+  18 moved (as before: in G 10⁻¹⁷ s 1.65 1.6 / 2.0, out s 1.65 2.5 / s 1.7 0.82), the largest −46% (was −50%); the cross-code
+  artefact (helium-3 stars longer on Ledoux) is gone, the largest vs +0.02%. v2's runaway at s 1.65 2.0 does not recur, so
+  the text and its gate say it finishes both ways, 9% shorter on Ledoux. Against production the stars at s ≥ 1.8 now come
+  out 2–9% longer (their helium-3, F02), the rest 1–11% shorter: a new gate (`bProdHe*`) holds that only s ≥ 1.8 outlive
+  production. Removed: the §4 caveat, the status notice's and audit F02's "being rerun", build.mjs NOTICE's; the ledger's
+  final-stage bracketMoved becomes `then`, the audit stage carries it (`now` 18/45). Figure 3 redrawn (11 diamonds). The reading
   draft, status page and hub carry the notice; the audit sheet's "audit of 2026-12-03" section tracks each finding.
   **Side calculations after the audit (2026-12-08, sandbox, not in the paper).** (1) **The α scan** (PI: "yes scan it"): the
   electric force ×f enters the barrier only as Z₁Z₂e², so heavy's ignition (`nuclei.mjs heavy`: each ash element with

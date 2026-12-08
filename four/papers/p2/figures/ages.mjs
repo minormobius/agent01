@@ -9,8 +9,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
 const A = JSON.parse(readFileSync(new URL("../data/ages4.json", import.meta.url), "utf8")), H = JSON.parse(readFileSync(new URL("../data/ash4.json", import.meta.url), "utf8")), BR = JSON.parse(readFileSync(new URL("../data/bracket4.json", import.meta.url), "utf8"));
 // the Schwarzschild twin, drawn only where bracket4's own pair (each column on one code) differs by more than 2%: so the
-// diamond says what the edge does, not what a code change between the columns did (2026-12-06: the Ledoux column is on
-// the audited code, f02; Schwarzschild's waits on its rerun)
+// diamond says what the edge does, not what a code change between the columns did (since 2026-12-08 both are on the
+// audited gas: Ledoux f02, Schwarzschild f02s)
 const brOf = (x) => BR.stars.find((y) => y.G === x.G && y.s === x.s && Math.abs(y.m / x.m - 1) < 0.01);
 const swHalf = (x) => { const b = brOf(x), l = b?.ledoux?.half, w = b?.schwarzschild?.half; return l && w && Math.abs(w / l - 1) > 0.02 ? w : null; };
 // the analogues: the star at each (G, s) whose mass is gravity.json's Sun analogue (the G 1e-17 mass ladders are not)

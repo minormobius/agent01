@@ -13,7 +13,7 @@ hydrogen, and everything heavier waits for later stages. Near our strength a fou
 its core while still burning hydrogen, because two helium-4s hold together and the captures that follow have nothing to
 stop them. That is also why the core's edge matters more here: a core that shrinks and regrows meets the gradient its
 own burning left, and Ledoux's and Schwarzschild's criteria, the two no-overshoot limits of slow mixing, part by up to
-50% in a star's life (27 of 45 stars agree to 2%).
+46% in a star's life (27 of 45 stars agree to 2%).
 
 **Explosions that skip the middle of the table.** A four-dimensional core lights its ash only at the Chandrasekhar mass,
 far denser than our exploding white dwarfs, and burns almost wholly to equilibrium. Because binding per nucleon keeps

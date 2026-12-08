@@ -14,8 +14,8 @@ lives from a frozen zero-age core, and then put them in a galaxy. Six things cam
 > ending failed silently near the Chandrasekhar mass (finding F01); corrected, no hydrostatic core below the limit
 > ignites its ash. So findings 4–6 below, and the second generation's mix in finding 3, are conditional on an ending not
 > yet modelled. The gas's composition (F02) is corrected and every four-dimensional star rerun on Ledoux's edge
-> (2026-12-06): the helium-3 stars live 10–29% longer, the rest move by a few per cent at most; Schwarzschild's column is
-> being rerun. The audit's six findings and what has been done about each: [the audit sheet](audit.html#audit-2026-12-03).
+> (2026-12-06): the helium-3 stars live 10–29% longer, the rest move by a few per cent at most; Schwarzschild's column,
+> rerun the same way, keeps the edge comparison within one gas. The audit's six findings and what has been done about each: [the audit sheet](audit.html#audit-2026-12-03).
 
 1. **Sun-like stars live far longer than assumed.** Of the {{a4grid}} Sun analogues, {{a4n}} burn half their central
    hydrogen in {{a4min}}–{{a4max}} Gyr, {{a4rlo}}–{{a4rhi}} times the 4.6 Gyr the earlier convention gave every one of
@@ -115,7 +115,7 @@ Each line says how it stands: **computed** (the book's own calculation, checked 
 - **The energy of contraction** (computed; section 4). In every final run. It moves our Sun by at most {{egSun}}% and a
   2 M☉ star to the end of its hydrogen by at most {{egM2}}%. With it, a new quadrature for the pinned gravity and the
   stirred core burnt as one zone, the four-dimensional lives come out {{bProdLo}}–{{bProdHi}} shorter than the earlier
-  runs' where the core's edge does not matter.
+  runs' where the core's edge does not matter, except at $s$ ≥ 1.8, {{bProdHeLo}}–{{bProdHeHi}} longer for their helium-3 (F02).
 - **The edge of a stirred core** (computed; section 4). Ledoux against Schwarzschild over {{bN}} stars aged both ways:
   {{bClose}} within 2%, {{bMidN}} shorter by {{bMidLo}}–{{bMidHi}} and {{bBigN}} by {{bBigLo}}–{{bBigHi}} under Ledoux;
   ours {{bOursMove}}.
