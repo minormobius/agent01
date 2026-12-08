@@ -13,10 +13,11 @@
    (-lp, -lp-eg-ld0.02-t<tag>, -lp-eg-t<tag>; the 4D ones read by runset.mjs, by their metadata, audit F06); of a run's
    finished file and checkpoint the further is taken, as ages4.mjs. A dir may hold only that column's criterion.
    stuck=<G/s/m,…> (optional): runs cut by the clock whose checkpoint no longer re-solves, so they ended there: a "stop"
-   (G 1e-17 s 1.55 2.5 M_Ch, Xc 0.054).
+   (G 1e-17 s 1.55 2.5 M_Ch, Xc 0.054). It applies to the Ledoux column, and to the others unless stuckS=<G/s/m,…> gives
+   theirs (a run stuck on one criterion can still be burning on the other).
    scan=<file,…> (optional): ours' 1.6 M☉ run at several Ledoux tolerances ΔX (files -ld<ΔX>, none for Schwarzschild),
    each's central hydrogen at 0.86 Gyr: how much the tolerance matters (sandbox runs of 2026-11-25).
-     node four/fusion/tools/bracket4.mjs ledoux=<dir> schwarzschild=<dir> production=<dir> [scan=<files>|keep]   → papers/p2/data/bracket4.json */
+     node four/fusion/tools/bracket4.mjs ledoux=<dir> schwarzschild=<dir> production=<dir> [stuck=…] [stuckS=…] [scan=<files>|keep]   → papers/p2/data/bracket4.json */
 import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { runSet } from "./runset.mjs";
 const kv = Object.fromEntries(process.argv.slice(2).map((a) => a.split("=")));
@@ -32,19 +33,19 @@ function load(dir, criterion) {
     if (!o || end > o.end + 1e-9 || (Math.abs(end - o.end) <= 1e-9 && !f.includes("ckpt"))) recs.set(key, { f, end, j }); }
   return recs;
 }
-const STUCK = (kv.stuck ?? "").split(",").filter(Boolean).map((k) => k.split("/").map(Number));
-function life(rec, key) {
+const list = (v) => (v ?? "").split(",").filter(Boolean).map((k) => k.split("/").map(Number)), STUCK = list(kv.stuck), STUCKS = kv.stuckS != null ? list(kv.stuckS) : STUCK;
+function life(rec, key, stucks = STUCK) {
   if (!rec?.j.track?.length) return null; const T = rec.j.track, last = T.at(-1), X0 = T[0].Xc, ex = at(T, 1e-3), half = at(T, X0 / 2);
   const out = { half: half && +half.toPrecision(4) };
   if (ex) return { ...out, life: +ex.toPrecision(4) };
-  const [kind, G, S_, M] = key?.split("|") ?? [], stuck = kind === "four" && STUCK.some(([g, s, m]) => g === +G && s === +S_ && Math.abs(m / +M - 1) < 1e-3);
+  const [kind, G, S_, M] = key?.split("|") ?? [], stuck = kind === "four" && stucks.some(([g, s, m]) => g === +G && s === +S_ && Math.abs(m / +M - 1) < 1e-3);
   const bound = rec.f.includes("ckpt") && !stuck ? "cut" : /no solution|didn't solve/.test(rec.j.stopped ?? "") ? "stop" : last.tGyr >= 199.99 ? "limit" : "stop";
   return { ...out, life: +last.tGyr.toPrecision(4), bound, Xc: +last.Xc.toFixed(4) };
 }
 const L = load(kv.ledoux, "ledoux"), Sw = load(kv.schwarzschild, "schwarzschild"), P = load(kv.production, "schwarzschild"), stars = [];
 for (const [key, rec] of L) {
   const [kind, G, s, m] = key.split("|"); if (kind !== "four") continue;
-  const a = life(rec, key), b = life(Sw.get(key), key), c = life(P.get(key), key), T = rec.j.track;
+  const a = life(rec, key), b = life(Sw.get(key), key, STUCKS), c = life(P.get(key), key, STUCKS), T = rec.j.track;
   const regrow = Math.max(0, ...T.map((r) => (r.qmix != null ? r.qcc - r.qmix : 0)));
   // the stirred core's smallest extent in mid-life (central hydrogen 0.6 → 0.05), and its largest after that minimum
   const mid = T.filter((r) => r.Xc <= 0.6 && r.Xc >= 0.05), kmin = mid.reduce((k, r, i) => (r.qcc < mid[k].qcc ? i : k), 0), coreMin = mid.length ? mid[kmin].qcc : null, coreAfter = mid.length ? Math.max(...mid.slice(kmin).map((r) => r.qcc)) : null;
