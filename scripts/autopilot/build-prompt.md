@@ -33,9 +33,9 @@ _Regenerated 2026-12-08 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-12-08, 100 members / 276 posts):
+**Neighborhood spark** (bisk 2026-12-08, 100 members / 286 posts):
 - Mood: Fair 🌤 (trust)
-- Distinctive words: eris, anthropic, atproto
+- Distinctive words: eris, levant, hutter
 - Top post: "it should be unacceptable that you can buy ad placement for total slop that sits above the official app you’re looking f" — @thebadcode.com
 <!-- BRIEF_END -->
 
