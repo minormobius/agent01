@@ -127,4 +127,41 @@ export function sweep(R, mag = 0.8, n = 24) {
   }
   return out;
 }
+/**
+ * The cross-slide: the parts that carry the stick to the tie plate(s), laid out for plate travel d = [right, ana].
+ * Each rack slides only along its own axis, at a fixed place, so it stays meshed with its pinion, which never moves.
+ * It drives the plate through a post fixed to the plate's edge, sliding in a cup on the rack: the right rack's cup
+ * lets the post run along ana, the ana rack's lets it run along right. Index k: 0 the right rack (below the plate,
+ * along y), 1 the ana rack (beside it, along z). Pinion angles roll without slip on the rack's pitch line.
+ */
+export const PINION = 0.12, RACK_T = 0.04;
+export function mechanism(R, d) {
+  const T = ARM * Math.sin(LOCK), G = 3 * T + 0.25, CUP = 2 * T + 0.1;
+  const groups = [-1, 1].map((sg) => R.steered.filter((w) => Math.sign(w.a0[0]) === sg)).filter((g) => g.length);
+  return groups.map((g) => {
+    const x = g.reduce((s, w) => s + w.end0[0], 0) / g.length;
+    const lo = [0, 1].map((k) => Math.min(...g.map((w) => w.end0[k + 1])) - 0.25), hi = [0, 1].map((k) => Math.max(...g.map((w) => w.end0[k + 1])) + 0.25);
+    const mid = [0, 1].map((k) => (lo[k] + hi[k]) / 2), span = [0, 1].map((k) => (hi[k] - lo[k]) / 2);
+    const plate = { x, lo: lo.map((v, k) => v + d[k]), hi: hi.map((v, k) => v + d[k]) };
+    const slots = g.map((w) => [x, w.end0[1] + d[0], w.end0[2] + d[1]]);
+    const P = (k, along, across) => (k === 0 ? [x, along, across] : [x, across, along]);   // a point by (its own axis, the other)
+    const parts = [0, 1].map((k) => {
+      const side = k === 0 ? -1 : 1, edge = k === 0 ? lo[1] : hi[0];   // the right rack sits below (−ana), the ana rack beside (+right)
+      const at = edge + side * G;                                       // the rack's fixed line across its axis
+      const centre = P(k, mid[k] + d[k], at);
+      const rack = { k, centre, axis: k, half: span[k] + T + 0.15, travel: d[k] };
+      const pc = P(k, mid[k], at + side * (RACK_T + PINION * 1.1));    // pinion: fixed, its teeth on the rack's far face
+      const ang = -d[k] / PINION;
+      const pinion = { c: pc, r: PINION, ang, gap: Math.abs(dot(sub(pc, centre), k === 0 ? [0, 0, 1] : [0, 1, 0])) };
+      // the cup on the rack's near face, and the post from the plate's edge into it
+      const cup0 = at - side * RACK_T, cup1 = cup0 - side * CUP;
+      const tipAcross = cup0 - side * (0.05 + T) + (k === 0 ? d[1] : d[0]);
+      const post = { from: P(k, mid[k] + d[k], edge + (k === 0 ? d[1] : d[0])), to: P(k, mid[k] + d[k], tipAcross) };
+      const cup = { from: P(k, mid[k] + d[k], cup0), to: P(k, mid[k] + d[k], cup1) };
+      const inCup = Math.min(Math.abs(tipAcross - cup0), Math.abs(tipAcross - cup1)) * (Math.sign(tipAcross - cup0) === -Math.sign(tipAcross - cup1) ? 1 : -1);
+      return { rack, pinion, post, cup, inCup, clear: side * (cup1 - (k === 0 ? plate.lo[1] : plate.hi[0])) };
+    });
+    return { plate, slots, x, rear: g[0].a0[0] > 0, parts };
+  });
+}
 export { RHO };

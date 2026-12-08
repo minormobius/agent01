@@ -122,7 +122,11 @@ across the turn (§6).
 - A 4D knuckle has two, so its arm's end must be held in two directions. In STEER it rides in a slot of a **tie
   plate**: free fore and aft, held right–left and ana–kata.
 - The plate is moved by **two crossed racks**, one along right and one along ana, each driven by a pinion geared to
-  the stick.
+  the stick. Neither rack can be bolted to the plate: the plate moves both ways, and a rack carried sideways would
+  leave its pinion. So it is a **cross-slide**. Each rack slides only along its own axis, past a pinion that never
+  moves, and pushes the plate through a post fixed to the plate's edge, running in a cup on the rack. The right
+  rack's cup lets the post ride along ana, and the ana rack's lets it ride along right (STEER's selftest holds every
+  pinion's mesh and every post in its cup, over every stick direction).
 - The plate moves against the stick, so arms reaching back turn the front wheels with the stick. Arms reaching
   forward, as on the octa's rear wheel, turn theirs against it.
 - The linkage is solved exactly: Newton on each knuckle's two angles. It closes to 10⁻¹³ m in all four cars, both

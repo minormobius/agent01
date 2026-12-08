@@ -83,28 +83,31 @@ function draw() {
     // the arm, fixed to the knuckle, its end in the plate's slot
     addLine(w.p, w.end, GOLD, 4); addBall(w.end, 0.06, GOLD);
   });
-  // tie plates: one for the arms reaching back, one for those reaching forward; slots run fore and aft
-  const groups = [-1, 1].map((sg) => S.sol.filter((w) => Math.sign(w.a0[0]) === sg)).filter((g) => g.length);
-  for (const g of groups) {
-    const x = g.reduce((s, w) => s + w.end0[0], 0) / g.length, ys = g.map((w) => w.end0[1]), zs = g.map((w) => w.end0[2]);
-    const y0 = Math.min(...ys) - 0.25 + d[0], y1 = Math.max(...ys) + 0.25 + d[0], z0 = Math.min(...zs) - 0.25 + d[1], z1 = Math.max(...zs) + 0.25 + d[1];
-    const C = [[x, y0, z0], [x, y1, z0], [x, y1, z1], [x, y0, z1]];
+  // tie plates (slots run fore and aft), each driven by a cross-slide: racks that only slide along their own axis,
+  // fixed pinions, and posts on the plate running in cups on the racks (steer.js `mechanism`)
+  const I3 = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+  const mech = T.mechanism(S.R, d);
+  for (const M of mech) {
+    const { x, plate: pl } = M, C = [[x, pl.lo[0], pl.lo[1]], [x, pl.hi[0], pl.lo[1]], [x, pl.hi[0], pl.hi[1]], [x, pl.lo[0], pl.hi[1]]];
     for (let i = 0; i < 4; i++) addLine(C[i], C[(i + 1) % 4], STEEL, 3);
-    for (const w of g) { const s0 = [x, w.end0[1] + d[0], w.end0[2] + d[1]]; addLine(add(s0, [-0.18, 0, 0]), add(s0, [0.18, 0, 0]), STEEL, 5, null, 0.8); }
-    // the racks: one along right under the plate, one along ana beside it; each driven by its pinion
-    const ry = [x, (y0 + y1) / 2, z0 - 0.22], rz = [x, y1 + 0.22, (z0 + z1) / 2];
-    addBox(ry, [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [0.05, (y1 - y0) / 2 + 0.25, 0.04], '#e9e4da'); addLine(ry, [x, ry[1], z0], BONE, 2);
-    addBox(rz, [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [0.05, 0.04, (z1 - z0) / 2 + 0.25], '#38f2e0'); addLine(rz, [x, y1, rz[2]], TEAL, 2);
-    const pr = 0.12;
-    addGear([x, 0, z0 - 0.22 - 0.05 - pr * 1.1], [0, 1, 0], [0, 0, 1], pr, -d[0] / pr, BONE);
-    addGear([x, y1 - d[0] + 0.22 + 0.05 + pr * 1.1, 0], [0, 1, 0], [0, 0, 1], pr, d[1] / pr, TEAL);
-    addText([x, (y0 + y1) / 2, z1 + 0.05], g[0].a0[0] < 0 ? 'tie plate' : 'tie plate (rear)', STEEL);
-    addText([x, y1 + 0.3, z1 + 0.3], 'rack: ana', TEAL); addText([x, y0 - 0.2, z0 - 0.4], 'rack: right', BONE);
+    for (const s0 of M.slots) addLine(add(s0, [-0.18, 0, 0]), add(s0, [0.18, 0, 0]), STEEL, 5, null, 0.8);
+    for (const P of M.parts) {
+      const col = P.rack.k === 0 ? '#e9e4da' : '#38f2e0', ink = P.rack.k === 0 ? BONE : TEAL;
+      const half = P.rack.k === 0 ? [0.05, P.rack.half, T.RACK_T] : [0.05, T.RACK_T, P.rack.half];
+      addBox(P.rack.centre, I3, half, col);
+      addLine(P.cup.from, P.cup.to, ink, 9, null, 0.35);
+      addLine(P.post.from, P.post.to, STEEL, 3); addBall(P.post.to, 0.03, STEEL);
+      addGear(P.pinion.c, [0, 1, 0], [0, 0, 1], P.pinion.r, P.pinion.ang, ink);
+    }
+    const [pr, pa] = M.parts;
+    addText([x, (pl.lo[0] + pl.hi[0]) / 2, pl.hi[1] + 0.05], M.rear ? 'tie plate (rear)' : 'tie plate', STEEL);
+    addText(add(pa.rack.centre, [0, 0.1, pa.rack.half * 0.7]), 'rack: ana', TEAL);
+    addText(add(pr.rack.centre, [0, -pr.rack.half * 0.7, -0.15]), 'rack: right', BONE);
   }
   // the stick, geared to the pinions
   const sb = [-0.6, 0, 0], tip = add(sb, [0.0, S.stick[0] * 0.35, S.stick[1] * 0.35]);
   addBall(sb, 0.09, '#777'); addLine(sb, add(tip, [-0.35, 0, 0]), GOLD, 5); addBall(add(tip, [-0.35, 0, 0]), 0.08, GOLD); addText(add(tip, [-0.35, 0, 0.1]), 'stick', GOLD);
-  for (const g of groups) { const x = g.reduce((s, w) => s + w.end0[0], 0) / g.length; addLine(sb, [x, 0, -0.9], '#888', 1, [2, 4], 0.5); }
+  for (const M of mech) for (const P of M.parts) addLine(sb, P.pinion.c, '#888', 1, [2, 4], 0.5);
   // the turn's axis
   if (Number.isFinite(ft.R) && ft.R < 30) { const u = [0, Math.cos(ft.psi), Math.sin(ft.psi)], w = [0, -u[2], u[1]], c = [R.x0, ft.R * u[1], ft.R * u[2]]; addLine(add(c, mul(w, -3.5)), add(c, mul(w, 3.5)), ROSE, 2.5); addText(add(c, mul(w, 3.6)), `turn axis, ${ft.R.toFixed(1)} m out`, ROSE); }
   items.sort((a, b) => b.z - a.z); for (const it of items) it.draw();
