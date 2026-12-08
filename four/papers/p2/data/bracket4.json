@@ -266,9 +266,9 @@
    },
    "schwarzschild": {
     "half": 13.47,
-    "life": 19.47,
+    "life": 19.64,
     "bound": "cut",
-    "Xc": 0.0899
+    "Xc": 0.0384
    },
    "production": {
     "half": 16.1,
@@ -416,9 +416,9 @@
    },
    "schwarzschild": {
     "half": 23.4,
-    "life": 38.59,
+    "life": 39.11,
     "bound": "cut",
-    "Xc": 0.0656
+    "Xc": 0.0077
    },
    "production": {
     "half": 26.3,
@@ -618,9 +618,9 @@
    },
    "schwarzschild": {
     "half": 110.7,
-    "life": 157,
+    "life": 164.3,
     "bound": "cut",
-    "Xc": 0.2373
+    "Xc": 0.1764
    },
    "production": {
     "half": 124.9,
@@ -646,9 +646,9 @@
    },
    "schwarzschild": {
     "half": 27.27,
-    "life": 40.47,
-    "bound": "cut",
-    "Xc": 0.1648
+    "life": 42.73,
+    "bound": "stop",
+    "Xc": 0.0551
    },
    "production": {
     "half": 29.33,
@@ -674,9 +674,9 @@
    },
    "schwarzschild": {
     "half": 8.385,
-    "life": 12.65,
+    "life": 13.44,
     "bound": "cut",
-    "Xc": 0.2025
+    "Xc": 0.027
    },
    "production": {
     "half": 9.084,

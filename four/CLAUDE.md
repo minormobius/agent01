@@ -826,7 +826,12 @@ for games, and this is a modelling programme with publications to come. The game
   the text and its gate say it finishes both ways, 9% shorter on Ledoux. Against production the stars at s ≥ 1.8 now come
   out 2–9% longer (their helium-3, F02), the rest 1–11% shorter: a new gate (`bProdHe*`) holds that only s ≥ 1.8 outlive
   production. Removed: the §4 caveat, the status notice's and audit F02's "being rerun", build.mjs NOTICE's; the ledger's
-  final-stage bracketMoved becomes `then`, the audit stage carries it (`now` 18/45). Figure 3 redrawn (11 diamonds). The reading
+  final-stage bracketMoved becomes `then`, the audit stage carries it (`now` 18/45). Figure 3 redrawn (11 diamonds).
+  **Leg h (run 48086752528, collected 2026-12-08 20:45Z), the last:** all 5 groups ran. **A fourth v2 stop recurs:** G 10⁻¹⁷
+  s 1.5152 1.0 "no solution past Xc 0.0551" (v2 0.0550). Still burning when the rerun ended, and left as lower bounds (no more
+  legs: all four stop on Ledoux, so none can be compared): G 10⁻¹⁷ s 1.5152 0.78 at Xc 0.176 (v2 stopped at 0.1746, so
+  probably about to), 1.25 at 0.027 (v2 finished), G 10⁻¹¹ / 10⁻¹⁴ s 1.55 at 0.038 / 0.0077. bracket4 rebuilt with the
+  same command: only these bounds moved; build, figure 3 and the pages unchanged; audit.md's F02 entry closed. The reading
   draft, status page and hub carry the notice; the audit sheet's "audit of 2026-12-03" section tracks each finding.
   **Side calculations after the audit (2026-12-08, sandbox, not in the paper).** (1) **The α scan** (PI: "yes scan it"): the
   electric force ×f enters the barrier only as Z₁Z₂e², so heavy's ignition (`nuclei.mjs heavy`: each ash element with
