@@ -55,6 +55,12 @@ its wake; Re 200 changes neither ratio. Run `disc-3` doubled the box: the sheet 
 checked by finite elements for n = 3 to 6), and P2's open question closed from the literature: the disc is best by the
 fractional Saint-Venant inequality (M′ is twice a fractional torsional rigidity). Run `disc-4` queued the same day at
 the PI's direction: chord Re 400, 800, 1600, because the audience is practical four-dimensional flight.
+`disc-4` lost seven of eight runs before t = 1 (explicit convection, time step too long at Re 400 and above; the queue
+shows green for a command that failed, so read `runs/<run>/*/status.json`). Run `disc-5` repeated it with dt 0.005
+(Re 400) and 0.0025 (800, 1600): lift ÷ lifting line 0.91 at all three (0.89 to 0.91 from Re 100 to 1600), drag within
+about 1% of the law, wake energy ÷ least 0.92, 0.94, 0.97, and 0.80 to 0.84 of it still there at 8 chords. The sheet
+check loosens with Re (drag +2.2%, +2.6%, +4.8%): the mesh needs refining before going higher. Re 1600's wing was cut
+at t = 32 of 40 (330-minute limit).
 P0's first pass is `PRIOR-ART.md`:
 P1's form is **Munk's theorem** (1921, 1924) one dimension up and must be cited as such; no 4D wing theory was
 found; and wxyhly's 2023 essay on 4D aircraft design is prior art for P6 and P7, with **three** vertical stabilisers

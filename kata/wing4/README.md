@@ -146,6 +146,16 @@ keeps 0.85 of it to x = 4 where Re 100 keeps 0.79. So the ratio climbs with widt
 move with the Reynolds number: the shortfall is not mostly viscous loss ahead of the first plane, which is what we
 had guessed. What it is has no derivation yet. The a/c = 8 state takes ~15 min.
 
+**Run `disc-5` (2026-12-09: the round wing, a/c 4, 6°, at chord Re 400, 800, 1600).** `disc-4` was the same with
+dt 0.01 and 0.005 and blew up before t = 1 in seven of eight runs: the convection is explicit, so the step must shrink
+as the viscosity does (0.005 at Re 400 with h0 0.03; 0.0025 at 800 and 1600 with h0 0.02; `disc4.py` now stops at the
+step it blows up). Sheet check against `section4.py`, lift and drag at 6°, drag at 0°: +0.4%, +2.2%, +1.8% (400);
++0.8%, +2.6%, +1.3% (800); −0.6%, +4.8%, +3.8% (1600): the drag check is loosening, refine before trusting more.
+Round wing C_L 0.255, 0.257, 0.254 (lifting line 0.282, 0.284, 0.280: ratio 0.91 each), C_D 0.209, 0.148, 0.108 (law
+0.207, 0.147, 0.106). Wake energy at x = 0.75 over the least: 0.92, 0.94, 0.97; share left at 8 chords 0.80, 0.83,
+0.84 (0.66 at Re 100). All settled to steady flow from an impulsive start; the Re 1600 wing was cut at t = 32 of 40
+(the runner's 330 minutes), its forces steady in the fourth figure over the last ten units.
+
 **Sections at Re 400, 800, 1600 (2026-12-09, the steady branch, to 10°; same mesh as at 200, not refined).** Lift
 slope 4.11, 4.30, 4.45 (5%) and 3.50, 3.56, 3.54 (10%); C_D at zero incidence 0.176, 0.121, 0.083 (5%), falling as
 Re^(−1/2); best L/D of the section 2.71, 3.48, 4.46 (5%) and 2.26, 2.80, 3.33 (10%). Lift peaks: at 1600 the 5%
