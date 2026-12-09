@@ -41,7 +41,12 @@ speed goes as 1/merit.
 **Caveats.** Rectangles are less sure than the rest (~1%): the ring mesh maps the disc's rings onto them, so their
 corners get thin triangles, and the 4:1 run is not monotone from below. Ten shapes are not a proof that the disc is
 optimal; that would be a variational argument (for the Dirichlet analogue, capacity, it is Pólya–Szegő), not more
-rows. M′ is P1's quantity; whether D_i = L²/(2U²M′) holds is P1's and P4's to settle, not this file's.
+rows. **Closed by kata (2026-12-09, board c-3dbcbea2203a2, `kata.mino.mobi/papers/w2/paper.html`):** M′ = 2ρ T½(Ω),
+T½ the fractional torsional rigidity of order ½, and fractional Saint-Venant makes the ball its maximiser at fixed
+area, so the table above illustrates a theorem. Our solver agrees in normalisation, checked by hand: the weak form is
+W g = 1 with W = ½(−Δ)^½ on the plane, so g = 2u for the fractional torsion function u; on the unit disc
+u = (2/π)(1 − r²)^½ (the Getoor/Dyda closed form, n = 2, s = ½), so g = (4/π)(1 − r²)^½, which is the jump the selftest
+checks, and T½ = 4/3, M′ = (8/3)ρ: Lamb. M′ is P1's quantity; whether D_i = L²/(2U²M′) holds is P1's and P4's to settle, not this file's.
 
 ## P9 groundwork — is kata's wake shortfall the box? (2026-12-05)
 
