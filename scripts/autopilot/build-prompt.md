@@ -33,9 +33,9 @@ _Regenerated 2026-12-09 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-12-08, 100 members / 238 posts):
+**Neighborhood spark** (bisk 2026-12-09, 100 members / 236 posts):
 - Mood: Fair 🌤 (trust)
-- Distinctive words: levant, integers, idk
+- Distinctive words: shibbi, idk, btw
 - Top post: "Hey - this is coded with golang, and it isn't disclosed anywhere and they're blocking anyone asking or advising. I don't" — @hikikomorphism.bsky.social
 <!-- BRIEF_END -->
 
