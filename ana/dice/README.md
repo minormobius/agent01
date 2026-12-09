@@ -1,0 +1,57 @@
+# DICE — eight city blocks, and traffic, in four dimensions
+
+`ana.mino.mobi/dice/`
+
+A city of **eight dice**: cube blocks on a 4D world's 3D ground, 2 × 2 × 2 of them, with the streets between
+them as **tubes**. The same city in our world is four squares with strips between them. Cars live in the
+streets, park on them, drive trips, and meet at junctions run either by **signals** or by **reservation**
+(no lights). The theory is in [`../drive/VEHICLE.md`](../drive/VEHICLE.md) §9, *Lanes, parking and crossings*.
+
+## What a lane is
+
+A lane is a cell of the road's cross-section, about 3 m across (`PITCH`). In 2D the cross-section is a
+strip, n cells wide. In 3D it is a square, n × n cells. The **ring parks** and the **core drives**:
+
+| street 12 m across | lanes | parking rows | spaces a metre |
+|---|---|---|---|
+| 2D (ours) | 2 | 2 | 0.36 |
+| 3D (theirs) | (n−2)² = 4 | 4(n−1) = 12 | 2.18 |
+
+The whole sheath of a 4D street is kerb, so it parks six times as much. Round tubes are the circles-in-a-circle
+packing problem (`CIRCLES_IN_CIRCLE`, the published optima for k ≤ 10).
+
+**Crossings.** In 2D every pair of crossing lanes meets. In 3D a lane along x at (y, z) and one along y at
+(x, z′) meet only if z = z′. Split each coordinate into low and high halves and give each axis a different
+pair (`freePlan`). Then ⌊m²/4⌋ lanes per axis cross without ever meeting, which is the best possible
+(AM–GM; brute force for m ≤ 5). The page's **free plan** button keeps through traffic to those lanes.
+
+## The model (all published)
+
+- **Car following:** IDM (Treiber, Hennecke & Helbing 2000), v0 = 13.9 m/s, T = 1.2 s, s0 = 2 m, a = 1.5, b = 2.
+- **Lane changes:** MOBIL's safety test (b_safe = 4).
+- **Signals:** fixed time, one phase per axis (two in 2D, three in 3D); **Webster timing** sets the cycle to
+  C0 = (1.5L + 5)/(1 − Y) and splits the green by flow ratio. Cars enter on amber if they reach the line on green.
+- **No lights:** each car books the junction voxels its path crosses, for the times it will be in them
+  (Dresser & Stone's reservation intersection). A refused booking waits and asks again.
+- **Routing:** shortest route with the fewest turns. One-lane-each-way streets (n = 3) run one-way, Manhattan style
+  (`oneWayDir`): the boundary circulates and inner streets alternate.
+- **Parking and trips:** cars sit in slots on the sheath. At a rate per parked car they leave, drive to a random
+  free slot elsewhere and park. Demand scales with the city's parking, so each city drives in proportion to its size.
+
+## Files
+
+- `js/lanes.js` (no DOM): cross-sections, round tubes, crossings, the free plan.
+- `js/dice.js` (no DOM): the city (`makeCity`), `step`, `carPos`, `summary`, Webster's formulas.
+- `js/main.js`: the page. A painter's-algorithm canvas of the city (east, north, and ana up the screen), cars
+  coloured by speed, parked cars grey, signals green/red on each junction or its reserved voxels in ice; the
+  cross-section of the selected road; the NOW panel; **two fronts** (the same settings in both cities,
+  signals and no lights, 15 simulated minutes each).
+- `test/dice.selftest.mjs` (~10 s): every claim above.
+
+## Results (the selftest)
+
+- An IDM ring road carries its equilibrium flow to 0.00%. A lane peaks near 1,635 cars an hour at 50 km/h.
+- At low flow the wait at a signal is Webster's uniform delay to 15%. A third phase costs ×2.19 against his ×2.27.
+  The 3D city's lights wait longer simply because they have three phases.
+- With no lights, cars stand **9.1%** of the time in the 2D city and **1.3%** in the 3D one: lanes on different
+  axes can miss each other. On 8-lane tubes, keeping through traffic to the free plan cuts it from 31.3% to 17.7%.

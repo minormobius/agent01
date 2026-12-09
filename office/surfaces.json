@@ -3857,6 +3857,15 @@
    "parent": "ana"
   },
   {
+   "id": "ana-dice",
+   "name": "ana-dice",
+   "url": "https://ana.mino.mobi/dice/",
+   "cat": "games",
+   "commits": 2,
+   "age": "hot",
+   "parent": "ana"
+  },
+  {
    "id": "ana-drive-steer",
    "name": "ana-drive-steer",
    "url": "https://ana.mino.mobi/drive/ed/steer/",

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#07080c" />
+<meta name="description" content="DICE: traffic in a four-dimensional city. Eight cube blocks on a 3D ground, roads that are tubes, every lane a cell of the tube's cross-section, parking all round its sheath. Cars follow the Intelligent Driver Model, junctions run on signals (Webster's timing) or on reservations, and the same simulation runs a 2D city of four squares beside it: the battle on two fronts." />
+<title>DICE — ana</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="css/dice.css" />
+</head>
+<body>
+<div class="app">
+  <div class="stage">
+    <canvas id="view" aria-label="The city's ground seen from up: blocks, road tubes, cars and signals. In the 3D city the screen's vertical is ana. Drag to turn, wheel or pinch to zoom, tap a road to see its cross-section."></canvas>
+    <div id="bar">
+      <a class="home" href="../">ana</a>
+      <b>DICE</b>
+      <div class="seg"><button type="button" id="d3B" class="on">3D city</button><button type="button" id="d2B">2D city</button></div>
+      <div class="seg"><button type="button" id="sigB" class="on">signals</button><button type="button" id="resB">no lights</button></div>
+      <div class="seg"><button type="button" id="x1B">×1</button><button type="button" id="x4B" class="on">×4</button><button type="button" id="x16B">×16</button></div>
+      <button type="button" id="pauseB">pause</button>
+    </div>
+    <div id="cap">A city of <b>eight dice</b>: cube blocks on a 4D world's 3D ground, with the screen's vertical as <b style="color:var(--ana)">ana</b>. Its roads are <b>tubes</b>: every lane is a cell of the tube's cross-section, the core drives and the whole sheath parks. Tap a road to see inside it. Switch to the 2D city for ours, and flip the junctions between signals and no lights.</div>
+    <div id="toast"></div>
+    <div id="xsWrap">
+      <h3><span id="xsT">ROAD</span><button type="button" id="nextB">next ›</button></h3>
+      <canvas id="xs" aria-label="The chosen road's cross-section: each square a lane cell. Grey: parking, shaded by how full. Gold and ice: travel lanes by direction; outlined: the free plan's through lanes. Dots: cars in that lane now."></canvas>
+      <div id="xsNote"></div>
+    </div>
+  </div>
+  <div class="panel">
+    <section>
+      <h2>NOW</h2>
+      <div id="facts" class="rows"></div>
+    </section>
+    <section>
+      <h2>THE CITY</h2>
+      <div class="slider"><span>lanes across</span><input type="range" id="nR" min="3" max="8" value="4" step="1" /><span id="nV">4</span></div>
+      <div class="slider"><span>block</span><input type="range" id="bR" min="30" max="120" value="60" step="10" /><span id="bV">60 m</span></div>
+      <div class="slider"><span>trips</span><input type="range" id="rR" min="0.05" max="2" value="0.5" step="0.05" /><span id="rV">0.5 /car/h</span></div>
+      <div class="slider"><span>green</span><input type="range" id="gR" min="6" max="45" value="18" step="1" /><span id="gV">18 s</span></div>
+      <div class="btns"><button type="button" id="webB">Webster timing</button><button type="button" id="planB" class="on">free plan</button><button type="button" id="restartB">restart</button></div>
+      <p id="cityNote"></p>
+    </section>
+    <section>
+      <h2>TWO FRONTS</h2>
+      <p>The same settings in both cities, run for 15 simulated minutes each way, signals and no lights. Demand is per parked car, so each city drives in proportion to its size.</p>
+      <div class="btns"><button type="button" id="battleB">run the battle</button></div>
+      <table id="battle"></table>
+    </section>
+    <section>
+      <h2>KEY</h2>
+      <div class="legend">
+        <span><i style="background:#3c4250"></i></span><span>a block (a die in 3D)</span>
+        <span><i style="background:#ffd27a"></i></span><span>a car moving fast; redder as it slows, red when it stands</span>
+        <span><i style="background:#6c7280"></i></span><span>a parked car, on the road's sheath</span>
+        <span><i style="background:#3ee08f"></i></span><span>green: the axis now allowed through a junction</span>
+        <span><i style="background:#6fe0ff"></i></span><span>a reserved voxel (no lights): space a car has booked</span>
+      </div>
+    </section>
+    <section>
+      <h2>WHAT IT IS</h2>
+      <p>Each road's cross-section is a grid of lane cells about 3 m across: an n-strip in the 2D city, an n × n square in the 3D one. The outer ring parks, and the core carries traffic, split in two by direction. So a 3D street parks along its whole sheath: at 12 m across, six times a 2D street's parking.</p>
+      <p>Cars follow the Intelligent Driver Model (Treiber, Hennecke &amp; Helbing 2000) and change lane to any neighbouring cell when MOBIL's safety test allows. A junction is a box of lane-sized voxels. A car crosses only when every voxel on its path is free for the time it needs it: reservation-based intersection management (Dresser &amp; Stone 2008). Signals add one phase per axis, by hand or by Webster's formula (1958).</p>
+      <p>In 2D every crossing pair of lanes meets. In 3D two lanes on different axes meet only if they share their third coordinate, so through traffic on all three axes can be laid out never to meet: the <b>free plan</b>, a quarter of the core per axis. With no lights, the 3D city stops far less than the 2D one. With signals it waits longer, because three phases share the cycle instead of two. The write-up is <a href="../drive/VEHICLE.md" style="color:var(--gold)">VEHICLE.md §9</a>.</p>
+    </section>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

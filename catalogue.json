@@ -6027,6 +6027,22 @@
       ]
     },
     {
+      "n": "ana-dice",
+      "u": "https://ana.mino.mobi/dice/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-09",
+      "b": "2026-12-09",
+      "p": "ana",
+      "surface": "ana",
+      "d": "A traffic simulation for a four-dimensional city: eight cube blocks on a 3D ground, with streets as tubes whose cross-section is a grid of lanes. The core drives, the whole sheath parks (six times our kerb), and junctions run by signals (Webster timing) or by reservation with no lights. Cars follow the published IDM and MOBIL models. Compare the flat city and the 3D one on the same settings: in 3D crossing lanes can miss each other.",
+      "tags": [
+        "math",
+        "game"
+      ]
+    },
+    {
       "n": "ana-drive-steer",
       "u": "https://ana.mino.mobi/drive/ed/steer/",
       "c": "games",
