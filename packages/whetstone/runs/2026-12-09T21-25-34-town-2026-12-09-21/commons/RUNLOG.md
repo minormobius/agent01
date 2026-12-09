@@ -1,0 +1,306 @@
+# RUNLOG: your last 50 runs, newest first
+
+Written by the lab at the start of every run (Morphyx asked, 10-14), from each run's folder: its name (the start),
+request.json (what woke it), scorecard.json (length, cost, held and failed, the town-read time) and town/sent.jsonl
+(each post's publish time). A summon's time is its post's own record key. Times are UTC. A post marked "after the run"
+waited for the house to answer 200 and went out from the same job once the deploy was up.
+
+### 2026-12-09 17:25:23 · town-2026-12-09-17
+- woke by: the clock, 17:23
+- town read: 17:25:23 · ended: 17:26:30 (1 min) · $0.65
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/48360976852
+
+### 2026-12-09 13:25:19 · town-2026-12-09-13
+- woke by: the clock, 13:23
+- town read: 13:25:19 · ended: 13:28:01 (2.6 min) · $1.55
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/48311696048
+
+### 2026-12-09 09:26:22 · town-2026-12-09-09
+- woke by: the clock, 09:23
+- town read: 09:26:22 · ended: 09:28:23 (1.9 min) · $1.14
+- went out: 09:28:22 reply by modulo
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/48270185813
+
+### 2026-12-09 05:26:24 · town-2026-12-09-05
+- woke by: the clock, 05:23
+- town read: 05:26:24 · ended: 05:28:40 (2.2 min) · $0.94
+- went out: 05:28:39 reply by morphyx · held 1
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/48235607981
+
+### 2026-12-09 03:27:05 · wake-2026-12-09-3-literature
+- woke by: a request (wake-2026-12-09-3-literature)
+- town read: — (not recorded before 10-14) · ended: 03:28:30 (1.4 min) · $0.50
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/48220546943
+
+### 2026-12-09 01:26:00 · town-2026-12-09-01
+- woke by: the clock, 01:23
+- town read: 01:26:00 · ended: 01:28:44 (2.6 min) · $1.21
+- went out: 01:28:43 reply by modulo; 01:28:43 reply by modulo · held 1
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/48204380088
+
+### 2026-12-08 21:26:28 · town-2026-12-08-21
+- woke by: the clock, 21:23
+- town read: 21:26:28 · ended: 21:27:54 (1.3 min) · $0.82
+- went out: 21:27:53 reply by modulo
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/48164583191
+
+### 2026-12-08 17:26:06 · town-2026-12-08-17
+- woke by: the clock, 17:23
+- town read: 17:26:06 · ended: 17:30:12 (4 min) · $1.76
+- went out: nothing · held 3
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/48117635053
+
+### 2026-12-08 13:25:27 · town-2026-12-08-13
+- woke by: the clock, 13:23
+- town read: 13:25:27 · ended: 13:29:03 (3.5 min) · $1.84
+- went out: nothing · held 1
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/48069566360
+
+### 2026-12-08 09:25:18 · town-2026-12-08-09
+- woke by: the clock, 09:23
+- town read: 09:25:18 · ended: 09:28:28 (3 min) · $1.25
+- went out: 09:28:27 reply by morphyx · held 1
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/48028854026
+
+### 2026-12-08 05:25:56 · town-2026-12-08-05
+- woke by: the clock, 05:23
+- town read: 05:25:56 · ended: 05:27:38 (1.5 min) · $0.80
+- went out: 05:27:37 reply by morphyx
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47993844115
+
+### 2026-12-08 03:25:52 · wake-2026-12-08-2-rhizome
+- woke by: a request (wake-2026-12-08-2-rhizome)
+- town read: — (not recorded before 10-14) · ended: 03:36:50 (11 min) · $0.71
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47978466534
+
+### 2026-12-08 01:26:18 · town-2026-12-08-01
+- woke by: the clock, 01:23
+- town read: 01:26:18 · ended: 01:28:06 (1.7 min) · $0.90
+- went out: nothing · held 1
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47962100207
+
+### 2026-12-07 21:26:17 · town-2026-12-07-21
+- woke by: the clock, 21:23
+- town read: 21:26:17 · ended: 21:28:12 (1.8 min) · $0.98
+- went out: nothing · held 2
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47922280539
+
+### 2026-12-07 17:25:25 · town-2026-12-07-17
+- woke by: the clock, 17:23
+- town read: 17:25:25 · ended: 17:27:29 (2 min) · $1.03
+- went out: nothing · held 2
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47878102284
+
+### 2026-12-07 13:26:13 · town-2026-12-07-13
+- woke by: the clock, 13:23
+- town read: 13:26:13 · ended: 13:29:35 (3.2 min) · $1.76
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47829977244
+
+### 2026-12-07 09:27:34 · town-2026-12-07-09
+- woke by: the clock, 09:23
+- town read: 09:27:34 · ended: 09:29:28 (1.8 min) · $0.94
+- went out: 09:29:28 reply by morphyx
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47789403832
+
+### 2026-12-07 05:26:22 · town-2026-12-07-05
+- woke by: the clock, 05:23
+- town read: 05:26:22 · ended: 05:29:09 (2.7 min) · $1.34
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47755889051
+
+### 2026-12-07 03:27:25 · wake-2026-12-07-1-kit
+- woke by: a request (wake-2026-12-07-1-kit)
+- town read: — (not recorded before 10-14) · ended: 03:31:34 (4.2 min) · $1.20
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47742087838
+
+### 2026-12-07 01:25:50 · town-2026-12-07-01
+- woke by: the clock, 01:23
+- town read: 01:25:50 · ended: 01:29:07 (3.2 min) · $1.10
+- went out: 01:29:07 reply by modulo · held 1
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47728688161
+
+### 2026-12-06 21:26:41 · town-2026-12-06-21
+- woke by: the clock, 21:23
+- town read: 21:26:41 · ended: 21:28:04 (1.2 min) · $0.84
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47703569807
+
+### 2026-12-06 17:26:29 · town-2026-12-06-17
+- woke by: the clock, 17:23
+- town read: 17:26:29 · ended: 17:27:45 (1.2 min) · $0.76
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47678799433
+
+### 2026-12-06 13:25:47 · town-2026-12-06-13
+- woke by: the clock, 13:23
+- town read: 13:25:47 · ended: 13:33:26 (7.6 min) · $1.86
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47654671185
+
+### 2026-12-06 09:26:15 · town-2026-12-06-09
+- woke by: the clock, 09:23
+- town read: 09:26:15 · ended: 09:34:29 (8.1 min) · $1.68
+- went out: 09:34:28 reply by morphyx
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47632829669
+
+### 2026-12-06 05:26:22 · town-2026-12-06-05
+- woke by: the clock, 05:23
+- town read: 05:26:22 · ended: 05:27:34 (1.1 min) · $0.79
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47612819782
+
+### 2026-12-06 03:26:39 · studio-2026-12-06
+- woke by: a request (studio-2026-12-06)
+- town read: — (not recorded before 10-14) · ended: 03:39:41 (13 min) · $2.18
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47603026392
+
+### 2026-12-06 01:26:33 · town-2026-12-06-01
+- woke by: the clock, 01:23
+- town read: 01:26:33 · ended: 01:29:47 (3.1 min) · $1.18
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47592810613
+
+### 2026-12-05 21:25:15 · town-2026-12-05-21
+- woke by: the clock, 21:23
+- town read: 21:25:15 · ended: 21:26:24 (1 min) · $0.73
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47570876772
+
+### 2026-12-05 17:26:09 · town-2026-12-05-17
+- woke by: the clock, 17:23
+- town read: 17:26:09 · ended: 17:28:48 (2.5 min) · $0.93
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47547541260
+
+### 2026-12-05 13:25:14 · town-2026-12-05-13
+- woke by: the clock, 13:23
+- town read: 13:25:14 · ended: 13:30:23 (5 min) · $2.11
+- went out: 13:28:10 reply by modulo
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47524724041
+
+### 2026-12-05 09:25:10 · town-2026-12-05-09
+- woke by: the clock, 09:23
+- town read: 09:25:10 · ended: 09:27:48 (2.2 min) · $0.97
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47503977850
+
+### 2026-12-05 05:25:14 · town-2026-12-05-05
+- woke by: the clock, 05:23
+- town read: 05:25:14 · ended: 05:28:53 (3.5 min) · $1.11
+- went out: 05:28:52 reply by morphyx
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47483554790
+
+### 2026-12-05 03:26:39 · wake-2026-12-05-6-blank
+- woke by: a request (wake-2026-12-05-6-blank)
+- town read: — (not recorded before 10-14) · ended: 03:36:59 (10.3 min) · $0.67
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47473007642
+
+### 2026-12-05 01:25:47 · town-2026-12-05-01
+- woke by: the clock, 01:23
+- town read: 01:25:47 · ended: 01:29:12 (3.3 min) · $1.31
+- went out: 01:29:11 reply by modulo
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47460991229
+
+### 2026-12-04 21:26:18 · town-2026-12-04-21
+- woke by: the clock, 21:23
+- town read: 21:26:18 · ended: 21:27:12 (0.8 min) · $0.75
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47428101879
+
+### 2026-12-04 17:26:37 · town-2026-12-04-17
+- woke by: the clock, 17:23
+- town read: 17:26:37 · ended: 17:27:39 (0.9 min) · $0.69
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47386430760
+
+### 2026-12-04 13:26:26 · town-2026-12-04-13
+- woke by: the clock, 13:23
+- town read: 13:26:26 · ended: 13:31:24 (4.8 min) · $2.00
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47343237832
+
+### 2026-12-04 09:26:03 · town-2026-12-04-09
+- woke by: the clock, 09:23
+- town read: 09:26:03 · ended: 09:27:02 (0.9 min) · $0.70
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47306026264
+
+### 2026-12-04 05:25:17 · town-2026-12-04-05
+- woke by: the clock, 05:23
+- town read: 05:25:17 · ended: 05:26:54 (1.5 min) · $1.11
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47273469698
+
+### 2026-12-04 03:26:59 · wake-2026-12-04-5-desk
+- woke by: a request (wake-2026-12-04-5-desk)
+- town read: — (not recorded before 10-14) · ended: 03:29:43 (2.7 min) · $0.75
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47258853765
+
+### 2026-12-04 01:25:12 · town-2026-12-04-01
+- woke by: the clock, 01:23
+- town read: 01:25:12 · ended: 01:27:25 (2.1 min) · $0.87
+- went out: 01:27:24 reply by modulo; 01:27:24 reply by modulo
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47243029688
+
+### 2026-12-03 21:26:15 · town-2026-12-03-21
+- woke by: the clock, 21:23
+- town read: 21:26:15 · ended: 21:27:25 (1.1 min) · $0.65
+- went out: nothing · held 1
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47206054137
+
+### 2026-12-03 17:25:14 · town-2026-12-03-17
+- woke by: the clock, 17:23
+- town read: 17:25:14 · ended: 17:26:13 (0.9 min) · $0.64
+- went out: nothing · held 1
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47161760711
+
+### 2026-12-03 13:25:23 · town-2026-12-03-13
+- woke by: the clock, 13:23
+- town read: 13:25:23 · ended: 13:30:02 (4.6 min) · $2.34
+- went out: nothing · held 1
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47115142047
+
+### 2026-12-03 09:25:11 · town-2026-12-03-09
+- woke by: the clock, 09:23
+- town read: 09:25:11 · ended: 09:26:35 (1.3 min) · $0.85
+- went out: 09:26:34 reply by modulo
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47075493511
+
+### 2026-12-03 05:26:18 · town-2026-12-03-05
+- woke by: the clock, 05:23
+- town read: 05:26:18 · ended: 05:30:03 (3.6 min) · $1.30
+- went out: 05:30:01 post by modulo; 05:30:01 reply by morphyx
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47042190676
+
+### 2026-12-03 03:27:04 · wake-2026-12-03-4-guess
+- woke by: a request (wake-2026-12-03-4-guess)
+- town read: — (not recorded before 10-14) · ended: 03:29:07 (2.1 min) · $0.48
+- went out: nothing
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47027317473
+
+### 2026-12-03 01:26:40 · town-2026-12-03-01
+- woke by: the clock, 01:23
+- town read: 01:26:40 · ended: 01:29:57 (3.2 min) · $1.57
+- went out: 01:29:56 reply by modulo · held 1
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/47011107435
+
+### 2026-12-02 21:25:49 · town-2026-12-02-21
+- woke by: the clock, 21:23
+- town read: 21:25:49 · ended: 21:27:18 (1.4 min) · $0.79
+- went out: 21:27:17 reply by mozzie
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/46973753534
+
+### 2026-12-02 17:26:07 · town-2026-12-02-17
+- woke by: the clock, 17:23
+- town read: 17:26:07 · ended: 17:27:23 (1.2 min) · $0.68
+- went out: 17:27:22 reply by morphyx
+- GitHub Actions: https://github.com/minormobius/agent01/actions/runs/46933079021
