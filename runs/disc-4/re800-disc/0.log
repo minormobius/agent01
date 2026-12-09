@@ -1,0 +1,13 @@
+$ python kata/wing4/disc4.py geom=disc a=4 alpha=6 Re=800 T=50 h0=0.02 dt=0.005
+disc-a4-al6-Re800-t0.1-h0.02: 242811 tets, 357104 velocity nodes, new mesh, 5s
+setup 70s; starting at t = 0 of 50
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/linalg/_linalg.py:2784: RuntimeWarning: overflow encountered in dot
+  sqnorm = x.dot(x)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/scipy/sparse/linalg/_isolve/iterative.py:410: RuntimeWarning: overflow encountered in dot
+  rho_cur = dotprod(r, z)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/scipy/sparse/linalg/_isolve/iterative.py:420: RuntimeWarning: overflow encountered in dot
+  alpha = rho_cur / dotprod(p, q)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/scipy/sparse/linalg/_isolve/iterative.py:420: RuntimeWarning: invalid value encountered in dot
+  alpha = rho_cur / dotprod(p, q)
+t   1.00  C_L +nan  C_D nan  rate nan  cg failures 531  3951s
+blew up

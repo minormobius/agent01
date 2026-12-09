@@ -1,0 +1,21 @@
+$ python kata/wing4/disc4.py geom=disc a=4 alpha=6 Re=1600 T=60 h0=0.02 dt=0.005
+disc-a4-al6-Re1600-t0.1-h0.02: 242930 tets, 357236 velocity nodes, new mesh, 4s
+setup 50s; starting at t = 0 of 60
+/home/runner/work/agent01/agent01/kata/wing4/disc4.py:88: RuntimeWarning: overflow encountered in multiply
+  q = [Phi @ u[c] for c in range(3)]; return [PhiT @ (Wq * (q[0] * (Dx @ u[c]) + q[1] * (Dy @ u[c]) + q[2] * (Dz @ u[c]))) for c in range(3)]
+/home/runner/work/agent01/agent01/kata/wing4/disc4.py:88: RuntimeWarning: invalid value encountered in add
+  q = [Phi @ u[c] for c in range(3)]; return [PhiT @ (Wq * (q[0] * (Dx @ u[c]) + q[1] * (Dy @ u[c]) + q[2] * (Dz @ u[c]))) for c in range(3)]
+/home/runner/work/agent01/agent01/kata/wing4/disc4.py:88: RuntimeWarning: overflow encountered in add
+  q = [Phi @ u[c] for c in range(3)]; return [PhiT @ (Wq * (q[0] * (Dx @ u[c]) + q[1] * (Dy @ u[c]) + q[2] * (Dz @ u[c]))) for c in range(3)]
+/home/runner/work/agent01/agent01/kata/wing4/disc4.py:88: RuntimeWarning: invalid value encountered in multiply
+  q = [Phi @ u[c] for c in range(3)]; return [PhiT @ (Wq * (q[0] * (Dx @ u[c]) + q[1] * (Dy @ u[c]) + q[2] * (Dz @ u[c]))) for c in range(3)]
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/linalg/_linalg.py:2784: RuntimeWarning: overflow encountered in dot
+  sqnorm = x.dot(x)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/scipy/sparse/linalg/_isolve/iterative.py:410: RuntimeWarning: overflow encountered in dot
+  rho_cur = dotprod(r, z)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/scipy/sparse/linalg/_isolve/iterative.py:420: RuntimeWarning: overflow encountered in dot
+  alpha = rho_cur / dotprod(p, q)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/scipy/sparse/linalg/_isolve/iterative.py:420: RuntimeWarning: invalid value encountered in dot
+  alpha = rho_cur / dotprod(p, q)
+t   1.00  C_L +nan  C_D nan  rate nan  cg failures 555  3517s
+blew up

@@ -1,0 +1,12 @@
+{
+ "group": "re400-disc",
+ "status": [
+  {
+   "cmd": "python kata/wing4/disc4.py geom=disc a=4 alpha=6 Re=400 T=50 h0=0.03",
+   "code": 2,
+   "signal": null,
+   "cut": false,
+   "seconds": 714
+  }
+ ]
+}

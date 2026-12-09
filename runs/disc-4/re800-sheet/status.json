@@ -1,0 +1,19 @@
+{
+ "group": "re800-sheet",
+ "status": [
+  {
+   "cmd": "python kata/wing4/disc4.py geom=sheet alpha=6 Re=800 T=50 h0=0.02 dt=0.005",
+   "code": 2,
+   "signal": null,
+   "cut": false,
+   "seconds": 1545
+  },
+  {
+   "cmd": "python kata/wing4/disc4.py geom=sheet alpha=0 Re=800 T=50 h0=0.02 dt=0.005",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 5434
+  }
+ ]
+}
