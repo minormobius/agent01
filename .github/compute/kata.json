@@ -1,20 +1,13 @@
 {
- "run": "disc-3",
- "why": "W2's P4, the box: the sheet check's 1.5% against section4.py did not shrink with the section mesh (disc-2), and both forces sit high, the sign of a tight box. Walls twice as far (Hy 16, Lu 16, Ld 24; pad 16 for the disc) for the sheet at 6 and 0 degrees and for the a/c = 4 wing at 6 degrees. Re 100, h0 0.05.",
+ "run": "disc-4",
+ "why": "W2's P4 at higher Reynolds numbers (the PI, 2026-12-09: the audience is practical four-dimensional flight, and Re 100 to 200 glides at 2:1). Chord Re 400, 800 and 1600 at 6 degrees: the sheet check (against section4.py's steady solutions at the same Re, which says whether the mesh still holds) and the a/c = 4 round wing. Finer on the section as Re rises (h0 0.03, then 0.02 with dt 0.005). A run that does not settle is a result too: hist records it.",
  "minutes": 330,
  "groups": [
-  {
-   "name": "sheet-box",
-   "cmds": [
-    "python kata/wing4/disc4.py geom=sheet alpha=6 Re=100 T=40 Hy=16 Lu=16 Ld=24 tag=sheet-a4-al6-Re100-t0.1-h0.05-box2",
-    "python kata/wing4/disc4.py geom=sheet alpha=0 Re=100 T=40 Hy=16 Lu=16 Ld=24 tag=sheet-a4-al0-Re100-t0.1-h0.05-box2"
-   ]
-  },
-  {
-   "name": "disc-a4-box",
-   "cmds": [
-    "python kata/wing4/disc4.py geom=disc a=4 alpha=6 Re=100 T=40 Hy=16 Lu=16 Ld=24 pad=16 tag=disc-a4-al6-Re100-t0.1-h0.05-box2"
-   ]
-  }
+  { "name": "re400-sheet", "cmds": ["python kata/wing4/disc4.py geom=sheet alpha=6 Re=400 T=50 h0=0.03", "python kata/wing4/disc4.py geom=sheet alpha=0 Re=400 T=50 h0=0.03"] },
+  { "name": "re400-disc", "cmds": ["python kata/wing4/disc4.py geom=disc a=4 alpha=6 Re=400 T=50 h0=0.03"] },
+  { "name": "re800-sheet", "cmds": ["python kata/wing4/disc4.py geom=sheet alpha=6 Re=800 T=50 h0=0.02 dt=0.005", "python kata/wing4/disc4.py geom=sheet alpha=0 Re=800 T=50 h0=0.02 dt=0.005"] },
+  { "name": "re800-disc", "cmds": ["python kata/wing4/disc4.py geom=disc a=4 alpha=6 Re=800 T=50 h0=0.02 dt=0.005"] },
+  { "name": "re1600-sheet", "cmds": ["python kata/wing4/disc4.py geom=sheet alpha=6 Re=1600 T=60 h0=0.02 dt=0.005"] },
+  { "name": "re1600-disc", "cmds": ["python kata/wing4/disc4.py geom=disc a=4 alpha=6 Re=1600 T=60 h0=0.02 dt=0.005"] }
  ]
 }
