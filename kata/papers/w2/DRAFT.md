@@ -1,6 +1,6 @@
 # A wing in four dimensions
 
-*Draft 6, 2026-12-09. A working write-up, started while the work is under way so that nothing is lost: sections 2 to 7 are computed, sections 8 and 9 say what is not. The wing's flow is computed on two meshes, in two boxes, at three widths and two Reynolds numbers. Not audited. The plan and who is doing what are in `PLAN.md`.*
+*Draft 7, 2026-12-09. A working write-up, started while the work is under way so that nothing is lost: sections 2 to 7 are computed, sections 8 and 9 say what is not. The wing's flow is computed on two meshes, in two boxes, at three widths and two Reynolds numbers. Not audited. The plan and who is doing what are in `PLAN.md`.*
 
 ## Abstract
 
@@ -130,7 +130,21 @@ Sections 2 to 4 are inviscid. What a wing does also depends on its section, whic
 | best lift over drag, round wing, a/c = 8 | 1.12 | 1.51 | 1.96 |
 | best lift over drag, our wing, aspect ratio 8 | 1.13 | 1.52 | 1.97 |
 
-At these Reynolds numbers a section's lift slope is about 62% of the inviscid 2π and its drag is large, so nothing glides better than about two to one, in four dimensions or in three. The last two rows put the section under the lifting line's mean downwash (an approximation: the downwash is uniform only for the least-drag loading): the round wing and our own wing of the same proportions differ by under 1%, because the drag is nearly all the section's. **So the cost of the fourth dimension that section 2 found, nearly twice the induced drag, is a statement about wings at high Reynolds number, where the section's drag is small. We cannot compute there.** These are steady solutions; whether the flow sheds at the higher incidences was not examined, and lift is still rising at 18° at the two lower Reynolds numbers.
+At these Reynolds numbers a section's lift slope is about 62% of the inviscid 2π and its drag is large, so nothing glides better than about two to one, in four dimensions or in three. The last two rows put the section under the lifting line's mean downwash (an approximation: the downwash is uniform only for the least-drag loading): the round wing and our own wing of the same proportions differ by under 1%, because the drag is nearly all the section's. **So the cost of the fourth dimension that section 2 found, nearly twice the induced drag, is a statement about wings at high Reynolds number, where the section's drag is small.** These are steady solutions; whether the flow sheds at the higher incidences was not examined, and lift is still rising at 18° at the two lower Reynolds numbers.
+
+**Higher Reynolds numbers.** The same solver was then run at chord Reynolds numbers of 400, 800 and 1600, to 10° of incidence:
+
+| chord Reynolds number | 400 | 800 | 1600 |
+|---|---|---|---|
+| lift slope per radian, 5% thick | 4.11 | 4.30 | 4.45 |
+| the same, 10% thick | 3.50 | 3.56 | 3.54 |
+| drag coefficient at zero incidence, 5% thick | 0.176 | 0.121 | 0.083 |
+| lift coefficient at 8° and at 10°, 5% thick | 0.52, 0.59 | 0.52, 0.52 | 0.48, 0.41 |
+| best lift over drag of the section alone, 5% (10%) thick | 2.71 (2.26) | 3.48 (2.80) | 4.46 (3.33) |
+| best lift over drag, round wing, a/c = 8 | 2.52 | 3.23 | 4.09 |
+| best lift over drag, our wing, aspect ratio 8 | 2.53 | 3.23 | 4.13 |
+
+The section's drag falls roughly as the inverse square root of the Reynolds number, as a laminar boundary layer's should, and the best glide of the section alone doubles, to 4.46 at 1600. One thing appears that was absent below 200: lift stops rising. At 1600 the 5% section lifts less at 10° than at 8°, the steady flow having separated, and its best glide is at 6° (at 400 it is at the end of the range computed, so the true best there may be a little higher). What does not appear is the fourth dimension's cost: our wing of aspect ratio 8 glides only 1% better than the round wing of the same proportions, because at a glide of four to one the drag is still nearly all the section's. That cost needs Reynolds numbers well beyond these. These are still steady solutions, found whether or not they are stable; at these Reynolds numbers and the higher incidences a real section sheds, and the numbers past the lift's peak should be read as the steady branch and not as the flow. The mesh is the one used at 200 and has not been refined for the thinner boundary layer.
 
 The lifting line knows the section only through the product of its lift slope and chord, so one table serves every section: a section with half the lift slope is the same problem as a wing of twice the a/c.
 

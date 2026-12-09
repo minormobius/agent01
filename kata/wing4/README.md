@@ -146,6 +146,13 @@ keeps 0.85 of it to x = 4 where Re 100 keeps 0.79. So the ratio climbs with widt
 move with the Reynolds number: the shortfall is not mostly viscous loss ahead of the first plane, which is what we
 had guessed. What it is has no derivation yet. The a/c = 8 state takes ~15 min.
 
+**Sections at Re 400, 800, 1600 (2026-12-09, the steady branch, to 10°; same mesh as at 200, not refined).** Lift
+slope 4.11, 4.30, 4.45 (5%) and 3.50, 3.56, 3.54 (10%); C_D at zero incidence 0.176, 0.121, 0.083 (5%), falling as
+Re^(−1/2); best L/D of the section 2.71, 3.48, 4.46 (5%) and 2.26, 2.80, 3.33 (10%). Lift peaks: at 1600 the 5%
+section lifts 0.48 at 8° and 0.41 at 10°. Past the peak these are steady solutions of a flow that in fact sheds.
+`law.js` now carries twelve sections. A round wing of a/c 8 and a 3D wing of aspect ratio 8 still glide within 1% of
+each other at Re 1600 (4.09 and 4.13): the fourth dimension's induced-drag cost is not yet visible.
+
 ## Any number of dimensions: `ndim4.py`
 
 P1, P2 and P3 are not special to four dimensions. With a span of m = n − 2 dimensions, the least induced drag is still
