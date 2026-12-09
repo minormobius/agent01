@@ -1,5 +1,6 @@
 // DICE's selftest: the lane maths (VEHICLE.md §11) and the traffic simulation, against their published results.
 import * as L from '../js/lanes.js';
+import * as D from '../js/dice.js';
 let passes = 0, fails = 0;
 const ok = (c, msg) => { if (c) { passes++; console.log(`  ✓ ${msg}`); } else { fails++; console.log(`  ✗ ${msg}`); } };
 
@@ -37,6 +38,59 @@ const ok = (c, msg) => { if (c) { passes++; console.log(`  ✓ ${msg}`); } else 
   const meets = all.filter((l) => l.axis === 1 && L.conflicts({ axis: 0, at: [0, 0] }, l)).length;
   ok(exact && clean && counts && meets === m,
     `crossings: lanes on different axes meet only where they share a coordinate, so ⌊m²/4⌋ lanes a core m across can cross on all three axes without ever meeting (brute force for m ≤ 5, the plan checked to m = 8); a 2D city's crossing lanes always meet`);
+}
+
+// 4. car following: IDM on a ring road settles to its own equilibrium, the fundamental diagram
+{
+  let worst = 0, cap = 0;
+  for (const gap of [4, 10, 20, 80]) {
+    const N = 40, Lr = N * (gap + D.IDM.L), s = Array.from({ length: N }, (_, i) => i * (gap + D.IDM.L) + (i ? 0 : 0.5)), v = Array(N).fill(D.idmEquilibrium(gap).v);
+    let passed = 0;
+    for (let k = 0; k < 4000; k++) {
+      const a = s.map((x, i) => { const j = (i + 1) % N; let g = s[j] - x - D.IDM.L; if (g < -Lr / 2) g += Lr; return D.idm(v[i], g, v[i] - v[j]); });
+      for (let i = 0; i < N; i++) { const v1 = Math.max(0, v[i] + a[i] * 0.1), ds = ((v[i] + v1) / 2) * 0.1; if (k >= 2000) passed += ds; v[i] = v1; s[i] = (s[i] + ds) % Lr; }
+    }
+    const q = passed / Lr / 200, eq = D.idmEquilibrium(gap).q; worst = Math.max(worst, Math.abs(q / eq - 1)); cap = Math.max(cap, eq * 3600);
+  }
+  ok(worst < 0.01, `IDM (Treiber, Hennecke & Helbing): a ring road at gaps of 4–80 m carries its equilibrium flow to ${(worst * 100).toFixed(2)}%; a lane peaks near ${cap.toFixed(0)} cars an hour at 50 km/h`);
+}
+// 5. signals: Webster's cycle formula, and waits at the line as his uniform delay with a few seconds' lost time
+{
+  const w = D.webster([0.25, 0.25], 12), ex = Math.abs(w.C0 - 46) < 1e-9;
+  const at = (dim, demand) => {
+    const C = D.makeCity({ dim, mode: 'signals', demand, seed: 5 }); for (let i = 0; i < 20 * 300; i++) D.step(C, 0.2);
+    const cyc = C.signals.cycleGreen.reduce((a, b) => a + b, 0) + C.lost * dim;
+    return { wait: D.summary(C).meanWait, web: D.websterUniformDelay(cyc, C.signals.cycleGreen[0], 0, 1), cyc };
+  };
+  const a = at(2, 60), b = at(3, 200), ra = a.wait / a.web, rb = b.wait / b.web, pen = b.wait / a.wait, wpen = b.web / a.web;
+  ok(ex && ra > 0.8 && ra < 1.2 && rb > 0.8 && rb < 1.2 && Math.abs(pen / wpen - 1) < 0.1,
+    `signals: Webster's optimal cycle (1.5L + 5)/(1 − Y) = 46 s at Y = 0.5, L = 12 s; at low flow the wait at the line is his uniform delay C(1 − g/C)²/2 to ${(Math.max(Math.abs(1 - ra), Math.abs(1 - rb)) * 100).toFixed(0)}% (2D ${a.wait.toFixed(1)} s against ${a.web.toFixed(1)}, 3D ${b.wait.toFixed(1)} s against ${b.web.toFixed(1)}; cars enter on amber, so the green runs a little late), and a third phase costs what he predicts: ×${pen.toFixed(2)} against ×${wpen.toFixed(2)}`);
+}
+// 6. the simulation is safe and consistent: no car runs into another on a lane or in a junction, none is lost,
+//    every parked car is in its slot, and the same seed gives the same city
+{
+  const C = D.makeCity({ dim: 3, n: 5, mode: 'reserve', demand: 3000, seed: 9 }), N0 = C.cars.length;
+  let overlap = 0, clash = 0, maxIn = 0;
+  for (let i = 0; i < 8 * 300; i++) {
+    D.step(C, 0.2);
+    for (const lane of C.lanes) { const cs = lane.cars.filter((c) => c.s >= 0).sort((a, b) => b.s - a.s); for (let k = 1; k < cs.length; k++) if (cs[k - 1].s - cs[k].s < D.IDM.L - 0.05) overlap++; }
+    const occ = new Map();
+    for (const c of C.cars) if (c.state === 'node') { maxIn++; const st = c.inNode; for (const u of [st.u, st.u - D.IDM.L + 0.5]) { const k = Math.floor(Math.max(0, u) / 3); if (k >= st.path.length) continue; const key = st.node + ':' + st.path[k]; if (occ.has(key) && occ.get(key) !== c.id) clash++; occ.set(key, c.id); } }
+  }
+  const slotsOK = C.cars.filter((c) => c.state === 'parked').every((c) => C.links[c.link].slots[c.slot[0]].spots[c.slot[1]] === c.id);
+  const sum = (seed) => { const X = D.makeCity({ dim: 3, n: 4, mode: 'signals', demand: 2000, seed }); for (let i = 0; i < 3 * 300; i++) D.step(X, 0.2); return JSON.stringify(D.summary(X)); };
+  const det = sum(4) === sum(4);
+  const conn = [2, 3].every((dim) => [3, 4, 5, 6, 8].every((n) => D.stronglyConnected(D.makeCity({ dim, n, fill: 0 }))));
+  ok(overlap === 0 && clash === 0 && C.cars.length === N0 && slotsOK && det && conn && D.summary(C).trips > 100,
+    `safe and consistent: 8 min of the 3D city (5 × 5 tubes, ${N0} cars, ${D.summary(C).trips} trips): no two cars closer than a car length in a lane (${overlap}) or in one junction voxel at once (${clash}), every parked car in its slot, same seed same city, every street plan from 3 to 8 lanes across connected both ways`);
+}
+// 7. two fronts: junctions without lights stop a 3D city far less than a 2D one, and the free plan helps
+{
+  const stopFrac = (o) => { const C = D.makeCity({ seed: 5, mode: 'reserve', ...o }); let st = 0, dr = 0; for (let i = 0; i < 12 * 300; i++) { D.step(C, 0.2); if (i > 1500) for (const c of C.cars) if (c.state === 'drive' && !c.parking) { dr++; if (c.v < 0.5) st++; } } return st / dr; };
+  const f2 = stopFrac({ dim: 2, n: 4, demand: 600 }), f3 = stopFrac({ dim: 3, n: 4, demand: 1500 });
+  const fp = stopFrac({ dim: 3, n: 8, demand: 4000, plan: true }), fn = stopFrac({ dim: 3, n: 8, demand: 4000, plan: false });
+  ok(f3 < 0.5 * f2 && fp < fn,
+    `two fronts, junctions run by reservation (no lights): cars stand ${(f2 * 100).toFixed(1)}% of the time in the 2D city and ${(f3 * 100).toFixed(1)}% in the 3D one, where crossing lanes can miss each other; on 8-lane tubes keeping through traffic to the free plan cuts it from ${(fn * 100).toFixed(1)}% to ${(fp * 100).toFixed(1)}%`);
 }
 console.log(`${fails ? '✗' : '✓'} dice: ${passes} passed, ${fails} failed`);
 if (fails) process.exit(1);
