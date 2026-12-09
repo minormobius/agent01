@@ -58,9 +58,11 @@ const ok = (c, msg) => { if (c) { passes++; console.log(`  ✓ ${msg}`); } else 
 {
   const w = D.webster([0.25, 0.25], 12), ex = Math.abs(w.C0 - 46) < 1e-9;
   const at = (dim, demand) => {
-    const C = D.makeCity({ dim, mode: 'signals', demand, seed: 5 }); for (let i = 0; i < 20 * 300; i++) D.step(C, 0.2);
+    // several seeds pooled by passes: at low flow one city sees only a few dozen trips
+    let waitSum = 0, passes = 0, C;
+    for (const seed of [5, 6, 7, 8]) { C = D.makeCity({ dim, mode: 'signals', demand, seed }); for (let i = 0; i < 20 * 300; i++) D.step(C, 0.2); waitSum += C.stats.nodeWait; passes += C.stats.nodePass; }
     const cyc = C.signals.cycleGreen.reduce((a, b) => a + b, 0) + C.lost * dim;
-    return { wait: D.summary(C).meanWait, web: D.websterUniformDelay(cyc, C.signals.cycleGreen[0], 0, 1), cyc };
+    return { wait: waitSum / passes, web: D.websterUniformDelay(cyc, C.signals.cycleGreen[0], 0, 1), cyc };
   };
   const a = at(2, 60), b = at(3, 200), ra = a.wait / a.web, rb = b.wait / b.web, pen = b.wait / a.wait, wpen = b.web / a.web;
   ok(ex && ra > 0.8 && ra < 1.2 && rb > 0.8 && rb < 1.2 && Math.abs(pen / wpen - 1) < 0.1,

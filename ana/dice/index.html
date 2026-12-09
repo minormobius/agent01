@@ -12,7 +12,8 @@
 <body>
 <div class="app">
   <div class="stage">
-    <canvas id="view" aria-label="The city's ground seen from up: blocks, road tubes, cars and signals. In the 3D city the screen's vertical is ana. Drag to turn, wheel or pinch to zoom, tap a road to see its cross-section."></canvas>
+    <canvas id="view" aria-label="The city's ground seen from up: blocks, road tubes, cars and signals. In the 3D city the screen's vertical is ana. Drag to turn about the pivot, wheel or pinch to zoom, shift-drag or two fingers to pan (or to move the section), tap to select, double-tap to make that point the pivot."></canvas>
+    <canvas id="over" aria-hidden="true"></canvas>
     <div id="bar">
       <a class="home" href="../">ana</a>
       <b>DICE</b>
@@ -21,10 +22,10 @@
       <div class="seg"><button type="button" id="x1B">×1</button><button type="button" id="x4B" class="on">×4</button><button type="button" id="x16B">×16</button></div>
       <button type="button" id="pauseB">pause</button>
     </div>
-    <div id="cap">A city of <b>eight dice</b>: cube blocks on a 4D world's 3D ground, with the screen's vertical as <b style="color:var(--ana)">ana</b>. Its roads are <b>tubes</b>: every lane is a cell of the tube's cross-section, the core drives and the whole sheath parks. Tap a road to see inside it. Switch to the 2D city for ours, and flip the junctions between signals and no lights.</div>
+    <div id="cap">A city of <b>dice</b>, eight to start: cube blocks on a 4D world's 3D ground, with the screen's vertical as <b style="color:var(--ana)">ana</b>. Its roads are <b>tubes</b>: every lane is a cell of the tube's cross-section, the core drives and the whole sheath parks. Tap anything to select it, double-tap to turn about it, and cut the city open under LOOK. Switch to the 2D city for ours, and flip the junctions between signals and no lights.</div>
     <div id="toast"></div>
     <div id="xsWrap">
-      <h3><span id="xsT">ROAD</span><button type="button" id="nextB">next ›</button></h3>
+      <h3><span id="xsT">ROAD</span><span><button type="button" id="centreB" title="turn about it (C)">centre</button> <button type="button" id="nextB">next ›</button></span></h3>
       <canvas id="xs" aria-label="The chosen road's cross-section: each square a lane cell. Grey: parking, shaded by how full. Gold and ice: travel lanes by direction; outlined: the free plan's through lanes. Dots: cars in that lane now."></canvas>
       <div id="xsNote"></div>
     </div>
@@ -36,12 +37,24 @@
     </section>
     <section>
       <h2>THE CITY</h2>
+      <div class="slider"><span>dice a side</span><input type="range" id="kR" min="2" max="10" value="2" step="1" /><span id="kV">2</span></div>
       <div class="slider"><span>lanes across</span><input type="range" id="nR" min="3" max="8" value="4" step="1" /><span id="nV">4</span></div>
       <div class="slider"><span>block</span><input type="range" id="bR" min="30" max="120" value="60" step="10" /><span id="bV">60 m</span></div>
       <div class="slider"><span>trips</span><input type="range" id="rR" min="0.05" max="2" value="0.5" step="0.05" /><span id="rV">0.5 /car/h</span></div>
       <div class="slider"><span>green</span><input type="range" id="gR" min="6" max="45" value="18" step="1" /><span id="gV">18 s</span></div>
       <div class="btns"><button type="button" id="webB">Webster timing</button><button type="button" id="planB" class="on">free plan</button><button type="button" id="restartB">restart</button></div>
       <p id="cityNote"></p>
+    </section>
+    <section>
+      <h2>LOOK</h2>
+      <div class="btns"><button type="button" id="homeB" title="the whole city (H)">whole city</button><button type="button" id="pivB" title="turn about the selection (C)">turn about selection</button><button type="button" id="measB" title="measure between two junctions (M)">measure</button></div>
+      <div class="btns"><span class="lbl">section</span><span class="seg2"><button type="button" id="sOff" class="on">off</button><button type="button" id="sPlane">plane</button><button type="button" id="sSlab">slab</button></span></div>
+      <div class="btns"><span class="lbl">across</span><span class="seg2"><button type="button" id="ax0">east</button><button type="button" id="ax1">north</button><button type="button" id="ax2" class="on">ana</button></span><button type="button" id="flipB" title="cut away the other side">flip</button><button type="button" id="faceB" title="look straight at the cut (F)">face it</button></div>
+      <div class="slider"><span>at</span><input type="range" id="secR" min="0" max="1000" value="500" step="1" /><span id="secV">—</span></div>
+      <div class="btns"><button type="button" id="stepD" title="one block back ([)">‹ a block</button><button type="button" id="stepU" title="one block on (])">a block ›</button><button type="button" id="snapB" title="put the cut on the nearest street">on a street</button></div>
+      <div class="slider"><span>slab</span><input type="range" id="thR" min="2" max="120" value="14" step="1" /><span id="thV">14 m</span></div>
+      <p id="measOut" class="note"></p>
+      <p class="note">The section goes through the pivot, across the axis you choose: a plane cuts away the side toward you and fills the cut, a slab keeps a layer of the city. A slab one street thick along ana is one layer of the city as a flat map. Shift-drag or two fingers move the cut; keys S (section), 1 2 3 (axis), [ ] (a block), F (face it), C, H, M.</p>
     </section>
     <section>
       <h2>TWO FRONTS</h2>
@@ -57,6 +70,7 @@
         <span><i style="background:#6c7280"></i></span><span>a parked car, on the road's sheath</span>
         <span><i style="background:#3ee08f"></i></span><span>green: the axis now allowed through a junction</span>
         <span><i style="background:#6fe0ff"></i></span><span>a reserved voxel (no lights): space a car has booked</span>
+        <span><i style="background:#d8d0c0"></i></span><span>a cut face: where the section cuts a block</span>
       </div>
     </section>
     <section>

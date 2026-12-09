@@ -33,7 +33,7 @@ pair (`freePlan`). Then ⌊m²/4⌋ lanes per axis cross without ever meeting, w
   C0 = (1.5L + 5)/(1 − Y) and splits the green by flow ratio. Cars enter on amber if they reach the line on green.
 - **No lights:** each car books the junction voxels its path crosses, for the times it will be in them
   (Dresser & Stone's reservation intersection). A refused booking waits and asks again.
-- **Routing:** shortest route with the fewest turns. One-lane-each-way streets (n = 3) run one-way, Manhattan style
+- **Routing:** shortest route with the fewest turns, from one distance table per destination (built once). One-lane-each-way streets (n = 3) run one-way, Manhattan style
   (`oneWayDir`): the boundary circulates and inner streets alternate.
 - **Parking and trips:** cars sit in slots on the sheath. At a rate per parked car they leave, drive to a random
   free slot elsewhere and park. Demand scales with the city's parking, so each city drives in proportion to its size.
@@ -42,16 +42,36 @@ pair (`freePlan`). Then ⌊m²/4⌋ lanes per axis cross without ever meeting, w
 
 - `js/lanes.js` (no DOM): cross-sections, round tubes, crossings, the free plan.
 - `js/dice.js` (no DOM): the city (`makeCity`), `step`, `carPos`, `summary`, Webster's formulas.
-- `js/main.js`: the page. A painter's-algorithm canvas of the city (east, north, and ana up the screen), cars
-  coloured by speed, parked cars grey, signals green/red on each junction or its reserved voxels in ice; the
-  cross-section of the selected road; the NOW panel; **two fronts** (the same settings in both cities,
-  signals and no lights, 15 simulated minutes each).
-- `test/dice.selftest.mjs` (~10 s): every claim above.
+- `js/main.js`: the page, drawn by the shared map tools (`../maptools/`): the city in WebGL (east, north, and
+  ana up the screen), cars coloured by speed, parked cars grey, signals green/red on each junction or its
+  reserved voxels in ice; the selection's card (a road's cross-section, a junction's state, a car's trip); the
+  NOW panel; **two fronts** (the same settings in both cities, signals and no lights, 15 simulated minutes each).
+- `test/dice.selftest.mjs` (~6 s): every claim above.
+- [`SCALE.md`](SCALE.md): how big it can go in a browser, and the plan for other designs (four-way junctions,
+  Kelvin foam, Voronoi).
+
+## Looking
+
+Tap selects a road, a junction, a car or a block. Double-tap makes the point tapped the **pivot**: the camera
+glides there and turns about it (double-tap a car to follow it). **LOOK** has the tools, all shared with the other
+widgets through `ana/maptools/`:
+
+- **section**: a *plane* through the pivot across east, north or ana, cutting away the side toward you and
+  filling the cut, or a *slab*, a layer of given thickness. *On a street* puts the cut in the middle of a street
+  sheet; a slab one street thick across ana is one layer of the city as a flat map. *‹ a block ›* steps a block at
+  a time, *face it* looks straight at the cut, and shift-drag or two fingers slide it.
+- **measure**: tap two junctions for the distance as the crow flies, by road, the detour and the turns. On the
+  grid the detour depends only on direction: up to √3 in 3D, √2 in 2D.
+- **dice a side**: 2 to 10 (1,000 dice, 220,000 cars). If the machine can't keep up with the chosen speed, the
+  NOW panel says how fast it is really running.
 
 ## Results (the selftest)
 
 - An IDM ring road carries its equilibrium flow to 0.00%. A lane peaks near 1,635 cars an hour at 50 km/h.
-- At low flow the wait at a signal is Webster's uniform delay to 15%. A third phase costs ×2.19 against his ×2.27.
+- At low flow the wait at a signal is Webster's uniform delay to 8% (four seeds pooled). A third phase costs ×2.21
+  against his ×2.27.
   The 3D city's lights wait longer simply because they have three phases.
-- With no lights, cars stand **9.1%** of the time in the 2D city and **1.3%** in the 3D one: lanes on different
-  axes can miss each other. On 8-lane tubes, keeping through traffic to the free plan cuts it from 31.3% to 17.7%.
+- With no lights, cars stand **8.7%** of the time in the 2D city and **1.4%** in the 3D one: lanes on different
+  axes can miss each other. On 8-lane tubes, keeping through traffic to the free plan cuts it from 40.2% to 20.6%.
+- Safe: no two cars closer than a car length in a lane and none sharing a junction voxel over 8 minutes of a busy
+  city. (A car holding a junction booking keeps its lane, and nothing cuts in ahead of it.)

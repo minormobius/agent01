@@ -185,13 +185,19 @@ One static site: no build, no worker script, no bindings (worker `ana`, assets o
   stick direction (`ed/js/steer.js`, no DOM). **PARK** (`ed/js/park.js`, no DOM; log in
   [`drive/PARKING.md`](drive/PARKING.md), references in `drive/refs.bib`): the shortest drive that twists the car in
   place, a research result kept as dated claims (proved / conjecture), each checked on exact arcs. See [`drive/README.md`](drive/README.md).
-- **DICE at `/dice/`**: eight city blocks (cubes, 2 × 2 × 2) and traffic, against the same city in 2D. A lane is a
+- **DICE at `/dice/`**: city blocks as cubes (2 to 10 a side; eight to start) and traffic, against the same city in 2D. A lane is a
   cell of the street tube's cross-section (`js/lanes.js`, no DOM: n × n cells, ring parks, core drives; round tubes
   from the circles-in-a-circle optima; `freePlan`, ⌊m²/4⌋ lanes per axis that cross without meeting). `js/dice.js`
   (no DOM): `makeCity`, `step` (IDM, MOBIL safety, fixed-time signals with Webster's cycle, or junction voxels booked
-  by reservation), fewest-turn routes, `oneWayDir` for n = 3, parking slots and trips. `js/main.js`: painter's
-  canvas, cross-section panel, the two-fronts battle. Theory in `drive/VEHICLE.md` §9. See
-  [`dice/README.md`](dice/README.md).
+  by reservation), fewest-turn routes, `oneWayDir` for n = 3, parking slots and trips. `js/main.js`: the
+  page on the map tools (WebGL; selection card, pivot, sections, measure, 2–10 dice a side, simulation time-budgeted
+  at 12 ms a frame), the two-fronts battle. Routes come from one distance table per destination (`distTo`, N² × 16 B:
+  the reason the slider stops at 10). Theory in `drive/VEHICLE.md` §9; sizes and the plan for four-way, Kelvin and
+  Voronoi cities in [`dice/SCALE.md`](dice/SCALE.md). See [`dice/README.md`](dice/README.md).
+- **MAP TOOLS at `/maptools/`** (a library, no page): `js/maptools.js` (no DOM: orbit camera about a pivot with
+  glides, rays and picking, section planes and slabs, the cut polygon, path stats) and `js/boxes.js` (WebGL2
+  instanced boxes, cut by the section in the shader and capped by painting the inside of the back faces). Shared by
+  ana's map widgets; DICE first. See [`maptools/README.md`](maptools/README.md).
 - **WING⁴ at `/wing4/`** (no page yet): ana's part of kata's paper W2 (`kata/papers/w2/PLAN.md` on
   `claude/kata-lean-track`: P2, P6–P9). `js/planform.js` (no DOM) is P2: the broadside added mass M′ of a flat
   planform in 3D, by the hypersingular screen equation in weak form (linear elements on a graded ring mesh, inner
@@ -219,7 +225,8 @@ node ana/drive/test/ed.selftest.mjs                 # <1 s: standing, closed tur
 node ana/drive/test/steer.selftest.mjs              # ~1 s: the linkage closes, which way wheels turn, CV vs gimbal twist, Ackermann arms by direction, drum vs disc cost
 node ana/drive/test/park.selftest.mjs               # ~1 s: PARKING.md's claims: the cap manoeuvre closes, twists by θ, meets √(θ(4π−θ)); twist = enclosed area; the isoperimetric inequality; forward-only θ^(2/3)
 node ana/drive/test/drive.selftest.mjs              # ~13 s: cut buildings vs buildingAt (30,000 points), world = cityPoint, cut cars vs carAt, 200 s of autopilot square and smooth (each turn a circular arc), the turns, both lanes in view, level ground
-node ana/dice/test/dice.selftest.mjs                # ~10 s: cross-sections, round tubes, the free plan, IDM vs its equilibrium, Webster, no clashes, connected plans, the two fronts
+node ana/maptools/test/maptools.selftest.mjs        # <1 s: projection = matrix = rays, picking vs marching (with sections), box and cut classification, glides, looking along
+node ana/dice/test/dice.selftest.mjs                # ~6 s: cross-sections, round tubes, the free plan, IDM vs its equilibrium, Webster, no clashes, connected plans, the two fronts
 node ana/wing4/test/planform.selftest.mjs           # ~5 s: the edge formula, Lamb's disc from below, the √ jump, ellipses vs E(k), the tabulated square, the data file
 node ana/moonlet/test/moonlet.selftest.mjs           # ~10 s: normal force vs Newton, energy over a hill, crest launches, the friction circle, pedalling vs the force balance, Tsiolkovsky, orbits vs Kepler, the forecast, landings, SAS, the slalom ridden, linking numbers
 ```

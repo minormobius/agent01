@@ -42,7 +42,7 @@ export function idmEquilibrium(gap) {
 export function makeCity({ dim = 3, K = 2, B = 60, n = 4, mode = 'signals', green = 18, lost = 4, webster = false, plan = true, demand = 1200, fill = 0.5, seed = 1 } = {}) {
   const W = n * PITCH, P = B + W, rnd = rng(seed);
   const cs = crossSection(n, dim), m = n - 2;
-  const C = { dim, K, B, n, W, P, mode, green, lost, webster, plan, demand, rnd, t: 0, cars: [], nodes: [], links: [], lanes: [], nextId: 1, stats: newStats() };
+  const C = { dim, K, B, n, W, P, mode, green, lost, webster, plan, demand, rnd, t: 0, cars: [], active: new Set(), nodes: [], links: [], lanes: [], nextId: 1, stats: newStats() };
   // nodes: every crossing of grid lines, K + 1 a side
   const idxs = cart(Array(dim).fill(K + 1));
   for (const idx of idxs) C.nodes.push({ id: C.nodes.length, idx, lo: idx.map((i) => i * P), res: new Map(), queue: 0 });
@@ -87,7 +87,7 @@ export function oneWayDir(dim, K, ax, idx) {
   if (ax === 1) return side(idx[0], -1);
   return (idx[0] + idx[1]) % 2 ? -1 : 1;
 }
-function newStats() { return { trips: 0, tripTime: 0, tripDist: 0, stops: 0, nodeWait: 0, nodePass: 0, conflictsDenied: 0, arrivals: [], log: [] }; }
+function newStats() { return { trips: 0, tripTime: 0, tripDist: 0, stops: 0, nodeWait: 0, nodePass: 0, conflictsDenied: 0, arrivals: new Map(), log: [] }; }
 function cart(dims) { let out = [[]]; for (const d of dims) out = out.flatMap((p) => Array.from({ length: d }, (_, i) => [...p, i])); return out; }
 
 /** The roles of a road's cells on axis ax: 0 parks; ±1 travel direction; 2 a single core lane (one-way, by line).
@@ -215,25 +215,47 @@ function prune(C) { for (const nd of C.nodes) for (const [k, list] of nd.res) { 
 
 // ---- routes and trips -----------------------------------------------------------------------------------------------
 
-/** Shortest route from node a to node b over the directed lanes: fewest blocks, then fewest turns (as drivers
- *  choose), random among what is left. `heading` is the axis the car arrives on. */
-function route(C, a, b, heading = -1) {
-  const axisOf = (u, w) => C.nodes[u].idx.findIndex((v, k) => v !== C.nodes[w].idx[k]);
-  const key = (u, h) => u * 4 + (h + 1), best = new Map([[key(a, heading), 0]]), prev = new Map(), q = [[0, a, heading]];
-  let goal = null;
-  while (q.length) {
-    q.sort((x, y) => x[0] - y[0]);
-    const [c, u, h] = q.shift(); if (c > best.get(key(u, h))) continue;
-    if (u === b) { if (!goal || c < goal[0]) goal = [c, u, h]; continue; }
-    for (const w of nextNodes(C, u)) {
-      const hw = axisOf(u, w), cw = c + 1000 + (h >= 0 && hw !== h ? 1 : 0), kw = key(w, hw);
-      if (!best.has(kw) || cw < best.get(kw)) { best.set(kw, cw); prev.set(kw, [[u, h]]); q.push([cw, w, hw]); }
-      else if (cw === best.get(kw)) prev.get(kw).push([u, h]);
+/** Routes: fewest blocks, then fewest turns (as drivers choose), random among what is left. A state is (node, the
+ *  axis the car arrived on; -1 for none). For each destination, `distTo` keeps the cost from every state to it, found
+ *  once by Dijkstra on the reversed graph (a block costs 1000, a turn 1); a car then takes any next node that keeps to
+ *  the least cost. One table per destination, so a decision is a few lookups instead of a search. */
+const BLOCK = 1000, INF = 0x3fffffff;
+function heapPush(h, c, s) { h.push([c, s]); let i = h.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (h[p][0] <= h[i][0]) break; [h[p], h[i]] = [h[i], h[p]]; i = p; } }
+function heapPop(h) { const top = h[0], last = h.pop(); if (h.length) { h[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < h.length && h[l][0] < h[m][0]) m = l; if (r < h.length && h[r][0] < h[m][0]) m = r; if (m === i) break; [h[m], h[i]] = [h[i], h[m]]; i = m; } } return top; }
+function edgeAxis(C, u, w) { return C.nodes[u].idx.findIndex((v, k) => v !== C.nodes[w].idx[k]); }
+function distTo(C, b) {
+  C.dist ??= new Map();
+  let D = C.dist.get(b); if (D) return D;
+  nextNodes(C, b);
+  if (!C.radj) { C.radj = new Map(C.nodes.map((nd) => [nd.id, []])); for (const [u, ws] of C.adj) for (const w of ws) C.radj.get(w).push(u); }
+  const S = C.nodes.length * 4; D = new Int32Array(S).fill(INF);
+  const h = [];
+  for (let k = 0; k < 4; k++) { D[b * 4 + k] = 0; heapPush(h, 0, b * 4 + k); }
+  while (h.length) {
+    const [c, st] = heapPop(h); if (c > D[st]) continue;
+    const w = st >> 2, hw = (st & 3) - 1; if (hw < 0 && w !== b) continue; // nothing arrives "on no axis" but the start
+    for (const u of C.radj.get(w)) {
+      if (edgeAxis(C, u, w) !== hw && w !== b) continue;            // (u, h) → w arrives on edgeAxis(u, w)
+      for (let hk = 0; hk < 4; hk++) { const hu = hk - 1, cu = c + BLOCK + (hu >= 0 && hu !== edgeAxis(C, u, w) ? 1 : 0), su = u * 4 + hk;
+        if (u === b) continue;
+        if (cu < D[su]) { D[su] = cu; heapPush(h, cu, su); } }
     }
   }
-  if (!goal) return null;
-  const path = [b]; let [_, u, h] = goal;
-  while (!(u === a && h === heading)) { const ps = prev.get(key(u, h)); [u, h] = ps[Math.floor(C.rnd() * ps.length)]; path.unshift(u); }
+  C.dist.set(b, D); return D;
+}
+/** The next node on a least-cost route from a (arrived on axis `heading`) to b, or null when b can't be reached. */
+function nextHop(C, a, b, heading = -1, rnd = C.rnd) {
+  if (a === b) return b;
+  const D = distTo(C, b), here = D[a * 4 + heading + 1]; if (here >= INF) return null;
+  const opts = [];
+  for (const w of nextNodes(C, a)) { const hw = edgeAxis(C, a, w), c = BLOCK + (heading >= 0 && hw !== heading ? 1 : 0) + (w === b ? 0 : D[w * 4 + hw + 1]); if (c === here) opts.push(w); }
+  return opts.length ? opts[Math.floor(rnd() * opts.length)] : null;
+}
+/** A least-cost route from node a to node b as a list of node ids (ties broken the first way, so it leaves the
+ *  simulation's random numbers alone), or null. For measuring. */
+export function routeOf(C, a, b) {
+  const path = [a]; let u = a, h = -1;
+  while (u !== b) { const w = nextHop(C, u, b, h, () => 0); if (w === null || path.length > C.nodes.length * 4) return null; h = edgeAxis(C, u, w); path.push(w); u = w; }
   return path;
 }
 function nextNodes(C, u) {
@@ -243,14 +265,15 @@ function nextNodes(C, u) {
   }
   return C.adj.get(u);
 }
-export function stronglyConnected(C) { return C.nodes.every((a) => C.nodes.every((b) => a === b || route(C, a.id, b.id))); }
+export function stronglyConnected(C) { return C.nodes.every((b) => { const D = distTo(C, b.id); return C.nodes.every((a) => a === b || D[a.id * 4] < INF); }); }
 
 /** Start a trip: a parked car leaves for a free slot elsewhere. Returns the car or null. */
 function startTrip(C) {
-  const parked = C.cars.filter((c) => c.state === 'parked'); if (!parked.length) return null;
-  const car = parked[Math.floor(C.rnd() * parked.length)];
+  let car = null;
+  for (let k = 0; k < 24 && !car; k++) { const c = C.cars[Math.floor(C.rnd() * C.cars.length)]; if (c.state === 'parked') car = c; }
+  if (!car) { const parked = C.cars.filter((c) => c.state === 'parked'); if (!parked.length) return null; car = parked[Math.floor(C.rnd() * parked.length)]; }
   const dest = pickSlot(C, car.link); if (!dest) return null;
-  car.dest = dest; car.state = 'leaving'; car.since = C.t; car.tripStart = C.t; car.dist = 0;
+  car.dest = dest; car.state = 'leaving'; C.active.add(car); car.since = C.t; car.tripStart = C.t; car.dist = 0;
   return car;
 }
 function pickSlot(C, avoidLink) {
@@ -280,7 +303,7 @@ export function step(C, dt = 0.2) {
   let k = C.demand / 3600 * dt; while (k > 0) { if (C.rnd() < Math.min(1, k)) startTrip(C); k -= 1; }
   if (C.mode === 'signals' && C.webster && Math.floor(C.t / 300) !== Math.floor((C.t - dt) / 300)) retime(C);
   // cars leaving their slots
-  for (const car of C.cars) if (car.state === 'leaving') unpark(C, car);
+  for (const car of C.active) if (car.state === 'leaving') unpark(C, car);
   // lanes: order, lane changes, accelerations
   for (const lane of C.lanes) lane.cars.sort((a, b) => b.s - a.s);
   for (const lane of C.lanes) for (const car of lane.cars.slice()) laneChange(C, car, lane);
@@ -296,19 +319,19 @@ export function step(C, dt = 0.2) {
     if (car.s >= C.B) enterNode(C, car, lane);
   }
   // cars inside junctions
-  for (const car of C.cars) if (car.state === 'node') moveInNode(C, car, dt);
+  for (const car of C.active) if (car.state === 'node') moveInNode(C, car, dt);
   if (Math.floor(C.t) !== Math.floor(C.t - dt)) prune(C);
   return C;
 }
 function retime(C) {
   const sat = 1 / (IDM.T + (IDM.L + IDM.s0) / IDM.v0) * 0.9, y = Array(C.dim).fill(0);
-  for (const a of C.stats.arrivals) y[a.axis] = Math.max(y[a.axis], a.n / 300 / sat);
+  for (const a of C.stats.arrivals.values()) y[a.axis] = Math.max(y[a.axis], a.n / 300 / sat);
   const w = webster(y, C.lost * C.dim); C.signals.cycleGreen = w.greens; C.signals.C0 = w.C0;
-  C.stats.arrivals = [];
+  C.stats.arrivals = new Map();
 }
 function countArrival(C, car, lane) {
   const L = C.links[lane.link], key = `${lane.id}`;
-  let a = C.stats.arrivals.find((x) => x.key === key); if (!a) { a = { key, axis: L.axis, n: 0 }; C.stats.arrivals.push(a); }
+  let a = C.stats.arrivals.get(key); if (!a) { a = { key, axis: L.axis, n: 0 }; C.stats.arrivals.set(key, a); }
   a.n++;
 }
 
@@ -321,13 +344,14 @@ function unpark(C, car) {
   planNext(C, car);
   lane.cars.push(car);
 }
-function abandon(C, car) { const d = car.dest, sl = C.links[d.link].slots[d.slot[0]]; if (sl.spots[d.slot[1]] === 'held') sl.spots[d.slot[1]] = null; car.state = 'parked'; car.dest = null; }
+function abandon(C, car) { const d = car.dest, sl = C.links[d.link].slots[d.slot[0]]; if (sl.spots[d.slot[1]] === 'held') sl.spots[d.slot[1]] = null; car.state = 'parked'; car.dest = null; C.active.delete(car); }
 function park(C, car, lane) {
   lane.cars.splice(lane.cars.indexOf(car), 1);
   const d = car.dest, sl = C.links[d.link].slots[d.slot[0]];
   sl.spots[d.slot[1]] = car.id;
   C.stats.trips++; C.stats.tripTime += C.t - car.tripStart; C.stats.tripDist += car.dist; C.stats.log.push(C.t);
   if (C.stats.log.length > 4000) C.stats.log.splice(0, 1000);
+  C.active.delete(car);
   Object.assign(car, { state: 'parked', link: d.link, slot: d.slot, dest: null, parking: null, since: C.t, route: null });
 }
 /** Decide where the car goes next: on its destination link, the slot; otherwise the next junction's movement. */
@@ -340,9 +364,8 @@ function planNext(C, car) {
   }
   // route to the node at the start of the destination lane's direction
   const dl = C.lanes[car.dest.lane], DL = C.links[dl.link], entry = dl.dir > 0 ? DL.from : DL.to, beyond = dl.dir > 0 ? DL.to : DL.from;
-  let r = ahead === entry ? [ahead] : route(C, ahead, entry, L.axis);
-  if (!r) { car.next = null; return; }
-  let after = r.length > 1 ? r[1] : beyond;
+  let after = ahead === entry ? beyond : nextHop(C, ahead, entry, L.axis);
+  if (after === null) { car.next = null; return; }
   const back = lane.dir > 0 ? L.from : L.to;
   if (after === back) { const opts = nextNodes(C, ahead).filter((w) => w !== back); if (!opts.length) { car.next = null; return; } after = opts[Math.floor(C.rnd() * opts.length)]; }
   const out = C.linkFrom.get(`${ahead}>${after}`);
@@ -362,11 +385,12 @@ function gapOK(C, lane, s, v, self) {
   let lead = null, fol = null;
   for (const o of lane.cars) { if (o === self) continue; if (o.s >= s && (!lead || o.s < lead.s)) lead = o; if (o.s < s && (!fol || o.s > fol.s)) fol = o; }
   if (lead && (lead.s - s - IDM.L < IDM.s0 || idm(v, lead.s - s - IDM.L, v - lead.v) < -B_SAFE)) return false;
+  if (fol && fol.granted) return false;     // a car with a booking holds its speed to the line: never cut in ahead of it
   if (fol && (s - fol.s - IDM.L < IDM.s0 || idm(fol.v, s - fol.s - IDM.L, fol.v - v) < -B_SAFE)) return false;
   return true;
 }
 function laneChange(C, car, lane) {
-  if (car.want === undefined || car.want === lane.cell || C.t - car.lc < DT_LC || car.s > C.B - 6) return;
+  if (car.granted || car.want === undefined || car.want === lane.cell || C.t - car.lc < DT_LC || car.s > C.B - 6) return;
   const L = C.links[lane.link], here = C.cs.cells[lane.cell].c, goal = C.cs.cells[car.want].c;
   // one move to a neighbouring cell (edge or corner) of the same direction, closer to the goal
   let best = null;
@@ -453,9 +477,9 @@ export function carPos(C, car) {
 }
 /** Headline numbers. */
 export function summary(C) {
-  const S = C.stats, moving = C.cars.filter((c) => c.state === 'drive' || c.state === 'node'), slots = C.links.reduce((s, L) => s + L.slots.reduce((t, sl) => t + sl.spots.length, 0), 0);
+  const S = C.stats, moving = [...C.active].filter((c) => c.state === 'drive' || c.state === 'node'), slots = C.links.reduce((s, L) => s + L.slots.reduce((t, sl) => t + sl.spots.length, 0), 0);
   return {
-    t: C.t, cars: C.cars.length, moving: moving.length, parked: C.cars.filter((c) => c.state === 'parked').length, slots,
+    t: C.t, cars: C.cars.length, moving: moving.length, parked: C.cars.length - C.active.size, slots,
     trips: S.trips, tripsPerHour: S.log.filter((x) => x > C.t - 300).length / Math.min(300, Math.max(1, C.t)) * 3600, meanTrip: S.trips ? S.tripTime / S.trips : 0,
     meanSpeed: S.tripTime ? S.tripDist / S.tripTime : 0, meanWait: S.nodePass ? S.nodeWait / S.nodePass : 0,
     stops: S.stops, passes: S.nodePass, lanes: C.lanes.length, phase: greenAxis(C),

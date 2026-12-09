@@ -32,6 +32,16 @@ body:not(.is4) .four { display: none !important; }
 .slider input { width: 100%; accent-color: var(--gold); }
 .slider span { font: 11px var(--mono); color: var(--dim); }
 #view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#over { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+body.measuring #view { cursor: crosshair; }
+.lbl { font: 11px var(--mono); color: var(--dim); min-width: 52px; }
+.seg2 { display: inline-flex; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 8px; overflow: hidden; }
+.btns .seg2 button { border: 0; border-radius: 0; }
+.btns .seg2 button + button { border-left: 1px solid rgba(255, 255, 255, 0.18); }
+.btns .seg2 button.on { background: var(--gold); color: var(--bg); }
+.panel p.note { font: 11px/1.5 var(--mono); color: var(--dim); }
+#measOut:empty { display: none; }
+#xs[hidden] + #xsNote { display: block !important; }
 #xsWrap { position: absolute; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); width: 210px; background: rgba(7, 8, 12, 0.72); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px; padding: 6px 8px 8px; }
 #xsWrap h3 { font: 700 10.5px var(--mono); letter-spacing: 0.06em; color: var(--gold); margin: 0 0 4px; display: flex; justify-content: space-between; gap: 6px; }
 #xsWrap h3 button { font: 600 10px var(--mono); background: none; color: var(--dim); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 6px; padding: 1px 6px; cursor: pointer; }
