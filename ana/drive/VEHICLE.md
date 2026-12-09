@@ -4,7 +4,7 @@ DRIVE's cars began as boxes sliding along road lines. This file works out what a
 The model is `ed/js/car4.js`, the page that lets you inspect and drive it is DRIVERS ED (`ed/`, ana.mino.mobi/drive/ed/),
 and every numbered claim is checked by `test/ed.selftest.mjs`.
 
-**On credit.** Much of this is known mathematics in a new setting, and the text says so where it applies. §9 lists
+**On credit.** Much of this is known mathematics in a new setting, and the text says so where it applies. §10 lists
 what is known, what we have not found elsewhere, and the references ([`refs.bib`](refs.bib)). The research that
 followed is [`PARKING.md`](PARKING.md).
 
@@ -231,7 +231,67 @@ DRIVERS ED's x-ray draws the hidden wheels dashed, teal ana of the slice and ros
 - **The globe**: the sphere held still. The heading moves over it carrying its right and ana arrows, and the trail it
   leaves is the loop the twist measures.
 
-## 9. Where this sits
+## 9. Lanes, parking and crossings
+
+§1 called a road a tube. This section counts what the tube holds. The model is `../dice/js/lanes.js` (no DOM), the
+checks are `../dice/test/dice.selftest.mjs`, and the widget is DICE (`../dice/`).
+
+**A lane is a line, so a road is a bundle of lines.**
+- A cross-section through a road is a map of its lanes. In our world it is a segment, with lanes side by side. Here
+  it is a plane, (right, ana), with lanes laid out across it.
+- **Both cross directions are horizontal.** Up is the fourth direction, so every point of the cross-section is ground:
+  nothing stacks and nothing needs a bridge. Straws in a 3D pipe would need flyovers; 4D lanes don't.
+
+**Square cars, square lanes.**
+- A 4D car can't be thin either way across, or it tips (§3). Its cross-section is about square: the box car is
+  2.4 m by 2.4 m.
+- Squares tile a square tube exactly. With a lane pitch of about 3 m, a tube of side W is an n × n grid of lane cells,
+  n = ⌊W/3 m⌋.
+- Round cars in round tubes would be the straws problem proper: unit circles in the smallest circle. Its optimum
+  radii are irregular: 1, 2, 2.15, 2.41, 2.70, then 3 for both 6 and 7, then 3.30 and 3.61, in half-pitches. The
+  density only nears the hexagonal 0.907 for big tubes (checked: each optimum admits its configuration). Square cars
+  make it a non-problem.
+
+**Parking is the sheath.** A 3D street's kerb is two lines; a tube's kerb is the surface round it. So the whole outer
+ring of cells parks, and the core drives:
+
+| tube | grid | parked rows | lanes |
+|---|---|---|---|
+| 9–10 m | 3 × 3 | 8 | 1, one way |
+| 12 m | 4 × 4 | 12 | 4, two each way |
+| 15 m | 5 × 5 | 16 | 9 |
+| side W | n × n | 4(n − 1), ∝ W | (n − 2)², ∝ W² |
+
+- A 12 m street here has 2.2 parking spaces a metre and 4 lanes. A 12 m street of ours has 0.36 and 2. That's **six
+  times the parking**.
+- Every space is next to a lane, the corners diagonally. A 4D car changes lane any way across, because its stick
+  points any way in (right, ana) (checked).
+- A residential street is a 3 × 3 tube: one lane through, parked cars all round it. CORE⁴'s 10 m tubes are this size.
+- Parking grows with the perimeter and lanes with the area. A narrow tube is mostly parking (8 : 1 at 3 × 3) and a wide
+  one mostly lanes, so residential streets want to be narrow tubes and arterials wide ones.
+- Opposing traffic splits the core across a plane through the tube's centre: the centre line becomes a centre plane.
+  You can overtake four ways.
+- A lane change doesn't twist the car. The heading goes out and back along one great circle, enclosing no area
+  (§7, `PARKING.md`).
+
+**Crossings need no lights for through traffic.** This is the biggest difference.
+- In our world an east–west lane and a north–south lane always meet. Every crossing conflicts, so a junction needs
+  signals or a bridge.
+- Here an x-lane is a line (y = a, z = b) and a y-lane is (x = c, z = e). They meet **only if b = e**. Lines in 3D
+  space generally miss each other.
+- So lay the lanes out so that they never share the coordinate that matters. x-lanes take z from one half of the
+  core, and y-lanes from the other. x-lanes take y from one half, and z-lanes from the other. y-lanes take x from one
+  half, and z-lanes from the other. Through traffic on all three axes then **passes through the same junction at full
+  speed, with no lights and no bridge**.
+- **How much:** at most ⌊m²/4⌋ lanes per axis on an m × m core, a quarter of it. The three counts multiply to a
+  product of three pairs, each of at most ⌊m/2⌋⌈m/2⌉ (AM–GM). The plan above achieves it (checked by brute force to
+  m = 5, the plan to m = 8).
+- Signals give each axis the whole core but only a third of the time, less the lost time at each change. A quarter
+  of the core flowing continuously is about the same capacity with no stopping.
+- **Turning still costs.** To turn, a car shifts into the other axis's half of the core, which is a merge, like a
+  motorway slip road, not a crossing. Merges need gaps, not phases. DICE measures what that costs against signals.
+
+## 10. Where this sits
 
 From the 2026-12-09 literature pass. Each source is in [`refs.bib`](refs.bib), with how far it was checked.
 
@@ -245,10 +305,11 @@ From the 2026-12-09 literature pass. Each source is in [`refs.bib`](refs.bib), w
 | the twist as holonomy (§7) | known: Bishop frame, twist–writhe, geometric phase [bishop1975frame; fuller1978ribbon; montgomery1993cat] |
 | every pose reachable | known: rolling without twisting [grong2012rolling; zimmerman2005rolling] |
 | the shortest twist in place, with and without reverse | not found: `PARKING.md` P1 (proved), P2 (conjecture) |
+| lanes as a square grid; parking on the sheath; crossings without lights (§9) | not found; the conflict-free bound is elementary |
 | a 3D car that steers only by rolling | steerable needles [webster2006needle], the 4D car's opposite |
 | 4D vehicles at all | forum speculation (a two-axis steering control) [higherspace4dcars]; none in games [codeparade2024golf] |
 
-## 10. Next
+## 11. Next
 
 - Put this car in DRIVE: drums and the stick on CORE⁴'s roads, its own lane in a tube's cross-section.
 - Dynamics: load on each contact, the friction ball, a car that slides and rolls over. The kinematic model above is
