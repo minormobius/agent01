@@ -1,10 +1,10 @@
 # A wing in four dimensions
 
-*Draft 5, 2026-12-05. A working write-up, started while the work is under way so that nothing is lost: sections 2 to 6 are computed, sections 7 and 8 say what is not. The wing's flow is computed on two meshes, in two boxes, at three widths and two Reynolds numbers. Not audited. The plan and who is doing what are in `PLAN.md`.*
+*Draft 6, 2026-12-09. A working write-up, started while the work is under way so that nothing is lost: sections 2 to 7 are computed, sections 8 and 9 say what is not. The wing's flow is computed on two meshes, in two boxes, at three widths and two Reynolds numbers. Not audited. The plan and who is doing what are in `PLAN.md`.*
 
 ## Abstract
 
-What is a wing in four spatial dimensions, and what does lift cost there? A wing has to part the stream above it from the stream below, so it is a sheet with one chord and a span of two dimensions: its planform has a shape, where ours has only a length. Its least induced drag follows from Munk's theorem carried up one dimension: the wake's cross-section is three-dimensional, and the drag is set by the added mass of the planform moving broadside as a plate. For a round span of radius a that gives a least induced drag of (3/16) L²/(ρU²a³), which our computation returns as 0.18755. Of ten planforms of equal span area the round one has the least induced drag, by an independent computation. A lifting-line equation on the two-dimensional span gives the round wing's lift slope in closed form for an elliptic chord and numerically for a constant one. A first computation of the round wing's whole viscous flow, at a chord Reynolds number of 100, gives 0.82, 0.90 and 0.94 of the lifting line's lift at span radii of two, four and eight chords, so the gap closes as the wing widens. Induced drag is too small a part of that wing's drag to test the drag law through the total, but the energy the wing leaves in the cross-flow of its wake can be measured directly, and just behind the wing it is 0.81 to 0.95 of what the law says, rising with width, and scaling with lift and width as the law does. None of it is audited.
+What is a wing in four spatial dimensions, and what does lift cost there? A wing has to part the stream above it from the stream below, so it is a sheet with one chord and a span of two dimensions: its planform has a shape, where ours has only a length. Its least induced drag follows from Munk's theorem carried up one dimension: the wake's cross-section is three-dimensional, and the drag is set by the added mass of the planform moving broadside as a plate. For a round span of radius a that gives a least induced drag of (3/16) L²/(ρU²a³), which our computation returns as 0.18755. Of ten planforms of equal span area the round one has the least induced drag, by an independent computation, and a theorem of analysis (the fractional Saint-Venant inequality) says it is the least of all. A lifting-line equation on the two-dimensional span gives the round wing's lift slope in closed form for an elliptic chord and numerically for a constant one. A first computation of the round wing's whole viscous flow, at a chord Reynolds number of 100, gives 0.82, 0.90 and 0.94 of the lifting line's lift at span radii of two, four and eight chords, so the gap closes as the wing widens. Induced drag is too small a part of that wing's drag to test the drag law through the total, but the energy the wing leaves in the cross-flow of its wake can be measured directly, and just behind the wing it is 0.81 to 0.95 of what the law says, rising with width, and scaling with lift and width as the law does. The whole theory holds in any number of dimensions with one constant changed: Prandtl's wing is the case n = 3 and this one n = 4. None of it is audited.
 
 ## 1. The question, and what the rule already says
 
@@ -38,7 +38,7 @@ Our wing of span 2a and chord c̄ has C_D = (1/2π)(c̄/a) C_L², about half as 
 
 The least is at p = 1/2 and is 3/16 = 0.1875 to 0.03%; the added mass comes out as 2.6659 ρa³ against 8/3. A parabolic loading (p = 1) costs +15%.
 
-## 3. The round planform is the best of those tried
+## 3. The round planform is the best
 
 In our world a wing's span has a length and nothing else, and the least induced drag depends on that length alone. Here the span has a shape, so there is a question our world cannot ask: at a given span area, which shape gives the least induced drag, that is, the largest M′?
 
@@ -58,7 +58,7 @@ This was computed independently of section 2, by a different method and a differ
 
 [[fig:2]]
 
-The round planform is the best of the ten, the square within a twentieth of it, and the ring wing is poor: at equal span area the hole costs more than the longer rim gains. That the disc is best among all planforms is suggested and not proved; it is an isoperimetric statement about added mass that we have not looked for in the literature.
+The round planform is the best of the ten, the square within a twentieth of it, and the ring wing is poor: at equal span area the hole costs more than the longer rim gains. **It is the best of all, and that is a known theorem under another name.** Write g for half the jump of the plate's potential when it moves broadside at unit speed. Then g vanishes off the planform and its half-Laplacian is 1 on it, and M′ = 2ρ∫g. That integral is what analysts call the fractional torsional rigidity of the planform, of order one half, and the fractional Saint-Venant inequality says that among sets of a given measure the ball has the most of it, and only the ball [GNR] [BCV]. So at a given span area the round wing has the least induced drag, and the ten planforms above are an illustration of a theorem and not evidence for a conjecture. The identification is ours and is not audited; we have read those papers' statements and not their proofs.
 
 ## 4. The lifting line on a two-dimensional span
 
@@ -82,7 +82,41 @@ As an integral equation its kernel is 1/|x − x′|³ over the planform, the op
 
 A round wing of constant chord gets less efficient as it gets wider, losing 17% at a/c = 16: the chord near the rim carries more than the semi-ellipse wants, and there is more rim the wider the wing. A lifting line knows the chord only through the section's lift slope, so the columns at a/c of 1 and 2 are outside what it can be trusted for.
 
-## 5. The section, computed
+## 5. The same in any number of dimensions
+
+Nothing in sections 2 to 4 was special to four. In n dimensions a wing's span has m = n − 2 dimensions, the wake's cross-section has m + 1, and the planform's trace in it is a flat plate of m dimensions. Munk's argument gives the same form, D = L²/(2U²M′), with M′ the added mass of that plate moving broadside.
+
+**The round span.** One fact carries every case: on a ball of radius a in m dimensions, the half-Laplacian of √(a² − r²) is a constant,
+
+K = √π Γ((m+1)/2) / Γ(m/2),
+
+a result of Getoor's from the theory of stable processes [G]. So the plate's potential jumps by (2/K)√(a² − r²) per unit speed, the least-drag loading is that same half-ellipsoid in every dimension, and
+
+M′ = ρ a^(m+1) π^(m/2) Γ(m/2) / (Γ((m+1)/2) Γ((m+3)/2)).
+
+| dimensions n | 3 (ours) | 4 | 5 | 6 |
+|---|---|---|---|---|
+| K | 1 | π/2 | 2 | 3π/4 |
+| M′ / ρa^(n−1) | π | 8/3 | π²/4 | 32π/45 |
+| D U²ρa^(n−1) / L², by the formula | 0.1592 | 0.1875 | 0.2026 | 0.2238 |
+| the same by finite elements | 0.1592 | 0.1876 | 0.2027 | 0.2239 |
+| C_D / C_L² for a mean chord c̄, in units of c̄/a | 0.159 | 0.295 | 0.424 | 0.552 |
+
+The first column is Prandtl's elliptic wing, 1/(2π) being 1/(π × aspect ratio) with the span 2a; the second is section 2. The finite elements are section 2's computation with the weight of an m-ball (20563 nodes), and agree with the formula to 0.05% in all four; in each the least of the loadings tried is the half-ellipsoid. At the same radius, chord and lift coefficient, each added dimension costs more induced drag, by 0.13 c̄/a a step.
+
+**The lifting line** is one equation in every dimension. With Γ the circulation on the span, zero off the planform,
+
+Γ = (U c a0 / 2) (α − (−Δ)^(1/2) Γ / 4U),
+
+which for m = 1 is Prandtl's integro-differential equation (others have lately written his minimum-drag problem with the half-Laplacian [O]) and for m = 2 is section 4's condition. For a chord that falls off as √(1 − r²/a²) from c₀ at the centre, the same fact solves it:
+
+C_L = a0 α / (1 + a0 c₀ K / 8a).
+
+With K = 1 that is Prandtl's a0/(1 + a0/(π × aspect ratio)); with K = π/2 it is section 4's. K grows like √(πm/2), so a wing of the same radius and chord keeps less of its section's lift slope in each higher dimension.
+
+**The best planform** is the ball in every dimension, by the theorem quoted in section 3, which holds for any m.
+
+## 6. The section, computed
 
 Sections 2 to 4 are inviscid. What a wing does also depends on its section, which by the rule is plane flow past an aerofoil and is the same in four dimensions as in ours. We computed it at the Reynolds numbers a later flow computation of the whole wing can reach: steady Navier–Stokes flow past an elliptic section, 5% and 10% thick, at chord Reynolds numbers of 50, 100 and 200 and incidences up to 18° (finite elements, 27557 velocity nodes, outer boundary 80 chords; the same code returns a circle's drag within 0.4% of our earlier solver's).
 
@@ -100,13 +134,13 @@ At these Reynolds numbers a section's lift slope is about 62% of the inviscid 2�
 
 The lifting line knows the section only through the product of its lift slope and chord, so one table serves every section: a section with half the lift slope is the same problem as a wing of twice the a/c.
 
-## 6. The round wing, computed
+## 7. The round wing, computed
 
 The round wing at incidence is unchanged by rotation in its span plane, so its viscous flow is a three-dimensional computation in (x, s, y) with weight s, the device of our earlier paper's tube. We computed it for the 10% section at a chord Reynolds number of 100, and once at 200: finite elements on 138 thousand tetrahedra for the wing of four chords' radius, and 181 thousand on a second mesh finer on the section, marched to a steady state (lift and drag unchanged in the fourth figure over the last half of the run).
 
-**The check.** The same code with the section run out to a mirror is the endless sheet wing, whose flow cannot depend on s, so it must return section 5's plane result. It gives a lift coefficient of 0.337 and drag of 0.433 at 6°, and drag of 0.418 at zero incidence, against the plane solver's 0.334, 0.425 and 0.412: within 0.9% in lift and 1.9% in drag. That is this computation's error bar. It is not the section's mesh: with elements 0.6 as large on the section the sheet gives 0.339, 0.432 and 0.418, within 1.5% and 1.6%, no closer. Lift and drag both sit above the plane solver's, which is the sign of a tight box (the walls here are 8 chords away, the plane solver's 80), and a third run confirmed it: with the walls twice as far the sheet gives 0.332, 0.430 and 0.414, which is −0.8% in lift and +1.0% and +0.5% in drag against the plane solver. About half the difference was the box. The round wing in the larger box changes by −0.6% in lift and −0.2% in drag, and its ratio to the lifting line stays 0.89. At a Reynolds number of 200 the sheet gives 0.348 and 0.301 against 0.346 and 0.293 (0.4%, 2.6%).
+**The check.** The same code with the section run out to a mirror is the endless sheet wing, whose flow cannot depend on s, so it must return section 6's plane result. It gives a lift coefficient of 0.337 and drag of 0.433 at 6°, and drag of 0.418 at zero incidence, against the plane solver's 0.334, 0.425 and 0.412: within 0.9% in lift and 1.9% in drag. That is this computation's error bar. It is not the section's mesh: with elements 0.6 as large on the section the sheet gives 0.339, 0.432 and 0.418, within 1.5% and 1.6%, no closer. Lift and drag both sit above the plane solver's, which is the sign of a tight box (the walls here are 8 chords away, the plane solver's 80), and a third run confirmed it: with the walls twice as far the sheet gives 0.332, 0.430 and 0.414, which is −0.8% in lift and +1.0% and +0.5% in drag against the plane solver. About half the difference was the box. The round wing in the larger box changes by −0.6% in lift and −0.2% in drag, and its ratio to the lifting line stays 0.89. At a Reynolds number of 200 the sheet gives 0.348 and 0.301 against 0.346 and 0.293 (0.4%, 2.6%).
 
-| round wing | lift coefficient | the lifting line with section 5's section | ratio | drag coefficient | the same, predicted |
+| round wing | lift coefficient | the lifting line with section 6's section | ratio | drag coefficient | the same, predicted |
 |---|---|---|---|---|---|
 | a/c = 2, 6° | 0.186 | 0.226 | 0.82 | 0.443 | 0.425 |
 | a/c = 4, 6° | 0.238 | 0.267 | 0.89 | 0.434 | 0.426 |
@@ -143,20 +177,21 @@ The second run repeated the measurement on the finer mesh, on the wider wing and
 
 Just behind the wing the wake carries 0.81 to 0.90 of the energy section 2 gives as the least induced drag for that lift, and loses it downstream as viscosity acts, which at a Reynolds number of 100 is quickly. Per unit of lift squared it is the same at 6° and at 10° to 5% (0.066 and 0.063), and 1.79 times as large for the wing of half the radius, where the law says 2. The wing with no lift leaves 9% as much. The second run agrees. The finer mesh changes the energy by 1.7%. The wing of twice the radius leaves 1/1.89 as much per unit of lift squared (the law: 1/2), and its ratio to the least is 0.95: over three widths the ratio climbs 0.81, 0.90, 0.95, toward one as the wing widens. At a Reynolds number of 200 the wake keeps more of its energy downstream (0.85 of it at 4 chords, against 0.79 at 100), but the ratio just behind the wing is 0.91, hardly moved. We had expected the shortfall to be viscous loss ahead of the first plane, and that a higher Reynolds number would shrink it; it did not, so most of the shortfall is not that. So the size, the dependence on lift and the dependence on width are the law's. This is a measurement in the near wake of a viscous flow, where the theorem's plane is far downstream in an inviscid one, so its exact value proves little; a wing's constant chord should cost a few percent more than the least, not less, and we do not have a derivation of what this near-wake energy should be for a wing of finite width.
 
-## 7. What is not done
+## 8. What is not done
 
-- **A derivation of the near-wake energy** for a wing of finite width, to say what section 6's ratio (below one, rising with width, unmoved by Reynolds number) should be. It is not the box: ana's closed form for the least-drag wake (P9) leaves 1.1% of its energy outside walls at twice the radius, and our larger box moved the wing 0.6%. The shortfall goes as c/a (ana: about 0.38 c/a), but our three widths share one chord, so c/a cannot yet be told from any other length fixed in chords, the measuring plane's distance among them; it also grows with incidence, which a purely geometric c/a would not do; and by Munk's minimum no loading on the disc leaves less than the least far downstream, so a finite chord can lower the ratio only through what the near plane has not yet turned into cross-flow. Then: the check's remaining 1% in drag (the box accounted for about half of what there was); and whether that steady flow is stable to anything outside its imposed symmetry.
+- **A derivation of the near-wake energy** for a wing of finite width, to say what section 7's ratio (below one, rising with width, unmoved by Reynolds number) should be. It is not the box: ana's closed form for the least-drag wake (P9) leaves 1.1% of its energy outside walls at twice the radius, and our larger box moved the wing 0.6%. The shortfall goes as c/a (ana: about 0.38 c/a), but our three widths share one chord, so c/a cannot yet be told from any other length fixed in chords, the measuring plane's distance among them; it also grows with incidence, which a purely geometric c/a would not do; and by Munk's minimum no loading on the disc leaves less than the least far downstream, so a finite chord can lower the ratio only through what the near plane has not yet turned into cross-flow. Then: the check's remaining 1% in drag (the box accounted for about half of what there was); and whether that steady flow is stable to anything outside its imposed symmetry.
 - **Section data above Re 200**, a moment, and unsteady stall. The law published for the flight model (`wing4/js/law.js`) carries the computed sections and says where they end.
 - **The aeroplane.** Trim, glide and turning (a bank has a direction as well as a size), which surfaces a 4D aircraft needs to stay pointed, and a flight model for the FLY widget are the second author's instance's work, under way.
 - **The wake's roll-up**, and whether the flat wake of section 2 is stable.
 
-## 8. How each result was checked
+## 9. How each result was checked
 
 | result | our own checks | independent of us | what is missing |
 |---|---|---|---|
 | The form D = L²/(2U²M′) | the argument is Munk's [M1] [M2]; we have only carried it up a dimension | not audited | a careful statement of the 4D far wake, and an audit |
 | The round span: (3/16) L²/(ρU²a³) | finite elements: 0.18755, the least of ten loadings; M′ = 2.6659 ρa³ against 8/3 | not audited. The second instance's boundary-element solver gives 2.6666; it shares no code with ours, but is the same hand in the sense that matters | an audit; Lamb's article read at first hand |
-| The best planform | none of ours; this is the second instance's computation alone, with three known cases reproduced | not audited | a second computation; a proof or a literature result |
+| The best planform | the second instance's computation of ten planforms, with three known cases reproduced; the identification of M′ with a fractional torsional rigidity, for which the ball is the proved maximiser [GNR] [BCV] | not audited | an audit of the identification; those proofs read at first hand |
+| Any number of dimensions | finite elements for n = 3 to 6 against the formula: 0.05%; n = 3 is Prandtl's result, n = 4 section 2's | not audited | Getoor's paper read at first hand; the general lifting-line solution checked numerically beyond n = 4 |
 | The lifting line | the elliptic chord's closed form to four figures | not audited | a computed flow; lifting-surface corrections at small a/c |
 | The section | a circle's drag against our earlier solver (0.4%); zero lift at zero incidence; every Newton solve converged | not audited; not compared with published low-Reynolds-number aerofoil data | that comparison; a mesh and domain study; whether these steady flows are stable |
 | The wake's energy against the drag law | a control with no lift (9%); the same per lift squared at two angles; 1.79 times as much at half the width and 1/1.89 at twice (the law: 2 and 1/2); a second mesh (1.7%); a second Reynolds number | not audited | a derivation of what the near-wake energy should be, and why it falls short |
@@ -165,7 +200,11 @@ Just behind the wing the wake carries 0.81 to 0.90 of the energy section 2 gives
 
 ## References
 
+- [BCV] L. Brasco, E. Cinti and S. Vita, a quantitative fractional Faber–Krahn inequality, with the fractional Saint-Venant inequality as a corollary (known to us from others' citations; not read).
+- [G] R. K. Getoor, First passage times for symmetric stable processes in space, Trans. Amer. Math. Soc. 101 (1961) 75–90 (the half-Laplacian of √(1 − r²) on a ball; not read at first hand, and checked here numerically for m = 1 to 4).
+- [GNR] M. Goldman, M. Novaga and B. Ruffini, Second variation of the fractional torsion energy and linear stability of the ball, arXiv:2610.40240 (states the fractional Saint-Venant inequality: balls are the only maximisers of the fractional torsion at given volume).
 - [L] H. Lamb, *Hydrodynamics*, 6th ed. (1932), art. 108 (the disc's added mass; quoted, not re-read).
 - [M1] M. M. Munk, The minimum induced drag of aerofoils, NACA Report 121 (1921).
 - [M2] M. M. Munk, Elements of the wing section theory and of the wing theory, NACA Report 191 (1924).
+- [O] On the weak formulation of Prandtl's minimum drag problem, arXiv:2606.12757 (2026) (the drag functional as the quadratic form of the half-Laplacian, in one dimension).
 - [W] wxyhly, 4D World (IX): Aircraft Design (2023), wxyhly-en.github.io/archives/aircraft4d.

@@ -146,6 +146,21 @@ keeps 0.85 of it to x = 4 where Re 100 keeps 0.79. So the ratio climbs with widt
 move with the Reynolds number: the shortfall is not mostly viscous loss ahead of the first plane, which is what we
 had guessed. What it is has no derivation yet. The a/c = 8 state takes ~15 min.
 
+## Any number of dimensions: `ndim4.py`
+
+P1, P2 and P3 are not special to four dimensions. With a span of m = n − 2 dimensions, the least induced drag is still
+L²/(2U²M′), and for a round span everything follows from one constant, the half-Laplacian of √(a² − r²) on an m-ball
+(Getoor 1961): **K = √π Γ((m+1)/2)/Γ(m/2)** (1, π/2, 2, 3π/4 for n = 3, 4, 5, 6).
+
+- M′ = ρ a^(m+1) π^(m/2) Γ(m/2) / (Γ((m+1)/2) Γ((m+3)/2)): π, 8/3, π²/4, 32π/45. k = D U²ρa^(m+1)/L² = 1/(2π), 3/16,
+  2/π², 45/(64π). `python ndim4.py` checks these by finite elements (trefftz4's problem with an m-ball's weight):
+  0.05% or better for n = 3 to 6, the half-ellipsoid loading the least in each (`data/ndim.json`).
+- The lifting line is Γ = (U c a0/2)(α − (−Δ)^(1/2)Γ/4U) in every dimension (Prandtl's equation at m = 1, `line4.py`'s
+  Robin condition at m = 2), and the elliptic chord gives C_L = a0 α/(1 + a0 c₀K/8a).
+- **The round planform is best, by theorem.** M′ = 2ρ × the fractional torsional rigidity (order ½) of the planform,
+  and the fractional Saint-Venant inequality says the ball maximises that at given measure (Goldman, Novaga and
+  Ruffini, arXiv:2610.40240; Brasco, Cinti and Vita). The identification is ours, unaudited; the proofs are unread.
+
 ## The flow, drawn: `field4.py`, `js/flow.js`, `/wing4/flow/`
 
 `python field4.py <state.npz>` samples a `disc4.py` state for the browser: ux, us, uy and p on a stretched grid in

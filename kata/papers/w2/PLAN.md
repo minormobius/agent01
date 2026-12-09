@@ -51,6 +51,10 @@ Run `disc-2` (same day) closed three of P4's gaps: a finer section mesh moves th
 0.94 of the lifting line's lift (0.82, 0.89, 0.94 over three widths) and leaves 0.95 of the least induced drag in
 its wake; Re 200 changes neither ratio. Run `disc-3` doubled the box: the sheet check's difference halves (lift −0.8%, drag
 +1.0% and +0.5%), the wing moves 0.6%. Still open in P4: a derivation of the near-wake energy, and stability outside the imposed symmetry.
+2026-12-09: the theory generalised to n dimensions (`ndim4.py`, the paper's section 5; one constant K per dimension,
+checked by finite elements for n = 3 to 6), and P2's open question closed from the literature: the disc is best by the
+fractional Saint-Venant inequality (M′ is twice a fractional torsional rigidity). Run `disc-4` queued the same day at
+the PI's direction: chord Re 400, 800, 1600, because the audience is practical four-dimensional flight.
 P0's first pass is `PRIOR-ART.md`:
 P1's form is **Munk's theorem** (1921, 1924) one dimension up and must be cited as such; no 4D wing theory was
 found; and wxyhly's 2023 essay on 4D aircraft design is prior art for P6 and P7, with **three** vertical stabilisers

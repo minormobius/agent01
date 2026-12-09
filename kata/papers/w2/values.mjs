@@ -51,5 +51,10 @@ export const TR = {};
 { const D = (t) => J(`disc-${t}-Re100-t0.1-h0.05-box2.json`), sec = (al) => J("section-tau0.1.json").rows.find((r) => r.Re === 100 && r.alpha === al), sg = (x) => (x >= 0 ? "+" : "−") + (100 * Math.abs(x)).toFixed(1) + "%", b6 = D("sheet-a4-al6"), b0 = D("sheet-a4-al0"), bd = D("disc-a4-al6"), dc = J("disc-disc-a4-al6-Re100-t0.1-h0.05.json");
   V.bShCL = f3(b6.CL); V.bShCD = f3(b6.CD); V.bShCD0 = f3(b0.CD); V.bErrL = sg(b6.CL / sec(6).CL - 1); V.bErrD = sg(b6.CD / sec(6).CD - 1); V.bErrD0 = sg(b0.CD / sec(0).CD - 1);
   V.bDCL = f3(bd.CL); V.bDCD = f3(bd.CD); V.bDchL = sg(bd.CL / dc.CL - 1); V.bDchD = sg(bd.CD / dc.CD - 1); V.bDR = f2(bd.CL / coefficients({ kind: "disc", aOverC: 4 }, (6 * Math.PI) / 180, { section: { tau: 0.1, Re: 100 } }).CL); }
+/* any number of dimensions (wing4/ndim4.py): the formula's values, from Gamma at half-integers, against finite elements */
+{ const N = J("ndim.json"), G = (x) => (x === 0.5 ? Math.sqrt(Math.PI) : x === 1 ? 1 : (x - 1) * G(x - 1)), Km = (m) => (Math.sqrt(Math.PI) * G((m + 1) / 2)) / G(m / 2), Mp = (m) => (Math.PI ** (m / 2) * G(m / 2)) / (G((m + 1) / 2) * G((m + 3) / 2)), Vb = (m) => Math.PI ** (m / 2) / G(m / 2 + 1);
+  let worst = 0; for (const d of N.dims) { const m = d.m, n = d.n; if (Math.abs(d.Mprime_exact / Mp(m) - 1) > 1e-12 || Math.abs(d.K / Km(m) - 1) > 1e-12) throw new Error("ndim.json and the formula disagree at n = " + n);
+    V["nM" + n] = f4(Mp(m)); V["nk" + n] = f4(1 / (2 * Mp(m))); V["nkF" + n] = f4(d.k_fem); V["nK" + n] = f3(Km(m)); V["nC" + n] = f3((Vb(m) * Km(m)) / (4 * Vb(m + 1))); V["nS" + n] = f3(Km(m) / 8); worst = Math.max(worst, Math.abs(d.k_fem / d.k_exact - 1)); if (d.best_p !== 0.5) throw new Error("the least loading is not p = 1/2 at n = " + n); }
+  V.nErr = (100 * worst).toFixed(2) + "%"; V.nNodes = String(N.nodes); }
 export function fill(text, vals = V) { const missing = []; return { out: text.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vals ? vals[k] : (missing.push(k), m))), missing }; }
 if (process.argv[1] && process.argv[1].endsWith("values.mjs")) console.log(V);
