@@ -852,6 +852,30 @@ for games, and this is a modelling programme with publications to come. The game
   ≈ 10× higher at w 30%; with explosions (f02) 0.074 / 0.078 / 0.034 / 0.029 / 0.003 / 3 × 10⁻⁴ (v3 0.074 / 0.083: F02 barely
   moves p). The floor's metals are light ash: at s ≤ 1.55 pxygen 19–20%, gluorine 18–20%, oeon 17%, oitrogen 16%, todium
   14%, nagnesium 8–9%, element 8 2–7%; at 1.65 element 8 40%, darbon 38%, element 6 15%. No band, no rock row.
+  **The ending model, rung 1 (PI, 2026-12-09: "We need it, so let's get after it").** `fusion/tools/collapse4.mjs track
+  Z=<list> out=<f>` (minutes a Z; run the Zs in parallel) and `merge <files> yields=<yields4-format json>` →
+  **generated** `papers/p2/data/collapse4.json` (sandbox; not in the paper yet). A core of m × M_Ch contracting on burning.js's
+  hot track (the gas polytrope, P_c = n_i kT + P_e(n_e, T) on the F01-corrected electrons): below the limit its hottest
+  state is ~1.2–1.4 GK (ash never lights); **past it there is no hottest state, and every ash lights on the rising branch**
+  (σ = d ln T/d ln ρ along the family 0.08–0.25 at all 63 points, elements 6–14 × m 1.0005–3; stable needs 0 < σ < 2/d,
+  since the ions' entropy changes by (d/2 − 1/σ) d ln T). So **no 4D core ignites in a flash**: past the limit the burning
+  is thermostatted, as in our massive stars' cores, however degenerate (E_F/kT 1–30 at m 1.03–3; the thermal ions carry
+  1–14% of the central pressure). The ignition density runs away as m → 1⁺ (pxygen: p_F 11 m_ec at m 1.1, 63 at 1.01,
+  1084 at 1.0005; binding 1.2 / 6.4 / 109 MeV a nucleon), so cores barely past the limit reach the electrons' capture
+  thresholds first (the network's odd-odd N = Z nuclei: 5–12 MeV at s 1.5152–1.55, to 15 at 1.65). The census (the f02
+  tracks' processed cores, scratch `y-ex.json`): already past the limit at the end of hydrogen (g = 1): s 1.5152 2.0 / 2.5
+  (1.17 / 1.46 M_Ch), s 1.55 2.0 / 2.5 / 4.0 (1.24 / 1.54 / 2.60), s 1.6 2.5 / 4.0, s 1.65 2.5 / 4.0, s 1.7 4.0, s 1.8 2.5 /
+  4.0; their centres then are E_F/kT 0.4–1, so they cross hot. Crossing only by growth (g 1.25–1.5): s 1.5152 / 1.55 1.6,
+  s 1.6–1.65 2.0, s 1.7 2.5, s 1.8 1.6 / 2.0; whether they cross hot or after going degenerate is the open part of rung 2.
+  **Consequence:** the old chain's ending (ignition at the limit, a degenerate flash burning 97–100% to the band) has no
+  counterpart: a 4D core past the limit burns its ash stage by stage and ends, out of fuel, in a collapse, the analogue
+  of our core collapse, not of our thermonuclear supernovae. Scale (gas polytrope, crude): collapse to the drop's
+  saturation density (0.191 fm⁻⁴, 3.2 × 10³² kg/m⁴) releases ~80–175 MeV a nucleon of the core (m 1.03–3), against 43
+  to undo the band (ours ~100–200 against 8.8). Next: rung 2, the stage sequence each core climbs (fusion only:
+  photodisintegration needs kT ~ S/30 ≈ 3–10 MeV in 4D, so no silicon-burning-style quasi-equilibrium below ~30 GK)
+  against captures and neutrino losses, which sets what the core is made of when it falls; rung 3, the collapse itself
+  (4D nuclear matter: the drop's symmetry term a_a 84 MeV, ours ~23, makes neutronization dear) and whether anything is
+  thrown off.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,
