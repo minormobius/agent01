@@ -1,0 +1,19 @@
+--- /tmp/whetstone-evening-RwS03h/work/shelf/rk-kit/keygen.mjs	2026-12-08 13:27:38.175928997 +0000
++++ keygen.mjs	2026-12-08 13:27:56.623649473 +0000
+@@ -59,11 +59,14 @@
+     'account without you, this key lets you put it back or move it somewhere else.',
+     'You have 72 hours to undo a change you did not make. After that it is permanent.',
+     '',
+-    'This key does nothing until it has been added to your account (step 2 of the kit).',
++    'This key does nothing until it has been added to your account. Do that once, now.',
++    'It needs your account password (not an app password) and a code your host emails you:',
++    `  RK_PASSWORD=... node add.mjs request ${did || '<your did>'} --pds <your host>`,
++    `  RK_PASSWORD=... node add.mjs add ${did || '<your did>'} my.jwk --pds <your host> --token <code> --submit`,
+     'If recover.mjs says "this key can sign nothing for this DID", it was never added:',
+     'the key is fine, your account just does not know it yet.',
+     '',
+-    'What to do, from any computer with Node installed. You need nothing else:',
++    'To recover, from any computer with Node installed. You need nothing else:',
+     `  1. Get the kit: ${url}`,
+     '  2. Save the line below starting {"kty" as a file named my.jwk',
+     `  3. Run: node recover.mjs ${did || '<your did>'} my.jwk --pds <new host>`,
