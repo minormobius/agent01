@@ -23,5 +23,7 @@ import { card } from './keygen.mjs';
   const back = createPrivateKey({ key: JSON.parse(line), format: 'jwk' });
   if (!verify('sha256', Buffer.from('card'), publicKey, sign('sha256', Buffer.from('card'), back))) throw Error('card key is not the key');
   for (const w of ['did:plc:test', didKey, 'dry run', '72 hours', 'different computer', 'never added', 'node add.mjs request', 'account password']) if (!c.includes(w)) throw Error('card lacks ' + w);
+  if ((c.match(/step 2/gi) || []).length) throw Error('card has a step 2 outside the numbered recovery list');
+  if (!c.includes('To recover')) throw Error('card lacks To recover');
   console.log('selftest ok: the card carries the key and the words');
 }
