@@ -123,4 +123,5 @@ for n in range(n_start, nsteps + 1):
     r = a0 * (GT[0] @ un[0] + GT[1] @ un[1] + GT[2] @ un[2]); phin = np.zeros(n1); phin[pfree] = Llu.solve(r[pfree])
     dv = M1lu.solve(-(GT[0] @ un[0] + GT[1] @ un[1] + GT[2] @ un[2])); p = p + phin - nu * dv
     phim, phi = phi, phin; umm, um, u = um, u, un
+    if not np.isfinite(u).all(): print(f"blew up at step {n + 1} (t = {(n + 1) * dt:g}): the convection is explicit, so try a smaller dt"); sys.exit(2)
 save(nsteps); print(f"done {time.time()-t0:.0f}s: C_L {hist[-1]['CL']:.4f}  C_D {hist[-1]['CD']:.4f}")
