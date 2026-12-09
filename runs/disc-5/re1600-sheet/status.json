@@ -1,0 +1,12 @@
+{
+ "group": "re1600-sheet",
+ "status": [
+  {
+   "cmd": "python kata/wing4/disc4.py geom=sheet alpha=6 Re=1600 T=40 h0=0.02 dt=0.0025",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 14255
+  }
+ ]
+}

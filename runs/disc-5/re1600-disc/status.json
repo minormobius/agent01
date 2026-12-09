@@ -1,0 +1,12 @@
+{
+ "group": "re1600-disc",
+ "status": [
+  {
+   "cmd": "python kata/wing4/disc4.py geom=disc a=4 alpha=6 Re=1600 T=40 h0=0.02 dt=0.0025",
+   "code": null,
+   "signal": "SIGTERM",
+   "cut": true,
+   "seconds": 19800
+  }
+ ]
+}

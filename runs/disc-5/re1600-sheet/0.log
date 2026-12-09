@@ -1,0 +1,44 @@
+$ python kata/wing4/disc4.py geom=sheet alpha=6 Re=1600 T=40 h0=0.02 dt=0.0025
+sheet-a4-al6-Re1600-t0.1-h0.02: 150747 tets, 228349 velocity nodes, new mesh, 2s
+setup 22s; starting at t = 0 of 40
+t   1.00  C_L +0.4018  C_D 0.1294  rate 6.70e-01  cg failures 0  391s
+t   2.00  C_L +0.4178  C_D 0.1201  rate 5.68e-01  cg failures 0  742s
+t   3.00  C_L +0.3997  C_D 0.1154  rate 1.22e+00  cg failures 0  1108s
+t   4.00  C_L +0.3832  C_D 0.1131  rate 1.15e+00  cg failures 0  1496s
+t   5.00  C_L +0.3733  C_D 0.1122  rate 9.76e-01  cg failures 0  1880s
+t   6.00  C_L +0.3622  C_D 0.1110  rate 8.68e-01  cg failures 0  2273s
+t   7.00  C_L +0.3569  C_D 0.1104  rate 7.71e-01  cg failures 0  2654s
+t   8.00  C_L +0.3532  C_D 0.1101  rate 6.82e-01  cg failures 0  3039s
+t   9.00  C_L +0.3496  C_D 0.1099  rate 5.55e-01  cg failures 0  3468s
+t  10.00  C_L +0.3450  C_D 0.1096  rate 4.51e-01  cg failures 0  3907s
+t  11.00  C_L +0.3434  C_D 0.1095  rate 3.76e-01  cg failures 0  4291s
+t  12.00  C_L +0.3417  C_D 0.1094  rate 3.37e-01  cg failures 0  4644s
+t  13.00  C_L +0.3410  C_D 0.1094  rate 3.20e-01  cg failures 0  4990s
+t  14.00  C_L +0.3408  C_D 0.1094  rate 3.11e-01  cg failures 0  5352s
+t  15.00  C_L +0.3406  C_D 0.1093  rate 2.96e-01  cg failures 0  5713s
+t  16.00  C_L +0.3405  C_D 0.1093  rate 2.16e-01  cg failures 0  6065s
+t  17.00  C_L +0.3405  C_D 0.1093  rate 1.38e-01  cg failures 0  6449s
+t  18.00  C_L +0.3405  C_D 0.1093  rate 1.12e-01  cg failures 0  6806s
+t  19.00  C_L +0.3406  C_D 0.1093  rate 9.33e-02  cg failures 0  7187s
+t  20.00  C_L +0.3406  C_D 0.1093  rate 7.87e-02  cg failures 0  7552s
+t  21.00  C_L +0.3406  C_D 0.1093  rate 6.66e-02  cg failures 0  7900s
+t  22.00  C_L +0.3407  C_D 0.1093  rate 5.72e-02  cg failures 0  8244s
+t  23.00  C_L +0.3407  C_D 0.1093  rate 4.92e-02  cg failures 0  8595s
+t  24.00  C_L +0.3407  C_D 0.1093  rate 4.27e-02  cg failures 0  8952s
+t  25.00  C_L +0.3407  C_D 0.1093  rate 3.74e-02  cg failures 0  9309s
+t  26.00  C_L +0.3407  C_D 0.1093  rate 3.29e-02  cg failures 0  9656s
+t  27.00  C_L +0.3407  C_D 0.1093  rate 2.87e-02  cg failures 0  9996s
+t  28.00  C_L +0.3407  C_D 0.1093  rate 2.52e-02  cg failures 0  10347s
+t  29.00  C_L +0.3407  C_D 0.1093  rate 2.20e-02  cg failures 0  10687s
+t  30.00  C_L +0.3407  C_D 0.1093  rate 1.94e-02  cg failures 0  11018s
+t  31.00  C_L +0.3407  C_D 0.1093  rate 1.70e-02  cg failures 0  11354s
+t  32.00  C_L +0.3407  C_D 0.1093  rate 1.50e-02  cg failures 0  11687s
+t  33.00  C_L +0.3407  C_D 0.1093  rate 1.33e-02  cg failures 0  12010s
+t  34.00  C_L +0.3407  C_D 0.1093  rate 1.18e-02  cg failures 0  12338s
+t  35.00  C_L +0.3407  C_D 0.1093  rate 1.04e-02  cg failures 0  12673s
+t  36.00  C_L +0.3407  C_D 0.1093  rate 9.25e-03  cg failures 0  12998s
+t  37.00  C_L +0.3407  C_D 0.1093  rate 8.21e-03  cg failures 0  13327s
+t  38.00  C_L +0.3407  C_D 0.1093  rate 7.30e-03  cg failures 0  13635s
+t  39.00  C_L +0.3407  C_D 0.1093  rate 6.51e-03  cg failures 0  13943s
+t  40.00  C_L +0.3407  C_D 0.1093  rate 5.82e-03  cg failures 0  14254s
+done 14255s: C_L 0.3407  C_D 0.1093
