@@ -1,0 +1,219 @@
+% CAR⁴ / PARK: what the 4D car stands on. Read with VEHICLE.md §10 and PARKING.md.
+% Each entry's `note` says how it was checked. "arXiv page read" = the abstract page and full text were read in the
+% 2026-12-09 literature pass; "search listing" = title, authors and DOI seen in a search result only; "recalled" = from
+% memory, details (volume, pages) to be confirmed before anything is submitted.
+
+% ---- the car as a control system -------------------------------------------------------------------------------
+
+@article{duits2018reedsshepp,
+  author  = {Duits, Remco and Meesters, Stephan P. L. and Mirebeau, Jean-Marie and Portegies, Jorg M.},
+  title   = {Optimal Paths for Variants of the {2D} and {3D} {Reeds--Shepp} Car with Applications in Image Analysis},
+  journal = {Journal of Mathematical Imaging and Vision},
+  year    = {2018},
+  doi     = {10.1007/s10851-018-0795-z},
+  eprint  = {1612.06137},
+  archivePrefix = {arXiv},
+  note    = {arXiv page read (v6). State space R^3 x S^2 (position and heading): no roll, so no twist. Curvature is
+             penalised in the metric, not bounded. Volume and pages not confirmed.}
+}
+
+@inproceedings{sussmann1995dubins3d,
+  author    = {Sussmann, H{\'e}ctor J.},
+  title     = {Shortest 3-dimensional paths with a prescribed curvature bound},
+  booktitle = {Proceedings of the 34th IEEE Conference on Decision and Control},
+  year      = {1995},
+  volume    = {4},
+  pages     = {3306--3312},
+  note      = {Via Bae et al.'s bibliography (summary). Forward only, curvature bounded; ends fix position and
+               tangent only (R^3 x S^2). Minimisers are CSC, CCC, subarcs, or helicoidal arcs.}
+}
+
+@article{bae2025reach3d,
+  author  = {Bae, Juho and Bai, Ji Hoon and Lee, Byung-Yoon and Lee, Jun-Yong and Lee, Chang-Hun},
+  title   = {On the Reachability of 3-Dimensional Paths with a Prescribed Curvature Bound},
+  journal = {Automatica},
+  year    = {2025},
+  eprint  = {2403.18707},
+  archivePrefix = {arXiv},
+  note    = {arXiv page read (v3); "accepted for publication in Automatica". State space R^3 x S^2. Remark 12
+             leaves a reformulation on SE(n) (full frame) to future work.}
+}
+
+@article{reeds1990,
+  author  = {Reeds, J. A. and Shepp, L. A.},
+  title   = {Optimal paths for a car that goes both forwards and backwards},
+  journal = {Pacific Journal of Mathematics},
+  volume  = {145},
+  number  = {2},
+  pages   = {367--393},
+  year    = {1990},
+  note    = {Recalled. The planar car with reverse.}
+}
+
+@article{dubins1957,
+  author  = {Dubins, L. E.},
+  title   = {On curves of minimal length with a constraint on average curvature, and with prescribed initial and
+             terminal positions and tangents},
+  journal = {American Journal of Mathematics},
+  volume  = {79},
+  number  = {3},
+  pages   = {497--516},
+  year    = {1957},
+  note    = {Recalled. The planar car, forward only.}
+}
+
+@book{laumond1998,
+  editor    = {Laumond, Jean-Paul},
+  title     = {Robot Motion Planning and Control},
+  series    = {Lecture Notes in Control and Information Sciences},
+  volume    = {229},
+  publisher = {Springer},
+  year      = {1998},
+  note      = {Search listing (chapters by Laumond, Sou{\`e}res--Boissonnat, De Luca et al.). The car-like robot.}
+}
+
+@article{webster2006needle,
+  author  = {Webster, Robert J. and Kim, Jin Seob and Cowan, Noah J. and Chirikjian, Gregory S. and Okamura, Allison M.},
+  title   = {Nonholonomic Modeling of Needle Steering},
+  journal = {The International Journal of Robotics Research},
+  volume  = {25},
+  number  = {5--6},
+  pages   = {509--525},
+  year    = {2006},
+  note    = {Search listing; volume and pages recalled. A 3D "car" on SE(3) whose only steering is roll at a fixed
+             curvature: the opposite of the 4D car, which cannot roll.}
+}
+
+@article{duindam2010needle,
+  author  = {Duindam, Vincent and Xu, Jijie and Alterovitz, Ron and Sastry, Shankar and Goldberg, Ken},
+  title   = {Three-dimensional Motion Planning Algorithms for Steerable Needles Using Inverse Kinematics},
+  journal = {The International Journal of Robotics Research},
+  volume  = {29},
+  number  = {7},
+  pages   = {789--800},
+  year    = {2010},
+  note    = {Search listing; details recalled.}
+}
+
+% ---- rolling, controllability -----------------------------------------------------------------------------------
+
+@article{grong2012rolling,
+  author  = {Grong, Erlend},
+  title   = {Controllability of Rolling without Twisting or Slipping in Higher Dimensions},
+  journal = {SIAM Journal on Control and Optimization},
+  year    = {2012},
+  doi     = {10.1137/110829581},
+  eprint  = {1103.5258},
+  archivePrefix = {arXiv},
+  note    = {arXiv page read (v3). Example 1(a): S^n rolling on R^n is bracket-generating and completely
+             controllable. Volume and pages not confirmed.}
+}
+
+@article{zimmerman2005rolling,
+  author  = {Zimmerman, J. A.},
+  title   = {Optimal Control of the Sphere {$S^n$} Rolling on {$E^n$}},
+  journal = {Mathematics of Control, Signals, and Systems},
+  year    = {2005},
+  doi     = {10.1007/s00498-004-0143-2},
+  note    = {Search listing. Sub-Riemannian problem on R^n x SO(n+1).}
+}
+
+@article{jurdjevic2008rolling,
+  author  = {Jurdjevic, V. and Zimmerman, J.},
+  title   = {Rolling sphere problems on spaces of constant curvature},
+  journal = {Mathematical Proceedings of the Cambridge Philosophical Society},
+  year    = {2008},
+  note    = {Search listing; year recalled.}
+}
+
+@article{duits2016se3,
+  author  = {Duits, R. and Ghosh, A. and Dela Haije, T. C. J. and Mashtakov, A.},
+  title   = {On Sub-Riemannian Geodesics in {SE(3)} Whose Spatial Projections do not Have Cusps},
+  journal = {Journal of Dynamical and Control Systems},
+  year    = {2016},
+  doi     = {10.1007/s10883-016-9329-4},
+  note    = {Search listing (title, DOI); authors recalled. Not yet read: check whether it keeps the roll.}
+}
+
+% ---- frames, twist, holonomy ------------------------------------------------------------------------------------
+
+@article{bishop1975frame,
+  author  = {Bishop, Richard L.},
+  title   = {There is More than One Way to Frame a Curve},
+  journal = {The American Mathematical Monthly},
+  volume  = {82},
+  number  = {3},
+  pages   = {246--251},
+  year    = {1975},
+  note    = {Recalled. The rotation-minimising frame: the 4D car's (heading, right, ana) is exactly this frame of
+             its path, with the stick as the curvature vector.}
+}
+
+@article{fuller1978ribbon,
+  author  = {Fuller, F. Brock},
+  title   = {Decomposition of the linking number of a closed ribbon: A problem from molecular biology},
+  journal = {Proceedings of the National Academy of Sciences},
+  volume  = {75},
+  number  = {8},
+  pages   = {3557--3561},
+  year    = {1978},
+  note    = {Recalled. Twist, writhe, and the area of the tangent indicatrix.}
+}
+
+@article{fenchel1929,
+  author  = {Fenchel, Werner},
+  title   = {{\"U}ber Kr{\"u}mmung und Windung geschlossener Raumkurven},
+  journal = {Mathematische Annalen},
+  volume  = {101},
+  pages   = {238--252},
+  year    = {1929},
+  note    = {Recalled. A closed curve's total curvature is at least 2π: a forward-only loop is at least 2πR long.}
+}
+
+@article{osserman1978iso,
+  author  = {Osserman, Robert},
+  title   = {The isoperimetric inequality},
+  journal = {Bulletin of the American Mathematical Society},
+  volume  = {84},
+  number  = {6},
+  pages   = {1182--1238},
+  year    = {1978},
+  note    = {Recalled. Survey; on the unit sphere L^2 >= A(4π - A) (Bernstein 1905, Schmidt).}
+}
+
+@article{bernstein1905,
+  author  = {Bernstein, Felix},
+  title   = {{\"U}ber die isoperimetrische Eigenschaft des Kreises auf der Kugeloberfl{\"a}che und in der Ebene},
+  journal = {Mathematische Annalen},
+  volume  = {60},
+  pages   = {117--136},
+  year    = {1905},
+  note    = {Recalled.}
+}
+
+@article{montgomery1993cat,
+  author  = {Montgomery, Richard},
+  title   = {Gauge theory of the falling cat},
+  journal = {Fields Institute Communications},
+  volume  = {1},
+  pages   = {193--218},
+  year    = {1993},
+  note    = {Recalled. Geometric phase in mechanics.}
+}
+
+% ---- 4D vehicles ------------------------------------------------------------------------------------------------
+
+@misc{higherspace4dcars,
+  title        = {4D cars (forum thread)},
+  howpublished = {Hi.gher.Space forum, \url{http://hi.gher.space/forum/viewtopic.php?t=1443}},
+  note         = {Search listing. Speculation: a 4D steering wheel needs two degrees of freedom (a ball or a
+                  joystick). No mechanism, standing or twist analysis.}
+}
+
+@misc{codeparade2024golf,
+  author       = {CodeParade},
+  title        = {{4D Golf}},
+  year         = {2024},
+  howpublished = {\url{https://store.steampowered.com/app/2147950}},
+  note         = {Search listing. 4D physics game; no vehicles.}
+}

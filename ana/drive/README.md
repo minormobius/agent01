@@ -64,8 +64,20 @@ What a car is on a 3D ground, worked out in [`VEHICLE.md`](VEHICLE.md) and made 
   - `plateFor` turns the stick into rack travel; `solve` is Newton on each knuckle's two angles.
   - `fit` finds the best common turn axis; `cost` gives scrub drag and swivel torque; `sweep` covers every stick
     direction.
+- **PARK** (`ed/js/park.js`, no DOM): twisting the car in place, the research in [`PARKING.md`](PARKING.md), with
+  sources in [`refs.bib`](refs.bib). No page yet.
+  - `drive` is one exact arc; `run` a list of them; `twistAt` reads the twist and how far the drive is from closing.
+  - `follow` steers the heading along a curve on the sphere, landing on each sample, in any gears.
+  - `capManoeuvre` is P1's shortest twist with reverse; `bound` is its length.
+  - `forwardCurve`, `forwardAlong` and `driveCurve` are P2's forward-only shapes.
 
 ## Checks
+
+`node ana/drive/test/park.selftest.mjs` (~1 s): `PARKING.md`'s claims on the car model. The cap manoeuvre closes to
+10⁻¹³, twists by θ and has the bound's length. On random loops with random reversing, the twist is the enclosed area.
+The isoperimetric inequality holds on random spherical polygons. Forward only, twist goes as size³ and the extra
+length as size².
+
 
 `node ana/drive/test/drive.selftest.mjs` (~13 s): in six slices the cut buildings agree with FLY's `buildingAt` at
 29,999 of 30,000 random points (the odd one where three districts meet) with every height right; `world` is

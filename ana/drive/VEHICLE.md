@@ -4,6 +4,10 @@ DRIVE's cars began as boxes sliding along road lines. This file works out what a
 The model is `ed/js/car4.js`, the page that lets you inspect and drive it is DRIVERS ED (`ed/`, ana.mino.mobi/drive/ed/),
 and every numbered claim is checked by `test/ed.selftest.mjs`.
 
+**On credit.** Much of this is known mathematics in a new setting, and the text says so where it applies. §9 lists
+what is known, what we have not found elsewhere, and the references ([`refs.bib`](refs.bib)). The research that
+followed is [`PARKING.md`](PARKING.md).
+
 The setting: the ground is three-dimensional (forward, right, ana) and up is the fourth direction. A car rests on
 that ground under gravity, as ours rests on a plane.
 
@@ -59,6 +63,11 @@ up:
 | octa (six) | a pair along each ground direction | 50° | 43° |
 | box (eight) | the corners of a box | 54° | 50° |
 
+The trike⁴ does worst, and only partly because its weight sits between one front wheel and three rear ones. The
+standard fact behind it: the inradius of a regular simplex is 1/n of its circumradius, but 1/√n for a cube or
+cross-polytope. That is 1/2 against 0.71 on a 2D ground, and 1/3 against 0.58 on a 3D one. The fewest wheels pay more
+for it in every extra dimension.
+
 So **a two-drum "bicycle" does not fall over: in 4D it is a car.** A true 4D bicycle has thin discs and must be
 balanced. It leans in two directions at once, which is the habitat's bike (`ana/habitat`, `ride`).
 
@@ -69,12 +78,19 @@ A 3D car's heading is a point on a circle, so one steering wheel sets it. A 4D c
 ana–kata. The stick's length sets the lock and its direction sets which way the heading turns.
 
 **A turn turns the ground in the plane of the heading and the stick, and holds a line still: the turn's axis.**
+(This is Chasles's theorem: a rigid motion of 3D space is a screw about a line. The fixed wheels forbid sliding
+along the axis, which would be sideways for them, so a car's motion is a pure rotation about it.)
 - In 3D, a turning car pivots about a point (the instant centre).
 - In 4D it pivots about a **line**. That line lies in the plate of the fixed wheels, at R = wheelbase / tan(lock) out
   along the stick's direction.
 - Holding the stick still drives a closed circle. The car comes back to where it started, whichever way the stick
   points (checked to 0.15 mm).
 - Every car has the same tightest turn in every direction: two drums, 4.5 m.
+
+**As a control system, this car is already in the literature.** Position, heading and stick make it the 3D Dubins
+car (forward only, curvature bounded [sussmann1995dubins3d]) or the 3D Reeds–Shepp car (with reverse
+[duits2018reedsshepp]). The published versions keep position and heading and drop rotation about the heading. Our
+car keeps its whole frame, which is the subject of §7 and `PARKING.md`.
 
 **Ackermann, one dimension up.** Every wheel must roll round the axis line, so every wheel's heading must be square to
 its offset from that line: **all the axle plates must contain the axis.** A point moved along the axis moves with the
@@ -185,9 +201,17 @@ drew a triangle on the sphere enclosing an eighth of it (π/2), and the car's fr
 angle. A small square of turns twists by its area. This is **holonomy**, the same geometry as a falling cat landing on
 its feet or a Foucault pendulum's swing.
 
+None of this is new. The car's frame is the **rotation-minimising (Bishop) frame** of its path, with the stick as the
+curvature vector [bishop1975frame]. The frame's turn round a closed loop is the area enclosed by the path's tangent
+indicatrix, which is the twist–writhe story of DNA and ribbons [fuller1978ribbon]. It is a geometric phase
+[montgomery1993cat]. That every pose is reachable is the controllability of a sphere rolling without twisting or
+slipping [grong2012rolling].
+
 For a driver it means three things:
 - "Right" is not fixed to the world. It depends on the path.
-- Undoing a twist takes a loop the other way round.
+- Undoing a twist takes a loop the other way round. How long a loop is the first question we found no answer to:
+  with reverse it is R√(θ(4π−θ)), a heading circle driven forward, reverse, forward, reverse by quarter. Forward only
+  it is more than a full circle, about R(2π + 3.2·θ^(2/3)) (`PARKING.md`, P1 and P2).
 - A car can park twisted however you like, though no wheel can turn it in place.
 
 ## 8. Seeing it
@@ -207,7 +231,24 @@ DRIVERS ED's x-ray draws the hidden wheels dashed, teal ana of the slice and ros
 - **The globe**: the sphere held still. The heading moves over it carrying its right and ana arrows, and the trail it
   leaves is the loop the twist measures.
 
-## 9. Next
+## 9. Where this sits
+
+From the 2026-12-09 literature pass. Each source is in [`refs.bib`](refs.bib), with how far it was checked.
+
+| claim here | status |
+|---|---|
+| the axle is a plate; the drum; drums scrub (§2, §6) | not found in the literature; elementary |
+| four contacts not in a plane; tip margins (§3) | standard convex geometry (simplex 1/n, cube 1/√n) |
+| a turn is a rotation about a line; Ackermann about it (§4) | Chasles's theorem applied; the multi-wheel rule not found stated for 4D |
+| heading on a sphere steered by a 2D stick (§4) | the 3D Dubins / Reeds–Shepp car [sussmann1995dubins3d; duits2018reedsshepp; bae2025reach3d] |
+| two-way knuckles, cross-slide, Ackermann error by direction (§5) | not found; engineering, measured here |
+| the twist as holonomy (§7) | known: Bishop frame, twist–writhe, geometric phase [bishop1975frame; fuller1978ribbon; montgomery1993cat] |
+| every pose reachable | known: rolling without twisting [grong2012rolling; zimmerman2005rolling] |
+| the shortest twist in place, with and without reverse | not found: `PARKING.md` P1 (proved), P2 (conjecture) |
+| a 3D car that steers only by rolling | steerable needles [webster2006needle], the 4D car's opposite |
+| 4D vehicles at all | forum speculation (a two-axis steering control) [higherspace4dcars]; none in games [codeparade2024golf] |
+
+## 10. Next
 
 - Put this car in DRIVE: drums and the stick on CORE⁴'s roads, its own lane in a tube's cross-section.
 - Dynamics: load on each contact, the friction ball, a car that slides and rolls over. The kinematic model above is
