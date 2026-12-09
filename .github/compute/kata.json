@@ -1,13 +1,14 @@
 {
- "run": "disc-4",
- "why": "W2's P4 at higher Reynolds numbers (the PI, 2026-12-09: the audience is practical four-dimensional flight, and Re 100 to 200 glides at 2:1). Chord Re 400, 800 and 1600 at 6 degrees: the sheet check (against section4.py's steady solutions at the same Re, which says whether the mesh still holds) and the a/c = 4 round wing. Finer on the section as Re rises (h0 0.03, then 0.02 with dt 0.005). A run that does not settle is a result too: hist records it.",
+ "run": "disc-5",
+ "why": "disc-4 again with a time step that holds. Seven of its eight runs blew up before t = 1: disc4.py's convection is explicit, and the step that works at Re 100 does not at Re 400 and above. Checked here on the sheet at 6 degrees before queueing: Re 400 (h0 0.03) runs at dt 0.005 and gives the same forces at 0.0025; Re 800 and 1600 (h0 0.02) run at dt 0.0025. disc4.py now stops at the step it blows up. Chord Re 400, 800, 1600 at 6 degrees: the sheet check and the a/c = 4 round wing; the sheet at 0 degrees where disc-4 did not already give it (Re 800 did).",
  "minutes": 330,
  "groups": [
-  { "name": "re400-sheet", "cmds": ["python kata/wing4/disc4.py geom=sheet alpha=6 Re=400 T=50 h0=0.03", "python kata/wing4/disc4.py geom=sheet alpha=0 Re=400 T=50 h0=0.03"] },
-  { "name": "re400-disc", "cmds": ["python kata/wing4/disc4.py geom=disc a=4 alpha=6 Re=400 T=50 h0=0.03"] },
-  { "name": "re800-sheet", "cmds": ["python kata/wing4/disc4.py geom=sheet alpha=6 Re=800 T=50 h0=0.02 dt=0.005", "python kata/wing4/disc4.py geom=sheet alpha=0 Re=800 T=50 h0=0.02 dt=0.005"] },
-  { "name": "re800-disc", "cmds": ["python kata/wing4/disc4.py geom=disc a=4 alpha=6 Re=800 T=50 h0=0.02 dt=0.005"] },
-  { "name": "re1600-sheet", "cmds": ["python kata/wing4/disc4.py geom=sheet alpha=6 Re=1600 T=60 h0=0.02 dt=0.005"] },
-  { "name": "re1600-disc", "cmds": ["python kata/wing4/disc4.py geom=disc a=4 alpha=6 Re=1600 T=60 h0=0.02 dt=0.005"] }
+  { "name": "re400-sheet", "cmds": ["python kata/wing4/disc4.py geom=sheet alpha=6 Re=400 T=50 h0=0.03 dt=0.005", "python kata/wing4/disc4.py geom=sheet alpha=0 Re=400 T=50 h0=0.03 dt=0.005"] },
+  { "name": "re400-disc", "cmds": ["python kata/wing4/disc4.py geom=disc a=4 alpha=6 Re=400 T=50 h0=0.03 dt=0.005"] },
+  { "name": "re800-sheet", "cmds": ["python kata/wing4/disc4.py geom=sheet alpha=6 Re=800 T=40 h0=0.02 dt=0.0025"] },
+  { "name": "re800-disc", "cmds": ["python kata/wing4/disc4.py geom=disc a=4 alpha=6 Re=800 T=40 h0=0.02 dt=0.0025"] },
+  { "name": "re1600-sheet", "cmds": ["python kata/wing4/disc4.py geom=sheet alpha=6 Re=1600 T=40 h0=0.02 dt=0.0025"] },
+  { "name": "re1600-sheet0", "cmds": ["python kata/wing4/disc4.py geom=sheet alpha=0 Re=1600 T=40 h0=0.02 dt=0.0025"] },
+  { "name": "re1600-disc", "cmds": ["python kata/wing4/disc4.py geom=disc a=4 alpha=6 Re=1600 T=40 h0=0.02 dt=0.0025"] }
  ]
 }
