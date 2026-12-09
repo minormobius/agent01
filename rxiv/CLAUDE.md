@@ -20,7 +20,7 @@ The design and every field: [`spec/SPEC.md`](spec/SPEC.md) (served at `/spec/`).
 | Endpoint | `rxiv.mino.mobi` (plain route, no custom-domain slot) |
 | Worker | `rxiv`, assets only, `not_found_handling: single-page-application` |
 | Owning branch | `claude/hopeful-carson-z6wo62` |
-| Deploy | `.github/workflows/deploy-rxiv.yml`: selftest, `tools/print.mjs` (Playwright, Chromium), `route-dns.mjs --apply`, `wrangler deploy`, then the host must serve `/` and `/mirror/index.json` and must **not** serve `/tools/` |
+| Deploy | `.github/workflows/deploy-rxiv.yml`: selftest, `tools/typeset.mjs` (Typst 0.15.1, pinned by sha256), `tools/print.mjs --missing` (Playwright, Chromium) for what Typst left, `route-dns.mjs --apply`, `wrangler deploy`, then the host must serve `/` and `/mirror/index.json` and charge-law's Typst `rxiv.pdf`, and must **not** serve `/tools/` |
 | Publish | `.github/workflows/rxiv-publish.yml`, by hand, dry run unless `apply`. **Danger zone**: writes public records |
 | Tangled | `.github/workflows/mirror-rxiv-tangled.yml` → `morphyxmino.bsky.social/rxiv` (MIT; skipped with a notice until the repo exists) |
 | Bindings, secrets | none for the site. Publishing signs in as **minomobi.com** with `BLUESKY_BOT_HANDLE` / `BLUESKY_BOT_APP_PASSWORD` (the bsky-bot's secrets), passed to `publish.mjs` as `RXIV_HANDLE` / `RXIV_APP_PASSWORD` |
@@ -39,12 +39,13 @@ The design and every field: [`spec/SPEC.md`](spec/SPEC.md) (served at `/spec/`).
 | `js/cite.js` | references (CSL-JSON or `text`) in author-year, numeric, label styles, with `checked` badges |
 | `js/cid.js` | blob CIDs (raw) and record CIDs (DAG-CBOR); proven against live records in `test/fixtures/` |
 | `js/net.js` | handle → DID → PDS; `getRecord`/`listRecords`/`getBlob` network-first with `mirror/` fallback; every blob verified; reviews via Constellation backlinks; `getList` reads a Bluesky list from the public AppView |
-| `vendor/temml/` | Temml 0.14.0 (MIT), TeX → MathML, with its Latin Modern stylesheet and `latinmodernmath.woff2` (Latin Modern Math 1.959, GUST Font License; from temml.org, which is where Temml ships it, not npm). A browser fetches the font only on a page with math. Without it the print falls back to a sans italic on a machine with no math font, as the CI runner has |
+| `vendor/temml/` | Temml 0.14.0 (MIT), TeX → MathML, with its Latin Modern stylesheet and `latinmodernmath.woff2` (Latin Modern Math 1.959, GUST Font License; from temml.org, which is where Temml ships it, not npm). A browser fetches the font only on a page with math. Without it a Chromium print falls back to a sans italic on a machine with no math font, as the CI runner has |
 | `mirror/` | **generated** by `tools/pack.mjs`: `index.json`, `<did with : as _>/<collection>/<rkey>.json` (`{uri, cid, value}`, the getRecord shape) and `blobs/<cid>` |
 | `tools/papers.json` | the papers this repo carries: slug, series, links, thumbnail, and one entry per version (status, date, the code commit) |
 | `tools/adapters.mjs` | turns each paper's directory (`four/papers/p1/v1`, `kata/papers/r1`, `kata/papers/w1`) into a source tree; the conversion rules for each are commented there |
 | `tools/prerender.mjs` | **the static site** from `mirror/`: `index.html`, `<handle>/` (the author, each paper, each version, `doc/<path>/` for supplements and reviews, `source/<path>` for every text file as the record holds it, `review.json`, a review of the version ready to fill in), `spec/index.html`, `robots.txt`, `sitemap.xml`, `llms.txt`. Owns everything under `<handle>/`. Figures are `<img>`s on the PDS's `getBlob`, not copies |
-| `tools/print.mjs` | rxiv's own PDF of every version and document page, `rxiv.pdf` beside its `index.html`: the static page printed by headless Chromium, JS off, by the print rules in `css/rxiv.css` (the same a browser's "Save as PDF" uses on any paper, which is what the reader offers for papers it did not bake). **Run at deploy, gitignored**: Chromium stamps the time, so a PDF is not reproducible and could never be pinned by CID; it is the reader's rendering, never a file of the version. An author's own PDF stays a `rendering` file of the version, linked as "the authors' PDF" |
+| `tools/typeset.mjs` | rxiv's own PDF of every version and document page, `rxiv.pdf` beside its `index.html`, by **Typst**: the static page's HTML (pandoc.js's small, escaped vocabulary) walked into Typst markup, with `tools/typst/rxiv.typ` as the template (A4, New Computer Modern, floats, booktabs tables). Math is the TeX in each formula's annotation, set by mitex 0.2.7; each formula is first compiled alone (cached in `tools/.typst-cache.json`, gitignored). A page that fails, or has a formula mitex can't set, gets **no** PDF from it and is left to `print.mjs --missing`. Reproducible to the byte (`--creation-timestamp` from the version's date, `--ignore-system-fonts`). Trial on 2026-12-09: 663/663 of our formulas and 281/281 of three arXiv papers' (DDPM, ResNet, Transformer) set; two runs gave identical bytes. Build dir `.typst-build/` is gitignored and `.assetsignore`d. **Run at deploy, gitignored.** Typst markup traps: after an embedded `#f[..]`, a `;` is swallowed, `(` continues the call and `.x` is a field access, so `tx()` escapes all three |
+| `tools/print.mjs` | the fallback printer: the static page printed by headless Chromium, JS off, by the print rules in `css/rxiv.css` (the same a browser's "Save as PDF" uses on any paper, which is what the reader offers for papers it did not bake). `--missing` prints only pages without an `rxiv.pdf`. Chromium stamps the time, so its PDF is not reproducible. Either PDF is the reader's rendering, never a file of the version. An author's own PDF stays a `rendering` file of the version, linked as "the authors' PDF" |
 | `tools/publish.mjs` | puts the mirror to the PDS; see below |
 | `tools/serve.mjs` | local server with SPA fallback, `:8787` |
 | `test/fixtures/review.json` | a review of charge-law-4d v1 marked as a fixture: the selftest validates it and checks its quotations; use it with mocked Constellation and PDS answers to see the reader draw a review. Never publish it |
@@ -52,7 +53,7 @@ The design and every field: [`spec/SPEC.md`](spec/SPEC.md) (served at `/spec/`).
 | `_redirects` | `/minormobius.bsky.social/*` → `/minomobi.com/*`: where the papers were going to live before they moved, unpublished |
 | `tangled/` | README and LICENSE for the Tangled copy |
 
-`.assetsignore` keeps `tools/`, `test/`, `tangled/`, this file, `package.json` and `wrangler.jsonc` off the site.
+`.assetsignore` keeps `tools/`, `test/`, `tangled/`, `.typst-build/`, this file, `package.json` and `wrangler.jsonc` off the site.
 
 ## Changing a paper
 

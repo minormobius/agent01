@@ -7,3 +7,4 @@ tools
 test
 node_modules
 tangled
+.typst-build

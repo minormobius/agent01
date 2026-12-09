@@ -1,7 +1,12 @@
-/* print.mjs: rxiv's own PDF of every static paper page, beside it as rxiv.pdf.
+/* print.mjs: rxiv's own PDF of a static paper page, beside it as rxiv.pdf, printed by a browser.
 
-     node rxiv/tools/print.mjs            print every page prerender.mjs baked for a version (papers and their documents)
-     node rxiv/tools/print.mjs rope-4d    only these papers
+     node rxiv/tools/print.mjs              print every page prerender.mjs baked for a version (papers and their documents)
+     node rxiv/tools/print.mjs rope-4d      only these papers
+     node rxiv/tools/print.mjs --missing    only the pages that have no rxiv.pdf yet
+
+   The deploy's second printer. typeset.mjs (Typst) runs first and prints what it can; this prints what it left
+   (--missing): a page Typst failed on, or one with a formula mitex cannot set, which the reader's own math (Temml,
+   MathML) does show.
 
    Each page is printed by headless Chromium with JavaScript off, so what is printed is exactly the static page: the
    source rendered by the reader's own code, math as MathML, figures from the author's PDS. The look is the print rules
@@ -21,6 +26,7 @@ import { createRequire } from "node:module";
 const HERE = dirname(new URL(import.meta.url).pathname);
 const SITE = join(HERE, "..");
 const only = process.argv.slice(2).filter((a) => !a.startsWith("--"));
+const MISSING = process.argv.includes("--missing");
 const idx = JSON.parse(readFileSync(join(SITE, "mirror", "index.json"), "utf8"));
 const { chromium } = createRequire(import.meta.url)("playwright");
 
@@ -33,6 +39,12 @@ const targets = pages.map((p) => "/" + relative(SITE, dirname(p)) + "/")
   .filter((u) => /\/v\d+\/(doc\/.+\/)?$/.test(u) && (!only.length || only.some((s) => u.startsWith(`/${idx.handle}/${s}/`))))
   .sort();
 if (!targets.length) { console.error("print: no pages to print"); process.exit(1); }
+if (MISSING) {
+  const left = targets.filter((u) => !existsSync(join(SITE, u, "rxiv.pdf")));
+  console.error(`print: ${targets.length - left.length} of ${targets.length} pages already have a PDF; printing ${left.length}`);
+  if (!left.length) process.exit(0);
+  targets.splice(0, targets.length, ...left);
+}
 
 // a static server for the site directory (absolute paths in the pages need one)
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".json": "application/json" };

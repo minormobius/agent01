@@ -244,9 +244,13 @@ A reader should not need the reader. For the papers it carries, this site bakes 
 (`rxiv/tools/prerender.mjs`): each version whole as HTML (math as MathML, its TeX kept in an
 `<annotation encoding="application/x-tex">`), with `citation_*` meta and schema.org JSON-LD; every text file of the
 version under `/<handle>/<slug>/v<n>/source/<path>`, exactly as the record holds it; and `robots.txt`, `sitemap.xml`
-and [`llms.txt`](https://rxiv.mino.mobi/llms.txt). Each page also has a PDF of itself beside it (`rxiv.pdf`), printed
-by headless Chromium from the static page; it is the reader's rendering, not part of the record, since a published
-version never changes and a printed PDF is not byte-reproducible. A browser then redraws the page from the network. Any other
+and [`llms.txt`](https://rxiv.mino.mobi/llms.txt). Each page also has a PDF of itself beside it (`rxiv.pdf`), typeset
+by [Typst](https://typst.app) from the static page: its HTML walked into Typst markup, each formula set from the TeX in
+its annotation by [mitex](https://typst.app/universe/package/mitex), figures from the version's blobs. A page Typst
+cannot take (a formula mitex cannot set, say) is printed by headless Chromium instead. Either is the reader's rendering,
+not part of the record: a published version never changes. The Typst PDF is reproducible to the byte (its date is the
+version's, its fonts are Typst's own), so a later version could carry it as a `rendering` file and pin it by CID; the
+Chromium one stamps the time and could not. A browser then redraws the page from the network. Any other
 author's paper is one `getRecord` away, which needs no reader at all.
 
 ## Prior art, and what was taken from it

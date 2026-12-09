@@ -87,3 +87,5 @@ packages/cad/engine/target/
 packages/planner/data/raw/
 packages/planner/data/work/
 rxiv/**/rxiv.pdf
+rxiv/.typst-build/
+rxiv/tools/.typst-cache.json

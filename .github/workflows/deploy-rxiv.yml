@@ -24,13 +24,20 @@ jobs:
       # checked before anything ships.
       - name: Selftest
         run: node test/rxiv.selftest.mjs
-      # rxiv's own PDF of every static paper page (rxiv.pdf beside it), printed by headless Chromium from the
-      # page itself. Not committed: a Chromium PDF stamps the time, so it is built here, every deploy.
-      - name: Print the papers
+      # rxiv's own PDF of every static paper page (rxiv.pdf beside it). Typst first: the page's HTML walked into
+      # Typst markup, math by mitex, reproducible to the byte. Whatever it leaves (a compile failure, a formula mitex
+      # cannot set) headless Chromium prints from the page itself. Not committed; built here, every deploy.
+      - name: Typeset the papers (Typst)
+        run: |
+          curl -fsSL -o /tmp/typst.tar.xz https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-unknown-linux-musl.tar.xz
+          echo "a6d077d0a95eed5a2eba715b2dae06be954f624ccbf85758a03f389ded33118c  /tmp/typst.tar.xz" | sha256sum -c -
+          tar -xJf /tmp/typst.tar.xz -C /tmp
+          node tools/typeset.mjs --typst /tmp/typst-x86_64-unknown-linux-musl/typst
+      - name: Print what Typst left (Chromium)
         run: |
           npm install --no-save --no-audit --no-fund playwright
           npx playwright install --with-deps chromium
-          node tools/print.mjs
+          node tools/print.mjs --missing
       - name: Install wrangler
         run: npm install --no-save wrangler
       # rxiv.mino.mobi is a plain route (no custom-domain slot), and a route makes no DNS.
@@ -61,6 +68,7 @@ jobs:
               curl -fsS https://rxiv.mino.mobi/robots.txt | grep -q '^Sitemap:' || { echo "✗ robots.txt is not served"; exit 1; }
               curl -fsS https://rxiv.mino.mobi/minomobi.com/charge-law-4d/ | grep -q 'citation_title' || { echo "✗ the static paper pages are not served"; exit 1; }
               curl -fsSI https://rxiv.mino.mobi/minomobi.com/charge-law-4d/v1/rxiv.pdf | grep -qi 'content-type: application/pdf' || { echo "✗ the papers' PDFs are not served"; exit 1; }
+              curl -fsS https://rxiv.mino.mobi/minomobi.com/charge-law-4d/v1/rxiv.pdf | grep -aq 'Typst' || { echo "✗ charge-law's PDF is not the Typst one"; exit 1; }
               exit 0
             fi
             echo "  attempt $attempt: not yet, sleeping…"; sleep 8
