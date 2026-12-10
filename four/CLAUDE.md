@@ -876,6 +876,28 @@ for games, and this is a modelling programme with publications to come. The game
   against captures and neutrino losses, which sets what the core is made of when it falls; rung 3, the collapse itself
   (4D nuclear matter: the drop's symmetry term a_a 84 MeV, ours ~23, makes neutronization dear) and whether anything is
   thrown off.
+  **The ending model, rung 2 (PI, 2026-12-10: "keep pressing on, who knows where we end up").** `fusion/tools/climb4.mjs
+  m=<m> [Z0=10 A0=20] [edge=B|A] [kappa=34] out=<f>` (minutes a core; its header states the model) and `merge=<files>` →
+  **generated** `papers/p2/data/climb4.json` (sandbox; not in the paper yet); `check` holds its electrons (Fermi–Dirac with
+  pairs) to burning.js and its shedding to heavy's rows. A core of m × M_Ch climbs the hot track with the ash fusing with
+  itself stage by stage (heavy's ignition and `shed`), 4D light, pairs, NSE on the trusted drop once kT·κ reaches the
+  cheapest separation energy (κ 34 from our ²⁸Si), captures at two edges (A none; B weak equilibrium on the drop's
+  thresholds, a capture plateau holding n_e). **Stability: pinned 4D gravity needs Γ1 > 5/4, and relativistic electrons,
+  pairs and light sit at exactly 5/4,** so only the ions hold a margin; Γ1 averaged ∫Γ1 P dV/∫P dV with each shell on the
+  centre's adiabat in its own stage. **Result, 23 runs (m 1.01–3, Z0 8 / 10, both edges, κ 25 / 34 / 45): every core
+  collapses.** From pxygen-20: 10 → 16-33 at ~4.8 GK (10 MeV/n), → 27-56 at ~14 GK, NSE at 15–19 GK; equilibrium turns
+  the core into the band (edge B: A 384–405, Z 160–165, on the drop's stable line; edge A: A ~290, Z ~140; free nucleons
+  ≤ 0.1%), leaving ~0.5% of the pressure in ions, and the average falls under 5/4: edge B at ρ 9 × 10²⁵–4.5 × 10²⁶ kg/m⁴,
+  T 27–33 GK, Y_e 0.41 (m ≥ 1.03); edge A at 1.3 × 10²⁵–5 × 10²⁸, 20–38 GK, Y_e 0.48. Just past the limit on edge B the
+  collapse comes first by capture: m 1.01 from Z0 10 at 8.7 GK with the core on pxygen's 11.42 MeV plateau and element 16
+  at the centre; m 1.03 / 1.1 from Z0 8 at 9–10 GK on element 20. κ 25 / 45 moves the collapse density ×1.3 / ×0.56. Radiation
+  carries up to ~28% of the pressure and pairs ~7% at m 2–3. **So the 4D core's end is our massive stars' core collapse,
+  through a quasi-equilibrium of the band, not a thermonuclear flash.** **A caveat found after (2026-12-10):** m is in
+  burning.js `chandraMass`'s units, the gas-polytrope estimate (index d/2) that the whole programme (mainseq, yields4,
+  nuclei.mjs, collapse4) uses; the cold limit, the index-d polytrope (gscale.js `chandrasekhar`, ours 1.457 M☉), is ×1.50
+  of it in 4D (×1.48 ours). The collapse criterion (Γ1 under 5/4) doesn't depend on it, but which cores reach that far does:
+  rung 1's "past the limit" census is in the estimate's units, and a core between 1 and 1.5 of them may in a proper
+  structure find a hottest state and cool as a dwarf. Open; an isentropic-structure check (SCF on the adiabat) settles it.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,
