@@ -27,16 +27,16 @@ current ground truth — the taken-slug list prevents collisions and the
 neighborhood spark is your fresh inspiration seed.
 
 <!-- BRIEF_START -->
-_Regenerated 2026-12-09 by build-brief.mjs — do not edit by hand._
+_Regenerated 2026-12-10 by build-brief.mjs — do not edit by hand._
 
 **Already taken** (never reuse these slugs/sites): ai-edu, airchat, ana, answers, ar, archive, arnold, assets, astra, atlas, atproto-data, aub, audio, auto, aztec, b, bakeoff, bakery, biome, bisk, bismuth, board, borges, borsuk, bounty, bsky, cable, canvas, capset, cards, cell, chair44, chat, civ, clef, clock, club, cluster, cohomology, commit, conjectures, crm, crucible, csaszar, curve, data, del, density, descent, docs, draw, duck, echo, eigensite, elements, empathy, equivelar, erdos, fable, farm, fifty, finance, fipo, fix, flights, flows, fluoddity, foam, fold, four, functions, g, games, geometry, golem, grad, guthkatz, hadwiger, heilbronn, henderhead, hoop, hoop-archive, hoop-backend, hoop-history, hopper, human, hyperball, idol, imp, ink, io, iris, ising, j, jog, js, judge, judgment, jurassic, kakeya, kata, ken, kith, lab, labglass, loop, mail, mappa, markov, math, meander, mega, miniphim, misfortune, mmo, modulo, moji, morphyx, music, nb, neuro, next, noise, notes, novelty, ns, o, ocr, office, org, orrery, os, packages, paint, parts, pds, perp, photo, phylo, phylofiction, pizza, plant, pm, pod, pokemon, polis, poll, procgen, proofs, prop, range, rant, read, reef, rethink, rind, rite, runner, sci, scripts, seek, silk, spec, splice, src, stats, studio, sweat, szemeredi-trotter, szilassi, table, tape, temperley-lieb, ternary, ternary2, ternary3, tide, time, tjs, torus, track, traffic, uni, unit, vault, viazovska, voronoi, wars, wave, weft, wiki, wild, words, workers, wormhole, zest, zoom
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-12-09, 100 members / 236 posts):
+**Neighborhood spark** (bisk 2026-12-10, 100 members / 307 posts):
 - Mood: Fair 🌤 (trust)
-- Distinctive words: shibbi, idk, btw
-- Top post: "Hey - this is coded with golang, and it isn't disclosed anywhere and they're blocking anyone asking or advising. I don't" — @hikikomorphism.bsky.social
+- Distinctive words: llms, idk, pretraining
+- Top post: "genuinely this is going to improve the usability of this website so much" — @hailey.at
 <!-- BRIEF_END -->
 
 ## Step 1 — Load context
