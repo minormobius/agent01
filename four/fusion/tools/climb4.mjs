@@ -75,7 +75,7 @@ if (kv.merge) { const { readFileSync } = await import("node:fs"), files = String
   const runs = files.map((f) => { const r = JSON.parse(readFileSync(f, "utf8")); return { ...r, track: r.track.filter((_, i, a) => i % 2 === 0 || i === a.length - 1).map((q) => ({ rho: q.rho, T: q.T, phase: q.phase, Ye: q.Ye, g1avg: q.g1avg, ionShare: q.ionShare, radShare: q.radShare })) }; })
     .sort((p, q) => p.edge.localeCompare(q.edge) || p.Z0 - q.Z0 || p.kappa - q.kappa || p.m - q.m);
   const out = kv.out ?? "four/papers/p2/data/climb4.json";
-  writeFileSync(out, JSON.stringify({ generated: "fusion/tools/climb4.mjs merge", note: "rung 2 of the ending model: m in burning.js chandraMass's units (the gas-polytrope estimate; the index-d cold limit is 1.50 of it in 4D, 1.48 in ours); G-free in those units", runs }) + "\n");
+  writeFileSync(out, JSON.stringify({ generated: "fusion/tools/climb4.mjs merge", note: "rung 2 of the ending model: m in burning.js chandraMass's units (the gas-polytrope estimate; the index-d cold limit is 1.52 of it in 4D, 1.505 in ours, in m_u (hottest4.json)); G-free in those units", runs }) + "\n");
   console.log(`climb4 merge: ${runs.length} runs → ${out}; ${runs.filter((r) => r.collapse).length} collapse`); process.exit(0); }
 const m = +(kv.m ?? 1.1), M = m * BU.chandraMass(d, { G, mue: 2 }), edge = kv.edge ?? "B", kappa = +(kv.kappa ?? 34);
 const Pc = (rho) => { const R = Math.pow(M / (Mt * rho), 1 / d); return (Kt * G * M * M) / (Mt * Mt * R ** (d + 1)); };

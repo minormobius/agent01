@@ -897,7 +897,22 @@ for games, and this is a modelling programme with publications to come. The game
   nuclei.mjs, collapse4) uses; the cold limit, the index-d polytrope (gscale.js `chandrasekhar`, ours 1.457 M☉), is ×1.50
   of it in 4D (×1.48 ours). The collapse criterion (Γ1 under 5/4) doesn't depend on it, but which cores reach that far does:
   rung 1's "past the limit" census is in the estimate's units, and a core between 1 and 1.5 of them may in a proper
-  structure find a hottest state and cool as a dwarf. Open; an isentropic-structure check (SCF on the adiabat) settles it.
+  structure find a hottest state and cool as a dwarf. **Settled the same day, rung 1b:** `fusion/tools/hottest4.mjs <d> Z= A=
+  lr= lt= out=` (an isentropic core of one ash in hydrostatic equilibrium by Hachisu's SCF, M(ρc, Tc) on a grid, ≈4 s a 4D
+  point; `tracks`, and `merge` → **generated** `papers/p2/data/hottest4.json`). The cold limit comes out **1.52 of the
+  estimate in 4D (1.505 ours**; gscale.js's 1.50 / 1.48 are in proton masses, the grids in m_u; the cold sequences level
+  off there). Ours as the check: a core of ~1.05–1.1 M☉ peaks near 1 GK, where carbon lights, as stellar models' ~1.05.
+  **Every 4D core below the limit has a hottest state, and none passes ~2.4 GK:** A 20 ash 0.71 GK at m 1, 1.03 at 1.2,
+  1.55 at 1.4, 2.06 at 1.5, 2.30 at 1.525; heavier ions run a little hotter (just under the limit 1.98 / 2.17 / 2.30 /
+  2.40 GK for A 12 / 16 / 20 / 24). Against heavy's ignition: element 6 (1.10 GK) lights from m ≈ 1.3, darbon (1.81)
+  only within ~1% of the limit, **element 8 and everything heavier (≥ 2.62 GK, all the s ≤ 1.55 ash) never in a core that
+  can stand.** So F01's conclusion holds with the ceiling raised (1.2–1.3 → ~2.3 GK), and rungs 1–2 hold past the limit,
+  but the limit is 1.52 m, not 1: **only cores reaching ~1.52 of the estimate collapse.** The census (y-ex's processed
+  cores × growth g 1 / 1.25 / 1.5) at that line: s 1.5152 2.5 M_Ch at g ≥ 1.25, 2.0 at g 1.5; s 1.55 4.0 always, 2.5 from
+  g 1 (1.54, marginal), 2.0 at g ≥ 1.25 (marginal at 1.25); s 1.6–1.65 4.0 always, 2.5 at g ≥ 1.25; s 1.7 4.0 at
+  g ≥ 1.25; s 1.8 4.0 at g ≥ 1.25, 2.5 at g 1.5. Rung 1's list (s 1.5152–1.8 from 2.0 M_Ch at g 1) was in the estimate's
+  units and is superseded. Light-ash cores (elements 5–6, s ≥ 1.7–1.8) do light below the limit; what follows (a flash
+  at ψ ~ 7–14, then a heavier-ash dwarf, as our ONe cores?) is open.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,
