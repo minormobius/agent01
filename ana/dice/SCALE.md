@@ -68,6 +68,27 @@ price of six-way junctions or of 3D itself. Routes get longer, because some turn
 distance tables already carry the arrival axis, so a forbidden turn is one check. Which two axes each junction joins
 is the design question: by parity, by layer, or by district.
 
+**Done (December 2026).** Which axis passes through is set by parity: (i + j + k) mod 3, so each axis gets a third
+of the junctions, and at the city's edge every junction is ordinary (a through street there could never be reached).
+Streets must be two-way: on the one-way grid (n = 3) some arrivals are stranded, so four-way falls back to six. The
+sweep (`node tools/fourway.mjs K`, signals, 3 seeds, 20 minutes, 0.3 trips a car an hour):
+
+| dice a side | six-way: wait at a light, trip | four-way: wait, through traffic, trip | four-way against six |
+|---|---|---|---|
+| 3 | 16.3 s, 166 s (321 m) | 10.2 s, 0.1 s (17% of crossings), 185 s (447 m) | trip +11% |
+| 6 | 16.5 s, 266 s (493 m) | 8.3 s, 0.2 s (24% of crossings), 262 s (710 m) | trip −2% |
+| 9 | 16.4 s, 362 s (646 m) | 7.6 s, 0.3 s (27% of crossings), 331 s (916 m) | trip −9% |
+| 12 | 16.0 s, 446 s (776 m) | 7.2 s, 0.4 s (28% of crossings), 396 s (1092 m) | trip −11% |
+
+- **The signal penalty is the six-way junction, not 3D.** The wait at a light drops from about 16 s to 7–10 s, and the
+  through traffic (a sixth to over a quarter of all crossings) waits a fraction of a second.
+- **The price is distance:** trips drive about 40% further at every size (39% at 3 a side, 41% at 12). The
+  shortest route between two junctions is still within 2.5% of the L1 distance; the extra comes from having to
+  arrive on the right axis, able to turn into the destination street (from 1.7 to 2.1 extra blocks between random
+  lanes on an empty network, at 3 and 6 a side), and from detours around queues.
+- **The crossover is near 6 a side.** Small cities lose time to the extra blocks (+11% at 3); big ones win, because a
+  long trip crosses many junctions and saves the wait at each (−9% at 9, −11% at 12).
+
 ### 2. Kelvin foam and Voronoi cities (a general network)
 
 The clean fact: **in a generic 3D partition, junctions are four-way**. In Kelvin's foam (truncated octahedra),
@@ -113,7 +134,7 @@ What needs generalising:
 
 ### Order of work
 
-1. Four-way pinning on the grid: a day. It answers the signal-penalty question and needs no new geometry.
+1. ~~Four-way pinning on the grid.~~ Done: the penalty belongs to the six-way junction; four-way wins from about 6 a side.
 2. The general network and the conflict-table junction, checked by rebuilding the cubic grid through it and getting
    the same numbers as now. That is the test that the generalisation is right.
 3. Kelvin foam (exact coordinates, so its selftest can be exact), then Voronoi with a Lloyd slider, in 2D and 3D.

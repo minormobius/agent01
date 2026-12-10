@@ -81,3 +81,19 @@ widgets through `ana/maptools/`:
   to 12.9%.
 - Safe: no two cars closer than a car length in a lane and none sharing a junction voxel over 8 minutes of a busy
   city. (A car holding a junction booking keeps its lane, and nothing cuts in ahead of it.)
+
+## Four-way junctions
+
+Set **junctions: four** (3D, two-way streets). Each junction joins two axes with two light phases, and the third axis
+passes straight through on free voxels, with no turns and no light; which axis is (i + j + k) mod 3. From
+`tools/fourway.mjs` (signals, 3 seeds of 20 minutes):
+
+| dice a side | six-way: wait at a light, trip | four-way: wait, through traffic, trip | four-way against six |
+|---|---|---|---|
+| 3 | 16.3 s, 166 s (321 m) | 10.2 s, 0.1 s (17% of crossings), 185 s (447 m) | trip +11% |
+| 6 | 16.5 s, 266 s (493 m) | 8.3 s, 0.2 s (24% of crossings), 262 s (710 m) | trip −2% |
+| 9 | 16.4 s, 362 s (646 m) | 7.6 s, 0.3 s (27% of crossings), 331 s (916 m) | trip −9% |
+| 12 | 16.0 s, 446 s (776 m) | 7.2 s, 0.4 s (28% of crossings), 396 s (1092 m) | trip −11% |
+
+The wait at a light halves and through traffic barely waits, but trips drive about 40% further, so four-way
+loses in small cities and wins from about 6 a side. More in [SCALE.md](SCALE.md).
