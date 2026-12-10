@@ -21,6 +21,10 @@
        page      a page on proofs.mino.mobi that works through it, if any
        papers    [ { t, dir } ]   (dir = openai/math preprints/<dir>/paper.pdf)
                | [ { t, url } ]   (any other source)
+                 First comes where the claim itself lives (the paper, or the announcement when
+                 there is no paper). Optional `role` says what a link is when it is not the claim's
+                 own paper: 'Lean', 'exposition', 'digest', 'second proof', 'follow-up', 'critique',
+                 'announcement', 'formal check', 'background', 'our audit'.
        lean      openai/math: true when the first cited paper is in the release's own catalogue of
                  Lean-formalized main results (lean/formalization.yaml). Other sources: true when the
                  authors publish a Lean formalization of the main result. We ran none of them.
@@ -45,7 +49,7 @@ window.CONJECTURE_CLAIMS = {
     },
     'alpo-ge': {
       label: 'alpo.ge remark (2026-11-20)',
-      url: 'https://proofs.mino.mobi/riemann/',
+      url: 'https://alpo.ge/remark.pdf',
       note: 'A claimed proof of RH and GRH, made "working with Claude", with a large Lean archive. A static read found no axioms or sorry, but nobody has reported an independent build. Unverified.',
     },
     'preprint': {
@@ -69,14 +73,23 @@ window.CONJECTURE_CLAIMS = {
       note: 'Announced by its finders without a paper. Outside mathematicians have checked the result and written it up; those write-ups are cited.',
     },
     'repository': {
-      label: 'author\'s repository',
-      url: 'https://github.com/maaxgrin/borsuk-63-counterexample',
-      note: 'A proof note with exact verification scripts and certificates, published on GitHub rather than arXiv. We did not run the scripts.',
+      label: 'authors\' repository',
+      url: 'https://github.com/',
+      note: 'Papers published in the authors\' own GitHub repositories rather than on arXiv, with their verification code or Lean. We ran none of it.',
     },
   },
   claims: {
     // ── claimed proofs ────────────────────────────────────────────────
     'crouzeix-conjecture': [{
+      kind: 'proof', verdict: 'claimed proof', date: '2026-07-27', source: 'preprint', lean: false,
+      scope: 'The constant 2: the numerical range is a 2-spectral set. Posted on Preprints.org.',
+      papers: [{ t: 'The numerical range is a 2-spectral set (Jin)', url: 'https://doi.org/10.20944/preprints202607.1919.v1' }],
+      caveat: 'Preprints.org refused our fetcher. We resolved the DOI through Crossref but did not read the paper.',
+    }, {
+      kind: 'proof', verdict: 'claimed proof', date: '2026-08-04', source: 'preprint', lean: false,
+      scope: 'An independent proof, combining the tools of earlier weaker estimates with a perturbation lemma for 2-dilations.',
+      papers: [{ t: 'A solution to Crouzeix\'s conjecture (Lorist, Schwenninger)', url: 'https://arxiv.org/abs/2608.03841' }],
+    }, {
       kind: 'proof', verdict: 'claimed proof', date: '2026-09-23', source: 'openai-math', family: '325', lean: true,
       scope: 'The full conjecture with the sharp constant 2: ‖p(A)‖ ≤ 2·sup over W(A) of |p|, for every bounded operator on a Hilbert space, and even for matrix-valued polynomials.',
       papers: [{ t: 'The complete Crouzeix theorem', dir: 'The-complete-Crouzeix-theorem-September-23-2026' },
@@ -140,7 +153,7 @@ window.CONJECTURE_CLAIMS = {
     }],
     'sunflower-erdos-rado': [{
       kind: 'proof', verdict: 'claimed proof', date: '2026-11-24', source: 'openai-math', family: '379', lean: true,
-      scope: 'The fixed-petal conjecture: for every r ≥ 3, more than B_r^k distinct sets of size at most k contain an r-petal sunflower, with log B_r = O((log r)⁴ (log log 2r)^{5/2}).',
+      scope: 'The fixed-petal conjecture: for every r ≥ 3, more than B_r^k distinct sets of size at most k contain an r-petal sunflower, with log B_r = O((log r)⁴ (log log 2r)^(5/2)).',
       papers: [{ t: 'An exponential bound for sunflowers', dir: 'An-exponential-bound-for-sunflowers-November-24-2026' }],
     }],
     'irrationality-catalan': [{
@@ -220,14 +233,14 @@ window.CONJECTURE_CLAIMS = {
     }],
     'exponential-time-hypothesis': [{
       kind: 'disproof', verdict: 'claimed disproof', date: '2026-10-25', source: 'openai-math', family: '378', lean: true,
-      scope: 'A deterministic algorithm counting satisfying assignments of any k-CNF in time (n+m)^{O_k(1)} · 2^{O_k(n·log log n/√log n)}. That exponent is o(n), so 3-SAT would be subexponential.',
+      scope: 'A deterministic algorithm counting satisfying assignments of any k-CNF in time (n+m)^(O_k(1)) · 2^(O_k(n·log log n/√log n)). That exponent is o(n), so 3-SAT would be subexponential.',
       papers: [{ t: 'The Exponential Time Hypothesis is False', dir: 'The-Exponential-Time-Hypothesis-is-False-October-25-2026' }],
-      caveat: 'The paper notes that 2^{o(n)} does not transfer through general polynomial reductions, so it claims nothing about NP as a whole. It refutes ETH, not P ≠ NP.',
+      caveat: 'The paper notes that 2^(o(n)) does not transfer through general polynomial reductions, so it claims nothing about NP as a whole. It refutes ETH, not P ≠ NP.',
     }, {
       kind: 'disproof', verdict: 'claimed disproof', date: '2026-10-27', source: 'anthropic', lean: true,
-      scope: 'A second, independent claim: a deterministic Turing machine counts the satisfying assignments of a k-CNF in 2^{O(n log log n/√log n)} steps, so 3-SAT is solvable in time 2^{o(n)}.',
-      papers: [{ t: 'A 2^{o(n)} time algorithm for 3-SAT (Claude, Anthropic; Hexagon 2610.00577)', url: 'https://hexagonmath.org/2610.00577v1' },
-               { t: 'Lean formalization (ETHIsFalse)', url: 'https://github.com/anthropics/formal-math/tree/main/eth' }],
+      scope: 'A second, independent claim: a deterministic Turing machine counts the satisfying assignments of a k-CNF in 2^(O(n log log n/√log n)) steps, so 3-SAT is solvable in time 2^(o(n)).',
+      papers: [{ t: 'A 2^(o(n)) time algorithm for 3-SAT (Claude, Anthropic; Hexagon 2610.00577)', url: 'https://hexagonmath.org/2610.00577v1' },
+               { t: 'anthropics/formal-math eth: the Lean formalization (ETHIsFalse)', url: 'https://github.com/anthropics/formal-math/tree/main/eth', role: 'Lean' }],
       caveat: 'Asymptotic only, as the authors stress.',
     }],
 
@@ -235,15 +248,16 @@ window.CONJECTURE_CLAIMS = {
     'jacobian-conjecture': [{
       kind: 'disproof', verdict: 'claimed disproof', date: '2026-07-20', source: 'announcement', lean: false,
       scope: 'An explicit cubic polynomial map ℂ³ → ℂ³ with constant Jacobian determinant that is not injective, found by Levent Alpöge working with Claude. So the conjecture fails for every n ≥ 3. The map can be checked by hand; Tao digested it, and van den Essen rederived it by elementary means.',
-      papers: [{ t: 'A digestion of the Jacobian conjecture counterexample (Tao)', url: 'https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/' },
-               { t: 'An elementary way to find a counterexample to the Jacobian Conjecture (van den Essen)', url: 'https://arxiv.org/abs/2609.17795' }],
-      caveat: 'n = 2 is still open. The announcement was a social-media post; no paper by the finders has appeared. It predates the index entry (written 2026-07-24), which still says no counterexample is known.',
+      papers: [{ t: 'Jacobian_Counterexample: an independent Isabelle/HOL check of the map', url: 'https://www.isa-afp.org/entries/Jacobian_Counterexample.html', role: 'formal check' },
+               { t: 'A digestion of the Jacobian conjecture counterexample (Tao)', url: 'https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/', role: 'digest' },
+               { t: 'An elementary way to find a counterexample to the Jacobian Conjecture (van den Essen)', url: 'https://arxiv.org/abs/2609.17795', role: 'exposition' }],
+      caveat: 'n = 2 is still open. The announcement was a post on X, and no paper by the finders has appeared, so the links are to independent checks of the map. It predates the index entry (written 2026-07-24), which still says no counterexample is known.',
     }],
     'dixmier-conjecture': [{
       kind: 'disproof', verdict: 'claimed disproof (as a consequence)', date: '2026-07-20', source: 'announcement', lean: false,
       scope: 'Dixmier in rank n implies Jacobian in dimension n (the classical direction of the Tsuchimoto / Belov-Kanel–Kontsevich equivalence). The Jacobian counterexample in dimension 3 would therefore give a non-invertible endomorphism of the Weyl algebra Aₙ for every n ≥ 3. This is our inference; we know of no paper writing it out.',
-      papers: [{ t: 'The Jacobian conjecture is stably equivalent to the Dixmier conjecture (Belov-Kanel, Kontsevich)', url: 'https://arxiv.org/abs/math/0512171' },
-               { t: 'A digestion of the Jacobian conjecture counterexample (Tao)', url: 'https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/' }],
+      papers: [{ t: 'The Jacobian conjecture is stably equivalent to the Dixmier conjecture (Belov-Kanel, Kontsevich)', url: 'https://arxiv.org/abs/math/0512171', role: 'background' },
+               { t: 'Jacobian_Counterexample: an independent Isabelle/HOL check of the map', url: 'https://www.isa-afp.org/entries/Jacobian_Counterexample.html', role: 'formal check' }],
       caveat: 'Says nothing about A₁ and A₂. The counterexample predates the index entry (written 2026-07-24), which did not draw this consequence.',
     }, {
       kind: 'partial', verdict: 'claimed proof (A₁)', date: '2024-10-09', source: 'preprint', lean: false,
@@ -254,8 +268,9 @@ window.CONJECTURE_CLAIMS = {
     'sendov-conjecture': [{
       kind: 'proof', verdict: 'claimed proof', date: '2026-08-05', source: 'announcement', lean: true,
       scope: 'Every degree n ≥ 2, with the Phelps–Rodriguez strengthening, found by Lech Mazur with GPT-5.6 Pro. Tao wrote a digest and his own Lean proof.',
-      papers: [{ t: 'A digestion of the proof of Sendov\'s conjecture (Tao)', url: 'https://terrytao.wordpress.com/2026/08/12/a-digestion-of-the-proof-of-sendovs-conjecture/' }],
-      caveat: 'We could not fetch the finders\' own page (proofatlas.ai); the digest is what we read.',
+      papers: [{ t: 'A proof of Sendov\'s conjecture (Mazur, on ProofAtlas)', url: 'https://proofatlas.ai/papers/sendov-conjecture/' },
+               { t: 'A digestion of the proof of Sendov\'s conjecture (Tao)', url: 'https://terrytao.wordpress.com/2026/08/12/a-digestion-of-the-proof-of-sendovs-conjecture/', role: 'digest' }],
+      caveat: 'ProofAtlas refused our fetcher, so we read Tao\'s digest, not the paper.',
     }],
     'kothe-conjecture': [{
       kind: 'disproof', verdict: 'claimed disproof', date: '2026-09-07', source: 'preprint', lean: false,
@@ -271,22 +286,23 @@ window.CONJECTURE_CLAIMS = {
     }],
     'cycle-double-cover-conjecture': [{
       kind: 'proof', verdict: 'claimed proof', date: '2026-07-16', source: 'openai-other', lean: false,
-      scope: 'A proof announced by OpenAI in July 2026 (the claim the index entry mentions). Geelen and Oum have each published an exposition of it.',
-      papers: [{ t: 'OpenAI\'s proof of the Cycle Double Cover Theorem (Geelen)', url: 'https://arxiv.org/abs/2607.15399' },
-               { t: 'A proof of the cycle double cover conjecture by OpenAI: an exposition (Oum)', url: 'https://arxiv.org/abs/2607.16356' }],
+      scope: 'A three-page proof by an OpenAI model, released in July 2026 (the claim the index entry mentions). Geelen and Oum have each published an exposition of it.',
+      papers: [{ t: 'Proof of the cycle double cover conjecture (OpenAI)', url: 'https://cdn.openai.com/pdf/04d1d1e4-bc75-476a-97cf-49055cd98d31/cdc_proof.pdf' },
+               { t: 'OpenAI\'s proof of the Cycle Double Cover Theorem (Geelen)', url: 'https://arxiv.org/abs/2607.15399', role: 'exposition' },
+               { t: 'A proof of the cycle double cover conjecture by OpenAI: an exposition (Oum)', url: 'https://arxiv.org/abs/2607.16356', role: 'exposition' }],
       caveat: 'This predates the index entry (written 2026-07-24), which mentions the claim but not the expositions.',
     }],
     'chvatal-conjecture': [{
       kind: 'proof', verdict: 'claimed proof', date: '2026-09-16', source: 'preprint', lean: false,
       scope: 'Every downset has a largest intersecting subfamily that is a star, via a sharp correlation inequality. Ellis, Filmus and Friedgut gave a short second proof a week later.',
       papers: [{ t: 'A proof of Chvátal\'s conjecture via a sharp correlation inequality (Chang, Liu, Liu)', url: 'https://arxiv.org/abs/2609.19123' },
-               { t: 'Chvátal\'s conjecture: a proof from The Book (Ellis, Filmus, Friedgut)', url: 'https://arxiv.org/abs/2609.28404' }],
+               { t: 'Chvátal\'s conjecture: a proof from The Book (Ellis, Filmus, Friedgut)', url: 'https://arxiv.org/abs/2609.28404', role: 'second proof' }],
     }],
     'komlos-conjecture': [{
       kind: 'proof', verdict: 'claimed proof', date: '2026-09-10', source: 'preprint', lean: false,
       scope: 'An absolute constant, 3√(2π): every family of vectors of norm at most one has a signing with ℓ∞-norm below it. Karingula and Lovett published an elementary proof a week later.',
       papers: [{ t: 'Vector balancing via directional total variation (Guo, Fang, Lu)', url: 'https://arxiv.org/abs/2609.11189' },
-               { t: 'An elementary proof of the Komlós conjecture (Karingula, Lovett)', url: 'https://arxiv.org/abs/2609.20979' }],
+               { t: 'An elementary proof of the Komlós conjecture (Karingula, Lovett)', url: 'https://arxiv.org/abs/2609.20979', role: 'second proof' }],
     }],
     'beck-fiala': [{
       kind: 'proof', verdict: 'claimed proof (via Komlós)', date: '2026-09-10', source: 'preprint', lean: false,
@@ -295,16 +311,18 @@ window.CONJECTURE_CLAIMS = {
                { t: 'An elementary proof of the Komlós conjecture (Karingula, Lovett)', url: 'https://arxiv.org/abs/2609.20979' }],
     }],
     'erdos-sos': [{
-      kind: 'proof', verdict: 'claimed proof', date: '2026-09-15', source: 'preprint', lean: false,
-      scope: 'Every tree, every size: a short counting proof that Wood\'s and Cummings\'s expositions credit to the model GPT-6 Astra.',
-      papers: [{ t: 'The Erdős–Sós Theorem (Wood)', url: 'https://arxiv.org/abs/2609.17877' },
-               { t: 'The Erdős–Sós Conjecture: a visual exposition (Cummings)', url: 'https://arxiv.org/abs/2609.32011' }],
+      kind: 'proof', verdict: 'claimed proof', date: '2026-09-06', source: 'preprint', lean: true,
+      scope: 'Every tree, every size: a short counting proof by the model GPT-6 Astra, found in Epoch AI\'s FrontierMath Erdős run (Erdős problem 548), where a solution counts only with a Lean proof. Wood and Cummings have written it up.',
+      papers: [{ t: 'FrontierMath Erdős (Adamczewski, Bloom; Epoch AI)', url: 'https://arxiv.org/abs/2609.25050' },
+               { t: 'Announcing FrontierMath Erdős (Epoch AI)', url: 'https://epoch.ai/latest/announcing-frontiermath-erdos', role: 'announcement' },
+               { t: 'The Erdős–Sós Theorem (Wood)', url: 'https://arxiv.org/abs/2609.17877', role: 'exposition' },
+               { t: 'The Erdős–Sós Conjecture: a visual exposition (Cummings)', url: 'https://arxiv.org/abs/2609.32011', role: 'exposition' }],
     }],
     'manickam-miklos-singhi': [{
       kind: 'proof', verdict: 'claimed proof', date: '2026-11-30', source: 'preprint', lean: false,
       scope: 'The sharp threshold n ≥ 4k, with the extremal families characterised. Wen and Lv posted an independent proof a week later.',
       papers: [{ t: 'A proof of the Manickam–Miklós–Singhi conjecture (Fan, Chen)', url: 'https://arxiv.org/abs/2611.41040' },
-               { t: 'Counting nonnegative k-sums (Wen, Lv)', url: 'https://arxiv.org/abs/2612.12625' }],
+               { t: 'Counting nonnegative k-sums (Wen, Lv)', url: 'https://arxiv.org/abs/2612.12625', role: 'second proof' }],
     }],
     'reinhardt-smoothed-octagon': [{
       kind: 'proof', verdict: 'claimed proof', date: '2026-11-16', source: 'preprint', lean: false,
@@ -314,25 +332,30 @@ window.CONJECTURE_CLAIMS = {
     'invariant-subspace-problem': [{
       kind: 'disproof', verdict: 'claimed disproof', date: '2026-12-02', source: 'anthropic', lean: true,
       scope: 'A bounded operator on ℓ² whose only closed invariant subspaces are {0} and ℓ². The repository says Anthropic researchers read and confirmed the argument.',
-      papers: [{ t: 'A counterexample to the invariant subspace problem on ℓ² (Claude, Anthropic)', url: 'https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces' }],
+      papers: [{ t: 'A counterexample to the invariant subspace problem on ℓ² (Claude, Anthropic)', url: 'https://github.com/anthropics/formal-math/blob/main/isp-hilbert-spaces/paper.pdf' },
+               { t: 'anthropics/formal-math isp-hilbert-spaces: the Lean formalization', url: 'https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces', role: 'Lean' }],
       caveat: 'Days old when listed. That the Lean statement matches the paper is a human reading, which the repository asks readers to make.',
     }],
     'euler-3d-finite-time-singularity': [{
       kind: 'disproof', verdict: 'claimed blowup', date: '2026-09-08', source: 'openai-other', lean: true,
       scope: 'Two independent claims of finite-time singularity from smooth data: OpenAI\'s for smooth, compactly supported data on ℝ³ (8 September, with a Lean formalization) and Alpöge–Buckmaster–Coiculescu\'s, for smooth periodic data on 𝕋³ with bounded velocity and vorticity blowing up at the origin (19 November).',
       papers: [{ t: 'Finite time blowup for the Euler equation (OpenAI)', url: 'https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf' },
+               { t: 'openai/NavierStokesAndEuler: the Lean formalization', url: 'https://github.com/openai/NavierStokesAndEuler', role: 'Lean' },
                { t: 'Finite-time singularity formation for the three-dimensional Euler equations (Alpöge, Buckmaster, Coiculescu)', url: 'https://arxiv.org/abs/2611.26772' }],
     }],
     'navier-stokes-global-regularity': [{
       kind: 'disproof', verdict: 'claimed blowup', date: '2026-09-08', source: 'openai-other', lean: true,
       scope: 'OpenAI claims smooth initial data and forcing, on ℝ³ and on the torus, with no global smooth solution: the Clay problem\'s alternatives (C) and (D).',
-      papers: [{ t: 'On the Navier–Stokes Millennium Prize Problem (OpenAI)', url: 'https://openai.com/index/navier-stokes-solution/' },
-               { t: 'Navier–Stokes lost in translation (Bastounis, Circelli, Hansen)', url: 'https://arxiv.org/abs/2610.08144' }],
+      papers: [{ t: 'Finite time blowup for Navier–Stokes (OpenAI)', url: 'https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf' },
+               { t: 'openai/NavierStokesAndEuler: the Lean formalization', url: 'https://github.com/openai/NavierStokesAndEuler', role: 'Lean' },
+               { t: 'On the Navier–Stokes Millennium Prize Problem (OpenAI)', url: 'https://openai.com/index/navier-stokes-solution/', role: 'announcement' },
+               { t: 'Navier–Stokes lost in translation (Bastounis, Circelli, Hansen)', url: 'https://arxiv.org/abs/2610.08144', role: 'critique' }],
       caveat: 'This claim needs a force term. Bastounis, Circelli and Hansen argue that its Lean statement and the written result do not match; they do not show the result wrong.',
     }, {
-      kind: 'disproof', verdict: 'claimed blowup (unforced)', date: '2026-11-20', source: 'preprint', lean: true,
-      scope: 'Alpöge and Buckmaster claim smooth, compactly supported data on ℝ³, and smooth data on 𝕋³, whose unforced solutions blow up in finite time, at rate (T − t)^{−1/4} in Ḣ¹.',
-      papers: [{ t: 'Finite-time blow-up for the Navier–Stokes equations (Alpöge, Buckmaster), paper and Lean', url: 'https://github.com/tristanbuckmaster/navier-stokes' }],
+      kind: 'disproof', verdict: 'claimed blowup (unforced)', date: '2026-11-20', source: 'repository', lean: true,
+      scope: 'Alpöge and Buckmaster claim smooth, compactly supported data on ℝ³, and smooth data on 𝕋³, whose unforced solutions blow up in finite time, at rate (T − t)^(−1/4) in Ḣ¹.',
+      papers: [{ t: 'Finite-time blow-up for the Navier–Stokes equations (Alpöge, Buckmaster)', url: 'https://github.com/tristanbuckmaster/navier-stokes/blob/main/paper/finite-time-blow-up-navier-stokes.pdf' },
+               { t: 'tristanbuckmaster/navier-stokes: the Lean package', url: 'https://github.com/tristanbuckmaster/navier-stokes/tree/main/lean', role: 'Lean' }],
       caveat: 'Conditional on a certificate (an approximate solution satisfying explicit inequalities) that the paper identifies by hash only, to be released later. The interval-arithmetic check of it is outside the Lean proof.',
     }],
 
@@ -359,7 +382,7 @@ window.CONJECTURE_CLAIMS = {
       kind: 'partial', verdict: 'claimed partial', date: '2026-08-13', source: 'preprint', lean: true,
       scope: 'Unconditionally, more than two thirds of the zeros are simple and on the critical line, and at least five sixths are distinct. Lamzouri gave a second proof (67.25%, 83.62%).',
       papers: [{ t: 'More than two thirds of the zeta zeros are simple and on the critical line (Alpöge, Furman)', url: 'https://arxiv.org/abs/2608.13637' },
-               { t: 'A new proof that more than 2/3 of the zeros … (Lamzouri)', url: 'https://arxiv.org/abs/2609.02882' }],
+               { t: 'A new proof that more than 2/3 of the zeros … (Lamzouri)', url: 'https://arxiv.org/abs/2609.02882', role: 'second proof' }],
       caveat: 'The index\'s "~70%" figure is conditional; the unconditional record before this was lower.',
     }],
     'one-third-two-thirds': [{
@@ -421,7 +444,8 @@ window.CONJECTURE_CLAIMS = {
     }, {
       kind: 'partial', verdict: 'claimed counterexample (n = 63)', date: '2026-05-26', source: 'repository', lean: false,
       scope: 'A counterexample in dimension 63, built on Bondarenko\'s G₂(4) graph, improving the published record of 64 (Jenrich–Brouwer).',
-      papers: [{ t: 'A 63-dimensional counterexample to Borsuk\'s conjecture (Grinsztajn)', url: 'https://github.com/maaxgrin/borsuk-63-counterexample' }],
+      papers: [{ t: 'A 63-dimensional counterexample to Borsuk\'s conjecture (Grinsztajn)', url: 'https://github.com/maaxgrin/borsuk-63-counterexample/blob/main/borsuk_63_counterexample.pdf' },
+               { t: 'maaxgrin/borsuk-63-counterexample: verification scripts and certificates', url: 'https://github.com/maaxgrin/borsuk-63-counterexample', role: 'certificates' }],
       caveat: 'This predates the index entry (written 2026-07-24), which still says 64.',
     }],
     'hot-spots-conjecture-rauch': [{
@@ -449,20 +473,23 @@ window.CONJECTURE_CLAIMS = {
     }],
     'erdos-unit-distance': [{
       kind: 'disproof', verdict: 'claimed disproof', date: '2026-05-20', source: 'openai-other', lean: false,
-      scope: 'Point sets with n^{1+δ} unit distances for infinitely many n, so not n^{1+o(1)}. Found by an OpenAI model; a human-verified digest by Alon, Bloom, Gowers, Litt and others appeared the same day, and Sawin made the exponent explicit (more than n^{1.014}).',
-      papers: [{ t: 'Remarks on the disproof of the unit distance conjecture (Alon, Bloom, Gowers, Litt et al.)', url: 'https://arxiv.org/abs/2605.20695' },
-               { t: 'An explicit lower bound for the unit distance problem (Sawin)', url: 'https://arxiv.org/abs/2605.20579' }],
+      scope: 'Point sets with n^(1+δ) unit distances for infinitely many n, so not n^(1+o(1)). Found by an OpenAI model; a human-verified digest by Alon, Bloom, Gowers, Litt and others appeared the same day, and Sawin made the exponent explicit (more than n^(1.014)).',
+      papers: [{ t: 'The unit distance proof (OpenAI)', url: 'https://cdn.openai.com/pdf/74c24085-19b0-4534-9c90-465b8e29ad73/unit-distance-proof.pdf' },
+               { t: 'Model disproves discrete geometry conjecture (OpenAI)', url: 'https://openai.com/index/model-disproves-discrete-geometry-conjecture/', role: 'announcement' },
+               { t: 'Remarks on the disproof of the unit distance conjecture (Alon, Bloom, Gowers, Litt et al.)', url: 'https://arxiv.org/abs/2605.20695', role: 'exposition' },
+               { t: 'An explicit lower bound for the unit distance problem (Sawin)', url: 'https://arxiv.org/abs/2605.20579', role: 'follow-up' }],
       caveat: 'This predates the index entry (written 2026-07-24), which missed it.',
     }, {
       kind: 'partial', verdict: 'claimed partial', date: '2026-09-23', source: 'openai-math', family: '167', lean: false,
-      scope: 'A power saving over Spencer–Szemerédi–Trotter: O(n^{4/3−δ}) unit distances for an absolute δ > 0.',
+      scope: 'A power saving over Spencer–Szemerédi–Trotter: O(n^(4/3−δ)) unit distances for an absolute δ > 0.',
       papers: [{ t: 'A power saving for planar unit distances', dir: 'A-power-saving-for-planar-unit-distances-September-23-2026' }],
       caveat: 'An upper bound, compatible with the disproof above. The same family\'s Lean-catalogued paper is the weak pinned-distance theorem, not this one.',
     }],
     'riemann-hypothesis': [{
       kind: 'proof', verdict: 'claimed proof', date: '2026-11-20', source: 'alpo-ge', lean: false, page: 'riemann/',
       scope: 'A claimed proof of RH and GRH, with a Lean archive whose main theorem is Mathlib\'s RiemannHypothesis.',
-      papers: [{ t: 'remark.pdf, and what has been checked about it', url: 'https://proofs.mino.mobi/riemann/' }],
+      papers: [{ t: 'remark.pdf (the claim)', url: 'https://alpo.ge/remark.pdf' },
+               { t: 'The Riemann hypothesis, and what has been checked about the claim', url: 'https://proofs.mino.mobi/riemann/', role: 'our audit' }],
       caveat: 'Unverified: nobody has reported an independent build of the archive.',
     }, {
       kind: 'partial', verdict: 'claimed partial', date: '2026-09-30', source: 'openai-math', family: '003', lean: true,

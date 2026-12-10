@@ -85,14 +85,15 @@ if (idx < 0) {
     const src = (CONJ.CLAIMS.sources || {})[k.source] || { label: k.source };
     const papers = (k.papers || []).map(p => {
       const u = CONJ.paperUrl(p);
-      return `<li>${u ? `<a href="${CONJ.esc(u)}" target="_blank" rel="noopener">${CONJ.esc(p.t)} ↗</a>` : CONJ.esc(p.t)}</li>`;
+      const role = p.role ? ` <span class="role">${CONJ.esc(p.role)}</span>` : '';
+      return `<li>${u ? `<a href="${CONJ.esc(u)}" target="_blank" rel="noopener">${CONJ.esc(p.t)} ↗</a>` : CONJ.esc(p.t)}${role}</li>`;
     }).join('');
     const where = [
       k.family ? `<a href="https://proofs.mino.mobi/#r${CONJ.esc(k.family)}">result family ${CONJ.esc(k.family)} on proofs.mino.mobi</a>` : '',
       k.page ? `<a href="https://proofs.mino.mobi/${CONJ.esc(k.page)}">a worked page</a>` : '',
     ].filter(Boolean).join(' · ');
     return `<div class="claim">
-      <div class="claim-head">${CONJ.claimPill(k)}<span>${CONJ.esc(fmtDate(k.date))}</span><span>source: ${src.url ? `<a href="${CONJ.esc(src.url)}">${CONJ.esc(src.label)}</a>` : CONJ.esc(src.label)}</span>${k.lean ? '<span>Lean formalization published (not run by us)</span>' : ''}</div>
+      <div class="claim-head">${CONJ.claimPill(k)}<span>${CONJ.esc(fmtDate(k.date))}</span><span>source: ${CONJ.esc(src.label)}</span>${k.lean ? '<span>Lean formalization published (not run by us)</span>' : ''}</div>
       <p>${CONJ.esc(k.scope)}</p>
       ${k.caveat ? `<p class="caveat">${CONJ.esc(k.caveat)}</p>` : ''}
       ${papers ? `<ul>${papers}</ul>` : ''}

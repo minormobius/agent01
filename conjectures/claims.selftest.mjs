@@ -59,6 +59,12 @@ for (const [id, list] of Object.entries(CL.claims)) {
     } else {
       for (const p of k.papers) ok(/^https:\/\//.test(p.url || ''), `${tag}: non-release paper has an https url`);
     }
+    // Links say what they are, and the claim's own source comes first.
+    const ROLES = ['Lean', 'exposition', 'digest', 'second proof', 'follow-up', 'critique', 'announcement', 'formal check', 'background', 'our audit', 'certificates'];
+    for (const p of k.papers) ok(p.role === undefined || ROLES.includes(p.role), `${tag}: role "${p.role}" is known`);
+    const first = k.papers[0].role;
+    ok(first === undefined || first === 'announcement' || /no paper/.test(k.caveat || '') || k.kind === 'disproof' && /consequence/.test(k.verdict),
+       `${tag}: first link is the claim itself, or the caveat says there is no paper`);
   }
   // The claim layer must not have edited the entry itself.
   const c = CONJ.find(x => x.id === id);
