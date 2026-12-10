@@ -21,13 +21,28 @@
   </p>
 </header>
 
+<section class="claimed" id="claimed" aria-labelledby="claimed-h">
+  <h2 id="claimed-h">Claimed in 2026: <span id="claimed-count"></span></h2>
+  <p class="claimed-sub">
+    Since this list was written in July 2026, proofs and disproofs have been claimed for a large part of it,
+    many found by AI models. None had been refereed when we listed them. Newest first. Each links to the entry's
+    page, which says what exactly is claimed, what it leaves open, and where the paper is.
+  </p>
+  <ol class="claimed-list" id="claimed-list"></ol>
+  <button type="button" class="claimed-more" id="claimed-more" hidden></button>
+</section>
+
 <p class="lede">
-  Every entry below is <strong>open</strong> — nobody knows whether it is true or false — and
+  Every entry below was <strong>open</strong> when this list was written: nobody knew whether it was true or false. And
   almost all of them share a shape: they assert that <em>something holds for all</em> objects of
   some kind. That makes them fragile in a specific, beautiful way. You don't need a hundred-page
   proof to settle one. You need <strong>a single counterexample</strong>: one even number that
   isn't a sum of two primes, one graph that can't be reconstructed from its pieces, one starting
   value that sends the Collatz map to infinity. Find it and the conjecture falls.
+</p>
+<p class="claims-note" id="claims-note">
+  An entry with a claimed resolution keeps its place, status and odds until the claim is accepted. It carries a dashed
+  <span class="claim-pill claim-proof">claimed</span> marker, and the dashed chip below the search box shows only those.
 </p>
 <p>
   This page is the index — and, by default, a <strong>difficulty ranking</strong>. Every entry
@@ -101,6 +116,7 @@
 </footer>
 
 <script src="data.js"></script>
+<script src="claims.js"></script>
 <script src="common.js"></script>
 <script>
 // ─────────────────────────────────────────────────────────────────────
@@ -122,7 +138,9 @@ const ROWS = RAW.map(c => {
     _color: `var(${meta.css})`,
     _statusKey: sKey,
     statusRank: sKey === 'partial' ? 2 : sKey === 'mostly' ? 1 : 0,
-    _hay: [c.name, c.statement, c.field, c.subfield, (c.tags || []).join(' '), c.posedBy]
+    _claim: CONJ.leadClaim(c.id),
+    _hay: [c.name, c.statement, c.field, c.subfield, (c.tags || []).join(' '), c.posedBy,
+           CONJ.claimsFor(c.id).map(k => `${k.verdict} claimed ${k.scope}`).join(' ')]
       .join(' ').toLowerCase(),
   };
 });
@@ -137,12 +155,26 @@ for (const r of ROWS) {
   const e = byLabel.get(r.fieldLabel) || { label: r.fieldLabel, color: r._color, n: 0 };
   e.n++; byLabel.set(r.fieldLabel, e);
 }
+const CLAIM_SINCE = (() => {
+  const d = new Date((CONJ.CLAIMS.since || '2026-07-24') + 'T00:00:00Z');
+  return d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+})();
 const FIELDS = [...byLabel.values()].sort((a, b) => b.n - a.n || a.label.localeCompare(b.label));
 
 const chipsEl = document.getElementById('chips');
 const activeFields = new Set();
+let claimedOnly = false;
+const N_CLAIMED = ROWS.filter(r => r._claim).length;
 function renderChips() {
   chipsEl.innerHTML = '';
+  if (N_CLAIMED) {
+    const cl = document.createElement('span');
+    cl.className = 'chip claim-chip' + (claimedOnly ? ' active' : '');
+    cl.textContent = `claimed since ${CLAIM_SINCE} · ${N_CLAIMED}`;
+    cl.title = 'entries with a claimed proof, disproof or partial result, not yet accepted';
+    cl.onclick = () => { claimedOnly = !claimedOnly; renderChips(); apply(); };
+    chipsEl.appendChild(cl);
+  }
   const all = document.createElement('span');
   all.className = 'chip' + (activeFields.size === 0 ? ' active' : '');
   all.textContent = `all · ${ROWS.length}`;
@@ -186,6 +218,7 @@ function render(rows) {
       <td class="name-cell">
         <span class="swatch" style="background:${r._color}"></span>
         <a href="${href}">${CONJ.esc(r.name)}</a>
+        ${r._claim ? CONJ.claimPill(r._claim) : ''}
         <span class="stmt">${CONJ.esc(r.statement)}</span>
       </td>
       <td class="field-cell hide-sm">
@@ -216,6 +249,7 @@ function apply() {
   const terms = q ? q.split(/\s+/) : [];
   let rows = ROWS.filter(r => {
     if (activeFields.size && !activeFields.has(r.fieldLabel)) return false;
+    if (claimedOnly && !r._claim) return false;
     return terms.every(t => r._hay.includes(t));
   });
   rows.sort((a, b) => {
@@ -248,6 +282,43 @@ document.getElementById('search').addEventListener('input', apply);
 
 renderChips();
 apply();
+
+// Headline: every claim, newest first.
+(function () {
+  const byId = new Map(ROWS.map(r => [r.id, r]));
+  const all = [];
+  for (const [id, list] of Object.entries((CONJ.CLAIMS && CONJ.CLAIMS.claims) || {}))
+    for (const k of list) if (byId.has(id)) all.push({ id, k, r: byId.get(id) });
+  all.sort((a, b) => b.k.date.localeCompare(a.k.date) || (a.k.kind === 'partial') - (b.k.kind === 'partial'));
+  const full = all.filter(x => x.k.kind !== 'partial').length;
+  document.getElementById('claimed-count').textContent =
+    `${full} claimed proofs or disproofs, ${all.length - full} partial results, across ${new Set(all.map(x => x.id)).size} entries`;
+  const fmt = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const first = (t) => {
+    const m = String(t).match(/^.*?\.(?=\s|$)/); let s = m ? m[0] : String(t);
+    if (s.length > 170) s = s.slice(0, 170).replace(/[\s,;:]+\S*$/, '') + '…';
+    return s;
+  };
+  const ol = document.getElementById('claimed-list');
+  const SHOW = 12;
+  ol.innerHTML = all.map((x, i) => `<li${i >= SHOW ? ' class="more" hidden' : ''}>
+      <span class="cd">${CONJ.esc(fmt(x.k.date))}</span>
+      ${CONJ.claimPill(x.k)}
+      <a href="c.html?id=${encodeURIComponent(x.id)}">${CONJ.esc(x.r.name)}</a>
+      <span class="cs">${CONJ.esc(first(x.k.scope))}</span>
+    </li>`).join('');
+  const btn = document.getElementById('claimed-more');
+  if (all.length > SHOW) {
+    btn.hidden = false;
+    btn.textContent = `show all ${all.length}`;
+    btn.onclick = () => {
+      const open = btn.dataset.open === '1';
+      ol.querySelectorAll('li.more').forEach(li => { li.hidden = open; });
+      btn.dataset.open = open ? '0' : '1';
+      btn.textContent = open ? `show all ${all.length}` : 'show fewer';
+    };
+  }
+})();
 </script>
 
 </body>
