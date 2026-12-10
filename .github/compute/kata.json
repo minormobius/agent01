@@ -1,5 +1,5 @@
 {
- "run": "disc-6",
+ "run": "disc-6b",
  "why": "The Re 1600 round wing and its sheet check on the mesh the study of 2026-12-10 chose (kata/wing4/data/mesh-study.json): section spacing 0.014 and half the time step, which on a thin slab brought the check's drag from +4.9% to +1.7% of the plane solver's. The wing is 328 thousand tetrahedra (about 9 GB) and will not finish in one 330-minute slot: it saves every two time units and resumes, so push this queue again with a new run name until every status.json says done.",
  "minutes": 330,
  "groups": [
