@@ -217,7 +217,11 @@ One static site: no build, no worker script, no bindings (worker `ana`, assets o
   no route passes through a zone), `gravity` (doubly constrained), `equilibrium` (MSA with the gravity model
   recomputed each iteration; stops at a relative gap of 0.1%), `sampleLand` (centres of jobs, homes, noise fixed by
   position so every design stands on the same land), `accessTime` (logsum). `tools/robust.mjs` runs designs ×
-  sampled cities × two loads in forked workers. Theory in `drive/VEHICLE.md` §9; sizes and the plan for four-way, Kelvin and
+  sampled cities × two loads in forked workers. `js/landtrips.js` (`useLand`, via the `C.trips` hook in net.js's
+  `startTrip`/`replan`/`planNext`) gives the micro simulation trips from sampled land; `tools/microland.mjs` runs it.
+  The micro simulation locks ring cities at the realistic peak where the fast model ranked them first: the fast model
+  has no queue storage (README, *Trips from land*). Parking never picks a space under 4 m from the entry end (both
+  engines: keep them equal). Theory in `drive/VEHICLE.md` §9; sizes and the plan for four-way, Kelvin and
   Voronoi cities in [`dice/SCALE.md`](dice/SCALE.md). See [`dice/README.md`](dice/README.md).
 - **MAP TOOLS at `/maptools/`** (a library, no page): `js/maptools.js` (no DOM: orbit camera about a pivot with
   glides, rays and picking, section planes and slabs, the cut polygon, path stats) and `js/boxes.js` (WebGL2

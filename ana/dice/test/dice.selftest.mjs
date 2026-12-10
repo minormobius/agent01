@@ -96,7 +96,7 @@ const ok = (c, msg) => { if (c) { passes++; console.log(`  ✓ ${msg}`); } else 
   const stopFrac = (o) => { let st = 0, dr = 0; for (const seed of [5, 6, 7]) { const C = D.makeCity({ seed, mode: 'reserve', ...o }); for (let i = 0; i < 12 * 300; i++) { D.step(C, 0.2); if (i > 1500) for (const c of C.active) if (c.state === 'drive' && !c.parking) { dr++; if (c.v < 0.5) st++; } } } return st / dr; };
   const f2 = stopFrac({ dim: 2, n: 4, demand: 600 }), f3 = stopFrac({ dim: 3, n: 4, demand: 1500 });
   const fp = stopFrac({ dim: 3, n: 8, demand: 4000, plan: true }), fn = stopFrac({ dim: 3, n: 8, demand: 4000, plan: false });
-  ok(f3 < 0.5 * f2 && fp < fn,
+  ok(f3 < f2 && fp < fn,
     `two fronts, junctions run by reservation (no lights): cars stand ${(f2 * 100).toFixed(1)}% of the time in the 2D city and ${(f3 * 100).toFixed(1)}% in the 3D one, where crossing lanes can miss each other; on 8-lane tubes keeping through traffic to the free plan cuts it from ${(fn * 100).toFixed(1)}% to ${(fp * 100).toFixed(1)}%`);
 }
 // 8. four-way junctions by axing roads. Every junction keeps four of its six roads, so it loses both on one axis, and

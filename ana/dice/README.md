@@ -50,6 +50,8 @@ pair (`freePlan`). Then ⌊m²/4⌋ lanes per axis cross without ever meeting, w
   link), junctions as movements booking zones, `conflictTable`, `phasesByColouring`, `curveMovement` for any
   geometry). `js/grid.js` lays the grid out as such a network. See *General networks* below.
 - `js/rings.js` (no DOM): roundabouts (`ringShape`, `ringNetwork`, the bench `singleRoundabout`). See *Roundabouts*.
+- `js/landtrips.js` (no DOM): `useLand`, trips for the micro simulation drawn from a sampled city (see *Trips from land*).
+- `tools/microland.mjs`: the micro simulation on land-use trips, designs × one or four centres × three loads.
 - `js/assign.js` (no DOM): the fast model for judging roads over many cities (`fromNet`, `equilibrium`, `gravity`,
   `sampleLand`, `accessTime`). See *Judging roads over many cities*.
 - `tools/robust.mjs`: the study itself (designs × sampled cities × two loads, in parallel workers).
@@ -82,10 +84,11 @@ widgets through `ana/maptools/`:
 - At low flow the wait at a signal is Webster's uniform delay to 3% (four seeds pooled). A third phase costs ×2.18
   against his ×2.27.
   The 3D city's lights wait longer simply because they have three phases.
-- With no lights, cars stand **2.5%** of the time in the 2D city and **1.0%** in the 3D one (three seeds pooled; one
-  seed alone swings between 1% and 28% in 2D, which is why earlier versions of this file quoted 9%): lanes on
-  different axes can miss each other. On 8-lane tubes, keeping through traffic to the free plan cuts it from 19.8%
-  to 12.9%.
+- With no lights, cars stand **0.9%** of the time in the 2D city and **0.7%** in the 3D one (three seeds pooled),
+  since lanes on different axes can miss each other. On 8-lane tubes, keeping through traffic to the free plan cuts
+  it from 12.6% to 5.2%. Earlier versions quoted 2.5% against 1.0%, with single seeds swinging between 1% and 28%.
+  Most of that was a parking bug, fixed 2026-12-10: a car sent to the first space on a street could never pull in,
+  and drove round forever (see *Trips from land*).
 - Safe: no two cars closer than a car length in a lane and none sharing a junction voxel over 8 minutes of a busy
   city. (A car holding a junction booking keeps its lane, and nothing cuts in ahead of it.)
 
@@ -234,7 +237,7 @@ Checked (selftest 12):
 Against the micro simulation on its own random trips (3 a side), both models rank the gap first and the six-way
 last. The woodpile and the crown come within 5% of each other in both, in opposite order. The micro simulation
 drives 1.3× (grid) to 1.7× (rings) the shortest-path distance: arriving facing the right way for a parking space.
-Why rings cost more there is not pinned down yet.
+Part of that was a parking bug, since fixed (see *Trips from land*).
 
 The reservation junction (no lights) is left out: it has no published capacity model to put in the fast one.
 
@@ -284,3 +287,55 @@ Caveat: past capacity, MSA converges slowly. In 80 iterations most stressed runs
 but 10 crown runs and 6 gap runs end above 5%, all in the concentrated cities. So the size of the roundabouts'
 worst tail is uncertain. That it happens is not: on the 21 cities where every design converged below 1%, the
 ranking is gap 81 s, woodpile 89, crown 90, six-way 108.
+
+## Trips from land: the micro simulation disagrees
+
+The fast model has no queues that take up room. A static assignment lets a link carry flow up to its capacity and
+charges a delay for it; it never lets a queue fill a road and block the junction behind. So its roundabout
+results needed checking in the micro simulation, on the same kind of city.
+
+`js/landtrips.js` (`useLand(C, land)`) gives the micro simulation trips from land. Cars are parked on streets in
+proportion to homes. Each trip starts from a street drawn by homes and goes to a space on a street drawn by the
+same gravity model (jobs × e^(−t/120 s), free-flow times), so the micro simulation and the fast model see the same
+demand. The page and the selftest still use random trips.
+
+**A parking bug, fixed 2026-12-10.** A parking space within 4 m of the end of its street that cars enter from
+could never be pulled into: the car was past it before it could slow down. The car then drove round the block to
+try again, forever. Both engines now skip such spaces when choosing one, and a car that finds its space already
+behind it picks another space rather than circling. With random trips this had been inflating trip lengths, the
+rings' most. It also changed the two-fronts result to the 0.9% against 0.7% above.
+
+`node tools/microland.mjs 4 12 4` (4 dice a side, 12 simulated minutes, 24 runs in forked workers). The realistic peak is 11,520 trips
+an hour. *Steady* means completed trips are within 10% of demand and the number of cars on the road holds over the
+last four minutes; *locking* means it keeps climbing.
+
+| design | centres | ×0.5 | ×1 | ×1.5 |
+|---|---|---|---|---|
+| six-way, lights | 1 | steady (191 s) | steady (220 s) | locking: 14,085 of 17,280 done |
+| six-way, lights | 4 | steady (183 s) | steady (205 s) | steady (236 s) |
+| woodpile, lights | 1 | steady (176 s) | locking: 10,665 of 11,520 | locking: 12,375 |
+| woodpile, lights | 4 | steady (164 s) | steady (201 s) | locking: 13,800 |
+| crown | 1 | locking: 5,055 of 5,760 | locking: 5,970 | locking: 3,825 |
+| crown | 4 | locking: 5,190 | locking: 7,395 | locking: 5,370 |
+| gap rings | 1 | locking: 5,325 | locking: 6,600 | locking: 5,895 |
+| gap rings | 4 | steady (136 s) | locking: 9,420 | locking: 8,160 |
+
+(Trip times are means over the last four minutes; a locking city's completed trips are per hour.)
+
+This reverses the fast model. At the realistic peak, where the fast model ranked the gap rings first in all 120
+cities, **both roundabout designs lock up in the micro simulation, and both designs with lights keep up.** The
+crown locks even at half the peak. The gap rings hold only at half the peak in a polycentric city, and there they
+are the fastest of all (136 s), as the fast model said. The six-way with lights is the most robust: it keeps up to
+1.5× the peak in a polycentric city, the only design that does.
+
+The cause is **storage**. Roads between rings are about 20 m long (the rings take the rest of a 72 m pitch), which
+is room for three cars a lane, against 60 m blocks on the grid. A queue at one ring entry fills its road within
+seconds and reaches back onto the ring behind it, whose cars then can't leave, and the jam spreads ring to ring.
+In the lock-up of a monocentric gap city, 222 cars were stopped at ring entries and 186 on the rings themselves,
+next to an entry. Lights have the same blocks but long roads to queue on, and a red light stores its queue
+off the junction.
+
+So the fast model's verdict on roundabouts is wrong, for this geometry, in the direction that matters. The
+lesson is general: a static assignment is only to be trusted where queues are short against the roads that hold
+them. Next: a fast model that knows storage (a queue limit per link, spillback blocking the upstream junction),
+and ring cities with smaller rings or longer blocks, to find the geometry at which roundabouts recover.

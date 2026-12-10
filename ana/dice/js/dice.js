@@ -335,6 +335,7 @@ function pickSlot(C, avoidLink) {
     const si = Math.floor(C.rnd() * L.slots.length), sl = L.slots[si], j = Math.floor(C.rnd() * sl.spots.length);
     if (sl.spots[j] !== null) continue;
     const lane = accessLane(C, L, sl.cell); if (!lane) continue;
+    if (slotS(C, lane, j) < 4) continue;   // too near the end a car comes in from: it could never pull in
     sl.spots[j] = 'held';
     return { link: L.id, slot: [si, j], lane: lane.id };
   }
@@ -414,7 +415,9 @@ function planNext(C, car) {
   car.parking = null;
   if (L.id === car.dest.link) {
     const dl = C.lanes[car.dest.lane];
-    if (dl.dir === lane.dir) { car.parking = { s: slotS(C, dl, car.dest.slot[1]) }; if (car.parking.s > car.s + 3) { car.want = dl.cell; car.next = null; return; } car.parking = null; }
+    if (dl.dir === lane.dir) { car.parking = { s: slotS(C, dl, car.dest.slot[1]) }; if (car.parking.s > car.s + 3) { car.want = dl.cell; car.next = null; return; } car.parking = null;
+      // its space is already behind it: find another rather than going round to try again
+      const nd = pickSlot(C, L.id); if (nd) { const d = car.dest, sl = C.links[d.link].slots[d.slot[0]]; if (sl.spots[d.slot[1]] === 'held') sl.spots[d.slot[1]] = null; car.dest = nd; car.path = null; return planNext(C, car); } }
   }
   // route to the node at the start of the destination lane's direction
   const dl = C.lanes[car.dest.lane], DL = C.links[dl.link], entry = dl.dir > 0 ? DL.from : DL.to, beyond = dl.dir > 0 ? DL.to : DL.from;

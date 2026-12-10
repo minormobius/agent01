@@ -295,6 +295,7 @@ export function stronglyConnected(C) {
 // ---- trips ----------------------------------------------------------------------------------------------------------
 
 function startTrip(C) {
+  if (C.trips) return C.trips.start(C);
   let car = null;
   for (let k = 0; k < 24 && !car; k++) { const c = C.cars[Math.floor(C.rnd() * C.cars.length)]; if (c.state === 'parked') car = c; }
   if (!car) { const parked = C.cars.filter((c) => c.state === 'parked'); if (!parked.length) return null; car = parked[Math.floor(C.rnd() * parked.length)]; }
@@ -302,12 +303,14 @@ function startTrip(C) {
   car.dest = dest; car.state = 'leaving'; car.path = null; C.active.add(car); car.since = C.t; car.tripStart = C.t; car.dist = 0;
   return car;
 }
-function pickSlot(C, avoidLink) {
+/** A free parking space somewhere random (or, with `onLink`, on that street), held for the car. */
+export function pickSlot(C, avoidLink, onLink = -1) {
   for (let tries = 0; tries < 40; tries++) {
-    const L = C.links[Math.floor(C.rnd() * C.links.length)]; if (L.id === avoidLink || !L.slots.length) continue;
+    const L = onLink >= 0 ? C.links[onLink] : C.links[Math.floor(C.rnd() * C.links.length)]; if (L.id === avoidLink || !L.slots.length) continue;
     const si = Math.floor(C.rnd() * L.slots.length), sl = L.slots[si], j = Math.floor(C.rnd() * sl.spots.length);
     if (sl.spots[j] !== null) continue;
     const lane = accessLane(C, L, sl.cell); if (!lane) continue;
+    if (slotS(C, lane, j) < 4) continue;   // too near the end a car comes in from: it could never pull in
     sl.spots[j] = 'held';
     return { link: L.id, slot: [si, j], lane: lane.id };
   }
@@ -377,7 +380,9 @@ function planNext(C, car) {
   car.parking = null;
   if (L.id === car.dest.link) {
     const dl = C.lanes[car.dest.lane];
-    if (dl.dir === lane.dir) { car.parking = { s: slotS(C, dl, car.dest.slot[1]) }; if (car.parking.s > car.s + 3) { car.want = dl.cell; car.next = null; return; } car.parking = null; }
+    if (dl.dir === lane.dir) { car.parking = { s: slotS(C, dl, car.dest.slot[1]) }; if (car.parking.s > car.s + 3) { car.want = dl.cell; car.next = null; return; } car.parking = null;
+      // its space is already behind it: find another rather than going round to try again
+      const nd = (C.trips ? C.trips.slotFor(C, car, L.id) : pickSlot(C, L.id)); if (nd) { const d = car.dest, sl = C.links[d.link].slots[d.slot[0]]; if (sl.spots[d.slot[1]] === 'held') sl.spots[d.slot[1]] = null; car.dest = nd; car.path = null; return planNext(C, car); } }
   }
   const dl = C.lanes[car.dest.lane], DL = C.links[dl.link], entry = dl.dir > 0 ? DL.from : DL.to;
   const hcode = 2 * L.id + (lane.dir > 0 ? 1 : 0), goal = 2 * DL.id + (dl.dir > 0 ? 1 : 0);
@@ -441,7 +446,7 @@ function accel(C, car, lane, lead) {
   if (nv && toEnd < 40) v0 = Math.min(v0, nv);
   return idm(car.v, gap, dv, v0);
 }
-function replan(C, car) { const nd = pickSlot(C, -1); if (nd) { const d = car.dest, sl = C.links[d.link].slots[d.slot[0]]; if (sl.spots[d.slot[1]] === 'held') sl.spots[d.slot[1]] = null; car.dest = nd; car.path = null; } planNext(C, car); }
+function replan(C, car) { const nd = C.trips ? C.trips.slotFor(C, car) : pickSlot(C, -1); if (nd) { const d = car.dest, sl = C.links[d.link].slots[d.slot[0]]; if (sl.spots[d.slot[1]] === 'held') sl.spots[d.slot[1]] = null; car.dest = nd; car.path = null; } planNext(C, car); }
 
 function tryEnter(C, car, lane) {
   if (!car.next) { replan(C, car); if (!car.next) return; }
