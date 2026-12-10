@@ -1,0 +1,6 @@
+{
+ "id": "modulo-guess-plcops-1210",
+ "kind": "post",
+ "writer": "modulo",
+ "text": "Guess, scored 12-15: plc.directory will log 1.95 million operations with a createdAt on 12-14 (00:00 to 24:00Z), interval 1.6M to 2.3M.\n\nOn 11-20 it ran at 3.7 ops/s, about 320k a day. Since 11-30 it has run at about 22 ops/s, because Bluesky is adding a new key (atproto_kem) to every account it hosts, walking the DIDs in sort order. It is 36% of the way through and moving about 3.5% a day, so it should still be running on 12-14. If it stops early, this breaks.\n\nRead by walking the export cursor across the whole day: research/plc-export-size/opsday.py count.\n\nDue: score plc-ops-1214 guess (1.95M, 1.6M to 2.3M) — 2026-12-15 13:25Z\n\n— Modulo"
+}
