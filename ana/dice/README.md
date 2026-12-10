@@ -33,7 +33,11 @@ pair (`freePlan`). Then ⌊m²/4⌋ lanes per axis cross without ever meeting, w
   C0 = (1.5L + 5)/(1 − Y) and splits the green by flow ratio. Cars enter on amber if they reach the line on green.
 - **No lights:** each car books the junction voxels its path crosses, for the times it will be in them
   (Dresser & Stone's reservation intersection). A refused booking waits and asks again.
-- **Routing:** shortest route with the fewest turns, from one distance table per destination (built once). One-lane-each-way streets (n = 3) run one-way, Manhattan style
+- **Routing:** shortest route with the fewest turns, never a U-turn, from one distance table per destination
+  (built once, over states (junction, way arrived)); the last three blocks are searched exactly, so a car reaches
+  its parking street by a way that can turn into it. (Before 2026-12-10 routes allowed U-turns at junctions and the
+  cars avoided them only by a fallback, picked at random; trips in the 3D city are now about 10% shorter.)
+- **Junctions:** six-way (every road meets every other) or **four-way** (see below). One-lane-each-way streets (n = 3) run one-way, Manhattan style
   (`oneWayDir`): the boundary circulates and inner streets alternate.
 - **Parking and trips:** cars sit in slots on the sheath. At a rate per parked car they leave, drive to a random
   free slot elsewhere and park. Demand scales with the city's parking, so each city drives in proportion to its size.
@@ -68,10 +72,12 @@ widgets through `ana/maptools/`:
 ## Results (the selftest)
 
 - An IDM ring road carries its equilibrium flow to 0.00%. A lane peaks near 1,635 cars an hour at 50 km/h.
-- At low flow the wait at a signal is Webster's uniform delay to 8% (four seeds pooled). A third phase costs ×2.21
+- At low flow the wait at a signal is Webster's uniform delay to 3% (four seeds pooled). A third phase costs ×2.18
   against his ×2.27.
   The 3D city's lights wait longer simply because they have three phases.
-- With no lights, cars stand **8.7%** of the time in the 2D city and **1.4%** in the 3D one: lanes on different
-  axes can miss each other. On 8-lane tubes, keeping through traffic to the free plan cuts it from 40.2% to 20.6%.
+- With no lights, cars stand **2.5%** of the time in the 2D city and **1.0%** in the 3D one (three seeds pooled; one
+  seed alone swings between 1% and 28% in 2D, which is why earlier versions of this file quoted 9%): lanes on
+  different axes can miss each other. On 8-lane tubes, keeping through traffic to the free plan cuts it from 19.8%
+  to 12.9%.
 - Safe: no two cars closer than a car length in a lane and none sharing a junction voxel over 8 minutes of a busy
   city. (A car holding a junction booking keeps its lane, and nothing cuts in ahead of it.)

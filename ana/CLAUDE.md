@@ -192,7 +192,11 @@ One static site: no build, no worker script, no bindings (worker `ana`, assets o
   by reservation), fewest-turn routes, `oneWayDir` for n = 3, parking slots and trips. `js/main.js`: the
   page on the map tools (WebGL; selection card, pivot, sections, measure, 2–10 dice a side, simulation time-budgeted
   at 12 ms a frame), the two-fronts battle. Routes come from one distance table per destination (`distTo`, N² × 16 B:
-  the reason the slider stops at 10). Theory in `drive/VEHICLE.md` §9; sizes and the plan for four-way, Kelvin and
+  the reason the slider stops at 10; states are (junction, arrival code 2·axis + sign), no U-turns, and
+  `exactPath` plans the last three blocks so a car arrives able to turn into its street). **Four-way junctions**
+  (`junction: 'four'`, 3D, two-way streets only): `throughAxis` = (i + j + k) mod 3 passes straight through
+  (ordinary on the city's edge), `canMove` is the rule, `signalAt`/`phaseAxes` give each junction its own phases (two
+  there; the through axis has no light and goes on free voxels); `tools/fourway.mjs` is the size sweep. Theory in `drive/VEHICLE.md` §9; sizes and the plan for four-way, Kelvin and
   Voronoi cities in [`dice/SCALE.md`](dice/SCALE.md). See [`dice/README.md`](dice/README.md).
 - **MAP TOOLS at `/maptools/`** (a library, no page): `js/maptools.js` (no DOM: orbit camera about a pivot with
   glides, rays and picking, section planes and slabs, the cut polygon, path stats) and `js/boxes.js` (WebGL2
@@ -226,7 +230,7 @@ node ana/drive/test/steer.selftest.mjs              # ~1 s: the linkage closes, 
 node ana/drive/test/park.selftest.mjs               # ~1 s: PARKING.md's claims: the cap manoeuvre closes, twists by θ, meets √(θ(4π−θ)); twist = enclosed area; the isoperimetric inequality; forward-only θ^(2/3)
 node ana/drive/test/drive.selftest.mjs              # ~13 s: cut buildings vs buildingAt (30,000 points), world = cityPoint, cut cars vs carAt, 200 s of autopilot square and smooth (each turn a circular arc), the turns, both lanes in view, level ground
 node ana/maptools/test/maptools.selftest.mjs        # <1 s: projection = matrix = rays, picking vs marching (with sections), box and cut classification, glides, looking along
-node ana/dice/test/dice.selftest.mjs                # ~6 s: cross-sections, round tubes, the free plan, IDM vs its equilibrium, Webster, no clashes, connected plans, the two fronts
+node ana/dice/test/dice.selftest.mjs                # ~13 s: cross-sections, round tubes, the free plan, IDM vs its equilibrium, Webster, no clashes, connected plans, the two fronts, four-way junctions (rules, phases, half the wait, two blocks a trip)
 node ana/wing4/test/planform.selftest.mjs           # ~5 s: the edge formula, Lamb's disc from below, the √ jump, ellipses vs E(k), the tabulated square, the data file
 node ana/moonlet/test/moonlet.selftest.mjs           # ~10 s: normal force vs Newton, energy over a hill, crest launches, the friction circle, pedalling vs the force balance, Tsiolkovsky, orbits vs Kepler, the forecast, landings, SAS, the slalom ridden, linking numbers
 ```

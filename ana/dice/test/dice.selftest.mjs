@@ -88,11 +88,35 @@ const ok = (c, msg) => { if (c) { passes++; console.log(`  ✓ ${msg}`); } else 
 }
 // 7. two fronts: junctions without lights stop a 3D city far less than a 2D one, and the free plan helps
 {
-  const stopFrac = (o) => { const C = D.makeCity({ seed: 5, mode: 'reserve', ...o }); let st = 0, dr = 0; for (let i = 0; i < 12 * 300; i++) { D.step(C, 0.2); if (i > 1500) for (const c of C.cars) if (c.state === 'drive' && !c.parking) { dr++; if (c.v < 0.5) st++; } } return st / dr; };
+  // pooled over three seeds: a small city sees only some tens of trips
+  const stopFrac = (o) => { let st = 0, dr = 0; for (const seed of [5, 6, 7]) { const C = D.makeCity({ seed, mode: 'reserve', ...o }); for (let i = 0; i < 12 * 300; i++) { D.step(C, 0.2); if (i > 1500) for (const c of C.active) if (c.state === 'drive' && !c.parking) { dr++; if (c.v < 0.5) st++; } } } return st / dr; };
   const f2 = stopFrac({ dim: 2, n: 4, demand: 600 }), f3 = stopFrac({ dim: 3, n: 4, demand: 1500 });
   const fp = stopFrac({ dim: 3, n: 8, demand: 4000, plan: true }), fn = stopFrac({ dim: 3, n: 8, demand: 4000, plan: false });
   ok(f3 < 0.5 * f2 && fp < fn,
     `two fronts, junctions run by reservation (no lights): cars stand ${(f2 * 100).toFixed(1)}% of the time in the 2D city and ${(f3 * 100).toFixed(1)}% in the 3D one, where crossing lanes can miss each other; on 8-lane tubes keeping through traffic to the free plan cuts it from ${(fn * 100).toFixed(1)}% to ${(fp * 100).toFixed(1)}%`);
+}
+// 8. four-way junctions: each joins two axes and the third passes straight through ((i + j + k) mod 3; ordinary on
+//    the city's edge). Every way of arriving still reaches everywhere; routes keep the rules and never U-turn; the
+//    lights have two phases, not three; and the trade: half the wait at a light, two more blocks a trip.
+{
+  const conn = [2, 3, 4].every((K) => [4, 5, 6, 8].every((n) => D.stronglyConnected(D.makeCity({ dim: 3, K, n, fill: 0, junction: 'four' })))) && !D.makeCity({ dim: 3, n: 3, fill: 0, junction: 'four' }).four;
+  const C = D.makeCity({ dim: 3, K: 4, fill: 0, junction: 'four' }); let broken = 0, routes = 0, uturns = 0; let sd = 11; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 400; i++) { const a = Math.floor(r() * C.nodes.length), b = Math.floor(r() * C.nodes.length); if (a === b) continue; const p = D.routeOf(C, a, b); routes++;
+    for (let k = 1; k + 1 < p.length; k++) { const hu = D.edgeCode(C, p[k - 1], p[k]), hw = D.edgeCode(C, p[k], p[k + 1]); if (hw === (hu ^ 1)) uturns++; if (!D.canMove(C, p[k], hu, hw)) broken++; } }
+  const through = C.nodes.filter((nd) => D.throughAxis(C, nd) >= 0), phases = through.every((nd) => D.phaseAxes(C, nd).length === 2) && D.phaseAxes(C, C.nodes[0]).length === 3;
+  // the cost: lane to lane, the exact shortest trip is longer by a near-constant couple of blocks
+  const extra = (K) => { const t = {}; for (const junction of ['six', 'four']) { const X = D.makeCity({ dim: 3, K, fill: 0, junction }); let s = 3, tot = 0, n = 0; const q = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 600; i++) { const A = X.lanes[Math.floor(q() * X.lanes.length)], B = X.lanes[Math.floor(q() * X.lanes.length)]; if (A.link === B.link) continue; const LA = X.links[A.link], LB = X.links[B.link];
+      const p = D.exactPath(X, A.dir > 0 ? LA.to : LA.from, 2 * LA.axis + (A.dir > 0 ? 1 : 0), B.dir > 0 ? LB.from : LB.to, 2 * LB.axis + (B.dir > 0 ? 1 : 0)); tot += p.length - 1; n++; } t[junction] = tot / n; } return t; };
+  const e3 = extra(3), e6 = extra(6);
+  // the gain: the wait at the line, with lights, in a busy city (three seeds pooled)
+  const waits = (junction) => { let w = 0, p = 0, tw = 0, tp = 0; for (const seed of [5, 6, 7]) { const X = D.makeCity({ dim: 3, K: 3, mode: 'signals', junction, seed }); X.demand = 0.3 * X.cars.length; for (let i = 0; i < 10 * 300; i++) D.step(X, 0.2); w += X.stats.nodeWait; p += X.stats.nodePass; tw += X.stats.thruWait; tp += X.stats.thruPass; } return { w: w / p, thru: tp ? tw / tp : 0 }; };
+  const w6 = waits('six'), w4 = waits('four');
+  // and it stays safe
+  const X = D.makeCity({ dim: 3, n: 5, mode: 'reserve', demand: 3000, seed: 9, junction: 'four' }); let overlap = 0;
+  for (let i = 0; i < 5 * 300; i++) { D.step(X, 0.2); for (const lane of X.lanes) { const cs = lane.cars.filter((c) => c.s >= 0).sort((a, b) => b.s - a.s); for (let k = 1; k < cs.length; k++) if (cs[k - 1].s - cs[k].s < D.IDM.L - 0.05) overlap++; } }
+  ok(conn && broken === 0 && uturns === 0 && routes > 300 && phases && e3.four - e3.six > 1 && e3.four - e3.six < 3 && e6.four - e6.six > 1 && e6.four - e6.six < 3 && w4.w < 0.75 * w6.w && w4.thru < 1 && overlap === 0 && X.stats.trips > 100,
+    `four-way junctions (one axis passes straight through, by (i + j + k) mod 3): every arrival reaches everywhere (two-way streets, 4 to 8 lanes across; one-way streets keep six-way), ${routes} routes keep the rules with no U-turns, two phases instead of three; the wait at a light drops from ${w6.w.toFixed(1)} s to ${w4.w.toFixed(1)} s (through traffic ${w4.thru.toFixed(1)} s), and a trip from space to space grows by ${(e3.four - e3.six).toFixed(1)} blocks at 3 a side and ${(e6.four - e6.six).toFixed(1)} at 6: a fixed cost, so the bigger the city the better four-way does; safe (${X.stats.trips} trips, no overlaps)`);
 }
 console.log(`${fails ? '✗' : '✓'} dice: ${passes} passed, ${fails} failed`);
 if (fails) process.exit(1);

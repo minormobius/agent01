@@ -10,8 +10,8 @@ const $ = (id) => document.getElementById(id);
 const view = $('view'), over = $('over'), ox = over.getContext('2d'), xs = $('xs'), xx = xs.getContext('2d');
 const hex = (h, a = 1) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255, a]; };
 const GOLD = '#ffd27a', ICE = '#6fe0ff', GREEN = '#3ee08f', RED = '#ff4a3a', PARK = '#6c7280';
-const C_BLOCK = hex('#3c4250', 0.42), C_SOLID = hex('#4a5162'), C_PARK = hex(PARK), C_GREEN = hex(GREEN), C_RED = hex(RED, 0.8), C_ICE = hex(ICE, 0.35), C_GOLD = hex(GOLD);
-const S = { dim: 3, K: 2, mode: 'signals', n: 4, B: 60, rate: 0.5, green: 18, webster: false, plan: true, speed: 4, paused: false, seed: 1,
+const C_BLOCK = hex('#3c4250', 0.42), C_SOLID = hex('#4a5162'), C_PARK = hex(PARK), C_GREEN = hex(GREEN), C_RED = hex(RED, 0.8), C_ICE = hex(ICE, 0.35), C_GOLD = hex(GOLD), C_THRU = hex('#e8e2d4');
+const S = { junction: 'six', dim: 3, K: 2, mode: 'signals', n: 4, B: 60, rate: 0.5, green: 18, webster: false, plan: true, speed: 4, paused: false, seed: 1,
   sel: null, secMode: 'off', secAxis: 2, secSign: 1, secAt: 0, thick: 14, measuring: false, meas: [], acc: 0, last: 0, rate10: 0, C: null };
 const cam = M.camera();
 let glider = null, W = 0, H = 0, DPR = 1;
@@ -49,7 +49,7 @@ function cart(dims) { let out = [[]]; for (const d of dims) out = out.flatMap((p
 // ---- building ---------------------------------------------------------------------------------------------------------
 let blockIdx = [], pickStatic = [];
 function build(keepView = false) {
-  S.C = D.makeCity({ dim: S.dim, K: S.K, B: S.B, n: S.n, mode: S.mode, green: S.green, webster: S.webster, plan: S.plan, seed: S.seed });
+  S.C = D.makeCity({ dim: S.dim, K: S.K, B: S.B, n: S.n, mode: S.mode, green: S.green, webster: S.webster, plan: S.plan, seed: S.seed, junction: S.junction });
   S.C.demand = S.rate * S.C.cars.length;
   blockIdx = cart(Array(S.dim).fill(S.K));
   pickStatic = [
@@ -65,7 +65,7 @@ function build(keepView = false) {
 function cityNote() {
   const C = S.C, cs = C.cs, lanesWay = cs.travel / (cs.travel > 1 ? 2 : 1);
   $('cityNote').textContent = S.dim === 3
-    ? `Tubes ${C.W} m square: ${cs.n} × ${cs.n} cells, ${cs.park} parking rows round ${cs.travel} lane${cs.travel > 1 ? 's' : ''} (${cs.travel > 1 ? `${lanesWay} each way` : 'one way'}). ${C.K ** 3} dice, ${C.nodes.length} junctions of up to six roads, ${C.links.length} blocks of street, ${C.cars.length.toLocaleString()} cars.`
+    ? `Tubes ${C.W} m square: ${cs.n} × ${cs.n} cells, ${cs.park} parking rows round ${cs.travel} lane${cs.travel > 1 ? 's' : ''} (${cs.travel > 1 ? `${lanesWay} each way` : 'one way'}). ${C.K ** 3} dice, ${C.nodes.length} junctions ${C.four ? `(${C.nodes.filter((x) => D.throughAxis(C, x) >= 0).length} four-way, the rest on the edge)` : S.junction === 'four' ? 'of up to six roads (four-way needs two-way streets: 4 lanes across or more)' : 'of up to six roads'}, ${C.links.length} blocks of street, ${C.cars.length.toLocaleString()} cars.`
     : `Streets ${C.W} m wide: ${cs.n} cells across, ${cs.park} parking rows beside ${cs.travel} lane${cs.travel > 1 ? 's' : ''}. ${C.K ** 2} blocks, ${C.nodes.length} junctions of up to four roads, ${C.links.length} blocks of street, ${C.cars.length.toLocaleString()} cars.`;
 }
 function home(animate = true) {
@@ -79,8 +79,8 @@ const ext = () => { const [lo, hi] = cityBox(); return M.len(M.sub(hi, lo)) / 2;
 
 // ---- controls ---------------------------------------------------------------------------------------------------------
 const seg = (ids, on) => ids.forEach((id) => $(id).classList.toggle('on', id === on));
-$('d3B').onclick = () => { S.dim = 3; seg(['d3B', 'd2B'], 'd3B'); $('ax2').hidden = false; build(); };
-$('d2B').onclick = () => { S.dim = 2; seg(['d3B', 'd2B'], 'd2B'); $('ax2').hidden = true; if (S.secAxis === 2) setAxis(1, false); build(); };
+$('d3B').onclick = () => { S.dim = 3; seg(['d3B', 'd2B'], 'd3B'); $('ax2').hidden = false; $('jRow').hidden = false; build(); };
+$('d2B').onclick = () => { S.dim = 2; seg(['d3B', 'd2B'], 'd2B'); $('ax2').hidden = true; $('jRow').hidden = true; if (S.secAxis === 2) setAxis(1, false); build(); };
 $('sigB').onclick = () => { S.mode = 'signals'; seg(['sigB', 'resB'], 'sigB'); S.C.mode = 'signals'; };
 $('resB').onclick = () => { S.mode = 'reserve'; seg(['sigB', 'resB'], 'resB'); S.C.mode = 'reserve'; };
 for (const [id, v] of [['x1B', 1], ['x4B', 4], ['x16B', 16]]) $(id).onclick = () => { S.speed = v; seg(['x1B', 'x4B', 'x16B'], id); };
@@ -89,8 +89,10 @@ $('kR').oninput = () => { S.K = +$('kR').value; $('kV').textContent = S.K; build
 $('nR').oninput = () => { S.n = +$('nR').value; $('nV').textContent = S.n; build(true); };
 $('bR').oninput = () => { S.B = +$('bR').value; $('bV').textContent = `${S.B} m`; build(); };
 $('rR').oninput = () => { S.rate = +$('rR').value; $('rV').textContent = `${S.rate} /car/h`; S.C.demand = S.rate * S.C.cars.length; };
-$('gR').oninput = () => { S.green = +$('gR').value; $('gV').textContent = `${S.green} s`; S.C.green = S.green; if (!S.webster) S.C.signals.cycleGreen = Array(S.dim).fill(S.green); };
-$('webB').onclick = () => { S.webster = !S.webster; $('webB').classList.toggle('on', S.webster); S.C.webster = S.webster; if (!S.webster) S.C.signals.cycleGreen = Array(S.dim).fill(S.green); };
+$('gR').oninput = () => { S.green = +$('gR').value; $('gV').textContent = `${S.green} s`; S.C.green = S.green; if (!S.webster) { S.C.signals.cycleGreen = Array(S.dim).fill(S.green); delete S.C.signals.pairGreens; } };
+$('webB').onclick = () => { S.webster = !S.webster; $('webB').classList.toggle('on', S.webster); S.C.webster = S.webster; if (!S.webster) { S.C.signals.cycleGreen = Array(S.dim).fill(S.green); delete S.C.signals.pairGreens; } };
+$('j6').onclick = () => { S.junction = 'six'; seg(['j6', 'j4'], 'j6'); build(true); };
+$('j4').onclick = () => { S.junction = 'four'; seg(['j6', 'j4'], 'j4'); build(true); };
 $('planB').onclick = () => { S.plan = !S.plan; $('planB').classList.toggle('on', S.plan); build(true); };
 $('restartB').onclick = () => { S.seed++; build(true); };
 $('nextB').onclick = () => { const n = S.C.links.length, r = S.sel?.kind === 'link' ? S.sel.ref : -1; select({ kind: 'link', ref: (r + 1) % n }); };
@@ -261,10 +263,11 @@ function drawCity() {
   L.cars.set(cl.data, cl.n);
   // junctions: the green axis, or the voxels booked now
   const sg = lists.signals, vx = lists.voxels; sg.clear(); vx.clear();
-  const g = D.greenAxis(C);
   for (const nd of C.nodes) {
-    const [lo, hi] = nodeBox(nd), c = centre([lo, hi]);
-    if (C.mode === 'signals') for (let ax = 0; ax < C.dim; ax++) { const d = [0, 0, 0]; d[ax] = C.W * 0.62; sg.beam(M.sub(c, d), M.add(c, d), ax === g ? 0.9 : 0.4, ax === g ? C_GREEN : C_RED); }
+    const [lo, hi] = nodeBox(nd), c = centre([lo, hi]), ex = D.throughAxis(C, nd);
+    // a four-way junction's through axis: a thin pale bar, no light
+    if (ex >= 0) { const d = [0, 0, 0]; d[ex] = C.W * 0.62; sg.beam(M.sub(c, d), M.add(c, d), 0.3, C_THRU); }
+    if (C.mode === 'signals') { const g = D.signalAt(C, nd).axis; for (const ax of D.phaseAxes(C, nd)) { const d = [0, 0, 0]; d[ax] = C.W * 0.62; sg.beam(M.sub(c, d), M.add(c, d), ax === g ? 0.9 : 0.4, ax === g ? C_GREEN : C_RED); } }
     else for (const [v, list] of nd.res) if (list.some((r) => r[0] <= C.t && r[1] >= C.t)) {
       const q = []; let x = v; for (let k = C.dim - 1; k >= 0; k--) { q[k] = x % C.n; x = Math.floor(x / C.n); }
       const pc = pad3(q.map((t, k) => nd.lo[k] + (t + 0.5) * PITCH), 0.8); vx.cbox(pc[0], pc[1], pc[2], PITCH * 0.42, PITCH * 0.42, S.dim === 3 ? PITCH * 0.42 : 0.4, C_ICE);
@@ -320,7 +323,9 @@ function drawCard() {
   if (s.kind === 'node') {
     const nd = C.nodes[s.ref], roads = C.links.filter((Lk) => Lk.from === nd.id || Lk.to === nd.id).length, now = [...nd.res.values()].filter((l) => l.some((r) => r[0] <= C.t && r[1] >= C.t)).length;
     $('xsT').textContent = `JUNCTION ${nd.idx.join(', ')}`;
-    $('xsNote').textContent = `${roads} roads meet here. ${C.mode === 'signals' ? `Green now along ${AX[D.greenAxis(C)]}, ${D.greenLeft(C).toFixed(0)} s left.` : `${now} of its ${C.n ** C.dim} voxels booked right now.`} Double-tap to turn about it; measure from it with M.`;
+    const ex = D.throughAxis(C, nd), sg = D.signalAt(C, nd), pair = D.phaseAxes(C, nd);
+    const kind = ex >= 0 ? `A four-way junction: it joins ${AX[pair[0]]} and ${AX[pair[1]]}, and ${AX[ex]} passes straight through. ` : C.four ? 'On the city’s edge, so it joins all its roads. ' : '';
+    $('xsNote').textContent = `${roads} roads meet here. ${kind}${C.mode === 'signals' ? (sg.axis >= 0 ? `Green now along ${AX[sg.axis]}, ${sg.left.toFixed(0)} s left` : 'All red between phases') + ` (${sg.axes.length} phases).` : `${now} of its ${C.n ** C.dim} voxels booked right now.`} Double-tap to turn about it; measure from it with M.`;
     return;
   }
   if (s.kind === 'block') { $('xsT').textContent = `${S.dim === 3 ? 'DIE' : 'BLOCK'} ${s.idx.join(', ')}`; $('xsNote').textContent = `A ${C.B} m ${S.dim === 3 ? 'cube' : 'square'} of buildings, with ${S.dim === 3 ? 6 : 4} streets round it.`; return; }
@@ -358,7 +363,7 @@ function drawXS(Lk) {
 // ---- facts ------------------------------------------------------------------------------------------------------------
 function facts() {
   const C = S.C, s = D.summary(C), mm = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
-  const sig = C.mode === 'signals' ? (() => { const g = C.signals.cycleGreen, cyc = g.reduce((a, b) => a + b, 0) + C.lost * C.dim; return `${C.dim} phases, ${cyc.toFixed(0)} s cycle (${g.map((x) => x.toFixed(0)).join(' / ')} s green)`; })() : 'none: cars book the junction’s voxels';
+  const sig = C.mode === 'signals' ? (() => { const nd = C.nodes.find((x) => D.throughAxis(C, x) >= 0) || C.nodes[0], sg = D.signalAt(C, nd); return `${sg.axes.length} phases, ${sg.cycle.toFixed(0)} s cycle (${sg.greens.map((x) => x.toFixed(0)).join(' / ')} s green)${C.four ? '; the through axis has none' : ''}`; })() : 'none: cars book the junction’s voxels';
   const behind = !S.paused && S.rate10 < S.speed * 0.9;
   const rows = [
     ['time', `${mm(s.t)}${S.paused ? ' (paused)' : behind ? ` (×${S.rate10.toFixed(1)}: as fast as this machine goes)` : ''}`], ['moving', `${s.moving.toLocaleString()} cars`], ['parked', `${s.parked.toLocaleString()} of ${s.slots.toLocaleString()} spaces`],
@@ -374,7 +379,7 @@ $('battleB').onclick = async () => {
   const btn = $('battleB'); if (btn.disabled) return; btn.disabled = true; btn.textContent = 'running…';
   const cols = [];
   for (const dim of [2, 3]) for (const mode of ['signals', 'reserve']) {
-    const C = D.makeCity({ dim, K: S.K, B: S.B, n: S.n, mode, green: S.green, webster: S.webster, plan: S.plan, seed: 7 }); C.demand = S.rate * C.cars.length;
+    const C = D.makeCity({ dim, K: S.K, B: S.B, n: S.n, mode, green: S.green, webster: S.webster, plan: S.plan, seed: 7, junction: S.junction }); C.demand = S.rate * C.cars.length;
     let st = 0, dr = 0, t0 = performance.now();
     for (let i = 0; i < 15 * 300; i++) {
       D.step(C, 0.2); if (i > 1500) for (const c of C.active) if (c.state === 'drive' && !c.parking) { dr++; if (c.v < 0.5) st++; }

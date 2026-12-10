@@ -39,10 +39,11 @@ export function idmEquilibrium(gap) {
 
 /** Build a city. dim 2 or 3; K blocks a side (2: four squares or eight dice); B the block's side (m); n lane cells
  *  across a road (its width n·PITCH); mode 'signals' or 'reserve'; plan: in 3D, through cars keep to the free plan. */
-export function makeCity({ dim = 3, K = 2, B = 60, n = 4, mode = 'signals', green = 18, lost = 4, webster = false, plan = true, demand = 1200, fill = 0.5, seed = 1 } = {}) {
+export function makeCity({ dim = 3, K = 2, B = 60, n = 4, mode = 'signals', green = 18, lost = 4, webster = false, plan = true, demand = 1200, fill = 0.5, seed = 1, junction = 'six' } = {}) {
   const W = n * PITCH, P = B + W, rnd = rng(seed);
   const cs = crossSection(n, dim), m = n - 2;
-  const C = { dim, K, B, n, W, P, mode, green, lost, webster, plan, demand, rnd, t: 0, cars: [], active: new Set(), nodes: [], links: [], lanes: [], nextId: 1, stats: newStats() };
+  const C = { dim, K, B, n, W, P, mode, green, lost, webster, plan, demand, rnd, junction, four: junction === 'four' && dim === 3 && n >= 4,   // one-way streets (n = 3) with through axes strand some arrivals: four-way needs two-way streets
+    t: 0, cars: [], active: new Set(), nodes: [], links: [], lanes: [], nextId: 1, stats: newStats() };
   // nodes: every crossing of grid lines, K + 1 a side
   const idxs = cart(Array(dim).fill(K + 1));
   for (const idx of idxs) C.nodes.push({ id: C.nodes.length, idx, lo: idx.map((i) => i * P), res: new Map(), queue: 0 });
@@ -87,7 +88,7 @@ export function oneWayDir(dim, K, ax, idx) {
   if (ax === 1) return side(idx[0], -1);
   return (idx[0] + idx[1]) % 2 ? -1 : 1;
 }
-function newStats() { return { trips: 0, tripTime: 0, tripDist: 0, stops: 0, nodeWait: 0, nodePass: 0, conflictsDenied: 0, arrivals: new Map(), log: [] }; }
+function newStats() { return { thruPass: 0, thruWait: 0, trips: 0, tripTime: 0, tripDist: 0, stops: 0, nodeWait: 0, nodePass: 0, conflictsDenied: 0, arrivals: new Map(), log: [] }; }
 function cart(dims) { let out = [[]]; for (const d of dims) out = out.flatMap((p) => Array.from({ length: d }, (_, i) => [...p, i])); return out; }
 
 /** The roles of a road's cells on axis ax: 0 parks; ±1 travel direction; 2 a single core lane (one-way, by line).
@@ -172,19 +173,20 @@ function planHits(C, path, a, b) {
 // ---- signals --------------------------------------------------------------------------------------------------------
 
 /** Which axis has green now (or −1 in the all-red between phases). */
-export function greenAxis(C) {
-  if (C.mode !== 'signals') return null;
-  const g = C.signals.cycleGreen, Lp = C.lost / 1;
-  let t = C.t % (g.reduce((s, x) => s + x, 0) + Lp * C.dim);
-  for (let ax = 0; ax < C.dim; ax++) { if (t < g[ax]) return ax; t -= g[ax]; if (t < Lp) return -1; t -= Lp; }
-  return -1;
+/** The axes that take turns on a node's lights: all of them, or at a four-way junction its two turning axes (the
+ *  through axis isn't signalled: it goes whenever its path through the box is free). */
+export function phaseAxes(C, nd) { const ex = nd ? throughAxis(C, nd) : -1; return [0, 1, 2].slice(0, C.dim).filter((a) => a !== ex); }
+function greensAt(C, nd) { const A = phaseAxes(C, nd); return C.four && C.signals.pairGreens ? C.signals.pairGreens[throughAxis(C, nd)] : A.map((a) => C.signals.cycleGreen[a]); }
+/** A node's lights now: the green axis (−1 between phases), seconds of green left, the cycle and its phases. All
+ *  junctions start their cycles together. */
+export function signalAt(C, nd = C.nodes[0]) {
+  const A = phaseAxes(C, nd), g = greensAt(C, nd), cycle = g.reduce((s, x) => s + x, 0) + C.lost * A.length;
+  let t = C.t % cycle;
+  for (let i = 0; i < A.length; i++) { if (t < g[i]) return { axis: A[i], left: g[i] - t, cycle, axes: A, greens: g }; t -= g[i]; if (t < C.lost) return { axis: -1, left: 0, cycle, axes: A, greens: g }; t -= C.lost; }
+  return { axis: -1, left: 0, cycle, axes: A, greens: g };
 }
-export function greenLeft(C) {
-  const g = C.signals.cycleGreen, Lp = C.lost;
-  let t = C.t % (g.reduce((s, x) => s + x, 0) + Lp * C.dim);
-  for (let ax = 0; ax < C.dim; ax++) { if (t < g[ax]) return g[ax] - t; t -= g[ax] + Lp; }
-  return 0;
-}
+export function greenAxis(C, nd) { return C.mode !== 'signals' ? null : signalAt(C, nd).axis; }
+export function greenLeft(C, nd) { return signalAt(C, nd).left; }
 /** Webster's optimal cycle from flow ratios y (per phase, the critical lane's flow over saturation flow) and the lost
  *  time per cycle Ltot: C0 = (1.5 Ltot + 5)/(1 − Y), greens split in proportion to y. */
 export function webster(y, Ltot) {
@@ -215,47 +217,83 @@ function prune(C) { for (const nd of C.nodes) for (const [k, list] of nd.res) { 
 
 // ---- routes and trips -----------------------------------------------------------------------------------------------
 
-/** Routes: fewest blocks, then fewest turns (as drivers choose), random among what is left. A state is (node, the
- *  axis the car arrived on; -1 for none). For each destination, `distTo` keeps the cost from every state to it, found
- *  once by Dijkstra on the reversed graph (a block costs 1000, a turn 1); a car then takes any next node that keeps to
- *  the least cost. One table per destination, so a decision is a few lookups instead of a search. */
-const BLOCK = 1000, INF = 0x3fffffff;
+/** Routes: fewest blocks, then fewest turns (as drivers choose), random among what is left; never a U-turn, and at a
+ *  four-way junction only the moves it allows (`canMove`). A state is (node, the way the car arrived: a direction code
+ *  2·axis + (1 if +), or none). For each destination node, `distTo` keeps the cost from every state to arriving there,
+ *  found once by Dijkstra on the reversed graph (a block costs 1000, a turn 1); a car then takes any next node that
+ *  keeps to the least cost. One table per destination, so a decision is a few lookups instead of a search. */
+const BLOCK = 1000, INF = 0x3fffffff, ST = 7;     // ST states a node: none, then the six direction codes
 function heapPush(h, c, s) { h.push([c, s]); let i = h.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (h[p][0] <= h[i][0]) break; [h[p], h[i]] = [h[i], h[p]]; i = p; } }
 function heapPop(h) { const top = h[0], last = h.pop(); if (h.length) { h[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < h.length && h[l][0] < h[m][0]) m = l; if (r < h.length && h[r][0] < h[m][0]) m = r; if (m === i) break; [h[m], h[i]] = [h[i], h[m]]; i = m; } } return top; }
-function edgeAxis(C, u, w) { return C.nodes[u].idx.findIndex((v, k) => v !== C.nodes[w].idx[k]); }
+/** The direction code of the move u → w between neighbouring nodes. */
+export function edgeCode(C, u, w) { const a = C.nodes[u].idx, b = C.nodes[w].idx; for (let k = 0; k < a.length; k++) if (a[k] !== b[k]) return 2 * k + (b[k] > a[k] ? 1 : 0); return -1; }
+function out(C, u) { if (!C.outs) { nextNodes(C, 0); C.outs = new Map([...C.adj].map(([v, ws]) => [v, ws.map((w) => [w, edgeCode(C, v, w)])])); } return C.outs.get(u); }
+/** At a four-way junction (3D, `junction: 'four'`), the axis that passes straight through: (i + j + k) mod 3, so along
+ *  any line two junctions in three let it turn. On the city's edge, where that street ends, the junction joins all
+ *  its roads (−1): a street that only passed through could be neither reached nor left there. */
+export function throughAxis(C, nd) {
+  if (!C.four) return -1;
+  const ex = nd.idx.reduce((s, v) => s + v, 0) % 3;
+  return nd.idx[ex] > 0 && nd.idx[ex] < C.K ? ex : -1;
+}
+/** May a car that arrived at node u by code hu (−1: none) leave by code hw? No U-turns. At a four-way junction the
+ *  through axis goes straight on, and nothing turns onto it. */
+export function canMove(C, u, hu, hw) {
+  if (hu < 0) return true;
+  if (hw === (hu ^ 1)) return false;
+  const ex = throughAxis(C, C.nodes[u]); if (ex < 0) return true;
+  if (hu >> 1 === ex) return hw === hu;
+  return hw >> 1 !== ex;
+}
+const turnCost = (hu, hw) => (hu >= 0 && hu >> 1 !== hw >> 1 ? 1 : 0);
 function distTo(C, b) {
   C.dist ??= new Map();
   let D = C.dist.get(b); if (D) return D;
-  nextNodes(C, b);
-  if (!C.radj) { C.radj = new Map(C.nodes.map((nd) => [nd.id, []])); for (const [u, ws] of C.adj) for (const w of ws) C.radj.get(w).push(u); }
-  const S = C.nodes.length * 4; D = new Int32Array(S).fill(INF);
+  if (!C.rout) { C.rout = new Map(C.nodes.map((nd) => [nd.id, []])); for (const nd of C.nodes) for (const [w, c] of out(C, nd.id)) C.rout.get(w).push([nd.id, c]); }
+  D = new Int32Array(C.nodes.length * ST).fill(INF);
   const h = [];
-  for (let k = 0; k < 4; k++) { D[b * 4 + k] = 0; heapPush(h, 0, b * 4 + k); }
+  for (let k = 0; k < ST; k++) { D[b * ST + k] = 0; heapPush(h, 0, b * ST + k); }
   while (h.length) {
     const [c, st] = heapPop(h); if (c > D[st]) continue;
-    const w = st >> 2, hw = (st & 3) - 1; if (hw < 0 && w !== b) continue; // nothing arrives "on no axis" but the start
-    for (const u of C.radj.get(w)) {
-      if (edgeAxis(C, u, w) !== hw && w !== b) continue;            // (u, h) → w arrives on edgeAxis(u, w)
-      for (let hk = 0; hk < 4; hk++) { const hu = hk - 1, cu = c + BLOCK + (hu >= 0 && hu !== edgeAxis(C, u, w) ? 1 : 0), su = u * 4 + hk;
-        if (u === b) continue;
-        if (cu < D[su]) { D[su] = cu; heapPush(h, cu, su); } }
+    const w = Math.floor(st / ST), hw = (st % ST) - 1; if (hw < 0) continue;     // nothing arrives "no way"
+    for (const [u, code] of C.rout.get(w)) {
+      if (code !== hw) continue;                                                  // (u, hu) → w arrives by code(u→w)
+      for (let hk = 0; hk < ST; hk++) {
+        const hu = hk - 1, su = u * ST + hk; if (u === b || !canMove(C, u, hu, hw)) continue;
+        const cu = c + BLOCK + turnCost(hu, hw); if (cu < D[su]) { D[su] = cu; heapPush(h, cu, su); }
+      }
     }
   }
   C.dist.set(b, D); return D;
 }
-/** The next node on a least-cost route from a (arrived on axis `heading`) to b, or null when b can't be reached. */
+/** The next node on a least-cost route from a (arrived by code `heading`) to b, or null when b can't be reached. */
 function nextHop(C, a, b, heading = -1, rnd = C.rnd) {
   if (a === b) return b;
-  const D = distTo(C, b), here = D[a * 4 + heading + 1]; if (here >= INF) return null;
+  const D = distTo(C, b), here = D[a * ST + heading + 1]; if (here >= INF) return null;
   const opts = [];
-  for (const w of nextNodes(C, a)) { const hw = edgeAxis(C, a, w), c = BLOCK + (heading >= 0 && hw !== heading ? 1 : 0) + (w === b ? 0 : D[w * 4 + hw + 1]); if (c === here) opts.push(w); }
+  for (const [w, hw] of out(C, a)) { if (!canMove(C, a, heading, hw)) continue; if (BLOCK + turnCost(heading, hw) + D[w * ST + hw + 1] === here) opts.push(w); }
   return opts.length ? opts[Math.floor(rnd() * opts.length)] : null;
+}
+/** The exact way from node a (arrived by code ha) to node b, arriving by a way that can turn onto code `goal`: the
+ *  nodes from a to b inclusive, or null. A small search over (node, arrival) states, used for the last few blocks,
+ *  where the destination tables (which accept any arrival) would bring a car to the right node the wrong way. */
+export function exactPath(C, a, ha, b, goal) {
+  if (a === b && canMove(C, a, ha, goal)) return [a];
+  const s0 = a * ST + ha + 1, best = new Map([[s0, 0]]), prev = new Map(), h = [[0, s0]];
+  for (let pops = 0; h.length && pops < 50000; pops++) {
+    const [c, st] = heapPop(h); if (c > best.get(st)) continue;
+    const u = Math.floor(st / ST), hu = (st % ST) - 1;
+    if (u === b && st !== s0 && canMove(C, b, hu, goal)) { const path = [u]; let x = st; while (prev.has(x)) { x = prev.get(x); path.unshift(Math.floor(x / ST)); } return path; }
+    for (const [w, hw] of out(C, u)) { if (!canMove(C, u, hu, hw)) continue; const sw = w * ST + hw + 1, cw = c + BLOCK + turnCost(hu, hw);
+      if (!best.has(sw) || cw < best.get(sw)) { best.set(sw, cw); prev.set(sw, st); heapPush(h, cw, sw); } }
+  }
+  return null;
 }
 /** A least-cost route from node a to node b as a list of node ids (ties broken the first way, so it leaves the
  *  simulation's random numbers alone), or null. For measuring. */
 export function routeOf(C, a, b) {
   const path = [a]; let u = a, h = -1;
-  while (u !== b) { const w = nextHop(C, u, b, h, () => 0); if (w === null || path.length > C.nodes.length * 4) return null; h = edgeAxis(C, u, w); path.push(w); u = w; }
+  while (u !== b) { const w = nextHop(C, u, b, h, () => 0); if (w === null || path.length > C.nodes.length * 4) return null; h = edgeCode(C, u, w); path.push(w); u = w; }
   return path;
 }
 function nextNodes(C, u) {
@@ -265,7 +303,11 @@ function nextNodes(C, u) {
   }
   return C.adj.get(u);
 }
-export function stronglyConnected(C) { return C.nodes.every((b) => { const D = distTo(C, b.id); return C.nodes.every((a) => a === b || D[a.id * 4] < INF); }); }
+/** Every node reachable from every node, and from every way of arriving at it (a four-way rule could strand one). */
+export function stronglyConnected(C) {
+  const arrive = C.nodes.map(() => new Set([-1])); for (const nd of C.nodes) for (const [w, c] of out(C, nd.id)) arrive[w].add(c);
+  return C.nodes.every((b) => { const D = distTo(C, b.id); return C.nodes.every((a) => a === b || [...arrive[a.id]].every((h) => D[a.id * ST + h + 1] < INF)); });
+}
 
 /** Start a trip: a parked car leaves for a free slot elsewhere. Returns the car or null. */
 function startTrip(C) {
@@ -273,7 +315,7 @@ function startTrip(C) {
   for (let k = 0; k < 24 && !car; k++) { const c = C.cars[Math.floor(C.rnd() * C.cars.length)]; if (c.state === 'parked') car = c; }
   if (!car) { const parked = C.cars.filter((c) => c.state === 'parked'); if (!parked.length) return null; car = parked[Math.floor(C.rnd() * parked.length)]; }
   const dest = pickSlot(C, car.link); if (!dest) return null;
-  car.dest = dest; car.state = 'leaving'; C.active.add(car); car.since = C.t; car.tripStart = C.t; car.dist = 0;
+  car.dest = dest; car.state = 'leaving'; car.path = null; C.active.add(car); car.since = C.t; car.tripStart = C.t; car.dist = 0;
   return car;
 }
 function pickSlot(C, avoidLink) {
@@ -327,6 +369,7 @@ function retime(C) {
   const sat = 1 / (IDM.T + (IDM.L + IDM.s0) / IDM.v0) * 0.9, y = Array(C.dim).fill(0);
   for (const a of C.stats.arrivals.values()) y[a.axis] = Math.max(y[a.axis], a.n / 300 / sat);
   const w = webster(y, C.lost * C.dim); C.signals.cycleGreen = w.greens; C.signals.C0 = w.C0;
+  if (C.four) C.signals.pairGreens = [0, 1, 2].map((ex) => webster([0, 1, 2].filter((a) => a !== ex).map((a) => y[a]), C.lost * 2).greens);
   C.stats.arrivals = new Map();
 }
 function countArrival(C, car, lane) {
@@ -364,10 +407,18 @@ function planNext(C, car) {
   }
   // route to the node at the start of the destination lane's direction
   const dl = C.lanes[car.dest.lane], DL = C.links[dl.link], entry = dl.dir > 0 ? DL.from : DL.to, beyond = dl.dir > 0 ? DL.to : DL.from;
-  let after = ahead === entry ? beyond : nextHop(C, ahead, entry, L.axis);
+  const hcode = 2 * L.axis + (lane.dir > 0 ? 1 : 0), goal = 2 * DL.axis + (dl.dir > 0 ? 1 : 0);
+  // far off, the destination's table; within a few blocks, the exact way in, kept on the car (`car.path`: the nodes
+  // still to reach, from `ahead` to `entry`)
+  if (!(car.path && car.path[0] === ahead && car.path[car.path.length - 1] === entry)) {
+    car.path = null;
+    const left = ahead === entry ? 0 : distTo(C, entry)[ahead * ST + hcode + 1];
+    if (left <= 3 * BLOCK + 3) car.path = exactPath(C, ahead, hcode, entry, goal);
+  }
+  let after;
+  if (car.path) { after = car.path.length > 1 ? car.path[1] : beyond; car.path = car.path.slice(1); if (!car.path.length) car.path = null; }
+  else after = nextHop(C, ahead, entry, hcode);
   if (after === null) { car.next = null; return; }
-  const back = lane.dir > 0 ? L.from : L.to;
-  if (after === back) { const opts = nextNodes(C, ahead).filter((w) => w !== back); if (!opts.length) { car.next = null; return; } after = opts[Math.floor(C.rnd() * opts.length)]; }
   const out = C.linkFrom.get(`${ahead}>${after}`);
   if (!out || !Object.values(out.link.lanes).some((l) => l.dir === out.dir)) { car.next = null; return; }
   car.next = { node: ahead, link: out.link.id, dir: out.dir };
@@ -418,7 +469,7 @@ function accel(C, car, lane, lead) {
   if (car.granted) return 0;                  // hold speed to the line: the reservation assumes it
   return idm(car.v, gap, dv, v0);
 }
-function replan(C, car) { const nd = pickSlot(C, -1); if (nd) { const d = car.dest, sl = C.links[d.link].slots[d.slot[0]]; if (sl.spots[d.slot[1]] === 'held') sl.spots[d.slot[1]] = null; car.dest = nd; } planNext(C, car); }
+function replan(C, car) { const nd = pickSlot(C, -1); if (nd) { const d = car.dest, sl = C.links[d.link].slots[d.slot[0]]; if (sl.spots[d.slot[1]] === 'held') sl.spots[d.slot[1]] = null; car.dest = nd; car.path = null; } planNext(C, car); }
 
 function tryEnter(C, car, lane) {
   if (!car.next) { replan(C, car); if (!car.next) return; }
@@ -428,7 +479,9 @@ function tryEnter(C, car, lane) {
   const ex = bestExit(C, L.axis, lane.dir, lane.cell, out.axis, car.next.dir, out); if (!ex) return;
   const path = ex.path, tPass = ((path.length + 1) * PITCH + IDM.L) / v;
   if (!car.counted) { countArrival(C, car, lane); car.counted = true; car.arrive = C.t; }
-  if (C.mode === 'signals') { const g = greenAxis(C); if (g !== L.axis || greenLeft(C) < t0 - C.t) return; }   // enter on green (amber rule); the all-red and the reservations clear the box
+  // enter on green (amber rule); the all-red and the reservations clear the box. A four-way junction's through axis
+  // has no light: its cars go whenever their voxels are free.
+  if (C.mode === 'signals' && L.axis !== throughAxis(C, node)) { const sg = signalAt(C, node); if (sg.axis !== L.axis || sg.left < t0 - C.t) return; }
   // room to leave: the exit lane's last car must be clear of the box
   const outLane = out.lanes[ex.ce], last = outLane.cars.reduce((m, o) => (!m || o.s < m.s ? o : m), null);
   if (last && last.s < IDM.L + IDM.s0 + 2) return;
@@ -437,6 +490,7 @@ function tryEnter(C, car, lane) {
   car.granted = { node: node.id, path, v, t0, out: outLane.id };
   car.v = v;                                   // it holds this speed to the line and through the box
   C.stats.nodePass++; C.stats.nodeWait += C.t - car.arrive;
+  if (L.axis === throughAxis(C, node) && out.axis === L.axis) { C.stats.thruPass++; C.stats.thruWait += C.t - car.arrive; }
 }
 function enterNode(C, car, lane) {
   lane.cars.splice(lane.cars.indexOf(car), 1);
