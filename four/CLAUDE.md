@@ -913,6 +913,27 @@ for games, and this is a modelling programme with publications to come. The game
   g ≥ 1.25; s 1.8 4.0 at g ≥ 1.25, 2.5 at g 1.5. Rung 1's list (s 1.5152–1.8 from 2.0 M_Ch at g 1) was in the estimate's
   units and is superseded. Light-ash cores (elements 5–6, s ≥ 1.7–1.8) do light below the limit; what follows (a flash
   at ψ ~ 7–14, then a heavier-ash dwarf, as our ONe cores?) is open.
+  **The ending model, rung 3 (2026-12-10): the remnant and the energy budget.** `fusion/tools/remnant4.mjs <d> out=<f>`
+  (seconds; header states the model) and `merge <ours> <4d>` → **generated** `papers/p2/data/remnant4.json`. Cold
+  catalysed matter: the drop's nuclei with drip and their own volume below, uniform β-matter from the book's MN matter
+  scans above (4D: ρ0 0.1998 fm⁻⁴, E/A −89.8, K ~2900, S(ρ0) 117 MeV, Y_e 0.18 at ρ0; ours 0.19 fm⁻³, K 260, S 43), joined
+  at a declared 0.5 ρ0 (the drop has no pressure balance with the gas there; 4D's uniform pressure turns positive only
+  at 0.67 ρ0, where it joins); Newtonian / pinned hydrostatics by SCF. The crust grows huge, neutron-rich nuclei in 4D
+  (the band A 388 at low density, A 726 Z 223 at 3 × 10⁻⁴ fm⁻⁴, the A 1600 cap by 0.02: a limit of the scan, its energy
+  ~0). **A stable 4D remnant exists** (mass rising with central density from ~0.3 of the estimate; ρc 1.2–1.3 ρ0 at
+  1.4–1.6, radius ~1.5 m at G 10⁻¹⁷; no relativity in the book, so no maximum mass; |W|/m_uc² ≈ 0.15, ours' size).
+  **4D neutron-star matter is far less bound than what it collapses from:** e at ρ0 +5.7 MeV/n against the band's −42
+  (ours +25 against iron's −8.3). **Budget at each world's cold limit (ours as the check, Newtonian, so its numbers are
+  about half the textbook's):** the collapse releases 64 MeV/n ours, 97 in 4D; taking the infalling matter apart costs
+  8.75 / 42.5 MeV/n to nucleons (×7.3 / ×2.3 of the release) and 1.67 / 24.3 to helium-4 (×38 / ×4.0). The inner core
+  M_Ch(Y_e) = m_lim (2Y_e)^((d+1)/(d−1)): ours at Y_e 0.30 0.54 of the estimate (0.52 M☉, the textbook's inner core);
+  the outer core's dissociation takes 4.5–12% of the release ours, **12–36% in 4D** (trapped Y_e 0.41 → 0.18; 25% at
+  0.30, against ours' 8.7%). **Verdict:** the prompt shock fails harder than ours (≈3× the share); whether neutrinos
+  revive it is open (the 4D weak force's neutrino opacity is not computed); energetically an explosion is not excluded
+  (the release is 2.3× even total dissociation). If they fail, the core and its ash go into the remnant and only the
+  envelope returns (the F01 floor: p ~0.002 at s ≤ 1.55, light ash, no band); if they succeed, the inner ejecta
+  recombine to the band at Y_e ~0.4 and shock-heated ash layers burn incompletely to elements ~16–30 (rung 2's stages),
+  the first channel into the empty middle's lower edge.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,
