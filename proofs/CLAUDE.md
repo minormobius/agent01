@@ -84,6 +84,11 @@ Things to know about the build:
   an optional `\}?` in the `\mathbb` pattern ate the brace of an enclosing
   `\overline{…}`, and superscripts must run *after* macros resolve, or
   `2^\infty` becomes `2^(ı)nfty`.
+- **Nested superscripts convert innermost first, in a loop.** A single pass
+  left the outer group of `2^{n/(\log n)^{1/2+o(1)}}` to lose its braces, and
+  378's summary read 2^n/(log n)^…, a far weaker bound than the paper's
+  (fixed 2026-12-10; two other summaries were also wrong). The commit is
+  recorded at `--short=9`, because plain `--short` changes length with the clone.
 - **Titles in CONTENTS.md must not span entries.** A non-greedy match across
   `](preprints` once paired family 338 with the next paper's abstract. The
   title pattern now excludes `]` and newlines.
@@ -110,7 +115,9 @@ touches (heilbronn, erdos, kakeya, borsuk, hadwiger, viazovska, voronoi,
 chair44, grad, …). These are candidates for "2026 update" sections on those
 pages. `conj` marks families that touch an entry in `/conjectures/`. That
 index lists open problems only, so update it only once a result is accepted,
-or mark it as claimed.
+or mark it as claimed. The claims live in `conjectures/claims.js` (see
+`geometry/CLAUDE.md`); its selftest holds each cited paper and Lean flag to
+`data.js`, so rerun it after a rebuild.
 
 ## Honesty rules for every page here
 

@@ -53,7 +53,7 @@
    "engine": "BigInt rationals and 60-digit fixed-point logs: rebuilds the trial numerators (degrees 36/24/13/9), Descartes counts and all 43 root brackets, all 50 certified values and the final bound -2.290939875; rebuilds the 49×48 matrix ℬ from its recipe, matches all 144 mod-101 pivots, and computes the three 48×48 determinants exactly over ℚ.",
    "hook": "a famous constant finally proved irrational",
    "related": [],
-   "conjectures": false,
+   "conjectures": true,
    "page": "catalan/"
   },
   "006": {
@@ -317,7 +317,7 @@
    "engine": null,
    "hook": "Artin's 1927 primitive-root conjecture: infinitely many primes for every base",
    "related": [],
-   "conjectures": false,
+   "conjectures": true,
    "page": null
   },
   "030": {
@@ -928,7 +928,7 @@
    "engine": "Computes the polar polytope (vertex/facet duality) and exact volumes in 2D/3D, checks |K||K°| >= 4^n/n! (symmetric) or the simplex bound with Santalo-point centering for nonsymmetric, and reports equality on Hanner polytopes (square, cross-polytope, cube) and simplices.",
    "hook": "which convex shape is the least round when paired with its dual?",
    "related": [],
-   "conjectures": false,
+   "conjectures": true,
    "page": null
   },
   "088": {
@@ -1802,7 +1802,7 @@
     "guthkatz",
     "szemeredi-trotter"
    ],
-   "conjectures": false,
+   "conjectures": true,
    "page": null
   },
   "168": {
@@ -1870,7 +1870,7 @@
    "engine": "Bitmask N⁺/N⁺⁺ checked against the literal Lean definitions; exhaustive enumeration of all 3^C(n,2) labelled oriented graphs to n = 6 (sink-free counts checked by inclusion–exclusion); Paley tightness; adversarial hill-climb.",
    "hook": "every social network has someone whose friends-of-friends outnumber their friends",
    "related": [],
-   "conjectures": false,
+   "conjectures": true,
    "page": "seymour/"
   },
   "174": {
@@ -2127,7 +2127,7 @@
    "engine": null,
    "hook": "Kaplansky's 1950s zero-divisor conjecture is false",
    "related": [],
-   "conjectures": false,
+   "conjectures": true,
    "page": null
   },
   "197": {
@@ -3321,7 +3321,7 @@
    "engine": null,
    "hook": "a 1900 Hilbert problem variant resolved",
    "related": [],
-   "conjectures": false,
+   "conjectures": true,
    "page": null
   },
   "305": {
@@ -4152,7 +4152,7 @@
    "engine": null,
    "hook": "what does it cost to share one bit among three places?",
    "related": [],
-   "conjectures": false,
+   "conjectures": true,
    "page": null
   },
   "380": {
