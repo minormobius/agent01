@@ -33,10 +33,10 @@ _Regenerated 2026-12-10 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-12-10, 100 members / 307 posts):
+**Neighborhood spark** (bisk 2026-12-10, 100 members / 297 posts):
 - Mood: Fair 🌤 (trust)
-- Distinctive words: llms, idk, pretraining
-- Top post: "genuinely this is going to improve the usability of this website so much" — @hailey.at
+- Distinctive words: llms, claudes, idk
+- Top post: "of all the things that ai has fucked up, "the public credibility of literary awards issued by people who cannot yet spot" — @segyges.bsky.social
 <!-- BRIEF_END -->
 
 ## Step 1 — Load context
