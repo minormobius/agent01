@@ -22,6 +22,11 @@ const ok = (c, m) => { checks++; if (!c) { console.error('FAIL:', m); fails++; }
 const ids = new Set(CONJ.map(c => c.id));
 const fam = new Map(PROOFS.families.map(f => [f.id, f]));
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
+// proofs/data.js is another surface's build. A branch can carry an older one than the claims were
+// mapped against (math's owning branch did), and then the release checks would test the wrong index.
+const releaseMatches = PROOFS.meta.commit === CL.release;
+ok(/^[0-9a-f]{7,}$/.test(CL.release || ''), 'release names the openai/math commit the claims were mapped against');
+if (!releaseMatches) console.log(`note: proofs/data.js is built from openai/math @ ${PROOFS.meta.commit}, the claims from @ ${CL.release}; release cross-checks skipped here`);
 
 ok(ISO.test(CL.asOf) && ISO.test(CL.since) && CL.since < CL.asOf, 'asOf / since are ISO dates in order');
 for (const [k, s] of Object.entries(CL.sources)) ok(s.label && /^https:\/\//.test(s.url) && s.note.length > 40, `source ${k} has label, https url, note`);
@@ -41,6 +46,8 @@ for (const [id, list] of Object.entries(CL.claims)) {
     ok(typeof k.lean === 'boolean', `${tag}: lean is a boolean`);
     ok(Array.isArray(k.papers) && k.papers.length > 0, `${tag}: cites papers`);
     if (k.source === 'openai-math') {
+      ok(/^\d{3}$/.test(k.family) && k.papers.every(p => p.dir), `${tag}: names a family and release dirs`);
+      if (!releaseMatches) continue;
       const f = fam.get(k.family);
       ok(f, `${tag}: family ${k.family} exists in proofs/data.js`);
       if (!f) continue;

@@ -10,6 +10,8 @@
    Shape:
      asOf, since              ISO dates: last review, and the date data.js was written. A claim
                               may predate `since` when the entry was written without it
+     release                  the openai/math commit the openai-math claims were mapped against; the
+                              selftest cross-checks them only against a proofs/data.js built from it
      sources[key]             { label, url, note }: who made the claims, and how far they have been checked
      claims[conjectureId] = [ {
        kind      'proof' | 'disproof' | 'partial'
@@ -41,6 +43,7 @@
 window.CONJECTURE_CLAIMS = {
   asOf: '2026-12-10',
   since: '2026-07-24',
+  release: '231fff3d8',   // the openai/math commit the openai-math claims were mapped against
   sources: {
     'openai-math': {
       label: 'openai/math',
