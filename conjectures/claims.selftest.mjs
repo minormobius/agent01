@@ -46,14 +46,17 @@ for (const [id, list] of Object.entries(CL.claims)) {
     ok(typeof k.lean === 'boolean', `${tag}: lean is a boolean`);
     ok(Array.isArray(k.papers) && k.papers.length > 0, `${tag}: cites papers`);
     if (k.source === 'openai-math') {
-      ok(/^\d{3}$/.test(k.family) && k.papers.every(p => p.dir), `${tag}: names a family and release dirs`);
+      // Release papers carry a dir; later papers about the result carry a url and say what they are.
+      const extra = k.papers.filter(p => !p.dir);
+      for (const p of extra) ok(/^https:\/\//.test(p.url || '') && p.role, `${tag}: non-release link ${p.t} has an https url and a role`);
+      ok(/^\d{3}$/.test(k.family) && k.papers[0].dir, `${tag}: names a family, and a release paper comes first`);
       if (!releaseMatches) continue;
       const f = fam.get(k.family);
       ok(f, `${tag}: family ${k.family} exists in proofs/data.js`);
       if (!f) continue;
       const dirs = new Map(f.papers.map(p => [p.dir, p]));
       // A claim may cite a paper from another family only when its scope names that family.
-      for (const p of k.papers) {
+      for (const p of k.papers.filter(p => p.dir)) {
         const home = dirs.get(p.dir) || PROOFS.families.find(g => g.papers.some(q => q.dir === p.dir));
         ok(home, `${tag}: paper dir ${p.dir} is in the release index`);
         if (home && !dirs.has(p.dir)) ok(k.scope.includes(`family ${home.id}`), `${tag}: cross-family paper ${p.dir} is named in the scope`);

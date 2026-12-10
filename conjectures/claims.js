@@ -152,7 +152,8 @@ window.CONJECTURE_CLAIMS = {
     'seymour-second-neighborhood-conjecture': [{
       kind: 'proof', verdict: 'claimed proof', date: '2026-09-23', source: 'openai-math', family: '173', lean: true, page: 'seymour/',
       scope: 'Every finite oriented graph has a vertex with at least as many vertices at distance two as at distance one.',
-      papers: [{ t: 'A proof of Seymour\'s second-neighborhood conjecture', dir: 'A-proof-of-Seymours-second-neighborhood-conjecture-September-23-2026' }],
+      papers: [{ t: 'A proof of Seymour\'s second-neighborhood conjecture', dir: 'A-proof-of-Seymours-second-neighborhood-conjecture-September-23-2026' },
+               { t: 'A short proof of Seymour\'s Second Neighborhood Conjecture (Bourneuf, Charbit, Coulomb, Thomassé), which keeps the release\'s reduction', url: 'https://arxiv.org/abs/2611.32872', role: 'second proof' }],
     }],
     'sunflower-erdos-rado': [{
       kind: 'proof', verdict: 'claimed proof', date: '2026-11-24', source: 'openai-math', family: '379', lean: true,
@@ -218,8 +219,9 @@ window.CONJECTURE_CLAIMS = {
     'zariski-cancellation-char0': [{
       kind: 'disproof', verdict: 'claimed disproof', date: '2026-09-23', source: 'openai-math', family: '047', lean: true,
       scope: 'An explicit complex affine fourfold X, not isomorphic to 𝔸⁴, with X × 𝔸¹ ≅ 𝔸⁵. So cancellation fails over ℂ in dimension 4.',
-      papers: [{ t: 'An explicit failure of complex affine-space cancellation', dir: 'An-explicit-failure-of-complex-affine-space-cancellation-September-23-2026' }],
-      caveat: 'Dimension 3 is not addressed.',
+      papers: [{ t: 'An explicit failure of complex affine-space cancellation', dir: 'An-explicit-failure-of-complex-affine-space-cancellation-September-23-2026' },
+               { t: 'Counterexamples in every dimension at least four, over every field of characteristic zero (Chitayat)', url: 'https://arxiv.org/abs/2611.38340', role: 'follow-up' }],
+      caveat: 'Dimension 3 is not addressed, by the release or by the follow-up.',
     }],
     'borel-conjecture': [{
       kind: 'disproof', verdict: 'claimed disproof', date: '2026-10-04', source: 'openai-math', family: '320', lean: false,
@@ -278,7 +280,9 @@ window.CONJECTURE_CLAIMS = {
     'kothe-conjecture': [{
       kind: 'disproof', verdict: 'claimed disproof', date: '2026-09-07', source: 'preprint', lean: false,
       scope: 'A counterexample to Köthe\'s conjecture, which also answers a question of Rowen.',
-      papers: [{ t: 'A counterexample to Köthe\'s conjecture and a question of Rowen (Adamczewski, Böhmler, Marczinzik)', url: 'https://arxiv.org/abs/2609.07996' }],
+      papers: [{ t: 'A counterexample to Köthe\'s conjecture and a question of Rowen (Adamczewski, Böhmler, Marczinzik)', url: 'https://arxiv.org/abs/2609.07996' },
+               { t: 'The Köthe conjecture via point modules (Greenfeld, King, Vendramin): a short, separate refutation', url: 'https://arxiv.org/abs/2609.15080', role: 'second proof' },
+               { t: 'Understanding the counterexample to Köthe\'s conjecture (Nielsen, Reyes)', url: 'https://arxiv.org/abs/2612.04921', role: 'exposition' }],
     }],
     'petersen-coloring-conjecture': [{
       kind: 'disproof', verdict: 'claimed disproof', date: '2026-08-08', source: 'preprint', lean: false,
@@ -370,7 +374,26 @@ window.CONJECTURE_CLAIMS = {
       caveat: 'Three days old when listed. The index entry also predates Chun and Henk\'s d ≥ 40, which the paper cites.',
     }],
 
+    'albertson-conjecture': [{
+      kind: 'proof', verdict: 'claimed proof', date: '2026-09-01', source: 'preprint', lean: false,
+      scope: 'Every r: a graph of chromatic number r has crossing number at least that of K_r. Near order r it builds an immersion of K_r; for larger orders it uses edge bounds for critical graphs. The remaining numerical inequalities are certified in exact rational arithmetic, with a published certificate and a standalone Python verifier.',
+      papers: [{ t: 'A proof of Albertson\'s conjecture (Sadhu)', url: 'https://arxiv.org/abs/2609.01682' }],
+      caveat: 'Single-author preprint. We found no published check of it, and did not run its verifier.',
+    }],
+
     // ── partial results outside the release ───────────────────────────
+    'meyniel-cop-number-conjecture': [{
+      kind: 'partial', verdict: 'claimed partial (weak Meyniel)', date: '2026-11-26', source: 'preprint', lean: false,
+      scope: 'The weak Meyniel conjecture: every connected n-vertex graph has cop number O(n^(3/4) ln n), the first bound of the form n^(1−ε). The previous best was n^(1−o(1)).',
+      papers: [{ t: 'A proof of the weak Meyniel conjecture (Erde)', url: 'https://arxiv.org/abs/2611.36721' }],
+      caveat: 'Meyniel\'s O(√n) itself stays open.',
+    }],
+    'bermond-thomassen-conjecture': [{
+      kind: 'partial', verdict: 'claimed partial (asymptotic)', date: '2026-10-08', source: 'preprint', lean: false,
+      scope: 'Asymptotically: for every k past an absolute constant, minimum out-degree at least 2k + O(k^(3/4)√(log k)) forces k vertex-disjoint directed cycles.',
+      papers: [{ t: 'An asymptotic bound for the Bermond–Thomassen conjecture (Bang-Jensen, Wang, Wang)', url: 'https://arxiv.org/abs/2610.11517' }],
+      caveat: 'The exact threshold 2k − 1 stays open.',
+    }],
     'hadwiger-covering-illumination': [{
       kind: 'partial', verdict: 'claimed partial (n = 3)', date: '2026-11-24', source: 'preprint', lean: true,
       scope: 'Every convex body in ℝ³ is covered by eight smaller homothetic copies of itself.',
@@ -425,6 +448,11 @@ window.CONJECTURE_CLAIMS = {
       scope: 'For all abelian varieties over finite fields, deduced from the CM Hodge result through Milne\'s theorems.',
       papers: [{ t: 'The rational Hodge conjecture for CM abelian varieties', dir: 'The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026' }],
       caveat: 'Abelian varieties over finite fields only.',
+    }, {
+      kind: 'partial', verdict: 'claimed partial (abelian fourfolds)', date: '2026-11-23', source: 'preprint', lean: false,
+      scope: 'Abelian fourfolds over every finitely generated field. This paper does the non-CM, non-ordinary case over function fields of positive characteristic, which completes the authors\' 2512.00687 and 2608.28651.',
+      papers: [{ t: 'The Tate conjecture for abelian fourfolds (Broe, Jiang)', url: 'https://arxiv.org/abs/2611.30237' }],
+      caveat: 'Abelian fourfolds only. The general conjecture is untouched.',
     }],
     'fontaine-mazur': [{
       kind: 'partial', verdict: 'claimed partial', date: '2026-10-05', source: 'openai-math', family: '010', lean: false,
@@ -500,8 +528,10 @@ window.CONJECTURE_CLAIMS = {
       kind: 'proof', verdict: 'claimed proof', date: '2026-11-20', source: 'alpo-ge', lean: false, page: 'riemann/',
       scope: 'A claimed proof of RH and GRH, with a Lean archive whose main theorem is Mathlib\'s RiemannHypothesis.',
       papers: [{ t: 'remark.pdf (the claim)', url: 'https://alpo.ge/remark.pdf' },
-               { t: 'The Riemann hypothesis, and what has been checked about the claim', url: 'https://proofs.mino.mobi/riemann/', role: 'our audit' }],
-      caveat: 'Unverified: nobody has reported an independent build of the archive.',
+               { t: 'The Riemann hypothesis, and what has been checked about the claim', url: 'https://proofs.mino.mobi/riemann/', role: 'our audit' },
+               { t: 'The Alpöge–Claude proof of the Riemann hypothesis (Banks), for Dirichlet L-functions', url: 'https://arxiv.org/abs/2612.09198', role: 'exposition' },
+               { t: 'The Riemann Proof Atlas: a distributed human audit of the Lean development (Hassanat)', url: 'https://arxiv.org/abs/2612.08225', role: 'follow-up' }],
+      caveat: 'Unrefereed. The Atlas paper reports a readable Lean rewrite released by Anthropic, about 300,000 lines that compile against Mathlib with only the standard axioms, and organises a human review of it. Kernel checking does not show the formal statement says what is intended. We have not built it.',
     }, {
       kind: 'partial', verdict: 'claimed partial', date: '2026-09-30', source: 'openai-math', family: '003', lean: true,
       scope: 'The quasi-Riemann hypothesis: every Dirichlet L-function, ζ included, has no zeros with Re s > 7/8.',
