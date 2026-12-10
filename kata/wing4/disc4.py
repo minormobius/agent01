@@ -17,6 +17,9 @@ Forces from the residual on the body's nodes at the last step. Per radian of the
 integrals give F'; the 4D force is 2 pi F', and on the planform 3-volume S = pi a^2 (chord 1): C = 4 F' / a^2.
 
     python disc4.py geom=disc a=4 alpha=6 Re=100 [tau=0.1] [T=40] [dt=0.01] [h0=0.05] [tag=...]
+The mesh: h0 on the section, growing by gr (0.22) per unit of distance from it, capped at hw (0.16) in the wake to x = 3.
+Hs is the sheet's slab width (3; the sheet's flow does not depend on s, so a thin slab is a cheap mesh study). Tags name
+only geom, a, alpha, Re, tau and h0: give tag= with any other change, or the run resumes another's state.
 State and result go to $TMPDIR/kata-wing4/ (the compute queue's data branch) or ./data/; a run cut short resumes.
 """
 import sys, os, time, json
@@ -26,11 +29,11 @@ import scipy.sparse.linalg as spl
 import gmsh
 from skfem import MeshTet, Basis, ElementTetP2, ElementTetP1, BilinearForm
 
-A = dict(geom="disc", a=4.0, alpha=6.0, Re=100.0, tau=0.1, T=40.0, dt=0.01, h0=0.05, Lu=8.0, Ld=16.0, Hy=8.0, pad=8.0, tag="")
+A = dict(geom="disc", a=4.0, alpha=6.0, Re=100.0, tau=0.1, T=40.0, dt=0.01, h0=0.05, Lu=8.0, Ld=16.0, Hy=8.0, pad=8.0, hw=0.16, gr=0.22, Hs=3.0, tag="")
 for kv in sys.argv[1:]:
     k, v = kv.split("="); A[k] = v if k in ("geom", "tag") else float(v)
 geom, a, alpha, Re, tau, T, dt, h0, Lu, Ld, Hy = A["geom"], A["a"], np.radians(A["alpha"]), A["Re"], A["tau"], A["T"], A["dt"], A["h0"], A["Lu"], A["Ld"], A["Hy"]
-SHEET = geom == "sheet"; H = 3.0 if SHEET else a + A["pad"]; nu = 1.0 / Re
+SHEET = geom == "sheet"; H = A["Hs"] if SHEET else a + A["pad"]; nu = 1.0 / Re
 tag = A["tag"] or f"{geom}-a{a:g}-al{A['alpha']:g}-Re{Re:g}-t{tau:g}-h{h0:g}"
 out = os.path.join(os.environ["TMPDIR"], "kata-wing4") if os.environ.get("TMPDIR") else "data"; os.makedirs(out, exist_ok=True)
 state_f, res_f = os.path.join(out, f"disc-{tag}.npz"), os.path.join(out, f"disc-{tag}.json"); t0 = time.time()
@@ -47,7 +50,7 @@ def build():
     o.cut([(3, box)], body); o.synchronize(); ca, sa = np.cos(alpha), np.sin(alpha)
     Xc, Zc = f"(x*{ca}-z*{sa})", f"(x*{sa}+z*{ca})"; tip = "0" if SHEET else f"Max(0,y-{a})"
     dist = f"Sqrt(Max(0,Fabs({Xc})-0.5)^2+{Zc}^2+{tip}^2)"
-    e = f"Min(0.7, Min({h0}+0.22*{dist}, 0.16+0.10*Max(0,x-3)+0.5*Max(0,-x-1)+0.25*Max(0,Fabs(z)-1.2)+0.35*{tip}))"
+    e = f"Min(0.7, Min({h0}+{A["gr"]}*{dist}, {A["hw"]}+0.10*Max(0,x-3)+0.5*Max(0,-x-1)+0.25*Max(0,Fabs(z)-1.2)+0.35*{tip}))"
     f = gmsh.model.mesh.field; i = f.add("MathEval"); f.setString(i, "F", e); f.setAsBackgroundMesh(i)
     for k in ("MeshSizeExtendFromBoundary", "MeshSizeFromPoints", "MeshSizeFromCurvature"): gmsh.option.setNumber("Mesh." + k, 0)
     gmsh.option.setNumber("Mesh.Algorithm3D", 10); gmsh.option.setNumber("General.NumThreads", 2); gmsh.model.mesh.generate(3)

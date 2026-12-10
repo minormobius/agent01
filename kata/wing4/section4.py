@@ -20,14 +20,14 @@ import gmsh
 from skfem import MeshTri, Basis, ElementTriP2, ElementTriP1, ElementVector, BilinearForm, LinearForm, asm
 from skfem.helpers import grad, div, ddot, dot, mul, sym_grad
 
-def mesh(tau, alpha, Rout=80.0, h0=0.02):
+def mesh(tau, alpha, Rout=80.0, h0=0.02, wake=0.12):
     gmsh.initialize(); gmsh.option.setNumber("General.Terminal", 0); o = gmsh.model.occ
     body = o.addDisk(0, 0, 0, 0.5, 0.5 * tau); o.rotate([(2, body)], 0, 0, 0, 0, 0, 1, -alpha); far = o.addDisk(0, 0, 0, Rout, Rout)
     out, _ = o.cut([(2, far)], [(2, body)]); o.synchronize(); surf = out[0][1]
     curves = [c[1] for c in gmsh.model.getBoundary([(2, surf)], oriented=False)]; inner = [c for c in curves if gmsh.model.getBoundingBox(1, c)[3] < 1.0]
     f = gmsh.model.mesh.field; d = f.add("Distance"); f.setNumbers(d, "CurvesList", inner); f.setNumber(d, "Sampling", 400)
     t = f.add("MathEval"); f.setString(t, "F", f"{h0} * (1 + 6 * F{d}) * (1 + 0.02 * F{d})"); w = f.add("Box")
-    for k, v in (("VIn", 0.12), ("VOut", Rout / 8), ("XMin", -1), ("XMax", 12), ("YMin", -2), ("YMax", 2), ("Thickness", 10)): f.setNumber(w, k, v)
+    for k, v in (("VIn", wake), ("VOut", Rout / 8), ("XMin", -1), ("XMax", 12), ("YMin", -2), ("YMax", 2), ("Thickness", 10)): f.setNumber(w, k, v)
     mn = f.add("Min"); f.setNumbers(mn, "FieldsList", [t, w]); f.setAsBackgroundMesh(mn)
     for k in ("MeshSizeExtendFromBoundary", "MeshSizeFromPoints", "MeshSizeFromCurvature"): gmsh.option.setNumber("Mesh." + k, 0)
     gmsh.model.mesh.generate(2); tags, X, _ = gmsh.model.mesh.getNodes(); et, _, en = gmsh.model.mesh.getElements(2, surf); gmsh.finalize()
@@ -35,8 +35,8 @@ def mesh(tau, alpha, Rout=80.0, h0=0.02):
     return MeshTri(np.ascontiguousarray(P), np.ascontiguousarray(idx[en[0].astype(np.int64)].reshape(-1, 3).T))
 
 class Section:
-    def __init__(self, tau=0.1, alpha_deg=0.0, Rout=80.0, h0=0.02):
-        self.m = m = mesh(tau, np.radians(alpha_deg), Rout, h0); self.bu = bu = Basis(m, ElementVector(ElementTriP2()), intorder=4); self.bp = bp = bu.with_element(ElementTriP1())
+    def __init__(self, tau=0.1, alpha_deg=0.0, Rout=80.0, h0=0.02, wake=0.12):
+        self.m = m = mesh(tau, np.radians(alpha_deg), Rout, h0, wake); self.bu = bu = Basis(m, ElementVector(ElementTriP2()), intorder=4); self.bp = bp = bu.with_element(ElementTriP1())
         self.nu_, self.np_ = bu.N, bp.N; X = bu.doflocs; bd = bu.get_dofs().all(); r = np.hypot(X[0, bd], X[1, bd])
         self.body = bd[r < 2.0]; outer = bd[r >= 2.0]; self.inlet = outer[X[0, outer] <= 1e-9]
         self.K = asm(BilinearForm(lambda u, v, w: 2 * ddot(sym_grad(u), sym_grad(v))), bu); self.B = asm(BilinearForm(lambda u, q, w: -div(u) * q), bu, bp)

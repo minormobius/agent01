@@ -18,7 +18,7 @@ for (const c0 of [0.5, 0.25, 0.125]) { const k = String(c0).replace("0.", "p"); 
 for (const ac of [1, 2, 3, 4, 6, 8, 12, 16]) { const r = lc(ac); V["cs" + ac] = f2(r.CLalpha); V["ck" + ac] = f3(r.CDi_over_CL2); V["ce" + ac] = f3(r.efficiency); }
 V.lose16 = (100 * (1 - lc(16).efficiency)).toFixed(0) + "%";
 /* the section (wing4/section4.py) and the law with it (wing4/js/law.js) */
-import { coefficients, SECTIONS } from "../../wing4/js/law.js";
+import { coefficients, SECTIONS, span } from "../../wing4/js/law.js";
 { const sec = (tau, Re, al) => J(`section-tau${tau}.json`).rows.find((r) => r.Re === Re && r.alpha === al), best = (shape, Re) => { let b = 0; for (let d = 1; d <= 18; d += 0.25) { const r = coefficients(shape, (d * Math.PI) / 180, { section: { tau: 0.05, Re } }); b = Math.max(b, r.CL / r.CD); } return b; };
   for (const Re of [50, 100, 200]) { V["a0_" + Re] = f2(SECTIONS["0.05@" + Re].a0); V["a0t_" + Re] = f2(SECTIONS["0.1@" + Re].a0); V["cd0_" + Re] = f3(sec(0.05, Re, 0).CD); V["cd0t_" + Re] = f3(sec(0.1, Re, 0).CD); V["cl10_" + Re] = f2(sec(0.05, Re, 10).CL); V["cl18_" + Re] = f2(sec(0.05, Re, 18).CL);
     V["ldSec_" + Re] = f2(Math.max(...J("section-tau0.05.json").rows.filter((r) => r.Re === Re).map((r) => r.CL / r.CD))); V["ldDisc_" + Re] = f2(best({ kind: "disc", aOverC: 8 }, Re)); V["ldStrip_" + Re] = f2(best({ kind: "strip", AR: 8 }, Re)); }
@@ -68,5 +68,14 @@ export const TR = {};
     V["q_CL" + k] = f3(d.CL); V["q_CD" + k] = f3(d.CD); V["q_lCL" + k] = f3(l.CL); V["q_lCD" + k] = f3(l.CD); V["q_R" + k] = f2(d.CL / l.CL); V["q_eCD" + k] = sg(d.CD / l.CD - 1); V["q_LD" + k] = f2(d.CL / d.CD); V["q_shLD" + k] = f2(s6.CL / s6.CD); V["q_T" + k] = String(d.T); V["q_tets" + k] = String(Math.round(d.ntets / 1000));
     V["q_tr" + k] = f4(at(0.75)); V["q_tr2" + k] = f4(at(2)); V["q_tr4" + k] = f4(at(4)); V["q_tr8" + k] = f4(at(8)); V["q_trL" + k] = f4(least); V["q_trR" + k] = f2(at(0.75) / least); V["q_keep" + k] = f2(at(4) / at(0.75)); V["q_keep8" + k] = f2(at(8) / at(0.75)); }
   { const d = TR["4_6"].d, at = (x) => d.planes.find((p) => p.x === x).C_rot; V.q_keep8_100 = f2(at(8) / at(0.75)); } }
+/* the round wing as a lifting surface (wing4/surface4.py): inviscid, the chord kept */
+{ const Sf = J("surface.json"), row = (ac) => Sf.rows.find((r) => r.aOverC === ac), ex = (x) => "+" + (100 * (x - 1)).toFixed(1) + "%";
+  for (const ac of [1, 2, 4, 8, 16]) { const r = row(ac); V["s_CL" + ac] = f3(r.CL); V["s_line" + ac] = f3(r.CL_line); V["s_R" + ac] = f2(r.CL / r.CL_line); V["s_R3_" + ac] = f3(r.CL / r.CL_line); V["s_k" + ac] = ex(r.k_over_least); V["s_lk" + ac] = ex(r.line_k_over_least); }
+  V.s_lat = (100 * Math.max(...Sf.rows.map((r) => Math.abs(r.CL_fine / r.CL_coarse - 1)))).toFixed(2) + "%"; V.s_ar1 = f3(Sf.check.rect_AR1); V.s_ar2 = f3(Sf.check.rect_AR2); V.s_ek = f4(Sf.check.elliptic_k);
+  /* one chordwise panel, control point set so the plane section has the computed slope a0; against the lifting line at the same a0 */
+  const red = (ac, a0) => { const rs = Sf.reduced.filter((r) => r.aOverC === ac && r.a0 < 6).sort((p, q) => p.a0 - q.a0); let i = 0; while (i < rs.length - 2 && rs[i + 1].a0 < a0) i++; const t = (a0 - rs[i].a0) / (rs[i + 1].a0 - rs[i].a0); return rs[i].CL + t * (rs[i + 1].CL - rs[i].CL); };
+  const lineAt = (ac, Re) => span({ kind: "disc", aOverC: ac }, SECTIONS["0.1@" + Re].a0).slope;
+  for (const [ac, Re] of [[2, 100], [4, 100], [8, 100], [4, 400], [4, 1600]]) V[`s_red${ac}_${Re}`] = f2(red(ac, SECTIONS["0.1@" + Re].a0) / lineAt(ac, Re));
+  V.s_one4 = f3(Sf.reduced.find((r) => r.aOverC === 4 && r.a0 > 6).CL); }
 export function fill(text, vals = V) { const missing = []; return { out: text.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vals ? vals[k] : (missing.push(k), m))), missing }; }
 if (process.argv[1] && process.argv[1].endsWith("values.mjs")) console.log(V);

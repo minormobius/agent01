@@ -55,6 +55,11 @@ its wake; Re 200 changes neither ratio. Run `disc-3` doubled the box: the sheet 
 checked by finite elements for n = 3 to 6), and P2's open question closed from the literature: the disc is best by the
 fractional Saint-Venant inequality (M′ is twice a fractional torsional rigidity). Run `disc-4` queued the same day at
 the PI's direction: chord Re 400, 800, 1600, because the audience is practical four-dimensional flight.
+2026-12-10: the PI ended the split with Ana for now ("this attempt at collaboration was premature"); kata takes the
+inviscid finite wing. Done the same day as `wing4/surface4.py` (the paper's section 8): the lifting surface makes 0.83,
+0.91, 0.95 of the lifting line's lift at a/c 2, 4, 8, which is the viscous wing's shortfall; constant chord costs +1.9%
+induced drag at a/c 4; and in the flat-wake model the near-wake energy equals the induced drag, so P4's ratio below one
+is viscous. Still open: stability outside the symmetry, and the mesh above Re 800.
 `disc-4` lost seven of eight runs before t = 1 (explicit convection, time step too long at Re 400 and above; the queue
 shows green for a command that failed, so read `runs/<run>/*/status.json`). Run `disc-5` repeated it with dt 0.005
 (Re 400) and 0.0025 (800, 1600): lift ÷ lifting line 0.91 at all three (0.89 to 0.91 from Re 100 to 1600), drag within

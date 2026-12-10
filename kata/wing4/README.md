@@ -146,6 +146,18 @@ keeps 0.85 of it to x = 4 where Re 100 keeps 0.79. So the ratio climbs with widt
 move with the Reynolds number: the shortfall is not mostly viscous loss ahead of the first plane, which is what we
 had guessed. What it is has no derivation yet. The a/c = 8 state takes ~15 min.
 
+**The lifting surface (`surface4.py`, 2026-12-10, seconds; → `data/surface.json`).** The inviscid, linearised round
+wing with its chord kept: a vortex lattice one dimension up (rings × chordwise panels; each horseshoe a doublet sheet
+from the panel's quarter chord to infinity; the r⁻⁴ kernel turned into a boundary integral: a flat ring in closed form
+and two cylinders by Gauss's rule after t = |m| sinh v). `python surface4.py check` runs the same code in 3D
+(rectangular wings: 1.460, 2.475 against the classical 1.460, 2.474) and three 4D kernel checks. Lift ÷ lifting line
+at a0 = 2π: 0.74, 0.83, 0.91, 0.95, 0.98 at a/c 1, 2, 4, 8, 16 (the viscous wing: 0.82, 0.89 to 0.91, 0.94). Induced
+drag over the least: +0.3%, +1.9%, +6.2%, +13.9% at a/c 2 to 16 (the lifting line overstates it about threefold at
+a/c 4). `reduced` rows are one chordwise panel with the control point at a0 c/4π behind the bound vortex, a model of
+a section with slope a0: 0.90, 0.95, 0.97 of the lifting line at the Re 100 slope. In this model the rotational
+cross-flow energy in any plane behind the trailing edge equals the induced drag, so `trail4.py`'s ratio below one is
+viscous. The PI took this from Ana's ticket list on 2026-12-10 (the collaboration was premature): kata owns it.
+
 **Run `disc-5` (2026-12-09: the round wing, a/c 4, 6°, at chord Re 400, 800, 1600).** `disc-4` was the same with
 dt 0.01 and 0.005 and blew up before t = 1 in seven of eight runs: the convection is explicit, so the step must shrink
 as the viscosity does (0.005 at Re 400 with h0 0.03; 0.0025 at 800 and 1600 with h0 0.02; `disc4.py` now stops at the
