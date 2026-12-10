@@ -5,6 +5,7 @@ import * as N from '../js/net.js';
 import { gridNetwork, planCurves } from '../js/grid.js';
 import { ringNetwork, ringShape, singleRoundabout } from '../js/rings.js';
 import * as AS from '../js/assign.js';
+import * as PT from '../js/patterns.js';
 let passes = 0, fails = 0;
 const ok = (c, msg) => { if (c) { passes++; console.log(`  ✓ ${msg}`); } else { fails++; console.log(`  ✗ ${msg}`); } };
 
@@ -265,6 +266,35 @@ const ok = (c, msg) => { if (c) { passes++; console.log(`  ✓ ${msg}`); } else 
   l4.mids.forEach((p, i) => { if (byPos.has(key(p))) { shared++; if (Math.abs(byPos.get(key(p)) - l4.H[i]) < 1e-12) same++; } });
   ok(Math.abs(br[0] - 65) < 1e-6 && Math.abs(br[1] - 80) < 1e-6 && marg < 1e-6 && eq.gap < 0.01 && Math.abs(w6 - 16.3) / 16.3 < 0.1 && Math.abs(w4 - 7.5) / 7.5 < 0.1 && shared > 50 && same === shared,
     `the fast model: Braess's network takes ${br[0].toFixed(2)} min at equilibrium, ${br[1].toFixed(2)} with the free road added; the gravity model meets its margins (${marg.toExponential(0)}); a crown city at five times a realistic peak reaches equilibrium (gap ${(100 * eq.gap).toFixed(2)}%, ${eq.trips.toFixed(0)} trips an hour, mean ${eq.meanTime.toFixed(0)} s); a light delays ${w6.toFixed(1)} s on the six-way and ${w4.toFixed(1)} s on the woodpile at low flow (the micro simulation waits 16.3 and 7.5 s); the land is the same under every design (${same} of ${shared} shared streets identical)`);
+}
+// 13. patterns that are not cubes (patterns.js). Kelvin's foam: away from the city's faces every junction has four
+//     streets, every street is a√2/4 long, and every pair meets at 90° or 120°. The diamond lattice: four streets a√3/4
+//     long, every pair at the tetrahedral angle (cos = −1/3). A Voronoi junction is equally far from the four cells that meet there and farther from
+//     every other. Lloyd's method evens the cells (their volumes' spread falls). Each pattern's network reaches
+//     everywhere from every arrival, its streets have room for a car, and a busy one runs three minutes without overlaps.
+{
+  const a = 100, S = 400, tet = (sk, cosines) => { let deg4 = true, lenErr = 0, angErr = 0; const inc = sk.verts.map(() => []);
+    for (const [i, j] of sk.edges) { const d = sk.verts[j].map((v, k) => v - sk.verts[i][k]), l = Math.hypot(...d); inc[i].push(d.map((x) => x / l)); inc[j].push(d.map((x) => -x / l)); lenErr = Math.max(lenErr, l); }
+    const inner = sk.verts.map((p, i) => i).filter((i) => sk.verts[i].every((v) => v > a && v < S - a));
+    for (const i of inner) { if (inc[i].length !== 4) deg4 = false; for (let x = 0; x < inc[i].length; x++) for (let y = x + 1; y < inc[i].length; y++) { const c = inc[i][x].reduce((t, v, k) => t + v * inc[i][y][k], 0); angErr = Math.max(angErr, Math.min(...cosines.map((q) => Math.abs(c - q)))); } }
+    const lens = sk.edges.map(([i, j]) => Math.hypot(...sk.verts[j].map((v, k) => v - sk.verts[i][k])));
+    return { deg4, inner: inner.length, lenSpread: Math.max(...lens) - Math.min(...lens), len: lens[0], angErr }; };
+  const kv = tet(PT.kelvinSkeleton(a, S), [0, -1 / 2]), dm = tet(PT.diamondSkeleton(a, S), [-1 / 3]);
+  const r = D.rng(7), sites = Array.from({ length: 60 }, () => [r() * S, r() * S, r() * S]), vor = PT.voronoiSkeleton(sites, S);
+  let eqd = 0, other = Infinity;
+  for (const v of vor.verts) { const d = sites.map((s) => Math.hypot(...s.map((x, k) => x - v[k]))).sort((x, y) => x - y); eqd = Math.max(eqd, d[3] - d[0]); other = Math.min(other, d[4] - d[3]); }
+  const spread = (st) => { const cnt = st.map(() => 0), rr = D.rng(9); for (let i = 0; i < 20000; i++) { const p = [rr() * S, rr() * S, rr() * S]; let b = 0, bd = Infinity; st.forEach((q, j) => { const d = (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2; if (d < bd) { bd = d; b = j; } }); cnt[b]++; } const m = 20000 / st.length; return Math.sqrt(cnt.reduce((t, c) => t + (c - m) ** 2, 0) / st.length) / m; };
+  const s0 = spread(sites), relaxed = PT.lloyd(sites.map((x) => x.slice()), S, 10, D.rng(8)), s1 = spread(relaxed);
+  let conn = true, roomy = true, overlap = 0, trips = 0;
+  for (const sk of [PT.kelvinSkeleton(110, 300), PT.diamondSkeleton(90, 300), PT.voronoiCity(300, 72 ** 3, 6, D.rng(4))]) {
+    const net = PT.patternNetwork(sk), X = N.makeSim(net, { mode: 'signals', seed: 2, demand: 6000 });
+    if (!N.stronglyConnected(X)) conn = false; if (net.links.some((Lk) => Lk.len < 6 - 1e-9)) roomy = false;
+    for (let i = 0; i < 900; i++) { N.step(X, 0.2); if (i % 5) continue; for (const lane of X.lanes) { const cs = lane.cars.filter((c) => c.s >= 0).sort((p, q) => q.s - p.s); for (let k = 1; k < cs.length; k++) if (cs[k - 1].s - cs[k].s < D.IDM.L - 0.05) overlap++; } }
+    trips += X.stats.trips;
+  }
+  ok(kv.deg4 && kv.inner > 20 && kv.lenSpread < 1e-9 && Math.abs(kv.len - a * Math.SQRT2 / 4) < 1e-9 && kv.angErr < 1e-12 && dm.deg4 && dm.inner > 10 && dm.lenSpread < 1e-9 && Math.abs(dm.len - a * Math.sqrt(3) / 4) < 1e-9 && dm.angErr < 1e-12
+    && vor.verts.length > 100 && eqd < 1e-6 && other > 0 && s1 < 0.6 * s0 && conn && roomy && overlap === 0 && trips > 50,
+    `patterns: Kelvin's foam has four streets at every inner junction (${kv.inner}), all ${kv.len.toFixed(2)} m (a√2/4), at 90° or 120° to 1e-12; the diamond lattice's (${dm.inner}) all a√3/4 at the tetrahedral angle; ${vor.verts.length} Voronoi junctions each equidistant from four cells (to ${eqd.toExponential(0)} m) and nearer them than any fifth; Lloyd's method evens the cells (volume spread ${(100 * s0).toFixed(0)}% → ${(100 * s1).toFixed(0)}%); each network reaches everywhere from every arrival with room for a car on every street, and runs busy without overlaps (${trips} trips)`);
 }
 console.log(`${fails ? '✗' : '✓'} dice: ${passes} passed, ${fails} failed`);
 if (fails) process.exit(1);

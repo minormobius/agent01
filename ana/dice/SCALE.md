@@ -153,5 +153,7 @@ What needs generalising:
    numbers as now, exactly; general curved junctions on the grid agree within noise.
 3. ~~Roundabouts.~~ Done: the crown on the six-way and flat rings with the third street through the gap (README,
    *Roundabouts*). The page now runs on net.js for them.
-4. Kelvin foam (exact coordinates, so its selftest can be exact), then Voronoi with a Lloyd slider, in 2D and 3D.
+4. ~~Kelvin foam, diamond, Voronoi with Lloyd (3D).~~ Done as networks and measured (README, *Other patterns*): on the
+   grid's road budget their streets are short and they lock in the micro simulation. Still to do: 2D, drawing them on
+   the page, and a larger city.
 5. ALT routing, once a design wants more than about 2,000 junctions.

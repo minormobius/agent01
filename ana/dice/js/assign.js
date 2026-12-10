@@ -43,12 +43,12 @@ export function entryDelay(q, c) {
 /** A graph for the model from a net.js network (grid or rings). Arcs are directed links with a free-flow time, a
  *  capacity and the delay at the node they reach. Options: green and lost time of the lights. */
 export function fromNet(net, { green = 18, lost = 4 } = {}) {
-  const arcs = [], ring = net.kind === 'rings', cross = ring ? 8 : net.W;
+  const arcs = [], ring = net.kind === 'rings';
   const lanesOf = (L, d) => L.roles.filter((r) => r === d).length;
   const arcOf = new Map();
   for (const L of net.links) for (const d of [1, -1]) {
     const lanes = lanesOf(L, d); if (!lanes) continue;
-    const v = L.v0 || IDM.v0, a = { id: arcs.length, link: L.id, ring: !!L.ring, from: d > 0 ? L.from : L.to, to: d > 0 ? L.to : L.from, lanes, cap: lanes * SAT, t0: (L.len + cross) / v, len: L.len + cross, delay: null };
+    const v = L.v0 || IDM.v0, cross = ring ? 8 : L.span - L.len, a = { id: arcs.length, link: L.id, ring: !!L.ring, from: d > 0 ? L.from : L.to, to: d > 0 ? L.to : L.from, lanes, cap: lanes * SAT, t0: (L.len + cross) / v, len: L.len + cross, delay: null };
     arcs.push(a); arcOf.set(`${L.id}${d}`, a);
   }
   for (const a of arcs) {

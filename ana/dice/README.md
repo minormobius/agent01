@@ -52,6 +52,9 @@ pair (`freePlan`). Then ⌊m²/4⌋ lanes per axis cross without ever meeting, w
 - `js/rings.js` (no DOM): roundabouts (`ringShape`, `ringNetwork`, the bench `singleRoundabout`). See *Roundabouts*.
 - `js/landtrips.js` (no DOM): `useLand`, trips for the micro simulation drawn from a sampled city (see *Trips from land*).
 - `tools/microland.mjs`: the micro simulation on land-use trips, designs × one or four centres × three loads.
+- `js/patterns.js` (no DOM): cities that are not cubes. Skeletons (`kelvinSkeleton`, `diamondSkeleton`,
+  `voronoiSkeleton`/`voronoiCity` with `lloyd`) and `patternNetwork`, which lays a street tube on each edge for net.js.
+- `tools/patterns.mjs`: the patterns against the grid on the same road budget and land, micro and fast model.
 - `js/assign.js` (no DOM): the fast model for judging roads over many cities (`fromNet`, `equilibrium`, `gravity`,
   `sampleLand`, `accessTime`). See *Judging roads over many cities*.
 - `tools/robust.mjs`: the study itself (designs × sampled cities × two loads, in parallel workers).
@@ -365,3 +368,76 @@ at half the peak: a bigger block on the same streets is too many people for the 
 and locked from ×1 or ×2. That is the simulation, not the roads: at a light load the six-way's cars drive 360 m and
 pass 12.6 junctions a trip on n = 6, against 263 m and 5.4 on n = 4, on almost the same grid. They miss their turns
 and go round. Lane changing across a wide tube before a turn needs work first.
+
+## Other patterns: foam, diamond, Voronoi
+
+`js/patterns.js` builds cities that are not cubes. Each is a skeleton of junction centres and straight streets, and
+`patternNetwork` lays a street tube on every edge, set back from each junction so the tubes meeting there do not
+overlap. Junctions are crossed on net.js's curve movements. Junctions of three or more streets get two-phase lights,
+the most nearly opposite streets sharing a phase.
+
+- **Kelvin's foam.** The blocks are the truncated octahedra of the body-centred cubic lattice, and the streets are
+  their edges, where three blocks meet. Every junction is four-way. The flat-faced foam meets at 90° and 120°; only
+  a curved, relaxed foam reaches Plateau's 109.47°.
+- **Diamond.** The diamond lattice's bonds. Four-way and exactly tetrahedral, but the space between the streets is
+  one connected sponge rather than separate blocks.
+- **Voronoi.** Random block centres and their cells, optionally relaxed by Lloyd's method toward even cells.
+  Random Voronoi has many very short edges. Junctions closer than a tube's width plus a car are merged, so some
+  junctions have many streets (the random city's busiest has 17, the relaxed one's 10). Where a street meets
+  another at so sharp an angle that it cannot stand back far enough, it grazes its neighbour inside the junction
+  (115 of 532 streets in the relaxed city).
+
+Checked (selftest 13): Kelvin's junctions are four-way, every street a√2/4, every angle 90° or 120°; diamond's
+four-way at the tetrahedral angle; every Voronoi junction equidistant from its four cells and nearer them than any
+fifth; Lloyd's method evens the cells (volume spread 50% → 17%); every network connected, with room for a car on
+every street, and running without overlaps.
+
+### The same road, spent four ways (`node tools/patterns.mjs 4 12 4`)
+
+A 300 m cube of city (the grid of 4 a side), the same land, the same demand. Each pattern is scaled until its
+streets add up to the grid's 21.6 km, so this compares ways of spending one road budget. The woodpile is the grid
+with a third of its roads axed (14.4 km).
+
+| pattern | junctions (lit) | street between junctions, median | streets a junction |
+|---|---|---|---|
+| grid, six-way | 125 (125) | 60 m | 4.8 |
+| grid, woodpile | 125 (125) | 60 m | 3.2 |
+| Kelvin foam | 324 (270) | 20 m | 3.4 |
+| diamond | 384 (276) | 23 m | 3.4 |
+| Voronoi, random | 206 (187) | 16 m | 4.4 |
+| Voronoi, relaxed | 230 (215) | 14 m | 4.6 |
+
+Micro simulation, trips from land (the realistic peak is ×1, 11,520 trips an hour), with the fast model's mean
+commute in brackets. The two models' absolute times differ (the micro simulation includes leaving, parking and the
+detours to arrive facing a space), so read the fast model's column for its ranking.
+
+| pattern | centres | ×0.5 | ×1 | ×1.5 |
+|---|---|---|---|---|
+| grid, six-way | 1 | steady, 191 s (81 s) | steady, 220 s (82 s) | locking (83 s) |
+| grid, six-way | 4 | steady, 183 s (78 s) | steady, 205 s (78 s) | steady, 236 s (79 s) |
+| grid, woodpile | 1 | steady, 176 s (56 s) | steady, 207 s (57 s) | locking (59 s) |
+| grid, woodpile | 4 | steady, 164 s (54 s) | steady, 201 s (55 s) | locking (56 s) |
+| Kelvin foam | 1 | steady, 225 s (68 s) | locking: 7,080 of 11,520 (69 s) | locking (70 s) |
+| Kelvin foam | 4 | locking: 5,085 of 5,760 (66 s) | locking: 9,660 (67 s) | locking (67 s) |
+| diamond | 1 | steady, 195 s (63 s) | steady, 231 s (64 s) | locking (65 s) |
+| diamond | 4 | steady, 208 s (61 s) | steady, 230 s (62 s) | locking (63 s) |
+| Voronoi, random | 1 | steady, 181 s (43 s) | locking: 6,405 (44 s) | locking (45 s) |
+| Voronoi, random | 4 | locking: 4,710 (43 s) | locking: 5,745 (44 s) | locking (44 s) |
+| Voronoi, relaxed | 1 | steady, 178 s (43 s) | locking: 5,550 (44 s) | locking (44 s) |
+| Voronoi, relaxed | 4 | steady, 166 s (42 s) | locking: 7,920 (43 s) | locking (43 s) |
+
+- **The fast model ranks the Voronoi cities first by a wide margin**, then the woodpile, diamond, Kelvin and the
+  six-way. Junctions everywhere means short routes.
+- **The micro simulation reverses that again.** Both Voronoi cities and Kelvin's foam lock at the realistic peak;
+  the grids and diamond keep up. The same cause as the rings: streets of 14–20 m store two or three cars a lane, and
+  queues spill back into the junction behind. Diamond's 23 m streets are just enough at this load.
+- **So for a fixed road budget, the four-way 3D patterns pay in storage.** A four-way junction has fewer streets
+  than a six-way one, so spending the same road means more junctions and shorter streets between them. At the
+  grid's spacing instead (72 m between junction centres, `MATCH=street`), Kelvin and diamond put only 3–5 km of road
+  into the same cube, a seventh to a quarter of the grid's, and lock at half the peak.
+- **Within this city, the grid wins: six-way for robustness, woodpile for speed.** Diamond is the best of the
+  others and close to the grid at the peak.
+
+This leaves the obvious next steps: a fast model that knows storage (the third time it has misranked a design for
+want of it), these patterns in a larger city where streets can be long and the road budget still met, and
+roundabouts or unlit junctions on the four-way patterns (a light at every 20 m is the worst of both).
