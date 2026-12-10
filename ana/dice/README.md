@@ -50,6 +50,9 @@ pair (`freePlan`). Then ⌊m²/4⌋ lanes per axis cross without ever meeting, w
   link), junctions as movements booking zones, `conflictTable`, `phasesByColouring`, `curveMovement` for any
   geometry). `js/grid.js` lays the grid out as such a network. See *General networks* below.
 - `js/rings.js` (no DOM): roundabouts (`ringShape`, `ringNetwork`, the bench `singleRoundabout`). See *Roundabouts*.
+- `js/assign.js` (no DOM): the fast model for judging roads over many cities (`fromNet`, `equilibrium`, `gravity`,
+  `sampleLand`, `accessTime`). See *Judging roads over many cities*.
+- `tools/robust.mjs`: the study itself (designs × sampled cities × two loads, in parallel workers).
 - `js/main.js`: the page, drawn by the shared map tools (`../maptools/`): the city in WebGL (east, north, and
   ana up the screen), cars coloured by speed, parked cars grey, signals green/red on each junction or its
   reserved voxels in ice; the selection's card (a road's cross-section, a junction's state, a car's trip); the
@@ -197,3 +200,87 @@ Every turn goes part of the way round a ring, so trips run about twice as far. S
 7 under lights). The gap beats the crown because its through street skips the ring altogether. Reservation stays
 fastest of all. It is what coordinated autonomous cars could do; roundabouts are what people can drive today.
 
+
+## Judging roads over many cities
+
+Random trips to random parking spaces test junctions, but they say nothing about a city, because people go to
+particular places. Optimising roads for one arrangement of homes and jobs is no better. Land use turns over in
+decades and roads stay for centuries. So the question becomes: **which roads serve best across the cities that
+might grow on them?** Judging that needs hundreds of cities per design, and the micro simulation takes seconds a
+city. So there is a second, fast model (`js/assign.js`), the planner's standard one:
+
+- **Land.** `sampleLand` draws a city: 1 to 4 centres of jobs (Gaussian, random strength and spread), homes thinning
+  where jobs crowd, and noise street by street. The noise is a fixed function of position, so every design stands on
+  the same land. Zones are the streets: each street's homes and jobs reach the network at both of its ends.
+- **Trips.** A 60 m cube block of 3.6 m storeys at 50 m² a person holds about 1,200 people; 15% drive in the peak
+  hour. A doubly-constrained gravity model, T_ij ∝ P_i A_j e^(−c_ij/120 s), decides who goes where. It is recomputed
+  from the current times at every iteration, so destinations respond to congestion just as routes do.
+- **Routes.** User equilibrium (Wardrop) by successive averages:
+  - links: BPR times, 1,800 cars an hour a lane;
+  - lights: the HCM signal delay, each approach by its phase's share of the cycle;
+  - roundabout entries: the HCM roundabout delay, with capacity from gap acceptance against the flow circulating
+    past the entry, using the t_c and t_f that selftest 10 measures on the micro simulation.
+- **Scores.** The mean commute; the worst 10% of cities; **access time** (the gravity model's logsum, an effective
+  time to jobs that falls as more jobs come near); how often each design is best; and **regret**, its commute minus
+  the best design's in the same city. Regret is the robustness measure: a design can be good on average and bad in
+  the cities that matter.
+
+Checked (selftest 12):
+- Braess's network takes 65 min at equilibrium, and 80 once the free road is added.
+- The gravity model meets its margins.
+- A crown city at five times the peak reaches equilibrium.
+- A light's low-flow delay (17.5 s six-way, 7.7 s woodpile) is near what the micro simulation measures (16.3 s, 7.5 s).
+
+Against the micro simulation on its own random trips (3 a side), both models rank the gap first and the six-way
+last. The woodpile and the crown come within 5% of each other in both, in opposite order. The micro simulation
+drives 1.3× (grid) to 1.7× (rings) the shortest-path distance: arriving facing the right way for a parking space.
+Why rings cost more there is not pinned down yet.
+
+The reservation junction (no lights) is left out: it has no published capacity model to put in the fast one.
+
+### What 120 cities say (5 dice a side, `node tools/robust.mjs 5 120 4`, ~25 min on 4 cores)
+
+At a realistic peak (22,500 trips an hour) the answer is the same in every city:
+
+| design | commute, mean | worst 10% of cities | access time | best in | regret, mean | regret, worst |
+|---|---|---|---|---|---|---|
+| six-way, lights | 98 s | 104 s | 105 s | 0 of 120 | 36.8 s | 43 s |
+| four-way woodpile, lights | 67 s | 72 s | 70 s | 0 of 120 | 6.1 s | 10 s |
+| crown roundabouts | 71 s | 75 s | 74 s | 0 of 120 | 9.7 s | 12 s |
+| flat rings, third street through | 61 s | 64 s | 63 s | 120 of 120 | 0 s | 0 s |
+
+The cube city has so much street per person (each block shares three tubes, two lanes each way) that a realistic
+peak barely loads it: the busiest links run at a fifth of capacity. Junction delay and distance decide, the same
+everywhere, so the land use hardly matters.
+
+At five times the peak (112,500 trips an hour) it matters a great deal:
+
+| design | commute, mean | worst 10% of cities | access time | best in | regret, mean | regret, worst |
+|---|---|---|---|---|---|---|
+| six-way, lights | 143 s | 295 s | 141 s | 12 of 120 | 26.3 s | 73 s |
+| four-way woodpile, lights | 160 s | 396 s | 139 s | 6 of 120 | 43.4 s | 235 s |
+| crown roundabouts | 191 s | 835 s | 127 s | 0 of 120 | 74.2 s | 1,246 s |
+| flat rings, third street through | 137 s | 489 s | 109 s | 102 of 120 | 20.5 s | 460 s |
+
+The gap rings are still best in most cities, but the six-way with lights has by far the safest tail. The tail is
+one kind of city, the **monocentric** one, where every commute heads for the same place. Mean commute by number
+of job centres:
+
+| centres | six-way, lights | woodpile | crown | gap |
+|---|---|---|---|---|
+| 1 (33 cities) | 193 s | 235 s | 389 s | 245 s |
+| 2 (27) | 134 s | 144 s | 132 s | 106 s |
+| 3 (35) | 123 s | 134 s | 114 s | 95 s |
+| 4 (25) | 115 s | 114 s | 99 s | 87 s |
+
+Lights degrade gradually: a light's capacity is fixed by its green share. A roundabout entry's capacity falls
+exponentially with the flow circulating past it, so when everyone converges on one centre the rings near it
+shut their entries and the city locks up round them. The crown, which puts all six streets on one ring, locks up
+worst. Spread the jobs over two or more centres and roundabouts win at every load. **The junction design and the
+land-use plan are one decision**: roundabouts suit a polycentric city, and lights are the safer bet if one centre
+may dominate.
+
+Caveat: past capacity, MSA converges slowly. In 80 iterations most stressed runs end within 1–5% of equilibrium,
+but 10 crown runs and 6 gap runs end above 5%, all in the concentrated cities. So the size of the roundabouts'
+worst tail is uncertain. That it happens is not: on the 21 cities where every design converged below 1%, the
+ranking is gap 81 s, woodpile 89, crown 90, six-way 108.

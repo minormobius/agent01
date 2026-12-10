@@ -4,6 +4,7 @@ import * as D from '../js/dice.js';
 import * as N from '../js/net.js';
 import { gridNetwork, planCurves } from '../js/grid.js';
 import { ringNetwork, ringShape, singleRoundabout } from '../js/rings.js';
+import * as AS from '../js/assign.js';
 let passes = 0, fails = 0;
 const ok = (c, msg) => { if (c) { passes++; console.log(`  ✓ ${msg}`); } else { fails++; console.log(`  ✗ ${msg}`); } };
 
@@ -242,6 +243,28 @@ const ok = (c, msg) => { if (c) { passes++; console.log(`  ✓ ${msg}`); } else 
     trips += X.stats.trips; }
   ok(onMouths && alternate && inside < 1e-9 && clear >= W && Math.abs(hole - R) < 1e-9 && conn && worst < 0.2 && tf > 2 && tf < 4 && tc > 3 && tc < 6 && overlap === 0 && minGap >= 2.4 && trips > 100,
     `roundabouts: the crown passes through all six mouths, alternately ${(R / Math.sqrt(3)).toFixed(1)} m above and below the plane across (1,1,1), stays inside the ball of radius R that the roads start outside, and away from a road's own mouth keeps ${clear.toFixed(1)} m between centre lines (round ${W} m tubes clear; square ones could graze at the corners, 8.5 m out); a flat ring's hole leaves ${hole.toFixed(0)} m round the through street; every roundabout city reaches everywhere from every arrival (2D, crown, gap; 3 to 6 lanes across, one-way included); gap acceptance on a single-lane ring, measured as in the field, gives t_c ${tc.toFixed(1)} s and t_f ${tf.toFixed(1)} s (the model's window is ${N.GAP.tc} s) and an entry capacity within ${(worst * 100).toFixed(0)}% of Cowan's M3 (${rows.map((x) => `${x.qc.toFixed(0)}/h round: ${x.qe.toFixed(0)} in against ${x.m3.toFixed(0)}`).join(', ')}); busy crown and gap cities safe (${trips} trips, no overlaps, no two cars in a junction closer than ${minGap.toFixed(1)} m)`);
+}
+// 12. the fast model (assign.js), for judging roads over many cities. Braess's paradox to the second: 4,000 trips
+//     O→D, roads O→A and B→D taking q/100 min, O→B and A→D 45 min; equilibrium 65 min, and 80 once a free road A→B
+//     is added. The gravity model meets its margins. On a real network (the crown city, 5× a realistic peak, homes and
+//     jobs from a sampled city) MSA reaches equilibrium (gap under 1%). A low-flow signal delays by Webster's uniform
+//     term, near what the micro simulation measures (six-way 16.3 s, woodpile 7.5 s at 0.3 trips a car an hour). The
+//     land is the same under every design: a street's homes and jobs depend only on where it is.
+{
+  const od = new Float64Array(16); od[3] = 4000; const br = [];
+  for (const extra of [false, true]) { const arcs = [[0, 1, 0, 0.01], [0, 2, 45, 0], [1, 3, 45, 0], [2, 3, 0, 0.01]]; if (extra) arcs.push([1, 2, 0, 0]); br.push(AS.equilibrium(AS.linearGraph(4, arcs), { od }, { iters: 400 }).meanTime); }
+  const r = D.rng(3), n = 12, Pm = Array.from({ length: n }, () => r()), Am = Array.from({ length: n }, () => r()), sP = Pm.reduce((a, b) => a + b), sA = Am.reduce((a, b) => a + b);
+  const cst = Float64Array.from({ length: n * n }, () => 60 + 300 * r()), T = AS.gravity(Pm, Am.map((v) => (v * sP) / sA), cst, 1 / 120, 200);
+  let marg = 0; for (let i = 0; i < n; i++) { let ro = 0, co = 0; for (let j = 0; j < n; j++) { ro += T[i * n + j]; co += T[j * n + i]; } marg = Math.max(marg, Math.abs(ro - Pm[i]) / Pm[i], Math.abs(co - (Am[i] * sP) / sA) / ((Am[i] * sP) / sA)); }
+  const G = AS.fromNet(ringNetwork({ dim: 3, K: 3, kind: 'crown' })), box = [[0, 0, 0], [228, 228, 228]];
+  const land = AS.sampleLand(D.rng(11), box, 108), { H, J, mids } = AS.landOnZones(G, land.homes, land.jobs), Ht = H.reduce((a, b) => a + b), Jt = J.reduce((a, b) => a + b), trips = 5 * 4860;
+  const eq = AS.equilibrium(G, { P: H.map((h) => (h / Ht) * trips), A: J.map((j) => (j / Jt) * trips), beta: 1 / 120 }, { iters: 80 });
+  const w6 = AS.signalDelay(10, 2 * AS.SAT, 18 / 66, 66), w4 = AS.signalDelay(10, 2 * AS.SAT, 18 / 44, 44);
+  const G4 = AS.fromNet(gridNetwork({ dim: 3, K: 3, n: 4, plan: false, junction: 'four' })), land2 = AS.sampleLand(D.rng(11), box, 108), l4 = AS.landOnZones(G4, land2.homes, land2.jobs);
+  const key = (p) => p.map((v) => v.toFixed(3)).join(','), byPos = new Map(mids.map((p, i) => [key(p), H[i]])); let same = 0, shared = 0;
+  l4.mids.forEach((p, i) => { if (byPos.has(key(p))) { shared++; if (Math.abs(byPos.get(key(p)) - l4.H[i]) < 1e-12) same++; } });
+  ok(Math.abs(br[0] - 65) < 1e-6 && Math.abs(br[1] - 80) < 1e-6 && marg < 1e-6 && eq.gap < 0.01 && Math.abs(w6 - 16.3) / 16.3 < 0.1 && Math.abs(w4 - 7.5) / 7.5 < 0.1 && shared > 50 && same === shared,
+    `the fast model: Braess's network takes ${br[0].toFixed(2)} min at equilibrium, ${br[1].toFixed(2)} with the free road added; the gravity model meets its margins (${marg.toExponential(0)}); a crown city at five times a realistic peak reaches equilibrium (gap ${(100 * eq.gap).toFixed(2)}%, ${eq.trips.toFixed(0)} trips an hour, mean ${eq.meanTime.toFixed(0)} s); a light delays ${w6.toFixed(1)} s on the six-way and ${w4.toFixed(1)} s on the woodpile at low flow (the micro simulation waits 16.3 and 7.5 s); the land is the same under every design (${same} of ${shared} shared streets identical)`);
 }
 console.log(`${fails ? '✗' : '✓'} dice: ${passes} passed, ${fails} failed`);
 if (fails) process.exit(1);

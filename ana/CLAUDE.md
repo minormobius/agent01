@@ -211,7 +211,13 @@ One static site: no build, no worker script, no bindings (worker `ana`, assets o
   set `accelerate` (granted cars pull away from where they stand, room to leave projected). The selftest measures
   t_c and t_f by Siegloch's regression and holds capacity to Cowan's M3; feed it random ring traffic, since a
   queue's regular discharge is not what the formula describes. The page runs six-way and four-way on dice.js and
-  crown and gap on net.js (`E` in main.js is the engine; ring lanes drawn as beads). Theory in `drive/VEHICLE.md` §9; sizes and the plan for four-way, Kelvin and
+  crown and gap on net.js (`E` in main.js is the engine; ring lanes drawn as beads). **Judging roads over many cities**: `js/assign.js`
+  (no DOM) is the fast planner's model: `fromNet` (directed arcs with BPR times, HCM signal delay by phase share, HCM
+  roundabout entry delay with gap-acceptance capacity from `RING_GAP`; zones are streets, joined to both ends, and
+  no route passes through a zone), `gravity` (doubly constrained), `equilibrium` (MSA with the gravity model
+  recomputed each iteration; stops at a relative gap of 0.1%), `sampleLand` (centres of jobs, homes, noise fixed by
+  position so every design stands on the same land), `accessTime` (logsum). `tools/robust.mjs` runs designs ×
+  sampled cities × two loads in forked workers. Theory in `drive/VEHICLE.md` §9; sizes and the plan for four-way, Kelvin and
   Voronoi cities in [`dice/SCALE.md`](dice/SCALE.md). See [`dice/README.md`](dice/README.md).
 - **MAP TOOLS at `/maptools/`** (a library, no page): `js/maptools.js` (no DOM: orbit camera about a pivot with
   glides, rays and picking, section planes and slabs, the cut polygon, path stats) and `js/boxes.js` (WebGL2
@@ -245,7 +251,7 @@ node ana/drive/test/steer.selftest.mjs              # ~1 s: the linkage closes, 
 node ana/drive/test/park.selftest.mjs               # ~1 s: PARKING.md's claims: the cap manoeuvre closes, twists by θ, meets √(θ(4π−θ)); twist = enclosed area; the isoperimetric inequality; forward-only θ^(2/3)
 node ana/drive/test/drive.selftest.mjs              # ~13 s: cut buildings vs buildingAt (30,000 points), world = cityPoint, cut cars vs carAt, 200 s of autopilot square and smooth (each turn a circular arc), the turns, both lanes in view, level ground
 node ana/maptools/test/maptools.selftest.mjs        # <1 s: projection = matrix = rays, picking vs marching (with sections), box and cut classification, glides, looking along
-node ana/dice/test/dice.selftest.mjs                # ~60 s: cross-sections, round tubes, the free plan, IDM vs its equilibrium, Webster, no clashes, connected plans, the two fronts, four-way junctions (the woodpile forced, by brute force on a torus; half the wait; pass-through), net.js = dice.js exactly on the grid, curve junctions within noise, phases by colouring, roundabouts (the crown's geometry, connected, gap acceptance vs Cowan M3, safe)
+node ana/dice/test/dice.selftest.mjs                # ~80 s: cross-sections, round tubes, the free plan, IDM vs its equilibrium, Webster, no clashes, connected plans, the two fronts, four-way junctions (the woodpile forced, by brute force on a torus; half the wait; pass-through), net.js = dice.js exactly on the grid, curve junctions within noise, phases by colouring, roundabouts (the crown's geometry, connected, gap acceptance vs Cowan M3, safe), the fast model (Braess, gravity margins, equilibrium, signal delay vs the micro simulation, same land under every design)
 node ana/wing4/test/planform.selftest.mjs           # ~5 s: the edge formula, Lamb's disc from below, the √ jump, ellipses vs E(k), the tabulated square, the data file
 node ana/moonlet/test/moonlet.selftest.mjs           # ~10 s: normal force vs Newton, energy over a hill, crest launches, the friction circle, pedalling vs the force balance, Tsiolkovsky, orbits vs Kepler, the forecast, landings, SAS, the slalom ridden, linking numbers
 ```
