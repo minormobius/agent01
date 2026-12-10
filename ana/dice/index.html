@@ -18,7 +18,7 @@
       <a class="home" href="../">ana</a>
       <b>DICE</b>
       <div class="seg"><button type="button" id="d3B" class="on">3D city</button><button type="button" id="d2B">2D city</button></div>
-      <div class="seg"><button type="button" id="sigB" class="on">signals</button><button type="button" id="resB">no lights</button></div>
+      <div class="seg" id="modeRow"><button type="button" id="sigB" class="on">signals</button><button type="button" id="resB">no lights</button></div>
       <div class="seg"><button type="button" id="x1B">×1</button><button type="button" id="x4B" class="on">×4</button><button type="button" id="x16B">×16</button></div>
       <button type="button" id="pauseB">pause</button>
     </div>
@@ -42,7 +42,7 @@
       <div class="slider"><span>block</span><input type="range" id="bR" min="30" max="120" value="60" step="10" /><span id="bV">60 m</span></div>
       <div class="slider"><span>trips</span><input type="range" id="rR" min="0.05" max="2" value="0.5" step="0.05" /><span id="rV">0.5 /car/h</span></div>
       <div class="slider"><span>green</span><input type="range" id="gR" min="6" max="45" value="18" step="1" /><span id="gV">18 s</span></div>
-      <div class="btns" id="jRow"><span class="lbl">junctions</span><span class="seg2"><button type="button" id="j6" class="on">six-way</button><button type="button" id="j4">four-way</button></span></div>
+      <div class="btns" id="jRow"><span class="lbl">junctions</span><span class="seg2"><button type="button" id="j6" class="on">six-way</button><button type="button" id="j4">four-way</button><button type="button" id="jC">crown</button><button type="button" id="jG">gap</button></span></div>
       <div class="btns"><button type="button" id="webB">Webster timing</button><button type="button" id="planB" class="on">free plan</button><button type="button" id="restartB">restart</button></div>
       <p id="cityNote"></p>
     </section>
@@ -80,6 +80,7 @@
       <p>Cars follow the Intelligent Driver Model (Treiber, Hennecke &amp; Helbing 2000) and change lane to any neighbouring cell when MOBIL's safety test allows. A junction is a box of lane-sized voxels. A car crosses only when every voxel on its path is free for the time it needs it: reservation-based intersection management (Dresser &amp; Stone 2008). Signals add one phase per axis, by hand or by Webster's formula (1958).</p>
       <p>In 2D every crossing pair of lanes meets. In 3D two lanes on different axes meet only if they share their third coordinate, so through traffic on all three axes can be laid out never to meet: the <b>free plan</b>, a quarter of the core per axis. With no lights, the 3D city stops far less than the 2D one. With signals it waits longer, because three phases share the cycle instead of two. The write-up is <a href="../drive/VEHICLE.md" style="color:var(--gold)">VEHICLE.md §9</a>.</p>
       <p><b>Four-way junctions</b> axe roads until every junction keeps four of its six. That decides the whole city: a junction that keeps four loses both roads on one axis, so the axed roads are whole lines, and in a layer every east line crosses every north line, so a layer can axe only one of the two. The only four-way city cut from the cube grid is a woodpile: ana runs everywhere, and the layers alternate between north streets and east streets. It keeps two thirds of the road. The lights drop from three phases to two and the wait at a light halves, but a trip has to climb or drop a layer to change direction (<a href="SCALE.md" style="color:var(--gold)">SCALE.md</a>).</p>
+      <p><b>Roundabouts.</b> Six streets can share one ring. Seen down the junction’s diagonal, the six mouths alternate above and below the plane across it, so a <b>crown</b> passes through all six, rising and falling three times. Every turn becomes a merge, a stretch of ring and a diverge. Or take two axes on a <b>flat ring</b> and send the third street straight through the hole: the <b>gap</b>, where through traffic meets nothing. Entering cars give way to the ring and take gaps, checked against gap-acceptance theory as roundabouts are measured in the field. Nothing has lights.</p>
     </section>
   </div>
 </div>

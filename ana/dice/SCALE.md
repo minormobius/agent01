@@ -151,5 +151,7 @@ What needs generalising:
    to the six-way junction.
 2. ~~The general network and the conflict-table junction.~~ Done: the cubic grid rebuilt through it gives the same
    numbers as now, exactly; general curved junctions on the grid agree within noise.
-3. Kelvin foam (exact coordinates, so its selftest can be exact), then Voronoi with a Lloyd slider, in 2D and 3D.
-4. ALT routing, once a design wants more than about 2,000 junctions.
+3. ~~Roundabouts.~~ Done: the crown on the six-way and flat rings with the third street through the gap (README,
+   *Roundabouts*). The page now runs on net.js for them.
+4. Kelvin foam (exact coordinates, so its selftest can be exact), then Voronoi with a Lloyd slider, in 2D and 3D.
+5. ALT routing, once a design wants more than about 2,000 junctions.

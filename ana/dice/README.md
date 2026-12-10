@@ -49,6 +49,7 @@ pair (`freePlan`). Then ⌊m²/4⌋ lanes per axis cross without ever meeting, w
 - `js/net.js` (no DOM): the same traffic on any street network (`makeSim`, `step`, routes over (node, arriving
   link), junctions as movements booking zones, `conflictTable`, `phasesByColouring`, `curveMovement` for any
   geometry). `js/grid.js` lays the grid out as such a network. See *General networks* below.
+- `js/rings.js` (no DOM): roundabouts (`ringShape`, `ringNetwork`, the bench `singleRoundabout`). See *Roundabouts*.
 - `js/main.js`: the page, drawn by the shared map tools (`../maptools/`): the city in WebGL (east, north, and
   ana up the screen), cars coloured by speed, parked cars grey, signals green/red on each junction or its
   reserved voxels in ice; the selection's card (a road's cross-section, a junction's state, a car's trip); the
@@ -134,5 +135,65 @@ noise:
 | 8-lane tubes, no lights: time standing | 11.0% | 15.6% |
 
 Curves are a little more cautious: they book the car's whole width, while a voxel books one lane cell. No two cars
-in a curved junction come closer than 3 m. The page still runs on dice.js. It moves to net.js when it has a
-non-grid city to show, since drawing one needs convex blocks and cars pointing along their streets.
+in a curved junction come closer than 3 m. The page runs the grid on dice.js and the roundabout cities on net.js.
+
+## Roundabouts
+
+Two ways to put a roundabout on a junction where six streets meet (`js/rings.js`, run by net.js):
+
+- **The crown** answers *is a roundabout tractable on a six-way?* Yes. The six mouths sit at R·(±e₁, ±e₂, ±e₃) round the
+  junction. Seen down the (1,1,1) diagonal they lie on a hexagon, alternately R/√3 above and below the plane across
+  it. One closed curve passes through all six in that order: p(θ) = c + R√(2/3)(cos θ·u + sin θ·v) + (R/√3)·cos 3θ·w,
+  a ring that rises and falls three times like a crown. Every street enters and leaves at its own mouth, and every
+  movement is a merge, a stretch of ring, and a diverge. Away from its own mouth, the ring keeps 14.1 m from any
+  street's centre line, more than a 12 m tube needs if the tube is round. A square tube could graze at its corners,
+  8.5 m out.
+- **The gap** is a flat ring in two of the axes, with the third street straight through the hole. It is R from the ring
+  and crosses nothing, so through traffic on that axis never waits. The through axis is (i + j + k) mod 3, as in the
+  pass-through grid. It is used only inside the city. On the city's surface a through street would run along an
+  edge from corner to corner, and the corners would reach only each other, so surface junctions are crowns.
+
+Rings carry no parking (their sheath is left empty), and cars on a ring keep the right of way. A car entering
+**takes gaps**: it goes only if no ring car will reach the mouth from 1 s before it to `GAP.tc` − 1 s after it
+(`GAP.tc` = 5.2 s, the HCM single-lane critical headway). It counts ring cars at the mouth, on the arc before it, and
+already booked onto that arc. Crossings on a roundabout city accelerate: a granted car pulls away from where it
+stands (`net.accelerate`), and room to leave is projected, not asked of now. Roundabouts also fix the one-way
+problem: every roundabout city is connected, one-way streets included, because a ring is a way round.
+
+**Checked as in the field** (selftest 10). On a single-lane ring, with a random circulating stream fed in (shifted
+exponential headways), the critical gap and follow-up time come from the entries per gap. This is Siegloch's
+regression, g = t₀ + n·t_f, and it gives t_c ≈ 4.4 s and t_f ≈ 2.7 s. The capacity must then follow gap-acceptance
+theory for bunched traffic, Cowan's M3 (Troutbeck's formula with the stream's measured minimum headway and free
+share). It does, within 16% from 200 to 1,000 ring cars an hour.
+
+Two findings came out of the check:
+- **Two kinds of error, one to two seconds each.** A window of t_c after the car plus 1 s before it made the
+  critical gap t_c + 1. On top of that, the car still has to reach the line. The window now spans t_c in all.
+- **Plain Siegloch only holds for random ring traffic.** A queue discharging onto the ring makes even 4 s headways,
+  all just under the critical gap. There, entry capacity falls to a third of the formula's, which is correct
+  behaviour for regular traffic.
+
+The page offers **crown** and **gap** beside six-way and four-way (3D). Ring lanes are drawn as beads, since the
+renderer draws boxes square to the axes. Junction zones booked now show in ice. The rings cut the blocks' corners;
+a real city would chamfer them.
+
+| 3D, 3 seeds of 20 min, 0.3 trips a car an hour | wait at a junction | trip | distance | road |
+|---|---|---|---|---|
+| 3 a side: six-way, lights | 16.3 s | 166 s | 321 m | 8.6 km |
+| 3 a side: six-way, no lights (reservation) | 0.3 s | 69 s | 349 m | 8.6 km |
+| 3 a side: four-way woodpile, lights | 7.5 s | 141 s | 407 m | 5.8 km |
+| 3 a side: crown roundabouts | 0.3 s | 134 s | 711 m | 12.4 km |
+| 3 a side: flat rings, third street through the gap | 0.3 s | 119 s | 674 m | 12.4 km |
+| 6 a side: six-way, lights | 16.5 s | 266 s | 493 m | 52.9 km |
+| 6 a side: six-way, no lights (reservation) | 0.5 s | 101 s | 553 m | 52.9 km |
+| 6 a side: four-way woodpile, lights | 8.2 s | 204 s | 575 m | 35.3 km |
+| 6 a side: crown roundabouts | 0.4 s | 204 s | 1,047 m | 68.6 km |
+| 6 a side: flat rings, third street through the gap | 0.5 s | 168 s | 983 m | 68.8 km |
+
+(`node tools/junctions.mjs 3 6`, about 15 minutes; road counts ring arcs.) Roundabouts take away the stopping:
+at 0.3 s a junction they wait as little as reservation does, and nobody needs to coordinate. They beat lights at
+both sizes, and the gap beats the woodpile too (119 s against 141, 168 s against 204). The price is distance.
+Every turn goes part of the way round a ring, so trips run about twice as far. Speed carries it (20 km/h against
+7 under lights). The gap beats the crown because its through street skips the ring altogether. Reservation stays
+fastest of all. It is what coordinated autonomous cars could do; roundabouts are what people can drive today.
+

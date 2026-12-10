@@ -3,6 +3,7 @@ import * as L from '../js/lanes.js';
 import * as D from '../js/dice.js';
 import * as N from '../js/net.js';
 import { gridNetwork, planCurves } from '../js/grid.js';
+import { ringNetwork, ringShape, singleRoundabout } from '../js/rings.js';
 let passes = 0, fails = 0;
 const ok = (c, msg) => { if (c) { passes++; console.log(`  ✓ ${msg}`); } else { fails++; console.log(`  ✗ ${msg}`); } };
 
@@ -181,6 +182,66 @@ const ok = (c, msg) => { if (c) { passes++; console.log(`  ✓ ${msg}`); } else 
   const rv = stats({ dim: 3, mode: 'reserve', demand: 1500 }, 'voxels'), rc = stats({ dim: 3, mode: 'reserve', demand: 1500 }, 'curves');
   ok(same === cases.length && routes > 0 && phasesOK && conn && Math.abs(sc.wait / sv.wait - 1) < 0.1 && Math.abs(sc.trip / sv.trip - 1) < 0.05 && Math.abs(rc.trip / rv.trip - 1) < 0.05 && rc.stand < 2 * rv.stand + 0.01 && sc.overlap + rc.overlap === 0 && minGap >= 2.4,
     `the general network: the grid run through net.js is dice.js's city to the last digit, seed for seed (${cases.length} cities, 2D and 3D, lights and reservation, one-way, four-way, pass-through, plan on and off; ${passes} junction passes; every car where it was; routes identical); with general junctions (curves from lane to lane, the swept car in half-metre zones) the wait at a light is ${sc.wait.toFixed(1)} s against ${sv.wait.toFixed(1)}, a trip ${sc.trip.toFixed(0)} s against ${sv.trip.toFixed(0)}, cars stand ${(rc.stand * 100).toFixed(1)}% against ${(rv.stand * 100).toFixed(1)}% without lights, and no two cars in a junction come closer than ${minGap.toFixed(2)} m (a car is 2.4 m wide); colouring the conflict table gives the grid's phases (2D two, 3D three, four-way and pass-through two)`);
+}
+// 10. roundabouts. The crown (3D six-way): a ring through the six mouths R·(±eᵢ), which alternate above and below the
+//     plane across (1,1,1), so it rises and falls three times; it keeps clear of every road but at its own mouth.
+//     Flat rings with the third axis through the hole: the through street passes R from the ring. Every roundabout
+//     city reaches everywhere from every arrival (one-way streets too). Entering cars take gaps, checked the way a
+//     roundabout is measured in the field: on a single-lane ring with a random circulating stream, the critical gap
+//     t_c and follow-up t_f come from the entries per gap (Siegloch's regression, g = t₀ + n·t_f), and the entry
+//     capacity must then follow gap-acceptance theory for bunched traffic (Cowan's M3, Troutbeck's formula, with the
+//     stream's measured minimum headway Δ and free share α). And a busy roundabout city is safe.
+{
+  const R = 22, W = 12, cr = ringShape('crown', [0, 0, 0], R, [0, 1]);
+  const heights = cr.mouths.map((m) => { const p = cr.p(m.theta); return [Math.hypot(...p.map((v, k) => v - (k === m.axis ? m.sign * R : 0))), (p[0] + p[1] + p[2]) / Math.sqrt(3)]; });
+  const onMouths = heights.every(([d]) => d < 1e-9), alternate = heights.every(([, h], i) => Math.abs(Math.abs(h) - R / Math.sqrt(3)) < 1e-9 && Math.sign(h) === (i % 2 ? -1 : 1));
+  // the ring stays inside the ball of radius R (touching it only at the mouths) and the roads start outside it; away
+  // from a road's own mouth (more than a tube's width round the ring from it) the ring keeps this far from that road
+  let inside = 0, clear = Infinity; const N0 = 3600, pts = Array.from({ length: N0 }, (_, i) => cr.p((2 * Math.PI * i) / N0)), arc = [0];
+  for (let i = 1; i < N0; i++) arc.push(arc[i - 1] + Math.hypot(...pts[i].map((v, k) => v - pts[i - 1][k])));
+  const total = arc[N0 - 1] + Math.hypot(...pts[0].map((v, k) => v - pts[N0 - 1][k]));
+  for (const m of cr.mouths) { const im = Math.round((m.theta / (2 * Math.PI)) * N0) % N0;
+    for (let i = 0; i < N0; i++) { const p = pts[i]; inside = Math.max(inside, Math.hypot(...p) - R); let ds = Math.abs(arc[i] - arc[im]); ds = Math.min(ds, total - ds); if (ds < W) continue;
+      const t = Math.max(R + 4, m.sign * p[m.axis]), q = p.map((v, k) => v - (k === m.axis ? m.sign * t : 0)); clear = Math.min(clear, Math.hypot(...q)); } }
+  const fl = ringShape('flat', [0, 0, 0], R, [0, 1]); let hole = Infinity; for (let i = 0; i < 360; i++) { const p = fl.p((2 * Math.PI * i) / 360); hole = Math.min(hole, Math.hypot(p[0], p[1])); }
+  let conn = true;
+  for (const K of [2, 3, 4]) for (const n of [3, 4, 6]) for (const kind of ['crown', 'gap']) if (!N.stronglyConnected(N.makeSim(ringNetwork({ dim: 3, K, n, kind }), { fill: 0 }))) conn = false;
+  for (const n of [3, 4, 6]) if (!N.stronglyConnected(N.makeSim(ringNetwork({ dim: 2, K: 3, n }), { fill: 0 }))) conn = false;
+  // the bench: one single-lane roundabout; the east entry always queued; ring cars fed onto the ring just upstream
+  // of its mouth at random (shifted exponential headways, at least 1.6 s), bound for the west arm
+  const bench = (qc, mins, seed) => {
+    const net = singleRoundabout({ dim: 2, n: 4, ringLanes: 1 }), C = N.makeSim(net, { fill: 0, demand: 0, seed }), r = D.rng(seed + 100);
+    const E = net.arms['0+'], Nn = net.arms['1+'], Wl = net.arms['0-'], mouth = E.to, laneOf = (L, d) => Object.values(L.lanes).find((l) => l.dir === d);
+    const slotOn = (L) => { const o = laneOf(L, -1), row = L.slots.findIndex((sl) => Math.abs(C.cs.cells[sl.cell].c[0] - C.cs.cells[o.cell].c[0]) === 1);
+      for (let k = 0; k < 50; k++) { const j = 5 + Math.floor(r() * (L.slots[row].spots.length - 6)); if (L.slots[row].spots[j] === null) return { link: L.id, slot: [row, j], lane: o.id }; } return null; };
+    const eIn = laneOf(E, 1), rIn = laneOf(net.links.find((L) => L.ring && L.to === mouth), 1), last = (ln) => ln.cars.reduce((m, c) => (!m || c.s < m.s ? c : m), null);
+    const seen = new Set(), heads = [], ents = [], T0 = 120; let next = 0;
+    while (C.t < T0 + mins * 60) {
+      const le = last(eIn); if (!le || le.s > 22) { const d = slotOn(Nn); if (d) N.addCar(C, eIn, 0, d).v = 9; }
+      if (qc > 0 && C.t >= next) { const lr = last(rIn); if (!lr || lr.s > 14) { const d = slotOn(Wl); if (d) N.addCar(C, rIn, 0, d).v = 9; } next = C.t + 1.6 - Math.log(1 - r()) * (3600 / qc - 1.6); }
+      N.step(C, 0.2);
+      if (C.t > T0) for (const c of C.active) if (c.state === 'node' && c.inNode.node === mouth && !seen.has(c.id)) { seen.add(c.id); const f = C.lanes[c.inNode.from].link; if (f === E.id) ents.push(C.t); else if (C.links[f].ring) heads.push(C.t); }
+      for (let k = C.cars.length - 1; k >= 0; k--) { const c = C.cars[k]; if (c.state === 'parked') { C.links[c.link].slots[c.slot[0]].spots[c.slot[1]] = null; C.cars.splice(k, 1); C.byId.delete(c.id); } }
+    }
+    const hw = heads.slice(1).map((t, i) => t - heads[i]), n = hw.map((_, i) => ents.filter((t) => t > heads[i] && t <= heads[i + 1]).length);
+    return { hw, n, qe: (ents.length / mins) * 60, qc: (heads.length / mins) * 60 };
+  };
+  const runs = [200, 500, 800, 1100].map((q) => bench(q, 25, 1)), by = {};
+  for (const b of runs) b.hw.forEach((g, i) => { if (b.n[i] >= 1 && b.n[i] <= 4) (by[b.n[i]] ??= []).push(g); });
+  const gp = Object.entries(by).map(([k, gs]) => [+k, gs.reduce((x, y) => x + y, 0) / gs.length]), mx = gp.reduce((x, p) => x + p[0], 0) / gp.length, my = gp.reduce((x, p) => x + p[1], 0) / gp.length;
+  const tf = gp.reduce((x, p) => x + (p[0] - mx) * (p[1] - my), 0) / gp.reduce((x, p) => x + (p[0] - mx) ** 2, 0), t0 = my - tf * mx, tc = t0 + tf / 2;
+  const rows = runs.map((b) => { const hs = b.hw.slice().sort((x, y) => x - y), Dl = hs[Math.floor(hs.length * 0.02)], al = b.hw.filter((h) => h > Dl + 0.5).length / b.hw.length, qs = b.qc / 3600, lam = (al * qs) / (1 - Dl * qs);
+    return { qc: b.qc, qe: b.qe, m3: (3600 * qs * al * Math.exp(-lam * (tc - Dl))) / (1 - Math.exp(-lam * tf)) }; });
+  const worst = Math.max(...rows.map((x) => Math.abs(x.qe / x.m3 - 1)));
+  // a busy city of each kind: safe
+  let overlap = 0, minGap = Infinity, trips = 0;
+  for (const kind of ['crown', 'gap']) { const X = N.makeSim(ringNetwork({ dim: 3, K: 3, kind }), { mode: 'reserve', seed: 9 }); X.demand = 0.6 * X.cars.length;
+    for (let i = 0; i < 6 * 300; i++) { N.step(X, 0.2);
+      for (const lane of X.lanes) { const cs = lane.cars.filter((c) => c.s >= 0).sort((a, b) => b.s - a.s); for (let k = 1; k < cs.length; k++) if (cs[k - 1].s - cs[k].s < D.IDM.L - 0.05) overlap++; }
+      if (i % 3 === 0) { const inn = [...X.active].filter((c) => c.state === 'node').map((c) => ({ nd: c.inNode.node, p: N.carPos(X, c).p })); for (let a = 0; a < inn.length; a++) for (let b = a + 1; b < inn.length; b++) if (inn[a].nd === inn[b].nd) minGap = Math.min(minGap, Math.hypot(...inn[a].p.map((v, k) => v - inn[b].p[k]))); } }
+    trips += X.stats.trips; }
+  ok(onMouths && alternate && inside < 1e-9 && clear >= W && Math.abs(hole - R) < 1e-9 && conn && worst < 0.2 && tf > 2 && tf < 4 && tc > 3 && tc < 6 && overlap === 0 && minGap >= 2.4 && trips > 100,
+    `roundabouts: the crown passes through all six mouths, alternately ${(R / Math.sqrt(3)).toFixed(1)} m above and below the plane across (1,1,1), stays inside the ball of radius R that the roads start outside, and away from a road's own mouth keeps ${clear.toFixed(1)} m between centre lines (round ${W} m tubes clear; square ones could graze at the corners, 8.5 m out); a flat ring's hole leaves ${hole.toFixed(0)} m round the through street; every roundabout city reaches everywhere from every arrival (2D, crown, gap; 3 to 6 lanes across, one-way included); gap acceptance on a single-lane ring, measured as in the field, gives t_c ${tc.toFixed(1)} s and t_f ${tf.toFixed(1)} s (the model's window is ${N.GAP.tc} s) and an entry capacity within ${(worst * 100).toFixed(0)}% of Cowan's M3 (${rows.map((x) => `${x.qc.toFixed(0)}/h round: ${x.qe.toFixed(0)} in against ${x.m3.toFixed(0)}`).join(', ')}); busy crown and gap cities safe (${trips} trips, no overlaps, no two cars in a junction closer than ${minGap.toFixed(1)} m)`);
 }
 console.log(`${fails ? '✗' : '✓'} dice: ${passes} passed, ${fails} failed`);
 if (fails) process.exit(1);

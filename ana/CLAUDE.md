@@ -203,8 +203,15 @@ One static site: no build, no worker script, no bindings (worker `ana`, assets o
   that book zones, `zones` as typed arrays from `packZones`; routes by (node, arriving code 2·link + dir); lines,
   `free` through line and `phases` per node; Webster per node). `js/grid.js` builds the grid for it: `zones: 'voxels'`
   must reproduce dice.js **to the last digit** (selftest 9: keep the two engines in step, or that check fails);
-  `'curves'` uses `curveMovement` (Hermite curve, swept car rasterised into 0.5 m cubes) and `planCurves`. The page
-  still runs on dice.js. Theory in `drive/VEHICLE.md` §9; sizes and the plan for four-way, Kelvin and
+  `'curves'` uses `curveMovement` (Hermite curve, swept car rasterised into 0.5 m cubes) and `planCurves`.
+  **Roundabouts** (`js/rings.js`, on net.js): `ringShape` ('crown': one ring through the six mouths, rising and falling
+  three times about the (1,1,1) diagonal; 'flat': two axes, the third street through the hole), `ringNetwork`
+  (`kind` 'crown' or 'gap'; gap through axes only inside the city), `singleRoundabout` (the bench). Mouth nodes carry
+  `yields` and entries take gaps (`GAP`: a window of tc in all round the car, `after` of it behind); ring networks
+  set `accelerate` (granted cars pull away from where they stand, room to leave projected). The selftest measures
+  t_c and t_f by Siegloch's regression and holds capacity to Cowan's M3; feed it random ring traffic, since a
+  queue's regular discharge is not what the formula describes. The page runs six-way and four-way on dice.js and
+  crown and gap on net.js (`E` in main.js is the engine; ring lanes drawn as beads). Theory in `drive/VEHICLE.md` §9; sizes and the plan for four-way, Kelvin and
   Voronoi cities in [`dice/SCALE.md`](dice/SCALE.md). See [`dice/README.md`](dice/README.md).
 - **MAP TOOLS at `/maptools/`** (a library, no page): `js/maptools.js` (no DOM: orbit camera about a pivot with
   glides, rays and picking, section planes and slabs, the cut polygon, path stats) and `js/boxes.js` (WebGL2
@@ -238,7 +245,7 @@ node ana/drive/test/steer.selftest.mjs              # ~1 s: the linkage closes, 
 node ana/drive/test/park.selftest.mjs               # ~1 s: PARKING.md's claims: the cap manoeuvre closes, twists by θ, meets √(θ(4π−θ)); twist = enclosed area; the isoperimetric inequality; forward-only θ^(2/3)
 node ana/drive/test/drive.selftest.mjs              # ~13 s: cut buildings vs buildingAt (30,000 points), world = cityPoint, cut cars vs carAt, 200 s of autopilot square and smooth (each turn a circular arc), the turns, both lanes in view, level ground
 node ana/maptools/test/maptools.selftest.mjs        # <1 s: projection = matrix = rays, picking vs marching (with sections), box and cut classification, glides, looking along
-node ana/dice/test/dice.selftest.mjs                # ~30 s: cross-sections, round tubes, the free plan, IDM vs its equilibrium, Webster, no clashes, connected plans, the two fronts, four-way junctions (the woodpile forced, by brute force on a torus; half the wait; pass-through), net.js = dice.js exactly on the grid, curve junctions within noise, phases by colouring
+node ana/dice/test/dice.selftest.mjs                # ~60 s: cross-sections, round tubes, the free plan, IDM vs its equilibrium, Webster, no clashes, connected plans, the two fronts, four-way junctions (the woodpile forced, by brute force on a torus; half the wait; pass-through), net.js = dice.js exactly on the grid, curve junctions within noise, phases by colouring, roundabouts (the crown's geometry, connected, gap acceptance vs Cowan M3, safe)
 node ana/wing4/test/planform.selftest.mjs           # ~5 s: the edge formula, Lamb's disc from below, the √ jump, ellipses vs E(k), the tabulated square, the data file
 node ana/moonlet/test/moonlet.selftest.mjs           # ~10 s: normal force vs Newton, energy over a hill, crest launches, the friction circle, pedalling vs the force balance, Tsiolkovsky, orbits vs Kepler, the forecast, landings, SAS, the slalom ridden, linking numbers
 ```

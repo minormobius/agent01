@@ -8,13 +8,19 @@
 //   phases (arrays of line ids, in signal order), zo (zone origin), planZones (Map line → Set of zone ids) };
 // - links: { id, from, to, len (m of street between the junctions), span (m centre to centre, for routes), o (where
 //   the street starts, at the corner of its cross-section), u (unit along), e (unit vectors across, one per cross
-//   coordinate), roles (per lane cell: 0 parks, ±1 the way it runs), plan (Set of cells on the free plan) };
+//   coordinate), roles (per lane cell: 0 parks, ±1 the way it runs, null unused), plan (Set of cells on the free
+//   plan), and optionally v0 (its speed limit) and frameAt(along) → { o, u, e } for a curved street (a ring);
 // - movement(net, node, inCode, ci, outCode, ce): the way a car crosses a junction from cell ci of the street it
 //   arrives on to cell ce of the one it leaves by: { zones: { z, a, b } (typed arrays: zone ids, and the stretch of the
 //   way, in m, on which the car is in each), len, pts (a polyline, for drawing) }. `packZones` makes the arrays.
 //
 // A move along a link is a code: 2·link + (1 if from → to). A car arriving at a node by code h may leave by code w if
 // w ≠ h ^ 1 (no U-turns) and the node's through line allows it (canMove). Routes are by states (node, arriving code).
+//
+// Giving way: a node may list, for an arriving code, the codes it yields to (`yields`: Map code → [codes]), as a
+// roundabout's entries yield to its ring. A yielding car goes only if no car with priority will reach the node within
+// the critical gap of it (`GAP`): gap acceptance. Measured as a roundabout is measured in the field, the entry capacity
+// follows gap-acceptance theory (Cowan's M3, Troutbeck's formula; the selftest holds it to that).
 //
 // Junctions: a movement books its zones for the time it is in them (Dresser & Stone's reservations, with zones of any
 // shape in place of square tiles). Two movements conflict where they share a zone; conflictTable lists that for a node,
@@ -25,6 +31,9 @@ import { crossSection, PITCH } from './lanes.js';
 import { IDM, SLOT, TURN_V, DT_LC, B_SAFE, CLEAR, rng, idm, webster } from './dice.js';
 
 const INF = 0x3fffffff, COS_STRAIGHT = Math.cos((10 * Math.PI) / 180);
+/** Gap acceptance: a yielding car needs a gap of `tc` s between cars with priority (the critical gap) round the moment
+ *  it reaches the line: at least `after` s since the last went by, `tc − after` s before the next comes. */
+export const GAP = { tc: 5.2, after: 1.0 };       // tc: the HCM 2010 single-lane critical headway, 5.19 s
 const dot = (a, b) => a.reduce((s, v, k) => s + v * b[k], 0);
 
 // ---- the simulation -------------------------------------------------------------------------------------------------
@@ -39,6 +48,7 @@ export function makeSim(net, { mode = 'signals', green = 18, lost = 4, webster: 
     L.lanes = {}; L.slots = []; L.cost = Math.round((1000 * L.span) / net.unit);
     for (let ci = 0; ci < cs.cells.length; ci++) {
       const role = L.roles[ci];
+      if (role === null || role === undefined) continue;
       if (role === 0) { L.slots.push({ cell: ci, spots: Array(Math.floor(L.len / SLOT)).fill(null) }); continue; }
       const lane = { id: C.lanes.length, link: L.id, cell: ci, dir: role, cars: [], plan: L.plan.has(ci) };
       C.lanes.push(lane); L.lanes[ci] = lane;
@@ -61,21 +71,30 @@ export function makeSim(net, { mode = 'signals', green = 18, lost = 4, webster: 
   C.signals = { phase: 0 };
   return C;
 }
-function newStats() { return { thruPass: 0, thruWait: 0, trips: 0, tripTime: 0, tripDist: 0, stops: 0, nodeWait: 0, nodePass: 0, conflictsDenied: 0, arrivals: new Map(), log: [] }; }
+function newStats() { return { gapsRefused: 0, thruPass: 0, thruWait: 0, trips: 0, tripTime: 0, tripDist: 0, stops: 0, nodeWait: 0, nodePass: 0, conflictsDenied: 0, arrivals: new Map(), log: [] }; }
 
 // ---- geometry -------------------------------------------------------------------------------------------------------
 
 /** A point on a link: `along` m from where the street starts, in the middle of cell ci. */
 export function linkPoint(C, L, along, ci) {
-  const c = C.cs.cells[ci].c, p = L.o.map((v, k) => v + L.u[k] * along);
-  for (let j = 0; j < c.length; j++) for (let k = 0; k < p.length; k++) p[k] += L.e[j][k] * (c[j] + 0.5) * PITCH;
+  const c = C.cs.cells[ci].c;
+  let p, e;
+  if (L.frameAt) { const F = L.frameAt(along); p = F.o.slice(); e = F.e; } else { p = L.o.map((v, k) => v + L.u[k] * along); e = L.e; }
+  for (let j = 0; j < c.length; j++) for (let k = 0; k < p.length; k++) p[k] += e[j][k] * (c[j] + 0.5) * PITCH;
   return p;
 }
+/** The street's direction `along` m in (its tangent, for a curved one). */
+export const linkDir = (L, along) => (L.frameAt ? L.frameAt(along).u : L.u);
 export function lanePoint(C, lane, s) { const L = C.links[lane.link]; return linkPoint(C, L, lane.dir > 0 ? s : L.len - s, lane.cell); }
-/** The unit direction of a move by code. */
-export const dirOf = (C, code) => { const u = C.links[code >> 1].u; return code & 1 ? u : u.map((v) => -v); };
+/** The unit direction of a move by code: as it arrives at its node (end = true) or as it leaves its first one. */
+export function dirOf(C, code, end = false) {
+  const key = 2 * code + (end ? 1 : 0); C.dirs ??= new Map();
+  let d = C.dirs.get(key); if (d) return d;
+  const L = C.links[code >> 1], fwd = code & 1, u = linkDir(L, fwd === (end ? 1 : 0) ? L.len : 0);
+  d = fwd ? u : u.map((v) => -v); C.dirs.set(key, d); return d;
+}
 /** Does a car turn going from code h to code w (more than 10° off straight)? */
-export const isTurn = (C, h, w) => dot(dirOf(C, h), dirOf(C, w)) < COS_STRAIGHT;
+export const isTurn = (C, h, w) => dot(dirOf(C, h, true), dirOf(C, w)) < COS_STRAIGHT;
 const lineOf = (C, nd, code) => nd.line.get(code >> 1);
 
 /** Zones as typed arrays, from a list of { z, a, b }. */
@@ -168,17 +187,24 @@ function countArrival(C, car, lane, nd) {
 
 // ---- reservations ---------------------------------------------------------------------------------------------------
 
-function free(node, Z, t0, v, t) {
+/** Seconds for a car crossing a junction to cover x m: at a steady v (the grid's model), or from v accelerating at a
+ *  up to vmax (networks with `accelerate`: a car taking a gap from a standstill pulls away, it doesn't crawl). */
+export function crossTime(k, x) {
+  if (!k.a) return x / k.v;
+  const t1 = (k.vmax - k.v) / k.a, x1 = k.v * t1 + (k.a * t1 * t1) / 2;
+  return x <= x1 ? (Math.sqrt(k.v * k.v + 2 * k.a * x) - k.v) / k.a : t1 + (x - x1) / k.vmax;
+}
+function free(node, Z, t0, k, t) {
   for (let i = 0; i < Z.n; i++) {
     const list = node.res.get(Z.z[i]); if (!list) continue;
-    const a = t0 + Z.a[i] / v - CLEAR, b = t0 + (Z.b[i] + IDM.L) / v + CLEAR;
+    const a = t0 + crossTime(k, k.off ? k.off + Z.a[i] : Z.a[i]) - CLEAR, b = t0 + crossTime(k, k.off ? k.off + Z.b[i] + IDM.L : Z.b[i] + IDM.L) + CLEAR;
     for (const r of list) if (r[1] > t && r[0] < b && r[1] > a) return false;
   }
   return true;
 }
-function reserve(node, Z, t0, v) {
+function reserve(node, Z, t0, k) {
   for (let i = 0; i < Z.n; i++) {
-    const a = t0 + Z.a[i] / v - CLEAR, b = t0 + (Z.b[i] + IDM.L) / v + CLEAR;
+    const a = t0 + crossTime(k, k.off ? k.off + Z.a[i] : Z.a[i]) - CLEAR, b = t0 + crossTime(k, k.off ? k.off + Z.b[i] + IDM.L : Z.b[i] + IDM.L) + CLEAR;
     let list = node.res.get(Z.z[i]); if (!list) node.res.set(Z.z[i], (list = []));
     list.push([a, b]);
   }
@@ -294,6 +320,15 @@ function accessLane(C, L, cell) {
 }
 const slotS = (C, lane, j) => { const x = (j + 0.5) * SLOT; return lane.dir > 0 ? x : C.links[lane.link].len - x; };
 
+/** Put a car on a lane, s m along, bound for a slot ({ link, slot: [row, index], lane }): for benches that feed a
+ *  junction directly. The slot is held for it. Returns the car. */
+export function addCar(C, lane, s, dest) {
+  const car = { id: C.nextId++, state: 'drive', lane: lane.id, s, v: 0, lc: C.t, dest, path: null, tripStart: C.t, dist: 0, link: lane.link, slot: null };
+  C.links[dest.link].slots[dest.slot[0]].spots[dest.slot[1]] = 'held';
+  C.cars.push(car); C.byId.set(car.id, car); C.active.add(car); planNext(C, car); lane.cars.push(car);
+  return car;
+}
+
 // ---- the step -------------------------------------------------------------------------------------------------------
 
 export function step(C, dt = 0.2) {
@@ -391,7 +426,7 @@ function laneChange(C, car, lane) {
   lane.cars.splice(lane.cars.indexOf(car), 1); best.ln.cars.push(car); car.lane = best.ln.id; car.lc = C.t;
 }
 function accel(C, car, lane, lead) {
-  let gap = lead ? lead.s - car.s - IDM.L : 1e4, dv = lead ? car.v - lead.v : 0, v0 = IDM.v0;
+  let gap = lead ? lead.s - car.s - IDM.L : 1e4, dv = lead ? car.v - lead.v : 0, v0 = C.links[lane.link].v0 || IDM.v0;
   const toEnd = C.links[lane.link].len - car.s;
   if (car.parking && lane.cell === car.want) { const g = car.parking.s - car.s; if (g < gap) { gap = Math.max(0.01, g + IDM.s0); dv = car.v; } }
   else if (car.parking && car.s > car.parking.s - 2) { car.parking = null; replan(C, car); }
@@ -401,7 +436,9 @@ function accel(C, car, lane, lead) {
     if (!lead && toEnd < reach) tryEnter(C, car, lane);
     if (!car.granted && toEnd < gap) { gap = Math.max(0.01, toEnd + IDM.s0 - 0.5); dv = car.v; }
   }
-  if (car.granted) return 0;
+  if (car.granted) return car.granted.k.a && car.v < car.granted.k.vmax ? car.granted.k.a : 0;   // a booked car holds its speed, or pulls away as booked
+  const nv = car.next && C.links[car.next.link].v0;          // slowing for a slower street ahead
+  if (nv && toEnd < 40) v0 = Math.min(v0, nv);
   return idm(car.v, gap, dv, v0);
 }
 function replan(C, car) { const nd = pickSlot(C, -1); if (nd) { const d = car.dest, sl = C.links[d.link].slots[d.slot[0]]; if (sl.spots[d.slot[1]] === 'held') sl.spots[d.slot[1]] = null; car.dest = nd; car.path = null; } planNext(C, car); }
@@ -409,35 +446,86 @@ function replan(C, car) { const nd = pickSlot(C, -1); if (nd) { const d = car.de
 function tryEnter(C, car, lane) {
   if (!car.next) { replan(C, car); if (!car.next) return; }
   const L = C.links[lane.link], node = C.nodes[car.next.node], inCode = 2 * L.id + (lane.dir > 0 ? 1 : 0);
-  const turn = isTurn(C, inCode, car.next.code);
-  const v = Math.max(3, Math.min(car.v, turn ? TURN_V : IDM.v0)), t0 = C.t + (L.len - car.s) / v;
+  const turn = isTurn(C, inCode, car.next.code), lim = Math.min(L.v0 || IDM.v0, C.links[car.next.link].v0 || IDM.v0);
+  const v = Math.max(3, Math.min(car.v, turn ? TURN_V : IDM.v0, lim));
+  // the crossing's kinematics: the grid's steady speed held from here, or (accelerate) pulling away from where it is,
+  // timed from now with the distance still to the line added to every zone's stretch
+  const acc = C.net.accelerate, d = L.len - car.s;
+  const k = acc ? { v: car.v, a: IDM.a, vmax: Math.max(car.v, Math.min(turn ? TURN_V : IDM.v0, lim)), off: d } : { v, a: 0 };
+  const t0 = acc ? C.t : C.t + d / v, tLine = acc ? C.t + crossTime(k, d) : t0;
   const ex = bestExit(C, node, inCode, lane.cell, car.next.code); if (!ex) return;
   if (!car.counted) { countArrival(C, car, lane, node); car.counted = true; car.arrive = C.t; }
   const line = lineOf(C, node, inCode);
-  if (C.mode === 'signals' && line !== node.free) { const sg = signalAt(C, node); if (sg.phase < 0 || !sg.lines.includes(line) || sg.left < t0 - C.t) return; }
+  if (C.mode === 'signals' && line !== node.free && node.phases.length) { const sg = signalAt(C, node); if (sg.phase < 0 || !sg.lines.includes(line) || sg.left < tLine - C.t) return; }
+  const pri = node.yields && node.yields.get(inCode);
+  if (pri && !gapFree(C, node, pri, tLine)) { C.stats.gapsRefused++; return; }
   const outLane = C.links[car.next.link].lanes[ex.ce], last = outLane.cars.reduce((m, o) => (!m || o.s < m.s ? o : m), null);
-  if (last && last.s < IDM.L + IDM.s0 + 2) return;
-  if (!free(node, ex.mv.zones, t0, v, C.t)) { C.stats.conflictsDenied++; return; }
-  reserve(node, ex.mv.zones, t0, v);
-  car.granted = { node: node.id, mv: ex.mv, v, t0, out: outLane.id };
-  car.v = v;
+  if (acc ? !roomAhead(C, car, outLane, C.t + crossTime(k, d + ex.mv.len)) : last && last.s < IDM.L + IDM.s0 + 2) return;
+  if (!free(node, ex.mv.zones, t0, k, C.t)) { C.stats.conflictsDenied++; return; }
+  reserve(node, ex.mv.zones, t0, k);
+  car.granted = { node: node.id, mv: ex.mv, v, k, t0, out: outLane.id, from: L.id };
+  C.into ??= new Map(); if (!C.into.has(car.next.link)) C.into.set(car.next.link, new Set()); C.into.get(car.next.link).add(car);
+  if (!acc) car.v = v;
   C.stats.nodePass++; C.stats.nodeWait += C.t - car.arrive;
   if (line === node.free && !turn) { C.stats.thruPass++; C.stats.thruWait += C.t - car.arrive; }
 }
+/** Room to leave, projected (networks with `accelerate`): where the cars ahead on the leaving lane will be when this
+ *  one reaches it at time tOut, if each pulls away at IDM's acceleration up to the lane's limit. The grid's engine
+ *  asks only that the last car be a car length and a bit clear now, which holds back a queue taking a gap. */
+function roomAhead(C, car, outLane, tOut) {
+  const Lo = C.links[outLane.link], vmax = Lo.v0 || IDM.v0, need = IDM.L + IDM.s0;
+  const ahead = (s, v) => { const dt = tOut - C.t, t1 = Math.max(0, (vmax - v) / IDM.a); return dt <= t1 ? s + v * dt + (IDM.a * dt * dt) / 2 : s + v * t1 + (IDM.a * t1 * t1) / 2 + vmax * (dt - t1); };
+  for (const o of outLane.cars) if (o !== car && ahead(o.s, o.v) < need) return false;
+  const coming = C.into && C.into.get(Lo.id);
+  if (coming) for (const o of coming) { if (o === car || !o.granted || o.granted.out !== outLane.id) continue;
+    const s = o.state === 'node' ? o.inNode.u - o.granted.mv.len : -(C.links[o.granted.from].len - o.s + o.granted.mv.len);
+    if (ahead(s, o.v) < need) return false; }
+  return true;
+}
+/** When do cars with priority reach node nd by the codes `pri`? Those crossing it now (a moment ago), those on the
+ *  link itself, and those already booked onto it through the node before (in it, or still on their way to it). */
+function priorityArrivals(C, nd, pri) {
+  const out = [], links = new Set(pri.map((c) => c >> 1));
+  // those crossing the node now, from a priority street: they reached the line a moment ago
+  for (const car of C.active) if (car.state === 'node' && car.inNode.node === nd.id && links.has(C.lanes[car.inNode.from].link)) out.push(C.t - car.inNode.u / Math.max(car.inNode.v, 2));
+  for (const code of pri) {
+    const L = C.links[code >> 1], d = code & 1 ? 1 : -1;
+    // the earliest each could arrive: pulling away at IDM's acceleration up to the street's limit
+    const vmax = L.v0 || IDM.v0, soonest = (x, v) => crossTime({ v: Math.max(v, 0.5), a: IDM.a, vmax: Math.max(vmax, v) }, Math.max(0, x));
+    for (const ci in L.lanes) { const ln = L.lanes[ci]; if (ln.dir !== d) continue; for (const car of ln.cars) out.push(C.t + soonest(L.len - car.s, car.v)); }
+    const coming = C.into && C.into.get(L.id); if (!coming) continue;
+    for (const car of coming) {
+      const g = car.granted; if (!g || C.lanes[g.out].link !== L.id) continue;
+      const rest = car.state === 'node' ? g.mv.len - car.inNode.u : C.links[g.from].len - car.s + g.mv.len;
+      out.push(C.t + soonest(rest + L.len, car.v));
+    }
+  }
+  return out;
+}
+/** Gap acceptance: the yielding car needs a gap of GAP.tc s round its arrival t0, GAP.after s of it behind (no car
+ *  with priority in (t0 − after, t0 + tc − after)). */
+function gapFree(C, nd, pri, t0) {
+  for (const t of priorityArrivals(C, nd, pri)) if (t > t0 - GAP.after && t < t0 + GAP.tc - GAP.after) return false;
+  return true;
+}
+export { priorityArrivals };
 function enterNode(C, car, lane) {
   lane.cars.splice(lane.cars.indexOf(car), 1);
   const g = car.granted;
   if (!g) { car.s = C.links[lane.link].len - 0.1; lane.cars.push(car); car.v = 0; return; }
-  car.state = 'node'; car.inNode = { node: g.node, mv: g.mv, u: 0, v: g.v, from: lane.id };
+  car.state = 'node'; car.inNode = { node: g.node, mv: g.mv, u: 0, v: car.v, from: lane.id };
   car.lastLane = lane.id;
 }
 function moveInNode(C, car, dt) {
-  const st = car.inNode; st.u += (car.v = st.v) * dt;
+  const st = car.inNode, k = car.granted.k;
+  if (k.a) { const v1 = Math.min(k.vmax, st.v + k.a * dt); st.u += ((st.v + v1) / 2) * dt; car.v = st.v = v1; }
+  else st.u += (car.v = st.v) * dt;
   if (st.u < st.mv.len) return;
   const outLane = C.lanes[car.granted.out];
   car.state = 'drive'; car.lane = outLane.id; car.s = Math.min(0, st.u - st.mv.len);
   const last = outLane.cars.reduce((m, o) => (!m || o.s < m.s ? o : m), null);
   if (last) car.s = Math.min(car.s, last.s - IDM.L - 0.5);
+  if (C.into) C.into.get(outLane.link)?.delete(car);
   car.granted = null; car.inNode = null; car.counted = false; car.lc = C.t;
   outLane.cars.push(car);
   planNext(C, car);
@@ -462,7 +550,8 @@ export function carPos(C, car) {
   }
   if (car.state === 'node') return alongPolyline(car.inNode.mv.pts, car.inNode.u);
   const lane = C.lanes[car.lane];
-  return { p: lanePoint(C, lane, car.s), d: dirOf(C, 2 * lane.link + (lane.dir > 0 ? 1 : 0)) };
+  const L = C.links[lane.link], u = linkDir(L, lane.dir > 0 ? car.s : L.len - car.s);
+  return { p: lanePoint(C, lane, car.s), d: lane.dir > 0 ? u : u.map((v) => -v) };
 }
 export function summary(C) {
   const S = C.stats, moving = [...C.active].filter((c) => c.state === 'drive' || c.state === 'node'), slots = C.links.reduce((s, L) => s + L.slots.reduce((t, sl) => t + sl.spots.length, 0), 0);
@@ -482,7 +571,7 @@ export function summary(C) {
 export function curveMovement(C, nd, inCode, ci, outCode, ce, { h = 0.5, r = 1.2, step = 0.1 } = {}) {
   const L = C.links[inCode >> 1], OL = C.links[outCode >> 1];
   const P0 = linkPoint(C, L, inCode & 1 ? L.len : 0, ci), P1 = linkPoint(C, OL, outCode & 1 ? 0 : OL.len, ce);
-  const d0 = dirOf(C, inCode), d1 = dirOf(C, outCode), chord = Math.hypot(...P1.map((v, k) => v - P0[k]));
+  const d0 = dirOf(C, inCode, true), d1 = dirOf(C, outCode), chord = Math.hypot(...P1.map((v, k) => v - P0[k]));
   const at = (t) => { const t2 = t * t, t3 = t2 * t, a = 2 * t3 - 3 * t2 + 1, b = t3 - 2 * t2 + t, c = -2 * t3 + 3 * t2, d = t3 - t2; return P0.map((v, k) => a * v + b * chord * d0[k] + c * P1[k] + d * chord * d1[k]); };
   const N = Math.max(8, Math.ceil(chord / step)), pts = [P0], arc = [0];
   for (let i = 1; i <= N; i++) { const p = at(i / N), q = pts[i - 1]; pts.push(p); arc.push(arc[i - 1] + Math.hypot(...p.map((v, k) => v - q[k]))); }
