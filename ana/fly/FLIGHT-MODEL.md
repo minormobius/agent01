@@ -39,3 +39,12 @@ model would get a correct predicted path, impact time included, at no extra cost
 
 On my side, fly would then replace the rates with forces (thrust, lift, drag, weight), turn by banking, and show
 stall in the predicted path.
+
+## 2026-12-10: the law at Re 400–1600, and the lift factor P6 carries
+
+Re-vendored `vendor/kata/law.js` at kata's `527a99455b08`: sections now run to Re 1600 (polars to 10°). kata's
+flow computation of the round wing (card c-28da8ee81939d, W2 draft 8 §7) finds lift 0.91 of the lifting line at
+Re 400–1600 (0.89 at Re 100), drag within 1% of the law. So P6 multiplies the law's C_L by 0.91 and keeps C_D. With
+that, best glide for τ 0.05, a/c 4, within the polars: **2.08 at Re 400, 2.74 at Re 800, 3.49 at Re 1600** (τ 0.1:
+1.75, 2.32, 2.75). P5's "nothing past 2:1" holds only below Re ~400; a 4D aeroplane at Re ≥ 800 glides. FLY's
+model will fly there. The law's STATUS still lists "anything above Re 200" as provisional.

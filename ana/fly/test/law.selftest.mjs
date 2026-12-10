@@ -29,6 +29,11 @@ else console.log("  · kata/wing4/js/law.js is not in this tree; `node ana/fly/t
   const shape = { kind: 'disc', aOverC: 4 }, deg = Math.PI / 180;
   let best = 0, at = 0; for (let d = 0; d <= 18; d += 0.5) { const c = L.coefficients(shape, d * deg, { section: { tau: 0.05, Re: 200 } }); if (c.CL / c.CD > best) { best = c.CL / c.CD; at = d; } }
   ok(best > 1 && best < 2.2, `best glide at Re 200, τ 0.05, a/c 4: ${best.toFixed(2)} at ${at}° (kata's P5: nothing past 2:1)`);
+  // kata's Re 400–1600 sections (2026-12-09): the 2:1 wall is a low-Re one. Polars stop at 10°, so scan within them,
+  // and apply the measured 0.91 of lifting-line lift (c-28da8ee81939d) that P6 must carry: still past 3:1 at Re 1600.
+  const glide = (Re, f) => { let b = 0; for (let d = 0; d <= 10; d += 0.25) { const c = L.coefficients(shape, d * deg, { section: { tau: 0.05, Re } }); b = Math.max(b, f * c.CL / c.CD); } return b; };
+  const g16 = glide(1600, 0.91), g4 = glide(400, 0.91);
+  ok(g4 > 2 && g16 > 3 && glide(800, 0.91) > g4 && g16 > glide(800, 0.91), `best glide ×0.91 lift, τ 0.05, a/c 4: ${g4.toFixed(2)} at Re 400, ${g16.toFixed(2)} at Re 1600 (past 2:1 from Re 400)`);
   const z = L.coefficients(shape, 0, { section: { tau: 0.1, Re: 100 } }); ok(Math.abs(z.CL) < 0.01 && z.CD > 0.3, 'zero angle: no lift, profile drag only');
   const neg = L.coefficients(shape, -5 * deg, { section: { tau: 0.1, Re: 100 } }), pos = L.coefficients(shape, 5 * deg, { section: { tau: 0.1, Re: 100 } });
   ok(near(neg.CL, -pos.CL, 1e-9) && near(neg.CD, pos.CD, 1e-9), 'a symmetric section: C_L odd and C_D even in α');
