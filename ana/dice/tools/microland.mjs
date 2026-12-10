@@ -1,7 +1,8 @@
 // The micro simulation on land-use trips: each junction design × a city of one centre and of four × three loads,
 // 4 dice a side, 12 simulated minutes. Says whether the city keeps up (completed trips match demand and the number of
 // cars on the road holds) or is locking up (the cars on the road keep climbing). Forked workers, one run each.
-// node ana/dice/tools/microland.mjs [K=4] [minutes=12] [workers=4] [block=60]
+// node ana/dice/tools/microland.mjs [K=4] [minutes=12] [workers=4] [block=60] [n=4]
+// n is the street tube's cells a side (4: 4 driving lanes a street; 6: 16). LOADS=0.5,1,2 sets the loads.
 // The demand is 180 trips an hour for each 60 m cube of block (people ∝ block volume); PER_BLOCK=1 keeps it at 180 a
 // block whatever its size, which isolates the longer roads from the extra people.
 import { fork } from 'node:child_process';
@@ -12,10 +13,10 @@ import { gridNetwork } from '../js/grid.js';
 import { ringNetwork } from '../js/rings.js';
 import { rng } from '../js/dice.js';
 
-const [K = 4, MINS = 12, W = 4, B = 60] = process.argv.slice(2, 6).map(Number), P = B + 12, PER = process.env.PER_BLOCK ? 1 : (B / 60) ** 3;
-const DESIGNS = { 'six-way, lights': () => gridNetwork({ dim: 3, K, B, n: 4, plan: false }), 'woodpile, lights': () => gridNetwork({ dim: 3, K, B, n: 4, plan: false, junction: 'four' }),
-  'crown': () => ringNetwork({ dim: 3, K, B, kind: 'crown' }), 'gap rings': () => ringNetwork({ dim: 3, K, B, kind: 'gap' }) };
-const CENTRES = [1, 4], LOADS = [0.5, 1, 1.5], PEAK = 180;   // 180 trips an hour a block: 1,200 people, 15% driving
+const [K = 4, MINS = 12, W = 4, B = 60, n = 4] = process.argv.slice(2, 7).map(Number), P = B + 3 * n, PER = process.env.PER_BLOCK ? 1 : (B / 60) ** 3;
+const DESIGNS = { 'six-way, lights': () => gridNetwork({ dim: 3, K, B, n, plan: false }), 'woodpile, lights': () => gridNetwork({ dim: 3, K, B, n, plan: false, junction: 'four' }),
+  'crown': () => ringNetwork({ dim: 3, K, B, n, kind: 'crown' }), 'gap rings': () => ringNetwork({ dim: 3, K, B, n, kind: 'gap' }) };
+const CENTRES = [1, 4], LOADS = process.env.LOADS ? process.env.LOADS.split(',').map(Number) : [0.5, 1, 1.5], PEAK = 180;   // 180 trips an hour a block: 1,200 people, 15% driving
 const jobs = []; for (const d of Object.keys(DESIGNS)) for (const c of CENTRES) for (const l of LOADS) jobs.push([d, c, l]);
 
 export function run([design, centres, load]) {
