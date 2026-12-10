@@ -1,0 +1,35 @@
+== pass 11 score, tol 0.06 s
+at 3.70 midi 60.86: pair 6 [0.14s/4.3dB 0.26s/11.5dB 0.82s/7.8dB 1.22s/6.8dB 1.58s/6.7dB 1.98s/9.3dB] ctrl 2 [0.76s/6.5dB 0.82s/6.2dB] pair-only 5 [0.14s/4.3dB 0.26s/11.5dB 1.22s/6.8dB 1.58s/6.7dB 1.98s/9.3dB]
+at 10.30 midi 65.84: pair 4 [0.78s/5.7dB 1.36s/7.0dB 1.68s/6.4dB 1.96s/7.0dB] ctrl 1 [0.68s/7.1dB] pair-only 4 [0.78s/5.7dB 1.36s/7.0dB 1.68s/6.4dB 1.96s/7.0dB]
+at 15.90 midi 62.90: pair 2 [0.96s/11.0dB 1.64s/10.5dB] ctrl 1 [0.66s/12.4dB] pair-only 2 [0.96s/11.0dB 1.64s/10.5dB]
+at 21.50 midi 62.90: pair 2 [0.96s/11.0dB 1.64s/10.5dB] ctrl 1 [0.66s/12.4dB] pair-only 2 [0.96s/11.0dB 1.64s/10.5dB]
+at 26.60 midi 49.98: pair 2 [1.86s/9.3dB 1.92s/8.0dB] ctrl 1 [1.72s/12.7dB] pair-only 2 [1.86s/9.3dB 1.92s/8.0dB]
+at 31.90 midi 52.02: pair 0 [-] ctrl 1 [1.54s/7.6dB] pair-only 0 [-]
+== pass 11 score, tol 0.1 s
+at 3.70 midi 60.86: pair 6 [0.14s/4.3dB 0.26s/11.5dB 0.82s/7.8dB 1.22s/6.8dB 1.58s/6.7dB 1.98s/9.3dB] ctrl 2 [0.76s/6.5dB 0.82s/6.2dB] pair-only 5 [0.14s/4.3dB 0.26s/11.5dB 1.22s/6.8dB 1.58s/6.7dB 1.98s/9.3dB]
+at 10.30 midi 65.84: pair 4 [0.78s/5.7dB 1.36s/7.0dB 1.68s/6.4dB 1.96s/7.0dB] ctrl 1 [0.68s/7.1dB] pair-only 3 [1.36s/7.0dB 1.68s/6.4dB 1.96s/7.0dB]
+at 15.90 midi 62.90: pair 2 [0.96s/11.0dB 1.64s/10.5dB] ctrl 1 [0.66s/12.4dB] pair-only 2 [0.96s/11.0dB 1.64s/10.5dB]
+at 21.50 midi 62.90: pair 2 [0.96s/11.0dB 1.64s/10.5dB] ctrl 1 [0.66s/12.4dB] pair-only 2 [0.96s/11.0dB 1.64s/10.5dB]
+at 26.60 midi 49.98: pair 2 [1.86s/9.3dB 1.92s/8.0dB] ctrl 1 [1.72s/12.7dB] pair-only 2 [1.86s/9.3dB 1.92s/8.0dB]
+at 31.90 midi 52.02: pair 0 [-] ctrl 1 [1.54s/7.6dB] pair-only 0 [-]
+== pass 11 score, tol 0.2 s
+at 3.70 midi 60.86: pair 6 [0.14s/4.3dB 0.26s/11.5dB 0.82s/7.8dB 1.22s/6.8dB 1.58s/6.7dB 1.98s/9.3dB] ctrl 2 [0.76s/6.5dB 0.82s/6.2dB] pair-only 5 [0.14s/4.3dB 0.26s/11.5dB 1.22s/6.8dB 1.58s/6.7dB 1.98s/9.3dB]
+at 10.30 midi 65.84: pair 4 [0.78s/5.7dB 1.36s/7.0dB 1.68s/6.4dB 1.96s/7.0dB] ctrl 1 [0.68s/7.1dB] pair-only 3 [1.36s/7.0dB 1.68s/6.4dB 1.96s/7.0dB]
+at 15.90 midi 62.90: pair 2 [0.96s/11.0dB 1.64s/10.5dB] ctrl 1 [0.66s/12.4dB] pair-only 2 [0.96s/11.0dB 1.64s/10.5dB]
+at 21.50 midi 62.90: pair 2 [0.96s/11.0dB 1.64s/10.5dB] ctrl 1 [0.66s/12.4dB] pair-only 2 [0.96s/11.0dB 1.64s/10.5dB]
+at 26.60 midi 49.98: pair 2 [1.86s/9.3dB 1.92s/8.0dB] ctrl 1 [1.72s/12.7dB] pair-only 0 [-]
+at 31.90 midi 52.02: pair 0 [-] ctrl 1 [1.54s/7.6dB] pair-only 0 [-]
+== pass 12 score, tol 0.2 s
+at 3.70 midi 60.86: pair 6 [0.14s/4.3dB 0.26s/11.5dB 0.82s/7.8dB 1.22s/6.8dB 1.58s/6.7dB 1.98s/9.3dB] ctrl 2 [0.76s/6.5dB 0.82s/6.2dB] pair-only 5 [0.14s/4.3dB 0.26s/11.5dB 1.22s/6.8dB 1.58s/6.7dB 1.98s/9.3dB]
+at 10.30 midi 65.84: pair 4 [0.78s/5.7dB 1.36s/7.0dB 1.68s/6.4dB 1.96s/7.0dB] ctrl 1 [0.68s/7.1dB] pair-only 3 [1.36s/7.0dB 1.68s/6.4dB 1.96s/7.0dB]
+at 15.90 midi 62.90: pair 2 [0.96s/11.0dB 1.64s/10.5dB] ctrl 1 [0.66s/12.4dB] pair-only 2 [0.96s/11.0dB 1.64s/10.5dB]
+at 21.50 midi 62.90: pair 2 [0.96s/11.0dB 1.64s/10.5dB] ctrl 1 [0.66s/12.4dB] pair-only 2 [0.96s/11.0dB 1.64s/10.5dB]
+at 26.60 midi 49.98: pair 2 [1.86s/9.3dB 1.92s/8.0dB] ctrl 1 [1.72s/12.7dB] pair-only 0 [-]
+at 31.90 midi 52.02: pair 0 [-] ctrl 1 [1.54s/7.5dB] pair-only 0 [-]
+== coda cell, pass 11 score: pair against piano-cell-in-equal
+coda cell 1 midi 61 miss -13.7 c: pair range 21.2 dB, ctrl range 10.6 dB, pair peak 34.1, ctrl peak 38.1
+coda cell 2 midi 62 miss -2.0 c: pair range 28.2 dB, ctrl range 35.8 dB, pair peak 38.1, ctrl peak 38.1
+coda cell 3 midi 61 miss -13.7 c: pair range 20.6 dB, ctrl range 13.9 dB, pair peak 38.5, ctrl peak 41.4
+coda cell 4 midi 59 miss 3.9 c: pair range 6.9 dB, ctrl range 6.9 dB, pair peak 39.6, ctrl peak 40.2
+== song.wav
+93cede1f327ddb7af866790f23fe6a2f373fcad4b189146fb5a7957d2afdac7d
