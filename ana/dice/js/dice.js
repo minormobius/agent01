@@ -17,9 +17,9 @@ import { crossSection, freePlan, PITCH } from './lanes.js';
 export const IDM = { v0: 13.9, T: 1.2, s0: 2, a: 1.5, b: 2.0, L: 4.5, delta: 4 };
 export const SLOT = 6;                  // m of kerb per parked car
 export const TURN_V = 7;                // m/s, the speed a turning car slows to
-const DT_LC = 3;                        // s between a car's lane changes
-const B_SAFE = 4;                       // m/s², MOBIL's safe braking for the new follower
-const CLEAR = 0.6;                      // s of clearance either side of a voxel reservation
+export const DT_LC = 3;                        // s between a car's lane changes
+export const B_SAFE = 4;                       // m/s², MOBIL's safe braking for the new follower
+export const CLEAR = 0.6;                      // s of clearance either side of a voxel reservation
 
 export function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 

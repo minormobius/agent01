@@ -46,11 +46,14 @@ pair (`freePlan`). Then ⌊m²/4⌋ lanes per axis cross without ever meeting, w
 
 - `js/lanes.js` (no DOM): cross-sections, round tubes, crossings, the free plan.
 - `js/dice.js` (no DOM): the city (`makeCity`), `step`, `carPos`, `summary`, Webster's formulas.
+- `js/net.js` (no DOM): the same traffic on any street network (`makeSim`, `step`, routes over (node, arriving
+  link), junctions as movements booking zones, `conflictTable`, `phasesByColouring`, `curveMovement` for any
+  geometry). `js/grid.js` lays the grid out as such a network. See *General networks* below.
 - `js/main.js`: the page, drawn by the shared map tools (`../maptools/`): the city in WebGL (east, north, and
   ana up the screen), cars coloured by speed, parked cars grey, signals green/red on each junction or its
   reserved voxels in ice; the selection's card (a road's cross-section, a junction's state, a car's trip); the
   NOW panel; **two fronts** (the same settings in both cities, signals and no lights, 15 simulated minutes each).
-- `test/dice.selftest.mjs` (~6 s): every claim above.
+- `test/dice.selftest.mjs` (~30 s): every claim above.
 - [`SCALE.md`](SCALE.md): how big it can go in a browser, and the plan for other designs (four-way junctions,
   Kelvin foam, Voronoi).
 
@@ -97,3 +100,38 @@ passes straight through on free voxels, with no turns and no light; which axis i
 
 The wait at a light halves and through traffic barely waits, but trips drive about 40% further, so four-way
 loses in small cities and wins from about 6 a side. More in [SCALE.md](SCALE.md).
+
+## General networks
+
+`js/net.js` runs the same models on any street network, so that Kelvin-foam and Voronoi cities can be built next. A
+network is nodes with positions, and links with a length, a direction and a frame across them (one unit vector per
+cross-section coordinate), so lane cells stay a grid across each tube. What changed from the grid's engine:
+
+- **Junctions are movements booking zones.** A movement is the way from one lane to another through a junction. It
+  lists the zones it passes and the stretch of the way spent in each, and a car books those zones for the time it
+  needs them (Dresser & Stone's reservations, with zones of any shape). Two movements conflict where they share a
+  zone. On the grid the zones are the lane voxels. On any other geometry, `curveMovement` lays a smooth curve from
+  lane to lane and rasterises the car's swept body (half-width 1.2 m) into half-metre cubes. Lanes 3 m apart
+  leave 0.6 m between bodies, more than a cube, so neighbouring lanes never share a zone.
+- **Phases come from the conflict table.** `phasesByColouring` groups a junction's street lines so that no two in
+  one phase have conflicting movements. Lines are the pairs of streets that continue straight through a junction.
+- **Routes are by (junction, arriving link).** A link costs its length (1000 for an average link), a turn of more than
+  10° costs 1, and there are still no U-turns. A junction can name a line that runs straight through, as at a
+  four-way junction.
+- **Webster times each junction by its own flows.** The grid's engine times all junctions together, by axis.
+
+The check (selftest 9): the grid laid out this way (`js/grid.js`) is dice.js's city to the last digit, seed for seed.
+That holds over eight cities: 2D and 3D, lights and reservation, one-way streets, four-way junctions, and the free
+plan on and off. With the general curved junctions instead of voxels, the same grid gives the same traffic within
+noise:
+
+| 3D grid, 2 a side, 3 seeds of 10 minutes | voxel junctions | curve junctions |
+|---|---|---|
+| lights: wait at the line | 15.7 s | 16.4 s |
+| lights: mean trip | 126 s | 127 s |
+| no lights: time standing | 0.9% | 1.2% |
+| 8-lane tubes, no lights: time standing | 11.0% | 15.6% |
+
+Curves are a little more cautious: they book the car's whole width, while a voxel books one lane cell. No two cars
+in a curved junction come closer than 3 m. The page still runs on dice.js. It moves to net.js when it has a
+non-grid city to show, since drawing one needs convex blocks and cars pointing along their streets.

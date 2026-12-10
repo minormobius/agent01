@@ -115,6 +115,12 @@ there: relaxed 3D Voronoi keeps some disorder. A continuous slider from random t
 axis in its own right, and FLY's CORE⁴ (`fly/js/core4.js`) already uses Kelvin's cell and the BCC centres for its
 districts.
 
+**The general network is done (December 2026)**: `js/net.js`, with `js/grid.js` rebuilding the grid through it to
+the last digit (README, *General networks*). It differs from the sketch below in one place. Junction zones are a
+raster of each movement's swept car, not a table of curve pairs. A table of pairs could not reproduce the grid's
+voxels exactly, and the raster can. The conflict table is derived from the zones. Still to do from the list: the
+drawing (convex blocks, oriented cars) and a free plan searched per junction.
+
 What needs generalising:
 
 - **Network:** nodes with positions, links with a direction and length, and each tube with its own cross-section
@@ -135,7 +141,7 @@ What needs generalising:
 ### Order of work
 
 1. ~~Four-way pinning on the grid.~~ Done: the penalty belongs to the six-way junction; four-way wins from about 6 a side.
-2. The general network and the conflict-table junction, checked by rebuilding the cubic grid through it and getting
-   the same numbers as now. That is the test that the generalisation is right.
+2. ~~The general network and the conflict-table junction.~~ Done: the cubic grid rebuilt through it gives the same
+   numbers as now, exactly; general curved junctions on the grid agree within noise.
 3. Kelvin foam (exact coordinates, so its selftest can be exact), then Voronoi with a Lloyd slider, in 2D and 3D.
 4. ALT routing, once a design wants more than about 2,000 junctions.
