@@ -42,7 +42,7 @@
 </p>
 <p class="claims-note" id="claims-note">
   An entry with a claimed resolution keeps its place, status and odds until the claim is accepted. It carries a dashed
-  <span class="claim-pill claim-proof">claimed</span> marker, and the dashed chip below the search box shows only those.
+  <span class="claim-pill claim-proof">claimed</span> marker. The chips below the search box show only the claimed entries, or only those with no claim.
 </p>
 <p>
   This page is the index — and, by default, a <strong>difficulty ranking</strong>. Every entry
@@ -163,17 +163,23 @@ const FIELDS = [...byLabel.values()].sort((a, b) => b.n - a.n || a.label.localeC
 
 const chipsEl = document.getElementById('chips');
 const activeFields = new Set();
-let claimedOnly = false;
+// '' (every entry), 'claimed' or 'unclaimed'. The two chips are exclusive; clicking the active one clears it.
+let claimFilter = '';
 const N_CLAIMED = ROWS.filter(r => r._claim).length;
 function renderChips() {
   chipsEl.innerHTML = '';
   if (N_CLAIMED) {
-    const cl = document.createElement('span');
-    cl.className = 'chip claim-chip' + (claimedOnly ? ' active' : '');
-    cl.textContent = `claimed since ${CLAIM_SINCE} · ${N_CLAIMED}`;
-    cl.title = 'entries with a claimed proof, disproof or partial result, not yet accepted';
-    cl.onclick = () => { claimedOnly = !claimedOnly; renderChips(); apply(); };
-    chipsEl.appendChild(cl);
+    for (const [key, label, title] of [
+      ['claimed', `claimed since ${CLAIM_SINCE} · ${N_CLAIMED}`, 'entries with a claimed proof, disproof or partial result, not yet accepted'],
+      ['unclaimed', `no claim · ${ROWS.length - N_CLAIMED}`, 'entries with nothing claimed since the list was written'],
+    ]) {
+      const cl = document.createElement('span');
+      cl.className = 'chip claim-chip' + (key === 'unclaimed' ? ' unclaimed' : '') + (claimFilter === key ? ' active' : '');
+      cl.textContent = label;
+      cl.title = title;
+      cl.onclick = () => { claimFilter = claimFilter === key ? '' : key; renderChips(); apply(); };
+      chipsEl.appendChild(cl);
+    }
   }
   const all = document.createElement('span');
   all.className = 'chip' + (activeFields.size === 0 ? ' active' : '');
@@ -249,7 +255,8 @@ function apply() {
   const terms = q ? q.split(/\s+/) : [];
   let rows = ROWS.filter(r => {
     if (activeFields.size && !activeFields.has(r.fieldLabel)) return false;
-    if (claimedOnly && !r._claim) return false;
+    if (claimFilter === 'claimed' && !r._claim) return false;
+    if (claimFilter === 'unclaimed' && r._claim) return false;
     return terms.every(t => r._hay.includes(t));
   });
   rows.sort((a, b) => {
@@ -303,6 +310,7 @@ apply();
   const SHOW = 12;
   ol.innerHTML = all.map((x, i) => `<li${i >= SHOW ? ' class="more" hidden' : ''}>
       <span class="cd">${CONJ.esc(fmt(x.k.date))}</span>
+      <span class="cst status-${x.r._statusKey}" title="the entry's status in this index, which a claim does not change"><span class="status-dot"></span>listed ${CONJ.esc(CONJ.statusLabel(x.r.status))}</span>
       ${CONJ.claimPill(x.k)}
       <a href="c.html?id=${encodeURIComponent(x.id)}">${CONJ.esc(x.r.name)}</a>
       <span class="cs">${CONJ.esc(first(x.k.scope))}</span>
