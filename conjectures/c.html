@@ -21,6 +21,7 @@
 </footer>
 
 <script src="data.js"></script>
+<script src="claims.js"></script>
 <script src="common.js"></script>
 <script>
 // ─────────────────────────────────────────────────────────────────────
@@ -77,16 +78,50 @@ if (idx < 0) {
       </div>
     </div>` : '';
 
+  const claims = CONJ.claimsFor(c.id);
+  const lead = CONJ.leadClaim(c.id);
+  const fmtDate = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const claimHtml = (k) => {
+    const src = (CONJ.CLAIMS.sources || {})[k.source] || { label: k.source };
+    const papers = (k.papers || []).map(p => {
+      const u = CONJ.paperUrl(p);
+      return `<li>${u ? `<a href="${CONJ.esc(u)}" target="_blank" rel="noopener">${CONJ.esc(p.t)} ↗</a>` : CONJ.esc(p.t)}</li>`;
+    }).join('');
+    const where = [
+      k.family ? `<a href="https://proofs.mino.mobi/#r${CONJ.esc(k.family)}">result family ${CONJ.esc(k.family)} on proofs.mino.mobi</a>` : '',
+      k.page ? `<a href="https://proofs.mino.mobi/${CONJ.esc(k.page)}">a worked page</a>` : '',
+    ].filter(Boolean).join(' · ');
+    return `<div class="claim">
+      <div class="claim-head">${CONJ.claimPill(k)}<span>${CONJ.esc(fmtDate(k.date))}</span><span>source: ${src.url ? `<a href="${CONJ.esc(src.url)}">${CONJ.esc(src.label)}</a>` : CONJ.esc(src.label)}</span>${k.lean ? '<span>Lean formalization published (not run by us)</span>' : ''}</div>
+      <p>${CONJ.esc(k.scope)}</p>
+      ${k.caveat ? `<p class="caveat">${CONJ.esc(k.caveat)}</p>` : ''}
+      ${papers ? `<ul>${papers}</ul>` : ''}
+      ${where ? `<p class="caveat">See ${where}.</p>` : ''}
+    </div>`;
+  };
+  const srcNotes = [...new Set(claims.map(k => k.source))]
+    .map(key => (CONJ.CLAIMS.sources || {})[key]).filter(Boolean)
+    .map(s0 => `<strong>${CONJ.esc(s0.label)}:</strong> ${CONJ.esc(s0.note)}`).join('<br>');
+  const claimsPanel = claims.length ? `
+    <div class="panel claims k-${CONJ.esc(lead.kind)}">
+      <h3>Claimed since this entry was written</h3>
+      ${claims.map(claimHtml).join('')}
+      <p class="fine">A claim is not a result. This entry stays open, with its status and odds unchanged, until the claim is accepted.
+      We have not checked the mathematics. ${srcNotes}</p>
+    </div>` : '';
+
   el.innerHTML = `
     <div class="detail-field"><span class="cdot" style="background:${color}"></span>${CONJ.esc(meta.label)}${c.subfield ? ' · ' + CONJ.esc(c.subfield) : ''}</div>
     <h1>${CONJ.esc(c.name)}</h1>
     <div class="detail-meta">
       ${c.posedBy || c.posedYear ? `<span>posed ${CONJ.esc(c.posedBy || '')}${c.posedBy && c.posedYear ? ', ' : ''}${c.posedYear ? CONJ.esc(c.posedYear) : ''}</span>` : ''}
       <span class="status-${sKey}"><span class="status-dot"></span>${CONJ.esc(CONJ.statusLabel(c.status))}</span>
+      ${lead ? CONJ.claimPill(lead) : ''}
       <span>disproof: ${CONJ.esc(dtag)}</span>
       ${c.prize ? `<span>◆ ${CONJ.esc(c.prize)}</span>` : ''}
     </div>
     ${hardnessPanel}
+    ${claimsPanel}
 
     <div class="panel statement">
       <h3>The conjecture</h3>

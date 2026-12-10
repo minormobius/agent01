@@ -29,6 +29,15 @@
   isn't a sum of two primes, one graph that can't be reconstructed from its pieces, one starting
   value that sends the Collatz map to infinity. Find it and the conjecture falls.
 </p>
+<p class="claims-note" id="claims-note">
+  Every entry was open when this list was written (24 July 2026). Since then, a number of them have been
+  <strong>claimed</strong> proved or disproved: in the <a href="https://github.com/openai/math">openai/math</a>
+  release of model-written papers, in arXiv preprints (several crediting an AI model with the proof), and in
+  formalizations published by Anthropic and others. None of it had been refereed when we listed it, and a few
+  claims we found predate the list and were missed when it was written. Those entries carry a dashed <span class="claim-pill claim-proof">claimed</span>
+  marker and a section on their page saying exactly what is claimed. They stay in the list, with their status and
+  odds unchanged, until a result is accepted. Use the dashed chip below to see only them.
+</p>
 <p>
   This page is the index — and, by default, a <strong>difficulty ranking</strong>. Every entry
   carries a score: our estimate of the <strong>probability it is still unproven in 2126</strong>,
@@ -101,6 +110,7 @@
 </footer>
 
 <script src="data.js"></script>
+<script src="claims.js"></script>
 <script src="common.js"></script>
 <script>
 // ─────────────────────────────────────────────────────────────────────
@@ -122,7 +132,9 @@ const ROWS = RAW.map(c => {
     _color: `var(${meta.css})`,
     _statusKey: sKey,
     statusRank: sKey === 'partial' ? 2 : sKey === 'mostly' ? 1 : 0,
-    _hay: [c.name, c.statement, c.field, c.subfield, (c.tags || []).join(' '), c.posedBy]
+    _claim: CONJ.leadClaim(c.id),
+    _hay: [c.name, c.statement, c.field, c.subfield, (c.tags || []).join(' '), c.posedBy,
+           CONJ.claimsFor(c.id).map(k => `${k.verdict} claimed ${k.scope}`).join(' ')]
       .join(' ').toLowerCase(),
   };
 });
@@ -137,12 +149,26 @@ for (const r of ROWS) {
   const e = byLabel.get(r.fieldLabel) || { label: r.fieldLabel, color: r._color, n: 0 };
   e.n++; byLabel.set(r.fieldLabel, e);
 }
+const CLAIM_SINCE = (() => {
+  const d = new Date((CONJ.CLAIMS.since || '2026-07-24') + 'T00:00:00Z');
+  return d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+})();
 const FIELDS = [...byLabel.values()].sort((a, b) => b.n - a.n || a.label.localeCompare(b.label));
 
 const chipsEl = document.getElementById('chips');
 const activeFields = new Set();
+let claimedOnly = false;
+const N_CLAIMED = ROWS.filter(r => r._claim).length;
 function renderChips() {
   chipsEl.innerHTML = '';
+  if (N_CLAIMED) {
+    const cl = document.createElement('span');
+    cl.className = 'chip claim-chip' + (claimedOnly ? ' active' : '');
+    cl.textContent = `claimed since ${CLAIM_SINCE} · ${N_CLAIMED}`;
+    cl.title = 'entries with a claimed proof, disproof or partial result, not yet accepted';
+    cl.onclick = () => { claimedOnly = !claimedOnly; renderChips(); apply(); };
+    chipsEl.appendChild(cl);
+  }
   const all = document.createElement('span');
   all.className = 'chip' + (activeFields.size === 0 ? ' active' : '');
   all.textContent = `all · ${ROWS.length}`;
@@ -186,6 +212,7 @@ function render(rows) {
       <td class="name-cell">
         <span class="swatch" style="background:${r._color}"></span>
         <a href="${href}">${CONJ.esc(r.name)}</a>
+        ${r._claim ? CONJ.claimPill(r._claim) : ''}
         <span class="stmt">${CONJ.esc(r.statement)}</span>
       </td>
       <td class="field-cell hide-sm">
@@ -216,6 +243,7 @@ function apply() {
   const terms = q ? q.split(/\s+/) : [];
   let rows = ROWS.filter(r => {
     if (activeFields.size && !activeFields.has(r.fieldLabel)) return false;
+    if (claimedOnly && !r._claim) return false;
     return terms.every(t => r._hay.includes(t));
   });
   rows.sort((a, b) => {

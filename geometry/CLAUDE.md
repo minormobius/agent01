@@ -34,6 +34,33 @@ MANAGED — additive launch via deploy-math.yml (Worker `math`, custom_domain ma
 
 Single-file static canvas pages on extremal-geometry results, sharing a scaffold (crumb → mino.mobi, accent colour, sister crossref, tabs, docs). Hub at `/geometry/` (sortable resemblance table + roadmap in `geometry/IDEAS.md`). Members: `erdos`, `guthkatz`, `hadwiger`, `runner`, `kakeya`, `capset`, `szemeredi-trotter`, `heilbronn`, `borsuk`, `viazovska`, `cohomology`, `voronoi`, `arnold`, `szilassi`, `csaszar`, `equivelar`, `chair44`, `grad`; plus the adjacent `/elements/` periodic-table mandala. Pure static — deploy with the root Pages site. When adding one: follow `geometry/IDEAS.md` anti-patterns, validate the math in the commit body, add to the root `index.html` PROJECTS array, and re-run `scripts/generate-search-catalog.mjs` + `scripts/generate-og-card.mjs`.
 
+## `/conjectures/`: claimed resolutions (`claims.js`)
+
+`data.js` was written on 2026-07-24 and lists open problems only. **`claims.js`**
+(hand-edited, `window.CONJECTURE_CLAIMS`) records what has been *claimed* since,
+keyed by conjecture id: kind (proof, disproof, partial), what exactly is claimed
+against the index's own statement, the date, the source, the papers, whether a
+Lean formalization is published, and what the claim does not cover. The index
+shows a dashed pill under the name and a "claimed since" filter chip. Each
+`c.html` page gets a "Claimed since this entry was written" panel.
+
+- **A claim never edits an entry.** Status and odds stay as written until a
+  result is accepted (refereed, or checked independently). Only then move it
+  out of the list or change its status.
+- The first pass (2026-12-10) covered the openai/math release (mapped by
+  reading every family's summary and abstracts; proofs.mino.mobi's `conj` flag
+  marks those families) and other claims from 2024 to Dec 2026, every one resolved
+  at its primary link (arXiv's API, a clone, or a fetch). Five predate the
+  entry and were missed when it was written (unit distance, Borsuk 63, Jacobian,
+  cycle double cover, lonely runner); their caveats say so.
+- Left out on purpose: abc, Bombieri–Lang and Skolem, announced on 2026-12-07
+  with only Lean statements ending in `sorry`; and Zauner, where the sources
+  disagree about scope.
+
+```bash
+node conjectures/claims.selftest.mjs   # every key in data.js, kinds, dates, sources, paper dirs and Lean flags against proofs/data.js
+```
+
 ## `/cohomology/` — the one page with its own engine module
 
 `cohomology/` breaks the pack's single-file rule on purpose, following
