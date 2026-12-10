@@ -1,0 +1,23 @@
+$ python kata/wing4/disc4.py geom=disc a=4 alpha=6 Re=1600 T=30 h0=0.014 dt=0.00125
+disc-a4-al6-Re1600-t0.1-h0.014: 328345 tets, 487016 velocity nodes, new mesh, 5s
+setup 58s; starting at t = 0 of 30
+t   1.00  C_L +0.3121  C_D 0.1238  rate 8.31e-01  cg failures 0  1222s
+t   2.00  C_L +0.3111  C_D 0.1148  rate 7.00e-01  cg failures 0  2322s
+t   3.00  C_L +0.2922  C_D 0.1109  rate 6.47e-01  cg failures 0  3407s
+t   4.00  C_L +0.2784  C_D 0.1089  rate 5.99e-01  cg failures 0  4542s
+t   5.00  C_L +0.2695  C_D 0.1077  rate 5.52e-01  cg failures 0  5626s
+t   6.00  C_L +0.2642  C_D 0.1070  rate 5.08e-01  cg failures 0  6706s
+t   7.00  C_L +0.2611  C_D 0.1066  rate 4.73e-01  cg failures 0  7787s
+t   8.00  C_L +0.2592  C_D 0.1063  rate 4.44e-01  cg failures 0  8850s
+t   9.00  C_L +0.2578  C_D 0.1062  rate 4.18e-01  cg failures 0  9909s
+t  10.00  C_L +0.2570  C_D 0.1061  rate 3.96e-01  cg failures 0  10960s
+t  11.00  C_L +0.2565  C_D 0.1060  rate 3.79e-01  cg failures 0  11991s
+t  12.00  C_L +0.2562  C_D 0.1059  rate 3.66e-01  cg failures 0  13010s
+t  13.00  C_L +0.2560  C_D 0.1059  rate 3.56e-01  cg failures 0  14038s
+t  14.00  C_L +0.2559  C_D 0.1059  rate 3.47e-01  cg failures 0  15052s
+t  15.00  C_L +0.2558  C_D 0.1059  rate 3.32e-01  cg failures 0  16078s
+t  16.00  C_L +0.2558  C_D 0.1059  rate 2.44e-01  cg failures 0  17110s
+t  17.00  C_L +0.2557  C_D 0.1059  rate 1.53e-01  cg failures 0  18145s
+t  18.00  C_L +0.2557  C_D 0.1059  rate 1.26e-01  cg failures 0  19158s
+
+[cut at the deadline, 330 min]
