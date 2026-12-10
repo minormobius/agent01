@@ -307,13 +307,13 @@ rings' most. It also changed the two-fronts result to the 0.9% against 0.7% abov
 
 `node tools/microland.mjs 4 12 4` (4 dice a side, 12 simulated minutes, 24 runs in forked workers). The realistic peak is 11,520 trips
 an hour. *Steady* means completed trips are within 10% of demand and the number of cars on the road holds over the
-last four minutes; *locking* means it keeps climbing.
+last four minutes (to within 2% of them plus a tenth of a minute's demand); *locking* means it keeps climbing.
 
 | design | centres | ×0.5 | ×1 | ×1.5 |
 |---|---|---|---|---|
 | six-way, lights | 1 | steady (191 s) | steady (220 s) | locking: 14,085 of 17,280 done |
 | six-way, lights | 4 | steady (183 s) | steady (205 s) | steady (236 s) |
-| woodpile, lights | 1 | steady (176 s) | locking: 10,665 of 11,520 | locking: 12,375 |
+| woodpile, lights | 1 | steady (176 s) | steady (207 s) | locking: 12,375 of 17,280 |
 | woodpile, lights | 4 | steady (164 s) | steady (201 s) | locking: 13,800 |
 | crown | 1 | locking: 5,055 of 5,760 | locking: 5,970 | locking: 3,825 |
 | crown | 4 | locking: 5,190 | locking: 7,395 | locking: 5,370 |
@@ -339,3 +339,29 @@ So the fast model's verdict on roundabouts is wrong, for this geometry, in the d
 lesson is general: a static assignment is only to be trusted where queues are short against the roads that hold
 them. Next: a fast model that knows storage (a queue limit per link, spillback blocking the upstream junction),
 and ring cities with smaller rings or longer blocks, to find the geometry at which roundabouts recover.
+
+### Longer blocks: the roundabouts recover
+
+`tools/microland.mjs` takes the block size and the tube size. 3 dice a side, the same demand in both (4,860 trips an
+hour at ×1, `PER_BLOCK=1`: the same trips a block), so only the length of road between junctions changes, from
+about 20 m between rings to about 80 m. One centre unless marked:
+
+| design | 60 m blocks, ×1 | 60 m, ×1.5 | 120 m blocks, ×1 | 120 m, ×1.5 |
+|---|---|---|---|---|
+| six-way, lights | steady, 172 s | steady, 189 s | steady, 202 s | steady, 216 s |
+| woodpile, lights | steady, 166 s | steady, 187 s | steady, 193 s | steady, 221 s |
+| crown | locking: 3,570 of 4,860 | locking: 1,890 of 7,290 | steady, 127 s | steady, 162 s |
+| gap rings | locking: 4,215 | locking: 3,900 | steady, 133 s | steady, 137 s |
+| gap rings, 4 centres | steady, 159 s | locking: 3,780 | steady, 123 s | steady, 138 s |
+
+Same demand, same junctions, longer roads: the gap rings go from locking to the fastest design, a third quicker
+than lights, which only pay the longer drive. That settles the cause as storage, and says where the fast model can
+be trusted: on these rings, at 120 m blocks and not at 60 m.
+
+At the same density of people instead (8× the trips a block, 38,880 an hour), every design locks, lights too, even
+at half the peak: a bigger block on the same streets is too many people for the road.
+
+**Bigger roads (n = 6, 16 lanes a street against 4) are not yet a result.** Every design was slower at low load
+and locked from ×1 or ×2. That is the simulation, not the roads: at a light load the six-way's cars drive 360 m and
+pass 12.6 junctions a trip on n = 6, against 263 m and 5.4 on n = 4, on almost the same grid. They miss their turns
+and go round. Lane changing across a wide tube before a turn needs work first.

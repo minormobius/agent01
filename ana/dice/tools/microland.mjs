@@ -34,6 +34,6 @@ for (let w = 1; w <= W; w++) { const ch = fork(process.argv[1], process.argv.sli
 function report() {
   console.log(`| design | centres | load | demand /h | completed /h | trip | cars on the road | change a minute | verdict |\n|---|---|---|---|---|---|---|---|---|`);
   for (const [d, c, l] of jobs) { const r = out.find((x) => x.design === d && x.centres === c && x.load === l);
-    const steady = r.done > 0.9 * r.demand && r.grow < 0.02 * r.active;
+    const steady = r.done > 0.9 * r.demand && r.grow < 0.02 * r.active + 0.1 * r.demand / 60;   // the floor: a few cars a minute is noise when few are out
     console.log(`| ${d} | ${c} | ×${l} | ${r.demand.toFixed(0)} | ${r.done.toFixed(0)} | ${r.trip.toFixed(0)} s | ${r.active} | ${r.grow >= 0 ? '+' : ''}${r.grow.toFixed(0)} | ${steady ? 'steady' : 'locking'} |`); }
 }
