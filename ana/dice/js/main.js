@@ -65,7 +65,7 @@ function build(keepView = false) {
 function cityNote() {
   const C = S.C, cs = C.cs, lanesWay = cs.travel / (cs.travel > 1 ? 2 : 1);
   $('cityNote').textContent = S.dim === 3
-    ? `Tubes ${C.W} m square: ${cs.n} × ${cs.n} cells, ${cs.park} parking rows round ${cs.travel} lane${cs.travel > 1 ? 's' : ''} (${cs.travel > 1 ? `${lanesWay} each way` : 'one way'}). ${C.K ** 3} dice, ${C.nodes.length} junctions ${C.four ? `(${C.nodes.filter((x) => D.throughAxis(C, x) >= 0).length} four-way, the rest on the edge)` : S.junction === 'four' ? 'of up to six roads (four-way needs two-way streets: 4 lanes across or more)' : 'of up to six roads'}, ${C.links.length} blocks of street, ${C.cars.length.toLocaleString()} cars.`
+    ? `Tubes ${C.W} m square: ${cs.n} × ${cs.n} cells, ${cs.park} parking rows round ${cs.travel} lane${cs.travel > 1 ? 's' : ''} (${cs.travel > 1 ? `${lanesWay} each way` : 'one way'}). ${C.K ** 3} dice, ${C.nodes.length} junctions ${C.axed ? 'of four roads (fewer on the edge): ana everywhere, and the layers alternating north and east streets' : S.junction === 'four' ? 'of up to six roads (four-way needs two-way streets: 4 lanes across or more)' : 'of up to six roads'}, ${C.links.length} blocks of street, ${C.cars.length.toLocaleString()} cars.`
     : `Streets ${C.W} m wide: ${cs.n} cells across, ${cs.park} parking rows beside ${cs.travel} lane${cs.travel > 1 ? 's' : ''}. ${C.K ** 2} blocks, ${C.nodes.length} junctions of up to four roads, ${C.links.length} blocks of street, ${C.cars.length.toLocaleString()} cars.`;
 }
 function home(animate = true) {
@@ -324,7 +324,7 @@ function drawCard() {
     const nd = C.nodes[s.ref], roads = C.links.filter((Lk) => Lk.from === nd.id || Lk.to === nd.id).length, now = [...nd.res.values()].filter((l) => l.some((r) => r[0] <= C.t && r[1] >= C.t)).length;
     $('xsT').textContent = `JUNCTION ${nd.idx.join(', ')}`;
     const ex = D.throughAxis(C, nd), sg = D.signalAt(C, nd), pair = D.phaseAxes(C, nd);
-    const kind = ex >= 0 ? `A four-way junction: it joins ${AX[pair[0]]} and ${AX[pair[1]]}, and ${AX[ex]} passes straight through. ` : C.four ? 'On the city’s edge, so it joins all its roads. ' : '';
+    const kind = C.axed ? `A four-way junction: it joins ${AX[pair[0]]} and ${AX[pair[1]]}; this layer’s ${AX[D.missingAxis(C, nd)]} streets are axed. ` : ex >= 0 ? `It joins ${AX[pair[0]]} and ${AX[pair[1]]}, and ${AX[ex]} passes straight through. ` : C.through ? 'On the city’s edge, so it joins all its roads. ' : '';
     $('xsNote').textContent = `${roads} roads meet here. ${kind}${C.mode === 'signals' ? (sg.axis >= 0 ? `Green now along ${AX[sg.axis]}, ${sg.left.toFixed(0)} s left` : 'All red between phases') + ` (${sg.axes.length} phases).` : `${now} of its ${C.n ** C.dim} voxels booked right now.`} Double-tap to turn about it; measure from it with M.`;
     return;
   }
@@ -363,7 +363,7 @@ function drawXS(Lk) {
 // ---- facts ------------------------------------------------------------------------------------------------------------
 function facts() {
   const C = S.C, s = D.summary(C), mm = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
-  const sig = C.mode === 'signals' ? (() => { const nd = C.nodes.find((x) => D.throughAxis(C, x) >= 0) || C.nodes[0], sg = D.signalAt(C, nd); return `${sg.axes.length} phases, ${sg.cycle.toFixed(0)} s cycle (${sg.greens.map((x) => x.toFixed(0)).join(' / ')} s green)${C.four ? '; the through axis has none' : ''}`; })() : 'none: cars book the junction’s voxels';
+  const sig = C.mode === 'signals' ? (() => { const nd = C.nodes.find((x) => D.throughAxis(C, x) >= 0) || C.nodes[0], sg = D.signalAt(C, nd); return `${sg.axes.length} phases, ${sg.cycle.toFixed(0)} s cycle (${sg.greens.map((x) => x.toFixed(0)).join(' / ')} s green)${C.through ? '; the through axis has none' : ''}`; })() : 'none: cars book the junction’s voxels';
   const behind = !S.paused && S.rate10 < S.speed * 0.9;
   const rows = [
     ['time', `${mm(s.t)}${S.paused ? ' (paused)' : behind ? ` (×${S.rate10.toFixed(1)}: as fast as this machine goes)` : ''}`], ['moving', `${s.moving.toLocaleString()} cars`], ['parked', `${s.parked.toLocaleString()} of ${s.slots.toLocaleString()} spaces`],

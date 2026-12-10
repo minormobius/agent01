@@ -61,33 +61,40 @@ axis. That suits the grid. Each of the designs below needs some of it generalise
 
 ### 1. Four-way junctions in the cubic grid (small: inside today's model)
 
-Each junction joins two of its three axes. The third axis passes straight through, with no turns, on lanes laid out
-not to meet the others: the free plan already proves such lanes exist. Signals drop from three phases to two, which
-is the 2D city's count, so this tests directly whether the 3D city's signal penalty (Webster: ×2.2 the wait) is the
-price of six-way junctions or of 3D itself. Routes get longer, because some turns are no longer allowed; the
-distance tables already carry the arrival axis, so a forbidden turn is one check. Which two axes each junction joins
-is the design question: by parity, by layer, or by district.
+**Done (December 2026), by axing roads.** Every junction keeps four of its six roads. That one rule decides the city:
 
-**Done (December 2026).** Which axis passes through is set by parity: (i + j + k) mod 3, so each axis gets a third
-of the junctions, and at the city's edge every junction is ordinary (a through street there could never be reached).
-Streets must be two-way: on the one-way grid (n = 3) some arrivals are stranded, so four-way falls back to six. The
-sweep (`node tools/fourway.mjs K`, signals, 3 seeds, 20 minutes, 0.3 trips a car an hour):
+- A junction that keeps four loses both roads on one axis. A road joins two junctions, and both ends must agree on
+  whether it exists, so the axed roads are whole lines, and every junction lies on exactly one.
+- In a layer across ana, every east line crosses every north line. Axed lines of both kinds would cross at a junction
+  lying on two, so each layer axes all its east streets or all its north ones.
+- The same holds in the planes along ana: in each, every ana line crosses every line across it. So an axed ana line
+  makes its whole east–ana plane axe ana lines only, and those lines cross every north street, so no north street can
+  be axed anywhere. Its north–ana plane rules out axed east streets the same way. Then every junction axes ana: flat
+  layers with no way between them.
 
-| dice a side | six-way: wait at a light, trip | four-way: wait, through traffic, trip | four-way against six |
-|---|---|---|---|
-| 3 | 16.3 s, 166 s (321 m) | 10.2 s, 0.1 s (17% of crossings), 185 s (447 m) | trip +11% |
-| 6 | 16.5 s, 266 s (493 m) | 8.3 s, 0.2 s (24% of crossings), 262 s (710 m) | trip −2% |
-| 9 | 16.4 s, 362 s (646 m) | 7.6 s, 0.3 s (27% of crossings), 331 s (916 m) | trip −9% |
-| 12 | 16.0 s, 446 s (776 m) | 7.2 s, 0.4 s (28% of crossings), 396 s (1092 m) | trip −11% |
+So the only four-way city cut from the cube grid is a **woodpile**: ana runs everywhere and the layers alternate
+between north streets and east streets. (Which axis runs everywhere is a choice of name; the layers can follow any
+sequence that uses both kinds, and alternating is the even one.) The selftest checks the claim by brute force on a
+4 × 4 × 4 torus: all 45 consistent choices are woodpiles (3 × 2⁴, less the 3 counted twice). The woodpile keeps two
+thirds of the road, and every junction has two light phases, as in the 2D city. Streets must be two-way: one-way
+streets (n = 3) strand some trips in an even-sized city, so four-way falls back to six there.
 
-- **The signal penalty is the six-way junction, not 3D.** The wait at a light drops from about 16 s to 7–10 s, and the
-  through traffic (a sixth to over a quarter of all crossings) waits a fraction of a second.
-- **The price is distance:** trips drive about 40% further at every size (39% at 3 a side, 41% at 12). The
-  shortest route between two junctions is still within 2.5% of the L1 distance; the extra comes from having to
-  arrive on the right axis, able to turn into the destination street (from 1.7 to 2.1 extra blocks between random
-  lanes on an empty network, at 3 and 6 a side), and from detours around queues.
-- **The crossover is near 6 a side.** Small cities lose time to the extra blocks (+11% at 3); big ones win, because a
-  long trip crosses many junctions and saves the wait at each (−9% at 9, −11% at 12).
+The sweep (`node tools/fourway.mjs K`, signals, 3 seeds of 20 minutes, 0.3 trips a car an hour). Parking scales with
+road, so the woodpile has two thirds of the cars and the traffic per km of road is the same:
+
+| dice a side | six-way: wait at a light, trip | four-way (woodpile): wait, trip | four-way trip against six | pass-through: wait, trip |
+|---|---|---|---|---|
+| 3 | 16.3 s, 166 s (321 m) | 7.5 s, 141 s (407 m) | −15% (road 6.9 km against 10.4) | 10.2 s, 185 s (447 m) |
+| 6 | 16.5 s, 266 s (493 m) | 8.2 s, 204 s (575 m) | −23% (road 42.3 km against 63.5) | 8.3 s, 262 s (710 m) |
+| 9 | 16.4 s, 362 s (646 m) | 8.6 s, 273 s (742 m) | −25% (road 129.6 km against 194.4) | 7.6 s, 331 s (916 m) |
+
+- **The woodpile wins at every size**, by 15% at 3 a side and a quarter from 6 up. The wait at a light halves, from
+  about 16 s to about 8 s: the 3D city's signal penalty is the six-way junction's third phase, not 3D itself.
+- **The price is small:** about one and a half blocks a trip (80–100 m), roughly constant, so it matters less as
+  the city grows (27% further at 3 a side, 15% at 9). To change direction a car climbs or drops one layer.
+- **Axing beats passing through.** The first version (`junction: 'through'`, still in the code for comparison) kept
+  every road and made one axis at each junction go straight through, by (i + j + k) mod 3. Its lights were as quick,
+  but trips drove 40% further, because a car could turn only where the rules allowed, and it lost at 3 a side.
 
 ### 2. Kelvin foam and Voronoi cities (a general network)
 
@@ -140,7 +147,8 @@ What needs generalising:
 
 ### Order of work
 
-1. ~~Four-way pinning on the grid.~~ Done: the penalty belongs to the six-way junction; four-way wins from about 6 a side.
+1. ~~Four-way junctions on the grid.~~ Done: axing roads forces a woodpile, which wins at every size; the penalty belongs
+   to the six-way junction.
 2. ~~The general network and the conflict-table junction.~~ Done: the cubic grid rebuilt through it gives the same
    numbers as now, exactly; general curved junctions on the grid agree within noise.
 3. Kelvin foam (exact coordinates, so its selftest can be exact), then Voronoi with a Lloyd slider, in 2D and 3D.

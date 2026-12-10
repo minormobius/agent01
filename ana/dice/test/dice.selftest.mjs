@@ -97,28 +97,53 @@ const ok = (c, msg) => { if (c) { passes++; console.log(`  ✓ ${msg}`); } else 
   ok(f3 < 0.5 * f2 && fp < fn,
     `two fronts, junctions run by reservation (no lights): cars stand ${(f2 * 100).toFixed(1)}% of the time in the 2D city and ${(f3 * 100).toFixed(1)}% in the 3D one, where crossing lanes can miss each other; on 8-lane tubes keeping through traffic to the free plan cuts it from ${(fn * 100).toFixed(1)}% to ${(fp * 100).toFixed(1)}%`);
 }
-// 8. four-way junctions: each joins two axes and the third passes straight through ((i + j + k) mod 3; ordinary on
-//    the city's edge). Every way of arriving still reaches everywhere; routes keep the rules and never U-turn; the
-//    lights have two phases, not three; and the trade: half the wait at a light, two more blocks a trip.
+// 8. four-way junctions by axing roads. Every junction keeps four of its six roads, so it loses both on one axis, and
+//    a road joins two junctions, so the axed roads are whole lines, one through every junction. Brute force on a
+//    4 × 4 × 4 torus (no city edge to hide behind): every way to choose each junction's axed axis consistently is a
+//    woodpile, one axis kept everywhere and the layers across it each axing all their streets on one of the other two
+//    axes: 3 × 2⁴ − 3 = 45 of them, and none mixes all three. DICE keeps ana and alternates north and east by layer.
 {
-  const conn = [2, 3, 4].every((K) => [4, 5, 6, 8].every((n) => D.stronglyConnected(D.makeCity({ dim: 3, K, n, fill: 0, junction: 'four' })))) && !D.makeCity({ dim: 3, n: 3, fill: 0, junction: 'four' }).four;
-  const C = D.makeCity({ dim: 3, K: 4, fill: 0, junction: 'four' }); let broken = 0, routes = 0, uturns = 0; let sd = 11; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < 400; i++) { const a = Math.floor(r() * C.nodes.length), b = Math.floor(r() * C.nodes.length); if (a === b) continue; const p = D.routeOf(C, a, b); routes++;
-    for (let k = 1; k + 1 < p.length; k++) { const hu = D.edgeCode(C, p[k - 1], p[k]), hw = D.edgeCode(C, p[k], p[k + 1]); if (hw === (hu ^ 1)) uturns++; if (!D.canMove(C, p[k], hu, hw)) broken++; } }
-  const through = C.nodes.filter((nd) => D.throughAxis(C, nd) >= 0), phases = through.every((nd) => D.phaseAxes(C, nd).length === 2) && D.phaseAxes(C, C.nodes[0]).length === 3;
-  // the cost: lane to lane, the exact shortest trip is longer by a near-constant couple of blocks
-  const extra = (K) => { const t = {}; for (const junction of ['six', 'four']) { const X = D.makeCity({ dim: 3, K, fill: 0, junction }); let s = 3, tot = 0, n = 0; const q = () => (s = (s * 16807) % 2147483647) / 2147483647;
-    for (let i = 0; i < 600; i++) { const A = X.lanes[Math.floor(q() * X.lanes.length)], B = X.lanes[Math.floor(q() * X.lanes.length)]; if (A.link === B.link) continue; const LA = X.links[A.link], LB = X.links[B.link];
-      const p = D.exactPath(X, A.dir > 0 ? LA.to : LA.from, 2 * LA.axis + (A.dir > 0 ? 1 : 0), B.dir > 0 ? LB.from : LB.to, 2 * LB.axis + (B.dir > 0 ? 1 : 0)); tot += p.length - 1; n++; } t[junction] = tot / n; } return t; };
-  const e3 = extra(3), e6 = extra(6);
-  // the gain: the wait at the line, with lights, in a busy city (three seeds pooled)
-  const waits = (junction) => { let w = 0, p = 0, tw = 0, tp = 0; for (const seed of [5, 6, 7]) { const X = D.makeCity({ dim: 3, K: 3, mode: 'signals', junction, seed }); X.demand = 0.3 * X.cars.length; for (let i = 0; i < 10 * 300; i++) D.step(X, 0.2); w += X.stats.nodeWait; p += X.stats.nodePass; tw += X.stats.thruWait; tp += X.stats.thruPass; } return { w: w / p, thru: tp ? tw / tp : 0 }; };
+  const m = 4, N3 = m ** 3, f = new Int8Array(N3).fill(-1), id = (x, y, z) => ((x + m) % m) * m * m + ((y + m) % m) * m + ((z + m) % m);
+  const nb = (p, a, s) => { const c = [Math.floor(p / (m * m)), Math.floor(p / m) % m, p % m]; c[a] += s; return id(...c); };
+  let count = 0, layered = 0;
+  const okAt = (p) => { for (let a = 0; a < 3; a++) for (const s of [1, -1]) { const q = nb(p, a, s); if (f[q] < 0) continue; if ((f[p] === a) !== (f[q] === a)) return false; } return true; };
+  const isLayered = () => [0, 1, 2].some((k) => { if ([...f].includes(k)) return false; for (let l = 0; l < m; l++) { const vals = new Set(); for (let p = 0; p < N3; p++) if ([Math.floor(p / (m * m)), Math.floor(p / m) % m, p % m][k] === l) vals.add(f[p]); if (vals.size > 1) return false; } return true; });
+  const go = (p) => { if (p === N3) { count++; if (isLayered()) layered++; return; } for (let a = 0; a < 3; a++) { f[p] = a; if (okAt(p)) go(p + 1); } f[p] = -1; };
+  go(0);
+  const city = (K, n) => D.makeCity({ dim: 3, K, n, fill: 0, junction: 'four' });
+  let degOK = true, linesOK = true, conn = true;
+  for (const K of [2, 3, 4]) for (const n of [4, 5, 6, 8]) {
+    const C = city(K, n), deg = new Map(C.nodes.map((nd) => [nd.id, new Set()]));
+    for (const L of C.links) { deg.get(L.from).add(`${L.axis}+`); deg.get(L.to).add(`${L.axis}-`); }
+    for (const nd of C.nodes) { const ax = D.missingAxis(C, nd), d = deg.get(nd.id);
+      if (nd.idx.every((v) => v > 0 && v < K) && d.size !== 4) degOK = false;
+      if (d.has(`${ax}+`) || d.has(`${ax}-`)) linesOK = false;
+      if (D.phaseAxes(C, nd).length !== 2 || !D.phaseAxes(C, nd).includes(2)) linesOK = false; }
+    if (!D.stronglyConnected(C)) conn = false;
+  }
+  const fallback = !D.makeCity({ dim: 3, n: 3, fill: 0, junction: 'four' }).axed;
+  const C = city(4, 4), share = C.links.length / D.makeCity({ dim: 3, K: 4, fill: 0 }).links.length;
+  let uturns = 0, routes = 0, sd = 11; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 400; i++) { const a = Math.floor(r() * C.nodes.length), b = Math.floor(r() * C.nodes.length); if (a === b) continue; const p = D.routeOf(C, a, b); if (!p) { uturns += 1000; continue; } routes++;
+    for (let k = 1; k + 1 < p.length; k++) if (p[k - 1] === p[k + 1]) uturns++; }
+  // the trade, with lights, in a busy city (three seeds pooled): two phases instead of three, but a third of the road gone
+  const waits = (junction) => { let w = 0, p = 0, tt = 0, tr = 0; for (const seed of [5, 6, 7]) { const X = D.makeCity({ dim: 3, K: 3, mode: 'signals', junction, seed }); X.demand = 0.3 * X.cars.length; for (let i = 0; i < 10 * 300; i++) D.step(X, 0.2); w += X.stats.nodeWait; p += X.stats.nodePass; tt += X.stats.tripDist; tr += X.stats.trips; } return { w: w / p, d: tt / tr }; };
   const w6 = waits('six'), w4 = waits('four');
-  // and it stays safe
   const X = D.makeCity({ dim: 3, n: 5, mode: 'reserve', demand: 3000, seed: 9, junction: 'four' }); let overlap = 0;
   for (let i = 0; i < 5 * 300; i++) { D.step(X, 0.2); for (const lane of X.lanes) { const cs = lane.cars.filter((c) => c.s >= 0).sort((a, b) => b.s - a.s); for (let k = 1; k < cs.length; k++) if (cs[k - 1].s - cs[k].s < D.IDM.L - 0.05) overlap++; } }
-  ok(conn && broken === 0 && uturns === 0 && routes > 300 && phases && e3.four - e3.six > 1 && e3.four - e3.six < 3 && e6.four - e6.six > 1 && e6.four - e6.six < 3 && w4.w < 0.75 * w6.w && w4.thru < 1 && overlap === 0 && X.stats.trips > 100,
-    `four-way junctions (one axis passes straight through, by (i + j + k) mod 3): every arrival reaches everywhere (two-way streets, 4 to 8 lanes across; one-way streets keep six-way), ${routes} routes keep the rules with no U-turns, two phases instead of three; the wait at a light drops from ${w6.w.toFixed(1)} s to ${w4.w.toFixed(1)} s (through traffic ${w4.thru.toFixed(1)} s), and a trip from space to space grows by ${(e3.four - e3.six).toFixed(1)} blocks at 3 a side and ${(e6.four - e6.six).toFixed(1)} at 6: a fixed cost, so the bigger the city the better four-way does; safe (${X.stats.trips} trips, no overlaps)`);
+  ok(count === 45 && layered === 45 && degOK && linesOK && conn && fallback && Math.abs(share - 2 / 3) < 0.05 && uturns === 0 && routes > 300 && w4.w < 0.8 * w6.w && w4.d > w6.d && overlap === 0 && X.stats.trips > 100,
+    `four-way junctions by axing roads: on a 4³ torus all ${count} consistent ways are woodpiles (${layered} layered; none uses all three axes), so the four-way city is ana everywhere and layers alternating north and east; every inner junction keeps four roads, the axed ones whole lines, ${(share * 100).toFixed(0)}% of the streets left, connected from every arrival (4 to 8 lanes across; one-way streets keep six-way), ${routes} routes with no U-turns, two phases; with lights the wait drops from ${w6.w.toFixed(1)} s to ${w4.w.toFixed(1)} s and a trip runs ${w4.d.toFixed(0)} m against ${w6.d.toFixed(0)}; safe (${X.stats.trips} trips, no overlaps)`);
+}
+// 8b. the pass-through variant (every road kept; one axis at each junction goes straight through, by (i + j + k) mod 3,
+//     ordinary on the city's edge): still reaches everywhere, keeps its rules, and through traffic barely waits
+{
+  const conn = [2, 3, 4].every((K) => [4, 6].every((n) => D.stronglyConnected(D.makeCity({ dim: 3, K, n, fill: 0, junction: 'through' })))) && !D.makeCity({ dim: 3, n: 3, fill: 0, junction: 'through' }).through;
+  const C = D.makeCity({ dim: 3, K: 4, fill: 0, junction: 'through' }); let broken = 0, routes = 0; let sd = 11; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 400; i++) { const a = Math.floor(r() * C.nodes.length), b = Math.floor(r() * C.nodes.length); if (a === b) continue; const p = D.routeOf(C, a, b); routes++;
+    for (let k = 1; k + 1 < p.length; k++) { const hu = D.edgeCode(C, p[k - 1], p[k]), hw = D.edgeCode(C, p[k], p[k + 1]); if (!D.canMove(C, p[k], hu, hw)) broken++; } }
+  let tw = 0, tp = 0; for (const seed of [5, 6]) { const X = D.makeCity({ dim: 3, K: 3, mode: 'signals', junction: 'through', seed }); X.demand = 0.3 * X.cars.length; for (let i = 0; i < 8 * 300; i++) D.step(X, 0.2); tw += X.stats.thruWait; tp += X.stats.thruPass; }
+  ok(conn && broken === 0 && routes > 300 && tp > 50 && tw / tp < 1,
+    `pass-through junctions (all roads kept, one axis straight through each): connected from every arrival, ${routes} routes keep the rules, through traffic waits ${(tw / tp).toFixed(1)} s`);
 }
 // 9. the general network (net.js): the grid laid out as nodes, links with frames, and junction zones (grid.js) runs the
 //    same city as dice.js to the last digit, seed for seed; built the general way (curve movements rasterised into
@@ -126,7 +151,7 @@ const ok = (c, msg) => { if (c) { passes++; console.log(`  ✓ ${msg}`); } else 
 {
   const keys = ['trips', 'tripTime', 'tripDist', 'stops', 'nodeWait', 'nodePass', 'conflictsDenied', 'thruPass', 'thruWait'];
   const cases = [{ dim: 3, mode: 'signals', seed: 1 }, { dim: 2, mode: 'signals', seed: 2 }, { dim: 3, mode: 'reserve', n: 5, demand: 3000, seed: 9 }, { dim: 2, mode: 'reserve', demand: 600, seed: 5 },
-    { dim: 3, n: 3, seed: 3 }, { dim: 3, K: 3, junction: 'four', seed: 4 }, { dim: 3, n: 8, plan: false, mode: 'reserve', demand: 4000, seed: 6 }, { dim: 3, n: 8, mode: 'reserve', demand: 4000, seed: 6 }];
+    { dim: 3, n: 3, seed: 3 }, { dim: 3, K: 3, junction: 'four', seed: 4 }, { dim: 3, K: 3, junction: 'through', seed: 4 }, { dim: 3, n: 8, plan: false, mode: 'reserve', demand: 4000, seed: 6 }, { dim: 3, n: 8, mode: 'reserve', demand: 4000, seed: 6 }];
   let same = 0, passes = 0;
   for (const o of cases) {
     const A = D.makeCity(o), { dim, K, n, plan, junction, ...sim } = o, B = N.makeSim(gridNetwork({ dim, K, n, plan, junction }), sim); let ok1 = true;
@@ -138,9 +163,9 @@ const ok = (c, msg) => { if (c) { passes++; console.log(`  ✓ ${msg}`); } else 
   const routes = (() => { const A = D.makeCity({ dim: 3, K: 4, fill: 0, junction: 'four' }), B = N.makeSim(gridNetwork({ dim: 3, K: 4, junction: 'four' }), { fill: 0 }); let eq = 0; for (let a = 0; a < A.nodes.length; a += 7) for (let b = 0; b < A.nodes.length; b += 5) if (JSON.stringify(D.routeOf(A, a, b)) === JSON.stringify(N.routeOf(B, a, b))) eq++; else eq -= 1e6; return eq; })();
   // phases from the conflict table, voxels and curves
   let phasesOK = true;
-  for (const o of [{ dim: 2 }, { dim: 3 }, { dim: 3, junction: 'four', K: 3 }]) for (const zones of ['voxels', 'curves']) {
+  for (const o of [{ dim: 2 }, { dim: 3 }, { dim: 3, junction: 'four', K: 3 }, { dim: 3, junction: 'through', K: 3 }]) for (const zones of ['voxels', 'curves']) {
     const X = N.makeSim(gridNetwork({ ...o, zones }), { fill: 0 }); if (zones === 'curves') planCurves(X);
-    const nd = X.nodes.find((x) => x.free >= 0) || X.nodes[Math.floor(X.nodes.length / 2)];
+    const nd = X.nodes.find((x) => x.free >= 0) || X.nodes[Math.floor(X.nodes.length / 2)]; if (o.junction === 'four' && nd.phases.length !== 2) phasesOK = false;
     if (JSON.stringify(N.phasesByColouring(X, nd)) !== JSON.stringify(nd.phases)) phasesOK = false;
   }
   const conn = [2, 3].every((dim) => N.stronglyConnected(N.makeSim(gridNetwork({ dim, zones: 'curves' }), { fill: 0 })));
@@ -155,7 +180,7 @@ const ok = (c, msg) => { if (c) { passes++; console.log(`  ✓ ${msg}`); } else 
   const sv = stats({ dim: 3, mode: 'signals', demand: 1200 }, 'voxels'), sc = stats({ dim: 3, mode: 'signals', demand: 1200 }, 'curves');
   const rv = stats({ dim: 3, mode: 'reserve', demand: 1500 }, 'voxels'), rc = stats({ dim: 3, mode: 'reserve', demand: 1500 }, 'curves');
   ok(same === cases.length && routes > 0 && phasesOK && conn && Math.abs(sc.wait / sv.wait - 1) < 0.1 && Math.abs(sc.trip / sv.trip - 1) < 0.05 && Math.abs(rc.trip / rv.trip - 1) < 0.05 && rc.stand < 2 * rv.stand + 0.01 && sc.overlap + rc.overlap === 0 && minGap >= 2.4,
-    `the general network: the grid run through net.js is dice.js's city to the last digit, seed for seed (${cases.length} cities, 2D and 3D, lights and reservation, one-way, four-way, plan on and off; ${passes} junction passes; every car where it was; routes identical); with general junctions (curves from lane to lane, the swept car in half-metre zones) the wait at a light is ${sc.wait.toFixed(1)} s against ${sv.wait.toFixed(1)}, a trip ${sc.trip.toFixed(0)} s against ${sv.trip.toFixed(0)}, cars stand ${(rc.stand * 100).toFixed(1)}% against ${(rv.stand * 100).toFixed(1)}% without lights, and no two cars in a junction come closer than ${minGap.toFixed(2)} m (a car is 2.4 m wide); colouring the conflict table gives the grid's phases (2D two, 3D three, four-way two)`);
+    `the general network: the grid run through net.js is dice.js's city to the last digit, seed for seed (${cases.length} cities, 2D and 3D, lights and reservation, one-way, four-way, pass-through, plan on and off; ${passes} junction passes; every car where it was; routes identical); with general junctions (curves from lane to lane, the swept car in half-metre zones) the wait at a light is ${sc.wait.toFixed(1)} s against ${sv.wait.toFixed(1)}, a trip ${sc.trip.toFixed(0)} s against ${sv.trip.toFixed(0)}, cars stand ${(rc.stand * 100).toFixed(1)}% against ${(rv.stand * 100).toFixed(1)}% without lights, and no two cars in a junction come closer than ${minGap.toFixed(2)} m (a car is 2.4 m wide); colouring the conflict table gives the grid's phases (2D two, 3D three, four-way and pass-through two)`);
 }
 console.log(`${fails ? '✗' : '✓'} dice: ${passes} passed, ${fails} failed`);
 if (fails) process.exit(1);

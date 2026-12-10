@@ -194,9 +194,11 @@ One static site: no build, no worker script, no bindings (worker `ana`, assets o
   at 12 ms a frame), the two-fronts battle. Routes come from one distance table per destination (`distTo`, N² × 16 B:
   the reason the slider stops at 10; states are (junction, arrival code 2·axis + sign), no U-turns, and
   `exactPath` plans the last three blocks so a car arrives able to turn into its street). **Four-way junctions**
-  (`junction: 'four'`, 3D, two-way streets only): `throughAxis` = (i + j + k) mod 3 passes straight through
-  (ordinary on the city's edge), `canMove` is the rule, `signalAt`/`phaseAxes` give each junction its own phases (two
-  there; the through axis has no light and goes on free voxels); `tools/fourway.mjs` is the size sweep. **General networks**: `js/net.js` (no DOM) is the same
+  (`junction: 'four'`, 3D, two-way streets only) axe roads (`keepsLink`): the forced result is a woodpile, ana
+  everywhere and layers alternating north (even ana index) and east; `missingAxis` is a junction's axed axis,
+  `phaseAxes` its two phases. `junction: 'through'` is the earlier variant kept for comparison (every road kept;
+  `throughAxis` = (i + j + k) mod 3 passes straight through, `canMove` the rule, no light). `tools/fourway.mjs` is the
+  size sweep of all three. **General networks**: `js/net.js` (no DOM) is the same
   engine over any network (nodes; links with `len`, `span`, frame `o`/`u`/`e`, cell `roles`; junctions as movements
   that book zones, `zones` as typed arrays from `packZones`; routes by (node, arriving code 2·link + dir); lines,
   `free` through line and `phases` per node; Webster per node). `js/grid.js` builds the grid for it: `zones: 'voxels'`
@@ -236,7 +238,7 @@ node ana/drive/test/steer.selftest.mjs              # ~1 s: the linkage closes, 
 node ana/drive/test/park.selftest.mjs               # ~1 s: PARKING.md's claims: the cap manoeuvre closes, twists by θ, meets √(θ(4π−θ)); twist = enclosed area; the isoperimetric inequality; forward-only θ^(2/3)
 node ana/drive/test/drive.selftest.mjs              # ~13 s: cut buildings vs buildingAt (30,000 points), world = cityPoint, cut cars vs carAt, 200 s of autopilot square and smooth (each turn a circular arc), the turns, both lanes in view, level ground
 node ana/maptools/test/maptools.selftest.mjs        # <1 s: projection = matrix = rays, picking vs marching (with sections), box and cut classification, glides, looking along
-node ana/dice/test/dice.selftest.mjs                # ~30 s: cross-sections, round tubes, the free plan, IDM vs its equilibrium, Webster, no clashes, connected plans, the two fronts, four-way junctions (rules, phases, half the wait, two blocks a trip), net.js = dice.js exactly on the grid, curve junctions within noise, phases by colouring
+node ana/dice/test/dice.selftest.mjs                # ~30 s: cross-sections, round tubes, the free plan, IDM vs its equilibrium, Webster, no clashes, connected plans, the two fronts, four-way junctions (the woodpile forced, by brute force on a torus; half the wait; pass-through), net.js = dice.js exactly on the grid, curve junctions within noise, phases by colouring
 node ana/wing4/test/planform.selftest.mjs           # ~5 s: the edge formula, Lamb's disc from below, the √ jump, ellipses vs E(k), the tabulated square, the data file
 node ana/moonlet/test/moonlet.selftest.mjs           # ~10 s: normal force vs Newton, energy over a hill, crest launches, the friction circle, pedalling vs the force balance, Tsiolkovsky, orbits vs Kepler, the forecast, landings, SAS, the slalom ridden, linking numbers
 ```

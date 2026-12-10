@@ -3,7 +3,7 @@
 // to the last digit (the selftest's check that the generalisation is right). With `zones: 'curves'` the junctions are
 // built the way any other network's are (net.js `curveMovement`), which tests that machinery on a known city.
 import { crossSection, PITCH } from './lanes.js';
-import { cellRoles, oneWayDir, movementPath, throughAxis } from './dice.js';
+import { cellRoles, oneWayDir, movementPath, throughAxis, keepsLink, phaseAxes } from './dice.js';
 import { curveMovement, packZones } from './net.js';
 
 function cart(dims) { let out = [[]]; for (const d of dims) out = out.flatMap((p) => Array.from({ length: d }, (_, i) => [...p, i])); return out; }
@@ -12,8 +12,8 @@ const unit = (dim, a) => Array.from({ length: dim }, (_, k) => (k === a ? 1 : 0)
 /** The grid as a network. Options as dice.js's makeCity's geometry: dim, K, B, n, plan, junction. */
 export function gridNetwork({ dim = 3, K = 2, B = 60, n = 4, plan = true, junction = 'six', zones = 'voxels' } = {}) {
   const W = n * PITCH, P = B + W, cs = crossSection(n, dim), m = n - 2;
-  const four = junction === 'four' && dim === 3 && n >= 4, geo = { dim, n, cs, K, four };
-  const net = { kind: 'grid', dim, n, cs, K, B, W, P, plan: plan && dim === 3, four, unit: P, nodes: [], links: [] };
+  const axed = junction === 'four' && dim === 3 && n >= 4, through = junction === 'through' && dim === 3 && n >= 4, geo = { dim, n, cs, K, axed, through };
+  const net = { kind: 'grid', dim, n, cs, K, B, W, P, plan: plan && dim === 3, axed, through, unit: P, nodes: [], links: [] };
   const idxs = cart(Array(dim).fill(K + 1));
   for (const idx of idxs) {
     const lo = idx.map((i) => i * P);
@@ -22,7 +22,7 @@ export function gridNetwork({ dim = 3, K = 2, B = 60, n = 4, plan = true, juncti
   const nodeAt = (idx) => net.nodes[idx.reduce((s, v) => s * (K + 1) + v, 0)];
   const roles = []; for (let ax = 0; ax < dim; ax++) roles.push(cellRoles(dim, n, m, ax, plan));
   for (let ax = 0; ax < dim; ax++) for (const idx of idxs) {
-    if (idx[ax] === K) continue;
+    if (idx[ax] === K || !keepsLink(geo, ax, idx)) continue;
     const to = idx.slice(); to[ax]++;
     const A = nodeAt(idx), Bn = nodeAt(to), oneWay = oneWayDir(dim, K, ax, idx), o = A.lo.slice(); o[ax] += W;
     const L = { id: net.links.length, axis: ax, idx, from: A.id, to: Bn.id, len: B, span: P, o, u: unit(dim, ax),
@@ -30,8 +30,8 @@ export function gridNetwork({ dim = 3, K = 2, B = 60, n = 4, plan = true, juncti
       roles: roles[ax].map((r) => (r === 2 ? oneWay : r)), plan: roles[ax].plan };
     net.links.push(L); A.line.set(L.id, ax); Bn.line.set(L.id, ax);
   }
-  // lines are the axes; a four-way junction's through axis runs free, the others take turns
-  for (const nd of net.nodes) { nd.free = throughAxis(geo, nd); nd.phases = [...Array(dim).keys()].filter((a) => a !== nd.free).map((a) => [a]); }
+  // lines are the axes; a through junction's through axis runs free, the others take turns
+  for (const nd of net.nodes) { nd.free = throughAxis(geo, nd); nd.phases = phaseAxes(geo, nd).map((a) => [a]); }
   const axisOf = (code) => net.links[code >> 1].axis, sgn = (code) => (code & 1 ? 1 : -1);
   if (zones === 'voxels') {
     // dice.js's chain of lane voxels: along the arriving axis, across, then out along the leaving one

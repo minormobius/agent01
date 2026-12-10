@@ -42,7 +42,10 @@ export function idmEquilibrium(gap) {
 export function makeCity({ dim = 3, K = 2, B = 60, n = 4, mode = 'signals', green = 18, lost = 4, webster = false, plan = true, demand = 1200, fill = 0.5, seed = 1, junction = 'six' } = {}) {
   const W = n * PITCH, P = B + W, rnd = rng(seed);
   const cs = crossSection(n, dim), m = n - 2;
-  const C = { dim, K, B, n, W, P, mode, green, lost, webster, plan, demand, rnd, junction, four: junction === 'four' && dim === 3 && n >= 4,   // one-way streets (n = 3) with through axes strand some arrivals: four-way needs two-way streets
+  // junction: 'six' (every road), 'four' (roads axed so every junction keeps four: the woodpile, see keepsLink), or
+  // 'through' (all roads kept, but one axis at each junction passes straight through; two-way streets only, since
+  // one-way streets (n = 3) strand some arrivals in both; they keep six-way)
+  const C = { dim, K, B, n, W, P, mode, green, lost, webster, plan, demand, rnd, junction, axed: junction === 'four' && dim === 3 && n >= 4, through: junction === 'through' && dim === 3 && n >= 4,
     t: 0, cars: [], active: new Set(), nodes: [], links: [], lanes: [], nextId: 1, stats: newStats() };
   // nodes: every crossing of grid lines, K + 1 a side
   const idxs = cart(Array(dim).fill(K + 1));
@@ -54,7 +57,7 @@ export function makeCity({ dim = 3, K = 2, B = 60, n = 4, mode = 'signals', gree
   for (let ax = 0; ax < dim; ax++) C.roles.push(cellRoles(dim, n, m, ax, plan));
   // links: between neighbouring nodes along each axis
   for (let ax = 0; ax < dim; ax++) for (const idx of idxs) {
-    if (idx[ax] === K) continue;
+    if (idx[ax] === K || !keepsLink(C, ax, idx)) continue;
     const to = idx.slice(); to[ax]++;
     const L = { id: C.links.length, axis: ax, from: nodeAt(idx).id, to: nodeAt(to).id, idx, lanes: {}, slots: [] };
     const oneWay = oneWayDir(dim, K, ax, idx);
@@ -80,6 +83,14 @@ export function makeCity({ dim = 3, K = 2, B = 60, n = 4, mode = 'signals', gree
   C.movCache = new Map();
   return C;
 }
+/** Four-way by axing roads. Every junction keeps four roads, so it loses both on one axis; a road joins two junctions,
+ *  so the axed roads are whole lines, one through every junction. In a layer, every east line meets every north line,
+ *  so a layer loses all its east streets or all its north ones; an axed ana line would rule out both. So the only
+ *  four-way city cut from the cubic grid is a woodpile: ana everywhere, and the layers alternating north (even ana
+ *  index) and east (odd). Is the road on axis ax from junction idx kept? */
+export function keepsLink(C, ax, idx) { return !C.axed || ax === 2 || ax === (idx[2] % 2 ? 0 : 1); }
+/** The axis a junction lacks (four-way: the woodpile's axed one; through: the one passing straight through), or −1. */
+export function missingAxis(C, nd) { return C.axed ? (nd.idx[2] % 2 ? 1 : 0) : throughAxis(C, nd); }
 /** One-way streets (a single lane): the boundary circulates round each layer and the streets inside alternate, as in
  *  Manhattan; in 3D the third axis's lines alternate up and down. Strongly connected (checked). */
 export function oneWayDir(dim, K, ax, idx) {
@@ -173,10 +184,10 @@ function planHits(C, path, a, b) {
 // ---- signals --------------------------------------------------------------------------------------------------------
 
 /** Which axis has green now (or −1 in the all-red between phases). */
-/** The axes that take turns on a node's lights: all of them, or at a four-way junction its two turning axes (the
- *  through axis isn't signalled: it goes whenever its path through the box is free). */
-export function phaseAxes(C, nd) { const ex = nd ? throughAxis(C, nd) : -1; return [0, 1, 2].slice(0, C.dim).filter((a) => a !== ex); }
-function greensAt(C, nd) { const A = phaseAxes(C, nd); return C.four && C.signals.pairGreens ? C.signals.pairGreens[throughAxis(C, nd)] : A.map((a) => C.signals.cycleGreen[a]); }
+/** The axes that take turns on a node's lights: all of them, or at a four-way junction its two (at a through junction
+ *  the through axis isn't signalled: it goes whenever its path through the box is free). */
+export function phaseAxes(C, nd) { const ex = nd ? missingAxis(C, nd) : -1; return [0, 1, 2].slice(0, C.dim).filter((a) => a !== ex); }
+function greensAt(C, nd) { const A = phaseAxes(C, nd), ex = nd ? missingAxis(C, nd) : -1; return ex >= 0 && C.signals.pairGreens ? C.signals.pairGreens[ex] : A.map((a) => C.signals.cycleGreen[a]); }
 /** A node's lights now: the green axis (−1 between phases), seconds of green left, the cycle and its phases. All
  *  junctions start their cycles together. */
 export function signalAt(C, nd = C.nodes[0]) {
@@ -218,7 +229,7 @@ function prune(C) { for (const nd of C.nodes) for (const [k, list] of nd.res) { 
 // ---- routes and trips -----------------------------------------------------------------------------------------------
 
 /** Routes: fewest blocks, then fewest turns (as drivers choose), random among what is left; never a U-turn, and at a
- *  four-way junction only the moves it allows (`canMove`). A state is (node, the way the car arrived: a direction code
+ *  through junction only the moves it allows (`canMove`). A state is (node, the way the car arrived: a direction code
  *  2·axis + (1 if +), or none). For each destination node, `distTo` keeps the cost from every state to arriving there,
  *  found once by Dijkstra on the reversed graph (a block costs 1000, a turn 1); a car then takes any next node that
  *  keeps to the least cost. One table per destination, so a decision is a few lookups instead of a search. */
@@ -228,15 +239,15 @@ function heapPop(h) { const top = h[0], last = h.pop(); if (h.length) { h[0] = l
 /** The direction code of the move u → w between neighbouring nodes. */
 export function edgeCode(C, u, w) { const a = C.nodes[u].idx, b = C.nodes[w].idx; for (let k = 0; k < a.length; k++) if (a[k] !== b[k]) return 2 * k + (b[k] > a[k] ? 1 : 0); return -1; }
 function out(C, u) { if (!C.outs) { nextNodes(C, 0); C.outs = new Map([...C.adj].map(([v, ws]) => [v, ws.map((w) => [w, edgeCode(C, v, w)])])); } return C.outs.get(u); }
-/** At a four-way junction (3D, `junction: 'four'`), the axis that passes straight through: (i + j + k) mod 3, so along
+/** At a through junction (3D, `junction: 'through'`), the axis that passes straight through: (i + j + k) mod 3, so along
  *  any line two junctions in three let it turn. On the city's edge, where that street ends, the junction joins all
  *  its roads (−1): a street that only passed through could be neither reached nor left there. */
 export function throughAxis(C, nd) {
-  if (!C.four) return -1;
+  if (!C.through) return -1;
   const ex = nd.idx.reduce((s, v) => s + v, 0) % 3;
   return nd.idx[ex] > 0 && nd.idx[ex] < C.K ? ex : -1;
 }
-/** May a car that arrived at node u by code hu (−1: none) leave by code hw? No U-turns. At a four-way junction the
+/** May a car that arrived at node u by code hu (−1: none) leave by code hw? No U-turns. At a through junction the
  *  through axis goes straight on, and nothing turns onto it. */
 export function canMove(C, u, hu, hw) {
   if (hu < 0) return true;
@@ -303,7 +314,7 @@ function nextNodes(C, u) {
   }
   return C.adj.get(u);
 }
-/** Every node reachable from every node, and from every way of arriving at it (a four-way rule could strand one). */
+/** Every node reachable from every node, and from every way of arriving at it (a through rule could strand one). */
 export function stronglyConnected(C) {
   const arrive = C.nodes.map(() => new Set([-1])); for (const nd of C.nodes) for (const [w, c] of out(C, nd.id)) arrive[w].add(c);
   return C.nodes.every((b) => { const D = distTo(C, b.id); return C.nodes.every((a) => a === b || [...arrive[a.id]].every((h) => D[a.id * ST + h + 1] < INF)); });
@@ -369,7 +380,7 @@ function retime(C) {
   const sat = 1 / (IDM.T + (IDM.L + IDM.s0) / IDM.v0) * 0.9, y = Array(C.dim).fill(0);
   for (const a of C.stats.arrivals.values()) y[a.axis] = Math.max(y[a.axis], a.n / 300 / sat);
   const w = webster(y, C.lost * C.dim); C.signals.cycleGreen = w.greens; C.signals.C0 = w.C0;
-  if (C.four) C.signals.pairGreens = [0, 1, 2].map((ex) => webster([0, 1, 2].filter((a) => a !== ex).map((a) => y[a]), C.lost * 2).greens);
+  if (C.through || C.axed) C.signals.pairGreens = [0, 1, 2].map((ex) => webster([0, 1, 2].filter((a) => a !== ex).map((a) => y[a]), C.lost * 2).greens);
   C.stats.arrivals = new Map();
 }
 function countArrival(C, car, lane) {
@@ -479,7 +490,7 @@ function tryEnter(C, car, lane) {
   const ex = bestExit(C, L.axis, lane.dir, lane.cell, out.axis, car.next.dir, out); if (!ex) return;
   const path = ex.path, tPass = ((path.length + 1) * PITCH + IDM.L) / v;
   if (!car.counted) { countArrival(C, car, lane); car.counted = true; car.arrive = C.t; }
-  // enter on green (amber rule); the all-red and the reservations clear the box. A four-way junction's through axis
+  // enter on green (amber rule); the all-red and the reservations clear the box. A through junction's through axis
   // has no light: its cars go whenever their voxels are free.
   if (C.mode === 'signals' && L.axis !== throughAxis(C, node)) { const sg = signalAt(C, node); if (sg.axis !== L.axis || sg.left < t0 - C.t) return; }
   // room to leave: the exit lane's last car must be clear of the box

@@ -87,19 +87,20 @@ widgets through `ana/maptools/`:
 
 ## Four-way junctions
 
-Set **junctions: four** (3D, two-way streets). Each junction joins two axes with two light phases, and the third axis
-passes straight through on free voxels, with no turns and no light; which axis is (i + j + k) mod 3. From
+Set **junctions: four** (3D, two-way streets). Roads are axed until every junction keeps four of its six, and that
+forces a woodpile: ana runs everywhere and the layers alternate between north and east streets (the argument and a
+brute-force check are in [SCALE.md](SCALE.md)). Two light phases instead of three; two thirds of the road. From
 `tools/fourway.mjs` (signals, 3 seeds of 20 minutes):
 
-| dice a side | six-way: wait at a light, trip | four-way: wait, through traffic, trip | four-way against six |
-|---|---|---|---|
-| 3 | 16.3 s, 166 s (321 m) | 10.2 s, 0.1 s (17% of crossings), 185 s (447 m) | trip +11% |
-| 6 | 16.5 s, 266 s (493 m) | 8.3 s, 0.2 s (24% of crossings), 262 s (710 m) | trip −2% |
-| 9 | 16.4 s, 362 s (646 m) | 7.6 s, 0.3 s (27% of crossings), 331 s (916 m) | trip −9% |
-| 12 | 16.0 s, 446 s (776 m) | 7.2 s, 0.4 s (28% of crossings), 396 s (1092 m) | trip −11% |
+| dice a side | six-way: wait at a light, trip | four-way (woodpile): wait, trip | four-way trip against six | pass-through: wait, trip |
+|---|---|---|---|---|
+| 3 | 16.3 s, 166 s (321 m) | 7.5 s, 141 s (407 m) | −15% (road 6.9 km against 10.4) | 10.2 s, 185 s (447 m) |
+| 6 | 16.5 s, 266 s (493 m) | 8.2 s, 204 s (575 m) | −23% (road 42.3 km against 63.5) | 8.3 s, 262 s (710 m) |
+| 9 | 16.4 s, 362 s (646 m) | 8.6 s, 273 s (742 m) | −25% (road 129.6 km against 194.4) | 7.6 s, 331 s (916 m) |
 
-The wait at a light halves and through traffic barely waits, but trips drive about 40% further, so four-way
-loses in small cities and wins from about 6 a side. More in [SCALE.md](SCALE.md).
+The wait at a light halves, and trips drive about a block and a half further, so the woodpile is faster at every
+size: 15% at 3 a side, a quarter from 6 up. The pass-through variant (`junction: 'through'`: every road kept, one axis
+straight through each junction) is in the code for comparison; its trips run 40% further.
 
 ## General networks
 

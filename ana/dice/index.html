@@ -72,7 +72,6 @@
         <span><i style="background:#3ee08f"></i></span><span>green: the axis now allowed through a junction</span>
         <span><i style="background:#6fe0ff"></i></span><span>a reserved voxel (no lights): space a car has booked</span>
         <span><i style="background:#d8d0c0"></i></span><span>a cut face: where the section cuts a block</span>
-        <span><i style="background:#e8e2d4"></i></span><span>a four-way junction's through axis: no light, straight on only</span>
       </div>
     </section>
     <section>
@@ -80,7 +79,7 @@
       <p>Each road's cross-section is a grid of lane cells about 3 m across: an n-strip in the 2D city, an n × n square in the 3D one. The outer ring parks, and the core carries traffic, split in two by direction. So a 3D street parks along its whole sheath: at 12 m across, six times a 2D street's parking.</p>
       <p>Cars follow the Intelligent Driver Model (Treiber, Hennecke &amp; Helbing 2000) and change lane to any neighbouring cell when MOBIL's safety test allows. A junction is a box of lane-sized voxels. A car crosses only when every voxel on its path is free for the time it needs it: reservation-based intersection management (Dresser &amp; Stone 2008). Signals add one phase per axis, by hand or by Webster's formula (1958).</p>
       <p>In 2D every crossing pair of lanes meets. In 3D two lanes on different axes meet only if they share their third coordinate, so through traffic on all three axes can be laid out never to meet: the <b>free plan</b>, a quarter of the core per axis. With no lights, the 3D city stops far less than the 2D one. With signals it waits longer, because three phases share the cycle instead of two. The write-up is <a href="../drive/VEHICLE.md" style="color:var(--gold)">VEHICLE.md §9</a>.</p>
-      <p><b>Four-way junctions</b> join two axes and let the third pass straight through, which way chosen by (i + j + k) mod 3, so along any street two junctions in three let it turn. The lights drop from three phases to two and the through traffic needs none: the wait at a light halves. But a trip has to leave its street and reach its destination street where turns are allowed, which costs about two blocks a trip whatever the city's size. So four-way loses in a small city and wins in a big one: even at 6 dice a side, 9% faster at 9 (<a href="SCALE.md" style="color:var(--gold)">SCALE.md</a>).</p>
+      <p><b>Four-way junctions</b> axe roads until every junction keeps four of its six. That decides the whole city: a junction that keeps four loses both roads on one axis, so the axed roads are whole lines, and in a layer every east line crosses every north line, so a layer can axe only one of the two. The only four-way city cut from the cube grid is a woodpile: ana runs everywhere, and the layers alternate between north streets and east streets. It keeps two thirds of the road. The lights drop from three phases to two and the wait at a light halves, but a trip has to climb or drop a layer to change direction (<a href="SCALE.md" style="color:var(--gold)">SCALE.md</a>).</p>
     </section>
   </div>
 </div>
