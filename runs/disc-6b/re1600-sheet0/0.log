@@ -1,0 +1,4 @@
+$ python kata/wing4/disc4.py geom=sheet alpha=0 Re=1600 T=30 h0=0.014 dt=0.00125
+sheet-a4-al0-Re1600-t0.1-h0.014: 212262 tets, 322249 velocity nodes, resumed, 2s
+setup 37s; starting at t = 30 of 30
+done 38s: C_L -0.0001  C_D 0.0957
