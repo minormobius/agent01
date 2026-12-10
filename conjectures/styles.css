@@ -439,6 +439,7 @@ footer a:hover { color: var(--accent); }
 .claim-partial  { color: var(--cl-partial); }
 .name-cell .claim-pill { display: inline-block; }
 .chip.claim-chip { border-style: dashed; }
+.chip.claim-chip.unclaimed { border-style: solid; }
 .panel.claims { border-left-style: dashed; border-left-color: var(--cl-partial); }
 .panel.claims.k-proof    { border-left-color: var(--cl-proof); }
 .panel.claims.k-disproof { border-left-color: var(--cl-disproof); }
@@ -459,9 +460,10 @@ footer a:hover { color: var(--accent); }
 .claimed-list { list-style: none; margin: 0; padding: 0; }
 .claimed-list li { padding: 0.45rem 0; border-top: 1px solid var(--rule); font-size: 0.92rem; line-height: 1.4; }
 .claimed-list li[hidden] { display: none; }
-.claimed-list .cd { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); display: inline-block; min-width: 3.6em; }
+.claimed-list .cd { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); display: inline-block; min-width: 3.6em; margin-right: 0.45rem; }
+.claimed-list .cst { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); white-space: nowrap; margin-right: 0.45rem; }
 .claimed-list .claim-pill { margin: 0 0.35rem 0 0; vertical-align: 1px; }
-.claimed-list a { font-weight: 600; }
+.claimed-list a { font-weight: 600; display: block; margin-top: 0.15rem; }
 .claimed-list .cs { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 0.15rem; }
 .claimed-more { margin-top: 0.5rem; font-family: var(--mono); font-size: 0.72rem; background: none; border: 1px solid var(--rule); border-radius: 999px; color: var(--fg); padding: 0.3rem 0.8rem; cursor: pointer; }
 .claimed-more:hover { border-color: var(--accent); }
