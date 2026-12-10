@@ -359,6 +359,14 @@ window.CONJECTURE_CLAIMS = {
       caveat: 'Conditional on a certificate (an approximate solution satisfying explicit inequalities) that the paper identifies by hash only, to be released later. The interval-arithmetic check of it is outside the Lean proof.',
     }],
 
+    'sausage-conjecture': [{
+      kind: 'proof', verdict: 'claimed proof', date: '2026-12-07', source: 'preprint', lean: true,
+      scope: 'Every dimension d ≥ 5: for n unit balls, conv C + 𝔹^d has volume at least 2(n−1)κ_(d−1) + κ_d, with equality only for collinear centers at spacing 2. New for d ≤ 39. The proof is one inequality per Voronoi cell, with finitely many cases certified in interval arithmetic, all formalized in Lean 4. Rory Stolzenberg reports it was produced with Claude.',
+      papers: [{ t: 'The sausage conjecture in dimensions five and higher (Stolzenberg)', url: 'https://arxiv.org/abs/2612.12173' },
+               { t: 'The author\'s announcement', url: 'https://bsky.app/profile/rorystolzenberg.bsky.social/post/3n4bfagoi7k2l', role: 'announcement' }],
+      caveat: 'Three days old when listed. The index entry also predates Chun and Henk\'s d ≥ 40, which the paper cites.',
+    }],
+
     // ── partial results outside the release ───────────────────────────
     'hadwiger-covering-illumination': [{
       kind: 'partial', verdict: 'claimed partial (n = 3)', date: '2026-11-24', source: 'preprint', lean: true,

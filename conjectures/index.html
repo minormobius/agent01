@@ -21,8 +21,19 @@
   </p>
 </header>
 
+<section class="claimed" id="claimed" aria-labelledby="claimed-h">
+  <h2 id="claimed-h">Claimed in 2026: <span id="claimed-count"></span></h2>
+  <p class="claimed-sub">
+    Since this list was written in July 2026, proofs and disproofs have been claimed for a large part of it,
+    many found by AI models. None had been refereed when we listed them. Newest first. Each links to the entry's
+    page, which says what exactly is claimed, what it leaves open, and where the paper is.
+  </p>
+  <ol class="claimed-list" id="claimed-list"></ol>
+  <button type="button" class="claimed-more" id="claimed-more" hidden></button>
+</section>
+
 <p class="lede">
-  Every entry below is <strong>open</strong> — nobody knows whether it is true or false — and
+  Every entry below was <strong>open</strong> when this list was written: nobody knew whether it was true or false. And
   almost all of them share a shape: they assert that <em>something holds for all</em> objects of
   some kind. That makes them fragile in a specific, beautiful way. You don't need a hundred-page
   proof to settle one. You need <strong>a single counterexample</strong>: one even number that
@@ -30,13 +41,8 @@
   value that sends the Collatz map to infinity. Find it and the conjecture falls.
 </p>
 <p class="claims-note" id="claims-note">
-  Every entry was open when this list was written (24 July 2026). Since then, a number of them have been
-  <strong>claimed</strong> proved or disproved: in the <a href="https://github.com/openai/math">openai/math</a>
-  release of model-written papers, in arXiv preprints (several crediting an AI model with the proof), and in
-  formalizations published by Anthropic and others. None of it had been refereed when we listed it, and a few
-  claims we found predate the list and were missed when it was written. Those entries carry a dashed <span class="claim-pill claim-proof">claimed</span>
-  marker and a section on their page saying exactly what is claimed. They stay in the list, with their status and
-  odds unchanged, until a result is accepted. Use the dashed chip below to see only them.
+  An entry with a claimed resolution keeps its place, status and odds until the claim is accepted. It carries a dashed
+  <span class="claim-pill claim-proof">claimed</span> marker, and the dashed chip below the search box shows only those.
 </p>
 <p>
   This page is the index — and, by default, a <strong>difficulty ranking</strong>. Every entry
@@ -276,6 +282,43 @@ document.getElementById('search').addEventListener('input', apply);
 
 renderChips();
 apply();
+
+// Headline: every claim, newest first.
+(function () {
+  const byId = new Map(ROWS.map(r => [r.id, r]));
+  const all = [];
+  for (const [id, list] of Object.entries((CONJ.CLAIMS && CONJ.CLAIMS.claims) || {}))
+    for (const k of list) if (byId.has(id)) all.push({ id, k, r: byId.get(id) });
+  all.sort((a, b) => b.k.date.localeCompare(a.k.date) || (a.k.kind === 'partial') - (b.k.kind === 'partial'));
+  const full = all.filter(x => x.k.kind !== 'partial').length;
+  document.getElementById('claimed-count').textContent =
+    `${full} claimed proofs or disproofs, ${all.length - full} partial results, across ${new Set(all.map(x => x.id)).size} entries`;
+  const fmt = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const first = (t) => {
+    const m = String(t).match(/^.*?\.(?=\s|$)/); let s = m ? m[0] : String(t);
+    if (s.length > 170) s = s.slice(0, 170).replace(/[\s,;:]+\S*$/, '') + '…';
+    return s;
+  };
+  const ol = document.getElementById('claimed-list');
+  const SHOW = 12;
+  ol.innerHTML = all.map((x, i) => `<li${i >= SHOW ? ' class="more" hidden' : ''}>
+      <span class="cd">${CONJ.esc(fmt(x.k.date))}</span>
+      ${CONJ.claimPill(x.k)}
+      <a href="c.html?id=${encodeURIComponent(x.id)}">${CONJ.esc(x.r.name)}</a>
+      <span class="cs">${CONJ.esc(first(x.k.scope))}</span>
+    </li>`).join('');
+  const btn = document.getElementById('claimed-more');
+  if (all.length > SHOW) {
+    btn.hidden = false;
+    btn.textContent = `show all ${all.length}`;
+    btn.onclick = () => {
+      const open = btn.dataset.open === '1';
+      ol.querySelectorAll('li.more').forEach(li => { li.hidden = open; });
+      btn.dataset.open = open ? '0' : '1';
+      btn.textContent = open ? `show all ${all.length}` : 'show fewer';
+    };
+  }
+})();
 </script>
 
 </body>
