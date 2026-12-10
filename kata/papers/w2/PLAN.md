@@ -68,7 +68,7 @@ check loosens with Re (drag +2.2%, +2.6%, +4.8%): the mesh needs refining before
 at t = 32 of 40 (330-minute limit).
 **Mesh study, 2026-12-10** (`wing4/data/mesh-study.json`, README): the check's drag error at 1600 is the 3D mesh near
 the section (fixed to 1 to 2% by `h0=0.014 dt=0.00125`), and the section data itself is 1.4% low in lift, 2% high in
-drag there. Run `disc-6` repeats the Re 1600 wing and sheet on that mesh.
+drag there. Runs `disc-6` and `disc-6b` (the second resumed the first) did it: sheet C_L 0.347, C_D 0.106, C_D at 0° 0.096 (against the plane solver on the same spacing: 0.0%, +2.4%, +2.2%; disc-5's mesh gave −0.6%, +4.8%, +3.8%); round wing C_L 0.2557, C_D 0.1058 (lift +0.8%, drag −1.7% from disc-5's), lift ÷ lifting line still 0.91, wake energy ÷ least 0.97, 0.83 of it left at 8 chords. The check's drag error is halved, not gone.
 P0's first pass is `PRIOR-ART.md`:
 P1's form is **Munk's theorem** (1921, 1924) one dimension up and must be cited as such; no 4D wing theory was
 found; and wxyhly's 2023 essay on 4D aircraft design is prior art for P6 and P7, with **three** vertical stabilisers

@@ -1,6 +1,6 @@
 # A wing in four dimensions
 
-*Draft 10, 2026-12-10. A working write-up, started while the work is under way so that nothing is lost: sections 2 to 8 are computed, sections 9 and 10 say what is not. The wing's viscous flow is computed on two meshes, in two boxes, at three widths and five Reynolds numbers, and its inviscid flow as a lifting surface. Not audited. The plan and who is doing what are in `PLAN.md`.*
+*Draft 11, 2026-12-10. A working write-up, started while the work is under way so that nothing is lost: sections 2 to 8 are computed, sections 9 and 10 say what is not. The wing's viscous flow is computed on two meshes, in two boxes, at three widths and five Reynolds numbers, and its inviscid flow as a lifting surface. Not audited. The plan and who is doing what are in `PLAN.md`.*
 
 ## Abstract
 
@@ -231,7 +231,19 @@ The second study is of the three-dimensional solver on the sheet check, in a sla
 | growing half as fast, half step | {{m_T_g11}} | {{m_L_g11}} | {{m_D_g11}} | {{m_xL_g11}}, {{m_xD_g11}} | {{m_fL_g11}}, {{m_fD_g11}} |
 | section spacing 0.014, half step | {{m_T_h14}} | {{m_L_h14}} | {{m_D_h14}} | {{m_xL_h14}}, {{m_xD_h14}} | {{m_fL_h14}}, {{m_fD_h14}} |
 
-The drag error of the check is the three-dimensional mesh near the section. Halving the time step moves the drag 1% and the lift 1.4%; a finer wake helps by 2%; and either halving the growth of the cells away from the section or refining the section itself brings the drag to within 1 to 2% of the plane solver on the same spacing, and within 3% of its finest mesh. These are single runs on unstructured meshes, and the row at two thirds the growth, which did nothing, says the scatter between meshes is itself about 1%. For the round wing, halving the growth needs {{m_w11}} thousand tetrahedra against the fifth run's {{m_w0}}, more than a runner's memory holds; the finer section needs {{m_w14}} thousand, which fits. The wing at 1600 is being rerun on that mesh. Until it is back, the 1600 column's drag carries an error of 5 to 7% from the mesh (the larger figure against the plane solver's finest mesh), and its lift about 1%, which is not enough to move the lift ratio of {{q_R_1600}} by more than a figure in the second place.
+The drag error of the check is the three-dimensional mesh near the section. Halving the time step moves the drag 1% and the lift 1.4%; a finer wake helps by 2%; and either halving the growth of the cells away from the section or refining the section itself brings the drag to within 1 to 2% of the plane solver on the same spacing, and within 3% of its finest mesh. These are single runs on unstructured meshes, and the row at two thirds the growth, which did nothing, says the scatter between meshes is itself about 1%. For the round wing, halving the growth needs {{m_w11}} thousand tetrahedra against the fifth run's {{m_w0}}, more than a runner's memory holds; the finer section needs {{m_w14}} thousand, which fits. The wing at 1600 was rerun on that mesh, with its check (a sixth run, to t = {{q_T_1600f}}, {{q_tets_1600f}} thousand tetrahedra):
+
+| chord Reynolds number 1600, 6° | the fifth run's mesh | section spacing 0.014, half step |
+|---|---|---|
+| the check: sheet lift, drag; drag at 0° | {{q_shCL_1600}}, {{q_shCD_1600}}; {{q_shCD0_1600}} | {{q_shCL_1600f}}, {{q_shCD_1600f}}; {{q_shCD0_1600f}} |
+| the same against the plane solver on the same spacing | {{q_eL_1600}}, {{q_eD_1600}}; {{q_eD0_1600}} | {{m_rL}}, {{m_rD}}; {{m_rD0}} |
+| against the plane solver's finest mesh | {{m_fL_base}}, {{m_fD_base}} (slab) | {{m_rfL}}, {{m_rfD}}; {{m_rfD0}} |
+| round wing: lift, drag | {{q_CL_1600}}, {{q_CD_1600}} | {{q_CL_1600f}}, {{q_CD_1600f}} |
+| round wing: lift over drag at 6° (the sheet's) | {{q_LD_1600}} ({{q_shLD_1600}}) | {{m_wLD}} ({{m_rshLD}}) |
+| wake energy at x = 0.75 chords over the least | {{q_trR_1600}} | {{q_trR_1600f}} |
+| share of it still there at 8 chords | {{q_keep8_1600}} | {{q_keep8_1600f}} |
+
+The wing's lift moved {{m_wL}} and its drag {{m_wD}}. The check's drag error is halved, not removed: the full-width sheet sits a little further from the plane solver than the slab study's {{m_xD_h14}}. The lift ratio against the lifting line, {{q_R_1600}} on the old mesh, is {{q_R_1600f}} on the new, both against section data from the coarser plane mesh; the conclusions drawn from the 1600 column stand, with the wing's drag there known to about 3%.
 
 ## 8. The round wing as a lifting surface
 
@@ -258,7 +270,7 @@ Checks. The same code in three dimensions, where the same steps give the ordinar
 ## 9. What is not done
 
 - **Where the near-wake ratio ends.** Section 8 says the inviscid value is a little above one, and section 7's measured ratio climbs toward it with Reynolds number ({{trR4_6}} at 100, {{q_trR_1600}} at 1600) without reaching it. Whether it passes one needs higher Reynolds numbers on a finer mesh. Also open: the sheet check's remaining drag error, and whether these steady flows are stable to anything outside their imposed symmetry.
-- **A converged mesh at Re 1600 and above.** Section 7's mesh study puts the section data within 2% and the wing's drag within about 5% at 1600; the wing on the finer mesh is running. Going higher needs both studies again.
+- **A converged mesh at Re 1600 and above.** Section 7's mesh study puts the section data within 2% and the refined wing's drag within about 3% at 1600. Going higher needs both studies again, and a mesh finer than a runner now holds.
 - **Section data above Re 1600**, a moment, and unsteady stall. Every flow here is steady; none has been tested for whether it stays so. The law published for the flight model (`wing4/js/law.js`) carries the computed sections and says where they end.
 - **The aeroplane.** Trim, glide and turning (a bank has a direction as well as a size), which surfaces a 4D aircraft needs to stay pointed, and a flight model for the FLY widget are the second author's instance's work, under way.
 - **The wake's roll-up**, and whether the flat wake of section 2 is stable.

@@ -178,8 +178,9 @@ hours each here; the slab gives the full-width forces to 1%): as disc-5 ran it C
 (`gr=0.11` at dt 0.0025 blows up at t = 1.66); `h0=0.014 dt=0.00125` 0.3464, 0.1051. The drag error is the 3D mesh
 near the section: `gr=0.11` or `h0=0.014` brings it within 1 to 2% of the plane solver on the same section spacing.
 Mesh-to-mesh scatter is about 1% (the `gr=0.15` row did nothing). For the a/c 4 wing `gr=0.11` is 556k tetrahedra
-(about 15 GB: too much for a runner), `h0=0.014` is 328k (fits). **At Re 1600 use `h0=0.014 dt=0.00125`**; run
-`disc-6` is the wing and its sheet check on that mesh, and needs several queue pushes (it resumes).
+(about 15 GB: too much for a runner), `h0=0.014` is 328k (fits). **At Re 1600 use `h0=0.014 dt=0.00125`**; runs
+`disc-6`/`disc-6b` are the wing and its sheet check on that mesh (two queue pushes; it resumes).
+Runs `disc-6` and `disc-6b` (the second resumed the first) did it: sheet C_L 0.347, C_D 0.106, C_D at 0° 0.096 (against the plane solver on the same spacing: 0.0%, +2.4%, +2.2%; disc-5's mesh gave −0.6%, +4.8%, +3.8%); round wing C_L 0.2557, C_D 0.1058 (lift +0.8%, drag −1.7% from disc-5's), lift ÷ lifting line still 0.91, wake energy ÷ least 0.97, 0.83 of it left at 8 chords. The check's drag error is halved, not gone.
 
 **Sections at Re 400, 800, 1600 (2026-12-09, the steady branch, to 10°; same mesh as at 200, not refined).** Lift
 slope 4.11, 4.30, 4.45 (5%) and 3.50, 3.56, 3.54 (10%); C_D at zero incidence 0.176, 0.121, 0.083 (5%), falling as
