@@ -77,5 +77,12 @@ export const TR = {};
   const lineAt = (ac, Re) => span({ kind: "disc", aOverC: ac }, SECTIONS["0.1@" + Re].a0).slope;
   for (const [ac, Re] of [[2, 100], [4, 100], [8, 100], [4, 400], [4, 1600]]) V[`s_red${ac}_${Re}`] = f2(red(ac, SECTIONS["0.1@" + Re].a0) / lineAt(ac, Re));
   V.s_one4 = f3(Sf.reduced.find((r) => r.aOverC === 4 && r.a0 > 6).CL); }
+/* the mesh study of 2026-12-10 (wing4/data/mesh-study.json): the plane solver over four meshes, and the sheet check on a thin slab with the 3D mesh varied */
+{ const M = J("mesh-study.json"), sg = (x) => (Math.abs(x) < 0.0005 ? "" : x >= 0 ? "+" : "−") + (100 * Math.abs(x)).toFixed(1) + "%", S = (al, h0, Re) => M.section.find((r) => r.al === al && r.h0 === h0 && r.Re === Re), tg = (t) => M.slab.find((r) => r.tag === t);
+  for (const [h, k] of [[0.02, "a"], [0.014, "b"], [0.01, "c"], [0.007, "d"]]) { V["m_sL" + k] = f4(S(6, h, 1600).CL); V["m_sD" + k] = f4(S(6, h, 1600).CD); V["m_sD0" + k] = f4(S(0, h, 1600).CD); V["m_sN" + k] = String(Math.round(S(6, h, 1600).nodes / 1000)); }
+  for (const Re of [100, 400, 800, 1600]) { V["m_eL_" + Re] = sg(S(6, 0.02, Re).CL / S(6, 0.007, Re).CL - 1); V["m_eD_" + Re] = sg(S(6, 0.02, Re).CD / S(6, 0.007, Re).CD - 1); V["m_eD0_" + Re] = sg(S(0, 0.02, Re).CD / S(0, 0.007, Re).CD - 1); }
+  for (const [t, k] of [["b1600", "base"], ["d1600", "dt"], ["w1600", "wake"], ["m1600", "g15"], ["g2", "g11"], ["h1600", "h14"]]) { const r = tg(t), ref = S(6, r.h0, 1600), fin = S(6, 0.007, 1600); if (!r.done) throw new Error("mesh study: " + t + " did not finish");
+    V["m_L_" + k] = f4(r.CL); V["m_D_" + k] = f4(r.CD); V["m_T_" + k] = String(Math.round(r.ntets / 1000)); V["m_xL_" + k] = sg(r.CL / ref.CL - 1); V["m_xD_" + k] = sg(r.CD / ref.CD - 1); V["m_fL_" + k] = sg(r.CL / fin.CL - 1); V["m_fD_" + k] = sg(r.CD / fin.CD - 1); }
+  const W = M.wing_tets; V.m_w0 = String(Math.round(W["h0 0.02 (disc-5)"] / 1000)); V.m_w11 = String(Math.round(W["h0 0.02, growth 0.11"] / 1000)); V.m_w14 = String(Math.round(W["h0 0.014"] / 1000)); }
 export function fill(text, vals = V) { const missing = []; return { out: text.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vals ? vals[k] : (missing.push(k), m))), missing }; }
 if (process.argv[1] && process.argv[1].endsWith("values.mjs")) console.log(V);

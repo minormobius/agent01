@@ -66,6 +66,9 @@ shows green for a command that failed, so read `runs/<run>/*/status.json`). Run 
 about 1% of the law, wake energy ÷ least 0.92, 0.94, 0.97, and 0.80 to 0.84 of it still there at 8 chords. The sheet
 check loosens with Re (drag +2.2%, +2.6%, +4.8%): the mesh needs refining before going higher. Re 1600's wing was cut
 at t = 32 of 40 (330-minute limit).
+**Mesh study, 2026-12-10** (`wing4/data/mesh-study.json`, README): the check's drag error at 1600 is the 3D mesh near
+the section (fixed to 1 to 2% by `h0=0.014 dt=0.00125`), and the section data itself is 1.4% low in lift, 2% high in
+drag there. Run `disc-6` repeats the Re 1600 wing and sheet on that mesh.
 P0's first pass is `PRIOR-ART.md`:
 P1's form is **Munk's theorem** (1921, 1924) one dimension up and must be cited as such; no 4D wing theory was
 found; and wxyhly's 2023 essay on 4D aircraft design is prior art for P6 and P7, with **three** vertical stabilisers

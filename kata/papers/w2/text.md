@@ -1,6 +1,6 @@
 # A wing in four dimensions
 
-*Draft 9, 2026-12-10. A working write-up, started while the work is under way so that nothing is lost: sections 2 to 8 are computed, sections 9 and 10 say what is not. The wing's viscous flow is computed on two meshes, in two boxes, at three widths and five Reynolds numbers, and its inviscid flow as a lifting surface. Not audited. The plan and who is doing what are in `PLAN.md`.*
+*Draft 10, 2026-12-10. A working write-up, started while the work is under way so that nothing is lost: sections 2 to 8 are computed, sections 9 and 10 say what is not. The wing's viscous flow is computed on two meshes, in two boxes, at three widths and five Reynolds numbers, and its inviscid flow as a lifting surface. Not audited. The plan and who is doing what are in `PLAN.md`.*
 
 ## Abstract
 
@@ -208,7 +208,30 @@ Just behind the wing the wake carries {{trR2_6}} to {{trR4_6}} of the energy sec
 | ratio | {{q_trR_400}} | {{q_trR_800}} | {{q_trR_1600}} |
 | share of that energy still there at 8 chords | {{q_keep8_400}} | {{q_keep8_800}} | {{q_keep8_1600}} |
 
-Three things. The lift ratio is {{q_R_400}} at all three, as it was {{dR4_6}} at 100 and {{r2R}} at 200: over a factor of sixteen in Reynolds number the wing's shortfall from the lifting line does not move, and the predicted drag is within about 1% of the computed. The wake keeps its energy: {{q_keep8_1600}} of it is still there eight chords back at 1600, where at 100 it was {{q_keep8_100}}. And the ratio of the near-wake energy to section 2's least climbs with Reynolds number, {{trR4_6}}, {{txRR2}}, {{q_trR_400}}, {{q_trR_800}}, {{q_trR_1600}}, toward one. So part of the shortfall below one is viscous after all; whether the ratio stops at one, or passes it by the few percent a constant chord should cost, these runs do not say. The check has also loosened: the sheet's drag is {{q_eD_1600}} from the plane solver's at 1600, against 1% at 100, so the mesh that served at 100 is beginning to fail, and the last column deserves less trust than the first.
+Three things. The lift ratio is {{q_R_400}} at all three, as it was {{dR4_6}} at 100 and {{r2R}} at 200: over a factor of sixteen in Reynolds number the wing's shortfall from the lifting line does not move, and the predicted drag is within about 1% of the computed. The wake keeps its energy: {{q_keep8_1600}} of it is still there eight chords back at 1600, where at 100 it was {{q_keep8_100}}. And the ratio of the near-wake energy to section 2's least climbs with Reynolds number, {{trR4_6}}, {{txRR2}}, {{q_trR_400}}, {{q_trR_800}}, {{q_trR_1600}}, toward one. So part of the shortfall below one is viscous after all; whether the ratio stops at one, or passes it by the few percent a constant chord should cost, these runs do not say. The check has also loosened: the sheet's drag is {{q_eD_1600}} from the plane solver's at 1600, against 1% at 100, so the mesh that served at 100 is beginning to fail, and the last column deserves less trust than the first. The next paragraph says where the error is.
+
+**The mesh at Reynolds number 1600.** Two studies, both on the 10% section at 6° and 1600. The first is of the plane solver alone, on four meshes from the published one to one with a third of its spacing:
+
+| plane solver: spacing on the section (thousand velocity nodes) | 0.02 ({{m_sNa}}) | 0.014 ({{m_sNb}}) | 0.01 ({{m_sNc}}) | 0.007 ({{m_sNd}}) |
+|---|---|---|---|---|
+| lift coefficient at 6° | {{m_sLa}} | {{m_sLb}} | {{m_sLc}} | {{m_sLd}} |
+| drag coefficient at 6° | {{m_sDa}} | {{m_sDb}} | {{m_sDc}} | {{m_sDd}} |
+| drag coefficient at 0° | {{m_sD0a}} | {{m_sD0b}} | {{m_sD0c}} | {{m_sD0d}} |
+
+So the section values this paper uses at 1600, which are the first column, are {{m_eL_1600}} in lift and {{m_eD_1600}} in drag from the finest mesh at 6°, and {{m_eD0_1600}} in drag at 0°. The lift has not settled in the third figure even on the finest. At 800 the same differences are {{m_eL_800}} and {{m_eD_800}}; at 400, {{m_eL_400}} and {{m_eD_400}}; at 100, {{m_eL_100}} and {{m_eD_100}}. The section data is good to about half a percent to 400 and to about 2% at 1600.
+
+The second study is of the three-dimensional solver on the sheet check, in a slab 0.4 chords wide so that each run takes an hour or two (the slab gives the full-width check's forces to 1% in lift and 0.2% in drag), changing one thing at a time:
+
+| three-dimensional mesh | thousand tetrahedra | lift | drag | against the plane solver on the same section spacing | against its finest mesh |
+|---|---|---|---|---|---|
+| as the fifth run used | {{m_T_base}} | {{m_L_base}} | {{m_D_base}} | {{m_xL_base}}, {{m_xD_base}} | {{m_fL_base}}, {{m_fD_base}} |
+| half the time step | {{m_T_dt}} | {{m_L_dt}} | {{m_D_dt}} | {{m_xL_dt}}, {{m_xD_dt}} | {{m_fL_dt}}, {{m_fD_dt}} |
+| wake cells half the size | {{m_T_wake}} | {{m_L_wake}} | {{m_D_wake}} | {{m_xL_wake}}, {{m_xD_wake}} | {{m_fL_wake}}, {{m_fD_wake}} |
+| cells growing two thirds as fast away from the section, half step | {{m_T_g15}} | {{m_L_g15}} | {{m_D_g15}} | {{m_xL_g15}}, {{m_xD_g15}} | {{m_fL_g15}}, {{m_fD_g15}} |
+| growing half as fast, half step | {{m_T_g11}} | {{m_L_g11}} | {{m_D_g11}} | {{m_xL_g11}}, {{m_xD_g11}} | {{m_fL_g11}}, {{m_fD_g11}} |
+| section spacing 0.014, half step | {{m_T_h14}} | {{m_L_h14}} | {{m_D_h14}} | {{m_xL_h14}}, {{m_xD_h14}} | {{m_fL_h14}}, {{m_fD_h14}} |
+
+The drag error of the check is the three-dimensional mesh near the section. Halving the time step moves the drag 1% and the lift 1.4%; a finer wake helps by 2%; and either halving the growth of the cells away from the section or refining the section itself brings the drag to within 1 to 2% of the plane solver on the same spacing, and within 3% of its finest mesh. These are single runs on unstructured meshes, and the row at two thirds the growth, which did nothing, says the scatter between meshes is itself about 1%. For the round wing, halving the growth needs {{m_w11}} thousand tetrahedra against the fifth run's {{m_w0}}, more than a runner's memory holds; the finer section needs {{m_w14}} thousand, which fits. The wing at 1600 is being rerun on that mesh. Until it is back, the 1600 column's drag carries an error of 5 to 7% from the mesh (the larger figure against the plane solver's finest mesh), and its lift about 1%, which is not enough to move the lift ratio of {{q_R_1600}} by more than a figure in the second place.
 
 ## 8. The round wing as a lifting surface
 
@@ -235,6 +258,7 @@ Checks. The same code in three dimensions, where the same steps give the ordinar
 ## 9. What is not done
 
 - **Where the near-wake ratio ends.** Section 8 says the inviscid value is a little above one, and section 7's measured ratio climbs toward it with Reynolds number ({{trR4_6}} at 100, {{q_trR_1600}} at 1600) without reaching it. Whether it passes one needs higher Reynolds numbers on a finer mesh. Also open: the sheet check's remaining drag error, and whether these steady flows are stable to anything outside their imposed symmetry.
+- **A converged mesh at Re 1600 and above.** Section 7's mesh study puts the section data within 2% and the wing's drag within about 5% at 1600; the wing on the finer mesh is running. Going higher needs both studies again.
 - **Section data above Re 1600**, a moment, and unsteady stall. Every flow here is steady; none has been tested for whether it stays so. The law published for the flight model (`wing4/js/law.js`) carries the computed sections and says where they end.
 - **The aeroplane.** Trim, glide and turning (a bank has a direction as well as a size), which surfaces a 4D aircraft needs to stay pointed, and a flight model for the FLY widget are the second author's instance's work, under way.
 - **The wake's roll-up**, and whether the flat wake of section 2 is stable.
@@ -248,7 +272,7 @@ Checks. The same code in three dimensions, where the same steps give the ordinar
 | The best planform | the second instance's computation of ten planforms, with three known cases reproduced; the identification of M′ with a fractional torsional rigidity, for which the ball is the proved maximiser [GNR] [BCV] | not audited | an audit of the identification; those proofs read at first hand |
 | Any number of dimensions | finite elements for n = 3 to 6 against the formula: {{nErr}}; n = 3 is Prandtl's result, n = 4 section 2's | not audited | Getoor's paper read at first hand; the general lifting-line solution checked numerically beyond n = 4 |
 | The lifting line | the elliptic chord's closed form to four figures | not audited | an audit |
-| The section | a circle's drag against our earlier solver (0.4%); zero lift at zero incidence; every Newton solve converged | not audited; not compared with published low-Reynolds-number aerofoil data | that comparison; a mesh and domain study; whether these steady flows are stable |
+| The section | a circle's drag against our earlier solver (0.4%); zero lift at zero incidence; every Newton solve converged; four meshes at 6° ({{m_eL_400}} lift, {{m_eD_400}} drag at Re 400; {{m_eL_1600}}, {{m_eD_1600}} at 1600) | not audited; not compared with published low-Reynolds-number aerofoil data | that comparison; a domain study; whether these steady flows are stable |
 | The wake's energy against the drag law | a control with no lift ({{trCtl}}); the same per lift squared at two angles; {{trWidth}} times as much at half the width and 1/{{tx8Width}} at twice (the law: 2 and 1/2); a second mesh ({{txFch}}); a second Reynolds number | not audited | higher Reynolds numbers on a finer mesh, to see the ratio reach section 8's value |
 | The round wing's flow | the sheet-wing limit against the plane solver: {{shErrL}} in lift, {{shErrD}} in drag; a finer mesh on the section ({{fDchL}} in the wing's lift); a box twice as large ({{bDchL}}); three widths, two Reynolds numbers; steady to four figures | not audited | stability outside the imposed rotational symmetry |
 | The lifting surface | the same code in three dimensions against classical rectangular-wing values ({{s_ar1}}, {{s_ar2}} against 1.460, 2.474); section 2's loading returns its drag constant ({{s_ek}}); two lattices ({{s_lat}}) | not audited | an audit; a section slope other than 2π done properly; a comparison with a published 3D lattice beyond two aspect ratios |

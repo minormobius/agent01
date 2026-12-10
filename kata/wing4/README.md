@@ -168,6 +168,19 @@ Round wing C_L 0.255, 0.257, 0.254 (lifting line 0.282, 0.284, 0.280: ratio 0.91
 0.84 (0.66 at Re 100). All settled to steady flow from an impulsive start; the Re 1600 wing was cut at t = 32 of 40
 (the runner's 330 minutes), its forces steady in the fourth figure over the last ten units.
 
+**The mesh at Re 1600 (2026-12-10; `data/mesh-study.json`, the paper's section 7).** Two studies at 6°, 10% section.
+*The plane solver on four meshes* (`Section(0.1, alpha, h0=, wake=)`, h0 0.02 / 0.014 / 0.01 / 0.007, wake cap in
+proportion): C_L 0.3427, 0.3473, 0.3489, 0.3475; C_D 0.1044, 0.1034, 0.1030, 0.1023; C_D at 0° 0.0951, 0.0936, 0.0937,
+0.0937. So the published section data (h0 0.02) is 1.4% low in lift and 2.0% high in drag at 1600, under 1% at 800
+and about half a percent at 400 and below. *The sheet check in a thin slab* (`geom=sheet Hs=0.4 T=30`, one to two
+hours each here; the slab gives the full-width forces to 1%): as disc-5 ran it C_L 0.3438, C_D 0.1095; `dt=0.00125`
+0.3487, 0.1082; `hw=0.08` 0.3407, 0.1069; `gr=0.15 dt=0.00125` 0.3440, 0.1084; `gr=0.11 dt=0.00125` 0.3426, 0.1052
+(`gr=0.11` at dt 0.0025 blows up at t = 1.66); `h0=0.014 dt=0.00125` 0.3464, 0.1051. The drag error is the 3D mesh
+near the section: `gr=0.11` or `h0=0.014` brings it within 1 to 2% of the plane solver on the same section spacing.
+Mesh-to-mesh scatter is about 1% (the `gr=0.15` row did nothing). For the a/c 4 wing `gr=0.11` is 556k tetrahedra
+(about 15 GB: too much for a runner), `h0=0.014` is 328k (fits). **At Re 1600 use `h0=0.014 dt=0.00125`**; run
+`disc-6` is the wing and its sheet check on that mesh, and needs several queue pushes (it resumes).
+
 **Sections at Re 400, 800, 1600 (2026-12-09, the steady branch, to 10°; same mesh as at 200, not refined).** Lift
 slope 4.11, 4.30, 4.45 (5%) and 3.50, 3.56, 3.54 (10%); C_D at zero incidence 0.176, 0.121, 0.083 (5%), falling as
 Re^(−1/2); best L/D of the section 2.71, 3.48, 4.46 (5%) and 2.26, 2.80, 3.33 (10%). Lift peaks: at 1600 the 5%
