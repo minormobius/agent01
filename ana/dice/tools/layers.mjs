@@ -24,7 +24,17 @@ const GROUNDS = {
   'Voronoi random, rings': () => T.patternCity({ kind: 'voronoi', K, B, n, relax: 0, seed: 3, junction: 'rings' }),
 };
 if (process.env.ONLY) for (const k of Object.keys(GROUNDS)) if (!process.env.ONLY.split('|').includes(k)) delete GROUNDS[k];
-const build = (g, sp) => { const net = GROUNDS[g](); if (sp) LY.addHighways(net, { spacing: sp }); return net; };
+// BUDGET=1: the highway and its ramps come out of the ground's road (patterns only: the grid cannot shrink), so the city
+// has the grid's road in all. The ground is built twice: once to measure the highway it gets, once on what is left.
+const BUDGET = process.env.BUDGET === '1';
+const PAT = { 'diamond, lights': { kind: 'diamond' }, 'Kelvin, rings': { kind: 'kelvin', junction: 'rings' }, 'diamond, rings': { kind: 'diamond', junction: 'rings' }, 'Voronoi random, rings': { kind: 'voronoi', relax: 0, seed: 3, junction: 'rings' } };
+if (BUDGET) delete GROUNDS['grid, six-way'];
+const build = (g, sp) => {
+  const net = GROUNDS[g](); if (!sp) return net;
+  LY.addHighways(net, { spacing: sp }); if (!BUDGET) return net;
+  const extra = net.highway.road + net.highway.rampRoad, net2 = T.patternCity({ K, B, n, ...PAT[g], road: net.target - extra });
+  LY.addHighways(net2, { spacing: sp }); net2.groundRoad = net2.skRoad; return net2;
+};
 const jobs = []; for (const g of Object.keys(GROUNDS)) for (const sp of SPACINGS) for (const c of CENTRES) for (const l of LOADS) jobs.push([g, sp, c, l]);
 
 function landFor(centres) {
@@ -45,7 +55,7 @@ function run([g, sp, centres, load]) {
   const wait = { ramp: 0, ground: 0 };
   for (const car of C.active) if (car.state === 'drive' && car.v < 0.5) { const L = C.links[C.lanes[car.lane].link], lane = C.lanes[car.lane], nd = C.nodes[lane.dir > 0 ? L.to : L.from]; if (nd.rampFoot || nd.highway || L.ramp) wait.ramp++; else wait.ground++; }
   return { g, sp, centres, load, demand, done, trip: (C.stats.tripTime - time4) / (C.stats.trips - trips4), active, grow, onHighway: samples ? hwCars / samples : 0, wait,
-    steady: done > 0.9 * demand && grow < 0.02 * active + 0.1 * demand / 60, hw: net.highway ? { road: net.highway.road, ramps: net.highway.ramps, rampRoad: net.highway.rampRoad } : null };
+    steady: done > 0.9 * demand && grow < 0.02 * active + 0.1 * demand / 60, hw: net.highway ? { road: net.highway.road, ramps: net.highway.ramps, rampRoad: net.highway.rampRoad, ground: net.skRoad } : null };
 }
 if (process.env.LAY_WORKER) { const w = +process.env.LAY_WORKER - 1; for (let i = w; i < jobs.length; i += W) process.send(run(jobs[i])); process.exit(0); }
 else if (process.argv[1].endsWith('layers.mjs')) {
@@ -53,8 +63,8 @@ else if (process.argv[1].endsWith('layers.mjs')) {
   for (let w = 1; w <= W; w++) { const ch = fork(process.argv[1], process.argv.slice(2), { env: { ...process.env, LAY_WORKER: String(w) } }); ch.on('message', (m) => { out.push(m); console.error(`${out.length}/${jobs.length}`); }); ch.on('exit', () => { if (--alive === 0) report(); }); }
   function report() {
     console.log(`A cube of city ${S} m a side. Demand ${LOADS.map((l) => `×${l} = ${(l * PEAK * K ** 3).toFixed(0)}`).join(', ')} trips an hour.\n`);
-    console.log('| ground | highway | ramps | highway + ramps |\n|---|---|---|---|');
-    for (const g of Object.keys(GROUNDS)) for (const sp of SPACINGS) { const r = out.find((x) => x.g === g && x.sp === sp); if (sp) console.log(`| ${g} | every ${sp} m | ${r.hw.ramps} | ${(r.hw.road / 1000).toFixed(1)} + ${(r.hw.rampRoad / 1000).toFixed(1)} km |`); }
+    console.log(`${BUDGET ? 'The highway and ramps come out of the ground\'s road.\n\n' : ''}| ground | highway | ramps | highway + ramps | ground road |\n|---|---|---|---|---|`);
+    for (const g of Object.keys(GROUNDS)) for (const sp of SPACINGS) { const r = out.find((x) => x.g === g && x.sp === sp); if (sp) console.log(`| ${g} | every ${sp} m | ${r.hw.ramps} | ${(r.hw.road / 1000).toFixed(1)} + ${(r.hw.rampRoad / 1000).toFixed(1)} km | ${r.hw.ground ? (r.hw.ground / 1000).toFixed(1) + ' km' : '—'} |`); }
     console.log(`\n| ground | highway | centres | ${LOADS.map((l) => `×${l}`).join(' | ')} |\n|---|---|---|${LOADS.map(() => '---').join('|')}|`);
     for (const g of Object.keys(GROUNDS)) for (const sp of SPACINGS) for (const c of CENTRES) {
       const cells = LOADS.map((l) => { const r = out.find((x) => x.g === g && x.sp === sp && x.centres === c && x.load === l);

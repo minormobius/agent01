@@ -337,9 +337,9 @@ export function matchRoad(make, target, scale, power, { n = 4, tries = 8, tol = 
   return best;
 }
 /** A pattern city in the cube a grid of K blocks a side fills (K·P + W, P = B + W), with the grid's road: 3K(K + 1)²
- *  streets of P. kind: 'kelvin', 'diamond' or 'voronoi' (relaxed by `relax` Lloyd steps, from random sites by `seed`). */
-export function patternCity({ kind, K = 4, B = 60, n = 4, relax = 12, seed = 3, tries = 8, junction = 'lights', ringOpts = {} } = {}) {
-  const W = n * PITCH, P = B + W, S = K * P + W, target = 3 * K * (K + 1) ** 2 * P, o = { n, tries, junction, ringOpts };
+ *  streets of P (or `road` m, given). kind: 'kelvin', 'diamond' or 'voronoi' (relaxed by `relax` Lloyd steps, from random sites by `seed`). */
+export function patternCity({ kind, K = 4, B = 60, n = 4, relax = 12, seed = 3, tries = 8, junction = 'lights', ringOpts = {}, road } = {}) {
+  const W = n * PITCH, P = B + W, S = K * P + W, target = road ?? 3 * K * (K + 1) ** 2 * P, o = { n, tries, junction, ringOpts };
   let net;
   if (kind === 'kelvin') net = matchRoad((a) => kelvinSkeleton(a, S), target, 1.68 * P, 2, o);
   else if (kind === 'diamond') net = matchRoad((a) => diamondSkeleton(a, S), target, 1.52 * P, 2, o);

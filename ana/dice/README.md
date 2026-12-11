@@ -55,7 +55,9 @@ pair (`freePlan`). Then ⌊m²/4⌋ lanes per axis cross without ever meeting, w
 - `js/patterns.js` (no DOM): cities that are not cubes. Skeletons (`kelvinSkeleton`, `diamondSkeleton`,
   `voronoiSkeleton`/`voronoiCity` with `lloyd`) and `patternNetwork`, which lays a street tube on each edge for net.js.
 - `tools/patterns.mjs`: the patterns against the grid on the same road budget and land, micro and fast model.
-- `LAYERS.md`: the plan for highway and subway layers along the fourth direction (not built).
+- `LAYERS.md`: the plan for layers along up (highways built, subways planned).
+- `js/layers.js`: `addHighways` (lines that never meet, merge-only ramps along up, routes by time) and `curveFrames`.
+- `tools/layers.mjs`: the grounds with and without highways in the micro simulation (`BUDGET=1`: the highway out of the ground's road).
 - `js/assign.js` (no DOM): the fast model for judging roads over many cities (`fromNet`, `equilibrium`, `gravity`,
   `sampleLand`, `accessTime`). See *Judging roads over many cities*.
 - `tools/robust.mjs`: the study itself (designs × sampled cities × two loads, in parallel workers).
@@ -504,3 +506,65 @@ Same city, land and demand as above (`node tools/patterns.mjs 4 12 4`):
 So for a fixed road budget, roundabouts make the 3D patterns quick when quiet and fragile when busy. The two fixes
 are the ones already named: a city large enough for long streets, and the fast model with storage. The third is a
 layer that takes the long trips off these streets ([`LAYERS.md`](LAYERS.md)).
+
+## A highway layer one slice up
+
+`js/layers.js` adds a highway to any net.js city, one slice up from the ground (up is the direction off the 4D
+world's 3D ground; the plan is [`LAYERS.md`](LAYERS.md)).
+
+- **Lines that never meet.** Straight tubes along the three axes at 25 m/s, each family on a square lattice of a
+  given spacing. Families are offset by half a spacing in the coordinate they share, so no two lines meet: in a 3D
+  layer, straight lines pass each other. The highway has no junctions.
+- **Ramps.** Along each line, every 100 m, a ramp goes down to the nearest street, which is split there by a T.
+- **The ramp is where 4D shows.** Up is square to the street's whole cross-section, so a ramp coming in along it reaches
+  any lane without crossing another. A move at a ramp junction books only the lane it leaves and the lane it joins,
+  so cars meet only where two merge into one lane. Built first as an ordinary T, where ramp cars crossed lanes and
+  waited for gaps both ways, the ramps were where the queues stood: 194 cars stopped at them against 108 everywhere
+  else.
+- **Routes by time.** With a highway, routes cost time at the limit (`timeCost`), or no one would take the faster
+  road.
+
+Checked (selftest 15):
+- adding no line changes nothing, to the digit;
+- no two lines meet;
+- at a ramp's foot, moves conflict exactly where they join one lane;
+- the city reaches everywhere and runs busy without overlaps;
+- a trip from one end of a line to the other goes up it.
+
+### Does it free the streets? (`LOADS=1,1.5 node tools/layers.mjs 4 12 4`)
+
+The same 300 m city, land and demand as above. The highway comes on top of the ground's 21.6 km:
+- every 150 m, 2.4 km with about 35 ramps (0.8–1.4 km of ramp);
+- every 100 m, 5.4 km with about 80 ramps (1.6–2.5 km).
+
+At the realistic peak (×1):
+
+| ground | no highway | every 150 m | every 100 m |
+|---|---|---|---|
+| grid, six-way, 1 centre | steady, 220 s | locking: 8,775 | steady, 205 s |
+| grid, six-way, 4 centres | steady, 205 s | steady, 220 s | steady, 203 s |
+| diamond, lights, 1 centre | steady, 231 s | steady, 222 s | steady, 212 s |
+| diamond, lights, 4 centres | steady, 230 s | steady, 216 s | steady, 215 s |
+| Kelvin, rings, 1 centre | locking: 6,000 | locking: 6,945 | locking: 10,035 |
+| Kelvin, rings, 4 centres | locking: 7,380 | **steady, 129 s** | locking: 10,245 |
+| diamond, rings, 1 centre | locking: 5,955 | locking: 9,420 | locking: 9,945 |
+| diamond, rings, 4 centres | locking: 9,345 | **steady, 121 s** | **steady, 114 s** |
+| Voronoi random, rings, 1 centre | locking: 7,305 | locking: 8,130 | locking: 8,310 |
+| Voronoi random, rings, 4 centres | locking: 7,500 | locking: 7,485 | locking: 7,170 |
+
+At ×1.5 everything locks but diamond with lights, four centres and the 100 m highway (steady, 232 s). Even
+locking, the ring lattices with a highway get two to two and a half times as many trips done (Kelvin four centres:
+4,425 → 11,655 an hour; diamond: 6,015 → 14,925), Voronoi a fifth to two fifths more, and the lit cities about the
+same.
+
+- **The highway lifts the locked lattices most.** Diamond with rings goes from about 6,000–9,000 trips an hour done
+  to 9,400–10,000, and with four centres holds the peak at 114–121 s: the fastest steady trips in any table here,
+  against the grid's 205–220 s. Kelvin with rings holds it once (150 m, four centres, 129 s) and nears it at 100 m.
+- **Voronoi gains almost nothing.** Its gyratories are where it locks, and the highway does not take traffic out of
+  them.
+- **The ramps are not the bottleneck.** Built to merge only, they hold a tenth to a third of the stopped cars; the
+  rest wait at the ground's junctions.
+- **The grid with lights barely moves,** and one run got worse: splitting its 60 m streets at ramp feet cost it what
+  the highway gave. Rows near the steady test's edge also flip between runs, so read single cells with care.
+- **Not yet fair.** These cities have 15–37% more road than the ones without a highway. The fair test takes the
+  highway and its ramps out of the ground's budget: below, once it has run.
