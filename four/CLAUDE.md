@@ -934,6 +934,31 @@ for games, and this is a modelling programme with publications to come. The game
   envelope returns (the F01 floor: p ~0.002 at s ≤ 1.55, light ash, no band); if they succeed, the inner ejecta
   recombine to the band at Y_e ~0.4 and shock-heated ash layers burn incompletely to elements ~16–30 (rung 2's stages),
   the first channel into the empty middle's lower edge.
+  **The ending model, rung 4 (PI, 2026-12-11: "It's bearish the entire enterprise if we cannot reach explosion, but this
+  calculation might show a path to push weak force toward a more interesting world"): neutrinos, with the 4D weak force a
+  dial.** `fusion/tools/neutrino4.mjs [gx=…] [fE= fhot= rg= rs= mdot3= r04= sat= free=]` (seconds; header states the model)
+  and `scan` → **generated** `papers/p2/data/neutrino4.json` (sandbox; not in the paper). Reads remnant4.json. Cross
+  sections in d dimensions from weak.js's G (absorption G²|M|²Ω_d p^(d−2)E/(2π)^(d−1), ours' textbook pE/π; free-nucleon
+  and coherent scattering with a form factor); trapping along the catalysed infall (t_diff > t_dyn, Y_L the Y_e there, so
+  resolved only to remnant4.json's thinned rows: r04 moves nothing); after bounce an accretion luminosity ¼GMṀ/R_ν through
+  a neutrinosphere at 3 × the cold remnant's radius, **Ṁ calibrated once so ours accretes 0.3 M☉/s and carried to 4D**
+  (ours then: τ_gain 0.096, the textbook ~0.1; T_ν 2.7, ⟨E⟩ 8.6 MeV; L 6 × 10⁴⁴ W, under the real ~4 × 10⁴⁵, accretion
+  only). **The gain layer's free nucleons:** post-shock equilibrium among nucleons, helium-4 and the infalling heavy nucleus
+  at e = GMm_u/r: ours all nucleons at ~2.3 MeV (the textbook), **4D only ~0.3** (taking the band apart costs 42.5 MeV/n,
+  1.9× the free-fall energy at the shock; ours 0.6×), and only free nucleons absorb. Figure X = absorbed power per nucleon ×
+  t_adv / GMm_u/r_g (Janka's t_adv/t_heat on this recipe), quoted against ours. **Result: at the default G4X 5.20 a 4D core
+  heats 0.15 of ours** (prompt-shock dissociation share 18.7% vs ours' 7.9%, Y_L 0.36, ⟨E_ν⟩ 21 MeV); **it matches ours at
+  G4X 5.67** (5.29–6.02 with each choice moved alone: fhot 2–4 the widest, then fE, Ṁ; without the free-nucleon cut 5.38),
+  ×3.5 at 6, ×7–11 from 6.25 (the layer opaque, τ > 1, where the thin-layer picture fails). Raising G4X also traps earlier
+  (Y_L 0.39–0.40, the dissociation share 14–15% at 6–6.5, still twice ours'). **Upstream at G4X 5.7–6.5** (weak.js; windows.json):
+  neutron life 29 / 6 / 0.6 min (default 4.2 h, ours 15.8 min), freeze-out neutron fraction 1% / 0.1% / 2 × 10⁻⁶ (default
+  6.5%), so the first minutes leave even less helium; the Sun-paced core at s 1.5152 still climbs past helium (16.3 MK at
+  6, 13.0 at 6.5, helium at 7), but **s 1.55 ends as helium from G4X ≈ 6 and s ≥ 1.6 from 5.5**: the weak dial up narrows
+  the strong window to s ≈ 1.50–1.53. So a 4D world with a weak force 3–20× the default (G4X 5.7–6.5) is as near a
+  neutrino-driven explosion as ours, at the strong strength the programme already uses, and the default is ~6× short.
+  Not modelled: hydrodynamics (convection, SASI), the core's diffusion luminosity, ν̄_e and heavy flavours, absorption on
+  nuclei, the lepton fraction's evolution after trapping, and the stellar ladder at a new G4X (lives, cores, rung 1–3 at
+  that weak force).
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,

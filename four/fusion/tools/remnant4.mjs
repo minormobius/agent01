@@ -109,5 +109,5 @@ for (const hcMeV of (kv.hc ? kv.hc.split(",").map(Number) : [60, 80, 100, 120, 1
   console.log(`h_c ${hcMeV} MeV/n: R ${row.R} m, M ${row.m} M_Ch, ρc ${row.rhoc} ρ0, W ${row.W} U ${row.U} E ${row.E} MeV/n${r.conv > 1e-6 ? " (not converged)" : ""}`); }
 if (kv.out) { const { writeFileSync } = await import("node:fs");
   writeFileSync(kv.out, JSON.stringify({ d, G: Gs, MchKg: Mch, nt: ntF, rho0: +rho0.toFixed(4), join: { P: +Pt.toPrecision(4), nBelow: +(nT1 ?? 0).toPrecision(4), nAbove: +nT2.toPrecision(4) },
-    nuclei: nuc.filter((_, i) => i % 20 === 0).map((r) => ({ n: +r.n.toPrecision(3), A: r.A, Z: r.Z, Ye: +r.y.toFixed(4), gas: +r.xg.toFixed(3), e: +r.e.toFixed(2), muE: +r.mu.toFixed(2) })),
+    nuclei: nuc.filter((_, i) => i % 4 === 0).map((r) => ({ n: +r.n.toPrecision(3), A: r.A, Z: r.Z, Ye: +r.y.toFixed(4), gas: +r.xg.toFixed(3), e: +r.e.toFixed(2), muE: +r.mu.toFixed(2) })),
     uniform: uni.filter((_, i) => i % 2 === 0).map((r) => ({ n: +r.n.toPrecision(4), Ye: +r.y.toFixed(4), e: +r.e.toFixed(2), P: +r.P.toPrecision(4) })), seq }) + "\n"); }
