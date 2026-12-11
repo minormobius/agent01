@@ -358,5 +358,21 @@ const ok = (c, msg) => { if (c) { passes++; console.log(`  ✓ ${msg}`); } else 
   ok(same && apart >= 1 - 1e-9 && conn && mergeOK && merges > 0 && apartMoves > 0 && overlap === 0 && up > 0 && X.stats.trips > 50 && goesUp,
     `a highway layer: adding none changes nothing; ${net.highway.lines} lines, ${net.highway.ramps} ramps, no two meeting (parallel ones a spacing apart, crossing ones half a spacing); at a ramp's foot, moves conflict only where they merge into one lane (${merges} merging pairs conflict, ${apartMoves} others do not); the city reaches everywhere, runs busy without overlaps (${X.stats.trips} trips, cars up on the highway), and the trip from one end of a line to the other goes up it`);
 }
+// 16. bridges (patterns.js patternNetwork bridges). A fraction of nothing changes nothing (the same trips to the digit).
+//     The count bridged is round(fraction × sites); every bend at a bridge site joins exactly two streets; the road is
+//     the same; the 'even' arrangement keeps the city connected; it runs busy without overlaps.
+{
+  const sk = PT.diamondSkeleton(90, 300), runTrips = (net) => { const X = N.makeSim(net, { mode: 'signals', seed: 2, demand: 6000 }); for (let i = 0; i < 600; i++) N.step(X, 0.2); return X.stats.trips + X.stats.tripTime; };
+  const same = runTrips(PT.patternNetwork(sk)) === runTrips(PT.patternNetwork(sk, { bridges: { fraction: 0, seed: 3 } }));
+  const plain = PT.patternNetwork(sk), net = PT.patternNetwork(sk, { bridges: { fraction: 0.5, seed: 3, mode: 'even' } });
+  const legs = new Map(); for (const Lk of net.links) for (const id of [Lk.from, Lk.to]) legs.set(id, (legs.get(id) || 0) + 1);
+  const bends = net.nodes.filter((nd) => nd.bridge), twoLegs = bends.every((nd) => legs.get(nd.id) === 2);
+  const road = (n) => n.links.reduce((a, Lk) => a + Lk.len, 0), sameRoad = Math.abs(road(net) - road(plain)) < 1e-6;
+  const X = N.makeSim(net, { mode: 'signals', seed: 2, demand: 6000 }), conn = N.stronglyConnected(X);
+  let overlap = 0;
+  for (let i = 0; i < 900; i++) { N.step(X, 0.2); if (i % 5) continue; for (const lane of X.lanes) { const cs = lane.cars.filter((q) => q.s >= 0).sort((p, q) => q.s - p.s); for (let k = 1; k < cs.length; k++) if (cs[k - 1].s - cs[k].s < D.IDM.L - 0.05) overlap++; } }
+  ok(same && net.bridged === Math.round(0.5 * net.bridgeSites) && net.bridged > 0 && bends.length >= net.bridged && twoLegs && sameRoad && conn && overlap === 0 && X.stats.trips > 15,
+    `bridges: a fraction of none changes nothing; ${net.bridged} of ${net.bridgeSites} junctions of four or more bridged (${bends.length} bends, each joining two streets), the same road; spread evenly the city still reaches everywhere and runs busy without overlaps (${X.stats.trips} trips in 3 min; 49 unbridged: the detours are longer)`);
+}
 console.log(`${fails ? '✗' : '✓'} dice: ${passes} passed, ${fails} failed`);
 if (fails) process.exit(1);

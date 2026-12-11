@@ -56,6 +56,14 @@ export function kelvinSkeleton(a, size, margin = 0) {
   }
   return { kind: 'kelvin', a, ...latticeSkeleton(pts, 2, q, size, margin) };
 }
+/** The cubic lattice, spacing a, junction centres from `off` (the grid's: W/2) to the far face: the grid as a pattern,
+ *  so it runs through the same network builder as the others (curved junctions, two-phase lights, bridges). */
+export function cubeSkeleton(a, size, off = 0) {
+  const N = Math.floor((size - off) / a + 1e-9), idx = (i, j, k) => (i * (N + 1) + j) * (N + 1) + k, verts = [], edges = [];
+  for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) for (let k = 0; k <= N; k++) verts.push([off + i * a, off + j * a, off + k * a]);
+  for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) for (let k = 0; k <= N; k++) { if (i < N) edges.push([idx(i, j, k), idx(i + 1, j, k)]); if (j < N) edges.push([idx(i, j, k), idx(i, j + 1, k)]); if (k < N) edges.push([idx(i, j, k), idx(i, j, k + 1)]); }
+  return { kind: 'cube', a, verts, edges };
+}
 /** The diamond lattice with cubic constant a: FCC points and FCC + (a/4)(1, 1, 1), bonds a√3/4 long. */
 export function diamondSkeleton(a, size, margin = 0) {
   const q = a / 4, N = Math.ceil(size / a) + 1, pts = [];
@@ -162,7 +170,7 @@ export function tidy(sk, minLen = 0, contract = null) {
 export function density(sk, vol) { return { road: sk.edges.reduce((s, [i, j]) => s + norm(sub(sk.verts[i], sk.verts[j])), 0) / vol, junctions: sk.verts.length / vol }; }
 
 /** A street network on a skeleton. n: the tube's cells a side (as the grid's). */
-export function patternNetwork(sk, { n = 4, minStreet = 6, v0, junction = 'lights', Rmin = 8, Rmax = 40, trim = 3, minArc = 6, ringV0 = 9, maxRing = 16 } = {}) {
+export function patternNetwork(sk, { n = 4, minStreet = 6, v0, junction = 'lights', Rmin = 8, Rmax = 40, trim = 3, minArc = 6, ringV0 = 9, maxRing = 16, bridges = null } = {}) {
   const dim = 3, W = n * PITCH, cs = crossSection(n, dim), roles = cellRoles(dim, n, n - 2, 0, false);
   const half = (W / 2) * Math.SQRT2 + 0.5;        // the tube's half-diagonal, and room to spare
   // how far each street must stand back from each of its junctions: its tightest angle with another street there.
@@ -223,11 +231,38 @@ export function patternNetwork(sk, { n = 4, minStreet = 6, v0, junction = 'light
       if (!changed) break;
     }
   }
+  // bridges: at a bridge site the streets pass through in pairs, most nearly opposite first, each pair a bend of its own
+  // that meets nothing (in a 3D ground two tubes pass each other); with an odd count the last three keep a junction.
+  // bridges = { fraction, seed, mode: 'random' | 'even' (no two bridges neighbours while that is possible) }, of the
+  // junctions of four or more streets. The geometry is unchanged: only who meets whom.
+  const groups = new Map();       // bridged vertex → [[edge, edge], …, [leftover edges]]
+  if (bridges && bridges.fraction > 0) {
+    const inc = s.verts.map(() => []); s.edges.forEach(([i, j], k) => { inc[i].push(k); inc[j].push(k); });
+    const nbr = s.verts.map(() => new Set()); for (const [i, j] of s.edges) { nbr[i].add(j); nbr[j].add(i); }
+    const cand = s.verts.map((_, v) => v).filter((v) => inc[v].length >= 4), rnd = rng(bridges.seed ?? 1);
+    for (let i = cand.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [cand[i], cand[j]] = [cand[j], cand[i]]; }
+    const want = Math.round(bridges.fraction * cand.length), pick = new Set();
+    if (bridges.mode === 'even') for (const v of cand) { if (pick.size >= want) break; if (![...nbr[v]].some((w) => pick.has(w))) pick.add(v); }
+    for (const v of cand) { if (pick.size >= want) break; pick.add(v); }
+    for (const v of pick) {
+      const dir = (k) => { const [i, j] = s.edges[k]; return unitv(sub(s.verts[i === v ? j : i], s.verts[v])); };
+      let left = inc[v].slice(); const gs = [];
+      while (left.length > 3 || left.length === 2) {
+        let best = null; for (let x = 0; x < left.length; x++) for (let y = x + 1; y < left.length; y++) { const c = dot(dir(left[x]), dir(left[y])); if (!best || c < best.c) best = { c, x, y }; }
+        gs.push([left[best.x], left[best.y]]); left = left.filter((_, i) => i !== best.x && i !== best.y);
+      }
+      if (left.length) gs.push(left);
+      groups.set(v, gs); ring[v] = null;
+    }
+  }
   const rings = ring.filter(Boolean).length, fallback = junction === 'rings' ? s.verts.filter((_, v) => !ring[v] && s.edges.filter(([i, j]) => i === v || j === v).length >= 3).length : 0;
-  const net = { kind: 'pattern', pattern: sk.kind, junctions: junction, accelerate: rings > 0, dim, n, cs, W, plan: false, nodes: [], links: [], unit: 0, clamped, rings, fallback };
+  const net = { kind: 'pattern', pattern: sk.kind, junctions: junction, accelerate: rings > 0, dim, n, cs, W, plan: false, nodes: [], links: [], unit: 0, clamped, rings, fallback, bridged: groups.size, bridgeSites: bridges ? s.verts.filter((_, v) => s.edges.filter(([i, j]) => i === v || j === v).length >= 4).length : 0 };
   const newNode = (pos, extra = {}) => { const nd = { id: net.nodes.length, pos, zo: pos.map((v) => Math.floor(v) - 64), line: new Map(), free: -1, phases: [], ...extra }; net.nodes.push(nd); return nd; };
   // a junction is its centre node (lights, or a bend), or its ring: one mouth node per street, ring arcs between them
-  const centreOf = s.verts.map((p, v) => (ring[v] ? null : newNode(p, { junction: v })));
+  const centreOf = s.verts.map((p, v) => (ring[v] || groups.has(v) ? null : newNode(p, { junction: v })));
+  const groupOf = new Map();       // `${v},${edge}` → its node at a bridge site
+  for (const [v, gs] of groups) for (const g of gs) { const nd = newNode(s.verts[v], { junction: v, bridge: g.length === 2 }); for (const k of g) groupOf.set(`${v},${k}`, nd); }
+  const endNode = (v, k) => (ring[v] ? mouthOf.get(`${v},${k}`) : groups.has(v) ? groupOf.get(`${v},${k}`) : centreOf[v]);
   const mouthOf = new Map();       // `${v},${edge}` → mouth node
   const ringRoles = cs.cells.map((c) => (c.park ? null : 1));
   s.verts.forEach((c, v) => {
@@ -247,7 +282,7 @@ export function patternNetwork(sk, { n = 4, minStreet = 6, v0, junction = 'light
     const ax = [0, 1, 2].reduce((b, k) => (Math.abs(u[k]) < Math.abs(u[b]) ? k : b), 0), w = [0, 0, 0]; w[ax] = 1;
     const e1 = unitv(sub(w, mul(u, dot(w, u)))), e2 = cross(u, e1);
     const sa = ring[i] ? ring[i].R + trim : back[k][0], sb = ring[j] ? ring[j].R + trim : back[k][1];
-    const na = ring[i] ? mouthOf.get(`${i},${k}`) : centreOf[i], nb = ring[j] ? mouthOf.get(`${j},${k}`) : centreOf[j];
+    const na = endNode(i, k), nb = endNode(j, k);
     const o = sub(add(A, mul(u, sa)), mul(add(e1, e2), W / 2));
     // span: between the street's own end nodes (a mouth stands R out from its junction's centre)
     const L = { id: net.links.length, from: na.id, to: nb.id, len: span - sa - sb, span: span - (ring[i] ? ring[i].R : 0) - (ring[j] ? ring[j].R : 0), o, u, e: [e1, e2], roles: roles.slice(), plan: new Set() };
@@ -324,24 +359,25 @@ export function ringPlan(c, dirs, { Rmin = 10, Rmax = 22, trim = 4, minArc = 8 }
 
 /** Scale a pattern until its network's road (its streets centre to centre, `skRoad`) is `target` m, keeping the closest of a few
  *  tries (a lattice cut by the cube's faces jumps). make(scale) → skeleton; road ∝ scale^(−power). */
-export function matchRoad(make, target, scale, power, { n = 4, tries = 8, tol = 0.02, junction = 'lights', ringOpts = {} } = {}) {
+export function matchRoad(make, target, scale, power, { n = 4, tries = 8, tol = 0.02, junction = 'lights', ringOpts = {}, bridges = null } = {}) {
   let best = null;
   for (let i = 0; i < tries; i++) {
-    const net = patternNetwork(make(scale), { n }), r = net.skRoad; net.scale = scale; net.road = r;
+    const net = patternNetwork(make(scale), { n, bridges }), r = net.skRoad; net.scale = scale; net.road = r;
     if (!best || Math.abs(r / target - 1) < Math.abs(best.road / target - 1)) best = net;
     if (Math.abs(r / target - 1) < tol) break; scale *= Math.min(2, Math.max(0.5, (r / target) ** (1 / power)));
   }
   // matched on lights (cheap), then the rings, if asked for, laid on the same skeleton: the street plan and its road
   // are the same, only the junctions differ (a gyratory swallowing a short street is how those junctions are built)
-  if (junction !== 'lights') { const net = patternNetwork(make(best.scale), { n, junction, ...ringOpts }); net.scale = best.scale; net.road = net.skRoad; return net; }
+  if (junction !== 'lights') { const net = patternNetwork(make(best.scale), { n, junction, bridges, ...ringOpts }); net.scale = best.scale; net.road = net.skRoad; return net; }
   return best;
 }
 /** A pattern city in the cube a grid of K blocks a side fills (K·P + W, P = B + W), with the grid's road: 3K(K + 1)²
- *  streets of P (or `road` m, given). kind: 'kelvin', 'diamond' or 'voronoi' (relaxed by `relax` Lloyd steps, from random sites by `seed`). */
-export function patternCity({ kind, K = 4, B = 60, n = 4, relax = 12, seed = 3, tries = 8, junction = 'lights', ringOpts = {}, road } = {}) {
-  const W = n * PITCH, P = B + W, S = K * P + W, target = road ?? 3 * K * (K + 1) ** 2 * P, o = { n, tries, junction, ringOpts };
+ *  streets of P (or `road` m, given). kind: 'cube' (the grid's lattice: exact at the grid's road), 'kelvin', 'diamond' or 'voronoi' (relaxed by `relax` Lloyd steps, from random sites by `seed`). */
+export function patternCity({ kind, K = 4, B = 60, n = 4, relax = 12, seed = 3, tries = 8, junction = 'lights', ringOpts = {}, road, bridges = null } = {}) {
+  const W = n * PITCH, P = B + W, S = K * P + W, target = road ?? 3 * K * (K + 1) ** 2 * P, o = { n, tries, junction, ringOpts, bridges };
   let net;
-  if (kind === 'kelvin') net = matchRoad((a) => kelvinSkeleton(a, S), target, 1.68 * P, 2, o);
+  if (kind === 'cube') { net = patternNetwork(cubeSkeleton(P * Math.sqrt(3 * K * (K + 1) ** 2 * P / target), S, W / 2), { n, junction, bridges, ...ringOpts }); net.road = net.skRoad; }
+  else if (kind === 'kelvin') net = matchRoad((a) => kelvinSkeleton(a, S), target, 1.68 * P, 2, o);
   else if (kind === 'diamond') net = matchRoad((a) => diamondSkeleton(a, S), target, 1.52 * P, 2, o);
   else if (kind === 'voronoi') {
     // the sites and their relaxation are drawn once; scaling only spreads them (the cube's size is fixed, so the count changes)
