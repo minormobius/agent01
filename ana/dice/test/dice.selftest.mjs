@@ -296,5 +296,35 @@ const ok = (c, msg) => { if (c) { passes++; console.log(`  ✓ ${msg}`); } else 
     && vor.verts.length > 100 && eqd < 1e-6 && other > 0 && s1 < 0.6 * s0 && conn && roomy && overlap === 0 && trips > 50,
     `patterns: Kelvin's foam has four streets at every inner junction (${kv.inner}), all ${kv.len.toFixed(2)} m (a√2/4), at 90° or 120° to 1e-12; the diamond lattice's (${dm.inner}) all a√3/4 at the tetrahedral angle; ${vor.verts.length} Voronoi junctions each equidistant from four cells (to ${eqd.toExponential(0)} m) and nearer them than any fifth; Lloyd's method evens the cells (volume spread ${(100 * s0).toFixed(0)}% → ${(100 * s1).toFixed(0)}%); each network reaches everywhere from every arrival with room for a car on every street, and runs busy without overlaps (${trips} trips)`);
 }
+// 14. roundabouts in any pattern (patterns.js ringPlan, patternNetwork junction 'rings'). A ring's mouth i sits R out
+//     along its street; every point of the ring is R from the centre; the ring closes; its tangent is continuous at the
+//     mouths (the arcs' ends agree). Ring cities of each pattern reach everywhere, run busy without overlaps, give way
+//     at every mouth, and the fast model reads each node for itself (yields at mouths, lights where no ring fit).
+{
+  let onSphere = 0, mouthErr = 0, kink = 0, closeErr = 0, plans = 0;
+  const r = D.rng(11), c = [5, -3, 2], unit = (v) => { const l = Math.hypot(...v); return v.map((x) => x / l); };
+  const cases = [[[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]].map(unit), [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]];
+  for (let t = 0; t < 30; t++) { const k = 3 + (t % 7); cases.push(Array.from({ length: k }, () => unit([r() - 0.5, r() - 0.5, r() - 0.5]))); }
+  let regular = 0;
+  for (const [ci, dirs] of cases.entries()) {
+    const rp = PT.ringPlan(c, dirs); if (!rp) continue; plans++; if (ci < 2) regular++;
+    const k = dirs.length, P = (th) => rp.p(th), d = (u, v) => Math.hypot(...u.map((x, i) => x - v[i]));
+    rp.order.forEach((q, i) => { mouthErr = Math.max(mouthErr, d(P(rp.theta[i]), c.map((x, j) => x + rp.R * dirs[q][j]))); });
+    for (let i = 0; i < 400; i++) onSphere = Math.max(onSphere, Math.abs(d(P((2 * Math.PI * i) / 400), c) - rp.R));
+    closeErr = Math.max(closeErr, d(P(2 * Math.PI - 1e-9), P(0)));
+    const h = 1e-5; for (const th of rp.theta) { const a1 = unit(P(th - h).map((x, j) => P(th - 2 * h)[j] - x).map((x) => -x)), a2 = unit(P(th + 2 * h).map((x, j) => x - P(th + h)[j])); kink = Math.max(kink, Math.hypot(...a1.map((x, j) => x - a2[j]))); }
+  }
+  let conn = true, overlap = 0, trips = 0, rings = 0, fallback = 0, yields = true, mixed = 0;
+  for (const net of [PT.patternNetwork(PT.kelvinSkeleton(110, 300), { junction: 'rings' }), PT.patternNetwork(PT.diamondSkeleton(90, 300), { junction: 'rings' }), PT.patternNetwork(PT.voronoiCity(300, 72 ** 3, 6, D.rng(4)), { junction: 'rings' })]) {
+    const X = N.makeSim(net, { mode: 'signals', seed: 2, demand: 6000 });
+    if (!N.stronglyConnected(X)) conn = false; rings += net.rings; fallback += net.fallback;
+    for (const nd of net.nodes) if (nd.mouth && !(nd.yields && nd.yields.size === 1)) yields = false;
+    const G = AS.fromNet(net); mixed += new Set(G.arcs.filter((a) => a.delay).map((a) => a.delay.kind)).size;
+    for (let i = 0; i < 900; i++) { N.step(X, 0.2); if (i % 5) continue; for (const lane of X.lanes) { const cs = lane.cars.filter((q) => q.s >= 0).sort((p, q) => q.s - p.s); for (let k = 1; k < cs.length; k++) if (cs[k - 1].s - cs[k].s < D.IDM.L - 0.05) overlap++; } }
+    trips += X.stats.trips;
+  }
+  ok(regular === 2 && plans >= 8 && mouthErr < 1e-9 && onSphere < 1e-9 && closeErr < 1e-6 && kink < 1e-3 && conn && yields && overlap === 0 && trips > 50 && rings > 50 && mixed >= 4,
+    `roundabouts in any pattern: rings planned through the tetrahedral and six-way junctions and ${plans - regular} of 30 random ones of 3 to 9 streets (the rest have two streets in a row nearly opposite, or so close the ring would be huge), each mouth R out along its street (to ${mouthErr.toExponential(0)} m), the whole ring on the sphere (to ${onSphere.toExponential(0)} m), closed, no kink at a mouth (${kink.toExponential(0)}); Kelvin, diamond and Voronoi cities of ${rings} rings (${fallback} junctions kept lights) reach everywhere, give way at every mouth, run busy without overlaps (${trips} trips), and the fast model reads yields and lights per node (${mixed} kinds of delay over three cities)`);
+}
 console.log(`${fails ? '✗' : '✓'} dice: ${passes} passed, ${fails} failed`);
 if (fails) process.exit(1);

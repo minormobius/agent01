@@ -25,6 +25,10 @@ export const DESIGNS = {
   'diamond': () => (STREET ? T.patternNetwork(T.diamondSkeleton((4 * P) / Math.sqrt(3), S), { n }) : T.patternCity({ kind: 'diamond', K, B, n })),
   'Voronoi, random': () => T.patternCity({ kind: 'voronoi', K, B, n, relax: 0, seed: VSEED }),
   'Voronoi, relaxed': () => T.patternCity({ kind: 'voronoi', K, B, n, relax: 12, seed: VSEED }),
+  'Kelvin, rings': () => T.patternCity({ kind: 'kelvin', K, B, n, junction: 'rings' }),
+  'diamond, rings': () => T.patternCity({ kind: 'diamond', K, B, n, junction: 'rings' }),
+  'Voronoi random, rings': () => T.patternCity({ kind: 'voronoi', K, B, n, relax: 0, seed: VSEED, junction: 'rings' }),
+  'Voronoi relaxed, rings': () => T.patternCity({ kind: 'voronoi', K, B, n, relax: 12, seed: VSEED, junction: 'rings' }),
 };
 if (process.env.ONLY) for (const k of Object.keys(DESIGNS)) if (!process.env.ONLY.split('|').includes(k)) delete DESIGNS[k];
 const jobs = []; for (const d of Object.keys(DESIGNS)) for (const c of CENTRES) for (const l of LOADS) jobs.push([d, c, l]);
@@ -34,8 +38,11 @@ function landFor(centres) {
   for (let seed = 1; ; seed++) { const land = A.sampleLand(rng(seed), box, 1.5 * P); if (land.centres.length === centres) return land; }
 }
 function shape(net) {
-  const deg = net.nodes.map((nd) => nd.line.size), lens = net.links.map((L) => L.len).sort((a, b) => a - b);
-  return { junctions: net.nodes.length, lit: net.nodes.filter((nd) => nd.phases.length >= 2).length, streets: net.links.length, road: road(net), street: lens[lens.length >> 1], meanDeg: deg.reduce((a, b) => a + b, 0) / deg.length };
+  // a roundabout is one junction (its mouths are nodes); road is the streets centre to centre where the net says so
+  const streets = net.links.filter((L) => !L.ring), lens = streets.map((L) => L.len).sort((a, b) => a - b);
+  const deg = new Map(); for (const L of streets) for (const x of [L.from, L.to]) { const v = net.nodes[x].junction ?? x; deg.set(v, (deg.get(v) || 0) + 1); }
+  const d = [...deg.values()];
+  return { junctions: deg.size, lit: net.nodes.filter((nd) => nd.phases.length >= 2).length, rings: net.rings || 0, streets: streets.length, road: net.skRoad ?? road(net), street: lens[lens.length >> 1], meanDeg: d.reduce((a, b) => a + b, 0) / d.length };
 }
 function run([design, centres, load]) {
   const land = landFor(centres), demand = load * PEAK * K ** 3;
@@ -56,8 +63,8 @@ else if (process.argv[1].endsWith('patterns.mjs')) {
   for (let w = 1; w <= W; w++) { const ch = fork(process.argv[1], process.argv.slice(2), { env: { ...process.env, PAT_WORKER: String(w) } }); ch.on('message', (m) => { out.push(m); console.error(`${out.length}/${jobs.length}`); }); ch.on('exit', () => { if (--alive === 0) report(); }); }
   function report() {
     console.log(STREET ? `A cube of city ${S} m a side; junction centres 72 m apart in every pattern.\n` : `A cube of city ${S} m a side; each pattern's road scaled to the grid's ${(target / 1000).toFixed(1)} km.\n`);
-    console.log('| pattern | junctions (lit) | streets | road | street between junctions, median | streets a junction |\n|---|---|---|---|---|---|');
-    for (const d of Object.keys(DESIGNS)) { const s = out.find((r) => r.design === d).shape; console.log(`| ${d} | ${s.junctions} (${s.lit}) | ${s.streets} | ${(s.road / 1000).toFixed(1)} km | ${s.street.toFixed(0)} m | ${s.meanDeg.toFixed(2)} |`); }
+    console.log('| pattern | junctions (lit, rings) | streets | road | street, median | streets a junction |\n|---|---|---|---|---|---|');
+    for (const d of Object.keys(DESIGNS)) { const s = out.find((r) => r.design === d).shape; console.log(`| ${d} | ${s.junctions} (${s.lit}, ${s.rings}) | ${s.streets} | ${(s.road / 1000).toFixed(1)} km | ${s.street.toFixed(0)} m | ${s.meanDeg.toFixed(2)} |`); }
     console.log(`\nMicro simulation (fast model's commute in brackets). Demand ${LOADS.map((l) => `×${l} = ${(l * PEAK * K ** 3).toFixed(0)}`).join(', ')} trips an hour.\n`);
     console.log(`| pattern | centres | ${LOADS.map((l) => `×${l}`).join(' | ')} |\n|---|---|${LOADS.map(() => '---').join('|')}|`);
     for (const d of Object.keys(DESIGNS)) for (const c of CENTRES) {

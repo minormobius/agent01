@@ -46,8 +46,8 @@ export function ringShape(kind, c, R, axes) {
 
 /** A curved street along p(θ) for θ from t0 to t1, trimmed by `trim` m at each end: arc length tables, and frameAt
  *  (corner of the cross-section, tangent, and the axes across: outward from `c`, and in 3D the third). */
-function curvedLink(p, t0, t1, trim, c, W, dim) {
-  const N = 600, th = [], arc = [0];
+export function curvedLink(p, t0, t1, trim, c, W, dim, N = 600) {
+  const th = [], arc = [0];
   for (let i = 0; i <= N; i++) { th.push(t0 + ((t1 - t0) * i) / N); if (i) arc.push(arc[i - 1] + norm(sub(p(th[i]), p(th[i - 1])))); }
   const total = arc[N], len = total - 2 * trim;
   const thetaAt = (s) => { let lo = 0, hi = N; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (arc[m] <= s) lo = m; else hi = m; } const f = (s - arc[lo]) / (arc[hi] - arc[lo] || 1); return th[lo] + f * (th[hi] - th[lo]); };

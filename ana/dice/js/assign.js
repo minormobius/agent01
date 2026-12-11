@@ -40,7 +40,7 @@ export function entryDelay(q, c) {
   return h + 900 * T_PEAK * (x - 1 + Math.sqrt((x - 1) ** 2 + (h * x) / (450 * T_PEAK))) + 5 * Math.min(x, 1);
 }
 
-/** A graph for the model from a net.js network (grid or rings). Arcs are directed links with a free-flow time, a
+/** A graph for the model from a net.js network (grid, rings or a pattern). Arcs are directed links with a free-flow time, a
  *  capacity and the delay at the node they reach. Options: green and lost time of the lights. */
 export function fromNet(net, { green = 18, lost = 4 } = {}) {
   const arcs = [], ring = net.kind === 'rings';
@@ -53,15 +53,14 @@ export function fromNet(net, { green = 18, lost = 4 } = {}) {
   }
   for (const a of arcs) {
     const nd = net.nodes[a.to], L = net.links[a.link];
-    if (!ring) {
-      const line = nd.line.get(L.id);
-      if (nd.phases.length >= 2 && line !== nd.free) {
-        const C = nd.phases.length * (green + lost), lam = green / C;
-        a.delay = { kind: 'signal', lam, C, s: a.lanes * SAT };
-      }
-    } else if (nd.mouth && !a.ring) {
+    // per node, so one network may mix them (a pattern city's rings with lights where a ring would not fit)
+    if (nd.mouth) {
+      if (a.ring) continue;
       const out = net.links.find((Lk) => Lk.ring && Lk.from === nd.id);
       a.delay = { kind: 'yield', next: arcOf.get(`${out.id}1`).id, lanes: a.lanes };
+    } else if (!ring && nd.phases.length >= 2 && nd.line.get(L.id) !== nd.free) {
+      const C = nd.phases.length * (green + lost), lam = green / C;
+      a.delay = { kind: 'signal', lam, C, s: a.lanes * SAT };
     }
   }
   // zones: one per street, a node joined to both its ends by connectors half the street long (free-flow, no delay)

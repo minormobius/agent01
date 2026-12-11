@@ -24,6 +24,7 @@
 import { crossSection, PITCH } from './lanes.js';
 import { cellRoles, rng } from './dice.js';
 import { curveMovement } from './net.js';
+import { curvedLink } from './rings.js';
 
 const add = (a, b) => a.map((v, k) => v + b[k]), sub = (a, b) => a.map((v, k) => v - b[k]), mul = (a, s) => a.map((v) => v * s);
 const dot = (a, b) => a.reduce((s, v, k) => s + v * b[k], 0), norm = (a) => Math.hypot(...a), unitv = (a) => mul(a, 1 / norm(a));
@@ -161,7 +162,7 @@ export function tidy(sk, minLen = 0, contract = null) {
 export function density(sk, vol) { return { road: sk.edges.reduce((s, [i, j]) => s + norm(sub(sk.verts[i], sk.verts[j])), 0) / vol, junctions: sk.verts.length / vol }; }
 
 /** A street network on a skeleton. n: the tube's cells a side (as the grid's). */
-export function patternNetwork(sk, { n = 4, minStreet = 6, v0 } = {}) {
+export function patternNetwork(sk, { n = 4, minStreet = 6, v0, junction = 'lights', Rmin = 8, Rmax = 40, trim = 3, minArc = 6, ringV0 = 9, maxRing = 16 } = {}) {
   const dim = 3, W = n * PITCH, cs = crossSection(n, dim), roles = cellRoles(dim, n, n - 2, 0, false);
   const half = (W / 2) * Math.SQRT2 + 0.5;        // the tube's half-diagonal, and room to spare
   // how far each street must stand back from each of its junctions: its tightest angle with another street there.
@@ -179,26 +180,90 @@ export function patternNetwork(sk, { n = 4, minStreet = 6, v0 } = {}) {
   // stands back as far as its angles ask, or as far as its length allows, keeping room for a car (clamped ends graze)
   let s = tidy(sk);
   for (let pass = 0; pass < 50; pass++) { const t = tidy(s, W + minStreet); if (t.verts.length === s.verts.length) break; s = t; }
-  const back = setback(s.verts, s.edges);
-  let clamped = 0;
-  s.edges.forEach(([i, j], k) => {
-    const room = norm(sub(s.verts[i], s.verts[j])) - minStreet, want = back[k][0] + back[k][1];
-    if (want > room) { clamped++; const f = Math.max(room, 0) / want; back[k][0] *= f; back[k][1] *= f; }
+  const planRoad = s.edges.reduce((t, [i, j]) => t + norm(sub(s.verts[i], s.verts[j])), 0);   // before any gyratory
+  let back, clamped;
+  const setbacks = () => {
+    back = setback(s.verts, s.edges); clamped = 0;
+    s.edges.forEach(([i, j], k) => {
+      const room = norm(sub(s.verts[i], s.verts[j])) - minStreet, want = back[k][0] + back[k][1];
+      if (want > room) { clamped++; const f = Math.max(room, 0) / want; back[k][0] *= f; back[k][1] *= f; }
+    });
+  };
+  setbacks();
+  // roundabouts: a ring at each junction of three or more streets, through their mouths R out (see ringPlan), as small
+  // as leaves minArc of ring between mouths; a junction whose ring would not fit (too sharp an angle, or a street left
+  // without room for a car) keeps its lights
+  let ring = s.verts.map(() => null);
+  if (junction === 'rings') {
+    // a street too short to hold a car between the two rings its ends would need is swallowed: its two junctions
+    // become one larger roundabout (a gyratory, as cities do with tangled junctions), up to maxRing streets. Each pass
+    // plans every ring, then contracts the shortest such streets, each junction merged at most once a pass.
+    const plans = () => {
+      const inc = s.verts.map(() => []); s.edges.forEach(([i, j], k) => { inc[i].push(k); inc[j].push(k); });
+      return s.verts.map((c, v) => (inc[v].length >= 3 ? ringPlan(c, inc[v].map((k) => { const [i, j] = s.edges[k]; return unitv(sub(s.verts[i === v ? j : i], c)); }), { Rmin, Rmax, trim, minArc }) : null));
+    };
+    for (let pass = 0; pass < 40; pass++) {
+      const pl = plans(), deg = s.verts.map(() => 0); for (const [i, j] of s.edges) { deg[i]++; deg[j]++; }
+      const short = s.edges.map(([i, j], k) => [k, norm(sub(s.verts[i], s.verts[j])) - (pl[i] ? pl[i].R + trim : back[k][0]) - (pl[j] ? pl[j].R + trim : back[k][1])])
+        .filter(([k, room]) => room < minStreet && pl[s.edges[k][0]] && pl[s.edges[k][1]]).sort((x, y) => x[1] - y[1]);
+      const used = new Set(), contract = new Set();
+      for (const [k] of short) { const [i, j] = s.edges[k]; if (used.has(i) || used.has(j) || deg[i] + deg[j] - 2 > maxRing) continue; used.add(i); used.add(j); contract.add(k); }
+      if (!contract.size) break;
+      s = tidy(s, 0, contract); setbacks();
+    }
+    ring = plans();
+    for (let pass = 0; pass < 100; pass++) {
+      let changed = false;
+      s.edges.forEach(([i, j], k) => {
+        const a = ring[i] ? ring[i].R + trim : back[k][0], b = ring[j] ? ring[j].R + trim : back[k][1];
+        if (norm(sub(s.verts[i], s.verts[j])) - a - b >= minStreet) return;
+        const drop = ring[i] && ring[j] ? (ring[i].R >= ring[j].R ? i : j) : ring[i] ? i : ring[j] ? j : -1;
+        if (drop >= 0) { ring[drop] = null; changed = true; }
+      });
+      if (!changed) break;
+    }
+  }
+  const rings = ring.filter(Boolean).length, fallback = junction === 'rings' ? s.verts.filter((_, v) => !ring[v] && s.edges.filter(([i, j]) => i === v || j === v).length >= 3).length : 0;
+  const net = { kind: 'pattern', pattern: sk.kind, junctions: junction, accelerate: rings > 0, dim, n, cs, W, plan: false, nodes: [], links: [], unit: 0, clamped, rings, fallback };
+  const newNode = (pos, extra = {}) => { const nd = { id: net.nodes.length, pos, zo: pos.map((v) => Math.floor(v) - 64), line: new Map(), free: -1, phases: [], ...extra }; net.nodes.push(nd); return nd; };
+  // a junction is its centre node (lights, or a bend), or its ring: one mouth node per street, ring arcs between them
+  const centreOf = s.verts.map((p, v) => (ring[v] ? null : newNode(p, { junction: v })));
+  const mouthOf = new Map();       // `${v},${edge}` → mouth node
+  const ringRoles = cs.cells.map((c) => (c.park ? null : 1));
+  s.verts.forEach((c, v) => {
+    const rp = ring[v]; if (!rp) return;
+    const mouths = rp.order.map((q, i) => { const nd = newNode(rp.p(rp.theta[i]), { junction: v, mouth: true }); return nd; });
+    const incE = s.edges.map((e, k) => [e, k]).filter(([[a, b]]) => a === v || b === v).map(([, k]) => k);
+    rp.order.forEach((q, i) => mouthOf.set(`${v},${incE[q]}`, mouths[i]));
+    for (let i = 0; i < mouths.length; i++) {
+      const a = mouths[i], b = mouths[(i + 1) % mouths.length], t0 = rp.theta[i], t1 = i + 1 === mouths.length ? rp.theta[0] + 2 * Math.PI : rp.theta[i + 1];
+      const cl = curvedLink(rp.p, t0, t1, trim, c, W, dim, 120);
+      const L = { id: net.links.length, ring: true, junction: v, from: a.id, to: b.id, len: cl.len, span: cl.total, frameAt: cl.frameAt, u: cl.frameAt(0).u, roles: ringRoles, plan: new Set(), v0: ringV0 };
+      net.links.push(L); a.line.set(L.id, 'ring'); b.line.set(L.id, 'ring');
+    }
   });
-  const net = { kind: 'pattern', pattern: sk.kind, dim, n, cs, W, plan: false, nodes: [], links: [], unit: 0, clamped };
-  for (const p of s.verts) net.nodes.push({ id: net.nodes.length, pos: p, zo: p.map((v) => Math.floor(v) - 64), line: new Map(), free: -1, phases: [] });
   for (const [k, [i, j]] of s.edges.entries()) {
     const A = s.verts[i], Bv = s.verts[j], span = norm(sub(Bv, A)), u = unitv(sub(Bv, A));
     const ax = [0, 1, 2].reduce((b, k) => (Math.abs(u[k]) < Math.abs(u[b]) ? k : b), 0), w = [0, 0, 0]; w[ax] = 1;
     const e1 = unitv(sub(w, mul(u, dot(w, u)))), e2 = cross(u, e1);
-    const o = sub(add(A, mul(u, back[k][0])), mul(add(e1, e2), W / 2));
-    const L = { id: net.links.length, from: i, to: j, len: span - back[k][0] - back[k][1], span, o, u, e: [e1, e2], roles: roles.slice(), plan: new Set() };
+    const sa = ring[i] ? ring[i].R + trim : back[k][0], sb = ring[j] ? ring[j].R + trim : back[k][1];
+    const na = ring[i] ? mouthOf.get(`${i},${k}`) : centreOf[i], nb = ring[j] ? mouthOf.get(`${j},${k}`) : centreOf[j];
+    const o = sub(add(A, mul(u, sa)), mul(add(e1, e2), W / 2));
+    // span: between the street's own end nodes (a mouth stands R out from its junction's centre)
+    const L = { id: net.links.length, from: na.id, to: nb.id, len: span - sa - sb, span: span - (ring[i] ? ring[i].R : 0) - (ring[j] ? ring[j].R : 0), o, u, e: [e1, e2], roles: roles.slice(), plan: new Set() };
     if (v0) L.v0 = v0;
-    net.links.push(L); net.nodes[i].line.set(L.id, L.id); net.nodes[j].line.set(L.id, L.id);
+    net.links.push(L); na.line.set(L.id, ring[i] ? 'road' : L.id); nb.line.set(L.id, ring[j] ? 'road' : L.id);
   }
+  // giving way: at a mouth, the street's arriving code yields to the ring's
+  for (const nd of net.nodes) if (nd.mouth) {
+    const ringIn = net.links.find((L) => L.ring && L.to === nd.id), road = net.links.find((L) => !L.ring && (L.from === nd.id || L.to === nd.id));
+    nd.yields = new Map([[2 * road.id + (road.to === nd.id ? 1 : 0), [2 * ringIn.id + 1]]]);
+  }
+  net.skRoad = planRoad;   // the street plan's streets centre to centre (before gyratories swallow any): the road budget
   net.unit = net.links.reduce((t, L) => t + L.span, 0) / net.links.length;
   // lights: two phases at a junction of three or more, the most nearly opposite streets together
   for (const nd of net.nodes) {
+    if (nd.mouth) continue;
     const ids = [...nd.line.keys()]; if (ids.length < 3) continue;
     const dir = (id) => { const L = net.links[id]; return L.from === nd.id ? L.u : mul(L.u, -1); };
     let best = null;
@@ -220,24 +285,61 @@ export function patternNetwork(sk, { n = 4, minStreet = 6, v0 } = {}) {
   return net;
 }
 
+/** A roundabout's ring through the mouths of streets leaving centre c in unit directions dirs: the mouths ordered
+ *  round the shortest closed tour on the sphere (exhaustively up to 8 streets, else nearest neighbour then 2-opt),
+ *  and the ring a smooth closed curve on the sphere of radius R through them: on each arc the great circle, bent by a
+ *  Hermite term so the tangent at every mouth is the mean of the arcs meeting there, then put back on the sphere. R is
+ *  as small as leaves minArc of ring (after trimming) on the shortest arc, at least Rmin; null when that exceeds Rmax
+ *  or two mouths in a row are nearly opposite. Returns { R, order, theta, p(θ) }, mouth i at θ = 2πi/k. The crown of
+ *  rings.js is one case: six axes, toured alternately up and down. */
+export function ringPlan(c, dirs, { Rmin = 10, Rmax = 22, trim = 4, minArc = 8 } = {}) {
+  const k = dirs.length, ang = (a, b) => Math.acos(Math.max(-1, Math.min(1, dot(a, b))));
+  const tourLen = (o) => o.reduce((t, x, i) => t + ang(dirs[x], dirs[o[(i + 1) % k]]), 0);
+  let order;
+  if (k <= 8) { let best = null; const rest = [...Array(k).keys()].slice(1), perm = (a, r) => { if (!r.length) { const L = tourLen(a); if (!best || L < best.L - 1e-12) best = { L, o: a }; return; } r.forEach((x, i) => perm([...a, x], r.filter((_, j) => j !== i))); }; perm([0], rest); order = best.o; }
+  else {
+    order = [0]; const left = new Set([...Array(k).keys()].slice(1));
+    while (left.size) { const last = dirs[order[order.length - 1]]; let b = -1; for (const x of left) if (b < 0 || ang(last, dirs[x]) < ang(last, dirs[b])) b = x; order.push(b); left.delete(b); }
+    for (let improved = true; improved;) { improved = false; for (let i = 1; i < k - 1; i++) for (let j = i + 1; j < k; j++) { const o = [...order.slice(0, i), ...order.slice(i, j + 1).reverse(), ...order.slice(j + 1)]; if (tourLen(o) < tourLen(order) - 1e-9) { order = o; improved = true; } } }
+  }
+  const D = order.map((x) => dirs[x]), phi = D.map((d, i) => ang(d, D[(i + 1) % k]));
+  if (Math.max(...phi) > 2.9) return null;
+  const R = Math.max(Rmin, (minArc + 2 * trim) / Math.min(...phi));
+  if (R > Rmax) return null;
+  // directions of each arc at its start and end, and the mean at each mouth
+  const startDir = D.map((d, i) => unitv(sub(D[(i + 1) % k], mul(d, dot(d, D[(i + 1) % k]))))), endDir = D.map((d, i) => { const e = D[(i + 1) % k]; return mul(unitv(sub(d, mul(e, dot(d, e)))), -1); });
+  const tan = D.map((_, i) => unitv(add(startDir[i], endDir[(i + k - 1) % k])));
+  const step = (2 * Math.PI) / k, theta = D.map((_, i) => i * step);
+  const p = (t) => {
+    let x = ((t % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI), i = Math.min(k - 1, Math.floor(x / step)); const sArc = x / step - i, j = (i + 1) % k, f = phi[i];
+    const sl = add(mul(D[i], Math.sin((1 - sArc) * f) / Math.sin(f)), mul(D[j], Math.sin(sArc * f) / Math.sin(f)));
+    const h10 = sArc ** 3 - 2 * sArc ** 2 + sArc, h11 = sArc ** 3 - sArc ** 2;
+    const q = add(sl, add(mul(sub(mul(tan[i], f), mul(startDir[i], f)), h10), mul(sub(mul(tan[j], f), mul(endDir[i], f)), h11)));
+    return add(c, mul(unitv(q), R));
+  };
+  return { R, order, theta, p };
+}
+
 // ---- a city on the grid's road budget --------------------------------------------------------------------------------
 
-/** Scale a pattern until its network's road (the sum of its streets' spans) is `target` m, keeping the closest of a few
+/** Scale a pattern until its network's road (its streets centre to centre, `skRoad`) is `target` m, keeping the closest of a few
  *  tries (a lattice cut by the cube's faces jumps). make(scale) → skeleton; road ∝ scale^(−power). */
-export function matchRoad(make, target, scale, power, { n = 4, tries = 8, tol = 0.02 } = {}) {
-  const road = (net) => net.links.reduce((t, L) => t + L.span, 0);
+export function matchRoad(make, target, scale, power, { n = 4, tries = 8, tol = 0.02, junction = 'lights', ringOpts = {} } = {}) {
   let best = null;
   for (let i = 0; i < tries; i++) {
-    const net = patternNetwork(make(scale), { n }), r = road(net); net.scale = scale; net.road = r;
+    const net = patternNetwork(make(scale), { n }), r = net.skRoad; net.scale = scale; net.road = r;
     if (!best || Math.abs(r / target - 1) < Math.abs(best.road / target - 1)) best = net;
     if (Math.abs(r / target - 1) < tol) break; scale *= Math.min(2, Math.max(0.5, (r / target) ** (1 / power)));
   }
+  // matched on lights (cheap), then the rings, if asked for, laid on the same skeleton: the street plan and its road
+  // are the same, only the junctions differ (a gyratory swallowing a short street is how those junctions are built)
+  if (junction !== 'lights') { const net = patternNetwork(make(best.scale), { n, junction, ...ringOpts }); net.scale = best.scale; net.road = net.skRoad; return net; }
   return best;
 }
 /** A pattern city in the cube a grid of K blocks a side fills (K·P + W, P = B + W), with the grid's road: 3K(K + 1)²
  *  streets of P. kind: 'kelvin', 'diamond' or 'voronoi' (relaxed by `relax` Lloyd steps, from random sites by `seed`). */
-export function patternCity({ kind, K = 4, B = 60, n = 4, relax = 12, seed = 3, tries = 8 } = {}) {
-  const W = n * PITCH, P = B + W, S = K * P + W, target = 3 * K * (K + 1) ** 2 * P, o = { n, tries };
+export function patternCity({ kind, K = 4, B = 60, n = 4, relax = 12, seed = 3, tries = 8, junction = 'lights', ringOpts = {} } = {}) {
+  const W = n * PITCH, P = B + W, S = K * P + W, target = 3 * K * (K + 1) ** 2 * P, o = { n, tries, junction, ringOpts };
   let net;
   if (kind === 'kelvin') net = matchRoad((a) => kelvinSkeleton(a, S), target, 1.68 * P, 2, o);
   else if (kind === 'diamond') net = matchRoad((a) => diamondSkeleton(a, S), target, 1.52 * P, 2, o);
