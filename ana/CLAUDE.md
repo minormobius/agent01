@@ -225,6 +225,8 @@ One static site: no build, no worker script, no bindings (worker `ana`, assets o
   edges, exact integers in units a/4, junctions at 90°/120°; diamond: tetrahedral; Voronoi by bisector-plane cells,
   `lloyd` by sampling) and `patternNetwork` (tubes set back per street end by angle, capped at 1.5 W; junctions closer
   than W + a car merged; `clamped` counts streets that graze; two-phase lights by most-opposite pairs).
+  `patternCity` scales one to the grid's road (3K(K + 1)² streets of P, in the cube the grid fills); the page's
+  **pattern** row runs it on net.js (up to 5 a side; streets as beaded tube edges, lights as bars at street ends).
   `tools/patterns.mjs` compares them with the grid on one road budget (README, *Other patterns*). Theory in `drive/VEHICLE.md` §9; sizes and the plan for four-way, Kelvin and
   Voronoi cities in [`dice/SCALE.md`](dice/SCALE.md). See [`dice/README.md`](dice/README.md).
 - **MAP TOOLS at `/maptools/`** (a library, no page): `js/maptools.js` (no DOM: orbit camera about a pivot with

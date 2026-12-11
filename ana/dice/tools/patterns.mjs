@@ -18,24 +18,13 @@ const CENTRES = [1, 4], LOADS = process.env.LOADS ? process.env.LOADS.split(',')
 const STREET = process.env.MATCH === 'street';
 const road = (net) => net.links.reduce((t, L) => t + L.span, 0);
 const target = road(gridNetwork({ dim: 3, K, B, n, plan: false }));
-/** Scale a pattern until its network's road matches the grid's (the closest of a few tries: a lattice cut by the
- *  cube's faces jumps). make(scale) → skeleton; road ∝ scale^(−power). */
-function matched(make, scale, power) {
-  let best = null;
-  for (let i = 0; i < 8; i++) {
-    const net = T.patternNetwork(make(scale), { n }), r = road(net); net.scale = scale;
-    if (!best || Math.abs(r / target - 1) < Math.abs(road(best) / target - 1)) best = net;
-    if (Math.abs(r / target - 1) < 0.02) break; scale *= (r / target) ** (1 / power);
-  }
-  return best;
-}
 export const DESIGNS = {
   'grid, six-way': () => gridNetwork({ dim: 3, K, B, n, plan: false }),
   'grid, woodpile': () => gridNetwork({ dim: 3, K, B, n, plan: false, junction: 'four' }),
-  'Kelvin foam': () => (STREET ? T.patternNetwork(T.kelvinSkeleton((4 * P) / Math.SQRT2, S), { n }) : matched((a) => T.kelvinSkeleton(a, S), 1.68 * P, 2)),
-  'diamond': () => (STREET ? T.patternNetwork(T.diamondSkeleton((4 * P) / Math.sqrt(3), S), { n }) : matched((a) => T.diamondSkeleton(a, S), 1.52 * P, 2)),
-  'Voronoi, random': () => matched((v) => T.voronoiCity(S, v, 0, rng(VSEED)), P ** 3, 2 / 3),
-  'Voronoi, relaxed': () => matched((v) => T.voronoiCity(S, v, 12, rng(VSEED)), P ** 3, 2 / 3),
+  'Kelvin foam': () => (STREET ? T.patternNetwork(T.kelvinSkeleton((4 * P) / Math.SQRT2, S), { n }) : T.patternCity({ kind: 'kelvin', K, B, n })),
+  'diamond': () => (STREET ? T.patternNetwork(T.diamondSkeleton((4 * P) / Math.sqrt(3), S), { n }) : T.patternCity({ kind: 'diamond', K, B, n })),
+  'Voronoi, random': () => T.patternCity({ kind: 'voronoi', K, B, n, relax: 0, seed: VSEED }),
+  'Voronoi, relaxed': () => T.patternCity({ kind: 'voronoi', K, B, n, relax: 12, seed: VSEED }),
 };
 if (process.env.ONLY) for (const k of Object.keys(DESIGNS)) if (!process.env.ONLY.split('|').includes(k)) delete DESIGNS[k];
 const jobs = []; for (const d of Object.keys(DESIGNS)) for (const c of CENTRES) for (const l of LOADS) jobs.push([d, c, l]);

@@ -22,7 +22,7 @@
 // leaves room for a car, and its tube grazes its neighbour's inside the junction (`net.clamped` counts those streets). A junction of three or more streets gets two-phase lights: its
 // streets in two groups, each group's opposite-most pair together; a bend of two streets gets none.
 import { crossSection, PITCH } from './lanes.js';
-import { cellRoles } from './dice.js';
+import { cellRoles, rng } from './dice.js';
 import { curveMovement } from './net.js';
 
 const add = (a, b) => a.map((v, k) => v + b[k]), sub = (a, b) => a.map((v, k) => v - b[k]), mul = (a, s) => a.map((v) => v * s);
@@ -78,30 +78,37 @@ export function lloyd(sites, size, steps, rnd, samples = 60 * sites.length) {
   return sites;
 }
 /** The Voronoi diagram of `sites` inside the cube [0, size]³: its vertices inside the cube (each where four cells
- *  meet) and its edges (where three meet), both away from the cube's faces. Each cell is the cube cut by the bisector
- *  planes of its neighbours; its vertices are found as triples of planes that meet inside every other. */
+ *  meet) and its edges (where three meet), both away from the cube's faces. Each cell starts as the cube and is clipped
+ *  by its neighbours' bisector planes, nearest first, until no farther site can reach it (a site d away cuts nothing
+ *  nearer than d/2). A vertex carries the three planes that make it; where a plane cuts the cell, each edge it crosses
+ *  (two vertices sharing two planes) gives a new vertex. Random sites are in general position, so every vertex is
+ *  simple. */
 export function voronoiSkeleton(sites, size, margin = 0) {
-  const n = sites.length, vmap = new Map(), verts = [], vsets = [];
+  const n = sites.length, vmap = new Map(), verts = [], vsets = [], eps = 1e-9 * size;
+  const order = sites.map((s, i) => sites.map((t, j) => [j, (t[0] - s[0]) ** 2 + (t[1] - s[1]) ** 2 + (t[2] - s[2]) ** 2]).filter(([j]) => j !== i).sort((x, y) => x[1] - y[1]));
   for (let i = 0; i < n; i++) {
-    const s = sites[i], planes = [];       // { nrm, d, id }: nrm·x ≤ d; ids ≥ 0 are sites, < 0 the cube's faces
-    for (let k = 0; k < 3; k++) { const e = [0, 0, 0]; e[k] = 1; planes.push({ nrm: e, d: size, id: -1 - 2 * k }, { nrm: mul(e, -1), d: 0, id: -2 - 2 * k }); }
-    const near = sites.map((t, j) => [j, norm(sub(t, s))]).filter(([j]) => j !== i).sort((x, y) => x[1] - y[1]).slice(0, 40);
-    for (const [j] of near) { const t = sites[j], nrm = sub(t, s); planes.push({ nrm, d: (dot(t, t) - dot(s, s)) / 2, id: j }); }
-    const m = planes.length;
-    for (let a = 0; a < m; a++) for (let b = a + 1; b < m; b++) {
-      const ab = cross(planes[a].nrm, planes[b].nrm); if (norm(ab) < 1e-12) continue;
-      for (let c = b + 1; c < m; c++) {
-        const det = dot(ab, planes[c].nrm); if (Math.abs(det) < 1e-9) continue;
-        const bc = cross(planes[b].nrm, planes[c].nrm), ca = cross(planes[c].nrm, planes[a].nrm);
-        const x = mul(add(add(mul(bc, planes[a].d), mul(ca, planes[b].d)), mul(ab, planes[c].d)), 1 / det);
-        let ok = true; for (let e = 0; e < m && ok; e++) if (e !== a && e !== b && e !== c && dot(planes[e].nrm, x) > planes[e].d + 1e-7 * norm(planes[e].nrm) * size) ok = false;
-        if (!ok) continue;
-        const ids = [i, planes[a].id, planes[b].id, planes[c].id];
-        if (ids.some((v) => v < 0)) continue;                               // on the cube's face: not a junction of the city
-        if (x.some((v) => v < margin || v > size - margin)) continue;
-        const key = ids.slice().sort((p, q) => p - q).join(',');
-        if (!vmap.has(key)) { vmap.set(key, verts.length); verts.push(x); vsets.push(new Set(ids)); }
+    const s = sites[i];
+    // the cube: faces −1..−6 (x = size, x = 0, y = size, …)
+    let cell = [];
+    for (const x of [0, size]) for (const y of [0, size]) for (const z of [0, size]) cell.push({ p: [x, y, z], ids: [x ? -1 : -2, y ? -3 : -4, z ? -5 : -6] });
+    for (const [j, d2] of order[i]) {
+      let far = 0; for (const v of cell) far = Math.max(far, (v.p[0] - s[0]) ** 2 + (v.p[1] - s[1]) ** 2 + (v.p[2] - s[2]) ** 2);
+      if (d2 / 4 > far) break;
+      const t = sites[j], nrm = sub(t, s), d = (dot(t, t) - dot(s, s)) / 2, side = cell.map((v) => dot(nrm, v.p) - d);
+      if (side.every((x) => x <= eps)) continue;
+      const next = cell.filter((_, k) => side[k] <= eps);
+      for (let a = 0; a < cell.length; a++) if (side[a] > eps) for (let b = 0; b < cell.length; b++) if (side[b] <= eps) {
+        const shared = cell[a].ids.filter((x) => cell[b].ids.includes(x)); if (shared.length !== 2) continue;
+        const f = side[b] / (side[b] - side[a]);
+        next.push({ p: add(cell[b].p, mul(sub(cell[a].p, cell[b].p), f)), ids: [...shared, j] });
       }
+      cell = next;
+    }
+    for (const v of cell) {
+      if (v.ids.some((x) => x < 0)) continue;                               // on the cube's face: not a junction of the city
+      if (v.p.some((x) => x < margin || x > size - margin)) continue;
+      const ids = [i, ...v.ids], key = ids.slice().sort((p, q) => p - q).join(',');
+      if (!vmap.has(key)) { vmap.set(key, verts.length); verts.push(v.p); vsets.push(new Set(ids)); }
     }
   }
   // an edge joins two vertices whose four cells share three
@@ -210,5 +217,35 @@ export function patternNetwork(sk, { n = 4, minStreet = 6, v0 } = {}) {
   }
   net.movement = (C, nd, ic, ci, oc, ce) => curveMovement(C, nd, ic, ci, oc, ce);
   net.preview = (C, nd, ic, ci, oc, ce) => curveMovement(C, nd, ic, ci, oc, ce, { r: 0, h: 1.5, step: 0.5 });
+  return net;
+}
+
+// ---- a city on the grid's road budget --------------------------------------------------------------------------------
+
+/** Scale a pattern until its network's road (the sum of its streets' spans) is `target` m, keeping the closest of a few
+ *  tries (a lattice cut by the cube's faces jumps). make(scale) → skeleton; road ∝ scale^(−power). */
+export function matchRoad(make, target, scale, power, { n = 4, tries = 8, tol = 0.02 } = {}) {
+  const road = (net) => net.links.reduce((t, L) => t + L.span, 0);
+  let best = null;
+  for (let i = 0; i < tries; i++) {
+    const net = patternNetwork(make(scale), { n }), r = road(net); net.scale = scale; net.road = r;
+    if (!best || Math.abs(r / target - 1) < Math.abs(best.road / target - 1)) best = net;
+    if (Math.abs(r / target - 1) < tol) break; scale *= Math.min(2, Math.max(0.5, (r / target) ** (1 / power)));
+  }
+  return best;
+}
+/** A pattern city in the cube a grid of K blocks a side fills (K·P + W, P = B + W), with the grid's road: 3K(K + 1)²
+ *  streets of P. kind: 'kelvin', 'diamond' or 'voronoi' (relaxed by `relax` Lloyd steps, from random sites by `seed`). */
+export function patternCity({ kind, K = 4, B = 60, n = 4, relax = 12, seed = 3, tries = 8 } = {}) {
+  const W = n * PITCH, P = B + W, S = K * P + W, target = 3 * K * (K + 1) ** 2 * P, o = { n, tries };
+  let net;
+  if (kind === 'kelvin') net = matchRoad((a) => kelvinSkeleton(a, S), target, 1.68 * P, 2, o);
+  else if (kind === 'diamond') net = matchRoad((a) => diamondSkeleton(a, S), target, 1.52 * P, 2, o);
+  else if (kind === 'voronoi') {
+    // the sites and their relaxation are drawn once; scaling only spreads them (the cube's size is fixed, so the count changes)
+    net = matchRoad((v) => voronoiCity(S, v, relax, rng(seed)), target, (relax ? 0.48 : 0.58) * P ** 3, 2 / 3, o);
+    net.relax = relax;
+  } else throw new Error(`no pattern ${kind}`);
+  Object.assign(net, { K, B, P, S, target });
   return net;
 }

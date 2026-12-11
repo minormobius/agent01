@@ -66,6 +66,15 @@ pair (`freePlan`). Then ⌊m²/4⌋ lanes per axis cross without ever meeting, w
 - [`SCALE.md`](SCALE.md): how big it can go in a browser, and the plan for other designs (four-way junctions,
   Kelvin foam, Voronoi).
 
+## Patterns on the page
+
+In the 3D city, **pattern** switches the cubes for Kelvin's foam, the diamond lattice or a Voronoi city (with a
+**Lloyd** slider: 0 is random, more steps even the cells). Each is built by `patternCity`, scaled to the road of the
+cube grid of the chosen size, and run on net.js: signals or no lights, the same trips, cars and cards. The streets
+are drawn as the four edges of each tube in beads (the renderer draws only boxes square to the axes), and each
+street's end shows a short bar, green while its phase runs. Patterns stop at 5 a side, since they have two to three
+times the grid's junctions. The blocks themselves are not drawn yet.
+
 ## Looking
 
 Tap selects a road, a junction, a car or a block. Double-tap makes the point tapped the **pivot**: the camera
@@ -404,7 +413,7 @@ with a third of its roads axed (14.4 km).
 | grid, woodpile | 125 (125) | 60 m | 3.2 |
 | Kelvin foam | 324 (270) | 20 m | 3.4 |
 | diamond | 384 (276) | 23 m | 3.4 |
-| Voronoi, random | 206 (187) | 16 m | 4.4 |
+| Voronoi, random | 207 (188) | 16 m | 4.4 |
 | Voronoi, relaxed | 230 (215) | 14 m | 4.6 |
 
 Micro simulation, trips from land (the realistic peak is ×1, 11,520 trips an hour), with the fast model's mean
@@ -421,8 +430,8 @@ detours to arrive facing a space), so read the fast model's column for its ranki
 | Kelvin foam | 4 | locking: 5,085 of 5,760 (66 s) | locking: 9,660 (67 s) | locking (67 s) |
 | diamond | 1 | steady, 195 s (63 s) | steady, 231 s (64 s) | locking (65 s) |
 | diamond | 4 | steady, 208 s (61 s) | steady, 230 s (62 s) | locking (63 s) |
-| Voronoi, random | 1 | steady, 181 s (43 s) | locking: 6,405 (44 s) | locking (45 s) |
-| Voronoi, random | 4 | locking: 4,710 (43 s) | locking: 5,745 (44 s) | locking (44 s) |
+| Voronoi, random | 1 | steady, 177 s (43 s) | locking: 6,465 (43 s) | locking (44 s) |
+| Voronoi, random | 4 | steady, 173 s (42 s) | locking: 6,015 (43 s) | locking (44 s) |
 | Voronoi, relaxed | 1 | steady, 178 s (43 s) | locking: 5,550 (44 s) | locking (44 s) |
 | Voronoi, relaxed | 4 | steady, 166 s (42 s) | locking: 7,920 (43 s) | locking (43 s) |
 
