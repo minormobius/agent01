@@ -579,7 +579,7 @@ peak:
 | diamond, lights | steady 231 s / steady 230 s | locking: 8,925 / steady 199 s | locking: 9,615 / steady 198 s |
 | Kelvin, rings | locking: 6,000 / 7,380 | locking: 9,810 / **steady 119 s** | locking: 8,940 / 10,200 |
 | diamond, rings | locking: 5,955 / 9,345 | **steady 125 s / steady 114 s** | locking: 9,555 / **steady 121 s** |
-| Voronoi random, rings | locking: 7,305 / 7,500 | locking: 7,605 / 9,255 | locking: 8,555 / 6,930 |
+| Voronoi random, rings | locking: 7,305 / 7,500 | locking: 7,605 / 9,255 | locking: 8,535 / 6,930 |
 
 - **On the same road, a sparse highway lets diamond with rings hold the realistic peak** with one centre or four, at
   114–125 s: just over half the grid's 205–220 s. Kelvin with rings holds it with four centres (119 s).
