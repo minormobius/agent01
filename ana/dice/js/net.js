@@ -45,7 +45,7 @@ export function makeSim(net, { mode = 'signals', green = 18, lost = 4, webster: 
     nodes: net.nodes, links: net.links, lanes: [], nextId: 1, stats: newStats(), movCache: new Map(), unitCost: 1000 };
   for (const nd of C.nodes) { nd.res = new Map(); nd.queue = 0; nd.greens = null; }
   for (const L of C.links) {
-    L.lanes = {}; L.slots = []; L.cost = Math.round((1000 * L.span) / net.unit);
+    L.lanes = {}; L.slots = []; L.cost = Math.round(((1000 * L.span) / net.unit) * (net.timeCost ? IDM.v0 / (L.v0 || IDM.v0) : 1));   // timeCost: by time at the limit (a city with a faster road)
     for (let ci = 0; ci < cs.cells.length; ci++) {
       const role = L.roles[ci];
       if (role === null || role === undefined) continue;
@@ -452,11 +452,11 @@ function tryEnter(C, car, lane) {
   if (!car.next) { replan(C, car); if (!car.next) return; }
   const L = C.links[lane.link], node = C.nodes[car.next.node], inCode = 2 * L.id + (lane.dir > 0 ? 1 : 0);
   const turn = isTurn(C, inCode, car.next.code), lim = Math.min(L.v0 || IDM.v0, C.links[car.next.link].v0 || IDM.v0);
-  const v = Math.max(3, Math.min(car.v, turn ? TURN_V : IDM.v0, lim));
+  const vmaxIn = Math.max(IDM.v0, lim), v = Math.max(3, Math.min(car.v, turn ? TURN_V : vmaxIn, lim));   // vmaxIn: a faster road keeps its speed through
   // the crossing's kinematics: the grid's steady speed held from here, or (accelerate) pulling away from where it is,
   // timed from now with the distance still to the line added to every zone's stretch
   const acc = C.net.accelerate, d = L.len - car.s;
-  const k = acc ? { v: car.v, a: IDM.a, vmax: Math.max(car.v, Math.min(turn ? TURN_V : IDM.v0, lim)), off: d } : { v, a: 0 };
+  const k = acc ? { v: car.v, a: IDM.a, vmax: Math.max(car.v, Math.min(turn ? TURN_V : vmaxIn, lim)), off: d } : { v, a: 0 };
   const t0 = acc ? C.t : C.t + d / v, tLine = acc ? C.t + crossTime(k, d) : t0;
   const ex = bestExit(C, node, inCode, lane.cell, car.next.code); if (!ex) return;
   if (!car.counted) { countArrival(C, car, lane, node); car.counted = true; car.arrive = C.t; }

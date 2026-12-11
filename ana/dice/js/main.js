@@ -7,6 +7,7 @@ import * as D from './dice.js';
 import * as N from './net.js';
 import { ringNetwork } from './rings.js';
 import * as T from './patterns.js';
+import * as LY from './layers.js';
 import { PITCH } from './lanes.js';
 import * as M from '../../maptools/js/maptools.js';
 import { createBoxes, boxList } from '../../maptools/js/boxes.js';
@@ -16,7 +17,7 @@ const view = $('view'), over = $('over'), ox = over.getContext('2d'), xs = $('xs
 const hex = (h, a = 1) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255, a]; };
 const GOLD = '#ffd27a', ICE = '#6fe0ff', GREEN = '#3ee08f', RED = '#ff4a3a', PARK = '#6c7280';
 const C_BLOCK = hex('#3c4250', 0.42), C_SOLID = hex('#4a5162'), C_PARK = hex(PARK), C_GREEN = hex(GREEN), C_RED = hex(RED, 0.8), C_ICE = hex(ICE, 0.35), C_GOLD = hex(GOLD), C_THRU = hex('#e8e2d4');
-const S = { pattern: 'cube', relax: 12, pjunction: 'lights', junction: 'six', dim: 3, K: 2, mode: 'signals', n: 4, B: 60, rate: 0.5, green: 18, webster: false, plan: true, speed: 4, paused: false, seed: 1,
+const S = { pattern: 'cube', relax: 12, pjunction: 'lights', hw: 0, show: 'both', junction: 'six', dim: 3, K: 2, mode: 'signals', n: 4, B: 60, rate: 0.5, green: 18, webster: false, plan: true, speed: 4, paused: false, seed: 1,
   sel: null, secMode: 'off', secAxis: 2, secSign: 1, secAt: 0, thick: 14, measuring: false, meas: [], acc: 0, last: 0, rate10: 0, C: null };
 const cam = M.camera();
 let glider = null, W = 0, H = 0, DPR = 1;
@@ -69,14 +70,14 @@ function build(keepView = false) {
   if (patterned()) {
     // on the grid's road budget, in the cube the grid of this size fills (patterns.js patternCity)
     const K = Math.min(S.K, PATTERN_K);
-    try { const net = T.patternCity({ kind: S.pattern, K, B: S.B, n: S.n, relax: S.relax, seed: S.seed, junction: S.pjunction }); S.C = N.makeSim(net, { mode: S.mode, green: S.green, webster: S.webster, seed: S.seed }); Object.assign(S.C, { P: net.P, W: net.W, K, B: S.B }); E = N; } catch (e) { console.warn(e); }
+    try { const net = T.patternCity({ kind: S.pattern, K, B: S.B, n: S.n, relax: S.relax, seed: S.seed, junction: S.pjunction }); if (S.hw) LY.addHighways(net, { spacing: net.S / S.hw, rampGap: Math.min(100, net.S / 3) }); S.C = N.makeSim(net, { mode: S.mode, green: S.green, webster: S.webster, seed: S.seed }); Object.assign(S.C, { P: net.P, W: net.W, K, B: S.B }); E = N; } catch (e) { console.warn(e); }
   } else if (ringy()) {
     // the ring as big as the block lets it be (22 m, or less on small blocks), and at least a street across
     const W = S.n * PITCH, P = S.B + W, Rr = Math.min(22, P / 2 - 12);
     if (Rr >= W) try { const net = ringNetwork({ dim: 3, K: S.K, B: S.B, n: S.n, R: Rr, kind: S.junction }); S.C = N.makeSim(net, { mode: 'reserve', seed: S.seed }); Object.assign(S.C, { P: net.P, W: net.W, K: net.K, B: net.B, R: Rr }); E = N; } catch (e) { E = D; }
   }
   if (E === D) S.C = D.makeCity({ dim: S.dim, K: S.K, B: S.B, n: S.n, mode: S.mode, green: S.green, webster: S.webster, plan: S.plan, seed: S.seed, junction: ringy() ? 'six' : S.junction });
-  netBeads = null; netLights = null; $('modeRow').hidden = E === N && !slanted(); $('jRow').hidden = S.dim !== 3 || patterned(); $('lloydRow').hidden = !(patterned() && S.pattern === 'voronoi'); $('pjRow').hidden = !patterned();
+  netBeads = null; netLights = null; $('modeRow').hidden = E === N && !slanted(); $('jRow').hidden = S.dim !== 3 || patterned(); $('lloydRow').hidden = !(patterned() && S.pattern === 'voronoi'); $('pjRow').hidden = !patterned(); $('hwRow').hidden = !patterned(); $('showRow').hidden = !(patterned() && S.hw);
   S.C.demand = S.rate * S.C.cars.length;
   blockIdx = slanted() ? [] : cart(Array(S.dim).fill(S.K));
   pickStatic = [
@@ -91,10 +92,10 @@ function build(keepView = false) {
 }
 function cityNote() {
   const C = S.C, cs = C.cs, lanesWay = cs.travel / (cs.travel > 1 ? 2 : 1);
-  if (slanted()) { const net = C.net, streets = net.links.filter((Lk) => !Lk.ring), lens = streets.map((Lk) => Lk.len).sort((a, b) => a - b), lit = net.nodes.filter((nd) => nd.phases.length >= 2).length;
-    const dg = new Map(); for (const Lk of streets) for (const x of [Lk.from, Lk.to]) { const v = net.nodes[x].junction; dg.set(v, (dg.get(v) || 0) + 1); } const deg = [...dg.values()], junctions = dg.size;
+  if (slanted()) { const net = C.net, streets = net.links.filter((Lk) => !Lk.ring && !Lk.highway && !Lk.ramp), lens = streets.map((Lk) => Lk.len).sort((a, b) => a - b), lit = net.nodes.filter((nd) => nd.phases.length >= 2).length;
+    const dg = new Map(); for (const Lk of streets) for (const x of [Lk.from, Lk.to]) { if (net.nodes[x].rampFoot) continue; const v = net.nodes[x].junction ?? x; dg.set(v, (dg.get(v) || 0) + 1); } const deg = [...dg.values()], junctions = dg.size;
     const what = { kelvin: 'Kelvin’s foam: the blocks are truncated octahedra (the cells of the body-centred cubic lattice) and the streets their edges, where three blocks meet; every junction four-way, its streets at 90° and 120°', diamond: 'the diamond lattice: every junction four-way at the tetrahedral angle (109.5°), and the space between the streets one connected sponge rather than separate blocks', voronoi: `a Voronoi city: random block centres${S.relax ? `, evened by ${S.relax} steps of Lloyd’s method` : ''}, the streets where three cells meet; junctions closer than a street’s width plus a car are merged, so some have many streets` }[S.pattern];
-    $('cityNote').textContent = `${what[0].toUpperCase() + what.slice(1)}. Scaled so its streets add up to the road of the grid of ${C.K} dice a side (${(net.road / 1000).toFixed(1)} km against ${(net.target / 1000).toFixed(1)}), in the same cube${S.K > PATTERN_K ? ` (patterns stop at ${PATTERN_K} a side)` : ''}: ${junctions} junctions (${net.rings ? `${net.rings} roundabouts, ` : ''}${lit} with lights), ${streets.length} streets, ${lens[lens.length >> 1].toFixed(0)} m of street between junctions (the grid has ${C.B}), ${(deg.reduce((a, b) => a + b, 0) / deg.length).toFixed(1)} streets a junction${net.clamped ? `; ${net.clamped} streets meet a neighbour so sharply they graze inside the junction` : ''}. Tubes ${C.W} m square, ${lanesWay} lanes each way, ${C.cars.length.toLocaleString()} cars. ${net.rings ? `Roundabouts: each ring runs through its streets’ mouths in the shortest tour round the junction, bending on a sphere about it; junctions too tangled for one ring are merged into a bigger one (a gyratory)${net.fallback ? `, and ${net.fallback} where no ring fits keep lights` : ''}. Cars entering give way to the ring.` : ''} Short streets hold few cars: in DICE's tests these lock at the realistic peak where the grid keeps up (README, Other patterns).`; return; }
+    $('cityNote').textContent = `${what[0].toUpperCase() + what.slice(1)}. Scaled so its streets add up to the road of the grid of ${C.K} dice a side (${(net.road / 1000).toFixed(1)} km against ${(net.target / 1000).toFixed(1)}), in the same cube${S.K > PATTERN_K ? ` (patterns stop at ${PATTERN_K} a side)` : ''}: ${junctions} junctions (${net.rings ? `${net.rings} roundabouts, ` : ''}${lit} with lights), ${streets.length} streets, ${lens[lens.length >> 1].toFixed(0)} m of street between junctions (the grid has ${C.B}), ${(deg.reduce((a, b) => a + b, 0) / deg.length).toFixed(1)} streets a junction${net.clamped ? `; ${net.clamped} streets meet a neighbour so sharply they graze inside the junction` : ''}. Tubes ${C.W} m square, ${lanesWay} lanes each way, ${C.cars.length.toLocaleString()} cars. ${net.rings ? `Roundabouts: each ring runs through its streets’ mouths in the shortest tour round the junction, bending on a sphere about it; junctions too tangled for one ring are merged into a bigger one (a gyratory)${net.fallback ? `, and ${net.fallback} where no ring fits keep lights` : ''}. Cars entering give way to the ring.` : ''}${net.highway ? ` A highway layer one slice up (gold): ${net.highway.lines} straight lines every ${net.highway.spacing.toFixed(0)} m along the three axes, none meeting another, ${(net.highway.road / 1000).toFixed(1)} km with ${net.highway.ramps} ramps (${(net.highway.rampRoad / 1000).toFixed(1)} km) to the streets; routes go by time, at ${net.highway.v0} m/s up there.` : ''} Short streets hold few cars: in DICE's tests these lock at the realistic peak where the grid keeps up (README, Other patterns).`; return; }
   if (C.net) { const J = C.net.junctions, flat = J.filter((j) => j.shape === 'flat').length;
     $('cityNote').textContent = `Tubes ${C.W} m square, ${cs.travel > 1 ? `${lanesWay} lanes each way` : 'one way'}. ${C.K ** 3} dice, ${J.length} roundabouts of radius ${C.R.toFixed(0)} m, ${S.junction === 'crown' ? 'each a crown: one ring through all six mouths, rising and falling three times round the junction' : `${flat} of them flat rings with the third street straight through the hole (inside the city; on its surface, crowns)`}. Cars entering give way to the ring and take gaps; nothing has lights. The rings cut the blocks’ corners (a real city would chamfer them). ${C.links.length} streets and ring arcs, ${C.cars.length.toLocaleString()} cars.`; return; }
   $('cityNote').textContent = S.dim === 3
@@ -128,6 +129,10 @@ const JB = { six: 'j6', four: 'j4', crown: 'jC', gap: 'jG' };
 for (const [j, id] of Object.entries(JB)) $(id).onclick = () => { S.junction = j; seg(Object.values(JB), id); build(true); };
 const PB = { cube: 'pCube', kelvin: 'pK', diamond: 'pD', voronoi: 'pV' };
 for (const [p, id] of Object.entries(PB)) $(id).onclick = () => { S.pattern = p; seg(Object.values(PB), id); build(); };
+const HW = { 0: 'hw0', 2: 'hw2', 3: 'hw3' };   // lines every half or every third of the city's side
+for (const [sp, id] of Object.entries(HW)) $(id).onclick = () => { S.hw = +sp; seg(Object.values(HW), id); build(true); };
+const SH = { ground: 'shG', highway: 'shH', both: 'shB' };
+for (const [v, id] of Object.entries(SH)) $(id).onclick = () => { S.show = v; seg(Object.values(SH), id); parkedDirty = true; };
 const PJ = { lights: 'pjL', rings: 'pjR' };
 for (const [j, id] of Object.entries(PJ)) $(id).onclick = () => { S.pjunction = j; seg(Object.values(PJ), id); build(true); };
 $('lR').oninput = () => { S.relax = +$('lR').value; $('lV').textContent = S.relax ? `${S.relax} steps` : 'random'; build(true); };
@@ -288,13 +293,13 @@ function drawCity() {
   const now = performance.now();
   if (parkedDirty || now - parkedAt > 400) {
     const pl = lists.parked; pl.clear();
-    const sl = slanted(); for (const car of C.cars) if (car.state === 'parked') { const cp = E.carPos(C, car), p = cp.p, axis = cp.d ? mainAxis(cp.d) : cp.axis, q = pad3(p, 0.6), h = [0.8, 0.8, 0.8]; if (sl) h[0] = h[1] = h[2] = 0.55; else h[axis] = 2.1; if (S.dim === 2) h[2] = 0.6; pl.cbox(q[0], q[1], q[2], h[0], h[1], h[2], C_PARK); }
+    const sl = slanted(); if (S.show !== 'highway') for (const car of C.cars) if (car.state === 'parked') { const cp = E.carPos(C, car), p = cp.p, axis = cp.d ? mainAxis(cp.d) : cp.axis, q = pad3(p, 0.6), h = [0.8, 0.8, 0.8]; if (sl) h[0] = h[1] = h[2] = 0.55; else h[axis] = 2.1; if (S.dim === 2) h[2] = 0.6; pl.cbox(q[0], q[1], q[2], h[0], h[1], h[2], C_PARK); }
     L.parked.set(pl.data, pl.n); parkedDirty = false; parkedAt = now;
   }
   // moving cars
   const cl = lists.cars; cl.clear();
   for (const car of C.active) {
-    if (car.state === 'parked') continue;
+    if (car.state === 'parked' || (C.net?.highway && !seen(carLayer(C, car)))) continue;
     const cp = E.carPos(C, car), p = cp.p, axis = cp.d ? (C.links[C.lanes[car.lane]?.link]?.ring || car.state === 'node' || C.net?.kind === 'pattern' ? -1 : mainAxis(cp.d)) : cp.axis, q = pad3(p, 0.9), h = [0.95, 0.95, S.dim === 3 ? 0.95 : 0.75]; if (axis >= 0) h[axis] = 2.25; else { h[0] = h[1] = h[2] = 1.25; }
     cl.cbox(q[0], q[1], q[2], h[0], h[1], h[2], car.state === 'leaving' ? C_PARK : speedCol(car.v));
   }
@@ -325,13 +330,17 @@ function drawCity() {
  *  lane of a roundabout, and the four edges of every street tube of the other patterns. Then the zones booked now in
  *  each junction, and (patterns, with lights) a short bar at each street's end, green while its phase runs. */
 let netBeads = null, netLights = null;
+// the highway layer: drawn in gold one slice up (its ramps paler), and the view can show the ground, the highway or both
+const C_HW = hex('#e8b04a'), C_RAMP = hex('#e8b04a', 0.55);
+const seen = (layer) => S.show === 'both' || (S.show === 'ground' ? !(layer > 0) : layer > 0);
+const carLayer = (C, car) => (car.state === 'node' ? C.nodes[car.inNode.node].layer : C.links[C.lanes[car.lane]?.link]?.layer) || 0;
 const C_TUBE = hex('#8a93a6');
 function drawRings(C, sg, vx) {
   const pat = C.net.kind === 'pattern';
   if (!netBeads) { netBeads = [];
     for (const Lk of C.links) {
       if (Lk.ring) for (const ci in Lk.lanes) for (let a = 0; a < Lk.len; a += 1.6) { const q = N.linkPoint(C, Lk, a, +ci); q.ring = true; netBeads.push(q); }
-      if (pat && !Lk.ring) for (const [i, j] of [[0, 0], [1, 0], [0, 1], [1, 1]]) for (let a = 0; a <= Lk.len; a += 1.2) netBeads.push(Lk.o.map((v, k) => v + Lk.u[k] * a + C.W * (i * Lk.e[0][k] + j * Lk.e[1][k])));
+      if (pat && !Lk.ring) for (const [i, j] of [[0, 0], [1, 0], [0, 1], [1, 1]]) for (let a = 0; a <= Lk.len; a += 1.2) { const F = Lk.frameAt ? Lk.frameAt(a) : { o: Lk.o.map((v, k) => v + Lk.u[k] * a), e: Lk.e }, q = F.o.map((v, k) => v + C.W * (i * F.e[0][k] + j * F.e[1][k])); q.layer = Lk.layer || 0; q.col = Lk.highway ? C_HW : Lk.ramp ? C_RAMP : C_TUBE; netBeads.push(q); }
     }
     if (pat) { netLights = [];
       for (const nd of C.nodes) if (nd.phases.length >= 2) for (const id of nd.line.keys()) {
@@ -339,8 +348,8 @@ function drawRings(C, sg, vx) {
         netLights.push({ nd, line: nd.line.get(id), pts: [mid(0.6), mid(1.8), mid(3)] });
       } }
   }
-  for (const q of netBeads) { const r = q.ring ? 0.32 : 0.34; sg.cbox(q[0], q[1], q[2], r, r, r, q.ring ? C_THRU : C_TUBE); }
-  if (pat && C.mode === 'signals') { const now = new Map();
+  for (const q of netBeads) { if (!seen(q.layer)) continue; const r = q.ring ? 0.32 : 0.34; sg.cbox(q[0], q[1], q[2], r, r, r, q.ring ? C_THRU : q.col || C_TUBE); }
+  if (pat && C.mode === 'signals' && seen(0)) { const now = new Map();
     for (const l of netLights) { if (!now.has(l.nd)) now.set(l.nd, N.signalAt(C, l.nd).lines); const g = now.get(l.nd).includes(l.line), r = g ? 0.6 : 0.4;
       for (const q of l.pts) sg.cbox(q[0], q[1], q[2], r, r, r, g ? C_GREEN : C_RED); } }
   const B = 512;
@@ -389,6 +398,10 @@ function drawCard() {
   if (!s) { $('xsT').textContent = 'NOTHING SELECTED'; $('xsNote').textContent = 'Tap a road, a junction, a car or a block.'; return; }
   if (s.kind === 'link') return drawXS(C.links[s.ref]);
   if (s.kind === 'node') {
+    if (slanted() && (C.nodes[s.ref].rampFoot || C.nodes[s.ref].highway)) { const nd = C.nodes[s.ref];
+      $('xsT').textContent = `${nd.highway ? 'HIGHWAY RAMP' : 'RAMP FOOT'} ${nd.id + 1}/${C.nodes.length}`;
+      $('xsNote').textContent = `Where a ramp meets ${nd.highway ? 'the highway' : 'a street'}. No lights and no giving way: a car books only the lane it leaves and the lane it joins, so cars meet only where two merge into one lane. ${[...nd.res.values()].filter((l) => l.some((r) => r[0] <= C.t && r[1] >= C.t)).length} lane stretches booked right now.`;
+      return; }
     if (slanted() && C.nodes[s.ref].mouth) { const nd = C.nodes[s.ref], mouths = C.nodes.filter((x) => x.junction === nd.junction && x.mouth).length, rl = C.links.find((Lk) => Lk.ring && Lk.to === nd.id);
       $('xsT').textContent = `ROUNDABOUT MOUTH ${nd.id + 1}/${C.nodes.length}`;
       $('xsNote').textContent = `Where a street meets a roundabout of ${mouths} streets, ${Math.round(rl ? rl.span : 0)} m of ring from the mouth before. The ring runs through the mouths in the shortest tour round the junction, bending on a sphere about its centre. Cars entering give way to the ring: they go only into a gap of ${N.GAP.tc} s. ${[...nd.res.values()].filter((l) => l.some((r) => r[0] <= C.t && r[1] >= C.t)).length} half-metre zones booked right now. Double-tap to turn about it; measure from it with M.`;
@@ -439,7 +452,8 @@ function drawXS(Lk) {
   if (C.dim === 3 && !Lk.ring && !sl) { xx.save(); xx.translate(10 * DPR, y0 + cell * n); xx.rotate(-Math.PI / 2); xx.fillStyle = '#38f2e0'; xx.fillText(`${AX[other[1]]} →`, 0, 0); xx.restore(); }
   if (Lk.ring) { $('xsT').textContent = `RING ARC ${Lk.id + 1}/${C.links.length}`; $('xsNote').textContent = `${Math.round(Lk.len)} m of ring from one mouth to the next, ${lanes} lane${lanes === 1 ? '' : 's'}, all one way; no parking on a ring. Cars on it have the right of way.`; return; }
   if (sl) { const dir = Lk.u.map((v) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2)).join(', ');
-    $('xsT').textContent = `STREET ${Lk.id + 1}/${C.links.length}`;
+    $('xsT').textContent = `${Lk.highway ? 'HIGHWAY' : Lk.ramp ? 'RAMP' : 'STREET'} ${Lk.id + 1}/${C.links.length}`;
+    if (Lk.highway || Lk.ramp) { $('xsNote').textContent = Lk.highway ? `The highway, one slice up from the ground: ${Lk.len.toFixed(0)} m between ramps, ${lanes} lane${lanes === 1 ? '' : 's'}, limit ${Lk.v0} m/s, no parking. Its lines never meet: in a 3D slice, straight lines pass each other.` : `A ramp from the ground to the highway (${Lk.len.toFixed(0)} m, limit ${Lk.v0} m/s): it climbs the gap between the slices. It comes in square to the street's whole cross-section, so at its foot a car crosses no other lane; it only merges.`; return; }
     $('xsNote').textContent = `${Lk.len.toFixed(0)} m between junctions (${Lk.span.toFixed(0)} m centre to centre), heading (${dir}) in east, north, ana. ${lanes} lane${lanes === 1 ? '' : 's'}, ${tot} spaces (${tot ? Math.round((100 * occ) / tot) : 0}% full). + runs from junction ${Lk.from + 1} to ${Lk.to + 1}.`; return; }
   $('xsT').textContent = `ROAD ${Lk.id + 1}/${C.links.length}: ${AX[Lk.axis].toUpperCase()}–${BACK[AX[Lk.axis]]}`;
   $('xsNote').textContent = `${lanes} lane${lanes === 1 ? '' : 's'}, ${tot} spaces (${tot ? Math.round((100 * occ) / tot) : 0}% full). + runs ${AX[Lk.axis]}, − back.${C.dim === 3 && C.plan ? ' Gold rim: the free plan.' : ''}`;

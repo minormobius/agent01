@@ -6,6 +6,7 @@ import { gridNetwork, planCurves } from '../js/grid.js';
 import { ringNetwork, ringShape, singleRoundabout } from '../js/rings.js';
 import * as AS from '../js/assign.js';
 import * as PT from '../js/patterns.js';
+import * as LY from '../js/layers.js';
 let passes = 0, fails = 0;
 const ok = (c, msg) => { if (c) { passes++; console.log(`  ✓ ${msg}`); } else { fails++; console.log(`  ✗ ${msg}`); } };
 
@@ -325,6 +326,37 @@ const ok = (c, msg) => { if (c) { passes++; console.log(`  ✓ ${msg}`); } else 
   }
   ok(regular === 2 && plans >= 8 && mouthErr < 1e-9 && onSphere < 1e-9 && closeErr < 1e-6 && kink < 1e-3 && conn && yields && overlap === 0 && trips > 50 && rings > 50 && mixed >= 4,
     `roundabouts in any pattern: rings planned through the tetrahedral and six-way junctions and ${plans - regular} of 30 random ones of 3 to 9 streets (the rest have two streets in a row nearly opposite, or so close the ring would be huge), each mouth R out along its street (to ${mouthErr.toExponential(0)} m), the whole ring on the sphere (to ${onSphere.toExponential(0)} m), closed, no kink at a mouth (${kink.toExponential(0)}); Kelvin, diamond and Voronoi cities of ${rings} rings (${fallback} junctions kept lights) reach everywhere, give way at every mouth, run busy without overlaps (${trips} trips), and the fast model reads yields and lights per node (${mixed} kinds of delay over three cities)`);
+}
+// 15. a highway layer (layers.js addHighways). Adding no line changes nothing (the same trips to the digit). No two
+//     lines meet: parallel ones are a spacing apart, crossing ones half a spacing in the coordinate they share. At a ramp's
+//     foot a move into a lane conflicts with the street's through move in that lane and not with the other way's. The
+//     city with its highway reaches everywhere, runs busy without overlaps, and cars take the highway; a trip between
+//     two ramps of one line far apart goes up it (routes by time).
+{
+  const sk = PT.diamondSkeleton(90, 300), runTrips = (net) => { const X = N.makeSim(net, { mode: 'signals', seed: 2, demand: 6000 }); for (let i = 0; i < 600; i++) N.step(X, 0.2); return X.stats.trips + X.stats.tripTime; };
+  const same = runTrips(PT.patternNetwork(sk)) === runTrips(LY.addHighways(PT.patternNetwork(sk), { spacing: 1e5 }));
+  const net = LY.addHighways(PT.patternNetwork(sk, { junction: 'rings' }), { spacing: 100 }), hw = net.links.filter((Lk) => Lk.highway);
+  const mid = (Lk) => Lk.o.map((v, k) => v + (net.W / 2) * (Lk.e[0][k] + Lk.e[1][k])), axis = (Lk) => Lk.u.findIndex((v) => Math.abs(v) > 0.5);
+  let apart = Infinity;
+  for (const a of hw) for (const b of hw) { if (a.id >= b.id) continue; const ka = axis(a), kb = axis(b), pa = mid(a), pb = mid(b);
+    if (ka === kb) { const d = Math.hypot(...[0, 1, 2].filter((k) => k !== ka).map((k) => pa[k] - pb[k])); if (d > 1e-6) apart = Math.min(apart, d / 100); }
+    else { const c = 3 - ka - kb; apart = Math.min(apart, Math.abs(pa[c] - pb[c]) / 50); } }
+  const X = N.makeSim(net, { mode: 'signals', seed: 2, demand: 6000 }), conn = N.stronglyConnected(X);
+  const foot = X.nodes.find((nd) => nd.rampFoot), tab = N.conflictTable(X, foot), conf = (i, j) => tab.pairs.some(([a, b]) => (a === i && b === j) || (a === j && b === i));
+  const streetIn = [...foot.line.keys()].filter((id) => !X.links[id].ramp), ramp = [...foot.line.keys()].find((id) => X.links[id].ramp);
+  // a move's zones are the lane it leaves (odd id) and the lane it joins (even id): a ramp move and a through move must
+  // conflict exactly when they join the same lane
+  const joins = (m) => [...m.mv.zones.z].find((z) => z % 2 === 0);
+  let mergeOK = true, merges = 0, apartMoves = 0;
+  tab.moves.forEach((m, i) => { if (m.inCode >> 1 !== ramp) return;
+    tab.moves.forEach((t, j) => { if (t.inCode >> 1 === ramp || t.outCode >> 1 === ramp) return;
+      const same = joins(m) === joins(t); if (same) merges++; else apartMoves++; if (conf(i, j) !== same) mergeOK = false; }); });
+  let overlap = 0, up = 0;
+  for (let i = 0; i < 900; i++) { N.step(X, 0.2); if (i % 5) continue; for (const lane of X.lanes) { const cs = lane.cars.filter((q) => q.s >= 0).sort((p, q) => q.s - p.s); for (let k = 1; k < cs.length; k++) if (cs[k - 1].s - cs[k].s < D.IDM.L - 0.05) overlap++; if (X.links[lane.link].highway) up += lane.cars.length; } }
+  const line = net.highway.lineNodes.reduce((a, b) => (b.length > a.length ? b : a)), footOf = (h) => X.links.find((Lk) => Lk.ramp && Lk.to === h).from;
+  const r = N.routeOf(X, footOf(line[0]), footOf(line[line.length - 1])), goesUp = !!r && r.some((id) => X.nodes[id].highway);
+  ok(same && apart >= 1 - 1e-9 && conn && mergeOK && merges > 0 && apartMoves > 0 && overlap === 0 && up > 0 && X.stats.trips > 50 && goesUp,
+    `a highway layer: adding none changes nothing; ${net.highway.lines} lines, ${net.highway.ramps} ramps, no two meeting (parallel ones a spacing apart, crossing ones half a spacing); at a ramp's foot, moves conflict only where they merge into one lane (${merges} merging pairs conflict, ${apartMoves} others do not); the city reaches everywhere, runs busy without overlaps (${X.stats.trips} trips, cars up on the highway), and the trip from one end of a line to the other goes up it`);
 }
 console.log(`${fails ? '✗' : '✓'} dice: ${passes} passed, ${fails} failed`);
 if (fails) process.exit(1);

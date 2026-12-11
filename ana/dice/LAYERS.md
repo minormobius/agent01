@@ -1,6 +1,6 @@
 # A city of layers: highways and subways in other slices
 
-*Plan, 2026-12-11. Nothing here is built yet.*
+*Plan, 2026-12-11. Steps 1 and 2 are built (`js/layers.js`, `tools/layers.mjs`); results under step 2.*
 
 DICE's city is one slice: 3D blocks and their street tubes on the 4D world's 3D ground. A real city has more than
 one. Highways ride above the streets, subways run below them, and in our world each is a separate 2D layer of the
@@ -38,24 +38,31 @@ A **connector** is a link between two layers:
   storage of its own length.
 - **station**: a transfer for people, not cars. It has a walk time, the wait for the next train, and a capacity.
 
-What net.js needs:
+What net.js needed turned out to be little:
 
-- `nd.layer` on every node.
-- The layer in the zone key, so two layers never book each other's space. Today zones are keyed by position, so
-  positions in different layers would collide.
-- A per-link `mode` (`car`, `rail`).
+- `layer` on every node and link. Every node and link keeps 3D coordinates as well, the ones the simulation crosses
+  junctions in.
+- Nothing for zones. net.js books a junction's zones per node, never by position, so a highway passing over a ground
+  junction in 3D shares nothing with it.
+- Routes by time (`net.timeCost`), or no one takes the faster road. Off by default, so every earlier network routes
+  exactly as before.
+- A crossing keeps a faster road's speed: the cap at a junction is the faster of IDM's v0 and the roads' limits. That
+  is the same number as before on every earlier network.
+- Later, for transit: a per-link `mode` (`car`, `rail`). Rail links will carry scheduled trains, not IDM cars.
 
-The micro simulation's car logic is unchanged. Rail links carry scheduled trains, not IDM cars.
+**The ramp is where 4D shows.** Up is square to the street's whole cross-section, so a ramp that comes in along up
+reaches any lane of the tube without crossing another. Built first as an ordinary T, where the ramp's cars crossed
+lanes and waited for gaps both ways, the ramps were where the queues stood: 194 cars stopped at them against 108
+everywhere else, in Kelvin's foam with rings at the peak. Built as 4D allows, so that a move at a ramp junction
+books only the lane it leaves and the lane it joins, they held 2 against 24.
 
-On the page, the fourth direction is not drawable. Layers follow the widget convention instead: the **ana/kata lever
-steps between them**. The current layer is drawn solid, the neighbouring layers ghosted, and connectors are drawn as
-posts teal toward ana and rose toward kata.
+On the page, up is not drawable: DICE's three screen axes are the ground's east, north and ana. The highway is drawn
+in gold on top of the ground, ramps paler, and a **show** switch picks the ground, the highway or both.
 
 ## Order of work
 
-1. **Layers in net.js** (small): `layer` on nodes, the layer in zone keys, ramps as links between layers, routes
-   through them. Check (selftest): a two-layer net equals two separate nets when no ramp joins them, and is
-   connected when ramps do.
+1. ~~**Layers in net.js**~~ Done, as above. Checked (selftest 15): adding no highway line changes nothing, to the
+   digit, and the city with its highway reaches everywhere.
 2. **The highway layer** (cars only): a generator for express lines.
    - The lines run on a lattice of directions: the four body diagonals or the three axes, at a spacing S_h, at
      about 25 m/s.
