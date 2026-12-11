@@ -26,6 +26,15 @@ mass loss. First estimate: the pp chain loses ~0.7% (ours 2%); the climb past he
 of 30 MeV (6-11 → 5-11), share not yet weighted by the flow. To compute: ε's neutrino share along the network's flows,
 and what it does to lives and central temperatures.
 
+### 4b. The CNO loop that almost closes (cno4.mjs → data/cno4.json)
+PI: "neutrinos take energy from reactions? Could this open a window to CNO". Neutrinos can't (the closing step's Q is a
+binding difference), but the network holds the whole loop shape, 6-12 → 7-13 → 6-13 → 7-14 → 8-15 → 7-15, closed at
+7-15 + p → 6-12 + ⁴He: −7.7 MeV at s 1.5152, opening below s ≈ 1.47 (≈ 1.43–1.44 less ours' measured offset). The
+deuteron's edge for burning is pep's, not p + p's: s ≥ 1.452 at our m_n − m_p. A smaller m_n − m_p (1.1–0.9 MeV; 4D's is
+carried, not computed) puts both windows together. To compute: pep in 4D near threshold, the network below s 1.5152, the
+costs of a smaller Δm, and a decider for the closing step better than the ladder (the free-cluster bound fails ours'
+check here).
+
 ## 5. Late burning: neutrino cooling
 Missing everywhere (4D and ours): pair, plasma and photo-neutrino losses. In ours they run massive stars' cores from
 carbon burning on; 4D's ignition rule ("our O + O pace at 2 GK") carries ours' neutrino balance over unexamined, and 4D's

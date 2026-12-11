@@ -974,6 +974,25 @@ for games, and this is a modelling programme with publications to come. The game
   neutrino cooling, trapping, heating, the map, and an inventory of where the programme leaves neutrinos out); no
   draft, build or index page yet. The inventory's largest gap: no thermal neutrino cooling anywhere (4D or ours), while
   4D's ignition rule ("our O + O pace at 2 GK") carries ours' neutrino balance over, and pair emission grows with G₄².
+  **The 4D CNO loop (same day; PI: "If we have two windows that nearly overlap, my bet is there's a small choice we could
+  make to crack it together").** The network already holds a CNO-shaped loop, 6-12 (p,γ) 7-13 (β⁺) 6-13 (p,γ) 7-14 (p,γ)
+  8-15 (β⁺) 7-15, ours' ¹²C → … → ¹⁵N; it closes only if 7-15 + p → 6-12 + ⁴He is exothermic, and it isn't at any network
+  strength (−7.7 MeV at s 1.5152, −13.7 at 1.55, −22.9 at 1.6), so the would-be catalysts climb on as ash (the climb past
+  helium is the loop unrolled). Neutrinos can't open it (Q is a binding difference). (6-14 (p,α) 5-11 is open, +15 MeV, but
+  6-14 is off the path: it β⁻-decays to 7-14.) `fusion/tools/cno4.mjs` → `papers/p3/data/cno4.json`: Q extrapolated below
+  the network (linear / quadratic from the lowest strengths) opens the loop below s 1.470 / 1.466, and less ours' offset
+  (the same ladder puts ours' ¹⁵N(p,α) at 10.07 MeV against 4.97 measured: 5.1 too open) below 1.441 / 1.431. **The
+  other edge is the deuteron, not p + p:** p + p → d e⁺ν needs B_d > Δm + m_e (s ≥ 1.498, figure 1's shaded strip), but the
+  deuteron is stable and pep (p + e⁻ + p → d ν) makes it from B_d > Δm − m_e: s ≥ 1.452 at our Δm = m_n − m_p 1.293. So on
+  the raw ladder the windows already overlap (s 1.452–1.47, burning by pep); corrected by ours' offset they miss by ~0.01–0.02
+  in s, and a neutron–proton mass difference of 1.1 / 0.9 MeV (ours 1.29; 4D's is carried, not computed: its
+  electromagnetic share would differ under the lens vacuum) moves the pep edge to 1.441 / 1.430, inside the loop's
+  window. Not computed: pep's rate near threshold (slow, so hotter cores), whether a first star makes its own catalysts by
+  the climb, the network below s 1.5152, and the costs of a smaller Δm (a longer neutron life, more helium from the first
+  minutes, shifted β⁺ endpoints). **The free-cluster bound fails ours' check one helium-4 up:** `nuclei.mjs qbound <d> <s>
+  [K] k=3` gives ours ≤ −19.4 MeV (K 240) against +4.97 measured (the central-force model, no spin–orbit, underbinds ¹²C by
+  9–14 MeV and binds compact four-cluster shapes, ¹⁵N and ¹⁶O, too well: 4α −158 against −128 measured at K 80 with
+  screening), so its 4D ≤ −102 MeV decides nothing; it settled the ceryllium step only because ours' check passed there.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,
