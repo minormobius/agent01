@@ -33,9 +33,9 @@ _Regenerated 2026-12-11 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-12-11, 100 members / 285 posts):
-- Mood: Overcast ☁ (trust)
-- Distinctive words: llms, anthropic, idk
+**Neighborhood spark** (bisk 2026-12-11, 100 members / 283 posts):
+- Mood: Fair 🌤 (trust)
+- Distinctive words: llms, anthropic, llm
 - Top post: "oh man things are gonna get fucking weird" — @segyges.bsky.social
 <!-- BRIEF_END -->
 
