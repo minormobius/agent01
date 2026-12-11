@@ -156,4 +156,7 @@ What needs generalising:
 4. ~~Kelvin foam, diamond, Voronoi with Lloyd (3D).~~ Done as networks and measured (README, *Other patterns*): on the
    grid's road budget their streets are short and they lock in the micro simulation. Still to do: 2D, drawing them on
    the page, and a larger city.
-5. ALT routing, once a design wants more than about 2,000 junctions.
+5. ~~Roundabouts on every pattern.~~ Done (README, *Roundabouts in every pattern*): quick when quiet, locking at the
+   peak; Voronoi's tangled junctions become gyratories.
+6. Layers: highways and subways in other slices along the fourth direction. Plan in [`LAYERS.md`](LAYERS.md).
+7. ALT routing, once a design wants more than about 2,000 junctions.

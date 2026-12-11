@@ -55,6 +55,7 @@ pair (`freePlan`). Then ⌊m²/4⌋ lanes per axis cross without ever meeting, w
 - `js/patterns.js` (no DOM): cities that are not cubes. Skeletons (`kelvinSkeleton`, `diamondSkeleton`,
   `voronoiSkeleton`/`voronoiCity` with `lloyd`) and `patternNetwork`, which lays a street tube on each edge for net.js.
 - `tools/patterns.mjs`: the patterns against the grid on the same road budget and land, micro and fast model.
+- `LAYERS.md`: the plan for highway and subway layers along the fourth direction (not built).
 - `js/assign.js` (no DOM): the fast model for judging roads over many cities (`fromNet`, `equilibrium`, `gravity`,
   `sampleLand`, `accessTime`). See *Judging roads over many cities*.
 - `tools/robust.mjs`: the study itself (designs × sampled cities × two loads, in parallel workers).
@@ -450,3 +451,56 @@ detours to arrive facing a space), so read the fast model's column for its ranki
 This leaves the obvious next steps: a fast model that knows storage (the third time it has misranked a design for
 want of it), these patterns in a larger city where streets can be long and the road budget still met, and
 roundabouts or unlit junctions on the four-way patterns (a light at every 20 m is the worst of both).
+
+### Roundabouts in every pattern
+
+`patternNetwork(sk, { junction: 'rings' })` puts a roundabout at every junction of three or more streets.
+
+- **The ring.** `ringPlan` orders the streets' mouths by the shortest tour round the junction on the sphere of
+  directions. The ring is a smooth closed curve on a sphere of radius R about the junction, through every mouth. On
+  each arc it follows the great circle, bent so that its tangent at each mouth is the mean of the two arcs meeting
+  there. R is as small as leaves 6 m of ring between neighbouring mouths, at least 8 m and at most 40 m.
+- **Fitting them in.** Where a street is too short for a car between the rings at its two ends, its two junctions
+  merge into one bigger ring, a gyratory, up to 16 streets. Rings are then dropped, largest first, wherever a street
+  still has no room.
+  - Kelvin and diamond get a ring at every junction.
+  - Voronoi needs the merges. Without them, 24 of about 140 junctions got a ring. With them, 58 of 73 in the random
+    city and 71 of 77 in the relaxed one; the rest keep lights.
+- **Fair comparison.** Each ring city stands on the same street plan as its lit twin, so the road budget is identical
+  and only the junctions differ.
+- **The fast model** reads each node for itself: yields at mouths, lights where no ring fit.
+
+Checked (selftest 14):
+- each mouth is R out along its street;
+- the whole ring lies on the sphere and closes, with no kink at a mouth;
+- every ring city reaches everywhere, gives way at every mouth, and runs busy without overlaps.
+
+Same city, land and demand as above (`node tools/patterns.mjs 4 12 4`):
+
+| pattern | junctions (lit, rings) | street, median | ×0.5 | ×1 | ×1.5 |
+|---|---|---|---|---|---|
+| Kelvin, rings, 1 centre | 324 (0, 270) | 16 m | steady, 110 s | locking: 6,000 | locking |
+| Kelvin, rings, 4 centres | | | steady, 108 s | locking: 7,380 | locking |
+| diamond, rings, 1 centre | 384 (0, 276) | 13 m | steady, 104 s | locking: 5,955 | locking |
+| diamond, rings, 4 centres | | | locking: 5,175 of 5,760 | locking: 9,345 | locking |
+| Voronoi random, rings, 1 centre | 90 (15, 58) | 32 m | steady, 121 s | locking: 7,305 | locking |
+| Voronoi random, rings, 4 centres | | | steady, 116 s | locking: 7,500 | locking |
+| Voronoi relaxed, rings, 1 centre | 89 (6, 71) | 26 m | steady, 110 s | locking: 7,185 | locking |
+| Voronoi relaxed, rings, 4 centres | | | steady, 107 s | locking: 9,345 | locking |
+
+- **Light traffic: rings roughly halve the trip.** At half the peak, every ring city does it in 104–121 s, where the
+  same streets with lights take 166–225 s and the grid 164–191 s.
+- **At the realistic peak, every ring city locks, including diamond, which held it with lights.** The cause is
+  storage again. A ring's mouths stand R out from the junction, so the streets between them get shorter: Kelvin's
+  median 20 → 16 m, diamond's 23 → 13 m.
+- **Voronoi's gyratories lengthen the streets** (14–16 → 26–32 m) by swallowing the short ones, and get the most
+  trips done of the ring cities at the peak. That is still not enough to hold it.
+- **A retraction.** A first run had the random Voronoi city with rings holding the peak at 134 s, the best of all.
+  That run re-matched the road after the merges, which built a finer city, and did not count the gyratories' ring
+  arcs as road. The city had more road than its budget, so the result is withdrawn.
+- **Noise.** One lit row moved between runs of the same code: relaxed Voronoi, one centre, ×0.5 went from steady,
+  178 s to locking, 5,010 done. Rows near the steady test's edge can flip.
+
+So for a fixed road budget, roundabouts make the 3D patterns quick when quiet and fragile when busy. The two fixes
+are the ones already named: a city large enough for long streets, and the fast model with storage. The third is a
+layer that takes the long trips off these streets ([`LAYERS.md`](LAYERS.md)).

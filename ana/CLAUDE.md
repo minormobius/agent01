@@ -227,7 +227,12 @@ One static site: no build, no worker script, no bindings (worker `ana`, assets o
   than W + a car merged; `clamped` counts streets that graze; two-phase lights by most-opposite pairs).
   `patternCity` scales one to the grid's road (3K(K + 1)² streets of P, in the cube the grid fills); the page's
   **pattern** row runs it on net.js (up to 5 a side; streets as beaded tube edges, lights as bars at street ends).
-  `tools/patterns.mjs` compares them with the grid on one road budget (README, *Other patterns*). Theory in `drive/VEHICLE.md` §9; sizes and the plan for four-way, Kelvin and
+  `tools/patterns.mjs` compares them with the grid on one road budget (README, *Other patterns*). **Roundabouts on
+  any pattern** (`junction: 'rings'`, the page's lights | roundabouts row): `ringPlan` (mouths toured on the sphere,
+  the ring a smooth curve on radius R through them), short streets between rings swallowed into gyratories (up to
+  `maxRing` streets), lights where no ring fits; the road budget counts the street plan before merging, so lit and
+  ring twins share one skeleton. assign.js `fromNet` reads yields and lights per node. Layers (highways, subways
+  along the fourth direction) are planned in [`dice/LAYERS.md`](dice/LAYERS.md), not built. Theory in `drive/VEHICLE.md` §9; sizes and the plan for four-way, Kelvin and
   Voronoi cities in [`dice/SCALE.md`](dice/SCALE.md). See [`dice/README.md`](dice/README.md).
 - **MAP TOOLS at `/maptools/`** (a library, no page): `js/maptools.js` (no DOM: orbit camera about a pivot with
   glides, rays and picking, section planes and slabs, the cut polygon, path stats) and `js/boxes.js` (WebGL2
@@ -261,7 +266,7 @@ node ana/drive/test/steer.selftest.mjs              # ~1 s: the linkage closes, 
 node ana/drive/test/park.selftest.mjs               # ~1 s: PARKING.md's claims: the cap manoeuvre closes, twists by θ, meets √(θ(4π−θ)); twist = enclosed area; the isoperimetric inequality; forward-only θ^(2/3)
 node ana/drive/test/drive.selftest.mjs              # ~13 s: cut buildings vs buildingAt (30,000 points), world = cityPoint, cut cars vs carAt, 200 s of autopilot square and smooth (each turn a circular arc), the turns, both lanes in view, level ground
 node ana/maptools/test/maptools.selftest.mjs        # <1 s: projection = matrix = rays, picking vs marching (with sections), box and cut classification, glides, looking along
-node ana/dice/test/dice.selftest.mjs                # ~2 min: cross-sections, round tubes, the free plan, IDM vs its equilibrium, Webster, no clashes, connected plans, the two fronts, four-way junctions (the woodpile forced, by brute force on a torus; half the wait; pass-through), net.js = dice.js exactly on the grid, curve junctions within noise, phases by colouring, roundabouts (the crown's geometry, connected, gap acceptance vs Cowan M3, safe), the fast model (Braess, gravity margins, equilibrium, signal delay vs the micro simulation, same land under every design), patterns (Kelvin, diamond and Voronoi exact; networks connected and safe)
+node ana/dice/test/dice.selftest.mjs                # ~2 min: cross-sections, round tubes, the free plan, IDM vs its equilibrium, Webster, no clashes, connected plans, the two fronts, four-way junctions (the woodpile forced, by brute force on a torus; half the wait; pass-through), net.js = dice.js exactly on the grid, curve junctions within noise, phases by colouring, roundabouts (the crown's geometry, connected, gap acceptance vs Cowan M3, safe), the fast model (Braess, gravity margins, equilibrium, signal delay vs the micro simulation, same land under every design), patterns (Kelvin, diamond and Voronoi exact; networks connected and safe), roundabouts in any pattern (on the sphere, closed, no kink; ring cities connected, giving way, safe)
 node ana/wing4/test/planform.selftest.mjs           # ~5 s: the edge formula, Lamb's disc from below, the √ jump, ellipses vs E(k), the tabulated square, the data file
 node ana/moonlet/test/moonlet.selftest.mjs           # ~10 s: normal force vs Newton, energy over a hill, crest launches, the friction circle, pedalling vs the force balance, Tsiolkovsky, orbits vs Kepler, the forecast, landings, SAS, the slalom ridden, linking numbers
 ```
