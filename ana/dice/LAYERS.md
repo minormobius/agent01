@@ -73,6 +73,12 @@ in gold on top of the ground, ramps paler, and a **show** switch picks the groun
    The experiment is the storage-locked designs at the realistic peak with and without a highway layer: the ring
    grid at 60 m blocks, Kelvin with rings, and Voronoi. The question is whether the ramps become the new bottleneck.
    For a fair comparison, charge the highway's length against the road budget and report both ways.
+
+   **Built and run** (README, *A highway layer one slice up*). As built: lines along the three axes, never meeting, no
+   interchanges yet, a ramp every 100 m to the nearest street, merge-only. The ramps did not become the bottleneck
+   (10–33% of the stopped cars). On one road budget, a highway every 150 m lets diamond with rings hold the realistic
+   peak (114–125 s, against the grid's 205–220 s) and Kelvin with rings with four centres; Voronoi still locks at its
+   gyratories. Still to do here: a larger city, interchanges, diagonal lines.
 3. **Transit in the fast model**:
    - lines with a speed, a headway and a train capacity;
    - stations;

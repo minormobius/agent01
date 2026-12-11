@@ -566,5 +566,31 @@ same.
   rest wait at the ground's junctions.
 - **The grid with lights barely moves,** and one run got worse: splitting its 60 m streets at ramp feet cost it what
   the highway gave. Rows near the steady test's edge also flip between runs, so read single cells with care.
-- **Not yet fair.** These cities have 15–37% more road than the ones without a highway. The fair test takes the
-  highway and its ramps out of the ground's budget: below, once it has run.
+- **Not fair by itself.** These cities have 15–37% more road than the ones without a highway. The fair test is below.
+
+### On one road budget (`BUDGET=1 SPACINGS=150,100 LOADS=1 node tools/layers.mjs 4 12 4`)
+
+The highway and its ramps come out of the ground's road, so each city has the grid's 21.6 km in all. With the 150 m
+highway (3.2–3.4 km of it), the ground gets 17–19 km; with the 100 m one (6.9–7.3 km), 13–15 km. At the realistic
+peak:
+
+| ground | no highway, 1 / 4 centres | every 150 m, 1 / 4 | every 100 m, 1 / 4 |
+|---|---|---|---|
+| diamond, lights | steady 231 s / steady 230 s | locking: 8,925 / steady 199 s | locking: 9,615 / steady 198 s |
+| Kelvin, rings | locking: 6,000 / 7,380 | locking: 9,810 / **steady 119 s** | locking: 8,940 / 10,200 |
+| diamond, rings | locking: 5,955 / 9,345 | **steady 125 s / steady 114 s** | locking: 9,555 / **steady 121 s** |
+| Voronoi random, rings | locking: 7,305 / 7,500 | locking: 7,605 / 9,255 | locking: 8,555 / 6,930 |
+
+- **On the same road, a sparse highway lets diamond with rings hold the realistic peak** with one centre or four, at
+  114–125 s: just over half the grid's 205–220 s. Kelvin with rings holds it with four centres (119 s).
+- **Part of the gain is storage again.** Less ground road means the pattern is laid out larger: fewer junctions, and
+  longer streets between them. So the highway works twice: it takes the long trips up, and the ground it leaves
+  stores more per street.
+- **The denser highway is not better.** At 100 m it takes a third of the budget, and the ground's streets are split by
+  twice as many ramp feet.
+- **Voronoi still locks**, at its gyratories.
+- **Lights: a trade.** Diamond with lights gets faster with four centres (230 → 199 s) but loses the peak with one.
+
+So the plan's question has its first answer: in this city, a highway layer with ramps that only merge is worth its road
+for the ring lattices. Untested here: a larger city, where trips are longer and the highway should matter more, and
+the fast model, which does not yet know ramps or storage.
