@@ -53,10 +53,11 @@ pair (`freePlan`). Then ⌊m²/4⌋ lanes per axis cross without ever meeting, w
 - `js/landtrips.js` (no DOM): `useLand`, trips for the micro simulation drawn from a sampled city (see *Trips from land*).
 - `tools/microland.mjs`: the micro simulation on land-use trips, designs × one or four centres × three loads.
 - `js/patterns.js` (no DOM): cities that are not cubes. Skeletons (`kelvinSkeleton`, `diamondSkeleton`,
-  `voronoiSkeleton`/`voronoiCity` with `lloyd`) and `patternNetwork`, which lays a street tube on each edge for net.js.
+  `voronoiSkeleton`/`voronoiCity` with `lloyd`, `cubeSkeleton`) and `patternNetwork` (with `bridges`), which lays a street tube on each edge for net.js.
 - `tools/patterns.mjs`: the patterns against the grid on the same road budget and land, micro and fast model.
 - `LAYERS.md`: the plan for layers along up (highways built, subways planned).
 - `js/layers.js`: `addHighways` (lines that never meet, merge-only ramps along up, routes by time) and `curveFrames`.
+- `tools/capacity.mjs`: capacity by bisection over seeds, against conflict spacing and detour, with bridges (see *What sets capacity*).
 - `tools/layers.mjs`: the grounds with and without highways in the micro simulation (`BUDGET=1`: the highway out of the ground's road).
 - `js/assign.js` (no DOM): the fast model for judging roads over many cities (`fromNet`, `equilibrium`, `gravity`,
   `sampleLand`, `accessTime`). See *Judging roads over many cities*.
@@ -594,3 +595,50 @@ peak:
 So the plan's question has its first answer: in this city, a highway layer with ramps that only merge is worth its road
 for the ring lattices. Untested here: a larger city, where trips are longer and the highway should matter more, and
 the fast model, which does not yet know ramps or storage.
+
+## What sets capacity: bridges (`EVEN=1 node tools/capacity.mjs 4 10 4 3`, ~2 h on 4 cores)
+
+The question: does a city lock because it has too many conflicts per length of street? The storage behind each
+conflict point would be the unit. The cheap test is to keep the skeleton and the road and **bridge** some junctions.
+At a bridged junction the streets pass through in pairs, most nearly opposite first, and meet nothing. With an odd
+count, the last three keep a junction. Geometry is unchanged; only who meets whom changes
+(`patternNetwork(…, { bridges: { fraction, seed, mode } })`). Only junctions of four or more streets can be bridged.
+Bridging all of them disconnects every lattice.
+
+**Capacity** is the highest demand a city sustains (trips from land, one centre, lights), found by bisecting the load
+between ×0.25 and ×2.5 of the realistic peak (11,520 trips an hour), in 10-minute tests, for three land seeds and
+bridge draws. ×0.26 is the floor: it means *at or below* ×0.25. *m per conflict* is a driven route's length over the
+junctions it crosses, plus one, from 200 sampled routes.
+
+| design | bridges | capacity (seeds) | m per conflict | conflicts a trip | detour |
+|---|---|---|---|---|---|
+| cube | none | **×2.09** ± 0.15 | 72 m | 4.1 | 1.51 |
+| cube | 25% random | ×1.72 ± 0.07 | 79 m | 3.5 | 1.60 |
+| cube | 50% random | ×1.18 ± 0.14 | 90 m | 3.5 | 1.80 |
+| cube | 50% even | ×1.26 ± 0.00 | 93 m | 3.5 | 1.79 |
+| diamond | none | **×0.86** ± 0.09 | 37 m | 6.8 | 1.47 |
+| diamond | 25% random | ×0.46 ± 0.11 | 43 m | 6.4 | 1.65 |
+| diamond | 50% random / even | ≤ ×0.26 / ≤ ×0.27 | 54 / 57 m | 6.1 / 5.9 | 2.09 / 2.07 |
+| Kelvin | none | **×0.60** ± 0.13 | 38 m | 7.3 | 1.48 |
+| Kelvin | 25% random | ×0.35 ± 0.10 | 43 m | 6.6 | 1.59 |
+| Kelvin | 50% random / even | ≤ ×0.26 / ≤ ×0.26 | 52 / 53 m | 6.5 / 6.2 | 1.93 / 1.87 |
+
+- **Across designs, spacing goes with capacity.** The cube (a junction every 72 m of route) carries ×2.1. Diamond
+  and Kelvin (every 37–38 m) carry ×0.6–0.9. That fits the storage idea.
+- **Bridges do not buy it. Every bridge cost capacity**, in all three designs, at both fractions and in both
+  arrangements, by more than the spread over seeds. The spacing rose as meant (72 → 90 m on the cube), but:
+  - **Routes got longer.** The detour rose from 1.5 to 1.8–2.1.
+  - **Conflicts a trip hardly fell** (4.1 → 3.5, 7.3 → 6.5). A longer route crosses more junctions, which eats most of
+    the bridge's saving.
+  - **The turning concentrated.** A bridged junction can't turn, so every turn moves to the junctions left, and those
+    load up faster than the extra distance alone explains. At 50% on the cube, trips are 19% longer, but capacity is 44% lower.
+- **Arrangement did not matter** where it could be seen. On the cube, 50% even is ×1.26 and 50% random ×1.18 ± 0.14.
+  Diamond and Kelvin are at the floor either way.
+- **The pooled statistics mislead.** Over all 36 runs, corr(log capacity, log m per conflict) = 0.55, and 0.92 with
+  detour held fixed. That is the across-design effect. Within each design the sign is reversed (more spacing, less
+  capacity), because spacing bought by bridges comes with detour. Read the table, not the coefficient.
+
+So the unit is not *conflicts per volume*. A junction is also where routes turn. Removing one removes a conflict
+and a choice at once, and the choices cost more. What the cube has over the lattices is spacing **with** a full set of
+turns at every junction. The lever left to test is the other way to add spacing on one budget: fewer, longer streets
+(a coarser lattice of the same road), where no junction gives up its turns.
