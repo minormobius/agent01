@@ -5,7 +5,7 @@
 // The question (README, *Retrofit by need*): bridges at random cost capacity in every design; do bridges where they are
 // needed buy it?
 // node ana/dice/tools/retrofit.mjs [K=4] [minutes=10] [workers=4] [seeds=2]
-// DESIGNS='cube|diamond', KINDS='bridge|ring', COUNTS='2,8,24' (retrofits done after each round), RANDOM=1 (the control).
+// DESIGNS='cube|diamond', KINDS='bridge|ring' (or 'accel': the rings' control, see build), COUNTS='2,8,24' or 'none' (retrofits done after each round), RANDOM=1 (the control).
 import { fork } from 'node:child_process';
 import * as N from '../js/net.js';
 import * as A from '../js/assign.js';
@@ -15,7 +15,7 @@ import { rng } from '../js/dice.js';
 
 const [K = 4, MINS = 10, W = 4, SEEDS = 2] = process.argv.slice(2, 6).map(Number), B = 60, n = 4, Wd = 3 * n, P = B + Wd, S = K * P + Wd, PEAK = 180 * K ** 3;
 const DESIGNS = (process.env.DESIGNS || 'cube|diamond').split('|'), KINDS = (process.env.KINDS || 'bridge|ring').split('|');
-const COUNTS = (process.env.COUNTS || '2,8,24').split(',').map(Number), PROBE = 1.15;
+const COUNTS = process.env.COUNTS === 'none' ? [] : (process.env.COUNTS || '2,8,24').split(',').map(Number), PROBE = 1.15;
 const configs = [];
 for (const d of DESIGNS) for (const kind of KINDS) for (const pick of process.env.RANDOM === '0' ? ['need'] : ['need', 'random']) for (let seed = 1; seed <= SEEDS; seed++) configs.push({ d, kind, pick, seed });
 
@@ -26,7 +26,9 @@ function maker(d) {
   const scale = T.patternCity({ kind: d, K, B, n }).scale;
   return d === 'kelvin' ? () => T.kelvinSkeleton(scale, S) : d === 'diamond' ? () => T.diamondSkeleton(scale, S) : (() => { throw new Error(d); })();
 }
-const build = (make, kind, sites) => T.patternNetwork(make(), kind === 'bridge' ? { n, bridges: sites.length ? { sites } : null } : { n, ringSites: sites });
+// kind 'accel' is the control for rings: no ring, but granted cars pull away from where they stand (net.accelerate), which
+// any ring switches on for the whole city
+const build = (make, kind, sites) => kind === 'accel' ? Object.assign(T.patternNetwork(make(), { n }), { accelerate: true }) : T.patternNetwork(make(), kind === 'bridge' ? { n, bridges: sites.length ? { sites } : null } : { n, ringSites: sites });
 const sim = (net, land, seed, demand) => { const C = N.makeSim(net, { mode: 'signals', seed: 5 + seed, fill: 0.5 }); useLand(C, land); if (demand) C.demand = demand; return C; };
 
 /** Steady over the last 4 minutes; given up at minute 6 once plainly locking (as tools/capacity.mjs). */
@@ -36,10 +38,11 @@ function sustains(net, land, load, seed) {
     for (let i = 0; i < 300; i++) N.step(C, 0.2);
     act.push(C.active.size);
     if (m === 2) { t2 = C.t; trips2 = C.stats.trips; }
-    if (m === 6 && ((C.stats.trips - trips2) / (C.t - t2)) * 3600 < 0.5 * demand) return false;
+    if (m === 6 && ((C.stats.trips - trips2) / (C.t - t2)) * 3600 < 0.5 * demand) { if (process.env.RF_DEBUG) console.error("test", load.toFixed(2), "early", act.join(",")); return false; }
     if (m === MINS - 4) { trips4 = C.stats.trips; t4 = C.t; }
   }
   const done = ((C.stats.trips - trips4) / (C.t - t4)) * 3600, grow = (act[act.length - 1] - act[act.length - 5]) / 4;
+  if (process.env.RF_DEBUG) console.error("test", load.toFixed(2), done.toFixed(0), (0.9 * demand).toFixed(0), grow, act.join(","));
   return done > 0.9 * demand && grow < 0.02 * act[act.length - 1] + 0.1 * demand / 60;
 }
 function capacity(net, land, seed, lo, hi, steps) {
