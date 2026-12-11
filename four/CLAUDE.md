@@ -959,6 +959,21 @@ for games, and this is a modelling programme with publications to come. The game
   Not modelled: hydrodynamics (convection, SASI), the core's diffusion luminosity, ν̄_e and heavy flavours, absorption on
   nuclei, the lepton fraction's evolution after trapping, and the stellar ladder at a new G4X (lives, cores, rung 1–3 at
   that weak force).
+  **Over the strong force and gravity (same day; PI: "we have been ignoring neutrinos, but the universe doesn't").**
+  `remnant4.mjs` takes `s=` (a strength with an MN matter scan and a b 1.4 drop: 1.4002, 1.5152, 1.8909; helium-4 from the
+  same strength; `amax=` the crust's cap, 3200 at 1.8909) and remnant4.json now holds ours + all three 4D worlds (1.5152
+  reproduces the old world byte for byte). The well is the same at all three (remnant ~1.5 m, W ≈ −135 MeV/n at the
+  limit); the band's binding is not: to nucleons 30.7 / 42.5 / 89.3 MeV/n, the burden at the shock 1.34 / 1.87 / 3.88,
+  free nucleons in the gain layer 0.70 / 0.32 / ~0. `neutrino4.mjs` takes `s=` and `G=` (R ∝ G^(−1/3), energies per
+  nucleon G-free), and `scan` writes `grid` (s × G 10⁻¹¹–10⁻²³). **The crossing G4X is c(s) − log₁₀(G/10⁻¹⁷)/6, c = 5.46 /
+  5.67 / 7.46**: weaker gravity buys weak strength (at G 10⁻²⁰ the default G₄ already heats as ours, ×1.15), a stronger
+  strong force costs it. **The map layer:** `node four/papers/p2/figures/windows.mjs nu=<out.svg>` draws figure 1 with
+  the crossing (G 10⁻¹⁷ thick, 10⁻¹⁴ / 10⁻²⁰ thin, computed at the three strengths and joined straight) → 
+  `papers/p3/figures/nulayer.svg`; without `nu=` windows.svg is byte-identical. **A paper of its own (PI):** `papers/p3/`
+  holds the outline (`OUTLINE.md`: cross sections in d dimensions, the first minutes, the stars' neutrino share, late
+  neutrino cooling, trapping, heating, the map, and an inventory of where the programme leaves neutrinos out); no
+  draft, build or index page yet. The inventory's largest gap: no thermal neutrino cooling anywhere (4D or ours), while
+  4D's ignition rule ("our O + O pace at 2 GK") carries ours' neutrino balance over, and pair emission grows with G₄².
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,

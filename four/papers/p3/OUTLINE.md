@@ -1,0 +1,62 @@
+# Neutrinos in a four-dimensional universe (working title; draft outline)
+
+PI, 2026-12-11: "we have been ignoring neutrinos, but the universe doesn't, so while we sit here tuning these
+fundamental forces, it's a bit silly isn't it to ignore this fundamental phenomenon." A paper of its own: where
+neutrinos enter the 4D programme, what each does, and the layer they add to the strong–weak map (paper 4's figure 1).
+Ours is the check at every step, as in papers 1 and 4. Numbers below are from the sandbox tools named; nothing here is
+built into a draft yet.
+
+## 1. The particle we left out
+The forces have been tuned (s, G₄, G); the neutrino rode along only as phase space in β-decay. Inventory of where it
+enters and where it was left out (the table in section 9).
+
+## 2. Neutrinos in d dimensions
+Cross sections from weak.js's G₄ and |M|² (absorption G²|M|²Ω_d p^(d−2)E/(2π)^(d−1), ours' textbook G²|M|²pE/π;
+free-nucleon and coherent scattering with a form factor), a thermal neutrino gas's energy and flux in d dimensions,
+diffusion in a d-ball (first zero j_d: π, 3.8317). Tool: `fusion/tools/neutrino4.mjs`.
+
+## 3. The first minutes
+Have: n ↔ p with thermal, Pauli-blocked leptons (weak.js). Missing: neutrinos' share of the radiation that sets the
+expansion clock (t₁ is a free axis in paper 4), the e± annihilation step (ours uses two clocks, 0.74 / 1.32 s).
+To compute: the clock from 4D's relativistic degrees of freedom, once gravity's law fixes the expansion.
+
+## 4. Stars: the energy neutrinos carry off
+Have: ours takes off each weak reaction's neutrino (shell.js QNU). Missing in 4D: shell4/eps4 count the whole atomic
+mass loss. First estimate: the pp chain loses ~0.7% (ours 2%); the climb past helium has β⁺ endpoints 2–4.6 MeV and one
+of 30 MeV (6-11 → 5-11), share not yet weighted by the flow. To compute: ε's neutrino share along the network's flows,
+and what it does to lives and central temperatures.
+
+## 5. Late burning: neutrino cooling
+Missing everywhere (4D and ours): pair, plasma and photo-neutrino losses. In ours they run massive stars' cores from
+carbon burning on; 4D's ignition rule ("our O + O pace at 2 GK") carries ours' neutrino balance over unexamined, and 4D's
+pair emission grows with G₄². To compute: thermal neutrino emissivity in d dimensions, the ignition balance it sets, and
+whether rung 1b's hottest states and rung 2's climb move. This is the gap most likely to move an upstream result, and
+the cost side of turning the weak force up.
+
+## 6. Collapse: trapping
+Done (rung 4): trapped where diffusion outlasts the fall, along the catalysed infall; Y_L 0.36 at the default G₄
+(ours 0.33), 0.39–0.40 at G4X 6–6.5; the prompt shock's dissociation share 19% (ours 8%), 14–15% at 6–6.5.
+Missing: the energy and entropy capture neutrinos carry off before trapping.
+
+## 7. After the bounce: heating, and the free nucleons
+Done (rung 4): accretion luminosity calibrated on ours (Ṁ 0.3 M☉/s, τ_gain 0.1), only free nucleons absorb (post-shock
+equilibrium: ours all, 4D at s 1.5152 a third, at 1.40 0.7, at 1.89 none), the heating figure against ours. Crossing
+(as well as ours) at G4X 5.67 for s 1.5152, G 10⁻¹⁷ (5.29–6.02 over the choices); 5.46 at s 1.40, 7.46 at 1.89.
+Gravity: −1/6 decade of G₄ per decade weaker G (energies per nucleon at the cold limit are G-free, the column of matter
+∝ G^(−1/3)). Missing: the core's diffusion luminosity, ν̄_e and heavy flavours, absorption on nuclei, hydrodynamics.
+
+## 8. The map, with the neutrino layer
+`figures/nulayer.svg` (`node four/papers/p2/figures/windows.mjs nu=<out>`): paper 4's figure 1 with the crossing line
+at G 10⁻¹⁷ (thick) and 10⁻¹⁴ / 10⁻²⁰ (thin), shaded above. Where a Sun-paced core burns past helium **and** a collapse
+heats as ours: s ≈ 1.50–1.53 at G4X 5.7–6.5 (G 10⁻¹⁷); at G 10⁻²⁰ the band reaches our carried forces (s 1.5152, G4X
+5.2) and s 1.55. The strong force cuts both ways: stronger binds the band harder (no free nucleons to heat), weaker
+closes p + p.
+
+## 9. Inventory (from a read of the code, 2026-12-11)
+| stage | treatment | missing |
+|---|---|---|
+| first minutes | thermal n ↔ p (weak.js 45–73) | neutrinos in the clock; e± step |
+| 4D stellar ε | full atomic mass loss (shell4.js 5–6, eps4.mjs 12–13) | neutrino share |
+| late burning | none (climb4 23–24: "left out") | pair / plasma / photo cooling, ours too |
+| captures | edge B plateau (climb4 13–16) | energy and entropy lost; Y_e in nse4 / explode fixed 0.5 |
+| collapse, bounce | neutrino4.mjs | core luminosity, flavours, hydrodynamics |

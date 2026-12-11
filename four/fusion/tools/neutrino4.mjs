@@ -26,7 +26,10 @@
      fraction's evolution, general relativity (neither world has it here).
      node four/fusion/tools/neutrino4.mjs [gx=4,4.5,…] [fE=0.6 fhot=3 rg=1.5 rs=3 mdot3=0.3 r04=1.0 sat=1 free=1]
      node four/fusion/tools/neutrino4.mjs scan [out=four/papers/p2/data/neutrino4.json]
-   scan: the base table over G4X 4–7, then the crossing G4X (X/X_ours = 1) with each choice moved alone. */
+   scan: the base table over G4X 4–7, the crossing G4X (X/X_ours = 1) with each choice moved alone, and the crossing over
+   the strong force (remnant4.json's 4D worlds: s 1.4002, 1.5152, 1.8909) × gravity G 10⁻¹¹–10⁻²³. Gravity moves only the
+   collapse here: energies per nucleon at the cold limit don't depend on G (M_Ch ∝ G^(−4/3), R ∝ G^(−1/3) at fixed
+   density), the column of matter does (∝ G^(−1/3)), so the crossing shifts as G4X − log₁₀(G/10⁻¹⁷)/6. */
 import * as BU from "../../atom/js/burning.js";
 import * as W from "../../atom/js/weak.js";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -35,7 +38,7 @@ const REM = JSON.parse(readFileSync(ROOT + "papers/p2/data/remnant4.json", "utf8
 const HBC = 197.327, C = 2.99792458e8, MU = 1.66053906660e-27, MEV = 1.602176634e-13, FM = 1e-15, MSUN = 1.98892e30, MUC2 = 931.494;
 const ME = W.ME, QNP = W.Q_NP, VD = { 3: (4 * Math.PI) / 3, 4: Math.PI ** 2 / 2 }, JD = { 3: Math.PI, 4: 3.831706 };
 const ZETA = { 4: 1.0823232, 5: 1.0369278 }, GAMMA = { 1: 1, 1.5: Math.sqrt(Math.PI) / 2, 2: 1, 2.5: (3 * Math.sqrt(Math.PI)) / 4, 3: 2, 4: 6, 5: 24 };
-export const BASE = { fE: 0.6, fhot: 3, rg: 1.5, rs: 3, mdot3: 0.3, r04: 1.0, sat: true, free: true };
+export const BASE = { fE: 0.6, fhot: 3, rg: 1.5, rs: 3, mdot3: 0.3, r04: 1.0, sat: true, free: true, s: 1.5152, G: 1e-17 };
 const lse = (a) => { const m = Math.max(...a); return m + Math.log(a.reduce((s, x) => s + Math.exp(x - m), 0)); };
 
 // equilibrium among free nucleons (g 4), helium-4 and one heavy nucleus at baryon density nb (fm^-d), T (MeV)
@@ -55,8 +58,8 @@ export function shocked(d, nb, eAvail, Bal, AH, BH) {
 }
 
 export function world(d, Gw, p = BASE) {
-  const w = REM.worlds.find((q) => q.d === d), G = d === 4 ? 1e-17 : 6.674e-11, Mest = BU.chandraMass(d, { G, mue: 2 }), mlim = w.mlim, q = (d + 1) / (d - 1);
-  const seq = w.eos.seq.filter((r) => r.conv < 1e-6), i = seq.findIndex((r) => r.m >= mlim), f = (mlim - seq[i - 1].m) / (seq[i].m - seq[i - 1].m), Rcold = seq[i - 1].R + f * (seq[i].R - seq[i - 1].R);
+  const w = REM.worlds.find((q) => q.d === d && (d === 3 || q.s === p.s)), G = d === 4 ? p.G : 6.674e-11, sR = d === 4 ? (G / w.eos.G) ** (-1 / 3) : 1, Mest = BU.chandraMass(d, { G, mue: 2 }), mlim = w.mlim, q = (d + 1) / (d - 1);
+  const seq = w.eos.seq.filter((r) => r.conv < 1e-6), i = seq.findIndex((r) => r.m >= mlim), f = (mlim - seq[i - 1].m) / (seq[i].m - seq[i - 1].m), Rcold = sR * (seq[i - 1].R + f * (seq[i].R - seq[i - 1].R)); // pinned 4D: R ∝ G^(−1/3) at fixed density
   const L = (FM * HBC) ** (d - 1), OM = W.omega(d); // MeV^-(d−1) → m^(d−1)
   const base = (E) => ((Gw * Gw * OM * E ** (d - 1)) / (2 * Math.PI) ** (d - 1)) * L;
   const sAbs = (E) => { const Ee = E + QNP, pe = Math.sqrt(Ee * Ee - ME * ME); return ((Gw * Gw * W.M2_NEUTRON * OM * pe ** (d - 2) * Ee) / (2 * Math.PI) ** (d - 1)) * L; };
@@ -84,7 +87,7 @@ export function run(W0, fM = 1, p = BASE) {
   const Tn = Math.sqrt(lo * hi), sig = W0.avgSig(Tn), r1 = p.rg * Rn, r2 = p.rs * Rn, eg = (G * M * MU) / r1 / MEV, eS = (G * M * MU) / r2 / MEV;
   const beta = (W0.gamma + 1) / (W0.gamma - 1), vps = Math.sqrt((2 * G * M) / r2) / beta;
   const nGain = Mdot / (OM * r1 ** (d - 1) * vps * MU), tau = nGain * sig * (r2 - r1);
-  const Bal = 4 * (W0.w.toNucleons - W0.w.toHe4), AH = d === 4 ? 388 : 56, BH = AH * W0.w.toNucleons, nk = 8; let XN = 0, Tps = 0;
+  const Bal = 4 * (W0.w.toNucleons - W0.w.toHe4), AH = d === 4 ? W0.w.pre.A : 56, BH = AH * W0.w.toNucleons, nk = 8; let XN = 0, Tps = 0;
   for (let k = 0; k < nk; k++) { const r = r1 + ((k + 0.5) / nk) * (r2 - r1), v = Math.sqrt((2 * G * M) / r) / beta, nb = (Mdot / (OM * r ** (d - 1) * v * MU)) * FM ** d, s = shocked(d, nb, (G * M * MU) / r / MEV, Bal, AH, BH);
     XN += s.X[0] / nk; Tps += s.T / nk; }
   const tauN = p.free ? tau * XN : tau, absorbed = p.sat ? 1 - Math.exp(-tauN) : tauN, X = (Lnu * absorbed * MU) / (Mdot * eg * MEV);
@@ -114,8 +117,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const base = crossing(p); console.log(`crossing G4X ${base}`);
     const moves = [["fE", 0.4], ["fE", 0.8], ["fhot", 2], ["fhot", 4], ["rg", 1.25], ["rg", 2], ["rs", 2.5], ["rs", 4], ["mdot3", 0.1], ["mdot3", 1], ["r04", 0.8], ["r04", 1.2], ["sat", false], ["free", false]];
     const scan = moves.map(([k, v]) => { const x = crossing({ ...p, [k]: v }); console.log(`  ${k}=${v}: ${x}`); return { [k]: v, crossing: x }; });
+    // the crossing over the strong force (strengths with a matter scan and a drop) and gravity
+    const grid = []; for (const sv of REM.worlds.filter((w) => w.d === 4).map((w) => w.s)) for (const Gv of [1e-11, 1e-14, 1e-17, 1e-20, 1e-23]) {
+      const q = { ...p, s: sv, G: Gv }, x = crossing(q, 2, 9, 0.05), at = compare([5.197], q).four[0];
+      grid.push({ s: sv, G: Gv, crossing: x, atDefault: r3(at.ratio), XN: r3(at.XN), burden: r3(at.burden), share: r3(at.share) }); console.log(`  s ${sv} G ${Gv}: crossing ${x}, default ×${at.ratio.toPrecision(3)}, X_N ${at.XN.toFixed(2)}, burden ${at.burden.toFixed(2)}`); }
     const out = kv.out ?? ROOT + "papers/p2/data/neutrino4.json";
-    writeFileSync(out, JSON.stringify({ generated: "fusion/tools/neutrino4.mjs scan", base: p, fM: r3(res.fM), ours: row(o), four: res.four.map((f) => ({ gx: f.gx, ...row(f), ratio: r3(f.ratio) })), crossing: base, scan }) + "\n");
+    writeFileSync(out, JSON.stringify({ generated: "fusion/tools/neutrino4.mjs scan", base: p, fM: r3(res.fM), ours: row(o), four: res.four.map((f) => ({ gx: f.gx, ...row(f), ratio: r3(f.ratio) })), crossing: base, scan, grid }) + "\n");
     console.log(`→ ${out}`);
   }
 }

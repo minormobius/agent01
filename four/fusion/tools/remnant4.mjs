@@ -11,7 +11,9 @@
    No relativity in either world (the book has no 4D gravity beyond pinned Newton): no maximum mass, and ours' remnants
    are Newtonian (their binding ~half of the textbook's ~3 × 10⁵³ erg). Densities past the matter scans (4D symmetric
    3.4 ρ0, neutron 1.7 ρ0; ours neutron 1.4 ρ0) are the scans' cubic extrapolation.
-     node four/fusion/tools/remnant4.mjs <d> [G=1e-17] [nt=0.5] [hc=<MeV/n,…>] [out=<f.json>]
+     node four/fusion/tools/remnant4.mjs <d> [G=1e-17] [nt=0.5] [s=1.5152] [amax=1600] [hc=<MeV/n,…>] [out=<f.json>]
+   s: a strength with a Minnesota matter scan and a b 1.4 drop (1.4002, 1.5152, 1.8909; only 1.5152's drop is trusted);
+   helium-4 from the same strength's computed binding. amax caps the crust's nuclei (a scan limit).
      node four/fusion/tools/remnant4.mjs merge <ours.json> <4d.json> [out=four/papers/p2/data/remnant4.json]
    merge: the energetics at each world's cold limit (hottest4: 1.505 / 1.52 of burning.js's M_Ch), the remnant of that mass
    against the pre-collapse matter (the drop's most bound nucleus at low density), the cost of taking that matter apart
@@ -23,9 +25,9 @@ const { NUCLEI: N } = await import("../../atom/js/nucleidata.js");
 if (process.argv[2] === "merge") { const { readFileSync, writeFileSync } = await import("node:fs"), a = process.argv.slice(3), out = (a.find((x) => x.startsWith("out=")) ?? "out=four/papers/p2/data/remnant4.json").slice(4);
   const worlds = a.filter((x) => !x.includes("=")).map((f) => JSON.parse(readFileSync(f, "utf8"))).map((w) => {
     const mlim = w.d === 4 ? 1.52 : 1.505, s = w.seq.filter((r) => r.conv < 1e-6 && r.rhoc < (w.d === 4 ? 3.4 : 2.5)), i = s.findIndex((r) => r.m >= mlim), f = (mlim - s[i - 1].m) / (s[i].m - s[i - 1].m), Erem = s[i - 1].E + f * (s[i].E - s[i - 1].E);
-    const pre = w.nuclei[0], BA = (1 - pre.Ye) * 0.782 - pre.e, toHe = BA - (w.d === 4 ? 73.06 : 28.296) / 4, release = pre.e - Erem, q = (w.d + 1) / (w.d - 1);
+    const pre = w.nuclei[0], BA = (1 - pre.Ye) * 0.782 - pre.e, toHe = BA - (w.he4 ?? (w.d === 4 ? 73.06 : 28.296)) / 4, release = pre.e - Erem, q = (w.d + 1) / (w.d - 1);
     const inner = [0.41, 0.35, 0.3, 0.25, 0.18].map((Ye) => { const mhc = Math.min(mlim, mlim * (2 * Ye) ** q); return { Ye, innerM: +mhc.toFixed(3), dissShare: +((BA * (mlim - mhc)) / (release * mlim)).toFixed(4) }; });
-    return { d: w.d, mlim, pre: { A: pre.A, Z: pre.Z, e: pre.e }, remnantE: +Erem.toFixed(1), release: +release.toFixed(1), toNucleons: +BA.toFixed(2), toHe4: +toHe.toFixed(2), ratioN: +(release / BA).toFixed(2), ratioHe: +(release / toHe).toFixed(2), inner, eos: w }; });
+    return { d: w.d, s: w.s ?? (w.d === 4 ? 1.5152 : 1), he4: w.he4 ?? (w.d === 4 ? 73.06 : 28.296), mlim, pre: { A: pre.A, Z: pre.Z, e: pre.e }, remnantE: +Erem.toFixed(1), release: +release.toFixed(1), toNucleons: +BA.toFixed(2), toHe4: +toHe.toFixed(2), ratioN: +(release / BA).toFixed(2), ratioHe: +(release / toHe).toFixed(2), inner, eos: w }; });
   writeFileSync(out, JSON.stringify({ generated: "fusion/tools/remnant4.mjs merge", worlds }) + "\n");
   for (const w of worlds) console.log(`d ${w.d}: from A ${w.pre.A} (e ${w.pre.e}) to the remnant at ${w.mlim}: ${w.remnantE} MeV/n, release ${w.release}; take apart ${w.toNucleons} (nucleons) / ${w.toHe4} (helium-4): ×${w.ratioN} / ×${w.ratioHe}; outer core's dissociation share ${w.inner.map((x) => `Ye ${x.Ye}: M_hc ${x.innerM}, ${(100 * x.dissShare).toFixed(1)}%`).join("; ")}`);
   console.log(`→ ${out}`); process.exit(0); }
@@ -33,7 +35,7 @@ const kv = Object.fromEntries(process.argv.slice(3).map((a) => a.split("=")));
 const d = +(process.argv[2] ?? 4), F = N.forces.MN, HBC = 197.327, ME = 0.51099895, DM = 0.782, MU = 931.494;
 const SI = { hbar: 1.054571817e-34, c: 2.99792458e8, mu: 1.66053906660e-27 }, MEV = 1.602176634e-13, FM = 1e-15;
 // ---- nuclear matter
-const s = d === 4 ? 1.5152 : 1, cc = d === 4 ? F.fit.c * Math.PI * 1.4 * 1.4 : F.fit.c;
+const s = d === 4 ? +(kv.s ?? 1.5152) : 1, cc = d === 4 ? F.fit.c * Math.PI * 1.4 * 1.4 : F.fit.c;
 const mat = (kind) => F.matter.find((m) => m.d === d && m.s === s && m.kind === kind).rows.slice().sort((p, q) => p.rho - q.rho);
 const interp = (rows) => (rho) => { const x = Math.log(rho), xs = rows.map((r) => Math.log(r.rho)); let i = xs.findIndex((v) => v > x); if (i < 0) i = xs.length - 1; i = Math.min(Math.max(i - 2, 0), xs.length - 4);
   let v = 0; for (let j = i; j < i + 4; j++) { let w = 1; for (let k = i; k < i + 4; k++) if (k !== j) w *= (x - xs[k]) / (xs[j] - xs[k]); v += w * rows[j].E2; } return v + cc * rho * rho; };
@@ -41,7 +43,7 @@ const SYM = mat("symmetric"), NEU = mat("neutron"), Es = interp(SYM), En0 = inte
 const En = (r) => r >= NEU[0].rho ? En0(r) : NEU[0].E2 * (r / NEU[0].rho) ** (2 / d) + cc * r * r;
 let rho0 = 0; { let b = Infinity; for (let r = SYM[2].rho; r < SYM.at(-3).rho; r *= 1.001) { const e = Es(r); if (e < b) { b = e; rho0 = r; } } }
 // ---- the drop (4D: the trusted MN s 1.5152 b 1.4; ours: the textbook drop)
-const x = d === 4 ? F.drops.find((q) => q.s === 1.5152 && q.b === 1.4) : { av: 15.8, as: 18.3, ac: 0.714, aa: 23.2 }, pw = d === 4 ? [0.75, 0.25] : [2 / 3, 1 / 3];
+const x = d === 4 ? F.drops.find((q) => q.s === s && q.b === 1.4) : { av: 15.8, as: 18.3, ac: 0.714, aa: 23.2 }, pw = d === 4 ? [0.75, 0.25] : [2 / 3, 1 / 3];
 const B = (A, Z) => x.av * A - x.as * A ** pw[0] - (x.ac * Z * (Z - 1)) / A ** pw[1] - (x.aa * (A - 2 * Z) ** 2) / A;
 // ---- electrons, cold, relativistic: per electron kinetic energy and pressure at n_e (fm^-d)
 const VD = { 3: (4 * Math.PI) / 3, 4: Math.PI ** 2 / 2 }[d], SD = { 3: 4 * Math.PI, 4: 2 * Math.PI ** 2 }[d];
@@ -57,7 +59,7 @@ const EL = (ne) => { if (ne <= 0) return { e: 0, P: 0, mu: 0 }; const x = (Math.
 const Pg = (ng) => { if (ng <= 0) return 0; const h = 1e-4; return ng * ng * (En(ng * (1 + h)) - En(ng * (1 - h))) / (2 * h * ng); };
 function nucleiAt(n, xg) { let best = { e: Infinity }; const f = 1 - xg, u = (f * n) / rho0; if (u >= 1) return { e: Infinity }; const ng = (xg * n) / (1 - u), eg = xg > 0 ? xg * (En(ng) + DM) : 0;
   const ef = (A, Z) => { const y = Z / A, el = EL(f * y * n); return { e: f * (-B(A, Z) / A + (1 - y) * DM + y * el.e) + eg, A, Z, y: f * y, P: el.P + Pg(ng), mu: el.mu, xg }; };
-  let Z = 2; for (let A = 4; A <= (d === 4 ? 1600 : 400); A += A < 100 ? 1 : 2) { Z = Math.max(1, Math.min(Z, A)); let cur = ef(A, Z);
+  let Z = 2; for (let A = 4; A <= (d === 4 ? +(kv.amax ?? 1600) : 400); A += A < 100 ? 1 : 2) { Z = Math.max(1, Math.min(Z, A)); let cur = ef(A, Z);
     for (;;) { const up = Z < A ? ef(A, Z + 1) : { e: Infinity }, dn = Z > 1 ? ef(A, Z - 1) : { e: Infinity }; if (up.e < cur.e) { Z++; cur = up; } else if (dn.e < cur.e) { Z--; cur = dn; } else break; }
     if (cur.e < best.e) best = cur; }
   return best; }
@@ -108,6 +110,7 @@ for (const hcMeV of (kv.hc ? kv.hc.split(",").map(Number) : [60, 80, 100, 120, 1
   const row = { hc: hcMeV, m: +(r.M / Mch).toPrecision(5), R: +r.R.toPrecision(4), rhoc: +(r.rhoc / SI.mu * FM ** d / rho0).toFixed(3), W: +r.W.toFixed(1), U: +r.U.toFixed(1), E: +(r.W + r.U).toFixed(1), conv: +r.conv.toPrecision(2) }; seq.push(row);
   console.log(`h_c ${hcMeV} MeV/n: R ${row.R} m, M ${row.m} M_Ch, ρc ${row.rhoc} ρ0, W ${row.W} U ${row.U} E ${row.E} MeV/n${r.conv > 1e-6 ? " (not converged)" : ""}`); }
 if (kv.out) { const { writeFileSync } = await import("node:fs");
-  writeFileSync(kv.out, JSON.stringify({ d, G: Gs, MchKg: Mch, nt: ntF, rho0: +rho0.toFixed(4), join: { P: +Pt.toPrecision(4), nBelow: +(nT1 ?? 0).toPrecision(4), nAbove: +nT2.toPrecision(4) },
+  const he = d === 4 ? -N.forces.MN.he.find((h) => h.d === 4 && h.s === s && h.b === "1.4").E : 28.296;
+  writeFileSync(kv.out, JSON.stringify({ d, s, he4: +he.toFixed(2), amax: d === 4 ? +(kv.amax ?? 1600) : 400, G: Gs, MchKg: Mch, nt: ntF, rho0: +rho0.toFixed(4), join: { P: +Pt.toPrecision(4), nBelow: +(nT1 ?? 0).toPrecision(4), nAbove: +nT2.toPrecision(4) },
     nuclei: nuc.filter((_, i) => i % 4 === 0).map((r) => ({ n: +r.n.toPrecision(3), A: r.A, Z: r.Z, Ye: +r.y.toFixed(4), gas: +r.xg.toFixed(3), e: +r.e.toFixed(2), muE: +r.mu.toFixed(2) })),
     uniform: uni.filter((_, i) => i % 2 === 0).map((r) => ({ n: +r.n.toPrecision(4), Ye: +r.y.toFixed(4), e: +r.e.toFixed(2), P: +r.P.toPrecision(4) })), seq }) + "\n"); }
