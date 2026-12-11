@@ -170,7 +170,7 @@ export function tidy(sk, minLen = 0, contract = null) {
 export function density(sk, vol) { return { road: sk.edges.reduce((s, [i, j]) => s + norm(sub(sk.verts[i], sk.verts[j])), 0) / vol, junctions: sk.verts.length / vol }; }
 
 /** A street network on a skeleton. n: the tube's cells a side (as the grid's). */
-export function patternNetwork(sk, { n = 4, minStreet = 6, v0, junction = 'lights', Rmin = 8, Rmax = 40, trim = 3, minArc = 6, ringV0 = 9, maxRing = 16, bridges = null } = {}) {
+export function patternNetwork(sk, { n = 4, minStreet = 6, v0, junction = 'lights', Rmin = 8, Rmax = 40, trim = 3, minArc = 6, ringV0 = 9, maxRing = 16, bridges = null, ringSites = null } = {}) {
   const dim = 3, W = n * PITCH, cs = crossSection(n, dim), roles = cellRoles(dim, n, n - 2, 0, false);
   const half = (W / 2) * Math.SQRT2 + 0.5;        // the tube's half-diagonal, and room to spare
   // how far each street must stand back from each of its junctions: its tightest angle with another street there.
@@ -220,6 +220,14 @@ export function patternNetwork(sk, { n = 4, minStreet = 6, v0, junction = 'light
       s = tidy(s, 0, contract); setbacks();
     }
     ring = plans();
+  }
+  // a retrofit: rings only at the junctions named (vertex indices of the tidied skeleton, which are stable: no
+  // gyratory merges here), lights everywhere else
+  if (junction !== 'rings' && ringSites && ringSites.length) {
+    const inc = s.verts.map(() => []); s.edges.forEach(([i, j], k) => { inc[i].push(k); inc[j].push(k); });
+    for (const v of ringSites) if (inc[v] && inc[v].length >= 3) ring[v] = ringPlan(s.verts[v], inc[v].map((k) => { const [i, j] = s.edges[k]; return unitv(sub(s.verts[i === v ? j : i], s.verts[v])); }), { Rmin, Rmax, trim, minArc });
+  }
+  if (ring.some(Boolean)) {
     for (let pass = 0; pass < 100; pass++) {
       let changed = false;
       s.edges.forEach(([i, j], k) => {
@@ -236,12 +244,12 @@ export function patternNetwork(sk, { n = 4, minStreet = 6, v0, junction = 'light
   // bridges = { fraction, seed, mode: 'random' | 'even' (no two bridges neighbours while that is possible) }, of the
   // junctions of four or more streets. The geometry is unchanged: only who meets whom.
   const groups = new Map();       // bridged vertex → [[edge, edge], …, [leftover edges]]
-  if (bridges && bridges.fraction > 0) {
+  if (bridges && (bridges.fraction > 0 || (bridges.sites && bridges.sites.length))) {
     const inc = s.verts.map(() => []); s.edges.forEach(([i, j], k) => { inc[i].push(k); inc[j].push(k); });
     const nbr = s.verts.map(() => new Set()); for (const [i, j] of s.edges) { nbr[i].add(j); nbr[j].add(i); }
     const cand = s.verts.map((_, v) => v).filter((v) => inc[v].length >= 4), rnd = rng(bridges.seed ?? 1);
     for (let i = cand.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [cand[i], cand[j]] = [cand[j], cand[i]]; }
-    const want = Math.round(bridges.fraction * cand.length), pick = new Set();
+    const want = bridges.sites ? 0 : Math.round(bridges.fraction * cand.length), pick = new Set(bridges.sites ? bridges.sites.filter((v) => inc[v] && inc[v].length >= 4) : []);
     if (bridges.mode === 'even') for (const v of cand) { if (pick.size >= want) break; if (![...nbr[v]].some((w) => pick.has(w))) pick.add(v); }
     for (const v of cand) { if (pick.size >= want) break; pick.add(v); }
     for (const v of pick) {
