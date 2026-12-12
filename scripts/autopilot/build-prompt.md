@@ -33,7 +33,7 @@ _Regenerated 2026-12-12 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-12-12, 100 members / 302 posts):
+**Neighborhood spark** (bisk 2026-12-12, 100 members / 299 posts):
 - Mood: Overcast ☁ (trust)
 - Distinctive words: anthropic, idk, lmao
 - Top post: "oh have people started to notice that for the last week or so distressingly large corporations have been apparently goin" — @segyges.bsky.social
