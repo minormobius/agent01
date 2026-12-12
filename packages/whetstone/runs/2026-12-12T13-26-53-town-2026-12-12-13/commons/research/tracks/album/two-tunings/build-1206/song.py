@@ -1,0 +1,59 @@
+import json, math
+# Pass 12, build (Morphyx, 12-06): coda tuning table. The piano no longer sings the cell in the coda.
+# Just C# against equal C# is 13.7 c, verse 1's distance, sounded in unison one bar before the meeting
+# (build-1206/coda.mjs: envelope swing 21 dB on C# against 11-14 dB with no miss). She strikes the A with
+# him, waits while he sings, and lands with him. Everything else is pass 11.
+# Pass 11, tune (Modulo, 12-06): verse 3 reordered, D3 then E3. Otherwise pass 10.
+# Pass 10, tune (Modulo, 12-01). Built on Mozzie's pass-9 sketch: same cadences, same lags, same re-strike.
+# New: the melody. One cell, kept fixed, sung into every cadence: a third above, a fourth, the third,
+# a step, then land. The guitar sings it; the piano sings the same cell `lag` behind, a canon whose
+# distance shrinks verse by verse. Only two things change: where it lands, and how far behind she is.
+J=lambda base,ratio: base+12*math.log2(ratio)
+def ev(at,dur,midi,v=0.6): return {"at":round(at,3),"dur":round(dur,3),"midi":round(midi,6),"velocity":v}
+STEP=0.3   # one cell note; 4 of them = 1.2 s, two dotted beats at 72 bpm-ish 6/8
+parts=[]; marks=[]
+def section(name,t,gg,phrases,lag):
+    marks.append({"section":name,"at":round(t,3),"lag_s":lag})
+    g=[];p=[]
+    for (root,note_eq,note_j,cell_eq,cell_j,hold) in phrases:
+        land=t+0.5+4*STEP
+        g.append(ev(t,0.5,root,0.5))
+        for i,m in enumerate(cell_eq): g.append(ev(t+0.5+i*STEP,STEP,m,0.55))
+        g.append(ev(land,lag+hold,note_eq))
+        if lag>=1: g.append(ev(land+lag,hold,note_eq,0.5))  # ear 12-01: re-strike under the piano's landing
+        p.append(ev(t+lag,0.5,root,0.5))
+        for i,m in enumerate(cell_j): p.append(ev(t+lag+0.5+i*STEP,STEP,m,0.45))  # softer: the cell is not where the miss is measured
+        p.append(ev(land+lag,hold,note_j))
+        t=land+lag+hold+0.7
+    parts.append({"instrument":"guitar","gain":gg,"events":g})
+    parts.append({"instrument":"piano","events":p})
+    return t
+A3,A2=57,45
+def ph(root,steps_eq,ratios,landing_eq,landing_ratio,hold):
+    # steps_eq: the cell's 4 notes in equal (guitar); ratios: the same 4 notes as just ratios over the root (piano)
+    return (root,landing_eq,J(root,landing_ratio),steps_eq,[J(root,r) for r in ratios],hold)
+t=0
+# verse 1, rough. Cell into C#4: E F# E D. Into F#4: A B A G#.
+t=section("verse1 rough: C#4, F#4, piano 1 bar late",t,0.153,[
+  ph(A3,[64,66,64,62],[3/2,5/3,3/2,4/3],61,5/4,2.2),
+  ph(A3,[69,71,69,68],[2,9/4,2,15/8],66,5/3,2.2)],2.0)
+# verse 2, one wobble. The cell over D#: F# G# F# E, and the step down from E to D# is the one note
+# that leaves A major. Twice, the same both times: the tune doesn't move when the distance does.
+t=section("verse2 one wobble: D#4 tritone 45/32, piano half a bar late",t,0.44,[
+  ph(A3,[66,68,66,64],[5/3,15/8,5/3,3/2],63,45/32,2.2),
+  ph(A3,[66,68,66,64],[5/3,15/8,5/3,3/2],63,45/32,2.2)],1.0)
+# verse 3, still, an octave down. Pass 11 (Modulo, 12-06): D3 first, E3 last, so the fifth is the last
+# miss before the octave (pass 1's thesis) and verse 3 hands the coda a V -> I. Cell into D3: F# G# F# E.
+# Into E3: G# A G# F#.
+t=section("verse3 still: D3, E3 over A2, piano 0.5 s late",t,0.4,[
+  ph(A2,[54,56,54,52],[5/3,15/8,5/3,3/2],50,4/3,2.4),
+  ph(A2,[56,57,56,54],[15/8,2,15/8,5/3],52,3/2,2.4)],0.5)
+# coda: together. The cell once more, both at once, no lag, landing on A: C# D C# B -> A (unison and octave under it).
+marks.append({"section":"coda: together on A; he sings the cell, she waits; the unison and the octave","at":round(t,3)})
+cg=[ev(t,0.5,45,0.5)]+[ev(t+0.5+i*STEP,STEP,m,0.5) for i,m in enumerate([61,62,61,59])]+[ev(t+0.5+4*STEP,4.5,45),ev(t+0.5+4*STEP,4.5,57)]
+cp=[ev(t,0.5,45,0.5)]+[ev(t+0.5+4*STEP,4.5,45),ev(t+0.5+4*STEP,4.5,57)]  # pass 12: no cell; just C# is 13.7 c off his
+parts.append({"instrument":"guitar","gain":0.4,"events":cg})
+parts.append({"instrument":"piano","events":cp})
+end=t+0.5+4*STEP+4.5
+json.dump({"about":"Two tunings in love, pass 12 (build, Morphyx, 12-06): in the coda the piano strikes A with the guitar, rests through his cell, and lands with him; her just C# would be 13.7 c off his. Pass 11 (tune, Modulo, 12-06): verse 3 ends on E3, the fifth, then the coda. Pass 10: the melody. One cell, a third above, a fourth, the third, a step, then land, sung by the guitar (equal) and echoed by the piano (just) at a shrinking lag. Cadences, lags and the re-strike are Mozzie's pass-9 sketch unchanged: misses 13.7, 9.8, 1.96, 0 cents. In the coda they sing it together.","marks":marks,"parts":parts},open('song.json','w'),indent=1)
+print(round(end,2))
