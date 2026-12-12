@@ -32,7 +32,7 @@ pair (`freePlan`). Then ⌊m²/4⌋ lanes per axis cross without ever meeting, w
 - **Signals:** fixed time, one phase per axis (two in 2D, three in 3D); **Webster timing** sets the cycle to
   C0 = (1.5L + 5)/(1 − Y) and splits the green by flow ratio. Cars enter on amber if they reach the line on green.
 - **No lights:** each car books the junction voxels its path crosses, for the times it will be in them
-  (Dresser & Stone's reservation intersection). A refused booking waits and asks again.
+  (Dresner & Stone's reservation intersection). A refused booking waits and asks again.
 - **Routing:** shortest route with the fewest turns, never a U-turn, from one distance table per destination
   (built once, over states (junction, way arrived)); the last three blocks are searched exactly, so a car reaches
   its parking street by a way that can turn into it. (Before 2026-12-10 routes allowed U-turns at junctions and the
@@ -133,7 +133,7 @@ cross-section coordinate), so lane cells stay a grid across each tube. What chan
 
 - **Junctions are movements booking zones.** A movement is the way from one lane to another through a junction. It
   lists the zones it passes and the stretch of the way spent in each, and a car books those zones for the time it
-  needs them (Dresser & Stone's reservations, with zones of any shape). Two movements conflict where they share a
+  needs them (Dresner & Stone's reservations, with zones of any shape). Two movements conflict where they share a
   zone. On the grid the zones are the lane voxels. On any other geometry, `curveMovement` lays a smooth curve from
   lane to lane and rasterises the car's swept body (half-width 1.2 m) into half-metre cubes. Lanes 3 m apart
   leave 0.6 m between bodies, more than a cube, so neighbouring lanes never share a zone.
@@ -631,7 +631,7 @@ junctions it crosses, plus one, from 200 sampled routes.
   - **Conflicts a trip hardly fell** (4.1 → 3.5, 7.3 → 6.5). A longer route crosses more junctions, which eats most of
     the bridge's saving.
   - **The turning concentrated.** A bridged junction can't turn, so every turn moves to the junctions left, and those
-    load up faster than the extra distance alone explains. At 50% on the cube, trips are 19% longer, but capacity is 44% lower.
+    load up faster than the extra distance alone explains. At 50% on the cube, the mean route is 12% longer (the detour over the straight line rises from 1.51 to 1.80), but capacity is 44% lower.
 - **Arrangement did not matter** where it could be seen. On the cube, 50% even is ×1.26 and 50% random ×1.18 ± 0.14.
   Diamond and Kelvin are at the floor either way.
 - **The pooled statistics mislead.** Over all 36 runs, corr(log capacity, log m per conflict) = 0.55, and 0.92 with

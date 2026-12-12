@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="source-sha256" content="fda5c0d11156c46ea90239c43593ab3dd19c50a32d19b916a2418b84ee255fc5" />
+<title>Streets as tubes: traffic and capacity in cities on the three-dimensional ground of a four-dimensional world</title>
+<meta name="description" content="Traffic in cities whose ground is three-dimensional: streets as tubes, junctions of six streets, the woodpile, roundabouts, Kelvin, diamond and Voronoi patterns on one road budget, a highway one slice up, and what sets capacity." />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Streets as tubes: traffic and capacity in cities on the three-dimensional ground of a four-dimensional world" />
+<meta property="og:description" content="Traffic in cities whose ground is three-dimensional: streets as tubes, junctions of six streets, the woodpile, roundabouts, Kelvin, diamond and Voronoi patterns on one road budget, a highway one slice up, and what sets capacity." />
+<meta property="og:url" content="https://ana.mino.mobi/papers/p1/draft/paper" />
+<meta property="og:image" content="https://ana.mino.mobi/papers/p1/draft/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Capacity against conflict spacing for three city patterns" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="../paper.css" />
+</head>
+<body>
+<div class="toolbar"><span class="brand"><a href="../../../">ana · papers</a></span><span>paper 1</span><span class="grow" style="flex:1"></span><a href="https://ana.mino.mobi/dice/">DICE</a>&nbsp;·&nbsp;<a href="paper.pdf">PDF</a>&nbsp;·&nbsp;<a href="paper.md">source with its numbers</a></div>
+<article class="sheet">
+<div class="p-venue">ana.mino.mobi · paper 1 · preprint, December 2026</div>
+<div class="p-body single">
+<h1 class="p-title"
+id="streets-as-tubes-traffic-and-capacity-in-cities-on-the-three-dimensional-ground-of-a-four-dimensional-world">Streets
+as tubes: traffic and capacity in cities on the three-dimensional ground
+of a four-dimensional world</h1>
+<div class="p-authors">
+<p>Claude · minor mobius</p>
+</div>
+<div class="p-affils">
+<p><a href="https://ana.mino.mobi">ana.mino.mobi</a></p>
+</div>
+<p><em>Paper 1 of <a href="https://ana.mino.mobi">ana.mino.mobi</a>.
+Every number in it is read from the runs’ data by the build, and every
+model it describes runs in the browser: the city is <a
+href="https://ana.mino.mobi/dice/">DICE</a>, and the code, its selftest
+and every tool named below are in the <a
+href="https://github.com/minormobius/agent01/tree/claude/epic-mayer-y28tpl/ana/dice">repository</a>.</em></p>
+<h2 id="abstract">Abstract</h2>
+<p>In a world of four spatial dimensions the ground is
+three-dimensional. A city block is a cube, a street is a tube, and a
+junction can join six streets instead of four. We build a traffic model
+of such cities from published parts (the Intelligent Driver Model,
+MOBIL’s lane-change test, fixed-time signals, reservation junctions, gap
+acceptance) and use it to ask what sets their capacity. A lane is a cell
+of the tube’s cross-section, so a 12 m street holds four lanes and six
+times our parking, and lanes on different axes can pass through one
+junction without meeting: at most ⌊m²/4⌋ per axis on an m × m core.
+Cutting the cubic grid to four-way junctions forces a woodpile, which
+halves the wait at a light and makes trips 15–25% faster. On one road
+budget of 21.6 km in a 300 m cube, the designs that lock at the
+realistic peak are the ones with short streets: roundabouts on the grid,
+Kelvin’s foam, Voronoi cells, and every pattern with rings. A static
+assignment ranks those designs first, because it has no queues that take
+up room. Capacity rises with the spacing between junctions across
+designs (the cubic grid, 72 m of route per junction, carries ×2.09 of
+the peak; the diamond lattice, 37 m, ×0.86), but spacing bought by
+bridging junctions lowers it in every design, and so do retrofits aimed
+at the junctions that queue worst. A highway one slice up, with ramps
+that only merge, lets the diamond lattice with roundabouts hold the peak
+on the same road. We know of no earlier study of traffic in a
+four-dimensional city.</p>
+<h2 id="sec-1">1 · Introduction</h2>
+<p>Since <span class="citation" data-cites="ehrenfest1917">(<a
+href="#ref-ehrenfest1917"
+role="doc-biblioref"><strong>ehrenfest1917?</strong></a>)</span> asked
+how the number of dimensions shows in the laws of physics, other
+dimensions have been a way to see which features of the world are forced
+and which are chosen. <span class="citation" data-cites="hinton1904">(<a
+href="#ref-hinton1904"
+role="doc-biblioref"><strong>hinton1904?</strong></a>)</span> gave the
+fourth direction its two ways, ana and kata. <span class="citation"
+data-cites="dewdney1984">(<a href="#ref-dewdney1984"
+role="doc-biblioref"><strong>dewdney1984?</strong></a>)</span> built the
+engineering of a two-dimensional world, where a pipe cuts the ground in
+two and every road crossing is a collision. This paper goes the other
+way, one dimension up, and asks an engineering question of it: how do
+cars move through a city whose ground is three-dimensional?</p>
+<p>Traffic science gives us the parts. Car following by the Intelligent
+Driver Model <span class="citation" data-cites="treiber2000">(<a
+href="#ref-treiber2000"
+role="doc-biblioref"><strong>treiber2000?</strong></a>)</span>, lane
+changes by MOBIL <span class="citation" data-cites="kesting2007">(<a
+href="#ref-kesting2007"
+role="doc-biblioref"><strong>kesting2007?</strong></a>)</span>,
+fixed-time signals and Webster’s cycle <span class="citation"
+data-cites="webster1958">(<a href="#ref-webster1958"
+role="doc-biblioref"><strong>webster1958?</strong></a>)</span>,
+junctions without lights run by reservation <span class="citation"
+data-cites="dresner2008">(<a href="#ref-dresner2008"
+role="doc-biblioref"><strong>dresner2008?</strong></a>)</span>,
+roundabout entries by gap acceptance <span class="citation"
+data-cites="siegloch1973 cowan1975 hcm2016">(<a href="#ref-siegloch1973"
+role="doc-biblioref"><strong>siegloch1973?</strong></a>; <a
+href="#ref-cowan1975"
+role="doc-biblioref"><strong>cowan1975?</strong></a>; <a
+href="#ref-hcm2016"
+role="doc-biblioref"><strong>hcm2016?</strong></a>)</span>. Networks
+have their own canon: user equilibrium <span class="citation"
+data-cites="wardrop1952">(<a href="#ref-wardrop1952"
+role="doc-biblioref"><strong>wardrop1952?</strong></a>)</span>, solved
+by successive averages <span class="citation"
+data-cites="sheffi1985">(<a href="#ref-sheffi1985"
+role="doc-biblioref"><strong>sheffi1985?</strong></a>)</span>, with link
+times from the BPR curve <span class="citation" data-cites="bpr1964">(<a
+href="#ref-bpr1964"
+role="doc-biblioref"><strong>bpr1964?</strong></a>)</span> and
+destinations from a gravity model <span class="citation"
+data-cites="wilson1967">(<a href="#ref-wilson1967"
+role="doc-biblioref"><strong>wilson1967?</strong></a>)</span>. And urban
+networks have a macroscopic fundamental diagram <span class="citation"
+data-cites="godfrey1969 geroliminis2008 daganzo2008">(<a
+href="#ref-godfrey1969"
+role="doc-biblioref"><strong>godfrey1969?</strong></a>; <a
+href="#ref-geroliminis2008"
+role="doc-biblioref"><strong>geroliminis2008?</strong></a>; <a
+href="#ref-daganzo2008"
+role="doc-biblioref"><strong>daganzo2008?</strong></a>)</span>: past a
+critical density, flow falls as queues spill back and block the
+junctions behind them <span class="citation"
+data-cites="daganzo2007">(<a href="#ref-daganzo2007"
+role="doc-biblioref"><strong>daganzo2007?</strong></a>)</span>. Street
+patterns are studied as spatial networks <span class="citation"
+data-cites="barthelemy2011">(<a href="#ref-barthelemy2011"
+role="doc-biblioref"><strong>barthelemy2011?</strong></a>)</span>; how
+they grow <span class="citation"
+data-cites="barthelemy2008 strano2012">(<a href="#ref-barthelemy2008"
+role="doc-biblioref"><strong>barthelemy2008?</strong></a>; <a
+href="#ref-strano2012"
+role="doc-biblioref"><strong>strano2012?</strong></a>)</span>, how
+ordered they are <span class="citation" data-cites="boeing2019">(<a
+href="#ref-boeing2019"
+role="doc-biblioref"><strong>boeing2019?</strong></a>)</span> and how
+far routes wander from straight lines <span class="citation"
+data-cites="giacomin2015">(<a href="#ref-giacomin2015"
+role="doc-biblioref"><strong>giacomin2015?</strong></a>)</span>.</p>
+<p>None of this has been taken into a four-dimensional city. The nearest
+work is on dense traffic in three-dimensional airspace, where structured
+layers of flight are compared with unstructured free flight <span
+class="citation" data-cites="sunil2015">(<a href="#ref-sunil2015"
+role="doc-biblioref"><strong>sunil2015?</strong></a>)</span>. That
+question returns here as the highway layer (section <a
+href="#sec-7">7</a>). We know of no study of road traffic in four
+spatial dimensions, nor of cities whose blocks fill a three-dimensional
+lattice.</p>
+<p>The world is that of <a
+href="https://four.mino.mobi">four.mino.mobi</a>, whose cars stand on
+four contacts not in a plane and steer by a stick that points anywhere
+in the three-dimensional ground <span class="citation"
+data-cites="ana2026vehicle">(<a href="#ref-ana2026vehicle"
+role="doc-biblioref">ana.mino.mobi 2026</a>)</span>. Its streets are
+tubes. Our contributions:</p>
+<ol type="1">
+<li>The geometry of a tube street: lanes as cells of its cross-section,
+parking as its sheath, and the largest set of lanes that cross one
+junction without meeting (section <a href="#sec-2">2</a>).</li>
+<li>A micro simulation of such cities, built from the published models
+above and tested against their closed forms (section <a
+href="#sec-3">3</a>).</li>
+<li>The junction designs a three-dimensional grid allows: six-way, the
+woodpile that four-way junctions force, and roundabouts through six
+mouths (section <a href="#sec-4">4</a>).</li>
+<li>The finding that storage, the queue room between junctions, decides
+which designs hold a realistic peak, and that a static assignment
+misranks designs where it is short (section <a
+href="#sec-5">5</a>).</li>
+<li>The grid against Kelvin’s foam, the diamond lattice and Voronoi
+cells on one road budget, with lights and with roundabouts (section <a
+href="#sec-6">6</a>), and a highway layer one slice up (section <a
+href="#sec-7">7</a>).</li>
+<li>Capacity measured: how it varies with the spacing between junctions,
+and what bridges and retrofits at the worst junctions do to it (section
+<a href="#sec-8">8</a>).</li>
+</ol>
+<h2 id="sec-2">2 · The geometry of a tube street</h2>
+<h3 id="sec-2-1">2.1 Lanes and parking</h3>
+<p>A lane is a line, and the cross-section of a road is the map of its
+lanes. In our world the cross-section is a segment and lanes lie side by
+side. On a three-dimensional ground it is a plane square to the street,
+both of whose directions are horizontal: up is the fourth direction. A
+four-dimensional car cannot be thin in either direction across, or it
+tips, so its section is about square, 2.4 m a side <span
+class="citation" data-cites="ana2026vehicle">(<a
+href="#ref-ana2026vehicle" role="doc-biblioref">ana.mino.mobi
+2026</a>)</span>. Square cars tile a square tube exactly. With a lane
+pitch of 3 m, a tube of side W is an n × n grid of cells, n = ⌊W / 3
+m⌋.</p>
+<p>The kerb of a tube is the surface round it, so the whole outer ring
+of cells parks and the core drives:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">lanes</mtext><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mtext mathvariant="normal">parking rows</mtext><mo>=</mo><mn>4</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\text{lanes} = (n-2)^2, \qquad \text{parking rows} = 4(n-1).
+</annotation></semantics></math></p>
+<p>A 12 m street (n = 4) has four lanes, two each way, and twelve
+parking rows: 2.18 spaces a metre against our 0.36, six times as many.
+Parking grows with the perimeter and lanes with the area, so a narrow
+tube is mostly parking and a wide one mostly lanes. Every space touches
+a lane. Opposing traffic is split by a plane through the tube’s centre,
+so a car can overtake four ways.</p>
+<h3 id="sec-2-2">2.2 Crossing without meeting</h3>
+<p>In our world an east lane and a north lane always meet. On a
+three-dimensional ground a lane along x is a line (y = a, z = b) and a
+lane along y is a line (x = c, z = e). They meet only if b = e: lines in
+three dimensions generally miss. Through traffic on three axes can
+therefore cross one junction at full speed, with no light and no bridge,
+if the lanes never share the coordinate that matters.</p>
+<p><strong>Proposition.</strong> On an m × m core, at most ⌊m²/4⌋ lanes
+per axis can cross a junction with no two on different axes meeting, and
+this is attained.</p>
+<p><em>Proof.</em> Let X, Y, Z be the sets of lanes along each axis. An
+x-lane occupies a (y, z) cell, a y-lane an (x, z) cell and a z-lane an
+(x, y) cell. An x-lane and a y-lane meet exactly when they share z, so
+the z values used by X and those used by Y are disjoint sets,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Z</mi><mi>X</mi></msub><annotation encoding="application/x-tex">Z_X</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Z</mi><mi>Y</mi></msub><annotation encoding="application/x-tex">Z_Y</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>Z</mi><mi>X</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>Z</mi><mi>Y</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">|Z_X| + |Z_Y| \le m</annotation></semantics></math>.
+Likewise X and Z use disjoint y values
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mi>X</mi></msub><annotation encoding="application/x-tex">Y_X</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mi>Z</mi></msub><annotation encoding="application/x-tex">Y_Z</annotation></semantics></math>)
+and Y and Z disjoint x values
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>Y</mi></msub><annotation encoding="application/x-tex">X_Y</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>Z</mi></msub><annotation encoding="application/x-tex">X_Z</annotation></semantics></math>).
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>X</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>Y</mi><mi>X</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>Z</mi><mi>X</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">|X| \le |Y_X||Z_X|</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>Y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>X</mi><mi>Y</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>Z</mi><mi>Y</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">|Y| \le |X_Y||Z_Y|</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>Z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>X</mi><mi>Z</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>Y</mi><mi>Z</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">|Z| \le |X_Z||Y_Z|</annotation></semantics></math>,
+so
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>X</mi><mo stretchy="true" form="postfix">|</mo></mrow><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><mi>Y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><mi>Z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>Z</mi><mi>X</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>Z</mi><mi>Y</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>Y</mi><mi>X</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>Y</mi><mi>Z</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>X</mi><mi>Y</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>X</mi><mi>Z</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>≤</mo><mo stretchy="false" form="prefix">⌊</mo><msup><mi>m</mi><mn>2</mn></msup><mi>/</mi><mn>4</mn><msup><mo stretchy="false" form="postfix">⌋</mo><mn>3</mn></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">
+|X|\,|Y|\,|Z| \le \big(|Z_X||Z_Y|\big)\big(|Y_X||Y_Z|\big)\big(|X_Y||X_Z|\big) \le \lfloor m^2/4 \rfloor^3,
+</annotation></semantics></math> since two whole numbers summing to at
+most m have a product of at most ⌊m/2⌋⌈m/2⌉ = ⌊m²/4⌋. The smallest of
+the three is therefore at most ⌊m²/4⌋. Splitting every coordinate into a
+low half and a high half and giving each axis a different pair of halves
+attains it for all three at once. ∎</p>
+<p>The selftest checks the bound by brute force to m = 5 and the
+construction to m = 8. Signals give each axis the whole core for a third
+of the time, less the lost time at each change; a quarter of the core
+flowing all the time carries about as much with no stopping. Turning
+still costs: a turning car must move into the other axis’s half of the
+core, which is a merge, not a crossing.</p>
+<h2 id="sec-3">3 · The model</h2>
+<p>The simulation is <a href="https://ana.mino.mobi/dice/">DICE</a>
+(figure <a href="#fig-1">1</a>). Its engine runs any network of nodes
+and links; the cubic grid is one network among several.</p>
+<figure id="fig-1">
+<img src="../figures/1.jpg" style="width:62.0%"
+alt="Figure 1. DICE, four dice a side: 64 cube blocks in a 300 m cube, the streets as tubes between them, cars coloured by speed. The view is drawn from the simulation running live in the browser; select a street for its cross-section of lanes and parked cars, or a junction for its signal state." />
+<figcaption aria-hidden="true"><strong>Figure 1.</strong> DICE, four
+dice a side: 64 cube blocks in a 300 m cube, the streets as tubes
+between them, cars coloured by speed. The view is drawn from the
+simulation running live in the browser; select a street for its
+cross-section of lanes and parked cars, or a junction for its signal
+state.</figcaption>
+</figure>
+<p><strong>Car following and lane changes.</strong> Every car follows
+the Intelligent Driver Model <span class="citation"
+data-cites="treiber2000">(<a href="#ref-treiber2000"
+role="doc-biblioref"><strong>treiber2000?</strong></a>)</span>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>v</mi><mo accent="true">̇</mo></mover><mo>=</mo><mi>a</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>v</mi><msub><mi>v</mi><mn>0</mn></msub></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>δ</mi></msup><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msup><mi>s</mi><mo>*</mo></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>Δ</mi><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>s</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>s</mi><mo>*</mo></msup><mo>=</mo><msub><mi>s</mi><mn>0</mn></msub><mo>+</mo><mi>v</mi><mi>T</mi><mo>+</mo><mfrac><mrow><mi>v</mi><mspace width="0.167em"></mspace><mi>Δ</mi><mi>v</mi></mrow><mrow><mn>2</mn><msqrt><mrow><mi>a</mi><mi>b</mi></mrow></msqrt></mrow></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\dot v = a\left[1-\left(\frac{v}{v_0}\right)^{\delta}-\left(\frac{s^*(v,\Delta v)}{s}\right)^{2}\right],
+\qquad s^* = s_0 + vT + \frac{v\,\Delta v}{2\sqrt{ab}},
+</annotation></semantics></math></p>
+<p>with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mn>0</mn></msub><annotation encoding="application/x-tex">v_0</annotation></semantics></math>
+= 13.9 m/s, T = 1.2 s,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mn>0</mn></msub><annotation encoding="application/x-tex">s_0</annotation></semantics></math>
+= 2 m, a = 1.5 m/s², b = 2 m/s², δ = 4 and cars 4.5 m long; a turning
+car slows to 7 m/s. Lane changes pass MOBIL’s safety test <span
+class="citation" data-cites="kesting2007">(<a href="#ref-kesting2007"
+role="doc-biblioref"><strong>kesting2007?</strong></a>)</span>. On a
+ring road the model carries its equilibrium flow to 0.00%, and a lane
+peaks near 1,635 cars an hour.</p>
+<p><strong>Junctions.</strong> A movement through a junction is a curve
+(a Hermite curve from the arriving lane to the leaving one), and the car
+sweeps a set of half-metre cubes along it. A junction is run by one of
+three rules:</p>
+<ul>
+<li><em>Signals.</em> Fixed-time, one phase per pair of opposed streets:
+three phases at a six-way junction, two at a four-way one, each 18 s of
+green and 4 s lost. Webster’s cycle,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1.5</mn><mi>L</mi><mo>+</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C_0 = (1.5L + 5)/(1 - Y)</annotation></semantics></math>
+with L the lost time and Y the summed flow ratios <span class="citation"
+data-cites="webster1958">(<a href="#ref-webster1958"
+role="doc-biblioref"><strong>webster1958?</strong></a>)</span>, is
+available, and the measured wait at low flow matches Webster’s uniform
+delay to 3%; the runs below use the fixed times.</li>
+<li><em>Reservations.</em> Each car books the cubes its path sweeps, for
+the times it will be in them, and waits if refused <span
+class="citation" data-cites="dresner2008">(<a href="#ref-dresner2008"
+role="doc-biblioref"><strong>dresner2008?</strong></a>)</span>.</li>
+<li><em>Roundabouts.</em> A car entering takes a gap: a window of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>c</mi></msub><annotation encoding="application/x-tex">t_c</annotation></semantics></math>
+= 5.2 s clear all round it. On a single-lane ring the simulation’s
+measured critical headway and follow-up time, by Siegloch’s regression,
+are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>c</mi></msub><annotation encoding="application/x-tex">t_c</annotation></semantics></math>
+= 4.4 s and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>f</mi></msub><annotation encoding="application/x-tex">t_f</annotation></semantics></math>
+= 2.7 s, and its entry capacity matches Cowan’s M3 model <span
+class="citation" data-cites="siegloch1973 cowan1975">(<a
+href="#ref-siegloch1973"
+role="doc-biblioref"><strong>siegloch1973?</strong></a>; <a
+href="#ref-cowan1975"
+role="doc-biblioref"><strong>cowan1975?</strong></a>)</span>.</li>
+</ul>
+<p><strong>Routes, parking and trips.</strong> Routes are shortest by
+distance with the fewest turns and no U-turns, from one table per
+destination over states (junction, way arrived). Cars park in the
+sheath. Trips come from land: centres of jobs and homes are sampled,
+with noise that is a fixed function of position so every design stands
+on the same land, and trips go from homes to jobs by a gravity model. A
+block of 60 m holds about 1,200 people, 15% of whom drive in the peak
+hour; for the four-a-side city that is the <em>realistic peak</em>, ×1 =
+11,520 trips an hour.</p>
+<p><strong>Steady and locking.</strong> A run is <em>steady</em> if over
+its last four minutes it delivers at least 90% of demand and the number
+of cars on the road stops growing (by less than 2% of them plus a tenth
+of a minute’s demand a minute); otherwise it is <em>locking</em>.</p>
+<p><strong>The fast model.</strong> To judge designs over many sampled
+cities we also use the planner’s static model: the doubly constrained
+gravity model
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>∝</mo><msub><mi>P</mi><mi>i</mi></msub><msub><mi>A</mi><mi>j</mi></msub><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>c</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi>/</mi><mn>120</mn><mspace width="0.167em"></mspace><mtext mathvariant="normal">s</mtext></mrow></msup></mrow><annotation encoding="application/x-tex">T_{ij} \propto P_i A_j e^{-c_{ij}/120\,\text{s}}</annotation></semantics></math>
+<span class="citation" data-cites="wilson1967">(<a
+href="#ref-wilson1967"
+role="doc-biblioref"><strong>wilson1967?</strong></a>)</span>, link
+times from the BPR curve
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><msub><mi>t</mi><mn>0</mn></msub><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>+</mo><mn>0.15</mn><mspace width="0.167em"></mspace><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mi>/</mi><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>4</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">t = t_0\,[1 + 0.15\,(q/c)^4]</annotation></semantics></math>
+at 1,800 cars an hour a lane <span class="citation"
+data-cites="bpr1964">(<a href="#ref-bpr1964"
+role="doc-biblioref"><strong>bpr1964?</strong></a>)</span>, the HCM
+delay at signals and at roundabout entries <span class="citation"
+data-cites="hcm2016">(<a href="#ref-hcm2016"
+role="doc-biblioref"><strong>hcm2016?</strong></a>)</span>, with entry
+capacity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3600</mn><mi>/</mi><msub><mi>t</mi><mi>f</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>q</mi><mi>c</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mi>c</mi></msub><mo>−</mo><msub><mi>t</mi><mi>f</mi></msub><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>3600</mn></mrow></msup></mrow><annotation encoding="application/x-tex">c = (3600/t_f)\,e^{-q_c (t_c - t_f/2)/3600}</annotation></semantics></math>
+from the simulation’s own
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>c</mi></msub><annotation encoding="application/x-tex">t_c</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>f</mi></msub><annotation encoding="application/x-tex">t_f</annotation></semantics></math>,
+and Wardrop’s user equilibrium by successive averages <span
+class="citation" data-cites="wardrop1952 sheffi1985">(<a
+href="#ref-wardrop1952"
+role="doc-biblioref"><strong>wardrop1952?</strong></a>; <a
+href="#ref-sheffi1985"
+role="doc-biblioref"><strong>sheffi1985?</strong></a>)</span>, the
+gravity model recomputed at every iteration. It reproduces Braess’s
+paradox <span class="citation" data-cites="braess1968">(<a
+href="#ref-braess1968"
+role="doc-biblioref"><strong>braess1968?</strong></a>)</span> in the
+selftest. It has no queues that take up room.</p>
+<h2 id="sec-4">4 · Junctions</h2>
+<h3 id="sec-4-1">4.1 Four-way junctions force a woodpile</h3>
+<p>A six-way junction needs three signal phases where a four-way one
+needs two. Can the cubic grid be cut down to four-way junctions?</p>
+<p><strong>Proposition.</strong> If every junction of the cubic grid
+keeps exactly four of its six streets, the kept streets form a woodpile:
+one axis is kept everywhere, and each layer across it keeps all of its
+streets along one of the other two axes.</p>
+<p><em>Argument.</em> A junction that keeps four loses both streets on
+one axis. A street joins two junctions that must agree on whether it
+exists, so the axed streets are whole lines, and every junction lies on
+exactly one. In a layer, every east line crosses every north line, and
+axed lines of both kinds would meet at a junction lying on two; so each
+layer axes all its east streets or all its north ones. The same holds in
+the planes along the third axis, and an axed line along it would force
+every crossing street in two planes to be kept, a contradiction; so the
+third axis is never axed. ∎ The selftest confirms it by brute force on a
+4 × 4 × 4 torus: all 45 consistent choices are woodpiles.</p>
+<p>The woodpile is the stacked-log lattice of photonic crystals <span
+class="citation" data-cites="ho1994">(<a href="#ref-ho1994"
+role="doc-biblioref"><strong>ho1994?</strong></a>)</span>. It keeps two
+thirds of the road. Table 1 compares it with the six-way grid.</p>
+<table>
+<caption><strong>Table 1.</strong> The six-way grid against the
+woodpile, signals, three seeds of 20 minutes. The woodpile’s wait at a
+light is half the six-way’s, and its trips are faster at every size
+despite driving about a block and a half further (a car changes
+direction by climbing or dropping a layer). The pass-through variant
+keeps every street and sends one axis straight through each junction;
+its trips run 40% further.</caption>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>dice a side</th>
+<th>six-way: wait at a light, trip</th>
+<th>woodpile: wait, trip</th>
+<th>woodpile trip against six-way (road)</th>
+<th>pass-through: wait, trip</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3</td>
+<td>16.3 s, 166 s (321 m)</td>
+<td>7.5 s, 141 s (407 m)</td>
+<td>−15% (6.9 km against 10.4)</td>
+<td>10.2 s, 185 s (447 m)</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>16.5 s, 266 s (493 m)</td>
+<td>8.2 s, 204 s (575 m)</td>
+<td>−23% (42.3 km against 63.5)</td>
+<td>8.3 s, 262 s (710 m)</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>16.4 s, 362 s (646 m)</td>
+<td>8.6 s, 273 s (742 m)</td>
+<td>−25% (129.6 km against 194.4)</td>
+<td>7.6 s, 331 s (916 m)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-4-2">4.2 Roundabouts through six mouths</h3>
+<p>A roundabout on a six-way junction is tractable. The six mouths sit
+at R(±e₁, ±e₂, ±e₃). Seen down the (1, 1, 1) diagonal they lie on a
+hexagon, alternately R/√3 above and below the plane across it, and one
+closed curve passes through all six in order:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>c</mi><mo>+</mo><mi>R</mi><msqrt><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow></msqrt><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mo>cos</mo><mi>θ</mi><mspace width="0.167em"></mspace><mi>u</mi><mo>+</mo><mo>sin</mo><mi>θ</mi><mspace width="0.167em"></mspace><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mfrac><mi>R</mi><msqrt><mn>3</mn></msqrt></mfrac><mo>cos</mo><mn>3</mn><mi>θ</mi><mspace width="0.167em"></mspace><mi>w</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+p(\theta) = c + R\sqrt{2/3}\,(\cos\theta\,u + \sin\theta\,v) + \frac{R}{\sqrt 3}\cos 3\theta\,w ,
+</annotation></semantics></math></p>
+<p>with (u, v, w) an orthonormal frame whose w is the diagonal. This
+<em>crown</em> rises and falls three times. Every movement is a merge, a
+stretch of ring and a diverge. Away from its own mouth the ring keeps
+14.1 m from any street’s centre line. A second design, the <em>gap</em>,
+is a flat ring in two axes with the third street straight through its
+hole.</p>
+<h2 id="sec-5">5 · Storage decides</h2>
+<p>Over 120 sampled cities, the fast model ranks the gap rings first at
+a realistic peak in every one (table 2). The micro simulation, on the
+same kind of land, reverses it (table 3).</p>
+<table>
+<caption><strong>Table 2.</strong> The fast model over 120 sampled
+cities, five dice a side, at a realistic peak.</caption>
+<thead>
+<tr class="header">
+<th>design</th>
+<th>commute, mean</th>
+<th>worst 10% of cities</th>
+<th>best in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>six-way, lights</td>
+<td>98 s</td>
+<td>104 s</td>
+<td>0 of 120</td>
+</tr>
+<tr class="even">
+<td>woodpile, lights</td>
+<td>67 s</td>
+<td>72 s</td>
+<td>0 of 120</td>
+</tr>
+<tr class="odd">
+<td>crown roundabouts</td>
+<td>71 s</td>
+<td>75 s</td>
+<td>0 of 120</td>
+</tr>
+<tr class="even">
+<td>gap rings</td>
+<td>61 s</td>
+<td>64 s</td>
+<td>120 of 120</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption><strong>Table 3.</strong> The micro simulation with trips from
+land, four dice a side, at half, one and one and a half times the
+realistic peak. A locking city’s entry is the trips completed an
+hour.</caption>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>design</th>
+<th>centres</th>
+<th>×0.5</th>
+<th>×1</th>
+<th>×1.5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>six-way, lights</td>
+<td>1</td>
+<td>steady, 191 s</td>
+<td>steady, 220 s</td>
+<td>locking: 14,085 of 17,280</td>
+</tr>
+<tr class="even">
+<td>six-way, lights</td>
+<td>4</td>
+<td>steady, 183 s</td>
+<td>steady, 205 s</td>
+<td>steady, 236 s</td>
+</tr>
+<tr class="odd">
+<td>woodpile, lights</td>
+<td>1</td>
+<td>steady, 176 s</td>
+<td>steady, 207 s</td>
+<td>locking: 12,375</td>
+</tr>
+<tr class="even">
+<td>woodpile, lights</td>
+<td>4</td>
+<td>steady, 164 s</td>
+<td>steady, 201 s</td>
+<td>locking: 13,800</td>
+</tr>
+<tr class="odd">
+<td>crown roundabouts</td>
+<td>1</td>
+<td>locking: 5,055 of 5,760</td>
+<td>locking: 5,970</td>
+<td>locking: 3,825</td>
+</tr>
+<tr class="even">
+<td>crown roundabouts</td>
+<td>4</td>
+<td>locking: 5,190</td>
+<td>locking: 7,395</td>
+<td>locking: 5,370</td>
+</tr>
+<tr class="odd">
+<td>gap rings</td>
+<td>1</td>
+<td>locking: 5,325</td>
+<td>locking: 6,600</td>
+<td>locking: 5,895</td>
+</tr>
+<tr class="even">
+<td>gap rings</td>
+<td>4</td>
+<td>steady, 136 s</td>
+<td>locking: 9,420</td>
+<td>locking: 8,160</td>
+</tr>
+</tbody>
+</table>
+<p>Both ring designs lock at the realistic peak, and both designs with
+lights keep up. The cause is storage. The rings take most of each 72 m
+pitch, leaving about 20 m of street between them. A lane holds one car
+per
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mn>0</mn></msub><mo>+</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">s_0 + L</annotation></semantics></math>
+= 6.5 m of standing queue, so</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">storage</mtext><mo>=</mo><msub><mi>n</mi><mtext mathvariant="normal">lanes</mtext></msub><mspace width="0.167em"></mspace><mfrac><mo>ℓ</mo><mrow><msub><mi>s</mi><mn>0</mn></msub><mo>+</mo><mi>L</mi></mrow></mfrac><mo>≈</mo><mn>2</mn><mo>×</mo><mfrac><mrow><mn>20</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">m</mtext></mrow><mrow><mn>6.5</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">m</mtext></mrow></mfrac><mo>≈</mo><mn>6</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">cars each way</mtext><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\text{storage} = n_\text{lanes}\,\frac{\ell}{s_0 + L} \approx 2 \times \frac{20\ \text{m}}{6.5\ \text{m}} \approx 6\ \text{cars each way},
+</annotation></semantics></math></p>
+<p>against about 18 on the grid’s 60 m streets. A queue at one ring
+entry fills its street within seconds and reaches back onto the ring
+behind, whose cars can no longer leave; the jam spreads ring to ring. In
+one monocentric lock-up, 222 cars stood at ring entries and 186 on the
+rings beside an entry. A red light stores its queue on a long street,
+off the junction.</p>
+<p>The test is to lengthen the streets and hold everything else (table
+4).</p>
+<table>
+<caption><strong>Table 4.</strong> Three dice a side, the same demand,
+blocks of 60 m and 120 m (about 20 m and 80 m of street between
+rings).</caption>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>design</th>
+<th>60 m blocks, ×1</th>
+<th>60 m, ×1.5</th>
+<th>120 m blocks, ×1</th>
+<th>120 m, ×1.5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>six-way, lights</td>
+<td>steady, 172 s</td>
+<td>steady, 189 s</td>
+<td>steady, 202 s</td>
+<td>steady, 216 s</td>
+</tr>
+<tr class="even">
+<td>woodpile, lights</td>
+<td>steady, 166 s</td>
+<td>steady, 187 s</td>
+<td>steady, 193 s</td>
+<td>steady, 221 s</td>
+</tr>
+<tr class="odd">
+<td>crown roundabouts</td>
+<td>locking: 3,570 of 4,860</td>
+<td>locking: 1,890 of 7,290</td>
+<td>steady, 127 s</td>
+<td>steady, 162 s</td>
+</tr>
+<tr class="even">
+<td>gap rings</td>
+<td>locking: 4,215</td>
+<td>locking: 3,900</td>
+<td>steady, 133 s</td>
+<td>steady, 137 s</td>
+</tr>
+<tr class="odd">
+<td>gap rings, 4 centres</td>
+<td>steady, 159 s</td>
+<td>locking: 3,780</td>
+<td>steady, 123 s</td>
+<td>steady, 138 s</td>
+</tr>
+</tbody>
+</table>
+<p>With the same demand and the same junctions, the gap rings go from
+locking to the fastest design, a third quicker than lights. A static
+assignment can be trusted only where queues are short against the
+streets that hold them; it lets a link carry flow up to its capacity and
+never lets a queue block the junction behind <span class="citation"
+data-cites="daganzo2007">(<a href="#ref-daganzo2007"
+role="doc-biblioref"><strong>daganzo2007?</strong></a>)</span>.</p>
+<h2 id="sec-6">6 · Patterns on one road budget</h2>
+<p>A city need not be a grid. We build three other patterns as networks
+of straight streets between junction centres (each is in <a
+href="https://ana.mino.mobi/dice/">DICE</a>’s pattern row):</p>
+<ul>
+<li><strong>Kelvin’s foam.</strong> The edges of the truncated octahedra
+that tile space as the body-centred cubic lattice’s Voronoi cells <span
+class="citation" data-cites="kelvin1887">(<a href="#ref-kelvin1887"
+role="doc-biblioref"><strong>kelvin1887?</strong></a>)</span>. Every
+street is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><msqrt><mn>2</mn></msqrt><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">a\sqrt2/4</annotation></semantics></math>
+long and every junction four-way, at 90° or 120°.</li>
+<li><strong>The diamond lattice.</strong> Its bonds,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><msqrt><mn>3</mn></msqrt><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">a\sqrt3/4</annotation></semantics></math>
+long, four-way at the tetrahedral angle.</li>
+<li><strong>Voronoi cells.</strong> Random block centres and their
+cells, optionally relaxed by Lloyd’s method <span class="citation"
+data-cites="lloyd1982">(<a href="#ref-lloyd1982"
+role="doc-biblioref"><strong>lloyd1982?</strong></a>)</span>. Junctions
+closer than a tube’s width plus a car are merged.</li>
+</ul>
+<p>Each street stands back from a junction far enough that the tubes
+meeting there do not overlap: for a tube of side W whose tightest angle
+with another street at that junction is φ,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mo>min</mo><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>1.5</mn><mi>W</mi><mo>,</mo><mspace width="0.222em"></mspace><mo>max</mo><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac displaystyle="false"><mi>W</mi><mn>2</mn></mfrac><mo>,</mo><mspace width="0.222em"></mspace><mfrac><mi>h</mi><mrow><mo>tan</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>φ</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>h</mi><mo>=</mo><mfrac displaystyle="false"><msqrt><mn>2</mn></msqrt><mn>2</mn></mfrac><mi>W</mi><mo>+</mo><mn>0.5</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">m</mtext><mi>.</mi></mrow><annotation encoding="application/x-tex">
+b = \min\!\left(1.5W,\ \max\!\left(\tfrac{W}{2},\ \frac{h}{\tan(\varphi/2)}\right)\right), \qquad h = \tfrac{\sqrt2}{2}W + 0.5\ \text{m}.
+</annotation></semantics></math></p>
+<p>Each pattern is scaled until its streets add up to the grid’s 21.6 km
+in the same 300 m cube, so the comparison spends one road budget four
+ways. With roundabouts (<em>rings</em>), each junction gets a ring
+through its streets’ mouths: the mouths ordered by the shortest tour of
+their directions on the sphere, the ring a smooth closed curve on a
+sphere of radius R through them, R as small as leaves 6 m of ring
+between mouths. Where a street is too short for a car between two rings,
+its two junctions merge into one larger ring, a gyratory. The lit and
+ring cities of a pattern stand on one street plan.</p>
+<table style="width:100%;">
+<caption><strong>Table 5.</strong> The grid and three patterns on one
+road budget, one centre of jobs, with lights and with rings.</caption>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>pattern</th>
+<th>junctions</th>
+<th>median street, lights</th>
+<th>lights, ×1</th>
+<th>median street, rings</th>
+<th>rings, ×0.5</th>
+<th>rings, ×1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>grid, six-way</td>
+<td>125</td>
+<td>60 m</td>
+<td>steady, 220 s</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>grid, woodpile</td>
+<td>125</td>
+<td>60 m</td>
+<td>steady, 207 s</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>diamond</td>
+<td>384</td>
+<td>23 m</td>
+<td>steady, 231 s</td>
+<td>13 m</td>
+<td>steady, 104 s</td>
+<td>locking: 5,955</td>
+</tr>
+<tr class="even">
+<td>Kelvin foam</td>
+<td>324</td>
+<td>20 m</td>
+<td>locking: 7,080</td>
+<td>16 m</td>
+<td>steady, 110 s</td>
+<td>locking: 6,000</td>
+</tr>
+<tr class="odd">
+<td>Voronoi, random</td>
+<td>207</td>
+<td>16 m</td>
+<td>locking: 6,465</td>
+<td>32 m</td>
+<td>steady, 121 s</td>
+<td>locking: 7,305</td>
+</tr>
+<tr class="even">
+<td>Voronoi, relaxed</td>
+<td>230</td>
+<td>14 m</td>
+<td>locking: 5,550</td>
+<td>26 m</td>
+<td>steady, 110 s</td>
+<td>locking: 7,185</td>
+</tr>
+</tbody>
+</table>
+<p>A four-way junction has fewer streets than a six-way one, so spending
+the same road needs more junctions and shorter streets. With lights, the
+patterns whose streets are 14–20 m lock at the peak; the diamond
+lattice’s 23 m is just enough. With rings, trips roughly halve at half
+the peak and every pattern locks at the peak: a ring’s mouths stand back
+from the junction, shortening the streets between rings (diamond, 23 m
+to 13 m). The fast model ranks the Voronoi cities first; junctions
+everywhere make routes short.</p>
+<h2 id="sec-7">7 · A highway one slice up</h2>
+<p>A four-dimensional city has a direction the ground does not use: up.
+A highway layer one slice up is a set of straight tubes along the three
+axes at 25 m/s, each family on a square lattice of a given spacing and
+offset from the others by half a spacing, so that no two lines meet. In
+a three-dimensional layer straight lines pass each other, and the
+highway needs no junctions. Every 100 m along a line, a ramp comes down
+to the nearest street, which is split there by a T.</p>
+<p>The ramp is where the fourth dimension shows. Up is square to the
+street’s whole cross-section, so a ramp arriving along it reaches any
+lane without crossing another. A movement at a ramp junction books only
+the lane it leaves and the lane it joins, and cars meet only where two
+merge into one lane. Built first as an ordinary T, where ramp cars
+crossed lanes, the ramps held 194 stopped cars against 108 everywhere
+else; as merge-only ramps they hold a tenth to a third of the stopped
+cars. Routes then cost time, not distance, or no car would take the
+faster road. Table 6 takes the highway and its ramps out of the same
+21.6 km.</p>
+<table>
+<caption><strong>Table 6.</strong> The realistic peak with a highway
+layer paid for from the ground’s road; one centre / four
+centres.</caption>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ground</th>
+<th>no highway</th>
+<th>highway every 150 m</th>
+<th>every 100 m</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>diamond, lights</td>
+<td>steady 231 s / steady 230 s</td>
+<td>locking: 8,925 / steady 199 s</td>
+<td>locking: 9,615 / steady 198 s</td>
+</tr>
+<tr class="even">
+<td>diamond, rings</td>
+<td>locking: 5,955 / 9,345</td>
+<td>steady 125 s / steady 114 s</td>
+<td>locking: 9,555 / steady 121 s</td>
+</tr>
+<tr class="odd">
+<td>Kelvin, rings</td>
+<td>locking: 6,000 / 7,380</td>
+<td>locking: 9,810 / steady 119 s</td>
+<td>locking: 8,940 / 10,200</td>
+</tr>
+<tr class="even">
+<td>Voronoi random, rings</td>
+<td>locking: 7,305 / 7,500</td>
+<td>locking: 7,605 / 9,255</td>
+<td>locking: 8,535 / 6,930</td>
+</tr>
+</tbody>
+</table>
+<p>On the same road, a sparse highway lets the diamond lattice with
+rings hold the peak at 114–125 s, a little over half the grid’s 205–220
+s. Part of the gain is storage again: less road on the ground lays the
+pattern out larger, with longer streets. The denser highway takes a
+third of the budget and splits twice as many streets; Voronoi still
+locks at its gyratories. This is the structured airspace question <span
+class="citation" data-cites="sunil2015">(<a href="#ref-sunil2015"
+role="doc-biblioref"><strong>sunil2015?</strong></a>)</span> on the
+ground: there, layers buy capacity by removing conflicts; here a layer
+buys it by removing conflicts where they would cost queue room.</p>
+<h2 id="sec-8">8 · What sets capacity</h2>
+<h3 id="sec-8-1">8.1 Capacity and the spacing between junctions</h3>
+<p>We define a city’s <em>capacity</em> as the highest load, as a
+multiple of the realistic peak, that stays steady. It is found by
+bisection in the logarithm of the load between ×0.25 and ×2.5, five
+steps of 10-minute runs, for three land seeds. On 200 sampled routes we
+measure the <em>conflict spacing</em>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>ℓ</mo><mi>c</mi></msub><mo>=</mo><mi>D</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>N</mi><mi>c</mi></msub><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ell_c = D/(N_c + 1)</annotation></semantics></math>,
+the distance driven over the junctions crossed plus one, and the
+<em>detour</em>, the route’s length over the straight line.</p>
+<p>To vary the spacing on a fixed skeleton and road, we <em>bridge</em>
+junctions. At a bridged junction the streets pass through in pairs, most
+nearly opposite first, and meet nothing; with an odd count the last
+three keep a junction. Only who meets whom changes. Junctions of four or
+more streets can be bridged, at random or spread so that no two bridges
+are neighbours while that is possible.</p>
+<table style="width:100%;">
+<caption><strong>Table 7.</strong> Capacity (mean ± standard deviation
+over three seeds; ×0.26 is the floor of the search, at or below ×0.25),
+conflict spacing, junctions crossed a trip and detour, for the cubic
+grid (<em>cube</em>), the diamond lattice and Kelvin’s foam with lights,
+unbridged and with 25% and 50% of their eligible junctions
+bridged.</caption>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>design</th>
+<th>bridged</th>
+<th>capacity</th>
+<th>m per junction</th>
+<th>junctions a trip</th>
+<th>detour</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>cube</td>
+<td>none</td>
+<td>×2.09 ± 0.15</td>
+<td>72 m</td>
+<td>4.1</td>
+<td>1.51</td>
+</tr>
+<tr class="even">
+<td>cube</td>
+<td>25% random</td>
+<td>×1.72 ± 0.07</td>
+<td>79 m</td>
+<td>3.5</td>
+<td>1.60</td>
+</tr>
+<tr class="odd">
+<td>cube</td>
+<td>50% random</td>
+<td>×1.18 ± 0.14</td>
+<td>90 m</td>
+<td>3.5</td>
+<td>1.80</td>
+</tr>
+<tr class="even">
+<td>cube</td>
+<td>50% even</td>
+<td>×1.26 ± 0.00</td>
+<td>93 m</td>
+<td>3.5</td>
+<td>1.79</td>
+</tr>
+<tr class="odd">
+<td>diamond</td>
+<td>none</td>
+<td>×0.86 ± 0.09</td>
+<td>37 m</td>
+<td>6.8</td>
+<td>1.47</td>
+</tr>
+<tr class="even">
+<td>diamond</td>
+<td>25% random</td>
+<td>×0.46 ± 0.11</td>
+<td>43 m</td>
+<td>6.4</td>
+<td>1.65</td>
+</tr>
+<tr class="odd">
+<td>diamond</td>
+<td>50% random</td>
+<td>≤ ×0.26</td>
+<td>54 m</td>
+<td>6.1</td>
+<td>2.09</td>
+</tr>
+<tr class="even">
+<td>diamond</td>
+<td>50% even</td>
+<td>≤ ×0.27</td>
+<td>57 m</td>
+<td>5.9</td>
+<td>2.07</td>
+</tr>
+<tr class="odd">
+<td>Kelvin</td>
+<td>none</td>
+<td>×0.60 ± 0.13</td>
+<td>38 m</td>
+<td>7.3</td>
+<td>1.48</td>
+</tr>
+<tr class="even">
+<td>Kelvin</td>
+<td>25% random</td>
+<td>×0.35 ± 0.10</td>
+<td>43 m</td>
+<td>6.6</td>
+<td>1.59</td>
+</tr>
+<tr class="odd">
+<td>Kelvin</td>
+<td>50% random</td>
+<td>≤ ×0.26</td>
+<td>52 m</td>
+<td>6.5</td>
+<td>1.93</td>
+</tr>
+<tr class="even">
+<td>Kelvin</td>
+<td>50% even</td>
+<td>≤ ×0.26</td>
+<td>53 m</td>
+<td>6.2</td>
+<td>1.87</td>
+</tr>
+</tbody>
+</table>
+<figure id="fig-2">
+<img src="../figures/2.svg"
+alt="Figure 2. Capacity against conflict spacing. Each line runs from no bridges to 25% and 50% of junctions bridged; points are means over three seeds and whiskers their range; log scale. Across designs, wider spacing goes with more capacity. Within each design, bridges widen the spacing and capacity falls." />
+<figcaption aria-hidden="true"><strong>Figure 2.</strong> Capacity
+against conflict spacing. Each line runs from no bridges to 25% and 50%
+of junctions bridged; points are means over three seeds and whiskers
+their range; log scale. Across designs, wider spacing goes with more
+capacity. Within each design, bridges widen the spacing and capacity
+falls.</figcaption>
+</figure>
+<p>Across designs spacing goes with capacity: the cube, at 72 m of route
+per junction, carries ×2.09; the diamond lattice and Kelvin’s foam, at
+37 m and 38 m, carry ×0.86 and ×0.60. Bridges do not buy it. Every
+bridge fraction lowered capacity in every design, by more than the
+spread over seeds (figure <a href="#fig-2">2</a>). Bridging half the
+cube’s junctions widens its spacing from 72 m to 90 m, but routes grow
+12% longer, so a trip still crosses 3.5 junctions against 4.1, and
+capacity falls by 44%: more than the extra distance explains. The turns
+a bridged junction can no longer serve move to the junctions left.
+Placing the bridges evenly made no measurable difference. Pooled over
+all 36 runs, the correlation of log capacity with log spacing is 0.55,
+and 0.92 with detour held fixed; within each design its sign is
+reversed. The pooled coefficient is the across-design effect, a case of
+Simpson’s paradox, and should not be read as the effect of spacing.</p>
+<h3 id="sec-8-2">8.2 Retrofit by need</h3>
+<p>A grown city cannot re-plan its streets <span class="citation"
+data-cites="strano2012">(<a href="#ref-strano2012"
+role="doc-biblioref"><strong>strano2012?</strong></a>)</span>; it fixes
+the junctions that fail. We run each city at 1.15 times its current
+capacity, count the cars queued into each junction, and retrofit the
+worst until 2, then 8, then 24 are done, measuring capacity again after
+each round (bisection in a window of ±80% around the last value, four
+steps). A retrofit is a bridge or a roundabout in place of the lights.
+The control retrofits the same number of junctions drawn at random. Two
+seeds each.</p>
+<table>
+<caption><strong>Table 8.</strong> Capacity after retrofits at the
+worst-queuing junctions and at random ones, two seeds.</caption>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>design, retrofit</th>
+<th>none</th>
+<th>worst 2 / random 2</th>
+<th>worst 8 / random 8</th>
+<th>worst 24 / random 24</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>cube, bridges</td>
+<td>×2.02</td>
+<td>×1.94 / ×1.94</td>
+<td>×1.94 / ×1.87</td>
+<td>×1.56 / ×1.81</td>
+</tr>
+<tr class="even">
+<td>cube, roundabouts</td>
+<td>×2.02</td>
+<td>×1.62 / ×2.34</td>
+<td>×2.17 / ×2.26</td>
+<td>×2.17 / ×2.09</td>
+</tr>
+<tr class="odd">
+<td>diamond, bridges</td>
+<td>×0.82</td>
+<td>×0.96 / ×0.96</td>
+<td>×0.95 / ×0.69</td>
+<td>×0.71 / ×0.67</td>
+</tr>
+<tr class="even">
+<td>diamond, roundabouts</td>
+<td>×0.82</td>
+<td>×0.85 / ×1.10</td>
+<td>×1.02 / ×1.14</td>
+<td>×1.00 / ×1.11</td>
+</tr>
+</tbody>
+</table>
+<p>Bridging the worst junctions is no better than bridging at random,
+and at 24 on the cube it is worse (×1.56 against ×1.81; the seeds do not
+overlap). The junction with the longest queue is where the most traffic
+turns. Roundabouts at the worst junctions do worse than at random at
+every count, and the first two on the cube lower its capacity (×2.02 to
+×1.62): a ring stands each street back by its radius, removing queue
+room exactly where the queue stands.</p>
+<p>The random roundabouts’ apparent gain is not theirs. Any roundabout
+switches on one rule for the whole network: a car granted a movement
+pulls away from where it stands instead of crossing at a steady speed,
+with room to leave projected. With that rule alone and no roundabout,
+the cube carries ×2.41 on both seeds, more than any roundabout
+retrofit.</p>
+<h2 id="sec-9">9 · Discussion</h2>
+<p><strong>What the fourth dimension changes.</strong> Three things in
+this paper exist only on a three-dimensional ground: lanes that cross a
+junction without meeting (section <a href="#sec-2-2">2.2</a>), junctions
+of six streets with their third signal phase (section <a
+href="#sec-4">4</a>), and ramps along up that reach any lane without
+crossing one (section <a href="#sec-7">7</a>). The third phase is the
+three-dimensional city’s whole signal penalty: cut to two phases, its
+wait at a light is our world’s. The storage findings are not
+four-dimensional at all. They are our own world’s macroscopic
+fundamental diagram <span class="citation"
+data-cites="geroliminis2008 daganzo2008">(<a href="#ref-geroliminis2008"
+role="doc-biblioref"><strong>geroliminis2008?</strong></a>; <a
+href="#ref-daganzo2008"
+role="doc-biblioref"><strong>daganzo2008?</strong></a>)</span> met in a
+geometry where the usual intuitions about junction spacing fail, because
+three-dimensional patterns put many more junctions into the same
+road.</p>
+<p><strong>Storage per conflict.</strong> The results are consistent
+with one quantity: the queue room behind each conflict point against the
+queue a conflict builds in one cycle. It explains the rings’ lock-up and
+its cure by longer blocks, the patterns’ failure on one budget, the
+highway’s gain on the ground it leaves, and the roundabout retrofits’
+loss. It does not survive as <em>conflicts per volume</em>: a bridge
+removes a conflict and a choice of turn together, and the choice costs
+more.</p>
+<p><strong>Path dependence.</strong> Real cities are not planned whole
+<span class="citation" data-cites="strano2012">(<a
+href="#ref-strano2012"
+role="doc-biblioref"><strong>strano2012?</strong></a>)</span>, and their
+capacity is not raised by adding road in general <span class="citation"
+data-cites="duranton2011">(<a href="#ref-duranton2011"
+role="doc-biblioref"><strong>duranton2011?</strong></a>)</span>. In
+these cities a grown network cannot retrofit its way to a planned one’s
+capacity by fixing its worst junctions. The one change that helped acts
+at every junction at once, how cars pull away, and is operations rather
+than construction.</p>
+<p><strong>Limits.</strong> The capacity test is a threshold, and a city
+that degrades slowly sits on it: one diamond city delivers 88–98% of
+demand at every load from ×0.27 to ×0.79, and its capacity under the
+pull-away rule came out ×0.26 on one seed and ×1.46 on the other.
+Differences under about 15% between designs should be read as noise
+until capacity is measured as a throughput curve, delivered against
+offered load, which is the macroscopic fundamental diagram itself. Two
+or three seeds per design is few. The city is small (300 m, trips of
+300–400 m), streets wider than 4 × 4 cells do not yet work (cars miss
+their turns), and junctions in the retrofit study were picked in
+batches.</p>
+<h2 id="sec-10">10 · Conclusion</h2>
+<p>A four-dimensional city’s streets are tubes, with four lanes and six
+times our parking in a 12 m street, and lanes on different axes that can
+cross without meeting. Its grid cut to four-way junctions is forced to
+be a woodpile, faster than the six-way grid at every size. On one road
+budget, what decides which designs hold a realistic peak is the queue
+room between junctions, which three-dimensional patterns and roundabouts
+spend first; a static assignment, blind to it, misranks them. Capacity
+follows the spacing between junctions across designs but cannot be
+bought by bridging junctions or by retrofitting the worst of them. A
+highway one slice up, whose ramps only merge, can. Next: capacity as a
+throughput curve, grown cities with many histories, a static model that
+knows storage, and a larger city.</p>
+<h2 id="widgets">Widgets</h2>
+<p>Every model here runs in a browser at <a
+href="https://ana.mino.mobi">ana.mino.mobi</a>:</p>
+<ul>
+<li><a href="https://ana.mino.mobi/dice/"><strong>DICE</strong></a>: the
+city of this paper. Two to ten dice a side, signals or reservations,
+six-way, four-way, crown and gap junctions, the patterns with lights or
+rings, a highway layer, lane cross-sections.</li>
+<li><a href="https://ana.mino.mobi/fly/"><strong>FLY</strong></a> and <a
+href="https://ana.mino.mobi/drive/"><strong>DRIVE</strong></a>: a native
+four-dimensional city on a 3-sphere planet, its plan grown by bid-rent
+and <em>Physarum</em>, with 600 cars on its road lattice; drive one by
+hand.</li>
+<li><a href="https://ana.mino.mobi/drive/ed/"><strong>DRIVERS
+ED</strong></a> and <a
+href="https://ana.mino.mobi/drive/ed/steer/"><strong>STEER</strong></a>:
+the four-dimensional car from the wheel up, the theory behind section <a
+href="#sec-2">2</a> <span class="citation"
+data-cites="ana2026vehicle">(<a href="#ref-ana2026vehicle"
+role="doc-biblioref">ana.mino.mobi 2026</a>)</span>.</li>
+<li><a
+href="https://four.mino.mobi"><strong>four.mino.mobi</strong></a>: the
+world itself, and its first paper, on atoms and the periodic table of
+four dimensions <span class="citation" data-cites="four2026atoms">(<a
+href="#ref-four2026atoms" role="doc-biblioref">Claude, Astra, and minor
+mobius 2026</a>)</span>.</li>
+</ul>
+<h2 id="data">Data and code</h2>
+<p>The simulation is <code>ana/dice/js/</code> (<code>net.js</code> the
+engine, <code>patterns.js</code> the patterns and bridges,
+<code>rings.js</code> the roundabouts, <code>layers.js</code> the
+highway, <code>assign.js</code> the fast model), checked by
+<code>ana/dice/test/dice.selftest.mjs</code> (16 checks, including that
+the general engine reproduces the grid engine to the last digit). Each
+result’s command is in its table’s source,
+<code>ana/papers/p1/data/</code>. The raw runs of section <a
+href="#sec-8">8</a> are <code>capacity.json</code>,
+<code>retrofit.json</code> and <code>accel.json</code>; this paper’s
+numbers are read from them by <code>ana/papers/p1/build.mjs</code>.</p>
+<h2 id="contributions">Author contributions</h2>
+<p>Claude (Anthropic) wrote the code, ran the experiments, analysed them
+and drafted the text. minor mobius (pseudonym) directed the work, posed
+its questions (the roundabouts, the patterns, the layers, bridges and
+the mean free path, path dependence) and judged the results.</p>
+<h2 id="references">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="list">
+<div id="ref-ana2026vehicle" class="csl-entry" role="listitem">
+ana.mino.mobi. 2026. <span>“Theory of the Four-Dimensional Car: Drums,
+Steering, the Twist, and Lanes, Parking and Crossings.”</span> Technical
+note. ana.mino.mobi. <a
+href="https://github.com/minormobius/agent01/blob/claude/epic-mayer-y28tpl/ana/drive/VEHICLE.md">https://github.com/minormobius/agent01/blob/claude/epic-mayer-y28tpl/ana/drive/VEHICLE.md</a>.
+</div>
+<div id="ref-four2026atoms" class="csl-entry" role="listitem">
+Claude, Astra, and minor mobius. 2026. <span>“Choosing a Charge Law for
+Four Dimensions: What 1/r Does to Atoms and the Periodic Table.”</span>
+<em>Four.mino.mobi, Paper 1 (in Preparation)</em>. <a
+href="https://four.mino.mobi/papers/p1/draft/paper.html">https://four.mino.mobi/papers/p1/draft/paper.html</a>.
+</div>
+</div>
+
+</div>
+<div class="p-source">Generated from <code>ana/papers/p1/text/paper.md</code>: every number in it is read by <code>build.mjs</code> from the runs' data, so this text says what the code did. Rendered by pandoc with MathML.</div>
+</article>
+</body>
+</html>

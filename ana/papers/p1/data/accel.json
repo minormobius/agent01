@@ -1,0 +1,77 @@
+{
+ "source": "accel",
+ "runs": [
+  {
+   "d": "diamond",
+   "kind": "accel",
+   "pick": "need",
+   "seed": 1,
+   "eligible": 276,
+   "rounds": [
+    {
+     "count": 0,
+     "capacity": 0.2591582321094245,
+     "perConflict": 37.192425161954496,
+     "detour": 1.4685119046484323,
+     "rings": 0,
+     "bridged": 0
+    }
+   ],
+   "sites": []
+  },
+  {
+   "d": "cube",
+   "kind": "accel",
+   "pick": "need",
+   "seed": 1,
+   "eligible": 125,
+   "rounds": [
+    {
+     "count": 0,
+     "capacity": 2.411654049777998,
+     "perConflict": 72,
+     "detour": 1.4977478388088035,
+     "rings": 0,
+     "bridged": 0
+    }
+   ],
+   "sites": []
+  },
+  {
+   "d": "cube",
+   "kind": "accel",
+   "pick": "need",
+   "seed": 2,
+   "eligible": 125,
+   "rounds": [
+    {
+     "count": 0,
+     "capacity": 2.411654049777998,
+     "perConflict": 72,
+     "detour": 1.4998087436319565,
+     "rings": 0,
+     "bridged": 0
+    }
+   ],
+   "sites": []
+  },
+  {
+   "d": "diamond",
+   "kind": "accel",
+   "pick": "need",
+   "seed": 2,
+   "eligible": 276,
+   "rounds": [
+    {
+     "count": 0,
+     "capacity": 1.4573538367840186,
+     "perConflict": 37.15046617210483,
+     "detour": 1.4789057091792845,
+     "rings": 0,
+     "bridged": 0
+    }
+   ],
+   "sites": []
+  }
+ ]
+}

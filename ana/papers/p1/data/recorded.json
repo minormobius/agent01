@@ -1,0 +1,94 @@
+{
+  "about": "Results recorded from runs of the DICE tools, as the README of ana/dice holds them (each table's command is given). The capacity, retrofit and accel files beside this one are the raw runs of the last three experiments; build.mjs computes their tables. These tables were recorded by hand from the tools' printed output when each run was made, and are transcribed here unchanged.",
+  "values": {
+    "peak": 11520,
+    "road_km": 21.6,
+    "city_m": 300,
+    "block_m": 60,
+    "tube_m": 12,
+    "pitch_m": 3.0,
+    "green_s": 18,
+    "lost_s": 4,
+    "idm_v0": 13.9, "idm_T": 1.2, "idm_s0": 2, "idm_a": 1.5, "idm_b": 2.0, "idm_L": 4.5, "idm_delta": 4,
+    "turn_v": 7,
+    "gap_tc": 5.2, "gap_after": 1.0,
+    "ring_tc": 4.4, "ring_tf": 2.7,
+    "lane_peak": 1635,
+    "standing_2d": "0.9%", "standing_3d": "0.7%",
+    "freeplan_before": "12.6%", "freeplan_after": "5.2%",
+    "webster_third_phase_measured": 2.18, "webster_third_phase_formula": 2.27,
+    "crown_clearance_m": 14.1,
+    "robust_cities": 120,
+    "lock_ring_entries": 222, "lock_on_rings": 186,
+    "ramp_t_stopped": 194, "ramp_t_elsewhere": 108,
+    "highway_v0": 25
+  },
+  "tables": {
+    "fourway": {
+      "command": "node ana/dice/tools/fourway.mjs K (signals, 3 seeds of 20 minutes)",
+      "head": ["dice a side", "six-way: wait at a light, trip", "woodpile: wait, trip", "woodpile trip against six-way (road)", "pass-through: wait, trip"],
+      "rows": [
+        ["3", "16.3 s, 166 s (321 m)", "7.5 s, 141 s (407 m)", "−15% (6.9 km against 10.4)", "10.2 s, 185 s (447 m)"],
+        ["6", "16.5 s, 266 s (493 m)", "8.2 s, 204 s (575 m)", "−23% (42.3 km against 63.5)", "8.3 s, 262 s (710 m)"],
+        ["9", "16.4 s, 362 s (646 m)", "8.6 s, 273 s (742 m)", "−25% (129.6 km against 194.4)", "7.6 s, 331 s (916 m)"]
+      ]
+    },
+    "robust": {
+      "command": "node ana/dice/tools/robust.mjs 5 120 4 (fast model, 5 dice a side, 120 sampled cities, realistic peak 22,500 trips an hour)",
+      "head": ["design", "commute, mean", "worst 10% of cities", "best in"],
+      "rows": [
+        ["six-way, lights", "98 s", "104 s", "0 of 120"],
+        ["woodpile, lights", "67 s", "72 s", "0 of 120"],
+        ["crown roundabouts", "71 s", "75 s", "0 of 120"],
+        ["gap rings", "61 s", "64 s", "120 of 120"]
+      ]
+    },
+    "microland": {
+      "command": "node ana/dice/tools/microland.mjs 4 12 4 (micro simulation, 4 dice a side, 12 simulated minutes, trips from land)",
+      "head": ["design", "centres", "×0.5", "×1", "×1.5"],
+      "rows": [
+        ["six-way, lights", "1", "steady, 191 s", "steady, 220 s", "locking: 14,085 of 17,280"],
+        ["six-way, lights", "4", "steady, 183 s", "steady, 205 s", "steady, 236 s"],
+        ["woodpile, lights", "1", "steady, 176 s", "steady, 207 s", "locking: 12,375"],
+        ["woodpile, lights", "4", "steady, 164 s", "steady, 201 s", "locking: 13,800"],
+        ["crown roundabouts", "1", "locking: 5,055 of 5,760", "locking: 5,970", "locking: 3,825"],
+        ["crown roundabouts", "4", "locking: 5,190", "locking: 7,395", "locking: 5,370"],
+        ["gap rings", "1", "locking: 5,325", "locking: 6,600", "locking: 5,895"],
+        ["gap rings", "4", "steady, 136 s", "locking: 9,420", "locking: 8,160"]
+      ]
+    },
+    "blocks": {
+      "command": "PER_BLOCK=1 node ana/dice/tools/microland.mjs (3 dice a side, the same demand, 4,860 trips an hour at ×1; one centre unless marked)",
+      "head": ["design", "60 m blocks, ×1", "60 m, ×1.5", "120 m blocks, ×1", "120 m, ×1.5"],
+      "rows": [
+        ["six-way, lights", "steady, 172 s", "steady, 189 s", "steady, 202 s", "steady, 216 s"],
+        ["woodpile, lights", "steady, 166 s", "steady, 187 s", "steady, 193 s", "steady, 221 s"],
+        ["crown roundabouts", "locking: 3,570 of 4,860", "locking: 1,890 of 7,290", "steady, 127 s", "steady, 162 s"],
+        ["gap rings", "locking: 4,215", "locking: 3,900", "steady, 133 s", "steady, 137 s"],
+        ["gap rings, 4 centres", "steady, 159 s", "locking: 3,780", "steady, 123 s", "steady, 138 s"]
+      ]
+    },
+    "patterns": {
+      "command": "node ana/dice/tools/patterns.mjs 4 12 4 (each pattern scaled to the grid's 21.6 km; one centre)",
+      "head": ["pattern", "junctions", "median street, lights", "lights, ×1", "median street, rings", "rings, ×0.5", "rings, ×1"],
+      "rows": [
+        ["grid, six-way", "125", "60 m", "steady, 220 s", "—", "—", "—"],
+        ["grid, woodpile", "125", "60 m", "steady, 207 s", "—", "—", "—"],
+        ["diamond", "384", "23 m", "steady, 231 s", "13 m", "steady, 104 s", "locking: 5,955"],
+        ["Kelvin foam", "324", "20 m", "locking: 7,080", "16 m", "steady, 110 s", "locking: 6,000"],
+        ["Voronoi, random", "207", "16 m", "locking: 6,465", "32 m", "steady, 121 s", "locking: 7,305"],
+        ["Voronoi, relaxed", "230", "14 m", "locking: 5,550", "26 m", "steady, 110 s", "locking: 7,185"]
+      ]
+    },
+    "layers": {
+      "command": "BUDGET=1 SPACINGS=150,100 LOADS=1 node ana/dice/tools/layers.mjs 4 12 4 (the highway taken out of the ground's 21.6 km; realistic peak; one centre / four centres)",
+      "head": ["ground", "no highway", "highway every 150 m", "every 100 m"],
+      "rows": [
+        ["diamond, lights", "steady 231 s / steady 230 s", "locking: 8,925 / steady 199 s", "locking: 9,615 / steady 198 s"],
+        ["diamond, rings", "locking: 5,955 / 9,345", "steady 125 s / steady 114 s", "locking: 9,555 / steady 121 s"],
+        ["Kelvin, rings", "locking: 6,000 / 7,380", "locking: 9,810 / steady 119 s", "locking: 8,940 / 10,200"],
+        ["Voronoi random, rings", "locking: 7,305 / 7,500", "locking: 7,605 / 9,255", "locking: 8,535 / 6,930"]
+      ]
+    }
+  }
+}
