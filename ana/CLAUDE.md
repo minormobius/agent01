@@ -241,6 +241,12 @@ One static site: no build, no worker script, no bindings (worker `ana`, assets o
   (capacity by bisection over seeds, against conflict spacing and detour): bridges cost capacity in every design
   (README, *What sets capacity*). Theory in `drive/VEHICLE.md` §9; sizes and the plan for four-way, Kelvin and
   Voronoi cities in [`dice/SCALE.md`](dice/SCALE.md). See [`dice/README.md`](dice/README.md).
+- **PAPERS at `/papers/p1/draft/paper`**: paper 1, *Streets as tubes*, DICE's results as an article (linked from the
+  landing's Papers card). `text/paper.md` holds `{{tokens}}`; `build.mjs` fills them from `data/*.json` (the capacity,
+  retrofit and accel runs; tables recorded from the README's runs) into `draft/paper.md` and draws `figures/2.svg`
+  (`--check` to verify); `page.mjs` renders `draft/paper.html` (pandoc + citeproc on `references.json`; entries whose
+  status is not read/index are flagged); `pdf.cjs` prints `draft/paper.pdf` and `og.png`. How each reference was
+  checked: `REFERENCES.md`. Figure 1 is a DICE capture. Change a number in the data, never in the draft.
 - **MAP TOOLS at `/maptools/`** (a library, no page): `js/maptools.js` (no DOM: orbit camera about a pivot with
   glides, rays and picking, section planes and slabs, the cut polygon, path stats) and `js/boxes.js` (WebGL2
   instanced boxes, cut by the section in the shader and capped by painting the inside of the back faces). Shared by

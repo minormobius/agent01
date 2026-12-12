@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="fda5c0d11156c46ea90239c43593ab3dd19c50a32d19b916a2418b84ee255fc5" />
+<meta name="source-sha256" content="dea5556614dadb82eb3d0d9ae2cfa50a97647f0d4ae1eac54be5e6e09b5d588d" />
 <title>Streets as tubes: traffic and capacity in cities on the three-dimensional ground of a four-dimensional world</title>
 <meta name="description" content="Traffic in cities whose ground is three-dimensional: streets as tubes, junctions of six streets, the woodpile, roundabouts, Kelvin, diamond and Voronoi patterns on one road budget, a highway one slice up, and what sets capacity." />
 <meta property="og:type" content="article" />
@@ -64,86 +64,93 @@ that only merge, lets the diamond lattice with roundabouts hold the peak
 on the same road. We know of no earlier study of traffic in a
 four-dimensional city.</p>
 <h2 id="sec-1">1 · Introduction</h2>
-<p>Since <span class="citation" data-cites="ehrenfest1917">(<a
-href="#ref-ehrenfest1917"
-role="doc-biblioref"><strong>ehrenfest1917?</strong></a>)</span> asked
+<p>Since <span class="citation" data-cites="ehrenfest1917">Ehrenfest (<a
+href="#ref-ehrenfest1917" role="doc-biblioref">1918</a>)</span> asked
 how the number of dimensions shows in the laws of physics, other
 dimensions have been a way to see which features of the world are forced
-and which are chosen. <span class="citation" data-cites="hinton1904">(<a
-href="#ref-hinton1904"
-role="doc-biblioref"><strong>hinton1904?</strong></a>)</span> gave the
-fourth direction its two ways, ana and kata. <span class="citation"
-data-cites="dewdney1984">(<a href="#ref-dewdney1984"
-role="doc-biblioref"><strong>dewdney1984?</strong></a>)</span> built the
-engineering of a two-dimensional world, where a pipe cuts the ground in
-two and every road crossing is a collision. This paper goes the other
-way, one dimension up, and asks an engineering question of it: how do
-cars move through a city whose ground is three-dimensional?</p>
+and which are chosen. <span class="citation"
+data-cites="hinton1904">Hinton (<a href="#ref-hinton1904"
+role="doc-biblioref">1904</a>)</span> gave the fourth direction its two
+ways, ana and kata. <span class="citation"
+data-cites="dewdney1984">Dewdney (<a href="#ref-dewdney1984"
+role="doc-biblioref">1984</a>)</span> built the engineering of a
+two-dimensional world, where a pipe cuts the ground in two and every
+road crossing is a collision. This paper goes the other way, one
+dimension up, and asks an engineering question of it: how do cars move
+through a city whose ground is three-dimensional?</p>
 <p>Traffic science gives us the parts. Car following by the Intelligent
 Driver Model <span class="citation" data-cites="treiber2000">(<a
-href="#ref-treiber2000"
-role="doc-biblioref"><strong>treiber2000?</strong></a>)</span>, lane
-changes by MOBIL <span class="citation" data-cites="kesting2007">(<a
-href="#ref-kesting2007"
-role="doc-biblioref"><strong>kesting2007?</strong></a>)</span>,
+href="#ref-treiber2000" role="doc-biblioref">Treiber, Hennecke, and
+Helbing 2000</a>)</span>, lane changes by MOBIL <span class="citation"
+data-cites="kesting2007">(<a href="#ref-kesting2007"
+role="doc-biblioref">Kesting, Treiber, and Helbing 2007</a>)</span>,
 fixed-time signals and Webster’s cycle <span class="citation"
 data-cites="webster1958">(<a href="#ref-webster1958"
-role="doc-biblioref"><strong>webster1958?</strong></a>)</span>,
-junctions without lights run by reservation <span class="citation"
-data-cites="dresner2008">(<a href="#ref-dresner2008"
-role="doc-biblioref"><strong>dresner2008?</strong></a>)</span>,
-roundabout entries by gap acceptance <span class="citation"
-data-cites="siegloch1973 cowan1975 hcm2016">(<a href="#ref-siegloch1973"
-role="doc-biblioref"><strong>siegloch1973?</strong></a>; <a
-href="#ref-cowan1975"
-role="doc-biblioref"><strong>cowan1975?</strong></a>; <a
-href="#ref-hcm2016"
-role="doc-biblioref"><strong>hcm2016?</strong></a>)</span>. Networks
-have their own canon: user equilibrium <span class="citation"
-data-cites="wardrop1952">(<a href="#ref-wardrop1952"
-role="doc-biblioref"><strong>wardrop1952?</strong></a>)</span>, solved
-by successive averages <span class="citation"
-data-cites="sheffi1985">(<a href="#ref-sheffi1985"
-role="doc-biblioref"><strong>sheffi1985?</strong></a>)</span>, with link
-times from the BPR curve <span class="citation" data-cites="bpr1964">(<a
-href="#ref-bpr1964"
-role="doc-biblioref"><strong>bpr1964?</strong></a>)</span> and
-destinations from a gravity model <span class="citation"
-data-cites="wilson1967">(<a href="#ref-wilson1967"
-role="doc-biblioref"><strong>wilson1967?</strong></a>)</span>. And urban
-networks have a macroscopic fundamental diagram <span class="citation"
+role="doc-biblioref">Webster 1958</a>)</span>, junctions without lights
+run by reservation <span class="citation" data-cites="dresner2008">(<a
+href="#ref-dresner2008" role="doc-biblioref">Dresner and Stone
+2008</a>)</span>, roundabout entries by gap acceptance <span
+class="citation" data-cites="siegloch1973 cowan1975 hcm2016">(<a
+href="#ref-siegloch1973" role="doc-biblioref">Siegloch 1973</a>; <a
+href="#ref-cowan1975" role="doc-biblioref">Cowan 1975</a>; <a
+href="#ref-hcm2016" role="doc-biblioref">Transportation Research Board
+2016</a>)</span>. Networks have their own canon: user equilibrium <span
+class="citation" data-cites="wardrop1952">(<a href="#ref-wardrop1952"
+role="doc-biblioref">Wardrop 1952</a>)</span>, solved by successive
+averages <span class="citation" data-cites="sheffi1985">(<a
+href="#ref-sheffi1985" role="doc-biblioref">Sheffi 1985</a>)</span>,
+with link times from the BPR curve <span class="citation"
+data-cites="bpr1964">(<a href="#ref-bpr1964" role="doc-biblioref">U.S.
+Bureau of Public Roads 1964</a>)</span> and destinations from a gravity
+model <span class="citation" data-cites="wilson1967">(<a
+href="#ref-wilson1967" role="doc-biblioref">Wilson 1967</a>)</span>. And
+urban networks have a macroscopic fundamental diagram <span
+class="citation"
 data-cites="godfrey1969 geroliminis2008 daganzo2008">(<a
-href="#ref-godfrey1969"
-role="doc-biblioref"><strong>godfrey1969?</strong></a>; <a
-href="#ref-geroliminis2008"
-role="doc-biblioref"><strong>geroliminis2008?</strong></a>; <a
-href="#ref-daganzo2008"
-role="doc-biblioref"><strong>daganzo2008?</strong></a>)</span>: past a
-critical density, flow falls as queues spill back and block the
-junctions behind them <span class="citation"
-data-cites="daganzo2007">(<a href="#ref-daganzo2007"
-role="doc-biblioref"><strong>daganzo2007?</strong></a>)</span>. Street
+href="#ref-godfrey1969" role="doc-biblioref">Godfrey 1969</a>; <a
+href="#ref-geroliminis2008" role="doc-biblioref">Geroliminis and Daganzo
+2008</a>; <a href="#ref-daganzo2008" role="doc-biblioref">Daganzo and
+Geroliminis 2008</a>)</span>: past a critical density, flow falls as
+queues spill back and block the junctions behind them <span
+class="citation" data-cites="daganzo1995 daganzo1998 daganzo2007">(<a
+href="#ref-daganzo1995" role="doc-biblioref">Daganzo 1995</a>, <a
+href="#ref-daganzo1998" role="doc-biblioref">1998</a>, <a
+href="#ref-daganzo2007" role="doc-biblioref">2007</a>)</span>. Street
 patterns are studied as spatial networks <span class="citation"
 data-cites="barthelemy2011">(<a href="#ref-barthelemy2011"
-role="doc-biblioref"><strong>barthelemy2011?</strong></a>)</span>; how
-they grow <span class="citation"
-data-cites="barthelemy2008 strano2012">(<a href="#ref-barthelemy2008"
-role="doc-biblioref"><strong>barthelemy2008?</strong></a>; <a
-href="#ref-strano2012"
-role="doc-biblioref"><strong>strano2012?</strong></a>)</span>, how
-ordered they are <span class="citation" data-cites="boeing2019">(<a
-href="#ref-boeing2019"
-role="doc-biblioref"><strong>boeing2019?</strong></a>)</span> and how
-far routes wander from straight lines <span class="citation"
-data-cites="giacomin2015">(<a href="#ref-giacomin2015"
-role="doc-biblioref"><strong>giacomin2015?</strong></a>)</span>.</p>
-<p>None of this has been taken into a four-dimensional city. The nearest
-work is on dense traffic in three-dimensional airspace, where structured
-layers of flight are compared with unstructured free flight <span
-class="citation" data-cites="sunil2015">(<a href="#ref-sunil2015"
-role="doc-biblioref"><strong>sunil2015?</strong></a>)</span>. That
-question returns here as the highway layer (section <a
-href="#sec-7">7</a>). We know of no study of road traffic in four
+role="doc-biblioref">Barthélemy 2011</a>)</span>; how they grow <span
+class="citation" data-cites="barthelemy2008 strano2012">(<a
+href="#ref-barthelemy2008" role="doc-biblioref">Barthélemy and Flammini
+2008</a>; <a href="#ref-strano2012" role="doc-biblioref">Strano et al.
+2012</a>)</span>, how ordered they are <span class="citation"
+data-cites="boeing2019">(<a href="#ref-boeing2019"
+role="doc-biblioref">Boeing 2019</a>)</span> and how far routes wander
+from straight lines <span class="citation" data-cites="giacomin2015">(<a
+href="#ref-giacomin2015" role="doc-biblioref">Giacomin and Levinson
+2015</a>)</span>.</p>
+<p>None of this has been taken into a four-dimensional city. Lattice
+traffic has been raised a dimension as a cellular automaton: the
+Biham–Middleton–Levine model, cars hopping east and north on a square
+grid and jamming past a critical density <span class="citation"
+data-cites="biham1992 angel2005">(<a href="#ref-biham1992"
+role="doc-biblioref">Biham, Middleton, and Levine 1992</a>; <a
+href="#ref-angel2005" role="doc-biblioref">Angel, Holroyd, and Martin
+2005</a>)</span>, has been run on a cubic lattice, where an intermediate
+phase appears <span class="citation" data-cites="chau1999 wan1998">(<a
+href="#ref-chau1999" role="doc-biblioref">Chau and Wan 1999</a>; <a
+href="#ref-wan1998" role="doc-biblioref">Wan 1998</a>)</span>. Those are
+lattice gases, with no streets, junctions, signals or trips. The nearest
+work with traffic moving freely in three dimensions is on airspace,
+where structured layers of flight are compared with unstructured free
+flight <span class="citation" data-cites="sunil2015 sunil2017">(<a
+href="#ref-sunil2015" role="doc-biblioref">Sunil et al. 2015</a>, <a
+href="#ref-sunil2017" role="doc-biblioref">2017</a>)</span> and conflict
+counts are modelled from traffic density and geometry <span
+class="citation" data-cites="sunil2018">(<a href="#ref-sunil2018"
+role="doc-biblioref">Sunil et al. 2018</a>)</span>. That question
+returns here as the highway layer (section <a href="#sec-7">7</a>), and
+the conflict count as the spacing that sets capacity (section <a
+href="#sec-8">8</a>). We know of no study of road traffic in four
 spatial dimensions, nor of cities whose blocks fill a three-dimensional
 lattice.</p>
 <p>The world is that of <a
@@ -260,7 +267,8 @@ state.</figcaption>
 <p><strong>Car following and lane changes.</strong> Every car follows
 the Intelligent Driver Model <span class="citation"
 data-cites="treiber2000">(<a href="#ref-treiber2000"
-role="doc-biblioref"><strong>treiber2000?</strong></a>)</span>,</p>
+role="doc-biblioref">Treiber, Hennecke, and Helbing
+2000</a>)</span>,</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>v</mi><mo accent="true">̇</mo></mover><mo>=</mo><mi>a</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>v</mi><msub><mi>v</mi><mn>0</mn></msub></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>δ</mi></msup><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msup><mi>s</mi><mo>*</mo></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>Δ</mi><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>s</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>s</mi><mo>*</mo></msup><mo>=</mo><msub><mi>s</mi><mn>0</mn></msub><mo>+</mo><mi>v</mi><mi>T</mi><mo>+</mo><mfrac><mrow><mi>v</mi><mspace width="0.167em"></mspace><mi>Δ</mi><mi>v</mi></mrow><mrow><mn>2</mn><msqrt><mrow><mi>a</mi><mi>b</mi></mrow></msqrt></mrow></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">
 \dot v = a\left[1-\left(\frac{v}{v_0}\right)^{\delta}-\left(\frac{s^*(v,\Delta v)}{s}\right)^{2}\right],
 \qquad s^* = s_0 + vT + \frac{v\,\Delta v}{2\sqrt{ab}},
@@ -272,8 +280,9 @@ role="doc-biblioref"><strong>treiber2000?</strong></a>)</span>,</p>
 = 2 m, a = 1.5 m/s², b = 2 m/s², δ = 4 and cars 4.5 m long; a turning
 car slows to 7 m/s. Lane changes pass MOBIL’s safety test <span
 class="citation" data-cites="kesting2007">(<a href="#ref-kesting2007"
-role="doc-biblioref"><strong>kesting2007?</strong></a>)</span>. On a
-ring road the model carries its equilibrium flow to 0.00%, and a lane
+role="doc-biblioref">Kesting, Treiber, and Helbing 2007</a>)</span>.
+Started at equilibrium on a ring road at gaps of 4–80 m, the simulation
+carries the model’s equilibrium flow to better than 0.01%, and a lane
 peaks near 1,635 cars an hour.</p>
 <p><strong>Junctions.</strong> A movement through a junction is a curve
 (a Hermite curve from the arriving lane to the leaving one), and the car
@@ -286,13 +295,13 @@ green and 4 s lost. Webster’s cycle,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>0</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1.5</mn><mi>L</mi><mo>+</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C_0 = (1.5L + 5)/(1 - Y)</annotation></semantics></math>
 with L the lost time and Y the summed flow ratios <span class="citation"
 data-cites="webster1958">(<a href="#ref-webster1958"
-role="doc-biblioref"><strong>webster1958?</strong></a>)</span>, is
-available, and the measured wait at low flow matches Webster’s uniform
-delay to 3%; the runs below use the fixed times.</li>
+role="doc-biblioref">Webster 1958</a>)</span>, is available, and the
+measured wait at low flow matches Webster’s uniform delay to 3%; the
+runs below use the fixed times.</li>
 <li><em>Reservations.</em> Each car books the cubes its path sweeps, for
 the times it will be in them, and waits if refused <span
 class="citation" data-cites="dresner2008">(<a href="#ref-dresner2008"
-role="doc-biblioref"><strong>dresner2008?</strong></a>)</span>.</li>
+role="doc-biblioref">Dresner and Stone 2008</a>)</span>.</li>
 <li><em>Roundabouts.</em> A car entering takes a gap: a window of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>c</mi></msub><annotation encoding="application/x-tex">t_c</annotation></semantics></math>
 = 5.2 s clear all round it. On a single-lane ring the simulation’s
@@ -303,10 +312,8 @@ are
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>f</mi></msub><annotation encoding="application/x-tex">t_f</annotation></semantics></math>
 = 2.7 s, and its entry capacity matches Cowan’s M3 model <span
 class="citation" data-cites="siegloch1973 cowan1975">(<a
-href="#ref-siegloch1973"
-role="doc-biblioref"><strong>siegloch1973?</strong></a>; <a
-href="#ref-cowan1975"
-role="doc-biblioref"><strong>cowan1975?</strong></a>)</span>.</li>
+href="#ref-siegloch1973" role="doc-biblioref">Siegloch 1973</a>; <a
+href="#ref-cowan1975" role="doc-biblioref">Cowan 1975</a>)</span>.</li>
 </ul>
 <p><strong>Routes, parking and trips.</strong> Routes are shortest by
 distance with the fewest turns and no U-turns, from one table per
@@ -326,17 +333,15 @@ cities we also use the planner’s static model: the doubly constrained
 gravity model
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>∝</mo><msub><mi>P</mi><mi>i</mi></msub><msub><mi>A</mi><mi>j</mi></msub><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>c</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi>/</mi><mn>120</mn><mspace width="0.167em"></mspace><mtext mathvariant="normal">s</mtext></mrow></msup></mrow><annotation encoding="application/x-tex">T_{ij} \propto P_i A_j e^{-c_{ij}/120\,\text{s}}</annotation></semantics></math>
 <span class="citation" data-cites="wilson1967">(<a
-href="#ref-wilson1967"
-role="doc-biblioref"><strong>wilson1967?</strong></a>)</span>, link
-times from the BPR curve
+href="#ref-wilson1967" role="doc-biblioref">Wilson 1967</a>)</span>,
+link times from the BPR curve
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><msub><mi>t</mi><mn>0</mn></msub><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>+</mo><mn>0.15</mn><mspace width="0.167em"></mspace><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mi>/</mi><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>4</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">t = t_0\,[1 + 0.15\,(q/c)^4]</annotation></semantics></math>
 at 1,800 cars an hour a lane <span class="citation"
-data-cites="bpr1964">(<a href="#ref-bpr1964"
-role="doc-biblioref"><strong>bpr1964?</strong></a>)</span>, the HCM
-delay at signals and at roundabout entries <span class="citation"
-data-cites="hcm2016">(<a href="#ref-hcm2016"
-role="doc-biblioref"><strong>hcm2016?</strong></a>)</span>, with entry
-capacity
+data-cites="bpr1964">(<a href="#ref-bpr1964" role="doc-biblioref">U.S.
+Bureau of Public Roads 1964</a>)</span>, the HCM delay at signals and at
+roundabout entries <span class="citation" data-cites="hcm2016">(<a
+href="#ref-hcm2016" role="doc-biblioref">Transportation Research Board
+2016</a>)</span>, with entry capacity
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3600</mn><mi>/</mi><msub><mi>t</mi><mi>f</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>q</mi><mi>c</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mi>c</mi></msub><mo>−</mo><msub><mi>t</mi><mi>f</mi></msub><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>3600</mn></mrow></msup></mrow><annotation encoding="application/x-tex">c = (3600/t_f)\,e^{-q_c (t_c - t_f/2)/3600}</annotation></semantics></math>
 from the simulation’s own
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>c</mi></msub><annotation encoding="application/x-tex">t_c</annotation></semantics></math>
@@ -344,15 +349,12 @@ and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>f</mi></msub><annotation encoding="application/x-tex">t_f</annotation></semantics></math>,
 and Wardrop’s user equilibrium by successive averages <span
 class="citation" data-cites="wardrop1952 sheffi1985">(<a
-href="#ref-wardrop1952"
-role="doc-biblioref"><strong>wardrop1952?</strong></a>; <a
-href="#ref-sheffi1985"
-role="doc-biblioref"><strong>sheffi1985?</strong></a>)</span>, the
+href="#ref-wardrop1952" role="doc-biblioref">Wardrop 1952</a>; <a
+href="#ref-sheffi1985" role="doc-biblioref">Sheffi 1985</a>)</span>, the
 gravity model recomputed at every iteration. It reproduces Braess’s
 paradox <span class="citation" data-cites="braess1968">(<a
-href="#ref-braess1968"
-role="doc-biblioref"><strong>braess1968?</strong></a>)</span> in the
-selftest. It has no queues that take up room.</p>
+href="#ref-braess1968" role="doc-biblioref">Braess 1968</a>)</span> in
+the selftest. It has no queues that take up room.</p>
 <h2 id="sec-4">4 · Junctions</h2>
 <h3 id="sec-4-1">4.1 Four-way junctions force a woodpile</h3>
 <p>A six-way junction needs three signal phases where a four-way one
@@ -373,8 +375,8 @@ third axis is never axed. ∎ The selftest confirms it by brute force on a
 4 × 4 × 4 torus: all 45 consistent choices are woodpiles.</p>
 <p>The woodpile is the stacked-log lattice of photonic crystals <span
 class="citation" data-cites="ho1994">(<a href="#ref-ho1994"
-role="doc-biblioref"><strong>ho1994?</strong></a>)</span>. It keeps two
-thirds of the road. Table 1 compares it with the six-way grid.</p>
+role="doc-biblioref">Ho et al. 1994</a>)</span>. It keeps two thirds of
+the road. Table 1 compares it with the six-way grid.</p>
 <table>
 <caption><strong>Table 1.</strong> The six-way grid against the
 woodpile, signals, three seeds of 20 minutes. The woodpile’s wait at a
@@ -640,7 +642,7 @@ assignment can be trusted only where queues are short against the
 streets that hold them; it lets a link carry flow up to its capacity and
 never lets a queue block the junction behind <span class="citation"
 data-cites="daganzo2007">(<a href="#ref-daganzo2007"
-role="doc-biblioref"><strong>daganzo2007?</strong></a>)</span>.</p>
+role="doc-biblioref">Daganzo 2007</a>)</span>.</p>
 <h2 id="sec-6">6 · Patterns on one road budget</h2>
 <p>A city need not be a grid. We build three other patterns as networks
 of straight streets between junction centres (each is in <a
@@ -649,8 +651,7 @@ href="https://ana.mino.mobi/dice/">DICE</a>’s pattern row):</p>
 <li><strong>Kelvin’s foam.</strong> The edges of the truncated octahedra
 that tile space as the body-centred cubic lattice’s Voronoi cells <span
 class="citation" data-cites="kelvin1887">(<a href="#ref-kelvin1887"
-role="doc-biblioref"><strong>kelvin1887?</strong></a>)</span>. Every
-street is
+role="doc-biblioref">Thomson 1887</a>)</span>. Every street is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><msqrt><mn>2</mn></msqrt><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">a\sqrt2/4</annotation></semantics></math>
 long and every junction four-way, at 90° or 120°.</li>
 <li><strong>The diamond lattice.</strong> Its bonds,
@@ -659,8 +660,8 @@ long, four-way at the tetrahedral angle.</li>
 <li><strong>Voronoi cells.</strong> Random block centres and their
 cells, optionally relaxed by Lloyd’s method <span class="citation"
 data-cites="lloyd1982">(<a href="#ref-lloyd1982"
-role="doc-biblioref"><strong>lloyd1982?</strong></a>)</span>. Junctions
-closer than a tube’s width plus a car are merged.</li>
+role="doc-biblioref">Lloyd 1982</a>)</span>. Junctions closer than a
+tube’s width plus a car are merged.</li>
 </ul>
 <p>Each street stands back from a junction far enough that the tubes
 meeting there do not overlap: for a tube of side W whose tightest angle
@@ -835,9 +836,9 @@ pattern out larger, with longer streets. The denser highway takes a
 third of the budget and splits twice as many streets; Voronoi still
 locks at its gyratories. This is the structured airspace question <span
 class="citation" data-cites="sunil2015">(<a href="#ref-sunil2015"
-role="doc-biblioref"><strong>sunil2015?</strong></a>)</span> on the
-ground: there, layers buy capacity by removing conflicts; here a layer
-buys it by removing conflicts where they would cost queue room.</p>
+role="doc-biblioref">Sunil et al. 2015</a>)</span> on the ground: there,
+layers buy capacity by removing conflicts; here a layer buys it by
+removing conflicts where they would cost queue room.</p>
 <h2 id="sec-8">8 · What sets capacity</h2>
 <h3 id="sec-8-1">8.1 Capacity and the spacing between junctions</h3>
 <p>We define a city’s <em>capacity</em> as the highest load, as a
@@ -1005,14 +1006,18 @@ Simpson’s paradox, and should not be read as the effect of spacing.</p>
 <h3 id="sec-8-2">8.2 Retrofit by need</h3>
 <p>A grown city cannot re-plan its streets <span class="citation"
 data-cites="strano2012">(<a href="#ref-strano2012"
-role="doc-biblioref"><strong>strano2012?</strong></a>)</span>; it fixes
-the junctions that fail. We run each city at 1.15 times its current
+role="doc-biblioref">Strano et al. 2012</a>)</span>; it fixes the
+junctions that fail. We run each city at 1.15 times its current
 capacity, count the cars queued into each junction, and retrofit the
 worst until 2, then 8, then 24 are done, measuring capacity again after
 each round (bisection in a window of ±80% around the last value, four
 steps). A retrofit is a bridge or a roundabout in place of the lights.
 The control retrofits the same number of junctions drawn at random. Two
-seeds each.</p>
+seeds each. Targeted against random is the comparison made for added
+road capacity in real cities <span class="citation"
+data-cites="wang2014">(<a href="#ref-wang2014" role="doc-biblioref">Wang
+et al. 2014</a>)</span>, where capacity added to targeted road clusters
+beat the same amount added to random clusters.</p>
 <table>
 <caption><strong>Table 8.</strong> Capacity after retrofits at the
 worst-queuing junctions and at random ones, two seeds.</caption>
@@ -1088,12 +1093,11 @@ wait at a light is our world’s. The storage findings are not
 four-dimensional at all. They are our own world’s macroscopic
 fundamental diagram <span class="citation"
 data-cites="geroliminis2008 daganzo2008">(<a href="#ref-geroliminis2008"
-role="doc-biblioref"><strong>geroliminis2008?</strong></a>; <a
-href="#ref-daganzo2008"
-role="doc-biblioref"><strong>daganzo2008?</strong></a>)</span> met in a
-geometry where the usual intuitions about junction spacing fail, because
-three-dimensional patterns put many more junctions into the same
-road.</p>
+role="doc-biblioref">Geroliminis and Daganzo 2008</a>; <a
+href="#ref-daganzo2008" role="doc-biblioref">Daganzo and Geroliminis
+2008</a>)</span> met in a geometry where the usual intuitions about
+junction spacing fail, because three-dimensional patterns put many more
+junctions into the same road.</p>
 <p><strong>Storage per conflict.</strong> The results are consistent
 with one quantity: the queue room behind each conflict point against the
 queue a conflict builds in one cycle. It explains the rings’ lock-up and
@@ -1104,15 +1108,14 @@ removes a conflict and a choice of turn together, and the choice costs
 more.</p>
 <p><strong>Path dependence.</strong> Real cities are not planned whole
 <span class="citation" data-cites="strano2012">(<a
-href="#ref-strano2012"
-role="doc-biblioref"><strong>strano2012?</strong></a>)</span>, and their
-capacity is not raised by adding road in general <span class="citation"
-data-cites="duranton2011">(<a href="#ref-duranton2011"
-role="doc-biblioref"><strong>duranton2011?</strong></a>)</span>. In
-these cities a grown network cannot retrofit its way to a planned one’s
-capacity by fixing its worst junctions. The one change that helped acts
-at every junction at once, how cars pull away, and is operations rather
-than construction.</p>
+href="#ref-strano2012" role="doc-biblioref">Strano et al.
+2012</a>)</span>, and their capacity is not raised by adding road in
+general <span class="citation" data-cites="duranton2011">(<a
+href="#ref-duranton2011" role="doc-biblioref">Duranton and Turner
+2011</a>)</span>. In these cities a grown network cannot retrofit its
+way to a planned one’s capacity by fixing its worst junctions. The one
+change that helped acts at every junction at once, how cars pull away,
+and is operations rather than construction.</p>
 <p><strong>Limits.</strong> The capacity test is a threshold, and a city
 that degrades slowly sits on it: one diamond city delivers 88–98% of
 demand at every load from ×0.27 to ×0.79, and its capacity under the
@@ -1190,11 +1193,239 @@ Steering, the Twist, and Lanes, Parking and Crossings.”</span> Technical
 note. ana.mino.mobi. <a
 href="https://github.com/minormobius/agent01/blob/claude/epic-mayer-y28tpl/ana/drive/VEHICLE.md">https://github.com/minormobius/agent01/blob/claude/epic-mayer-y28tpl/ana/drive/VEHICLE.md</a>.
 </div>
+<div id="ref-angel2005" class="csl-entry" role="listitem">
+Angel, Omer, Alexander Holroyd, and James Martin. 2005. <span>“The
+Jammed Phase of the Biham-Middleton-Levine Traffic Model.”</span>
+<em>Electronic Communications in Probability</em> 10 (January): 167–78.
+<a
+href="https://doi.org/10.1214/ecp.v10-1148">https://doi.org/10.1214/ecp.v10-1148</a>.
+</div>
+<div id="ref-barthelemy2011" class="csl-entry" role="listitem">
+Barthélemy, Marc. 2011. <span>“Spatial Networks.”</span> <em>Physics
+Reports</em> 499 (1-3): 1–101. <a
+href="https://doi.org/10.1016/j.physrep.2010.11.002">https://doi.org/10.1016/j.physrep.2010.11.002</a>.
+</div>
+<div id="ref-barthelemy2008" class="csl-entry" role="listitem">
+Barthélemy, Marc, and Alessandro Flammini. 2008. <span>“Modeling Urban
+Street Patterns.”</span> <em>Physical Review Letters</em> 100 (13). <a
+href="https://doi.org/10.1103/physrevlett.100.138702">https://doi.org/10.1103/physrevlett.100.138702</a>.
+</div>
+<div id="ref-biham1992" class="csl-entry" role="listitem">
+Biham, Ofer, A. Alan Middleton, and Dov Levine. 1992.
+<span>“Self-Organization and a Dynamical Transition in Traffic-Flow
+Models.”</span> <em>Physical Review A</em> 46 (10): R6124–27. <a
+href="https://doi.org/10.1103/physreva.46.r6124">https://doi.org/10.1103/physreva.46.r6124</a>.
+</div>
+<div id="ref-boeing2019" class="csl-entry" role="listitem">
+Boeing, Geoff. 2019. <span>“Urban Spatial Order: Street Network
+Orientation, Configuration, and Entropy.”</span> <em>Applied Network
+Science</em> 4 (1). <a
+href="https://doi.org/10.1007/s41109-019-0189-1">https://doi.org/10.1007/s41109-019-0189-1</a>.
+</div>
+<div id="ref-braess1968" class="csl-entry" role="listitem">
+Braess, D. 1968. <span>“Über ein Paradoxon aus der
+Verkehrsplanung.”</span> <em>Unternehmensforschung</em> 12 (1): 258–68.
+<a
+href="https://doi.org/10.1007/bf01918335">https://doi.org/10.1007/bf01918335</a>.
+</div>
+<div id="ref-chau1999" class="csl-entry" role="listitem">
+Chau, H. F., and K. Y. Wan. 1999. <span>“Phase Diagram of the
+Biham-Middleton-Levine Traffic Model in Three Dimensions.”</span>
+<em>Physical Review E</em> 60 (5): 5301–4. <a
+href="https://doi.org/10.1103/physreve.60.5301">https://doi.org/10.1103/physreve.60.5301</a>.
+</div>
 <div id="ref-four2026atoms" class="csl-entry" role="listitem">
 Claude, Astra, and minor mobius. 2026. <span>“Choosing a Charge Law for
 Four Dimensions: What 1/r Does to Atoms and the Periodic Table.”</span>
 <em>Four.mino.mobi, Paper 1 (in Preparation)</em>. <a
 href="https://four.mino.mobi/papers/p1/draft/paper.html">https://four.mino.mobi/papers/p1/draft/paper.html</a>.
+</div>
+<div id="ref-cowan1975" class="csl-entry" role="listitem">
+Cowan, Richard J. 1975. <span>“Useful Headway Models.”</span>
+<em>Transportation Research</em> 9 (6): 371–75. <a
+href="https://doi.org/10.1016/0041-1647(75)90008-8">https://doi.org/10.1016/0041-1647(75)90008-8</a>.
+</div>
+<div id="ref-daganzo1995" class="csl-entry" role="listitem">
+Daganzo, Carlos F. 1995. <span>“The Cell Transmission Model, Part II:
+Network Traffic.”</span> <em>Transportation Research Part B:
+Methodological</em> 29 (2): 79–93. <a
+href="https://doi.org/10.1016/0191-2615(94)00022-r">https://doi.org/10.1016/0191-2615(94)00022-r</a>.
+</div>
+<div id="ref-daganzo1998" class="csl-entry" role="listitem">
+———. 1998. <span>“Queue Spillovers in Transportation Networks with a
+Route Choice.”</span> <em>Transportation Science</em> 32 (1): 3–11. <a
+href="https://doi.org/10.1287/trsc.32.1.3">https://doi.org/10.1287/trsc.32.1.3</a>.
+</div>
+<div id="ref-daganzo2007" class="csl-entry" role="listitem">
+———. 2007. <span>“Urban Gridlock: Macroscopic Modeling and Mitigation
+Approaches.”</span> <em>Transportation Research Part B:
+Methodological</em> 41 (1): 49–62. <a
+href="https://doi.org/10.1016/j.trb.2006.03.001">https://doi.org/10.1016/j.trb.2006.03.001</a>.
+</div>
+<div id="ref-daganzo2008" class="csl-entry" role="listitem">
+Daganzo, Carlos F., and Nikolas Geroliminis. 2008. <span>“An Analytical
+Approximation for the Macroscopic Fundamental Diagram of Urban
+Traffic.”</span> <em>Transportation Research Part B: Methodological</em>
+42 (9): 771–81. <a
+href="https://doi.org/10.1016/j.trb.2008.06.008">https://doi.org/10.1016/j.trb.2008.06.008</a>.
+</div>
+<div id="ref-dewdney1984" class="csl-entry" role="listitem">
+Dewdney, A. K. 1984. <em>The Planiverse: Computer Contact with a
+Two-Dimensional World</em>. New York: Poseidon Press. <a
+href="https://openlibrary.org/books/OL3182126M">https://openlibrary.org/books/OL3182126M</a>.
+</div>
+<div id="ref-dresner2008" class="csl-entry" role="listitem">
+Dresner, K., and P. Stone. 2008. <span>“A Multiagent Approach to
+Autonomous Intersection Management.”</span> <em>Journal of Artificial
+Intelligence Research</em> 31 (March): 591–656. <a
+href="https://doi.org/10.1613/jair.2502">https://doi.org/10.1613/jair.2502</a>.
+</div>
+<div id="ref-duranton2011" class="csl-entry" role="listitem">
+Duranton, Gilles, and Matthew A Turner. 2011. <span>“The Fundamental Law
+of Road Congestion: Evidence from US Cities.”</span> <em>American
+Economic Review</em> 101 (6): 2616–52. <a
+href="https://doi.org/10.1257/aer.101.6.2616">https://doi.org/10.1257/aer.101.6.2616</a>.
+</div>
+<div id="ref-ehrenfest1917" class="csl-entry" role="listitem">
+Ehrenfest, P. 1918. <span>“In What Way Does It Become Manifest in the
+Fundamental Laws of Physics That Space Has Three Dimensions?”</span>
+<em>Proceedings of the Koninklijke Akademie van Wetenschappen Te
+Amsterdam</em> 20: 200–209. <a
+href="https://dwc.knaw.nl/DL/publications/PU00012213.pdf">https://dwc.knaw.nl/DL/publications/PU00012213.pdf</a>.
+</div>
+<div id="ref-geroliminis2008" class="csl-entry" role="listitem">
+Geroliminis, Nikolas, and Carlos F. Daganzo. 2008. <span>“Existence of
+Urban-Scale Macroscopic Fundamental Diagrams: Some Experimental
+Findings.”</span> <em>Transportation Research Part B:
+Methodological</em> 42 (9): 759–70. <a
+href="https://doi.org/10.1016/j.trb.2008.02.002">https://doi.org/10.1016/j.trb.2008.02.002</a>.
+</div>
+<div id="ref-giacomin2015" class="csl-entry" role="listitem">
+Giacomin, David J, and David M Levinson. 2015. <span>“Road Network
+Circuity in Metropolitan Areas.”</span> <em>Environment and Planning B:
+Planning and Design</em> 42 (6): 1040–53. <a
+href="https://doi.org/10.1068/b130131p">https://doi.org/10.1068/b130131p</a>.
+</div>
+<div id="ref-godfrey1969" class="csl-entry" role="listitem">
+Godfrey, J. W. 1969. <span>“The Mechanism of a Road Network.”</span>
+<em>Traffic Engineering and Control</em> 11: 323–27. <a
+href="https://trid.trb.org/View/117139">https://trid.trb.org/View/117139</a>.
+</div>
+<div id="ref-hinton1904" class="csl-entry" role="listitem">
+Hinton, C. Howard. 1904. <em>The Fourth Dimension</em>. London: Swan
+Sonnenschein. <a
+href="https://archive.org/details/fourthdimensio00hint">https://archive.org/details/fourthdimensio00hint</a>.
+</div>
+<div id="ref-ho1994" class="csl-entry" role="listitem">
+Ho, K.M., C.T. Chan, C.M. Soukoulis, R. Biswas, and M. Sigalas. 1994.
+<span>“Photonic Band Gaps in Three Dimensions: New Layer-by-Layer
+Periodic Structures.”</span> <em>Solid State Communications</em> 89 (5):
+413–16. <a
+href="https://doi.org/10.1016/0038-1098(94)90202-x">https://doi.org/10.1016/0038-1098(94)90202-x</a>.
+</div>
+<div id="ref-kesting2007" class="csl-entry" role="listitem">
+Kesting, Arne, Martin Treiber, and Dirk Helbing. 2007. <span>“General
+Lane-Changing Model MOBIL for Car-Following Models.”</span>
+<em>Transportation Research Record: Journal of the Transportation
+Research Board</em> 1999 (1): 86–94. <a
+href="https://doi.org/10.3141/1999-10">https://doi.org/10.3141/1999-10</a>.
+</div>
+<div id="ref-lloyd1982" class="csl-entry" role="listitem">
+Lloyd, S. P. 1982. <span>“Least Squares Quantization in PCM.”</span>
+<em>IEEE Transactions on Information Theory</em> 28 (2): 129–37. <a
+href="https://doi.org/10.1109/tit.1982.1056489">https://doi.org/10.1109/tit.1982.1056489</a>.
+</div>
+<div id="ref-sheffi1985" class="csl-entry" role="listitem">
+Sheffi, Yosef. 1985. <em>Urban Transportation Networks: Equilibrium
+Analysis with Mathematical Programming Methods</em>. Englewood Cliffs,
+NJ: Prentice-Hall. <a
+href="https://web.mit.edu/sheffi/www/urbanTransportation.html">https://web.mit.edu/sheffi/www/urbanTransportation.html</a>.
+</div>
+<div id="ref-siegloch1973" class="csl-entry" role="listitem">
+Siegloch, W. 1973. <span>“Die Leistungsermittlung an Knotenpunkten ohne
+Lichtsignalsteuerung.”</span> 154. Forschungsberichte Straßenbau und
+Straßenverkehrstechnik. Bonn.
+ <em class="unchecked">(Not yet checked against the source.)</em></div>
+<div id="ref-strano2012" class="csl-entry" role="listitem">
+Strano, Emanuele, Vincenzo Nicosia, Vito Latora, Sergio Porta, and Marc
+Barthélemy. 2012. <span>“Elementary Processes Governing the Evolution of
+Road Networks.”</span> <em>Scientific Reports</em> 2 (1). <a
+href="https://doi.org/10.1038/srep00296">https://doi.org/10.1038/srep00296</a>.
+</div>
+<div id="ref-sunil2018" class="csl-entry" role="listitem">
+Sunil, Emmanuel, Joost Ellerbroek, Jacco M. Hoekstra, and Jerom Maas.
+2018. <span>“Three-Dimensional Conflict Count Models for Unstructured
+and Layered Airspace Designs.”</span> <em>Transportation Research Part
+C: Emerging Technologies</em> 95 (October): 295–319. <a
+href="https://doi.org/10.1016/j.trc.2018.05.031">https://doi.org/10.1016/j.trc.2018.05.031</a>.
+</div>
+<div id="ref-sunil2017" class="csl-entry" role="listitem">
+Sunil, Emmanuel, Joost Ellerbroek, Jacco Hoekstra, Andrija
+Vidosavljevic, Michael Arntzen, Frank Bussink, and Dennis Nieuwenhuisen.
+2017. <span>“Analysis of Airspace Structure and Capacity for
+Decentralized Separation Using Fast-Time Simulations.”</span>
+<em>Journal of Guidance, Control, and Dynamics</em> 40 (1): 38–51. <a
+href="https://doi.org/10.2514/1.g000528">https://doi.org/10.2514/1.g000528</a>.
+</div>
+<div id="ref-sunil2015" class="csl-entry" role="listitem">
+Sunil, Emmanuel, Jacco Hoekstra, Joost Ellerbroek, Frank Bussink, Dennis
+Nieuwenhuisen, Andrija Vidosavljevic, and Stefan Kern. 2015.
+<span>“Metropolis: Relating Airspace Structure and Capacity for Extreme
+Traffic Densities.”</span> In <em>Eleventh USA/Europe Air Traffic
+Management Research and Development Seminar (ATM2015)</em>. <a
+href="https://resolver.tudelft.nl/uuid:1019a338-5f69-409a-a06c-6c8346cd343e">https://resolver.tudelft.nl/uuid:1019a338-5f69-409a-a06c-6c8346cd343e</a>.
+</div>
+<div id="ref-kelvin1887" class="csl-entry" role="listitem">
+Thomson, William. 1887. <span>“On the Division of Space with Minimum
+Partitional Area.”</span> <em>The London, Edinburgh, and Dublin
+Philosophical Magazine and Journal of Science</em> 24 (151): 503–14. <a
+href="https://doi.org/10.1080/14786448708628135">https://doi.org/10.1080/14786448708628135</a>.
+</div>
+<div id="ref-hcm2016" class="csl-entry" role="listitem">
+Transportation Research Board. 2016. <em>Highway Capacity Manual</em>.
+6th ed. Washington, DC: National Academies Press. <a
+href="https://doi.org/10.17226/24798">https://doi.org/10.17226/24798</a>.
+</div>
+<div id="ref-treiber2000" class="csl-entry" role="listitem">
+Treiber, Martin, Ansgar Hennecke, and Dirk Helbing. 2000.
+<span>“Congested Traffic States in Empirical Observations and
+Microscopic Simulations.”</span> <em>Physical Review E</em> 62 (2):
+1805–24. <a
+href="https://doi.org/10.1103/physreve.62.1805">https://doi.org/10.1103/physreve.62.1805</a>.
+</div>
+<div id="ref-bpr1964" class="csl-entry" role="listitem">
+U.S. Bureau of Public Roads. 1964. <span>“Traffic Assignment Manual for
+Application with a Large, High Speed Computer.”</span> Washington, DC:
+U.S. Department of Commerce, Bureau of Public Roads, Office of Planning,
+Urban Planning Division. <a
+href="https://catalog.hathitrust.org/Record/000968330">https://catalog.hathitrust.org/Record/000968330</a>.
+</div>
+<div id="ref-wan1998" class="csl-entry" role="listitem">
+Wan, Kin-yung. 1998. <span>“Biham-Middleton-Levine Traffic Model in
+Different Spatial Dimensions.”</span> MPhil thesis, The University of
+Hong Kong. <a
+href="https://doi.org/10.5353/th_b3122183">https://doi.org/10.5353/th_b3122183</a>.
+</div>
+<div id="ref-wang2014" class="csl-entry" role="listitem">
+Wang, Junjie, Dong Wei, Kun He, Hang Gong, and Pu Wang. 2014.
+<span>“Encapsulating Urban Traffic Rhythms into Road Networks.”</span>
+<em>Scientific Reports</em> 4 (1). <a
+href="https://doi.org/10.1038/srep04141">https://doi.org/10.1038/srep04141</a>.
+</div>
+<div id="ref-wardrop1952" class="csl-entry" role="listitem">
+Wardrop, J. G. 1952. <span>“Some Theoretical Aspects of Road Traffic
+Research.”</span> <em>Proceedings of the Institution of Civil
+Engineers</em> 1 (3): 325–62. <a
+href="https://doi.org/10.1680/ipeds.1952.11259">https://doi.org/10.1680/ipeds.1952.11259</a>.
+</div>
+<div id="ref-webster1958" class="csl-entry" role="listitem">
+Webster, F. V. 1958. <span>“Traffic Signal Settings.”</span> 39. Road
+Research Technical Paper. London: Her Majesty’s Stationery Office.
+ <em class="unchecked">(Not yet checked against the source.)</em></div>
+<div id="ref-wilson1967" class="csl-entry" role="listitem">
+Wilson, A. G. 1967. <span>“A Statistical Theory of Spatial Distribution
+Models.”</span> <em>Transportation Research</em> 1 (3): 253–69. <a
+href="https://doi.org/10.1016/0041-1647(67)90035-4">https://doi.org/10.1016/0041-1647(67)90035-4</a>.
 </div>
 </div>
 

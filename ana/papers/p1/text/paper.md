@@ -43,13 +43,18 @@ reservation [@dresner2008], roundabout entries by gap acceptance [@siegloch1973;
 their own canon: user equilibrium [@wardrop1952], solved by successive averages [@sheffi1985], with link times from
 the BPR curve [@bpr1964] and destinations from a gravity model [@wilson1967]. And urban networks have a
 macroscopic fundamental diagram [@godfrey1969; @geroliminis2008; @daganzo2008]: past a critical density, flow falls as
-queues spill back and block the junctions behind them [@daganzo2007]. Street patterns are studied as spatial
+queues spill back and block the junctions behind them [@daganzo1995; @daganzo1998; @daganzo2007]. Street patterns are studied as spatial
 networks [@barthelemy2011]; how they grow [@barthelemy2008; @strano2012], how ordered they are [@boeing2019] and how
 far routes wander from straight lines [@giacomin2015].
 
-None of this has been taken into a four-dimensional city. The nearest work is on dense traffic in three-dimensional
-airspace, where structured layers of flight are compared with unstructured free flight [@sunil2015]. That question
-returns here as the highway layer (section [7](#sec-7)). We know of no study of road traffic in four spatial
+None of this has been taken into a four-dimensional city. Lattice traffic has been raised a dimension as a
+cellular automaton: the Biham–Middleton–Levine model, cars hopping east and north on a square grid and jamming
+past a critical density [@biham1992; @angel2005], has been run on a cubic lattice, where an intermediate phase
+appears [@chau1999; @wan1998]. Those are lattice gases, with no streets, junctions, signals or trips. The nearest
+work with traffic moving freely in three dimensions is on airspace, where structured layers of flight are compared
+with unstructured free flight [@sunil2015; @sunil2017] and conflict counts are modelled from traffic density and
+geometry [@sunil2018]. That question returns here as the highway layer (section [7](#sec-7)), and the conflict
+count as the spacing that sets capacity (section [8](#sec-8)). We know of no study of road traffic in four spatial
 dimensions, nor of cities whose blocks fill a three-dimensional lattice.
 
 The world is that of [four.mino.mobi](https://four.mino.mobi), whose cars stand on four contacts not in a plane and
@@ -352,7 +357,9 @@ A grown city cannot re-plan its streets [@strano2012]; it fixes the junctions th
 times its current capacity, count the cars queued into each junction, and retrofit the worst until 2, then 8, then 24
 are done, measuring capacity again after each round (bisection in a window of ±80% around the last value, four steps).
 A retrofit is a bridge or a roundabout in place of the lights. The control retrofits the same number of junctions
-drawn at random. Two seeds each.
+drawn at random. Two seeds each. Targeted against random is the comparison made for added road capacity in real
+cities [@wang2014], where capacity added to targeted road clusters beat the same amount
+added to random clusters.
 
 {{table:retrofit}}
 

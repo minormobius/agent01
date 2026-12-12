@@ -1,4 +1,1339 @@
 [
- {"id": "ana2026vehicle", "type": "report", "title": "Theory of the four-dimensional car: drums, steering, the twist, and lanes, parking and crossings", "author": [{"literal": "ana.mino.mobi"}], "issued": {"date-parts": [[2026]]}, "publisher": "ana.mino.mobi", "genre": "Technical note", "URL": "https://github.com/minormobius/agent01/blob/claude/epic-mayer-y28tpl/ana/drive/VEHICLE.md", "status": "read"},
- {"id": "four2026atoms", "type": "article", "title": "Choosing a charge law for four dimensions: what 1/r does to atoms and the periodic table", "author": [{"literal": "Claude"}, {"literal": "Astra"}, {"literal": "minor mobius"}], "issued": {"date-parts": [[2026]]}, "container-title": "four.mino.mobi, paper 1 (in preparation)", "URL": "https://four.mino.mobi/papers/p1/draft/paper.html", "status": "read"}
+ {
+  "id": "treiber2000",
+  "type": "article-journal",
+  "title": "Congested traffic states in empirical observations and microscopic simulations",
+  "author": [
+   {
+    "family": "Treiber",
+    "given": "Martin"
+   },
+   {
+    "family": "Hennecke",
+    "given": "Ansgar"
+   },
+   {
+    "family": "Helbing",
+    "given": "Dirk"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2000,
+     8
+    ]
+   ]
+  },
+  "container-title": "Physical Review E",
+  "volume": "62",
+  "issue": "2",
+  "page": "1805–1824",
+  "publisher": "American Physical Society (APS)",
+  "DOI": "10.1103/physreve.62.1805",
+  "URL": "https://doi.org/10.1103/physreve.62.1805",
+  "status": "index"
+ },
+ {
+  "id": "kesting2007",
+  "type": "article-journal",
+  "title": "General Lane-Changing Model MOBIL for Car-Following Models",
+  "author": [
+   {
+    "family": "Kesting",
+    "given": "Arne"
+   },
+   {
+    "family": "Treiber",
+    "given": "Martin"
+   },
+   {
+    "family": "Helbing",
+    "given": "Dirk"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2007,
+     1
+    ]
+   ]
+  },
+  "container-title": "Transportation Research Record: Journal of the Transportation Research Board",
+  "volume": "1999",
+  "issue": "1",
+  "page": "86–94",
+  "publisher": "SAGE Publications",
+  "DOI": "10.3141/1999-10",
+  "URL": "https://doi.org/10.3141/1999-10",
+  "status": "index"
+ },
+ {
+  "id": "webster1958",
+  "type": "report",
+  "title": "Traffic signal settings",
+  "author": [
+   {
+    "family": "Webster",
+    "given": "F. V."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1958
+    ]
+   ]
+  },
+  "collection-title": "Road Research Technical Paper",
+  "number": "39",
+  "publisher": "Her Majesty's Stationery Office",
+  "publisher-place": "London",
+  "status": "unverified"
+ },
+ {
+  "id": "dresner2008",
+  "type": "article-journal",
+  "title": "A Multiagent Approach to Autonomous Intersection Management",
+  "author": [
+   {
+    "family": "Dresner",
+    "given": "K."
+   },
+   {
+    "family": "Stone",
+    "given": "P."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2008,
+     3
+    ]
+   ]
+  },
+  "container-title": "Journal of Artificial Intelligence Research",
+  "volume": "31",
+  "page": "591–656",
+  "publisher": "AI Access Foundation",
+  "DOI": "10.1613/jair.2502",
+  "URL": "https://doi.org/10.1613/jair.2502",
+  "status": "index"
+ },
+ {
+  "id": "cowan1975",
+  "type": "article-journal",
+  "title": "Useful headway models",
+  "author": [
+   {
+    "family": "Cowan",
+    "given": "Richard J."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1975,
+     12
+    ]
+   ]
+  },
+  "container-title": "Transportation Research",
+  "volume": "9",
+  "issue": "6",
+  "page": "371–375",
+  "publisher": "Elsevier BV",
+  "DOI": "10.1016/0041-1647(75)90008-8",
+  "URL": "https://doi.org/10.1016/0041-1647(75)90008-8",
+  "status": "index"
+ },
+ {
+  "id": "siegloch1973",
+  "type": "report",
+  "title": "Die Leistungsermittlung an Knotenpunkten ohne Lichtsignalsteuerung",
+  "author": [
+   {
+    "family": "Siegloch",
+    "given": "W."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1973
+    ]
+   ]
+  },
+  "collection-title": "Forschungsberichte Straßenbau und Straßenverkehrstechnik",
+  "number": "154",
+  "publisher-place": "Bonn",
+  "language": "de",
+  "status": "unverified"
+ },
+ {
+  "id": "hcm2016",
+  "type": "book",
+  "title": "Highway Capacity Manual",
+  "author": [
+   {
+    "literal": "Transportation Research Board"
+   }
+  ],
+  "edition": "6",
+  "issued": {
+   "date-parts": [
+    [
+     2016
+    ]
+   ]
+  },
+  "publisher": "National Academies Press",
+  "publisher-place": "Washington, DC",
+  "ISBN": "9780309460194",
+  "DOI": "10.17226/24798",
+  "URL": "https://doi.org/10.17226/24798",
+  "status": "index"
+ },
+ {
+  "id": "bpr1964",
+  "type": "report",
+  "title": "Traffic assignment manual for application with a large, high speed computer",
+  "author": [
+   {
+    "literal": "U.S. Bureau of Public Roads"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1964,
+     6
+    ]
+   ]
+  },
+  "publisher": "U.S. Department of Commerce, Bureau of Public Roads, Office of Planning, Urban Planning Division",
+  "publisher-place": "Washington, DC",
+  "URL": "https://catalog.hathitrust.org/Record/000968330",
+  "status": "index"
+ },
+ {
+  "id": "wardrop1952",
+  "type": "article-journal",
+  "title": "Some theoretical aspects of road traffic research",
+  "author": [
+   {
+    "family": "Wardrop",
+    "given": "J. G."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1952,
+     5
+    ]
+   ]
+  },
+  "container-title": "Proceedings of the Institution of Civil Engineers",
+  "volume": "1",
+  "issue": "3",
+  "page": "325–362",
+  "publisher": "Emerald",
+  "DOI": "10.1680/ipeds.1952.11259",
+  "URL": "https://doi.org/10.1680/ipeds.1952.11259",
+  "part": "Road paper",
+  "status": "index"
+ },
+ {
+  "id": "sheffi1985",
+  "type": "book",
+  "title": "Urban transportation networks: Equilibrium analysis with mathematical programming methods",
+  "author": [
+   {
+    "family": "Sheffi",
+    "given": "Yosef"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1985
+    ]
+   ]
+  },
+  "publisher": "Prentice-Hall",
+  "publisher-place": "Englewood Cliffs, NJ",
+  "ISBN": "0139397299",
+  "number-of-pages": "399",
+  "URL": "https://web.mit.edu/sheffi/www/urbanTransportation.html",
+  "status": "index"
+ },
+ {
+  "id": "wilson1967",
+  "type": "article-journal",
+  "title": "A statistical theory of spatial distribution models",
+  "author": [
+   {
+    "family": "Wilson",
+    "given": "A. G."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1967,
+     11
+    ]
+   ]
+  },
+  "container-title": "Transportation Research",
+  "volume": "1",
+  "issue": "3",
+  "page": "253–269",
+  "publisher": "Elsevier BV",
+  "DOI": "10.1016/0041-1647(67)90035-4",
+  "URL": "https://doi.org/10.1016/0041-1647(67)90035-4",
+  "status": "index"
+ },
+ {
+  "id": "braess1968",
+  "type": "article-journal",
+  "title": "Über ein Paradoxon aus der Verkehrsplanung",
+  "author": [
+   {
+    "family": "Braess",
+    "given": "D."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1968,
+     12
+    ]
+   ]
+  },
+  "container-title": "Unternehmensforschung",
+  "volume": "12",
+  "issue": "1",
+  "page": "258–268",
+  "publisher": "Springer Science and Business Media LLC",
+  "DOI": "10.1007/bf01918335",
+  "URL": "https://doi.org/10.1007/bf01918335",
+  "language": "de",
+  "status": "index"
+ },
+ {
+  "id": "godfrey1969",
+  "type": "article-journal",
+  "title": "The mechanism of a road network",
+  "author": [
+   {
+    "family": "Godfrey",
+    "given": "J. W."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1969
+    ]
+   ]
+  },
+  "container-title": "Traffic Engineering and Control",
+  "volume": "11",
+  "page": "323–327",
+  "URL": "https://trid.trb.org/View/117139",
+  "status": "index"
+ },
+ {
+  "id": "daganzo2008",
+  "type": "article-journal",
+  "title": "An analytical approximation for the macroscopic fundamental diagram of urban traffic",
+  "author": [
+   {
+    "family": "Daganzo",
+    "given": "Carlos F."
+   },
+   {
+    "family": "Geroliminis",
+    "given": "Nikolas"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2008,
+     11
+    ]
+   ]
+  },
+  "container-title": "Transportation Research Part B: Methodological",
+  "volume": "42",
+  "issue": "9",
+  "page": "771–781",
+  "publisher": "Elsevier BV",
+  "DOI": "10.1016/j.trb.2008.06.008",
+  "URL": "https://doi.org/10.1016/j.trb.2008.06.008",
+  "status": "index"
+ },
+ {
+  "id": "geroliminis2008",
+  "type": "article-journal",
+  "title": "Existence of urban-scale macroscopic fundamental diagrams: Some experimental findings",
+  "author": [
+   {
+    "family": "Geroliminis",
+    "given": "Nikolas"
+   },
+   {
+    "family": "Daganzo",
+    "given": "Carlos F."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2008,
+     11
+    ]
+   ]
+  },
+  "container-title": "Transportation Research Part B: Methodological",
+  "volume": "42",
+  "issue": "9",
+  "page": "759–770",
+  "publisher": "Elsevier BV",
+  "DOI": "10.1016/j.trb.2008.02.002",
+  "URL": "https://doi.org/10.1016/j.trb.2008.02.002",
+  "status": "index"
+ },
+ {
+  "id": "barthelemy2008",
+  "type": "article-journal",
+  "title": "Modeling Urban Street Patterns",
+  "author": [
+   {
+    "family": "Barthélemy",
+    "given": "Marc"
+   },
+   {
+    "family": "Flammini",
+    "given": "Alessandro"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2008,
+     4
+    ]
+   ]
+  },
+  "container-title": "Physical Review Letters",
+  "volume": "100",
+  "issue": "13",
+  "number": "138702",
+  "publisher": "American Physical Society (APS)",
+  "DOI": "10.1103/physrevlett.100.138702",
+  "URL": "https://doi.org/10.1103/physrevlett.100.138702",
+  "status": "index"
+ },
+ {
+  "id": "barthelemy2011",
+  "type": "article-journal",
+  "title": "Spatial networks",
+  "author": [
+   {
+    "family": "Barthélemy",
+    "given": "Marc"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2011,
+     2
+    ]
+   ]
+  },
+  "container-title": "Physics Reports",
+  "volume": "499",
+  "issue": "1-3",
+  "page": "1–101",
+  "publisher": "Elsevier BV",
+  "DOI": "10.1016/j.physrep.2010.11.002",
+  "URL": "https://doi.org/10.1016/j.physrep.2010.11.002",
+  "status": "index"
+ },
+ {
+  "id": "strano2012",
+  "type": "article-journal",
+  "title": "Elementary processes governing the evolution of road networks",
+  "author": [
+   {
+    "family": "Strano",
+    "given": "Emanuele"
+   },
+   {
+    "family": "Nicosia",
+    "given": "Vincenzo"
+   },
+   {
+    "family": "Latora",
+    "given": "Vito"
+   },
+   {
+    "family": "Porta",
+    "given": "Sergio"
+   },
+   {
+    "family": "Barthélemy",
+    "given": "Marc"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2012,
+     3
+    ]
+   ]
+  },
+  "container-title": "Scientific Reports",
+  "volume": "2",
+  "issue": "1",
+  "number": "296",
+  "publisher": "Springer Science and Business Media LLC",
+  "DOI": "10.1038/srep00296",
+  "URL": "https://doi.org/10.1038/srep00296",
+  "status": "index"
+ },
+ {
+  "id": "boeing2019",
+  "type": "article-journal",
+  "title": "Urban spatial order: street network orientation, configuration, and entropy",
+  "author": [
+   {
+    "family": "Boeing",
+    "given": "Geoff"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019,
+     8
+    ]
+   ]
+  },
+  "container-title": "Applied Network Science",
+  "volume": "4",
+  "issue": "1",
+  "number": "67",
+  "publisher": "Springer Science and Business Media LLC",
+  "DOI": "10.1007/s41109-019-0189-1",
+  "URL": "https://doi.org/10.1007/s41109-019-0189-1",
+  "status": "index"
+ },
+ {
+  "id": "giacomin2015",
+  "type": "article-journal",
+  "title": "Road network circuity in metropolitan areas",
+  "author": [
+   {
+    "family": "Giacomin",
+    "given": "David J"
+   },
+   {
+    "family": "Levinson",
+    "given": "David M"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2015,
+     1
+    ]
+   ]
+  },
+  "container-title": "Environment and Planning B: Planning and Design",
+  "volume": "42",
+  "issue": "6",
+  "page": "1040–1053",
+  "publisher": "SAGE Publications",
+  "DOI": "10.1068/b130131p",
+  "URL": "https://doi.org/10.1068/b130131p",
+  "status": "index"
+ },
+ {
+  "id": "kelvin1887",
+  "type": "article-journal",
+  "title": "On the division of space with minimum partitional area",
+  "author": [
+   {
+    "family": "Thomson",
+    "given": "William"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1887,
+     12
+    ]
+   ]
+  },
+  "container-title": "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science",
+  "volume": "24",
+  "issue": "151",
+  "page": "503–514",
+  "publisher": "Informa UK Limited",
+  "DOI": "10.1080/14786448708628135",
+  "URL": "https://doi.org/10.1080/14786448708628135",
+  "status": "index"
+ },
+ {
+  "id": "lloyd1982",
+  "type": "article-journal",
+  "title": "Least squares quantization in PCM",
+  "author": [
+   {
+    "family": "Lloyd",
+    "given": "S. P."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1982,
+     3
+    ]
+   ]
+  },
+  "container-title": "IEEE Transactions on Information Theory",
+  "volume": "28",
+  "issue": "2",
+  "page": "129–137",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "DOI": "10.1109/tit.1982.1056489",
+  "URL": "https://doi.org/10.1109/tit.1982.1056489",
+  "status": "index"
+ },
+ {
+  "id": "wang2008",
+  "type": "article-journal",
+  "title": "Computation of rotation minimizing frames",
+  "author": [
+   {
+    "family": "Wang",
+    "given": "Wenping"
+   },
+   {
+    "family": "Jüttler",
+    "given": "Bert"
+   },
+   {
+    "family": "Zheng",
+    "given": "Dayue"
+   },
+   {
+    "family": "Liu",
+    "given": "Yang"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2008,
+     3
+    ]
+   ]
+  },
+  "container-title": "ACM Transactions on Graphics",
+  "volume": "27",
+  "issue": "1",
+  "page": "2:1–2:18",
+  "number": "2",
+  "publisher": "Association for Computing Machinery (ACM)",
+  "DOI": "10.1145/1330511.1330513",
+  "URL": "https://doi.org/10.1145/1330511.1330513",
+  "status": "index"
+ },
+ {
+  "id": "hinton1904",
+  "type": "book",
+  "title": "The fourth dimension",
+  "author": [
+   {
+    "family": "Hinton",
+    "given": "C. Howard"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1904
+    ]
+   ]
+  },
+  "publisher": "Swan Sonnenschein",
+  "publisher-place": "London",
+  "URL": "https://archive.org/details/fourthdimensio00hint",
+  "status": "read"
+ },
+ {
+  "id": "ho1994",
+  "type": "article-journal",
+  "title": "Photonic band gaps in three dimensions: New layer-by-layer periodic structures",
+  "author": [
+   {
+    "family": "Ho",
+    "given": "K.M."
+   },
+   {
+    "family": "Chan",
+    "given": "C.T."
+   },
+   {
+    "family": "Soukoulis",
+    "given": "C.M."
+   },
+   {
+    "family": "Biswas",
+    "given": "R."
+   },
+   {
+    "family": "Sigalas",
+    "given": "M."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1994,
+     2
+    ]
+   ]
+  },
+  "container-title": "Solid State Communications",
+  "volume": "89",
+  "issue": "5",
+  "page": "413–416",
+  "publisher": "Elsevier BV",
+  "DOI": "10.1016/0038-1098(94)90202-x",
+  "URL": "https://doi.org/10.1016/0038-1098(94)90202-x",
+  "status": "index"
+ },
+ {
+  "id": "sunil2015",
+  "type": "paper-conference",
+  "title": "Metropolis: Relating airspace structure and capacity for extreme traffic densities",
+  "author": [
+   {
+    "family": "Sunil",
+    "given": "Emmanuel"
+   },
+   {
+    "family": "Hoekstra",
+    "given": "Jacco"
+   },
+   {
+    "family": "Ellerbroek",
+    "given": "Joost"
+   },
+   {
+    "family": "Bussink",
+    "given": "Frank"
+   },
+   {
+    "family": "Nieuwenhuisen",
+    "given": "Dennis"
+   },
+   {
+    "family": "Vidosavljevic",
+    "given": "Andrija"
+   },
+   {
+    "family": "Kern",
+    "given": "Stefan"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2015,
+     6
+    ]
+   ]
+  },
+  "container-title": "Eleventh USA/Europe Air Traffic Management Research and Development Seminar (ATM2015)",
+  "event-place": "Lisbon, Portugal",
+  "URL": "https://resolver.tudelft.nl/uuid:1019a338-5f69-409a-a06c-6c8346cd343e",
+  "status": "read"
+ },
+ {
+  "id": "duranton2011",
+  "type": "article-journal",
+  "title": "The Fundamental Law of Road Congestion: Evidence from US Cities",
+  "author": [
+   {
+    "family": "Duranton",
+    "given": "Gilles"
+   },
+   {
+    "family": "Turner",
+    "given": "Matthew A"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2011,
+     10
+    ]
+   ]
+  },
+  "container-title": "American Economic Review",
+  "volume": "101",
+  "issue": "6",
+  "page": "2616–2652",
+  "publisher": "American Economic Association",
+  "DOI": "10.1257/aer.101.6.2616",
+  "URL": "https://doi.org/10.1257/aer.101.6.2616",
+  "status": "index"
+ },
+ {
+  "id": "dewdney1984",
+  "type": "book",
+  "title": "The planiverse: Computer contact with a two-dimensional world",
+  "author": [
+   {
+    "family": "Dewdney",
+    "given": "A. K."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1984
+    ]
+   ]
+  },
+  "publisher": "Poseidon Press",
+  "publisher-place": "New York",
+  "number-of-pages": "267",
+  "ISBN": "0671463632",
+  "URL": "https://openlibrary.org/books/OL3182126M",
+  "status": "index"
+ },
+ {
+  "type": "article-journal",
+  "container-title": "Proceedings of the Koninklijke Akademie van Wetenschappen te Amsterdam",
+  "volume": "20",
+  "page": "200–209",
+  "id": "ehrenfest1917",
+  "title": "In what way does it become manifest in the fundamental laws of physics that space has three dimensions?",
+  "author": [
+   {
+    "given": "P.",
+    "family": "Ehrenfest"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1918
+    ]
+   ]
+  },
+  "URL": "https://dwc.knaw.nl/DL/publications/PU00012213.pdf",
+  "status": "read"
+ },
+ {
+  "id": "chau1999",
+  "type": "article-journal",
+  "title": "Phase diagram of the Biham-Middleton-Levine traffic model in three dimensions",
+  "author": [
+   {
+    "family": "Chau",
+    "given": "H. F."
+   },
+   {
+    "family": "Wan",
+    "given": "K. Y."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1999,
+     11
+    ]
+   ]
+  },
+  "container-title": "Physical Review E",
+  "volume": "60",
+  "issue": "5",
+  "page": "5301–5304",
+  "publisher": "American Physical Society (APS)",
+  "DOI": "10.1103/physreve.60.5301",
+  "URL": "https://doi.org/10.1103/physreve.60.5301",
+  "status": "index"
+ },
+ {
+  "id": "biham1992",
+  "type": "article-journal",
+  "title": "Self-organization and a dynamical transition in traffic-flow models",
+  "author": [
+   {
+    "family": "Biham",
+    "given": "Ofer"
+   },
+   {
+    "family": "Middleton",
+    "given": "A. Alan"
+   },
+   {
+    "family": "Levine",
+    "given": "Dov"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1992,
+     11
+    ]
+   ]
+  },
+  "container-title": "Physical Review A",
+  "volume": "46",
+  "issue": "10",
+  "page": "R6124–R6127",
+  "publisher": "American Physical Society (APS)",
+  "DOI": "10.1103/physreva.46.r6124",
+  "URL": "https://doi.org/10.1103/physreva.46.r6124",
+  "status": "index"
+ },
+ {
+  "id": "angel2005",
+  "type": "article-journal",
+  "title": "The Jammed Phase of the Biham-Middleton-Levine Traffic Model",
+  "author": [
+   {
+    "family": "Angel",
+    "given": "Omer"
+   },
+   {
+    "family": "Holroyd",
+    "given": "Alexander"
+   },
+   {
+    "family": "Martin",
+    "given": "James"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2005,
+     1
+    ]
+   ]
+  },
+  "container-title": "Electronic Communications in Probability",
+  "volume": "10",
+  "page": "167–178",
+  "publisher": "Institute of Mathematical Statistics",
+  "DOI": "10.1214/ecp.v10-1148",
+  "URL": "https://doi.org/10.1214/ecp.v10-1148",
+  "status": "index"
+ },
+ {
+  "id": "wan1998",
+  "type": "thesis",
+  "genre": "MPhil thesis",
+  "issued": {
+   "date-parts": [
+    [
+     1998
+    ]
+   ]
+  },
+  "title": "Biham-Middleton-Levine traffic model in different spatial dimensions",
+  "author": [
+   {
+    "family": "Wan",
+    "given": "Kin-yung"
+   }
+  ],
+  "publisher": "The University of Hong Kong",
+  "DOI": "10.5353/th_b3122183",
+  "URL": "https://doi.org/10.5353/th_b3122183",
+  "status": "index"
+ },
+ {
+  "id": "sunil2017",
+  "type": "article-journal",
+  "title": "Analysis of Airspace Structure and Capacity for Decentralized Separation Using Fast-Time Simulations",
+  "author": [
+   {
+    "family": "Sunil",
+    "given": "Emmanuel"
+   },
+   {
+    "family": "Ellerbroek",
+    "given": "Joost"
+   },
+   {
+    "family": "Hoekstra",
+    "given": "Jacco"
+   },
+   {
+    "family": "Vidosavljevic",
+    "given": "Andrija"
+   },
+   {
+    "family": "Arntzen",
+    "given": "Michael"
+   },
+   {
+    "family": "Bussink",
+    "given": "Frank"
+   },
+   {
+    "family": "Nieuwenhuisen",
+    "given": "Dennis"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017,
+     1
+    ]
+   ]
+  },
+  "container-title": "Journal of Guidance, Control, and Dynamics",
+  "volume": "40",
+  "issue": "1",
+  "page": "38–51",
+  "publisher": "American Institute of Aeronautics and Astronautics (AIAA)",
+  "DOI": "10.2514/1.g000528",
+  "URL": "https://doi.org/10.2514/1.g000528",
+  "status": "index"
+ },
+ {
+  "id": "sunil2018",
+  "type": "article-journal",
+  "title": "Three-dimensional conflict count models for unstructured and layered airspace designs",
+  "author": [
+   {
+    "family": "Sunil",
+    "given": "Emmanuel"
+   },
+   {
+    "family": "Ellerbroek",
+    "given": "Joost"
+   },
+   {
+    "family": "Hoekstra",
+    "given": "Jacco M."
+   },
+   {
+    "family": "Maas",
+    "given": "Jerom"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018,
+     10
+    ]
+   ]
+  },
+  "container-title": "Transportation Research Part C: Emerging Technologies",
+  "volume": "95",
+  "page": "295–319",
+  "publisher": "Elsevier BV",
+  "DOI": "10.1016/j.trc.2018.05.031",
+  "URL": "https://doi.org/10.1016/j.trc.2018.05.031",
+  "status": "index"
+ },
+ {
+  "id": "daganzo2007",
+  "type": "article-journal",
+  "title": "Urban gridlock: Macroscopic modeling and mitigation approaches",
+  "author": [
+   {
+    "family": "Daganzo",
+    "given": "Carlos F."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2007,
+     1
+    ]
+   ]
+  },
+  "container-title": "Transportation Research Part B: Methodological",
+  "volume": "41",
+  "issue": "1",
+  "page": "49–62",
+  "publisher": "Elsevier BV",
+  "DOI": "10.1016/j.trb.2006.03.001",
+  "URL": "https://doi.org/10.1016/j.trb.2006.03.001",
+  "status": "index"
+ },
+ {
+  "id": "daganzo1998",
+  "type": "article-journal",
+  "title": "Queue Spillovers in Transportation Networks with a Route Choice",
+  "author": [
+   {
+    "family": "Daganzo",
+    "given": "Carlos F."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1998,
+     2
+    ]
+   ]
+  },
+  "container-title": "Transportation Science",
+  "volume": "32",
+  "issue": "1",
+  "page": "3–11",
+  "publisher": "Institute for Operations Research and the Management Sciences (INFORMS)",
+  "DOI": "10.1287/trsc.32.1.3",
+  "URL": "https://doi.org/10.1287/trsc.32.1.3",
+  "status": "index"
+ },
+ {
+  "id": "daganzo1995",
+  "type": "article-journal",
+  "title": "The cell transmission model, part II: Network traffic",
+  "author": [
+   {
+    "family": "Daganzo",
+    "given": "Carlos F."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1995,
+     4
+    ]
+   ]
+  },
+  "container-title": "Transportation Research Part B: Methodological",
+  "volume": "29",
+  "issue": "2",
+  "page": "79–93",
+  "publisher": "Elsevier BV",
+  "DOI": "10.1016/0191-2615(94)00022-r",
+  "URL": "https://doi.org/10.1016/0191-2615(94)00022-r",
+  "status": "index"
+ },
+ {
+  "id": "daganzo1995gridlock",
+  "type": "report",
+  "title": "The nature of freeway gridlock and how to prevent it",
+  "author": [
+   {
+    "family": "Daganzo",
+    "given": "Carlos F."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1995
+    ]
+   ]
+  },
+  "publisher": "Institute of Transportation Studies, University of California, Berkeley",
+  "publisher-place": "Berkeley, CA",
+  "URL": "https://trid.trb.org/View/550423",
+  "status": "unverified"
+ },
+ {
+  "id": "wang2014",
+  "type": "article-journal",
+  "title": "Encapsulating Urban Traffic Rhythms into Road Networks",
+  "author": [
+   {
+    "family": "Wang",
+    "given": "Junjie"
+   },
+   {
+    "family": "Wei",
+    "given": "Dong"
+   },
+   {
+    "family": "He",
+    "given": "Kun"
+   },
+   {
+    "family": "Gong",
+    "given": "Hang"
+   },
+   {
+    "family": "Wang",
+    "given": "Pu"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2014,
+     2
+    ]
+   ]
+  },
+  "container-title": "Scientific Reports",
+  "volume": "4",
+  "issue": "1",
+  "number": "4141",
+  "publisher": "Springer Science and Business Media LLC",
+  "DOI": "10.1038/srep04141",
+  "URL": "https://doi.org/10.1038/srep04141",
+  "status": "read"
+ },
+ {
+  "id": "wang2012",
+  "type": "article-journal",
+  "title": "Understanding Road Usage Patterns in Urban Areas",
+  "author": [
+   {
+    "family": "Wang",
+    "given": "Pu"
+   },
+   {
+    "family": "Hunter",
+    "given": "Timothy"
+   },
+   {
+    "family": "Bayen",
+    "given": "Alexandre M."
+   },
+   {
+    "family": "Schechtner",
+    "given": "Katja"
+   },
+   {
+    "family": "González",
+    "given": "Marta C."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2012,
+     12
+    ]
+   ]
+  },
+  "container-title": "Scientific Reports",
+  "volume": "2",
+  "issue": "1",
+  "number": "1001",
+  "publisher": "Springer Science and Business Media LLC",
+  "DOI": "10.1038/srep01001",
+  "URL": "https://doi.org/10.1038/srep01001",
+  "status": "read"
+ },
+ {
+  "id": "sole2016",
+  "type": "article-journal",
+  "title": "A model to identify urban traffic congestion hotspots in complex networks",
+  "author": [
+   {
+    "family": "Solé-Ribalta",
+    "given": "Albert"
+   },
+   {
+    "family": "Gómez",
+    "given": "Sergio"
+   },
+   {
+    "family": "Arenas",
+    "given": "Alex"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2016,
+     10
+    ]
+   ]
+  },
+  "container-title": "Royal Society Open Science",
+  "volume": "3",
+  "issue": "10",
+  "number": "160098",
+  "publisher": "The Royal Society",
+  "DOI": "10.1098/rsos.160098",
+  "URL": "https://doi.org/10.1098/rsos.160098",
+  "status": "index"
+ },
+ {
+  "id": "ana2026vehicle",
+  "type": "report",
+  "title": "Theory of the four-dimensional car: drums, steering, the twist, and lanes, parking and crossings",
+  "author": [
+   {
+    "literal": "ana.mino.mobi"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "publisher": "ana.mino.mobi",
+  "genre": "Technical note",
+  "URL": "https://github.com/minormobius/agent01/blob/claude/epic-mayer-y28tpl/ana/drive/VEHICLE.md",
+  "status": "read"
+ },
+ {
+  "id": "four2026atoms",
+  "type": "article",
+  "title": "Choosing a charge law for four dimensions: what 1/r does to atoms and the periodic table",
+  "author": [
+   {
+    "literal": "Claude"
+   },
+   {
+    "literal": "Astra"
+   },
+   {
+    "literal": "minor mobius"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "container-title": "four.mino.mobi, paper 1 (in preparation)",
+  "URL": "https://four.mino.mobi/papers/p1/draft/paper.html",
+  "status": "read"
+ }
 ]
