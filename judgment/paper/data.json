@@ -1,0 +1,3702 @@
+{
+ "built": "2026-12-12",
+ "window": [
+  "2026-02-16",
+  "2026-11-30"
+ ],
+ "posts": 585,
+ "threads": 223,
+ "weeks": [
+  {
+   "week": "2026-02-16",
+   "finishes": 3,
+   "session span": 2.0,
+   "session span, capped 14d": 2.0,
+   "git span": 1.86,
+   "committing that day": 1.57,
+   "opened in prior 7 days": 3.43
+  },
+  {
+   "week": "2026-02-23",
+   "finishes": 6,
+   "session span": 4.43,
+   "session span, capped 14d": 4.43,
+   "git span": 3.0,
+   "committing that day": 2.43,
+   "opened in prior 7 days": 6.14
+  },
+  {
+   "week": "2026-03-02",
+   "finishes": 4,
+   "session span": 2.57,
+   "session span, capped 14d": 2.57,
+   "git span": 1.29,
+   "committing that day": 1.14,
+   "opened in prior 7 days": 4.71
+  },
+  {
+   "week": "2026-03-09",
+   "finishes": 3,
+   "session span": 7.0,
+   "session span, capped 14d": 6.86,
+   "git span": 4.29,
+   "committing that day": 2.0,
+   "opened in prior 7 days": 5.86
+  },
+  {
+   "week": "2026-03-16",
+   "finishes": 6,
+   "session span": 11.0,
+   "session span, capped 14d": 9.57,
+   "git span": 8.43,
+   "committing that day": 3.14,
+   "opened in prior 7 days": 8.29
+  },
+  {
+   "week": "2026-03-23",
+   "finishes": 6,
+   "session span": 11.71,
+   "session span, capped 14d": 7.14,
+   "git span": 9.71,
+   "committing that day": 3.0,
+   "opened in prior 7 days": 2.86
+  },
+  {
+   "week": "2026-03-30",
+   "finishes": 11,
+   "session span": 11.14,
+   "session span, capped 14d": 3.43,
+   "git span": 8.71,
+   "committing that day": 2.29,
+   "opened in prior 7 days": 4.14
+  },
+  {
+   "week": "2026-04-06",
+   "finishes": 6,
+   "session span": 7.43,
+   "session span, capped 14d": 3.0,
+   "git span": 6.14,
+   "committing that day": 3.57,
+   "opened in prior 7 days": 3.14
+  },
+  {
+   "week": "2026-04-13",
+   "finishes": 7,
+   "session span": 3.14,
+   "session span, capped 14d": 3.14,
+   "git span": 2.0,
+   "committing that day": 0.86,
+   "opened in prior 7 days": 5.71
+  },
+  {
+   "week": "2026-04-20",
+   "finishes": 2,
+   "session span": 1.57,
+   "session span, capped 14d": 1.57,
+   "git span": 0.71,
+   "committing that day": 0.29,
+   "opened in prior 7 days": 3.57
+  },
+  {
+   "week": "2026-04-27",
+   "finishes": 1,
+   "session span": 0.86,
+   "session span, capped 14d": 0.86,
+   "git span": 0.71,
+   "committing that day": 0.71,
+   "opened in prior 7 days": 3.86
+  },
+  {
+   "week": "2026-05-04",
+   "finishes": 6,
+   "session span": 1.86,
+   "session span, capped 14d": 1.86,
+   "git span": 0.0,
+   "committing that day": 0.0,
+   "opened in prior 7 days": 3.43
+  },
+  {
+   "week": "2026-05-11",
+   "finishes": 4,
+   "session span": 3.86,
+   "session span, capped 14d": 3.86,
+   "git span": 0.71,
+   "committing that day": 0.43,
+   "opened in prior 7 days": 5.14
+  },
+  {
+   "week": "2026-05-18",
+   "finishes": 23,
+   "session span": 4.71,
+   "session span, capped 14d": 4.57,
+   "git span": 0.43,
+   "committing that day": 0.29,
+   "opened in prior 7 days": 5.0
+  },
+  {
+   "week": "2026-05-25",
+   "finishes": 36,
+   "session span": 6.14,
+   "session span, capped 14d": 5.71,
+   "git span": 2.43,
+   "committing that day": 2.29,
+   "opened in prior 7 days": 6.29
+  },
+  {
+   "week": "2026-06-01",
+   "finishes": 23,
+   "session span": 4.71,
+   "session span, capped 14d": 4.71,
+   "git span": 2.14,
+   "committing that day": 2.14,
+   "opened in prior 7 days": 10.86
+  },
+  {
+   "week": "2026-06-08",
+   "finishes": 29,
+   "session span": 6.14,
+   "session span, capped 14d": 6.14,
+   "git span": 1.86,
+   "committing that day": 1.86,
+   "opened in prior 7 days": 23.57
+  },
+  {
+   "week": "2026-06-15",
+   "finishes": 5,
+   "session span": 4.43,
+   "session span, capped 14d": 4.43,
+   "git span": 2.86,
+   "committing that day": 2.86,
+   "opened in prior 7 days": 31.43
+  },
+  {
+   "week": "2026-06-22",
+   "finishes": 19,
+   "session span": 3.86,
+   "session span, capped 14d": 3.86,
+   "git span": 3.57,
+   "committing that day": 3.57,
+   "opened in prior 7 days": 17.0
+  },
+  {
+   "week": "2026-06-29",
+   "finishes": 4,
+   "session span": 4.14,
+   "session span, capped 14d": 4.14,
+   "git span": 3.71,
+   "committing that day": 3.71,
+   "opened in prior 7 days": 16.29
+  },
+  {
+   "week": "2026-07-06",
+   "finishes": 3,
+   "session span": 2.0,
+   "session span, capped 14d": 2.0,
+   "git span": 1.71,
+   "committing that day": 1.14,
+   "opened in prior 7 days": 8.71
+  },
+  {
+   "week": "2026-07-13",
+   "finishes": 23,
+   "session span": 3.86,
+   "session span, capped 14d": 3.86,
+   "git span": 3.57,
+   "committing that day": 3.57,
+   "opened in prior 7 days": 12.57
+  },
+  {
+   "week": "2026-07-20",
+   "finishes": 20,
+   "session span": 3.29,
+   "session span, capped 14d": 3.29,
+   "git span": 3.0,
+   "committing that day": 2.86,
+   "opened in prior 7 days": 12.43
+  },
+  {
+   "week": "2026-07-27",
+   "finishes": 13,
+   "session span": 5.29,
+   "session span, capped 14d": 5.29,
+   "git span": 4.0,
+   "committing that day": 3.86,
+   "opened in prior 7 days": 17.71
+  },
+  {
+   "week": "2026-08-03",
+   "finishes": 3,
+   "session span": 4.86,
+   "session span, capped 14d": 4.86,
+   "git span": 1.86,
+   "committing that day": 1.71,
+   "opened in prior 7 days": 11.71
+  },
+  {
+   "week": "2026-08-10",
+   "finishes": 13,
+   "session span": 2.71,
+   "session span, capped 14d": 2.71,
+   "git span": 2.14,
+   "committing that day": 2.14,
+   "opened in prior 7 days": 6.29
+  },
+  {
+   "week": "2026-08-17",
+   "finishes": 12,
+   "session span": 5.0,
+   "session span, capped 14d": 5.0,
+   "git span": 3.71,
+   "committing that day": 3.57,
+   "opened in prior 7 days": 13.86
+  },
+  {
+   "week": "2026-08-24",
+   "finishes": 9,
+   "session span": 1.86,
+   "session span, capped 14d": 1.86,
+   "git span": 1.57,
+   "committing that day": 1.57,
+   "opened in prior 7 days": 9.29
+  },
+  {
+   "week": "2026-08-31",
+   "finishes": 22,
+   "session span": 2.0,
+   "session span, capped 14d": 2.0,
+   "git span": 1.71,
+   "committing that day": 1.71,
+   "opened in prior 7 days": 6.0
+  },
+  {
+   "week": "2026-09-07",
+   "finishes": 9,
+   "session span": 2.57,
+   "session span, capped 14d": 2.57,
+   "git span": 2.29,
+   "committing that day": 1.86,
+   "opened in prior 7 days": 8.29
+  },
+  {
+   "week": "2026-09-14",
+   "finishes": 9,
+   "session span": 5.43,
+   "session span, capped 14d": 5.43,
+   "git span": 4.86,
+   "committing that day": 3.29,
+   "opened in prior 7 days": 6.14
+  },
+  {
+   "week": "2026-09-21",
+   "finishes": 18,
+   "session span": 5.57,
+   "session span, capped 14d": 5.57,
+   "git span": 4.57,
+   "committing that day": 3.57,
+   "opened in prior 7 days": 10.14
+  },
+  {
+   "week": "2026-09-28",
+   "finishes": 12,
+   "session span": 7.86,
+   "session span, capped 14d": 7.43,
+   "git span": 5.71,
+   "committing that day": 3.0,
+   "opened in prior 7 days": 9.86
+  },
+  {
+   "week": "2026-10-05",
+   "finishes": 11,
+   "session span": 6.0,
+   "session span, capped 14d": 4.43,
+   "git span": 4.43,
+   "committing that day": 2.57,
+   "opened in prior 7 days": 5.71
+  },
+  {
+   "week": "2026-10-12",
+   "finishes": 13,
+   "session span": 4.86,
+   "session span, capped 14d": 2.0,
+   "git span": 3.71,
+   "committing that day": 1.57,
+   "opened in prior 7 days": 3.71
+  },
+  {
+   "week": "2026-10-19",
+   "finishes": 15,
+   "session span": 4.43,
+   "session span, capped 14d": 0.71,
+   "git span": 2.0,
+   "committing that day": 1.43,
+   "opened in prior 7 days": 4.86
+  },
+  {
+   "week": "2026-10-26",
+   "finishes": 14,
+   "session span": 4.14,
+   "session span, capped 14d": 1.29,
+   "git span": 1.57,
+   "committing that day": 1.57,
+   "opened in prior 7 days": 2.86
+  },
+  {
+   "week": "2026-11-02",
+   "finishes": 8,
+   "session span": 6.43,
+   "session span, capped 14d": 4.43,
+   "git span": 2.57,
+   "committing that day": 2.57,
+   "opened in prior 7 days": 5.0
+  },
+  {
+   "week": "2026-11-09",
+   "finishes": 23,
+   "session span": 7.43,
+   "session span, capped 14d": 4.71,
+   "git span": 3.43,
+   "committing that day": 2.86,
+   "opened in prior 7 days": 2.0
+  },
+  {
+   "week": "2026-11-16",
+   "finishes": 12,
+   "session span": 9.29,
+   "session span, capped 14d": 3.43,
+   "git span": 5.29,
+   "committing that day": 3.0,
+   "opened in prior 7 days": 1.86
+  },
+  {
+   "week": "2026-11-23",
+   "finishes": 11,
+   "session span": 9.71,
+   "session span, capped 14d": 3.86,
+   "git span": 6.0,
+   "committing that day": 3.57,
+   "opened in prior 7 days": 3.14
+  }
+ ],
+ "joint": {
+  "weekly hump (curvature<0)": {
+   "specs": 150,
+   "share": 0.9733333333333334,
+   "null_share": 0.4666666666666667,
+   "p_share": 0.03,
+   "median": -0.10528041360485893,
+   "p_median": 0.0
+  },
+  "per thread (top tercile of load finishes slower)": {
+   "specs": 150,
+   "share": 0.6266666666666667,
+   "null_share": 0.68,
+   "p_share": 0.71,
+   "median": -0.35880439941886,
+   "p_median": 0.454
+  }
+ },
+ "specs": [
+  {
+   "load": "session span",
+   "fin": "every post",
+   "win": "since last post",
+   "an": "weekly hump",
+   "n": 477,
+   "stat": -0.2273,
+   "p": 0.0
+  },
+  {
+   "load": "session span",
+   "fin": "every post",
+   "win": "since last post",
+   "an": "weekly hump + trend",
+   "n": 477,
+   "stat": -0.1896,
+   "p": 0.0
+  },
+  {
+   "load": "session span",
+   "fin": "every post",
+   "win": "since last post",
+   "an": "per thread, split credit",
+   "n": 477,
+   "stat": -0.4428,
+   "p": 0.492
+  },
+  {
+   "load": "session span",
+   "fin": "every post",
+   "win": "since last post",
+   "an": "per thread, whole credit",
+   "n": 477,
+   "stat": -0.6073,
+   "p": 0.29
+  },
+  {
+   "load": "session span",
+   "fin": "every post",
+   "win": "14 days",
+   "an": "weekly hump",
+   "n": 459,
+   "stat": -0.2674,
+   "p": 0.0
+  },
+  {
+   "load": "session span",
+   "fin": "every post",
+   "win": "14 days",
+   "an": "weekly hump + trend",
+   "n": 459,
+   "stat": -0.2436,
+   "p": 0.0
+  },
+  {
+   "load": "session span",
+   "fin": "every post",
+   "win": "14 days",
+   "an": "per thread, split credit",
+   "n": 459,
+   "stat": -0.3597,
+   "p": 0.632
+  },
+  {
+   "load": "session span",
+   "fin": "every post",
+   "win": "14 days",
+   "an": "per thread, whole credit",
+   "n": 459,
+   "stat": -0.4277,
+   "p": 0.558
+  },
+  {
+   "load": "session span",
+   "fin": "every post",
+   "win": "3 days",
+   "an": "weekly hump",
+   "n": 428,
+   "stat": -0.264,
+   "p": 0.0
+  },
+  {
+   "load": "session span",
+   "fin": "every post",
+   "win": "3 days",
+   "an": "weekly hump + trend",
+   "n": 428,
+   "stat": -0.2354,
+   "p": 0.0
+  },
+  {
+   "load": "session span",
+   "fin": "every post",
+   "win": "3 days",
+   "an": "per thread, split credit",
+   "n": 428,
+   "stat": -0.3433,
+   "p": 0.628
+  },
+  {
+   "load": "session span",
+   "fin": "every post",
+   "win": "3 days",
+   "an": "per thread, whole credit",
+   "n": 428,
+   "stat": -0.3415,
+   "p": 0.636
+  },
+  {
+   "load": "session span",
+   "fin": "top-level posts",
+   "win": "since last post",
+   "an": "weekly hump",
+   "n": 314,
+   "stat": -0.2559,
+   "p": 0.0
+  },
+  {
+   "load": "session span",
+   "fin": "top-level posts",
+   "win": "since last post",
+   "an": "weekly hump + trend",
+   "n": 314,
+   "stat": -0.2316,
+   "p": 0.0
+  },
+  {
+   "load": "session span",
+   "fin": "top-level posts",
+   "win": "since last post",
+   "an": "per thread, split credit",
+   "n": 314,
+   "stat": -0.3193,
+   "p": 0.684
+  },
+  {
+   "load": "session span",
+   "fin": "top-level posts",
+   "win": "since last post",
+   "an": "per thread, whole credit",
+   "n": 314,
+   "stat": -0.4311,
+   "p": 0.566
+  },
+  {
+   "load": "session span",
+   "fin": "top-level posts",
+   "win": "14 days",
+   "an": "weekly hump",
+   "n": 329,
+   "stat": -0.266,
+   "p": 0.0
+  },
+  {
+   "load": "session span",
+   "fin": "top-level posts",
+   "win": "14 days",
+   "an": "weekly hump + trend",
+   "n": 329,
+   "stat": -0.2411,
+   "p": 0.0
+  },
+  {
+   "load": "session span",
+   "fin": "top-level posts",
+   "win": "14 days",
+   "an": "per thread, split credit",
+   "n": 329,
+   "stat": -0.2969,
+   "p": 0.72
+  },
+  {
+   "load": "session span",
+   "fin": "top-level posts",
+   "win": "14 days",
+   "an": "per thread, whole credit",
+   "n": 329,
+   "stat": -0.3506,
+   "p": 0.666
+  },
+  {
+   "load": "session span",
+   "fin": "top-level posts",
+   "win": "3 days",
+   "an": "weekly hump",
+   "n": 326,
+   "stat": -0.2664,
+   "p": 0.0
+  },
+  {
+   "load": "session span",
+   "fin": "top-level posts",
+   "win": "3 days",
+   "an": "weekly hump + trend",
+   "n": 326,
+   "stat": -0.241,
+   "p": 0.0
+  },
+  {
+   "load": "session span",
+   "fin": "top-level posts",
+   "win": "3 days",
+   "an": "per thread, split credit",
+   "n": 326,
+   "stat": -0.3121,
+   "p": 0.696
+  },
+  {
+   "load": "session span",
+   "fin": "top-level posts",
+   "win": "3 days",
+   "an": "per thread, whole credit",
+   "n": 326,
+   "stat": -0.3289,
+   "p": 0.688
+  },
+  {
+   "load": "session span",
+   "fin": "later posts (not launches)",
+   "win": "since last post",
+   "an": "weekly hump",
+   "n": 139,
+   "stat": -0.2079,
+   "p": 0.0
+  },
+  {
+   "load": "session span",
+   "fin": "later posts (not launches)",
+   "win": "since last post",
+   "an": "weekly hump + trend",
+   "n": 139,
+   "stat": -0.1561,
+   "p": 0.076
+  },
+  {
+   "load": "session span",
+   "fin": "later posts (not launches)",
+   "win": "since last post",
+   "an": "per thread, split credit",
+   "n": 139,
+   "stat": -0.814,
+   "p": 0.082
+  },
+  {
+   "load": "session span",
+   "fin": "later posts (not launches)",
+   "win": "since last post",
+   "an": "per thread, whole credit",
+   "n": 139,
+   "stat": -0.8683,
+   "p": 0.056
+  },
+  {
+   "load": "session span",
+   "fin": "later posts (not launches)",
+   "win": "14 days",
+   "an": "weekly hump",
+   "n": 141,
+   "stat": -0.3041,
+   "p": 0.0
+  },
+  {
+   "load": "session span",
+   "fin": "later posts (not launches)",
+   "win": "14 days",
+   "an": "weekly hump + trend",
+   "n": 141,
+   "stat": -0.2917,
+   "p": 0.0
+  },
+  {
+   "load": "session span",
+   "fin": "later posts (not launches)",
+   "win": "14 days",
+   "an": "per thread, split credit",
+   "n": 141,
+   "stat": -0.7211,
+   "p": 0.198
+  },
+  {
+   "load": "session span",
+   "fin": "later posts (not launches)",
+   "win": "14 days",
+   "an": "per thread, whole credit",
+   "n": 141,
+   "stat": -0.7412,
+   "p": 0.186
+  },
+  {
+   "load": "session span",
+   "fin": "later posts (not launches)",
+   "win": "3 days",
+   "an": "weekly hump",
+   "n": 117,
+   "stat": -0.3104,
+   "p": 0.0
+  },
+  {
+   "load": "session span",
+   "fin": "later posts (not launches)",
+   "win": "3 days",
+   "an": "weekly hump + trend",
+   "n": 117,
+   "stat": -0.2842,
+   "p": 0.0
+  },
+  {
+   "load": "session span",
+   "fin": "later posts (not launches)",
+   "win": "3 days",
+   "an": "per thread, split credit",
+   "n": 117,
+   "stat": -0.6847,
+   "p": 0.16
+  },
+  {
+   "load": "session span",
+   "fin": "later posts (not launches)",
+   "win": "3 days",
+   "an": "per thread, whole credit",
+   "n": 117,
+   "stat": -0.5928,
+   "p": 0.222
+  },
+  {
+   "load": "session span",
+   "fin": "launches only",
+   "win": "since last post",
+   "an": "weekly hump",
+   "n": 338,
+   "stat": -0.2353,
+   "p": 0.0
+  },
+  {
+   "load": "session span",
+   "fin": "launches only",
+   "win": "since last post",
+   "an": "weekly hump + trend",
+   "n": 338,
+   "stat": -0.2034,
+   "p": 0.0
+  },
+  {
+   "load": "session span",
+   "fin": "launches only",
+   "win": "since last post",
+   "an": "per thread, split credit",
+   "n": 338,
+   "stat": -0.2899,
+   "p": 0.744
+  },
+  {
+   "load": "session span",
+   "fin": "launches only",
+   "win": "since last post",
+   "an": "per thread, whole credit",
+   "n": 338,
+   "stat": -0.4628,
+   "p": 0.558
+  },
+  {
+   "load": "session span",
+   "fin": "launches only",
+   "win": "14 days",
+   "an": "weekly hump",
+   "n": 318,
+   "stat": -0.2511,
+   "p": 0.0
+  },
+  {
+   "load": "session span",
+   "fin": "launches only",
+   "win": "14 days",
+   "an": "weekly hump + trend",
+   "n": 318,
+   "stat": -0.2223,
+   "p": 0.0
+  },
+  {
+   "load": "session span",
+   "fin": "launches only",
+   "win": "14 days",
+   "an": "per thread, split credit",
+   "n": 318,
+   "stat": -0.203,
+   "p": 0.786
+  },
+  {
+   "load": "session span",
+   "fin": "launches only",
+   "win": "14 days",
+   "an": "per thread, whole credit",
+   "n": 318,
+   "stat": -0.2552,
+   "p": 0.772
+  },
+  {
+   "load": "session span",
+   "fin": "launches only",
+   "win": "3 days",
+   "an": "weekly hump",
+   "n": 311,
+   "stat": -0.2466,
+   "p": 0.0
+  },
+  {
+   "load": "session span",
+   "fin": "launches only",
+   "win": "3 days",
+   "an": "weekly hump + trend",
+   "n": 311,
+   "stat": -0.217,
+   "p": 0.0
+  },
+  {
+   "load": "session span",
+   "fin": "launches only",
+   "win": "3 days",
+   "an": "per thread, split credit",
+   "n": 311,
+   "stat": -0.2124,
+   "p": 0.784
+  },
+  {
+   "load": "session span",
+   "fin": "launches only",
+   "win": "3 days",
+   "an": "per thread, whole credit",
+   "n": 311,
+   "stat": -0.2361,
+   "p": 0.788
+  },
+  {
+   "load": "session span",
+   "fin": "one per site per day",
+   "win": "since last post",
+   "an": "weekly hump",
+   "n": 454,
+   "stat": -0.2237,
+   "p": 0.0
+  },
+  {
+   "load": "session span",
+   "fin": "one per site per day",
+   "win": "since last post",
+   "an": "weekly hump + trend",
+   "n": 454,
+   "stat": -0.1859,
+   "p": 0.0
+  },
+  {
+   "load": "session span",
+   "fin": "one per site per day",
+   "win": "since last post",
+   "an": "per thread, split credit",
+   "n": 454,
+   "stat": -0.4311,
+   "p": 0.544
+  },
+  {
+   "load": "session span",
+   "fin": "one per site per day",
+   "win": "since last post",
+   "an": "per thread, whole credit",
+   "n": 454,
+   "stat": -0.6046,
+   "p": 0.33
+  },
+  {
+   "load": "session span",
+   "fin": "one per site per day",
+   "win": "14 days",
+   "an": "weekly hump",
+   "n": 416,
+   "stat": -0.2589,
+   "p": 0.0
+  },
+  {
+   "load": "session span",
+   "fin": "one per site per day",
+   "win": "14 days",
+   "an": "weekly hump + trend",
+   "n": 416,
+   "stat": -0.2379,
+   "p": 0.0
+  },
+  {
+   "load": "session span",
+   "fin": "one per site per day",
+   "win": "14 days",
+   "an": "per thread, split credit",
+   "n": 416,
+   "stat": -0.3126,
+   "p": 0.7
+  },
+  {
+   "load": "session span",
+   "fin": "one per site per day",
+   "win": "14 days",
+   "an": "per thread, whole credit",
+   "n": 416,
+   "stat": -0.373,
+   "p": 0.658
+  },
+  {
+   "load": "session span",
+   "fin": "one per site per day",
+   "win": "3 days",
+   "an": "weekly hump",
+   "n": 385,
+   "stat": -0.2546,
+   "p": 0.0
+  },
+  {
+   "load": "session span",
+   "fin": "one per site per day",
+   "win": "3 days",
+   "an": "weekly hump + trend",
+   "n": 385,
+   "stat": -0.2283,
+   "p": 0.0
+  },
+  {
+   "load": "session span",
+   "fin": "one per site per day",
+   "win": "3 days",
+   "an": "per thread, split credit",
+   "n": 385,
+   "stat": -0.2916,
+   "p": 0.696
+  },
+  {
+   "load": "session span",
+   "fin": "one per site per day",
+   "win": "3 days",
+   "an": "per thread, whole credit",
+   "n": 385,
+   "stat": -0.2803,
+   "p": 0.73
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "every post",
+   "win": "since last post",
+   "an": "weekly hump",
+   "n": 477,
+   "stat": -0.1205,
+   "p": 0.056
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "every post",
+   "win": "since last post",
+   "an": "weekly hump + trend",
+   "n": 477,
+   "stat": -0.0968,
+   "p": 0.09
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "every post",
+   "win": "since last post",
+   "an": "per thread, split credit",
+   "n": 477,
+   "stat": -0.5228,
+   "p": 0.338
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "every post",
+   "win": "since last post",
+   "an": "per thread, whole credit",
+   "n": 477,
+   "stat": -0.4701,
+   "p": 0.366
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "every post",
+   "win": "14 days",
+   "an": "weekly hump",
+   "n": 459,
+   "stat": -0.1393,
+   "p": 0.056
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "every post",
+   "win": "14 days",
+   "an": "weekly hump + trend",
+   "n": 459,
+   "stat": -0.1179,
+   "p": 0.09
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "every post",
+   "win": "14 days",
+   "an": "per thread, split credit",
+   "n": 459,
+   "stat": -0.4916,
+   "p": 0.462
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "every post",
+   "win": "14 days",
+   "an": "per thread, whole credit",
+   "n": 459,
+   "stat": -0.4399,
+   "p": 0.454
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "every post",
+   "win": "3 days",
+   "an": "weekly hump",
+   "n": 428,
+   "stat": -0.1328,
+   "p": 0.056
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "every post",
+   "win": "3 days",
+   "an": "weekly hump + trend",
+   "n": 428,
+   "stat": -0.1095,
+   "p": 0.09
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "every post",
+   "win": "3 days",
+   "an": "per thread, split credit",
+   "n": 428,
+   "stat": -0.5084,
+   "p": 0.4
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "every post",
+   "win": "3 days",
+   "an": "per thread, whole credit",
+   "n": 428,
+   "stat": -0.4609,
+   "p": 0.432
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "top-level posts",
+   "win": "since last post",
+   "an": "weekly hump",
+   "n": 314,
+   "stat": -0.127,
+   "p": 0.024
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "top-level posts",
+   "win": "since last post",
+   "an": "weekly hump + trend",
+   "n": 314,
+   "stat": -0.105,
+   "p": 0.058
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "top-level posts",
+   "win": "since last post",
+   "an": "per thread, split credit",
+   "n": 314,
+   "stat": -0.5123,
+   "p": 0.416
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "top-level posts",
+   "win": "since last post",
+   "an": "per thread, whole credit",
+   "n": 314,
+   "stat": -0.4733,
+   "p": 0.408
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "top-level posts",
+   "win": "14 days",
+   "an": "weekly hump",
+   "n": 329,
+   "stat": -0.1339,
+   "p": 0.024
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "top-level posts",
+   "win": "14 days",
+   "an": "weekly hump + trend",
+   "n": 329,
+   "stat": -0.1113,
+   "p": 0.086
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "top-level posts",
+   "win": "14 days",
+   "an": "per thread, split credit",
+   "n": 329,
+   "stat": -0.5389,
+   "p": 0.426
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "top-level posts",
+   "win": "14 days",
+   "an": "per thread, whole credit",
+   "n": 329,
+   "stat": -0.5035,
+   "p": 0.362
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "top-level posts",
+   "win": "3 days",
+   "an": "weekly hump",
+   "n": 326,
+   "stat": -0.1315,
+   "p": 0.024
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "top-level posts",
+   "win": "3 days",
+   "an": "weekly hump + trend",
+   "n": 326,
+   "stat": -0.1086,
+   "p": 0.086
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "top-level posts",
+   "win": "3 days",
+   "an": "per thread, split credit",
+   "n": 326,
+   "stat": -0.5606,
+   "p": 0.372
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "top-level posts",
+   "win": "3 days",
+   "an": "per thread, whole credit",
+   "n": 326,
+   "stat": -0.5228,
+   "p": 0.374
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "later posts (not launches)",
+   "win": "since last post",
+   "an": "weekly hump",
+   "n": 139,
+   "stat": -0.1797,
+   "p": 0.066
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "later posts (not launches)",
+   "win": "since last post",
+   "an": "weekly hump + trend",
+   "n": 139,
+   "stat": -0.1538,
+   "p": 0.104
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "later posts (not launches)",
+   "win": "since last post",
+   "an": "per thread, split credit",
+   "n": 139,
+   "stat": -0.8621,
+   "p": 0.064
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "later posts (not launches)",
+   "win": "since last post",
+   "an": "per thread, whole credit",
+   "n": 139,
+   "stat": -0.5398,
+   "p": 0.176
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "later posts (not launches)",
+   "win": "14 days",
+   "an": "weekly hump",
+   "n": 141,
+   "stat": -0.2501,
+   "p": 0.0
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "later posts (not launches)",
+   "win": "14 days",
+   "an": "weekly hump + trend",
+   "n": 141,
+   "stat": -0.2325,
+   "p": 0.0
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "later posts (not launches)",
+   "win": "14 days",
+   "an": "per thread, split credit",
+   "n": 141,
+   "stat": -0.8026,
+   "p": 0.18
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "later posts (not launches)",
+   "win": "14 days",
+   "an": "per thread, whole credit",
+   "n": 141,
+   "stat": -0.5873,
+   "p": 0.268
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "later posts (not launches)",
+   "win": "3 days",
+   "an": "weekly hump",
+   "n": 117,
+   "stat": -0.2452,
+   "p": 0.032
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "later posts (not launches)",
+   "win": "3 days",
+   "an": "weekly hump + trend",
+   "n": 117,
+   "stat": -0.2217,
+   "p": 0.032
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "later posts (not launches)",
+   "win": "3 days",
+   "an": "per thread, split credit",
+   "n": 117,
+   "stat": -0.9246,
+   "p": 0.108
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "later posts (not launches)",
+   "win": "3 days",
+   "an": "per thread, whole credit",
+   "n": 117,
+   "stat": -0.7334,
+   "p": 0.176
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "launches only",
+   "win": "since last post",
+   "an": "weekly hump",
+   "n": 338,
+   "stat": -0.0962,
+   "p": 0.056
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "launches only",
+   "win": "since last post",
+   "an": "weekly hump + trend",
+   "n": 338,
+   "stat": -0.0734,
+   "p": 0.118
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "launches only",
+   "win": "since last post",
+   "an": "per thread, split credit",
+   "n": 338,
+   "stat": -0.3994,
+   "p": 0.566
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "launches only",
+   "win": "since last post",
+   "an": "per thread, whole credit",
+   "n": 338,
+   "stat": -0.4317,
+   "p": 0.528
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "launches only",
+   "win": "14 days",
+   "an": "weekly hump",
+   "n": 318,
+   "stat": -0.0902,
+   "p": 0.088
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "launches only",
+   "win": "14 days",
+   "an": "weekly hump + trend",
+   "n": 318,
+   "stat": -0.0671,
+   "p": 0.15
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "launches only",
+   "win": "14 days",
+   "an": "per thread, split credit",
+   "n": 318,
+   "stat": -0.3725,
+   "p": 0.622
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "launches only",
+   "win": "14 days",
+   "an": "per thread, whole credit",
+   "n": 318,
+   "stat": -0.3628,
+   "p": 0.61
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "launches only",
+   "win": "3 days",
+   "an": "weekly hump",
+   "n": 311,
+   "stat": -0.0905,
+   "p": 0.088
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "launches only",
+   "win": "3 days",
+   "an": "weekly hump + trend",
+   "n": 311,
+   "stat": -0.0673,
+   "p": 0.15
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "launches only",
+   "win": "3 days",
+   "an": "per thread, split credit",
+   "n": 311,
+   "stat": -0.3731,
+   "p": 0.608
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "launches only",
+   "win": "3 days",
+   "an": "per thread, whole credit",
+   "n": 311,
+   "stat": -0.3586,
+   "p": 0.612
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "one per site per day",
+   "win": "since last post",
+   "an": "weekly hump",
+   "n": 454,
+   "stat": -0.1186,
+   "p": 0.056
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "one per site per day",
+   "win": "since last post",
+   "an": "weekly hump + trend",
+   "n": 454,
+   "stat": -0.095,
+   "p": 0.09
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "one per site per day",
+   "win": "since last post",
+   "an": "per thread, split credit",
+   "n": 454,
+   "stat": -0.4775,
+   "p": 0.398
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "one per site per day",
+   "win": "since last post",
+   "an": "per thread, whole credit",
+   "n": 454,
+   "stat": -0.4345,
+   "p": 0.422
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "one per site per day",
+   "win": "14 days",
+   "an": "weekly hump",
+   "n": 416,
+   "stat": -0.1354,
+   "p": 0.024
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "one per site per day",
+   "win": "14 days",
+   "an": "weekly hump + trend",
+   "n": 416,
+   "stat": -0.1151,
+   "p": 0.058
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "one per site per day",
+   "win": "14 days",
+   "an": "per thread, split credit",
+   "n": 416,
+   "stat": -0.4112,
+   "p": 0.558
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "one per site per day",
+   "win": "14 days",
+   "an": "per thread, whole credit",
+   "n": 416,
+   "stat": -0.359,
+   "p": 0.572
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "one per site per day",
+   "win": "3 days",
+   "an": "weekly hump",
+   "n": 385,
+   "stat": -0.1279,
+   "p": 0.056
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "one per site per day",
+   "win": "3 days",
+   "an": "weekly hump + trend",
+   "n": 385,
+   "stat": -0.1055,
+   "p": 0.09
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "one per site per day",
+   "win": "3 days",
+   "an": "per thread, split credit",
+   "n": 385,
+   "stat": -0.4242,
+   "p": 0.506
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "one per site per day",
+   "win": "3 days",
+   "an": "per thread, whole credit",
+   "n": 385,
+   "stat": -0.3767,
+   "p": 0.544
+  },
+  {
+   "load": "git span",
+   "fin": "every post",
+   "win": "since last post",
+   "an": "weekly hump",
+   "n": 477,
+   "stat": -0.1239,
+   "p": 0.028
+  },
+  {
+   "load": "git span",
+   "fin": "every post",
+   "win": "since last post",
+   "an": "weekly hump + trend",
+   "n": 477,
+   "stat": -0.0594,
+   "p": 0.308
+  },
+  {
+   "load": "git span",
+   "fin": "every post",
+   "win": "since last post",
+   "an": "per thread, split credit",
+   "n": 477,
+   "stat": -0.8735,
+   "p": 0.076
+  },
+  {
+   "load": "git span",
+   "fin": "every post",
+   "win": "since last post",
+   "an": "per thread, whole credit",
+   "n": 477,
+   "stat": -0.8389,
+   "p": 0.074
+  },
+  {
+   "load": "git span",
+   "fin": "every post",
+   "win": "14 days",
+   "an": "weekly hump",
+   "n": 459,
+   "stat": -0.1402,
+   "p": 0.028
+  },
+  {
+   "load": "git span",
+   "fin": "every post",
+   "win": "14 days",
+   "an": "weekly hump + trend",
+   "n": 459,
+   "stat": -0.0906,
+   "p": 0.2
+  },
+  {
+   "load": "git span",
+   "fin": "every post",
+   "win": "14 days",
+   "an": "per thread, split credit",
+   "n": 459,
+   "stat": -0.8766,
+   "p": 0.086
+  },
+  {
+   "load": "git span",
+   "fin": "every post",
+   "win": "14 days",
+   "an": "per thread, whole credit",
+   "n": 459,
+   "stat": -0.8811,
+   "p": 0.072
+  },
+  {
+   "load": "git span",
+   "fin": "every post",
+   "win": "3 days",
+   "an": "weekly hump",
+   "n": 428,
+   "stat": -0.1413,
+   "p": 0.028
+  },
+  {
+   "load": "git span",
+   "fin": "every post",
+   "win": "3 days",
+   "an": "weekly hump + trend",
+   "n": 428,
+   "stat": -0.0855,
+   "p": 0.2
+  },
+  {
+   "load": "git span",
+   "fin": "every post",
+   "win": "3 days",
+   "an": "per thread, split credit",
+   "n": 428,
+   "stat": -0.8166,
+   "p": 0.122
+  },
+  {
+   "load": "git span",
+   "fin": "every post",
+   "win": "3 days",
+   "an": "per thread, whole credit",
+   "n": 428,
+   "stat": -0.787,
+   "p": 0.126
+  },
+  {
+   "load": "git span",
+   "fin": "top-level posts",
+   "win": "since last post",
+   "an": "weekly hump",
+   "n": 314,
+   "stat": -0.1428,
+   "p": 0.028
+  },
+  {
+   "load": "git span",
+   "fin": "top-level posts",
+   "win": "since last post",
+   "an": "weekly hump + trend",
+   "n": 314,
+   "stat": -0.0946,
+   "p": 0.2
+  },
+  {
+   "load": "git span",
+   "fin": "top-level posts",
+   "win": "since last post",
+   "an": "per thread, split credit",
+   "n": 314,
+   "stat": -0.7717,
+   "p": 0.18
+  },
+  {
+   "load": "git span",
+   "fin": "top-level posts",
+   "win": "since last post",
+   "an": "per thread, whole credit",
+   "n": 314,
+   "stat": -0.7694,
+   "p": 0.18
+  },
+  {
+   "load": "git span",
+   "fin": "top-level posts",
+   "win": "14 days",
+   "an": "weekly hump",
+   "n": 329,
+   "stat": -0.1551,
+   "p": 0.0
+  },
+  {
+   "load": "git span",
+   "fin": "top-level posts",
+   "win": "14 days",
+   "an": "weekly hump + trend",
+   "n": 329,
+   "stat": -0.1078,
+   "p": 0.11
+  },
+  {
+   "load": "git span",
+   "fin": "top-level posts",
+   "win": "14 days",
+   "an": "per thread, split credit",
+   "n": 329,
+   "stat": -0.7709,
+   "p": 0.176
+  },
+  {
+   "load": "git span",
+   "fin": "top-level posts",
+   "win": "14 days",
+   "an": "per thread, whole credit",
+   "n": 329,
+   "stat": -0.7801,
+   "p": 0.146
+  },
+  {
+   "load": "git span",
+   "fin": "top-level posts",
+   "win": "3 days",
+   "an": "weekly hump",
+   "n": 326,
+   "stat": -0.1533,
+   "p": 0.0
+  },
+  {
+   "load": "git span",
+   "fin": "top-level posts",
+   "win": "3 days",
+   "an": "weekly hump + trend",
+   "n": 326,
+   "stat": -0.1044,
+   "p": 0.11
+  },
+  {
+   "load": "git span",
+   "fin": "top-level posts",
+   "win": "3 days",
+   "an": "per thread, split credit",
+   "n": 326,
+   "stat": -0.7857,
+   "p": 0.158
+  },
+  {
+   "load": "git span",
+   "fin": "top-level posts",
+   "win": "3 days",
+   "an": "per thread, whole credit",
+   "n": 326,
+   "stat": -0.7764,
+   "p": 0.166
+  },
+  {
+   "load": "git span",
+   "fin": "later posts (not launches)",
+   "win": "since last post",
+   "an": "weekly hump",
+   "n": 139,
+   "stat": -0.1604,
+   "p": 0.0
+  },
+  {
+   "load": "git span",
+   "fin": "later posts (not launches)",
+   "win": "since last post",
+   "an": "weekly hump + trend",
+   "n": 139,
+   "stat": -0.0929,
+   "p": 0.226
+  },
+  {
+   "load": "git span",
+   "fin": "later posts (not launches)",
+   "win": "since last post",
+   "an": "per thread, split credit",
+   "n": 139,
+   "stat": -1.0297,
+   "p": 0.046
+  },
+  {
+   "load": "git span",
+   "fin": "later posts (not launches)",
+   "win": "since last post",
+   "an": "per thread, whole credit",
+   "n": 139,
+   "stat": -0.8534,
+   "p": 0.158
+  },
+  {
+   "load": "git span",
+   "fin": "later posts (not launches)",
+   "win": "14 days",
+   "an": "weekly hump",
+   "n": 141,
+   "stat": -0.1914,
+   "p": 0.034
+  },
+  {
+   "load": "git span",
+   "fin": "later posts (not launches)",
+   "win": "14 days",
+   "an": "weekly hump + trend",
+   "n": 141,
+   "stat": -0.1653,
+   "p": 0.14
+  },
+  {
+   "load": "git span",
+   "fin": "later posts (not launches)",
+   "win": "14 days",
+   "an": "per thread, split credit",
+   "n": 141,
+   "stat": -1.045,
+   "p": 0.078
+  },
+  {
+   "load": "git span",
+   "fin": "later posts (not launches)",
+   "win": "14 days",
+   "an": "per thread, whole credit",
+   "n": 141,
+   "stat": -0.9675,
+   "p": 0.108
+  },
+  {
+   "load": "git span",
+   "fin": "later posts (not launches)",
+   "win": "3 days",
+   "an": "weekly hump",
+   "n": 117,
+   "stat": -0.1983,
+   "p": 0.0
+  },
+  {
+   "load": "git span",
+   "fin": "later posts (not launches)",
+   "win": "3 days",
+   "an": "weekly hump + trend",
+   "n": 117,
+   "stat": -0.1519,
+   "p": 0.142
+  },
+  {
+   "load": "git span",
+   "fin": "later posts (not launches)",
+   "win": "3 days",
+   "an": "per thread, split credit",
+   "n": 117,
+   "stat": -0.907,
+   "p": 0.144
+  },
+  {
+   "load": "git span",
+   "fin": "later posts (not launches)",
+   "win": "3 days",
+   "an": "per thread, whole credit",
+   "n": 117,
+   "stat": -0.7551,
+   "p": 0.228
+  },
+  {
+   "load": "git span",
+   "fin": "launches only",
+   "win": "since last post",
+   "an": "weekly hump",
+   "n": 338,
+   "stat": -0.1089,
+   "p": 0.028
+  },
+  {
+   "load": "git span",
+   "fin": "launches only",
+   "win": "since last post",
+   "an": "weekly hump + trend",
+   "n": 338,
+   "stat": -0.0456,
+   "p": 0.43
+  },
+  {
+   "load": "git span",
+   "fin": "launches only",
+   "win": "since last post",
+   "an": "per thread, split credit",
+   "n": 338,
+   "stat": -0.811,
+   "p": 0.15
+  },
+  {
+   "load": "git span",
+   "fin": "launches only",
+   "win": "since last post",
+   "an": "per thread, whole credit",
+   "n": 338,
+   "stat": -0.8307,
+   "p": 0.106
+  },
+  {
+   "load": "git span",
+   "fin": "launches only",
+   "win": "14 days",
+   "an": "weekly hump",
+   "n": 318,
+   "stat": -0.1175,
+   "p": 0.028
+  },
+  {
+   "load": "git span",
+   "fin": "launches only",
+   "win": "14 days",
+   "an": "weekly hump + trend",
+   "n": 318,
+   "stat": -0.0575,
+   "p": 0.298
+  },
+  {
+   "load": "git span",
+   "fin": "launches only",
+   "win": "14 days",
+   "an": "per thread, split credit",
+   "n": 318,
+   "stat": -0.8069,
+   "p": 0.162
+  },
+  {
+   "load": "git span",
+   "fin": "launches only",
+   "win": "14 days",
+   "an": "per thread, whole credit",
+   "n": 318,
+   "stat": -0.8343,
+   "p": 0.122
+  },
+  {
+   "load": "git span",
+   "fin": "launches only",
+   "win": "3 days",
+   "an": "weekly hump",
+   "n": 311,
+   "stat": -0.1199,
+   "p": 0.028
+  },
+  {
+   "load": "git span",
+   "fin": "launches only",
+   "win": "3 days",
+   "an": "weekly hump + trend",
+   "n": 311,
+   "stat": -0.0606,
+   "p": 0.336
+  },
+  {
+   "load": "git span",
+   "fin": "launches only",
+   "win": "3 days",
+   "an": "per thread, split credit",
+   "n": 311,
+   "stat": -0.7826,
+   "p": 0.168
+  },
+  {
+   "load": "git span",
+   "fin": "launches only",
+   "win": "3 days",
+   "an": "per thread, whole credit",
+   "n": 311,
+   "stat": -0.8006,
+   "p": 0.15
+  },
+  {
+   "load": "git span",
+   "fin": "one per site per day",
+   "win": "since last post",
+   "an": "weekly hump",
+   "n": 454,
+   "stat": -0.1217,
+   "p": 0.028
+  },
+  {
+   "load": "git span",
+   "fin": "one per site per day",
+   "win": "since last post",
+   "an": "weekly hump + trend",
+   "n": 454,
+   "stat": -0.0574,
+   "p": 0.324
+  },
+  {
+   "load": "git span",
+   "fin": "one per site per day",
+   "win": "since last post",
+   "an": "per thread, split credit",
+   "n": 454,
+   "stat": -0.8575,
+   "p": 0.084
+  },
+  {
+   "load": "git span",
+   "fin": "one per site per day",
+   "win": "since last post",
+   "an": "per thread, whole credit",
+   "n": 454,
+   "stat": -0.8255,
+   "p": 0.084
+  },
+  {
+   "load": "git span",
+   "fin": "one per site per day",
+   "win": "14 days",
+   "an": "weekly hump",
+   "n": 416,
+   "stat": -0.1338,
+   "p": 0.028
+  },
+  {
+   "load": "git span",
+   "fin": "one per site per day",
+   "win": "14 days",
+   "an": "weekly hump + trend",
+   "n": 416,
+   "stat": -0.0874,
+   "p": 0.162
+  },
+  {
+   "load": "git span",
+   "fin": "one per site per day",
+   "win": "14 days",
+   "an": "per thread, split credit",
+   "n": 416,
+   "stat": -0.8245,
+   "p": 0.116
+  },
+  {
+   "load": "git span",
+   "fin": "one per site per day",
+   "win": "14 days",
+   "an": "per thread, whole credit",
+   "n": 416,
+   "stat": -0.8311,
+   "p": 0.094
+  },
+  {
+   "load": "git span",
+   "fin": "one per site per day",
+   "win": "3 days",
+   "an": "weekly hump",
+   "n": 385,
+   "stat": -0.1345,
+   "p": 0.028
+  },
+  {
+   "load": "git span",
+   "fin": "one per site per day",
+   "win": "3 days",
+   "an": "weekly hump + trend",
+   "n": 385,
+   "stat": -0.0815,
+   "p": 0.2
+  },
+  {
+   "load": "git span",
+   "fin": "one per site per day",
+   "win": "3 days",
+   "an": "per thread, split credit",
+   "n": 385,
+   "stat": -0.7564,
+   "p": 0.17
+  },
+  {
+   "load": "git span",
+   "fin": "one per site per day",
+   "win": "3 days",
+   "an": "per thread, whole credit",
+   "n": 385,
+   "stat": -0.7295,
+   "p": 0.174
+  },
+  {
+   "load": "committing that day",
+   "fin": "every post",
+   "win": "since last post",
+   "an": "weekly hump",
+   "n": 477,
+   "stat": -0.1049,
+   "p": 0.172
+  },
+  {
+   "load": "committing that day",
+   "fin": "every post",
+   "win": "since last post",
+   "an": "weekly hump + trend",
+   "n": 477,
+   "stat": -0.0831,
+   "p": 0.24
+  },
+  {
+   "load": "committing that day",
+   "fin": "every post",
+   "win": "since last post",
+   "an": "per thread, split credit",
+   "n": 477,
+   "stat": 0.2791,
+   "p": 0.79
+  },
+  {
+   "load": "committing that day",
+   "fin": "every post",
+   "win": "since last post",
+   "an": "per thread, whole credit",
+   "n": 477,
+   "stat": 0.6263,
+   "p": 0.97
+  },
+  {
+   "load": "committing that day",
+   "fin": "every post",
+   "win": "14 days",
+   "an": "weekly hump",
+   "n": 459,
+   "stat": -0.0788,
+   "p": 0.234
+  },
+  {
+   "load": "committing that day",
+   "fin": "every post",
+   "win": "14 days",
+   "an": "weekly hump + trend",
+   "n": 459,
+   "stat": -0.0596,
+   "p": 0.314
+  },
+  {
+   "load": "committing that day",
+   "fin": "every post",
+   "win": "14 days",
+   "an": "per thread, split credit",
+   "n": 459,
+   "stat": 0.1866,
+   "p": 0.666
+  },
+  {
+   "load": "committing that day",
+   "fin": "every post",
+   "win": "14 days",
+   "an": "per thread, whole credit",
+   "n": 459,
+   "stat": 0.2172,
+   "p": 0.62
+  },
+  {
+   "load": "committing that day",
+   "fin": "every post",
+   "win": "3 days",
+   "an": "weekly hump",
+   "n": 428,
+   "stat": -0.0762,
+   "p": 0.224
+  },
+  {
+   "load": "committing that day",
+   "fin": "every post",
+   "win": "3 days",
+   "an": "weekly hump + trend",
+   "n": 428,
+   "stat": -0.0554,
+   "p": 0.362
+  },
+  {
+   "load": "committing that day",
+   "fin": "every post",
+   "win": "3 days",
+   "an": "per thread, split credit",
+   "n": 428,
+   "stat": 0.1262,
+   "p": 0.598
+  },
+  {
+   "load": "committing that day",
+   "fin": "every post",
+   "win": "3 days",
+   "an": "per thread, whole credit",
+   "n": 428,
+   "stat": 0.1366,
+   "p": 0.602
+  },
+  {
+   "load": "committing that day",
+   "fin": "top-level posts",
+   "win": "since last post",
+   "an": "weekly hump",
+   "n": 314,
+   "stat": -0.0953,
+   "p": 0.208
+  },
+  {
+   "load": "committing that day",
+   "fin": "top-level posts",
+   "win": "since last post",
+   "an": "weekly hump + trend",
+   "n": 314,
+   "stat": -0.077,
+   "p": 0.182
+  },
+  {
+   "load": "committing that day",
+   "fin": "top-level posts",
+   "win": "since last post",
+   "an": "per thread, split credit",
+   "n": 314,
+   "stat": 0.2994,
+   "p": 0.864
+  },
+  {
+   "load": "committing that day",
+   "fin": "top-level posts",
+   "win": "since last post",
+   "an": "per thread, whole credit",
+   "n": 314,
+   "stat": 0.4562,
+   "p": 0.93
+  },
+  {
+   "load": "committing that day",
+   "fin": "top-level posts",
+   "win": "14 days",
+   "an": "weekly hump",
+   "n": 329,
+   "stat": -0.094,
+   "p": 0.208
+  },
+  {
+   "load": "committing that day",
+   "fin": "top-level posts",
+   "win": "14 days",
+   "an": "weekly hump + trend",
+   "n": 329,
+   "stat": -0.0756,
+   "p": 0.302
+  },
+  {
+   "load": "committing that day",
+   "fin": "top-level posts",
+   "win": "14 days",
+   "an": "per thread, split credit",
+   "n": 329,
+   "stat": 0.2948,
+   "p": 0.834
+  },
+  {
+   "load": "committing that day",
+   "fin": "top-level posts",
+   "win": "14 days",
+   "an": "per thread, whole credit",
+   "n": 329,
+   "stat": 0.3033,
+   "p": 0.83
+  },
+  {
+   "load": "committing that day",
+   "fin": "top-level posts",
+   "win": "3 days",
+   "an": "weekly hump",
+   "n": 326,
+   "stat": -0.089,
+   "p": 0.208
+  },
+  {
+   "load": "committing that day",
+   "fin": "top-level posts",
+   "win": "3 days",
+   "an": "weekly hump + trend",
+   "n": 326,
+   "stat": -0.0702,
+   "p": 0.27
+  },
+  {
+   "load": "committing that day",
+   "fin": "top-level posts",
+   "win": "3 days",
+   "an": "per thread, split credit",
+   "n": 326,
+   "stat": 0.2379,
+   "p": 0.778
+  },
+  {
+   "load": "committing that day",
+   "fin": "top-level posts",
+   "win": "3 days",
+   "an": "per thread, whole credit",
+   "n": 326,
+   "stat": 0.264,
+   "p": 0.804
+  },
+  {
+   "load": "committing that day",
+   "fin": "later posts (not launches)",
+   "win": "since last post",
+   "an": "weekly hump",
+   "n": 139,
+   "stat": -0.0736,
+   "p": 0.342
+  },
+  {
+   "load": "committing that day",
+   "fin": "later posts (not launches)",
+   "win": "since last post",
+   "an": "weekly hump + trend",
+   "n": 139,
+   "stat": -0.0519,
+   "p": 0.518
+  },
+  {
+   "load": "committing that day",
+   "fin": "later posts (not launches)",
+   "win": "since last post",
+   "an": "per thread, split credit",
+   "n": 139,
+   "stat": 0.1977,
+   "p": 0.524
+  },
+  {
+   "load": "committing that day",
+   "fin": "later posts (not launches)",
+   "win": "since last post",
+   "an": "per thread, whole credit",
+   "n": 139,
+   "stat": 0.8256,
+   "p": 0.968
+  },
+  {
+   "load": "committing that day",
+   "fin": "later posts (not launches)",
+   "win": "14 days",
+   "an": "weekly hump",
+   "n": 141,
+   "stat": 0.0267,
+   "p": 0.562
+  },
+  {
+   "load": "committing that day",
+   "fin": "later posts (not launches)",
+   "win": "14 days",
+   "an": "weekly hump + trend",
+   "n": 141,
+   "stat": 0.0413,
+   "p": 0.632
+  },
+  {
+   "load": "committing that day",
+   "fin": "later posts (not launches)",
+   "win": "14 days",
+   "an": "per thread, split credit",
+   "n": 141,
+   "stat": 0.0064,
+   "p": 0.374
+  },
+  {
+   "load": "committing that day",
+   "fin": "later posts (not launches)",
+   "win": "14 days",
+   "an": "per thread, whole credit",
+   "n": 141,
+   "stat": 0.2478,
+   "p": 0.484
+  },
+  {
+   "load": "committing that day",
+   "fin": "later posts (not launches)",
+   "win": "3 days",
+   "an": "weekly hump",
+   "n": 117,
+   "stat": 0.0422,
+   "p": 0.638
+  },
+  {
+   "load": "committing that day",
+   "fin": "later posts (not launches)",
+   "win": "3 days",
+   "an": "weekly hump + trend",
+   "n": 117,
+   "stat": 0.0621,
+   "p": 0.636
+  },
+  {
+   "load": "committing that day",
+   "fin": "later posts (not launches)",
+   "win": "3 days",
+   "an": "per thread, split credit",
+   "n": 117,
+   "stat": -0.3871,
+   "p": 0.184
+  },
+  {
+   "load": "committing that day",
+   "fin": "later posts (not launches)",
+   "win": "3 days",
+   "an": "per thread, whole credit",
+   "n": 117,
+   "stat": -0.1553,
+   "p": 0.308
+  },
+  {
+   "load": "committing that day",
+   "fin": "launches only",
+   "win": "since last post",
+   "an": "weekly hump",
+   "n": 338,
+   "stat": -0.1177,
+   "p": 0.114
+  },
+  {
+   "load": "committing that day",
+   "fin": "launches only",
+   "win": "since last post",
+   "an": "weekly hump + trend",
+   "n": 338,
+   "stat": -0.0959,
+   "p": 0.182
+  },
+  {
+   "load": "committing that day",
+   "fin": "launches only",
+   "win": "since last post",
+   "an": "per thread, split credit",
+   "n": 338,
+   "stat": 0.3119,
+   "p": 0.848
+  },
+  {
+   "load": "committing that day",
+   "fin": "launches only",
+   "win": "since last post",
+   "an": "per thread, whole credit",
+   "n": 338,
+   "stat": 0.4981,
+   "p": 0.928
+  },
+  {
+   "load": "committing that day",
+   "fin": "launches only",
+   "win": "14 days",
+   "an": "weekly hump",
+   "n": 318,
+   "stat": -0.1256,
+   "p": 0.148
+  },
+  {
+   "load": "committing that day",
+   "fin": "launches only",
+   "win": "14 days",
+   "an": "weekly hump + trend",
+   "n": 318,
+   "stat": -0.1044,
+   "p": 0.182
+  },
+  {
+   "load": "committing that day",
+   "fin": "launches only",
+   "win": "14 days",
+   "an": "per thread, split credit",
+   "n": 318,
+   "stat": 0.2576,
+   "p": 0.806
+  },
+  {
+   "load": "committing that day",
+   "fin": "launches only",
+   "win": "14 days",
+   "an": "per thread, whole credit",
+   "n": 318,
+   "stat": 0.1998,
+   "p": 0.714
+  },
+  {
+   "load": "committing that day",
+   "fin": "launches only",
+   "win": "3 days",
+   "an": "weekly hump",
+   "n": 311,
+   "stat": -0.1207,
+   "p": 0.148
+  },
+  {
+   "load": "committing that day",
+   "fin": "launches only",
+   "win": "3 days",
+   "an": "weekly hump + trend",
+   "n": 311,
+   "stat": -0.0997,
+   "p": 0.182
+  },
+  {
+   "load": "committing that day",
+   "fin": "launches only",
+   "win": "3 days",
+   "an": "per thread, split credit",
+   "n": 311,
+   "stat": 0.2767,
+   "p": 0.792
+  },
+  {
+   "load": "committing that day",
+   "fin": "launches only",
+   "win": "3 days",
+   "an": "per thread, whole credit",
+   "n": 311,
+   "stat": 0.2406,
+   "p": 0.756
+  },
+  {
+   "load": "committing that day",
+   "fin": "one per site per day",
+   "win": "since last post",
+   "an": "weekly hump",
+   "n": 454,
+   "stat": -0.1003,
+   "p": 0.144
+  },
+  {
+   "load": "committing that day",
+   "fin": "one per site per day",
+   "win": "since last post",
+   "an": "weekly hump + trend",
+   "n": 454,
+   "stat": -0.0789,
+   "p": 0.24
+  },
+  {
+   "load": "committing that day",
+   "fin": "one per site per day",
+   "win": "since last post",
+   "an": "per thread, split credit",
+   "n": 454,
+   "stat": 0.3341,
+   "p": 0.846
+  },
+  {
+   "load": "committing that day",
+   "fin": "one per site per day",
+   "win": "since last post",
+   "an": "per thread, whole credit",
+   "n": 454,
+   "stat": 0.6702,
+   "p": 0.982
+  },
+  {
+   "load": "committing that day",
+   "fin": "one per site per day",
+   "win": "14 days",
+   "an": "weekly hump",
+   "n": 416,
+   "stat": -0.0908,
+   "p": 0.172
+  },
+  {
+   "load": "committing that day",
+   "fin": "one per site per day",
+   "win": "14 days",
+   "an": "weekly hump + trend",
+   "n": 416,
+   "stat": -0.0732,
+   "p": 0.284
+  },
+  {
+   "load": "committing that day",
+   "fin": "one per site per day",
+   "win": "14 days",
+   "an": "per thread, split credit",
+   "n": 416,
+   "stat": 0.2244,
+   "p": 0.734
+  },
+  {
+   "load": "committing that day",
+   "fin": "one per site per day",
+   "win": "14 days",
+   "an": "per thread, whole credit",
+   "n": 416,
+   "stat": 0.2349,
+   "p": 0.688
+  },
+  {
+   "load": "committing that day",
+   "fin": "one per site per day",
+   "win": "3 days",
+   "an": "weekly hump",
+   "n": 385,
+   "stat": -0.0888,
+   "p": 0.174
+  },
+  {
+   "load": "committing that day",
+   "fin": "one per site per day",
+   "win": "3 days",
+   "an": "weekly hump + trend",
+   "n": 385,
+   "stat": -0.0697,
+   "p": 0.252
+  },
+  {
+   "load": "committing that day",
+   "fin": "one per site per day",
+   "win": "3 days",
+   "an": "per thread, split credit",
+   "n": 385,
+   "stat": 0.1617,
+   "p": 0.696
+  },
+  {
+   "load": "committing that day",
+   "fin": "one per site per day",
+   "win": "3 days",
+   "an": "per thread, whole credit",
+   "n": 385,
+   "stat": 0.1421,
+   "p": 0.656
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "every post",
+   "win": "since last post",
+   "an": "weekly hump",
+   "n": 477,
+   "stat": -0.0795,
+   "p": 0.194
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "every post",
+   "win": "since last post",
+   "an": "weekly hump + trend",
+   "n": 477,
+   "stat": -0.0732,
+   "p": 0.202
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "every post",
+   "win": "since last post",
+   "an": "per thread, split credit",
+   "n": 477,
+   "stat": 0.0799,
+   "p": 0.02
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "every post",
+   "win": "since last post",
+   "an": "per thread, whole credit",
+   "n": 477,
+   "stat": 0.1801,
+   "p": 0.012
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "every post",
+   "win": "14 days",
+   "an": "weekly hump",
+   "n": 459,
+   "stat": -0.0863,
+   "p": 0.134
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "every post",
+   "win": "14 days",
+   "an": "weekly hump + trend",
+   "n": 459,
+   "stat": -0.0807,
+   "p": 0.202
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "every post",
+   "win": "14 days",
+   "an": "per thread, split credit",
+   "n": 459,
+   "stat": 0.0885,
+   "p": 0.186
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "every post",
+   "win": "14 days",
+   "an": "per thread, whole credit",
+   "n": 459,
+   "stat": 0.2034,
+   "p": 0.208
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "every post",
+   "win": "3 days",
+   "an": "weekly hump",
+   "n": 428,
+   "stat": -0.0875,
+   "p": 0.168
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "every post",
+   "win": "3 days",
+   "an": "weekly hump + trend",
+   "n": 428,
+   "stat": -0.0815,
+   "p": 0.202
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "every post",
+   "win": "3 days",
+   "an": "per thread, split credit",
+   "n": 428,
+   "stat": 0.1475,
+   "p": 0.298
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "every post",
+   "win": "3 days",
+   "an": "per thread, whole credit",
+   "n": 428,
+   "stat": 0.1658,
+   "p": 0.264
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "top-level posts",
+   "win": "since last post",
+   "an": "weekly hump",
+   "n": 314,
+   "stat": -0.0862,
+   "p": 0.236
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "top-level posts",
+   "win": "since last post",
+   "an": "weekly hump + trend",
+   "n": 314,
+   "stat": -0.0806,
+   "p": 0.276
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "top-level posts",
+   "win": "since last post",
+   "an": "per thread, split credit",
+   "n": 314,
+   "stat": 0.0161,
+   "p": 0.01
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "top-level posts",
+   "win": "since last post",
+   "an": "per thread, whole credit",
+   "n": 314,
+   "stat": 0.2056,
+   "p": 0.01
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "top-level posts",
+   "win": "14 days",
+   "an": "weekly hump",
+   "n": 329,
+   "stat": -0.1004,
+   "p": 0.164
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "top-level posts",
+   "win": "14 days",
+   "an": "weekly hump + trend",
+   "n": 329,
+   "stat": -0.0946,
+   "p": 0.202
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "top-level posts",
+   "win": "14 days",
+   "an": "per thread, split credit",
+   "n": 329,
+   "stat": 0.0703,
+   "p": 0.088
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "top-level posts",
+   "win": "14 days",
+   "an": "per thread, whole credit",
+   "n": 329,
+   "stat": 0.1326,
+   "p": 0.064
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "top-level posts",
+   "win": "3 days",
+   "an": "weekly hump",
+   "n": 326,
+   "stat": -0.0945,
+   "p": 0.164
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "top-level posts",
+   "win": "3 days",
+   "an": "weekly hump + trend",
+   "n": 326,
+   "stat": -0.0886,
+   "p": 0.232
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "top-level posts",
+   "win": "3 days",
+   "an": "per thread, split credit",
+   "n": 326,
+   "stat": 0.1294,
+   "p": 0.18
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "top-level posts",
+   "win": "3 days",
+   "an": "per thread, whole credit",
+   "n": 326,
+   "stat": 0.1502,
+   "p": 0.118
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "later posts (not launches)",
+   "win": "since last post",
+   "an": "weekly hump",
+   "n": 139,
+   "stat": -0.0969,
+   "p": 0.156
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "later posts (not launches)",
+   "win": "since last post",
+   "an": "weekly hump + trend",
+   "n": 139,
+   "stat": -0.0898,
+   "p": 0.13
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "later posts (not launches)",
+   "win": "since last post",
+   "an": "per thread, split credit",
+   "n": 139,
+   "stat": 0.2288,
+   "p": 0.166
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "later posts (not launches)",
+   "win": "since last post",
+   "an": "per thread, whole credit",
+   "n": 139,
+   "stat": 0.2087,
+   "p": 0.148
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "later posts (not launches)",
+   "win": "14 days",
+   "an": "weekly hump",
+   "n": 141,
+   "stat": -0.1364,
+   "p": 0.13
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "later posts (not launches)",
+   "win": "14 days",
+   "an": "weekly hump + trend",
+   "n": 141,
+   "stat": -0.1312,
+   "p": 0.102
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "later posts (not launches)",
+   "win": "14 days",
+   "an": "per thread, split credit",
+   "n": 141,
+   "stat": 0.3906,
+   "p": 0.596
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "later posts (not launches)",
+   "win": "14 days",
+   "an": "per thread, whole credit",
+   "n": 141,
+   "stat": 0.5148,
+   "p": 0.612
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "later posts (not launches)",
+   "win": "3 days",
+   "an": "weekly hump",
+   "n": 117,
+   "stat": -0.1065,
+   "p": 0.102
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "later posts (not launches)",
+   "win": "3 days",
+   "an": "weekly hump + trend",
+   "n": 117,
+   "stat": -0.0999,
+   "p": 0.136
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "later posts (not launches)",
+   "win": "3 days",
+   "an": "per thread, split credit",
+   "n": 117,
+   "stat": 0.4514,
+   "p": 0.684
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "later posts (not launches)",
+   "win": "3 days",
+   "an": "per thread, whole credit",
+   "n": 117,
+   "stat": 0.4296,
+   "p": 0.686
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "launches only",
+   "win": "since last post",
+   "an": "weekly hump",
+   "n": 338,
+   "stat": -0.0723,
+   "p": 0.258
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "launches only",
+   "win": "since last post",
+   "an": "weekly hump + trend",
+   "n": 338,
+   "stat": -0.0664,
+   "p": 0.246
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "launches only",
+   "win": "since last post",
+   "an": "per thread, split credit",
+   "n": 338,
+   "stat": 0.0123,
+   "p": 0.038
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "launches only",
+   "win": "since last post",
+   "an": "per thread, whole credit",
+   "n": 338,
+   "stat": 0.1635,
+   "p": 0.024
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "launches only",
+   "win": "14 days",
+   "an": "weekly hump",
+   "n": 318,
+   "stat": -0.0641,
+   "p": 0.276
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "launches only",
+   "win": "14 days",
+   "an": "weekly hump + trend",
+   "n": 318,
+   "stat": -0.0582,
+   "p": 0.246
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "launches only",
+   "win": "14 days",
+   "an": "per thread, split credit",
+   "n": 318,
+   "stat": -0.0668,
+   "p": 0.06
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "launches only",
+   "win": "14 days",
+   "an": "per thread, whole credit",
+   "n": 318,
+   "stat": -0.0039,
+   "p": 0.042
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "launches only",
+   "win": "3 days",
+   "an": "weekly hump",
+   "n": 311,
+   "stat": -0.0804,
+   "p": 0.206
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "launches only",
+   "win": "3 days",
+   "an": "weekly hump + trend",
+   "n": 311,
+   "stat": -0.0745,
+   "p": 0.216
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "launches only",
+   "win": "3 days",
+   "an": "per thread, split credit",
+   "n": 311,
+   "stat": 0.0108,
+   "p": 0.092
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "launches only",
+   "win": "3 days",
+   "an": "per thread, whole credit",
+   "n": 311,
+   "stat": 0.039,
+   "p": 0.066
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "one per site per day",
+   "win": "since last post",
+   "an": "weekly hump",
+   "n": 454,
+   "stat": -0.0847,
+   "p": 0.194
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "one per site per day",
+   "win": "since last post",
+   "an": "weekly hump + trend",
+   "n": 454,
+   "stat": -0.0785,
+   "p": 0.202
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "one per site per day",
+   "win": "since last post",
+   "an": "per thread, split credit",
+   "n": 454,
+   "stat": 0.095,
+   "p": 0.038
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "one per site per day",
+   "win": "since last post",
+   "an": "per thread, whole credit",
+   "n": 454,
+   "stat": 0.1946,
+   "p": 0.022
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "one per site per day",
+   "win": "14 days",
+   "an": "weekly hump",
+   "n": 416,
+   "stat": -0.085,
+   "p": 0.168
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "one per site per day",
+   "win": "14 days",
+   "an": "weekly hump + trend",
+   "n": 416,
+   "stat": -0.0797,
+   "p": 0.202
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "one per site per day",
+   "win": "14 days",
+   "an": "per thread, split credit",
+   "n": 416,
+   "stat": 0.0134,
+   "p": 0.098
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "one per site per day",
+   "win": "14 days",
+   "an": "per thread, whole credit",
+   "n": 416,
+   "stat": 0.1288,
+   "p": 0.11
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "one per site per day",
+   "win": "3 days",
+   "an": "weekly hump",
+   "n": 385,
+   "stat": -0.0863,
+   "p": 0.198
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "one per site per day",
+   "win": "3 days",
+   "an": "weekly hump + trend",
+   "n": 385,
+   "stat": -0.0805,
+   "p": 0.172
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "one per site per day",
+   "win": "3 days",
+   "an": "per thread, split credit",
+   "n": 385,
+   "stat": 0.0778,
+   "p": 0.196
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "one per site per day",
+   "win": "3 days",
+   "an": "per thread, whole credit",
+   "n": 385,
+   "stat": 0.0896,
+   "p": 0.162
+  }
+ ],
+ "rank": [
+  {
+   "load": "session span",
+   "fin": "every post",
+   "win": "since last post",
+   "rho": -0.10436505531797012,
+   "p": 0.23333333333333334,
+   "null": -0.06119063490139723
+  },
+  {
+   "load": "session span",
+   "fin": "every post",
+   "win": "14 days",
+   "rho": -0.08561083505029693,
+   "p": 0.28,
+   "null": -0.05651641792336859
+  },
+  {
+   "load": "session span",
+   "fin": "every post",
+   "win": "3 days",
+   "rho": -0.04668806378447634,
+   "p": 0.3233333333333333,
+   "null": -0.02042825977803556
+  },
+  {
+   "load": "session span",
+   "fin": "top-level posts",
+   "win": "since last post",
+   "rho": -0.055016058659556416,
+   "p": 0.38333333333333336,
+   "null": -0.035626092941115364
+  },
+  {
+   "load": "session span",
+   "fin": "top-level posts",
+   "win": "14 days",
+   "rho": -0.050833665183440964,
+   "p": 0.37666666666666665,
+   "null": -0.03517160257631109
+  },
+  {
+   "load": "session span",
+   "fin": "top-level posts",
+   "win": "3 days",
+   "rho": -0.03131979673459494,
+   "p": 0.48333333333333334,
+   "null": -0.029720423498450402
+  },
+  {
+   "load": "session span",
+   "fin": "later posts (not launches)",
+   "win": "since last post",
+   "rho": -0.015327146493065776,
+   "p": 0.69,
+   "null": -0.045045405751683774
+  },
+  {
+   "load": "session span",
+   "fin": "later posts (not launches)",
+   "win": "14 days",
+   "rho": 0.008338816074242084,
+   "p": 0.8,
+   "null": -0.03024958013747251
+  },
+  {
+   "load": "session span",
+   "fin": "later posts (not launches)",
+   "win": "3 days",
+   "rho": -0.05374673199785307,
+   "p": 0.45666666666666667,
+   "null": -0.049183973371193096
+  },
+  {
+   "load": "session span",
+   "fin": "launches only",
+   "win": "since last post",
+   "rho": -0.11702152985785272,
+   "p": 0.13,
+   "null": -0.038202079401630964
+  },
+  {
+   "load": "session span",
+   "fin": "launches only",
+   "win": "14 days",
+   "rho": -0.06801231885312603,
+   "p": 0.32666666666666666,
+   "null": -0.04430198936925394
+  },
+  {
+   "load": "session span",
+   "fin": "launches only",
+   "win": "3 days",
+   "rho": -0.05983798500614644,
+   "p": 0.34,
+   "null": -0.03823454299911699
+  },
+  {
+   "load": "session span",
+   "fin": "one per site per day",
+   "win": "since last post",
+   "rho": -0.10681713904808074,
+   "p": 0.24333333333333335,
+   "null": -0.06259522655262564
+  },
+  {
+   "load": "session span",
+   "fin": "one per site per day",
+   "win": "14 days",
+   "rho": -0.08859423965926207,
+   "p": 0.2,
+   "null": -0.041566390221098745
+  },
+  {
+   "load": "session span",
+   "fin": "one per site per day",
+   "win": "3 days",
+   "rho": -0.051293566147826236,
+   "p": 0.30333333333333334,
+   "null": -0.02105156084976712
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "every post",
+   "win": "since last post",
+   "rho": -0.06162456498779369,
+   "p": 0.31,
+   "null": -0.029551612791523102
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "every post",
+   "win": "14 days",
+   "rho": -0.0674647661755285,
+   "p": 0.23,
+   "null": -0.016168494727911764
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "every post",
+   "win": "3 days",
+   "rho": -0.040053586578250255,
+   "p": 0.3,
+   "null": -0.003680289834998355
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "top-level posts",
+   "win": "since last post",
+   "rho": -0.03133278217358935,
+   "p": 0.35,
+   "null": -0.0030954040202919126
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "top-level posts",
+   "win": "14 days",
+   "rho": -0.026020655504960438,
+   "p": 0.2866666666666667,
+   "null": 0.009454481707844936
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "top-level posts",
+   "win": "3 days",
+   "rho": -0.012377287601502848,
+   "p": 0.35,
+   "null": 0.007708481223055215
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "later posts (not launches)",
+   "win": "since last post",
+   "rho": -0.014392194885468427,
+   "p": 0.6633333333333333,
+   "null": -0.03701878127326558
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "later posts (not launches)",
+   "win": "14 days",
+   "rho": -0.0220330436137611,
+   "p": 0.7233333333333334,
+   "null": -0.05260834184601
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "later posts (not launches)",
+   "win": "3 days",
+   "rho": -0.08338058590300743,
+   "p": 0.3333333333333333,
+   "null": -0.06457171857956612
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "launches only",
+   "win": "since last post",
+   "rho": -0.09413685787004171,
+   "p": 0.18,
+   "null": -0.03863925584777603
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "launches only",
+   "win": "14 days",
+   "rho": -0.05900583479058815,
+   "p": 0.23333333333333334,
+   "null": -0.01664787385078865
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "launches only",
+   "win": "3 days",
+   "rho": -0.05418823692366294,
+   "p": 0.23333333333333334,
+   "null": -0.008355047872985091
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "one per site per day",
+   "win": "since last post",
+   "rho": -0.06441102377201031,
+   "p": 0.33666666666666667,
+   "null": -0.03889193084820887
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "one per site per day",
+   "win": "14 days",
+   "rho": -0.0749703499142961,
+   "p": 0.19666666666666666,
+   "null": -0.022331167650674374
+  },
+  {
+   "load": "session span, capped 14d",
+   "fin": "one per site per day",
+   "win": "3 days",
+   "rho": -0.04954918884291081,
+   "p": 0.24333333333333335,
+   "null": -0.011697716294128848
+  },
+  {
+   "load": "git span",
+   "fin": "every post",
+   "win": "since last post",
+   "rho": -0.11652916529598142,
+   "p": 0.4066666666666667,
+   "null": -0.0978777464203473
+  },
+  {
+   "load": "git span",
+   "fin": "every post",
+   "win": "14 days",
+   "rho": -0.07644419724016135,
+   "p": 0.54,
+   "null": -0.08233255276416711
+  },
+  {
+   "load": "git span",
+   "fin": "every post",
+   "win": "3 days",
+   "rho": -0.03830271655383763,
+   "p": 0.6866666666666666,
+   "null": -0.06381207039839326
+  },
+  {
+   "load": "git span",
+   "fin": "top-level posts",
+   "win": "since last post",
+   "rho": -0.0583922727981024,
+   "p": 0.58,
+   "null": -0.06913014872656127
+  },
+  {
+   "load": "git span",
+   "fin": "top-level posts",
+   "win": "14 days",
+   "rho": -0.044702373738248175,
+   "p": 0.5766666666666667,
+   "null": -0.05632867011790778
+  },
+  {
+   "load": "git span",
+   "fin": "top-level posts",
+   "win": "3 days",
+   "rho": -0.0360248541302353,
+   "p": 0.62,
+   "null": -0.05285506518690375
+  },
+  {
+   "load": "git span",
+   "fin": "later posts (not launches)",
+   "win": "since last post",
+   "rho": -0.02315736620669356,
+   "p": 0.63,
+   "null": -0.042226483369981124
+  },
+  {
+   "load": "git span",
+   "fin": "later posts (not launches)",
+   "win": "14 days",
+   "rho": 0.03135767093166196,
+   "p": 0.5333333333333333,
+   "null": 0.026444846512111084
+  },
+  {
+   "load": "git span",
+   "fin": "later posts (not launches)",
+   "win": "3 days",
+   "rho": 0.025570493619820972,
+   "p": 0.75,
+   "null": 0.0009712026247900686
+  },
+  {
+   "load": "git span",
+   "fin": "launches only",
+   "win": "since last post",
+   "rho": -0.13231621275343247,
+   "p": 0.19333333333333333,
+   "null": -0.08427604013366345
+  },
+  {
+   "load": "git span",
+   "fin": "launches only",
+   "win": "14 days",
+   "rho": -0.05694439635022594,
+   "p": 0.58,
+   "null": -0.0681454196028187
+  },
+  {
+   "load": "git span",
+   "fin": "launches only",
+   "win": "3 days",
+   "rho": -0.05830029260522533,
+   "p": 0.5433333333333333,
+   "null": -0.0660823579825822
+  },
+  {
+   "load": "git span",
+   "fin": "one per site per day",
+   "win": "since last post",
+   "rho": -0.10819034922173934,
+   "p": 0.41,
+   "null": -0.09258834426995861
+  },
+  {
+   "load": "git span",
+   "fin": "one per site per day",
+   "win": "14 days",
+   "rho": -0.07088534723063869,
+   "p": 0.52,
+   "null": -0.07320270703118237
+  },
+  {
+   "load": "git span",
+   "fin": "one per site per day",
+   "win": "3 days",
+   "rho": -0.03685267586612878,
+   "p": 0.6266666666666667,
+   "null": -0.052480651695898335
+  },
+  {
+   "load": "committing that day",
+   "fin": "every post",
+   "win": "since last post",
+   "rho": -0.02537462991498866,
+   "p": 0.63,
+   "null": -0.04297693353186627
+  },
+  {
+   "load": "committing that day",
+   "fin": "every post",
+   "win": "14 days",
+   "rho": -0.032004778641549936,
+   "p": 0.58,
+   "null": -0.04498967657599945
+  },
+  {
+   "load": "committing that day",
+   "fin": "every post",
+   "win": "3 days",
+   "rho": -0.017553067160690477,
+   "p": 0.61,
+   "null": -0.03538802655955122
+  },
+  {
+   "load": "committing that day",
+   "fin": "top-level posts",
+   "win": "since last post",
+   "rho": -0.01561282615094274,
+   "p": 0.66,
+   "null": -0.04143166629153176
+  },
+  {
+   "load": "committing that day",
+   "fin": "top-level posts",
+   "win": "14 days",
+   "rho": -0.01842633793306439,
+   "p": 0.5433333333333333,
+   "null": -0.026040133663452047
+  },
+  {
+   "load": "committing that day",
+   "fin": "top-level posts",
+   "win": "3 days",
+   "rho": -0.009586500337621413,
+   "p": 0.67,
+   "null": -0.032770378482261886
+  },
+  {
+   "load": "committing that day",
+   "fin": "later posts (not launches)",
+   "win": "since last post",
+   "rho": -0.054980348702321796,
+   "p": 0.39,
+   "null": -0.040739109545163354
+  },
+  {
+   "load": "committing that day",
+   "fin": "later posts (not launches)",
+   "win": "14 days",
+   "rho": -0.04728647609813529,
+   "p": 0.25666666666666665,
+   "null": -0.013159119240957803
+  },
+  {
+   "load": "committing that day",
+   "fin": "later posts (not launches)",
+   "win": "3 days",
+   "rho": -0.023267742438146024,
+   "p": 0.54,
+   "null": -0.02829743580864657
+  },
+  {
+   "load": "committing that day",
+   "fin": "launches only",
+   "win": "since last post",
+   "rho": -0.057971328150700344,
+   "p": 0.5233333333333333,
+   "null": -0.062243537579860446
+  },
+  {
+   "load": "committing that day",
+   "fin": "launches only",
+   "win": "14 days",
+   "rho": -0.01583033225409907,
+   "p": 0.6933333333333334,
+   "null": -0.04487875928458888
+  },
+  {
+   "load": "committing that day",
+   "fin": "launches only",
+   "win": "3 days",
+   "rho": -0.028066944266495832,
+   "p": 0.56,
+   "null": -0.03460132538047336
+  },
+  {
+   "load": "committing that day",
+   "fin": "one per site per day",
+   "win": "since last post",
+   "rho": -0.016541285039042886,
+   "p": 0.6966666666666667,
+   "null": -0.046298500614644106
+  },
+  {
+   "load": "committing that day",
+   "fin": "one per site per day",
+   "win": "14 days",
+   "rho": -0.030485482279204248,
+   "p": 0.5833333333333334,
+   "null": -0.04084028775732811
+  },
+  {
+   "load": "committing that day",
+   "fin": "one per site per day",
+   "win": "3 days",
+   "rho": -0.01986555742161123,
+   "p": 0.64,
+   "null": -0.042154522395553784
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "every post",
+   "win": "since last post",
+   "rho": -0.08696673130529632,
+   "p": 0.006666666666666667,
+   "null": -0.01935155046141593
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "every post",
+   "win": "14 days",
+   "rho": -0.1135576640060945,
+   "p": 0.0033333333333333335,
+   "null": -0.025318900739304324
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "every post",
+   "win": "3 days",
+   "rho": -0.09800868293020758,
+   "p": 0.013333333333333334,
+   "null": -0.027027568086985122
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "top-level posts",
+   "win": "since last post",
+   "rho": -0.11313888359852485,
+   "p": 0.0,
+   "null": -0.022876015028481397
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "top-level posts",
+   "win": "14 days",
+   "rho": -0.11194314109112315,
+   "p": 0.0,
+   "null": -0.01149535986979933
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "top-level posts",
+   "win": "3 days",
+   "rho": -0.0970044756479734,
+   "p": 0.03,
+   "null": -0.02662772477794899
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "later posts (not launches)",
+   "win": "since last post",
+   "rho": -0.1319742628599131,
+   "p": 0.14666666666666667,
+   "null": -0.10146010440292952
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "later posts (not launches)",
+   "win": "14 days",
+   "rho": -0.1784783662586353,
+   "p": 0.24,
+   "null": -0.1613981855013245
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "later posts (not launches)",
+   "win": "3 days",
+   "rho": -0.19176463458974669,
+   "p": 0.29,
+   "null": -0.17912872032827187
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "launches only",
+   "win": "since last post",
+   "rho": -0.13298171650189586,
+   "p": 0.0033333333333333335,
+   "null": -0.044932865280398915
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "launches only",
+   "win": "14 days",
+   "rho": -0.11615799816472462,
+   "p": 0.0,
+   "null": -0.02094984157764427
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "launches only",
+   "win": "3 days",
+   "rho": -0.08357753172775594,
+   "p": 0.01,
+   "null": -0.006433743961770867
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "one per site per day",
+   "win": "since last post",
+   "rho": -0.08102048236577385,
+   "p": 0.02,
+   "null": -0.010136217255051335
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "one per site per day",
+   "win": "14 days",
+   "rho": -0.12043778243329813,
+   "p": 0.013333333333333334,
+   "null": -0.036823999688349464
+  },
+  {
+   "load": "opened in prior 7 days",
+   "fin": "one per site per day",
+   "win": "3 days",
+   "rho": -0.09902262929168759,
+   "p": 0.013333333333333334,
+   "null": -0.023137346988243847
+  }
+ ]
+}

@@ -9218,6 +9218,16 @@
    "discovered": true
   },
   {
+   "id": "judgment/paper",
+   "name": "paper",
+   "url": "https://judge.mino.mobi/paper/",
+   "cat": "data",
+   "commits": 0,
+   "age": "hot",
+   "parent": "judgment",
+   "discovered": true
+  },
+  {
    "id": "judgment/review",
    "name": "review",
    "url": "https://judge.mino.mobi/review/",

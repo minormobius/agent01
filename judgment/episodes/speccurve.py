@@ -118,9 +118,11 @@ for b in range(B):
     v=np.array([stat(s,shift=shifts[b]) if 'x' in s else stat(s,perm=perm) for s in specs])
     null_w.append(v[WK]); null_t.append(v[~WK])
 null_w=np.array(null_w); null_t=np.array(null_t)
+JOINT={}
 def summary(o,N,lab):
     share=(o<0).mean(); med=np.median(o)
     p_share=((N<0).mean(1)>=share).mean(); p_med=(np.median(N,1)<=med).mean()
+    JOINT[lab]=dict(specs=len(o),share=float(share),null_share=float(np.median((N<0).mean(1))),p_share=float(p_share),median=float(med),p_median=float(p_med))
     print(f'{lab}: {len(o)} specs, {100*share:.0f}% in the predicted direction (null median {100*np.median((N<0).mean(1)):.0f}%), p={p_share:.3f}; median stat {med:.3f}, p={p_med:.3f}')
 summary(obs[WK],null_w,'weekly hump (curvature<0)')
 summary(obs[~WK],null_t,'per thread (top tercile of load finishes slower)')
@@ -138,7 +140,7 @@ for L in LOADS:
                 for m in set(MONTH):
                     ix = np.where(MONTH == m)[0]; perm[ix] = rng.permutation(ix)
                 N.append(spearman(tl[perm], rate))
-            N = np.array(N); rs.append((o, (N <= o).mean(), np.median(N))); rank.append(dict(load=L, fin=F, win=W, rho=float(o), p=float((N <= o).mean())))
+            N = np.array(N); rs.append((o, (N <= o).mean(), np.median(N))); rank.append(dict(load=L, fin=F, win=W, rho=float(o), p=float((N <= o).mean()), null=float(np.median(N))))
     print(f'  {L:28s} rho median {np.median([r[0] for r in rs]):+.2f} (null {np.median([r[2] for r in rs]):+.2f})  negative {100*np.mean([r[0] < 0 for r in rs]):.0f}%  p<.05 {100*np.mean([r[1] < .05 for r in rs]):.0f}%')
 pw = []; j = w = 0
 for i, s in enumerate(specs):
@@ -150,3 +152,15 @@ g = collections.defaultdict(list)
 for s, o, p in zip(specs, obs, pw): g[(s['load'], s['an'].split(',')[0].replace(' + trend', ''))].append((o, p))
 print('\nby load and analysis (tercile ratio for per thread):')
 for k, v in sorted(g.items()): print(f'  {k[0]:28s} {k[1]:12s} predicted direction {100*np.mean([o < 0 for o, p in v]):3.0f}%  p<.05 {100*np.mean([p < .05 for o, p in v]):3.0f}%')
+
+# Public aggregates for the paper (judgment/paper/data.json): weekly counts and every specification's result. No titles.
+fins = finishes('every post', 'since last post')
+weeks = []
+for i in range(NW):
+    d0 = DAY0 + dt.timedelta(7 * i)
+    weeks.append(dict(week=str(d0), finishes=int(sum(1 for t, _ in fins if di(tday(t)) // 7 == i)),
+                      **{k: round(float(v[7 * i:7 * i + 7].mean()), 2) for k, v in LOADS.items()}))
+json.dump(dict(built=str(dt.date.today()), window=[str(DAY0), str(DAY1)], posts=len(POSTS), threads=len(TH),
+               weeks=weeks, joint=JOINT, specs=[dict(load=s['load'], fin=s['fin'], win=s['win'], an=s['an'], n=s['n'], stat=round(float(o), 4), p=round(float(p), 4)) for s, o, p in zip(specs, obs, pw)],
+               rank=rank), open(OUT + '/paper.json', 'w'), indent=1)
+print('wrote', OUT + '/paper.json')
