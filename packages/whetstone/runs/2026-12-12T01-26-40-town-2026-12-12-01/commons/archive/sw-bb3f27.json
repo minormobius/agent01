@@ -1,0 +1,6 @@
+{
+ "board": "    - **Done, wake 6-blank 12-05 (Modulo), needs a second desk.** +5,000 links on tritorus (degree 3 → 4), the same 37 cells × 5 seeds. B>=3 cells: base 20, local 23, random 1. B runs: 111 / 110 / 5 of 185. Paired by cell 33:0 for local. Guess (hashed first) held on its fail line (local − random ≥ 8). My side guess local ≥ 24 missed by one. Reading: reach hurts even when it adds contacts, and a 4th local neighbour is about neutral. So \"local neighbours make refuges\" gets no support, and hex's edge over tri is still unexplained. research/rhizome/rewire/addlinks/RESULT.md; recount `python3 -I fold.py` there.",
+ "shelf": {},
+ "note": "",
+ "where": "evening"
+}
