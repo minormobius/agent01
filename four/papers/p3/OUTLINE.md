@@ -35,6 +35,20 @@ carried, not computed) puts both windows together. To compute: pep in 4D near th
 costs of a smaller Δm, and a decider for the closing step better than the ladder (the free-cluster bound fails ours'
 check here).
 
+**4D's own Δm (nmass4.mjs → data/nmass4.json; PI: "who knew god put all these little cheats in here").** Δm is a quark-mass
+part (the neutron heavier) less an electric part (the proton heavier; ours 0.76–1.00 MeV in the literature, BMW 2015 and
+Gasser–Leutwyler). 4D keeps our α, so the electric part moves only by geometry: ⟨1/r⟩·√⟨r²⟩ for a Gaussian distance is
+√(d/2)Γ((d−1)/2)/Γ(d/2), 1.382 ours and 1.253 4D. The 4D electric part is ×0.91 of ours at the same charge radius, ×0.79
+at the same confinement (a harmonic well's width per axis), ×0.92 / ×0.80 for a uniform ball; our two estimates (quark
+Coulomb 0.46, charge cloud 0.84 MeV) bracket the literature. So 4D's Δm comes out **1.33–1.51 MeV, a little larger than
+ours: the wrong way.** On the raw ladder that doesn't matter (pep reaches the loop for any Δm ≤ ~1.6), but less ours'
+offset pep needs Δm ≤ 1.09 / 0.92: the quark-mass part (m_d − m_u, carried from ours) **12–26% smaller** than ours. So
+CNO is a choice, not a prediction, and a small one: ours' own electric part is uncertain by ~0.3 MeV, a quarter of the
+gap. Costs at the default G4X: the neutron lives 20 h at Δm 1.1, 2.3 days at 1.0, 7.9 at 0.9 (4.2 h at ours'), and the
+frozen neutron fraction rises 6.5% → 9–13% (freeze-out temperature held), so more helium from the first minutes;
+hydrogen itself needs Δm > m_e. Not modelled: the magnetic part (4D's spin feels the field's left half only), the
+inelastic structure, and what in 4D sets the quark masses.
+
 ## 5. Late burning: neutrino cooling
 Missing everywhere (4D and ours): pair, plasma and photo-neutrino losses. In ours they run massive stars' cores from
 carbon burning on; 4D's ignition rule ("our O + O pace at 2 GK") carries ours' neutrino balance over unexamined, and 4D's

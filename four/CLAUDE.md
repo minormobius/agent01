@@ -993,6 +993,18 @@ for games, and this is a modelling programme with publications to come. The game
   [K] k=3` gives ours ≤ −19.4 MeV (K 240) against +4.97 measured (the central-force model, no spin–orbit, underbinds ¹²C by
   9–14 MeV and binds compact four-cluster shapes, ¹⁵N and ¹⁶O, too well: 4α −158 against −128 measured at K 80 with
   screening), so its 4D ≤ −102 MeV decides nothing; it settled the ceryllium step only because ours' check passed there.
+  **4D's own neutron–proton mass difference (same day; PI: "who knew god put all these little cheats in here").**
+  `fusion/tools/nmass4.mjs [a=0.84]` (~30 s) → `papers/p3/data/nmass4.json` (reads cno4.json). The book keeps ours' α under
+  the pinned 1/r, so Δm's electric part (the proton heavier; ours 0.76–1.00 MeV: Gasser–Leutwyler 1982, BMW 2015's lattice
+  −1.00(16) QED / +2.52(30) QCD) moves only by geometry: ⟨1/r⟩·√⟨r²⟩ = √(d/2)Γ((d−1)/2)/Γ(d/2) for a Gaussian distance
+  (1.382 / 1.253), a uniform ball by Monte Carlo (1.293 / 1.192). Quark Coulomb (E_C(p) − E_C(n) = ⅓αħc⟨1/r₁₂⟩, ⟨r₁₂²⟩ =
+  3a²) gives ours 0.46 MeV, a classical cloud 0.84: they bracket the literature. 4D over ours: ×0.91 at the same charge
+  radius, ×0.79 at the same confinement width per axis (×0.92 / ×0.80 for the ball). **So 4D's Δm is 1.33–1.51 MeV, a
+  little above ours: the electric part pushes the wrong way and CNO is not a prediction.** On the raw ladder it needn't
+  be (pep reaches the loop for Δm ≤ ~1.6); less ours' offset pep needs Δm ≤ 1.09 (linear) / 0.92 (quadratic), i.e. the
+  carried quark-mass part ×0.74–0.88 of ours: **a choice of m_d − m_u 12–26% smaller.** Costs at G4X 5.197: neutron life
+  20 h / 2.3 d / 7.9 d at Δm 1.1 / 1.0 / 0.9 (4.2 h at ours'), frozen neutron fraction 9–13% (6.5%; freeze-out T held);
+  hydrogen needs Δm > m_e. Not modelled: the magnetic part, inelastic structure, what sets 4D's quark masses.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,
