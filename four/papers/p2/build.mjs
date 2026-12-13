@@ -10,7 +10,7 @@ import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { linkTerms } from "./glossary.mjs";
-import { deuteron, MN, MT, HB2M, window as nnWindow } from "../../atom/js/nuclear.js";
+import { deuteron, MN, MT, HB2M, E2, window as nnWindow } from "../../atom/js/nuclear.js";
 import { bestNu } from "../../atom/js/brink.js";
 import { NUCLEI } from "../../atom/js/nucleidata.js";
 import * as W from "../../atom/js/weak.js";
@@ -35,6 +35,7 @@ export function numbers() {
     const N4 = Object.values(NET4MOD.NET4), Bk = (b, k) => b.species.find((x) => x.key === k).B, gap = N4.map((b) => Bk(b, "1-3") - Bk(b, "2-3")), he3Q = gap.map((g) => g - W.Q_NP + W.ME), life = N4.map((b) => b.species.find((x) => x.key === "2-3").half / 3.15576e7);
     if (!N4.every((b) => b.reactions.some((r) => r.r.join() === "2-3" && r.p.join() === "1-3"))) throw new Error("section 2 describes helium-3's capture, and data4.js has none: rates4.mjs amend");
     Object.assign(t, { gapLo: f(Math.min(...gap), 2), gapHi: f(Math.max(...gap), 2), he3QLo: f(Math.min(...he3Q), 2), he3QHi: f(Math.max(...he3Q), 2), he3CoreLife: `${f(Math.min(...life), 0)}–${f(Math.max(...life), 0)}`,
+      ...he3Numbers(gap),
       dmHe3Lo: f(Math.min(...gap) + W.ME, 2), dmHe3Hi: f(Math.max(...gap) + W.ME, 2), mnH: f(W.Q_NP - W.ME, 3), dmOurs: f(W.Q_NP, 2) });
     Object.assign(t, { altNow: D.burnAlt ? "yes" : "no", nHe3Before: n0("helium-3"), nHeBefore: n0("helium"), nPastBefore: n0("past helium"), THe3Before: L0["helium-3"] ? range(L0["helium-3"].map((b) => b.T / 1e6), 1) : "—" }); }
   const bis = (test, a, b) => { for (let i = 0; i < 50; i++) { const m = (a + b) / 2; if (test(m)) b = m; else a = m; } return b; };
@@ -250,6 +251,29 @@ function statusNumbers() {
 /* the audit sheet's numbers (text/audit.md): the inputs each problem states, read from the code and data that ran, so
    the sheet hands an auditor what was actually used; and two checks the paper itself does not quote (the window on
    Malfliet–Tjon's shape, the same window in three dimensions) */
+/* helium-3's gap, computed (fusion/tools/he3gap4.mjs → papers/p3/data/he3gap4.json; the helium-3 audit, A8). data4.js must
+   carry it (rates4.mjs amend), and the pre-registered rule must read "captures" at every strength */
+function he3Numbers(gap) {
+  const H = JSON.parse(readFileSync(path.join(here, "../p3/data/he3gap4.json"), "utf8")), F = H.four, N4 = Object.values(NET4MOD.NET4);
+  if (F.length !== N4.length) throw new Error(`he3gap4.json has ${F.length} strengths, data4.js ${N4.length}`);
+  for (const b of N4) { const r = F.find((x) => Math.abs(x.s - b.s) < 1e-4), B = (k) => b.species.find((x) => x.key === k).B;
+    if (!r) throw new Error(`he3gap4.json: no s ${b.s}`);
+    if (Math.abs(B("1-3") - B("2-3") - r.ratio.gap) > 1.5e-3) throw new Error(`data4.js's helium-3 at s ${b.s} is not he3gap4's computed gap: rates4.mjs amend`);
+    // the rule (provenance he3audit): both conventions above m_n − m_H by > 2σ, and the mixed–trial spread inside the margin
+    const m = H.mnH, mix = H.oursGap * r.ECmixed.mean / H.ours.mixed.mean, tri = H.oursGap * r.ECtrial.mean / H.ours.trial.mean;
+    if (!(r.ratio.gap - m > 2 * r.gapErr && r.additive.gap - m > 2 * r.gapErr && Math.abs(mix - tri) < r.ratio.gap - m)) throw new Error(`he3gap4 at s ${b.s}: not "captures" under the pre-registered rule; section 2 says it is`); }
+  const co = F.map((x) => x.overOurs), old = F.map((x) => x.nuc4.gap);
+  const C = H.check; if (!C || C.four.some((x) => x.missing)) throw new Error("he3gap4.json carries no variational check at every strength (he3gap4.mjs svm, then merge)");
+  if (!C.four.every((x) => x.ratio.open && x.additive.open)) throw new Error("he3gap4's variational check closes helium-3's capture somewhere; section 2 says it is open");
+  const vg = C.four.map((x) => x.ratio.gap), vq = C.four.map((x) => x.ratio.Q), dE = C.four.map((x) => Math.abs(x.dE)), dC = C.four.map((x) => Math.abs(x.dEC));
+  const tab = ["| $s$ | $E$, Monte Carlo | $E$, variational | $E_C$, Monte Carlo | $E_C$, variational | gap, Monte Carlo (adopted) | gap, variational | $Q$, adopted | $Q$, variational |", "|---|---|---|---|---|---|---|---|---|",
+    `| ours ($d$ = 3, $s$ = 1) | ${f(H.ours.E.mean, 3)} ± ${f(H.ours.E.err, 3)} | ${f(C.ours.E, 3)} | ${f(H.ours.extrap.mean, 4)} ± ${f(H.ours.extrap.err, 4)} | ${f(C.ours.EC, 4)} | (0.764) | (0.764) | | |`,
+    ...F.map((x, i) => { const c = C.four[i]; return `| ${x.s} | ${f(x.Emc.mean, 3)} ± ${f(x.Emc.err, 3)} | ${f(c.E, 3)} | ${f(x.EC.mean, 4)} ± ${f(x.EC.err, 4)} | ${f(c.EC, 4)} | ${f(x.ratio.gap, 3)} ± ${f(x.gapErr, 3)} | ${f(c.ratio.gap, 3)} | +${f(x.ratio.Q, 3)} | +${f(c.ratio.Q, 3)} |`; })].join("\n").replace(/(\| |\()-(\d)/g, "$1−$2");
+  return { he3CoLo: `×${f(Math.min(...co), 3)}`, he3CoHi: `${f(Math.max(...co), 3)}`, gapOldLo: f(Math.min(...old), 2), gapOldHi: f(Math.max(...old), 2),
+    gapVLo: f(Math.min(...vg), 2), gapVHi: f(Math.max(...vg), 2), he3VQLo: f(Math.min(...vq), 2), he3VQHi: f(Math.max(...vq), 2), he3Table: tab,
+    he3dE: f(Math.max(...dE), 2), he3dC: `${f(100 * Math.max(...dC), 1)}%`, he3dE3: f(H.ours.E.mean - C.ours.E, 2), he3dC3: `${f(100 * C.oursDEC, 1)}%`, he3RatioMin: f(H.mnH / H.oursGap, 3),
+    he3RatioLo: f(Math.min(...C.four.map((x) => x.EC)) / C.ours.EC, 2), he3RatioHi: f(Math.max(...C.four.map((x) => x.EC)) / C.ours.EC, 2) };
+}
 function auditNumbers() {
   const src = (rel) => readFileSync(path.join(here, rel), "utf8"), g = (x, n) => String(+x.toPrecision(n));
   const mt = nnWindow(4, MT), mn4 = nnWindow(4, MN), mn3 = nnWindow(3, MN), [R, At, As] = [MN.triplet.terms[0], MN.triplet.terms[1], MN.singlet.terms[1]];
@@ -266,7 +290,7 @@ function auditNumbers() {
     return `| ${x.m} | ${g(x.life, 3)} | ${c.fate === "explodes" ? "explodes" : "dies"} | ${f(c.remnant, 4)} | ${f(c.returned["1"] ?? 0, 4)} | ${f(c.returned["2"] ?? 0, 4)} | ${f(met, 4)} | ${f(c.iron ?? 0, 4)} |`; };
   const starTable = ["| mass (M~Ch~) | life (Gyr) | end | remnant | hydrogen | helium | past helium | the band |", "|---|---|---|---|---|---|---|---|", ...stars.map(row)].join("\n");
   return { auWinMN: f(mn4.diproton / mn4.deuteron, 2), auWinMT: f(mt.diproton / mt.deuteron, 2), auMTdeut: f(mt.deuteron, 4), auMTours: f(mt.ours, 4), auMTdip: f(mt.diproton, 4), au3deut: f(mn3.deuteron, 4), au3ours: f(mn3.ours, 4), au3dip: f(mn3.diproton, 4),
-    auHB2M: String(HB2M), auVR: String(R.V), auKR: String(R.m), auVt: String(-At.V), auKt: String(At.m), auVs: String(-As.V), auKs: String(As.m),
+    auHB2M: String(HB2M), auVv1: String(-MN.v.terms[1].V), auKv1: String(MN.v.terms[1].m), auVv2: String(-MN.v.terms[2].V), auKv2: String(MN.v.terms[2].m), auE2: String(E2), auVR: String(R.V), auKR: String(R.m), auVt: String(-At.V), auKt: String(At.m), auVs: String(-As.V), auKs: String(As.m),
     auQnp: String(W.Q_NP), auMe: String(W.ME), auGA: String(W.GA), auVud2: String(W.VUD2), auGF: sci(W.GF, 5), auMW: String(W.MW),
     auAv: f(dr.av, 3), auAs: f(dr.as, 3), auAc: f(dr.ac, 4), auAa: f(dr.aa, 3), auBa: f(NS.helium4, 2), auRho: sci(NS.rhoIgnition, 3), auFs: NS.f.join(" and "), auTs: NS.T.map((x) => x / 1e9).join(", "), auZ56: String(NS.oursA56stableZ),
     auU: String(u), auNu4: f(bestNu(4, 1.5152), 4), auNu3: f(bestNu(3, 1), 4), auEa4: e(q480.Ea), auE24: e(q480.E2), auE2t480: e(q480.E2t), auE2t960: e(q960.E2t), auEa3: e(q3.Ea), auE23: e(q3.E2), auE2t3: e(q3.E2t),

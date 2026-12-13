@@ -59,8 +59,11 @@ differed; section 2.2.5):
   and at $s = 1.65$ with a weak force 6–16× weaker than the electron-matched one.
 
 **No helium-3 is left.** In the book's own masses the triton-like nucleus 1-3 is bound more strongly than helium-3 by
-{{gapLo}}–{{gapHi}} MeV over the network's strengths (ours' Coulomb difference, 0.764 MeV, scaled up by the 4D
-nucleus's smaller size). That is more than the neutron outweighs a hydrogen atom, {{mnH}} MeV, so helium-3 swallows an
+{{gapLo}}–{{gapHi}} MeV over the network's strengths: ours' measured difference, 0.764 MeV, times the protons'
+Coulomb energy in four-dimensional helium-3 against ours ({{he3CoLo}}–{{he3CoHi}}), both computed with the Monte Carlo
+that gives the mass-3 binding (a first estimate scaled ours' difference by the nucleus's size instead, and gave
+{{gapOldLo}}–{{gapOldHi}}; a variational calculation of the same problem puts it at {{gapVLo}}–{{gapVHi}}, since the
+Monte Carlo overstates our own helium-3's Coulomb energy by 6%; the [audit sheet](audit.html#a8) has both). That is more than the neutron outweighs a hydrogen atom, {{mnH}} MeV, so helium-3 swallows an
 electron of the plasma, $^3$He + e⁻ → 1-3 + ν, with a half-life of {{he3CoreLife}} years in a core at the
 electron-matched $G_4$, and 1-3 burns with a proton to helium-4. Before that capture was in the network (to 2026-12-12),
 {{nHe3Before}} of the points ended as helium-3, at {{THe3Before}} MK: the coolest cores, where a fast $p + p$ leaves
@@ -217,7 +220,8 @@ the least-closed value it allows.
 - **β decays** from their own endpoints with ¹³N's matrix element and 4D's phase space;
 - **electron captures** in the plasma on every nucleus whose capture is open: ⁷Be's rate in our Sun's core at the
   capture's own energy, scaled to ¹³N's matrix element (helium-3's, at {{he3QLo}}–{{he3QHi}} MeV, is the one that changes
-  an outcome), and 1-3 + p → helium-4 at the network's d + p rate (ours' ³H(p,γ) is not in the REACLIB snapshot; a
+  an outcome; its gap to 1-3 from `fusion/tools/he3gap4.mjs`, the protons' Coulomb energy in each world's helium-3 by the
+  mass-3 Monte Carlo, `papers/p3/data/he3gap4.json`), and 1-3 + p → helium-4 at the network's d + p rate (ours' ³H(p,γ) is not in the REACLIB snapshot; a
   rate 10⁴ times slower changes no point);
 - **(p,α) branches** wherever the compound nucleus sits above its helium-4 threshold, with our ¹⁵N(p,α)'s factor.
 

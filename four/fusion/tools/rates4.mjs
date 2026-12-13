@@ -20,7 +20,7 @@
 import { writeFileSync, readFileSync, existsSync } from "node:fs";
 import { logRate, gamow, KB_MEV } from "../../atom/js/stars.js";
 import { lambda, RX } from "../js/net.js";
-import { table } from "./nuc4.mjs";
+import { table, he3Gap } from "./nuc4.mjs";
 import * as WK from "../../atom/js/weak.js";
 
 /* 4D's own weak force (the roadmap's A1, atom/js/weak.js): G₄ = 10^G4X × G_F/M_W, by default matched to ours at the
@@ -111,9 +111,9 @@ function bake(s) {
    rates, so they can be laid on a network baked before them (`amend`) as well as in a full bake.
    (1) Electron capture in the plasma on every nucleus whose capture is open (atomic Q_EC = B_daughter − B − (m_n − m_p) + m_e
        > 0) bar ⁷Be, which has its own: ⁷Be's in-core rate at its Q (as above) scaled to ¹³N's |M|² (ft ⁷Be/¹³N = 10^(3.32−3.67)).
-       Helium-3 is the one it matters for: nuc4.mjs puts 1-3 above 2-3 by ours' 0.764 MeV × the 4D nucleus's size
-       (0.91–1.07 MeV over s 1.5152–1.85), more than m_n − m_H 0.782, so ³He + e⁻ → ³H is open (Q +0.13 to +0.28 MeV) and a
-       core's helium-3 lives 60–600 yr at the default G₄. Beside an open β⁺ it adds a few per cent.
+       Helium-3 is the one it matters for: nuc4.mjs put 1-3 above 2-3 by ours' 0.764 MeV × the 4D nucleus's size
+       (0.91–1.07 MeV over s 1.5152–1.85), more than m_n − m_H 0.782, so ³He + e⁻ → ³H is open. Computed since (he3gap4.mjs,
+       the helium-3 audit) the gap is 0.86–1.03 MeV: still open, Q +0.08 to +0.25 MeV. Beside an open β⁺ it adds a few per cent.
    (2) 1-3 + p → ⁴He, which nothing else burns, at the network's own d + p rate (same charges; ours' ³H(p,γ) is not in the
        REACLIB snapshot). The stars it feeds don't depend on it: ×10⁻⁴ moves no outcome (dmmap4.mjs tpf=). */
 function extras(b) {
@@ -127,6 +127,9 @@ function extras(b) {
   return out;
 }
 function finish(b) {
+  // helium-3 from its computed gap to 1-3 (nuc4.mjs he3Gap; the helium-3 audit), so amend carries it as a full bake does
+  const h = b.species.find((x) => x.key === "2-3"), t = b.species.find((x) => x.key === "1-3"), G3 = he3Gap(b.s);
+  if (h && t && G3) { h.B = +(t.B - G3.gap).toFixed(3); h.how = `computed (Coulomb computed: 1-3 − ${G3.gap.toFixed(3)} MeV, he3gap4)`; }
   b.reactions = [...b.reactions.filter((r) => !r.added), ...extras(b)];
   const lam = new Map(); for (const r of b.reactions) if (r.lam != null) lam.set(r.r[0], (lam.get(r.r[0]) ?? 0) + r.lam);
   for (const x of b.species) x.half = lam.has(x.key) ? Math.LN2 / lam.get(x.key) : null;

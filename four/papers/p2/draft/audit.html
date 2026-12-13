@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="bd6624956f9dbae0bdd2e2617971fe86106a4d3f3623a32004e3bf7cbf2fe247" />
+<meta name="source-sha256" content="618b8bea3c77fa16ece1efabeae3fb02d818e65b726a768fc2eef52706f4738b" />
 <title>Paper 4 · Audit sheet: what to reproduce, and what would count as agreement</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../../p1/paper.css" />
@@ -30,10 +30,12 @@ how much the paper leans on them. <strong>A1 is what every later number
 sits on</strong>: each star, explosion and galaxy in the paper is
 computed at the strength it finds. <strong>A3 is the paper’s
 headline</strong>: where four-dimensional explosions put the heavy
-elements. A1, A2, A3 and A7 are cheap (seconds to minutes). A4 and A5
-take a few hours of a model you may already have. A6 cannot be redone
-without rebuilding the four-dimensional star; it says what to run of
-ours and what would overturn the paper.</p>
+elements. A1, A2, A3, A7 and A8 are cheap (seconds to minutes). A8,
+added 2026-12-13, decides one nucleus: whether four-dimensional helium-3
+lives, which sorts a third of section 2’s map. A4 and A5 take a few
+hours of a model you may already have. A6 cannot be redone without
+rebuilding the four-dimensional star; it says what to run of ours and
+what would overturn the paper.</p>
 <p>This page is generated (<code>node four/papers/p2/build.mjs</code>
 from <code>text/audit.md</code>): its numbers are read from the same
 data files and code as the paper’s, and the inputs each problem states
@@ -954,6 +956,280 @@ carried as a band.</p>
 <p><strong>Audit status:</strong> reproduced from the star table (Astra,
 2026-12-03), and conditional: every metal it counts comes from
 explosions that rest on the withdrawn ignition (F01).</p>
+<h2 id="a8">A8. Helium-3 against the triton-like nucleus: does
+four-dimensional helium-3 capture an electron?</h2>
+<p><em>Added 2026-12-13, before section 2’s network change is carried
+through sections 3–5. The decision rule was fixed and committed before
+any run (the ledger, S1, “Helium-3’s gap computed, not
+scaled”).</em></p>
+<p><strong>Problem.</strong> Three particles of equal mass
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>N</mi></msub><annotation encoding="application/x-tex">m_N</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ℏ</mi><mn>2</mn></msup><mi>/</mi><msub><mi>m</mi><mi>N</mi></msub></mrow><annotation encoding="application/x-tex">\hbar^2/m_N</annotation></semantics></math>
+= 41.47106 MeV
+fm<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>2</mn></msup><annotation encoding="application/x-tex">^2</annotation></semantics></math>),
+all distinguishable, in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+dimensions of space, every pair interacting through the same central
+potential
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+in fm,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+in MeV):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>200</mn><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mo>−</mo><mn>1.487</mn><msup><mi>r</mi><mn>2</mn></msup></mrow></msup><mo>−</mo><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>89</mn><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mo>−</mo><mn>0.639</mn><msup><mi>r</mi><mn>2</mn></msup></mrow></msup><mo>+</mo><mn>45.925</mn><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mo>−</mo><mn>0.465</mn><msup><mi>r</mi><mn>2</mn></msup></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">V(r) = 200\,e^{-1.487 r^2} - s\left(89\,e^{-0.639 r^2} + 45.925\,e^{-0.465 r^2}\right),</annotation></semantics></math></p>
+<p>the average of A1’s triplet and singlet. This is the book’s mass-3
+force: helium-3 (two protons and a neutron) and the triton-like 1-3 (one
+proton, two neutrons) with the Coulomb force left out, the same problem
+since the force is charge-symmetric. Its ground state has no nodes, so
+it is a bosonic three-body problem. Find, for the internal motion,</p>
+<ol type="a">
+<li><p>the ground state’s energy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>,
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+= 3,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+= 1 (ours), and at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+= 4 and the network’s eight strengths
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+= 1.5152, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85;</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>C</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><msup><mi>e</mi><mn>2</mn></msup><mi>/</mi><msub><mi>r</mi><mn>12</mn></msub><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">E_C = \langle e^2/r_{12}\rangle</annotation></semantics></math>
+in that ground state, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mn>2</mn></msup><annotation encoding="application/x-tex">e^2</annotation></semantics></math>
+= 1.43996 MeV fm (ours’
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+in both worlds; under the pinned law the four-dimensional Coulomb energy
+is also
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mn>2</mn></msup><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">e^2/r</annotation></semantics></math>).
+That is the protons’ Coulomb energy in helium-3, to first order, for
+point protons;</p></li>
+<li><p>the gap
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mn>4</mn></msub><mo>=</mo><mn>0.764</mn><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">V</mi></mrow><mo>×</mo><msub><mi>E</mi><mrow><mi>C</mi><mo>,</mo><mn>4</mn></mrow></msub><mi>/</mi><msub><mi>E</mi><mrow><mi>C</mi><mo>,</mo><mn>3</mn></mrow></msub></mrow><annotation encoding="application/x-tex">g_4 = 0.764\ \mathrm{MeV} \times E_{C,4}/E_{C,3}</annotation></semantics></math>,
+carrying ours’ measured
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi></mi><mn>3</mn></msup><mi mathvariant="normal">H</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi></mi><mn>3</mn></msup><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">e</mi></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">B(^3\mathrm{H}) - B(^3\mathrm{He})</annotation></semantics></math>
+(AME2020: 8.4818 − 7.7180) as the Coulomb energy’s ratio, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><msub><mi>g</mi><mn>4</mn></msub><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>m</mi><mi>n</mi></msub><mo>−</mo><msub><mi>m</mi><mi>H</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q = g_4 - (m_n - m_H)</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>n</mi></msub><mo>−</mo><msub><mi>m</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">m_n - m_H</annotation></semantics></math>
+= 0.782 MeV. Where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Q &gt; 0</annotation></semantics></math>,
+a four-dimensional helium-3 atom (or a helium-3 nucleus in a plasma)
+captures an electron,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi></mi><mn>3</mn></msup><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">e</mi></mrow><mo>+</mo><msup><mi>e</mi><mo>−</mo></msup><mo>→</mo></mrow><annotation encoding="application/x-tex">^3\mathrm{He} + e^- \to</annotation></semantics></math>
+1-3
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi>ν</mi></mrow><annotation encoding="application/x-tex">+ \nu</annotation></semantics></math>.</p></li>
+</ol>
+<p><strong>Check on ours first.</strong> At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+= 3,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+= 1, (b) is our helium-3’s point Coulomb energy. The averaged force is
+the book’s approximation and underbinds our triton: (a) comes out near
+−6.9 MeV, against 8.48 measured (Minnesota’s force with its spin
+dependence kept binds about 8.4). The same approximation holds in both
+worlds, and the gap is taken as a ratio.</p>
+<p><strong>What we found.</strong> Two methods. The Monte Carlo the
+network’s mass-3 bindings come from (<code>atom/js/nuclear.js</code>
+<code>fixedNode</code>, <a class="wk" href="https://en.wikipedia.org/wiki/Diffusion_Monte_Carlo" title="Wikipedia: Diffusion Monte Carlo">diffusion Monte Carlo</a>, two seeds,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>C</mi></msub><annotation encoding="application/x-tex">E_C</annotation></semantics></math>
+as the extrapolated estimate 2·mixed − trial), and a stochastic
+variational calculation (<code>fusion/tools/he3gap4.mjs svm</code>, 150
+correlated Gaussians, every matrix element analytic in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>;
+its
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
+is an upper bound, its
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>C</mi></msub><annotation encoding="application/x-tex">E_C</annotation></semantics></math>
+an expectation value in its eigenvector). Energies in MeV:</p>
+<div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>,
+Monte Carlo</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>,
+variational</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>C</mi></msub><annotation encoding="application/x-tex">E_C</annotation></semantics></math>,
+Monte Carlo</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>C</mi></msub><annotation encoding="application/x-tex">E_C</annotation></semantics></math>,
+variational</th>
+<th>gap, Monte Carlo (adopted)</th>
+<th>gap, variational</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>,
+adopted</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>,
+variational</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ours
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+= 3,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+= 1)</td>
+<td>−6.605 ± 0.101</td>
+<td>−6.895</td>
+<td>0.7868 ± 0.0035</td>
+<td>0.7380</td>
+<td>(0.764)</td>
+<td>(0.764)</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1.5152</td>
+<td>−16.351 ± 0.033</td>
+<td>−16.428</td>
+<td>0.8900 ± 0.0026</td>
+<td>0.8833</td>
+<td>0.864 ± 0.005</td>
+<td>0.914</td>
+<td>+0.082</td>
+<td>+0.132</td>
+</tr>
+<tr class="odd">
+<td>1.55</td>
+<td>−19.545 ± 0.044</td>
+<td>−19.520</td>
+<td>0.9045 ± 0.0031</td>
+<td>0.9062</td>
+<td>0.878 ± 0.005</td>
+<td>0.938</td>
+<td>+0.096</td>
+<td>+0.156</td>
+</tr>
+<tr class="even">
+<td>1.6</td>
+<td>−24.242 ± 0.053</td>
+<td>−24.224</td>
+<td>0.9372 ± 0.0024</td>
+<td>0.9369</td>
+<td>0.910 ± 0.005</td>
+<td>0.970</td>
+<td>+0.128</td>
+<td>+0.188</td>
+</tr>
+<tr class="odd">
+<td>1.65</td>
+<td>−29.272 ± 0.023</td>
+<td>−29.220</td>
+<td>0.9669 ± 0.0024</td>
+<td>0.9655</td>
+<td>0.939 ± 0.005</td>
+<td>1.000</td>
+<td>+0.157</td>
+<td>+0.217</td>
+</tr>
+<tr class="even">
+<td>1.7</td>
+<td>−34.487 ± 0.022</td>
+<td>−34.493</td>
+<td>0.9940 ± 0.0022</td>
+<td>0.9925</td>
+<td>0.965 ± 0.005</td>
+<td>1.027</td>
+<td>+0.183</td>
+<td>+0.245</td>
+</tr>
+<tr class="odd">
+<td>1.75</td>
+<td>−40.029 ± 0.027</td>
+<td>−40.028</td>
+<td>1.0196 ± 0.0021</td>
+<td>1.0180</td>
+<td>0.990 ± 0.005</td>
+<td>1.054</td>
+<td>+0.208</td>
+<td>+0.272</td>
+</tr>
+<tr class="even">
+<td>1.8</td>
+<td>−45.852 ± 0.038</td>
+<td>−45.813</td>
+<td>1.0399 ± 0.0026</td>
+<td>1.0424</td>
+<td>1.010 ± 0.005</td>
+<td>1.079</td>
+<td>+0.227</td>
+<td>+0.297</td>
+</tr>
+<tr class="odd">
+<td>1.85</td>
+<td>−51.879 ± 0.036</td>
+<td>−51.836</td>
+<td>1.0603 ± 0.0023</td>
+<td>1.0657</td>
+<td>1.030 ± 0.005</td>
+<td>1.103</td>
+<td>+0.247</td>
+<td>+0.321</td>
+</tr>
+</tbody>
+</table></div>
+<p>In four dimensions the two agree:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
+within 0.08 MeV,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>C</mi></msub><annotation encoding="application/x-tex">E_C</annotation></semantics></math>
+within 0.8%. The Monte Carlo’s mass-3 energies are the network’s
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>(1-3)
+to the keV, because the code, settings and seeds are the same.
+<strong>In ours they do not agree:</strong> the Monte Carlo’s
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
+is 0.29 MeV above the variational upper bound, and its
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>C</mi></msub><annotation encoding="application/x-tex">E_C</annotation></semantics></math>
+is 6.6% high (mixed and trial estimates far apart; the extrapolation
+doesn’t close the gap). Ours is the ratio’s denominator, so the Monte
+Carlo’s gaps run about 6% under the variational ones. <strong>The
+network carries the Monte Carlo’s gap</strong>, as the rule fixed before
+the runs said it would. Helium-3 captures at every strength under both
+methods and both conventions (the additive one, 0.764 −
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mrow><mi>C</mi><mo>,</mo><mn>3</mn></mrow></msub><annotation encoding="application/x-tex">E_{C,3}</annotation></semantics></math>
++
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mrow><mi>C</mi><mo>,</mo><mn>4</mn></mrow></msub><annotation encoding="application/x-tex">E_{C,4}</annotation></semantics></math>,
+agrees with it to about 0.01 MeV), by 16σ or more on the Monte Carlo’s
+own errors.</p>
+<p><strong>Agreement:</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
+within 0.05 MeV of the variational column (a lower energy than it beats
+it);
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>C</mi></msub><annotation encoding="application/x-tex">E_C</annotation></semantics></math>
+within 1%;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mn>4</mn></msub><annotation encoding="application/x-tex">g_4</annotation></semantics></math>
+within 0.01 MeV.</p>
+<p><strong>It would overturn section 2’s helium-3 finding</strong> if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Q \le 0</annotation></semantics></math>
+at any strength, which needs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>C</mi><mo>,</mo><mn>4</mn></mrow></msub><mi>/</mi><msub><mi>E</mi><mrow><mi>C</mi><mo>,</mo><mn>3</mn></mrow></msub></mrow><annotation encoding="application/x-tex">E_{C,4}/E_{C,3}</annotation></semantics></math>
+below 1.024 (we find 1.20–1.44). Under the rule, helium-3 would then be
+stable there, and figure 1 would go back to its helium-3 points at those
+strengths. The capture’s rate does not matter: we carry our ⁷Be’s
+capture rate in the Sun’s core, scaled to the capture’s own
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>,
+as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>140</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mi>/</mi><mn>0.862</mn><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">V</mi></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>×</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>G</mi><mn>4</mn></msub><msub><mi>m</mi><mi>e</mi></msub><mi>/</mi><msub><mi>G</mi><mi>F</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mspace width="0.167em"></mspace><mfrac><mrow><msub><mi>Ω</mi><mn>4</mn></msub><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>4</mn></msup></mrow><mrow><msub><mi>Ω</mi><mn>3</mn></msub><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup></mrow></mfrac><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mi>/</mi><msub><mi>m</mi><mi>e</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>×</mo><msup><mn>10</mn><mrow><mn>3.32</mn><mo>−</mo><mn>3.67</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\lambda = (140\,\mathrm{d})^{-1}(Q/0.862\ \mathrm{MeV})^2 \times (G_4 m_e/G_F)^2\,\frac{\Omega_4/(2\pi)^4}{\Omega_3/(2\pi)^3}\,(Q/m_e) \times 10^{3.32-3.67}</annotation></semantics></math>
+(a half-life of 59–1659 years at the electron-matched
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mn>4</mn></msub><annotation encoding="application/x-tex">G_4</annotation></semantics></math>,
+A2). Every outcome in figure 1 is unchanged with this rate ×10⁻⁶, with
+1-3 + p ×10⁻⁴, or at either method’s gap.</p>
+<p><strong>Not tested here:</strong> the 0.764 MeV carried from ours (it
+holds charge-symmetry breaking and magnetic terms, ~0.1 MeV in ours,
+scaled with the Coulomb energy); finite-size protons; the neutron–proton
+mass difference, held at ours (with the four-dimensional geometry’s
+estimate, 1.33–1.51 MeV, helium-3 is stable at the low strengths:
+section 2’s “stable only if”).</p>
+<p><strong>Audit status:</strong> not yet audited.</p>
 <hr />
 <h2 id="what-this-sheet-does-not-test">What this sheet does not
 test</h2>
@@ -989,6 +1265,11 @@ node four/atom/tools/evolve.mjs four 1e-17 1.5152 sun grav=1 ledoux=0.02
 node four/fusion/tools/ages4.mjs &lt;its directory&gt; criterion=ledoux
 # A7 (minutes)
 node four/fusion/tools/galaxy4.mjs
+# A8: the variational check (seconds each), the Monte Carlo (about 5 minutes each), then the gaps
+node four/fusion/tools/he3gap4.mjs svm 3 1 n=150 out=v-3-1.json
+node four/fusion/tools/he3gap4.mjs svm 4 1.5152 n=150 out=v-4-1.5152.json    # and each strength to 1.85
+node four/fusion/tools/he3gap4.mjs run 4 1.5152 1 out=r-4-1.5152-1.json      # seeds 1 and 2; d 3 s 1 for ours
+node four/fusion/tools/he3gap4.mjs merge r-*.json v-*.json                   # → four/papers/p3/data/he3gap4.json
 # then every number on this page and in the paper, re-read from what those wrote
 node four/papers/p2/build.mjs</code></pre>
 <p>A check that no longer holds stops the last step.</p>

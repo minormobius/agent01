@@ -1062,6 +1062,26 @@ for games, and this is a modelling programme with publications to come. The game
   at G4X 5.197 s 1.55 climbs past helium from Δm 1.0 (helium at 0.9, the CNO choice), s 1.6 from 2.0; s 1.5152 climbs
   everywhere (12.9 MK at Δm 0.6 → 18.7, where the helium climb sets the pace) until 5-9 can't even capture (Q_EC = 2.41 − Δm):
   at Δm 2.5 the core needs 44–310 MK (G4X 7 → 5.197), more than 400 at G4X ≤ 5. Lower Δm trades against the weak axis (cooler cores).
+  **The helium-3 audit (PI, 2026-12-13: "Should we format this in an auditable form before we go for it?").** The gap was
+  computed, not scaled, under a rule committed before any run (provenance stage `he3audit`): `fusion/tools/he3gap4.mjs run
+  <d> <s> <seed>` (~5 min; nuclear.js `fixedNode`, which gained an `observe` hook, default path bit-identical) gives the
+  protons' ⟨e²/r₁₂⟩ in helium-3 by the mass-3 Monte Carlo (mixed, trial by Metropolis, extrapolated 2·mixed − trial), two
+  seeds, ours and the eight strengths; `merge … net=<pre-audit data4.js>` → **generated** `papers/p3/data/he3gap4.json`
+  (the `nuc4` field is the network's gap at merge time, hence `net=`). Gap = 0.764 × E_C,4/E_C,3: 0.864–1.030 MeV (was
+  0.912–1.065), Q +0.08 to +0.25, ≥ 16σ: **captures at all eight**. The Monte Carlo's energies equal the network's
+  B(1-3) to the keV (same code, settings, seeds). `nuc4.mjs` exports `he3Gap(s)` and takes helium-3 from it; rates4.mjs
+  `finish()` sets 2-3's B from it, so `amend` carries it (done: only 2-3's B, how, half and its capture changed; stages
+  unchanged; windows4: no outcome moved, T within 0.7%; helium-3's core half-life 59–1659 yr). helium-4's Coulomb is
+  still the size estimate (declared). **The check, added after the runs: `he3gap4.mjs svm <d> <s> n=150`** (stochastic
+  variational, correlated Gaussians in two Jacobi vectors, analytic in d, Cholesky + Jacobi; ~2 s; deuteron 2.2020 MeV).
+  In 4D it agrees with the Monte Carlo (E ≤ 0.08 MeV, E_C ≤ 0.8%); **in ours the Monte Carlo is off**: E −6.605 against the
+  variational bound −6.895, E_C 0.787 against 0.738 (+6.6%; mixed and trial far apart). Ours is the ratio's denominator,
+  so the variational gaps are 0.914–1.103 (Q +0.13 to +0.32). The network keeps the rule's (Monte Carlo) gap until the PI
+  says otherwise; nothing in figure 1 depends on which. The book's averaged force underbinds ours' triton (−6.9, real
+  8.48; Minnesota with its spin dependence ~8.4). Audit sheet item A8 (`text/audit.md`, tokens `he3Numbers()`); build.mjs
+  stops if data4.js's gap isn't he3gap4's or the rule's verdict isn't "captures". `dmmap4.mjs helium3` rewrites that block
+  of dmmap4.json from he3gap4.json (the figure's dashed line is now the variational check, not ×0.907); its burn rows were
+  run on the size-estimate gap (rate-insensitive). The rerun of sections 3–5 is held for the PI.
   Carried, not recomputed: the explosion crossing (neutrino4's absorption Q moves a few %), the capture thresholds in the
   collapse (5–15 MeV, small shifts), the drop's valley (~0.1 charge at A 274).
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets

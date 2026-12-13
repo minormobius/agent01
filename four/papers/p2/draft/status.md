@@ -18,8 +18,8 @@ lives from a frozen zero-age core, and then put them in a galaxy. Six things cam
 > rerun the same way, keeps the edge comparison within one gas. The audit's six findings and what has been done about each: [the audit sheet](audit.html#audit-2026-12-03).
 >
 > **Helium-3 decays in the book's own masses (2026-12-13).** The triton-like 1-3 is more bound than helium-3 by more than
-> the neutron outweighs a hydrogen atom, so in a star's plasma helium-3 swallows an electron (a half-life of decades to
-> centuries) and the result burns to helium-4. The network now carries that capture. Section 2's map is redrawn on it:
+> the neutron outweighs a hydrogen atom, so in a star's plasma helium-3 swallows an electron (a half-life of 59–1659 years; the gap
+> computed directly since, [audit item A8](audit.html#a8)) and the result burns to helium-4. The network now carries that capture. Section 2's map is redrawn on it:
 > the 27 Sun-paced cores that stranded as helium-3 now end as helium. The stars of sections 3–5 that held
 > helium-3 ($s$ ≥ 1.65) were computed without it and are yet to be rerun.
 

@@ -43,7 +43,7 @@ const clipRect = (id, X, Y, xr, yr) => { s += `<clipPath id="${id}"><rect x="${X
   const hline = (v, dash, col = "#444") => { s += `<line x1="${X(xr[0])}" y1="${Y(v)}" x2="${X(xr[1])}" y2="${Y(v)}" stroke="${col}" stroke-width="1.2" stroke-dasharray="${dash}"/>`; };
   hline(ME, ""); hline(-ME, ""); hline(0, "2 3");
   // helium-3's capture threshold (network masses; with the geometry factor dashed)
-  s += `<polyline fill="none" stroke="#CC79A7" stroke-width="2" points="${D.helium3.map((h) => `${X(h.s)},${Y(h.dmBelow)}`).join(" ")}"/><polyline fill="none" stroke="#CC79A7" stroke-width="2" stroke-dasharray="5 3" points="${D.helium3.map((h) => `${X(h.s)},${Y(h.dmBelowGeometric)}`).join(" ")}"/>`;
+  s += `<polyline fill="none" stroke="#CC79A7" stroke-width="2" points="${D.helium3.map((h) => `${X(h.s)},${Y(h.dmBelow)}`).join(" ")}"/><polyline fill="none" stroke="#CC79A7" stroke-width="2" stroke-dasharray="5 3" points="${D.helium3.map((h) => `${X(h.s)},${Y(h.dmBelowCheck)}`).join(" ")}"/>`;
   // first minutes: Δm where they leave half the hydrogen (clock 1 s, G4X 5.197); above, more survives
   const mins = D.minutes.filter((r) => r.t1 === 1 && Math.abs(r.gx - 5.197) < 1e-6 && r.dm > 0), Ss = [...new Set(mins.map((r) => r.s))].sort((a, b) => a - b), pts = [];
   for (const sv of Ss) { const rs = mins.filter((r) => r.s === sv).sort((a, b) => a.dm - b.dm), j = rs.findIndex((r) => r.H >= 0.5); if (j > 0) { const a = rs[j - 1], b = rs[j]; pts.push([sv, a.dm + ((0.5 - a.H) / (b.H - a.H)) * (b.dm - a.dm)]); } }
@@ -55,7 +55,7 @@ const clipRect = (id, X, Y, xr, yr) => { s += `<clipPath id="${id}"><rect x="${X
   const lx = W - R + 6;
   rlabel(lx, Y(ME) + 12, "m_e: below, H atoms capture e⁻,", "#333", 10); rlabel(lx, Y(ME) + 23, "neutrons live, core p burn", "#333", 10);
   rlabel(lx, Y(-ME) + 4, "−m_e: free protons decay", "#333", 10); rlabel(lx, Y(0) + 4, "0: the first minutes end all helium", "#333", 10);
-  const h3 = D.helium3.at(-1); rlabel(lx, Y(h3.dmBelow) - 2, "below: helium-3 captures an", "#CC79A7", 10); rlabel(lx, Y(h3.dmBelow) + 10, "electron → triton (dashed: ×0.907)", "#CC79A7", 10);
+  const h3 = D.helium3.at(-1); rlabel(lx, Y(h3.dmBelow) - 2, "below: helium-3 captures an", "#CC79A7", 10); rlabel(lx, Y(h3.dmBelow) + 10, "electron → triton (dashed: variational check)", "#CC79A7", 10);
   if (pts.length) { const p = pts.at(-1); rlabel(lx, Y(p[1]) - 5, "first minutes leave half the H (1 s, ours' G₄)", "#0072B2", 9); }
   rlabel(X(1.405), Y(2.05), "pep only", "#8a7400", 10);
   rlabel(X(1.405), Y(-0.15), "CNO + pep", "#00714f", 10);

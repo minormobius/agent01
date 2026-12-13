@@ -119,13 +119,16 @@ differed; section 2.2.5):
   and at $s = 1.65$ with a weak force 6–16× weaker than the electron-matched one.
 
 **No helium-3 is left.** In the book's own masses the triton-like nucleus 1-3 is bound more strongly than helium-3 by
-0.91–1.06 MeV over the network's strengths (ours' Coulomb difference, 0.764 MeV, scaled up by the 4D
-nucleus's smaller size). That is more than the neutron outweighs a hydrogen atom, 0.782 MeV, so helium-3 swallows an
-electron of the plasma, $^3$He + e⁻ → 1-3 + ν, with a half-life of 40–414 years in a core at the
+0.86–1.03 MeV over the network's strengths: ours' measured difference, 0.764 MeV, times the protons'
+Coulomb energy in four-dimensional helium-3 against ours (×1.131–1.348), both computed with the Monte Carlo
+that gives the mass-3 binding (a first estimate scaled ours' difference by the nucleus's size instead, and gave
+0.91–1.06; a variational calculation of the same problem puts it at 0.91–1.10, since the
+Monte Carlo overstates our own helium-3's Coulomb energy by 6%; the [audit sheet](audit.html#a8) has both). That is more than the neutron outweighs a hydrogen atom, 0.782 MeV, so helium-3 swallows an
+electron of the plasma, $^3$He + e⁻ → 1-3 + ν, with a half-life of 59–1659 years in a core at the
 electron-matched $G_4$, and 1-3 burns with a proton to helium-4. Before that capture was in the network (to 2026-12-12),
 27 of the points ended as helium-3, at 1.0–3.6 MK: the coolest cores, where a fast $p + p$ leaves
 $^3$He + $^3$He, with its high barrier, too slow to finish the chain. With it every one of them ends as helium-4, its
-core a few per cent cooler. Helium-3 is stable only if the neutron–proton mass difference is above 1.42–1.58 MeV
+core a few per cent cooler. Helium-3 is stable only if the neutron–proton mass difference is above 1.37–1.54 MeV
 (ours is 1.29), an axis this paper holds at ours.
 
 $p + p$'s weak factor against ours runs from 0.023 at $s = 1.5152$ to 9.1 at 1.85 at the electron-matched
@@ -276,8 +279,9 @@ the least-closed value it allows.
   barrier) put through 4D's barrier;
 - **β decays** from their own endpoints with ¹³N's matrix element and 4D's phase space;
 - **electron captures** in the plasma on every nucleus whose capture is open: ⁷Be's rate in our Sun's core at the
-  capture's own energy, scaled to ¹³N's matrix element (helium-3's, at 0.13–0.28 MeV, is the one that changes
-  an outcome), and 1-3 + p → helium-4 at the network's d + p rate (ours' ³H(p,γ) is not in the REACLIB snapshot; a
+  capture's own energy, scaled to ¹³N's matrix element (helium-3's, at 0.08–0.25 MeV, is the one that changes
+  an outcome; its gap to 1-3 from `fusion/tools/he3gap4.mjs`, the protons' Coulomb energy in each world's helium-3 by the
+  mass-3 Monte Carlo, `papers/p3/data/he3gap4.json`), and 1-3 + p → helium-4 at the network's d + p rate (ours' ³H(p,γ) is not in the REACLIB snapshot; a
   rate 10⁴ times slower changes no point);
 - **(p,α) branches** wherever the compound nucleus sits above its helium-4 threshold, with our ¹⁵N(p,α)'s factor.
 

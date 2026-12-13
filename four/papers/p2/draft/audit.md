@@ -7,8 +7,9 @@
 For an independent auditor with their own code and their own machine. Each item is a self-contained problem, the
 numbers we got, and the tolerance within which we would call it reproduced. Items are ordered by how much the paper
 leans on them. **A1 is what every later number sits on**: each star, explosion and galaxy in the paper is computed at the
-strength it finds. **A3 is the paper's headline**: where four-dimensional explosions put the heavy elements. A1, A2, A3
-and A7 are cheap (seconds to minutes). A4 and A5 take a few hours of a model you may already have. A6 cannot be redone
+strength it finds. **A3 is the paper's headline**: where four-dimensional explosions put the heavy elements. A1, A2, A3,
+A7 and A8 are cheap (seconds to minutes). A8, added 2026-12-13, decides one nucleus: whether four-dimensional helium-3
+lives, which sorts a third of section 2's map. A4 and A5 take a few hours of a model you may already have. A6 cannot be redone
 without rebuilding the four-dimensional star; it says what to run of ours and what would overturn the paper.
 
 This page is generated (`node four/papers/p2/build.mjs` from `text/audit.md`): its numbers are read from the same data
@@ -337,6 +338,79 @@ galaxy choice (inflow, outflow, mass function, pace, the stars' endings) it span
 
 **Audit status:** reproduced from the star table (Astra, 2026-12-03), and conditional: every metal it counts comes from explosions that rest on the withdrawn ignition (F01).
 
+## A8. Helium-3 against the triton-like nucleus: does four-dimensional helium-3 capture an electron? {#a8}
+
+*Added 2026-12-13, before section 2's network change is carried through sections 3–5. The decision rule was fixed and
+committed before any run (the ledger, S1, "Helium-3's gap computed, not scaled").*
+
+**Problem.** Three particles of equal mass $m_N$ ($\hbar^2/m_N$ = 41.47106 MeV fm$^2$), all distinguishable, in $d$
+dimensions of space, every pair interacting through the same central potential ($r$ in fm, $V$ in MeV):
+
+$$V(r) = 200\,e^{-1.487 r^2} - s\left(89\,e^{-0.639 r^2} + 45.925\,e^{-0.465 r^2}\right),$$
+
+the average of A1's triplet and singlet. This is the book's mass-3 force: helium-3 (two protons and a neutron) and the
+triton-like 1-3 (one proton, two neutrons) with the Coulomb force left out, the same problem since the force is
+charge-symmetric. Its ground state has no nodes, so it is a bosonic three-body problem. Find, for the internal motion,
+
+(a) the ground state's energy $E$, at $d$ = 3, $s$ = 1 (ours), and at $d$ = 4 and the network's eight strengths
+$s$ = 1.5152, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85;
+
+(b) $E_C = \langle e^2/r_{12}\rangle$ in that ground state, with $e^2$ = 1.43996 MeV fm (ours' $\alpha$ in both
+worlds; under the pinned law the four-dimensional Coulomb energy is also $e^2/r$). That is the protons' Coulomb energy
+in helium-3, to first order, for point protons;
+
+(c) the gap $g_4 = 0.764\ \mathrm{MeV} \times E_{C,4}/E_{C,3}$, carrying ours' measured $B(^3\mathrm{H}) - B(^3\mathrm{He})$
+(AME2020: 8.4818 − 7.7180) as the Coulomb energy's ratio, and $Q = g_4 - (m_n - m_H)$ with $m_n - m_H$ = 0.782 MeV.
+Where $Q > 0$, a four-dimensional helium-3 atom (or a helium-3 nucleus in a plasma) captures an electron,
+$^3\mathrm{He} + e^- \to$ 1-3 $+ \nu$.
+
+**Check on ours first.** At $d$ = 3, $s$ = 1, (b) is our helium-3's point Coulomb energy. The averaged force is the book's
+approximation and underbinds our triton: (a) comes out near −6.9 MeV, against 8.48 measured (Minnesota's force with its
+spin dependence kept binds about 8.4). The same approximation holds in both worlds, and the gap is taken as a ratio.
+
+**What we found.** Two methods. The Monte Carlo the network's mass-3 bindings come from (`atom/js/nuclear.js` `fixedNode`,
+diffusion Monte Carlo, two seeds, $E_C$ as the extrapolated estimate 2·mixed − trial), and a stochastic variational
+calculation (`fusion/tools/he3gap4.mjs svm`, 150 correlated Gaussians, every matrix element analytic in $d$; its $E$ is an
+upper bound, its $E_C$ an expectation value in its eigenvector). Energies in MeV:
+
+| $s$ | $E$, Monte Carlo | $E$, variational | $E_C$, Monte Carlo | $E_C$, variational | gap, Monte Carlo (adopted) | gap, variational | $Q$, adopted | $Q$, variational |
+|---|---|---|---|---|---|---|---|---|
+| ours ($d$ = 3, $s$ = 1) | −6.605 ± 0.101 | −6.895 | 0.7868 ± 0.0035 | 0.7380 | (0.764) | (0.764) | | |
+| 1.5152 | −16.351 ± 0.033 | −16.428 | 0.8900 ± 0.0026 | 0.8833 | 0.864 ± 0.005 | 0.914 | +0.082 | +0.132 |
+| 1.55 | −19.545 ± 0.044 | −19.520 | 0.9045 ± 0.0031 | 0.9062 | 0.878 ± 0.005 | 0.938 | +0.096 | +0.156 |
+| 1.6 | −24.242 ± 0.053 | −24.224 | 0.9372 ± 0.0024 | 0.9369 | 0.910 ± 0.005 | 0.970 | +0.128 | +0.188 |
+| 1.65 | −29.272 ± 0.023 | −29.220 | 0.9669 ± 0.0024 | 0.9655 | 0.939 ± 0.005 | 1.000 | +0.157 | +0.217 |
+| 1.7 | −34.487 ± 0.022 | −34.493 | 0.9940 ± 0.0022 | 0.9925 | 0.965 ± 0.005 | 1.027 | +0.183 | +0.245 |
+| 1.75 | −40.029 ± 0.027 | −40.028 | 1.0196 ± 0.0021 | 1.0180 | 0.990 ± 0.005 | 1.054 | +0.208 | +0.272 |
+| 1.8 | −45.852 ± 0.038 | −45.813 | 1.0399 ± 0.0026 | 1.0424 | 1.010 ± 0.005 | 1.079 | +0.227 | +0.297 |
+| 1.85 | −51.879 ± 0.036 | −51.836 | 1.0603 ± 0.0023 | 1.0657 | 1.030 ± 0.005 | 1.103 | +0.247 | +0.321 |
+
+In four dimensions the two agree: $E$ within 0.08 MeV, $E_C$ within 0.8%. The Monte Carlo's mass-3 energies are
+the network's $B$(1-3) to the keV, because the code, settings and seeds are the same. **In ours they do not agree:**
+the Monte Carlo's $E$ is 0.29 MeV above the variational upper bound, and its $E_C$ is 6.6% high (mixed and trial
+estimates far apart; the extrapolation doesn't close the gap). Ours is the ratio's denominator, so the Monte Carlo's
+gaps run about 6% under the variational ones. **The network carries the Monte Carlo's gap**, as the rule fixed before the
+runs said it would. Helium-3 captures at every strength under both methods and both conventions (the additive one,
+0.764 − $E_{C,3}$ + $E_{C,4}$, agrees with it to about 0.01 MeV), by 16σ or more on the Monte Carlo's own errors.
+
+**Agreement:** $E$ within 0.05 MeV of the variational column (a lower energy than it beats it); $E_C$ within 1%; $g_4$ within
+0.01 MeV.
+
+**It would overturn section 2's helium-3 finding** if $Q \le 0$ at any strength, which needs $E_{C,4}/E_{C,3}$ below
+1.024 (we find 1.20–1.44). Under the rule, helium-3 would then be stable there, and figure 1 would go back to its
+helium-3 points at those strengths. The capture's rate does not matter: we carry our ⁷Be's capture rate in the Sun's
+core, scaled to the capture's own $Q$, as
+$\lambda = (140\,\mathrm{d})^{-1}(Q/0.862\ \mathrm{MeV})^2 \times (G_4 m_e/G_F)^2\,\frac{\Omega_4/(2\pi)^4}{\Omega_3/(2\pi)^3}\,(Q/m_e) \times 10^{3.32-3.67}$
+(a half-life of 59–1659 years at the electron-matched $G_4$, A2). Every outcome in figure 1 is unchanged with this
+rate ×10⁻⁶, with 1-3 + p ×10⁻⁴, or at either method's gap.
+
+**Not tested here:** the 0.764 MeV carried from ours (it holds charge-symmetry breaking and magnetic terms, ~0.1 MeV in
+ours, scaled with the Coulomb energy); finite-size protons; the neutron–proton mass difference, held at ours (with the
+four-dimensional geometry's estimate, 1.33–1.51 MeV, helium-3 is stable at the low strengths: section 2's "stable only
+if").
+
+**Audit status:** not yet audited.
+
 ---
 
 ## What this sheet does not test
@@ -368,6 +442,11 @@ node four/atom/tools/evolve.mjs four 1e-17 1.5152 sun grav=1 ledoux=0.02
 node four/fusion/tools/ages4.mjs <its directory> criterion=ledoux
 # A7 (minutes)
 node four/fusion/tools/galaxy4.mjs
+# A8: the variational check (seconds each), the Monte Carlo (about 5 minutes each), then the gaps
+node four/fusion/tools/he3gap4.mjs svm 3 1 n=150 out=v-3-1.json
+node four/fusion/tools/he3gap4.mjs svm 4 1.5152 n=150 out=v-4-1.5152.json    # and each strength to 1.85
+node four/fusion/tools/he3gap4.mjs run 4 1.5152 1 out=r-4-1.5152-1.json      # seeds 1 and 2; d 3 s 1 for ours
+node four/fusion/tools/he3gap4.mjs merge r-*.json v-*.json                   # → four/papers/p3/data/he3gap4.json
 # then every number on this page and in the paper, re-read from what those wrote
 node four/papers/p2/build.mjs
 ```

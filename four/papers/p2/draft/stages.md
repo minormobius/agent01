@@ -22,8 +22,8 @@ none: their results were read as they came. That is said plainly rather than rec
 failed, or when it introduced or replaced a convention. Bugs found and fixed on the way are not stages; they are in the
 code's history. Each stage lists what it replaced and by what, the runs behind it, what moved (with the earlier value
 and where it was recorded), and what held. The earlier values are historical: by their nature they are no longer in the
-data. Of the 63 entries, 28 are marked ✓: the value given is recomputed from the committed data each
-time the paper is built, and the build stops if they disagree. 1 marked ⧗ waits on a run in progress.
+data. Of the 67 entries, 29 are marked ✓: the value given is recomputed from the committed data each
+time the paper is built, and the build stops if they disagree. 0 marked ⧗ waits on a run in progress.
 
 ### S1.1 Proton + proton computed (2026-11-11)
 
@@ -322,16 +322,23 @@ time the paper is built, and the build stops if they disagree. 1 marked ⧗ wait
 
 | what held | |
 |---|---|
-| helium-3's gap to 1-3 in the book's masses (MeV), more than m_n − m_H 0.782 | 0.912–1.065 ✓ |
+| helium-3's gap to 1-3 in the book's masses (MeV), more than m_n − m_H 0.782 (ours' 0.764 × the 4D nucleus's size; computed in stage he3audit) | 0.912–1.065 |
 | the grid mass model's comparison, not rerun (its network can't be rebaked from the kept nuclei runs); on the network before the captures | 0 of 56 points differ ✓ |
 
 ### S1.22 Helium-3's gap computed, not scaled (before the rerun of sections 3–5) (2026-12-13)
 
-**Replaced:** nuc4.mjs's helium-3 below 1-3 by ours' 0.764 MeV × the 4D nucleus's size against ours (helium-4's rms radii). **By:** the protons' Coulomb energy in helium-3 from the book's own mass-3 Monte Carlo in each world (fusion/tools/he3gap4.mjs: nuclear.js fixedNode, Minnesota × s, the he4 command's settings), ours as the check and the reference.
+**Replaced:** nuc4.mjs's helium-3 below 1-3 by ours' 0.764 MeV × the 4D nucleus's size against ours (helium-4's rms radii). **By:** the protons' Coulomb energy in helium-3 from the book's own mass-3 Monte Carlo in each world (fusion/tools/he3gap4.mjs: nuclear.js fixedNode, Minnesota × s, the he4 command's settings), ours as the check and the reference; checked after the runs by a stochastic variational calculation of the same problem (he3gap4.mjs svm).
 
 **Decision rule, fixed before the results:** Fixed 2026-12-13, committed before any run. (1) E_C is the extrapolated estimate 2·mixed − trial, two seeds a world; σ the larger of the combined Monte Carlo error and half the seeds' difference, carried into the gap. (2) The adopted gap is the ratio convention, 0.764 × E_C,4/E_C,3; the additive one, 0.764 − E_C,3 + E_C,4, is the check. (3) At a strength, helium-3 captures if both conventions put the gap above m_n − m_H = 0.782 MeV by more than 2σ, is stable if both put it below by more than 2σ, and is undecided otherwise; an estimate whose mixed and trial values differ by more than the gap's margin to 0.782 is undecided too. (4) Captures at every strength: the network keeps the capture with B(2-3) set from the computed gap, and the rerun of sections 3–5 goes ahead. Stable at every strength: helium-3's capture is taken out (the other captures stay), figure 1 goes back to its helium-3 points, and the rerun covers only the other captures. Undecided anywhere: both networks are carried as a band there and nothing is rerun until the PI decides..
 
+| what moved | before | after |
+|---|---|---|
+| helium-3's gap to 1-3 in 4D (MeV): ours' 0.764 × E_C,4/E_C,3, the protons' Coulomb energy in each world's helium-3 by the mass-3 Monte Carlo (he3gap4.json) | 0.912–1.065 | 0.864–1.030 ✓ |
+| helium-3's half-life in a core at the electron-matched G₄ (yr) | 86–414 (s 1.85–1.5152; quoted at first as 60–600, mean lives) | 59–1659 ✓ |
+
 | what held | |
 |---|---|
-| helium-3's gap to 1-3 in 4D, computed (he3gap4.json) | pending: runs under way ⧗ |
+| the rule's verdict at each of the eight strengths: both conventions above m_n − m_H by more than 2σ (σ 0.005 MeV, the margin 0.08–0.25 MeV), the mixed–trial spread inside the margin | captures at all eight (build.mjs he3Numbers stops otherwise) |
+| the Monte Carlo's mass-3 energy against the network's B(1-3), at each strength | equal to the keV (the same code, settings and seeds as the runs behind nuc4.mjs) |
+| the check, not in the rule: the same three-body problem by the stochastic variational method (he3gap4.mjs svm, 150 correlated Gaussians, converged to 10⁻⁴ MeV). In 4D it agrees with the Monte Carlo (E within 0.08 MeV, E_C within 0.8%); in ours the Monte Carlo's E sits 0.29 MeV above the variational bound and its E_C 6.6% high, so the adopted (Monte Carlo) gaps run ~6% under the variational ones | variational gap 0.914–1.103 MeV, Q +0.13 to +0.32: captures at all eight, as adopted; the network keeps the rule's gap pending the PI |
 

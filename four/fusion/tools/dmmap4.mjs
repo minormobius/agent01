@@ -60,10 +60,13 @@ function particles() {
   return DMS.map((dm) => ({ dm, protonDecays: dm < -ME, hydrogenCaptures: dm < ME - BH4, neutronStable: dm <= ME,
     life: Object.fromEntries([4, 5.197, 6, 7].map((gx) => [gx, { neutron: +W.neutronLife(4, G4of(gx), dm).toPrecision(4), freeProton: +W.neutronLife(4, G4of(gx), -dm).toPrecision(4), hydrogenAtom: +hydrogenLife(4, G4of(gx), dm).toPrecision(4), protonInCore: +plasmaLife(G4of(gx), dm).toPrecision(4) }])) })); }
 /* helium-3's electron capture to the triton-like 1-3, by the network's masses: open for Δm < B(1-3) − B(2-3) + m_e. The gap is
-   ours' 0.764 MeV × the 4D nucleus's smaller size (nuc4.mjs); "geometric" also takes nmass4's ⟨1/r⟩·rms factor (×0.907) */
-async function helium3() { const { NET4 } = await import("../data4.js");
-  return Object.entries(NET4).map(([s, M]) => { const b = Object.fromEntries(M.species.map((x) => [x.key, x.B])), gap = b["1-3"] - b["2-3"];
-    return { s: +s, gap: +gap.toFixed(3), dmBelow: +(gap + ME).toFixed(3), dmBelowGeometric: +(0.907 * gap + ME).toFixed(3) }; }); }
+   computed since the helium-3 audit (he3gap4.mjs: ours' 0.764 MeV × the protons' Coulomb energy in 4D helium-3 against ours,
+   by the mass-3 Monte Carlo); "check" is the same by its variational check. (Before 2026-12-13 it was ours' 0.764 × the 4D
+   nucleus's size, with nmass4's ×0.907 geometry factor beside it: the computed gap has the 4D geometry in it.)
+   node four/fusion/tools/dmmap4.mjs helium3   rewrites only this block of dmmap4.json */
+async function helium3() { const { NET4 } = await import("../data4.js"), H = JSON.parse(readFileSync(new URL("../../papers/p3/data/he3gap4.json", import.meta.url), "utf8"));
+  return Object.entries(NET4).map(([s, M]) => { const b = Object.fromEntries(M.species.map((x) => [x.key, x.B])), gap = b["1-3"] - b["2-3"], c = H.check?.four.find((x) => Math.abs(x.s - +s) < 1e-4);
+    return { s: +s, gap: +gap.toFixed(3), dmBelow: +(gap + ME).toFixed(3), ...(c ? { dmBelowCheck: +(c.ratio.gap + ME).toFixed(3) } : {}) }; }); }
 /* where a lifetime equals a clock, in (G4X, Δm): the hydrogen atom living 10 Gyr, a core's free proton living 4.6 Gyr and 1 Myr */
 function lifeLines() { const YRS = 3.15576e7, gxs = Array.from({ length: 41 }, (_, i) => 3 + i * 0.1);
   const root = (f) => { let a = -0.6, b = ME - BH4 - 1e-9; if (f(a) * f(b) > 0) return null; for (let k = 0; k < 60; k++) { const m = (a + b) / 2; if (f(a) * f(m) <= 0) b = m; else a = m; } return +((a + b) / 2).toFixed(4); };
@@ -170,4 +173,5 @@ else if (cmd === "merge") {
     helium3: await helium3(), lifeLines: lifeLines(),
     minutes: files.flatMap((f) => f.minutes ?? []), burn: files.flatMap((f) => f.burn ?? []) };
   write(OUT, out);
-} else console.log("usage: dmmap4.mjs minutes [clock=] [out=] | burn s=<s> [dms=] [gxs=] [out=] | merge <files…> [out=]");
+} else if (cmd === "helium3") { const J = JSON.parse(readFileSync(OUT, "utf8")); J.helium3 = await helium3(); write(OUT, J);
+} else console.log("usage: dmmap4.mjs helium3 | minutes [clock=] [out=] | burn s=<s> [dms=] [gxs=] [out=] | merge <files…> [out=]");

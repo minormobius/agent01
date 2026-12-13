@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="5b1bfad26f1a6d2a4f7cc2d8ca02c84d491bbd4bc25e5f0d3c2f72ee1988af2a" />
+<meta name="source-sha256" content="a815e40796aa6ea03a142e9fb5bacfea81c109c4fa87cb89eb5719fc8c6b43b0" />
 <title>Paper 4 · The windows: which strong and weak forces let a four-dimensional universe burn hydrogen</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../../p1/paper.css" />
@@ -144,12 +144,18 @@ with a weak force 6–16× weaker than the electron-matched one.</li>
 </ul>
 <p><strong>No helium-3 is left.</strong> In the book’s own masses the
 triton-like nucleus 1-3 is bound more strongly than helium-3 by
-0.91–1.06 MeV over the network’s strengths (ours’ Coulomb difference,
-0.764 MeV, scaled up by the 4D nucleus’s smaller size). That is more
-than the neutron outweighs a hydrogen atom, 0.782 MeV, so helium-3
-swallows an electron of the plasma,
+0.86–1.03 MeV over the network’s strengths: ours’ measured difference,
+0.764 MeV, times the protons’ Coulomb energy in four-dimensional
+helium-3 against ours (×1.131–1.348), both computed with the Monte Carlo
+that gives the mass-3 binding (a first estimate scaled ours’ difference
+by the nucleus’s size instead, and gave 0.91–1.06; a variational
+calculation of the same problem puts it at 0.91–1.10, since the Monte
+Carlo overstates our own helium-3’s Coulomb energy by 6%; the <a
+href="audit.html#a8">audit sheet</a> has both). That is more than the
+neutron outweighs a hydrogen atom, 0.782 MeV, so helium-3 swallows an
+electron of the plasma,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>3</mn></msup><annotation encoding="application/x-tex">^3</annotation></semantics></math>He
-+ e⁻ → 1-3 + ν, with a half-life of 40–414 years in a core at the
++ e⁻ → 1-3 + ν, with a half-life of 59–1659 years in a core at the
 electron-matched
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mn>4</mn></msub><annotation encoding="application/x-tex">G_4</annotation></semantics></math>,
 and 1-3 burns with a proton to helium-4. Before that capture was in the
@@ -162,7 +168,7 @@ leaves
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>3</mn></msup><annotation encoding="application/x-tex">^3</annotation></semantics></math>He,
 with its high barrier, too slow to finish the chain. With it every one
 of them ends as helium-4, its core a few per cent cooler. Helium-3 is
-stable only if the neutron–proton mass difference is above 1.42–1.58 MeV
+stable only if the neutron–proton mass difference is above 1.37–1.54 MeV
 (ours is 1.29), an axis this paper holds at ours.</p>
 <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>+</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">p + p</annotation></semantics></math>’s
 weak factor against ours runs from 0.023 at
@@ -534,8 +540,11 @@ through our <a class="wk" href="https://en.wikipedia.org/wiki/Coulomb_barrier" t
 element and 4D’s phase space;</li>
 <li><strong><a class="wk" href="https://en.wikipedia.org/wiki/Electron_capture" title="Wikipedia: Electron capture">electron captures</a></strong> in the plasma on every nucleus
 whose capture is open: ⁷Be’s rate in our Sun’s core at the capture’s own
-energy, scaled to ¹³N’s matrix element (helium-3’s, at 0.13–0.28 MeV, is
-the one that changes an outcome), and 1-3 + p → helium-4 at the
+energy, scaled to ¹³N’s matrix element (helium-3’s, at 0.08–0.25 MeV, is
+the one that changes an outcome; its gap to 1-3 from
+<code>fusion/tools/he3gap4.mjs</code>, the protons’ Coulomb energy in
+each world’s helium-3 by the mass-3 Monte Carlo,
+<code>papers/p3/data/he3gap4.json</code>), and 1-3 + p → helium-4 at the
 network’s d + p rate (ours’ ³H(p,γ) is not in the REACLIB snapshot; a
 rate 10⁴ times slower changes no point);</li>
 <li><strong>(p,α) branches</strong> wherever the compound nucleus sits

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="f7eaa912d305ec1fbece7209edf3b6ec30c1f98ed17232b7b3310d6949856415" />
+<meta name="source-sha256" content="6a2888f3a760fc86d96a3e94185fa354209b5692374c0ac196eca70757d9d181" />
 <title>Paper 4 · Supplement S1: how the model was built, and what each stage changed</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../../p1/paper.css" />
@@ -47,9 +47,9 @@ way are not stages; they are in the code’s history. Each stage lists
 what it replaced and by what, the runs behind it, what moved (with the
 earlier value and where it was recorded), and what held. The earlier
 values are historical: by their nature they are no longer in the data.
-Of the 63 entries, 28 are marked ✓: the value given is recomputed from
+Of the 67 entries, 29 are marked ✓: the value given is recomputed from
 the committed data each time the paper is built, and the build stops if
-they disagree. 1 marked ⧗ waits on a run in progress.</p>
+they disagree. 0 marked ⧗ waits on a run in progress.</p>
 <h3 id="s1.1-proton-proton-computed-2026-11-11">S1.1 Proton + proton
 computed (2026-11-11)</h3>
 <p><strong>Replaced:</strong> a nuclear size guessed for p + p (4 fm).
@@ -1281,8 +1281,9 @@ helium-3)</td>
 <tbody>
 <tr class="odd">
 <td>helium-3’s gap to 1-3 in the book’s masses (MeV), more than m_n −
-m_H 0.782</td>
-<td>0.912–1.065 ✓</td>
+m_H 0.782 (ours’ 0.764 × the 4D nucleus’s size; computed in stage
+he3audit)</td>
+<td>0.912–1.065</td>
 </tr>
 <tr class="even">
 <td>the grid mass model’s comparison, not rerun (its network can’t be
@@ -1301,7 +1302,8 @@ Helium-3’s gap computed, not scaled (before the rerun of sections 3–5)
 <strong>By:</strong> the protons’ Coulomb energy in helium-3 from the
 book’s own mass-3 Monte Carlo in each world (fusion/tools/he3gap4.mjs:
 nuclear.js fixedNode, Minnesota × s, the he4 command’s settings), ours
-as the check and the reference.</p>
+as the check and the reference; checked after the runs by a stochastic
+variational calculation of the same problem (he3gap4.mjs svm).</p>
 <p><strong>Decision rule, fixed before the results:</strong> Fixed
 2026-12-13, committed before any run. (1) E_C is the extrapolated
 estimate 2·mixed − trial, two seeds a world; σ the larger of the
@@ -1321,6 +1323,34 @@ are carried as a band there and nothing is rerun until the PI
 decides..</p>
 <div class="table-wrap"><table>
 <colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>what moved</th>
+<th>before</th>
+<th>after</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>helium-3’s gap to 1-3 in 4D (MeV): ours’ 0.764 × E_C,4/E_C,3, the
+protons’ Coulomb energy in each world’s helium-3 by the mass-3 Monte
+Carlo (he3gap4.json)</td>
+<td>0.912–1.065</td>
+<td>0.864–1.030 ✓</td>
+</tr>
+<tr class="even">
+<td>helium-3’s half-life in a core at the electron-matched G₄ (yr)</td>
+<td>86–414 (s 1.85–1.5152; quoted at first as 60–600, mean lives)</td>
+<td>59–1659 ✓</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<colgroup>
 <col style="width: 50%" />
 <col style="width: 50%" />
 </colgroup>
@@ -1332,8 +1362,26 @@ decides..</p>
 </thead>
 <tbody>
 <tr class="odd">
-<td>helium-3’s gap to 1-3 in 4D, computed (he3gap4.json)</td>
-<td>pending: runs under way ⧗</td>
+<td>the rule’s verdict at each of the eight strengths: both conventions
+above m_n − m_H by more than 2σ (σ 0.005 MeV, the margin 0.08–0.25 MeV),
+the mixed–trial spread inside the margin</td>
+<td>captures at all eight (build.mjs he3Numbers stops otherwise)</td>
+</tr>
+<tr class="even">
+<td>the Monte Carlo’s mass-3 energy against the network’s B(1-3), at
+each strength</td>
+<td>equal to the keV (the same code, settings and seeds as the runs
+behind nuc4.mjs)</td>
+</tr>
+<tr class="odd">
+<td>the check, not in the rule: the same three-body problem by the
+stochastic variational method (he3gap4.mjs svm, 150 correlated
+Gaussians, converged to 10⁻⁴ MeV). In 4D it agrees with the Monte Carlo
+(E within 0.08 MeV, E_C within 0.8%); in ours the Monte Carlo’s E sits
+0.29 MeV above the variational bound and its E_C 6.6% high, so the
+adopted (Monte Carlo) gaps run ~6% under the variational ones</td>
+<td>variational gap 0.914–1.103 MeV, Q +0.13 to +0.32: captures at all
+eight, as adopted; the network keeps the rule’s gap pending the PI</td>
 </tr>
 </tbody>
 </table></div>
