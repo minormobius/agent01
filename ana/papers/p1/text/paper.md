@@ -369,10 +369,12 @@ lane's path.
 
 {{table:layers}}
 
-: **Table 6.** The realistic peak with a highway layer paid for from the ground's road; one centre / four centres.
+: **Table 6.** The realistic peak with a highway layer paid for from the ground's road; one centre / four centres. With
+the grid engine's steady crossing for lights, {{ly.nflips}} verdicts change ({{ly.flips}}: the lit diamond with one centre
+then locks once it has a highway).
 
-On the same road, a sparse highway lets the diamond lattice with rings hold the peak at 114–125 s, a little over half
-the grid's 205–220 s. Part of the gain is storage again: less road on the ground lays the pattern out larger, with
+On the same road, a sparse highway lets the diamond lattice with rings hold the peak at {{ly.d150}}, about two thirds
+of the grid's {{ly.grid}} ({{ly.ratio}}, one centre and four). Part of the gain is storage again: less road on the ground lays the pattern out larger, with
 longer streets. The denser highway takes a third of the budget and splits twice as many streets; Voronoi still locks
 at its gyratories. This is the structured airspace question [@sunil2015] on the ground: there, layers buy capacity by
 removing conflicts; here a layer buys it by removing conflicts where they would cost queue room.

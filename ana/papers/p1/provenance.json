@@ -17,9 +17,9 @@
   },
   {
    "file": "data/recorded.json",
-   "bytes": 5728,
-   "sha256": "03a8d4fe65a5d3a9897a478f990d9131efcac0dc213123deaeaa99e29f4e8a7f",
-   "madeBy": "by hand: transcribed tables and the model constants (each table superseded by its run in data/runs/ once that is in)"
+   "bytes": 1017,
+   "sha256": "92ac9e3cfea9a92de81b362c2414692bdaf26304af9b14081a49cfe9a896f616",
+   "madeBy": "by hand: the model constants and a few recorded values (AUDIT.md names each)"
   },
   {
    "file": "data/retrofit.json",
@@ -87,6 +87,30 @@
    "started": "2026-12-13T19:48:37.505Z",
    "finished": "2026-12-13T20:00:19.336Z",
    "records": 9
+  },
+  {
+   "file": "data/runs/layers-a0.json",
+   "bytes": 9341,
+   "sha256": "d3722e80d86f3f58e5859c20cfa32223abe18949fd10fd1c9b89da932151e153",
+   "madeBy": "BUDGET=1 SPACINGS=0,150,100 LOADS=1 ACCEL=0 node ana/dice/tools/layers.mjs 4 12 4",
+   "commit": "b39637dbc5f1702f520a38d7f157ef7aaabb6cc7",
+   "dirty": false,
+   "node": "v22.23.5",
+   "started": "2026-12-13T21:07:51.072Z",
+   "finished": "2026-12-13T21:15:46.459Z",
+   "records": 24
+  },
+  {
+   "file": "data/runs/layers-a1.json",
+   "bytes": 9337,
+   "sha256": "dfa51b694a0413e5c0469292dd332b5b2263708913f1e0ff0cf2fa37aa7467f2",
+   "madeBy": "BUDGET=1 SPACINGS=0,150,100 LOADS=1 ACCEL=1 node ana/dice/tools/layers.mjs 4 12 4",
+   "commit": "07784f04b453bbb6aacedb06e1d1b0ee11d43a1f",
+   "dirty": false,
+   "node": "v22.23.5",
+   "started": "2026-12-13T21:15:46.510Z",
+   "finished": "2026-12-13T21:23:54.498Z",
+   "records": 24
   },
   {
    "file": "data/runs/microland-a0.json",

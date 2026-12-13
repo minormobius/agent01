@@ -427,17 +427,19 @@ lane's path.
 <span class="tap">Tap a panel to turn it.</span></figcaption>
 </figure>
 
-| ground | no highway | highway every 150 m | every 100 m |
+| ground | no highway | highway every 150 m | highway every 100 m |
 | --- | --- | --- | --- |
-| diamond, lights | steady 231 s / steady 230 s | locking: 8,925 / steady 199 s | locking: 9,615 / steady 198 s |
-| diamond, rings | locking: 5,955 / 9,345 | steady 125 s / steady 114 s | locking: 9,555 / steady 121 s |
-| Kelvin, rings | locking: 6,000 / 7,380 | locking: 9,810 / steady 119 s | locking: 8,940 / 10,200 |
-| Voronoi random, rings | locking: 7,305 / 7,500 | locking: 7,605 / 9,255 | locking: 8,535 / 6,930 |
+| diamond, lights | steady 209 s / steady 212 s | steady 213 s / steady 192 s | steady 175 s / steady 164 s |
+| Kelvin, rings | locking: 6,000 / locking: 7,380 | locking: 9,810 / steady 119 s | locking: 8,940 / locking: 10,200 |
+| diamond, rings | locking: 5,955 / locking: 9,345 | steady 125 s / steady 114 s | locking: 9,555 / steady 121 s |
+| Voronoi random, rings | locking: 7,305 / locking: 7,500 | locking: 7,605 / locking: 9,255 | locking: 8,535 / locking: 6,930 |
 
-: **Table 6.** The realistic peak with a highway layer paid for from the ground's road; one centre / four centres.
+: **Table 6.** The realistic peak with a highway layer paid for from the ground's road; one centre / four centres. With
+the grid engine's steady crossing for lights, 2 verdicts change (diamond, lights, every 150 m, 1 centre; diamond, lights, every 100 m, 1 centre: the lit diamond with one centre
+then locks once it has a highway).
 
-On the same road, a sparse highway lets the diamond lattice with rings hold the peak at 114–125 s, a little over half
-the grid's 205–220 s. Part of the gain is storage again: less road on the ground lays the pattern out larger, with
+On the same road, a sparse highway lets the diamond lattice with rings hold the peak at 114–125 s, about two thirds
+of the grid's 179–187 s (67% and 64%, one centre and four). Part of the gain is storage again: less road on the ground lays the pattern out larger, with
 longer streets. The denser highway takes a third of the budget and splits twice as many streets; Voronoi still locks
 at its gyratories. This is the structured airspace question [@sunil2015] on the ground: there, layers buy capacity by
 removing conflicts; here a layer buys it by removing conflicts where they would cost queue room.

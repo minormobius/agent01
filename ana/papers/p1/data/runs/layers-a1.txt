@@ -1,0 +1,41 @@
+A cube of city 300 m a side. Demand ×1 = 11520 trips an hour.
+
+The highway and ramps come out of the ground's road.
+
+| ground | highway | ramps | highway + ramps | ground road |
+|---|---|---|---|---|
+| diamond, lights | every 150 m | 36 | 2.4 + 0.8 km | 17.1 km |
+| diamond, lights | every 100 m | 81 | 5.4 + 1.9 km | 14.7 km |
+| Kelvin, rings | every 150 m | 36 | 2.4 + 1.0 km | 18.8 km |
+| Kelvin, rings | every 100 m | 78 | 5.1 + 2.2 km | 12.6 km |
+| diamond, rings | every 150 m | 36 | 2.4 + 0.8 km | 17.2 km |
+| diamond, rings | every 100 m | 81 | 5.4 + 1.8 km | 14.3 km |
+| Voronoi random, rings | every 150 m | 36 | 2.4 + 1.0 km | 17.5 km |
+| Voronoi random, rings | every 100 m | 72 | 4.7 + 2.2 km | 14.8 km |
+
+| ground | highway | centres | ×1 |
+|---|---|---|---|
+| diamond, lights | none | 1 | steady, 209 s |
+| diamond, lights | none | 4 | steady, 212 s |
+| diamond, lights | every 150 m | 1 | steady, 213 s; 39 up, stopped 43 at ramps / 383 |
+| diamond, lights | every 150 m | 4 | steady, 192 s; 26 up, stopped 10 at ramps / 280 |
+| diamond, lights | every 100 m | 1 | steady, 175 s; 51 up, stopped 31 at ramps / 266 |
+| diamond, lights | every 100 m | 4 | steady, 164 s; 39 up, stopped 5 at ramps / 231 |
+| Kelvin, rings | none | 1 | locking: 6000 done |
+| Kelvin, rings | none | 4 | locking: 7380 done |
+| Kelvin, rings | every 150 m | 1 | locking: 9810 done; 41 up, stopped 39 at ramps / 102 |
+| Kelvin, rings | every 150 m | 4 | steady, 119 s; 69 up, stopped 57 at ramps / 61 |
+| Kelvin, rings | every 100 m | 1 | locking: 8940 done; 76 up, stopped 31 at ramps / 211 |
+| Kelvin, rings | every 100 m | 4 | locking: 10200 done; 67 up, stopped 19 at ramps / 100 |
+| diamond, rings | none | 1 | locking: 5955 done |
+| diamond, rings | none | 4 | locking: 9345 done |
+| diamond, rings | every 150 m | 1 | steady, 125 s; 32 up, stopped 14 at ramps / 135 |
+| diamond, rings | every 150 m | 4 | steady, 114 s; 36 up, stopped 4 at ramps / 36 |
+| diamond, rings | every 100 m | 1 | locking: 9555 done; 69 up, stopped 43 at ramps / 182 |
+| diamond, rings | every 100 m | 4 | steady, 121 s; 65 up, stopped 3 at ramps / 49 |
+| Voronoi random, rings | none | 1 | locking: 7305 done |
+| Voronoi random, rings | none | 4 | locking: 7500 done |
+| Voronoi random, rings | every 150 m | 1 | locking: 7605 done; 93 up, stopped 129 at ramps / 421 |
+| Voronoi random, rings | every 150 m | 4 | locking: 9255 done; 58 up, stopped 44 at ramps / 347 |
+| Voronoi random, rings | every 100 m | 1 | locking: 8535 done; 73 up, stopped 99 at ramps / 284 |
+| Voronoi random, rings | every 100 m | 4 | locking: 6930 done; 119 up, stopped 219 at ramps / 340 |

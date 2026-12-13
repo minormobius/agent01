@@ -30,9 +30,8 @@ check('provenance.json lists every data file with its hash', JSON.stringify(reco
 const FR = fromRuns();
 for (const c of [...FR.claims, ...claims8()]) check(`${c.id}: ${c.text}`, c.holds, c.value);
 
-// 4. which tables still stand on the hand-transcribed record, not a run (a warning until every run is in)
-const still = Object.keys(JSON.parse(readFileSync(join(HERE, 'data/recorded.json'), 'utf8')).tables).filter((k) => !FR.tables[k]);
-if (still.length) console.log(`  (tables still from recorded.json, their runs not in: ${still.join(', ')})`);
+// 4. every table is made from a run
+check('every table from its raw run', FR.missing.length === 0, FR.missing.join(', ') || `${Object.keys(FR.tables).length} tables`);
 
 console.log(`${fail ? '✗' : '✓'} papers/p1: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

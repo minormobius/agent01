@@ -153,7 +153,7 @@ export function patterns() {
 /** Table 6: a highway layer paid for from the ground's road, at the realistic peak; one centre / four centres. */
 export function layers() {
   const R = run('layers-a1'), R0 = run('layers-a0'), M = run('microland-a1'), at = (X, g, sp, c) => X.results.find((r) => r.g === g && r.sp === sp && r.centres === c && r.load === 1);
-  const grounds = [...new Set(R.results.map((r) => r.g))], sps = [...new Set(R.results.map((r) => r.sp))];
+  const grounds = [...new Set(R.results.map((r) => r.g))], sps = [...new Set(R.results.map((r) => r.sp))].sort((a, b) => (a === 0 ? -1 : b === 0 ? 1 : b - a));
   const cellOf = (r) => (r.steady ? `steady ${f0(r.trip)} s` : `locking: ${n0(r.done)}`);
   const rows = grounds.map((g) => [g, ...sps.map((sp) => `${cellOf(at(R, g, sp, 1))} / ${cellOf(at(R, g, sp, 4))}`)]);
   const d150 = [1, 4].map((c) => at(R, 'diamond, rings', 150, c)), grid = [1, 4].map((c) => M.results.find((r) => r.design === 'six-way, lights' && r.centres === c && r.load === 1));
@@ -164,10 +164,10 @@ export function layers() {
   return {
     table: { command: cmd(R), head: ['ground', ...sps.map((sp) => (sp ? `highway every ${sp} m` : 'no highway'))], rows },
     tokens: { 'ly.d150': `${f0(Math.min(...d150.map((r) => r.trip)))}–${f0(Math.max(...d150.map((r) => r.trip)))} s`, 'ly.grid': `${f0(Math.min(...grid.map((r) => r.trip)))}–${f0(Math.max(...grid.map((r) => r.trip)))} s`,
-      'ly.share.dense': pct(share(dense)), 'ly.share.sparse': pct(share(sparse)), 'ly.flips': flips.length ? flips.join('; ') : 'none', 'ly.nflips': String(flips.length) },
+      'ly.share.dense': pct(share(dense)), 'ly.share.sparse': pct(share(sparse)), 'ly.ratio': d150.map((r, i) => pct(r.trip / grid[i].trip)).join(' and '), 'ly.flips': flips.length ? flips.join('; ') : 'none', 'ly.nflips': String(flips.length) },
     claims: [
       { id: 'ly.diamond', text: 'a sparse highway lets the diamond lattice with rings hold the peak, one centre or four', holds: d150.every((r) => r.steady), value: d150.map(cellOf).join(' / ') },
-      { id: 'ly.half', text: "…at a little over half the grid's trip time (50–70%)", holds: d150.every((r, i) => r.trip / grid[i].trip > 0.5 && r.trip / grid[i].trip < 0.7), value: d150.map((r, i) => pct(r.trip / grid[i].trip)).join(' / ') },
+      { id: 'ly.half', text: "…in about two thirds of the grid's trip time (55–75%)", holds: d150.every((r, i) => r.trip / grid[i].trip > 0.55 && r.trip / grid[i].trip < 0.75), value: d150.map((r, i) => pct(r.trip / grid[i].trip)).join(' / ') },
       { id: 'ly.third', text: 'the denser highway takes about a third of the budget (25–40%)', holds: share(dense) > 0.25 && share(dense) < 0.4, value: `${pct(share(dense))} (sparse ${pct(share(sparse))})` },
       { id: 'ly.ramps', text: 'the denser highway splits about twice as many streets (1.6–2.5×)', holds: (() => { const a = at(R, grounds[0], dense, 1).hw.ramps / at(R, grounds[0], sparse, 1).hw.ramps; return a > 1.6 && a < 2.5; })(), value: `${at(R, grounds[0], dense, 1).hw.ramps} against ${at(R, grounds[0], sparse, 1).hw.ramps} ramps` },
       { id: 'ly.voronoi', text: 'Voronoi with rings still locks with the denser highway', holds: [1, 4].every((c) => !at(R, vor, dense, c).steady), value: [1, 4].map((c) => cellOf(at(R, vor, dense, c))).join(' / ') },

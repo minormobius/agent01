@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="93f27f65b53d51bb4c0404d3b5fcd369e5cf50a80dcca979c4f840b9ca5aa779" />
+<meta name="source-sha256" content="c31884e83600afceef8f8cd8ec0096f958e60a0688cff86314b6517f049eebe7" />
 <title>Streets as tubes: traffic and capacity in cities on the three-dimensional ground of a four-dimensional world</title>
 <meta name="description" content="Traffic in cities whose ground is three-dimensional: streets as tubes, junctions of six streets, the woodpile, roundabouts, Kelvin, diamond and Voronoi patterns on one road budget, a highway one slice up, and what sets capacity." />
 <meta property="og:type" content="article" />
@@ -1004,8 +1004,11 @@ another lane’s path.</p>
 </figure>
 <table>
 <caption><strong>Table 6.</strong> The realistic peak with a highway
-layer paid for from the ground’s road; one centre / four
-centres.</caption>
+layer paid for from the ground’s road; one centre / four centres. With
+the grid engine’s steady crossing for lights, 2 verdicts change
+(diamond, lights, every 150 m, 1 centre; diamond, lights, every 100 m, 1
+centre: the lit diamond with one centre then locks once it has a
+highway).</caption>
 <colgroup>
 <col style="width: 25%" />
 <col style="width: 25%" />
@@ -1017,43 +1020,44 @@ centres.</caption>
 <th>ground</th>
 <th>no highway</th>
 <th>highway every 150 m</th>
-<th>every 100 m</th>
+<th>highway every 100 m</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>diamond, lights</td>
-<td>steady 231 s / steady 230 s</td>
-<td>locking: 8,925 / steady 199 s</td>
-<td>locking: 9,615 / steady 198 s</td>
+<td>steady 209 s / steady 212 s</td>
+<td>steady 213 s / steady 192 s</td>
+<td>steady 175 s / steady 164 s</td>
 </tr>
 <tr class="even">
+<td>Kelvin, rings</td>
+<td>locking: 6,000 / locking: 7,380</td>
+<td>locking: 9,810 / steady 119 s</td>
+<td>locking: 8,940 / locking: 10,200</td>
+</tr>
+<tr class="odd">
 <td>diamond, rings</td>
-<td>locking: 5,955 / 9,345</td>
+<td>locking: 5,955 / locking: 9,345</td>
 <td>steady 125 s / steady 114 s</td>
 <td>locking: 9,555 / steady 121 s</td>
 </tr>
-<tr class="odd">
-<td>Kelvin, rings</td>
-<td>locking: 6,000 / 7,380</td>
-<td>locking: 9,810 / steady 119 s</td>
-<td>locking: 8,940 / 10,200</td>
-</tr>
 <tr class="even">
 <td>Voronoi random, rings</td>
-<td>locking: 7,305 / 7,500</td>
-<td>locking: 7,605 / 9,255</td>
-<td>locking: 8,535 / 6,930</td>
+<td>locking: 7,305 / locking: 7,500</td>
+<td>locking: 7,605 / locking: 9,255</td>
+<td>locking: 8,535 / locking: 6,930</td>
 </tr>
 </tbody>
 </table>
 <p>On the same road, a sparse highway lets the diamond lattice with
-rings hold the peak at 114–125 s, a little over half the grid’s 205–220
-s. Part of the gain is storage again: less road on the ground lays the
-pattern out larger, with longer streets. The denser highway takes a
-third of the budget and splits twice as many streets; Voronoi still
-locks at its gyratories. This is the structured airspace question <span
-class="citation" data-cites="sunil2015">(<a href="#ref-sunil2015"
+rings hold the peak at 114–125 s, about two thirds of the grid’s 179–187
+s (67% and 64%, one centre and four). Part of the gain is storage again:
+less road on the ground lays the pattern out larger, with longer
+streets. The denser highway takes a third of the budget and splits twice
+as many streets; Voronoi still locks at its gyratories. This is the
+structured airspace question <span class="citation"
+data-cites="sunil2015">(<a href="#ref-sunil2015"
 role="doc-biblioref">Sunil et al. 2015</a>)</span> on the ground: there,
 layers buy capacity by removing conflicts; here a layer buys it by
 removing conflicts where they would cost queue room.</p>
