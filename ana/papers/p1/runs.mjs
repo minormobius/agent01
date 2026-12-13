@@ -79,13 +79,15 @@ export function microland() {
   const designs = [...new Set(R.results.map((r) => r.design))], centres = [...new Set(R.results.map((r) => r.centres))].sort();
   const at = (X, d, c, l) => X.results.find((r) => r.design === d && r.centres === c && r.load === l);
   const rows = designs.flatMap((d) => centres.map((c) => [NAMES[d], String(c), ...loads.map((l) => verdict(at(R, d, c, l)))]));
-  const flips = designs.flatMap((d) => centres.flatMap((c) => loads.filter((l) => steady(at(R, d, c, l)) !== steady(at(R0, d, c, l))).map((l) => `${NAMES[d]}, ${c} centre${c > 1 ? 's' : ''}, ×${l}: ${steady(at(R, d, c, l)) ? 'steady' : 'locking'} (a0 ${steady(at(R0, d, c, l)) ? 'steady' : 'locking'})`)));
+  const flips = designs.flatMap((d) => centres.flatMap((c) => loads.filter((l) => steady(at(R, d, c, l)) !== steady(at(R0, d, c, l))).map((l) => `${NAMES[d]}, ${c} centre${c > 1 ? 's' : ''}, ×${l}, ${steady(at(R0, d, c, l)) ? 'steady' : 'locks'} instead`)));
   const lit = designs.filter((d) => /lights/.test(d)), rings = designs.filter((d) => !/lights/.test(d));
   return {
     table: { command: cmd(R), head: ['design', 'centres', ...loads.map((l) => `×${l} (${n0(l * R.peak * R.per * R.K ** 3)} an hour)`)], rows },
     tokens: { 'ml.flips': flips.length ? flips.join('; ') : 'none', 'ml.nflips': String(flips.length) },
     claims: [
       { id: 'ml.lit', text: 'both designs with lights keep up at the realistic peak (×1), one centre or four', holds: lit.every((d) => centres.every((c) => steady(at(R, d, c, 1)))), value: lit.map((d) => centres.map((c) => verdict(at(R, d, c, 1))).join(' / ')).join('; ') },
+      { id: 'ml.slower', text: 'with the steady crossing, every steady lit trip is slower; ring runs are unchanged', holds: lit.every((d) => centres.every((c) => loads.every((l) => { const a = at(R, d, c, l), b = at(R0, d, c, l); return !steady(a) || !steady(b) || b.trip > a.trip; }))) && rings.every((d) => centres.every((c) => loads.every((l) => at(R, d, c, l).done === at(R0, d, c, l).done))), value: lit.map((d) => `${NAMES[d]} +${f0(Math.min(...centres.flatMap((c) => loads.filter((l) => steady(at(R, d, c, l)) && steady(at(R0, d, c, l))).map((l) => at(R0, d, c, l).trip - at(R, d, c, l).trip))))}–${f0(Math.max(...centres.flatMap((c) => loads.filter((l) => steady(at(R, d, c, l)) && steady(at(R0, d, c, l))).map((l) => at(R0, d, c, l).trip - at(R, d, c, l).trip))))} s`).join('; ') },
+      { id: 'ml.peak', text: 'the steady crossing changes no verdict at the realistic peak', holds: designs.every((d) => centres.every((c) => steady(at(R, d, c, 1)) === steady(at(R0, d, c, 1)))), value: `${flips.length} changed elsewhere` },
       { id: 'ml.rings', text: 'both ring designs lock at the realistic peak (×1), one centre or four', holds: rings.every((d) => centres.every((c) => !steady(at(R, d, c, 1)))), value: rings.map((d) => centres.map((c) => verdict(at(R, d, c, 1))).join(' / ')).join('; ') },
     ],
   };

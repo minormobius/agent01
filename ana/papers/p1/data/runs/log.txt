@@ -3,3 +3,7 @@
 2026-12-13T20:00:19.379Z start robust: node dice/tools/robust.mjs 5 120 4
 2026-12-13T20:17:01.518Z done robust in 16.7 min
 2026-12-13T20:17:01.519Z start microland-a0: ACCEL=0 node dice/tools/microland.mjs 4 12 4
+2026-12-13T20:21:20.069Z done microland-a0 in 4.3 min
+2026-12-13T20:21:20.069Z start microland-a1: ACCEL=1 node dice/tools/microland.mjs 4 12 4
+2026-12-13T20:25:36.629Z done microland-a1 in 4.3 min
+2026-12-13T20:25:36.630Z start blocks60-a0: PER_BLOCK=1 LOADS=1,1.5 ACCEL=0 node dice/tools/microland.mjs 3 12 4 60

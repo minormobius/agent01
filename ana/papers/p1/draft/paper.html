@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="b570e28106f49c896ffcd367db02791a9f7d997c447309a3f003310f02e31b0a" />
+<meta name="source-sha256" content="babe0f528e1aedd665403e977cb41113581b2c91765c8ee07da6641b35a6a073" />
 <title>Streets as tubes: traffic and capacity in cities on the three-dimensional ground of a four-dimensional world</title>
 <meta name="description" content="Traffic in cities whose ground is three-dimensional: streets as tubes, junctions of six streets, the woodpile, roundabouts, Kelvin, diamond and Voronoi patterns on one road budget, a highway one slice up, and what sets capacity." />
 <meta property="og:type" content="article" />
@@ -357,6 +357,17 @@ class="citation" data-cites="siegloch1973 cowan1975">(<a
 href="#ref-siegloch1973" role="doc-biblioref">Siegloch 1973</a>; <a
 href="#ref-cowan1975" role="doc-biblioref">Cowan 1975</a>)</span>.</li>
 </ul>
+<p><strong>Crossing.</strong> How a granted car crosses is one rule for
+the whole network. In the grid engine’s, it crosses at a steady speed of
+at least 3 m/s and is let go once the last car on its exit lane is a car
+length and 2 m clear. In the other, it pulls away from where it stands
+at IDM’s acceleration, and is let go only if the cars ahead on its exit
+lane, pulling away too, will have left it room when it gets there; its
+reservations and gaps are timed by that motion. Roundabout networks need
+the second rule (a car taking a gap from a standstill must not crawl).
+Every design in sections 5 to 7 uses it, so lights and rings are
+compared like for like, and each table’s caption says what the steady
+crossing changes; section 8 measures that difference on its own.</p>
 <p><strong>Routes, parking and trips.</strong> Routes are shortest by
 distance with the fewest turns and no U-turns, from one table per
 destination over states (junction, way arrived). Cars park in the
@@ -578,8 +589,11 @@ cities, five dice a side, at a realistic peak.</caption>
 <table>
 <caption><strong>Table 3.</strong> The micro simulation with trips from
 land, four dice a side, at half, one and one and a half times the
-realistic peak. A locking city’s entry is the trips completed an
-hour.</caption>
+realistic peak. A locking city’s entry is the trips completed an hour.
+With the grid engine’s steady crossing for the lit designs (section 3),
+their trips are slower and 2 verdicts change (six-way, lights, 1 centre,
+×1.5, locks instead; woodpile, lights, 4 centres, ×1.5, locks instead);
+none at the realistic peak.</caption>
 <colgroup>
 <col style="width: 20%" />
 <col style="width: 20%" />
@@ -591,67 +605,67 @@ hour.</caption>
 <tr class="header">
 <th>design</th>
 <th>centres</th>
-<th>×0.5</th>
-<th>×1</th>
-<th>×1.5</th>
+<th>×0.5 (5,760 an hour)</th>
+<th>×1 (11,520 an hour)</th>
+<th>×1.5 (17,280 an hour)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>six-way, lights</td>
 <td>1</td>
-<td>steady, 191 s</td>
-<td>steady, 220 s</td>
-<td>locking: 14,085 of 17,280</td>
+<td>steady, 176 s</td>
+<td>steady, 187 s</td>
+<td>steady, 210 s</td>
 </tr>
 <tr class="even">
 <td>six-way, lights</td>
 <td>4</td>
+<td>steady, 171 s</td>
+<td>steady, 179 s</td>
+<td>steady, 200 s</td>
+</tr>
+<tr class="odd">
+<td>woodpile, lights</td>
+<td>1</td>
+<td>steady, 161 s</td>
 <td>steady, 183 s</td>
-<td>steady, 205 s</td>
-<td>steady, 236 s</td>
-</tr>
-<tr class="odd">
-<td>woodpile, lights</td>
-<td>1</td>
-<td>steady, 176 s</td>
-<td>steady, 207 s</td>
-<td>locking: 12,375</td>
+<td>locking: 13,650 done</td>
 </tr>
 <tr class="even">
 <td>woodpile, lights</td>
 <td>4</td>
-<td>steady, 164 s</td>
-<td>steady, 201 s</td>
-<td>locking: 13,800</td>
+<td>steady, 151 s</td>
+<td>steady, 171 s</td>
+<td>steady, 204 s</td>
 </tr>
 <tr class="odd">
 <td>crown roundabouts</td>
 <td>1</td>
-<td>locking: 5,055 of 5,760</td>
-<td>locking: 5,970</td>
-<td>locking: 3,825</td>
+<td>locking: 5,055 done</td>
+<td>locking: 5,970 done</td>
+<td>locking: 3,825 done</td>
 </tr>
 <tr class="even">
 <td>crown roundabouts</td>
 <td>4</td>
-<td>locking: 5,190</td>
-<td>locking: 7,395</td>
-<td>locking: 5,370</td>
+<td>steady, 150 s</td>
+<td>locking: 7,395 done</td>
+<td>locking: 5,370 done</td>
 </tr>
 <tr class="odd">
 <td>gap rings</td>
 <td>1</td>
-<td>locking: 5,325</td>
-<td>locking: 6,600</td>
-<td>locking: 5,895</td>
+<td>steady, 145 s</td>
+<td>locking: 6,600 done</td>
+<td>locking: 5,895 done</td>
 </tr>
 <tr class="even">
 <td>gap rings</td>
 <td>4</td>
 <td>steady, 136 s</td>
-<td>locking: 9,420</td>
-<td>locking: 8,160</td>
+<td>locking: 9,420 done</td>
+<td>locking: 8,160 done</td>
 </tr>
 </tbody>
 </table>

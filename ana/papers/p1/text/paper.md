@@ -167,6 +167,14 @@ and the car sweeps a set of half-metre cubes along it. A junction is run by one 
   $t_c$ = {{v.ring_tc}} s and $t_f$ = {{v.ring_tf}} s, and its entry capacity matches Cowan's M3 model
   [@siegloch1973; @cowan1975].
 
+**Crossing.** How a granted car crosses is one rule for the whole network. In the grid engine's, it crosses at a
+steady speed of at least 3 m/s and is let go once the last car on its exit lane is a car length and 2 m clear. In the
+other, it pulls away from where it stands at IDM's acceleration, and is let go only if the cars ahead on its exit lane,
+pulling away too, will have left it room when it gets there; its reservations and gaps are timed by that motion.
+Roundabout networks need the second rule (a car taking a gap from a standstill must not crawl). Every design in
+sections 5 to 7 uses it, so lights and rings are compared like for like, and each table's caption says what the steady
+crossing changes; section 8 measures that difference on its own.
+
 **Routes, parking and trips.** Routes are shortest by distance with the fewest turns and no U-turns, from one table
 per destination over states (junction, way arrived). Cars park in the sheath. Trips come from land: centres of jobs
 and homes are sampled, with noise that is a fixed function of position so every design stands on the same land, and
@@ -256,7 +264,9 @@ Over {{rb.cities}} sampled cities, the fast model ranks the gap rings first at a
 {{table:microland}}
 
 : **Table 3.** The micro simulation with trips from land, four dice a side, at half, one and one and a half times the
-realistic peak. A locking city's entry is the trips completed an hour.
+realistic peak. A locking city's entry is the trips completed an hour. With the grid engine's steady crossing for the
+lit designs (section 3), their trips are slower and {{ml.nflips}} verdicts change ({{ml.flips}}); none at the realistic
+peak.
 
 Both ring designs lock at the realistic peak, and both designs with lights keep up. The cause is storage. The rings
 take most of each 72 m pitch, leaving about 20 m of street between them. A lane holds one car per $s_0 + L$ =
