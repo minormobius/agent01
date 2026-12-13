@@ -51,7 +51,12 @@ export function fourway() {
 const n0 = (v) => Math.round(v).toLocaleString('en-US');
 /** The tools' steady test (microland, patterns, layers): trips done keep up with demand, and the cars on the road hold. */
 export const steady = (r) => r.done > 0.9 * r.demand && r.grow < 0.02 * r.active + 0.1 * r.demand / 60;
-const verdict = (r) => (steady(r) ? `steady, ${f0(r.trip)} s` : `locking: ${n0(r.done)} done`);
+/** A locking verdict within the test's own noise: delivered share within two standard errors of 90% (over the last four
+ *  minutes a city completes N = demand × 4/60 trips, so the share carries about 1/√N), and the cars on the road rising
+ *  under 5% a minute. The tool's verdict stands; the table marks it †. */
+export const borderline = (r) => !steady(r) && r.done / r.demand >= 0.9 - 2 / Math.sqrt((r.demand * 4) / 60) && r.grow < 0.05 * r.active;
+const verdict = (r) => (steady(r) ? `steady, ${f0(r.trip)} s` : `locking${borderline(r) ? '†' : ''}: ${n0(r.done)} done`);
+const dagger = (list) => list.length ? list.map(({ name, r }) => `${name}: ${pct(r.done / r.demand)} of demand, cars on the road ${r.grow >= 0 ? 'rising' : 'falling'} ${f1(Math.abs(r.grow))} a minute`).join('; ') : 'none';
 const NAMES = { 'six-way, lights': 'six-way, lights', 'four-way woodpile, lights': 'woodpile, lights', 'woodpile, lights': 'woodpile, lights', 'crown roundabouts': 'crown roundabouts', crown: 'crown roundabouts', 'flat rings, third street through': 'gap rings', 'gap rings': 'gap rings' };
 
 /** Table 2: the fast model over sampled cities, at the realistic peak. */
@@ -83,7 +88,7 @@ export function microland() {
   const lit = designs.filter((d) => /lights/.test(d)), rings = designs.filter((d) => !/lights/.test(d));
   return {
     table: { command: cmd(R), head: ['design', 'centres', ...loads.map((l) => `×${l} (${n0(l * R.peak * R.per * R.K ** 3)} an hour)`)], rows },
-    tokens: { 'ml.flips': flips.length ? flips.join('; ') : 'none', 'ml.nflips': String(flips.length) },
+    tokens: { 'ml.dagger': dagger(designs.flatMap((d) => centres.flatMap((c) => loads.filter((l) => borderline(at(R, d, c, l))).map((l) => ({ name: `${NAMES[d]}, ${c} centre${c > 1 ? 's' : ''}, ×${l}`, r: at(R, d, c, l) }))))), 'ml.flips': flips.length ? flips.join('; ') : 'none', 'ml.nflips': String(flips.length) },
     claims: [
       { id: 'ml.lit', text: 'both designs with lights keep up at the realistic peak (×1), one centre or four', holds: lit.every((d) => centres.every((c) => steady(at(R, d, c, 1)))), value: lit.map((d) => centres.map((c) => verdict(at(R, d, c, 1))).join(' / ')).join('; ') },
       { id: 'ml.slower', text: 'with the steady crossing, every steady lit trip is slower; ring runs are unchanged', holds: lit.every((d) => centres.every((c) => loads.every((l) => { const a = at(R, d, c, l), b = at(R0, d, c, l); return !steady(a) || !steady(b) || b.trip > a.trip; }))) && rings.every((d) => centres.every((c) => loads.every((l) => at(R, d, c, l).done === at(R0, d, c, l).done))), value: lit.map((d) => `${NAMES[d]} +${f0(Math.min(...centres.flatMap((c) => loads.filter((l) => steady(at(R, d, c, l)) && steady(at(R0, d, c, l))).map((l) => at(R0, d, c, l).trip - at(R, d, c, l).trip))))}–${f0(Math.max(...centres.flatMap((c) => loads.filter((l) => steady(at(R, d, c, l)) && steady(at(R0, d, c, l))).map((l) => at(R0, d, c, l).trip - at(R, d, c, l).trip))))} s`).join('; ') },
@@ -101,15 +106,16 @@ export function blocks() {
   const at = (X, d, c, l) => X.results.find((r) => r.design === d && r.centres === c && r.load === l);
   const cols = [60, 120].flatMap((b) => loads.map((l) => [b, l]));
   const rows = centres.flatMap((c) => designs.map((d) => [`${NAMES[d]}${c > 1 ? `, ${c} centres` : ''}`, ...cols.map(([b, l]) => verdict(at(S[b], d, c, l)))]));
-  const gap = designs.find((d) => NAMES[d] === 'gap rings'), lit = designs.filter((d) => /lights/.test(d));
+  const gap = designs.find((d) => NAMES[d] === 'gap rings'), lit = designs.filter((d) => /lights/.test(d)), rings = designs.filter((d) => !/lights/.test(d));
   const g120 = at(S[120], gap, 1, 1), litBest = Math.min(...lit.map((d) => at(S[120], d, 1, 1).trip));
+  const marked = [60, 120].flatMap((b) => centres.flatMap((c) => designs.flatMap((d) => loads.filter((l) => borderline(at(S[b], d, c, l))).map((l) => ({ name: `${NAMES[d]}, ${b} m blocks, ×${l}${c > 1 ? `, ${c} centres` : ''}`, r: at(S[b], d, c, l) })))));
   const flips = [60, 120].flatMap((b) => centres.flatMap((c) => designs.flatMap((d) => loads.filter((l) => steady(at(S[b], d, c, l)) !== steady(at(S0[b], d, c, l))).map((l) => `${NAMES[d]}, ${c} centre${c > 1 ? 's' : ''}, ${b} m, ×${l}`))));
   return {
     table: { command: cmd(S[60]).replace(/ 60$/, ' 60|120'), head: ['design', ...cols.map(([b, l]) => `${b} m blocks, ×${l} (${n0(l * S[b].peak * S[b].K ** 3)} an hour)`)], rows },
-    tokens: { 'bk.quicker': pct(1 - g120.trip / litBest), 'bk.flips': flips.length ? flips.join('; ') : 'none', 'bk.nflips': String(flips.length) },
+    tokens: { 'bk.quicker': pct(1 - g120.trip / litBest), 'bk.dagger': dagger(marked), 'bk.flips': flips.length ? flips.join('; ') : 'none', 'bk.nflips': String(flips.length) },
     claims: [
-      { id: 'bk.lock60', text: 'with 60 m blocks the gap rings lock at ×1 (one centre)', holds: !steady(at(S[60], gap, 1, 1)), value: verdict(at(S[60], gap, 1, 1)) },
-      { id: 'bk.fast120', text: 'with 120 m blocks the gap rings are steady and the fastest design at ×1 (one centre)', holds: steady(g120) && designs.every((d) => d === gap || !steady(at(S[120], d, 1, 1)) || at(S[120], d, 1, 1).trip > g120.trip), value: designs.map((d) => `${NAMES[d]} ${verdict(at(S[120], d, 1, 1))}`).join('; ') },
+      { id: 'bk.lock60', text: 'with 60 m blocks (one centre) the crown locks at ×1 and both ring designs at ×1.5', holds: !steady(at(S[60], designs.find((d) => NAMES[d] === 'crown roundabouts'), 1, 1)) && rings.every((d) => !steady(at(S[60], d, 1, 1.5))), value: rings.map((d) => `${NAMES[d]} ${loads.map((l) => verdict(at(S[60], d, 1, l))).join(' / ')}`).join('; ') },
+      { id: 'bk.fast120', text: 'with 120 m blocks both ring designs are steady at both loads, one centre or four, and faster than every lit design', holds: rings.every((d) => centres.every((c) => loads.every((l) => { const r = at(S[120], d, c, l); return steady(r) && lit.every((x) => r.trip < at(S[120], x, c, l).trip); }))), value: rings.map((d) => `${NAMES[d]} ${f0(at(S[120], d, 1, 1).trip)} s`).join('; ') + ` against ${lit.map((d) => `${NAMES[d]} ${f0(at(S[120], d, 1, 1).trip)} s`).join(', ')}` },
       { id: 'bk.third', text: 'with 120 m blocks the gap rings are about a third quicker than lights (25–40%)', holds: 1 - g120.trip / litBest > 0.25 && 1 - g120.trip / litBest < 0.4, value: pct(1 - g120.trip / litBest) },
     ],
   };

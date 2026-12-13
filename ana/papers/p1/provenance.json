@@ -29,6 +29,54 @@
    "records": 16
   },
   {
+   "file": "data/runs/blocks120-a0.json",
+   "bytes": 3540,
+   "sha256": "94274dc65c5a1d6eacdb333596cc752fe85f9381cdf728422a08e50e32972671",
+   "madeBy": "PER_BLOCK=1 LOADS=1,1.5 ACCEL=0 node ana/dice/tools/microland.mjs 3 12 4 120",
+   "commit": "47bf06fd7eef8efd23392cd2bb9e5f86b4e2e695",
+   "dirty": false,
+   "node": "v22.23.5",
+   "started": "2026-12-13T20:28:46.564Z",
+   "finished": "2026-12-13T20:30:01.803Z",
+   "records": 16
+  },
+  {
+   "file": "data/runs/blocks120-a1.json",
+   "bytes": 3533,
+   "sha256": "6e7aded27b03e97bf67da7aa43734e0f1a0de557c1bd01397e528a9b7cdf77d9",
+   "madeBy": "PER_BLOCK=1 LOADS=1,1.5 ACCEL=1 node ana/dice/tools/microland.mjs 3 12 4 120",
+   "commit": "47bf06fd7eef8efd23392cd2bb9e5f86b4e2e695",
+   "dirty": false,
+   "node": "v22.23.5",
+   "started": "2026-12-13T20:30:01.846Z",
+   "finished": "2026-12-13T20:31:17.270Z",
+   "records": 16
+  },
+  {
+   "file": "data/runs/blocks60-a0.json",
+   "bytes": 3547,
+   "sha256": "e8463c054c7c0906e77855e3f2a268e3332f7f3fa47a631cc1bab1c1128a1b18",
+   "madeBy": "PER_BLOCK=1 LOADS=1,1.5 ACCEL=0 node ana/dice/tools/microland.mjs 3 12 4 60",
+   "commit": "34a15eb956a83a486fd05e7b795ba5fb30bfb9a5",
+   "dirty": false,
+   "node": "v22.23.5",
+   "started": "2026-12-13T20:25:36.678Z",
+   "finished": "2026-12-13T20:27:12.465Z",
+   "records": 16
+  },
+  {
+   "file": "data/runs/blocks60-a1.json",
+   "bytes": 3550,
+   "sha256": "5661a3c0ef7264220fd2da951605bdcfd8d82726539e1e756fe634bf82729790",
+   "madeBy": "PER_BLOCK=1 LOADS=1,1.5 ACCEL=1 node ana/dice/tools/microland.mjs 3 12 4 60",
+   "commit": "47bf06fd7eef8efd23392cd2bb9e5f86b4e2e695",
+   "dirty": false,
+   "node": "v22.23.5",
+   "started": "2026-12-13T20:27:12.506Z",
+   "finished": "2026-12-13T20:28:46.522Z",
+   "records": 16
+  },
+  {
    "file": "data/runs/fourway.json",
    "bytes": 2387,
    "sha256": "141fc55cd5ff3be6daa57d34c8271a9b4ae419bdc530934eca7be9bff1c44c74",

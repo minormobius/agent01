@@ -292,7 +292,7 @@ Over 120 sampled cities, the fast model ranks the gap rings first at a realistic
 | six-way, lights | 4 | steady, 171 s | steady, 179 s | steady, 200 s |
 | woodpile, lights | 1 | steady, 161 s | steady, 183 s | locking: 13,650 done |
 | woodpile, lights | 4 | steady, 151 s | steady, 171 s | steady, 204 s |
-| crown roundabouts | 1 | locking: 5,055 done | locking: 5,970 done | locking: 3,825 done |
+| crown roundabouts | 1 | locking†: 5,055 done | locking: 5,970 done | locking: 3,825 done |
 | crown roundabouts | 4 | steady, 150 s | locking: 7,395 done | locking: 5,370 done |
 | gap rings | 1 | steady, 145 s | locking: 6,600 done | locking: 5,895 done |
 | gap rings | 4 | steady, 136 s | locking: 9,420 done | locking: 8,160 done |
@@ -300,7 +300,8 @@ Over 120 sampled cities, the fast model ranks the gap rings first at a realistic
 : **Table 3.** The micro simulation with trips from land, four dice a side, at half, one and one and a half times the
 realistic peak. A locking city's entry is the trips completed an hour. With the grid engine's steady crossing for the
 lit designs (section 3), their trips are slower and 2 verdicts change (six-way, lights, 1 centre, ×1.5, locks instead; woodpile, lights, 4 centres, ×1.5, locks instead); none at the realistic
-peak.
+peak. † A borderline verdict: the delivered share within two standard errors of the test's 90% (a city completes only
+a few hundred trips in the four minutes measured) and cars on the road rising under 5% a minute (crown roundabouts, 1 centre, ×0.5: 88% of demand, cars on the road rising 14.3 a minute).
 
 Both ring designs lock at the realistic peak, and both designs with lights keep up. The cause is storage. The rings
 take most of each 72 m pitch, leaving about 20 m of street between them. A lane holds one car per $s_0 + L$ =
@@ -317,19 +318,24 @@ stores its queue on a long street, off the junction.
 
 The test is to lengthen the streets and hold everything else (table 4).
 
-| design | 60 m blocks, ×1 | 60 m, ×1.5 | 120 m blocks, ×1 | 120 m, ×1.5 |
+| design | 60 m blocks, ×1 (4,860 an hour) | 60 m blocks, ×1.5 (7,290 an hour) | 120 m blocks, ×1 (4,860 an hour) | 120 m blocks, ×1.5 (7,290 an hour) |
 | --- | --- | --- | --- | --- |
-| six-way, lights | steady, 172 s | steady, 189 s | steady, 202 s | steady, 216 s |
-| woodpile, lights | steady, 166 s | steady, 187 s | steady, 193 s | steady, 221 s |
-| crown roundabouts | locking: 3,570 of 4,860 | locking: 1,890 of 7,290 | steady, 127 s | steady, 162 s |
-| gap rings | locking: 4,215 | locking: 3,900 | steady, 133 s | steady, 137 s |
-| gap rings, 4 centres | steady, 159 s | locking: 3,780 | steady, 123 s | steady, 138 s |
+| six-way, lights | steady, 159 s | steady, 165 s | locking†: 4,320 done | steady, 213 s |
+| woodpile, lights | steady, 150 s | steady, 166 s | steady, 189 s | steady, 194 s |
+| crown roundabouts | locking: 3,825 done | locking: 3,195 done | steady, 124 s | steady, 146 s |
+| gap rings | steady, 150 s | locking: 5,130 done | steady, 126 s | steady, 139 s |
+| six-way, lights, 4 centres | steady, 164 s | steady, 160 s | locking†: 4,335 done | steady, 204 s |
+| woodpile, lights, 4 centres | steady, 151 s | steady, 159 s | steady, 190 s | steady, 196 s |
+| crown roundabouts, 4 centres | steady, 144 s | locking: 3,330 done | steady, 127 s | steady, 136 s |
+| gap rings, 4 centres | steady, 140 s | locking: 5,340 done | steady, 129 s | steady, 136 s |
 
 : **Table 4.** Three dice a side, the same demand, blocks of 60 m and 120 m (about 20 m and 80 m of street between
-rings).
+rings). † A borderline verdict, as in table 3 (six-way, lights, 120 m blocks, ×1: 89% of demand, cars on the road rising 9.5 a minute; six-way, lights, 120 m blocks, ×1, 4 centres: 89% of demand, cars on the road rising 3.0 a minute).
 
-With the same demand and the same junctions, the gap rings go from locking to the fastest design, a third quicker than
-lights. A static assignment can be trusted only where queues are short against the streets that hold them; it lets a
+With the same demand and the same junctions, longer streets turn the rings from the designs that lock into the
+fastest: with 60 m blocks the crown locks at the peak and both ring designs at one and a half times it; with 120 m
+blocks both are steady at both loads and about a third quicker than lights (33%). The six-way grid with
+120 m blocks fails the steady test at the peak and passes it at one and a half times the peak: a borderline call (†). A static assignment can be trusted only where queues are short against the streets that hold them; it lets a
 link carry flow up to its capacity and never lets a queue block the junction behind [@daganzo2007].
 
 ## 6 · Patterns on one road budget {#sec-6}

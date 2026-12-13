@@ -266,7 +266,8 @@ Over {{rb.cities}} sampled cities, the fast model ranks the gap rings first at a
 : **Table 3.** The micro simulation with trips from land, four dice a side, at half, one and one and a half times the
 realistic peak. A locking city's entry is the trips completed an hour. With the grid engine's steady crossing for the
 lit designs (section 3), their trips are slower and {{ml.nflips}} verdicts change ({{ml.flips}}); none at the realistic
-peak.
+peak. † A borderline verdict: the delivered share within two standard errors of the test's 90% (a city completes only
+a few hundred trips in the four minutes measured) and cars on the road rising under 5% a minute ({{ml.dagger}}).
 
 Both ring designs lock at the realistic peak, and both designs with lights keep up. The cause is storage. The rings
 take most of each 72 m pitch, leaving about 20 m of street between them. A lane holds one car per $s_0 + L$ =
@@ -286,10 +287,12 @@ The test is to lengthen the streets and hold everything else (table 4).
 {{table:blocks}}
 
 : **Table 4.** Three dice a side, the same demand, blocks of 60 m and 120 m (about 20 m and 80 m of street between
-rings).
+rings). † A borderline verdict, as in table 3 ({{bk.dagger}}).
 
-With the same demand and the same junctions, the gap rings go from locking to the fastest design, a third quicker than
-lights. A static assignment can be trusted only where queues are short against the streets that hold them; it lets a
+With the same demand and the same junctions, longer streets turn the rings from the designs that lock into the
+fastest: with 60 m blocks the crown locks at the peak and both ring designs at one and a half times it; with 120 m
+blocks both are steady at both loads and about a third quicker than lights ({{bk.quicker}}). The six-way grid with
+120 m blocks fails the steady test at the peak and passes it at one and a half times the peak: a borderline call (†). A static assignment can be trusted only where queues are short against the streets that hold them; it lets a
 link carry flow up to its capacity and never lets a queue block the junction behind [@daganzo2007].
 
 ## 6 · Patterns on one road budget {#sec-6}
