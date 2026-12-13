@@ -23,22 +23,27 @@ const RUN = (f) => (existsSync(join(HERE, 'data/runs', f)) ? JSON.parse(readFile
 // Section 8: the like-for-like runs (data/runs/, ACCEL=1) once they are in, else the first runs (data/*.json)
 const CAPRUN = RUN('capacity.json'), RFRUN = RUN('retrofit-a1.json'), RF0RUN = RUN('retrofit-a0.json');
 export const CAP = CAPRUN ? CAPRUN.results.filter((r) => r.dim === 3 && !r.failed).map((r) => ({ ...r, cap: r.capacity })) : J('capacity.json').runs;
-export const FLAT = CAPRUN ? CAPRUN.results.filter((r) => r.dim === 2 && !r.failed) : [];
+export const FLAT = CAPRUN ? CAPRUN.results.filter((r) => r.dim === 2 && !r.failed).map((r) => ({ ...r, cap: r.capacity })) : [];
+const CAPROWS = CAP;
+// the order at other sizes (section 8.1): 3 and 5 a side, unbridged and half bridged
+const KRUNS = Object.fromEntries([3, 5].map((k) => [k, RUN(`capacity-k${k}.json`)]).filter(([, r]) => r).map(([k, r]) => [k, r.results.filter((x) => !x.failed).map((x) => ({ ...x, cap: x.capacity }))]));
 const CAPMETA = CAPRUN ? { lo: CAPRUN.lo, hi: CAPRUN.hi, steps: CAPRUN.steps, mins: CAPRUN.MINS, seeds: Math.max(...CAP.map((r) => r.seed)) } : { lo: 0.25, hi: 2.5, steps: 5, mins: 10, seeds: 3 };
 export const CAPFLOOR = CAPMETA.lo * (CAPMETA.hi / CAPMETA.lo) ** (1 / 2 ** (CAPMETA.steps + 1));   // every test failed
 const RF = RFRUN ? RFRUN.results : J('retrofit.json').runs, RF0 = RF0RUN ? RF0RUN.results : null;
 const ACC = J('accel.json').runs, REC = J('recorded.json');
+const median = (a) => { const b = [...a].sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
 const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length, sd = (a) => Math.sqrt(a.reduce((x, y) => x + (y - mean(a)) ** 2, 0) / Math.max(1, a.length - 1));
 const x2 = (v) => `×${v.toFixed(2)}`, pct = (v) => `${Math.round(100 * v)}%`;
 const NAME = { cube: 'cube', diamond: 'diamond', kelvin: 'Kelvin' };
 
-/** Section 8.1: per design, fraction and arrangement, the means over seeds. */
-export function capacityRows() {
+/** Section 8.1: per design, fraction and arrangement, over seeds: capacity's median (`cap`; one test failed by a
+ *  passing jam can pull one seed far down, so not the mean) and range, the route measures' means. */
+export function capacityRows(CAP = CAPROWS) {
   const keys = [...new Set(CAP.map((r) => `${r.d}|${r.f}|${r.mode}`))];
   const order = (k) => { const [d, f, m] = k.split('|'); return ['cube', 'diamond', 'kelvin'].indexOf(d) * 10 + +f * 10 + (m === 'even' ? 1 : 0); };
   return keys.sort((a, b) => order(a) - order(b)).map((k) => {
     const rs = CAP.filter((r) => `${r.d}|${r.f}|${r.mode}` === k), [d, f, mode] = k.split('|');
-    return { d, f: +f, mode, n: rs.length, cap: mean(rs.map((r) => r.cap)), sd: sd(rs.map((r) => r.cap)), lo: Math.min(...rs.map((r) => r.cap)), hi: Math.max(...rs.map((r) => r.cap)),
+    return { d, f: +f, mode, n: rs.length, cap: (CAPRUN ? median : mean)(rs.map((r) => r.cap)), mean: mean(rs.map((r) => r.cap)), sd: sd(rs.map((r) => r.cap)), lo: Math.min(...rs.map((r) => r.cap)), hi: Math.max(...rs.map((r) => r.cap)),
       spacing: mean(rs.map((r) => r.perConflict)), conflicts: mean(rs.map((r) => r.conflicts)), detour: mean(rs.map((r) => r.detour)) };
   });
 }
@@ -54,7 +59,7 @@ export function correlations() {
 export function retrofitCells() {
   const out = {};
   for (const r of RF) { const k = `${r.d}.${r.kind}.${r.pick}`; (out[k] ||= []).push(r); }
-  return Object.fromEntries(Object.entries(out).map(([k, rs]) => [k, rs[0].rounds.map((_, i) => ({ count: rs[0].rounds[i].count, cap: mean(rs.map((r) => r.rounds[i].capacity)), seeds: rs.map((r) => r.rounds[i].capacity) }))]));
+  return Object.fromEntries(Object.entries(out).map(([k, rs]) => [k, rs[0].rounds.map((_, i) => ({ count: rs[0].rounds[i].count, cap: (RFRUN ? median : mean)(rs.map((r) => r.rounds[i].capacity)), seeds: rs.map((r) => r.rounds[i].capacity) }))]));
 }
 function tableMd(head, rows) { return [`| ${head.join(' | ')} |`, `| ${head.map(() => '---').join(' | ')} |`, ...rows.map((r) => `| ${r.join(' | ')} |`)].join('\n'); }
 
@@ -70,6 +75,10 @@ export function tokens() {
   const c0 = row('cube', 0), c50 = row('cube', 0.5);
   const route = (r) => mean(CAP.filter((x) => x.d === r.d && x.f === r.f && x.mode === r.mode).map((x) => x.perConflict * (x.conflicts + 1)));
   t['route.cube.50'] = pct(route(c50) / route(c0) - 1); t['drop.cube.50'] = pct(1 - c50.cap / c0.cap);
+  if (FLAT.length) { const fr = capacityRows(FLAT)[0];
+    t['flat.cap'] = x2(fr.cap); t['flat.range'] = `${x2(fr.lo)} to ${x2(fr.hi)}`; t['flat.ratio'] = (c0.cap / fr.cap).toFixed(1); t['flat.conf'] = fr.conflicts.toFixed(1);
+    t['flat.route'] = mean(FLAT.map((x) => x.perConflict * (x.conflicts + 1))).toFixed(0); t['flat.cuberoute'] = route(c0).toFixed(0); t['flat.K'] = String(FLAT[0].Kd); }
+  for (const [k, rs] of Object.entries(KRUNS)) for (const r of capacityRows(rs)) t[`k${k}.${r.d}.${Math.round(r.f * 100)}`] = x2(r.cap);
   const cr = correlations(); t['corr.n'] = String(cr.n); t['corr.sp'] = cr.sp.toFixed(2); t['corr.det'] = cr.det.toFixed(2); t['corr.partial'] = cr.partial.toFixed(2);
   const rc = retrofitCells(), at = (k, count) => rc[k].find((c) => c.count === count).cap;
   t['rf.cube.bridge.need.24'] = x2(at('cube.bridge.need', 24)); t['rf.cube.bridge.random.24'] = x2(at('cube.bridge.random', 24));
@@ -89,8 +98,8 @@ export function tokens() {
   t['ledger.n'] = String(FR.claims.length + claims8().length);   // the claims the ledger holds (its other checks are the build's)
   if (FR.missing.length) throw new Error(`no run for table ${FR.missing.join(', ')}: node ana/papers/p1/rerun.mjs`);
   for (const [k, r] of Object.entries(FR.tables)) t[`table:${k}`] = tableMd(r.head, r.rows);
-  t['table:capacity'] = tableMd(['design', 'bridged', 'capacity', 'm per junction', 'junctions a trip', 'detour'],
-    capacityRows().map((r) => [NAME[r.d], r.f ? `${Math.round(r.f * 100)}% ${r.mode === 'even' ? 'even' : 'random'}` : 'none', r.cap < CAPFLOOR * 1.02 && r.sd < 0.02 ? `≤ ${x2(r.cap)}` : `${x2(r.cap)} ± ${r.sd.toFixed(2)}`, `${r.spacing.toFixed(0)} m`, r.conflicts.toFixed(1), r.detour.toFixed(2)]));
+  t['table:capacity'] = tableMd(['design', 'bridged', CAPRUN ? `capacity, median (range over ${CAPMETA.seeds} seeds)` : 'capacity', 'm per junction', 'junctions a trip', 'detour'],
+    capacityRows().map((r) => [NAME[r.d], r.f ? `${Math.round(r.f * 100)}% ${r.mode === 'even' ? 'even' : 'random'}` : 'none', r.hi < CAPFLOOR * 1.02 ? `≤ ${x2(r.cap)}` : CAPRUN ? `${x2(r.cap)} (${r.lo < CAPFLOOR * 1.02 ? '≤ ' : ''}${r.lo.toFixed(2)}–${r.hi.toFixed(2)})` : `${x2(r.cap)} ± ${r.sd.toFixed(2)}`, `${r.spacing.toFixed(0)} m`, r.conflicts.toFixed(1), r.detour.toFixed(2)]));
   const counts = rc['cube.bridge.need'].map((c) => c.count);
   const rfRows = [];
   for (const d of ['cube', 'diamond']) for (const kind of ['bridge', 'ring']) {
@@ -142,7 +151,10 @@ export function claims8() {
     { id: 'cap.bridges', text: 'bridges cost capacity in every design (25% and 50% below none)', holds: D.every((d) => cap(d, 0.25).cap < cap(d, 0).cap && cap(d, 0.5).cap < cap(d, 0).cap), value: D.map((d) => `${d} ${[0, 0.25, 0.5].map((f) => cap(d, f).cap.toFixed(2)).join('→')}`).join('; ') },
     { id: 'cap.spacing', text: 'bridges widen the conflict spacing in every design', holds: D.every((d) => cap(d, 0).spacing < cap(d, 0.25).spacing && cap(d, 0.25).spacing < cap(d, 0.5).spacing), value: D.map((d) => [0, 0.25, 0.5].map((f) => cap(d, f).spacing.toFixed(0)).join('→')).join('; ') },
     { id: 'cap.across', text: 'across designs, wider spacing goes with more capacity (unbridged)', holds: cap('cube', 0).spacing > cap('diamond', 0).spacing && cap('cube', 0).cap > cap('diamond', 0).cap && cap('cube', 0).cap > cap('kelvin', 0).cap, value: D.map((d) => `${cap(d, 0).spacing.toFixed(0)} m ${cap(d, 0).cap.toFixed(2)}`).join('; ') },
-    { id: 'cap.even', text: 'placing bridges evenly made no measurable difference (within the seeds\' spread)', holds: D.every((d) => Math.abs(cap(d, 0.5, 'even').cap - cap(d, 0.5).cap) <= cap(d, 0.5).sd + cap(d, 0.5, 'even').sd + 0.02), value: D.map((d) => `${cap(d, 0.5).cap.toFixed(2)} vs ${cap(d, 0.5, 'even').cap.toFixed(2)}`).join('; ') },
+    { id: 'cap.even', text: 'placing bridges evenly made no measurable difference (each median inside the other\'s range)', holds: D.every((d) => { const a = cap(d, 0.5), b = cap(d, 0.5, 'even'); return CAPRUN ? a.cap >= b.lo && a.cap <= b.hi && b.cap >= a.lo && b.cap <= a.hi : Math.abs(a.cap - b.cap) <= a.sd + b.sd + 0.02; }), value: D.map((d) => `${cap(d, 0.5).cap.toFixed(2)} vs ${cap(d, 0.5, 'even').cap.toFixed(2)}`).join('; ') },
+    ...(FLAT.length ? [(() => { const fr = capacityRows(FLAT)[0], c = cap('cube', 0); return { id: 'cap.flat', text: 'the cube carries more per block than its blocks laid flat, every seed of it above every flat seed', holds: c.lo > fr.hi, value: `cube ${c.cap.toFixed(2)} (${c.lo.toFixed(2)}–${c.hi.toFixed(2)}), flat ${fr.cap.toFixed(2)} (${fr.lo.toFixed(2)}–${fr.hi.toFixed(2)})` }; })()] : []),
+    ...Object.entries(KRUNS).map(([k, rs]) => { const R2 = capacityRows(rs), c2 = (d, f) => R2.find((r) => r.d === d && r.f === f);
+      return { id: `cap.order.k${k}`, text: `at ${k} a side the cube still carries the most, and half bridging still costs every design`, holds: c2('cube', 0).cap > c2('diamond', 0).cap && c2('cube', 0).cap > c2('kelvin', 0).cap && D.every((d) => c2(d, 0.5).cap < c2(d, 0).cap), value: D.map((d) => `${d} ${c2(d, 0).cap.toFixed(2)}→${c2(d, 0.5).cap.toFixed(2)}`).join('; ') }; }),
     { id: 'cap.simpson', text: 'the pooled correlation is positive while it falls within every design', holds: cr.sp > 0 && cr.partial > 0, value: `pooled ${cr.sp.toFixed(2)}, partial ${cr.partial.toFixed(2)}` },
     { id: 'rf.bridge.8', text: 'bridging the worst 8 beats bridging 8 at random, on both designs', holds: ['cube', 'diamond'].every((d) => at(`${d}.bridge.need`, 8).cap > at(`${d}.bridge.random`, 8).cap), value: ['cube', 'diamond'].map((d) => `${at(`${d}.bridge.need`, 8).cap.toFixed(2)} vs ${at(`${d}.bridge.random`, 8).cap.toFixed(2)}`).join('; ') },
     { id: 'rf.bridge.24', text: 'at 24 on the cube, bridging the worst is worse than at random, the seeds not overlapping', holds: at('cube.bridge.need', 24).cap < at('cube.bridge.random', 24).cap && disjoint(at('cube.bridge.need', 24).seeds, at('cube.bridge.random', 24).seeds), value: `${at('cube.bridge.need', 24).seeds.map((v) => v.toFixed(2))} vs ${at('cube.bridge.random', 24).seeds.map((v) => v.toFixed(2))}` },
