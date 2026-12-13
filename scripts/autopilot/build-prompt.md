@@ -33,10 +33,10 @@ _Regenerated 2026-12-13 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-12-13, 100 members / 242 posts):
+**Neighborhood spark** (bisk 2026-12-13, 100 members / 248 posts):
 - Mood: Overcast ☁ (trust)
-- Distinctive words: glonzo, astra, openai
-- Top post: "it is legitimately insane to me that arguably the most famous ethicists in the space decided to die on the hill that the" — @segyges.bsky.social
+- Distinctive words: glonzo, astra, llms
+- Top post: "Let's check in on how LessWrong is doi-" — @jdp.extropian.net
 <!-- BRIEF_END -->
 
 ## Step 1 — Load context
