@@ -49,6 +49,30 @@ frozen neutron fraction rises 6.5% → 9–13% (freeze-out temperature held), so
 hydrogen itself needs Δm > m_e. Not modelled: the magnetic part (4D's spin feels the field's left half only), the
 inelastic structure, and what in 4D sets the quark masses.
 
+### 4c. Δm as a fourth axis (dmmap4.mjs → data/dmmap4.json, figures/dmmap.svg)
+PI: "Strong, weak, grav, and dm … Does anything weird happen in a far corner of that map? And what is the full tail of
+implications from the delta mass, nothing comes for free." Δm enters through the weak force only, so gravity stays out of
+it (except via the explosion crossing, carried). The tail, in order of how far it reaches:
+- **Particles.** Protons decay below −m_e. Below m_e − 6 eV a hydrogen atom captures its own electron (p e⁻ → n ν):
+  2.6 × 10¹⁰ yr at Δm 0.5, 2.6 × 10⁵ at 0 (G4X 5.197; ∝ G₄⁻²(m_e − Δm)⁻³), and neutrons are stable.
+- **The far corner.** Below m_e a star's free protons capture plasma electrons with no Coulomb barrier (n_e S ≈ 8 × 10⁴ ×
+  the atom's |ψ(0)|²): hydrogen burns at any temperature, within 4.6 Gyr for Δm ~1 keV under m_e, in 3 × 10⁵ yr at 0.5.
+  The first minutes' hydrogen ends as free neutrons. Δm → 0: the first minutes make only helium. Δm < 0: free neutrons left.
+- **The deuteron's edges** (figure panel a): pep needs Δm < B_d + m_e, p + p < B_d − m_e, the deuteron decays below
+  −B_d − m_e. Above pep's edge hydrogen is inert. pep is 5–27% of p + p at s 1.5152 and is missing from the network.
+- **The first minutes.** Hydrogen left at s 1.5152, clock 1 s, our G₄: 0.50 / 0.69 / 0.86 / 0.95 at Δm 0.6 / 0.9 / 1.29 / 1.6.
+- **Helium-3.** In the network's masses the triton-like nucleus is bound more than helium-3 by 0.91–1.07 MeV, more than
+  m_n − m_H, so 4D helium-3 electron-captures to it (in a core within 60–600 yr) for Δm < 1.42–1.58 MeV, ours' included.
+  With the capture and the triton's burning added, no core strands as helium-3 below that line (paper 4's figure 1 has 27
+  such points); above it the stranding returns. Robust to the triton's rate ×10⁻⁴ and the capture's ×10⁻⁶.
+- **The stars.** A larger Δm slows p + p, so Sun-paced cores run hotter and climb further: at our G₄, s 1.55 climbs past helium
+  only from Δm 1.0 (the CNO choice of ~0.9 ends it as helium), s 1.6 from 2.0. At s 1.5152 the helium climb sets the pace
+  (18.7 MK) until nucleus 5-9 can no longer capture an electron (Δm 2.41), when the climb stalls (44–310 MK at Δm 2.5).
+- **Carried, small:** β endpoints shift ∓Δm, the drop's valley (~0.1 charge at A 274), collapse capture thresholds,
+  the neutrino absorption Q (a few %).
+To compute: the stars re-solved at a chosen Δm (evolve.mjs on a network rebaked with pep and the captures), the network
+below s 1.5152 where the CNO loop lives.
+
 ## 5. Late burning: neutrino cooling
 Missing everywhere (4D and ours): pair, plasma and photo-neutrino losses. In ours they run massive stars' cores from
 carbon burning on; 4D's ignition rule ("our O + O pace at 2 GK") carries ours' neutrino balance over unexamined, and 4D's

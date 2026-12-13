@@ -1005,6 +1005,42 @@ for games, and this is a modelling programme with publications to come. The game
   carried quark-mass part ×0.74–0.88 of ours: **a choice of m_d − m_u 12–26% smaller.** Costs at G4X 5.197: neutron life
   20 h / 2.3 d / 7.9 d at Δm 1.1 / 1.0 / 0.9 (4.2 h at ours'), frozen neutron fraction 9–13% (6.5%; freeze-out T held);
   hydrogen needs Δm > m_e. Not modelled: the magnetic part, inelastic structure, what sets 4D's quark masses.
+  **Δm as a fourth axis (2026-12-13; PI: "Strong, weak, grav, and dm … Does anything weird happen in a far corner of that
+  map? And what is the full tail of implications").** `fusion/tools/dmmap4.mjs minutes clock=<t1> out=` (~3 min a clock),
+  `burn s=<s> [ec=0|1] [gxs=] [dms=] [tpf=] [ecf=] out=` (~10–60 s a point; s 1.5152's climbing points are the slow ones) and
+  `merge <files>` → **generated** `papers/p3/data/dmmap4.json`; figure `papers/p3/figures/dmmap.mjs` → `dmmap.svg` (three
+  panels: (s, Δm), (G4X, Δm) at s 1.5152, the stars over s × Δm). `atom/js/weak.js` (`neutronLife`, `npRate`,
+  `freezeOut`, `neutronFraction`) and `bbn.js` (`firstMinutes` `Qnp`, free neutrons left when Xn > ½) now take Δm;
+  defaults unchanged (checked identical against HEAD). Δm < 0 is computed by the n ↔ p mirror (exact in a lepton-neutral
+  bath), Δm = 0 at ±10⁻⁴. `burn` rebuilds every decay from the species' bindings by rates4's rules (held to the baked ones
+  within 3%, else it throws) and scales p + p by its phase space plus **pep**, which the network leaves out (pep/pp at
+  s 1.5152 5–27% over 10–25 MK; ≤ 1.7 × 10⁻³ from 1.55; ours' Sun-centre check 2.6 × 10⁻³ against the SSM's 2.4). The pace is
+  the coolest T halving the hydrogen in 4.6 Gyr (log scan, then bisection). **Validated:** with `ec=0` at ours' Δm, all 56
+  windows.json points reproduce their outcome, T within 2.5%. **Two gotchas found on the way:** (1) holding p + p by index
+  into `M.reactions` breaks once the loop replaces the array (it scaled a different reaction from the second point on, and
+  looked like chaos in the pace); hold it by identity. (2) at s 1.5152 nucleus 5-9's β⁺ endpoint is 0.097 MeV, closed by
+  Δm 1.39; the baked network has no electron capture but ⁷Be's, so the decay vanished and the core jumped to 85–280 MK.
+  `ec=1` (default) gives every β⁺ nucleus a plasma capture (⁷Be's in-core rate at its Q, scaled to ¹³N's |M|²).
+  **Helium-3 is radioactive in the book's own masses (a gap at ours' Δm too):** nuc4.mjs puts the triton-like 1-3 above
+  helium-3 by ours' 0.764 MeV × the 4D nucleus's smaller size, 0.912–1.065 MeV over s 1.5152–1.85, more than
+  m_n − m_H (0.782), so ³He + e⁻ → ³H is open (atomic Q +0.13 to +0.28 MeV; +0.05 to +0.18 with nmass4's 4D geometry factor
+  ×0.907), lives in a core 60–600 yr at the default G₄ (10⁴ yr on the geometric gap), and nothing in the network burns 1-3.
+  With `ec=1` 1-3 + p → ⁴He is added at the network's d + p rate: **every baked "helium-3" point becomes helium at ours' Δm**
+  (s 1.55–1.85, all G₄; cores 0–10% cooler), unchanged with the triton's burning ×10⁻⁴ or the capture ×10⁻⁶. So figure 1's
+  helium-3 stranding (27 of 56 points) rests on a capture the network lacks; helium-3 is stable only for Δm > 1.42–1.58
+  (1.34–1.48 geometric), which is where nmass4 puts 4D's own Δm. Paper 4 not changed (reported to the PI). **The map:**
+  the deuteron's edges (pep needs Δm < B_d + m_e, p + p < B_d − m_e, d → nne⁺ν below −B_d − m_e); protons decay below
+  −m_e; **below m_e (the far corner) hydrogen atoms capture their own electron** (life 2.6 × 10¹⁰ yr at Δm 0.5, 2.6 × 10⁷ at
+  0.4, 2.6 × 10⁵ at 0, G4X 5.197; ∝ G₄⁻²(m_e − Δm)⁻³) **and a core's free protons burn by capture with no Coulomb barrier**
+  (n_e S ~8 × 10⁴ × the atom's |ψ(0)|²: within 4.6 Gyr for any Δm more than ~1 keV under m_e), neutrons are stable, and the
+  first minutes' leftover hydrogen ends as free neutrons; Δm → 0 makes the first minutes all helium; Δm < 0 leaves free
+  neutrons (n = 1 − Y). First minutes at s 1.5152, clock 1, G4X 5.197: H 0.50 / 0.69 / 0.86 / 0.95 at Δm 0.6 / 0.9 /
+  1.29 / 1.6. **The stars (ec=1):** a larger Δm slows p + p (phase space), so Sun-paced cores run hotter and climb further;
+  at G4X 5.197 s 1.55 climbs past helium from Δm 1.0 (helium at 0.9, the CNO choice), s 1.6 from 2.0; s 1.5152 climbs
+  everywhere (12.9 MK at Δm 0.6 → 18.7, where the helium climb sets the pace) until 5-9 can't even capture (Q_EC = 2.41 − Δm):
+  at Δm 2.5 the core needs 44–310 MK (G4X 7 → 5.197), more than 400 at G4X ≤ 5. Lower Δm trades against the weak axis (cooler cores).
+  Carried, not recomputed: the explosion crossing (neutrino4's absorption Q moves a few %), the capture thresholds in the
+  collapse (5–15 MeV, small shifts), the drop's valley (~0.1 charge at A 274).
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,
