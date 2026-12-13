@@ -1,0 +1,3 @@
+2026-12-13T19:48:37.466Z start fourway: node dice/tools/fourway.mjs 3 6 9
+2026-12-13T20:00:19.378Z done fourway in 11.7 min
+2026-12-13T20:00:19.379Z start robust: node dice/tools/robust.mjs 5 120 4

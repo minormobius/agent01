@@ -15,7 +15,7 @@ Mirrored from [minormobius/agent01](https://github.com/minormobius/agent01) (`an
 ```bash
 git clone https://tangled.org/morphyxmino.bsky.social/dice && cd dice
 npm test                      # the engine's selftest: every claim the page and the paper rest on (~2 min)
-npm run check                 # the paper's text and junction maps are current with its data
+npm run check                 # the paper's ledger: text and junction maps current, runs clean, every claim holding (~5 s)
 node papers/p1/rerun.mjs --list   # the runs behind every table; `node papers/p1/rerun.mjs <name>` makes one again
 python3 -m http.server        # then open http://localhost:8000/dice/ (the simulation) or /papers/p1/live/ (the junction maps)
 ```
@@ -32,7 +32,7 @@ python3 -m http.server        # then open http://localhost:8000/dice/ (the simul
 | `dice/tools/*.mjs` | the experiments; `OUT=file.json` records raw results with commit and settings, `ACCEL=1` gives every design the same crossing kinematics |
 | `dice/test/dice.selftest.mjs` | known answers: IDM's equilibrium, Webster, Cowan's M3 by Siegloch's regression, Braess's paradox, the woodpile forced by brute force, the patterns exact |
 | `dice/index.html`, `dice/js/main.js`, `maptools/js/` | the page: the city in WebGL, the cross-section, the 2D city beside it |
-| `papers/p1/` | the paper: `text/paper.md` with tokens, `build.mjs` filling them from `data/`, `rerun.mjs` the runs, `page.mjs` (pandoc) and `pdf.cjs` (Playwright) to render, `references.json` with how each was checked, `live/` the junction maps |
+| `papers/p1/` | the paper: `text/paper.md` with tokens, `build.mjs` filling them from `data/` (`runs.mjs` formats the tables from `data/runs/` and states each claim made of them), `provenance.json` every data file's hash, commit and command, `test/paper.selftest.mjs` the ledger, `rerun.mjs` the runs, `page.mjs` (pandoc) and `pdf.cjs` (Playwright) to render, `references.json` with how each was checked, `live/` the junction maps |
 
 ## Licence
 

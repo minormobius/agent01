@@ -3,14 +3,17 @@
      data/capacity.json   the runs of ana/dice/tools/capacity.mjs (section 8.1)
      data/retrofit.json   the runs of ana/dice/tools/retrofit.mjs (section 8.2)
      data/accel.json      its control: the pull-away rule with no roundabout
-     data/recorded.json   the earlier tables, as recorded from their tools' output, and the model's constants
+     data/runs/*.json     the raw runs of every other table (rerun.mjs; runs.mjs formats them and states their claims)
+     data/recorded.json   the earlier tables (each used until its run is in), as recorded from their tools' output, and the model's constants
      figures/2.svg        capacity against conflict spacing (figures/make.mjs, from data/capacity.json)
    node ana/papers/p1/build.mjs           write draft/paper.md and figures/2.svg
    node ana/papers/p1/build.mjs --check   exit 1 if either differs from what the data gives */
 import { readdirSync, readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, relative } from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { capacityFigure } from './figures/make.mjs';
+import { fromRuns } from './runs.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), J = (f) => JSON.parse(readFileSync(join(HERE, 'data', f), 'utf8'));
 const CAP = J('capacity.json').runs, RF = J('retrofit.json').runs, ACC = J('accel.json').runs, REC = J('recorded.json');
@@ -47,6 +50,10 @@ function tableMd(head, rows) { return [`| ${head.join(' | ')} |`, `| ${head.map(
 export function tokens() {
   const t = {};
   for (const [k, v] of Object.entries(REC.values)) t[`v.${k}`] = typeof v === 'number' ? v.toLocaleString('en-US') : String(v);
+  // §2.2: what share of the core each axis gets, signals (the whole core for its green, three phases, lost time at each
+  // change) against the free plan (⌊m²/4⌋ of m² lanes, all the time, m = 4)
+  const V = REC.values, cyc = 3 * (V.green_s + V.lost_s), sig = V.green_s / cyc, free = Math.floor(16 / 4) / 16;
+  t['core.cycle'] = String(cyc); t['core.signal'] = pct(sig); t['core.free'] = pct(free); t['core.ratio'] = pct(free / sig);
   for (const d of ['cube', 'diamond', 'kelvin']) for (const f of [0, 0.25, 0.5]) { const r = row(d, f), p = Math.round(f * 100);
     t[`cap.${d}.${p}`] = x2(r.cap); t[`sp.${d}.${p}`] = r.spacing.toFixed(0); t[`det.${d}.${p}`] = r.detour.toFixed(2); t[`conf.${d}.${p}`] = r.conflicts.toFixed(1); }
   const c0 = row('cube', 0), c50 = row('cube', 0.5);
@@ -56,11 +63,14 @@ export function tokens() {
   const rc = retrofitCells(), at = (k, count) => rc[k].find((c) => c.count === count).cap;
   t['rf.cube.bridge.need.24'] = x2(at('cube.bridge.need', 24)); t['rf.cube.bridge.random.24'] = x2(at('cube.bridge.random', 24));
   t['rf.cube.ring.none'] = x2(at('cube.ring.need', 0)); t['rf.cube.ring.need.2'] = x2(at('cube.ring.need', 2));
+  for (const [k, cells] of Object.entries(rc)) for (const c of cells) t[`rf.${k}.${c.count}`] = x2(c.cap);
   const acc = (d) => ACC.filter((r) => r.d === d).map((r) => r.rounds[0].capacity);
   t['accel.cube'] = acc('cube').every((v) => Math.abs(v - acc('cube')[0]) < 1e-9) ? `${x2(acc('cube')[0])} on both seeds` : acc('cube').map(x2).join(' and ');
   t['accel.diamond'] = acc('diamond').map(x2).join(' and ');
   // tables
-  for (const [k, tb] of Object.entries(REC.tables)) t[`table:${k}`] = tableMd(tb.head, tb.rows);
+  // the tables: from the raw runs where they are in (runs.mjs), else as recorded
+  const FR = fromRuns(); Object.assign(t, FR.tokens);
+  for (const [k, tb] of Object.entries(REC.tables)) { const r = FR.tables[k] || tb; t[`table:${k}`] = tableMd(r.head, r.rows); }
   t['table:capacity'] = tableMd(['design', 'bridged', 'capacity', 'm per junction', 'junctions a trip', 'detour'],
     capacityRows().map((r) => [NAME[r.d], r.f ? `${Math.round(r.f * 100)}% ${r.mode === 'even' ? 'even' : 'random'}` : 'none', r.cap < 0.27 && r.sd < 0.02 ? `≤ ${x2(r.cap)}` : `${x2(r.cap)} ± ${r.sd.toFixed(2)}`, `${r.spacing.toFixed(0)} m`, r.conflicts.toFixed(1), r.detour.toFixed(2)]));
   const counts = rc['cube.bridge.need'].map((c) => c.count);
@@ -83,10 +93,43 @@ export function tokens() {
 export function fill(src, t = tokens()) {
   return src.replace(/\{\{([^}]+)\}\}/g, (m, k) => { if (!(k in t)) throw new Error(`no token ${k}`); return t[k]; });
 }
+/** Section 8's claims, each as the text states it, held to the data by test/paper.selftest.mjs. */
+export function claims8() {
+  const R = capacityRows(), rc = retrofitCells(), cr = correlations(), D = ['cube', 'diamond', 'kelvin'];
+  const cap = (d, f, m = 'random') => R.find((r) => r.d === d && r.f === f && r.mode === m);
+  const at = (k, n) => rc[k].find((c) => c.count === n), counts = rc['cube.bridge.need'].map((c) => c.count).slice(1);
+  const accelCube = ACC.filter((r) => r.d === 'cube').map((r) => r.rounds[0].capacity);
+  const ringMeans = Object.entries(rc).filter(([k]) => k.startsWith('cube.ring')).flatMap(([, cs]) => cs.slice(1).map((c) => c.cap));
+  const disjoint = (a, b) => Math.max(...a) < Math.min(...b) || Math.max(...b) < Math.min(...a);
+  return [
+    { id: 'cap.bridges', text: 'bridges cost capacity in every design (25% and 50% below none)', holds: D.every((d) => cap(d, 0.25).cap < cap(d, 0).cap && cap(d, 0.5).cap < cap(d, 0).cap), value: D.map((d) => `${d} ${[0, 0.25, 0.5].map((f) => cap(d, f).cap.toFixed(2)).join('→')}`).join('; ') },
+    { id: 'cap.spacing', text: 'bridges widen the conflict spacing in every design', holds: D.every((d) => cap(d, 0).spacing < cap(d, 0.25).spacing && cap(d, 0.25).spacing < cap(d, 0.5).spacing), value: D.map((d) => [0, 0.25, 0.5].map((f) => cap(d, f).spacing.toFixed(0)).join('→')).join('; ') },
+    { id: 'cap.across', text: 'across designs, wider spacing goes with more capacity (unbridged)', holds: cap('cube', 0).spacing > cap('diamond', 0).spacing && cap('cube', 0).cap > cap('diamond', 0).cap && cap('cube', 0).cap > cap('kelvin', 0).cap, value: D.map((d) => `${cap(d, 0).spacing.toFixed(0)} m ${cap(d, 0).cap.toFixed(2)}`).join('; ') },
+    { id: 'cap.even', text: 'placing bridges evenly made no measurable difference (within the seeds\' spread)', holds: D.every((d) => Math.abs(cap(d, 0.5, 'even').cap - cap(d, 0.5).cap) <= cap(d, 0.5).sd + cap(d, 0.5, 'even').sd + 0.02), value: D.map((d) => `${cap(d, 0.5).cap.toFixed(2)} vs ${cap(d, 0.5, 'even').cap.toFixed(2)}`).join('; ') },
+    { id: 'cap.simpson', text: 'the pooled correlation is positive while it falls within every design', holds: cr.sp > 0 && cr.partial > 0, value: `pooled ${cr.sp.toFixed(2)}, partial ${cr.partial.toFixed(2)}` },
+    { id: 'rf.bridge.8', text: 'bridging the worst 8 beats bridging 8 at random, on both designs', holds: ['cube', 'diamond'].every((d) => at(`${d}.bridge.need`, 8).cap > at(`${d}.bridge.random`, 8).cap), value: ['cube', 'diamond'].map((d) => `${at(`${d}.bridge.need`, 8).cap.toFixed(2)} vs ${at(`${d}.bridge.random`, 8).cap.toFixed(2)}`).join('; ') },
+    { id: 'rf.bridge.24', text: 'at 24 on the cube, bridging the worst is worse than at random, the seeds not overlapping', holds: at('cube.bridge.need', 24).cap < at('cube.bridge.random', 24).cap && disjoint(at('cube.bridge.need', 24).seeds, at('cube.bridge.random', 24).seeds), value: `${at('cube.bridge.need', 24).seeds.map((v) => v.toFixed(2))} vs ${at('cube.bridge.random', 24).seeds.map((v) => v.toFixed(2))}` },
+    { id: 'rf.ring.worse', text: 'roundabouts at the worst junctions do worse than at random at every count but 24 on the cube', holds: ['cube', 'diamond'].every((d) => counts.every((n) => (d === 'cube' && n === 24) !== (at(`${d}.ring.need`, n).cap < at(`${d}.ring.random`, n).cap))), value: ['cube', 'diamond'].map((d) => counts.map((n) => `${at(`${d}.ring.need`, n).cap.toFixed(2)}/${at(`${d}.ring.random`, n).cap.toFixed(2)}`).join(' ')).join('; ') },
+    { id: 'rf.ring.first2', text: "the first two roundabouts on the cube lower its capacity", holds: at('cube.ring.need', 2).cap < at('cube.ring.need', 0).cap, value: `${at('cube.ring.need', 0).cap.toFixed(2)} → ${at('cube.ring.need', 2).cap.toFixed(2)}` },
+    { id: 'rf.accel', text: 'the pull-away rule alone carries more than any roundabout retrofit of the cube (means)', holds: Math.min(...accelCube) > Math.max(...ringMeans), value: `${accelCube.map((v) => v.toFixed(2))} vs best ${Math.max(...ringMeans).toFixed(2)}` },
+  ];
+}
+/** Where every number came from: each data file's bytes and sha256, and for a run its tool, arguments, environment,
+ *  commit and whether the tree was clean (record.mjs). Files from before record.mjs say so. */
+export function provenance() {
+  const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]);
+  const files = walk(join(HERE, 'data')).filter((f) => f.endsWith('.json')).sort().map((f) => {
+    const b = readFileSync(f), d = JSON.parse(b), rec = { file: relative(HERE, f), bytes: b.length, sha256: createHash('sha256').update(b).digest('hex') };
+    if (d.tool) Object.assign(rec, { madeBy: `${Object.entries(d.env).map(([k, v]) => `${k}=${v} `).join('')}node ana/dice/tools/${d.tool} ${d.argv.join(' ')}`, commit: d.commit, dirty: d.dirty, node: d.node, started: d.started, finished: d.finished, records: d.results.length });
+    else if (d.source) Object.assign(rec, { madeBy: `ana/dice/tools/${d.source === 'accel' ? 'retrofit.mjs, KINDS=accel' : d.source + '.mjs'} (before record.mjs: no commit or arguments recorded)`, records: d.runs.length });
+    else rec.madeBy = 'by hand: transcribed tables and the model constants (each table superseded by its run in data/runs/ once that is in)';
+    return rec; });
+  return { about: 'Generated by build.mjs: every file in data/, hashed. Check with build.mjs --check.', files };
+}
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const out = '<!-- Generated by ana/papers/p1/build.mjs from text/paper.md and data/: do not edit. -->\n' + fill(readFileSync(join(HERE, 'text/paper.md'), 'utf8'));
   const fig = capacityFigure(capacityRows().filter((r) => r.mode === 'random'));
-  const files = [[join(HERE, 'draft/paper.md'), out], [join(HERE, 'figures/2.svg'), fig]];
+  const files = [[join(HERE, 'draft/paper.md'), out], [join(HERE, 'figures/2.svg'), fig], [join(HERE, 'provenance.json'), JSON.stringify(provenance(), null, 1) + '\n']];
   if (process.argv.includes('--check')) { const bad = files.filter(([f, s]) => !existsSync(f) || readFileSync(f, 'utf8') !== s); if (bad.length) { console.error(`papers/p1 stale: ${bad.map(([f]) => f).join(', ')}`); process.exit(1); } console.log('papers/p1: current'); }
   else { mkdirSync(join(HERE, 'draft'), { recursive: true }); for (const [f, s] of files) { writeFileSync(f, s); console.log(`wrote ${f.slice(HERE.length + 1)}`); } }
 }

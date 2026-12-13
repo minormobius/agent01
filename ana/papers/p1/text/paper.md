@@ -20,7 +20,7 @@ and a junction can join six streets instead of four. We build a traffic model of
 and use it to ask what sets their capacity. A lane is a cell of the tube's cross-section, so a 12 m street holds four
 lanes and six times our parking, and lanes on different axes can pass through one junction without meeting: at most
 ⌊m²/4⌋ per axis on an m × m core. Cutting the cubic grid to four-way junctions forces a woodpile, which halves the wait
-at a light and makes trips 15–25% faster. On one road budget of {{v.road_km}} km in a {{v.city_m}} m cube, the designs that
+at a light and makes trips {{fw.gain}} faster. On one road budget of {{v.road_km}} km in a {{v.city_m}} m cube, the designs that
 lock at the realistic peak are the ones with short streets: roundabouts on the grid, Kelvin's foam, Voronoi cells,
 and every pattern with rings. A static assignment ranks those designs first, because it has no queues that take up
 room. Capacity rises with the spacing between junctions across designs (the cubic grid, {{sp.cube.0}} m of route per
@@ -118,8 +118,9 @@ is therefore at most ⌊m²/4⌋. Splitting every coordinate into a low half and
 different pair of halves attains it for all three at once. ∎
 
 The selftest checks the bound by brute force to m = 5 and the construction to m = 8. Signals give each axis the whole
-core for a third of the time, less the lost time at each change; a quarter of the core flowing all the time carries
-about as much with no stopping. Turning still costs: a turning car must move into the other axis's half of the core,
+core for its green, a third of the cycle less the lost time at each change: with {{v.green_s}} s of green and
+{{v.lost_s}} s lost a change, {{core.signal}} of the time over a {{core.cycle}} s cycle. The free plan gives each axis a
+quarter of the core ({{core.free}} at m = 4) all the time, so {{core.ratio}} as much, with no stopping and no starting. Turning still costs: a turning car must move into the other axis's half of the core,
 which is a merge, not a crossing. Figure [1](#fig-1) draws both from the engine: the free plan's straight lanes, and
 every movement a signalled six-way junction runs.
 
@@ -214,10 +215,10 @@ all six streets and lets one axis (here east, black) cross with no light, while 
 
 {{table:fourway}}
 
-: **Table 1.** The six-way grid against the woodpile, signals, three seeds of 20 minutes. The woodpile's wait at a
-light is half the six-way's, and its trips are faster at every size despite driving about a block and a half further
-(a car changes direction by climbing or dropping a layer). The pass-through variant keeps every street and sends one
-axis straight through each junction; its trips run 40% further.
+: **Table 1.** The six-way grid against the woodpile, signals, {{fw.seeds}} seeds of {{fw.minutes}} minutes each. The woodpile's wait at a
+light is about half the six-way's ({{fw.wait}}), and its trips are faster at every size despite driving
+{{fw.extra}} further, one to two blocks (a car changes direction by climbing or dropping a layer). The pass-through
+variant keeps every street and sends one axis straight through each junction; its trips run {{fw.further}} further.
 
 ### 4.2 Roundabouts through six mouths {#sec-4-2}
 
@@ -409,10 +410,12 @@ added to random clusters.
 
 : **Table 8.** Capacity after retrofits at the worst-queuing junctions and at random ones, two seeds.
 
-Bridging the worst junctions is no better than bridging at random, and at 24 on the cube it is worse
-({{rf.cube.bridge.need.24}} against {{rf.cube.bridge.random.24}}; the seeds do not overlap). The junction with the
+Bridging the worst junctions is not reliably better than bridging at random. At 8 it is better on both designs
+({{rf.cube.bridge.need.8}} against {{rf.cube.bridge.random.8}} on the cube, {{rf.diamond.bridge.need.8}} against
+{{rf.diamond.bridge.random.8}} on the diamond), but at 24 on the cube it is worse ({{rf.cube.bridge.need.24}} against
+{{rf.cube.bridge.random.24}}; the seeds do not overlap). The junction with the
 longest queue is where the most traffic turns. Roundabouts at the worst junctions do worse than at random at every
-count, and the first two on the cube lower its capacity ({{rf.cube.ring.none}} to {{rf.cube.ring.need.2}}): a ring
+count but one (24 on the cube, {{rf.cube.ring.need.24}} against {{rf.cube.ring.random.24}}), and the first two on the cube lower its capacity ({{rf.cube.ring.none}} to {{rf.cube.ring.need.2}}): a ring
 stands each street back by its radius, removing queue room exactly where the queue stands.
 
 The random roundabouts' apparent gain is not theirs. Any roundabout switches on one rule for the whole network: a car

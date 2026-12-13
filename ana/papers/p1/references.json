@@ -1147,28 +1147,6 @@
   "status": "index"
  },
  {
-  "id": "daganzo1995gridlock",
-  "type": "report",
-  "title": "The nature of freeway gridlock and how to prevent it",
-  "author": [
-   {
-    "family": "Daganzo",
-    "given": "Carlos F."
-   }
-  ],
-  "issued": {
-   "date-parts": [
-    [
-     1995
-    ]
-   ]
-  },
-  "publisher": "Institute of Transportation Studies, University of California, Berkeley",
-  "publisher-place": "Berkeley, CA",
-  "URL": "https://trid.trb.org/View/550423",
-  "status": "unverified"
- },
- {
   "id": "wang2014",
   "type": "article-journal",
   "title": "Encapsulating Urban Traffic Rhythms into Road Networks",

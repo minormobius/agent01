@@ -15,9 +15,9 @@ import { execFileSync } from 'node:child_process';
 
 const here = path.dirname(fileURLToPath(import.meta.url)), ANA = path.join(here, '../..');
 /* what ships: directories (recursively, with the files they hold that pass `skip`) and single files, relative to ana/ */
-export const DIRS = ['dice/js', 'dice/css', 'dice/test', 'dice/tools', 'maptools/js', 'papers/p1/text', 'papers/p1/data', 'papers/p1/figures', 'papers/p1/live'];
+export const DIRS = ['dice/js', 'dice/css', 'dice/test', 'dice/tools', 'maptools/js', 'papers/p1/text', 'papers/p1/data', 'papers/p1/figures', 'papers/p1/live', 'papers/p1/test'];
 export const FILES = ['dice/index.html', 'dice/README.md', 'dice/LAYERS.md', 'dice/SCALE.md', 'maptools/README.md',
-  'papers/p1/build.mjs', 'papers/p1/page.mjs', 'papers/p1/pdf.cjs', 'papers/p1/rerun.mjs', 'papers/p1/paper.css', 'papers/p1/references.json',
+  'papers/p1/build.mjs', 'papers/p1/runs.mjs', 'papers/p1/provenance.json', 'papers/p1/page.mjs', 'papers/p1/pdf.cjs', 'papers/p1/rerun.mjs', 'papers/p1/paper.css', 'papers/p1/references.json',
   'papers/p1/own-refs.json', 'papers/p1/REFERENCES.md', 'papers/p1/draft/paper.md'];
 const skip = (rel) => /(^|\/)\.|\.png$/.test(rel) || rel.endsWith('/log.txt');
 
@@ -43,13 +43,12 @@ export function stage(out) {
   for (const f of ['README.md', 'LICENSE']) copyFileSync(path.join(here, f), path.join(out, f));
   writeFileSync(path.join(out, 'package.json'), JSON.stringify({ name: 'dice', private: true, type: 'module', license: 'MIT',
     description: 'Traffic in cities on the three-dimensional ground of a four-dimensional world: the DICE engine and the paper Streets as tubes',
-    scripts: { test: 'node dice/test/dice.selftest.mjs', check: 'node papers/p1/build.mjs --check && node papers/p1/live/bake.mjs --check', rerun: 'node papers/p1/rerun.mjs' } }, null, 2) + '\n');
+    scripts: { test: 'node dice/test/dice.selftest.mjs', check: 'node papers/p1/test/paper.selftest.mjs', rerun: 'node papers/p1/rerun.mjs' } }, null, 2) + '\n');
   return { out, n: list.length };
 }
 export function check(out, full) {
   const run = (args) => execFileSync('node', args, { cwd: out, stdio: 'inherit' });
-  run(['papers/p1/build.mjs', '--check']);
-  run(['papers/p1/live/bake.mjs', '--check']);
+  run(['papers/p1/test/paper.selftest.mjs']);
   if (full) run(['dice/test/dice.selftest.mjs']);
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
