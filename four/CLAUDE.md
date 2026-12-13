@@ -1044,7 +1044,14 @@ for games, and this is a modelling programme with publications to come. The game
   the grid's status), figure 1 (legend shows only outcomes that occur), provenance stage `he3capture`, notices on
   section 3 and the status page; papers/p3/figures/nulayer.svg redrawn. **Not yet rerun on the new network:** eps4.json
   (the energy law), the lifetimes-1 sequences and lifetimes.json (section 3: its helium-3 analogues), and every evolve4
-  track that held helium-3 (s ≥ 1.65; shell4.js reads data4.js live, so new runs get the capture). **The map:**
+  track that held helium-3 (s ≥ 1.65; shell4.js reads data4.js live, so new runs get the capture). **Measured, not committed
+  (sandbox eps4 on the amended network):** ε̄ rises ×3–5 below 10 MK at every strength (helium-3 now ends as helium-4:
+  ~19 MeV a proton where it had stopped at ~5) and ×1.0–2.0 at 10–30 MK; t½ at fixed T, ρ falls to ×0.5–0.8 (each
+  helium-3 takes one more proton). So the analogues, their lives and the ladders move at every s, most at s ≥ 1.65: the
+  rerun is lifetimes-1 → lifetimes4/gravity, then the evolve4 ladders and the regeneration. Capture-rate sensitivity
+  (dmmap4 ecf 0.01): helium-3's part none; the climb's captures (5-9's EC is 160× its β⁺ at s 1.5152) move Sun-paced
+  T by up to ~7% (s 1.6 G4X 4: 13.3 MK at ecf 1, 14.2 at 0.01, 14.7 without), no outcome. All captures carry ⁷Be's
+  in-core rate with no density scaling (as the network's ⁷Be capture always has). **The map:**
   the deuteron's edges (pep needs Δm < B_d + m_e, p + p < B_d − m_e, d → nne⁺ν below −B_d − m_e); protons decay below
   −m_e; **below m_e (the far corner) hydrogen atoms capture their own electron** (life 2.6 × 10¹⁰ yr at Δm 0.5, 2.6 × 10⁷ at
   0.4, 2.6 × 10⁵ at 0, G4X 5.197; ∝ G₄⁻²(m_e − Δm)⁻³) **and a core's free protons burn by capture with no Coulomb barrier**
