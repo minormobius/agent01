@@ -1,5 +1,5 @@
 /* Paper 1's runs: every table's numbers, made again by DICE's own tools on the current commit, each written to
-   data/runs/<name>.json with its tool, arguments, environment and commit (ana/dice/tools/record.mjs). build.mjs fills
+   data/runs/<name>.json (and the table it printed in <name>.txt) with its tool, arguments, environment and commit (ana/dice/tools/record.mjs). build.mjs fills
    the tables from these files and provenance.json records each one's hash.
      node ana/papers/p1/rerun.mjs                 every run whose file is missing, in order (hours: see each `about`)
      node ana/papers/p1/rerun.mjs name ...        only these (overwriting)
@@ -8,12 +8,12 @@
    design crosses junctions with the same kinematics (record.mjs); the ACCEL=0 twins are the original runs' setting,
    kept to show how much the kinematics mattered. Each tool forks 4 workers. */
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, appendFileSync } from 'node:fs';
+import { existsSync, mkdirSync, appendFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = join(HERE, '../../..'), RUNS = join(HERE, 'data/runs');
-const T = (t) => `ana/dice/tools/${t}.mjs`;
+const HERE = dirname(fileURLToPath(import.meta.url)), ANA = join(HERE, '../..'), RUNS = join(HERE, 'data/runs');
+const T = (t) => `dice/tools/${t}.mjs`;   // relative to ana/ (the mirror's root has the same layout)
 /* name, tool, argv, env, about */
 const both = (name, tool, argv, env, about) => [0, 1].map((a) => ({ name: `${name}-a${a}`, tool, argv, env: { ...env, ACCEL: String(a) }, about }));
 export const RUNS_LIST = [
@@ -34,8 +34,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const log = (s) => { console.log(s); appendFileSync(join(RUNS, 'log.txt'), s + '\n'); };
   for (const r of pick) {
     const t0 = Date.now(); log(`${new Date().toISOString()} start ${r.name}: ${Object.entries(r.env).map(([k, v]) => `${k}=${v} `).join('')}node ${r.tool} ${r.argv.join(' ')}`);
-    const p = spawnSync('node', [r.tool, ...r.argv.map(String)], { cwd: ROOT, env: { ...process.env, ...r.env, OUT: join(RUNS, `${r.name}.json`) }, encoding: 'utf8', maxBuffer: 1 << 28 });
+    const p = spawnSync('node', [r.tool, ...r.argv.map(String)], { cwd: ANA, env: { ...process.env, ...r.env, OUT: join(RUNS, `${r.name}.json`) }, encoding: 'utf8', maxBuffer: 1 << 28 });
     log(`${new Date().toISOString()} ${p.status === 0 ? 'done' : `FAILED (${p.status})`} ${r.name} in ${((Date.now() - t0) / 60000).toFixed(1)} min`);
+    writeFileSync(join(RUNS, `${r.name}.txt`), p.stdout);   // the table as the tool printed it
     if (p.status !== 0) log(p.stderr.split('\n').slice(-8).join('\n'));
   }
 }

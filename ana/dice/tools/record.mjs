@@ -9,19 +9,23 @@
 //                 kinematics. ACCEL=1 makes it like for like. (dice.js's own grid, fourway.mjs, has no such switch.)
 import { writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { basename } from 'node:path';
+import { basename, dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 export const ACCEL = process.env.ACCEL === '1';
 /** The network, with ACCEL applied. */
 export const accel = (net) => { if (ACCEL) net.accelerate = true; return net; };
-const started = new Date().toISOString();
-const git = (...a) => { try { return execFileSync('git', a, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return null; } };
+// The code's state is taken when the tool loads, not when it saves: that is the code that ran. git runs from DICE's own
+// directory, so this holds in the monorepo and in the mirror alike.
+const DICE = join(dirname(fileURLToPath(import.meta.url)), '..');
+const git = (...a) => { try { return execFileSync('git', ['-C', DICE, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return null; } };
+const started = new Date().toISOString(), commit = git('rev-parse', 'HEAD'), status = git('status', '--porcelain', '--', 'js', 'tools');
+const dirty = status === null ? null : status.length > 0;
 /** Write the results to OUT, if set. `extra` adds fields (the tool's parameters). */
 export function save(results, extra = {}) {
   const out = process.env.OUT; if (!out) return;
   const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => /^(ACCEL|LOADS|PER_BLOCK|BUDGET|SPACINGS|ONLY|DESIGNS|FRACTIONS|EVEN|JUNCTION|STEPS|KINDS|COUNTS|RANDOM|MATCH|LO|HI|SEEDS)$/.test(k)));
-  const dirty = git('status', '--porcelain', '--', 'ana/dice/js', 'ana/dice/tools');
-  writeFileSync(out, JSON.stringify({ tool: basename(process.argv[1]), argv: process.argv.slice(2), env, ...extra, commit: git('rev-parse', 'HEAD'), dirty: dirty === null ? null : dirty.length > 0,
+  writeFileSync(out, JSON.stringify({ tool: basename(process.argv[1]), argv: process.argv.slice(2), env, ...extra, commit, dirty,
     node: process.version, started, finished: new Date().toISOString(), results }, null, 1));
   console.error(`wrote ${out} (${results.length} records)`);
 }
