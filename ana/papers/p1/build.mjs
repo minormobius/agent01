@@ -7,7 +7,7 @@
      figures/2.svg        capacity against conflict spacing (figures/make.mjs, from data/capacity.json)
    node ana/papers/p1/build.mjs           write draft/paper.md and figures/2.svg
    node ana/papers/p1/build.mjs --check   exit 1 if either differs from what the data gives */
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { capacityFigure } from './figures/make.mjs';
@@ -69,6 +69,14 @@ export function tokens() {
     const need = rc[`${d}.${kind}.need`], rnd = rc[`${d}.${kind}.random`];
     rfRows.push([`${NAME[d]}, ${kind === 'bridge' ? 'bridges' : 'roundabouts'}`, x2(need[0].cap), ...counts.slice(1).map((c, i) => `${x2(need[i + 1].cap)} / ${x2(rnd[i + 1].cap)}`)]);
   }
+  // the junction maps (live/bake.mjs): one figure of panels each; a panel is a picture that wakes into the live view
+  const jd = join(HERE, 'live/data'), panels = readdirSync(jd).map((f) => JSON.parse(readFileSync(join(jd, f), 'utf8')));
+  for (const n of [...new Set(panels.map((p) => p.figure))]) {
+    const ps = panels.filter((p) => p.figure === n).sort((a, b) => a.panel - b.panel), cols = ps.length === 4 ? 2 : Math.min(3, ps.length);
+    const html = ps.map((p, i) => `<div class="pan"><img src="../figures/j-${p.id}.webp" alt="${p.label}" width="1000" height="1000" loading="lazy" data-live="../live/?s=${p.id}&amp;embed"><span>(${'abcd'[i]}) ${p.label}</span></div>`).join('');
+    t[`jfig:${n}`] = `<figure id="fig-${n}" class="jfig">\n<div class="pans" style="--cols:${cols}${ps.length === 1 ? ';max-width:55%;margin:0 auto' : ''}">${html}</div>\n<figcaption>\n`;
+  }
+  t['/jfig'] = '\n<span class="tap">Tap a panel to turn it.</span></figcaption>\n</figure>';
   t['table:retrofit'] = tableMd(['design, retrofit', 'none', ...counts.slice(1).map((c) => `worst ${c} / random ${c}`)], rfRows);
   return t;
 }

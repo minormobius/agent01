@@ -7955,6 +7955,7 @@
       "kind": "content",
       "reason": "the chronicle of the lab, one day at a time, inside the del surface (del.mino.mobi/days/), linked from the observatory"
     },
+    {"glob": "ana/papers/p1/live", "kind": "content", "reason": "paper 1's live junction maps (tap a figure to wake one) inside ana.mino.mobi, opened from the paper"},
     {
       "glob": "four/papers/p1/widgets",
       "kind": "content",

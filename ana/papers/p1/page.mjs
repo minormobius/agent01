@@ -52,6 +52,20 @@ function render() {
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../paper.css" />
+<style>
+/* the junction maps: panels in a grid; tap one and it becomes the live view (one at a time) */
+.p-body figure.jfig { margin: 18px 0; break-inside: avoid; }
+.jfig .pans { display: grid; grid-template-columns: repeat(var(--cols, 2), 1fr); gap: 8px; }
+.jfig .pan { position: relative; margin: 0; }
+.jfig .pan img { width: 100%; height: auto; display: block; border: 0.5px solid #e4e4e0; border-radius: 4px; cursor: pointer; }
+.jfig .pan span { display: block; font-size: 0.82em; line-height: 1.3; color: #444; margin-top: 3px; }
+.jfig .pan iframe { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1; border: 0.5px solid #c9961a; border-radius: 4px; background: #fbfbf9; }
+.jfig .pan button { position: absolute; right: 6px; top: 6px; z-index: 2; font: 12px system-ui, sans-serif; padding: 2px 7px; border-radius: 5px; border: 1px solid #bbb; background: rgba(255,255,255,.9); color: #222; cursor: pointer; }
+.jfig figcaption { margin-top: 8px; }
+.jfig .tap { color: #888; font-size: 0.9em; margin-left: 4px; }
+@media (max-width: 640px) { .jfig .pans { grid-template-columns: repeat(min(var(--cols, 2), 2), 1fr); } }
+@media print { .jfig .pan iframe, .jfig .pan button, .jfig .tap { display: none !important; } }
+</style>
 </head>
 <body>
 <div class="toolbar"><span class="brand"><a href="../../../">ana · papers</a></span><span>paper 1</span><span class="grow" style="flex:1"></span><a href="https://ana.mino.mobi/dice/">DICE</a>&nbsp;·&nbsp;<a href="paper.pdf">PDF</a>&nbsp;·&nbsp;<a href="paper.md">source with its numbers</a></div>
@@ -62,6 +76,10 @@ ${body}
 </div>
 <div class="p-source">Generated from <code>ana/papers/p1/text/paper.md</code>: every number in it is read by <code>build.mjs</code> from the runs' data, so this text says what the code did. Rendered by pandoc with MathML.</div>
 </article>
+<script>
+/* tap a junction picture and it wakes: the same view, live, from ../live/ (one at a time: a browser keeps few canvases busy) */
+(()=>{let on=null;const off=()=>{if(on){on.f.remove();on.b.remove();on=null}};document.addEventListener("click",e=>{const i=e.target.closest("img[data-live]");if(!i)return;off();const f=document.createElement("iframe"),b=document.createElement("button");f.src=i.dataset.live;f.title=i.alt+" (live: drag to turn, pinch or wheel to zoom)";b.type="button";b.textContent="picture";b.addEventListener("click",ev=>{ev.stopPropagation();off()});i.parentNode.append(f,b);on={f,b}})})();
+</script>
 </body>
 </html>
 `;

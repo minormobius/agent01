@@ -120,16 +120,25 @@ different pair of halves attains it for all three at once. ∎
 The selftest checks the bound by brute force to m = 5 and the construction to m = 8. Signals give each axis the whole
 core for a third of the time, less the lost time at each change; a quarter of the core flowing all the time carries
 about as much with no stopping. Turning still costs: a turning car must move into the other axis's half of the core,
-which is a merge, not a crossing.
+which is a merge, not a crossing. Figure [1](#fig-1) draws both from the engine: the free plan's straight lanes, and
+every movement a signalled six-way junction runs.
+
+{{jfig:1}}
+**Figure 1.** A six-way junction of the cubic grid, drawn from DICE's engine: tube walls (grey, with the square mouth
+where each street meets the junction), lanes, and the ways through. (a) The free plan in a tube six lanes across (a
+4 × 4 core): ⌊4²/4⌋ = 4 straight lanes on each axis, every pair on different axes skew. (b) The city's tube, four
+lanes across, with every movement a car can make through the junction, coloured by the signal phase that lets it go:
+one phase for each axis cars arrive along.
+{{/jfig}}
 
 ## 3 · The model {#sec-3}
 
-The simulation is [DICE](https://ana.mino.mobi/dice/) (figure [1](#fig-1)). Its engine runs any network of nodes and
+The simulation is [DICE](https://ana.mino.mobi/dice/) (figure [2](#fig-2)). Its engine runs any network of nodes and
 links; the cubic grid is one network among several.
 
-![**Figure 1.** DICE, four dice a side: 64 cube blocks in a {{v.city_m}} m cube, the streets as tubes between them, cars
+![**Figure 2.** DICE, four dice a side: 64 cube blocks in a {{v.city_m}} m cube, the streets as tubes between them, cars
 coloured by speed. The view is drawn from the simulation running live in the browser; select a street for its
-cross-section of lanes and parked cars, or a junction for its signal state.](../figures/1.jpg){#fig-1 width=62%}
+cross-section of lanes and parked cars, or a junction for its signal state.](../figures/1.jpg){#fig-2 width=62%}
 
 **Car following and lane changes.** Every car follows the Intelligent Driver Model [@treiber2000],
 
@@ -194,7 +203,14 @@ along it would force every crossing street in two planes to be kept, a contradic
 axed. ∎ The selftest confirms it by brute force on a 4 × 4 × 4 torus: all 45 consistent choices are woodpiles.
 
 The woodpile is the stacked-log lattice of photonic crystals [@ho1994]. It keeps two thirds of the road. Table 1
-compares it with the six-way grid.
+compares it with the six-way grid, and figure [3](#fig-3) draws the three variants.
+
+{{jfig:3}}
+**Figure 3.** Four-way junctions. (a) A junction of the woodpile, which has lost its two streets along north: two
+phases, east and ana. (b) The woodpile city two dice a side, streets as centre lines: every ana street kept, and each
+layer across ana keeping only its east streets or only its north ones, alternating. (c) The pass-through variant keeps
+all six streets and lets one axis (here east, black) cross with no light, while the other two take turns.
+{{/jfig}}
 
 {{table:fourway}}
 
@@ -216,7 +232,14 @@ $$
 with (u, v, w) an orthonormal frame whose w is the diagonal. This *crown* rises and falls three times. Every movement
 is a merge, a stretch of ring and a diverge. Away from its own mouth the ring keeps {{v.crown_clearance_m}} m from any
 street's centre line. A second design, the *gap*, is a flat ring in two axes with the third street straight through
-its hole.
+its hole. Figure [4](#fig-4) shows both.
+
+{{jfig:4}}
+**Figure 4.** Roundabouts on a six-way junction. (a) The crown: one ring (gold) through all six mouths, rising and
+falling three times about the (1, 1, 1) diagonal. Cars arriving merge onto the ring giving way (teal), ride it and
+leave (orange). (b) The gap: a flat ring in the north–ana plane, with the east
+street passing straight through its hole (which axis passes through varies from junction to junction).
+{{/jfig}}
 
 ## 5 · Storage decides {#sec-5}
 
@@ -279,7 +302,14 @@ comparison spends one road budget four ways. With roundabouts (*rings*), each ju
 streets' mouths: the mouths ordered by the shortest tour of their directions on the sphere, the ring a smooth closed
 curve on a sphere of radius R through them, R as small as leaves 6 m of ring between mouths. Where a street is too
 short for a car between two rings, its two junctions merge into one larger ring, a gyratory. The lit and ring cities
-of a pattern stand on one street plan.
+of a pattern stand on one street plan. Figure [5](#fig-5) shows one junction of each.
+
+{{jfig:5}}
+**Figure 5.** Junctions of the other patterns, each the junction nearest the middle of a city two dice a side. Streets
+are set back from the junction by the rule above, so the mouths do not overlap. (a) Kelvin's foam and (b) the diamond
+lattice, with two signal phases (the most nearly opposite streets share one). (c) A Voronoi junction: four streets
+at irregular angles. (d) The diamond junction with a ring through its mouths in place of the lights.
+{{/jfig}}
 
 {{table:patterns}}
 
@@ -306,6 +336,13 @@ crossed lanes, the ramps held {{v.ramp_t_stopped}} stopped cars against {{v.ramp
 ramps they hold a tenth to a third of the stopped cars. Routes then cost time, not distance, or no car would take the
 faster road. Table 6 takes the highway and its ramps out of the same {{v.road_km}} km.
 
+{{jfig:6}}
+**Figure 6.** A ramp foot. Up, the fourth direction, is drawn slanted (gold in the axes). The ground street (grey) is
+split by a T; the ramp (teal) leaves it and rises to the highway (blue), one slice up. At each end a movement books
+only the lane it leaves and the lane it joins: cars taking the ramp (orange) and leaving it (teal) never cross another
+lane's path.
+{{/jfig}}
+
 {{table:layers}}
 
 : **Table 6.** The realistic peak with a highway layer paid for from the ground's road; one centre / four centres.
@@ -328,7 +365,14 @@ junctions crossed plus one, and the *detour*, the route's length over the straig
 To vary the spacing on a fixed skeleton and road, we *bridge* junctions. At a bridged junction the streets pass through
 in pairs, most nearly opposite first, and meet nothing; with an odd count the last three keep a junction. Only who meets
 whom changes. Junctions of four or more streets can be bridged, at random or spread so that no two bridges are
-neighbours while that is possible.
+neighbours while that is possible (figure [7](#fig-7)).
+
+{{jfig:7}}
+**Figure 7.** Bridging. (a) A junction of the cubic grid built as a pattern, with two-phase lights. (b) The same
+junction bridged: its six streets pass through in three pairs, each pair a bend of its own (one colour each), and
+nothing meets. A bridged junction is no longer a conflict, so routes cross fewer of them, but turning traffic has to
+go elsewhere.
+{{/jfig}}
 
 {{table:capacity}}
 
@@ -336,14 +380,14 @@ neighbours while that is possible.
 ×0.25), conflict spacing, junctions crossed a trip and detour, for the cubic grid (*cube*), the diamond lattice and
 Kelvin's foam with lights, unbridged and with 25% and 50% of their eligible junctions bridged.
 
-![**Figure 2.** Capacity against conflict spacing. Each line runs from no bridges to 25% and 50% of junctions bridged;
+![**Figure 8.** Capacity against conflict spacing. Each line runs from no bridges to 25% and 50% of junctions bridged;
 points are means over three seeds and whiskers their range; log scale. Across designs, wider spacing goes with more
-capacity. Within each design, bridges widen the spacing and capacity falls.](../figures/2.svg){#fig-2}
+capacity. Within each design, bridges widen the spacing and capacity falls.](../figures/2.svg){#fig-8}
 
 Across designs spacing goes with capacity: the cube, at {{sp.cube.0}} m of route per junction, carries {{cap.cube.0}};
 the diamond lattice and Kelvin's foam, at {{sp.diamond.0}} m and {{sp.kelvin.0}} m, carry {{cap.diamond.0}} and
 {{cap.kelvin.0}}. Bridges do not buy it. Every bridge fraction lowered capacity in every design, by more than the spread
-over seeds (figure [2](#fig-2)). Bridging half the cube's junctions widens its spacing from {{sp.cube.0}} m to
+over seeds (figure [8](#fig-8)). Bridging half the cube's junctions widens its spacing from {{sp.cube.0}} m to
 {{sp.cube.50}} m, but routes grow {{route.cube.50}} longer, so a trip still crosses {{conf.cube.50}} junctions against
 {{conf.cube.0}}, and capacity falls by {{drop.cube.50}}: more than the extra distance
 explains. The turns a bridged junction can no longer serve move to the junctions left. Placing the bridges evenly made

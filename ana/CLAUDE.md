@@ -246,7 +246,13 @@ One static site: no build, no worker script, no bindings (worker `ana`, assets o
   retrofit and accel runs; tables recorded from the README's runs) into `draft/paper.md` and draws `figures/2.svg`
   (`--check` to verify); `page.mjs` renders `draft/paper.html` (pandoc + citeproc on `references.json`; entries whose
   status is not read/index are flagged); `pdf.cjs` prints `draft/paper.pdf` and `og.png`. How each reference was
-  checked: `REFERENCES.md`. Figure 1 is a DICE capture. Change a number in the data, never in the draft.
+  checked: `REFERENCES.md`. Figure 2 is a DICE capture. Change a number in the data, never in the draft.
+  **Junction maps** (figures 1, 3–7): `live/scenes.js` builds each panel from DICE's engine (tube walls from street
+  frames, lanes from `linkPoint`, movements from `conflictTable`; FIGURES lists panels); `live/bake.mjs [--check]` writes
+  `live/data/<id>.json`; `live/index.html` + `view.js` draw one (`?s=<id>`, `&embed`, `&still`), depth-sorted lines on a
+  2D canvas, up drawn slanted; `figures/shoot.cjs` captures the stills as `figures/j-<id>.webp`; build.mjs's
+  `{{jfig:N}} … {{/jfig}}` makes the panel grid, and page.mjs's script swaps a tapped picture for the live view (one at
+  a time, the rope paper's way). After an engine change: bake, shoot, build, page, pdf.
 - **MAP TOOLS at `/maptools/`** (a library, no page): `js/maptools.js` (no DOM: orbit camera about a pivot with
   glides, rays and picking, section planes and slabs, the cut polygon, path stats) and `js/boxes.js` (WebGL2
   instanced boxes, cut by the section in the shader and capped by painting the inside of the back faces). Shared by
