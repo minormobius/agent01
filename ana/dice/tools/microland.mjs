@@ -12,6 +12,7 @@ import { useLand } from '../js/landtrips.js';
 import { gridNetwork } from '../js/grid.js';
 import { ringNetwork } from '../js/rings.js';
 import { rng } from '../js/dice.js';
+import { save, accel } from './record.mjs';
 
 const [K = 4, MINS = 12, W = 4, B = 60, n = 4] = process.argv.slice(2, 7).map(Number), P = B + 3 * n, PER = process.env.PER_BLOCK ? 1 : (B / 60) ** 3;
 const DESIGNS = { 'six-way, lights': () => gridNetwork({ dim: 3, K, B, n, plan: false }), 'woodpile, lights': () => gridNetwork({ dim: 3, K, B, n, plan: false, junction: 'four' }),
@@ -22,7 +23,7 @@ const jobs = []; for (const d of Object.keys(DESIGNS)) for (const c of CENTRES) 
 export function run([design, centres, load]) {
   const box = [[0, 0, 0], Array(3).fill(K * P + 12)]; let seed = 1, land;
   for (;; seed++) { land = A.sampleLand(rng(seed), box, 1.5 * P); if (land.centres.length === centres) break; }
-  const C = N.makeSim(DESIGNS[design](), { mode: 'signals', seed: 5, fill: 0.5 }); useLand(C, land); C.demand = load * PEAK * PER * K ** 3;
+  const C = N.makeSim(accel(DESIGNS[design]()), { mode: 'signals', seed: 5, fill: 0.5 }); useLand(C, land); C.demand = load * PEAK * PER * K ** 3;
   const act = []; let t4 = 0, trips4 = 0, time4 = 0;
   for (let m = 1; m <= MINS; m++) { for (let i = 0; i < 300; i++) N.step(C, 0.2); act.push(C.active.size); if (m === MINS - 4) { trips4 = C.stats.trips; time4 = C.stats.tripTime; t4 = C.t; } }
   const done = ((C.stats.trips - trips4) / (C.t - t4)) * 3600, grow = (act[act.length - 1] - act[act.length - 5]) / 4;
@@ -32,6 +33,7 @@ if (process.env.MICRO_WORKER) { const w = +process.env.MICRO_WORKER - 1; for (le
 const out = []; let alive = W;
 for (let w = 1; w <= W; w++) { const ch = fork(process.argv[1], process.argv.slice(2), { env: { ...process.env, MICRO_WORKER: String(w) } }); ch.on('message', (m) => out.push(m)); ch.on('exit', () => { if (--alive === 0) report(); }); }
 function report() {
+  save(out, { K, MINS, B, n, per: PER, peak: PEAK });
   console.log(`| design | centres | load | demand /h | completed /h | trip | cars on the road | change a minute | verdict |\n|---|---|---|---|---|---|---|---|---|`);
   for (const [d, c, l] of jobs) { const r = out.find((x) => x.design === d && x.centres === c && x.load === l);
     const steady = r.done > 0.9 * r.demand && r.grow < 0.02 * r.active + 0.1 * r.demand / 60;   // the floor: a few cars a minute is noise when few are out

@@ -10,6 +10,7 @@ import { gridNetwork } from '../js/grid.js';
 import { ringNetwork } from '../js/rings.js';
 import { rng, IDM } from '../js/dice.js';
 import { PITCH } from '../js/lanes.js';
+import { save } from './record.mjs';
 
 const [K = 5, N = 120, W = 4] = process.argv.slice(2, 5).map(Number), OUT = process.argv[5];
 export const DESIGNS = {
@@ -47,6 +48,7 @@ if (process.argv[1].endsWith('robust.mjs') && process.env.ROBUST_WORKER) {
   function report() {
     results.sort((a, b) => a.seed - b.seed);
     if (OUT) writeFileSync(OUT, JSON.stringify({ K, N, PEOPLE, PEAK, BETA, results }));
+    save(results, { K, N, PEOPLE, PEAK, BETA });
     const names = Object.keys(DESIGNS);
     for (const lvl of LEVELS) {
       console.log(`\n${lvl === 1 ? 'Realistic peak' : `${lvl}× the peak`}: ${(lvl * PEOPLE * PEAK * K ** 3).toFixed(0)} trips an hour, ${K} dice a side, ${results.length} cities`);

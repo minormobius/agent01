@@ -12,6 +12,7 @@ import * as A from '../js/assign.js';
 import * as T from '../js/patterns.js';
 import { useLand } from '../js/landtrips.js';
 import { rng } from '../js/dice.js';
+import { save, accel } from './record.mjs';
 
 const [K = 4, MINS = 10, W = 4, SEEDS = 2] = process.argv.slice(2, 6).map(Number), B = 60, n = 4, Wd = 3 * n, P = B + Wd, S = K * P + Wd, PEAK = 180 * K ** 3;
 const DESIGNS = (process.env.DESIGNS || 'cube|diamond').split('|'), KINDS = (process.env.KINDS || 'bridge|ring').split('|');
@@ -28,7 +29,7 @@ function maker(d) {
 }
 // kind 'accel' is the control for rings: no ring, but granted cars pull away from where they stand (net.accelerate), which
 // any ring switches on for the whole city
-const build = (make, kind, sites) => kind === 'accel' ? Object.assign(T.patternNetwork(make(), { n }), { accelerate: true }) : T.patternNetwork(make(), kind === 'bridge' ? { n, bridges: sites.length ? { sites } : null } : { n, ringSites: sites });
+const build = (make, kind, sites) => accel(kind === 'accel' ? Object.assign(T.patternNetwork(make(), { n }), { accelerate: true }) : T.patternNetwork(make(), kind === 'bridge' ? { n, bridges: sites.length ? { sites } : null } : { n, ringSites: sites }));
 const sim = (net, land, seed, demand) => { const C = N.makeSim(net, { mode: 'signals', seed: 5 + seed, fill: 0.5 }); useLand(C, land); if (demand) C.demand = demand; return C; };
 
 /** Steady over the last 4 minutes; given up at minute 6 once plainly locking (as tools/capacity.mjs). */
@@ -105,6 +106,7 @@ else if (process.argv[1].endsWith('retrofit.mjs')) {
   const out = []; let alive = W;
   for (let w = 1; w <= W; w++) { const ch = fork(process.argv[1], process.argv.slice(2), { env: { ...process.env, RF_WORKER: String(w) } }); ch.on('message', (m) => { out.push(m); console.error(`${out.length}/${configs.length}`); }); ch.on('exit', () => { if (--alive === 0) report(); }); }
   function report() {
+    save(out, { K, MINS, probe: PROBE, peak: PEAK });
     const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
     console.log(`A cube of city ${S} m a side, lights; load ×1 = ${PEAK} trips an hour; ${MINS}-minute tests; queues measured at ×${PROBE} the current capacity.\n`);
     console.log(`| design | retrofit | picked | ${['none', ...COUNTS].map((c) => `${c}`).join(' | ')} |\n|---|---|---|${['none', ...COUNTS].map(() => '---').join('|')}|`);

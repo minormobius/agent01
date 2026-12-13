@@ -12,6 +12,7 @@ import * as T from '../js/patterns.js';
 import { useLand } from '../js/landtrips.js';
 import { gridNetwork } from '../js/grid.js';
 import { rng } from '../js/dice.js';
+import { save, accel } from './record.mjs';
 
 const [K = 4, MINS = 12, W = 4, VSEED = 3] = process.argv.slice(2, 6).map(Number), B = 60, n = 4, Wd = 3 * n, P = B + Wd, S = K * P + Wd;
 const CENTRES = [1, 4], LOADS = process.env.LOADS ? process.env.LOADS.split(',').map(Number) : [0.5, 1, 1.5], PEAK = 180, BETA = 1 / 120;
@@ -50,7 +51,7 @@ function run([design, centres, load]) {
   const G = A.fromNet(DESIGNS[design]()), { H, J } = A.landOnZones(G, land.homes, land.jobs), Ht = H.reduce((a, b) => a + b), Jt = J.reduce((a, b) => a + b);
   const e = A.equilibrium(G, { P: H.map((h) => (h / Ht) * demand), A: J.map((j) => (j / Jt) * demand), beta: BETA }, { iters: 60 });
   // the micro simulation
-  const net = DESIGNS[design](), C = N.makeSim(net, { mode: 'signals', seed: 5, fill: 0.5 }); useLand(C, land); C.demand = demand;
+  const net = accel(DESIGNS[design]()), C = N.makeSim(net, { mode: 'signals', seed: 5, fill: 0.5 }); useLand(C, land); C.demand = demand;
   const act = []; let t4 = 0, trips4 = 0, time4 = 0;
   for (let m = 1; m <= MINS; m++) { for (let i = 0; i < 300; i++) N.step(C, 0.2); act.push(C.active.size); if (m === MINS - 4) { trips4 = C.stats.trips; time4 = C.stats.tripTime; t4 = C.t; } }
   const done = ((C.stats.trips - trips4) / (C.t - t4)) * 3600, grow = (act[act.length - 1] - act[act.length - 5]) / 4, active = act[act.length - 1];
@@ -62,6 +63,7 @@ else if (process.argv[1].endsWith('patterns.mjs')) {
   const out = []; let alive = W;
   for (let w = 1; w <= W; w++) { const ch = fork(process.argv[1], process.argv.slice(2), { env: { ...process.env, PAT_WORKER: String(w) } }); ch.on('message', (m) => { out.push(m); console.error(`${out.length}/${jobs.length}`); }); ch.on('exit', () => { if (--alive === 0) report(); }); }
   function report() {
+    save(out, { K, MINS });
     console.log(STREET ? `A cube of city ${S} m a side; junction centres 72 m apart in every pattern.\n` : `A cube of city ${S} m a side; each pattern's road scaled to the grid's ${(target / 1000).toFixed(1)} km.\n`);
     console.log('| pattern | junctions (lit, rings) | streets | road | street, median | streets a junction |\n|---|---|---|---|---|---|');
     for (const d of Object.keys(DESIGNS)) { const s = out.find((r) => r.design === d).shape; console.log(`| ${d} | ${s.junctions} (${s.lit}, ${s.rings}) | ${s.streets} | ${(s.road / 1000).toFixed(1)} km | ${s.street.toFixed(0)} m | ${s.meanDeg.toFixed(2)} |`); }

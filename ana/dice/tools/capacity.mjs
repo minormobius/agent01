@@ -11,10 +11,11 @@ import * as A from '../js/assign.js';
 import * as T from '../js/patterns.js';
 import { useLand } from '../js/landtrips.js';
 import { rng } from '../js/dice.js';
+import { save, accel } from './record.mjs';
 
 const [K = 4, MINS = 10, W = 4, SEEDS = 3] = process.argv.slice(2, 6).map(Number), B = 60, n = 4, Wd = 3 * n, P = B + Wd, S = K * P + Wd, PEAK = 180 * K ** 3;
 const DESIGNS = (process.env.DESIGNS || 'cube|diamond|kelvin').split('|'), FRACTIONS = (process.env.FRACTIONS || '0,0.25,0.5').split(',').map(Number);
-const JUNCTION = process.env.JUNCTION || 'lights', STEPS = +(process.env.STEPS || 5), LO = 0.25, HI = 2.5;
+const JUNCTION = process.env.JUNCTION || 'lights', STEPS = +(process.env.STEPS || 5), LO = +(process.env.LO || 0.25), HI = +(process.env.HI || 2.5);
 const configs = [];
 for (const d of DESIGNS) for (const f of FRACTIONS) for (let seed = 1; seed <= SEEDS; seed++) configs.push({ d, f, mode: 'random', seed });
 if (process.env.EVEN === '1') for (const d of DESIGNS) for (let seed = 1; seed <= SEEDS; seed++) configs.push({ d, f: 0.5, mode: 'even', seed });
@@ -22,7 +23,7 @@ if (process.env.EVEN === '1') for (const d of DESIGNS) for (let seed = 1; seed <
 /** The city for a config: bridge seeds redrawn (seed, seed + 100, …) until it reaches everywhere. */
 function city({ d, f, mode, seed }) {
   for (let t = 0; t < 10; t++) {
-    const net = T.patternCity({ kind: d, K, B, n, junction: JUNCTION, bridges: f ? { fraction: f, seed: seed + 100 * t, mode } : null });
+    const net = accel(T.patternCity({ kind: d, K, B, n, junction: JUNCTION, bridges: f ? { fraction: f, seed: seed + 100 * t, mode } : null }));
     const C = N.makeSim(net, { mode: 'signals', seed: 5 + seed, fill: 0.5 });
     if (N.stronglyConnected(C)) return { net, redraws: t };
   }
@@ -71,6 +72,7 @@ else if (process.argv[1].endsWith('capacity.mjs')) {
   const out = []; let alive = W;
   for (let w = 1; w <= W; w++) { const ch = fork(process.argv[1], process.argv.slice(2), { env: { ...process.env, CAP_WORKER: String(w) } }); ch.on('message', (m) => { out.push(m); console.error(`${out.length}/${configs.length}`); }); ch.on('exit', () => { if (--alive === 0) report(); }); }
   function report() {
+    save(out, { K, MINS, steps: STEPS, lo: LO, hi: HI, peak: PEAK });
     const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length, sd = (a) => Math.sqrt(a.reduce((x, y) => x + (y - mean(a)) ** 2, 0) / Math.max(1, a.length - 1));
     console.log(`A cube of city ${S} m a side, ${JUNCTION}; load ×1 = ${PEAK} trips an hour. Capacity by ${STEPS} bisection steps between ×${LO} and ×${HI} (±${((Math.pow(HI / LO, 1 / 2 ** STEPS) - 1) * 50).toFixed(0)}%), ${MINS}-minute tests.\n`);
     console.log('| design | bridges | capacity, mean ± sd (seeds) | m per conflict | conflicts a trip | route | detour |\n|---|---|---|---|---|---|---|');
