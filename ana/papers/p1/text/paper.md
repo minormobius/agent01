@@ -246,12 +246,12 @@ street passing straight through its hole (which axis passes through varies from 
 
 ## 5 · Storage decides {#sec-5}
 
-Over {{v.robust_cities}} sampled cities, the fast model ranks the gap rings first at a realistic peak in every one
+Over {{rb.cities}} sampled cities, the fast model ranks the gap rings first at a realistic peak in every one
 (table 2). The micro simulation, on the same kind of land, reverses it (table 3).
 
 {{table:robust}}
 
-: **Table 2.** The fast model over {{v.robust_cities}} sampled cities, five dice a side, at a realistic peak.
+: **Table 2.** The fast model over {{rb.cities}} sampled cities, five dice a side, at a realistic peak.
 
 {{table:microland}}
 

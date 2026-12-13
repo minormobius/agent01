@@ -48,10 +48,132 @@ export function fourway() {
   };
 }
 
+const n0 = (v) => Math.round(v).toLocaleString('en-US');
+/** The tools' steady test (microland, patterns, layers): trips done keep up with demand, and the cars on the road hold. */
+export const steady = (r) => r.done > 0.9 * r.demand && r.grow < 0.02 * r.active + 0.1 * r.demand / 60;
+const verdict = (r) => (steady(r) ? `steady, ${f0(r.trip)} s` : `locking: ${n0(r.done)} done`);
+const NAMES = { 'six-way, lights': 'six-way, lights', 'four-way woodpile, lights': 'woodpile, lights', 'woodpile, lights': 'woodpile, lights', 'crown roundabouts': 'crown roundabouts', crown: 'crown roundabouts', 'flat rings, third street through': 'gap rings', 'gap rings': 'gap rings' };
+
+/** Table 2: the fast model over sampled cities, at the realistic peak. */
+export function robust() {
+  const R = run('robust'), lvl = '1', names = Object.keys(R.results[0].runs[lvl]), N = R.results.length;
+  const mean = (v) => v.reduce((a, b) => a + b, 0) / v.length;
+  const best = (nm) => R.results.filter((r) => names.every((m) => r.runs[lvl][m].commute >= r.runs[lvl][nm].commute)).length;
+  const rows = names.map((nm) => { const c = R.results.map((r) => r.runs[lvl][nm].commute).sort((a, b) => a - b);
+    return [NAMES[nm], `${f0(mean(c))} s`, `${f0(mean(c.slice(Math.floor(c.length * 0.9))))} s`, `${best(nm)} of ${N}`]; });
+  const gap = names.find((nm) => NAMES[nm] === 'gap rings'), worstGap = Math.max(...names.flatMap((nm) => R.results.map((r) => r.runs[lvl][nm].gap)));
+  return {
+    table: { command: cmd(R), head: ['design', 'commute, mean', 'worst 10% of cities', 'best in'], rows },
+    tokens: { 'rb.cities': String(N), 'rb.K': String(R.K), 'rb.trips': n0(R.PEOPLE * R.PEAK * R.K ** 3) },
+    claims: [
+      { id: 'rb.gapfirst', text: 'the fast model ranks the gap rings first at the realistic peak in every sampled city', holds: best(gap) === N, value: `${best(gap)} of ${N}` },
+      { id: 'rb.converged', text: 'every equilibrium converged (relative gap at most 0.1%, the solver stops there)', holds: worstGap <= 1.0005e-3, value: `worst ${(100 * worstGap).toFixed(3)}%` },
+    ],
+  };
+}
+
+/** Table 3: the micro simulation with trips from land; lit and ring designs with the same crossing kinematics (a1),
+ *  the original runs' mixed kinematics beside (a0). */
+export function microland() {
+  const R = run('microland-a1'), R0 = run('microland-a0'), loads = [...new Set(R.results.map((r) => r.load))].sort((a, b) => a - b);
+  const designs = [...new Set(R.results.map((r) => r.design))], centres = [...new Set(R.results.map((r) => r.centres))].sort();
+  const at = (X, d, c, l) => X.results.find((r) => r.design === d && r.centres === c && r.load === l);
+  const rows = designs.flatMap((d) => centres.map((c) => [NAMES[d], String(c), ...loads.map((l) => verdict(at(R, d, c, l)))]));
+  const flips = designs.flatMap((d) => centres.flatMap((c) => loads.filter((l) => steady(at(R, d, c, l)) !== steady(at(R0, d, c, l))).map((l) => `${NAMES[d]}, ${c} centre${c > 1 ? 's' : ''}, ×${l}: ${steady(at(R, d, c, l)) ? 'steady' : 'locking'} (a0 ${steady(at(R0, d, c, l)) ? 'steady' : 'locking'})`)));
+  const lit = designs.filter((d) => /lights/.test(d)), rings = designs.filter((d) => !/lights/.test(d));
+  return {
+    table: { command: cmd(R), head: ['design', 'centres', ...loads.map((l) => `×${l} (${n0(l * R.peak * R.per * R.K ** 3)} an hour)`)], rows },
+    tokens: { 'ml.flips': flips.length ? flips.join('; ') : 'none', 'ml.nflips': String(flips.length) },
+    claims: [
+      { id: 'ml.lit', text: 'both designs with lights keep up at the realistic peak (×1), one centre or four', holds: lit.every((d) => centres.every((c) => steady(at(R, d, c, 1)))), value: lit.map((d) => centres.map((c) => verdict(at(R, d, c, 1))).join(' / ')).join('; ') },
+      { id: 'ml.rings', text: 'both ring designs lock at the realistic peak (×1), one centre or four', holds: rings.every((d) => centres.every((c) => !steady(at(R, d, c, 1)))), value: rings.map((d) => centres.map((c) => verdict(at(R, d, c, 1))).join(' / ')).join('; ') },
+    ],
+  };
+}
+
+/** Table 4: three a side, the same demand, blocks of 60 m and 120 m. */
+export function blocks() {
+  const S = { 60: run('blocks60-a1'), 120: run('blocks120-a1') }, S0 = { 60: run('blocks60-a0'), 120: run('blocks120-a0') };
+  const loads = [...new Set(S[60].results.map((r) => r.load))].sort((a, b) => a - b), designs = [...new Set(S[60].results.map((r) => r.design))];
+  const centres = [...new Set(S[60].results.map((r) => r.centres))].sort();
+  const at = (X, d, c, l) => X.results.find((r) => r.design === d && r.centres === c && r.load === l);
+  const cols = [60, 120].flatMap((b) => loads.map((l) => [b, l]));
+  const rows = centres.flatMap((c) => designs.map((d) => [`${NAMES[d]}${c > 1 ? `, ${c} centres` : ''}`, ...cols.map(([b, l]) => verdict(at(S[b], d, c, l)))]));
+  const gap = designs.find((d) => NAMES[d] === 'gap rings'), lit = designs.filter((d) => /lights/.test(d));
+  const g120 = at(S[120], gap, 1, 1), litBest = Math.min(...lit.map((d) => at(S[120], d, 1, 1).trip));
+  const flips = [60, 120].flatMap((b) => centres.flatMap((c) => designs.flatMap((d) => loads.filter((l) => steady(at(S[b], d, c, l)) !== steady(at(S0[b], d, c, l))).map((l) => `${NAMES[d]}, ${c} centre${c > 1 ? 's' : ''}, ${b} m, ×${l}`))));
+  return {
+    table: { command: cmd(S[60]).replace(/ 60$/, ' 60|120'), head: ['design', ...cols.map(([b, l]) => `${b} m blocks, ×${l} (${n0(l * S[b].peak * S[b].K ** 3)} an hour)`)], rows },
+    tokens: { 'bk.quicker': pct(1 - g120.trip / litBest), 'bk.flips': flips.length ? flips.join('; ') : 'none', 'bk.nflips': String(flips.length) },
+    claims: [
+      { id: 'bk.lock60', text: 'with 60 m blocks the gap rings lock at ×1 (one centre)', holds: !steady(at(S[60], gap, 1, 1)), value: verdict(at(S[60], gap, 1, 1)) },
+      { id: 'bk.fast120', text: 'with 120 m blocks the gap rings are steady and the fastest design at ×1 (one centre)', holds: steady(g120) && designs.every((d) => d === gap || !steady(at(S[120], d, 1, 1)) || at(S[120], d, 1, 1).trip > g120.trip), value: designs.map((d) => `${NAMES[d]} ${verdict(at(S[120], d, 1, 1))}`).join('; ') },
+      { id: 'bk.third', text: 'with 120 m blocks the gap rings are about a third quicker than lights (25–40%)', holds: 1 - g120.trip / litBest > 0.25 && 1 - g120.trip / litBest < 0.4, value: pct(1 - g120.trip / litBest) },
+    ],
+  };
+}
+
+/** Table 5: the grid and three patterns on one road budget, one centre, lights and rings (with the fast model). */
+export function patterns() {
+  const R = run('patterns-a1'), R0 = run('patterns-a0'), at = (X, d, l, c = 1) => X.results.find((r) => r.design === d && r.centres === c && r.load === l);
+  const PAIRS = [['grid, six-way', null], ['grid, woodpile', null], ['diamond', 'diamond, rings'], ['Kelvin foam', 'Kelvin, rings'], ['Voronoi, random', 'Voronoi random, rings'], ['Voronoi, relaxed', 'Voronoi relaxed, rings']];
+  const NM = { 'Kelvin foam': 'Kelvin foam' }, cellOf = (r) => (r.steady ? `steady, ${f0(r.trip)} s` : `locking: ${n0(r.done)} done`);
+  const rows = PAIRS.map(([lit, ring]) => { const a = at(R, lit, 1), b = ring && at(R, ring, 1), h = ring && at(R, ring, 0.5);
+    return [NM[lit] || lit, String(a.shape.junctions), `${f0(a.shape.street)} m`, cellOf(a), `${f0(a.fast)} s`, b ? `${f0(b.shape.street)} m` : '—', h ? cellOf(h) : '—', b ? cellOf(b) : '—', b ? `${f0(b.fast)} s` : '—']; });
+  const pats = PAIRS.filter(([, r]) => r), short = pats.filter(([l]) => at(R, l, 1).shape.street < 21).map(([l]) => l), diamond = at(R, 'diamond', 1);
+  const halve = pats.filter(([l, r]) => at(R, l, 0.5).steady && at(R, r, 0.5).steady).map(([l, r]) => at(R, r, 0.5).trip / at(R, l, 0.5).trip);
+  const all = R.results.filter((r) => r.centres === 1 && r.load === 1), fastBest = all.reduce((a, b) => (b.fast < a.fast ? b : a));
+  const flips = R.results.filter((r) => { const o = R0.results.find((x) => x.design === r.design && x.centres === r.centres && x.load === r.load); return o && o.steady !== r.steady; }).map((r) => `${r.design}, ${r.centres} centre${r.centres > 1 ? 's' : ''}, ×${r.load}`);
+  const range = (v) => `${f0(Math.min(...v))}–${f0(Math.max(...v))}`;
+  return {
+    table: { command: cmd(R), head: ['pattern', 'junctions', 'median street, lights', 'lights, ×1', 'fast model, lights ×1', 'median street, rings', 'rings, ×0.5', 'rings, ×1', 'fast model, rings ×1'], rows },
+    tokens: { 'pt.short': `${range(short.map((l) => at(R, l, 1).shape.street))} m`, 'pt.diamond': `${f0(diamond.shape.street)} m`, 'pt.diamondRing': `${f0(at(R, 'diamond, rings', 1).shape.street)} m`,
+      'pt.halve': halve.length ? `${Math.round(100 * Math.min(...halve))}–${Math.round(100 * Math.max(...halve))}%` : '—', 'pt.fastBest': fastBest.design, 'pt.flips': flips.length ? flips.join('; ') : 'none', 'pt.nflips': String(flips.length) },
+    claims: [
+      { id: 'pt.short', text: 'with lights, the patterns whose median street is under 21 m lock at the peak', holds: short.length > 0 && short.every((l) => !at(R, l, 1).steady), value: short.map((l) => `${l} ${f0(at(R, l, 1).shape.street)} m: ${cellOf(at(R, l, 1))}`).join('; ') },
+      { id: 'pt.diamond', text: "with lights, the diamond lattice's longer streets are just enough at the peak", holds: diamond.steady, value: `${f0(diamond.shape.street)} m: ${cellOf(diamond)}` },
+      { id: 'pt.ringslock', text: 'with rings, every pattern locks at the peak', holds: pats.every(([, r]) => !at(R, r, 1).steady), value: pats.map(([, r]) => cellOf(at(R, r, 1))).join('; ') },
+      { id: 'pt.halve', text: 'with rings, trips at half the peak take about half as long as with lights (35–65%)', holds: halve.length > 0 && halve.every((v) => v > 0.35 && v < 0.65), value: halve.map(pct).join(', ') },
+      { id: 'pt.mouths', text: "a ring's mouths shorten the diamond's streets", holds: at(R, 'diamond, rings', 1).shape.street < diamond.shape.street, value: `${f0(diamond.shape.street)} → ${f0(at(R, 'diamond, rings', 1).shape.street)} m` },
+      { id: 'pt.fast', text: 'the fast model ranks a Voronoi city first at the peak (one centre)', holds: /Voronoi/.test(fastBest.design), value: `${fastBest.design}, ${f0(fastBest.fast)} s` },
+    ],
+  };
+}
+
+/** Table 6: a highway layer paid for from the ground's road, at the realistic peak; one centre / four centres. */
+export function layers() {
+  const R = run('layers-a1'), R0 = run('layers-a0'), M = run('microland-a1'), at = (X, g, sp, c) => X.results.find((r) => r.g === g && r.sp === sp && r.centres === c && r.load === 1);
+  const grounds = [...new Set(R.results.map((r) => r.g))], sps = [...new Set(R.results.map((r) => r.sp))];
+  const cellOf = (r) => (r.steady ? `steady ${f0(r.trip)} s` : `locking: ${n0(r.done)}`);
+  const rows = grounds.map((g) => [g, ...sps.map((sp) => `${cellOf(at(R, g, sp, 1))} / ${cellOf(at(R, g, sp, 4))}`)]);
+  const d150 = [1, 4].map((c) => at(R, 'diamond, rings', 150, c)), grid = [1, 4].map((c) => M.results.find((r) => r.design === 'six-way, lights' && r.centres === c && r.load === 1));
+  const share = (sp) => { const r = at(R, grounds[0], sp, 1); return (r.hw.road + r.hw.rampRoad) / (r.hw.road + r.hw.rampRoad + r.hw.ground); };
+  const dense = Math.min(...sps.filter(Boolean)), sparse = Math.max(...sps.filter(Boolean));
+  const flips = R.results.filter((r) => { const o = R0.results.find((x) => x.g === r.g && x.sp === r.sp && x.centres === r.centres && x.load === r.load); return o && o.steady !== r.steady; }).map((r) => `${r.g}, ${r.sp ? `every ${r.sp} m` : 'no highway'}, ${r.centres} centre${r.centres > 1 ? 's' : ''}`);
+  const vor = grounds.find((g) => /Voronoi/.test(g));
+  return {
+    table: { command: cmd(R), head: ['ground', ...sps.map((sp) => (sp ? `highway every ${sp} m` : 'no highway'))], rows },
+    tokens: { 'ly.d150': `${f0(Math.min(...d150.map((r) => r.trip)))}–${f0(Math.max(...d150.map((r) => r.trip)))} s`, 'ly.grid': `${f0(Math.min(...grid.map((r) => r.trip)))}–${f0(Math.max(...grid.map((r) => r.trip)))} s`,
+      'ly.share.dense': pct(share(dense)), 'ly.share.sparse': pct(share(sparse)), 'ly.flips': flips.length ? flips.join('; ') : 'none', 'ly.nflips': String(flips.length) },
+    claims: [
+      { id: 'ly.diamond', text: 'a sparse highway lets the diamond lattice with rings hold the peak, one centre or four', holds: d150.every((r) => r.steady), value: d150.map(cellOf).join(' / ') },
+      { id: 'ly.half', text: "…at a little over half the grid's trip time (50–70%)", holds: d150.every((r, i) => r.trip / grid[i].trip > 0.5 && r.trip / grid[i].trip < 0.7), value: d150.map((r, i) => pct(r.trip / grid[i].trip)).join(' / ') },
+      { id: 'ly.third', text: 'the denser highway takes about a third of the budget (25–40%)', holds: share(dense) > 0.25 && share(dense) < 0.4, value: `${pct(share(dense))} (sparse ${pct(share(sparse))})` },
+      { id: 'ly.ramps', text: 'the denser highway splits about twice as many streets (1.6–2.5×)', holds: (() => { const a = at(R, grounds[0], dense, 1).hw.ramps / at(R, grounds[0], sparse, 1).hw.ramps; return a > 1.6 && a < 2.5; })(), value: `${at(R, grounds[0], dense, 1).hw.ramps} against ${at(R, grounds[0], sparse, 1).hw.ramps} ramps` },
+      { id: 'ly.voronoi', text: 'Voronoi with rings still locks with the denser highway', holds: [1, 4].every((c) => !at(R, vor, dense, c).steady), value: [1, 4].map((c) => cellOf(at(R, vor, dense, c))).join(' / ') },
+    ],
+  };
+}
+
 /** Every table whose run is in, by its key in recorded.json, plus their tokens and claims. */
 export function fromRuns() {
   const out = { tables: {}, tokens: {}, claims: [], missing: [] };
   const add = (key, names, f) => { if (!names.every(has)) { out.missing.push(key); return; } const r = f(); out.tables[key] = r.table; Object.assign(out.tokens, r.tokens); out.claims.push(...r.claims); };
   add('fourway', ['fourway'], fourway);
+  add('robust', ['robust'], robust);
+  add('microland', ['microland-a1', 'microland-a0'], microland);
+  add('blocks', ['blocks60-a1', 'blocks120-a1', 'blocks60-a0', 'blocks120-a0'], blocks);
+  add('patterns', ['patterns-a1', 'patterns-a0'], patterns);
+  add('layers', ['layers-a1', 'layers-a0', 'microland-a1'], layers);
   return out;
 }

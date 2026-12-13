@@ -1,0 +1,6021 @@
+{
+ "tool": "robust.mjs",
+ "argv": [
+  "5",
+  "120",
+  "4"
+ ],
+ "env": {},
+ "K": 5,
+ "N": 120,
+ "PEOPLE": 1200,
+ "PEAK": 0.15,
+ "BETA": 0.008333333333333333,
+ "commit": "346b371f18895e2de82333063c596e9fd680d4c3",
+ "dirty": false,
+ "node": "v22.23.5",
+ "started": "2026-12-13T20:00:19.414Z",
+ "finished": "2026-12-13T20:17:01.509Z",
+ "results": [
+  {
+   "seed": 1,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 96.86879178079793,
+      "access": 104.46704283485973,
+      "gap": 0.0009647512108923443
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.63534675956336,
+      "access": 69.31398078834269,
+      "gap": 0.0008810163436728236
+     },
+     "crown roundabouts": {
+      "commute": 69.50373510437534,
+      "access": 72.64952924903663,
+      "gap": 0.0009040012783663991
+     },
+     "flat rings, third street through": {
+      "commute": 60.46974931973988,
+      "access": 61.93682415364336,
+      "gap": 0.0009681898662788171
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 116.48125294535855,
+      "access": 126.56269896255324,
+      "gap": 0.004600267095130385
+     },
+     "four-way woodpile, lights": {
+      "commute": 123.74882250236134,
+      "access": 129.0939036217424,
+      "gap": 0.018225167743966545
+     },
+     "crown roundabouts": {
+      "commute": 98.13327623844698,
+      "access": 103.44457312234675,
+      "gap": 0.00614992744358935
+     },
+     "flat rings, third street through": {
+      "commute": 86.91277051071492,
+      "access": 90.13282759039178,
+      "gap": 0.0052196856643611286
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 2,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 96.58635672892068,
+      "access": 104.45641328026971,
+      "gap": 0.0009846029031564485
+     },
+     "four-way woodpile, lights": {
+      "commute": 65.99837327883732,
+      "access": 68.89010091698773,
+      "gap": 0.0009803675272072336
+     },
+     "crown roundabouts": {
+      "commute": 70.50371818669754,
+      "access": 73.59144895954667,
+      "gap": 0.0008952597740758188
+     },
+     "flat rings, third street through": {
+      "commute": 60.75327369757947,
+      "access": 62.2406213358306,
+      "gap": 0.0009351810528789179
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 114.89429773496943,
+      "access": 125.21882764294391,
+      "gap": 0.005092169650076529
+     },
+     "four-way woodpile, lights": {
+      "commute": 88.43354142974813,
+      "access": 94.4497036757688,
+      "gap": 0.0055256064551346094
+     },
+     "crown roundabouts": {
+      "commute": 95.21062496808342,
+      "access": 100.51831797072352,
+      "gap": 0.004662549295122914
+     },
+     "flat rings, third street through": {
+      "commute": 85.66678125046967,
+      "access": 88.88643314259042,
+      "gap": 0.004282235690285339
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 3,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 98.7128205508234,
+      "access": 106.40916193054376,
+      "gap": 0.0009357582528927952
+     },
+     "four-way woodpile, lights": {
+      "commute": 68.43559546338152,
+      "access": 71.06278868113361,
+      "gap": 0.0009507328793783986
+     },
+     "crown roundabouts": {
+      "commute": 71.59769535363978,
+      "access": 74.6056865412072,
+      "gap": 0.0009098570808020863
+     },
+     "flat rings, third street through": {
+      "commute": 61.46558748520211,
+      "access": 62.90812577309905,
+      "gap": 0.0009818192047987165
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 126.45456900970268,
+      "access": 136.2538572256611,
+      "gap": 0.010297831237770493
+     },
+     "four-way woodpile, lights": {
+      "commute": 166.36615783513702,
+      "access": 156.65089423673442,
+      "gap": 0.027438976337784058
+     },
+     "crown roundabouts": {
+      "commute": 101.85303238756873,
+      "access": 107.22638460477438,
+      "gap": 0.00615980991447343
+     },
+     "flat rings, third street through": {
+      "commute": 89.17962122551019,
+      "access": 92.43277157455053,
+      "gap": 0.0044256205112243995
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 4,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 97.5160943858211,
+      "access": 104.81888237231794,
+      "gap": 0.000987470166732584
+     },
+     "four-way woodpile, lights": {
+      "commute": 67.34749907555468,
+      "access": 69.85584251630517,
+      "gap": 0.0008819294993174106
+     },
+     "crown roundabouts": {
+      "commute": 70.06281298091378,
+      "access": 73.04396401644611,
+      "gap": 0.0009318804591803923
+     },
+     "flat rings, third street through": {
+      "commute": 60.75669927408999,
+      "access": 62.20000235576429,
+      "gap": 0.0009376320201639514
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 124.46968316264378,
+      "access": 133.24746464640938,
+      "gap": 0.008134406520152574
+     },
+     "four-way woodpile, lights": {
+      "commute": 160.1196684630216,
+      "access": 149.9058411909325,
+      "gap": 0.02610588594565831
+     },
+     "crown roundabouts": {
+      "commute": 103.38395431963801,
+      "access": 107.94359038759796,
+      "gap": 0.008825851589066127
+     },
+     "flat rings, third street through": {
+      "commute": 90.18513400539186,
+      "access": 93.28987956007192,
+      "gap": 0.006226752147935875
+     }
+    }
+   },
+   "centres": 4
+  },
+  {
+   "seed": 5,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 96.15312540453417,
+      "access": 105.20250903327266,
+      "gap": 0.0009565705300401191
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.25068964201076,
+      "access": 69.42402262746427,
+      "gap": 0.000920365496371978
+     },
+     "crown roundabouts": {
+      "commute": 70.26430100557323,
+      "access": 73.7474573772936,
+      "gap": 0.0009040804285444467
+     },
+     "flat rings, third street through": {
+      "commute": 60.792312962926594,
+      "access": 62.429128623730634,
+      "gap": 0.0009298839756203223
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 108.54709913043874,
+      "access": 120.60879802522386,
+      "gap": 0.002579321529803807
+     },
+     "four-way woodpile, lights": {
+      "commute": 86.36599094635439,
+      "access": 92.84026901750086,
+      "gap": 0.0045834879880679615
+     },
+     "crown roundabouts": {
+      "commute": 88.85699141718122,
+      "access": 94.80812675107778,
+      "gap": 0.0028936729811688947
+     },
+     "flat rings, third street through": {
+      "commute": 80.65024444618602,
+      "access": 84.16525169296008,
+      "gap": 0.002480602457653928
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 6,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 96.92876272229846,
+      "access": 104.53379926898545,
+      "gap": 0.0009178565825958151
+     },
+     "four-way woodpile, lights": {
+      "commute": 67.15008513981462,
+      "access": 69.83991056407274,
+      "gap": 0.0009795748417920427
+     },
+     "crown roundabouts": {
+      "commute": 70.76893262579078,
+      "access": 73.84303060357011,
+      "gap": 0.0009451196408807158
+     },
+     "flat rings, third street through": {
+      "commute": 60.74791664011903,
+      "access": 62.228296532793955,
+      "gap": 0.0008778528972250148
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 128.33651061315203,
+      "access": 136.91845560491527,
+      "gap": 0.010391429182265296
+     },
+     "four-way woodpile, lights": {
+      "commute": 152.98045428078947,
+      "access": 144.95134105824997,
+      "gap": 0.023317933254178913
+     },
+     "crown roundabouts": {
+      "commute": 122.16850573415132,
+      "access": 123.90568803744935,
+      "gap": 0.012584176163264987
+     },
+     "flat rings, third street through": {
+      "commute": 100.02794321827118,
+      "access": 102.31683240466755,
+      "gap": 0.009379481119617998
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 7,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 104.01001065894916,
+      "access": 109.26828230671684,
+      "gap": 0.0009887933296992514
+     },
+     "four-way woodpile, lights": {
+      "commute": 71.7606569311832,
+      "access": 73.59675634728691,
+      "gap": 0.0009323218317365074
+     },
+     "crown roundabouts": {
+      "commute": 75.02044016799854,
+      "access": 77.04973904775797,
+      "gap": 0.0009175277874331798
+     },
+     "flat rings, third street through": {
+      "commute": 63.87430550162319,
+      "access": 64.94095679727774,
+      "gap": 0.0009926417140474451
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 230.28805562107334,
+      "access": 198.52806536001577,
+      "gap": 0.025596880583647966
+     },
+     "four-way woodpile, lights": {
+      "commute": 404.63685800940647,
+      "access": 227.66006194317436,
+      "gap": 0.028708304964185114
+     },
+     "crown roundabouts": {
+      "commute": 309.49027741195476,
+      "access": 201.09371060684853,
+      "gap": 0.044851984161045265
+     },
+     "flat rings, third street through": {
+      "commute": 243.03636354804652,
+      "access": 185.8676902198512,
+      "gap": 0.036996185563955925
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 8,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 96.28911276903453,
+      "access": 104.40626782937308,
+      "gap": 0.0009428012151682975
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.2748567413296,
+      "access": 69.1345290265186,
+      "gap": 0.0008741788546437
+     },
+     "crown roundabouts": {
+      "commute": 70.38639585165252,
+      "access": 73.5289606384369,
+      "gap": 0.000972529759940588
+     },
+     "flat rings, third street through": {
+      "commute": 60.67460136513405,
+      "access": 62.20077698979549,
+      "gap": 0.0009302716971993992
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 111.51362575217979,
+      "access": 122.39614095661564,
+      "gap": 0.0034783048273742045
+     },
+     "four-way woodpile, lights": {
+      "commute": 102.8454004456828,
+      "access": 109.19788661902848,
+      "gap": 0.012762775634016172
+     },
+     "crown roundabouts": {
+      "commute": 93.705782158306,
+      "access": 99.29913419710823,
+      "gap": 0.004404078719382632
+     },
+     "flat rings, third street through": {
+      "commute": 83.94363336981772,
+      "access": 87.37540855978304,
+      "gap": 0.003844576542454196
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 9,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 107.258248373435,
+      "access": 111.79970351423081,
+      "gap": 0.0009509623982493937
+     },
+     "four-way woodpile, lights": {
+      "commute": 72.40022474916934,
+      "access": 74.14709762027523,
+      "gap": 0.0009519177204441641
+     },
+     "crown roundabouts": {
+      "commute": 76.7581689401715,
+      "access": 78.55036314026292,
+      "gap": 0.0009703983430945077
+     },
+     "flat rings, third street through": {
+      "commute": 64.91660338481715,
+      "access": 65.87988050336659,
+      "gap": 0.0009034453738707139
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 351.27519555065805,
+      "access": 230.8848233049647,
+      "gap": 0.026134149842265975
+     },
+     "four-way woodpile, lights": {
+      "commute": 445.95292350543843,
+      "access": 240.7587838081336,
+      "gap": 0.02876142658064836
+     },
+     "crown roundabouts": {
+      "commute": 954.4193218761981,
+      "access": 250.9823243850614,
+      "gap": 0.06481093928444077
+     },
+     "flat rings, third street through": {
+      "commute": 388.4206162800991,
+      "access": 214.13683275802973,
+      "gap": 0.04687077889706098
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 10,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 98.32805770450976,
+      "access": 105.67558508678434,
+      "gap": 0.0009449312460611372
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.60341590916352,
+      "access": 69.3822763595995,
+      "gap": 0.0008818175427854606
+     },
+     "crown roundabouts": {
+      "commute": 71.53355032100066,
+      "access": 74.27712440764444,
+      "gap": 0.0008797143501542526
+     },
+     "flat rings, third street through": {
+      "commute": 61.50963548450725,
+      "access": 62.89267772286918,
+      "gap": 0.0008094432250194763
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 126.64262102351199,
+      "access": 135.33099646268573,
+      "gap": 0.01031094829500041
+     },
+     "four-way woodpile, lights": {
+      "commute": 96.45783736694521,
+      "access": 101.80056549535705,
+      "gap": 0.008955746489932722
+     },
+     "crown roundabouts": {
+      "commute": 111.31000754769032,
+      "access": 114.94080128420737,
+      "gap": 0.008960873935265623
+     },
+     "flat rings, third street through": {
+      "commute": 93.01589042348954,
+      "access": 95.81482243990969,
+      "gap": 0.006659133599522243
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 11,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 94.41867362685439,
+      "access": 101.80495988827766,
+      "gap": 0.0009274514480082626
+     },
+     "four-way woodpile, lights": {
+      "commute": 65.21372846785825,
+      "access": 67.82717094272175,
+      "gap": 0.0009643949319532166
+     },
+     "crown roundabouts": {
+      "commute": 68.93886296394058,
+      "access": 71.83353850872405,
+      "gap": 0.0009438041556157068
+     },
+     "flat rings, third street through": {
+      "commute": 59.67446354568357,
+      "access": 61.093231241812504,
+      "gap": 0.0009010573447214102
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 110.9580685895452,
+      "access": 121.09706614182922,
+      "gap": 0.0033943327221196426
+     },
+     "four-way woodpile, lights": {
+      "commute": 108.9340899346227,
+      "access": 114.94596022056994,
+      "gap": 0.015057799429760092
+     },
+     "crown roundabouts": {
+      "commute": 97.9428344383606,
+      "access": 103.3751903063257,
+      "gap": 0.006882606232089602
+     },
+     "flat rings, third street through": {
+      "commute": 86.18065354950672,
+      "access": 89.50082854142993,
+      "gap": 0.004864186433942564
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 12,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 99.25771566738732,
+      "access": 106.14412365252325,
+      "gap": 0.0009851851708784604
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.64769407628185,
+      "access": 69.3178951866082,
+      "gap": 0.000879443352261846
+     },
+     "crown roundabouts": {
+      "commute": 71.66128276712786,
+      "access": 74.34142828982577,
+      "gap": 0.0009371083115191889
+     },
+     "flat rings, third street through": {
+      "commute": 61.46766512163161,
+      "access": 62.784564816438625,
+      "gap": 0.0009649305526371674
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 141.88166812457473,
+      "access": 148.70166313821358,
+      "gap": 0.015174247750278813
+     },
+     "four-way woodpile, lights": {
+      "commute": 101.15523226458205,
+      "access": 107.21089670618784,
+      "gap": 0.01087095240748167
+     },
+     "crown roundabouts": {
+      "commute": 148.34392827364348,
+      "access": 147.41083423583638,
+      "gap": 0.018033847567702745
+     },
+     "flat rings, third street through": {
+      "commute": 101.93596745936895,
+      "access": 104.63620922688507,
+      "gap": 0.008411843915616791
+     }
+    }
+   },
+   "centres": 2
+  },
+  {
+   "seed": 13,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 96.13363946997976,
+      "access": 103.35038176867924,
+      "gap": 0.0009663525750761163
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.27986492945189,
+      "access": 68.74698652300359,
+      "gap": 0.0008693575272533673
+     },
+     "crown roundabouts": {
+      "commute": 69.44328257228193,
+      "access": 72.18145321342678,
+      "gap": 0.000938609071648716
+     },
+     "flat rings, third street through": {
+      "commute": 60.38308583720738,
+      "access": 61.78221333665975,
+      "gap": 0.0009868143903639097
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 122.14533242994824,
+      "access": 132.16903642459718,
+      "gap": 0.0084258247489166
+     },
+     "four-way woodpile, lights": {
+      "commute": 150.33952894822144,
+      "access": 149.7694913601699,
+      "gap": 0.021432671007064693
+     },
+     "crown roundabouts": {
+      "commute": 105.86626830638284,
+      "access": 111.27146976881993,
+      "gap": 0.008875423755934038
+     },
+     "flat rings, third street through": {
+      "commute": 92.08001025128449,
+      "access": 95.39729795921053,
+      "gap": 0.005788073588694985
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 14,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 98.13854335536044,
+      "access": 105.63760527325815,
+      "gap": 0.0009477553587624789
+     },
+     "four-way woodpile, lights": {
+      "commute": 67.8677236230076,
+      "access": 70.47832401191302,
+      "gap": 0.0009342621262892919
+     },
+     "crown roundabouts": {
+      "commute": 71.5232038174696,
+      "access": 74.36672192778144,
+      "gap": 0.0009655055772482699
+     },
+     "flat rings, third street through": {
+      "commute": 61.285397366436165,
+      "access": 62.68948455566276,
+      "gap": 0.0009477260490666704
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 119.1969667923866,
+      "access": 128.67895416954738,
+      "gap": 0.005468548797483207
+     },
+     "four-way woodpile, lights": {
+      "commute": 140.10953810324906,
+      "access": 140.32330093327715,
+      "gap": 0.02164683258270674
+     },
+     "crown roundabouts": {
+      "commute": 102.62743721684461,
+      "access": 107.22537719046967,
+      "gap": 0.006215635873109027
+     },
+     "flat rings, third street through": {
+      "commute": 89.91861804892358,
+      "access": 92.85395767323791,
+      "gap": 0.0047933711817484525
+     }
+    }
+   },
+   "centres": 2
+  },
+  {
+   "seed": 15,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 94.95465977579111,
+      "access": 103.93866237866689,
+      "gap": 0.0009882089044414126
+     },
+     "four-way woodpile, lights": {
+      "commute": 65.91721193945166,
+      "access": 69.01756129388365,
+      "gap": 0.0008704249727775396
+     },
+     "crown roundabouts": {
+      "commute": 69.52594844522677,
+      "access": 73.06754560002848,
+      "gap": 0.0009094655944634197
+     },
+     "flat rings, third street through": {
+      "commute": 60.37464741868715,
+      "access": 62.0341391309694,
+      "gap": 0.0009342633147826331
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 106.20729426808423,
+      "access": 118.1674305381166,
+      "gap": 0.001953726635817989
+     },
+     "four-way woodpile, lights": {
+      "commute": 90.86267250700894,
+      "access": 97.48131105665136,
+      "gap": 0.008096080303477273
+     },
+     "crown roundabouts": {
+      "commute": 86.92875165241142,
+      "access": 92.91917786102772,
+      "gap": 0.002771997146529311
+     },
+     "flat rings, third street through": {
+      "commute": 78.99271279110638,
+      "access": 82.53512795407019,
+      "gap": 0.0022711391965500485
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 16,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 95.53361451771669,
+      "access": 104.01321042400511,
+      "gap": 0.0009229467473414895
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.11872268307737,
+      "access": 69.08505180750564,
+      "gap": 0.0008894598497008416
+     },
+     "crown roundabouts": {
+      "commute": 69.92708875021879,
+      "access": 73.16596167072316,
+      "gap": 0.0009214793292916357
+     },
+     "flat rings, third street through": {
+      "commute": 60.43165604119144,
+      "access": 61.9687275558774,
+      "gap": 0.0009200644692087836
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 108.93405603081446,
+      "access": 120.28232087964335,
+      "gap": 0.002851584095464584
+     },
+     "four-way woodpile, lights": {
+      "commute": 98.9440945725986,
+      "access": 105.26289886203949,
+      "gap": 0.011085256493134365
+     },
+     "crown roundabouts": {
+      "commute": 89.98400964489376,
+      "access": 95.66376912475216,
+      "gap": 0.0030574457367461335
+     },
+     "flat rings, third street through": {
+      "commute": 82.36848060341366,
+      "access": 85.78903432917615,
+      "gap": 0.002968362531535993
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 17,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 95.32648339007544,
+      "access": 103.02211598239398,
+      "gap": 0.0009701109792994541
+     },
+     "four-way woodpile, lights": {
+      "commute": 65.85759896647531,
+      "access": 68.49837189008977,
+      "gap": 0.000869563746080379
+     },
+     "crown roundabouts": {
+      "commute": 69.36255603057175,
+      "access": 72.40338265079892,
+      "gap": 0.0008963823410147924
+     },
+     "flat rings, third street through": {
+      "commute": 60.1470496351025,
+      "access": 61.61392737497585,
+      "gap": 0.0009422835278893166
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 113.79563462715997,
+      "access": 124.30017020424192,
+      "gap": 0.0051358346148815985
+     },
+     "four-way woodpile, lights": {
+      "commute": 124.45540791321486,
+      "access": 128.8631247642227,
+      "gap": 0.01940125361265195
+     },
+     "crown roundabouts": {
+      "commute": 94.72179945084693,
+      "access": 100.28888398678795,
+      "gap": 0.00503176213102779
+     },
+     "flat rings, third street through": {
+      "commute": 85.24679277601587,
+      "access": 88.62459063124008,
+      "gap": 0.003960379675158296
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 18,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 94.62619762941311,
+      "access": 102.68367246831528,
+      "gap": 0.0009741058732389959
+     },
+     "four-way woodpile, lights": {
+      "commute": 65.3279541262327,
+      "access": 68.18365665549929,
+      "gap": 0.0009682204122364206
+     },
+     "crown roundabouts": {
+      "commute": 68.78212666533113,
+      "access": 72.03741352838652,
+      "gap": 0.0009930351458746136
+     },
+     "flat rings, third street through": {
+      "commute": 59.92111103942684,
+      "access": 61.47175828624711,
+      "gap": 0.0009442496946680328
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 108.75557697697602,
+      "access": 119.60555595150429,
+      "gap": 0.0027199134223721225
+     },
+     "four-way woodpile, lights": {
+      "commute": 100.14150355082971,
+      "access": 106.06431214212758,
+      "gap": 0.011998698405171895
+     },
+     "crown roundabouts": {
+      "commute": 90.49888430626702,
+      "access": 96.18326599924383,
+      "gap": 0.003954811676810419
+     },
+     "flat rings, third street through": {
+      "commute": 82.34189072394324,
+      "access": 85.75742617121111,
+      "gap": 0.0032046890566846237
+     }
+    }
+   },
+   "centres": 2
+  },
+  {
+   "seed": 19,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 96.89889761754212,
+      "access": 104.66442891760074,
+      "gap": 0.0009231278196958891
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.35313480113201,
+      "access": 69.17577112548759,
+      "gap": 0.0008582841121798898
+     },
+     "crown roundabouts": {
+      "commute": 70.71761427515844,
+      "access": 73.68308714581741,
+      "gap": 0.0009598613154775752
+     },
+     "flat rings, third street through": {
+      "commute": 60.84620600082967,
+      "access": 62.2768543865147,
+      "gap": 0.0009533579007359758
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 115.10579932263104,
+      "access": 125.49958175834027,
+      "gap": 0.004495836900330001
+     },
+     "four-way woodpile, lights": {
+      "commute": 103.25955458074084,
+      "access": 109.50538078723817,
+      "gap": 0.01264569348242203
+     },
+     "crown roundabouts": {
+      "commute": 98.4703820588875,
+      "access": 103.80978952682588,
+      "gap": 0.005738289127688445
+     },
+     "flat rings, third street through": {
+      "commute": 88.23354818355129,
+      "access": 91.48424060686084,
+      "gap": 0.00463381236693933
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 20,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 95.29410891563703,
+      "access": 103.88476527375825,
+      "gap": 0.0009862242230563108
+     },
+     "four-way woodpile, lights": {
+      "commute": 65.82642170211274,
+      "access": 68.81250562553339,
+      "gap": 0.0008498307811872496
+     },
+     "crown roundabouts": {
+      "commute": 69.57532074265903,
+      "access": 73.00204156227844,
+      "gap": 0.0009570003770828577
+     },
+     "flat rings, third street through": {
+      "commute": 60.48629932117077,
+      "access": 62.085594300111865,
+      "gap": 0.0009423591832605075
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 107.98923909338714,
+      "access": 119.44874379197992,
+      "gap": 0.002605550725555788
+     },
+     "four-way woodpile, lights": {
+      "commute": 95.90108896284615,
+      "access": 102.34366053891866,
+      "gap": 0.010836457941355045
+     },
+     "crown roundabouts": {
+      "commute": 88.46035723245113,
+      "access": 94.30239146684539,
+      "gap": 0.0028860445919343886
+     },
+     "flat rings, third street through": {
+      "commute": 80.88706550613435,
+      "access": 84.36440693816719,
+      "gap": 0.0027695748685758635
+     }
+    }
+   },
+   "centres": 4
+  },
+  {
+   "seed": 21,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 95.7786222767648,
+      "access": 104.48574549913354,
+      "gap": 0.0009870730014185035
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.56911108376602,
+      "access": 69.60768640370311,
+      "gap": 0.0009236381188873859
+     },
+     "crown roundabouts": {
+      "commute": 70.00557783289611,
+      "access": 73.44996374208998,
+      "gap": 0.0009467319362027436
+     },
+     "flat rings, third street through": {
+      "commute": 60.60713663387986,
+      "access": 62.21181503924829,
+      "gap": 0.0009385480995543864
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 108.82214812952391,
+      "access": 120.4582335381668,
+      "gap": 0.0026759764875967772
+     },
+     "four-way woodpile, lights": {
+      "commute": 101.78422278526344,
+      "access": 108.4227576752698,
+      "gap": 0.012204671493914963
+     },
+     "crown roundabouts": {
+      "commute": 89.77111094614268,
+      "access": 95.66162520300813,
+      "gap": 0.0032321906779862104
+     },
+     "flat rings, third street through": {
+      "commute": 81.27519930952751,
+      "access": 84.76999017278166,
+      "gap": 0.0027793265452453054
+     }
+    }
+   },
+   "centres": 2
+  },
+  {
+   "seed": 22,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 98.37583708765688,
+      "access": 105.68102288533,
+      "gap": 0.0009991733773466885
+     },
+     "four-way woodpile, lights": {
+      "commute": 67.1976546466507,
+      "access": 69.87416874079115,
+      "gap": 0.000873581565313419
+     },
+     "crown roundabouts": {
+      "commute": 70.13622586610032,
+      "access": 73.21705403599591,
+      "gap": 0.000932913474295665
+     },
+     "flat rings, third street through": {
+      "commute": 61.05549812758758,
+      "access": 62.50820601207705,
+      "gap": 0.0009504038015656206
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 121.2645770429111,
+      "access": 130.97378037009355,
+      "gap": 0.006046374294890307
+     },
+     "four-way woodpile, lights": {
+      "commute": 123.62795854225996,
+      "access": 127.52589521564528,
+      "gap": 0.01908619359261379
+     },
+     "crown roundabouts": {
+      "commute": 100.97292416794387,
+      "access": 106.13466362076865,
+      "gap": 0.006876132317122437
+     },
+     "flat rings, third street through": {
+      "commute": 89.34316707367343,
+      "access": 92.52180698716191,
+      "gap": 0.0052729413065327625
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 23,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 99.6742593355744,
+      "access": 105.95952767885576,
+      "gap": 0.0009605334445358591
+     },
+     "four-way woodpile, lights": {
+      "commute": 68.56154160232435,
+      "access": 70.74804424743836,
+      "gap": 0.000954058776923391
+     },
+     "crown roundabouts": {
+      "commute": 71.53154334187874,
+      "access": 74.04018322132261,
+      "gap": 0.0009785654036985993
+     },
+     "flat rings, third street through": {
+      "commute": 61.59669408736452,
+      "access": 62.89539164890699,
+      "gap": 0.0008040400383363156
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 148.21077880492678,
+      "access": 153.49520412606208,
+      "gap": 0.014902256066207986
+     },
+     "four-way woodpile, lights": {
+      "commute": 221.7878432946299,
+      "access": 186.87462470961904,
+      "gap": 0.03009485981919498
+     },
+     "crown roundabouts": {
+      "commute": 179.09775486754774,
+      "access": 167.81710582385745,
+      "gap": 0.023958389002178317
+     },
+     "flat rings, third street through": {
+      "commute": 119.55467606269288,
+      "access": 120.92792790825617,
+      "gap": 0.011993695836125771
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 24,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 99.72643308105397,
+      "access": 106.39864723440303,
+      "gap": 0.0009567986249002895
+     },
+     "four-way woodpile, lights": {
+      "commute": 68.69869452029648,
+      "access": 71.04699127709631,
+      "gap": 0.0009953192451025723
+     },
+     "crown roundabouts": {
+      "commute": 72.49309204022768,
+      "access": 75.1067002414494,
+      "gap": 0.0009444518916308983
+     },
+     "flat rings, third street through": {
+      "commute": 62.53187946566882,
+      "access": 63.81290665488992,
+      "gap": 0.0009344122104750826
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 176.87246133631538,
+      "access": 163.9131768730502,
+      "gap": 0.01987446616985756
+     },
+     "four-way woodpile, lights": {
+      "commute": 213.81813014248343,
+      "access": 173.6149641790087,
+      "gap": 0.025162088700305247
+     },
+     "crown roundabouts": {
+      "commute": 260.4380514331777,
+      "access": 168.12828172874268,
+      "gap": 0.03693449588324133
+     },
+     "flat rings, third street through": {
+      "commute": 196.33922962174765,
+      "access": 152.77657503881213,
+      "gap": 0.03281249498177615
+     }
+    }
+   },
+   "centres": 2
+  },
+  {
+   "seed": 25,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 94.7529806411627,
+      "access": 103.49412490552324,
+      "gap": 0.0009592899765819763
+     },
+     "four-way woodpile, lights": {
+      "commute": 65.25923589300454,
+      "access": 68.26620331157002,
+      "gap": 0.0009593098780834323
+     },
+     "crown roundabouts": {
+      "commute": 69.49693118045995,
+      "access": 72.88246364420604,
+      "gap": 0.0009717622858795723
+     },
+     "flat rings, third street through": {
+      "commute": 60.06520851533467,
+      "access": 61.66751908876581,
+      "gap": 0.0009140018695806257
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 106.64990726502745,
+      "access": 118.43439842338049,
+      "gap": 0.0019653988175908654
+     },
+     "four-way woodpile, lights": {
+      "commute": 87.0264346978822,
+      "access": 93.51799776487236,
+      "gap": 0.005421701097076756
+     },
+     "crown roundabouts": {
+      "commute": 89.44189060940474,
+      "access": 95.4434148659449,
+      "gap": 0.003234696832370778
+     },
+     "flat rings, third street through": {
+      "commute": 79.75245028174723,
+      "access": 83.2670593392682,
+      "gap": 0.0024056651563893155
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 26,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 99.05749240860997,
+      "access": 106.48549086751622,
+      "gap": 0.0009346355697680363
+     },
+     "four-way woodpile, lights": {
+      "commute": 68.3739272805398,
+      "access": 70.91413099532548,
+      "gap": 0.0009160029687320065
+     },
+     "crown roundabouts": {
+      "commute": 71.18768889122609,
+      "access": 74.33484656712054,
+      "gap": 0.0009334865262577196
+     },
+     "flat rings, third street through": {
+      "commute": 61.5668643956424,
+      "access": 63.03267089685734,
+      "gap": 0.0009253766929392314
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 123.84543929436963,
+      "access": 133.23258247802613,
+      "gap": 0.008118588971288648
+     },
+     "four-way woodpile, lights": {
+      "commute": 160.082268550779,
+      "access": 156.08381600517077,
+      "gap": 0.02504469009001445
+     },
+     "crown roundabouts": {
+      "commute": 101.61737996482672,
+      "access": 106.76102700574764,
+      "gap": 0.0059618499996697836
+     },
+     "flat rings, third street through": {
+      "commute": 89.83745386480334,
+      "access": 93.13711718160172,
+      "gap": 0.0051779950054051714
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 27,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 100.0274233573095,
+      "access": 106.30424213738533,
+      "gap": 0.0009705824320326686
+     },
+     "four-way woodpile, lights": {
+      "commute": 69.07600134739253,
+      "access": 71.28361138558722,
+      "gap": 0.0009956956470893376
+     },
+     "crown roundabouts": {
+      "commute": 70.53301508133335,
+      "access": 73.21065791555189,
+      "gap": 0.000906856519668298
+     },
+     "flat rings, third street through": {
+      "commute": 61.64307571402112,
+      "access": 62.95808190514877,
+      "gap": 0.0008328355651662227
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 160.93232625327371,
+      "access": 162.27917194940983,
+      "gap": 0.01886241816470592
+     },
+     "four-way woodpile, lights": {
+      "commute": 250.27629914791405,
+      "access": 196.5240216820566,
+      "gap": 0.030622639885704274
+     },
+     "crown roundabouts": {
+      "commute": 171.07148795411746,
+      "access": 160.4894970412972,
+      "gap": 0.021768163208935872
+     },
+     "flat rings, third street through": {
+      "commute": 117.70920912733281,
+      "access": 118.54699216668111,
+      "gap": 0.014969058415471264
+     }
+    }
+   },
+   "centres": 2
+  },
+  {
+   "seed": 28,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 99.97750369778865,
+      "access": 107.28707902794045,
+      "gap": 0.0009513010583408168
+     },
+     "four-way woodpile, lights": {
+      "commute": 68.929771283762,
+      "access": 71.40647115324384,
+      "gap": 0.0009402098868448057
+     },
+     "crown roundabouts": {
+      "commute": 72.51975172098767,
+      "access": 75.32169840829665,
+      "gap": 0.0008826077515316228
+     },
+     "flat rings, third street through": {
+      "commute": 62.12327027769106,
+      "access": 63.495867330518806,
+      "gap": 0.0009380824942612588
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 132.45879288514053,
+      "access": 141.06972443977423,
+      "gap": 0.012354430680724563
+     },
+     "four-way woodpile, lights": {
+      "commute": 179.47254569441589,
+      "access": 165.7027754283287,
+      "gap": 0.02909411947708865
+     },
+     "crown roundabouts": {
+      "commute": 104.45585982637338,
+      "access": 109.42697743877436,
+      "gap": 0.00618940068533959
+     },
+     "flat rings, third street through": {
+      "commute": 91.763316259081,
+      "access": 94.87318560587723,
+      "gap": 0.005483418693288332
+     }
+    }
+   },
+   "centres": 2
+  },
+  {
+   "seed": 29,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 101.47328066849028,
+      "access": 107.0271194012572,
+      "gap": 0.0009588543105274021
+     },
+     "four-way woodpile, lights": {
+      "commute": 69.49919958501965,
+      "access": 71.51078333036627,
+      "gap": 0.000984477488019127
+     },
+     "crown roundabouts": {
+      "commute": 70.36000999708521,
+      "access": 72.90546191204169,
+      "gap": 0.0009908302193912333
+     },
+     "flat rings, third street through": {
+      "commute": 61.74179026586764,
+      "access": 62.97819426932375,
+      "gap": 0.0008860685468570544
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 188.3657630741929,
+      "access": 179.6534341979296,
+      "gap": 0.02063711204758626
+     },
+     "four-way woodpile, lights": {
+      "commute": 272.9614960090441,
+      "access": 209.2509296092945,
+      "gap": 0.03157104237676365
+     },
+     "crown roundabouts": {
+      "commute": 283.4002730338369,
+      "access": 205.503063366575,
+      "gap": 0.03570431067208794
+     },
+     "flat rings, third street through": {
+      "commute": 170.09086191286426,
+      "access": 157.08319728104152,
+      "gap": 0.025758567466701927
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 30,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 95.08851647307556,
+      "access": 104.16317545221469,
+      "gap": 0.00097498870783788
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.01816375274304,
+      "access": 69.17091892461255,
+      "gap": 0.0008930589631144901
+     },
+     "crown roundabouts": {
+      "commute": 69.61678578944115,
+      "access": 73.19129873262916,
+      "gap": 0.000884937888201466
+     },
+     "flat rings, third street through": {
+      "commute": 60.36981570227958,
+      "access": 62.028090014637264,
+      "gap": 0.0009110858742435488
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 106.3179544133925,
+      "access": 118.40472841186885,
+      "gap": 0.0019252359316543491
+     },
+     "four-way woodpile, lights": {
+      "commute": 90.33860777457977,
+      "access": 97.05094322436148,
+      "gap": 0.007471599160310394
+     },
+     "crown roundabouts": {
+      "commute": 86.80170252731908,
+      "access": 92.83543031636421,
+      "gap": 0.002485602183013171
+     },
+     "flat rings, third street through": {
+      "commute": 78.93873364096325,
+      "access": 82.5279465574744,
+      "gap": 0.0021416944252955726
+     }
+    }
+   },
+   "centres": 4
+  },
+  {
+   "seed": 31,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 98.16936468958541,
+      "access": 105.88652375708106,
+      "gap": 0.0009763211406891638
+     },
+     "four-way woodpile, lights": {
+      "commute": 67.42242475440267,
+      "access": 70.14727852230727,
+      "gap": 0.0008975683323311009
+     },
+     "crown roundabouts": {
+      "commute": 71.39440764554232,
+      "access": 74.35293482150753,
+      "gap": 0.0009040491374398784
+     },
+     "flat rings, third street through": {
+      "commute": 61.36829483047449,
+      "access": 62.801955931779965,
+      "gap": 0.0009537509992784228
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 117.86147004443178,
+      "access": 128.08847015657892,
+      "gap": 0.005369949192055415
+     },
+     "four-way woodpile, lights": {
+      "commute": 128.93626418606925,
+      "access": 131.47397399308613,
+      "gap": 0.019656952504523043
+     },
+     "crown roundabouts": {
+      "commute": 105.02346790710138,
+      "access": 110.13331388254474,
+      "gap": 0.006089625449943306
+     },
+     "flat rings, third street through": {
+      "commute": 89.31924113980354,
+      "access": 92.50136436253904,
+      "gap": 0.004706978437103616
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 32,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 101.65330022641163,
+      "access": 107.26190928657573,
+      "gap": 0.0009266760742143235
+     },
+     "four-way woodpile, lights": {
+      "commute": 68.24450810633725,
+      "access": 70.42985869432131,
+      "gap": 0.0008870574566002327
+     },
+     "crown roundabouts": {
+      "commute": 70.73988050727624,
+      "access": 73.23434278454634,
+      "gap": 0.0009943715740526884
+     },
+     "flat rings, third street through": {
+      "commute": 61.84905187995992,
+      "access": 63.07012843014264,
+      "gap": 0.0008845579275861731
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 200.97853491593585,
+      "access": 191.37068107967718,
+      "gap": 0.023226927448268875
+     },
+     "four-way woodpile, lights": {
+      "commute": 183.20496041667678,
+      "access": 168.03200942200465,
+      "gap": 0.022885890197565435
+     },
+     "crown roundabouts": {
+      "commute": 355.4689998316386,
+      "access": 229.24131743972848,
+      "gap": 0.043658711351319726
+     },
+     "flat rings, third street through": {
+      "commute": 231.95459239807172,
+      "access": 195.17423986794486,
+      "gap": 0.026381524061078465
+     }
+    }
+   },
+   "centres": 2
+  },
+  {
+   "seed": 33,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 98.50662781605924,
+      "access": 105.00644987210683,
+      "gap": 0.0009437754205477228
+     },
+     "four-way woodpile, lights": {
+      "commute": 68.27766694036963,
+      "access": 70.44674246317737,
+      "gap": 0.0009538922998130829
+     },
+     "crown roundabouts": {
+      "commute": 69.98688234324656,
+      "access": 72.6761357322426,
+      "gap": 0.0009610260743544808
+     },
+     "flat rings, third street through": {
+      "commute": 61.13226324836152,
+      "access": 62.450779306783545,
+      "gap": 0.0008015711221565706
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 148.5383303487184,
+      "access": 153.64317128435096,
+      "gap": 0.015098255176796726
+     },
+     "four-way woodpile, lights": {
+      "commute": 235.52816956880937,
+      "access": 193.4413827031157,
+      "gap": 0.027029502677212932
+     },
+     "crown roundabouts": {
+      "commute": 181.5311208950724,
+      "access": 169.6932566319765,
+      "gap": 0.022995754485676725
+     },
+     "flat rings, third street through": {
+      "commute": 130.69909154229615,
+      "access": 130.47455800318025,
+      "gap": 0.01448225491385739
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 34,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 100.05462878475235,
+      "access": 106.28248023031368,
+      "gap": 0.0009379633285650053
+     },
+     "four-way woodpile, lights": {
+      "commute": 69.33003044785688,
+      "access": 71.51388551551895,
+      "gap": 0.0009663970554241151
+     },
+     "crown roundabouts": {
+      "commute": 72.22911020192784,
+      "access": 74.64495321701068,
+      "gap": 0.0009584573842590433
+     },
+     "flat rings, third street through": {
+      "commute": 62.03679455477194,
+      "access": 63.298577747628244,
+      "gap": 0.0008588052755532995
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 160.65094412979855,
+      "access": 162.9851573482997,
+      "gap": 0.01767976567452639
+     },
+     "four-way woodpile, lights": {
+      "commute": 264.3321807319222,
+      "access": 205.11413557787424,
+      "gap": 0.02893200261782436
+     },
+     "crown roundabouts": {
+      "commute": 173.80363792239626,
+      "access": 156.56054856652412,
+      "gap": 0.02172360017096656
+     },
+     "flat rings, third street through": {
+      "commute": 124.51004143865208,
+      "access": 123.92763950629435,
+      "gap": 0.017697857481142675
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 35,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 100.03191350753946,
+      "access": 106.03627720388849,
+      "gap": 0.000996890517325585
+     },
+     "four-way woodpile, lights": {
+      "commute": 67.35445443365857,
+      "access": 69.65230637092907,
+      "gap": 0.0009349907197205598
+     },
+     "crown roundabouts": {
+      "commute": 70.7402147504001,
+      "access": 73.28012832220355,
+      "gap": 0.0009167443490496615
+     },
+     "flat rings, third street through": {
+      "commute": 61.51830565669126,
+      "access": 62.76937079992343,
+      "gap": 0.0008338833918767357
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 167.07823247854313,
+      "access": 167.22345931416376,
+      "gap": 0.019337451948162297
+     },
+     "four-way woodpile, lights": {
+      "commute": 148.2447607109051,
+      "access": 145.11421236433256,
+      "gap": 0.020017773218758226
+     },
+     "crown roundabouts": {
+      "commute": 231.93302197966037,
+      "access": 196.3694492644747,
+      "gap": 0.030938591120828567
+     },
+     "flat rings, third street through": {
+      "commute": 146.9668830619956,
+      "access": 143.9494507027036,
+      "gap": 0.017365961891556893
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 36,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 103.94963650606894,
+      "access": 110.28650471162267,
+      "gap": 0.0009692114342181785
+     },
+     "four-way woodpile, lights": {
+      "commute": 71.87466952600208,
+      "access": 73.98018488118599,
+      "gap": 0.000859434353303291
+     },
+     "crown roundabouts": {
+      "commute": 75.18863988610497,
+      "access": 77.6211017403034,
+      "gap": 0.0009231441840335252
+     },
+     "flat rings, third street through": {
+      "commute": 63.75765444039733,
+      "access": 64.95461022536114,
+      "gap": 0.0008683286297432383
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 193.7026283172293,
+      "access": 186.07519595745157,
+      "gap": 0.026506564574255823
+     },
+     "four-way woodpile, lights": {
+      "commute": 342.1221959664511,
+      "access": 226.9365166683859,
+      "gap": 0.02848501099922264
+     },
+     "crown roundabouts": {
+      "commute": 197.19826309795718,
+      "access": 178.54306383773167,
+      "gap": 0.02459244594107462
+     },
+     "flat rings, third street through": {
+      "commute": 155.11978794726758,
+      "access": 149.51494556485966,
+      "gap": 0.020530235650170137
+     }
+    }
+   },
+   "centres": 4
+  },
+  {
+   "seed": 37,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 102.02882597178488,
+      "access": 108.22572105544609,
+      "gap": 0.0009843951134897145
+     },
+     "four-way woodpile, lights": {
+      "commute": 69.7870831518225,
+      "access": 72.01333890623638,
+      "gap": 0.0009538678209979688
+     },
+     "crown roundabouts": {
+      "commute": 71.19499819910168,
+      "access": 74.03731171411363,
+      "gap": 0.0009656721280098914
+     },
+     "flat rings, third street through": {
+      "commute": 61.98522485671907,
+      "access": 63.31022130592887,
+      "gap": 0.000987260646038169
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 153.47723230987765,
+      "access": 158.62905808318175,
+      "gap": 0.016254374404585
+     },
+     "four-way woodpile, lights": {
+      "commute": 215.44161499217438,
+      "access": 190.45343465239517,
+      "gap": 0.027134448579514813
+     },
+     "crown roundabouts": {
+      "commute": 146.37143269191895,
+      "access": 144.50230502629896,
+      "gap": 0.019038231775916823
+     },
+     "flat rings, third street through": {
+      "commute": 116.9111994635922,
+      "access": 118.68352541834287,
+      "gap": 0.014009591395845303
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 38,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 95.4418556468918,
+      "access": 103.8764238937018,
+      "gap": 0.0009712697158683769
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.16689081589908,
+      "access": 69.11549986301776,
+      "gap": 0.0009980999491935932
+     },
+     "crown roundabouts": {
+      "commute": 69.96395728265756,
+      "access": 73.24091001428467,
+      "gap": 0.000907563033226669
+     },
+     "flat rings, third street through": {
+      "commute": 60.518138785000005,
+      "access": 62.068690795975556,
+      "gap": 0.0009146183015563318
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 108.53255165563542,
+      "access": 119.78390283954789,
+      "gap": 0.0026391834800147387
+     },
+     "four-way woodpile, lights": {
+      "commute": 99.1971240861408,
+      "access": 105.19793243809622,
+      "gap": 0.011453834640925666
+     },
+     "crown roundabouts": {
+      "commute": 89.70745006410617,
+      "access": 95.40273805057173,
+      "gap": 0.0028825938250294954
+     },
+     "flat rings, third street through": {
+      "commute": 81.87081966653903,
+      "access": 85.30143326565364,
+      "gap": 0.002480543976271199
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 39,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 101.2729157684785,
+      "access": 107.32399217788648,
+      "gap": 0.0009515614471382227
+     },
+     "four-way woodpile, lights": {
+      "commute": 68.07124184802986,
+      "access": 70.34058572182666,
+      "gap": 0.0009775133782887514
+     },
+     "crown roundabouts": {
+      "commute": 73.80737721655157,
+      "access": 76.27146251624262,
+      "gap": 0.000987797952874908
+     },
+     "flat rings, third street through": {
+      "commute": 62.877928841724504,
+      "access": 64.10927356069256,
+      "gap": 0.0009940787392930244
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 264.1550858521592,
+      "access": 198.19723327717043,
+      "gap": 0.025713798367178693
+     },
+     "four-way woodpile, lights": {
+      "commute": 245.06008862929406,
+      "access": 175.61150902028066,
+      "gap": 0.023797185153978166
+     },
+     "crown roundabouts": {
+      "commute": 1006.9823600574525,
+      "access": 209.5189176449126,
+      "gap": 0.0701467185228157
+     },
+     "flat rings, third street through": {
+      "commute": 548.9838295871905,
+      "access": 192.65961972359122,
+      "gap": 0.05307432355685505
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 40,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 100.02906944577784,
+      "access": 107.15301609923169,
+      "gap": 0.0009605538434976657
+     },
+     "four-way woodpile, lights": {
+      "commute": 68.61805969819288,
+      "access": 71.13350431801365,
+      "gap": 0.0009780101934142383
+     },
+     "crown roundabouts": {
+      "commute": 72.72842652159899,
+      "access": 75.45481574123951,
+      "gap": 0.0009058548905757146
+     },
+     "flat rings, third street through": {
+      "commute": 62.27127766394373,
+      "access": 63.631291752209535,
+      "gap": 0.0008244450796727066
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 136.16379015614874,
+      "access": 143.4871550794043,
+      "gap": 0.01317579978655104
+     },
+     "four-way woodpile, lights": {
+      "commute": 169.1808433313768,
+      "access": 154.79335995450904,
+      "gap": 0.02794230386068037
+     },
+     "crown roundabouts": {
+      "commute": 135.37437637021603,
+      "access": 134.72329408133257,
+      "gap": 0.015253067102171945
+     },
+     "flat rings, third street through": {
+      "commute": 104.5251909162824,
+      "access": 106.56309326112569,
+      "gap": 0.008778295702287749
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 41,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 94.97094985584668,
+      "access": 103.33577849564317,
+      "gap": 0.000941409699993525
+     },
+     "four-way woodpile, lights": {
+      "commute": 65.88722011003593,
+      "access": 68.78613267755787,
+      "gap": 0.000872813917430445
+     },
+     "crown roundabouts": {
+      "commute": 69.63001467359396,
+      "access": 72.90421085355291,
+      "gap": 0.0009762889070853896
+     },
+     "flat rings, third street through": {
+      "commute": 60.175555718361785,
+      "access": 61.72915930822872,
+      "gap": 0.0009332983759451898
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 108.26559509993753,
+      "access": 119.49453827590197,
+      "gap": 0.0027501323917312154
+     },
+     "four-way woodpile, lights": {
+      "commute": 103.71156892322671,
+      "access": 110.10448311445826,
+      "gap": 0.013049992173386352
+     },
+     "crown roundabouts": {
+      "commute": 89.83888129534695,
+      "access": 95.57371600501386,
+      "gap": 0.003355294275120723
+     },
+     "flat rings, third street through": {
+      "commute": 81.30518443039338,
+      "access": 84.75242615323369,
+      "gap": 0.003063476863100976
+     }
+    }
+   },
+   "centres": 4
+  },
+  {
+   "seed": 42,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 96.22491593177601,
+      "access": 103.96869764647073,
+      "gap": 0.000976855035863351
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.65672201067989,
+      "access": 69.32357301279077,
+      "gap": 0.000885056076576102
+     },
+     "crown roundabouts": {
+      "commute": 69.78597602857307,
+      "access": 72.89945454833524,
+      "gap": 0.000869672185780417
+     },
+     "flat rings, third street through": {
+      "commute": 60.478122198534365,
+      "access": 61.95385260837636,
+      "gap": 0.00090026028235741
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 115.94971903748662,
+      "access": 126.13644753363137,
+      "gap": 0.006270643591997064
+     },
+     "four-way woodpile, lights": {
+      "commute": 132.39038454815247,
+      "access": 132.8260098508304,
+      "gap": 0.02291660393583695
+     },
+     "crown roundabouts": {
+      "commute": 95.48729263599041,
+      "access": 100.83266048710315,
+      "gap": 0.005040139663915189
+     },
+     "flat rings, third street through": {
+      "commute": 85.93706849832648,
+      "access": 89.24931901454013,
+      "gap": 0.0044435304737071805
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 43,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 97.15185601512557,
+      "access": 104.81648976686648,
+      "gap": 0.0009919827922878978
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.40637182470338,
+      "access": 69.18400707174922,
+      "gap": 0.0008979637649729004
+     },
+     "crown roundabouts": {
+      "commute": 70.28214273509441,
+      "access": 73.31960632997676,
+      "gap": 0.0008940650156771717
+     },
+     "flat rings, third street through": {
+      "commute": 60.98293036558852,
+      "access": 62.47007644772394,
+      "gap": 0.0009622755991544616
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 116.05668143187916,
+      "access": 126.15351666247426,
+      "gap": 0.004878529753819989
+     },
+     "four-way woodpile, lights": {
+      "commute": 108.85364568449431,
+      "access": 113.42080260575092,
+      "gap": 0.015044640648150646
+     },
+     "crown roundabouts": {
+      "commute": 97.94031037715335,
+      "access": 103.13719935405642,
+      "gap": 0.005200117816268987
+     },
+     "flat rings, third street through": {
+      "commute": 88.60084125104231,
+      "access": 91.79005059582265,
+      "gap": 0.004692479543111067
+     }
+    }
+   },
+   "centres": 4
+  },
+  {
+   "seed": 44,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 92.95537814013858,
+      "access": 101.61411539165348,
+      "gap": 0.00099553565788537
+     },
+     "four-way woodpile, lights": {
+      "commute": 64.464059421457,
+      "access": 67.46895443441616,
+      "gap": 0.0009287098872988801
+     },
+     "crown roundabouts": {
+      "commute": 68.24667231235662,
+      "access": 71.61962725041985,
+      "gap": 0.0009270640463565641
+     },
+     "flat rings, third street through": {
+      "commute": 59.27630143577894,
+      "access": 60.8696134120602,
+      "gap": 0.0008968180953045254
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 103.31336598321178,
+      "access": 114.87353896674327,
+      "gap": 0.0013466343248514385
+     },
+     "four-way woodpile, lights": {
+      "commute": 83.91704844662488,
+      "access": 90.17567610886331,
+      "gap": 0.004330167601249874
+     },
+     "crown roundabouts": {
+      "commute": 85.62869842441461,
+      "access": 91.50081331985476,
+      "gap": 0.0029159876916574623
+     },
+     "flat rings, third street through": {
+      "commute": 78.14865067840753,
+      "access": 81.6513211306681,
+      "gap": 0.0021943184355731346
+     }
+    }
+   },
+   "centres": 4
+  },
+  {
+   "seed": 45,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 102.81346993159134,
+      "access": 108.59193927459486,
+      "gap": 0.0009904463099500997
+     },
+     "four-way woodpile, lights": {
+      "commute": 71.38920608010835,
+      "access": 73.52097818466684,
+      "gap": 0.0009774343370316963
+     },
+     "crown roundabouts": {
+      "commute": 73.29931174234662,
+      "access": 75.65235003584442,
+      "gap": 0.0009375565782675819
+     },
+     "flat rings, third street through": {
+      "commute": 63.29930923405241,
+      "access": 64.50818309097521,
+      "gap": 0.0008892572173935805
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 299.6488078125424,
+      "access": 208.97469773586138,
+      "gap": 0.025547624147884588
+     },
+     "four-way woodpile, lights": {
+      "commute": 445.3547156358583,
+      "access": 212.56860910715994,
+      "gap": 0.02802555805818405
+     },
+     "crown roundabouts": {
+      "commute": 900.7622652717695,
+      "access": 214.98244571259897,
+      "gap": 0.06609972402853029
+     },
+     "flat rings, third street through": {
+      "commute": 616.1089706129958,
+      "access": 211.29586322672893,
+      "gap": 0.06456108528852887
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 46,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 100.23407050789369,
+      "access": 106.8122578608593,
+      "gap": 0.0009641080091057545
+     },
+     "four-way woodpile, lights": {
+      "commute": 68.07332314846504,
+      "access": 70.45597255414044,
+      "gap": 0.000879896383352871
+     },
+     "crown roundabouts": {
+      "commute": 71.53183912533032,
+      "access": 74.24106594705889,
+      "gap": 0.0009152102530383401
+     },
+     "flat rings, third street through": {
+      "commute": 61.59535103535149,
+      "access": 62.92319937305719,
+      "gap": 0.0009520203781452972
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 142.05089776816635,
+      "access": 148.26454589075763,
+      "gap": 0.014899648466196205
+     },
+     "four-way woodpile, lights": {
+      "commute": 171.6264410633188,
+      "access": 159.14370954668215,
+      "gap": 0.027007890677212414
+     },
+     "crown roundabouts": {
+      "commute": 146.15474276776925,
+      "access": 145.58268224274573,
+      "gap": 0.0180180168555787
+     },
+     "flat rings, third street through": {
+      "commute": 99.71323365181355,
+      "access": 102.52882871377234,
+      "gap": 0.00852595164154359
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 47,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 96.47102082656708,
+      "access": 104.41046969422224,
+      "gap": 0.0009745170334837348
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.77002568595228,
+      "access": 69.47722817852232,
+      "gap": 0.0008800227061411389
+     },
+     "crown roundabouts": {
+      "commute": 70.06485805175932,
+      "access": 73.24970343761603,
+      "gap": 0.0009768413428014229
+     },
+     "flat rings, third street through": {
+      "commute": 60.6941553616245,
+      "access": 62.19819845798403,
+      "gap": 0.0009462328592207625
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 112.82725862326232,
+      "access": 123.58612555520212,
+      "gap": 0.003854534981165454
+     },
+     "four-way woodpile, lights": {
+      "commute": 123.8460185386821,
+      "access": 129.7907044044298,
+      "gap": 0.018610280682161237
+     },
+     "crown roundabouts": {
+      "commute": 94.16265205585114,
+      "access": 99.83209485072365,
+      "gap": 0.004613199701432341
+     },
+     "flat rings, third street through": {
+      "commute": 85.36703596132797,
+      "access": 88.8197959861059,
+      "gap": 0.004230316177995646
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 48,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 93.78308991850525,
+      "access": 102.11116279966802,
+      "gap": 0.0009906049116942357
+     },
+     "four-way woodpile, lights": {
+      "commute": 64.91837725096275,
+      "access": 67.87087319298988,
+      "gap": 0.0009450653925094817
+     },
+     "crown roundabouts": {
+      "commute": 68.61031637955453,
+      "access": 71.83818769702454,
+      "gap": 0.0009676715018964847
+     },
+     "flat rings, third street through": {
+      "commute": 59.67508466223129,
+      "access": 61.24915957585164,
+      "gap": 0.0009131724058873104
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 105.78934195931913,
+      "access": 116.96481768296103,
+      "gap": 0.002125402549821565
+     },
+     "four-way woodpile, lights": {
+      "commute": 88.18359782054993,
+      "access": 94.52700632315857,
+      "gap": 0.006669568250302302
+     },
+     "crown roundabouts": {
+      "commute": 88.4660462676087,
+      "access": 94.20680580792897,
+      "gap": 0.003396196848452171
+     },
+     "flat rings, third street through": {
+      "commute": 80.28590801504343,
+      "access": 83.75615599987765,
+      "gap": 0.0028616103342789983
+     }
+    }
+   },
+   "centres": 4
+  },
+  {
+   "seed": 49,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 100.78251729438611,
+      "access": 107.34146213360756,
+      "gap": 0.0009979149877391855
+     },
+     "four-way woodpile, lights": {
+      "commute": 67.1161452220109,
+      "access": 69.67818007285281,
+      "gap": 0.0008926098233616664
+     },
+     "crown roundabouts": {
+      "commute": 73.01888372380415,
+      "access": 75.5401195840376,
+      "gap": 0.0009321258564690708
+     },
+     "flat rings, third street through": {
+      "commute": 62.39929071339634,
+      "access": 63.661371430274855,
+      "gap": 0.0008076904709674322
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 157.6074703028109,
+      "access": 161.4596933935232,
+      "gap": 0.020073773102494426
+     },
+     "four-way woodpile, lights": {
+      "commute": 113.83604124196093,
+      "access": 118.36862128792907,
+      "gap": 0.014664947605698756
+     },
+     "crown roundabouts": {
+      "commute": 158.42253120648144,
+      "access": 154.61118034033464,
+      "gap": 0.01842902971462042
+     },
+     "flat rings, third street through": {
+      "commute": 108.41456584953424,
+      "access": 110.54123672084341,
+      "gap": 0.011110622549516207
+     }
+    }
+   },
+   "centres": 2
+  },
+  {
+   "seed": 50,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 95.19077935231674,
+      "access": 103.22184220847349,
+      "gap": 0.0009549051199838694
+     },
+     "four-way woodpile, lights": {
+      "commute": 65.64093786327729,
+      "access": 68.48298611674274,
+      "gap": 0.000979065162695938
+     },
+     "crown roundabouts": {
+      "commute": 69.57366770723043,
+      "access": 72.69003129408019,
+      "gap": 0.0009640507594430659
+     },
+     "flat rings, third street through": {
+      "commute": 60.371642495222666,
+      "access": 61.85299959670587,
+      "gap": 0.000941884758119812
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 109.97398593783537,
+      "access": 120.80151465118092,
+      "gap": 0.0030241393501953184
+     },
+     "four-way woodpile, lights": {
+      "commute": 97.6729562677285,
+      "access": 103.44113758587825,
+      "gap": 0.01071419143402779
+     },
+     "crown roundabouts": {
+      "commute": 91.55094195364426,
+      "access": 97.12706434475858,
+      "gap": 0.003651828355862945
+     },
+     "flat rings, third street through": {
+      "commute": 83.21785729903135,
+      "access": 86.55490606683826,
+      "gap": 0.003350965294930613
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 51,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 101.73649134426337,
+      "access": 107.51009679327397,
+      "gap": 0.0009651383666819401
+     },
+     "four-way woodpile, lights": {
+      "commute": 68.81940184224088,
+      "access": 71.00032813311859,
+      "gap": 0.000969872414255022
+     },
+     "crown roundabouts": {
+      "commute": 71.02691624919008,
+      "access": 73.61423221461752,
+      "gap": 0.0009350341328215157
+     },
+     "flat rings, third street through": {
+      "commute": 61.924814879553715,
+      "access": 63.18928197237489,
+      "gap": 0.0008701614215466713
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 178.23059289242366,
+      "access": 172.8987303309929,
+      "gap": 0.021937748786698852
+     },
+     "four-way woodpile, lights": {
+      "commute": 196.9892058587226,
+      "access": 173.12066218652325,
+      "gap": 0.025637853388648393
+     },
+     "crown roundabouts": {
+      "commute": 226.7257139921795,
+      "access": 191.1089868469913,
+      "gap": 0.028436931962551634
+     },
+     "flat rings, third street through": {
+      "commute": 161.74318967758492,
+      "access": 152.46628330865514,
+      "gap": 0.01944573770552191
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 52,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 102.57875978506958,
+      "access": 108.53986973647581,
+      "gap": 0.000952537436034999
+     },
+     "four-way woodpile, lights": {
+      "commute": 69.67453159058107,
+      "access": 71.92328430413278,
+      "gap": 0.0009338050794419506
+     },
+     "crown roundabouts": {
+      "commute": 74.43568265882047,
+      "access": 76.83389010520503,
+      "gap": 0.0009960105956317898
+     },
+     "flat rings, third street through": {
+      "commute": 63.76427722182594,
+      "access": 65.00689786404918,
+      "gap": 0.000923484280260842
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 271.93225998048234,
+      "access": 205.7722999504845,
+      "gap": 0.02535042363830043
+     },
+     "four-way woodpile, lights": {
+      "commute": 312.57775732506485,
+      "access": 202.29793340745906,
+      "gap": 0.02494430816249728
+     },
+     "crown roundabouts": {
+      "commute": 700.0680348272808,
+      "access": 203.416432952262,
+      "gap": 0.08308084632959672
+     },
+     "flat rings, third street through": {
+      "commute": 455.4491276075035,
+      "access": 187.0029887731796,
+      "gap": 0.055278350901947396
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 53,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 108.45712248109756,
+      "access": 113.97945411560801,
+      "gap": 0.0009712960643199341
+     },
+     "four-way woodpile, lights": {
+      "commute": 73.03408257514535,
+      "access": 75.1742223027502,
+      "gap": 0.0009579356563876672
+     },
+     "crown roundabouts": {
+      "commute": 78.35399305890142,
+      "access": 80.62585685053399,
+      "gap": 0.0009935398331163837
+     },
+     "flat rings, third street through": {
+      "commute": 66.81843465780116,
+      "access": 67.85194913827516,
+      "gap": 0.0009880417993052054
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 482.64231777293924,
+      "access": 213.47610435332305,
+      "gap": 0.025464628382633085
+     },
+     "four-way woodpile, lights": {
+      "commute": 491.2792265087711,
+      "access": 199.50790180935505,
+      "gap": 0.021453233751937036
+     },
+     "crown roundabouts": {
+      "commute": 1729.031068630013,
+      "access": 206.14503958043267,
+      "gap": 0.26850625910994136
+     },
+     "flat rings, third street through": {
+      "commute": 942.166818647986,
+      "access": 187.24220710131377,
+      "gap": 0.08165707345707889
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 54,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 97.16411425407968,
+      "access": 104.9584453719078,
+      "gap": 0.000971458693075066
+     },
+     "four-way woodpile, lights": {
+      "commute": 67.12724898460088,
+      "access": 69.77450167065378,
+      "gap": 0.0008977157012095262
+     },
+     "crown roundabouts": {
+      "commute": 70.47343305855773,
+      "access": 73.56389121518099,
+      "gap": 0.0009027682447594821
+     },
+     "flat rings, third street through": {
+      "commute": 60.881174090839096,
+      "access": 62.34173137733727,
+      "gap": 0.000925194881902616
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 115.46991547791528,
+      "access": 125.8799500438418,
+      "gap": 0.005074120732464201
+     },
+     "four-way woodpile, lights": {
+      "commute": 134.2080839673981,
+      "access": 136.7232840939173,
+      "gap": 0.021257622120501085
+     },
+     "crown roundabouts": {
+      "commute": 95.30549722521498,
+      "access": 100.70002436923745,
+      "gap": 0.004489799259959723
+     },
+     "flat rings, third street through": {
+      "commute": 86.64841373401092,
+      "access": 89.94415028162736,
+      "gap": 0.0046780812771546046
+     }
+    }
+   },
+   "centres": 2
+  },
+  {
+   "seed": 55,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 96.40308632711076,
+      "access": 104.14594442023498,
+      "gap": 0.0009451167740174776
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.89725936575206,
+      "access": 69.56183258706503,
+      "gap": 0.0009938293384377723
+     },
+     "crown roundabouts": {
+      "commute": 69.61920248674218,
+      "access": 72.72017172419805,
+      "gap": 0.0009095567435035074
+     },
+     "flat rings, third street through": {
+      "commute": 60.35781152000232,
+      "access": 61.81332260770439,
+      "gap": 0.0009037651590864963
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 114.29056223963512,
+      "access": 124.5392496607662,
+      "gap": 0.004179369657950592
+     },
+     "four-way woodpile, lights": {
+      "commute": 125.932747848537,
+      "access": 129.67331907225943,
+      "gap": 0.01918388615374834
+     },
+     "crown roundabouts": {
+      "commute": 97.02550169639187,
+      "access": 102.4567476454222,
+      "gap": 0.005380654077208361
+     },
+     "flat rings, third street through": {
+      "commute": 86.12907898387571,
+      "access": 89.39169809811183,
+      "gap": 0.004508171283441183
+     }
+    }
+   },
+   "centres": 2
+  },
+  {
+   "seed": 56,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 96.06128646921348,
+      "access": 104.40397829503289,
+      "gap": 0.0009403441395683484
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.27229342788672,
+      "access": 69.21404577071586,
+      "gap": 0.0009104195650065655
+     },
+     "crown roundabouts": {
+      "commute": 70.36560309198252,
+      "access": 73.57123398098085,
+      "gap": 0.0009726236503379826
+     },
+     "flat rings, third street through": {
+      "commute": 60.67178692977488,
+      "access": 62.21221265111612,
+      "gap": 0.0009204793068033753
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 110.33942100307726,
+      "access": 121.46119348846263,
+      "gap": 0.0032636773809114434
+     },
+     "four-way woodpile, lights": {
+      "commute": 100.41653606771128,
+      "access": 106.61483411223911,
+      "gap": 0.011692808977380242
+     },
+     "crown roundabouts": {
+      "commute": 92.13371584411544,
+      "access": 97.73815622340362,
+      "gap": 0.003363738521722092
+     },
+     "flat rings, third street through": {
+      "commute": 83.27286189192812,
+      "access": 86.68905045366883,
+      "gap": 0.00337882125056137
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 57,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 98.2214723323745,
+      "access": 105.62596201102795,
+      "gap": 0.0009405884130278169
+     },
+     "four-way woodpile, lights": {
+      "commute": 67.34127197682355,
+      "access": 69.94535801317082,
+      "gap": 0.0008922742113760605
+     },
+     "crown roundabouts": {
+      "commute": 71.49212400546485,
+      "access": 74.30360304755362,
+      "gap": 0.0009865320553439664
+     },
+     "flat rings, third street through": {
+      "commute": 61.33097186161195,
+      "access": 62.71004267582177,
+      "gap": 0.0009465872133506511
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 119.87288927939828,
+      "access": 129.7012278881252,
+      "gap": 0.005895956423113241
+     },
+     "four-way woodpile, lights": {
+      "commute": 129.63149287646306,
+      "access": 132.76479911267307,
+      "gap": 0.019717813814969013
+     },
+     "crown roundabouts": {
+      "commute": 106.07472997091887,
+      "access": 111.09669049637753,
+      "gap": 0.007269338416373381
+     },
+     "flat rings, third street through": {
+      "commute": 91.21484004085816,
+      "access": 94.34209008400175,
+      "gap": 0.005137795979874582
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 58,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 102.0056330920502,
+      "access": 107.84570724089338,
+      "gap": 0.0009056571276794234
+     },
+     "four-way woodpile, lights": {
+      "commute": 69.54588730440305,
+      "access": 71.71736980274352,
+      "gap": 0.000897149339420936
+     },
+     "crown roundabouts": {
+      "commute": 73.45780571588203,
+      "access": 75.66532024276694,
+      "gap": 0.0009936898266574262
+     },
+     "flat rings, third street through": {
+      "commute": 62.791445051078654,
+      "access": 63.963524584409406,
+      "gap": 0.0008999964067521706
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 171.13631651301114,
+      "access": 169.960583991558,
+      "gap": 0.017667976931387507
+     },
+     "four-way woodpile, lights": {
+      "commute": 224.0184311995292,
+      "access": 184.12693008324993,
+      "gap": 0.026388294008985732
+     },
+     "crown roundabouts": {
+      "commute": 260.5031885353537,
+      "access": 198.50409869326563,
+      "gap": 0.036971074694870994
+     },
+     "flat rings, third street through": {
+      "commute": 167.34023207003608,
+      "access": 156.67333526971032,
+      "gap": 0.02398634262262348
+     }
+    }
+   },
+   "centres": 2
+  },
+  {
+   "seed": 59,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 100.86886782391652,
+      "access": 107.32781096569938,
+      "gap": 0.0009848200703273676
+     },
+     "four-way woodpile, lights": {
+      "commute": 67.13877365146854,
+      "access": 69.74961215032539,
+      "gap": 0.0009968102820668888
+     },
+     "crown roundabouts": {
+      "commute": 72.60683092570859,
+      "access": 75.23947232058809,
+      "gap": 0.0009881037565154457
+     },
+     "flat rings, third street through": {
+      "commute": 62.256754998440925,
+      "access": 63.52838144278955,
+      "gap": 0.0008497671673140328
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 179.47787083113838,
+      "access": 177.1059518692061,
+      "gap": 0.022251615695176353
+     },
+     "four-way woodpile, lights": {
+      "commute": 106.19071113557003,
+      "access": 111.95603868866243,
+      "gap": 0.011698858224965235
+     },
+     "crown roundabouts": {
+      "commute": 140.95908384364765,
+      "access": 142.0211545885718,
+      "gap": 0.015904516185225086
+     },
+     "flat rings, third street through": {
+      "commute": 118.32835953494136,
+      "access": 120.01693551508178,
+      "gap": 0.013524941970853665
+     }
+    }
+   },
+   "centres": 2
+  },
+  {
+   "seed": 60,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 96.50941787891966,
+      "access": 104.75620195668687,
+      "gap": 0.0009991930640748628
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.64558546131441,
+      "access": 69.56988685846031,
+      "gap": 0.0008873745388558711
+     },
+     "crown roundabouts": {
+      "commute": 70.55694067095972,
+      "access": 73.7206175229839,
+      "gap": 0.000933061609442788
+     },
+     "flat rings, third street through": {
+      "commute": 60.88303507334381,
+      "access": 62.40011772447506,
+      "gap": 0.0009538697557703685
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 111.70699752273038,
+      "access": 122.79118323797678,
+      "gap": 0.0037289970387737034
+     },
+     "four-way woodpile, lights": {
+      "commute": 97.12975875095692,
+      "access": 103.29875766074176,
+      "gap": 0.00991747344398678
+     },
+     "crown roundabouts": {
+      "commute": 93.19520566990322,
+      "access": 98.84987130896121,
+      "gap": 0.0035321100171016155
+     },
+     "flat rings, third street through": {
+      "commute": 83.40726265305955,
+      "access": 86.81778331457701,
+      "gap": 0.0030983494701629006
+     }
+    }
+   },
+   "centres": 2
+  },
+  {
+   "seed": 61,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 96.62799030850837,
+      "access": 104.83266909156634,
+      "gap": 0.0009225426552793516
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.46491261167834,
+      "access": 69.3225082021867,
+      "gap": 0.000882544405363416
+     },
+     "crown roundabouts": {
+      "commute": 70.06651331500211,
+      "access": 73.38310266885911,
+      "gap": 0.0009638009870441068
+     },
+     "flat rings, third street through": {
+      "commute": 60.741638651168465,
+      "access": 62.28191780846539,
+      "gap": 0.0009077957555839919
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 112.67443985376084,
+      "access": 123.65500386889545,
+      "gap": 0.004065170198586114
+     },
+     "four-way woodpile, lights": {
+      "commute": 109.69422396631079,
+      "access": 115.1011578890545,
+      "gap": 0.014760150320138558
+     },
+     "crown roundabouts": {
+      "commute": 93.63400725679182,
+      "access": 99.33357905461712,
+      "gap": 0.004279509537790795
+     },
+     "flat rings, third street through": {
+      "commute": 84.49769662499833,
+      "access": 87.93738428717451,
+      "gap": 0.0035057868628829347
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 62,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 95.86616069572011,
+      "access": 103.73746571278079,
+      "gap": 0.0009816436698385335
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.44737307564043,
+      "access": 69.18673715506374,
+      "gap": 0.0009930624801638857
+     },
+     "crown roundabouts": {
+      "commute": 69.44611845607574,
+      "access": 72.61548455742229,
+      "gap": 0.0008763839280590533
+     },
+     "flat rings, third street through": {
+      "commute": 60.27456798510316,
+      "access": 61.778369396198784,
+      "gap": 0.0009422406865450851
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 112.59636174427283,
+      "access": 123.0967362882191,
+      "gap": 0.0038504326276806774
+     },
+     "four-way woodpile, lights": {
+      "commute": 122.552114779057,
+      "access": 125.25705628270977,
+      "gap": 0.01976057707564514
+     },
+     "crown roundabouts": {
+      "commute": 94.50608322731023,
+      "access": 99.99088062033115,
+      "gap": 0.005468228871105397
+     },
+     "flat rings, third street through": {
+      "commute": 84.78075717862488,
+      "access": 88.1308225393154,
+      "gap": 0.004518326124716634
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 63,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 106.444326487619,
+      "access": 111.22520649845366,
+      "gap": 0.0009910586903592383
+     },
+     "four-way woodpile, lights": {
+      "commute": 71.68883172216849,
+      "access": 73.56448880149759,
+      "gap": 0.0009186712150682845
+     },
+     "crown roundabouts": {
+      "commute": 71.90408637153978,
+      "access": 74.18458269175127,
+      "gap": 0.000978250254458865
+     },
+     "flat rings, third street through": {
+      "commute": 63.1735615721157,
+      "access": 64.30786135531439,
+      "gap": 0.0009656748371385601
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 327.0366598405766,
+      "access": 224.86632915436252,
+      "gap": 0.027605502423382215
+     },
+     "four-way woodpile, lights": {
+      "commute": 357.34432257353274,
+      "access": 222.2865047758894,
+      "gap": 0.025765097902279294
+     },
+     "crown roundabouts": {
+      "commute": 991.5099689914007,
+      "access": 256.50289766882486,
+      "gap": 0.07295900116109816
+     },
+     "flat rings, third street through": {
+      "commute": 644.1727368765643,
+      "access": 219.7907163385139,
+      "gap": 0.0493865714213611
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 64,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 93.92942084971368,
+      "access": 102.52062626347285,
+      "gap": 0.0009429741801421359
+     },
+     "four-way woodpile, lights": {
+      "commute": 65.22999119764076,
+      "access": 68.25600619941409,
+      "gap": 0.0009851458616000949
+     },
+     "crown roundabouts": {
+      "commute": 69.01077875676208,
+      "access": 72.35135499123379,
+      "gap": 0.0009143913858078934
+     },
+     "flat rings, third street through": {
+      "commute": 59.88502729593706,
+      "access": 61.48264097613136,
+      "gap": 0.0009096253547997487
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 105.23505762276392,
+      "access": 116.66090772706472,
+      "gap": 0.0019118143296629124
+     },
+     "four-way woodpile, lights": {
+      "commute": 91.521965303155,
+      "access": 97.96160504951276,
+      "gap": 0.008733232933585904
+     },
+     "crown roundabouts": {
+      "commute": 87.17616558916514,
+      "access": 92.9602733819904,
+      "gap": 0.002834172847267554
+     },
+     "flat rings, third street through": {
+      "commute": 79.46623577464752,
+      "access": 82.97363660590786,
+      "gap": 0.0024835123349124027
+     }
+    }
+   },
+   "centres": 4
+  },
+  {
+   "seed": 65,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 95.51038770699502,
+      "access": 104.00887427571816,
+      "gap": 0.000985715187338481
+     },
+     "four-way woodpile, lights": {
+      "commute": 65.6935021861865,
+      "access": 68.69662341810611,
+      "gap": 0.0009982671728990269
+     },
+     "crown roundabouts": {
+      "commute": 69.93045385488296,
+      "access": 73.22397641532238,
+      "gap": 0.0008708656959577202
+     },
+     "flat rings, third street through": {
+      "commute": 60.46381126270832,
+      "access": 62.02680968561828,
+      "gap": 0.0009283139259864421
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 108.62486831179609,
+      "access": 119.93355763201818,
+      "gap": 0.0028422491595141474
+     },
+     "four-way woodpile, lights": {
+      "commute": 88.66912103806574,
+      "access": 94.98228022975647,
+      "gap": 0.0062484572777403045
+     },
+     "crown roundabouts": {
+      "commute": 89.99858155013632,
+      "access": 95.69966829475352,
+      "gap": 0.0030883215483075805
+     },
+     "flat rings, third street through": {
+      "commute": 81.65659245115863,
+      "access": 85.09674767907657,
+      "gap": 0.0027486257506605855
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 66,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 104.60254552330454,
+      "access": 110.38143968210751,
+      "gap": 0.0008979249987157513
+     },
+     "four-way woodpile, lights": {
+      "commute": 72.4009130852338,
+      "access": 74.4950312098962,
+      "gap": 0.0009616876077457383
+     },
+     "crown roundabouts": {
+      "commute": 75.08255112707066,
+      "access": 77.41464248002977,
+      "gap": 0.0009484089750102419
+     },
+     "flat rings, third street through": {
+      "commute": 64.85211176785754,
+      "access": 66.01442925036122,
+      "gap": 0.000997809850097077
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 364.58562494785104,
+      "access": 210.4320811243107,
+      "gap": 0.025033264370403777
+     },
+     "four-way woodpile, lights": {
+      "commute": 474.60126665357285,
+      "access": 208.91196962458253,
+      "gap": 0.026700350232073306
+     },
+     "crown roundabouts": {
+      "commute": 1173.4122575956815,
+      "access": 214.0696858674093,
+      "gap": 0.12083863702578282
+     },
+     "flat rings, third street through": {
+      "commute": 626.2213165137949,
+      "access": 207.08985990868246,
+      "gap": 0.0565312252783022
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 67,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 94.9521816894141,
+      "access": 102.90425802417454,
+      "gap": 0.0009515891108738192
+     },
+     "four-way woodpile, lights": {
+      "commute": 65.1010174685522,
+      "access": 67.94952619890536,
+      "gap": 0.0009613393023191665
+     },
+     "crown roundabouts": {
+      "commute": 68.85820701397336,
+      "access": 72.02586301933312,
+      "gap": 0.0008761360125426129
+     },
+     "flat rings, third street through": {
+      "commute": 59.84754248585665,
+      "access": 61.36091861920571,
+      "gap": 0.0009097033974286621
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 109.97508430384768,
+      "access": 120.73289938304549,
+      "gap": 0.003029147159439974
+     },
+     "four-way woodpile, lights": {
+      "commute": 93.6075841717056,
+      "access": 99.89363040433139,
+      "gap": 0.008671644103500499
+     },
+     "crown roundabouts": {
+      "commute": 92.94195955506572,
+      "access": 98.56961982355182,
+      "gap": 0.004561849284863875
+     },
+     "flat rings, third street through": {
+      "commute": 82.91263285491698,
+      "access": 86.26760323166458,
+      "gap": 0.0033296294944314764
+     }
+    }
+   },
+   "centres": 4
+  },
+  {
+   "seed": 68,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 98.5243887674457,
+      "access": 105.64033490556781,
+      "gap": 0.0009693571202346454
+     },
+     "four-way woodpile, lights": {
+      "commute": 67.78205243518087,
+      "access": 70.26463283505299,
+      "gap": 0.0009197073214538991
+     },
+     "crown roundabouts": {
+      "commute": 70.20374393564616,
+      "access": 73.20208754859615,
+      "gap": 0.0009668856425520526
+     },
+     "flat rings, third street through": {
+      "commute": 61.058032578581845,
+      "access": 62.48533266715293,
+      "gap": 0.000937209099700075
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 127.58318055875016,
+      "access": 136.22728494796905,
+      "gap": 0.009510735318228682
+     },
+     "four-way woodpile, lights": {
+      "commute": 164.4503624269622,
+      "access": 152.53169665334732,
+      "gap": 0.026423543560861566
+     },
+     "crown roundabouts": {
+      "commute": 109.50546357256607,
+      "access": 113.71848127137223,
+      "gap": 0.010081606032993346
+     },
+     "flat rings, third street through": {
+      "commute": 94.64809325532825,
+      "access": 97.70786887638135,
+      "gap": 0.007125639091323983
+     }
+    }
+   },
+   "centres": 2
+  },
+  {
+   "seed": 69,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 95.31885581181164,
+      "access": 103.60651591604137,
+      "gap": 0.000938430259052475
+     },
+     "four-way woodpile, lights": {
+      "commute": 65.76191369621395,
+      "access": 68.65931547880106,
+      "gap": 0.0009572385527927579
+     },
+     "crown roundabouts": {
+      "commute": 69.32736402157563,
+      "access": 72.64763589734558,
+      "gap": 0.0009427533369253608
+     },
+     "flat rings, third street through": {
+      "commute": 60.05467012587789,
+      "access": 61.59745537804955,
+      "gap": 0.0008879154891128158
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 109.22036672961627,
+      "access": 120.32980318783414,
+      "gap": 0.0028882909188988463
+     },
+     "four-way woodpile, lights": {
+      "commute": 100.82727368097251,
+      "access": 107.02352918850626,
+      "gap": 0.013096207672853874
+     },
+     "crown roundabouts": {
+      "commute": 90.39316533705123,
+      "access": 96.1404425461497,
+      "gap": 0.00360158341272093
+     },
+     "flat rings, third street through": {
+      "commute": 82.2260716575949,
+      "access": 85.67709363422551,
+      "gap": 0.0031059128598502003
+     }
+    }
+   },
+   "centres": 4
+  },
+  {
+   "seed": 70,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 93.19134122580408,
+      "access": 101.61141153298952,
+      "gap": 0.0009908715581803957
+     },
+     "four-way woodpile, lights": {
+      "commute": 64.71046915917299,
+      "access": 67.6494073673993,
+      "gap": 0.0009371451103818971
+     },
+     "crown roundabouts": {
+      "commute": 68.29309679691339,
+      "access": 71.53793520285221,
+      "gap": 0.0009261290655481991
+     },
+     "flat rings, third street through": {
+      "commute": 59.47570802285643,
+      "access": 61.05372076353877,
+      "gap": 0.0009062331980732097
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 104.37144289428711,
+      "access": 115.6309905214765,
+      "gap": 0.0017625866431295542
+     },
+     "four-way woodpile, lights": {
+      "commute": 86.87246087425402,
+      "access": 93.22747537576392,
+      "gap": 0.0056543190629031416
+     },
+     "crown roundabouts": {
+      "commute": 87.30462704125533,
+      "access": 93.0732101475231,
+      "gap": 0.0031553768353479485
+     },
+     "flat rings, third street through": {
+      "commute": 79.33174219486176,
+      "access": 82.82787691784421,
+      "gap": 0.002514484794252911
+     }
+    }
+   },
+   "centres": 4
+  },
+  {
+   "seed": 71,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 92.73503976468805,
+      "access": 100.9448521079707,
+      "gap": 0.0009276327579688395
+     },
+     "four-way woodpile, lights": {
+      "commute": 64.12328165635522,
+      "access": 66.98686367284002,
+      "gap": 0.0009239256102587573
+     },
+     "crown roundabouts": {
+      "commute": 68.11454685653065,
+      "access": 71.37719020355354,
+      "gap": 0.0009461372889594118
+     },
+     "flat rings, third street through": {
+      "commute": 59.360841113737045,
+      "access": 60.930644174005806,
+      "gap": 0.0008891134088634823
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 104.20904450613227,
+      "access": 115.22884060680842,
+      "gap": 0.0018213476753867726
+     },
+     "four-way woodpile, lights": {
+      "commute": 89.74501986218067,
+      "access": 96.06681606123563,
+      "gap": 0.007732114316038064
+     },
+     "crown roundabouts": {
+      "commute": 86.98645674071861,
+      "access": 92.73418500550576,
+      "gap": 0.0039083774942341104
+     },
+     "flat rings, third street through": {
+      "commute": 79.53623286368757,
+      "access": 83.0261322772036,
+      "gap": 0.002661030226557182
+     }
+    }
+   },
+   "centres": 4
+  },
+  {
+   "seed": 72,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 99.71595941941226,
+      "access": 106.71315516079821,
+      "gap": 0.0009713623491600164
+     },
+     "four-way woodpile, lights": {
+      "commute": 67.87884829337715,
+      "access": 70.41975087313575,
+      "gap": 0.0008890769734423453
+     },
+     "crown roundabouts": {
+      "commute": 70.62848388146539,
+      "access": 73.6997982152309,
+      "gap": 0.0009451781243939169
+     },
+     "flat rings, third street through": {
+      "commute": 61.53177632316291,
+      "access": 62.95978668340281,
+      "gap": 0.0009907091591307845
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 126.00237762662064,
+      "access": 134.7583274152633,
+      "gap": 0.007396087848562879
+     },
+     "four-way woodpile, lights": {
+      "commute": 127.5610905797066,
+      "access": 130.66721063668643,
+      "gap": 0.019622101009979756
+     },
+     "crown roundabouts": {
+      "commute": 104.20676089121821,
+      "access": 109.01097274786008,
+      "gap": 0.008017020151234455
+     },
+     "flat rings, third street through": {
+      "commute": 94.00632046329706,
+      "access": 96.94577950175098,
+      "gap": 0.00615366609036829
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 73,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 102.25565621397314,
+      "access": 108.10638678394534,
+      "gap": 0.0009903149235326017
+     },
+     "four-way woodpile, lights": {
+      "commute": 69.56136360880141,
+      "access": 71.75343915516947,
+      "gap": 0.0009350728960783049
+     },
+     "crown roundabouts": {
+      "commute": 73.88272780798674,
+      "access": 76.16933855750754,
+      "gap": 0.0009724246576591284
+     },
+     "flat rings, third street through": {
+      "commute": 63.12208641538078,
+      "access": 64.28538031147639,
+      "gap": 0.0009013675774819179
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 191.91878584321984,
+      "access": 180.24628778000255,
+      "gap": 0.023202301115597797
+     },
+     "four-way woodpile, lights": {
+      "commute": 231.40659677071974,
+      "access": 189.0757959470582,
+      "gap": 0.027838473236500457
+     },
+     "crown roundabouts": {
+      "commute": 328.2714887503989,
+      "access": 202.09307942933444,
+      "gap": 0.03927199434298417
+     },
+     "flat rings, third street through": {
+      "commute": 204.92527722167318,
+      "access": 173.13749941298516,
+      "gap": 0.02584082300557671
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 74,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 98.45742081073573,
+      "access": 105.70141994812528,
+      "gap": 0.0009360914123747662
+     },
+     "four-way woodpile, lights": {
+      "commute": 68.23606554126772,
+      "access": 70.7112807589614,
+      "gap": 0.0009110891319321828
+     },
+     "crown roundabouts": {
+      "commute": 70.80378327288739,
+      "access": 73.73856328838338,
+      "gap": 0.000931442477272035
+     },
+     "flat rings, third street through": {
+      "commute": 61.34075012971299,
+      "access": 62.751906669791914,
+      "gap": 0.0009206323981818877
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 129.44612826582468,
+      "access": 137.9448731731513,
+      "gap": 0.011638189020794741
+     },
+     "four-way woodpile, lights": {
+      "commute": 175.35400669234096,
+      "access": 160.36763748760197,
+      "gap": 0.02631009353746446
+     },
+     "crown roundabouts": {
+      "commute": 110.50189978466568,
+      "access": 114.8258816434194,
+      "gap": 0.008529561685540234
+     },
+     "flat rings, third street through": {
+      "commute": 93.2103681447803,
+      "access": 96.22121304996395,
+      "gap": 0.005914325834910495
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 75,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 99.3559679382153,
+      "access": 106.32043053729943,
+      "gap": 0.0009737153536317362
+     },
+     "four-way woodpile, lights": {
+      "commute": 67.92427571516036,
+      "access": 70.46239076583488,
+      "gap": 0.0009070910259248049
+     },
+     "crown roundabouts": {
+      "commute": 71.94145777777325,
+      "access": 74.61197289425559,
+      "gap": 0.0009755147927354944
+     },
+     "flat rings, third street through": {
+      "commute": 61.74420940239573,
+      "access": 63.10224805217375,
+      "gap": 0.0009933090323084317
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 125.7722384529556,
+      "access": 134.28125489550146,
+      "gap": 0.007563450661731909
+     },
+     "four-way woodpile, lights": {
+      "commute": 136.2654403765711,
+      "access": 137.16842143470845,
+      "gap": 0.021076863649337113
+     },
+     "crown roundabouts": {
+      "commute": 118.63379473520602,
+      "access": 121.94203293284421,
+      "gap": 0.010166512513744699
+     },
+     "flat rings, third street through": {
+      "commute": 96.31853667128982,
+      "access": 99.0329064961993,
+      "gap": 0.006414185770280625
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 76,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 97.1969554732024,
+      "access": 104.03624829227066,
+      "gap": 0.0009658945292018291
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.15831860483304,
+      "access": 68.64763005494576,
+      "gap": 0.0009232106624342591
+     },
+     "crown roundabouts": {
+      "commute": 70.82281665646698,
+      "access": 73.53138355608091,
+      "gap": 0.0009514390606525199
+     },
+     "flat rings, third street through": {
+      "commute": 61.069961070850574,
+      "access": 62.43091935065316,
+      "gap": 0.0009990960629915864
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 129.74941280732838,
+      "access": 138.00596259952746,
+      "gap": 0.010204081969940262
+     },
+     "four-way woodpile, lights": {
+      "commute": 135.98765429947625,
+      "access": 135.60393575134617,
+      "gap": 0.02082881032767368
+     },
+     "crown roundabouts": {
+      "commute": 121.94306998305535,
+      "access": 125.21560539303425,
+      "gap": 0.012765077728415584
+     },
+     "flat rings, third street through": {
+      "commute": 100.61154577613134,
+      "access": 103.258353939703,
+      "gap": 0.010574626707922854
+     }
+    }
+   },
+   "centres": 2
+  },
+  {
+   "seed": 77,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 96.78922891894527,
+      "access": 104.88562563109795,
+      "gap": 0.0009778306235960412
+     },
+     "four-way woodpile, lights": {
+      "commute": 67.03727282407878,
+      "access": 69.83521357735427,
+      "gap": 0.0008649513320574271
+     },
+     "crown roundabouts": {
+      "commute": 70.57571649984301,
+      "access": 73.73809125396109,
+      "gap": 0.0009593279110096253
+     },
+     "flat rings, third street through": {
+      "commute": 61.00746198293074,
+      "access": 62.52610794813141,
+      "gap": 0.0009434360808529333
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 113.82205349152419,
+      "access": 124.48280394722217,
+      "gap": 0.00487018701514555
+     },
+     "four-way woodpile, lights": {
+      "commute": 125.07600318542872,
+      "access": 127.00996531354193,
+      "gap": 0.020501845979500586
+     },
+     "crown roundabouts": {
+      "commute": 94.41993937556192,
+      "access": 99.83605519037877,
+      "gap": 0.004460183840051977
+     },
+     "flat rings, third street through": {
+      "commute": 85.13296825893565,
+      "access": 88.45427965280656,
+      "gap": 0.004093863949605305
+     }
+    }
+   },
+   "centres": 2
+  },
+  {
+   "seed": 78,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 93.48093998288661,
+      "access": 101.00533966982037,
+      "gap": 0.00099118129256087
+     },
+     "four-way woodpile, lights": {
+      "commute": 64.2569582284724,
+      "access": 66.93601217188554,
+      "gap": 0.000951912843336621
+     },
+     "crown roundabouts": {
+      "commute": 68.31859603912602,
+      "access": 71.23777590138604,
+      "gap": 0.0008938419002871535
+     },
+     "flat rings, third street through": {
+      "commute": 59.32107636779336,
+      "access": 60.77606853807101,
+      "gap": 0.00090795999043894
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 109.1663337060012,
+      "access": 119.46984083319452,
+      "gap": 0.003188476023854416
+     },
+     "four-way woodpile, lights": {
+      "commute": 95.9351899615538,
+      "access": 102.13071381643594,
+      "gap": 0.010465889385870107
+     },
+     "crown roundabouts": {
+      "commute": 96.66538280971149,
+      "access": 102.10109533838572,
+      "gap": 0.007063878336315301
+     },
+     "flat rings, third street through": {
+      "commute": 84.60980926613519,
+      "access": 87.96055122778309,
+      "gap": 0.00469899400050759
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 79,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 103.5936858347712,
+      "access": 109.30239659071336,
+      "gap": 0.000876801083911184
+     },
+     "four-way woodpile, lights": {
+      "commute": 72.96884313812095,
+      "access": 75.01407665744455,
+      "gap": 0.0009787756688769335
+     },
+     "crown roundabouts": {
+      "commute": 73.5498318820618,
+      "access": 75.89581359531613,
+      "gap": 0.0009560100616168247
+     },
+     "flat rings, third street through": {
+      "commute": 63.380377604770324,
+      "access": 64.59093462546382,
+      "gap": 0.000911531287642967
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 300.9409159268554,
+      "access": 212.46022813408572,
+      "gap": 0.026116354076979244
+     },
+     "four-way woodpile, lights": {
+      "commute": 536.4055286359225,
+      "access": 225.34579255482834,
+      "gap": 0.027884884135306164
+     },
+     "crown roundabouts": {
+      "commute": 856.274790940048,
+      "access": 216.34859480950328,
+      "gap": 0.07252485183838196
+     },
+     "flat rings, third street through": {
+      "commute": 618.6102503890347,
+      "access": 216.98355192631297,
+      "gap": 0.06362382557598266
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 80,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 97.53485485389776,
+      "access": 105.4194576152846,
+      "gap": 0.0009760524634210421
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.75137160142754,
+      "access": 69.65822417357312,
+      "gap": 0.0009204166142409714
+     },
+     "crown roundabouts": {
+      "commute": 70.97699411553965,
+      "access": 74.0394636970092,
+      "gap": 0.0008843584771200443
+     },
+     "flat rings, third street through": {
+      "commute": 61.13881663106643,
+      "access": 62.58130843405031,
+      "gap": 0.0009502887281474958
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 117.23942833325691,
+      "access": 127.69715329616024,
+      "gap": 0.006055286366396721
+     },
+     "four-way woodpile, lights": {
+      "commute": 93.45935988195045,
+      "access": 99.76942549922346,
+      "gap": 0.007548039609346689
+     },
+     "crown roundabouts": {
+      "commute": 99.496741700419,
+      "access": 104.91015093601932,
+      "gap": 0.005762875602744769
+     },
+     "flat rings, third street through": {
+      "commute": 87.47835158205028,
+      "access": 90.69033079975978,
+      "gap": 0.004553412520803673
+     }
+    }
+   },
+   "centres": 4
+  },
+  {
+   "seed": 81,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 97.52449458138801,
+      "access": 105.67003578042659,
+      "gap": 0.0009496359141717703
+     },
+     "four-way woodpile, lights": {
+      "commute": 67.30874452611253,
+      "access": 70.12317595042036,
+      "gap": 0.0008889390601289248
+     },
+     "crown roundabouts": {
+      "commute": 70.81182698598185,
+      "access": 74.06475367957339,
+      "gap": 0.0008828872676082804
+     },
+     "flat rings, third street through": {
+      "commute": 61.18831892238307,
+      "access": 62.71647123145348,
+      "gap": 0.0009639993609630715
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 114.81473781163032,
+      "access": 125.61144265983303,
+      "gap": 0.004694976612777109
+     },
+     "four-way woodpile, lights": {
+      "commute": 120.85048476035686,
+      "access": 124.31031050769072,
+      "gap": 0.01892548267313562
+     },
+     "crown roundabouts": {
+      "commute": 94.70296065744398,
+      "access": 100.35583122127726,
+      "gap": 0.004289507319218167
+     },
+     "flat rings, third street through": {
+      "commute": 84.803517014088,
+      "access": 88.16992809876119,
+      "gap": 0.0037979300983412316
+     }
+    }
+   },
+   "centres": 4
+  },
+  {
+   "seed": 82,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 94.45488190425141,
+      "access": 102.73707475979073,
+      "gap": 0.0009722326565982702
+     },
+     "four-way woodpile, lights": {
+      "commute": 65.09173150518647,
+      "access": 68.02906647052173,
+      "gap": 0.0009579594136337312
+     },
+     "crown roundabouts": {
+      "commute": 69.18997855971602,
+      "access": 72.40808331845837,
+      "gap": 0.0009333171811210836
+     },
+     "flat rings, third street through": {
+      "commute": 59.878558981857815,
+      "access": 61.42307144087776,
+      "gap": 0.0009185794493084985
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 107.69329812258718,
+      "access": 118.8248391420137,
+      "gap": 0.002639180802373027
+     },
+     "four-way woodpile, lights": {
+      "commute": 90.24476665689862,
+      "access": 96.51218883256092,
+      "gap": 0.007687215241144199
+     },
+     "crown roundabouts": {
+      "commute": 90.07124038339745,
+      "access": 95.76371690316593,
+      "gap": 0.003729447682043704
+     },
+     "flat rings, third street through": {
+      "commute": 82.24237585651655,
+      "access": 85.70646687496746,
+      "gap": 0.003408978380473221
+     }
+    }
+   },
+   "centres": 4
+  },
+  {
+   "seed": 83,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 100.46864979784863,
+      "access": 106.53558972491177,
+      "gap": 0.0009473343493709536
+     },
+     "four-way woodpile, lights": {
+      "commute": 67.74421721102892,
+      "access": 70.05742486371395,
+      "gap": 0.0009233302110666148
+     },
+     "crown roundabouts": {
+      "commute": 72.66563878828974,
+      "access": 74.97255615598314,
+      "gap": 0.00098906833454557
+     },
+     "flat rings, third street through": {
+      "commute": 62.10992663797418,
+      "access": 63.33702857396008,
+      "gap": 0.0008551327612937814
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 151.9064548904299,
+      "access": 156.02552483200046,
+      "gap": 0.015175064081231787
+     },
+     "four-way woodpile, lights": {
+      "commute": 153.27019225008533,
+      "access": 151.71608577057003,
+      "gap": 0.0224125590557222
+     },
+     "crown roundabouts": {
+      "commute": 187.3631214027052,
+      "access": 168.8481161034521,
+      "gap": 0.02386120271827656
+     },
+     "flat rings, third street through": {
+      "commute": 124.19034175822863,
+      "access": 124.1332677748641,
+      "gap": 0.015296830273755621
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 84,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 96.74554978679855,
+      "access": 104.55488405171043,
+      "gap": 0.0009628854110224544
+     },
+     "four-way woodpile, lights": {
+      "commute": 67.22365389170616,
+      "access": 69.89307904165085,
+      "gap": 0.0009116552169004452
+     },
+     "crown roundabouts": {
+      "commute": 70.4922953736636,
+      "access": 73.49104762308356,
+      "gap": 0.000905400369683364
+     },
+     "flat rings, third street through": {
+      "commute": 60.791672518965406,
+      "access": 62.26540711565142,
+      "gap": 0.0009078973658371986
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 117.03504799114557,
+      "access": 127.39758272095085,
+      "gap": 0.006532762636974866
+     },
+     "four-way woodpile, lights": {
+      "commute": 140.6206852805922,
+      "access": 139.69302358510078,
+      "gap": 0.023267236668742308
+     },
+     "crown roundabouts": {
+      "commute": 97.20132314792721,
+      "access": 102.62322470346402,
+      "gap": 0.005158738292451392
+     },
+     "flat rings, third street through": {
+      "commute": 85.50001241286127,
+      "access": 88.86007630294091,
+      "gap": 0.0038366254586022193
+     }
+    }
+   },
+   "centres": 2
+  },
+  {
+   "seed": 85,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 99.99456901925207,
+      "access": 107.2070099881568,
+      "gap": 0.0009718544460293845
+     },
+     "four-way woodpile, lights": {
+      "commute": 69.04213142837149,
+      "access": 71.50232046989511,
+      "gap": 0.000969207907314367
+     },
+     "crown roundabouts": {
+      "commute": 72.64843089474451,
+      "access": 75.39528301766772,
+      "gap": 0.0009375740428662166
+     },
+     "flat rings, third street through": {
+      "commute": 62.024735979960994,
+      "access": 63.35663596416575,
+      "gap": 0.0009723173756039748
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 133.8380352311174,
+      "access": 142.40740202592752,
+      "gap": 0.012589885921216728
+     },
+     "four-way woodpile, lights": {
+      "commute": 186.6926284215762,
+      "access": 174.33897907204062,
+      "gap": 0.02891842809797155
+     },
+     "crown roundabouts": {
+      "commute": 120.27613386633271,
+      "access": 124.14789341950902,
+      "gap": 0.010700984728338397
+     },
+     "flat rings, third street through": {
+      "commute": 101.89229687011948,
+      "access": 104.53721098167962,
+      "gap": 0.007944351039377935
+     }
+    }
+   },
+   "centres": 2
+  },
+  {
+   "seed": 86,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 104.44140235764003,
+      "access": 109.65952210314421,
+      "gap": 0.0009832040887103753
+     },
+     "four-way woodpile, lights": {
+      "commute": 70.51234558141108,
+      "access": 72.46470654717155,
+      "gap": 0.0009700599325553134
+     },
+     "crown roundabouts": {
+      "commute": 71.4336698183542,
+      "access": 73.93295941515805,
+      "gap": 0.0009528053433653107
+     },
+     "flat rings, third street through": {
+      "commute": 62.51881476049756,
+      "access": 63.699747862763004,
+      "gap": 0.0008611878554902453
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 228.63434208283087,
+      "access": 195.71419733696044,
+      "gap": 0.02326406490800279
+     },
+     "four-way woodpile, lights": {
+      "commute": 298.6678815167111,
+      "access": 210.82549861499913,
+      "gap": 0.028025878529399896
+     },
+     "crown roundabouts": {
+      "commute": 514.0915165821317,
+      "access": 227.72196526307837,
+      "gap": 0.0571882963246489
+     },
+     "flat rings, third street through": {
+      "commute": 286.49084187303333,
+      "access": 198.46716064170923,
+      "gap": 0.0405465616926195
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 87,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 94.85438974232015,
+      "access": 102.21420974123487,
+      "gap": 0.000905104505501056
+     },
+     "four-way woodpile, lights": {
+      "commute": 64.77721050802657,
+      "access": 67.39303821437197,
+      "gap": 0.0009626564284979476
+     },
+     "crown roundabouts": {
+      "commute": 69.08432916266655,
+      "access": 71.91520703346234,
+      "gap": 0.000883551643622237
+     },
+     "flat rings, third street through": {
+      "commute": 59.868474399951666,
+      "access": 61.290073527424056,
+      "gap": 0.0009372575837034952
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 113.21249650766443,
+      "access": 123.307154958325,
+      "gap": 0.004383576917638476
+     },
+     "four-way woodpile, lights": {
+      "commute": 100.0192342317795,
+      "access": 106.26640725649023,
+      "gap": 0.011901385853875608
+     },
+     "crown roundabouts": {
+      "commute": 100.43528528161235,
+      "access": 105.73222263508295,
+      "gap": 0.0079376791395266
+     },
+     "flat rings, third street through": {
+      "commute": 87.49291464374487,
+      "access": 90.77784297754472,
+      "gap": 0.004971055665790609
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 88,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 95.65557376843225,
+      "access": 103.80514020869185,
+      "gap": 0.0009722842866970972
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.11863196237378,
+      "access": 68.92447352007741,
+      "gap": 0.000950559338775255
+     },
+     "crown roundabouts": {
+      "commute": 69.55029270600923,
+      "access": 72.77022264847558,
+      "gap": 0.0008733859803828671
+     },
+     "flat rings, third street through": {
+      "commute": 60.30383485429956,
+      "access": 61.84449867248738,
+      "gap": 0.0009306414571256844
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 111.12364600177418,
+      "access": 122.06628051860639,
+      "gap": 0.003788185471673
+     },
+     "four-way woodpile, lights": {
+      "commute": 115.4399589458004,
+      "access": 120.23656027878388,
+      "gap": 0.01775991005929032
+     },
+     "crown roundabouts": {
+      "commute": 92.26934056523699,
+      "access": 97.93280583158804,
+      "gap": 0.004322773992221741
+     },
+     "flat rings, third street through": {
+      "commute": 82.733696394297,
+      "access": 86.14694162313857,
+      "gap": 0.003592638159283345
+     }
+    }
+   },
+   "centres": 4
+  },
+  {
+   "seed": 89,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 93.86692782853841,
+      "access": 102.58904056220562,
+      "gap": 0.0009832707907030632
+     },
+     "four-way woodpile, lights": {
+      "commute": 65.08265159087306,
+      "access": 68.15459011278081,
+      "gap": 0.0009942529074555859
+     },
+     "crown roundabouts": {
+      "commute": 68.83446558433054,
+      "access": 72.28807033807693,
+      "gap": 0.0009094335502290265
+     },
+     "flat rings, third street through": {
+      "commute": 59.866224077008994,
+      "access": 61.473219856221036,
+      "gap": 0.0009020751400306015
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 104.68893418688198,
+      "access": 116.28807181029576,
+      "gap": 0.0016836462666305922
+     },
+     "four-way woodpile, lights": {
+      "commute": 85.78987912849495,
+      "access": 92.19212023658984,
+      "gap": 0.005315432307462664
+     },
+     "crown roundabouts": {
+      "commute": 85.57208373028966,
+      "access": 91.45389532930639,
+      "gap": 0.0026270215588858475
+     },
+     "flat rings, third street through": {
+      "commute": 78.68697008589483,
+      "access": 82.20723966592337,
+      "gap": 0.0021462261207962317
+     }
+    }
+   },
+   "centres": 4
+  },
+  {
+   "seed": 90,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 98.85783389435466,
+      "access": 105.52070641275266,
+      "gap": 0.000946199189143962
+     },
+     "four-way woodpile, lights": {
+      "commute": 68.01650842952142,
+      "access": 70.37571684333976,
+      "gap": 0.0009047280781329029
+     },
+     "crown roundabouts": {
+      "commute": 70.03009753383218,
+      "access": 72.93169134387537,
+      "gap": 0.0009962583326958842
+     },
+     "flat rings, third street through": {
+      "commute": 61.060498272173106,
+      "access": 62.4210211191614,
+      "gap": 0.0009925628572680742
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 132.32428966248298,
+      "access": 140.25030120992122,
+      "gap": 0.01049411260698808
+     },
+     "four-way woodpile, lights": {
+      "commute": 177.01603336460707,
+      "access": 167.14490013099027,
+      "gap": 0.02536083411047173
+     },
+     "crown roundabouts": {
+      "commute": 118.61140122536374,
+      "access": 122.10597706986705,
+      "gap": 0.013057274637478212
+     },
+     "flat rings, third street through": {
+      "commute": 99.43334551468158,
+      "access": 102.24334446943797,
+      "gap": 0.00938119950272311
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 91,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 99.81952856253278,
+      "access": 106.94675353653633,
+      "gap": 0.000974227686446368
+     },
+     "four-way woodpile, lights": {
+      "commute": 69.1693766559982,
+      "access": 71.59234499603326,
+      "gap": 0.000953149680575646
+     },
+     "crown roundabouts": {
+      "commute": 71.94107741481196,
+      "access": 74.72581059551412,
+      "gap": 0.0009527664975141122
+     },
+     "flat rings, third street through": {
+      "commute": 61.85550834059285,
+      "access": 63.23014860558993,
+      "gap": 0.0009741801245958856
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 145.34088718407847,
+      "access": 151.17812021251683,
+      "gap": 0.01818903889225584
+     },
+     "four-way woodpile, lights": {
+      "commute": 221.16593699722284,
+      "access": 179.24508558362967,
+      "gap": 0.03114802263666414
+     },
+     "crown roundabouts": {
+      "commute": 132.15456170471808,
+      "access": 134.34776913315136,
+      "gap": 0.013816257653296263
+     },
+     "flat rings, third street through": {
+      "commute": 100.85438502327071,
+      "access": 103.487005576617,
+      "gap": 0.008019466402610384
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 92,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 96.74975415023056,
+      "access": 105.11944056654835,
+      "gap": 0.0009775766169792103
+     },
+     "four-way woodpile, lights": {
+      "commute": 67.21896427640796,
+      "access": 70.09758036921127,
+      "gap": 0.0009672680625162025
+     },
+     "crown roundabouts": {
+      "commute": 70.3469061124506,
+      "access": 73.68312371131914,
+      "gap": 0.000992050877345065
+     },
+     "flat rings, third street through": {
+      "commute": 60.86654994096026,
+      "access": 62.42408551199894,
+      "gap": 0.0009204115569790353
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 112.01418469150133,
+      "access": 123.13229814090036,
+      "gap": 0.003767258635032806
+     },
+     "four-way woodpile, lights": {
+      "commute": 118.90621327058086,
+      "access": 124.38581851876249,
+      "gap": 0.018613584280694068
+     },
+     "crown roundabouts": {
+      "commute": 91.3406740062835,
+      "access": 97.07336554191647,
+      "gap": 0.003479768348018589
+     },
+     "flat rings, third street through": {
+      "commute": 83.49882017327494,
+      "access": 86.98426413780263,
+      "gap": 0.003345983209813742
+     }
+    }
+   },
+   "centres": 2
+  },
+  {
+   "seed": 93,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 96.75078584826397,
+      "access": 103.95504739679075,
+      "gap": 0.0009661450258722059
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.74549152303783,
+      "access": 69.22055552905977,
+      "gap": 0.0009071164930013952
+     },
+     "crown roundabouts": {
+      "commute": 70.09855445591654,
+      "access": 73.05262889280634,
+      "gap": 0.0008981513442019081
+     },
+     "flat rings, third street through": {
+      "commute": 60.86416931054708,
+      "access": 62.276372008569275,
+      "gap": 0.0009658550907437055
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 119.14706718845223,
+      "access": 128.3219944910608,
+      "gap": 0.0061024471302473
+     },
+     "four-way woodpile, lights": {
+      "commute": 139.9472843743165,
+      "access": 140.58533809419944,
+      "gap": 0.021063890741003698
+     },
+     "crown roundabouts": {
+      "commute": 102.5151198566147,
+      "access": 107.27254015208793,
+      "gap": 0.007491979725538142
+     },
+     "flat rings, third street through": {
+      "commute": 91.08368284145587,
+      "access": 94.11655645998269,
+      "gap": 0.005784421075330008
+     }
+    }
+   },
+   "centres": 2
+  },
+  {
+   "seed": 94,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 103.10179624109702,
+      "access": 108.40894804522135,
+      "gap": 0.0009269403792979248
+     },
+     "four-way woodpile, lights": {
+      "commute": 71.09443867938533,
+      "access": 72.89771210284547,
+      "gap": 0.0009151621658143706
+     },
+     "crown roundabouts": {
+      "commute": 74.45602943342728,
+      "access": 76.48551076803399,
+      "gap": 0.0009297702061181541
+     },
+     "flat rings, third street through": {
+      "commute": 63.494060210678505,
+      "access": 64.56679130891798,
+      "gap": 0.0009377215859882426
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 216.49573593893837,
+      "access": 195.1620231182141,
+      "gap": 0.02424268975757904
+     },
+     "four-way woodpile, lights": {
+      "commute": 370.21132341993695,
+      "access": 228.55463920657056,
+      "gap": 0.028442833377690577
+     },
+     "crown roundabouts": {
+      "commute": 361.0263354611341,
+      "access": 208.09345585324613,
+      "gap": 0.04291560169318468
+     },
+     "flat rings, third street through": {
+      "commute": 227.35391363213287,
+      "access": 184.66500646522894,
+      "gap": 0.029365180763270108
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 95,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 96.00422542592838,
+      "access": 104.33191399596726,
+      "gap": 0.0009768681180861258
+     },
+     "four-way woodpile, lights": {
+      "commute": 65.8564581298251,
+      "access": 68.88446868413787,
+      "gap": 0.0009990176413242314
+     },
+     "crown roundabouts": {
+      "commute": 69.98093861246166,
+      "access": 73.24525132796578,
+      "gap": 0.0009101611260747701
+     },
+     "flat rings, third street through": {
+      "commute": 60.71112194067799,
+      "access": 62.262724087289605,
+      "gap": 0.0009190566334158255
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 110.76787030331536,
+      "access": 121.82168530358459,
+      "gap": 0.0036191375732920594
+     },
+     "four-way woodpile, lights": {
+      "commute": 85.59421162707832,
+      "access": 91.82121723680771,
+      "gap": 0.004064203822642803
+     },
+     "crown roundabouts": {
+      "commute": 90.81046957510864,
+      "access": 96.42375764428336,
+      "gap": 0.0035483595168952294
+     },
+     "flat rings, third street through": {
+      "commute": 83.13041862424755,
+      "access": 86.56823192595976,
+      "gap": 0.0032023845516055203
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 96,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 101.6855674657907,
+      "access": 107.62981217488851,
+      "gap": 0.0009394454159394868
+     },
+     "four-way woodpile, lights": {
+      "commute": 69.06812563736649,
+      "access": 71.30456097475137,
+      "gap": 0.0009375938867571031
+     },
+     "crown roundabouts": {
+      "commute": 73.31589013539391,
+      "access": 75.57495276276259,
+      "gap": 0.0009135812362754279
+     },
+     "flat rings, third street through": {
+      "commute": 62.82768550330891,
+      "access": 64.00932753749822,
+      "gap": 0.0009450600080004479
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 158.55931374469102,
+      "access": 160.95431360030702,
+      "gap": 0.017174315386570622
+     },
+     "four-way woodpile, lights": {
+      "commute": 191.08944411598117,
+      "access": 175.22590128530388,
+      "gap": 0.024589817435377342
+     },
+     "crown roundabouts": {
+      "commute": 168.48131480600222,
+      "access": 158.68429116889777,
+      "gap": 0.02105366774701778
+     },
+     "flat rings, third street through": {
+      "commute": 123.54330692563404,
+      "access": 123.69488999094324,
+      "gap": 0.01672555779919152
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 97,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 95.15593730783323,
+      "access": 103.37425759073035,
+      "gap": 0.0009529455381020147
+     },
+     "four-way woodpile, lights": {
+      "commute": 65.94051059607047,
+      "access": 68.85133705531058,
+      "gap": 0.0009882613668680449
+     },
+     "crown roundabouts": {
+      "commute": 69.5527052857204,
+      "access": 72.78573576381821,
+      "gap": 0.0009640684485608891
+     },
+     "flat rings, third street through": {
+      "commute": 60.30378947354827,
+      "access": 61.85655361040312,
+      "gap": 0.0009194868525010486
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 108.84519461937342,
+      "access": 119.83324521177634,
+      "gap": 0.0028731264192033553
+     },
+     "four-way woodpile, lights": {
+      "commute": 101.05337559472267,
+      "access": 106.80789026142028,
+      "gap": 0.012675585820538546
+     },
+     "crown roundabouts": {
+      "commute": 90.38321413587302,
+      "access": 95.99786542900435,
+      "gap": 0.0037116282328971037
+     },
+     "flat rings, third street through": {
+      "commute": 82.29679868506418,
+      "access": 85.71008669657681,
+      "gap": 0.003311318382083741
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 98,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 95.02376017542454,
+      "access": 102.89061939227412,
+      "gap": 0.0009648002512889817
+     },
+     "four-way woodpile, lights": {
+      "commute": 65.08446911967815,
+      "access": 67.83506957399185,
+      "gap": 0.0009394692430373135
+     },
+     "crown roundabouts": {
+      "commute": 69.023138336973,
+      "access": 72.13536518464637,
+      "gap": 0.0009179925459931887
+     },
+     "flat rings, third street through": {
+      "commute": 60.0085054443794,
+      "access": 61.51084758730359,
+      "gap": 0.0009545917308216125
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 111.23283844194161,
+      "access": 121.78556700038168,
+      "gap": 0.0036966528935315672
+     },
+     "four-way woodpile, lights": {
+      "commute": 93.8825457846768,
+      "access": 100.15118725519208,
+      "gap": 0.008882848479774412
+     },
+     "crown roundabouts": {
+      "commute": 93.4605229312723,
+      "access": 98.87248100532531,
+      "gap": 0.005200922225165455
+     },
+     "flat rings, third street through": {
+      "commute": 84.25178526085367,
+      "access": 87.5239646243064,
+      "gap": 0.004192699922557557
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 99,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 97.56794792126907,
+      "access": 104.2359114731261,
+      "gap": 0.0009752535630717855
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.65334976697682,
+      "access": 69.07851434286206,
+      "gap": 0.0008842905632748991
+     },
+     "crown roundabouts": {
+      "commute": 70.72030138138958,
+      "access": 73.24783484339761,
+      "gap": 0.0009528930248452968
+     },
+     "flat rings, third street through": {
+      "commute": 60.96681851367806,
+      "access": 62.25291997209929,
+      "gap": 0.0008136926750556566
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 129.25556569918825,
+      "access": 137.306691934357,
+      "gap": 0.00954250033109189
+     },
+     "four-way woodpile, lights": {
+      "commute": 145.9116958773371,
+      "access": 142.2629311287652,
+      "gap": 0.02382968248109119
+     },
+     "crown roundabouts": {
+      "commute": 132.88302990322322,
+      "access": 134.48798724429284,
+      "gap": 0.01707685619852245
+     },
+     "flat rings, third street through": {
+      "commute": 103.46495744657085,
+      "access": 105.85174749757599,
+      "gap": 0.010926481512900108
+     }
+    }
+   },
+   "centres": 2
+  },
+  {
+   "seed": 100,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 98.28605741653115,
+      "access": 104.26564684291742,
+      "gap": 0.000995265164383494
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.15230765533403,
+      "access": 68.38949900907062,
+      "gap": 0.0009882648268892474
+     },
+     "crown roundabouts": {
+      "commute": 71.34341713192676,
+      "access": 73.77762022433309,
+      "gap": 0.0009736097006807832
+     },
+     "flat rings, third street through": {
+      "commute": 61.16956554899401,
+      "access": 62.45303450096715,
+      "gap": 0.0009930475592069296
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 208.1541264779543,
+      "access": 186.89069578872676,
+      "gap": 0.023107134306336274
+     },
+     "four-way woodpile, lights": {
+      "commute": 191.79949568141163,
+      "access": 165.98757212161652,
+      "gap": 0.021240429671606918
+     },
+     "crown roundabouts": {
+      "commute": 478.58241613075427,
+      "access": 209.25655307726925,
+      "gap": 0.058331905260579534
+     },
+     "flat rings, third street through": {
+      "commute": 270.57159844291897,
+      "access": 180.3869006274695,
+      "gap": 0.03712397147796735
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 101,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 96.74864970037795,
+      "access": 104.30176382655006,
+      "gap": 0.0009321864235567173
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.90119169992273,
+      "access": 69.57397267723636,
+      "gap": 0.000987248961633908
+     },
+     "crown roundabouts": {
+      "commute": 69.8066523757875,
+      "access": 72.92269243602541,
+      "gap": 0.0008979584631269051
+     },
+     "flat rings, third street through": {
+      "commute": 60.38563625340266,
+      "access": 61.85043865013324,
+      "gap": 0.000917722941683928
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 117.24882632745405,
+      "access": 127.3277991337612,
+      "gap": 0.005598193089806611
+     },
+     "four-way woodpile, lights": {
+      "commute": 132.58598464011047,
+      "access": 134.1103491823824,
+      "gap": 0.021617995014047944
+     },
+     "crown roundabouts": {
+      "commute": 98.68133180572052,
+      "access": 104.05342463727948,
+      "gap": 0.006212230352970748
+     },
+     "flat rings, third street through": {
+      "commute": 87.29409116186166,
+      "access": 90.69278147969288,
+      "gap": 0.004765083175561816
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 102,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 96.53128770535298,
+      "access": 104.6508665942972,
+      "gap": 0.0009693895777205915
+     },
+     "four-way woodpile, lights": {
+      "commute": 67.00259968583235,
+      "access": 69.75189183442863,
+      "gap": 0.0009264761769768415
+     },
+     "crown roundabouts": {
+      "commute": 70.38144632925538,
+      "access": 73.57596216656748,
+      "gap": 0.0008795242313406535
+     },
+     "flat rings, third street through": {
+      "commute": 60.87638178195261,
+      "access": 62.37410602177449,
+      "gap": 0.0009379748286357238
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 113.66982956083811,
+      "access": 124.4274242096597,
+      "gap": 0.005230943365714245
+     },
+     "four-way woodpile, lights": {
+      "commute": 125.72789567372276,
+      "access": 127.97319861799214,
+      "gap": 0.02042293114235187
+     },
+     "crown roundabouts": {
+      "commute": 92.94347744254257,
+      "access": 98.53730696011789,
+      "gap": 0.00387952358377423
+     },
+     "flat rings, third street through": {
+      "commute": 85.31782047046585,
+      "access": 88.65173649593511,
+      "gap": 0.004113372515289706
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 103,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 96.57115021992612,
+      "access": 104.19241311947604,
+      "gap": 0.0009611585561613876
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.40591427494805,
+      "access": 69.11863494858656,
+      "gap": 0.0009721611962702194
+     },
+     "crown roundabouts": {
+      "commute": 70.4727804002908,
+      "access": 73.46599997194686,
+      "gap": 0.0009316525975175689
+     },
+     "flat rings, third street through": {
+      "commute": 61.02930019942482,
+      "access": 62.415729244900525,
+      "gap": 0.0008160159237074259
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 121.46167781965454,
+      "access": 130.6934148431554,
+      "gap": 0.007653496522697038
+     },
+     "four-way woodpile, lights": {
+      "commute": 111.95775496228106,
+      "access": 116.44833067947995,
+      "gap": 0.01456273800464699
+     },
+     "crown roundabouts": {
+      "commute": 107.10219635204596,
+      "access": 111.4280490376342,
+      "gap": 0.009412506750554916
+     },
+     "flat rings, third street through": {
+      "commute": 92.00615872204837,
+      "access": 94.92090696589051,
+      "gap": 0.005506665617445131
+     }
+    }
+   },
+   "centres": 2
+  },
+  {
+   "seed": 104,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 96.77864244006496,
+      "access": 104.9122906315063,
+      "gap": 0.0009652642902991809
+     },
+     "four-way woodpile, lights": {
+      "commute": 67.1684596747788,
+      "access": 70.02487727441796,
+      "gap": 0.0009525825553874665
+     },
+     "crown roundabouts": {
+      "commute": 70.70127014040807,
+      "access": 73.85656666144361,
+      "gap": 0.0008794323884948597
+     },
+     "flat rings, third street through": {
+      "commute": 60.76043693693877,
+      "access": 62.24023189910993,
+      "gap": 0.0009149876317611609
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 112.20992681029213,
+      "access": 123.05807456943441,
+      "gap": 0.003556839826465702
+     },
+     "four-way woodpile, lights": {
+      "commute": 114.34153829096024,
+      "access": 120.17388278266496,
+      "gap": 0.01619409375589848
+     },
+     "crown roundabouts": {
+      "commute": 94.02302361738039,
+      "access": 99.5924398285109,
+      "gap": 0.003927568111218818
+     },
+     "flat rings, third street through": {
+      "commute": 84.77274579251936,
+      "access": 88.10668261734654,
+      "gap": 0.003724252837430284
+     }
+    }
+   },
+   "centres": 4
+  },
+  {
+   "seed": 105,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 99.20251946389155,
+      "access": 106.29364988792274,
+      "gap": 0.0009322188634471552
+     },
+     "four-way woodpile, lights": {
+      "commute": 68.22613151425101,
+      "access": 70.68015391355914,
+      "gap": 0.000981008846630734
+     },
+     "crown roundabouts": {
+      "commute": 71.60848940915518,
+      "access": 74.40104359193674,
+      "gap": 0.0009056102489958166
+     },
+     "flat rings, third street through": {
+      "commute": 61.614237725001445,
+      "access": 62.97107324365272,
+      "gap": 0.0009415958784227314
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 127.08154603869488,
+      "access": 135.95786754969612,
+      "gap": 0.008989696087641578
+     },
+     "four-way woodpile, lights": {
+      "commute": 161.31117537332284,
+      "access": 153.5879285317676,
+      "gap": 0.026071807105284592
+     },
+     "crown roundabouts": {
+      "commute": 106.5175582195478,
+      "access": 111.28224148549118,
+      "gap": 0.007080568624060421
+     },
+     "flat rings, third street through": {
+      "commute": 93.68852893548569,
+      "access": 96.77200097897715,
+      "gap": 0.006401484838797911
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 106,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 99.92224264204937,
+      "access": 106.98763549491358,
+      "gap": 0.0009920711336786684
+     },
+     "four-way woodpile, lights": {
+      "commute": 68.38270404941879,
+      "access": 70.92191443773302,
+      "gap": 0.0009227385080203775
+     },
+     "crown roundabouts": {
+      "commute": 72.6544813976826,
+      "access": 75.33522326361107,
+      "gap": 0.0009369766657440622
+     },
+     "flat rings, third street through": {
+      "commute": 61.90538606539512,
+      "access": 63.25166527008684,
+      "gap": 0.0009726662424870733
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 126.91821608241229,
+      "access": 135.76203075960325,
+      "gap": 0.007895028924861259
+     },
+     "four-way woodpile, lights": {
+      "commute": 143.5257549146443,
+      "access": 142.463982785885,
+      "gap": 0.02276249451817349
+     },
+     "crown roundabouts": {
+      "commute": 112.93383440071752,
+      "access": 117.07471785077173,
+      "gap": 0.008625161531574329
+     },
+     "flat rings, third street through": {
+      "commute": 94.82412447976537,
+      "access": 97.66189355425365,
+      "gap": 0.00669861894564744
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 107,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 94.90547600026562,
+      "access": 103.08979812262481,
+      "gap": 0.0009731080686916526
+     },
+     "four-way woodpile, lights": {
+      "commute": 65.88087664782694,
+      "access": 68.72415791086183,
+      "gap": 0.0009568772462282188
+     },
+     "crown roundabouts": {
+      "commute": 69.43232948800885,
+      "access": 72.64293718002686,
+      "gap": 0.0009742163489640527
+     },
+     "flat rings, third street through": {
+      "commute": 60.13186413215855,
+      "access": 61.663255954915456,
+      "gap": 0.0009363034223288
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 108.87198683389995,
+      "access": 119.8169263440479,
+      "gap": 0.0032689973954160164
+     },
+     "four-way woodpile, lights": {
+      "commute": 104.70284385470016,
+      "access": 110.25597228276503,
+      "gap": 0.014327763739458262
+     },
+     "crown roundabouts": {
+      "commute": 90.49081951279982,
+      "access": 96.11527805820388,
+      "gap": 0.003709641008274361
+     },
+     "flat rings, third street through": {
+      "commute": 82.1614594971592,
+      "access": 85.5476058440821,
+      "gap": 0.003566012635485153
+     }
+    }
+   },
+   "centres": 4
+  },
+  {
+   "seed": 108,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 98.31939162726192,
+      "access": 105.04715152649811,
+      "gap": 0.0009102255775270973
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.45934978045976,
+      "access": 69.07067515223636,
+      "gap": 0.0009294216143342753
+     },
+     "crown roundabouts": {
+      "commute": 71.37498262078013,
+      "access": 73.97871160034515,
+      "gap": 0.00088871853951967
+     },
+     "flat rings, third street through": {
+      "commute": 61.28040970825283,
+      "access": 62.59553613411378,
+      "gap": 0.0008241131800405534
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 142.52607482126913,
+      "access": 149.5388907793011,
+      "gap": 0.014412351730150378
+     },
+     "four-way woodpile, lights": {
+      "commute": 105.43893597394394,
+      "access": 111.19351266998373,
+      "gap": 0.012327571340156638
+     },
+     "crown roundabouts": {
+      "commute": 126.66781081465268,
+      "access": 129.50434949237547,
+      "gap": 0.014530181082912107
+     },
+     "flat rings, third street through": {
+      "commute": 102.06549682156972,
+      "access": 104.56979332224849,
+      "gap": 0.01009149111507295
+     }
+    }
+   },
+   "centres": 2
+  },
+  {
+   "seed": 109,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 93.43908316552235,
+      "access": 101.70446333607651,
+      "gap": 0.000984872191989681
+     },
+     "four-way woodpile, lights": {
+      "commute": 64.78636588952088,
+      "access": 67.70255587395809,
+      "gap": 0.000910231314735427
+     },
+     "crown roundabouts": {
+      "commute": 68.36717366715062,
+      "access": 71.58226886560819,
+      "gap": 0.0009280061429715577
+     },
+     "flat rings, third street through": {
+      "commute": 59.55836090091035,
+      "access": 61.103115258454565,
+      "gap": 0.0009033745125708228
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 105.43585029860591,
+      "access": 116.60494320557287,
+      "gap": 0.0018978848752843945
+     },
+     "four-way woodpile, lights": {
+      "commute": 89.34281430220683,
+      "access": 95.9750245107948,
+      "gap": 0.007007537349177127
+     },
+     "crown roundabouts": {
+      "commute": 88.46358970583582,
+      "access": 94.2524592855324,
+      "gap": 0.003835225914711904
+     },
+     "flat rings, third street through": {
+      "commute": 80.59088795936096,
+      "access": 84.06803562140941,
+      "gap": 0.00290464072529713
+     }
+    }
+   },
+   "centres": 4
+  },
+  {
+   "seed": 110,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 99.33488191785032,
+      "access": 106.34645485685415,
+      "gap": 0.0009577945503297842
+     },
+     "four-way woodpile, lights": {
+      "commute": 68.14109450876182,
+      "access": 70.61313467503538,
+      "gap": 0.000922805746470011
+     },
+     "crown roundabouts": {
+      "commute": 70.47300523412751,
+      "access": 73.56624858976049,
+      "gap": 0.0009555506722157589
+     },
+     "flat rings, third street through": {
+      "commute": 61.26773735513706,
+      "access": 62.674382726156836,
+      "gap": 0.0009233972619655977
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 127.22148075498903,
+      "access": 135.9373124657451,
+      "gap": 0.007777573708025854
+     },
+     "four-way woodpile, lights": {
+      "commute": 149.1414942225571,
+      "access": 148.65577751178225,
+      "gap": 0.021797134385822196
+     },
+     "crown roundabouts": {
+      "commute": 108.22273075926616,
+      "access": 112.75731973476627,
+      "gap": 0.010094447460677659
+     },
+     "flat rings, third street through": {
+      "commute": 96.74953775075717,
+      "access": 99.7088302788978,
+      "gap": 0.007221914118211708
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 111,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 100.21682840254579,
+      "access": 107.26554980573188,
+      "gap": 0.0009402044813817974
+     },
+     "four-way woodpile, lights": {
+      "commute": 68.69636861619351,
+      "access": 71.18125977941061,
+      "gap": 0.0009936436975999032
+     },
+     "crown roundabouts": {
+      "commute": 72.69627867129152,
+      "access": 75.3811512215067,
+      "gap": 0.0009081134644087404
+     },
+     "flat rings, third street through": {
+      "commute": 62.16077807077118,
+      "access": 63.49589325494603,
+      "gap": 0.0009815779678911854
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 127.77905479399305,
+      "access": 136.99096619614915,
+      "gap": 0.00771473713326732
+     },
+     "four-way woodpile, lights": {
+      "commute": 156.3013515642893,
+      "access": 155.92388508840716,
+      "gap": 0.02389683510231819
+     },
+     "crown roundabouts": {
+      "commute": 118.64595506584449,
+      "access": 122.68756096062621,
+      "gap": 0.010387563110379257
+     },
+     "flat rings, third street through": {
+      "commute": 98.50014569422278,
+      "access": 101.25228964506017,
+      "gap": 0.00743466231989635
+     }
+    }
+   },
+   "centres": 4
+  },
+  {
+   "seed": 112,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 93.3867191615886,
+      "access": 101.5711027574115,
+      "gap": 0.0009888535853156254
+     },
+     "four-way woodpile, lights": {
+      "commute": 64.63443012760249,
+      "access": 67.4878026684969,
+      "gap": 0.0009239225828468694
+     },
+     "crown roundabouts": {
+      "commute": 68.3873741428087,
+      "access": 71.53355773701387,
+      "gap": 0.0008764867256855427
+     },
+     "flat rings, third street through": {
+      "commute": 59.436707573639104,
+      "access": 60.96231489378105,
+      "gap": 0.0008899065902559486
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 105.58383942311488,
+      "access": 116.67457993396559,
+      "gap": 0.001900509602341307
+     },
+     "four-way woodpile, lights": {
+      "commute": 91.77918511996722,
+      "access": 98.5984155036844,
+      "gap": 0.008500946564189033
+     },
+     "crown roundabouts": {
+      "commute": 89.16680923475568,
+      "access": 94.91536695664306,
+      "gap": 0.0033846322519924346
+     },
+     "flat rings, third street through": {
+      "commute": 80.43964807462699,
+      "access": 83.86112590926513,
+      "gap": 0.002966181051201008
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 113,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 94.40757734006857,
+      "access": 102.40629012121876,
+      "gap": 0.0009343270073223892
+     },
+     "four-way woodpile, lights": {
+      "commute": 64.71603475627407,
+      "access": 67.57382563191908,
+      "gap": 0.0009615930959722613
+     },
+     "crown roundabouts": {
+      "commute": 69.00266538310116,
+      "access": 72.10572936602932,
+      "gap": 0.0009211875784246425
+     },
+     "flat rings, third street through": {
+      "commute": 59.73493800591968,
+      "access": 61.219224932416765,
+      "gap": 0.0008993612819141453
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 108.94407141278488,
+      "access": 119.78395563067541,
+      "gap": 0.0032070083908130164
+     },
+     "four-way woodpile, lights": {
+      "commute": 86.47629816604284,
+      "access": 92.6695989742116,
+      "gap": 0.00534229502685867
+     },
+     "crown roundabouts": {
+      "commute": 92.5598154391626,
+      "access": 98.21028728274375,
+      "gap": 0.004529904080814664
+     },
+     "flat rings, third street through": {
+      "commute": 83.4297813349363,
+      "access": 86.8039652982935,
+      "gap": 0.003563718714325716
+     }
+    }
+   },
+   "centres": 3
+  },
+  {
+   "seed": 114,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 97.64278980991912,
+      "access": 105.02721459740705,
+      "gap": 0.0009643752508834239
+     },
+     "four-way woodpile, lights": {
+      "commute": 67.57044524736475,
+      "access": 70.14609874941567,
+      "gap": 0.0009115994625920996
+     },
+     "crown roundabouts": {
+      "commute": 71.02524183280856,
+      "access": 73.96554516364537,
+      "gap": 0.000929013164253954
+     },
+     "flat rings, third street through": {
+      "commute": 61.29276660310588,
+      "access": 62.70245257260194,
+      "gap": 0.0009731158837241708
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 120.60502641299378,
+      "access": 129.97478174606795,
+      "gap": 0.006629391976014004
+     },
+     "four-way woodpile, lights": {
+      "commute": 143.558936903653,
+      "access": 143.31310269555837,
+      "gap": 0.021618703615727534
+     },
+     "crown roundabouts": {
+      "commute": 103.59609803439137,
+      "access": 108.46990165775418,
+      "gap": 0.007090049528744037
+     },
+     "flat rings, third street through": {
+      "commute": 92.49571390174225,
+      "access": 95.4427510479306,
+      "gap": 0.005914920560745982
+     }
+    }
+   },
+   "centres": 2
+  },
+  {
+   "seed": 115,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 97.75308342713217,
+      "access": 105.04147248322305,
+      "gap": 0.0009607671849836346
+     },
+     "four-way woodpile, lights": {
+      "commute": 67.62398346072221,
+      "access": 70.18457882643071,
+      "gap": 0.0009193183646353926
+     },
+     "crown roundabouts": {
+      "commute": 70.24903045546067,
+      "access": 73.30830224751517,
+      "gap": 0.0009047682066638582
+     },
+     "flat rings, third street through": {
+      "commute": 61.07421578014449,
+      "access": 62.514646302584275,
+      "gap": 0.000937724688356065
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 124.09103853106139,
+      "access": 133.55952988712306,
+      "gap": 0.008272622003172234
+     },
+     "four-way woodpile, lights": {
+      "commute": 157.28361606988008,
+      "access": 149.33872486230715,
+      "gap": 0.02564026965628509
+     },
+     "crown roundabouts": {
+      "commute": 98.94835649558749,
+      "access": 104.26168607797678,
+      "gap": 0.006319375208389553
+     },
+     "flat rings, third street through": {
+      "commute": 91.22452628442004,
+      "access": 94.53811125977275,
+      "gap": 0.0054355937198627665
+     }
+    }
+   },
+   "centres": 2
+  },
+  {
+   "seed": 116,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 97.2027695530408,
+      "access": 104.9599262037695,
+      "gap": 0.0009475181377857638
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.93799992324898,
+      "access": 69.6512747328875,
+      "gap": 0.0008635106809693969
+     },
+     "crown roundabouts": {
+      "commute": 70.64105872430126,
+      "access": 73.68945361265668,
+      "gap": 0.0008877031968462388
+     },
+     "flat rings, third street through": {
+      "commute": 60.961730985453826,
+      "access": 62.43678575579394,
+      "gap": 0.0009280821878927186
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 116.49034884501766,
+      "access": 126.76277824847594,
+      "gap": 0.005566837207093769
+     },
+     "four-way woodpile, lights": {
+      "commute": 127.04235831216423,
+      "access": 129.6069126548049,
+      "gap": 0.02072127305522185
+     },
+     "crown roundabouts": {
+      "commute": 99.7871094832838,
+      "access": 105.03163978694387,
+      "gap": 0.005919900580248401
+     },
+     "flat rings, third street through": {
+      "commute": 87.29215367375248,
+      "access": 90.67004616897475,
+      "gap": 0.0047179025247859625
+     }
+    }
+   },
+   "centres": 4
+  },
+  {
+   "seed": 117,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 98.42010139378066,
+      "access": 105.8106860279571,
+      "gap": 0.0009739989802887711
+     },
+     "four-way woodpile, lights": {
+      "commute": 67.99203491130724,
+      "access": 70.56649723335273,
+      "gap": 0.0008964612826498694
+     },
+     "crown roundabouts": {
+      "commute": 71.37713386406513,
+      "access": 74.18878610615971,
+      "gap": 0.000898488083040041
+     },
+     "flat rings, third street through": {
+      "commute": 61.570239441392005,
+      "access": 62.955005916945574,
+      "gap": 0.0009455945766346249
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 118.76521178115227,
+      "access": 128.47962490824744,
+      "gap": 0.00537544849674748
+     },
+     "four-way woodpile, lights": {
+      "commute": 138.72487998759726,
+      "access": 140.63637606851015,
+      "gap": 0.02191316661360884
+     },
+     "crown roundabouts": {
+      "commute": 101.58689418644863,
+      "access": 106.555703139874,
+      "gap": 0.0057494869161544655
+     },
+     "flat rings, third street through": {
+      "commute": 90.78578655540424,
+      "access": 93.82187185146756,
+      "gap": 0.0055152336344036785
+     }
+    }
+   },
+   "centres": 2
+  },
+  {
+   "seed": 118,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 101.07039980226713,
+      "access": 107.43475564300378,
+      "gap": 0.0009857696905034167
+     },
+     "four-way woodpile, lights": {
+      "commute": 69.10098845824633,
+      "access": 71.35216180557728,
+      "gap": 0.00096755332253066
+     },
+     "crown roundabouts": {
+      "commute": 73.15866278373528,
+      "access": 75.58367422326498,
+      "gap": 0.0008941622527367838
+     },
+     "flat rings, third street through": {
+      "commute": 62.42848057530554,
+      "access": 63.67543644292577,
+      "gap": 0.0008706470998124714
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 149.17068259013013,
+      "access": 153.3891815250372,
+      "gap": 0.015432715706149642
+     },
+     "four-way woodpile, lights": {
+      "commute": 199.04012492746824,
+      "access": 172.40192737546295,
+      "gap": 0.028689282686439062
+     },
+     "crown roundabouts": {
+      "commute": 172.2637001818617,
+      "access": 159.81539106728783,
+      "gap": 0.023563014654383048
+     },
+     "flat rings, third street through": {
+      "commute": 128.5191563078954,
+      "access": 126.82119442768254,
+      "gap": 0.014128587129213598
+     }
+    }
+   },
+   "centres": 1
+  },
+  {
+   "seed": 119,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 96.31216815071541,
+      "access": 104.54621560548469,
+      "gap": 0.0009350867807639922
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.65657939156846,
+      "access": 69.52299093400612,
+      "gap": 0.0008734686080592483
+     },
+     "crown roundabouts": {
+      "commute": 70.31236649638713,
+      "access": 73.45948726816488,
+      "gap": 0.0009335081548707323
+     },
+     "flat rings, third street through": {
+      "commute": 60.60219200390523,
+      "access": 62.11496959165163,
+      "gap": 0.0009256474323916926
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 111.19759634168699,
+      "access": 122.26092884702058,
+      "gap": 0.0032726334742365663
+     },
+     "four-way woodpile, lights": {
+      "commute": 109.5584333212582,
+      "access": 115.31790077891937,
+      "gap": 0.015293640530225344
+     },
+     "crown roundabouts": {
+      "commute": 93.40926078234382,
+      "access": 98.99870406916276,
+      "gap": 0.0040071414976515845
+     },
+     "flat rings, third street through": {
+      "commute": 84.05507612155655,
+      "access": 87.47038633365413,
+      "gap": 0.0037000189280038454
+     }
+    }
+   },
+   "centres": 4
+  },
+  {
+   "seed": 120,
+   "runs": {
+    "1": {
+     "six-way, lights": {
+      "commute": 99.18653608102197,
+      "access": 106.03375440858781,
+      "gap": 0.0009737507585191257
+     },
+     "four-way woodpile, lights": {
+      "commute": 66.68224465838638,
+      "access": 69.25404491660736,
+      "gap": 0.0008904328848343881
+     },
+     "crown roundabouts": {
+      "commute": 71.67045549603195,
+      "access": 74.37408177433272,
+      "gap": 0.0009588438077834104
+     },
+     "flat rings, third street through": {
+      "commute": 61.71997810031301,
+      "access": 63.05550993402993,
+      "gap": 0.0008103693760359076
+     }
+    },
+    "5": {
+     "six-way, lights": {
+      "commute": 140.29293610602585,
+      "access": 147.56053292085798,
+      "gap": 0.014056033783289231
+     },
+     "four-way woodpile, lights": {
+      "commute": 104.16788594044172,
+      "access": 110.24728861339973,
+      "gap": 0.011646148968977695
+     },
+     "crown roundabouts": {
+      "commute": 145.41761436537607,
+      "access": 145.3627071924086,
+      "gap": 0.017224512268222598
+     },
+     "flat rings, third street through": {
+      "commute": 108.05058776562677,
+      "access": 110.38005147632042,
+      "gap": 0.009531118057529892
+     }
+    }
+   },
+   "centres": 4
+  }
+ ]
+}

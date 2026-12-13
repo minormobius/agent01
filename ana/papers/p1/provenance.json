@@ -39,6 +39,18 @@
    "started": "2026-12-13T19:48:37.505Z",
    "finished": "2026-12-13T20:00:19.336Z",
    "records": 9
+  },
+  {
+   "file": "data/runs/robust.json",
+   "bytes": 152680,
+   "sha256": "2956a65cf5eead59395094a21c6e0070d074fbc2ee1b43ccdb06f5a4d928c621",
+   "madeBy": "node ana/dice/tools/robust.mjs 5 120 4",
+   "commit": "346b371f18895e2de82333063c596e9fd680d4c3",
+   "dirty": false,
+   "node": "v22.23.5",
+   "started": "2026-12-13T20:00:19.414Z",
+   "finished": "2026-12-13T20:17:01.509Z",
+   "records": 120
   }
  ]
 }
