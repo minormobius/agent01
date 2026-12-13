@@ -11,6 +11,8 @@
 
 /lexicons/*
   Access-Control-Allow-Origin: *
+
+/lexicons/*.json
   Content-Type: application/json; charset=utf-8
 
 /*.md

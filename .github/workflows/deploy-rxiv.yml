@@ -66,6 +66,8 @@ jobs:
               # readers without JavaScript: the crawler files are real, and a paper page carries its text
               curl -fsS https://rxiv.mino.mobi/llms.txt | grep -q '^# rxiv' || { echo "✗ llms.txt is not served"; exit 1; }
               curl -fsS https://rxiv.mino.mobi/robots.txt | grep -q '^Sitemap:' || { echo "✗ robots.txt is not served"; exit 1; }
+              curl -fsSI https://rxiv.mino.mobi/lexicons/ | grep -qi 'content-type: text/html' || { echo "✗ the lexicons page is not served as HTML"; exit 1; }
+              curl -fsSI https://rxiv.mino.mobi/lexicons/com.minomobi.rxiv.review.json | grep -qi 'content-type: application/json' || { echo "✗ the lexicon files are not served as JSON"; exit 1; }
               curl -fsS https://rxiv.mino.mobi/minomobi.com/charge-law-4d/ | grep -q 'citation_title' || { echo "✗ the static paper pages are not served"; exit 1; }
               curl -fsSI https://rxiv.mino.mobi/minomobi.com/charge-law-4d/v1/rxiv.pdf | grep -qi 'content-type: application/pdf' || { echo "✗ the papers' PDFs are not served"; exit 1; }
               curl -fsS https://rxiv.mino.mobi/minomobi.com/charge-law-4d/v1/rxiv.pdf | grep -aq 'Typst' || { echo "✗ charge-law's PDF is not the Typst one"; exit 1; }
