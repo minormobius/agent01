@@ -242,11 +242,22 @@ One static site: no build, no worker script, no bindings (worker `ana`, assets o
   (README, *What sets capacity*). Theory in `drive/VEHICLE.md` §9; sizes and the plan for four-way, Kelvin and
   Voronoi cities in [`dice/SCALE.md`](dice/SCALE.md). See [`dice/README.md`](dice/README.md).
 - **PAPERS at `/papers/p1/draft/paper`**: paper 1, *Streets as tubes*, DICE's results as an article (linked from the
-  landing's Papers card). `text/paper.md` holds `{{tokens}}`; `build.mjs` fills them from `data/*.json` (the capacity,
-  retrofit and accel runs; tables recorded from the README's runs) into `draft/paper.md` and draws `figures/2.svg`
+  landing's Papers card). `text/paper.md` holds `{{tokens}}`; `build.mjs` fills them from `data/` (each table's raw
+  run in `data/runs/`, the model constants in `recorded.json`) into `draft/paper.md` and draws `figures/2.svg`
   (`--check` to verify); `page.mjs` renders `draft/paper.html` (pandoc + citeproc on `references.json`; entries whose
   status is not read/index are flagged); `pdf.cjs` prints `draft/paper.pdf` and `og.png`. How each reference was
   checked: `REFERENCES.md`. Figure 2 is a DICE capture. Change a number in the data, never in the draft.
+  **Runs and the ledger**: every table is made from a raw run in `data/runs/<name>.json` (`rerun.mjs [name…|--list]`
+  runs DICE's tools with `OUT` set; `dice/tools/record.mjs` stamps tool, argv, env, commit and clean-tree flag at load;
+  a run from a dirty `dice/js` or `dice/tools` fails the ledger, so never edit those while runs are going). `runs.mjs`
+  formats each table and states the claims the text makes of it; `build.mjs` also writes `provenance.json` (every data
+  file's sha256) and computes the derived numbers (lane capacity, Webster's low-flow match, the core shares).
+  `test/paper.selftest.mjs` is the ledger: draft current, runs clean, constants equal the engine's, every claim holding.
+  When a claim fails, fix the sentence to what the run shows, not the threshold. ACCEL=1 (every design crossing by the
+  pull-away rule) is the paper's setting; the a0 twins are the original kinematics, reported in the captions.
+  **Mirror**: `dice/mirror/build.mjs [out] [--check]` stages DICE and the paper as a standalone MIT repo and checks it
+  alone; `.github/workflows/mirror-dice-tangled.yml` pushes it to tangled as `morphyxmino.bsky.social/dice` once that
+  repo exists (until then it stages, tests and skips).
   **Junction maps** (figures 1, 3–7): `live/scenes.js` builds each panel from DICE's engine (tube walls from street
   frames, lanes from `linkPoint`, movements from `conflictTable`; FIGURES lists panels); `live/bake.mjs [--check]` writes
   `live/data/<id>.json`; `live/index.html` + `view.js` draw one (`?s=<id>`, `&embed`, `&still`), depth-sorted lines on a
@@ -288,6 +299,7 @@ node ana/maptools/test/maptools.selftest.mjs        # <1 s: projection = matrix 
 node ana/dice/test/dice.selftest.mjs                # ~2 min: cross-sections, round tubes, the free plan, IDM vs its equilibrium, Webster, no clashes, connected plans, the two fronts, four-way junctions (the woodpile forced, by brute force on a torus; half the wait; pass-through), net.js = dice.js exactly on the grid, curve junctions within noise, phases by colouring, roundabouts (the crown's geometry, connected, gap acceptance vs Cowan M3, safe), the fast model (Braess, gravity margins, equilibrium, signal delay vs the micro simulation, same land under every design), patterns (Kelvin, diamond and Voronoi exact; networks connected and safe), roundabouts in any pattern (on the sphere, closed, no kink; ring cities connected, giving way, safe), a highway layer (adding none changes nothing, no lines meet, merge-only ramps, routes go up), bridges (none changes nothing, pairs of two, same road, connected)
 node ana/wing4/test/planform.selftest.mjs           # ~5 s: the edge formula, Lamb's disc from below, the √ jump, ellipses vs E(k), the tabulated square, the data file
 node ana/moonlet/test/moonlet.selftest.mjs           # ~10 s: normal force vs Newton, energy over a hill, crest launches, the friction circle, pedalling vs the force balance, Tsiolkovsky, orbits vs Kepler, the forecast, landings, SAS, the slalom ridden, linking numbers
+node ana/papers/p1/test/paper.selftest.mjs           # ~5 s: paper 1's ledger: draft and junction maps current, runs clean and hashed, constants the engine's, every claim the text makes of a result holding
 ```
 
 Preflight finds every `*.selftest.mjs` and runs the ones under changed directories.
