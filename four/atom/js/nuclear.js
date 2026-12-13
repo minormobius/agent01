@@ -141,7 +141,7 @@ function inv(M, n) { const A = M.map((r, i) => [...r, ...Array.from({ length: n 
 /* counts: [p↑, p↓, n↑, n↓], each ≤ d + 1 (the s orbital, then p along axes 1…); V a pair potential (V.v(r, s)); like:
    "serber" (the force acts in even waves only, Serber's: so nucleons of one species meet only through the Coulomb force,
    and unlike ones through V (1 + P)/2), "zero" (like ones as Serber's, unlike ones in every wave) or "same" (all in every wave) */
-export function fixedNode({ d, counts, V, s = 1, like = "zero", coulomb = true, tau = 1e-4, walkers = 800, steps = 20000, equil = 4000, seed = 1, omega = 0.5, omegaLike = 0.3, trace = null, three = null }) {
+export function fixedNode({ d, counts, V, s = 1, like = "zero", coulomb = true, tau = 1e-4, walkers = 800, steps = 20000, equil = 4000, seed = 1, omega = 0.5, omegaLike = 0.3, trace = null, three = null, observe = null }) {
   const S = new Uint32Array([seed * 2654435761 >>> 0, 0x9e3779b9, 0x243f6a88, 0xb7e15162 ^ seed]); const rotl = (x, k) => (x << k) | (x >>> (32 - k));
   const n32 = () => { const r = Math.imul(rotl(Math.imul(S[1], 5), 7), 9) >>> 0, t = S[1] << 9; S[2] ^= S[0]; S[3] ^= S[1]; S[1] ^= S[2]; S[0] ^= S[3]; S[2] ^= t; S[3] = rotl(S[3], 11); return r; };
   for (let i = 0; i < 20; i++) n32(); const rnd = () => (n32() + 0.5) / 4294967296; let spare = null;
@@ -180,23 +180,24 @@ export function fixedNode({ d, counts, V, s = 1, like = "zero", coulomb = true, 
   // held within a few spreads of the running mean
   const drift = (F) => { const out = new Float64Array(n); for (let i = 0; i < A; i++) { let v2 = 0; for (let a = 0; a < d; a++) v2 += (F[i * d + a] / 2) ** 2; const f = v2 > 0 ? (-1 + Math.sqrt(1 + 2 * D * tau * v2)) / (D * tau * v2) : 1; for (let a = 0; a < d; a++) out[i * d + a] = f * D * tau * F[i * d + a]; } return out; };
   const e0 = W.map((w) => w.E).sort((a, b) => a - b), med = e0[e0.length >> 1], iqr = e0[Math.floor(e0.length * 0.75)] - e0[Math.floor(e0.length * 0.25)], ecut = Math.max(30, 5 * iqr);
-  let ET = med, Erun = ET; const Rs = []; const Es = []; const xn = new Float64Array(n), Fn = new Float64Array(n); let acc = 0, tot = 0;
+  let ET = med, Erun = ET; const Rs = []; const Es = [], Os = []; /* Os: observe(x)'s weighted mean per step (a mixed estimate) */ const xn = new Float64Array(n), Fn = new Float64Array(n); let acc = 0, tot = 0;
   for (let st = 0; st < steps; st++) {
-    const next = []; let sE = 0, sW = 0, sR = 0;
+    const next = []; let sE = 0, sW = 0, sR = 0, sO = 0;
     for (const w of W) {
       const dr = drift(w.F); for (let k = 0; k < n; k++) xn[k] = w.x[k] + dr[k] + Math.sqrt(2 * D * tau) * gauss();
       const L = local(xn, Fn); tot++; let x = w.x, F = w.F, E1 = w.E, lp = w.lp;
       if (L && L.sgn === w.sgn) { const dn = drift(Fn); let lg = 0; for (let k = 0; k < n; k++) { const f = w.x[k] - xn[k] - dn[k], b = xn[k] - w.x[k] - dr[k]; lg += (b * b - f * f) / (4 * D * tau); } if (rnd() < Math.exp(2 * (L.lp - w.lp) + lg)) { acc++; x = Float64Array.from(xn); F = Float64Array.from(Fn); E1 = L.E; lp = L.lp; } }
       const cap = (e) => Math.max(Erun - ecut, Math.min(Erun + ecut, e)), wt = Math.exp(-tau * (0.5 * (cap(w.E) + cap(E1)) - ET)), m = Math.min(Math.floor(wt + rnd()), 3);
       for (let k = 0; k < m; k++) next.push({ x: k ? Float64Array.from(x) : x, F: k ? Float64Array.from(F) : F, E: E1, sgn: w.sgn, lp });
-      sE += wt * E1; sW += wt; { let r2 = 0; for (let a = 0; a < d; a++) { let c = 0; for (let i = 0; i < A; i++) c += x[i * d + a]; c /= A; for (let i = 0; i < A; i++) r2 += (x[i * d + a] - c) ** 2; } sR += (wt * r2) / A; }
+      sE += wt * E1; sW += wt; if (observe) sO += wt * observe(x); { let r2 = 0; for (let a = 0; a < d; a++) { let c = 0; for (let i = 0; i < A; i++) c += x[i * d + a]; c /= A; for (let i = 0; i < A; i++) r2 += (x[i * d + a] - c) ** 2; } sR += (wt * r2) / A; }
     }
     W = next; const Em = sE / sW; if (st < equil) { Erun = Em; ET = Em - Math.log(W.length / walkers) / (20 * tau); } else { Erun += (Em - Erun) / Math.min(st - equil + 1, 2000); ET = Erun - Math.log(W.length / walkers) / (200 * tau); } // equilibrating: follow the energy closely
     if (trace) trace(st, W.length, Em, ET); if (!W.length) break;
-    if (st >= equil) { Es.push(Em); Rs.push(sR / sW); }
+    if (st >= equil) { Es.push(Em); Rs.push(sR / sW); if (observe) Os.push(sO / sW); }
   }
   const B = Math.max(1, Math.min(Math.round(0.2 / tau), Math.floor(Es.length / 10))), nb = Math.floor(Es.length / B), bm = Array.from({ length: nb }, (_, i) => Es.slice(i * B, (i + 1) * B).reduce((a, b) => a + b, 0) / B), mean = bm.reduce((a, b) => a + b, 0) / nb, err = Math.sqrt(bm.reduce((a, b) => a + (b - mean) ** 2, 0) / (nb * (nb - 1)));
-  return { E: mean, err, acc: acc / tot, A, r2: Rs.reduce((a, b) => a + b, 0) / (Rs.length || 1) }; // r2: the mixed estimate of a nucleon's mean-square distance from the centre of mass
+  const blk = (v) => { const m = Array.from({ length: nb }, (_, i) => v.slice(i * B, (i + 1) * B).reduce((a, b) => a + b, 0) / B), mu = m.reduce((a, b) => a + b, 0) / nb; return { mean: mu, err: Math.sqrt(m.reduce((a, b) => a + (b - mu) ** 2, 0) / (nb * Math.max(1, nb - 1))) }; };
+  return { E: mean, err, acc: acc / tot, A, r2: Rs.reduce((a, b) => a + b, 0) / (Rs.length || 1), ...(observe ? { obs: blk(Os) } : {}) }; // r2: the mixed estimate of a nucleon's mean-square distance from the centre of mass
 }
 
 /* ———— nuclear matter (Brueckner–Hartree–Fock) ———— */

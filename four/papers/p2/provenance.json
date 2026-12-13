@@ -689,6 +689,23 @@
      "tol": 0
     }
    ]
+  },
+  {
+   "id": "he3audit",
+   "date": "2026-12-13",
+   "title": "Helium-3's gap computed, not scaled (before the rerun of sections 3–5)",
+   "replaced": "nuc4.mjs's helium-3 below 1-3 by ours' 0.764 MeV × the 4D nucleus's size against ours (helium-4's rms radii)",
+   "by": "the protons' Coulomb energy in helium-3 from the book's own mass-3 Monte Carlo in each world (fusion/tools/he3gap4.mjs: nuclear.js fixedNode, Minnesota × s, the he4 command's settings), ours as the check and the reference",
+   "runs": [],
+   "rule": "Fixed 2026-12-13, committed before any run. (1) E_C is the extrapolated estimate 2·mixed − trial, two seeds a world; σ the larger of the combined Monte Carlo error and half the seeds' difference, carried into the gap. (2) The adopted gap is the ratio convention, 0.764 × E_C,4/E_C,3; the additive one, 0.764 − E_C,3 + E_C,4, is the check. (3) At a strength, helium-3 captures if both conventions put the gap above m_n − m_H = 0.782 MeV by more than 2σ, is stable if both put it below by more than 2σ, and is undecided otherwise; an estimate whose mixed and trial values differ by more than the gap's margin to 0.782 is undecided too. (4) Captures at every strength: the network keeps the capture with B(2-3) set from the computed gap, and the rerun of sections 3–5 goes ahead. Stable at every strength: helium-3's capture is taken out (the other captures stay), figure 1 goes back to its helium-3 points, and the rerun covers only the other captures. Undecided anywhere: both networks are carried as a band there and nothing is rerun until the PI decides.",
+   "moved": [],
+   "held": [
+    {
+     "claim": "helium-3's gap to 1-3 in 4D, computed (he3gap4.json)",
+     "value": "pending: runs under way",
+     "pending": true
+    }
+   ]
   }
  ]
 }
