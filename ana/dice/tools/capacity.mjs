@@ -1,5 +1,5 @@
 // Capacity, and what sets it. For each design × bridge fraction × seed: the most demand the city sustains (bisection
-// on the load, each test a micro simulation with trips from land and the steady test of tools/patterns.mjs), and, on
+// on the load, each test a micro simulation with trips from land and the steady test of tools/steady.mjs), and, on
 // the routes cars take, the distance between conflict points (junctions of three or more streets; a bridge's bends
 // are not), the route length and its detour over the straight line. The question (README, *What sets capacity*):
 // does capacity follow the storage between conflict points, whatever the pattern?
@@ -14,6 +14,7 @@ import { gridNetwork } from '../js/grid.js';
 import { useLand } from '../js/landtrips.js';
 import { rng } from '../js/dice.js';
 import { save, accel } from './record.mjs';
+import { steadyRun } from './steady.mjs';
 
 const [K = 4, MINS = 10, W = 4, SEEDS = 3] = process.argv.slice(2, 6).map(Number), B = 60, n = 4, Wd = 3 * n, P = B + Wd, S = K * P + Wd, PEAK = 180 * K ** 3;
 /** A design's ground: 'flat' and 'flat@k' are our world's grid (k a side, default K); the rest fill a cube K a side. */
@@ -50,19 +51,10 @@ function routes(net, land, seed) {
   }
   return { perConflict: dist / segs, route: dist / trips, detour: dist / straight, conflicts: conflicts / trips };
 }
-/** Does the city sustain this load? Steady over the last 4 minutes; given up early once it is plainly locking. */
+/** Does the city sustain this load? The steady test of tools/steady.mjs (the slope of the cars on the road). */
 function sustains(net, land, load, seed, peak = PEAK) {
-  const demand = load * peak, C = N.makeSim(net, { mode: 'signals', seed: 5 + seed, fill: 0.5 }); useLand(C, land); C.demand = demand;
-  const act = []; let t4 = 0, trips4 = 0, t2 = 0, trips2 = 0;
-  for (let m = 1; m <= MINS; m++) {
-    for (let i = 0; i < 300; i++) N.step(C, 0.2);
-    act.push(C.active.size);
-    if (m === 2) { t2 = C.t; trips2 = C.stats.trips; }
-    if (m === 6 && ((C.stats.trips - trips2) / (C.t - t2)) * 3600 < 0.5 * demand) return false;
-    if (m === MINS - 4) { trips4 = C.stats.trips; t4 = C.t; }
-  }
-  const done = ((C.stats.trips - trips4) / (C.t - t4)) * 3600, grow = (act[act.length - 1] - act[act.length - 5]) / 4;
-  return done > 0.9 * demand && grow < 0.02 * act[act.length - 1] + 0.1 * demand / 60;
+  const C = N.makeSim(net, { mode: 'signals', seed: 5 + seed, fill: 0.5 }); useLand(C, land); C.demand = load * peak;
+  return steadyRun(C, MINS).ok;
 }
 function run(cfg) {
   const g = ground(cfg.d), land = A.sampleLand(rng(cfg.seed), [Array(g.dim).fill(0), Array(g.dim).fill(sideOf(cfg.d))], 1.5 * P), built = city(cfg);

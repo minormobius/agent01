@@ -25,9 +25,9 @@ export const RUNS_LIST = [
   ...both('patterns', T('patterns'), [4, 12, 4], {}, 'Table 5: patterns on one road budget, micro and fast model'),
   ...both('layers', T('layers'), [4, 12, 4], { BUDGET: '1', SPACINGS: '0,150,100', LOADS: '1' }, 'Table 6: a highway layer out of the same road'),
   // Section 8, made again like for like (ACCEL=1), with more seeds, a lower floor to the search, and our world's grid
-  { name: 'capacity', tool: T('capacity'), argv: [4, 10, 4, 8], env: { ACCEL: '1', DESIGNS: 'cube|diamond|kelvin|flat|flat@8', EVEN: '1', LO: '0.1' }, about: 'Table 7: capacity, 8 seeds, every design with the same crossing kinematics, flat grids beside' },
-  { name: 'capacity-k3', tool: T('capacity'), argv: [3, 10, 4, 3], env: { ACCEL: '1', DESIGNS: 'cube|diamond|kelvin|flat', FRACTIONS: '0,0.5', LO: '0.1' }, about: 'Section 8.1 at 3 a side: does the order hold at another size' },
-  { name: 'capacity-k5', tool: T('capacity'), argv: [5, 10, 4, 3], env: { ACCEL: '1', DESIGNS: 'cube|diamond|kelvin|flat', FRACTIONS: '0,0.5', LO: '0.1' }, about: 'Section 8.1 at 5 a side' },
+  { name: 'capacity', tool: T('capacity'), argv: [4, 10, 4, 8], env: { ACCEL: '1', DESIGNS: 'cube|diamond|kelvin|flat@8', EVEN: '1', LO: '0.1' }, about: 'Table 7: capacity, 8 seeds, every design with the same crossing kinematics, the cube's 64 blocks laid flat (flat@8) beside' },
+  { name: 'capacity-k3', tool: T('capacity'), argv: [3, 10, 4, 3], env: { ACCEL: '1', DESIGNS: 'cube|diamond|kelvin', FRACTIONS: '0,0.5', LO: '0.1' }, about: 'Section 8.1 at 3 a side: does the order hold at another size' },
+  { name: 'capacity-k5', tool: T('capacity'), argv: [5, 10, 4, 3], env: { ACCEL: '1', DESIGNS: 'cube|diamond|kelvin', FRACTIONS: '0,0.5', LO: '0.1' }, about: 'Section 8.1 at 5 a side' },
   ...both('retrofit', T('retrofit'), [4, 10, 4, 4], {}, 'Table 8: retrofit by need against random, 4 seeds (a1: roundabouts judged without their pull-away rule as an advantage)'),
 ];
 

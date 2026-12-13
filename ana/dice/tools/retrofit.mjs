@@ -13,6 +13,7 @@ import * as T from '../js/patterns.js';
 import { useLand } from '../js/landtrips.js';
 import { rng } from '../js/dice.js';
 import { save, accel } from './record.mjs';
+import { steadyRun } from './steady.mjs';
 
 const [K = 4, MINS = 10, W = 4, SEEDS = 2] = process.argv.slice(2, 6).map(Number), B = 60, n = 4, Wd = 3 * n, P = B + Wd, S = K * P + Wd, PEAK = 180 * K ** 3;
 const DESIGNS = (process.env.DESIGNS || 'cube|diamond').split('|'), KINDS = (process.env.KINDS || 'bridge|ring').split('|');
@@ -32,19 +33,11 @@ function maker(d) {
 const build = (make, kind, sites) => accel(kind === 'accel' ? Object.assign(T.patternNetwork(make(), { n }), { accelerate: true }) : T.patternNetwork(make(), kind === 'bridge' ? { n, bridges: sites.length ? { sites } : null } : { n, ringSites: sites }));
 const sim = (net, land, seed, demand) => { const C = N.makeSim(net, { mode: 'signals', seed: 5 + seed, fill: 0.5 }); useLand(C, land); if (demand) C.demand = demand; return C; };
 
-/** Steady over the last 4 minutes; given up at minute 6 once plainly locking (as tools/capacity.mjs). */
+/** Steady over the last 4 minutes (tools/steady.mjs: the slope of the cars on the road; given up at minute 6). */
 function sustains(net, land, load, seed) {
-  const demand = load * PEAK, C = sim(net, land, seed, demand), act = []; let t4 = 0, trips4 = 0, t2 = 0, trips2 = 0;
-  for (let m = 1; m <= MINS; m++) {
-    for (let i = 0; i < 300; i++) N.step(C, 0.2);
-    act.push(C.active.size);
-    if (m === 2) { t2 = C.t; trips2 = C.stats.trips; }
-    if (m === 6 && ((C.stats.trips - trips2) / (C.t - t2)) * 3600 < 0.5 * demand) { if (process.env.RF_DEBUG) console.error("test", load.toFixed(2), "early", act.join(",")); return false; }
-    if (m === MINS - 4) { trips4 = C.stats.trips; t4 = C.t; }
-  }
-  const done = ((C.stats.trips - trips4) / (C.t - t4)) * 3600, grow = (act[act.length - 1] - act[act.length - 5]) / 4;
-  if (process.env.RF_DEBUG) console.error("test", load.toFixed(2), done.toFixed(0), (0.9 * demand).toFixed(0), grow, act.join(","));
-  return done > 0.9 * demand && grow < 0.02 * act[act.length - 1] + 0.1 * demand / 60;
+  const r = steadyRun(sim(net, land, seed, load * PEAK), MINS);
+  if (process.env.RF_DEBUG) console.error('test', load.toFixed(2), r.early ? 'early' : `slope ${r.slope.toFixed(1)} on ${r.mean.toFixed(0)}, ${r.begun} begun (${r.expected.toFixed(0)} expected)`, r.act.join(','));
+  return r.ok;
 }
 function capacity(net, land, seed, lo, hi, steps) {
   for (let s = 0; s < steps; s++) { const mid = Math.sqrt(lo * hi); if (sustains(net, land, mid, seed)) lo = mid; else hi = mid; }
