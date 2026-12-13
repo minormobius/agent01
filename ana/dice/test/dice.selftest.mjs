@@ -58,7 +58,9 @@ const ok = (c, msg) => { if (c) { passes++; console.log(`  ✓ ${msg}`); } else 
     }
     const q = passed / Lr / 200, eq = D.idmEquilibrium(gap).q; worst = Math.max(worst, Math.abs(q / eq - 1)); cap = Math.max(cap, eq * 3600);
   }
-  ok(worst < 0.01, `IDM (Treiber, Hennecke & Helbing): a ring road at gaps of 4–80 m carries its equilibrium flow to ${(worst * 100).toFixed(2)}%; a lane peaks near ${cap.toFixed(0)} cars an hour at 50 km/h`);
+  // a lane's capacity is the peak of the equilibrium flow over every gap (not the largest of the four tried above)
+  let peak = 0, at = 0; for (let g = 2; g <= 60; g += 0.01) { const q = D.idmEquilibrium(g).q * 3600; if (q > peak) { peak = q; at = g; } }
+  ok(worst < 0.01 && peak >= cap, `IDM (Treiber, Hennecke & Helbing): a ring road at gaps of 4–80 m carries its equilibrium flow to ${(worst * 100).toFixed(2)}%; a lane's equilibrium flow peaks at ${peak.toFixed(0)} cars an hour, at a gap of ${at.toFixed(1)} m and ${(D.idmEquilibrium(at).v * 3.6).toFixed(0)} km/h`);
 }
 // 5. signals: Webster's cycle formula, and waits at the line as his uniform delay with a few seconds' lost time
 {

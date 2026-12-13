@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { claims8, provenance } from '../build.mjs';
+import { claims8, provenance, constants, lanePeak } from '../build.mjs';
 import { fromRuns } from '../runs.mjs';
 
 const HERE = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -26,11 +26,16 @@ for (const r of P.files.filter((f) => f.file.startsWith('data/runs/'))) {
 const recorded = JSON.parse(readFileSync(join(HERE, 'provenance.json'), 'utf8'));
 check('provenance.json lists every data file with its hash', JSON.stringify(recorded.files) === JSON.stringify(P.files), `${P.files.length} files`);
 
-// 3. the claims
+// 3. the model constants the text quotes are the engine's; a lane's capacity is IDM's equilibrium peak
+for (const c of constants()) check(`constant ${c.k} as the engine has it`, c.same, `${c.recorded} recorded, ${c.engine} in the engine`);
+{ const lp = lanePeak(), D = await import('../../../dice/js/dice.js'); const near = [0.98, 1.02].map((f) => D.idmEquilibrium(lp.gap * f).q * 3600);
+  check('lane capacity is the equilibrium peak', near.every((q) => q < lp.q), `${lp.q.toFixed(0)} cars an hour at ${lp.gap.toFixed(1)} m`); }
+
+// 4. the claims
 const FR = fromRuns();
 for (const c of [...FR.claims, ...claims8()]) check(`${c.id}: ${c.text}`, c.holds, c.value);
 
-// 4. every table is made from a run
+// 5. every table is made from a run
 check('every table from its raw run', FR.missing.length === 0, FR.missing.join(', ') || `${Object.keys(FR.tables).length} tables`);
 
 console.log(`${fail ? '✗' : '✓'} papers/p1: ${pass} passed, ${fail} failed`);

@@ -21,7 +21,6 @@
   "gap_after": 1.0,
   "ring_tc": 4.4,
   "ring_tf": 2.7,
-  "lane_peak": 1635,
   "standing_2d": "0.9%",
   "standing_3d": "0.7%",
   "freeplan_before": "12.6%",

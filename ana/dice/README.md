@@ -96,7 +96,7 @@ widgets through `ana/maptools/`:
 
 ## Results (the selftest)
 
-- An IDM ring road carries its equilibrium flow to 0.00%. A lane peaks near 1,635 cars an hour at 50 km/h.
+- An IDM ring road carries its equilibrium flow to 0.00%. A lane's equilibrium flow peaks at 1,743 cars an hour, at a gap of 14.4 m and 33 km/h.
 - At low flow the wait at a signal is Webster's uniform delay to 3% (four seeds pooled). A third phase costs ×2.18
   against his ×2.27.
   The 3D city's lights wait longer simply because they have three phases.

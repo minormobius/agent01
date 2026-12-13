@@ -150,8 +150,8 @@ $$
 
 with $v_0$ = {{v.idm_v0}} m/s, T = {{v.idm_T}} s, $s_0$ = {{v.idm_s0}} m, a = {{v.idm_a}} m/s², b = {{v.idm_b}} m/s²,
 δ = {{v.idm_delta}} and cars {{v.idm_L}} m long; a turning car slows to {{v.turn_v}} m/s. Lane changes pass MOBIL's
-safety test [@kesting2007]. Started at equilibrium on a ring road at gaps of 4–80 m, the simulation carries the model's equilibrium flow to better than 0.01%, and a lane peaks near
-{{v.lane_peak}} cars an hour.
+safety test [@kesting2007]. Started at equilibrium on a ring road at gaps of 4–80 m, the simulation carries the model's equilibrium flow to better than 0.01%, and a lane's
+equilibrium flow peaks at {{lane.peak}} cars an hour, at a gap of {{lane.gap}} m and {{lane.v}} m/s ({{lane.kmh}} km/h).
 
 **Junctions.** A movement through a junction is a curve (a Hermite curve from the arriving lane to the leaving one),
 and the car sweeps a set of half-metre cubes along it. A junction is run by one of three rules:

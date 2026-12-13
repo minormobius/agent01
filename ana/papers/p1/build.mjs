@@ -14,6 +14,9 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { capacityFigure } from './figures/make.mjs';
 import { fromRuns } from './runs.mjs';
+import * as D from '../../dice/js/dice.js';
+import { GAP } from '../../dice/js/net.js';
+import { PITCH } from '../../dice/js/lanes.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), J = (f) => JSON.parse(readFileSync(join(HERE, 'data', f), 'utf8'));
 const RUN = (f) => (existsSync(join(HERE, 'data/runs', f)) ? JSON.parse(readFileSync(join(HERE, 'data/runs', f), 'utf8')) : null);
@@ -79,6 +82,8 @@ export function tokens() {
   // the tables: from the raw runs (runs.mjs)
   const FR = fromRuns(); Object.assign(t, FR.tokens);
   Object.assign(t, { 'cap.lo': x2(CAPMETA.lo), 'cap.hi': x2(CAPMETA.hi), 'cap.steps': String(CAPMETA.steps), 'cap.mins': String(CAPMETA.mins), 'cap.seeds': String(CAPMETA.seeds), 'cap.floor': x2(CAPFLOOR) });
+  // a lane's capacity: the peak of IDM's equilibrium flow (cars an hour), and the gap and speed it peaks at
+  const lp = lanePeak(); t['lane.peak'] = Math.round(lp.q).toLocaleString('en-US'); t['lane.gap'] = lp.gap.toFixed(1); t['lane.v'] = lp.v.toFixed(1); t['lane.kmh'] = (lp.v * 3.6).toFixed(0);
   t['ledger.n'] = String(FR.claims.length + claims8().length);   // the claims the ledger holds (its other checks are the build's)
   if (FR.missing.length) throw new Error(`no run for table ${FR.missing.join(', ')}: node ana/papers/p1/rerun.mjs`);
   for (const [k, r] of Object.entries(FR.tables)) t[`table:${k}`] = tableMd(r.head, r.rows);
@@ -103,6 +108,18 @@ export function tokens() {
 }
 export function fill(src, t = tokens()) {
   return src.replace(/\{\{([^}]+)\}\}/g, (m, k) => { if (!(k in t)) throw new Error(`no token ${k}`); return t[k]; });
+}
+/** The peak of IDM's equilibrium flow q(s) = v(s)/(s + L), by golden section over the gap s. */
+export function lanePeak() {
+  const q = (g) => D.idmEquilibrium(g).q; let a = 1, b = 120; const r = (Math.sqrt(5) - 1) / 2;
+  for (let i = 0; i < 80; i++) { const c = b - r * (b - a), d = a + r * (b - a); if (q(c) > q(d)) b = d; else a = c; }
+  const gap = (a + b) / 2; return { gap, v: D.idmEquilibrium(gap).v, q: q(gap) * 3600 };
+}
+/** The model constants the text quotes from recorded.json, against the engine's own. */
+export function constants() {
+  const V = REC.values, I = D.IDM;
+  const pairs = [['idm_v0', I.v0], ['idm_T', I.T], ['idm_s0', I.s0], ['idm_a', I.a], ['idm_b', I.b], ['idm_L', I.L], ['idm_delta', I.delta], ['turn_v', D.TURN_V], ['gap_tc', GAP.tc], ['gap_after', GAP.after], ['pitch_m', PITCH], ['tube_m', 4 * PITCH]];
+  return pairs.map(([k, v]) => ({ k, recorded: V[k], engine: v, same: V[k] === v }));
 }
 /** Section 8's claims, each as the text states it, held to the data by test/paper.selftest.mjs. */
 export function claims8() {
