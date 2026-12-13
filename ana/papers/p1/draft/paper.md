@@ -590,9 +590,13 @@ Every model here runs in a browser at [ana.mino.mobi](https://ana.mino.mobi):
 
 The simulation is `ana/dice/js/` (`net.js` the engine, `patterns.js` the patterns and bridges, `rings.js` the
 roundabouts, `layers.js` the highway, `assign.js` the fast model), checked by `ana/dice/test/dice.selftest.mjs`
-(16 checks, including that the general engine reproduces the grid engine to the last digit). Each result's command is in
-its table's source, `ana/papers/p1/data/`. The raw runs of section [8](#sec-8) are `capacity.json`, `retrofit.json` and
-`accel.json`; this paper's numbers are read from them by `ana/papers/p1/build.mjs`.
+(16 checks, including that the general engine reproduces the grid engine to the last digit). Every table is made from
+a raw run in `ana/papers/p1/data/runs/`: each file holds the tool, its arguments and settings, the commit it ran at and
+whether the tree was clean, and every record its table is computed from, with the table as the tool printed it beside
+it. `rerun.mjs` makes any of them again. `provenance.json` lists every data file with its SHA-256. `build.mjs` fills
+this paper's numbers from the data, and `test/paper.selftest.mjs` holds each claim the text makes about a result to
+that result (38 checks), so a claim that stops holding fails a test before it reaches a reader. The runs of
+section [8](#sec-8) are `capacity.json`, `retrofit.json` and `accel.json`, made before runs recorded their commit.
 
 ## Author contributions {#contributions}
 

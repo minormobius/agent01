@@ -70,6 +70,7 @@ export function tokens() {
   // tables
   // the tables: from the raw runs (runs.mjs)
   const FR = fromRuns(); Object.assign(t, FR.tokens);
+  t['ledger.n'] = String(FR.claims.length + claims8().length);   // the claims the ledger holds (its other checks are the build's)
   if (FR.missing.length) throw new Error(`no run for table ${FR.missing.join(', ')}: node ana/papers/p1/rerun.mjs`);
   for (const [k, r] of Object.entries(FR.tables)) t[`table:${k}`] = tableMd(r.head, r.rows);
   t['table:capacity'] = tableMd(['design', 'bridged', 'capacity', 'm per junction', 'junctions a trip', 'detour'],
