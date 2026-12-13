@@ -17,7 +17,7 @@ const T = (t) => `dice/tools/${t}.mjs`;   // relative to ana/ (the mirror's root
 /* name, tool, argv, env, about */
 const both = (name, tool, argv, env, about) => [0, 1].map((a) => ({ name: `${name}-a${a}`, tool, argv, env: { ...env, ACCEL: String(a) }, about }));
 export const RUNS_LIST = [
-  { name: 'fourway', tool: T('fourway'), argv: [3, 6, 9], env: {}, about: 'Table 1: six-way, woodpile, pass-through; 3 seeds of 20 min (dice.js engine; ~8 min)' },
+  { name: 'fourway', tool: T('fourway'), argv: [3, 6, 9], env: {}, about: 'Table 1: six-way, woodpile, pass-through and the flat grid; 3 seeds of 20 min (dice.js engine; ~12 min)' },
   { name: 'robust', tool: T('robust'), argv: [5, 120, 4], env: {}, about: 'Table 2: the fast model over 120 sampled cities (no crossing kinematics; ~30 min)' },
   ...both('microland', T('microland'), [4, 12, 4], {}, 'Table 3: micro simulation, trips from land, 4 a side, 12 min'),
   ...both('blocks60', T('microland'), [3, 12, 4, 60], { PER_BLOCK: '1', LOADS: '1,1.5' }, 'Table 4: 3 a side, 60 m blocks, the same demand'),
