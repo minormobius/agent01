@@ -159,7 +159,7 @@ and the car sweeps a set of half-metre cubes along it. A junction is run by one 
 - *Signals.* Fixed-time, one phase per pair of opposed streets: three phases at a six-way junction, two at a
   four-way one, each {{v.green_s}} s of green and {{v.lost_s}} s lost. Webster's cycle,
   $C_0 = (1.5L + 5)/(1 - Y)$ with L the lost time and Y the summed flow ratios [@webster1958], is available, and the
-  measured wait at low flow matches Webster's uniform delay to 3%; the runs below use the fixed times.
+  measured wait at low flow matches Webster's uniform delay to {{webster.worst}} ({{webster.detail}}); the runs below use the fixed times.
 - *Reservations.* Each car books the cubes its path sweeps, for the times it will be in them, and waits if refused
   [@dresner2008].
 - *Roundabouts.* A car entering takes a gap: a window of $t_c$ = {{v.gap_tc}} s clear all round it. On a single-lane
@@ -168,7 +168,8 @@ and the car sweeps a set of half-metre cubes along it. A junction is run by one 
   [@siegloch1973; @cowan1975].
 
 **Crossing.** How a granted car crosses is one rule for the whole network. In the grid engine's, it crosses at a
-steady speed of at least 3 m/s and is let go once the last car on its exit lane is a car length and 2 m clear. In the
+steady speed of at least 3 m/s and is let go once the last car on its exit lane is 8.5 m into it (a car length, the
+standing gap s₀ and 2 m). In the
 other, it pulls away from where it stands at IDM's acceleration, and is let go only if the cars ahead on its exit lane,
 pulling away too, will have left it room when it gets there; its reservations and gaps are timed by that motion.
 Roundabout networks need the second rule (a car taking a gap from a standstill must not crawl). Every design in
@@ -426,7 +427,7 @@ coefficient is the across-design effect, a case of Simpson's paradox, and should
 
 A grown city cannot re-plan its streets [@strano2012]; it fixes the junctions that fail. We run each city at 1.15
 times its current capacity, count the cars queued into each junction, and retrofit the worst until 2, then 8, then 24
-are done, measuring capacity again after each round (bisection in a window of ±80% around the last value, four steps).
+are done, measuring capacity again after each round (bisection between 1/1.8 and 1.8 times the last value, four steps).
 A retrofit is a bridge or a roundabout in place of the lights. The control retrofits the same number of junctions
 drawn at random. Two seeds each. Targeted against random is the comparison made for added road capacity in real
 cities [@wang2014], where capacity added to targeted road clusters beat the same amount

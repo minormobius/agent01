@@ -84,6 +84,8 @@ export function tokens() {
   Object.assign(t, { 'cap.lo': x2(CAPMETA.lo), 'cap.hi': x2(CAPMETA.hi), 'cap.steps': String(CAPMETA.steps), 'cap.mins': String(CAPMETA.mins), 'cap.seeds': String(CAPMETA.seeds), 'cap.floor': x2(CAPFLOOR) });
   // a lane's capacity: the peak of IDM's equilibrium flow (cars an hour), and the gap and speed it peaks at
   const lp = lanePeak(); t['lane.peak'] = Math.round(lp.q).toLocaleString('en-US'); t['lane.gap'] = lp.gap.toFixed(1); t['lane.v'] = lp.v.toFixed(1); t['lane.kmh'] = (lp.v * 3.6).toFixed(0);
+  const wl = websterLowFlow(); t['webster.worst'] = pct(wl.worst);
+  t['webster.detail'] = `${wl.d2.wait.toFixed(1)} s against ${wl.d2.web.toFixed(1)} s with two phases, ${wl.d3.wait.toFixed(1)} s against ${wl.d3.web.toFixed(1)} s with three`;
   t['ledger.n'] = String(FR.claims.length + claims8().length);   // the claims the ledger holds (its other checks are the build's)
   if (FR.missing.length) throw new Error(`no run for table ${FR.missing.join(', ')}: node ana/papers/p1/rerun.mjs`);
   for (const [k, r] of Object.entries(FR.tables)) t[`table:${k}`] = tableMd(r.head, r.rows);
@@ -108,6 +110,13 @@ export function tokens() {
 }
 export function fill(src, t = tokens()) {
   return src.replace(/\{\{([^}]+)\}\}/g, (m, k) => { if (!(k in t)) throw new Error(`no token ${k}`); return t[k]; });
+}
+/** Webster's uniform delay against the wait measured at low flow, as the dice selftest measures it (2D and 3D cities,
+ *  four seeds of 20 minutes): the measured wait, the formula's, and the worse of the two misfits. */
+export function websterLowFlow() {
+  const at = (dim, demand) => { let w = 0, p = 0, C; for (const seed of [5, 6, 7, 8]) { C = D.makeCity({ dim, mode: 'signals', demand, seed }); for (let i = 0; i < 20 * 300; i++) D.step(C, 0.2); w += C.stats.nodeWait; p += C.stats.nodePass; }
+    const cyc = C.signals.cycleGreen.reduce((a, b) => a + b, 0) + C.lost * dim; return { wait: w / p, web: D.websterUniformDelay(cyc, C.signals.cycleGreen[0], 0, 1) }; };
+  const a = at(2, 60), b = at(3, 200); return { d2: a, d3: b, worst: Math.max(Math.abs(1 - a.wait / a.web), Math.abs(1 - b.wait / b.web)) };
 }
 /** The peak of IDM's equilibrium flow q(s) = v(s)/(s + L), by golden section over the gap s. */
 export function lanePeak() {

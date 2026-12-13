@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="1d89da7d79862bab709f5fe7a4366a0c57275ed9851a000fbc91ff63f4e7f71e" />
+<meta name="source-sha256" content="9855ff726548614cbf32a994db967c304b95fd5be880e01ba9738c95ac981d9a" />
 <title>Streets as tubes: traffic and capacity in cities on the three-dimensional ground of a four-dimensional world</title>
 <meta name="description" content="Traffic in cities whose ground is three-dimensional: streets as tubes, junctions of six streets, the woodpile, roundabouts, Kelvin, diamond and Voronoi patterns on one road budget, a highway one slice up, and what sets capacity." />
 <meta property="og:type" content="article" />
@@ -339,7 +339,8 @@ green and 4 s lost. Webster’s cycle,
 with L the lost time and Y the summed flow ratios <span class="citation"
 data-cites="webster1958">(<a href="#ref-webster1958"
 role="doc-biblioref">Webster 1958</a>)</span>, is available, and the
-measured wait at low flow matches Webster’s uniform delay to 3%; the
+measured wait at low flow matches Webster’s uniform delay to 6% (7.9 s
+against 7.7 s with two phases, 16.4 s against 17.5 s with three); the
 runs below use the fixed times.</li>
 <li><em>Reservations.</em> Each car books the cubes its path sweeps, for
 the times it will be in them, and waits if refused <span
@@ -360,15 +361,16 @@ href="#ref-cowan1975" role="doc-biblioref">Cowan 1975</a>)</span>.</li>
 </ul>
 <p><strong>Crossing.</strong> How a granted car crosses is one rule for
 the whole network. In the grid engine’s, it crosses at a steady speed of
-at least 3 m/s and is let go once the last car on its exit lane is a car
-length and 2 m clear. In the other, it pulls away from where it stands
-at IDM’s acceleration, and is let go only if the cars ahead on its exit
-lane, pulling away too, will have left it room when it gets there; its
-reservations and gaps are timed by that motion. Roundabout networks need
-the second rule (a car taking a gap from a standstill must not crawl).
-Every design in sections 5 to 7 uses it, so lights and rings are
-compared like for like, and each table’s caption says what the steady
-crossing changes; section 8 measures that difference on its own.</p>
+at least 3 m/s and is let go once the last car on its exit lane is 8.5 m
+into it (a car length, the standing gap s₀ and 2 m). In the other, it
+pulls away from where it stands at IDM’s acceleration, and is let go
+only if the cars ahead on its exit lane, pulling away too, will have
+left it room when it gets there; its reservations and gaps are timed by
+that motion. Roundabout networks need the second rule (a car taking a
+gap from a standstill must not crawl). Every design in sections 5 to 7
+uses it, so lights and rings are compared like for like, and each
+table’s caption says what the steady crossing changes; section 8
+measures that difference on its own.</p>
 <p><strong>Routes, parking and trips.</strong> Routes are shortest by
 distance with the fewest turns and no U-turns, from one table per
 destination over states (junction, way arrived). Cars park in the
@@ -1261,7 +1263,7 @@ role="doc-biblioref">Strano et al. 2012</a>)</span>; it fixes the
 junctions that fail. We run each city at 1.15 times its current
 capacity, count the cars queued into each junction, and retrofit the
 worst until 2, then 8, then 24 are done, measuring capacity again after
-each round (bisection in a window of ±80% around the last value, four
+each round (bisection between 1/1.8 and 1.8 times the last value, four
 steps). A retrofit is a bridge or a roundabout in place of the lights.
 The control retrofits the same number of junctions drawn at random. Two
 seeds each. Targeted against random is the comparison made for added
