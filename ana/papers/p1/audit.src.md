@@ -1,0 +1,161 @@
+# Paper 1 — audit sheet: what to reproduce, and what would count as agreement
+
+For an independent auditor with their own code and their own machine. Each item is a problem stated so it can be
+solved without our code, the numbers we got, and the tolerance within which we would call it reproduced. Items are
+ordered from exact to model-dependent. **A1 and A2 are exact** (combinatorics, minutes). **A5 to A7 carry the
+paper's argument** about storage and crossing kinematics; A8 and A9 are expensive (hours) and statistical.
+
+This file is generated (`node ana/papers/p1/build.mjs` from `audit.src.md`): its numbers are read from the same data
+as the paper's. Please report the numbers you get, not only pass or fail, and anything in a problem statement that was
+ambiguous. A finding that one of our claims does not survive a different implementation is the most useful result.
+
+**The model** (section 3 of the paper, in brief). A city of K × K × K cubic blocks of {{v.block_m}} m on a
+three-dimensional ground; streets are square tubes of {{v.tube_m}} m (4 × 4 cells of {{v.pitch_m}} m: the 4 inner
+cells are lanes, two each way; the 12 outer cells park). Cars follow IDM with v₀ = {{v.idm_v0}} m/s, T = {{v.idm_T}} s,
+s₀ = {{v.idm_s0}} m, a = {{v.idm_a}} m/s², b = {{v.idm_b}} m/s², δ = {{v.idm_delta}}, length {{v.idm_L}} m; turning cars
+slow to {{v.turn_v}} m/s. Fixed-time signals give each phase {{v.green_s}} s of green and lose {{v.lost_s}} s at each
+change. Trips come from sampled land: a 60 m block of 1,200 people, 15% driving in the peak hour, gives the *realistic
+peak* (×1) of 180 trips an hour a block. A run is *steady* if over its last four minutes it delivers at least 90% of
+demand and the cars on the road grow by less than 2% of them plus a tenth of a minute's demand a minute.
+
+**How cars cross a junction** matters (A7). In the paper's setting, a car granted a movement pulls away from where it
+stands at IDM's acceleration and is let go only if the cars ahead on its exit lane, pulling away too, will have left it
+room ({{v.idm_L}} m plus s₀) when it gets there. The older rule, reported beside it: cross at a steady speed of at
+least 3 m/s, let go once the last car on the exit lane is 8.5 m in.
+
+---
+
+## A1. Crossing without meeting (exact)
+
+**Problem.** A junction's core is an m × m × m box of cells. A lane along x occupies a line of cells {(t, y, z)}, fixed
+(y, z); likewise lanes along y fix (x, z) and along z fix (x, y). Two lanes on different axes *meet* if their lines share
+a cell. Choose sets of x-, y- and z-lanes, no two on different axes meeting, maximising the smallest of the three.
+
+**Ours.** ⌊m²/4⌋ for every m; brute force to m = 5, a construction to m = 8. With m = 4, {{core.free}} of the core per
+axis all the time, against {{core.signal}} of the time for each axis under signals ({{v.green_s}} s green, {{v.lost_s}} s
+lost, three phases: a {{core.cycle}} s cycle), so {{core.ratio}} as much without stopping.
+
+**Agreement:** exact.
+
+## A2. Four-way junctions force a woodpile (exact)
+
+**Problem.** On a 4 × 4 × 4 cubic grid with periodic boundaries, every junction has six streets (two per axis). Remove
+streets so that every junction keeps exactly four, the two it loses being on one axis, and every street is kept or
+removed as a whole (at both its ends). Count the ways, and say what they look like.
+
+**Ours.** 45 ways (3 × 2⁴ − 3), every one a woodpile: one axis kept everywhere, and each layer across it keeping its
+streets along one of the other two axes. None uses all three axes.
+
+**Agreement:** exact.
+
+## A3. The wait at a light (Webster's uniform delay)
+
+**Problem.** In the model's city, at low flow, the mean wait at the line against Webster's uniform delay r²/2c (red r,
+cycle c): {{fw.u2}} s for two phases and {{fw.u3}} s for three, with the green and lost time above.
+
+**Ours.** {{webster.detail}} (low-flow cities, four seeds of 20 minutes), a misfit of at most {{webster.worst}}. In the
+cities of A4: the woodpile (two phases) {{fw.waits.four}}, six-way (three phases) {{fw.waits.six}}, and a flat
+two-dimensional grid with the same streets and lights {{fw.waits.flat}}.
+
+**Agreement:** within 15% of r²/2c; the two-phase waits of the woodpile and the flat grid within 20% of each other.
+
+## A4. Six-way against the woodpile (table 1)
+
+**Problem.** The cubic grid with six-way junctions against the woodpile of A2 and the pass-through variant (every
+street kept, one axis per junction passing straight through, (i + j + k) mod 3), K = 3, 6, 9, signals, demand 0.3 trips
+a parked car an hour, {{fw.seeds}} seeds of {{fw.minutes}} minutes.
+
+{{table:fourway}}
+
+**Agreement:** the woodpile faster than six-way at every size ({{fw.gain}} here), its wait 40–60% of six-way's, its
+trips one to two blocks longer; pass-through trips 35–50% longer than six-way.
+
+## A5. Storage: rings lock where streets are short (tables 3 and 4)
+
+**Problem.** Two roundabout designs for the six-way junction (the paper's section 4.2: the *crown*, one ring through all
+six mouths; *gap rings*, a flat ring on two axes with the third street through its hole) against signals, on trips
+from land. First 4 a side at ×0.5, ×1, ×1.5 of the realistic peak, one centre of jobs and four; then 3 a side with the
+same demand on blocks of 60 m and 120 m (about 20 m and 80 m of street between rings).
+
+**Ours.** At the realistic peak both lit designs (six-way and woodpile) keep up and both ring designs lock, with
+one centre or four (table 3);
+
+{{table:microland}}
+
+With 60 m blocks
+the crown locks at ×1 and both at ×1.5, with 120 m blocks both rings hold both loads and run about a third quicker
+than lights ({{bk.quicker}}).
+
+{{table:blocks}}
+
+**Agreement:** the same verdict at the realistic peak (×1) in every cell of table 3, and the same direction in table 4
+(rings lock on 60 m blocks at ×1.5, hold on 120 m blocks). Cells marked † were borderline for us; disagreement there is
+not a failure.
+
+## A6. The fast model ranks rings first (table 2)
+
+**Problem.** A static assignment of the same designs, 5 a side, over {{rb.cities}} sampled cities: links with BPR times
+(capacity 1,800 cars an hour a lane), HCM delay at signals by phase share and at roundabout entries by gap acceptance,
+doubly constrained gravity demand, method of successive averages to a relative gap of 0.1%, {{rb.trips}} trips an hour.
+
+{{table:robust}}
+
+**Agreement:** gap rings first in at least 90% of cities; the six-way grid last in at least 90%. The point (section 5):
+a model without queue storage ranks first the designs that lock in A5.
+
+## A7. Short streets under lights: the crossing rule decides (table 5)
+
+**Problem.** The grid and three patterns on one road budget ({{v.road_km}} km in a {{v.city_m}} m cube): Kelvin's foam,
+the diamond lattice and Voronoi cells (random and relaxed), with lights and with rings, at ×1, one centre and four.
+Run with each of the two crossing rules above.
+
+**Ours.** Pulling away, every lit pattern holds the peak but Kelvin's foam with one centre (borderline), and the Voronoi
+cities, with {{pt.short}} streets, are the fastest of all; with the steady crossing, Kelvin's foam and both Voronoi
+cities lock ({{pt.nflips}} verdicts in all change). Every pattern with rings locks under either rule.
+
+{{table:patterns}}
+
+**Agreement:** lit Voronoi cities hold the peak with a pull-away rule and lock with a steady crossing; ring patterns lock
+under both. If your crossing model is neither of ours, report which side it falls on: the paper's claim is that this
+verdict depends on how cars leave a junction, not on street length alone.
+
+## A8. Capacity against conflict spacing (table 7; hours)
+
+**Problem.** Capacity, the highest multiple of the realistic peak that stays steady, by bisection in log load between
+{{cap.lo}} and {{cap.hi}} ({{cap.steps}} steps of {{cap.mins}}-minute runs, {{cap.seeds}} land seeds), for the cubic grid
+built as a pattern, the diamond lattice and Kelvin's foam with two-phase lights, unbridged and with 25% and 50% of
+junctions of four or more bridged (streets pass through in most-opposite pairs).
+
+{{table:capacity}}
+
+**Agreement:** the order of the unbridged designs; bridges lowering capacity in every design while widening the
+spacing between conflicts.
+
+## A9. Retrofit by need (table 8; hours)
+
+**Problem.** Run each city at 1.15 times its capacity, count the cars queued into each junction, retrofit the worst 2,
+then 8, then 24 (a bridge, or a roundabout in place of the lights) and measure capacity again after each round; the
+control retrofits the same number at random.
+
+{{table:retrofit}}
+
+**Agreement:** the sign of need against random at 24 on each design, for each retrofit.
+
+---
+
+## Not independent: values recorded by hand
+
+These appear in the text but come from one instrumented run or a selftest's printed output, not from a recorded run:
+the ring entry's measured t_c and t_f ({{v.ring_tc}} s and {{v.ring_tf}} s, the dice selftest, *roundabouts*), the
+crown's clearance from other streets ({{v.crown_clearance_m}} m, same), the counts in one monocentric lock-up
+({{v.lock_ring_entries}} cars at ring entries, {{v.lock_on_rings}} on the rings beside them), and the ramp foot's stopped
+times ({{v.ramp_t_stopped}} s against {{v.ramp_t_elsewhere}} s). Every model constant quoted above is checked against the
+engine by the ledger (`test/paper.selftest.mjs`).
+
+## Choices made after seeing results
+
+- The **†** rule for borderline verdicts (within two standard errors of the 90% line, cars rising under 5% a minute)
+  was written after the first re-run of table 4 showed the six-way grid failing at ×1 and passing at ×1.5. The tool's
+  verdict is never changed by it; it only marks cells.
+- Making the pull-away rule the setting for every design was decided before the re-runs, as the fix for comparing
+  lights and rings under different kinematics; its effect on each table is reported either way.

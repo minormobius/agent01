@@ -18,7 +18,7 @@ const here = path.dirname(fileURLToPath(import.meta.url)), ANA = path.join(here,
 export const DIRS = ['dice/js', 'dice/css', 'dice/test', 'dice/tools', 'maptools/js', 'papers/p1/text', 'papers/p1/data', 'papers/p1/figures', 'papers/p1/live', 'papers/p1/test'];
 export const FILES = ['dice/index.html', 'dice/README.md', 'dice/LAYERS.md', 'dice/SCALE.md', 'maptools/README.md',
   'papers/p1/build.mjs', 'papers/p1/runs.mjs', 'papers/p1/provenance.json', 'papers/p1/page.mjs', 'papers/p1/pdf.cjs', 'papers/p1/rerun.mjs', 'papers/p1/paper.css', 'papers/p1/references.json',
-  'papers/p1/own-refs.json', 'papers/p1/REFERENCES.md', 'papers/p1/draft/paper.md'];
+  'papers/p1/own-refs.json', 'papers/p1/REFERENCES.md', 'papers/p1/AUDIT.md', 'papers/p1/audit.src.md', 'papers/p1/draft/paper.md'];
 const skip = (rel) => /(^|\/)\.|\.png$/.test(rel) || rel.endsWith('/log.txt');
 
 function walk(dir) { return readdirSync(dir).flatMap((f) => { const p = path.join(dir, f); return statSync(p).isDirectory() ? walk(p) : [p]; }); }
