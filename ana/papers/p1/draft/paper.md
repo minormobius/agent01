@@ -232,11 +232,11 @@ all six streets and lets one axis (here east, black) cross with no light, while 
 <span class="tap">Tap a panel to turn it.</span></figcaption>
 </figure>
 
-| dice a side | six-way: wait at a light, trip | woodpile: wait, trip | woodpile trip against six-way (road) | pass-through: wait, trip |
-| --- | --- | --- | --- | --- |
-| 3 | 16.2 s, 161 s (320 m) | 7.6 s, 139 s (417 m) | −14% (6.9 km against 10.4) | 10.4 s, 182 s (453 m) |
-| 6 | 16.8 s, 265 s (497 m) | 8.4 s, 205 s (588 m) | −22% (42.3 km against 63.5) | 8.2 s, 258 s (712 m) |
-| 9 | 16.6 s, 363 s (651 m) | 8.8 s, 273 s (748 m) | −25% (129.6 km against 194.4) | 7.5 s, 329 s (926 m) |
+| dice a side | six-way: wait at a light, trip | woodpile: wait, trip | woodpile trip against six-way (road) | pass-through: wait, trip | flat grid: wait, trip |
+| --- | --- | --- | --- | --- | --- |
+| 3 | 16.2 s, 161 s (320 m) | 7.6 s, 139 s (417 m) | −14% (6.9 km against 10.4) | 10.4 s, 182 s (453 m) | 6.4 s, 78 s (250 m) |
+| 6 | 16.8 s, 265 s (497 m) | 8.4 s, 205 s (588 m) | −22% (42.3 km against 63.5) | 8.2 s, 258 s (712 m) | 8.7 s, 117 s (348 m) |
+| 9 | 16.6 s, 363 s (651 m) | 8.8 s, 273 s (748 m) | −25% (129.6 km against 194.4) | 7.5 s, 329 s (926 m) | 9.4 s, 154 s (450 m) |
 
 : **Table 1.** The six-way grid against the woodpile, signals, 3 seeds of 20 minutes each. The woodpile's wait at a
 light is about half the six-way's (47–53%), as Webster's uniform delay at low flow, r²/2c with red r and cycle
@@ -244,6 +244,7 @@ c, predicts for two phases against three (7.7 s against 17.5 s; measured 7.6–8
 16.2–16.8 s), and its trips are faster at every size despite driving
 91–97 m further, one to two blocks (a car changes direction by climbing or dropping a layer). The pass-through
 variant keeps every street and sends one axis straight through each junction; its trips run 42–43% further.
+The last column is our world's grid, the same size a side, with the same streets and lights (two phases).
 
 ### 4.2 Roundabouts through six mouths {#sec-4-2}
 
@@ -540,7 +541,8 @@ With that rule alone and no roundabout, the cube carries ×2.41 on both seeds, m
 **What the fourth dimension changes.** Three things in this paper exist only on a three-dimensional ground: lanes that
 cross a junction without meeting (section [2.2](#sec-2-2)), junctions of six streets with their third signal phase
 (section [4](#sec-4)), and ramps along up that reach any lane without crossing one (section [7](#sec-7)). The third
-phase is the three-dimensional city's whole signal penalty: cut to two phases, its wait at a light is our world's. The
+phase is the three-dimensional city's whole signal penalty: cut to two phases, its wait at a light is our world's
+(the woodpile's 7.6–8.8 s against 6.4–9.4 s on a flat grid with the same streets and lights, table 1). The
 storage findings are not four-dimensional at all. They are our own world's macroscopic fundamental diagram
 [@geroliminis2008; @daganzo2008] met in a geometry where the usual intuitions about junction spacing fail, because
 three-dimensional patterns put many more junctions into the same road.
@@ -595,7 +597,7 @@ a raw run in `ana/papers/p1/data/runs/`: each file holds the tool, its arguments
 whether the tree was clean, and every record its table is computed from, with the table as the tool printed it beside
 it. `rerun.mjs` makes any of them again. `provenance.json` lists every data file with its SHA-256. `build.mjs` fills
 this paper's numbers from the data, and `test/paper.selftest.mjs` holds each claim the text makes about a result to
-that result (38 checks), so a claim that stops holding fails a test before it reaches a reader. The runs of
+that result (39 checks), so a claim that stops holding fails a test before it reaches a reader. The runs of
 section [8](#sec-8) are `capacity.json`, `retrofit.json` and `accel.json`, made before runs recorded their commit.
 
 ## Author contributions {#contributions}

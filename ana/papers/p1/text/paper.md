@@ -229,6 +229,7 @@ c, predicts for two phases against three ({{fw.u2}} s against {{fw.u3}} s; measu
 {{fw.waits.six}}), and its trips are faster at every size despite driving
 {{fw.extra}} further, one to two blocks (a car changes direction by climbing or dropping a layer). The pass-through
 variant keeps every street and sends one axis straight through each junction; its trips run {{fw.further}} further.
+The last column is our world's grid, the same size a side, with the same streets and lights (two phases).
 
 ### 4.2 Roundabouts through six mouths {#sec-4-2}
 
@@ -452,7 +453,8 @@ With that rule alone and no roundabout, the cube carries {{accel.cube}}, more th
 **What the fourth dimension changes.** Three things in this paper exist only on a three-dimensional ground: lanes that
 cross a junction without meeting (section [2.2](#sec-2-2)), junctions of six streets with their third signal phase
 (section [4](#sec-4)), and ramps along up that reach any lane without crossing one (section [7](#sec-7)). The third
-phase is the three-dimensional city's whole signal penalty: cut to two phases, its wait at a light is our world's. The
+phase is the three-dimensional city's whole signal penalty: cut to two phases, its wait at a light is our world's
+(the woodpile's {{fw.waits.four}} against {{fw.waits.flat}} on a flat grid with the same streets and lights, table 1). The
 storage findings are not four-dimensional at all. They are our own world's macroscopic fundamental diagram
 [@geroliminis2008; @daganzo2008] met in a geometry where the usual intuitions about junction spacing fail, because
 three-dimensional patterns put many more junctions into the same road.

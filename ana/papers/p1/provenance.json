@@ -78,15 +78,15 @@
   },
   {
    "file": "data/runs/fourway.json",
-   "bytes": 2387,
-   "sha256": "141fc55cd5ff3be6daa57d34c8271a9b4ae419bdc530934eca7be9bff1c44c74",
+   "bytes": 3106,
+   "sha256": "d8974061caccb6da341d3cf81c5ba0df76c781edfa462bb0e93b31076601c4bc",
    "madeBy": "node ana/dice/tools/fourway.mjs 3 6 9",
-   "commit": "346b371f18895e2de82333063c596e9fd680d4c3",
+   "commit": "5c965c21cda7d65b9a1431d52dd2a9f70f38e102",
    "dirty": false,
    "node": "v22.23.5",
-   "started": "2026-12-13T19:48:37.505Z",
-   "finished": "2026-12-13T20:00:19.336Z",
-   "records": 9
+   "started": "2026-12-13T21:30:29.371Z",
+   "finished": "2026-12-13T21:42:28.609Z",
+   "records": 12
   },
   {
    "file": "data/runs/layers-a0.json",

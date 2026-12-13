@@ -23,3 +23,5 @@
 2026-12-13T21:15:46.467Z start layers-a1: BUDGET=1 SPACINGS=0,150,100 LOADS=1 ACCEL=1 node dice/tools/layers.mjs 4 12 4
 2026-12-13T21:23:54.503Z done layers-a1 in 8.1 min
 2026-12-13T21:30:29.340Z start fourway: node dice/tools/fourway.mjs 3 6 9
+2026-12-13T21:42:28.663Z done fourway in 12.0 min
+2026-12-13T21:42:28.665Z start capacity: ACCEL=1 DESIGNS=cube|diamond|kelvin|flat|flat@8 EVEN=1 LO=0.1 node dice/tools/capacity.mjs 4 10 4 8

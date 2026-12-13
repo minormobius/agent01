@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="c41b6ea91b3c40783abc24044474d8e125a68feda09ea4e7f13a16a67ec3ecf4" />
+<meta name="source-sha256" content="5a149b401ee2984897150ccb7c6b031b4ba5aee180113c5e34c1fc0376888da0" />
 <title>Streets as tubes: traffic and capacity in cities on the three-dimensional ground of a four-dimensional world</title>
 <meta name="description" content="Traffic in cities whose ground is three-dimensional: streets as tubes, junctions of six streets, the woodpile, roundabouts, Kelvin, diamond and Voronoi patterns on one road budget, a highway one slice up, and what sets capacity." />
 <meta property="og:type" content="article" />
@@ -457,7 +457,7 @@ with no light, while the other two take turns.</p>
 <span class="tap">Tap a panel to turn it.</span>
 </figcaption>
 </figure>
-<table>
+<table style="width:100%;">
 <caption><strong>Table 1.</strong> The six-way grid against the
 woodpile, signals, 3 seeds of 20 minutes each. The woodpile’s wait at a
 light is about half the six-way’s (47–53%), as Webster’s uniform delay
@@ -466,14 +466,16 @@ against three (7.7 s against 17.5 s; measured 7.6–8.8 s and 16.2–16.8
 s), and its trips are faster at every size despite driving 91–97 m
 further, one to two blocks (a car changes direction by climbing or
 dropping a layer). The pass-through variant keeps every street and sends
-one axis straight through each junction; its trips run 42–43%
-further.</caption>
+one axis straight through each junction; its trips run 42–43% further.
+The last column is our world’s grid, the same size a side, with the same
+streets and lights (two phases).</caption>
 <colgroup>
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -482,6 +484,7 @@ further.</caption>
 <th>woodpile: wait, trip</th>
 <th>woodpile trip against six-way (road)</th>
 <th>pass-through: wait, trip</th>
+<th>flat grid: wait, trip</th>
 </tr>
 </thead>
 <tbody>
@@ -491,6 +494,7 @@ further.</caption>
 <td>7.6 s, 139 s (417 m)</td>
 <td>−14% (6.9 km against 10.4)</td>
 <td>10.4 s, 182 s (453 m)</td>
+<td>6.4 s, 78 s (250 m)</td>
 </tr>
 <tr class="even">
 <td>6</td>
@@ -498,6 +502,7 @@ further.</caption>
 <td>8.4 s, 205 s (588 m)</td>
 <td>−22% (42.3 km against 63.5)</td>
 <td>8.2 s, 258 s (712 m)</td>
+<td>8.7 s, 117 s (348 m)</td>
 </tr>
 <tr class="odd">
 <td>9</td>
@@ -505,6 +510,7 @@ further.</caption>
 <td>8.8 s, 273 s (748 m)</td>
 <td>−25% (129.6 km against 194.4)</td>
 <td>7.5 s, 329 s (926 m)</td>
+<td>9.4 s, 154 s (450 m)</td>
 </tr>
 </tbody>
 </table>
@@ -1335,9 +1341,10 @@ of six streets with their third signal phase (section <a
 href="#sec-4">4</a>), and ramps along up that reach any lane without
 crossing one (section <a href="#sec-7">7</a>). The third phase is the
 three-dimensional city’s whole signal penalty: cut to two phases, its
-wait at a light is our world’s. The storage findings are not
-four-dimensional at all. They are our own world’s macroscopic
-fundamental diagram <span class="citation"
+wait at a light is our world’s (the woodpile’s 7.6–8.8 s against 6.4–9.4
+s on a flat grid with the same streets and lights, table 1). The storage
+findings are not four-dimensional at all. They are our own world’s
+macroscopic fundamental diagram <span class="citation"
 data-cites="geroliminis2008 daganzo2008">(<a href="#ref-geroliminis2008"
 role="doc-biblioref">Geroliminis and Daganzo 2008</a>; <a
 href="#ref-daganzo2008" role="doc-biblioref">Daganzo and Geroliminis
@@ -1428,7 +1435,7 @@ computed from, with the table as the tool printed it beside it.
 <code>provenance.json</code> lists every data file with its SHA-256.
 <code>build.mjs</code> fills this paper’s numbers from the data, and
 <code>test/paper.selftest.mjs</code> holds each claim the text makes
-about a result to that result (38 checks), so a claim that stops holding
+about a result to that result (39 checks), so a claim that stops holding
 fails a test before it reaches a reader. The runs of section <a
 href="#sec-8">8</a> are <code>capacity.json</code>,
 <code>retrofit.json</code> and <code>accel.json</code>, made before runs
