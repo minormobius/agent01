@@ -480,7 +480,7 @@ go elsewhere.
 | diamond | none | ×0.86 ± 0.09 | 37 m | 6.8 | 1.47 |
 | diamond | 25% random | ×0.46 ± 0.11 | 43 m | 6.4 | 1.65 |
 | diamond | 50% random | ≤ ×0.26 | 54 m | 6.1 | 2.09 |
-| diamond | 50% even | ≤ ×0.27 | 57 m | 5.9 | 2.07 |
+| diamond | 50% even | ×0.27 ± 0.01 | 57 m | 5.9 | 2.07 |
 | Kelvin | none | ×0.60 ± 0.13 | 38 m | 7.3 | 1.48 |
 | Kelvin | 25% random | ×0.35 ± 0.10 | 43 m | 6.6 | 1.59 |
 | Kelvin | 50% random | ≤ ×0.26 | 52 m | 6.5 | 1.93 |

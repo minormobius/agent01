@@ -16,7 +16,15 @@ import { capacityFigure } from './figures/make.mjs';
 import { fromRuns } from './runs.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), J = (f) => JSON.parse(readFileSync(join(HERE, 'data', f), 'utf8'));
-const CAP = J('capacity.json').runs, RF = J('retrofit.json').runs, ACC = J('accel.json').runs, REC = J('recorded.json');
+const RUN = (f) => (existsSync(join(HERE, 'data/runs', f)) ? JSON.parse(readFileSync(join(HERE, 'data/runs', f), 'utf8')) : null);
+// Section 8: the like-for-like runs (data/runs/, ACCEL=1) once they are in, else the first runs (data/*.json)
+const CAPRUN = RUN('capacity.json'), RFRUN = RUN('retrofit-a1.json'), RF0RUN = RUN('retrofit-a0.json');
+export const CAP = CAPRUN ? CAPRUN.results.filter((r) => r.dim === 3 && !r.failed).map((r) => ({ ...r, cap: r.capacity })) : J('capacity.json').runs;
+export const FLAT = CAPRUN ? CAPRUN.results.filter((r) => r.dim === 2 && !r.failed) : [];
+const CAPMETA = CAPRUN ? { lo: CAPRUN.lo, hi: CAPRUN.hi, steps: CAPRUN.steps, mins: CAPRUN.MINS, seeds: Math.max(...CAP.map((r) => r.seed)) } : { lo: 0.25, hi: 2.5, steps: 5, mins: 10, seeds: 3 };
+export const CAPFLOOR = CAPMETA.lo * (CAPMETA.hi / CAPMETA.lo) ** (1 / 2 ** (CAPMETA.steps + 1));   // every test failed
+const RF = RFRUN ? RFRUN.results : J('retrofit.json').runs, RF0 = RF0RUN ? RF0RUN.results : null;
+const ACC = J('accel.json').runs, REC = J('recorded.json');
 const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length, sd = (a) => Math.sqrt(a.reduce((x, y) => x + (y - mean(a)) ** 2, 0) / Math.max(1, a.length - 1));
 const x2 = (v) => `×${v.toFixed(2)}`, pct = (v) => `${Math.round(100 * v)}%`;
 const NAME = { cube: 'cube', diamond: 'diamond', kelvin: 'Kelvin' };
@@ -70,11 +78,12 @@ export function tokens() {
   // tables
   // the tables: from the raw runs (runs.mjs)
   const FR = fromRuns(); Object.assign(t, FR.tokens);
+  Object.assign(t, { 'cap.lo': x2(CAPMETA.lo), 'cap.hi': x2(CAPMETA.hi), 'cap.steps': String(CAPMETA.steps), 'cap.mins': String(CAPMETA.mins), 'cap.seeds': String(CAPMETA.seeds), 'cap.floor': x2(CAPFLOOR) });
   t['ledger.n'] = String(FR.claims.length + claims8().length);   // the claims the ledger holds (its other checks are the build's)
   if (FR.missing.length) throw new Error(`no run for table ${FR.missing.join(', ')}: node ana/papers/p1/rerun.mjs`);
   for (const [k, r] of Object.entries(FR.tables)) t[`table:${k}`] = tableMd(r.head, r.rows);
   t['table:capacity'] = tableMd(['design', 'bridged', 'capacity', 'm per junction', 'junctions a trip', 'detour'],
-    capacityRows().map((r) => [NAME[r.d], r.f ? `${Math.round(r.f * 100)}% ${r.mode === 'even' ? 'even' : 'random'}` : 'none', r.cap < 0.27 && r.sd < 0.02 ? `≤ ${x2(r.cap)}` : `${x2(r.cap)} ± ${r.sd.toFixed(2)}`, `${r.spacing.toFixed(0)} m`, r.conflicts.toFixed(1), r.detour.toFixed(2)]));
+    capacityRows().map((r) => [NAME[r.d], r.f ? `${Math.round(r.f * 100)}% ${r.mode === 'even' ? 'even' : 'random'}` : 'none', r.cap < CAPFLOOR * 1.02 && r.sd < 0.02 ? `≤ ${x2(r.cap)}` : `${x2(r.cap)} ± ${r.sd.toFixed(2)}`, `${r.spacing.toFixed(0)} m`, r.conflicts.toFixed(1), r.detour.toFixed(2)]));
   const counts = rc['cube.bridge.need'].map((c) => c.count);
   const rfRows = [];
   for (const d of ['cube', 'diamond']) for (const kind of ['bridge', 'ring']) {
