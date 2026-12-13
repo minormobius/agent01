@@ -656,6 +656,39 @@
      "where": "metals4.json"
     }
    ]
+  },
+  {
+   "id": "he3capture",
+   "date": "2026-12-13",
+   "title": "Helium-3 captures an electron",
+   "replaced": "a network in which helium-3 had no way out but ³He + ³He (and ³He + ⁴He), and nothing burnt the triton-like 1-3",
+   "by": "electron capture in the plasma on every nucleus whose capture is open (⁷Be's in-core rate at its Q, ¹³N's |M|²), and 1-3 + p → ⁴He at the network's d + p rate (rates4.mjs extras; amend lays them on the baked network). Found on the Δm map (papers/p3, dmmap4.mjs): the book's own masses put 1-3 below helium-3 by more than m_n − m_H",
+   "runs": [],
+   "rule": null,
+   "moved": [
+    {
+     "claim": "hydrogen burning's sorting at the Sun's pace (past helium / helium / helium-3)",
+     "before": "14/15/27",
+     "after": "14/42/0",
+     "check": "windowKindsNow",
+     "now": "14/42/0"
+    }
+   ],
+   "held": [
+    {
+     "claim": "helium-3's gap to 1-3 in the book's masses (MeV), more than m_n − m_H 0.782",
+     "value": "0.912–1.065",
+     "check": "he3Gap",
+     "now": "0.912–1.065"
+    },
+    {
+     "claim": "the grid mass model's comparison, not rerun (its network can't be rebaked from the kept nuclei runs); on the network before the captures",
+     "value": "0 of 56 points differ",
+     "check": "windowSplits",
+     "now": 0,
+     "tol": 0
+    }
+   ]
   }
  ]
 }

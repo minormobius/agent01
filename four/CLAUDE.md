@@ -1028,7 +1028,23 @@ for games, and this is a modelling programme with publications to come. The game
   With `ec=1` 1-3 + p → ⁴He is added at the network's d + p rate: **every baked "helium-3" point becomes helium at ours' Δm**
   (s 1.55–1.85, all G₄; cores 0–10% cooler), unchanged with the triton's burning ×10⁻⁴ or the capture ×10⁻⁶. So figure 1's
   helium-3 stranding (27 of 56 points) rests on a capture the network lacks; helium-3 is stable only for Δm > 1.42–1.58
-  (1.34–1.48 geometric), which is where nmass4 puts 4D's own Δm. Paper 4 not changed (reported to the PI). **The map:**
+  (1.34–1.48 geometric), which is where nmass4 puts 4D's own Δm. (Lives here are mean lives 1/λ; half-lives 40–410 yr.)
+  **Fixed in the network (PI, 2026-12-13: "Yes very good").** `rates4.mjs` `extras()`: a plasma electron capture on every
+  nucleus whose capture is open (atomic Q_EC = B_d − B − (m_n − m_p) + m_e > 0; ⁷Be's in-core rate at its Q × 10^(3.32−3.67),
+  `kind: "ec"`, `added: true`) and 1-3 + p → ⁴He at the strength's own d + p rate; species `half` is now ln 2 / Σλ (⁷Be's had
+  shown its β⁺ alone). **A full rebake can't be reproduced** (the strength scans' MN-capture-scan / MN-protonflow-scan files
+  and the 4D helium-3 Monte Carlo files MN-he-4-<s>-none-3 were never archived; atom4-data's tmp/atom4-nuclei has the
+  plusmore runs but not these), so `rates4.mjs amend` lays extras() on the committed data4.js (idempotent: added
+  reactions dropped first) and stages4.mjs keeps the committed helium stage (`STAGES_KEEP_HE`). A full bake runs the
+  same extras(). dmmap4.mjs drops `added` reactions and rebuilds its own (its ec=/tpf= knobs unchanged). windows4 on the
+  amended network: 14 past helium / 42 helium / 0 helium-3 (was 14/15/27), cores 0–10% cooler, ours' point past helium
+  (element 11, 18.4 MK). **The grid mass model can't be rebaked either**, so windows4 without ALT writes `altBefore` (the
+  last comparison, on the network before the extras: 56/56 agree) instead of burnAlt; build.mjs reads it for nDisagree
+  and the bound stage's checks. Paper 4: section 2's text (a "No helium-3 is left" paragraph, the methods' captures,
+  the grid's status), figure 1 (legend shows only outcomes that occur), provenance stage `he3capture`, notices on
+  section 3 and the status page; papers/p3/figures/nulayer.svg redrawn. **Not yet rerun on the new network:** eps4.json
+  (the energy law), the lifetimes-1 sequences and lifetimes.json (section 3: its helium-3 analogues), and every evolve4
+  track that held helium-3 (s ≥ 1.65; shell4.js reads data4.js live, so new runs get the capture). **The map:**
   the deuteron's edges (pep needs Δm < B_d + m_e, p + p < B_d − m_e, d → nne⁺ν below −B_d − m_e); protons decay below
   −m_e; **below m_e (the far corner) hydrogen atoms capture their own electron** (life 2.6 × 10¹⁰ yr at Δm 0.5, 2.6 × 10⁷ at
   0.4, 2.6 × 10⁵ at 0, G4X 5.197; ∝ G₄⁻²(m_e − Δm)⁻³) **and a core's free protons burn by capture with no Coulomb barrier**

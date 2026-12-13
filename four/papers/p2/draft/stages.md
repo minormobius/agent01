@@ -5,7 +5,7 @@
      to provenance.json, never here. -->
 
 The model in this paper was not written down once and run. It was built in stages, from
-2026-11-11 to 2026-12-06. Each stage replaced a guess, a convention or a cruder method with something computed,
+2026-11-11 to 2026-12-13. Each stage replaced a guess, a convention or a cruder method with something computed,
 then ran the cascade again. The main text gives only the final method. This supplement records the route, for two
 reasons.
 
@@ -15,14 +15,14 @@ artefact of a cruder step. Some did not survive. A cycle on ceryllium-8 was foun
 good within two days, and only the last of those rests on something that cannot move: a variational bound.
 
 Second, a sequence of improvements can look like tuning until the answer looks right. Against that, each stage below
-states whether a decision rule was fixed before its results came in. 14 of the 20 stages had
+states whether a decision rule was fixed before its results came in. 15 of the 21 stages had
 none: their results were read as they came. That is said plainly rather than reconstructed after the fact.
 
 **What enters this record.** A stage enters when it changed a stated result, when it was a check that could have
 failed, or when it introduced or replaced a convention. Bugs found and fixed on the way are not stages; they are in the
 code's history. Each stage lists what it replaced and by what, the runs behind it, what moved (with the earlier value
 and where it was recorded), and what held. The earlier values are historical: by their nature they are no longer in the
-data. Of the 59 entries, 25 are marked ✓: the value given is recomputed from the committed data each
+data. Of the 62 entries, 28 are marked ✓: the value given is recomputed from the committed data each
 time the paper is built, and the build stops if they disagree. 0 marked ⧗ waits on a run in progress.
 
 ### S1.1 Proton + proton computed (2026-11-11)
@@ -309,4 +309,19 @@ time the paper is built, and the build stops if they disagree. 0 marked ⧗ wait
 |---|---|
 | where the earlier tracks stopped | all twelve of their stops recur at the same central hydrogen on the audited gas (most to three or four figures; the last, G 10⁻¹⁷ s 1.5152 1.0, at 0.0245 against 0.0241): they are not the gas's error |
 | the opacity metals add | metals4.json's factors move in the fourth figure: the zero-age gas is hydrogen and helium-4, which the old gas counted right |
+
+### S1.21 Helium-3 captures an electron (2026-12-13)
+
+**Replaced:** a network in which helium-3 had no way out but ³He + ³He (and ³He + ⁴He), and nothing burnt the triton-like 1-3. **By:** electron capture in the plasma on every nucleus whose capture is open (⁷Be's in-core rate at its Q, ¹³N's |M|²), and 1-3 + p → ⁴He at the network's d + p rate (rates4.mjs extras; amend lays them on the baked network). Found on the Δm map (papers/p3, dmmap4.mjs): the book's own masses put 1-3 below helium-3 by more than m_n − m_H.
+
+**Decision rule:** none was fixed in advance; the stage's results were read as they came.
+
+| what moved | before | after |
+|---|---|---|
+| hydrogen burning's sorting at the Sun's pace (past helium / helium / helium-3) | 14/15/27 | 14/42/0 ✓ |
+
+| what held | |
+|---|---|
+| helium-3's gap to 1-3 in the book's masses (MeV), more than m_n − m_H 0.782 | 0.912–1.065 ✓ |
+| the grid mass model's comparison, not rerun (its network can't be rebaked from the kept nuclei runs); on the network before the captures | 0 of 56 points differ ✓ |
 

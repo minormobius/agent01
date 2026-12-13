@@ -110,20 +110,28 @@ freeze-out at 0.52 MeV. It keeps more than half the hydrogen for any clock longe
 has been built ($s$ = 1.5152, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85) across $\log_{10} G_4/(G_F/M_W)$ = 4, 4.5, 5, 5.5, 6, 6.5, 7, the network burns a core of hydrogen and
 primordial helium at the temperature where half its hydrogen goes in 4.6 billion years. That is the pace of our Sun's
 centre, the book's convention until stellar lifetimes are computed. Each point is coloured by what that core ends as;
-the number above it is the core's temperature in millions of kelvin. The two mass models the book carries agree at every
-point (0 differ; section 2.2.5):
+the number above it is the core's temperature in millions of kelvin. The points are the adopted mass model's; the book's
+other mass model agreed with it at every point on the network before helium-3's capture was added (0
+differed; section 2.2.5):
 
-- 27 points end as **helium-3** (1.0–3.6 MK). A fast $p + p$ makes the core cool, and then
-  $^3$He + $^3$He, which has a high barrier and no weak step to wait on, is too slow to finish the chain in 4.6 billion
-  years.
-- 15 points end as **helium-4** (4.1–10.4 MK).
-- 14 points climb **past helium**, to elements 6–13, at 7.8–18.8 MK: the hottest cores, at the low-$s$ end
+- 42 points end as **helium-4** (1.0–9.4 MK).
+- 14 points climb **past helium**, to elements 6–13, at 7.2–18.8 MK: the hottest cores, at the low-$s$ end
   and at $s = 1.65$ with a weak force 6–16× weaker than the electron-matched one.
+
+**No helium-3 is left.** In the book's own masses the triton-like nucleus 1-3 is bound more strongly than helium-3 by
+0.91–1.06 MeV over the network's strengths (ours' Coulomb difference, 0.764 MeV, scaled up by the 4D
+nucleus's smaller size). That is more than the neutron outweighs a hydrogen atom, 0.782 MeV, so helium-3 swallows an
+electron of the plasma, $^3$He + e⁻ → 1-3 + ν, with a half-life of 40–414 years in a core at the
+electron-matched $G_4$, and 1-3 burns with a proton to helium-4. Before that capture was in the network (to 2026-12-12),
+27 of the points ended as helium-3, at 1.0–3.6 MK: the coolest cores, where a fast $p + p$ leaves
+$^3$He + $^3$He, with its high barrier, too slow to finish the chain. With it every one of them ends as helium-4, its
+core a few per cent cooler. Helium-3 is stable only if the neutron–proton mass difference is above 1.42–1.58 MeV
+(ours is 1.29), an axis this paper holds at ours.
 
 $p + p$'s weak factor against ours runs from 0.023 at $s = 1.5152$ to 9.1 at 1.85 at the electron-matched
 $G_4$: four-dimensional phase space grows faster with the positron's energy, which grows with the deuteron's binding.
 So the strong and weak forces trade through $p + p$. A weaker $G_4$ or a weaker $s$ means a slower $p + p$, a hotter core
-at the same pace, and helium in place of helium-3.
+at the same pace, and a climb past helium in place of helium.
 
 **No CNO-like cycle.** The network's one decisive uncertain mass was 5-11, a triton-like cluster on ceryllium-8. If
 5-11 plus a proton could throw out a helium-4 and give ceryllium-8 back, the primordial helium would make its own catalyst
@@ -134,14 +142,13 @@ the low-$s$ cores climb past helium.
 
 **Our world's point.** The star marks both forces as ours, carried over: the deuteron bound by 2.224 MeV, as
 ours is ($s$ = 1.5152), and the weak force matched to ours at the electron's energies, $G_4 = G_F/m_e$ (5.20 on
-the figure's scale). Its first minutes leave helium $Y$ = 0.59, 0.38, 0.14, 0.01, 0.00 at clocks of 0.01, 0.1, 1, 10, 100 s (ours: 0.245). A core burning at the Sun's pace there ends past helium (gluorine-22 81%, gluorine-23 17%) at 18.5 MK, in
-either mass model. So our own forces, carried into four dimensions, sit inside every window drawn for any clock longer than
+the figure's scale). Its first minutes leave helium $Y$ = 0.59, 0.38, 0.14, 0.01, 0.00 at clocks of 0.01, 0.1, 1, 10, 100 s (ours: 0.245). A core burning at the Sun's pace there ends past helium (gluorine-22 92%, gluorine-23 7%) at 18.4 MK. So our own forces, carried into four dimensions, sit inside every window drawn for any clock longer than
 0.029 s, and their stars climb past helium.
 
 **What is left.** A strong force between the diproton's edge and $p + p$'s threshold; a weak force above the first
-minutes' line for the universe's clock; and within that, hydrogen burning that ends as helium rather than stranded as
-helium-3, which at the Sun's pace needs $s$ below about 1.7 at the electron-matched $G_4$, and lower for a stronger weak
-force. The window is real and not small, but each force is held to within about an order of magnitude of a value set by
+minutes' line for the universe's clock; and within that, hydrogen burning that ends as helium everywhere and climbs
+past it, toward the heavier elements a later star starts from, only for $s$ below about 1.6 at the electron-matched
+$G_4$, and lower for a stronger weak force. The window is real and not small, but each force is held to within about an order of magnitude of a value set by
 another: the strong force by the deuteron, the weak force by the electron, and both together by $p + p$.
 
 ![**Figure 1. The strong–weak plane.** Horizontal: the strength $s$ of the nucleon force (Minnesota's attraction scaled
@@ -150,7 +157,8 @@ diproton binds). Vertical: $\log_{10}$ of the weak coupling $G_4$ over $G_F/M_W$
 (the deuteron binds by less than 1.804 MeV; above $s$ = 1.4516 deuterons still come slowly through $p + e^- + p$). Lines: where the first minutes leave exactly half the hydrogen, one per
 clock (the universe's age at 1 MeV); above a line, more survives. Points: what a core of hydrogen and primordial helium
 burns to at the temperature where half its hydrogen goes in 4.6 billion years (number: that temperature in MK), at the
-8 strengths where the reaction network has been built (the two mass models agree at every point). Star: our world's forces carried over (the deuteron binds as ours;
+8 strengths where the reaction network has been built (the adopted mass model; the other agreed at every
+point on the network before helium-3's capture). Star: our world's forces carried over (the deuteron binds as ours;
 $G_4 = G_F/m_e$). $G_F/M_W$ itself is 0 on this axis, below the plane.](../figures/windows.svg)
 
 ### 2.2 Methods
@@ -240,7 +248,11 @@ $r_k = S_4^{\mathrm{ladder}}(k)/S_4^{\mathrm{grid}}(k)$. That is the ratio of th
 from the same core, so each cluster's binding is measured against the grid's own helium-4 binding and carried to the
 ladder. On ours it gives the 22 measured separations of a nucleon, two nucleons, a triton or a helium-3 from cores
 of ⁸Be to ²⁰Ne to a median 30%, against 91% for the grid alone. The grid alone is kept as the other mass model
-(`fusion/tools/nuc4.mjs`, `MASS=ladder|grid`; `fusion/tools/masscheck.mjs`).
+(`fusion/tools/nuc4.mjs`, `MASS=ladder|grid`; `fusion/tools/masscheck.mjs`). The grid's network was last baked before
+the plasma captures were added, and it cannot be rebaked from the nuclei calculations that were kept (the scans'
+capture tables and the 4D helium-3 Monte Carlo runs were not archived), so the comparison stands on that network: there
+0 of 56 points differed. The additions concern mass 3, which both models share, and decays of the
+heavier nuclei.
 
 The one nucleus where they differed in kind was 5-11 on its ceryllium-8 core: the adopted model's scaling opened its
 (p,α) step at $s \le 1.6$, Brink's grid closed it, and ours (¹¹B + p → 3α, $Q = 8.59$ MeV measured; 7.2 in
@@ -263,6 +275,10 @@ the least-closed value it allows.
 - **carried** otherwise: our analogue's nuclear factor (its REACLIB [@cyburt2010] rate, from pynucastro's snapshot [@smith2023], against our $p + p$'s, through our Coulomb
   barrier) put through 4D's barrier;
 - **β decays** from their own endpoints with ¹³N's matrix element and 4D's phase space;
+- **electron captures** in the plasma on every nucleus whose capture is open: ⁷Be's rate in our Sun's core at the
+  capture's own energy, scaled to ¹³N's matrix element (helium-3's, at 0.13–0.28 MeV, is the one that changes
+  an outcome), and 1-3 + p → helium-4 at the network's d + p rate (ours' ³H(p,γ) is not in the REACLIB snapshot; a
+  rate 10⁴ times slower changes no point);
 - **(p,α) branches** wherever the compound nucleus sits above its helium-4 threshold, with our ¹⁵N(p,α)'s factor.
 
 Every weak reaction is baked at the electron-matched $G_4$. A point at another $G_4$ multiplies all of them by
@@ -301,7 +317,8 @@ structure, no mixing, no lifetime: the pace is the convention). Pinned gravity's
 #### 2.2.8 Reproducing it
 
 `node four/fusion/tools/rates4.mjs <s,…>` bakes the network (about 2.5 minutes a strength; `MASS=grid` for the other
-model, into a copy of `four/`), `node four/fusion/tools/windows4.mjs` (with `ALT=<that copy>`) computes the plane, and
+model, into a copy of `four/`; `rates4.mjs amend` lays the plasma captures and 1-3 + p on a network baked before them, by
+the same code a full bake runs), `node four/fusion/tools/windows4.mjs` (with `ALT=<that copy>`) computes the plane, and
 `node four/papers/p2/figures/windows.mjs` draws it. `node four/fusion/tools/masscheck.mjs` writes ours' check, and
 `node four/papers/p2/build.mjs` fills this text from all of them. The light nuclei come from the runner's `masses-1` and
 `plusmore-1` runs.
@@ -354,7 +371,9 @@ temperature and density):
 - 10 make **helium**, at 4–11 MK.
 - 6 strand as **helium-3**, at 2.5–4.7 MK: the strongest nuclear forces, where the analogue's centre is too
   cool for helium-3 to burn itself. That gives way to helium as gravity weakens: at $s = 1.85$ the analogue makes helium
-  from $G$ = 10^−20^.
+  from $G$ = 10^−20^. These centres were run through the network before helium-3's capture was added (section 2):
+  on the present network helium-3 swallows an electron and ends as helium-4, so these analogues make helium, and every
+  star of sections 3–4 at $s \ge 1.65$ that held helium-3 is yet to be rerun with it.
 
 The two mass models give the same outcome at all 12 points where both found an analogue, and its mass
 differs by at most 8%, as section 2's bound on the ceryllium cycle predicts.

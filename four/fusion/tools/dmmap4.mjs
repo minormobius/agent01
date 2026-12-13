@@ -110,7 +110,7 @@ async function burn(s) {
   if (!M) throw new Error(`no network at s ${s}`);
   const gx0 = M.weak?.G4X ?? 5.197, sp = Object.fromEntries(M.species.map((x) => [x.key, x])), get = (Z, N) => sp[`${Z}-${Z + N}`];
   const fB3 = (T0) => { if (T0 <= 0) return 0; const W0 = 1 + T0 / 0.510999, n = 400; let f = 0; for (let i = 0; i < n; i++) { const Wv = 1 + ((i + 0.5) / n) * (W0 - 1); f += Math.sqrt(Wv * Wv - 1) * Wv * (W0 - Wv) ** 2; } return (f * (W0 - 1)) / n; };
-  const FT = fB3(2.2205 - 2 * 0.510999) * 597.9, keepTwo = M.reactions.filter((r) => !(r.lam != null)), ppIdx = M.reactions.findIndex((r) => r.r.length === 2 && r.r[0] === "1-1" && r.r[1] === "1-1");
+  const FT = fB3(2.2205 - 2 * 0.510999) * 597.9, keepTwo = M.reactions.filter((r) => !(r.lam != null) && !r.added) /* rates4's added reactions (captures, 1-3 + p) are rebuilt here, so ec= and tpf= still act */, ppIdx = M.reactions.findIndex((r) => r.r.length === 2 && r.r[0] === "1-1" && r.r[1] === "1-1");
   // pp0 is held by identity: the loop below replaces M.reactions, so an index into it would point at another reaction later
   // (an earlier version scaled whichever reaction sat at p + p's old index from the second point on)
   const pp0 = M.reactions[ppIdx], kpp0 = pp0.k, T00 = Bd(s) - DM0 - ME, f00 = W.phaseSpace(4, 1 + T00 / ME);
@@ -129,7 +129,7 @@ async function burn(s) {
     return out; };
   // check: the rebuilt decays at ours' Δm and the baked G₄ against the baked ones
   // (the network's bindings are rounded to 1 keV, so a small endpoint moves by ~1%)
-  const key = (r) => `${r.r}>${r.p}>${r.kind}`, bk = M.reactions.filter((r) => r.lam != null), rb = decays(gx0, DM0).filter((r) => r.kind !== "ec+");
+  const key = (r) => `${r.r}>${r.p}>${r.kind}`, bk = M.reactions.filter((r) => r.lam != null && !r.added), rb = decays(gx0, DM0).filter((r) => r.kind !== "ec+");
   const worst = bk.length === rb.length ? Math.max(...bk.map((r) => { const q = rb.find((x) => key(x) === key(r)); return q ? Math.abs(Math.log(q.lam / r.lam)) : Infinity; })) : Infinity;
   const check = { decays: bk.length, worstLog: +worst.toFixed(4), ok: worst < 0.03 }; process.stderr.write(`s ${s}: rebuilt decays at ours' Δm against the baked: ${bk.length}/${rb.length}, worst ${(100 * (Math.exp(worst) - 1)).toFixed(2)}%\n`);
   if (!check.ok) throw new Error("rebuilt decays don't reproduce the baked network");

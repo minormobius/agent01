@@ -62,9 +62,10 @@ it (except via the explosion crossing, carried). The tail, in order of how far i
   −B_d − m_e. Above pep's edge hydrogen is inert. pep is 5–27% of p + p at s 1.5152 and is missing from the network.
 - **The first minutes.** Hydrogen left at s 1.5152, clock 1 s, our G₄: 0.50 / 0.69 / 0.86 / 0.95 at Δm 0.6 / 0.9 / 1.29 / 1.6.
 - **Helium-3.** In the network's masses the triton-like nucleus is bound more than helium-3 by 0.91–1.07 MeV, more than
-  m_n − m_H, so 4D helium-3 electron-captures to it (in a core within 60–600 yr) for Δm < 1.42–1.58 MeV, ours' included.
-  With the capture and the triton's burning added, no core strands as helium-3 below that line (paper 4's figure 1 has 27
-  such points); above it the stranding returns. Robust to the triton's rate ×10⁻⁴ and the capture's ×10⁻⁶.
+  m_n − m_H, so 4D helium-3 electron-captures to it (half-life in a core 40–410 yr) for Δm < 1.42–1.58 MeV, ours'
+  included. With the capture and the triton's burning added, no core strands as helium-3 below that line; above it the
+  stranding returns. The network now carries both (rates4.mjs extras, 2026-12-13), and paper 4's figure 1 is redrawn on it
+  (its 27 helium-3 points end as helium). Robust to the triton's rate ×10⁻⁴ and the capture's ×10⁻⁶.
 - **The stars.** A larger Δm slows p + p, so Sun-paced cores run hotter and climb further: at our G₄, s 1.55 climbs past helium
   only from Δm 1.0 (the CNO choice of ~0.9 ends it as helium), s 1.6 from 2.0. At s 1.5152 the helium climb sets the pace
   (18.7 MK) until nucleus 5-9 can no longer capture an electron (Δm 2.41), when the climb stalls (44–310 MK at Δm 2.5).

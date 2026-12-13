@@ -48,7 +48,9 @@ temperature and density):
 - 10 make **helium**, at 4–11 MK.
 - 6 strand as **helium-3**, at 2.5–4.7 MK: the strongest nuclear forces, where the analogue's centre is too
   cool for helium-3 to burn itself. That gives way to helium as gravity weakens: at $s = 1.85$ the analogue makes helium
-  from $G$ = 10^−20^.
+  from $G$ = 10^−20^. These centres were run through the network before helium-3's capture was added (section 2):
+  on the present network helium-3 swallows an electron and ends as helium-4, so these analogues make helium, and every
+  star of sections 3–4 at $s \ge 1.65$ that held helium-3 is yet to be rerun with it.
 
 The two mass models give the same outcome at all 12 points where both found an analogue, and its mass
 differs by at most 8%, as section 2's bound on the ceryllium cycle predicts.

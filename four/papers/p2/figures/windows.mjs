@@ -40,7 +40,8 @@ s += `<text x="${(L + W - R) / 2}" y="${H - 18}" text-anchor="middle">the strong
 s += `<text x="18" y="${(T + H - B) / 2}" text-anchor="middle" transform="rotate(-90 18 ${(T + H - B) / 2})">log₁₀ G₄ / (G<tspan baseline-shift="sub" font-size="9">F</tspan>/M<tspan baseline-shift="sub" font-size="9">W</tspan>)</text>`;
 // legend
 let ly = T + 20; s += `<text x="${W - R + 8}" y="${ly - 16}" font-weight="600">hydrogen burning makes</text>`;
-for (const [k, c] of Object.entries(COL).slice(0, 3)) { s += `<circle cx="${W - R + 14}" cy="${ly}" r="6" fill="${c}" stroke="#333" stroke-width="0.6"/><text x="${W - R + 26}" y="${ly + 4}">${k}</text>`; ly += 20; }
+const shown = new Set([...D.burn, ...(D.burnAlt ?? [])].map((b) => b.kind)); // only the outcomes that occur (helium-3 left the map with its capture)
+for (const [k, c] of Object.entries(COL).slice(0, 3).filter(([k]) => shown.has(k))) { s += `<circle cx="${W - R + 14}" cy="${ly}" r="6" fill="${c}" stroke="#333" stroke-width="0.6"/><text x="${W - R + 26}" y="${ly + 4}">${k}</text>`; ly += 20; }
 if (D.burnAlt) { s += `${half(W - R + 14, ly, 6, -1, COL.helium)}${half(W - R + 14, ly, 6, 1, COL["past helium"])}<text x="${W - R + 26}" y="${ly + 4}" font-size="10">${D.mass} masses | ${D.massAlt}</text>`; ly += 20; }
 if (ours) { s += `<polygon points="${star(W - R + 14, ly, 8)}" fill="#fff" stroke="#000" stroke-width="1.4"/><text x="${W - R + 26}" y="${ly + 4}" font-size="10">forces as ours</text>`; ly += 20; }
 // the neutrino layer (node windows.mjs nu=<out.svg>; data/neutrino4.json, fusion/tools/neutrino4.mjs scan): where a

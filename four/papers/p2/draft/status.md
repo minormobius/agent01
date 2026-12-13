@@ -16,6 +16,12 @@ lives from a frozen zero-age core, and then put them in a galaxy. Six things cam
 > yet modelled. The gas's composition (F02) is corrected and every four-dimensional star rerun on Ledoux's edge
 > (2026-12-06): the helium-3 stars live 10–29% longer, the rest move by a few per cent at most; Schwarzschild's column,
 > rerun the same way, keeps the edge comparison within one gas. The audit's six findings and what has been done about each: [the audit sheet](audit.html#audit-2026-12-03).
+>
+> **Helium-3 decays in the book's own masses (2026-12-13).** The triton-like 1-3 is more bound than helium-3 by more than
+> the neutron outweighs a hydrogen atom, so in a star's plasma helium-3 swallows an electron (a half-life of decades to
+> centuries) and the result burns to helium-4. The network now carries that capture. Section 2's map is redrawn on it:
+> the 27 Sun-paced cores that stranded as helium-3 now end as helium. The stars of sections 3–5 that held
+> helium-3 ($s$ ≥ 1.65) were computed without it and are yet to be rerun.
 
 1. **Sun-like stars live far longer than assumed.** Of the 29 Sun analogues, 28 burn half their central
    hydrogen in 9.6–147 Gyr, 2.1–32 times the 4.6 Gyr the earlier convention gave every one of
@@ -100,7 +106,7 @@ Each line says how it stands: **computed** (the book's own calculation, checked 
   (MIST) and 0.99–1.03 of their surface temperature at half their hydrogen. The book's own opacity, built from
   its own atoms, does almost as well.
 - **The windows** (computed, rates partly carried; [section 2](windows.html)). Of the grid of strong and weak forces,
-  14 points burn hydrogen past helium, in the hottest cores (7.8–18.8 MK).
+  14 points burn hydrogen past helium, in the hottest cores (7.2–18.8 MK).
 - **Stars that live** (computed at zero age, the analogue's definition calibrated on ours; [section 3](lifetimes.html)).
   Every gravity from 10⁻¹⁴ to 10⁻²⁰ has long-lived stars; 13 analogues climb past helium, to elements
   6–12.

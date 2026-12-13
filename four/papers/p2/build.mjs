@@ -14,6 +14,7 @@ import { deuteron, MN, MT, HB2M, window as nnWindow } from "../../atom/js/nuclea
 import { bestNu } from "../../atom/js/brink.js";
 import { NUCLEI } from "../../atom/js/nucleidata.js";
 import * as W from "../../atom/js/weak.js";
+const NET4MOD = await import("../../fusion/data4.js"); // the network as baked (helium-3's capture life, section 2)
 import { firstMinutes, OURS } from "../../atom/js/bbn.js";
 import { NAME4 } from "../../fusion/js/world.js";
 import * as NET3 from "../../fusion/js/net.js";
@@ -28,6 +29,14 @@ const range = (xs, n = 1) => `${f(Math.min(...xs), n)}–${f(Math.max(...xs), n)
 export function numbers() {
   const D = J("windows.json"), M = J("masscheck.json"), t = {}, oL = D.burn.find((b) => b.asOurs), oG = D.burnAlt?.find((b) => b.asOurs);
   D.burn = D.burn.filter((b) => !b.asOurs); if (D.burnAlt) D.burnAlt = D.burnAlt.filter((b) => !b.asOurs); // the grid's points; the star apart
+  // the two mass models' last comparison: this network's (burnAlt) or, where the grid couldn't be rebaked, the earlier network's (altBefore)
+  const AB = D.burnAlt ? { burn: D.burn, burnAlt: D.burnAlt } : D.altBefore ? { burn: D.altBefore.burn.filter((b) => !b.asOurs), burnAlt: D.altBefore.burnAlt.filter((b) => !b.asOurs) } : { burn: D.burn, burnAlt: [] };
+  { const L0 = {}; for (const b of AB.burn) (L0[b.kind] ??= []).push(b); const n0 = (k) => String(L0[k]?.length ?? 0);
+    const N4 = Object.values(NET4MOD.NET4), Bk = (b, k) => b.species.find((x) => x.key === k).B, gap = N4.map((b) => Bk(b, "1-3") - Bk(b, "2-3")), he3Q = gap.map((g) => g - W.Q_NP + W.ME), life = N4.map((b) => b.species.find((x) => x.key === "2-3").half / 3.15576e7);
+    if (!N4.every((b) => b.reactions.some((r) => r.r.join() === "2-3" && r.p.join() === "1-3"))) throw new Error("section 2 describes helium-3's capture, and data4.js has none: rates4.mjs amend");
+    Object.assign(t, { gapLo: f(Math.min(...gap), 2), gapHi: f(Math.max(...gap), 2), he3QLo: f(Math.min(...he3Q), 2), he3QHi: f(Math.max(...he3Q), 2), he3CoreLife: `${f(Math.min(...life), 0)}–${f(Math.max(...life), 0)}`,
+      dmHe3Lo: f(Math.min(...gap) + W.ME, 2), dmHe3Hi: f(Math.max(...gap) + W.ME, 2), mnH: f(W.Q_NP - W.ME, 3), dmOurs: f(W.Q_NP, 2) });
+    Object.assign(t, { altNow: D.burnAlt ? "yes" : "no", nHe3Before: n0("helium-3"), nHeBefore: n0("helium"), nPastBefore: n0("past helium"), THe3Before: L0["helium-3"] ? range(L0["helium-3"].map((b) => b.T / 1e6), 1) : "—" }); }
   const bis = (test, a, b) => { for (let i = 0; i < 50; i++) { const m = (a + b) / 2; if (test(m)) b = m; else a = m; } return b; };
   const Bd = (s) => deuteron(4, MN, s)?.B ?? 0;
   // the strong window and p + p
@@ -60,14 +69,14 @@ export function numbers() {
   const gxNet = [...new Set(D.burn.map((b) => b.gx))].sort((a, b) => a - b); t.gxNet = gxNet.join(", "); t.nPoints = String(D.burn.length);
   t.gxNetLo = f(gxNet[0] - gx0, 1); t.gxNetHi = f(gxNet.at(-1) - gx0, 1);
   // hydrogen burning at the network's points, under each mass model
-  const tally = (B) => { const o = {}; for (const b of B) (o[b.kind] ??= []).push(b); return o; }, L = tally(D.burn), G = tally(D.burnAlt ?? []);
+  const tally = (B) => { const o = {}; for (const b of B) (o[b.kind] ??= []).push(b); return o; }, L = tally(D.burn), G = tally(AB.burnAlt);
   const cnt = (o, k) => String(o[k]?.length ?? 0), Tr = (o, k) => (o[k] ? range(o[k].map((b) => b.T / 1e6), 1) : "—");
   Object.assign(t, { nHeL: cnt(L, "helium"), nHe3L: cnt(L, "helium-3"), nPastL: cnt(L, "past helium"), nHeG: cnt(G, "helium"), nHe3G: cnt(G, "helium-3"), nPastG: cnt(G, "past helium"),
     THeL: Tr(L, "helium"), THe3L: Tr(L, "helium-3"), TPastL: Tr(L, "past helium"), TPastG: Tr(G, "past helium"), THeG: Tr(G, "helium") });
-  const dis = D.burn.filter((b) => { const a = D.burnAlt?.find((x) => x.s === b.s && x.gx === b.gx); return a && a.kind !== b.kind; });
+  const dis = AB.burn.filter((b) => { const a = AB.burnAlt.find((x) => x.s === b.s && x.gx === b.gx); return a && a.kind !== b.kind; });
   t.nDisagree = String(dis.length); t.sDisagreeMax = String(Math.max(...dis.map((b) => b.s)));
-  const lowL = D.burn.filter((b) => b.s <= 1.55), lowG = (D.burnAlt ?? []).filter((b) => b.s <= 1.55 && b.kind === "past helium");
-  t.TlowL = range(lowL.map((b) => b.T / 1e6), 1); t.TlowG = range(lowG.map((b) => b.T / 1e6), 1); t.massMain = D.mass; t.massAlt = D.massAlt ?? "—";
+  const lowL = D.burn.filter((b) => b.s <= 1.55), lowG = AB.burnAlt.filter((b) => b.s <= 1.55 && b.kind === "past helium");
+  t.TlowL = range(lowL.map((b) => b.T / 1e6), 1); t.TlowG = lowG.length ? range(lowG.map((b) => b.T / 1e6), 1) : "—"; t.massMain = D.mass; t.massAlt = D.massAlt ?? D.altBefore?.massAlt ?? "—";
   // the mass model's check on ours and the ceryllium cycle's Q
   const cl = (k) => M.clusters.find((c) => c.k === k);
   for (const k of [3, 4, 5, 6]) { const c = cl(k); t[`cl${k}real`] = f(c.real, 1); t[`cl${k}lad`] = f(c.ladder, 1); t[`cl${k}grid`] = f(c.grid, 1); }
@@ -429,8 +438,12 @@ const PCHECKS = {
   opalHalfR: () => { const M = J("mistcheck.json").sets, v = ["1", "1.25", "1.6", "2", "3"].map((m) => M.opal.stars[m].ratio.halfR); return `${Math.min(...v).toFixed(2)}–${Math.max(...v).toFixed(2)}`; },
   metShareLo: () => +J("kappacheck.json").summary.metShare[0].toFixed(2),
   freeOverOpal0: () => J("kappacheck.json").summary.freeOverOpal0.map((x) => x.toFixed(2)).join("–"),
-  windowSplits: () => { const w = J("windows.json"), B = w.burn.filter((b) => !b.asOurs), A = w.burnAlt.filter((b) => !b.asOurs); return B.filter((b) => { const a = A.find((x) => x.s === b.s && x.gx === b.gx); return a && a.kind !== b.kind; }).length; },
-  windowKinds: () => { const B = J("windows.json").burn.filter((b) => !b.asOurs), n = (k) => B.filter((b) => b.kind === k).length; return `${n("past helium")}/${n("helium")}/${n("helium-3")}`; },
+  // the bound stage's comparison: the network of that stage, kept in windows.json as altBefore once the grid couldn't be rebaked
+  windowSplits: () => { const w0 = J("windows.json"), w = w0.burnAlt ? w0 : w0.altBefore, B = w.burn.filter((b) => !b.asOurs), A = w.burnAlt.filter((b) => !b.asOurs); return B.filter((b) => { const a = A.find((x) => x.s === b.s && x.gx === b.gx); return a && a.kind !== b.kind; }).length; },
+  windowKinds: () => { const w0 = J("windows.json"), B = (w0.altBefore ?? w0).burn.filter((b) => !b.asOurs), n = (k) => B.filter((b) => b.kind === k).length; return `${n("past helium")}/${n("helium")}/${n("helium-3")}`; },
+  he3Gap: () => { const g = Object.values(NET4MOD.NET4).map((b) => { const B = (k) => b.species.find((x) => x.key === k).B; return B("1-3") - B("2-3"); }); return `${Math.min(...g).toFixed(3)}–${Math.max(...g).toFixed(3)}`; },
+  windowKindsNow: () => { const B = J("windows.json").burn.filter((b) => !b.asOurs), n = (k) => B.filter((b) => b.kind === k).length; return `${n("past helium")}/${n("helium")}/${n("helium-3")}`; },
+  he3CoreLife: () => { const { NET4 } = NET4MOD, y = Object.values(NET4).map((b) => b.species.find((x) => x.key === "2-3").half / 3.15576e7); return `${Math.round(Math.min(...y))}–${Math.round(Math.max(...y))}`; },
   qboundMax4: () => { const by = {}; for (const b of JSON.parse(readFileSync(path.join(here, "../../fusion/qbound4.json"), "utf8")).bounds) { const k = `${b.d}/${b.s}`; if (!by[k] || b.K > by[k].K) by[k] = b; } return Math.max(...Object.values(by).filter((b) => b.d === 4).map((b) => b.Qupper)); },
   qboundOurs: () => { const q = JSON.parse(readFileSync(path.join(here, "../../fusion/qbound4.json"), "utf8")).bounds.filter((b) => b.d === 3); return q.reduce((a, b) => (b.K > a.K ? b : a)).Qupper; },
   oursFixedHalf: () => J("lifetimes.json").ours.thGyr,
