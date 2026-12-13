@@ -231,7 +231,9 @@ all six streets and lets one axis (here east, black) cross with no light, while 
 | 9 | 16.6 s, 363 s (651 m) | 8.8 s, 273 s (748 m) | −25% (129.6 km against 194.4) | 7.5 s, 329 s (926 m) |
 
 : **Table 1.** The six-way grid against the woodpile, signals, 3 seeds of 20 minutes each. The woodpile's wait at a
-light is about half the six-way's (47–53%), and its trips are faster at every size despite driving
+light is about half the six-way's (47–53%), as Webster's uniform delay at low flow, r²/2c with red r and cycle
+c, predicts for two phases against three (7.7 s against 17.5 s; measured 7.6–8.8 s and
+16.2–16.8 s), and its trips are faster at every size despite driving
 91–97 m further, one to two blocks (a car changes direction by climbing or dropping a layer). The pass-through
 variant keeps every street and sends one axis straight through each junction; its trips run 42–43% further.
 

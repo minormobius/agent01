@@ -216,7 +216,9 @@ all six streets and lets one axis (here east, black) cross with no light, while 
 {{table:fourway}}
 
 : **Table 1.** The six-way grid against the woodpile, signals, {{fw.seeds}} seeds of {{fw.minutes}} minutes each. The woodpile's wait at a
-light is about half the six-way's ({{fw.wait}}), and its trips are faster at every size despite driving
+light is about half the six-way's ({{fw.wait}}), as Webster's uniform delay at low flow, r²/2c with red r and cycle
+c, predicts for two phases against three ({{fw.u2}} s against {{fw.u3}} s; measured {{fw.waits.four}} and
+{{fw.waits.six}}), and its trips are faster at every size despite driving
 {{fw.extra}} further, one to two blocks (a car changes direction by climbing or dropping a layer). The pass-through
 variant keeps every street and sends one axis straight through each junction; its trips run {{fw.further}} further.
 
