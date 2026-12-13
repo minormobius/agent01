@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-12T20:46:21.163Z",
+ "generated": "2026-12-13T19:57:54.441Z",
  "span": {
   "from": 1683849600000,
-  "to": 1797105600000,
-  "hours": 30891,
-  "years": 3.526
+  "to": 1797188400000,
+  "hours": 30914,
+  "years": 3.529
  },
  "parameters": {
   "baseline": 0.0000125,
@@ -12,30 +12,30 @@
   "note": "Hyperliquid, per hour"
  },
  "premium": {
-  "mean": 0.00002907,
+  "mean": 0.00002871,
   "distribution": {
    "0": -0.0016246,
    "1": 0.00528466,
-   "0.01": -0.00066848,
-   "0.05": -0.00055112,
-   "0.25": -0.00039689,
-   "0.5": -0.00011264,
-   "0.75": 0.00038554,
-   "0.95": 0.00097421,
-   "0.99": 0.00142138
+   "0.01": -0.00066843,
+   "0.05": -0.00055121,
+   "0.25": -0.00039702,
+   "0.5": -0.00011329,
+   "0.75": 0.00038492,
+   "0.95": 0.00097374,
+   "0.99": 0.00142097
   },
-  "sharePositive": 0.4332
+  "sharePositive": 0.4329
  },
  "clamp": {
-  "sharePinnedAtBaseline": 0.5222,
-  "shareOutsideBand": 0.3018,
+  "sharePinnedAtBaseline": 0.5221,
+  "shareOutsideBand": 0.3019,
   "modelErrorMedian": 4.6e-7,
-  "modelErrorP99": 0.000807469,
+  "modelErrorP99": 0.0008070048,
   "modelErrorMax": 0.00418658,
   "pinRateByDepth": [
    {
     "withinBp": 5,
-    "hours": 21197,
+    "hours": 21211,
     "pinned": 0.7226
    },
    {
@@ -56,14 +56,14 @@
   ]
  },
  "carry": {
-  "cumulative": 0.48868,
-  "annualised": 0.138579,
-  "shareLongsPaid": 0.8726
+  "cumulative": 0.488763,
+  "annualised": 0.138499,
+  "shareLongsPaid": 0.8724
  },
  "correlation": {
   "note": "premium_t vs log return. lag<0 = past, lag>0 = future.",
   "lags": {
-   "0": 0.0048,
+   "0": 0.0047,
    "1": 0.006,
    "3": 0.0026,
    "6": 0.0072,
@@ -73,20 +73,20 @@
    "-1": 0.0552
   },
   "trailing": {
-   "1": 0.0048,
+   "1": 0.0047,
    "6": 0.0704,
-   "24": 0.0914,
-   "72": 0.2084,
-   "168": 0.3465
+   "24": 0.0911,
+   "72": 0.2085,
+   "168": 0.3455
   },
   "forward": {
-   "1": 0.0064,
+   "1": 0.0063,
    "6": 0.014,
-   "24": 0.0331,
-   "72": 0.0404,
+   "24": 0.0329,
+   "72": 0.0405,
    "168": 0.0607
   },
-  "samples": 30881
+  "samples": 30904
  },
  "regimes": [
   {
@@ -115,11 +115,11 @@
   },
   {
    "year": 2026,
-   "hours": 8301,
-   "meanPremium": -0.00035027,
-   "fundingPaid": 0.053512,
-   "annualised": 0.056471,
-   "sharePositive": 0.0632
+   "hours": 8324,
+   "meanPremium": -0.00035057,
+   "fundingPaid": 0.053596,
+   "annualised": 0.056403,
+   "sharePositive": 0.0631
   }
  ]
 }
