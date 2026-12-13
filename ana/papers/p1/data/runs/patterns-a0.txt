@@ -1,0 +1,39 @@
+A cube of city 300 m a side; each pattern's road scaled to the grid's 21.6 km.
+
+| pattern | junctions (lit, rings) | streets | road | street, median | streets a junction |
+|---|---|---|---|---|---|
+| grid, six-way | 125 (125, 0) | 300 | 21.6 km | 60 m | 4.80 |
+| grid, woodpile | 125 (125, 0) | 200 | 14.4 km | 60 m | 3.20 |
+| Kelvin foam | 324 (270, 0) | 549 | 20.7 km | 20 m | 3.39 |
+| diamond | 384 (276, 0) | 644 | 22.8 km | 23 m | 3.35 |
+| Voronoi, random | 207 (188, 0) | 458 | 21.7 km | 16 m | 4.43 |
+| Voronoi, relaxed | 230 (215, 0) | 532 | 22.0 km | 14 m | 4.63 |
+| Kelvin, rings | 324 (0, 270) | 549 | 20.7 km | 16 m | 3.39 |
+| diamond, rings | 384 (0, 276) | 644 | 22.8 km | 13 m | 3.35 |
+| Voronoi random, rings | 90 (15, 58) | 226 | 21.7 km | 32 m | 5.02 |
+| Voronoi relaxed, rings | 89 (6, 71) | 271 | 22.0 km | 26 m | 6.09 |
+
+Micro simulation (fast model's commute in brackets). Demand ×0.5 = 5760, ×1 = 11520, ×1.5 = 17280 trips an hour.
+
+| pattern | centres | ×0.5 | ×1 | ×1.5 |
+|---|---|---|---|---|
+| grid, six-way | 1 | steady, 191 s (81 s) | steady, 220 s (82 s) | locking: 14085 done (83 s) |
+| grid, six-way | 4 | steady, 183 s (78 s) | steady, 205 s (78 s) | steady, 236 s (79 s) |
+| grid, woodpile | 1 | steady, 176 s (56 s) | steady, 207 s (57 s) | locking: 12375 done (59 s) |
+| grid, woodpile | 4 | steady, 164 s (54 s) | steady, 201 s (55 s) | locking: 13800 done (56 s) |
+| Kelvin foam | 1 | steady, 225 s (68 s) | locking: 7080 done (69 s) | locking: 5640 done (70 s) |
+| Kelvin foam | 4 | locking: 5085 done (66 s) | locking: 9660 done (67 s) | locking: 3960 done (67 s) |
+| diamond | 1 | steady, 195 s (63 s) | steady, 231 s (64 s) | locking: 10680 done (65 s) |
+| diamond | 4 | steady, 208 s (61 s) | steady, 230 s (62 s) | locking: 13875 done (63 s) |
+| Voronoi, random | 1 | steady, 177 s (43 s) | locking: 6465 done (43 s) | locking: 3735 done (44 s) |
+| Voronoi, random | 4 | steady, 173 s (42 s) | locking: 6015 done (43 s) | locking: 3045 done (44 s) |
+| Voronoi, relaxed | 1 | locking: 5010 done (43 s) | locking: 6255 done (44 s) | locking: 3390 done (44 s) |
+| Voronoi, relaxed | 4 | steady, 167 s (42 s) | locking: 6855 done (43 s) | locking: 5505 done (43 s) |
+| Kelvin, rings | 1 | steady, 110 s (44 s) | locking: 6000 done (45 s) | locking: 3930 done (47 s) |
+| Kelvin, rings | 4 | steady, 108 s (43 s) | locking: 7380 done (44 s) | locking: 4425 done (45 s) |
+| diamond, rings | 1 | steady, 104 s (41 s) | locking: 5955 done (43 s) | locking: 5145 done (44 s) |
+| diamond, rings | 4 | locking: 5175 done (40 s) | locking: 9345 done (41 s) | locking: 6015 done (42 s) |
+| Voronoi random, rings | 1 | steady, 121 s (33 s) | locking: 7305 done (34 s) | locking: 5130 done (35 s) |
+| Voronoi random, rings | 4 | steady, 116 s (33 s) | locking: 7500 done (34 s) | locking: 4575 done (34 s) |
+| Voronoi relaxed, rings | 1 | steady, 110 s (33 s) | locking: 7185 done (34 s) | locking: 4575 done (35 s) |
+| Voronoi relaxed, rings | 4 | steady, 107 s (32 s) | locking: 9345 done (33 s) | locking: 4890 done (33 s) |

@@ -113,6 +113,30 @@
    "records": 24
   },
   {
+   "file": "data/runs/patterns-a0.json",
+   "bytes": 27584,
+   "sha256": "659175ed837b30add9c9727767f7fa97109071c0e4684db11d0aa1d9ef3795fa",
+   "madeBy": "ACCEL=0 node ana/dice/tools/patterns.mjs 4 12 4",
+   "commit": "47bf06fd7eef8efd23392cd2bb9e5f86b4e2e695",
+   "dirty": false,
+   "node": "v22.23.5",
+   "started": "2026-12-13T20:31:17.321Z",
+   "finished": "2026-12-13T20:48:59.013Z",
+   "records": 60
+  },
+  {
+   "file": "data/runs/patterns-a1.json",
+   "bytes": 27551,
+   "sha256": "298a1fc4f4ce9fa60fa0079e0733522bd0a955c599b285256a6f5345f70a5af9",
+   "madeBy": "ACCEL=1 node ana/dice/tools/patterns.mjs 4 12 4",
+   "commit": "b39637dbc5f1702f520a38d7f157ef7aaabb6cc7",
+   "dirty": false,
+   "node": "v22.23.5",
+   "started": "2026-12-13T20:48:59.055Z",
+   "finished": "2026-12-13T21:07:51.028Z",
+   "records": 60
+  },
+  {
    "file": "data/runs/robust.json",
    "bytes": 152680,
    "sha256": "2956a65cf5eead59395094a21c6e0070d074fbc2ee1b43ccdb06f5a4d928c621",
