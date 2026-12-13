@@ -9785,6 +9785,16 @@
    "discovered": true
   },
   {
+   "id": "rxiv/lexicons",
+   "name": "lexicons",
+   "url": "https://rxiv.mino.mobi/lexicons/",
+   "cat": "bluesky",
+   "commits": 0,
+   "age": "hot",
+   "parent": "rxiv",
+   "discovered": true
+  },
+  {
    "id": "rxiv/minomobi.com",
    "name": "minomobi.com",
    "url": "https://rxiv.mino.mobi/minomobi.com/",

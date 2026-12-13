@@ -16,11 +16,12 @@
      <handle>/<slug>/v<n>/source/<path>           every text file of the version as the record holds it (Markdown,
                                                   LaTeX, BibTeX, CSL-JSON, CSV), plus source/index.html listing all
      spec/index.html                              the spec, rendered
+     lexicons/index.html                          the lexicons as a reference page (tools/lexdoc.mjs)
      robots.txt, sitemap.xml, llms.txt
 
    Everything under <handle>/ is this script's: a file there it did not write is removed. Figures and other binary
    files are not copied: their <img> and links point at the author's PDS (com.atproto.sync.getBlob), the record's own
-   home. Output is a pure function of mirror/, papers.json and SPEC.md, so --check is exact. */
+   home. Output is a pure function of mirror/, papers.json, SPEC.md and lexicons/, so --check is exact. */
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync, statSync } from "node:fs";
 import { join, dirname, relative } from "node:path";
@@ -28,6 +29,7 @@ import temml from "../vendor/temml/temml.mjs";
 import { render, esc, plain } from "../js/pandoc.js";
 import { makeCiter, normalize } from "../js/cite.js";
 import { latexToMarkdown, parseBib } from "../js/latex.js";
+import { lexiconPage, anchor } from "./lexdoc.mjs";
 import { NS, card, homeHtml, authorHtml, paperHtml, cleanBody, tocOf, linkRewriter, readableDocs, docHref, pdfOf, getRecordUrl, getBlobUrl, ROLE, fmtBytes, reviewTemplate } from "../js/page.js";
 
 const HERE = dirname(new URL(import.meta.url).pathname);
@@ -78,7 +80,7 @@ ${NOTE}
 <link rel="stylesheet" href="/css/rxiv.css">
 ${head}</head>
 <body>
-<nav class="bar"><a class="brand" href="/">r<span>x</span>iv</a><span class="tag">open papers on the AT Protocol</span><span class="grow"></span><a href="/">papers</a><a href="/spec/">spec</a><a href="https://mino.mobi">mino.mobi</a></nav>
+<nav class="bar"><a class="brand" href="/">r<span>x</span>iv</a><span class="tag">open papers on the AT Protocol</span><span class="grow"></span><a href="/">papers</a><a href="/spec/">spec</a><a href="/lexicons/">lexicons</a><a href="https://mino.mobi">mino.mobi</a></nav>
 <main id="main"${app ? ` data-prerendered="${esc(path)}"` : ""}>
 ${main}
 </main>
@@ -196,7 +198,7 @@ put(`${HANDLE}/index.html`, shell({
   path: `/${HANDLE}/`, title: `${HANDLE} · rxiv`, description: `The papers in ${HANDLE}'s repository (${DID}).`,
   head: `<link rel="canonical" href="${ORIGIN}/${HANDLE}/">\n`, main: authorHtml({ handle: HANDLE, did: DID, pds: PDS }, cards),
 }));
-sitemap.unshift(["/", ""], [`/${HANDLE}/`, ""], ["/spec/", ""]);
+sitemap.unshift(["/", ""], [`/${HANDLE}/`, ""], ["/spec/", ""], ["/lexicons/", ""]);
 
 /* ─────────── the spec ─────────── */
 const LEX = ["paper", "version", "review", "defs"];
@@ -206,8 +208,41 @@ put("spec/index.html", shell({
   head: `<link rel="canonical" href="${ORIGIN}/spec/">\n<link rel="alternate" type="text/markdown" href="/spec/SPEC.md">\n`,
   main: `<div class="doc"><article class="paper"><div class="body" id="body">${render(readFileSync(join(SITE_DIR, "spec", "SPEC.md"), "utf8"), { math }).html}</div>
 <p class="small muted">This page is <a href="/spec/SPEC.md">SPEC.md</a>, rendered by the reader's own renderer. The lexicons:
-${LEX.map((l) => `<a href="/lexicons/${NS}.${l}.json">${l}</a>`).join(", ")}.</p></article></div>`,
+${LEX.map((l) => `<a href="/lexicons/#${l}">${l}</a>`).join(", ")} (<a href="/lexicons/">every field</a>).</p></article></div>`,
 }));
+
+/* ─────────── the lexicons ─────────── */
+{
+  const lexicons = LEX.map((l) => JSON.parse(readFileSync(join(SITE_DIR, "lexicons", `${NS}.${l}.json`), "utf8")));
+  // live examples: the first paper, its latest version, and that version's review template
+  const P = papers[0], v = P.latest, base = `/${HANDLE}/${P.rkey}/v${v.value.version}`;
+  const ex = {
+    paper: getRecordUrl(PDS, DID, `${NS}.paper`, P.rkey),
+    version: getRecordUrl(PDS, DID, `${NS}.version`, v.uri.split("/").pop()),
+    review: `${base}/review.json`,
+  };
+  const a = (l, d) => `<a href="#${anchor(`${NS}.${l}`, d)}"><code>${d && d !== "main" ? `${l}#${d}` : l}</code></a>`;
+  const intro = `<p>Four lexicons under <code>${NS}</code>. Three are records, written to an AT Protocol repository with
+<code>com.atproto.repo.createRecord</code>; the fourth holds the types they share. What each field is for, and why, is in
+<a href="/spec/">the spec</a>. This page is the fields themselves.</p>
+<div class="table-wrap"><table class="lx-table lx-map"><thead><tr><th>Record</th><th>Lives in</th><th>Record key</th><th>Points at</th><th>Example</th></tr></thead><tbody>
+<tr><td>${a("paper")}</td><td>the authors' repository</td><td>the paper's slug</td><td>its versions (<code>latest</code>, <code>versions</code>), by uri and CID</td><td><a href="${esc(ex.paper)}">${esc(P.rkey)}</a></td></tr>
+<tr><td>${a("version")}</td><td>the authors' repository</td><td><code>&lt;slug&gt;-v&lt;n&gt;</code></td><td>its paper (<code>paper</code>) and the version before it (<code>previous</code>); its files as blobs (${a("defs", "source")})</td><td><a href="${esc(ex.version)}">${esc(v.uri.split("/").pop())}</a></td></tr>
+<tr><td>${a("review")}</td><td>the <em>reviewer's</em> repository</td><td>a TID</td><td>the version it read (<code>subject</code>, by uri and CID), its paper (<code>paper</code>), the review it answers (<code>respondsTo</code>)</td><td><a href="${esc(ex.review)}">a template</a></td></tr>
+</tbody></table></div>
+<p>A version never changes once published: its CID is what a citation or a review pins. The paper record is the one
+that moves, pointing at each new version. A reader finds a paper's reviews by backlink (any record whose
+<code>paper</code> is the paper's at-uri), not by a list the authors keep.</p>
+<p><strong>Reading the tables.</strong> <em>Known values</em> are the values a reader understands, not a closed set: a
+reader shows an unknown value as written. Text limits are in characters (graphemes) and in UTF-8 bytes; array limits
+count items. A <em>strongRef</em> is an at-uri with the CID of the record it named when it was written.</p>`;
+  put("lexicons/index.html", shell({
+    path: "/lexicons/", title: "The lexicons · rxiv", app: false,
+    description: `Every field of rxiv's lexicons (${LEX.map((l) => `${NS}.${l}`).join(", ")}): type, limits, known values, meaning.`,
+    head: `<link rel="canonical" href="${ORIGIN}/lexicons/">\n${LEX.map((l) => `<link rel="alternate" type="application/json" href="/lexicons/${NS}.${l}.json">`).join("\n")}\n`,
+    main: lexiconPage(lexicons, intro),
+  }));
+}
 
 /* ─────────── for crawlers and agents ─────────── */
 put("robots.txt", `# rxiv: everything here is meant to be read, by people and by machines.\nUser-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
@@ -262,7 +297,8 @@ The papers above are in \`${DID}\` (${HANDLE}), whose PDS is ${PDS}.
 ## The spec
 
 - [The spec](${ORIGIN}/spec/) ([as Markdown](${ORIGIN}/spec/SPEC.md))
-${LEX.map((l) => `- [${NS}.${l}](${ORIGIN}/lexicons/${NS}.${l}.json)`).join("\n")}
+- [The lexicons, field by field](${ORIGIN}/lexicons/); the schema files:
+${LEX.map((l) => `  - [${NS}.${l}](${ORIGIN}/lexicons/${NS}.${l}.json)`).join("\n")}
 - [This site's code](https://github.com/minormobius/agent01/tree/main/rxiv)
 `);
 put("llms.txt", llm.join("\n"));

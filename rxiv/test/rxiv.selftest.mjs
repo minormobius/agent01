@@ -28,7 +28,7 @@ ok((await blobCid(new TextEncoder().encode("hello world"))) === "bafkreifzjut3te
 
 /* 2 ── lexicons, and a validator for the subset they use */
 const LEX = new Map();
-for (const f of readdirSync(join(RXIV, "lexicons"))) { const l = readJson(join(RXIV, "lexicons", f)); LEX.set(l.id, l); ok(f === l.id + ".json" && l.lexicon === 1, `lexicon file ${f}`); }
+for (const f of readdirSync(join(RXIV, "lexicons")).filter((f) => f.endsWith(".json"))) { const l = readJson(join(RXIV, "lexicons", f)); LEX.set(l.id, l); ok(f === l.id + ".json" && l.lexicon === 1, `lexicon file ${f}`); }
 LEX.set("com.atproto.repo.strongRef", { id: "com.atproto.repo.strongRef", defs: { main: { type: "object", required: ["uri", "cid"], properties: { uri: { type: "string", format: "at-uri" }, cid: { type: "string", format: "cid" } } } } });
 const graphemes = (s) => [...new Intl.Segmenter().segment(s)].length;
 function resolve(ref, from) {
@@ -121,6 +121,19 @@ for (const p of idx.papers) {
   const html = existsSync(f) ? readFileSync(f, "utf8") : "";
   ok(html.includes("<h2") && html.length > 20000 && !/<main id="main"[^>]*>\s*<p class="muted">loading/.test(html), `${p.rkey}: static page carries the paper`);
   ok(html.includes('name="citation_title"') && html.includes("/source/paper.md") && (!html.includes("<math") || html.includes('encoding="application/x-tex"')), `${p.rkey}: static page has citation meta, a source link, and the TeX of its math`);
+}
+// the lexicons page: every definition of every lexicon has its section, every field its row, every ref a target
+{
+  const { anchor } = await import("../tools/lexdoc.mjs");
+  const f = join(RXIV, "lexicons", "index.html");
+  const html = existsSync(f) ? readFileSync(f, "utf8") : "";
+  const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
+  for (const [nsid, l] of [...LEX].filter(([n]) => n.startsWith("com.minomobi.rxiv."))) for (const [name, def] of Object.entries(l.defs)) {
+    ok(ids.has(anchor(nsid, name)), `lexicons page: a section for ${nsid}#${name}`);
+    for (const field of Object.keys((def.record || def).properties || {})) ok(html.includes(`<code class="lx-name">${field}</code>`), `lexicons page: ${nsid}#${name} lists ${field}`);
+  }
+  const dangling = [...html.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]).filter((h) => !ids.has(h));
+  ok(!dangling.length, `lexicons page: links to missing sections: ${dangling.join(", ")}`);
 }
 for (const f of ["robots.txt", "sitemap.xml", "llms.txt"]) ok(existsSync(join(RXIV, f)) && !readFileSync(join(RXIV, f), "utf8").includes("<main"), `${f} is real, not the shell`);
 } else console.log("(no mirror/: skipping its checks)");

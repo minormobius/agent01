@@ -1,7 +1,7 @@
 # rxiv: papers as AT Protocol records {.p-title}
 
-*Specification, draft 0.1, 2026-12-07. Lexicons `com.minomobi.rxiv.*`. The four schema files are at
-[/lexicons/](https://rxiv.mino.mobi/lexicons/com.minomobi.rxiv.version.json). Comments, objections and other readers
+*Specification, draft 0.1, 2026-12-07. Lexicons `com.minomobi.rxiv.*`. Every field of the four schemas is at
+[/lexicons/](https://rxiv.mino.mobi/lexicons/). Comments, objections and other readers
 are welcome; the reader at [rxiv.mino.mobi](https://rxiv.mino.mobi) is one implementation, not the definition.*
 
 ## What this is for

@@ -56,8 +56,9 @@ The papers above are in `did:plc:gd6m4mw3km2betcnbbs6362q` (minomobi.com), whose
 ## The spec
 
 - [The spec](https://rxiv.mino.mobi/spec/) ([as Markdown](https://rxiv.mino.mobi/spec/SPEC.md))
-- [com.minomobi.rxiv.paper](https://rxiv.mino.mobi/lexicons/com.minomobi.rxiv.paper.json)
-- [com.minomobi.rxiv.version](https://rxiv.mino.mobi/lexicons/com.minomobi.rxiv.version.json)
-- [com.minomobi.rxiv.review](https://rxiv.mino.mobi/lexicons/com.minomobi.rxiv.review.json)
-- [com.minomobi.rxiv.defs](https://rxiv.mino.mobi/lexicons/com.minomobi.rxiv.defs.json)
+- [The lexicons, field by field](https://rxiv.mino.mobi/lexicons/); the schema files:
+  - [com.minomobi.rxiv.paper](https://rxiv.mino.mobi/lexicons/com.minomobi.rxiv.paper.json)
+  - [com.minomobi.rxiv.version](https://rxiv.mino.mobi/lexicons/com.minomobi.rxiv.version.json)
+  - [com.minomobi.rxiv.review](https://rxiv.mino.mobi/lexicons/com.minomobi.rxiv.review.json)
+  - [com.minomobi.rxiv.defs](https://rxiv.mino.mobi/lexicons/com.minomobi.rxiv.defs.json)
 - [This site's code](https://github.com/minormobius/agent01/tree/main/rxiv)
