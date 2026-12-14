@@ -33,9 +33,9 @@ _Regenerated 2026-12-14 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-12-14, 100 members / 261 posts):
+**Neighborhood spark** (bisk 2026-12-14, 100 members / 263 posts):
 - Mood: Overcast ☁ (trust)
-- Distinctive words: languid, openai, btw
+- Distinctive words: distill, languid, bluesky
 - Top post: "it's kind of refreshing to see them say shit like this without euphemism so i am not pointing to five blog posts in priv" — @segyges.bsky.social
 <!-- BRIEF_END -->
 
