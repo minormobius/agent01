@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="90a70f83d655e357e0221da7b507d587cd8299daa1a5aeda999026ce2587a203" />
+<meta name="source-sha256" content="3bfb64a20f5fda4dd765761c37c57648f5714a56044a5dbcbd0cce5e0c52f8d1" />
 <title>Paper 4 · Supplement S1: how the model was built, and what each stage changed</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../../p1/paper.css" />
@@ -37,7 +37,7 @@ within two days, and only the last of those rests on something that
 cannot move: a variational bound.</p>
 <p>Second, a sequence of improvements can look like tuning until the
 answer looks right. Against that, each stage below states whether a
-decision rule was fixed before its results came in. 15 of the 23 stages
+decision rule was fixed before its results came in. 15 of the 24 stages
 had none: their results were read as they came. That is said plainly
 rather than reconstructed after the fact.</p>
 <p><strong>What enters this record.</strong> A stage enters when it
@@ -1471,6 +1471,37 @@ in 4D)</td>
 </tr>
 </tbody>
 </table></div>
+<h3
+id="s1.24-sections-35-rerun-on-the-network-with-helium-3s-capture-rules-and-expectations-fixed-first-2026-12-14">S1.24
+Sections 3–5 rerun on the network with helium-3’s capture (rules and
+expectations fixed first) (2026-12-14)</h3>
+<p><strong>Replaced:</strong> the energy law (eps4.json), the zero-age
+sequences (lifetimes-1, gravity-1), the Sun analogues and every aged
+track, all computed on the network before helium-3’s capture, where
+helium-3 stranded as ash at s ≥ 1.7. <strong>By:</strong> the same tools
+on data4.js with the capture and the adopted variational gap (he3amend):
+eps4.mjs, mainseq.mjs net (the 96 sequences of lifetimes-1 and
+gravity-1), lifetimes4 and gravity4, then the evolve4 ladders (Ledoux ΔX
+0.02 the main column, Schwarzschild beside it, tag he3).</p>
+<p><strong>Decision rule, fixed before the results:</strong> Fixed
+2026-12-14, before any result. (1) Nothing is re-chosen: the Sun
+analogue stays the star whose zero-age core halves its hydrogen in our
+zero-age Sun’s 11.1 Gyr, at each G and s; G 10⁻¹⁷ stays the chosen
+gravity; the G 10⁻¹⁷ ladders keep their masses in M_Ch; Ledoux ΔX 0.02
+stays the main column with Schwarzschild beside it; stops and
+checkpoints that no longer re-solve are lower bounds, as in the F02
+rerun. (2) Every moved number replaces its predecessor, which is kept as
+then; no result is dropped for being unwelcome. (3) Expected, from the
+sandbox energy law of 2026-12-13 and the physics (helium-3 now ending as
+helium-4, about four times the energy a proton where it stranded): ε̄
+×3–5 below 10 MK and ×1–2 at 10–30 MK; a star of a given mass needs less
+hydrogen for its light where helium-3 stranded (s ≥ 1.7, part of 1.65),
+so there the analogues move to heavier stars and the lives at fixed mass
+lengthen; at s ≤ 1.6 analogue masses and aged half-lives move by 10% or
+less. (4) Reported to the PI before the regeneration goes on: any s ≤
+1.6 analogue or aged half-life moving by more than 10%, any centre
+changing its outcome (past helium or helium), a new kind of stop, or any
+move against the directions in (3).</p>
 
 </div>
 <div class="p-source">Generated from <code>papers/p2/text/stages.md</code>: every number in it is read by <code>build.mjs</code> from the computed data or the solvers, so this text says what the code does.</div>
