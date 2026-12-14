@@ -28,7 +28,13 @@ pair (`freePlan`). Then ⌊m²/4⌋ lanes per axis cross without ever meeting, w
 ## The model (all published)
 
 - **Car following:** IDM (Treiber, Hennecke & Helbing 2000), v0 = 13.9 m/s, T = 1.2 s, s0 = 2 m, a = 1.5, b = 2.
-- **Lane changes:** MOBIL's safety test (b_safe = 4).
+- **Lane changes:** MOBIL (Kesting, Treiber & Helbing 2007): the safety test (b_safe = 4), and the incentive
+  ã_c − a_c + p(ã_n − a_n + ã_o − a_o) > Δa_th with p = 0.25, Δa_th = 0.1 m/s², symmetric, between lanes that serve
+  the route equally well (within `OK_SLACK` of the best lane's score). A lane the route needs is still a mandatory
+  change. (Until 2026-12 only the safety test was modelled, and through traffic piled into one lane: on the cube at
+  the peak and twice it, the busier lane of a two-lane street-direction held 81–85% of its cars, where splitting them
+  at random would give 69–73%. With the incentive: 63–65% with the free plan off, 76–77% with it on, where it keeps
+  through traffic to its lanes by design.)
 - **Signals:** fixed time, one phase per axis (two in 2D, three in 3D); **Webster timing** sets the cycle to
   C0 = (1.5L + 5)/(1 − Y) and splits the green by flow ratio. Cars enter on amber if they reach the line on green.
 - **No lights:** each car books the junction voxels its path crosses, for the times it will be in them
@@ -178,8 +184,16 @@ Two ways to put a roundabout on a junction where six streets meet (`js/rings.js`
 Rings carry no parking (their sheath is left empty), and cars on a ring keep the right of way. A car entering
 **takes gaps**: it goes only if no ring car will reach the mouth from 1 s before it to `GAP.tc` − 1 s after it
 (`GAP.tc` = 5.2 s, the HCM single-lane critical headway). It counts ring cars at the mouth, on the arc before it, and
-already booked onto that arc. Crossings on a roundabout city accelerate: a granted car pulls away from where it
-stands (`net.accelerate`), and room to leave is projected, not asked of now. Roundabouts also fix the one-way
+already booked onto that arc. Crossings on a roundabout city accelerate (`net.accelerate`): the crossing is
+*planned* (`crossPlan`): the car's own run from where it stands, by IDM behind the car ahead of it on the way out
+(held at its present speed), until its tail is out; a car that could not clear in `PLAN_T` s is not let in (don't block
+the box). Its zones are booked by that plan, and it then drives by IDM, behind the car ahead on its lane, the car ahead
+bound for its lane out and the car ahead from its lane in, and short of any zone that a car booked there earlier has
+not yet left (`orderAhead`: every wait runs back in booked time, so none goes round in a circle; a late car keeps its
+zones, an early one waits its turn). Checked on a ring of 48 junctions with no lights against IDM's equilibrium flow
+(within 2% from k = 0.04 to 0.12 veh/m) and in a busy cube city (no two cars in a junction within 2.4 m).
+History: first a free pull-away was booked and the room to leave projected separately; in a queue the car was set
+down 0.5 m from the one ahead (`PREREG-MFD.md` in the paper). Roundabouts also fix the one-way
 problem: every roundabout city is connected, one-way streets included, because a ring is a way round.
 
 **Checked as in the field** (selftest 10). On a single-lane ring, with a random circulating stream fed in (shifted

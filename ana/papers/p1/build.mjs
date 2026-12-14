@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { capacityFigure } from './figures/make.mjs';
 import { fromRuns } from './runs.mjs';
 import * as D from '../../dice/js/dice.js';
-import { GAP } from '../../dice/js/net.js';
+import { GAP, PLAN_T } from '../../dice/js/net.js';
 import { PITCH } from '../../dice/js/lanes.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), J = (f) => JSON.parse(readFileSync(join(HERE, 'data', f), 'utf8'));
@@ -150,7 +150,7 @@ export function lanePeak() {
 /** The model constants the text quotes from recorded.json, against the engine's own. */
 export function constants() {
   const V = REC.values, I = D.IDM;
-  const pairs = [['idm_v0', I.v0], ['idm_T', I.T], ['idm_s0', I.s0], ['idm_a', I.a], ['idm_b', I.b], ['idm_L', I.L], ['idm_delta', I.delta], ['turn_v', D.TURN_V], ['gap_tc', GAP.tc], ['gap_after', GAP.after], ['pitch_m', PITCH], ['tube_m', 4 * PITCH]];
+  const pairs = [['idm_v0', I.v0], ['idm_T', I.T], ['idm_s0', I.s0], ['idm_a', I.a], ['idm_b', I.b], ['idm_L', I.L], ['idm_delta', I.delta], ['turn_v', D.TURN_V], ['gap_tc', GAP.tc], ['gap_after', GAP.after], ['b_safe', D.B_SAFE], ['mobil_p', D.MOBIL.p], ['mobil_th', D.MOBIL.th], ['plan_t', PLAN_T], ['pitch_m', PITCH], ['tube_m', 4 * PITCH]];
   return pairs.map(([k, v]) => ({ k, recorded: V[k], engine: v, same: V[k] === v }));
 }
 /** Section 8's claims, each as the text states it, held to the data by test/paper.selftest.mjs. */

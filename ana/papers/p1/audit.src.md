@@ -18,9 +18,10 @@ change. Trips come from sampled land: a 60 m block of 1,200 people, 15% driving 
 peak* (×1) of 180 trips an hour a block. A run is *steady* if over its last four minutes it delivers at least 90% of
 demand and the cars on the road grow by less than 2% of them plus a tenth of a minute's demand a minute.
 
-**How cars cross a junction** matters (A7). In the paper's setting, a car granted a movement pulls away from where it
-stands at IDM's acceleration and is let go only if the cars ahead on its exit lane, pulling away too, will have left it
-room ({{v.idm_L}} m plus s₀) when it gets there. The older rule, reported beside it: cross at a steady speed of at
+**How cars cross a junction** matters (A7). In the paper's setting, the crossing is planned: the car's run from where
+it stands by IDM behind the car ahead on its way out (held at its present speed), until its tail is out; it is let in
+only if that run clears within {{v.plan_t}} s, its cubes are booked by the plan, and it then drives by IDM and short of
+any cube a car booked earlier has not yet left. The older rule, reported beside it: cross at a steady speed of at
 least 3 m/s, let go once the last car on the exit lane is 8.5 m in.
 
 ---

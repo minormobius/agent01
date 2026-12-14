@@ -188,7 +188,7 @@ One static site: no build, no worker script, no bindings (worker `ana`, assets o
 - **DICE at `/dice/`**: city blocks as cubes (2 to 10 a side; eight to start) and traffic, against the same city in 2D. A lane is a
   cell of the street tube's cross-section (`js/lanes.js`, no DOM: n × n cells, ring parks, core drives; round tubes
   from the circles-in-a-circle optima; `freePlan`, ⌊m²/4⌋ lanes per axis that cross without meeting). `js/dice.js`
-  (no DOM): `makeCity`, `step` (IDM, MOBIL safety, fixed-time signals with Webster's cycle, or junction voxels booked
+  (no DOM): `makeCity`, `step` (IDM, MOBIL safety and incentive, fixed-time signals with Webster's cycle, or junction voxels booked
   by reservation), fewest-turn routes, `oneWayDir` for n = 3, parking slots and trips. `js/main.js`: the
   page on the map tools (WebGL; selection card, pivot, sections, measure, 2–10 dice a side, simulation time-budgeted
   at 12 ms a frame), the two-fronts battle. Routes come from one distance table per destination (`distTo`, N² × 16 B:
@@ -208,7 +208,11 @@ One static site: no build, no worker script, no bindings (worker `ana`, assets o
   three times about the (1,1,1) diagonal; 'flat': two axes, the third street through the hole), `ringNetwork`
   (`kind` 'crown' or 'gap'; gap through axes only inside the city), `singleRoundabout` (the bench). Mouth nodes carry
   `yields` and entries take gaps (`GAP`: a window of tc in all round the car, `after` of it behind); ring networks
-  set `accelerate` (granted cars pull away from where they stand, room to leave projected). The selftest measures
+  set `accelerate` (the crossing planned by IDM behind the car ahead, `crossPlan`; booked by that plan; then driven by
+  IDM, short of any zone a car booked earlier has not left, `orderAhead`; checked against IDM's equilibrium on a
+  48-junction ring, `js/ring.js`). **The ring test** (`js/ring.js`, `js/mfd.js`, `tools/mfdring.mjs`; registered in
+  `papers/p1/PREREG-MFD.md`): a one-lane ring of 48 junctions against Daganzo & Geroliminis's MFD (variational cuts,
+  and the exact Q by the cell transmission model on a ring whose offsets close, `ringBlocks`). The selftest measures
   t_c and t_f by Siegloch's regression and holds capacity to Cowan's M3; feed it random ring traffic, since a
   queue's regular discharge is not what the formula describes. The page runs six-way and four-way on dice.js and
   crown and gap on net.js (`E` in main.js is the engine; ring lanes drawn as beads). **Judging roads over many cities**: `js/assign.js`
@@ -297,6 +301,7 @@ node ana/drive/test/park.selftest.mjs               # ~1 s: PARKING.md's claims:
 node ana/drive/test/drive.selftest.mjs              # ~13 s: cut buildings vs buildingAt (30,000 points), world = cityPoint, cut cars vs carAt, 200 s of autopilot square and smooth (each turn a circular arc), the turns, both lanes in view, level ground
 node ana/maptools/test/maptools.selftest.mjs        # <1 s: projection = matrix = rays, picking vs marching (with sections), box and cut classification, glides, looking along
 node ana/dice/test/dice.selftest.mjs                # ~2 min: cross-sections, round tubes, the free plan, IDM vs its equilibrium, Webster, no clashes, connected plans, the two fronts, four-way junctions (the woodpile forced, by brute force on a torus; half the wait; pass-through), net.js = dice.js exactly on the grid, curve junctions within noise, phases by colouring, roundabouts (the crown's geometry, connected, gap acceptance vs Cowan M3, safe), the fast model (Braess, gravity margins, equilibrium, signal delay vs the micro simulation, same land under every design), patterns (Kelvin, diamond and Voronoi exact; networks connected and safe), roundabouts in any pattern (on the sphere, closed, no kink; ring cities connected, giving way, safe), a highway layer (adding none changes nothing, no lines meet, merge-only ramps, routes go up), bridges (none changes nothing, pairs of two, same road, connected)
+node ana/dice/test/mfd.selftest.mjs                 # ~2 s: Daganzo & Geroliminis 2008's Table 1 (w, the observers, γ), the cuts bound the exact MFD (CTM) from above, the open ring carries the triangle
 node ana/wing4/test/planform.selftest.mjs           # ~5 s: the edge formula, Lamb's disc from below, the √ jump, ellipses vs E(k), the tabulated square, the data file
 node ana/moonlet/test/moonlet.selftest.mjs           # ~10 s: normal force vs Newton, energy over a hill, crest launches, the friction circle, pedalling vs the force balance, Tsiolkovsky, orbits vs Kepler, the forecast, landings, SAS, the slalom ridden, linking numbers
 node ana/papers/p1/test/paper.selftest.mjs           # ~5 s: paper 1's ledger: draft and junction maps current, runs clean and hashed, constants the engine's, every claim the text makes of a result holding

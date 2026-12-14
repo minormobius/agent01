@@ -17,6 +17,7 @@ const T = (t) => `dice/tools/${t}.mjs`;   // relative to ana/ (the mirror's root
 /* name, tool, argv, env, about */
 const both = (name, tool, argv, env, about) => [0, 1].map((a) => ({ name: `${name}-a${a}`, tool, argv, env: { ...env, ACCEL: String(a) }, about }));
 export const RUNS_LIST = [
+  { name: 'mfdring', tool: T('mfdring'), argv: [4, 600, 1200], env: { ACCEL: '1' }, about: 'The ring test against Daganzo & Geroliminis (PREREG-MFD.md): one light (calibration), every junction lit, none lit (control); 34 runs of 30 min' },
   { name: 'fourway', tool: T('fourway'), argv: [3, 6, 9], env: {}, about: 'Table 1: six-way, woodpile, pass-through and the flat grid; 3 seeds of 20 min (dice.js engine; ~12 min)' },
   { name: 'robust', tool: T('robust'), argv: [5, 120, 4], env: {}, about: 'Table 2: the fast model over 120 sampled cities (no crossing kinematics; ~30 min)' },
   ...both('microland', T('microland'), [4, 12, 4], {}, 'Table 3: micro simulation, trips from land, 4 a side, 12 min'),

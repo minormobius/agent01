@@ -155,8 +155,9 @@ $$
 $$
 
 with $v_0$ = 13.9 m/s, T = 1.2 s, $s_0$ = 2 m, a = 1.5 m/s², b = 2 m/s²,
-δ = 4 and cars 4.5 m long; a turning car slows to 7 m/s. Lane changes pass MOBIL's
-safety test [@kesting2007]. Started at equilibrium on a ring road at gaps of 4–80 m, the simulation carries the model's equilibrium flow to better than 0.01%, and a lane's
+δ = 4 and cars 4.5 m long; a turning car slows to 7 m/s. Lane changes follow MOBIL [@kesting2007]: its safety test ($b_\text{safe}$ = 4 m/s²) and its incentive (politeness
+p = 0.25, threshold 0.1 m/s²) between lanes that serve the route equally well; a lane the route needs is a
+mandatory change. Started at equilibrium on a ring road at gaps of 4–80 m, the simulation carries the model's equilibrium flow to better than 0.01%, and a lane's
 equilibrium flow peaks at 1,743 cars an hour, at a gap of 14.4 m and 9.2 m/s (33 km/h).
 
 **Junctions.** A movement through a junction is a curve (a Hermite curve from the arriving lane to the leaving one),
@@ -165,7 +166,7 @@ and the car sweeps a set of half-metre cubes along it. A junction is run by one 
 - *Signals.* Fixed-time, one phase per pair of opposed streets: three phases at a six-way junction, two at a
   four-way one, each 18 s of green and 4 s lost. Webster's cycle,
   $C_0 = (1.5L + 5)/(1 - Y)$ with L the lost time and Y the summed flow ratios [@webster1958], is available, and the
-  measured wait at low flow matches Webster's uniform delay to 6% (7.9 s against 7.7 s with two phases, 16.4 s against 17.5 s with three); the runs below use the fixed times.
+  measured wait at low flow matches Webster's uniform delay to 4% (7.9 s against 7.7 s with two phases, 16.7 s against 17.5 s with three); the runs below use the fixed times.
 - *Reservations.* Each car books the cubes its path sweeps, for the times it will be in them, and waits if refused
   [@dresner2008].
 - *Roundabouts.* A car entering takes a gap: a window of $t_c$ = 5.2 s clear all round it. On a single-lane
@@ -176,8 +177,11 @@ and the car sweeps a set of half-metre cubes along it. A junction is run by one 
 **Crossing.** How a granted car crosses is one rule for the whole network. In the grid engine's, it crosses at a
 steady speed of at least 3 m/s and is let go once the last car on its exit lane is 8.5 m into it (a car length, the
 standing gap s₀ and 2 m). In the
-other, it pulls away from where it stands at IDM's acceleration, and is let go only if the cars ahead on its exit lane,
-pulling away too, will have left it room when it gets there; its reservations and gaps are timed by that motion.
+other, the crossing is planned: the car's own run from where it stands, by IDM behind the car ahead of it on the way
+out (held at its present speed), until its tail is out of the junction; a car that could not clear within
+20 s is not let in. Its reservations and gaps are timed by that plan, and it then drives by IDM, and short of
+any cube that a car booked there before it has not yet left, so a car held up keeps its cubes and one ahead of time
+waits its turn.
 Roundabout networks need the second rule (a car taking a gap from a standstill must not crawl). Every design in
 sections 5 to 7 uses it, so lights and rings are compared like for like, and each table's caption says what the steady
 crossing changes; section 8 measures that difference on its own.

@@ -19,6 +19,10 @@ export const SLOT = 6;                  // m of kerb per parked car
 export const TURN_V = 7;                // m/s, the speed a turning car slows to
 export const DT_LC = 3;                        // s between a car's lane changes
 export const B_SAFE = 4;                       // m/s², MOBIL's safe braking for the new follower
+/** MOBIL's incentive (Kesting, Treiber & Helbing 2007): politeness p (their range 0–0.5), threshold th (m/s², theirs);
+ *  symmetric (no keep-right bias). OK_SLACK: lanes whose way through the next junction scores within this of the best
+ *  serve the move as well, and a car may choose among them by the incentive. */
+export const MOBIL = { p: 0.25, th: 0.1 }, OK_SLACK = 0.5;
 export const CLEAR = 0.6;                      // s of clearance either side of a voxel reservation
 
 export function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -99,7 +103,7 @@ export function oneWayDir(dim, K, ax, idx) {
   if (ax === 1) return side(idx[0], -1);
   return (idx[0] + idx[1]) % 2 ? -1 : 1;
 }
-function newStats() { return { thruPass: 0, thruWait: 0, trips: 0, tripTime: 0, tripDist: 0, stops: 0, nodeWait: 0, nodePass: 0, conflictsDenied: 0, arrivals: new Map(), log: [] }; }
+function newStats() { return { squeezed: 0, thruPass: 0, thruWait: 0, trips: 0, tripTime: 0, tripDist: 0, stops: 0, nodeWait: 0, nodePass: 0, conflictsDenied: 0, arrivals: new Map(), log: [] }; }
 function cart(dims) { let out = [[]]; for (const d of dims) out = out.flatMap((p) => Array.from({ length: d }, (_, i) => [...p, i])); return out; }
 
 /** The roles of a road's cells on axis ax: 0 parks; ±1 travel direction; 2 a single core lane (one-way, by line).
@@ -415,7 +419,7 @@ function planNext(C, car) {
   car.parking = null;
   if (L.id === car.dest.link) {
     const dl = C.lanes[car.dest.lane];
-    if (dl.dir === lane.dir) { car.parking = { s: slotS(C, dl, car.dest.slot[1]) }; if (car.parking.s > car.s + 3) { car.want = dl.cell; car.next = null; return; } car.parking = null;
+    if (dl.dir === lane.dir) { car.parking = { s: slotS(C, dl, car.dest.slot[1]) }; if (car.parking.s > car.s + 3) { car.want = dl.cell; car.ok = null; car.next = null; return; } car.parking = null;
       // its space is already behind it: find another rather than going round to try again
       const nd = pickSlot(C, L.id); if (nd) { const d = car.dest, sl = C.links[d.link].slots[d.slot[0]]; if (sl.spots[d.slot[1]] === 'held') sl.spots[d.slot[1]] = null; car.dest = nd; car.path = null; return planNext(C, car); } }
   }
@@ -436,15 +440,16 @@ function planNext(C, car) {
   const out = C.linkFrom.get(`${ahead}>${after}`);
   if (!out || !Object.values(out.link.lanes).some((l) => l.dir === out.dir)) { car.next = null; return; }
   car.next = { node: ahead, link: out.link.id, dir: out.dir };
-  // the cell to be in: the one whose movement crosses the fewest free-plan lanes, then the shortest
-  let best = null;
+  // the cell to be in: the one whose movement crosses the fewest free-plan lanes, then the shortest; and those as good
+  let best = null; const scores = [];
   for (const ci in L.lanes) {
     const ln = L.lanes[ci]; if (ln.dir !== lane.dir) continue;
     const ex = bestExit(C, L.axis, lane.dir, +ci, out.link.axis, out.dir, out.link); if (!ex) continue;
     const score = ex.score + (L.axis === out.link.axis && C.plan && C.dim === 3 && !ln.plan ? 5 : 0);
-    if (!best || score < best.score) best = { ci: +ci, score };
+    scores.push([+ci, score]); if (!best || score < best.score) best = { ci: +ci, score };
   }
   car.want = best ? best.ci : lane.cell;
+  car.ok = best ? scores.filter(([, sc]) => sc <= best.score + OK_SLACK).map(([ci]) => ci) : null;
 }
 function gapOK(C, lane, s, v, self) {
   let lead = null, fol = null;
@@ -455,19 +460,49 @@ function gapOK(C, lane, s, v, self) {
   return true;
 }
 function laneChange(C, car, lane) {
-  if (car.granted || car.want === undefined || car.want === lane.cell || C.t - car.lc < DT_LC || car.s > C.B - 6) return;
-  const L = C.links[lane.link], here = C.cs.cells[lane.cell].c, goal = C.cs.cells[car.want].c;
-  // one move to a neighbouring cell (edge or corner) of the same direction, closer to the goal
+  if (car.granted || car.want === undefined || C.t - car.lc < DT_LC || car.s > C.B - 6) return;
+  const L = C.links[lane.link], here = C.cs.cells[lane.cell].c;
+  if (car.want !== lane.cell && !(car.ok && car.ok.includes(lane.cell))) {
+    // mandatory: this lane cannot make the next move (as well): one move to a neighbouring cell (edge or corner) of
+    // the same direction, closer to the one it wants
+    const goal = C.cs.cells[car.want].c;
+    let best = null;
+    for (const ci in L.lanes) {
+      const ln = L.lanes[ci]; if (ln.dir !== lane.dir || +ci === lane.cell) continue;
+      const c = C.cs.cells[ci].c; if (Math.max(...c.map((v, k) => Math.abs(v - here[k]))) !== 1) continue;
+      const d = Math.max(...c.map((v, k) => Math.abs(v - goal[k]))), d0 = Math.max(...here.map((v, k) => Math.abs(v - goal[k])));
+      if (d < d0 && (!best || d < best.d)) best = { ln, d };
+    }
+    if (!best || !gapOK(C, best.ln, car.s, car.v, car)) return;
+    lane.cars.splice(lane.cars.indexOf(car), 1); best.ln.cars.push(car); car.lane = best.ln.id; car.lc = C.t;
+    return;
+  }
+  // discretionary: MOBIL's incentive (Kesting, Treiber & Helbing 2007), symmetric, among the neighbouring lanes that
+  // make the next move as well: go if the car gains more than the threshold, counting p of what its old and new
+  // followers gain or lose; MOBIL's safety test is gapOK
+  if (!car.ok || car.ok.length < 2 || car.parking) return;
+  const cur = around(lane, car.s, car), ac = accTo(car.v, car.s, cur.lead);
   let best = null;
   for (const ci in L.lanes) {
-    const ln = L.lanes[ci]; if (ln.dir !== lane.dir || +ci === lane.cell) continue;
+    const ln = L.lanes[ci]; if (ln.dir !== lane.dir || +ci === lane.cell || !car.ok.includes(+ci)) continue;
     const c = C.cs.cells[ci].c; if (Math.max(...c.map((v, k) => Math.abs(v - here[k]))) !== 1) continue;
-    const d = Math.max(...c.map((v, k) => Math.abs(v - goal[k]))), d0 = Math.max(...here.map((v, k) => Math.abs(v - goal[k])));
-    if (d < d0 && (!best || d < best.d)) best = { ln, d };
+    const nw = around(ln, car.s, car);
+    let gain = accTo(car.v, car.s, nw.lead) - ac;
+    if (nw.fol) gain += MOBIL.p * (accTo(nw.fol.v, nw.fol.s, car) - accTo(nw.fol.v, nw.fol.s, nw.lead));
+    if (cur.fol) gain += MOBIL.p * (accTo(cur.fol.v, cur.fol.s, cur.lead) - accTo(cur.fol.v, cur.fol.s, car));
+    if (gain > MOBIL.th && (!best || gain > best.gain)) best = { ln, gain };
   }
   if (!best || !gapOK(C, best.ln, car.s, car.v, car)) return;
   lane.cars.splice(lane.cars.indexOf(car), 1); best.ln.cars.push(car); car.lane = best.ln.id; car.lc = C.t;
 }
+/** The cars just ahead of and behind position s on a lane (not counting `self`). */
+function around(lane, s, self) {
+  let lead = null, fol = null;
+  for (const o of lane.cars) { if (o === self) continue; if (o.s >= s && (!lead || o.s < lead.s)) lead = o; if (o.s < s && (!fol || o.s > fol.s)) fol = o; }
+  return { lead, fol };
+}
+/** IDM's acceleration behind `lead` on the lane (free road if none): what MOBIL weighs. */
+const accTo = (v, s, lead) => (lead ? idm(v, lead.s - s - IDM.L, v - lead.v) : idm(v, 1e4, 0));
 function accel(C, car, lane, lead) {
   let gap = lead ? lead.s - car.s - IDM.L : 1e4, dv = lead ? car.v - lead.v : 0, v0 = IDM.v0;
   const toEnd = C.B - car.s;
@@ -519,7 +554,7 @@ function moveInNode(C, car, dt) {
   const outLane = C.lanes[car.granted.out];
   car.state = 'drive'; car.lane = outLane.id; car.s = Math.min(0, st.u - st.path.length * PITCH);
   const last = outLane.cars.reduce((m, o) => (!m || o.s < m.s ? o : m), null);
-  if (last) car.s = Math.min(car.s, last.s - IDM.L - 0.5);
+  if (last && car.s > last.s - IDM.L - IDM.s0) { C.stats.squeezed++; car.s = last.s - IDM.L - IDM.s0; car.v = Math.min(car.v, last.v); }   // never: counted
   car.granted = null; car.inNode = null; car.counted = false; car.lc = C.t;
   outLane.cars.push(car);
   planNext(C, car);

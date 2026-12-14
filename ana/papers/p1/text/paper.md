@@ -149,8 +149,9 @@ $$
 $$
 
 with $v_0$ = {{v.idm_v0}} m/s, T = {{v.idm_T}} s, $s_0$ = {{v.idm_s0}} m, a = {{v.idm_a}} m/s², b = {{v.idm_b}} m/s²,
-δ = {{v.idm_delta}} and cars {{v.idm_L}} m long; a turning car slows to {{v.turn_v}} m/s. Lane changes pass MOBIL's
-safety test [@kesting2007]. Started at equilibrium on a ring road at gaps of 4–80 m, the simulation carries the model's equilibrium flow to better than 0.01%, and a lane's
+δ = {{v.idm_delta}} and cars {{v.idm_L}} m long; a turning car slows to {{v.turn_v}} m/s. Lane changes follow MOBIL [@kesting2007]: its safety test ($b_\text{safe}$ = {{v.b_safe}} m/s²) and its incentive (politeness
+p = {{v.mobil_p}}, threshold {{v.mobil_th}} m/s²) between lanes that serve the route equally well; a lane the route needs is a
+mandatory change. Started at equilibrium on a ring road at gaps of 4–80 m, the simulation carries the model's equilibrium flow to better than 0.01%, and a lane's
 equilibrium flow peaks at {{lane.peak}} cars an hour, at a gap of {{lane.gap}} m and {{lane.v}} m/s ({{lane.kmh}} km/h).
 
 **Junctions.** A movement through a junction is a curve (a Hermite curve from the arriving lane to the leaving one),
@@ -170,8 +171,11 @@ and the car sweeps a set of half-metre cubes along it. A junction is run by one 
 **Crossing.** How a granted car crosses is one rule for the whole network. In the grid engine's, it crosses at a
 steady speed of at least 3 m/s and is let go once the last car on its exit lane is 8.5 m into it (a car length, the
 standing gap s₀ and 2 m). In the
-other, it pulls away from where it stands at IDM's acceleration, and is let go only if the cars ahead on its exit lane,
-pulling away too, will have left it room when it gets there; its reservations and gaps are timed by that motion.
+other, the crossing is planned: the car's own run from where it stands, by IDM behind the car ahead of it on the way
+out (held at its present speed), until its tail is out of the junction; a car that could not clear within
+{{v.plan_t}} s is not let in. Its reservations and gaps are timed by that plan, and it then drives by IDM, and short of
+any cube that a car booked there before it has not yet left, so a car held up keeps its cubes and one ahead of time
+waits its turn.
 Roundabout networks need the second rule (a car taking a gap from a standstill must not crawl). Every design in
 sections 5 to 7 uses it, so lights and rings are compared like for like, and each table's caption says what the steady
 crossing changes; section 8 measures that difference on its own.

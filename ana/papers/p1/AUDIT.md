@@ -19,9 +19,10 @@ change. Trips come from sampled land: a 60 m block of 1,200 people, 15% driving 
 peak* (×1) of 180 trips an hour a block. A run is *steady* if over its last four minutes it delivers at least 90% of
 demand and the cars on the road grow by less than 2% of them plus a tenth of a minute's demand a minute.
 
-**How cars cross a junction** matters (A7). In the paper's setting, a car granted a movement pulls away from where it
-stands at IDM's acceleration and is let go only if the cars ahead on its exit lane, pulling away too, will have left it
-room (4.5 m plus s₀) when it gets there. The older rule, reported beside it: cross at a steady speed of at
+**How cars cross a junction** matters (A7). In the paper's setting, the crossing is planned: the car's run from where
+it stands by IDM behind the car ahead on its way out (held at its present speed), until its tail is out; it is let in
+only if that run clears within 20 s, its cubes are booked by the plan, and it then drives by IDM and short of
+any cube a car booked earlier has not yet left. The older rule, reported beside it: cross at a steady speed of at
 least 3 m/s, let go once the last car on the exit lane is 8.5 m in.
 
 ---
@@ -54,7 +55,7 @@ streets along one of the other two axes. None uses all three axes.
 **Problem.** In the model's city, at low flow, the mean wait at the line against Webster's uniform delay r²/2c (red r,
 cycle c): 7.7 s for two phases and 17.5 s for three, with the green and lost time above.
 
-**Ours.** 7.9 s against 7.7 s with two phases, 16.4 s against 17.5 s with three (low-flow cities, four seeds of 20 minutes), a misfit of at most 6%. In the
+**Ours.** 7.9 s against 7.7 s with two phases, 16.7 s against 17.5 s with three (low-flow cities, four seeds of 20 minutes), a misfit of at most 4%. In the
 cities of A4: the woodpile (two phases) 7.6–8.8 s, six-way (three phases) 16.2–16.8 s, and a flat
 two-dimensional grid with the same streets and lights 6.4–9.4 s.
 
