@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="4b63310f10542ce9cfb8a2e1e467d4273257520074a41915b76170af7024e9e9" />
+<meta name="source-sha256" content="528080c7b5e860434736ab007b54be9c1dbe02c5720acd3eb387015920bad243" />
 <title>Paper 4 · Audit sheet: what to reproduce, and what would count as agreement</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../../p1/paper.css" />
@@ -30,7 +30,7 @@ how much the paper leans on them. <strong>A1 is what every later number
 sits on</strong>: each star, explosion and galaxy in the paper is
 computed at the strength it finds. <strong>A3 is the paper’s
 headline</strong>: where four-dimensional explosions put the heavy
-elements. A1, A2, A3, A7 and A8 are cheap (seconds to minutes). A8,
+elements. A1, A2, A3, A7, A8 and A9 are cheap (seconds to minutes). A8,
 added 2026-12-13, decides one nucleus: whether four-dimensional helium-3
 lives, which sorts a third of section 2’s map. A4 and A5 take a few
 hours of a model you may already have. A6 cannot be redone without
@@ -1337,6 +1337,243 @@ strengths; its rate and the neutron–proton mass difference at which it
 closes depend on the gap model.</li>
 </ul>
 <hr />
+<h2 id="a9">A9. The energy law on the corrected network: how fast a
+fresh four-dimensional core burns</h2>
+<p><em>Added 2026-12-14, after the network gained helium-3’s capture
+(A8) and before sections 3–5 are rerun on the new law. The rerun’s rule
+and expectations were fixed first (the ledger, S1, “Sections 3–5
+rerun”).</em></p>
+<p><strong>Problem.</strong> This one cannot be posed without our
+network, so it checks the burning and the bookkeeping, not the rates.
+Take <code>four/fusion/data4.js</code> at a strength
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+as given: its species (charge
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>,
+neutrons
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>,
+binding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+in MeV) and reactions, each either a decay with rate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+(s⁻¹) or a two-body reaction with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">k(T)</annotation></semantics></math>
+(s⁻¹) tabulated on <code>TGRID</code> (interpolate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">\ln k</annotation></semantics></math>
+linearly in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">\ln T</annotation></semantics></math>).
+With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mi>i</mi></msub><annotation encoding="application/x-tex">Y_i</annotation></semantics></math>
+the number of nucleus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+per nucleon, a reaction’s flux is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mspace width="0.167em"></mspace><msub><mi>ρ</mi><mi>X</mi></msub><mi>/</mi><mi>σ</mi><mo>∏</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">k\,\rho_X/\sigma \prod Y</annotation></semantics></math>
+over its reactants
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>
+= 2 for identical reactants;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi>Y</mi></mrow><annotation encoding="application/x-tex">\lambda Y</annotation></semantics></math>
+for a decay), where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mi>X</mi></msub><mo>=</mo><mi>ρ</mi><mi>/</mi><msub><mi>ρ</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\rho_X = \rho/\rho_\mathrm{ref}(T)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ρ</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><annotation encoding="application/x-tex">\rho_\mathrm{ref}</annotation></semantics></math>
+is <code>fusion/eps4.json</code>’s (the density at which the network’s
+own p + p rate equals the absolute 4D p + p rate; the table gives it per
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>).
+Start at hydrogen 0.75, helium-4 0.25 by mass; hold
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>
+fixed; stop when half the hydrogen is gone. Report
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">t_{1/2}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>ε</mi><mo accent="true">‾</mo></mover><mo>=</mo><mo>−</mo><mi>Δ</mi><mi>M</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>m</mi><mi>u</mi></msub><mspace width="0.167em"></mspace><msub><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\bar\varepsilon = -\Delta M/(m_u\,t_{1/2})</annotation></semantics></math>
+in W/kg, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>M</mi><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>Δ</mi><msub><mi>Y</mi><mi>i</mi></msub><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>Z</mi><mi>i</mi></msub><msub><mi>m</mi><mi>H</mi></msub><mo>+</mo><msub><mi>N</mi><mi>i</mi></msub><msub><mi>m</mi><mi>n</mi></msub><mo>−</mo><msub><mi>B</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta M = \sum_i \Delta Y_i\,(Z_i m_H + N_i m_n - B_i)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>H</mi></msub><annotation encoding="application/x-tex">m_H</annotation></semantics></math>
+= 938.783 and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>n</mi></msub><annotation encoding="application/x-tex">m_n</annotation></semantics></math>
+= 939.565 MeV (the atomic rest mass lost; no neutrino share taken off).
+The points are the table’s cells nearest each strength’s
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+= 10⁻¹⁷ Sun analogue’s centre as section 3 has it now (a fixed
+reference, not re-chosen):</p>
+<div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+(MK)</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>
+(kg/m⁴)</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ρ</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><annotation encoding="application/x-tex">\rho_\mathrm{ref}</annotation></semantics></math>
+(kg/m⁴)</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">t_{1/2}</annotation></semantics></math>
+(Gyr)</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>ε</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar\varepsilon</annotation></semantics></math>
+(W/kg)</th>
+<th>ash at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">t_{1/2}</annotation></semantics></math>
+(by mass, ≥ 1%)</th>
+<th>without the added:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">t_{1/2}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>ε</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar\varepsilon</annotation></semantics></math></th>
+<th>before the capture:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">t_{1/2}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>ε</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar\varepsilon</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.5152</td>
+<td>21.54</td>
+<td>3.162 × 10<sup>16</sup></td>
+<td>1.297 × 10<sup>18</sup></td>
+<td>7.808</td>
+<td>5.778 × 10<sup>-3</sup></td>
+<td>10‑20 0.58, 10‑21 0.03, 9‑19 0.01</td>
+<td>7.958, 5.670 × 10<sup>-3</sup></td>
+<td>7.958, 5.670 × 10<sup>-3</sup></td>
+</tr>
+<tr class="even">
+<td>1.55</td>
+<td>18.48</td>
+<td>1.000 × 10<sup>16</sup></td>
+<td>9.541 × 10<sup>17</sup></td>
+<td>10.34</td>
+<td>4.254 × 10<sup>-3</sup></td>
+<td>9‑18 0.56, 9‑19 0.02, 8‑17 0.02, 8‑16 0.02, 2‑4 0.01</td>
+<td>19.76, 2.245 × 10<sup>-3</sup></td>
+<td>19.76, 2.245 × 10<sup>-3</sup></td>
+</tr>
+<tr class="odd">
+<td>1.6</td>
+<td>13.59</td>
+<td>3.162 × 10<sup>15</sup></td>
+<td>5.150 × 10<sup>17</sup></td>
+<td>6.442</td>
+<td>5.654 × 10<sup>-3</sup></td>
+<td>7‑14 0.30, 2‑4 0.30, 7‑15 0.02</td>
+<td>11.03, 3.450 × 10<sup>-3</sup></td>
+<td>11.03, 3.450 × 10<sup>-3</sup></td>
+</tr>
+<tr class="even">
+<td>1.65</td>
+<td>10.00</td>
+<td>1.000 × 10<sup>15</sup></td>
+<td>2.779 × 10<sup>17</sup></td>
+<td>5.043</td>
+<td>7.829 × 10<sup>-3</sup></td>
+<td>2‑4 0.36, 6‑12 0.24, 5‑11 0.01</td>
+<td>9.312, 4.386 × 10<sup>-3</sup></td>
+<td>9.312, 4.386 × 10<sup>-3</sup></td>
+</tr>
+<tr class="odd">
+<td>1.7</td>
+<td>7.36</td>
+<td>3.162 × 10<sup>14</sup></td>
+<td>1.518 × 10<sup>17</sup></td>
+<td>10.82</td>
+<td>3.425 × 10<sup>-3</sup></td>
+<td>2‑4 0.65</td>
+<td>14.74, 1.048 × 10<sup>-3</sup></td>
+<td>14.74, 1.049 × 10<sup>-3</sup></td>
+</tr>
+<tr class="even">
+<td>1.75</td>
+<td>5.41</td>
+<td>3.162 × 10<sup>14</sup></td>
+<td>8.116 × 10<sup>16</sup></td>
+<td>6.762</td>
+<td>5.958 × 10<sup>-3</sup></td>
+<td>2‑4 0.64</td>
+<td>8.864, 1.712 × 10<sup>-3</sup></td>
+<td>8.864, 1.714 × 10<sup>-3</sup></td>
+</tr>
+<tr class="odd">
+<td>1.8</td>
+<td>4.64</td>
+<td>1.000 × 10<sup>14</sup></td>
+<td>6.019 × 10<sup>16</sup></td>
+<td>8.15</td>
+<td>5.550 × 10<sup>-3</sup></td>
+<td>2‑4 0.65</td>
+<td>9.85, 1.736 × 10<sup>-3</sup></td>
+<td>9.85, 1.737 × 10<sup>-3</sup></td>
+</tr>
+<tr class="even">
+<td>1.85</td>
+<td>3.98</td>
+<td>3.162 × 10<sup>13</sup></td>
+<td>4.403 × 10<sup>16</sup></td>
+<td>8.968</td>
+<td>5.409 × 10<sup>-3</sup></td>
+<td>2‑4 0.64</td>
+<td>11.82, 1.673 × 10<sup>-3</sup></td>
+<td>11.82, 1.674 × 10<sup>-3</sup></td>
+</tr>
+</tbody>
+</table></div>
+<p>“Without the added” drops the reactions <code>rates4.mjs</code>
+<code>extras()</code> added on 2026-12-13 (an electron capture on every
+nucleus whose capture is open, ⁷Be’s in-core rate carried at its own
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+as A8 gives it, and 1-3 + p → ⁴He at the strength’s d + p rate): it
+equals the old law at every point, so every change in the law is
+theirs.</p>
+<p><strong>What moved, and why.</strong> At the analogues’ centres
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">t_{1/2}</annotation></semantics></math>
+falls to ×0.52–0.58 at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+= 1.55–1.65 (×0.98 at 1.5152) and to ×0.73–0.83 from 1.7, where helium-3
+had stranded and now ends as helium-4. At 1.55–1.65 helium-3 never
+stranded; there the capture and 1-3 + p make a shortcut past ³He + ³He
+(removing the capture alone restores the old
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">t_{1/2}</annotation></semantics></math>).
+One corner moved far more than expected: at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+= 1.5152 above ~46 MK and high density, up to ×93 in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>ε</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar\varepsilon</annotation></semantics></math>.
+At 73.6 MK and 3.162 × 10<sup>16</sup> kg/m⁴,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>ε</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar\varepsilon</annotation></semantics></math>
+is 8.637 × 10<sup>5</sup> W/kg against 1.490 × 10<sup>5</sup> before
+(×5.8), and 1.490 × 10<sup>5</sup> with 5-9’s capture alone removed:
+where a core burns in years, 5-9’s β⁺ decay was the climb’s waiting
+point, and its capture, 160× faster, opens it. That capture carries
+⁷Be’s rate with no density scaling, so the corner’s size follows that
+convention. No Sun analogue (12–23 MK) and no aged star reaches it; the
+zero-age 2–5
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">h</mi></mrow></msub><annotation encoding="application/x-tex">M_\mathrm{Ch}</annotation></semantics></math>
+stars at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+= 10⁻¹¹ do.</p>
+<p><strong>Agreement:</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">t_{1/2}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>ε</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar\varepsilon</annotation></semantics></math>
+within 1% at every point, with your own integrator. <strong>Questions we
+would like answered besides:</strong> is a capture on 5-9 open at all on
+these bindings
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow></msub><mo>=</mo><msub><mi>B</mi><mi mathvariant="normal">d</mi></msub><mo>−</mo><mi>B</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>m</mi><mi>n</mi></msub><mo>−</mo><msub><mi>m</mi><mi>p</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>m</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">Q_\mathrm{EC} = B_\mathrm{d} - B - (m_n - m_p) + m_e</annotation></semantics></math>,
+with d the daughter), and should a plasma capture’s rate scale with the
+electron density here, which the network’s never has?</p>
+<p><strong>It would overturn the rerun</strong> if any point’s
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">t_{1/2}</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>ε</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar\varepsilon</annotation></semantics></math>
+is off by more than 10%: every Sun analogue is chosen on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">t_{1/2}</annotation></semantics></math>,
+so the stars of sections 3–5 would be chosen on a wrong law.</p>
+<p><strong>Audit status: open.</strong></p>
 <h2 id="what-this-sheet-does-not-test">What this sheet does not
 test</h2>
 <p>Each is declared in the paper and carried as a band or a stated
@@ -1377,6 +1614,8 @@ node four/fusion/tools/he3gap4.mjs svm 3 1 n=150 out=v-3-1.json
 node four/fusion/tools/he3gap4.mjs svm 4 1.5152 n=150 out=v-4-1.5152.json    # and each strength to 1.85
 node four/fusion/tools/he3gap4.mjs run 4 1.5152 1 out=r-4-1.5152-1.json      # seeds 1 and 2; d 3 s 1 for ours
 node four/fusion/tools/he3gap4.mjs merge r-*.json v-*.json out=he3gap4.json
+# A9 (seconds; before= an eps4.json from before the capture, for the last column)
+node four/fusion/tools/eps4check.mjs before=&lt;older eps4.json&gt;
 # then every number on this page and in the paper, re-read from what those wrote
 node four/papers/p2/build.mjs</code></pre>
 <p>A check that no longer holds stops the last step.</p>

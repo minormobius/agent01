@@ -101,7 +101,7 @@ export function numbers() {
   // window C: the lifetimes (data/lifetimes.json from fusion/tools/lifetimes4.mjs) and the energy law (fusion/eps4.json)
   Object.assign(t, lifeNumbers(t, SN, nameOf));
   // stars that age: our Sun by atom/tools/evolve.mjs against standard solar models (data/evolvecheck.json, fusion/tools/suncheck.mjs)
-  Object.assign(t, ageNumbers(), opacityNumbers(), ages4Numbers(), bracketNumbers(), galaxyNumbers(), ash4Numbers(), yields4Numbers(), egravNumbers(), statusNumbers(), methodNumbers(), auditNumbers());
+  Object.assign(t, ageNumbers(), opacityNumbers(), ages4Numbers(), bracketNumbers(), galaxyNumbers(), ash4Numbers(), yields4Numbers(), egravNumbers(), statusNumbers(), methodNumbers(), auditNumbers(), eps4Numbers());
   for (const k of Object.keys(t)) if (typeof t[k] === "string") t[k] = t[k].replace(/(\d)-(\d)/g, "$1–$2").replace(/^-/, "−");
   // the provenance ledger, checked against the data (the supplement's S1); after the dash pass, which would turn its
   // nuclide names (5-11), dates and run names into ranges
@@ -281,6 +281,23 @@ function he3Numbers(gap) {
     gapVLo: f(Math.min(...vg), 2), gapVHi: f(Math.max(...vg), 2), he3VQLo: f(Math.min(...vq), 2), he3VQHi: f(Math.max(...vq), 2), he3Table: tab,
     he3dE: f(Math.max(...dE), 2), he3dC: `${f(100 * Math.max(...dC), 1)}%`, he3dE3: f(H.ours.E.mean - C.ours.E, 2), he3dC3: `${f(100 * C.oursDEC, 1)}%`, he3RatioMin: f(H.mnH / H.oursGap, 3),
     he3RatioLo: f(Math.min(...C.four.map((x) => x.EC)) / C.ours.EC, 2), he3RatioHi: f(Math.max(...C.four.map((x) => x.EC)) / C.ours.EC, 2) };
+}
+/* the energy law's audit points (A9; fusion/tools/eps4check.mjs → data/eps4check.json): each point must be eps4.json's cell */
+function eps4Numbers() {
+  const C = J("eps4check.json"), E = JSON.parse(readFileSync(path.join(here, "../../fusion/eps4.json"), "utf8")), YR9 = 3.15576e16;
+  const cellOf = (s, T, rho) => { const i = E.T.findIndex((x) => Math.abs(x / T - 1) < 1e-5), j = E.rho.findIndex((x) => Math.abs(x / rho - 1) < 1e-5); if (i < 0 || j < 0) throw new Error(`eps4check: (${T}, ${rho}) is not an eps4.json cell`); return E.models.ladder[String(s)].grid[i][j]; };
+  for (const p of [...C.points, C.corner]) { const c = cellOf(p.s, p.T, p.rho); if (Math.abs(c.eps / p.now.eps - 1) > 1e-3 || (c.th && Math.abs(c.th / p.now.th - 1) > 1e-3)) throw new Error(`eps4check.json at s ${p.s} is not eps4.json's cell: fusion/tools/eps4check.mjs`); }
+  if (C.points.length !== Object.keys(E.models.ladder).length || C.points.some((p) => !p.before)) throw new Error("eps4check.json: a point per strength, each with its before (eps4check.mjs before=<older eps4.json>)");
+  const gy = (t) => (t == null ? "—" : g3(t / YR9)), g3 = (x) => String(+x.toPrecision(4)), ex = (x) => { const [m, e] = x.toExponential(3).split("e"); return `${m} × 10^${+e}^`; };
+  const ash = (a) => Object.entries(a).filter(([k]) => k !== "1-1").map(([k, x]) => `${k.replace("-", "\u2011")} ${f(x, 2)}`).join(", ");
+  const tab = ["| $s$ | $T$ (MK) | $\\rho$ (kg/m⁴) | $\\rho_\\mathrm{ref}$ (kg/m⁴) | $t_{1/2}$ (Gyr) | $\\bar\\varepsilon$ (W/kg) | ash at $t_{1/2}$ (by mass, ≥ 1%) | without the added: $t_{1/2}$, $\\bar\\varepsilon$ | before the capture: $t_{1/2}$, $\\bar\\varepsilon$ |", "|---|---|---|---|---|---|---|---|---|",
+    ...C.points.map((p) => `| ${p.s} | ${f(p.T / 1e6, 2)} | ${ex(p.rho)} | ${ex(p.rhoRef)} | ${gy(p.now.th)} | ${ex(p.now.eps)} | ${ash(p.now.ash)} | ${gy(p.noAdded.th)}, ${ex(p.noAdded.eps)} | ${gy(p.before.th)}, ${ex(p.before.eps)} |`)].join("\n");
+  const r = C.points.map((p) => p.now.th / p.before.th), lo = C.points.filter((p) => p.s <= 1.65), hi = C.points.filter((p) => p.s >= 1.7), k = C.corner;
+  if (C.points.some((p) => Math.abs(p.noAdded.eps / p.before.eps - 1) > 0.01)) throw new Error("eps4check: without the added reactions the law is not the old one; A9 says it is");
+  if (Math.abs(k.no59.eps / k.noAdded.eps - 1) > 0.01) throw new Error("eps4check: the corner's move is not 5-9's capture alone; A9 says it is");
+  return { e4Table: tab, e4ThLo: `×${f(Math.min(...lo.map((p) => p.now.th / p.before.th)), 2)}`, e4ThHi: f(Math.max(...lo.filter((p) => p.s > 1.5152).map((p) => p.now.th / p.before.th)), 2),
+    e4ThHeLo: `×${f(Math.min(...hi.map((p) => p.now.th / p.before.th)), 2)}`, e4ThHeHi: f(Math.max(...hi.map((p) => p.now.th / p.before.th)), 2), e4Th15: `×${f(C.points[0].now.th / C.points[0].before.th, 2)}`,
+    e4CT: f(k.T / 1e6, 1), e4CRho: ex(k.rho), e4CEps: ex(k.now.eps), e4C59: ex(k.no59.eps), e4CBefore: ex(k.before.eps), e4CX: `×${f(k.now.eps / k.before.eps, 1)}` };
 }
 function auditNumbers() {
   const src = (rel) => readFileSync(path.join(here, rel), "utf8"), g = (x, n) => String(+x.toPrecision(n));

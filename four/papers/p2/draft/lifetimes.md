@@ -64,9 +64,9 @@ pattern towards burning further: helium-3 stranding retreats and the climb past 
 temperature about as $T^{ 4.6 }$ and the CNO cycle's as $T^{ 15–16 }$ (computed from our measured rates the same way as
 below; the textbook values are $T^4$ and $T^{18}$ [@pols2026]). The steep CNO cycle is what gives our stars above about 1.25 solar masses a convective core:
 0.19 of the mass at 2.5 solar masses, 0.27 at 5. Four dimensions has no cycle, but where the network climbs
-past helium its captures are as steep. A fresh core's rate rises as $T^{ 3–7 }$ where the pp chains carry it,
+past helium its captures are as steep. A fresh core's rate rises as $T^{ 5–7 }$ where the pp chains carry it,
 and as $T^{ 15–19 }$ above 18 MK at $s$ = 1.5152, where the climb does; at $s = 1.85$, which never climbs, it
-stays at $T^{ 3–5 }$. At $G$ = 10^−17^ the heaviest star computed (5 $M_\mathrm{Ch}$) has a convective
+stays at $T^{ 3–4 }$. At $G$ = 10^−17^ the heaviest star computed (5 $M_\mathrm{Ch}$) has a convective
 core of 0.19 of its mass at $s$ = 1.5152, 0.19 at 1.55 and 0.09 at 1.85. Four dimensions' adiabatic
 gradient is 1/3 against our 2/5, so convection starts more easily. Light stars show small, noisy convective centres
 (0.01–0.06 of the mass from 0.5 $M_\mathrm{Ch}$ up at 10^−17^), where ours have none. These are zero-age cores, and

@@ -8,7 +8,7 @@ For an independent auditor with their own code and their own machine. Each item 
 numbers we got, and the tolerance within which we would call it reproduced. Items are ordered by how much the paper
 leans on them. **A1 is what every later number sits on**: each star, explosion and galaxy in the paper is computed at the
 strength it finds. **A3 is the paper's headline**: where four-dimensional explosions put the heavy elements. A1, A2, A3,
-A7 and A8 are cheap (seconds to minutes). A8, added 2026-12-13, decides one nucleus: whether four-dimensional helium-3
+A7, A8 and A9 are cheap (seconds to minutes). A8, added 2026-12-13, decides one nucleus: whether four-dimensional helium-3
 lives, which sorts a third of section 2's map. A4 and A5 take a few hours of a model you may already have. A6 cannot be redone
 without rebuilding the four-dimensional star; it says what to run of ours and what would overturn the paper.
 
@@ -426,6 +426,50 @@ in the gap (ours, a little higher in $E$ as a smaller basis should be: −6.8954
 
 ---
 
+## A9. The energy law on the corrected network: how fast a fresh four-dimensional core burns {#a9}
+
+*Added 2026-12-14, after the network gained helium-3's capture (A8) and before sections 3–5 are rerun on the new law.
+The rerun's rule and expectations were fixed first (the ledger, S1, "Sections 3–5 rerun").*
+
+**Problem.** This one cannot be posed without our network, so it checks the burning and the bookkeeping, not the rates.
+Take `four/fusion/data4.js` at a strength $s$ as given: its species (charge $Z$, neutrons $N$, binding $B$ in MeV) and
+reactions, each either a decay with rate $\lambda$ (s⁻¹) or a two-body reaction with $k(T)$ (s⁻¹) tabulated on `TGRID`
+(interpolate $\ln k$ linearly in $\ln T$). With $Y_i$ the number of nucleus $i$ per nucleon, a reaction's flux is
+$k\,\rho_X/\sigma \prod Y$ over its reactants ($\sigma$ = 2 for identical reactants; $\lambda Y$ for a decay), where
+$\rho_X = \rho/\rho_\mathrm{ref}(T)$ and $\rho_\mathrm{ref}$ is `fusion/eps4.json`'s (the density at which the
+network's own p + p rate equals the absolute 4D p + p rate; the table gives it per $T$). Start at hydrogen 0.75, helium-4
+0.25 by mass; hold $T$ and $\rho$ fixed; stop when half the hydrogen is gone. Report $t_{1/2}$ and
+$\bar\varepsilon = -\Delta M/(m_u\,t_{1/2})$ in W/kg, with $\Delta M = \sum_i \Delta Y_i\,(Z_i m_H + N_i m_n - B_i)$,
+$m_H$ = 938.783 and $m_n$ = 939.565 MeV (the atomic rest mass lost; no neutrino share taken off). The points are the
+table's cells nearest each strength's $G$ = 10⁻¹⁷ Sun analogue's centre as section 3 has it now (a fixed reference, not
+re-chosen):
+
+{{e4Table}}
+
+"Without the added" drops the reactions `rates4.mjs` `extras()` added on 2026-12-13 (an electron capture on every nucleus
+whose capture is open, ⁷Be's in-core rate carried at its own $Q$ as A8 gives it, and 1-3 + p → ⁴He at the strength's
+d + p rate): it equals the old law at every point, so every change in the law is theirs.
+
+**What moved, and why.** At the analogues' centres $t_{1/2}$ falls to {{e4ThLo}}–{{e4ThHi}} at $s$ = 1.55–1.65
+({{e4Th15}} at 1.5152) and to {{e4ThHeLo}}–{{e4ThHeHi}} from 1.7, where helium-3 had stranded and now ends as helium-4.
+At 1.55–1.65 helium-3 never stranded; there the capture and 1-3 + p make a shortcut past ³He + ³He (removing the capture
+alone restores the old $t_{1/2}$). One corner moved far more than expected: at $s$ = 1.5152 above ~46 MK and high
+density, up to ×93 in $\bar\varepsilon$. At {{e4CT}} MK and {{e4CRho}} kg/m⁴, $\bar\varepsilon$ is {{e4CEps}} W/kg against
+{{e4CBefore}} before ({{e4CX}}), and {{e4C59}} with 5-9's capture alone removed: where a core burns in years, 5-9's β⁺
+decay was the climb's waiting point, and its capture, 160× faster, opens it. That capture carries ⁷Be's rate with no
+density scaling, so the corner's size follows that convention. No Sun analogue (12–23 MK) and no aged star reaches it;
+the zero-age 2–5 $M_\mathrm{Ch}$ stars at $G$ = 10⁻¹¹ do.
+
+**Agreement:** $t_{1/2}$ and $\bar\varepsilon$ within 1% at every point, with your own integrator. **Questions we would
+like answered besides:** is a capture on 5-9 open at all on these bindings ($Q_\mathrm{EC} = B_\mathrm{d} - B - (m_n -
+m_p) + m_e$, with d the daughter), and should a plasma capture's rate scale with the electron density here, which the
+network's never has?
+
+**It would overturn the rerun** if any point's $t_{1/2}$ or $\bar\varepsilon$ is off by more than 10%: every Sun analogue
+is chosen on $t_{1/2}$, so the stars of sections 3–5 would be chosen on a wrong law.
+
+**Audit status: open.**
+
 ## What this sheet does not test
 
 Each is declared in the paper and carried as a band or a stated choice, not computed: how far a star's core grows after
@@ -461,6 +505,8 @@ node four/fusion/tools/he3gap4.mjs svm 3 1 n=150 out=v-3-1.json
 node four/fusion/tools/he3gap4.mjs svm 4 1.5152 n=150 out=v-4-1.5152.json    # and each strength to 1.85
 node four/fusion/tools/he3gap4.mjs run 4 1.5152 1 out=r-4-1.5152-1.json      # seeds 1 and 2; d 3 s 1 for ours
 node four/fusion/tools/he3gap4.mjs merge r-*.json v-*.json out=he3gap4.json
+# A9 (seconds; before= an eps4.json from before the capture, for the last column)
+node four/fusion/tools/eps4check.mjs before=<older eps4.json>
 # then every number on this page and in the paper, re-read from what those wrote
 node four/papers/p2/build.mjs
 ```

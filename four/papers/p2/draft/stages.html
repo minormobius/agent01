@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="3bfb64a20f5fda4dd765761c37c57648f5714a56044a5dbcbd0cce5e0c52f8d1" />
+<meta name="source-sha256" content="4fb1946de532085f62062ec6becdfa5e96722f3b625e5713a73c349eb3ad31a3" />
 <title>Paper 4 · Supplement S1: how the model was built, and what each stage changed</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../../p1/paper.css" />
@@ -1482,7 +1482,10 @@ helium-3 stranded as ash at s ≥ 1.7. <strong>By:</strong> the same tools
 on data4.js with the capture and the adopted variational gap (he3amend):
 eps4.mjs, mainseq.mjs net (the 96 sequences of lifetimes-1 and
 gravity-1), lifetimes4 and gravity4, then the evolve4 ladders (Ledoux ΔX
-0.02 the main column, Schwarzschild beside it, tag he3).</p>
+0.02 the main column, Schwarzschild beside it, tag he3).
+<strong>Runs:</strong>
+<code>eps4 (sandbox, 2026-12-14): fusion/eps4.json on the amended network, ladder model only (the grid model cannot be rebaked); audit points fusion/tools/eps4check.mjs → data/eps4check.json (audit sheet A9)</code>,
+<code>lifetimes-he3-1 (runner, queued 2026-12-14): the 96 zero-age sequences of lifetimes-1 and gravity-1 on the new law</code>.</p>
 <p><strong>Decision rule, fixed before the results:</strong> Fixed
 2026-12-14, before any result. (1) Nothing is re-chosen: the Sun
 analogue stays the star whose zero-age core halves its hydrogen in our
