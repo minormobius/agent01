@@ -26,6 +26,7 @@ export const RUNS_LIST = [
   ...both('layers', T('layers'), [4, 12, 4], { BUDGET: '1', SPACINGS: '0,150,100', LOADS: '1' }, 'Table 6: a highway layer out of the same road'),
   // Section 8, made again like for like (ACCEL=1), with more seeds, a lower floor to the search, and our world's grid
   { name: 'capacity', tool: T('capacity'), argv: [4, 10, 4, 8], env: { ACCEL: '1', DESIGNS: 'cube|diamond|kelvin|flat@8', EVEN: '1', LO: '0.1' }, about: 'Table 7: capacity, 8 seeds, every design with the same crossing kinematics, the 64 blocks of the cube laid flat (flat@8) beside' },
+  { name: 'capacity-hi', tool: T('capacity'), argv: [4, 10, 2, 8], env: { ACCEL: '1', DESIGNS: 'cube', FRACTIONS: '0,0.25', LO: '1', HI: '8' }, about: 'Table 7: the cube searched again between ×1 and ×8, since in the main run it sustained the ceiling (×2.38) on every seed unbridged' },
   { name: 'capacity-k3', tool: T('capacity'), argv: [3, 10, 4, 3], env: { ACCEL: '1', DESIGNS: 'cube|diamond|kelvin', FRACTIONS: '0,0.5', LO: '0.1' }, about: 'Section 8.1 at 3 a side: does the order hold at another size' },
   { name: 'capacity-k5', tool: T('capacity'), argv: [5, 10, 4, 3], env: { ACCEL: '1', DESIGNS: 'cube|diamond|kelvin', FRACTIONS: '0,0.5', LO: '0.1' }, about: 'Section 8.1 at 5 a side' },
   ...both('retrofit', T('retrofit'), [4, 10, 4, 4], {}, 'Table 8: retrofit by need against random, 4 seeds (a1: roundabouts judged without their pull-away rule as an advantage)'),

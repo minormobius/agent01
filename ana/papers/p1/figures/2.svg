@@ -12,25 +12,25 @@
 <text x="730" y="338" text-anchor="middle" fill="#444">100 m</text>
 <text x="400" y="360" text-anchor="middle" fill="#111">metres driven per junction crossed</text>
 <text transform="translate(18 170) rotate(-90)" text-anchor="middle" fill="#111">capacity (× realistic peak)</text>
-<polyline points="466,59.953220827100836 533.8857142857141,81.32587497976238 638.5428571428572,123.33804785008621" fill="none" stroke="#2f6fb3" stroke-width="2"/>
-<line x1="466" x2="466" y1="68.12087140364042" y2="52.16546364865934" stroke="#2f6fb3" stroke-width="1.5"/><circle cx="466" cy="59.953220827100836" r="4.5" fill="#2f6fb3"><title>cube, 0% bridged: ×2.09</title></circle>
-<line x1="533.8857142857141" x2="533.8857142857141" y1="84.03511720988482" y2="76.09840908695307" stroke="#2f6fb3" stroke-width="1.5"/><circle cx="533.8857142857141" cy="81.32587497976238" r="4.5" fill="#2f6fb3"><title>cube, 25% bridged: ×1.72</title></circle>
-<text x="542.8857142857141" y="74.32587497976238" text-anchor="start" fill="#444">25%</text>
-<line x1="638.5428571428572" x2="638.5428571428572" y1="139.83771620940396" y2="115.92671408343722" stroke="#2f6fb3" stroke-width="1.5"/><circle cx="638.5428571428572" cy="123.33804785008621" r="4.5" fill="#2f6fb3"><title>cube, 50% bridged: ×1.18</title></circle>
-<text x="647.5428571428572" y="116.33804785008621" text-anchor="start" fill="#444">50%</text>
-<text x="456" y="63.953220827100836" text-anchor="end" fill="#111">cube</text>
-<polyline points="138.82857142857148,157.98489050732647 194.77142857142852,227.80995615534238 299.42857142857144,291.36197530094336" fill="none" stroke="#d0652b" stroke-width="2"/>
-<line x1="138.82857142857148" x2="138.82857142857148" y1="171.6710660469158" y2="147.8549044026538" stroke="#d0652b" stroke-width="1.5"/><circle cx="138.82857142857148" cy="157.98489050732647" r="4.5" fill="#d0652b"><title>diamond, 0% bridged: ×0.86</title></circle>
-<line x1="194.77142857142852" x2="194.77142857142852" y1="259.27866533420297" y2="203.58912721735396" stroke="#d0652b" stroke-width="1.5"/><circle cx="194.77142857142852" cy="227.80995615534238" r="4.5" fill="#d0652b"><title>diamond, 25% bridged: ×0.46</title></circle>
-<text x="203.77142857142852" y="220.80995615534238" text-anchor="start" fill="#444">25%</text>
-<line x1="299.42857142857144" x2="299.42857142857144" y1="291.36197530094336" y2="291.36197530094336" stroke="#d0652b" stroke-width="1.5"/><circle cx="299.42857142857144" cy="291.36197530094336" r="4.5" fill="#d0652b"><title>diamond, 50% bridged: ×0.26</title></circle>
-<text x="308.42857142857144" y="284.36197530094336" text-anchor="start" fill="#444">50%</text>
-<text x="128.82857142857148" y="161.98489050732647" text-anchor="end" fill="#111">diamond</text>
-<polyline points="148.5714285714286,199.1598354665293 196.97142857142853,258.8525847631065 281.8285714285714,291.36197530094336" fill="none" stroke="#2a9d74" stroke-width="2"/>
-<line x1="148.5714285714286" x2="148.5714285714286" y1="227.48908464377172" y2="179.6465158247442" stroke="#2a9d74" stroke-width="1.5"/><circle cx="148.5714285714286" cy="199.1598354665293" r="4.5" fill="#2a9d74"><title>Kelvin, 0% bridged: ×0.60</title></circle>
-<line x1="196.97142857142853" x2="196.97142857142853" y1="291.36197530094336" y2="227.48908464377172" stroke="#2a9d74" stroke-width="1.5"/><circle cx="196.97142857142853" cy="258.8525847631065" r="4.5" fill="#2a9d74"><title>Kelvin, 25% bridged: ×0.35</title></circle>
-<text x="187.97142857142853" y="273.8525847631065" text-anchor="end" fill="#444">25%</text>
-<line x1="281.8285714285714" x2="281.8285714285714" y1="291.36197530094336" y2="291.36197530094336" stroke="#2a9d74" stroke-width="1.5"/><circle cx="281.8285714285714" cy="291.36197530094336" r="4.5" fill="#2a9d74"><title>Kelvin, 50% bridged: ×0.26</title></circle>
-<text x="272.8285714285714" y="306.36197530094336" text-anchor="end" fill="#444">50%</text>
-<text x="138.5714285714286" y="203.1598354665293" text-anchor="end" fill="#111">Kelvin</text>
+<polyline points="466,45.76944380087656 540.6020135647925,56.912871218085115 641.2140455572862,95.77481172156274" fill="none" stroke="#2f6fb3" stroke-width="2"/>
+<line x1="466" x2="466" y1="45.76944380087656" y2="45.76944380087656" stroke="#2f6fb3" stroke-width="1.5"/><circle cx="466" cy="45.76944380087656" r="4.5" fill="#2f6fb3"><title>cube, 0% bridged: ×2.38</title></circle>
+<line x1="540.6020135647925" x2="540.6020135647925" y1="90.34315346971064" y2="45.76944380087656" stroke="#2f6fb3" stroke-width="1.5"/><circle cx="540.6020135647925" cy="56.912871218085115" r="4.5" fill="#2f6fb3"><title>cube, 25% bridged: ×2.15</title></circle>
+<text x="549.6020135647925" y="49.912871218085115" text-anchor="start" fill="#444">25%</text>
+<line x1="641.2140455572862" x2="641.2140455572862" y1="357.7854114827149" y2="79.19972605250211" stroke="#2f6fb3" stroke-width="1.5"/><circle cx="641.2140455572862" cy="95.77481172156274" r="4.5" fill="#2f6fb3"><title>cube, 50% bridged: ×1.51</title></circle>
+<text x="650.2140455572862" y="88.77481172156274" text-anchor="start" fill="#444">50%</text>
+<text x="456" y="49.76944380087656" text-anchor="end" fill="#111">cube</text>
+<polyline points="138.43881624339926,140.34852139039677 191.5689457127643,196.06565847643935 299.63197803387163,302.06827439667234" fill="none" stroke="#d0652b" stroke-width="2"/>
+<line x1="138.43881624339926" x2="138.43881624339926" y1="246.35113731062978" y2="112.63000830412767" stroke="#d0652b" stroke-width="1.5"/><circle cx="138.43881624339926" cy="140.34852139039677" r="4.5" fill="#d0652b"><title>diamond, 0% bridged: ×1.01</title></circle>
+<line x1="191.5689457127643" x2="191.5689457127643" y1="346.6419840655064" y2="179.49057280737873" stroke="#d0652b" stroke-width="1.5"/><circle cx="191.5689457127643" cy="196.06565847643935" r="4.5" fill="#d0652b"><title>diamond, 25% bridged: ×0.61</title></circle>
+<text x="200.5689457127643" y="189.06565847643935" text-anchor="start" fill="#444">25%</text>
+<line x1="299.63197803387163" x2="299.63197803387163" y1="368.9288388999234" y2="212.92085505900425" stroke="#d0652b" stroke-width="1.5"/><circle cx="299.63197803387163" cy="302.06827439667234" r="4.5" fill="#d0652b"><title>diamond, 50% bridged: ×0.24</title></circle>
+<text x="308.63197803387163" y="295.06827439667234" text-anchor="start" fill="#444">50%</text>
+<text x="128.43881624339926" y="144.34852139039677" text-anchor="end" fill="#111">diamond</text>
+<polyline points="149.85702994645106,140.34852139039677 200.27946644839145,218.35251331085635 287.9174511772636,307.49993264852446" fill="none" stroke="#2a9d74" stroke-width="2"/>
+<line x1="149.85702994645106" x2="149.85702994645106" y1="324.35512923108934" y2="123.77343572133617" stroke="#2a9d74" stroke-width="1.5"/><circle cx="149.85702994645106" cy="140.34852139039677" r="4.5" fill="#2a9d74"><title>Kelvin, 0% bridged: ×1.01</title></circle>
+<line x1="200.27946644839145" x2="200.27946644839145" y1="313.21170181388084" y2="146.06029055575317" stroke="#2a9d74" stroke-width="1.5"/><circle cx="200.27946644839145" cy="218.35251331085635" r="4.5" fill="#2a9d74"><title>Kelvin, 25% bridged: ×0.50</title></circle>
+<text x="191.27946644839145" y="233.35251331085635" text-anchor="end" fill="#444">25%</text>
+<line x1="287.9174511772636" x2="287.9174511772636" y1="391.21569373434045" y2="212.92085505900425" stroke="#2a9d74" stroke-width="1.5"/><circle cx="287.9174511772636" cy="307.49993264852446" r="4.5" fill="#2a9d74"><title>Kelvin, 50% bridged: ×0.22</title></circle>
+<text x="278.9174511772636" y="322.49993264852446" text-anchor="end" fill="#444">50%</text>
+<text x="139.85702994645106" y="144.34852139039677" text-anchor="end" fill="#111">Kelvin</text>
 </svg>

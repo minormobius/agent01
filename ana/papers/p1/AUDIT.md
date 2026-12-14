@@ -157,27 +157,32 @@ verdict depends on how cars leave a junction, not on street length alone.
 ## A8. Capacity against conflict spacing (table 7; hours)
 
 **Problem.** Capacity, the highest multiple of the realistic peak that stays steady, by bisection in log load between
-×0.25 and ×2.50 (5 steps of 10-minute runs, 3 land seeds), for the cubic grid
+×0.10 and ×2.50 (5 steps of 10-minute runs, 8 land seeds), for the cubic grid
 built as a pattern, the diamond lattice and Kelvin's foam with two-phase lights, unbridged and with 25% and 50% of
-junctions of four or more bridged (streets pass through in most-opposite pairs).
+junctions of four or more bridged (streets pass through in most-opposite pairs), and the cube's 64 blocks laid flat as an
+8 × 8 grid with four-way lights and the same demand a block. A load is *sustained* if over the last five minutes the cars
+on the road (counted every 10 s) grow, by least squares, by less than a tenth of the trips started a minute, and the
+trips started are within three Poisson standard deviations of nominal demand (the steady test above is too coarse
+here). Report the median and range over seeds.
 
-| design | bridged | capacity | m per junction | junctions a trip | detour |
+| design | bridged | capacity, median (range over 8 seeds) | m per junction | junctions a trip | detour |
 | --- | --- | --- | --- | --- | --- |
-| cube | none | ×2.09 ± 0.15 | 72 m | 4.1 | 1.51 |
-| cube | 25% random | ×1.72 ± 0.07 | 79 m | 3.5 | 1.60 |
-| cube | 50% random | ×1.18 ± 0.14 | 90 m | 3.5 | 1.80 |
-| cube | 50% even | ×1.26 ± 0.00 | 93 m | 3.5 | 1.79 |
-| diamond | none | ×0.86 ± 0.09 | 37 m | 6.8 | 1.47 |
-| diamond | 25% random | ×0.46 ± 0.11 | 43 m | 6.4 | 1.65 |
-| diamond | 50% random | ≤ ×0.26 | 54 m | 6.1 | 2.09 |
-| diamond | 50% even | ×0.27 ± 0.01 | 57 m | 5.9 | 2.07 |
-| Kelvin | none | ×0.60 ± 0.13 | 38 m | 7.3 | 1.48 |
-| Kelvin | 25% random | ×0.35 ± 0.10 | 43 m | 6.6 | 1.59 |
-| Kelvin | 50% random | ≤ ×0.26 | 52 m | 6.5 | 1.93 |
-| Kelvin | 50% even | ≤ ×0.26 | 53 m | 6.2 | 1.87 |
+| cube | none | ≥ ×2.38 (every seed) | 72 m | 3.9 | 1.49 |
+| cube | 25% random | ×2.15 (1.59–≥ 2.38) | 80 m | 3.6 | 1.63 |
+| cube | 50% random | ×1.51 (0.14–1.76) | 91 m | 3.6 | 1.85 |
+| cube | 50% even | ×1.76 (1.18–1.94) | 92 m | 3.4 | 1.79 |
+| diamond | none | ×1.01 (0.39–1.30) | 37 m | 6.7 | 1.48 |
+| diamond | 25% random | ×0.61 (0.16–0.71) | 43 m | 6.4 | 1.65 |
+| diamond | 50% random | ×0.24 (0.13–0.53) | 54 m | 6.2 | 2.09 |
+| diamond | 50% even | ×0.17 (0.16–0.58) | 57 m | 5.9 | 2.04 |
+| Kelvin | none | ×1.01 (0.19–1.18) | 38 m | 7.1 | 1.48 |
+| Kelvin | 25% random | ×0.50 (0.21–0.96) | 44 m | 6.6 | 1.61 |
+| Kelvin | 50% random | ×0.22 (≤ 0.11–0.53) | 53 m | 6.5 | 1.95 |
+| Kelvin | 50% even | ×0.20 (≤ 0.11–0.35) | 54 m | 6.1 | 1.87 |
+| flat, 8 × 8 | — | ×1.59 (1.06–1.94) | 72 m | 5.0 | 1.28 |
 
-**Agreement:** the order of the unbridged designs; bridges lowering capacity in every design while widening the
-spacing between conflicts.
+**Agreement:** the order of the unbridged designs, the cube above its blocks laid flat; bridges lowering the median
+capacity in every design while widening the spacing between conflicts.
 
 ## A9. Retrofit by need (table 8; hours)
 
@@ -210,5 +215,14 @@ engine by the ledger (`test/paper.selftest.mjs`).
 - The **†** rule for borderline verdicts (within two standard errors of the 90% line, cars rising under 5% a minute)
   was written after the first re-run of table 4 showed the six-way grid failing at ×1 and passing at ×1.5. The tool's
   verdict is never changed by it; it only marks cells.
+- **Table 7's steady test was changed after its first full run.** That run used the steady test above and gave its flat
+  city (4 × 4, 16 blocks) and one Kelvin seed capacities at the floor of the search; the flat city at ×0.15 had six to
+  nine cars on the road and failed only because it started 54 trips where 72 were expected. The test was replaced by
+  the one in A8 before the run was repeated, and the first run was withdrawn (it is not in `data/runs/`). The 16-block
+  flat city still locks at ×0.5 on the new test; it was replaced by the 64-block one, the cube's own blocks laid flat,
+  which is the like-for-like baseline. A reader may well prefer to see the 16-block result too: it is a flat city with
+  a quarter of the cube's blocks and so not comparable per block, which is why it is not in the table.
+- **Table 7 reports medians**, chosen after the first run showed one seed of a design able to fall far below the rest;
+  means and standard deviations are in the raw run.
 - Making the pull-away rule the setting for every design was decided before the re-runs, as the fix for comparing
   lights and rings under different kinematics; its effect on each table is reported either way.

@@ -124,12 +124,16 @@ verdict depends on how cars leave a junction, not on street length alone.
 **Problem.** Capacity, the highest multiple of the realistic peak that stays steady, by bisection in log load between
 {{cap.lo}} and {{cap.hi}} ({{cap.steps}} steps of {{cap.mins}}-minute runs, {{cap.seeds}} land seeds), for the cubic grid
 built as a pattern, the diamond lattice and Kelvin's foam with two-phase lights, unbridged and with 25% and 50% of
-junctions of four or more bridged (streets pass through in most-opposite pairs).
+junctions of four or more bridged (streets pass through in most-opposite pairs), and the cube's 64 blocks laid flat as an
+8 × 8 grid with four-way lights and the same demand a block. A load is *sustained* if over the last five minutes the cars
+on the road (counted every 10 s) grow, by least squares, by less than a tenth of the trips started a minute, and the
+trips started are within three Poisson standard deviations of nominal demand (the steady test above is too coarse
+here). Report the median and range over seeds.
 
 {{table:capacity}}
 
-**Agreement:** the order of the unbridged designs; bridges lowering capacity in every design while widening the
-spacing between conflicts.
+**Agreement:** the order of the unbridged designs, the cube above its blocks laid flat; bridges lowering the median
+capacity in every design while widening the spacing between conflicts.
 
 ## A9. Retrofit by need (table 8; hours)
 
@@ -157,5 +161,14 @@ engine by the ledger (`test/paper.selftest.mjs`).
 - The **†** rule for borderline verdicts (within two standard errors of the 90% line, cars rising under 5% a minute)
   was written after the first re-run of table 4 showed the six-way grid failing at ×1 and passing at ×1.5. The tool's
   verdict is never changed by it; it only marks cells.
+- **Table 7's steady test was changed after its first full run.** That run used the steady test above and gave its flat
+  city (4 × 4, 16 blocks) and one Kelvin seed capacities at the floor of the search; the flat city at ×0.15 had six to
+  nine cars on the road and failed only because it started 54 trips where 72 were expected. The test was replaced by
+  the one in A8 before the run was repeated, and the first run was withdrawn (it is not in `data/runs/`). The 16-block
+  flat city still locks at ×0.5 on the new test; it was replaced by the 64-block one, the cube's own blocks laid flat,
+  which is the like-for-like baseline. A reader may well prefer to see the 16-block result too: it is a flat city with
+  a quarter of the cube's blocks and so not comparable per block, which is why it is not in the table.
+- **Table 7 reports medians**, chosen after the first run showed one seed of a design able to fall far below the rest;
+  means and standard deviations are in the raw run.
 - Making the pull-away rule the setting for every design was decided before the re-runs, as the fix for comparing
   lights and rings under different kinematics; its effect on each table is reported either way.

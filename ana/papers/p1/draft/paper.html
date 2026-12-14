@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="9855ff726548614cbf32a994db967c304b95fd5be880e01ba9738c95ac981d9a" />
+<meta name="source-sha256" content="a6378a705b3866f6706bed99e41b2add79647ea97468b76053186f4d88a9db09" />
 <title>Streets as tubes: traffic and capacity in cities on the three-dimensional ground of a four-dimensional world</title>
 <meta name="description" content="Traffic in cities whose ground is three-dimensional: streets as tubes, junctions of six streets, the woodpile, roundabouts, Kelvin, diamond and Voronoi patterns on one road budget, a highway one slice up, and what sets capacity." />
 <meta property="og:type" content="article" />
@@ -70,10 +70,10 @@ realistic peak are the ones with short streets: roundabouts on the grid,
 Kelvin’s foam, Voronoi cells, and every pattern with rings. A static
 assignment ranks those designs first, because it has no queues that take
 up room. Capacity rises with the spacing between junctions across
-designs (the cubic grid, 72 m of route per junction, carries ×2.09 of
-the peak; the diamond lattice, 37 m, ×0.86), but spacing bought by
-bridging junctions lowers it in every design, and so do retrofits aimed
-at the junctions that queue worst. A highway one slice up, with ramps
+designs (the cubic grid, 72 m of route per junction, carries at least
+×2.38 of the peak, at least 1.5 times as much as its blocks laid flat;
+the diamond lattice, 37 m, ×1.01), but spacing bought by bridging
+junctions lowers it in every design. A highway one slice up, with ramps
 that only merge, lets the diamond lattice with roundabouts hold the peak
 on the same road. We know of no earlier study of traffic in a
 four-dimensional city.</p>
@@ -383,7 +383,9 @@ hour; for the four-a-side city that is the <em>realistic peak</em>, ×1 =
 <p><strong>Steady and locking.</strong> A run is <em>steady</em> if over
 its last four minutes it delivers at least 90% of demand and the number
 of cars on the road stops growing (by less than 2% of them plus a tenth
-of a minute’s demand a minute); otherwise it is <em>locking</em>.</p>
+of a minute’s demand a minute); otherwise it is <em>locking</em>. The
+capacity searches of section <a href="#sec-8">8</a> need a finer test,
+given there.</p>
 <p><strong>The fast model.</strong> To judge designs over many sampled
 cities we also use the planner’s static model: the doubly constrained
 gravity model
@@ -1074,9 +1076,17 @@ removing conflicts where they would cost queue room.</p>
 <h3 id="sec-8-1">8.1 Capacity and the spacing between junctions</h3>
 <p>We define a city’s <em>capacity</em> as the highest load, as a
 multiple of the realistic peak, that stays steady. It is found by
-bisection in the logarithm of the load between ×0.25 and ×2.5, five
-steps of 10-minute runs, for three land seeds. On 200 sampled routes we
-measure the <em>conflict spacing</em>
+bisection in the logarithm of the load between ×0.10 and ×2.50, 5 steps
+of 10-minute runs, for 8 land seeds. Near the threshold the steady test
+of section <a href="#sec-3">3</a> is too coarse: it compares deliveries
+with nominal demand, and at low loads the scatter in trips started fails
+it by itself. Here a load is sustained if, over the last five minutes,
+the cars on the road (counted every 10 s) grow by less than a tenth of
+the trips started a minute, by least squares, and the trips started fall
+short of nominal demand by no more than three Poisson standard
+deviations; a run whose completions after minute 2 are under half its
+starts fails at minute 6. On 200 sampled routes we measure the
+<em>conflict spacing</em>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>ℓ</mo><mi>c</mi></msub><mo>=</mo><mi>D</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>N</mi><mi>c</mi></msub><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ell_c = D/(N_c + 1)</annotation></semantics></math>,
 the distance driven over the junctions crossed plus one, and the
 <em>detour</em>, the route’s length over the straight line.</p>
@@ -1109,12 +1119,14 @@ has to go elsewhere.</p>
 </figcaption>
 </figure>
 <table style="width:100%;">
-<caption><strong>Table 7.</strong> Capacity (mean ± standard deviation
-over three seeds; ×0.26 is the floor of the search, at or below ×0.25),
-conflict spacing, junctions crossed a trip and detour, for the cubic
-grid (<em>cube</em>), the diamond lattice and Kelvin’s foam with lights,
-unbridged and with 25% and 50% of their eligible junctions
-bridged.</caption>
+<caption><strong>Table 7.</strong> Capacity (median and range over 8
+seeds; ≤ marks a seed at the floor of the search, where every test
+failed, and ≥ one at its ceiling, where every test passed), conflict
+spacing, junctions crossed a trip and detour, for the cubic grid
+(<em>cube</em>), the diamond lattice and Kelvin’s foam with lights,
+unbridged and with 25% and 50% of their eligible junctions bridged, at
+random or evenly; and the cube’s 64 blocks laid flat as an 8 × 8 grid
+with four-way lights and the same demand a block.</caption>
 <colgroup>
 <col style="width: 16%" />
 <col style="width: 16%" />
@@ -1127,7 +1139,7 @@ bridged.</caption>
 <tr class="header">
 <th>design</th>
 <th>bridged</th>
-<th>capacity</th>
+<th>capacity, median (range over 8 seeds)</th>
 <th>m per junction</th>
 <th>junctions a trip</th>
 <th>detour</th>
@@ -1137,47 +1149,47 @@ bridged.</caption>
 <tr class="odd">
 <td>cube</td>
 <td>none</td>
-<td>×2.09 ± 0.15</td>
+<td>≥ ×2.38 (every seed)</td>
 <td>72 m</td>
-<td>4.1</td>
-<td>1.51</td>
+<td>3.9</td>
+<td>1.49</td>
 </tr>
 <tr class="even">
 <td>cube</td>
 <td>25% random</td>
-<td>×1.72 ± 0.07</td>
-<td>79 m</td>
-<td>3.5</td>
-<td>1.60</td>
+<td>×2.15 (1.59–≥ 2.38)</td>
+<td>80 m</td>
+<td>3.6</td>
+<td>1.63</td>
 </tr>
 <tr class="odd">
 <td>cube</td>
 <td>50% random</td>
-<td>×1.18 ± 0.14</td>
-<td>90 m</td>
-<td>3.5</td>
-<td>1.80</td>
+<td>×1.51 (0.14–1.76)</td>
+<td>91 m</td>
+<td>3.6</td>
+<td>1.85</td>
 </tr>
 <tr class="even">
 <td>cube</td>
 <td>50% even</td>
-<td>×1.26 ± 0.00</td>
-<td>93 m</td>
-<td>3.5</td>
+<td>×1.76 (1.18–1.94)</td>
+<td>92 m</td>
+<td>3.4</td>
 <td>1.79</td>
 </tr>
 <tr class="odd">
 <td>diamond</td>
 <td>none</td>
-<td>×0.86 ± 0.09</td>
+<td>×1.01 (0.39–1.30)</td>
 <td>37 m</td>
-<td>6.8</td>
-<td>1.47</td>
+<td>6.7</td>
+<td>1.48</td>
 </tr>
 <tr class="even">
 <td>diamond</td>
 <td>25% random</td>
-<td>×0.46 ± 0.11</td>
+<td>×0.61 (0.16–0.71)</td>
 <td>43 m</td>
 <td>6.4</td>
 <td>1.65</td>
@@ -1185,77 +1197,96 @@ bridged.</caption>
 <tr class="odd">
 <td>diamond</td>
 <td>50% random</td>
-<td>≤ ×0.26</td>
+<td>×0.24 (0.13–0.53)</td>
 <td>54 m</td>
-<td>6.1</td>
+<td>6.2</td>
 <td>2.09</td>
 </tr>
 <tr class="even">
 <td>diamond</td>
 <td>50% even</td>
-<td>×0.27 ± 0.01</td>
+<td>×0.17 (0.16–0.58)</td>
 <td>57 m</td>
 <td>5.9</td>
-<td>2.07</td>
+<td>2.04</td>
 </tr>
 <tr class="odd">
 <td>Kelvin</td>
 <td>none</td>
-<td>×0.60 ± 0.13</td>
+<td>×1.01 (0.19–1.18)</td>
 <td>38 m</td>
-<td>7.3</td>
+<td>7.1</td>
 <td>1.48</td>
 </tr>
 <tr class="even">
 <td>Kelvin</td>
 <td>25% random</td>
-<td>×0.35 ± 0.10</td>
-<td>43 m</td>
+<td>×0.50 (0.21–0.96)</td>
+<td>44 m</td>
 <td>6.6</td>
-<td>1.59</td>
+<td>1.61</td>
 </tr>
 <tr class="odd">
 <td>Kelvin</td>
 <td>50% random</td>
-<td>≤ ×0.26</td>
-<td>52 m</td>
+<td>×0.22 (≤ 0.11–0.53)</td>
+<td>53 m</td>
 <td>6.5</td>
-<td>1.93</td>
+<td>1.95</td>
 </tr>
 <tr class="even">
 <td>Kelvin</td>
 <td>50% even</td>
-<td>≤ ×0.26</td>
-<td>53 m</td>
-<td>6.2</td>
+<td>×0.20 (≤ 0.11–0.35)</td>
+<td>54 m</td>
+<td>6.1</td>
 <td>1.87</td>
+</tr>
+<tr class="odd">
+<td>flat, 8 × 8</td>
+<td>—</td>
+<td>×1.59 (1.06–1.94)</td>
+<td>72 m</td>
+<td>5.0</td>
+<td>1.28</td>
 </tr>
 </tbody>
 </table>
 <figure id="fig-8">
 <img src="../figures/2.svg"
-alt="Figure 8. Capacity against conflict spacing. Each line runs from no bridges to 25% and 50% of junctions bridged; points are means over three seeds and whiskers their range; log scale. Across designs, wider spacing goes with more capacity. Within each design, bridges widen the spacing and capacity falls." />
+alt="Figure 8. Capacity against conflict spacing. Each line runs from no bridges to 25% and 50% of junctions bridged; points are medians over 8 seeds and whiskers their range; log scale. Across designs, wider spacing goes with more capacity. Within each design, bridges widen the spacing and capacity falls." />
 <figcaption aria-hidden="true"><strong>Figure 8.</strong> Capacity
 against conflict spacing. Each line runs from no bridges to 25% and 50%
-of junctions bridged; points are means over three seeds and whiskers
-their range; log scale. Across designs, wider spacing goes with more
-capacity. Within each design, bridges widen the spacing and capacity
+of junctions bridged; points are medians over 8 seeds and whiskers their
+range; log scale. Across designs, wider spacing goes with more capacity.
+Within each design, bridges widen the spacing and capacity
 falls.</figcaption>
 </figure>
 <p>Across designs spacing goes with capacity: the cube, at 72 m of route
-per junction, carries ×2.09; the diamond lattice and Kelvin’s foam, at
-37 m and 38 m, carry ×0.86 and ×0.60. Bridges do not buy it. Every
-bridge fraction lowered capacity in every design, by more than the
-spread over seeds (figure <a href="#fig-8">8</a>). Bridging half the
-cube’s junctions widens its spacing from 72 m to 90 m, but routes grow
-12% longer, so a trip still crosses 3.5 junctions against 4.1, and
-capacity falls by 44%: more than the extra distance explains. The turns
-a bridged junction can no longer serve move to the junctions left.
-Placing the bridges evenly made no measurable difference. Pooled over
-all 36 runs, the correlation of log capacity with log spacing is 0.55,
-and 0.92 with detour held fixed; within each design its sign is
-reversed. The pooled coefficient is the across-design effect, a case of
-Simpson’s paradox, and should not be read as the effect of spacing.</p>
+per junction, carries at least ×2.38; the diamond lattice and Kelvin’s
+foam, at 37 m and 38 m, carry ×1.01 and ×1.01. Those two vary most from
+city to city: the diamond’s eight seeds range from ×0.39 to ×1.30,
+Kelvin’s from ×0.19 to ×1.18. Bridges do not buy capacity. Every bridge
+fraction lowered the median in every design (figure <a
+href="#fig-8">8</a>). Bridging half the cube’s junctions widens its
+spacing from 72 m to 91 m, but routes grow 17% longer, so a trip still
+crosses 3.6 junctions against 3.9, and capacity falls by 36%: more than
+the extra distance explains. The turns a bridged junction can no longer
+serve move to the junctions left. Placing the bridges evenly made no
+measurable difference: each median lies inside the other’s range.</p>
+<p>The fourth dimension’s own baseline is the same city flat. Laid out
+as an 8 × 8 grid, the cube’s 64 blocks carry ×1.59 (×1.06 to ×1.94 over
+the seeds), and every cube seed carries more than every flat one: the
+cube holds at least 1.5 times the flat city’s load. The flat city’s
+trips are longer (438 m against 355 m) and cross more junctions (5.0
+against 3.9) at the same spacing, although the cube’s six-way junctions
+give each axis only a third of the cycle against the flat grid’s
+half.</p>
+<p>Pooled over all 96 runs, the correlation of log capacity with log
+spacing is 0.43, and 0.77 with detour held fixed; within each design its
+sign is reversed. The pooled coefficient is the across-design effect, a
+case of Simpson’s paradox, and should not be read as the effect of
+spacing.</p>
 <h3 id="sec-8-2">8.2 Retrofit by need</h3>
 <p>A grown city cannot re-plan its streets <span class="citation"
 data-cites="strano2012">(<a href="#ref-strano2012"
@@ -1373,16 +1404,15 @@ way to a planned one’s capacity by fixing its worst junctions. The one
 change that helped acts at every junction at once, how cars pull away,
 and is operations rather than construction.</p>
 <p><strong>Limits.</strong> The capacity test is a threshold, and a city
-that degrades slowly sits on it: one diamond city delivers 88–98% of
-demand at every load from ×0.27 to ×0.79, and its capacity under the
-pull-away rule came out ×0.26 on one seed and ×1.46 on the other.
-Differences under about 15% between designs should be read as noise
-until capacity is measured as a throughput curve, delivered against
-offered load, which is the macroscopic fundamental diagram itself. Two
-or three seeds per design is few. The city is small (300 m, trips of
-300–400 m), streets wider than 4 × 4 cells do not yet work (cars miss
-their turns), and junctions in the retrofit study were picked in
-batches.</p>
+that degrades slowly sits on it: over eight seeds the diamond lattice’s
+capacity ranges from ×0.39 to ×1.30, so we report medians and ranges,
+and differences inside the ranges should be read as noise until capacity
+is measured as a throughput curve, delivered against offered load, which
+is the macroscopic fundamental diagram itself. The tables of sections
+4–7 rest on two or three seeds each, which is few. The city is small
+(300 m, trips of 300–400 m), streets wider than 4 × 4 cells do not yet
+work (cars miss their turns), and junctions in the retrofit study were
+picked in batches.</p>
 <h2 id="sec-10">10 · Conclusion</h2>
 <p>A four-dimensional city’s streets are tubes, with four lanes and six
 times our parking in a 12 m street, and lanes on different axes that can
@@ -1438,11 +1468,11 @@ computed from, with the table as the tool printed it beside it.
 <code>provenance.json</code> lists every data file with its SHA-256.
 <code>build.mjs</code> fills this paper’s numbers from the data, and
 <code>test/paper.selftest.mjs</code> holds each claim the text makes
-about a result to that result (39 checks), so a claim that stops holding
-fails a test before it reaches a reader. The runs of section <a
-href="#sec-8">8</a> are <code>capacity.json</code>,
-<code>retrofit.json</code> and <code>accel.json</code>, made before runs
-recorded their commit.</p>
+about a result to that result (40 checks), so a claim that stops holding
+fails a test before it reaches a reader. The retrofit runs of section <a
+href="#sec-8-2">8.2</a>, <code>retrofit.json</code> and
+<code>accel.json</code>, were made before runs recorded their
+commit.</p>
 <h2 id="contributions">Author contributions</h2>
 <p>Claude (Anthropic) wrote the code, ran the experiments, analysed them
 and drafted the text. minor mobius (pseudonym) directed the work, posed

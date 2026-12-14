@@ -77,6 +77,18 @@
    "records": 16
   },
   {
+   "file": "data/runs/capacity.json",
+   "bytes": 69914,
+   "sha256": "cebbb6d631a6931c1387c9aaae2f47fe43b80114e723a461f0ceb2dcba703848",
+   "madeBy": "ACCEL=1 DESIGNS=cube|diamond|kelvin|flat@8 EVEN=1 LO=0.1 node ana/dice/tools/capacity.mjs 4 10 4 8",
+   "commit": "34e1cc1d4e38facc914f397c3f3a352f33c3939d",
+   "dirty": false,
+   "node": "v22.23.5",
+   "started": "2026-12-13T23:52:05.497Z",
+   "finished": "2026-12-14T01:44:31.349Z",
+   "records": 104
+  },
+  {
    "file": "data/runs/fourway.json",
    "bytes": 3106,
    "sha256": "d8974061caccb6da341d3cf81c5ba0df76c781edfa462bb0e93b31076601c4bc",

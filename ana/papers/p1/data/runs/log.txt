@@ -29,3 +29,6 @@
 2026-12-13T23:38:08.757Z start capacity-k3: ACCEL=1 DESIGNS=cube|diamond|kelvin|flat FRACTIONS=0,0.5 LO=0.1 node dice/tools/capacity.mjs 3 10 4 3
 2026-12-13T23:40:45.000Z stopped capacity-k3: the steady test compared completions with nominal demand; capacity.json withdrawn
 2026-12-13T23:52:05.446Z start capacity: ACCEL=1 DESIGNS=cube|diamond|kelvin|flat@8 EVEN=1 LO=0.1 node dice/tools/capacity.mjs 4 10 4 8
+2026-12-14T01:44:31.357Z done capacity in 112.4 min
+2026-12-14T01:44:31.357Z start capacity-k3: ACCEL=1 DESIGNS=cube|diamond|kelvin FRACTIONS=0,0.5 LO=0.1 node dice/tools/capacity.mjs 3 10 4 3
+2026-12-14T01:45:58.682Z start capacity-hi: ACCEL=1 DESIGNS=cube FRACTIONS=0,0.25 LO=1 HI=8 node dice/tools/capacity.mjs 4 10 2 8

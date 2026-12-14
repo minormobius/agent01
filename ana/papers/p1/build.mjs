@@ -21,12 +21,18 @@ import { PITCH } from '../../dice/js/lanes.js';
 const HERE = dirname(fileURLToPath(import.meta.url)), J = (f) => JSON.parse(readFileSync(join(HERE, 'data', f), 'utf8'));
 const RUN = (f) => (existsSync(join(HERE, 'data/runs', f)) ? JSON.parse(readFileSync(join(HERE, 'data/runs', f), 'utf8')) : null);
 // Section 8: the like-for-like runs (data/runs/, ACCEL=1) once they are in, else the first runs (data/*.json)
-const CAPRUN = RUN('capacity.json'), RFRUN = RUN('retrofit-a1.json'), RF0RUN = RUN('retrofit-a0.json');
-export const CAP = CAPRUN ? CAPRUN.results.filter((r) => r.dim === 3 && !r.failed).map((r) => ({ ...r, cap: r.capacity })) : J('capacity.json').runs;
-export const FLAT = CAPRUN ? CAPRUN.results.filter((r) => r.dim === 2 && !r.failed).map((r) => ({ ...r, cap: r.capacity })) : [];
+const CAPRUN = RUN('capacity.json'), CAPHI = RUN('capacity-hi.json'), RFRUN = RUN('retrofit-a1.json'), RF0RUN = RUN('retrofit-a0.json');
+// a search's floor (every test failed) and ceiling (every test passed): the value it reports is then only a bound
+const bounds = (run) => ({ floor: run.lo * (run.hi / run.lo) ** (1 / 2 ** (run.steps + 1)), ceil: run.hi * (run.lo / run.hi) ** (1 / 2 ** (run.steps + 1)) });
+const tagged = (run) => { const B = bounds(run); return run.results.filter((r) => !r.failed).map((r) => ({ ...r, cap: r.capacity, floor: r.capacity < B.floor * 1.001, ceil: r.capacity > B.ceil / 1.001 })); };
+// the cube sustained the main search's ceiling, so its unbridged and 25% rows come from a second search set higher
+// (capacity-hi), the same test and seeds; every other row is the main run's
+const HIKEYS = CAPHI ? new Set(CAPHI.results.map((r) => `${r.d}|${r.f}|${r.mode}`)) : new Set();
+export const CAP = CAPRUN ? [...tagged(CAPRUN).filter((r) => r.dim === 3 && !HIKEYS.has(`${r.d}|${r.f}|${r.mode}`)), ...(CAPHI ? tagged(CAPHI) : [])] : J('capacity.json').runs.map((r) => ({ ...r, floor: r.cap < 0.26 }));
+export const FLAT = CAPRUN ? tagged(CAPRUN).filter((r) => r.dim === 2) : [];
 const CAPROWS = CAP;
 // the order at other sizes (section 8.1): 3 and 5 a side, unbridged and half bridged
-const KRUNS = Object.fromEntries([3, 5].map((k) => [k, RUN(`capacity-k${k}.json`)]).filter(([, r]) => r).map(([k, r]) => [k, r.results.filter((x) => !x.failed).map((x) => ({ ...x, cap: x.capacity }))]));
+const KRUNS = Object.fromEntries([3, 5].map((k) => [k, RUN(`capacity-k${k}.json`)]).filter(([, r]) => r).map(([k, r]) => [k, tagged(r)]));
 const CAPMETA = CAPRUN ? { lo: CAPRUN.lo, hi: CAPRUN.hi, steps: CAPRUN.steps, mins: CAPRUN.MINS, seeds: Math.max(...CAP.map((r) => r.seed)) } : { lo: 0.25, hi: 2.5, steps: 5, mins: 10, seeds: 3 };
 export const CAPFLOOR = CAPMETA.lo * (CAPMETA.hi / CAPMETA.lo) ** (1 / 2 ** (CAPMETA.steps + 1));   // every test failed
 const RF = RFRUN ? RFRUN.results : J('retrofit.json').runs, RF0 = RF0RUN ? RF0RUN.results : null;
@@ -34,7 +40,7 @@ const ACC = J('accel.json').runs, REC = J('recorded.json');
 const median = (a) => { const b = [...a].sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
 const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length, sd = (a) => Math.sqrt(a.reduce((x, y) => x + (y - mean(a)) ** 2, 0) / Math.max(1, a.length - 1));
 const x2 = (v) => `×${v.toFixed(2)}`, pct = (v) => `${Math.round(100 * v)}%`;
-const NAME = { cube: 'cube', diamond: 'diamond', kelvin: 'Kelvin' };
+const NAME = { cube: 'cube', diamond: 'diamond', kelvin: 'Kelvin', 'flat@8': 'flat, 8 × 8' };
 
 /** Section 8.1: per design, fraction and arrangement, over seeds: capacity's median (`cap`; one test failed by a
  *  passing jam can pull one seed far down, so not the mean) and range, the route measures' means. */
@@ -44,6 +50,7 @@ export function capacityRows(CAP = CAPROWS) {
   return keys.sort((a, b) => order(a) - order(b)).map((k) => {
     const rs = CAP.filter((r) => `${r.d}|${r.f}|${r.mode}` === k), [d, f, mode] = k.split('|');
     return { d, f: +f, mode, n: rs.length, cap: (CAPRUN ? median : mean)(rs.map((r) => r.cap)), mean: mean(rs.map((r) => r.cap)), sd: sd(rs.map((r) => r.cap)), lo: Math.min(...rs.map((r) => r.cap)), hi: Math.max(...rs.map((r) => r.cap)),
+      floorAll: rs.every((r) => r.floor), loFloor: rs.some((r) => r.floor), hiCeil: rs.some((r) => r.ceil), medCeil: 2 * rs.filter((r) => r.ceil).length >= rs.length,
       spacing: mean(rs.map((r) => r.perConflict)), conflicts: mean(rs.map((r) => r.conflicts)), detour: mean(rs.map((r) => r.detour)) };
   });
 }
@@ -71,14 +78,15 @@ export function tokens() {
   const V = REC.values, cyc = 3 * (V.green_s + V.lost_s), sig = V.green_s / cyc, free = Math.floor(16 / 4) / 16;
   t['core.cycle'] = String(cyc); t['core.signal'] = pct(sig); t['core.free'] = pct(free); t['core.ratio'] = pct(free / sig);
   for (const d of ['cube', 'diamond', 'kelvin']) for (const f of [0, 0.25, 0.5]) { const r = row(d, f), p = Math.round(f * 100);
-    t[`cap.${d}.${p}`] = x2(r.cap); t[`sp.${d}.${p}`] = r.spacing.toFixed(0); t[`det.${d}.${p}`] = r.detour.toFixed(2); t[`conf.${d}.${p}`] = r.conflicts.toFixed(1); }
+    t[`cap.${d}.${p}`] = (r.medCeil ? 'at least ' : '') + x2(r.cap); t[`sp.${d}.${p}`] = r.spacing.toFixed(0); t[`range.${d}.${p}`] = `${r.loFloor ? 'at most ' : ''}${x2(r.lo)} to ${r.hiCeil ? 'at least ' : ''}${x2(r.hi)}`; t[`det.${d}.${p}`] = r.detour.toFixed(2); t[`conf.${d}.${p}`] = r.conflicts.toFixed(1); }
   const c0 = row('cube', 0), c50 = row('cube', 0.5);
   const route = (r) => mean(CAP.filter((x) => x.d === r.d && x.f === r.f && x.mode === r.mode).map((x) => x.perConflict * (x.conflicts + 1)));
   t['route.cube.50'] = pct(route(c50) / route(c0) - 1); t['drop.cube.50'] = pct(1 - c50.cap / c0.cap);
   if (FLAT.length) { const fr = capacityRows(FLAT)[0];
-    t['flat.cap'] = x2(fr.cap); t['flat.range'] = `${x2(fr.lo)} to ${x2(fr.hi)}`; t['flat.ratio'] = (c0.cap / fr.cap).toFixed(1); t['flat.conf'] = fr.conflicts.toFixed(1);
+    t['flat.cap'] = x2(fr.cap); t['flat.range'] = `${x2(fr.lo)} to ${x2(fr.hi)}`; t['flat.ratio'] = (c0.medCeil ? 'at least ' : '') + (c0.cap / fr.cap).toFixed(1); t['flat.conf'] = fr.conflicts.toFixed(1);
     t['flat.route'] = mean(FLAT.map((x) => x.perConflict * (x.conflicts + 1))).toFixed(0); t['flat.cuberoute'] = route(c0).toFixed(0); t['flat.K'] = String(FLAT[0].Kd); }
-  for (const [k, rs] of Object.entries(KRUNS)) for (const r of capacityRows(rs)) t[`k${k}.${r.d}.${Math.round(r.f * 100)}`] = x2(r.cap);
+  for (const [k, rs] of Object.entries(KRUNS)) for (const r of capacityRows(rs)) t[`k${k}.${r.d}.${Math.round(r.f * 100)}`] = (r.medCeil ? 'at least ' : '') + x2(r.cap);
+  if (CAPHI) Object.assign(t, { 'caphi.lo': x2(CAPHI.lo), 'caphi.hi': x2(CAPHI.hi), 'caphi.rows': [...HIKEYS].map((k) => `${Math.round(100 * +k.split('|')[1])}%`).join(' and ').replace(/^0%/, 'unbridged') });
   const cr = correlations(); t['corr.n'] = String(cr.n); t['corr.sp'] = cr.sp.toFixed(2); t['corr.det'] = cr.det.toFixed(2); t['corr.partial'] = cr.partial.toFixed(2);
   const rc = retrofitCells(), at = (k, count) => rc[k].find((c) => c.count === count).cap;
   t['rf.cube.bridge.need.24'] = x2(at('cube.bridge.need', 24)); t['rf.cube.bridge.random.24'] = x2(at('cube.bridge.random', 24));
@@ -99,7 +107,8 @@ export function tokens() {
   if (FR.missing.length) throw new Error(`no run for table ${FR.missing.join(', ')}: node ana/papers/p1/rerun.mjs`);
   for (const [k, r] of Object.entries(FR.tables)) t[`table:${k}`] = tableMd(r.head, r.rows);
   t['table:capacity'] = tableMd(['design', 'bridged', CAPRUN ? `capacity, median (range over ${CAPMETA.seeds} seeds)` : 'capacity', 'm per junction', 'junctions a trip', 'detour'],
-    capacityRows().map((r) => [NAME[r.d], r.f ? `${Math.round(r.f * 100)}% ${r.mode === 'even' ? 'even' : 'random'}` : 'none', r.hi < CAPFLOOR * 1.02 ? `≤ ${x2(r.cap)}` : CAPRUN ? `${x2(r.cap)} (${r.lo < CAPFLOOR * 1.02 ? '≤ ' : ''}${r.lo.toFixed(2)}–${r.hi.toFixed(2)})` : `${x2(r.cap)} ± ${r.sd.toFixed(2)}`, `${r.spacing.toFixed(0)} m`, r.conflicts.toFixed(1), r.detour.toFixed(2)]));
+    [...capacityRows(), ...(FLAT.length ? capacityRows(FLAT) : [])].map((r) => [NAME[r.d], r.d.startsWith('flat') ? '—' : r.f ? `${Math.round(r.f * 100)}% ${r.mode === 'even' ? 'even' : 'random'}` : 'none',
+      r.floorAll ? `≤ ${x2(r.cap)}` : CAPRUN ? `${r.medCeil ? '≥ ' : ''}${x2(r.cap)} (${r.lo.toFixed(2) === r.hi.toFixed(2) ? 'every seed' : `${r.loFloor ? '≤ ' : ''}${r.lo.toFixed(2)}–${r.hiCeil ? '≥ ' : ''}${r.hi.toFixed(2)}`})` : `${x2(r.cap)} ± ${r.sd.toFixed(2)}`, `${r.spacing.toFixed(0)} m`, r.conflicts.toFixed(1), r.detour.toFixed(2)]));
   const counts = rc['cube.bridge.need'].map((c) => c.count);
   const rfRows = [];
   for (const d of ['cube', 'diamond']) for (const kind of ['bridge', 'ring']) {
