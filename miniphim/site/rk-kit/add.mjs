@@ -93,6 +93,9 @@ export async function add(f, { pds, identifier, password, jwk, token, submit, di
   const s = await login(f, pds, identifier, password);
   const audit = await (await f(`${dir}/${s.did}/log/audit`)).json();
   const live = audit.filter(e => !e.nullified), h = live[live.length - 1].operation;
+  // refuse before the sign request: the PDS deletes the email token when it signs (12-14, recover.mjs had the same gap)
+  if (h.type === 'plc_tombstone') throw Error(`this DID was tombstoned at ${live[live.length - 1].cid}; there is nothing to add a key to. Nothing was signed or sent.`);
+  if (h.type !== 'plc_operation') throw Error(`head op is type ${h.type}; add.mjs only extends a plc_operation head. Nothing was signed or sent.`);
   if (h.rotationKeys?.[0] === mine) return { already: true, did: s.did, mine };
   const rotationKeys = [mine, ...h.rotationKeys.filter(k => k !== mine)];
   const { operation } = await xrpc(f, pds, 'com.atproto.identity.signPlcOperation', { jwt: s.jwt,
