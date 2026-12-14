@@ -5,6 +5,7 @@
    composition changes slowly. Left out, and said so on the page: screening (raises the Sun's rates by 5–20%), the
    reverse rates' partition functions (taken as 1), neutron channels, and the neutrinos' share of Q in weak decays. */
 import { REACTIONS, SPECIES, SOURCE } from "../reaclib.js";
+import { integrate } from "./stiff.js";
 export { SOURCE };
 
 const EL = ["n", "H", "He", "Li", "Be", "B", "C", "N", "O", "F", "Ne", "Na", "Mg", "Al", "Si", "P", "S", "Cl", "Ar", "K", "Ca", "Sc", "Ti", "V", "Cr", "Mn", "Fe", "Co", "Ni"];
@@ -62,10 +63,16 @@ const MEV_ERG = 1.602176634e-6, NA = 6.02214076e23;
 export const energy = (fl) => fl.reduce((s, f, i) => s + f * RX[i].Q, 0) * NA * MEV_ERG;
 
 /* run a stage at fixed T and ρ (some rates × mult) from mass fractions X0 until `fuel` falls below `until` of its start (or tmax seconds):
-   snapshots of t and Y at every step */
-export function run({ T, rho, X0, fuel, until = 1e-3, tmax = 1e20, Ye = 0.5, maxSteps = 4000, mult = null }) {
+   snapshots of t and Y at every step.
+   By default error-controlled with its end located (stiff.js); legacy: true replays the uncontrolled loop used before
+   Astra's audit of A9 (2026-12-14), which ran our zero-age Sun's core half-life long (the widget keeps it: speed). */
+function be(Y, dt, k, f, J) { const X = Float64Array.from(Y);
+  for (let it = 0; it < 30; it++) { rhs(X, k, f, J); const A = J.map((row, i) => Array.from(row, (v, j) => (i === j ? 1 : 0) - dt * v)), b = Array.from(X, (v, i) => -(v - Y[i] - dt * f[i])), d = solve(A, b);
+    let mx = 0; for (let i = 0; i < N; i++) { X[i] = Math.max(0, X[i] + d[i]); mx = Math.max(mx, Math.abs(d[i]) / Math.max(X[i], 1e-12)); } if (mx < 1e-10) return X; } return null; }
+export function run({ T, rho, X0, fuel, until = 1e-3, tmax = 1e20, Ye = 0.5, maxSteps = 4000, mult = null, legacy = false, rtol = 1e-5, atol = 1e-10 }) {
   const k = constants(T, rho, Ye); if (mult) for (const [id, f] of Object.entries(mult)) k[id] *= f; // mult: reaction id → factor
   const f = new Float64Array(N), J = Array.from({ length: N }, () => new Float64Array(N)), fi = IDX[fuel];
+  if (!legacy) { const Y0 = toY(X0), r = integrate({ Y0, be: (Y, dt) => be(Y, dt, k, f, J), fi, target: until * Y0[fi], tmax, maxSteps: Math.max(maxSteps, 20000), rtol, atol, dt0: 1e-12 }); return { k, snaps: r.snaps, t: r.t, Y: r.Y, stop: r.stop }; }
   let Y = toY(X0), t = 0, dt = 1e-12; const Y0f = Y[fi], snaps = [{ t: 0, Y: Float64Array.from(Y) }];
   for (let step = 0; step < maxSteps && Y[fi] > until * Y0f && t < tmax; step++) {
     let X = Float64Array.from(Y), ok = false;
