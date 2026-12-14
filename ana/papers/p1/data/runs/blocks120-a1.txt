@@ -1,18 +1,18 @@
 | design | centres | load | demand /h | completed /h | trip | cars on the road | change a minute | verdict |
 |---|---|---|---|---|---|---|---|---|
-| six-way, lights | 1 | ×1 | 4860 | 4320 | 199 s | 290 | +10 | locking |
-| six-way, lights | 1 | ×1.5 | 7290 | 7320 | 213 s | 428 | +2 | steady |
-| six-way, lights | 4 | ×1 | 4860 | 4335 | 197 s | 261 | +3 | locking |
-| six-way, lights | 4 | ×1.5 | 7290 | 6930 | 204 s | 417 | +5 | steady |
-| woodpile, lights | 1 | ×1 | 4860 | 5085 | 189 s | 255 | -6 | steady |
-| woodpile, lights | 1 | ×1.5 | 7290 | 7320 | 194 s | 370 | -7 | steady |
-| woodpile, lights | 4 | ×1 | 4860 | 4380 | 190 s | 236 | +3 | steady |
-| woodpile, lights | 4 | ×1.5 | 7290 | 6930 | 196 s | 415 | +8 | steady |
-| crown | 1 | ×1 | 4860 | 4920 | 124 s | 174 | +1 | steady |
-| crown | 1 | ×1.5 | 7290 | 7140 | 146 s | 299 | -3 | steady |
-| crown | 4 | ×1 | 4860 | 4740 | 127 s | 196 | +9 | steady |
-| crown | 4 | ×1.5 | 7290 | 7335 | 136 s | 256 | -2 | steady |
-| gap rings | 1 | ×1 | 4860 | 5130 | 126 s | 185 | +3 | steady |
-| gap rings | 1 | ×1.5 | 7290 | 6825 | 139 s | 273 | +1 | steady |
-| gap rings | 4 | ×1 | 4860 | 4845 | 129 s | 158 | -2 | steady |
-| gap rings | 4 | ×1.5 | 7290 | 7245 | 136 s | 280 | +4 | steady |
+| six-way, lights | 1 | ×1 | 4860 | 4845 | 169 s | 225 | +2 | steady |
+| six-way, lights | 1 | ×1.5 | 7290 | 7125 | 173 s | 325 | -2 | steady |
+| six-way, lights | 4 | ×1 | 4860 | 4815 | 156 s | 226 | +1 | steady |
+| six-way, lights | 4 | ×1.5 | 7290 | 7275 | 173 s | 325 | -4 | steady |
+| woodpile, lights | 1 | ×1 | 4860 | 5070 | 155 s | 201 | -6 | steady |
+| woodpile, lights | 1 | ×1.5 | 7290 | 7395 | 165 s | 348 | +1 | steady |
+| woodpile, lights | 4 | ×1 | 4860 | 4695 | 154 s | 214 | +2 | steady |
+| woodpile, lights | 4 | ×1.5 | 7290 | 7680 | 162 s | 349 | +0 | steady |
+| crown | 1 | ×1 | 4860 | 4935 | 101 s | 131 | -1 | steady |
+| crown | 1 | ×1.5 | 7290 | 7440 | 116 s | 248 | -1 | steady |
+| crown | 4 | ×1 | 4860 | 4980 | 100 s | 136 | -1 | steady |
+| crown | 4 | ×1.5 | 7290 | 7875 | 113 s | 206 | -12 | steady |
+| gap rings | 1 | ×1 | 4860 | 5355 | 104 s | 150 | -4 | steady |
+| gap rings | 1 | ×1.5 | 7290 | 7290 | 113 s | 214 | -0 | steady |
+| gap rings | 4 | ×1 | 4860 | 4815 | 95 s | 131 | +1 | steady |
+| gap rings | 4 | ×1.5 | 7290 | 7785 | 108 s | 229 | -2 | steady |

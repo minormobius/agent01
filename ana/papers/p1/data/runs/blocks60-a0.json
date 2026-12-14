@@ -17,23 +17,12 @@
  "n": 4,
  "per": 1,
  "peak": 180,
- "commit": "20d01930b90b2bc0e68c79f43616f29aeece036b",
+ "commit": "4d0850b30b34d8e8b1ed9edd9dbe75a2058b53ad",
  "dirty": false,
  "node": "v22.23.5",
- "started": "2026-12-14T18:48:34.037Z",
- "finished": "2026-12-14T18:51:09.053Z",
+ "started": "2026-12-14T21:51:48.574Z",
+ "finished": "2026-12-14T21:54:22.554Z",
  "results": [
-  {
-   "design": "six-way, lights",
-   "centres": 4,
-   "load": 1,
-   "demand": 4860,
-   "done": 5249.999999999006,
-   "trip": 163.63028571429865,
-   "active": 209,
-   "grow": -4.25,
-   "seed": 4
-  },
   {
    "design": "six-way, lights",
    "centres": 1,
@@ -44,6 +33,17 @@
    "active": 195,
    "grow": -5.25,
    "seed": 7
+  },
+  {
+   "design": "six-way, lights",
+   "centres": 4,
+   "load": 1,
+   "demand": 4860,
+   "done": 5249.999999999006,
+   "trip": 163.63028571429865,
+   "active": 209,
+   "grow": -4.25,
+   "seed": 4
   },
   {
    "design": "six-way, lights",
@@ -69,17 +69,6 @@
   },
   {
    "design": "woodpile, lights",
-   "centres": 4,
-   "load": 1,
-   "demand": 4860,
-   "done": 5249.999999999006,
-   "trip": 154.18114285715495,
-   "active": 177,
-   "grow": -13,
-   "seed": 4
-  },
-  {
-   "design": "woodpile, lights",
    "centres": 1,
    "load": 1,
    "demand": 4860,
@@ -88,6 +77,17 @@
    "active": 227,
    "grow": 6.5,
    "seed": 7
+  },
+  {
+   "design": "woodpile, lights",
+   "centres": 4,
+   "load": 1,
+   "demand": 4860,
+   "done": 5249.999999999006,
+   "trip": 154.18114285715495,
+   "active": 177,
+   "grow": -13,
+   "seed": 4
   },
   {
    "design": "woodpile, lights",
@@ -116,10 +116,10 @@
    "centres": 4,
    "load": 1,
    "demand": 4860,
-   "done": 3149.9999999994043,
-   "trip": 140.2980952381059,
-   "active": 356,
-   "grow": 27.75,
+   "done": 4139.999999999216,
+   "trip": 156.3289855072588,
+   "active": 226,
+   "grow": 7.25,
    "seed": 4
   },
   {
@@ -127,10 +127,10 @@
    "centres": 1,
    "load": 1,
    "demand": 4860,
-   "done": 2519.999999999523,
-   "trip": 132.00238095239234,
-   "active": 409,
-   "grow": 40.75,
+   "done": 4424.999999999162,
+   "trip": 162.3179661017051,
+   "active": 279,
+   "grow": 9.25,
    "seed": 7
   },
   {
@@ -138,10 +138,10 @@
    "centres": 1,
    "load": 1.5,
    "demand": 7290,
-   "done": 2204.999999999583,
-   "trip": 130.22993197279806,
-   "active": 799,
-   "grow": 74,
+   "done": 5549.9999999989495,
+   "trip": 184.90216216217433,
+   "active": 467,
+   "grow": 26.75,
    "seed": 7
   },
   {
@@ -149,10 +149,10 @@
    "centres": 4,
    "load": 1.5,
    "demand": 7290,
-   "done": 2129.9999999995966,
-   "trip": 139.6732394366297,
-   "active": 763,
-   "grow": 78.75,
+   "done": 5954.999999998873,
+   "trip": 187.08564231739098,
+   "active": 465,
+   "grow": 21.5,
    "seed": 4
   },
   {
@@ -160,10 +160,10 @@
    "centres": 4,
    "load": 1,
    "demand": 4860,
-   "done": 4514.999999999145,
-   "trip": 152.38604651164016,
-   "active": 222,
-   "grow": 4.75,
+   "done": 4394.999999999168,
+   "trip": 146.48600682594994,
+   "active": 227,
+   "grow": 3.5,
    "seed": 4
   },
   {
@@ -171,21 +171,10 @@
    "centres": 1,
    "load": 1,
    "demand": 4860,
-   "done": 4199.999999999205,
-   "trip": 152.4021428571548,
-   "active": 271,
-   "grow": 12.75,
-   "seed": 7
-  },
-  {
-   "design": "gap rings",
-   "centres": 1,
-   "load": 1.5,
-   "demand": 7290,
-   "done": 2384.999999999549,
-   "trip": 139.47295597485163,
-   "active": 777,
-   "grow": 71.75,
+   "done": 4559.999999999137,
+   "trip": 164.58618421053708,
+   "active": 249,
+   "grow": 5.75,
    "seed": 7
   },
   {
@@ -193,11 +182,22 @@
    "centres": 4,
    "load": 1.5,
    "demand": 7290,
-   "done": 4334.99999999918,
-   "trip": 157.904498269906,
-   "active": 517,
-   "grow": 44.25,
+   "done": 6119.999999998841,
+   "trip": 170.17892156864067,
+   "active": 405,
+   "grow": 16.25,
    "seed": 4
+  },
+  {
+   "design": "gap rings",
+   "centres": 1,
+   "load": 1.5,
+   "demand": 7290,
+   "done": 5339.99999999899,
+   "trip": 185.8382022472023,
+   "active": 527,
+   "grow": 31.25,
+   "seed": 7
   }
  ]
 }

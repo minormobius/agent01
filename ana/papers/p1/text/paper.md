@@ -296,9 +296,9 @@ The test is to lengthen the streets and hold everything else (table 4).
 rings). † A borderline verdict, as in table 3 ({{bk.dagger}}).
 
 With the same demand and the same junctions, longer streets turn the rings from the designs that lock into the
-fastest: with 60 m blocks the crown locks at the peak and both ring designs at one and a half times it; with 120 m
-blocks both are steady at both loads and about a third quicker than lights ({{bk.quicker}}). The six-way grid with
-120 m blocks fails the steady test at the peak and passes it at one and a half times the peak: a borderline call (†). A static assignment can be trusted only where queues are short against the streets that hold them; it lets a
+fastest: with 60 m blocks both ring designs just hold the peak with one centre, slower than either lit design, and
+lock at one and a half times it (with four centres the crown fails at the peak too, a borderline call); with 120 m
+blocks both are steady at both loads, one centre or four, and about a third quicker than lights ({{bk.quicker}}). A static assignment can be trusted only where queues are short against the streets that hold them; it lets a
 link carry flow up to its capacity and never lets a queue block the junction behind [@daganzo2007].
 
 ## 6 · Patterns on one road budget {#sec-6}

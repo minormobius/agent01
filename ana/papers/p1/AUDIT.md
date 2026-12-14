@@ -92,10 +92,10 @@ one centre or four (table 3);
 | six-way, lights | 4 | steady, 148 s | steady, 168 s | steady, 181 s |
 | woodpile, lights | 1 | steady, 140 s | steady, 170 s | locking: 14,250 done |
 | woodpile, lights | 4 | steady, 136 s | steady, 159 s | steady, 181 s |
-| crown roundabouts | 1 | locking†: 5,040 done | locking: 3,645 done | locking: 2,040 done |
-| crown roundabouts | 4 | steady, 152 s | locking: 5,010 done | locking: 2,475 done |
-| gap rings | 1 | steady, 149 s | locking: 5,565 done | locking: 2,865 done |
-| gap rings | 4 | steady, 137 s | locking: 6,045 done | locking: 2,940 done |
+| crown roundabouts | 1 | steady, 169 s | locking: 7,050 done | locking: 7,575 done |
+| crown roundabouts | 4 | steady, 152 s | locking: 8,730 done | locking: 9,195 done |
+| gap rings | 1 | steady, 148 s | locking: 8,745 done | locking: 8,580 done |
+| gap rings | 4 | steady, 138 s | locking†: 10,215 done | locking: 12,990 done |
 
 With 60 m blocks
 the crown locks at ×1 and both at ×1.5, with 120 m blocks both rings hold both loads and run about a third quicker
@@ -103,14 +103,14 @@ than lights (33%).
 
 | design | 60 m blocks, ×1 (4,860 an hour) | 60 m blocks, ×1.5 (7,290 an hour) | 120 m blocks, ×1 (4,860 an hour) | 120 m blocks, ×1.5 (7,290 an hour) |
 | --- | --- | --- | --- | --- |
-| six-way, lights | steady, 136 s | steady, 150 s | locking†: 4,320 done | steady, 213 s |
-| woodpile, lights | steady, 148 s | steady, 154 s | steady, 189 s | steady, 194 s |
-| crown roundabouts | locking: 2,520 done | locking: 2,205 done | steady, 124 s | steady, 146 s |
-| gap rings | locking†: 4,200 done | locking: 2,385 done | steady, 126 s | steady, 139 s |
-| six-way, lights, 4 centres | steady, 144 s | steady, 148 s | locking†: 4,335 done | steady, 204 s |
-| woodpile, lights, 4 centres | steady, 140 s | steady, 157 s | steady, 190 s | steady, 196 s |
-| crown roundabouts, 4 centres | locking: 3,150 done | locking: 2,130 done | steady, 127 s | steady, 136 s |
-| gap rings, 4 centres | steady, 152 s | locking: 4,335 done | steady, 129 s | steady, 136 s |
+| six-way, lights | steady, 136 s | steady, 150 s | steady, 169 s | steady, 173 s |
+| woodpile, lights | steady, 148 s | steady, 154 s | steady, 155 s | steady, 165 s |
+| crown roundabouts | steady, 162 s | locking: 5,550 done | steady, 101 s | steady, 116 s |
+| gap rings | steady, 165 s | locking: 5,340 done | steady, 104 s | steady, 113 s |
+| six-way, lights, 4 centres | steady, 144 s | steady, 148 s | steady, 156 s | steady, 173 s |
+| woodpile, lights, 4 centres | steady, 140 s | steady, 157 s | steady, 154 s | steady, 162 s |
+| crown roundabouts, 4 centres | locking†: 4,140 done | locking†: 5,955 done | steady, 100 s | steady, 113 s |
+| gap rings, 4 centres | steady, 146 s | locking†: 6,120 done | steady, 95 s | steady, 108 s |
 
 **Agreement:** the same verdict at the realistic peak (×1) in every cell of table 3, and the same direction in table 4
 (rings lock on 60 m blocks at ×1.5, hold on 120 m blocks). Cells marked † were borderline for us; disagreement there is

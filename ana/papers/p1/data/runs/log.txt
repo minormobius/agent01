@@ -66,3 +66,18 @@
 2026-12-14T20:14:10.131Z done layers-a1 in 11.8 min
 2026-12-14T20:14:10.132Z start capacity: ACCEL=1 DESIGNS=cube|diamond|kelvin|flat@8 EVEN=1 LO=0.1 node dice/tools/capacity.mjs 4 10 4 8
 2026-12-14T21:27:27.000Z stopped during capacity: the ring cities gridlocked in two engine artefacts (a held ring car counted as arriving at an entry; a cycle of cars each waiting on the next). Fixed in net.js; every run with roundabouts or the pull-away rule on net.js to be redone
+2026-12-14T21:34:16.567Z start microland-a0: ACCEL=0 node dice/tools/microland.mjs 4 12 4
+2026-12-14T21:43:08.930Z done microland-a0 in 8.9 min
+2026-12-14T21:43:08.930Z start microland-a1: ACCEL=1 node dice/tools/microland.mjs 4 12 4
+2026-12-14T21:51:48.532Z done microland-a1 in 8.7 min
+2026-12-14T21:51:48.534Z start blocks60-a0: PER_BLOCK=1 LOADS=1,1.5 ACCEL=0 node dice/tools/microland.mjs 3 12 4 60
+2026-12-14T21:54:22.560Z done blocks60-a0 in 2.6 min
+2026-12-14T21:54:22.561Z start blocks60-a1: PER_BLOCK=1 LOADS=1,1.5 ACCEL=1 node dice/tools/microland.mjs 3 12 4 60
+2026-12-14T21:56:56.975Z done blocks60-a1 in 2.6 min
+2026-12-14T21:56:56.976Z start blocks120-a0: PER_BLOCK=1 LOADS=1,1.5 ACCEL=0 node dice/tools/microland.mjs 3 12 4 120
+2026-12-14T21:58:48.748Z done blocks120-a0 in 1.9 min
+2026-12-14T21:58:48.749Z start blocks120-a1: PER_BLOCK=1 LOADS=1,1.5 ACCEL=1 node dice/tools/microland.mjs 3 12 4 120
+2026-12-14T22:00:43.256Z done blocks120-a1 in 1.9 min
+2026-12-14T22:00:43.256Z start patterns-a0: ACCEL=0 node dice/tools/patterns.mjs 4 12 4
+2026-12-14T22:25:48.978Z done patterns-a0 in 25.1 min
+2026-12-14T22:25:48.979Z start patterns-a1: ACCEL=1 node dice/tools/patterns.mjs 4 12 4
