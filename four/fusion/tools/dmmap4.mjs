@@ -61,12 +61,14 @@ function particles() {
     life: Object.fromEntries([4, 5.197, 6, 7].map((gx) => [gx, { neutron: +W.neutronLife(4, G4of(gx), dm).toPrecision(4), freeProton: +W.neutronLife(4, G4of(gx), -dm).toPrecision(4), hydrogenAtom: +hydrogenLife(4, G4of(gx), dm).toPrecision(4), protonInCore: +plasmaLife(G4of(gx), dm).toPrecision(4) }])) })); }
 /* helium-3's electron capture to the triton-like 1-3, by the network's masses: open for Δm < B(1-3) − B(2-3) + m_e. The gap is
    computed since the helium-3 audit (he3gap4.mjs: ours' 0.764 MeV × the protons' Coulomb energy in 4D helium-3 against ours,
-   by the mass-3 Monte Carlo); "check" is the same by its variational check. (Before 2026-12-13 it was ours' 0.764 × the 4D
+   by the mass-3 Monte Carlo; since 2026-12-14 the network carries the variational gap, Astra's audit having found the Monte
+   Carlo biased in ours); "dmBelowMC" is the edge on the Monte Carlo gap, which made the he3audit rule's decision. (Before 2026-12-13 it was ours' 0.764 × the 4D
    nucleus's size, with nmass4's ×0.907 geometry factor beside it: the computed gap has the 4D geometry in it.)
    node four/fusion/tools/dmmap4.mjs helium3   rewrites only this block of dmmap4.json */
 async function helium3() { const { NET4 } = await import("../data4.js"), H = JSON.parse(readFileSync(new URL("../../papers/p3/data/he3gap4.json", import.meta.url), "utf8"));
-  return Object.entries(NET4).map(([s, M]) => { const b = Object.fromEntries(M.species.map((x) => [x.key, x.B])), gap = b["1-3"] - b["2-3"], c = H.check?.four.find((x) => Math.abs(x.s - +s) < 1e-4);
-    return { s: +s, gap: +gap.toFixed(3), dmBelow: +(gap + ME).toFixed(3), ...(c ? { dmBelowCheck: +(c.ratio.gap + ME).toFixed(3) } : {}) }; }); }
+  return Object.entries(NET4).map(([s, M]) => { const b = Object.fromEntries(M.species.map((x) => [x.key, x.B])), gap = b["1-3"] - b["2-3"], c = H.four.find((x) => Math.abs(x.s - +s) < 1e-4);
+    // the line is the network's (since 2026-12-14 the adopted variational gap); dashed, the he3audit rule's Monte Carlo gap, which made the decision
+    return { s: +s, gap: +gap.toFixed(4), dmBelow: +(gap + ME).toFixed(4), ...(c ? { dmBelowMC: +(c.ratio.gap + ME).toFixed(4) } : {}) }; }); }
 /* where a lifetime equals a clock, in (G4X, Δm): the hydrogen atom living 10 Gyr, a core's free proton living 4.6 Gyr and 1 Myr */
 function lifeLines() { const YRS = 3.15576e7, gxs = Array.from({ length: 41 }, (_, i) => 3 + i * 0.1);
   const root = (f) => { let a = -0.6, b = ME - BH4 - 1e-9; if (f(a) * f(b) > 0) return null; for (let k = 0; k < 60; k++) { const m = (a + b) / 2; if (f(a) * f(m) <= 0) b = m; else a = m; } return +((a + b) / 2).toFixed(4); };
@@ -152,10 +154,10 @@ async function burn(s) {
     M.reactions = [...keepTwo.map((r) => (r === pp0 ? { ...r, k: kpp0.map((v) => v * ppMult) } : r)), ...tp, ...decays(gx, dm)];
     const m = net.model(s), T = pace(m, X0);
     if (!(T < 3.9e8)) { rows.push({ s, gx, dm, pep, route, kind: "not by 400 MK" }); continue; }
-    const X = m.toX(m.run({ T, X0, fuel: "1-1" }).Y), he4 = X[m.idx["2-4"]], he3 = X[m.idx["2-3"]], past = m.species.reduce((t, x, i) => t + (x.A >= 8 ? X[i] : 0), 0);
+    const R = m.run({ T, X0, fuel: "1-1" }), X = m.toX(R.Y), he4 = X[m.idx["2-4"]], he3 = X[m.idx["2-3"]], past = m.species.reduce((t, x, i) => t + (x.A >= 8 ? X[i] : 0), 0);
     const h3 = m.idx["1-3"] != null ? X[m.idx["1-3"]] : 0;
     const kind = he3 > 0.5 ? "helium-3" : h3 > 0.5 ? "triton" : he4 > 0.5 ? "helium" : past > 0.5 ? "past helium" : "mixed", top = m.species.map((x, i) => [x.key, X[i]]).sort((p, q) => q[1] - p[1]).slice(0, 3).map(([k, x]) => [k, +x.toFixed(3)]);
-    rows.push({ s, gx, dm, pep, route, pepOverPP: fpp > 0 ? +(fpep / fpp).toPrecision(3) : null, T: +T.toPrecision(4), he4: +he4.toFixed(4), he3: +he3.toFixed(4), ...(h3 > 1e-4 ? { t3: +h3.toFixed(4) } : {}), past: +past.toFixed(4), kind, top });
+    rows.push({ s, gx, dm, pep, route, pepOverPP: fpp > 0 ? +(fpep / fpp).toPrecision(3) : null, T: +T.toPrecision(4), he4: +he4.toFixed(4), he3: +he3.toFixed(4), ...(h3 > 1e-4 ? { t3: +h3.toFixed(4) } : {}), past: +past.toFixed(4), kind, top, stop: R.stop, ...(R.stop !== "fuel" ? { hLeft: +R.left.toPrecision(3), tEnd: +R.t.toPrecision(3) } : {}) });
     process.stderr.write(`  s ${s} G4X ${gx} Δm ${dm}${pep ? "" : " (no pep)"}: ${route}, ${(T / 1e6).toFixed(1)} MK, ${kind}\n`); }
   if (EXHAUSTED) process.stderr.write(`s ${s}: ${EXHAUSTED} runs used up their step budget\n`);
   return { s, check, cap: EC, tritonBurns: tp.length > 0, exhaustedRuns: EXHAUSTED, pace: "the coolest T halving the hydrogen in 4.6 Gyr (log scan, then bisection)", captures: EC ? "every β⁺ nucleus also captures (⁷Be's rate at its Q, ¹³N's |M|²)" : "⁷Be's only (as baked)", rows };

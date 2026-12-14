@@ -370,9 +370,11 @@ In four dimensions the two agree: $E$ within {{he3dE}} MeV, $E_C$ within {{he3dC
 the network's $B$(1-3) to the keV, because the code, settings and seeds are the same. **In ours they do not agree:**
 the Monte Carlo's $E$ is {{he3dE3}} MeV above the variational upper bound, and its $E_C$ is {{he3dC3}} high (mixed and trial
 estimates far apart; the extrapolation doesn't close the gap). Ours is the ratio's denominator, so the Monte Carlo's
-gaps run about 6% under the variational ones. **The network carries the Monte Carlo's gap**, as the rule fixed before the
-runs said it would. Helium-3 captures at every strength under both methods and both conventions (the additive one,
-0.764 − $E_{C,3}$ + $E_{C,4}$, agrees with it to about 0.01 MeV), by 16σ or more on the Monte Carlo's own errors.
+gaps run about 6% under the variational ones. **The rule fixed before the runs took the Monte Carlo's gap, and on it
+decided "captures" at every strength** (both conventions; the additive one, 0.764 − $E_{C,3}$ + $E_{C,4}$, agrees with the
+ratio to about 0.01 MeV). That decision stands as made. **Since 2026-12-14 the network carries the variational gap**, at
+full precision, by a dated amendment after the audit below (the ledger, S1, "Helium-3's gap: the variational values
+adopted"). It decides the same way, by more.
 
 **Agreement:** $E$ within 0.05 MeV of the variational column (a lower energy than it beats it); $E_C$ within 1%; $g_4$ within
 0.01 MeV.
@@ -390,7 +392,37 @@ ours, scaled with the Coulomb energy); finite-size protons; the neutron–proton
 four-dimensional geometry's estimate, 1.33–1.51 MeV, helium-3 is stable at the low strengths: section 2's "stable only
 if").
 
-**Audit status:** not yet audited.
+**Audit status: reproduced, with corrections (Astra, 2026-12-14).** Astra solved the problem twice, by a symmetrized
+Gaussian expansion (to 1520 functions, converged below 10⁻⁷ MeV) and by a real-space mesh on the triangle's sides, the
+two within 5 × 10⁻⁸ MeV. The 4D values match our variational column to 7 × 10⁻⁵ MeV in $E$, 4 × 10⁻⁶ in $E_C$ and 5 × 10⁻⁵
+in the gap (ours, a little higher in $E$ as a smaller basis should be: −6.8954 against −6.895478). Its smallest $Q$ is
++132.17 keV at $s$ = 1.5152, with the code's $m_n - m_H$ = 0.78233341 MeV. What it found besides:
+
+- **Why the Monte Carlo misses ours.** Integrating the code's own pair guide against the exact ground state gives the
+  mixed and trial expectations without sampling: in ours the guide's squared overlap with the ground state is 0.828, and
+  2·mixed − trial is 39.65 keV high even in the ideal limit (4D: 5.72 keV at $s$ = 1.5152, 0.78 at 1.85), 81% of the
+  observed bias; the other 9.19 keV is open (sampling, population or time step). The quoted significance counted
+  sampling error alone, which this bias far exceeds. A pure estimator would test the observable directly.
+- **The averaged force is adequate for the sign.** Restoring Minnesota's spin dependence (the exchange operator of A4,
+  $u$ = 0.938, triplet and singlet as given, $s$ not refitted) binds our triton by 8.374 MeV (8.385 at $u$ = 1; 8.482
+  measured) and lowers $E_C$ to 0.6803 (3D) and 0.8303 (4D at $s$ = 1.5152): $Q$ +0.150 MeV against the average's +0.132.
+- **How the 0.764 MeV is carried matters for the size, not the sign.** Writing $g_4 = (0.764 - \delta_3)R + \delta_4$
+  for a non-Coulomb part $\delta$, the smallest $Q$ over the strengths is +132 keV (ratio, $\delta_4 = R\delta_3$), +127
+  (additive), +112.5 (100 keV held fixed) and +12.5 keV (100 keV in ours, none in 4D). Protons as Gaussian charge clouds of
+  rms 0.84 fm (the 4D radius illustrative) give +75 to +95 keV. For scale, a realistic force decomposes ours' 764 keV
+  as point Coulomb 677 (or 648 with finite size), nuclear charge-symmetry breaking 65, magnetic 17 and the n–p mass
+  difference 14 [@nogga2003].
+- **The network change is only helium-3's**: of 21 274 numbers in data4.js, 40 changed, five a strength (2-3's binding,
+  half-life and source, its capture's rate and source), each half-life ln 2 over the rate. The rate goes as $Q^3$, so the
+  variational gap makes it 2.2–4.3 times the Monte Carlo's: {{he3CoreLife}} years. Thresholds need the gap at full
+  precision (keV-rounded masses put $s$ = 1.65's capture at $Q \approx -1$ eV at $\Delta m$ = 1.45 MeV).
+- **The neutrino paper's Δm map was stale**: its burn rows had not been rerun after the capture was added, and three of
+  eighteen targeted rows changed outcome on rerun (rerun since on the adopted gap, against the rows as they were: Astra's three keep their old outcome, since the variational gap reopens capture at $\Delta m$ = 1.45 MeV for $s$ = 1.6–1.65; six others change, $s$ = 1.85 at $\Delta m$ = 1.6 MeV, helium-3 to helium at every $G_4$, where capture now opens up to 1.61 MeV). All 57 of this paper's
+  points reproduced. Two runs at $s$ = 1.5152 ($G_4$ 10⁴, 10^4.5^) had stopped at the time limit with 6.6% and 0.3% of their
+  hydrogen left (target 0.1%), in the same category either way; each burn row now records why it stopped (in the $\Delta m$ map too: 34 of its 860 burns stop at the time limit, none of them near enough its category's edge for the rest of its hydrogen to change the outcome).
+- **Suggested claim** (taken into section 2): with the prescribed force, the 1/r charge law, the 3D calibration and fixed
+  particle masses, the capture is energetically open at all eight sampled strengths; its rate and the neutron–proton mass
+  difference at which it closes depend on the gap model.
 
 ---
 
@@ -423,11 +455,12 @@ node four/atom/tools/evolve.mjs four 1e-17 1.5152 sun grav=1 ledoux=0.02
 node four/fusion/tools/ages4.mjs <its directory> criterion=ledoux
 # A7 (minutes)
 node four/fusion/tools/galaxy4.mjs
-# A8: the variational check (seconds each), the Monte Carlo (about 5 minutes each), then the gaps
+# A8: the variational check (seconds each), the Monte Carlo (about 5 minutes each), then the gaps; merge rewrites the
+# paper's data file unless given out=, and carries the size estimate's column from it unless given net=<earlier data4.js>
 node four/fusion/tools/he3gap4.mjs svm 3 1 n=150 out=v-3-1.json
 node four/fusion/tools/he3gap4.mjs svm 4 1.5152 n=150 out=v-4-1.5152.json    # and each strength to 1.85
 node four/fusion/tools/he3gap4.mjs run 4 1.5152 1 out=r-4-1.5152-1.json      # seeds 1 and 2; d 3 s 1 for ours
-node four/fusion/tools/he3gap4.mjs merge r-*.json v-*.json                   # → four/papers/p3/data/he3gap4.json
+node four/fusion/tools/he3gap4.mjs merge r-*.json v-*.json out=he3gap4.json
 # then every number on this page and in the paper, re-read from what those wrote
 node four/papers/p2/build.mjs
 ```

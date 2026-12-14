@@ -37,6 +37,11 @@ export function numbers() {
     Object.assign(t, { gapLo: f(Math.min(...gap), 2), gapHi: f(Math.max(...gap), 2), he3QLo: f(Math.min(...he3Q), 2), he3QHi: f(Math.max(...he3Q), 2), he3CoreLife: `${f(Math.min(...life), 0)}–${f(Math.max(...life), 0)}`,
       ...he3Numbers(gap),
       dmHe3Lo: f(Math.min(...gap) + W.ME, 2), dmHe3Hi: f(Math.max(...gap) + W.ME, 2), mnH: f(W.Q_NP - W.ME, 3), dmOurs: f(W.Q_NP, 2) });
+    // why each burn stopped (Astra, 2026-12-14): the fuel to 0.1%, or the time limit with hydrogen left (the step cap must never be it)
+    { const lim = D.burn.filter((b) => b.stop !== "fuel"); if (D.burn.some((b) => !b.stop)) throw new Error("windows.json's burns carry no stopping reason: rerun windows4.mjs");
+      if (lim.some((b) => b.stop !== "tmax")) throw new Error("a windows4 burn stopped on the step cap");
+      const pct = (x) => `${+(100 * x).toPrecision(2)}%`, byS = [...new Set(lim.map((b) => b.s))];
+      Object.assign(t, { nStopT: String(lim.length), stopWho: byS.map((s) => `$s$ = ${s} at $\\log_{10} G_4/(G_F/M_W)$ = ${lim.filter((b) => b.s === s).map((b) => `${b.gx} (${pct(b.hLeft)} left)`).join(" and ")}`).join("; "), stopKind: [...new Set(lim.map((b) => b.kind))].join(", ") }); }
     Object.assign(t, { altNow: D.burnAlt ? "yes" : "no", nHe3Before: n0("helium-3"), nHeBefore: n0("helium"), nPastBefore: n0("past helium"), THe3Before: L0["helium-3"] ? range(L0["helium-3"].map((b) => b.T / 1e6), 1) : "—" }); }
   const bis = (test, a, b) => { for (let i = 0; i < 50; i++) { const m = (a + b) / 2; if (test(m)) b = m; else a = m; } return b; };
   const Bd = (s) => deuteron(4, MN, s)?.B ?? 0;
@@ -258,18 +263,21 @@ function he3Numbers(gap) {
   if (F.length !== N4.length) throw new Error(`he3gap4.json has ${F.length} strengths, data4.js ${N4.length}`);
   for (const b of N4) { const r = F.find((x) => Math.abs(x.s - b.s) < 1e-4), B = (k) => b.species.find((x) => x.key === k).B;
     if (!r) throw new Error(`he3gap4.json: no s ${b.s}`);
-    if (Math.abs(B("1-3") - B("2-3") - r.ratio.gap) > 1.5e-3) throw new Error(`data4.js's helium-3 at s ${b.s} is not he3gap4's computed gap: rates4.mjs amend`);
+    const c = H.check?.four.find((x) => Math.abs(x.s - b.s) < 1e-4); if (!c || H.adopted?.method !== "variational") throw new Error("he3gap4.json: no adopted variational gap (the amendment of 2026-12-14)");
+    if (Math.abs(B("1-3") - B("2-3") - c.ratio.gap) > 1e-9) throw new Error(`data4.js's helium-3 at s ${b.s} is not he3gap4's adopted (variational) gap at full precision: rates4.mjs amend`);
     // the rule (provenance he3audit): both conventions above m_n − m_H by > 2σ, and the mixed–trial spread inside the margin
     const m = H.mnH, mix = H.oursGap * r.ECmixed.mean / H.ours.mixed.mean, tri = H.oursGap * r.ECtrial.mean / H.ours.trial.mean;
     if (!(r.ratio.gap - m > 2 * r.gapErr && r.additive.gap - m > 2 * r.gapErr && Math.abs(mix - tri) < r.ratio.gap - m)) throw new Error(`he3gap4 at s ${b.s}: not "captures" under the pre-registered rule; section 2 says it is`); }
-  const co = F.map((x) => x.overOurs), old = F.map((x) => x.nuc4.gap);
+  const old = F.map((x) => x.nuc4.gap), mc = F.map((x) => x.ratio.gap);
   const C = H.check; if (!C || C.four.some((x) => x.missing)) throw new Error("he3gap4.json carries no variational check at every strength (he3gap4.mjs svm, then merge)");
   if (!C.four.every((x) => x.ratio.open && x.additive.open)) throw new Error("he3gap4's variational check closes helium-3's capture somewhere; section 2 says it is open");
   const vg = C.four.map((x) => x.ratio.gap), vq = C.four.map((x) => x.ratio.Q), dE = C.four.map((x) => Math.abs(x.dE)), dC = C.four.map((x) => Math.abs(x.dEC));
-  const tab = ["| $s$ | $E$, Monte Carlo | $E$, variational | $E_C$, Monte Carlo | $E_C$, variational | gap, Monte Carlo (adopted) | gap, variational | $Q$, adopted | $Q$, variational |", "|---|---|---|---|---|---|---|---|---|",
+  const co = C.four.map((x) => x.EC / C.ours.EC);
+  const tab = ["| $s$ | $E$, Monte Carlo | $E$, variational | $E_C$, Monte Carlo | $E_C$, variational | gap, Monte Carlo (the rule's decision) | gap, variational (adopted) | $Q$, Monte Carlo | $Q$, variational (adopted) |", "|---|---|---|---|---|---|---|---|---|",
     `| ours ($d$ = 3, $s$ = 1) | ${f(H.ours.E.mean, 3)} ± ${f(H.ours.E.err, 3)} | ${f(C.ours.E, 3)} | ${f(H.ours.extrap.mean, 4)} ± ${f(H.ours.extrap.err, 4)} | ${f(C.ours.EC, 4)} | (0.764) | (0.764) | | |`,
     ...F.map((x, i) => { const c = C.four[i]; return `| ${x.s} | ${f(x.Emc.mean, 3)} ± ${f(x.Emc.err, 3)} | ${f(c.E, 3)} | ${f(x.EC.mean, 4)} ± ${f(x.EC.err, 4)} | ${f(c.EC, 4)} | ${f(x.ratio.gap, 3)} ± ${f(x.gapErr, 3)} | ${f(c.ratio.gap, 3)} | +${f(x.ratio.Q, 3)} | +${f(c.ratio.Q, 3)} |`; })].join("\n").replace(/(\| |\()-(\d)/g, "$1−$2");
-  return { he3CoLo: `×${f(Math.min(...co), 3)}`, he3CoHi: `${f(Math.max(...co), 3)}`, gapOldLo: f(Math.min(...old), 2), gapOldHi: f(Math.max(...old), 2),
+  return { he3CoLo: `×${f(Math.min(...co), 3)}`, he3CoHi: `${f(Math.max(...co), 3)}`, gapOldLo: f(Math.min(...old), 2), gapOldHi: f(Math.max(...old), 2), gapMcLo: f(Math.min(...mc), 2), gapMcHi: f(Math.max(...mc), 2),
+    he3McQLo: f(Math.min(...F.map((x) => x.ratio.Q)), 2), he3McQHi: f(Math.max(...F.map((x) => x.ratio.Q)), 2),
     gapVLo: f(Math.min(...vg), 2), gapVHi: f(Math.max(...vg), 2), he3VQLo: f(Math.min(...vq), 2), he3VQHi: f(Math.max(...vq), 2), he3Table: tab,
     he3dE: f(Math.max(...dE), 2), he3dC: `${f(100 * Math.max(...dC), 1)}%`, he3dE3: f(H.ours.E.mean - C.ours.E, 2), he3dC3: `${f(100 * C.oursDEC, 1)}%`, he3RatioMin: f(H.mnH / H.oursGap, 3),
     he3RatioLo: f(Math.min(...C.four.map((x) => x.EC)) / C.ours.EC, 2), he3RatioHi: f(Math.max(...C.four.map((x) => x.EC)) / C.ours.EC, 2) };

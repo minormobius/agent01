@@ -34,7 +34,9 @@ export function model(s) {
       if (!ok || ch > 0.25) { dt /= 3; continue; }
       Y = X; t += dt; snaps.push({ t, Y: Float64Array.from(Y) }); dt *= ch < 0.02 ? 1.6 : ch < 0.08 ? 1.2 : 1;
     }
-    return { k, snaps, t, Y, T, fuel };
+    // why it stopped (the audit of 2026-12-14 asked for it beside each abundance): the fuel down to `until`, the time limit, or the step cap
+    const left = Y[fi] / Y0, stop = left <= until ? "fuel" : t >= tmax ? "tmax" : "steps";
+    return { k, snaps, t, Y, T, fuel, stop, left };
   }
   /* the temperature at which half the hydrogen goes in 4.6 Gyr (our Sun's centre's pace) */
   function sunPace(X0, opts = {}) {

@@ -40,9 +40,9 @@ const S_OURS = 1.5152, GX_OURS = Math.log10(W.GF / W.ME / W.G4_REF);
 function burnAll(model, STRENGTHS, tag) { const burn = [];
   for (const s of STRENGTHS) { const m = model(s), gx0 = m.M.weak?.G4X ?? 5.2, weak = m.rx.filter((r) => r.kind === "beta" || r.kind === "ec").map((r) => r.id);
     for (const gx of [...GX.filter((g) => g >= 4 && g <= 7 && Number.isInteger(g * 2)), ...(s === S_OURS ? [GX_OURS] : [])]) { const f = 10 ** (2 * (gx - gx0)), mult = Object.fromEntries(weak.map((id) => [id, f]));
-      const T = m.sunPace(X0, { mult }), X = m.toX(m.run({ T, X0, fuel: "1-1", mult }).Y), he4 = X[m.idx["2-4"]], he3 = X[m.idx["2-3"]], past = m.species.reduce((t, x, i) => t + (x.A >= 8 ? X[i] : 0), 0);
+      const T = m.sunPace(X0, { mult }), R = m.run({ T, X0, fuel: "1-1", mult }), X = m.toX(R.Y), he4 = X[m.idx["2-4"]], he3 = X[m.idx["2-3"]], past = m.species.reduce((t, x, i) => t + (x.A >= 8 ? X[i] : 0), 0);
       const kind = he3 > 0.5 ? "helium-3" : he4 > 0.5 ? "helium" : past > 0.5 ? "past helium" : "mixed", top = m.species.map((x, i) => [x.key, X[i]]).sort((p, q) => q[1] - p[1]).slice(0, 3).map(([k, x]) => [k, +x.toFixed(3)]);
-      burn.push({ s, gx, T, he4, he3, past, kind, ...(gx === GX_OURS ? { asOurs: true, top } : {}) });
+      burn.push({ s, gx, T, he4, he3, past, kind, stop: R.stop, hLeft: +R.left.toPrecision(3), tEnd: +R.t.toPrecision(3), ...(gx === GX_OURS ? { asOurs: true, top } : {}) });
       process.stdout.write(`  ${tag} s ${s} G₄ 10^${gx}: ${(T / 1e6).toFixed(1)} MK, ${kind}\n`); } }
   return burn; }
 const MASS = Object.values(NET4)[0]?.mass ?? "mixed", burn = burnAll(model, STRENGTHS, MASS);

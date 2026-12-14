@@ -16,8 +16,8 @@
    and helium-3's atomic capture energy Q = gap₄ − (m_n − m_H): open where positive.
      node four/fusion/tools/he3gap4.mjs run <d> <s> <seed> out=<f.json>     (~5 min)
      node four/fusion/tools/he3gap4.mjs svm <d> <s> [n=150] [seed=] out=<f.json>   (the check below; ~1–2 s)
-     node four/fusion/tools/he3gap4.mjs merge <files…> [net=<data4.js>]     → four/papers/p3/data/he3gap4.json
-       (nuc4 in it is the network's own gap: pass net= the network from before the computed gap, the size estimate's) */
+     node four/fusion/tools/he3gap4.mjs merge <files…> [net=<data4.js>] [out=<f>]  → four/papers/p3/data/he3gap4.json
+       (nuc4 is the size estimate's gap: from net=, the network before the computed gap, else carried from the file there) */
 import { writeFileSync, readFileSync } from "node:fs";
 import { fixedNode, MN, E2, mtPot } from "../../atom/js/nuclear.js";
 import { ME, Q_NP } from "../../atom/js/weak.js";
@@ -108,24 +108,32 @@ if (cmd === "svm") {
   const rows = Object.values(by).map((rs) => { const mixed = wmean(rs.map((r) => r.mixed)), tr = wmean(rs.map((r) => r.trial)), E = wmean(rs.map((r) => ({ mean: r.E, err: r.Eerr })));
     return { d: rs[0].d, s: rs[0].s, seeds: rs.map((r) => r.seed), E, mixed, trial: tr, extrap: { mean: 2 * mixed.mean - tr.mean, err: Math.hypot(2 * mixed.err, tr.err) } }; }).sort((a, b) => a.d - b.d || a.s - b.s);
   const ours = rows.find((r) => r.d === 3); if (!ours) throw new Error("no d = 3 run: ours is the check and the reference");
-  const NET = (await import(kv.net ? new URL(kv.net, `file://${process.cwd()}/`).href : "../data4.js")).NET4, net = (s) => NET[String(s)];
+  /* nuc4 is the size estimate's gap, read from the network as it was before the computed gap (net=, the pre-audit data4.js).
+     Without net= it is carried from the file already written, never read from the live network, which now holds the
+     computed gap (Astra, 2026-12-14: the old default silently rewrote the historical column). out= writes elsewhere. */
+  const OUTF = kv.out ? new URL(kv.out, `file://${process.cwd()}/`) : new URL("../../papers/p3/data/he3gap4.json", import.meta.url);
+  const PREV = (() => { try { return JSON.parse(readFileSync(new URL("../../papers/p3/data/he3gap4.json", import.meta.url), "utf8")); } catch { return null; } })();
+  const NET = kv.net ? (await import(new URL(kv.net, `file://${process.cwd()}/`).href)).NET4 : null, net = (s) => NET?.[String(s)];
+  if (!NET && !PREV) throw new Error("merge: pass net=<the data4.js from before the computed gap> (no earlier he3gap4.json to carry nuc4 from)");
   const four = rows.filter((r) => r.d === 4).map((r) => { const ec = r.extrap.mean, e3 = ours.extrap.mean, ratio = (OURS_GAP * ec) / e3, add = OURS_GAP - e3 + ec;
     const n = net(r.s), B = (k) => n?.species.find((x) => x.key === k)?.B, nucGap = n ? B("1-3") - B("2-3") : null;
     const est = (est) => ({ gap: +est.toFixed(4), Q: +(est - MNH).toFixed(4), open: est > MNH });
-    return { s: r.s, Btriton: n ? B("1-3") : null, Emc: r.E, EC: r.extrap, ECmixed: r.mixed, ECtrial: r.trial, overOurs: +(ec / e3).toFixed(4), ratio: est(ratio), additive: est(add), nuc4: nucGap == null ? null : est(nucGap),
+    return { s: r.s, Btriton: n ? B("1-3") : (PREV?.four.find((x) => x.s === r.s)?.Btriton ?? null), Emc: r.E, EC: r.extrap, ECmixed: r.mixed, ECtrial: r.trial, overOurs: +(ec / e3).toFixed(4), ratio: est(ratio), additive: est(add), nuc4: nucGap == null ? (PREV?.four.find((x) => x.s === r.s)?.nuc4 ?? null) : est(nucGap),
       // the error on the gap from the Monte Carlo alone (both worlds' E_C), for the ratio estimate
       gapErr: +(OURS_GAP * (ec / e3) * Math.hypot(r.extrap.err / ec, ours.extrap.err / e3)).toFixed(4) }; });
   // the variational check: per world the lowest energy over its seeds (they agree to 10⁻⁴ MeV at 150 functions), its E_C; the
   // same two conventions on it, against the Monte Carlo
   const V = {}; for (const r of svms) { const k = key(r); if (!V[k] || r.E < V[k].E) V[k] = r; }
-  const v3 = V["3/1"], check = v3 ? { about: "stochastic variational method (he3gap4.mjs svm): E an upper bound, E_C in its eigenvector; the Monte Carlo's mixed-estimate bias is absent", ours: { E: +v3.E.toFixed(4), EC: +v3.EC.toFixed(5), n: v3.n, seeds: svms.filter((r) => r.d === 3).map((r) => r.seed) },
+  const v3 = V["3/1"], check = v3 ? { about: "stochastic variational method (he3gap4.mjs svm): E an upper bound, E_C in its eigenvector; the Monte Carlo's mixed-estimate bias is absent", ours: { E: v3.E, EC: v3.EC, n: v3.n, seeds: svms.filter((r) => r.d === 3).map((r) => r.seed) },
     four: four.map((f) => { const v = V[`4/${f.s}`]; if (!v) return { s: f.s, missing: true }; const ratio = (OURS_GAP * v.EC) / v3.EC, add = OURS_GAP - v3.EC + v.EC;
-      return { s: f.s, E: +v.E.toFixed(4), EC: +v.EC.toFixed(5), dE: +(f.Emc.mean - v.E).toFixed(4), dEC: +(f.EC.mean / v.EC - 1).toFixed(4), ratio: { gap: +ratio.toFixed(4), Q: +(ratio - MNH).toFixed(4), open: ratio > MNH }, additive: { gap: +add.toFixed(4), Q: +(add - MNH).toFixed(4), open: add > MNH } }; }) } : null;
+      // full precision (the adopted gap since 2026-12-14; the threshold must not see rounding)
+      return { s: f.s, E: v.E, EC: v.EC, dE: +(f.Emc.mean - v.E).toFixed(4), dEC: +(f.EC.mean / v.EC - 1).toFixed(4), ratio: { gap: ratio, Q: ratio - MNH, open: ratio > MNH }, additive: { gap: add, Q: add - MNH, open: add > MNH } }; }) } : null;
   if (check) check.oursDE = +(ours.E.mean - v3.E).toFixed(4), check.oursDEC = +(ours.extrap.mean / v3.EC - 1).toFixed(4);
   const J = { generated: "four/fusion/tools/he3gap4.mjs", about: "helium-3's Coulomb energy in each world from the mass-3 Monte Carlo, and the 4D ³He–1-3 gap it gives against m_n − m_H (helium-3 captures a plasma electron where Q > 0)", oursGap: OURS_GAP, mnH: +MNH.toFixed(6), ours, four, check };
-  writeFileSync(new URL("../../papers/p3/data/he3gap4.json", import.meta.url), JSON.stringify(J, null, 1) + "\n");
+  if (check) J.adopted = { method: "variational", since: "2026-12-14", why: "Astra's audit: the Monte Carlo's extrapolated E_C is biased in ours (+6.6%, its pair guide's squared overlap with the ground state 0.83), the ratio's denominator; the Monte Carlo's verdict (captures at all eight) stands as the pre-registered decision of 2026-12-13" };
+  writeFileSync(OUTF, JSON.stringify(J, null, 1) + "\n");
   console.log(`ours: E ${ours.E.mean.toFixed(3)} MeV (the triton; measured 8.482 with every force, Minnesota alone ~8.4), E_C ${ours.extrap.mean.toFixed(4)} ± ${ours.extrap.err.toFixed(4)} (mixed ${ours.mixed.mean.toFixed(4)}, trial ${ours.trial.mean.toFixed(4)})`);
   for (const r of four) console.log(`4D s ${r.s}: E ${r.Emc.mean.toFixed(3)} (network's 1-3 ${r.Btriton}), E_C ${r.EC.mean.toFixed(4)} ± ${r.EC.err.toFixed(4)} (×${r.overOurs} ours): gap ratio ${r.ratio.gap} ± ${r.gapErr} (Q ${r.ratio.Q}), additive ${r.additive.gap} (Q ${r.additive.Q}), nuc4 ${r.nuc4?.gap.toFixed(3)} (Q ${r.nuc4?.Q})`);
-  if (check) { console.log(`check (variational): ours E ${check.ours.E} (Monte Carlo ${ours.E.mean.toFixed(3)}), E_C ${check.ours.EC} (Monte Carlo's extrapolated ${(100 * check.oursDEC).toFixed(1)}% off)`);
-    for (const c of check.four) console.log(`  s ${c.s}: E ${c.E} (MC − variational ${c.dE}), E_C ${c.EC} (MC ${(100 * c.dEC).toFixed(2)}%), gap ratio ${c.ratio.gap} (Q ${c.ratio.Q}), additive ${c.additive.gap} (Q ${c.additive.Q})`); }
+  if (check) { console.log(`check (variational): ours E ${check.ours.E.toFixed(6)} (Monte Carlo ${ours.E.mean.toFixed(3)}), E_C ${check.ours.EC.toFixed(6)} (Monte Carlo's extrapolated ${(100 * check.oursDEC).toFixed(1)}% off)`);
+    for (const c of check.four) console.log(`  s ${c.s}: E ${c.E.toFixed(4)} (MC − variational ${c.dE}), E_C ${c.EC.toFixed(5)} (MC ${(100 * c.dEC).toFixed(2)}%), gap ratio ${c.ratio.gap.toFixed(5)} (Q ${c.ratio.Q.toFixed(5)}), additive ${c.additive.gap.toFixed(5)} (Q ${c.additive.Q.toFixed(5)})`); }
 } else console.log("usage: he3gap4.mjs run <d> <s> <seed> out=<f> | svm <d> <s> [n=80] [seed=1] out=<f> | merge <files…>");

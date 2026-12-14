@@ -61,13 +61,16 @@ it (except via the explosion crossing, carried). The tail, in order of how far i
 - **The deuteron's edges** (figure panel a): pep needs Δm < B_d + m_e, p + p < B_d − m_e, the deuteron decays below
   −B_d − m_e. Above pep's edge hydrogen is inert. pep is 5–27% of p + p at s 1.5152 and is missing from the network.
 - **The first minutes.** Hydrogen left at s 1.5152, clock 1 s, our G₄: 0.50 / 0.69 / 0.86 / 0.95 at Δm 0.6 / 0.9 / 1.29 / 1.6.
-- **Helium-3.** In the network's masses the triton-like nucleus is bound more than helium-3 by 0.86–1.03 MeV (computed:
-  ours' 0.764 × the protons' Coulomb energy in 4D helium-3 against ours, by the mass-3 Monte Carlo, he3gap4.mjs; a
-  variational check puts it at 0.91–1.10, the Monte Carlo running 6% high on ours; the first size estimate gave
-  0.91–1.07), more than m_n − m_H, so 4D helium-3 electron-captures to it (half-life in a core 59–1659 yr) for
-  Δm < 1.37–1.54 MeV, ours' included. With the capture and the triton's burning added, no core strands as helium-3 below that line; above it the
-  stranding returns. The network now carries both (rates4.mjs extras, 2026-12-13), and paper 4's figure 1 is redrawn on it
-  (its 27 helium-3 points end as helium). Robust to the triton's rate ×10⁻⁴ and the capture's ×10⁻⁶.
+- **Helium-3.** In the network's masses the triton-like nucleus is bound more than helium-3 by 0.91–1.10 MeV (computed:
+  ours' 0.764 × the protons' Coulomb energy in 4D helium-3 against ours, by a stochastic variational calculation,
+  he3gap4.mjs svm, adopted 2026-12-14 after Astra's audit; the pre-registered Monte Carlo gave 0.86–1.03 and decided the
+  same way, running 6% high on ours; the first size estimate gave 0.91–1.07), more than m_n − m_H, so 4D helium-3
+  electron-captures to it (half-life in a core 27–391 yr; the rate goes as Q³, so it depends on the gap model) for
+  Δm < 1.42–1.61 MeV, ours' included. With the capture and the triton's burning added, no core strands as helium-3 below
+  that line; above it the stranding returns. The network now carries both (rates4.mjs extras, 2026-12-13; the gap at
+  full precision), and paper 4's figure 1 is redrawn on it (its 27 helium-3 points end as helium). Robust to the
+  triton's rate ×10⁻⁴ and the capture's ×10⁻⁶. Open in the gap: the spin-dependent force (Q +0.15 at s 1.5152), the
+  4D transfer of ours' non-point Coulomb (+12.5 keV at worst) and finite-size protons (+75 to +95 keV) all keep it open.
 - **The stars.** A larger Δm slows p + p, so Sun-paced cores run hotter and climb further: at our G₄, s 1.55 climbs past helium
   only from Δm 1.0 (the CNO choice of ~0.9 ends it as helium), s 1.6 from 2.0. At s 1.5152 the helium climb sets the pace
   (18.7 MK) until nucleus 5-9 can no longer capture an electron (Δm 2.41), when the climb stalls (44–310 MK at Δm 2.5).

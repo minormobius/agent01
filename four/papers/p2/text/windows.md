@@ -60,16 +60,20 @@ differed; section 2.2.5):
 
 **No helium-3 is left.** In the book's own masses the triton-like nucleus 1-3 is bound more strongly than helium-3 by
 {{gapLo}}–{{gapHi}} MeV over the network's strengths: ours' measured difference, 0.764 MeV, times the protons'
-Coulomb energy in four-dimensional helium-3 against ours ({{he3CoLo}}–{{he3CoHi}}), both computed with the Monte Carlo
-that gives the mass-3 binding (a first estimate scaled ours' difference by the nucleus's size instead, and gave
-{{gapOldLo}}–{{gapOldHi}}; a variational calculation of the same problem puts it at {{gapVLo}}–{{gapVHi}}, since the
-Monte Carlo overstates our own helium-3's Coulomb energy by 6%; the [audit sheet](audit.html#a8) has both). That is more than the neutron outweighs a hydrogen atom, {{mnH}} MeV, so helium-3 swallows an
+Coulomb energy in four-dimensional helium-3 against ours ({{he3CoLo}}–{{he3CoHi}}), both computed in the book's
+mass-3 model by a variational calculation. The rule fixed before the calculation took the Monte Carlo that gives the
+mass-3 bindings, which put the gap at {{gapMcLo}}–{{gapMcHi}} MeV and decided the same way; an independent audit found that
+Monte Carlo's estimate of our own helium-3's Coulomb energy 6% high, and the variational values have been used since
+2026-12-14 (a first estimate, ours' difference scaled by the nucleus's size, gave {{gapOldLo}}–{{gapOldHi}}; the
+[audit sheet](audit.html#a8) has all three). That is more than the neutron outweighs a hydrogen atom, {{mnH}} MeV, so helium-3 swallows an
 electron of the plasma, $^3$He + e⁻ → 1-3 + ν, with a half-life of {{he3CoreLife}} years in a core at the
 electron-matched $G_4$, and 1-3 burns with a proton to helium-4. Before that capture was in the network (to 2026-12-12),
 {{nHe3Before}} of the points ended as helium-3, at {{THe3Before}} MK: the coolest cores, where a fast $p + p$ leaves
 $^3$He + $^3$He, with its high barrier, too slow to finish the chain. With it every one of them ends as helium-4, its
 core a few per cent cooler. Helium-3 is stable only if the neutron–proton mass difference is above {{dmHe3Lo}}–{{dmHe3Hi}} MeV
-(ours is {{dmOurs}}), an axis this paper holds at ours.
+(ours is {{dmOurs}}), an axis this paper holds at ours. So the claim is this: with the book's force, the pinned charge law,
+our world's calibration and our particle masses, the capture is open at all eight strengths. How fast it goes, and the
+mass difference at which it closes, depend on how the gap is modelled.
 
 $p + p$'s weak factor against ours runs from {{ppRlo}} at $s = 1.5152$ to {{ppRhi}} at 1.85 at the electron-matched
 $G_4$: four-dimensional phase space grows faster with the positron's energy, which grows with the deuteron's binding.
@@ -220,8 +224,8 @@ the least-closed value it allows.
 - **β decays** from their own endpoints with ¹³N's matrix element and 4D's phase space;
 - **electron captures** in the plasma on every nucleus whose capture is open: ⁷Be's rate in our Sun's core at the
   capture's own energy, scaled to ¹³N's matrix element (helium-3's, at {{he3QLo}}–{{he3QHi}} MeV, is the one that changes
-  an outcome; its gap to 1-3 from `fusion/tools/he3gap4.mjs`, the protons' Coulomb energy in each world's helium-3 by the
-  mass-3 Monte Carlo, `papers/p3/data/he3gap4.json`), and 1-3 + p → helium-4 at the network's d + p rate (ours' ³H(p,γ) is not in the REACLIB snapshot; a
+  an outcome; its gap to 1-3 from `fusion/tools/he3gap4.mjs`, the protons' Coulomb energy in each world's helium-3 in
+  the mass-3 model, by a variational calculation since 2026-12-14, `papers/p3/data/he3gap4.json`; the rate goes as $Q^3$), and 1-3 + p → helium-4 at the network's d + p rate (ours' ³H(p,γ) is not in the REACLIB snapshot; a
   rate 10⁴ times slower changes no point);
 - **(p,α) branches** wherever the compound nucleus sits above its helium-4 threshold, with our ¹⁵N(p,α)'s factor.
 
@@ -232,6 +236,8 @@ $(G_4/G_{4,\mathrm{baked}})^2$, exactly how the weak factor scales.
 with Newton's method on the analytic Jacobian (`fusion/js/net4.js`). The temperature is the one at which half the
 hydrogen goes in 4.6 billion years, found by bisection. It ends as helium-3 if that holds more than half the mass, as
 helium if helium-4 does, and past helium if nuclei of mass 8 and above do (no point fell short of all three).
+Each burn records why it stopped. All but {{nStopT}} reach the hydrogen target (a thousandth of it left); those
+{{nStopT}} stop at the time limit of 10²² s with hydrogen left: {{stopWho}}. They are {{stopKind}} either way.
 
 **Not in it.** Electron screening; neutron captures; reverse rates' partition functions; the star around the core (no
 structure, no mixing, no lifetime: the pace is the convention). Pinned gravity's clock is a parameter, not a result.

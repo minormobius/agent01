@@ -5,7 +5,7 @@
      to provenance.json, never here. -->
 
 The model in this paper was not written down once and run. It was built in stages, from
-2026-11-11 to 2026-12-13. Each stage replaced a guess, a convention or a cruder method with something computed,
+2026-11-11 to 2026-12-14. Each stage replaced a guess, a convention or a cruder method with something computed,
 then ran the cascade again. The main text gives only the final method. This supplement records the route, for two
 reasons.
 
@@ -15,14 +15,14 @@ artefact of a cruder step. Some did not survive. A cycle on ceryllium-8 was foun
 good within two days, and only the last of those rests on something that cannot move: a variational bound.
 
 Second, a sequence of improvements can look like tuning until the answer looks right. Against that, each stage below
-states whether a decision rule was fixed before its results came in. 15 of the 22 stages had
+states whether a decision rule was fixed before its results came in. 15 of the 23 stages had
 none: their results were read as they came. That is said plainly rather than reconstructed after the fact.
 
 **What enters this record.** A stage enters when it changed a stated result, when it was a check that could have
 failed, or when it introduced or replaced a convention. Bugs found and fixed on the way are not stages; they are in the
 code's history. Each stage lists what it replaced and by what, the runs behind it, what moved (with the earlier value
 and where it was recorded), and what held. The earlier values are historical: by their nature they are no longer in the
-data. Of the 67 entries, 29 are marked ✓: the value given is recomputed from the committed data each
+data. Of the 72 entries, 30 are marked ✓: the value given is recomputed from the committed data each
 time the paper is built, and the build stops if they disagree. 0 marked ⧗ waits on a run in progress.
 
 ### S1.1 Proton + proton computed (2026-11-11)
@@ -333,12 +333,29 @@ time the paper is built, and the build stops if they disagree. 0 marked ⧗ wait
 
 | what moved | before | after |
 |---|---|---|
-| helium-3's gap to 1-3 in 4D (MeV): ours' 0.764 × E_C,4/E_C,3, the protons' Coulomb energy in each world's helium-3 by the mass-3 Monte Carlo (he3gap4.json) | 0.912–1.065 | 0.864–1.030 ✓ |
-| helium-3's half-life in a core at the electron-matched G₄ (yr) | 86–414 (s 1.85–1.5152; quoted at first as 60–600, mean lives) | 59–1659 ✓ |
+| helium-3's gap to 1-3 in 4D (MeV): ours' 0.764 × E_C,4/E_C,3, the protons' Coulomb energy in each world's helium-3 by the mass-3 Monte Carlo (he3gap4.json) (the rule's estimate; the variational values replaced it in the next stage) | 0.912–1.065 | 0.864–1.030 |
+| helium-3's half-life in a core at the electron-matched G₄ (yr) | 86–414 (s 1.85–1.5152; quoted at first as 60–600, mean lives) | 59–1659 |
 
 | what held | |
 |---|---|
 | the rule's verdict at each of the eight strengths: both conventions above m_n − m_H by more than 2σ (σ 0.005 MeV, the margin 0.08–0.25 MeV), the mixed–trial spread inside the margin | captures at all eight (build.mjs he3Numbers stops otherwise) |
 | the Monte Carlo's mass-3 energy against the network's B(1-3), at each strength | equal to the keV (the same code, settings and seeds as the runs behind nuc4.mjs) |
-| the check, not in the rule: the same three-body problem by the stochastic variational method (he3gap4.mjs svm, 150 correlated Gaussians, converged to 10⁻⁴ MeV). In 4D it agrees with the Monte Carlo (E within 0.08 MeV, E_C within 0.8%); in ours the Monte Carlo's E sits 0.29 MeV above the variational bound and its E_C 6.6% high, so the adopted (Monte Carlo) gaps run ~6% under the variational ones | variational gap 0.914–1.103 MeV, Q +0.13 to +0.32: captures at all eight, as adopted; the network keeps the rule's gap pending the PI |
+| the check, not in the rule: the same three-body problem by the stochastic variational method (he3gap4.mjs svm, 150 correlated Gaussians, converged to 10⁻⁴ MeV). In 4D it agrees with the Monte Carlo (E within 0.08 MeV, E_C within 0.8%); in ours the Monte Carlo's E sits 0.29 MeV above the variational bound and its E_C 6.6% high, so the adopted (Monte Carlo) gaps run ~6% under the variational ones | variational gap 0.914–1.103 MeV, Q +0.13 to +0.32: captures at all eight, as decided; adopted in the next stage |
+
+### S1.23 Helium-3's gap: the variational values adopted (an amendment after the audit) (2026-12-14)
+
+**Replaced:** the Monte Carlo's helium-3 gap (the he3audit rule's estimate, kept as that stage's decision), carried in data4.js rounded to the keV. **By:** the variational calculation of the same problem (he3gap4.mjs svm; he3gap4.json check, adopted), carried at full precision (nuc4.mjs he3Gap, rates4.mjs finish, amend). Astra's independent audit of A8 reproduced the variational column to 7 × 10⁻⁵ MeV and found the Monte Carlo's extrapolated E_C biased in ours (+6.6%; the pair guide's squared overlap with the ground state 0.828), ours being the ratio's denominator; it recommended keeping the rule's decision and adopting the variational values in a dated amendment.
+
+**Decision rule, fixed before the results:** Astra's recommendation (2026-12-14): preserve the Monte Carlo outcome as the original decision, adopt the variational values for later calculations, and show the fixed-mass sign survives (it does: Q +0.13 to +0.32 MeV at all eight strengths, build.mjs he3Numbers).
+
+| what moved | before | after |
+|---|---|---|
+| helium-3's gap to 1-3 in 4D (MeV) | 0.864–1.030 (Monte Carlo) | 0.914–1.103 (variational) ✓ |
+| helium-3's half-life in a core at the electron-matched G₄ (yr); the rate goes as Q³ | 59–1659 | 27–391 ✓ |
+| the neutrino paper's Δm map (papers/p3 dmmap4.json burn rows), rerun on the adopted gap: its rows had not been rerun after the capture was added, and the audit found three of eighteen targeted rows changed outcome | as run before the capture's gap was computed | rerun (16 burn runs, both capture settings; each row records why it stopped): 6 of 864 rows change outcome against the old rows, s 1.85 at Δm 1.6 MeV, helium-3 to helium at every G₄ (capture now open to Δm 1.61); the audit's three (s 1.6–1.65 at Δm 1.45) keep their old outcome on the variational gap |
+
+| what held | |
+|---|---|
+| hydrogen burning's sorting at the Sun's pace | 14/42/0 ✓ |
+| the verdict | captures at all eight strengths under both methods and both conventions; with Minnesota's spin dependence restored (A4's exchange, u 0.938) Q +0.150 MeV at s 1.5152; over the audit's transfer conventions the smallest Q is +12.5 keV (100 keV of non-Coulomb terms in ours, none in 4D) |
 

@@ -1076,12 +1076,34 @@ for games, and this is a modelling programme with publications to come. The game
   variational, correlated Gaussians in two Jacobi vectors, analytic in d, Cholesky + Jacobi; ~2 s; deuteron 2.2020 MeV).
   In 4D it agrees with the Monte Carlo (E ≤ 0.08 MeV, E_C ≤ 0.8%); **in ours the Monte Carlo is off**: E −6.605 against the
   variational bound −6.895, E_C 0.787 against 0.738 (+6.6%; mixed and trial far apart). Ours is the ratio's denominator,
-  so the variational gaps are 0.914–1.103 (Q +0.13 to +0.32). The network keeps the rule's (Monte Carlo) gap until the PI
-  says otherwise; nothing in figure 1 depends on which. The book's averaged force underbinds ours' triton (−6.9, real
+  so the variational gaps are 0.914–1.103 (Q +0.13 to +0.32). (The network carried the rule's Monte Carlo gap until Astra's audit, below.) Nothing in figure 1 depends on which. The book's averaged force underbinds ours' triton (−6.9, real
   8.48; Minnesota with its spin dependence ~8.4). Audit sheet item A8 (`text/audit.md`, tokens `he3Numbers()`); build.mjs
   stops if data4.js's gap isn't he3gap4's or the rule's verdict isn't "captures". `dmmap4.mjs helium3` rewrites that block
   of dmmap4.json from he3gap4.json (the figure's dashed line is now the variational check, not ×0.907); its burn rows were
   run on the size-estimate gap (rate-insensitive). The rerun of sections 3–5 is held for the PI.
+  **Astra's audit of A8 (2026-12-14) and the dated amendment (provenance stage `he3amend`).** Reproduced, with corrections.
+  The Monte Carlo's d = 3 bias is mostly the pair guide (squared overlap with the ground state 0.828; ideal extrapolation
+  39.65 keV high; 9.19 keV unexplained). Capture stays open under the spin-dependent force (Q +0.150), every transfer
+  convention (smallest +112.5 keV; +12.5 only if the 100 keV beyond point Coulomb is dropped in 4D), and finite-size protons
+  (+75 to +95 keV); Nogga et al. 2003 (`nogga2003`) splits ours' 764 keV. **Kept:** the he3audit rule and its Monte Carlo
+  decision ("captures", he3gap4.json's `four` rows untouched). **Adopted for later calculations:** the variational gap,
+  he3gap4.json `adopted` {method: "variational", since 2026-12-14}; `nuc4.mjs` `he3Gap(s)` returns `check.ratio.gap` when
+  present (method named in each `how`), and rates4.mjs `finish()` sets 2-3's B **at full precision** (the keV rounding had put
+  s 1.65 at Q ≈ −1 eV in dmmap). `amend`: 2-3's B, how, half and its capture changed only (λ ∝ Q³: rates ×2.18–4.32,
+  core half-lives 27–391 yr), stages unchanged; windows4 no outcome moved, T ≤ 0.75%, figure 1 byte-identical.
+  **`he3gap4.mjs merge` no longer reads the live network by default:** without `net=` it carries `nuc4`/`Btriton` from
+  the existing he3gap4.json (it had silently rewritten the historical column), and `out=` writes elsewhere.
+  **Stopping reasons:** net4.js `run()` returns `stop` ("fuel" | "tmax" | "steps") and `left`; windows4's burn rows carry
+  `stop`, `hLeft`, `tEnd`; build.mjs stops on a burn without one or one stopped on the step cap. Two burns stop at 10²² s
+  (s 1.5152 at G4X 4 / 4.5, hydrogen 6.62% / 0.301% left, past helium either way). The audit's significance counted
+  sampling error only (stated). The dmmap4 burn grid was rerun on the amended network (Astra found 3 of 18 targeted rows
+  stale against the Monte Carlo network); against the old rows, on the adopted gap, 6 of 864 change: s 1.85 at Δm 1.6,
+  helium-3 → helium at every G₄ (Astra's three, s 1.6–1.65 at Δm 1.45, keep theirs). dmmap4's burn rows now carry `stop`
+  (and `hLeft`, `tEnd` when not "fuel"): 34 of 860 burns stop at 10²² s, none on the step cap, with up to 31% of the
+  hydrogen left (s 1.5152, G4X 4, Δm 2: 77% past helium), and none could change outcome if the rest went to the runner-up.
+  Its `helium3` block: `dmBelow` on the adopted gap, `dmBelowMC` on the rule's (the figure's dashed line). **Gotcha:**
+  a jobs file whose lines end in a blank, fed to `xargs -L 1`, joins each line to the next. The paper states Astra's claim: capture open at all eight strengths under the
+  prescribed force, 1/r law, 3D calibration and fixed masses; the rate and the critical Δm depend on the gap model.
   Carried, not recomputed: the explosion crossing (neutrino4's absorption Q moves a few %), the capture thresholds in the
   collapse (5–15 MeV, small shifts), the drop's valley (~0.1 charge at A 274).
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets

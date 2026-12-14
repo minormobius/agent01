@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="a815e40796aa6ea03a142e9fb5bacfea81c109c4fa87cb89eb5719fc8c6b43b0" />
+<meta name="source-sha256" content="d51e25c7d9d06fa24debfde9c8745c3a4662209ea93c4dc6784238f5aa0e5472" />
 <title>Paper 4 · The windows: which strong and weak forces let a four-dimensional universe burn hydrogen</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../../p1/paper.css" />
@@ -144,18 +144,20 @@ with a weak force 6–16× weaker than the electron-matched one.</li>
 </ul>
 <p><strong>No helium-3 is left.</strong> In the book’s own masses the
 triton-like nucleus 1-3 is bound more strongly than helium-3 by
-0.86–1.03 MeV over the network’s strengths: ours’ measured difference,
+0.91–1.10 MeV over the network’s strengths: ours’ measured difference,
 0.764 MeV, times the protons’ Coulomb energy in four-dimensional
-helium-3 against ours (×1.131–1.348), both computed with the Monte Carlo
-that gives the mass-3 binding (a first estimate scaled ours’ difference
-by the nucleus’s size instead, and gave 0.91–1.06; a variational
-calculation of the same problem puts it at 0.91–1.10, since the Monte
-Carlo overstates our own helium-3’s Coulomb energy by 6%; the <a
-href="audit.html#a8">audit sheet</a> has both). That is more than the
-neutron outweighs a hydrogen atom, 0.782 MeV, so helium-3 swallows an
-electron of the plasma,
+helium-3 against ours (×1.197–1.444), both computed in the book’s mass-3
+model by a variational calculation. The rule fixed before the
+calculation took the Monte Carlo that gives the mass-3 bindings, which
+put the gap at 0.86–1.03 MeV and decided the same way; an independent
+audit found that Monte Carlo’s estimate of our own helium-3’s Coulomb
+energy 6% high, and the variational values have been used since
+2026-12-14 (a first estimate, ours’ difference scaled by the nucleus’s
+size, gave 0.91–1.06; the <a href="audit.html#a8">audit sheet</a> has
+all three). That is more than the neutron outweighs a hydrogen atom,
+0.782 MeV, so helium-3 swallows an electron of the plasma,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>3</mn></msup><annotation encoding="application/x-tex">^3</annotation></semantics></math>He
-+ e⁻ → 1-3 + ν, with a half-life of 59–1659 years in a core at the
++ e⁻ → 1-3 + ν, with a half-life of 27–391 years in a core at the
 electron-matched
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mn>4</mn></msub><annotation encoding="application/x-tex">G_4</annotation></semantics></math>,
 and 1-3 burns with a proton to helium-4. Before that capture was in the
@@ -168,8 +170,12 @@ leaves
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mn>3</mn></msup><annotation encoding="application/x-tex">^3</annotation></semantics></math>He,
 with its high barrier, too slow to finish the chain. With it every one
 of them ends as helium-4, its core a few per cent cooler. Helium-3 is
-stable only if the neutron–proton mass difference is above 1.37–1.54 MeV
-(ours is 1.29), an axis this paper holds at ours.</p>
+stable only if the neutron–proton mass difference is above 1.43–1.61 MeV
+(ours is 1.29), an axis this paper holds at ours. So the claim is this:
+with the book’s force, the pinned charge law, our world’s calibration
+and our particle masses, the capture is open at all eight strengths. How
+fast it goes, and the mass difference at which it closes, depend on how
+the gap is modelled.</p>
 <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>+</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">p + p</annotation></semantics></math>’s
 weak factor against ours runs from 0.023 at
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>1.5152</mn></mrow><annotation encoding="application/x-tex">s = 1.5152</annotation></semantics></math>
@@ -540,13 +546,15 @@ through our <a class="wk" href="https://en.wikipedia.org/wiki/Coulomb_barrier" t
 element and 4D’s phase space;</li>
 <li><strong><a class="wk" href="https://en.wikipedia.org/wiki/Electron_capture" title="Wikipedia: Electron capture">electron captures</a></strong> in the plasma on every nucleus
 whose capture is open: ⁷Be’s rate in our Sun’s core at the capture’s own
-energy, scaled to ¹³N’s matrix element (helium-3’s, at 0.08–0.25 MeV, is
+energy, scaled to ¹³N’s matrix element (helium-3’s, at 0.13–0.32 MeV, is
 the one that changes an outcome; its gap to 1-3 from
 <code>fusion/tools/he3gap4.mjs</code>, the protons’ Coulomb energy in
-each world’s helium-3 by the mass-3 Monte Carlo,
-<code>papers/p3/data/he3gap4.json</code>), and 1-3 + p → helium-4 at the
-network’s d + p rate (ours’ ³H(p,γ) is not in the REACLIB snapshot; a
-rate 10⁴ times slower changes no point);</li>
+each world’s helium-3 in the mass-3 model, by a variational calculation
+since 2026-12-14, <code>papers/p3/data/he3gap4.json</code>; the rate
+goes as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>Q</mi><mn>3</mn></msup><annotation encoding="application/x-tex">Q^3</annotation></semantics></math>),
+and 1-3 + p → helium-4 at the network’s d + p rate (ours’ ³H(p,γ) is not
+in the REACLIB snapshot; a rate 10⁴ times slower changes no point);</li>
 <li><strong>(p,α) branches</strong> wherever the compound nucleus sits
 above its helium-4 threshold, with our ¹⁵N(p,α)’s factor.</li>
 </ul>
@@ -564,7 +572,14 @@ Newton’s method on the analytic Jacobian
 half the hydrogen goes in 4.6 billion years, found by bisection. It ends
 as helium-3 if that holds more than half the mass, as helium if helium-4
 does, and past helium if nuclei of mass 8 and above do (no point fell
-short of all three).</p>
+short of all three). Each burn records why it stopped. All but 2 reach
+the hydrogen target (a thousandth of it left); those 2 stop at the time
+limit of 10²² s with hydrogen left:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+= 1.5152 at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>10</mn></msub><msub><mi>G</mi><mn>4</mn></msub><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>G</mi><mi>F</mi></msub><mi>/</mi><msub><mi>M</mi><mi>W</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\log_{10} G_4/(G_F/M_W)</annotation></semantics></math>
+= 4 (6.6% left) and 4.5 (0.3% left). They are past helium either
+way.</p>
 <p><strong>Not in it.</strong> Electron screening; <a class="wk" href="https://en.wikipedia.org/wiki/Neutron_capture" title="Wikipedia: Neutron capture">neutron captures</a>;
 reverse rates’ partition functions; the star around the core (no
 structure, no mixing, no lifetime: the pace is the convention). Pinned

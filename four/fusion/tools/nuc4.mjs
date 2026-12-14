@@ -36,12 +36,16 @@ const QB = existsSync(new URL("../qbound4.json", import.meta.url)) ? JSON.parse(
 const DIR = `${process.env.TMPDIR ?? "/tmp"}/atom4-nuclei`, tag = (x) => String(x).replace(".", "p");
 const load = (f) => (existsSync(`${DIR}/${f}`) ? JSON.parse(readFileSync(`${DIR}/${f}`, "utf8")) : null);
 const WINDOW = [1.4002, 1.5152, 1.8909];
-/* helium-3 below 1-3, computed (the helium-3 audit, 2026-12-13; fusion/tools/he3gap4.mjs → papers/p3/data/he3gap4.json): the
-   protons' Coulomb energy in helium-3 from the same mass-3 Monte Carlo as B_t, in each world, and the gap 0.764 × E_C,4/E_C,3
-   (the pre-registered ratio convention). Where it hasn't run, ours' 0.764 × size, as before. helium-4's Coulomb stays the
+/* helium-3 below 1-3, computed (the helium-3 audit; fusion/tools/he3gap4.mjs → papers/p3/data/he3gap4.json): the gap
+   0.764 × E_C,4/E_C,3, the protons' Coulomb energy in each world's helium-3 (the pre-registered ratio convention).
+   2026-12-13, the rule's decision: E_C by the mass-3 Monte Carlo. 2026-12-14, the amendment (Astra's audit): by the
+   variational check, `check` in he3gap4.json, since the Monte Carlo's extrapolated estimate is biased in ours (+6.6%: its
+   pair guide overlaps the ground state 0.83) and ours is the ratio's denominator. Carried at full precision: the capture's
+   threshold must not see keV rounding. Where it hasn't run, ours' 0.764 × size, as before. helium-4's Coulomb stays the
    size estimate (declared: the audit asked only helium-3's question) */
-const HE3 = existsSync(new URL("../../papers/p3/data/he3gap4.json", import.meta.url)) ? JSON.parse(readFileSync(new URL("../../papers/p3/data/he3gap4.json", import.meta.url), "utf8")).four : [];
-export const he3Gap = (s) => { const r = HE3.find((x) => Math.abs(x.s - s) < 1e-4); return r ? { gap: r.ratio.gap, err: r.gapErr } : null; };
+const HE3J = existsSync(new URL("../../papers/p3/data/he3gap4.json", import.meta.url)) ? JSON.parse(readFileSync(new URL("../../papers/p3/data/he3gap4.json", import.meta.url), "utf8")) : null;
+export const he3Gap = (s) => { const c = HE3J?.check?.four.find((x) => Math.abs(x.s - s) < 1e-4 && !x.missing); if (c) return { gap: c.ratio.gap, method: "variational" };
+  const r = HE3J?.four.find((x) => Math.abs(x.s - s) < 1e-4); return r ? { gap: r.ratio.gap, err: r.gapErr, method: "Monte Carlo" } : null; };
 export const CLUSTERS = { "": [0, 0], n: [0, 1], p: [1, 0], np: [1, 1], t: [1, 2], h: [2, 1], nn: [0, 2], pp: [2, 0] }; // [Z, N]
 const CNAME = { np: "neutron + proton", t: "triton-like", h: "helium-3-like", nn: "two neutrons", pp: "two protons" };
 
@@ -72,7 +76,7 @@ export function table(s, { compact = false, mass = process.env.MASS ?? "ladder" 
   const qbound = (sv) => QB.filter((q) => q.d === 4 && Math.abs(q.s - sv) < 1e-4).sort((a, b) => b.K - a.K)[0] ?? null; // fusion/qbound4.json, committed
   const out = [], rs = {};
   const add = (Z, N, B, how, k, c) => out.push({ Z, N, A: Z + N, B, how, k, c, key: `${Z}-${Z + N}` });
-  add(1, 0, 0, "free", 0, "p"); add(0, 1, 0, "free", 0, "n"); add(1, 1, Bd, "computed", 0, "d"); add(1, 2, Bt, "computed", 0, "t"); add(2, 1, Bh, G3 ? `computed (Coulomb computed: 1-3 − ${G3.gap.toFixed(3)} MeV, he3gap4)` : "computed (Coulomb estimated)", 0, "h");
+  add(1, 0, 0, "free", 0, "p"); add(0, 1, 0, "free", 0, "n"); add(1, 1, Bd, "computed", 0, "d"); add(1, 2, Bt, "computed", 0, "t"); add(2, 1, Bh, G3 ? `computed (Coulomb computed, ${G3.method}: 1-3 − ${G3.gap.toFixed(4)} MeV, he3gap4)` : "computed (Coulomb estimated)", 0, "h");
   for (let k = 1; k <= 8; k++) {
     const Bc = coreB[k]; if (Bc == null) continue; add(2 * k, 2 * k, Bc, k === 1 ? "computed" : coreHow, k, "");
     const R = rOf(k); if (!R) continue; rs[k] = +R.r.toFixed(4);
