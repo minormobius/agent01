@@ -169,3 +169,33 @@ before: uf 13.9, κ 0.1538, qm = s = 0.4841, w 4.07 m/s, l 72, C 44, δ 0.
 - *So:* the engine now reproduces the kinematic-wave theory where the theory and the car model agree (the unlit
   control; the congested branch given IDM's curve), and departs from it where the theory idealises the car (instant
   acceleration on short blocks). Criteria 1 and 2 are reported as failed, with this reason.
+
+## Addendum 3, 2026-12-14: the theory side corrected (after the results)
+
+Addendum 2 took Q from the cell transmission model at a step of 0.1 s as the exact diagram. It is not: the CTM is first
+order, and its queues' back edges diffuse, which lifts its congested branch above the variational cuts and brings it
+down only slowly as the step shrinks (`data/mfd-theory.json`, `conv`):
+
+| k | T (cuts) | CTM, dt 0.1 | 0.05 | 0.025 |
+|---|---|---|---|---|
+| 0.05 | 0.1731 | 0.1793 (+3.6%) | 0.1779 (+2.7%) | 0.1763 (+1.8%) |
+| 0.07 | 0.1404 | 0.1474 (+5.0%) | 0.1453 (+3.5%) | 0.1436 (+2.3%) |
+| 0.10 | 0.0913 | 0.0983 (+7.7%) | 0.0962 (+5.4%) | 0.0945 (+3.5%) |
+
+Since the cuts are an upper bound on the exact Q, the CTM above them is the CTM's error. The theory side is therefore
+now T, the lower envelope of the practical cuts, which is how Daganzo and Geroliminis state the result; the CTM at
+0.025 s is kept beside it as the independent check, and IDM's-curve Q (post hoc, as before) is the CTM at 0.025 s with
+IDM's equilibrium curve. `ana/papers/p1/mfdtheory.mjs` computes all of it from `data/runs/mfdring.json` (unchanged:
+the same run as Addendum 2) and refuses to be used against a different run. The paper's Appendix A and Table A1 report
+it.
+
+**The criteria against T.** Capacity: the ring's 0.1617 against T's 0.1977 (its peak, at k = 0.035): −18.2%, fails (it
+was −16.1% against the CTM at 0.1 s). Shape: RMS of (q − T)/T over the 13 densities where T ≥ 0.2 of its peak is 44.5%,
+fails (34.6% before). Control: unchanged, passes (within 2.1% of IDM's equilibrium everywhere). Every verdict is the
+same as in Addendum 2. Against IDM's-curve Q at 0.025 s the ring is within −2.5% to +1.3% from k = 0.08 to 0.12, +8.4%
+and +8.3% at 0.13 and 0.14 (RMS 12.8% over the sweep); the diagnosis of Addendum 2 stands.
+
+**A later engine change.** Commit 4d0850b3 changed two things in the crossing rule after this run: a held car's lane
+counts as waiting, not coming, at a give-way, and a cycle of cars each waiting on the next plans the queue ahead pulling
+away (`ana/dice/README.md`, *Roundabouts*). Neither can act on this ring: it has no give-ways, and with one lane every
+movement shares no zone with another lane's, so no car's plan is ever refused and no car is ever held. The run stands.

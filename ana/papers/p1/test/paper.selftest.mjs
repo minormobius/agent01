@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { claims8, provenance, constants, lanePeak } from '../build.mjs';
+import { claims8, claimsA, provenance, constants, lanePeak } from '../build.mjs';
 import { fromRuns } from '../runs.mjs';
 
 const HERE = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -33,7 +33,7 @@ for (const c of constants()) check(`constant ${c.k} as the engine has it`, c.sam
 
 // 4. the claims
 const FR = fromRuns();
-for (const c of [...FR.claims, ...claims8()]) check(`${c.id}: ${c.text}`, c.holds, c.value);
+for (const c of [...FR.claims, ...claims8(), ...claimsA()]) check(`${c.id}: ${c.text}`, c.holds, c.value);
 
 // 5. every table is made from a run
 check('every table from its raw run', FR.missing.length === 0, FR.missing.join(', ') || `${Object.keys(FR.tables).length} tables`);

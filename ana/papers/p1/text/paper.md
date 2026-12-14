@@ -153,6 +153,9 @@ with $v_0$ = {{v.idm_v0}} m/s, T = {{v.idm_T}} s, $s_0$ = {{v.idm_s0}} m, a = {{
 p = {{v.mobil_p}}, threshold {{v.mobil_th}} m/s²) between lanes that serve the route equally well; a lane the route needs is a
 mandatory change. Started at equilibrium on a ring road at gaps of 4–80 m, the simulation carries the model's equilibrium flow to better than 0.01%, and a lane's
 equilibrium flow peaks at {{lane.peak}} cars an hour, at a gap of {{lane.gap}} m and {{lane.v}} m/s ({{lane.kmh}} km/h).
+Appendix [A](#app-a) holds the engine to a published result, Daganzo and Geroliminis's macroscopic fundamental
+diagram of a signalised street [@daganzo2008]: without lights it carries IDM's flow to {{mfd.ctl}}; with them it falls
+short of the theory where the theory's cars accelerate instantly.
 
 **Junctions.** A movement through a junction is a curve (a Hermite curve from the arriving lane to the leaving one),
 and the car sweeps a set of half-metre cubes along it. A junction is run by one of three rules:
@@ -175,7 +178,11 @@ other, the crossing is planned: the car's own run from where it stands, by IDM b
 out (held at its present speed), until its tail is out of the junction; a car that could not clear within
 {{v.plan_t}} s is not let in. Its reservations and gaps are timed by that plan, and it then drives by IDM, and short of
 any cube that a car booked there before it has not yet left, so a car held up keeps its cubes and one ahead of time
-waits its turn.
+waits its turn. A car whose plan cannot clear is held at its line; a held car is waiting, not coming, so at a
+give-way the cars behind it do not count against an entering car's gap (the space itself is kept by the cubes); and
+where cars each wait on the lane the next is bound for, round to the car itself (a full small roundabout), the queue
+ahead is planned pulling away, as drivers on a full ring move together. Without those two, ring cities locked within
+minutes from their exits back.
 Roundabout networks need the second rule (a car taking a gap from a standstill must not crawl). Every design in
 sections 5 to 7 uses it, so lights and rings are compared like for like, and each table's caption says what the steady
 crossing changes; section 8 measures that difference on its own.
@@ -516,6 +523,63 @@ misranks them. Capacity follows the spacing between junctions across designs but
 junctions or by retrofitting the worst of them. A highway one slice up, whose ramps only merge, can. Next: capacity as a
 throughput curve, grown cities with many histories, a static model that knows storage, and a larger city.
 
+## Appendix A · A published result recreated {#app-a}
+
+Before trusting the engine on cities nobody has built, we held it to a published result in the one setting where
+the theory is exact: Daganzo and Geroliminis's macroscopic fundamental diagram of a street with fixed-time signals
+[@daganzo2008]. The test was registered before it was run (`PREREG-MFD.md`, with its criteria), and its first run
+failed for two reasons found in the engine. A car let through a junction once the last car on its exit lane was a few
+metres in could be set down closer behind that car than the standing gap, so queues discharged in a crush; and lane
+choice sent through traffic to one lane, the busier lane of a pair holding 82% of its cars. Both were fixed, by
+the planned crossing and MOBIL's incentive of section [3](#sec-3), and every run in this paper was made again on the
+fixed engine. This appendix is the registered test on that engine.
+
+**The test.** One street of the cube city, bent into a regular 48-gon so that it closes, junctions {{mfd.l}} m apart,
+with one lane, cars going round one way and never parking. Every junction has the city's two-phase lights, all
+turning green together: {{v.green_s}} s of green and {{v.lost_s}} s lost for the street, the same for the empty cross
+phase, a cycle of {{mfd.C}} s. Fifteen densities from 0.005 to 0.14 cars a metre, ten minutes to settle, twenty
+measured; flow is crossings per junction per second. The same ring without lights is the control. The theory's
+parameters come from the paper's own recipe, not fitted to the test: free speed $u_f$ = $v_0$, jam density
+κ = 1/(L + $s_0$) = {{mfd.kappa}} cars/m, capacity $q_m$ = IDM's peak flow, {{mfd.qm}} cars/s, backward wave speed
+$w = u_f/(κu_f/q_m − 1)$ = {{mfd.w}} m/s, and the effective green $G = q_B C/s$ = {{mfd.G}} s from $q_B$, the
+discharge rate measured on the same ring with one light only. With one light the ring carried {{mfd.one}} cars/s at
+k = {{mfd.oneK}}; the queue never cleared at the middle two, whose mean is $q_B$ = {{mfd.qB}}.
+
+The theory is T, the lower envelope of the paper's practical cuts (observers standing at a light, moving forward at
+$u_f$ and backward at $w$, stopping at reds), an upper bound on the exact diagram Q of the kinematic-wave model.
+The cell transmission model [@daganzo1994], run on the ring as an independent check, sits above T and comes down
+toward it as its step shrinks: at k = 0.07, {{mfd.ctm.coarse}} above T with a step of 0.1 s and {{mfd.ctm.fine}} at
+{{mfd.dt}} s, first-order diffusion of the queues' back edges. Beside T we give, after the fact, the kinematic-wave Q
+with IDM's own equilibrium curve in place of the triangle (the cell transmission model at {{mfd.dt}} s).
+
+{{table:mfd}}
+
+: **Table A1.** The ring with lights against the theory, and without lights against IDM's equilibrium flow at the
+same spacing. Flows in cars per second past a junction. {#tbl-a1}
+
+![**Figure A1.** The ring test. (a) With lights: the ring (dots), the theory with the triangular diagram (T, dashed)
+and the kinematic-wave diagram with IDM's own curve (solid). (b) Without lights: the ring against IDM's equilibrium
+flow.](../figures/a1.svg){#fig-a1 width=100%}
+
+**The registered criteria.** The control passes: without lights, the ring carries IDM's equilibrium flow to within
+{{mfd.ctl}} at every density, so junctions alone neither take flow away nor add it. The other two fail. The ring's
+capacity is {{mfd.ring}} cars/s against the theory's {{mfd.Tcap}} ({{mfd.capErr}}; the criterion was ±10%), and the
+root-mean-square misfit over the {{mfd.nT}} densities where the theory carries at least a fifth of its capacity is
+{{mfd.rmsT}} (the criterion was 15%). Not one car in the {{mfd.runs}} runs was set down closer than $s_0$.
+
+**Why.** On the free side the ring carries {{mfd.free}} less than the theory, because the theory's cars accelerate
+instantly. With every light turning green together, a theory car leaving a light passes {{mfd.lone.theory}} lights a
+cycle, {{mfd.lone.vT}} m/s. An IDM car from a standstill reaches the next lights at {{mfd.lone.arrive}} s, the last
+after the {{v.green_s}} s green: {{mfd.lone.idm}} lights a cycle, {{mfd.lone.vI}} m/s. The ring's lone cars average
+{{mfd.lone.ring}} m/s. A {{mfd.l}} m block is short against the distance a car needs to reach full speed (IDM takes
+{{mfd.reach99}} m to reach 99% of $v_0$); Daganzo and Geroliminis's streets had blocks of 123 and 154 m. On the congested side the
+triangle is the wrong curve: IDM's equilibrium flow falls more slowly toward the jam than the triangle's branch. With
+IDM's curve in the kinematic-wave model, the ring is within {{mfd.cong}} of it from k = 0.08 to 0.12, and the RMS misfit
+over the whole sweep is {{mfd.rmsI}}. The engine reproduces the kinematic-wave theory where the theory and the car
+model agree, and departs from it where the theory idealises the car. For this paper's cities, with {{mfd.l}} m from junction to
+junction on the grid, that means the theory's free-flow speeds would overstate what any car-following model can reach between
+junctions.
+
 ## Widgets {#widgets}
 
 Every model here runs in a browser at [ana.mino.mobi](https://ana.mino.mobi):
@@ -539,7 +603,9 @@ whether the tree was clean, and every record its table is computed from, with th
 it. `rerun.mjs` makes any of them again. `provenance.json` lists every data file with its SHA-256. `build.mjs` fills
 this paper's numbers from the data, and `test/paper.selftest.mjs` holds each claim the text makes about a result to
 that result ({{ledger.n}} checks), so a claim that stops holding fails a test before it reaches a reader. The
-retrofit runs of section [8.2](#sec-8-2), `retrofit.json` and `accel.json`, were made before runs recorded their commit.
+retrofit runs of section [8.2](#sec-8-2), `retrofit.json` and `accel.json`, were made before runs recorded their commit. Appendix [A](#app-a)'s ring is `data/runs/mfdring.json`
+(`ana/dice/tools/mfdring.mjs`); its theory is `data/mfd-theory.json`, which `mfdtheory.mjs` computes from that run with
+`ana/dice/js/mfd.js` (checked against the paper's Table 1 by `ana/dice/test/mfd.selftest.mjs`).
 
 ## Author contributions {#contributions}
 

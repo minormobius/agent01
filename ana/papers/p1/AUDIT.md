@@ -201,6 +201,41 @@ control retrofits the same number at random.
 
 **Agreement:** the sign of need against random at 24 on each design, for each retrofit.
 
+## A10. A published result: the signalised ring (Appendix A; minutes)
+
+**Problem.** Daganzo and Geroliminis (2008): one street of identical blocks with fixed-time lights, closed on itself,
+against the macroscopic fundamental diagram of the kinematic-wave model. Our ring: 48 junctions 72 m apart, one
+lane, lights 18 s green and 4 s lost per phase, two phases, all in step; 15 densities, 10 minutes
+warm and 20 measured; the same ring unlit as the control; one light only to measure the discharge rate q_B
+(0.1980 cars/s, so G = 18.0 s). Theory by the paper's recipe (PREREG-MFD.md): T, the envelope of its practical
+cuts. Run: `ACCEL=1 node ana/dice/tools/mfdring.mjs 4 600 1200`; theory: `node ana/papers/p1/mfdtheory.mjs`.
+
+| k (cars/m) | ring, lights | T (cuts) | ring/T − 1 | Q, IDM's curve | ring/Q − 1 | ring, no lights | against IDM |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.005 | 0.0247 | 0.0322 | −23% | 0.0322 | −23% | 0.0681 | −0.2% |
+| 0.010 | 0.0507 | 0.0663 | −23% | 0.0607 | −16% | 0.1402 | +0.6% |
+| 0.020 | 0.0897 | 0.1250 | −28% | 0.1090 | −18% | 0.2659 | −0.1% |
+| 0.030 | 0.1231 | 0.1748 | −30% | 0.1550 | −21% | 0.3800 | +1.2% |
+| 0.040 | 0.1553 | 0.1896 | −18% | 0.1851 | −16% | 0.4483 | −0.3% |
+| 0.050 | 0.1615 | 0.1730 | −6.7% | 0.1980 | −18% | 0.4866 | +0.8% |
+| 0.060 | 0.1617 | 0.1569 | +3.0% | 0.1979 | −18% | 0.4805 | +1.0% |
+| 0.070 | 0.1616 | 0.1404 | +15% | 0.1813 | −11% | 0.4493 | +1.7% |
+| 0.080 | 0.1610 | 0.1243 | +30% | 0.1652 | −2.5% | 0.4046 | +2.1% |
+| 0.090 | 0.1504 | 0.1077 | +40% | 0.1486 | +1.2% | 0.3515 | +2.0% |
+| 0.100 | 0.1338 | 0.0911 | +47% | 0.1321 | +1.3% | 0.2958 | +1.8% |
+| 0.110 | 0.1172 | 0.0750 | +56% | 0.1160 | +1.0% | 0.2413 | +1.6% |
+| 0.120 | 0.1007 | 0.0585 | +72% | 0.0994 | +1.3% | 0.1850 | +1.2% |
+| 0.130 | 0.0844 | 0.0424 | +99% | 0.0779 | +8.4% | 0.1306 | +0.8% |
+| 0.140 | 0.0489 | 0.0258 | +90% | 0.0452 | +8.3% | 0.0750 | +0.3% |
+
+**Ours.** Control within +2.1% (registered: ±10%, passes). Capacity 0.1617 against 0.1977
+(−18%; registered ±10%, fails). RMS misfit 44.5% (registered 15%, fails). The free side short by
+−18% to −30% (lone cars 5.02 m/s; an IDM car through lights in step 4.91 m/s, the theory's
+instant car 6.55); the congested side within −2.5% to +1.3% of the kinematic-wave diagram with IDM's own curve.
+
+**Agreement:** a reproduction should pass the control and fail the other two in the same direction and for the same
+reason, as registered; the numbers to a few per cent.
+
 ---
 
 ## Not independent: values recorded by hand
@@ -231,5 +266,25 @@ engine by the ledger (`test/paper.selftest.mjs`).
   uses).
 - **Table 7 reports medians**, chosen after the first run showed one seed of a design able to fall far below the rest;
   means and standard deviations are in the raw run.
+- **The engine was changed after the first full set of runs, because of a test.** The ring test of A10, registered
+  in advance, failed on its first run for two reasons found in the engine: a car let through a junction could be set
+  down closer than s₀ behind the car ahead (queues discharged in a crush), and lane choice had no incentive, so through
+  traffic crowded one lane. Both were fixed (the planned crossing and MOBIL's incentive, section 3), the fix checked by
+  the dice selftest and by counting every car the engine would have set down too close (none in the ring runs), and
+  every table was run again on the fixed engine; the earlier runs are withdrawn. The registered test was then run again
+  unchanged; its result, failures included, is A10.
+- **The engine was changed again during those re-runs, because of what they showed.** On the first fixed engine, ring
+  cities on the patterns gridlocked within minutes (Kelvin's foam with rings at the peak finished 930 trips an hour,
+  against 6,000 before). Traced to two artefacts of the crossing rule: at a give-way, a ring car standing because its
+  exit was full counted as about to arrive, forever, so the entries behind it stayed shut; and on small rings a cycle
+  of cars each waiting on the next could never start. Fixed (a held car's lane is waiting, not coming; a cycle of
+  waits plans the queue ahead pulling away), and every run with roundabouts or the pull-away rule on the general
+  engine was made again. The ring test and Table 1 cannot be affected (no give-ways; no car ever held; Table 1 runs
+  on the grid engine) and were not rerun.
+- **The ring test's theory side was corrected after its results.** The registration named the exact diagram Q, computed
+  by the cell transmission model. At the step first used (0.1 s) that model's congested branch is diffused upward
+  (+5.0% above the cuts' envelope T at k = 0.07, up to 8% at 0.1; `PREREG-MFD.md`, Addendum 3), which bounds Q from above; it comes down toward T as the step
+  shrinks. Appendix A therefore reports against T, and gives the model at 0.025 s beside it. Every verdict is the
+  same either way.
 - Making the pull-away rule the setting for every design was decided before the re-runs, as the fix for comparing
   lights and rings under different kinematics; its effect on each table is reported either way.

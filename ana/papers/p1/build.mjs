@@ -5,18 +5,21 @@
      data/accel.json      its control: the pull-away rule with no roundabout
      data/runs/*.json     the raw runs of every other table (rerun.mjs; runs.mjs formats them and states their claims)
      data/recorded.json   the model's constants and a few values recorded by hand (AUDIT.md names each)
+     data/mfd-theory.json Appendix A's theory (mfdtheory.mjs, from data/runs/mfdring.json; refused if that run changed)
      figures/2.svg        capacity against conflict spacing (figures/make.mjs, from data/capacity.json)
+     figures/a1.svg       the ring test against the theory (figures/make.mjs, from data/mfd-theory.json)
    node ana/papers/p1/build.mjs           write draft/paper.md and figures/2.svg
    node ana/papers/p1/build.mjs --check   exit 1 if either differs from what the data gives */
 import { readdirSync, readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { capacityFigure } from './figures/make.mjs';
+import { capacityFigure, mfdFigure } from './figures/make.mjs';
 import { fromRuns } from './runs.mjs';
 import * as D from '../../dice/js/dice.js';
 import { GAP, PLAN_T } from '../../dice/js/net.js';
 import { PITCH } from '../../dice/js/lanes.js';
+import * as MFD from '../../dice/js/mfd.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), J = (f) => JSON.parse(readFileSync(join(HERE, 'data', f), 'utf8'));
 const RUN = (f) => (existsSync(join(HERE, 'data/runs', f)) ? JSON.parse(readFileSync(join(HERE, 'data/runs', f), 'utf8')) : null);
@@ -37,6 +40,25 @@ const CAPMETA = CAPRUN ? { lo: CAPRUN.lo, hi: CAPRUN.hi, steps: CAPRUN.steps, mi
 export const CAPFLOOR = CAPMETA.lo * (CAPMETA.hi / CAPMETA.lo) ** (1 / 2 ** (CAPMETA.steps + 1));   // every test failed
 const RF = RFRUN ? RFRUN.results : J('retrofit.json').runs, RF0 = RF0RUN ? RF0RUN.results : null;
 const ACC = J('accel.json').runs, REC = J('recorded.json');
+/** Appendix A: the ring test (data/runs/mfdring.json) against Daganzo & Geroliminis's theory (data/mfd-theory.json,
+ *  which mfdtheory.mjs makes from that run: refused if the run has changed since). */
+export function ringTest() {
+  const MT = J('mfd-theory.json'), rb = readFileSync(join(HERE, MT.from.file));
+  if (createHash('sha256').update(rb).digest('hex') !== MT.from.sha256) throw new Error('data/mfd-theory.json was made from another mfdring.json: node ana/papers/p1/mfdtheory.mjs');
+  const run = JSON.parse(rb), P = MT.params, rows = MT.rows, rel = (a, b) => a / b - 1;
+  const ring = rows.reduce((m, r) => (r.q > m.q ? r : m)), inT = rows.filter((r) => r.T >= 0.2 * MT.Tmax.q);
+  const rms = (f) => Math.sqrt(mean(inT.map((r) => f(r) ** 2)));
+  const cong = rows.filter((r) => r.kNominal >= 0.08 && r.kNominal <= 0.12).map((r) => rel(r.q, r.Qidm)), free = rows.filter((r) => r.kNominal <= 0.04).map((r) => rel(r.q, r.T));
+  const ctl = rows.map((r) => rel(r.unlit, r.idmEq)), worst = ctl.reduce((a, b) => (Math.abs(b) > Math.abs(a) ? b : a));
+  const C = MFD.cuts(P), fine = (f) => Array.from({ length: 301 }, (_, i) => (i / 300) * 0.15).map((k) => [k, f(k)]);
+  const E = fine((k) => (k <= 0 ? 0 : k >= P.kappa ? 0 : D.idmEquilibrium(1 / k - D.IDM.L).q));
+  const lone = rows[0];
+  return { MT, run, P, rows, ring, inT, rmsT: rms((r) => rel(r.q, r.T)), rmsI: rms((r) => rel(r.q, r.Qidm)), capErr: rel(ring.q, MT.Tmax.q), capErrI: rel(ring.q, MT.Imax.q), cong, free, ctl, worst,
+    squeezed: run.results.reduce((a, r) => a + r.squeezed, 0), runs: run.results.length, loneV: lone.q / lone.k,
+    curves: { T: fine((k) => MFD.approxMFD(P, k, C).q), I: rows.map((r) => [r.k, r.Qidm]), E } };
+}
+/** How far an IDM car from rest on open road goes before it reaches 99% of v0 (m). */
+export function reach99() { const I = D.IDM, dt = 0.001; let v = 0, x = 0; while (v < 0.99 * I.v0) { v += I.a * (1 - (v / I.v0) ** I.delta) * dt; x += v * dt; } return x; }
 const median = (a) => { const b = [...a].sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
 const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length, sd = (a) => Math.sqrt(a.reduce((x, y) => x + (y - mean(a)) ** 2, 0) / Math.max(1, a.length - 1));
 const x2 = (v) => `×${v.toFixed(2)}`, pct = (v) => `${Math.round(100 * v)}%`;
@@ -108,7 +130,20 @@ export function tokens() {
   const lp = lanePeak(); t['lane.peak'] = Math.round(lp.q).toLocaleString('en-US'); t['lane.gap'] = lp.gap.toFixed(1); t['lane.v'] = lp.v.toFixed(1); t['lane.kmh'] = (lp.v * 3.6).toFixed(0);
   const wl = websterLowFlow(); t['webster.worst'] = pct(wl.worst);
   t['webster.detail'] = `${wl.d2.wait.toFixed(1)} s against ${wl.d2.web.toFixed(1)} s with two phases, ${wl.d3.wait.toFixed(1)} s against ${wl.d3.web.toFixed(1)} s with three`;
-  t['ledger.n'] = String(FR.claims.length + claims8().length);   // the claims the ledger holds (its other checks are the build's)
+  const A = ringTest(), sg = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(100 * v).toFixed(Math.abs(v) < 0.1 ? 1 : 0)}%`, f4 = (v) => v.toFixed(4);
+  const cv = A.MT.conv.find((c) => c.k === 0.07), cvAt = (dt) => cv.ctm.find((x) => x.dt === dt);
+  Object.assign(t, { 'mfd.qB': f4(A.P.qB), 'mfd.G': A.P.G.toFixed(1), 'mfd.w': A.P.w.toFixed(2), 'mfd.C': String(A.P.C), 'mfd.qm': f4(A.P.qm), 'mfd.kappa': A.P.kappa.toFixed(4),
+    'mfd.one': A.MT.one.map((o) => f4(o.q)).join(', '), 'mfd.oneK': A.MT.one.map((o) => o.k).join(', '),
+    'mfd.ring': f4(A.ring.q), 'mfd.ringK': A.ring.kNominal.toFixed(2), 'mfd.Tcap': f4(A.MT.Tmax.q), 'mfd.TcapK': A.MT.Tmax.k.toFixed(3), 'mfd.capErr': sg(A.capErr), 'mfd.Icap': f4(A.MT.Imax.q), 'mfd.capErrI': sg(A.capErrI),
+    'mfd.rmsT': `${(100 * A.rmsT).toFixed(1)}%`, 'mfd.rmsI': `${(100 * A.rmsI).toFixed(1)}%`, 'mfd.nT': String(A.inT.length),
+    'mfd.cong': `${sg(Math.min(...A.cong))} to ${sg(Math.max(...A.cong))}`, 'mfd.free': `${sg(Math.max(...A.free))} to ${sg(Math.min(...A.free))}`,
+    'mfd.ctl': sg(A.worst), 'mfd.runs': String(A.runs), 'mfd.squeezed': String(A.squeezed), 'mfd.dt': String(A.P.dt),
+    'mfd.ctm.coarse': sg(cvAt(0.1).Q / cv.T - 1), 'mfd.ctm.fine': sg(cvAt(0.025).Q / cv.T - 1), 'mfd.ctmI.drop': sg(cvAt(0.025).Qidm / cvAt(0.1).Qidm - 1),
+    'mfd.lone.theory': String(A.MT.lone.theory), 'mfd.lone.idm': String(A.MT.lone.idm), 'mfd.lone.vT': A.MT.lone.vTheory.toFixed(2), 'mfd.lone.vI': A.MT.lone.vIdm.toFixed(2), 'mfd.lone.ring': A.loneV.toFixed(2),
+    'mfd.l': String(A.P.l), 'mfd.reach99': String(Math.round(reach99() / 2) * 2), 'mfd.lone.arrive': A.MT.lone.idmArrive.map((x) => x.toFixed(1)).join(', ') });
+  t['table:mfd'] = tableMd(['k (cars/m)', 'ring, lights', 'T (cuts)', 'ring/T − 1', 'Q, IDM\'s curve', 'ring/Q − 1', 'ring, no lights', 'against IDM'],
+    A.rows.map((r) => [r.kNominal.toFixed(3), f4(r.q), f4(r.T), sg(r.q / r.T - 1), f4(r.Qidm), sg(r.q / r.Qidm - 1), f4(r.unlit), sg(r.unlit / r.idmEq - 1)]));
+  t['ledger.n'] = String(FR.claims.length + claims8().length + claimsA().length);   // the claims the ledger holds (its other checks are the build's)
   if (FR.missing.length) throw new Error(`no run for table ${FR.missing.join(', ')}: node ana/papers/p1/rerun.mjs`);
   for (const [k, r] of Object.entries(FR.tables)) t[`table:${k}`] = tableMd(r.head, r.rows);
   t['table:capacity'] = tableMd(['design', 'bridged', CAPRUN ? `capacity, median (range over ${CAPMETA.seeds} seeds)` : 'capacity', 'm per junction', 'junctions a trip', 'detour'],
@@ -179,6 +214,19 @@ export function claims8() {
     { id: 'rf.accel', text: 'the pull-away rule alone carries more than any roundabout retrofit of the cube (means)', holds: Math.min(...accelCube) > Math.max(...ringMeans), value: `${accelCube.map((v) => v.toFixed(2))} vs best ${Math.max(...ringMeans).toFixed(2)}` },
   ];
 }
+/** Appendix A's claims, each as the text states it. */
+export function claimsA() {
+  const A = ringTest(), ok = (c) => c.ctm.every((x, i, a) => x.Q >= c.T && (!i || x.Q < a[i - 1].Q));
+  return [
+    { id: 'mfd.squeezed', text: 'no car was set down closer than s0 in any of the ring runs', holds: A.squeezed === 0, value: `${A.squeezed} in ${A.runs} runs` },
+    { id: 'mfd.control', text: 'without lights the ring carries IDM\'s equilibrium flow within 10% at every density (registered criterion 3 passes)', holds: A.ctl.every((v) => Math.abs(v) <= 0.1), value: `worst ${(100 * A.worst).toFixed(1)}%` },
+    { id: 'mfd.capacity', text: 'the ring\'s capacity is more than 10% below the theory\'s (criterion 1 fails)', holds: A.capErr < -0.1, value: `${A.ring.q.toFixed(4)} vs ${A.MT.Tmax.q.toFixed(4)}` },
+    { id: 'mfd.shape', text: 'the RMS misfit against the triangle\'s theory is over 15% (criterion 2 fails)', holds: A.rmsT > 0.15, value: `${(100 * A.rmsT).toFixed(1)}%` },
+    { id: 'mfd.free', text: 'on the free side (k ≤ 0.04) the ring carries less than the theory at every density', holds: A.free.every((v) => v < 0), value: A.free.map((v) => v.toFixed(3)).join(' ') },
+    { id: 'mfd.lone', text: 'lone cars on the ring average within 5% of an IDM car\'s speed through the lights, below the theory\'s', holds: Math.abs(A.loneV / A.MT.lone.vIdm - 1) < 0.05 && A.loneV < A.MT.lone.vTheory, value: `${A.loneV.toFixed(2)} vs IDM ${A.MT.lone.vIdm.toFixed(2)}, theory ${A.MT.lone.vTheory.toFixed(2)}` },
+    { id: 'mfd.ctm', text: 'the CTM sits above the cuts and comes down toward them as its step shrinks', holds: A.MT.conv.every(ok), value: A.MT.conv.map((c) => `${c.k}: ${c.ctm.map((x) => x.Q.toFixed(4)).join('→')} (T ${c.T.toFixed(4)})`).join('; ') },
+  ];
+}
 /** Where every number came from: each data file's bytes and sha256, and for a run its tool, arguments, environment,
  *  commit and whether the tree was clean (record.mjs). Files from before record.mjs say so. */
 export function provenance() {
@@ -187,6 +235,7 @@ export function provenance() {
     const b = readFileSync(f), d = JSON.parse(b), rec = { file: relative(HERE, f), bytes: b.length, sha256: createHash('sha256').update(b).digest('hex') };
     if (d.tool) Object.assign(rec, { madeBy: `${Object.entries(d.env).map(([k, v]) => `${k}=${v} `).join('')}node ana/dice/tools/${d.tool} ${d.argv.join(' ')}`, commit: d.commit, dirty: d.dirty, node: d.node, started: d.started, finished: d.finished, records: d.results.length });
     else if (d.source) Object.assign(rec, { madeBy: `ana/dice/tools/${d.source === 'accel' ? 'retrofit.mjs, KINDS=accel' : d.source + '.mjs'} (before record.mjs: no commit or arguments recorded)`, records: d.runs.length });
+    else if (d.madeBy) Object.assign(rec, { madeBy: d.madeBy, from: d.from });
     else rec.madeBy = 'by hand: the model constants and a few recorded values (AUDIT.md names each)';
     return rec; });
   return { about: 'Generated by build.mjs: every file in data/, hashed. Check with build.mjs --check.', files };
@@ -195,7 +244,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const out = '<!-- Generated by ana/papers/p1/build.mjs from text/paper.md and data/: do not edit. -->\n' + fill(readFileSync(join(HERE, 'text/paper.md'), 'utf8'));
   const fig = capacityFigure(capacityRows().filter((r) => r.mode === 'random'));
   const audit = '<!-- Generated by ana/papers/p1/build.mjs from audit.src.md and data/: do not edit. -->\n' + fill(readFileSync(join(HERE, 'audit.src.md'), 'utf8'));
-  const files = [[join(HERE, 'draft/paper.md'), out], [join(HERE, 'AUDIT.md'), audit], [join(HERE, 'figures/2.svg'), fig], [join(HERE, 'provenance.json'), JSON.stringify(provenance(), null, 1) + '\n']];
+  const A = ringTest(), figA = mfdFigure({ rows: A.rows, ...A.curves });
+  const files = [[join(HERE, 'draft/paper.md'), out], [join(HERE, 'AUDIT.md'), audit], [join(HERE, 'figures/2.svg'), fig], [join(HERE, 'figures/a1.svg'), figA], [join(HERE, 'provenance.json'), JSON.stringify(provenance(), null, 1) + '\n']];
   if (process.argv.includes('--check')) { const bad = files.filter(([f, s]) => !existsSync(f) || readFileSync(f, 'utf8') !== s); if (bad.length) { console.error(`papers/p1 stale: ${bad.map(([f]) => f).join(', ')}`); process.exit(1); } console.log('papers/p1: current'); }
   else { mkdirSync(join(HERE, 'draft'), { recursive: true }); for (const [f, s] of files) { writeFileSync(f, s); console.log(`wrote ${f.slice(HERE.length + 1)}`); } }
 }

@@ -147,6 +147,25 @@ control retrofits the same number at random.
 
 **Agreement:** the sign of need against random at 24 on each design, for each retrofit.
 
+## A10. A published result: the signalised ring (Appendix A; minutes)
+
+**Problem.** Daganzo and Geroliminis (2008): one street of identical blocks with fixed-time lights, closed on itself,
+against the macroscopic fundamental diagram of the kinematic-wave model. Our ring: 48 junctions {{mfd.l}} m apart, one
+lane, lights {{v.green_s}} s green and {{v.lost_s}} s lost per phase, two phases, all in step; 15 densities, 10 minutes
+warm and 20 measured; the same ring unlit as the control; one light only to measure the discharge rate q_B
+({{mfd.qB}} cars/s, so G = {{mfd.G}} s). Theory by the paper's recipe (PREREG-MFD.md): T, the envelope of its practical
+cuts. Run: `ACCEL=1 node ana/dice/tools/mfdring.mjs 4 600 1200`; theory: `node ana/papers/p1/mfdtheory.mjs`.
+
+{{table:mfd}}
+
+**Ours.** Control within {{mfd.ctl}} (registered: ±10%, passes). Capacity {{mfd.ring}} against {{mfd.Tcap}}
+({{mfd.capErr}}; registered ±10%, fails). RMS misfit {{mfd.rmsT}} (registered 15%, fails). The free side short by
+{{mfd.free}} (lone cars {{mfd.lone.ring}} m/s; an IDM car through lights in step {{mfd.lone.vI}} m/s, the theory's
+instant car {{mfd.lone.vT}}); the congested side within {{mfd.cong}} of the kinematic-wave diagram with IDM's own curve.
+
+**Agreement:** a reproduction should pass the control and fail the other two in the same direction and for the same
+reason, as registered; the numbers to a few per cent.
+
 ---
 
 ## Not independent: values recorded by hand
@@ -177,5 +196,25 @@ engine by the ledger (`test/paper.selftest.mjs`).
   uses).
 - **Table 7 reports medians**, chosen after the first run showed one seed of a design able to fall far below the rest;
   means and standard deviations are in the raw run.
+- **The engine was changed after the first full set of runs, because of a test.** The ring test of A10, registered
+  in advance, failed on its first run for two reasons found in the engine: a car let through a junction could be set
+  down closer than s₀ behind the car ahead (queues discharged in a crush), and lane choice had no incentive, so through
+  traffic crowded one lane. Both were fixed (the planned crossing and MOBIL's incentive, section 3), the fix checked by
+  the dice selftest and by counting every car the engine would have set down too close (none in the ring runs), and
+  every table was run again on the fixed engine; the earlier runs are withdrawn. The registered test was then run again
+  unchanged; its result, failures included, is A10.
+- **The engine was changed again during those re-runs, because of what they showed.** On the first fixed engine, ring
+  cities on the patterns gridlocked within minutes (Kelvin's foam with rings at the peak finished 930 trips an hour,
+  against 6,000 before). Traced to two artefacts of the crossing rule: at a give-way, a ring car standing because its
+  exit was full counted as about to arrive, forever, so the entries behind it stayed shut; and on small rings a cycle
+  of cars each waiting on the next could never start. Fixed (a held car's lane is waiting, not coming; a cycle of
+  waits plans the queue ahead pulling away), and every run with roundabouts or the pull-away rule on the general
+  engine was made again. The ring test and Table 1 cannot be affected (no give-ways; no car ever held; Table 1 runs
+  on the grid engine) and were not rerun.
+- **The ring test's theory side was corrected after its results.** The registration named the exact diagram Q, computed
+  by the cell transmission model. At the step first used (0.1 s) that model's congested branch is diffused upward
+  ({{mfd.ctm.coarse}} above the cuts' envelope T at k = 0.07, up to 8% at 0.1; `PREREG-MFD.md`, Addendum 3), which bounds Q from above; it comes down toward T as the step
+  shrinks. Appendix A therefore reports against T, and gives the model at {{mfd.dt}} s beside it. Every verdict is the
+  same either way.
 - Making the pull-away rule the setting for every design was decided before the re-runs, as the fix for comparing
   lights and rings under different kinematics; its effect on each table is reported either way.

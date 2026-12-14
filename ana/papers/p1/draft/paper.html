@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="41cb3bd41670fccd18b14b96badd25f874697f3aea38d3145e95e9388f3456c6" />
+<meta name="source-sha256" content="9f3f10429fd05b9a46c9477c114d330e7e562cf4024ef419e565a7f0937dab7f" />
 <title>Streets as tubes: traffic and capacity in cities on the three-dimensional ground of a four-dimensional world</title>
 <meta name="description" content="Traffic in cities whose ground is three-dimensional: streets as tubes, junctions of six streets, the woodpile, roundabouts, Kelvin, diamond and Voronoi patterns on one road budget, a highway one slice up, and what sets capacity." />
 <meta property="og:type" content="article" />
@@ -320,13 +320,24 @@ role="doc-biblioref">Treiber, Hennecke, and Helbing
 = 13.9 m/s, T = 1.2 s,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mn>0</mn></msub><annotation encoding="application/x-tex">s_0</annotation></semantics></math>
 = 2 m, a = 1.5 m/s², b = 2 m/s², δ = 4 and cars 4.5 m long; a turning
-car slows to 7 m/s. Lane changes pass MOBIL’s safety test <span
-class="citation" data-cites="kesting2007">(<a href="#ref-kesting2007"
-role="doc-biblioref">Kesting, Treiber, and Helbing 2007</a>)</span>.
-Started at equilibrium on a ring road at gaps of 4–80 m, the simulation
-carries the model’s equilibrium flow to better than 0.01%, and a lane’s
-equilibrium flow peaks at 1,743 cars an hour, at a gap of 14.4 m and 9.2
-m/s (33 km/h).</p>
+car slows to 7 m/s. Lane changes follow MOBIL <span class="citation"
+data-cites="kesting2007">(<a href="#ref-kesting2007"
+role="doc-biblioref">Kesting, Treiber, and Helbing 2007</a>)</span>: its
+safety test
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mtext mathvariant="normal">safe</mtext></msub><annotation encoding="application/x-tex">b_\text{safe}</annotation></semantics></math>
+= 4 m/s²) and its incentive (politeness p = 0.25, threshold 0.1 m/s²)
+between lanes that serve the route equally well; a lane the route needs
+is a mandatory change. Started at equilibrium on a ring road at gaps of
+4–80 m, the simulation carries the model’s equilibrium flow to better
+than 0.01%, and a lane’s equilibrium flow peaks at 1,743 cars an hour,
+at a gap of 14.4 m and 9.2 m/s (33 km/h). Appendix <a
+href="#app-a">A</a> holds the engine to a published result, Daganzo and
+Geroliminis’s macroscopic fundamental diagram of a signalised street
+<span class="citation" data-cites="daganzo2008">(<a
+href="#ref-daganzo2008" role="doc-biblioref">Daganzo and Geroliminis
+2008</a>)</span>: without lights it carries IDM’s flow to +2.1%; with
+them it falls short of the theory where the theory’s cars accelerate
+instantly.</p>
 <p><strong>Junctions.</strong> A movement through a junction is a curve
 (a Hermite curve from the arriving lane to the leaving one), and the car
 sweeps a set of half-metre cubes along it. A junction is run by one of
@@ -339,8 +350,8 @@ green and 4 s lost. Webster’s cycle,
 with L the lost time and Y the summed flow ratios <span class="citation"
 data-cites="webster1958">(<a href="#ref-webster1958"
 role="doc-biblioref">Webster 1958</a>)</span>, is available, and the
-measured wait at low flow matches Webster’s uniform delay to 6% (7.9 s
-against 7.7 s with two phases, 16.4 s against 17.5 s with three); the
+measured wait at low flow matches Webster’s uniform delay to 4% (7.9 s
+against 7.7 s with two phases, 16.7 s against 17.5 s with three); the
 runs below use the fixed times.</li>
 <li><em>Reservations.</em> Each car books the cubes its path sweeps, for
 the times it will be in them, and waits if refused <span
@@ -362,15 +373,25 @@ href="#ref-cowan1975" role="doc-biblioref">Cowan 1975</a>)</span>.</li>
 <p><strong>Crossing.</strong> How a granted car crosses is one rule for
 the whole network. In the grid engine’s, it crosses at a steady speed of
 at least 3 m/s and is let go once the last car on its exit lane is 8.5 m
-into it (a car length, the standing gap s₀ and 2 m). In the other, it
-pulls away from where it stands at IDM’s acceleration, and is let go
-only if the cars ahead on its exit lane, pulling away too, will have
-left it room when it gets there; its reservations and gaps are timed by
-that motion. Roundabout networks need the second rule (a car taking a
-gap from a standstill must not crawl). Every design in sections 5 to 7
-uses it, so lights and rings are compared like for like, and each
-table’s caption says what the steady crossing changes; section 8
-measures that difference on its own.</p>
+into it (a car length, the standing gap s₀ and 2 m). In the other, the
+crossing is planned: the car’s own run from where it stands, by IDM
+behind the car ahead of it on the way out (held at its present speed),
+until its tail is out of the junction; a car that could not clear within
+20 s is not let in. Its reservations and gaps are timed by that plan,
+and it then drives by IDM, and short of any cube that a car booked there
+before it has not yet left, so a car held up keeps its cubes and one
+ahead of time waits its turn. A car whose plan cannot clear is held at
+its line; a held car is waiting, not coming, so at a give-way the cars
+behind it do not count against an entering car’s gap (the space itself
+is kept by the cubes); and where cars each wait on the lane the next is
+bound for, round to the car itself (a full small roundabout), the queue
+ahead is planned pulling away, as drivers on a full ring move together.
+Without those two, ring cities locked within minutes from their exits
+back. Roundabout networks need the second rule (a car taking a gap from
+a standstill must not crawl). Every design in sections 5 to 7 uses it,
+so lights and rings are compared like for like, and each table’s caption
+says what the steady crossing changes; section 8 measures that
+difference on its own.</p>
 <p><strong>Routes, parking and trips.</strong> Routes are shortest by
 distance with the fewest turns and no U-turns, from one table per
 destination over states (junction, way arrived). Cars park in the
@@ -465,13 +486,13 @@ with no light, while the other two take turns.</p>
 <table style="width:100%;">
 <caption><strong>Table 1.</strong> The six-way grid against the
 woodpile, signals, 3 seeds of 20 minutes each. The woodpile’s wait at a
-light is about half the six-way’s (47–53%), as Webster’s uniform delay
+light is about half the six-way’s (46–52%), as Webster’s uniform delay
 at low flow, r²/2c with red r and cycle c, predicts for two phases
-against three (7.7 s against 17.5 s; measured 7.6–8.8 s and 16.2–16.8
-s), and its trips are faster at every size despite driving 91–97 m
+against three (7.7 s against 17.5 s; measured 7.6–8.8 s and 16.5–17.2
+s), and its trips are faster at every size despite driving 83–95 m
 further, one to two blocks (a car changes direction by climbing or
 dropping a layer). The pass-through variant keeps every street and sends
-one axis straight through each junction; its trips run 42–43% further.
+one axis straight through each junction; its trips run 42–46% further.
 The last column is our world’s grid, the same size a side, with the same
 streets and lights (two phases).</caption>
 <colgroup>
@@ -495,26 +516,26 @@ streets and lights (two phases).</caption>
 <tbody>
 <tr class="odd">
 <td>3</td>
-<td>16.2 s, 161 s (320 m)</td>
-<td>7.6 s, 139 s (417 m)</td>
+<td>16.5 s, 163 s (325 m)</td>
+<td>7.6 s, 141 s (420 m)</td>
 <td>−14% (6.9 km against 10.4)</td>
-<td>10.4 s, 182 s (453 m)</td>
+<td>10.7 s, 185 s (463 m)</td>
 <td>6.4 s, 78 s (250 m)</td>
 </tr>
 <tr class="even">
 <td>6</td>
-<td>16.8 s, 265 s (497 m)</td>
-<td>8.4 s, 205 s (588 m)</td>
-<td>−22% (42.3 km against 63.5)</td>
-<td>8.2 s, 258 s (712 m)</td>
+<td>17.2 s, 265 s (499 m)</td>
+<td>8.4 s, 203 s (582 m)</td>
+<td>−23% (42.3 km against 63.5)</td>
+<td>8.4 s, 260 s (732 m)</td>
 <td>8.7 s, 117 s (348 m)</td>
 </tr>
 <tr class="odd">
 <td>9</td>
-<td>16.6 s, 363 s (651 m)</td>
-<td>8.8 s, 273 s (748 m)</td>
+<td>16.9 s, 363 s (657 m)</td>
+<td>8.8 s, 271 s (745 m)</td>
 <td>−25% (129.6 km against 194.4)</td>
-<td>7.5 s, 329 s (926 m)</td>
+<td>7.5 s, 324 s (941 m)</td>
 <td>9.4 s, 154 s (450 m)</td>
 </tr>
 </tbody>
@@ -602,13 +623,12 @@ cities, five dice a side, at a realistic peak.</caption>
 land, four dice a side, at half, one and one and a half times the
 realistic peak. A locking city’s entry is the trips completed an hour.
 With the grid engine’s steady crossing for the lit designs (section 3),
-their trips are slower and 2 verdicts change (six-way, lights, 1 centre,
-×1.5, locks instead; woodpile, lights, 4 centres, ×1.5, locks instead);
-none at the realistic peak. † A borderline verdict: the delivered share
-within two standard errors of the test’s 90% (a city completes only a
-few hundred trips in the four minutes measured) and cars on the road
-rising under 5% a minute (crown roundabouts, 1 centre, ×0.5: 88% of
-demand, cars on the road rising 14.3 a minute).</caption>
+their trips are slower and 0 verdicts change (none); none at the
+realistic peak. † A borderline verdict: the delivered share within two
+standard errors of the test’s 90% (a city completes only a few hundred
+trips in the four minutes measured) and cars on the road rising under 5%
+a minute (gap rings, 4 centres, ×1: 89% of demand, cars on the road
+rising 18.5 a minute).</caption>
 <colgroup>
 <col style="width: 20%" />
 <col style="width: 20%" />
@@ -629,58 +649,58 @@ demand, cars on the road rising 14.3 a minute).</caption>
 <tr class="odd">
 <td>six-way, lights</td>
 <td>1</td>
+<td>steady, 158 s</td>
 <td>steady, 176 s</td>
-<td>steady, 187 s</td>
-<td>steady, 210 s</td>
+<td>steady, 194 s</td>
 </tr>
 <tr class="even">
 <td>six-way, lights</td>
 <td>4</td>
-<td>steady, 171 s</td>
-<td>steady, 179 s</td>
-<td>steady, 200 s</td>
+<td>steady, 148 s</td>
+<td>steady, 168 s</td>
+<td>steady, 181 s</td>
 </tr>
 <tr class="odd">
 <td>woodpile, lights</td>
 <td>1</td>
-<td>steady, 161 s</td>
-<td>steady, 183 s</td>
-<td>locking: 13,650 done</td>
+<td>steady, 140 s</td>
+<td>steady, 170 s</td>
+<td>locking: 14,250 done</td>
 </tr>
 <tr class="even">
 <td>woodpile, lights</td>
-<td>4</td>
-<td>steady, 151 s</td>
-<td>steady, 171 s</td>
-<td>steady, 204 s</td>
-</tr>
-<tr class="odd">
-<td>crown roundabouts</td>
-<td>1</td>
-<td>locking†: 5,055 done</td>
-<td>locking: 5,970 done</td>
-<td>locking: 3,825 done</td>
-</tr>
-<tr class="even">
-<td>crown roundabouts</td>
-<td>4</td>
-<td>steady, 150 s</td>
-<td>locking: 7,395 done</td>
-<td>locking: 5,370 done</td>
-</tr>
-<tr class="odd">
-<td>gap rings</td>
-<td>1</td>
-<td>steady, 145 s</td>
-<td>locking: 6,600 done</td>
-<td>locking: 5,895 done</td>
-</tr>
-<tr class="even">
-<td>gap rings</td>
 <td>4</td>
 <td>steady, 136 s</td>
-<td>locking: 9,420 done</td>
-<td>locking: 8,160 done</td>
+<td>steady, 159 s</td>
+<td>steady, 181 s</td>
+</tr>
+<tr class="odd">
+<td>crown roundabouts</td>
+<td>1</td>
+<td>steady, 169 s</td>
+<td>locking: 7,050 done</td>
+<td>locking: 7,575 done</td>
+</tr>
+<tr class="even">
+<td>crown roundabouts</td>
+<td>4</td>
+<td>steady, 152 s</td>
+<td>locking: 8,730 done</td>
+<td>locking: 9,195 done</td>
+</tr>
+<tr class="odd">
+<td>gap rings</td>
+<td>1</td>
+<td>steady, 148 s</td>
+<td>locking: 8,745 done</td>
+<td>locking: 8,580 done</td>
+</tr>
+<tr class="even">
+<td>gap rings</td>
+<td>4</td>
+<td>steady, 138 s</td>
+<td>locking†: 10,215 done</td>
+<td>locking: 12,990 done</td>
 </tr>
 </tbody>
 </table>
@@ -704,10 +724,11 @@ off the junction.</p>
 <table>
 <caption><strong>Table 4.</strong> Three dice a side, the same demand,
 blocks of 60 m and 120 m (about 20 m and 80 m of street between rings).
-† A borderline verdict, as in table 3 (six-way, lights, 120 m blocks,
-×1: 89% of demand, cars on the road rising 9.5 a minute; six-way,
-lights, 120 m blocks, ×1, 4 centres: 89% of demand, cars on the road
-rising 3.0 a minute).</caption>
+† A borderline verdict, as in table 3 (crown roundabouts, 60 m blocks,
+×1, 4 centres: 85% of demand, cars on the road rising 7.3 a minute;
+crown roundabouts, 60 m blocks, ×1.5, 4 centres: 82% of demand, cars on
+the road rising 21.5 a minute; gap rings, 60 m blocks, ×1.5, 4 centres:
+84% of demand, cars on the road rising 16.3 a minute).</caption>
 <colgroup>
 <col style="width: 20%" />
 <col style="width: 20%" />
@@ -727,74 +748,73 @@ rising 3.0 a minute).</caption>
 <tbody>
 <tr class="odd">
 <td>six-way, lights</td>
-<td>steady, 159 s</td>
-<td>steady, 165 s</td>
-<td>locking†: 4,320 done</td>
-<td>steady, 213 s</td>
+<td>steady, 136 s</td>
+<td>steady, 150 s</td>
+<td>steady, 169 s</td>
+<td>steady, 173 s</td>
 </tr>
 <tr class="even">
 <td>woodpile, lights</td>
-<td>steady, 150 s</td>
-<td>steady, 166 s</td>
-<td>steady, 189 s</td>
-<td>steady, 194 s</td>
+<td>steady, 148 s</td>
+<td>steady, 154 s</td>
+<td>steady, 155 s</td>
+<td>steady, 165 s</td>
 </tr>
 <tr class="odd">
 <td>crown roundabouts</td>
-<td>locking: 3,825 done</td>
-<td>locking: 3,195 done</td>
-<td>steady, 124 s</td>
-<td>steady, 146 s</td>
+<td>steady, 162 s</td>
+<td>locking: 5,550 done</td>
+<td>steady, 101 s</td>
+<td>steady, 116 s</td>
 </tr>
 <tr class="even">
 <td>gap rings</td>
-<td>steady, 150 s</td>
-<td>locking: 5,130 done</td>
-<td>steady, 126 s</td>
-<td>steady, 139 s</td>
+<td>steady, 165 s</td>
+<td>locking: 5,340 done</td>
+<td>steady, 104 s</td>
+<td>steady, 113 s</td>
 </tr>
 <tr class="odd">
 <td>six-way, lights, 4 centres</td>
-<td>steady, 164 s</td>
-<td>steady, 160 s</td>
-<td>locking†: 4,335 done</td>
-<td>steady, 204 s</td>
+<td>steady, 144 s</td>
+<td>steady, 148 s</td>
+<td>steady, 156 s</td>
+<td>steady, 173 s</td>
 </tr>
 <tr class="even">
 <td>woodpile, lights, 4 centres</td>
-<td>steady, 151 s</td>
-<td>steady, 159 s</td>
-<td>steady, 190 s</td>
-<td>steady, 196 s</td>
+<td>steady, 140 s</td>
+<td>steady, 157 s</td>
+<td>steady, 154 s</td>
+<td>steady, 162 s</td>
 </tr>
 <tr class="odd">
 <td>crown roundabouts, 4 centres</td>
-<td>steady, 144 s</td>
-<td>locking: 3,330 done</td>
-<td>steady, 127 s</td>
-<td>steady, 136 s</td>
+<td>locking†: 4,140 done</td>
+<td>locking†: 5,955 done</td>
+<td>steady, 100 s</td>
+<td>steady, 113 s</td>
 </tr>
 <tr class="even">
 <td>gap rings, 4 centres</td>
-<td>steady, 140 s</td>
-<td>locking: 5,340 done</td>
-<td>steady, 129 s</td>
-<td>steady, 136 s</td>
+<td>steady, 146 s</td>
+<td>locking†: 6,120 done</td>
+<td>steady, 95 s</td>
+<td>steady, 108 s</td>
 </tr>
 </tbody>
 </table>
 <p>With the same demand and the same junctions, longer streets turn the
-rings from the designs that lock into the fastest: with 60 m blocks the
-crown locks at the peak and both ring designs at one and a half times
-it; with 120 m blocks both are steady at both loads and about a third
-quicker than lights (33%). The six-way grid with 120 m blocks fails the
-steady test at the peak and passes it at one and a half times the peak:
-a borderline call (†). A static assignment can be trusted only where
-queues are short against the streets that hold them; it lets a link
-carry flow up to its capacity and never lets a queue block the junction
-behind <span class="citation" data-cites="daganzo2007">(<a
-href="#ref-daganzo2007" role="doc-biblioref">Daganzo
-2007</a>)</span>.</p>
+rings from the designs that lock into the fastest: with 60 m blocks both
+ring designs just hold the peak with one centre, slower than either lit
+design, and lock at one and a half times it (with four centres the crown
+fails at the peak too, a borderline call); with 120 m blocks both are
+steady at both loads, one centre or four, and about a third quicker than
+lights (33%). A static assignment can be trusted only where queues are
+short against the streets that hold them; it lets a link carry flow up
+to its capacity and never lets a queue block the junction behind <span
+class="citation" data-cites="daganzo2007">(<a href="#ref-daganzo2007"
+role="doc-biblioref">Daganzo 2007</a>)</span>.</p>
 <h2 id="sec-6">6 · Patterns on one road budget</h2>
 <p>A city need not be a grid. We build three other patterns as networks
 of straight streets between junction centres (each is in <a
@@ -1062,8 +1082,8 @@ highway).</caption>
 </tbody>
 </table>
 <p>On the same road, a sparse highway lets the diamond lattice with
-rings hold the peak at 114–125 s, about two thirds of the grid’s 179–187
-s (67% and 64%, one centre and four). Part of the gain is storage again:
+rings hold the peak at 114–125 s, about two thirds of the grid’s 168–176
+s (71% and 68%, one centre and four). Part of the gain is storage again:
 less road on the ground lays the pattern out larger, with longer
 streets. The denser highway takes a third of the budget and splits twice
 as many streets; Voronoi still locks at its gyratories. This is the
@@ -1436,6 +1456,281 @@ bought by bridging junctions or by retrofitting the worst of them. A
 highway one slice up, whose ramps only merge, can. Next: capacity as a
 throughput curve, grown cities with many histories, a static model that
 knows storage, and a larger city.</p>
+<h2 id="app-a">Appendix A · A published result recreated</h2>
+<p>Before trusting the engine on cities nobody has built, we held it to
+a published result in the one setting where the theory is exact: Daganzo
+and Geroliminis’s macroscopic fundamental diagram of a street with
+fixed-time signals <span class="citation" data-cites="daganzo2008">(<a
+href="#ref-daganzo2008" role="doc-biblioref">Daganzo and Geroliminis
+2008</a>)</span>. The test was registered before it was run
+(<code>PREREG-MFD.md</code>, with its criteria), and its first run
+failed for two reasons found in the engine. A car let through a junction
+once the last car on its exit lane was a few metres in could be set down
+closer behind that car than the standing gap, so queues discharged in a
+crush; and lane choice sent through traffic to one lane, the busier lane
+of a pair holding 82% of its cars. Both were fixed, by the planned
+crossing and MOBIL’s incentive of section <a href="#sec-3">3</a>, and
+every run in this paper was made again on the fixed engine. This
+appendix is the registered test on that engine.</p>
+<p><strong>The test.</strong> One street of the cube city, bent into a
+regular 48-gon so that it closes, junctions 72 m apart, with one lane,
+cars going round one way and never parking. Every junction has the
+city’s two-phase lights, all turning green together: 18 s of green and 4
+s lost for the street, the same for the empty cross phase, a cycle of 44
+s. Fifteen densities from 0.005 to 0.14 cars a metre, ten minutes to
+settle, twenty measured; flow is crossings per junction per second. The
+same ring without lights is the control. The theory’s parameters come
+from the paper’s own recipe, not fitted to the test: free speed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>f</mi></msub><annotation encoding="application/x-tex">u_f</annotation></semantics></math>
+=
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mn>0</mn></msub><annotation encoding="application/x-tex">v_0</annotation></semantics></math>,
+jam density κ = 1/(L +
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mn>0</mn></msub><annotation encoding="application/x-tex">s_0</annotation></semantics></math>)
+= 0.1538 cars/m, capacity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>m</mi></msub><annotation encoding="application/x-tex">q_m</annotation></semantics></math>
+= IDM’s peak flow, 0.4841 cars/s, backward wave speed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><msub><mi>u</mi><mi>f</mi></msub><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>κ</mi><msub><mi>u</mi><mi>f</mi></msub><mi>/</mi><msub><mi>q</mi><mi>m</mi></msub><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w = u_f/(κu_f/q_m − 1)</annotation></semantics></math>
+= 4.07 m/s, and the effective green
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><msub><mi>q</mi><mi>B</mi></msub><mi>C</mi><mi>/</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">G = q_B C/s</annotation></semantics></math>
+= 18.0 s from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>B</mi></msub><annotation encoding="application/x-tex">q_B</annotation></semantics></math>,
+the discharge rate measured on the same ring with one light only. With
+one light the ring carried 0.1687, 0.1968, 0.1991, 0.1770 cars/s at k =
+0.02, 0.05, 0.08, 0.11; the queue never cleared at the middle two, whose
+mean is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>B</mi></msub><annotation encoding="application/x-tex">q_B</annotation></semantics></math>
+= 0.1980.</p>
+<p>The theory is T, the lower envelope of the paper’s practical cuts
+(observers standing at a light, moving forward at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>f</mi></msub><annotation encoding="application/x-tex">u_f</annotation></semantics></math>
+and backward at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>,
+stopping at reds), an upper bound on the exact diagram Q of the
+kinematic-wave model. The cell transmission model <span class="citation"
+data-cites="daganzo1994">(<a href="#ref-daganzo1994"
+role="doc-biblioref">Daganzo 1994</a>)</span>, run on the ring as an
+independent check, sits above T and comes down toward it as its step
+shrinks: at k = 0.07, +5.0% above T with a step of 0.1 s and +2.3% at
+0.025 s, first-order diffusion of the queues’ back edges. Beside T we
+give, after the fact, the kinematic-wave Q with IDM’s own equilibrium
+curve in place of the triangle (the cell transmission model at 0.025
+s).</p>
+<table>
+<caption><strong>Table A1.</strong> The ring with lights against the
+theory, and without lights against IDM’s equilibrium flow at the same
+spacing. Flows in cars per second past a junction. {#tbl-a1}</caption>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>k (cars/m)</th>
+<th>ring, lights</th>
+<th>T (cuts)</th>
+<th>ring/T − 1</th>
+<th>Q, IDM’s curve</th>
+<th>ring/Q − 1</th>
+<th>ring, no lights</th>
+<th>against IDM</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.005</td>
+<td>0.0247</td>
+<td>0.0322</td>
+<td>−23%</td>
+<td>0.0322</td>
+<td>−23%</td>
+<td>0.0681</td>
+<td>−0.2%</td>
+</tr>
+<tr class="even">
+<td>0.010</td>
+<td>0.0507</td>
+<td>0.0663</td>
+<td>−23%</td>
+<td>0.0607</td>
+<td>−16%</td>
+<td>0.1402</td>
+<td>+0.6%</td>
+</tr>
+<tr class="odd">
+<td>0.020</td>
+<td>0.0897</td>
+<td>0.1250</td>
+<td>−28%</td>
+<td>0.1090</td>
+<td>−18%</td>
+<td>0.2659</td>
+<td>−0.1%</td>
+</tr>
+<tr class="even">
+<td>0.030</td>
+<td>0.1231</td>
+<td>0.1748</td>
+<td>−30%</td>
+<td>0.1550</td>
+<td>−21%</td>
+<td>0.3800</td>
+<td>+1.2%</td>
+</tr>
+<tr class="odd">
+<td>0.040</td>
+<td>0.1553</td>
+<td>0.1896</td>
+<td>−18%</td>
+<td>0.1851</td>
+<td>−16%</td>
+<td>0.4483</td>
+<td>−0.3%</td>
+</tr>
+<tr class="even">
+<td>0.050</td>
+<td>0.1615</td>
+<td>0.1730</td>
+<td>−6.7%</td>
+<td>0.1980</td>
+<td>−18%</td>
+<td>0.4866</td>
+<td>+0.8%</td>
+</tr>
+<tr class="odd">
+<td>0.060</td>
+<td>0.1617</td>
+<td>0.1569</td>
+<td>+3.0%</td>
+<td>0.1979</td>
+<td>−18%</td>
+<td>0.4805</td>
+<td>+1.0%</td>
+</tr>
+<tr class="even">
+<td>0.070</td>
+<td>0.1616</td>
+<td>0.1404</td>
+<td>+15%</td>
+<td>0.1813</td>
+<td>−11%</td>
+<td>0.4493</td>
+<td>+1.7%</td>
+</tr>
+<tr class="odd">
+<td>0.080</td>
+<td>0.1610</td>
+<td>0.1243</td>
+<td>+30%</td>
+<td>0.1652</td>
+<td>−2.5%</td>
+<td>0.4046</td>
+<td>+2.1%</td>
+</tr>
+<tr class="even">
+<td>0.090</td>
+<td>0.1504</td>
+<td>0.1077</td>
+<td>+40%</td>
+<td>0.1486</td>
+<td>+1.2%</td>
+<td>0.3515</td>
+<td>+2.0%</td>
+</tr>
+<tr class="odd">
+<td>0.100</td>
+<td>0.1338</td>
+<td>0.0911</td>
+<td>+47%</td>
+<td>0.1321</td>
+<td>+1.3%</td>
+<td>0.2958</td>
+<td>+1.8%</td>
+</tr>
+<tr class="even">
+<td>0.110</td>
+<td>0.1172</td>
+<td>0.0750</td>
+<td>+56%</td>
+<td>0.1160</td>
+<td>+1.0%</td>
+<td>0.2413</td>
+<td>+1.6%</td>
+</tr>
+<tr class="odd">
+<td>0.120</td>
+<td>0.1007</td>
+<td>0.0585</td>
+<td>+72%</td>
+<td>0.0994</td>
+<td>+1.3%</td>
+<td>0.1850</td>
+<td>+1.2%</td>
+</tr>
+<tr class="even">
+<td>0.130</td>
+<td>0.0844</td>
+<td>0.0424</td>
+<td>+99%</td>
+<td>0.0779</td>
+<td>+8.4%</td>
+<td>0.1306</td>
+<td>+0.8%</td>
+</tr>
+<tr class="odd">
+<td>0.140</td>
+<td>0.0489</td>
+<td>0.0258</td>
+<td>+90%</td>
+<td>0.0452</td>
+<td>+8.3%</td>
+<td>0.0750</td>
+<td>+0.3%</td>
+</tr>
+</tbody>
+</table>
+<figure id="fig-a1">
+<img src="../figures/a1.svg" style="width:100.0%"
+alt="Figure A1. The ring test. (a) With lights: the ring (dots), the theory with the triangular diagram (T, dashed) and the kinematic-wave diagram with IDM’s own curve (solid). (b) Without lights: the ring against IDM’s equilibrium flow." />
+<figcaption aria-hidden="true"><strong>Figure A1.</strong> The ring
+test. (a) With lights: the ring (dots), the theory with the triangular
+diagram (T, dashed) and the kinematic-wave diagram with IDM’s own curve
+(solid). (b) Without lights: the ring against IDM’s equilibrium
+flow.</figcaption>
+</figure>
+<p><strong>The registered criteria.</strong> The control passes: without
+lights, the ring carries IDM’s equilibrium flow to within +2.1% at every
+density, so junctions alone neither take flow away nor add it. The other
+two fail. The ring’s capacity is 0.1617 cars/s against the theory’s
+0.1977 (−18%; the criterion was ±10%), and the root-mean-square misfit
+over the 13 densities where the theory carries at least a fifth of its
+capacity is 44.5% (the criterion was 15%). Not one car in the 34 runs
+was set down closer than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mn>0</mn></msub><annotation encoding="application/x-tex">s_0</annotation></semantics></math>.</p>
+<p><strong>Why.</strong> On the free side the ring carries −18% to −30%
+less than the theory, because the theory’s cars accelerate instantly.
+With every light turning green together, a theory car leaving a light
+passes 4 lights a cycle, 6.55 m/s. An IDM car from a standstill reaches
+the next lights at 10.2, 15.6, 20.8 s, the last after the 18 s green: 3
+lights a cycle, 4.91 m/s. The ring’s lone cars average 5.02 m/s. A 72 m
+block is short against the distance a car needs to reach full speed (IDM
+takes 148 m to reach 99% of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mn>0</mn></msub><annotation encoding="application/x-tex">v_0</annotation></semantics></math>);
+Daganzo and Geroliminis’s streets had blocks of 123 and 154 m. On the
+congested side the triangle is the wrong curve: IDM’s equilibrium flow
+falls more slowly toward the jam than the triangle’s branch. With IDM’s
+curve in the kinematic-wave model, the ring is within −2.5% to +1.3% of
+it from k = 0.08 to 0.12, and the RMS misfit over the whole sweep is
+12.8%. The engine reproduces the kinematic-wave theory where the theory
+and the car model agree, and departs from it where the theory idealises
+the car. For this paper’s cities, with 72 m from junction to junction on
+the grid, that means the theory’s free-flow speeds would overstate what
+any car-following model can reach between junctions.</p>
 <h2 id="widgets">Widgets</h2>
 <p>Every model here runs in a browser at <a
 href="https://ana.mino.mobi">ana.mino.mobi</a>:</p>
@@ -1478,11 +1773,17 @@ computed from, with the table as the tool printed it beside it.
 <code>provenance.json</code> lists every data file with its SHA-256.
 <code>build.mjs</code> fills this paper’s numbers from the data, and
 <code>test/paper.selftest.mjs</code> holds each claim the text makes
-about a result to that result (43 checks), so a claim that stops holding
+about a result to that result (50 checks), so a claim that stops holding
 fails a test before it reaches a reader. The retrofit runs of section <a
 href="#sec-8-2">8.2</a>, <code>retrofit.json</code> and
-<code>accel.json</code>, were made before runs recorded their
-commit.</p>
+<code>accel.json</code>, were made before runs recorded their commit.
+Appendix <a href="#app-a">A</a>’s ring is
+<code>data/runs/mfdring.json</code>
+(<code>ana/dice/tools/mfdring.mjs</code>); its theory is
+<code>data/mfd-theory.json</code>, which <code>mfdtheory.mjs</code>
+computes from that run with <code>ana/dice/js/mfd.js</code> (checked
+against the paper’s Table 1 by
+<code>ana/dice/test/mfd.selftest.mjs</code>).</p>
 <h2 id="contributions">Author contributions</h2>
 <p>Claude (Anthropic) wrote the code, ran the experiments, analysed them
 and drafted the text. minor mobius (pseudonym) directed the work, posed
@@ -1549,10 +1850,17 @@ Cowan, Richard J. 1975. <span>“Useful Headway Models.”</span>
 <em>Transportation Research</em> 9 (6): 371–75. <a
 href="https://doi.org/10.1016/0041-1647(75)90008-8">https://doi.org/10.1016/0041-1647(75)90008-8</a>.
 </div>
+<div id="ref-daganzo1994" class="csl-entry" role="listitem">
+Daganzo, Carlos F. 1994. <span>“The Cell Transmission Model: A Dynamic
+Representation of Highway Traffic Consistent with the Hydrodynamic
+Theory.”</span> <em>Transportation Research Part B: Methodological</em>
+28 (4): 269–87. <a
+href="https://doi.org/10.1016/0191-2615(94)90002-7">https://doi.org/10.1016/0191-2615(94)90002-7</a>.
+</div>
 <div id="ref-daganzo1995" class="csl-entry" role="listitem">
-Daganzo, Carlos F. 1995. <span>“The Cell Transmission Model, Part II:
-Network Traffic.”</span> <em>Transportation Research Part B:
-Methodological</em> 29 (2): 79–93. <a
+———. 1995. <span>“The Cell Transmission Model, Part II: Network
+Traffic.”</span> <em>Transportation Research Part B: Methodological</em>
+29 (2): 79–93. <a
 href="https://doi.org/10.1016/0191-2615(94)00022-r">https://doi.org/10.1016/0191-2615(94)00022-r</a>.
 </div>
 <div id="ref-daganzo1998" class="csl-entry" role="listitem">

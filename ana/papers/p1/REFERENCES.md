@@ -30,6 +30,7 @@ Output: `references.json` (42 CSL items, pandoc citeproc format; non-CSL field `
 | hinton1904 | Author as printed: "C. Howard Hinton". The 1904 first edition (April) is on archive.org. Project Gutenberg #67153 is the 1906 2nd edition. |
 | sunil2015 | Authors confirmed from the paper and two repositories: **Sunil, Hoekstra, Ellerbroek, Bussink, Nieuwenhuisen, Vidosavljevic, Kern**. Venue as printed on the paper: "Eleventh USA/Europe Air Traffic Management Research and Development Seminar (ATM2015)", Lisbon, 23–26 June 2015. Seminar papers have no DOI or page numbers. URL is the TU Delft handle. |
 | siegloch1973 | Series corrected to **Forschungsberichte Straßenbau und Straßenverkehrstechnik, Heft 154, Bonn 1973**, as cited in a 1991 Springer chapter (Schnabel, doi 10.1007/978-3-642-84537-6_3). See unverified below. |
+| daganzo1994 | Added 2026-12-14 for Appendix A's cell transmission model: title, journal, volume 28(4), pages 269–287 and August 1994 as Crossref gives them for DOI 10.1016/0191-2615(94)90002-7. |
 | dresner2008, cowan1975, wardrop1952, wilson1967, daganzo2008, geroliminis2008, giacomin2015, lloyd1982, ho1994, duranton2011, kesting2007 | All match what you gave, per Crossref. Wardrop's Crossref title is in capitals with a "ROAD PAPER." prefix. I normalised it to "Some theoretical aspects of road traffic research". |
 
 ## Unverified

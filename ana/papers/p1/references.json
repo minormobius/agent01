@@ -1120,6 +1120,33 @@
   "status": "index"
  },
  {
+  "id": "daganzo1994",
+  "type": "article-journal",
+  "title": "The cell transmission model: A dynamic representation of highway traffic consistent with the hydrodynamic theory",
+  "author": [
+   {
+    "family": "Daganzo",
+    "given": "Carlos F."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1994,
+     8
+    ]
+   ]
+  },
+  "container-title": "Transportation Research Part B: Methodological",
+  "volume": "28",
+  "issue": "4",
+  "page": "269–287",
+  "publisher": "Elsevier BV",
+  "DOI": "10.1016/0191-2615(94)90002-7",
+  "URL": "https://doi.org/10.1016/0191-2615(94)90002-7",
+  "status": "index"
+ },
+ {
   "id": "daganzo1995",
   "type": "article-journal",
   "title": "The cell transmission model, part II: Network traffic",
