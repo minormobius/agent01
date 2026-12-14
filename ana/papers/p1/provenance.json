@@ -161,6 +161,18 @@
    "records": 24
   },
   {
+   "file": "data/runs/mfdring.json",
+   "bytes": 6609,
+   "sha256": "79f01619fc383c2041c80fbd1e6dcda3f566c189384106a91bff2e07d003ddc6",
+   "madeBy": "ACCEL=1 node ana/dice/tools/mfdring.mjs 4 600 1200",
+   "commit": "fcea4ea5a31d783c2499a15f690da7c89f9bd1e6",
+   "dirty": false,
+   "node": "v22.23.5",
+   "started": "2026-12-14T18:19:30.993Z",
+   "finished": "2026-12-14T18:22:22.846Z",
+   "records": 34
+  },
+  {
    "file": "data/runs/microland-a0.json",
    "bytes": 5122,
    "sha256": "c2a4359fab822fe39ee8cedabe8fea5ca8871086b93c6f11c0a5aa664664cab0",

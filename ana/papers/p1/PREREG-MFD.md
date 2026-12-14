@@ -111,3 +111,61 @@ Theory parameters: uf 13.9, κ 0.1538, qm 0.4841, w 4.07 m/s, l 72, C 44, δ 0.
 - *So:* the engine's free-flow and signal behaviour reproduce the paper to a few per cent, and its congested
   behaviour does not, in either crossing rule, for a reason found in the code. Every result of the paper that depends
   on queues (storage, locking, capacity near the threshold) is affected to an extent not yet measured.
+
+## Addendum 2, 2026-12-14: the test on the fixed engine
+
+The two faults above were fixed (commit fcea4ea5; `ana/dice/README.md`, *Roundabouts*, and the commit message say
+how): MOBIL's incentive; a car is never set down closer than s0 (and each time it would be is counted); and the
+crossing is planned by IDM behind the car ahead, booked by that plan and then driven by IDM, a car waiting short of
+any zone a car booked earlier has not left. The registered test was then run again unchanged, as a recorded run
+(`data/runs/mfdring.json`, `ana/dice/tools/mfdring.mjs`, clean tree at fcea4ea5; 10 min warm, 20 min measured).
+Not one car was squeezed in any of the 34 runs.
+
+**Calibration.** One light: 0.1687, 0.1968, 0.1991, 0.1770 veh/s at k = 0.02, 0.05, 0.08, 0.11. The queue never
+clears at 0.05 and 0.08 (at 0.02 it does; at 0.11 it reaches back round the ring), so qB = 0.1980 (their mean) and
+G = qB·C/s = 18.0 s, the nominal green (the old engine's 14.5 s was its throttled discharge). Other parameters as
+before: uf 13.9, κ 0.1538, qm = s = 0.4841, w 4.07 m/s, l 72, C 44, δ 0.
+
+| k (veh/m) | ring, lit | Q (CTM, triangle) | ring/Q − 1 | Q with IDM's curve (post hoc) | ring/Q − 1 | ring, unlit / IDM eq − 1 |
+|---|---|---|---|---|---|---|
+| 0.005 | 0.0247 | 0.0322 | −23% | 0.0322 | −23% | −0.2% |
+| 0.010 | 0.0507 | 0.0663 | −23% | 0.0604 | −16% | +0.6% |
+| 0.020 | 0.0897 | 0.1233 | −27% | 0.1087 | −18% | −0.1% |
+| 0.030 | 0.1231 | 0.1730 | −29% | 0.1545 | −20% | +1.2% |
+| 0.040 | 0.1553 | 0.1926 | −19% | 0.1844 | −16% | −0.3% |
+| 0.050 | 0.1615 | 0.1792 | −10% | 0.1969 | −18% | +0.8% |
+| 0.060 | 0.1617 | 0.1638 | −1% | 0.1969 | −18% | +1.0% |
+| 0.070 | 0.1616 | 0.1474 | +10% | 0.1816 | −11% | +1.7% |
+| 0.080 | 0.1610 | 0.1313 | +23% | 0.1655 | −3% | +2.1% |
+| 0.090 | 0.1504 | 0.1147 | +31% | 0.1489 | +1% | +2.0% |
+| 0.100 | 0.1338 | 0.0981 | +36% | 0.1323 | +1% | +1.8% |
+| 0.110 | 0.1172 | 0.0820 | +43% | 0.1162 | +1% | +1.6% |
+| 0.120 | 0.1007 | 0.0654 | +54% | 0.0989 | +2% | +1.2% |
+| 0.130 | 0.0844 | 0.0489 | +73% | 0.0754 | +12% | +0.8% |
+| 0.140 | 0.0489 | 0.0305 | +60% | 0.0448 | +9% | +0.3% |
+
+1. **Capacity: fails.** Ring 0.1617 against Q's 0.1926 (−16.1%; tolerance ±10%).
+2. **Shape: fails.** RMS of (q − Q)/Q over the 13 densities with Q ≥ 0.2 max Q is 34.6% (tolerance 15%).
+3. **Control: passes.** Unlit, within 2.1% of IDM's equilibrium flow at every density (worst +2.1% at 0.08). Junctions
+   alone no longer take flow away or add it.
+
+**Diagnosis (after the results; explanatory, not a re-test).**
+
+- *The congested side is now the theory's, given IDM's curve.* With IDM's equilibrium curve in the CTM in place of
+  the triangle (as in the first addendum), the ring is within 3% of Q from k = 0.08 to 0.12, and +12% and +9% at
+  0.13 and 0.14 (RMS 12.9% over the 13 densities). In the old engine that side ran +18% to +86% over the same curve.
+  What remains of criterion 2's failure is the triangle's congested branch, which IDM's curve does not follow.
+- *The free side and the capacity fall short because the theory's cars accelerate instantly.* With every light
+  turning green together (δ = 0), the theory's lone car passes four lights a cycle (at 0, 5.2, 10.4 and 15.5 s, the
+  fifth at 20.7 s after the 18 s green), 288 m in 44 s, 6.55 m/s. An IDM car from a standstill (a = 1.5 m/s², tapering as
+  it nears v0) reaches the next lights at 10.2 and 15.6 s and the fourth at 20.8 s, after the green: three lights a
+  cycle, 216 m in 44 s, 4.91 m/s. The ring's lone cars average
+  5.04 m/s (q/k at k = 0.005). The old engine's lone cars were as slow (4.9 m/s); its free side matched only because
+  its throttled discharge made G 14.5 s, which also leaves the theory's car three lights a cycle. Blocks of 72 m are
+  short against the distance a car needs to reach full speed (64 m even at a constant 1.5 m/s²; IDM takes 148 m to
+  reach 99% of v0); Daganzo and Geroliminis's streets had blocks of 123
+  and 154 m. A run with a = 6 m/s² (IDM's equilibrium curve does not depend on a) is not a clean test of this,
+  because the recipe's G then comes out above the green (qB 0.259 against s = qm gives 23.6 s); it is not used.
+- *So:* the engine now reproduces the kinematic-wave theory where the theory and the car model agree (the unlit
+  control; the congested branch given IDM's curve), and departs from it where the theory idealises the car (instant
+  acceleration on short blocks). Criteria 1 and 2 are reported as failed, with this reason.
