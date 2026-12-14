@@ -190,10 +190,15 @@ already booked onto that arc. Crossings on a roundabout city accelerate (`net.ac
 the box). Its zones are booked by that plan, and it then drives by IDM, behind the car ahead on its lane, the car ahead
 bound for its lane out and the car ahead from its lane in, and short of any zone that a car booked there earlier has
 not yet left (`orderAhead`: every wait runs back in booked time, so none goes round in a circle; a late car keeps its
-zones, an early one waits its turn). Checked on a ring of 48 junctions with no lights against IDM's equilibrium flow
+zones, an early one waits its turn). A car whose plan cannot clear is *held*. At a give-way, a lane whose front car
+stands held at its line counts as waiting, not coming (it was counted as about to arrive, so every entry behind it
+stayed shut and ring cities locked from their exits back); the space is still kept by the zones. And when the cars on
+the lane out are waiting, link by link, on the car itself (`waitCycle`: a small roundabout with a car standing at every
+line), the queue ahead is planned pulling away, as drivers on a full ring move together. Checked on a ring of 48 junctions with no lights against IDM's equilibrium flow
 (within 2% from k = 0.04 to 0.12 veh/m) and in a busy cube city (no two cars in a junction within 2.4 m).
 History: first a free pull-away was booked and the room to leave projected separately; in a queue the car was set
-down 0.5 m from the one ahead (`PREREG-MFD.md` in the paper). Roundabouts also fix the one-way
+down 0.5 m from the one ahead (`PREREG-MFD.md` in the paper); once the exit was clamped at s0, ring cities on the
+patterns locked within minutes in the two ways above, fixed by the held rule and `waitCycle`. Roundabouts also fix the one-way
 problem: every roundabout city is connected, one-way streets included, because a ring is a way round.
 
 **Checked as in the field** (selftest 10). On a single-lane ring, with a random circulating stream fed in (shifted

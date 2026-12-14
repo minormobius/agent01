@@ -209,7 +209,9 @@ One static site: no build, no worker script, no bindings (worker `ana`, assets o
   (`kind` 'crown' or 'gap'; gap through axes only inside the city), `singleRoundabout` (the bench). Mouth nodes carry
   `yields` and entries take gaps (`GAP`: a window of tc in all round the car, `after` of it behind); ring networks
   set `accelerate` (the crossing planned by IDM behind the car ahead, `crossPlan`; booked by that plan; then driven by
-  IDM, short of any zone a car booked earlier has not left, `orderAhead`; checked against IDM's equilibrium on a
+  IDM, short of any zone a car booked earlier has not left, `orderAhead`; a car whose plan cannot clear is `held`, a held
+  front car's lane counts as waiting, not coming, at a give-way, and a cycle of cars each waiting on the next (`waitCycle`)
+  plans the queue ahead pulling away, as on a full roundabout; checked against IDM's equilibrium on a
   48-junction ring, `js/ring.js`). **The ring test** (`js/ring.js`, `js/mfd.js`, `tools/mfdring.mjs`; registered in
   `papers/p1/PREREG-MFD.md`): a one-lane ring of 48 junctions against Daganzo & Geroliminis's MFD (variational cuts,
   and the exact Q by the cell transmission model on a ring whose offsets close, `ringBlocks`). The selftest measures
@@ -248,7 +250,8 @@ One static site: no build, no worker script, no bindings (worker `ana`, assets o
 - **PAPERS at `/papers/p1/draft/paper`**: paper 1, *Streets as tubes*, DICE's results as an article (linked from the
   landing's Papers card). `text/paper.md` holds `{{tokens}}`; `build.mjs` fills them from `data/` (each table's raw
   run in `data/runs/`, the model constants in `recorded.json`) into `draft/paper.md` and draws `figures/2.svg`
-  (`--check` to verify); `page.mjs` renders `draft/paper.html` (pandoc + citeproc on `references.json`; entries whose
+  and `figures/a1.svg` (`--check` to verify); Appendix A's theory is `data/mfd-theory.json`, made by `mfdtheory.mjs`
+  (minutes; rerun it after `mfdring` changes, or build.mjs refuses the stale file); `page.mjs` renders `draft/paper.html` (pandoc + citeproc on `references.json`; entries whose
   status is not read/index are flagged); `pdf.cjs` prints `draft/paper.pdf` and `og.png`. How each reference was
   checked: `REFERENCES.md`. Figure 2 is a DICE capture. Change a number in the data, never in the draft.
   **Runs and the ledger**: every table is made from a raw run in `data/runs/<name>.json` (`rerun.mjs [name…|--list]`

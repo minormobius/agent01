@@ -499,6 +499,7 @@ function accel(C, car, lane, lead) {
 function replan(C, car) { const nd = C.trips ? C.trips.slotFor(C, car) : pickSlot(C, -1); if (nd) { const d = car.dest, sl = C.links[d.link].slots[d.slot[0]]; if (sl.spots[d.slot[1]] === 'held') sl.spots[d.slot[1]] = null; car.dest = nd; car.path = null; } planNext(C, car); }
 
 function tryEnter(C, car, lane) {
+  car.held = false;   // set again below if its plan cannot clear: then it waits on the lane it is bound for
   if (!car.next) { replan(C, car); if (!car.next) return; }
   const L = C.links[lane.link], node = C.nodes[car.next.node], inCode = 2 * L.id + (lane.dir > 0 ? 1 : 0);
   const turn = isTurn(C, inCode, car.next.code), lim = Math.min(L.v0 || IDM.v0, C.links[car.next.link].v0 || IDM.v0);
@@ -544,6 +545,16 @@ function tryEnter(C, car, lane) {
  *  drives by IDM; if the car ahead slows, it runs late, and its zones are kept clear by `orderAhead`.
  *  History: first a free pull-away was booked and the room to leave checked separately; in a queue the car was set
  *  down 0.5 m from the one ahead (the ring test against Daganzo & Geroliminis, PREREG-MFD.md). */
+/** Is the car at the head of `lane` waiting, through a chain of cars each waiting on the lane it is bound for (its plan
+ *  could not clear, or it is booked and not yet gone), on `car` itself? Then none of them can go first. Without this a
+ *  small roundabout whose every stretch held a car standing at its line locked for good (Kelvin and diamond ring cities,
+ *  after the exit clamp). */
+function waitCycle(C, car, lane) {
+  const front = (ln) => ln.cars.reduce((m, o) => (!m || o.s > m.s ? o : m), null);
+  let x = front(lane);
+  for (let i = 0; i < 24 && x; i++) { if (x === car) return true; const nx = x.granted ? x.granted.out : x.held ? x.heldOut : null; if (nx == null) return false; x = front(C.lanes[nx]); }
+  return false;
+}
 function crossPlan(C, car, k, outLane, len, alone) {
   const Lo = C.links[outLane.link], end = len + IDM.L;
   // the car ahead, as where it will be t s from now: one on the lane out at its present speed (stopping at its line if it
@@ -551,7 +562,11 @@ function crossPlan(C, car, k, outLane, len, alone) {
   // and no further than its place in the lane's queue allows: the first car without a booking through its own junction
   // stops at its line, and each behind it a car length and s0 behind the one before (the lane stores so many)
   const ahead = [];
-  for (const o of outLane.cars) if (o !== car) { const vo = Math.max(0, o.v), x0 = len + o.s; ahead.push({ x0, o, f: (t) => x0 + vo * t }); }
+  // unless the cars on the lane out are waiting, link by link, on this one: then none can go first, and (as drivers on a
+  // full roundabout do) they move together, each pulling away at IDM's acceleration up to the lane's limit
+  const cyc = waitCycle(C, car, outLane), vmx = Lo.v0 || IDM.v0;
+  const pull = (x0, v) => (t) => { const t1 = Math.max(0, (vmx - v) / IDM.a); return t <= t1 ? x0 + v * t + (IDM.a * t * t) / 2 : x0 + v * t1 + (IDM.a * t1 * t1) / 2 + vmx * (t - t1); };
+  for (const o of outLane.cars) if (o !== car) { const vo = Math.max(0, o.v), x0 = len + o.s; ahead.push(cyc ? { x0, o, cyc, f: pull(x0, vo) } : { x0, o, f: (t) => x0 + vo * t }); }
   const coming = C.into && C.into.get(Lo.id);
   if (coming) for (const o of coming) { if (o === car || !o.granted || o.granted.out !== outLane.id) continue;
     const g = o.granted, x0 = len + (o.state === 'node' ? o.inNode.u - g.mv.len : -(C.links[g.from].len - o.s + g.mv.len)), vo = Math.max(0, o.v);
@@ -560,13 +575,13 @@ function crossPlan(C, car, k, outLane, len, alone) {
   ahead.sort((p, q) => q.x0 - p.x0);
   let lx = Infinity, at = null, cap = Infinity; const need = IDM.L + IDM.s0;
   for (const e of ahead) {
-    if (cap === Infinity && !(e.o.granted && e.o.state === 'drive' && C.lanes[e.o.lane] === outLane)) cap = len + Lo.len - 0.1; else if (cap !== Infinity) cap -= need;
+    if (cap === Infinity && !e.cyc && !(e.o.granted && e.o.state === 'drive' && C.lanes[e.o.lane] === outLane)) cap = len + Lo.len - 0.1; else if (cap !== Infinity) cap -= need;
     if (e.x0 > 0 && e.x0 < lx) { const c = cap, f = e.f; lx = e.x0; at = (t) => Math.min(f(t), c); }
   }
   const T = [0]; let t = 0, x = 0, v = Math.max(0, car.v);
   const h = 0.1;
   while (x < end) {
-    if (t > PLAN_T) { if (!alone) return null; break; }   // a car that can block no one may queue in the junction
+    if (t > PLAN_T) { if (!alone) { car.held = true; car.heldOut = outLane.id; return null; } break; }   // a car that can block no one may queue in the junction
     let a = v < k.vmax ? k.a : 0;
     if (at) { const ldr = at(t), vl = (at(t + h) - ldr) / h; a = Math.min(a, idm(v, Math.max(0.01, ldr - IDM.L - x), v - vl, k.vmax)); }
     const v1 = Math.max(0, Math.min(k.vmax, v + a * h)), x1 = x + (v + v1) / 2 * h;
@@ -623,10 +638,16 @@ function priorityArrivals(C, nd, pri) {
     const L = C.links[code >> 1], d = code & 1 ? 1 : -1;
     // the earliest each could arrive: pulling away at IDM's acceleration up to the street's limit
     const vmax = L.v0 || IDM.v0, soonest = (x, v) => crossTime({ v: Math.max(v, 0.5), a: IDM.a, vmax: Math.max(vmax, v) }, Math.max(0, x));
-    for (const ci in L.lanes) { const ln = L.lanes[ci]; if (ln.dir !== d) continue; for (const car of ln.cars) out.push(C.t + soonest(L.len - car.s, car.v)); }
+    // a lane whose front car stands at its line, held because the lane it is bound for is full, sends no one until that
+    // car goes (and is counted again once it is booked): it is waiting, not coming. Counting it as about to arrive kept
+    // every entry behind it shut, and ring cities locked from the exits back (the space itself is kept by the zones)
+    const held = new Set();
+    for (const ci in L.lanes) { const ln = L.lanes[ci]; if (ln.dir !== d) continue; const fr = ln.cars.reduce((m, o) => (!m || o.s > m.s ? o : m), null);
+      if (fr && fr.held && !fr.granted && fr.v < 0.1) { held.add(ln.id); continue; }
+      for (const car of ln.cars) out.push(C.t + soonest(L.len - car.s, car.v)); }
     const coming = C.into && C.into.get(L.id); if (!coming) continue;
     for (const car of coming) {
-      const g = car.granted; if (!g || C.lanes[g.out].link !== L.id) continue;
+      const g = car.granted; if (!g || C.lanes[g.out].link !== L.id || held.has(g.out)) continue;
       const rest = car.state === 'node' ? g.mv.len - car.inNode.u : C.links[g.from].len - car.s + g.mv.len;
       out.push(C.t + soonest(rest + L.len, car.v));
     }
