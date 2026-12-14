@@ -1,0 +1,16 @@
+$ node four/atom/tools/mainseq.mjs net 1e-14 1.7 ladder 1
+1 M_Ch: L 1.721e+41 W, Tc 12.80 MK, Teff 35954 K, core t½ 0.0993 Gyr
+0.8 M_Ch: L 3.906e+40 W, R 1.683e+7 m, Tc 10.21 MK, Teff 26769 K, core t½ 0.306 Gyr
+0.63 M_Ch: stopped (stalled)
+1.25 M_Ch: L 7.003e+41 W, R 1.697e+7 m, Tc 16.10 MK, Teff 47449 K, core t½ 0.0298 Gyr
+1.6 M_Ch: L 2.986e+42 W, R 1.767e+7 m, Tc 20.01 MK, Teff 61883 K, core t½ 0.00831 Gyr
+2 M_Ch: L 1.046e+43 W, R 1.881e+7 m, Tc 23.61 MK, Teff 76607 K, core t½ 0.00343 Gyr
+2.5 M_Ch: L 3.532e+43 W, R 2.011e+7 m, Tc 27.71 MK, Teff 93865 K, core t½ 0.00188 Gyr
+3.2 M_Ch: L 1.326e+44 W, R 2.116e+7 m, Tc 33.76 MK, Teff 118601 K, core t½ 0.000850 Gyr
+4 M_Ch: L 4.235e+44 W, R 2.199e+7 m, Tc 40.74 MK, Teff 146194 K, core t½ 0.000262 Gyr
+5 M_Ch: L 1.292e+45 W, R 2.339e+7 m, Tc 47.85 MK, Teff 176111 K, core t½ 0.0000780 Gyr
+wrote net-1e-14-1.7-ladder-ff1.json
+(node:2373) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/runner/work/agent01/agent01/four/atom/js/mainseq.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/runner/work/agent01/agent01/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

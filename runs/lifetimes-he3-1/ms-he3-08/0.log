@@ -1,0 +1,3 @@
+$ node four/atom/tools/mainseq.mjs net 1e-14 1.5152 ladder 1
+
+[cut at the deadline, 330 min]

@@ -1,0 +1,23 @@
+$ node four/atom/tools/mainseq.mjs net 1e-23 1.55 ladder 1
+1 M_Ch: L 1.799e+47 W, Tc 7.72 MK, Teff 6653 K, core t½ 6.14e+4 Gyr
+0.8 M_Ch: L 4.122e+46 W, R 2.856e+10 m, Tc 6.05 MK, Teff 4949 K, core t½ never (not by 1e22 s)
+0.63 M_Ch: L 7.642e+45 W, R 2.859e+10 m, Tc 4.77 MK, Teff 3530 K, core t½ never (not by 1e22 s)
+0.5 M_Ch: L 1.406e+45 W, R 2.808e+10 m, Tc 3.85 MK, Teff 2544 K, core t½ never (not by 1e22 s)
+0.4 M_Ch: L 2.591e+44 W, R 2.734e+10 m, Tc 3.15 MK, Teff 1843 K, core t½ never (not by 1e22 s)
+0.32 M_Ch: L 4.552e+43 W, R 2.644e+10 m, Tc 2.60 MK, Teff 1328 K, core t½ never (not by 1e22 s)
+0.25 M_Ch: L 6.366e+42 W, R 2.527e+10 m, Tc 2.11 MK, Teff 921 K, core t½ never (not by 1e22 s)
+0.2 M_Ch: L 1.041e+42 W, R 2.405e+10 m, Tc 1.76 MK, Teff 660 K, core t½ never (not by 1e22 s)
+0.16 M_Ch: L 1.645e+41 W, R 2.263e+10 m, Tc 1.47 MK, Teff 474 K, core t½ never (not by 1e22 s)
+0.13 M_Ch: L 2.850e+40 W, R 2.042e+10 m, Tc 1.27 MK, Teff 355 K, core t½ never (not by 1e22 s)
+1.25 M_Ch: L 7.185e+47 W, R 2.884e+10 m, Tc 9.63 MK, Teff 8714 K, core t½ 1.79e+4 Gyr
+1.6 M_Ch: L 3.031e+48 W, R 3.021e+10 m, Tc 11.86 MK, Teff 11302 K, core t½ 4.31e+3 Gyr
+2 M_Ch: L 1.053e+49 W, R 3.266e+10 m, Tc 13.76 MK, Teff 13835 K, core t½ 1.68e+3 Gyr
+2.5 M_Ch: L 3.532e+49 W, R 3.552e+10 m, Tc 15.86 MK, Teff 16758 K, core t½ 825 Gyr
+3.2 M_Ch: L 1.303e+50 W, R 3.868e+10 m, Tc 18.69 MK, Teff 20673 K, core t½ 303 Gyr
+4 M_Ch: L 4.128e+50 W, R 4.164e+10 m, Tc 21.73 MK, Teff 24908 K, core t½ 136 Gyr
+5 M_Ch: L 1.272e+51 W, R 4.534e+10 m, Tc 24.95 MK, Teff 29643 K, core t½ 34.3 Gyr
+wrote net-1e-23-1.55-ladder-ff1.json
+(node:2648) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/runner/work/agent01/agent01/four/atom/js/mainseq.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/runner/work/agent01/agent01/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
