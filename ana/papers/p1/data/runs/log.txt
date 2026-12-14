@@ -37,3 +37,5 @@
 2026-12-14T03:04:42.886Z done capacity-k5 in 66.3 min
 2026-12-14T03:04:42.886Z start retrofit-a0: ACCEL=0 node dice/tools/retrofit.mjs 4 10 4 4
 2026-12-14T03:08:52.748Z done capacity-hi in 82.9 min
+2026-12-14T06:17:03.460Z done retrofit-a0 in 192.3 min
+2026-12-14T06:17:03.460Z start retrofit-a1: ACCEL=1 node dice/tools/retrofit.mjs 4 10 4 4

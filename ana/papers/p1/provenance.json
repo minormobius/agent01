@@ -209,6 +209,18 @@
    "records": 60
   },
   {
+   "file": "data/runs/retrofit-a0.json",
+   "bytes": 33620,
+   "sha256": "97b53a57c46701fffee2f79de09ad263660008d5d6a0e27e7ac0033a4dd95511",
+   "madeBy": "ACCEL=0 node ana/dice/tools/retrofit.mjs 4 10 4 4",
+   "commit": "18b4c52cec4f2af138d9070ad1f8bf078dda2b26",
+   "dirty": false,
+   "node": "v22.23.5",
+   "started": "2026-12-14T03:04:42.936Z",
+   "finished": "2026-12-14T06:17:03.455Z",
+   "records": 32
+  },
+  {
    "file": "data/runs/robust.json",
    "bytes": 152680,
    "sha256": "2956a65cf5eead59395094a21c6e0070d074fbc2ee1b43ccdb06f5a4d928c621",
