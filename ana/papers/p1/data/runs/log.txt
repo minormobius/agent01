@@ -40,3 +40,16 @@
 2026-12-14T06:17:03.460Z done retrofit-a0 in 192.3 min
 2026-12-14T06:17:03.460Z start retrofit-a1: ACCEL=1 node dice/tools/retrofit.mjs 4 10 4 4
 2026-12-14T16:14:19.000Z retrofit-a1 did not finish (its process was gone, the container having restarted); not rerun: the engine's crossing rule and lane choice are being fixed (PREREG-MFD.md addendum) and every run is to be redone
+2026-12-14T18:19:30.955Z start mfdring: ACCEL=1 node dice/tools/mfdring.mjs 4 600 1200
+2026-12-14T18:22:22.850Z done mfdring in 2.9 min
+2026-12-14T18:22:22.850Z start fourway: node dice/tools/fourway.mjs 3 6 9
+2026-12-14T18:33:25.554Z done fourway in 11.0 min
+2026-12-14T18:33:25.556Z start microland-a0: ACCEL=0 node dice/tools/microland.mjs 4 12 4
+2026-12-14T18:40:20.188Z done microland-a0 in 6.9 min
+2026-12-14T18:40:20.189Z start microland-a1: ACCEL=1 node dice/tools/microland.mjs 4 12 4
+2026-12-14T18:48:34.000Z done microland-a1 in 8.2 min
+2026-12-14T18:48:34.001Z start blocks60-a0: PER_BLOCK=1 LOADS=1,1.5 ACCEL=0 node dice/tools/microland.mjs 3 12 4 60
+2026-12-14T18:51:09.059Z done blocks60-a0 in 2.6 min
+2026-12-14T18:51:09.060Z start blocks60-a1: PER_BLOCK=1 LOADS=1,1.5 ACCEL=1 node dice/tools/microland.mjs 3 12 4 60
+2026-12-14T18:53:29.413Z done blocks60-a1 in 2.3 min
+2026-12-14T18:53:29.414Z start blocks120-a0: PER_BLOCK=1 LOADS=1,1.5 ACCEL=0 node dice/tools/microland.mjs 3 12 4 120

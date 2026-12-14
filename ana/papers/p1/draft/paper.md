@@ -239,16 +239,16 @@ all six streets and lets one axis (here east, black) cross with no light, while 
 
 | dice a side | six-way: wait at a light, trip | woodpile: wait, trip | woodpile trip against six-way (road) | pass-through: wait, trip | flat grid: wait, trip |
 | --- | --- | --- | --- | --- | --- |
-| 3 | 16.2 s, 161 s (320 m) | 7.6 s, 139 s (417 m) | −14% (6.9 km against 10.4) | 10.4 s, 182 s (453 m) | 6.4 s, 78 s (250 m) |
-| 6 | 16.8 s, 265 s (497 m) | 8.4 s, 205 s (588 m) | −22% (42.3 km against 63.5) | 8.2 s, 258 s (712 m) | 8.7 s, 117 s (348 m) |
-| 9 | 16.6 s, 363 s (651 m) | 8.8 s, 273 s (748 m) | −25% (129.6 km against 194.4) | 7.5 s, 329 s (926 m) | 9.4 s, 154 s (450 m) |
+| 3 | 16.5 s, 163 s (325 m) | 7.6 s, 141 s (420 m) | −14% (6.9 km against 10.4) | 10.7 s, 185 s (463 m) | 6.4 s, 78 s (250 m) |
+| 6 | 17.2 s, 265 s (499 m) | 8.4 s, 203 s (582 m) | −23% (42.3 km against 63.5) | 8.4 s, 260 s (732 m) | 8.7 s, 117 s (348 m) |
+| 9 | 16.9 s, 363 s (657 m) | 8.8 s, 271 s (745 m) | −25% (129.6 km against 194.4) | 7.5 s, 324 s (941 m) | 9.4 s, 154 s (450 m) |
 
 : **Table 1.** The six-way grid against the woodpile, signals, 3 seeds of 20 minutes each. The woodpile's wait at a
-light is about half the six-way's (47–53%), as Webster's uniform delay at low flow, r²/2c with red r and cycle
+light is about half the six-way's (46–52%), as Webster's uniform delay at low flow, r²/2c with red r and cycle
 c, predicts for two phases against three (7.7 s against 17.5 s; measured 7.6–8.8 s and
-16.2–16.8 s), and its trips are faster at every size despite driving
-91–97 m further, one to two blocks (a car changes direction by climbing or dropping a layer). The pass-through
-variant keeps every street and sends one axis straight through each junction; its trips run 42–43% further.
+16.5–17.2 s), and its trips are faster at every size despite driving
+83–95 m further, one to two blocks (a car changes direction by climbing or dropping a layer). The pass-through
+variant keeps every street and sends one axis straight through each junction; its trips run 42–46% further.
 The last column is our world's grid, the same size a side, with the same streets and lights (two phases).
 
 ### 4.2 Roundabouts through six mouths {#sec-4-2}
@@ -294,20 +294,20 @@ Over 120 sampled cities, the fast model ranks the gap rings first at a realistic
 
 | design | centres | ×0.5 (5,760 an hour) | ×1 (11,520 an hour) | ×1.5 (17,280 an hour) |
 | --- | --- | --- | --- | --- |
-| six-way, lights | 1 | steady, 176 s | steady, 187 s | steady, 210 s |
-| six-way, lights | 4 | steady, 171 s | steady, 179 s | steady, 200 s |
-| woodpile, lights | 1 | steady, 161 s | steady, 183 s | locking: 13,650 done |
-| woodpile, lights | 4 | steady, 151 s | steady, 171 s | steady, 204 s |
-| crown roundabouts | 1 | locking†: 5,055 done | locking: 5,970 done | locking: 3,825 done |
-| crown roundabouts | 4 | steady, 150 s | locking: 7,395 done | locking: 5,370 done |
-| gap rings | 1 | steady, 145 s | locking: 6,600 done | locking: 5,895 done |
-| gap rings | 4 | steady, 136 s | locking: 9,420 done | locking: 8,160 done |
+| six-way, lights | 1 | steady, 158 s | steady, 176 s | steady, 194 s |
+| six-way, lights | 4 | steady, 148 s | steady, 168 s | steady, 181 s |
+| woodpile, lights | 1 | steady, 140 s | steady, 170 s | locking: 14,250 done |
+| woodpile, lights | 4 | steady, 136 s | steady, 159 s | steady, 181 s |
+| crown roundabouts | 1 | locking†: 5,040 done | locking: 3,645 done | locking: 2,040 done |
+| crown roundabouts | 4 | steady, 152 s | locking: 5,010 done | locking: 2,475 done |
+| gap rings | 1 | steady, 149 s | locking: 5,565 done | locking: 2,865 done |
+| gap rings | 4 | steady, 137 s | locking: 6,045 done | locking: 2,940 done |
 
 : **Table 3.** The micro simulation with trips from land, four dice a side, at half, one and one and a half times the
 realistic peak. A locking city's entry is the trips completed an hour. With the grid engine's steady crossing for the
-lit designs (section 3), their trips are slower and 2 verdicts change (six-way, lights, 1 centre, ×1.5, locks instead; woodpile, lights, 4 centres, ×1.5, locks instead); none at the realistic
+lit designs (section 3), their trips are slower and 0 verdicts change (none); none at the realistic
 peak. † A borderline verdict: the delivered share within two standard errors of the test's 90% (a city completes only
-a few hundred trips in the four minutes measured) and cars on the road rising under 5% a minute (crown roundabouts, 1 centre, ×0.5: 88% of demand, cars on the road rising 14.3 a minute).
+a few hundred trips in the four minutes measured) and cars on the road rising under 5% a minute (crown roundabouts, 1 centre, ×0.5: 87% of demand, cars on the road rising 5.8 a minute).
 
 Both ring designs lock at the realistic peak, and both designs with lights keep up. The cause is storage. The rings
 take most of each 72 m pitch, leaving about 20 m of street between them. A lane holds one car per $s_0 + L$ =
@@ -326,17 +326,17 @@ The test is to lengthen the streets and hold everything else (table 4).
 
 | design | 60 m blocks, ×1 (4,860 an hour) | 60 m blocks, ×1.5 (7,290 an hour) | 120 m blocks, ×1 (4,860 an hour) | 120 m blocks, ×1.5 (7,290 an hour) |
 | --- | --- | --- | --- | --- |
-| six-way, lights | steady, 159 s | steady, 165 s | locking†: 4,320 done | steady, 213 s |
-| woodpile, lights | steady, 150 s | steady, 166 s | steady, 189 s | steady, 194 s |
-| crown roundabouts | locking: 3,825 done | locking: 3,195 done | steady, 124 s | steady, 146 s |
-| gap rings | steady, 150 s | locking: 5,130 done | steady, 126 s | steady, 139 s |
-| six-way, lights, 4 centres | steady, 164 s | steady, 160 s | locking†: 4,335 done | steady, 204 s |
-| woodpile, lights, 4 centres | steady, 151 s | steady, 159 s | steady, 190 s | steady, 196 s |
-| crown roundabouts, 4 centres | steady, 144 s | locking: 3,330 done | steady, 127 s | steady, 136 s |
-| gap rings, 4 centres | steady, 140 s | locking: 5,340 done | steady, 129 s | steady, 136 s |
+| six-way, lights | steady, 136 s | steady, 150 s | locking†: 4,320 done | steady, 213 s |
+| woodpile, lights | steady, 148 s | steady, 154 s | steady, 189 s | steady, 194 s |
+| crown roundabouts | locking: 2,520 done | locking: 2,205 done | steady, 124 s | steady, 146 s |
+| gap rings | locking†: 4,200 done | locking: 2,385 done | steady, 126 s | steady, 139 s |
+| six-way, lights, 4 centres | steady, 144 s | steady, 148 s | locking†: 4,335 done | steady, 204 s |
+| woodpile, lights, 4 centres | steady, 140 s | steady, 157 s | steady, 190 s | steady, 196 s |
+| crown roundabouts, 4 centres | locking: 3,150 done | locking: 2,130 done | steady, 127 s | steady, 136 s |
+| gap rings, 4 centres | steady, 152 s | locking: 4,335 done | steady, 129 s | steady, 136 s |
 
 : **Table 4.** Three dice a side, the same demand, blocks of 60 m and 120 m (about 20 m and 80 m of street between
-rings). † A borderline verdict, as in table 3 (six-way, lights, 120 m blocks, ×1: 89% of demand, cars on the road rising 9.5 a minute; six-way, lights, 120 m blocks, ×1, 4 centres: 89% of demand, cars on the road rising 3.0 a minute).
+rings). † A borderline verdict, as in table 3 (gap rings, 60 m blocks, ×1: 86% of demand, cars on the road rising 12.8 a minute; six-way, lights, 120 m blocks, ×1: 89% of demand, cars on the road rising 9.5 a minute; six-way, lights, 120 m blocks, ×1, 4 centres: 89% of demand, cars on the road rising 3.0 a minute).
 
 With the same demand and the same junctions, longer streets turn the rings from the designs that lock into the
 fastest: with 60 m blocks the crown locks at the peak and both ring designs at one and a half times it; with 120 m
@@ -445,7 +445,7 @@ the grid engine's steady crossing for lights, 2 verdicts change (diamond, lights
 then locks once it has a highway).
 
 On the same road, a sparse highway lets the diamond lattice with rings hold the peak at 114–125 s, about two thirds
-of the grid's 179–187 s (67% and 64%, one centre and four). Part of the gain is storage again: less road on the ground lays the pattern out larger, with
+of the grid's 168–176 s (71% and 68%, one centre and four). Part of the gain is storage again: less road on the ground lays the pattern out larger, with
 longer streets. The denser highway takes a third of the budget and splits twice as many streets; Voronoi still locks
 at its gyratories. This is the structured airspace question [@sunil2015] on the ground: there, layers buy capacity by
 removing conflicts; here a layer buys it by removing conflicts where they would cost queue room.

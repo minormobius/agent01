@@ -56,7 +56,7 @@ streets along one of the other two axes. None uses all three axes.
 cycle c): 7.7 s for two phases and 17.5 s for three, with the green and lost time above.
 
 **Ours.** 7.9 s against 7.7 s with two phases, 16.7 s against 17.5 s with three (low-flow cities, four seeds of 20 minutes), a misfit of at most 4%. In the
-cities of A4: the woodpile (two phases) 7.6–8.8 s, six-way (three phases) 16.2–16.8 s, and a flat
+cities of A4: the woodpile (two phases) 7.6–8.8 s, six-way (three phases) 16.5–17.2 s, and a flat
 two-dimensional grid with the same streets and lights 6.4–9.4 s.
 
 **Agreement:** within 15% of r²/2c; the two-phase waits of the woodpile and the flat grid within 20% of each other.
@@ -69,9 +69,9 @@ a parked car an hour, 3 seeds of 20 minutes.
 
 | dice a side | six-way: wait at a light, trip | woodpile: wait, trip | woodpile trip against six-way (road) | pass-through: wait, trip | flat grid: wait, trip |
 | --- | --- | --- | --- | --- | --- |
-| 3 | 16.2 s, 161 s (320 m) | 7.6 s, 139 s (417 m) | −14% (6.9 km against 10.4) | 10.4 s, 182 s (453 m) | 6.4 s, 78 s (250 m) |
-| 6 | 16.8 s, 265 s (497 m) | 8.4 s, 205 s (588 m) | −22% (42.3 km against 63.5) | 8.2 s, 258 s (712 m) | 8.7 s, 117 s (348 m) |
-| 9 | 16.6 s, 363 s (651 m) | 8.8 s, 273 s (748 m) | −25% (129.6 km against 194.4) | 7.5 s, 329 s (926 m) | 9.4 s, 154 s (450 m) |
+| 3 | 16.5 s, 163 s (325 m) | 7.6 s, 141 s (420 m) | −14% (6.9 km against 10.4) | 10.7 s, 185 s (463 m) | 6.4 s, 78 s (250 m) |
+| 6 | 17.2 s, 265 s (499 m) | 8.4 s, 203 s (582 m) | −23% (42.3 km against 63.5) | 8.4 s, 260 s (732 m) | 8.7 s, 117 s (348 m) |
+| 9 | 16.9 s, 363 s (657 m) | 8.8 s, 271 s (745 m) | −25% (129.6 km against 194.4) | 7.5 s, 324 s (941 m) | 9.4 s, 154 s (450 m) |
 
 **Agreement:** the woodpile faster than six-way at every size (14–25% here), its wait 40–60% of six-way's, its
 trips one to two blocks longer; pass-through trips 35–50% longer than six-way.
@@ -88,14 +88,14 @@ one centre or four (table 3);
 
 | design | centres | ×0.5 (5,760 an hour) | ×1 (11,520 an hour) | ×1.5 (17,280 an hour) |
 | --- | --- | --- | --- | --- |
-| six-way, lights | 1 | steady, 176 s | steady, 187 s | steady, 210 s |
-| six-way, lights | 4 | steady, 171 s | steady, 179 s | steady, 200 s |
-| woodpile, lights | 1 | steady, 161 s | steady, 183 s | locking: 13,650 done |
-| woodpile, lights | 4 | steady, 151 s | steady, 171 s | steady, 204 s |
-| crown roundabouts | 1 | locking†: 5,055 done | locking: 5,970 done | locking: 3,825 done |
-| crown roundabouts | 4 | steady, 150 s | locking: 7,395 done | locking: 5,370 done |
-| gap rings | 1 | steady, 145 s | locking: 6,600 done | locking: 5,895 done |
-| gap rings | 4 | steady, 136 s | locking: 9,420 done | locking: 8,160 done |
+| six-way, lights | 1 | steady, 158 s | steady, 176 s | steady, 194 s |
+| six-way, lights | 4 | steady, 148 s | steady, 168 s | steady, 181 s |
+| woodpile, lights | 1 | steady, 140 s | steady, 170 s | locking: 14,250 done |
+| woodpile, lights | 4 | steady, 136 s | steady, 159 s | steady, 181 s |
+| crown roundabouts | 1 | locking†: 5,040 done | locking: 3,645 done | locking: 2,040 done |
+| crown roundabouts | 4 | steady, 152 s | locking: 5,010 done | locking: 2,475 done |
+| gap rings | 1 | steady, 149 s | locking: 5,565 done | locking: 2,865 done |
+| gap rings | 4 | steady, 137 s | locking: 6,045 done | locking: 2,940 done |
 
 With 60 m blocks
 the crown locks at ×1 and both at ×1.5, with 120 m blocks both rings hold both loads and run about a third quicker
@@ -103,14 +103,14 @@ than lights (33%).
 
 | design | 60 m blocks, ×1 (4,860 an hour) | 60 m blocks, ×1.5 (7,290 an hour) | 120 m blocks, ×1 (4,860 an hour) | 120 m blocks, ×1.5 (7,290 an hour) |
 | --- | --- | --- | --- | --- |
-| six-way, lights | steady, 159 s | steady, 165 s | locking†: 4,320 done | steady, 213 s |
-| woodpile, lights | steady, 150 s | steady, 166 s | steady, 189 s | steady, 194 s |
-| crown roundabouts | locking: 3,825 done | locking: 3,195 done | steady, 124 s | steady, 146 s |
-| gap rings | steady, 150 s | locking: 5,130 done | steady, 126 s | steady, 139 s |
-| six-way, lights, 4 centres | steady, 164 s | steady, 160 s | locking†: 4,335 done | steady, 204 s |
-| woodpile, lights, 4 centres | steady, 151 s | steady, 159 s | steady, 190 s | steady, 196 s |
-| crown roundabouts, 4 centres | steady, 144 s | locking: 3,330 done | steady, 127 s | steady, 136 s |
-| gap rings, 4 centres | steady, 140 s | locking: 5,340 done | steady, 129 s | steady, 136 s |
+| six-way, lights | steady, 136 s | steady, 150 s | locking†: 4,320 done | steady, 213 s |
+| woodpile, lights | steady, 148 s | steady, 154 s | steady, 189 s | steady, 194 s |
+| crown roundabouts | locking: 2,520 done | locking: 2,205 done | steady, 124 s | steady, 146 s |
+| gap rings | locking†: 4,200 done | locking: 2,385 done | steady, 126 s | steady, 139 s |
+| six-way, lights, 4 centres | steady, 144 s | steady, 148 s | locking†: 4,335 done | steady, 204 s |
+| woodpile, lights, 4 centres | steady, 140 s | steady, 157 s | steady, 190 s | steady, 196 s |
+| crown roundabouts, 4 centres | locking: 3,150 done | locking: 2,130 done | steady, 127 s | steady, 136 s |
+| gap rings, 4 centres | steady, 152 s | locking: 4,335 done | steady, 129 s | steady, 136 s |
 
 **Agreement:** the same verdict at the realistic peak (×1) in every cell of table 3, and the same direction in table 4
 (rings lock on 60 m blocks at ×1.5, hold on 120 m blocks). Cells marked † were borderline for us; disagreement there is

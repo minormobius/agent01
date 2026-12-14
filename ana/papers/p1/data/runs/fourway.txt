@@ -1,5 +1,5 @@
 | dice a side | six-way: wait at a light, trip | four-way (woodpile): wait, trip | four-way trip against six | pass-through: wait, trip | flat: wait, trip |
 |---|---|---|---|---|---|
-| 3 | 16.2 s, 161 s (320 m) | 7.6 s, 139 s (417 m) | −14% (road 6.9 km against 10.4) | 10.4 s, 182 s (453 m) | 6.4 s, 78 s (250 m) |
-| 6 | 16.8 s, 265 s (497 m) | 8.4 s, 205 s (588 m) | −22% (road 42.3 km against 63.5) | 8.2 s, 258 s (712 m) | 8.7 s, 117 s (348 m) |
-| 9 | 16.6 s, 363 s (651 m) | 8.8 s, 273 s (748 m) | −25% (road 129.6 km against 194.4) | 7.5 s, 329 s (926 m) | 9.4 s, 154 s (450 m) |
+| 3 | 16.5 s, 163 s (325 m) | 7.6 s, 141 s (420 m) | −14% (road 6.9 km against 10.4) | 10.7 s, 185 s (463 m) | 6.4 s, 78 s (250 m) |
+| 6 | 17.2 s, 265 s (499 m) | 8.4 s, 203 s (582 m) | −23% (road 42.3 km against 63.5) | 8.4 s, 260 s (732 m) | 8.7 s, 117 s (348 m) |
+| 9 | 16.9 s, 363 s (657 m) | 8.8 s, 271 s (745 m) | −25% (road 129.6 km against 194.4) | 7.5 s, 324 s (941 m) | 9.4 s, 154 s (450 m) |

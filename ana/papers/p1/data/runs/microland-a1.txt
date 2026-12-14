@@ -1,26 +1,26 @@
 | design | centres | load | demand /h | completed /h | trip | cars on the road | change a minute | verdict |
 |---|---|---|---|---|---|---|---|---|
-| six-way, lights | 1 | ×0.5 | 5760 | 5940 | 176 s | 272 | -5 | steady |
-| six-way, lights | 1 | ×1 | 11520 | 11115 | 187 s | 634 | +11 | steady |
-| six-way, lights | 1 | ×1.5 | 17280 | 16320 | 210 s | 1051 | +14 | steady |
-| six-way, lights | 4 | ×0.5 | 5760 | 5985 | 171 s | 258 | -4 | steady |
-| six-way, lights | 4 | ×1 | 11520 | 12195 | 179 s | 560 | -11 | steady |
-| six-way, lights | 4 | ×1.5 | 17280 | 16920 | 200 s | 961 | +1 | steady |
-| woodpile, lights | 1 | ×0.5 | 5760 | 5940 | 161 s | 243 | -7 | steady |
-| woodpile, lights | 1 | ×1 | 11520 | 11370 | 183 s | 564 | -2 | steady |
-| woodpile, lights | 1 | ×1.5 | 17280 | 13650 | 211 s | 1180 | +52 | locking |
-| woodpile, lights | 4 | ×0.5 | 5760 | 6255 | 151 s | 214 | -12 | steady |
-| woodpile, lights | 4 | ×1 | 11520 | 12000 | 171 s | 521 | -9 | steady |
-| woodpile, lights | 4 | ×1.5 | 17280 | 15945 | 204 s | 1015 | +18 | steady |
-| crown | 1 | ×0.5 | 5760 | 5055 | 167 s | 306 | +14 | locking |
-| crown | 1 | ×1 | 11520 | 5970 | 183 s | 1120 | +99 | locking |
-| crown | 1 | ×1.5 | 17280 | 3825 | 164 s | 2218 | +201 | locking |
-| crown | 4 | ×0.5 | 5760 | 5190 | 150 s | 295 | +15 | steady |
-| crown | 4 | ×1 | 11520 | 7395 | 166 s | 858 | +67 | locking |
-| crown | 4 | ×1.5 | 17280 | 5370 | 154 s | 1950 | +177 | locking |
-| gap rings | 1 | ×0.5 | 5760 | 5325 | 145 s | 266 | +10 | steady |
-| gap rings | 1 | ×1 | 11520 | 6600 | 176 s | 975 | +75 | locking |
-| gap rings | 1 | ×1.5 | 17280 | 5895 | 183 s | 1941 | +165 | locking |
-| gap rings | 4 | ×0.5 | 5760 | 5775 | 136 s | 250 | +4 | steady |
-| gap rings | 4 | ×1 | 11520 | 9420 | 183 s | 708 | +33 | locking |
-| gap rings | 4 | ×1.5 | 17280 | 8160 | 191 s | 1755 | +138 | locking |
+| six-way, lights | 1 | ×0.5 | 5760 | 5595 | 158 s | 253 | +0 | steady |
+| six-way, lights | 1 | ×1 | 11520 | 11670 | 176 s | 535 | -5 | steady |
+| six-way, lights | 1 | ×1.5 | 17280 | 17730 | 194 s | 919 | -8 | steady |
+| six-way, lights | 4 | ×0.5 | 5760 | 5595 | 148 s | 244 | +5 | steady |
+| six-way, lights | 4 | ×1 | 11520 | 11730 | 168 s | 504 | -7 | steady |
+| six-way, lights | 4 | ×1.5 | 17280 | 17265 | 181 s | 856 | +1 | steady |
+| woodpile, lights | 1 | ×0.5 | 5760 | 5670 | 140 s | 225 | +1 | steady |
+| woodpile, lights | 1 | ×1 | 11520 | 10845 | 170 s | 588 | +14 | steady |
+| woodpile, lights | 1 | ×1.5 | 17280 | 14250 | 215 s | 1159 | +41 | locking |
+| woodpile, lights | 4 | ×0.5 | 5760 | 5775 | 136 s | 195 | -8 | steady |
+| woodpile, lights | 4 | ×1 | 11520 | 11640 | 159 s | 493 | -2 | steady |
+| woodpile, lights | 4 | ×1.5 | 17280 | 16590 | 181 s | 877 | +8 | steady |
+| crown | 1 | ×0.5 | 5760 | 5040 | 155 s | 291 | +6 | locking |
+| crown | 1 | ×1 | 11520 | 3645 | 137 s | 1285 | +116 | locking |
+| crown | 1 | ×1.5 | 17280 | 2040 | 145 s | 2462 | +213 | locking |
+| crown | 4 | ×0.5 | 5760 | 5580 | 152 s | 281 | +11 | steady |
+| crown | 4 | ×1 | 11520 | 5010 | 149 s | 1157 | +101 | locking |
+| crown | 4 | ×1.5 | 17280 | 2475 | 129 s | 2330 | +213 | locking |
+| gap rings | 1 | ×0.5 | 5760 | 5325 | 149 s | 287 | +8 | steady |
+| gap rings | 1 | ×1 | 11520 | 5565 | 162 s | 1100 | +91 | locking |
+| gap rings | 1 | ×1.5 | 17280 | 2865 | 134 s | 2290 | +210 | locking |
+| gap rings | 4 | ×0.5 | 5760 | 5940 | 137 s | 224 | -1 | steady |
+| gap rings | 4 | ×1 | 11520 | 6045 | 162 s | 937 | +81 | locking |
+| gap rings | 4 | ×1.5 | 17280 | 2940 | 141 s | 2135 | +214 | locking |
