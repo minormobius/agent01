@@ -116,7 +116,7 @@ function lifeNumbers(t0, SN, nameOf) {
   const all = L.flatMap((r) => r.stars), ths = (r) => r.stars.map((x) => x.thGyr).filter((x) => x != null);
   Object.assign(t, { nSeq: String(LT.runs.length), nSeqL: String(LT.runs.filter((r) => r.mass === "ladder").length), nSeqG: String(LT.runs.filter((r) => r.mass !== "ladder").length), nOK: String(L.length + Gr.length), nG: String(GS.length), GList: GS.map(Gs).join(", "), GHi: Gs(GS[0]), GLo: Gs(GS.at(-1)),
     mLo: String(Math.min(...all.map((x) => x.m))), mHi: String(Math.max(...all.map((x) => x.m))), nStars: String(all.length),
-    oTc: f(LT.ours.Tc / 1e6, 1), oRho: f(LT.ours.rho_gcc, 0), oTh: f(LT.ours.thGyr, 1) });
+    oTc: f(LT.ours.Tc / 1e6, 1), oRho: f(LT.ours.rho_gcc, 0), oTh: f(LT.ours.thGyr, 1), oThLeg: LT.ours.thLegacyGyr ? f(LT.ours.thLegacyGyr, 1) : "—" });
   const fails = LT.runs.filter((r) => r.fail); t.nFail = String(fails.length); t.failAt = fails.map((r) => `G = ${Gs(r.G)}, s = ${r.s}`).join("; ") || "none";
   // per gravity: the analogue's mass and centre, the longest and the shortest core
   for (const g of GS) { const R = L.filter((r) => r.G === g && r.sun), k = String(Math.round(-Math.log10(g)));
@@ -282,22 +282,35 @@ function he3Numbers(gap) {
     he3dE: f(Math.max(...dE), 2), he3dC: `${f(100 * Math.max(...dC), 1)}%`, he3dE3: f(H.ours.E.mean - C.ours.E, 2), he3dC3: `${f(100 * C.oursDEC, 1)}%`, he3RatioMin: f(H.mnH / H.oursGap, 3),
     he3RatioLo: f(Math.min(...C.four.map((x) => x.EC)) / C.ours.EC, 2), he3RatioHi: f(Math.max(...C.four.map((x) => x.EC)) / C.ours.EC, 2) };
 }
-/* the energy law's audit points (A9; fusion/tools/eps4check.mjs → data/eps4check.json): each point must be eps4.json's cell */
+/* the energy law's audit points (A9; fusion/tools/eps4check.mjs → data/eps4check.json): each point must be eps4.json's cell,
+   match Astra's BDF to 1%, and the table must match a direct burn at every G 1e-17 Sun analogue's centre to 1% */
 function eps4Numbers() {
   const C = J("eps4check.json"), E = JSON.parse(readFileSync(path.join(here, "../../fusion/eps4.json"), "utf8")), YR9 = 3.15576e16;
   const cellOf = (s, T, rho) => { const i = E.T.findIndex((x) => Math.abs(x / T - 1) < 1e-5), j = E.rho.findIndex((x) => Math.abs(x / rho - 1) < 1e-5); if (i < 0 || j < 0) throw new Error(`eps4check: (${T}, ${rho}) is not an eps4.json cell`); return E.models.ladder[String(s)].grid[i][j]; };
   for (const p of [...C.points, C.corner]) { const c = cellOf(p.s, p.T, p.rho); if (Math.abs(c.eps / p.now.eps - 1) > 1e-3 || (c.th && Math.abs(c.th / p.now.th - 1) > 1e-3)) throw new Error(`eps4check.json at s ${p.s} is not eps4.json's cell: fusion/tools/eps4check.mjs`); }
-  if (C.points.length !== Object.keys(E.models.ladder).length || C.points.some((p) => !p.before)) throw new Error("eps4check.json: a point per strength, each with its before (eps4check.mjs before=<older eps4.json>)");
+  const S = Object.keys(E.models.ladder).map(Number);
+  if (C.points.length !== S.length || C.points.some((p) => !p.astra || !p.legacy || !p.noAdded) || C.NT !== E.T.length) throw new Error("eps4check.json: a point per strength, each with astra, legacy and noAdded, on eps4.json's grid (eps4check.mjs)");
+  const dA = [...C.points, C.corner].flatMap((p) => [p.now.th / p.astra.th - 1, p.now.eps / p.astra.eps - 1].map(Math.abs));
+  if (Math.max(...dA) > 0.01) throw new Error("eps4check: a point misses Astra's BDF by more than 1%; A9 says it agrees");
+  if (C.centres.length !== S.length) throw new Error("eps4check: not a centre per strength (lifetimes.json lacks a G 1e-17 analogue?)");
+  const dC = C.centres.flatMap((c) => [c.table.th / c.direct.th - 1, c.table.eps / c.direct.eps - 1].map(Math.abs));
+  if (Math.max(...dC) > 0.01) throw new Error("eps4check: the table misses a direct burn at an analogue's centre by more than 1%");
   const gy = (t) => (t == null ? "—" : g3(t / YR9)), g3 = (x) => String(+x.toPrecision(4)), ex = (x) => { const [m, e] = x.toExponential(3).split("e"); return `${m} × 10^${+e}^`; };
-  const ash = (a) => Object.entries(a).filter(([k]) => k !== "1-1").map(([k, x]) => `${k.replace("-", "\u2011")} ${f(x, 2)}`).join(", ");
-  const tab = ["| $s$ | $T$ (MK) | $\\rho$ (kg/m⁴) | $\\rho_\\mathrm{ref}$ (kg/m⁴) | $t_{1/2}$ (Gyr) | $\\bar\\varepsilon$ (W/kg) | ash at $t_{1/2}$ (by mass, ≥ 1%) | without the added: $t_{1/2}$, $\\bar\\varepsilon$ | before the capture: $t_{1/2}$, $\\bar\\varepsilon$ |", "|---|---|---|---|---|---|---|---|---|",
-    ...C.points.map((p) => `| ${p.s} | ${f(p.T / 1e6, 2)} | ${ex(p.rho)} | ${ex(p.rhoRef)} | ${gy(p.now.th)} | ${ex(p.now.eps)} | ${ash(p.now.ash)} | ${gy(p.noAdded.th)}, ${ex(p.noAdded.eps)} | ${gy(p.before.th)}, ${ex(p.before.eps)} |`)].join("\n");
-  const r = C.points.map((p) => p.now.th / p.before.th), lo = C.points.filter((p) => p.s <= 1.65), hi = C.points.filter((p) => p.s >= 1.7), k = C.corner;
-  if (C.points.some((p) => Math.abs(p.noAdded.eps / p.before.eps - 1) > 0.01)) throw new Error("eps4check: without the added reactions the law is not the old one; A9 says it is");
+  const pc = (a, b) => { const v = 100 * (a / b - 1); return `${v < 0 ? "−" : "+"}${f(Math.abs(v), Math.abs(v) < 0.1 ? 3 : Math.abs(v) < 10 ? 2 : 1)}%`; };
+  const ash = (a) => Object.entries(a).filter(([k]) => k !== "1-1").map(([k, x]) => `${k.replace("-", "‑")} ${f(x, 2)}`).join(", ");
+  const tab = ["| $s$ | $T$ (MK) | $\\rho$ (kg/m⁴) | $\\rho_\\mathrm{ref}$ (kg/m⁴) | $t_{1/2}$ (Gyr) | $\\bar\\varepsilon$ (W/kg) | ash at $t_{1/2}$ (by mass, ≥ 1%) | ours over Astra's: $t_{1/2}$, $\\bar\\varepsilon$ | the old loop over ours: $t_{1/2}$, $\\bar\\varepsilon$ | without the added: $t_{1/2}$, $\\bar\\varepsilon$ |", "|---|---|---|---|---|---|---|---|---|---|",
+    ...C.points.map((p) => `| ${p.s} | ${f(p.T / 1e6, 2)} | ${ex(p.rho)} | ${ex(p.rhoRef)} | ${gy(p.now.th)} | ${ex(p.now.eps)} | ${ash(p.now.ash)} | ${pc(p.now.th, p.astra.th)}, ${pc(p.now.eps, p.astra.eps)} | ${pc(p.legacy.th, p.now.th)}, ${pc(p.legacy.eps, p.now.eps)} | ${gy(p.noAdded.th)}, ${ex(p.noAdded.eps)} |`)].join("\n");
+  const ctab = ["| $s$ | analogue ($M_\\mathrm{Ch}$) | $T_c$ (MK) | $\\rho_c$ (kg/m⁴) | $t_{1/2}$, direct (Gyr) | table over direct: $t_{1/2}$, $\\bar\\varepsilon$ |", "|---|---|---|---|---|---|",
+    ...C.centres.map((c) => `| ${c.s} | ${c.m} | ${f(c.Tc / 1e6, 2)} | ${ex(c.rhoc)} | ${gy(c.direct.th)} | ${pc(c.table.th, c.direct.th)}, ${pc(c.table.eps, c.direct.eps)} |`)].join("\n");
+  const lo = C.points.filter((p) => p.s > 1.5152 && p.s <= 1.65), hi = C.points.filter((p) => p.s >= 1.7), k = C.corner, R = (p) => p.now.th / p.noAdded.th;
+  const lgT = (q) => q.map((p) => 100 * Math.abs(p.legacy.th / p.now.th - 1)), lgE = (q) => q.map((p) => 100 * Math.abs(p.legacy.eps / p.now.eps - 1));
+  const lo2 = C.points.filter((p) => p.s <= 1.65);
   if (Math.abs(k.no59.eps / k.noAdded.eps - 1) > 0.01) throw new Error("eps4check: the corner's move is not 5-9's capture alone; A9 says it is");
-  return { e4Table: tab, e4ThLo: `×${f(Math.min(...lo.map((p) => p.now.th / p.before.th)), 2)}`, e4ThHi: f(Math.max(...lo.filter((p) => p.s > 1.5152).map((p) => p.now.th / p.before.th)), 2),
-    e4ThHeLo: `×${f(Math.min(...hi.map((p) => p.now.th / p.before.th)), 2)}`, e4ThHeHi: f(Math.max(...hi.map((p) => p.now.th / p.before.th)), 2), e4Th15: `×${f(C.points[0].now.th / C.points[0].before.th, 2)}`,
-    e4CT: f(k.T / 1e6, 1), e4CRho: ex(k.rho), e4CEps: ex(k.now.eps), e4C59: ex(k.no59.eps), e4CBefore: ex(k.before.eps), e4CX: `×${f(k.now.eps / k.before.eps, 1)}` };
+  return { e4Table: tab, e4CentTable: ctab, e4NT: String((E.T.length - 1) / 2), e4AstraMax: `${f(100 * Math.max(...dA), 3)}%`, e4CentMax: `${f(100 * Math.max(...dC), 2)}%`,
+    e4ThLo: `×${f(Math.min(...lo.map(R)), 2)}`, e4ThHi: f(Math.max(...lo.map(R)), 2), e4Th15: `×${f(R(C.points[0]), 2)}`, e4ThHeLo: `×${f(Math.min(...hi.map(R)), 2)}`, e4ThHeHi: f(Math.max(...hi.map(R)), 2),
+    e4LegLo: f(Math.min(...lgT(lo2)), 1), e4LegLoHi: `${f(Math.max(...lgT(lo2)), 1)}%`, e4LegHeLo: f(Math.min(...lgT(hi)), 0), e4LegHeHi: `${f(Math.max(...lgT(hi)), 0)}%`,
+    e4LegELo: f(Math.min(...lgE(C.points)), 1), e4LegEHi: `${f(Math.max(...lgE(C.points)), 1)}%`, e4CLeg: pc(k.legacy.th, k.now.th),
+    e4CT: f(k.T / 1e6, 1), e4CRho: ex(k.rho), e4CEps: ex(k.now.eps), e4C59: ex(k.no59.eps), e4CBefore: ex(k.noAdded.eps), e4CX: `×${f(k.now.eps / k.noAdded.eps, 1)}` };
 }
 function auditNumbers() {
   const src = (rel) => readFileSync(path.join(here, rel), "utf8"), g = (x, n) => String(+x.toPrecision(n));

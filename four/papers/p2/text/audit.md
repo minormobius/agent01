@@ -429,7 +429,8 @@ in the gap (ours, a little higher in $E$ as a smaller basis should be: −6.8954
 ## A9. The energy law on the corrected network: how fast a fresh four-dimensional core burns {#a9}
 
 *Added 2026-12-14, after the network gained helium-3's capture (A8) and before sections 3–5 are rerun on the new law.
-The rerun's rule and expectations were fixed first (the ledger, S1, "Sections 3–5 rerun").*
+The rerun's rule and expectations were fixed first (the ledger, S1, "Sections 3–5 rerun"). Audited the same day; the
+audit found the integrator wrong, and this item now states the corrected law.*
 
 **Problem.** This one cannot be posed without our network, so it checks the burning and the bookkeeping, not the rates.
 Take `four/fusion/data4.js` at a strength $s$ as given: its species (charge $Z$, neutrons $N$, binding $B$ in MeV) and
@@ -441,34 +442,53 @@ network's own p + p rate equals the absolute 4D p + p rate; the table gives it p
 0.25 by mass; hold $T$ and $\rho$ fixed; stop when half the hydrogen is gone. Report $t_{1/2}$ and
 $\bar\varepsilon = -\Delta M/(m_u\,t_{1/2})$ in W/kg, with $\Delta M = \sum_i \Delta Y_i\,(Z_i m_H + N_i m_n - B_i)$,
 $m_H$ = 938.783 and $m_n$ = 939.565 MeV (the atomic rest mass lost; no neutrino share taken off). The points are the
-table's cells nearest each strength's $G$ = 10⁻¹⁷ Sun analogue's centre as section 3 has it now (a fixed reference, not
-re-chosen):
+table's cells nearest each strength's $G$ = 10⁻¹⁷ Sun analogue's centre as section 3 had it when the item was posed (a
+fixed reference, not re-chosen):
 
 {{e4Table}}
 
 "Without the added" drops the reactions `rates4.mjs` `extras()` added on 2026-12-13 (an electron capture on every nucleus
 whose capture is open, ⁷Be's in-core rate carried at its own $Q$ as A8 gives it, and 1-3 + p → ⁴He at the strength's
-d + p rate): it equals the old law at every point, so every change in the law is theirs.
+d + p rate), so the law with and without them separates what the capture changed.
 
-**What moved, and why.** At the analogues' centres $t_{1/2}$ falls to {{e4ThLo}}–{{e4ThHi}} at $s$ = 1.55–1.65
-({{e4Th15}} at 1.5152) and to {{e4ThHeLo}}–{{e4ThHeHi}} from 1.7, where helium-3 had stranded and now ends as helium-4.
-At 1.55–1.65 helium-3 never stranded; there the capture and 1-3 + p make a shortcut past ³He + ³He (removing the capture
-alone restores the old $t_{1/2}$). One corner moved far more than expected: at $s$ = 1.5152 above ~46 MK and high
-density, up to ×93 in $\bar\varepsilon$. At {{e4CT}} MK and {{e4CRho}} kg/m⁴, $\bar\varepsilon$ is {{e4CEps}} W/kg against
-{{e4CBefore}} before ({{e4CX}}), and {{e4C59}} with 5-9's capture alone removed: where a core burns in years, 5-9's β⁺
-decay was the climb's waiting point, and its capture, 160× faster, opens it. That capture carries ⁷Be's rate with no
-density scaling, so the corner's size follows that convention. No Sun analogue (12–23 MK) and no aged star reaches it;
-the zero-age 2–5 $M_\mathrm{Ch}$ stars at $G$ = 10⁻¹¹ do.
+**What the audit found (Astra, 2026-12-14).** Our burns had used backward Euler with steps of up to 25% change in any
+abundance, no control on the time error, and the time of the first step past half the hydrogen. Astra's SciPy BDF and
+Radau, at tight tolerances, gave half-lives 1.4–4% shorter at $s$ ≤ 1.65 and 11–17% shorter from 1.7, about 6% of the
+error the clock and the rest the overshoot past the target; across the whole table 634 of 2316 half-lives were off by
+more than 10%. The fix (`fusion/js/stiff.js`, now the default in `net4.js` and `net.js`): each step is one
+backward-Euler step and two half steps, their difference the local error (kept only within $10^{-5}|Y| + 10^{-10}$
+for every species), the state taken their Richardson combination (second order); the step that crosses the target is
+redone at a shorter step until the hydrogen lands on it to $10^{-8}$. The table was rebuilt on it, with the temperature
+grid refined to {{e4NT}} points a decade (Astra found the table's bilinear interpolation off by up to 4% between the old
+cells at $s$ ≤ 1.65). The old loop is kept (`legacy: true`) only for the widgets. **Our world's calibration moves with
+it:** the book's zero-age Sun, burnt at fixed $T$, $\rho$ by the same integrator on REACLIB, halves its hydrogen in {{oTh}}
+Gyr, not {{oThLeg}}; the Sun analogue is still the star whose zero-age core matches ours, at the corrected number.
 
-**Agreement:** $t_{1/2}$ and $\bar\varepsilon$ within 1% at every point, with your own integrator. **Questions we would
-like answered besides:** is a capture on 5-9 open at all on these bindings ($Q_\mathrm{EC} = B_\mathrm{d} - B - (m_n -
-m_p) + m_e$, with d the daughter), and should a plasma capture's rate scale with the electron density here, which the
-network's never has?
+**Agreement now.** At every point above and at the corner, ours against Astra's BDF agree within {{e4AstraMax}} in both
+$t_{1/2}$ and $\bar\varepsilon$; the old loop's half-lives were {{e4LegLo}}–{{e4LegLoHi}} long at $s$ ≤ 1.65 and
+{{e4LegHeLo}}–{{e4LegHeHi}} from 1.7 (its $\bar\varepsilon$ {{e4LegELo}}–{{e4LegEHi}} off). Between cells, at each
+strength's Sun analogue centre after the rerun, the table's bilinear value (in $\ln T$, $\ln\rho$; `mainseq.mjs`'s
+lookup) against a direct burn at that exact $T$, $\rho$:
+
+{{e4CentTable}}
+
+within {{e4CentMax}} everywhere (the gate is 1%).
+
+**What the capture moved.** At the cells $t_{1/2}$ with the added reactions over without is {{e4ThLo}}–{{e4ThHi}} at
+$s$ = 1.55–1.65 ({{e4Th15}} at 1.5152) and {{e4ThHeLo}}–{{e4ThHeHi}} from 1.7, where helium-3 had stranded and now ends as
+helium-4. At 1.55–1.65 helium-3 never stranded; there the capture and 1-3 + p make a shortcut past ³He + ³He. One corner
+moved far more: at $s$ = 1.5152 above ~46 MK and high density. At {{e4CT}} MK and {{e4CRho}} kg/m⁴, $\bar\varepsilon$ is
+{{e4CEps}} W/kg against {{e4CBefore}} without the added ({{e4CX}}), and {{e4C59}} with 5-9's capture alone removed: where
+a core burns in years, 5-9's β⁺ decay was the climb's waiting point, and its capture, 160× faster, opens it (Astra:
+$Q_\mathrm{EC}$ = +1.119 MeV, open). That capture carries ⁷Be's rate with no density scaling. Astra tested scaling it
+with the electron density: the reference cells moved by under 0.002%, the corner by −28% to ×1.6. No Sun analogue
+(12–23 MK) and no aged star reaches the corner; the zero-age 2–5 $M_\mathrm{Ch}$ stars at $G$ = 10⁻¹¹ do.
 
 **It would overturn the rerun** if any point's $t_{1/2}$ or $\bar\varepsilon$ is off by more than 10%: every Sun analogue
 is chosen on $t_{1/2}$, so the stars of sections 3–5 would be chosen on a wrong law.
 
-**Audit status: open.**
+**Audit status: audited 2026-12-14 (Astra, A9); the integrator found wrong and fixed, the table rebuilt, and the
+corrected law agreeing with Astra's BDF at every point.** The capture's density scaling is carried as stated.
 
 ## What this sheet does not test
 
@@ -505,8 +525,8 @@ node four/fusion/tools/he3gap4.mjs svm 3 1 n=150 out=v-3-1.json
 node four/fusion/tools/he3gap4.mjs svm 4 1.5152 n=150 out=v-4-1.5152.json    # and each strength to 1.85
 node four/fusion/tools/he3gap4.mjs run 4 1.5152 1 out=r-4-1.5152-1.json      # seeds 1 and 2; d 3 s 1 for ours
 node four/fusion/tools/he3gap4.mjs merge r-*.json v-*.json out=he3gap4.json
-# A9 (seconds; before= an eps4.json from before the capture, for the last column)
-node four/fusion/tools/eps4check.mjs before=<older eps4.json>
+# A9 (a few minutes)
+node four/fusion/tools/eps4check.mjs
 # then every number on this page and in the paper, re-read from what those wrote
 node four/papers/p2/build.mjs
 ```
