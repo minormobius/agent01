@@ -13,7 +13,7 @@
    M(Z, N) = Z m_H + N m_n − B; the neutrinos' share is not taken off (ours' pp chains lose ~2%). Where half isn't burnt by
    10²² s, t½ is null and ε̄ the run's own mean.
    With ALT=<a copy of four/ baked under the other mass model> it writes that model's table as well.
-     node four/fusion/tools/eps4.mjs                    → four/fusion/eps4.json (~15 min a model) */
+     node four/fusion/tools/eps4.mjs                    → four/fusion/eps4.json (~90 min a strength on one core at 121 × 11 points; split it with ONLY=, PART=, MERGE=) */
 import { writeFileSync, readFileSync } from "node:fs";
 import { logRate, KB_MEV } from "../../atom/js/stars.js";
 import { gamow } from "../../atom/js/stars.js";
@@ -58,7 +58,7 @@ async function table(dir, label) {
 const here = new URL("../../..", import.meta.url).pathname.replace(/\/$/, "");
 const out = { about: "fusion/tools/eps4.mjs: the 4D network as an absolute energy law. T (K) × ρ (kg/m⁴); per strength, per mass model: t½ (s, the time a fresh primordial core at fixed T, ρ takes to burn half its hydrogen; null if not by 1e22 s) and ε̄ (W/kg, the energy released by then over t½)", T: TS, rho: RHOS, models: {} };
 if (MERGE) { const parts = MERGE.map((f) => JSON.parse(readFileSync(f, "utf8"))); for (const P of parts) if (JSON.stringify(P.T) !== JSON.stringify(TS) || JSON.stringify(P.rho) !== JSON.stringify(RHOS)) throw new Error(`${P.file}: another grid`);
-  const main = Object.assign({}, ...parts.map((P) => P.main)), mm = Object.values(main)[0].mass; out.models[mm] = main;
+  const all = Object.assign({}, ...parts.map((P) => P.main)), main = Object.fromEntries(Object.keys(all).sort((a, b) => a - b).map((k) => [k, all[k]])), mm = Object.values(main)[0].mass; out.models[mm] = main;
   writeFileSync(new URL("../eps4.json", import.meta.url), JSON.stringify(out)); console.log(`merged ${parts.length} parts: s ${Object.keys(main).join(", ")} → four/fusion/eps4.json`); process.exit(0); }
 const main = await table(here, "main");
 if (PART) { writeFileSync(PART, JSON.stringify({ T: TS, rho: RHOS, main })); console.log(`wrote part ${PART}`); process.exit(0); }
