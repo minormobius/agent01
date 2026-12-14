@@ -90,6 +90,7 @@ export function tokens() {
     t['flat.road'] = (flatRoad / 1000).toFixed(1); t['cube.road'] = (cubeRoad / 1000).toFixed(1);
     t['flat.perroad'] = ((c0.cap / cubeRoad) / (fr.cap / flatRoad)).toFixed(2); }
   for (const [k, rs] of Object.entries(KRUNS)) for (const r of capacityRows(rs)) t[`k${k}.${r.d}.${Math.round(r.f * 100)}`] = (r.medCeil ? 'at least ' : '') + x2(r.cap);
+  if (CAPRUN) t['cap.ceil'] = x2(bounds(CAPRUN).ceil);
   if (CAPHI) Object.assign(t, { 'caphi.lo': x2(CAPHI.lo), 'caphi.hi': x2(CAPHI.hi), 'caphi.rows': [...HIKEYS].map((k) => `${Math.round(100 * +k.split('|')[1])}%`).join(' and ').replace(/^0%/, 'unbridged') });
   const cr = correlations(); t['corr.n'] = String(cr.n); t['corr.sp'] = cr.sp.toFixed(2); t['corr.det'] = cr.det.toFixed(2); t['corr.partial'] = cr.partial.toFixed(2);
   const rc = retrofitCells(), at = (k, count) => rc[k].find((c) => c.count === count).cap;
@@ -166,6 +167,8 @@ export function claims8() {
     { id: 'cap.across', text: 'across designs, wider spacing goes with more capacity (unbridged)', holds: cap('cube', 0).spacing > cap('diamond', 0).spacing && cap('cube', 0).cap > cap('diamond', 0).cap && cap('cube', 0).cap > cap('kelvin', 0).cap, value: D.map((d) => `${cap(d, 0).spacing.toFixed(0)} m ${cap(d, 0).cap.toFixed(2)}`).join('; ') },
     { id: 'cap.even', text: 'placing bridges evenly made no measurable difference (each median inside the other\'s range)', holds: D.every((d) => { const a = cap(d, 0.5), b = cap(d, 0.5, 'even'); return CAPRUN ? a.cap >= b.lo && a.cap <= b.hi && b.cap >= a.lo && b.cap <= a.hi : Math.abs(a.cap - b.cap) <= a.sd + b.sd + 0.02; }), value: D.map((d) => `${cap(d, 0.5).cap.toFixed(2)} vs ${cap(d, 0.5, 'even').cap.toFixed(2)}`).join('; ') },
     ...(FLAT.length ? [(() => { const fr = capacityRows(FLAT)[0], c = cap('cube', 0); return { id: 'cap.flat', text: 'the cube carries more per block than its blocks laid flat, every seed of it above every flat seed', holds: c.lo > fr.hi, value: `cube ${c.cap.toFixed(2)} (${c.lo.toFixed(2)}–${c.hi.toFixed(2)}), flat ${fr.cap.toFixed(2)} (${fr.lo.toFixed(2)}–${fr.hi.toFixed(2)})` }; })()] : []),
+    ...(FLAT.length ? [(() => { const fr = capacityRows(FLAT)[0], c = cap('cube', 0), cr = CAP.find((x) => x.d === 'cube' && x.f === 0).road, fl = FLAT[0].road, k = (c.cap / cr) / (fr.cap / fl);
+      return { id: 'cap.flat.road', text: 'per kilometre of road the flat city carries more than the cube (medians)', holds: k < 1, value: `cube/flat per km ${k.toFixed(2)} (road ${(cr / 1000).toFixed(1)} vs ${(fl / 1000).toFixed(1)} km)` }; })()] : []),
     ...Object.entries(KRUNS).map(([k, rs]) => { const R2 = capacityRows(rs), c2 = (d, f) => R2.find((r) => r.d === d && r.f === f);
       return { id: `cap.order.k${k}`, text: `at ${k} a side the cube still carries the most, and half bridging still costs every design`, holds: c2('cube', 0).cap > c2('diamond', 0).cap && c2('cube', 0).cap > c2('kelvin', 0).cap && D.every((d) => c2(d, 0.5).cap < c2(d, 0).cap), value: D.map((d) => `${d} ${c2(d, 0).cap.toFixed(2)}→${c2(d, 0.5).cap.toFixed(2)}`).join('; ') }; }),
     { id: 'cap.simpson', text: 'the pooled correlation is positive while it falls within every design', holds: cr.sp > 0 && cr.partial > 0, value: `pooled ${cr.sp.toFixed(2)}, partial ${cr.partial.toFixed(2)}` },

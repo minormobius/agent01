@@ -24,7 +24,7 @@ at a light and makes trips {{fw.gain}} faster. On one road budget of {{v.road_km
 lock at the realistic peak are the ones with short streets: roundabouts on the grid, Kelvin's foam, Voronoi cells,
 and every pattern with rings. A static assignment ranks those designs first, because it has no queues that take up
 room. Capacity rises with the spacing between junctions across designs (the cubic grid, {{sp.cube.0}} m of route per
-junction, carries {{cap.cube.0}} of the peak, {{flat.ratio}} times as much as its blocks laid flat; the diamond lattice,
+junction, carries {{cap.cube.0}} of the peak, {{flat.ratio}} times as much as its blocks laid flat on half the road; the diamond lattice,
 {{sp.diamond.0}} m, {{cap.diamond.0}}), but spacing bought by bridging junctions lowers it in every design.
 A highway one slice up, with ramps that only merge, lets the diamond lattice with roundabouts hold the peak on the
 same road. We know of no earlier study of traffic in a four-dimensional city.
@@ -409,7 +409,9 @@ go elsewhere.
 {{table:capacity}}
 
 : **Table 7.** Capacity (median and range over {{cap.seeds}} seeds; ≤ marks a seed at the floor of the search, where
-every test failed, and ≥ one at its ceiling, where every test passed), conflict spacing, junctions crossed a trip and detour, for the cubic grid (*cube*), the diamond lattice and
+every test failed, and ≥ one at its ceiling, where every test passed; the cube's {{caphi.rows}} rows come from a second
+search between {{caphi.lo}} and {{caphi.hi}}, because in the first every unbridged seed passed its ceiling,
+{{cap.ceil}}), conflict spacing, junctions crossed a trip and detour, for the cubic grid (*cube*), the diamond lattice and
 Kelvin's foam with lights, unbridged and with 25% and 50% of their eligible junctions bridged, at random or evenly; and
 the cube's 64 blocks laid flat as an 8 × 8 grid with four-way lights and the same demand a block.
 
@@ -431,7 +433,14 @@ The fourth dimension's own baseline is the same city flat. Laid out as an 8 × 8
 {{flat.cap}} ({{flat.range}} over the seeds), and every cube seed carries more than every flat one: the cube
 holds {{flat.ratio}} times the flat city's load. The flat city's trips are longer ({{flat.route}} m against
 {{flat.cuberoute}} m) and cross more junctions ({{flat.conf}} against {{conf.cube.0}}) at the same spacing, although the
-cube's six-way junctions give each axis only a third of the cycle against the flat grid's half.
+cube's six-way junctions give each axis only a third of the cycle against the flat grid's half. Per kilometre of
+road the comparison reverses: the flat city has {{flat.road}} km of street against the cube's {{cube.road}} km, and the
+cube carries {{flat.perroad}} times as much per kilometre. A third axis of streets buys capacity per block, not per
+unit of road.
+
+The order of the unbridged designs holds at other sizes (three seeds each): at 3 blocks a side the cube carries
+{{k3.cube.0}}, the diamond lattice {{k3.diamond.0}} and Kelvin's foam {{k3.kelvin.0}}; at 5, {{k5.cube.0}},
+{{k5.diamond.0}} and {{k5.kelvin.0}}. Bridging half the junctions lowers every design at both sizes.
 
 Pooled over all {{corr.n}} runs, the correlation of log capacity with log spacing is
 {{corr.sp}}, and {{corr.partial}} with detour held fixed; within each design its sign is reversed. The pooled
@@ -486,7 +495,8 @@ fixing its worst junctions. The one change that helped acts at every junction at
 operations rather than construction.
 
 **Limits.** The capacity test is a threshold, and a city that degrades slowly sits on it: over eight seeds the
-diamond lattice's capacity ranges from {{range.diamond.0}}, so we report medians and ranges, and differences inside
+diamond lattice's capacity ranges from {{range.diamond.0}}, and one cube seed passed ×2.26 in one search and
+failed ×2.18 in another, so we report medians and ranges, and differences inside
 the ranges should be read as noise until capacity is measured as a throughput curve, delivered against offered load,
 which is the macroscopic fundamental diagram itself. The tables of sections 4–7 rest on two or three seeds each, which
 is few. The city is small (300 m, trips of 300–400 m), streets wider than 4 × 4 cells do

@@ -12,13 +12,13 @@
 <text x="730" y="338" text-anchor="middle" fill="#444">100 m</text>
 <text x="400" y="360" text-anchor="middle" fill="#111">metres driven per junction crossed</text>
 <text transform="translate(18 170) rotate(-90)" text-anchor="middle" fill="#111">capacity (× realistic peak)</text>
-<polyline points="466,45.76944380087656 540.6020135647925,56.912871218085115 641.2140455572862,95.77481172156274" fill="none" stroke="#2f6fb3" stroke-width="2"/>
-<line x1="466" x2="466" y1="45.76944380087656" y2="45.76944380087656" stroke="#2f6fb3" stroke-width="1.5"/><circle cx="466" cy="45.76944380087656" r="4.5" fill="#2f6fb3"><title>cube, 0% bridged: ×2.38</title></circle>
-<line x1="540.6020135647925" x2="540.6020135647925" y1="90.34315346971064" y2="45.76944380087656" stroke="#2f6fb3" stroke-width="1.5"/><circle cx="540.6020135647925" cy="56.912871218085115" r="4.5" fill="#2f6fb3"><title>cube, 25% bridged: ×2.15</title></circle>
-<text x="549.6020135647925" y="49.912871218085115" text-anchor="start" fill="#444">25%</text>
+<polyline points="466,22.9246404363588 540.6020135647925,51.7199182274631 641.2140455572862,95.77481172156274" fill="none" stroke="#2f6fb3" stroke-width="2"/>
+<line x1="466" x2="466" y1="58.91873767523913" y2="8.527001540806737" stroke="#2f6fb3" stroke-width="1.5"/><circle cx="466" cy="22.9246404363588" r="4.5" fill="#2f6fb3"><title>cube, 0% bridged: ×2.92</title></circle>
+<line x1="540.6020135647925" x2="540.6020135647925" y1="73.31637657079125" y2="37.32227933191092" stroke="#2f6fb3" stroke-width="1.5"/><circle cx="540.6020135647925" cy="51.7199182274631" r="4.5" fill="#2f6fb3"><title>cube, 25% bridged: ×2.25</title></circle>
+<text x="549.6020135647925" y="44.7199182274631" text-anchor="start" fill="#444">25%</text>
 <line x1="641.2140455572862" x2="641.2140455572862" y1="357.7854114827149" y2="79.19972605250211" stroke="#2f6fb3" stroke-width="1.5"/><circle cx="641.2140455572862" cy="95.77481172156274" r="4.5" fill="#2f6fb3"><title>cube, 50% bridged: ×1.51</title></circle>
 <text x="650.2140455572862" y="88.77481172156274" text-anchor="start" fill="#444">50%</text>
-<text x="456" y="49.76944380087656" text-anchor="end" fill="#111">cube</text>
+<text x="456" y="26.9246404363588" text-anchor="end" fill="#111">cube</text>
 <polyline points="138.43881624339926,140.34852139039677 191.5689457127643,196.06565847643935 299.63197803387163,302.06827439667234" fill="none" stroke="#d0652b" stroke-width="2"/>
 <line x1="138.43881624339926" x2="138.43881624339926" y1="246.35113731062978" y2="112.63000830412767" stroke="#d0652b" stroke-width="1.5"/><circle cx="138.43881624339926" cy="140.34852139039677" r="4.5" fill="#d0652b"><title>diamond, 0% bridged: ×1.01</title></circle>
 <line x1="191.5689457127643" x2="191.5689457127643" y1="346.6419840655064" y2="179.49057280737873" stroke="#d0652b" stroke-width="1.5"/><circle cx="191.5689457127643" cy="196.06565847643935" r="4.5" fill="#d0652b"><title>diamond, 25% bridged: ×0.61</title></circle>

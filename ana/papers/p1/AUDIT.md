@@ -167,8 +167,8 @@ here). Report the median and range over seeds.
 
 | design | bridged | capacity, median (range over 8 seeds) | m per junction | junctions a trip | detour |
 | --- | --- | --- | --- | --- | --- |
-| cube | none | ≥ ×2.38 (every seed) | 72 m | 3.9 | 1.49 |
-| cube | 25% random | ×2.15 (1.59–≥ 2.38) | 80 m | 3.6 | 1.63 |
+| cube | none | ×2.92 (2.11–3.33) | 72 m | 3.9 | 1.49 |
+| cube | 25% random | ×2.25 (1.85–2.57) | 80 m | 3.6 | 1.63 |
 | cube | 50% random | ×1.51 (0.14–1.76) | 91 m | 3.6 | 1.85 |
 | cube | 50% even | ×1.76 (1.18–1.94) | 92 m | 3.4 | 1.79 |
 | diamond | none | ×1.01 (0.39–1.30) | 37 m | 6.7 | 1.48 |
@@ -181,7 +181,8 @@ here). Report the median and range over seeds.
 | Kelvin | 50% even | ×0.20 (≤ 0.11–0.35) | 54 m | 6.1 | 1.87 |
 | flat, 8 × 8 | — | ×1.59 (1.06–1.94) | 72 m | 5.0 | 1.28 |
 
-**Agreement:** the order of the unbridged designs, the cube above its blocks laid flat; bridges lowering the median
+**Agreement:** the order of the unbridged designs, the cube above its blocks laid flat per block and below them per
+kilometre of road; bridges lowering the median
 capacity in every design while widening the spacing between conflicts.
 
 ## A9. Retrofit by need (table 8; hours)
@@ -222,6 +223,11 @@ engine by the ledger (`test/paper.selftest.mjs`).
   flat city still locks at ×0.5 on the new test; it was replaced by the 64-block one, the cube's own blocks laid flat,
   which is the like-for-like baseline. A reader may well prefer to see the 16-block result too: it is a flat city with
   a quarter of the cube's blocks and so not comparable per block, which is why it is not in the table.
+- **The cube's capacity was searched a second time.** In the main run every unbridged cube seed passed the search's
+  ceiling, so its unbridged and 25% rows were searched again between ×1.00 and ×8.00 (`capacity-hi`), the
+  same test and seeds, and the table takes those rows from it. Near the threshold a verdict is not monotone in the load:
+  seed 6 passed ×2.26 in the main run and failed ×2.18 in the second (its capacity there, ×2.11, is what the table
+  uses).
 - **Table 7 reports medians**, chosen after the first run showed one seed of a design able to fall far below the rest;
   means and standard deviations are in the raw run.
 - Making the pull-away rule the setting for every design was decided before the re-runs, as the fix for comparing

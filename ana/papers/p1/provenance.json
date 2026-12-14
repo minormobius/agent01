@@ -77,6 +77,42 @@
    "records": 16
   },
   {
+   "file": "data/runs/capacity-hi.json",
+   "bytes": 11182,
+   "sha256": "25f854c76bdf311d3efa3c2970037b1b6fec5b3c5a6570a19ecfb1dbb04ad078",
+   "madeBy": "ACCEL=1 DESIGNS=cube FRACTIONS=0,0.25 LO=1 HI=8 node ana/dice/tools/capacity.mjs 4 10 2 8",
+   "commit": "d6b070c17d0c4e62e2f9b52b025cc77833e38834",
+   "dirty": false,
+   "node": "v22.23.5",
+   "started": "2026-12-14T01:45:58.749Z",
+   "finished": "2026-12-14T03:08:52.738Z",
+   "records": 16
+  },
+  {
+   "file": "data/runs/capacity-k3.json",
+   "bytes": 12516,
+   "sha256": "e5783e7a8c1bb8473fd0f4ba60521d5b37b76a30b71795a251963a3097f0db70",
+   "madeBy": "ACCEL=1 DESIGNS=cube|diamond|kelvin FRACTIONS=0,0.5 LO=0.1 node ana/dice/tools/capacity.mjs 3 10 4 3",
+   "commit": "d6b070c17d0c4e62e2f9b52b025cc77833e38834",
+   "dirty": false,
+   "node": "v22.23.5",
+   "started": "2026-12-14T01:44:31.392Z",
+   "finished": "2026-12-14T01:58:26.342Z",
+   "records": 18
+  },
+  {
+   "file": "data/runs/capacity-k5.json",
+   "bytes": 12424,
+   "sha256": "3d6f288c021017bccf37eb13a7e72dc2fe2f4680daba87c375961e50494a7cf1",
+   "madeBy": "ACCEL=1 DESIGNS=cube|diamond|kelvin FRACTIONS=0,0.5 LO=0.1 node ana/dice/tools/capacity.mjs 5 10 4 3",
+   "commit": "18b4c52cec4f2af138d9070ad1f8bf078dda2b26",
+   "dirty": false,
+   "node": "v22.23.5",
+   "started": "2026-12-14T01:58:26.388Z",
+   "finished": "2026-12-14T03:04:42.877Z",
+   "records": 18
+  },
+  {
    "file": "data/runs/capacity.json",
    "bytes": 69914,
    "sha256": "cebbb6d631a6931c1387c9aaae2f47fe43b80114e723a461f0ceb2dcba703848",
