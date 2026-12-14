@@ -84,7 +84,11 @@ export function tokens() {
   t['route.cube.50'] = pct(route(c50) / route(c0) - 1); t['drop.cube.50'] = pct(1 - c50.cap / c0.cap);
   if (FLAT.length) { const fr = capacityRows(FLAT)[0];
     t['flat.cap'] = x2(fr.cap); t['flat.range'] = `${x2(fr.lo)} to ${x2(fr.hi)}`; t['flat.ratio'] = (c0.medCeil ? 'at least ' : '') + (c0.cap / fr.cap).toFixed(1); t['flat.conf'] = fr.conflicts.toFixed(1);
-    t['flat.route'] = mean(FLAT.map((x) => x.perConflict * (x.conflicts + 1))).toFixed(0); t['flat.cuberoute'] = route(c0).toFixed(0); t['flat.K'] = String(FLAT[0].Kd); }
+    t['flat.route'] = mean(FLAT.map((x) => x.perConflict * (x.conflicts + 1))).toFixed(0); t['flat.cuberoute'] = route(c0).toFixed(0); t['flat.K'] = String(FLAT[0].Kd);
+    // per kilometre of road: the flat city has less than half the cube's
+    const cubeRoad = CAP.find((x) => x.d === 'cube' && x.f === 0).road, flatRoad = FLAT[0].road;
+    t['flat.road'] = (flatRoad / 1000).toFixed(1); t['cube.road'] = (cubeRoad / 1000).toFixed(1);
+    t['flat.perroad'] = ((c0.cap / cubeRoad) / (fr.cap / flatRoad)).toFixed(2); }
   for (const [k, rs] of Object.entries(KRUNS)) for (const r of capacityRows(rs)) t[`k${k}.${r.d}.${Math.round(r.f * 100)}`] = (r.medCeil ? 'at least ' : '') + x2(r.cap);
   if (CAPHI) Object.assign(t, { 'caphi.lo': x2(CAPHI.lo), 'caphi.hi': x2(CAPHI.hi), 'caphi.rows': [...HIKEYS].map((k) => `${Math.round(100 * +k.split('|')[1])}%`).join(' and ').replace(/^0%/, 'unbridged') });
   const cr = correlations(); t['corr.n'] = String(cr.n); t['corr.sp'] = cr.sp.toFixed(2); t['corr.det'] = cr.det.toFixed(2); t['corr.partial'] = cr.partial.toFixed(2);
