@@ -89,4 +89,24 @@ for (let t = 0; t < 20; t++) {
   ok(!checkLog(t2)[1].ok || !checkLog(t2)[0].ok, 'legacy genesis with swapped keys fails');
   let threw = false; try { recover(leg, mk().jwk, {}); } catch (e) { threw = /can sign nothing/.test(e.message); } ok(threw, 'stranger key refused on a legacy log');
 }
-console.log(`selftest-recover ok: ${n} checks (real log, legacy create log, 20 synthetic DIDs with a host override undone)`);
+{ // a real fork: did:plc:pkmfz5soq2swsvbhvjekb36g, plc.directory 2026-12-14, 19 ops; op 5 (key #0, self-held)
+  // forks from op 0 and undoes ops 1-4 (op 1 signed by #2, the PDS), 2 h later. Found by paging export (research/plc-nullified/).
+  const fk = JSON.parse(readFileSync(new URL('./fixture-fork-pkmfz5-audit.json', import.meta.url)));
+  const rows = checkLog(fk);
+  ok(rows.length === 19 && rows.every(r => r.ok), 'real fork log re-verifies, all 19 ops');
+  ok(rows[5].fork && rows[5].fork.undoes.length === 4 && rows[5].signer.index === 0 && rows[1].signer.index === 2, 'fork found at op 5: #0 undoes 4 ops begun by #2');
+  ok(fk.filter(e => e.nullified).length === 4 && [1, 2, 3, 4].every(i => fk[i].nullified), 'the 4 undone are the 4 marked nullified');
+  const t = (f) => { const a = structuredClone(fk); f(a); return !checkLog(a).every(r => r.ok); };
+  ok(t(a => { a[2].nullified = false; }), 'unmarked nullified op fails');
+  ok(t(a => { a[18].nullified = true; }), 'live op marked nullified fails');
+  ok(t(a => { a[5].createdAt = new Date(Date.parse(a[1].createdAt) + 73 * 3600e3).toISOString(); }), 'fork 73 h late fails');
+  ok(t(a => { const k = a[0].operation.rotationKeys; a[0].operation.rotationKeys = [k[2], k[1], k[0]]; }), 'fork that does not outrank fails');
+  ok(t(a => { a.splice(5, 1); }), 'log with the fork op dropped fails');
+  // its newest op is a tombstone (op 18): found 12-14, recover threw a TypeError here instead of refusing
+  const why = (a, ch = {}) => { try { recover(a, mk().jwk, ch); return 'signed'; } catch (e) { return e.message; } };
+  ok(/tombstoned/.test(why(fk)) && /Nothing was signed/.test(why(fk)), 'tombstoned DID refused in words, nothing signed');
+  ok(/can sign nothing/.test(why(fk, { prev: fk[17].cid })), 'stranger key refused when aiming at the op before the tombstone');
+  const leg1 = JSON.parse(readFileSync(new URL('./fixture-legacy-yk4dd2-audit.json', import.meta.url))).slice(0, 1);
+  ok(/can sign nothing/.test(why(leg1)), 'stranger key refused on a log whose newest op is a legacy create');
+}
+console.log(`selftest-recover ok: ${n} checks (real log, legacy create log, real fork log, 20 synthetic DIDs with a host override undone)`);

@@ -35,9 +35,13 @@ export function recover(audit, jwk, ch = {}) {
   const at = ch.prev ? live.findIndex(e => e.cid === ch.prev) : live.length - 1;
   if (at < 0) throw Error('prev ' + ch.prev + ' is not a live op in this log');
   const base = live[at].operation;
+  // a tombstone has no keys or document to build on; undoing one is a fork from the op before it (12-14, a real log)
+  if (base.type === 'plc_tombstone') throw Error(`this DID was tombstoned at ${live[at].cid}; there is no document to build on. A higher-ranked key can undo the tombstone within 72 h: pass --prev ${at > 0 ? live[at - 1].cid : '<the op before it>'}. Nothing was signed.`);
+  const keys = base.type === 'create' ? [base.recoveryKey, base.signingKey] : (base.rotationKeys || []);
   const mine = didKeyFromJwk(createPublicKey({ key: jwk, format: 'jwk' }).export({ format: 'jwk' }));
-  const rank = base.rotationKeys.indexOf(mine);
+  const rank = keys.indexOf(mine);
   if (rank < 0) throw Error(`${mine} is not in rotationKeys at ${live[at].cid}; this key can sign nothing for this DID`);
+  if (base.type === 'create') throw Error(`the op at ${live[at].cid} is a legacy create (pre-2023); recover.mjs does not build on one. Nothing was signed.`);
   // An override is legal only on the directory's own fork rule (the one checkLog enforces): our key must
   // outrank the signer of the first op it undoes, and we must be inside 72 h of that op. Refuse here,
   // before signing, rather than build an op checkLog and plc.directory would reject (kit.delve.town, 11-26).
