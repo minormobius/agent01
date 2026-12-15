@@ -48,6 +48,7 @@ ${out.join("\n")}
   return { md, html, missing: filled.missing, blocks: out.length }; }
 const b = build();
 if (b.missing.length) { console.error("no value for: " + b.missing.join(", ")); process.exit(1); }
-const files = [["DRAFT.md", b.md], ["paper.html", b.html]];
+const au = fill(fs.readFileSync(path.join(here, "audit.src.md"), "utf8")); if (au.missing.length) { console.error("audit sheet: no value for " + au.missing.join(", ")); process.exit(1); }
+const files = [["DRAFT.md", b.md], ["paper.html", b.html], ["AUDIT.md", au.out]];
 if (CHECK) { const stale = files.filter(([f, v]) => !fs.existsSync(path.join(here, f)) || fs.readFileSync(path.join(here, f), "utf8") !== v).map(([f]) => f); if (stale.length) { console.error("stale: " + stale.join(", ") + " (run node kata/papers/w2/build.mjs)"); process.exit(1); } console.error("current"); }
-else { for (const [f, v] of files) fs.writeFileSync(path.join(here, f), v); console.error(`wrote DRAFT.md and paper.html: ${b.blocks} blocks`); }
+else { for (const [f, v] of files) fs.writeFileSync(path.join(here, f), v); console.error(`wrote DRAFT.md, paper.html and AUDIT.md: ${b.blocks} blocks`); }

@@ -86,6 +86,7 @@ export const TR = {};
   { const s6 = J("disc-sheet-a4-al6-Re1600-t0.1-h0.014.json"), s0 = J("disc-sheet-a4-al0-Re1600-t0.1-h0.014.json"), d = J("disc-disc-a4-al6-Re1600-t0.1-h0.014.json"), c = J("disc-disc-a4-al6-Re1600-t0.1-h0.02.json"); if (!(s6.done && s0.done && d.done)) throw new Error("disc-6 is not finished");
     V.m_rL = sg(s6.CL / S(6, 0.014, 1600).CL - 1); V.m_rD = sg(s6.CD / S(6, 0.014, 1600).CD - 1); V.m_rD0 = sg(s0.CD / S(0, 0.014, 1600).CD - 1); V.m_rfL = sg(s6.CL / S(6, 0.007, 1600).CL - 1); V.m_rfD = sg(s6.CD / S(6, 0.007, 1600).CD - 1); V.m_rfD0 = sg(s0.CD / S(0, 0.007, 1600).CD - 1);
     V.m_wL = sg(d.CL / c.CL - 1); V.m_wD = sg(d.CD / c.CD - 1); V.m_wLD = f2(d.CL / d.CD); V.m_rshLD = f2(s6.CL / s6.CD); }
+  for (const Re of [100, 400]) { V["m_sL_" + Re] = f4(S(6, 0.02, Re).CL); V["m_sD_" + Re] = f4(S(6, 0.02, Re).CD); V["m_sD0_" + Re] = f4(S(0, 0.02, Re).CD); V["m_fL_" + Re] = f4(S(6, 0.007, Re).CL); V["m_fD_" + Re] = f4(S(6, 0.007, Re).CD); }
   const W = M.wing_tets; V.m_w0 = String(Math.round(W["h0 0.02 (disc-5)"] / 1000)); V.m_w11 = String(Math.round(W["h0 0.02, growth 0.11"] / 1000)); V.m_w14 = String(Math.round(W["h0 0.014"] / 1000)); }
 export function fill(text, vals = V) { const missing = []; return { out: text.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vals ? vals[k] : (missing.push(k), m))), missing }; }
 if (process.argv[1] && process.argv[1].endsWith("values.mjs")) console.log(V);
