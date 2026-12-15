@@ -26,8 +26,8 @@ and every pattern with rings. A static assignment ranks those designs first, bec
 room. Capacity rises with the spacing between junctions across designs (the cubic grid, {{sp.cube.0}} m of route per
 junction, carries {{cap.cube.0}} of the peak, {{flat.ratio}} times as much as its blocks laid flat on half the road; the diamond lattice,
 {{sp.diamond.0}} m, {{cap.diamond.0}}), but spacing bought by bridging junctions lowers it in every design.
-A highway one slice up, with ramps that only merge, lets the diamond lattice with roundabouts hold the peak on the
-same road. We know of no earlier study of traffic in a four-dimensional city.
+A highway one slice up, with ramps that only merge, raises what every ring city completes at the peak by
+{{ly.gain}} on the same road, though with one centre none quite holds it. We know of no earlier study of traffic in a four-dimensional city.
 
 ## 1 · Introduction {#sec-1}
 
@@ -385,14 +385,18 @@ lane's path.
 {{table:layers}}
 
 : **Table 6.** The realistic peak with a highway layer paid for from the ground's road; one centre / four centres. With
-the grid engine's steady crossing for lights, {{ly.nflips}} verdicts change ({{ly.flips}}: the lit diamond with one centre
-then locks once it has a highway).
+the grid engine's steady crossing for lights, {{ly.nflips}} verdicts change ({{ly.flips}}: under the steady crossing the lit diamond with one centre
+holds the peak without a highway).
 
-On the same road, a sparse highway lets the diamond lattice with rings hold the peak at {{ly.d150}}, about two thirds
-of the grid's {{ly.grid}} ({{ly.ratio}}, one centre and four). Part of the gain is storage again: less road on the ground lays the pattern out larger, with
-longer streets. The denser highway takes a third of the budget and splits twice as many streets; Voronoi still locks
-at its gyratories. This is the structured airspace question [@sunil2015] on the ground: there, layers buy capacity by
-removing conflicts; here a layer buys it by removing conflicts where they would cost queue room.
+On the same road, a highway raises the trips every ring city completes at the peak with one centre, by {{ly.gain}},
+though none quite holds it: the diamond lattice with rings and a sparse highway completes {{ly.d150done}} of
+{{ly.demand}} an hour, a borderline call. With four centres the diamond with rings already holds the peak
+({{ly.d0}}), and a sparse highway brings its trips to {{ly.d150}}, {{ly.ratio}} of the grid's {{ly.grid4}}. Part of the
+gain is storage again: less road on the ground lays the pattern out larger, with longer streets. The denser highway
+takes a third of the budget and splits twice as many streets; it gains less than the sparse one for Kelvin's foam
+and the diamond, more for the Voronoi city, which still locks at its gyratories.
+This is the structured airspace question [@sunil2015] on the ground: there, layers buy capacity by removing
+conflicts; here a layer buys it by removing conflicts where they would cost queue room.
 
 ## 8 · What sets capacity {#sec-8}
 
@@ -522,7 +526,8 @@ different axes that can cross without meeting. Its grid cut to four-way junction
 than the six-way grid at every size. On one road budget, what decides which designs hold a realistic peak is the queue
 room between junctions, which three-dimensional patterns and roundabouts spend first; a static assignment, blind to it,
 misranks them. Capacity follows the spacing between junctions across designs but cannot be bought by bridging
-junctions or by retrofitting the worst of them. A highway one slice up, whose ramps only merge, can. Next: capacity as a
+junctions or by retrofitting the worst of them. A highway one slice up, whose ramps only merge, raises it, though
+with one centre not to the peak. Next: capacity as a
 throughput curve, grown cities with many histories, a static model that knows storage, and a larger city.
 
 ## Appendix A · A published result recreated {#app-a}

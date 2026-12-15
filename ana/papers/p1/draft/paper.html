@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="222c3b6f319450d071302233f0f0deb97e0cbfd1ceea5d9ef39e1715c05c867c" />
+<meta name="source-sha256" content="13a014d1723a450e5292f06f190dd0c1ec0ead10aa6b3d62163959e11c05b775" />
 <title>Streets as tubes: traffic and capacity in cities on the three-dimensional ground of a four-dimensional world</title>
 <meta name="description" content="Traffic in cities whose ground is three-dimensional: streets as tubes, junctions of six streets, the woodpile, roundabouts, Kelvin, diamond and Voronoi patterns on one road budget, a highway one slice up, and what sets capacity." />
 <meta property="og:type" content="article" />
@@ -74,9 +74,9 @@ designs (the cubic grid, 72 m of route per junction, carries ×2.92 of
 the peak, 1.8 times as much as its blocks laid flat on half the road;
 the diamond lattice, 37 m, ×1.01), but spacing bought by bridging
 junctions lowers it in every design. A highway one slice up, with ramps
-that only merge, lets the diamond lattice with roundabouts hold the peak
-on the same road. We know of no earlier study of traffic in a
-four-dimensional city.</p>
+that only merge, raises what every ring city completes at the peak by
+29%–54% on the same road, though with one centre none quite holds it. We
+know of no earlier study of traffic in a four-dimensional city.</p>
 <h2 id="sec-1">1 · Introduction</h2>
 <p>Since <span class="citation" data-cites="ehrenfest1917">Ehrenfest (<a
 href="#ref-ehrenfest1917" role="doc-biblioref">1918</a>)</span> asked
@@ -1043,10 +1043,9 @@ another lane’s path.</p>
 <table>
 <caption><strong>Table 6.</strong> The realistic peak with a highway
 layer paid for from the ground’s road; one centre / four centres. With
-the grid engine’s steady crossing for lights, 2 verdicts change
-(diamond, lights, every 150 m, 1 centre; diamond, lights, every 100 m, 1
-centre: the lit diamond with one centre then locks once it has a
-highway).</caption>
+the grid engine’s steady crossing for lights, 1 verdicts change
+(diamond, lights, no highway, 1 centre: under the steady crossing the
+lit diamond with one centre holds the peak without a highway).</caption>
 <colgroup>
 <col style="width: 25%" />
 <col style="width: 25%" />
@@ -1064,38 +1063,42 @@ highway).</caption>
 <tbody>
 <tr class="odd">
 <td>diamond, lights</td>
-<td>steady 209 s / steady 212 s</td>
-<td>steady 213 s / steady 192 s</td>
-<td>steady 175 s / steady 164 s</td>
+<td>locking: 9,720 / steady 199 s</td>
+<td>locking: 10,065 / steady 194 s</td>
+<td>locking: 10,095 / steady 168 s</td>
 </tr>
 <tr class="even">
 <td>Kelvin, rings</td>
-<td>locking: 6,000 / locking: 7,380</td>
-<td>locking: 9,810 / steady 119 s</td>
-<td>locking: 8,940 / locking: 10,200</td>
+<td>locking: 6,360 / locking: 6,150</td>
+<td>locking: 9,210 / locking: 10,140</td>
+<td>locking: 8,595 / locking: 8,760</td>
 </tr>
 <tr class="odd">
 <td>diamond, rings</td>
-<td>locking: 5,955 / locking: 9,345</td>
-<td>steady 125 s / steady 114 s</td>
-<td>locking: 9,555 / steady 121 s</td>
+<td>locking: 6,825 / steady 127 s</td>
+<td>locking: 9,750 / steady 117 s</td>
+<td>locking: 9,495 / locking: 10,185</td>
 </tr>
 <tr class="even">
 <td>Voronoi random, rings</td>
-<td>locking: 7,305 / locking: 7,500</td>
-<td>locking: 7,605 / locking: 9,255</td>
-<td>locking: 8,535 / locking: 6,930</td>
+<td>locking: 5,325 / locking: 4,665</td>
+<td>locking: 6,885 / locking: 8,235</td>
+<td>locking: 8,205 / locking: 3,885</td>
 </tr>
 </tbody>
 </table>
-<p>On the same road, a sparse highway lets the diamond lattice with
-rings hold the peak at 114–125 s, about two thirds of the grid’s 168–176
-s (71% and 68%, one centre and four). Part of the gain is storage again:
-less road on the ground lays the pattern out larger, with longer
-streets. The denser highway takes a third of the budget and splits twice
-as many streets; Voronoi still locks at its gyratories. This is the
-structured airspace question <span class="citation"
-data-cites="sunil2015">(<a href="#ref-sunil2015"
+<p>On the same road, a highway raises the trips every ring city
+completes at the peak with one centre, by 29%–54%, though none quite
+holds it: the diamond lattice with rings and a sparse highway completes
+9,750 of 11,520 an hour, a borderline call. With four centres the
+diamond with rings already holds the peak (127 s), and a sparse highway
+brings its trips to 117 s, 69% of the grid’s 168 s. Part of the gain is
+storage again: less road on the ground lays the pattern out larger, with
+longer streets. The denser highway takes a third of the budget and
+splits twice as many streets; it gains less than the sparse one for
+Kelvin’s foam and the diamond, more for the Voronoi city, which still
+locks at its gyratories. This is the structured airspace question <span
+class="citation" data-cites="sunil2015">(<a href="#ref-sunil2015"
 role="doc-biblioref">Sunil et al. 2015</a>)</span> on the ground: there,
 layers buy capacity by removing conflicts; here a layer buys it by
 removing conflicts where they would cost queue room.</p>
@@ -1460,9 +1463,10 @@ room between junctions, which three-dimensional patterns and roundabouts
 spend first; a static assignment, blind to it, misranks them. Capacity
 follows the spacing between junctions across designs but cannot be
 bought by bridging junctions or by retrofitting the worst of them. A
-highway one slice up, whose ramps only merge, can. Next: capacity as a
-throughput curve, grown cities with many histories, a static model that
-knows storage, and a larger city.</p>
+highway one slice up, whose ramps only merge, raises it, though with one
+centre not to the peak. Next: capacity as a throughput curve, grown
+cities with many histories, a static model that knows storage, and a
+larger city.</p>
 <h2 id="app-a">Appendix A · A published result recreated</h2>
 <p>Before trusting the engine on cities nobody has built, we held it to
 a published result in the one setting where the theory is exact: Daganzo
@@ -1780,7 +1784,7 @@ computed from, with the table as the tool printed it beside it.
 <code>provenance.json</code> lists every data file with its SHA-256.
 <code>build.mjs</code> fills this paper’s numbers from the data, and
 <code>test/paper.selftest.mjs</code> holds each claim the text makes
-about a result to that result (50 checks), so a claim that stops holding
+about a result to that result (51 checks), so a claim that stops holding
 fails a test before it reaches a reader. The retrofit runs of section <a
 href="#sec-8-2">8.2</a>, <code>retrofit.json</code> and
 <code>accel.json</code>, were made before runs recorded their commit.

@@ -27,8 +27,8 @@ and every pattern with rings. A static assignment ranks those designs first, bec
 room. Capacity rises with the spacing between junctions across designs (the cubic grid, 72 m of route per
 junction, carries ×2.92 of the peak, 1.8 times as much as its blocks laid flat on half the road; the diamond lattice,
 37 m, ×1.01), but spacing bought by bridging junctions lowers it in every design.
-A highway one slice up, with ramps that only merge, lets the diamond lattice with roundabouts hold the peak on the
-same road. We know of no earlier study of traffic in a four-dimensional city.
+A highway one slice up, with ramps that only merge, raises what every ring city completes at the peak by
+29%–54% on the same road, though with one centre none quite holds it. We know of no earlier study of traffic in a four-dimensional city.
 
 ## 1 · Introduction {#sec-1}
 
@@ -444,20 +444,24 @@ lane's path.
 
 | ground | no highway | highway every 150 m | highway every 100 m |
 | --- | --- | --- | --- |
-| diamond, lights | steady 209 s / steady 212 s | steady 213 s / steady 192 s | steady 175 s / steady 164 s |
-| Kelvin, rings | locking: 6,000 / locking: 7,380 | locking: 9,810 / steady 119 s | locking: 8,940 / locking: 10,200 |
-| diamond, rings | locking: 5,955 / locking: 9,345 | steady 125 s / steady 114 s | locking: 9,555 / steady 121 s |
-| Voronoi random, rings | locking: 7,305 / locking: 7,500 | locking: 7,605 / locking: 9,255 | locking: 8,535 / locking: 6,930 |
+| diamond, lights | locking: 9,720 / steady 199 s | locking: 10,065 / steady 194 s | locking: 10,095 / steady 168 s |
+| Kelvin, rings | locking: 6,360 / locking: 6,150 | locking: 9,210 / locking: 10,140 | locking: 8,595 / locking: 8,760 |
+| diamond, rings | locking: 6,825 / steady 127 s | locking: 9,750 / steady 117 s | locking: 9,495 / locking: 10,185 |
+| Voronoi random, rings | locking: 5,325 / locking: 4,665 | locking: 6,885 / locking: 8,235 | locking: 8,205 / locking: 3,885 |
 
 : **Table 6.** The realistic peak with a highway layer paid for from the ground's road; one centre / four centres. With
-the grid engine's steady crossing for lights, 2 verdicts change (diamond, lights, every 150 m, 1 centre; diamond, lights, every 100 m, 1 centre: the lit diamond with one centre
-then locks once it has a highway).
+the grid engine's steady crossing for lights, 1 verdicts change (diamond, lights, no highway, 1 centre: under the steady crossing the lit diamond with one centre
+holds the peak without a highway).
 
-On the same road, a sparse highway lets the diamond lattice with rings hold the peak at 114–125 s, about two thirds
-of the grid's 168–176 s (71% and 68%, one centre and four). Part of the gain is storage again: less road on the ground lays the pattern out larger, with
-longer streets. The denser highway takes a third of the budget and splits twice as many streets; Voronoi still locks
-at its gyratories. This is the structured airspace question [@sunil2015] on the ground: there, layers buy capacity by
-removing conflicts; here a layer buys it by removing conflicts where they would cost queue room.
+On the same road, a highway raises the trips every ring city completes at the peak with one centre, by 29%–54%,
+though none quite holds it: the diamond lattice with rings and a sparse highway completes 9,750 of
+11,520 an hour, a borderline call. With four centres the diamond with rings already holds the peak
+(127 s), and a sparse highway brings its trips to 117 s, 69% of the grid's 168 s. Part of the
+gain is storage again: less road on the ground lays the pattern out larger, with longer streets. The denser highway
+takes a third of the budget and splits twice as many streets; it gains less than the sparse one for Kelvin's foam
+and the diamond, more for the Voronoi city, which still locks at its gyratories.
+This is the structured airspace question [@sunil2015] on the ground: there, layers buy capacity by removing
+conflicts; here a layer buys it by removing conflicts where they would cost queue room.
 
 ## 8 · What sets capacity {#sec-8}
 
@@ -611,7 +615,8 @@ different axes that can cross without meeting. Its grid cut to four-way junction
 than the six-way grid at every size. On one road budget, what decides which designs hold a realistic peak is the queue
 room between junctions, which three-dimensional patterns and roundabouts spend first; a static assignment, blind to it,
 misranks them. Capacity follows the spacing between junctions across designs but cannot be bought by bridging
-junctions or by retrofitting the worst of them. A highway one slice up, whose ramps only merge, can. Next: capacity as a
+junctions or by retrofitting the worst of them. A highway one slice up, whose ramps only merge, raises it, though
+with one centre not to the peak. Next: capacity as a
 throughput curve, grown cities with many histories, a static model that knows storage, and a larger city.
 
 ## Appendix A · A published result recreated {#app-a}
@@ -709,7 +714,7 @@ a raw run in `ana/papers/p1/data/runs/`: each file holds the tool, its arguments
 whether the tree was clean, and every record its table is computed from, with the table as the tool printed it beside
 it. `rerun.mjs` makes any of them again. `provenance.json` lists every data file with its SHA-256. `build.mjs` fills
 this paper's numbers from the data, and `test/paper.selftest.mjs` holds each claim the text makes about a result to
-that result (50 checks), so a claim that stops holding fails a test before it reaches a reader. The
+that result (51 checks), so a claim that stops holding fails a test before it reaches a reader. The
 retrofit runs of section [8.2](#sec-8-2), `retrofit.json` and `accel.json`, were made before runs recorded their commit. Appendix [A](#app-a)'s ring is `data/runs/mfdring.json`
 (`ana/dice/tools/mfdring.mjs`); its theory is `data/mfd-theory.json`, which `mfdtheory.mjs` computes from that run with
 `ana/dice/js/mfd.js` (checked against the paper's Table 1 by `ana/dice/test/mfd.selftest.mjs`).

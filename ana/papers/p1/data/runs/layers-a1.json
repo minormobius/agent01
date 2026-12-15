@@ -13,11 +13,11 @@
  },
  "K": 4,
  "MINS": 12,
- "commit": "07784f04b453bbb6aacedb06e1d1b0ee11d43a1f",
+ "commit": "435e0970c73eefdbcf3167b93e62a4e2e35ba1d9",
  "dirty": false,
  "node": "v22.23.5",
- "started": "2026-12-13T21:15:46.510Z",
- "finished": "2026-12-13T21:23:54.498Z",
+ "started": "2026-12-15T03:00:35.178Z",
+ "finished": "2026-12-15T03:09:30.622Z",
  "results": [
   {
    "g": "diamond, lights",
@@ -25,14 +25,37 @@
    "centres": 1,
    "load": 1,
    "demand": 11520,
-   "done": 10424.999999998028,
-   "trip": 213.13640287770897,
-   "active": 751,
-   "grow": 16.75,
-   "onHighway": 39,
+   "done": 10064.999999998094,
+   "trip": 204.02175856931044,
+   "active": 769,
+   "grow": 25.75,
+   "onHighway": 51.25,
    "wait": {
-    "ramp": 43,
-    "ground": 383
+    "ramp": 50,
+    "ground": 425
+   },
+   "steady": false,
+   "hw": {
+    "road": 2400,
+    "ramps": 36,
+    "rampRoad": 752.4968399741903,
+    "ground": 17119.612480568194
+   }
+  },
+  {
+   "g": "diamond, lights",
+   "sp": 150,
+   "centres": 4,
+   "load": 1,
+   "demand": 11520,
+   "done": 10529.999999998008,
+   "trip": 194.1988603988725,
+   "active": 627,
+   "grow": 8.75,
+   "onHighway": 26.5,
+   "wait": {
+    "ramp": 18,
+    "ground": 293
    },
    "steady": true,
    "hw": {
@@ -44,315 +67,292 @@
   },
   {
    "g": "diamond, lights",
+   "sp": 0,
+   "centres": 1,
+   "load": 1,
+   "demand": 11520,
+   "done": 9719.999999998161,
+   "trip": 218.98858024692512,
+   "active": 838,
+   "grow": 29,
+   "onHighway": 0,
+   "wait": {
+    "ramp": 0,
+    "ground": 600
+   },
+   "steady": false,
+   "hw": null
+  },
+  {
+   "g": "diamond, lights",
+   "sp": 0,
+   "centres": 4,
+   "load": 1,
+   "demand": 11520,
+   "done": 10949.999999997928,
+   "trip": 198.93397260275242,
+   "active": 697,
+   "grow": 17.5,
+   "onHighway": 0,
+   "wait": {
+    "ramp": 0,
+    "ground": 397
+   },
+   "steady": true,
+   "hw": null
+  },
+  {
+   "g": "diamond, lights",
+   "sp": 100,
+   "centres": 1,
+   "load": 1,
+   "demand": 11520,
+   "done": 10094.99999999809,
+   "trip": 188.44487369986368,
+   "active": 697,
+   "grow": 17,
+   "onHighway": 153.75,
+   "wait": {
+    "ramp": 150,
+    "ground": 260
+   },
+   "steady": false,
+   "hw": {
+    "road": 5400,
+    "ramps": 81,
+    "rampRoad": 1886.1417466509392,
+    "ground": 14717.095723705734
+   }
+  },
+  {
+   "g": "diamond, lights",
+   "sp": 100,
+   "centres": 4,
+   "load": 1,
+   "demand": 11520,
+   "done": 10649.999999997985,
+   "trip": 168.09239436621021,
+   "active": 615,
+   "grow": 15.75,
+   "onHighway": 113,
+   "wait": {
+    "ramp": 101,
+    "ground": 227
+   },
+   "steady": true,
+   "hw": {
+    "road": 5400,
+    "ramps": 81,
+    "rampRoad": 1886.1417466509392,
+    "ground": 14717.095723705734
+   }
+  },
+  {
+   "g": "Kelvin, rings",
+   "sp": 0,
+   "centres": 1,
+   "load": 1,
+   "demand": 11520,
+   "done": 6359.999999998797,
+   "trip": 148.17830188680145,
+   "active": 784,
+   "grow": 76.75,
+   "onHighway": 0,
+   "wait": {
+    "ramp": 0,
+    "ground": 510
+   },
+   "steady": false,
+   "hw": null
+  },
+  {
+   "g": "Kelvin, rings",
+   "sp": 0,
+   "centres": 4,
+   "load": 1,
+   "demand": 11520,
+   "done": 6149.999999998836,
+   "trip": 146.438048780496,
+   "active": 880,
+   "grow": 85.75,
+   "onHighway": 0,
+   "wait": {
+    "ramp": 0,
+    "ground": 698
+   },
+   "steady": false,
+   "hw": null
+  },
+  {
+   "g": "Kelvin, rings",
    "sp": 150,
+   "centres": 1,
+   "load": 1,
+   "demand": 11520,
+   "done": 9209.999999998257,
+   "trip": 135.46482084691618,
+   "active": 631,
+   "grow": 44.75,
+   "onHighway": 110.25,
+   "wait": {
+    "ramp": 133,
+    "ground": 242
+   },
+   "steady": false,
+   "hw": {
+    "road": 2400,
+    "ramps": 36,
+    "rampRoad": 979.045411663465,
+    "ground": 18755.72067515387
+   }
+  },
+  {
+   "g": "Kelvin, rings",
+   "sp": 150,
+   "centres": 4,
+   "load": 1,
+   "demand": 11520,
+   "done": 10139.999999998081,
+   "trip": 126.61656804734878,
+   "active": 518,
+   "grow": 24,
+   "onHighway": 97,
+   "wait": {
+    "ramp": 75,
+    "ground": 112
+   },
+   "steady": false,
+   "hw": {
+    "road": 2400,
+    "ramps": 36,
+    "rampRoad": 979.045411663465,
+    "ground": 18755.72067515387
+   }
+  },
+  {
+   "g": "Kelvin, rings",
+   "sp": 100,
+   "centres": 1,
+   "load": 1,
+   "demand": 11520,
+   "done": 8594.999999998374,
+   "trip": 139.19685863875475,
+   "active": 641,
+   "grow": 48.25,
+   "onHighway": 129.75,
+   "wait": {
+    "ramp": 140,
+    "ground": 178
+   },
+   "steady": false,
+   "hw": {
+    "road": 5100,
+    "ramps": 78,
+    "rampRoad": 2154.355421731155,
+    "ground": 12628.584735975232
+   }
+  },
+  {
+   "g": "Kelvin, rings",
+   "sp": 100,
+   "centres": 4,
+   "load": 1,
+   "demand": 11520,
+   "done": 8759.999999998343,
+   "trip": 124.69965753425817,
+   "active": 562,
+   "grow": 46.25,
+   "onHighway": 102.75,
+   "wait": {
+    "ramp": 59,
+    "ground": 156
+   },
+   "steady": false,
+   "hw": {
+    "road": 5100,
+    "ramps": 78,
+    "rampRoad": 2154.355421731155,
+    "ground": 12628.584735975232
+   }
+  },
+  {
+   "g": "diamond, rings",
+   "sp": 150,
+   "centres": 1,
+   "load": 1,
+   "demand": 11520,
+   "done": 9749.999999998156,
+   "trip": 128.2575384615505,
+   "active": 491,
+   "grow": 23.25,
+   "onHighway": 54,
+   "wait": {
+    "ramp": 24,
+    "ground": 93
+   },
+   "steady": false,
+   "hw": {
+    "road": 2400,
+    "ramps": 36,
+    "rampRoad": 783.615577277438,
+    "ground": 17227.980256771556
+   }
+  },
+  {
+   "g": "diamond, rings",
+   "sp": 150,
+   "centres": 4,
+   "load": 1,
+   "demand": 11520,
+   "done": 11114.999999997897,
+   "trip": 116.99487179488312,
+   "active": 439,
+   "grow": 12.75,
+   "onHighway": 40.25,
+   "wait": {
+    "ramp": 20,
+    "ground": 51
+   },
+   "steady": true,
+   "hw": {
+    "road": 2400,
+    "ramps": 36,
+    "rampRoad": 783.615577277438,
+    "ground": 17227.980256771556
+   }
+  },
+  {
+   "g": "diamond, rings",
+   "sp": 0,
    "centres": 4,
    "load": 1,
    "demand": 11520,
    "done": 10664.999999997983,
-   "trip": 191.84247538679256,
-   "active": 638,
-   "grow": 6.75,
-   "onHighway": 26,
-   "wait": {
-    "ramp": 10,
-    "ground": 280
-   },
-   "steady": true,
-   "hw": {
-    "road": 2400,
-    "ramps": 36,
-    "rampRoad": 752.4968399741903,
-    "ground": 17119.612480568194
-   }
-  },
-  {
-   "g": "diamond, lights",
-   "sp": 0,
-   "centres": 1,
-   "load": 1,
-   "demand": 11520,
-   "done": 10844.999999997948,
-   "trip": 208.6168741355576,
-   "active": 731,
-   "grow": 10.75,
+   "trip": 126.62081575247264,
+   "active": 447,
+   "grow": 11.25,
    "onHighway": 0,
    "wait": {
     "ramp": 0,
-    "ground": 454
+    "ground": 60
    },
    "steady": true,
-   "hw": null
-  },
-  {
-   "g": "diamond, lights",
-   "sp": 0,
-   "centres": 4,
-   "load": 1,
-   "demand": 11520,
-   "done": 11879.999999997752,
-   "trip": 212.094191919203,
-   "active": 677,
-   "grow": -5.5,
-   "onHighway": 0,
-   "wait": {
-    "ramp": 0,
-    "ground": 401
-   },
-   "steady": true,
-   "hw": null
-  },
-  {
-   "g": "diamond, lights",
-   "sp": 100,
-   "centres": 1,
-   "load": 1,
-   "demand": 11520,
-   "done": 10769.999999997961,
-   "trip": 174.6651810585079,
-   "active": 591,
-   "grow": 15.75,
-   "onHighway": 51.25,
-   "wait": {
-    "ramp": 31,
-    "ground": 266
-   },
-   "steady": true,
-   "hw": {
-    "road": 5400,
-    "ramps": 81,
-    "rampRoad": 1886.1417466509392,
-    "ground": 14717.095723705734
-   }
-  },
-  {
-   "g": "diamond, lights",
-   "sp": 100,
-   "centres": 4,
-   "load": 1,
-   "demand": 11520,
-   "done": 11024.999999997914,
-   "trip": 164.19428571429796,
-   "active": 551,
-   "grow": 10.25,
-   "onHighway": 38.5,
-   "wait": {
-    "ramp": 5,
-    "ground": 231
-   },
-   "steady": true,
-   "hw": {
-    "road": 5400,
-    "ramps": 81,
-    "rampRoad": 1886.1417466509392,
-    "ground": 14717.095723705734
-   }
-  },
-  {
-   "g": "Kelvin, rings",
-   "sp": 0,
-   "centres": 1,
-   "load": 1,
-   "demand": 11520,
-   "done": 5999.999999998864,
-   "trip": 111.3955000000104,
-   "active": 826,
-   "grow": 87,
-   "onHighway": 0,
-   "wait": {
-    "ramp": 0,
-    "ground": 570
-   },
-   "steady": false,
-   "hw": null
-  },
-  {
-   "g": "Kelvin, rings",
-   "sp": 0,
-   "centres": 4,
-   "load": 1,
-   "demand": 11520,
-   "done": 7379.999999998604,
-   "trip": 117.12886178862722,
-   "active": 761,
-   "grow": 66.5,
-   "onHighway": 0,
-   "wait": {
-    "ramp": 0,
-    "ground": 503
-   },
-   "steady": false,
-   "hw": null
-  },
-  {
-   "g": "Kelvin, rings",
-   "sp": 150,
-   "centres": 1,
-   "load": 1,
-   "demand": 11520,
-   "done": 9809.999999998145,
-   "trip": 122.86574923548555,
-   "active": 511,
-   "grow": 28.75,
-   "onHighway": 40.75,
-   "wait": {
-    "ramp": 39,
-    "ground": 102
-   },
-   "steady": false,
-   "hw": {
-    "road": 2400,
-    "ramps": 36,
-    "rampRoad": 979.045411663465,
-    "ground": 18755.72067515387
-   }
-  },
-  {
-   "g": "Kelvin, rings",
-   "sp": 150,
-   "centres": 4,
-   "load": 1,
-   "demand": 11520,
-   "done": 10409.99999999803,
-   "trip": 118.64293948127906,
-   "active": 460,
-   "grow": 17.75,
-   "onHighway": 68.5,
-   "wait": {
-    "ramp": 57,
-    "ground": 61
-   },
-   "steady": true,
-   "hw": {
-    "road": 2400,
-    "ramps": 36,
-    "rampRoad": 979.045411663465,
-    "ground": 18755.72067515387
-   }
-  },
-  {
-   "g": "Kelvin, rings",
-   "sp": 100,
-   "centres": 1,
-   "load": 1,
-   "demand": 11520,
-   "done": 8939.999999998308,
-   "trip": 127.02080536913991,
-   "active": 591,
-   "grow": 40,
-   "onHighway": 75.5,
-   "wait": {
-    "ramp": 31,
-    "ground": 211
-   },
-   "steady": false,
-   "hw": {
-    "road": 5100,
-    "ramps": 78,
-    "rampRoad": 2154.355421731155,
-    "ground": 12628.584735975232
-   }
-  },
-  {
-   "g": "Kelvin, rings",
-   "sp": 100,
-   "centres": 4,
-   "load": 1,
-   "demand": 11520,
-   "done": 10199.99999999807,
-   "trip": 125.43676470589341,
-   "active": 513,
-   "grow": 28.25,
-   "onHighway": 66.75,
-   "wait": {
-    "ramp": 19,
-    "ground": 100
-   },
-   "steady": false,
-   "hw": {
-    "road": 5100,
-    "ramps": 78,
-    "rampRoad": 2154.355421731155,
-    "ground": 12628.584735975232
-   }
-  },
-  {
-   "g": "diamond, rings",
-   "sp": 150,
-   "centres": 1,
-   "load": 1,
-   "demand": 11520,
-   "done": 10424.999999998028,
-   "trip": 125.18187050360947,
-   "active": 509,
-   "grow": 25.25,
-   "onHighway": 31.75,
-   "wait": {
-    "ramp": 14,
-    "ground": 135
-   },
-   "steady": true,
-   "hw": {
-    "road": 2400,
-    "ramps": 36,
-    "rampRoad": 783.615577277438,
-    "ground": 17227.980256771556
-   }
-  },
-  {
-   "g": "diamond, rings",
-   "sp": 150,
-   "centres": 4,
-   "load": 1,
-   "demand": 11520,
-   "done": 10844.999999997948,
-   "trip": 113.79142461965236,
-   "active": 423,
-   "grow": 13.5,
-   "onHighway": 35.5,
-   "wait": {
-    "ramp": 4,
-    "ground": 36
-   },
-   "steady": true,
-   "hw": {
-    "road": 2400,
-    "ramps": 36,
-    "rampRoad": 783.615577277438,
-    "ground": 17227.980256771556
-   }
-  },
-  {
-   "g": "diamond, rings",
-   "sp": 0,
-   "centres": 1,
-   "load": 1,
-   "demand": 11520,
-   "done": 5954.999999998873,
-   "trip": 106.10680100756633,
-   "active": 862,
-   "grow": 93.25,
-   "onHighway": 0,
-   "wait": {
-    "ramp": 0,
-    "ground": 620
-   },
-   "steady": false,
    "hw": null
   },
   {
    "g": "diamond, rings",
    "sp": 0,
-   "centres": 4,
+   "centres": 1,
    "load": 1,
    "demand": 11520,
-   "done": 9344.999999998232,
-   "trip": 117.23306581060599,
-   "active": 543,
-   "grow": 41,
+   "done": 6824.9999999987085,
+   "trip": 132.56175824176648,
+   "active": 763,
+   "grow": 71.25,
    "onHighway": 0,
    "wait": {
     "ramp": 0,
-    "ground": 207
+    "ground": 562
    },
    "steady": false,
    "hw": null
@@ -363,32 +363,14 @@
    "centres": 1,
    "load": 1,
    "demand": 11520,
-   "done": 7304.999999998618,
-   "trip": 142.54496919919043,
-   "active": 804,
-   "grow": 65.25,
+   "done": 5324.999999998992,
+   "trip": 138.16000000000986,
+   "active": 1005,
+   "grow": 85.75,
    "onHighway": 0,
    "wait": {
     "ramp": 0,
-    "ground": 552
-   },
-   "steady": false,
-   "hw": null
-  },
-  {
-   "g": "Voronoi random, rings",
-   "sp": 0,
-   "centres": 4,
-   "load": 1,
-   "demand": 11520,
-   "done": 7499.999999998581,
-   "trip": 153.40720000001045,
-   "active": 817,
-   "grow": 60,
-   "onHighway": 0,
-   "wait": {
-    "ramp": 0,
-    "ground": 576
+    "ground": 826
    },
    "steady": false,
    "hw": null
@@ -396,42 +378,42 @@
   {
    "g": "diamond, rings",
    "sp": 100,
-   "centres": 1,
-   "load": 1,
-   "demand": 11520,
-   "done": 9554.999999998192,
-   "trip": 121.03830455260152,
-   "active": 561,
-   "grow": 37,
-   "onHighway": 68.75,
-   "wait": {
-    "ramp": 43,
-    "ground": 182
-   },
-   "steady": false,
-   "hw": {
-    "road": 5400,
-    "ramps": 81,
-    "rampRoad": 1843.6904697143768,
-    "ground": 14272.09566142161
-   }
-  },
-  {
-   "g": "diamond, rings",
-   "sp": 100,
    "centres": 4,
    "load": 1,
    "demand": 11520,
-   "done": 10574.999999998,
-   "trip": 120.6436879432742,
-   "active": 468,
-   "grow": 22.25,
+   "done": 10184.999999998074,
+   "trip": 131.50927835052886,
+   "active": 442,
+   "grow": 17,
    "onHighway": 64.75,
    "wait": {
-    "ramp": 3,
-    "ground": 49
+    "ramp": 11,
+    "ground": 51
    },
-   "steady": true,
+   "steady": false,
+   "hw": {
+    "road": 5400,
+    "ramps": 81,
+    "rampRoad": 1843.6904697143768,
+    "ground": 14272.09566142161
+   }
+  },
+  {
+   "g": "diamond, rings",
+   "sp": 100,
+   "centres": 1,
+   "load": 1,
+   "demand": 11520,
+   "done": 9494.999999998203,
+   "trip": 147.44391785151376,
+   "active": 592,
+   "grow": 35.5,
+   "onHighway": 105,
+   "wait": {
+    "ramp": 78,
+    "ground": 137
+   },
+   "steady": false,
    "hw": {
     "road": 5400,
     "ramps": 81,
@@ -441,41 +423,36 @@
   },
   {
    "g": "Voronoi random, rings",
-   "sp": 100,
-   "centres": 1,
+   "sp": 0,
+   "centres": 4,
    "load": 1,
    "demand": 11520,
-   "done": 8534.999999998385,
-   "trip": 154.58277680141714,
-   "active": 673,
-   "grow": 44,
-   "onHighway": 73,
+   "done": 4664.999999999117,
+   "trip": 135.3588424437362,
+   "active": 1064,
+   "grow": 96.75,
+   "onHighway": 0,
    "wait": {
-    "ramp": 99,
-    "ground": 284
+    "ramp": 0,
+    "ground": 922
    },
    "steady": false,
-   "hw": {
-    "road": 4700,
-    "ramps": 72,
-    "rampRoad": 2195.272889806934,
-    "ground": 14753.505417590179
-   }
+   "hw": null
   },
   {
    "g": "Voronoi random, rings",
    "sp": 100,
-   "centres": 4,
+   "centres": 1,
    "load": 1,
    "demand": 11520,
-   "done": 6929.9999999986885,
-   "trip": 154.60476190477135,
-   "active": 834,
-   "grow": 67,
-   "onHighway": 118.5,
+   "done": 8204.999999998448,
+   "trip": 154.54625228520274,
+   "active": 713,
+   "grow": 43,
+   "onHighway": 196.25,
    "wait": {
-    "ramp": 219,
-    "ground": 340
+    "ramp": 218,
+    "ground": 205
    },
    "steady": false,
    "hw": {
@@ -491,14 +468,14 @@
    "centres": 1,
    "load": 1,
    "demand": 11520,
-   "done": 7604.99999999856,
-   "trip": 152.44615384616466,
-   "active": 790,
-   "grow": 56.75,
-   "onHighway": 92.75,
+   "done": 6884.999999998698,
+   "trip": 151.25838779957456,
+   "active": 830,
+   "grow": 64.75,
+   "onHighway": 148.75,
    "wait": {
-    "ramp": 129,
-    "ground": 421
+    "ramp": 196,
+    "ground": 440
    },
    "steady": false,
    "hw": {
@@ -510,18 +487,41 @@
   },
   {
    "g": "Voronoi random, rings",
+   "sp": 100,
+   "centres": 4,
+   "load": 1,
+   "demand": 11520,
+   "done": 3884.999999999265,
+   "trip": 139.4710424710486,
+   "active": 1169,
+   "grow": 108.75,
+   "onHighway": 297,
+   "wait": {
+    "ramp": 397,
+    "ground": 612
+   },
+   "steady": false,
+   "hw": {
+    "road": 4700,
+    "ramps": 72,
+    "rampRoad": 2195.272889806934,
+    "ground": 14753.505417590179
+   }
+  },
+  {
+   "g": "Voronoi random, rings",
    "sp": 150,
    "centres": 4,
    "load": 1,
    "demand": 11520,
-   "done": 9254.99999999825,
-   "trip": 147.23565640195505,
-   "active": 650,
-   "grow": 32.25,
-   "onHighway": 58,
+   "done": 8234.999999998441,
+   "trip": 152.03788706740437,
+   "active": 739,
+   "grow": 45.75,
+   "onHighway": 129,
    "wait": {
-    "ramp": 44,
-    "ground": 347
+    "ramp": 188,
+    "ground": 313
    },
    "steady": false,
    "hw": {
