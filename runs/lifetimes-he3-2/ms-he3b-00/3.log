@@ -1,0 +1,19 @@
+$ node four/atom/tools/mainseq.mjs net 1e-19 1.5152 ladder 1
+1 M_Ch: L 3.213e+44 W, Tc 20.28 MK, Teff 21443 K, core t½ 46.9 Gyr
+0.8 M_Ch: L 6.911e+43 W, R 4.289e+8 m, Tc 18.15 MK, Teff 17115 K, core t½ 241 Gyr
+0.63 M_Ch: L 1.204e+43 W, R 3.942e+8 m, Tc 15.01 MK, Teff 12695 K, core t½ 2.87e+3 Gyr
+0.5 M_Ch: L 1.955e+42 W, R 3.774e+8 m, Tc 12.15 MK, Teff 9058 K, core t½ 1.09e+4 Gyr
+0.4 M_Ch: L 3.063e+41 W, R 3.520e+8 m, Tc 10.00 MK, Teff 6520 K, core t½ 4.18e+4 Gyr
+0.32 M_Ch: stopped (stalled)
+1.25 M_Ch: L 1.359e+45 W, R 5.713e+8 m, Tc 22.19 MK, Teff 26148 K, core t½ 11.7 Gyr
+1.6 M_Ch: L 6.065e+45 W, R 6.781e+8 m, Tc 24.24 MK, Teff 31819 K, core t½ 3.35 Gyr
+2 M_Ch: L 2.180e+46 W, R 7.919e+8 m, Tc 26.15 MK, Teff 37445 K, core t½ 1.18 Gyr
+2.5 M_Ch: L 7.426e+46 W, R 9.243e+8 m, Tc 28.15 MK, Teff 43610 K, core t½ 0.447 Gyr
+3.2 M_Ch: L 2.750e+47 W, R 1.094e+9 m, Tc 30.54 MK, Teff 51213 K, core t½ 0.172 Gyr
+4 M_Ch: L 8.706e+47 W, R 1.270e+9 m, Tc 32.92 MK, Teff 58961 K, core t½ 0.0717 Gyr
+5 M_Ch: L 2.689e+48 W, R 1.471e+9 m, Tc 35.49 MK, Teff 67642 K, core t½ 0.0305 Gyr
+wrote net-1e-19-1.5152-ladder-ff1.json
+(node:2575) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/runner/work/agent01/agent01/four/atom/js/mainseq.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/runner/work/agent01/agent01/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

@@ -1,0 +1,33 @@
+{
+ "group": "ms-he3b-07",
+ "status": [
+  {
+   "cmd": "node four/atom/tools/mainseq.mjs net 1e-11 1.85 ladder 1",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 235
+  },
+  {
+   "cmd": "node four/atom/tools/mainseq.mjs net 1e-16 1.85 ladder 1",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 694
+  },
+  {
+   "cmd": "node four/atom/tools/mainseq.mjs net 2.05e-17 1.85 ladder 1",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 1121
+  },
+  {
+   "cmd": "node four/atom/tools/mainseq.mjs net 1e-19 1.85 ladder 1",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 947
+  }
+ ]
+}
