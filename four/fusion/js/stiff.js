@@ -41,3 +41,24 @@ export function integrate({ Y0, be, fi, target, tmax = Infinity, maxSteps = 2000
   }
   return { t, Y, snaps, stop: "steps" };
 }
+
+/* A burn over a fixed span dt with the same error control (for the evolution's per-shell burns, fusion/js/shell4.js):
+   be(S, h) is one backward-Euler step returning { Y, E } (E the energy released over it) or null if its Newton solve
+   failed. Each step is a full step and two halves; their difference is the local error (atol + rtol·|Y| per species);
+   Y and E taken as the Richardson combination 2·(half, half) − full. Returns { Y, E, steps }. Added 2026-12-14: the
+   shells' old burn (backward Euler, steps up to 25% change, no error control) under-burnt hydrogen by up to 1.6% over a
+   structure step (s 1.5152, X_H 0.4, ΔX 0.01). */
+export function span({ Y0, be, dt, rtol = 1e-3, atol = 1e-8, h0 = dt / 32, maxSteps = 5000 }) {
+  const n = Y0.length; let Y = Float64Array.from(Y0), t = 0, h = h0, E = 0, steps = 0;
+  while (t < dt * (1 - 1e-12)) {
+    if (++steps > maxSteps) throw new Error(`stiff span: no end after ${maxSteps} steps (${t.toExponential(2)} of ${dt.toExponential(2)} s)`);
+    if (t + h > dt) h = dt - t;
+    const full = be(Y, h), a = full && be(Y, h / 2), b = a && be(a.Y, h / 2);
+    if (!b) { h /= 4; continue; }
+    let err = 0; const X = new Float64Array(n);
+    for (let i = 0; i < n; i++) { X[i] = Math.max(0, 2 * b.Y[i] - full.Y[i]); err = Math.max(err, Math.abs(b.Y[i] - full.Y[i]) / (atol + rtol * Math.max(Math.abs(b.Y[i]), Math.abs(Y[i])))); }
+    if (err > 1) { h *= Math.max(0.1, 0.9 / Math.sqrt(err)); continue; }
+    E += 2 * (a.E + b.E) - full.E; Y = X; t += h; h *= Math.min(4, 0.9 / Math.sqrt(Math.max(err, 1e-10)));
+  }
+  return { Y, E, steps };
+}

@@ -1106,6 +1106,26 @@ for games, and this is a modelling programme with publications to come. The game
   prescribed force, 1/r law, 3D calibration and fixed masses; the rate and the critical Δm depend on the gap model.
   Carried, not recomputed: the explosion crossing (neutrino4's absorption Q moves a few %), the capture thresholds in the
   collapse (5–15 MeV, small shifts), the drop's valley (~0.1 charge at A 274).
+  **Astra's audit of A9 (2026-12-14): the burns' integrator was wrong, and is fixed.** net4.js and net.js `run()` took
+  backward-Euler steps of up to 25% change with no time-error control and reported the first step past the fuel target:
+  half-lives 1.4–4% long at s ≤ 1.65, 11–17% from 1.7 (mostly the overshoot), 634 of 2316 table half-lives off > 10%.
+  `fusion/js/stiff.js` `integrate` (default in both; `legacy: true` replays the old loop, kept only for the widgets
+  life.js/world.js): each step a BE step and two half steps, local error ≤ rtol·|Y| + atol (1e-5, 1e-10), Richardson
+  state, the crossing step redone by secant + bisection to land the fuel on target to 1e-8, tmax landed exactly. Against
+  Astra's SciPy BDF at A9's nine cells: within 0.0012% (eps4check.json). **eps4.json rebuilt** at 60 T points a decade
+  (121 × 11; the old 15 a decade interpolated 1–4% wrong between cells at s ≤ 1.65), ~90 min a strength: run strengths in
+  parallel with `ONLY=<s,…> PART=<f>` and join with `MERGE=<f,…>` (sorted by s). At every G 10⁻¹⁷ analogue centre the
+  table is within 0.18% of a direct burn (gate 1%). **Ours' calibration moves:** the zero-age Sun's core t½ is 10.41 Gyr
+  on the fixed burn (11.13 legacy; lifetimes4 writes both). **The shells' burns too** (shell4.js `burnK`, evolve's): the
+  old loop under-burnt hydrogen by up to 1.6% a structure step (s 1.5152, X_H 0.4, ΔX 0.01); now `stiff.js` `span`
+  (Richardson on Y and E, rtol 1e-3, atol 1e-8): ≤ 0.02% in H and E, ≤ 0.04% in any species, 2–3× the old cost (a few ms
+  a shell). `BURN4=legacy` replays the old burn (committed tracks before 2026-12-15). Ours' shell.js keeps its old burn
+  (ours is not rerun). **mainseq.mjs, two fixes the new table needed:** its bilinear lookup extrapolated past the grid on
+  the last cell's slopes, and on the 4× finer T grid the cross term ran away (ε̄ 10⁻¹² W/kg at 5 GK): outside the grid it
+  now extrapolates from a bracket ≥ 1/15 decade wide (inside unchanged; eps4check's copy too); and `firstStar`'s
+  diffusion bracket stops at the table's top (`Ttop`), since at s 1.5152 the capture's hot corner flattens ε̄ in ρ and
+  extrapolating it to 5 GK left no crossing (the stale table's "no first star" at G 10⁻²⁰ / 4 × 10⁻¹⁷ / 3.17 × 10⁻¹⁷ /
+  10⁻²³ s 1.5152 and 10⁻²³ s 1.65).
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,

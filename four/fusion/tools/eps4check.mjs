@@ -72,8 +72,13 @@ const points = NINE.map((p) => audited(p)), corner = audited(HOT, { no59: (r) =>
 // 2. the table between its cells, at the Sun analogues' centres
 function lookup(tab, key, T, rho) {
   const lT = E.T.map(Math.log), lR = E.rho.map(Math.log), x = Math.log(T), y = Math.log(rho), at = (i, j) => { const v = tab.grid[i][j][key]; return v == null || !(v > 0) ? null : Math.log(v); };
-  const idx = (g, v) => { let i = 0; while (i < g.length - 2 && g[i + 1] < v) i++; return [i, (v - g[i]) / (g[i + 1] - g[i])]; };
-  const [i, u] = idx(lT, x), [j, w] = idx(lR, y), c = [at(i, j), at(i + 1, j), at(i, j + 1), at(i + 1, j + 1)];
+  // outside the grid, extrapolate from a bracket at least 1/15 decade wide (2026-12-15: on the 60-a-decade T grid the
+  // last cell's slopes, carried 1.7 decades to the first star's 5 GK bracket, let the cross term run away; 1/15 decade
+  // was the old grid's spacing, so outside the grid the law extrapolates as it did); inside, the cell itself
+  const idx = (g, v) => { const n = g.length, B = Math.max(1, Math.ceil(Math.log(10) / 15 / (g[1] - g[0]) - 1e-9));
+    if (v > g[n - 1]) return [n - 1 - B, (v - g[n - 1 - B]) / (g[n - 1] - g[n - 1 - B]), n - 1]; if (v < g[0]) return [0, (v - g[0]) / (g[B] - g[0]), B];
+    let i = 0; while (i < n - 2 && g[i + 1] < v) i++; return [i, (v - g[i]) / (g[i + 1] - g[i]), i + 1]; };
+  const [i, u, i1] = idx(lT, x), [j, w, j1] = idx(lR, y), c = [at(i, j), at(i1, j), at(i, j1), at(i1, j1)];
   if (c.some((v) => v == null)) return null;
   return Math.exp(c[0] * (1 - u) * (1 - w) + c[1] * u * (1 - w) + c[2] * (1 - u) * w + c[3] * u * w);
 }
