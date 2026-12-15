@@ -64,6 +64,20 @@ export function reach99() { const I = D.IDM, dt = 0.001; let v = 0, x = 0; while
 const median = (a) => { const b = [...a].sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
 const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length, sd = (a) => Math.sqrt(a.reduce((x, y) => x + (y - mean(a)) ** 2, 0) / Math.max(1, a.length - 1));
 const x2 = (v) => `×${v.toFixed(2)}`, pct = (v) => `${Math.round(100 * v)}%`;
+/** Seeds of the unbridged cube whose verdicts disagree between the two searches: a load passed in one, a lower one
+ *  failed in the other (near the threshold a verdict is not monotone in the load). */
+function nonMonotone() {
+  if (!CAPRUN || !CAPHI) return [];
+  const one = (run, s) => run.results.find((r) => r.d === 'cube' && r.f === 0 && r.seed === s), out = [];
+  for (const a of CAPRUN.results.filter((r) => r.d === 'cube' && r.f === 0)) {
+    const b = one(CAPHI, a.seed); if (!b) continue;
+    for (const [x, y, passIn, failIn] of [[a, b, 'main', 'second'], [b, a, 'second', 'main']]) {
+      const pass = Math.max(...x.tests.filter((t) => t[1]).map((t) => t[0])), fail = Math.min(...y.tests.filter((t) => !t[1]).map((t) => t[0]));
+      if (pass > fail) out.push({ seed: a.seed, pass, fail, passIn, failIn, capThere: b.capacity });
+    }
+  }
+  return out;
+}
 const NAME = { cube: 'cube', diamond: 'diamond', kelvin: 'Kelvin', 'flat@8': 'flat, 8 × 8' };
 
 /** Section 8.1: per design, fraction and arrangement, over seeds: capacity's median (`cap`; one test failed by a
@@ -116,6 +130,9 @@ export function tokens() {
     t['flat.perroad'] = ((c0.cap / cubeRoad) / (fr.cap / flatRoad)).toFixed(2); }
   for (const [k, rs] of Object.entries(KRUNS)) for (const r of capacityRows(rs)) t[`k${k}.${r.d}.${Math.round(r.f * 100)}`] = (r.medCeil ? 'at least ' : '') + x2(r.cap);
   if (CAPRUN) t['cap.ceil'] = x2(bounds(CAPRUN).ceil);
+  const nm = nonMonotone(), nm0 = nm.find((x) => x.passIn === 'main') ?? nm[0];
+  if (nm0) Object.assign(t, { 'caphi.nm.n': ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][new Set(nm.map((x) => x.seed)).size], 'caphi.nm.seed': String(nm0.seed), 'caphi.nm.pass': x2(nm0.pass), 'caphi.nm.fail': x2(nm0.fail),
+    'caphi.nm.passIn': nm0.passIn, 'caphi.nm.failIn': nm0.failIn, 'caphi.nm.cap': x2(nm0.capThere) });
   if (CAPHI) Object.assign(t, { 'caphi.lo': x2(CAPHI.lo), 'caphi.hi': x2(CAPHI.hi), 'caphi.rows': [...HIKEYS].map((k) => `${Math.round(100 * +k.split('|')[1])}%`).join(' and ').replace(/^0%/, 'unbridged') });
   const cr = correlations(); t['corr.n'] = String(cr.n); t['corr.sp'] = cr.sp.toFixed(2); t['corr.det'] = cr.det.toFixed(2); t['corr.partial'] = cr.partial.toFixed(2);
   const rc = retrofitCells(), rc0 = retrofitCells(RF0);
@@ -202,6 +219,7 @@ export function claims8() {
     { id: 'cap.bridges', text: 'bridges cost capacity in every design (25% and 50% below none)', holds: D.every((d) => cap(d, 0.25).cap < cap(d, 0).cap && cap(d, 0.5).cap < cap(d, 0).cap), value: D.map((d) => `${d} ${[0, 0.25, 0.5].map((f) => cap(d, f).cap.toFixed(2)).join('→')}`).join('; ') },
     { id: 'cap.spacing', text: 'bridges widen the conflict spacing in every design', holds: D.every((d) => cap(d, 0).spacing < cap(d, 0.25).spacing && cap(d, 0.25).spacing < cap(d, 0.5).spacing), value: D.map((d) => [0, 0.25, 0.5].map((f) => cap(d, f).spacing.toFixed(0)).join('→')).join('; ') },
     { id: 'cap.across', text: 'across designs, wider spacing goes with more capacity (unbridged)', holds: cap('cube', 0).spacing > cap('diamond', 0).spacing && cap('cube', 0).cap > cap('diamond', 0).cap && cap('cube', 0).cap > cap('kelvin', 0).cap, value: D.map((d) => `${cap(d, 0).spacing.toFixed(0)} m ${cap(d, 0).cap.toFixed(2)}`).join('; ') },
+    { id: 'cap.nonmono', text: 'near the threshold a verdict is not monotone in the load: a cube seed passed a load in one search and failed a lower one in the other', holds: nonMonotone().length > 0, value: nonMonotone().map((x) => `seed ${x.seed} passed ${x.pass.toFixed(2)} (${x.passIn}), failed ${x.fail.toFixed(2)} (${x.failIn})`).join('; ') },
     { id: 'cap.even', text: 'placing bridges evenly made no measurable difference (each median inside the other\'s range)', holds: D.every((d) => { const a = cap(d, 0.5), b = cap(d, 0.5, 'even'); return CAPRUN ? a.cap >= b.lo && a.cap <= b.hi && b.cap >= a.lo && b.cap <= a.hi : Math.abs(a.cap - b.cap) <= a.sd + b.sd + 0.02; }), value: D.map((d) => `${cap(d, 0.5).cap.toFixed(2)} vs ${cap(d, 0.5, 'even').cap.toFixed(2)}`).join('; ') },
     ...(FLAT.length ? [(() => { const fr = capacityRows(FLAT)[0], c = cap('cube', 0); return { id: 'cap.flat', text: 'the cube carries more per block than its blocks laid flat, every seed of it above every flat seed', holds: c.lo > fr.hi, value: `cube ${c.cap.toFixed(2)} (${c.lo.toFixed(2)}–${c.hi.toFixed(2)}), flat ${fr.cap.toFixed(2)} (${fr.lo.toFixed(2)}–${fr.hi.toFixed(2)})` }; })()] : []),
     ...(FLAT.length ? [(() => { const fr = capacityRows(FLAT)[0], c = cap('cube', 0), cr = CAP.find((x) => x.d === 'cube' && x.f === 0).road, fl = FLAT[0].road, k = (c.cap / cr) / (fr.cap / fl);

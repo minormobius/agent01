@@ -64,7 +64,7 @@ contributions:
 1. The geometry of a tube street: lanes as cells of its cross-section, parking as its sheath, and the largest set of
    lanes that cross one junction without meeting (section [2](#sec-2)).
 2. A micro simulation of such cities, built from the published models above and tested against their closed forms
-   (section [3](#sec-3)).
+   (section [3](#sec-3)), and held to a published macroscopic fundamental diagram (appendix [A](#app-a)).
 3. The junction designs a three-dimensional grid allows: six-way, the woodpile that four-way junctions losing opposite streets force, and
    roundabouts through six mouths (section [4](#sec-4)).
 4. The finding that storage, the queue room between junctions, decides which designs hold a realistic peak, and that
@@ -518,7 +518,7 @@ three-dimensional patterns put many more junctions into the same road.
 
 **Storage per conflict.** The results are consistent with one quantity: the queue room behind each conflict point
 against the queue a conflict builds in one cycle. It explains the rings' lock-up and its cure by longer blocks, the
-patterns' failure on one budget, the highway's gain on the ground it leaves, and the roundabout retrofits' loss. It does
+patterns' failure on one budget, the highway's gain on the ground it leaves, and why roundabout retrofits gain nothing once every junction pulls away alike. It does
 not survive as *conflicts per volume*: a bridge removes a conflict and a choice of turn together, and the choice costs
 more.
 
@@ -528,8 +528,8 @@ fixing its worst junctions. The one change that raised the diamond acts at every
 away; it is operations rather than construction, and it did nothing for the cube.
 
 **Limits.** The capacity test is a threshold, and a city that degrades slowly sits on it: over eight seeds the
-diamond lattice's capacity ranges from {{range.diamond.0}}, and one cube seed passed ×2.26 in one search and
-failed ×2.18 in another, so we report medians and ranges, and differences inside
+diamond lattice's capacity ranges from {{range.diamond.0}}, and {{caphi.nm.n}} of the eight cube seeds passed a load in one search and
+failed a lower one in another (seed {{caphi.nm.seed}}: {{caphi.nm.pass}} passed, {{caphi.nm.fail}} failed), so we report medians and ranges, and differences inside
 the ranges should be read as noise until capacity is measured as a throughput curve, delivered against offered load,
 which is the macroscopic fundamental diagram itself. The tables of sections 4–7 rest on two or three seeds each, which
 is few. The city is small (300 m, trips of 300–400 m), streets wider than 4 × 4 cells do

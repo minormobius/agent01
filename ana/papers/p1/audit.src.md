@@ -200,8 +200,8 @@ engine by the ledger (`test/paper.selftest.mjs`).
 - **The cube's capacity was searched a second time.** In the main run every unbridged cube seed passed the search's
   ceiling, so its unbridged and 25% rows were searched again between {{caphi.lo}} and {{caphi.hi}} (`capacity-hi`), the
   same test and seeds, and the table takes those rows from it. Near the threshold a verdict is not monotone in the load:
-  seed 6 passed ×2.26 in the main run and failed ×2.18 in the second (its capacity there, ×2.11, is what the table
-  uses).
+  seed {{caphi.nm.seed}} passed {{caphi.nm.pass}} in the {{caphi.nm.passIn}} run and failed {{caphi.nm.fail}} in the {{caphi.nm.failIn}} (its capacity there, {{caphi.nm.cap}}, is what the
+  table uses); {{caphi.nm.n}} of the eight seeds disagree between the runs one way or the other.
 - **Table 7 reports medians**, chosen after the first run showed one seed of a design able to fall far below the rest;
   means and standard deviations are in the raw run.
 - **The engine was changed after the first full set of runs, because of a test.** The ring test of A10, registered
