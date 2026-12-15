@@ -83,3 +83,5 @@
 2026-12-14T22:25:48.979Z start patterns-a1: ACCEL=1 node dice/tools/patterns.mjs 4 12 4
 2026-12-15T00:31:51.000Z container restarted; patterns-a1 (started 22:25) lost; restarted from it (engine unchanged since 4d0850b3)
 2026-12-15T00:31:52.122Z start patterns-a1: ACCEL=1 node dice/tools/patterns.mjs 4 12 4
+2026-12-15T02:31:35.000Z container reclaimed while idle; patterns-a1 lost again; restarted from it
+2026-12-15T02:31:35.911Z start patterns-a1: ACCEL=1 node dice/tools/patterns.mjs 4 12 4
