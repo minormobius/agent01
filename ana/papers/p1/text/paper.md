@@ -19,7 +19,7 @@ and a junction can join six streets instead of four. We build a traffic model of
 (the Intelligent Driver Model, MOBIL's lane-change test, fixed-time signals, reservation junctions, gap acceptance)
 and use it to ask what sets their capacity. A lane is a cell of the tube's cross-section, so a 12 m street holds four
 lanes and six times our parking, and lanes on different axes can pass through one junction without meeting: at most
-⌊m²/4⌋ per axis on an m × m core. Cutting the cubic grid to four-way junctions forces a woodpile, which halves the wait
+⌊m²/4⌋ per axis on an m × m core. Cutting the cubic grid to four-way junctions that each lose a pair of opposite streets forces a woodpile, which halves the wait
 at a light and makes trips {{fw.gain}} faster. On one road budget of {{v.road_km}} km in a {{v.city_m}} m cube, the designs that
 lock at the realistic peak are the ones with short streets: roundabouts on the grid, Kelvin's foam, Voronoi cells,
 and every pattern with rings. A static assignment ranks those designs first, because it has no queues that take up
@@ -65,7 +65,7 @@ contributions:
    lanes that cross one junction without meeting (section [2](#sec-2)).
 2. A micro simulation of such cities, built from the published models above and tested against their closed forms
    (section [3](#sec-3)).
-3. The junction designs a three-dimensional grid allows: six-way, the woodpile that four-way junctions force, and
+3. The junction designs a three-dimensional grid allows: six-way, the woodpile that four-way junctions losing opposite streets force, and
    roundabouts through six mouths (section [4](#sec-4)).
 4. The finding that storage, the queue room between junctions, decides which designs hold a realistic peak, and that
    a static assignment misranks designs where it is short (section [5](#sec-5)).
@@ -212,16 +212,18 @@ that take up room.
 A six-way junction needs three signal phases where a four-way one needs two. Can the cubic grid be cut down to
 four-way junctions?
 
-**Proposition.** If every junction of the cubic grid keeps exactly four of its six streets, the kept streets form a
-woodpile: one axis is kept everywhere, and each layer across it keeps all of its streets along one of the other two
+**Proposition.** If every junction of the cubic grid keeps exactly four of its six streets, and the two it loses are
+opposite (both on one axis, so it still runs straight through on the other two), the kept streets form a woodpile: one axis is kept everywhere, and each layer across it keeps all of its streets along one of the other two
 axes.
 
-*Argument.* A junction that keeps four loses both streets on one axis. A street joins two junctions that must agree on
+*Argument.* A street joins two junctions that must agree on
 whether it exists, so the axed streets are whole lines, and every junction lies on exactly one. In a layer, every
 east line crosses every north line, and axed lines of both kinds would meet at a junction lying on two; so each layer
 axes all its east streets or all its north ones. The same holds in the planes along the third axis, and an axed line
 along it would force every crossing street in two planes to be kept, a contradiction; so the third axis is never
-axed. ∎ The selftest confirms it by brute force on a 4 × 4 × 4 torus: all 45 consistent choices are woodpiles.
+axed. ∎ The selftest confirms it by brute force on a 4 × 4 × 4 torus: all 45 consistent choices are woodpiles. The
+condition that the lost streets be opposite is needed: with four streets a junction and no more, a connected 4 × 4 × 4
+torus can lose 24, 20 and 20 streets along its three axes, which is no woodpile (found by the audit, A2).
 
 The woodpile is the stacked-log lattice of photonic crystals [@ho1994]. It keeps two thirds of the road. Table 1
 compares it with the six-way grid, and figure [3](#fig-3) draws the three variants.
@@ -295,7 +297,10 @@ back onto the ring behind, whose cars can no longer leave; the jam spreads ring 
 {{v.lock_ring_entries}} cars stood at ring entries and {{v.lock_on_rings}} on the rings beside an entry. A red light
 stores its queue on a long street, off the junction.
 
-The test is to lengthen the streets and hold everything else (table 4).
+The test is to lengthen the streets and hold the demand (table 4). It cannot hold everything else: longer blocks
+make a bigger city, with more parking, longer trips and so a different pattern of trips, about 23% of the proposed
+trips changing between the two maps. The audit (A5) ran the 120 m ring cities at one and a half times the peak with
+the 60 m city's trips, and all four still held, so the trip pattern is not what rescues them.
 
 {{table:blocks}}
 
@@ -522,7 +527,7 @@ not yet work (cars miss their turns), and junctions in the retrofit study were p
 ## 10 · Conclusion {#sec-10}
 
 A four-dimensional city's streets are tubes, with four lanes and six times our parking in a 12 m street, and lanes on
-different axes that can cross without meeting. Its grid cut to four-way junctions is forced to be a woodpile, faster
+different axes that can cross without meeting. Its grid cut to four-way junctions, each losing two opposite streets, is forced to be a woodpile, faster
 than the six-way grid at every size. On one road budget, what decides which designs hold a realistic peak is the queue
 room between junctions, which three-dimensional patterns and roundabouts spend first; a static assignment, blind to it,
 misranks them. Capacity follows the spacing between junctions across designs but cannot be bought by bridging
