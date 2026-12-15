@@ -91,3 +91,5 @@
 2026-12-15T03:00:35.148Z start layers-a1: BUDGET=1 SPACINGS=0,150,100 LOADS=1 ACCEL=1 node dice/tools/layers.mjs 4 12 4
 2026-12-15T03:09:30.627Z done layers-a1 in 8.9 min
 2026-12-15T03:09:30.628Z start capacity: ACCEL=1 DESIGNS=cube|diamond|kelvin|flat@8 EVEN=1 LO=0.1 node dice/tools/capacity.mjs 4 10 4 8
+2026-12-15T05:14:54.376Z done capacity in 125.4 min
+2026-12-15T05:14:54.377Z start capacity-hi: ACCEL=1 DESIGNS=cube FRACTIONS=0,0.25 LO=1 HI=8 node dice/tools/capacity.mjs 4 10 2 8
