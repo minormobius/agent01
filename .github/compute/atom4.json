@@ -1,10 +1,10 @@
 {
- "run": "lifetimes-he3-1",
- "why": "Sections 3–5 rerun on the network with helium-3 capture (provenance he3rerun): the 96 zero-age 4D main sequences of lifetimes-1 and gravity-1 (12 G × 8 s, ladder mass model, ff 1) on the corrected energy law fusion/eps4.json; they feed lifetimes4, gravity4 and the new Sun analogues.",
+ "run": "lifetimes-he3-2",
+ "why": "Sections 3–5 rerun (provenance he3rerun), second attempt: the 96 zero-age 4D main sequences of lifetimes-1 and gravity-1 (12 G × 8 s, ladder, ff 1) on eps4.json rebuilt after Astra’s A9 audit (error-controlled burns, 60 T points a decade) with mainseq’s first-star bracket at the table top; supersedes lifetimes-he3-1 (the flawed integrator). They feed lifetimes4, gravity4 and the new Sun analogues.",
  "minutes": 330,
  "groups": [
   {
-   "name": "ms-he3-00",
+   "name": "ms-he3b-00",
    "cmds": [
     "node four/atom/tools/mainseq.mjs net 1e-11 1.5152 ladder 1",
     "node four/atom/tools/mainseq.mjs net 1e-16 1.5152 ladder 1",
@@ -13,7 +13,7 @@
    ]
   },
   {
-   "name": "ms-he3-01",
+   "name": "ms-he3b-01",
    "cmds": [
     "node four/atom/tools/mainseq.mjs net 1e-11 1.55 ladder 1",
     "node four/atom/tools/mainseq.mjs net 1e-16 1.55 ladder 1",
@@ -22,7 +22,7 @@
    ]
   },
   {
-   "name": "ms-he3-02",
+   "name": "ms-he3b-02",
    "cmds": [
     "node four/atom/tools/mainseq.mjs net 1e-11 1.6 ladder 1",
     "node four/atom/tools/mainseq.mjs net 1e-16 1.6 ladder 1",
@@ -31,7 +31,7 @@
    ]
   },
   {
-   "name": "ms-he3-03",
+   "name": "ms-he3b-03",
    "cmds": [
     "node four/atom/tools/mainseq.mjs net 1e-11 1.65 ladder 1",
     "node four/atom/tools/mainseq.mjs net 1e-16 1.65 ladder 1",
@@ -40,7 +40,7 @@
    ]
   },
   {
-   "name": "ms-he3-04",
+   "name": "ms-he3b-04",
    "cmds": [
     "node four/atom/tools/mainseq.mjs net 1e-11 1.7 ladder 1",
     "node four/atom/tools/mainseq.mjs net 1e-16 1.7 ladder 1",
@@ -49,7 +49,7 @@
    ]
   },
   {
-   "name": "ms-he3-05",
+   "name": "ms-he3b-05",
    "cmds": [
     "node four/atom/tools/mainseq.mjs net 1e-11 1.75 ladder 1",
     "node four/atom/tools/mainseq.mjs net 1e-16 1.75 ladder 1",
@@ -58,7 +58,7 @@
    ]
   },
   {
-   "name": "ms-he3-06",
+   "name": "ms-he3b-06",
    "cmds": [
     "node four/atom/tools/mainseq.mjs net 1e-11 1.8 ladder 1",
     "node four/atom/tools/mainseq.mjs net 1e-16 1.8 ladder 1",
@@ -67,7 +67,7 @@
    ]
   },
   {
-   "name": "ms-he3-07",
+   "name": "ms-he3b-07",
    "cmds": [
     "node four/atom/tools/mainseq.mjs net 1e-11 1.85 ladder 1",
     "node four/atom/tools/mainseq.mjs net 1e-16 1.85 ladder 1",
@@ -76,7 +76,7 @@
    ]
   },
   {
-   "name": "ms-he3-08",
+   "name": "ms-he3b-08",
    "cmds": [
     "node four/atom/tools/mainseq.mjs net 1e-14 1.5152 ladder 1",
     "node four/atom/tools/mainseq.mjs net 4e-17 1.5152 ladder 1",
@@ -85,7 +85,7 @@
    ]
   },
   {
-   "name": "ms-he3-09",
+   "name": "ms-he3b-09",
    "cmds": [
     "node four/atom/tools/mainseq.mjs net 1e-14 1.55 ladder 1",
     "node four/atom/tools/mainseq.mjs net 4e-17 1.55 ladder 1",
@@ -94,7 +94,7 @@
    ]
   },
   {
-   "name": "ms-he3-10",
+   "name": "ms-he3b-10",
    "cmds": [
     "node four/atom/tools/mainseq.mjs net 1e-14 1.6 ladder 1",
     "node four/atom/tools/mainseq.mjs net 4e-17 1.6 ladder 1",
@@ -103,7 +103,7 @@
    ]
   },
   {
-   "name": "ms-he3-11",
+   "name": "ms-he3b-11",
    "cmds": [
     "node four/atom/tools/mainseq.mjs net 1e-14 1.65 ladder 1",
     "node four/atom/tools/mainseq.mjs net 4e-17 1.65 ladder 1",
@@ -112,7 +112,7 @@
    ]
   },
   {
-   "name": "ms-he3-12",
+   "name": "ms-he3b-12",
    "cmds": [
     "node four/atom/tools/mainseq.mjs net 1e-14 1.7 ladder 1",
     "node four/atom/tools/mainseq.mjs net 4e-17 1.7 ladder 1",
@@ -121,7 +121,7 @@
    ]
   },
   {
-   "name": "ms-he3-13",
+   "name": "ms-he3b-13",
    "cmds": [
     "node four/atom/tools/mainseq.mjs net 1e-14 1.75 ladder 1",
     "node four/atom/tools/mainseq.mjs net 4e-17 1.75 ladder 1",
@@ -130,7 +130,7 @@
    ]
   },
   {
-   "name": "ms-he3-14",
+   "name": "ms-he3b-14",
    "cmds": [
     "node four/atom/tools/mainseq.mjs net 1e-14 1.8 ladder 1",
     "node four/atom/tools/mainseq.mjs net 4e-17 1.8 ladder 1",
@@ -139,7 +139,7 @@
    ]
   },
   {
-   "name": "ms-he3-15",
+   "name": "ms-he3b-15",
    "cmds": [
     "node four/atom/tools/mainseq.mjs net 1e-14 1.85 ladder 1",
     "node four/atom/tools/mainseq.mjs net 4e-17 1.85 ladder 1",
@@ -148,7 +148,7 @@
    ]
   },
   {
-   "name": "ms-he3-16",
+   "name": "ms-he3b-16",
    "cmds": [
     "node four/atom/tools/mainseq.mjs net 1e-15 1.5152 ladder 1",
     "node four/atom/tools/mainseq.mjs net 3.17e-17 1.5152 ladder 1",
@@ -157,7 +157,7 @@
    ]
   },
   {
-   "name": "ms-he3-17",
+   "name": "ms-he3b-17",
    "cmds": [
     "node four/atom/tools/mainseq.mjs net 1e-15 1.55 ladder 1",
     "node four/atom/tools/mainseq.mjs net 3.17e-17 1.55 ladder 1",
@@ -166,7 +166,7 @@
    ]
   },
   {
-   "name": "ms-he3-18",
+   "name": "ms-he3b-18",
    "cmds": [
     "node four/atom/tools/mainseq.mjs net 1e-15 1.6 ladder 1",
     "node four/atom/tools/mainseq.mjs net 3.17e-17 1.6 ladder 1",
@@ -175,7 +175,7 @@
    ]
   },
   {
-   "name": "ms-he3-19",
+   "name": "ms-he3b-19",
    "cmds": [
     "node four/atom/tools/mainseq.mjs net 1e-15 1.65 ladder 1",
     "node four/atom/tools/mainseq.mjs net 3.17e-17 1.65 ladder 1",
@@ -184,7 +184,7 @@
    ]
   },
   {
-   "name": "ms-he3-20",
+   "name": "ms-he3b-20",
    "cmds": [
     "node four/atom/tools/mainseq.mjs net 1e-15 1.7 ladder 1",
     "node four/atom/tools/mainseq.mjs net 3.17e-17 1.7 ladder 1",
@@ -193,7 +193,7 @@
    ]
   },
   {
-   "name": "ms-he3-21",
+   "name": "ms-he3b-21",
    "cmds": [
     "node four/atom/tools/mainseq.mjs net 1e-15 1.75 ladder 1",
     "node four/atom/tools/mainseq.mjs net 3.17e-17 1.75 ladder 1",
@@ -202,7 +202,7 @@
    ]
   },
   {
-   "name": "ms-he3-22",
+   "name": "ms-he3b-22",
    "cmds": [
     "node four/atom/tools/mainseq.mjs net 1e-15 1.8 ladder 1",
     "node four/atom/tools/mainseq.mjs net 3.17e-17 1.8 ladder 1",
@@ -211,7 +211,7 @@
    ]
   },
   {
-   "name": "ms-he3-23",
+   "name": "ms-he3b-23",
    "cmds": [
     "node four/atom/tools/mainseq.mjs net 1e-15 1.85 ladder 1",
     "node four/atom/tools/mainseq.mjs net 3.17e-17 1.85 ladder 1",
