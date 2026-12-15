@@ -135,7 +135,7 @@ here). Report the median and range over seeds.
 
 {{table:capacity}}
 
-**Agreement:** the order of the unbridged designs, the cube above its blocks laid flat per block and level with them
+**Agreement:** the cube first among the unbridged designs, the cube above its blocks laid flat per block and level with them
 per kilometre of road (the seeds overlapping); bridges lowering the median
 capacity in every design while widening the spacing between conflicts.
 

@@ -455,7 +455,7 @@ road the advantage all but goes: the flat city has {{flat.road}} km of street ag
 cube's median carries {{flat.perroad}} times as much per kilometre, with the two cities' seeds overlapping. A third
 axis of streets buys capacity per block, and little or none per unit of road.
 
-The order of the unbridged designs holds at other sizes (three seeds each): at 3 blocks a side the cube carries
+The cube stays first among the unbridged designs at other sizes (three seeds each; the other two swap places at 3): at 3 blocks a side the cube carries
 {{k3.cube.0}}, the diamond lattice {{k3.diamond.0}} and Kelvin's foam {{k3.kelvin.0}}; at 5, {{k5.cube.0}},
 {{k5.diamond.0}} and {{k5.kelvin.0}}. Bridging half the junctions lowers every design at both sizes.
 

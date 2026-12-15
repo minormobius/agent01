@@ -97,3 +97,5 @@
 2026-12-15T06:36:56.363Z start capacity-k3: ACCEL=1 DESIGNS=cube|diamond|kelvin FRACTIONS=0,0.5 LO=0.1 node dice/tools/capacity.mjs 3 10 4 3
 2026-12-15T06:47:20.947Z done capacity-k3 in 10.4 min
 2026-12-15T06:47:20.947Z start capacity-k5: ACCEL=1 DESIGNS=cube|diamond|kelvin FRACTIONS=0,0.5 LO=0.1 node dice/tools/capacity.mjs 5 10 4 3
+2026-12-15T07:38:02.714Z done capacity-k5 in 50.7 min
+2026-12-15T07:38:02.715Z start retrofit-a0: ACCEL=0 node dice/tools/retrofit.mjs 4 10 4 4

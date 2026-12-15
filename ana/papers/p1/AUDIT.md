@@ -184,7 +184,7 @@ here). Report the median and range over seeds.
 | Kelvin | 50% even | ×0.21 (≤ 0.11–0.53) | 54 m | 6.1 | 1.87 |
 | flat, 8 × 8 | — | ×1.18 (0.96–1.18) | 72 m | 5.0 | 1.28 |
 
-**Agreement:** the order of the unbridged designs, the cube above its blocks laid flat per block and level with them
+**Agreement:** the cube first among the unbridged designs, the cube above its blocks laid flat per block and level with them
 per kilometre of road (the seeds overlapping); bridges lowering the median
 capacity in every design while widening the spacing between conflicts.
 

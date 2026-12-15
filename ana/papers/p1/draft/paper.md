@@ -539,9 +539,9 @@ road the advantage all but goes: the flat city has 10.4 km of street against the
 cube's median carries 1.08 times as much per kilometre, with the two cities' seeds overlapping. A third
 axis of streets buys capacity per block, and little or none per unit of road.
 
-The order of the unbridged designs holds at other sizes (three seeds each): at 3 blocks a side the cube carries
-at least ×2.38, the diamond lattice ×1.94 and Kelvin's foam ×1.76; at 5, ×2.15,
-×0.53 and ×0.32. Bridging half the junctions lowers every design at both sizes.
+The cube stays first among the unbridged designs at other sizes (three seeds each; the other two swap places at 3): at 3 blocks a side the cube carries
+at least ×2.38, the diamond lattice ×1.06 and Kelvin's foam ×1.30; at 5, ×1.94,
+×0.48 and ×0.24. Bridging half the junctions lowers every design at both sizes.
 
 Pooled over all 96 runs, the correlation of log capacity with log spacing is
 0.50, and 0.84 with detour held fixed; within each design its sign is reversed. The pooled
