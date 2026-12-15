@@ -123,7 +123,7 @@ if (!MAIN) { /* imported */ } else if (cmd === "ours") {
       const st = nextPinned({ ...o, M }, x ? y.p.map((v, i) => v + t * (v - x.p[i])) : y.p, fq); if (!st.ok) return st;
       hist.push({ m, p: st.p }); const fp = st.f; fq = (q) => fp(q * M); return st; };
     const reach = (m, depth) => { const st = step(m); if (st.ok || depth >= 3) return st; const prev = hist.at(-1).m, mid = Math.sqrt(prev * m), a = reach(mid, depth + 1); return a.ok ? reach(m, depth + 1) : a; };
-    for (const m of ms) { if (stop) break; const st = reach(m, 0); if (!st.ok) { console.log(`${m} M_Ch: stopped (${st.why})`); stop = true; break; }
+    for (const m of ms) { if (stop) break; const st = reach(m, 0); if (!st.ok) { console.log(`${m} M_Ch: stopped (${st.why}${st.res != null ? `, residual ${st.res.toExponential(1)}` : ""})`); stop = true; break; }
       rows.push(row(o, m, m * o.Mch, st)); console.log(`${m} M_Ch: L ${st.L.toExponential(3)} W, R ${st.R.toExponential(3)} m, Tc ${(st.Tc / 1e6).toFixed(2)} MK, Teff ${teff(4, st).toFixed(0)} K${net ? `, core t½ ${rows.at(-1).th == null ? "never (not by 1e22 s)" : (rows.at(-1).th / 3.156e16).toPrecision(3) + " Gyr"}` : ""}`); } }
   save(file, { Grel, rnp, s, ff, ...(net ? { mass: o.mass, net: true } : {}), Mch: o.Mch, Qpp: o.Qpp, Qaa: o.Qaa, rows: rows.sort((p, q) => p.m - q.m) });
 } else if (cmd === "bake") {
