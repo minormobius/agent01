@@ -33,9 +33,9 @@ _Regenerated 2026-12-15 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-12-15, 100 members / 303 posts):
+**Neighborhood spark** (bisk 2026-12-15, 100 members / 295 posts):
 - Mood: Fair 🌤 (trust)
-- Distinctive words: distill, skydive, bluesky
+- Distinctive words: skydive, bluesky, openai
 - Top post: "I thought the GRH proof would put the math capabilities argument to bed but I underestimated the power of straight-up de" — @gracekind.net
 <!-- BRIEF_END -->
 
