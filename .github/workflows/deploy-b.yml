@@ -5,6 +5,7 @@ on:
     branches: ['claude/focused-knuth-f0oawl']
     paths:
       - 'b/**'
+      - 'packages/museum/museum.js'   # bundled into the worker: the museum feeds
       - '.github/workflows/deploy-b.yml'
   workflow_dispatch:
 
@@ -35,6 +36,8 @@ jobs:
         run: node mood/mood.selftest.mjs
       - name: roast selftest (the numbers and the captions)
         run: node roast/roast.selftest.mjs
+      - name: museum selftest (the museum feeds' exhibits and orders, bundled into the worker)
+        run: node ../packages/museum/museum.selftest.mjs
 
       # Stage the shared OAuth client lib under the assets dir so the /coin
       # posting box can `import` it from b.mino.mobi/packages/oauth-client/auth.js

@@ -99,3 +99,67 @@ function base32(bytes) {
 }
 /** The CID a PDS gives these bytes; `digest` is their sha-256. */
 export const rawCid = (digest) => 'b' + base32(new Uint8Array([0x01, 0x55, 0x12, 0x20, ...digest]));
+
+// ── the museum as a feed: exhibits, and the orders to walk them in ────────────
+// A thread post is a FILING. What it files is the exhibit: the post it quotes
+// (the work, by its artist), or, if it quotes nothing, the post itself when it
+// carries the work (pictures, video, a link card). Talk in between (text only,
+// no quote) is not an exhibit. A work filed twice is shown once, at its first
+// filing. The feed points at the ORIGINAL posts, so a deleted work simply drops
+// out of it: the feed needs no copy and honours deletion by construction.
+export const INDEX_NSID = 'com.minomobi.museum.index';
+export const FEEDS = {
+  'museum-walk': { order: 'walk', name: 'Simcluster Museum', description: 'The simcluster art projects threads as one museum, walked in the order the works were filed, oldest first. Every work by its own artist.' },
+  'museum-new': { order: 'new', name: 'Museum: new arrivals', description: 'The simcluster museum, the latest filings first.' },
+  'museum-loved': { order: 'loved', name: 'Museum: most loved', description: 'The simcluster museum, the most-liked works first.' },
+  'museum-shuffle': { order: 'shuffle', name: 'Museum: shuffle', description: 'The simcluster museum in a random order, a new one every day.' },
+};
+
+const quoted = (rec) => {
+  const e = rec?.embed, u = e?.$type === 'app.bsky.embed.record' ? e.record?.uri : e?.$type === 'app.bsky.embed.recordWithMedia' ? e.record?.record?.uri : null;
+  return u && /\/app\.bsky\.feed\.post\//.test(u) ? u : null;
+};
+const carriesWork = (rec) => /app\.bsky\.embed\.(images|video|external)|app\.bsky\.embed\.recordWithMedia/.test(rec?.embed?.$type || '');
+
+/**
+ * Exhibits from the thread posts, in thread order.
+ *   thread: [{ uri, record, likes }] sorted by filing (createdAt)
+ *   works:  Map uri → { likes } of the quoted posts the museum holds
+ * → [{ uri, filed, likes }]
+ */
+export function exhibits(thread, works) {
+  const out = [], seen = new Set();
+  for (const t of thread) {
+    const q = quoted(t.record);
+    let uri = null, likes = 0;
+    if (q && works.has(q)) { uri = q; likes = works.get(q).likes || 0; }
+    else if (!q && carriesWork(t.record)) { uri = t.uri; likes = t.likes || 0; }
+    if (!uri || seen.has(uri)) continue;
+    seen.add(uri);
+    out.push({ uri, filed: t.record.createdAt, likes });
+  }
+  return out;
+}
+
+/** The orders the index stores. Shuffle is made at read time (it changes daily). */
+export function orders(ex) {
+  const walk = ex.map((e) => e.uri);
+  const loved = ex.map((e, i) => [e, i]).sort((a, b) => b[0].likes - a[0].likes || a[1] - b[1]).map(([e]) => e.uri);
+  return { walk, new: [...walk].reverse(), loved };
+}
+
+/** A seeded Fisher–Yates (mulberry32), so every page of one day's shuffle agrees. */
+export function shuffle(list, seed) {
+  let s = [...String(seed)].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 0x9e3779b1) >>> 0, 0x811c9dc5);
+  const rand = () => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+/** The feed's post list for a generator rkey, from the index: null if not a museum feed. */
+export function feedUris(index, rkey, day) {
+  const f = FEEDS[rkey];
+  if (!f || !index?.orders) return null;
+  return f.order === 'shuffle' ? shuffle(index.orders.walk || [], day) : index.orders[f.order] || [];
+}

@@ -1,6 +1,7 @@
 // museum.selftest.mjs — the pure half of the backup. node packages/museum/museum.selftest.mjs
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { exhibits, orders, shuffle, feedUris, FEEDS } from './museum.js';
 import { NSID, MISSING, rkeyFor, uriFor, blobRefs, withoutBlobs, itemRecord, optedOut, decide, sourceState, rawCid } from './museum.js';
 let passes = 0, fails = 0;
 const ok = (c, m) => { if (c) passes++; else { fails++; console.error('✗ ' + m); } };
@@ -56,6 +57,33 @@ ok(lex.defs.main.record.required.every((k) => k in it), 'and every required fiel
 ok(Object.keys(stripped.embed.video).every((k) => k === '$type' || k in lex.defs.missingBlob.properties), 'the marker matches #missingBlob');
 const col = JSON.parse(readFileSync(new URL('collections.json', import.meta.url)));
 ok(col.collections.every((c) => c.chapters.every((ch) => rkeyFor(ch.root))), 'every chapter root is a post');
+
+// the feeds: what is an exhibit, and the orders
+{
+  const P = (r) => `at://did:plc:a/app.bsky.feed.post/${r}`;
+  const q = (r) => ({ $type: 'app.bsky.embed.record', record: { uri: P(r), cid: 'x' } });
+  const thread = [
+    { uri: P('t0'), record: { text: 'THREAD', createdAt: '2026-01-01' } },                                             // the intro: talk
+    { uri: P('t1'), record: { text: '', createdAt: '2026-01-02', embed: q('w1') } },                                   // files w1
+    { uri: P('t2'), record: { text: 'lol', createdAt: '2026-01-03' } },                                                // talk
+    { uri: P('t3'), record: { text: '', createdAt: '2026-01-04', embed: { $type: 'app.bsky.embed.images', images: [] } }, likes: 7 },   // a work posted straight in
+    { uri: P('t4'), record: { text: 'again', createdAt: '2026-01-05', embed: q('w1') } },                              // w1 filed twice
+    { uri: P('t5'), record: { text: '', createdAt: '2026-01-06', embed: { $type: 'app.bsky.embed.recordWithMedia', record: { record: { uri: P('w2') } }, media: {} } } },
+    { uri: P('t6'), record: { text: 'see above', createdAt: '2026-01-07', embed: q('t1') } },                          // quotes the thread itself: talk
+  ];
+  const works = new Map([[P('w1'), { likes: 3 }], [P('w2'), { likes: 9 }]]);
+  const ex = exhibits(thread, works);
+  eq(ex.map((e) => e.uri.split('/').pop()), ['w1', 't3', 'w2'], 'exhibits: the quoted work, a work posted straight in, a work quoted with a picture; talk and repeats left out');
+  const o = orders(ex);
+  eq([o.walk, o.new, o.loved].map((l) => l.map((u) => u.split('/').pop()).join()), ['w1,t3,w2', 'w2,t3,w1', 'w2,t3,w1'], 'walk, new, loved');
+  const big = Array.from({ length: 50 }, (_, i) => String(i));
+  eq(shuffle(big, '2026-12-15'), shuffle(big, '2026-12-15'), "a day's shuffle is the same on every page");
+  ok(shuffle(big, '2026-12-15').join() !== shuffle(big, '2026-12-16').join() && shuffle(big, '2026-12-15').join() !== big.join(), 'and a new one tomorrow');
+  eq([...shuffle(big, 'x')].sort().join(), [...big].sort().join(), 'a shuffle loses nothing');
+  const index = { orders: o };
+  eq([feedUris(index, 'museum-loved', 'd').length, feedUris(index, 'museum-shuffle', 'd').length, feedUris(index, 'not-a-museum', 'd')], [3, 3, null], 'feed lookup by generator rkey');
+  ok(Object.values(FEEDS).every((f) => [...new Intl.Segmenter().segment(f.name)].length <= 24 && f.description.length <= 300), "feed names fit the generator record's 24 graphemes");
+}
 
 console.log(fails ? `✗ ${fails} failed, ${passes} passed` : `✓ museum selftest: ${passes} passed`);
 process.exit(fails ? 1 : 0);

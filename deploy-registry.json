@@ -182,7 +182,8 @@
       "uses": [],
       "provides": null,
       "paths": [
-        "b/**"
+        "b/**",
+        "packages/museum/museum.js"
       ],
       "serves": [
         "disk",

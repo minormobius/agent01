@@ -13,7 +13,9 @@
 // record and the blob bytes, CID-checked), never from a CDN rendition.
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { NSID, rkeyFor, uriFor, blobRefs, itemRecord, optedOut, decide, sourceState, rawCid } from './museum.js';
+import { NSID, rkeyFor, uriFor, blobRefs, itemRecord, optedOut, decide, sourceState, rawCid, exhibits, orders, INDEX_NSID, FEEDS } from './museum.js';
+
+const FEED_SERVICE = 'did:web:b.mino.mobi';   // b's worker answers getFeedSkeleton for museum-* feeds
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const DRY = process.argv.includes('--dry-run');
@@ -133,6 +135,12 @@ console.log(`${uniq.size} blobs; this run's media (${MEDIA}) copies ${(bytes / 1
 const kinds = {}; for (const b of uniq.values()) kinds[b.mimeType] = (kinds[b.mimeType] || 0) + 1;
 console.log('by type:', JSON.stringify(kinds));
 console.log(`${optOut.length} posts skipped: their authors ask apps not to show them to logged-out viewers`);
+// the feed index: what the museum shows, in each order
+const threadPosts = all.filter((s) => s.ctx.role === 'thread').map((s) => ({ uri: s.view.uri, record: s.view.record, likes: s.view.likeCount || 0 })).sort((a, b) => String(a.record.createdAt).localeCompare(String(b.record.createdAt)));
+const works = new Map(all.filter((s) => s.ctx.role === 'quoted').map((s) => [s.view.uri, { likes: s.view.likeCount || 0 }]));
+const ex = exhibits(threadPosts, works);
+const index = { builtAt: new Date().toISOString(), collections: collections.map((c) => c.key), orders: orders(ex) };
+console.log(`${ex.length} exhibits for the feeds (${ex.filter((e) => works.has(e.uri)).length} quoted works, ${ex.filter((e) => !works.has(e.uri)).length} posted straight into the thread)`);
 if (DRY) {
   const by = {}; for (const b of uniq.values()) { const k = (b.mimeType || '?').split('/')[0]; by[k] = by[k] || { n: 0, mb: 0, max: 0 }; by[k].n++; by[k].mb += (b.size || 0) / 1e6; by[k].max = Math.max(by[k].max, (b.size || 0) / 1e6); }
   for (const [k, v] of Object.entries(by)) console.log(`  ${k}: ${v.n} blobs, ${v.mb.toFixed(1)} MB, largest ${v.max.toFixed(1)} MB`);
@@ -148,6 +156,22 @@ const session = await json(`${home}/xrpc/com.atproto.server.createSession`, { me
 if (expect && session.did !== expect) { console.error(`museum: signed in as ${session.did}, expected ${expect}; refusing`); process.exit(1); }
 const me = session.did, auth = { authorization: `Bearer ${session.accessJwt}` };
 console.log(`\nsigned in as ${session.handle} (${me}) on ${home}`);
+
+// the feeds first: cheap, and they should not wait on a budget
+const call = (m, body) => json(`${home}/xrpc/${m}`, { method: 'POST', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify(body) }, 3);
+const getRec = (collection, rkey) => fetch(`${home}/xrpc/com.atproto.repo.getRecord?repo=${me}&collection=${collection}&rkey=${rkey}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+{
+  const body = new TextEncoder().encode(JSON.stringify(index));
+  const up = await json(`${home}/xrpc/com.atproto.repo.uploadBlob`, { method: 'POST', headers: { ...auth, 'content-type': 'application/json' }, body }, 3);
+  await call('com.atproto.repo.putRecord', { repo: me, collection: INDEX_NSID, rkey: 'self', validate: false, record: { $type: INDEX_NSID, builtAt: index.builtAt, collections: index.collections, exhibits: ex.length, index: up.blob } });
+  for (const [rkey, f] of Object.entries(FEEDS)) {
+    const cur = (await getRec('app.bsky.feed.generator', rkey))?.value;
+    if (cur && cur.did === FEED_SERVICE && cur.displayName === f.name && cur.description === f.description) continue;
+    await call('com.atproto.repo.putRecord', { repo: me, collection: 'app.bsky.feed.generator', rkey, record: { $type: 'app.bsky.feed.generator', did: FEED_SERVICE, displayName: f.name, description: f.description, createdAt: cur?.createdAt || new Date().toISOString() } });
+    console.log(`feed ${rkey} published: https://bsky.app/profile/${me}/feed/${rkey}`);
+  }
+  console.log(`index: ${ex.length} exhibits (${(body.length / 1e3).toFixed(0)} KB)`);
+}
 
 const archived = new Map();
 let cursor;

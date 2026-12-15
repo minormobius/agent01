@@ -1086,6 +1086,17 @@ copies as a 1500×900 PNG drawn by hand on a canvas (not a screenshot), with
 - Hours are the viewer's local time. A future-dated `createdAt` reads at its
   index time, and a `-1` count from the AppView is clamped to 0 (both pinned).
 
+## the museum feeds — served here, built elsewhere
+
+`getFeedSkeleton` also answers for any feed generator whose rkey is one of
+`museum-walk`, `museum-new`, `museum-loved`, `museum-shuffle`
+(`packages/museum/`, added 2026-12-15). Those come from no feedgen def: the
+worker reads `com.minomobi.museum.index` (rkey `self`) from the generator's
+own account, a JSON blob of post orders that the `museum-backup` workflow
+writes, and pages through it (shuffle is seeded by the UTC day, so pages
+agree). Cached 10 minutes per account. `packages/museum/museum.js` is bundled
+in, so `deploy-b.yml` also triggers on it and runs its selftest.
+
 ## Deploying
 
 Pushes to `claude/focused-knuth-f0oawl` that touch this surface's paths trigger [`.github/workflows/deploy-b.yml`](../.github/workflows/deploy-b.yml).

@@ -13,6 +13,7 @@ PDS, or a thread too deep for the app to open.
 | `backup.mjs` | node, network: survey, then copy. `--dry-run` surveys and writes nothing |
 | `lexicons/com.minomobi.museum.item.json` | the record |
 | `.github/workflows/museum-backup.yml` | runs it: daily, and by hand (dry run by default) |
+| `b/worker.js` | serves the museum feeds (`museum-*` generators) from the index; `museum.js` is bundled into it, so a change here redeploys b |
 
 ## What an item is
 
@@ -42,7 +43,41 @@ refuses a record that references a blob it does not have.
   setting they chose for this. 27 posts, at the first survey.
 - **Attribution is in every record**: the source uri and CID, the author's DID
   and handle.
-- Only the archive's own collection is written. No posts, no replies, no likes.
+- It writes only its own records: `com.minomobi.museum.item`, the feed index, and the four feed generators. No posts, no replies, no likes.
+
+## The museum feeds
+
+The archive account also publishes four Bluesky feeds that scroll both threads
+as **one museum**, so it can be walked in the app:
+
+| feed (rkey) | order |
+|---|---|
+| `museum-walk` · Simcluster Museum | as filed, oldest first: the walk |
+| `museum-new` · Museum: new arrivals | latest filings first |
+| `museum-loved` · Museum: most loved | most-liked works first |
+| `museum-shuffle` · Museum: shuffle | random, a new order each day (stable across pages) |
+
+**What is shown is the exhibit, not the filing.** A thread post that quotes a
+work shows the work itself, by its own artist; a work posted straight into the
+thread (pictures, video, a link card) shows as itself; talk, and posts that
+quote the thread back, are left out; a work filed twice appears once.
+`exhibits()` in `museum.js`, selftested. 1,719 exhibits at the first survey.
+
+**The feeds point at the original posts**, never the copies (a feed can only
+list `app.bsky.feed.post`s), so a deleted work drops out of every feed on its
+own, and every post shows its artist's name.
+
+How it is wired, with no new service:
+- each run of `backup.mjs` writes `com.minomobi.museum.index` (rkey `self`):
+  the orders as a JSON blob, and puts the four `app.bsky.feed.generator`
+  records, served by `did:web:b.mino.mobi`;
+- b's worker answers `getFeedSkeleton` for any generator whose rkey is a
+  `museum-*` name by reading that index from the **generator's own account**,
+  cached 10 minutes. So whichever account runs the backup owns the feeds; the
+  worker holds no config.
+
+The account is meant to be a dedicated, anonymous museum account, not a person
+and not a persona. The feeds name no one but the artists.
 
 ## Size (survey, 2026-12-15)
 
