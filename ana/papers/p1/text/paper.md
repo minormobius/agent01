@@ -154,8 +154,8 @@ p = {{v.mobil_p}}, threshold {{v.mobil_th}} m/s²) between lanes that serve the 
 mandatory change. Started at equilibrium on a ring road at gaps of 4–80 m, the simulation carries the model's equilibrium flow to better than 0.01%, and a lane's
 equilibrium flow peaks at {{lane.peak}} cars an hour, at a gap of {{lane.gap}} m and {{lane.v}} m/s ({{lane.kmh}} km/h).
 Appendix [A](#app-a) holds the engine to a published result, Daganzo and Geroliminis's macroscopic fundamental
-diagram of a signalised street [@daganzo2008]: without lights it carries IDM's flow to {{mfd.ctl}}; with them it falls
-short of the theory where the theory's cars accelerate instantly.
+diagram of a signalised street [@daganzo2008]: without lights it carries IDM's flow to {{mfd.ctl}}; with them it meets the theory's
+capacity to {{mfd.capErr}} but not the shape of its diagram away from capacity.
 
 **Junctions.** A movement through a junction is a curve (a Hermite curve from the arriving lane to the leaving one),
 and the car sweeps a set of half-metre cubes along it. A junction is run by one of three rules:
@@ -574,23 +574,27 @@ and the kinematic-wave diagram with IDM's own curve (solid). (b) Without lights:
 flow.](../figures/a1.svg){#fig-a1 width=100%}
 
 **The registered criteria.** The control passes: without lights, the ring carries IDM's equilibrium flow to within
-{{mfd.ctl}} at every density, so junctions alone neither take flow away nor add it. The other two fail. The ring's
-capacity is {{mfd.ring}} cars/s against the theory's {{mfd.Tcap}} ({{mfd.capErr}}; the criterion was ±10%), and the
-root-mean-square misfit over the {{mfd.nT}} densities where the theory carries at least a fifth of its capacity is
-{{mfd.rmsT}} (the criterion was 15%). Not one car in the {{mfd.runs}} runs was set down closer than $s_0$.
+{{mfd.ctl}} at every density, so junctions alone neither take flow away nor add it. The capacity passes: the ring
+carries at most {{mfd.ring}} cars/s against the theory's {{mfd.Tcap}} ({{mfd.capErr}}; the criterion was ±10%). The
+shape fails: the root-mean-square misfit over the {{mfd.nT}} densities where the theory carries at least a fifth of its
+capacity is {{mfd.rmsT}} (the criterion was 15%). Not one car in the {{mfd.runs}} runs was set down closer than $s_0$.
 
-**Why.** On the free side the ring carries {{mfd.free}} less than the theory, because the theory's cars accelerate
-instantly. With every light turning green together, a theory car leaving a light passes {{mfd.lone.theory}} lights a
-cycle, {{mfd.lone.vT}} m/s. An IDM car from a standstill reaches the next lights at {{mfd.lone.arrive}} s, the last
-after the {{v.green_s}} s green: {{mfd.lone.idm}} lights a cycle, {{mfd.lone.vI}} m/s. The ring's lone cars average
-{{mfd.lone.ring}} m/s. A {{mfd.l}} m block is short against the distance a car needs to reach full speed (IDM takes
-{{mfd.reach99}} m to reach 99% of $v_0$); Daganzo and Geroliminis's streets had blocks of 123 and 154 m. On the congested side the
-triangle is the wrong curve: IDM's equilibrium flow falls more slowly toward the jam than the triangle's branch. With
-IDM's curve in the kinematic-wave model, the ring is within {{mfd.cong}} of it from k = 0.08 to 0.12, and the RMS misfit
-over the whole sweep is {{mfd.rmsI}}. The engine reproduces the kinematic-wave theory where the theory and the car
-model agree, and departs from it where the theory idealises the car. For this paper's cities, with {{mfd.l}} m from junction to
-junction on the grid, that means the theory's free-flow speeds would overstate what any car-following model can reach between
-junctions.
+**A correction.** An earlier version of this appendix reported the capacity {{mfd.old.capErr}} short of the theory, a
+failure, and explained it by the theory's instant acceleration. Those runs had no warm-up: the tool's workers misread
+their durations, and every run was measured from the start, cars still evenly placed. That inflated the one-light
+calibration most of all, because the 47 unlit junctions of that ring pass more than the one light does while the queue
+forms, so the effective green came out {{mfd.old.G}} s instead of {{mfd.G}} s. The independent audit found it; every
+number here is from the rerun with the registered ten minutes of settling, and the earlier explanations do not survive
+it (`PREREG-MFD.md`, addendum 4).
+
+**Where it departs.** On the free side the ring carries {{mfd.free}} less than the theory. Acceleration does not
+explain it: with every light turning green together and $G$ = {{mfd.G}} s, a theory car leaving a light passes
+{{mfd.lone.theory}} lights a cycle ({{mfd.lone.vT}} m/s), and so does an IDM car from a standstill, reaching the next
+lights at {{mfd.lone.arrive}} s ({{mfd.lone.idm}} a cycle, {{mfd.lone.vI}} m/s); the ring's lone cars average
+{{mfd.lone.ring}} m/s. On the congested side the ring runs above the theory, and above the kinematic-wave diagram with
+IDM's own equilibrium curve in place of the triangle too, by {{mfd.cong}} from k = 0.08 to 0.12 (RMS {{mfd.rmsI}} over
+the sweep). The cause of these residuals is open. The engine meets the theory at its capacity and its unlit control
+meets IDM; the lit diagram's shape away from capacity it does not reproduce, and we do not yet know why.
 
 ## Widgets {#widgets}
 

@@ -161,12 +161,15 @@ cuts. Run: `ACCEL=1 node ana/dice/tools/mfdring.mjs 4 600 1200`; theory: `node a
 {{table:mfd}}
 
 **Ours.** Control within {{mfd.ctl}} (registered: ±10%, passes). Capacity {{mfd.ring}} against {{mfd.Tcap}}
-({{mfd.capErr}}; registered ±10%, fails). RMS misfit {{mfd.rmsT}} (registered 15%, fails). The free side short by
+({{mfd.capErr}}; registered ±10%, passes). RMS misfit {{mfd.rmsT}} (registered 15%, fails). The free side short by
 {{mfd.free}} (lone cars {{mfd.lone.ring}} m/s; an IDM car through lights in step {{mfd.lone.vI}} m/s, the theory's
-instant car {{mfd.lone.vT}}); the congested side within {{mfd.cong}} of the kinematic-wave diagram with IDM's own curve.
+instant car {{mfd.lone.vT}}); the congested side {{mfd.cong}} above the kinematic-wave diagram with IDM's own curve.
+Every run warms 600 s (3,001 steps of 0.2 s) and measures 1,200 s (6,000), recorded per run in `data/runs/mfdring.json`
+(`warmTicks`, `runTicks`). The first published sheet had no warm-up (the workers read warm as NaN) and reported the
+capacity failing at −18%; corrected 2026-12-15 after the audit (PREREG-MFD.md, addendum 4).
 
-**Agreement:** a reproduction should pass the control and fail the other two in the same direction and for the same
-reason, as registered; the numbers to a few per cent.
+**Agreement:** a reproduction should pass the control and the capacity and fail the shape, as now registered; the
+numbers to a few per cent.
 
 ---
 
