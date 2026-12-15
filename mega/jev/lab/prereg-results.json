@@ -2216,18 +2216,51 @@
    "side": -1,
    "correct": false,
    "earnedBps": -31.93
+  },
+  {
+   "asset": "BTC",
+   "closes_ms": 1797249600000,
+   "closes_utc": "2026-12-14T12:00:00.000Z",
+   "r": 0.3924,
+   "past": -9.22,
+   "fwd": -185.74,
+   "side": -1,
+   "correct": true,
+   "earnedBps": 185.74
+  },
+  {
+   "asset": "ETH",
+   "closes_ms": 1797249600000,
+   "closes_utc": "2026-12-14T12:00:00.000Z",
+   "r": 0.3924,
+   "past": 16.98,
+   "fwd": -170.85,
+   "side": 1,
+   "correct": false,
+   "earnedBps": -170.85
+  },
+  {
+   "asset": "SOL",
+   "closes_ms": 1797249600000,
+   "closes_utc": "2026-12-14T12:00:00.000Z",
+   "r": 0.3924,
+   "past": 8.7,
+   "fwd": -62.04,
+   "side": 1,
+   "correct": false,
+   "earnedBps": -62.04
   }
  ],
- "updated_utc": "2026-12-14T04:29:32.697Z",
+ "updated_utc": "2026-12-15T10:55:14.349Z",
  "verdict": {
-  "n": 201,
-  "right": 84,
-  "accuracy": 0.417910447761194,
-  "p": 0.9918681748795495,
-  "grossBps": -41.11597014925372,
-  "netBps": -50.51597014925372,
+  "n": 204,
+  "right": 85,
+  "accuracy": 0.4166666666666667,
+  "p": 0.9929665474364867,
+  "grossBps": -40.74245098039215,
+  "netBps": -50.14245098039215,
   "claim": "falsified",
-  "status": "41.8% on n=201, one-sided p = 0.992. The registration called this falsified."
+  "status": "41.7% on n=204, one-sided p = 0.993. The registration called this falsified."
  },
  "accrual": {
   "measured_per_day": 1.75,
