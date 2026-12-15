@@ -1,6 +1,6 @@
 # A wing in four dimensions
 
-*Draft 11, 2026-12-10. A working write-up, started while the work is under way so that nothing is lost: sections 2 to 8 are computed, sections 9 and 10 say what is not. The wing's viscous flow is computed on two meshes, in two boxes, at three widths and five Reynolds numbers, and its inviscid flow as a lifting surface. Not audited. The plan and who is doing what are in `PLAN.md`.*
+*Draft 12, 2026-12-15. A working write-up, started while the work is under way so that nothing is lost: sections 2 to 8 are computed, sections 9 and 10 say what is not. The wing's viscous flow is computed on two meshes, in two boxes, at three widths and five Reynolds numbers, and its inviscid flow as a lifting surface. Not audited; the audit sheet is `AUDIT.md`. The plan and who is doing what are in `PLAN.md`.*
 
 ## Abstract
 
@@ -58,7 +58,7 @@ This was computed independently of section 2, by a different method and a differ
 
 [[fig:2]]
 
-The round planform is the best of the ten, the square within a twentieth of it, and the ring wing is poor: at equal span area the hole costs more than the longer rim gains. **It is the best of all, and that is a known theorem under another name.** Write g for half the jump of the plate's potential when it moves broadside at unit speed. Then g vanishes off the planform, (−Δ)^½ g = 1 on it (the square root of the Laplacian on the plane of the span), and M′ = 2ρ∫g. For the disc, g = (2/π)√(a² − s²) and ∫g = (4/3)a³, which returns Lamb's 8/3; the second instance's solver, written as ½(−Δ)^½ acting on the whole jump, checks the same normalisation independently. That integral is what analysts call the fractional torsional rigidity of the planform, of order one half, and the fractional Saint-Venant inequality says that among sets of a given measure the ball has the most of it, and only the ball [GNR] [BCV]. So at a given span area the round wing has the least induced drag, and the ten planforms above are an illustration of a theorem and not evidence for a conjecture. The identification is ours and is not audited; we have read those papers' statements and not their proofs.
+The round planform is the best of the ten, the square within a twentieth of it, and the ring wing is poor: at equal span area the hole costs more than the longer rim gains. **It is the best of all, and that is a known theorem under another name.** Write g for half the jump of the plate's potential when it moves broadside at unit speed. Then g vanishes off the planform, (−Δ)^½ g = 1 on it (the square root of the Laplacian on the plane of the span), and M′ = 2ρ∫g. For the disc, g = (2/π)√(a² − s²) and ∫g = (4/3)a³, which returns Lamb's 8/3; the second instance's solver, written as ½(−Δ)^½ acting on the whole jump, checks the same normalisation independently. That integral is what analysts call the fractional torsional rigidity of the planform, of order one half, and the fractional Saint-Venant inequality says that among bounded open sets of a given measure the ball has the most of it, and only the ball: stated in that form, for every order between 0 and 1, by Brandolini and others [BFPV, Proposition 3.4], and in a sharper quantitative form in two or more dimensions by [BCV] and [GNR2]. It follows from the rearrangement inequality of Almgren and Lieb with the equality case of Frank and Seiringer, which for order one half needs the span to have two or more dimensions; ours has two. So at a given span area the round wing has the least induced drag, and the ten planforms above are an illustration of a theorem and not evidence for a conjecture. The identification of M′ with that rigidity is ours and is not audited; we have read those papers' statements and not their proofs.
 
 ## 4. The lifting line on a two-dimensional span
 
@@ -90,7 +90,7 @@ Nothing in sections 2 to 4 was special to four. In n dimensions a wing's span ha
 
 K = √π Γ((m+1)/2) / Γ(m/2),
 
-a result of Getoor's from the theory of stable processes [G]. So the plate's potential jumps by (2/K)√(a² − r²) per unit speed, the least-drag loading is that same half-ellipsoid in every dimension, and
+a result of Getoor's from the theory of stable processes [G], which we take from Dyda's statement of it [D] and have checked numerically for m = 1 to 4. So the plate's potential jumps by (2/K)√(a² − r²) per unit speed, the least-drag loading is that same half-ellipsoid in every dimension, and
 
 M′ = ρ a^(m+1) π^(m/2) Γ(m/2) / (Γ((m+1)/2) Γ((m+3)/2)).
 
@@ -108,13 +108,13 @@ The first column is Prandtl's elliptic wing, 1/(2π) being 1/(π × aspect ratio
 
 Γ = (U c a0 / 2) (α − (−Δ)^(1/2) Γ / 4U),
 
-which for m = 1 is Prandtl's integro-differential equation (others have lately written his minimum-drag problem with the half-Laplacian [O]) and for m = 2 is section 4's condition. For a chord that falls off as √(1 − r²/a²) from c₀ at the centre, the same fact solves it:
+which for m = 1 is Prandtl's integro-differential equation (others have lately written his minimum-drag problem with the half-Laplacian [KK]) and for m = 2 is section 4's condition. For a chord that falls off as √(1 − r²/a²) from c₀ at the centre, the same fact solves it:
 
 C_L = a0 α / (1 + a0 c₀ K / 8a).
 
 With K = 1 that is Prandtl's a0/(1 + a0/(π × aspect ratio)); with K = π/2 it is section 4's. K grows like √(πm/2), so a wing of the same radius and chord keeps less of its section's lift slope in each higher dimension.
 
-**The best planform** is the ball in every dimension, by the theorem quoted in section 3, which holds for any m.
+**The best planform** is the ball in every dimension, by the theorem quoted in section 3, which is stated for any m. For m = 1, our own world, the statement is only that an unbroken span beats a broken one of the same total length, and the uniqueness half of it sits on a borderline case of the cited proofs.
 
 ## 6. The section, computed
 
@@ -280,11 +280,11 @@ Checks. The same code in three dimensions, where the same steps give the ordinar
 | result | our own checks | independent of us | what is missing |
 |---|---|---|---|
 | The form D = L²/(2U²M′) | the argument is Munk's [M1] [M2]; we have only carried it up a dimension | not audited | a careful statement of the 4D far wake, and an audit |
-| The round span: (3/16) L²/(ρU²a³) | finite elements: {{kHalf}}, the least of ten loadings; M′ = {{mPrime}} ρa³ against 8/3 | not audited. The second instance's boundary-element solver gives {{anaDisc}}; it shares no code with ours, but is the same hand in the sense that matters | an audit; Lamb's article read at first hand |
-| The best planform | the second instance's computation of ten planforms, with three known cases reproduced; the identification of M′ with a fractional torsional rigidity, for which the ball is the proved maximiser [GNR] [BCV] | not audited | an audit of the identification; those proofs read at first hand |
-| Any number of dimensions | finite elements for n = 3 to 6 against the formula: {{nErr}}; n = 3 is Prandtl's result, n = 4 section 2's | not audited | Getoor's paper read at first hand; the general lifting-line solution checked numerically beyond n = 4 |
+| The round span: (3/16) L²/(ρU²a³) | finite elements: {{kHalf}}, the least of ten loadings; M′ = {{mPrime}} ρa³ against 8/3 | not audited. The second instance's boundary-element solver gives {{anaDisc}}; it shares no code with ours, but is the same hand in the sense that matters | an audit |
+| The best planform | the second instance's computation of ten planforms, with three known cases reproduced; the identification of M′ with a fractional torsional rigidity, for which the ball is the proved maximiser [BFPV] [BCV] [GNR2]; the statements read at first hand | not audited | an audit of the identification; the proofs read |
+| Any number of dimensions | finite elements for n = 3 to 6 against the formula: {{nErr}}; n = 3 is Prandtl's result, n = 4 section 2's | not audited | Getoor's own paper (we read Dyda's statement of his result); the general lifting-line solution checked numerically beyond n = 4 |
 | The lifting line | the elliptic chord's closed form to four figures | not audited | an audit |
-| The section | a circle's drag against our earlier solver (0.4%); zero lift at zero incidence; every Newton solve converged; four meshes at 6° ({{m_eL_400}} lift, {{m_eD_400}} drag at Re 400; {{m_eL_1600}}, {{m_eD_1600}} at 1600) | not audited; not compared with published low-Reynolds-number aerofoil data | that comparison; a domain study; whether these steady flows are stable |
+| The section | a circle's drag against our earlier solver (0.4%); zero lift at zero incidence; every Newton solve converged; four meshes at 6° ({{m_eL_400}} lift, {{m_eD_400}} drag at Re 400; {{m_eL_1600}}, {{m_eD_1600}} at 1600) | not audited. No published table for a thin ellipse at these Reynolds numbers was found; the nearest, NACA 0012 (12% thick) at zero incidence, has drag coefficients of 0.178 at Re 500 and 0.120 at 1000 [CYZ] [P], where our 10% ellipse, scaled from its neighbours at 400 and 800 by Re^−½, gives {{x_cd500}} and {{x_cd1000}} | a comparison on the same shape (Park, Park and Hyun's ellipse, not obtained); a domain study; whether these steady flows are stable |
 | The wake's energy against the drag law | a control with no lift ({{trCtl}}); the same per lift squared at two angles; {{trWidth}} times as much at half the width and 1/{{tx8Width}} at twice (the law: 2 and 1/2); a second mesh ({{txFch}}); a second Reynolds number | not audited | higher Reynolds numbers on a finer mesh, to see the ratio reach section 8's value |
 | The round wing's flow | the sheet-wing limit against the plane solver: {{shErrL}} in lift, {{shErrD}} in drag; a finer mesh on the section ({{fDchL}} in the wing's lift); a box twice as large ({{bDchL}}); three widths, two Reynolds numbers; steady to four figures | not audited | stability outside the imposed rotational symmetry |
 | The lifting surface | the same code in three dimensions against classical rectangular-wing values ({{s_ar1}}, {{s_ar2}} against 1.460, 2.474); section 2's loading returns its drag constant ({{s_ek}}); two lattices ({{s_lat}}) | not audited | an audit; a section slope other than 2π done properly; a comparison with a published 3D lattice beyond two aspect ratios |
@@ -292,11 +292,16 @@ Checks. The same code in three dimensions, where the same steps give the ordinar
 
 ## References
 
-- [BCV] L. Brasco, E. Cinti and S. Vita, a quantitative fractional Faber–Krahn inequality, with the fractional Saint-Venant inequality as a corollary (known to us from others' citations; not read).
-- [G] R. K. Getoor, First passage times for symmetric stable processes in space, Trans. Amer. Math. Soc. 101 (1961) 75–90 (the half-Laplacian of √(1 − r²) on a ball; not read at first hand, and checked here numerically for m = 1 to 4).
-- [GNR] M. Goldman, M. Novaga and B. Ruffini, Second variation of the fractional torsion energy and linear stability of the ball, arXiv:2610.40240 (states the fractional Saint-Venant inequality: balls are the only maximisers of the fractional torsion at given volume).
-- [L] H. Lamb, *Hydrodynamics*, 6th ed. (1932), art. 108 (the disc's added mass; quoted, not re-read).
+- [BCV] L. Brasco, E. Cinti and S. Vita, A quantitative stability estimate for the fractional Faber–Krahn inequality, J. Funct. Anal. 279 (2020) 108560, arXiv:1901.10845 (Corollary 1.5: a quantitative fractional Saint-Venant inequality in two or more dimensions; statement read).
+- [BFPV] B. Brandolini, I. de Bonis, V. Ferone, G. Piscitelli and B. Volzone, First eigenvalue and torsional rigidity: isoperimetric inequalities for the fractional Laplacian, arXiv:2512.17400 (Proposition 3.4: the ball maximises the fractional torsional rigidity among bounded open Lipschitz sets of given measure, with equality only for a ball; statement read).
+- [CYZ] Cui and others, arXiv:1901.08766, section 3.5 (NACA 0012 at Re 500 and zero incidence: drag coefficient 0.178, with two earlier values within 1%).
+- [D] B. Dyda, Fractional calculus for power functions and eigenvalues of the fractional Laplacian, Fract. Calc. Appl. Anal. 15 (2012) 536–555, arXiv:1103.3387 (Theorem 1 and Table 3: the fractional Laplacian of (1 − |x|²)^(α/2) on the ball is the constant 2^α Γ(α/2 + 1) Γ((d + α)/2)/Γ(d/2), credited to Getoor; read).
+- [G] R. K. Getoor, First passage times for symmetric stable processes in space, Trans. Amer. Math. Soc. 101 (1961) 75–90 (Theorem 5.2, as cited by [D] and others; the paper itself not obtained).
+- [GNR] M. Goldman, M. Novaga and B. Ruffini, Second variation of the fractional torsion energy and linear stability of the ball, arXiv:2610.40240 (order one half, two or more dimensions; its equation (4.1) is the ball's torsion function, our 1/K; read).
+- [GNR2] M. Goldman, M. Novaga and B. Ruffini, The fractional Faber–Krahn inequality in sharp quantitative form, arXiv:2610.40232 (Theorem 1.2: a sharp quantitative fractional Saint-Venant inequality in two or more dimensions; statement read).
+- [KK] A. L. Karakhanyan and Y. Katgi, On the weak formulation of Prandtl's minimum drag problem, arXiv:2606.12757 (Proposition 3.7: the drag functional as the quadratic form of the half-Laplacian, in one dimension).
+- [L] H. Lamb, *Hydrodynamics*, 6th ed. (1932), arts. 102 (20) and 108 (5) (the disc's added mass, 2/π of the fluid sphere's mass; read in a scanned copy's text).
 - [M1] M. M. Munk, The minimum induced drag of aerofoils, NACA Report 121 (1921).
 - [M2] M. M. Munk, Elements of the wing section theory and of the wing theory, NACA Report 191 (1924).
-- [O] On the weak formulation of Prandtl's minimum drag problem, arXiv:2606.12757 (2026) (the drag functional as the quadratic form of the half-Laplacian, in one dimension).
+- [P] Peerzada, MSc thesis, Middle East Technical University (2023), Table 3.2 (NACA 0012 at Re 1000 and zero incidence: drag coefficient 0.120, with two other methods at 0.119).
 - [W] wxyhly, 4D World (IX): Aircraft Design (2023), wxyhly-en.github.io/archives/aircraft4d.
