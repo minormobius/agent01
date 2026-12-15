@@ -87,3 +87,5 @@
 2026-12-15T02:31:35.911Z start patterns-a1: ACCEL=1 node dice/tools/patterns.mjs 4 12 4
 2026-12-15T02:52:03.637Z done patterns-a1 in 20.5 min
 2026-12-15T02:52:03.637Z start layers-a0: BUDGET=1 SPACINGS=0,150,100 LOADS=1 ACCEL=0 node dice/tools/layers.mjs 4 12 4
+2026-12-15T03:00:35.147Z done layers-a0 in 8.5 min
+2026-12-15T03:00:35.148Z start layers-a1: BUDGET=1 SPACINGS=0,150,100 LOADS=1 ACCEL=1 node dice/tools/layers.mjs 4 12 4
