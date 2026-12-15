@@ -69,9 +69,11 @@ export function ringSim(net, cars, { seed = 1, green = 18, lost = 4 } = {}) {
 export function measureRing(C, { warm = 600, run = 1800, dt = 0.2 } = {}) {
   const step = (C2, d) => C2.ringStep(d);
   const { N, span } = C.net.ring, lanes = Object.values(C.links[0].lanes).filter((ln) => ln.dir === 1).length;
-  for (let t = 0; t < warm; t += dt) step(C, dt);
+  if (!(Number.isFinite(warm) && Number.isFinite(run) && Number.isFinite(dt) && dt > 0)) throw new Error(`measureRing: warm ${warm}, run ${run}, dt ${dt} must be finite`);
+  let warmTicks = 0, runTicks = 0;
+  for (let t = 0; t < warm; t += dt) { step(C, dt); warmTicks++; }
   const p0 = C.stats.nodePass;
-  for (let t = 0; t < run; t += dt) step(C, dt);
+  for (let t = 0; t < run; t += dt) { step(C, dt); runTicks++; }
   const T = run, passes = C.stats.nodePass - p0;
-  return { k: C.cars.length / (N * span * lanes), q: passes / (N * lanes * T), lanes, cars: C.cars.length, cycle: signalAt(C, C.nodes[C.net.ring.lit[0] ?? 0]).cycle };
+  return { warmTicks, runTicks, k: C.cars.length / (N * span * lanes), q: passes / (N * lanes * T), lanes, cars: C.cars.length, cycle: signalAt(C, C.nodes[C.net.ring.lit[0] ?? 0]).cycle };
 }
