@@ -199,3 +199,35 @@ and +8.3% at 0.13 and 0.14 (RMS 12.8% over the sweep); the diagnosis of Addendum
 counts as waiting, not coming, at a give-way, and a cycle of cars each waiting on the next plans the queue ahead pulling
 away (`ana/dice/README.md`, *Roundabouts*). Neither can act on this ring: it has no give-ways, and with one lane every
 movement shares no zone with another lane's, so no car's plan is ever refused and no car is ever held. The run stands.
+
+## Addendum 4, 2026-12-15: the warm-up was never applied (a correction, after the audit)
+
+The auditor (astra, card c-759bf305f6f7a; [ring.md](https://github.com/minormobius/agent01/blob/672cacf10ccc7b971e153486d041ac9f79131116/audits/astra/four-d/c-070540fa970e9/ring.md))
+found that every run reported in addenda 1–3 skipped the registered 600 s of settling. `mfdring.mjs` forked its
+workers with `--job <json>` but parsed argv the same way in parent and child, so a worker read the JSON string as
+`warm` (NaN; `0 < NaN` is false, so the warm-up loop never ran) and fell back to the default `run`. The parent recorded
+`4 600 1200` in the run file, so nothing in the output showed it. Startup counts reproduce all 34 archived flows
+exactly; the defect is in the launcher only (the A3–A5 tools step their own loops).
+
+Fixed in commit ab35e4ac: the durations travel in the job payload, non-finite durations are refused, and each record
+carries `warm`, `run`, `warmTicks` and `runTicks` (checked first with a non-default pair, 30/60 s: 151/300 steps).
+Rerun on the current engine with the registered settings; every record shows 3001/6000 steps (the extra warm step is
+floating-point accumulation of 0.2 s). Nothing in the test, its thresholds or the theory's recipe changed.
+
+The outcome changes. With the warm-up, the one-light calibration is qB ≈ 0.1591 cars/s (G ≈ 14.5 s, against 0.1980
+and 18.0 s from startup), the lit ring's peak 0.1575 cars/s, and so:
+
+- **criterion 1 (capacity within ±10%) passes**, about −1% (it failed at −18%);
+- **criterion 2 (RMS ≤ 15%) still fails**, about 46%;
+- **criterion 3 (the unlit control within ±10%) still passes**, worst about +2%.
+
+Both explanations given in addenda 1–3 are withdrawn. With G ≈ 14.5 s the theory's instant car passes three lights a
+cycle, as an IDM car does, so the free side's shortfall is not acceleration; and with the warmed calibration the ring
+lies some 20–49% above the kinematic-wave diagram with IDM's curve from k = 0.08 to 0.12, so the near-agreement that
+diagnosed the congested side was an artefact of the startup calibration. The residuals' cause is open. The exact
+numbers are in `data/mfd-theory.json` and Appendix A, which the build checks against this run.
+
+Two readings of that file, added when it was regenerated from this run. The three lights an IDM car passes are counted
+in the lights' full 18 s of green; inside G ≈ 14.5 s alone it would pass two (it reaches the second at 10.2 s, the
+third at 15.6 s). And Addendum 3's table no longer describes the CTM: with the warmed G it closes on T as the step
+shrinks, from below at k = 0.05 and 0.07 and from above at 0.10, within 0.3% at 0.025 s. T stays the theory side.

@@ -164,12 +164,15 @@ cuts. Run: `ACCEL=1 node ana/dice/tools/mfdring.mjs 4 600 1200`; theory: `node a
 {{table:mfd}}
 
 **Ours.** Control within {{mfd.ctl}} (registered: ±10%, passes). Capacity {{mfd.ring}} against {{mfd.Tcap}}
-({{mfd.capErr}}; registered ±10%, fails). RMS misfit {{mfd.rmsT}} (registered 15%, fails). The free side short by
+({{mfd.capErr}}; registered ±10%, passes). RMS misfit {{mfd.rmsT}} (registered 15%, fails). The free side short by
 {{mfd.free}} (lone cars {{mfd.lone.ring}} m/s; an IDM car through lights in step {{mfd.lone.vI}} m/s, the theory's
-instant car {{mfd.lone.vT}}); the congested side within {{mfd.cong}} of the kinematic-wave diagram with IDM's own curve.
+instant car {{mfd.lone.vT}}); the congested side {{mfd.cong}} above the kinematic-wave diagram with IDM's own curve.
+Every run warms 600 s (3,001 steps of 0.2 s) and measures 1,200 s (6,000), recorded per run in `data/runs/mfdring.json`
+(`warmTicks`, `runTicks`). The first published sheet had no warm-up (the workers read warm as NaN) and reported the
+capacity failing at −18%; corrected 2026-12-15 after the audit (PREREG-MFD.md, addendum 4).
 
-**Agreement:** a reproduction should pass the control and fail the other two in the same direction and for the same
-reason, as registered; the numbers to a few per cent.
+**Agreement:** a reproduction should pass the control and the capacity and fail the shape, as now registered; the
+numbers to a few per cent.
 
 ---
 
@@ -217,9 +220,10 @@ engine by the ledger (`test/paper.selftest.mjs`).
   engine was made again. The ring test and Table 1 cannot be affected (no give-ways; no car ever held; Table 1 runs
   on the grid engine) and were not rerun.
 - **The ring test's theory side was corrected after its results.** The registration named the exact diagram Q, computed
-  by the cell transmission model. At the step first used (0.1 s) that model's congested branch is diffused upward
-  ({{mfd.ctm.coarse}} above the cuts' envelope T at k = 0.07, up to 8% at 0.1; `PREREG-MFD.md`, Addendum 3), which bounds Q from above; it comes down toward T as the step
-  shrinks. Appendix A therefore reports against T, and gives the model at {{mfd.dt}} s beside it. Every verdict is the
+  by the cell transmission model. At the step first used (0.1 s), with the startup calibration, that model's congested
+  branch sat above the cuts' envelope T, which bounds Q from above (up to 8% at k = 0.1; `PREREG-MFD.md`, Addendum 3).
+  With the warmed calibration it closes on T as the step shrinks ({{mfd.ctm.coarse}} at k = 0.07 with 0.1 s,
+  {{mfd.ctm.fine}} at {{mfd.dt}} s). Appendix A therefore reports against T, and gives the model at {{mfd.dt}} s beside it. Every verdict is the
   same either way.
 - Making the pull-away rule the setting for every design was decided before the re-runs, as the fix for comparing
   lights and rings under different kinematics; its effect on each table is reported either way.

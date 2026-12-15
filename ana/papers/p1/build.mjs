@@ -52,9 +52,11 @@ export function ringTest() {
   const ctl = rows.map((r) => rel(r.unlit, r.idmEq)), worst = ctl.reduce((a, b) => (Math.abs(b) > Math.abs(a) ? b : a));
   const C = MFD.cuts(P), fine = (f) => Array.from({ length: 301 }, (_, i) => (i / 300) * 0.15).map((k) => [k, f(k)]);
   const E = fine((k) => (k <= 0 ? 0 : k >= P.kappa ? 0 : D.idmEquilibrium(1 / k - D.IDM.L).q));
-  const lone = rows[0];
+  const lone = rows[0], green = REC.values.green_s, arr = MT.lone.idmArrive;
+  if (!(arr[arr.length - 1] > green)) throw new Error('mfd-theory.json: lone.idmArrive too short to count the lights in a full green');
+  const idmG = 1 + arr.filter((t) => t <= green).length;   // lights an IDM car from rest passes while they stay green
   return { MT, run, P, rows, ring, inT, rmsT: rms((r) => rel(r.q, r.T)), rmsI: rms((r) => rel(r.q, r.Qidm)), capErr: rel(ring.q, MT.Tmax.q), capErrI: rel(ring.q, MT.Imax.q), cong, free, ctl, worst,
-    squeezed: run.results.reduce((a, r) => a + r.squeezed, 0), runs: run.results.length, loneV: lone.q / lone.k,
+    squeezed: run.results.reduce((a, r) => a + r.squeezed, 0), runs: run.results.length, loneV: lone.q / lone.k, idmG,
     curves: { T: fine((k) => MFD.approxMFD(P, k, C).q), I: rows.map((r) => [r.k, r.Qidm]), E } };
 }
 /** How far an IDM car from rest on open road goes before it reaches 99% of v0 (m). */
@@ -135,9 +137,9 @@ export function tokens() {
     'mfd.ring': f4(A.ring.q), 'mfd.ringK': A.ring.kNominal.toFixed(2), 'mfd.Tcap': f4(A.MT.Tmax.q), 'mfd.TcapK': A.MT.Tmax.k.toFixed(3), 'mfd.capErr': sg(A.capErr), 'mfd.Icap': f4(A.MT.Imax.q), 'mfd.capErrI': sg(A.capErrI),
     'mfd.rmsT': `${(100 * A.rmsT).toFixed(1)}%`, 'mfd.rmsI': `${(100 * A.rmsI).toFixed(1)}%`, 'mfd.nT': String(A.inT.length),
     'mfd.cong': `${sg(Math.min(...A.cong))} to ${sg(Math.max(...A.cong))}`, 'mfd.free': `${sg(Math.max(...A.free))} to ${sg(Math.min(...A.free))}`,
-    'mfd.ctl': sg(A.worst), 'mfd.runs': String(A.runs), 'mfd.squeezed': String(A.squeezed), 'mfd.dt': String(A.P.dt),
-    'mfd.ctm.coarse': sg(cvAt(0.1).Q / cv.T - 1), 'mfd.ctm.fine': sg(cvAt(0.025).Q / cv.T - 1), 'mfd.ctmI.drop': sg(cvAt(0.025).Qidm / cvAt(0.1).Qidm - 1),
-    'mfd.lone.theory': String(A.MT.lone.theory), 'mfd.lone.idm': String(A.MT.lone.idm), 'mfd.lone.vT': A.MT.lone.vTheory.toFixed(2), 'mfd.lone.vI': A.MT.lone.vIdm.toFixed(2), 'mfd.lone.ring': A.loneV.toFixed(2),
+    'mfd.ctl': sg(A.worst), 'mfd.old.capErr': '18%', 'mfd.old.G': '18.0', 'mfd.runs': String(A.runs), 'mfd.squeezed': String(A.squeezed), 'mfd.dt': String(A.P.dt),
+    'mfd.ctm.coarse': sg(cvAt(0.1).Q / cv.T - 1), 'mfd.ctm.fine': ((v) => `${v >= 0 ? '+' : '−'}${Math.abs(100 * v).toFixed(2)}%`)(cvAt(0.025).Q / cv.T - 1), 'mfd.ctmI.drop': sg(cvAt(0.025).Qidm / cvAt(0.1).Qidm - 1),
+    'mfd.lone.theory': String(A.MT.lone.theory), 'mfd.lone.idm': String(A.MT.lone.idm), 'mfd.lone.vT': A.MT.lone.vTheory.toFixed(2), 'mfd.lone.vI': A.MT.lone.vIdm.toFixed(2), 'mfd.lone.ring': A.loneV.toFixed(2), 'mfd.lone.idmG': String(A.idmG), 'mfd.lone.gap': sg(A.loneV / A.MT.lone.vTheory - 1),
     'mfd.l': String(A.P.l), 'mfd.reach99': String(Math.round(reach99() / 2) * 2), 'mfd.lone.arrive': A.MT.lone.idmArrive.map((x) => x.toFixed(1)).join(', ') });
   t['table:mfd'] = tableMd(['k (cars/m)', 'ring, lights', 'T (cuts)', 'ring/T − 1', 'Q, IDM\'s curve', 'ring/Q − 1', 'ring, no lights', 'against IDM'],
     A.rows.map((r) => [r.kNominal.toFixed(3), f4(r.q), f4(r.T), sg(r.q / r.T - 1), f4(r.Qidm), sg(r.q / r.Qidm - 1), f4(r.unlit), sg(r.unlit / r.idmEq - 1)]));
@@ -219,15 +221,17 @@ export function claims8() {
 }
 /** Appendix A's claims, each as the text states it. */
 export function claimsA() {
-  const A = ringTest(), ok = (c) => c.ctm.every((x, i, a) => x.Q >= c.T && (!i || x.Q < a[i - 1].Q));
+  const A = ringTest(), gap = (x, c) => Math.abs(x.Q / c.T - 1), ok = (c) => c.ctm.every((x, i, a) => !i || gap(x, c) < gap(a[i - 1], c)) && gap(c.ctm[c.ctm.length - 1], c) < 0.005;
   return [
     { id: 'mfd.squeezed', text: 'no car was set down closer than s0 in any of the ring runs', holds: A.squeezed === 0, value: `${A.squeezed} in ${A.runs} runs` },
     { id: 'mfd.control', text: 'without lights the ring carries IDM\'s equilibrium flow within 10% at every density (registered criterion 3 passes)', holds: A.ctl.every((v) => Math.abs(v) <= 0.1), value: `worst ${(100 * A.worst).toFixed(1)}%` },
-    { id: 'mfd.capacity', text: 'the ring\'s capacity is more than 10% below the theory\'s (criterion 1 fails)', holds: A.capErr < -0.1, value: `${A.ring.q.toFixed(4)} vs ${A.MT.Tmax.q.toFixed(4)}` },
+    { id: 'mfd.capacity', text: 'the ring\'s capacity is within 10% of the theory\'s (criterion 1 passes, after the warm-up the first run skipped)', holds: Math.abs(A.capErr) <= 0.1, value: `${A.ring.q.toFixed(4)} vs ${A.MT.Tmax.q.toFixed(4)}` },
     { id: 'mfd.shape', text: 'the RMS misfit against the triangle\'s theory is over 15% (criterion 2 fails)', holds: A.rmsT > 0.15, value: `${(100 * A.rmsT).toFixed(1)}%` },
     { id: 'mfd.free', text: 'on the free side (k ≤ 0.04) the ring carries less than the theory at every density', holds: A.free.every((v) => v < 0), value: A.free.map((v) => v.toFixed(3)).join(' ') },
-    { id: 'mfd.lone', text: 'lone cars on the ring average within 5% of an IDM car\'s speed through the lights, below the theory\'s', holds: Math.abs(A.loneV / A.MT.lone.vIdm - 1) < 0.05 && A.loneV < A.MT.lone.vTheory, value: `${A.loneV.toFixed(2)} vs IDM ${A.MT.lone.vIdm.toFixed(2)}, theory ${A.MT.lone.vTheory.toFixed(2)}` },
-    { id: 'mfd.ctm', text: 'the CTM sits above the cuts and comes down toward them as its step shrinks', holds: A.MT.conv.every(ok), value: A.MT.conv.map((c) => `${c.k}: ${c.ctm.map((x) => x.Q.toFixed(4)).join('→')} (T ${c.T.toFixed(4)})`).join('; ') },
+    { id: 'mfd.cong', text: 'from k = 0.08 to 0.12 the ring runs more than 10% above the kinematic-wave diagram with IDM\'s curve', holds: A.cong.every((v) => v > 0.1), value: A.cong.map((v) => v.toFixed(3)).join(' ') },
+    { id: 'mfd.warm', text: 'every ring run warmed and measured for the registered durations (600 s, 1200 s)', holds: A.run.results.every((r) => r.warm === 600 && r.run === 1200 && r.warmTicks >= 3000 && r.runTicks >= 6000), value: [...new Set(A.run.results.map((r) => `${r.warmTicks}/${r.runTicks}`))].join(' ') },
+    { id: 'mfd.lone', text: 'an IDM car from rest passes as many lights a cycle as the theory\'s car while the lights stay green, and the ring\'s sparsest run averages within 5% of the theory\'s speed', holds: A.idmG === A.MT.lone.theory && Math.abs(A.loneV / A.MT.lone.vTheory - 1) < 0.05, value: `lights ${A.idmG} vs ${A.MT.lone.theory} (${A.MT.lone.idm} in G alone); ${A.loneV.toFixed(2)} vs theory ${A.MT.lone.vTheory.toFixed(2)} m/s` },
+    { id: 'mfd.ctm', text: 'the CTM closes on the cuts as its step shrinks, to within 0.5% at the finest step', holds: A.MT.conv.every(ok), value: A.MT.conv.map((c) => `${c.k}: ${c.ctm.map((x) => x.Q.toFixed(4)).join('→')} (T ${c.T.toFixed(4)})`).join('; ') },
   ];
 }
 /** Where every number came from: each data file's bytes and sha256, and for a run its tool, arguments, environment,

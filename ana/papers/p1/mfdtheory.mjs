@@ -3,7 +3,7 @@
    computed with DICE's mfd.js: the exact Q of the kinematic-wave model (the cell transmission model on the ring) with
    the triangle, and, beside it (post hoc), with IDM's own equilibrium curve; and the envelope T of the cuts. Written
    to data/mfd-theory.json with the hash of the run it was made from (build.mjs refuses a stale one). The CTM runs take
-   a few minutes, which is why this is not part of build.mjs.
+   a few minutes (IDM's curve is tabulated for them), which is why this is not part of build.mjs.
      node ana/papers/p1/mfdtheory.mjs */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -23,10 +23,14 @@ const qm = q((a + b) / 2);
 const one = R.filter((x) => x.part === 'one'), plateau = one.filter((x) => x.kNominal === 0.05 || x.kNominal === 0.08);
 const qB = plateau.reduce((s, x) => s + x.q, 0) / plateau.length, cycle = R.find((x) => x.part === 'lit').cycle;
 const P = { uf: I.v0, kappa, qm, s: qm, l: 72, C: cycle, G: (qB * cycle) / qm, delta: 0 }; P.w = M.waveSpeed(P);
-const Qf = (k) => (k <= 1e-6 ? k * I.v0 : k >= kappa ? 0 : D.idmEquilibrium(1 / k - I.L).q);
+const Qe = (k) => (k <= 1e-6 ? k * I.v0 : k >= kappa ? 0 : D.idmEquilibrium(1 / k - I.L).q);
+// IDM's curve tabulated once (100,001 points, linear between): the CTM asks it twice a cell a step, and solving the
+// equilibrium afresh each time made this script take hours. Linear interpolation keeps it concave; error ~1e-10.
+const NT = 100000, hT = kappa / NT, QT = Float64Array.from({ length: NT + 1 }, (_, i) => Qe(i * hT));
+const Qf = (k) => { if (k <= 0) return 0; if (k >= kappa) return 0; const u = k / hT, i = Math.floor(u); return QT[i] + (u - i) * (QT[i + 1] - QT[i]); };
 const cuts = M.cuts(P);
-// The CTM is first order: its congested branch is diffused upward and closes on the cuts only slowly as the step
-// shrinks (about as √dt). So the triangle's theory is T (the cuts, an upper bound on the exact Q), the CTM at a fine
+// The CTM is first order and closes on the cuts only as the step shrinks (with the startup calibration its congested
+// branch sat several per cent above them at 0.1 s). So the triangle's theory is T (the cuts, an upper bound on the exact Q), the CTM at a fine
 // step is kept beside it as the independent check, and IDM's curve (which has no cuts here) is run at that step.
 const DT = 0.025;
 const rows = R.filter((x) => x.part === 'lit').map((x) => {

@@ -101,4 +101,6 @@
 2026-12-15T07:38:02.715Z start retrofit-a0: ACCEL=0 node dice/tools/retrofit.mjs 4 10 4 4
 2026-12-15T11:15:58.466Z done retrofit-a0 in 217.9 min
 2026-12-15T11:15:58.466Z start retrofit-a1: ACCEL=1 node dice/tools/retrofit.mjs 4 10 4 4
+2026-12-15T14:44:11.379Z start mfdring: ACCEL=1 node dice/tools/mfdring.mjs 4 600 1200
+2026-12-15T14:48:14.283Z done mfdring in 4.0 min
 2026-12-15T15:40:56.785Z done retrofit-a1 in 265.0 min

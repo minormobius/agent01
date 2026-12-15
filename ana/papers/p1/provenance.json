@@ -10,12 +10,12 @@
   },
   {
    "file": "data/mfd-theory.json",
-   "bytes": 6719,
-   "sha256": "90461ccba69bd57b221f5829bad16bc605cecad4593568f26ca9fa119b256df6",
+   "bytes": 6572,
+   "sha256": "361dc5e43c3d2c78f29b543baf18f0f4d60137a8919a5506a3076c6cd43a8111",
    "madeBy": "node ana/papers/p1/mfdtheory.mjs (from data/runs/mfdring.json, with ana/dice/js/mfd.js)",
    "from": {
     "file": "data/runs/mfdring.json",
-    "sha256": "79f01619fc383c2041c80fbd1e6dcda3f566c189384106a91bff2e07d003ddc6"
+    "sha256": "bf0edf6dc6261861164e0696659cb094f2e082a16ba93afc81f5dba01a254142"
    }
   },
   {
@@ -158,14 +158,14 @@
   },
   {
    "file": "data/runs/mfdring.json",
-   "bytes": 6609,
-   "sha256": "79f01619fc383c2041c80fbd1e6dcda3f566c189384106a91bff2e07d003ddc6",
+   "bytes": 9012,
+   "sha256": "bf0edf6dc6261861164e0696659cb094f2e082a16ba93afc81f5dba01a254142",
    "madeBy": "ACCEL=1 node ana/dice/tools/mfdring.mjs 4 600 1200",
-   "commit": "fcea4ea5a31d783c2499a15f690da7c89f9bd1e6",
+   "commit": "ab35e4ac9c7b9dc0ac90e810afa3027e4da9a394",
    "dirty": false,
    "node": "v22.23.5",
-   "started": "2026-12-14T18:19:30.993Z",
-   "finished": "2026-12-14T18:22:22.846Z",
+   "started": "2026-12-15T14:44:11.403Z",
+   "finished": "2026-12-15T14:48:14.279Z",
    "records": 34
   },
   {

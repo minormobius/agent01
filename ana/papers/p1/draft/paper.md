@@ -20,7 +20,7 @@ and a junction can join six streets instead of four. We build a traffic model of
 (the Intelligent Driver Model, MOBIL's lane-change test, fixed-time signals, reservation junctions, gap acceptance)
 and use it to ask what sets their capacity. A lane is a cell of the tube's cross-section, so a 12 m street holds four
 lanes and six times our parking, and lanes on different axes can pass through one junction without meeting: at most
-⌊m²/4⌋ per axis on an m × m core. Cutting the cubic grid to four-way junctions forces a woodpile, which halves the wait
+⌊m²/4⌋ per axis on an m × m core. Cutting the cubic grid to four-way junctions that each lose a pair of opposite streets forces a woodpile, which halves the wait
 at a light and makes trips 14–25% faster. On one road budget of 21.6 km in a 300 m cube, the designs that
 lock at the realistic peak are the ones with short streets: roundabouts on the grid, Kelvin's foam, Voronoi cells,
 and every pattern with rings. A static assignment ranks those designs first, because it has no queues that take up
@@ -66,7 +66,7 @@ contributions:
    lanes that cross one junction without meeting (section [2](#sec-2)).
 2. A micro simulation of such cities, built from the published models above and tested against their closed forms
    (section [3](#sec-3)).
-3. The junction designs a three-dimensional grid allows: six-way, the woodpile that four-way junctions force, and
+3. The junction designs a three-dimensional grid allows: six-way, the woodpile that four-way junctions losing opposite streets force, and
    roundabouts through six mouths (section [4](#sec-4)).
 4. The finding that storage, the queue room between junctions, decides which designs hold a realistic peak, and that
    a static assignment misranks designs where it is short (section [5](#sec-5)).
@@ -160,8 +160,8 @@ p = 0.25, threshold 0.1 m/s²) between lanes that serve the route equally well; 
 mandatory change. Started at equilibrium on a ring road at gaps of 4–80 m, the simulation carries the model's equilibrium flow to better than 0.01%, and a lane's
 equilibrium flow peaks at 1,743 cars an hour, at a gap of 14.4 m and 9.2 m/s (33 km/h).
 Appendix [A](#app-a) holds the engine to a published result, Daganzo and Geroliminis's macroscopic fundamental
-diagram of a signalised street [@daganzo2008]: without lights it carries IDM's flow to +2.1%; with them it falls
-short of the theory where the theory's cars accelerate instantly.
+diagram of a signalised street [@daganzo2008]: without lights it carries IDM's flow to +2.0%; with them it meets the theory's
+capacity to −1.0% but not the shape of its diagram away from capacity.
 
 **Junctions.** A movement through a junction is a curve (a Hermite curve from the arriving lane to the leaving one),
 and the car sweeps a set of half-metre cubes along it. A junction is run by one of three rules:
@@ -218,16 +218,18 @@ that take up room.
 A six-way junction needs three signal phases where a four-way one needs two. Can the cubic grid be cut down to
 four-way junctions?
 
-**Proposition.** If every junction of the cubic grid keeps exactly four of its six streets, the kept streets form a
-woodpile: one axis is kept everywhere, and each layer across it keeps all of its streets along one of the other two
+**Proposition.** If every junction of the cubic grid keeps exactly four of its six streets, and the two it loses are
+opposite (both on one axis, so it still runs straight through on the other two), the kept streets form a woodpile: one axis is kept everywhere, and each layer across it keeps all of its streets along one of the other two
 axes.
 
-*Argument.* A junction that keeps four loses both streets on one axis. A street joins two junctions that must agree on
+*Argument.* A street joins two junctions that must agree on
 whether it exists, so the axed streets are whole lines, and every junction lies on exactly one. In a layer, every
 east line crosses every north line, and axed lines of both kinds would meet at a junction lying on two; so each layer
 axes all its east streets or all its north ones. The same holds in the planes along the third axis, and an axed line
 along it would force every crossing street in two planes to be kept, a contradiction; so the third axis is never
-axed. ∎ The selftest confirms it by brute force on a 4 × 4 × 4 torus: all 45 consistent choices are woodpiles.
+axed. ∎ The selftest confirms it by brute force on a 4 × 4 × 4 torus: all 45 consistent choices are woodpiles. The
+condition that the lost streets be opposite is needed: with four streets a junction and no more, a connected 4 × 4 × 4
+torus can lose 24, 20 and 20 streets along its three axes, which is no woodpile (found by the audit, A2).
 
 The woodpile is the stacked-log lattice of photonic crystals [@ho1994]. It keeps two thirds of the road. Table 1
 compares it with the six-way grid, and figure [3](#fig-3) draws the three variants.
@@ -329,7 +331,10 @@ back onto the ring behind, whose cars can no longer leave; the jam spreads ring 
 222 cars stood at ring entries and 186 on the rings beside an entry. A red light
 stores its queue on a long street, off the junction.
 
-The test is to lengthen the streets and hold everything else (table 4).
+The test is to lengthen the streets and hold the demand (table 4). It cannot hold everything else: longer blocks
+make a bigger city, with more parking, longer trips and so a different pattern of trips, about 23% of the proposed
+trips changing between the two maps. The audit (A5) ran the 120 m ring cities at one and a half times the peak with
+the 60 m city's trips, and all four still held, so the trip pattern is not what rescues them.
 
 | design | 60 m blocks, ×1 (4,860 an hour) | 60 m blocks, ×1.5 (7,290 an hour) | 120 m blocks, ×1 (4,860 an hour) | 120 m blocks, ×1.5 (7,290 an hour) |
 | --- | --- | --- | --- | --- |
@@ -626,7 +631,7 @@ not yet work (cars miss their turns), and junctions in the retrofit study were p
 ## 10 · Conclusion {#sec-10}
 
 A four-dimensional city's streets are tubes, with four lanes and six times our parking in a 12 m street, and lanes on
-different axes that can cross without meeting. Its grid cut to four-way junctions is forced to be a woodpile, faster
+different axes that can cross without meeting. Its grid cut to four-way junctions, each losing two opposite streets, is forced to be a woodpile, faster
 than the six-way grid at every size. On one road budget, what decides which designs hold a realistic peak is the queue
 room between junctions, which three-dimensional patterns and roundabouts spend first; a static assignment, blind to it,
 misranks them. Capacity follows the spacing between junctions across designs but cannot be bought by bridging
@@ -652,34 +657,33 @@ phase, a cycle of 44 s. Fifteen densities from 0.005 to 0.14 cars a metre, ten m
 measured; flow is crossings per junction per second. The same ring without lights is the control. The theory's
 parameters come from the paper's own recipe, not fitted to the test: free speed $u_f$ = $v_0$, jam density
 κ = 1/(L + $s_0$) = 0.1538 cars/m, capacity $q_m$ = IDM's peak flow, 0.4841 cars/s, backward wave speed
-$w = u_f/(κu_f/q_m − 1)$ = 4.07 m/s, and the effective green $G = q_B C/s$ = 18.0 s from $q_B$, the
-discharge rate measured on the same ring with one light only. With one light the ring carried 0.1687, 0.1968, 0.1991, 0.1770 cars/s at
-k = 0.02, 0.05, 0.08, 0.11; the queue never cleared at the middle two, whose mean is $q_B$ = 0.1980.
+$w = u_f/(κu_f/q_m − 1)$ = 4.07 m/s, and the effective green $G = q_B C/s$ = 14.5 s from $q_B$, the
+discharge rate measured on the same ring with one light only. With one light the ring carried 0.1591, 0.1591, 0.1591, 0.1591 cars/s at
+k = 0.02, 0.05, 0.08, 0.11; the queue never cleared at the middle two, whose mean is $q_B$ = 0.1591.
 
 The theory is T, the lower envelope of the paper's practical cuts (observers standing at a light, moving forward at
 $u_f$ and backward at $w$, stopping at reds), an upper bound on the exact diagram Q of the kinematic-wave model.
-The cell transmission model [@daganzo1994], run on the ring as an independent check, sits above T and comes down
-toward it as its step shrinks: at k = 0.07, +5.0% above T with a step of 0.1 s and +2.3% at
-0.025 s, first-order diffusion of the queues' back edges. Beside T we give, after the fact, the kinematic-wave Q
+The cell transmission model [@daganzo1994], run on the ring as an independent check, closes on T as its step
+shrinks: at k = 0.07 it is −0.5% from T with a step of 0.1 s and −0.02% at 0.025 s. Beside T we give, after the fact, the kinematic-wave Q
 with IDM's own equilibrium curve in place of the triangle (the cell transmission model at 0.025 s).
 
 | k (cars/m) | ring, lights | T (cuts) | ring/T − 1 | Q, IDM's curve | ring/Q − 1 | ring, no lights | against IDM |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0.005 | 0.0247 | 0.0322 | −23% | 0.0322 | −23% | 0.0681 | −0.2% |
-| 0.010 | 0.0507 | 0.0663 | −23% | 0.0607 | −16% | 0.1402 | +0.6% |
-| 0.020 | 0.0897 | 0.1250 | −28% | 0.1090 | −18% | 0.2659 | −0.1% |
-| 0.030 | 0.1231 | 0.1748 | −30% | 0.1550 | −21% | 0.3800 | +1.2% |
-| 0.040 | 0.1553 | 0.1896 | −18% | 0.1851 | −16% | 0.4483 | −0.3% |
-| 0.050 | 0.1615 | 0.1730 | −6.7% | 0.1980 | −18% | 0.4866 | +0.8% |
-| 0.060 | 0.1617 | 0.1569 | +3.0% | 0.1979 | −18% | 0.4805 | +1.0% |
-| 0.070 | 0.1616 | 0.1404 | +15% | 0.1813 | −11% | 0.4493 | +1.7% |
-| 0.080 | 0.1610 | 0.1243 | +30% | 0.1652 | −2.5% | 0.4046 | +2.1% |
-| 0.090 | 0.1504 | 0.1077 | +40% | 0.1486 | +1.2% | 0.3515 | +2.0% |
-| 0.100 | 0.1338 | 0.0911 | +47% | 0.1321 | +1.3% | 0.2958 | +1.8% |
-| 0.110 | 0.1172 | 0.0750 | +56% | 0.1160 | +1.0% | 0.2413 | +1.6% |
-| 0.120 | 0.1007 | 0.0585 | +72% | 0.0994 | +1.3% | 0.1850 | +1.2% |
-| 0.130 | 0.0844 | 0.0424 | +99% | 0.0779 | +8.4% | 0.1306 | +0.8% |
-| 0.140 | 0.0489 | 0.0258 | +90% | 0.0452 | +8.3% | 0.0750 | +0.3% |
+| 0.005 | 0.0239 | 0.0242 | −1.0% | 0.0241 | −1.0% | 0.0681 | −0.2% |
+| 0.010 | 0.0492 | 0.0497 | −1.0% | 0.0497 | −1.0% | 0.1402 | +0.6% |
+| 0.020 | 0.0872 | 0.0980 | −11% | 0.0908 | −4.0% | 0.2662 | +0.1% |
+| 0.030 | 0.1200 | 0.1436 | −16% | 0.1240 | −3.2% | 0.3807 | +1.3% |
+| 0.040 | 0.1519 | 0.1591 | −4.5% | 0.1481 | +2.5% | 0.4493 | −0.0% |
+| 0.050 | 0.1575 | 0.1591 | −1.0% | 0.1592 | −1.1% | 0.4878 | +1.1% |
+| 0.060 | 0.1575 | 0.1537 | +2.4% | 0.1592 | −1.1% | 0.4811 | +1.2% |
+| 0.070 | 0.1575 | 0.1372 | +15% | 0.1479 | +6.5% | 0.4495 | +1.8% |
+| 0.080 | 0.1575 | 0.1211 | +30% | 0.1318 | +20% | 0.4044 | +2.0% |
+| 0.090 | 0.1467 | 0.1045 | +40% | 0.1152 | +27% | 0.3509 | +1.9% |
+| 0.100 | 0.1303 | 0.0879 | +48% | 0.0986 | +32% | 0.2953 | +1.6% |
+| 0.110 | 0.1144 | 0.0718 | +59% | 0.0825 | +39% | 0.2406 | +1.3% |
+| 0.120 | 0.0980 | 0.0553 | +77% | 0.0660 | +48% | 0.1842 | +0.7% |
+| 0.130 | 0.0820 | 0.0392 | +110% | 0.0499 | +64% | 0.1297 | +0.0% |
+| 0.140 | 0.0431 | 0.0226 | +91% | 0.0333 | +30% | 0.0737 | −1.4% |
 
 : **Table A1.** The ring with lights against the theory, and without lights against IDM's equilibrium flow at the
 same spacing. Flows in cars per second past a junction. {#tbl-a1}
@@ -689,23 +693,28 @@ and the kinematic-wave diagram with IDM's own curve (solid). (b) Without lights:
 flow.](../figures/a1.svg){#fig-a1 width=100%}
 
 **The registered criteria.** The control passes: without lights, the ring carries IDM's equilibrium flow to within
-+2.1% at every density, so junctions alone neither take flow away nor add it. The other two fail. The ring's
-capacity is 0.1617 cars/s against the theory's 0.1977 (−18%; the criterion was ±10%), and the
-root-mean-square misfit over the 13 densities where the theory carries at least a fifth of its capacity is
-44.5% (the criterion was 15%). Not one car in the 34 runs was set down closer than $s_0$.
++2.0% at every density, so junctions alone neither take flow away nor add it. The capacity passes: the ring
+carries at most 0.1575 cars/s against the theory's 0.1591 (−1.0%; the criterion was ±10%). The
+shape fails: the root-mean-square misfit over the 13 densities where the theory carries at least a fifth of its
+capacity is 45.6% (the criterion was 15%). Not one car in the 34 runs was set down closer than $s_0$.
 
-**Why.** On the free side the ring carries −18% to −30% less than the theory, because the theory's cars accelerate
-instantly. With every light turning green together, a theory car leaving a light passes 4 lights a
-cycle, 6.55 m/s. An IDM car from a standstill reaches the next lights at 10.2, 15.6, 20.8 s, the last
-after the 18 s green: 3 lights a cycle, 4.91 m/s. The ring's lone cars average
-5.02 m/s. A 72 m block is short against the distance a car needs to reach full speed (IDM takes
-148 m to reach 99% of $v_0$); Daganzo and Geroliminis's streets had blocks of 123 and 154 m. On the congested side the
-triangle is the wrong curve: IDM's equilibrium flow falls more slowly toward the jam than the triangle's branch. With
-IDM's curve in the kinematic-wave model, the ring is within −2.5% to +1.3% of it from k = 0.08 to 0.12, and the RMS misfit
-over the whole sweep is 12.8%. The engine reproduces the kinematic-wave theory where the theory and the car
-model agree, and departs from it where the theory idealises the car. For this paper's cities, with 72 m from junction to
-junction on the grid, that means the theory's free-flow speeds would overstate what any car-following model can reach between
-junctions.
+**A correction.** An earlier version of this appendix reported the capacity 18% short of the theory, a
+failure, and explained it by the theory's instant acceleration. Those runs had no warm-up: the tool's workers misread
+their durations, and every run was measured from the start, cars still evenly placed. That inflated the one-light
+calibration most of all, because the 47 unlit junctions of that ring pass more than the one light does while the queue
+forms, so the effective green came out 18.0 s instead of 14.5 s. The independent audit found it; every
+number here is from the rerun with the registered ten minutes of settling, and the earlier explanations do not survive
+it (`PREREG-MFD.md`, addendum 4).
+
+**Where it departs.** On the free side the ring carries −1.0% to −16% less than the theory. Acceleration does not
+explain it: with every light turning green together and $G$ = 14.5 s, a theory car leaving a light passes
+3 lights a cycle (4.91 m/s). An IDM car from a standstill reaches the next lights at
+10.2, 15.6, 20.8 s: only 2 inside $G$, but the lights stay green for the full 18 s (G is the
+effective green, shortened by the queue's start), and in that it passes 3, as the theory's car does.
+The ring's sparsest run, k = 0.005, averages 4.86 m/s (−1.0% from the theory's). On the congested side the ring runs above the theory, and above the kinematic-wave diagram with
+IDM's own equilibrium curve in place of the triangle too, by +20% to +48% from k = 0.08 to 0.12 (RMS 28.1% over
+the sweep). The cause of these residuals is open. The engine meets the theory at its capacity and its unlit control
+meets IDM; the lit diagram's shape away from capacity it does not reproduce, and we do not yet know why.
 
 ## Widgets {#widgets}
 
@@ -729,7 +738,7 @@ a raw run in `ana/papers/p1/data/runs/`: each file holds the tool, its arguments
 whether the tree was clean, and every record its table is computed from, with the table as the tool printed it beside
 it. `rerun.mjs` makes any of them again. `provenance.json` lists every data file with its SHA-256. `build.mjs` fills
 this paper's numbers from the data, and `test/paper.selftest.mjs` holds each claim the text makes about a result to
-that result (54 checks), so a claim that stops holding fails a test before it reaches a reader. Appendix [A](#app-a)'s ring is `data/runs/mfdring.json`
+that result (56 checks), so a claim that stops holding fails a test before it reaches a reader. Appendix [A](#app-a)'s ring is `data/runs/mfdring.json`
 (`ana/dice/tools/mfdring.mjs`); its theory is `data/mfd-theory.json`, which `mfdtheory.mjs` computes from that run with
 `ana/dice/js/mfd.js` (checked against the paper's Table 1 by `ana/dice/test/mfd.selftest.mjs`).
 

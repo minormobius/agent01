@@ -216,34 +216,37 @@ roundabouts at the cube's worst junctions lowering it; the rule alone raising th
 against the macroscopic fundamental diagram of the kinematic-wave model. Our ring: 48 junctions 72 m apart, one
 lane, lights 18 s green and 4 s lost per phase, two phases, all in step; 15 densities, 10 minutes
 warm and 20 measured; the same ring unlit as the control; one light only to measure the discharge rate q_B
-(0.1980 cars/s, so G = 18.0 s). Theory by the paper's recipe (PREREG-MFD.md): T, the envelope of its practical
+(0.1591 cars/s, so G = 14.5 s). Theory by the paper's recipe (PREREG-MFD.md): T, the envelope of its practical
 cuts. Run: `ACCEL=1 node ana/dice/tools/mfdring.mjs 4 600 1200`; theory: `node ana/papers/p1/mfdtheory.mjs`.
 
 | k (cars/m) | ring, lights | T (cuts) | ring/T − 1 | Q, IDM's curve | ring/Q − 1 | ring, no lights | against IDM |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0.005 | 0.0247 | 0.0322 | −23% | 0.0322 | −23% | 0.0681 | −0.2% |
-| 0.010 | 0.0507 | 0.0663 | −23% | 0.0607 | −16% | 0.1402 | +0.6% |
-| 0.020 | 0.0897 | 0.1250 | −28% | 0.1090 | −18% | 0.2659 | −0.1% |
-| 0.030 | 0.1231 | 0.1748 | −30% | 0.1550 | −21% | 0.3800 | +1.2% |
-| 0.040 | 0.1553 | 0.1896 | −18% | 0.1851 | −16% | 0.4483 | −0.3% |
-| 0.050 | 0.1615 | 0.1730 | −6.7% | 0.1980 | −18% | 0.4866 | +0.8% |
-| 0.060 | 0.1617 | 0.1569 | +3.0% | 0.1979 | −18% | 0.4805 | +1.0% |
-| 0.070 | 0.1616 | 0.1404 | +15% | 0.1813 | −11% | 0.4493 | +1.7% |
-| 0.080 | 0.1610 | 0.1243 | +30% | 0.1652 | −2.5% | 0.4046 | +2.1% |
-| 0.090 | 0.1504 | 0.1077 | +40% | 0.1486 | +1.2% | 0.3515 | +2.0% |
-| 0.100 | 0.1338 | 0.0911 | +47% | 0.1321 | +1.3% | 0.2958 | +1.8% |
-| 0.110 | 0.1172 | 0.0750 | +56% | 0.1160 | +1.0% | 0.2413 | +1.6% |
-| 0.120 | 0.1007 | 0.0585 | +72% | 0.0994 | +1.3% | 0.1850 | +1.2% |
-| 0.130 | 0.0844 | 0.0424 | +99% | 0.0779 | +8.4% | 0.1306 | +0.8% |
-| 0.140 | 0.0489 | 0.0258 | +90% | 0.0452 | +8.3% | 0.0750 | +0.3% |
+| 0.005 | 0.0239 | 0.0242 | −1.0% | 0.0241 | −1.0% | 0.0681 | −0.2% |
+| 0.010 | 0.0492 | 0.0497 | −1.0% | 0.0497 | −1.0% | 0.1402 | +0.6% |
+| 0.020 | 0.0872 | 0.0980 | −11% | 0.0908 | −4.0% | 0.2662 | +0.1% |
+| 0.030 | 0.1200 | 0.1436 | −16% | 0.1240 | −3.2% | 0.3807 | +1.3% |
+| 0.040 | 0.1519 | 0.1591 | −4.5% | 0.1481 | +2.5% | 0.4493 | −0.0% |
+| 0.050 | 0.1575 | 0.1591 | −1.0% | 0.1592 | −1.1% | 0.4878 | +1.1% |
+| 0.060 | 0.1575 | 0.1537 | +2.4% | 0.1592 | −1.1% | 0.4811 | +1.2% |
+| 0.070 | 0.1575 | 0.1372 | +15% | 0.1479 | +6.5% | 0.4495 | +1.8% |
+| 0.080 | 0.1575 | 0.1211 | +30% | 0.1318 | +20% | 0.4044 | +2.0% |
+| 0.090 | 0.1467 | 0.1045 | +40% | 0.1152 | +27% | 0.3509 | +1.9% |
+| 0.100 | 0.1303 | 0.0879 | +48% | 0.0986 | +32% | 0.2953 | +1.6% |
+| 0.110 | 0.1144 | 0.0718 | +59% | 0.0825 | +39% | 0.2406 | +1.3% |
+| 0.120 | 0.0980 | 0.0553 | +77% | 0.0660 | +48% | 0.1842 | +0.7% |
+| 0.130 | 0.0820 | 0.0392 | +110% | 0.0499 | +64% | 0.1297 | +0.0% |
+| 0.140 | 0.0431 | 0.0226 | +91% | 0.0333 | +30% | 0.0737 | −1.4% |
 
-**Ours.** Control within +2.1% (registered: ±10%, passes). Capacity 0.1617 against 0.1977
-(−18%; registered ±10%, fails). RMS misfit 44.5% (registered 15%, fails). The free side short by
-−18% to −30% (lone cars 5.02 m/s; an IDM car through lights in step 4.91 m/s, the theory's
-instant car 6.55); the congested side within −2.5% to +1.3% of the kinematic-wave diagram with IDM's own curve.
+**Ours.** Control within +2.0% (registered: ±10%, passes). Capacity 0.1575 against 0.1591
+(−1.0%; registered ±10%, passes). RMS misfit 45.6% (registered 15%, fails). The free side short by
+−1.0% to −16% (lone cars 4.86 m/s; an IDM car through lights in step 3.27 m/s, the theory's
+instant car 4.91); the congested side +20% to +48% above the kinematic-wave diagram with IDM's own curve.
+Every run warms 600 s (3,001 steps of 0.2 s) and measures 1,200 s (6,000), recorded per run in `data/runs/mfdring.json`
+(`warmTicks`, `runTicks`). The first published sheet had no warm-up (the workers read warm as NaN) and reported the
+capacity failing at −18%; corrected 2026-12-15 after the audit (PREREG-MFD.md, addendum 4).
 
-**Agreement:** a reproduction should pass the control and fail the other two in the same direction and for the same
-reason, as registered; the numbers to a few per cent.
+**Agreement:** a reproduction should pass the control and the capacity and fail the shape, as now registered; the
+numbers to a few per cent.
 
 ---
 
@@ -291,9 +294,10 @@ engine by the ledger (`test/paper.selftest.mjs`).
   engine was made again. The ring test and Table 1 cannot be affected (no give-ways; no car ever held; Table 1 runs
   on the grid engine) and were not rerun.
 - **The ring test's theory side was corrected after its results.** The registration named the exact diagram Q, computed
-  by the cell transmission model. At the step first used (0.1 s) that model's congested branch is diffused upward
-  (+5.0% above the cuts' envelope T at k = 0.07, up to 8% at 0.1; `PREREG-MFD.md`, Addendum 3), which bounds Q from above; it comes down toward T as the step
-  shrinks. Appendix A therefore reports against T, and gives the model at 0.025 s beside it. Every verdict is the
+  by the cell transmission model. At the step first used (0.1 s), with the startup calibration, that model's congested
+  branch sat above the cuts' envelope T, which bounds Q from above (up to 8% at k = 0.1; `PREREG-MFD.md`, Addendum 3).
+  With the warmed calibration it closes on T as the step shrinks (−0.5% at k = 0.07 with 0.1 s,
+  −0.02% at 0.025 s). Appendix A therefore reports against T, and gives the model at 0.025 s beside it. Every verdict is the
   same either way.
 - Making the pull-away rule the setting for every design was decided before the re-runs, as the fix for comparing
   lights and rings under different kinematics; its effect on each table is reported either way.
