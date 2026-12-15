@@ -3250,6 +3250,13 @@
           "kind": "game",
           "domain": "games",
           "wing": "play"
+        },
+        {
+          "u": "stride.mino.mobi",
+          "action": "keep",
+          "kind": "app",
+          "domain": "science",
+          "wing": "bench"
         }
       ]
     }

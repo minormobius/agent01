@@ -1,0 +1,13 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.mjs
+  Content-Type: text/javascript; charset=utf-8
+
+/vendor/mujoco.wasm
+  Content-Type: application/wasm
+
+/README.md
+  Content-Type: text/plain; charset=utf-8

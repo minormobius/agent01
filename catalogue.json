@@ -7308,6 +7308,22 @@
         "canvas",
         "math"
       ]
+    },
+    {
+      "n": "stride",
+      "u": "https://stride.mino.mobi",
+      "c": "tools",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-12-15",
+      "b": "2026-12-15",
+      "surface": "stride",
+      "d": "Push a walking Unitree G1 sideways on a slippery floor. Change its gait by 20 milliseconds and see which steps keep it upright. Replay 42 simulations and export the measurements.",
+      "tags": [
+        "wasm",
+        "webgl",
+        "robotics"
+      ]
     }
   ],
   "notListed": [

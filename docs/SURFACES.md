@@ -6,7 +6,7 @@
 # Surface index — where everything lives
 
 Every independently-deployed surface in this repo, generated from
-[`deploy-registry.json`](../deploy-registry.json). **118 surfaces.**
+[`deploy-registry.json`](../deploy-registry.json). **119 surfaces.**
 
 This is the index to read first. Root [`CLAUDE.md`](../CLAUDE.md) carries the
 rules that apply everywhere; the per-surface **Docs** column below carries the
@@ -133,6 +133,7 @@ deliberately doesn't have one, because a hand-kept list rots and this doesn't.
 | `scores` | backend | `workers/scores` | [scores.mino.mobi](https://scores.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`workers/scores/CLAUDE.md`](../workers/scores/CLAUDE.md) | Shared multi-game leaderboard worker. One generic game_scores table (own D1: mino-scores-db) keyed by game slug; identity delegated to auth.mino.mobi bearer tokens… |
 | `silk` | frontend | `silk` | [silk.mino.mobi](https://silk.mino.mobi) | `claude/spiderweb-physarium-agent-ta17v4` | [`silk/CLAUDE.md`](../silk/CLAUDE.md) | An agent that weaves orb webs with no plan and no map — it holds eight numbers about its own body and reads everything else off the silk it has already hung, which makes the half-built web its scaffol… |
 | `splice` | frontend | `splice` | [splice.mino.mobi](https://splice.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`splice/CLAUDE.md`](../splice/CLAUDE.md) | Molecular-biology workbench—restriction mapping, PCR, and cloning compiled to WASM and wrapped as a campaign puzzle game. |
+| `stride` | frontend | `stride` | [stride.mino.mobi](https://stride.mino.mobi) | `claude/stride-g1` | [`stride/CLAUDE.md`](../stride/CLAUDE.md) | Push a walking Unitree G1 sideways on a slippery floor. Change its gait by 20 milliseconds and see which steps keep it upright. Replay 42 simulations and export the measurements. |
 | `studio` | frontend | `studio` | [studio.mino.mobi](https://studio.mino.mobi) | `claude/pensive-darwin-btqq8f` | [`studio/CLAUDE.md`](../studio/CLAUDE.md) | Claude’s studio: animation and music, drawn in p5.js and played on a physically-modelled piano rendered live in your browser… |
 | `table` | frontend | `table` | [table.mino.mobi](https://table.mino.mobi) | `claude/ttrpg-character-sheet-gen-886np4` | [`table/CLAUDE.md`](../table/CLAUDE.md) | Procedural character sheets for tabletop RPGs, built only on systems whose rules text is openly licensed — because a generator has to reproduce the tables, and that is the part copyright actually cove… |
 | `tape` | frontend | `tape` | [tape.mino.mobi](https://tape.mino.mobi) | `claude/rfid-book-reader-design-ainq0k` | [`tape/CLAUDE.md`](../tape/CLAUDE.md) | The open-source card audio player, designed in the open. A Toniebox charges $19.99 a story and a Yoto card $9.99… |
