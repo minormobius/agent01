@@ -88,14 +88,14 @@
   },
   {
    "file": "data/runs/capacity-hi.json",
-   "bytes": 11182,
-   "sha256": "25f854c76bdf311d3efa3c2970037b1b6fec5b3c5a6570a19ecfb1dbb04ad078",
+   "bytes": 11171,
+   "sha256": "a958090c1c58d650625b72acbff8f933d637da6cc89b9ec2a768262789284f64",
    "madeBy": "ACCEL=1 DESIGNS=cube FRACTIONS=0,0.25 LO=1 HI=8 node ana/dice/tools/capacity.mjs 4 10 2 8",
-   "commit": "d6b070c17d0c4e62e2f9b52b025cc77833e38834",
+   "commit": "769cfa9d0a706a4cbd3cb6da68e5bf9f58438183",
    "dirty": false,
    "node": "v22.23.5",
-   "started": "2026-12-14T01:45:58.749Z",
-   "finished": "2026-12-14T03:08:52.738Z",
+   "started": "2026-12-15T05:14:54.410Z",
+   "finished": "2026-12-15T06:36:56.357Z",
    "records": 16
   },
   {
@@ -124,14 +124,14 @@
   },
   {
    "file": "data/runs/capacity.json",
-   "bytes": 69914,
-   "sha256": "cebbb6d631a6931c1387c9aaae2f47fe43b80114e723a461f0ceb2dcba703848",
+   "bytes": 69924,
+   "sha256": "b4ae0f002944dc29636f7fca9e876f9340d56b9681958979f49f7a4b4d594a81",
    "madeBy": "ACCEL=1 DESIGNS=cube|diamond|kelvin|flat@8 EVEN=1 LO=0.1 node ana/dice/tools/capacity.mjs 4 10 4 8",
-   "commit": "34e1cc1d4e38facc914f397c3f3a352f33c3939d",
+   "commit": "1135d2cf06d44fad8d65d59b1e3456b8265e2be9",
    "dirty": false,
    "node": "v22.23.5",
-   "started": "2026-12-13T23:52:05.497Z",
-   "finished": "2026-12-14T01:44:31.349Z",
+   "started": "2026-12-15T03:09:30.660Z",
+   "finished": "2026-12-15T05:14:54.364Z",
    "records": 104
   },
   {

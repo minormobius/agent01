@@ -170,22 +170,22 @@ here). Report the median and range over seeds.
 
 | design | bridged | capacity, median (range over 8 seeds) | m per junction | junctions a trip | detour |
 | --- | --- | --- | --- | --- | --- |
-| cube | none | ×2.92 (2.11–3.33) | 72 m | 3.9 | 1.49 |
-| cube | 25% random | ×2.25 (1.85–2.57) | 80 m | 3.6 | 1.63 |
-| cube | 50% random | ×1.51 (0.14–1.76) | 91 m | 3.6 | 1.85 |
-| cube | 50% even | ×1.76 (1.18–1.94) | 92 m | 3.4 | 1.79 |
-| diamond | none | ×1.01 (0.39–1.30) | 37 m | 6.7 | 1.48 |
-| diamond | 25% random | ×0.61 (0.16–0.71) | 43 m | 6.4 | 1.65 |
-| diamond | 50% random | ×0.24 (0.13–0.53) | 54 m | 6.2 | 2.09 |
-| diamond | 50% even | ×0.17 (0.16–0.58) | 57 m | 5.9 | 2.04 |
-| Kelvin | none | ×1.01 (0.19–1.18) | 38 m | 7.1 | 1.48 |
-| Kelvin | 25% random | ×0.50 (0.21–0.96) | 44 m | 6.6 | 1.61 |
-| Kelvin | 50% random | ×0.22 (≤ 0.11–0.53) | 53 m | 6.5 | 1.95 |
-| Kelvin | 50% even | ×0.20 (≤ 0.11–0.35) | 54 m | 6.1 | 1.87 |
-| flat, 8 × 8 | — | ×1.59 (1.06–1.94) | 72 m | 5.0 | 1.28 |
+| cube | none | ×2.65 (2.11–3.33) | 72 m | 3.9 | 1.49 |
+| cube | 25% random | ×2.25 (1.43–2.40) | 80 m | 3.6 | 1.63 |
+| cube | 50% random | ×1.59 (1.30–1.76) | 91 m | 3.6 | 1.85 |
+| cube | 50% even | ×1.44 (0.48–1.76) | 92 m | 3.4 | 1.79 |
+| diamond | none | ×0.83 (0.32–1.18) | 37 m | 6.7 | 1.48 |
+| diamond | 25% random | ×0.48 (0.21–0.64) | 43 m | 6.4 | 1.65 |
+| diamond | 50% random | ×0.16 (0.12–0.29) | 54 m | 6.2 | 2.09 |
+| diamond | 50% even | ×0.19 (≤ 0.11–0.35) | 57 m | 5.9 | 2.04 |
+| Kelvin | none | ×0.61 (≤ 0.11–0.96) | 38 m | 7.1 | 1.48 |
+| Kelvin | 25% random | ×0.55 (0.14–0.79) | 44 m | 6.6 | 1.61 |
+| Kelvin | 50% random | ×0.20 (≤ 0.11–0.35) | 53 m | 6.5 | 1.95 |
+| Kelvin | 50% even | ×0.21 (≤ 0.11–0.53) | 54 m | 6.1 | 1.87 |
+| flat, 8 × 8 | — | ×1.18 (0.96–1.18) | 72 m | 5.0 | 1.28 |
 
-**Agreement:** the order of the unbridged designs, the cube above its blocks laid flat per block and below them per
-kilometre of road; bridges lowering the median
+**Agreement:** the order of the unbridged designs, the cube above its blocks laid flat per block and level with them
+per kilometre of road (the seeds overlapping); bridges lowering the median
 capacity in every design while widening the spacing between conflicts.
 
 ## A9. Retrofit by need (table 8; hours)

@@ -25,8 +25,8 @@ at a light and makes trips 14–25% faster. On one road budget of 21.6 km in a 3
 lock at the realistic peak are the ones with short streets: roundabouts on the grid, Kelvin's foam, Voronoi cells,
 and every pattern with rings. A static assignment ranks those designs first, because it has no queues that take up
 room. Capacity rises with the spacing between junctions across designs (the cubic grid, 72 m of route per
-junction, carries ×2.92 of the peak, 1.8 times as much as its blocks laid flat on half the road; the diamond lattice,
-37 m, ×1.01), but spacing bought by bridging junctions lowers it in every design.
+junction, carries ×2.65 of the peak, 2.3 times as much as its blocks laid flat on half the road; the diamond lattice,
+37 m, ×0.83), but spacing bought by bridging junctions lowers it in every design.
 A highway one slice up, with ramps that only merge, raises what every ring city completes at the peak by
 29%–54% on the same road, though with one centre none quite holds it. We know of no earlier study of traffic in a four-dimensional city.
 
@@ -495,19 +495,19 @@ go elsewhere.
 
 | design | bridged | capacity, median (range over 8 seeds) | m per junction | junctions a trip | detour |
 | --- | --- | --- | --- | --- | --- |
-| cube | none | ×2.92 (2.11–3.33) | 72 m | 3.9 | 1.49 |
-| cube | 25% random | ×2.25 (1.85–2.57) | 80 m | 3.6 | 1.63 |
-| cube | 50% random | ×1.51 (0.14–1.76) | 91 m | 3.6 | 1.85 |
-| cube | 50% even | ×1.76 (1.18–1.94) | 92 m | 3.4 | 1.79 |
-| diamond | none | ×1.01 (0.39–1.30) | 37 m | 6.7 | 1.48 |
-| diamond | 25% random | ×0.61 (0.16–0.71) | 43 m | 6.4 | 1.65 |
-| diamond | 50% random | ×0.24 (0.13–0.53) | 54 m | 6.2 | 2.09 |
-| diamond | 50% even | ×0.17 (0.16–0.58) | 57 m | 5.9 | 2.04 |
-| Kelvin | none | ×1.01 (0.19–1.18) | 38 m | 7.1 | 1.48 |
-| Kelvin | 25% random | ×0.50 (0.21–0.96) | 44 m | 6.6 | 1.61 |
-| Kelvin | 50% random | ×0.22 (≤ 0.11–0.53) | 53 m | 6.5 | 1.95 |
-| Kelvin | 50% even | ×0.20 (≤ 0.11–0.35) | 54 m | 6.1 | 1.87 |
-| flat, 8 × 8 | — | ×1.59 (1.06–1.94) | 72 m | 5.0 | 1.28 |
+| cube | none | ×2.65 (2.11–3.33) | 72 m | 3.9 | 1.49 |
+| cube | 25% random | ×2.25 (1.43–2.40) | 80 m | 3.6 | 1.63 |
+| cube | 50% random | ×1.59 (1.30–1.76) | 91 m | 3.6 | 1.85 |
+| cube | 50% even | ×1.44 (0.48–1.76) | 92 m | 3.4 | 1.79 |
+| diamond | none | ×0.83 (0.32–1.18) | 37 m | 6.7 | 1.48 |
+| diamond | 25% random | ×0.48 (0.21–0.64) | 43 m | 6.4 | 1.65 |
+| diamond | 50% random | ×0.16 (0.12–0.29) | 54 m | 6.2 | 2.09 |
+| diamond | 50% even | ×0.19 (≤ 0.11–0.35) | 57 m | 5.9 | 2.04 |
+| Kelvin | none | ×0.61 (≤ 0.11–0.96) | 38 m | 7.1 | 1.48 |
+| Kelvin | 25% random | ×0.55 (0.14–0.79) | 44 m | 6.6 | 1.61 |
+| Kelvin | 50% random | ×0.20 (≤ 0.11–0.35) | 53 m | 6.5 | 1.95 |
+| Kelvin | 50% even | ×0.21 (≤ 0.11–0.53) | 54 m | 6.1 | 1.87 |
+| flat, 8 × 8 | — | ×1.18 (0.96–1.18) | 72 m | 5.0 | 1.28 |
 
 : **Table 7.** Capacity (median and range over 8 seeds; ≤ marks a seed at the floor of the search, where
 every test failed, and ≥ one at its ceiling, where every test passed; the cube's unbridged and 25% rows come from a second
@@ -520,31 +520,31 @@ the cube's 64 blocks laid flat as an 8 × 8 grid with four-way lights and the sa
 points are medians over 8 seeds and whiskers their range; log scale. Across designs, wider spacing goes with more
 capacity. Within each design, bridges widen the spacing and capacity falls.](../figures/2.svg){#fig-8}
 
-Across designs spacing goes with capacity: the cube, at 72 m of route per junction, carries ×2.92;
-the diamond lattice and Kelvin's foam, at 37 m and 38 m, carry ×1.01 and
-×1.01. Those two vary most from city to city: the diamond's eight seeds range from ×0.39 to ×1.30,
-Kelvin's from ×0.19 to ×1.18. Bridges do not buy capacity. Every bridge fraction lowered the median in every design
+Across designs spacing goes with capacity: the cube, at 72 m of route per junction, carries ×2.65;
+the diamond lattice and Kelvin's foam, at 37 m and 38 m, carry ×0.83 and
+×0.61. Those two vary most from city to city: the diamond's eight seeds range from ×0.32 to ×1.18,
+Kelvin's from at most ×0.11 to ×0.96. Bridges do not buy capacity. Every bridge fraction lowered the median in every design
 (figure [8](#fig-8)). Bridging half the cube's junctions widens its spacing from 72 m to
 91 m, but routes grow 17% longer, so a trip still crosses 3.6 junctions against
-3.9, and capacity falls by 48%: more than the extra distance
+3.9, and capacity falls by 40%: more than the extra distance
 explains. The turns a bridged junction can no longer serve move to the junctions left. Placing the bridges evenly made
 no measurable difference: each median lies inside the other's range.
 
 The fourth dimension's own baseline is the same city flat. Laid out as an 8 × 8 grid, the cube's 64 blocks carry
-×1.59 (×1.06 to ×1.94 over the seeds), and every cube seed carries more than every flat one: the cube
-holds 1.8 times the flat city's load. The flat city's trips are longer (438 m against
+×1.18 (×0.96 to ×1.18 over the seeds), and every cube seed carries more than every flat one: the cube
+holds 2.3 times the flat city's load. The flat city's trips are longer (438 m against
 355 m) and cross more junctions (5.0 against 3.9) at the same spacing, although the
 cube's six-way junctions give each axis only a third of the cycle against the flat grid's half. Per kilometre of
-road the comparison reverses: the flat city has 10.4 km of street against the cube's 21.6 km, and the
-cube carries 0.88 times as much per kilometre. A third axis of streets buys capacity per block, not per
-unit of road.
+road the advantage all but goes: the flat city has 10.4 km of street against the cube's 21.6 km, and the
+cube's median carries 1.08 times as much per kilometre, with the two cities' seeds overlapping. A third
+axis of streets buys capacity per block, and little or none per unit of road.
 
 The order of the unbridged designs holds at other sizes (three seeds each): at 3 blocks a side the cube carries
 at least ×2.38, the diamond lattice ×1.94 and Kelvin's foam ×1.76; at 5, ×2.15,
 ×0.53 and ×0.32. Bridging half the junctions lowers every design at both sizes.
 
 Pooled over all 96 runs, the correlation of log capacity with log spacing is
-0.44, and 0.77 with detour held fixed; within each design its sign is reversed. The pooled
+0.50, and 0.84 with detour held fixed; within each design its sign is reversed. The pooled
 coefficient is the across-design effect, a case of Simpson's paradox, and should not be read as the effect of spacing.
 
 ### 8.2 Retrofit by need {#sec-8-2}
@@ -601,7 +601,7 @@ fixing its worst junctions. The one change that helped acts at every junction at
 operations rather than construction.
 
 **Limits.** The capacity test is a threshold, and a city that degrades slowly sits on it: over eight seeds the
-diamond lattice's capacity ranges from ×0.39 to ×1.30, and one cube seed passed ×2.26 in one search and
+diamond lattice's capacity ranges from ×0.32 to ×1.18, and one cube seed passed ×2.26 in one search and
 failed ×2.18 in another, so we report medians and ranges, and differences inside
 the ranges should be read as noise until capacity is measured as a throughput curve, delivered against offered load,
 which is the macroscopic fundamental diagram itself. The tables of sections 4–7 rest on two or three seeds each, which

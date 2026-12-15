@@ -451,9 +451,9 @@ The fourth dimension's own baseline is the same city flat. Laid out as an 8 × 8
 holds {{flat.ratio}} times the flat city's load. The flat city's trips are longer ({{flat.route}} m against
 {{flat.cuberoute}} m) and cross more junctions ({{flat.conf}} against {{conf.cube.0}}) at the same spacing, although the
 cube's six-way junctions give each axis only a third of the cycle against the flat grid's half. Per kilometre of
-road the comparison reverses: the flat city has {{flat.road}} km of street against the cube's {{cube.road}} km, and the
-cube carries {{flat.perroad}} times as much per kilometre. A third axis of streets buys capacity per block, not per
-unit of road.
+road the advantage all but goes: the flat city has {{flat.road}} km of street against the cube's {{cube.road}} km, and the
+cube's median carries {{flat.perroad}} times as much per kilometre, with the two cities' seeds overlapping. A third
+axis of streets buys capacity per block, and little or none per unit of road.
 
 The order of the unbridged designs holds at other sizes (three seeds each): at 3 blocks a side the cube carries
 {{k3.cube.0}}, the diamond lattice {{k3.diamond.0}} and Kelvin's foam {{k3.kelvin.0}}; at 5, {{k5.cube.0}},
