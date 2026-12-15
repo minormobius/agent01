@@ -95,3 +95,5 @@
 2026-12-15T05:14:54.377Z start capacity-hi: ACCEL=1 DESIGNS=cube FRACTIONS=0,0.25 LO=1 HI=8 node dice/tools/capacity.mjs 4 10 2 8
 2026-12-15T06:36:56.363Z done capacity-hi in 82.0 min
 2026-12-15T06:36:56.363Z start capacity-k3: ACCEL=1 DESIGNS=cube|diamond|kelvin FRACTIONS=0,0.5 LO=0.1 node dice/tools/capacity.mjs 3 10 4 3
+2026-12-15T06:47:20.947Z done capacity-k3 in 10.4 min
+2026-12-15T06:47:20.947Z start capacity-k5: ACCEL=1 DESIGNS=cube|diamond|kelvin FRACTIONS=0,0.5 LO=0.1 node dice/tools/capacity.mjs 5 10 4 3
