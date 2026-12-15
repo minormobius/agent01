@@ -39,6 +39,8 @@ export function studio(view, description, geometry, walker) {
       h = view.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
+    // Keep the hands and feet clear of the controls in a tall viewport.
+    camera.fov = Math.max(32, Math.min(42, 25 / camera.aspect));
     camera.updateProjectionMatrix();
   };
   new ResizeObserver(resize).observe(view);

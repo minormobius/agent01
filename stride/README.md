@@ -29,6 +29,8 @@ Both clock periods passed a ten-second **no-push** trial at the same low grip. A
 
 ## Interact
 
+On a phone the viewer stays pinned. **Drive** steers horizontally (positive yaw turns left) and increases speed upwards. **Gait** increases the period to the right and friction upwards. Tap or drag to set both values. The marker stays where you leave it. Scroll beside the pad or use **Data** for measurements, CSV and precise sliders, and **Tests** for balance trials and the replay chart. Switch between pads without resetting the walk.
+
 - Drag to orbit, pinch or scroll to zoom. Side and Top reset the camera. The floor grid has one-metre major lines.
 - Presets reset the body and memory. Move the first four sliders to change commands and grip mid-walk. Side push applies a single disturbance. The quarter-speed button changes playback only. Space pauses, R resets and P pushes when keyboard focus is outside a control.
 - Run test resets and locks the parameters. Push time selects the onset of the disturbance. Restore returns to the initial settings.

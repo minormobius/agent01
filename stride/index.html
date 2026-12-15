@@ -7,11 +7,17 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <title>Stride / G1 gait lab</title>
-    <meta name="description" content="Walk a simulated Unitree G1 across a slippery floor. Change its gait, push it sideways and find out which steps keep it upright." />
+    <meta
+      name="description"
+      content="Walk a simulated Unitree G1 across a slippery floor. Change its gait, push it sideways and find out which steps keep it upright."
+    />
     <meta name="theme-color" content="#f4f5f7" />
     <link rel="canonical" href="https://stride.mino.mobi/" />
     <meta property="og:title" content="Stride · G1 gait lab" />
-    <meta property="og:description" content="Can 20 milliseconds change whether a walking robot falls? Try the experiment in your browser." />
+    <meta
+      property="og:description"
+      content="Can 20 milliseconds change whether a walking robot falls? Try the experiment in your browser."
+    />
     <meta property="og:url" content="https://stride.mino.mobi/" />
     <meta property="og:type" content="website" />
     <link rel="modulepreload" href="./vendor/mujoco.js" />
@@ -219,6 +225,52 @@
       <span><b id="engine">MUJOCO</b> · 500 HZ</span>
       <span>UNITREE LSTM · 50 HZ</span>
     </footer>
+    <section id="deck" aria-label="Gait controls and instruments">
+      <nav aria-label="Control panel">
+        <button data-panel="drive" aria-pressed="true">Drive</button>
+        <button data-panel="gait" aria-pressed="false">Gait</button>
+        <button data-panel="data" aria-pressed="false">Data</button>
+        <button data-panel="tests" aria-pressed="false">Tests</button>
+      </nav>
+      <div id="sheets">
+        <div id="steer">
+          <div class="padrow">
+            <div id="pad" role="group" tabindex="0" aria-describedby="padhelp">
+              <div id="grid">
+                <i id="marker"></i>
+              </div>
+              <span id="north"></span>
+              <span id="west"></span>
+              <span id="east"></span>
+              <span id="locked">Test running</span>
+            </div>
+            <div id="values">
+              <div class="readout">
+                <span
+                  ><svg viewBox="0 0 16 16">
+                    <path d="M8 15V2M3 7l5-5 5 5" /></svg
+                  ><span id="ylabel"></span></span
+                ><b id="yval"></b>
+              </div>
+              <div class="readout">
+                <span
+                  ><svg viewBox="0 0 16 16">
+                    <path d="M1 8h13M9 3l5 5-5 5" /></svg
+                  ><span id="xlabel"></span></span
+                ><b id="xval"></b>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="readings">
+          <div class="row"><h2>Live readings</h2></div>
+          <details id="fine">
+            <summary>Fine controls</summary>
+          </details>
+        </div>
+        <div id="trials"></div>
+      </div>
+    </section>
     <dialog id="notes">
       <form method="dialog">
         <button aria-label="Close field notes">×</button>
@@ -238,12 +290,19 @@
         changed about the instant of impact? The period controls a cue to the
         controller, so the actual step timing may differ.
       </p>
+      <p id="padhelp">
+        On a phone, drag on Drive to steer left or right and move up for speed.
+        Gait adjusts the period across and grip upwards. Tap to set a point or
+        use the arrow keys. Scroll beside the pad for readings, fine controls
+        and tests. Switching pads keeps your settings.
+      </p>
       <h2>Compare</h2>
       <p>
         Each test resets the body and the controller’s memory and applies the
         same lateral force in the robot’s frame. A trial ends if the pelvis
         drops below 0.33 m. Choose CSV to export up to the last 120 seconds,
-        including the inputs. Repeating a trial checks reproducibility. Each run starts from the same pose.
+        including the inputs. Repeating a trial checks reproducibility. Each run
+        starts from the same pose.
       </p>
       <h2>Read the instruments</h2>
       <p>
@@ -256,7 +315,12 @@
         This is a simulation of a specific model, uncalibrated to physical
         hardware. No robot connection or telemetry upload.
         <a href="./README.md">Sources and limitations</a> ·
-        <a href="https://github.com/minormobius/agent01/tree/claude/stride-g1/stride" target="_blank" rel="noopener noreferrer">Source code ↗</a>
+        <a
+          href="https://github.com/minormobius/agent01/tree/claude/stride-g1/stride"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Source code ↗</a
+        >
       </p>
     </dialog>
     <script type="module" src="./main.mjs"></script>

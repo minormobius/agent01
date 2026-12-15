@@ -1,5 +1,6 @@
 import load from "./vendor/mujoco.js";
 import { Walker, defaults } from "./walker.mjs";
+import { mobilePanel } from "./panel.mjs";
 import { studio } from "./studio.mjs";
 
 const $ = (id) => document.getElementById(id);
@@ -49,6 +50,7 @@ async function start() {
     "t_s,x_m,y_m,pelvis_m,travel_m,speed_m_s,abs_work_j,left_contact,right_contact,cmd_m_s,cmd_rad_s,period_s,friction,push_N";
   let when = 2;
   const inputs = [...document.querySelectorAll("input[type=range]")];
+  const panel = mobilePanel(applyInputs);
   function controls() {
     for (const el of inputs) {
       const k = el.id;
@@ -60,6 +62,7 @@ async function start() {
       el.previousElementSibling.textContent = (+el.value).toFixed(2) + fmt[k];
       el.disabled = testing;
     }
+    panel.sync();
     for (const el of document.querySelectorAll("[data-p]"))
       el.classList.toggle("active", tag === el.dataset.p);
     const state = s.fell
@@ -116,26 +119,21 @@ async function start() {
     controls();
     instruments();
   }
-  function reveal() {
-    if (matchMedia("(max-width:820px)").matches)
-      $("view").scrollIntoView({ block: "start" });
+  function applyInputs(changed) {
+    if (testing) return;
+    for (const el of changed) {
+      if (el.id === "when") when = +el.value;
+      else {
+        s.param[el.id] = +el.value;
+        tag = "custom";
+      }
+    }
+    controls();
   }
-  inputs.forEach(
-    (el) =>
-      (el.oninput = () => {
-        if (testing) return;
-        if (el.id === "when") when = +el.value;
-        else {
-          s.param[el.id] = +el.value;
-          tag = "custom";
-        }
-        controls();
-      }),
-  );
+  for (const el of inputs) el.oninput = () => applyInputs([el]);
   for (const b of document.querySelectorAll("[data-p]"))
     b.onclick = () => {
       reset(b.dataset.p);
-      reveal();
     };
   for (const b of document.querySelectorAll("[data-view]"))
     b.onclick = () => {
@@ -158,7 +156,6 @@ async function start() {
       play = true;
       s.nudge();
       controls();
-      reveal();
     }
   };
   $("slow").onclick = () => {
@@ -167,7 +164,6 @@ async function start() {
   };
   $("test").onclick = () => {
     reset(null, !testing);
-    if (testing) reveal();
   };
   $("csv").onclick = () => {
     const csv =
@@ -342,7 +338,7 @@ async function start() {
             Object.assign(s.param, presets.Ice, { period });
             tag = period === 0.8 ? "Ice" : "custom";
             reset(null, true);
-            $("view").scrollIntoView({ block: "start" });
+            if (!panel.mobile) $("view").scrollIntoView({ block: "start" });
           };
           row.append(btn);
         }
