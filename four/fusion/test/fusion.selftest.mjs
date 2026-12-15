@@ -1,6 +1,7 @@
-/* How stars burn: the network on REACLIB's rates, checked. node four/fusion/test/fusion.selftest.mjs (~2 s) */
+/* How stars burn: the network on REACLIB's rates, checked. node four/fusion/test/fusion.selftest.mjs (~1 min since the error-controlled burns of 2026-12-14) */
 import { STAGES, run, toX, toY, NUC, IDX, RX, constants, fluxes, energy, lambda } from "../js/net.js";
-let fails = 0; const ok = (c, m) => { console.log(`${c ? "✓" : "✗"} ${m}`); if (!c) fails++; };
+// T15: the s 1.5152 Sun pace, found once in section 7 and reused in 8 (the search is the slow part)
+let fails = 0, T15; const ok = (c, m) => { console.log(`${c ? "✓" : "✗"} ${m}`); if (!c) fails++; };
 const rx = (r, p, ec = false) => RX.find((x) => x.r.join() === r && x.p.join() === p && x.ec === ec);
 // 1. p + p from REACLIB against the textbook non-resonant formula with S(0) = 4.01 × 10⁻²⁵ MeV b (Adelberger et al. 2011)
 { const T9 = 0.015, mu = 0.5, nr = 7.83e9 * Math.cbrt(1 / (mu * T9 * T9)) * 4.01e-25 * Math.exp(-4.2487 * Math.cbrt(mu / T9)), rl = lambda(rx("p,p", "d"), T9);
@@ -34,7 +35,7 @@ ok(t.pp > t.cno && t.cno > t.he && t.he > t.c && t.c > t.ne && t.c > t.o && t.o 
 // pp-II branch's (p,α) open; the computed captures in use; the two-neutron isotopes β⁻ decaying in milliseconds; a
 // Sun-paced core at s = 1.5152 burning to helium by the cycle where it is open, past helium where it is closed
 { const { model, STRENGTHS } = await import("../js/net4.js"); const s = STRENGTHS.includes(1.5152) ? 1.5152 : STRENGTHS[0], m = model(s), X0 = { "1-1": 0.75, "2-4": 0.25 };
-  const T1 = m.sunPace(X0), r1 = m.run({ T: T1, X0, fuel: "1-1" }), ash = (Y) => Object.fromEntries(m.toX(Y).map((x, i) => [m.species[i].key, x]).filter(([, x]) => x > 1e-9));
+  const T1 = m.sunPace(X0); T15 = T1; const r1 = m.run({ T: T1, X0, fuel: "1-1" }), ash = (Y) => Object.fromEntries(m.toX(Y).map((x, i) => [m.species[i].key, x]).filter(([, x]) => x > 1e-9));
   const r2 = m.run({ T: 2.5e7, X0: ash(r1.Y), fuel: "2-4" }), r3 = m.run({ T: 2.71e8, X0: ash(r2.Y), fuel: "4-8", until: 1e-2 }), sum = (Y) => m.toX(Y).reduce((a, b) => a + b, 0);
   ok([r1, r2, r3].every((r) => Math.abs(sum(r.Y) - 1) < 1e-6), `4D (s = ${s}): mass kept through hydrogen, helium and ceryllium (${[r1, r2, r3].map((r) => sum(r.Y).toFixed(8)).join(", ")})`);
   const pa = m.rx.filter((r) => r.alphaOpen != null).map((r) => r.r[1]), cyc = pa.includes("5-11");
@@ -53,7 +54,7 @@ ok(t.pp > t.cno && t.cno > t.he && t.he > t.c && t.c > t.ne && t.c > t.o && t.o 
   const N = names(TABLE, 4), bad = Object.keys(W.NAME4).filter((Z) => N.get(+Z)?.name !== W.NAME4[Z] || N.get(+Z)?.sym !== W.SYM4[Z]).concat([6, 8, 16].filter((Z) => N.get(Z)?.name));
   ok(!bad.length, `4D names and symbols in world.js match names.js${bad.length ? `: not ${bad}` : ""}`);
   const c = Lf.decode("#" + encodeURIComponent(JSON.stringify({ w: "4d", s: 1.5152 }))), L4 = Lf.runLife(c), mass = (Y) => W.toX(Y).reduce((a, b) => a + b, 0);
-  const { model } = await import("../js/net4.js"), mn = model(1.5152), X0 = { "1-1": 0.75, "2-4": 0.25 }, Xn = mn.toX(mn.run({ T: mn.sunPace(X0), X0, fuel: "1-1" }).Y)[mn.idx["2-4"]], Xw = W.toX(L4[0].Y)[W.IDX["2-4"]];
+  const { model } = await import("../js/net4.js"), mn = model(1.5152), X0 = { "1-1": 0.75, "2-4": 0.25 }, Xn = mn.toX(mn.run({ T: T15, X0, fuel: "1-1" }).Y)[mn.idx["2-4"]], Xw = W.toX(L4[0].Y)[W.IDX["2-4"]];
   ok(W.WORLD === "4d" && c.he === 0.25 && L4.length === 3 && L4.every((R) => Math.abs(mass(R.Y) - 1) < 1e-6) && Math.abs(Xw - Xn) < 0.02, `the widget's 4D world: three stages, mass kept, the first leaving helium ${Xw.toFixed(3)} as net4 alone gives (${Xn.toFixed(3)})`);
   const c0 = Lf.decode(""); ok(W.WORLD === "ours" && Lf.runLife(c0).length === 7, "an address without a world is ours again: seven stages"); }
 /* the collectors' run set (fusion/tools/runset.mjs; audit 2026-12-03, F06): the names evolve.mjs actually writes are read,
