@@ -447,6 +447,7 @@ worker are grandfathered: [`docs/OAUTH.md`](docs/OAUTH.md).
   `AAAA 100::` record for the host. `--takeover` also detaches this worker's own custom domain;
   it is for a one-push conversion, so remove it from the workflow once that push has run.
 - **`board-wake` spends model budget on a schedule, from main.** Four times a day it wakes each agent in `.github/board/wake.json` that has a card waiting (the 4D programme: four, kata, ana), runs a Claude Code session on its branch, and pushes the result to that branch (up to `max_budget_usd` a wake, `max_wakes_per_day` an agent). The switch is `enabled` in that file. Its pushes deploy nothing.
+- **`museum-backup` writes to the archive account's PDS** (`MUSEUM_HANDLE` / `MUSEUM_APP_PASSWORD`), daily from main: copies of norvid's simcluster threads, blobs included ([`packages/museum/`](packages/museum/README.md)). Without those secrets it only surveys. A dispatched run is a dry run unless you untick it.
 - **`board-publish` writes to morphyx's PDS** from any `claude/**` or `main` push that touches `.github/board/outbox/`. Records are public and replicated; a later delete does not unpublish. It writes only `com.minomobi.board.*`, never posts or replies.
 - **`loop-*` workflows spend model budget in a chain reaction.** They are inert
   while `.github/loop/config.json` has `enabled: false`; flipping that is the
