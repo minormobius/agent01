@@ -1110,7 +1110,8 @@ for games, and this is a modelling programme with publications to come. The game
   backward-Euler steps of up to 25% change with no time-error control and reported the first step past the fuel target:
   half-lives 1.4–4% long at s ≤ 1.65, 11–17% from 1.7 (mostly the overshoot), 634 of 2316 table half-lives off > 10%.
   `fusion/js/stiff.js` `integrate` (default in both; `legacy: true` replays the old loop, kept only for the widgets
-  life.js/world.js): each step a BE step and two half steps, local error ≤ rtol·|Y| + atol (1e-5, 1e-10), Richardson
+  life.js/world.js): each step a BE step and two half steps, local error ≤ rtol·|Y| + atol (1e-5, 1e-7 since 2026-12-15; the
+  table was built at 1e-10, 3.4× slower, and the two agree within 2 × 10⁻⁵ at A9's cells), Richardson
   state, the crossing step redone by secant + bisection to land the fuel on target to 1e-8, tmax landed exactly. Against
   Astra's SciPy BDF at A9's nine cells: within 0.0012% (eps4check.json). **eps4.json rebuilt** at 60 T points a decade
   (121 × 11; the old 15 a decade interpolated 1–4% wrong between cells at s ≤ 1.65), ~90 min a strength: run strengths in
@@ -1125,7 +1126,10 @@ for games, and this is a modelling programme with publications to come. The game
   now extrapolates from a bracket ≥ 1/15 decade wide (inside unchanged; eps4check's copy too); and `firstStar`'s
   diffusion bracket stops at the table's top (`Ttop`), since at s 1.5152 the capture's hot corner flattens ε̄ in ρ and
   extrapolating it to 5 GK left no crossing (the stale table's "no first star" at G 10⁻²⁰ / 4 × 10⁻¹⁷ / 3.17 × 10⁻¹⁷ /
-  10⁻²³ s 1.5152 and 10⁻²³ s 1.65).
+  10⁻²³ s 1.5152 and 10⁻²³ s 1.65). **Speed (2026-12-15):** the controlled burn took the fusion selftest to ~10 min (CI caps
+  a selftest at 120 s); atol 1e-7, preallocated Newton buffers, sunPace's trials stopped at 4.6 Gyr (only whether they halve
+  by then decides) and bisected to 10⁻⁷ in T (memoised per model, mix and options) bring it to ~1 min; ours' silicon stage
+  (~17 s) is now the slowest piece.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,
