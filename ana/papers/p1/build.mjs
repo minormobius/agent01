@@ -1,8 +1,8 @@
 /* Paper 1's numbers. text/paper.md carries {{tokens}}; this fills each from the data and writes draft/paper.md, which
    page.mjs renders. Nothing in draft/ is edited by hand.
      data/capacity.json   the runs of ana/dice/tools/capacity.mjs (section 8.1)
-     data/retrofit.json   the runs of ana/dice/tools/retrofit.mjs (section 8.2)
-     data/accel.json      its control: the pull-away rule with no roundabout
+     data/runs/retrofit-a1.json  section 8.2: retrofit.mjs with the pull-away rule everywhere (table 8's first rows)
+     data/runs/retrofit-a0.json  the same under the steady crossing, where a roundabout switches the rule on (its control)
      data/runs/*.json     the raw runs of every other table (rerun.mjs; runs.mjs formats them and states their claims)
      data/recorded.json   the model's constants and a few values recorded by hand (AUDIT.md names each)
      data/mfd-theory.json Appendix A's theory (mfdtheory.mjs, from data/runs/mfdring.json; refused if that run changed)
@@ -38,8 +38,8 @@ const CAPROWS = CAP;
 const KRUNS = Object.fromEntries([3, 5].map((k) => [k, RUN(`capacity-k${k}.json`)]).filter(([, r]) => r).map(([k, r]) => [k, tagged(r)]));
 const CAPMETA = CAPRUN ? { lo: CAPRUN.lo, hi: CAPRUN.hi, steps: CAPRUN.steps, mins: CAPRUN.MINS, seeds: Math.max(...CAP.map((r) => r.seed)) } : { lo: 0.25, hi: 2.5, steps: 5, mins: 10, seeds: 3 };
 export const CAPFLOOR = CAPMETA.lo * (CAPMETA.hi / CAPMETA.lo) ** (1 / 2 ** (CAPMETA.steps + 1));   // every test failed
-const RF = RFRUN ? RFRUN.results : J('retrofit.json').runs, RF0 = RF0RUN ? RF0RUN.results : null;
-const ACC = J('accel.json').runs, REC = J('recorded.json');
+const RF = RFRUN.results, RF0 = RF0RUN.results;
+const REC = J('recorded.json');
 /** Appendix A: the ring test (data/runs/mfdring.json) against Daganzo & Geroliminis's theory (data/mfd-theory.json,
  *  which mfdtheory.mjs makes from that run: refused if the run has changed since). */
 export function ringTest() {
@@ -84,11 +84,12 @@ export function correlations() {
   const rxy = corr(x, y), rzy = corr(z, y), rxz = corr(x, z);
   return { n: CAP.length, sp: rxy, det: rzy, partial: (rxy - rzy * rxz) / Math.sqrt((1 - rzy ** 2) * (1 - rxz ** 2)) };
 }
-/** Section 8.2: mean capacity after each round, per design, retrofit and pick. */
-export function retrofitCells() {
+/** Section 8.2: median capacity after each round, per design, retrofit and pick (RF: the pull-away rule everywhere;
+    RF0: the steady crossing). */
+export function retrofitCells(runs = RF) {
   const out = {};
-  for (const r of RF) { const k = `${r.d}.${r.kind}.${r.pick}`; (out[k] ||= []).push(r); }
-  return Object.fromEntries(Object.entries(out).map(([k, rs]) => [k, rs[0].rounds.map((_, i) => ({ count: rs[0].rounds[i].count, cap: (RFRUN ? median : mean)(rs.map((r) => r.rounds[i].capacity)), seeds: rs.map((r) => r.rounds[i].capacity) }))]));
+  for (const r of runs) { const k = `${r.d}.${r.kind}.${r.pick}`; (out[k] ||= []).push(r); }
+  return Object.fromEntries(Object.entries(out).map(([k, rs]) => [k, rs[0].rounds.map((_, i) => ({ count: rs[0].rounds[i].count, cap: median(rs.map((r) => r.rounds[i].capacity)), seeds: rs.map((r) => r.rounds[i].capacity) }))]));
 }
 function tableMd(head, rows) { return [`| ${head.join(' | ')} |`, `| ${head.map(() => '---').join(' | ')} |`, ...rows.map((r) => `| ${r.join(' | ')} |`)].join('\n'); }
 
@@ -115,13 +116,10 @@ export function tokens() {
   if (CAPRUN) t['cap.ceil'] = x2(bounds(CAPRUN).ceil);
   if (CAPHI) Object.assign(t, { 'caphi.lo': x2(CAPHI.lo), 'caphi.hi': x2(CAPHI.hi), 'caphi.rows': [...HIKEYS].map((k) => `${Math.round(100 * +k.split('|')[1])}%`).join(' and ').replace(/^0%/, 'unbridged') });
   const cr = correlations(); t['corr.n'] = String(cr.n); t['corr.sp'] = cr.sp.toFixed(2); t['corr.det'] = cr.det.toFixed(2); t['corr.partial'] = cr.partial.toFixed(2);
-  const rc = retrofitCells(), at = (k, count) => rc[k].find((c) => c.count === count).cap;
-  t['rf.cube.bridge.need.24'] = x2(at('cube.bridge.need', 24)); t['rf.cube.bridge.random.24'] = x2(at('cube.bridge.random', 24));
-  t['rf.cube.ring.none'] = x2(at('cube.ring.need', 0)); t['rf.cube.ring.need.2'] = x2(at('cube.ring.need', 2));
+  const rc = retrofitCells(), rc0 = retrofitCells(RF0);
   for (const [k, cells] of Object.entries(rc)) for (const c of cells) t[`rf.${k}.${c.count}`] = x2(c.cap);
-  const acc = (d) => ACC.filter((r) => r.d === d).map((r) => r.rounds[0].capacity);
-  t['accel.cube'] = acc('cube').every((v) => Math.abs(v - acc('cube')[0]) < 1e-9) ? `${x2(acc('cube')[0])} on both seeds` : acc('cube').map(x2).join(' and ');
-  t['accel.diamond'] = acc('diamond').map(x2).join(' and ');
+  for (const [k, cells] of Object.entries(rc0)) for (const c of cells) t[`rf0.${k}.${c.count}`] = x2(c.cap);
+  t['rf.seeds'] = String(RF.filter((r) => r.d === 'cube' && r.kind === 'bridge' && r.pick === 'need').length);
   // tables
   // the tables: from the raw runs (runs.mjs)
   const FR = fromRuns(); Object.assign(t, FR.tokens);
@@ -151,9 +149,9 @@ export function tokens() {
       r.floorAll ? `≤ ${x2(r.cap)}` : CAPRUN ? `${r.medCeil ? '≥ ' : ''}${x2(r.cap)} (${r.lo.toFixed(2) === r.hi.toFixed(2) ? 'every seed' : `${r.loFloor ? '≤ ' : ''}${r.lo.toFixed(2)}–${r.hiCeil ? '≥ ' : ''}${r.hi.toFixed(2)}`})` : `${x2(r.cap)} ± ${r.sd.toFixed(2)}`, `${r.spacing.toFixed(0)} m`, r.conflicts.toFixed(1), r.detour.toFixed(2)]));
   const counts = rc['cube.bridge.need'].map((c) => c.count);
   const rfRows = [];
-  for (const d of ['cube', 'diamond']) for (const kind of ['bridge', 'ring']) {
-    const need = rc[`${d}.${kind}.need`], rnd = rc[`${d}.${kind}.random`];
-    rfRows.push([`${NAME[d]}, ${kind === 'bridge' ? 'bridges' : 'roundabouts'}`, x2(need[0].cap), ...counts.slice(1).map((c, i) => `${x2(need[i + 1].cap)} / ${x2(rnd[i + 1].cap)}`)]);
+  for (const [rule, cells] of [['pull away', rc], ['steady', rc0]]) for (const d of ['cube', 'diamond']) for (const kind of ['bridge', 'ring']) {
+    const need = cells[`${d}.${kind}.need`], rnd = cells[`${d}.${kind}.random`];
+    rfRows.push([`${NAME[d]}, ${kind === 'bridge' ? 'bridges' : 'roundabouts'}`, rule, x2(need[0].cap), ...counts.slice(1).map((c, i) => `${x2(need[i + 1].cap)} / ${x2(rnd[i + 1].cap)}`)]);
   }
   // the junction maps (live/bake.mjs): one figure of panels each; a panel is a picture that wakes into the live view
   const jd = join(HERE, 'live/data'), panels = readdirSync(jd).map((f) => JSON.parse(readFileSync(join(jd, f), 'utf8')));
@@ -163,7 +161,7 @@ export function tokens() {
     t[`jfig:${n}`] = `<figure id="fig-${n}" class="jfig">\n<div class="pans" style="--cols:${cols}${ps.length === 1 ? ';max-width:55%;margin:0 auto' : ''}">${html}</div>\n<figcaption>\n`;
   }
   t['/jfig'] = '\n<span class="tap">Tap a panel to turn it.</span></figcaption>\n</figure>';
-  t['table:retrofit'] = tableMd(['design, retrofit', 'none', ...counts.slice(1).map((c) => `worst ${c} / random ${c}`)], rfRows);
+  t['table:retrofit'] = tableMd(['design, retrofit', 'crossing', 'none', ...counts.slice(1).map((c) => `worst ${c} / random ${c}`)], rfRows);
   return t;
 }
 export function fill(src, t = tokens()) {
@@ -192,10 +190,12 @@ export function constants() {
 export function claims8() {
   const R = capacityRows(), rc = retrofitCells(), cr = correlations(), D = ['cube', 'diamond', 'kelvin'];
   const cap = (d, f, m = 'random') => R.find((r) => r.d === d && r.f === f && r.mode === m);
-  const at = (k, n) => rc[k].find((c) => c.count === n), counts = rc['cube.bridge.need'].map((c) => c.count).slice(1);
-  const accelCube = ACC.filter((r) => r.d === 'cube').map((r) => r.rounds[0].capacity);
-  const ringMeans = Object.entries(rc).filter(([k]) => k.startsWith('cube.ring')).flatMap(([, cs]) => cs.slice(1).map((c) => c.cap));
-  const disjoint = (a, b) => Math.max(...a) < Math.min(...b) || Math.max(...b) < Math.min(...a);
+  const rc0 = retrofitCells(RF0), counts = rc['cube.bridge.need'].map((c) => c.count).slice(1);
+  const at = (k, n, cells = rc) => cells[k].find((c) => c.count === n), both = [['pull away', rc], ['steady', rc0]];
+  // need against random at each count: + if the worst-first pick has the higher median, − if lower, = if equal
+  const signs = (cells, d, kind) => counts.map((n) => { const a = at(`${d}.${kind}.need`, n, cells).cap, b = at(`${d}.${kind}.random`, n, cells).cap; return Math.abs(a - b) < 1e-6 ? '=' : a > b ? '+' : '−'; }).join('');
+  const row = (cells, d, kind) => `${d} ${kind} ${counts.map((n) => `${at(`${d}.${kind}.need`, n, cells).cap.toFixed(2)}/${at(`${d}.${kind}.random`, n, cells).cap.toFixed(2)}`).join(' ')}`;
+  const ringCaps = (cells, d) => ['need', 'random'].flatMap((p) => cells[`${d}.ring.${p}`].slice(1).map((c) => c.cap));
   return [
     { id: 'cap.bridges', text: 'bridges cost capacity in every design (25% and 50% below none)', holds: D.every((d) => cap(d, 0.25).cap < cap(d, 0).cap && cap(d, 0.5).cap < cap(d, 0).cap), value: D.map((d) => `${d} ${[0, 0.25, 0.5].map((f) => cap(d, f).cap.toFixed(2)).join('→')}`).join('; ') },
     { id: 'cap.spacing', text: 'bridges widen the conflict spacing in every design', holds: D.every((d) => cap(d, 0).spacing < cap(d, 0.25).spacing && cap(d, 0.25).spacing < cap(d, 0.5).spacing), value: D.map((d) => [0, 0.25, 0.5].map((f) => cap(d, f).spacing.toFixed(0)).join('→')).join('; ') },
@@ -207,11 +207,14 @@ export function claims8() {
     ...Object.entries(KRUNS).map(([k, rs]) => { const R2 = capacityRows(rs), c2 = (d, f) => R2.find((r) => r.d === d && r.f === f);
       return { id: `cap.order.k${k}`, text: `at ${k} a side the cube still carries the most, and half bridging still costs every design`, holds: c2('cube', 0).cap > c2('diamond', 0).cap && c2('cube', 0).cap > c2('kelvin', 0).cap && D.every((d) => c2(d, 0.5).cap < c2(d, 0).cap), value: D.map((d) => `${d} ${c2(d, 0).cap.toFixed(2)}→${c2(d, 0.5).cap.toFixed(2)}`).join('; ') }; }),
     { id: 'cap.simpson', text: 'the pooled correlation is positive while it falls within every design', holds: cr.sp > 0 && cr.partial > 0, value: `pooled ${cr.sp.toFixed(2)}, partial ${cr.partial.toFixed(2)}` },
-    { id: 'rf.bridge.8', text: 'bridging the worst 8 beats bridging 8 at random, on both designs', holds: ['cube', 'diamond'].every((d) => at(`${d}.bridge.need`, 8).cap > at(`${d}.bridge.random`, 8).cap), value: ['cube', 'diamond'].map((d) => `${at(`${d}.bridge.need`, 8).cap.toFixed(2)} vs ${at(`${d}.bridge.random`, 8).cap.toFixed(2)}`).join('; ') },
-    { id: 'rf.bridge.24', text: 'at 24 on the cube, bridging the worst is worse than at random, the seeds not overlapping', holds: at('cube.bridge.need', 24).cap < at('cube.bridge.random', 24).cap && disjoint(at('cube.bridge.need', 24).seeds, at('cube.bridge.random', 24).seeds), value: `${at('cube.bridge.need', 24).seeds.map((v) => v.toFixed(2))} vs ${at('cube.bridge.random', 24).seeds.map((v) => v.toFixed(2))}` },
-    { id: 'rf.ring.worse', text: 'roundabouts at the worst junctions do worse than at random at every count but 24 on the cube', holds: ['cube', 'diamond'].every((d) => counts.every((n) => (d === 'cube' && n === 24) !== (at(`${d}.ring.need`, n).cap < at(`${d}.ring.random`, n).cap))), value: ['cube', 'diamond'].map((d) => counts.map((n) => `${at(`${d}.ring.need`, n).cap.toFixed(2)}/${at(`${d}.ring.random`, n).cap.toFixed(2)}`).join(' ')).join('; ') },
-    { id: 'rf.ring.first2', text: "the first two roundabouts on the cube lower its capacity", holds: at('cube.ring.need', 2).cap < at('cube.ring.need', 0).cap, value: `${at('cube.ring.need', 0).cap.toFixed(2)} → ${at('cube.ring.need', 2).cap.toFixed(2)}` },
-    { id: 'rf.accel', text: 'the pull-away rule alone carries more than any roundabout retrofit of the cube (means)', holds: Math.min(...accelCube) > Math.max(...ringMeans), value: `${accelCube.map((v) => v.toFixed(2))} vs best ${Math.max(...ringMeans).toFixed(2)}` },
+    { id: 'rf.bridge.cube', text: 'on the cube, bridging the worst junctions never beats bridging as many at random (medians), under either crossing rule', holds: both.every(([, c]) => !signs(c, 'cube', 'bridge').includes('+')), value: both.map(([r, c]) => `${r}: ${row(c, 'cube', 'bridge')}`).join('; ') },
+    { id: 'rf.bridge.diamond', text: 'on the diamond, bridging the worst beats random at some counts and loses at others, under each rule, and at different counts under the two', holds: both.every(([, c]) => { const g = signs(c, 'diamond', 'bridge'); return g.includes('+') && g.includes('−'); }) && signs(rc, 'diamond', 'bridge') !== signs(rc0, 'diamond', 'bridge'), value: both.map(([r, c]) => `${r}: ${signs(c, 'diamond', 'bridge')} ${row(c, 'diamond', 'bridge')}`).join('; ') },
+    { id: 'rf.bridge.first2', text: 'the first two bridges raise the cube\'s median under both rules, picked either way', holds: both.every(([, c]) => ['need', 'random'].every((p) => at(`cube.bridge.${p}`, 2, c).cap > at(`cube.bridge.${p}`, 0, c).cap)), value: both.map(([r, c]) => `${r}: ${at('cube.bridge.need', 0, c).cap.toFixed(2)} → ${at('cube.bridge.need', 2, c).cap.toFixed(2)}/${at('cube.bridge.random', 2, c).cap.toFixed(2)}`).join('; ') },
+    { id: 'rf.ring.mixed', text: 'with the rule everywhere, roundabouts at the worst junctions beat random at some counts and lose at others, on both designs', holds: ['cube', 'diamond'].every((d) => { const g = signs(rc, d, 'ring'); return g.includes('+') && g.includes('−'); }), value: ['cube', 'diamond'].map((d) => `${signs(rc, d, 'ring')} ${row(rc, d, 'ring')}`).join('; ') },
+    { id: 'rf.ring.none', text: 'with the rule everywhere, no roundabout retrofit raises either design\'s median above none', holds: ['cube', 'diamond'].every((d) => Math.max(...ringCaps(rc, d)) <= at(`${d}.ring.need`, 0).cap + 1e-6), value: ['cube', 'diamond'].map((d) => `${d} none ${at(`${d}.ring.need`, 0).cap.toFixed(2)}, best ${Math.max(...ringCaps(rc, d)).toFixed(2)}`).join('; ') },
+    { id: 'rf.ring.first2', text: 'the first two roundabouts at the cube\'s worst junctions lower its median under both rules', holds: both.every(([, c]) => at('cube.ring.need', 2, c).cap < at('cube.ring.need', 0, c).cap), value: both.map(([r, c]) => `${r}: ${at('cube.ring.need', 0, c).cap.toFixed(2)} → ${at('cube.ring.need', 2, c).cap.toFixed(2)}`).join('; ') },
+    { id: 'rf.ring.steady', text: 'under the steady crossing, where a roundabout switches the pull-away rule on, roundabouts appear to raise the diamond above none', holds: Math.max(...ringCaps(rc0, 'diamond')) > at('diamond.ring.need', 0, rc0).cap, value: `none ${at('diamond.ring.need', 0, rc0).cap.toFixed(2)}, best ${Math.max(...ringCaps(rc0, 'diamond')).toFixed(2)}` },
+    { id: 'rf.rule', text: 'the pull-away rule alone, no retrofit, raises the diamond\'s median and not the cube\'s', holds: at('diamond.ring.need', 0).cap > at('diamond.ring.need', 0, rc0).cap && at('cube.ring.need', 0).cap <= at('cube.ring.need', 0, rc0).cap, value: ['cube', 'diamond'].map((d) => `${d} ${at(`${d}.ring.need`, 0, rc0).cap.toFixed(2)} → ${at(`${d}.ring.need`, 0).cap.toFixed(2)}`).join('; ') },
   ];
 }
 /** Appendix A's claims, each as the text states it. */

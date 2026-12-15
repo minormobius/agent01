@@ -662,45 +662,45 @@ and a choice at once, and the choices cost more. What the cube has over the latt
 turns at every junction. The lever left to test is the other way to add spacing on one budget: fewer, longer streets
 (a coarser lattice of the same road), where no junction gives up its turns.
 
-## Retrofit by need (`node tools/retrofit.mjs 4 10 4 2`, ~4 h on 4 cores)
+## Retrofit by need (`node tools/retrofit.mjs 4 10 4 4`, ~4 h on 4 cores)
 
 A grown city can't re-plan its streets; it fixes the junctions that fail. Each round runs the city at 1.15 × its
 current capacity and counts the cars standing queued into each junction. It retrofits the worst ones, as many as
 bring the total to 2, then 8, then 24, skipping any that would cut the city apart. The retrofit is a **bridge**, or
 a **ring** in place of the lights. Then capacity is measured again, by bisection in a ±80% window around the last
-value. The control does the same counts at junctions drawn at random. Two seeds each; lights everywhere else.
+value. The control does the same counts at junctions drawn at random. Four seeds each, run twice: `ACCEL=1` (every
+junction crosses by the pull-away rule, `accelerate`) and `ACCEL=0` (the steady crossing, where any ring switches
+`accelerate` on for the whole network). Medians, worst / random (paper 1, table 8; runs in
+`papers/p1/data/runs/retrofit-a1.json` and `retrofit-a0.json`):
 
-| design | retrofit | picked | none | 2 | 8 | 24 |
+| design | retrofit | crossing | none | 2 | 8 | 24 |
 |---|---|---|---|---|---|---|
-| cube | bridge | worst | ×2.02 | ×1.94 | ×1.94 | **×1.56** (1.50, 1.62) |
-| cube | bridge | random | ×2.02 | ×1.94 | ×1.87 | ×1.81 (1.74, 1.87) |
-| cube | ring | worst | ×2.02 | **×1.62** (1.50, 1.74) | ×2.17 | ×2.17 |
-| cube | ring | random | ×2.02 | ×2.34 (2.17, 2.51) | ×2.26 | ×2.09 |
-| diamond | bridge | worst | ×0.82 | ×0.96 | ×0.95 | ×0.71 |
-| diamond | bridge | random | ×0.82 | ×0.96 | ×0.69 | ×0.67 |
-| diamond | ring | worst | ×0.82 | ×0.85 | ×1.02 | ×1.00 |
-| diamond | ring | random | ×0.82 | ×1.10 | ×1.14 | ×1.11 |
+| cube | bridge | pull away | ×2.33 | ×2.60 / ×2.60 | ×2.51 / ×2.60 | ×2.16 / ×2.33 |
+| cube | ring | pull away | ×2.33 | ×2.09 / ×2.01 | ×2.24 / ×2.33 | ×2.16 / ×1.94 |
+| diamond | bridge | pull away | ×0.91 | ×0.85 / ×0.91 | ×0.79 / ×0.68 | ×0.76 / ×0.57 |
+| diamond | ring | pull away | ×0.91 | ×0.66 / ×0.63 | ×0.71 / ×0.76 | ×0.83 / ×0.82 |
+| cube | bridge | steady | ×2.41 | ×2.50 / ×2.50 | ×2.25 / ×2.33 | ×1.87 / ×2.08 |
+| cube | ring | steady | ×2.41 | ×1.73 / ×2.09 | ×2.01 / ×2.33 | ×2.25 / ×1.94 |
+| diamond | bridge | steady | ×0.71 | ×0.83 / ×0.76 | ×0.86 / ×0.80 | ×0.55 / ×0.85 |
+| diamond | ring | steady | ×0.71 | ×0.66 / ×0.57 | ×0.64 / ×0.77 | ×0.79 / ×0.95 |
 
-- **Bridging the worst junctions is no better than bridging at random, and at 24 it is worse** on the cube (×1.56
-  against ×1.81; the seeds don't overlap). The junction with the longest queue is where the most traffic turns.
-  Bridging it takes those turns away exactly where they are needed. A few bridges change nothing measurable.
-- **Rings at the worst junctions do worse than rings at random**, at every count, in both designs. The first two
-  rings at the cube's worst junctions *lower* its capacity (×2.02 → ×1.62). This fits the storage account: a ring
-  stands each street back by its radius, and that eats queue room right where the queue is.
-- **The random rings' gain is not the rings'.** Any ring switches on `accelerate` for the whole network (a granted
-  car pulls away from where it stands, not at the grid's steady speed). With that alone and no ring, the cube carries
-  ×2.41 (both seeds), more than any ring retrofit. So on the cube, rings only cost capacity against that baseline.
-  On diamond the control can't be read: one seed gives ×1.46, the other ×0.26 (below).
+- **Bridging the worst junctions is no better than bridging at random.** On the cube it never wins, under either
+  rule. On the diamond it wins at some counts and loses at others, at different counts under the two rules. The
+  junction with the longest queue is where the most traffic turns, and a bridge takes those turns away. The first
+  two bridges raise the cube a little whichever way they're picked; more take it back down.
+- **Rings don't help.** With the pull-away rule everywhere, no ring retrofit lifts either design's median above none,
+  and worst against random has no consistent sign. The first two rings at the cube's worst junctions lower it under
+  both rules: a ring stands each street back by its radius, eating queue room right where the queue is.
+- **Under the steady crossing the rings' gain on the diamond is not theirs.** It is the rule they switch on: with
+  `accelerate` alone and no ring the diamond goes from ×0.71 to ×0.91. The rule does nothing for the cube.
 
-**A limit of the measurement.** The capacity test is a threshold: steady means at least 90% of demand delivered over
-the last 4 minutes, with queues not growing. That diamond seed delivers 88–98% of demand at *every* load from ×0.27
-to ×0.79, so each test sits on the threshold, and a load changed in the fourth figure flips the verdict
-(`RF_DEBUG=1` prints each test). Where a city degrades slowly rather than locking, bisection on a pass/fail test is
-noisy. Differences under about 15% between two seeds should be read as noise. The cure is to measure the throughput
-curve: delivered against offered load, over a sweep, its peak and where it bends. That is the macroscopic fundamental
-diagram itself, not a single threshold.
+**A limit of the measurement.** The capacity test is a threshold, and a city that degrades slowly rather than locking
+sits on it: a load changed in the fourth figure can flip the verdict (`RF_DEBUG=1` prints each test), so bisection
+on a pass/fail test is noisy and the seeds spread widely (the diamond's unretrofitted seeds run ×0.57–×0.95). The
+cure is to measure the throughput curve: delivered against offered load, over a sweep, its peak and where it bends.
+That is the macroscopic fundamental diagram itself, not a single threshold.
 
 So, on path dependence: in these cities a grown city can't retrofit its way to the planned one's capacity by fixing
 its worst junctions. Bridges and rings both work against the turning and storage that a failing junction needs most.
-What still helps is the change that touches *every* junction at once, how cars pull away from the line, which is
-operations, not construction.
+The one change that raised the diamond touches *every* junction at once, how cars pull away from the line, which is
+operations, not construction, and it did nothing for the cube.

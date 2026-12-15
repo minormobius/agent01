@@ -469,25 +469,36 @@ A grown city cannot re-plan its streets [@strano2012]; it fixes the junctions th
 times its current capacity, count the cars queued into each junction, and retrofit the worst until 2, then 8, then 24
 are done, measuring capacity again after each round (bisection between 1/1.8 and 1.8 times the last value, four steps).
 A retrofit is a bridge or a roundabout in place of the lights. The control retrofits the same number of junctions
-drawn at random. Two seeds each. Targeted against random is the comparison made for added road capacity in real
+drawn at random. Each city is run twice, {{rf.seeds}} seeds each: once with the planned crossing of section
+[3](#sec-3) at every junction (cars pull away from where they stand: the *pull-away rule*), and once with the steady
+crossing, under which placing any roundabout switches the pull-away rule on for the whole network (rings need it). Targeted against random is the comparison made for added road capacity in real
 cities [@wang2014], where capacity added to targeted road clusters beat the same amount
 added to random clusters.
 
 {{table:retrofit}}
 
-: **Table 8.** Capacity after retrofits at the worst-queuing junctions and at random ones, two seeds.
+: **Table 8.** Median capacity after retrofits at the worst-queuing junctions and at random ones, {{rf.seeds}} seeds,
+with cars pulling away from where they stand at every junction (*pull away*) and with the steady crossing (*steady*).
 
-Bridging the worst junctions is not reliably better than bridging at random. At 8 it is better on both designs
-({{rf.cube.bridge.need.8}} against {{rf.cube.bridge.random.8}} on the cube, {{rf.diamond.bridge.need.8}} against
-{{rf.diamond.bridge.random.8}} on the diamond), but at 24 on the cube it is worse ({{rf.cube.bridge.need.24}} against
-{{rf.cube.bridge.random.24}}; the seeds do not overlap). The junction with the
-longest queue is where the most traffic turns. Roundabouts at the worst junctions do worse than at random at every
-count but one (24 on the cube, {{rf.cube.ring.need.24}} against {{rf.cube.ring.random.24}}), and the first two on the cube lower its capacity ({{rf.cube.ring.none}} to {{rf.cube.ring.need.2}}): a ring
-stands each street back by its radius, removing queue room exactly where the queue stands.
+Bridging the worst junctions is no better than bridging at random. On the cube it never beats the random pick, under
+either rule: with the pull-away rule the worst 24 bridged carry {{rf.cube.bridge.need.24}} against
+{{rf.cube.bridge.random.24}} at random, and under the steady crossing {{rf0.cube.bridge.need.24}} against
+{{rf0.cube.bridge.random.24}}. On the diamond the worst-first pick wins at some counts and loses at others, and which
+counts differs between the two rules. The junction with the longest queue is where the most traffic turns, and a
+bridge takes those turns away. The first two bridges do raise the cube a little whichever way they are picked
+({{rf.cube.bridge.need.0}} to {{rf.cube.bridge.need.2}} and {{rf.cube.bridge.random.2}}), and more bridges take it
+back down.
 
-The random roundabouts' apparent gain is not theirs. Any roundabout switches on one rule for the whole network: a car
-granted a movement pulls away from where it stands instead of crossing at a steady speed, with room to leave projected.
-With that rule alone and no roundabout, the cube carries {{accel.cube}}, more than any roundabout retrofit.
+Roundabouts do not help. With the pull-away rule everywhere, no roundabout retrofit raises either design's median above
+none, and picking the worst junctions beats picking at random at some counts and loses at others. The first two at the
+cube's worst junctions lower it under both rules ({{rf.cube.ring.need.0}} to {{rf.cube.ring.need.2}}; steady,
+{{rf0.cube.ring.need.0}} to {{rf0.cube.ring.need.2}}): a ring stands each street back by its radius, removing queue
+room exactly where the queue stands.
+
+Under the steady crossing, roundabouts appear to help the diamond: at random, 24 of them take it from
+{{rf0.diamond.ring.random.0}} to {{rf0.diamond.ring.random.24}}. The gain is not theirs. The rule they switch on
+does it alone: with cars pulling away at every junction and no retrofit, the diamond carries {{rf.diamond.ring.need.0}}.
+The rule does nothing for the cube ({{rf0.cube.ring.need.0}} steady, {{rf.cube.ring.need.0}} pulling away).
 
 ## 9 · Discussion {#sec-9}
 
@@ -508,8 +519,8 @@ more.
 
 **Path dependence.** Real cities are not planned whole [@strano2012], and their capacity is not raised by adding road
 in general [@duranton2011]. In these cities a grown network cannot retrofit its way to a planned one's capacity by
-fixing its worst junctions. The one change that helped acts at every junction at once, how cars pull away, and is
-operations rather than construction.
+fixing its worst junctions. The one change that raised the diamond acts at every junction at once, how cars pull
+away; it is operations rather than construction, and it did nothing for the cube.
 
 **Limits.** The capacity test is a threshold, and a city that degrades slowly sits on it: over eight seeds the
 diamond lattice's capacity ranges from {{range.diamond.0}}, and one cube seed passed ×2.26 in one search and
@@ -526,7 +537,7 @@ different axes that can cross without meeting. Its grid cut to four-way junction
 than the six-way grid at every size. On one road budget, what decides which designs hold a realistic peak is the queue
 room between junctions, which three-dimensional patterns and roundabouts spend first; a static assignment, blind to it,
 misranks them. Capacity follows the spacing between junctions across designs but cannot be bought by bridging
-junctions or by retrofitting the worst of them. A highway one slice up, whose ramps only merge, raises it, though
+junctions in number or by retrofitting the worst of them. A highway one slice up, whose ramps only merge, raises it, though
 with one centre not to the peak. Next: capacity as a
 throughput curve, grown cities with many histories, a static model that knows storage, and a larger city.
 
@@ -609,8 +620,7 @@ a raw run in `ana/papers/p1/data/runs/`: each file holds the tool, its arguments
 whether the tree was clean, and every record its table is computed from, with the table as the tool printed it beside
 it. `rerun.mjs` makes any of them again. `provenance.json` lists every data file with its SHA-256. `build.mjs` fills
 this paper's numbers from the data, and `test/paper.selftest.mjs` holds each claim the text makes about a result to
-that result ({{ledger.n}} checks), so a claim that stops holding fails a test before it reaches a reader. The
-retrofit runs of section [8.2](#sec-8-2), `retrofit.json` and `accel.json`, were made before runs recorded their commit. Appendix [A](#app-a)'s ring is `data/runs/mfdring.json`
+that result ({{ledger.n}} checks), so a claim that stops holding fails a test before it reaches a reader. Appendix [A](#app-a)'s ring is `data/runs/mfdring.json`
 (`ana/dice/tools/mfdring.mjs`); its theory is `data/mfd-theory.json`, which `mfdtheory.mjs` computes from that run with
 `ana/dice/js/mfd.js` (checked against the paper's Table 1 by `ana/dice/test/mfd.selftest.mjs`).
 

@@ -143,11 +143,14 @@ capacity in every design while widening the spacing between conflicts.
 
 **Problem.** Run each city at 1.15 times its capacity, count the cars queued into each junction, retrofit the worst 2,
 then 8, then 24 (a bridge, or a roundabout in place of the lights) and measure capacity again after each round; the
-control retrofits the same number at random.
+control retrofits the same number at random. Run every city twice: with the pull-away rule at every junction, and with
+the steady crossing (where any roundabout switches that rule on for the whole network). Report medians over seeds.
 
 {{table:retrofit}}
 
-**Agreement:** the sign of need against random at 24 on each design, for each retrofit.
+**Agreement:** on the cube, bridging the worst never beating random under either rule; on the diamond, no consistent
+sign between the worst and random; with the rule everywhere, no roundabout retrofit above none; the first two
+roundabouts at the cube's worst junctions lowering it; the rule alone raising the diamond and not the cube.
 
 ## A10. A published result: the signalised ring (Appendix A; minutes)
 

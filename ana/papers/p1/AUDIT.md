@@ -192,16 +192,23 @@ capacity in every design while widening the spacing between conflicts.
 
 **Problem.** Run each city at 1.15 times its capacity, count the cars queued into each junction, retrofit the worst 2,
 then 8, then 24 (a bridge, or a roundabout in place of the lights) and measure capacity again after each round; the
-control retrofits the same number at random.
+control retrofits the same number at random. Run every city twice: with the pull-away rule at every junction, and with
+the steady crossing (where any roundabout switches that rule on for the whole network). Report medians over seeds.
 
-| design, retrofit | none | worst 2 / random 2 | worst 8 / random 8 | worst 24 / random 24 |
-| --- | --- | --- | --- | --- |
-| cube, bridges | ×2.02 | ×1.94 / ×1.94 | ×1.94 / ×1.87 | ×1.56 / ×1.81 |
-| cube, roundabouts | ×2.02 | ×1.62 / ×2.34 | ×2.17 / ×2.26 | ×2.17 / ×2.09 |
-| diamond, bridges | ×0.82 | ×0.96 / ×0.96 | ×0.95 / ×0.69 | ×0.71 / ×0.67 |
-| diamond, roundabouts | ×0.82 | ×0.85 / ×1.10 | ×1.02 / ×1.14 | ×1.00 / ×1.11 |
+| design, retrofit | crossing | none | worst 2 / random 2 | worst 8 / random 8 | worst 24 / random 24 |
+| --- | --- | --- | --- | --- | --- |
+| cube, bridges | pull away | ×2.33 | ×2.60 / ×2.60 | ×2.51 / ×2.60 | ×2.16 / ×2.33 |
+| cube, roundabouts | pull away | ×2.33 | ×2.09 / ×2.01 | ×2.24 / ×2.33 | ×2.16 / ×1.94 |
+| diamond, bridges | pull away | ×0.91 | ×0.85 / ×0.91 | ×0.79 / ×0.68 | ×0.76 / ×0.57 |
+| diamond, roundabouts | pull away | ×0.91 | ×0.66 / ×0.63 | ×0.71 / ×0.76 | ×0.83 / ×0.82 |
+| cube, bridges | steady | ×2.41 | ×2.50 / ×2.50 | ×2.25 / ×2.33 | ×1.87 / ×2.08 |
+| cube, roundabouts | steady | ×2.41 | ×1.73 / ×2.09 | ×2.01 / ×2.33 | ×2.25 / ×1.94 |
+| diamond, bridges | steady | ×0.71 | ×0.83 / ×0.76 | ×0.86 / ×0.80 | ×0.55 / ×0.85 |
+| diamond, roundabouts | steady | ×0.71 | ×0.66 / ×0.57 | ×0.64 / ×0.77 | ×0.79 / ×0.95 |
 
-**Agreement:** the sign of need against random at 24 on each design, for each retrofit.
+**Agreement:** on the cube, bridging the worst never beating random under either rule; on the diamond, no consistent
+sign between the worst and random; with the rule everywhere, no roundabout retrofit above none; the first two
+roundabouts at the cube's worst junctions lowering it; the rule alone raising the diamond and not the cube.
 
 ## A10. A published result: the signalised ring (Appendix A; minutes)
 
