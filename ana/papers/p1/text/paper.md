@@ -347,16 +347,18 @@ design crossing by the same rule (section 3). † A borderline verdict, as in ta
 
 A four-way junction has fewer streets than a six-way one, so spending the same road needs more junctions and shorter
 streets ({{pt.short}} in Kelvin's foam and the Voronoi cities, {{pt.diamond}} in the diamond lattice, against the
-grid's 60 m). With lights, every pattern holds the peak but Kelvin's foam with one centre, a borderline call, and the Voronoi cities, whose
-streets are the shortest, are the fastest of all. With rings, every pattern locks at the peak: a ring's mouths stand
-back from the junction, shortening the streets between rings (diamond, {{pt.diamond}} to {{pt.diamondRing}}). Below
-the peak the rings are quicker (at half the peak, {{pt.halve}} of the lit trip). The fast model ranks the Voronoi
-cities first; junctions everywhere make routes short.
+grid's 60 m). Section 5's finding returns at once. With lights, the grid holds the peak in both forms and is the
+fastest design that does. The diamond lattice and Kelvin's foam hold it only with four centres, which spread the
+queues; both Voronoi cities lock either way. Their shortest streets hold a single car, so a red light's queue reaches
+the junction behind within a cycle. With rings, every pattern locks at the peak with one centre, and with four all
+but the diamond lattice: a ring's mouths stand back from the junction, shortening the streets between rings further
+(diamond, {{pt.diamond}} to {{pt.diamondRing}}). Below the peak the rings are quicker: at half the peak they take
+{{pt.halve}} of the lit trip, wherever both hold it. The fast model ranks the Voronoi cities first, the very designs
+the simulation shows locking; junctions everywhere make routes short, and it does not see where the queues stand.
 
-Here the crossing rule matters more than anywhere else in the paper. With the grid engine's steady crossing for the
-lit designs, {{pt.nflips}} verdicts change, and Kelvin's foam and both Voronoi cities lock at the peak, which is how we
-first reported them. Short streets under lights are a hazard only when cars leave a junction at a crawl and are let go
-without looking ahead; under rings they lock either way.
+The crossing rule matters here more than anywhere else in the paper. With the grid engine's steady crossing for the
+lit designs, {{pt.nflips}} verdicts change ({{pt.flips}}). The lit diamond with one centre then holds the peak, and
+Kelvin's foam with four locks; under either rule the Voronoi cities lock at the peak.
 
 ## 7 · A highway one slice up {#sec-7}
 

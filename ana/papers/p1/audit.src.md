@@ -104,21 +104,23 @@ doubly constrained gravity demand, method of successive averages to a relative g
 **Agreement:** gap rings first in at least 90% of cities; the six-way grid last in at least 90%. The point (section 5):
 a model without queue storage ranks first the designs that lock in A5.
 
-## A7. Short streets under lights: the crossing rule decides (table 5)
+## A7. Short streets under lights and rings (table 5)
 
 **Problem.** The grid and three patterns on one road budget ({{v.road_km}} km in a {{v.city_m}} m cube): Kelvin's foam,
-the diamond lattice and Voronoi cells (random and relaxed), with lights and with rings, at ×1, one centre and four.
-Run with each of the two crossing rules above.
+the diamond lattice and Voronoi cells (random and relaxed), with lights and with rings, at ×0.5 and ×1, one centre and
+four. Run with each of the two crossing rules above.
 
-**Ours.** Pulling away, every lit pattern holds the peak but Kelvin's foam with one centre (borderline), and the Voronoi
-cities, with {{pt.short}} streets, are the fastest of all; with the steady crossing, Kelvin's foam and both Voronoi
-cities lock ({{pt.nflips}} verdicts in all change). Every pattern with rings locks under either rule.
+**Ours.** With lights (pulling away), the grid holds the peak in both forms and is the fastest lit design that does;
+the diamond lattice and Kelvin's foam hold it only with four centres; both Voronoi cities, with {{pt.short}} streets,
+lock either way. With rings every pattern locks at the peak with one centre, and with four all but the diamond. At half
+the peak the rings take {{pt.halve}} of the lit trip where both hold. With the steady crossing {{pt.nflips}} lit verdicts
+change ({{pt.flips}}). The fast model ranks a Voronoi city first.
 
 {{table:patterns}}
 
-**Agreement:** lit Voronoi cities hold the peak with a pull-away rule and lock with a steady crossing; ring patterns lock
-under both. If your crossing model is neither of ours, report which side it falls on: the paper's claim is that this
-verdict depends on how cars leave a junction, not on street length alone.
+**Agreement:** the Voronoi cities lock at the peak under lights and under rings, under either crossing rule, while
+the fast model ranks them first; the grid holds the peak. The diamond with one centre under lights is borderline, and
+which side it falls on depends on how cars leave a junction: report it with your crossing model.
 
 ## A8. Capacity against conflict spacing (table 7; hours)
 

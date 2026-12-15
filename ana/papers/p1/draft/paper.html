@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="9f3f10429fd05b9a46c9477c114d330e7e562cf4024ef419e565a7f0937dab7f" />
+<meta name="source-sha256" content="222c3b6f319450d071302233f0f0deb97e0cbfd1ceea5d9ef39e1715c05c867c" />
 <title>Streets as tubes: traffic and capacity in cities on the three-dimensional ground of a four-dimensional world</title>
 <meta name="description" content="Traffic in cities whose ground is three-dimensional: streets as tubes, junctions of six streets, the woodpile, roundabouts, Kelvin, diamond and Voronoi patterns on one road budget, a highway one slice up, and what sets capacity." />
 <meta property="og:type" content="article" />
@@ -885,9 +885,10 @@ through its mouths in place of the lights.</p>
 <caption><strong>Table 5.</strong> The grid and three patterns on one
 road budget, one centre of jobs, with lights and with rings, every
 design crossing by the same rule (section 3). † A borderline verdict, as
-in table 3 (Kelvin foam, ×0.5: 87% of demand, cars on the road rising
-7.3 a minute; Kelvin foam, ×1: 89% of demand, cars on the road rising
-17.0 a minute).</caption>
+in table 3 (diamond, ×1: 84% of demand, cars on the road rising 29.0 a
+minute; diamond, ×0.5: 89% of demand, cars on the road rising 7.8 a
+minute; Voronoi, random, ×0.5: 82% of demand, cars on the road rising
+2.0 a minute).</caption>
 <colgroup>
 <col style="width: 11%" />
 <col style="width: 11%" />
@@ -917,7 +918,7 @@ in table 3 (Kelvin foam, ×0.5: 87% of demand, cars on the road rising
 <td>grid, six-way</td>
 <td>125</td>
 <td>60 m</td>
-<td>steady, 187 s</td>
+<td>steady, 176 s</td>
 <td>82 s</td>
 <td>—</td>
 <td>—</td>
@@ -928,7 +929,7 @@ in table 3 (Kelvin foam, ×0.5: 87% of demand, cars on the road rising
 <td>grid, woodpile</td>
 <td>125</td>
 <td>60 m</td>
-<td>steady, 183 s</td>
+<td>steady, 170 s</td>
 <td>57 s</td>
 <td>—</td>
 <td>—</td>
@@ -939,44 +940,44 @@ in table 3 (Kelvin foam, ×0.5: 87% of demand, cars on the road rising
 <td>diamond</td>
 <td>384</td>
 <td>23 m</td>
-<td>steady, 209 s</td>
+<td>locking: 9,720 done</td>
 <td>64 s</td>
 <td>13 m</td>
-<td>steady, 104 s</td>
-<td>locking: 5,955 done</td>
+<td>steady, 107 s</td>
+<td>locking: 6,825 done</td>
 <td>43 s</td>
 </tr>
 <tr class="even">
 <td>Kelvin foam</td>
 <td>324</td>
 <td>20 m</td>
-<td>locking: 10,215 done</td>
+<td>locking: 8,145 done</td>
 <td>69 s</td>
 <td>16 m</td>
-<td>steady, 110 s</td>
-<td>locking: 6,000 done</td>
+<td>locking: 4,695 done</td>
+<td>locking: 6,360 done</td>
 <td>45 s</td>
 </tr>
 <tr class="odd">
 <td>Voronoi, random</td>
 <td>207</td>
 <td>16 m</td>
-<td>steady, 166 s</td>
+<td>locking: 4,050 done</td>
 <td>43 s</td>
 <td>32 m</td>
-<td>steady, 121 s</td>
-<td>locking: 7,305 done</td>
+<td>steady, 118 s</td>
+<td>locking: 5,325 done</td>
 <td>34 s</td>
 </tr>
 <tr class="even">
 <td>Voronoi, relaxed</td>
 <td>230</td>
 <td>14 m</td>
-<td>steady, 157 s</td>
+<td>locking: 2,850 done</td>
 <td>44 s</td>
 <td>26 m</td>
-<td>steady, 110 s</td>
-<td>locking: 7,185 done</td>
+<td>steady, 121 s</td>
+<td>locking: 5,805 done</td>
 <td>34 s</td>
 </tr>
 </tbody>
@@ -984,20 +985,26 @@ in table 3 (Kelvin foam, ×0.5: 87% of demand, cars on the road rising
 <p>A four-way junction has fewer streets than a six-way one, so spending
 the same road needs more junctions and shorter streets (14–20 m in
 Kelvin’s foam and the Voronoi cities, 23 m in the diamond lattice,
-against the grid’s 60 m). With lights, every pattern holds the peak but
-Kelvin’s foam with one centre, a borderline call, and the Voronoi
-cities, whose streets are the shortest, are the fastest of all. With
-rings, every pattern locks at the peak: a ring’s mouths stand back from
-the junction, shortening the streets between rings (diamond, 23 m to 13
-m). Below the peak the rings are quicker (at half the peak, 54–86% of
-the lit trip). The fast model ranks the Voronoi cities first; junctions
-everywhere make routes short.</p>
-<p>Here the crossing rule matters more than anywhere else in the paper.
-With the grid engine’s steady crossing for the lit designs, 12 verdicts
-change, and Kelvin’s foam and both Voronoi cities lock at the peak,
-which is how we first reported them. Short streets under lights are a
-hazard only when cars leave a junction at a crawl and are let go without
-looking ahead; under rings they lock either way.</p>
+against the grid’s 60 m). Section 5’s finding returns at once. With
+lights, the grid holds the peak in both forms and is the fastest design
+that does. The diamond lattice and Kelvin’s foam hold it only with four
+centres, which spread the queues; both Voronoi cities lock either way.
+Their shortest streets hold a single car, so a red light’s queue reaches
+the junction behind within a cycle. With rings, every pattern locks at
+the peak with one centre, and with four all but the diamond lattice: a
+ring’s mouths stand back from the junction, shortening the streets
+between rings further (diamond, 23 m to 13 m). Below the peak the rings
+are quicker: at half the peak they take 53–59% of the lit trip, wherever
+both hold it. The fast model ranks the Voronoi cities first, the very
+designs the simulation shows locking; junctions everywhere make routes
+short, and it does not see where the queues stand.</p>
+<p>The crossing rule matters here more than anywhere else in the paper.
+With the grid engine’s steady crossing for the lit designs, 6 verdicts
+change (diamond, 1 centre, ×1; Kelvin foam, 4 centres, ×1; diamond, 1
+centre, ×0.5; Voronoi, random, 4 centres, ×0.5; Voronoi, random, 1
+centre, ×0.5; Voronoi, relaxed, 1 centre, ×0.5). The lit diamond with
+one centre then holds the peak, and Kelvin’s foam with four locks; under
+either rule the Voronoi cities lock at the peak.</p>
 <h2 id="sec-7">7 · A highway one slice up</h2>
 <p>A four-dimensional city has a direction the ground does not use: up.
 A highway layer one slice up is a set of straight tubes along the three

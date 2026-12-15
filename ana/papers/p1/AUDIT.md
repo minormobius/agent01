@@ -132,28 +132,30 @@ doubly constrained gravity demand, method of successive averages to a relative g
 **Agreement:** gap rings first in at least 90% of cities; the six-way grid last in at least 90%. The point (section 5):
 a model without queue storage ranks first the designs that lock in A5.
 
-## A7. Short streets under lights: the crossing rule decides (table 5)
+## A7. Short streets under lights and rings (table 5)
 
 **Problem.** The grid and three patterns on one road budget (21.6 km in a 300 m cube): Kelvin's foam,
-the diamond lattice and Voronoi cells (random and relaxed), with lights and with rings, at ×1, one centre and four.
-Run with each of the two crossing rules above.
+the diamond lattice and Voronoi cells (random and relaxed), with lights and with rings, at ×0.5 and ×1, one centre and
+four. Run with each of the two crossing rules above.
 
-**Ours.** Pulling away, every lit pattern holds the peak but Kelvin's foam with one centre (borderline), and the Voronoi
-cities, with 14–20 m streets, are the fastest of all; with the steady crossing, Kelvin's foam and both Voronoi
-cities lock (12 verdicts in all change). Every pattern with rings locks under either rule.
+**Ours.** With lights (pulling away), the grid holds the peak in both forms and is the fastest lit design that does;
+the diamond lattice and Kelvin's foam hold it only with four centres; both Voronoi cities, with 14–20 m streets,
+lock either way. With rings every pattern locks at the peak with one centre, and with four all but the diamond. At half
+the peak the rings take 53–59% of the lit trip where both hold. With the steady crossing 6 lit verdicts
+change (diamond, 1 centre, ×1; Kelvin foam, 4 centres, ×1; diamond, 1 centre, ×0.5; Voronoi, random, 4 centres, ×0.5; Voronoi, random, 1 centre, ×0.5; Voronoi, relaxed, 1 centre, ×0.5). The fast model ranks a Voronoi city first.
 
 | pattern | junctions | median street, lights | lights, ×1 | fast model, lights ×1 | median street, rings | rings, ×0.5 | rings, ×1 | fast model, rings ×1 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| grid, six-way | 125 | 60 m | steady, 187 s | 82 s | — | — | — | — |
-| grid, woodpile | 125 | 60 m | steady, 183 s | 57 s | — | — | — | — |
-| diamond | 384 | 23 m | steady, 209 s | 64 s | 13 m | steady, 104 s | locking: 5,955 done | 43 s |
-| Kelvin foam | 324 | 20 m | locking: 10,215 done | 69 s | 16 m | steady, 110 s | locking: 6,000 done | 45 s |
-| Voronoi, random | 207 | 16 m | steady, 166 s | 43 s | 32 m | steady, 121 s | locking: 7,305 done | 34 s |
-| Voronoi, relaxed | 230 | 14 m | steady, 157 s | 44 s | 26 m | steady, 110 s | locking: 7,185 done | 34 s |
+| grid, six-way | 125 | 60 m | steady, 176 s | 82 s | — | — | — | — |
+| grid, woodpile | 125 | 60 m | steady, 170 s | 57 s | — | — | — | — |
+| diamond | 384 | 23 m | locking: 9,720 done | 64 s | 13 m | steady, 107 s | locking: 6,825 done | 43 s |
+| Kelvin foam | 324 | 20 m | locking: 8,145 done | 69 s | 16 m | locking: 4,695 done | locking: 6,360 done | 45 s |
+| Voronoi, random | 207 | 16 m | locking: 4,050 done | 43 s | 32 m | steady, 118 s | locking: 5,325 done | 34 s |
+| Voronoi, relaxed | 230 | 14 m | locking: 2,850 done | 44 s | 26 m | steady, 121 s | locking: 5,805 done | 34 s |
 
-**Agreement:** lit Voronoi cities hold the peak with a pull-away rule and lock with a steady crossing; ring patterns lock
-under both. If your crossing model is neither of ours, report which side it falls on: the paper's claim is that this
-verdict depends on how cars leave a junction, not on street length alone.
+**Agreement:** the Voronoi cities lock at the peak under lights and under rings, under either crossing rule, while
+the fast model ranks them first; the grid holds the peak. The diamond with one centre under lights is borderline, and
+which side it falls on depends on how cars leave a junction: report it with your crossing model.
 
 ## A8. Capacity against conflict spacing (table 7; hours)
 

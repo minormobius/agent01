@@ -390,28 +390,30 @@ at irregular angles. (d) The diamond junction with a ring through its mouths in 
 
 | pattern | junctions | median street, lights | lights, ×1 | fast model, lights ×1 | median street, rings | rings, ×0.5 | rings, ×1 | fast model, rings ×1 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| grid, six-way | 125 | 60 m | steady, 187 s | 82 s | — | — | — | — |
-| grid, woodpile | 125 | 60 m | steady, 183 s | 57 s | — | — | — | — |
-| diamond | 384 | 23 m | steady, 209 s | 64 s | 13 m | steady, 104 s | locking: 5,955 done | 43 s |
-| Kelvin foam | 324 | 20 m | locking: 10,215 done | 69 s | 16 m | steady, 110 s | locking: 6,000 done | 45 s |
-| Voronoi, random | 207 | 16 m | steady, 166 s | 43 s | 32 m | steady, 121 s | locking: 7,305 done | 34 s |
-| Voronoi, relaxed | 230 | 14 m | steady, 157 s | 44 s | 26 m | steady, 110 s | locking: 7,185 done | 34 s |
+| grid, six-way | 125 | 60 m | steady, 176 s | 82 s | — | — | — | — |
+| grid, woodpile | 125 | 60 m | steady, 170 s | 57 s | — | — | — | — |
+| diamond | 384 | 23 m | locking: 9,720 done | 64 s | 13 m | steady, 107 s | locking: 6,825 done | 43 s |
+| Kelvin foam | 324 | 20 m | locking: 8,145 done | 69 s | 16 m | locking: 4,695 done | locking: 6,360 done | 45 s |
+| Voronoi, random | 207 | 16 m | locking: 4,050 done | 43 s | 32 m | steady, 118 s | locking: 5,325 done | 34 s |
+| Voronoi, relaxed | 230 | 14 m | locking: 2,850 done | 44 s | 26 m | steady, 121 s | locking: 5,805 done | 34 s |
 
 : **Table 5.** The grid and three patterns on one road budget, one centre of jobs, with lights and with rings, every
-design crossing by the same rule (section 3). † A borderline verdict, as in table 3 (Kelvin foam, ×0.5: 87% of demand, cars on the road rising 7.3 a minute; Kelvin foam, ×1: 89% of demand, cars on the road rising 17.0 a minute).
+design crossing by the same rule (section 3). † A borderline verdict, as in table 3 (diamond, ×1: 84% of demand, cars on the road rising 29.0 a minute; diamond, ×0.5: 89% of demand, cars on the road rising 7.8 a minute; Voronoi, random, ×0.5: 82% of demand, cars on the road rising 2.0 a minute).
 
 A four-way junction has fewer streets than a six-way one, so spending the same road needs more junctions and shorter
 streets (14–20 m in Kelvin's foam and the Voronoi cities, 23 m in the diamond lattice, against the
-grid's 60 m). With lights, every pattern holds the peak but Kelvin's foam with one centre, a borderline call, and the Voronoi cities, whose
-streets are the shortest, are the fastest of all. With rings, every pattern locks at the peak: a ring's mouths stand
-back from the junction, shortening the streets between rings (diamond, 23 m to 13 m). Below
-the peak the rings are quicker (at half the peak, 54–86% of the lit trip). The fast model ranks the Voronoi
-cities first; junctions everywhere make routes short.
+grid's 60 m). Section 5's finding returns at once. With lights, the grid holds the peak in both forms and is the
+fastest design that does. The diamond lattice and Kelvin's foam hold it only with four centres, which spread the
+queues; both Voronoi cities lock either way. Their shortest streets hold a single car, so a red light's queue reaches
+the junction behind within a cycle. With rings, every pattern locks at the peak with one centre, and with four all
+but the diamond lattice: a ring's mouths stand back from the junction, shortening the streets between rings further
+(diamond, 23 m to 13 m). Below the peak the rings are quicker: at half the peak they take
+53–59% of the lit trip, wherever both hold it. The fast model ranks the Voronoi cities first, the very designs
+the simulation shows locking; junctions everywhere make routes short, and it does not see where the queues stand.
 
-Here the crossing rule matters more than anywhere else in the paper. With the grid engine's steady crossing for the
-lit designs, 12 verdicts change, and Kelvin's foam and both Voronoi cities lock at the peak, which is how we
-first reported them. Short streets under lights are a hazard only when cars leave a junction at a crawl and are let go
-without looking ahead; under rings they lock either way.
+The crossing rule matters here more than anywhere else in the paper. With the grid engine's steady crossing for the
+lit designs, 6 verdicts change (diamond, 1 centre, ×1; Kelvin foam, 4 centres, ×1; diamond, 1 centre, ×0.5; Voronoi, random, 4 centres, ×0.5; Voronoi, random, 1 centre, ×0.5; Voronoi, relaxed, 1 centre, ×0.5). The lit diamond with one centre then holds the peak, and
+Kelvin's foam with four locks; under either rule the Voronoi cities lock at the peak.
 
 ## 7 · A highway one slice up {#sec-7}
 
