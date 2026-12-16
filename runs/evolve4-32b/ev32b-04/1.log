@@ -1,0 +1,27 @@
+$ node four/atom/tools/evolve.mjs four 1e-17 1.8 1.25 grav=1 ledoux=0.02 tag=he3
+4D G 1e-17 s 1.8 1.250 M_Ch: resumed at 3.6726 Gyr from /home/runner/work/agent01/agent01/data/tmp/atom4-mainseq/evolve-four-1e-17-1.8-1.250-lp-eg-ld0.02-the3.ckpt.json
+4D G 1e-17 s 1.8 1.250 M_Ch 3.673 Gyr: L 9.0082e+43 W, R 5.0727e+8 m, Teff 16319 K, Tc 6.09 MK, ρc 7.678e+13 kg/m⁴, Xc 0.4871, stirred core 0.000, pp 100.0%, half the light inside q 0.072, burnt/radiated 0.9504
+4D G 1e-17 s 1.8 1.250 M_Ch 3.673 Gyr: L 9.0024e+43 W, R 5.0728e+8 m, Teff 16317 K, Tc 6.09 MK, ρc 7.679e+13 kg/m⁴, Xc 0.4871, stirred core 0.000, pp 100.0%, half the light inside q 0.072, burnt/radiated 0.9489
+4D G 1e-17 s 1.8 1.250 M_Ch 3.673 Gyr: L 9.0015e+43 W, R 5.0728e+8 m, Teff 16317 K, Tc 6.09 MK, ρc 7.678e+13 kg/m⁴, Xc 0.4871, stirred core 0.000, pp 100.0%, half the light inside q 0.072, burnt/radiated 0.9489
+4D G 1e-17 s 1.8 1.250 M_Ch 3.673 Gyr: L 9.0017e+43 W, R 5.0728e+8 m, Teff 16317 K, Tc 6.09 MK, ρc 7.678e+13 kg/m⁴, Xc 0.4871, stirred core 0.000, pp 100.0%, half the light inside q 0.072, burnt/radiated 0.9489
+4D G 1e-17 s 1.8 1.250 M_Ch 3.673 Gyr: L 9.0017e+43 W, R 5.0728e+8 m, Teff 16317 K, Tc 6.09 MK, ρc 7.678e+13 kg/m⁴, Xc 0.4871, stirred core 0.000, pp 100.0%, half the light inside q 0.072, burnt/radiated 0.9489
+4D G 1e-17 s 1.8 1.250 M_Ch 3.673 Gyr: L 8.9923e+43 W, R 5.0737e+8 m, Teff 16312 K, Tc 6.10 MK, ρc 7.634e+13 kg/m⁴, Xc 0.4871, stirred core 0.000, pp 100.0%, half the light inside q 0.070, burnt/radiated 0.8321, contraction -19.69% of L
+4D G 1e-17 s 1.8 1.250 M_Ch 3.673 Gyr: L 8.9923e+43 W, R 5.0742e+8 m, Teff 16311 K, Tc 6.10 MK, ρc 7.640e+13 kg/m⁴, Xc 0.4871, stirred core 0.000, pp 100.0%, half the light inside q 0.070, burnt/radiated 0.8301, contraction -19.62% of L
+4D G 1e-17 s 1.8 1.250 M_Ch 3.673 Gyr: L 8.9633e+43 W, R 5.0777e+8 m, Teff 16293 K, Tc 6.11 MK, ρc 7.556e+13 kg/m⁴, Xc 0.4871, stirred core 0.000, pp 100.0%, half the light inside q 0.069, burnt/radiated 0.8277, contraction -19.42% of L
+4D G 1e-17 s 1.8 1.250 M_Ch 3.673 Gyr: L 8.9977e+43 W, R 5.0739e+8 m, Teff 16313 K, Tc 6.09 MK, ρc 7.662e+13 kg/m⁴, Xc 0.4871, stirred core 0.000, pp 100.0%, half the light inside q 0.070, burnt/radiated 0.9528
+4D G 1e-17 s 1.8 1.250 M_Ch 3.673 Gyr: L 9.0013e+43 W, R 5.0730e+8 m, Teff 16316 K, Tc 6.09 MK, ρc 7.679e+13 kg/m⁴, Xc 0.4871, stirred core 0.000, pp 100.0%, half the light inside q 0.072, burnt/radiated 0.9487
+4D G 1e-17 s 1.8 1.250 M_Ch 3.673 Gyr: L 8.9920e+43 W, R 5.0733e+8 m, Teff 16312 K, Tc 6.10 MK, ρc 7.629e+13 kg/m⁴, Xc 0.4871, stirred core 0.000, pp 100.0%, half the light inside q 0.070, burnt/radiated 0.8331, contraction -19.72% of L
+4D G 1e-17 s 1.8 1.250 M_Ch 3.673 Gyr: L 8.9645e+43 W, R 5.0787e+8 m, Teff 16292 K, Tc 6.10 MK, ρc 7.600e+13 kg/m⁴, Xc 0.4871, stirred core 0.000, pp 100.0%, half the light inside q 0.070, burnt/radiated 0.8244, contraction -17.27% of L
+4D G 1e-17 s 1.8 1.250 M_Ch 3.673 Gyr: L 9.0182e+43 W, R 5.0758e+8 m, Teff 16317 K, Tc 6.07 MK, ρc 7.798e+13 kg/m⁴, Xc 0.4871, stirred core 0.000, pp 100.0%, half the light inside q 0.073, burnt/radiated 0.8389
+4D G 1e-17 s 1.8 1.250 M_Ch 3.673 Gyr: L 9.0178e+43 W, R 5.0751e+8 m, Teff 16318 K, Tc 6.07 MK, ρc 7.794e+13 kg/m⁴, Xc 0.4871, stirred core 0.000, pp 100.0%, half the light inside q 0.073, burnt/radiated 0.8400
+4D G 1e-17 s 1.8 1.250 M_Ch 3.673 Gyr: L 9.0176e+43 W, R 5.0750e+8 m, Teff 16318 K, Tc 6.07 MK, ρc 7.793e+13 kg/m⁴, Xc 0.4871, stirred core 0.000, pp 100.0%, half the light inside q 0.073, burnt/radiated 0.8403
+4D G 1e-17 s 1.8 1.250 M_Ch 3.673 Gyr: L 8.9914e+43 W, R 5.0736e+8 m, Teff 16311 K, Tc 6.10 MK, ρc 7.633e+13 kg/m⁴, Xc 0.4871, stirred core 0.000, pp 100.0%, half the light inside q 0.070, burnt/radiated 0.8335, contraction -19.25% of L
+4D G 1e-17 s 1.8 1.250 M_Ch 3.673 Gyr: L 9.0188e+43 W, R 5.0751e+8 m, Teff 16318 K, Tc 6.07 MK, ρc 7.798e+13 kg/m⁴, Xc 0.4871, stirred core 0.000, pp 100.0%, half the light inside q 0.073, burnt/radiated 0.8379
+4D G 1e-17 s 1.8 1.250 M_Ch 3.673 Gyr: L 9.0184e+43 W, R 5.0751e+8 m, Teff 16318 K, Tc 6.07 MK, ρc 7.794e+13 kg/m⁴, Xc 0.4871, stirred core 0.000, pp 100.0%, half the light inside q 0.073, burnt/radiated 0.8402
+4D G 1e-17 s 1.8 1.250 M_Ch 3.673 Gyr: L 9.0190e+43 W, R 5.0751e+8 m, Teff 16318 K, Tc 6.07 MK, ρc 7.793e+13 kg/m⁴, Xc 0.4871, stirred core 0.000, pp 100.0%, half the light inside q 0.073, burnt/radiated 0.8403
+4D G 1e-17 s 1.8 1.250 M_Ch: stopped at 3.673 Gyr, Xc 4.87e-1 (the energy books are off by 16.4%: the shells burnt 0.8360 of what the structure assumed, past balmax=0.08 for 10 models (a resolution limit; a shorter step does not cure it))
+wrote /home/runner/work/agent01/agent01/data/tmp/atom4-mainseq/evolve-four-1e-17-1.8-1.250-lp-eg-ld0.02-the3.json (1019 s, 203 models; the energy books are off by 16.4%: the shells burnt 0.8360 of what the structure assumed, past balmax=0.08 for 10 models (a resolution limit; a shorter step does not cure it))
+(node:2599) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/runner/work/agent01/agent01/four/atom/js/mainseq.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/runner/work/agent01/agent01/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

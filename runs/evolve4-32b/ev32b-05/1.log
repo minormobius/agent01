@@ -1,0 +1,10 @@
+$ node four/atom/tools/evolve.mjs four 1e-11 1.85 0.2253234766 grav=1 ledoux=0.02 tag=he3
+4D G 1e-11 s 1.85 0.2253 M_Ch: resumed at 57.2353 Gyr from /home/runner/work/agent01/agent01/data/tmp/atom4-mainseq/evolve-four-1e-11-1.85-0.2253-lp-eg-ld0.02-the3.ckpt.json
+4D G 1e-11 s 1.85 0.2253 M_Ch 57.256 Gyr: L 8.3120e+35 W, R 2.5614e+6 m, Teff 9633 K, Tc 5.22 MK, ρc 2.667e+16 kg/m⁴, Xc 0.0010, stirred core 0.000, pp 100.0%, half the light inside q 0.284, burnt/radiated 0.9973, contraction 0.00% of L
+4D G 1e-11 s 1.85 0.2253 M_Ch 57.276 Gyr: L 8.4407e+35 W, R 2.5666e+6 m, Teff 9651 K, Tc 5.24 MK, ρc 2.706e+16 kg/m⁴, Xc 0.0010, stirred core 0.000, pp 100.0%, half the light inside q 0.284, burnt/radiated 0.9975, contraction 0.00% of L
+4D G 1e-11 s 1.85 0.2253 M_Ch 57.296 Gyr: L 8.5690e+35 W, R 2.5713e+6 m, Teff 9670 K, Tc 5.25 MK, ρc 2.745e+16 kg/m⁴, Xc 0.0010, stirred core 0.000, pp 100.0%, half the light inside q 0.287, burnt/radiated 0.9978, contraction 0.00% of L
+wrote /home/runner/work/agent01/agent01/data/tmp/atom4-mainseq/evolve-four-1e-11-1.85-0.2253-lp-eg-ld0.02-the3.json (41 s, 300 models; central hydrogen below 0.001)
+(node:2280) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/runner/work/agent01/agent01/four/atom/js/mainseq.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/runner/work/agent01/agent01/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
