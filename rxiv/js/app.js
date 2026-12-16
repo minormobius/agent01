@@ -15,10 +15,10 @@
 
 import temml from "../vendor/temml/temml.mjs";
 import { render, esc, plain } from "./pandoc.js";
-import { card, homeHtml, authorHtml, paperHtml, cleanBody, tocOf, linkRewriter, readableDocs, getRecordUrl, docHref, reviewHtml, reviewsSummary, placedNotes, normalizeWithMap, locate, isTexOnly, texMatches, MATH, listHtml, VERDICT } from "./page.js";
+import { card, cleanPaper, paperTime, homeHtml, authorHtml, paperHtml, cleanBody, tocOf, linkRewriter, readableDocs, getRecordUrl, docHref, reviewHtml, reviewsSummary, placedNotes, normalizeWithMap, locate, isTexOnly, texMatches, MATH, listHtml, VERDICT } from "./page.js";
 import { makeCiter, normalize } from "./cite.js";
 import { latexToMarkdown, parseBib } from "./latex.js";
-import { NS, identify, getRecord, listRecords, getBlob, backlinks, mirrorIndex, mirrorDir, parseUri, getList } from "./net.js";
+import { NS, identify, getRecord, listRecords, getBlob, backlinks, mirrorIndex, mirrorDir, parseUri, getList, reposWith, handlesOf, watch, forget } from "./net.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const main = $("#main");
@@ -46,6 +46,7 @@ function fail(e) {
 
 /* ─────────── routing ─────────── */
 function route() {
+  live.stop(); live.stop = () => {}; live.home = null; live.gen++; // the front page's Jetstream and fills end here
   const parts = location.pathname.split("/").filter(Boolean).map(decodeURIComponent);
   window.scrollTo(0, 0);
   if (!parts.length) return home().catch(fail);
@@ -97,18 +98,103 @@ async function hydrateThumbs() {
   }
 }
 
+/* The front page lists every paper on the network, not only this site's. Which repositories hold papers comes from
+   the relay's collection index (listReposByCollection): that is the whole history. Each repository's papers are then
+   read from its own PDS (this site's own merged with the mirror, as everywhere). While the page is visible, Jetstream
+   says when a paper is written or deleted, and the record is read again from its PDS: the event is a prompt, never
+   the content. The last list is kept in localStorage, so a return visit draws at once. */
+const NET_KEY = "rxiv:network:v1";
+const live = { stop: () => {}, state: "off", home: null, gen: 0 };
+async function pool(items, n, f) { let i = 0; await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => { while (i < items.length) await f(items[i++]); })); }
+
 async function home() {
   setTitle("");
   busy(homeHtml(`<p class="muted">loading…</p>`)); // a prerendered front page keeps its cards until these arrive
   wireOpenBox();
+  const gen = live.gen; // this drawing of the front page; a later route makes it stale
   const idx = await mirrorIndex();
-  const { id, records } = await listRecords(idx.repo || idx.handle, `${NS}.paper`);
-  const order = new Map(idx.papers.map((p, i) => [p.rkey, i]));
-  records.sort((a, b) => (order.get(parseUri(a.uri).rkey) ?? 99) - (order.get(parseUri(b.uri).rkey) ?? 99));
-  $("#cards").innerHTML = records.map((r) => card(r, id.handle, inlineMd)).join("") || `<p class="muted">No papers yet.</p>`;
-  delete main.dataset.prerendered;
-  hydrateThumbs();
+  const papers = new Map(), handles = new Map(), fresh = new Set();
+  if (idx.repo && idx.handle) handles.set(idx.repo, idx.handle);
+  let note = "", lastFill = 0;
+
+  const status = () => {
+    const el = $("#net-status"); if (!el || gen !== live.gen) return;
+    const repos = new Set([...papers.keys()].map((u) => u.split("/")[2])).size;
+    const liveTxt = { live: `<span class="live-dot"></span>live`, reconnecting: "reconnecting…", off: "" }[live.state];
+    el.innerHTML = `${papers.size} paper${papers.size === 1 ? "" : "s"} from ${repos} repositor${repos === 1 ? "y" : "ies"} on the network${liveTxt ? " · " + liveTxt : ""}${note ? ` · ${note}` : ""}
+      <span class="why" title="Found by the relay's index of repositories holding ${NS}.paper records (bsky.network), kept current by Jetstream, and read from each author's own PDS.">how?</span>`;
+  };
+  const paint = () => {
+    if (gen !== live.gen || !$("#cards") || !papers.size) return;
+    const now = Date.now();
+    const list = [...papers.values()].sort((a, b) => paperTime(b, now) - paperTime(a, now));
+    $("#cards").innerHTML = list.map((r) => {
+      const did = r.uri.split("/")[2], html = card(r, handles.get(did), inlineMd, null, { repo: true });
+      return fresh.has(r.uri) ? html.replace('<a class="card"', '<a class="card new"') : html;
+    }).join("");
+    delete main.dataset.prerendered;
+    hydrateThumbs();
+    status();
+  };
+  const save = () => { try { localStorage.setItem(NET_KEY, JSON.stringify({ at: Date.now(), papers: [...papers.values()], handles: [...handles] })); } catch {} };
+
+  // what we knew last time, at once
+  try {
+    const c = JSON.parse(localStorage.getItem(NET_KEY) || "null");
+    if (c && Date.now() - c.at < 30 * 864e5) {
+      for (const r of c.papers || []) { const x = cleanPaper(r); if (x) papers.set(x.uri, { ...x, from: r.from === "mirror" ? "mirror" : undefined }); }
+      for (const [d, h] of c.handles || []) if (typeof d === "string" && typeof h === "string" && !handles.has(d)) handles.set(d, h);
+      paint();
+    }
+  } catch {}
+
+  // the whole network, from the relay's index
+  const fill = async () => {
+    lastFill = Date.now();
+    let dids = [];
+    try { dids = await reposWith(`${NS}.paper`); note = ""; }
+    catch { note = "the relay's index did not answer, so this may not be every paper"; }
+    if (idx.repo && !dids.includes(idx.repo)) dids.unshift(idx.repo);
+    (await handlesOf(dids)).forEach((h, d) => handles.set(d, h));
+    const found = new Map(), answered = new Set();
+    await pool(dids, 6, async (did) => {
+      try {
+        const { records, answered: ok } = await listRecords(did, `${NS}.paper`);
+        if (ok) answered.add(did);
+        for (const r of records) { const x = cleanPaper(r); if (x) found.set(x.uri, x); }
+      } catch {}
+    });
+    // a repository that did not answer keeps what it had; one that answered is exactly what it now holds
+    for (const u of [...papers.keys()]) if (answered.has(u.split("/")[2]) && !found.has(u)) papers.delete(u);
+    found.forEach((r, u) => papers.set(u, r));
+    if (gen !== live.gen) return;
+    if (!papers.size && $("#cards")) $("#cards").innerHTML = `<p class="muted">No papers yet.</p>`;
+    paint(); save();
+  };
+
+  // and what changes while the page is open
+  const onCommit = async (c) => {
+    const uri = `at://${c.did}/${c.collection}/${c.rkey}`;
+    if (c.operation === "delete") { if (papers.delete(uri)) { paint(); save(); } return; }
+    forget(c.did, c.collection, c.rkey);
+    const r = await getRecord(c.did, c.collection, c.rkey).catch(() => null);
+    const x = r && r.from === "network" ? cleanPaper(r) : null;
+    if (!x || gen !== live.gen) return;
+    if (!handles.has(c.did)) (await handlesOf([c.did])).forEach((h, d) => handles.set(d, h));
+    papers.set(x.uri, x); fresh.add(x.uri); paint(); save();
+  };
+  const start = () => { live.stop(); live.stop = watch([`${NS}.paper`], onCommit, (st) => { live.state = st; status(); }); };
+  live.home = { start, fill, since: () => lastFill };
+  start();
+  await fill();
 }
+// a hidden tab closes the socket; coming back reads the repositories again rather than replaying what it missed
+document.addEventListener("visibilitychange", () => {
+  if (location.pathname !== "/" || !live.home) return;
+  if (document.hidden) { live.stop(); live.stop = () => {}; return; }
+  live.home.start();
+  if (Date.now() - live.home.since() > 60000) live.home.fill().catch(() => {});
+});
 
 /* ─────────── an author ─────────── */
 async function author(actor) {

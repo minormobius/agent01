@@ -188,7 +188,9 @@ for (const P of papers) {
 }
 
 /* ─────────── the front page, the author ─────────── */
-const cards = papers.map((P) => card(P.rec, HANDLE, inlineMd, P.rec.value.thumbnail ? getBlobUrl(PDS, DID, P.rec.value.thumbnail.ref.$link) : null)).join("");
+// the front page names each card's repository (it lists every repository on the network); the author page does not
+const cardsOf = (repo) => papers.map((P) => card(P.rec, HANDLE, inlineMd, P.rec.value.thumbnail ? getBlobUrl(PDS, DID, P.rec.value.thumbnail.ref.$link) : null, { repo })).join("");
+const cards = cardsOf(true);
 put("index.html", shell({
   path: "/", title: "rxiv · open papers on the AT Protocol",
   description: "Papers as records in their authors' own AT Protocol repositories: the source, its figures and its data, content-addressed, readable by anyone. A reader for com.minomobi.rxiv.",
@@ -196,7 +198,7 @@ put("index.html", shell({
 }));
 put(`${HANDLE}/index.html`, shell({
   path: `/${HANDLE}/`, title: `${HANDLE} · rxiv`, description: `The papers in ${HANDLE}'s repository (${DID}).`,
-  head: `<link rel="canonical" href="${ORIGIN}/${HANDLE}/">\n`, main: authorHtml({ handle: HANDLE, did: DID, pds: PDS }, cards),
+  head: `<link rel="canonical" href="${ORIGIN}/${HANDLE}/">\n`, main: authorHtml({ handle: HANDLE, did: DID, pds: PDS }, cardsOf(false)),
 }));
 sitemap.unshift(["/", ""], [`/${HANDLE}/`, ""], ["/spec/", ""], ["/lexicons/", ""]);
 
@@ -273,7 +275,8 @@ llm.push(`
 
 The records are public; no account or key is needed. For an author (handle or DID) whose PDS is \`$PDS\`:
 
-- the papers: \`$PDS/xrpc/com.atproto.repo.listRecords?repo=<did>&collection=${NS}.paper\`
+- every repository on the network with rxiv papers: \`https://bsky.network/xrpc/com.atproto.sync.listReposByCollection?collection=${NS}.paper\` (the relay's index; follow \`cursor\`). The papers listed above are only this site's own.
+- an author's papers: \`$PDS/xrpc/com.atproto.repo.listRecords?repo=<did>&collection=${NS}.paper\`
 - a version: \`$PDS/xrpc/com.atproto.repo.getRecord?repo=<did>&collection=${NS}.version&rkey=<slug>-v<n>\`. Its \`source.files\` lists every file: short text inline as \`text\`, the rest as \`blob\`.
 - a blob: \`$PDS/xrpc/com.atproto.sync.getBlob?did=<did>&cid=<cid>\`; its SHA-256 is in the CID, so the bytes can be checked.
 - reviews live in the reviewers' own repositories as \`${NS}.review\` records and are found by backlink: \`https://constellation.microcosm.blue/links?target=<paper at-uri>&collection=${NS}.review&path=.paper\` lists them; then getRecord each from its reviewer's PDS.

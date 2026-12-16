@@ -69,6 +69,13 @@ h2.rule { font: 600 13px var(--sans); text-transform: uppercase; letter-spacing:
 .card p { margin: 8px 0 0; color: var(--soft); font-size: 15px; }
 .kicker { font: 12px/1.4 var(--sans); color: var(--faint); letter-spacing: 0.02em; }
 .byline { font-size: 15px; color: var(--soft); }
+.card-repo { margin-top: 10px; font: 12px var(--mono, ui-monospace, monospace); color: var(--faint); overflow-wrap: anywhere; }
+.card.new { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.net-status { margin: -4px 0 14px; font-family: var(--sans); }
+.net-status .why { border-bottom: 1px dotted currentColor; cursor: help; margin-left: 4px; }
+.live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); margin-right: 5px; vertical-align: 1px; animation: rx-pulse 2s ease-in-out infinite; }
+@keyframes rx-pulse { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
 .status { font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px; }
 .s-audited, .s-published { color: var(--ok); }
 .s-draft, .s-withdrawn { color: var(--warn); }

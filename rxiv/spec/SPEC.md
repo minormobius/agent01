@@ -202,9 +202,18 @@ can attach it as a file with role `review`, as this reader's first papers do.
 ## Discovery, and wading through it
 
 There is no submission and no central index. A reader lists an author's papers by listing the
-`com.minomobi.rxiv.paper` collection in their repository; typing a handle on the front page does exactly that. An
-index of every paper on the network is a firehose consumer that keeps the records of these collections, and anyone
-can run one. Backlinks (reviews, citations by at-uri) come from a backlink index.
+`com.minomobi.rxiv.paper` collection in their repository; typing a handle on the front page does exactly that.
+
+Every paper on the network takes two more public services, and no server of rxiv's own. The relay keeps an index of
+which repositories hold which collections: `com.atproto.sync.listReposByCollection?collection=com.minomobi.rxiv.paper`
+on `bsky.network` lists every repository with a paper in it, from the first, and each is then listed from its own PDS.
+That is the history. [Jetstream](https://github.com/bluesky-social/jetstream), filtered to the collection, says when a
+paper is written or deleted, which keeps an open page current; it replays only a day or two, so it cannot rebuild the
+history alone. The front page of this site does both in the browser: it reads the relay's index on each visit, holds a
+Jetstream socket while it is visible, and reads each paper it is told of from the author's PDS rather than trusting the
+event. Handles shown are the ones the AppView has checked in both directions, since a DID document can claim any
+handle. Every paper on the network is on that page, unfiltered, newest first. Backlinks (reviews, citations by at-uri)
+come from a backlink index.
 
 Open publication means more papers than anyone can read, many of them bad. The filter rxiv offers is the one science
 already runs on: whose judgment you trust. It needs no new machinery, because the network already has the parts.
@@ -217,10 +226,11 @@ already runs on: whose judgment you trust. It needs no new machinery, because th
 - **Reviews are the signal.** A paper nobody you trust has reviewed is not hidden, only not surfaced. A review is
   costly to fake well, because it is signed, pinned, claim by claim, and visible on the reviewer's own page
   (`rxiv.mino.mobi/<reviewer>` lists every review they wrote).
-- **What needs an index.** "Everything my follows reviewed" and "every new paper in physics.atom-ph" cross too many
-  repositories to read one by one. Both are a small firehose consumer (Jetstream, filtered to `com.minomobi.rxiv.*`)
-  keeping papers and reviews in a table, which a feed (`app.bsky.feed.generator`) or this reader can query. That is
-  rxiv's first server, and not built yet.
+- **What needs an index.** Reading every repository on each visit works while there are tens of them and stops working
+  at thousands. "Everything my follows reviewed" and "every new paper in physics.atom-ph" ask more of the same
+  reading. Past that point it is a small firehose consumer (Jetstream, filtered to `com.minomobi.rxiv.*`) keeping papers
+  and reviews in a table, which a feed (`app.bsky.feed.generator`) or this reader can query. That is rxiv's first
+  server, and not built yet.
 
 ## Publishing
 

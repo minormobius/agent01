@@ -31,14 +31,14 @@ every field of them at `/lexicons/`.
 | path | |
 |---|---|
 | `index.html` | **generated** (the front page, cards static). Also the SPA fallback for every unknown path, so absolute paths only |
-| `js/app.js` | router and pages: `/`, `/<actor>`, `/<actor>/<slug>[/v<n>]`, `/v<n>/doc/<path>` (another document of the version; `?doc=` also works), `?file=<path>`, `/at/<did>/<collection>/<rkey>`, `/list/<curator>/<rkey>` (a Bluesky list read as a journal). Reviews are gathered by backlink (`.paper`, `.subject.uri`, then `.respondsTo.uri`) and their quoted notes placed in the text (`placeNotes`). On a prerendered page it leaves the static content up until its own render is ready (`data-prerendered` on `#main`) |
+| `js/app.js` | router and pages: `/` (every paper on the network: the relay's `listReposByCollection` for which repositories, each listed from its own PDS, Jetstream while the page is visible, the last list in localStorage `rxiv:network:v1`), `/<actor>`, `/<actor>/<slug>[/v<n>]`, `/v<n>/doc/<path>` (another document of the version; `?doc=` also works), `?file=<path>`, `/at/<did>/<collection>/<rkey>`, `/list/<curator>/<rkey>` (a Bluesky list read as a journal). Reviews are gathered by backlink (`.paper`, `.subject.uri`, then `.respondsTo.uri`) and their quoted notes placed in the text (`placeNotes`). On a prerendered page it leaves the static content up until its own render is ready (`data-prerendered` on `#main`) |
 | `js/page.js` | the markup of every page as strings, no DOM: the app and `prerender.mjs` both draw with it, so a static page and a live one cannot drift. Change a page here. Also the review pieces: `reviewHtml`, `reviewTemplate`, and `locate`/`normalizeWithMap`/`quoteText`, which find a reviewer's quotation in rendered text (unit-tested in the selftest's 3b) |
 | `js/pandoc.js` | the Pandoc-Markdown subset renderer, no DOM. **Raw HTML is always escaped and `safeUrl` refuses script and data URLs**: every source on the network is untrusted. Keep it that way |
 | `js/latex.js` | LaTeX → the same Pandoc Markdown, then rendered as above: macros, numbering and `\ref`, figures and subfigures, tables, natbib/biblatex citations, `.bib` (`parseBib`), `thebibliography`, a `.bbl` for a missing `.bib`. What it passes over is counted in `unknown` (logged by the reader). Hardened on three arXiv sources; add a failing construct to the selftest's 4b before fixing it |
 | `vendor/pdfjs/` | pdf.js 4.10.38 (Apache-2.0), loaded only for a paper with PDF figures, `isEvalSupported: false` |
 | `js/cite.js` | references (CSL-JSON or `text`) in author-year, numeric, label styles, with `checked` badges |
 | `js/cid.js` | blob CIDs (raw) and record CIDs (DAG-CBOR); proven against live records in `test/fixtures/` |
-| `js/net.js` | handle → DID → PDS; `getRecord`/`listRecords`/`getBlob` network-first with `mirror/` fallback; every blob verified; reviews via Constellation backlinks; `getList` reads a Bluesky list from the public AppView |
+| `js/net.js` | handle → DID → PDS; `getRecord`/`listRecords`/`getBlob` network-first with `mirror/` fallback; every blob verified; reviews via Constellation backlinks; `getList` reads a Bluesky list from the public AppView; `reposWith` (the relay's collection index), `handlesOf` (handles the AppView verified both ways), `watch` (Jetstream, reconnecting, no cursor) |
 | `vendor/temml/` | Temml 0.14.0 (MIT), TeX → MathML, with its Latin Modern stylesheet and `latinmodernmath.woff2` (Latin Modern Math 1.959, GUST Font License; from temml.org, which is where Temml ships it, not npm). A browser fetches the font only on a page with math. Without it a Chromium print falls back to a sans italic on a machine with no math font, as the CI runner has |
 | `mirror/` | **generated** by `tools/pack.mjs`: `index.json`, `<did with : as _>/<collection>/<rkey>.json` (`{uri, cid, value}`, the getRecord shape) and `blobs/<cid>` |
 | `tools/papers.json` | the papers this repo carries: slug, series, links, thumbnail, and one entry per version (status, date, the code commit) |
@@ -104,5 +104,12 @@ back to `false` after the run, so a later edit to the file cannot publish by acc
 - Reviews are not prerendered: they come from other people's repositories at read time, so a static page carries only
   "Review this version" and its template. An agent without JavaScript finds reviews the way `llms.txt` says, through
   Constellation.
+- **The front page is the whole network, unfiltered.** Anyone who writes a `com.minomobi.rxiv.paper` record is on it, newest
+  first (a record's date, capped at now: a record can claim any date). `cleanPaper` (page.js) reduces each record to
+  the card's fields with their types before drawing; a Jetstream event only prompts a `getRecord` from the PDS, its
+  record is never drawn. Jetstream is opened with no cursor and closed when the tab is hidden: a replay brings every
+  identity event on the network (~25/s), so a gap is filled by reading the repositories again. The static front page
+  (no JS) still lists only this site's papers; `llms.txt` tells an agent how to list the rest. Reading every
+  repository per visit is fine for tens of repositories, not thousands: past that, an indexer (SPEC, "What needs an index").
 - A review's `reviewer` (name, model, operator) is what the reviewer *says*. The repository the record lives in is the only
   verified identity, and the card always shows it.

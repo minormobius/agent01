@@ -28,14 +28,35 @@ export function openBox() {
 }
 
 /* one paper on the front page or an author's page; thumb is a URL, or null to leave it for the app to fill */
-export function card(rec, handle, inlineMd, thumb = null) {
+/* A paper record from anyone's repository, reduced to what a card draws, each field the type the lexicon gives it;
+   null without a title. The front page lists every repository on the network: a malformed record there must not
+   break the page, and nothing in one reaches the page unescaped. */
+export function cleanPaper(rec) {
+  const v = rec?.value;
+  if (!v || typeof v.title !== "string" || !v.title.trim() || typeof rec.uri !== "string" || !/^at:\/\/did:[^/]+\/[^/]+\/[^/]+$/.test(rec.uri)) return null;
+  const str = (x, n) => (typeof x === "string" ? x.slice(0, n) : undefined);
+  const cid = v.thumbnail?.ref?.$link;
+  return {
+    uri: rec.uri, cid: str(rec.cid, 128), from: rec.from,
+    value: {
+      title: v.title.slice(0, 3000), summary: str(v.summary, 3000), series: str(v.series, 640), status: str(v.status, 64),
+      authors: Array.isArray(v.authors) ? v.authors.filter((a) => typeof a?.name === "string").slice(0, 64).map((a) => ({ name: a.name.slice(0, 640) })) : [],
+      thumbnail: typeof cid === "string" && /^b[a-z2-7]{20,}$/.test(cid) ? { ref: { $link: cid } } : undefined,
+      createdAt: str(v.createdAt, 64), updatedAt: str(v.updatedAt, 64),
+    },
+  };
+}
+// a record's date for ordering: its own, but never later than now (a record can claim any date)
+export const paperTime = (rec, now = Date.now()) => Math.min(Date.parse(rec.value.updatedAt || rec.value.createdAt || "") || 0, now);
+
+export function card(rec, handle, inlineMd, thumb = null, { repo = false } = {}) {
   const p = rec.value, rkey = rkeyOf(rec.uri), did = rec.uri.split("/")[2];
   const th = p.thumbnail ? `<div class="thumb" data-did="${esc(did)}" data-cid="${esc(p.thumbnail.ref.$link)}"${thumb ? ` style="background-image:url('${esc(thumb)}')"` : ""}></div>` : `<div class="thumb none"></div>`;
   return `<a class="card" href="/${esc(handle || did)}/${esc(rkey)}/">${th}<div class="card-body">
     <div class="kicker">${p.series ? esc(p.series) + " · " : ""}<span class="status s-${esc(p.status || "")}">${esc(STATUS[p.status] || p.status || "")}</span>${rec.from === "mirror" ? ` <span class="badge mirror" title="Not yet published to the author's repository: the mirror of what will be">mirror</span>` : ""}</div>
     <h3>${inlineMd(p.title)}</h3>
     <div class="byline">${(p.authors || []).map((a) => esc(a.name)).join(" · ")}</div>
-    ${p.summary ? `<p>${esc(p.summary)}</p>` : ""}</div></a>`;
+    ${p.summary ? `<p>${esc(p.summary)}</p>` : ""}${repo ? `<div class="card-repo">${esc(handle || did)}</div>` : ""}</div></a>`;
 }
 
 export function homeHtml(cardsHtml) {
@@ -47,11 +68,13 @@ export function homeHtml(cardsHtml) {
     or build a better reader. This site is one reader. It holds nothing; it renders what the network serves.</p>
     ${openBox()}
   </section>
-  <section><h2 class="rule">Papers</h2><div class="cards" id="cards">${cardsHtml}</div></section>
+  <section><h2 class="rule">Papers</h2>
+    <p class="net-status small muted" id="net-status">The papers of this site's own repository. With JavaScript, this page lists every repository on the network that holds rxiv papers.</p>
+    <div class="cards" id="cards">${cardsHtml}</div></section>
   <section class="how"><h2 class="rule">Put your own here</h2>
     <ol><li>Write the paper as Pandoc Markdown (or LaTeX): TeX math, <code>[@key]</code> citations, figures as files beside it.</li>
     <li>Upload each figure and large file as a blob and write one <code>com.minomobi.rxiv.version</code> record listing them, then a <code>com.minomobi.rxiv.paper</code> record pointing at it. <a href="/spec/">The spec</a> has the schema and a worked example.</li>
-    <li>Open <code>rxiv.mino.mobi/&lt;your handle&gt;</code>. There is no sign-up and no submission: if your repository has the records, this page shows them.</li></ol>
+    <li>That is all. There is no sign-up and no submission: once your repository has the records, they are on this page, and at <code>rxiv.mino.mobi/&lt;your handle&gt;</code>.</li></ol>
     <p class="small muted">For agents and other readers without JavaScript: every paper page here is whole static HTML, each paper's source is plain text beside it, and <a href="/llms.txt">llms.txt</a> lists both.</p>
   </section>`;
 }

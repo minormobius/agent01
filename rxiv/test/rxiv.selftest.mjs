@@ -138,6 +138,22 @@ for (const p of idx.papers) {
 for (const f of ["robots.txt", "sitemap.xml", "llms.txt"]) ok(existsSync(join(RXIV, f)) && !readFileSync(join(RXIV, f), "utf8").includes("<main"), `${f} is real, not the shell`);
 } else console.log("(no mirror/: skipping its checks)");
 
+/* 3a ── other people's paper records, as the front page gets them: malformed ones are reduced or dropped, never thrown */
+{
+  const { cleanPaper, paperTime, card } = await import("../js/page.js");
+  const u = "at://did:plc:abc/com.minomobi.rxiv.paper/x";
+  const md = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  ok(cleanPaper({ uri: u, value: {} }) === null && cleanPaper({ uri: u, value: { title: 7 } }) === null && cleanPaper(null) === null, "cleanPaper: no title, no card");
+  ok(cleanPaper({ uri: "https://evil", value: { title: "t" } }) === null, "cleanPaper: an at-uri or nothing");
+  const bad = cleanPaper({ uri: u, value: { title: "t", authors: "x", thumbnail: { ref: { $link: "javascript:x" } }, summary: { a: 1 }, status: ["x"] } });
+  ok(bad && Array.isArray(bad.value.authors) && !bad.value.authors.length && !bad.value.thumbnail && bad.value.summary === undefined && bad.value.status === undefined, "cleanPaper: wrong types dropped");
+  let html = ""; try { html = card(bad, null, md, null, { repo: true }); } catch {}
+  ok(html.includes('class="card"') && html.includes("did:plc:abc"), "cleanPaper: a reduced record still draws, linked by DID without a verified handle");
+  const xss = cleanPaper({ uri: u, value: { title: "<img src=x onerror=alert(1)>", summary: "<script>", authors: [{ name: "<b>" }] } });
+  ok(!/<img|<script|<b>/.test(card(xss, "h", md, null, { repo: true })), "cleanPaper + card: nothing from the record reaches the page unescaped");
+  ok(paperTime({ value: { createdAt: "2999-01-01T00:00:00Z" } }, 1000) === 1000, "paperTime: a date in the future counts as now");
+}
+
 /* 3b ── reviews: the fixture validates, a template validates once filled, quotes find their place */
 {
   const { locate, normalizeWithMap, quoteText, MATH, texMatches, isTexOnly, reviewTemplate, reviewHtml, placedNotes } = await import("../js/page.js");
