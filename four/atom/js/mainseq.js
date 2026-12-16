@@ -221,7 +221,7 @@ export function toPinned(opts, s0) {
 export function nextPinned(opts, guess, fq) {
   const { M } = opts; let s = null, f = (m) => fq(m / M);
   // each pass's gravity is the mean of the last and the new profile's, which damps the swing a steep opacity gives it
-  for (let k = 0; k < 30; k++) { const t = star({ ...opts, f }, s ? s.p : guess); if (!t.ok) return s ? { ...s, ok: false, why: t.why } : t;
+  for (let k = 0; k < 30; k++) { const t = star({ ...opts, f }, s ? s.p : guess); if (!t.ok) return s ? { ...s, ok: false, why: t.why, res: t.res } : t;
     if (s && Math.abs(Math.log(t.L / s.L)) < 1e-3) return { ...t, f, dL: Math.abs(Math.log(t.L / s.L)) }; s = t; const fo = f, fn = pinnedF(t.prof); f = (m) => 0.5 * (fo(m) + fn(m)); }
   return { ...s, f, ok: false, why: "gravity didn't settle" };
 }
