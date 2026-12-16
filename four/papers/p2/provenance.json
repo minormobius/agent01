@@ -219,7 +219,7 @@
    "convention": {
     "claim": "the Sun analogue: the 4D star whose zero-age core, at fixed T and ρ, halves its hydrogen in as long as ours",
     "value": "11.1 Gyr, our zero-age centre burnt by REACLIB; the real centre took 4.6 (a clock factor of 2.41)",
-    "check": "oursFixedHalf",
+    "check": "oursFixedHalfLegacy",
     "now": 11.13,
     "tol": 0.01,
     "replacedBy": "ageing"
@@ -776,11 +776,47 @@
    "by": "the same tools on data4.js with the capture and the adopted variational gap (he3amend): eps4.mjs, mainseq.mjs net (the 96 sequences of lifetimes-1 and gravity-1), lifetimes4 and gravity4, then the evolve4 ladders (Ledoux ΔX 0.02 the main column, Schwarzschild beside it, tag he3)",
    "runs": [
     "eps4 (sandbox, 2026-12-14): fusion/eps4.json on the amended network, ladder model only (the grid model cannot be rebaked); audit points fusion/tools/eps4check.mjs → data/eps4check.json (audit sheet A9)",
-    "lifetimes-he3-1 (runner, queued 2026-12-14): the 96 zero-age sequences of lifetimes-1 and gravity-1 on the new law"
+    "lifetimes-he3-1 (runner, queued 2026-12-14): the 96 zero-age sequences of lifetimes-1 and gravity-1 on the new law; superseded before use by the A9 correction (stage a9integrator)",
+    "lifetimes-he3-2 (runner, 2026-12-15, at 2ec8484a5): the same 96 sequences on the A9-corrected law and integrator, all 96 exit 0, none cut; two ladders (G 10⁻¹⁴, s 1.6 and 1.65) stalled walking down and were rerun in the sandbox on 2026-12-16 after the solver change disclosed in he3rule1, bit-identical on the stars they share with the runner’s",
+    "eps4check at the new centres (sandbox, 2026-12-16): the table within 0.89% of the direct burn at every strength’s G 10⁻¹⁷ analogue"
    ],
    "rule": "Fixed 2026-12-14, before any result. (1) Nothing is re-chosen: the Sun analogue stays the star whose zero-age core halves its hydrogen in our zero-age Sun's 11.1 Gyr, at each G and s; G 10⁻¹⁷ stays the chosen gravity; the G 10⁻¹⁷ ladders keep their masses in M_Ch; Ledoux ΔX 0.02 stays the main column with Schwarzschild beside it; stops and checkpoints that no longer re-solve are lower bounds, as in the F02 rerun. (2) Every moved number replaces its predecessor, which is kept as then; no result is dropped for being unwelcome. (3) Expected, from the sandbox energy law of 2026-12-13 and the physics (helium-3 now ending as helium-4, about four times the energy a proton where it stranded): ε̄ ×3–5 below 10 MK and ×1–2 at 10–30 MK; a star of a given mass needs less hydrogen for its light where helium-3 stranded (s ≥ 1.7, part of 1.65), so there the analogues move to heavier stars and the lives at fixed mass lengthen; at s ≤ 1.6 analogue masses and aged half-lives move by 10% or less. (4) Reported to the PI before the regeneration goes on: any s ≤ 1.6 analogue or aged half-life moving by more than 10%, any centre changing its outcome (past helium or helium), a new kind of stop, or any move against the directions in (3)",
    "observed": [
-    "eps4, against the network before the capture at fixed T, ρ: ε̄ ×1.4–5.1 below 10 MK and ×1.0–2.0 at 10–30 MK at s ≤ 1.6 (×2–4 below 10 MK, up to ×3.4 at 10–30 MK from s 1.65), t½ ×0.4–1.0; ρ_ref unchanged. As expected (3), except one corner not foreseen: at s 1.5152 above ~46 MK and high density ε̄ rises up to ×93 (100 MK, 10¹⁸ kg/m⁴; s 1.55 up to ×4.6). Its cause is the electron capture on nucleus 5-9 alone (removing that one reaction restores the old law exactly): where burning takes years, 5-9’s β⁺ decay was the climb’s waiting point and the capture, 160× faster, opens it. The capture carries ⁷Be’s in-core rate with no density scaling, so the size of this corner follows that convention. Stars there: only the zero-age 2–5 M_Ch stars at G 10⁻¹¹ (cores 46–70 MK) and 4–5 M_Ch at 10⁻¹⁴ at s ≤ 1.55; no Sun analogue (12–23 MK) and no aged ladder star. Not a trigger under (4)."
+    "eps4, against the network before the capture at fixed T, ρ: ε̄ ×1.4–5.1 below 10 MK and ×1.0–2.0 at 10–30 MK at s ≤ 1.6 (×2–4 below 10 MK, up to ×3.4 at 10–30 MK from s 1.65), t½ ×0.4–1.0; ρ_ref unchanged. As expected (3), except one corner not foreseen: at s 1.5152 above ~46 MK and high density ε̄ rises up to ×93 (100 MK, 10¹⁸ kg/m⁴; s 1.55 up to ×4.6). Its cause is the electron capture on nucleus 5-9 alone (removing that one reaction restores the old law exactly): where burning takes years, 5-9’s β⁺ decay was the climb’s waiting point and the capture, 160× faster, opens it. The capture carries ⁷Be’s in-core rate with no density scaling, so the size of this corner follows that convention. Stars there: only the zero-age 2–5 M_Ch stars at G 10⁻¹¹ (cores 46–70 MK) and 4–5 M_Ch at 10⁻¹⁴ at s ≤ 1.55; no Sun analogue (12–23 MK) and no aged ladder star. Not a trigger under (4).",
+    "lifetimes-he3-2 against lifetimes-1 and gravity-1 (both changes together: the capture, and the A9 integrator, which shortened 4D half-lives 1.4–4% at s ≤ 1.65 and 13–21% above, and ours’ from 11.13 to 10.42 Gyr). Sun analogues: s ≤ 1.6 −6.5% to +2.3% in mass (4.6-Gyr cores −9.6% to +2.0%), s 1.65 −2.2% to +9.8%, s ≥ 1.7 +4.7% to +23.6%, heavier as expected (3); cores at s 1.5152–1.65 0.1–1.4 MK cooler. Every helium-3 centre (s 1.8–1.85) now ends as helium, as expected; analogues found where there were none (G 10⁻¹¹ s 1.7 and 1.75, G 10⁻¹⁴ s 1.7). Triggers under (4): four centres changed outcome, all past helium → helium, at the strong-gravity edge of s 1.6–1.65: the analogues at G 10⁻¹⁴ s 1.6 (10.3 → 9.7 MK), G 10⁻¹⁵ s 1.6 (11.1 → 10.5) and G 10⁻¹⁵ s 1.65 (7.9 → 7.6), and the 4.6-Gyr core at G 10⁻¹⁴ s 1.65 (8.5 → 8.0); past helium now ends at G 10⁻¹⁶ there. Reported to the PI on 2026-12-16, who accepted them. No s ≤ 1.6 analogue moved by more than 10%; no new kind of stop. At G 10⁻¹⁷ no outcome changed, but the share of the analogue core burnt past helium fell from 97% to 81% at s 1.6 and from 96% to 77% at s 1.65 (s ≤ 1.55: 99.9% before and after)"
+   ]
+  },
+  {
+   "id": "a9integrator",
+   "date": "2026-12-15",
+   "title": "The network’s time integration given error control (audit A9, Astra)",
+   "replaced": "the network loop of net4.js and net.js (and evolve’s shell burns, shell4.js): backward-Euler steps of up to 25% change with no control of the time error, reporting the first step past the target. Astra’s A9 audit (2026-12-14) found its half-lives 1.4–4% long at s ≤ 1.65 and 11–17% long at s ≥ 1.7, and 634 of eps4.json’s 2316 half-lives off by more than 10%",
+   "by": "fusion/js/stiff.js: integrate (a backward-Euler step and two half steps, combined by Richardson extrapolation, the step controlled at rtol 10⁻⁵, atol 10⁻⁷; the crossing found by secant and bisection to 10⁻⁸; the end time landed exactly) and span (the same for a fixed span, shell4’s burns; BURN4=legacy keeps the old loop). eps4.json rebuilt at 60 temperatures a decade (121 × 11). The same integrator burns ours’ calibration",
+   "runs": [
+    "eps4 (sandbox, 2026-12-15): fusion/eps4.json rebuilt on the integrator",
+    "eps4check (sandbox, 2026-12-15): A9’s nine cells and the corner re-run directly → data/eps4check.json",
+    "lifetimes-he3-2 (runner, 2026-12-15): the 96 zero-age sequences (stage he3rerun)"
+   ],
+   "moved": [
+    {
+     "claim": "our zero-age Sun’s core hydrogen half-life at fixed T and ρ, the Sun analogue’s target (Gyr)",
+     "before": "11.13 (the old loop, kept as ours.thLegacyGyr)",
+     "after": "10.42",
+     "check": "oursFixedHalf",
+     "now": 10.42,
+     "tol": 0.01
+    },
+    {
+     "claim": "A9’s cells: the old loop’s half-life over the corrected one",
+     "before": "taken as exact",
+     "after": "+1.4% to +4.2% at s ≤ 1.65, +12.9% to +20.9% at s ≥ 1.7"
+    }
+   ],
+   "held": [
+    {
+     "claim": "A9’s nine cells and the corner against Astra’s independent SciPy BDF",
+     "value": "within 0.002%"
+    }
    ]
   },
   {

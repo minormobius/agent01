@@ -172,10 +172,10 @@ function fourWorld(Grel, s, ff = 1, plasma = false, gen2 = null) {
     // the first star: from the zero-age sequence's own star at this mass where mainseq.mjs net has one (its centre, size
     // and light as Newton's guess; a ladder star far from the analogue can defeat firstStar's search), else firstStar
     first: (M) => { const o = { ...fourNet(Grel, s, "ladder", ff), fit: 0.2 };
-      // the zero-age guess: the network sequence's star at this mass, else its nearest within 30% (G 1e-11 s 1.6 / 1.85's
+      // the zero-age guess: the network sequence's star at this mass, else its nearest within 50% (30% until 2026-12-16; a stalled ladder can leave its analogue 37% from the nearest row, G 1e-14 s 1.6 in lifetimes-he3-2) (G 1e-11 s 1.6 / 1.85's
       // analogues, 0.283 / 0.202 M_Ch, sit between rows 0.25–0.32 and just past 0.20; firstStar alone failed on both)
       const nf = path.join(DIR, `net-${Grel}-${s}-ladder-ff${ff}.json`), rows = existsSync(nf) ? JSON.parse(readFileSync(nf, "utf8")).rows.filter((r) => r.Pc && r.L) : [];
-      const row = rows.find((r) => Math.abs(r.M / M - 1) < 0.01) ?? rows.filter((r) => Math.abs(Math.log(r.M / M)) < Math.log(1.3)).sort((a, b) => Math.abs(Math.log(a.M / M)) - Math.abs(Math.log(b.M / M)))[0] ?? null;
+      const row = rows.find((r) => Math.abs(r.M / M - 1) < 0.01) ?? rows.filter((r) => Math.abs(Math.log(r.M / M)) < Math.log(1.5)).sort((a, b) => Math.abs(Math.log(a.M / M)) - Math.abs(Math.log(b.M / M)))[0] ?? null;
       if (row) { const g0 = [Math.log(row.Pc), Math.log(row.Tc), Math.log(row.R), Math.log(row.L)], a = star({ ...o, M }, g0); if (a.ok) { const t = toPinned({ ...o, M }, a); if (t.ok) return t; }
         // else walk the mass from the row's star to M (Newtonian g), each solve guessing from the last, then pin gravity
         let p = star({ ...o, M: row.M }, g0); for (let k = 1; p.ok && k <= 8; k++) { const mk = row.M * (M / row.M) ** (k / 8), q = star({ ...o, M: mk }, p.p); if (!q.ok) { p = q; break; } p = q; }

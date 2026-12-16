@@ -509,6 +509,8 @@ const PCHECKS = {
   qboundMax4: () => { const by = {}; for (const b of JSON.parse(readFileSync(path.join(here, "../../fusion/qbound4.json"), "utf8")).bounds) { const k = `${b.d}/${b.s}`; if (!by[k] || b.K > by[k].K) by[k] = b; } return Math.max(...Object.values(by).filter((b) => b.d === 4).map((b) => b.Qupper)); },
   qboundOurs: () => { const q = JSON.parse(readFileSync(path.join(here, "../../fusion/qbound4.json"), "utf8")).bounds.filter((b) => b.d === 3); return q.reduce((a, b) => (b.K > a.K ? b : a)).Qupper; },
   oursFixedHalf: () => J("lifetimes.json").ours.thGyr,
+  // the same centre burnt by the old network loop (A9: fixed steps of up to 25%, no time-error control), kept beside it by lifetimes4
+  oursFixedHalfLegacy: () => J("lifetimes.json").ours.thLegacyGyr,
   ffRange: () => { const ff = J("surfacecheck.json").ff.map((x) => x.ratio); return `${f(Math.min(...ff), 2)}–${f(Math.max(...ff), 2)}`; },
   analogueStirs: () => ["surface.json", "surface-hm043.json"].reduce((n, file) => n + J(file).runs.filter((r) => r.sunEnv && r.sunEnv.mass > 1e-6).length, 0),
   clockSettled: () => J("evolvecheck.json").clock.settled.ratio,

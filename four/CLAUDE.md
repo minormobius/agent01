@@ -1130,6 +1130,26 @@ for games, and this is a modelling programme with publications to come. The game
   a selftest at 120 s); atol 1e-7, preallocated Newton buffers, sunPace's trials stopped at 4.6 Gyr (only whether they halve
   by then decides) and bisected to 10⁻⁷ in T (memoised per model, mix and options) bring it to ~1 min; ours' silicon stage
   (~17 s) is now the slowest piece.
+  **The zero-age rerun collected (2026-12-16; provenance stages `a9integrator`, `he3rule1`, `he3rerun` observed).**
+  lifetimes-he3-2 (96 sequences, all exit 0) → lifetimes.json, gravity-runs.json, gravity.json; eps4check at the new
+  centres (table within 0.89%). **Ladder stalls:** two G 10⁻¹⁴ ladders (s 1.6, 1.65) stopped walking down; `nextPinned`
+  used to report the *last good* pass's residual with a failure (a stall logged at 8.4e-7 was really 7.5e-2), now the
+  failing one's; the zero-age ladder halves a failing step five times (was three), and a step that still stalls is
+  started afresh (`firstStar` → `toPinned`, as the 1 M_Ch star); `star()` accepts a stall already under its 1e-5 bar.
+  Ladders that never stalled are unchanged; both reruns bit-identical to the runner's on shared rows. **Rule (1)
+  amended by the PI (`he3rule1`):** the analogue's target is our zero-age Sun's half-life on the same integrator, 10.42
+  Gyr (11.13 was the old loop's error); at 11.13 the 88 analogues differ ≤ 1.9% in mass, 0.19 MK, no outcome. **Results:**
+  s ≥ 1.7 analogues 5–24% heavier, every helium-3 centre now helium; four centres went past helium → helium at the
+  strong-gravity edge of s 1.6–1.65 (G 10⁻¹⁴–10⁻¹⁵; past helium now ends at G 10⁻¹⁶ there), accepted by the PI. At
+  G 10⁻¹⁷ no outcome moved but the analogue core's share burnt past helium fell 97 → 81% (s 1.6) and 96 → 77% (s 1.65),
+  ~1.6 / ~0.8 MK above the 50% line; s ≤ 1.55 stays 99.9%. The ledger's old `stars` convention now checks
+  `oursFixedHalfLegacy` (ours.thLegacyGyr). **Aged ladders: `ladder/stars.txt` now 64 stars** (29 analogues at their new
+  masses + 3 new: G 10⁻¹¹ s 1.7, 1.75, G 10⁻¹⁴ s 1.7; the 32 G 10⁻¹⁷ grid masses unchanged), queued as **evolve4-32**
+  (`final-ladder.mjs … tag=he3 noours`, Ledoux; Schwarzschild after). atom4-data holds the runner's *stalled* G 10⁻¹⁴
+  s 1.6 / 1.65 net files (the sandbox reruns weren't pushed there), so evolve's zero-age guess now takes the nearest row
+  within 50% (was 30%): on the stalled file the s 1.6 analogue (0.4603, 37% below the 0.63 row) starts in ~6 min, the same
+  zero-age star as on the refilled file; with 30% it fell to firstStar and found nothing in 15 min. The paper build stops at `a4lateXc` until the
+  aged data are regenerated (ages4 etc. still hold the f02 tracks at the old analogue masses).
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,
