@@ -27,6 +27,18 @@
   --sans: Alegreya, sans-serif;
   color-scheme: dark;
 }
+/* Allow pinch and scroll, with no browser double-tap zoom on controls or text. */
+html,
+body,
+dialog,
+button,
+a,
+input,
+textarea,
+#reader,
+.story {
+  touch-action: manipulation;
+}
 body {
   margin: 0;
   background: #11150f;
@@ -90,7 +102,7 @@ i {
   overflow: hidden;
 }
 #world {
-  touch-action: none;
+  touch-action: pinch-zoom;
   cursor: grab;
   transition: opacity 0.4s;
   background: center/cover url(art/hall.webp);

@@ -4,7 +4,7 @@ import { createFolio } from './folio.js';
 import { circle, personalPage, FOR_YOU, coversFeedAuth, SERVICE_AUTH_SCOPE } from './friends.js';
 import { FEEDS, page, conversation, notifications, watch } from './streams.js';
 import * as fpv from './walk.js';
-import { sound, chime, listen } from './sound.js';
+import { sound, chime, listen, scorePost } from './sound.js';
 import { strike } from './machine.js';
 import { icon, rose } from './icons.js';
 import { arrive, visit, focusCamera } from './scene.js';
@@ -140,6 +140,7 @@ const folio = createFolio({
   actions,
   more,
   media,
+  followPost,
   changed(d) {
     if (d === deck && mode === 'feed') render();
     fpv.rehang();
@@ -149,6 +150,11 @@ installViewer(folio.pause);
 installPlayers(folio.pause);
 function targetPost() {
   return popup.open && popup.classList.contains('exhibit') ? exhibitPost : folio.item() || current();
+}
+function followPost() {
+  const reader = !$('#reader').inert && ['feed', 'thread', 'author', 'saved'].includes(mode);
+  const viewing = (popup.open && popup.classList.contains('exhibit')) || folio.open || reader;
+  scorePost(viewing ? targetPost() : null);
 }
 function updateActions(p) {
   if (exhibitPost === p && popup.open && popup.classList.contains('exhibit'))
@@ -168,6 +174,7 @@ function bar(title, first = 'refresh', glyph = first) {
   foot.innerHTML = '';
 }
 function render() {
+  followPost();
   document.body.classList.toggle('writing', mode === 'compose');
   document
     .querySelectorAll('nav button')
@@ -241,6 +248,7 @@ function modal(title, body, klass = '') {
   popup.className = klass;
   inside.innerHTML = (title ? `<h2>${title}</h2>` : '') + body;
   popup.showModal();
+  followPost();
   popup.scrollTop = 0;
 }
 function choice(action, glyph, title, info = '', extra = '') {
@@ -270,6 +278,7 @@ function show(destination) {
   focusCamera(0, 0, 0);
   document.body.classList.remove('closed');
   $('#reader').inert = false;
+  followPost();
 }
 let exhibitPost;
 const controls = {
@@ -284,7 +293,7 @@ const controls = {
     exhibitPost = post;
     modal(
       '',
-      `${byline(post)}
+      `<div class="exhibit-sound"><button data-action="sound" aria-label="Toggle sound"></button><span data-station hidden></span></div>${byline(post)}
         <p class="copy" dir="auto">${rich(post.record)}</p>
         ${media(post)}
         ${actions(post)}
@@ -381,6 +390,7 @@ function hide() {
   pauseVideos();
   document.body.classList.add('closed');
   $('#reader').inert = true;
+  followPost();
   focusCamera(0, 0, 0);
   $('#reopen').innerHTML =
     icon('scroll') +
@@ -882,7 +892,10 @@ function map() {
 function help() {
   modal(
     'Exploration',
-    `<p>Walk with WASD or drag the round pad. Drag the view to look around. Arrow keys turn and move, Shift speeds up, and Q and E tilt the view.</p><p>Walk west to the Archive, east to the Observatory or behind the press to the Alchemical Annex. Tap a framed post on either bridge to read it. Press F to use the highlighted object. Use the compass to start a guided walk. Move to take over. Press Escape to return to the paper.</p><p>Turn pages with a swipe, the arrow keys or the mouse wheel over the paper. Press Escape to step back.</p>${primary('map', 'View halls', 'compass')}`,
+    `<p>Walk with WASD or drag the round pad. Drag the view to look around. Arrow keys turn and move, Shift speeds up, and Q and E tilt the view.</p><p>Walk west to the Archive, east to the Observatory or behind the press to the Alchemical Annex. Tap a framed post on either bridge to read it. Press F to use the highlighted object. Use the compass to start a guided walk. Move to take over. Press Escape to return to the paper.</p><p>Turn pages with a swipe, the arrow keys or the mouse wheel over the paper. Press Escape to step back. In Visions and the Archive, tap Exit in the top right.</p>
+    <p>Tap the speaker to hear Duende Radio. English words in the post tune the piano and guitar. The dial shows the station and average AFINN score, from −5 to +5. Walk to hear the music of the halls.</p>
+    ${primary('map', 'View halls', 'compass')}
+    <p><small><a href="https://github.com/fnielsen/afinn" target="_blank" rel="noopener">AFINN</a> by Finn Årup Nielsen. The guitar uses Robert Mores’ <a href="https://zenodo.org/records/4604577" target="_blank" rel="noopener">recording of a 1971 Manuel Contreras</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</small></p>`,
   );
 }
 async function original(uri, root) {
@@ -1074,6 +1087,7 @@ async function handle(action, b) {
       go('feed');
       break;
     case 'sound':
+      followPost();
       sound();
       break;
     case 'full':
@@ -1132,6 +1146,7 @@ document.addEventListener('submit', async (e) => {
   }
 });
 popup.addEventListener('close', () => {
+  followPost();
   if (!popup.open) inside.replaceChildren();
 });
 popup.addEventListener('click', (e) => {
@@ -1178,7 +1193,7 @@ $('#reader').addEventListener('wheel', (e) => {
 });
 $('#reader').addEventListener(
   'touchstart',
-  (e) => (touch = e.target.closest('.cinema') ? null : e.touches[0]),
+  (e) => (touch = e.touches.length !== 1 || e.target.closest('.cinema') ? null : e.touches[0]),
   { passive: true },
 );
 $('#reader').addEventListener('touchend', (e) => {

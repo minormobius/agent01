@@ -83,6 +83,8 @@ const score = [
 ];
 let ctx,
   master,
+  roomBus,
+  radioBus,
   enabled = false,
   foot = 0,
   suspendTimer;
@@ -150,7 +152,7 @@ function playScore() {
         pan = ctx.createStereoPanner();
       gain.gain.value = 0;
       const s = source(buffer, true);
-      s.connect(pan).connect(gain).connect(master);
+      s.connect(pan).connect(gain).connect(roomBus);
       parts.push({ id, gain, pan });
       start ??= ctx.currentTime;
       s.start(0, (ctx.currentTime - start) % period);
@@ -214,25 +216,156 @@ export function chime(name) {
   }
   s.start();
 }
+// Spatial piano while walking, Duende while reading. Both use the same audio
+// clock so the room and the radio can fade into one another without a cut.
+let text = null,
+  station,
+  streaming,
+  radioReady,
+  failed = false,
+  roomStarted = false,
+  retire;
+function indicate() {
+  const visible = enabled && station;
+  const value = station ? Number(station.score.toFixed(1)) : 0;
+  const score = (value > 0 ? '+' : '') + value;
+  const name = station && station.name.replace(/^./, (c) => c.toUpperCase());
+  const description = visible ? 'Duende Radio · ' + name + ' · AFINN ' + score : 'Hall ambience';
+  for (const status of document.querySelectorAll('[data-station]')) {
+    status.hidden = !visible;
+    if (!visible || status.title === description) continue;
+    status.title = description;
+    status.setAttribute('aria-label', description);
+    if (!status.firstElementChild) status.innerHTML = '<i aria-hidden="true"></i><span></span><b></b>';
+    status.querySelector('span').textContent = name;
+    status.querySelector('b').textContent = score;
+    status.style.setProperty('--needle', 50 + value * 9 + '%');
+  }
+  for (const button of document.querySelectorAll('[data-action="sound"], [data-turn="sound"]')) {
+    const label = enabled ? 'Mute sound · ' + description : 'Enable sound and Duende Radio';
+    button.title = button.ariaLabel = label;
+    if (button.getAttribute('aria-pressed') !== String(enabled) || !button.firstElementChild) {
+      button.innerHTML = icon(enabled ? 'volume' : 'mute');
+      button.setAttribute('aria-pressed', String(enabled));
+    }
+  }
+}
+
+function gain(bus, level) {
+  bus.gain.setTargetAtTime(level, ctx.currentTime, 0.14);
+}
+function hall() {
+  if (!roomStarted) {
+    roomStarted = true;
+    playScore();
+  }
+  gain(roomBus, 1);
+  gain(radioBus, 0);
+  if (streaming && !retire)
+    retire = setTimeout(() => {
+      streaming?.dispose();
+      streaming = null;
+      retire = null;
+    }, 850);
+}
+
+function unavailable(error) {
+  console.warn('Duende unavailable', error);
+  failed = true;
+  station = null;
+  if (enabled) hall();
+  indicate();
+}
+async function mix() {
+  if (!enabled || document.hidden) return;
+  if (text === null || failed) return hall();
+  try {
+    radioReady ??= import('./duende.js').then(async (m) => ({
+      tune: await m.loadRadio(),
+      start: m.streamRadio,
+    }));
+    const radio = await radioReady;
+    // Loading is asynchronous. Always take the latest open post.
+    if (!enabled || document.hidden || text === null || failed || station) return;
+    clearTimeout(retire);
+    retire = null;
+    station = radio.tune(text);
+    if (!streaming) streaming = radio.start(ctx, radioBus, station.knobs, unavailable);
+    else streaming.tune(station.knobs);
+    gain(roomBus, 0);
+    gain(radioBus, 0.79);
+    indicate();
+  } catch (error) {
+    unavailable(error);
+  }
+}
+
+export function scorePost(post) {
+  const next = post ? post.record.text || '' : null;
+  if (next !== text) {
+    text = next;
+    station = null;
+    mix();
+  }
+  // A new folio may have opened on the same post.
+  indicate();
+}
+
+// Keep dialogue in videos and embedded pages audible above the music.
+function volume() {
+  if (!ctx) return;
+  let media = !!document.querySelector('#viewer[open] iframe');
+  for (const v of document.querySelectorAll('video')) {
+    if (v.paused || v.muted || v.ended) continue;
+    media = true;
+    // A page turn can remove the player before it pauses. Those events
+    // no longer reach document, so listen on the active player itself.
+    v.addEventListener('pause', volume);
+    v.addEventListener('emptied', volume);
+  }
+  const level = !enabled || document.hidden ? 0 : media ? 0.075 : 0.68;
+  master.gain.setTargetAtTime(level, ctx.currentTime, 0.045);
+}
+function update() {
+  clearTimeout(suspendTimer);
+  station = null;
+  if (enabled && !document.hidden) {
+    ctx.resume().catch(() => {});
+    listen(...pose);
+    mix();
+  } else {
+    clearTimeout(retire);
+    retire = null;
+    suspendTimer = setTimeout(() => {
+      streaming?.dispose();
+      streaming = null;
+      ctx.suspend();
+    }, 320);
+  }
+  volume();
+  indicate();
+}
 export function sound() {
   if (!ctx) {
     ctx = new AudioContext();
     master = ctx.createGain();
     master.gain.value = 0;
     master.connect(ctx.destination);
+    roomBus = ctx.createGain();
+    radioBus = ctx.createGain();
+    roomBus.gain.value = radioBus.gain.value = 0;
+    roomBus.connect(master);
+    radioBus.connect(master);
     air();
-    playScore();
+    for (const event of ['playing', 'ended', 'volumechange'])
+      document.addEventListener(event, volume, true);
+    new MutationObserver(volume).observe(document.querySelector('#viewer'), {
+      attributes: true,
+      attributeFilter: ['open'],
+    });
+    document.addEventListener('visibilitychange', update);
   }
-  clearTimeout(suspendTimer);
   enabled = !enabled;
-  master.gain.setTargetAtTime(enabled ? 0.68 : 0, ctx.currentTime, 0.045);
-  if (enabled) {
-    ctx.resume();
-    listen(...pose);
-    chime('room');
-  } else suspendTimer = setTimeout(() => ctx.suspend(), 350);
-  const button = document.querySelector('#sound');
-  button.innerHTML = icon(enabled ? 'volume' : 'mute');
-  button.ariaLabel = button.title = enabled ? 'Mute sound' : 'Enable sound';
-  button.setAttribute('aria-pressed', String(enabled));
+  update();
+  if (enabled) chime('room');
 }

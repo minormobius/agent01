@@ -374,19 +374,6 @@ window.addEventListener('pointermove', (e) => {
     pointer.y = 10 * (e.clientY / height - 0.5);
   }
 });
-let lastTap;
-main.onpointerup = (e) => {
-  if (e.pointerType !== 'touch' || !grip || Math.hypot(e.clientX - grip.x, e.clientY - grip.y) > 7)
-    return;
-  if (
-    lastTap &&
-    e.timeStamp - lastTap.timeStamp < 320 &&
-    Math.hypot(e.clientX - lastTap.clientX, e.clientY - lastTap.clientY) < 30
-  ) {
-    zoom(e);
-    lastTap = null;
-  } else lastTap = e;
-};
 main.onlostpointercapture = () => {
   grip = null;
   main.classList.remove('drag');
@@ -396,15 +383,3 @@ main.onwheel = (e) => {
   target.z = clamp(target.z - e.deltaY * 0.00055, 0, 0.39);
   pan(target.x, target.y);
 };
-main.ondblclick = (e) => {
-  if (!e.sourceCapabilities?.firesTouchEvents) zoom(e);
-};
-function zoom(e) {
-  if (e.target.closest('button')) return;
-  const reset = target.z > 0.2;
-  target.z = reset ? 0 : 0.34;
-  pan(
-    reset ? 0 : target.x + ((e.clientX - width / 2) * 0.48) / s,
-    reset ? 0 : target.y + ((e.clientY - height / 2) * 0.48) / s,
-  );
-}

@@ -1,11 +1,22 @@
 import { icon } from './icons.js';
-import { chime } from './sound.js';
+import { chime, sound } from './sound.js';
 
 const dialog = document.querySelector('#folio');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const pad = (n) => String(n).padStart(2, '0');
 
-export function createFolio({ esc, url, avatar, rich, stamp, actions, more, changed, media }) {
+export function createFolio({
+  esc,
+  url,
+  avatar,
+  rich,
+  stamp,
+  actions,
+  more,
+  changed,
+  media,
+  followPost,
+}) {
   let epoch,
     deck,
     visions,
@@ -26,9 +37,12 @@ export function createFolio({ esc, url, avatar, rich, stamp, actions, more, chan
     dialog.className = cinema ? 'visions' : 'manuscript';
     dialog.innerHTML = `<div class="volume">
       <div class="folio-title">
-        <button data-action="${cinema ? 'mutuals' : 'switch'}">${icon(cinema ? 'flask' : 'book')}<span id="edition"></span>${icon('down')}</button>
+        <div class="edition-label">
+          <button data-action="${cinema ? 'mutuals' : 'switch'}">${icon(cinema ? 'flask' : 'book')}<span id="edition"></span>${icon('down')}</button>
+          <span data-station hidden></span>
+        </div>
         <button data-turn="sound" aria-label="Toggle sound">${document.querySelector('#sound').innerHTML}</button>
-        ${control('close', 'x', 'Return to the hall')}
+        <button type="button" data-turn="close" aria-label="Exit to the hall" title="Exit to the hall">${icon('x')} Exit</button>
       </div>
       <div id="leaves"></div>
       <div class="folio-nav">
@@ -38,6 +52,7 @@ export function createFolio({ esc, url, avatar, rich, stamp, actions, more, chan
       </div>
       <div class="progress"><b></b></div></div>`;
     if (!dialog.open) dialog.showModal();
+    dialog.scrollTo(0, 0);
     draw();
     clearInterval(tick);
     last = performance.now();
@@ -60,10 +75,13 @@ export function createFolio({ esc, url, avatar, rich, stamp, actions, more, chan
   function draw() {
     const p = item();
     if (!dialog.open) return;
+    followPost();
     elapsed = 0;
     last = performance.now();
     dialog.querySelector('.progress b').style.transform = 'scaleX(0)';
-    dialog.querySelector('#edition').textContent = visions ? deck.label : 'The Archive · ' + deck.label;
+    const label = dialog.querySelector('#edition');
+    label.textContent = visions ? deck.label : 'The Archive · ' + deck.label;
+    label.parentElement.title = label.textContent;
     const target = dialog.querySelector('#leaves');
     playLabel();
     if (!p) {
@@ -174,12 +192,9 @@ export function createFolio({ esc, url, avatar, rich, stamp, actions, more, chan
       return;
     }
     switch (b.dataset.turn) {
-      case 'sound': {
-        const sound = document.querySelector('#sound');
-        sound.click();
-        b.innerHTML = sound.innerHTML;
+      case 'sound':
+        sound();
         return;
-      }
       case 'prev':
         return flip(-1);
       case 'next':
@@ -198,9 +213,16 @@ export function createFolio({ esc, url, avatar, rich, stamp, actions, more, chan
   let finger;
   dialog.addEventListener(
     'touchstart',
-    (e) => (finger = e.target.closest('.cinema') ? null : e.touches[0]),
+    (e) =>
+      (finger =
+        e.touches.length !== 1 || e.target.closest('.cinema,.folio-title,.folio-nav')
+          ? null
+          : e.touches[0]),
     { passive: true },
   );
+  dialog.addEventListener('touchcancel', () => {
+    finger = null;
+  });
   dialog.addEventListener('touchend', (e) => {
     if (!finger) return;
     const dx = finger.clientX - e.changedTouches[0].clientX,
@@ -220,6 +242,7 @@ export function createFolio({ esc, url, avatar, rich, stamp, actions, more, chan
       clearInterval(tick);
       playing = false;
       dialog.innerHTML = '';
+      followPost();
     }
   });
   return {

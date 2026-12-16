@@ -11,6 +11,8 @@ for (const file of [
   'index.html',
   'style.css',
   'app.js',
+  'duende.js',
+  'tuning.js',
   'media.css',
   'media.js',
   'records.js',
@@ -24,6 +26,7 @@ for (const file of [
 ]) {
   cpSync(join(root, file), join(dest, file), { recursive: true });
 }
+cpSync(join(root, '../rite/lexicon/data/afinn.json'), join(dest, 'afinn.json'));
 cpSync(join(root, '../packages/oauth-client/auth.js'), join(dest, 'packages/oauth-client/auth.js'));
 cpSync(join(root, '../b/coin/compose.js'), join(dest, 'coin/compose.js'));
 for (const file of [
@@ -38,6 +41,14 @@ for (const file of [
   'heavens.js',
   '../studio/cycle/astro.js',
   '../studio/cycle/stars.js',
+  '../studio/radio/composer.js',
+  '../studio/radio/stream.js',
+  '../studio/radio/worker.js',
+  '../studio/cycle/music.js',
+  '../studio/cycle/compose.js',
+  '../studio/vendor/pfsynth/pfstream.wasm',
+  '../studio/vendor/pfsynth/bodies/g34.wav',
+  '../studio/vendor/pfsynth/bodies/README.md',
   'floor.js',
   'gallery.js',
   'palace.js',
