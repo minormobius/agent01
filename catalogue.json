@@ -7308,6 +7308,22 @@
         "canvas",
         "math"
       ]
+    },
+    {
+      "n": "aether",
+      "u": "https://aether.mino.mobi",
+      "c": "bluesky",
+      "k": 4,
+      "a": "hot",
+      "t": "2026-12-15",
+      "b": "2026-12-15",
+      "p": "atmosphere",
+      "surface": "aether",
+      "d": "A spatial Bluesky client. Read the feed on a paper scroll, search from the observatory and write posts on a monumental brass typewriter.",
+      "tags": [
+        "webgl",
+        "atproto"
+      ]
     }
   ],
   "notListed": [

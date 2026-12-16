@@ -1,0 +1,58 @@
+name: Deploy Aether (spatial Bluesky client)
+
+on:
+  push:
+    branches: ['codex/aether']
+    paths:
+      - 'aether/**'
+      - 'packages/oauth-client/auth.js'
+      - 'b/coin/compose.js'
+      - '.github/workflows/deploy-aether.yml'
+      - 'scripts/route-dns.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: aether
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Stage reader and shared Bluesky libraries
+        run: |
+          node stage.mjs
+          node ../b/coin/compose.selftest.mjs
+          for script in dist/*.js dist/packages/oauth-client/auth.js dist/coin/compose.js; do
+            node --check "$script"
+          done
+      - name: Install Wrangler
+        run: npm install --no-save wrangler@4
+      - name: Ensure DNS for plain routes
+        run: node ../scripts/route-dns.mjs wrangler.jsonc --apply
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_DNS_TOKEN: ${{ secrets.CLOUDFLARE_DNS_TOKEN }}
+      - name: Deploy worker and assets
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Verify aether.mino.mobi serves the reader
+        run: |
+          for attempt in {1..12}; do
+            if curl -fsS --max-time 10 https://aether.mino.mobi/ | grep -q '<title>Aether' &&
+               curl -fsS --max-time 10 https://aether.mino.mobi/sky.js | grep -q 'AuthClient' &&
+               curl -fsS --max-time 10 https://aether.mino.mobi/art/hall.webp -o /dev/null; then
+              echo "Aether is live at https://aether.mino.mobi/"
+              exit 0
+            fi
+            sleep 8
+          done
+          exit 1

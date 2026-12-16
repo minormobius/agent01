@@ -1,0 +1,9 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "aether",
+  "compatibility_date": "2026-02-20",
+  "assets": { "directory": "./dist" },
+  "routes": [
+    { "pattern": "aether.mino.mobi/*", "zone_name": "mino.mobi" }
+  ]
+}

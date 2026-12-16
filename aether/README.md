@@ -1,16 +1,15 @@
 # Aether
 
-A spatial Bluesky reader for the existing `b` site at `/aether/`. No build step.
+A spatial Bluesky reader at [aether.mino.mobi](https://aether.mino.mobi/).
 
-From the agent01 checkout, stage the shared OAuth client the same way as the b deployment workflow, then serve the b directory.
+From the agent01 checkout, stage the static files, including the two shared modules, and serve them locally.
 
 ```sh
-mkdir -p b/packages/oauth-client
-cp packages/oauth-client/auth.js b/packages/oauth-client/
-python3 -m http.server 3000 --directory b
+node aether/stage.mjs
+python3 -m http.server 3000 --directory aether/dist
 ```
 
-Open http://localhost:3000/aether/. The downloadable copy has the two imports already staged. From its root use `python3 -m http.server 3000` and open the same route.
+Open http://localhost:3000/. Run the staging command again after edits.
 
 ## Inside the hall
 

@@ -1,5 +1,5 @@
-import { AuthClient } from '../packages/oauth-client/auth.js';
-import { linkFacets } from '../coin/compose.js';
+import { AuthClient } from './packages/oauth-client/auth.js';
+import { linkFacets } from './coin/compose.js';
 
 export const auth = new AuthClient();
 export const trusted = location.protocol === 'https:' && /(^|\.)mino\.mobi$/.test(location.hostname);

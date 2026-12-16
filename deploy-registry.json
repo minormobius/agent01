@@ -4,6 +4,25 @@
   "hero": "claude/landing-projects-takeover-pKkmW",
   "surfaces": [
     {
+      "surface": "aether",
+      "dir": "aether",
+      "endpoint": "aether.mino.mobi",
+      "type": "frontend",
+      "branch": "codex/aether",
+      "uses": [
+        "auth.mino.mobi"
+      ],
+      "provides": null,
+      "paths": [
+        "aether/**",
+        "packages/oauth-client/auth.js",
+        "b/coin/compose.js",
+        "scripts/route-dns.mjs",
+        ".github/workflows/deploy-aether.yml"
+      ],
+      "note": "Spatial Bluesky reader with a WebGL hall, archive, observatory and interactive typewriter. Static assets and the shared OAuth client."
+    },
+    {
       "surface": "fable",
       "dir": "fable",
       "endpoint": "fable.mino.mobi",

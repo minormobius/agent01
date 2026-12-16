@@ -2,7 +2,7 @@ import { strike } from './machine.js';
 import { icon, rose } from './icons.js';
 import { visit, focusCamera } from './scene.js';
 import { auth, trusted, featured, topics, read, timeline, visible, publish, scope, ref } from './sky.js';
-import { textLength, postUrl } from '../coin/compose.js';
+import { textLength, postUrl } from './coin/compose.js';
 const $ = (s) => document.querySelector(s);
 const content = $('#content'),
   foot = $('#foot'),
