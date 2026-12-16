@@ -7,6 +7,8 @@ const AXES = [['east', '#d0652b'], ['north', '#7c4dbd'], ['ana', '#16928d']];
 // up (the fourth direction, off the ground) is drawn slanted, along this direction of the 3D view
 const UP = [-0.70, -0.45, 0.55].map((v, _, a) => v / Math.hypot(...a));
 document.body.classList.toggle('still', STILL); document.body.classList.toggle('embed', EMBED);
+const key = document.getElementById('key');
+key.addEventListener('click', () => { const on = document.body.classList.toggle('keyed'); key.setAttribute('aria-expanded', on); key.textContent = on ? 'hide key' : 'key'; });
 const cv = document.getElementById('c'), g = cv.getContext('2d'), sel = document.getElementById('sel');
 let S = null, yaw = +(Q.get('yaw') ?? -0.62), pitch = +(Q.get('pitch') ?? 0.42), zoom = 1, spin = !STILL, last = 0;
 
@@ -53,6 +55,7 @@ function draw() {
   gizmo(w, h, d);
 }
 function gizmo(w, h, d) {
+  if (EMBED) d *= Math.max(0.65, Math.min(1, cv.clientWidth / 420));   // a small window gets a small gizmo
   const o = [44 * d, h - 30 * d], L = 20 * d, cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
   const dirs = [[1, 0, 0], [0, 1, 0], [0, 0, 1]].map((v, i) => [v, ...AXES[i]]);
   if (S.upAxis) dirs.push([UP, 'up', '#c9961a']);

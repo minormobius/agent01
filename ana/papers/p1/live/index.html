@@ -18,11 +18,21 @@
   #pick { position: absolute; right: 8px; top: 8px; }
   #pick select { font: inherit; }
   .still #hint, .still #pick, .embed #pick, .still #legend b { display: none; }
+  /* the paper's tap-to-wake window is small (170–320 px): the legend folds into a key chip, the title is the caption's */
+  #key { display: none; position: absolute; left: 8px; top: 8px; font: inherit; font-size: 11px; color: var(--ink); padding: 2px 9px;
+    border: 0.5px solid #c9c9c9; border-radius: 10px; background: rgba(251, 251, 249, 0.92); cursor: pointer; }
+  .embed #key { display: block; }
+  .embed #legend b { display: none; }
+  .embed #legend { top: 34px; left: 8px; right: 8px; font-size: clamp(9px, 3.4vw, 11px); line-height: 1.2; background: rgba(251, 251, 249, 0.92); padding: 4px 6px; border-radius: 4px; width: max-content; max-width: calc(100% - 28px); }
+  .embed:not(.keyed) #legend { display: none; }
+  .embed #legend div { margin: 1px 0; } .embed #legend i { width: 10px; flex: none; }
+  @media (max-width: 380px) { .embed #hint { display: none; } }
 </style>
 </head>
 <body>
 <canvas id="c" aria-label="A junction's map from DICE's engine: tube walls, lanes and the ways through. Drag to turn it."></canvas>
 <div id="legend"></div>
+<button id="key" type="button" aria-expanded="false">key</button>
 <div id="hint">drag to turn · wheel or pinch to zoom</div>
 <div id="pick"><select id="sel" aria-label="which junction"></select></div>
 <script type="module" src="view.js"></script>
