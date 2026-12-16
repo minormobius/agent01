@@ -9785,6 +9785,106 @@
    "discovered": true
   },
   {
+   "id": "kata/papers",
+   "name": "papers",
+   "url": "https://kata.mino.mobi/papers/",
+   "cat": "games",
+   "commits": 0,
+   "age": "hot",
+   "parent": "kata",
+   "discovered": true
+  },
+  {
+   "id": "kata/papers/r1",
+   "name": "r1",
+   "url": "https://kata.mino.mobi/papers/r1/",
+   "cat": "games",
+   "commits": 0,
+   "age": "hot",
+   "parent": "kata/papers",
+   "discovered": true
+  },
+  {
+   "id": "kata/papers/r1/figures.html",
+   "name": "figures",
+   "url": "https://kata.mino.mobi/papers/r1/figures.html",
+   "cat": "games",
+   "commits": 0,
+   "age": "hot",
+   "parent": "kata/papers/r1",
+   "discovered": true
+  },
+  {
+   "id": "kata/papers/r1/full.html",
+   "name": "full",
+   "url": "https://kata.mino.mobi/papers/r1/full.html",
+   "cat": "games",
+   "commits": 0,
+   "age": "hot",
+   "parent": "kata/papers/r1",
+   "discovered": true
+  },
+  {
+   "id": "kata/papers/r1/paper.html",
+   "name": "paper",
+   "url": "https://kata.mino.mobi/papers/r1/paper.html",
+   "cat": "games",
+   "commits": 0,
+   "age": "hot",
+   "parent": "kata/papers/r1",
+   "discovered": true
+  },
+  {
+   "id": "kata/papers/r1/results.html",
+   "name": "results",
+   "url": "https://kata.mino.mobi/papers/r1/results.html",
+   "cat": "games",
+   "commits": 0,
+   "age": "hot",
+   "parent": "kata/papers/r1",
+   "discovered": true
+  },
+  {
+   "id": "kata/papers/w1",
+   "name": "w1",
+   "url": "https://kata.mino.mobi/papers/w1/",
+   "cat": "games",
+   "commits": 0,
+   "age": "hot",
+   "parent": "kata/papers",
+   "discovered": true
+  },
+  {
+   "id": "kata/papers/w1/paper.html",
+   "name": "paper",
+   "url": "https://kata.mino.mobi/papers/w1/paper.html",
+   "cat": "games",
+   "commits": 0,
+   "age": "hot",
+   "parent": "kata/papers/w1",
+   "discovered": true
+  },
+  {
+   "id": "kata/papers/w2",
+   "name": "w2",
+   "url": "https://kata.mino.mobi/papers/w2/",
+   "cat": "games",
+   "commits": 0,
+   "age": "hot",
+   "parent": "kata/papers",
+   "discovered": true
+  },
+  {
+   "id": "kata/papers/w2/paper.html",
+   "name": "paper",
+   "url": "https://kata.mino.mobi/papers/w2/paper.html",
+   "cat": "games",
+   "commits": 0,
+   "age": "hot",
+   "parent": "kata/papers/w2",
+   "discovered": true
+  },
+  {
    "id": "kata-wing4/flow",
    "name": "flow",
    "url": "https://kata.mino.mobi/wing4/flow/",
