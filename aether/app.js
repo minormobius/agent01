@@ -1,3 +1,5 @@
+import { createFolio } from './folio.js';
+import { circle, personalPage, FOR_YOU, coversFeedAuth, SERVICE_AUTH_SCOPE } from './friends.js';
 import { FEEDS, page, conversation, notifications, watch } from './streams.js';
 import * as fpv from './walk.js';
 import { sound, chime, listen } from './sound.js';
@@ -24,13 +26,24 @@ const url = (s) => (/^https?:\/\//i.test(s) ? esc(s) : '');
 const button = (action, glyph, label, extra = '') =>
   `<button title="${esc(label)}" aria-label="${esc(label)}" data-action="${action}" ${extra}>${icon(glyph)}</button>`;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const rooms = ['The Archive', 'The Great Hall', 'Observatory'];
+const rooms = ['The Archive', 'The Great Hall', 'Observatory', 'Alchemical Annex'];
+const routes = ['archive', 'feed', 'search', 'annex'];
+const queryParams = new URLSearchParams(location.search);
+const personalisedReturn = location.origin + '/?feed=for-you';
+let mutualDeck = null,
+  mutualFetch = 0,
+  pendingRepost,
+  quoteTo,
+  loadingCircle = false,
+  feedPreview = false;
+
 const saved = JSON.parse(localStorage.getItem('aether.saved') || '[]');
 let deck = {
-  label: 'Discover',
-  posts: featured.slice(),
+  label: 'Simcluster',
+  posts: [],
   index: 0,
-  sources: topics.Discover.map((actor) => ({ actor })),
+  generator: FEEDS[0].uri,
+  sources: [{ generator: FEEDS[0].uri }],
 };
 let unsubscribe,
   threadLinks = [],
@@ -62,7 +75,7 @@ function stamp(p) {
   });
 }
 function avatar(a) {
-  const src = a.did === featured[0].author.did ? 'art/rak.webp' : url(a.avatar);
+  const src = url(a.avatar) || (a.did === featured[0].author.did ? 'art/rak.webp' : '');
   return src ? `<img alt="" src="${src}">` : `<span class="avatar">${icon('user')}</span>`;
 }
 function byline(p) {
@@ -88,9 +101,22 @@ function rich(record) {
 }
 function media(p) {
   const embed = p.embed?.media || p.embed;
+  const quoted = p.embed?.record?.record || p.embed?.record;
+  const citation =
+    quoted?.author &&
+    quoted.value &&
+    visible({ ...quoted, record: quoted.value }) &&
+    url(postUrl(quoted.uri))
+      ? `<a class="quotation" target="_blank" rel="noopener noreferrer" href="${url(postUrl(quoted.uri))}"><b>${avatar(quoted.author)} @${esc(quoted.author.handle)}</b> ${esc(quoted.value.text || 'View quoted post')}</a>`
+      : '';
+
   const imgs = embed?.images;
   if (imgs?.length)
-    return `<div class="media ${imgs.length > 1 ? 'many' : ''}">${imgs.map((im, i) => `<button aria-label="Enlarge image" data-action="photo" data-index="${i}"><img alt="${esc(im.alt)}" src="${p.uri === featured[0].uri ? 'art/dolomites.webp' : url(im.thumb)}"></button>`).join('')}</div>`;
+    return (
+      citation +
+      `<div class="media ${imgs.length > 1 ? 'many' : ''}">${imgs.map((im, i) => `<button aria-label="Enlarge image" data-action="photo" data-index="${i}"><img alt="${esc(im.alt)}" src="${p.uri === featured[0].uri ? 'art/dolomites.webp' : url(im.thumb)}"></button>`).join('')}</div>`
+    );
+  if (citation) return citation;
   const ext = embed?.external;
   if (ext && url(ext.uri))
     return `<a href="${url(ext.uri)}" target="_blank" rel="noopener noreferrer">${esc(ext.title || ext.uri)}</a>`;
@@ -106,11 +132,37 @@ function actions(p) {
     <button data-action="thread" title="Replies" aria-label="Replies">${icon('reply')}${num(p.replyCount)}</button>
     <button data-action="repost" class="${remembered('repost', p) ? 'selected' : ''}" aria-label="Repost" title="Repost">${icon('repost')}${num(p.repostCount)}</button>
     <button data-action="like" class="${remembered('like', p) ? 'selected' : ''}" aria-label="Like" title="Like">${icon('heart')}${num(p.likeCount)}</button>
+    ${button('quote', 'quote', 'Quote post')}
     ${button('save', 'bookmark', bookmarked(p) ? 'Remove from saved' : 'Save post', bookmarked(p) ? 'class="selected"' : '')}
     ${button('share', 'share', 'Share post')}</div>`;
 }
+const folio = createFolio({
+  esc,
+  url,
+  avatar,
+  rich,
+  stamp,
+  actions,
+  more,
+  media,
+  changed(d) {
+    if (d === deck && mode === 'feed') render();
+    fpv.rehang();
+  },
+});
+function targetPost() {
+  return popup.open && popup.classList.contains('exhibit') ? exhibitPost : folio.item() || current();
+}
+function updateActions(p) {
+  if (exhibitPost === p && popup.open && popup.classList.contains('exhibit'))
+    inside.querySelector('.actions').outerHTML = actions(p);
+  if (folio.item() === p) $('#folio .actions').outerHTML = actions(p);
+  if (current() === p && foot.querySelector('.actions'))
+    foot.querySelector('.actions').outerHTML = actions(p);
+}
 function bar(title, first = 'refresh', glyph = first) {
   $('#arrivals')?.remove();
+  head.parentNode.querySelector('.feed-status')?.remove();
   head.innerHTML =
     button(first, glyph, first === 'refresh' ? 'Refresh feed' : 'Back') +
     title +
@@ -138,6 +190,12 @@ function render() {
         : `<h1>${esc(label)}</h1>`,
     feed ? 'refresh' : 'back',
   );
+  if (feed && deck.generator === FOR_YOU) {
+    head.insertAdjacentHTML(
+      'afterend',
+      '<small class="feed-status">Personalized for @' + esc(auth.getUser()?.handle) + '</small>',
+    );
+  }
   if (feed && deck.arrivals) {
     head.insertAdjacentHTML('afterend', '<button id="arrivals" data-action="arrivals"></button>');
     updateLive();
@@ -149,7 +207,10 @@ function render() {
         'popular',
         'See Simcluster sorted by likes',
       );
-    if (mode !== 'saved' && active().error) return problem(active().error, 'retry', 'Try again');
+    if (mode !== 'saved' && active().error)
+      return active().generator === FOR_YOU
+        ? problem(active().error, 'personalize', 'Reconnect For You')
+        : problem(active().error, 'retry', 'Try again');
     if (mode !== 'saved' && !active().sources?.length)
       return problem(
         'No public posts in this feed.',
@@ -190,7 +251,8 @@ function choice(action, glyph, title, info = '', extra = '') {
 const primary = (action, text, glyph) =>
   `<button class="primary" data-action="${action}">${glyph ? icon(glyph) : ''}${esc(text)}</button>`;
 function show() {
-  if (fpv.walking()) arrive(fpv.zone());
+  folio.close();
+  if (fpv.walking()) arrive(fpv.zone() === 3 ? 1 : fpv.zone());
   fpv.leave();
   $('.compass svg').style.transform = '';
   $('#guide span').textContent = 'Walk through the halls';
@@ -206,15 +268,19 @@ const controls = {
     const start = deck.posts.slice(deck.index, deck.index + 8);
     return start.concat(deck.posts.slice(0, Math.min(8 - start.length, deck.index)));
   },
+  visions() {
+    return mutualDeck?.posts.slice(0, 8);
+  },
   read(post) {
     exhibitPost = post;
     const src = (post.embed?.media || post.embed)?.images?.[0];
     modal(
-      esc(post.author.displayName || post.author.handle),
-      `<div class="meta">@${esc(post.author.handle)} · ${stamp(post)}</div>
+      '',
+      `${byline(post)}
         <p class="copy" dir="auto">${rich(post.record)}</p>
-        ${src ? `<img src="${url(src.fullsize || src.thumb)}" alt="${esc(src.alt)}">` : ''}
-        ${primary('exhibitOpen', 'Open in reader', 'scroll')}`,
+        ${src ? `<img src="${url(src.fullsize || src.thumb)}" alt="${esc(src.alt)}">` : media(post)}
+        ${actions(post)}
+        <div class="exhibit-buttons"><button data-action="comment">${icon('reply')}Comment</button>${primary('exhibitOpen', 'Read post', 'scroll')}</div>`,
       'exhibit',
     );
     chime('page');
@@ -223,8 +289,11 @@ const controls = {
   begin: () => explore(),
   room(n) {
     $('#room').textContent = rooms[n];
+    if (n === 3) autoCircle();
+
     $('#reopen').innerHTML =
-      icon(['bookmark', 'scroll', 'search'][n]) + ['Saved', 'Read feed', 'Search'][n];
+      icon(['book', 'scroll', 'search', 'flask'][n]) +
+      ['Manuscript', 'Read feed', 'Search', 'Visions'][n];
     $('#guide span').textContent = matchMedia('(pointer:coarse)').matches
       ? 'Pad to walk · Drag to look'
       : 'WASD to walk · Drag to look';
@@ -237,21 +306,59 @@ const controls = {
 fpv.configure(controls);
 if (!navigator.connection?.saveData && window.WebGL2RenderingContext && $('#scene').getContext('webgl2'))
   setTimeout(() => fpv.preloadWalk(), 1200);
-function explore(dest, then) {
+function explore(dest, then, startRoom = room) {
   popup.close();
   if (!fpv.walking()) hide();
-  fpv.walk(room, controls, dest, then);
+  fpv.walk(startRoom, controls, dest, then);
+}
+
+function preview() {
+  return (
+    mutualDeck || {
+      label: 'Feed preview · Find mutuals',
+      index: 0,
+      posts: controls.gallery().length ? controls.gallery() : featured,
+    }
+  );
+}
+function autoCircle() {
+  if (!mutualDeck && !feedPreview && !loadingCircle && auth.getUser())
+    loadCircle(auth.getUser().did, false);
+}
+function openVolume(n) {
+  if (n === 3) {
+    autoCircle();
+    folio.show(preview(), true);
+  } else folio.show(deck, false);
 }
 function travelTo(to) {
-  const n = to === 'saved' ? 0 : to === 'search' ? 2 : 1;
+  const n = routes.indexOf(['compose', 'saved'].includes(to) ? 'feed' : to);
   popup.close();
-  if (reduced.matches && n !== room) chime('room');
-  if ((n === room && !fpv.walking()) || (fpv.walking() && n === fpv.zone()) || reduced.matches) go(to);
-  else explore(n, () => go(to));
+  folio.close();
+  const volume = to === 'archive' || to === 'annex';
+  const done = () => (volume ? openVolume(n) : go(to));
+  if (volume && !fpv.walking() && (n === room || reduced.matches)) {
+    if (reduced.matches) {
+      done();
+      return;
+    }
+    enterRoom(n, done);
+  } else if ((n === room && !fpv.walking()) || (fpv.walking() && n === fpv.zone()) || reduced.matches)
+    done();
+  else explore(n, done);
+}
+async function enterRoom(n, done) {
+  hide();
+  await fpv.walk(n, controls);
+  done?.();
 }
 function returnToDesk() {
-  if (fpv.walking() && fpv.zone() !== room) go(['saved', 'feed', 'search'][fpv.zone()]);
+  if (fpv.walking() && fpv.zone() !== room) go(['feed', 'feed', 'search', 'feed'][fpv.zone()]);
   else show();
+}
+function reopen() {
+  if (fpv.walking() && [0, 3].includes(fpv.zone())) openVolume(fpv.zone());
+  else returnToDesk();
 }
 function hide() {
   document.body.classList.add('closed');
@@ -276,7 +383,7 @@ function go(to, value) {
   if (to === 'saved') book = { index: 0, label: 'Saved', posts: [...saved] };
   if (to === 'feed' || to === 'compose') room = 1;
   if (to === 'search') room = 2;
-  if (to === 'saved') room = 0;
+  if (to === 'saved') room = 1;
   visit(room);
   listen((room - 1) * 32, 0, 0);
   if (to === 'compose') focusCamera(145, 125, 0.33);
@@ -303,9 +410,9 @@ function back(arrived = false) {
   render();
 }
 function navigate(dir) {
-  const n = ((fpv.walking() ? fpv.zone() : room) + dir + 3) % 3;
+  const n = ((fpv.walking() ? fpv.zone() : room) + dir + 4) % 4;
   if (fpv.walking()) fpv.guide(n);
-  else travelTo(['saved', 'feed', 'search'][n]);
+  else travelTo(routes[n]);
 }
 function problem(message, action, label) {
   content.innerHTML = `<div class="panel">${esc(message)}${primary(action, label)}</div>`;
@@ -316,7 +423,12 @@ async function more(d) {
     try {
       d.error = null;
       const { posts, next } =
-        d.generator || d.actor ? await page(d.sources[0]) : await timeline(d.sources);
+        d.generator === FOR_YOU
+          ? await personalPage(d.sources[0]?.cursor, d.owner)
+          : d.generator || d.actor
+            ? await page(d.sources[0])
+            : await timeline(d.sources);
+      const firstPage = !d.posts.length;
       d.sources = next;
       const seen = new Set(d.posts.map((p) => p.uri));
       if (d.label === 'Top likes') posts.sort((a, b) => b.likeCount - a.likeCount);
@@ -325,6 +437,11 @@ async function more(d) {
           seen.add(p.uri);
           d.posts.push(p);
         }
+      if (d === deck) {
+        fpv.rehang();
+        if (!folio.item()) folio.refresh(d);
+        if (firstPage && !mutualDeck && $('#folio.visions[open]')) openVolume(3);
+      }
       if (active() !== d || !['feed', 'author'].includes(mode)) return;
       if (!d.posts.length || !$('.count')) render();
       else {
@@ -332,9 +449,11 @@ async function more(d) {
         $('[data-action=next]').disabled = !next.length && d.index === d.posts.length - 1;
       }
     } catch (e) {
-      d.error = 'Could not load these posts. Check the connection and try again.';
-      if (active() === d && !d.posts.length && ['author', 'feed'].includes(mode))
-        problem(d.error, 'retry', 'Try again');
+      d.error =
+        d.generator === FOR_YOU
+          ? e.message
+          : 'Could not load these posts. Check the connection and try again.';
+      if (active() === d && !d.posts.length && ['author', 'feed'].includes(mode)) render();
       else toast('Unable to load more posts. Check your connection.');
     } finally {
       d.pending = null;
@@ -363,6 +482,7 @@ async function choose(label, actors = topics[label], generator, live) {
     sources: generator ? [{ generator }] : actors.map((actor) => ({ actor })),
     actors,
     generator,
+    owner: generator === FOR_YOU ? auth.getUser()?.did : null,
     live,
   });
   if (live) {
@@ -441,15 +561,21 @@ function preload(d) {
 function feeds() {
   modal(
     'Choose feed',
-    FEEDS.map((f, i) =>
-      choice(
-        'community',
-        i ? 'heart' : 'compass',
-        i ? 'Liked' : 'Simcluster',
-        i ? 'Popular likes in those communities' : 'Posts crossing Bluesky communities',
-        `data-index="${i}"`,
-      ),
-    ).join('') +
+    choice(
+      'forYou',
+      'sky',
+      'For You',
+      auth.getUser() ? 'Personalized by @spacecowboy17’s feed' : 'Sign in for your personalized feed',
+    ) +
+      FEEDS.map((f, i) =>
+        choice(
+          'community',
+          i ? 'heart' : 'compass',
+          i ? 'Liked' : 'Simcluster',
+          i ? 'Popular likes in those communities' : 'Posts crossing Bluesky communities',
+          `data-index="${i}"`,
+        ),
+      ).join('') +
       choice('following', 'user', 'Following', 'Recent posts and live updates') +
       Object.keys(topics)
         .map((name, i) =>
@@ -469,6 +595,51 @@ function feeds() {
         )
         .join(''),
   );
+}
+async function forYou() {
+  await authReady;
+  if (!auth.getUser() || !coversFeedAuth(auth.getUser().scope)) return personalize();
+  return choose('For You', undefined, FOR_YOU);
+}
+function personalize() {
+  if (!trusted)
+    return modal(
+      'For You',
+      '<a href="https://aether.mino.mobi/?feed=for-you">Open the live site to sign in</a>',
+    );
+  const me = auth.getUser();
+  modal(
+    'Your For You feed',
+    `<p>Allow the For You generator by @spacecowboy17 to recognize your Bluesky account and rank posts for you.</p>
+  ${me ? primary('authorize', 'Authorize For You', 'sky') : '<form id="personal"><label>Bluesky handle<input name="handle" placeholder="name.bsky.social" required></label><button type="submit" class="primary">Continue to Bluesky</button></form>'}`,
+  );
+}
+function mutuals() {
+  const me = auth.getUser();
+  modal(
+    'Featured mutuals',
+    `<p>See recent public posts and replies from up to twelve people who follow this account back. Aether checks its first 100 follows.</p>
+  <form id="circle"><label>Bluesky handle<input name="handle" value="${esc(me?.handle || mutualDeck?.handle || '')}" placeholder="name.bsky.social" required></label><button type="submit" class="primary">Find mutuals</button></form>
+  ${choice('preview', 'flask', 'Play current feed', 'Use these posts in the annex')}`,
+  );
+}
+async function loadCircle(actor, explicit = true) {
+  const id = ++mutualFetch;
+  loadingCircle = true;
+  try {
+    const data = await circle(actor);
+    if (id !== mutualFetch) return;
+    feedPreview = false;
+    mutualDeck = { ...data, label: '@' + data.handle + ' · Mutuals', index: 0 };
+    fpv.rehang();
+    if (explicit && popup.open && $('#circle')) popup.close();
+    if (folio.open && $('#folio').classList.contains('visions')) openVolume(3);
+  } catch (e) {
+    if (explicit) throw e;
+    if (id === mutualFetch) toast('No mutuals loaded. Select the preview title to choose a profile.');
+  } finally {
+    if (id === mutualFetch) loadingCircle = false;
+  }
 }
 async function following(handle) {
   if (!handle) {
@@ -556,9 +727,8 @@ async function thread() {
     box.textContent = 'Could not load replies.';
   }
 }
-function save() {
-  const p = current(),
-    remove = bookmarked(p);
+function save(p) {
+  const remove = bookmarked(p);
   const next = remove ? saved.filter((item) => item.uri !== p.uri) : [p, ...saved];
   localStorage.setItem('aether.saved', JSON.stringify(next));
   saved.splice(0, saved.length, ...next);
@@ -566,11 +736,12 @@ function save() {
     book.posts = [...saved];
     book.index = Math.max(0, Math.min(book.index, saved.length - 1));
     render();
-  } else $('.actions').outerHTML = actions(p);
-  toast(remove ? 'Removed from the archive' : 'Saved to the archive on this device');
+  }
+  updateActions(p);
+  toast(remove ? 'Bookmark removed' : 'Saved on this device');
 }
-function share() {
-  const link = url(postUrl(current().uri));
+function share(p) {
+  const link = url(postUrl(p.uri));
   modal(
     'Share post',
     `<input readonly aria-label="Post link" value="${link}">${primary('copy', 'Copy link')}<a class="choice" target="_blank" rel="noreferrer" href="${link}">${icon('link')} Open in Bluesky</a>`,
@@ -595,10 +766,10 @@ function account(p) {
     );
   }
 }
-const draftKey = () => 'aether.draft.' + (replyTo?.uri || 'new');
+const draftKey = () => 'aether.draft.' + (quoteTo ? 'quote.' + quoteTo.uri : replyTo?.uri || 'new');
 function compose() {
-  bar(`<h1>${replyTo ? 'Reply' : 'Compose'}</h1>`, 'back');
-  content.innerHTML = `${replyTo ? `<div class="meta">Replying to @${esc(replyTo.author.handle)}</div>` : ''}<textarea id="draft" aria-label="Post text" placeholder="What’s happening?" dir="auto">${esc(localStorage.getItem(draftKey()))}</textarea>`;
+  bar(`<h1>${quoteTo ? 'Quote' : replyTo ? 'Reply' : 'Compose'}</h1>`, 'back');
+  content.innerHTML = `${quoteTo ? `<div class="quotation">Quoting @${esc(quoteTo.author.handle)} · ${esc(quoteTo.record.text?.slice(0, 88))}</div>` : replyTo ? `<div class="meta">Replying to @${esc(replyTo.author.handle)}</div>` : ''}<textarea id="draft" aria-label="Post text" placeholder="What’s happening?" dir="auto">${esc(localStorage.getItem(draftKey()))}</textarea>`;
   foot.innerHTML = `<div class="send"><span class="counter"></span>${primary('publish', trusted ? 'Publish' : replyTo ? 'Open thread' : 'Post on Bluesky', 'sky')}</div>`;
   const field = $('#draft');
   field.onkeydown = (e) => strike(e.key);
@@ -615,6 +786,7 @@ function compose() {
 async function send() {
   const value = $('#draft').value,
     parent = replyTo,
+    quote = quoteTo,
     key = draftKey();
   if (!trusted) {
     if (parent) {
@@ -624,7 +796,8 @@ async function send() {
       );
     } else
       window.open(
-        'https://bsky.app/intent/compose?text=' + encodeURIComponent(value),
+        'https://bsky.app/intent/compose?text=' +
+          encodeURIComponent(value + (quote ? ' ' + postUrl(quote.uri) : '')),
         '_blank',
         'noopener',
       );
@@ -632,7 +805,7 @@ async function send() {
   }
   if (!auth.getUser()) return account();
   if (!(await auth.ensureScope('app.bsky.feed.post'))) return;
-  const result = await publish(value, parent);
+  const result = await publish(value, parent, quote);
   localStorage.removeItem(key);
   go('feed');
   modal(
@@ -640,9 +813,8 @@ async function send() {
     `<a href="${url(postUrl(result.uri))}" target="_blank" rel="noreferrer">View on Bluesky</a>`,
   );
 }
-async function react(kind) {
-  const p = current(),
-    me = auth.getUser();
+async function react(kind, p) {
+  const me = auth.getUser();
   if (!me) return account(p);
   const collection = 'app.bsky.feed.' + kind;
   if (!(await auth.ensureScope(collection))) return;
@@ -661,14 +833,15 @@ async function react(kind) {
   }
   const field = kind + 'Count';
   p[field] = Math.max(0, (p[field] || 0) + (old ? -1 : 1));
-  if (current() === p && $('.actions')) $('.actions').outerHTML = actions(p);
+  updateActions(p);
 }
 
 function map() {
   modal(
     'The halls',
     choice('walk', 'compass', 'Walk the halls', 'First-person exploration') +
-      choice('saved', 'book', rooms[0], 'Revisit saved posts') +
+      choice('archive', 'book', rooms[0], 'Illuminated manuscripts · Auto-turn') +
+      choice('annex', 'flask', rooms[3], 'Visions of mutuals and recent posts') +
       choice('feed', 'scroll', rooms[1], 'Read the feed and compose') +
       choice('search', 'search', rooms[2], 'Search Bluesky accounts') +
       choice('help', 'compass', 'How to explore'),
@@ -677,31 +850,53 @@ function map() {
 function help() {
   modal(
     'Exploration',
-    `<p>Walk with WASD or drag the round pad. Drag the view to look around. Arrow keys turn and move, Shift speeds up, and Q and E tilt the view.</p><p>Walk west to the Archive or east to the Observatory. Tap a framed post on either bridge to read it. Press F to use the highlighted object. Use the compass to start a guided walk. Move to take over. Press Escape to return to the paper.</p><p>Turn pages with a swipe, the arrow keys or the mouse wheel over the paper. Press Escape to step back.</p>${primary('map', 'View halls', 'compass')}`,
+    `<p>Walk with WASD or drag the round pad. Drag the view to look around. Arrow keys turn and move, Shift speeds up, and Q and E tilt the view.</p><p>Walk west to the Archive, east to the Observatory or behind the press to the Alchemical Annex. Tap a framed post on either bridge to read it. Press F to use the highlighted object. Use the compass to start a guided walk. Move to take over. Press Escape to return to the paper.</p><p>Turn pages with a swipe, the arrow keys or the mouse wheel over the paper. Press Escape to step back.</p>${primary('map', 'View halls', 'compass')}`,
   );
 }
-function enlarge(i) {
-  const p = current();
+function enlarge(i, p) {
   const im = (p.embed.media || p.embed).images[i];
   modal('', `<img alt="${esc(im.alt)}" src="${url(im.fullsize)}">`, 'photo');
   const pic = $('#inside img');
   pic.onerror = () => {
     pic.onerror = null;
-    pic.src = $('.media img').src;
+    pic.src = url(im.thumb);
   };
 }
 async function handle(action, b) {
-  if (['feed', 'search', 'saved'].includes(action)) {
+  const post = targetPost();
+  if (['feed', 'search', 'saved', 'archive', 'annex'].includes(action)) {
     travelTo(action);
     return;
   }
   switch (action) {
+    case 'forYou':
+      return forYou();
+    case 'personalize':
+      return personalize();
+    case 'authorize': {
+      const user = auth.getUser();
+      if (!user) return personalize();
+      if (coversFeedAuth(user.scope))
+        return auth.login(user.handle, { scope: user.scope, returnTo: personalisedReturn });
+      return auth.ensureScope(SERVICE_AUTH_SCOPE, { returnTo: personalisedReturn });
+    }
+    case 'mutuals':
+      return mutuals();
+    case 'preview':
+      mutualFetch++;
+      loadingCircle = false;
+      feedPreview = true;
+      mutualDeck = null;
+      popup.close();
+      fpv.rehang();
+      return openVolume(3);
     case 'exhibit':
       fpv.readFrame();
       break;
     case 'exhibitOpen': {
       const index = deck.posts.findIndex((p) => p.uri === exhibitPost.uri);
-      if (index >= 0) deck.index = index;
+      if (index < 0) return go('thread', exhibitPost);
+      deck.index = index;
       travelTo('feed');
       break;
     }
@@ -725,7 +920,7 @@ async function handle(action, b) {
       explore();
       break;
     case 'show':
-      returnToDesk();
+      reopen();
       break;
     case 'close':
       popup.close();
@@ -738,6 +933,7 @@ async function handle(action, b) {
     case 'next':
       return turn(1);
     case 'refresh':
+      if (deck.generator === FOR_YOU) return forYou();
       return choose(deck.label, deck.actors, deck.generator, deck.live);
     case 'popular':
       return choose('Top likes', undefined, FEEDS[0].uri);
@@ -775,42 +971,49 @@ async function handle(action, b) {
     case 'choose':
       return choose(b.dataset.name);
     case 'photo':
-      enlarge(Number(b.dataset.index));
+      enlarge(Number(b.dataset.index), post);
       break;
     case 'author':
-      return openProfile(current().author.did);
+      return openProfile(post.author.did);
     case 'profile':
       return openProfile(people[b.dataset.index].did);
     case 'following':
       return following(auth.getUser()?.did);
     case 'thread':
-      go('thread', current());
+      go('thread', post);
       break;
+    case 'quote':
+      quoteTo = post;
+      replyTo = null;
+      return travelTo('compose');
+    case 'comment':
     case 'reply':
-      replyTo = threadPost;
+      quoteTo = null;
+      replyTo = post;
       travelTo('compose');
       break;
     case 'compose':
-      replyTo = null;
+      quoteTo = replyTo = null;
       travelTo('compose');
       break;
     case 'publish':
       return send();
     case 'like':
-      return react(action);
+      return react(action, post);
     case 'repost':
-      if (!auth.getUser()) return account(current());
-      if (remembered('repost', current())) return react(action);
+      if (!auth.getUser()) return account(post);
+      if (remembered('repost', post)) return react(action, post);
+      pendingRepost = post;
       modal('Repost?', primary('confirm', 'Repost to your followers', 'repost'));
       break;
     case 'confirm':
       popup.close();
-      return react('repost');
+      return react('repost', pendingRepost);
     case 'save':
-      save();
+      save(post);
       break;
     case 'share':
-      share();
+      share(post);
       break;
     case 'copy': {
       const text = inside.querySelector('input,textarea');
@@ -831,7 +1034,7 @@ async function handle(action, b) {
     case 'logout':
       unsubscribe?.();
       await auth.logout();
-      if (deck.live) return choose('Discover');
+      if (deck.live || deck.owner) return choose('Simcluster', undefined, FEEDS[0].uri);
       popup.close();
       go('feed');
       break;
@@ -876,6 +1079,16 @@ document.addEventListener('submit', async (e) => {
     const value = f.querySelector('input').value.trim();
     if (f.id === 'find') await find(value);
     if (f.id === 'signin') await auth.login(value, { scope });
+    if (f.id === 'personal')
+      await auth.login(value, { scope: scope + ' ' + SERVICE_AUTH_SCOPE, returnTo: personalisedReturn });
+    if (f.id === 'circle') {
+      submit.textContent = 'Finding mutuals…';
+      try {
+        await loadCircle(value);
+      } finally {
+        submit.textContent = 'Find mutuals';
+      }
+    }
     if (f.id === 'follows') await following(value);
   } catch (err) {
     fail(err);
@@ -887,7 +1100,7 @@ popup.addEventListener('click', (e) => {
   if (e.target === popup) popup.close();
 });
 document.addEventListener('keydown', (e) => {
-  if (popup.open) return;
+  if (popup.open || folio.open) return;
   const closed = document.body.classList.contains('closed');
   if (e.key === 'Escape') {
     if (closed) returnToDesk();
@@ -940,12 +1153,20 @@ document.onfullscreenchange = () => {
     ? 'Exit full screen'
     : 'Full screen';
 };
+let authReady = Promise.resolve();
 if (trusted) {
   auth.onAuthChange((user) => {
     $('#login span').textContent = user ? 'Account' : 'Sign in';
+    if (!user) {
+      mutualFetch++;
+      mutualDeck = null;
+      loadingCircle = false;
+      fpv.rehang();
+    }
+    if (user && ((fpv.walking() && fpv.zone() === 3) || $('#folio.visions[open]'))) autoCircle();
     if (mode === 'feed' && !fpv.walking()) render();
   });
-  auth.init().catch(fail);
+  authReady = auth.init().catch(fail);
 }
 // Start with a curated set while the public AppView responds. Recheck
 // saved seed URIs against the live service for counts and availability.
@@ -962,10 +1183,11 @@ async function syncFeatured(d) {
       0,
       d.posts.findIndex((p) => p.uri === here),
     );
+    fpv.rehang();
     if (mode === 'feed' && d.posts.length) {
       if (d.posts[d.index].uri !== here) render();
-      else if ($('.actions')) {
-        $('.actions').outerHTML = actions(current());
+      else if (foot.querySelector('.actions')) {
+        foot.querySelector('.actions').outerHTML = actions(current());
         $('.count').innerHTML = pad(d.index + 1) + '<em>/</em>' + pad(d.posts.length);
       }
     }
@@ -973,9 +1195,36 @@ async function syncFeatured(d) {
     /* Offline readers still have the featured selection. */
   }
 }
-preload(deck);
-syncFeatured(deck);
-more(deck);
 
-// A shareable entrance directly onto the gallery floor.
-if (new URLSearchParams(location.search).has('walk')) explore();
+async function start() {
+  if (queryParams.get('feed') === 'for-you') {
+    await authReady;
+    if (auth.getUser() && coversFeedAuth(auth.getUser().scope)) return forYou();
+    personalize();
+  }
+  const d = deck;
+  await more(d);
+  if (d === deck && !d.posts.length) {
+    Object.assign(d, {
+      label: 'Discover',
+      posts: featured.slice(),
+      generator: undefined,
+      sources: topics.Discover.map((actor) => ({ actor })),
+      error: null,
+    });
+    if (mode === 'feed') render();
+    fpv.rehang();
+    folio.refresh(d);
+    syncFeatured(d);
+    more(d);
+    toast('Simcluster is empty or offline. Showing Discover.');
+  }
+  preload(deck);
+}
+start().catch(fail);
+if (queryParams.has('archive')) enterRoom(0, () => openVolume(0));
+else if (queryParams.has('annex')) enterRoom(3, () => openVolume(3));
+else if (queryParams.has('walk')) {
+  const n = routes.indexOf(queryParams.get('walk'));
+  explore(undefined, undefined, n < 0 ? 1 : n);
+}

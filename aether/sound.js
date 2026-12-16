@@ -1,5 +1,5 @@
 // Studio's Speakeasy instruments provide the physical sounds. Its piano
-// worker renders a score in three parts, each anchored to one monument.
+// worker renders a score in four parts, each anchored to one monument.
 import { renderBand } from './studio/lib/band.js';
 import { icon } from './icons.js';
 
@@ -56,6 +56,30 @@ const score = [
     [18, 72],
     [19, 74],
   ],
+  [
+    [0, 38],
+    [0.4, 62],
+    [0.95, 65],
+    [1.1, 69],
+    [1.6, 77],
+    [3.6, 64],
+    [4.15, 72],
+    [6, 53],
+    [6.5, 69],
+    [7.3, 76],
+    [8, 43],
+    [9.12, 72],
+    [10.4, 74],
+    [11.62, 77],
+    [13.5, 65],
+    [14.4, 41],
+    [15, 60],
+    [16.2, 69],
+    [17.4, 72],
+    [18.2, 76],
+    [18.36, 81],
+    [19.45, 74],
+  ],
 ];
 let ctx,
   master,
@@ -69,8 +93,8 @@ export function listen(x, z, yaw) {
   pose = [x, z, yaw];
   if (!enabled) return;
   for (const { id, gain, pan } of parts) {
-    const dx = (id - 1) * 32 - x,
-      dz = -12 - z;
+    const dx = (id === 3 ? 0 : (id - 1) * 32) - x,
+      dz = (id === 3 ? -44 : -12) - z;
     const r = Math.max(1, Math.hypot(dx, dz));
     gain.gain.setTargetAtTime(0.62 / (1 + (r / 15) ** 3), ctx.currentTime, 0.22);
     pan.pan.setTargetAtTime(
@@ -92,9 +116,9 @@ function playScore() {
   });
   const rate = 44100,
     period = 24;
-  const order = [1, 0, 2].sort(
-    (a, b) => Math.abs((a - 1) * 32 - pose[0]) - Math.abs((b - 1) * 32 - pose[0]),
-  );
+  const distance = (id) =>
+    Math.hypot((id === 3 ? 0 : (id - 1) * 32) - pose[0], (id === 3 ? -44 : -12) - pose[1]);
+  const order = [1, 0, 2, 3].sort((a, b) => distance(a) - distance(b));
   let buffer, start;
   function next() {
     if (!order.length) {

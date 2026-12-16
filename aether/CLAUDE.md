@@ -5,7 +5,7 @@
      overwrite it. It is the instruction set for THIS surface. Repo-wide rules
      live in ../CLAUDE.md; the index of all surfaces is ../docs/SURFACES.md. -->
 
-A spatial Bluesky client. Read the feed on a paper scroll, search from the observatory and write posts on a monumental brass typewriter.
+A spatial Bluesky client. Walk through the hall to a manuscript archive, an observatory and an alchemical annex. Read Simcluster or For You, browse recent public posts from mutuals and write at the monumental brass typewriter.
 
 ## Facts
 
@@ -24,9 +24,9 @@ Machine-readable entry: [`deploy-registry.json`](../deploy-registry.json) → `s
 
 ## How it works
 
-Run `node aether/stage.mjs` from the repo root to stage the reader, art and fonts into the ignored `aether/dist/` directory. Staging copies the shared OAuth client, composer helpers from b/coin, feed modules from bsky and packages/atproto, Three.js from foam and Studio’s piano and effects engines. Change those modules at their sources. See README.md for local checks.
+Run `node aether/stage.mjs` from the repo root to stage the reader, art and fonts into the ignored `aether/dist/` directory. Staging copies the shared OAuth client, composer helpers from b/coin, feed modules from bsky and packages/atproto, Three.js from foam and Studio’s sky catalogue, piano and effects engines. Change those modules at their sources. See README.md for local checks.
 
-Bluesky reads use the public AppView. Writes use the shared AuthClient through auth.mino.mobi. No service passwords or custom auth routes are needed.
+Bluesky reads use the public AppView. For You uses the shared bsky.mino.mobi/api/feedgen relay with a method-specific service token. Writes use the shared AuthClient through auth.mino.mobi. No service passwords or custom auth routes are needed.
 
 ## Deploying
 

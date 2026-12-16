@@ -168,11 +168,11 @@ const target = { x: 0, y: 0, z: 0 },
 let width, height, s, ox, oy, grip;
 const points = [
   [
-    [554, 460, 'show', 'Read saved posts'],
+    [554, 460, 'archive', 'Open manuscript'],
     [1425, 593, 'feed', 'Great Hall'],
   ],
   [
-    [278, 662, 'saved', 'Archive'],
+    [278, 662, 'archive', 'Archive'],
     [782, 350, 'feed', 'Read feed'],
     [1013, 723, 'compose', 'Compose'],
     [1273, 406, 'search', 'Observatory'],
@@ -267,7 +267,7 @@ function render() {
   }
   document.querySelectorAll('.pin').forEach((el, i) => {
     const [x, y, act] = points[current][i];
-    const depth = !gl ? 1 : ['search', 'saved'].includes(act) ? 1.72 : 1;
+    const depth = !gl ? 1 : ['search', 'archive'].includes(act) ? 1.72 : 1;
     const screenX =
       x +
       lens *

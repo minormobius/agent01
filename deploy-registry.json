@@ -16,6 +16,9 @@
       "provides": null,
       "paths": [
         "aether/**",
+        "bsky/lib/feedgen.js",
+        "studio/cycle/astro.js",
+        "studio/cycle/stars.js",
         "bsky/lib/sources.js",
         "bsky/lib/tid.js",
         "packages/atproto/jetstream.js",
@@ -31,7 +34,7 @@
         "scripts/route-dns.mjs",
         ".github/workflows/deploy-aether.yml"
       ],
-      "note": "First-person Bluesky reader with connected 3D halls, interactive posts, Studio sound and shared feeds."
+      "note": "First-person Bluesky reader with a manuscript archive, a mutuals carousel, Studio skies and sound. Personalized feeds use the bsky.mino.mobi relay."
     },
     {
       "surface": "fable",

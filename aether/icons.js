@@ -1,4 +1,8 @@
 const paths = {
+  quote: 'M4 6h6v6l-4 6H3l3-6H4zM14 6h6v6l-4 6h-3l3-6h-2z',
+  flask: 'M8 3h8M10 3v6l-7 11q0 1 2 1h14q2 0 2-1L14 9V3M7 14q3-2 5 0t5 0M10 17h.4m3 1h.4',
+  play: 'm7 4 12 8-12 8z',
+  pause: 'M8 5v14M16 5v14',
   scroll:
     'M5 3h13a3 3 0 0 1 3 3v2h-4M5 3a3 3 0 0 0-3 3v2h4V5a2 2 0 0 0-1-2ZM6 8v8m11-8v10a3 3 0 0 0 3 3H6a3 3 0 0 1-3-3v-2h14M9 8h5M9 12h5',
   search: 'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5',

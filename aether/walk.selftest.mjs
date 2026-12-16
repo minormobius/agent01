@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { clear, centers, roomOf, routeTo } from './floor.js';
+import { clear, centers, roomOf, routeTo, stops } from './floor.js';
 
 for (const x of centers) {
   assert(!clear(x, -12), 'monument');
@@ -15,9 +15,9 @@ let tested = 0;
 // Exercise starts from both sides of all the lamps, plinths and columns,
 // including the area behind each monument and both pedestrian bridges.
 for (let x = -41; x <= 41; x += 0.5) {
-  for (let z = -19; z <= 5.8; z += 0.25) {
+  for (let z = -56; z <= 5.8; z += 0.25) {
     if (!clear(x, z)) continue;
-    for (const n of [0, 1, 2]) {
+    for (const n of [0, 1, 2, 3]) {
       let ax = x,
         az = z;
       for (const [bx, bz] of routeTo({ x, z }, n)) {
@@ -32,8 +32,8 @@ for (let x = -41; x <= 41; x += 0.5) {
         ax = bx;
         az = bz;
       }
-      assert.equal(roomOf(ax), n);
-      assert.equal(az, 0);
+      assert.equal(roomOf(ax, az), n);
+      assert.deepEqual([ax, az], stops[n]);
       tested++;
     }
   }

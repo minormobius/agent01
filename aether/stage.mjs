@@ -24,7 +24,15 @@ for (const file of [
 cpSync(join(root, '../packages/oauth-client/auth.js'), join(dest, 'packages/oauth-client/auth.js'));
 cpSync(join(root, '../b/coin/compose.js'), join(dest, 'coin/compose.js'));
 for (const file of [
+  'folio.js',
+  'folio.css',
+  'friends.js',
+  'lib/compose.js',
+  '../bsky/lib/feedgen.js',
   'walk.js',
+  'heavens.js',
+  '../studio/cycle/astro.js',
+  '../studio/cycle/stars.js',
   'floor.js',
   'gallery.js',
   'palace.js',

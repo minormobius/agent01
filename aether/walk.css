@@ -173,12 +173,12 @@
 .walking #prints {
   display: block;
 }
-#prints img {
+#prints .print {
   position: absolute;
   top: 0;
   left: 0;
-  width: 690px;
-  height: 455px;
+  width: 760px;
+  height: 600px;
   max-width: none;
   object-fit: cover;
   transform-origin: 0 0;
@@ -189,4 +189,38 @@
   #vista {
     transition: none;
   }
+}
+
+.print img {
+  position: absolute;
+  left: 24px;
+  top: 24px;
+  width: 712px;
+  height: 404px;
+  object-fit: cover;
+}
+.print .portrait {
+  top: 449px;
+  left: 39px;
+  width: 122px;
+  height: 122px;
+  border-radius: 50%;
+}
+
+.print-text {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  width: 710px;
+  height: 400px;
+  background: #f1dfb8 url(art/paper.webp) center/130% 137%;
+  color: #312317;
+  font: 600 43px/1.23 Garamond;
+  white-space: pre-line;
+  display: grid;
+  place-content: center;
+  overflow-wrap: anywhere;
+  text-align: center;
+  padding: 0 15px;
+  overflow: hidden;
 }

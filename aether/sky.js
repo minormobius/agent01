@@ -54,13 +54,15 @@ export async function timeline(sources) {
 }
 export const ref = ({ uri, cid }) => ({ uri, cid });
 export const scope = 'atproto repo:app.bsky.feed.post repo:app.bsky.feed.like repo:app.bsky.feed.repost';
-export async function publish(text, parent) {
+export async function publish(text, parent, quote) {
   const record = {
     $type: 'app.bsky.feed.post',
     text,
     createdAt: new Date().toISOString(),
     facets: linkFacets(text),
   };
-  if (parent) record.reply = { root: parent.record.reply?.root || ref(parent), parent: ref(parent) };
+  if (quote) record.embed = { $type: 'app.bsky.embed.record', record: ref(quote) };
+  else if (parent)
+    record.reply = { root: parent.record.reply?.root || ref(parent), parent: ref(parent) };
   return auth.pds.createRecord(record.$type, record);
 }

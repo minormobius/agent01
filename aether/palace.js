@@ -1,5 +1,6 @@
 // One world, in metres. The transverse gallery runs along x, monuments stand
 // north of it. Everything is built in place, including the rooms out of view.
+import { heavens } from './heavens.js';
 import { gallery } from './gallery.js';
 import * as T from './foam/vendor/three.module.min.js';
 import { centers, columns, lampX, lampZ } from './floor.js';
@@ -11,10 +12,8 @@ export async function palace(renderer) {
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(68, 1, 0.065, 195);
   const loader = new T.TextureLoader();
-  const [atlas, city, stone, keyboard, parchment] = await Promise.all(
-    ['marble', 'city', 'stone', 'keys', 'paper'].map((name) =>
-      loader.loadAsync('art/' + name + '.webp'),
-    ),
+  const [atlas, keyboard, parchment] = await Promise.all(
+    ['marble', 'keys', 'paper'].map((name) => loader.loadAsync('art/' + name + '.webp')),
   );
   function slice(image, x, y, w, h, u = 1, v = 1) {
     const c = document.createElement('canvas');
@@ -208,22 +207,7 @@ export async function palace(renderer) {
     }
     cyl(sun, x, 0.021, z, r * 0.43, 0.025);
   }
-  const skyDay = slice(city, 0, 1, 1672, 467, 3, 1),
-    skyNight = slice(city, 0, 473, 1672, 467, 3, 1);
-  const skyMat = new T.ShaderMaterial({
-    side: T.BackSide,
-    depthWrite: false,
-    uniforms: { day: { value: skyDay }, night: { value: skyNight }, blend: { value: 0 } },
-    vertexShader: `varying vec2 tex;void main(){tex=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-    fragmentShader: `uniform sampler2D day,night;uniform float blend;varying vec2 tex;
-    void main(){vec2 t=vec2(tex.x*3.,clamp(tex.y,.001,.999));
-    gl_FragColor=mix(texture2D(day,t)*1.28,texture2D(night,t),blend);
-    #include <colorspace_fragment>
-    }`,
-  });
-  const sky = new T.Mesh(new T.CylinderGeometry(92, 92, 162, 96, 1, false), skyMat);
-  sky.renderOrder = 5;
-  scene.add(sky);
+  const sky = heavens(scene);
   const hem = new T.HemisphereLight(0xffeac4, 0x987455, 1.48),
     key = new T.DirectionalLight(0xffe7a0, 2.05);
   key.position.set(-28, 23, 9);
@@ -234,7 +218,7 @@ export async function palace(renderer) {
   const flicker = new T.PointLight(0xffc168, 24, 15, 1.7);
   scene.add(flicker);
   scene.fog = new T.FogExp2(0x999276, 0.018);
-  const back = art(slice(stone, 377, 0, 921, 845));
+
   for (const x of centers) {
     box(slab, x, -0.51, -7, 20, 1, 28);
     medallion(x, 0, 3.05);
@@ -253,7 +237,7 @@ export async function palace(renderer) {
       lamp(x + i * lampX, 0, lampZ);
     }
     rail(x, 6.6, 20);
-    rail(x, -20, 20);
+    if (x !== 0) rail(x, -20, 20);
     // Spring the clerestory directly from the arches. Its frieze also
     // carries the ribs above the open observatory.
     for (const i of [-1, 1]) {
@@ -272,7 +256,7 @@ export async function palace(renderer) {
         box(relief, x + i * 10, 14.73, z, 1.34, 0.64, 1.39);
       }
     }
-    for (const z of [-12, -4, 4]) {
+    for (const z of x === 32 ? [-12] : [-12, -4, 4]) {
       box(basalt, x, 18.76, z, 20.2, 0.85, 1.4);
       box(relief, x, 18.25, z, 20, 0.27, 1.48);
     }
@@ -287,7 +271,7 @@ export async function palace(renderer) {
         }
       }
     }
-    box(basalt, x, 18.62, -2, 20, 0.27, 0.22);
+    if (x !== 32) box(basalt, x, 18.62, -2, 20, 0.27, 0.22);
     panel(shadow, x, 0.013, -12, 20, 17, -half);
     for (let j = 0; j < 3; j++) {
       const r = 5.1 - j * 0.29;
@@ -296,10 +280,6 @@ export async function palace(renderer) {
     }
     for (const i of [-1, 1]) lamp(x + i * 4.1, 0.8, -8.94);
   }
-  box(basalt, 0, 8.1, -20.97, 20, 16.2, 0.65);
-  panel(back, 0, 8.26, -20.61, 19.95, 16.45);
-  for (const x of [-9.12, 9.12]) box(relief, x, 8.13, -20.19, 1.86, 16.24, 0.86);
-  box(relief, 0, 14.48, -20.09, 20, 1.4, 0.91);
   // Two open-air causeways. Identical geometry, different light as the
   // player crosses from the gilded east side into the blue observatory.
 
@@ -551,7 +531,7 @@ export async function palace(renderer) {
       cyl(gilt, 1.31, 1.12, 0, 0.18, 3.6);
     });
   });
-  for (const x of centers) {
+  for (const x of [-32, 0]) {
     const group = new T.Group();
     group.position.set(x, 13.9, -2);
     scene.add(group);
@@ -570,6 +550,178 @@ export async function palace(renderer) {
     cyl(gilt, x, 17.1, -2, 0.04, 3.1);
     moving.push(group);
   }
+  // A second, much deeper arcade behind the typewriter. Each bay can
+  // actually be crossed and is open to the surrounding terraces.
+  section++;
+  const annLabel = sign('ALCHEMICAL ANNEX');
+  box(slab, 0, -0.53, -27, 9.65, 1.03, 13);
+  for (const side of [-1, 1]) {
+    rail(4.79 * side, -27, 12, half);
+    box(gilt, side * 2.63, 0.012, -27, 0.076, 0.024, 13);
+    rail(7.43 * side, -20, 4.85);
+    for (const z of [-26, -32]) {
+      pillar(side * 4.95, z);
+      arch(side * 4.95, z + 3, 3, half);
+      lamp(side * 4.1, 0, z + 2);
+    }
+    cyl(gilt, side * 2.14, 9.5, -20, 0.032, 9.5);
+  }
+  for (const z of [-26, -32]) arch(0, z, 4.95);
+  box(ebony, 0, 4.65, -20, 6.23, 1.01, 0.23);
+  panel(annLabel, 0, 4.65, -19.875, 6.15, 0.91);
+  panel(hallLabel, 0, 4.65, -20.125, 6.15, 0.91, 0, pi);
+  // A constellation of towers, lanterns and viaducts. Keep the skyline
+  // fixed in world space so that the nearer roofs have stronger parallax.
+  section++;
+  const windowLight = new T.MeshBasicMaterial({ color: 0xffedbc });
+  const towerRoof = new T.ConeGeometry(1, 1, 8);
+  for (let i = 0; i < 42; i++) {
+    const a = i * 2.39996,
+      r = 54 + random() * 26;
+    const x = Math.cos(a) * r,
+      z = Math.sin(a) * r - 14;
+    if (Math.abs(x) < 18 && z < -28) continue;
+    const h = random() * 30 - 10,
+      w = 1.85 + random() * 3.9;
+    local(x, 0, z, 0, a, 0, () => {
+      box(basalt, 0, h - 31, 0, w * 2, 62, w * 2);
+      for (const y of [h - 13, h - 1.4, h]) {
+        box(marble, 0, y, 0, w * 2.25, 0.7, w * 2.25);
+        box(relief, 0, y + 0.45, 0, w * 2.1, 0.27, w * 2.1);
+      }
+      for (const j of [-1, 1]) {
+        box(marble, j * w, h - 10, w, 1, 20, 1);
+        box(marble, -w, h - 10, j * w, 1, 20, 1);
+        box(windowLight, j * w * 0.45, h - 6, w + 0.04, 0.22, 3.7, 0.08);
+        box(windowLight, -w - 0.04, h - 6, j * w * 0.45, 0.08, 3.7, 0.22);
+        cyl(marble, j * w * 0.73, h + 3.3, w * 0.7, 0.34, 6);
+        cyl(marble, j * w * 0.73, h + 3.3, -w * 0.7, 0.34, 6);
+      }
+      box(marble, 0, h + 6.3, 0, w * 1.98, 0.5, w * 1.98);
+      put(towerRoof, bronze, 0, h + 8.77, 0, w * 1.32, 4.6, w * 1.32);
+      cyl(gilt, 0, h + 11, 0, 0.105, 3);
+      sphere(shine, 0, h + 12.5, 0, 0.27);
+    });
+  }
+  for (const [z, y] of [
+    [25, 4],
+    [-61, -8],
+  ]) {
+    local(0, y - 14, z, 0, 0, 0, () => {
+      box(basalt, 0, 14.66, 0, 106, 1.7, 6);
+      box(marble, 0, 15.55, 0, 107, 0.36, 6.55);
+      for (let i = -5; i <= 5; i++) {
+        box(marble, i * 10, 0, 0, 2.6, 28, 5);
+        arch(i * 10 + 5, 0, 5);
+        cyl(gilt, i * 10, 17, 0, 0.16, 3);
+        sphere(shine, i * 10, 18.5, 0, 0.41);
+      }
+    });
+  }
+  // The Annex. A still surrounded by a ring of open arches, suspended
+  // retorts, and a moving carousel of real post panels.
+  section++;
+  const fire = new T.MeshPhongMaterial({
+    color: 0x59fff1,
+    emissive: 0x0ab9b2,
+    specular: 0xd1fffe,
+    shininess: 28,
+  });
+  const elixir = new T.MeshPhongMaterial({ color: 0xffb765, emissive: 0xb34b20, shininess: 22 });
+  const halo = new T.SpriteMaterial({
+    map: gradient,
+    color: 0x3df8e8,
+    blending: T.AdditiveBlending,
+    transparent: true,
+    opacity: 0.73,
+    depthWrite: false,
+  });
+  local(0, 0, -44, 0, 0, 0, () => {
+    cyl(slab, 0, -0.54, 0, 13.65, 1.06);
+    for (const r of [5.1, 5.35, 9.4, 10, 11.3]) ring(gilt, 0, 0.03, 0, r, -half);
+    for (let i = 0; i < 12; i++) {
+      const a = (i * tau) / 12,
+        b = a + pi / 12;
+      const x = 13 * Math.sin(b),
+        z = 13 * Math.cos(b);
+      pillar(x, z);
+      arch(12.56 * Math.sin(a), 12.56 * Math.cos(a), 3.37, a);
+      local(0, 0, 0, 0, a, 0, () => {
+        if (i !== 0) rail(0, 12.6, 6.7);
+        box(relief, 0, 14.52, 12.54, 6.91, 0.78, 1.12);
+        box(gilt, 0, 15, 12.54, 7.02, 0.2, 1.36);
+        box(gilt, 0, 0.032, 7.35, 0.064, 0.032, 3.69);
+        cyl(gilt, 0, 11.21, 10, 0.037, 6.5);
+        sphere(bronze, 0, 8.23, 10, 0.7);
+        sphere(i % 2 ? fire : elixir, 0, 7.84, 10, 0.56);
+        cyl(gilt, 0, 7.4, 10, 0.14, 0.61);
+        if (i !== 0) {
+          const c = i % 2 ? elixir : fire;
+          cyl(iron, 0, 0.62, 10.65, 0.91, 1.27);
+          cyl(gilt, 0, 1.32, 10.65, 1, 0.15);
+          sphere(c, 0, 2.14, 10.65, 0.78);
+          cyl(gilt, 0, 3.22, 10.65, 0.33, 1.08);
+          ring(gilt, 0, 2.15, 10.65, 0.89, 0, half);
+          put(curved, bronze, 0.71, 3.72, 10.65, 0.71, 0.87, 1.66);
+          cyl(bronze, 1.43, 2.31, 10.65, 0.085, 2.9);
+        }
+      });
+    }
+    for (const [y, h, r, m] of [
+      [0.21, 0.44, 4.03, basalt],
+      [0.49, 0.15, 3.85, rim],
+      [0.75, 0.39, 3.44, bronze],
+      [1.02, 0.23, 3.6, relief],
+      [1.26, 0.27, 3.17, iron],
+      [1.42, 0.09, 2.95, fire],
+    ])
+      cyl(m, 0, y, 0, r, h);
+    for (let i = 0; i < 28; i++) {
+      const a = (tau * i) / 28;
+      cyl(gilt, Math.sin(a) * 3.08, 1.63, Math.cos(a) * 3.08, 0.11, 0.84);
+      sphere(shine, Math.sin(a) * 3.08, 2.1, Math.cos(a) * 3.08, 0.144);
+    }
+    for (let i = 0; i < 4; i++)
+      ring(i === 2 ? fire : rim, 0, 4.37, 0, 1.34 + i * 0.31, i * 0.62, 0.53 * i);
+    sphere(fire, 0, 4.37, 0, 1.06);
+    const radiance = new T.Sprite(halo);
+    radiance.position.set(0, 4.37, -44);
+    radiance.scale.setScalar(10);
+    scene.add(radiance);
+    cyl(fire, 0, 3, 0, 0.074, 3.2);
+    for (let i = 0; i < 8; i++) exhibit.frame(0, 0, 0, true);
+  });
+  const vapor = new T.BufferGeometry(),
+    drops = new Float32Array(720 * 3);
+  vapor.setAttribute('position', new T.BufferAttribute(drops, 3));
+  const sparks = new T.Points(
+    vapor,
+    new T.PointsMaterial({
+      size: 0.14,
+      color: 0x70fff1,
+      map: gradient,
+      transparent: true,
+      depthWrite: false,
+      blending: T.AdditiveBlending,
+    }),
+  );
+  sparks.position.z = -44;
+  sparks.frustumCulled = false;
+  scene.add(sparks);
+  function alchemy(t) {
+    sparks.visible = camera.position.z < -18;
+    if (!sparks.visible) return;
+    for (let i = 0; i < drops.length; i += 3) {
+      const h = (i * 0.387 + t * 1.19) % 12,
+        a = i * 0.2 + h * 0.94 + t * 0.37,
+        r = 1.7 + 0.14 * h + Math.cos(i * 21);
+      drops[i] = Math.sin(a) * r;
+      drops[i + 1] = 1.54 + h;
+      drops[i + 2] = Math.cos(a) * r;
+    }
+    vapor.attributes.position.needsUpdate = true;
+  }
+
   for (const { g, m, list } of batches.values()) {
     const mesh = new T.InstancedMesh(g, m, list.length);
     list.forEach((matrix, i) => mesh.setMatrixAt(i, matrix));
@@ -633,10 +785,9 @@ export async function palace(renderer) {
     pick: exhibit.pick,
     draw(player, bob, t) {
       const x = player.x;
-      const n = T.MathUtils.smoothstep(x, 8, 25);
+      const n = Math.max(T.MathUtils.smoothstep(x, 8, 25), T.MathUtils.smoothstep(-player.z, 16, 35));
       beamMat.opacity = 0.24 - 0.14 * n;
-      sky.position.set(x, 0, player.z);
-      skyMat.uniforms.blend.value = n;
+      sky(player, t, n);
       scene.fog.color.lerpColors(dayFog, nightFog, n);
       scene.fog.density = 0.017 + 0.004 * (1 - n);
       hem.color.lerpColors(sunny, moon, n);
@@ -649,6 +800,8 @@ export async function palace(renderer) {
       dust.position.set(0.5 * Math.cos(t * 0.11), 0.64 * Math.sin(t * 0.21), 0.4 * Math.sin(t * 0.17));
       camera.position.set(x, 1.86 + bob, player.z);
       camera.rotation.set(player.pitch, -player.yaw, 0, 'YXZ');
+      alchemy(t);
+      exhibit.orbit(t);
       renderer.render(scene, camera);
       exhibit.project();
     },

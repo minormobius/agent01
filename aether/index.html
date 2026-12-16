@@ -10,6 +10,7 @@
     <link rel="preload" as="image" href="art/paper.webp" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="walk.css" />
+    <link rel="stylesheet" href="folio.css" />
   </head>
   <body>
     <main id="world" aria-label="Explore the hall">
@@ -29,6 +30,8 @@
       <button id="brand" data-action="home"><img src="art/sigil.svg" alt="" />Aether</button>
       <nav aria-label="Bluesky">
         <button data-action="feed"><i data-i="scroll"></i>Feed</button>
+        <button data-action="archive"><i data-i="book"></i>Archive</button>
+        <button data-action="annex"><i data-i="flask"></i>Annex</button>
         <button data-action="search"><i data-i="search"></i>Search</button>
         <button data-action="saved"><i data-i="bookmark"></i>Saved</button>
         <button data-action="compose"><i data-i="quill"></i>Compose</button>
@@ -81,6 +84,7 @@
       <button aria-label="Close" data-action="close" class="close"><i data-i="x"></i></button>
       <div id="inside"></div>
     </dialog>
+    <dialog id="folio" aria-label="Immersive reader"></dialog>
     <div id="toast" role="status"></div>
     <script type="module" src="app.js"></script>
   </body>

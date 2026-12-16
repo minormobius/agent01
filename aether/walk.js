@@ -4,8 +4,8 @@ import { WebGLRenderer } from './foam/vendor/three.module.min.js';
 import { palace } from './palace.js';
 import { listen, chime } from './sound.js';
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-import { roomOf, centers, clear, routeTo } from './floor.js';
-const actions = ['saved', 'feed', 'search'];
+import { roomOf, centers, clear, routeTo, stops, ANNEX } from './floor.js';
+const actions = ['archive', 'feed', 'search', 'annex'];
 const shortest = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const $ = (s) => document.querySelector(s);
@@ -34,6 +34,9 @@ let targetYaw = 0,
   frames = 0,
   benchmark = 0;
 const held = new Set();
+export function rehang() {
+  if (world && run) world.hang(cb.gallery(), cb.visions?.());
+}
 export function walking() {
   return Boolean(run);
 }
@@ -106,13 +109,13 @@ export async function walk(room, callbacks, destination, then) {
       then?.();
       return;
     }
-    p = { x: centers[room], z: 1.35, yaw: 0, pitch: 0.25 };
+    p = { x: stops[room][0], z: room === ANNEX ? -36 : 1.35, yaw: 0, pitch: 0.25 };
     if (resume?.room === room) Object.assign(p, resume);
     targetYaw = p.yaw;
     targetPitch = p.pitch;
     lastRoom = room;
     point.hidden = true;
-    world.hang(cb.gallery());
+    world.hang(cb.gallery(), cb.visions?.());
     resize();
     world.draw(p, 0, clock);
     document.body.classList.add('walking');
@@ -173,7 +176,7 @@ eye.onpointermove = (e) => {
   if (look?.id !== e.pointerId) return;
   look.distance += Math.hypot(e.clientX - look.x, e.clientY - look.y);
   targetYaw -= ((e.clientX - look.x) * 2.6) / Math.min(innerWidth, 900);
-  targetPitch = clamp(targetPitch + ((e.clientY - look.y) * 2) / innerHeight, -1.1, 1.3);
+  targetPitch = clamp(targetPitch + ((e.clientY - look.y) * 2) / innerHeight, -1.28, 1.565);
   look.x = e.clientX;
   look.y = e.clientY;
 };
@@ -239,6 +242,8 @@ function steer(dt) {
     targetPitch = finish && len < 6 ? 0.25 : 0.035;
     if (len < 0.065) {
       if (!finish) {
+        p.x = x;
+        p.z = z;
         goal.route.shift();
         return;
       }
@@ -260,7 +265,7 @@ function steer(dt) {
   }
   const key = (k) => +held.has(k);
   targetYaw += (key('ArrowRight') - key('ArrowLeft')) * dt * 1.95;
-  targetPitch = clamp(targetPitch + (key('KeyE') - key('KeyQ')) * dt * 1.1, -1.1, 1.3);
+  targetPitch = clamp(targetPitch + (key('KeyE') - key('KeyQ')) * dt * 1.1, -1.28, 1.565);
   const f = clamp(key('KeyW') + key('ArrowUp') - key('KeyS') - key('ArrowDown') + axisY, -1, 1);
   const r = key('KeyD') - key('KeyA') + axisX;
   const speed = key('ShiftLeft') || key('ShiftRight') ? 9.2 : 5.15;
@@ -269,9 +274,9 @@ function steer(dt) {
   move(f * sin + r * cos, r * sin - f * cos, (speed * dt) / Math.max(1, Math.hypot(f, r)));
 }
 function interaction() {
-  const room = roomOf(p.x),
-    cx = centers[room];
-  if (!goal && Math.abs(p.x - cx) > 7) {
+  const room = roomOf(p.x, p.z),
+    cx = centers[room] ?? 0;
+  if (!goal && (room === ANNEX || Math.abs(p.x - cx) > 7)) {
     const post = world.pick(innerWidth / 2, innerHeight / 2);
     if (post) {
       point.hidden = false;
@@ -282,19 +287,23 @@ function interaction() {
       return;
     }
   }
-  const canSee = !goal && p.z > -7.6 && Math.abs(p.x - cx) < 9;
-  const xy = canSee && world.project(cx, room === 1 ? 3.22 : 4.5, -8.34);
+  const canSee = !goal && (room === ANNEX || (p.z > -7.6 && Math.abs(p.x - cx) < 9));
+  const xy =
+    canSee &&
+    world.project(cx, room === ANNEX ? 2.4 : room === 1 ? 3.22 : 4.5, room === ANNEX ? -44 : -8.34);
   point.hidden = !xy || xy[0] < 60 || xy[0] > innerWidth - 60 || xy[1] < 92 || xy[1] > innerHeight - 110;
   if (!point.hidden) {
     point.style.left = xy[0] + 'px';
     point.style.top = xy[1] + 'px';
     point.dataset.action = room === 1 ? 'compose' : actions[room];
-    point.querySelector('span').textContent = ['Saved posts', 'Compose', 'Search'][room];
+    point.querySelector('span').textContent = ['Open manuscript', 'Compose', 'Search', 'Begin visions'][
+      room
+    ];
   }
 }
 function frame(now) {
   if (!run) return;
-  const paused = document.querySelector('dialog[open]') || document.hidden;
+  const paused = document.querySelector('#popup[open], #folio.manuscript[open]') || document.hidden;
   const dt = paused ? 0 : clamp((now - lastDraw) / 1000, 0, goal ? 0.44 : 0.16);
   lastDraw = now;
   if (paused) {
@@ -303,12 +312,13 @@ function frame(now) {
     return;
   }
   const was = travel;
-  steer(dt);
+  if (document.querySelector('#folio.visions[open]')) release();
+  else steer(dt);
   if (!run) return;
   const k = 1 - Math.exp(-dt * (goal ? 5 : 16));
   p.yaw += shortest(targetYaw - p.yaw) * k;
   p.pitch += (targetPitch - p.pitch) * k;
-  const room = roomOf(p.x);
+  const room = roomOf(p.x, p.z);
   if (room !== lastRoom) {
     lastRoom = room;
     cb.room(room);
