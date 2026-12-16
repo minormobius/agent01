@@ -1,222 +1,150 @@
 {
- "run": "lifetimes-he3-2",
- "why": "Sections 3–5 rerun (provenance he3rerun), second attempt: the 96 zero-age 4D main sequences of lifetimes-1 and gravity-1 (12 G × 8 s, ladder, ff 1) on eps4.json rebuilt after Astra’s A9 audit (error-controlled burns, 60 T points a decade) with mainseq’s first-star bracket at the table top; supersedes lifetimes-he3-1 (the flawed integrator). They feed lifetimes4, gravity4 and the new Sun analogues.",
+ "run": "evolve4-32",
+ "why": "Section 3–5 rerun (provenance he3rerun), Ledoux column: the 64 aged ladder stars on the A9-corrected network with helium-3's capture — the 32 G 1e-17 ladder masses as before and every Sun analogue at its new mass (he3rule1: our Sun's 10.42 Gyr), three of them new (G 1e-11 s 1.7 and 1.75, G 1e-14 s 1.7). Decides the s 1.6–1.65 edge: do ageing cores climb past helium where zero-age ones no longer do?",
  "minutes": 330,
  "groups": [
   {
-   "name": "ms-he3b-00",
+   "name": "ev32-00",
    "cmds": [
-    "node four/atom/tools/mainseq.mjs net 1e-11 1.5152 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-16 1.5152 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 2.05e-17 1.5152 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-19 1.5152 ladder 1"
+    "node four/atom/tools/evolve.mjs four 1e-11 1.5152 0.4283384417 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-11 1.65 0.2503975633 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-11 1.8 0.228182791 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-14 1.5152 0.4846004736 grav=1 ledoux=0.02 tag=he3"
    ]
   },
   {
-   "name": "ms-he3b-01",
+   "name": "ev32-01",
    "cmds": [
-    "node four/atom/tools/mainseq.mjs net 1e-11 1.55 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-16 1.55 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 2.05e-17 1.55 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-19 1.55 ladder 1"
+    "node four/atom/tools/evolve.mjs four 1e-14 1.8 0.4397127986 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-14 1.85 0.4391256872 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 0.25 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 0.5 grav=1 ledoux=0.02 tag=he3"
    ]
   },
   {
-   "name": "ms-he3b-02",
+   "name": "ev32-02",
    "cmds": [
-    "node four/atom/tools/mainseq.mjs net 1e-11 1.6 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-16 1.6 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 2.05e-17 1.6 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-19 1.6 ladder 1"
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1.25 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1.6 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 2 grav=1 ledoux=0.02 tag=he3"
    ]
   },
   {
-   "name": "ms-he3b-03",
+   "name": "ev32-03",
    "cmds": [
-    "node four/atom/tools/mainseq.mjs net 1e-11 1.65 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-16 1.65 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 2.05e-17 1.65 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-19 1.65 ladder 1"
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 2.5 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.55 1.25 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.55 1.6 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.55 2 grav=1 ledoux=0.02 tag=he3"
    ]
   },
   {
-   "name": "ms-he3b-04",
+   "name": "ev32-04",
    "cmds": [
-    "node four/atom/tools/mainseq.mjs net 1e-11 1.7 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-16 1.7 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 2.05e-17 1.7 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-19 1.7 ladder 1"
+    "node four/atom/tools/evolve.mjs four 1e-17 1.55 2.5 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.55 4 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.6 1.25 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.6 1.6 grav=1 ledoux=0.02 tag=he3"
    ]
   },
   {
-   "name": "ms-he3b-05",
+   "name": "ev32-05",
    "cmds": [
-    "node four/atom/tools/mainseq.mjs net 1e-11 1.75 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-16 1.75 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 2.05e-17 1.75 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-19 1.75 ladder 1"
+    "node four/atom/tools/evolve.mjs four 1e-17 1.6 2 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.6 2.5 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.6 4 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.65 0.9290164677 grav=1 ledoux=0.02 tag=he3"
    ]
   },
   {
-   "name": "ms-he3b-06",
+   "name": "ev32-06",
    "cmds": [
-    "node four/atom/tools/mainseq.mjs net 1e-11 1.8 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-16 1.8 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 2.05e-17 1.8 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-19 1.8 ladder 1"
+    "node four/atom/tools/evolve.mjs four 1e-17 1.65 1.25 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.65 1.6 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.65 2 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.65 2.5 grav=1 ledoux=0.02 tag=he3"
    ]
   },
   {
-   "name": "ms-he3b-07",
+   "name": "ev32-07",
    "cmds": [
-    "node four/atom/tools/mainseq.mjs net 1e-11 1.85 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-16 1.85 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 2.05e-17 1.85 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-19 1.85 ladder 1"
+    "node four/atom/tools/evolve.mjs four 1e-17 1.65 4 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.7 0.9499542454 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.7 1.25 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.7 1.6 grav=1 ledoux=0.02 tag=he3"
    ]
   },
   {
-   "name": "ms-he3b-08",
+   "name": "ev32-08",
    "cmds": [
-    "node four/atom/tools/mainseq.mjs net 1e-14 1.5152 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 4e-17 1.5152 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-17 1.5152 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-20 1.5152 ladder 1"
+    "node four/atom/tools/evolve.mjs four 1e-17 1.7 2 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.7 2.5 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.7 4 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.8 0.954547516 grav=1 ledoux=0.02 tag=he3"
    ]
   },
   {
-   "name": "ms-he3b-09",
+   "name": "ev32-09",
    "cmds": [
-    "node four/atom/tools/mainseq.mjs net 1e-14 1.55 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 4e-17 1.55 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-17 1.55 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-20 1.55 ladder 1"
+    "node four/atom/tools/evolve.mjs four 1e-17 1.8 1.25 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.8 1.6 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.8 2 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.8 2.5 grav=1 ledoux=0.02 tag=he3"
    ]
   },
   {
-   "name": "ms-he3b-10",
+   "name": "ev32-10",
    "cmds": [
-    "node four/atom/tools/mainseq.mjs net 1e-14 1.6 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 4e-17 1.6 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-17 1.6 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-20 1.6 ladder 1"
+    "node four/atom/tools/evolve.mjs four 1e-17 1.8 4 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.85 0.9559353571 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-20 1.5152 1.739381081 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-20 1.6 2.350743645 grav=1 ledoux=0.02 tag=he3"
    ]
   },
   {
-   "name": "ms-he3b-11",
+   "name": "ev32-11",
    "cmds": [
-    "node four/atom/tools/mainseq.mjs net 1e-14 1.65 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 4e-17 1.65 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-17 1.65 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-20 1.65 ladder 1"
+    "node four/atom/tools/evolve.mjs four 1e-20 1.65 2.477578371 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-20 1.7 2.522884491 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-20 1.75 2.534221096 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-20 1.8 2.543952316 grav=1 ledoux=0.02 tag=he3"
    ]
   },
   {
-   "name": "ms-he3b-12",
+   "name": "ev32-12",
    "cmds": [
-    "node four/atom/tools/mainseq.mjs net 1e-14 1.7 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 4e-17 1.7 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-17 1.7 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-20 1.7 ladder 1"
+    "node four/atom/tools/evolve.mjs four 1e-20 1.85 2.548839276 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-11 1.55 0.3319343702 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-11 1.6 0.2763468589 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-11 1.85 0.2253234766 grav=1 ledoux=0.02 tag=he3"
    ]
   },
   {
-   "name": "ms-he3b-13",
+   "name": "ev32-13",
    "cmds": [
-    "node four/atom/tools/mainseq.mjs net 1e-14 1.75 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 4e-17 1.75 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-17 1.75 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-20 1.75 ladder 1"
+    "node four/atom/tools/evolve.mjs four 1e-14 1.55 0.4776000014 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-14 1.6 0.4602768703 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-14 1.65 0.4476061212 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-14 1.75 0.4405288756 grav=1 ledoux=0.02 tag=he3"
    ]
   },
   {
-   "name": "ms-he3b-14",
+   "name": "ev32-14",
    "cmds": [
-    "node four/atom/tools/mainseq.mjs net 1e-14 1.8 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 4e-17 1.8 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-17 1.8 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-20 1.8 ladder 1"
+    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 0.7767784799 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.55 0.9533084994 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.6 0.9188143613 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-17 1.75 0.952131285 grav=1 ledoux=0.02 tag=he3"
    ]
   },
   {
-   "name": "ms-he3b-15",
+   "name": "ev32-15",
    "cmds": [
-    "node four/atom/tools/mainseq.mjs net 1e-14 1.85 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 4e-17 1.85 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-17 1.85 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-20 1.85 ladder 1"
-   ]
-  },
-  {
-   "name": "ms-he3b-16",
-   "cmds": [
-    "node four/atom/tools/mainseq.mjs net 1e-15 1.5152 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 3.17e-17 1.5152 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-18 1.5152 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-23 1.5152 ladder 1"
-   ]
-  },
-  {
-   "name": "ms-he3b-17",
-   "cmds": [
-    "node four/atom/tools/mainseq.mjs net 1e-15 1.55 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 3.17e-17 1.55 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-18 1.55 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-23 1.55 ladder 1"
-   ]
-  },
-  {
-   "name": "ms-he3b-18",
-   "cmds": [
-    "node four/atom/tools/mainseq.mjs net 1e-15 1.6 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 3.17e-17 1.6 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-18 1.6 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-23 1.6 ladder 1"
-   ]
-  },
-  {
-   "name": "ms-he3b-19",
-   "cmds": [
-    "node four/atom/tools/mainseq.mjs net 1e-15 1.65 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 3.17e-17 1.65 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-18 1.65 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-23 1.65 ladder 1"
-   ]
-  },
-  {
-   "name": "ms-he3b-20",
-   "cmds": [
-    "node four/atom/tools/mainseq.mjs net 1e-15 1.7 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 3.17e-17 1.7 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-18 1.7 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-23 1.7 ladder 1"
-   ]
-  },
-  {
-   "name": "ms-he3b-21",
-   "cmds": [
-    "node four/atom/tools/mainseq.mjs net 1e-15 1.75 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 3.17e-17 1.75 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-18 1.75 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-23 1.75 ladder 1"
-   ]
-  },
-  {
-   "name": "ms-he3b-22",
-   "cmds": [
-    "node four/atom/tools/mainseq.mjs net 1e-15 1.8 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 3.17e-17 1.8 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-18 1.8 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-23 1.8 ladder 1"
-   ]
-  },
-  {
-   "name": "ms-he3b-23",
-   "cmds": [
-    "node four/atom/tools/mainseq.mjs net 1e-15 1.85 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 3.17e-17 1.85 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-18 1.85 ladder 1",
-    "node four/atom/tools/mainseq.mjs net 1e-23 1.85 ladder 1"
+    "node four/atom/tools/evolve.mjs four 1e-20 1.55 2.33120239 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-11 1.7 0.2386068717 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-11 1.75 0.2321507646 grav=1 ledoux=0.02 tag=he3",
+    "node four/atom/tools/evolve.mjs four 1e-14 1.7 0.4426358142 grav=1 ledoux=0.02 tag=he3"
    ]
   }
  ]
