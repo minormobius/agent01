@@ -1150,6 +1150,20 @@ for games, and this is a modelling programme with publications to come. The game
   within 50% (was 30%): on the stalled file the s 1.6 analogue (0.4603, 37% below the 0.63 row) starts in ~6 min, the same
   zero-age star as on the refilled file; with 30% it fell to firstStar and found nothing in 15 min. The paper build stops at `a4lateXc` until the
   aged data are regenerated (ages4 etc. still hold the f02 tracks at the old analogue masses).
+  **evolve4-32 superseded; the steady-state cut (2026-12-16).** Two legs on tag he3: 14 ended, 23 never settled
+  ("settling failed … (stalled)": Tc flip-flopping 7.0↔7.2 MK with a swing growing as the settling step doubled), 8 stopped
+  on the energy books (burnt/structure 0.58–0.71 in every layer of a radiative star; 1.2 in a convective one), 3 found no
+  solution. One cause: helium-3 lives 27–391 yr in a core since its capture, and shell4's energy law put only species
+  living under **1 yr** in steady state, so it held helium-3 at whatever it had while each step's burn took it to
+  equilibrium (on a checkpoint: law with helium-3 steady = a 10⁵-yr burn to three figures). Not the span burn, not Ledoux
+  (both rejected by test). **Fix:** `shell4(s, mass, { fastYr })` (default 1, committed tracks unchanged; `setFast(yr)`;
+  a stirred zone's mixed abundances take it too, zoneModel's Zb) and `evolve.mjs … fast=1e4`. A wide cut can't start from
+  fresh gas (helium-3 at equilibrium at once: the shell laws burn 2–2.5× the first star's light, the zero-age solve fails),
+  so the zero-age star is solved at 1 yr and the settling widens the cut to its own step (a tenth of it still flip-flopped);
+  a resumed run takes fastYr at once. Sandbox: all four failure kinds run on, books within 0.1% (G 1e-11 s 1.6, G 1e-14
+  s 1.65 to 17 Gyr, G 1e-17 s 1.8 1.6 M_Ch to Xc 0.14, G 1e-20 s 1.75 2.53); G 1e-17 s 1.6 2 M_Ch, which ran on he3, within
+  0.14% at fixed Xc. **evolve4-33** reruns all 64 from zero age, `tag=he3f` (files `-eg-ld0.02-the3f`), queued by
+  `final-ladder.mjs … tag=he3f noours extra=fast=1e4`; the 14 ended he3 tracks are the comparison set.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,
