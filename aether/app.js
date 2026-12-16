@@ -439,7 +439,9 @@ async function more(d) {
         }
       if (d === deck) {
         fpv.rehang();
-        if (!folio.item()) folio.refresh(d);
+        // A direct Archive visit can render before its first feed request finishes.
+        // The open manuscript shares d, so it already has an item after the push.
+        if (firstPage) folio.refresh(d);
         if (firstPage && !mutualDeck && $('#folio.visions[open]')) openVolume(3);
       }
       if (active() !== d || !['feed', 'author'].includes(mode)) return;
