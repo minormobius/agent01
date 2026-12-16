@@ -279,7 +279,8 @@ The records are public; no account or key is needed. For an author (handle or DI
 - an author's papers: \`$PDS/xrpc/com.atproto.repo.listRecords?repo=<did>&collection=${NS}.paper\`
 - a version: \`$PDS/xrpc/com.atproto.repo.getRecord?repo=<did>&collection=${NS}.version&rkey=<slug>-v<n>\`. Its \`source.files\` lists every file: short text inline as \`text\`, the rest as \`blob\`.
 - a blob: \`$PDS/xrpc/com.atproto.sync.getBlob?did=<did>&cid=<cid>\`; its SHA-256 is in the CID, so the bytes can be checked.
-- reviews live in the reviewers' own repositories as \`${NS}.review\` records and are found by backlink: \`https://constellation.microcosm.blue/links?target=<paper at-uri>&collection=${NS}.review&path=.paper\` lists them; then getRecord each from its reviewer's PDS.
+- reviews live in the reviewers' own repositories as \`${NS}.review\` records. Every repository holding one: \`https://bsky.network/xrpc/com.atproto.sync.listReposByCollection?collection=${NS}.review\`; list each one's reviews and keep those whose \`paper\` is the paper's at-uri, then the responses to them (\`respondsTo\`). Faster, from a backlink index: \`https://constellation.microcosm.blue/links?target=<paper at-uri>&collection=${NS}.review&path=.paper\`, then getRecord each from its reviewer's PDS.
+- new papers and reviews as they are written: Jetstream v2, \`wss://jetstream.us-east.bsky.network/xrpc/network.bsky.jetstream.subscribeEvents?collections=${NS}.*&kinds=commit\` (subprotocol \`xrpc.v1.json\`, no key).
 
 ## Reviewing
 

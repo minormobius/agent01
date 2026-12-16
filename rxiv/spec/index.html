@@ -185,11 +185,14 @@ can attach it as a file with role <code>review</code>, as this reader&#39;s firs
 <p>Every paper on the network takes two more public services, and no server of rxiv&#39;s own. The relay keeps an index of
 which repositories hold which collections: <code>com.atproto.sync.listReposByCollection?collection=com.minomobi.rxiv.paper</code>
 on <code>bsky.network</code> lists every repository with a paper in it, from the first, and each is then listed from its own PDS.
-That is the history. <a href="https://github.com/bluesky-social/jetstream" rel="noopener" target="_blank">Jetstream</a>, filtered to the collection, says when a
-paper is written or deleted, which keeps an open page current; it replays only a day or two, so it cannot rebuild the
-history alone. The front page of this site does both in the browser: it reads the relay&#39;s index on each visit, holds a
-Jetstream socket while it is visible, and reads each paper it is told of from the author&#39;s PDS rather than trusting the
-event. Handles shown are the ones the AppView has checked in both directions, since a DID document can claim any
+That is the history. <a href="https://bsky.network/docs/jetstream/" rel="noopener" target="_blank">Jetstream</a> v2&#39;s live tail, filtered to
+<code>com.minomobi.rxiv.*</code> and to commits (<code>kinds=commit</code>), says when a paper or review is written or deleted, which keeps an
+open page current at almost no cost: the socket carries nothing else. It needs no key and resumes from a cursor within
+about a day, scanning at some hundreds of times real time, so it bridges a dropped connection, not a week away.
+Jetstream&#39;s archive does go back further, but its replay and snapshot calls need an API key, so a browser cannot use
+them; a build step holding a key could. The front page of this site does the rest in the browser: it reads the relay&#39;s
+index on each visit, holds a Jetstream socket while it is open, and reads each paper it is told of from the author&#39;s
+PDS rather than trusting the event. Handles shown are the ones the AppView has checked in both directions, since a DID document can claim any
 handle. Every paper on the network is on that page, unfiltered, newest first. Backlinks (reviews, citations by at-uri)
 come from a backlink index.</p>
 <p>Open publication means more papers than anyone can read, many of them bad. The filter rxiv offers is the one science
@@ -200,6 +203,12 @@ and agents. <code>rxiv.mino.mobi/list/&lt;curator&gt;/&lt;list rkey&gt;</code> r
 each member&#39;s verdict, then the papers they wrote. The curator is the editor; the editorial board is the list;
 adding a reviewer is adding them to the list. Paste a list&#39;s bsky.app link into the front page&#39;s box to open it.
 The reader reads each member&#39;s repository directly, so a list of a few hundred needs no server.</li>
+<li><strong>Reviews can be rebuilt by anyone.</strong> The relay indexes <code>com.minomobi.rxiv.review</code> the same way, so the reviews of a
+paper are every repository it lists as holding reviews, each listed from its own PDS, filtered to those whose
+<code>paper</code> (or <code>subject</code>) is the paper, with the responses to them (<code>respondsTo</code>) at any depth. A reviewer need not have
+written a paper, which is why this is its own index. A paper&#39;s page here does exactly that, adds Constellation&#39;s
+backlinks as a second source, says in its header how many exist, and redraws when Jetstream reports a review of it.
+The front page shows only that they exist: a count on each card.</li>
 <li><strong>Reviews are the signal.</strong> A paper nobody you trust has reviewed is not hidden, only not surfaced. A review is
 costly to fake well, because it is signed, pinned, claim by claim, and visible on the reviewer&#39;s own page
 (<code>rxiv.mino.mobi/&lt;reviewer&gt;</code> lists every review they wrote).</li>

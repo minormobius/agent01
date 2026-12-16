@@ -15,10 +15,10 @@
 
 import temml from "../vendor/temml/temml.mjs";
 import { render, esc, plain } from "./pandoc.js";
-import { card, cleanPaper, paperTime, homeHtml, authorHtml, paperHtml, cleanBody, tocOf, linkRewriter, readableDocs, getRecordUrl, docHref, reviewHtml, reviewsSummary, placedNotes, normalizeWithMap, locate, isTexOnly, texMatches, MATH, listHtml, VERDICT } from "./page.js";
+import { card, cleanPaper, paperTime, reviewCountText, homeHtml, authorHtml, paperHtml, cleanBody, tocOf, linkRewriter, readableDocs, getRecordUrl, docHref, reviewHtml, reviewsSummary, placedNotes, normalizeWithMap, locate, isTexOnly, texMatches, MATH, listHtml, VERDICT } from "./page.js";
 import { makeCiter, normalize } from "./cite.js";
 import { latexToMarkdown, parseBib } from "./latex.js";
-import { NS, identify, getRecord, listRecords, getBlob, backlinks, mirrorIndex, mirrorDir, parseUri, getList, reposWith, handlesOf, watch, forget } from "./net.js";
+import { NS, identify, getRecord, listRecords, getBlob, backlinks, mirrorIndex, mirrorDir, parseUri, getList, reposWith, handlesOf, watch, forget, pool, allReviews } from "./net.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const main = $("#main");
@@ -46,7 +46,7 @@ function fail(e) {
 
 /* ─────────── routing ─────────── */
 function route() {
-  live.stop(); live.stop = () => {}; live.home = null; live.gen++; // the front page's Jetstream and fills end here
+  live.stop(); live.stop = () => {}; live.gen++; // the front page's Jetstream and fills end here
   const parts = location.pathname.split("/").filter(Boolean).map(decodeURIComponent);
   window.scrollTo(0, 0);
   if (!parts.length) return home().catch(fail);
@@ -100,12 +100,13 @@ async function hydrateThumbs() {
 
 /* The front page lists every paper on the network, not only this site's. Which repositories hold papers comes from
    the relay's collection index (listReposByCollection): that is the whole history. Each repository's papers are then
-   read from its own PDS (this site's own merged with the mirror, as everywhere). While the page is visible, Jetstream
-   says when a paper is written or deleted, and the record is read again from its PDS: the event is a prompt, never
-   the content. The last list is kept in localStorage, so a return visit draws at once. */
+   read from its own PDS (this site's own merged with the mirror, as everywhere). While the page is open, Jetstream
+   (v2, commits to com.minomobi.rxiv.* only, so a quiet socket) says when a paper or review is written or deleted, and
+   the record is read again from its PDS: the event is a prompt, never the content. Each card says how many reviews
+   the paper has, from the relay's index of reviewers. The last list is kept in localStorage, so a return visit draws
+   at once. */
 const NET_KEY = "rxiv:network:v1";
-const live = { stop: () => {}, state: "off", home: null, gen: 0 };
-async function pool(items, n, f) { let i = 0; await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => { while (i < items.length) await f(items[i++]); })); }
+const live = { stop: () => {}, state: "off", gen: 0 };
 
 async function home() {
   setTitle("");
@@ -114,8 +115,9 @@ async function home() {
   const gen = live.gen; // this drawing of the front page; a later route makes it stale
   const idx = await mirrorIndex();
   const papers = new Map(), handles = new Map(), fresh = new Set();
+  let reviewCount = new Map(); // paper at-uri → [reviews, responses]
   if (idx.repo && idx.handle) handles.set(idx.repo, idx.handle);
-  let note = "", lastFill = 0;
+  let note = "";
 
   const status = () => {
     const el = $("#net-status"); if (!el || gen !== live.gen) return;
@@ -129,7 +131,8 @@ async function home() {
     const now = Date.now();
     const list = [...papers.values()].sort((a, b) => paperTime(b, now) - paperTime(a, now));
     $("#cards").innerHTML = list.map((r) => {
-      const did = r.uri.split("/")[2], html = card(r, handles.get(did), inlineMd, null, { repo: true });
+      const did = r.uri.split("/")[2];
+      const html = card(r, handles.get(did), inlineMd, null, { repo: true, reviews: reviewCount.get(r.uri) });
       return fresh.has(r.uri) ? html.replace('<a class="card"', '<a class="card new"') : html;
     }).join("");
     delete main.dataset.prerendered;
@@ -150,7 +153,6 @@ async function home() {
 
   // the whole network, from the relay's index
   const fill = async () => {
-    lastFill = Date.now();
     let dids = [];
     try { dids = await reposWith(`${NS}.paper`); note = ""; }
     catch { note = "the relay's index did not answer, so this may not be every paper"; }
@@ -172,8 +174,21 @@ async function home() {
     paint(); save();
   };
 
+  // how many reviews each paper has: the existence of reviews, not their content (that is on the paper's page)
+  const countReviews = async (refresh) => {
+    const rv = await allReviews({ refresh }).catch(() => []);
+    const m = new Map();
+    for (const r of rv) {
+      const p = reviewedPaper(r.value); if (!p) continue;
+      const [n, k] = m.get(p) || [0, 0];
+      m.set(p, r.value.kind === "response" && r.value.respondsTo ? [n, k + 1] : [n + 1, k]);
+    }
+    reviewCount = m; paint();
+  };
+
   // and what changes while the page is open
   const onCommit = async (c) => {
+    if (c.collection === `${NS}.review`) return countReviews(true);
     const uri = `at://${c.did}/${c.collection}/${c.rkey}`;
     if (c.operation === "delete") { if (papers.delete(uri)) { paint(); save(); } return; }
     forget(c.did, c.collection, c.rkey);
@@ -183,18 +198,22 @@ async function home() {
     if (!handles.has(c.did)) (await handlesOf([c.did])).forEach((h, d) => handles.set(d, h));
     papers.set(x.uri, x); fresh.add(x.uri); paint(); save();
   };
-  const start = () => { live.stop(); live.stop = watch([`${NS}.paper`], onCommit, (st) => { live.state = st; status(); }); };
-  live.home = { start, fill, since: () => lastFill };
-  start();
+  live.stop();
+  live.stop = watch([`${NS}.paper`, `${NS}.review`], onCommit, {
+    onState: (st) => { live.state = st; status(); },
+    onGap: () => { fill().catch(() => {}); countReviews(true); }, // too long away to replay: read the network again
+  });
+  countReviews(false);
   await fill();
 }
-// a hidden tab closes the socket; coming back reads the repositories again rather than replaying what it missed
-document.addEventListener("visibilitychange", () => {
-  if (location.pathname !== "/" || !live.home) return;
-  if (document.hidden) { live.stop(); live.stop = () => {}; return; }
-  live.home.start();
-  if (Date.now() - live.home.since() > 60000) live.home.fill().catch(() => {});
-});
+
+/* the paper a review is of: its `paper`, or else (an older review naming only the version) the paper by the version's
+   record key, <slug>-v<n> in the same repository, which is the convention every rxiv version follows */
+function reviewedPaper(v) {
+  if (typeof v?.paper === "string" && v.paper.startsWith("at://")) return v.paper;
+  const m = typeof v?.subject?.uri === "string" && v.subject.uri.match(/^(at:\/\/[^/]+)\/[^/]+\.version\/(.+)-v\d+$/);
+  return m ? `${m[1]}/${NS}.paper/${m[2]}` : null;
+}
 
 /* ─────────── an author ─────────── */
 async function author(actor) {
@@ -326,29 +345,40 @@ async function paperView(actor, rkey, n = null, versionRec = null, docFromPath =
 
   if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
 
-  // reviews written in other repositories, found by backlink: of any version (by .paper), and of this one by
-  // .subject.uri for a review that names no paper; then the responses to them
+  // Reviews live in their reviewers' repositories. They are gathered here two ways and merged: every repository the
+  // relay lists as holding rxiv reviews, read from its own PDS (complete, and needs nobody's index but the relay's),
+  // and Constellation's backlinks to the paper and its versions (the one way to find a review in a repository the
+  // relay does not crawl). The header says how many exist at once; the section below shows them; Jetstream redraws
+  // it when a review of this paper is written or deleted while the page is open.
   const paperUri = V.paper || paper.uri;
-  const links = [...await backlinks(paperUri, `${NS}.review`, ".paper"), ...await backlinks(v.uri, `${NS}.review`, ".subject.uri")];
-  const seen = new Set(), all = [];
-  for (const l of links) { const k = `${l.did}/${l.rkey}`; if (!seen.has(k)) { seen.add(k); all.push(l); } }
-  const records = (await Promise.all(all.map((l) => getRecord(l.did, l.collection, l.rkey).catch(() => null)))).filter((r) => r && r.value?.$type === `${NS}.review`);
-  const responses = new Map();
-  for (const l of await Promise.all(records.map((r) => backlinks(r.uri, `${NS}.review`, ".respondsTo.uri")))) for (const x of l) {
-    const rec = await getRecord(x.did, x.collection, x.rkey).catch(() => null);
-    if (rec) responses.set(rec.value.respondsTo.uri, [...(responses.get(rec.value.respondsTo.uri) || []), rec]);
-  }
-  const reviews = records.filter((r) => r.value.kind !== "response" || !r.value.respondsTo)
-    .sort((a, b) => (b.value.subject?.uri === v.uri) - (a.value.subject?.uri === v.uri) || (a.value.createdAt || "").localeCompare(b.value.createdAt || ""));
+  const versionUris = new Set([...refs.map((r) => r.uri), v.uri]);
   const attached = files.filter((f) => f.role === "review");
   const authorsDids = new Set([id.did, ...V.authors.map((a) => a.did).filter(Boolean)]);
   const md = (t) => render(t || "", { math }).html;
-  // notes placed in the text: only from reviews of exactly this content
-  const here = reviews.map((r, i) => [r, i]).filter(([r]) => r.value.subject?.uri === v.uri && r.value.subject?.cid === v.cid);
-  const notes = placedNotes(here.map(([r]) => r), doc.path, V.source.entry).map((n) => ({ ...n, key: n.key.replace(/^\d+/, String(here[n.ri][1])), ri: here[n.ri][1] }));
-  if (reviews.length || attached.length) {
+  const gen = live.gen;
+  let shown = new Set();
+  const showReviews = async (refresh) => {
+    const g = await gatherReviews(paperUri, versionUris, refresh);
+    if (gen !== live.gen) return;
+    shown = new Set(g.records.map((r) => r.uri));
+    const responses = new Map();
+    for (const r of g.records) if (r.value.kind === "response" && r.value.respondsTo?.uri) responses.set(r.value.respondsTo.uri, [...(responses.get(r.value.respondsTo.uri) || []), r]);
+    const reviews = g.records.filter((r) => !(r.value.kind === "response" && r.value.respondsTo?.uri && shown.has(r.value.respondsTo.uri)))
+      .sort((a, b) => (b.value.subject?.uri === v.uri) - (a.value.subject?.uri === v.uri) || (a.value.createdAt || "").localeCompare(b.value.createdAt || ""));
+    const nResp = g.records.length - reviews.length;
+    // existence, in the header: how many, and where they were found
+    const count = reviewCountText([reviews.length, nResp]);
+    $("#review-count").innerHTML = count
+      ? `<a href="#reviews">${count}</a> <span class="muted">· in the reviewers' own repositories</span>`
+      : `<span class="muted">No reviews found in any repository yet.</span> <a href="#review-how">Review this version</a>`;
+    // notes placed in the text: only from reviews of exactly this content
+    const here = reviews.map((r, i) => [r, i]).filter(([r]) => r.value.subject?.uri === v.uri && r.value.subject?.cid === v.cid);
+    const notes = placedNotes(here.map(([r]) => r), doc.path, V.source.entry).map((n) => ({ ...n, key: n.key.replace(/^\d+/, String(here[n.ri][1])), ri: here[n.ri][1] }));
+    unplaceNotes(body);
+    if (!reviews.length && !attached.length) { $("#reviews").innerHTML = ""; return; }
     $("#reviews").innerHTML = `<h2>Reviews</h2>
-      ${reviews.length ? `<p class="small">${reviewsSummary(reviews)}${notes.length ? ` · <label><input type="checkbox" id="show-notes" checked> <span id="notes-count"></span> shown in the text</label>` : ""}</p>` : ""}
+      ${reviews.length ? `<p class="small">${reviewsSummary(reviews)}${nResp ? ` · ${reviewCountText([0, nResp])}` : ""}${notes.length ? ` · <label><input type="checkbox" id="show-notes" checked> <span id="notes-count"></span> shown in the text</label>` : ""}</p>
+        <p class="small muted">${esc(g.how)}${g.onlyLinks ? `; ${g.onlyLinks} found only by Constellation` : ""}${g.onlyRelay ? `; ${g.onlyRelay} found only by reading the repositories` : ""}.</p>` : ""}
       ${reviews.map((r, i) => reviewHtml({ r, i, version: v, md, inlineMd, notes, responses: responses.get(r.uri), authorsDids,
         versionHref: (u) => `/${handle}/${rkey}/v${(u.match(/-v(\d+)$/) || [, 1])[1]}/`,
         recordHref: r.id?.pds ? getRecordUrl(r.id.pds, r.id.did, `${NS}.review`, parseUri(r.uri).rkey) : null })).join("")}
@@ -358,9 +388,60 @@ async function paperView(actor, rkey, n = null, versionRec = null, docFromPath =
     // a note whose quotation is not in the text keeps no link to it, and says so
     $("#reviews").querySelectorAll("a.anno-back").forEach((a) => { if (!document.getElementById(a.getAttribute("href").slice(1))) a.outerHTML = `<span class="small muted" title="its quotation was not found in this text">(not placed)</span>`; });
     $("#show-notes")?.addEventListener("change", (e) => body.classList.toggle("notes-off", !e.target.checked));
-    if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
-  }
+  };
+  $("#review-count").innerHTML = `<span class="muted">looking for reviews…</span>`;
+  await showReviews(false);
+  if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
   showVerified();
+  // live: a review written or deleted anywhere; the record is read from its PDS to see whether it is of this paper
+  live.stop();
+  live.stop = watch([`${NS}.review`], async (c) => {
+    const uri = `at://${c.did}/${c.collection}/${c.rkey}`;
+    if (c.operation === "delete") { if (shown.has(uri)) showReviews(true); return; }
+    forget(c.did, c.collection, c.rkey);
+    const r = await getRecord(c.did, c.collection, c.rkey).catch(() => null);
+    if (r && (reviewIsOf(r.value, paperUri, versionUris) || shown.has(r.value?.respondsTo?.uri))) showReviews(true);
+  }, { onGap: () => showReviews(true) });
+}
+
+const reviewIsOf = (val, paperUri, versionUris) => reviewedPaper(val) === paperUri || versionUris.has(val?.subject?.uri);
+
+/* the reviews of a paper, and the responses to them at any depth, from the relay's index and Constellation, merged by
+   uri: { records, how, relayOk, onlyRelay, onlyLinks } */
+async function gatherReviews(paperUri, versionUris, refresh) {
+  const linksTo = async (target, path) => (await backlinks(target, `${NS}.review`, path)).map((l) => `at://${l.did}/${l.collection}/${l.rkey}`);
+  const [relay, linked] = await Promise.all([
+    allReviews({ refresh }).catch(() => null),
+    Promise.all([linksTo(paperUri, ".paper"), ...[...versionUris].map((u) => linksTo(u, ".subject.uri"))]).then((x) => x.flat()),
+  ]);
+  const all = new Map((relay || []).map((r) => [r.uri, r]));
+  const fromRelay = new Set(), fromLinks = new Set(linked), out = new Map();
+  for (const r of all.values()) if (reviewIsOf(r.value, paperUri, versionUris)) { out.set(r.uri, r); fromRelay.add(r.uri); }
+  // responses, to any depth: in the relay's set by respondsTo, and by Constellation's backlinks to each review found
+  for (let grew = true, done = new Set(); grew;) {
+    grew = false;
+    for (const r of all.values()) if (!out.has(r.uri) && out.has(r.value?.respondsTo?.uri)) { out.set(r.uri, r); fromRelay.add(r.uri); grew = true; }
+    const ask = [...out.keys()].filter((u) => !done.has(u)); ask.forEach((u) => done.add(u));
+    for (const u of (await Promise.all(ask.map((u) => linksTo(u, ".respondsTo.uri")))).flat()) fromLinks.add(u);
+    for (const u of fromLinks) if (!out.has(u)) {
+      const p = parseUri(u), r = all.get(u) || (await getRecord(p.repo, p.collection, p.rkey).catch(() => null));
+      if (r?.value?.$type === `${NS}.review`) { out.set(u, r); grew = true; }
+    }
+  }
+  const records = [...out.values()];
+  const onlyLinks = records.filter((r) => fromLinks.has(r.uri) && !fromRelay.has(r.uri)).length;
+  const onlyRelay = records.filter((r) => fromRelay.has(r.uri) && !fromLinks.has(r.uri)).length;
+  const how = relay ? "Found by reading every repository the relay lists as holding rxiv reviews, and by Constellation's backlinks"
+    : "Found by Constellation's backlinks alone: the relay's index did not answer, so there may be more";
+  return { records, how, relayOk: !!relay, onlyRelay, onlyLinks };
+}
+
+/* undo placeNotes, so the notes can be placed again after the reviews change */
+function unplaceNotes(body) {
+  body.querySelectorAll("a.anno-ref").forEach((a) => a.remove());
+  body.querySelectorAll("mark.anno").forEach((m) => m.replaceWith(...m.childNodes));
+  body.querySelectorAll("math.anno-math").forEach((m) => m.classList.remove("anno-math", "finding", "check"));
+  body.normalize();
 }
 
 /* Each review note that quotes the text gets a mark there and a numbered link to the note. The quote is found in

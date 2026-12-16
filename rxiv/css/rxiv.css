@@ -70,6 +70,9 @@ h2.rule { font: 600 13px var(--sans); text-transform: uppercase; letter-spacing:
 .kicker { font: 12px/1.4 var(--sans); color: var(--faint); letter-spacing: 0.02em; }
 .byline { font-size: 15px; color: var(--soft); }
 .card-repo { margin-top: 10px; font: 12px var(--mono, ui-monospace, monospace); color: var(--faint); overflow-wrap: anywhere; }
+.card-reviews { color: var(--accent); font-family: var(--sans); }
+.review-count { margin: 6px 0 0; font-family: var(--sans); }
+.review-count:empty { display: none; }
 .card.new { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
 .net-status { margin: -4px 0 14px; font-family: var(--sans); }
 .net-status .why { border-bottom: 1px dotted currentColor; cursor: help; margin-left: 4px; }

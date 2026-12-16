@@ -49,14 +49,16 @@ export function cleanPaper(rec) {
 // a record's date for ordering: its own, but never later than now (a record can claim any date)
 export const paperTime = (rec, now = Date.now()) => Math.min(Date.parse(rec.value.updatedAt || rec.value.createdAt || "") || 0, now);
 
-export function card(rec, handle, inlineMd, thumb = null, { repo = false } = {}) {
+// reviews: [reviews, responses], how many exist (the front page counts them; the paper's page shows them)
+export const reviewCountText = ([n, k] = [0, 0]) => [n ? `${n} review${n === 1 ? "" : "s"}` : "", k ? `${k} response${k === 1 ? "" : "s"}` : ""].filter(Boolean).join(", ");
+export function card(rec, handle, inlineMd, thumb = null, { repo = false, reviews = null } = {}) {
   const p = rec.value, rkey = rkeyOf(rec.uri), did = rec.uri.split("/")[2];
   const th = p.thumbnail ? `<div class="thumb" data-did="${esc(did)}" data-cid="${esc(p.thumbnail.ref.$link)}"${thumb ? ` style="background-image:url('${esc(thumb)}')"` : ""}></div>` : `<div class="thumb none"></div>`;
   return `<a class="card" href="/${esc(handle || did)}/${esc(rkey)}/">${th}<div class="card-body">
     <div class="kicker">${p.series ? esc(p.series) + " · " : ""}<span class="status s-${esc(p.status || "")}">${esc(STATUS[p.status] || p.status || "")}</span>${rec.from === "mirror" ? ` <span class="badge mirror" title="Not yet published to the author's repository: the mirror of what will be">mirror</span>` : ""}</div>
     <h3>${inlineMd(p.title)}</h3>
     <div class="byline">${(p.authors || []).map((a) => esc(a.name)).join(" · ")}</div>
-    ${p.summary ? `<p>${esc(p.summary)}</p>` : ""}${repo ? `<div class="card-repo">${esc(handle || did)}</div>` : ""}</div></a>`;
+    ${p.summary ? `<p>${esc(p.summary)}</p>` : ""}${repo || reviews ? `<div class="card-repo">${repo ? esc(handle || did) : ""}${reviews && reviewCountText(reviews) ? `${repo ? " · " : ""}<span class="card-reviews">${reviewCountText(reviews)}</span>` : ""}</div>` : ""}</div></a>`;
 }
 
 export function homeHtml(cardsHtml) {
@@ -149,6 +151,7 @@ export function paperHtml(o) {
         <div class="byline">${authorsHtml}</div>
         ${V.statusNote ? `<p class="status-note">${inlineMd(V.statusNote)}</p>` : ""}
         ${get}
+        <p class="review-count small" id="review-count"></p>
         <p class="print-only">${esc(url)} · ${esc(v.uri)} · cid ${esc(v.cid)}${doc !== entry ? ` · ${esc(doc.title || doc.path)}` : ""}</p>
         ${o.pinned === false ? `<div class="notice">This version's record has changed since the paper pointed at it (CID ${esc(v.cid.slice(0, 14))}…).</div>` : ""}
         ${tabs}
@@ -283,7 +286,7 @@ export function reviewHtml(o) {
   }).join("")}</tbody></table>
     <div class="small muted">${Object.entries(V.checks.reduce((a, c) => ((a[c.status] = (a[c.status] || 0) + 1), a), {})).map(([k, n]) => `${n} ${esc((CHECK_STATUS[k] || [, k])[1])}`).join(" · ")}</div>` : "";
   const findings = V.findings?.length ? `<ol class="rv-findings">${V.findings.map((f, k) => `<li id="rv-${i}-finding-${esc(f.id)}"><span class="mono small">${esc(f.id)}</span> ${f.severity ? `<span class="sev ${SEVERITY[f.severity] || ""}">${esc(f.severity)}</span>` : ""}${f.status && f.status !== "open" ? ` <span class="muted small">${esc(f.status)}</span>` : ""}${noteLink("finding", f, k)}
-      <div>${md(f.text)}</div>${f.suggestion ? `<div class="suggest small">suggests ${f.target?.exact ? `<del>${esc(f.target.exact)}</del> → ` : ""}<ins>${esc(f.suggestion)}</ins></div>` : ""}</li>`).join("")}</ol>` : "";
+      <div>${md(f.text)}</div>${f.suggestion ? `<div class="suggest small">suggests ${f.target?.exact ? `<del>${inlineMd(f.target.exact)}</del> → ` : ""}<ins>${inlineMd(f.suggestion)}</ins></div>` : ""}</li>`).join("")}</ol>` : "";
   const responses = (o.responses || []).map((x) => `<div class="rv-response"><div class="kicker">${o.authorsDids?.has(x.uri.split("/")[2]) ? "the authors respond" : "response"} · <a href="/${esc(x.id?.did || x.uri.split("/")[2])}/">${esc(x.id?.handle || x.uri.split("/")[2])}</a> · ${esc(date(x.value.createdAt))}</div>${md(x.value.body)}</div>`).join("");
   return `<article class="review" id="rv-${i}">
     <div class="kicker">${esc(byAuthors && V.kind === "review" ? "the authors' own review" : V.kind)}${V.verdict ? ` · <span class="verdict ${vcls}">${esc(vword)}</span>` : ""}${pin} · ${esc(date(V.createdAt))}</div>
@@ -322,7 +325,7 @@ export function reviewTemplate(v) {
 }
 /* how to review: shown under every paper, with or without JavaScript */
 export function reviewHowHtml(v, templateHref) {
-  return `<section class="review-how"><h2 class="rule">Review this version</h2>
+  return `<section class="review-how" id="review-how"><h2 class="rule">Review this version</h2>
     <p>A review here is a <code>${NS}.review</code> record in <em>your own</em> repository, pinned to this version by its
     URI and CID. It says what you checked (each claim: holds, fails, unclear, not checked), who checked it (a person, or an
     agent with its model and the person responsible), and it can point at the exact words each note is about, so it shows
