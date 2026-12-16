@@ -181,7 +181,7 @@ incidence above about 8° the steady branch has separated and a real section wou
 Given B6's section (τ = 0.1, Re 100: lift slope {{a0t_100}}) and B4's constant-chord lifting line with 2π replaced
 by that slope (a section with lift slope a₀ is B4's problem at a/c multiplied by 2π/a₀), the paper predicts for the
 round wing at 6°: C_L = {{lCL2_6}}, {{lCL4_6}}, {{l8CL}} at a/c = 2, 4, 8. The section's lift is not exactly linear
-in α, and the prediction uses the computed C_L(α) at the effective incidence. **Agreement:** within 1%.
+in α, and the prediction uses the computed C_L(α) at the effective incidence. **The downwash is taken as uniform over the span** (`wing4/js/law.js`: solve C = c_l(α − kC) with k the drag factor), not solved station by station; the audit of 2026-12-16 found the station-by-station form 1.9 to 3.7% lower. **Agreement:** within 1% (of the uniform form).
 
 ## B8. The round wing's viscous flow (expensive; optional)
 

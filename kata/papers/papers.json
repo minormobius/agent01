@@ -4,7 +4,7 @@
   "papers": [
     { "id": "w2", "title": "A wing in four dimensions",
       "what": "A wing is a sheet with a two-dimensional span. Its least induced drag, the best planform, a lifting line and a lifting surface, the same theory in any number of dimensions, and the round wing's viscous flow computed to a chord Reynolds number of 1600.",
-      "audit": "out", "auditNote": "Sent to Astra on 2026-12-15: nine problems, B1 to B9. Nothing reproduced yet.", "card": "c-ab01871d68f71",
+      "audit": "part", "auditNote": "Audited by Astra, 2026-12-16, against draft 12: B1 to B7 reproduced (theory, lifting line and surface, section); the optional viscous reruns B8 and B9 not. Draft 13 applies the four qualifications; REVIEW.md says what changed.", "card": "c-ab01871d68f71",
       "pages": [["the law, live", "../wing4/"], ["the flow, drawn", "../wing4/flow/"]] },
     { "id": "w1", "title": "A hot wire in four dimensions",
       "what": "A hot-wire anemometer in a four-dimensional pipe. The wire's wake ripples along the wire before a sphere's wake is unstable at all; the wire is a blunt instrument; the ribbon is the body that is our hot wire.",
