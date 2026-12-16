@@ -1,0 +1,1245 @@
+{
+  "A7": {
+    "roads_m": {
+      "grid, six-way": 21600,
+      "grid, woodpile": 14400,
+      "Kelvin foam": 20676.587241679565,
+      "diamond": 22794.824132593552,
+      "Voronoi, random": 21724.996289027767,
+      "Voronoi, relaxed": 21988.590820818732,
+      "Kelvin, rings": 20676.587241679565,
+      "diamond, rings": 22794.824132593552,
+      "Voronoi random, rings": 21724.996289027767,
+      "Voronoi relaxed, rings": 21988.590820818732
+    },
+    "flips": [
+      [
+        "Kelvin foam",
+        4,
+        1
+      ],
+      [
+        "Voronoi, random",
+        1,
+        0.5
+      ],
+      [
+        "Voronoi, random",
+        4,
+        0.5
+      ],
+      [
+        "Voronoi, relaxed",
+        1,
+        0.5
+      ],
+      [
+        "diamond",
+        1,
+        0.5
+      ],
+      [
+        "diamond",
+        1,
+        1
+      ]
+    ],
+    "ranking": [
+      {
+        "rule": 0,
+        "centres": 1,
+        "pass_peak": [
+          "diamond",
+          "grid, six-way",
+          "grid, woodpile"
+        ],
+        "fast": [
+          "Voronoi, random",
+          "Voronoi relaxed, rings"
+        ],
+        "diamond_fraction": 0.9309895833331571
+      },
+      {
+        "rule": 0,
+        "centres": 4,
+        "pass_peak": [
+          "diamond",
+          "diamond, rings",
+          "grid, six-way",
+          "grid, woodpile"
+        ],
+        "fast": [
+          "Voronoi, relaxed",
+          "Voronoi relaxed, rings"
+        ],
+        "diamond_fraction": 1.0260416666664725
+      },
+      {
+        "rule": 1,
+        "centres": 1,
+        "pass_peak": [
+          "grid, six-way",
+          "grid, woodpile"
+        ],
+        "fast": [
+          "Voronoi, random",
+          "Voronoi relaxed, rings"
+        ],
+        "diamond_fraction": 0.8437499999998403
+      },
+      {
+        "rule": 1,
+        "centres": 4,
+        "pass_peak": [
+          "Kelvin foam",
+          "diamond",
+          "diamond, rings",
+          "grid, six-way",
+          "grid, woodpile"
+        ],
+        "fast": [
+          "Voronoi, relaxed",
+          "Voronoi relaxed, rings"
+        ],
+        "diamond_fraction": 0.9505208333331535
+      }
+    ]
+  },
+  "A8": {
+    "first_cube_all_pass": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "inversions": [
+      [
+        0,
+        1,
+        2.1810154653305154,
+        2.260759598506029
+      ],
+      [
+        0,
+        7,
+        2.260759598506029,
+        2.327449717555155
+      ],
+      [
+        0,
+        8,
+        2.260759598506029,
+        3.2209806638985086
+      ],
+      [
+        0.25,
+        6,
+        1.4768261459394993,
+        1.5118610633832952
+      ],
+      [
+        0.25,
+        8,
+        2.1810154653305154,
+        2.260759598506029
+      ]
+    ],
+    "table": [
+      {
+        "group": [
+          "cube",
+          0,
+          "random"
+        ],
+        "cap": [
+          2.1112903567211143,
+          2.651872439053369,
+          3.3273531606534728
+        ],
+        "hourly_per_km": [
+          1126.0215235845942,
+          1414.3319674951301,
+          1774.5883523485188
+        ],
+        "hourly_per_lane_km": 353.58299187378253,
+        "mean_spacing": 72,
+        "no_pass": 0
+      },
+      {
+        "group": [
+          "cube",
+          0.25,
+          "random"
+        ],
+        "cap": [
+          1.42961333839197,
+          2.2530432372164837,
+          2.404313462905406
+        ],
+        "hourly_per_km": [
+          762.4604471423839,
+          1201.6230598487914,
+          1282.30051354955
+        ],
+        "hourly_per_lane_km": 300.40576496219785,
+        "mean_spacing": 79.91233477202346,
+        "no_pass": 0
+      },
+      {
+        "group": [
+          "cube",
+          0.5,
+          "even"
+        ],
+        "cap": [
+          0.4754744576216507,
+          1.4377026382229285,
+          1.7580868284741775
+        ],
+        "hourly_per_km": [
+          253.58637739821367,
+          766.7747403855618,
+          937.6463085195613
+        ],
+        "hourly_per_lane_km": 191.69368509639045,
+        "mean_spacing": 91.9959753373571,
+        "no_pass": 0
+      },
+      {
+        "group": [
+          "cube",
+          0.5,
+          "random"
+        ],
+        "cap": [
+          1.3001200156639705,
+          1.5898446689920076,
+          1.7580868284741775
+        ],
+        "hourly_per_km": [
+          693.397341687451,
+          847.9171567957374,
+          937.6463085195613
+        ],
+        "hourly_per_lane_km": 211.97928919893434,
+        "mean_spacing": 90.58330786213642,
+        "no_pass": 0
+      },
+      {
+        "group": [
+          "diamond",
+          0,
+          "random"
+        ],
+        "cap": [
+          0.3179689337984015,
+          0.8278414937720645,
+          1.175703521848852
+        ],
+        "hourly_per_km": [
+          160.6944671321233,
+          418.3727829081132,
+          594.1745587908492
+        ],
+        "hourly_per_lane_km": 104.5931957270283,
+        "mean_spacing": 37.258662328845375,
+        "no_pass": 0
+      },
+      {
+        "group": [
+          "diamond",
+          0.25,
+          "random"
+        ],
+        "cap": [
+          0.2126386417613708,
+          0.4754744576216507,
+          0.6429601660994511
+        ],
+        "hourly_per_km": [
+          107.46286695795976,
+          240.29427557501404,
+          324.9378486265572
+        ],
+        "hourly_per_lane_km": 60.07356889375351,
+        "mean_spacing": 42.893676060444704,
+        "no_pass": 0
+      },
+      {
+        "group": [
+          "diamond",
+          0.5,
+          "even"
+        ],
+        "cap": [
+          0.10515811984959769,
+          0.19326358645879282,
+          0.3516173656948355
+        ],
+        "hourly_per_km": [
+          53.14458815829136,
+          97.67114249510018,
+          177.69964046411056
+        ],
+        "hourly_per_lane_km": 24.417785623775046,
+        "mean_spacing": 56.515644159791385,
+        "no_pass": 2
+      },
+      {
+        "group": [
+          "diamond",
+          0.5,
+          "random"
+        ],
+        "cap": [
+          0.11628626935730918,
+          0.15724806635261093,
+          0.2875405276445857
+        ],
+        "hourly_per_km": [
+          58.76850881603106,
+          79.46969513100468,
+          145.31662359830372
+        ],
+        "hourly_per_lane_km": 19.86742378275117,
+        "mean_spacing": 54.354906761168195,
+        "no_pass": 0
+      },
+      {
+        "group": [
+          "flat@8",
+          0,
+          "random"
+        ],
+        "cap": [
+          0.9614497007506079,
+          1.175703521848852,
+          1.175703521848852
+        ],
+        "hourly_per_km": [
+          1068.2774452784531,
+          1306.3372464987244,
+          1306.3372464987244
+        ],
+        "hourly_per_lane_km": 653.1686232493622,
+        "mean_spacing": 72.32680731834172,
+        "no_pass": 0
+      },
+      {
+        "group": [
+          "kelvin",
+          0,
+          "random"
+        ],
+        "cap": [
+          0.10515811984959769,
+          0.6121957564429985,
+          0.9614497007506079
+        ],
+        "hourly_per_km": [
+          58.58904694994344,
+          341.08603280559885,
+          535.6735337019429
+        ],
+        "hourly_per_lane_km": 85.27150820139971,
+        "mean_spacing": 38.469684994320566,
+        "no_pass": 1
+      },
+      {
+        "group": [
+          "kelvin",
+          0.25,
+          "random"
+        ],
+        "cap": [
+          0.14220003014127122,
+          0.5536109730172671,
+          0.7862403317630547
+        ],
+        "hourly_per_km": [
+          79.22701788645745,
+          308.44540903264,
+          438.0552997475539
+        ],
+        "hourly_per_lane_km": 77.11135225816,
+        "mean_spacing": 43.81751916876879,
+        "no_pass": 0
+      },
+      {
+        "group": [
+          "kelvin",
+          0.5,
+          "even"
+        ],
+        "cap": [
+          0.10515811984959769,
+          0.21371532225994597,
+          0.5257905992479884
+        ],
+        "hourly_per_km": [
+          58.58904694994344,
+          119.0718992286944,
+          292.94523474971714
+        ],
+        "hourly_per_lane_km": 29.7679748071736,
+        "mean_spacing": 53.74128027816818,
+        "no_pass": 1
+      },
+      {
+        "group": [
+          "kelvin",
+          0.5,
+          "random"
+        ],
+        "cap": [
+          0.10515811984959769,
+          0.20451461776299262,
+          0.3516173656948355
+        ],
+        "hourly_per_km": [
+          58.58904694994344,
+          113.94570917779251,
+          195.9042856279154
+        ],
+        "hourly_per_lane_km": 28.486427294448127,
+        "mean_spacing": 53.112456943043114,
+        "no_pass": 1
+      }
+    ],
+    "n": 96,
+    "log_correlation": 0.5019945578427706,
+    "partial": 0.8394241835689628,
+    "within": {
+      "cube": -0.7592664531674738,
+      "diamond": -0.8309658065988551,
+      "kelvin": -0.5718947837630967
+    }
+  },
+  "A9": {
+    "table": [
+      {
+        "rule": 0,
+        "design": "cube",
+        "retrofit": "bridge",
+        "medians_and_worst_wins": [
+          [
+            2.411654049777998,
+            2.411654049777998,
+            0
+          ],
+          [
+            2.5018976560513204,
+            2.5018976560513204,
+            0
+          ],
+          [
+            2.2468657543257344,
+            2.326234376663755,
+            2
+          ],
+          [
+            1.8698400907332666,
+            2.0834825847183063,
+            0
+          ]
+        ]
+      },
+      {
+        "rule": 0,
+        "design": "cube",
+        "retrofit": "ring",
+        "medians_and_worst_wins": [
+          [
+            2.411654049777998,
+            2.411654049777998,
+            0
+          ],
+          [
+            1.7327033878719476,
+            2.094734973317448,
+            0
+          ],
+          [
+            2.008331236461563,
+            2.3262343766637548,
+            0
+          ],
+          [
+            2.2544372248229525,
+            1.9358906020769826,
+            2
+          ]
+        ]
+      },
+      {
+        "rule": 0,
+        "design": "diamond",
+        "retrofit": "bridge",
+        "medians_and_worst_wins": [
+          [
+            0.7115220263316397,
+            0.7115220263316397,
+            0
+          ],
+          [
+            0.8271574256792205,
+            0.761349783551748,
+            1
+          ],
+          [
+            0.8578236574016016,
+            0.7973218051579312,
+            2
+          ],
+          [
+            0.5487616936128936,
+            0.8519906172996046,
+            0
+          ]
+        ]
+      },
+      {
+        "rule": 0,
+        "design": "diamond",
+        "retrofit": "ring",
+        "medians_and_worst_wins": [
+          [
+            0.7115220263316397,
+            0.7115220263316397,
+            0
+          ],
+          [
+            0.659893177155572,
+            0.5737033894052683,
+            3
+          ],
+          [
+            0.6396172126126937,
+            0.7693853295513537,
+            1
+          ],
+          [
+            0.792489388761304,
+            0.9527315604393702,
+            1
+          ]
+        ]
+      },
+      {
+        "rule": 1,
+        "design": "cube",
+        "retrofit": "bridge",
+        "medians_and_worst_wins": [
+          [
+            2.3279359404481417,
+            2.3279359404481417,
+            0
+          ],
+          [
+            2.6031169687307187,
+            2.603262030458767,
+            1
+          ],
+          [
+            2.505417395518025,
+            2.6014338771231587,
+            0
+          ],
+          [
+            2.161628564113376,
+            2.329963924811245,
+            0
+          ]
+        ]
+      },
+      {
+        "rule": 1,
+        "design": "cube",
+        "retrofit": "ring",
+        "medians_and_worst_wins": [
+          [
+            2.3279359404481417,
+            2.3279359404481417,
+            0
+          ],
+          [
+            2.0867654522166004,
+            2.011551104638919,
+            3
+          ],
+          [
+            2.2425162673338987,
+            2.3262343766637548,
+            1
+          ],
+          [
+            2.163271243340321,
+            1.9387248329731164,
+            3
+          ]
+        ]
+      },
+      {
+        "rule": 1,
+        "design": "diamond",
+        "retrofit": "bridge",
+        "medians_and_worst_wins": [
+          [
+            0.9135262375914665,
+            0.9135262375914665,
+            0
+          ],
+          [
+            0.8499093233754753,
+            0.9147062710788992,
+            1
+          ],
+          [
+            0.7921610404805397,
+            0.6846557379678953,
+            2
+          ],
+          [
+            0.7641857878482898,
+            0.5693667479756386,
+            3
+          ]
+        ]
+      },
+      {
+        "rule": 1,
+        "design": "diamond",
+        "retrofit": "ring",
+        "medians_and_worst_wins": [
+          [
+            0.9135262375914665,
+            0.9135262375914665,
+            0
+          ],
+          [
+            0.6558623265101551,
+            0.6339307644795639,
+            2
+          ],
+          [
+            0.7059247565197837,
+            0.7649845008394032,
+            1
+          ],
+          [
+            0.8344996306246031,
+            0.821803546232462,
+            1
+          ]
+        ]
+      }
+    ],
+    "censored": [
+      [
+        0,
+        "cube",
+        "ring",
+        "need",
+        4,
+        2,
+        "low"
+      ],
+      [
+        0,
+        "cube",
+        "ring",
+        "random",
+        1,
+        0,
+        "high"
+      ],
+      [
+        0,
+        "cube",
+        "ring",
+        "random",
+        2,
+        0,
+        "high"
+      ],
+      [
+        0,
+        "cube",
+        "ring",
+        "random",
+        3,
+        0,
+        "high"
+      ],
+      [
+        0,
+        "cube",
+        "ring",
+        "random",
+        4,
+        0,
+        "high"
+      ],
+      [
+        0,
+        "diamond",
+        "bridge",
+        "need",
+        2,
+        24,
+        "low"
+      ],
+      [
+        0,
+        "diamond",
+        "bridge",
+        "need",
+        4,
+        24,
+        "low"
+      ],
+      [
+        0,
+        "diamond",
+        "ring",
+        "random",
+        3,
+        24,
+        "high"
+      ],
+      [
+        1,
+        "cube",
+        "ring",
+        "random",
+        2,
+        0,
+        "high"
+      ],
+      [
+        1,
+        "cube",
+        "ring",
+        "random",
+        3,
+        0,
+        "high"
+      ],
+      [
+        1,
+        "diamond",
+        "bridge",
+        "need",
+        2,
+        8,
+        "low"
+      ]
+    ],
+    "changed": 18,
+    "inversions": [
+      [
+        "cube",
+        1,
+        2,
+        2.0884063673945654,
+        2.411654049777998
+      ],
+      [
+        "cube",
+        1,
+        8,
+        2.5018976560513204,
+        2.509502695588542
+      ],
+      [
+        "cube",
+        1,
+        24,
+        1.797540797838755,
+        1.803004797856609
+      ],
+      [
+        "cube",
+        4,
+        2,
+        1.9345850140496554,
+        1.9375230702776065
+      ],
+      [
+        "diamond",
+        1,
+        2,
+        0.6201823288230116,
+        0.8887290730422092
+      ],
+      [
+        "diamond",
+        1,
+        8,
+        0.7395997056678729,
+        0.929007531303114
+      ],
+      [
+        "diamond",
+        1,
+        24,
+        0.8257723260631986,
+        0.9637708050353422
+      ],
+      [
+        "diamond",
+        2,
+        2,
+        0.6099155317447394,
+        0.655420005027656
+      ],
+      [
+        "diamond",
+        2,
+        8,
+        0.6799456889178555,
+        0.7887718700287065
+      ],
+      [
+        "diamond",
+        3,
+        2,
+        0.570160179343836,
+        0.655420005027656
+      ],
+      [
+        "diamond",
+        3,
+        8,
+        0.5495944657092345,
+        0.6799456889178555
+      ],
+      [
+        "diamond",
+        4,
+        8,
+        0.8476204262924927,
+        0.8514881402608593
+      ],
+      [
+        "diamond",
+        4,
+        24,
+        0.8793382110330555,
+        0.95069716335743
+      ]
+    ],
+    "diamond24": [
+      [
+        1,
+        0.5718933000795989,
+        0.7959866661724313,
+        0.9998349134323731
+      ],
+      [
+        2,
+        0.8806736628682754,
+        0.7887718700287065,
+        0.7875757778940005
+      ],
+      [
+        3,
+        0.9463788123146575,
+        0.9817921158653057,
+        0.9191910621489454
+      ],
+      [
+        4,
+        0.9463788123146575,
+        0.8476204262924927,
+        0.986272058729795
+      ]
+    ]
+  },
+  "control": {
+    "runs": [
+      {
+        "id": "A9-inversion",
+        "seed": 1,
+        "load": 0.6201823288230116,
+        "pullAway": true,
+        "rings": 2,
+        "early": false,
+        "starts": 605,
+        "slope": 12.59265850945495,
+        "ok": false
+      },
+      {
+        "id": "A8-cube",
+        "seed": 1,
+        "load": 2.260759598506029,
+        "pullAway": true,
+        "rings": 0,
+        "early": false,
+        "starts": 2185,
+        "slope": 14.528142380422691,
+        "ok": true
+      },
+      {
+        "id": "A7-grid",
+        "seed": 7,
+        "load": 1,
+        "pullAway": true,
+        "rings": 0,
+        "perHour": 11670,
+        "growth": -4.75,
+        "ok": true
+      },
+      {
+        "id": "A9-grid-0",
+        "seed": 1,
+        "load": 0.8,
+        "pullAway": true,
+        "rings": 0,
+        "early": false,
+        "starts": 761,
+        "slope": 11.965294771968855,
+        "ok": true
+      },
+      {
+        "id": "A9-grid-24",
+        "seed": 2,
+        "load": 0.8,
+        "pullAway": true,
+        "rings": 24,
+        "early": false,
+        "starts": 769,
+        "slope": 15.83893214682981,
+        "ok": false
+      },
+      {
+        "id": "A9-grid-0",
+        "seed": 4,
+        "load": 0.8,
+        "pullAway": true,
+        "rings": 0,
+        "early": false,
+        "starts": 757,
+        "slope": 15.71078976640712,
+        "ok": false
+      },
+      {
+        "id": "A9-grid-24",
+        "seed": 1,
+        "load": 0.9,
+        "pullAway": true,
+        "rings": 24,
+        "early": false,
+        "starts": 875,
+        "slope": 21.19421579532814,
+        "ok": false
+      },
+      {
+        "id": "A9-grid-0",
+        "seed": 3,
+        "load": 0.9,
+        "pullAway": true,
+        "rings": 0,
+        "early": false,
+        "starts": 851,
+        "slope": 17.959955506117907,
+        "ok": false
+      },
+      {
+        "id": "A9-grid-24",
+        "seed": 4,
+        "load": 0.9,
+        "pullAway": true,
+        "rings": 24,
+        "early": false,
+        "starts": 902,
+        "slope": 16.771968854282537,
+        "ok": true
+      },
+      {
+        "id": "A9-grid-0",
+        "seed": 2,
+        "load": 1,
+        "pullAway": true,
+        "rings": 0,
+        "early": false,
+        "starts": 994,
+        "slope": 20.761735261401558,
+        "ok": false
+      },
+      {
+        "id": "A9-grid-24",
+        "seed": 3,
+        "load": 1,
+        "pullAway": true,
+        "rings": 24,
+        "early": false,
+        "starts": 959,
+        "slope": 31.071857619577308,
+        "ok": false
+      },
+      {
+        "id": "A9-inversion",
+        "seed": 1,
+        "load": 0.8887290730422092,
+        "pullAway": true,
+        "rings": 2,
+        "early": false,
+        "starts": 872,
+        "slope": 16.410233592880978,
+        "ok": true
+      },
+      {
+        "id": "A7-diamond",
+        "seed": 7,
+        "load": 1,
+        "pullAway": true,
+        "rings": 0,
+        "perHour": 9720,
+        "growth": 29,
+        "ok": false
+      },
+      {
+        "id": "A7-lights",
+        "seed": 7,
+        "load": 1,
+        "pullAway": true,
+        "rings": 0,
+        "perHour": 4050,
+        "growth": 96.75,
+        "ok": false
+      },
+      {
+        "id": "A9-grid-24",
+        "seed": 1,
+        "load": 0.8,
+        "pullAway": true,
+        "rings": 24,
+        "early": false,
+        "starts": 772,
+        "slope": 7.836707452725251,
+        "ok": true
+      },
+      {
+        "id": "A9-grid-0",
+        "seed": 3,
+        "load": 0.8,
+        "pullAway": true,
+        "rings": 0,
+        "early": false,
+        "starts": 765,
+        "slope": 6.348387096774194,
+        "ok": true
+      },
+      {
+        "id": "A9-grid-24",
+        "seed": 4,
+        "load": 0.8,
+        "pullAway": true,
+        "rings": 24,
+        "early": false,
+        "starts": 774,
+        "slope": 13.775305895439377,
+        "ok": true
+      },
+      {
+        "id": "A9-grid-0",
+        "seed": 2,
+        "load": 0.9,
+        "pullAway": true,
+        "rings": 0,
+        "early": false,
+        "starts": 862,
+        "slope": 11.887875417130145,
+        "ok": true
+      },
+      {
+        "id": "A9-grid-24",
+        "seed": 3,
+        "load": 0.9,
+        "pullAway": true,
+        "rings": 24,
+        "early": false,
+        "starts": 855,
+        "slope": 27.406451612903226,
+        "ok": false
+      },
+      {
+        "id": "A9-grid-0",
+        "seed": 1,
+        "load": 1,
+        "pullAway": true,
+        "rings": 0,
+        "early": false,
+        "starts": 945,
+        "slope": 19.222691879866517,
+        "ok": false
+      },
+      {
+        "id": "A9-grid-24",
+        "seed": 2,
+        "load": 1,
+        "pullAway": true,
+        "rings": 24,
+        "early": false,
+        "starts": 929,
+        "slope": 3.7882091212458286,
+        "ok": true
+      },
+      {
+        "id": "A9-grid-0",
+        "seed": 4,
+        "load": 1,
+        "pullAway": true,
+        "rings": 0,
+        "early": false,
+        "starts": 992,
+        "slope": 13.855394883203559,
+        "ok": true
+      },
+      {
+        "id": "A8-cube",
+        "seed": 1,
+        "load": 2.1810154653305154,
+        "pullAway": true,
+        "rings": 0,
+        "early": false,
+        "starts": 2100,
+        "slope": 68.00088987764182,
+        "ok": false
+      },
+      {
+        "id": "A7-diamond",
+        "seed": 7,
+        "load": 1,
+        "pullAway": false,
+        "rings": 0,
+        "perHour": 10725,
+        "growth": 19.5,
+        "ok": true
+      },
+      {
+        "id": "A7-rings",
+        "seed": 7,
+        "load": 1,
+        "pullAway": true,
+        "rings": 58,
+        "perHour": 5325,
+        "growth": 85.75,
+        "ok": false
+      },
+      {
+        "id": "A9-grid-0",
+        "seed": 2,
+        "load": 0.8,
+        "pullAway": true,
+        "rings": 0,
+        "early": false,
+        "starts": 760,
+        "slope": 18.392436040044494,
+        "ok": false
+      },
+      {
+        "id": "A9-grid-24",
+        "seed": 3,
+        "load": 0.8,
+        "pullAway": true,
+        "rings": 24,
+        "early": false,
+        "starts": 739,
+        "slope": 4.247385984427141,
+        "ok": true
+      },
+      {
+        "id": "A9-grid-0",
+        "seed": 1,
+        "load": 0.9,
+        "pullAway": true,
+        "rings": 0,
+        "early": false,
+        "starts": 883,
+        "slope": 11.532814238042269,
+        "ok": true
+      },
+      {
+        "id": "A9-grid-24",
+        "seed": 2,
+        "load": 0.9,
+        "pullAway": true,
+        "rings": 24,
+        "early": false,
+        "starts": 836,
+        "slope": 11.008231368186875,
+        "ok": true
+      },
+      {
+        "id": "A9-grid-0",
+        "seed": 4,
+        "load": 0.9,
+        "pullAway": true,
+        "rings": 0,
+        "early": false,
+        "starts": 874,
+        "slope": 9.758843159065629,
+        "ok": true
+      },
+      {
+        "id": "A9-grid-24",
+        "seed": 1,
+        "load": 1,
+        "pullAway": true,
+        "rings": 24,
+        "early": false,
+        "starts": 935,
+        "slope": 18.63670745272525,
+        "ok": true
+      },
+      {
+        "id": "A9-grid-0",
+        "seed": 3,
+        "load": 1,
+        "pullAway": true,
+        "rings": 0,
+        "early": false,
+        "starts": 972,
+        "slope": 20.432035595105674,
+        "ok": false
+      },
+      {
+        "id": "A9-grid-24",
+        "seed": 4,
+        "load": 1,
+        "pullAway": true,
+        "rings": 24,
+        "early": false,
+        "starts": 941,
+        "slope": 17.037597330367074,
+        "ok": true
+      }
+    ],
+    "grid": [
+      [
+        0.8,
+        2,
+        3,
+        0,
+        1
+      ],
+      [
+        0.9,
+        3,
+        2,
+        1,
+        0
+      ],
+      [
+        1.0,
+        1,
+        3,
+        0,
+        2
+      ]
+    ]
+  }
+}
