@@ -8,10 +8,40 @@ const dest = join(root, 'dist');
 rmSync(dest, { recursive: true, force: true });
 mkdirSync(dest);
 for (const file of [
-  'index.html', 'style.css', 'app.js', 'sky.js', 'scene.js', 'machine.js',
-  'icons.js', 'featured.json', 'art', 'fonts',
+  'index.html',
+  'style.css',
+  'app.js',
+  'sky.js',
+  'scene.js',
+  'machine.js',
+  'icons.js',
+  'featured.json',
+  'art',
+  'fonts',
 ]) {
   cpSync(join(root, file), join(dest, file), { recursive: true });
 }
 cpSync(join(root, '../packages/oauth-client/auth.js'), join(dest, 'packages/oauth-client/auth.js'));
 cpSync(join(root, '../b/coin/compose.js'), join(dest, 'coin/compose.js'));
+for (const file of [
+  'walk.js',
+  'floor.js',
+  'gallery.js',
+  'palace.js',
+  'sound.js',
+  'streams.js',
+  'walk.css',
+  '../foam/vendor/three.module.min.js',
+  '../studio/lib/band.js',
+  '../studio/lib/pfsynth-core.js',
+  '../studio/lib/piano-worker.js',
+  '../studio/vendor/pfsynth/pfsynth.wasm',
+  '../studio/vendor/pfsynth/LICENSE',
+  '../bsky/lib/sources.js',
+  '../bsky/lib/tid.js',
+  '../packages/atproto/constellation.js',
+  '../packages/atproto/bsky.js',
+  '../packages/atproto/jetstream.js',
+]) {
+  cpSync(join(root, file), join(dest, file.replace(/^\.\.\/(bsky\/)?/, '')));
+}

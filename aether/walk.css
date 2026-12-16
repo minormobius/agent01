@@ -1,0 +1,192 @@
+#mobile-walk {
+  display: none;
+}
+#vista {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s;
+}
+#vista:active {
+  cursor: grabbing;
+}
+.walking #vista {
+  opacity: 1;
+  pointer-events: auto;
+}
+.walking #world {
+  pointer-events: none;
+}
+#walk-ui {
+  display: none;
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, transparent 35%, #0c0d0933 78%, #03050388),
+    linear-gradient(#050603ea, transparent 20% 72%, #080904e8);
+}
+.walking #walk-ui {
+  display: block;
+}
+#walk-ui button {
+  pointer-events: auto;
+}
+#stick {
+  position: absolute;
+  right: 4vw;
+  bottom: 4vh;
+  border: 1px solid #dfc99199;
+  border-radius: 50%;
+  width: 100px;
+  height: 100px;
+  background: #12130db0;
+  touch-action: none;
+  box-shadow:
+    inset 0 0 0 5px #16181180,
+    inset 0 0 0 6px #ddcda342;
+}
+#stick b {
+  width: 36px;
+  height: 36px;
+  background: radial-gradient(circle at 34% 26%, #dfbe79, #6d502c 60%, #342614);
+  box-shadow: 0 4px 7px #000a;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+}
+#interact {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  position: absolute;
+  border: 1px solid #f1cc7f;
+  border-radius: 4px;
+  padding: 8px 15px;
+  background: #19180fd9;
+  color: var(--bright);
+  font: 600 17px Garamond;
+  box-shadow: 0 2px 14px #130f0ca6;
+}
+#interact:before {
+  content: '✦';
+  color: #ffdc84;
+}
+#journey {
+  position: absolute;
+  left: 50%;
+  bottom: 15%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: #ffe9b5;
+  background: #0c0d09d1;
+  border: 1px solid #caad78;
+  padding: 8px 18px;
+  gap: 18px;
+  font: 16px var(--display);
+}
+#journey small {
+  font: 16px var(--sans);
+  border-left: 1px solid #bd9b56;
+  padding-left: 16px;
+}
+.walking #reopen {
+  left: 50%;
+  transform: translateX(-50%);
+  right: auto;
+  white-space: nowrap;
+}
+.walking .compass svg {
+  transition: none;
+}
+.walking #guide {
+  font-size: 15px;
+}
+#guide {
+  opacity: 1;
+  color: #ffe2a0;
+}
+#guide:hover {
+  color: white;
+}
+.walking.writing #press {
+  display: none;
+}
+.preparing #guide span:after {
+  content: ' …';
+}
+@media (max-width: 950px) and (orientation: portrait) {
+  .walking #place {
+    bottom: auto;
+    top: 73px;
+  }
+  .walking #guide {
+    font-size: 14px;
+  }
+  #stick {
+    right: auto;
+    left: 5vw;
+    bottom: 92px;
+  }
+  .walking #reopen {
+    left: auto;
+    right: 6vw;
+    bottom: 113px;
+    transform: none;
+    padding: 0 14px;
+  }
+  #journey {
+    bottom: 208px;
+  }
+  body:not(.closed) #mobile-walk {
+    display: flex;
+    font: 600 17px Garamond;
+    padding: 10px 6px;
+  }
+}
+@media (max-height: 550px) {
+  .walking #guide {
+    display: none;
+  }
+  #stick {
+    width: 84px;
+    height: 84px;
+  }
+  .walking #reopen {
+    bottom: 12px;
+  }
+  #journey {
+    bottom: 24%;
+  }
+}
+#prints {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  display: none;
+}
+.walking #prints {
+  display: block;
+}
+#prints img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 690px;
+  height: 455px;
+  max-width: none;
+  object-fit: cover;
+  transform-origin: 0 0;
+  filter: sepia(0.18) brightness(0.91);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #vista {
+    transition: none;
+  }
+}

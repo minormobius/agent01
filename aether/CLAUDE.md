@@ -17,17 +17,17 @@ A spatial Bluesky client. Read the feed on a paper scroll, search from the obser
 | Type | frontend |
 | Owning branch | `codex/aether` |
 | Deploy | `.github/workflows/deploy-aether.yml` |
-| Uses | `auth.mino.mobi` |
+| Uses | `auth.mino.mobi`, `feed.mino.mobi` |
 | Provides | — |
 
 Machine-readable entry: [`deploy-registry.json`](../deploy-registry.json) → `surfaces[]` where `surface == "aether"`.
 
 ## How it works
 
-Run `node aether/stage.mjs` from the repo root to stage the reader, art and fonts into the ignored `aether/dist/` directory. Staging copies the shared OAuth client and the composer helpers from b/coin. Change those modules at their sources. See README.md for local checks.
+Run `node aether/stage.mjs` from the repo root to stage the reader, art and fonts into the ignored `aether/dist/` directory. Staging copies the shared OAuth client, composer helpers from b/coin, feed modules from bsky and packages/atproto, Three.js from foam and Studio’s piano and effects engines. Change those modules at their sources. See README.md for local checks.
 
 Bluesky reads use the public AppView. Writes use the shared AuthClient through auth.mino.mobi. No service passwords or custom auth routes are needed.
 
 ## Deploying
 
-Push changes to the tracked paths on `codex/aether`. The workflow ensures proxied DNS for aether.mino.mobi with route-dns.mjs and binds the plain route to worker `aether`. It checks the HTML, JS and texture at the live origin. Merging into main is independent of deployment.
+Push changes to the tracked paths on `codex/aether`. The workflow ensures proxied DNS for aether.mino.mobi with route-dns.mjs and binds the plain route to worker `aether`. It tests the walkable routes and checks the live HTML, JavaScript, texture and piano binary. Merging into main is independent of deployment.

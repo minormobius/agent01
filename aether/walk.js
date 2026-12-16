@@ -1,0 +1,336 @@
+// The reading views have fixed lenses. Between them the visitor occupies
+// a single continuous 3D space. The guide uses the same collision map as WASD.
+import { WebGLRenderer } from './foam/vendor/three.module.min.js';
+import { palace } from './palace.js';
+import { listen, chime } from './sound.js';
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+import { roomOf, centers, clear, routeTo } from './floor.js';
+const actions = ['saved', 'feed', 'search'];
+const shortest = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const $ = (s) => document.querySelector(s);
+const eye = $('#vista'),
+  stick = $('#stick'),
+  point = $('#interact');
+let p,
+  world,
+  ready,
+  run,
+  queued,
+  lastRoom,
+  cb,
+  look,
+  goal,
+  clock = 0,
+  travel = 0,
+  step = 0,
+  axisX = 0,
+  axisY = 0,
+  joystickId;
+let targetYaw = 0,
+  targetPitch = 0.25,
+  lastDraw = 0,
+  quality = 1,
+  frames = 0,
+  benchmark = 0;
+const held = new Set();
+export function walking() {
+  return Boolean(run);
+}
+export function readFrame() {
+  const post = world.pick(innerWidth / 2, innerHeight / 2);
+  if (post) cb.read(post);
+}
+export function zone() {
+  return lastRoom;
+}
+function resize() {
+  const q = Math.min(devicePixelRatio, Math.sqrt(1550000 / (innerWidth * innerHeight)));
+  world?.resize(innerWidth, innerHeight, q * quality);
+}
+addEventListener('resize', resize);
+async function build() {
+  const context = eye.getContext('webgl2', {
+    antialias: false,
+    alpha: false,
+    powerPreference: 'high-performance',
+  });
+  if (!context) return false;
+  const renderer = new WebGLRenderer({ canvas: eye, context });
+  world = await palace(renderer);
+  resize();
+}
+export function preloadWalk() {
+  if (!ready)
+    ready = build().catch((e) => {
+      console.warn('3D gallery unavailable', e);
+      return false;
+    });
+  return ready;
+}
+function stopGuide() {
+  goal = null;
+  $('#journey').hidden = true;
+}
+function release() {
+  held.clear();
+  look = null;
+  joystickId = null;
+  axisX = axisY = 0;
+  stick.firstElementChild.style.transform = '';
+}
+window.addEventListener('blur', release);
+let resume;
+export function leave() {
+  queued = null;
+  stopGuide();
+  if (!run) return;
+  resume = { ...p, room: lastRoom };
+  release();
+  run = false;
+  document.body.classList.remove('walking');
+}
+export async function walk(room, callbacks, destination, then) {
+  cb = callbacks;
+  if (!run) {
+    const key = (queued = {});
+    document.body.classList.add('preparing');
+    await preloadWalk();
+    document.body.classList.remove('preparing');
+    if (key !== queued) return;
+    if (key.manual) destination = undefined;
+    queued = null;
+    if (!world) {
+      release();
+      cb.fallback();
+      then?.();
+      return;
+    }
+    p = { x: centers[room], z: 1.35, yaw: 0, pitch: 0.25 };
+    if (resume?.room === room) Object.assign(p, resume);
+    targetYaw = p.yaw;
+    targetPitch = p.pitch;
+    lastRoom = room;
+    point.hidden = true;
+    world.hang(cb.gallery());
+    resize();
+    world.draw(p, 0, clock);
+    document.body.classList.add('walking');
+    run = true;
+    lastDraw = benchmark = performance.now();
+    frames = 0;
+    cb.room(room);
+    requestAnimationFrame(frame);
+  }
+  if (destination !== undefined) guide(destination, then);
+}
+export function guide(n, then) {
+  const route = routeTo(p, n);
+  goal = { route, then };
+  $('#journey').hidden = false;
+  $('#journey span').textContent = cb.names[n];
+}
+$('#journey').onclick = stopGuide;
+const moveKeys = [
+  'KeyW',
+  'KeyS',
+  'KeyA',
+  'KeyD',
+  'ArrowUp',
+  'ArrowDown',
+  'ArrowLeft',
+  'ArrowRight',
+  'ShiftLeft',
+  'ShiftRight',
+  'KeyQ',
+  'KeyE',
+];
+export function keyDown(e) {
+  if (run && e.code === 'KeyF' && !point.hidden) {
+    point.click();
+    e.preventDefault();
+    return;
+  }
+  if (!moveKeys.includes(e.code) || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (!run && (!e.code.startsWith('Key') || ['KeyQ', 'KeyE'].includes(e.code))) return;
+  e.preventDefault();
+  if (!run && !queued) cb.begin();
+  if (queued) queued.manual = true;
+  held.add(e.code);
+  if (goal) stopGuide();
+}
+export function configure(cbIn) {
+  cb = cbIn;
+}
+addEventListener('keyup', (e) => held.delete(e.code));
+eye.onpointerdown = (e) => {
+  if (look) return;
+  stopGuide();
+  eye.setPointerCapture(e.pointerId);
+  look = { x: e.clientX, y: e.clientY, id: e.pointerId, distance: 0 };
+};
+eye.onpointermove = (e) => {
+  if (look?.id !== e.pointerId) return;
+  look.distance += Math.hypot(e.clientX - look.x, e.clientY - look.y);
+  targetYaw -= ((e.clientX - look.x) * 2.6) / Math.min(innerWidth, 900);
+  targetPitch = clamp(targetPitch + ((e.clientY - look.y) * 2) / innerHeight, -1.1, 1.3);
+  look.x = e.clientX;
+  look.y = e.clientY;
+};
+eye.onpointerup = (e) => {
+  if (look?.id === e.pointerId && look.distance < 7) {
+    const post = world.pick(e.clientX, e.clientY);
+    if (post) cb.read(post);
+  }
+};
+eye.onlostpointercapture = () => (look = null);
+function pad(e) {
+  if (e.pointerId !== joystickId) return;
+  const r = stick.getBoundingClientRect();
+  const dx = e.clientX - r.x - r.width / 2,
+    dy = e.clientY - r.y - r.height / 2;
+  const len = Math.max(32, Math.hypot(dx, dy));
+  axisX = dx / len;
+  axisY = -dy / len;
+  stick.firstElementChild.style.transform = 'translate(' + axisX * 30 + 'px,' + -axisY * 30 + 'px)';
+}
+stick.onpointerdown = (e) => {
+  stopGuide();
+  joystickId = e.pointerId;
+  stick.setPointerCapture(e.pointerId);
+  pad(e);
+};
+stick.onpointermove = pad;
+stick.onlostpointercapture = () => {
+  axisX = axisY = 0;
+  joystickId = null;
+  stick.firstElementChild.style.transform = '';
+};
+eye.onwheel = (e) => {
+  e.preventDefault();
+  stopGuide();
+  move(Math.sin(p.yaw), -Math.cos(p.yaw), clamp(-e.deltaY * 0.011, -1.3, 1.3));
+};
+function move(dx, dz, meters) {
+  const parts = Math.max(1, Math.ceil(Math.abs(meters) / 0.14));
+  const x = p.x,
+    z = p.z;
+  for (let j = 0; j < parts; j++) {
+    const nx = p.x + (dx * meters) / parts,
+      nz = p.z + (dz * meters) / parts;
+    if (clear(nx, p.z)) p.x = nx;
+    if (clear(p.x, nz)) p.z = nz;
+  }
+  const distance = Math.hypot(x - p.x, z - p.z);
+  travel += distance;
+  if (travel > step + (goal ? 2.6 : 1.03)) {
+    chime('step');
+    step = travel;
+  }
+  return distance;
+}
+function steer(dt) {
+  if (goal) {
+    const [x, z] = goal.route[0];
+    const dx = x - p.x,
+      dz = z - p.z,
+      len = Math.hypot(dx, dz);
+    const finish = goal.route.length === 1;
+    targetPitch = finish && len < 6 ? 0.25 : 0.035;
+    if (len < 0.065) {
+      if (!finish) {
+        goal.route.shift();
+        return;
+      }
+      targetYaw = p.yaw + shortest(-p.yaw);
+      if (Math.abs(targetYaw - p.yaw) < 0.025) {
+        const fn = goal.then;
+        stopGuide();
+        fn?.();
+      }
+      return;
+    }
+    const angle = Math.atan2(dx, -dz);
+    targetYaw = p.yaw + shortest(angle - p.yaw);
+    if (finish && len < 6) targetYaw += shortest(-angle) * (1 - len / 6);
+    const pace =
+      clamp(len * 3.75, 2.7, 12) * clamp(1.25 - Math.abs(shortest(targetYaw - p.yaw)) * 0.7, 0.12, 1);
+    if (move(dx / len, dz / len, Math.min(len, pace * dt)) < 0.0001 && dt > 0) stopGuide();
+    return;
+  }
+  const key = (k) => +held.has(k);
+  targetYaw += (key('ArrowRight') - key('ArrowLeft')) * dt * 1.95;
+  targetPitch = clamp(targetPitch + (key('KeyE') - key('KeyQ')) * dt * 1.1, -1.1, 1.3);
+  const f = clamp(key('KeyW') + key('ArrowUp') - key('KeyS') - key('ArrowDown') + axisY, -1, 1);
+  const r = key('KeyD') - key('KeyA') + axisX;
+  const speed = key('ShiftLeft') || key('ShiftRight') ? 9.2 : 5.15;
+  const sin = Math.sin(p.yaw),
+    cos = Math.cos(p.yaw);
+  move(f * sin + r * cos, r * sin - f * cos, (speed * dt) / Math.max(1, Math.hypot(f, r)));
+}
+function interaction() {
+  const room = roomOf(p.x),
+    cx = centers[room];
+  if (!goal && Math.abs(p.x - cx) > 7) {
+    const post = world.pick(innerWidth / 2, innerHeight / 2);
+    if (post) {
+      point.hidden = false;
+      point.style.left = '50%';
+      point.style.top = '76%';
+      point.dataset.action = 'exhibit';
+      point.querySelector('span').textContent = 'Read post';
+      return;
+    }
+  }
+  const canSee = !goal && p.z > -7.6 && Math.abs(p.x - cx) < 9;
+  const xy = canSee && world.project(cx, room === 1 ? 3.22 : 4.5, -8.34);
+  point.hidden = !xy || xy[0] < 60 || xy[0] > innerWidth - 60 || xy[1] < 92 || xy[1] > innerHeight - 110;
+  if (!point.hidden) {
+    point.style.left = xy[0] + 'px';
+    point.style.top = xy[1] + 'px';
+    point.dataset.action = room === 1 ? 'compose' : actions[room];
+    point.querySelector('span').textContent = ['Saved posts', 'Compose', 'Search'][room];
+  }
+}
+function frame(now) {
+  if (!run) return;
+  const paused = document.querySelector('dialog[open]') || document.hidden;
+  const dt = paused ? 0 : clamp((now - lastDraw) / 1000, 0, goal ? 0.44 : 0.16);
+  lastDraw = now;
+  if (paused) {
+    release();
+    requestAnimationFrame(frame);
+    return;
+  }
+  const was = travel;
+  steer(dt);
+  if (!run) return;
+  const k = 1 - Math.exp(-dt * (goal ? 5 : 16));
+  p.yaw += shortest(targetYaw - p.yaw) * k;
+  p.pitch += (targetPitch - p.pitch) * k;
+  const room = roomOf(p.x);
+  if (room !== lastRoom) {
+    lastRoom = room;
+    cb.room(room);
+    chime('room');
+  }
+  clock += dt;
+  const bob = reduced.matches || travel === was || goal ? 0 : 0.027 * Math.sin(travel * 6);
+  world.draw(p, bob, reduced.matches ? 0 : clock);
+  listen(p.x, p.z, p.yaw);
+  $('.compass svg').style.transform = 'rotate(' + -p.yaw + 'rad)';
+  interaction();
+  frames++;
+  if (now - benchmark > 1800) {
+    // Bound GPU work on mobile and on browsers with software graphics.
+    const fps = (1000 * frames) / (now - benchmark);
+    const next = fps < 12 ? 0.6 : fps < 30 ? 0.8 : quality;
+    if (next < quality) {
+      quality = next;
+      resize();
+    }
+    frames = 0;
+    benchmark = now;
+  }
+  requestAnimationFrame(frame);
+}

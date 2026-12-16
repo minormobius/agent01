@@ -1,6 +1,9 @@
+import { FEEDS, page, conversation, notifications, watch } from './streams.js';
+import * as fpv from './walk.js';
+import { sound, chime, listen } from './sound.js';
 import { strike } from './machine.js';
 import { icon, rose } from './icons.js';
-import { visit, focusCamera } from './scene.js';
+import { arrive, visit, focusCamera } from './scene.js';
 import { auth, trusted, featured, topics, read, timeline, visible, publish, scope, ref } from './sky.js';
 import { textLength, postUrl } from './coin/compose.js';
 const $ = (s) => document.querySelector(s);
@@ -20,6 +23,7 @@ const esc = (s) =>
 const url = (s) => (/^https?:\/\//i.test(s) ? esc(s) : '');
 const button = (action, glyph, label, extra = '') =>
   `<button title="${esc(label)}" aria-label="${esc(label)}" data-action="${action}" ${extra}>${icon(glyph)}</button>`;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const rooms = ['The Archive', 'The Great Hall', 'Observatory'];
 const saved = JSON.parse(localStorage.getItem('aether.saved') || '[]');
 let deck = {
@@ -28,6 +32,9 @@ let deck = {
   index: 0,
   sources: topics.Discover.map((actor) => ({ actor })),
 };
+let unsubscribe,
+  threadLinks = [],
+  activityList = [];
 let mode = 'feed',
   room = 1,
   book,
@@ -103,6 +110,7 @@ function actions(p) {
     ${button('share', 'share', 'Share post')}</div>`;
 }
 function bar(title, first = 'refresh', glyph = first) {
+  $('#arrivals')?.remove();
   head.innerHTML =
     button(first, glyph, first === 'refresh' ? 'Refresh feed' : 'Back') +
     title +
@@ -115,7 +123,7 @@ function render() {
   document
     .querySelectorAll('nav button')
     .forEach((b) => b.classList.toggle('active', b.dataset.action === mode));
-  $('#room').textContent = rooms[room];
+  if (!fpv.walking()) $('#room').textContent = rooms[room];
   if (mode === 'compose') return compose();
   if (mode === 'search') return search();
   if (mode === 'thread') return thread();
@@ -125,10 +133,29 @@ function render() {
   bar(
     feed
       ? `<button id="switch" data-action="switch">${label}${icon('down')}</button>`
-      : `<h1>${esc(label)}</h1>`,
+      : mode === 'author'
+        ? `<div class="profile-tabs">${['Posts', 'Media', 'Activity'].map((tab, i) => `<button data-action="profileTab" data-index="${i}" aria-pressed="${i === Number(authorDeck.media)}">${tab}</button>`).join('')}</div>`
+        : `<h1>${esc(label)}</h1>`,
     feed ? 'refresh' : 'back',
   );
+  if (feed && deck.arrivals) {
+    head.insertAdjacentHTML('afterend', '<button id="arrivals" data-action="arrivals"></button>');
+    updateLive();
+  }
   if (!p) {
+    if (feed && deck.label === 'Liked' && !deck.sources.length)
+      return problem(
+        'The Liked feed has no posts right now.',
+        'popular',
+        'See Simcluster sorted by likes',
+      );
+    if (mode !== 'saved' && active().error) return problem(active().error, 'retry', 'Try again');
+    if (mode !== 'saved' && !active().sources?.length)
+      return problem(
+        'No public posts in this feed.',
+        feed ? 'switch' : 'back',
+        feed ? 'Choose feed' : 'Back',
+      );
     content.innerHTML =
       mode === 'saved'
         ? `<div class="panel">${icon('bookmark')}<h2>No saved posts</h2>Use the bookmark on a post to keep it here on this device.<button data-action="feed" class="primary">Read feed</button></div>`
@@ -155,6 +182,7 @@ function modal(title, body, klass = '') {
   popup.className = klass;
   inside.innerHTML = (title ? `<h2>${title}</h2>` : '') + body;
   popup.showModal();
+  popup.scrollTop = 0;
 }
 function choice(action, glyph, title, info = '', extra = '') {
   return `<button class="choice" data-action="${action}" ${extra}>${icon(glyph)}<span>${esc(title)}<small>${esc(info)}</small></span></button>`;
@@ -162,9 +190,68 @@ function choice(action, glyph, title, info = '', extra = '') {
 const primary = (action, text, glyph) =>
   `<button class="primary" data-action="${action}">${glyph ? icon(glyph) : ''}${esc(text)}</button>`;
 function show() {
+  if (fpv.walking()) arrive(fpv.zone());
+  fpv.leave();
+  $('.compass svg').style.transform = '';
+  $('#guide span').textContent = 'Walk through the halls';
+  $('#guide').dataset.action = 'walk';
+  $('#room').textContent = rooms[room];
   if (document.body.classList.contains('closed')) focusCamera(0, 0, 0);
   document.body.classList.remove('closed');
   $('#reader').inert = false;
+}
+let exhibitPost;
+const controls = {
+  gallery() {
+    const start = deck.posts.slice(deck.index, deck.index + 8);
+    return start.concat(deck.posts.slice(0, Math.min(8 - start.length, deck.index)));
+  },
+  read(post) {
+    exhibitPost = post;
+    const src = (post.embed?.media || post.embed)?.images?.[0];
+    modal(
+      esc(post.author.displayName || post.author.handle),
+      `<div class="meta">@${esc(post.author.handle)} · ${stamp(post)}</div>
+        <p class="copy" dir="auto">${rich(post.record)}</p>
+        ${src ? `<img src="${url(src.fullsize || src.thumb)}" alt="${esc(src.alt)}">` : ''}
+        ${primary('exhibitOpen', 'Open in reader', 'scroll')}`,
+      'exhibit',
+    );
+    chime('page');
+  },
+  names: rooms,
+  begin: () => explore(),
+  room(n) {
+    $('#room').textContent = rooms[n];
+    $('#reopen').innerHTML =
+      icon(['bookmark', 'scroll', 'search'][n]) + ['Saved', 'Read feed', 'Search'][n];
+    $('#guide span').textContent = matchMedia('(pointer:coarse)').matches
+      ? 'Pad to walk · Drag to look'
+      : 'WASD to walk · Drag to look';
+    $('#guide').dataset.action = 'help';
+  },
+  fallback() {
+    toast('3D needs WebGL. Use the compass to visit each hall.');
+  },
+};
+fpv.configure(controls);
+if (!navigator.connection?.saveData && window.WebGL2RenderingContext && $('#scene').getContext('webgl2'))
+  setTimeout(() => fpv.preloadWalk(), 1200);
+function explore(dest, then) {
+  popup.close();
+  if (!fpv.walking()) hide();
+  fpv.walk(room, controls, dest, then);
+}
+function travelTo(to) {
+  const n = to === 'saved' ? 0 : to === 'search' ? 2 : 1;
+  popup.close();
+  if (reduced.matches && n !== room) chime('room');
+  if ((n === room && !fpv.walking()) || (fpv.walking() && n === fpv.zone()) || reduced.matches) go(to);
+  else explore(n, () => go(to));
+}
+function returnToDesk() {
+  if (fpv.walking() && fpv.zone() !== room) go(['saved', 'feed', 'search'][fpv.zone()]);
+  else show();
 }
 function hide() {
   document.body.classList.add('closed');
@@ -181,7 +268,8 @@ function go(to, value) {
   popup.close();
   show();
   if (['feed', 'saved', 'search'].includes(to)) trail = [];
-  else if (mode !== to) trail.push({ mode, room, threadPost, authorDeck, book });
+  else if (mode !== to || to === 'thread' || (to === 'author' && value.actor !== authorDeck.actor))
+    trail.push({ mode, room, threadPost, authorDeck, book });
   mode = to;
   if (to === 'author') authorDeck = value;
   if (to === 'thread') threadPost = value;
@@ -190,11 +278,15 @@ function go(to, value) {
   if (to === 'search') room = 2;
   if (to === 'saved') room = 0;
   visit(room);
+  listen((room - 1) * 32, 0, 0);
   if (to === 'compose') focusCamera(145, 125, 0.33);
   render();
 }
-function back() {
-  if (!trail.length) return go('feed');
+function back(arrived = false) {
+  if (!trail.length) return travelTo('feed');
+  const from = trail.at(-1);
+  if (!arrived && room !== from.room && !reduced.matches) return explore(from.room, () => back(true));
+  if (arrived) show();
   const previous = trail.pop(),
     prev = previous.mode;
   mode = prev;
@@ -207,12 +299,13 @@ function back() {
     book.index = Math.max(0, Math.min(book.index, saved.length - 1));
   }
   visit(room);
+  listen((room - 1) * 32, 0, 0);
   render();
 }
 function navigate(dir) {
-  const wasHidden = document.body.classList.contains('closed');
-  go(['saved', 'feed', 'search'][(room + dir + 3) % 3]);
-  if (wasHidden) hide();
+  const n = ((fpv.walking() ? fpv.zone() : room) + dir + 3) % 3;
+  if (fpv.walking()) fpv.guide(n);
+  else travelTo(['saved', 'feed', 'search'][n]);
 }
 function problem(message, action, label) {
   content.innerHTML = `<div class="panel">${esc(message)}${primary(action, label)}</div>`;
@@ -221,26 +314,27 @@ async function more(d) {
   if (d.pending) return d.pending;
   d.pending = (async () => {
     try {
-      const { posts, next } = await timeline(d.sources);
+      d.error = null;
+      const { posts, next } =
+        d.generator || d.actor ? await page(d.sources[0]) : await timeline(d.sources);
       d.sources = next;
       const seen = new Set(d.posts.map((p) => p.uri));
+      if (d.label === 'Top likes') posts.sort((a, b) => b.likeCount - a.likeCount);
       for (const p of posts)
         if (!seen.has(p.uri)) {
           seen.add(p.uri);
           d.posts.push(p);
         }
       if (active() !== d || !['feed', 'author'].includes(mode)) return;
-      if (!d.posts.length)
-        problem(
-          'No public posts in this feed.',
-          mode === 'feed' ? 'switch' : 'back',
-          mode === 'feed' ? 'Choose feed' : 'Back',
-        );
-      else if (!$('.count')) render();
-      else $('.count').innerHTML = pad(d.index + 1) + '<em>/</em>' + pad(d.posts.length);
+      if (!d.posts.length || !$('.count')) render();
+      else {
+        $('.count').innerHTML = pad(d.index + 1) + '<em>/</em>' + pad(d.posts.length);
+        $('[data-action=next]').disabled = !next.length && d.index === d.posts.length - 1;
+      }
     } catch (e) {
+      d.error = 'Could not load these posts. Check the connection and try again.';
       if (active() === d && !d.posts.length && ['author', 'feed'].includes(mode))
-        problem(e.message, 'retry', 'Try again');
+        problem(d.error, 'retry', 'Try again');
       else toast('Unable to load more posts. Check your connection.');
     } finally {
       d.pending = null;
@@ -248,14 +342,77 @@ async function more(d) {
   })();
   return d.pending;
 }
-async function choose(label, actors = topics[label]) {
-  deck = { label, index: 0, posts: [], sources: actors.map((actor) => ({ actor })), actors };
-  go('feed');
-  await more(deck);
+
+function updateLive() {
+  const el = $('#arrivals');
+  if (!el || !deck.arrivals) return;
+  const n = deck.arrivals.length;
+  el.textContent = n
+    ? `↑ ${n} new post${n === 1 ? '' : 's'}`
+    : deck.connected
+      ? '● Live · Following'
+      : 'Following · Connecting…';
+  el.disabled = !n;
 }
-async function openProfile(actor) {
-  go('author', { index: 0, label: 'Profile', posts: [], sources: [{ actor }] });
+async function choose(label, actors = topics[label], generator, live) {
+  unsubscribe?.();
+  const d = (deck = {
+    label,
+    index: 0,
+    posts: [],
+    sources: generator ? [{ generator }] : actors.map((actor) => ({ actor })),
+    actors,
+    generator,
+    live,
+  });
+  if (live) {
+    d.arrivals = [];
+    unsubscribe = watch(
+      live,
+      (posts) => {
+        if (d !== deck) return;
+        const seen = new Set([...d.posts, ...d.arrivals].map((p) => p.uri));
+        const fresh = posts.filter((p) => !seen.has(p.uri));
+        d.arrivals = [...fresh, ...d.arrivals]
+          .sort((a, b) => b.indexedAt.localeCompare(a.indexedAt))
+          .slice(0, 100);
+        updateLive();
+      },
+      (connected) => {
+        d.connected = connected;
+        updateLive();
+      },
+    );
+  }
+  go('feed');
+  await more(d);
+}
+async function openProfile(actor, media = false) {
+  go('author', { index: 0, label: 'Profile', actor, media, posts: [], sources: [{ actor, media }] });
   await more(authorDeck);
+}
+async function activity(actor) {
+  modal('Public activity', '<p id="activity">Loading recent public activity…</p>');
+  const el = $('#activity');
+  const rows = await notifications(actor, { postDepth: 5 });
+  if (!el.isConnected) return;
+  activityList = rows.filter(
+    (n) => n.actor && visible({ record: {}, author: n.actor }) && (!n.replyPost || visible(n.replyPost)),
+  );
+  el.outerHTML =
+    '<p>Recent follows and interactions on the last five posts, from the public index.</p>' +
+    (activityList
+      .map(({ actor: a, kind, at }, i) =>
+        choice(
+          'activityPerson',
+          { like: 'heart', reply: 'reply', follow: 'user' }[kind],
+          a.displayName || a.handle,
+          { like: 'Liked a post', reply: 'Replied', follow: 'Followed' }[kind] +
+            (at ? ' · ' + new Date(at).toLocaleString() : ''),
+          `data-index="${i}"`,
+        ),
+      )
+      .join('') || '<p>No recent activity found.</p>');
 }
 async function turn(delta) {
   if (!['feed', 'saved', 'author'].includes(mode)) return;
@@ -265,7 +422,7 @@ async function turn(delta) {
   d.index += delta;
   render();
   chime('page');
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (!reduced.matches) {
     content.animate(
       [
         { transform: `translateY(${delta * 40}px)`, opacity: 0.15 },
@@ -284,37 +441,49 @@ function preload(d) {
 function feeds() {
   modal(
     'Choose feed',
-    Object.keys(topics)
-      .map((name, i) =>
-        choice(
-          'choose',
-          ['compass', 'photo', 'search', 'book', 'sky'][i],
-          name,
-          [
-            'Selected posts and recent discoveries',
-            'Mountain and nature photography',
-            'Space agencies and daily sky images',
-            'Romantic painters on Bluesky',
-            'News from @bsky.app',
-          ][i],
-          `data-name="${name}"`,
-        ),
-      )
-      .join('') + choice('following', 'user', 'Following', 'Recent public posts from up to 25 follows'),
+    FEEDS.map((f, i) =>
+      choice(
+        'community',
+        i ? 'heart' : 'compass',
+        i ? 'Liked' : 'Simcluster',
+        i ? 'Popular likes in those communities' : 'Posts crossing Bluesky communities',
+        `data-index="${i}"`,
+      ),
+    ).join('') +
+      choice('following', 'user', 'Following', 'Recent posts and live updates') +
+      Object.keys(topics)
+        .map((name, i) =>
+          choice(
+            'choose',
+            ['compass', 'photo', 'search', 'book', 'sky'][i],
+            name,
+            [
+              'Selected posts and recent discoveries',
+              'Mountain and nature photography',
+              'Space agencies and daily sky images',
+              'Romantic painters on Bluesky',
+              'News from @bsky.app',
+            ][i],
+            `data-name="${name}"`,
+          ),
+        )
+        .join(''),
   );
 }
 async function following(handle) {
   if (!handle) {
     modal(
       'Following',
-      `<form id="follows"><label>Bluesky handle<input name="handle" placeholder="name.bsky.social" required autofocus></label><button type="submit" class="primary">Read following</button><p>Read the latest public posts from the first 25 accounts this profile follows.</p></form>`,
+      `<form id="follows"><label>Bluesky handle<input name="handle" placeholder="name.bsky.social" required autofocus></label><button type="submit" class="primary">Read following</button><p>Read recent posts from the first 25 follows, with live updates from up to 100.</p></form>`,
     );
     return;
   }
-  const { follows } = await read('graph.getFollows', { actor: handle.replace(/^@/, ''), limit: 25 });
+  const { follows } = await read('graph.getFollows', { actor: handle.replace(/^@/, ''), limit: 100 });
   if (!follows.length) throw Error('No public follows found.');
   await choose(
     'Following',
+    follows.slice(0, 25).map((f) => f.did),
+    undefined,
     follows.map((f) => f.did),
   );
 }
@@ -362,19 +531,27 @@ async function thread() {
   const p = threadPost;
   bar('<h1>Replies</h1>', 'back');
   content.innerHTML =
-    byline(p) + `<p class="copy">${rich(p.record)}</p><div id="replies">Reading replies…</div>`;
+    byline(p) +
+    `<p class="copy" dir="auto">${rich(p.record)}</p>${media(p)}<div id="replies">Reading replies…</div>`;
   foot.innerHTML = primary('reply', 'Write a reply', 'quill');
   const box = $('#replies');
   try {
-    const { thread } = await read('feed.getPostThread', { uri: p.uri, depth: 1, parentHeight: 0 });
-    box.innerHTML =
-      thread.replies
-        ?.filter((r) => visible(r.post))
-        .map(
-          ({ post: q }) =>
-            `<div class="response"><strong>${esc(q.author.displayName || q.author.handle)}</strong><small class="meta"> · ${stamp(q)}</small><div dir="auto">${rich(q.record)}</div><a target="_blank" rel="noopener noreferrer" href="${url(postUrl(q.uri))}" class="meta">Open reply</a></div>`,
-        )
-        .join('') || 'No public replies yet.';
+    const { parents, children } = await conversation(p.uri);
+    if (!box.isConnected) return;
+    threadLinks = [];
+    function entry(q) {
+      const i = threadLinks.push(q) - 1;
+      return `<div class="response" style="margin-left:${Math.min(4, q.level || 0) * 0.65}em">
+      <button class="thread-author" data-action="threadAuthor" data-index="${i}">${esc(q.author.displayName || q.author.handle)} <small class="meta">${stamp(q)}</small></button>
+      <div dir="auto">${rich(q.record) || 'Attachment'}</div>
+      <button data-action="branch" data-index="${i}" class="meta">Read thread ${icon('next')}</button></div>`;
+    }
+    if (parents.length)
+      content.insertAdjacentHTML(
+        'afterbegin',
+        `<details class="parents"><summary>${parents.length} earlier post${parents.length === 1 ? '' : 's'}</summary>${parents.map(entry).join('')}</details>`,
+      );
+    box.innerHTML = children.map(entry).join('') || 'No public replies yet.';
   } catch {
     box.textContent = 'Could not load replies.';
   }
@@ -430,7 +607,7 @@ function compose() {
     $('.counter').textContent = n + ' / 300';
     $('.send button').disabled = !field.value.trim() || n > 300;
     localStorage.setItem(draftKey(), field.value);
-    if (event) chime('type');
+    if (event) chime(event.inputType === 'insertLineBreak' ? 'carriage' : 'type');
   };
   field.oninput();
   if (!matchMedia('(pointer: coarse)').matches) field.focus();
@@ -487,70 +664,11 @@ async function react(kind) {
   if (current() === p && $('.actions')) $('.actions').outerHTML = actions(p);
 }
 
-let audio, output, noise;
-function sound() {
-  if (!audio) {
-    audio = new AudioContext();
-    output = audio.createGain();
-    output.gain.value = 0;
-    output.connect(audio.destination);
-    // Very slow beating pairs and filtered air fill the vault.
-    for (const hz of [73.42, 110, 146.83, 147.03, 220.22, 293.72, 440.2]) {
-      const o = audio.createOscillator(),
-        g = audio.createGain();
-      o.frequency.value = hz;
-      g.gain.value = 2.3 / hz;
-      o.connect(g).connect(output);
-      o.start();
-    }
-    noise = audio.createBuffer(1, audio.sampleRate * 5, audio.sampleRate);
-    const samples = noise.getChannelData(0);
-    for (let i = 0; i < samples.length; i++) samples[i] = Math.random() - 0.5;
-    const air = audio.createBufferSource(),
-      filter = audio.createBiquadFilter(),
-      g = audio.createGain();
-    filter.frequency.value = 380;
-    g.gain.value = 0.18;
-    air.buffer = noise;
-    air.loop = true;
-    air.connect(filter).connect(g).connect(output);
-    air.start();
-  }
-  audio.resume();
-  const enabled = $('#sound').getAttribute('aria-pressed') !== 'true';
-  output.gain.setTargetAtTime(enabled ? 1 : 0, audio.currentTime, 0.18);
-  $('#sound').setAttribute('aria-pressed', enabled);
-  $('#sound').innerHTML = icon(enabled ? 'volume' : 'mute');
-  $('#sound').ariaLabel = $('#sound').title = enabled ? 'Mute sound' : 'Enable sound';
-}
-function chime(type) {
-  if (!audio || output.gain.value < 0.01) return;
-  const now = audio.currentTime;
-  const click = audio.createBufferSource(),
-    filter = audio.createBiquadFilter(),
-    v = audio.createGain();
-  filter.type = 'bandpass';
-  filter.frequency.value = type === 'page' ? 810 : 1700 + Math.random() * 700;
-  click.buffer = noise;
-  v.gain.setValueAtTime(0.32, now);
-  v.gain.exponentialRampToValueAtTime(0.001, now + (type === 'page' ? 0.32 : 0.065));
-  click.connect(filter).connect(v).connect(output);
-  click.start(now, Math.random());
-  click.stop(now + 0.4);
-  if (type === 'type') return;
-  const o = audio.createOscillator(),
-    g = audio.createGain();
-  o.frequency.value = type === 'page' ? 587.33 : [440, 659, 880][room];
-  g.gain.setValueAtTime(0.038, now);
-  g.gain.exponentialRampToValueAtTime(0.0001, now + 1.7);
-  o.connect(g).connect(output);
-  o.start();
-  o.stop(now + 2);
-}
 function map() {
   modal(
     'The halls',
-    choice('saved', 'book', rooms[0], 'Revisit saved posts') +
+    choice('walk', 'compass', 'Walk the halls', 'First-person exploration') +
+      choice('saved', 'book', rooms[0], 'Revisit saved posts') +
       choice('feed', 'scroll', rooms[1], 'Read the feed and compose') +
       choice('search', 'search', rooms[2], 'Search Bluesky accounts') +
       choice('help', 'compass', 'How to explore'),
@@ -559,7 +677,7 @@ function map() {
 function help() {
   modal(
     'Exploration',
-    `<p>Drag the scene to look around. Scroll over the hall or double-tap to zoom. Touch a glint of light to use an object.</p><p>Close the paper to explore the full room. Use the compass to travel between halls.</p><p>Turn pages with a swipe, the arrow keys or the mouse wheel over the paper. Press Escape to step back.</p>${primary('map', 'View halls', 'compass')}`,
+    `<p>Walk with WASD or drag the round pad. Drag the view to look around. Arrow keys turn and move, Shift speeds up, and Q and E tilt the view.</p><p>Walk west to the Archive or east to the Observatory. Tap a framed post on either bridge to read it. Press F to use the highlighted object. Use the compass to start a guided walk. Move to take over. Press Escape to return to the paper.</p><p>Turn pages with a swipe, the arrow keys or the mouse wheel over the paper. Press Escape to step back.</p>${primary('map', 'View halls', 'compass')}`,
   );
 }
 function enlarge(i) {
@@ -574,33 +692,40 @@ function enlarge(i) {
 }
 async function handle(action, b) {
   if (['feed', 'search', 'saved'].includes(action)) {
-    go(action);
-    chime('room');
+    travelTo(action);
     return;
   }
   switch (action) {
+    case 'exhibit':
+      fpv.readFrame();
+      break;
+    case 'exhibitOpen': {
+      const index = deck.posts.findIndex((p) => p.uri === exhibitPost.uri);
+      if (index >= 0) deck.index = index;
+      travelTo('feed');
+      break;
+    }
     case 'home':
-      go('feed');
+      travelTo('feed');
       break;
     case 'map':
       map();
       break;
     case 'left':
       navigate(-1);
-      chime('room');
       break;
     case 'right':
       navigate(1);
-      chime('room');
       break;
     case 'help':
       help();
       break;
+    case 'walk':
     case 'hide':
-      hide();
+      explore();
       break;
     case 'show':
-      show();
+      returnToDesk();
       break;
     case 'close':
       popup.close();
@@ -613,8 +738,36 @@ async function handle(action, b) {
     case 'next':
       return turn(1);
     case 'refresh':
-      return choose(deck.label, deck.actors);
+      return choose(deck.label, deck.actors, deck.generator, deck.live);
+    case 'popular':
+      return choose('Top likes', undefined, FEEDS[0].uri);
+    case 'community': {
+      const i = Number(b.dataset.index);
+      return choose(i ? 'Liked' : 'Simcluster', undefined, FEEDS[i].uri);
+    }
+    case 'arrivals': {
+      const seen = new Set(deck.arrivals.map((p) => p.uri));
+      deck.posts = [...deck.arrivals, ...deck.posts.filter((p) => !seen.has(p.uri))];
+      deck.index = 0;
+      deck.arrivals = [];
+      render();
+      chime('page');
+      break;
+    }
+    case 'profileTab': {
+      const i = Number(b.dataset.index);
+      if (i === 2) return activity(authorDeck.actor);
+      if (i !== Number(authorDeck.media)) return openProfile(authorDeck.actor, i === 1);
+      break;
+    }
+    case 'activityPerson':
+      return openProfile(activityList[b.dataset.index].actorDid);
+    case 'threadAuthor':
+      return openProfile(threadLinks[b.dataset.index].author.did);
+    case 'branch':
+      return go('thread', threadLinks[b.dataset.index]);
     case 'retry':
+      content.textContent = 'Retrieving posts…';
       return more(active());
     case 'switch':
       feeds();
@@ -635,11 +788,11 @@ async function handle(action, b) {
       break;
     case 'reply':
       replyTo = threadPost;
-      go('compose');
+      travelTo('compose');
       break;
     case 'compose':
       replyTo = null;
-      go('compose');
+      travelTo('compose');
       break;
     case 'publish':
       return send();
@@ -676,7 +829,9 @@ async function handle(action, b) {
     case 'mine':
       return openProfile(auth.getUser().did);
     case 'logout':
+      unsubscribe?.();
       await auth.logout();
+      if (deck.live) return choose('Discover');
       popup.close();
       go('feed');
       break;
@@ -735,12 +890,14 @@ document.addEventListener('keydown', (e) => {
   if (popup.open) return;
   const closed = document.body.classList.contains('closed');
   if (e.key === 'Escape') {
-    if (closed) show();
+    if (closed) returnToDesk();
     else if (mode !== 'feed') back();
-    else hide();
+    else explore();
     return;
   }
   if (e.target.matches('input,textarea') || e.altKey || e.metaKey || e.ctrlKey) return;
+  fpv.keyDown(e);
+  if (e.defaultPrevented) return;
   const dir = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -1, ArrowDown: 1 }[e.key];
   if (dir) {
     e.preventDefault();
@@ -786,7 +943,7 @@ document.onfullscreenchange = () => {
 if (trusted) {
   auth.onAuthChange((user) => {
     $('#login span').textContent = user ? 'Account' : 'Sign in';
-    if (mode === 'feed') render();
+    if (mode === 'feed' && !fpv.walking()) render();
   });
   auth.init().catch(fail);
 }
@@ -819,3 +976,6 @@ async function syncFeatured(d) {
 preload(deck);
 syncFeatured(deck);
 more(deck);
+
+// A shareable entrance directly onto the gallery floor.
+if (new URLSearchParams(location.search).has('walk')) explore();

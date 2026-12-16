@@ -1220,3 +1220,67 @@ dialog.photo {
     gap: 1px;
   }
 }
+.profile-tabs {
+  display: flex;
+  gap: clamp(9px, 3cqw, 17px);
+  font: 600 clamp(15px, 4.7cqw, 21px) Garamond;
+}
+.profile-tabs button {
+  border-bottom: 1px solid transparent;
+  padding: 2px 0;
+}
+.profile-tabs button[aria-pressed='true'] {
+  border-color: currentColor;
+  color: #774320;
+}
+#arrivals {
+  font: 600 16px var(--sans);
+  margin: 0 auto 6px;
+  color: #784120;
+}
+#arrivals:disabled {
+  opacity: 0.82;
+}
+.parents {
+  font-size: 0.9em;
+  margin-bottom: 12px;
+}
+.parents summary {
+  cursor: pointer;
+}
+.response .meta .icon {
+  width: 0.86em;
+}
+.thread-author {
+  justify-content: start;
+  font-weight: 600;
+  text-align: left;
+  margin-bottom: 4px;
+}
+.thread-author small {
+  font-weight: 400;
+  white-space: nowrap;
+}
+dialog {
+  max-height: 90dvh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #a9915d transparent;
+}
+.exhibit img {
+  width: 100%;
+  max-height: 38dvh;
+  object-fit: contain;
+}
+.exhibit .meta,
+.exhibit .copy {
+  color: var(--bright);
+  overflow-wrap: anywhere;
+}
+.exhibit .copy a {
+  color: var(--gold);
+}
+.exhibit h2 {
+  overflow-wrap: anywhere;
+  padding-right: 12px;
+}

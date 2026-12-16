@@ -9,6 +9,7 @@
     <link rel="preload" as="image" href="art/hall.webp" />
     <link rel="preload" as="image" href="art/paper.webp" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="walk.css" />
   </head>
   <body>
     <main id="world" aria-label="Explore the hall">
@@ -17,6 +18,13 @@
       <div id="shade"></div>
       <div id="pins"></div>
     </main>
+    <canvas id="vista" aria-label="First person walk"></canvas>
+    <div id="prints" aria-hidden="true"></div>
+    <div id="walk-ui">
+      <button id="interact" hidden><span></span></button>
+      <button id="stick" aria-label="Drag to move"><b></b></button>
+      <button id="journey" hidden><span></span><small>Stop</small></button>
+    </div>
     <header>
       <button id="brand" data-action="home"><img src="art/sigil.svg" alt="" />Aether</button>
       <nav aria-label="Bluesky">
@@ -26,7 +34,13 @@
         <button data-action="compose"><i data-i="quill"></i>Compose</button>
       </nav>
       <div class="tools">
-        <button id="sound" data-action="sound" title="Enable sound" aria-label="Enable sound">
+        <button
+          id="sound"
+          aria-pressed="false"
+          data-action="sound"
+          title="Enable sound"
+          aria-label="Enable sound"
+        >
           <i data-i="mute"></i>
         </button>
         <button id="full" data-action="full" title="Full screen" aria-label="Full screen">
@@ -42,14 +56,15 @@
         aria-label="Map of the halls"
         data-action="map"
       ></button>
+      <button id="mobile-walk" data-action="walk">Walk</button>
       <div class="destination">
         <div class="location">
           <button data-action="left" aria-label="Previous room"><i data-i="left"></i></button>
           <button data-action="map" id="room">The Great Hall</button>
           <button data-action="right" aria-label="Next room"><i data-i="right"></i></button>
         </div>
-        <button id="guide" data-action="help">
-          <i data-i="mouse"></i><span>Drag to look around</span>
+        <button id="guide" data-action="walk">
+          <i data-i="mouse"></i><span>Walk through the halls</span>
         </button>
       </div>
     </div>

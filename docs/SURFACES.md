@@ -157,6 +157,7 @@ A change here ripples to every dependent surface listed.
 |---|---|---|
 | `auth.mino.mobi` | 15 | `aether`, `bakery`, `board`, `canvas`, `clef`, `club`, `farm`, `farm-next`, `games`, `hyperball`, `io`, `parts`, `photo`, `rant`, `scores` |
 | `atpolls-db` | 10 | `airchat`, `canvas`, `feed`, `human`, `io`, `poll`, `reef`, `rite`, `words`, `zest` |
+| `feed.mino.mobi` | 2 | `aether`, `zoom` |
 | `mino-auth-db` | 1 | `auth` |
 | `bounty-board` | 1 | `bounty` |
 | `scores.mino.mobi` | 1 | `canvas` |
@@ -164,7 +165,6 @@ A change here ripples to every dependent surface listed.
 | `cad.mino.mobi` | 1 | `parts` |
 | `civ` | 1 | `polis` |
 | `mino-scores-db` | 1 | `scores` |
-| `feed.mino.mobi` | 1 | `zoom` |
 
 ## Unmanaged
 

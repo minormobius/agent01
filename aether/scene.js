@@ -192,6 +192,15 @@ function pins() {
 }
 pins();
 let travel = 0;
+export function arrive(n) {
+  ++travel;
+  current = n;
+  openRatio = 1;
+  main.classList.remove('moving');
+  for (const a of [target, cam, pointer]) Object.assign(a, { x: 0, y: 0, z: 0 });
+  pins();
+  dirty = true;
+}
 export async function visit(n) {
   const ticket = ++travel;
   Object.assign(target, { x: 0, y: 0, z: 0 });
@@ -299,6 +308,10 @@ function float(t) {
 let prev = 0,
   lastFloat = 0;
 function tick(t) {
+  if (document.body.classList.contains('walking')) {
+    requestAnimationFrame(tick);
+    return;
+  }
   const delta = t - prev;
   if (delta > 15) {
     prev = t;
@@ -353,6 +366,7 @@ main.onpointerdown = (e) => {
   main.classList.add('drag');
 };
 window.addEventListener('pointermove', (e) => {
+  if (document.body.classList.contains('walking')) return;
   if (grip) {
     pan(grip.tx - (e.clientX - grip.x) / s, grip.ty - (e.clientY - grip.y) / s);
   } else if (!reduced.matches && e.pointerType === 'mouse') {
