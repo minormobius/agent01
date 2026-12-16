@@ -1,3 +1,5 @@
+import { createMedia, installViewer, installPlayers, pauseVideos } from './media.js';
+import { parts, webAddress } from './records.js';
 import { createFolio } from './folio.js';
 import { circle, personalPage, FOR_YOU, coversFeedAuth, SERVICE_AUTH_SCOPE } from './friends.js';
 import { FEEDS, page, conversation, notifications, watch } from './streams.js';
@@ -81,49 +83,42 @@ function avatar(a) {
 function byline(p) {
   return `<button data-action="author" class="byline">${avatar(p.author)}<span><strong>${esc(p.author.displayName || p.author.handle)}</strong><small>@${esc(p.author.handle)}</small></span><time>${stamp(p)}</time></button>`;
 }
+function webLink(href, label) {
+  const dest = webAddress(href);
+  return dest
+    ? `<a data-webtile href="${esc(dest.href)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`
+    : esc(label);
+}
+function plain(text) {
+  // Unfaceted links occur in older posts and in some third-party clients.
+  const re = /https?:\/\/[^\s<>"']*[^\s<>"'.,;:!?)\]]/gi;
+  let html = '',
+    start = 0;
+  for (const m of text.matchAll(re)) {
+    html += esc(text.slice(start, m.index)) + webLink(m[0], m[0]);
+    start = m.index + m[0].length;
+  }
+  return html + esc(text.slice(start));
+}
 function rich(record) {
   const bytes = new TextEncoder().encode(record.text || '');
-  const slice = (a, b) => esc(new TextDecoder().decode(bytes.slice(a, b)));
+  const slice = (a, b) => new TextDecoder().decode(bytes.slice(a, b));
   let html = '',
     i = 0;
   for (const f of record.facets || []) {
     const { byteStart: a, byteEnd: b } = f.index || {};
-    const feature = f.features?.[0];
-    const link =
-      url(feature?.uri) ||
-      (feature?.did ? 'https://bsky.app/profile/' + encodeURIComponent(feature.did) : '');
-    if (!link || !(a >= i && b > a && b <= bytes.length)) continue;
+    const feature = f.features?.find((item) => item.uri || item.did);
+    if (!feature || !(a >= i && b > a && b <= bytes.length)) continue;
     html +=
-      slice(i, a) + `<a target="_blank" rel="noopener noreferrer" href="${link}">${slice(a, b)}</a>`;
+      plain(slice(i, a)) +
+      (feature.uri
+        ? webLink(feature.uri, slice(a, b))
+        : `<a target="_blank" rel="noopener noreferrer" href="https://bsky.app/profile/${encodeURIComponent(feature.did)}">${esc(slice(a, b))}</a>`);
     i = b;
   }
-  return html + slice(i);
+  return html + plain(slice(i));
 }
-function media(p) {
-  const embed = p.embed?.media || p.embed;
-  const quoted = p.embed?.record?.record || p.embed?.record;
-  const citation =
-    quoted?.author &&
-    quoted.value &&
-    visible({ ...quoted, record: quoted.value }) &&
-    url(postUrl(quoted.uri))
-      ? `<a class="quotation" target="_blank" rel="noopener noreferrer" href="${url(postUrl(quoted.uri))}"><b>${avatar(quoted.author)} @${esc(quoted.author.handle)}</b> ${esc(quoted.value.text || 'View quoted post')}</a>`
-      : '';
-
-  const imgs = embed?.images;
-  if (imgs?.length)
-    return (
-      citation +
-      `<div class="media ${imgs.length > 1 ? 'many' : ''}">${imgs.map((im, i) => `<button aria-label="Enlarge image" data-action="photo" data-index="${i}"><img alt="${esc(im.alt)}" src="${p.uri === featured[0].uri ? 'art/dolomites.webp' : url(im.thumb)}"></button>`).join('')}</div>`
-    );
-  if (citation) return citation;
-  const ext = embed?.external;
-  if (ext && url(ext.uri))
-    return `<a href="${url(ext.uri)}" target="_blank" rel="noopener noreferrer">${esc(ext.title || ext.uri)}</a>`;
-  if (embed)
-    return `<a href="${url(postUrl(p.uri))}" target="_blank" rel="noopener noreferrer">View attachment on Bluesky</a>`;
-  return '';
-}
+const media = createMedia({ esc, url, rich, avatar, featured });
 function remembered(kind, p) {
   return localStorage.getItem(['aether', auth.getUser()?.did, kind, p.uri].join(':'));
 }
@@ -150,6 +145,8 @@ const folio = createFolio({
     fpv.rehang();
   },
 });
+installViewer(folio.pause);
+installPlayers(folio.pause);
 function targetPost() {
   return popup.open && popup.classList.contains('exhibit') ? exhibitPost : folio.item() || current();
 }
@@ -240,6 +237,7 @@ function toast(text) {
   timer = setTimeout(() => $('#toast').classList.remove('visible'), 3100);
 }
 function modal(title, body, klass = '') {
+  pauseVideos();
   popup.className = klass;
   inside.innerHTML = (title ? `<h2>${title}</h2>` : '') + body;
   popup.showModal();
@@ -250,15 +248,26 @@ function choice(action, glyph, title, info = '', extra = '') {
 }
 const primary = (action, text, glyph) =>
   `<button class="primary" data-action="${action}">${glyph ? icon(glyph) : ''}${esc(text)}</button>`;
-function show() {
+// The walk owns the visitor's position. A reader opened from a frame, a
+// folio or Escape is a layer over that spot. Only choosing a destination
+// from the navigation can move the reader to another room.
+function show(destination) {
+  const wasWalking = fpv.walking();
+  if (wasWalking) room = fpv.zone();
   folio.close();
-  if (fpv.walking()) arrive(fpv.zone() === 3 ? 1 : fpv.zone());
   fpv.leave();
-  $('.compass svg').style.transform = '';
+  if (destination !== undefined) {
+    room = destination;
+    document.body.classList.remove('anchored');
+    if (wasWalking) arrive(room);
+    else visit(room);
+    listen((room - 1) * 32, 0, 0);
+  } else if (wasWalking) document.body.classList.add('anchored');
+  if (!document.body.classList.contains('anchored')) $('.compass svg').style.transform = '';
   $('#guide span').textContent = 'Walk through the halls';
   $('#guide').dataset.action = 'walk';
   $('#room').textContent = rooms[room];
-  if (document.body.classList.contains('closed')) focusCamera(0, 0, 0);
+  focusCamera(0, 0, 0);
   document.body.classList.remove('closed');
   $('#reader').inert = false;
 }
@@ -273,12 +282,11 @@ const controls = {
   },
   read(post) {
     exhibitPost = post;
-    const src = (post.embed?.media || post.embed)?.images?.[0];
     modal(
       '',
       `${byline(post)}
         <p class="copy" dir="auto">${rich(post.record)}</p>
-        ${src ? `<img src="${url(src.fullsize || src.thumb)}" alt="${esc(src.alt)}">` : media(post)}
+        ${media(post)}
         ${actions(post)}
         <div class="exhibit-buttons"><button data-action="comment">${icon('reply')}Comment</button>${primary('exhibitOpen', 'Read post', 'scroll')}</div>`,
       'exhibit',
@@ -288,6 +296,7 @@ const controls = {
   names: rooms,
   begin: () => explore(),
   room(n) {
+    room = n;
     $('#room').textContent = rooms[n];
     if (n === 3) autoCircle();
 
@@ -308,7 +317,10 @@ if (!navigator.connection?.saveData && window.WebGL2RenderingContext && $('#scen
   setTimeout(() => fpv.preloadWalk(), 1200);
 function explore(dest, then, startRoom = room) {
   popup.close();
-  if (!fpv.walking()) hide();
+  if (!fpv.walking()) {
+    trail = [];
+    hide();
+  }
   fpv.walk(startRoom, controls, dest, then);
 }
 
@@ -326,6 +338,7 @@ function autoCircle() {
     loadCircle(auth.getUser().did, false);
 }
 function openVolume(n) {
+  pauseVideos();
   if (n === 3) {
     autoCircle();
     folio.show(preview(), true);
@@ -336,7 +349,11 @@ function travelTo(to) {
   popup.close();
   folio.close();
   const volume = to === 'archive' || to === 'annex';
-  const done = () => (volume ? openVolume(n) : go(to));
+  const done = () => (volume ? openVolume(n) : go(to, undefined, n));
+  if (volume && reduced.matches && fpv.walking() && fpv.zone() !== n) {
+    fpv.leave();
+    return enterRoom(n, done);
+  }
   if (volume && !fpv.walking() && (n === room || reduced.matches)) {
     if (reduced.matches) {
       done();
@@ -349,11 +366,11 @@ function travelTo(to) {
 }
 async function enterRoom(n, done) {
   hide();
-  await fpv.walk(n, controls);
-  done?.();
+  const started = await fpv.walk(n, controls);
+  if (started !== false) done?.();
 }
 function returnToDesk() {
-  if (fpv.walking() && fpv.zone() !== room) go(['feed', 'feed', 'search', 'feed'][fpv.zone()]);
+  if (fpv.walking()) go(fpv.zone() === 2 ? 'search' : 'feed');
   else show();
 }
 function reopen() {
@@ -361,6 +378,7 @@ function reopen() {
   else returnToDesk();
 }
 function hide() {
+  pauseVideos();
   document.body.classList.add('closed');
   $('#reader').inert = true;
   focusCamera(0, 0, 0);
@@ -371,43 +389,55 @@ function hide() {
     ] || 'Show feed');
 }
 let trail = [];
-function go(to, value) {
+function go(to, value, destination) {
+  const print = popup.open && popup.classList.contains('exhibit') && exhibitPost;
+  const restore = print ? () => controls.read(print) : folio.bookmark();
+  const inWorld = fpv.walking();
+  if (['feed', 'saved', 'search'].includes(to) || destination !== undefined) trail = [];
+  else if (
+    restore ||
+    inWorld ||
+    mode !== to ||
+    to === 'thread' ||
+    (to === 'author' && value.actor !== authorDeck.actor)
+  )
+    trail.push({
+      mode,
+      threadPost,
+      authorDeck,
+      book,
+      restore,
+      inWorld,
+      scroll: content.scrollTop,
+      replyTo,
+      quoteTo,
+    });
   popup.close();
-  show();
-  if (['feed', 'saved', 'search'].includes(to)) trail = [];
-  else if (mode !== to || to === 'thread' || (to === 'author' && value.actor !== authorDeck.actor))
-    trail.push({ mode, room, threadPost, authorDeck, book });
+  show(destination);
   mode = to;
   if (to === 'author') authorDeck = value;
   if (to === 'thread') threadPost = value;
   if (to === 'saved') book = { index: 0, label: 'Saved', posts: [...saved] };
-  if (to === 'feed' || to === 'compose') room = 1;
-  if (to === 'search') room = 2;
-  if (to === 'saved') room = 1;
-  visit(room);
-  listen((room - 1) * 32, 0, 0);
-  if (to === 'compose') focusCamera(145, 125, 0.33);
+  if (to === 'compose') {
+    quoteTo = value?.quote;
+    replyTo = value?.reply;
+    focusCamera(145, 125, 0.33);
+  }
   render();
 }
-function back(arrived = false) {
-  if (!trail.length) return travelTo('feed');
-  const from = trail.at(-1);
-  if (!arrived && room !== from.room && !reduced.matches) return explore(from.room, () => back(true));
-  if (arrived) show();
-  const previous = trail.pop(),
-    prev = previous.mode;
-  mode = prev;
-  room = previous.room;
-  threadPost = previous.threadPost;
-  authorDeck = previous.authorDeck;
-  book = previous.book;
-  if (book && prev === 'saved') {
+function back() {
+  if (!trail.length) return explore();
+  const previous = trail.pop();
+  ({ mode, threadPost, authorDeck, book, replyTo, quoteTo } = previous);
+  if (book && mode === 'saved') {
     book.posts = [...saved];
     book.index = Math.max(0, Math.min(book.index, saved.length - 1));
   }
-  visit(room);
-  listen((room - 1) * 32, 0, 0);
+  focusCamera(0, 0, 0);
   render();
+  content.scrollTop = previous.scroll;
+  if (previous.inWorld) enterRoom(room, previous.restore);
+  else previous.restore?.();
 }
 function navigate(dir) {
   const n = ((fpv.walking() ? fpv.zone() : room) + dir + 4) % 4;
@@ -716,7 +746,7 @@ async function thread() {
       const i = threadLinks.push(q) - 1;
       return `<div class="response" style="margin-left:${Math.min(4, q.level || 0) * 0.65}em">
       <button class="thread-author" data-action="threadAuthor" data-index="${i}">${esc(q.author.displayName || q.author.handle)} <small class="meta">${stamp(q)}</small></button>
-      <div dir="auto">${rich(q.record) || 'Attachment'}</div>
+      <div dir="auto">${rich(q.record)}</div>${media(q)}
       <button data-action="branch" data-index="${i}" class="meta">Read thread ${icon('next')}</button></div>`;
     }
     if (parents.length)
@@ -771,7 +801,7 @@ function account(p) {
 const draftKey = () => 'aether.draft.' + (quoteTo ? 'quote.' + quoteTo.uri : replyTo?.uri || 'new');
 function compose() {
   bar(`<h1>${quoteTo ? 'Quote' : replyTo ? 'Reply' : 'Compose'}</h1>`, 'back');
-  content.innerHTML = `${quoteTo ? `<div class="quotation">Quoting @${esc(quoteTo.author.handle)} · ${esc(quoteTo.record.text?.slice(0, 88))}</div>` : replyTo ? `<div class="meta">Replying to @${esc(replyTo.author.handle)}</div>` : ''}<textarea id="draft" aria-label="Post text" placeholder="What’s happening?" dir="auto">${esc(localStorage.getItem(draftKey()))}</textarea>`;
+  content.innerHTML = `${quoteTo ? `<div class="quotation">Quoting @${esc(quoteTo.author.handle)} · ${rich(quoteTo.record)}</div>${media(quoteTo)}` : replyTo ? `<div class="meta">Replying to @${esc(replyTo.author.handle)}</div>` : ''}<textarea id="draft" aria-label="Post text" placeholder="What’s happening?" dir="auto">${esc(localStorage.getItem(draftKey()))}</textarea>`;
   foot.innerHTML = `<div class="send"><span class="counter"></span>${primary('publish', trusted ? 'Publish' : replyTo ? 'Open thread' : 'Post on Bluesky', 'sky')}</div>`;
   const field = $('#draft');
   field.onkeydown = (e) => strike(e.key);
@@ -855,14 +885,23 @@ function help() {
     `<p>Walk with WASD or drag the round pad. Drag the view to look around. Arrow keys turn and move, Shift speeds up, and Q and E tilt the view.</p><p>Walk west to the Archive, east to the Observatory or behind the press to the Alchemical Annex. Tap a framed post on either bridge to read it. Press F to use the highlighted object. Use the compass to start a guided walk. Move to take over. Press Escape to return to the paper.</p><p>Turn pages with a swipe, the arrow keys or the mouse wheel over the paper. Press Escape to step back.</p>${primary('map', 'View halls', 'compass')}`,
   );
 }
-function enlarge(i, p) {
-  const im = (p.embed.media || p.embed).images[i];
-  modal('', `<img alt="${esc(im.alt)}" src="${url(im.fullsize)}">`, 'photo');
-  const pic = $('#inside img');
-  pic.onerror = () => {
-    pic.onerror = null;
-    pic.src = url(im.thumb);
-  };
+async function original(uri, root) {
+  // A reply, its parent and the active post can all contain different quotes.
+  const roots = mode === 'thread' ? [root, ...threadLinks] : [root];
+  for (let p of roots) {
+    for (let depth = 0; p && depth < 3; depth++) {
+      const { quote, record } = parts(p, visible);
+      if (record?.uri === uri) {
+        if (quote) return go('thread', quote);
+        if (record.$type || record.value) break;
+        const { posts } = await read('feed.getPosts', { uris: [uri] });
+        if (root !== targetPost()) return;
+        if (posts?.[0] && visible(posts[0])) return go('thread', posts[0]);
+        return toast('The quoted post is unavailable.');
+      }
+      p = quote;
+    }
+  }
 }
 async function handle(action, b) {
   const post = targetPost();
@@ -899,7 +938,7 @@ async function handle(action, b) {
       const index = deck.posts.findIndex((p) => p.uri === exhibitPost.uri);
       if (index < 0) return go('thread', exhibitPost);
       deck.index = index;
-      travelTo('feed');
+      go('feed');
       break;
     }
     case 'home':
@@ -972,9 +1011,8 @@ async function handle(action, b) {
       break;
     case 'choose':
       return choose(b.dataset.name);
-    case 'photo':
-      enlarge(Number(b.dataset.index), post);
-      break;
+    case 'original':
+      return original(b.dataset.uri, mode === 'compose' && b.closest('#content') ? quoteTo : post);
     case 'author':
       return openProfile(post.author.did);
     case 'profile':
@@ -985,15 +1023,10 @@ async function handle(action, b) {
       go('thread', post);
       break;
     case 'quote':
-      quoteTo = post;
-      replyTo = null;
-      return travelTo('compose');
+      return go('compose', { quote: post });
     case 'comment':
     case 'reply':
-      quoteTo = null;
-      replyTo = post;
-      travelTo('compose');
-      break;
+      return go('compose', { reply: post });
     case 'compose':
       quoteTo = replyTo = null;
       travelTo('compose');
@@ -1098,11 +1131,14 @@ document.addEventListener('submit', async (e) => {
     submit.disabled = false;
   }
 });
+popup.addEventListener('close', () => {
+  if (!popup.open) inside.replaceChildren();
+});
 popup.addEventListener('click', (e) => {
   if (e.target === popup) popup.close();
 });
 document.addEventListener('keydown', (e) => {
-  if (popup.open || folio.open) return;
+  if (popup.open || folio.open || $('#viewer').open || e.target.closest('video')) return;
   const closed = document.body.classList.contains('closed');
   if (e.key === 'Escape') {
     if (closed) returnToDesk();
@@ -1140,7 +1176,11 @@ $('#reader').addEventListener('wheel', (e) => {
     turn(dir);
   }
 });
-$('#reader').addEventListener('touchstart', (e) => (touch = e.touches[0]), { passive: true });
+$('#reader').addEventListener(
+  'touchstart',
+  (e) => (touch = e.target.closest('.cinema') ? null : e.touches[0]),
+  { passive: true },
+);
 $('#reader').addEventListener('touchend', (e) => {
   if (!touch) return;
   const dx = touch.clientX - e.changedTouches[0].clientX;

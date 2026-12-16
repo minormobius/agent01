@@ -5,7 +5,9 @@ A spatial Bluesky reader at [aether.mino.mobi](https://aether.mino.mobi/). [Ente
 From an agent01 checkout, stage the static assets and shared modules and run the route tests.
 
 ```sh
+npm ci --prefix aether --ignore-scripts
 node aether/stage.mjs
+node aether/records.selftest.mjs
 node aether/walk.selftest.mjs
 python3 -m http.server 3000 --directory aether/dist
 ```
@@ -25,6 +27,14 @@ Open http://localhost:3000/. Run the staging command again after edits.
 - [The Archive](https://aether.mino.mobi/?archive) opens the current feed as an illuminated manuscript. Select **Auto-turn** once to scroll and turn pages. Reading time increases with post length. Swipe, use the arrows, or pause to interact.
 - [The Alchemical Annex](https://aether.mino.mobi/?walk=annex) displays orbiting posts. [Visions](https://aether.mino.mobi/?annex) plays recent posts and replies from up to twelve verified mutuals in the first hundred follows. With an account, Aether looks up that profile's mutuals automatically. Visitors see a labeled feed preview and can select its title to enter any public handle. Select a moving portrait to jump to another contributor.
 - Select an author's portrait on an open post to browse their profile. The post controls open conversations, like, repost, quote, bookmark and share. Comments and quotes open editable drafts. Only Publish writes a post.
+
+## Media and location
+
+Closing the reader in first person restores the position and direction where you opened it. Use Back inside a conversation, profile or reply to revisit the original frame or manuscript page. Selecting a destination still travels to it.
+
+- A frame marks video and quoted authors. Open it to play the clip. Quotes include their own media, even on a post that also has a picture or video. Select a quote heading to open its thread.
+- Video starts on demand. Playback pauses the automatic reader. Aether stages the shared Bluesky player and pinned light build of hls.js locally. Native HLS is available on supported WebKit devices. The library loads only when needed.
+- Open an HTTPS link or website card to visit it in a Webtile. A sandboxed iframe allows scripts and forms and is removed on close. Sites can decline framing or require capabilities the sandbox restricts. The new tab control opens the original address. HTTP links open externally.
 
 ## Implementation
 

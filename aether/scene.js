@@ -308,7 +308,7 @@ function float(t) {
 let prev = 0,
   lastFloat = 0;
 function tick(t) {
-  if (document.body.classList.contains('walking')) {
+  if (document.body.matches('.walking,.anchored')) {
     requestAnimationFrame(tick);
     return;
   }
@@ -366,7 +366,7 @@ main.onpointerdown = (e) => {
   main.classList.add('drag');
 };
 window.addEventListener('pointermove', (e) => {
-  if (document.body.classList.contains('walking')) return;
+  if (document.body.matches('.walking,.anchored')) return;
   if (grip) {
     pan(grip.tx - (e.clientX - grip.x) / s, grip.ty - (e.clientY - grip.y) / s);
   } else if (!reduced.matches && e.pointerType === 'mouse') {

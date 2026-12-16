@@ -224,3 +224,24 @@
   padding: 0 15px;
   overflow: hidden;
 }
+
+/* Keep the view behind a local reader exactly where the visitor stopped. */
+.anchored #vista {
+  opacity: 1;
+}
+.anchored #prints {
+  display: block;
+}
+.anchored #world {
+  visibility: hidden;
+  pointer-events: none;
+}
+.anchored #press {
+  display: none !important;
+}
+.anchored #prints::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#060803a6, transparent 26%, transparent 73%, #060803a8);
+}

@@ -74,6 +74,8 @@ export function createFolio({ esc, url, avatar, rich, stamp, actions, more, chan
     const a = p.author,
       im = (p.embed?.media || p.embed)?.images?.[0];
     const name = a.displayName || a.handle;
+    const visual = media(p, 'art');
+    const notes = media(p, 'notes');
     const context = p.context
       ? `<div class="response-to">Replying to <b>@${esc(p.context.author)}</b> · ${esc(p.context.text || 'Attachment')}</div>`
       : '';
@@ -81,9 +83,7 @@ export function createFolio({ esc, url, avatar, rich, stamp, actions, more, chan
     const credit = `<button class="scribe" data-action="author">${avatar(a)}<span><strong>${esc(name)}</strong><small>@${esc(a.handle)} · ${stamp(p)}</small></span></button>`;
     const caption = `<div class="colophon"><span>✦</span> ${pad(deck.index + 1)} / ${pad(deck.posts.length)} <span>✦</span></div>`;
     const act = `<div class="folio-actions">${actions(p)}<button data-action="comment">${icon('reply')}Comment</button></div>`;
-    interval = visions
-      ? Math.max(6600, (p.record.text || '').length * 42)
-      : Math.max(9800, 4800 + (p.record.text || '').length * 47);
+
     if (visions) {
       const satellites = deck.posts.filter((q) => q.author.did !== a.did);
       const seen = new Set();
@@ -98,18 +98,21 @@ export function createFolio({ esc, url, avatar, rich, stamp, actions, more, chan
       target.innerHTML = `<div class="prism" style="--tone:${(deck.index * 63) % 360}deg"></div>
         <div class="orbit" style="--delay:-${(performance.now() - epoch) / 1000}s">${orbit}</div><article class="vision ${im ? 'photo-vision' : ''}">
         ${im ? `<img class="vision-photo" alt="${esc(im.alt)}" src="${url(im.fullsize || im.thumb)}">` : a.avatar ? `<img class="apparition" alt="" src="${url(a.avatar)}">` : ''}
-        <div class="vision-copy">${caption}${credit}<div class="story">${body}${!im ? media(p) : ''}</div>${act}</div></article>`;
+        <div class="vision-copy">${caption}${credit}<div class="story">${body}${im ? notes : visual + notes}</div>${act}</div></article>`;
     } else {
-      const artwork = im
-        ? `<div class="miniature">${media(p)}</div>`
+      const artwork = visual
+        ? `<div class="miniature">${visual}</div>`
         : `<div class="illuminated">${avatar(a)}</div>`;
       target.innerHTML = `<article class="codex">
       <div class="leaf verso"><div class="folio-art">${caption}${artwork}
       <div class="rubric">${esc(name)}</div></div></div>
-      <div class="leaf recto"><div class="folio-text"><div class="mobile-number">${caption}</div>${credit}<div class="story">${body}${im ? '<div class="small-art">' + media(p) + '</div>' : media(p)}</div>${act}</div></div>
+      <div class="leaf recto"><div class="folio-text"><div class="mobile-number">${caption}</div>${credit}<div class="story">${body}${visual ? '<div class="small-art">' + visual + '</div>' : ''}${notes}</div>${act}</div></div>
       </article>`;
     }
     const story = dialog.querySelector('.story');
+    // Include quoted text when timing the automatic page turns.
+    const characters = story.textContent.trim().length;
+    interval = visions ? Math.max(6600, characters * 42) : Math.max(9800, 4800 + characters * 47);
     story.onwheel = story.ontouchstart = pause;
     if (!reduce.matches) {
       target.firstElementChild?.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 460 });
@@ -145,7 +148,13 @@ export function createFolio({ esc, url, avatar, rich, stamp, actions, more, chan
     const now = performance.now(),
       dt = now - last;
     last = now;
-    if (!playing || !item() || document.hidden || document.querySelector('#popup').open || turning)
+    if (
+      !playing ||
+      !item() ||
+      document.hidden ||
+      document.querySelector('#popup[open],#viewer[open]') ||
+      turning
+    )
       return;
     elapsed += Math.min(500, dt);
     const progress = Math.min(elapsed / interval, 1);
@@ -187,7 +196,11 @@ export function createFolio({ esc, url, avatar, rich, stamp, actions, more, chan
     }
   });
   let finger;
-  dialog.addEventListener('touchstart', (e) => (finger = e.touches[0]), { passive: true });
+  dialog.addEventListener(
+    'touchstart',
+    (e) => (finger = e.target.closest('.cinema') ? null : e.touches[0]),
+    { passive: true },
+  );
   dialog.addEventListener('touchend', (e) => {
     if (!finger) return;
     const dx = finger.clientX - e.changedTouches[0].clientX,
@@ -196,6 +209,7 @@ export function createFolio({ esc, url, avatar, rich, stamp, actions, more, chan
     finger = null;
   });
   dialog.addEventListener('keydown', (e) => {
+    if (e.target.closest('video')) return;
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
       e.preventDefault();
       flip(e.key === 'ArrowRight' ? 1 : -1);
@@ -211,6 +225,17 @@ export function createFolio({ esc, url, avatar, rich, stamp, actions, more, chan
   return {
     show,
     item,
+    bookmark() {
+      if (!dialog.open) return null;
+      const restoreDeck = deck,
+        cinema = visions,
+        offset = dialog.querySelector('.story')?.scrollTop || 0;
+      return () => {
+        show(restoreDeck, cinema, false);
+        const story = dialog.querySelector('.story');
+        if (story) story.scrollTop = offset;
+      };
+    },
     pause,
     refresh(d) {
       if (dialog.open && deck === d) draw();

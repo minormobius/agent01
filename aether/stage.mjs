@@ -11,6 +11,9 @@ for (const file of [
   'index.html',
   'style.css',
   'app.js',
+  'media.css',
+  'media.js',
+  'records.js',
   'sky.js',
   'scene.js',
   'machine.js',
@@ -29,6 +32,8 @@ for (const file of [
   'friends.js',
   'lib/compose.js',
   '../bsky/lib/feedgen.js',
+  '../bsky/lib/video.js',
+  '../bsky/lib/blobs.js',
   'walk.js',
   'heavens.js',
   '../studio/cycle/astro.js',
@@ -53,3 +58,6 @@ for (const file of [
 ]) {
   cpSync(join(root, file), join(dest, file.replace(/^\.\.\/(bsky\/)?/, '')));
 }
+
+cpSync(join(root, 'node_modules/hls.js/dist/hls.light.min.js'), join(dest, 'lib/vendor/hls/hls.min.js'));
+cpSync(join(root, 'node_modules/hls.js/LICENSE'), join(dest, 'lib/vendor/hls/LICENSE'));

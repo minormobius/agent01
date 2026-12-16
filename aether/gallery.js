@@ -1,3 +1,5 @@
+import { previewOf } from './records.js';
+import { visible } from './sky.js';
 import * as T from './foam/vendor/three.module.min.js';
 
 // Keep a small window into the open feed in world space. Each canvas belongs
@@ -27,10 +29,12 @@ export function gallery(scene, camera, paper) {
     const image = new Image();
     image.alt = '';
     image.hidden = true;
-    print.append(image, portrait, inscription);
+    const label = document.createElement('span');
+    label.className = 'print-label';
+    print.append(image, portrait, inscription, label);
     print.hidden = true;
     document.querySelector('#prints').append(print);
-    panel.userData = { image, portrait, print, annex, inscription };
+    panel.userData = { image, portrait, print, annex, inscription, label };
     if (annex) {
       orbiting.push(panel);
       panel.scale.setScalar(0.75);
@@ -76,7 +80,9 @@ export function gallery(scene, camera, paper) {
     g.textAlign = 'center';
     g.fillStyle = '#392815';
     g.font = '42px Garamond';
-    const words = (p?.record.text || p?.embed?.external?.title || '✦').trim().split(/\s+/);
+    const preview = previewOf(p, visible);
+    panel.userData.label.textContent = preview.caption;
+    const words = (preview.text || '✦').trim().split(/\s+/);
     const lines = [];
     let line = '';
     for (const word of words) {
@@ -92,7 +98,7 @@ export function gallery(scene, camera, paper) {
     panel.userData.inscription.textContent = shown.join('\n');
     shown.forEach((v, i) => g.fillText(v, 380, 239 + (i - (shown.length - 1) / 2) * 54, 633));
     map.needsUpdate = true;
-    const src = (p?.embed?.media || p?.embed)?.images?.[0]?.thumb;
+    const src = preview.thumbnail;
     if (!/^https:\/\//.test(src)) return;
     image.src = src;
   }

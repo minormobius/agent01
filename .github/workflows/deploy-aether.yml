@@ -6,6 +6,8 @@ on:
     paths:
       - 'aether/**'
       - 'bsky/lib/feedgen.js'
+      - 'bsky/lib/blobs.js'
+      - 'bsky/lib/video.js'
       - 'studio/cycle/astro.js'
       - 'studio/cycle/stars.js'
       - 'bsky/lib/sources.js'
@@ -40,8 +42,11 @@ jobs:
           node-version: '22'
       - name: Stage reader and shared Bluesky libraries
         run: |
+          npm ci --ignore-scripts --no-audit --no-fund
           node stage.mjs
+          test -s dist/lib/vendor/hls/hls.min.js
           node walk.selftest.mjs
+          node records.selftest.mjs
           node ../b/coin/compose.selftest.mjs
           for script in dist/*.js dist/lib/*.js dist/studio/lib/*.js dist/studio/cycle/*.js dist/packages/*/*.js dist/coin/*.js; do
             node --check "$script"
@@ -66,6 +71,8 @@ jobs:
                curl -fsS --max-time 10 https://aether.mino.mobi/walk.js | grep -q 'routeTo' &&
                curl -fsS --max-time 10 https://aether.mino.mobi/studio/vendor/pfsynth/pfsynth.wasm -o /dev/null &&
                curl -fsS --max-time 10 https://aether.mino.mobi/lib/sources.js | grep -q 'loadFeed' &&
+               curl -fsS --max-time 10 https://aether.mino.mobi/media.js | grep -q 'installViewer' &&
+               curl -fsS --max-time 10 https://aether.mino.mobi/lib/vendor/hls/hls.min.js -o /dev/null &&
                curl -fsS --max-time 10 https://aether.mino.mobi/folio.js | grep -q 'createFolio' &&
                curl -fsS --max-time 10 https://aether.mino.mobi/studio/cycle/stars.js -o /dev/null &&
                curl -fsS --max-time 10 https://aether.mino.mobi/lib/feedgen.js -o /dev/null &&

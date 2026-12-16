@@ -17,6 +17,8 @@
       "paths": [
         "aether/**",
         "bsky/lib/feedgen.js",
+        "bsky/lib/blobs.js",
+        "bsky/lib/video.js",
         "studio/cycle/astro.js",
         "studio/cycle/stars.js",
         "bsky/lib/sources.js",

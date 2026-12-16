@@ -18,6 +18,7 @@ let p,
   run,
   queued,
   lastRoom,
+  animation,
   cb,
   look,
   goal,
@@ -45,11 +46,13 @@ export function readFrame() {
   if (post) cb.read(post);
 }
 export function zone() {
-  return lastRoom;
+  return run ? roomOf(p.x, p.z) : lastRoom;
 }
 function resize() {
   const q = Math.min(devicePixelRatio, Math.sqrt(1550000 / (innerWidth * innerHeight)));
   world?.resize(innerWidth, innerHeight, q * quality);
+  if (!run && world && p && document.body.classList.contains('anchored'))
+    world.draw(p, 0, reduced.matches ? 0 : clock);
 }
 addEventListener('resize', resize);
 async function build() {
@@ -88,7 +91,8 @@ export function leave() {
   queued = null;
   stopGuide();
   if (!run) return;
-  resume = { ...p, room: lastRoom };
+  cancelAnimationFrame(animation);
+  resume = { ...p, room: roomOf(p.x, p.z) };
   release();
   run = false;
   document.body.classList.remove('walking');
@@ -100,7 +104,7 @@ export async function walk(room, callbacks, destination, then) {
     document.body.classList.add('preparing');
     await preloadWalk();
     document.body.classList.remove('preparing');
-    if (key !== queued) return;
+    if (key !== queued) return false;
     if (key.manual) destination = undefined;
     queued = null;
     if (!world) {
@@ -118,12 +122,13 @@ export async function walk(room, callbacks, destination, then) {
     world.hang(cb.gallery(), cb.visions?.());
     resize();
     world.draw(p, 0, clock);
+    document.body.classList.remove('anchored');
     document.body.classList.add('walking');
     run = true;
     lastDraw = benchmark = performance.now();
     frames = 0;
     cb.room(room);
-    requestAnimationFrame(frame);
+    animation = requestAnimationFrame(frame);
   }
   if (destination !== undefined) guide(destination, then);
 }
@@ -303,12 +308,13 @@ function interaction() {
 }
 function frame(now) {
   if (!run) return;
-  const paused = document.querySelector('#popup[open], #folio.manuscript[open]') || document.hidden;
+  const paused =
+    document.querySelector('#popup[open], #viewer[open], #folio.manuscript[open]') || document.hidden;
   const dt = paused ? 0 : clamp((now - lastDraw) / 1000, 0, goal ? 0.44 : 0.16);
   lastDraw = now;
   if (paused) {
     release();
-    requestAnimationFrame(frame);
+    animation = requestAnimationFrame(frame);
     return;
   }
   const was = travel;
@@ -342,5 +348,5 @@ function frame(now) {
     frames = 0;
     benchmark = now;
   }
-  requestAnimationFrame(frame);
+  animation = requestAnimationFrame(frame);
 }
