@@ -7308,6 +7308,21 @@
         "canvas",
         "math"
       ]
+    },
+    {
+      "n": "folio",
+      "u": "https://folio.mino.mobi",
+      "c": "tools",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-12-16",
+      "b": "2026-12-16",
+      "surface": "folio",
+      "d": "How I Website and So Can You. Rearrange an illustrated storyboard, trace each essay back to a scene and follow the sources. Keep notes in your own browser.",
+      "tags": [
+        "reading",
+        "writing"
+      ]
     }
   ],
   "notListed": [

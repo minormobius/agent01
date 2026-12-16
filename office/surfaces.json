@@ -4586,6 +4586,15 @@
    "parent": "kata"
   },
   {
+   "id": "folio",
+   "name": "folio",
+   "url": "https://folio.mino.mobi",
+   "cat": "tools",
+   "commits": 1,
+   "age": "hot",
+   "parent": null
+  },
+  {
    "id": "poll/evaluation.html",
    "name": "evaluation",
    "url": "https://poll.mino.mobi/evaluation.html",

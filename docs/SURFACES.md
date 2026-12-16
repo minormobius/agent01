@@ -6,7 +6,7 @@
 # Surface index — where everything lives
 
 Every independently-deployed surface in this repo, generated from
-[`deploy-registry.json`](../deploy-registry.json). **118 surfaces.**
+[`deploy-registry.json`](../deploy-registry.json). **119 surfaces.**
 
 This is the index to read first. Root [`CLAUDE.md`](../CLAUDE.md) carries the
 rules that apply everywhere; the per-surface **Docs** column below carries the
@@ -75,6 +75,7 @@ deliberately doesn't have one, because a hand-kept list rots and this doesn't.
 | `fluoddity` | frontend | `fluoddity` | [fluoddity.mino.mobi](https://fluoddity.mino.mobi) | `claude/fluoddity-param-space-viz-9d5g4b` | [`fluoddity/CLAUDE.md`](../fluoddity/CLAUDE.md) | Breed and fork emergent vector-trail organisms as deterministic genomes saved to your PDS, with an interactive phylogeny. |
 | `foam` | frontend | `foam` | [foam.mino.mobi](https://foam.mino.mobi) | `claude/foam-dungeon-generator-aoaz0j` | [`foam/CLAUDE.md`](../foam/CLAUDE.md) | First person inside the rind’s voronoi foam… |
 | `fold` | frontend | `fold` | [fold.mino.mobi](https://fold.mino.mobi) | `claude/protein-folding-rust-wasm-dyceu3` | [`fold/CLAUDE.md`](../fold/CLAUDE.md) | Watch a protein fold… |
+| `folio` | frontend | `folio` | [folio.mino.mobi](https://folio.mino.mobi) | `claude/folio-book` | [`folio/CLAUDE.md`](../folio/CLAUDE.md) | How I Website and So Can You. Rearrange an illustrated storyboard, trace each essay back to a scene and follow the sources. Keep notes in your own browser. |
 | `four` | frontend | `four` | [four.mino.mobi](https://four.mino.mobi) | `claude/minesweeper-voronoi-mesh-4hc4ir` | [`four/CLAUDE.md`](../four/CLAUDE.md) | A universe with four dimensions of space, worked out, in two halves. The model: paper 1, a periodic table for four dimensions, which is the front door… |
 | `fred-proxy` | backend | `workers/fred-proxy` | [fred.mino.mobi](https://fred.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`workers/fred-proxy/CLAUDE.md`](../workers/fred-proxy/CLAUDE.md) | CORS proxy for FRED (Federal Reserve economic data) CSV series, with 1-hour edge caching. Backs the finance pages. |
 | `g` | frontend | `g` | [g.mino.mobi](https://g.mino.mobi) | `claude/morphhdl-sonification-graphs-s9t2qo` | [`g/CLAUDE.md`](../g/CLAUDE.md) | The WebGPU gallery — a shelf of simulations, one canvas each: the Helix Calendar it grew out of, grain-scale sand, molecular dynamics, self-assembling bearings, fractal zooms. |

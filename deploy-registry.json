@@ -2005,6 +2005,22 @@
         ".github/workflows/deploy-kata.yml"
       ],
       "status": "NEW (2026-10-31): a plain route from the start (no custom-domain slot). Lean's engine is a copy of four's IRIS⁴."
+    },
+    {
+      "surface": "folio",
+      "dir": "folio",
+      "endpoint": "folio.mino.mobi",
+      "type": "frontend",
+      "branch": "claude/folio-book",
+      "uses": [],
+      "provides": null,
+      "note": "An illustrated, editable book outline and annotated bibliography. Each reader keeps their own copy in the browser. (full description: folio/CLAUDE.md)",
+      "paths": [
+        "folio/**",
+        ".github/workflows/deploy-folio.yml",
+        "scripts/route-dns.mjs"
+      ],
+      "status": "MANAGED — static assets on a plain route. The deploy job ensures DNS and verifies the published edition."
     }
   ],
   "unmanaged": {
