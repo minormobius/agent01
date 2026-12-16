@@ -176,6 +176,9 @@ export function star(opts, guess) {
     if (J.some((x) => !x)) return { ok: false, p, why: "jacobian", it };
     const dx = solve4([0, 1, 2, 3].map((i) => [0, 1, 2, 3].map((j) => J[j][i])), R0.r.map((v) => -v)); let next = null;
     for (let lam = 1; lam > 1e-4; lam /= 2) { const q = p.map((v, i) => v + lam * Math.max(-1, Math.min(1, dx[i]))), Rq = resid(q); if (Rq && Math.hypot(...Rq.r) < n0) { p = q; next = Rq; break; } }
+    // a stall already under the acceptance bar (10⁻⁵, below) is a converged star, not a failure: it had been refused
+    // when the line search found nothing better than a residual between 10⁻⁶ and 10⁻⁵ (lifetimes-he3-2, G 1e-14 s 1.65)
+    if (!next && n0 < 1e-5) break;
     if (!next) { if (n0 < (opts.loose ?? 0)) { loose = n0; break; } return { ok: false, p, why: "stalled", it, res: n0 }; } R0 = next;
   }
   if (!R0) return { ok: false, p, why: "integration", it };
