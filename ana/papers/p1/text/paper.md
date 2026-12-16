@@ -280,8 +280,7 @@ Over {{rb.cities}} sampled cities, the fast model ranks the gap rings first at a
 
 : **Table 3.** The micro simulation with trips from land, four dice a side, at half, one and one and a half times the
 realistic peak. A locking city's entry is the trips completed an hour. With the grid engine's steady crossing for the
-lit designs (section 3), their trips are slower and {{ml.nflips}} verdicts change ({{ml.flips}}); none at the realistic
-peak. † A borderline verdict: the delivered share within two standard errors of the test's 90% (a city completes only
+lit designs (section 3), their trips are slower and {{ml.change}}. † A borderline verdict: the delivered share within two standard errors of the test's 90% (a city completes only
 a few hundred trips in the four minutes measured) and cars on the road rising under 5% a minute ({{ml.dagger}}).
 
 Both ring designs lock at the realistic peak, and both designs with lights keep up. The cause is storage. The rings
@@ -362,7 +361,7 @@ but the diamond lattice: a ring's mouths stand back from the junction, shortenin
 the simulation shows locking; junctions everywhere make routes short, and it does not see where the queues stand.
 
 The crossing rule matters here more than anywhere else in the paper. With the grid engine's steady crossing for the
-lit designs, {{pt.nflips}} verdicts change ({{pt.flips}}). The lit diamond with one centre then holds the peak, and
+lit designs, {{pt.change}}. The lit diamond with one centre then holds the peak, and
 Kelvin's foam with four locks; under either rule the Voronoi cities lock at the peak.
 
 ## 7 · A highway one slice up {#sec-7}
@@ -390,8 +389,8 @@ lane's path.
 {{table:layers}}
 
 : **Table 6.** The realistic peak with a highway layer paid for from the ground's road; one centre / four centres. With
-the grid engine's steady crossing for lights, {{ly.nflips}} verdicts change ({{ly.flips}}: under the steady crossing the lit diamond with one centre
-holds the peak without a highway).
+the grid engine's steady crossing for lights, {{ly.change}}: the lit diamond with one centre then holds the peak
+without a highway.
 
 On the same road, a highway raises the trips every ring city completes at the peak with one centre, by {{ly.gain}},
 though none quite holds it: the diamond lattice with rings and a sparse highway completes {{ly.d150done}} of
@@ -565,8 +564,8 @@ measured; flow is crossings per junction per second. The same ring without light
 parameters come from the paper's own recipe, not fitted to the test: free speed $u_f$ = $v_0$, jam density
 κ = 1/(L + $s_0$) = {{mfd.kappa}} cars/m, capacity $q_m$ = IDM's peak flow, {{mfd.qm}} cars/s, backward wave speed
 $w = u_f/(κu_f/q_m − 1)$ = {{mfd.w}} m/s, and the effective green $G = q_B C/s$ = {{mfd.G}} s from $q_B$, the
-discharge rate measured on the same ring with one light only. With one light the ring carried {{mfd.one}} cars/s at
-k = {{mfd.oneK}}; the queue never cleared at the middle two, whose mean is $q_B$ = {{mfd.qB}}.
+discharge rate measured on the same ring with one light only. With one light the ring carried {{mfd.one}}; by the
+registered recipe $q_B$ is the mean of the middle two, {{mfd.qB}}.
 
 The theory is T, the lower envelope of the paper's practical cuts (observers standing at a light, moving forward at
 $u_f$ and backward at $w$, stopping at reds), an upper bound on the exact diagram Q of the kinematic-wave model.

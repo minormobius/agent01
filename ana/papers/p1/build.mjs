@@ -150,7 +150,7 @@ export function tokens() {
   const A = ringTest(), sg = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(100 * v).toFixed(Math.abs(v) < 0.1 ? 1 : 0)}%`, f4 = (v) => v.toFixed(4);
   const cv = A.MT.conv.find((c) => c.k === 0.07), cvAt = (dt) => cv.ctm.find((x) => x.dt === dt);
   Object.assign(t, { 'mfd.qB': f4(A.P.qB), 'mfd.G': A.P.G.toFixed(1), 'mfd.w': A.P.w.toFixed(2), 'mfd.C': String(A.P.C), 'mfd.qm': f4(A.P.qm), 'mfd.kappa': A.P.kappa.toFixed(4),
-    'mfd.one': A.MT.one.map((o) => f4(o.q)).join(', '), 'mfd.oneK': A.MT.one.map((o) => o.k).join(', '),
+    'mfd.one': ((o) => (new Set(o.map((x) => f4(x.q))).size === 1 ? `${f4(o[0].q)} cars/s at all ${['no', 'one', 'two', 'three', 'four', 'five', 'six'][o.length] ?? o.length} densities tried (k = ${o[0].k} to ${o[o.length - 1].k})` : `${o.map((x) => f4(x.q)).join(', ')} cars/s at k = ${o.map((x) => x.k).join(', ')}`))(A.MT.one), 'mfd.oneK': A.MT.one.map((o) => o.k).join(', '),
     'mfd.ring': f4(A.ring.q), 'mfd.ringK': A.ring.kNominal.toFixed(2), 'mfd.Tcap': f4(A.MT.Tmax.q), 'mfd.TcapK': A.MT.Tmax.k.toFixed(3), 'mfd.capErr': sg(A.capErr), 'mfd.Icap': f4(A.MT.Imax.q), 'mfd.capErrI': sg(A.capErrI),
     'mfd.rmsT': `${(100 * A.rmsT).toFixed(1)}%`, 'mfd.rmsI': `${(100 * A.rmsI).toFixed(1)}%`, 'mfd.nT': String(A.inT.length),
     'mfd.cong': `${sg(Math.min(...A.cong))} to ${sg(Math.max(...A.cong))}`, 'mfd.free': `${sg(Math.max(...A.free))} to ${sg(Math.min(...A.free))}`,
