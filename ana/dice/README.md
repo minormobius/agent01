@@ -704,3 +704,36 @@ So, on path dependence: in these cities a grown city can't retrofit its way to t
 its worst junctions. Bridges and rings both work against the turning and storage that a failing junction needs most.
 The one change that raised the diamond touches *every* junction at once, how cars pull away from the line, which is
 operations, not construction, and it did nothing for the cube.
+
+## Grown, not drawn: Physarum against the cube (`tools/physarum.mjs`, `DESIGNS='cube|physarum@…' tools/capacity.mjs`)
+
+Can a street plan grown by Tero's slime-mould rule (`js/physarum.js`) beat the cube grid on the same road? Candidates
+are a cubic lattice (spacing 36, 48 or 72 m; `d` adds face diagonals, two crossing ones never both kept) in the cube a
+K = 4 grid fills. Every node is a source weighted by its land's homes, 64 sinks are drawn by jobs (each seed's own
+land, `sampleLand`), and each tube's conductance relaxes toward the mean of |Q|^μ. The strongest tubes are kept until
+the plan's road, counted exactly as `patternNetwork`'s `skRoad`, reaches the cube's 21.6 km. `patternNetwork` lays it
+as any pattern; Physarum plans are never bridged.
+
+Probe: ACCEL=1, lights, 6 bisection steps between ×0.25 and ×8 (±3%), 10-minute tests, land seeds 1 and 2 only
+(`STEPS=6 LO=0.25 HI=8 ACCEL=1 FRACTIONS=0 DESIGNS=… node tools/capacity.mjs 4 10 4 2`, 73 min on 4 cores). Two
+seeds is a probe, not a result: the 36 m plans swing ×0.7 to ×1.5 between them.
+
+| design | capacity (seeds 1, 2) | m per conflict | conflicts a trip | detour | junctions | streets a junction |
+|---|---|---|---|---|---|---|
+| cube | **×2.12, ×2.64** | 72 | 4.0 | 1.50 | 125 | 3–6 |
+| physarum μ = 1, 48 m | ×1.62, ×1.62 | 52 | 5.1 | 1.51 | 182–190 | 2–6 |
+| physarum μ = 1.5, 36 m | ×1.24, ×1.45 | 41 | 6.3 | 1.54 | 218–227 | 2–6 |
+| physarum μ = 0.8, 72 m + diagonals | ×1.11, ×1.45 | 86 | 2.3 | 1.32 | 75–80 | 3–15 |
+| physarum μ = 1, 72 m + diagonals | ×1.17, ×1.38 | 83 | 2.9 | 1.33 | 89–95 | 3–12 |
+| physarum μ = 1, 36 m | ×1.45, ×0.89 | 40 | 6.5 | 1.54 | 237–249 | 2–6 |
+| physarum μ = 0.8, 36 m | ×1.53, ×0.72 | 38 | 6.3 | 1.59 | 238–248 | 2–6 |
+
+The cube's two runs match `capacity-hi`'s for the same seeds (2.11, 2.74). No grown plan comes near it. Among the
+plain lattices spacing orders them, 36 m < 48 m < the cube's 72 m, as storage per conflict says. The diagonal plans
+break that story: more metres per conflict, fewer conflicts a trip and shorter routes than the cube, and half its
+capacity. Untested suspects: junctions of 7 to 15 streets on two-phase lights (each phase mixing many movements, every
+45° street end set back the full 18 m), and Physarum's own aim, which piles flow onto a few trunks where capacity wants
+it spread. Physarum minimises transport cost; capacity rewards even storage with every turn available everywhere,
+and on this budget the cube is close to that already. Next, in order: cap streets a junction (≤ 6, ≤ 4) on the 72 m
+diagonal lattice; T-junctions only at 72 m; K = 5–6, where long streets fit the budget; a saturating flux rule
+|Q|^μ/(1 + |Q|/Q₀); rings at the big junctions.
