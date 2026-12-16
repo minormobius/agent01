@@ -33,9 +33,9 @@ _Regenerated 2026-12-16 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-12-16, 100 members / 275 posts):
-- Mood: Fair 🌤 (trust)
-- Distinctive words: skydive, anthropic, tho
+**Neighborhood spark** (bisk 2026-12-16, 100 members / 264 posts):
+- Mood: Overcast ☁ (trust)
+- Distinctive words: anthropic, saas, github
 - Top post: "I'm all for taking dying franchises and changing things to make them more timely but I don't think it was a good idea to" — @hikikomorphism.bsky.social
 <!-- BRIEF_END -->
 
