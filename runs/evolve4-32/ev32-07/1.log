@@ -1,0 +1,34 @@
+$ node four/atom/tools/evolve.mjs four 1e-17 1.7 0.9499542454 grav=1 ledoux=0.02 tag=he3
+4D G 1e-17 s 1.7 0.9500 M_Ch settling 50.0 yr: L 1.1942e+43 W, Tc 5.51 MK, central H 0.75000
+4D G 1e-17 s 1.7 0.9500 M_Ch settling 100 yr: L 1.3834e+43 W, Tc 6.12 MK, central H 0.75000
+4D G 1e-17 s 1.7 0.9500 M_Ch settling 12.5 yr: L 1.3317e+43 W, Tc 6.83 MK, central H 0.75000
+4D G 1e-17 s 1.7 0.9500 M_Ch settling 12.5 yr: L 1.2575e+43 W, Tc 6.82 MK, central H 0.75000
+4D G 1e-17 s 1.7 0.9500 M_Ch settling 6.25 yr: L 1.2480e+43 W, Tc 6.74 MK, central H 0.75000
+4D G 1e-17 s 1.7 0.9500 M_Ch settling 6.25 yr: L 1.2386e+43 W, Tc 6.64 MK, central H 0.75000
+4D G 1e-17 s 1.7 0.9500 M_Ch settling 6.25 yr: L 1.2499e+43 W, Tc 6.72 MK, central H 0.75000
+4D G 1e-17 s 1.7 0.9500 M_Ch settling 12.5 yr: L 1.2533e+43 W, Tc 6.73 MK, central H 0.75000
+4D G 1e-17 s 1.7 0.9500 M_Ch settling 25.0 yr: L 1.2496e+43 W, Tc 6.62 MK, central H 0.75000
+4D G 1e-17 s 1.7 0.9500 M_Ch settling 50.0 yr: L 1.2451e+43 W, Tc 6.58 MK, central H 0.75000
+4D G 1e-17 s 1.7 0.9500 M_Ch settling 12.5 yr: L 1.2480e+43 W, Tc 6.56 MK, central H 0.75000
+4D G 1e-17 s 1.7 0.9500 M_Ch settling 3.13 yr: L 1.2476e+43 W, Tc 6.56 MK, central H 0.75000
+4D G 1e-17 s 1.7 0.9500 M_Ch settling 6.25 yr: L 1.2508e+43 W, Tc 6.54 MK, central H 0.75000
+4D G 1e-17 s 1.7 0.9500 M_Ch settling 12.5 yr: L 1.2376e+43 W, Tc 6.51 MK, central H 0.75000
+4D G 1e-17 s 1.7 0.9500 M_Ch settling 25.0 yr: L 1.2629e+43 W, Tc 6.48 MK, central H 0.75000
+4D G 1e-17 s 1.7 0.9500 M_Ch settling 50.0 yr: L 1.2519e+43 W, Tc 6.58 MK, central H 0.75000
+4D G 1e-17 s 1.7 0.9500 M_Ch settling 25.0 yr: L 1.2494e+43 W, Tc 6.59 MK, central H 0.75000
+4D G 1e-17 s 1.7 0.9500 M_Ch settling 12.5 yr: L 1.2492e+43 W, Tc 6.60 MK, central H 0.75000
+4D G 1e-17 s 1.7 0.9500 M_Ch settling 6.25 yr: L 1.2493e+43 W, Tc 6.59 MK, central H 0.75000
+4D G 1e-17 s 1.7 0.9500 M_Ch settling 3.13 yr: L 1.2493e+43 W, Tc 6.60 MK, central H 0.75000
+4D G 1e-17 s 1.7 0.9500 M_Ch settling 6.25 yr: L 1.2206e+43 W, Tc 6.14 MK, central H 0.75000
+4D G 1e-17 s 1.7 0.9500 M_Ch settling 12.5 yr: L 1.2644e+43 W, Tc 6.46 MK, central H 0.75000
+4D G 1e-17 s 1.7 0.9500 M_Ch settling 1.56 yr: L 1.2287e+43 W, Tc 6.24 MK, central H 0.75000
+file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:373
+    if (!f.s.ok) { if (++fails > 6) throw new Error(`settling failed at ${tp.toPrecision(3)} yr (${f.s.why})`); tp /= 2; continue; } fails = 0;
+                                          ^
+
+Error: settling failed at 0.0488 yr (stalled)
+    at run (file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:373:43)
+    at evolve (file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:326:10)
+    at file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:494:13
+
+Node.js v22.23.5

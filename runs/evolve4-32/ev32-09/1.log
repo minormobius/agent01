@@ -1,0 +1,32 @@
+$ node four/atom/tools/evolve.mjs four 1e-17 1.8 1.6 grav=1 ledoux=0.02 tag=he3
+4D G 1e-17 s 1.8 1.600 M_Ch settling 100 yr: L 2.9589e+44 W, Tc 6.58 MK, central H 0.75000
+4D G 1e-17 s 1.8 1.600 M_Ch settling 200 yr: L 3.1762e+44 W, Tc 6.82 MK, central H 0.75000
+4D G 1e-17 s 1.8 1.600 M_Ch settling 400 yr: L 2.9665e+44 W, Tc 6.45 MK, central H 0.75000
+4D G 1e-17 s 1.8 1.600 M_Ch settling 800 yr: L 3.1951e+44 W, Tc 6.93 MK, central H 0.75000
+4D G 1e-17 s 1.8 1.600 M_Ch settling 1.60e+3 yr: L 3.0463e+44 W, Tc 6.89 MK, central H 0.75000
+4D G 1e-17 s 1.8 1.600 M_Ch settling 3.20e+3 yr: L 3.0182e+44 W, Tc 6.79 MK, central H 0.75000
+4D G 1e-17 s 1.8 1.600 M_Ch settling 6.40e+3 yr: L 3.0969e+44 W, Tc 6.80 MK, central H 0.75000
+4D G 1e-17 s 1.8 1.600 M_Ch settling 1.28e+4 yr: L 2.9718e+44 W, Tc 6.51 MK, central H 0.75000
+4D G 1e-17 s 1.8 1.600 M_Ch settling 2.56e+4 yr: L 3.1832e+44 W, Tc 6.91 MK, central H 0.74999
+4D G 1e-17 s 1.8 1.600 M_Ch settling 5.12e+4 yr: L 3.0466e+44 W, Tc 6.89 MK, central H 0.74998
+4D G 1e-17 s 1.8 1.600 M_Ch settling 1.02e+5 yr: L 3.0081e+44 W, Tc 6.75 MK, central H 0.74997
+4D G 1e-17 s 1.8 1.600 M_Ch settling 2.05e+5 yr: L 3.1158e+44 W, Tc 6.82 MK, central H 0.74994
+4D G 1e-17 s 1.8 1.600 M_Ch settling 4.10e+5 yr: L 2.9707e+44 W, Tc 6.49 MK, central H 0.74989
+4D G 1e-17 s 1.8 1.600 M_Ch settling 8.19e+5 yr: L 3.1920e+44 W, Tc 6.92 MK, central H 0.74983
+4D G 1e-17 s 1.8 1.600 M_Ch 0.000 Gyr: L 3.1920e+44 W, R 5.0329e+8 m, Teff 21117 K, Tc 6.92 MK, ρc 6.601e+13 kg/m⁴, Xc 0.7498, stirred core 0.000, pp 100.0%, half the light inside q 0.100
+4D G 1e-17 s 1.8 1.600 M_Ch 0.000 Gyr: L 3.0145e+44 W, R 5.2413e+8 m, Teff 20375 K, Tc 6.77 MK, ρc 4.708e+13 kg/m⁴, Xc 0.7498, stirred core 0.101, pp 100.0%, half the light inside q 0.051, burnt/radiated 1.0658
+4D G 1e-17 s 1.8 1.600 M_Ch 0.000 Gyr: L 2.9721e+44 W, R 5.4533e+8 m, Teff 19840 K, Tc 6.50 MK, ρc 3.902e+13 kg/m⁴, Xc 0.7498, stirred core 0.135, pp 100.0%, half the light inside q 0.038, burnt/radiated 1.1557
+4D G 1e-17 s 1.8 1.600 M_Ch 0.000 Gyr: L 2.9719e+44 W, R 5.4640e+8 m, Teff 19816 K, Tc 6.47 MK, ρc 3.846e+13 kg/m⁴, Xc 0.7498, stirred core 0.137, pp 100.0%, half the light inside q 0.038, burnt/radiated 1.1892
+4D G 1e-17 s 1.8 1.600 M_Ch 0.000 Gyr: L 2.9725e+44 W, R 5.4643e+8 m, Teff 19816 K, Tc 6.47 MK, ρc 3.840e+13 kg/m⁴, Xc 0.7498, stirred core 0.138, pp 100.0%, half the light inside q 0.038, burnt/radiated 1.1860
+4D G 1e-17 s 1.8 1.600 M_Ch 0.000 Gyr: L 2.9733e+44 W, R 5.4592e+8 m, Teff 19828 K, Tc 6.47 MK, ρc 3.855e+13 kg/m⁴, Xc 0.7498, stirred core 0.138, pp 100.0%, half the light inside q 0.038, burnt/radiated 1.1882
+4D G 1e-17 s 1.8 1.600 M_Ch 0.000 Gyr: L 2.9747e+44 W, R 5.4470e+8 m, Teff 19857 K, Tc 6.49 MK, ρc 3.893e+13 kg/m⁴, Xc 0.7498, stirred core 0.137, pp 100.0%, half the light inside q 0.038, burnt/radiated 1.1887
+4D G 1e-17 s 1.8 1.600 M_Ch 0.000 Gyr: L 2.9730e+44 W, R 5.4587e+8 m, Teff 19829 K, Tc 6.47 MK, ρc 3.857e+13 kg/m⁴, Xc 0.7498, stirred core 0.138, pp 100.0%, half the light inside q 0.038, burnt/radiated 1.1882
+4D G 1e-17 s 1.8 1.600 M_Ch 0.000 Gyr: L 2.9724e+44 W, R 5.4644e+8 m, Teff 19816 K, Tc 6.47 MK, ρc 3.839e+13 kg/m⁴, Xc 0.7498, stirred core 0.138, pp 100.0%, half the light inside q 0.038, burnt/radiated 1.1867
+4D G 1e-17 s 1.8 1.600 M_Ch 0.000 Gyr: L 2.9725e+44 W, R 5.4650e+8 m, Teff 19815 K, Tc 6.47 MK, ρc 3.837e+13 kg/m⁴, Xc 0.7498, stirred core 0.138, pp 100.0%, half the light inside q 0.038, burnt/radiated 1.1880
+4D G 1e-17 s 1.8 1.600 M_Ch 0.000 Gyr: L 2.9733e+44 W, R 5.4589e+8 m, Teff 19829 K, Tc 6.47 MK, ρc 3.855e+13 kg/m⁴, Xc 0.7498, stirred core 0.138, pp 100.0%, half the light inside q 0.038, burnt/radiated 1.1877
+4D G 1e-17 s 1.8 1.600 M_Ch: stopped at 0.000 Gyr, Xc 7.50e-1 (the energy books are off by 18.9%: the shells burnt 1.1887 of what the structure assumed, past balmax=0.08 for 10 models (a resolution limit; a shorter step does not cure it))
+wrote /home/runner/work/agent01/agent01/data/tmp/atom4-mainseq/evolve-four-1e-17-1.8-1.600-lp-eg-ld0.02-the3.json (532 s, 11 models; the energy books are off by 18.9%: the shells burnt 1.1887 of what the structure assumed, past balmax=0.08 for 10 models (a resolution limit; a shorter step does not cure it))
+(node:2459) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/runner/work/agent01/agent01/four/atom/js/mainseq.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/runner/work/agent01/agent01/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

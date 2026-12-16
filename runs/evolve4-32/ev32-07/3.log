@@ -1,0 +1,15 @@
+$ node four/atom/tools/evolve.mjs four 1e-17 1.7 1.6 grav=1 ledoux=0.02 tag=he3
+4D G 1e-17 s 1.7 1.600 M_Ch settling 25.0 yr: L 3.0845e+44 W, Tc 10.91 MK, central H 0.75000
+4D G 1e-17 s 1.7 1.600 M_Ch settling 50.0 yr: L 3.0769e+44 W, Tc 10.42 MK, central H 0.75000
+4D G 1e-17 s 1.7 1.600 M_Ch settling 25.0 yr: L 3.0860e+44 W, Tc 10.66 MK, central H 0.75000
+4D G 1e-17 s 1.7 1.600 M_Ch settling 50.0 yr: L 3.0458e+44 W, Tc 9.55 MK, central H 0.75000
+file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:373
+    if (!f.s.ok) { if (++fails > 6) throw new Error(`settling failed at ${tp.toPrecision(3)} yr (${f.s.why})`); tp /= 2; continue; } fails = 0;
+                                          ^
+
+Error: settling failed at 1.56 yr (stalled)
+    at run (file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:373:43)
+    at evolve (file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:326:10)
+    at file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:494:13
+
+Node.js v22.23.5

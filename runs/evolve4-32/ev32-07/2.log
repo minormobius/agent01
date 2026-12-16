@@ -1,0 +1,21 @@
+$ node four/atom/tools/evolve.mjs four 1e-17 1.7 1.25 grav=1 ledoux=0.02 tag=he3
+4D G 1e-17 s 1.7 1.250 M_Ch settling 25.0 yr: L 7.0398e+43 W, Tc 8.68 MK, central H 0.75000
+4D G 1e-17 s 1.7 1.250 M_Ch settling 50.0 yr: L 7.0295e+43 W, Tc 8.30 MK, central H 0.75000
+4D G 1e-17 s 1.7 1.250 M_Ch settling 25.0 yr: L 7.0510e+43 W, Tc 8.03 MK, central H 0.75000
+4D G 1e-17 s 1.7 1.250 M_Ch settling 0.781 yr: L 7.1030e+43 W, Tc 8.50 MK, central H 0.75000
+4D G 1e-17 s 1.7 1.250 M_Ch settling 1.56 yr: L 7.1032e+43 W, Tc 8.42 MK, central H 0.75000
+4D G 1e-17 s 1.7 1.250 M_Ch settling 3.13 yr: L 7.0925e+43 W, Tc 8.43 MK, central H 0.75000
+4D G 1e-17 s 1.7 1.250 M_Ch settling 6.25 yr: L 7.0864e+43 W, Tc 8.44 MK, central H 0.75000
+4D G 1e-17 s 1.7 1.250 M_Ch settling 12.5 yr: L 7.0819e+43 W, Tc 8.46 MK, central H 0.75000
+4D G 1e-17 s 1.7 1.250 M_Ch settling 25.0 yr: L 7.0767e+43 W, Tc 8.48 MK, central H 0.75000
+4D G 1e-17 s 1.7 1.250 M_Ch settling 50.0 yr: L 6.9324e+43 W, Tc 7.77 MK, central H 0.75000
+file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:373
+    if (!f.s.ok) { if (++fails > 6) throw new Error(`settling failed at ${tp.toPrecision(3)} yr (${f.s.why})`); tp /= 2; continue; } fails = 0;
+                                          ^
+
+Error: settling failed at 1.56 yr (stalled)
+    at run (file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:373:43)
+    at evolve (file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:326:10)
+    at file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:494:13
+
+Node.js v22.23.5

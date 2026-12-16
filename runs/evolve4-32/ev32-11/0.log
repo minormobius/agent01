@@ -1,0 +1,30 @@
+$ node four/atom/tools/evolve.mjs four 1e-20 1.65 2.477578371 grav=1 ledoux=0.02 tag=he3
+4D G 1e-20 s 1.65 2.478 M_Ch zero age by continuation: shell laws ×1.582, L 3.4028e+47 W, Tc 12.92 MK
+4D G 1e-20 s 1.65 2.478 M_Ch zero age by continuation: shell laws ×1.000, L 3.3861e+47 W, Tc 13.34 MK
+4D G 1e-20 s 1.65 2.478 M_Ch settling 100 yr: L 3.5479e+47 W, Tc 11.70 MK, central H 0.75000
+4D G 1e-20 s 1.65 2.478 M_Ch settling 200 yr: L 3.4692e+47 W, Tc 11.80 MK, central H 0.75000
+4D G 1e-20 s 1.65 2.478 M_Ch settling 400 yr: L 3.4787e+47 W, Tc 12.53 MK, central H 0.75000
+4D G 1e-20 s 1.65 2.478 M_Ch settling 800 yr: L 3.5120e+47 W, Tc 10.79 MK, central H 0.75000
+4D G 1e-20 s 1.65 2.478 M_Ch settling 25.0 yr: L 3.5445e+47 W, Tc 11.50 MK, central H 0.75000
+4D G 1e-20 s 1.65 2.478 M_Ch settling 50.0 yr: L 3.5059e+47 W, Tc 12.01 MK, central H 0.75000
+4D G 1e-20 s 1.65 2.478 M_Ch settling 100 yr: L 3.4895e+47 W, Tc 12.08 MK, central H 0.75000
+4D G 1e-20 s 1.65 2.478 M_Ch settling 200 yr: L 3.4794e+47 W, Tc 12.03 MK, central H 0.75000
+4D G 1e-20 s 1.65 2.478 M_Ch settling 400 yr: L 3.5034e+47 W, Tc 12.31 MK, central H 0.75000
+4D G 1e-20 s 1.65 2.478 M_Ch settling 800 yr: L 3.4956e+47 W, Tc 11.58 MK, central H 0.75000
+4D G 1e-20 s 1.65 2.478 M_Ch settling 50.0 yr: L 3.4879e+47 W, Tc 11.04 MK, central H 0.75000
+4D G 1e-20 s 1.65 2.478 M_Ch settling 12.5 yr: L 3.5242e+47 W, Tc 12.38 MK, central H 0.75000
+4D G 1e-20 s 1.65 2.478 M_Ch settling 25.0 yr: L 3.4921e+47 W, Tc 12.00 MK, central H 0.75000
+4D G 1e-20 s 1.65 2.478 M_Ch settling 50.0 yr: L 3.4821e+47 W, Tc 11.48 MK, central H 0.75000
+4D G 1e-20 s 1.65 2.478 M_Ch settling 25.0 yr: L 3.5038e+47 W, Tc 12.37 MK, central H 0.75000
+4D G 1e-20 s 1.65 2.478 M_Ch settling 50.0 yr: L 3.4951e+47 W, Tc 12.03 MK, central H 0.75000
+4D G 1e-20 s 1.65 2.478 M_Ch settling 100 yr: L 3.4747e+47 W, Tc 11.29 MK, central H 0.75000
+file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:373
+    if (!f.s.ok) { if (++fails > 6) throw new Error(`settling failed at ${tp.toPrecision(3)} yr (${f.s.why})`); tp /= 2; continue; } fails = 0;
+                                          ^
+
+Error: settling failed at 3.13 yr (stalled)
+    at run (file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:373:43)
+    at evolve (file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:326:10)
+    at file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:494:13
+
+Node.js v22.23.5

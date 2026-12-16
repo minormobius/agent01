@@ -1,0 +1,22 @@
+$ node four/atom/tools/evolve.mjs four 1e-17 1.7 2 grav=1 ledoux=0.02 tag=he3
+4D G 1e-17 s 1.7 2.000 M_Ch zero age by continuation: shell laws ×1.113, L 1.0994e+45 W, Tc 15.38 MK
+4D G 1e-17 s 1.7 2.000 M_Ch zero age by continuation: shell laws ×1.000, L 1.0998e+45 W, Tc 15.58 MK
+4D G 1e-17 s 1.7 2.000 M_Ch settling 25.0 yr: L 1.1003e+45 W, Tc 13.47 MK, central H 0.75000
+4D G 1e-17 s 1.7 2.000 M_Ch settling 50.0 yr: L 1.0984e+45 W, Tc 12.91 MK, central H 0.75000
+4D G 1e-17 s 1.7 2.000 M_Ch settling 100 yr: L 1.0974e+45 W, Tc 13.68 MK, central H 0.75000
+4D G 1e-17 s 1.7 2.000 M_Ch settling 200 yr: L 1.0936e+45 W, Tc 11.27 MK, central H 0.75000
+4D G 1e-17 s 1.7 2.000 M_Ch settling 6.25 yr: L 1.1001e+45 W, Tc 11.86 MK, central H 0.75000
+4D G 1e-17 s 1.7 2.000 M_Ch settling 12.5 yr: L 1.0995e+45 W, Tc 12.55 MK, central H 0.75000
+4D G 1e-17 s 1.7 2.000 M_Ch settling 25.0 yr: L 1.0976e+45 W, Tc 13.07 MK, central H 0.75000
+4D G 1e-17 s 1.7 2.000 M_Ch settling 50.0 yr: L 1.0963e+45 W, Tc 13.20 MK, central H 0.75000
+4D G 1e-17 s 1.7 2.000 M_Ch settling 100 yr: L 1.2625e+45 W, Tc 11.33 MK, central H 0.75000
+file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:373
+    if (!f.s.ok) { if (++fails > 6) throw new Error(`settling failed at ${tp.toPrecision(3)} yr (${f.s.why})`); tp /= 2; continue; } fails = 0;
+                                          ^
+
+Error: settling failed at 3.13 yr (stalled)
+    at run (file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:373:43)
+    at evolve (file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:326:10)
+    at file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:494:13
+
+Node.js v22.23.5

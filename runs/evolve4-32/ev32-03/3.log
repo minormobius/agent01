@@ -1,0 +1,11 @@
+$ node four/atom/tools/evolve.mjs four 1e-17 1.55 2 grav=1 ledoux=0.02 tag=he3
+file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:356
+  if (!s.ok) throw new Error(`zero-age star didn't solve with shell laws (${s.why})`);
+                   ^
+
+Error: zero-age star didn't solve with shell laws (stalled)
+    at run (file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:356:20)
+    at evolve (file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:326:10)
+    at file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:494:13
+
+Node.js v22.23.5

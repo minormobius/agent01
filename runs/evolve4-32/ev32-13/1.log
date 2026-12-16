@@ -1,0 +1,24 @@
+$ node four/atom/tools/evolve.mjs four 1e-14 1.6 0.4602768703 grav=1 ledoux=0.02 tag=he3
+4D G 1e-14 s 1.6 0.4603 M_Ch zero age by continuation: shell laws ×1.150, L 5.1991e+38 W, Tc 10.09 MK
+4D G 1e-14 s 1.6 0.4603 M_Ch zero age by continuation: shell laws ×1.000, L 5.1274e+38 W, Tc 10.22 MK
+4D G 1e-14 s 1.6 0.4603 M_Ch settling 100 yr: L 6.6508e+38 W, Tc 6.98 MK, central H 0.75000
+4D G 1e-14 s 1.6 0.4603 M_Ch settling 12.5 yr: L 6.5242e+38 W, Tc 7.44 MK, central H 0.75000
+4D G 1e-14 s 1.6 0.4603 M_Ch settling 12.5 yr: L 6.3426e+38 W, Tc 7.81 MK, central H 0.75000
+4D G 1e-14 s 1.6 0.4603 M_Ch settling 25.0 yr: L 6.1157e+38 W, Tc 8.28 MK, central H 0.75000
+4D G 1e-14 s 1.6 0.4603 M_Ch settling 50.0 yr: L 5.8964e+38 W, Tc 8.71 MK, central H 0.75000
+4D G 1e-14 s 1.6 0.4603 M_Ch settling 100 yr: L 5.7971e+38 W, Tc 8.89 MK, central H 0.75000
+4D G 1e-14 s 1.6 0.4603 M_Ch settling 200 yr: L 5.8314e+38 W, Tc 8.81 MK, central H 0.75000
+4D G 1e-14 s 1.6 0.4603 M_Ch settling 400 yr: L 5.7570e+38 W, Tc 8.95 MK, central H 0.75000
+4D G 1e-14 s 1.6 0.4603 M_Ch settling 800 yr: L 5.9138e+38 W, Tc 8.63 MK, central H 0.75000
+4D G 1e-14 s 1.6 0.4603 M_Ch settling 1.60e+3 yr: L 5.5840e+38 W, Tc 9.30 MK, central H 0.75000
+4D G 1e-14 s 1.6 0.4603 M_Ch settling 3.20e+3 yr: L 6.7685e+38 W, Tc 6.53 MK, central H 0.75000
+file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:373
+    if (!f.s.ok) { if (++fails > 6) throw new Error(`settling failed at ${tp.toPrecision(3)} yr (${f.s.why})`); tp /= 2; continue; } fails = 0;
+                                          ^
+
+Error: settling failed at 100 yr (stalled)
+    at run (file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:373:43)
+    at evolve (file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:326:10)
+    at file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:494:13
+
+Node.js v22.23.5

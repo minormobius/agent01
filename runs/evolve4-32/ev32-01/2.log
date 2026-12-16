@@ -1,0 +1,42 @@
+$ node four/atom/tools/evolve.mjs four 1e-17 1.5152 0.25 grav=1 ledoux=0.02 tag=he3
+4D G 1e-17 s 1.5152 0.2500 M_Ch settling 100 yr: L 6.6311e+37 W, Tc 7.04 MK, central H 0.75000
+4D G 1e-17 s 1.5152 0.2500 M_Ch settling 200 yr: L 8.7288e+37 W, Tc 6.83 MK, central H 0.75000
+4D G 1e-17 s 1.5152 0.2500 M_Ch settling 400 yr: L 9.8541e+37 W, Tc 6.73 MK, central H 0.75000
+4D G 1e-17 s 1.5152 0.2500 M_Ch settling 800 yr: L 9.7446e+37 W, Tc 6.74 MK, central H 0.75000
+4D G 1e-17 s 1.5152 0.2500 M_Ch settling 1.60e+3 yr: L 9.7942e+37 W, Tc 6.74 MK, central H 0.75000
+4D G 1e-17 s 1.5152 0.2500 M_Ch settling 3.20e+3 yr: L 9.7422e+37 W, Tc 6.74 MK, central H 0.75000
+4D G 1e-17 s 1.5152 0.2500 M_Ch settling 6.40e+3 yr: L 9.7910e+37 W, Tc 6.74 MK, central H 0.75000
+4D G 1e-17 s 1.5152 0.2500 M_Ch settling 1.28e+4 yr: L 9.7406e+37 W, Tc 6.74 MK, central H 0.75000
+4D G 1e-17 s 1.5152 0.2500 M_Ch settling 2.56e+4 yr: L 9.7909e+37 W, Tc 6.74 MK, central H 0.75000
+4D G 1e-17 s 1.5152 0.2500 M_Ch settling 5.12e+4 yr: L 9.7411e+37 W, Tc 6.74 MK, central H 0.75000
+4D G 1e-17 s 1.5152 0.2500 M_Ch settling 1.02e+5 yr: L 9.7906e+37 W, Tc 6.74 MK, central H 0.75000
+4D G 1e-17 s 1.5152 0.2500 M_Ch settling 2.05e+5 yr: L 9.7406e+37 W, Tc 6.74 MK, central H 0.75000
+4D G 1e-17 s 1.5152 0.2500 M_Ch settling 4.10e+5 yr: L 9.7915e+37 W, Tc 6.74 MK, central H 0.75000
+4D G 1e-17 s 1.5152 0.2500 M_Ch settling 8.19e+5 yr: L 9.7412e+37 W, Tc 6.74 MK, central H 0.75000
+4D G 1e-17 s 1.5152 0.2500 M_Ch 0.000 Gyr: L 9.7412e+37 W, R 5.5142e+7 m, Teff 3960 K, Tc 6.74 MK, ρc 3.196e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 100.0%, half the light inside q 0.067
+4D G 1e-17 s 1.5152 0.2500 M_Ch 0.000 Gyr: L 9.7414e+37 W, R 5.5142e+7 m, Teff 3961 K, Tc 6.74 MK, ρc 3.196e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 100.0%, half the light inside q 0.067, burnt/radiated 0.9932
+4D G 1e-17 s 1.5152 0.2500 M_Ch 0.001 Gyr: L 9.7408e+37 W, R 5.5141e+7 m, Teff 3960 K, Tc 6.74 MK, ρc 3.197e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 100.0%, half the light inside q 0.067, burnt/radiated 0.9931
+4D G 1e-17 s 1.5152 0.2500 M_Ch 0.001 Gyr: L 9.7403e+37 W, R 5.5141e+7 m, Teff 3960 K, Tc 6.74 MK, ρc 3.197e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 100.0%, half the light inside q 0.067, burnt/radiated 0.9930
+4D G 1e-17 s 1.5152 0.2500 M_Ch 0.003 Gyr: L 9.7409e+37 W, R 5.5141e+7 m, Teff 3960 K, Tc 6.74 MK, ρc 3.196e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 100.0%, half the light inside q 0.067, burnt/radiated 0.9931
+4D G 1e-17 s 1.5152 0.2500 M_Ch 0.006 Gyr: L 9.7402e+37 W, R 5.5141e+7 m, Teff 3960 K, Tc 6.74 MK, ρc 3.196e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 100.0%, half the light inside q 0.067, burnt/radiated 0.9930
+4D G 1e-17 s 1.5152 0.2500 M_Ch 0.013 Gyr: L 9.7404e+37 W, R 5.5142e+7 m, Teff 3960 K, Tc 6.74 MK, ρc 3.196e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 100.0%, half the light inside q 0.067, burnt/radiated 0.9929
+4D G 1e-17 s 1.5152 0.2500 M_Ch 0.026 Gyr: L 9.7403e+37 W, R 5.5142e+7 m, Teff 3960 K, Tc 6.74 MK, ρc 3.196e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 100.0%, half the light inside q 0.067, burnt/radiated 0.9930
+4D G 1e-17 s 1.5152 0.2500 M_Ch 0.052 Gyr: L 9.7405e+37 W, R 5.5142e+7 m, Teff 3960 K, Tc 6.74 MK, ρc 3.196e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 100.0%, half the light inside q 0.067, burnt/radiated 0.9930
+4D G 1e-17 s 1.5152 0.2500 M_Ch 0.105 Gyr: L 9.7402e+37 W, R 5.5142e+7 m, Teff 3960 K, Tc 6.74 MK, ρc 3.196e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 100.0%, half the light inside q 0.067, burnt/radiated 0.9928
+4D G 1e-17 s 1.5152 0.2500 M_Ch 0.210 Gyr: L 9.7405e+37 W, R 5.5142e+7 m, Teff 3960 K, Tc 6.75 MK, ρc 3.196e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 100.0%, half the light inside q 0.067, burnt/radiated 0.9928
+4D G 1e-17 s 1.5152 0.2500 M_Ch 0.419 Gyr: L 9.7409e+37 W, R 5.5143e+7 m, Teff 3960 K, Tc 6.75 MK, ρc 3.196e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 99.9%, half the light inside q 0.067, burnt/radiated 0.9928
+4D G 1e-17 s 1.5152 0.2500 M_Ch 0.839 Gyr: L 9.7409e+37 W, R 5.5143e+7 m, Teff 3960 K, Tc 6.75 MK, ρc 3.195e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 99.9%, half the light inside q 0.067, burnt/radiated 0.9927
+4D G 1e-17 s 1.5152 0.2500 M_Ch 1.678 Gyr: L 9.7407e+37 W, R 5.5144e+7 m, Teff 3960 K, Tc 6.75 MK, ρc 3.195e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 99.9%, half the light inside q 0.067, burnt/radiated 0.9926
+4D G 1e-17 s 1.5152 0.2500 M_Ch 3.355 Gyr: L 9.7403e+37 W, R 5.5144e+7 m, Teff 3960 K, Tc 6.75 MK, ρc 3.195e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 99.9%, half the light inside q 0.067, burnt/radiated 0.9925
+4D G 1e-17 s 1.5152 0.2500 M_Ch 6.711 Gyr: L 9.7412e+37 W, R 5.5145e+7 m, Teff 3960 K, Tc 6.75 MK, ρc 3.195e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 99.9%, half the light inside q 0.067, burnt/radiated 0.9927
+4D G 1e-17 s 1.5152 0.2500 M_Ch 13.422 Gyr: L 9.7441e+37 W, R 5.5144e+7 m, Teff 3961 K, Tc 6.75 MK, ρc 3.196e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 99.9%, half the light inside q 0.067, burnt/radiated 0.9928
+4D G 1e-17 s 1.5152 0.2500 M_Ch 20.132 Gyr: L 9.7369e+37 W, R 5.5151e+7 m, Teff 3960 K, Tc 6.75 MK, ρc 3.192e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 99.9%, half the light inside q 0.067, burnt/radiated 0.9992, contraction -0.86% of L
+4D G 1e-17 s 1.5152 0.2500 M_Ch 33.554 Gyr: L 9.7379e+37 W, R 5.5157e+7 m, Teff 3960 K, Tc 6.75 MK, ρc 3.191e+16 kg/m⁴, Xc 0.7499, stirred core 0.000, pp 99.9%, half the light inside q 0.067, burnt/radiated 0.9995, contraction -0.77% of L
+4D G 1e-17 s 1.5152 0.2500 M_Ch 60.398 Gyr: L 9.7438e+37 W, R 5.5166e+7 m, Teff 3960 K, Tc 6.75 MK, ρc 3.190e+16 kg/m⁴, Xc 0.7499, stirred core 0.000, pp 99.9%, half the light inside q 0.067, burnt/radiated 0.9994, contraction -0.64% of L
+4D G 1e-17 s 1.5152 0.2500 M_Ch 114.085 Gyr: L 9.7529e+37 W, R 5.5175e+7 m, Teff 3960 K, Tc 6.75 MK, ρc 3.189e+16 kg/m⁴, Xc 0.7498, stirred core 0.000, pp 99.9%, half the light inside q 0.067, burnt/radiated 0.9993, contraction -0.45% of L
+4D G 1e-17 s 1.5152 0.2500 M_Ch 200.000 Gyr: L 9.7599e+37 W, R 5.5181e+7 m, Teff 3960 K, Tc 6.74 MK, ρc 3.189e+16 kg/m⁴, Xc 0.7497, stirred core 0.000, pp 99.9%, half the light inside q 0.067, burnt/radiated 0.9995, contraction -0.29% of L
+wrote /home/runner/work/agent01/agent01/data/tmp/atom4-mainseq/evolve-four-1e-17-1.5152-0.2500-lp-eg-ld0.02-the3.json (4815 s, 22 models; tmax)
+(node:2468) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/runner/work/agent01/agent01/four/atom/js/mainseq.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/runner/work/agent01/agent01/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

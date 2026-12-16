@@ -1,0 +1,43 @@
+$ node four/atom/tools/evolve.mjs four 1e-17 1.55 1.6 grav=1 ledoux=0.02 tag=he3
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.024, L 2.7856e+44 W, Tc 26.34 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.026, L 2.7860e+44 W, Tc 26.26 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.026, L 2.7860e+44 W, Tc 26.25 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.026, L 2.7861e+44 W, Tc 26.24 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.026, L 2.7861e+44 W, Tc 26.23 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.026, L 2.7861e+44 W, Tc 26.22 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.027, L 2.7862e+44 W, Tc 26.22 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.027, L 2.7862e+44 W, Tc 26.22 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.024, L 2.7857e+44 W, Tc 26.34 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.026, L 2.7861e+44 W, Tc 26.26 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.026, L 2.7861e+44 W, Tc 26.25 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.026, L 2.7862e+44 W, Tc 26.24 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.026, L 2.7862e+44 W, Tc 26.23 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.026, L 2.7862e+44 W, Tc 26.22 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.027, L 2.7863e+44 W, Tc 26.22 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.027, L 2.7862e+44 W, Tc 26.22 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.024, L 2.7856e+44 W, Tc 26.34 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.026, L 2.7860e+44 W, Tc 26.26 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.026, L 2.7860e+44 W, Tc 26.25 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.026, L 2.7863e+44 W, Tc 26.24 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.026, L 2.7862e+44 W, Tc 26.23 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.026, L 2.7862e+44 W, Tc 26.22 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.027, L 2.7863e+44 W, Tc 26.22 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.027, L 2.7862e+44 W, Tc 26.22 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.024, L 2.7856e+44 W, Tc 26.34 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.026, L 2.7860e+44 W, Tc 26.26 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.026, L 2.7860e+44 W, Tc 26.25 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.026, L 2.7860e+44 W, Tc 26.24 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.026, L 2.7860e+44 W, Tc 26.23 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.026, L 2.7861e+44 W, Tc 26.22 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.027, L 2.7860e+44 W, Tc 26.22 MK
+4D G 1e-17 s 1.55 1.600 M_Ch zero age by continuation: shell laws ×0.027, L 2.7861e+44 W, Tc 26.22 MK
+file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:356
+  if (!s.ok) throw new Error(`zero-age star didn't solve with shell laws (${s.why})`);
+                   ^
+
+Error: zero-age star didn't solve with shell laws (stalled)
+    at run (file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:356:20)
+    at evolve (file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:326:10)
+    at file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:494:13
+
+Node.js v22.23.5
