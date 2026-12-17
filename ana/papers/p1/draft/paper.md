@@ -634,8 +634,10 @@ again: grown on 36 m, routes meet a junction every 41 m and the plan carries ×1
 (detour 1.33 against 1.49) and cross fewer junctions (2.8 a trip against
 3.9, 84 m apart), yet it carries ×1.12. Two things could cost it, and we have not
 separated them: its largest junctions join as many as 12 streets (figure [9](#fig-9)c) on two phases, each phase mixing many
-movements, and the rule itself gathers flow onto a few trunks where capacity wants it spread. *Physarum* builds for
-the cost of transport. The capacity test rewards queue room behind every conflict, spread evenly, with every turn
+movements, and the rule itself gathers flow onto a few trunks where capacity wants it spread. Either way the loss is
+the rule's choice, not the lattice's: on the 72 m lattice the cube's streets are exactly the axis edges and spend the
+whole road, and on the 36 m lattice each is two edges, so the grid was there to be kept. *Physarum* builds for the
+cost of transport. The capacity test rewards queue room behind every conflict, spread evenly, with every turn
 served everywhere, and on this road the cubic grid is close to that already.
 
 ## 9 · Discussion {#sec-9}
@@ -785,7 +787,7 @@ a raw run in `ana/papers/p1/data/runs/`: each file holds the tool, its arguments
 whether the tree was clean, and every record its table is computed from, with the table as the tool printed it beside
 it. `rerun.mjs` makes any of them again. `provenance.json` lists every data file with its SHA-256. `build.mjs` fills
 this paper's numbers from the data, and `test/paper.selftest.mjs` holds each claim the text makes about a result to
-that result (63 checks), so a claim that stops holding fails a test before it reaches a reader. Appendix [A](#app-a)'s ring is `data/runs/mfdring.json`
+that result (64 checks), so a claim that stops holding fails a test before it reaches a reader. Appendix [A](#app-a)'s ring is `data/runs/mfdring.json`
 (`ana/dice/tools/mfdring.mjs`); its theory is `data/mfd-theory.json`, which `mfdtheory.mjs` computes from that run with
 `ana/dice/js/mfd.js` (checked against the paper's Table 1 by `ana/dice/test/mfd.selftest.mjs`).
 

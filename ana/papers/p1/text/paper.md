@@ -528,8 +528,10 @@ again: grown on 36 m, routes meet a junction every {{ph.36.sp}} m and the plan c
 (detour {{ph.72d.det}} against {{det.cube.0}}) and cross fewer junctions ({{ph.72d.conf}} a trip against
 {{conf.cube.0}}, {{ph.72d.sp}} m apart), yet it carries {{ph.72d.cap}}. Two things could cost it, and we have not
 separated them: its largest junctions join as many as {{ph.deg72d}} streets (figure [9](#fig-9)c) on two phases, each phase mixing many
-movements, and the rule itself gathers flow onto a few trunks where capacity wants it spread. *Physarum* builds for
-the cost of transport. The capacity test rewards queue room behind every conflict, spread evenly, with every turn
+movements, and the rule itself gathers flow onto a few trunks where capacity wants it spread. Either way the loss is
+the rule's choice, not the lattice's: on the 72 m lattice the cube's streets are exactly the axis edges and spend the
+whole road, and on the 36 m lattice each is two edges, so the grid was there to be kept. *Physarum* builds for the
+cost of transport. The capacity test rewards queue room behind every conflict, spread evenly, with every turn
 served everywhere, and on this road the cubic grid is close to that already.
 
 ## 9 · Discussion {#sec-9}

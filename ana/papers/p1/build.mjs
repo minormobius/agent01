@@ -20,7 +20,8 @@ import * as D from '../../dice/js/dice.js';
 import { GAP, PLAN_T } from '../../dice/js/net.js';
 import { PITCH } from '../../dice/js/lanes.js';
 import * as MFD from '../../dice/js/mfd.js';
-import { physarumCity } from '../../dice/js/physarum.js';
+import { physarumCity, candidates } from '../../dice/js/physarum.js';
+import { cubeSkeleton } from '../../dice/js/patterns.js';
 import { sampleLand } from '../../dice/js/assign.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), J = (f) => JSON.parse(readFileSync(join(HERE, 'data', f), 'utf8'));
@@ -45,6 +46,15 @@ const PHNAME = { 'physarum@1@48': 'grown, 48 m lattice', 'physarum@1': 'grown, 3
 /** The grown designs' rows (capacityRows over the physarum run), best first. */
 export const physRows = () => (PHYS.length ? capacityRows(PHYS).sort((a, b) => b.cap - a.cap) : []);
 /** Figure 9's plans (land seed 1, as capacity.mjs builds them): the most streets any junction joins. */
+// The cube's streets among the candidates: on 72 m + diagonals they are exactly the axis edges; on 36 m each is two edges.
+const gridAmong = () => { const W = 4 * PITCH, P = 60 + W, S = 4 * P + W, key = (p, q) => [p, q].map((v) => v.map((x) => x.toFixed(3)).join(',')).sort().join('|');
+  const cube = cubeSkeleton(P, S, W / 2), streets = new Set(cube.edges.map(([i, j]) => key(cube.verts[i], cube.verts[j])));
+  const c72 = candidates(72, S, W / 2, true), axis72 = c72.edges.filter((e, n) => c72.partner[n] < 0), len72 = axis72.reduce((s, [i, j]) => s + Math.hypot(...[0, 1, 2].map((d) => c72.verts[i][d] - c72.verts[j][d])), 0);
+  const set72 = new Set(axis72.map(([i, j]) => key(c72.verts[i], c72.verts[j])));
+  const c36 = candidates(36, S, W / 2, false), set36 = new Set(c36.edges.map(([i, j]) => key(c36.verts[i], c36.verts[j])));
+  const halves = cube.edges.every(([i, j]) => { const a = cube.verts[i], b = cube.verts[j], m = a.map((x, d) => (x + b[d]) / 2); return set36.has(key(a, m)) && set36.has(key(m, b)); });
+  return { streets: streets.size, axis72: set72.size, same72: set72.size === streets.size && [...streets].every((k) => set72.has(k)), len72, halves };
+};
 const physMaxDegree = (a, diag) => { const K = 4, P = 60 + 4 * PITCH, S = K * P + 4 * PITCH;
   const net = physarumCity({ K, mu: 1, a, diag, land: sampleLand(D.rng(1), [[0, 0, 0], [S, S, S]], 1.5 * P), seed: 1 });
   return Math.max(...net.nodes.map((nd) => nd.line.size)); };
@@ -252,6 +262,7 @@ export function claims8() {
     { id: 'ph.spacing', text: 'on the plain lattices spacing orders the grown plans: the 36 m lattice\'s routes have closer junctions and less capacity than the 48 m lattice\'s, both below the cube', holds: ph('36').spacing < ph('48').spacing && ph('36').cap < ph('48').cap && ph('48').spacing < cap('cube', 0).spacing, value: `36: ${ph('36').spacing.toFixed(0)} m ${ph('36').cap.toFixed(2)}; 48: ${ph('48').spacing.toFixed(0)} m ${ph('48').cap.toFixed(2)}; cube ${cap('cube', 0).spacing.toFixed(0)} m` },
     { id: 'ph.diag', text: 'the diagonal plan has wider spacing, fewer junctions a trip and a smaller detour than the cube, and less capacity', holds: ph('72d').spacing > cap('cube', 0).spacing && ph('72d').conflicts < cap('cube', 0).conflicts && ph('72d').detour < cap('cube', 0).detour && ph('72d').cap < cap('cube', 0).cap, value: `72d ${ph('72d').spacing.toFixed(0)} m, ${ph('72d').conflicts.toFixed(1)}, ${ph('72d').detour.toFixed(2)}, ${ph('72d').cap.toFixed(2)}; cube ${cap('cube', 0).spacing.toFixed(0)} m, ${cap('cube', 0).conflicts.toFixed(1)}, ${cap('cube', 0).detour.toFixed(2)}, ${cap('cube', 0).cap.toFixed(2)}` },
     { id: 'ph.cubefirst', text: 'the cube carries the most of every design on its road, grown or patterned, bridged or not (medians)', holds: [...R, ...others, ...PH].every((r) => r === cap('cube', 0) || r.cap < cap('cube', 0).cap), value: `cube ${cap('cube', 0).cap.toFixed(2)}; next ${Math.max(...[...R, ...others, ...PH].filter((r) => r !== cap('cube', 0)).map((r) => r.cap)).toFixed(2)}` },
+    (() => { const g = gridAmong(); return { id: 'ph.gridin', text: 'the cube\'s streets were among the candidates: on the 72 m lattice they are exactly its axis edges, the whole road, and on the 36 m lattice each is two of its edges', holds: g.same72 && Math.abs(g.len72 - 21600) < 1e-6 && g.halves, value: `${g.streets} streets; 72 m axis edges ${g.axis72}, ${g.len72.toFixed(0)} m, same set ${g.same72}; 36 m halves ${g.halves}` }; })(),
     { id: 'ph.road', text: 'every grown plan spends the cube\'s road to within 2%', holds: PHYS.every((r) => Math.abs(r.road / 21600 - 1) <= 0.02), value: `${Math.min(...PHYS.map((r) => r.road)).toFixed(0)}–${Math.max(...PHYS.map((r) => r.road)).toFixed(0)} m` },
   ] : [];
   return [

@@ -742,6 +742,34 @@ seeds and the diagonals at ×1.27; the eight seeds moved neither verdict. Struct
 (`node tools/physarum.mjs 4 2`): the cube 125 junctions, 4.8 streets each; 48 m, 182–190 junctions; 36 m, about 240;
 72 m with diagonals, 75–95, of 3 to 15 streets.
 
-Next, in order: cap streets a junction (≤ 6, ≤ 4) on the 72 m diagonal lattice; T-junctions only at 72 m; K = 5–6,
-where long streets fit the budget; a saturating flux rule |Q|^μ/(1 + |Q|/Q₀); rings at the big junctions; a widget
-that grows the plan live.
+**The grid was a candidate.** On the 72 m lattice the cube's 300 streets are exactly the axis edges, 21,600 m, the whole
+road; on the 36 m lattice each is two edges (paper 1's ledger checks both, `ph.gridin`). So the grown plans did not lose
+because subtracting from a lattice can only do worse: keeping every axis edge and no diagonal was on the table at the
+budget, and the rule chose otherwise. The loss is the objective's, not the candidate set's. The live version of the
+growth is GROW (`../grow/`).
+
+### Next: every network at once (paper 2)
+
+The question moves from "does a grown plan beat the grid" to "does any plan, and how would we search for one". The plan,
+in order:
+
+1. **The control.** On the 72 m + diagonals lattice, which holds the grid exactly, run objectives that spread load
+   instead of gathering it, and ask whether any finds its way back to the grid (or past it). Candidates: a cap on
+   streets a junction (≤ 6, ≤ 4); a congestion cost in the update, D ← D + dt(g(|Q|) − D) with g saturating,
+   |Q|^μ/(1 + |Q|/Q₀); μ well below 1 (the probe's μ = 0.8 hardly mattered on 36 m, so expect to need more than μ).
+   If one recovers the grid, the objective story is measured, not argued.
+2. **The overlay (a ground structure).** Lay several networks over each other as one candidate set, after Dorn,
+   Gomory & Greenberg's ground structure for trusses: the cube grid, 48 m, the diamond lattice, Kelvin's foam, face
+   diagonals, a few Voronoi cities. Candidates are tubes, not streets; nothing is built until the cut. The 3D catch:
+   lines laid in 3D almost never meet, so overlaid networks pass each other. Rule: nodes within W merge into one
+   junction; two candidates whose tubes would pass within W without a shared node are partners, and at most one
+   survives (the diagonals' rule, generalised). Bandwidth grows, so the banded Cholesky may need a sparse one.
+3. **Each objective of step 1 on the overlay**, eight seeds, the capacity search, as a registered run. Either outcome
+   is a result: a plan above ×2.65 is the headline of paper 2; none, from every network laid over every other, is a
+   much stronger "the grid is hard to beat" than paper 1 can make.
+4. **Selection by the right measure.** If no growth rule spreads load enough, prune the overlay by the fast model
+   (`assign.js`) as a stand-in for capacity: drop the street whose loss costs least, recheck by the micro simulation.
+   Slower, but it optimises what is scored.
+5. Later: K = 5–6, where long streets fit the budget; rings at the big junctions; T-junctions only at 72 m; the
+   continuum version (Tero's rule on a density, as Facca, Cardin and Putti relate it to optimal transport), which
+   still has to be cut into streets at the end.
