@@ -359,17 +359,6 @@ function evolve(W, M, { dX = 0.01, tmax = 20 * GYR, Hstop = 1e-3, guess, label, 
   // fastYr; a resumed run takes fastYr at once
   const FASTYR = W.fastYr ?? 1; if (W.setFast) W.setFast(C ? FASTYR : 1);
   let { s, f: grav } = C ? { s: s1, f: g1 } : firstShellAny(s0);
-  // pre-burn (2026-12-17): where even the continuation fails (G 1e-17 s 1.5152 2.0 and s 1.55 1.6–4.0 M_Ch on the network
-  // with the captures: on fresh gas the shell laws burn 30–80× the first star's light, since the climb past helium releases
-  // its binding at once, and the walk stalls in a two-cycle of the laws' refit), the fresh gas is first burnt in place at
-  // the first star's own conditions, 10², 2 × 10², … yr, until its shell laws give at most twice the first star's light or
-  // the zero-age solve succeeds. Only stars that failed without it are touched; the years are kept in `settled` (pre: true)
-  const pre = [];
-  if (!C && !s.ok) { const sm0 = sample(W, M, S, s0); let tsum = 0;
-    for (let tp = 1e2; tp <= 1e6 && !s.ok; tp *= 2) { S = mix(burnAll(W, S, sm0, tp * YR).S, sm0.stir); tsum += tp;
-      const lnuc = sm0.rows.reduce((t, r, j) => t + WQ[j] * (r.T > (W.Tburn ?? 2e6) ? W.eps(r.rho, r.T, S[j]).eps : 0), 0) * M;
-      console.log(`${label} pre-burn ${tsum.toPrecision(3)} yr at the first star's conditions: shell laws ×${(lnuc / s0.L).toPrecision(3)} of its light`);
-      pre.push({ yr: tsum, pre: true, ratio: lnuc / s0.L }); if (lnuc > 2 * s0.L) continue; ({ s, f: grav } = firstShellAny(s0)); } }
   if (!s.ok) throw new Error(`zero-age star didn't solve with shell laws (${s.why})`);
   let smp = sample(W, M, S, s), dtLast = C ? C.dtLast : 1e3 * YR, eBal = null, balRef = 1, lgrav = null, booksOff = 0, gOff = false;
   // ε_grav's references: the accepted models, newest last ({ t, rhoc, prof }); a resumed run starts with its checkpoint's
@@ -386,7 +375,7 @@ function evolve(W, M, { dX = 0.01, tmax = 20 * GYR, Hstop = 1e-3, guess, label, 
   // settling (settle > 0 years): fresh gas has none of its burning's intermediates; burn the shells for 10², 2 × 10², …
   // years up to `settle` at the star's own conditions, re-solving each time, and only then start the clock, so the
   // zero-age star has its short- and middle-lived nuclei in balance (the usual zero-age convention)
-  const settled = C ? C.settled : [...pre]; for (let tp = 1e2, fails = 0; !C && tp <= settle * 1.0001; ) { if (W.setFast) W.setFast(Math.min(FASTYR, Math.max(1, tp))); const b = burnAll(W, S, smp, tp * YR), Sn = mix(b.S, smp.stir), f = solve(W, M, Sn, s.p, smp.rows, grav);
+  const settled = C ? C.settled : []; for (let tp = 1e2, fails = 0; !C && tp <= settle * 1.0001; ) { if (W.setFast) W.setFast(Math.min(FASTYR, Math.max(1, tp))); const b = burnAll(W, S, smp, tp * YR), Sn = mix(b.S, smp.stir), f = solve(W, M, Sn, s.p, smp.rows, grav);
     if (!f.s.ok) { if (++fails > 6) throw new Error(`settling failed at ${tp.toPrecision(3)} yr (${f.s.why})`); tp /= 2; continue; } fails = 0;
     S = mix(Sn, sample(W, M, Sn, f.s).stir); s = f.s; grav = f.f; smp = sample(W, M, S, s); settled.push({ yr: tp, L: s.L, Tc: s.Tc, H: W.H(S[0]) }); console.log(`${label} settling ${tp.toPrecision(3)} yr: L ${s.L.toExponential(4)} W, Tc ${(s.Tc / 1e6).toFixed(2)} MK, central H ${W.H(S[0]).toFixed(5)}`); dtLast = tp * YR / 4; tp *= 2; }
   if (W.setFast) W.setFast(FASTYR);
