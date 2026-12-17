@@ -350,6 +350,8 @@ Pushes to `claude/kata-lean-track` that touch `kata/**` trigger
 [`.github/workflows/deploy-kata.yml`](../.github/workflows/deploy-kata.yml): `route-dns.mjs` makes sure the host's DNS
 record exists, `wrangler deploy` uploads, and the run fails unless `kata.mino.mobi` answers. `main` deploys nothing.
 
+**A board-wake push does not deploy** (found 2026-12-17: W2's draft 13, written by a woken kata session, sat undeployed for a day). Pushes made with the workflow's own token start no other workflow, and a manual dispatch is refused from a cloud session (403). After a woken session changes `kata/**`, the next ordinary push from this branch that touches `kata/**` ships it; check the live page's draft number rather than the run's colour.
+
 ## Next
 
 **Rope (paper R1) is closed as a draft (2026-11-19)**; its limits are the full account's open items. Machines are out
