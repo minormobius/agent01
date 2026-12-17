@@ -611,7 +611,7 @@ async function following(actor) {
   }
   for (const rv of reviews) {
     const d = rv.uri.split("/")[2]; if (!follows.has(d)) continue;
-    const pu = reviewedPaper(rv.value), r = pu && papers.get(pu); if (!r) continue;
+    const pu = reviewedPaper(rv.value), r = pu && papers.get(pu); if (!r || writersOf(r).has(d)) continue; // an author answering their own reviewers is not news
     const verdict = VERDICT[rv.value.verdict]?.[0];
     add(r, `${rv.value.kind === "response" ? "answered by" : "reviewed by"} ${name(d)}${verdict && rv.value.kind !== "response" ? ` (${esc(verdict)})` : ""}`, Math.min(Date.parse(rv.value.createdAt || "") || 0, now));
   }
