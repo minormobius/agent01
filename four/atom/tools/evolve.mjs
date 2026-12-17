@@ -343,6 +343,7 @@ function evolve(W, M, { dX = 0.01, tmax = 20 * GYR, Hstop = 1e-3, guess, label, 
   // (f2bfbd11b) made the G 1e-11 s 1.5152 Sun analogue's first star 1.7× brighter, and at 0.2 of the mass its continuation's
   // first scaled solve no longer integrates; at 0.3 the star solves directly
   function firstShellAny(s0) { const r = firstShell(s0); if (r.s.ok) return r; const f0 = W.fit;
+    if (process.env.WALK_FIRST) { const w = walkMass(); if (w?.s.ok) return w; } // sandbox: try the mass walk before the other fits
     for (const fit of [0.3, 0.1, 0.5]) { if (fit === f0) continue; W.fit = fit; const t = firstShell(s0); W.fit = f0; if (!t.s.ok) continue;
       const back = solve(W, M, S, t.s.p, t.at, t.f), use = back.s.ok ? back : t; console.log(`${label}: the zero-age star solved meeting at ${fit} of the mass (not at ${f0 ?? 0.5})${back.s.ok ? `, then at ${f0 ?? 0.5} from there` : `; kept as solved at ${fit}`}`); return use; }
     // a second-generation star much more opaque than its primordial first star (gen2=band at Z 0.1: ×9–16): continue in
@@ -355,6 +356,8 @@ function evolve(W, M, { dX = 0.01, tmax = 20 * GYR, Hstop = 1e-3, guess, label, 
     // first star's profile the shell laws burn ~80× its light and the scale's walk two-cycles near 0.6): solve a lighter star
     // of the same fresh gas that starts, then walk the mass up to M on the shell laws, each solve from the last (its
     // unknowns ln Pc, ln Tc, ln R, ln L; pinned gravity carried at the same fraction of the mass)
+    return walkMass() ?? r; }
+  function walkMass() {
     if (W.first) for (let fr = 0.8; fr >= 0.3; fr *= 0.8) { const M0 = M * fr, a = W.first(M0); if (!a?.ok) continue; const b = firstShell(a, M0); if (!b.s.ok) continue;
       console.log(`${label}: the zero-age star solved at ${fr.toFixed(3)} of the mass; walking the mass up`);
       let cur = b, m = M0, step = Math.log(1 / fr) / 4;
@@ -362,7 +365,7 @@ function evolve(W, M, { dX = 0.01, tmax = 20 * GYR, Hstop = 1e-3, guess, label, 
         if (!t.s.ok) { step /= 2; if (step < 2e-3) break; continue; }
         cur = t; m = mn; step = Math.min(Math.log(1 / fr) / 2, step * 1.5); console.log(`${label} zero age by mass: ${(m / M).toFixed(4)} of the mass, L ${cur.s.L.toExponential(4)} W, Tc ${(cur.s.Tc / 1e6).toFixed(2)} MK`); }
       if (m === M && cur.s.ok) { const back = solve(W, M, S, cur.s.p, cur.at, cur.f); return back.s.ok ? back : cur; } }
-    return r; }
+    return null; }
   // fast= (4D; fastYr, default 1): the structure's steady-state cut. A wider cut can't start from fresh gas (helium-3 at
   // equilibrium at once: the shell laws burn 2–2.5× the first star's light and the zero-age solve fails), so the zero-age
   // star is solved at the 1-yr cut and the settling widens it with its step (a species living less than the burn is in
