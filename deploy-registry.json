@@ -7,11 +7,12 @@
       "surface": "aether",
       "dir": "aether",
       "endpoint": "aether.mino.mobi",
-      "type": "frontend",
+      "type": "fullstack",
       "branch": "codex/aether",
       "uses": [
         "auth.mino.mobi",
-        "feed.mino.mobi"
+        "feed.mino.mobi",
+        "bisk.mino.mobi"
       ],
       "provides": null,
       "paths": [

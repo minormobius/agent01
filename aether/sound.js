@@ -4,6 +4,14 @@ import { renderBand } from './studio/lib/band.js';
 import { icon } from './icons.js';
 
 const cues = {
+  resolve: [
+    4.8,
+    ['ding', 0.35, 0, 50],
+    ['ding', 0.25, 0.12, 57],
+    ['ding', 0.21, 0.23, 62],
+    ['ding', 0.24, 0.38, 66],
+    ['ding', 0.19, 0.48, 69],
+  ],
   step: [0.86, ['step', 0.92], ['thud', 0.115, 0.025]],
   page: [0.81, ['swish', 0.91], ['ratchet', 0.15, 0.08], ['step', 0.22, 0.24]],
   type: [0.44, ['type', 0.72], ['step', 0.23]],

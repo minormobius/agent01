@@ -2,6 +2,9 @@
   "$schema": "../node_modules/wrangler/config-schema.json",
   "name": "aether",
   "compatibility_date": "2026-02-20",
+  "main": "worker.js",
+  "durable_objects": { "bindings": [{ "name": "PRESS", "class_name": "Press" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Press"] }],
   "assets": { "directory": "./dist" },
   "routes": [
     { "pattern": "aether.mino.mobi/*", "zone_name": "mino.mobi" }

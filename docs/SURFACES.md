@@ -29,7 +29,7 @@ deliberately doesn't have one, because a hand-kept list rots and this doesn't.
 
 | Surface | Type | Dir | Endpoint | Owning branch | Docs | What it is |
 |---|---|---|---|---|---|---|
-| `aether` | frontend | `aether` | [aether.mino.mobi](https://aether.mino.mobi) | `codex/aether` | [`aether/CLAUDE.md`](../aether/CLAUDE.md) | A spatial Bluesky client. Read the feed on a paper scroll, search from the observatory and write posts on a monumental brass typewriter. |
+| `aether` | fullstack | `aether` | [aether.mino.mobi](https://aether.mino.mobi) | `codex/aether` | [`aether/CLAUDE.md`](../aether/CLAUDE.md) | A spatial Bluesky client. Read the feed on a paper scroll, search from the observatory and write posts on a monumental brass typewriter. |
 | `ai-edu` | frontend | `ai-edu` | [ai.mino.mobi](https://ai.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`ai-edu/CLAUDE.md`](../ai-edu/CLAUDE.md) | AI-pair numerics for engineers — an education site (draft) on doing numerical engineering work with an AI pair. |
 | `airchat` | fullstack | `airchat` | [airchat.mino.mobi, yapchat.mino.mobi](https://airchat.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`airchat/CLAUDE.md`](../airchat/CLAUDE.md) | Voice-first social on ATProto. Browser records, Whisper transcribes, PDS holds the audio. Identity via Bluesky OAuth. |
 | `ana` | frontend | `ana` | [ana.mino.mobi](https://ana.mino.mobi) | `claude/epic-mayer-y28tpl` | [`ana/CLAUDE.md`](../ana/CLAUDE.md) | Four-dimensional widgets. Ana and kata are Hinton's words for the two ways along the fourth direction of space… |
@@ -158,6 +158,7 @@ A change here ripples to every dependent surface listed.
 | `auth.mino.mobi` | 15 | `aether`, `bakery`, `board`, `canvas`, `clef`, `club`, `farm`, `farm-next`, `games`, `hyperball`, `io`, `parts`, `photo`, `rant`, `scores` |
 | `atpolls-db` | 10 | `airchat`, `canvas`, `feed`, `human`, `io`, `poll`, `reef`, `rite`, `words`, `zest` |
 | `feed.mino.mobi` | 2 | `aether`, `zoom` |
+| `bisk.mino.mobi` | 1 | `aether` |
 | `mino-auth-db` | 1 | `auth` |
 | `bounty-board` | 1 | `bounty` |
 | `scores.mino.mobi` | 1 | `canvas` |

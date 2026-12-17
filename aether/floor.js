@@ -1,4 +1,6 @@
 // Coordinates in metres. The annex is through the nave behind the press.
+// Centres of the six open bays on the east wall of the Observatory.
+export const negatives = [-18, -14, -10, -6, -2, 2];
 export const centers = [-32, 0, 32];
 export const ANNEX = 3;
 export const stops = [

@@ -4,6 +4,14 @@ import { createFolio } from './folio.js';
 import { circle, personalPage, FOR_YOU, coversFeedAuth, SERVICE_AUTH_SCOPE } from './friends.js';
 import { FEEDS, page, conversation, notifications, watch } from './streams.js';
 import * as fpv from './walk.js';
+import {
+  installMysteries,
+  openMystery,
+  holdingPlate,
+  lowerPlate,
+  checkPress,
+  inspectPlate,
+} from './mysteries.js';
 import { sound, chime, listen, scorePost } from './sound.js';
 import { strike } from './machine.js';
 import { icon, rose } from './icons.js';
@@ -289,6 +297,7 @@ const controls = {
   visions() {
     return mutualDeck?.posts.slice(0, 8);
   },
+  picture: inspectPlate,
   read(post) {
     exhibitPost = post;
     modal(
@@ -305,6 +314,7 @@ const controls = {
   names: rooms,
   begin: () => explore(),
   room(n) {
+    checkPress();
     room = n;
     $('#room').textContent = rooms[n];
     if (n === 3) autoCircle();
@@ -322,6 +332,16 @@ const controls = {
   },
 };
 fpv.configure(controls);
+installMysteries((n, done) => {
+  pauseVideos();
+  if (fpv.walking() && fpv.zone() === n) return done();
+  if (fpv.walking() && !reduced.matches) return explore(n, done);
+  if (fpv.walking()) fpv.leave();
+  enterRoom(n, () => {
+    if (!fpv.walking()) show();
+    done();
+  });
+});
 if (!navigator.connection?.saveData && window.WebGL2RenderingContext && $('#scene').getContext('webgl2'))
   setTimeout(() => fpv.preloadWalk(), 1200);
 function explore(dest, then, startRoom = room) {
@@ -882,6 +902,7 @@ function map() {
   modal(
     'The halls',
     choice('walk', 'compass', 'Walk the halls', 'First-person exploration') +
+      choice('mysteries', 'seal', 'Bisk · Daily mysteries', 'Find three seals for the shared press') +
       choice('archive', 'book', rooms[0], 'Illuminated manuscripts · Auto-turn') +
       choice('annex', 'flask', rooms[3], 'Visions of mutuals and recent posts') +
       choice('feed', 'scroll', rooms[1], 'Read the feed and compose') +
@@ -923,6 +944,10 @@ async function handle(action, b) {
     return;
   }
   switch (action) {
+    case 'mysteries':
+      popup.close();
+      pauseVideos();
+      return openMystery();
     case 'forYou':
       return forYou();
     case 'personalize':
@@ -1153,7 +1178,13 @@ popup.addEventListener('click', (e) => {
   if (e.target === popup) popup.close();
 });
 document.addEventListener('keydown', (e) => {
-  if (popup.open || folio.open || $('#viewer').open || e.target.closest('video')) return;
+  if (popup.open || folio.open || $('#viewer').open || $('#mysteries').open || e.target.closest('video'))
+    return;
+  if (holdingPlate()) {
+    if (e.key === 'Escape') lowerPlate();
+    else fpv.keyDown(e);
+    return;
+  }
   const closed = document.body.classList.contains('closed');
   if (e.key === 'Escape') {
     if (closed) returnToDesk();
@@ -1279,7 +1310,8 @@ async function start() {
   preload(deck);
 }
 start().catch(fail);
-if (queryParams.has('archive')) enterRoom(0, () => openVolume(0));
+if (queryParams.has('mysteries') || queryParams.has('mystery')) openMystery(queryParams.get('mystery'));
+else if (queryParams.has('archive')) enterRoom(0, () => openVolume(0));
 else if (queryParams.has('annex')) enterRoom(3, () => openVolume(3));
 else if (queryParams.has('walk')) {
   const n = routes.indexOf(queryParams.get('walk'));

@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="walk.css" />
     <link rel="stylesheet" href="folio.css" />
     <link rel="stylesheet" href="media.css" />
+    <link rel="stylesheet" href="mysteries.css" />
   </head>
   <body>
     <main id="world" aria-label="Explore the hall">
@@ -24,6 +25,7 @@
     <div id="prints" aria-hidden="true"></div>
     <div id="walk-ui">
       <button id="interact" hidden><span></span></button>
+      <button id="relic" hidden aria-label="Examine the instrument"><span></span></button>
       <button id="stick" aria-label="Drag to move"><b></b></button>
       <button id="journey" hidden><span></span><small>Stop</small></button>
     </div>
@@ -99,6 +101,11 @@
       <div class="viewport"></div>
       <div class="edge">Some sites block embedding. Use the new tab button to open them.</div>
     </dialog>
+    <button id="bisk" data-action="mysteries" title="Bisk · Daily mysteries">
+      <i data-i="seal"></i><span>Bisk<small>Daily mysteries</small></span>
+    </button>
+    <dialog id="mysteries" aria-label="Bisk daily mysteries"></dialog>
+    <section id="finder" hidden aria-label="The Missing Perspective"></section>
     <div id="toast" role="status"></div>
     <script type="module" src="app.js"></script>
   </body>

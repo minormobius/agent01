@@ -54,6 +54,7 @@ jobs:
           node walk.selftest.mjs
           node records.selftest.mjs
           node tuning.selftest.mjs
+          node mysteries.selftest.mjs
           node ../b/coin/compose.selftest.mjs
           for script in dist/*.js dist/lib/*.js dist/studio/lib/*.js dist/studio/cycle/*.js dist/studio/radio/*.js dist/packages/*/*.js dist/coin/*.js; do
             node --check "$script"
@@ -74,6 +75,9 @@ jobs:
         run: |
           for attempt in {1..12}; do
             if curl -fsS --max-time 10 https://aether.mino.mobi/ | grep -q '<title>Aether' &&
+               curl -fsS --max-time 10 https://aether.mino.mobi/mysteries.js -o /dev/null &&
+               curl -fsS --max-time 10 https://aether.mino.mobi/vault.js -o /dev/null &&
+               curl -fsS --max-time 25 -H 'Content-Type: application/json' --data '{"op":"view","key":"00000000-0000-4000-8000-000000000000"}' https://aether.mino.mobi/api/press | grep -q '"seals"' &&
                curl -fsS --max-time 10 https://aether.mino.mobi/sky.js | grep -q 'AuthClient' &&
                curl -fsS --max-time 10 https://aether.mino.mobi/walk.js | grep -q 'routeTo' &&
                curl -fsS --max-time 10 https://aether.mino.mobi/studio/vendor/pfsynth/pfsynth.wasm -o /dev/null &&

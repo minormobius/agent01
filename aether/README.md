@@ -10,7 +10,9 @@ node aether/stage.mjs
 node aether/records.selftest.mjs
 node aether/walk.selftest.mjs
 node aether/tuning.selftest.mjs
-python3 -m http.server 3000 --directory aether/dist
+node aether/mysteries.selftest.mjs
+cd aether
+npx wrangler@4 dev --port 3000
 ```
 
 Open http://localhost:3000/. Run the staging command again after edits.
@@ -23,6 +25,16 @@ Open http://localhost:3000/. Run the staging command again after edits.
 - Press Escape in first person to return to the reader. Swipe the paper, scroll over it or press the arrow keys to turn pages. The observatory searches accounts. Saved keeps bookmarks in this browser. The keyboard takes physical keys and clicks. Drafts stay on the current device.
 - Tap the speaker on a post to hear Duende Radio. The dial shows the station and the post’s average AFINN score. Turn the page to retune the live piano and guitar. Tone shifts immediately and the musicians pick up the new settings at the next bar they compose. The music quiets during videos and Webtiles.
 - Walking brings back the music of the halls. Each monument has a piano part. Walk across a bridge or turn around to hear the mix change. Footfalls, page turns, typing, the carriage return and the hall bells use Studio’s Speakeasy instruments.
+
+## Bisk daily mysteries
+
+Open [the daily supplement](https://aether.mino.mobi/?mysteries) from the Bisk seal or find the brass instruments on the west side of the three monuments. Tap a visible instrument or press R. Each solved puzzle puts a seal on the shared press. The first three different seals unlock the illustrated extra. Reopen Bisk and select **Unroll** to see it. The original newsletter stays available through Full edition.
+
+- [The Missing Perspective](https://aether.mino.mobi/?mystery=plate) projects a photograph taken from a known point in the Great Hall. Walk and turn to line it up. Once close, **Face the press** assists with rotation. On a device without WebGL, drag the two prints into register on the light table.
+- [The Delvers](https://aether.mino.mobi/?mystery=delve) climbs a connected path through the public replies under Bisk’s deepest thread. Choose the post answered by the current reply. On mobile, tap the Roman numerals to compare options and tap an inscription to enter. Side passages show the actual context. Progress resumes at the last completed step.
+- [Night Shift](https://aether.mino.mobi/?mystery=night) hangs six photos in the Observatory. Compare the frames, inspect one or carry the clue around the east wall with **Walk the gallery**. Match a visitor’s clue or try the magnified detail while waiting. **Set a clue** lets you write a five-word headline. Only **Publish clue** shares it, anonymously in Aether. No Bluesky post is created. You can withdraw a headline during its edition. Each visitor gets one guess per other player's clue. Visit the Night gallery to see the results and earlier editions.
+
+The Worker takes the latest date from Bisk, rechecks it after ten minutes on demand and holds the selection fixed across players. An incomplete issue can borrow a labelled puzzle from an earlier day. The service keeps the last working issue during an outage. Visitors use a random key saved in this browser. Clearing browser storage resets access to their progress and submissions. Three submissions per key and twenty per hashed network bucket per issue limit spam. Reported clues are hidden from the reporter immediately and suppressed after three distinct reports. The scoreboard is casual and these browser keys do not verify identity. Run local checks with Node 22.13+ and an isolated local Wrangler store.
 
 ## Reading modes
 
@@ -53,6 +65,8 @@ Following loads a public sample from the first 25 follows and subscribes to new 
 On approved HTTPS mino.mobi hosts the shared OAuth client requests post, like and repost permissions. Other hosts offer public browsing and links to Bluesky for account actions.
 
 ## Credits
+
+The photographic reveal pairs [Brennan’s original image](https://bsky.app/profile/brennan.computer/post/3n4qkhhsa3s2s) with [the Aether announcement](https://bsky.app/profile/minormobius.bsky.social/post/3n4qqoekis22t), both in [Bisk on 16 December 2026](https://bisk.mino.mobi/#2026-12-16). The original plate supplied as the scene reference is bundled locally for this reveal.
 
 [AFINN-en-165](https://github.com/fnielsen/afinn) by Finn Årup Nielsen is staged from Rite’s [English lexicon](../rite/lexicon/data/afinn.json). Studio uses the unmodified measured response of a Manuel Contreras classical guitar (Madrid, 1971) from [Robert Mores, measured guitars](https://zenodo.org/records/4604577), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 

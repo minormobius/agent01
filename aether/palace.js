@@ -1,9 +1,10 @@
 // One world, in metres. The transverse gallery runs along x, monuments stand
 // north of it. Everything is built in place, including the rooms out of view.
+import { mechanisms } from './mechanisms.js';
 import { heavens } from './heavens.js';
 import { gallery } from './gallery.js';
 import * as T from './foam/vendor/three.module.min.js';
-import { centers, columns, lampX, lampZ } from './floor.js';
+import { negatives, centers, columns, lampX, lampZ } from './floor.js';
 const pi = Math.PI,
   half = pi / 2,
   tau = 2 * pi;
@@ -490,6 +491,21 @@ export async function palace(renderer) {
       cyl(bronze, 0, 0, 0.12, 0.32, 6.5);
     });
   });
+  // The night editor's wall. These lamps frame the empty sky between pillars.
+  section++;
+  for (const z of negatives) {
+    local(41.54, 2.47, z, 0, -half, 0, () => {
+      box(ebony, 0, 0, 0, 3.24, 2.65, 0.23);
+      for (const side of [-1, 1]) {
+        box(rim, 1.57 * side, 0, 0.1, 0.1, 2.61, 0.12);
+        box(relief, 0, 1.27 * side, 0.1, 3.31, 0.13, 0.16);
+        cyl(bronze, side * 1.32, -1.83, 0, 0.069, 1.3);
+        sphere(gilt, side * 1.57, 1.32, 0, 0.115);
+      }
+      box(iron, 0, 1.49, 0.27, 1.66, 0.12, 0.48);
+      box(shine, 0, 1.41, 0.36, 1.26, 0.044, 0.27);
+    });
+  }
   // Telescope, calibrated brass scales and a slowly precessing armillary.
   section++;
   local(32, 0.8, -12, 0, -0.35, 0, () => {
@@ -722,6 +738,25 @@ export async function palace(renderer) {
     vapor.attributes.position.needsUpdate = true;
   }
 
+  const press = mechanisms({
+    scene,
+    local,
+    box,
+    ring,
+    cyl,
+    sphere,
+    panel,
+    canvasArt,
+    gradient,
+    art,
+    gilt,
+    rim,
+    ebony,
+    bronze,
+    relief,
+    parchment,
+  });
+  let prevTime = 0;
   for (const { g, m, list } of batches.values()) {
     const mesh = new T.InstancedMesh(g, m, list.length);
     list.forEach((matrix, i) => mesh.setMatrixAt(i, matrix));
@@ -781,6 +816,10 @@ export async function palace(renderer) {
     moon = new T.Color(0x82c4f6);
   const marker = new T.Vector3();
   return {
+    print(paper) {
+      press.print(paper);
+      exhibit.negativesOf(paper);
+    },
     hang: exhibit.hang,
     pick: exhibit.pick,
     draw(player, bob, t) {
@@ -800,6 +839,8 @@ export async function palace(renderer) {
       dust.position.set(0.5 * Math.cos(t * 0.11), 0.64 * Math.sin(t * 0.21), 0.4 * Math.sin(t * 0.17));
       camera.position.set(x, 1.86 + bob, player.z);
       camera.rotation.set(player.pitch, -player.yaw, 0, 'YXZ');
+      press.turn(t === 0 ? 1 : Math.max(0, Math.min(0.15, t - prevTime)));
+      prevTime = t;
       alchemy(t);
       exhibit.orbit(t);
       renderer.render(scene, camera);

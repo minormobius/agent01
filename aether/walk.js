@@ -4,7 +4,7 @@ import { WebGLRenderer } from './foam/vendor/three.module.min.js';
 import { palace } from './palace.js';
 import { listen, chime } from './sound.js';
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-import { roomOf, centers, clear, routeTo, stops, ANNEX } from './floor.js';
+import { negatives, roomOf, centers, clear, routeTo, stops, ANNEX } from './floor.js';
 const actions = ['archive', 'feed', 'search', 'annex'];
 const shortest = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -43,7 +43,8 @@ export function walking() {
 }
 export function readFrame() {
   const post = world.pick(innerWidth / 2, innerHeight / 2);
-  if (post) cb.read(post);
+  if (post?.plate !== undefined) cb.picture(post.plate);
+  else if (post && !light) cb.read(post);
 }
 export function zone() {
   return run ? roomOf(p.x, p.z) : lastRoom;
@@ -51,6 +52,7 @@ export function zone() {
 function resize() {
   const q = Math.min(devicePixelRatio, Math.sqrt(1550000 / (innerWidth * innerHeight)));
   world?.resize(innerWidth, innerHeight, q * quality);
+  recapture = true;
   if (!run && world && p && document.body.classList.contains('anchored'))
     world.draw(p, 0, reduced.matches ? 0 : clock);
 }
@@ -86,7 +88,59 @@ function release() {
   stick.firstElementChild.style.transform = '';
 }
 window.addEventListener('blur', release);
-let resume;
+let resume, sight, lastIssue, recapture, spot, light;
+export function followLight(i, update) {
+  release();
+  light = update;
+  const route = p.x >= 37.8 ? [[38, p.z]] : [...routeTo(p, 2), [38, 0]];
+  route.push([38, negatives[i]]);
+  goal = { route, yaw: Math.PI / 2, pitch: 0.16 };
+  if (reduced.matches) {
+    p.x = 38;
+    p.z = negatives[i];
+    targetYaw = p.yaw = goal.yaw;
+    targetPitch = p.pitch = goal.pitch;
+    stopGuide();
+  }
+}
+export function dropLight() {
+  light = null;
+  stopGuide();
+  release();
+}
+
+const relic = $('#relic');
+export function printIssue(paper) {
+  lastIssue = paper;
+  world?.print(paper);
+}
+export function sightPlate(target, canvas, update) {
+  if (!world || !run) return false;
+  stopGuide();
+  release();
+  sight = { target, canvas, update };
+  recapture = true;
+  return true;
+}
+export function endSight() {
+  sight = null;
+  release();
+}
+export function aimAtPlate() {
+  if (!sight) return;
+  targetYaw = sight.target.yaw;
+  targetPitch = sight.target.pitch;
+}
+function photograph() {
+  const { canvas, target } = sight;
+  // Capture a reference from the actual 3D world through the visitor's lens.
+  world.draw(target, 0, 0);
+  canvas.width = eye.width;
+  canvas.height = eye.height;
+  canvas.getContext('2d').drawImage(eye, 0, 0);
+  recapture = false;
+}
+
 export function leave() {
   queued = null;
   stopGuide();
@@ -118,7 +172,8 @@ export async function walk(room, callbacks, destination, then) {
     targetYaw = p.yaw;
     targetPitch = p.pitch;
     lastRoom = room;
-    point.hidden = true;
+    point.hidden = relic.hidden = true;
+    if (lastIssue) world.print(lastIssue);
     world.hang(cb.gallery(), cb.visions?.());
     resize();
     world.draw(p, 0, clock);
@@ -154,7 +209,17 @@ const moveKeys = [
   'KeyE',
 ];
 export function keyDown(e) {
-  if (run && e.code === 'KeyF' && !point.hidden) {
+  if (run && !sight && !light && e.code === 'KeyR' && !relic.hidden) {
+    relic.click();
+    e.preventDefault();
+    return;
+  }
+  if (light && e.code === 'KeyF') {
+    readFrame();
+    e.preventDefault();
+    return;
+  }
+  if (!sight && run && e.code === 'KeyF' && !point.hidden) {
     point.click();
     e.preventDefault();
     return;
@@ -186,9 +251,14 @@ eye.onpointermove = (e) => {
   look.y = e.clientY;
 };
 eye.onpointerup = (e) => {
-  if (look?.id === e.pointerId && look.distance < 7) {
+  if (!sight && look?.id === e.pointerId && look.distance < 7) {
+    if (!light && !relic.hidden && spot && Math.hypot(e.clientX - spot[0], e.clientY - spot[1]) < 36) {
+      relic.click();
+      return;
+    }
     const post = world.pick(e.clientX, e.clientY);
-    if (post) cb.read(post);
+    if (post?.plate !== undefined) cb.picture(post.plate);
+    else if (post && !light) cb.read(post);
   }
 };
 eye.onlostpointercapture = () => (look = null);
@@ -244,7 +314,8 @@ function steer(dt) {
       dz = z - p.z,
       len = Math.hypot(dx, dz);
     const finish = goal.route.length === 1;
-    targetPitch = finish && len < 6 ? 0.25 : 0.035;
+    const direction = goal.yaw ?? 0;
+    targetPitch = finish && len < 6 ? (goal.pitch ?? 0.25) : 0.035;
     if (len < 0.065) {
       if (!finish) {
         p.x = x;
@@ -252,7 +323,7 @@ function steer(dt) {
         goal.route.shift();
         return;
       }
-      targetYaw = p.yaw + shortest(-p.yaw);
+      targetYaw = p.yaw + shortest(direction - p.yaw);
       if (Math.abs(targetYaw - p.yaw) < 0.025) {
         const fn = goal.then;
         stopGuide();
@@ -262,7 +333,7 @@ function steer(dt) {
     }
     const angle = Math.atan2(dx, -dz);
     targetYaw = p.yaw + shortest(angle - p.yaw);
-    if (finish && len < 6) targetYaw += shortest(-angle) * (1 - len / 6);
+    if (finish && len < 6) targetYaw += shortest(direction - angle) * (1 - len / 6);
     const pace =
       clamp(len * 3.75, 2.7, 12) * clamp(1.25 - Math.abs(shortest(targetYaw - p.yaw)) * 0.7, 0.12, 1);
     if (move(dx / len, dz / len, Math.min(len, pace * dt)) < 0.0001 && dt > 0) stopGuide();
@@ -273,7 +344,7 @@ function steer(dt) {
   targetPitch = clamp(targetPitch + (key('KeyE') - key('KeyQ')) * dt * 1.1, -1.28, 1.565);
   const f = clamp(key('KeyW') + key('ArrowUp') - key('KeyS') - key('ArrowDown') + axisY, -1, 1);
   const r = key('KeyD') - key('KeyA') + axisX;
-  const speed = key('ShiftLeft') || key('ShiftRight') ? 9.2 : 5.15;
+  const speed = sight ? 2.75 : key('ShiftLeft') || key('ShiftRight') ? 9.2 : 5.15;
   const sin = Math.sin(p.yaw),
     cos = Math.cos(p.yaw);
   move(f * sin + r * cos, r * sin - f * cos, (speed * dt) / Math.max(1, Math.hypot(f, r)));
@@ -281,14 +352,28 @@ function steer(dt) {
 function interaction() {
   const room = roomOf(p.x, p.z),
     cx = centers[room] ?? 0;
-  if (!goal && (room === ANNEX || Math.abs(p.x - cx) > 7)) {
+  const lens =
+    !goal &&
+    room !== ANNEX &&
+    p.z > -7.6 &&
+    Math.abs(p.x - cx) < 9 &&
+    world.project(cx - 3.26, 2.72, -7.8);
+  spot = lens;
+  relic.hidden =
+    !lens || lens[0] < 18 || lens[0] > innerWidth - 18 || lens[1] < 90 || lens[1] > innerHeight - 105;
+  if (!relic.hidden) {
+    relic.style.left = Math.max(69, Math.min(innerWidth - 69, lens[0])) + 'px';
+    relic.style.top = lens[1] + (innerWidth < 650 ? 42 : 55) + 'px';
+    relic.querySelector('span').textContent = ['Delvers', 'Glass plate', 'Night Shift'][room];
+  }
+  if (!goal && (room === ANNEX || p.x > 34.5 || Math.abs(p.x - cx) > 7)) {
     const post = world.pick(innerWidth / 2, innerHeight / 2);
     if (post) {
       point.hidden = false;
       point.style.left = '50%';
-      point.style.top = '76%';
+      point.style.top = post.plate !== undefined ? '68%' : '76%';
       point.dataset.action = 'exhibit';
-      point.querySelector('span').textContent = 'Read post';
+      point.querySelector('span').textContent = post.plate !== undefined ? 'Inspect plate' : 'Read post';
       return;
     }
   }
@@ -309,7 +394,8 @@ function interaction() {
 function frame(now) {
   if (!run) return;
   const paused =
-    document.querySelector('#popup[open], #viewer[open], #folio.manuscript[open]') || document.hidden;
+    document.querySelector('#mysteries[open], #popup[open], #viewer[open], #folio.manuscript[open]') ||
+    document.hidden;
   const dt = paused ? 0 : clamp((now - lastDraw) / 1000, 0, goal ? 0.44 : 0.16);
   lastDraw = now;
   if (paused) {
@@ -332,10 +418,13 @@ function frame(now) {
   }
   clock += dt;
   const bob = reduced.matches || travel === was || goal ? 0 : 0.027 * Math.sin(travel * 6);
-  world.draw(p, bob, reduced.matches ? 0 : clock);
+  if (sight && recapture) photograph();
+  world.draw(p, sight ? 0 : bob, reduced.matches ? 0 : clock);
+  if (sight) sight.update({ ...p }, dt);
   listen(p.x, p.z, p.yaw);
   $('.compass svg').style.transform = 'rotate(' + -p.yaw + 'rad)';
-  interaction();
+  if (light) light(goal ? undefined : world.pick(innerWidth / 2, innerHeight / 2)?.plate);
+  else interaction();
   frames++;
   if (now - benchmark > 1800) {
     // Bound GPU work on mobile and on browsers with software graphics.

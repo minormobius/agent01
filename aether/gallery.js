@@ -1,4 +1,5 @@
 import { previewOf } from './records.js';
+import { negatives } from './floor.js';
 import { visible } from './sky.js';
 import * as T from './foam/vendor/three.module.min.js';
 
@@ -43,6 +44,38 @@ export function gallery(scene, camera, paper) {
     }
     scene.add(panel);
     panels.push(panel);
+    return panel;
+  }
+  // These six plates have their own assignment. A feed refresh must leave
+  // a published clue pointing at precisely the same frame.
+  const wall = negatives.map((z, i) => {
+    const panel = frame(41.54, z, -Math.PI / 2);
+    const data = panel.userData;
+    data.plate = i;
+    panel.visible = false;
+    data.print.classList.add('negative-print');
+    data.print.replaceChildren(data.image);
+    const map = panel.material.map,
+      g = map.image.getContext('2d');
+    g.fillStyle = '#181813';
+    g.fillRect(0, 0, 760, 600);
+    g.strokeStyle = '#c19b57';
+    g.lineWidth = 6;
+    g.strokeRect(9, 9, 742, 582);
+    g.textAlign = 'center';
+    g.fillStyle = '#f8d284';
+    g.font = '600 56px Cinzel,Georgia';
+    g.fillText('BISK     ✧     ' + ['I', 'II', 'III', 'IV', 'V', 'VI'][i], 380, 558);
+    map.needsUpdate = true;
+    return panel;
+  });
+  function negativesOf(paper) {
+    wall.forEach((frame, i) => {
+      const img = paper.images[i],
+        data = frame.userData;
+      frame.visible = !!img;
+      if (img && data.image.src !== img.thumb) data.image.src = img.thumb;
+    });
   }
   function paint(panel, p) {
     if (panel.userData.post?.uri === p?.uri && panel.userData.drawn) return;
@@ -117,7 +150,8 @@ export function gallery(scene, camera, paper) {
     view.makeScale(w, -h, 0.01).setPosition(w, h, 0);
     projection.copy(view).multiply(camera.projectionMatrix).multiply(camera.matrixWorldInverse);
     for (const panel of panels) {
-      const { image, portrait, print, annex } = panel.userData;
+      const { image, portrait, print, annex, plate } = panel.userData;
+      const east = plate !== undefined;
       const player = camera.position;
       const d = direction.subVectors(player, panel.position).length();
       const dot = direction.dot(panel.getWorldDirection(front));
@@ -125,10 +159,20 @@ export function gallery(scene, camera, paper) {
         panel.visible &&
         d < (annex ? 14 : 10) &&
         dot > 0.24 &&
-        (annex ? player.z < -30 : Math.abs(player.z) < 3.4);
+        (east
+          ? player.x > 37.48 || (player.z > -4 && panel.position.z > -4)
+          : annex
+            ? player.z < -30
+            : Math.abs(player.z) < 3.4);
       print.hidden = !show;
       if (!show) continue;
       m.copy(projection).multiply(panel.matrixWorld).multiply(pixels);
+      if (east) {
+        const normal = direction.normalize().dot(camera.getWorldDirection(front));
+        const onAxis = Math.max(0, Math.min(1, (-normal - 0.85) / 0.142));
+        panel.material.color.setScalar(0.44 + onAxis * 0.75);
+        print.style.filter = 'brightness(' + (0.48 + 0.57 * onAxis) + ')';
+      }
       image.hidden = !image.naturalWidth;
       portrait.hidden = !portrait.naturalWidth;
       panel.userData.inscription.hidden = !image.hidden;
@@ -136,13 +180,17 @@ export function gallery(scene, camera, paper) {
       print.style.opacity = Math.min(
         1,
         (annex ? 14 : 10) - d,
-        annex ? 1 : 3.4 - Math.abs(player.z),
+        annex || east ? 1 : 3.4 - Math.abs(player.z),
         dot * 2 - 0.4,
       );
     }
   }
   function hang(posts, visions = posts) {
-    panels.forEach((m, i) => paint(m, m.userData.annex ? visions[orbiting.indexOf(m)] : posts[i]));
+    let index = 0;
+    for (const m of panels) {
+      if (m.userData.plate !== undefined) continue;
+      paint(m, m.userData.annex ? visions[orbiting.indexOf(m)] : posts[index++]);
+    }
   }
   function orbit(t) {
     orbiting.forEach((m, i) => {
@@ -157,9 +205,14 @@ export function gallery(scene, camera, paper) {
   }
   function pick(x, y) {
     ray.setFromCamera({ x: (x * 2) / innerWidth - 1, y: 1 - (y * 2) / innerHeight }, camera);
-    return ray
+    const hit = ray
       .intersectObjects(panels, false)
-      .find((hit) => hit.object.visible && hit.object.userData.post)?.object.userData.post;
+      .find(
+        ({ object: m }) =>
+          m.visible && (m.userData.post || (m.userData.plate !== undefined && !m.userData.print.hidden)),
+      );
+    const data = hit?.object.userData;
+    return data?.plate !== undefined ? { plate: data.plate } : data?.post;
   }
-  return { frame, hang, pick, project, orbit };
+  return { frame, hang, pick, project, orbit, negativesOf };
 }

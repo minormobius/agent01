@@ -14,10 +14,10 @@ A spatial Bluesky client. Walk through the hall to a manuscript archive, an obse
 | Surface | `aether` |
 | Dir | `aether/` |
 | Endpoint | `aether.mino.mobi` |
-| Type | frontend |
+| Type | fullstack |
 | Owning branch | `codex/aether` |
 | Deploy | `.github/workflows/deploy-aether.yml` |
-| Uses | `auth.mino.mobi`, `feed.mino.mobi` |
+| Uses | `auth.mino.mobi`, `feed.mino.mobi`, `bisk.mino.mobi` |
 | Provides | — |
 
 Machine-readable entry: [`deploy-registry.json`](../deploy-registry.json) → `surfaces[]` where `surface == "aether"`.
@@ -27,6 +27,8 @@ Machine-readable entry: [`deploy-registry.json`](../deploy-registry.json) → `s
 Run `npm ci --prefix aether --ignore-scripts` and `node aether/stage.mjs` from the repo root to stage the reader, art and fonts into the ignored `aether/dist/` directory. Staging copies the shared OAuth client, composer helpers from b/coin, feed, media and video modules from bsky, the pinned hls.js light build and packages/atproto, Three.js from foam and Rite’s AFINN lexicon and Studio’s sky catalogue, Duende Radio, piano and effects engines. Change those modules at their sources. See README.md for local checks.
 
 Bluesky reads use the public AppView. For You uses the shared bsky.mino.mobi/api/feedgen relay with a method-specific service token. Writes use the shared AuthClient through auth.mino.mobi. No service passwords or custom auth routes are needed.
+
+`worker.js` serves /api/press. Its SQLite Durable Object holds the current Bisk puzzle selection, anonymous player progress and Night Shift headlines. Assets are still served first from dist. Bisk is read live and stays on its own deployment pipeline. Use the local Wrangler runtime for games and keep tests that write clues off production.
 
 ## Deploying
 
