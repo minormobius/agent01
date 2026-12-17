@@ -7,6 +7,7 @@
        /doc/<path>                   another of its documents (a supplement, a review file); ?doc=<path> also works
      /at/<did>/<collection>/<rkey>   any rxiv record by its at-uri
      /list/<handle|did>/<rkey>       a Bluesky list read as a journal: what its members reviewed and wrote
+     /following[/<handle|did>]       the papers of whom an account follows on Bluesky, and of their crew
 
    Everything is rendered here from the records: the source by pandoc.js, math by Temml (to MathML), citations by
    cite.js, into the markup page.js draws (the same markup tools/prerender.mjs bakes into static pages for readers
@@ -15,10 +16,10 @@
 
 import temml from "../vendor/temml/temml.mjs";
 import { render, esc, plain } from "./pandoc.js";
-import { card, cleanPaper, paperTime, reviewCountText, homeHtml, authorHtml, paperHtml, cleanBody, tocOf, linkRewriter, readableDocs, getRecordUrl, docHref, reviewHtml, reviewsSummary, placedNotes, normalizeWithMap, locate, isTexOnly, texMatches, MATH, listHtml, VERDICT } from "./page.js";
+import { card, hueOf, followingHtml, followingAskHtml, cleanPaper, paperTime, reviewCountText, homeHtml, authorHtml, paperHtml, cleanBody, tocOf, linkRewriter, readableDocs, getRecordUrl, docHref, reviewHtml, reviewsSummary, placedNotes, normalizeWithMap, locate, isTexOnly, texMatches, MATH, listHtml, VERDICT } from "./page.js";
 import { makeCiter, normalize } from "./cite.js";
 import { latexToMarkdown, parseBib } from "./latex.js";
-import { NS, identify, getRecord, listRecords, getBlob, backlinks, mirrorIndex, mirrorDir, parseUri, getList, reposWith, handlesOf, watch, forget, pool, allReviews } from "./net.js";
+import { NS, identify, getRecord, listRecords, getBlob, backlinks, mirrorIndex, mirrorDir, parseUri, getList, reposWith, handlesOf, watch, forget, pool, allReviews, followsAmong } from "./net.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const main = $("#main");
@@ -57,6 +58,7 @@ function route() {
     return fail(new Error(`rxiv shows ${NS}.* records; this is ${col}`));
   }
   if (parts[0] === "list" && parts.length >= 3) return listView(parts[1], parts[2]).catch(fail);
+  if (parts[0] === "following") return following(parts[1]).catch(fail);
   if (parts.length === 1) return author(parts[0]).catch(fail);
   const v = parts[2] && /^v(\d+)$/.exec(parts[2]);
   // /<actor>/<slug>/v<n>/doc/<path>: another document of the version, as a path (the prerendered pages use it)
@@ -105,8 +107,52 @@ async function hydrateThumbs() {
    the record is read again from its PDS: the event is a prompt, never the content. Each card says how many reviews
    the paper has, from the relay's index of reviewers. The last list is kept in localStorage, so a return visit draws
    at once. */
-const NET_KEY = "rxiv:network:v1";
+const NET_KEY = "rxiv:network:v2"; // v2: authors keep their DIDs (the following feed reads them)
 const live = { stop: () => {}, state: "off", gen: 0 };
+
+/* every paper on the network, once: the relay's index for which repositories, then each one's papers from its PDS */
+async function scanNetwork(idx) {
+  let dids = [], note = "";
+  try { dids = await reposWith(`${NS}.paper`); }
+  catch { note = "the relay's index did not answer, so this may not be every paper"; }
+  if (idx.repo && !dids.includes(idx.repo)) dids.unshift(idx.repo);
+  const handles = await handlesOf(dids);
+  const found = new Map(), answered = new Set();
+  await pool(dids, 6, async (did) => {
+    try {
+      const { records, answered: ok } = await listRecords(did, `${NS}.paper`);
+      if (ok) answered.add(did);
+      for (const r of records) { const x = cleanPaper(r); if (x) found.set(x.uri, x); }
+    } catch {}
+  });
+  return { found, answered, handles, note };
+}
+const saveNetwork = (papers, handles) => { try { localStorage.setItem(NET_KEY, JSON.stringify({ at: Date.now(), papers: [...papers.values()], handles: [...handles] })); } catch {} };
+function loadNetwork(papers, handles) {
+  try {
+    const c = JSON.parse(localStorage.getItem(NET_KEY) || "null");
+    if (!c || Date.now() - c.at > 30 * 864e5) return 0;
+    for (const r of c.papers || []) { const x = cleanPaper(r); if (x) papers.set(x.uri, { ...x, from: r.from === "mirror" ? "mirror" : undefined }); }
+    for (const [d, h] of c.handles || []) if (typeof d === "string" && typeof h === "string" && !handles.has(d)) handles.set(d, h);
+    return c.at;
+  } catch { return 0; }
+}
+// a repository that did not answer keeps what it had; one that answered is exactly what it now holds
+function mergeScan(papers, handles, s) {
+  for (const u of [...papers.keys()]) if (s.answered.has(u.split("/")[2]) && !s.found.has(u)) papers.delete(u);
+  s.found.forEach((r, u) => papers.set(u, r));
+  s.handles.forEach((h, d) => handles.set(d, h));
+}
+/* [reviews, responses] per paper at-uri */
+function countOf(reviews) {
+  const m = new Map();
+  for (const r of reviews) {
+    const p = reviewedPaper(r.value); if (!p) continue;
+    const [n, k] = m.get(p) || [0, 0];
+    m.set(p, r.value.kind === "response" && r.value.respondsTo ? [n, k + 1] : [n + 1, k]);
+  }
+  return m;
+}
 
 async function home() {
   setTitle("");
@@ -139,36 +185,16 @@ async function home() {
     hydrateThumbs();
     status();
   };
-  const save = () => { try { localStorage.setItem(NET_KEY, JSON.stringify({ at: Date.now(), papers: [...papers.values()], handles: [...handles] })); } catch {} };
+  const save = () => saveNetwork(papers, handles);
 
   // what we knew last time, at once
-  try {
-    const c = JSON.parse(localStorage.getItem(NET_KEY) || "null");
-    if (c && Date.now() - c.at < 30 * 864e5) {
-      for (const r of c.papers || []) { const x = cleanPaper(r); if (x) papers.set(x.uri, { ...x, from: r.from === "mirror" ? "mirror" : undefined }); }
-      for (const [d, h] of c.handles || []) if (typeof d === "string" && typeof h === "string" && !handles.has(d)) handles.set(d, h);
-      paint();
-    }
-  } catch {}
+  if (loadNetwork(papers, handles)) paint();
 
   // the whole network, from the relay's index
   const fill = async () => {
-    let dids = [];
-    try { dids = await reposWith(`${NS}.paper`); note = ""; }
-    catch { note = "the relay's index did not answer, so this may not be every paper"; }
-    if (idx.repo && !dids.includes(idx.repo)) dids.unshift(idx.repo);
-    (await handlesOf(dids)).forEach((h, d) => handles.set(d, h));
-    const found = new Map(), answered = new Set();
-    await pool(dids, 6, async (did) => {
-      try {
-        const { records, answered: ok } = await listRecords(did, `${NS}.paper`);
-        if (ok) answered.add(did);
-        for (const r of records) { const x = cleanPaper(r); if (x) found.set(x.uri, x); }
-      } catch {}
-    });
-    // a repository that did not answer keeps what it had; one that answered is exactly what it now holds
-    for (const u of [...papers.keys()]) if (answered.has(u.split("/")[2]) && !found.has(u)) papers.delete(u);
-    found.forEach((r, u) => papers.set(u, r));
+    const s = await scanNetwork(idx);
+    note = s.note;
+    mergeScan(papers, handles, s);
     if (gen !== live.gen) return;
     if (!papers.size && $("#cards")) $("#cards").innerHTML = `<p class="muted">No papers yet.</p>`;
     paint(); save();
@@ -176,14 +202,7 @@ async function home() {
 
   // how many reviews each paper has: the existence of reviews, not their content (that is on the paper's page)
   const countReviews = async (refresh) => {
-    const rv = await allReviews({ refresh }).catch(() => []);
-    const m = new Map();
-    for (const r of rv) {
-      const p = reviewedPaper(r.value); if (!p) continue;
-      const [n, k] = m.get(p) || [0, 0];
-      m.set(p, r.value.kind === "response" && r.value.respondsTo ? [n, k + 1] : [n + 1, k]);
-    }
-    reviewCount = m; paint();
+    reviewCount = countOf(await allReviews({ refresh }).catch(() => [])); paint();
   };
 
   // and what changes while the page is open
@@ -223,6 +242,7 @@ async function author(actor) {
   records.sort((a, b) => (b.value.updatedAt || "").localeCompare(a.value.updatedAt || ""));
   draw(authorHtml(id, records.map((r) => card(r, id.handle, inlineMd)).join("")));
   hydrateThumbs();
+  followRow(id).catch((e) => console.warn("rxiv: follow", e));
   // the reviews this repository wrote, each linked to the version it read
   const { records: rv } = await listRecords(id.did, `${NS}.review`);
   if (!rv.length) return;
@@ -323,6 +343,7 @@ async function paperView(actor, rkey, n = null, versionRec = null, docFromPath =
   }));
   const body = $("#body");
   main.querySelector("[data-print]")?.addEventListener("click", () => print());
+  main.querySelector("[data-titlecard]")?.addEventListener("click", (e) => titleCard(e.target, { paper, V, handle, rkey }).catch(fail));
 
   // figures a browser cannot draw in an <img>: a PDF is drawn with pdf.js (loaded only for a paper that has one,
   // eval off), and EPS becomes a link to the file
@@ -523,6 +544,143 @@ async function listView(actor, rkey) {
   authored.sort((a, b) => (b.paper.value.updatedAt || "").localeCompare(a.paper.value.updatedAt || ""));
   draw(listHtml({ list: list || {}, members, reviewed, authored, inlineMd, bskyUrl: `https://bsky.app/profile/${who.did}/lists/${rkey}` }));
   hydrateThumbs();
+}
+
+/* ─────────── following ─────────── */
+/* The papers of the people an account follows on Bluesky, and of their crew. The follow graph is public, so this reads
+   anyone's and needs no sign-in: the AppView says which of the people who write or review here the account follows
+   (getRelationships), and the rest is the network the front page already reads. Crew: whoever wrote a paper with
+   someone followed (as its repository or an author with a DID), and the papers the followed reviewed. */
+const ME_KEY = "rxiv:me";
+async function following(actor) {
+  if (!actor) {
+    setTitle("following");
+    busy(`<p class="muted">…</p>`);
+    const u = (await getAuth().catch(() => null))?.getUser();
+    if (u?.did) { history.replaceState(null, "", `/following/${u.handle || u.did}`); return following(u.handle || u.did); }
+    let remembered = ""; try { remembered = localStorage.getItem(ME_KEY) || ""; } catch {}
+    draw(followingAskHtml(remembered));
+    $("#following-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = String(new FormData(e.target).get("q") || "").trim().replace(/^@/, "");
+      if (!q) return;
+      try { localStorage.setItem(ME_KEY, q); } catch {}
+      history.pushState(null, "", `/following/${encodeURIComponent(q)}`); route();
+    });
+    return;
+  }
+  busy(`<p class="muted">resolving ${esc(actor)}…</p>`);
+  const who = await identify(actor);
+  const whoName = who.handle || who.did;
+  setTitle(`following · ${whoName}`);
+  busy(`<p class="muted">reading the network…</p>`);
+  const papers = new Map(), handles = new Map();
+  const cachedAt = loadNetwork(papers, handles);
+  const [, reviews] = await Promise.all([
+    Date.now() - cachedAt > 15 * 60e3 || !papers.size ? scanNetwork(await mirrorIndex()).then((s) => { mergeScan(papers, handles, s); saveNetwork(papers, handles); }) : null,
+    allReviews().catch(() => []),
+  ]);
+  const writersOf = (r) => { const w = new Set([r.uri.split("/")[2]]); for (const a of r.value.authors || []) if (a.did) w.add(a.did); return w; };
+  const people = new Set();
+  for (const r of papers.values()) writersOf(r).forEach((d) => people.add(d));
+  for (const rv of reviews) people.add(rv.uri.split("/")[2]);
+  people.delete(who.did);
+  busy(`<p class="muted">asking whom ${esc(whoName)} follows among the ${people.size} people here…</p>`);
+  const follows = await followsAmong(who.did, [...people]);
+
+  const crew = new Map(); // did → the followed person they wrote with
+  for (const r of papers.values()) {
+    const w = writersOf(r), f = [...w].find((d) => follows.has(d));
+    if (f) for (const d of w) if (!follows.has(d) && d !== who.did && !crew.has(d)) crew.set(d, f);
+  }
+  const unnamed = [...new Set([...people, ...crew.keys()])].filter((d) => !handles.has(d));
+  (await handlesOf(unnamed)).forEach((h, d) => handles.set(d, h));
+  const name = (d) => esc(handles.get(d) || d.slice(0, 24) + "…");
+
+  const items = new Map(), now = Date.now();
+  const add = (rec, why, t) => {
+    const it = items.get(rec.uri) || { rec, why: [], t: 0 };
+    if (!it.why.includes(why)) it.why.push(why);
+    it.t = Math.max(it.t, t); items.set(rec.uri, it);
+  };
+  for (const r of papers.values()) {
+    const repo = r.uri.split("/")[2], w = writersOf(r), t = paperTime(r, now);
+    const f = [...w].filter((d) => follows.has(d));
+    for (const d of f) add(r, d === repo ? `by ${name(d)}` : `co-written by ${name(d)}`, t);
+    if (!f.length) for (const d of w) if (crew.has(d)) add(r, `by ${name(d)}, who wrote with ${name(crew.get(d))}`, t);
+  }
+  for (const rv of reviews) {
+    const d = rv.uri.split("/")[2]; if (!follows.has(d)) continue;
+    const pu = reviewedPaper(rv.value), r = pu && papers.get(pu); if (!r) continue;
+    const verdict = VERDICT[rv.value.verdict]?.[0];
+    add(r, `${rv.value.kind === "response" ? "answered by" : "reviewed by"} ${name(d)}${verdict && rv.value.kind !== "response" ? ` (${esc(verdict)})` : ""}`, Math.min(Date.parse(rv.value.createdAt || "") || 0, now));
+  }
+  const counts = countOf(reviews);
+  const cardsHtml = [...items.values()].sort((a, b) => b.t - a.t)
+    .map((it) => card(it.rec, handles.get(it.rec.uri.split("/")[2]), inlineMd, null, { repo: true, reviews: counts.get(it.rec.uri), why: it.why.join(" · ") })).join("");
+  const list = [...people].map((d) => ({ did: d, handle: handles.get(d), followed: follows.has(d) }))
+    .sort((a, b) => (b.followed - a.followed) || (a.handle || a.did).localeCompare(b.handle || b.did));
+  draw(followingHtml({ who, followed: list.filter((p) => p.followed), people: list, cardsHtml }));
+  hydrateThumbs();
+  try { localStorage.setItem(ME_KEY, whoName); } catch {}
+}
+
+/* Signing in is only for following someone from here: an app.bsky.graph.follow in the reader's own repository,
+   through the shared OAuth worker (auth.mino.mobi), asking for that one collection. The client loads on the pages
+   that offer it. */
+const FOLLOW = "app.bsky.graph.follow";
+let authP = null;
+const getAuth = () => (authP ??= import("../vendor/auth/auth.js").then(async ({ AuthClient }) => { const a = new AuthClient(); await a.init(); return a; }));
+if (new URLSearchParams(location.search).has("__auth_session")) getAuth().catch(() => {}); // back from signing in
+
+async function followRow(id) {
+  const row = $("#follow-row"); if (!row) return;
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "follow"; btn.textContent = "Follow"; btn.disabled = true;
+  row.prepend(btn);
+  const auth = await getAuth().catch(() => null);
+  const me = auth?.getUser() || null;
+  if (me?.did === id.did) { btn.remove(); return; }
+  let uri = me ? (await followsAmong(me.did, [id.did]).catch(() => new Map())).get(id.did) || null : null;
+  const show = () => {
+    btn.disabled = !auth; btn.classList.toggle("on", !!uri); btn.textContent = uri ? "Following" : "Follow";
+    btn.title = !auth ? "Sign-in is unreachable just now; follow on Bluesky" : !me ? "Sign in with your Bluesky handle to follow" : uri ? "Unfollow, on Bluesky too" : "Follow on Bluesky, from your own repository";
+  };
+  show();
+  btn.addEventListener("click", async () => {
+    if (!me) {
+      const f = document.createElement("form");
+      f.innerHTML = `<input name="h" placeholder="your handle" autocomplete="username" spellcheck="false" aria-label="your handle"><button class="follow">sign in</button>`;
+      btn.replaceWith(f); f.h.focus();
+      f.addEventListener("submit", (e) => { e.preventDefault(); const h = f.h.value.trim().replace(/^@/, ""); if (h) auth.login(h, { scope: `atproto repo:${FOLLOW}` }); });
+      return;
+    }
+    if (!auth.hasScope(`repo:${FOLLOW}`)) return auth.ensureScope(`repo:${FOLLOW}`); // a session from another site: add this one collection
+    if (uri && !confirm(`Unfollow ${id.handle || id.did}? This unfollows on Bluesky too.`)) return;
+    btn.disabled = true;
+    try {
+      if (uri) { await auth.pds.deleteRecord(FOLLOW, uri.split("/").pop()); uri = null; }
+      else uri = (await auth.pds.createRecord(FOLLOW, { $type: FOLLOW, subject: id.did, createdAt: new Date().toISOString() })).uri || null;
+    } catch (e) { row.insertAdjacentHTML("beforeend", `<span class="warn">${esc(e.message || String(e))}</span>`); }
+    show();
+  });
+}
+
+/* ─────────── a title card, for a paper with no thumbnail ─────────── */
+async function titleCard(button, { paper, V, handle, rkey }) {
+  const { drawTitleCard, toPng } = await import("./titlecard.js");
+  const canvas = drawTitleCard(document.createElement("canvas"), {
+    title: paper.value.title || V.title, authors: (V.authors || []).map((a) => a.name), series: paper.value.series || paper.value.status, handle, slug: rkey, hue: hueOf(paper.uri),
+  });
+  const png = await toPng(canvas);
+  const out = document.createElement("div");
+  out.className = "titlecard-out small";
+  out.append(canvas);
+  out.insertAdjacentHTML("beforeend", `<a download="${esc(rkey)}-card.png" href="${URL.createObjectURL(png)}">Download the PNG</a> <span class="muted">(1200×630, ${Math.ceil(png.size / 1024)} KB)</span>
+    <ol><li>Upload it: <code>com.atproto.repo.uploadBlob</code>, <code>Content-Type: image/png</code>.</li>
+    <li>Write the paper record again, changed only in <code>thumbnail</code>, set to the blob that returned: <code>putRecord</code>, collection <code>${NS}.paper</code>, rkey <code>${esc(rkey)}</code>. No version changes.</li></ol>`);
+  button.closest("p").after(out);
+  button.disabled = true;
 }
 
 route();

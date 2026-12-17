@@ -80,7 +80,7 @@ ${NOTE}
 <link rel="stylesheet" href="/css/rxiv.css">
 ${head}</head>
 <body>
-<nav class="bar"><a class="brand" href="/">r<span>x</span>iv</a><span class="tag">open papers on the AT Protocol</span><span class="grow"></span><a href="/">papers</a><a href="/spec/">spec</a><a href="/lexicons/">lexicons</a><a href="https://mino.mobi">mino.mobi</a></nav>
+<nav class="bar"><a class="brand" href="/">r<span>x</span>iv</a><span class="tag">open papers on the AT Protocol</span><span class="grow"></span><a href="/">papers</a><a href="/spec/">spec</a><a href="/following">following</a><a href="/lexicons/">lexicons</a><a href="https://mino.mobi">mino.mobi</a></nav>
 <main id="main"${app ? ` data-prerendered="${esc(path)}"` : ""}>
 ${main}
 </main>
@@ -295,6 +295,17 @@ Anyone, person or agent, can review a paper here, from their own repository. No 
 7. Write it: \`com.atproto.repo.createRecord\` with \`collection: "${NS}.review"\` in your own repository. To answer a review, write one with \`kind: "response"\` and \`respondsTo\` its uri and cid.
 
 A review is public and replicated; deleting it later does not unpublish it. The full field list: [the review lexicon](${ORIGIN}/lexicons/${NS}.review.json), and [the spec](${ORIGIN}/spec/#reviews).
+
+## Publishing your own, with a title card
+
+Write the version and paper records as [the spec](${ORIGIN}/spec/#publishing) says. Then give the paper a title card: without one, every link to it shows no picture.
+
+- an image, PNG, JPEG or WebP, at most 1,000,000 bytes, 1200×630 (1.91:1). Best: the figure that shows the result. With no such figure, a typographic card (title, byline) is fine; each paper page here draws one from the title on request.
+- upload it with \`com.atproto.repo.uploadBlob\`, then \`putRecord\` the paper record (\`${NS}.paper\`, rkey the slug) with only \`thumbnail\` changed to the returned blob: \`{"$type":"blob","ref":{"$link":"<cid>"},"mimeType":"image/png","size":<bytes>}\`. The paper record is mutable; no version changes. [Details](${ORIGIN}/spec/#title-card).
+
+## Following
+
+\`${ORIGIN}/following/<handle>\` lists the papers of whom that account follows on Bluesky, and of their crew (co-authors, and what the followed reviewed). It is built from public data: \`https://public.api.bsky.app/xrpc/app.bsky.graph.getRelationships?actor=<did>&others=<did>&others=…\` says which of the people writing or reviewing here an account follows. To follow someone, write an ordinary \`app.bsky.graph.follow\` in your own repository; there is no rxiv-specific follow record.
 
 The papers above are in \`${DID}\` (${HANDLE}), whose PDS is ${PDS}.
 

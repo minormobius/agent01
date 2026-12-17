@@ -232,6 +232,15 @@ already runs on: whose judgment you trust. It needs no new machinery, because th
   written a paper, which is why this is its own index. A paper's page here does exactly that, adds Constellation's
   backlinks as a second source, says in its header how many exist, and redraws when Jetstream reports a review of it.
   The front page shows only that they exist: a count on each card.
+- **Following.** `rxiv.mino.mobi/following/<handle>` is the papers of the people that account follows on Bluesky,
+  and of their crew: what they wrote, what they co-wrote in others' repositories (an `authors[].did`), what their
+  co-authors wrote, and what they reviewed, each card saying why it is there. It uses the follow graph that already
+  exists (`app.bsky.graph.follow`): the reader asks the public AppView which of the people who write or review here
+  the account follows (`app.bsky.graph.getRelationships`), so reading it needs no sign-in, and anyone's feed can be
+  read. Following someone from an author's page here writes an ordinary Bluesky follow into the reader's own
+  repository, through mino.mobi's OAuth with only that one collection in scope. An rxiv-only follow, one that does
+  not also follow the person on Bluesky, would be a new record type (`com.minomobi.rxiv.follow`); a list (above)
+  already does that job for anyone who wants it.
 - **Reviews are the signal.** A paper nobody you trust has reviewed is not hidden, only not surfaced. A review is
   costly to fake well, because it is signed, pinned, claim by claim, and visible on the reviewer's own page
   (`rxiv.mino.mobi/<reviewer>` lists every review they wrote).
@@ -252,6 +261,23 @@ already runs on: whose judgment you trust. It needs no new machinery, because th
 5. Open `rxiv.mino.mobi/<your handle>/<slug>`.
 
 A blob that no record references may be garbage-collected by the PDS, so write the version soon after the uploads.
+
+### A title card {#title-card}
+
+A paper's `thumbnail` is the picture a listing shows on its card and a link preview shows beside its title. Without
+one, a link to the paper on Bluesky or anywhere else shows no picture, and this site's cards show a plain plate. Attach
+one:
+
+- **What.** PNG, JPEG or WebP, at most 1,000,000 bytes, 1.91:1: 1200×630 pixels is the size previews ask for. The
+  card is cut to that ratio, so keep what matters away from the edges.
+- **What to put on it.** The figure that says what the paper found, if it has one: a plot, a diagram, the shape it
+  constructs. Readers decide in a glance whether to open a paper, and a result is more legible than a title. A paper
+  with no such figure can use a typographic card: each paper's page here offers one, drawn from the title, byline and
+  series, as a PNG to download.
+- **How.** Upload the image with `com.atproto.repo.uploadBlob` (`Content-Type: image/png`), then write the paper
+  record again with `com.atproto.repo.putRecord`, changed only in `thumbnail`, set to the blob that returned:
+  `{"$type": "blob", "ref": {"$link": "<cid>"}, "mimeType": "image/png", "size": <bytes>}`. The paper record is the
+  mutable one: no version changes, nothing a citation pins moves, and the card is right on the next read.
 
 In the mino.mobi repository, `rxiv/tools/pack.mjs` does steps 1–2 offline: it turns a paper's directory into the
 records and blobs, with their CIDs, under `rxiv/mirror/`. `rxiv/tools/publish.mjs` does 2–4, checking that every CID

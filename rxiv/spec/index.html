@@ -17,7 +17,7 @@
 <link rel="alternate" type="text/markdown" href="/spec/SPEC.md">
 </head>
 <body>
-<nav class="bar"><a class="brand" href="/">r<span>x</span>iv</a><span class="tag">open papers on the AT Protocol</span><span class="grow"></span><a href="/">papers</a><a href="/spec/">spec</a><a href="/lexicons/">lexicons</a><a href="https://mino.mobi">mino.mobi</a></nav>
+<nav class="bar"><a class="brand" href="/">r<span>x</span>iv</a><span class="tag">open papers on the AT Protocol</span><span class="grow"></span><a href="/">papers</a><a href="/spec/">spec</a><a href="/following">following</a><a href="/lexicons/">lexicons</a><a href="https://mino.mobi">mino.mobi</a></nav>
 <main id="main">
 <div class="doc"><article class="paper"><div class="body" id="body"><h1 id="rxiv-papers-as-at-protocol-records" class="p-title">rxiv: papers as AT Protocol records</h1>
 <p><em>Specification, draft 0.1, 2026-12-07. Lexicons <code>com.minomobi.rxiv.*</code>. Every field of the four schemas is at
@@ -209,6 +209,15 @@ paper are every repository it lists as holding reviews, each listed from its own
 written a paper, which is why this is its own index. A paper&#39;s page here does exactly that, adds Constellation&#39;s
 backlinks as a second source, says in its header how many exist, and redraws when Jetstream reports a review of it.
 The front page shows only that they exist: a count on each card.</li>
+<li><strong>Following.</strong> <code>rxiv.mino.mobi/following/&lt;handle&gt;</code> is the papers of the people that account follows on Bluesky,
+and of their crew: what they wrote, what they co-wrote in others&#39; repositories (an <code>authors[].did</code>), what their
+co-authors wrote, and what they reviewed, each card saying why it is there. It uses the follow graph that already
+exists (<code>app.bsky.graph.follow</code>): the reader asks the public AppView which of the people who write or review here
+the account follows (<code>app.bsky.graph.getRelationships</code>), so reading it needs no sign-in, and anyone&#39;s feed can be
+read. Following someone from an author&#39;s page here writes an ordinary Bluesky follow into the reader&#39;s own
+repository, through mino.mobi&#39;s OAuth with only that one collection in scope. An rxiv-only follow, one that does
+not also follow the person on Bluesky, would be a new record type (<code>com.minomobi.rxiv.follow</code>); a list (above)
+already does that job for anyone who wants it.</li>
 <li><strong>Reviews are the signal.</strong> A paper nobody you trust has reviewed is not hidden, only not surfaced. A review is
 costly to fake well, because it is signed, pinned, claim by claim, and visible on the reviewer&#39;s own page
 (<code>rxiv.mino.mobi/&lt;reviewer&gt;</code> lists every review they wrote).</li>
@@ -229,6 +238,22 @@ server, and not built yet.</li>
 <li>Open <code>rxiv.mino.mobi/&lt;your handle&gt;/&lt;slug&gt;</code>.</li>
 </ol>
 <p>A blob that no record references may be garbage-collected by the PDS, so write the version soon after the uploads.</p>
+<h3 id="title-card">A title card</h3>
+<p>A paper&#39;s <code>thumbnail</code> is the picture a listing shows on its card and a link preview shows beside its title. Without
+one, a link to the paper on Bluesky or anywhere else shows no picture, and this site&#39;s cards show a plain plate. Attach
+one:</p>
+<ul>
+<li><strong>What.</strong> PNG, JPEG or WebP, at most 1,000,000 bytes, 1.91:1: 1200×630 pixels is the size previews ask for. The
+card is cut to that ratio, so keep what matters away from the edges.</li>
+<li><strong>What to put on it.</strong> The figure that says what the paper found, if it has one: a plot, a diagram, the shape it
+constructs. Readers decide in a glance whether to open a paper, and a result is more legible than a title. A paper
+with no such figure can use a typographic card: each paper&#39;s page here offers one, drawn from the title, byline and
+series, as a PNG to download.</li>
+<li><strong>How.</strong> Upload the image with <code>com.atproto.repo.uploadBlob</code> (<code>Content-Type: image/png</code>), then write the paper
+record again with <code>com.atproto.repo.putRecord</code>, changed only in <code>thumbnail</code>, set to the blob that returned:
+<code>{&quot;$type&quot;: &quot;blob&quot;, &quot;ref&quot;: {&quot;$link&quot;: &quot;&lt;cid&gt;&quot;}, &quot;mimeType&quot;: &quot;image/png&quot;, &quot;size&quot;: &lt;bytes&gt;}</code>. The paper record is the
+mutable one: no version changes, nothing a citation pins moves, and the card is right on the next read.</li>
+</ul>
 <p>In the mino.mobi repository, <code>rxiv/tools/pack.mjs</code> does steps 1–2 offline: it turns a paper&#39;s directory into the
 records and blobs, with their CIDs, under <code>rxiv/mirror/</code>. <code>rxiv/tools/publish.mjs</code> does 2–4, checking that every CID
 the PDS returns is the one computed. The mirror is also what this reader shows for a paper not yet published.</p>

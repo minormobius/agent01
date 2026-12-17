@@ -93,6 +93,9 @@ const EXTRA = [
   // imp.mino.mobi/vote/ signs its one voter in (identity only) to cast the
   // build-a-bot A/B ballot; imp/ is its own asset root.
   ["packages/oauth-client/auth.js", "imp/vote/auth.js"],
+  // rxiv.mino.mobi follows an author from their page: an app.bsky.graph.follow in the reader's own repo, scope
+  // repo:app.bsky.graph.follow only. Reading the following feed needs no sign-in.
+  ["packages/oauth-client/auth.js", "rxiv/vendor/auth/auth.js"],
   // cad.mino.mobi saves a user's parts to their own PDS (packages/cad/lib/drive.js)
   // through the same client; the site is packages/cad served as static assets.
   ["packages/oauth-client/auth.js", "packages/cad/vendor/auth.js"],

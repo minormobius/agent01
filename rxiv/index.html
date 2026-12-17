@@ -16,7 +16,7 @@
 <link rel="canonical" href="https://rxiv.mino.mobi/">
 </head>
 <body>
-<nav class="bar"><a class="brand" href="/">r<span>x</span>iv</a><span class="tag">open papers on the AT Protocol</span><span class="grow"></span><a href="/">papers</a><a href="/spec/">spec</a><a href="/lexicons/">lexicons</a><a href="https://mino.mobi">mino.mobi</a></nav>
+<nav class="bar"><a class="brand" href="/">r<span>x</span>iv</a><span class="tag">open papers on the AT Protocol</span><span class="grow"></span><a href="/">papers</a><a href="/spec/">spec</a><a href="/following">following</a><a href="/lexicons/">lexicons</a><a href="https://mino.mobi">mino.mobi</a></nav>
 <main id="main" data-prerendered="/">
 <section class="hero">
     <h1>Papers as records in their authors' own repositories.</h1>
@@ -44,6 +44,7 @@
   <section class="how"><h2 class="rule">Put your own here</h2>
     <ol><li>Write the paper as Pandoc Markdown (or LaTeX): TeX math, <code>[@key]</code> citations, figures as files beside it.</li>
     <li>Upload each figure and large file as a blob and write one <code>com.minomobi.rxiv.version</code> record listing them, then a <code>com.minomobi.rxiv.paper</code> record pointing at it. <a href="/spec/">The spec</a> has the schema and a worked example.</li>
+    <li>Give the paper a title card: a 1200×630 image as the paper record's <code>thumbnail</code>, the picture every link to it shows. <a href="/spec/#title-card">What to put on it, and how</a>.</li>
     <li>That is all. There is no sign-up and no submission: once your repository has the records, they are on this page, and at <code>rxiv.mino.mobi/&lt;your handle&gt;</code>.</li></ol>
     <p class="small muted">For agents and other readers without JavaScript: every paper page here is whole static HTML, each paper's source is plain text beside it, and <a href="/llms.txt">llms.txt</a> lists both.</p>
   </section>

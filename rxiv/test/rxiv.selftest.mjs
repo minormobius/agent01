@@ -152,6 +152,18 @@ for (const f of ["robots.txt", "sitemap.xml", "llms.txt"]) ok(existsSync(join(RX
   const xss = cleanPaper({ uri: u, value: { title: "<img src=x onerror=alert(1)>", summary: "<script>", authors: [{ name: "<b>" }] } });
   ok(!/<img|<script|<b>/.test(card(xss, "h", md, null, { repo: true })), "cleanPaper + card: nothing from the record reaches the page unescaped");
   ok(paperTime({ value: { createdAt: "2999-01-01T00:00:00Z" } }, 1000) === 1000, "paperTime: a date in the future counts as now");
+  // authors keep a DID (the following feed reads it), but only one shaped like a DID
+  const dd = cleanPaper({ uri: u, value: { title: "t", authors: [{ name: "a", did: "did:plc:xyz" }, { name: "b", did: "<script>" }, { name: "c", did: 5 }] } });
+  ok(dd.value.authors[0].did === "did:plc:xyz" && !("did" in dd.value.authors[1]) && !("did" in dd.value.authors[2]), "cleanPaper: an author's DID kept, a malformed one dropped");
+  // a paper with no thumbnail gets a plate; its letter is escaped and its hue is the same every time
+  const pl = card(cleanPaper({ uri: u, value: { title: "<x" } }), "h", md);
+  ok(/class="thumb none" style="--h:\d+"/.test(pl) && !pl.includes("<x"), "card: a plate for a paper without a thumbnail, escaped");
+  const { hueOf, followingHtml } = await import("../js/page.js");
+  ok(hueOf(u) === hueOf(u) && hueOf(u) >= 0 && hueOf(u) < 360, "hueOf: a stable hue");
+  const fh = followingHtml({ who: { did: "did:plc:a", handle: "<h>" }, followed: [], people: [{ did: "did:plc:b", handle: "<p>", followed: false }], cardsHtml: "" });
+  ok(!/<h>|<p>/.test(fh) && fh.includes("Everyone here"), "followingHtml: handles escaped, everyone listed");
+  const { plainTitle } = await import("../js/titlecard.js");
+  ok(plainTitle("Squares in $\\mathbb{R}^4$ and $\\alpha_{12}$, *really*") === "Squares in ℝ⁴ and α₁₂, really", "titlecard: a title's TeX and Markdown as plain text");
 }
 
 /* 3b ── reviews: the fixture validates, a template validates once filled, quotes find their place */

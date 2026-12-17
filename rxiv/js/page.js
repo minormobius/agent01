@@ -31,6 +31,7 @@ export function openBox() {
 /* A paper record from anyone's repository, reduced to what a card draws, each field the type the lexicon gives it;
    null without a title. The front page lists every repository on the network: a malformed record there must not
    break the page, and nothing in one reaches the page unescaped. */
+const DID_RE = /^did:[a-z]+:[A-Za-z0-9._:%-]{1,2000}$/;
 export function cleanPaper(rec) {
   const v = rec?.value;
   if (!v || typeof v.title !== "string" || !v.title.trim() || typeof rec.uri !== "string" || !/^at:\/\/did:[^/]+\/[^/]+\/[^/]+$/.test(rec.uri)) return null;
@@ -40,7 +41,7 @@ export function cleanPaper(rec) {
     uri: rec.uri, cid: str(rec.cid, 128), from: rec.from,
     value: {
       title: v.title.slice(0, 3000), summary: str(v.summary, 3000), series: str(v.series, 640), status: str(v.status, 64),
-      authors: Array.isArray(v.authors) ? v.authors.filter((a) => typeof a?.name === "string").slice(0, 64).map((a) => ({ name: a.name.slice(0, 640) })) : [],
+      authors: Array.isArray(v.authors) ? v.authors.filter((a) => typeof a?.name === "string").slice(0, 64).map((a) => ({ name: a.name.slice(0, 640), ...(typeof a.did === "string" && DID_RE.test(a.did) ? { did: a.did } : {}) })) : [],
       thumbnail: typeof cid === "string" && /^b[a-z2-7]{20,}$/.test(cid) ? { ref: { $link: cid } } : undefined,
       createdAt: str(v.createdAt, 64), updatedAt: str(v.updatedAt, 64),
     },
@@ -51,10 +52,19 @@ export const paperTime = (rec, now = Date.now()) => Math.min(Date.parse(rec.valu
 
 // reviews: [reviews, responses], how many exist (the front page counts them; the paper's page shows them)
 export const reviewCountText = ([n, k] = [0, 0]) => [n ? `${n} review${n === 1 ? "" : "s"}` : "", k ? `${k} response${k === 1 ? "" : "s"}` : ""].filter(Boolean).join(", ");
-export function card(rec, handle, inlineMd, thumb = null, { repo = false, reviews = null } = {}) {
+/* a paper with no thumbnail gets a plate: a hue from its address and its title's first letter, so a grid of mixed
+   papers stays even. The title itself is below, in the card. */
+export const hueOf = (uri) => { let h = 0; for (const c of String(uri)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % 360; };
+export function plate(uri, title) {
+  const h = hueOf(uri);
+  const letter = (title.replace(/\$[^$]*\$|[^\p{L}\p{N}]/gu, "").match(/[\p{L}\p{N}]/u) || ["·"])[0];
+  return `<div class="thumb none" style="--h:${h}" aria-hidden="true"><span>${esc(letter)}</span></div>`;
+}
+/* why: html, a line above the kicker (the following feed says why a paper is in it) */
+export function card(rec, handle, inlineMd, thumb = null, { repo = false, reviews = null, why = "" } = {}) {
   const p = rec.value, rkey = rkeyOf(rec.uri), did = rec.uri.split("/")[2];
-  const th = p.thumbnail ? `<div class="thumb" data-did="${esc(did)}" data-cid="${esc(p.thumbnail.ref.$link)}"${thumb ? ` style="background-image:url('${esc(thumb)}')"` : ""}></div>` : `<div class="thumb none"></div>`;
-  return `<a class="card" href="/${esc(handle || did)}/${esc(rkey)}/">${th}<div class="card-body">
+  const th = p.thumbnail ? `<div class="thumb" data-did="${esc(did)}" data-cid="${esc(p.thumbnail.ref.$link)}"${thumb ? ` style="background-image:url('${esc(thumb)}')"` : ""}></div>` : plate(rec.uri, p.title);
+  return `<a class="card" href="/${esc(handle || did)}/${esc(rkey)}/">${th}<div class="card-body">${why ? `<div class="card-why">${why}</div>` : ""}
     <div class="kicker">${p.series ? esc(p.series) + " · " : ""}<span class="status s-${esc(p.status || "")}">${esc(STATUS[p.status] || p.status || "")}</span>${rec.from === "mirror" ? ` <span class="badge mirror" title="Not yet published to the author's repository: the mirror of what will be">mirror</span>` : ""}</div>
     <h3>${inlineMd(p.title)}</h3>
     <div class="byline">${(p.authors || []).map((a) => esc(a.name)).join(" · ")}</div>
@@ -76,14 +86,35 @@ export function homeHtml(cardsHtml) {
   <section class="how"><h2 class="rule">Put your own here</h2>
     <ol><li>Write the paper as Pandoc Markdown (or LaTeX): TeX math, <code>[@key]</code> citations, figures as files beside it.</li>
     <li>Upload each figure and large file as a blob and write one <code>com.minomobi.rxiv.version</code> record listing them, then a <code>com.minomobi.rxiv.paper</code> record pointing at it. <a href="/spec/">The spec</a> has the schema and a worked example.</li>
+    <li>Give the paper a title card: a 1200×630 image as the paper record's <code>thumbnail</code>, the picture every link to it shows. <a href="/spec/#title-card">What to put on it, and how</a>.</li>
     <li>That is all. There is no sign-up and no submission: once your repository has the records, they are on this page, and at <code>rxiv.mino.mobi/&lt;your handle&gt;</code>.</li></ol>
     <p class="small muted">For agents and other readers without JavaScript: every paper page here is whole static HTML, each paper's source is plain text beside it, and <a href="/llms.txt">llms.txt</a> lists both.</p>
   </section>`;
 }
 
+/* /following/<handle>: o = { who: {did, handle}, followed: [{did, handle}], people: [{did, handle, followed}], cardsHtml } */
+export function followingHtml(o) {
+  const name = esc(o.who.handle || o.who.did);
+  const chip = (p) => `<a class="chip${p.followed ? " on" : ""}" href="/${esc(p.handle || p.did)}">${esc(p.handle || p.did.slice(0, 24) + "…")}</a>`;
+  return `<p class="crumbs"><a href="/">rxiv</a> / following / ${name}</p>
+    <h1 class="author">Following</h1>
+    <p class="muted">The papers of the people <a href="/${name}">${name}</a> follows on Bluesky, and of their crew: what they wrote and co-wrote, what their co-authors wrote, and what they reviewed. Read from the public follow graph, so it needs no sign-in, and anyone's can be read. <span id="following-switch"></span></p>
+    ${o.followed.length ? `<p class="small">${name} follows ${o.followed.length} of the ${o.people.length} people who write or review here: ${o.followed.map(chip).join(" ")}</p>` : `<p class="notice">Nobody ${name} follows writes or reviews here yet. Everyone who does is below; follow them from their page here, or on Bluesky.</p>`}
+    <div class="cards">${o.cardsHtml || (o.followed.length ? `<p class="muted">No papers from them yet.</p>` : "")}</div>
+    <section><h2 class="rule">Everyone here</h2><p class="small chips">${o.people.map(chip).join(" ")}</p></section>`;
+}
+export function followingAskHtml(remembered = "") {
+  return `<p class="crumbs"><a href="/">rxiv</a> / following</p>
+    <h1 class="author">Following</h1>
+    <p class="muted">The papers of the people you follow on Bluesky, and of their crew. Whose follows?</p>
+    <form class="open" id="following-form"><input name="q" value="${esc(remembered)}" placeholder="your handle, e.g. alice.bsky.social" autocomplete="username" spellcheck="false" aria-label="handle"><button>read</button></form>
+    <p class="small muted">No sign-in: follows are public. Signed in to mino.mobi, this opens your own.</p>`;
+}
+
 export function authorHtml(id, cardsHtml) {
   return `<p class="crumbs"><a href="/">rxiv</a> / ${esc(id.handle || id.did)}</p>
     <h1 class="author">${esc(id.handle || id.did)}</h1><p class="muted mono">${esc(id.did)}${id.pds ? ` · ${esc(new URL(id.pds).host)}` : ""}</p>
+    <p class="follow-row small" id="follow-row"><a href="https://bsky.app/profile/${esc(id.did)}" target="_blank" rel="noopener">on Bluesky ↗</a> · <a href="/following/${esc(id.handle || id.did)}">the papers of who they follow</a></p>
     <div class="cards">${cardsHtml || `<p class="muted">This repository has no ${NS}.paper records.</p>`}</div>`;
 }
 
@@ -162,6 +193,7 @@ export function paperHtml(o) {
     </article>
     <aside class="meta">
       <div class="meta-block"><h4>Versions</h4><div class="versions">${versionsHtml}</div></div>
+      ${paper.value.thumbnail ? "" : `<div class="meta-block" id="titlecard"><h4>Title card</h4><p class="small">This paper has no <code>thumbnail</code>, so a link to it shows no picture. A figure that shows the result is best; if there is none, <button type="button" class="linkish" data-titlecard>draw a card from the title</button>. <a href="/spec/#title-card">How to attach one</a>.</p></div>`}
       <div class="meta-block"><h4>Record</h4><div class="mono small break">${esc(v.uri)}</div><div class="mono small break" title="content address of this version">cid ${esc(v.cid)}</div><div class="small">${o.provenance}</div><div class="small" id="verified"></div><div class="small">${o.recordLinks}</div></div>
       ${links}${code}
       <div class="meta-block"><h4>Licence</h4>${V.license ? `<a href="${esc(V.license.url || "https://spdx.org/licenses/" + V.license.id)}" target="_blank" rel="noopener">${esc(V.license.id)}</a>` : `<span class="muted">none stated</span>`}</div>

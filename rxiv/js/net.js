@@ -163,6 +163,18 @@ export async function handlesOf(dids) {
   return out;
 }
 
+/* Which of `dids` the account `actor` follows on Bluesky, from the public AppView (the follow graph is public, so this
+   needs no sign-in): Map did → the at-uri of actor's follow record. 30 a call, the endpoint's limit. */
+export async function followsAmong(actor, dids) {
+  const out = new Map();
+  await Promise.all(Array.from({ length: Math.ceil(dids.length / 30) }, async (_, k) => {
+    const q = new URLSearchParams({ actor }); dids.slice(k * 30, k * 30 + 30).forEach((d) => q.append("others", d));
+    const r = await getJson(`${PUBLIC_API}/xrpc/app.bsky.graph.getRelationships?${q}`);
+    for (const x of r.relationships || []) if (typeof x.following === "string" && x.following.startsWith("at://")) out.set(x.did, x.following);
+  }));
+  return out;
+}
+
 /* at most n of f at once, over items */
 export async function pool(items, n, f) { let i = 0; await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => { while (i < items.length) await f(items[i++]); })); }
 
