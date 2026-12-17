@@ -329,11 +329,11 @@ function evolve(W, M, { dX = 0.01, tmax = 20 * GYR, Hstop = 1e-3, guess, label, 
   // the zero-age star on the shell laws, from the first star on the network's law: directly, or, where the two laws
   // disagree too much for Newton (G 1e-11 s 1.5152: on the first star's profile the shell laws burn 80× the network's law), by
   // continuation: the shell laws scaled until they balance the first star's own light, then the scale walked to 1
-  function firstShell(s0) { const at = sample(W, M, S, s0).rows, d = solve(W, M, S, s0.p, at, s0.f ?? null); if (d.s.ok) return d;
-    const lnuc = at.reduce((t, r, j) => t + WQ[j] * (r.T > (W.Tburn ?? 2e6) ? W.eps(r.rho, r.T, S[j]).eps : 0), 0) * M; let k = s0.L / lnuc;
+  function firstShell(s0, Mx = M) { const at = sample(W, Mx, S, s0).rows, d = solve(W, Mx, S, s0.p, at, s0.f ?? null); if (d.s.ok) return d;
+    const lnuc = at.reduce((t, r, j) => t + WQ[j] * (r.T > (W.Tburn ?? 2e6) ? W.eps(r.rho, r.T, S[j]).eps : 0), 0) * Mx; let k = s0.L / lnuc;
     if (process.env.DEBUG_SOLVE) console.log(`    first star L ${s0.L.toExponential(3)}, shell laws give ${lnuc.toExponential(3)} on its profile (×${k.toPrecision(3)}); direct solve ${d.s.why}, residual ${d.s.res?.toExponential(2)}`);
-    if (!(k > 0) || Math.abs(Math.log(k)) < 1e-3) return d; let cur = solve(W, M, S, s0.p, at, s0.f ?? null, k); if (process.env.DEBUG_SOLVE) console.log(`    scaled solve: ${cur.s.ok ? "ok" : cur.s.why + " " + cur.s.res?.toExponential(2)}`); if (!cur.s.ok) return d; let step = 0.5;
-    while (k !== 1) { const kn = k > 1 ? Math.max(1, k * Math.exp(-step)) : Math.min(1, k * Math.exp(step)), t = solve(W, M, S, cur.s.p, cur.at, cur.f, kn); if (!t.s.ok) { step /= 2; if (step < 1e-3) return t; continue; }
+    if (!(k > 0) || Math.abs(Math.log(k)) < 1e-3) return d; let cur = solve(W, Mx, S, s0.p, at, s0.f ?? null, k); if (process.env.DEBUG_SOLVE) console.log(`    scaled solve: ${cur.s.ok ? "ok" : cur.s.why + " " + cur.s.res?.toExponential(2)}`); if (!cur.s.ok) return d; let step = 0.5;
+    while (k !== 1) { const kn = k > 1 ? Math.max(1, k * Math.exp(-step)) : Math.min(1, k * Math.exp(step)), t = solve(W, Mx, S, cur.s.p, cur.at, cur.f, kn); if (!t.s.ok) { step /= 2; if (step < 1e-3) return t; continue; }
       cur = t; k = kn; step = Math.min(1, step * 1.5); console.log(`${label} zero age by continuation: shell laws ×${k.toFixed(3)}, L ${cur.s.L.toExponential(4)} W, Tc ${(cur.s.Tc / 1e6).toFixed(2)} MK`); }
     return cur; }
   const s0 = C ? null : W.first ? W.first(M) : star({ d: W.d, M, G: W.G, comp: W.comp(S[0]), eps: (rho, T) => W.eps(rho, T, S[0]).eps, kappa: (rho, T) => W.kappa(rho, T, S[0]), ...(W.envelope ? { envelope: W.envelope(M) } : {}) }, guess);
@@ -351,6 +351,17 @@ function evolve(W, M, { dX = 0.01, tmax = 20 * GYR, Hstop = 1e-3, guess, label, 
       while (lam < 1) { const ln = Math.min(1, lam + step); W.setKfPow(ln); const t = solve(W, M, S, cur.s.p, cur.at, cur.f); if (!t.s.ok) { step /= 2; if (step < 1e-3) { W.setKfPow(1); return t; } continue; }
         cur = t; lam = ln; step = Math.min(0.25, step * 1.5); }
       console.log(`${label}: the zero-age star solved by continuation in the metals' opacity`); return cur; }
+    // a heavy star whose continuation stalls (he3f, 2026-12-17: G 1e-17 s 1.5152 2.0, s 1.55 1.6 / 2.0 / 2.5 / 4.0 M_Ch; on the
+    // first star's profile the shell laws burn ~80× its light and the scale's walk two-cycles near 0.6): solve a lighter star
+    // of the same fresh gas that starts, then walk the mass up to M on the shell laws, each solve from the last (its
+    // unknowns ln Pc, ln Tc, ln R, ln L; pinned gravity carried at the same fraction of the mass)
+    if (W.first) for (let fr = 0.8; fr >= 0.3; fr *= 0.8) { const M0 = M * fr, a = W.first(M0); if (!a?.ok) continue; const b = firstShell(a, M0); if (!b.s.ok) continue;
+      console.log(`${label}: the zero-age star solved at ${fr.toFixed(3)} of the mass; walking the mass up`);
+      let cur = b, m = M0, step = Math.log(1 / fr) / 4;
+      while (m < M) { const mn = Math.min(M, m * Math.exp(step)), fo = cur.f, fs = fo ? (x) => fo((x * m) / mn) : null, t = solve(W, mn, S, cur.s.p, cur.at, fs);
+        if (!t.s.ok) { step /= 2; if (step < 2e-3) break; continue; }
+        cur = t; m = mn; step = Math.min(Math.log(1 / fr) / 2, step * 1.5); console.log(`${label} zero age by mass: ${(m / M).toFixed(4)} of the mass, L ${cur.s.L.toExponential(4)} W, Tc ${(cur.s.Tc / 1e6).toFixed(2)} MK`); }
+      if (m === M && cur.s.ok) { const back = solve(W, M, S, cur.s.p, cur.at, cur.f); return back.s.ok ? back : cur; } }
     return r; }
   // fast= (4D; fastYr, default 1): the structure's steady-state cut. A wider cut can't start from fresh gas (helium-3 at
   // equilibrium at once: the shell laws burn 2–2.5× the first star's light and the zero-age solve fails), so the zero-age
