@@ -1,0 +1,27 @@
+$ node four/atom/tools/evolve.mjs four 1e-11 1.55 0.3319343702 grav=1 ledoux=0.02 tag=he3
+4D G 1e-11 s 1.55 0.3319 M_Ch: resumed at 1.2607 Gyr from /home/runner/work/agent01/agent01/data/tmp/atom4-mainseq/evolve-four-1e-11-1.55-0.3319-lp-eg-ld0.02-the3.ckpt.json
+4D G 1e-11 s 1.55 0.3319 M_Ch 1.261 Gyr: L 4.1442e+34 W, R 3.7869e+5 m, Teff 16651 K, Tc 11.55 MK, ρc 1.582e+17 kg/m⁴, Xc 0.7196, stirred core 0.008, pp 93.3%, half the light inside q 0.073, burnt/radiated 0.9516
+4D G 1e-11 s 1.55 0.3319 M_Ch 1.261 Gyr: L 4.2025e+34 W, R 3.7989e+5 m, Teff 16666 K, Tc 11.53 MK, ρc 1.568e+17 kg/m⁴, Xc 0.7196, stirred core 0.006, pp 93.5%, half the light inside q 0.073, burnt/radiated 0.9901
+4D G 1e-11 s 1.55 0.3319 M_Ch 1.261 Gyr: L 4.1824e+34 W, R 3.7944e+5 m, Teff 16661 K, Tc 11.51 MK, ρc 1.577e+17 kg/m⁴, Xc 0.7196, stirred core 0.000, pp 93.5%, half the light inside q 0.075, burnt/radiated 1.0011
+4D G 1e-11 s 1.55 0.3319 M_Ch 1.261 Gyr: L 4.1553e+34 W, R 3.7896e+5 m, Teff 16652 K, Tc 11.54 MK, ρc 1.579e+17 kg/m⁴, Xc 0.7196, stirred core 0.007, pp 93.4%, half the light inside q 0.073, burnt/radiated 0.9698
+4D G 1e-11 s 1.55 0.3319 M_Ch 1.262 Gyr: L 4.2058e+34 W, R 3.7997e+5 m, Teff 16666 K, Tc 11.53 MK, ρc 1.568e+17 kg/m⁴, Xc 0.7196, stirred core 0.006, pp 93.5%, half the light inside q 0.073, burnt/radiated 0.9939
+4D G 1e-11 s 1.55 0.3319 M_Ch 1.262 Gyr: L 4.1827e+34 W, R 3.7946e+5 m, Teff 16661 K, Tc 11.51 MK, ρc 1.577e+17 kg/m⁴, Xc 0.7196, stirred core 0.000, pp 93.6%, half the light inside q 0.075, burnt/radiated 1.0020
+4D G 1e-11 s 1.55 0.3319 M_Ch 1.262 Gyr: L 4.1687e+34 W, R 3.7925e+5 m, Teff 16656 K, Tc 11.55 MK, ρc 1.575e+17 kg/m⁴, Xc 0.7196, stirred core 0.006, pp 93.4%, half the light inside q 0.073, burnt/radiated 0.9701
+4D G 1e-11 s 1.55 0.3319 M_Ch 1.262 Gyr: L 4.1953e+34 W, R 3.7975e+5 m, Teff 16664 K, Tc 11.54 MK, ρc 1.570e+17 kg/m⁴, Xc 0.7196, stirred core 0.006, pp 93.5%, half the light inside q 0.073, burnt/radiated 0.9943
+4D G 1e-11 s 1.55 0.3319 M_Ch 1.262 Gyr: L 4.0624e+34 W, R 3.7766e+5 m, Teff 16611 K, Tc 11.56 MK, ρc 1.590e+17 kg/m⁴, Xc 0.7196, stirred core 0.002, pp 93.3%, half the light inside q 0.070, burnt/radiated 1.0135, contraction -3.84% of L
+4D G 1e-11 s 1.55 0.3319 M_Ch 1.262 Gyr: L 4.1524e+34 W, R 3.7893e+5 m, Teff 16651 K, Tc 11.55 MK, ρc 1.580e+17 kg/m⁴, Xc 0.7196, stirred core 0.010, pp 93.3%, half the light inside q 0.075, burnt/radiated 0.9681
+4D G 1e-11 s 1.55 0.3319 M_Ch 1.262 Gyr: L 4.0356e+34 W, R 3.7794e+5 m, Teff 16582 K, Tc 11.64 MK, ρc 1.568e+17 kg/m⁴, Xc 0.7196, stirred core 0.000, pp 92.7%, half the light inside q 0.060, burnt/radiated 1.0089, contraction -4.21% of L
+4D G 1e-11 s 1.55 0.3319 M_Ch 1.262 Gyr: L 4.2401e+34 W, R 3.8094e+5 m, Teff 16668 K, Tc 11.56 MK, ρc 1.549e+17 kg/m⁴, Xc 0.7196, stirred core 0.000, pp 93.2%, half the light inside q 0.069, burnt/radiated 0.9469
+4D G 1e-11 s 1.55 0.3319 M_Ch 1.262 Gyr: L 4.1766e+34 W, R 3.7940e+5 m, Teff 16658 K, Tc 11.54 MK, ρc 1.574e+17 kg/m⁴, Xc 0.7196, stirred core 0.010, pp 93.4%, half the light inside q 0.073, burnt/radiated 0.9881
+4D G 1e-11 s 1.55 0.3319 M_Ch 1.262 Gyr: L 4.2394e+34 W, R 3.8069e+5 m, Teff 16674 K, Tc 11.52 MK, ρc 1.559e+17 kg/m⁴, Xc 0.7196, stirred core 0.003, pp 93.6%, half the light inside q 0.073, burnt/radiated 0.9997
+4D G 1e-11 s 1.55 0.3319 M_Ch 1.262 Gyr: L 4.1871e+34 W, R 3.7957e+5 m, Teff 16662 K, Tc 11.53 MK, ρc 1.573e+17 kg/m⁴, Xc 0.7196, stirred core 0.010, pp 93.5%, half the light inside q 0.075, burnt/radiated 1.0008
+4D G 1e-11 s 1.55 0.3319 M_Ch 1.262 Gyr: L 4.2306e+34 W, R 3.8048e+5 m, Teff 16672 K, Tc 11.52 MK, ρc 1.561e+17 kg/m⁴, Xc 0.7196, stirred core 0.004, pp 93.6%, half the light inside q 0.073, burnt/radiated 1.0012
+4D G 1e-11 s 1.55 0.3319 M_Ch 1.262 Gyr: L 4.1889e+34 W, R 3.7958e+5 m, Teff 16663 K, Tc 11.52 MK, ρc 1.574e+17 kg/m⁴, Xc 0.7196, stirred core 0.001, pp 93.6%, half the light inside q 0.075, burnt/radiated 1.0042
+4D G 1e-11 s 1.55 0.3319 M_Ch 1.262 Gyr: L 4.1946e+34 W, R 3.7984e+5 m, Teff 16661 K, Tc 11.54 MK, ρc 1.567e+17 kg/m⁴, Xc 0.7196, stirred core 0.004, pp 93.4%, half the light inside q 0.072, burnt/radiated 0.9620
+4D G 1e-11 s 1.55 0.3319 M_Ch 1.262 Gyr: L 4.1840e+34 W, R 3.7948e+5 m, Teff 16662 K, Tc 11.53 MK, ρc 1.575e+17 kg/m⁴, Xc 0.7196, stirred core 0.001, pp 93.5%, half the light inside q 0.075, burnt/radiated 0.9986
+4D G 1e-11 s 1.55 0.3319 M_Ch 1.262 Gyr: L 4.2048e+34 W, R 3.8005e+5 m, Teff 16663 K, Tc 11.54 MK, ρc 1.564e+17 kg/m⁴, Xc 0.7196, stirred core 0.004, pp 93.4%, half the light inside q 0.072, burnt/radiated 0.9668
+4D G 1e-11 s 1.55 0.3319 M_Ch 1.262 Gyr: L 4.1815e+34 W, R 3.7947e+5 m, Teff 16660 K, Tc 11.53 MK, ρc 1.574e+17 kg/m⁴, Xc 0.7196, stirred core 0.007, pp 93.5%, half the light inside q 0.075, burnt/radiated 0.9959
+4D G 1e-11 s 1.55 0.3319 M_Ch 1.262 Gyr: L 4.2035e+34 W, R 3.7992e+5 m, Teff 16666 K, Tc 11.53 MK, ρc 1.568e+17 kg/m⁴, Xc 0.7196, stirred core 0.006, pp 93.6%, half the light inside q 0.073, burnt/radiated 1.0002
+4D G 1e-11 s 1.55 0.3319 M_Ch 1.262 Gyr: L 4.1834e+34 W, R 3.7947e+5 m, Teff 16661 K, Tc 11.51 MK, ρc 1.576e+17 kg/m⁴, Xc 0.7196, stirred core 0.000, pp 93.6%, half the light inside q 0.075, burnt/radiated 1.0026
+
+[cut at the deadline, 330 min]

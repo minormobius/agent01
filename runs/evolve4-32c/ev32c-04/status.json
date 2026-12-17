@@ -1,0 +1,12 @@
+{
+ "group": "ev32c-04",
+ "status": [
+  {
+   "cmd": "node four/atom/tools/evolve.mjs four 1e-11 1.7 0.2386068717 grav=1 ledoux=0.02 tag=he3",
+   "code": null,
+   "signal": "SIGTERM",
+   "cut": true,
+   "seconds": 19800
+  }
+ ]
+}
