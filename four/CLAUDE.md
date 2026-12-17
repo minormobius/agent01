@@ -2124,6 +2124,18 @@ for games, and this is a modelling programme with publications to come. The game
   every push touching those files, and skips the push with a notice until the repo exists on tangled. It also carries paper 1's `papers/p1/reproduce.mjs` (with `atom/tools/bake.mjs` and
   `js/periodic.js`) and the paper's data (`DATA`), and the workflow runs the reproduction's sample. A new solver
   module goes in `MODULES`; a new method-only selftest block in `BLOCKS`; neither may import baked data.
+- **The plan of record (PI, 2026-12-17: "I'm on board … neutrinos in scope … then we finish up paper 4"):**
+  `papers/PLAN.md` (the record) and `papers/plan.html` (the readable page, linked from /papers/; change both together).
+  Four deliverables kept apart: (1) paper 4 (`papers/p2/`) on the **default world only** (G 10⁻¹⁷, G4X 5.20, our Δm),
+  ending at "the ash is made; whether it is returned turns on the collapse" — **the current effort**; (2) the map
+  paper (`papers/p3/`, the neutrino outline widened: the range of worlds over s, G4X, G, Δm with neutrinos as the
+  explosion layer); (3) a chosen world, picked against criteria fixed before the comparison in `papers/p3/provenance.json`
+  stage `chosenworld` (C1 hydrogen lasts, C2 Sun-paced cores burn past helium, C3 a collapse heats ≥ ours, C4 CNO
+  recorded only; fewest dials moved; the PI picks; its expected results registered before its ladders run), then run in
+  full with **explosion yields** the one new build; (4) per-world abundance files with each element tagged
+  computed / carried / assumed, for the molecular work. Candidates on committed data: A G 10⁻²⁰ at the default G4X
+  (X ×1.15 ours), B G4X ≈ 5.7 at G 10⁻¹⁷ (narrows the strong window to s ≈ 1.50–1.53); the lean recorded is A.
+  The rerun of paper 4 was never meant to carry a higher weak force: no G4X was ever adopted as a default.
 - **papers**: paper 1, a periodic table for four dimensions, started 2026-11-04. `papers/p1/OUTLINE.md` holds the
   sections (each claim mapped to its baked file and selftest block), the figure plan, the companion objects (paper
   page, data release, `reproduce/p1.mjs` in the mirror, widgets, `refs.json`) and the checklist before prose. The kit

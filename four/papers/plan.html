@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#07080c" />
+<meta name="description" content="The plan of record for the four-dimensional universe programme: four deliverables (the stars paper on the default world, the map of worlds, a chosen world run in full, and the abundance handed to the molecular work), how they feed each other, and the order of work." />
+<title>Four · the plan</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="../atom/css/atom4.css" />
+<style>
+  header, section { max-width: 900px; }
+  section { margin-top: 8px; }
+  .callout { background: var(--panel); border: 1px solid var(--border); border-left: 3px solid var(--d4); border-radius: 10px; padding: 12px 14px; margin: 16px 0; }
+  .callout p { margin: 0 0 8px; } .callout p:last-child { margin: 0; }
+  .quote { font-style: italic; color: var(--text); }
+  .who { font: 11px var(--mono); color: var(--dim); }
+  .dels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+  .del { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .del.now { border-color: rgba(111,224,255,.55); }
+  .del .n { font: 700 11px var(--mono); color: var(--dim); letter-spacing: .06em; text-transform: uppercase; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+  .del h4 { margin: 0; color: var(--text); font: 700 16px/1.3 var(--mono); }
+  .del p { margin: 0; font-size: 14px; line-height: 1.5; }
+  .del ul { margin: 2px 0 0; padding-left: 18px; font-size: 13.5px; line-height: 1.5; color: #c9c3b8; }
+  .del .where { font: 11px var(--mono); color: var(--dim); margin-top: auto; padding-top: 6px; border-top: 1px solid var(--border); }
+  .del .where a { color: var(--dim); }
+  .chip { display: inline-block; font: 600 10px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; border: 1px solid var(--border); border-radius: 999px; padding: 4px 8px; color: var(--dim); white-space: nowrap; }
+  .chip.run { color: var(--d4); border-color: var(--d4); }
+  .chip.wait { color: var(--d3); border-color: var(--d3); }
+  .feed { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; margin: 12px 0 6px; font: 13px/1.4 var(--mono); }
+  .feed .box { background: var(--panel); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; text-align: center; }
+  .feed .box .t { color: var(--text); font: 700 13px/1.4 var(--mono); } .feed .box .s { color: var(--dim); font: 11.5px/1.4 var(--mono); margin-top: 2px; }
+  .feed .arrow { text-align: center; color: var(--dim); font-size: 12px; }
+  .feed .f1 { grid-area: 1 / 1; } .feed .f2 { grid-area: 2 / 1; } .feed .f3 { grid-area: 3 / 1 / 6 / 2; display: flex; flex-direction: column; justify-content: center; }
+  .feed .f4 { grid-area: 1 / 2; } .feed .f5 { grid-area: 2 / 2; } .feed .f6 { grid-area: 3 / 2; } .feed .f7 { grid-area: 4 / 2; } .feed .f8 { grid-area: 5 / 2; }
+  .feed .f9 { grid-area: 6 / 1 / 7 / 3; } .feed .f10 { grid-area: 7 / 1 / 8 / 3; }
+  .feed .lean { border-color: rgba(255,180,107,.5); } .feed .rich { border-color: rgba(111,224,255,.5); }
+  .feed .end { border-color: var(--text); }
+  ol.order { padding-left: 22px; margin: 8px 0; } ol.order li { margin: 0 0 10px; font-size: 14.5px; line-height: 1.5; } ol.order li b { color: var(--text); }
+  .tw { overflow-x: auto; margin: 10px 0; border: 1px solid var(--border); border-radius: 10px; }
+  table.cmp { border-collapse: collapse; width: 100%; min-width: 560px; font: 13px/1.45 var(--mono); }
+  table.cmp th, table.cmp td { padding: 8px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+  table.cmp th { color: var(--dim); font-weight: 600; font-size: 11.5px; background: var(--panel); }
+  table.cmp tr:last-child td { border-bottom: 0; }
+  table.cmp td.y { color: var(--d4); } table.cmp td.n { color: #ff7a7a; } table.cmp td.m { color: var(--d3); }
+  .crit { list-style: none; padding: 0; margin: 8px 0; } .crit li { display: grid; grid-template-columns: 44px 1fr; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 14px; line-height: 1.5; }
+  .crit li b.k { font: 700 13px var(--mono); color: var(--d4); }
+  .journal { list-style: none; padding: 0; margin: 8px 0; border-left: 1px solid var(--border); }
+  .journal li { position: relative; padding: 0 0 14px 16px; font-size: 14px; line-height: 1.5; color: #c9c3b8; }
+  .journal li::before { content: ""; position: absolute; left: -4px; top: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--d4); }
+  .journal time { display: block; font: 11px var(--mono); color: var(--dim); }
+  @media (max-width: 680px) { .dels { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .feed { grid-template-columns: 1fr; } .feed > * { grid-area: auto !important; } .feed .f4 { margin-top: 10px; } .crit li { grid-template-columns: 1fr; gap: 0; } }
+</style>
+</head>
+<body>
+<header>
+  <nav class="chapters"><a href="../" class="home">FOUR</a><a href="./">papers</a><a href="p2/draft/paper">paper 4</a><a href="plan.html" class="here">the plan</a></nav>
+  <h2>four.mino.mobi · papers · plan of record, 2026-12-17</h2>
+  <h1 class="ch">The plan</h1>
+  <p class="lede">Four deliverables, kept apart on purpose: <b>what the default world makes</b>, <b>how the outcomes vary across possible worlds</b>, <b>a world we choose to build on</b>, and <b>the elements we hand to the chemistry</b>. This page is the readable form of <a href="PLAN.md">PLAN.md</a>, the record.</p>
+
+  <div class="callout">
+    <p class="quote">“We have somewhat competing interests at play. First, there's logging the methodology, and the discovery. Second there's a resulting abundance we can bring into molecular work … I have an interest in bringing forward a stew that yields distributed higher mass material. The range of worlds imaginable is itself an interesting result.”</p>
+    <p class="who">the PI, 2026-12-17</p>
+  </div>
+</header>
+
+<section>
+  <h3>Why split it</h3>
+  <p>The stars paper was carrying three jobs at once: recording the method, finding out what the default world makes, and producing an interesting world for the chemistry. Those pull against each other, so every result arrived as “is our window narrowing?”.</p>
+  <p>Choosing a world because it makes heavier elements is fine. It is one more stated choice with its cost, and our own universe was selected the same way. What is not allowed is tuning until the result looks good and then reporting it as what the physics gave. So the choice is made against <b>criteria written down before the runs that test them</b>, the same way the helium-3 rerun was pre-registered.</p>
+</section>
+
+<section>
+  <h3>The four deliverables</h3>
+  <div class="dels">
+    <div class="del now">
+      <div class="n">1 · the method <span class="chip run">current effort</span></div>
+      <h4>Paper 4: stars in the default world</h4>
+      <p>The default world only (G 10⁻¹⁷, the default weak force, our Δm): its stars, lives, ladders, the window of strengths that burn past helium, and the ash they make.</p>
+      <ul>
+        <li>Ends at “the ash is made; whether it gets out turns on the collapse”. The explosion question goes to the map paper.</li>
+        <li>Needs: the helium-3 rerun finished, five stars that fail at zero age started, the regeneration, then a freeze and Astra's audit.</li>
+      </ul>
+      <div class="where"><a href="p2/draft/paper">the draft</a> · <a href="p2/OUTLINE.md">outline</a> · papers/p2/</div>
+    </div>
+    <div class="del">
+      <div class="n">2 · the discovery <span class="chip">layers computed</span></div>
+      <h4>The map of worlds, neutrinos in scope</h4>
+      <p>Four dials (strong force, weak force, gravity, the neutron–proton mass difference Δm), each layer a question a world must answer: does the deuteron bind, what the first minutes leave, do stars burn past helium, is there a CNO cycle, does a collapsing core explode.</p>
+      <ul>
+        <li>The headline: how narrow the region is where stars burn past helium <i>and</i> their cores explode.</li>
+        <li>Most is computed already (the windows plane, the neutrino crossing, the Δm map, the far corner where hydrogen decays).</li>
+      </ul>
+      <div class="where"><a href="p3/OUTLINE.md">outline</a> · papers/p3/</div>
+    </div>
+    <div class="del">
+      <div class="n">3 · the stew <span class="chip wait">criteria registered</span></div>
+      <h4>The chosen world, run in full</h4>
+      <p>One spec fixing all four dials, picked from the map against criteria registered in advance, then run all the way: its stars, its collapses, its explosions, its gas.</p>
+      <ul>
+        <li>The one real new build is <b>explosion yields</b>: what the shocked layers burn to (elements ~16–30) and what the inner ejecta become (the heavy band). This is the weakest link, so it goes to Astra early.</li>
+      </ul>
+      <div class="where"><a href="p3/provenance.json">ledger stage chosenworld</a></div>
+    </div>
+    <div class="del">
+      <div class="n">4 · the handoff <span class="chip">default only</span></div>
+      <h4>The abundance for the molecular work</h4>
+      <p>One abundance file per world, default and chosen, with every element tagged <i>computed</i>, <i>carried</i> or <i>assumed</i>, so the chemistry knows what it stands on.</p>
+      <ul>
+        <li>The light end (hydrogen and the light ash, elements ~6–11) holds in every world, so chemistry on it can start now.</li>
+        <li>Until the chosen world lands, the chemistry can bracket a lean gas and a rich one.</li>
+      </ul>
+      <div class="where"><a href="../abundance/">the current abundance page</a></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h3>How they feed each other</h3>
+  <div class="feed" role="img" aria-label="Paper 4 gives the default world and its lean gas; the map picks the chosen world, whose run gives the rich gas; both gases go to the molecular work.">
+    <div class="box f1"><div class="t">1 · paper 4</div><div class="s">the default world, its method</div></div>
+    <div class="arrow f2">↓ its ash, mostly kept</div>
+    <div class="box lean f3"><div class="t">lean gas</div><div class="s">light ash; little returned if cores collapse quietly</div></div>
+    <div class="box f4"><div class="t">2 · the map</div><div class="s">every world, the explosion layer</div></div>
+    <div class="arrow f5">↓ criteria pick</div>
+    <div class="box f6"><div class="t">3 · the chosen world</div><div class="s">stars → collapse → explosion yields</div></div>
+    <div class="arrow f7">↓ its gas</div>
+    <div class="box rich f8"><div class="t">rich gas</div><div class="s">the band plus a middle, elements ~16–30</div></div>
+    <div class="arrow f9">↓ both, tagged element by element</div>
+    <div class="box end f10"><div class="t">4 · the molecular work</div><div class="s">chemistry on a lean and a rich universe</div></div>
+  </div>
+</section>
+
+<section>
+  <h3>Order of work</h3>
+  <ol class="order">
+    <li><b>Now, needed by every path:</b> finish the helium-3 rerun (leg 4 of the 64 aged tracks is running), and start the five stars that fail at zero age, all heavy stars at s 1.5152–1.55, the ones whose cores collapse. The idea: step the zero-age star up in mass from a lighter neighbour that does start.</li>
+    <li><b>Freeze paper 4:</b> regenerate sections 3–5, the book and the pages from the finished tracks, then Astra.</li>
+    <li><b>In parallel, cheap:</b> compare the candidate worlds on the map's layers. The PI picks, and the chosen world's expected results are registered before its stars run.</li>
+    <li><b>The chosen world:</b> its stars on the runner, then explosion yields, then its gas.</li>
+    <li><b>The map paper</b>, written around the map, with the chosen world as its worked example.</li>
+  </ol>
+</section>
+
+<section>
+  <h3>Choosing the world</h3>
+  <p>The criteria, fixed on 2026-12-17 before the comparison runs:</p>
+  <ul class="crit">
+    <li><b class="k">C1</b><span><b>Hydrogen lasts as atoms.</b> Δm above the electron mass, so hydrogen doesn't capture its own electron within 10¹² years.</span></li>
+    <li><b class="k">C2</b><span><b>Sun-paced stars burn past helium</b> at the world's strong and weak force (the windows plane).</span></li>
+    <li><b class="k">C3</b><span><b>Collapsing cores heat at least as well as ours</b> by neutrinos, at the world's strong force, gravity and weak force.</span></li>
+    <li><b class="k">C4</b><span><b>A CNO cycle</b>: recorded, not required.</span></li>
+  </ul>
+  <p>Among worlds that pass C1–C3, the ones moving the fewest dials from the default come first, each with its costs stated, and the PI picks. A failure once the chosen world's own stars run is reported as a finding, and a re-choice is a new dated entry.</p>
+  <p>From what is already computed, two worlds each move one dial and pass:</p>
+  <div class="tw"><table class="cmp">
+    <thead><tr><th></th><th>default</th><th>A · gravity weaker</th><th>B · weak force up</th></tr></thead>
+    <tbody>
+      <tr><td>settings</td><td>G 10⁻¹⁷, G4X 5.20</td><td>G 10⁻²⁰, G4X 5.20</td><td>G 10⁻¹⁷, G4X ≈ 5.7</td></tr>
+      <tr><td>burns past helium at s 1.5152 (C2)</td><td class="y">yes, 99.9%</td><td class="y">yes, 99.9%</td><td class="y">yes, 99.9%</td></tr>
+      <tr><td>collapse heating, ours = 1 (C3)</td><td class="n">0.15</td><td class="y">1.15</td><td class="y">≈ 1</td></tr>
+      <tr><td>strengths that pass both</td><td class="n">none</td><td class="y">s ≈ 1.5152–1.55</td><td class="m">s ≈ 1.50–1.53 only</td></tr>
+      <tr><td>what it costs</td><td>—</td><td>the stellar-surface argument (it wanted gravity stronger); every star's mass scale moves</td><td>s ≥ 1.6 stops at helium; the first minutes change (neutron life 29 min, not 4.2 h)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="read">The lean recorded before the comparison: <b>A</b>, because it reaches explosion without narrowing the window, and the runner already ages G 10⁻²⁰ stars. Numbers from windows.json and neutrino4.json. Neutrino heating is modelled without hydrodynamics, so read “≈ 1” as “as near explosion as ours, on the same approximations”.</p>
+</section>
+
+<section>
+  <h3>Decisions</h3>
+  <ul class="journal">
+    <li><time>2026-12-17</time>The plan adopted (“I'm on board”). Neutrinos are in scope for the map paper, so the neutrino outline becomes its outline. Paper 4 is finished first.</li>
+    <li><time>2026-12-17</time>Chosen-world criteria registered (ledger stage <span class="mono">chosenworld</span>) before any candidate comparison.</li>
+    <li><time>2026-12-16</time>The helium-3 rerun's Sun-analogue target amended to 10.42 Gyr (stage <span class="mono">he3rule1</span>). Four strengths that used to burn past helium now end as helium, and that was accepted.</li>
+    <li><time>2026-12-13</time>The helium-3 fix to the network adopted before anything else (“Yes very good”).</li>
+    <li><time>2026-12-11</time>Neutrinos taken seriously: “we have been ignoring neutrinos, but the universe doesn't”.</li>
+  </ul>
+</section>
+
+<section>
+  <p class="foot"><a href="./">← the papers</a> · <a href="PLAN.md">PLAN.md, the record</a> · <a href="p2/draft/status">paper 4: where it stands</a></p>
+</section>
+</body>
+</html>

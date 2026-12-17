@@ -1,5 +1,11 @@
 # Neutrinos in a four-dimensional universe (working title; draft outline)
 
+**Scope widened 2026-12-17 (the plan of record, `papers/PLAN.md`): this is now the map paper, with neutrinos in
+scope.** The range of worlds over strong s, weak G4X, gravity G and Δm, with its layers (the deuteron, the first
+minutes, burning past helium, CNO, the collapse's neutrino heating); neutrinos are the layer that makes the map
+matter, and the chosen world (ledger `provenance.json` stage `chosenworld`) is its worked example. The sections
+below are the neutrino outline as it stood; they get regrouped around the map when drafting starts.
+
 PI, 2026-12-11: "we have been ignoring neutrinos, but the universe doesn't, so while we sit here tuning these
 fundamental forces, it's a bit silly isn't it to ignore this fundamental phenomenon." A paper of its own: where
 neutrinos enter the 4D programme, what each does, and the layer they add to the strong–weak map (paper 4's figure 1).

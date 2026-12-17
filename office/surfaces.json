@@ -9686,6 +9686,16 @@
    "discovered": true
   },
   {
+   "id": "four-papers/plan.html",
+   "name": "plan",
+   "url": "https://four.mino.mobi/papers/plan.html",
+   "cat": "data",
+   "commits": 0,
+   "age": "hot",
+   "parent": "four-papers",
+   "discovered": true
+  },
+  {
    "id": "polis/continent.html",
    "name": "continent",
    "url": "https://polis.mino.mobi/continent.html",
