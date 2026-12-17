@@ -1163,7 +1163,14 @@ for games, and this is a modelling programme with publications to come. The game
   a resumed run takes fastYr at once. Sandbox: all four failure kinds run on, books within 0.1% (G 1e-11 s 1.6, G 1e-14
   s 1.65 to 17 Gyr, G 1e-17 s 1.8 1.6 M_Ch to Xc 0.14, G 1e-20 s 1.75 2.53); G 1e-17 s 1.6 2 M_Ch, which ran on he3, within
   0.14% at fixed Xc. **evolve4-33** reruns all 64 from zero age, `tag=he3f` (files `-eg-ld0.02-the3f`), queued by
-  `final-ladder.mjs … tag=he3f noours extra=fast=1e4`; the 14 ended he3 tracks are the comparison set.
+  `final-ladder.mjs … tag=he3f noours extra=fast=1e4`; the 14 ended he3 tracks are the comparison set. **Leg 1 (run 49944865620,
+  collected 2026-12-17 06:30Z):** clean: no stop, no settling failure, books worst 2.2% (never a model run over 3%); 32 of
+  64 ended, 27 cut. Every s ≥ 1.6 Sun analogue at G 10⁻¹¹ / 10⁻¹⁴ finished (s 1.6: 22.0 / 19.9 Gyr; s 1.65: 30.0 / 24.9),
+  and G 10⁻¹⁷ s 1.6 / 1.65 (22.5 / 24.4 Gyr). Against the he3 tracks that also reached Xc 10⁻³: −0.15 to +0.01% in life (five
+  stars), so the cut moves only what it was meant to. **Five stars fail at zero age, as on he3** (not the cut: the zero-age
+  solve runs at 1 yr either way): G 10⁻¹⁷ s 1.5152 2.0, s 1.55 1.6 / 2.0 / 2.5 / 4.0 M_Ch; firstShell's continuation (shell
+  laws ×0.03–0.6 of the first star's light, walked to 1) stalls. Held (`skip=`) for a fix. The full queue as first pushed
+  is `ladder/evolve4-33.json`. **evolve4-33b**: the 27 cut.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,
