@@ -1,0 +1,40 @@
+$ node four/atom/tools/evolve.mjs four 1e-17 1.5152 0.25 grav=1 ledoux=0.02 fast=1e4 tag=he3f
+4D G 1e-17 s 1.5152 0.2500 M_Ch settling 100 yr: L 6.6316e+37 W, Tc 7.04 MK, central H 0.75000
+4D G 1e-17 s 1.5152 0.2500 M_Ch settling 200 yr: L 8.7303e+37 W, Tc 6.83 MK, central H 0.75000
+4D G 1e-17 s 1.5152 0.2500 M_Ch settling 400 yr: L 9.8551e+37 W, Tc 6.73 MK, central H 0.75000
+4D G 1e-17 s 1.5152 0.2500 M_Ch settling 800 yr: L 9.7688e+37 W, Tc 6.74 MK, central H 0.75000
+4D G 1e-17 s 1.5152 0.2500 M_Ch settling 1.60e+3 yr: L 9.7678e+37 W, Tc 6.74 MK, central H 0.75000
+4D G 1e-17 s 1.5152 0.2500 M_Ch settling 3.20e+3 yr: L 9.7665e+37 W, Tc 6.74 MK, central H 0.75000
+4D G 1e-17 s 1.5152 0.2500 M_Ch settling 6.40e+3 yr: L 9.7669e+37 W, Tc 6.74 MK, central H 0.75000
+4D G 1e-17 s 1.5152 0.2500 M_Ch settling 1.28e+4 yr: L 9.7668e+37 W, Tc 6.74 MK, central H 0.75000
+4D G 1e-17 s 1.5152 0.2500 M_Ch settling 2.56e+4 yr: L 9.7670e+37 W, Tc 6.74 MK, central H 0.75000
+4D G 1e-17 s 1.5152 0.2500 M_Ch settling 5.12e+4 yr: L 9.7670e+37 W, Tc 6.74 MK, central H 0.75000
+4D G 1e-17 s 1.5152 0.2500 M_Ch settling 1.02e+5 yr: L 9.7669e+37 W, Tc 6.74 MK, central H 0.75000
+4D G 1e-17 s 1.5152 0.2500 M_Ch settling 2.05e+5 yr: L 9.7674e+37 W, Tc 6.74 MK, central H 0.75000
+4D G 1e-17 s 1.5152 0.2500 M_Ch settling 4.10e+5 yr: L 9.7684e+37 W, Tc 6.74 MK, central H 0.75000
+4D G 1e-17 s 1.5152 0.2500 M_Ch settling 8.19e+5 yr: L 9.7687e+37 W, Tc 6.74 MK, central H 0.75000
+4D G 1e-17 s 1.5152 0.2500 M_Ch 0.000 Gyr: L 9.7687e+37 W, R 5.5184e+7 m, Teff 3961 K, Tc 6.74 MK, ρc 3.190e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 100.0%, half the light inside q 0.067
+4D G 1e-17 s 1.5152 0.2500 M_Ch 0.000 Gyr: L 9.7689e+37 W, R 5.5184e+7 m, Teff 3961 K, Tc 6.74 MK, ρc 3.190e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 100.0%, half the light inside q 0.067, burnt/radiated 1.0001
+4D G 1e-17 s 1.5152 0.2500 M_Ch 0.001 Gyr: L 9.7679e+37 W, R 5.5184e+7 m, Teff 3961 K, Tc 6.74 MK, ρc 3.190e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 100.0%, half the light inside q 0.067, burnt/radiated 1.0001
+4D G 1e-17 s 1.5152 0.2500 M_Ch 0.003 Gyr: L 9.7674e+37 W, R 5.5185e+7 m, Teff 3961 K, Tc 6.74 MK, ρc 3.190e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 100.0%, half the light inside q 0.067, burnt/radiated 1.0001
+4D G 1e-17 s 1.5152 0.2500 M_Ch 0.006 Gyr: L 9.7674e+37 W, R 5.5185e+7 m, Teff 3961 K, Tc 6.74 MK, ρc 3.190e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 100.0%, half the light inside q 0.067, burnt/radiated 1.0001
+4D G 1e-17 s 1.5152 0.2500 M_Ch 0.013 Gyr: L 9.7672e+37 W, R 5.5185e+7 m, Teff 3961 K, Tc 6.74 MK, ρc 3.189e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 100.0%, half the light inside q 0.067, burnt/radiated 1.0001
+4D G 1e-17 s 1.5152 0.2500 M_Ch 0.026 Gyr: L 9.7678e+37 W, R 5.5186e+7 m, Teff 3961 K, Tc 6.74 MK, ρc 3.189e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 100.0%, half the light inside q 0.067, burnt/radiated 1.0001
+4D G 1e-17 s 1.5152 0.2500 M_Ch 0.052 Gyr: L 9.7684e+37 W, R 5.5186e+7 m, Teff 3961 K, Tc 6.74 MK, ρc 3.189e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 100.0%, half the light inside q 0.067, burnt/radiated 1.0001
+4D G 1e-17 s 1.5152 0.2500 M_Ch 0.104 Gyr: L 9.7684e+37 W, R 5.5187e+7 m, Teff 3961 K, Tc 6.74 MK, ρc 3.189e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 100.0%, half the light inside q 0.067, burnt/radiated 1.0001
+4D G 1e-17 s 1.5152 0.2500 M_Ch 0.209 Gyr: L 9.7683e+37 W, R 5.5187e+7 m, Teff 3961 K, Tc 6.74 MK, ρc 3.189e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 100.0%, half the light inside q 0.067, burnt/radiated 1.0001
+4D G 1e-17 s 1.5152 0.2500 M_Ch 0.419 Gyr: L 9.7686e+37 W, R 5.5188e+7 m, Teff 3961 K, Tc 6.74 MK, ρc 3.189e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 99.9%, half the light inside q 0.067, burnt/radiated 1.0001
+4D G 1e-17 s 1.5152 0.2500 M_Ch 0.838 Gyr: L 9.7694e+37 W, R 5.5189e+7 m, Teff 3961 K, Tc 6.74 MK, ρc 3.188e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 99.9%, half the light inside q 0.067, burnt/radiated 1.0001
+4D G 1e-17 s 1.5152 0.2500 M_Ch 1.677 Gyr: L 9.7700e+37 W, R 5.5190e+7 m, Teff 3961 K, Tc 6.74 MK, ρc 3.188e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 99.9%, half the light inside q 0.067, burnt/radiated 1.0001
+4D G 1e-17 s 1.5152 0.2500 M_Ch 3.355 Gyr: L 9.7704e+37 W, R 5.5191e+7 m, Teff 3961 K, Tc 6.74 MK, ρc 3.188e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 99.9%, half the light inside q 0.067, burnt/radiated 1.0001
+4D G 1e-17 s 1.5152 0.2500 M_Ch 6.710 Gyr: L 9.7705e+37 W, R 5.5191e+7 m, Teff 3961 K, Tc 6.74 MK, ρc 3.188e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 99.9%, half the light inside q 0.067, burnt/radiated 1.0001
+4D G 1e-17 s 1.5152 0.2500 M_Ch 13.421 Gyr: L 9.7720e+37 W, R 5.5187e+7 m, Teff 3961 K, Tc 6.74 MK, ρc 3.189e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 99.9%, half the light inside q 0.067, burnt/radiated 1.0001
+4D G 1e-17 s 1.5152 0.2500 M_Ch 26.843 Gyr: L 9.7701e+37 W, R 5.5187e+7 m, Teff 3961 K, Tc 6.74 MK, ρc 3.189e+16 kg/m⁴, Xc 0.7500, stirred core 0.000, pp 99.9%, half the light inside q 0.067, burnt/radiated 0.9998, contraction -0.11% of L
+4D G 1e-17 s 1.5152 0.2500 M_Ch 53.687 Gyr: L 9.7690e+37 W, R 5.5188e+7 m, Teff 3961 K, Tc 6.74 MK, ρc 3.189e+16 kg/m⁴, Xc 0.7499, stirred core 0.000, pp 99.9%, half the light inside q 0.067, burnt/radiated 0.9998, contraction -0.10% of L
+4D G 1e-17 s 1.5152 0.2500 M_Ch 107.374 Gyr: L 9.7699e+37 W, R 5.5189e+7 m, Teff 3961 K, Tc 6.74 MK, ρc 3.189e+16 kg/m⁴, Xc 0.7498, stirred core 0.000, pp 99.9%, half the light inside q 0.067, burnt/radiated 0.9998, contraction -0.07% of L
+4D G 1e-17 s 1.5152 0.2500 M_Ch 200.000 Gyr: L 9.7717e+37 W, R 5.5190e+7 m, Teff 3961 K, Tc 6.74 MK, ρc 3.189e+16 kg/m⁴, Xc 0.7497, stirred core 0.000, pp 99.9%, half the light inside q 0.067, burnt/radiated 0.9998, contraction -0.05% of L
+wrote /home/runner/work/agent01/agent01/data/tmp/atom4-mainseq/evolve-four-1e-17-1.5152-0.2500-lp-eg-ld0.02-the3f.json (3079 s, 20 models; tmax)
+(node:2300) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/runner/work/agent01/agent01/four/atom/js/mainseq.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/runner/work/agent01/agent01/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
