@@ -1170,7 +1170,10 @@ for games, and this is a modelling programme with publications to come. The game
   stars), so the cut moves only what it was meant to. **Five stars fail at zero age, as on he3** (not the cut: the zero-age
   solve runs at 1 yr either way): G 10⁻¹⁷ s 1.5152 2.0, s 1.55 1.6 / 2.0 / 2.5 / 4.0 M_Ch; firstShell's continuation (shell
   laws ×0.03–0.6 of the first star's light, walked to 1) stalls. Held (`skip=`) for a fix. The full queue as first pushed
-  is `ladder/evolve4-33.json`. **evolve4-33b**: the 27 cut.
+  is `ladder/evolve4-33.json`. **evolve4-33b**: the 27 cut. **Leg b (run 49992491727, collected 2026-12-17 12:30Z):** 39 of 64 ended,
+  none stopped; books over 3% only in single models (G 10⁻¹¹ s 1.55 102% near Xc 0.004, G 10⁻¹⁷ s 1.7 2.5 M_Ch 21.5%). New:
+  G 10⁻¹⁷ s 1.65 1.25 / 2.0 / 2.5 / 4.0 (10.30 / 1.488 / 0.603 / 0.098 Gyr), s 1.6 2.5 (0.607), s 1.7 2.5 / 4.0 (0.295 /
+  0.085). **evolve4-33c**: the 20 still burning (the five zero-age failures still held).
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,
