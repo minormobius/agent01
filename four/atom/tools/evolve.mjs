@@ -343,7 +343,8 @@ function evolve(W, M, { dX = 0.01, tmax = 20 * GYR, Hstop = 1e-3, guess, label, 
   // (f2bfbd11b) made the G 1e-11 s 1.5152 Sun analogue's first star 1.7× brighter, and at 0.2 of the mass its continuation's
   // first scaled solve no longer integrates; at 0.3 the star solves directly
   function firstShellAny(s0) { const r = firstShell(s0); if (r.s.ok) return r; const f0 = W.fit;
-    if (process.env.WALK_FIRST) { const w = walkMass(); if (w?.s.ok) return w; } // sandbox: try the mass walk before the other fits
+    // walkfrom=<M_Ch> (or WALK_FIRST=1 in the sandbox): the mass walk first, from that lighter star (one known to start)
+    if (W.walkFrom || process.env.WALK_FIRST) { const w = walkMass(W.walkFrom); if (w?.s.ok) return w; }
     for (const fit of [0.3, 0.1, 0.5]) { if (fit === f0) continue; W.fit = fit; const t = firstShell(s0); W.fit = f0; if (!t.s.ok) continue;
       const back = solve(W, M, S, t.s.p, t.at, t.f), use = back.s.ok ? back : t; console.log(`${label}: the zero-age star solved meeting at ${fit} of the mass (not at ${f0 ?? 0.5})${back.s.ok ? `, then at ${f0 ?? 0.5} from there` : `; kept as solved at ${fit}`}`); return use; }
     // a second-generation star much more opaque than its primordial first star (gen2=band at Z 0.1: ×9–16): continue in
@@ -357,8 +358,8 @@ function evolve(W, M, { dX = 0.01, tmax = 20 * GYR, Hstop = 1e-3, guess, label, 
     // of the same fresh gas that starts, then walk the mass up to M on the shell laws, each solve from the last (its
     // unknowns ln Pc, ln Tc, ln R, ln L; pinned gravity carried at the same fraction of the mass)
     return walkMass() ?? r; }
-  function walkMass() {
-    if (W.first) for (let fr = 0.8; fr >= 0.3; fr *= 0.8) { const M0 = M * fr, a = W.first(M0); if (!a?.ok) continue; const b = firstShell(a, M0); if (!b.s.ok) continue;
+  function walkMass(Mfrom = null) {
+    if (W.first) for (let fr = Mfrom ? Mfrom / M : 0.8; fr >= 0.3; fr = Mfrom ? 0 : fr * 0.8) { const M0 = M * fr, a = W.first(M0); if (!a?.ok) continue; const b = firstShell(a, M0); if (!b.s.ok) continue;
       console.log(`${label}: the zero-age star solved at ${fr.toFixed(3)} of the mass; walking the mass up`);
       let cur = b, m = M0, step = Math.log(1 / fr) / 4;
       while (m < M) { const mn = Math.min(M, m * Math.exp(step)), fo = cur.f, fs = fo ? (x) => fo((x * m) / mn) : null, t = solve(W, mn, S, cur.s.p, cur.at, fs);
@@ -509,7 +510,7 @@ if (cmd === "ours") {
   // plasma: the charge law's plasma, on by default: the lens vacuum's cutoff in the opacity (mainseq.js kappaFF4) and
   // screening of the network's rates (shell4.js, atom/js/screen.js); its runs' files carry -lp
   const kv = Object.fromEntries(args.filter((a) => a.includes("=")).map((a) => a.split("="))), pos = args.filter((a) => !a.includes("="));
-  const Grel = +pos[0], sv = +pos[1], ff = +(kv.ff ?? 1), dX = +(pos[3] ?? 0.01), tmax = kv.tmax ? +kv.tmax * GYR : 200 * GYR, plasma = kv.plasma !== "0", Hstop = +(kv.Hstop ?? 1e-3), gen2 = kv.gen2 ? gen2Of(kv, Grel, sv) : null, W = fourWorld(Grel, sv, ff, plasma, gen2, +(kv.fast ?? 1)), t0 = Date.now(); W.grav = kv.grav === "1"; W.ledoux = kv.ledoux ? +kv.ledoux : 0; if (kv.fit) W.fit = +kv.fit; if (kv.loose) W.loose = +kv.loose; if (kv.relax) { W.relax = kv.relax !== "0"; if (+kv.relax > 1) W.relaxN = +kv.relax; } if (kv.baltol) W.baltol = +kv.baltol; if (kv.balmax) W.balmax = +kv.balmax; if (kv.cool) { const c0 = W.comp(W.init()), E = makeEnvelope(4, { X: c0.X, Y: c0.Y, Z: 0, ff, alpha: kv.cool === "1" ? 1.61 : +kv.cool }); W.cool = { gas: E.gas, nabla: E.nabla, photosphere: E.photosphere }; }
+  const Grel = +pos[0], sv = +pos[1], ff = +(kv.ff ?? 1), dX = +(pos[3] ?? 0.01), tmax = kv.tmax ? +kv.tmax * GYR : 200 * GYR, plasma = kv.plasma !== "0", Hstop = +(kv.Hstop ?? 1e-3), gen2 = kv.gen2 ? gen2Of(kv, Grel, sv) : null, W = fourWorld(Grel, sv, ff, plasma, gen2, +(kv.fast ?? 1)), t0 = Date.now(); W.grav = kv.grav === "1"; W.ledoux = kv.ledoux ? +kv.ledoux : 0; if (kv.fit) W.fit = +kv.fit; if (kv.walkfrom) W.walkFrom = +kv.walkfrom * W.Mch; if (kv.loose) W.loose = +kv.loose; if (kv.relax) { W.relax = kv.relax !== "0"; if (+kv.relax > 1) W.relaxN = +kv.relax; } if (kv.baltol) W.baltol = +kv.baltol; if (kv.balmax) W.balmax = +kv.balmax; if (kv.cool) { const c0 = W.comp(W.init()), E = makeEnvelope(4, { X: c0.X, Y: c0.Y, Z: 0, ff, alpha: kv.cool === "1" ? 1.61 : +kv.cool }); W.cool = { gas: E.gas, nabla: E.nabla, photosphere: E.photosphere }; }
   let m = pos[2]; if (m === "sun") { const GR = JSON.parse((await import("node:fs")).readFileSync(new URL("../../papers/p2/data/gravity.json", import.meta.url), "utf8")).runs, r = GR.find((x) => x.G === Grel && x.s === sv); if (!r?.sun) throw new Error(`no Sun analogue at G ${Grel}, s ${sv} in gravity.json`); m = r.sun.m; }
   m = +m; const file = path.join(DIR, `evolve-four-${pos[0]}-${pos[1]}-${(+m).toPrecision(4)}${ff !== 1 ? `-ff${ff}` : ""}${plasma ? "-lp" : ""}${gen2 ? `-g2${kv.gen2}-Z${gen2.Z}-${gen2.seeds ? "s" : ""}${gen2.kappa ? "k" : ""}` : ""}${W.grav ? "-eg" : ""}${W.ledoux ? `-ld${W.ledoux}` : ""}${dX !== 0.01 ? `-dX${dX}` : ""}${NQ !== 400 ? `-nq${NQ}` : ""}${kv.Hstop ? `-Hs${kv.Hstop}` : ""}${kv.tmax ? `-to${kv.tmax}` : ""}${kv.tag ? `-t${kv.tag}` : ""}.json`);
   const r = evolve(W, m * W.Mch, { dX, tmax, Hstop, from: kv.from ?? null, gravAfter: +(kv.gravAfter ?? 0), settle: +(kv.settle ?? 1e6), ckpt: file.replace(/\.json$/, ".ckpt.json"), label: `4D G ${Grel} s ${sv} ${m.toPrecision(4)} M_Ch` });
