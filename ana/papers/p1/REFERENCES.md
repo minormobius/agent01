@@ -80,3 +80,7 @@ I found no study of grade separation or interchange retrofits at the most conges
 ## Files and data used
 - Crossref JSON for every DOI was fetched and compared field by field (not kept in the repo).
 - Downloads: `dl2/h.txt` (Hinton full text), `dl3/*.xml` (Europe PMC full text), `dl4/t.pdf` (ATM2015 paper).
+
+## Added for section 8.3 (2026-12-17)
+
+- **tero2007**, **tero2010**: built from their Crossref records (`/works/10.1016/j.jtbi.2006.07.015`, `/works/10.1126/science.1177894`); status `index`. The update rule used (D relaxing toward |Q|^μ, flow by Kirchhoff from sources to sinks) is the 2007 model; the 2010 paper is the Tokyo rail network.

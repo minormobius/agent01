@@ -1340,5 +1340,99 @@
   "container-title": "four.mino.mobi, paper 1 (in preparation)",
   "URL": "https://four.mino.mobi/papers/p1/draft/paper.html",
   "status": "read"
+ },
+ {
+  "id": "tero2007",
+  "type": "article-journal",
+  "title": "A mathematical model for adaptive transport network in path finding by true slime mold",
+  "author": [
+   {
+    "family": "Tero",
+    "given": "Atsushi"
+   },
+   {
+    "family": "Kobayashi",
+    "given": "Ryo"
+   },
+   {
+    "family": "Nakagaki",
+    "given": "Toshiyuki"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2007,
+     2
+    ]
+   ]
+  },
+  "container-title": "Journal of Theoretical Biology",
+  "volume": "244",
+  "issue": "4",
+  "page": "553–564",
+  "publisher": "Elsevier BV",
+  "DOI": "10.1016/j.jtbi.2006.07.015",
+  "URL": "https://doi.org/10.1016/j.jtbi.2006.07.015",
+  "status": "index"
+ },
+ {
+  "id": "tero2010",
+  "type": "article-journal",
+  "title": "Rules for biologically inspired adaptive network design",
+  "author": [
+   {
+    "family": "Tero",
+    "given": "Atsushi"
+   },
+   {
+    "family": "Takagi",
+    "given": "Seiji"
+   },
+   {
+    "family": "Saigusa",
+    "given": "Tetsu"
+   },
+   {
+    "family": "Ito",
+    "given": "Kentaro"
+   },
+   {
+    "family": "Bebber",
+    "given": "Dan P."
+   },
+   {
+    "family": "Fricker",
+    "given": "Mark D."
+   },
+   {
+    "family": "Yumiki",
+    "given": "Kenji"
+   },
+   {
+    "family": "Kobayashi",
+    "given": "Ryo"
+   },
+   {
+    "family": "Nakagaki",
+    "given": "Toshiyuki"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2010,
+     1
+    ]
+   ]
+  },
+  "container-title": "Science",
+  "volume": "327",
+  "issue": "5964",
+  "page": "439–442",
+  "publisher": "American Association for the Advancement of Science (AAAS)",
+  "DOI": "10.1126/science.1177894",
+  "URL": "https://doi.org/10.1126/science.1177894",
+  "status": "index"
  }
 ]

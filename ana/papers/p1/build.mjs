@@ -20,6 +20,8 @@ import * as D from '../../dice/js/dice.js';
 import { GAP, PLAN_T } from '../../dice/js/net.js';
 import { PITCH } from '../../dice/js/lanes.js';
 import * as MFD from '../../dice/js/mfd.js';
+import { physarumCity } from '../../dice/js/physarum.js';
+import { sampleLand } from '../../dice/js/assign.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), J = (f) => JSON.parse(readFileSync(join(HERE, 'data', f), 'utf8'));
 const RUN = (f) => (existsSync(join(HERE, 'data/runs', f)) ? JSON.parse(readFileSync(join(HERE, 'data/runs', f), 'utf8')) : null);
@@ -36,6 +38,16 @@ export const FLAT = CAPRUN ? tagged(CAPRUN).filter((r) => r.dim === 2) : [];
 const CAPROWS = CAP;
 // the order at other sizes (section 8.1): 3 and 5 a side, unbridged and half bridged
 const KRUNS = Object.fromEntries([3, 5].map((k) => [k, RUN(`capacity-k${k}.json`)]).filter(([, r]) => r).map(([k, r]) => [k, tagged(r)]));
+// Section 8.3: street plans grown by Physarum on the cube's road (rerun.mjs `physarum`), the main run's search
+const PHYSRUN = RUN('physarum.json'), PHYS = PHYSRUN ? tagged(PHYSRUN) : [];
+const PHKEY = { 'physarum@1@48': '48', 'physarum@1': '36', 'physarum@1@72d': '72d' };
+const PHNAME = { 'physarum@1@48': 'grown, 48 m lattice', 'physarum@1': 'grown, 36 m lattice', 'physarum@1@72d': 'grown, 72 m lattice + diagonals' };
+/** The grown designs' rows (capacityRows over the physarum run), best first. */
+export const physRows = () => (PHYS.length ? capacityRows(PHYS).sort((a, b) => b.cap - a.cap) : []);
+/** Figure 9's plans (land seed 1, as capacity.mjs builds them): the most streets any junction joins. */
+const physMaxDegree = (a, diag) => { const K = 4, P = 60 + 4 * PITCH, S = K * P + 4 * PITCH;
+  const net = physarumCity({ K, mu: 1, a, diag, land: sampleLand(D.rng(1), [[0, 0, 0], [S, S, S]], 1.5 * P), seed: 1 });
+  return Math.max(...net.nodes.map((nd) => nd.line.size)); };
 const CAPMETA = CAPRUN ? { lo: CAPRUN.lo, hi: CAPRUN.hi, steps: CAPRUN.steps, mins: CAPRUN.MINS, seeds: Math.max(...CAP.map((r) => r.seed)) } : { lo: 0.25, hi: 2.5, steps: 5, mins: 10, seeds: 3 };
 export const CAPFLOOR = CAPMETA.lo * (CAPMETA.hi / CAPMETA.lo) ** (1 / 2 ** (CAPMETA.steps + 1));   // every test failed
 const RF = RFRUN.results, RF0 = RF0RUN.results;
@@ -128,6 +140,16 @@ export function tokens() {
     const cubeRoad = CAP.find((x) => x.d === 'cube' && x.f === 0).road, flatRoad = FLAT[0].road;
     t['flat.road'] = (flatRoad / 1000).toFixed(1); t['cube.road'] = (cubeRoad / 1000).toFixed(1);
     t['flat.perroad'] = ((c0.cap / cubeRoad) / (fr.cap / flatRoad)).toFixed(2); }
+  if (PHYS.length) { const P = physRows(), words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+    for (const r of P) { const k = PHKEY[r.d], rs = PHYS.filter((x) => x.d === r.d);
+      t[`ph.${k}.cap`] = x2(r.cap); t[`ph.${k}.range`] = `${r.loFloor ? 'at most ' : ''}${x2(r.lo)} to ${x2(r.hi)}`; t[`ph.${k}.sp`] = r.spacing.toFixed(0);
+      t[`ph.${k}.conf`] = r.conflicts.toFixed(1); t[`ph.${k}.det`] = r.detour.toFixed(2);
+      t[`ph.${k}.junc`] = `${Math.min(...rs.map((x) => x.junctions))}–${Math.max(...rs.map((x) => x.junctions))}`; }
+    t['ph.best'] = x2(P[0].cap); t['ph.bestName'] = PHNAME[P[0].d].replace('grown, ', 'the '); t['ph.ratio'] = (c0.cap / P[0].cap).toFixed(1);
+    t['ph.seeds'] = words[Math.max(...PHYS.map((r) => r.seed))] ?? String(Math.max(...PHYS.map((r) => r.seed)));
+    t['ph.cube.junc'] = String(CAP.find((x) => x.d === 'cube' && x.f === 0).junctions ?? 125);
+    t['ph.deg72d'] = String(physMaxDegree(72, true)); t['ph.deg48'] = String(physMaxDegree(48, false));
+    t['ph.road'] = `${(Math.min(...PHYS.map((r) => r.road)) / 1000).toFixed(2)}–${(Math.max(...PHYS.map((r) => r.road)) / 1000).toFixed(2)} km`; }
   for (const [k, rs] of Object.entries(KRUNS)) for (const r of capacityRows(rs)) t[`k${k}.${r.d}.${Math.round(r.f * 100)}`] = (r.medCeil ? 'at least ' : '') + x2(r.cap);
   if (CAPRUN) { t['cap.ceil'] = x2(bounds(CAPRUN).ceil);
     // the main search's highest trial, and how many unbridged cube seeds passed it (every test) or failed only it
@@ -170,6 +192,11 @@ export function tokens() {
   t['table:capacity'] = tableMd(['design', 'bridged', CAPRUN ? `capacity, median (range over ${CAPMETA.seeds} seeds)` : 'capacity', 'm per junction', 'junctions a trip', 'detour'],
     [...capacityRows(), ...(FLAT.length ? capacityRows(FLAT) : [])].map((r) => [NAME[r.d], r.d.startsWith('flat') ? '—' : r.f ? `${Math.round(r.f * 100)}% ${r.mode === 'even' ? 'even' : 'random'}` : 'none',
       r.floorAll ? `≤ ${x2(r.cap)}` : CAPRUN ? `${r.medCeil ? '≥ ' : ''}${x2(r.cap)} (${r.lo.toFixed(2) === r.hi.toFixed(2) ? 'every seed' : `${r.loFloor ? '≤ ' : ''}${r.lo.toFixed(2)}–${r.hiCeil ? '≥ ' : ''}${r.hi.toFixed(2)}`})` : `${x2(r.cap)} ± ${r.sd.toFixed(2)}`, `${r.spacing.toFixed(0)} m`, r.conflicts.toFixed(1), r.detour.toFixed(2)]));
+  if (PHYS.length) {
+    const base = [...capacityRows().filter((r) => r.f === 0 && r.mode === 'random'), ...(FLAT.length ? capacityRows(FLAT) : [])], all = [...base, ...physRows()].sort((a, b) => b.cap - a.cap);
+    t['table:grown'] = tableMd(['design', `capacity, median (range over ${CAPMETA.seeds} seeds)`, 'm per junction', 'junctions a trip', 'detour'],
+      all.map((r) => [NAME[r.d] ?? PHNAME[r.d], `${r.medCeil ? '≥ ' : ''}${x2(r.cap)} (${r.loFloor ? '≤ ' : ''}${r.lo.toFixed(2)}–${r.hiCeil ? '≥ ' : ''}${r.hi.toFixed(2)})`, `${r.spacing.toFixed(0)} m`, r.conflicts.toFixed(1), r.detour.toFixed(2)]));
+  }
   const counts = rc['cube.bridge.need'].map((c) => c.count);
   const rfRows = [];
   for (const [rule, cells] of [['pull away', rc], ['steady', rc0]]) for (const d of ['cube', 'diamond']) for (const kind of ['bridge', 'ring']) {
@@ -219,7 +246,16 @@ export function claims8() {
   const signs = (cells, d, kind) => counts.map((n) => { const a = at(`${d}.${kind}.need`, n, cells).cap, b = at(`${d}.${kind}.random`, n, cells).cap; return Math.abs(a - b) < 1e-6 ? '=' : a > b ? '+' : '−'; }).join('');
   const row = (cells, d, kind) => `${d} ${kind} ${counts.map((n) => `${at(`${d}.${kind}.need`, n, cells).cap.toFixed(2)}/${at(`${d}.${kind}.random`, n, cells).cap.toFixed(2)}`).join(' ')}`;
   const ringCaps = (cells, d) => ['need', 'random'].flatMap((p) => cells[`${d}.ring.${p}`].slice(1).map((c) => c.cap));
+  const PH = physRows(), ph = (k) => PH.find((r) => PHKEY[r.d] === k), others = [cap('diamond', 0), cap('kelvin', 0), ...(FLAT.length ? capacityRows(FLAT) : [])];
+  const phClaims = PH.length ? [
+    { id: 'ph.second', text: 'the best grown plan comes second: below the cube, above the flat city, the diamond lattice and Kelvin\'s foam (medians)', holds: PH[0].cap < cap('cube', 0).cap && others.every((r) => PH[0].cap > r.cap), value: `${PH[0].d} ${PH[0].cap.toFixed(2)}; cube ${cap('cube', 0).cap.toFixed(2)}; ${others.map((r) => `${r.d} ${r.cap.toFixed(2)}`).join(', ')}` },
+    { id: 'ph.spacing', text: 'on the plain lattices spacing orders the grown plans: the 36 m lattice\'s routes have closer junctions and less capacity than the 48 m lattice\'s, both below the cube', holds: ph('36').spacing < ph('48').spacing && ph('36').cap < ph('48').cap && ph('48').spacing < cap('cube', 0).spacing, value: `36: ${ph('36').spacing.toFixed(0)} m ${ph('36').cap.toFixed(2)}; 48: ${ph('48').spacing.toFixed(0)} m ${ph('48').cap.toFixed(2)}; cube ${cap('cube', 0).spacing.toFixed(0)} m` },
+    { id: 'ph.diag', text: 'the diagonal plan has wider spacing, fewer junctions a trip and a smaller detour than the cube, and less capacity', holds: ph('72d').spacing > cap('cube', 0).spacing && ph('72d').conflicts < cap('cube', 0).conflicts && ph('72d').detour < cap('cube', 0).detour && ph('72d').cap < cap('cube', 0).cap, value: `72d ${ph('72d').spacing.toFixed(0)} m, ${ph('72d').conflicts.toFixed(1)}, ${ph('72d').detour.toFixed(2)}, ${ph('72d').cap.toFixed(2)}; cube ${cap('cube', 0).spacing.toFixed(0)} m, ${cap('cube', 0).conflicts.toFixed(1)}, ${cap('cube', 0).detour.toFixed(2)}, ${cap('cube', 0).cap.toFixed(2)}` },
+    { id: 'ph.cubefirst', text: 'the cube carries the most of every design on its road, grown or patterned, bridged or not (medians)', holds: [...R, ...others, ...PH].every((r) => r === cap('cube', 0) || r.cap < cap('cube', 0).cap), value: `cube ${cap('cube', 0).cap.toFixed(2)}; next ${Math.max(...[...R, ...others, ...PH].filter((r) => r !== cap('cube', 0)).map((r) => r.cap)).toFixed(2)}` },
+    { id: 'ph.road', text: 'every grown plan spends the cube\'s road to within 2%', holds: PHYS.every((r) => Math.abs(r.road / 21600 - 1) <= 0.02), value: `${Math.min(...PHYS.map((r) => r.road)).toFixed(0)}–${Math.max(...PHYS.map((r) => r.road)).toFixed(0)} m` },
+  ] : [];
   return [
+    ...phClaims,
     { id: 'cap.bridges', text: 'bridges cost capacity in every design (25% and 50% below none)', holds: D.every((d) => cap(d, 0.25).cap < cap(d, 0).cap && cap(d, 0.5).cap < cap(d, 0).cap), value: D.map((d) => `${d} ${[0, 0.25, 0.5].map((f) => cap(d, f).cap.toFixed(2)).join('→')}`).join('; ') },
     { id: 'cap.spacing', text: 'bridges widen the conflict spacing in every design', holds: D.every((d) => cap(d, 0).spacing < cap(d, 0.25).spacing && cap(d, 0.25).spacing < cap(d, 0.5).spacing), value: D.map((d) => [0, 0.25, 0.5].map((f) => cap(d, f).spacing.toFixed(0)).join('→')).join('; ') },
     { id: 'cap.across', text: 'across designs, wider spacing goes with more capacity (unbridged)', holds: cap('cube', 0).spacing > cap('diamond', 0).spacing && cap('cube', 0).cap > cap('diamond', 0).cap && cap('cube', 0).cap > cap('kelvin', 0).cap, value: D.map((d) => `${cap(d, 0).spacing.toFixed(0)} m ${cap(d, 0).cap.toFixed(2)}`).join('; ') },

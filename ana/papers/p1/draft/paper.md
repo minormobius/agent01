@@ -15,38 +15,38 @@ selftest and every tool named below are in the [repository](https://github.com/m
 
 ## Abstract
 
-In a world of four spatial dimensions the ground is three-dimensional. A city block is a cube, a street is a tube,
-and a junction can join six streets instead of four. We build a traffic model of such cities from published parts
-(the Intelligent Driver Model, MOBIL's lane-change test, fixed-time signals, reservation junctions, gap acceptance)
-and use it to ask what sets their capacity. A lane is a cell of the tube's cross-section, so a 12 m street holds four
-lanes and six times our parking, and lanes on different axes can pass through one junction without meeting: at most
-⌊m²/4⌋ per axis on an m × m core. Cutting the cubic grid to four-way junctions that each lose a pair of opposite streets forces a woodpile, which halves the wait
-at a light and makes trips 14–25% faster. On one road budget of 21.6 km in a 300 m cube, the designs that
-lock at the realistic peak are the ones with short streets: roundabouts on the grid, Kelvin's foam, Voronoi cells,
-and every pattern with rings. A static assignment ranks those designs first, because it has no queues that take up
-room. Capacity rises with the spacing between junctions across designs (the cubic grid, 72 m of route per
-junction, carries ×2.65 of the peak, 2.3 times as much as its blocks laid flat on half the road; the diamond lattice,
-37 m, ×0.83), but spacing bought by bridging junctions lowers it in every design.
-A highway one slice up, with ramps that only merge, raises what every ring city completes at the peak by
-29%–54% on the same road, though with one centre none quite holds it. We know of no earlier study of traffic in a four-dimensional city.
+In a world of four spatial dimensions the ground is three-dimensional: a city block is a cube, a street a tube, and
+a junction can join six streets. We build a traffic model of such cities from published parts (car following, lane
+changing, signals, reservations, gap acceptance), hold it to a published macroscopic fundamental diagram, and ask what
+sets their capacity. A 12 m tube street holds four lanes and six times our parking, and up to ⌊m²/4⌋ lanes
+per axis can cross a junction on an m × m core without meeting. Cutting the cubic grid to four-way junctions that each
+lose a pair of opposite streets forces a woodpile, which halves the wait at a light and makes trips 14–25% faster.
+On one road budget, the designs with short streets (roundabouts, Kelvin's foam, Voronoi cells) lock at the realistic
+peak, though a static assignment, with no queues that take up room, ranks them first. Capacity rises with the spacing
+between junctions across designs (the cubic grid, 72 m of route per junction, carries ×2.65 of the
+peak, 2.3 times its blocks laid flat on half the road; the diamond lattice, 37 m,
+×0.83), but spacing bought by bridging junctions lowers it in every design.
+A plan grown by the slime mould's rule from the city's own demand comes second, at ×1.76: organising a city
+better than in blocks will be hard. A highway one slice up, with ramps that only merge, raises what ring cities complete at the peak by
+29%–54%, though with one centre none quite holds it.
 
 ## 1 · Introduction {#sec-1}
 
 Since @ehrenfest1917 asked how the number of dimensions shows in the laws of physics, other dimensions have been a
-way to see which features of the world are forced and which are chosen. @hinton1904 gave the fourth direction its two
-ways, ana and kata. @dewdney1984 built the engineering of a two-dimensional world, where a pipe cuts the ground in
-two and every road crossing is a collision. This paper goes the other way, one dimension up, and asks an engineering
-question of it: how do cars move through a city whose ground is three-dimensional?
+way to see which features of the world are forced and which are chosen. @dewdney1984 built the engineering of a
+two-dimensional world, where a pipe cuts the ground in two and every road crossing is a collision. This paper goes the
+other way, one dimension up, into the fourth direction whose two ways @hinton1904 named ana and kata, and asks an
+engineering question of it: how do cars move through a city whose ground is three-dimensional?
 
-Traffic science gives us the parts. Car following by the Intelligent Driver Model [@treiber2000], lane changes by
+Traffic science gives us the parts: car following by the Intelligent Driver Model [@treiber2000], lane changes by
 MOBIL [@kesting2007], fixed-time signals and Webster's cycle [@webster1958], junctions without lights run by
 reservation [@dresner2008], roundabout entries by gap acceptance [@siegloch1973; @cowan1975; @hcm2016]. Networks have
 their own canon: user equilibrium [@wardrop1952], solved by successive averages [@sheffi1985], with link times from
 the BPR curve [@bpr1964] and destinations from a gravity model [@wilson1967]. And urban networks have a
 macroscopic fundamental diagram [@godfrey1969; @geroliminis2008; @daganzo2008]: past a critical density, flow falls as
 queues spill back and block the junctions behind them [@daganzo1995; @daganzo1998; @daganzo2007]. Street patterns are studied as spatial
-networks [@barthelemy2011]; how they grow [@barthelemy2008; @strano2012], how ordered they are [@boeing2019] and how
-far routes wander from straight lines [@giacomin2015].
+networks [@barthelemy2011], for how they grow [@barthelemy2008; @strano2012], how ordered they are [@boeing2019] and
+how far routes wander [@giacomin2015].
 
 None of this has been taken into a four-dimensional city. Lattice traffic has been raised a dimension as a
 cellular automaton: the Biham–Middleton–Levine model, cars hopping east and north on a square grid and jamming
@@ -59,21 +59,13 @@ count as the spacing that sets capacity (section [8](#sec-8)). We know of no stu
 dimensions, nor of cities whose blocks fill a three-dimensional lattice.
 
 The world is that of [four.mino.mobi](https://four.mino.mobi), whose cars stand on four contacts not in a plane and
-steer by a stick that points anywhere in the three-dimensional ground [@ana2026vehicle]. Its streets are tubes. Our
-contributions:
-
-1. The geometry of a tube street: lanes as cells of its cross-section, parking as its sheath, and the largest set of
-   lanes that cross one junction without meeting (section [2](#sec-2)).
-2. A micro simulation of such cities, built from the published models above and tested against their closed forms
-   (section [3](#sec-3)), and held to a published macroscopic fundamental diagram (appendix [A](#app-a)).
-3. The junction designs a three-dimensional grid allows: six-way, the woodpile that four-way junctions losing opposite streets force, and
-   roundabouts through six mouths (section [4](#sec-4)).
-4. The finding that storage, the queue room between junctions, decides which designs hold a realistic peak, and that
-   a static assignment misranks designs where it is short (section [5](#sec-5)).
-5. The grid against Kelvin's foam, the diamond lattice and Voronoi cells on one road budget, with lights and with
-   roundabouts (section [6](#sec-6)), and a highway layer one slice up (section [7](#sec-7)).
-6. Capacity measured: how it varies with the spacing between junctions, and what bridges and retrofits at the worst
-   junctions do to it (section [8](#sec-8)).
+steer by a stick that points anywhere in the three-dimensional ground, and whose streets are tubes [@ana2026vehicle].
+Section [2](#sec-2) gives the geometry of a tube street and the lanes that cross a junction without meeting; section
+[3](#sec-3) the model, built from the parts above and held to a published result (appendix [A](#app-a)); section
+[4](#sec-4) the junctions a three-dimensional grid allows; sections [5](#sec-5) and [6](#sec-6) the finding that
+storage, the queue room between junctions, decides which designs hold a realistic peak; section [7](#sec-7) a highway
+one slice up; and section [8](#sec-8) what sets capacity, and whether a plan grown from the city's demand can beat the
+grid.
 
 ## 2 · The geometry of a tube street {#sec-2}
 
@@ -93,8 +85,7 @@ $$
 
 A 12 m street (n = 4) has four lanes, two each way, and twelve parking rows: 2.18 spaces a metre against our
 0.36, six times as many. Parking grows with the perimeter and lanes with the area, so a narrow tube is mostly parking
-and a wide one mostly lanes. Every space touches a lane. Opposing traffic is split by a plane through the tube's
-centre, so a car can overtake four ways.
+and a wide one mostly lanes. Every space touches a lane.
 
 ### 2.2 Crossing without meeting {#sec-2-2}
 
@@ -168,8 +159,8 @@ and the car sweeps a set of half-metre cubes along it. A junction is run by one 
 
 - *Signals.* Fixed-time, one phase per pair of opposed streets: three phases at a six-way junction, two at a
   four-way one, each 18 s of green and 4 s lost. Webster's cycle,
-  $C_0 = (1.5L + 5)/(1 - Y)$ with L the lost time and Y the summed flow ratios [@webster1958], is available, and the
-  measured wait at low flow matches Webster's uniform delay to 4% (7.9 s against 7.7 s with two phases, 16.7 s against 17.5 s with three); the runs below use the fixed times.
+  $C_0 = (1.5L + 5)/(1 - Y)$ with L the lost time and Y the summed flow ratios [@webster1958], is available but
+  unused; at low flow the measured wait matches its uniform delay to 4% (7.9 s against 7.7 s with two phases, 16.7 s against 17.5 s with three).
 - *Reservations.* Each car books the cubes its path sweeps, for the times it will be in them, and waits if refused
   [@dresner2008].
 - *Roundabouts.* A car entering takes a gap: a window of $t_c$ = 5.2 s clear all round it. On a single-lane
@@ -177,24 +168,19 @@ and the car sweeps a set of half-metre cubes along it. A junction is run by one 
   $t_c$ = 4.4 s and $t_f$ = 2.7 s, and its entry capacity matches Cowan's M3 model
   [@siegloch1973; @cowan1975].
 
-**Crossing.** How a granted car crosses is one rule for the whole network. In the grid engine's, it crosses at a
-steady speed of at least 3 m/s and is let go once the last car on its exit lane is 8.5 m into it (a car length, the
-standing gap s₀ and 2 m). In the
-other, the crossing is planned: the car's own run from where it stands, by IDM behind the car ahead of it on the way
-out (held at its present speed), until its tail is out of the junction; a car that could not clear within
-20 s is not let in. Its reservations and gaps are timed by that plan, and it then drives by IDM, and short of
-any cube that a car booked there before it has not yet left, so a car held up keeps its cubes and one ahead of time
-waits its turn. A car whose plan cannot clear is held at its line; a held car is waiting, not coming, so at a
-give-way the cars behind it do not count against an entering car's gap (the space itself is kept by the cubes); and
-where cars each wait on the lane the next is bound for, round to the car itself (a full small roundabout), the queue
-ahead is planned pulling away, as drivers on a full ring move together. Without those two, ring cities locked within
-minutes from their exits back.
-Roundabout networks need the second rule (a car taking a gap from a standstill must not crawl). Every design in
-sections 5 to 7 uses it, so lights and rings are compared like for like, and each table's caption says what the steady
-crossing changes; section 8 measures that difference on its own.
+**Crossing.** How a granted car crosses is one rule for the whole network. Under the *steady* rule (the grid
+engine's) it crosses at no less than 3 m/s and is let go once the last car on its exit lane is 8.5 m into it (a car
+length, the standing gap s₀ and 2 m). Under the *pull-away* rule the crossing is planned: the car's own run from where
+it stands, by IDM behind the car ahead on its way out, until its tail is out of the junction; a car that could not
+clear within 20 s is not let in. Its bookings and gaps are timed by that plan, and it drives by IDM short of
+any cube an earlier car has not yet left. A car whose plan cannot clear waits at its line, and counts at a give-way as
+waiting, not coming; on a full small roundabout, where each car waits on the next, the queue is planned pulling away
+together. Roundabouts need the pull-away rule (a car taking a gap from a standstill must not crawl), so every design in
+sections 5 to 7 uses it, and each table's caption says what the steady rule changes; section 8 measures the difference
+on its own.
 
 **Routes, parking and trips.** Routes are shortest by distance with the fewest turns and no U-turns, from one table
-per destination over states (junction, way arrived). Cars park in the sheath. Trips come from land: centres of jobs
+per destination over states (junction, way arrived); cars park in the sheath. Trips come from land: centres of jobs
 and homes are sampled, with noise that is a fixed function of position so every design stands on the same land, and
 trips go from homes to jobs by a gravity model. A block of 60 m holds about 1,200 people, 15% of whom drive in the
 peak hour; for the four-a-side city that is the *realistic peak*, ×1 = 11,520 trips an hour.
@@ -228,11 +214,13 @@ east line crosses every north line, and axed lines of both kinds would meet at a
 axes all its east streets or all its north ones. The same holds in the planes along the third axis, and an axed line
 along it would force every crossing street in two planes to be kept, a contradiction; so the third axis is never
 axed. ∎ The selftest confirms it by brute force on a 4 × 4 × 4 torus: all 45 consistent choices are woodpiles. The
-condition that the lost streets be opposite is needed: with four streets a junction and no more, a connected 4 × 4 × 4
-torus can lose 24, 20 and 20 streets along its three axes, which is no woodpile (found by the audit, A2).
+lost streets must be opposite: with four streets a junction and no more, a connected 4 × 4 × 4 torus can lose 24, 20
+and 20 streets along its three axes, which is no woodpile.
 
-The woodpile is the stacked-log lattice of photonic crystals [@ho1994]. It keeps two thirds of the road. Table 1
-compares it with the six-way grid, and figure [3](#fig-3) draws the three variants.
+The woodpile is the stacked-log lattice of photonic crystals [@ho1994]. It keeps two thirds of the road, halves the
+wait at a light (46–52%, as Webster's delay predicts for two phases against three), and makes trips 14–25%
+faster at every size although they drive 83–95 m further, one to two blocks, a car changing direction by climbing
+or dropping a layer (table 1). Figure [3](#fig-3) draws the three variants.
 
 <figure id="fig-3" class="jfig">
 <div class="pans" style="--cols:3"><div class="pan"><img src="../figures/j-four.webp" alt="a four-way junction: two phases" width="1000" height="1000" loading="lazy" data-live="../live/?s=four&amp;embed"><span>(a) a four-way junction: two phases</span></div><div class="pan"><img src="../figures/j-woodpile.webp" alt="the woodpile: ana kept everywhere, layers alternating" width="1000" height="1000" loading="lazy" data-live="../live/?s=woodpile&amp;embed"><span>(b) the woodpile: ana kept everywhere, layers alternating</span></div><div class="pan"><img src="../figures/j-through.webp" alt="pass-through: one axis straight through, free" width="1000" height="1000" loading="lazy" data-live="../live/?s=through&amp;embed"><span>(c) pass-through: one axis straight through, free</span></div></div>
@@ -252,17 +240,15 @@ all six streets and lets one axis (here east, black) cross with no light, while 
 | 6 | 17.2 s, 265 s (499 m) | 8.4 s, 203 s (582 m) | −23% (42.3 km against 63.5) | 8.4 s, 260 s (732 m) | 8.7 s, 117 s (348 m) |
 | 9 | 16.9 s, 363 s (657 m) | 8.8 s, 271 s (745 m) | −25% (129.6 km against 194.4) | 7.5 s, 324 s (941 m) | 9.4 s, 154 s (450 m) |
 
-: **Table 1.** The six-way grid against the woodpile, signals, 3 seeds of 20 minutes each. The woodpile's wait at a
-light is about half the six-way's (46–52%), as Webster's uniform delay at low flow, r²/2c with red r and cycle
-c, predicts for two phases against three (7.7 s against 17.5 s; measured 7.6–8.8 s and
-16.5–17.2 s), and its trips are faster at every size despite driving
-83–95 m further, one to two blocks (a car changes direction by climbing or dropping a layer). The pass-through
+: **Table 1.** The six-way grid against the woodpile, signals, 3 seeds of 20 minutes each.
+Webster's uniform delay at low flow, r²/2c with red r and cycle c, gives 7.7 s for two phases and 17.5 s for
+three; measured, 7.6–8.8 s and 16.5–17.2 s. The pass-through
 variant keeps every street and sends one axis straight through each junction; its trips run 42–46% further.
 The last column is our world's grid, the same size a side, with the same streets and lights (two phases).
 
 ### 4.2 Roundabouts through six mouths {#sec-4-2}
 
-A roundabout on a six-way junction is tractable. The six mouths sit at R(±e₁, ±e₂, ±e₃). Seen down the (1, 1, 1)
+The six mouths of a six-way junction sit at R(±e₁, ±e₂, ±e₃). Seen down the (1, 1, 1)
 diagonal they lie on a hexagon, alternately R/√3 above and below the plane across it, and one closed curve passes
 through all six in order:
 
@@ -273,7 +259,7 @@ $$
 with (u, v, w) an orthonormal frame whose w is the diagonal. This *crown* rises and falls three times. Every movement
 is a merge, a stretch of ring and a diverge. Away from its own mouth the ring keeps 14.1 m from any
 street's centre line. A second design, the *gap*, is a flat ring in two axes with the third street straight through
-its hole. Figure [4](#fig-4) shows both.
+its hole (figure [4](#fig-4)).
 
 <figure id="fig-4" class="jfig">
 <div class="pans" style="--cols:2"><div class="pan"><img src="../figures/j-crown.webp" alt="the crown: one ring through all six mouths" width="1000" height="1000" loading="lazy" data-live="../live/?s=crown&amp;embed"><span>(a) the crown: one ring through all six mouths</span></div><div class="pan"><img src="../figures/j-gap.webp" alt="the gap: a flat ring, the third street through its hole" width="1000" height="1000" loading="lazy" data-live="../live/?s=gap&amp;embed"><span>(b) the gap: a flat ring, the third street through its hole</span></div></div>
@@ -313,8 +299,8 @@ Over 120 sampled cities, the fast model ranks the gap rings first at a realistic
 | gap rings | 4 | steady, 138 s | locking†: 10,215 done | locking: 12,990 done |
 
 : **Table 3.** The micro simulation with trips from land, four dice a side, at half, one and one and a half times the
-realistic peak. A locking city's entry is the trips completed an hour. With the grid engine's steady crossing for the
-lit designs (section 3), their trips are slower and no verdict changes. † A borderline verdict: the delivered share within two standard errors of the test's 90% (a city completes only
+realistic peak. A locking city's entry is the trips completed an hour. Under the steady crossing the lit designs' trips
+are slower and no verdict changes. † A borderline verdict: the delivered share within two standard errors of the test's 90% (a city completes only
 a few hundred trips in the four minutes measured) and cars on the road rising under 5% a minute (gap rings, 4 centres, ×1: 89% of demand, cars on the road rising 18.5 a minute).
 
 Both ring designs lock at the realistic peak, and both designs with lights keep up. The cause is storage. The rings
@@ -332,8 +318,8 @@ stores its queue on a long street, off the junction.
 
 The test is to lengthen the streets and hold the demand (table 4). It cannot hold everything else: longer blocks
 make a bigger city, with more parking, longer trips and so a different pattern of trips, about 23% of the proposed
-trips changing between the two maps. The audit (A5) ran the 120 m ring cities at one and a half times the peak with
-the 60 m city's trips, and all four still held, so the trip pattern is not what rescues them.
+trips changing between the two maps. A control gave the 120 m ring cities the 60 m city's trips at one and a half
+times the peak, and all four still held, so the trip pattern is not what rescues them.
 
 | design | 60 m blocks, ×1 (4,860 an hour) | 60 m blocks, ×1.5 (7,290 an hour) | 120 m blocks, ×1 (4,860 an hour) | 120 m blocks, ×1.5 (7,290 an hour) |
 | --- | --- | --- | --- | --- |
@@ -350,14 +336,14 @@ the 60 m city's trips, and all four still held, so the trip pattern is not what 
 rings). † A borderline verdict, as in table 3 (crown roundabouts, 60 m blocks, ×1, 4 centres: 85% of demand, cars on the road rising 7.3 a minute; crown roundabouts, 60 m blocks, ×1.5, 4 centres: 82% of demand, cars on the road rising 21.5 a minute; gap rings, 60 m blocks, ×1.5, 4 centres: 84% of demand, cars on the road rising 16.3 a minute).
 
 With the same demand and the same junctions, longer streets turn the rings from the designs that lock into the
-fastest: with 60 m blocks both ring designs just hold the peak with one centre, slower than either lit design, and
-lock at one and a half times it (with four centres the crown fails at the peak too, a borderline call); with 120 m
+fastest. With 60 m blocks both ring designs just hold the peak with one centre, slower than either lit design, and
+lock at one and a half times it (with four centres the crown fails at the peak too, a borderline call). With 120 m
 blocks both are steady at both loads, one centre or four, and about a third quicker than lights (33%). A static assignment can be trusted only where queues are short against the streets that hold them; it lets a
 link carry flow up to its capacity and never lets a queue block the junction behind [@daganzo2007].
 
 ## 6 · Patterns on one road budget {#sec-6}
 
-A city need not be a grid. We build three other patterns as networks of straight streets between junction centres
+A city need not be a grid: we build three other patterns as networks of straight streets between junction centres
 (each is in [DICE](https://ana.mino.mobi/dice/)'s pattern row):
 
 - **Kelvin's foam.** The edges of the truncated octahedra that tile space as the body-centred cubic lattice's
@@ -405,7 +391,8 @@ at irregular angles. (d) The diamond junction with a ring through its mouths in 
 
 : **Table 5.** The grid and three patterns on one road budget (a target of 21.6 km; each pattern's achieved
 length is in the text), one centre of jobs, with lights and with rings, every
-design crossing by the same rule (section 3). † A borderline verdict, as in table 3 (diamond, ×1: 84% of demand, cars on the road rising 29.0 a minute; diamond, ×0.5: 89% of demand, cars on the road rising 7.8 a minute; Voronoi, random, ×0.5: 82% of demand, cars on the road rising 2.0 a minute).
+design crossing by the pull-away rule. Under the steady rule for the lit designs six verdicts change (diamond, 1 centre, ×1; Kelvin foam, 4 centres, ×1; diamond, 1 centre, ×0.5; Voronoi, random, 4 centres, ×0.5; Voronoi, random, 1 centre, ×0.5; Voronoi, relaxed, 1 centre, ×0.5). † A borderline
+verdict, as in table 3 (diamond, ×1: 84% of demand, cars on the road rising 29.0 a minute; diamond, ×0.5: 89% of demand, cars on the road rising 7.8 a minute; Voronoi, random, ×0.5: 82% of demand, cars on the road rising 2.0 a minute).
 
 A four-way junction has fewer streets than a six-way one, so spending the same road needs more junctions and shorter
 streets (14–20 m in Kelvin's foam and the Voronoi cities, 23 m in the diamond lattice, against the
@@ -418,9 +405,9 @@ but the diamond lattice: a ring's mouths stand back from the junction, shortenin
 53–59% of the lit trip, wherever both hold it. The fast model ranks the Voronoi cities first, the very designs
 the simulation shows locking; junctions everywhere make routes short, and it does not see where the queues stand.
 
-The crossing rule matters here more than anywhere else in the paper. With the grid engine's steady crossing for the
-lit designs, six verdicts change (diamond, 1 centre, ×1; Kelvin foam, 4 centres, ×1; diamond, 1 centre, ×0.5; Voronoi, random, 4 centres, ×0.5; Voronoi, random, 1 centre, ×0.5; Voronoi, relaxed, 1 centre, ×0.5). The lit diamond with one centre then holds the peak, and
-Kelvin's foam with four locks; under either rule the Voronoi cities lock at the peak.
+The crossing rule matters here more than anywhere else in the paper. Under the steady rule for the lit designs the
+verdicts listed under table 5 change: the lit diamond with one centre then holds the peak, and Kelvin's foam with four
+locks; under either rule the Voronoi cities lock at the peak.
 
 ## 7 · A highway one slice up {#sec-7}
 
@@ -428,14 +415,13 @@ A four-dimensional city has a direction the ground does not use: up. A highway l
 tubes along the three axes at 25 m/s, each family on a square lattice of a given spacing and offset from
 the others by half a spacing, so that no two lines meet. In a three-dimensional layer straight lines pass each other,
 and the highway needs no junctions. Every 100 m along a line, a ramp comes down to the nearest street, which is split
-there by a T.
+there by a T. Routes cost time, not distance, or no car would take the faster road.
 
 The ramp is where the fourth dimension shows. Up is square to the street's whole cross-section, so a ramp arriving
 along it reaches any lane without crossing another. A movement at a ramp junction books only the lane it leaves and
-the lane it joins, and cars meet only where two merge into one lane. Built first as an ordinary T, where ramp cars
-crossed lanes, the ramps held 194 stopped cars against 108 everywhere else; as merge-only
-ramps they hold a tenth to a third of the stopped cars. Routes then cost time, not distance, or no car would take the
-faster road. Table 6 takes the highway and its ramps out of the same 21.6 km.
+the lane it joins, and cars meet only where two merge into one lane. Ramps built as ordinary Ts, where ramp cars cross
+lanes, held 194 stopped cars against 108 everywhere else; merge-only ramps hold a
+tenth to a third of the stopped cars. Table 6 takes the highway and its ramps out of the same 21.6 km.
 
 <figure id="fig-6" class="jfig">
 <div class="pans" style="--cols:1;max-width:55%;margin:0 auto"><div class="pan"><img src="../figures/j-ramp.webp" alt="a ramp foot: the street split by a T, the ramp rising along up" width="1000" height="1000" loading="lazy" data-live="../live/?s=ramp&amp;embed"><span>(a) a ramp foot: the street split by a T, the ramp rising along up</span></div></div>
@@ -456,9 +442,8 @@ lane's path.
 | diamond, rings | locking: 6,825 / steady 127 s | locking: 9,750 / steady 117 s | locking: 9,495 / locking: 10,185 |
 | Voronoi random, rings | locking: 5,325 / locking: 4,665 | locking: 6,885 / locking: 8,235 | locking: 8,205 / locking: 3,885 |
 
-: **Table 6.** The realistic peak with a highway layer paid for from the ground's road; one centre / four centres. With
-the grid engine's steady crossing for lights, one verdict changes (diamond, lights, no highway, 1 centre): the lit diamond with one centre then holds the peak
-without a highway.
+: **Table 6.** The realistic peak with a highway layer paid for from the ground's road; one centre / four centres.
+Under the steady rule for lights one verdict changes (diamond, lights, no highway, 1 centre): the lit diamond with one centre holds the peak without a highway.
 
 On the same road, a highway raises the trips every ring city completes at the peak with one centre, by 29%–54%,
 though none quite holds it: the diamond lattice with rings and a sparse highway completes 9,750 of
@@ -560,12 +545,11 @@ coefficient is the across-design effect, a case of Simpson's paradox, and should
 A grown city cannot re-plan its streets [@strano2012]; it fixes the junctions that fail. We run each city at 1.15
 times its current capacity, count the cars queued into each junction, and retrofit the worst until 2, then 8, then 24
 are done, measuring capacity again after each round (bisection between 1/1.8 and 1.8 times the last value, four steps).
-A retrofit is a bridge or a roundabout in place of the lights. The control retrofits the same number of junctions
-drawn at random. Each city is run twice, 4 seeds each: once with the planned crossing of section
-[3](#sec-3) at every junction (cars pull away from where they stand: the *pull-away rule*), and once with the steady
-crossing, under which placing any roundabout switches the pull-away rule on for the whole network (rings need it). Targeted against random is the comparison made for added road capacity in real
-cities [@wang2014], where capacity added to targeted road clusters beat the same amount
-added to random clusters.
+A retrofit is a bridge or a roundabout in place of the lights; the control retrofits as many junctions drawn at
+random. Each city is run twice, 4 seeds each: under the pull-away rule at every junction, and under the
+steady rule, where placing any roundabout switches the pull-away rule on network-wide (rings need it). Targeted against
+random is the comparison made for added road capacity in real cities [@wang2014], where capacity added to targeted
+road clusters beat the same amount added at random.
 
 | design, retrofit | crossing | none | worst 2 / random 2 | worst 8 / random 8 | worst 24 / random 24 |
 | --- | --- | --- | --- | --- | --- |
@@ -607,6 +591,53 @@ and ×0.95). An independent audit tested both arms at common loads (×0.8, ×0.9
 seeds) and found the sign changing with the load. Settling it needs paired sites at common loads over repeated demand
 histories, reported as the fraction sustained against load.
 
+### 8.3 A plan grown from demand {#sec-8-3}
+
+Can a plan that is not a lattice beat the grid on its own road? We grow one by the rule the slime mould *Physarum
+polycephalum* follows when it builds a network between food sources [@tero2007], the rule that grew a copy of the
+Tokyo rail network [@tero2010]. Every candidate street is a tube of conductance D per metre. A flow Q runs through the
+tubes from the land's homes to its jobs by Kirchhoff's laws, and each tube relaxes toward the flux it carries,
+$\dot D = |Q|^\mu - D$ with μ = 1, so tubes that carry little wither. The candidates are a cubic lattice of streets
+36 m or 48 m apart, or 72 m apart with the diagonals of every face (two crossing diagonals are never both kept), and
+the demand is each seed's own land. The strongest tubes are kept until the plan's streets add up to the cube's road
+(21.53–21.60 km), and the plan is laid out with tubes and two-phase lights like any pattern of section [6](#sec-6)
+(figure [9](#fig-9)). The capacity test is section 8.1's, on the same eight land seeds.
+
+<figure id="fig-9" class="jfig">
+<div class="pans" style="--cols:3"><div class="pan"><img src="../figures/j-cube-city.webp" alt="the cubic grid, four dice a side" width="1000" height="1000" loading="lazy" data-live="../live/?s=cube-city&amp;embed"><span>(a) the cubic grid, four dice a side</span></div><div class="pan"><img src="../figures/j-phys-48.webp" alt="grown by Physarum on a 48 m lattice" width="1000" height="1000" loading="lazy" data-live="../live/?s=phys-48&amp;embed"><span>(b) grown by Physarum on a 48 m lattice</span></div><div class="pan"><img src="../figures/j-phys-72d.webp" alt="grown on a 72 m lattice with face diagonals" width="1000" height="1000" loading="lazy" data-live="../live/?s=phys-72d&amp;embed"><span>(c) grown on a 72 m lattice with face diagonals</span></div></div>
+<figcaption>
+
+**Figure 9.** Plans on one road, streets as centre lines, land seed 1. (a) The cubic grid, four dice a side.
+(b) A plan grown by *Physarum* on a 48 m lattice: its streets crowd toward the land's three centres of jobs. (c) Grown on a 72 m
+lattice with the face diagonals offered (grey): fewer junctions, the largest joining 12 streets.
+
+<span class="tap">Tap a panel to turn it.</span></figcaption>
+</figure>
+
+| design | capacity, median (range over 8 seeds) | m per junction | junctions a trip | detour |
+| --- | --- | --- | --- | --- |
+| cube | ×2.65 (2.11–3.33) | 72 m | 3.9 | 1.49 |
+| grown, 48 m lattice | ×1.76 (1.18–1.94) | 51 m | 5.1 | 1.52 |
+| flat, 8 × 8 | ×1.18 (0.96–1.18) | 72 m | 5.0 | 1.28 |
+| grown, 72 m lattice + diagonals | ×1.12 (0.71–1.76) | 84 m | 2.8 | 1.33 |
+| grown, 36 m lattice | ×1.06 (0.71–1.44) | 41 m | 6.2 | 1.52 |
+| diamond | ×0.83 (0.32–1.18) | 37 m | 6.7 | 1.48 |
+| Kelvin | ×0.61 (≤ 0.11–0.96) | 38 m | 7.1 | 1.48 |
+
+: **Table 9.** Every unbridged design by capacity: the cube, the flat city (on its own, shorter road) and the two
+patterns of table 7, and the three grown plans on the cube's road, 8 seeds each and the same search.
+
+The best grown plan comes second: grown on the 48 m lattice, it carries ×1.76, more than the flat city and both
+patterns, and the cube still carries 1.5 times as much. Among the plain lattices, spacing sets the order
+again: grown on 36 m, routes meet a junction every 41 m and the plan carries ×1.06; on 48 m,
+51 m and ×1.76. The diagonal plan breaks the pattern. Its routes are straighter than the cube's
+(detour 1.33 against 1.49) and cross fewer junctions (2.8 a trip against
+3.9, 84 m apart), yet it carries ×1.12. Two things could cost it, and we have not
+separated them: its largest junctions join as many as 12 streets (figure [9](#fig-9)c) on two phases, each phase mixing many
+movements, and the rule itself gathers flow onto a few trunks where capacity wants it spread. *Physarum* builds for
+the cost of transport. The capacity test rewards queue room behind every conflict, spread evenly, with every turn
+served everywhere, and on this road the cubic grid is close to that already.
+
 ## 9 · Discussion {#sec-9}
 
 **What the fourth dimension changes.** Three things in this paper exist only on a three-dimensional ground: lanes that
@@ -631,6 +662,12 @@ fixing its worst junctions. The largest change we saw in the diamond acts at eve
 away; it is operations rather than construction, and it did nothing for the cube. Whether roundabouts add anything on
 top of it, our searches do not resolve (section [8.2](#sec-8-2)).
 
+**Beating the grid.** A plan grown from the city's own demand, by a rule that reproduces a real rail network, comes
+second to the grid and well behind it (section [8.3](#sec-8-3)). Every design we have tried that beats the cube on a
+route measure, closer to straight or with fewer junctions to cross, loses to it on capacity. Organising a city better
+than in blocks will be hard: what wins is not the shortest route but queue room spread evenly behind every conflict,
+which the cube's uniform junctions give.
+
 **Limits.** The capacity test is a threshold, and a city that degrades slowly sits on it: over eight seeds the
 diamond lattice's capacity ranges from ×0.32 to ×1.18, and three of the eight cube seeds passed a load in one search and
 failed a lower one in another (seed 1: ×2.26 passed, ×2.18 failed), so we report medians and ranges, and differences inside
@@ -648,7 +685,7 @@ different axes that can cross without meeting. Its grid cut to four-way junction
 than the six-way grid at every size. On one road budget, what decides which designs hold a realistic peak is the queue
 room between junctions, which three-dimensional patterns and roundabouts spend first; a static assignment, blind to it,
 misranks them. Capacity follows the spacing between junctions across designs but cannot be bought by bridging
-junctions in number or by retrofitting the worst of them. A highway one slice up, whose ramps only merge, raises it, though
+junctions in number or by retrofitting the worst of them, and a plan grown from demand comes second to it. A highway one slice up, whose ramps only merge, raises it, though
 with one centre not to the peak. Next: capacity as a
 throughput curve, grown cities with many histories, a static model that knows storage, and a larger city.
 
@@ -656,12 +693,10 @@ throughput curve, grown cities with many histories, a static model that knows st
 
 Before trusting the engine on cities nobody has built, we held it to a published result in the one setting where
 the theory is exact: Daganzo and Geroliminis's macroscopic fundamental diagram of a street with fixed-time signals
-[@daganzo2008]. The test was registered before it was run (`PREREG-MFD.md`, with its criteria), and its first run
-failed for two reasons found in the engine. A car let through a junction once the last car on its exit lane was a few
-metres in could be set down closer behind that car than the standing gap, so queues discharged in a crush; and lane
-choice sent through traffic to one lane, the busier lane of a pair holding 82% of its cars. Both were fixed, by
-the planned crossing and MOBIL's incentive of section [3](#sec-3), and every run in this paper was made again on the
-fixed engine. This appendix is the registered test on that engine.
+[@daganzo2008]. The test was registered before it was run (`PREREG-MFD.md`). Its first run exposed two faults in the
+engine: a car let into a junction could be set down closer than the standing gap behind the car ahead, so queues
+discharged in a crush, and lane choice crowded through traffic into one lane (82% of a pair's cars). Both were fixed
+(the pull-away rule and MOBIL's incentive, section [3](#sec-3)), and every run in this paper was made again.
 
 **The test.** One street of the cube city, bent into a regular 48-gon so that it closes, junctions 72 m apart,
 with one lane, cars going round one way and never parking. Every junction has the city's two-phase lights, all
@@ -711,23 +746,20 @@ carries at most 0.1575 cars/s against the theory's 0.1591 (−1.0%; the criterio
 shape fails: the root-mean-square misfit over the 13 densities where the theory carries at least a fifth of its
 capacity is 45.6% (the criterion was 15%). Not one car in the 34 runs was set down closer than $s_0$.
 
-**A correction.** An earlier version of this appendix reported the capacity 18% short of the theory, a
-failure, and explained it by the theory's instant acceleration. Those runs had no warm-up: the tool's workers misread
-their durations, and every run was measured from the start, cars still evenly placed. That inflated the one-light
-calibration most of all, because the 47 unlit junctions of that ring pass more than the one light does while the queue
-forms, so the effective green came out 18.0 s instead of 14.5 s. The independent audit found it; every
-number here is from the rerun with the registered ten minutes of settling, and the earlier explanations do not survive
-it (`PREREG-MFD.md`, addendum 4).
+**A correction.** An earlier version reported the capacity 18% short of the theory and blamed the
+theory's instant acceleration. Its runs had skipped the registered ten minutes of settling (the tool's workers misread
+their durations), which inflated the one-light calibration most, since that ring's 47 unlit junctions pass more than
+its light while the queue forms: G came out 18.0 s instead of 14.5 s. The independent audit found it;
+every number here is from the rerun, and the earlier explanations do not survive it (`PREREG-MFD.md`, addendum 4).
 
-**Where it departs.** On the free side the ring carries −1.0% to −16% less than the theory. Acceleration does not
-explain it: with every light turning green together and $G$ = 14.5 s, a theory car leaving a light passes
-3 lights a cycle (4.91 m/s). An IDM car from a standstill reaches the next lights at
-10.2, 15.6, 20.8 s: only 2 inside $G$, but the lights stay green for the full 18 s (G is the
-effective green, shortened by the queue's start), and in that it passes 3, as the theory's car does.
-The ring's sparsest run, k = 0.005, averages 4.86 m/s (−1.0% from the theory's). On the congested side the ring runs above the theory, and above the kinematic-wave diagram with
-IDM's own equilibrium curve in place of the triangle too, by +20% to +48% from k = 0.08 to 0.12 (RMS 28.1% over
-the sweep). The cause of these residuals is open. The engine meets the theory at its capacity and its unlit control
-meets IDM; the lit diagram's shape away from capacity it does not reproduce, and we do not yet know why.
+**Where it departs.** On the free side the ring falls below the theory (−1.0% to −16%). Acceleration does not explain
+it: a theory car leaving a light passes 3 lights a cycle (4.91 m/s), and an IDM car from a
+standstill, reaching the next lights at 10.2, 15.6, 20.8 s, passes 3 within the lights'
+18 s of green (2 within the effective green G alone); the ring's sparsest run averages
+4.86 m/s (−1.0% from the theory's). On the congested side the ring runs above the theory, and
+above the kinematic-wave diagram with IDM's own equilibrium curve in place of the triangle too, by +20% to +48% from
+k = 0.08 to 0.12 (RMS 28.1% over the sweep). The engine meets the theory at its capacity and its unlit control
+meets IDM; the lit diagram's shape away from capacity it does not reproduce, and the cause is open.
 
 ## Widgets {#widgets}
 
@@ -745,13 +777,13 @@ Every model here runs in a browser at [ana.mino.mobi](https://ana.mino.mobi):
 ## Data and code {#data}
 
 The simulation is `ana/dice/js/` (`net.js` the engine, `patterns.js` the patterns and bridges, `rings.js` the
-roundabouts, `layers.js` the highway, `assign.js` the fast model), checked by `ana/dice/test/dice.selftest.mjs`
+roundabouts, `layers.js` the highway, `physarum.js` the grown plans, `assign.js` the fast model), checked by `ana/dice/test/dice.selftest.mjs`
 (16 checks, including that the general engine reproduces the grid engine to the last digit). Every table is made from
 a raw run in `ana/papers/p1/data/runs/`: each file holds the tool, its arguments and settings, the commit it ran at and
 whether the tree was clean, and every record its table is computed from, with the table as the tool printed it beside
 it. `rerun.mjs` makes any of them again. `provenance.json` lists every data file with its SHA-256. `build.mjs` fills
 this paper's numbers from the data, and `test/paper.selftest.mjs` holds each claim the text makes about a result to
-that result (58 checks), so a claim that stops holding fails a test before it reaches a reader. Appendix [A](#app-a)'s ring is `data/runs/mfdring.json`
+that result (63 checks), so a claim that stops holding fails a test before it reaches a reader. Appendix [A](#app-a)'s ring is `data/runs/mfdring.json`
 (`ana/dice/tools/mfdring.mjs`); its theory is `data/mfd-theory.json`, which `mfdtheory.mjs` computes from that run with
 `ana/dice/js/mfd.js` (checked against the paper's Table 1 by `ana/dice/test/mfd.selftest.mjs`).
 
@@ -759,7 +791,7 @@ that result (58 checks), so a claim that stops holding fails a test before it re
 
 Claude (Anthropic) wrote the code, ran the experiments, analysed them and drafted the text. minor mobius (pseudonym)
 directed the work, posed its questions (the roundabouts, the patterns, the layers, bridges and the mean free path,
-path dependence) and judged the results.
+path dependence, a plan grown by *Physarum*) and judged the results.
 
 ## References
 

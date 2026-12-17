@@ -714,26 +714,34 @@ land, `sampleLand`), and each tube's conductance relaxes toward the mean of |Q|^
 the plan's road, counted exactly as `patternNetwork`'s `skRoad`, reaches the cube's 21.6 km. `patternNetwork` lays it
 as any pattern; Physarum plans are never bridged.
 
-Probe: ACCEL=1, lights, 6 bisection steps between ×0.25 and ×8 (±3%), 10-minute tests, land seeds 1 and 2 only
-(`STEPS=6 LO=0.25 HI=8 ACCEL=1 FRACTIONS=0 DESIGNS=… node tools/capacity.mjs 4 10 4 2`, 73 min on 4 cores). Two
-seeds is a probe, not a result: the 36 m plans swing ×0.7 to ×1.5 between them.
+**The registered run** is paper 1's §8.3 and table 9 (`node ana/papers/p1/rerun.mjs physarum`: the capacity table's
+search, ×0.1 to ×2.5 in 5 steps, 10-minute tests, ACCEL=1, 8 land seeds, μ = 1; 58 min on 4 cores):
 
-| design | capacity (seeds 1, 2) | m per conflict | conflicts a trip | detour | junctions | streets a junction |
-|---|---|---|---|---|---|---|
-| cube | **×2.12, ×2.64** | 72 | 4.0 | 1.50 | 125 | 3–6 |
-| physarum μ = 1, 48 m | ×1.62, ×1.62 | 52 | 5.1 | 1.51 | 182–190 | 2–6 |
-| physarum μ = 1.5, 36 m | ×1.24, ×1.45 | 41 | 6.3 | 1.54 | 218–227 | 2–6 |
-| physarum μ = 0.8, 72 m + diagonals | ×1.11, ×1.45 | 86 | 2.3 | 1.32 | 75–80 | 3–15 |
-| physarum μ = 1, 72 m + diagonals | ×1.17, ×1.38 | 83 | 2.9 | 1.33 | 89–95 | 3–12 |
-| physarum μ = 1, 36 m | ×1.45, ×0.89 | 40 | 6.5 | 1.54 | 237–249 | 2–6 |
-| physarum μ = 0.8, 36 m | ×1.53, ×0.72 | 38 | 6.3 | 1.59 | 238–248 | 2–6 |
+| design | capacity, median (range over 8 seeds) | m per conflict | conflicts a trip | detour |
+|---|---|---|---|---|
+| cube (paper's `capacity-hi`) | ×2.65 (2.11–3.33) | 72 | 3.9 | 1.49 |
+| **grown, 48 m lattice** | **×1.76 (1.18–1.94)** | 51 | 5.1 | 1.52 |
+| flat 8 × 8 (its own, shorter road) | ×1.18 (0.96–1.18) | 72 | 5.0 | 1.28 |
+| grown, 72 m lattice + diagonals | ×1.12 (0.71–1.76) | 84 | 2.8 | 1.33 |
+| grown, 36 m lattice | ×1.06 (0.71–1.44) | 41 | 6.2 | 1.52 |
+| diamond | ×0.83 | 37 | 6.7 | 1.48 |
+| Kelvin | ×0.61 | 38 | 7.1 | 1.48 |
 
-The cube's two runs match `capacity-hi`'s for the same seeds (2.11, 2.74). No grown plan comes near it. Among the
-plain lattices spacing orders them, 36 m < 48 m < the cube's 72 m, as storage per conflict says. The diagonal plans
-break that story: more metres per conflict, fewer conflicts a trip and shorter routes than the cube, and half its
-capacity. Untested suspects: junctions of 7 to 15 streets on two-phase lights (each phase mixing many movements, every
-45° street end set back the full 18 m), and Physarum's own aim, which piles flow onto a few trunks where capacity wants
-it spread. Physarum minimises transport cost; capacity rewards even storage with every turn available everywhere,
-and on this budget the cube is close to that already. Next, in order: cap streets a junction (≤ 6, ≤ 4) on the 72 m
-diagonal lattice; T-junctions only at 72 m; K = 5–6, where long streets fit the budget; a saturating flux rule
-|Q|^μ/(1 + |Q|/Q₀); rings at the big junctions.
+The 48 m plan is the second-best design we have: below the cube, above everything else. Among the plain lattices
+spacing orders them (36 m < 48 m < the cube's 72 m), as storage per conflict says. The diagonal plan breaks that story:
+more metres per conflict, fewer conflicts a trip and shorter routes than the cube, and well under half its capacity.
+Untested suspects: junctions of up to 12–15 streets on two-phase lights (each phase mixing many movements, every 45°
+street end set back the full 18 m), and Physarum's own aim, which piles flow onto a few trunks where capacity wants it
+spread. Physarum minimises transport cost; capacity rewards even storage with every turn available everywhere. So:
+organising a city better than blocks will be hard.
+
+**The process.** A two-seed probe first (6 bisection steps from ×0.25 to ×8, also μ = 0.8 and 1.5 on the 36 m lattice
+and μ = 0.8 on the diagonals: μ hardly mattered on 36 m, and μ = 1.5 grows a tree whose surviving loops come from weak
+edges deep in the ranking), then the registered eight-seed run above. The probe had the 48 m plan at ×1.62 on both
+seeds and the diagonals at ×1.27; the eight seeds moved neither verdict. Structure, seeds 1 and 2
+(`node tools/physarum.mjs 4 2`): the cube 125 junctions, 4.8 streets each; 48 m, 182–190 junctions; 36 m, about 240;
+72 m with diagonals, 75–95, of 3 to 15 streets.
+
+Next, in order: cap streets a junction (≤ 6, ≤ 4) on the 72 m diagonal lattice; T-junctions only at 72 m; K = 5–6,
+where long streets fit the budget; a saturating flux rule |Q|^μ/(1 + |Q|/Q₀); rings at the big junctions; a widget
+that grows the plan live.

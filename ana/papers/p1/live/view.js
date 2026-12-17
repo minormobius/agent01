@@ -2,7 +2,7 @@
 // ?s=<id> picks the scene; &embed hides the picker (the paper's tap-to-wake window); &still draws one fixed pose with
 // no spin (the paper's pictures are taken this way, by ../figures/shoot.cjs) and sets window.READY.
 const Q = new URLSearchParams(location.search), STILL = Q.has('still'), EMBED = Q.has('embed');
-const IDS = ['six-plan', 'six-phase', 'four', 'woodpile', 'through', 'crown', 'gap', 'kelvin', 'diamond', 'voronoi', 'diamond-rings', 'ramp', 'cube-lit', 'cube-bridged'];
+const IDS = ['six-plan', 'six-phase', 'four', 'woodpile', 'through', 'crown', 'gap', 'kelvin', 'diamond', 'voronoi', 'diamond-rings', 'ramp', 'cube-lit', 'cube-bridged', 'cube-city', 'phys-48', 'phys-72d'];
 const AXES = [['east', '#d0652b'], ['north', '#7c4dbd'], ['ana', '#16928d']];
 // up (the fourth direction, off the ground) is drawn slanted, along this direction of the 3D view
 const UP = [-0.70, -0.45, 0.55].map((v, _, a) => v / Math.hypot(...a));

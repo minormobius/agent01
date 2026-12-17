@@ -1,0 +1,1350 @@
+{
+ "tool": "capacity.mjs",
+ "argv": [
+  "4",
+  "10",
+  "4",
+  "8"
+ ],
+ "env": {
+  "ACCEL": "1",
+  "DESIGNS": "physarum@1@48|physarum@1|physarum@1@72d",
+  "FRACTIONS": "0",
+  "LO": "0.1"
+ },
+ "K": 4,
+ "MINS": 10,
+ "steps": 5,
+ "lo": 0.1,
+ "hi": 2.5,
+ "peak": 11520,
+ "physDemand": "land",
+ "physMu": null,
+ "commit": "2a51c842cb3e811659e16733679b3e6763706bd9",
+ "dirty": false,
+ "node": "v22.23.5",
+ "started": "2026-12-17T04:01:30.051Z",
+ "finished": "2026-12-17T04:59:46.640Z",
+ "results": [
+  {
+   "d": "physarum@1@48",
+   "f": 0,
+   "mode": "random",
+   "seed": 2,
+   "dim": 3,
+   "Kd": 4,
+   "peak": 11520,
+   "redraws": 0,
+   "capacity": 1.7580868284741775,
+   "lo": 1.671850762441055,
+   "hi": 1.8487710541468665,
+   "tests": [
+    [
+     0.5,
+     true
+    ],
+    [
+     1.118033988749895,
+     true
+    ],
+    [
+     1.671850762441055,
+     true
+    ],
+    [
+     2.044413584894856,
+     false
+    ],
+    [
+     1.8487710541468665,
+     false
+    ]
+   ],
+   "perConflict": 51.43129467831612,
+   "route": 325.38693467336685,
+   "detour": 1.5304851577704093,
+   "conflicts": 5.326633165829146,
+   "bridged": 0,
+   "sites": 0,
+   "road": 21600,
+   "lanes": 2,
+   "junctions": 190,
+   "phys": {
+    "mu": 1,
+    "spacing": 48,
+    "diag": false,
+    "iters": 300,
+    "change": 0.003581945548047959,
+    "kept": 505,
+    "candidates": 882,
+    "uniform": false
+   },
+   "seconds": 661.719
+  },
+  {
+   "d": "physarum@1@48",
+   "f": 0,
+   "mode": "random",
+   "seed": 4,
+   "dim": 3,
+   "Kd": 4,
+   "peak": 11520,
+   "redraws": 0,
+   "capacity": 1.9441328808644325,
+   "lo": 1.8487710541468665,
+   "hi": 2.044413584894856,
+   "tests": [
+    [
+     0.5,
+     true
+    ],
+    [
+     1.118033988749895,
+     true
+    ],
+    [
+     1.671850762441055,
+     true
+    ],
+    [
+     2.044413584894856,
+     false
+    ],
+    [
+     1.8487710541468665,
+     true
+    ]
+   ],
+   "perConflict": 51.231920199501246,
+   "route": 308.16,
+   "detour": 1.5247083120091645,
+   "conflicts": 5.015,
+   "bridged": 0,
+   "sites": 0,
+   "road": 21600,
+   "lanes": 2,
+   "junctions": 183,
+   "phys": {
+    "mu": 1,
+    "spacing": 48,
+    "diag": false,
+    "iters": 300,
+    "change": 0.00498769278836584,
+    "kept": 522,
+    "candidates": 882,
+    "uniform": false
+   },
+   "seconds": 676.567
+  },
+  {
+   "d": "physarum@1@48",
+   "f": 0,
+   "mode": "random",
+   "seed": 1,
+   "dim": 3,
+   "Kd": 4,
+   "peak": 11520,
+   "redraws": 0,
+   "capacity": 1.7580868284741775,
+   "lo": 1.671850762441055,
+   "hi": 1.8487710541468665,
+   "tests": [
+    [
+     0.5,
+     true
+    ],
+    [
+     1.118033988749895,
+     true
+    ],
+    [
+     1.671850762441055,
+     true
+    ],
+    [
+     2.044413584894856,
+     false
+    ],
+    [
+     1.8487710541468665,
+     false
+    ]
+   ],
+   "perConflict": 51.99656652360515,
+   "route": 302.88,
+   "detour": 1.4967664364141626,
+   "conflicts": 4.825,
+   "bridged": 0,
+   "sites": 0,
+   "road": 21600,
+   "lanes": 2,
+   "junctions": 182,
+   "phys": {
+    "mu": 1,
+    "spacing": 48,
+    "diag": false,
+    "iters": 300,
+    "change": 0.0043616612323906,
+    "kept": 492,
+    "candidates": 882,
+    "uniform": false
+   },
+   "seconds": 677.364
+  },
+  {
+   "d": "physarum@1@48",
+   "f": 0,
+   "mode": "random",
+   "seed": 3,
+   "dim": 3,
+   "Kd": 4,
+   "peak": 11520,
+   "redraws": 0,
+   "capacity": 1.9441328808644325,
+   "lo": 1.8487710541468665,
+   "hi": 2.044413584894856,
+   "tests": [
+    [
+     0.5,
+     true
+    ],
+    [
+     1.118033988749895,
+     true
+    ],
+    [
+     1.671850762441055,
+     true
+    ],
+    [
+     2.044413584894856,
+     false
+    ],
+    [
+     1.8487710541468665,
+     true
+    ]
+   ],
+   "perConflict": 50.95132365499573,
+   "route": 298.32,
+   "detour": 1.5248785808805319,
+   "conflicts": 4.855,
+   "bridged": 0,
+   "sites": 0,
+   "road": 21600,
+   "lanes": 2,
+   "junctions": 180,
+   "phys": {
+    "mu": 1,
+    "spacing": 48,
+    "diag": false,
+    "iters": 300,
+    "change": 0.0032320556514561817,
+    "kept": 500,
+    "candidates": 882,
+    "uniform": false
+   },
+   "seconds": 702.274
+  },
+  {
+   "d": "physarum@1@48",
+   "f": 0,
+   "mode": "random",
+   "seed": 6,
+   "dim": 3,
+   "Kd": 4,
+   "peak": 11520,
+   "redraws": 0,
+   "capacity": 1.175703521848852,
+   "lo": 1.118033988749895,
+   "hi": 1.2363477185817568,
+   "tests": [
+    [
+     0.5,
+     true
+    ],
+    [
+     1.118033988749895,
+     true
+    ],
+    [
+     1.671850762441055,
+     false
+    ],
+    [
+     1.3671817642605264,
+     false
+    ],
+    [
+     1.2363477185817568,
+     false
+    ]
+   ],
+   "perConflict": 52.09515996718622,
+   "route": 322.3553299492386,
+   "detour": 1.5181582386203838,
+   "conflicts": 5.187817258883249,
+   "bridged": 0,
+   "sites": 0,
+   "road": 21600,
+   "lanes": 2,
+   "junctions": 185,
+   "phys": {
+    "mu": 1,
+    "spacing": 48,
+    "diag": false,
+    "iters": 300,
+    "change": 0.004991263990139784,
+    "kept": 501,
+    "candidates": 882,
+    "uniform": false
+   },
+   "seconds": 508.075
+  },
+  {
+   "d": "physarum@1@48",
+   "f": 0,
+   "mode": "random",
+   "seed": 8,
+   "dim": 3,
+   "Kd": 4,
+   "peak": 11520,
+   "redraws": 0,
+   "capacity": 1.4377026382229285,
+   "lo": 1.3671817642605264,
+   "hi": 1.5118610633832952,
+   "tests": [
+    [
+     0.5,
+     true
+    ],
+    [
+     1.118033988749895,
+     true
+    ],
+    [
+     1.671850762441055,
+     false
+    ],
+    [
+     1.3671817642605264,
+     true
+    ],
+    [
+     1.5118610633832952,
+     false
+    ]
+   ],
+   "perConflict": 50.05326876513317,
+   "route": 311.63819095477385,
+   "detour": 1.4963736442766027,
+   "conflicts": 5.226130653266332,
+   "bridged": 0,
+   "sites": 0,
+   "road": 21600,
+   "lanes": 2,
+   "junctions": 193,
+   "phys": {
+    "mu": 1,
+    "spacing": 48,
+    "diag": false,
+    "iters": 300,
+    "change": 0.007962609128896224,
+    "kept": 484,
+    "candidates": 882,
+    "uniform": false
+   },
+   "seconds": 560.233
+  },
+  {
+   "d": "physarum@1@48",
+   "f": 0,
+   "mode": "random",
+   "seed": 7,
+   "dim": 3,
+   "Kd": 4,
+   "peak": 11520,
+   "redraws": 0,
+   "capacity": 1.5898446689920076,
+   "lo": 1.5118610633832952,
+   "hi": 1.671850762441055,
+   "tests": [
+    [
+     0.5,
+     true
+    ],
+    [
+     1.118033988749895,
+     true
+    ],
+    [
+     1.671850762441055,
+     false
+    ],
+    [
+     1.3671817642605264,
+     true
+    ],
+    [
+     1.5118610633832952,
+     true
+    ]
+   ],
+   "perConflict": 50.32012678288431,
+   "route": 320.72727272727275,
+   "detour": 1.531840099432484,
+   "conflicts": 5.373737373737374,
+   "bridged": 0,
+   "sites": 0,
+   "road": 21600,
+   "lanes": 2,
+   "junctions": 184,
+   "phys": {
+    "mu": 1,
+    "spacing": 48,
+    "diag": false,
+    "iters": 300,
+    "change": 0.004596133942227421,
+    "kept": 517,
+    "candidates": 882,
+    "uniform": false
+   },
+   "seconds": 548.465
+  },
+  {
+   "d": "physarum@1@48",
+   "f": 0,
+   "mode": "random",
+   "seed": 5,
+   "dim": 3,
+   "Kd": 4,
+   "peak": 11520,
+   "redraws": 0,
+   "capacity": 1.9441328808644325,
+   "lo": 1.8487710541468665,
+   "hi": 2.044413584894856,
+   "tests": [
+    [
+     0.5,
+     true
+    ],
+    [
+     1.118033988749895,
+     true
+    ],
+    [
+     1.671850762441055,
+     true
+    ],
+    [
+     2.044413584894856,
+     false
+    ],
+    [
+     1.8487710541468665,
+     true
+    ]
+   ],
+   "perConflict": 53.1583264971288,
+   "route": 325.6281407035176,
+   "detour": 1.5286200590267007,
+   "conflicts": 5.125628140703518,
+   "bridged": 0,
+   "sites": 0,
+   "road": 21600,
+   "lanes": 2,
+   "junctions": 181,
+   "phys": {
+    "mu": 1,
+    "spacing": 48,
+    "diag": false,
+    "iters": 300,
+    "change": 0.005047936935027603,
+    "kept": 478,
+    "candidates": 882,
+    "uniform": false
+   },
+   "seconds": 628.276
+  },
+  {
+   "d": "physarum@1",
+   "f": 0,
+   "mode": "random",
+   "seed": 2,
+   "dim": 3,
+   "Kd": 4,
+   "peak": 11520,
+   "redraws": 0,
+   "capacity": 0.9614497007506079,
+   "lo": 0.9142895499897872,
+   "hi": 1.0110424286089226,
+   "tests": [
+    [
+     0.5,
+     true
+    ],
+    [
+     1.118033988749895,
+     false
+    ],
+    [
+     0.7476743906106103,
+     true
+    ],
+    [
+     0.9142895499897872,
+     true
+    ],
+    [
+     1.0110424286089226,
+     false
+    ]
+   ],
+   "perConflict": 40.98765432098765,
+   "route": 298.8,
+   "detour": 1.5439750893384183,
+   "conflicts": 6.29,
+   "bridged": 0,
+   "sites": 0,
+   "road": 21600,
+   "lanes": 2,
+   "junctions": 237,
+   "phys": {
+    "mu": 1,
+    "spacing": 36,
+    "diag": false,
+    "iters": 300,
+    "change": 0.003248544067281099,
+    "kept": 675,
+    "candidates": 1944,
+    "uniform": false
+   },
+   "seconds": 437.304
+  },
+  {
+   "d": "physarum@1",
+   "f": 0,
+   "mode": "random",
+   "seed": 4,
+   "dim": 3,
+   "Kd": 4,
+   "peak": 11520,
+   "redraws": 0,
+   "capacity": 0.7862403317630547,
+   "lo": 0.7476743906106103,
+   "hi": 0.8267955503812676,
+   "tests": [
+    [
+     0.5,
+     true
+    ],
+    [
+     1.118033988749895,
+     false
+    ],
+    [
+     0.7476743906106103,
+     true
+    ],
+    [
+     0.9142895499897872,
+     false
+    ],
+    [
+     0.8267955503812676,
+     false
+    ]
+   ],
+   "perConflict": 39.70550393137956,
+   "route": 279.1356783919598,
+   "detour": 1.5256504046570718,
+   "conflicts": 6.030150753768845,
+   "bridged": 0,
+   "sites": 0,
+   "road": 21600,
+   "lanes": 2,
+   "junctions": 235,
+   "phys": {
+    "mu": 1,
+    "spacing": 36,
+    "diag": false,
+    "iters": 300,
+    "change": 0.004049639455526942,
+    "kept": 708,
+    "candidates": 1944,
+    "uniform": false
+   },
+   "seconds": 416.076
+  },
+  {
+   "d": "physarum@1",
+   "f": 0,
+   "mode": "random",
+   "seed": 3,
+   "dim": 3,
+   "Kd": 4,
+   "peak": 11520,
+   "redraws": 0,
+   "capacity": 1.0631932088068539,
+   "lo": 1.0110424286089226,
+   "hi": 1.118033988749895,
+   "tests": [
+    [
+     0.5,
+     true
+    ],
+    [
+     1.118033988749895,
+     false
+    ],
+    [
+     0.7476743906106103,
+     true
+    ],
+    [
+     0.9142895499897872,
+     true
+    ],
+    [
+     1.0110424286089226,
+     true
+    ]
+   ],
+   "perConflict": 39.79081272084806,
+   "route": 282.93467336683415,
+   "detour": 1.5239607827753463,
+   "conflicts": 6.110552763819095,
+   "bridged": 0,
+   "sites": 0,
+   "road": 21600,
+   "lanes": 2,
+   "junctions": 245,
+   "phys": {
+    "mu": 1,
+    "spacing": 36,
+    "diag": false,
+    "iters": 300,
+    "change": 0.006598450446549113,
+    "kept": 714,
+    "candidates": 1944,
+    "uniform": false
+   },
+   "seconds": 454.736
+  },
+  {
+   "d": "physarum@1",
+   "f": 0,
+   "mode": "random",
+   "seed": 1,
+   "dim": 3,
+   "Kd": 4,
+   "peak": 11520,
+   "redraws": 0,
+   "capacity": 1.4377026382229285,
+   "lo": 1.3671817642605264,
+   "hi": 1.5118610633832952,
+   "tests": [
+    [
+     0.5,
+     true
+    ],
+    [
+     1.118033988749895,
+     true
+    ],
+    [
+     1.671850762441055,
+     false
+    ],
+    [
+     1.3671817642605264,
+     true
+    ],
+    [
+     1.5118610633832952,
+     false
+    ]
+   ],
+   "perConflict": 38.08458035133377,
+   "route": 297.1370558375635,
+   "detour": 1.5456838628996254,
+   "conflicts": 6.802030456852792,
+   "bridged": 0,
+   "sites": 0,
+   "road": 21600,
+   "lanes": 2,
+   "junctions": 249,
+   "phys": {
+    "mu": 1,
+    "spacing": 36,
+    "diag": false,
+    "iters": 300,
+    "change": 0.00598449495818284,
+    "kept": 719,
+    "candidates": 1944,
+    "uniform": false
+   },
+   "seconds": 652.744
+  },
+  {
+   "d": "physarum@1",
+   "f": 0,
+   "mode": "random",
+   "seed": 6,
+   "dim": 3,
+   "Kd": 4,
+   "peak": 11520,
+   "redraws": 0,
+   "capacity": 1.0631932088068539,
+   "lo": 1.0110424286089226,
+   "hi": 1.118033988749895,
+   "tests": [
+    [
+     0.5,
+     true
+    ],
+    [
+     1.118033988749895,
+     false
+    ],
+    [
+     0.7476743906106103,
+     true
+    ],
+    [
+     0.9142895499897872,
+     true
+    ],
+    [
+     1.0110424286089226,
+     true
+    ]
+   ],
+   "perConflict": 44.15252918287938,
+   "route": 285.10552763819095,
+   "detour": 1.473782778487131,
+   "conflicts": 5.457286432160804,
+   "bridged": 0,
+   "sites": 0,
+   "road": 21600,
+   "lanes": 2,
+   "junctions": 228,
+   "phys": {
+    "mu": 1,
+    "spacing": 36,
+    "diag": false,
+    "iters": 300,
+    "change": 0.0038584045101229102,
+    "kept": 708,
+    "candidates": 1944,
+    "uniform": false
+   },
+   "seconds": 418.428
+  },
+  {
+   "d": "physarum@1",
+   "f": 0,
+   "mode": "random",
+   "seed": 7,
+   "dim": 3,
+   "Kd": 4,
+   "peak": 11520,
+   "redraws": 0,
+   "capacity": 0.7110001507063561,
+   "lo": 0.6761248220520332,
+   "hi": 0.7476743906106103,
+   "tests": [
+    [
+     0.5,
+     true
+    ],
+    [
+     1.118033988749895,
+     false
+    ],
+    [
+     0.7476743906106103,
+     false
+    ],
+    [
+     0.6114222724969259,
+     true
+    ],
+    [
+     0.6761248220520332,
+     true
+    ]
+   ],
+   "perConflict": 42.489614243323444,
+   "route": 286.38,
+   "detour": 1.511662596778685,
+   "conflicts": 5.74,
+   "bridged": 0,
+   "sites": 0,
+   "road": 21600,
+   "lanes": 2,
+   "junctions": 233,
+   "phys": {
+    "mu": 1,
+    "spacing": 36,
+    "diag": false,
+    "iters": 300,
+    "change": 0.007078129533943778,
+    "kept": 725,
+    "candidates": 1944,
+    "uniform": false
+   },
+   "seconds": 364.891
+  },
+  {
+   "d": "physarum@1",
+   "f": 0,
+   "mode": "random",
+   "seed": 8,
+   "dim": 3,
+   "Kd": 4,
+   "peak": 11520,
+   "redraws": 0,
+   "capacity": 1.0631932088068539,
+   "lo": 1.0110424286089226,
+   "hi": 1.118033988749895,
+   "tests": [
+    [
+     0.5,
+     true
+    ],
+    [
+     1.118033988749895,
+     false
+    ],
+    [
+     0.7476743906106103,
+     true
+    ],
+    [
+     0.9142895499897872,
+     true
+    ],
+    [
+     1.0110424286089226,
+     true
+    ]
+   ],
+   "perConflict": 41.28463128876637,
+   "route": 301.0251256281407,
+   "detour": 1.5375533691880299,
+   "conflicts": 6.291457286432161,
+   "bridged": 0,
+   "sites": 0,
+   "road": 21600,
+   "lanes": 2,
+   "junctions": 219,
+   "phys": {
+    "mu": 1,
+    "spacing": 36,
+    "diag": false,
+    "iters": 300,
+    "change": 0.00371088033227396,
+    "kept": 688,
+    "candidates": 1944,
+    "uniform": false
+   },
+   "seconds": 431.878
+  },
+  {
+   "d": "physarum@1@72d",
+   "f": 0,
+   "mode": "random",
+   "seed": 2,
+   "dim": 3,
+   "Kd": 4,
+   "peak": 11520,
+   "redraws": 0,
+   "capacity": 1.0631932088068539,
+   "lo": 1.0110424286089226,
+   "hi": 1.118033988749895,
+   "tests": [
+    [
+     0.5,
+     true
+    ],
+    [
+     1.118033988749895,
+     false
+    ],
+    [
+     0.7476743906106103,
+     true
+    ],
+    [
+     0.9142895499897872,
+     true
+    ],
+    [
+     1.0110424286089226,
+     true
+    ]
+   ],
+   "perConflict": 82.77044262947048,
+   "route": 328.18480502585044,
+   "detour": 1.337343049939464,
+   "conflicts": 2.965,
+   "bridged": 0,
+   "sites": 0,
+   "road": 21548.10388417766,
+   "lanes": 2,
+   "junctions": 95,
+   "phys": {
+    "mu": 1,
+    "spacing": 72,
+    "diag": true,
+    "iters": 300,
+    "change": 0.007544503978855316,
+    "kept": 275,
+    "candidates": 780,
+    "uniform": false
+   },
+   "seconds": 374.711
+  },
+  {
+   "d": "physarum@1@72d",
+   "f": 0,
+   "mode": "random",
+   "seed": 4,
+   "dim": 3,
+   "Kd": 4,
+   "peak": 11520,
+   "redraws": 0,
+   "capacity": 0.7110001507063561,
+   "lo": 0.6761248220520332,
+   "hi": 0.7476743906106103,
+   "tests": [
+    [
+     0.5,
+     true
+    ],
+    [
+     1.118033988749895,
+     false
+    ],
+    [
+     0.7476743906106103,
+     false
+    ],
+    [
+     0.6114222724969259,
+     true
+    ],
+    [
+     0.6761248220520332,
+     true
+    ]
+   ],
+   "perConflict": 83.80290698023671,
+   "route": 317.9457023622046,
+   "detour": 1.3540682321637216,
+   "conflicts": 2.7939698492462313,
+   "bridged": 0,
+   "sites": 0,
+   "road": 21590.2805076868,
+   "lanes": 2,
+   "junctions": 99,
+   "phys": {
+    "mu": 1,
+    "spacing": 72,
+    "diag": true,
+    "iters": 300,
+    "change": 0.009395644245145445,
+    "kept": 270,
+    "candidates": 780,
+    "uniform": false
+   },
+   "seconds": 320.389
+  },
+  {
+   "d": "physarum@1@72d",
+   "f": 0,
+   "mode": "random",
+   "seed": 3,
+   "dim": 3,
+   "Kd": 4,
+   "peak": 11520,
+   "redraws": 0,
+   "capacity": 0.8694426557810743,
+   "lo": 0.8267955503812676,
+   "hi": 0.9142895499897872,
+   "tests": [
+    [
+     0.5,
+     true
+    ],
+    [
+     1.118033988749895,
+     false
+    ],
+    [
+     0.7476743906106103,
+     true
+    ],
+    [
+     0.9142895499897872,
+     false
+    ],
+    [
+     0.8267955503812676,
+     true
+    ]
+   ],
+   "perConflict": 84.06353806110505,
+   "route": 307.1064933187104,
+   "detour": 1.323405373432857,
+   "conflicts": 2.6532663316582914,
+   "bridged": 0,
+   "sites": 0,
+   "road": 21535.75063715938,
+   "lanes": 2,
+   "junctions": 88,
+   "phys": {
+    "mu": 1,
+    "spacing": 72,
+    "diag": true,
+    "iters": 300,
+    "change": 0.007831577244555134,
+    "kept": 271,
+    "candidates": 780,
+    "uniform": false
+   },
+   "seconds": 372.034
+  },
+  {
+   "d": "physarum@1",
+   "f": 0,
+   "mode": "random",
+   "seed": 5,
+   "dim": 3,
+   "Kd": 4,
+   "peak": 11520,
+   "redraws": 0,
+   "capacity": 1.175703521848852,
+   "lo": 1.118033988749895,
+   "hi": 1.2363477185817568,
+   "tests": [
+    [
+     0.5,
+     true
+    ],
+    [
+     1.118033988749895,
+     true
+    ],
+    [
+     1.671850762441055,
+     false
+    ],
+    [
+     1.3671817642605264,
+     false
+    ],
+    [
+     1.2363477185817568,
+     false
+    ]
+   ],
+   "perConflict": 40.19210526315789,
+   "route": 308.54545454545456,
+   "detour": 1.5190689707707727,
+   "conflicts": 6.6767676767676765,
+   "bridged": 0,
+   "sites": 0,
+   "road": 21600,
+   "lanes": 2,
+   "junctions": 230,
+   "phys": {
+    "mu": 1,
+    "spacing": 36,
+    "diag": false,
+    "iters": 300,
+    "change": 0.0032865952496928747,
+    "kept": 671,
+    "candidates": 1944,
+    "uniform": false
+   },
+   "seconds": 587.471
+  },
+  {
+   "d": "physarum@1@72d",
+   "f": 0,
+   "mode": "random",
+   "seed": 7,
+   "dim": 3,
+   "Kd": 4,
+   "peak": 11520,
+   "redraws": 0,
+   "capacity": 0.8694426557810743,
+   "lo": 0.8267955503812676,
+   "hi": 0.9142895499897872,
+   "tests": [
+    [
+     0.5,
+     true
+    ],
+    [
+     1.118033988749895,
+     false
+    ],
+    [
+     0.7476743906106103,
+     true
+    ],
+    [
+     0.9142895499897872,
+     false
+    ],
+    [
+     0.8267955503812676,
+     true
+    ]
+   ],
+   "perConflict": 84.90362010004252,
+   "route": 321.2684720368443,
+   "detour": 1.335189815236727,
+   "conflicts": 2.7839195979899496,
+   "bridged": 0,
+   "sites": 0,
+   "road": 21575.80777855888,
+   "lanes": 2,
+   "junctions": 80,
+   "phys": {
+    "mu": 1,
+    "spacing": 72,
+    "diag": true,
+    "iters": 300,
+    "change": 0.01632715933679135,
+    "kept": 270,
+    "candidates": 780,
+    "uniform": false
+   },
+   "seconds": 394.071
+  },
+  {
+   "d": "physarum@1@72d",
+   "f": 0,
+   "mode": "random",
+   "seed": 6,
+   "dim": 3,
+   "Kd": 4,
+   "peak": 11520,
+   "redraws": 0,
+   "capacity": 1.175703521848852,
+   "lo": 1.118033988749895,
+   "hi": 1.2363477185817568,
+   "tests": [
+    [
+     0.5,
+     true
+    ],
+    [
+     1.118033988749895,
+     true
+    ],
+    [
+     1.671850762441055,
+     false
+    ],
+    [
+     1.3671817642605264,
+     false
+    ],
+    [
+     1.2363477185817568,
+     false
+    ]
+   ],
+   "perConflict": 83.37160462350056,
+   "route": 319.73010373112464,
+   "detour": 1.3828461609293485,
+   "conflicts": 2.835,
+   "bridged": 0,
+   "sites": 0,
+   "road": 21548.103884177657,
+   "lanes": 2,
+   "junctions": 102,
+   "phys": {
+    "mu": 1,
+    "spacing": 72,
+    "diag": true,
+    "iters": 300,
+    "change": 0.006784563201718899,
+    "kept": 267,
+    "candidates": 780,
+    "uniform": false
+   },
+   "seconds": 503.251
+  },
+  {
+   "d": "physarum@1@72d",
+   "f": 0,
+   "mode": "random",
+   "seed": 8,
+   "dim": 3,
+   "Kd": 4,
+   "peak": 11520,
+   "redraws": 0,
+   "capacity": 1.4377026382229285,
+   "lo": 1.3671817642605264,
+   "hi": 1.5118610633832952,
+   "tests": [
+    [
+     0.5,
+     true
+    ],
+    [
+     1.118033988749895,
+     true
+    ],
+    [
+     1.671850762441055,
+     false
+    ],
+    [
+     1.3671817642605264,
+     true
+    ],
+    [
+     1.5118610633832952,
+     false
+    ]
+   ],
+   "perConflict": 83.57766866936242,
+   "route": 306.3121556732133,
+   "detour": 1.3118791540416117,
+   "conflicts": 2.665,
+   "bridged": 0,
+   "sites": 0,
+   "road": 21530.633754705068,
+   "lanes": 2,
+   "junctions": 90,
+   "phys": {
+    "mu": 1,
+    "spacing": 72,
+    "diag": true,
+    "iters": 300,
+    "change": 0.009396132621935843,
+    "kept": 276,
+    "candidates": 780,
+    "uniform": false
+   },
+   "seconds": 543.917
+  },
+  {
+   "d": "physarum@1@72d",
+   "f": 0,
+   "mode": "random",
+   "seed": 1,
+   "dim": 3,
+   "Kd": 4,
+   "peak": 11520,
+   "redraws": 0,
+   "capacity": 1.4377026382229285,
+   "lo": 1.3671817642605264,
+   "hi": 1.5118610633832952,
+   "tests": [
+    [
+     0.5,
+     true
+    ],
+    [
+     1.118033988749895,
+     true
+    ],
+    [
+     1.671850762441055,
+     false
+    ],
+    [
+     1.3671817642605264,
+     true
+    ],
+    [
+     1.5118610633832952,
+     false
+    ]
+   ],
+   "perConflict": 83.42155309259927,
+   "route": 312.8308240972473,
+   "detour": 1.3233298364546113,
+   "conflicts": 2.75,
+   "bridged": 0,
+   "sites": 0,
+   "road": 21528.514272595432,
+   "lanes": 2,
+   "junctions": 89,
+   "phys": {
+    "mu": 1,
+    "spacing": 72,
+    "diag": true,
+    "iters": 300,
+    "change": 0.007650701839697466,
+    "kept": 276,
+    "candidates": 780,
+    "uniform": false
+   },
+   "seconds": 501.381
+  },
+  {
+   "d": "physarum@1@72d",
+   "f": 0,
+   "mode": "random",
+   "seed": 5,
+   "dim": 3,
+   "Kd": 4,
+   "peak": 11520,
+   "redraws": 0,
+   "capacity": 1.7580868284741775,
+   "lo": 1.671850762441055,
+   "hi": 1.8487710541468665,
+   "tests": [
+    [
+     0.5,
+     true
+    ],
+    [
+     1.118033988749895,
+     true
+    ],
+    [
+     1.671850762441055,
+     true
+    ],
+    [
+     2.044413584894856,
+     false
+    ],
+    [
+     1.8487710541468665,
+     false
+    ]
+   ],
+   "perConflict": 84.2670158705055,
+   "route": 303.2757068639005,
+   "detour": 1.3112679842498847,
+   "conflicts": 2.598984771573604,
+   "bridged": 0,
+   "sites": 0,
+   "road": 21583.044143122843,
+   "lanes": 2,
+   "junctions": 85,
+   "phys": {
+    "mu": 1,
+    "spacing": 72,
+    "diag": true,
+    "iters": 300,
+    "change": 0.008800355478035761,
+    "kept": 269,
+    "candidates": 780,
+    "uniform": false
+   },
+   "seconds": 449.191
+  }
+ ]
+}

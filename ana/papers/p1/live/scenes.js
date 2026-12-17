@@ -8,6 +8,9 @@ import { patternCity } from '../../../dice/js/patterns.js';
 import { addHighways } from '../../../dice/js/layers.js';
 import { makeSim, conflictTable, linkPoint } from '../../../dice/js/net.js';
 import { PITCH } from '../../../dice/js/lanes.js';
+import { physarumCity } from '../../../dice/js/physarum.js';
+import { sampleLand } from '../../../dice/js/assign.js';
+import { rng } from '../../../dice/js/dice.js';
 
 /** Colours: the three ground axes (east, north, ana), signal phases, and the parts of a roundabout. */
 export const COL = {
@@ -25,12 +28,14 @@ export const FIGURES = [
   { n: 5, id: 'patterns', panels: [['kelvin', "Kelvin's foam: four-way, 90° and 120°"], ['diamond', 'diamond: four-way, tetrahedral'], ['voronoi', 'Voronoi: an irregular junction'], ['diamond-rings', 'a ring on a diamond junction']] },
   { n: 6, id: 'ramp', panels: [['ramp', 'a ramp foot: the street split by a T, the ramp rising along up']] },
   { n: 7, id: 'bridge', panels: [['cube-lit', 'a cube junction with lights'], ['cube-bridged', 'the same junction bridged: streets pass in pairs']] },
+  { n: 9, id: 'grown', panels: [['cube-city', 'the cubic grid, four dice a side'], ['phys-48', 'grown by Physarum on a 48 m lattice'], ['phys-72d', 'grown on a 72 m lattice with face diagonals']] },
 ];
 
 const mean = (ps) => ps[0].map((_, k) => ps.reduce((s, p) => s + p[k], 0) / ps.length);
 const dist = (a, b) => Math.hypot(...a.map((v, k) => v - b[k]));
 /** A movement's polyline thinned to points about 0.8 m apart (curves come at 0.1 m), ends kept. */
 const thin = (pts) => { const out = [pts[0]]; for (let i = 1; i < pts.length - 1; i++) if (dist(pts[i], out[out.length - 1]) >= 0.8) out.push(pts[i]); out.push(pts[pts.length - 1]); return out; };
+const net0n = () => 4;   // the city's tube, n × n cells (patterns.js's default)
 const nearest = (nodes, c, ok = () => true) => nodes.filter(ok).sort((a, b) => dist(a.pos, c) - dist(b.pos, c))[0];
 
 /** The networks, small cities (two dice a side) built exactly as the experiments build them. */
@@ -56,6 +61,13 @@ function build(id) {
     case 'voronoi': return { ...pat('voronoi', { relax: 4 }, 5), R: 20 };
     case 'diamond-rings': return { ...pat('diamond', { junction: 'rings' }), R: 34 };
     case 'cube-lit': return { ...pat('cube'), R: 20 };
+    case 'cube-city': { const net = patternCity({ kind: 'cube', K: 4 }); return { net, c: [0, 0, 0], R: 1e9, city: true }; }
+    // as tools/capacity.mjs builds them: land seed 1, the cube's road, mu 1
+    case 'phys-48': case 'phys-72d': {
+      const K = 4, P = 60 + net0n() * PITCH, S = K * P + net0n() * PITCH, land = sampleLand(rng(1), [[0, 0, 0], [S, S, S]], 1.5 * P);
+      const net = physarumCity({ K, mu: 1, a: id === 'phys-48' ? 48 : 72, diag: id === 'phys-72d', land, seed: 1 });
+      return { net, c: [0, 0, 0], R: 1e9, city: true };
+    }
     case 'cube-bridged': return { ...pat('cube', { bridges: { fraction: 1, seed: 1 } }), R: 20 };
     case 'ramp': {
       const net = gridNetwork({ K: 3, zones: 'curves' }); addHighways(net, { spacing: 100, rampGap: 70 });
@@ -75,7 +87,8 @@ export function scene(id) {
   const seg = (a, b, col, w = 1, alpha = 1) => segs.push({ a, b, col, w, alpha });
   // which links: those with any stretch inside the ball (the whole city for the woodpile)
   const frame = (L, s) => (L.frameAt ? L.frameAt(s) : { o: L.o.map((v, k) => v + L.u[k] * s), u: L.u, e: L.e });
-  const axisCol = (L) => (L.axis !== undefined ? COL.axis[L.axis] : COL.tube);
+  // a street's axis: the grid's own, or for a pattern the axis it lies along (diagonals grey)
+  const axisCol = (L) => { if (L.axis !== undefined) return COL.axis[L.axis]; const k = L.u.findIndex((v) => Math.abs(v) > 0.99); return k >= 0 ? COL.axis[k] : COL.tube; };
   for (const L of net.links) {
     const N = city ? 1 : Math.max(2, Math.ceil(L.len / (L.frameAt ? 1.5 : 3)));
     const corners = [[0, 0], [W, 0], [W, W], [0, W]];
@@ -98,7 +111,7 @@ export function scene(id) {
     for (const s of [0, L.len]) if (inBall(mid(s))) for (let k = 0; k < 4; k++) seg(P4(at(s, corners[k]), upOfLink(L, s)), P4(at(s, corners[(k + 1) % 4]), upOfLink(L, s)), COL.mouth, 1.1, 0.9);
   }
   const legend = [];
-  if (city) { AXES.forEach((a, k) => legend.push([COL.axis[k], `streets along ${a}`])); return finish(); }
+  if (city) { AXES.forEach((a, k) => legend.push([COL.axis[k], `streets along ${a}`])); if (net.links.some((L) => L.axis === undefined && !L.u.some((v) => Math.abs(v) > 0.99))) legend.push([COL.tube, 'diagonal streets']); return finish(); }
   // the ways through: every movement at every node in the ball
   const nodes = net.nodes.filter((nd) => (only ? only.has(nd.id) : inBall(nd.pos)));
   const upOfNode = (nd) => nd.layer ?? 0;

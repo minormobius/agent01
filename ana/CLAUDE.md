@@ -248,8 +248,8 @@ One static site: no build, no worker script, no bindings (worker `ana`, assets o
   (README, *What sets capacity*). Theory in `drive/VEHICLE.md` §9; sizes and the plan for four-way, Kelvin and
   Voronoi cities in [`dice/SCALE.md`](dice/SCALE.md). **Grown plans**: `js/physarum.js` grows a street plan by Tero's
   rule on a candidate lattice from the land's demand, cut to the cube's road (`physarum@<mu>[@<spacing>[d]]` in
-  `tools/capacity.mjs`; `tools/physarum.mjs` its structure table); a two-seed probe carried about half the cube
-  (README, *Grown, not drawn*). See [`dice/README.md`](dice/README.md).
+  `tools/capacity.mjs`; `tools/physarum.mjs` its structure table); over eight seeds the 48 m plan is second only to the cube
+  (×1.76 against ×2.65; paper 1 §8.3, README *Grown, not drawn*). See [`dice/README.md`](dice/README.md).
 - **PAPERS at `/papers/p1/draft/paper`**: paper 1, *Streets as tubes*, DICE's results as an article (linked from the
   landing's Papers card). `text/paper.md` holds `{{tokens}}`; `build.mjs` fills them from `data/` (each table's raw
   run in `data/runs/`, the model constants in `recorded.json`) into `draft/paper.md` and draws `figures/2.svg`

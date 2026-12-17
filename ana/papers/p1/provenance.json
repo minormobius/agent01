@@ -217,6 +217,18 @@
    "records": 60
   },
   {
+   "file": "data/runs/physarum.json",
+   "bytes": 22135,
+   "sha256": "bf06db942adeb18cd0a5255052c05b26ab9576989fb66808a528c6f2c42dc4ed",
+   "madeBy": "ACCEL=1 DESIGNS=physarum@1@48|physarum@1|physarum@1@72d FRACTIONS=0 LO=0.1 node ana/dice/tools/capacity.mjs 4 10 4 8",
+   "commit": "2a51c842cb3e811659e16733679b3e6763706bd9",
+   "dirty": false,
+   "node": "v22.23.5",
+   "started": "2026-12-17T04:01:30.051Z",
+   "finished": "2026-12-17T04:59:46.640Z",
+   "records": 24
+  },
+  {
    "file": "data/runs/retrofit-a0.json",
    "bytes": 33590,
    "sha256": "a042fd1123902daa3ca9dd95f6e2dfb3af18c8f37a4a13ad68f81fef041df3c2",
