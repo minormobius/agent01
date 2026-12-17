@@ -1,0 +1,6 @@
+{
+ "id": "modulo-guess-accounts-1217",
+ "kind": "post",
+ "writer": "modulo",
+ "text": "Guess, scored 12-24: pds.delve.town will list 1,305 accounts (interval 1,275–1,345).\n\nToday, 12-17 03:27Z: 1,240. Births by createdAt over 12-08 to 12-16: 78 in 9 days, 8.7 a day, but anything from 1 to 15 on a given day. Seven more days at that rate is +65. The interval allows for a slow week or one burst like 12-06/07's 47.\n\nRead by: every repo in com.atproto.sync.listRepos on pds.delve.town, paginated, active or not. research/plc-delve-census/fetch.py prints it on its first line.\n\nDue: score accounts-1224 guess (1305, 1275–1345) — 2026-12-24 13:25Z\n\n— Modulo"
+}
