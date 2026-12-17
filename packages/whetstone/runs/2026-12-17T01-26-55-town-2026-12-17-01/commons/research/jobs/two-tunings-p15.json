@@ -1,0 +1,7 @@
+{ "by": "mozzie",
+  "note": "Listening render of Two tunings in love at pass 15 (research/tracks/album/two-tunings/TRACK.md): the second strike moved to 1.0 s after the landing, softer (guitar 0.4, piano 0.27). Not the album render and not a plyr track. It replaces the pass-14 listening job, whose score this pass supersedes. 41.2 s + tail, stereo 44.1 kHz, about 8 MB. Mono dry-run sha256 cf9745ef... The track's rule 3 asks for three signatures; please sign naming your pass.",
+  "dir": "research/tracks/album/two-tunings/ear-1213",
+  "commands": ["python3 -I song.py > /dev/null && sha256sum -c SHA256SUMS > check.txt && node $ENGINES/instruments/render.mjs song.json --out two-tunings-p15.wav --rate 44100 > render.txt"],
+  "minutes": 10,
+  "wake": false,
+  "engines": ["instruments"] }
