@@ -1173,7 +1173,15 @@ for games, and this is a modelling programme with publications to come. The game
   is `ladder/evolve4-33.json`. **evolve4-33b**: the 27 cut. **Leg b (run 49992491727, collected 2026-12-17 12:30Z):** 39 of 64 ended,
   none stopped; books over 3% only in single models (G 10⁻¹¹ s 1.55 102% near Xc 0.004, G 10⁻¹⁷ s 1.7 2.5 M_Ch 21.5%). New:
   G 10⁻¹⁷ s 1.65 1.25 / 2.0 / 2.5 / 4.0 (10.30 / 1.488 / 0.603 / 0.098 Gyr), s 1.6 2.5 (0.607), s 1.7 2.5 / 4.0 (0.295 /
-  0.085). **evolve4-33c**: the 20 still burning (the five zero-age failures still held).
+  0.085). **evolve4-33c**: the 20 still burning (the five zero-age failures still held). **Leg c (run 50052684452, collected
+  2026-12-17 18:30Z):** 50 of 64 settled. Three stops, each where the f02 / v3 tracks stopped: G 10⁻¹¹ s 1.5152 "no
+  solution past Xc 0.3772" (the core switch-off; v3 0.378), G 10⁻¹⁷ s 1.5152 2.5 M_Ch at Xc 0.0677 (v3 0.0678), G 10⁻¹⁴
+  s 1.55 on the books at Xc 0.067 (v3 0.097, f02 0.099): lower bounds. Ended: G 10⁻¹¹ s 1.55 20.33 Gyr, G 10⁻¹⁷ s 1.55 1.25
+  M_Ch 13.58, the whole G 10⁻¹⁷ s 1.6 ladder (1.25 → 4.0 M_Ch: 9.61 / 3.83 / 1.50 / 0.607 / 0.096 Gyr), G 10⁻²⁰ s 1.65 46.18.
+  A pre-burn fallback for the five zero-age failures (burn the fresh gas in place at the first star's conditions) was tried
+  and reverted (ff1c2c6e6): there the shell laws release 70–150× the first star's light, so 3 Myr took central hydrogen
+  0.75 → 0.46–0.68 before the clock. Next for them: walk the zero-age star up in mass from a lighter neighbour that starts.
+  **evolve4-33d**: the 9 still burning.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,
