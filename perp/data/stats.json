@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-16T15:59:51.726Z",
+ "generated": "2026-12-17T11:42:43.750Z",
  "span": {
   "from": 1683849600000,
-  "to": 1797433200000,
-  "hours": 30982,
-  "years": 3.537
+  "to": 1797505200000,
+  "hours": 31002,
+  "years": 3.539
  },
  "parameters": {
   "baseline": 0.0000125,
@@ -12,81 +12,81 @@
   "note": "Hyperliquid, per hour"
  },
  "premium": {
-  "mean": 0.00002769,
+  "mean": 0.00002749,
   "distribution": {
    "0": -0.0016246,
    "1": 0.00528466,
-   "0.01": -0.00066819,
-   "0.05": -0.00055143,
-   "0.25": -0.0003975,
-   "0.5": -0.00011543,
-   "0.75": 0.00038374,
-   "0.95": 0.00097304,
-   "0.99": 0.00141945
+   "0.01": -0.00066812,
+   "0.05": -0.0005514,
+   "0.25": -0.00039749,
+   "0.5": -0.00011563,
+   "0.75": 0.00038339,
+   "0.95": 0.00097289,
+   "0.99": 0.00141903
   },
-  "sharePositive": 0.432
+  "sharePositive": 0.4317
  },
  "clamp": {
-  "sharePinnedAtBaseline": 0.5216,
-  "shareOutsideBand": 0.3018,
-  "modelErrorMedian": 4.8e-7,
-  "modelErrorP99": 0.0008062976,
+  "sharePinnedAtBaseline": 0.5219,
+  "shareOutsideBand": 0.3016,
+  "modelErrorMedian": 4.7e-7,
+  "modelErrorP99": 0.0008060805,
   "modelErrorMax": 0.00418658,
   "pinRateByDepth": [
    {
     "withinBp": 5,
-    "hours": 21259,
-    "pinned": 0.722
+    "hours": 21279,
+    "pinned": 0.7221
    },
    {
     "withinBp": 3.5,
-    "hours": 12999,
-    "pinned": 0.9097
+    "hours": 13013,
+    "pinned": 0.9098
    },
    {
     "withinBp": 2.5,
-    "hours": 8727,
-    "pinned": 0.9444
+    "hours": 8734,
+    "pinned": 0.9445
    },
    {
     "withinBp": 1.5,
-    "hours": 5162,
-    "pinned": 0.9618
+    "hours": 5164,
+    "pinned": 0.9619
    }
   ]
  },
  "carry": {
-  "cumulative": 0.489121,
-  "annualised": 0.138297,
-  "shareLongsPaid": 0.8721
+  "cumulative": 0.489355,
+  "annualised": 0.138273,
+  "shareLongsPaid": 0.8722
  },
  "correlation": {
   "note": "premium_t vs log return. lag<0 = past, lag>0 = future.",
   "lags": {
-   "0": 0.0054,
-   "1": 0.0066,
-   "3": 0.0032,
-   "6": 0.0079,
-   "24": 0.0089,
-   "-6": 0.0095,
+   "0": 0.0051,
+   "1": 0.0063,
+   "3": 0.0029,
+   "6": 0.0076,
+   "24": 0.0085,
+   "-6": 0.0092,
    "-3": 0.0283,
-   "-1": 0.0557
+   "-1": 0.0556
   },
   "trailing": {
-   "1": 0.0054,
-   "6": 0.0716,
+   "1": 0.0051,
+   "6": 0.0714,
    "24": 0.093,
-   "72": 0.2099,
-   "168": 0.3462
+   "72": 0.2102,
+   "168": 0.3465
   },
   "forward": {
-   "1": 0.0069,
-   "6": 0.0151,
+   "1": 0.0067,
+   "6": 0.0149,
    "24": 0.035,
-   "72": 0.0421,
-   "168": 0.0619
+   "72": 0.0431,
+   "168": 0.0629
   },
-  "samples": 30972
+  "samples": 30992
  },
  "regimes": [
   {
@@ -115,11 +115,11 @@
   },
   {
    "year": 2026,
-   "hours": 8392,
-   "meanPremium": -0.00035127,
-   "fundingPaid": 0.053954,
-   "annualised": 0.05632,
-   "sharePositive": 0.0626
+   "hours": 8412,
+   "meanPremium": -0.00035107,
+   "fundingPaid": 0.054188,
+   "annualised": 0.056429,
+   "sharePositive": 0.0624
   }
  ]
 }
