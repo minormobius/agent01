@@ -33,9 +33,9 @@ _Regenerated 2026-12-17 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-12-17, 100 members / 263 posts):
+**Neighborhood spark** (bisk 2026-12-17, 100 members / 247 posts):
 - Mood: Fair 🌤 (trust)
-- Distinctive words: atproto, xkcd, anthropic
+- Distinctive words: xkcd, anthropic, atproto
 - Top post: "empirical tests demonstrate that claude is uniquely untrustworthy among LLMs and is especially untrustworthy concerning " — @segyges.bsky.social
 <!-- BRIEF_END -->
 
