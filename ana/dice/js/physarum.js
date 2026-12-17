@@ -78,35 +78,49 @@ function banded(n, bw) {
   };
 }
 
-/** Grow conductances on the candidates. land: { homes(p), jobs(p) } or null (uniform). Returns { D, F, iters, change }. */
-export function grow(cand, { land = null, mu = 1, iters = 300, dt = 0.3, sinks = 64, seed = 1, I0 = 1, floor = 1e-9, noise = 0.05 } = {}) {
+/** Tero's rule one step at a time (the browser's GROW watches it): `step()` solves the flows for every sink and moves
+ *  each tube's D one dt toward its flux; `setLand(land)` changes the demand mid-growth (new sinks, same tubes). D, F,
+ *  sinks and the homes/jobs weights H/J are live. land: { homes(p), jobs(p) } or null (uniform). */
+export function grower(cand, { land = null, mu = 1, dt = 0.3, sinks = 64, seed = 1, I0 = 1, floor = 1e-9, noise = 0.05 } = {}) {
   const { verts, edges, len } = cand, n = verts.length, m = edges.length, rnd = rng(seed);
-  const H = Float64Array.from(verts, (p) => (land ? land.homes(p) : 1)), J = Float64Array.from(verts, (p) => (land ? land.jobs(p) : 1));
-  // the sinks: drawn by jobs, fixed for the whole growth
-  const cumJ = []; let sJ = 0; for (let i = 0; i < n; i++) cumJ.push(sJ += J[i]);
-  const sinkAt = []; for (let s = 0; s < sinks; s++) { const x = rnd() * sJ; let lo = 0, hi = n - 1; while (lo < hi) { const md = (lo + hi) >> 1; if (cumJ[md] < x) lo = md + 1; else hi = md; } sinkAt.push(lo); }
+  const G = { mu, it: 0, change: Infinity, H: new Float64Array(n), J: new Float64Array(n), sinks: [], D: null, F: new Float64Array(m) };
+  // the sinks: drawn by jobs, fixed until the land changes
+  G.setLand = (L) => {
+    for (let i = 0; i < n; i++) { G.H[i] = L ? L.homes(verts[i]) : 1; G.J[i] = L ? L.jobs(verts[i]) : 1; }
+    const cumJ = []; let sJ = 0; for (let i = 0; i < n; i++) cumJ.push(sJ += G.J[i]);
+    G.sinks = []; for (let s = 0; s < sinks; s++) { const x = rnd() * sJ; let lo = 0, hi = n - 1; while (lo < hi) { const md = (lo + hi) >> 1; if (cumJ[md] < x) lo = md + 1; else hi = md; } G.sinks.push(lo); }
+  };
+  G.setLand(land);
   let bw = 0; for (const [i, j] of edges) bw = Math.max(bw, Math.abs(i - j));
-  const S = banded(n, bw), D = Float64Array.from(edges, () => 1 + noise * (rnd() - 0.5)), F = new Float64Array(m), b = new Float64Array(n), p = new Float64Array(n);
-  const sH = H.reduce((s, v) => s + v, 0);
-  let change = 0, it = 0;
-  for (; it < iters; it++) {
+  const S = banded(n, bw), b = new Float64Array(n), p = new Float64Array(n), D = (G.D = Float64Array.from(edges, () => 1 + noise * (rnd() - 0.5))), F = G.F;
+  G.step = () => {
+    const H = G.H, sH = H.reduce((s, v) => s + v, 0);
     S.clear(); const deg = new Float64Array(n);
     for (let e = 0; e < m; e++) { const [i, j] = edges[e], g = D[e] / len[e]; S.add(i, i, g); S.add(j, j, g); S.add(i, j, -g); deg[i] += g; deg[j] += g; }
     // ground the best-connected node (any leak gives the same potentials up to a constant: Σb = 0)
     let gnd = 0; for (let i = 1; i < n; i++) if (deg[i] > deg[gnd]) gnd = i;
     S.add(gnd, gnd, deg[gnd]); S.factor();
     F.fill(0);
-    for (const t of sinkAt) {
+    for (const t of G.sinks) {
       const scale = I0 / (sH - H[t]);
       for (let i = 0; i < n; i++) b[i] = H[i] * scale; b[t] = -I0;
       S.solve(b, p);
-      for (let e = 0; e < m; e++) { const [i, j] = edges[e]; F[e] += Math.abs((D[e] / len[e]) * (p[i] - p[j])) ** mu; }
+      for (let e = 0; e < m; e++) { const [i, j] = edges[e]; F[e] += Math.abs((D[e] / len[e]) * (p[i] - p[j])) ** G.mu; }
     }
-    change = 0;
+    let change = 0;
     for (let e = 0; e < m; e++) { const f = F[e] / sinks, d = Math.max(floor, D[e] + dt * (f - D[e])); change = Math.max(change, Math.abs(d - D[e]) / Math.max(d, 1e-3)); D[e] = d; F[e] = f; }
-    if (it > 20 && change < 1e-5) { it++; break; }
-  }
-  return { D, F, iters: it, change, sinks: sinkAt };
+    G.it++; G.change = change;
+    return change;
+  };
+  return G;
+}
+
+/** Grow conductances on the candidates to the end (up to `iters` steps, or until no tube moves by 10⁻⁵). Returns
+ *  { D, F, iters, change, sinks }. */
+export function grow(cand, { iters = 300, ...opts } = {}) {
+  const G = grower(cand, opts);
+  while (G.it < iters) { G.step(); if (G.it > 21 && G.change < 1e-5) break; }
+  return { D: G.D, F: G.F, iters: G.it, change: G.change, sinks: G.sinks };
 }
 
 /** Road of a set of candidate edges as patternNetwork will count it: dead ends dropped, the largest piece kept. */

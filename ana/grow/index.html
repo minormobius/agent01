@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#07080c" />
+<meta name="description" content="GROW — a city's streets grown by slime mould. Every candidate street in a 300 m cube of three-dimensional ground is a tube; homes push flow to the jobs, tubes that carry it thicken and the rest wither. Watch the network form, drag a centre of jobs and watch it re-form, then cut it to a city's road: the plan that came second only to the grid in paper 1." />
+<title>GROW — ana</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="css/grow.css" />
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage">
+    <canvas id="gl" aria-label="The candidate streets of a 300 m cube, each drawn as thick as the slime mould has grown it; centres of jobs as glows you can drag"></canvas>
+    <div id="bar">
+      <a class="home" href="../">ana</a>
+      <b>GROW</b>
+      <div class="seg" id="lat"><button data-k="48" class="on">48 m</button><button data-k="36">36 m</button><button data-k="72d">72 m + diag</button></div>
+      <button type="button" id="playB">❚❚</button>
+      <button type="button" id="restartB" aria-label="grow again from the start">↺</button>
+      <button type="button" id="landB">new land</button>
+      <div class="seg" id="show"><button data-v="tubes" class="on">tubes</button><button data-v="streets">streets</button></div>
+      <button type="button" id="spinB" class="on">spin</button>
+    </div>
+    <div id="cap">Every line is a street the city could build. Homes everywhere send traffic to the jobs (the glows); a tube that carries flow thickens, one that doesn't withers. <b>Drag a glow</b> and the network re-forms. When it settles, the strongest tubes are cut to the city's 21.6 km of road.</div>
+    <div id="legend"></div>
+    <div id="toast"></div>
+    <div id="prog"><span id="stepV">step 0</span><div class="track"><div class="fill" id="fill"></div></div><span id="chV"></span></div>
+  </div>
+
+  <div class="panel">
+    <section>
+      <h2>a city grown, not drawn</h2>
+      <div class="knob"><label><span>μ: how hard strong tubes win</span><b id="muV">1.00</b></label>
+        <div class="slider"><span>loops</span><input type="range" id="mu" min="0.5" max="2" step="0.05" value="1" aria-label="mu" /><span>tree</span></div></div>
+      <div class="btns" id="speed"><span style="color:var(--dim)">speed</span><button data-s="10">slow</button><button data-s="30" class="on">steady</button><button data-s="90">fast</button><button data-s="max">max</button></div>
+      <div class="btns"><button id="cutB">cut to the road now</button><button id="cubeB">compare: the grid</button></div>
+      <div id="facts" class="rows"></div>
+      <div class="paper" id="paperNote"></div>
+    </section>
+    <details open><summary>how it grows</summary>
+      <p>This is the rule the slime mould <i>Physarum polycephalum</i> follows when it links food sources with tubes of protoplasm (Tero, Kobayashi and Nakagaki, 2007), the rule that grew a copy of the Tokyo rail network (Tero et al., 2010). Every candidate street is a tube of conductance <b>D</b>. The land's homes, at every node, push one unit of flow to a sink drawn by its jobs (the gold points: 64 of them), and the flow splits through the tubes as current does through resistors, by Kirchhoff's laws. Then every tube relaxes toward the flux it carried, <b>D ← D + dt (|Q|<sup>μ</sup> − D)</b>. Tubes on busy paths thicken, quiet ones fade, and a network emerges that nobody drew.</p>
+      <p><b>μ</b> sets the competition. Below 1, weak tubes hold on and the network keeps loops; above 1 the strong starve the weak, and it grows toward a tree. A city needs loops: <b>streets</b> drops every dead end before counting road.</p>
+      <p>The ground here is three-dimensional (this is a city on the ground of a four-dimensional world, where a block is a cube), so the streets run three ways: east, north and ana.</p>
+    </details>
+    <details><summary>from tubes to streets</summary>
+      <p>When the growth settles (no tube changing by more than 10⁻⁵ of itself a step), the tubes are ranked by D and kept, strongest first, until the plan's streets add up to <b>21.6 km</b>, the road of the 4 × 4 × 4 grid in the same cube, with dead ends dropped and only the largest connected piece counted. Straight runs become one street. That plan is what the paper's traffic model then laid out with tubes and two-phase lights and loaded until it locked.</p>
+      <p><b>Compare: the grid</b> draws the cubic grid on the same road, faintly, behind the grown plan.</p>
+    </details>
+    <details><summary>where this comes from, and how it's checked</summary>
+      <p>The growth is DICE's own code (<code>dice/js/physarum.js</code>), the code paper 1's section 8.3 ran; this page steps it one iteration at a time instead of running it to the end, and the selftest (<code>grow/test/grow.selftest.mjs</code>) checks that stepping it gives the paper's network bit for bit, that the land you start from is the paper's land for that seed, that the cut plan spends the city's road, and that the capacities quoted here are the paper's medians. Moving a centre changes the demand and draws new sinks; the tubes carry on from where they were, as the mould's would.</p>
+    </details>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

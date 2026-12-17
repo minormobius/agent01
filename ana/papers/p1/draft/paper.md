@@ -767,6 +767,8 @@ Every model here runs in a browser at [ana.mino.mobi](https://ana.mino.mobi):
 
 - [**DICE**](https://ana.mino.mobi/dice/): the city of this paper. Two to ten dice a side, signals or reservations,
   six-way, four-way, crown and gap junctions, the patterns with lights or rings, a highway layer, lane cross-sections.
+- [**GROW**](https://ana.mino.mobi/grow/): section [8.3](#sec-8-3)'s plans growing, by the same code: move a centre of
+  jobs and watch the network re-form, then cut it to the city's road.
 - [**FLY**](https://ana.mino.mobi/fly/) and [**DRIVE**](https://ana.mino.mobi/drive/): a native four-dimensional city
   on a 3-sphere planet, its plan grown by bid-rent and *Physarum*, with 600 cars on its road lattice; drive one by hand.
 - [**DRIVERS ED**](https://ana.mino.mobi/drive/ed/) and [**STEER**](https://ana.mino.mobi/drive/ed/steer/): the

@@ -250,6 +250,14 @@ One static site: no build, no worker script, no bindings (worker `ana`, assets o
   rule on a candidate lattice from the land's demand, cut to the cube's road (`physarum@<mu>[@<spacing>[d]]` in
   `tools/capacity.mjs`; `tools/physarum.mjs` its structure table); over eight seeds the 48 m plan is second only to the cube
   (×1.76 against ×2.65; paper 1 §8.3, README *Grown, not drawn*). See [`dice/README.md`](dice/README.md).
+- **GROW at `/grow/`**: a city's streets grown by slime mould, live: paper 1 §8.3's plans stepped one iteration at a
+  time. **It imports `../../dice/js/physarum.js`** (same site): `grower` (Tero's rule one step at a time, `setLand` to
+  change the demand mid-growth; `grow`, what the paper ran, is a loop over it) and `selectRoad`/`mergeStraight`.
+  `js/grow.js` (no DOM): the city's constants, the three lattices and the paper's medians (`PAPER`, held to the paper's
+  runs by the selftest), the land from draggable centres (`landParts`/`makeLand`, sampleLand's draws and formulas),
+  `start`, `axisOf`, `plan`. `js/main.js`: tubes as thick as grown (against the 97th percentile), depth-sorted on a 2D
+  canvas; drag a pink glow to move a centre of jobs (the tubes carry on); settles at 300 steps or change < 10⁻⁵ and
+  cuts to 21.6 km; speed buttons; `#seed=&k=`; `window.__grow` for the browser check. See [`grow/README.md`](grow/README.md).
 - **PAPERS at `/papers/p1/draft/paper`**: paper 1, *Streets as tubes*, DICE's results as an article (linked from the
   landing's Papers card). `text/paper.md` holds `{{tokens}}`; `build.mjs` fills them from `data/` (each table's raw
   run in `data/runs/`, the model constants in `recorded.json`) into `draft/paper.md` and draws `figures/2.svg`
@@ -311,6 +319,7 @@ node ana/dice/test/mfd.selftest.mjs                 # ~2 s: Daganzo & Gerolimini
 node ana/wing4/test/planform.selftest.mjs           # ~5 s: the edge formula, Lamb's disc from below, the √ jump, ellipses vs E(k), the tabulated square, the data file
 node ana/moonlet/test/moonlet.selftest.mjs           # ~10 s: normal force vs Newton, energy over a hill, crest launches, the friction circle, pedalling vs the force balance, Tsiolkovsky, orbits vs Kepler, the forecast, landings, SAS, the slalom ridden, linking numbers
 node ana/papers/p1/test/paper.selftest.mjs           # ~5 s: paper 1's ledger: draft and junction maps current, runs clean and hashed, constants the engine's, every claim the text makes of a result holding
+node ana/grow/test/grow.selftest.mjs                 # ~18 s: the land is sampleLand's, 300 steps equal the paper's grow bit for bit on three lattices, the plan is physarumCity's on the city's road, the quoted capacities are the paper's medians, moving a centre keeps the tubes
 ```
 
 Preflight finds every `*.selftest.mjs` and runs the ones under changed directories.
