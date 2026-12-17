@@ -330,8 +330,10 @@ $$
 b = \min\!\left(1.5W,\ \max\!\left(\tfrac{W}{2},\ \frac{h}{\tan(\varphi/2)}\right)\right), \qquad h = \tfrac{\sqrt2}{2}W + 0.5\ \text{m}.
 $$
 
-Each pattern is scaled until its streets add up to the grid's {{v.road_km}} km in the same {{v.city_m}} m cube, so the
-comparison spends one road budget four ways. With roundabouts (*rings*), each junction gets a ring through its
+Each pattern is scaled toward the grid's {{v.road_km}} km in the same {{v.city_m}} m cube, so the comparison spends
+one road budget four ways. The budget is a target, not held exactly: the scaling keeps its closest attempt, and the
+patterns' streets add up to {{pt.road}} (the woodpile, a reduced-road comparator, keeps {{pt.woodpile}}; section
+[4.1](#sec-4-1)). With roundabouts (*rings*), each junction gets a ring through its
 streets' mouths: the mouths ordered by the shortest tour of their directions on the sphere, the ring a smooth closed
 curve on a sphere of radius R through them, R as small as leaves 6 m of ring between mouths. Where a street is too
 short for a car between two rings, its two junctions merge into one larger ring, a gyratory. The lit and ring cities
@@ -346,7 +348,8 @@ at irregular angles. (d) The diamond junction with a ring through its mouths in 
 
 {{table:patterns}}
 
-: **Table 5.** The grid and three patterns on one road budget, one centre of jobs, with lights and with rings, every
+: **Table 5.** The grid and three patterns on one road budget (a target of {{v.road_km}} km; each pattern's achieved
+length is in the text), one centre of jobs, with lights and with rings, every
 design crossing by the same rule (section 3). † A borderline verdict, as in table 3 ({{pt.dagger}}).
 
 A four-way junction has fewer streets than a six-way one, so spending the same road needs more junctions and shorter
@@ -431,8 +434,8 @@ go elsewhere.
 
 : **Table 7.** Capacity (median and range over {{cap.seeds}} seeds; ≤ marks a seed at the floor of the search, where
 every test failed, and ≥ one at its ceiling, where every test passed; the cube's {{caphi.rows}} rows come from a second
-search between {{caphi.lo}} and {{caphi.hi}}, because in the first every unbridged seed passed its ceiling,
-{{cap.ceil}}), conflict spacing, junctions crossed a trip and detour, for the cubic grid (*cube*), the diamond lattice and
+search between {{caphi.lo}} and {{caphi.hi}}, because in the first {{cap.ceilN}} of the eight unbridged seeds passed
+every test up to its highest trial, {{cap.top}}, and the other {{cap.topFail}} failed only that trial), conflict spacing, junctions crossed a trip and detour, for the cubic grid (*cube*), the diamond lattice and
 Kelvin's foam with lights, unbridged and with 25% and 50% of their eligible junctions bridged, at random or evenly; and
 the cube's 64 blocks laid flat as an 8 × 8 grid with four-way lights and the same demand a block.
 
@@ -453,8 +456,9 @@ no measurable difference: each median lies inside the other's range.
 The fourth dimension's own baseline is the same city flat. Laid out as an 8 × 8 grid, the cube's 64 blocks carry
 {{flat.cap}} ({{flat.range}} over the seeds), and every cube seed carries more than every flat one: the cube
 holds {{flat.ratio}} times the flat city's load. The flat city's trips are longer ({{flat.route}} m against
-{{flat.cuberoute}} m) and cross more junctions ({{flat.conf}} against {{conf.cube.0}}) at the same spacing, although the
-cube's six-way junctions give each axis only a third of the cycle against the flat grid's half. Per kilometre of
+{{flat.cuberoute}} m) and cross more junctions ({{flat.conf}} against {{conf.cube.0}}) at the same spacing. Both have
+two-phase lights (the cube built as a pattern pairs its streets into two phases, figure [7](#fig-7)), so each approach
+gets the same share of green in both; they differ in which approaches share a phase and in what each crossing meets. Per kilometre of
 road the advantage all but goes: the flat city has {{flat.road}} km of street against the cube's {{cube.road}} km, and the
 cube's median carries {{flat.perroad}} times as much per kilometre, with the two cities' seeds overlapping. A third
 axis of streets buys capacity per block, and little or none per unit of road.
@@ -493,16 +497,22 @@ bridge takes those turns away. The first two bridges do raise the cube a little 
 ({{rf.cube.bridge.need.0}} to {{rf.cube.bridge.need.2}} and {{rf.cube.bridge.random.2}}), and more bridges take it
 back down.
 
-Roundabouts do not help. With the pull-away rule everywhere, no roundabout retrofit raises either design's median above
-none, and picking the worst junctions beats picking at random at some counts and loses at others. The first two at the
+Roundabouts did not help in these runs. With the pull-away rule everywhere, no roundabout retrofit raises either
+design's median above none, and picking the worst junctions beats picking at random at some counts and loses at others. The first two at the
 cube's worst junctions lower it under both rules ({{rf.cube.ring.need.0}} to {{rf.cube.ring.need.2}}; steady,
 {{rf0.cube.ring.need.0}} to {{rf0.cube.ring.need.2}}): a ring stands each street back by its radius, removing queue
 room exactly where the queue stands.
 
 Under the steady crossing, roundabouts appear to help the diamond: at random, 24 of them take it from
-{{rf0.diamond.ring.random.0}} to {{rf0.diamond.ring.random.24}}. The gain is not theirs. The rule they switch on
-does it alone: with cars pulling away at every junction and no retrofit, the diamond carries {{rf.diamond.ring.need.0}}.
-The rule does nothing for the cube ({{rf0.cube.ring.need.0}} steady, {{rf.cube.ring.need.0}} pulling away).
+{{rf0.diamond.ring.random.0}} to {{rf0.diamond.ring.random.24}}. Most of that rise is the rule they switch on: with
+cars pulling away at every junction and no retrofit, the diamond carries {{rf.diamond.ring.need.0}}. The rule does
+nothing for the cube ({{rf0.cube.ring.need.0}} steady, {{rf.cube.ring.need.0}} pulling away). But these runs cannot say
+whether the 24 rings add to or take from the rule's gain. Each round's search starts from the round before, so the
+same 24 rings on the same diamonds, with the same seeds and the rule on in both, were searched from two different
+intervals in the two runs, and the medians came out on opposite sides of the rule alone ({{rf.diamond.ring.random.24}}
+and {{rf0.diamond.ring.random.24}}). An independent audit tested both arms at common loads (×0.8, ×0.9 and ×1, four
+seeds) and found the sign changing with the load. Settling it needs paired sites at common loads over repeated demand
+histories, reported as the fraction sustained against load.
 
 ## 9 · Discussion {#sec-9}
 
@@ -517,20 +527,24 @@ three-dimensional patterns put many more junctions into the same road.
 
 **Storage per conflict.** The results are consistent with one quantity: the queue room behind each conflict point
 against the queue a conflict builds in one cycle. It explains the rings' lock-up and its cure by longer blocks, the
-patterns' failure on one budget, the highway's gain on the ground it leaves, and why roundabout retrofits gain nothing once every junction pulls away alike. It does
+patterns' failure on one budget, the highway's gain on the ground it leaves, and why roundabout retrofits gained
+nothing in our runs once every junction pulls away alike. It does
 not survive as *conflicts per volume*: a bridge removes a conflict and a choice of turn together, and the choice costs
 more.
 
 **Path dependence.** Real cities are not planned whole [@strano2012], and their capacity is not raised by adding road
 in general [@duranton2011]. In these cities a grown network cannot retrofit its way to a planned one's capacity by
-fixing its worst junctions. The one change that raised the diamond acts at every junction at once, how cars pull
-away; it is operations rather than construction, and it did nothing for the cube.
+fixing its worst junctions. The largest change we saw in the diamond acts at every junction at once, how cars pull
+away; it is operations rather than construction, and it did nothing for the cube. Whether roundabouts add anything on
+top of it, our searches do not resolve (section [8.2](#sec-8-2)).
 
 **Limits.** The capacity test is a threshold, and a city that degrades slowly sits on it: over eight seeds the
 diamond lattice's capacity ranges from {{range.diamond.0}}, and {{caphi.nm.n}} of the eight cube seeds passed a load in one search and
 failed a lower one in another (seed {{caphi.nm.seed}}: {{caphi.nm.pass}} passed, {{caphi.nm.fail}} failed), so we report medians and ranges, and differences inside
 the ranges should be read as noise until capacity is measured as a throughput curve, delivered against offered load,
-which is the macroscopic fundamental diagram itself. The tables of sections 4–7 rest on two or three seeds each, which
+which is the macroscopic fundamental diagram itself. The retrofit searches add a second dependence: each round's
+search interval is centred on the last round's estimate, so a comparison between two arms can turn on where each search
+began. The tables of sections 4–7 rest on two or three seeds each, which
 is few. The city is small (300 m, trips of 300–400 m), streets wider than 4 × 4 cells do
 not yet work (cars miss their turns), and junctions in the retrofit study were picked in batches.
 

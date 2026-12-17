@@ -129,7 +129,11 @@ export function tokens() {
     t['flat.road'] = (flatRoad / 1000).toFixed(1); t['cube.road'] = (cubeRoad / 1000).toFixed(1);
     t['flat.perroad'] = ((c0.cap / cubeRoad) / (fr.cap / flatRoad)).toFixed(2); }
   for (const [k, rs] of Object.entries(KRUNS)) for (const r of capacityRows(rs)) t[`k${k}.${r.d}.${Math.round(r.f * 100)}`] = (r.medCeil ? 'at least ' : '') + x2(r.cap);
-  if (CAPRUN) t['cap.ceil'] = x2(bounds(CAPRUN).ceil);
+  if (CAPRUN) { t['cap.ceil'] = x2(bounds(CAPRUN).ceil);
+    // the main search's highest trial, and how many unbridged cube seeds passed it (every test) or failed only it
+    const top = CAPRUN.hi * (CAPRUN.lo / CAPRUN.hi) ** (1 / 2 ** CAPRUN.steps), c0s = tagged(CAPRUN).filter((r) => r.d === 'cube' && r.f === 0 && r.dim === 3);
+    const words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+    t['cap.top'] = x2(top); t['cap.ceilN'] = words[c0s.filter((r) => r.ceil).length]; t['cap.topFail'] = words[c0s.filter((r) => !r.ceil && r.capacity > Math.sqrt(top * CAPRUN.hi * (CAPRUN.lo / CAPRUN.hi) ** (1 / 2 ** (CAPRUN.steps - 1))) / 1.001).length]; }
   const nm = nonMonotone(), nm0 = nm.find((x) => x.passIn === 'main') ?? nm[0];
   if (nm0) Object.assign(t, { 'caphi.nm.n': ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][new Set(nm.map((x) => x.seed)).size], 'caphi.nm.seed': String(nm0.seed), 'caphi.nm.pass': x2(nm0.pass), 'caphi.nm.fail': x2(nm0.fail),
     'caphi.nm.passIn': nm0.passIn, 'caphi.nm.failIn': nm0.failIn, 'caphi.nm.cap': x2(nm0.capThere) });
@@ -235,6 +239,7 @@ export function claims8() {
     { id: 'rf.ring.first2', text: 'the first two roundabouts at the cube\'s worst junctions lower its median under both rules', holds: both.every(([, c]) => at('cube.ring.need', 2, c).cap < at('cube.ring.need', 0, c).cap), value: both.map(([r, c]) => `${r}: ${at('cube.ring.need', 0, c).cap.toFixed(2)} → ${at('cube.ring.need', 2, c).cap.toFixed(2)}`).join('; ') },
     { id: 'rf.ring.steady', text: 'under the steady crossing, where a roundabout switches the pull-away rule on, roundabouts appear to raise the diamond above none', holds: Math.max(...ringCaps(rc0, 'diamond')) > at('diamond.ring.need', 0, rc0).cap, value: `none ${at('diamond.ring.need', 0, rc0).cap.toFixed(2)}, best ${Math.max(...ringCaps(rc0, 'diamond')).toFixed(2)}` },
     { id: 'rf.rule', text: 'the pull-away rule alone, no retrofit, raises the diamond\'s median and not the cube\'s', holds: at('diamond.ring.need', 0).cap > at('diamond.ring.need', 0, rc0).cap && at('cube.ring.need', 0).cap <= at('cube.ring.need', 0, rc0).cap, value: ['cube', 'diamond'].map((d) => `${d} ${at(`${d}.ring.need`, 0, rc0).cap.toFixed(2)} → ${at(`${d}.ring.need`, 0).cap.toFixed(2)}`).join('; ') },
+    { id: 'rf.rings24', text: 'the same 24 random rings on the diamond, the rule on in both runs, give medians on opposite sides of the rule alone', holds: (at('diamond.ring.random', 24).cap - at('diamond.ring.need', 0).cap) * (at('diamond.ring.random', 24, rc0).cap - at('diamond.ring.need', 0).cap) < 0, value: `${at('diamond.ring.random', 24).cap.toFixed(2)} and ${at('diamond.ring.random', 24, rc0).cap.toFixed(2)} against ${at('diamond.ring.need', 0).cap.toFixed(2)}` },
   ];
 }
 /** Appendix A's claims, each as the text states it. */

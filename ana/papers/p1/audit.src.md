@@ -106,7 +106,7 @@ a model without queue storage ranks first the designs that lock in A5.
 
 ## A7. Short streets under lights and rings (table 5)
 
-**Problem.** The grid and three patterns on one road budget ({{v.road_km}} km in a {{v.city_m}} m cube): Kelvin's foam,
+**Problem.** The grid and three patterns on one road budget (a target of {{v.road_km}} km in a {{v.city_m}} m cube; achieved: {{pt.road}}, the woodpile {{pt.woodpile}}): Kelvin's foam,
 the diamond lattice and Voronoi cells (random and relaxed), with lights and with rings, at ×0.5 and ×1, one centre and
 four. Run with each of the two crossing rules above.
 
@@ -130,8 +130,8 @@ built as a pattern, the diamond lattice and Kelvin's foam with two-phase lights,
 junctions of four or more bridged (streets pass through in most-opposite pairs), and the cube's 64 blocks laid flat as an
 8 × 8 grid with four-way lights and the same demand a block. A load is *sustained* if over the last five minutes the cars
 on the road (counted every 10 s) grow, by least squares, by less than a tenth of the trips started a minute, and the
-trips started are within three Poisson standard deviations of nominal demand (the steady test above is too coarse
-here). Report the median and range over seeds.
+trips started fall short of nominal demand by no more than three Poisson standard deviations (one-sided); a run whose
+completions after minute 2 are under half its starts fails at minute 6 (the steady test above is too coarse here). Report the median and range over seeds.
 
 {{table:capacity}}
 
@@ -150,7 +150,8 @@ the steady crossing (where any roundabout switches that rule on for the whole ne
 
 **Agreement:** on the cube, bridging the worst never beating random under either rule; on the diamond, no consistent
 sign between the worst and random; with the rule everywhere, no roundabout retrofit above none; the first two
-roundabouts at the cube's worst junctions lowering it; the rule alone raising the diamond and not the cube.
+roundabouts at the cube's worst junctions lowering it; the rule alone raising the diamond and not the cube. (The sign of 24 random roundabouts against the rule alone on the
+diamond turns on the search interval each round inherits; compare the arms at common loads instead.)
 
 ## A10. A published result: the signalised ring (Appendix A; minutes)
 
@@ -197,8 +198,9 @@ engine by the ledger (`test/paper.selftest.mjs`).
   flat city still locks at ×0.5 on the new test; it was replaced by the 64-block one, the cube's own blocks laid flat,
   which is the like-for-like baseline. A reader may well prefer to see the 16-block result too: it is a flat city with
   a quarter of the cube's blocks and so not comparable per block, which is why it is not in the table.
-- **The cube's capacity was searched a second time.** In the main run every unbridged cube seed passed the search's
-  ceiling, so its unbridged and 25% rows were searched again between {{caphi.lo}} and {{caphi.hi}} (`capacity-hi`), the
+- **The cube's capacity was searched a second time.** In the main run {{cap.ceilN}} of the eight unbridged cube seeds passed
+  every test up to the highest trial, {{cap.top}}, and the other {{cap.topFail}} failed only that trial (the ceiling,
+  {{cap.ceil}}, was never itself tested), so its unbridged and 25% rows were searched again between {{caphi.lo}} and {{caphi.hi}} (`capacity-hi`), the
   same test and seeds, and the table takes those rows from it. Near the threshold a verdict is not monotone in the load:
   seed {{caphi.nm.seed}} passed {{caphi.nm.pass}} in the {{caphi.nm.passIn}} run and failed {{caphi.nm.fail}} in the {{caphi.nm.failIn}} (its capacity there, {{caphi.nm.cap}}, is what the
   table uses); {{caphi.nm.n}} of the eight seeds disagree between the runs one way or the other.
