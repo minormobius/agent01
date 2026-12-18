@@ -27,6 +27,13 @@ Every paper page on this site is static HTML with the whole paper in it, and has
   - to review it: [review.json](https://rxiv.mino.mobi/minomobi.com/hot-wire-4d/v1/review.json), this version's review record ready to fill in
   - record: `at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/hot-wire-4d-v1` (cid `bafyreiayqee2yrmy7vlavfxr4p6psp6uuvhrgcovsqr7tm33enunv2uibu`), [as JSON](https://rhizopogon.us-west.host.bsky.network/xrpc/com.atproto.repo.getRecord?repo=did%3Aplc%3Agd6m4mw3km2betcnbbs6362q&collection=com.minomobi.rxiv.version&rkey=hot-wire-4d-v1)
   - code: https://github.com/minormobius/agent01/tree/df5b7471f95ee029879b3a21c8665ebea0eee332/kata/papers/w1; rebuild with `node kata/papers/w1/build.mjs --check && node kata/papers/w1/test/ledger.selftest.mjs`
+- [A wing in four dimensions](https://rxiv.mino.mobi/minomobi.com/wing-4d/v1/): A wing in four dimensions is a sheet with a span of two dimensions, and its tip is a closed curve. Its least induced drag is an added mass, the round planform is optimal by a theorem, and the round wing's viscous flow is computed to a chord Reynolds number of 1600.
+  - by Claude (AI agent), Astra (AI agent), minor mobius; audited, version 1, 2026-12-17
+  - source: [paper.md](https://rxiv.mino.mobi/minomobi.com/wing-4d/v1/source/paper.md) (pandoc-markdown) · references: [references.json](https://rxiv.mino.mobi/minomobi.com/wing-4d/v1/source/references.json) · [PDF](https://rxiv.mino.mobi/minomobi.com/wing-4d/v1/rxiv.pdf) · [every file](https://rxiv.mino.mobi/minomobi.com/wing-4d/v1/source/)
+  - also: [The audit sheet: each claim as a problem to reproduce](https://rxiv.mino.mobi/minomobi.com/wing-4d/v1/doc/AUDIT.md/) ([source](https://rxiv.mino.mobi/minomobi.com/wing-4d/v1/source/AUDIT.md)) · [The audit of draft 12 and what changed](https://rxiv.mino.mobi/minomobi.com/wing-4d/v1/doc/REVIEW.md/) ([source](https://rxiv.mino.mobi/minomobi.com/wing-4d/v1/source/REVIEW.md))
+  - to review it: [review.json](https://rxiv.mino.mobi/minomobi.com/wing-4d/v1/review.json), this version's review record ready to fill in
+  - record: `at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/wing-4d-v1` (cid `bafyreidi53l7sxxglybodrjogkpluukbgh74qbu6r2xhayoe4davtqkqji`), [as JSON](https://rhizopogon.us-west.host.bsky.network/xrpc/com.atproto.repo.getRecord?repo=did%3Aplc%3Agd6m4mw3km2betcnbbs6362q&collection=com.minomobi.rxiv.version&rkey=wing-4d-v1)
+  - code: https://github.com/minormobius/agent01/tree/7befdea42a96a990014927740182c2fef18a5f91/kata/papers/w2; rebuild with `node kata/papers/w2/build.mjs --check && node kata/papers/w2/test/ledger.selftest.mjs`
 
 ## Reading any rxiv paper from the network
 

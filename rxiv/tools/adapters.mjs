@@ -95,7 +95,7 @@ export function fourP1() {
        so the text reads as before;
      - links "figure N" to the figure, as kata's build does;
      - makes every other relative link absolute under the paper's home. */
-function figuresFromHtml(html) {
+function figuresFromHtml(html, imgLive = false) {
   const figs = new Map();
   const unesc = (s) => s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim();
   for (const m of html.matchAll(/<figure[^>]*id="fig(\d+)"[^>]*>([\s\S]*?)<\/figure>/g)) {
@@ -106,7 +106,8 @@ function figuresFromHtml(html) {
     let group = "";
     for (const t of body.matchAll(/<div class="sub">([^<]*)<\/div>|<(?:div|button)[^>]*?(?:data-live="([^"]*)")?[^>]*>\s*<img[^>]*src="([^"]+)"[^>]*>\s*(?:<span>([^<]*)<\/span>)?/g)) {
       if (t[1] !== undefined) { group = unesc(t[1]); continue; }
-      const live = t[2] ? unesc(t[2]) : "", label = unesc(t[4] || "");
+      const onImg = imgLive ? (t[0].match(/<img[^>]*data-live="([^"]*)"/) || [])[1] : "";
+      const live = t[2] ? unesc(t[2]) : onImg ? unesc(onImg) : "", label = unesc(t[4] || "");
       panels.push({ src: t[3], label: group && label ? `${group}: ${label}` : label || group, live });
     }
     figs.set(n, { panels, caption: cap });
@@ -143,13 +144,13 @@ function doiIn(t) {
     else return d;
   }
 }
-function kataPaper({ dir, home, docs, refsMd, refCols, citeRe, citeTo }) {
+function kataPaper({ dir, home, docs, refsMd, refCols, citeRe, citeTo, imgLive }) {
   const files = [];
   const REF = refTable(readText(`${dir}/${refsMd}`), refCols);
   const keys = new Set(REF.map((r) => r.key));
   for (const d of docs) {
     let md = readText(`${dir}/${d.from}`);
-    const figs = figuresFromHtml(readText(`${dir}/${d.html}`));
+    const figs = figuresFromHtml(readText(`${dir}/${d.html}`), imgLive);
     // citations (outside code spans), then links to figures, then the figures themselves, so neither pass
     // touches a figure's panels or caption
     md = md.split(/(`[^`\n]*`)/).map((part, i) => (i % 2 ? part : part.replace(citeRe, (all, ...g) => citeTo(all, g, keys)))).join("");
@@ -210,5 +211,33 @@ export function kataW1() {
   };
 }
 
-export const ADAPTERS = { "four-p1": fourP1, "kata-r1": kataR1, "kata-w1": kataW1 };
+/* kata · W2 · A wing in four dimensions. W1's shape: bare [K] tags, one document, the audit sheet and the audit beside it.
+   Its figure 1 is six panels drawn by CAD⁴, each with a live view named on the <img> (imgLive). The paper's own
+   reference list (its last section) is dropped: the reader prints the bibliography from references.json. */
+export function kataW2() {
+  const dir = "kata/papers/w2", home = "https://kata.mino.mobi/papers/w2/";
+  const files = kataPaper({
+    dir, home, refsMd: "REFERENCES.md", imgLive: true,
+    refCols: { min: 5, read: (c) => ({ text: c[2], checked: checkedFrom(c[4]), note: `Content used: ${c[3]}. Status: ${c[4]}.` }) },
+    docs: [
+      { from: "DRAFT.md", html: "paper.html", path: "paper.md", role: "document" },
+    ],
+    citeRe: /\[([A-Za-z]{1,4}\d?)\]/g,
+    citeTo: (all, g, keys) => (keys.has(g[0]) ? `[@${g[0]}]` : all),
+  });
+  files.push(fileOf("AUDIT.md", `${dir}/AUDIT.md`, "supplement", { title: "The audit sheet: each claim as a problem to reproduce" }));
+  files.push(fileOf("REVIEW.md", `${dir}/REVIEW.md`, "review", { title: "The audit of draft 12 and what changed" }));
+  for (const f of files) if (f.text !== undefined && f.path.endsWith(".md")) f.text = absolutize(f.text, files, home);
+  const doc = files.find((f) => f.path === "paper.md"); doc.text = doc.text.replace(/\n## References\n[\s\S]*$/, "\n");
+  const paper = doc.text;
+  return {
+    title: title(paper), abstract: section(paper, "Abstract"), authors: byline(W2_BYLINE),
+    statusNote: (paper.match(/^\*(Draft [^*]+)\*$/m) || [])[1],
+    source: { format: "pandoc-markdown", entry: "paper.md", bibliography: "references.json", citationStyle: "label", files },
+  };
+}
+/* the PI's decision of 2026-12-17: Astra, the auditor, is an author here as on R1 and W1 */
+const W2_BYLINE = "Claude · Astra · minor mobius";
+
+export const ADAPTERS = { "four-p1": fourP1, "kata-r1": kataR1, "kata-w1": kataW1, "kata-w2": kataW2 };
 void existsSync; void basename;

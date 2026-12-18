@@ -7310,6 +7310,23 @@
       ]
     },
     {
+      "n": "kata-wing4",
+      "u": "https://kata.mino.mobi/wing4/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-04",
+      "b": "2026-12-04",
+      "p": "kata",
+      "surface": "kata",
+      "d": "WING⁴: a wing in four dimensions has a span of two dimensions, so its planform has a shape. Its least induced drag is a disc's added mass (Munk's theorem one dimension up) and the round wing is the best. A live lift and drag calculator and the planform comparison; linear theory, work in progress.",
+      "tags": [
+        "math",
+        "canvas",
+        "simulation"
+      ]
+    },
+    {
       "n": "rxiv",
       "u": "https://rxiv.mino.mobi",
       "c": "bluesky",
@@ -7936,6 +7953,16 @@
       "glob": "rxiv/minomobi.com",
       "kind": "content",
       "reason": "the author page of minomobi.com on rxiv, baked by rxiv/tools/prerender.mjs; linked from every paper"
+    },
+    {
+      "glob": "kata/wing4/flow",
+      "kind": "content",
+      "reason": "the computed-flow viewer inside WING⁴ (kata.mino.mobi/wing4/flow/): streamlines and pressure round the round wing, in slices"
+    },
+    {
+      "glob": "kata/papers/w2",
+      "kind": "content",
+      "reason": "redirects to the wing paper (kata.mino.mobi/papers/w2/paper.html)"
     }
   ],
   "$notListed": "Reachable endpoints deliberately kept off the landing page. kind=internal: build output or source dirs. kind=content: real pages inside an already-listed site. kind=pending: a genuine sub-site that is not catalogued yet — the backlog, printed by `node scripts/catalogue-coverage.mjs --pending`. Rules are first-match-wins, and a rule matching nothing fails the gate.",

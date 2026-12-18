@@ -71,6 +71,29 @@
           "code": { "repo": "https://github.com/minormobius/agent01", "commit": "df5b7471f95ee029879b3a21c8665ebea0eee332", "path": "kata/papers/w1", "reproduce": "node kata/papers/w1/build.mjs --check && node kata/papers/w1/test/ledger.selftest.mjs" }
         }
       ]
+    },
+    {
+      "rkey": "wing-4d",
+      "series": "kata.mino.mobi, paper W2",
+      "summary": "A wing in four dimensions is a sheet with a span of two dimensions, and its tip is a closed curve. Its least induced drag is an added mass, the round planform is optimal by a theorem, and the round wing's viscous flow is computed to a chord Reynolds number of 1600.",
+      "subjects": ["physics.flu-dyn", "math.AP"],
+      "keywords": ["four spatial dimensions", "induced drag", "lifting-line theory", "fractional Laplacian", "vortex lattice", "finite elements"],
+      "thumbnail": "kata/papers/w2/og.png",
+      "links": [
+        { "url": "https://kata.mino.mobi/cad4/#wing", "title": "The wings in CAD⁴: turn the slice, move it through w", "kind": "interactive" },
+        { "url": "https://kata.mino.mobi/wing4/flow/", "title": "The computed flow, drawn in any slice", "kind": "interactive" },
+        { "url": "https://kata.mino.mobi/wing4/", "title": "The wing law, live", "kind": "interactive" },
+        { "url": "https://kata.mino.mobi/papers/w2/paper.html", "title": "The paper on its home site", "kind": "home" }
+      ],
+      "versions": [
+        {
+          "version": 1,
+          "adapter": "kata-w2",
+          "status": "audited",
+          "createdAt": "2026-12-17T00:00:00.000Z",
+          "code": { "repo": "https://github.com/minormobius/agent01", "commit": "7befdea42a96a990014927740182c2fef18a5f91", "path": "kata/papers/w2", "reproduce": "node kata/papers/w2/build.mjs --check && node kata/papers/w2/test/ledger.selftest.mjs" }
+        }
+      ]
     }
   ]
 }
