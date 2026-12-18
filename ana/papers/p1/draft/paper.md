@@ -26,7 +26,7 @@ peak, though a static assignment, with no queues that take up room, ranks them f
 between junctions across designs (the cubic grid, 72 m of route per junction, carries ×2.65 of the
 peak, 2.3 times its blocks laid flat on half the road; the diamond lattice, 37 m,
 ×0.83), but spacing bought by bridging junctions lowers it in every design.
-A plan grown by the slime mould's rule from the city's own demand comes second, at ×1.76: organising a city
+A plan grown by the slime mould's rule from the city's own demand comes second of the designs without bridges, at ×1.76: organising a city
 better than in blocks will be hard. A highway one slice up, with ramps that only merge, raises what ring cities complete at the peak by
 29%–54%, though with one centre none quite holds it.
 
@@ -595,9 +595,10 @@ histories, reported as the fraction sustained against load.
 
 Can a plan that is not a lattice beat the grid on its own road? We grow one by the rule the slime mould *Physarum
 polycephalum* follows when it builds a network between food sources [@tero2007], the rule that grew a copy of the
-Tokyo rail network [@tero2010]. Every candidate street is a tube of conductance D per metre. A flow Q runs through the
-tubes from the land's homes to its jobs by Kirchhoff's laws, and each tube relaxes toward the flux it carries,
-$\dot D = |Q|^\mu - D$ with μ = 1, so tubes that carry little wither. The candidates are a cubic lattice of streets
+Tokyo rail network [@tero2010]. Every candidate street is a tube of conductance D per metre. For each of 64 sinks
+drawn by the land's jobs, every home sends its share of a unit flow there at once, by Kirchhoff's laws, and each tube
+relaxes toward the flux it carries, averaged over the sinks: $\dot D = \langle |Q|^\mu \rangle - D$ with μ = 1, so
+tubes that carry little wither. Every plan was cut after 300 steps, still changing slowly. The candidates are a cubic lattice of streets
 36 m or 48 m apart, or 72 m apart with the diagonals of every face (two crossing diagonals are never both kept), and
 the demand is each seed's own land. The strongest tubes are kept until the plan's streets add up to the cube's road
 (21.53–21.60 km), and the plan is laid out with tubes and two-phase lights like any pattern of section [6](#sec-6)
@@ -625,19 +626,25 @@ lattice with the face diagonals offered (grey): fewer junctions, the largest joi
 | Kelvin | ×0.61 (≤ 0.11–0.96) | 38 m | 7.1 | 1.48 |
 
 : **Table 9.** Every unbridged design by capacity: the cube, the flat city (on its own, shorter road) and the two
-patterns of table 7, and the three grown plans on the cube's road, 8 seeds each and the same search.
+patterns of table 7, and the three grown plans on the cube's road, 8 seeds each and the same test. The cube's
+capacity is from table 7's extended search (×1.00 to ×8.00); the others searched ×0.10 to ×2.50.
 
-The best grown plan comes second: grown on the 48 m lattice, it carries ×1.76, more than the flat city and both
-patterns, and the cube still carries 1.5 times as much. Among the plain lattices, spacing sets the order
+The best grown plan comes second of the unbridged designs: grown on the 48 m lattice, it carries ×1.76, more than the flat city and both
+patterns, and the cube still carries 1.5 times as much. The verdicts behind it count the trend of cars on the
+road; the independent audit found that a test also asking nine in ten of the trips started to finish would hold the
+48 m plan to at most ×1.59, the other designs not rescored (item A11 of the
+[audit sheet](https://github.com/minormobius/agent01/blob/claude/epic-mayer-y28tpl/ana/papers/p1/AUDIT.md)). Among the plain lattices, spacing sets the order
 again: grown on 36 m, routes meet a junction every 41 m and the plan carries ×1.06; on 48 m,
 51 m and ×1.76. The diagonal plan breaks the pattern. Its routes are straighter than the cube's
 (detour 1.33 against 1.49) and cross fewer junctions (2.8 a trip against
-3.9, 84 m apart), yet it carries ×1.12. Two things could cost it, and we have not
-separated them: its largest junctions join as many as 12 streets (figure [9](#fig-9)c) on two phases, each phase mixing many
-movements, and the rule itself gathers flow onto a few trunks where capacity wants it spread. Either way the loss is
-the rule's choice, not the lattice's: on the 72 m lattice the cube's streets are exactly the axis edges and spend the
-whole road, and on the 36 m lattice each is two edges, so the grid was there to be kept. *Physarum* builds for the
-cost of transport. The capacity test rewards queue room behind every conflict, spread evenly, with every turn
+3.9, 84 m apart), yet it carries ×1.12. Three things could cost it, and we have not
+separated them: its largest junction joins 12 streets on seed 1 (figure [9](#fig-9)c) and up to
+13 over the seeds, on two phases, each phase mixing many movements; the rule itself gathers flow onto a
+few trunks where capacity wants it spread; and the lights built for the plan. The last is not small: on the grid
+itself, near its threshold, reversing which of two phases goes first at 37 junctions turns a pass
+into a fail (audit item A11). What the lattice allowed is not the cause: on the 72 m lattice the cube's streets are exactly the
+axis edges and spend the whole road, and on the 36 m lattice each is two edges, so the grid was there to be kept, and
+the growth ranked other streets first. *Physarum* builds for the cost of transport. The capacity test rewards queue room behind every conflict, spread evenly, with every turn
 served everywhere, and on this road the cubic grid is close to that already.
 
 ## 9 · Discussion {#sec-9}
@@ -665,7 +672,7 @@ away; it is operations rather than construction, and it did nothing for the cube
 top of it, our searches do not resolve (section [8.2](#sec-8-2)).
 
 **Beating the grid.** A plan grown from the city's own demand, by a rule that reproduces a real rail network, comes
-second to the grid and well behind it (section [8.3](#sec-8-3)). Every design we have tried that beats the cube on a
+second of the designs without bridges, well behind the grid (section [8.3](#sec-8-3)). Every design we have tried that beats the cube on a
 route measure, closer to straight or with fewer junctions to cross, loses to it on capacity. Organising a city better
 than in blocks will be hard: what wins is not the shortest route but queue room spread evenly behind every conflict,
 which the cube's uniform junctions give.
@@ -687,7 +694,7 @@ different axes that can cross without meeting. Its grid cut to four-way junction
 than the six-way grid at every size. On one road budget, what decides which designs hold a realistic peak is the queue
 room between junctions, which three-dimensional patterns and roundabouts spend first; a static assignment, blind to it,
 misranks them. Capacity follows the spacing between junctions across designs but cannot be bought by bridging
-junctions in number or by retrofitting the worst of them, and a plan grown from demand comes second to it. A highway one slice up, whose ramps only merge, raises it, though
+junctions in number or by retrofitting the worst of them, and a plan grown from demand comes second to it among designs without bridges. A highway one slice up, whose ramps only merge, raises it, though
 with one centre not to the peak. Next: capacity as a
 throughput curve, grown cities with many histories, a static model that knows storage, and a larger city.
 

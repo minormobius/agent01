@@ -753,10 +753,20 @@ growth is GROW (`../grow/`).
 The question moves from "does a grown plan beat the grid" to "does any plan, and how would we search for one". The plan,
 in order:
 
+0. **Make the lights a fixed function of the streets** (astra's A11 audit). Today the two-phase partition breaks ties
+   by enumeration order and every light starts its first group together, so the same streets ranked differently get
+   different lights; on the grid, reversing phase order at 37 junctions flipped a pass. Before comparing objectives:
+   order each junction's arms by geometry, break equal partitions by a fixed rule, define the starting phase by a
+   common rule, and test that shuffling edge and vertex order leaves streets, groups and green times unchanged. Report
+   deliveries beside each verdict (the slope test can pass a city finishing under 90% of its starts), and replay
+   several common demand histories per comparison.
 1. **The control.** On the 72 m + diagonals lattice, which holds the grid exactly, run objectives that spread load
    instead of gathering it, and ask whether any finds its way back to the grid (or past it). Candidates: a cap on
    streets a junction (≤ 6, ≤ 4); a congestion cost in the update, D ← D + dt(g(|Q|) − D) with g saturating,
    |Q|^μ/(1 + |Q|/Q₀); μ well below 1 (the probe's μ = 0.8 hardly mattered on 36 m, so expect to need more than μ).
+   Also the flux as Tero wrote it, E |Q| over home–sink pairs, against ours, |E Q| per sink (it moves 73–108 of 450
+   pieces; at ×1.672 the 48 m plan grown with uniform weights passed 2/8 and with per-pair magnitudes 1/8, against
+   5/8 for ours: one load, exploratory, from the audit).
    If one recovers the grid, the objective story is measured, not argued.
 2. **The overlay (a ground structure).** Lay several networks over each other as one candidate set, after Dorn,
    Gomory & Greenberg's ground structure for trusses: the cube grid, 48 m, the diamond lattice, Kelvin's foam, face

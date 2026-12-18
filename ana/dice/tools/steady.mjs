@@ -1,8 +1,11 @@
 // The steady test of a capacity search (tools/capacity.mjs, tools/retrofit.mjs). Run C (a net.js sim with land, its
 // demand set) for MINS minutes, counting the cars on the road every 10 s. Steady if, over the last five minutes, that
-// count's least-squares slope is under a tenth of the trips started a minute (the city completes at least 90% of what it
-// starts, read from the trend), and the trips started fall no more than three standard deviations short of the demand. Given up at minute 6 if since
+// count's least-squares slope is under a tenth of the trips started a minute, and the trips started fall no more than three standard deviations short of the demand. Given up at minute 6 if since
 // minute 2 it has completed under half the trips it started.
+//
+// The slope is a trend, not a count of deliveries: a city can pass while finishing fewer than 90% of the trips it starts
+// in the window (astra's A11 audit: the 48 m grown plan, seed 2 at ×1.672, started 1,603, finished 1,390 and passed).
+// Report deliveries beside the verdict when that matters.
 //
 // Why not the test of tools/patterns.mjs and microland.mjs (completions in the last four minutes against the nominal
 // demand, and the change in the count between two minutes): near the bottom of a search those windows hold a few

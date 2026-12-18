@@ -91,9 +91,9 @@ function ui() {
   const rows = [['lattice', `${LATTICES[st.key].name}: ${cand.verts.length} nodes, ${cand.edges.length} candidate streets`], ['land', `seed ${st.seed}: ${parts.centres.length} centre${parts.centres.length > 1 ? 's' : ''} of jobs, 64 sinks`],
     ['tubes alive', `${alive} of ${cand.edges.length} (drawn: D over 3% of the top 3%'s)`]];
   if (st.plan) { const p = st.plan; rows.push(['road', `${(p.road / 1000).toFixed(2)} km of ${(ROAD / 1000).toFixed(1)}`], ['streets', String(p.streets)], ['junctions', `${p.junctions} (three or more streets), ${p.bends} bends`], ['streets a junction', `${p.perJunction.toFixed(1)}, the largest ${p.largest}`], ['the grid', '125 junctions of six streets']); }
-  else rows.push(['plan', st.running ? 'growing: cut when it settles' : 'paused']);
+  else rows.push(['plan', st.running ? 'growing: cut when it settles or at 300 steps' : 'paused']);
   $('facts').innerHTML = rows.map(([a, b]) => `<i>${a}</i><span>${b}</span>`).join('');
-  $('paperNote').innerHTML = `In <a href="../papers/p1/draft/paper#sec-8-3">paper 1</a>, plans grown on the ${LATTICES[st.key].name} at μ = 1 carried <b>×${PAPER[st.key].toFixed(2)}</b> of the realistic peak before locking (median over eight cities); the grid on the same road, <b>×${PAPER.cube.toFixed(2)}</b>. ${st.key === '48' ? 'Second only to the grid.' : st.key === '72d' ? 'Straighter routes than the grid and fewer junctions, yet well under half its capacity: some of its junctions join a dozen streets.' : 'Junctions every 41 m of route: too little queue room between them.'}`;
+  $('paperNote').innerHTML = `In <a href="../papers/p1/draft/paper#sec-8-3">paper 1</a>, plans grown on the ${LATTICES[st.key].name} at μ = 1 carried <b>×${PAPER[st.key].toFixed(2)}</b> of the realistic peak before locking (median over eight cities); the grid on the same road, <b>×${PAPER.cube.toFixed(2)}</b>. ${st.key === '48' ? 'Second of the designs without bridges, behind the grid.' : st.key === '72d' ? 'Straighter routes than the grid and fewer junctions, yet well under half its capacity: some of its junctions join a dozen streets.' : 'Junctions every 41 m of route: too little queue room between them.'}`;
   $('muV').textContent = st.mu.toFixed(2);
   $('legend').innerHTML = AXN.map((n, k) => `<span class="sw" style="background:${AX[k]}"></span>${n}`).join('<br>') + (LATTICES[st.key].diag ? `<br><span class="sw" style="background:${DIAG}"></span>diagonal` : '') + `<br><span class="sw" style="background:#ff66b8;border-radius:50%"></span>jobs<br><span class="sw" style="background:${GOLD};border-radius:50%"></span>sinks`;
   for (const b of document.querySelectorAll('#lat button')) b.classList.toggle('on', b.dataset.k === st.key);
@@ -102,7 +102,7 @@ function setShow(v) { st.show = v; for (const b of document.querySelectorAll('#s
 let toastT; function toast(s) { const t = $('toast'); t.textContent = s; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); }
 function cut(auto) {
   toast('cutting the tubes to 21.6 km of road…');
-  setTimeout(() => { st.plan = plan(grow.cand, grow.G.D); setShow('streets'); ui(); if (auto) toast(`settled at step ${grow.G.it}: ${st.plan.junctions} junctions on 21.6 km`); }, 30);
+  setTimeout(() => { st.plan = plan(grow.cand, grow.G.D); setShow('streets'); ui(); if (auto) toast(`${grow.G.change < 1e-5 ? 'settled' : 'stopped after 300 steps (still changing, as in the paper)'} at step ${grow.G.it}: ${st.plan.junctions} junctions on 21.6 km`); }, 30);
 }
 
 // ---- input: drag to turn, drag a glow to move a centre of jobs, pinch or wheel to zoom ----

@@ -9,8 +9,10 @@
 //   cube grid's own junction centres among its nodes; optionally each lattice square's two face diagonals (two that
 //   cross may never both be kept).
 // - **Demand.** Every node is a source by the land's homes at it (assign.js `sampleLand`, as the capacity test draws
-//   it), and a fixed sample of `sinks` nodes drawn by jobs drains it, one sink at a time; F = mean over sinks of
-//   |Q|^μ, so the update is the expectation of Tero's random-pair rule and converges. No land: homes and jobs uniform.
+//   it), and a fixed sample of `sinks` nodes drawn by jobs drains it, one sink at a time, every home sending its share
+//   at once; F = mean over sinks of |Q|^μ. This is not the expectation of Tero's random-pair rule: for one sink, the
+//   simultaneous flow is |E Q| over homes where pairs drawn one at a time average E |Q| (astra's A11 audit: switching
+//   the two changes 73–108 of 450 pieces of the 48 m plans). No land: homes and jobs uniform.
 //   One banded Cholesky factorisation per step serves every sink (the lattice's node order makes L banded).
 // - **Keeping the road.** Candidates ranked by their final D; the strongest kept until the plan's road (streets centre
 //   to centre after dead ends are dropped and only the largest connected piece is kept, exactly the `skRoad` that

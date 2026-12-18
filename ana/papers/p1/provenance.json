@@ -20,8 +20,8 @@
   },
   {
    "file": "data/recorded.json",
-   "bytes": 1065,
-   "sha256": "0bed72851174fe46b3c7949bb74d5e12cadbd38ba4b95e8afe3e8726e5df12cc",
+   "bytes": 1115,
+   "sha256": "41b06b8286c54e902fbf74c055c33a4179c57e7abbaf66c0473470dfecd36e96",
    "madeBy": "by hand: the model constants and a few recorded values (AUDIT.md names each)"
   },
   {

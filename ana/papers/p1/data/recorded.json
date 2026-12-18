@@ -37,6 +37,8 @@
   "lock_on_rings": 186,
   "ramp_t_stopped": 194,
   "ramp_t_elsewhere": 108,
-  "highway_v0": 25
+  "highway_v0": 25,
+  "a11_strict48": "1.59",
+  "a11_flip_nodes": 37
  }
 }

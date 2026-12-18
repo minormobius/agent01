@@ -212,6 +212,29 @@ we would call it reproduced if the medians keep the order: the cube first, the b
 the diamond lattice and Kelvin's foam, and the diagonal plan below the 48 m plan despite its fewer junctions a trip.
 The capacities themselves to within the seeds' range.
 
+**Audited** (astra, 2026-12-18; cards c-astra-a11-growth, -signals and -delivery on the four-d board; report in
+`audits/astra/four-d/c-bbb1af1edf08b/`). Reproduced: an independent solver and cut (Python, SciPy) matched all 24
+plans street for street (final D within 8 × 10⁻¹⁶), the grid among the candidates exactly, every median, range and
+route column of table 9, and all 28 replayed verdicts. Dropping any two seeds keeps the cube first and the 48 m plan
+second in all 28 cases. Found, and changed:
+
+- *Second among unbridged designs*: the cube with 25% of junctions bridged reaches ×2.25 (table 7). Said throughout.
+- *The search*: the cube's capacity is from the extended search ×1–×8, the others ×0.1–×2.5; table 9's caption said
+  "the same search". On the truncated search the cube/48 m ratio would be 1.35, not 1.51.
+- *The lights are part of the design*: on the grid, seed 1 at ×2.261, reversing which of two phases goes first at
+  {{v.a11_flip_nodes}} junctions turns a pass into a fail (2,076 trips finished against 1,881). One counterexample near
+  the threshold; no median reverses. The loss of the grown plans belongs to the whole procedure (growth, cut, lights),
+  and §8.3 now says so.
+- *The growth as run*: for one sink, homes send at once, so a tube's flux is |E Q| over homes, not the E |Q| of pairs
+  drawn one at a time that the code's comment claimed (corrected). Switching the two changes 73–108 of 450 pieces of
+  the 48 m plans; doubling the step cap, 0–11. Every plan stopped at the 300-step cap, still changing (last change
+  0.003–0.016); §8.3 and GROW now say so. The diagonal plan's largest junction is {{ph.deg72d}} streets on seed 1 and up
+  to {{ph.deg72dMax}} over the seeds (above 12 arms the lights are assigned greedily).
+- *Deliveries*: the slope test can pass a city that finishes fewer than 90% of the trips it starts (48 m, seed 2 at
+  ×1.672: 1,603 started, 1,390 finished). Asking for 90% as well would hold the 48 m median to at most
+  ×{{v.a11_strict48}}; the other designs were not rescored. The gloss in `steady.mjs` that read the slope as 90% is
+  corrected; §8.1's statement of the rule was right.
+
 ---
 
 ## Not independent: values recorded by hand
@@ -220,7 +243,9 @@ These appear in the text but come from one instrumented run or a selftest's prin
 the ring entry's measured t_c and t_f ({{v.ring_tc}} s and {{v.ring_tf}} s, the dice selftest, *roundabouts*), the
 crown's clearance from other streets ({{v.crown_clearance_m}} m, same), the counts in one monocentric lock-up
 ({{v.lock_ring_entries}} cars at ring entries, {{v.lock_on_rings}} on the rings beside them), and the ramp foot's stopped
-times ({{v.ramp_t_stopped}} s against {{v.ramp_t_elsewhere}} s). Every model constant quoted above is checked against the
+times ({{v.ramp_t_stopped}} s against {{v.ramp_t_elsewhere}} s). Two come from astra's audit of A11: the junctions
+whose phase order flips a pass ({{v.a11_flip_nodes}}) and the 48 m plan's median under a 90% delivery screen
+(×{{v.a11_strict48}}). Every model constant quoted above is checked against the
 engine by the ledger (`test/paper.selftest.mjs`).
 
 ## Choices made after seeing results
