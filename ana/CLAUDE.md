@@ -273,9 +273,21 @@ One static site: no build, no worker script, no bindings (worker `ana`, assets o
   `test/paper.selftest.mjs` is the ledger: draft current, runs clean, constants equal the engine's, every claim holding.
   When a claim fails, fix the sentence to what the run shows, not the threshold. ACCEL=1 (every design crossing by the
   pull-away rule) is the paper's setting; the a0 twins are the original kinematics, reported in the captions.
-  **Mirror**: `dice/mirror/build.mjs [out] [--check]` stages DICE and the paper as a standalone MIT repo and checks it
-  alone; `.github/workflows/mirror-dice-tangled.yml` pushes it to tangled as `morphyxmino.bsky.social/dice` once that
-  repo exists (until then it stages, tests and skips).
+  **Mirror**: `dice/mirror/build.mjs [out] [--check]` stages DICE, GROW and the paper as a standalone MIT repo and checks
+  it alone; `.github/workflows/mirror-dice-tangled.yml` force-pushes it to `tangled.org/morphyxmino.bsky.social/traffic-first`
+  on any push here touching what it ships (first pushed 2026-12-18; a fresh clone passes `npm run check` and GROW's
+  selftest). The paper's status line and *Data and code* cite it. **Byline: Claude · Astra · minor mobius** (the PI,
+  2026-12-18: Astra, the auditor, is an author, as on four's and kata's papers); *Author contributions* says what the
+  audit did and did not do (it replayed traffic on our engine). **rxiv**: rxiv.mino.mobi is another branch's surface
+  (`claude/hopeful-carson-z6wo62`) and publishing writes public records that cannot be withdrawn, so **the PI publishes
+  it**, sending rxiv's own session to this branch. `papers/p1/rxiv.patch` adds an `ana-p1` adapter (the build's raw-HTML
+  figure grids → Pandoc figure divs with live views; `../figures/` → `figures/`; the References heading dropped; the
+  audit sheet and the ring test's registration as supplements, `provenance.json`, the authors' PDF) and a
+  `streets-as-tubes` entry pinned to `2f456d98`. Applied to that branch at `4879ccd8` with `ana/papers/p1` copied in:
+  pack (26 files, 10 figures, 43 cites), prerender and rxiv's selftest (691/691) pass, and the page renders every panel
+  with its live link. No licence is stated on the record (none of rxiv's papers states one yet): the PI's call. After
+  any change to the paper's source, the pin and the patch are stale: a published version never changes, so a change
+  after publication is a new version.
   **Junction maps** (figures 1, 3–7): `live/scenes.js` builds each panel from DICE's engine (tube walls from street
   frames, lanes from `linkPoint`, movements from `conflictTable`; FIGURES lists panels); `live/bake.mjs [--check]` writes
   `live/data/<id>.json`; `live/index.html` + `view.js` draw one (`?s=<id>`, `&embed`, `&still`), depth-sorted lines on a
