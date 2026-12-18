@@ -7,9 +7,9 @@ export const PANELS = [
   ["a", "wing", { ...SECTION, off: 0 }, "(a) round wing, a/c = 4: the slice x, y, z at w = 0"],
   ["b", "wing", { ...SECTION, off: 3 }, "(b) the same slice at w = 3 chords"],
   ["c", "wingspan", { ...PLAN, off: 0 }, "(c) the same wing: the slice x, z, w at y = 0"],
-  ["d", "wingstrip", { ...PLAN, off: 0, zoom: 0.8 }, "(d) strip wing, endless along w"],
-  ["e", "wingellipse", { ...PLAN, off: 0, zoom: 0.8 }, "(e) elliptic planform, axes 2:1"],
-  ["f", "wingring", { ...PLAN, off: 0, zoom: 0.9 }, "(f) ring planform, hole half the radius"],
+  ["d", "wingring", { ...SECTION, zoom: 1.5, off: 0 }, "(d) ring wing: the slice x, y, z at w = 0"],
+  ["e", "wingring", { ...SECTION, zoom: 1.5, off: 3 }, "(e) the same slice at w = 3 chords"],
+  ["f", "wingring", { ...PLAN, off: 0, zoom: 0.9 }, "(f) the ring wing: the slice x, z, w at y = 0"],
 ];
 export const live = (part, pose, cad = "../../cad4/") => `${cad}?embed&pose=${encodeURIComponent(JSON.stringify(pose))}#${part}`;
 export const panel = ([tag, part, pose, label]) => `<div class="pan"><img src="fig/geo-${tag}.webp" alt="${label}" loading="lazy" width="930" height="930" data-live="${live(part, pose).replace(/&/g, "&amp;")}"><span>${label}</span></div>`;

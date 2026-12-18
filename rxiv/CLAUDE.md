@@ -62,7 +62,9 @@ every field of them at `/lexicons/`.
 
 A published version is **never** changed: its CID is what citations pin. So:
 
-- the paper's source changed → add a `versions` entry in `papers.json` (next number, new `code.commit`), run
+- the paper's source changed → mark the published version `"frozen": true` (pack then copies its record and blobs from
+  the mirror, each checked against its CID, instead of rebuilding it from source that has moved on), add a `versions`
+  entry in `papers.json` (next number, new `code.commit`, a `changes` line the reader shows under the title), run
   `node rxiv/tools/pack.mjs` then `node rxiv/tools/prerender.mjs`, run the selftest, commit, then run rxiv-publish
   (dry run, read it, then apply);
 - only the paper's card changed (summary, links, thumbnail) → edit `papers.json`, pack, prerender, publish: the paper

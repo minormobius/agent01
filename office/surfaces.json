@@ -9902,6 +9902,16 @@
    "age": "hot",
    "parent": "rxiv/minomobi.com/wing-4d",
    "discovered": true
+  },
+  {
+   "id": "rxiv/minomobi.com/wing-4d/v2",
+   "name": "v2",
+   "url": "https://rxiv.mino.mobi/minomobi.com/wing-4d/v2/",
+   "cat": "bluesky",
+   "commits": 0,
+   "age": "hot",
+   "parent": "rxiv/minomobi.com/wing-4d",
+   "discovered": true
   }
  ]
 }

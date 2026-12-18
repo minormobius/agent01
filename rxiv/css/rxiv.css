@@ -120,6 +120,7 @@ ul.files a { display: inline; font-family: var(--mono); font-size: 12px; }
 .author-name a { color: inherit; }
 .sep { color: var(--faint); }
 .status-note { font-size: 15px; font-style: italic; color: var(--soft); margin: 12px 0 0; }
+.changes { font-family: var(--sans); color: var(--soft); margin: 8px 0 0; }
 .tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 16px; font: 13px var(--sans); }
 .tabs a { padding: 5px 10px; border: 1px solid var(--rule); border-radius: 4px 4px 0 0; text-decoration: none; color: var(--soft); }
 .tabs a.on { border-bottom-color: var(--paper); color: var(--ink); font-weight: 600; background: var(--paper); box-shadow: 0 2px 0 var(--accent) inset; }

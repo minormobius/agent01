@@ -300,6 +300,8 @@ We solved it with a vortex lattice carried up one dimension. The wing is cut int
 | The lifting surface | the same code in three dimensions against classical rectangular-wing values (1.460, 2.475 against 1.460, 2.474); section 2's loading returns its drag constant (0.1874); two lattices (0.07%) | audited: independent kernel and energy reconstruction; slopes within 0.09%, drag excess within 0.06 percentage points | a section slope other than 2π done properly; a comparison with a published 3D lattice beyond two aspect ratios |
 | Prior art | a web search of about 35 queries (`PRIOR-ART.md`): Munk for the form; no wing theory above three dimensions found; a qualitative essay on 4D aircraft design [W] | not audited | paywalled, pre-1980, Russian and German literature; an independent search |
 
+**Code and data.** The study scripts, every result file the numbers in this paper are read from, the paper's source and the audit sheet are published under the MIT licence at tangled.org/morphyxmino.bsky.social/wing-four. A check there, which needs only node, rebuilds this text from the result files; the scripts' requirements and running times are in its README. The saved flow states are too large for it and are on the `kata-data` branch of github.com/minormobius/agent01.
+
 ## References
 
 - [BCV] L. Brasco, E. Cinti and S. Vita, A quantitative stability estimate for the fractional Faber–Krahn inequality, J. Funct. Anal. 279 (2020) 108560, arXiv:1901.10845 (Corollary 1.5: a quantitative fractional Saint-Venant inequality in two or more dimensions; statement read).

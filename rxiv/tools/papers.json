@@ -83,15 +83,25 @@
         { "url": "https://kata.mino.mobi/cad4/#wing", "title": "The wings in CAD⁴: turn the slice, move it through w", "kind": "interactive" },
         { "url": "https://kata.mino.mobi/wing4/flow/", "title": "The computed flow, drawn in any slice", "kind": "interactive" },
         { "url": "https://kata.mino.mobi/wing4/", "title": "The wing law, live", "kind": "interactive" },
+        { "url": "https://tangled.org/morphyxmino.bsky.social/wing-four", "title": "The code and data, MIT", "kind": "code" },
         { "url": "https://kata.mino.mobi/papers/w2/paper.html", "title": "The paper on its home site", "kind": "home" }
       ],
       "versions": [
         {
           "version": 1,
           "adapter": "kata-w2",
+          "frozen": true,
           "status": "audited",
           "createdAt": "2026-12-17T00:00:00.000Z",
           "code": { "repo": "https://github.com/minormobius/agent01", "commit": "7befdea42a96a990014927740182c2fef18a5f91", "path": "kata/papers/w2", "reproduce": "node kata/papers/w2/build.mjs --check && node kata/papers/w2/test/ledger.selftest.mjs" }
+        },
+        {
+          "version": 2,
+          "adapter": "kata-w2",
+          "status": "audited",
+          "createdAt": "2026-12-18T00:00:00.000Z",
+          "changes": "Figure 1's bottom row is now the ring wing: at w = 0 its slice shows two separate wings, at w = 3 one, the two joined round through w; each live panel's slider moves the slice along w (or along y, through the thickness, for the planforms). The strip, elliptic and other planforms are in CAD⁴. A paragraph before the references says where the code and data are: an MIT mirror of the study scripts, the result files, the source and the audit sheet on tangled, with a node-only check that rebuilds the text. No number changed.",
+          "code": { "repo": "https://github.com/minormobius/agent01", "commit": "364a337a8ab38808492619a86594d1322cd952c5", "path": "kata/papers/w2", "reproduce": "node kata/papers/w2/build.mjs --check && node kata/papers/w2/test/ledger.selftest.mjs" }
         }
       ]
     }

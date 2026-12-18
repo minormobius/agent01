@@ -181,6 +181,7 @@ export function paperHtml(o) {
         <h1>${inlineMd(V.title)}</h1>
         <div class="byline">${authorsHtml}</div>
         ${V.statusNote ? `<p class="status-note">${inlineMd(V.statusNote)}</p>` : ""}
+        ${V.changes && typeof V.changes === "string" ? `<p class="changes small"><b>Changed since ${/-v(\d+)$/.test(V.previous?.uri || "") ? `<a href="/${esc(handle)}/${esc(rkey)}/v${V.previous.uri.match(/-v(\d+)$/)[1]}/">v${V.previous.uri.match(/-v(\d+)$/)[1]}</a>` : "the last version"}.</b> ${inlineMd(V.changes)}</p>` : ""}
         ${get}
         <p class="review-count small" id="review-count"></p>
         <p class="print-only">${esc(url)} · ${esc(v.uri)} · cid ${esc(v.cid)}${doc !== entry ? ` · ${esc(doc.title || doc.path)}` : ""}</p>

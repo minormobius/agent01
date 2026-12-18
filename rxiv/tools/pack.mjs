@@ -45,10 +45,30 @@ async function blobRef(bytes, mimeType) {
   return { $type: "blob", ref: { $link: cid }, mimeType, size: bytes.length };
 }
 
+/* A published version whose paper has moved on in the working tree: its record and blobs are taken from the mirror as
+   they are, never rebuilt, since the adapter now reads the newer source. Each is checked against its CID. Mark a
+   version "frozen": true in papers.json once a later version's source replaces its files. */
+async function frozen(p, v) {
+  const rkey = `${p.rkey}-v${v.version}`, at = `${DIR}/${NS}.version/${rkey}.json`;
+  if (!existsSync(join(MIRROR, at))) throw new Error(`${rkey} is frozen, but the mirror has no record of it`);
+  const { uri, cid, value } = JSON.parse(readFileSync(join(MIRROR, at), "utf8"));
+  if ((await recordCid(value)) !== cid) throw new Error(`${rkey}: the frozen record does not hash to its CID`);
+  let inlined = 0;
+  for (const f of value.source.files) {
+    if (f.text !== undefined) { inlined += te.encode(f.text).length; continue; }
+    const bytes = new Uint8Array(readFileSync(join(MIRROR, "blobs", f.blob.ref.$link)));
+    if ((await blobCid(bytes)) !== f.blob.ref.$link) throw new Error(`${rkey}: blob ${f.path} does not hash to its CID`);
+    put(`blobs/${f.blob.ref.$link}`, bytes);
+  }
+  put(at, readFileSync(join(MIRROR, at)));
+  return { ref: { uri, cid }, value, inlined };
+}
+
 const index = [];
 for (const p of cfg.papers) {
   const versions = [];
   for (const v of p.versions) {
+    if (v.frozen) { versions.push(await frozen(p, v)); continue; }
     const a = ADAPTERS[v.adapter]();
     // the files: inline or blob
     let inlined = 0;

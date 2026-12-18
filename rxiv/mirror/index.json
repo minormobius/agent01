@@ -84,7 +84,7 @@
   },
   {
    "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.paper/wing-4d",
-   "cid": "bafyreifpz5cujmuje7oflxhepsxlh5lkqox4dngrf7dthetflljxpp44gm",
+   "cid": "bafyreigyjxt6mdd3z57jd6neke42eej4dj4z5yfyajzbjmvylwcc2ffrmy",
    "rkey": "wing-4d",
    "handle": "minomobi.com",
    "title": "A wing in four dimensions",
@@ -100,13 +100,13 @@
     "physics.flu-dyn",
     "math.AP"
    ],
-   "updatedAt": "2026-12-17T00:00:00.000Z",
+   "updatedAt": "2026-12-18T00:00:00.000Z",
    "thumbnail": "bafkreibihv5rhrhlqdr2tfcuwpnpj4etflu2dpz5czhzmh7d6ww7hmktem",
    "latest": {
-    "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/wing-4d-v1",
-    "cid": "bafyreidi53l7sxxglybodrjogkpluukbgh74qbu6r2xhayoe4davtqkqji"
+    "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/wing-4d-v2",
+    "cid": "bafyreifxd3gichj6pcb4mt2gth7rljfvhm2tcx2we7ax5qcqvte5nd463m"
    },
-   "versions": 1
+   "versions": 2
   }
  ]
 }
