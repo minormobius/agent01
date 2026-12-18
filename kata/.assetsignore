@@ -26,3 +26,4 @@ papers/w1/*.py
 wing4/*.py
 wing4/__pycache__
 papers/w2/rxiv.patch
+wing4/mirror/

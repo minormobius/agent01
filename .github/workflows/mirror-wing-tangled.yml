@@ -1,0 +1,103 @@
+name: Mirror the wing paper's code to Tangled
+
+# Publishes the code, data and source of kata's paper W2 (A wing in four dimensions) as its own small, MIT-licensed
+# repo on tangled, so a reader of the paper clones a megabyte instead of the monorepo, under a licence the monorepo
+# doesn't carry.
+#
+#   git@tangled.org:<TANGLED_HANDLE>/<TANGLED_REPO>
+#
+# What ships is decided by kata/wing4/mirror/build.mjs: the study scripts, the law, the result files the paper reads,
+# the paper's source and audit trail, a README and LICENSE (MIT). The staged copy has to pass its own checks before
+# anything is pushed.
+#
+# The repo was created on tangled by its owner on 2026-12-18 (same account and key as mirror-four-tangled.yml:
+# TANGLED_SSH_KEY_MORPHYX under morphyxmino.bsky.social). If it does not answer the push is skipped with a notice,
+# not an error. Force-push: the mirror has no history of its own.
+
+on:
+  push:
+    branches: ['claude/kata-lean-track']
+    paths:
+      - 'kata/wing4/*.py'
+      - 'kata/wing4/mklaw.mjs'
+      - 'kata/wing4/README.md'
+      - 'kata/wing4/js/law.js'
+      - 'kata/wing4/test/law.selftest.mjs'
+      - 'kata/wing4/data/*.json'
+      - 'kata/wing4/mirror/**'
+      - 'kata/papers/w2/*.md'
+      - 'kata/papers/w2/values.mjs'
+      - '.github/workflows/mirror-wing-tangled.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: mirror-wing-tangled
+  cancel-in-progress: true
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    env:
+      TANGLED_KNOT: tangled.org
+      TANGLED_HANDLE: morphyxmino.bsky.social
+      TANGLED_REPO: wing-four
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Stage the mirror and prove it runs alone
+        run: |
+          set -euo pipefail
+          OUT="$(mktemp -d)/wing-four"
+          node kata/wing4/mirror/build.mjs "$OUT"
+          ( cd "$OUT" && npm test | tail -3 )   # the law against its data, and the paper against its ledger
+          echo "OUT=$OUT" >> "$GITHUB_ENV"
+          echo "staged $(find "$OUT" -type f | wc -l) files, $(du -sh "$OUT" | cut -f1)"
+
+      - name: Set up SSH deploy key
+        run: |
+          test -n "${{ secrets.TANGLED_SSH_KEY_MORPHYX }}" || { echo "✗ secret TANGLED_SSH_KEY_MORPHYX not set"; exit 1; }
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.TANGLED_SSH_KEY_MORPHYX }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          # IPv4: the knot sits behind Cloudflare and the runner usually has no IPv6 route
+          ssh-keyscan -4 -H "$TANGLED_KNOT" >> ~/.ssh/known_hosts 2>/dev/null || true
+
+      - name: Force-push to tangled (skipped until the repo exists)
+        run: |
+          set -euo pipefail
+          export GIT_SSH_COMMAND="ssh -4 -o StrictHostKeyChecking=accept-new -i ~/.ssh/id_ed25519"
+          REMOTE=""
+          for r in "git@${TANGLED_KNOT}:${TANGLED_HANDLE}/${TANGLED_REPO}"; do
+            if git ls-remote "$r" >/dev/null 2>&1; then REMOTE="$r"; break; fi
+            echo "  $r did not answer over SSH"
+          done
+          if [ -z "$REMOTE" ]; then
+            echo "::warning::tangled repo ${TANGLED_HANDLE}/${TANGLED_REPO} not reachable over SSH: is TANGLED_SSH_KEY_MORPHYX's public key in morphyxmino.bsky.social's Tangled keys (the knot reads them from the PDS, cached up to an hour)? Staged and tested; nothing pushed."
+            echo "### wing: staged and tested, not pushed (${TANGLED_HANDLE}/${TANGLED_REPO} not reachable over SSH)" >> "$GITHUB_STEP_SUMMARY"
+            ( set +e; ssh -4 -o BatchMode=yes -o StrictHostKeyChecking=accept-new -i ~/.ssh/id_ed25519 -T "git@${TANGLED_KNOT}" 2>&1 | head -5 )
+            exit 0
+          fi
+          # Tangled's Rust knot makes new repos SHA-256 and a SHA-1 repo can't push to one: take the remote's format
+          # (grep -m1, not | head: under pipefail a head that closes the pipe early kills the step with SIGPIPE)
+          FMT="$( { GIT_TRACE_PACKET=1 git -c protocol.version=2 ls-remote "$REMOTE" 2>&1 || true; } | grep -m1 -o 'git< object-format=sha[0-9]*' || true)"
+          FMT="${FMT##*=}"; FMT="${FMT:-sha1}"
+          echo "remote ${REMOTE}, object format ${FMT}"
+          cd "$OUT"
+          git init -q -b main --object-format="$FMT"
+          git add -A
+          git -c user.name='wing-mirror' -c user.email='mirror@morphyxmino.bsky.social' \
+            commit -qm "mirror the wing paper's code — ${GITHUB_SHA::7}, $(date -u +%Y-%m-%d)"
+          git remote add origin "$REMOTE"
+          # the knot rate-limits by address; wait and push again
+          for attempt in 1 2 3 4; do
+            if git push -f origin main; then break; fi
+            [ "$attempt" = 4 ] && { echo "✗ the knot refused the push four times"; exit 1; }
+            echo "  push refused (attempt $attempt); waiting $((attempt * 30)) s"; sleep $((attempt * 30))
+          done
+          echo "✓ mirrored the wing paper's code → ${TANGLED_HANDLE}/${TANGLED_REPO} on ${TANGLED_KNOT}"
+          echo "### wing mirrored" >> "$GITHUB_STEP_SUMMARY"
+          echo "git clone https://tangled.org/${TANGLED_HANDLE}/${TANGLED_REPO}" >> "$GITHUB_STEP_SUMMARY"
