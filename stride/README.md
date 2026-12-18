@@ -4,6 +4,8 @@ This is a browser simulation of Unitree's reduced G1 model. It has a floating pe
 
 [Apartment 25](./apartment/) adds a floor clearance experiment in an ARKitScenes room. [Methods and licenses](./apartment/README.md)
 
+[Workbench](./bench/) adds a fixed pelvis, two articulated arms, finger control, contact trials and pose replay. [Methods and licenses](./bench/README.md)
+
 ## Start locally
 
 Unzip the folder. In a terminal in the Stride directory, run the following with Python 3.

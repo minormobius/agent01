@@ -17,3 +17,7 @@ Static assets from this directory, no build. The owning branch is `claude/stride
 ## Apartment 25
 
 The static /apartment/ subpage shares Stride's G1 meshes and fonts. Its local planner uses a moving disc on an occupancy grid. The walk is a recorded G1 gait. Source for the bundled apartment/app.js, rebuild instructions and route tests live in tools/apartment/ and are excluded from served assets. Keep ARKitScenes attribution and license notices with the page. Only the cropped derived point samples and room annotations ship.
+
+## Workbench
+
+The /bench/ subpage uses a fixed-base 31-axis model. Keep its own Unitree notice and the shared vendor licenses. See bench/README.md for assumptions and tools/bench/README.md for the build. Run node tools/bench/validate.mjs when changing the physical model or controls. The two lab models use different joint order and different controllers.

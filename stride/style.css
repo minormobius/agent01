@@ -1114,3 +1114,12 @@ header .apt-link:hover { background: #d4dfff; }
   header { padding-inline: 8px; }
   #about { font-size: 0; gap: 0; }
 }
+@media (max-width: 540px), (max-height: 500px) {
+  header { gap: 4px; padding-inline: 10px; }
+  #about { font-size: 0; gap: 0; padding-inline: 2px; }
+}
+@media (max-width: 355px), (max-height: 400px) {
+  header .apt-link { padding-inline: 5px; font-size: 11px; }
+  header .brand { font-size: 16px; gap: 3px; }
+  header .brand svg { width: 18px; }
+}

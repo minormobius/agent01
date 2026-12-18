@@ -9793,6 +9793,16 @@
    "age": "hot",
    "parent": "stride",
    "discovered": true
+  },
+  {
+   "id": "stride/bench",
+   "name": "bench",
+   "url": "https://stride.mino.mobi/bench/",
+   "cat": "tools",
+   "commits": 0,
+   "age": "hot",
+   "parent": "stride",
+   "discovered": true
   }
  ]
 }

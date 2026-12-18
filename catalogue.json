@@ -7328,6 +7328,11 @@
   ],
   "notListed": [
     {
+      "glob": "stride/bench",
+      "kind": "content",
+      "reason": "Workbench is the fixed-base upper-body experiment in Stride at stride.mino.mobi/bench/"
+    },
+    {
       "glob": "stride/apartment",
       "kind": "content",
       "reason": "Apartment 25 is a room scan and route experiment inside the Stride gait lab at stride.mino.mobi/apartment/"
