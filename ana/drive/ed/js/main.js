@@ -1,6 +1,7 @@
 // DRIVERS ED⁴: the page. Design (the car cut by your slice, its footprint and steering geometry) and drive (lessons
 // through gates on an open lot, by the sphere of orientation). The maths is car4.js; this draws it on a 2D canvas.
 import * as C from './car4.js';
+import * as PK from './park.js';
 
 const $ = (id) => document.getElementById(id);
 const S = {
@@ -8,6 +9,7 @@ const S = {
   lesson: 0, gates: [], gi: 0, t: 0, running: false, done: new Set(), trail: [], sphere: 'wind',
   orbit: { az: -2.35, el: 0.32, d: 9.5 }, globe: { az: 0.55, el: 0.38 }, foot: { az: -2.2, el: 0.5 },
   keys: {}, stick: [0, 0], held: false, goP: false, brakeP: false, last: 0, demoT: 0,
+  tw: { mech: 'bearing', th0: Math.PI / 2, lock: Math.PI / 2, play: false, prog: 0, marks: [], path: [], segs: null, si: 0, said: false },
 };
 const view = $('view'), vx = view.getContext('2d'), map = $('map'), mx = map.getContext('2d'), stick = $('stick'), sx = stick.getContext('2d');
 const TEAL = '#38f2e0', ROSE = '#ff66b8', GOLD = '#ffd27a';
@@ -31,14 +33,58 @@ function setLesson(i) {
 }
 C.LESSONS.forEach((L, i) => { const b = document.createElement('button'); b.textContent = L.name; b.onclick = () => setLesson(i); $('lessons').append(b); });
 function setMode(m) {
-  S.mode = m; $('body').classList.toggle('design', m === 'design');
-  $('designB').classList.toggle('on', m === 'design'); $('driveB').classList.toggle('on', m === 'drive');
-  $('lessonsS').hidden = m !== 'drive'; $('title').textContent = m === 'design' ? 'THE CAR' : 'DRIVING';
+  S.mode = m; $('body').classList.toggle('design', m === 'design'); $('body').classList.toggle('twist', m === 'twist');
+  $('designB').classList.toggle('on', m === 'design'); $('driveB').classList.toggle('on', m === 'drive'); $('twistB').classList.toggle('on', m === 'twist');
+  $('lessonsS').hidden = m !== 'drive'; $('twistS').hidden = m !== 'twist'; $('sliceS').hidden = m === 'twist';
+  $('title').textContent = m === 'design' ? 'THE CAR' : m === 'drive' ? 'DRIVING' : 'THE CAR';
   S.show = false; $('showB').classList.remove('on');
-  if (m === 'drive') setLesson(S.lesson); else newCar();
+  if (m === 'drive') setLesson(S.lesson); else if (m === 'twist') newTwist(); else newCar();
   caption();
 }
+// ---- untwist: the mechanisms (car4.js twistPlan; VEHICLE.md §7) ------------------------------------------------------
+for (const [k, M] of Object.entries(C.MECHS)) { const b = document.createElement('button'); b.textContent = M.name; b.dataset.m = k; b.onclick = () => { S.tw.mech = k; newTwist(); }; $('mechs').append(b); }
+function newTwist() {
+  const T = S.tw;
+  S.car = C.twistedCar(S.layout, S.wheel, T.th0); S.car.tw = 0; T.play = false; T.prog = 0; T.si = 0; T.said = false; T.path = [[...S.car.p]];
+  T.marks = C.wheelsOf(S.car).map(() => []);
+  T.segs = T.mech === 'drive' ? PK.capManoeuvre(-T.th0, 900).segs : null;
+  S.orbit = T.mech === 'drive' ? { az: -2.3, el: 0.5, d: 19 } : { az: -2.4, el: 0.42, d: 10.5 };
+  [...$('mechs').children].forEach((b) => b.classList.toggle('on', b.dataset.m === T.mech));
+  $('mechNote').textContent = C.MECHS[T.mech].note; $('lockRow').hidden = T.mech !== 'carousel'; $('playB').textContent = 'untwist ▶';
+  mark(); caption();
+}
+function plan() { return C.twistPlan(S.car, S.tw.mech === 'drive' ? 'skid' : S.tw.mech, { lock: S.tw.lock, tw: S.car.tw }); }
+const toWorld = (c, v) => C.add(C.add(C.mul(c.h, v[0]), C.mul(c.r, v[1])), C.mul(c.a, v[2]));
+const atWorld = (c, v) => C.add(c.p, toWorld(c, v));
+function mark() {   // each wheel's centre on the ground, and whether it is sliding there
+  const T = S.tw, P = T.mech === 'drive' ? null : plan();
+  C.wheelsOf(S.car).forEach((w, i) => { const q = atWorld(S.car, w.p), m = T.marks[i], sl = P ? P.wheels[i].centre > 1e-6 : false; if (!m.length || C.norm(C.sub(q, m[m.length - 1].q)) > 0.03) m.push({ q, sl }); });
+}
+function twistFrame(dt) {
+  const T = S.tw; if (!T.play) return;
+  if (T.mech === 'drive') {
+    const g = C.geometry(S.car); let budget = 3.2 * dt;
+    while (budget > 0 && T.si < T.segs.length) { const sg = T.segs[T.si++], ds = sg.ds * g.rmin; C.arc(S.car, ds, sg.u); S.car.steer = sg.u; S.car.v = Math.sign(ds) * 3.2; budget -= Math.abs(ds); }
+    const last = T.path[T.path.length - 1]; if (C.norm(C.sub(S.car.p, last)) > 0.05) T.path.push([...S.car.p]);
+    mark();
+    if (T.si >= T.segs.length) { T.play = false; S.car.v = 0; S.car.steer = [0, 0]; T.prog = T.th0; toast(`back in the bay, doors to the kerb: ${S.car.odo.toFixed(1)} m of forward, reverse, forward, reverse`); $('playB').textContent = 'again ▶'; }
+    return;
+  }
+  const P = plan();
+  if (!P.pushes) { T.play = false; if (!T.said) { toast('nothing turns: every wheel pushes along the heading, and a push along the heading has no lever about it'); T.said = true; } return; }
+  const d = Math.min(0.7 * dt, T.th0 - T.prog); C.twistBy(S.car, -d); T.prog += d; mark();
+  if (T.prog >= T.th0 - 1e-9) { T.play = false; $('playB').textContent = 'again ▶'; const Q = plan(); toast(Q.rolls ? `untwisted in place, 0 m driven${Q.worst > 1e-6 ? `; the patches scrubbed ${(Q.energy * T.th0 / 1000).toFixed(1)} kJ` : ', nothing slid'}` : `untwisted, by dragging: ${(Q.energy * T.th0 / 1000).toFixed(1)} kJ of sliding`); }
+}
+$('twistB').onclick = () => setMode('twist');
+$('th0R').oninput = () => { S.tw.th0 = (+$('th0R').value * Math.PI) / 180; $('th0V').textContent = `${$('th0R').value}°`; newTwist(); };
+$('lockR').oninput = () => { S.tw.lock = (+$('lockR').value * Math.PI) / 180; $('lockV').textContent = `${$('lockR').value}°`; };
+$('playB').onclick = () => { if (S.tw.prog >= S.tw.th0 - 1e-9 || (S.tw.segs && S.tw.si >= S.tw.segs.length)) newTwist(); S.tw.play = !S.tw.play; $('playB').textContent = S.tw.play ? 'pause ❚❚' : 'untwist ▶'; };
+$('resetB').onclick = () => newTwist();
 function caption() {
+  if (S.mode === 'twist') {
+    $('cap').innerHTML = `The <b>3D ground</b>, ana drawn upward (up, off the ground, is the fourth direction and not shown). The car's doors are cream, its ana side <b style="color:var(--ana)">teal</b>; the bay's kerb is cream. Gold: the line along the heading the twist turns about. Drag to orbit.`;
+    $('mapL').textContent = 'end on: looking along the heading'; return;
+  }
   $('cap').innerHTML = S.mode === 'design'
     ? `Design a car for a 4D world. You see the slice through it that holds forward, up and your <b>lateral</b>; swing it, or slide it <b style="color:var(--ana)">ana</b>, and the wheels you see change. The stick steers the wheels; the sphere's place shows the car's footprint on the 3D ground.`
     : `<b>${C.LESSONS[S.lesson].name}</b>: ${C.LESSONS[S.lesson].brief}`;
@@ -48,9 +94,10 @@ const toast = (msg) => { const t = $('toast'); t.textContent = msg; t.classList.
 
 $('designB').onclick = () => setMode('design');
 $('driveB').onclick = () => setMode('drive');
-layoutS.onchange = () => { S.layout = layoutS.value; S.mode === 'drive' ? setLesson(S.lesson) : newCar(); };
-$('drumB').onclick = () => { S.wheel = 'drum'; $('drumB').classList.add('on'); $('discB').classList.remove('on'); S.mode === 'drive' ? setLesson(S.lesson) : newCar(); };
-$('discB').onclick = () => { S.wheel = 'disc'; $('discB').classList.add('on'); $('drumB').classList.remove('on'); S.mode === 'drive' ? setLesson(S.lesson) : newCar(); };
+const remake = () => (S.mode === 'drive' ? setLesson(S.lesson) : S.mode === 'twist' ? newTwist() : newCar());
+layoutS.onchange = () => { S.layout = layoutS.value; remake(); };
+$('drumB').onclick = () => { S.wheel = 'drum'; $('drumB').classList.add('on'); $('discB').classList.remove('on'); remake(); };
+$('discB').onclick = () => { S.wheel = 'disc'; $('discB').classList.add('on'); $('drumB').classList.remove('on'); remake(); };
 $('xrayB').onclick = () => { S.xray = !S.xray; $('xrayB').classList.toggle('on', S.xray); };
 $('showB').onclick = () => { S.show = !S.show; $('showB').classList.toggle('on', S.show); if (S.show && S.mode === 'drive' && S.gi >= S.gates.length) setLesson(S.lesson); };
 $('phiR').oninput = () => { S.phi = (+$('phiR').value * Math.PI) / 180; };
@@ -86,12 +133,12 @@ function dragger(el, get, tap) {
   el.addEventListener('pointermove', (e) => {
     if (!p) return; const o = get(); if (!o) return;
     const dx = e.clientX - p[0], dy = e.clientY - p[1]; moved += Math.abs(dx) + Math.abs(dy); p = [e.clientX, e.clientY];
-    o.az -= dx * 0.01; o.el = Math.max(-1.45, Math.min(1.45, o.el + dy * 0.01));
+    o.az -= dx * 0.01 * (S.mode === 'twist' ? -1 : 1); o.el = Math.max(-1.45, Math.min(1.45, o.el + dy * 0.01));
   });
   el.addEventListener('pointerup', () => { if (p && moved < 6 && tap) tap(); p = null; });
   el.addEventListener('wheel', (e) => { const o = get(); if (o && o.d) { o.d = Math.max(4, Math.min(30, o.d * (1 + e.deltaY * 0.001))); e.preventDefault(); } }, { passive: false });
 }
-dragger(view, () => (S.mode === 'design' ? S.orbit : null));
+dragger(view, () => (S.mode !== 'drive' ? S.orbit : null));
 dragger(map, () => (S.mode === 'design' ? S.foot : S.sphere === 'globe' ? S.globe : null), () => { if (S.mode === 'drive') toggleSphere(); });
 function toggleSphere() { S.sphere = S.sphere === 'wind' ? 'globe' : 'wind'; caption(); }
 
@@ -119,6 +166,7 @@ function frameW() {   // the slice in the world: lateral l, its normal n, and th
   return { l, n, o: C.add(c.p, C.mul(n, S.w0)) };
 }
 function drawScene() {
+  if (S.mode === 'twist') return drawTwist();
   camera();
   // sky and ground
   const hz = proj(C.add(cam.eye, C.mul(C.unit([cam.cf[0], cam.cf[1], 0]), 1e5)))[1];
@@ -169,6 +217,159 @@ function drawScene() {
   if (S.xray) xray(parts);
   if (S.mode === 'drive') gateMarker(F);
   if (S.mode === 'design') sliceLabels();
+}
+// ---- untwist: the 3D ground (ana drawn upward) and the end-on view --------------------------------------------------
+const BODY_H = [2.25, 0.82, 0.82], BAY_H = [2.6, 1.05, 1.05];
+const FACE = { '1': [0.96, 0.9, 0.76], '-1': [0.34, 0.35, 0.4], '2': [0.22, 0.95, 0.88], '-2': [1, 0.4, 0.72], '0': [1, 0.82, 0.48], '-0': [0.45, 0.36, 0.2] };
+function boxFaces(center, axes, half) {   // six quads of a box: axes[i] scaled by half[i]
+  const out = [];
+  for (let i = 0; i < 3; i++) for (const sg of [1, -1]) {
+    const j = (i + 1) % 3, k = (i + 2) % 3, c0 = C.add(center, C.mul(axes[i], sg * half[i]));
+    const pt = (a, b) => C.add(c0, C.add(C.mul(axes[j], a * half[j]), C.mul(axes[k], b * half[k])));
+    out.push({ pts: [pt(-1, -1), pt(1, -1), pt(1, 1), pt(-1, 1)], n: C.mul(axes[i], sg), key: `${sg < 0 ? '-' : ''}${i}` });
+  }
+  return out;
+}
+function twistWheels() {   // each wheel in world terms: centre, heading, patch corners, and its motion per unit twist
+  const T = S.tw, c = S.car;
+  if (T.mech === 'drive') return C.wheelHeadings(c, c.steer).map((w) => {
+    const l1 = C.unit(C.sub([0, 1, 0], C.mul(w.head, w.head[1]))), l2 = C.cross(w.head, l1);
+    return { q: atWorld(c, w.p), d: toWorld(c, w.head), corners: [[1, 1], [1, -1], [-1, -1], [-1, 1]].map(([i, j]) => atWorld(c, C.add(w.p, C.add(C.mul(l1, i * w.half[0]), C.mul(l2, j * w.half[1]))))) };
+  });
+  return plan().wheels.map((w) => {
+    const v = [0, w.p[2], -w.p[1]], need = T.mech === 'turntable' ? [0, 0, 0] : v, slide = C.sub(need, C.mul(w.d, C.dot(need, w.d)));   // untwisting: right toward kata
+    const roll = C.dot(need, w.d) < -1e-9 ? C.mul(w.d, -1) : w.d;
+    return { q: atWorld(c, w.p), d: toWorld(c, roll), bearing: w.bearing, need: toWorld(c, need), slide: toWorld(c, slide), sl: w.centre > 1e-6, onLine: w.onLine, steer: w.steer,
+      corners: [[1, 1], [1, -1], [-1, -1], [-1, 1]].map(([i, j]) => atWorld(c, C.add(w.p, C.add(C.mul(w.e1, i * w.half[0]), C.mul(w.e2, j * w.half[1]))))) };
+  });
+}
+function drawTwist() {
+  const T = S.tw, c = S.car, o = S.orbit, tgt = [0, 0, 0];
+  const eye = C.add(tgt, [o.d * Math.cos(o.el) * Math.cos(o.az), o.d * Math.cos(o.el) * Math.sin(o.az), o.d * Math.sin(o.el)]);
+  // drawn as the driver's windscreen sees it: looking along the heading, right is to the right and ana up. In 4D the
+  // ground's handedness is not fixed until up is, so this picture is the mirror of a right-handed 3D one.
+  const cf = C.unit(C.sub(tgt, eye)), cr = C.unit(C.cross([0, 0, 1], cf)), cu = C.cross(cf, cr);
+  cam = { eye, cf, cr, cu, f: H * 0.95 };
+  const bg = vx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#141a28'); bg.addColorStop(1, '#090b11'); vx.fillStyle = bg; vx.fillRect(0, 0, W, H);
+  // a faint cage of the ground's three directions, 2 m apart
+  for (let a = -6; a <= 6; a += 2) for (let b = -6; b <= 6; b += 2) {
+    line3([-12, a, b], [12, a, b], 'rgba(255,210,122,0.05)'); line3([a, -12, b], [a, 12, b], 'rgba(233,228,218,0.05)'); line3([a, b, -12], [a, b, 12], 'rgba(56,242,224,0.05)');
+  }
+  const X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1], polys = [];
+  // the bay: a box in the 3D ground; its kerb face (+right) cream
+  for (const f of boxFaces([0, 0, 0], [X, Y, Z], BAY_H)) {
+    if (f.key === '1') polys.push({ pts: f.pts, col: [0.96, 0.9, 0.76], alpha: 0.2, n: f.n, flat: true });
+    f.pts.forEach((p, i) => line3(p, f.pts[(i + 1) % 4], f.key === '1' ? 'rgba(245,230,195,0.75)' : 'rgba(233,228,218,0.22)', f.key === '1' ? 1.6 : 1));
+  }
+  // the turntable
+  if (T.mech === 'turntable') {
+    const P = plan(), Rt = P.table.radius + 0.12, Lh = P.table.length / 2 + 0.2;
+    for (const x of [-Lh, Lh]) { let prev = null; for (let k = 0; k <= 48; k++) { const t = (k / 48) * 2 * Math.PI, q = [x, Rt * Math.cos(t), Rt * Math.sin(t)]; if (prev) line3(prev, q, 'rgba(160,185,230,0.5)', 1.2); prev = q; } }
+    for (let k = 0; k < 12; k++) { const t = (k / 12) * 2 * Math.PI + (c.tw || 0); line3([-Lh, Rt * Math.cos(t), Rt * Math.sin(t)], [Lh, Rt * Math.cos(t), Rt * Math.sin(t)], 'rgba(160,185,230,0.3)'); }
+  }
+  // tyre marks: gold where a wheel rolled, red where it slid
+  T.marks.forEach((m) => { for (let i = 1; i < m.length; i++) line3(m[i - 1].q, m[i].q, m[i].sl ? 'rgba(255,106,74,0.95)' : 'rgba(255,210,122,0.75)', 2.2); });
+  if (T.mech === 'drive') for (let i = 1; i < T.path.length; i++) line3(T.path[i - 1], T.path[i], 'rgba(255,255,255,0.5)', 1.2);
+  // the car: its body as a box in the ground, and each wheel's patch
+  for (const f of boxFaces(c.p, [c.h, c.r, c.a], BODY_H)) polys.push({ pts: f.pts, col: FACE[f.key], alpha: 0.5, n: f.n, body: true });
+  const WH = twistWheels();
+  for (const w of WH) polys.push({ pts: w.corners, col: [0.16, 0.16, 0.18], alpha: 1, n: null, wheel: true });
+  const L = [];
+  for (const p of polys) {
+    const P = p.pts.map(proj); if (P.some((q) => q[2] < 0.25)) continue;
+    const m = C.mul(p.pts.reduce(C.add), 1 / p.pts.length), facing = p.n ? C.dot(p.n, C.sub(cam.eye, m)) > 0 : true;
+    if (p.body && !facing) continue;
+    L.push({ ...p, P, z: C.norm(C.sub(m, cam.eye)) });
+  }
+  L.sort((a, b) => b.z - a.z);
+  for (const p of L) {
+    vx.globalAlpha = p.alpha; vx.fillStyle = rgb(p.col, p.body ? 1 : 1); poly2(p.P); vx.fill(); vx.globalAlpha = 1;
+    vx.strokeStyle = p.wheel ? 'rgba(233,228,218,0.85)' : p.body ? 'rgba(0,0,0,0.45)' : 'rgba(0,0,0,0)'; vx.lineWidth = DPR; vx.stroke();
+  }
+  // the wheels' patches over everything, with a cross to show which way each square lies, and a ring for a hub bearing
+  for (const w of WH) {
+    const P = w.corners.map(proj); if (P.some((q) => q[2] < 0.25)) continue;
+    vx.strokeStyle = w.bearing ? '#b8f5ee' : '#f0ece4'; vx.lineWidth = 1.6 * DPR; poly2(P); vx.stroke();
+    vx.lineWidth = 0.8 * DPR; vx.beginPath(); vx.moveTo(P[0][0], P[0][1]); vx.lineTo(P[2][0], P[2][1]); vx.moveTo(P[1][0], P[1][1]); vx.lineTo(P[3][0], P[3][1]); vx.stroke();
+    if (w.bearing) { let prev = null; const e1 = C.sub(w.corners[0], w.q), e2 = C.sub(w.corners[1], w.q); for (let k = 0; k <= 32; k++) { const t = (k / 32) * 2 * Math.PI, q = C.add(w.q, C.add(C.mul(C.add(e1, e2), 0.5 * 0.55 * Math.cos(t)), C.mul(C.sub(e1, e2), 0.5 * 0.55 * Math.sin(t)))); if (prev) line3(prev, q, TEAL, 1.4); prev = q; } }
+  }
+  // the line the twist turns about: along the heading, through the car
+  vx.setLineDash([6 * DPR, 5 * DPR]); line3(C.add(c.p, C.mul(c.h, -3.6)), C.add(c.p, C.mul(c.h, 3.6)), 'rgba(255,210,122,0.95)', 1.6); vx.setLineDash([]);
+  // each wheel: which way it rolls (gold), where the twist needs it to go (teal), what is left over and slides (red)
+  if (T.mech !== 'drive') for (const w of WH) {
+    if (C.norm(w.need) > 1e-6) { vx.setLineDash([3 * DPR, 3 * DPR]); line3(w.q, C.add(w.q, C.mul(w.need, 0.8)), TEAL, 1.6); vx.setLineDash([]); }
+    line3(w.q, C.add(w.q, C.mul(w.d, 0.75)), GOLD, 2);
+    if (w.sl) line3(w.q, C.add(w.q, C.mul(w.slide, 0.8)), '#ff6a4a', 2.6);
+  }
+  const tag = (p, txt, col) => { const P = proj(p); if (P[2] < 0.25) return; vx.fillStyle = col; vx.font = `600 ${11 * DPR}px ui-monospace, monospace`; vx.textAlign = 'center'; vx.fillText(txt, P[0], P[1]); vx.textAlign = 'left'; };
+  tag(C.add(c.p, C.mul(c.r, BODY_H[1] + 0.35)), 'doors', '#f5e6c3');
+  tag(C.add(c.p, C.mul(c.a, BODY_H[2] + 0.35)), 'ana side', TEAL);
+  tag([-BAY_H[0] + 0.6, BAY_H[1] + 0.25, BAY_H[2] + 0.25], 'kerb', '#f5e6c3');
+  tag(C.add(c.p, C.mul(c.h, 4.1)), 'heading', GOLD);
+  // the ground's axes, in a corner of the screen
+  const gx = Math.max(W * 0.09, 78 * DPR), gy = H * 0.84, gl = 38 * DPR;
+  vx.font = `600 ${11 * DPR}px ui-monospace, monospace`; vx.textAlign = 'center';
+  for (const [v, col, name] of [[X, GOLD, 'forward'], [Y, '#e9e4da', 'right'], [Z, TEAL, 'ana']]) {
+    const dx = C.dot(v, cam.cr), dy = -C.dot(v, cam.cu); vx.strokeStyle = col; vx.lineWidth = 1.6 * DPR; vx.beginPath(); vx.moveTo(gx, gy); vx.lineTo(gx + dx * gl, gy + dy * gl); vx.stroke();
+    vx.fillStyle = col; vx.fillText(name, gx + dx * (gl + 14 * DPR), gy + dy * (gl + 14 * DPR) + 4 * DPR);
+  }
+  vx.textAlign = 'left';
+}
+// looking along the heading: the twist is a plain rotation of this plane
+function endView(cx, cy, R) {
+  const T = S.tw, c = S.car, k = R / 2.0, Y = [0, 1, 0], Z = [0, 0, 1], o = T.mech === 'drive' ? c.p : [0, 0, 0];
+  const at = (p) => [cx + C.dot(C.sub(p, o), Y) * k, cy - C.dot(C.sub(p, o), Z) * k];
+  const dir = (v) => [C.dot(v, Y) * k, -C.dot(v, Z) * k];
+  mx.fillStyle = 'rgba(255,255,255,0.03)'; mx.beginPath(); mx.arc(cx, cy, R, 0, 7); mx.fill();
+  // the bay, its kerb edge cream
+  const B = BAY_H[1]; mx.strokeStyle = 'rgba(233,228,218,0.3)'; mx.lineWidth = DPR; mx.strokeRect(cx - B * k, cy - B * k, 2 * B * k, 2 * B * k);
+  mx.strokeStyle = '#f5e6c3'; mx.lineWidth = 3 * DPR; mx.beginPath(); mx.moveTo(cx + B * k, cy - B * k); mx.lineTo(cx + B * k, cy + B * k); mx.stroke();
+  if (T.mech === 'turntable') { const P = plan(); mx.strokeStyle = 'rgba(160,185,230,0.55)'; mx.lineWidth = 1.2 * DPR; mx.beginPath(); mx.arc(cx, cy, (P.table.radius + 0.12) * k, 0, 7); mx.stroke(); }
+  // the body's cross-section: doors cream, ana teal, kata rose
+  const b = BODY_H[1], corner = (i, j) => at(C.add(c.p, C.add(C.mul(c.r, i * b), C.mul(c.a, j * b))));
+  const Q = [corner(1, -1), corner(1, 1), corner(-1, 1), corner(-1, -1)];
+  mx.fillStyle = 'rgba(255,210,122,0.12)'; mx.beginPath(); Q.forEach((q, i) => (i ? mx.lineTo(q[0], q[1]) : mx.moveTo(q[0], q[1]))); mx.closePath(); mx.fill();
+  [['#f5e6c3', 0, 1], [TEAL, 1, 2], ['rgba(140,140,150,0.8)', 2, 3], [ROSE, 3, 0]].forEach(([col, i, j]) => { mx.strokeStyle = col; mx.lineWidth = 3 * DPR; mx.beginPath(); mx.moveTo(Q[i][0], Q[i][1]); mx.lineTo(Q[j][0], Q[j][1]); mx.stroke(); });
+  // the wheels
+  for (const w of T.mech === 'drive' ? [] : twistWheels()) {
+    const q = at(w.q), P = w.corners.map(at);
+    mx.fillStyle = 'rgba(40,40,46,0.9)'; mx.strokeStyle = 'rgba(233,228,218,0.8)'; mx.lineWidth = DPR; mx.beginPath(); P.forEach((p, i) => (i ? mx.lineTo(p[0], p[1]) : mx.moveTo(p[0], p[1]))); mx.closePath(); mx.fill(); mx.stroke();
+    if (T.mech === 'drive') continue;
+    const arrow = (v, col, wdt, dash) => { const d = dir(v); if (Math.hypot(...d) < 2 * DPR) return; mx.setLineDash(dash ? [3 * DPR, 3 * DPR] : []); mx.strokeStyle = col; mx.lineWidth = wdt * DPR; mx.beginPath(); mx.moveTo(q[0], q[1]); mx.lineTo(q[0] + d[0] * 0.8, q[1] + d[1] * 0.8); mx.stroke(); mx.setLineDash([]); };
+    arrow(w.need, TEAL, 1.6, true);
+    const dd = dir(w.d); if (Math.hypot(...dd) < 0.2 * k) { mx.strokeStyle = GOLD; mx.lineWidth = 1.4 * DPR; mx.beginPath(); mx.arc(q[0], q[1], 4 * DPR, 0, 7); mx.stroke(); dot(q[0], q[1], 1.3, GOLD); } else arrow(w.d, GOLD, 2);
+    if (w.sl) arrow(w.slide, '#ff6a4a', 2.4);
+  }
+  const p0 = at(c.p); mx.strokeStyle = GOLD; mx.lineWidth = 1.5 * DPR; mx.beginPath(); mx.arc(p0[0], p0[1], 6 * DPR, 0, 7); mx.stroke();
+  const off = Math.atan2(C.dot(c.r, Z), C.dot(c.r, Y));
+  mx.fillStyle = Math.abs(off) < 0.01 ? TEAL : '#e9e4da'; mx.fillText(Math.abs(off) < 0.01 ? 'doors to the kerb' : `doors ${Math.round((Math.abs(off) * 180) / Math.PI)}° off the kerb`, cx, cy + R - 4 * DPR);
+  mx.fillStyle = 'rgba(233,228,218,0.5)'; mx.fillText('right →', cx + R * 0.62, cy - R * 0.86); mx.fillStyle = TEAL; mx.fillText('ana ↑', cx - R * 0.72, cy - R * 0.86);
+}
+function twistFacts(rows) {
+  const T = S.tw, c = S.car, L = C.LAYOUTS[S.layout], g = C.geometry(c), M = C.MECHS[T.mech], q = T.th0;
+  const off = Math.atan2(C.dot(c.r, [0, 0, 1]), C.dot(c.r, [0, 1, 0]));
+  rows.push(['car', `${L.name}, ${S.wheel === 'drum' ? 'drums' : 'thin discs'}`], ['way', M.name],
+    ['doors', Math.abs(off) < 0.01 ? '<span class="ok">to the kerb</span>' : `${deg(Math.abs(off))} ${off < 0 ? 'kata' : 'ana'} of the kerb (arrived ${deg(q)})`]);
+  if (T.mech === 'drive') {
+    const need = PK.bound(q) * g.rmin;
+    rows.push(['driven', `${c.odo.toFixed(1)} of ${need.toFixed(1)} m: the shortest drive there is (PARKING.md P1), at this car's ${g.rmin.toFixed(1)} m tightest turn`],
+      ['gears', 'forward, reverse, forward, reverse: a quarter of the heading\'s circle each'],
+      ['costs', `about ${(0.01 * C.MASS * C.G * need / 1000).toFixed(1)} kJ at 1% rolling resistance, the time, and room: the loop leaves the bay`]);
+  } else {
+    const P = plan(), anyOff = P.wheels.some((w) => !w.onLine);
+    const by = { skid: '<span class="bad">nothing: a push along the heading has no lever about it (0 m)</span>',
+      bearing: `motors in the hubs, held by ${Math.round(P.grip).toLocaleString()} N·m of grip at the patches`,
+      carousel: `the wheels' own drive, on levers up to ${P.lever.toFixed(2)} m${P.wheels.some((w) => w.bearing) ? '; hub bearings on the heading line' : ''}`,
+      turntable: 'the bay\'s motor' }[T.mech];
+    rows.push(['pushed by', by],
+      ['wheels', !P.pushes ? '<span class="bad">nothing turns</span>' : P.rolls ? (P.worst > 1e-6 ? `centres roll true; the patches' width scrubs ${(P.worst * q).toFixed(2)} m at worst` : '<span class="ok">roll true: nothing slides</span>') : `<span class="bad">dragged: the worst wheel's centre slides ${(P.centres * q).toFixed(2)} m sideways</span>`],
+      ['sliding', `${(P.energy * q / 1000).toFixed(1)} kJ for this twist${P.pushes ? '' : ', if something dragged it round'} (μ ${C.MU}, ${C.MASS.toLocaleString()} kg, load shared evenly)`],
+      ['needs', { skid: 'a different mechanism', bearing: anyOff ? 'a bearing in each hub, and every wheel on the heading line: only the two-drum car has that' : 'a bearing in each hub; both drums are on the heading line',
+        carousel: `90° of lock toward any (right, ana) direction (set to ${deg(T.lock)}; DRIVERS ED's stick gives ${deg(C.LOCK)})`,
+        turntable: `a cylinder ${(2 * (P.table.radius + 0.12)).toFixed(1)} m across and ${(P.table.length + 0.4).toFixed(1)} m long, set in the bay` }[T.mech]],
+      ['driven', '0 m']);
+  }
+  $('facts').innerHTML = rows.map(([a, b]) => `<i>${a}</i><span>${b}</span>`).join('');
 }
 function poly2(P) { vx.beginPath(); P.forEach((q, i) => (i ? vx.lineTo(q[0], q[1]) : vx.moveTo(q[0], q[1]))); vx.closePath(); }
 function hull2(pts) {
@@ -250,6 +451,7 @@ function drawMap() {
   mx.clearRect(0, 0, w, h);
   mx.font = `${9.5 * DPR}px ui-monospace, monospace`; mx.textAlign = 'center';
   if (S.mode === 'design') return footprint(cx, cy, R);
+  if (S.mode === 'twist') return endView(cx, cy, R);
   const c = S.car;
   if (S.sphere === 'wind') {
     // the driver's whole sky: heading at the centre, right to the right, ana up, the rim directly behind
@@ -359,6 +561,7 @@ function steerWords(st) {
 function facts() {
   const c = S.car, L = C.LAYOUTS[S.layout], g = C.geometry(c), st = stability(), rows = [];
   const inSlice = new Set(C.cut(C.carParts(c, c.steer), S.phi, S.w0).filter((p) => p.look === 'wheel').map((p) => p.part)).size;
+  if (S.mode === 'twist') return twistFacts(rows);
   if (S.mode === 'design') {
     const wh = C.wheelHeadings(c, Math.hypot(...c.steer) > 0.02 ? c.steer : [1, 0]), worst = Math.max(...wh.map((w) => w.err));
     rows.push(['car', `${L.name}: ${L.note}`], ['wheels', `${L.wheels.length} ${S.wheel === 'drum' ? 'drums (a disc × a square: the axle is a plate)' : 'thin discs'}`],
@@ -402,6 +605,7 @@ function frame(now) {
   if (!S.paused) {
     const u = controls(dt), c = S.car;
     if (S.mode === 'design') c.steer = u.steer;
+    else if (S.mode === 'twist') twistFrame(dt);
     else {
       const falls = stability().tip <= 0.14;
       if (falls && u.go && !S.warned) { toast('two thin discs: it falls over. Pick drums, or more wheels'); S.warned = true; }

@@ -44,7 +44,11 @@ What a car is on a 3D ground, worked out in [`VEHICLE.md`](VEHICLE.md) and made 
   - `LAYOUTS`: two drums, trike⁴, octa, box; drum or thin-disc wheels.
   - `stability`: the contacts' hull and the tip angle.
   - `geometry`, `turnAxis`, `wheelHeadings`: the turn's axis line and Ackermann.
-  - `step`: the kinematic car, an exact arc, the frame turned in the plane (heading, stick).
+  - `step`: the kinematic car; `arc` drives an exact arc, the frame turned in the plane (heading, stick).
+  - `MECHS`, `twistPlan`, `twistBy`, `twistedCar`: untwisting in place (VEHICLE.md §7). For each mechanism (skid steer,
+    twist bearing, carousel, turntable) each wheel's heading, patch, and slide per radian of twist, sampled over the
+    patch with the wheel free to roll; what can push (a wheel's lever about the heading, a hub's grip); sliding energy;
+    the turntable's size.
   - `twist`: holonomy against the great-circle path.
   - `bearing`, `pilot`: the instructor.
   - `LESSONS`, `gatesOf`.
@@ -56,6 +60,10 @@ What a car is on a 3D ground, worked out in [`VEHICLE.md`](VEHICLE.md) and made 
   - The sphere of orientation: the windscreen (azimuthal, centred on the heading) and the globe (fixed, with the trail
     and the right and ana arrows).
   - The stick, with keyboard and touch.
+  - Twist mode: the 3D ground with ana drawn upward (as the windscreen sees it: right to the right), the car as a box
+    with its doors cream and ana side teal, a bay with a cream kerb; tyre marks gold where a wheel rolled, red where it
+    slid; per wheel, the way it rolls (gold), where the twist needs it to go (teal), what slides (red). The small view
+    looks along the heading, where the twist is a plain rotation. "Drive it" plays P1's cap manoeuvre (`park.js`).
 - It reuses DRIVE's `css/drive.css`.
 - **STEER** (`ed/steer/`, `ed/js/steer.js`, `ed/js/steer-main.js`): the steering mechanism as a linkage, drawn in
   the 3D ground seen from up.
@@ -89,7 +97,10 @@ the slice; both lanes lie in the default slice; the ground under the city is lev
 `node ana/drive/test/ed.selftest.mjs` (<1 s): standing (four contacts not in a plane; two drums stand, two discs fall);
 a turn at constant lock closes its circle every way the stick points; the twist is exactly 90° for right, ana and
 back, and a small loop's twist is its area; Ackermann about the axis line; the cut drum, and which wheels each slice
-shows; the instructor completes every lesson in every car.
+shows; the instructor completes every lesson in every car. Untwisting: skid steering has no lever on any car; the
+two-drum car's bearings untwist it with nothing sliding and its patches unmoved; carousel at 90° rolls every centre true
+and at 34° slides cos 34° as far as unsteered; a turntable slides nothing; P1's manoeuvre on this car's own arcs closes
+in R·√(θ(4π−θ)).
 
 `node ana/drive/test/steer.selftest.mjs` (~1 s): the linkage closes everywhere; which way each wheel turns; the CV
 joint never twists, and the gimbal twists only off the axes; aimed arms beat straight ones in every direction, and a

@@ -81,5 +81,41 @@ const deg = (x) => (x * 180) / Math.PI;
   ok(all && Math.abs(twistDeg - 90) < 8, `the lessons: the instructor drives all ${C.LESSONS.length} in all ${Object.keys(C.LAYOUTS).length} cars (two drums: ${res.join(', ')}); the twist lesson ends twisted ${twistDeg.toFixed(0)}°, a quarter turn as the page says`);
 }
 
+// 7. untwisting: the twist mode's mechanisms (VEHICLE.md §7, "A mechanism that twists"), kinematics on every car
+{
+  const P = await import('../ed/js/park.js'), q = Math.PI / 2, kJ = (pl) => (pl.energy * q) / 1000;
+  const cars = Object.keys(C.LAYOUTS).flatMap((L) => ['drum', 'disc'].map((w) => C.makeCar(L, w)));
+  // (a) skid steering: every push along the heading has no lever about it, on every car
+  const skidLever = Math.max(...cars.map((c) => C.twistPlan(c, 'skid').lever)), skidPush = cars.some((c) => C.twistPlan(c, 'skid').pushes);
+  ok(skidLever === 0 && !skidPush, `skid steering can't twist: on all ${cars.length} cars every wheel's push is along the heading and its lever about the heading is ${skidLever} m`);
+  // (b) the twist bearing: the two-drum car's drums sit on the heading line, so nothing slides and the footprint stays put;
+  //     on every other car the bearing leaves wheels dragged sideways
+  const two = C.makeCar('two', 'drum'), b2 = C.twistPlan(two, 'bearing');
+  const tw = C.twistedCar('two', 'drum', q), patch0 = C.twistPlan(tw, 'bearing', { tw: 0 }).wheels.map((w) => [w.p, w.e1, w.e2].map((v) => [0, 1, 2].map((i) => tw.h[i] * v[0] + tw.r[i] * v[1] + tw.a[i] * v[2])));
+  C.twistBy(tw, -q);
+  const patch1 = C.twistPlan(tw, 'bearing', { tw: -q }).wheels.map((w) => [w.p, w.e1, w.e2].map((v) => [0, 1, 2].map((i) => tw.h[i] * v[0] + tw.r[i] * v[1] + tw.a[i] * v[2])));
+  const moved = Math.max(...patch0.flatMap((W, i) => W.map((v, j) => C.norm(C.sub(v, patch1[i][j])))));
+  const others = ['trike', 'octa', 'box'].map((L) => C.twistPlan(C.makeCar(L, 'drum'), 'bearing'));
+  ok(b2.rolls && b2.worst === 0 && moved < 1e-12 && others.every((pl) => !pl.rolls && pl.centres > 0.8),
+    `a twist bearing: the two-drum car untwists with nothing sliding, its drums' patches unmoved in the world through a quarter turn (${moved.toExponential(0)} m) and held by ${Math.round(b2.grip).toLocaleString()} N·m of grip; on the trike, octa and box cars it drags wheels ${others.map((pl) => pl.centres.toFixed(2)).join(', ')} m sideways per radian (${others.map((pl) => kJ(pl).toFixed(1)).join(', ')} kJ a quarter turn)`);
+  // (c) carousel: at 90° every off-line wheel's centre rolls true (the patch's width still scrubs, drums more than discs);
+  //     at the stick's 34° lock the wheels are dragged nearly as far as with no steering at all
+  const car90 = ['trike', 'octa', 'box'].map((L) => ['drum', 'disc'].map((w) => C.twistPlan(C.makeCar(L, w), 'carousel')));
+  const box34 = C.twistPlan(C.makeCar('box', 'drum'), 'carousel', { lock: C.LOCK }), boxBear = C.twistPlan(C.makeCar('box', 'drum'), 'bearing');
+  ok(car90.flat().every((pl) => pl.rolls && pl.centres < 1e-12) && car90.every(([d, s]) => d.worst > 2 * s.worst) && Math.abs(box34.centres / boxBear.centres - Math.cos(C.LOCK)) < 1e-9,
+    `carousel steering at 90°: every wheel's centre rolls true on the trike, octa and box cars; the patch's width still scrubs ${car90.map(([d, s]) => `${kJ(d).toFixed(1)}/${kJ(s).toFixed(1)}`).join(', ')} kJ a quarter turn (drums/discs); at the stick's ${Math.round((C.LOCK * 180) / Math.PI)}° lock the box car's wheels slide cos(lock) = ${box34.centres / boxBear.centres > 0 ? (box34.centres / boxBear.centres).toFixed(2) : '?'} as far as unsteered`);
+  // (d) the turntable: nothing slides; how big it must be
+  const tt = Object.keys(C.LAYOUTS).map((L) => C.twistPlan(C.makeCar(L, 'drum'), 'turntable'));
+  ok(tt.every((pl) => pl.rolls && pl.worst === 0), `a turntable in the bay: nothing slides on any car; it must reach ${tt.map((pl) => pl.table.radius.toFixed(2)).join(', ')} m from the bay's axis (two, trike, octa, box on drums)`);
+  // (e) driving it: P1's cap manoeuvre on this page's own car kinematics (car4.js arc) squares a car that arrived twisted
+  const res = ['two', 'box'].map((L) => { const c = C.twistedCar(L, 'drum', q), g = C.geometry(c); for (const sg of P.capManoeuvre(-q, 3000).segs) C.arc(c, sg.ds * g.rmin, sg.u); return { c, need: P.bound(q) * g.rmin }; });
+  const worst = Math.max(...res.flatMap(({ c }) => [C.norm(c.p), C.norm(C.sub(c.h, [1, 0, 0])), C.norm(C.sub(c.r, [0, 1, 0]))]));
+  ok(worst < 1e-5 && res.every(({ c, need }) => Math.abs(c.odo - need) < 1e-5 * need),
+    `driving it: the cap manoeuvre on DRIVERS ED's car squares a quarter twist and ends where it began (${worst.toExponential(0)}), in ${res.map(({ c }) => c.odo.toFixed(1)).join(' and ')} m (two drums, box): R·√(θ(4π−θ)) at each car's tightest turn`);
+  // (f) twistBy is a rotation about the heading: heading untouched, frame orthonormal, the twist reads back
+  const c = C.makeCar('box', 'drum'); C.twistBy(c, 0.7); C.twistBy(c, 0.5);
+  ok(C.norm(C.sub(c.h, [1, 0, 0])) === 0 && Math.abs(C.twist(c) - 1.2) < 1e-12 && Math.abs(C.dot(c.r, c.a)) < 1e-12, `twisting in place turns only (right, ana): heading untouched, the twist reads ${C.twist(c).toFixed(6)} rad after 0.7 + 0.5`);
+}
+
 console.log(`${fails ? '✗' : '✓'} drivers ed: ${passes} passed, ${fails} failed`);
 if (fails) process.exit(1);

@@ -15,6 +15,10 @@
   #stick { position: absolute; left: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); width: 128px; height: 128px; border-radius: 50%; background: rgba(7, 8, 12, 0.45); border: 2px solid rgba(255, 255, 255, 0.28); touch-action: none; cursor: grab; }
   #stick.live { border-color: rgba(255, 210, 122, 0.75); }
   .design #pedals, .design #padL { display: none; }
+  .twist #pedals, .twist #padL, .twist #stick, .twist #swingB { display: none; }
+  .twist #view { background: #0b0d14; }
+  #twistS .row { display: flex; gap: 6px; margin: 8px 0 4px; }
+  #twistS .row button { font: 600 12px var(--mono); background: rgba(7, 8, 12, 0.6); color: var(--gold); border: 1px solid rgba(255, 210, 122, 0.5); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
   .panel .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 10px; }
   .panel .tabs button { font: 600 12px var(--mono); background: rgba(7, 8, 12, 0.6); color: var(--text); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 8px; padding: 5px 9px; cursor: pointer; }
   .panel .tabs button.on { border-color: var(--gold); color: var(--gold); }
@@ -32,7 +36,7 @@
     <div id="bar">
       <a class="home" href="../">drive</a>
       <b>DRIVERS ED</b>
-      <div class="seg"><button type="button" id="designB" class="on">design</button><button type="button" id="driveB">drive</button></div>
+      <div class="seg"><button type="button" id="designB" class="on">design</button><button type="button" id="driveB">drive</button><button type="button" id="twistB">twist</button></div>
       <select id="layoutS" aria-label="wheel layout"></select>
       <div class="seg"><button type="button" id="drumB" class="on">drums</button><button type="button" id="discB">discs</button></div>
       <button type="button" id="xrayB">x-ray</button>
@@ -56,6 +60,15 @@
       <div class="tabs" id="lessons"></div>
       <p id="brief"></p>
     </section>
+    <section id="twistS" hidden>
+      <h2>UNTWIST</h2>
+      <p>You arrive at the bay facing the right way, but turned about your heading: your doors (cream) don't face the kerb (cream). No wheel turns a car about its heading. Pick a way to do it anyway.</p>
+      <div class="tabs" id="mechs"></div>
+      <div class="slider"><span>arrive</span><input type="range" id="th0R" min="15" max="180" value="90" step="15" /><span id="th0V">90°</span></div>
+      <div class="slider" id="lockRow"><span>lock</span><input type="range" id="lockR" min="34" max="90" value="90" step="1" /><span id="lockV">90°</span></div>
+      <div class="row"><button type="button" id="playB">untwist ▶</button><button type="button" id="resetB">reset</button></div>
+      <p id="mechNote"></p>
+    </section>
     <section id="sliceS">
       <h2>THE SLICE</h2>
       <div class="slider"><span>swing</span><input type="range" id="phiR" min="-90" max="90" value="0" step="1" /><span id="phiV">0°</span></div>
@@ -67,8 +80,11 @@
       <p>Friction is μ times the load whatever the shape of the patch, so grip works as it does here. Steering does not. The heading can point anywhere in the 3D ground, a point on a <b>sphere</b>, so you steer with a stick: right–left and ana–kata. A turn is a rotation of the ground in the plane of your heading and the stick, and it holds a <b>line</b> still, the turn's axis. Every wheel must roll round that line, so all the axle plates must contain it (Ackermann, one dimension up). Wheels spread along the axis need no correction; wheels spread across it do.</p>
       <p>And the twist. Turn right a quarter, ana a quarter, then back to your first heading: you face the way you began, but your right now points where ana was. The heading drew a triangle on the sphere, enclosing an eighth of it, and the car turned about its own heading by that much. Nobody steered that rotation; the turns made it. <a href="../../fly/CORE4.md">CORE⁴</a> · <a href="../VEHICLE.md">the theory</a> · <a href="steer/">how the steering works</a></p>
     </details>
+    <details><summary>twisting in place</summary>
+      <p>A 4D car can face the right way and still be wrong: turned about its own heading, doors toward ana instead of the kerb. That turn is in the (right, ana) plane, so up stays up and the car stays flat on the ground, but no wheel makes it: a push along the heading has no lever about the heading, so skid steering is no help. <b>Twist</b> mode tries the alternatives. Wheels on the heading line can stand still on a hub bearing while the body turns between them, which the two-drum car does for free. Wheels off it must roll round the line, steered a full 90° (carousel, as heavy transporters do). Or the bay turns the car. Or you drive it: forward, reverse, forward, reverse round a circle of headings, the shortest way there is (<a href="../PARKING.md">PARKING.md</a>), about 19 m for a quarter turn. <a href="../VEHICLE.md">VEHICLE.md §7</a></p>
+    </details>
     <details><summary>controls</summary>
-      <p><b>Design</b>: drag the view to orbit the car; the stick steers its wheels so you can watch the geometry; the sliders swing the slice and slide it ana or kata through the car. <b>Drive</b>: W/S or go and brake; the arrow keys or the stick steer (→ right, ↑ ana); Q/E swing the slice, X squares it; G toggles the sphere; P pauses. <b>Show me</b> hands the wheel to the instructor.</p>
+      <p><b>Design</b>: drag the view to orbit the car; the stick steers its wheels so you can watch the geometry; the sliders swing the slice and slide it ana or kata through the car. <b>Drive</b>: W/S or go and brake; the arrow keys or the stick steer (→ right, ↑ ana); Q/E swing the slice, X squares it; G toggles the sphere; P pauses. <b>Show me</b> hands the wheel to the instructor. <b>Twist</b>: pick a way, set how twisted you arrive, press untwist; drag to orbit.</p>
       <p>The sphere's <b>windscreen</b> view is the whole sky of directions from the driver's seat: your heading at the centre, right to the right, ana up, and the rim directly behind you. Push the stick toward a dot and your heading moves onto it. The <b>globe</b> is the same sphere held still: your heading moves over it, carrying its right (white) and ana (teal) arrows, and the trail it leaves is what the twist measures.</p>
     </details>
   </div>

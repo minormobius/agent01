@@ -68,8 +68,8 @@ SE(3); the plate–ball problem's minimal-twist results; needle-steering reorien
   given signed total torsion with no sign condition. Still "not found".
 - **Hardware can skip the manoeuvre.** Steering and skid steering reach only the two yaw-like rotations, but wheels on
   the heading line can pivot on a twist bearing, and wheels off it can roll round it (carousel steering, as heavy
-  transporters and Hyundai's e-Corner do in 3D). VEHICLE.md §7, *A mechanism that twists*. P1 and P2 are then the
-  cost of a car without one.
+  transporters and Hyundai's e-Corner do in 3D). VEHICLE.md §7, *A mechanism that twists*, measured in DRIVERS ED's
+  twist mode (`ed.selftest` 7). P1 and P2 are then the cost of a car without one.
 
 ## Claims
 

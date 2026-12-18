@@ -122,7 +122,11 @@ export function step(car, dt, { go = 0, brake = 0, steer = car.steer } = {}) {
   const acc = go * 4.5 - brake * 9 * Math.sign(car.v || 1) - 0.05 * car.v - 0.0016 * car.v * Math.abs(car.v);
   car.v = Math.max(-4, Math.min(26, car.v + acc * dt));
   if (brake && Math.abs(car.v) < 0.3 && !go) car.v = 0;
-  const ds = car.v * dt, { d, u } = lockOf(steer), g = geometry(car);
+  return arc(car, car.v * dt, steer);
+}
+/** Drive the car a signed distance ds with the stick held: an exact circular arc of radius base / tan(lock). */
+export function arc(car, ds, steer = car.steer) {
+  const { d, u } = lockOf(steer), g = geometry(car);
   if (d > 1e-6 && ds !== 0) {
     const R = g.base / Math.tan(d), th = ds / R, uw = add(mul(car.r, u[1]), mul(car.a, u[2]));
     car.p = add(car.p, add(mul(car.h, R * Math.sin(th)), mul(uw, R * (1 - Math.cos(th)))));
@@ -157,6 +161,64 @@ export function pilot(car, q, cruise = 9) {
   const b = bearing(car, q), k = Math.min(1, b.off * 2.2), m = Math.hypot(...b.side) || 1;
   const slow = b.off > 0.9 ? 4 : cruise;
   return { steer: [(b.side[0] / m) * k, (b.side[1] / m) * k], go: car.v < slow ? 1 : 0, brake: car.v > slow + 2 ? 0.6 : 0 };
+}
+
+// ---- twisting in place: the mechanisms (VEHICLE.md §7, "A mechanism that twists") -----------------------------------
+// The twist turns the car in its (right, ana) plane and holds (forward, up) still: the line along the heading under the
+// centre stays put, and a point at lateral offset (y right, z ana) moves at ω·(−z, y). Kinematics only: each wheel's
+// patch is sampled, the wheel rolls freely along its heading at whatever rate suits it best, and whatever velocity is
+// left over is sliding. Loads shared evenly; Coulomb friction μN on the slide.
+export const MU = 0.9, MASS = 1200, G = 9.81;
+const J = (v) => [0, -v[2], v[1]];                                    // velocity of a body point per unit twist rate
+export const MECHS = {
+  drive: { name: 'drive it', note: 'no hardware: earn the twist from holonomy, the shortest way (PARKING.md P1): the heading once round a circle on the sphere, forward, reverse, forward, reverse.' },
+  skid: { name: 'skid steer', note: 'a tank\'s trick: drive the wheels at different speeds. Every wheel pushes along the heading, and a push along the heading turns the car about the heading not at all.' },
+  bearing: { name: 'twist bearing', note: 'a turntable in each hub, in the (right, ana) plane: the wheels stand still on the ground and a motor turns the body between them. Free for wheels on the heading line; the rest are dragged sideways.' },
+  carousel: { name: 'carousel', note: 'every wheel off the heading line steers to roll round it (square to its offset, 90° at full), as heavy transporters and Hyundai\'s e-Corner do; wheels on the line pivot on a hub bearing.' },
+  turntable: { name: 'turntable', note: 'the bay does it: a cylinder in the ground, turning about the bay\'s long axis, carries every wheel round.' },
+};
+/** Each wheel's state for a twist mechanism: heading d and patch axes e1, e2 (car frame), whether it sits on a hub
+ *  bearing, its slide per radian of twist (mean and worst over its patch, metres), and what it can push with.
+ *  tw (the twist so far) only turns the patches of wheels on bearings, which stay put in the world. `rolls`: something
+ *  pushes the twist and every wheel's centre rolls true; what is left is the patch's width scrubbing, as in any turn
+ *  (VEHICLE.md §6). */
+export function twistPlan(car, mech, { lock = Math.PI / 2, tw = 0, n = 12 } = {}) {
+  const W = wheelsOf(car), N = (MASS * G) / W.length, Y = [0, 1, 0], Z = [0, 0, 1], X = [1, 0, 0];
+  const wheels = W.map((w) => {
+    const off = Math.hypot(w.p[1], w.p[2]), onLine = off < 1e-9;
+    let d = X, e1 = Y, e2 = Z, bearing = false, steer = 0;
+    if (mech === 'bearing' || (mech === 'carousel' && onLine)) { bearing = true; e1 = turnIn(Y, Y, Z, -tw); e2 = turnIn(Z, Y, Z, -tw); }
+    else if (mech === 'carousel') { const t = unit(J(w.p)); steer = Math.min(lock, Math.PI / 2); d = turnIn(X, X, t, steer); e1 = turnIn(Y, X, t, steer); e2 = turnIn(Z, X, t, steer); }
+    const pts = [];
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) pts.push(add(w.p, add(mul(e1, ((2 * i + 1) / n - 1) * w.half[0]), mul(e2, ((2 * j + 1) / n - 1) * w.half[1]))));
+    const vel = pts.map((q) => (mech === 'turntable' ? [0, 0, 0] : J(bearing ? w.p : q)));
+    const s = vel.reduce((t, v) => t + dot(v, d), 0) / vel.length;   // the rolling rate that leaves the least slide
+    const slide = vel.map((v) => norm(sub(v, mul(d, s))));
+    const vc = mech === 'turntable' ? [0, 0, 0] : J(w.p), centre = norm(sub(vc, mul(d, dot(vc, d))));
+    const grip = bearing ? MU * N * pts.reduce((t, q) => t + norm(sub(q, w.p)), 0) / pts.length : 0;
+    return { ...w, d, e1, e2, bearing, steer, onLine, roll: s, slideMean: slide.reduce((a, b) => a + b, 0) / slide.length,
+      slideMax: Math.max(...slide), centre, lever: w.p[1] * d[2] - w.p[2] * d[1], grip, N };
+  });
+  const worst = Math.max(...wheels.map((w) => w.slideMean)), energy = wheels.reduce((t, w) => t + MU * w.N * w.slideMean, 0);
+  // can anything push the twist? a wheel's drive force along d has twist lever y·d_z − z·d_y; a hub motor reacts on
+  // its patch's grip; a turntable is driven from the ground
+  const lever = Math.max(...wheels.map((w) => Math.abs(w.lever))), grip = wheels.reduce((t, w) => t + w.grip, 0);
+  const pushes = mech === 'turntable' || mech === 'drive' || lever > 1e-9 || grip > 0;
+  const R = Math.max(...wheels.flatMap((w) => [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([i, j]) => Math.hypot(...add(w.p, add(mul(w.e1, i * w.half[0]), mul(w.e2, j * w.half[1]))).slice(1)))));
+  const xs = wheels.flatMap((w) => [w.p[0] - RHO, w.p[0] + RHO]);
+  const centres = Math.max(...wheels.map((w) => w.centre));
+  return { mech, wheels, worst, energy, lever, grip, pushes, centres, rolls: pushes && centres < 1e-9, table: { radius: R, length: Math.max(...xs) - Math.min(...xs) } };
+}
+/** Turn the car about its own heading by dth (right toward ana), in place: the frame turns in its (right, ana) plane. */
+export function twistBy(car, dth) {
+  const r0 = car.r, a0 = car.a;
+  car.r = turnIn(r0, r0, a0, dth); car.a = turnIn(a0, r0, a0, dth); car.tw = (car.tw || 0) + dth;
+  return car;
+}
+/** A car parked twisted: at the origin, facing +x, its right turned by th from +y toward ana (+z), so untwisting it by
+ *  -th squares it up. */
+export function twistedCar(layout, wheel, th) {
+  const c = makeCar(layout, wheel); twistBy(c, th); c.tw = 0; return c;
 }
 
 // ---- the lessons ---------------------------------------------------------------------------------------------------

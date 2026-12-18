@@ -213,7 +213,7 @@ For a driver it means three things:
   Boscain and Rossi's on SO(3) [boscain2008kp]). Forward only, which we found nowhere, it is more than a full circle, about R(2π + 3.2·θ^(2/3)) (`PARKING.md`, P1 and P2).
 - A car can park twisted however you like, though no wheel can turn it in place.
 
-### A mechanism that twists (2026-12-18; design reasoning, not yet simulated)
+### A mechanism that twists (2026-12-18; measured on DRIVERS ED's kinematic model, `ed.selftest` 7, and drawn in its twist mode)
 
 The twist turns the (right, ana) plane and holds (forward, up) still, so up stays up: it is about the heading, like a
 roll, but flat on the ground, like a yaw. Mechanically it is the second kind. The question is what pushes the ground
@@ -221,26 +221,35 @@ the right way.
 
 - **Driving and braking wheels can't do it.** A force along the heading, at an offset p, turns the car in the plane of
   p and the heading: a yaw. Twisting needs a sideways force, in (right, ana), at a sideways offset. So a tank's skid
-  steer, any mix of wheel speeds, reaches the same two rotations as the stick and never the third.
+  steer, any mix of wheel speeds, reaches the same two rotations as the stick and never the third. (Measured: every
+  wheel's lever about the heading is 0 m on all eight cars.)
 - **Wheels on the heading line can be the pivot.** The twist holds still the line along the heading under the centre
   of mass, so a contact centred on that line need not move. The two-drum car has both its drums there. Give each hub a
   **twist bearing**, a turntable in the drum's axle plate (the (right, ana) plane), and the drums stand still on the
   ground while a motor turns the body between them. Nothing rolls and nothing slides; the footprint and the point
   under the weight don't move, so the 43° tip margin holds throughout. This is the duocylinder's second rotation
-  (§2), the one that "spins it in place", put to use with the body spinning instead of the wheel.
+  (§2), the one that "spins it in place", put to use with the body spinning instead of the wheel. Measured: through a
+  quarter turn the drums' patches don't move in the world, and their grip holds 6,469 N·m against the hub motors. On
+  any car with wheels off the line, bearings alone leave those wheels dragged sideways: 11.2 kJ of sliding a quarter
+  turn on the trike⁴, 11.6 on the octa, 22.4 on the box car (μ 0.9, 1,200 kg, load shared evenly).
 - **Wheels off the line must roll round it: carousel steering.** A wheel at offset p from the line must move along Jp,
   p turned a right angle within (right, ana). So it steers a full 90°, to roll square to p, and its axle plate then
   holds the heading line, which is the Ackermann rule of §4 with the twist's line as the axis. On the box car every
   wheel steers to a diagonal between right and ana. Heavy-load transporters (SPMTs) have this mode and call it
   carousel [spmt]; Hyundai Mobis's e-Corner car does it with 90° wheel modules, along with crab driving, all wheels at
   90°, which is the sideways shift without the parking manoeuvre [ecorner]. The 4D knuckle needs 90° of lock toward
-  any direction in (right, ana), against the 34° of DRIVERS ED's car (`car4.js` LOCK).
+  any direction in (right, ana), against the 34° of DRIVERS ED's car (`car4.js` LOCK). Measured: at 90° every wheel's
+  centre rolls true; the patch's width still scrubs, as in any turn (§6), 1.4 to 1.9 kJ a quarter turn on drums and
+  0.4 to 0.6 on thin discs. At 34° the wheels slide cos 34° = 0.83 as far as unsteered ones: steering short of 90° is
+  almost no help.
 - **Or the ground does it.** A car turntable one dimension up is a cylinder in the ground (a disc in (right, ana)
   times a length along the bay) turning about the bay's long axis. A lifting foot under the middle with a twist
   bearing, Brooks Walker's 1938 parking fifth wheel one dimension up [walker1938], is the same thing carried aboard.
+  Nothing slides; the cylinder must reach 1.1 m from the bay's axis for the two-drum car and 1.7 m for the box car.
 
-Without any of these, the cost is P1's manoeuvre: a quarter twist at the two-drum car's 4.5 m turning radius takes
-R·√((π/2)(4π − π/2)) ≈ 18.7 m of forward, reverse, forward, reverse.
+Without any of these, the cost is P1's manoeuvre: a quarter twist at the two-drum car's 4.53 m turning radius takes
+R·√((π/2)(4π − π/2)) = 18.8 m of forward, reverse, forward, reverse (driven on the same car's arcs, it closes to 10⁻⁶ m).
+So the cheap answer is the two-drum car with twist bearings: the one layout whose wheels all sit on the heading line.
 
 ## 8. Seeing it
 
