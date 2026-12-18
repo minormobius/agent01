@@ -1,0 +1,19 @@
+base: runs 185, cells 37, B>=3 cells 20, runs by state {'B': 111, 'I': 34, 'S': 39, 'D': 1}
+   s=1: B>=3 4 of 10
+   s=2: B>=3 7 of 9
+   s=5: B>=3 7 of 11
+   s=10: B>=3 2 of 7
+local: runs 185, cells 37, B>=3 cells 23, runs by state {'B': 110, 'I': 28, 'S': 47}
+   s=1: B>=3 5 of 10
+   s=2: B>=3 8 of 9
+   s=5: B>=3 8 of 11
+   s=10: B>=3 2 of 7
+random: runs 185, cells 37, B>=3 cells 1, runs by state {'S': 162, 'B': 5, 'I': 18}
+   s=1: B>=3 1 of 10
+   s=2: B>=3 0 of 9
+   s=5: B>=3 0 of 11
+   s=10: B>=3 0 of 7
+cells where local has more B runs: 33, random more: 0, tied: 4
+complete-cells 37: base B>=3 20, B runs 111 of 185
+complete-cells 37: local B>=3 23, B runs 110 of 185
+complete-cells 37: random B>=3 1, B runs 5 of 185
