@@ -1210,10 +1210,15 @@ for games, and this is a modelling programme with publications to come. The game
   0.607); s 1.5152 1.0 M_Ch stops "no solution past Xc 0.0219", 42.44 Gyr (v3 0.0241 at 42.83, f02 0.0245): a lower bound.
   Burning: s 1.55 1.6 / 2.0 at Xc 0.0097 / 0.018 (books worst 5.1%, 2-model runs), s 1.5152 0.78 at Xc 0.167, 169.2 Gyr.
   **Both 4.0 trials stall at the same wall:** walked from 1.25 they reach 0.86–0.87 of the mass (fit 0.5), 0.87–0.97 (fit
-  0.1), then "didn't solve with shell laws (stalled)", as at 0.2 and 0.3: a wall that no fit or step moves. Suspect: the
-  energy law's steady-state cut is per shell (a species with destruction rate > 1/fastYr is held in balance there), so a
-  species whose life crosses 1 yr as the core heats past ~31 MK makes ε jump inside the core. `zfast=<yr>` (new) moves the
-  zero-age solve's cut; trials at 0.3 and 3 yr. **evolve4-33h** (18 groups): the 3 Ledoux stars still burning, the two
+  0.1), then "didn't solve with shell laws (stalled)", as at 0.2 and 0.3: a wall that no fit or step moves. **Cause,
+  confirmed:** the energy law's steady-state cut is per shell (a species whose destruction rate passes 1/fastYr is put in
+  balance there), and in fresh gas the held species sit at zero, blocking the climb behind them. So ε(T) on fresh gas
+  (s 1.55, ρ 9 × 10¹⁴, the 4.0 star's zero-age centre) has steps: ×2.8 at 27.15 MK (ceryllium-8, 4-8, enters balance and
+  4-9, 5-9 flow) and ×2.2 at 32.63 MK (5-10). The 1.6–2.5 M_Ch stars' continuation had to cross the first (the walk does);
+  the 4.0 walk stalls just under the second (Tc 31.1–32.4 MK). Moving the cut moves the steps (3 yr: 24.4 / 29.7 MK; 0.3
+  yr: one ×1.36 step at 30.6 MK). The cut is a numerical device; a smooth zero-age energy law (e.g. the fast set lagged a
+  solve, or blended by rate) would remove the steps. `zfast=<yr>` (new) sets the zero-age solve's cut; trials at 0.3 and
+  3 yr. **evolve4-33h** (18 groups): the 3 Ledoux stars still burning, the two
   zfast trials (tags he3f / he3fb), and **the Schwarzschild column from zero age** (`ladder/evolve4-34.json`, 62 commands,
   tag he3fs, groups ev34-*: evolve4-33's commands without `ledoux=0.02`, the walked stars walked, s 1.55 4.0 and s 1.5152
   2.0 held). Requeue each column from its own full queue.
