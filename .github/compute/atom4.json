@@ -1,23 +1,163 @@
 {
-  "run": "evolve4-33g",
-  "why": "evolve4-33 leg g: the 5 still burning; and s 1.55 4.0 M_Ch walked from 1.25 at fit 0.5 (and 0.1, tag he3fb) as a runner trial",
+  "run": "evolve4-33h",
+  "why": "evolve4-33 leg h: the 3 Ledoux stars still burning; s 1.55 4.0 M_Ch walk trials at the zero-age steady-state cut 0.3 / 3 yr (zfast=); and the Schwarzschild column from zero age (evolve4-34's 62 commands, tag he3fs)",
   "minutes": 330,
   "groups": [
     {
-      "name": "ev33g-00",
+      "name": "ev33h-00",
       "cmds": [
-        "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1 grav=1 ledoux=0.02 fast=1e4 tag=he3f",
         "node four/atom/tools/evolve.mjs four 1e-17 1.55 1.6 grav=1 ledoux=0.02 fast=1e4 tag=he3f walkfrom=1.25",
         "node four/atom/tools/evolve.mjs four 1e-17 1.55 2 grav=1 ledoux=0.02 fast=1e4 tag=he3f walkfrom=1.25",
-        "node four/atom/tools/evolve.mjs four 1e-17 1.55 2.5 grav=1 ledoux=0.02 fast=1e4 tag=he3f walkfrom=1.25 fit=0.3"
+        "node four/atom/tools/evolve.mjs four 1e-17 1.5152 0.7767784799 grav=1 ledoux=0.02 fast=1e4 tag=he3f",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.55 4 grav=1 ledoux=0.02 fast=1e4 tag=he3f walkfrom=1.25 fit=0.3 zfast=0.3"
       ]
     },
     {
-      "name": "ev33g-01",
+      "name": "ev33h-01",
       "cmds": [
-        "node four/atom/tools/evolve.mjs four 1e-17 1.5152 0.7767784799 grav=1 ledoux=0.02 fast=1e4 tag=he3f",
-        "node four/atom/tools/evolve.mjs four 1e-17 1.55 4 grav=1 ledoux=0.02 fast=1e4 tag=he3f walkfrom=1.25 fit=0.5",
-        "node four/atom/tools/evolve.mjs four 1e-17 1.55 4 grav=1 ledoux=0.02 fast=1e4 tag=he3fb walkfrom=1.25 fit=0.1"
+        "node four/atom/tools/evolve.mjs four 1e-17 1.55 4 grav=1 ledoux=0.02 fast=1e4 tag=he3fb walkfrom=1.25 fit=0.3 zfast=3"
+      ]
+    },
+    {
+      "name": "ev34-00",
+      "cmds": [
+        "node four/atom/tools/evolve.mjs four 1e-11 1.5152 0.4283384417 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-11 1.65 0.2503975633 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-11 1.8 0.228182791 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-14 1.5152 0.4846004736 grav=1 fast=1e4 tag=he3fs"
+      ]
+    },
+    {
+      "name": "ev34-01",
+      "cmds": [
+        "node four/atom/tools/evolve.mjs four 1e-14 1.8 0.4397127986 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-14 1.85 0.4391256872 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.5152 0.25 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.5152 0.5 grav=1 fast=1e4 tag=he3fs"
+      ]
+    },
+    {
+      "name": "ev34-02",
+      "cmds": [
+        "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1.25 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1.6 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.5152 2.5 grav=1 fast=1e4 tag=he3fs"
+      ]
+    },
+    {
+      "name": "ev34-03",
+      "cmds": [
+        "node four/atom/tools/evolve.mjs four 1e-17 1.55 1.25 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.55 1.6 grav=1 fast=1e4 tag=he3fs walkfrom=1.25",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.55 2 grav=1 fast=1e4 tag=he3fs walkfrom=1.25",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.55 2.5 grav=1 fast=1e4 tag=he3fs walkfrom=1.25 fit=0.3"
+      ]
+    },
+    {
+      "name": "ev34-04",
+      "cmds": [
+        "node four/atom/tools/evolve.mjs four 1e-17 1.6 1.25 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.6 1.6 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.6 2 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.6 2.5 grav=1 fast=1e4 tag=he3fs"
+      ]
+    },
+    {
+      "name": "ev34-05",
+      "cmds": [
+        "node four/atom/tools/evolve.mjs four 1e-17 1.6 4 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.65 0.9290164677 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.65 1.25 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.65 1.6 grav=1 fast=1e4 tag=he3fs"
+      ]
+    },
+    {
+      "name": "ev34-06",
+      "cmds": [
+        "node four/atom/tools/evolve.mjs four 1e-17 1.65 2 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.65 2.5 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.65 4 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.7 0.9499542454 grav=1 fast=1e4 tag=he3fs"
+      ]
+    },
+    {
+      "name": "ev34-07",
+      "cmds": [
+        "node four/atom/tools/evolve.mjs four 1e-17 1.7 1.25 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.7 1.6 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.7 2 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.7 2.5 grav=1 fast=1e4 tag=he3fs"
+      ]
+    },
+    {
+      "name": "ev34-08",
+      "cmds": [
+        "node four/atom/tools/evolve.mjs four 1e-17 1.7 4 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.8 0.954547516 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.8 1.25 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.8 1.6 grav=1 fast=1e4 tag=he3fs"
+      ]
+    },
+    {
+      "name": "ev34-09",
+      "cmds": [
+        "node four/atom/tools/evolve.mjs four 1e-17 1.8 2 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.8 2.5 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.8 4 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.85 0.9559353571 grav=1 fast=1e4 tag=he3fs"
+      ]
+    },
+    {
+      "name": "ev34-10",
+      "cmds": [
+        "node four/atom/tools/evolve.mjs four 1e-20 1.5152 1.739381081 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-20 1.6 2.350743645 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-20 1.65 2.477578371 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-20 1.7 2.522884491 grav=1 fast=1e4 tag=he3fs"
+      ]
+    },
+    {
+      "name": "ev34-11",
+      "cmds": [
+        "node four/atom/tools/evolve.mjs four 1e-20 1.75 2.534221096 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-20 1.8 2.543952316 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-20 1.85 2.548839276 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-11 1.55 0.3319343702 grav=1 fast=1e4 tag=he3fs"
+      ]
+    },
+    {
+      "name": "ev34-12",
+      "cmds": [
+        "node four/atom/tools/evolve.mjs four 1e-11 1.6 0.2763468589 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-11 1.85 0.2253234766 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-14 1.55 0.4776000014 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-14 1.6 0.4602768703 grav=1 fast=1e4 tag=he3fs"
+      ]
+    },
+    {
+      "name": "ev34-13",
+      "cmds": [
+        "node four/atom/tools/evolve.mjs four 1e-14 1.65 0.4476061212 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-14 1.75 0.4405288756 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.5152 0.7767784799 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.55 0.9533084994 grav=1 fast=1e4 tag=he3fs"
+      ]
+    },
+    {
+      "name": "ev34-14",
+      "cmds": [
+        "node four/atom/tools/evolve.mjs four 1e-17 1.6 0.9188143613 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.75 0.952131285 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-20 1.55 2.33120239 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-11 1.7 0.2386068717 grav=1 fast=1e4 tag=he3fs"
+      ]
+    },
+    {
+      "name": "ev34-15",
+      "cmds": [
+        "node four/atom/tools/evolve.mjs four 1e-11 1.75 0.2321507646 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-14 1.7 0.4426358142 grav=1 fast=1e4 tag=he3fs"
       ]
     }
   ]

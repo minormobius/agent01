@@ -1206,6 +1206,17 @@ for games, and this is a modelling programme with publications to come. The game
   0.78 / 1.0 at Xc 0.231 / 0.112 (159.6 / 40.9 Gyr; 3-model book excursions to 31%). Sandbox trials die with an idle
   container (the 4.0 walks at fit 0.5 / 0.1 left empty logs), so **evolve4-33g** carries them on the runner: the 5 still
   burning, plus s 1.55 4.0 `walkfrom=1.25 fit=0.5` (tag he3f) and `fit=0.1` (tag he3fb, its own file name: a trial).
+  **Leg g (run 50291919151, collected 2026-12-18 18:05Z):** 59 of 64 settled. s 1.55 2.5 M_Ch finished, 0.610 Gyr (f02
+  0.607); s 1.5152 1.0 M_Ch stops "no solution past Xc 0.0219", 42.44 Gyr (v3 0.0241 at 42.83, f02 0.0245): a lower bound.
+  Burning: s 1.55 1.6 / 2.0 at Xc 0.0097 / 0.018 (books worst 5.1%, 2-model runs), s 1.5152 0.78 at Xc 0.167, 169.2 Gyr.
+  **Both 4.0 trials stall at the same wall:** walked from 1.25 they reach 0.86–0.87 of the mass (fit 0.5), 0.87–0.97 (fit
+  0.1), then "didn't solve with shell laws (stalled)", as at 0.2 and 0.3: a wall that no fit or step moves. Suspect: the
+  energy law's steady-state cut is per shell (a species with destruction rate > 1/fastYr is held in balance there), so a
+  species whose life crosses 1 yr as the core heats past ~31 MK makes ε jump inside the core. `zfast=<yr>` (new) moves the
+  zero-age solve's cut; trials at 0.3 and 3 yr. **evolve4-33h** (18 groups): the 3 Ledoux stars still burning, the two
+  zfast trials (tags he3f / he3fb), and **the Schwarzschild column from zero age** (`ladder/evolve4-34.json`, 62 commands,
+  tag he3fs, groups ev34-*: evolve4-33's commands without `ledoux=0.02`, the walked stars walked, s 1.55 4.0 and s 1.5152
+  2.0 held). Requeue each column from its own full queue.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,
