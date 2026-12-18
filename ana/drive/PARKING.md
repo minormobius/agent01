@@ -1,4 +1,4 @@
-# PARK — twisting a 4D car in place
+# PARK — untwisting a 4D car, then parking it
 
 A research log. Claims are numbered, dated when stated, and given a status: **known** (cited), **proved** (argument
 here, checked numerically), **conjecture** (numerical evidence only). The model is `ed/js/park.js` (no DOM), the
@@ -12,8 +12,13 @@ allowed or not) and turns h toward the stick's direction u₁r + u₂a at curvat
 about h: the frame is the path's **rotation-minimising (Bishop) frame**, and the stick is its curvature vector
 [bishop1975frame]. Position and frame together are a point of SE(3).
 
-**Twisting in place**: end at the start position, facing the start heading, with right turned toward ana by θ. No
-wheel does this (VEHICLE.md §7), so it must be earned from holonomy. What is the shortest drive that does it?
+**Untwisting** (twisting in place): end at the start position, facing the start heading, with right turned toward ana
+by θ. No wheel does this (VEHICLE.md §7), so it must be earned from holonomy. What is the shortest drive that does it?
+It is the part of parking with no 3D counterpart. A sideways shift, toward right, ana or anything between, is the 3D
+parallel park in the plane of the heading and that direction. But facing the right way does not fix a 4D car's pose:
+there is a circle of them about the heading, and any route that turns in two planes moves you round it (turn right,
+then ana, then back to the old heading: right now points ana, a twist of exactly 90°, the octant's area). **Parking**
+is the general problem: the shortest drive between two frames, position, heading and twist together (Next, 3).
 
 ## Where it sits (literature pass, 2026-12-09)
 
@@ -32,6 +37,32 @@ The specific question, the shortest twist in place under a curvature bound, did 
 classical, so the answer may be folklore. Treat P1 as "not found", not "new", until a deeper search (sub-Riemannian
 SE(3); the plate–ball problem's minimal-twist results; needle-steering reorientation) says otherwise.
 
+## Second pass (2026-12-18): the twist alone is known
+
+- **P1 without position is a theorem.** Drop the position and the car's frame (h, r, a) is a point of SO(3) steered
+  by two unit-rate rotations, h toward r and h toward a, and never by the third (the twist). That is the k ⊕ p
+  sub-Riemannian structure on SO(3), and Boscain and Rossi give its distance in closed form [boscain2008kp, Theorem 2,
+  on SU(2)]: d(Id, diag(α, ᾱ)) = 2√(arg α (2π − arg α)). A twist by θ lifts to α = ±e^{iθ/2}; the smaller of the two is
+  √(|θ|(4π − |θ|)) for |θ| ≤ π. Our bound, exactly (`park.selftest` P1d, θ from −2π to 2π, to 2e-14). Behind it is
+  Montgomery's isoholonomic problem [montgomery1990isoholonomic]: the shortest loop with a given holonomy, on the
+  sphere the isoperimetric one, which is how P1's lower bound was argued.
+- **This closes P1's open case.** The distance is an infimum over every horizontal curve, self-intersecting or not,
+  so the lower bound needs no induction over loops: L ≥ heading length ≥ d_SO(3)(Id, twist θ).
+- **What is left of P1 is the position.** With reverse, the cap manoeuvre's gears (+ − + − by quarter) close the
+  position at no extra length, so the SE(3) answer equals the SO(3) one. That step is ours and elementary; it may well
+  be folklore, and nothing here claims otherwise.
+- **The airplane version is a bracket, not a shortest path.** A plane has ailerons, so roll is a direct control and
+  the analogy is a plane without them. Flight control does earn roll from the Lie bracket of two other oscillating
+  inputs, near stall where ailerons fail [taha2021libra], and spacecraft with two torques reorient about the third
+  axis the same way, with inertia in the problem [shen1999twotorque]. Path planners for aircraft (the "Dubins
+  airplane" family) and for 3D cars drop the roll or bound its rate as a separate input; steerable needles control
+  it directly [duindam2010needle]. None asked for the shortest twist under a curvature bound with position closed.
+- **P2 is a curve problem, and it did not turn up.** Forward only at full lock, the drive is a closed space curve of
+  unit curvature, its heading curve is the curve's tantrix, and the twist is the rotation-minimising frame's holonomy,
+  which is the curve's total torsion mod 2π (up to sign). So P2 asks: **the least total curvature of a closed space curve whose
+  total torsion is θ mod 2π.** Fenchel gives 2π at θ = 0. The nearest work found bounds total curvature plus absolute
+  torsion for holonomic links, or carries the torsion as a constraint on elastic rods (∫κ², not ∫κ). Treat P2 as "not found".
+
 ## Claims
 
 ### P0 (known). The twist of a closed drive is the area its heading encloses on the sphere.
@@ -42,17 +73,16 @@ curve's length ℓ, with equality at full lock.
 *Checked*: 20 random heading loops, driven on the car model with random reversing, twist = enclosed area (mod 2π) to
 1e-6 (sampling error).
 
-### P1 (proved, 2026-12-09). With reverse, the shortest twist by θ (|θ| ≤ π) is R·√(|θ|(4π − |θ|)).
+### P1 (proved 2026-12-09; known without position, 2026-12-18). With reverse, the shortest twist by θ (|θ| ≤ π) is R·√(|θ|(4π − |θ|)).
 
 **Lower bound.** A drive that returns to its start position and heading has a closed heading curve, of length
 ℓ ≤ L/R, whose holonomy is θ (mod 2π) by P0. On the unit sphere a simple closed curve enclosing area A on one side
 has ℓ² ≥ A(4π − A) (Bernstein; [osserman1978iso]). Of the areas ≡ θ mod 2π, the one with the smallest bound is |θ|,
 for |θ| ≤ π. So L ≥ R·√(|θ|(4π − |θ|)).
 
-*Not yet written properly: self-intersecting heading curves.* Split the curve at a self-intersection into two closed
-loops. Lengths add, and holonomies add with signs. g(A) = √(A(4π − A)) is concave with g(0) = 0, so it is
-subadditive, and g(|A₁ ± A₂|) ≤ g(A₁) + g(A₂) ≤ ℓ₁ + ℓ₂ on [0, 2π]. Induction should finish it. It needs care with
-areas past 2π and with orientation.
+*Self-intersecting heading curves* (closed 2026-12-18): the frame path is a horizontal curve in SO(3), so
+ℓ ≥ d_SO(3)(Id, twist θ) = √(|θ|(4π − |θ|)) by [boscain2008kp], for any curve. The induction sketched on 2026-12-09
+(split at a crossing; g(A) = √(A(4π − A)) is concave, so subadditive) is no longer needed.
 
 **Achieved.** Drive the heading once round the circle bounding a cap of area |θ| that has the start heading on its
 rim, at full lock, in gears **forward, reverse, forward, reverse by quarter**. The cap's centre direction contributes
@@ -91,8 +121,11 @@ At θ = 0.1 that is 6.98R against 1.12R. A 4D car needs reverse gear far more th
 
 ## Next
 
-1. The self-intersecting case of P1, written properly. Then a second, deeper literature pass on P1 specifically.
-2. P2: a lower bound with the 2/3 exponent; the optimal constant (more modes, curves not graphs over a great circle).
+1. ~~The self-intersecting case of P1; a second literature pass.~~ Done 2026-12-18: P1 without position is
+   [boscain2008kp]; the reverse gear's free closure is what remains ours.
+2. P2, now the open core: the least total curvature of a closed space curve with total torsion θ mod 2π. A lower
+   bound with the 2/3 exponent; the optimal constant (more modes, curves not graphs over a great circle). A search
+   aimed at total curvature against total torsion (Fenchel-type inequalities with torsion) before proving anything.
 3. The general problem: shortest drive between two frames (the 3D Reeds–Shepp car on SE(3) with a curvature bound).
    Is the twist-in-place answer the hardest case, as parallel parking is in 2D?
 4. For DRIVE: a "level me" control that plays the cap manoeuvre, and a twist gauge.

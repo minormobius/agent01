@@ -64,7 +64,7 @@ What a car is on a 3D ground, worked out in [`VEHICLE.md`](VEHICLE.md) and made 
   - `plateFor` turns the stick into rack travel; `solve` is Newton on each knuckle's two angles.
   - `fit` finds the best common turn axis; `cost` gives scrub drag and swivel torque; `sweep` covers every stick
     direction.
-- **PARK** (`ed/js/park.js`, no DOM): twisting the car in place, the research in [`PARKING.md`](PARKING.md), with
+- **PARK** (`ed/js/park.js`, no DOM): untwisting the car (turning it about its own heading, in place), the research in [`PARKING.md`](PARKING.md), with
   sources in [`refs.bib`](refs.bib). No page yet.
   - `drive` is one exact arc; `run` a list of them; `twistAt` reads the twist and how far the drive is from closing.
   - `follow` steers the heading along a curve on the sphere, landing on each sample, in any gears.
@@ -75,7 +75,8 @@ What a car is on a 3D ground, worked out in [`VEHICLE.md`](VEHICLE.md) and made 
 
 `node ana/drive/test/park.selftest.mjs` (~1 s): `PARKING.md`'s claims on the car model. The cap manoeuvre closes to
 10⁻¹³, twists by θ and has the bound's length. On random loops with random reversing, the twist is the enclosed area.
-The isoperimetric inequality holds on random spherical polygons. Forward only, twist goes as size³ and the extra
+The isoperimetric inequality holds on random spherical polygons, and the bound is Boscain and Rossi's SO(3)
+distance. Forward only, twist goes as size³ and the extra
 length as size².
 
 

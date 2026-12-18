@@ -43,6 +43,19 @@ let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 21474836
   }
   ok(worst >= -1e-9, `P1 inequality: 2,000 random spherical polygons all satisfy ℓ² ≥ A(4π − A) (smallest slack ${worst.toExponential(1)})`);
 }
+// P1d. the twist alone is Boscain & Rossi's sub-Riemannian distance on SO(3) (2008, Theorem 2, read on SU(2)):
+// the frame (h, r, a) is a point of SO(3) steered by two unit-rate rotations (h toward r, h toward a), the k+p
+// structure with k the twist. On SU(2), d(Id, diag(α, ᾱ)) = 2√(arg α (2π − arg α)), arg α ∈ [0, 2π]; a twist by θ
+// lifts to α = e^{iθ/2} and to −e^{iθ/2}, and SO(3)'s distance is the smaller. Equal to bound(θ) everywhere.
+{
+  const br = (argA) => { const a = ((argA % TAU) + TAU) % TAU; return 2 * Math.sqrt(a * (TAU - a)); };
+  let worst = 0;
+  for (let k = 0; k <= 400; k++) {
+    const th = -TAU + (2 * TAU * k) / 400, d = Math.min(br(th / 2), br(th / 2 + Math.PI));
+    worst = Math.max(worst, Math.abs(d - P.bound(th)));
+  }
+  ok(worst < 1e-12, `P1 is known without position: Boscain & Rossi's SO(3) distance to a twist θ equals the bound for θ from −2π to 2π (worst ${worst.toExponential(1)}); the cap manoeuvre shows the reverse gear closes position at no extra length`);
+}
 // P2. forward only: θ comes at third order and length at second, so the cost of a small twist goes as θ^(2/3)
 {
   const eq = (N) => 2 * N * Math.sin(Math.PI / N), r1 = P.forwardAlong(-0.05), r2 = P.forwardAlong(-0.1);

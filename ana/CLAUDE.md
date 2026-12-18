@@ -183,8 +183,9 @@ One static site: no build, no worker script, no bindings (worker `ana`, assets o
   orientation). **STEER at `/drive/ed/steer/`**: the steering mechanism as a solved linkage seen from up (stick,
   crossed racks, tie plate, arms in slots, gimbal or CV knuckles), with Ackermann, twist, scrub and effort over every
   stick direction (`ed/js/steer.js`, no DOM). **PARK** (`ed/js/park.js`, no DOM; log in
-  [`drive/PARKING.md`](drive/PARKING.md), references in `drive/refs.bib`): the shortest drive that twists the car in
-  place, a research result kept as dated claims (proved / conjecture), each checked on exact arcs. See [`drive/README.md`](drive/README.md).
+  [`drive/PARKING.md`](drive/PARKING.md), references in `drive/refs.bib`): the shortest drive that untwists the car (turns
+  it about its heading) in place, a research result kept as dated claims (known / proved / conjecture: with reverse,
+  known without position as Boscain–Rossi's SO(3) distance; forward only, open), each checked on exact arcs. See [`drive/README.md`](drive/README.md).
 - **DICE at `/dice/`**: city blocks as cubes (2 to 10 a side; eight to start) and traffic, against the same city in 2D. A lane is a
   cell of the street tube's cross-section (`js/lanes.js`, no DOM: n × n cells, ring parks, core drives; round tubes
   from the circles-in-a-circle optima; `freePlan`, ⌊m²/4⌋ lanes per axis that cross without meeting). `js/dice.js`

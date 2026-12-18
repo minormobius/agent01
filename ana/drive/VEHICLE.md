@@ -209,9 +209,8 @@ slipping [grong2012rolling].
 
 For a driver it means three things:
 - "Right" is not fixed to the world. It depends on the path.
-- Undoing a twist takes a loop the other way round. How long a loop is the first question we found no answer to:
-  with reverse it is R√(θ(4π−θ)), a heading circle driven forward, reverse, forward, reverse by quarter. Forward only
-  it is more than a full circle, about R(2π + 3.2·θ^(2/3)) (`PARKING.md`, P1 and P2).
+- Undoing a twist takes a loop the other way round. How long a loop: with reverse it is R√(θ(4π−θ)), a heading circle driven forward, reverse, forward, reverse by quarter (the twist-only distance is
+  Boscain and Rossi's on SO(3) [boscain2008kp]). Forward only, which we found nowhere, it is more than a full circle, about R(2π + 3.2·θ^(2/3)) (`PARKING.md`, P1 and P2).
 - A car can park twisted however you like, though no wheel can turn it in place.
 
 ## 8. Seeing it
@@ -304,7 +303,8 @@ From the 2026-12-09 literature pass. Each source is in [`refs.bib`](refs.bib), w
 | two-way knuckles, cross-slide, Ackermann error by direction (§5) | not found; engineering, measured here |
 | the twist as holonomy (§7) | known: Bishop frame, twist–writhe, geometric phase [bishop1975frame; fuller1978ribbon; montgomery1993cat] |
 | every pose reachable | known: rolling without twisting [grong2012rolling; zimmerman2005rolling] |
-| the shortest twist in place, with and without reverse | not found: `PARKING.md` P1 (proved), P2 (conjecture) |
+| the shortest twist in place, with reverse | known without position: the k⊕p sub-Riemannian distance on SO(3) [boscain2008kp]; closing the position at no cost is ours (`PARKING.md` P1) |
+| the shortest twist in place, forward only | not found: least total curvature for a given total torsion (`PARKING.md` P2, conjecture) |
 | lanes as a square grid; parking on the sheath; crossings without lights (§9) | not found; the conflict-free bound is elementary |
 | a 3D car that steers only by rolling | steerable needles [webster2006needle], the 4D car's opposite |
 | 4D vehicles at all | forum speculation (a two-axis steering control) [higherspace4dcars]; none in games [codeparade2024golf] |
