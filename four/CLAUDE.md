@@ -1181,7 +1181,19 @@ for games, and this is a modelling programme with publications to come. The game
   A pre-burn fallback for the five zero-age failures (burn the fresh gas in place at the first star's conditions) was tried
   and reverted (ff1c2c6e6): there the shell laws release 70–150× the first star's light, so 3 Myr took central hydrogen
   0.75 → 0.46–0.68 before the clock. Next for them: walk the zero-age star up in mass from a lighter neighbour that starts.
-  **evolve4-33d**: the 9 still burning.
+  **evolve4-33d**: the 9 still burning. **Leg d (run 50125975462, collected 2026-12-18 00:20Z):** 54 of 64 settled. Ended:
+  G 10⁻¹⁷ s 1.55 0.95 M_Ch 51.35 Gyr (f02 50.54), G 10⁻²⁰ s 1.55 73.71 Gyr (f02 stopped at Xc 0.044, 80.6 Gyr: it now
+  finishes). Stops: G 10⁻¹⁴ s 1.5152 at Xc 0.3732 (the switch-off; f02 0.3738), G 10⁻¹⁷ s 1.5152 1.6 M_Ch at Xc 0.0257 (f02 /
+  v3 stopped at 0.0689, so it got further). Books excursions in 3-model runs only (G 10⁻¹⁷ s 1.5152 0.78 31%, 1.0 21%).
+  **The zero-age mass walk (`walkfrom=<M_Ch>`, 54b8c7ec1):** the five held stars' continuation stalls because on the first
+  star's profile the shell laws burn ~80× its light; instead a lighter star of the same fresh gas that starts is solved and
+  the mass walked up on the shell laws, each solve from the last (pinned gravity carried at the same q). Sandbox: s 1.55
+  1.6 and 2.0 (from 1.25) start, settle and age with books 1.0000–1.0004, and against their f02 tracks at fixed Xc agree
+  ≤ 0.05% in L and Tc (≤ 1.3% in age): the same star. s 1.55 2.5 needs `fit=0.3` too (at 0.2 its settling stalls at the
+  first step), then matches f02 to 0.02%; the meeting point is numerical. Still held: s 1.55 4.0 (the walk stalls at 0.87
+  of the mass at fit 0.3, at 0.97 at 0.2) and s 1.5152 2.0 (walks to full mass from 1.6 at fit 0.3 / 0.1, then the settling
+  stalls at 1.56 yr; 0.5 on trial). `WALK_FIRST=1` (sandbox) tries the walk before the other fits. **evolve4-33e**: the 5
+  still burning + s 1.55 1.6 / 2 / 2.5 with walkfrom=1.25 (2.5 with fit=0.3), 2 groups.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,
