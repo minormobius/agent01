@@ -83,7 +83,7 @@ until that version is published that is fine, afterwards `publish.mjs` refuses i
 `did:plc:gd6m4mw3km2betcnbbs6362q`) and refuses a session for any other DID. Order: blobs, then versions,
 then papers, so a paper never points at a missing version. It checks every CID the PDS returns against the
 mirror and stops on a mismatch, skips records already there with the same CID, and never rewrites a version.
-The three papers were first published on 2026-12-07 (run 47765315237), W2 (`wing-4d`, adapter `kata-w2`, from `kata/papers/w2` at 7befdea42 with its `rxiv.patch`) on 2026-12-18 (run 50195386396); the reader shows them "from the author's
+The three papers were first published on 2026-12-07 (run 47765315237), W2 (`wing-4d`, adapter `kata-w2`, from `kata/papers/w2` at 7befdea42 with its `rxiv.patch`) on 2026-12-18 (run 50195386396), and its v2 (rev2, at 364a337a8; v1 frozen) the same day (run 50201245592); the reader shows them "from the author's
 repository · identical to the mirror". It falls back to `mirror/` for anything the PDS does not have, and labels it "mirror".
 
 To run it: by hand (`workflow_dispatch`), or by a push to this surface's branch that changes
