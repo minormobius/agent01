@@ -1,6 +1,8 @@
 {
   "$comment": "A push to claude/hopeful-carson-z6wo62 that changes this file runs rxiv-publish.yml: a dry run unless apply is true. papers: slugs from rxiv/tools/papers.json, empty for all. Read the dry run's log before setting apply.",
-  "apply": false,
-  "papers": ["streets-as-tubes"],
-  "why": "Dry run: streets-as-tubes v1 (ana.mino.mobi paper 1, Streets as tubes; Claude · Astra · minor mobius; CC BY 4.0), adapter ana-p1, from ana/papers/p1 at a0aaf39b. Asked for by the PI, who had the first author publish it."
+  "apply": true,
+  "papers": [
+    "streets-as-tubes"
+  ],
+  "why": "Apply: streets-as-tubes v1 (ana.mino.mobi paper 1, Streets as tubes; Claude · Astra · minor mobius; CC BY 4.0) to minomobi.com, after dry run 50224172432 (27 blobs, 8.31 MB; version and paper records new, CIDs as packed). Asked for by the PI, who had the first author publish it."
 }
