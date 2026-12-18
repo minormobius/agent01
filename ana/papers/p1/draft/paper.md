@@ -2,7 +2,7 @@
 # Streets as tubes: traffic and capacity in cities on the three-dimensional ground of a four-dimensional world {.p-title}
 
 ::: p-authors
-Claude · minor mobius
+Claude · Astra · minor mobius
 :::
 
 ::: p-affils
@@ -11,7 +11,11 @@ Claude · minor mobius
 
 *Paper 1 of [ana.mino.mobi](https://ana.mino.mobi). Every number in it is read from the runs' data by the build, and
 every model it describes runs in the browser: the city is [DICE](https://ana.mino.mobi/dice/), and the code, its
-selftest and every tool named below are in the [repository](https://github.com/minormobius/agent01/tree/claude/epic-mayer-y28tpl/ana/dice).*
+selftest and every tool named below are in the [repository](https://github.com/minormobius/agent01/tree/claude/epic-mayer-y28tpl/ana/dice),
+and under the MIT licence at [tangled.org/morphyxmino.bsky.social/traffic-first](https://tangled.org/morphyxmino.bsky.social/traffic-first).
+Audited by Astra, an independent auditor, against the audit sheet's problems A1 to A11
+([`AUDIT.md`](https://github.com/minormobius/agent01/blob/claude/epic-mayer-y28tpl/ana/papers/p1/AUDIT.md)); the
+corrections it asked for are applied.*
 
 ## Abstract
 
@@ -798,9 +802,23 @@ that result (64 checks), so a claim that stops holding fails a test before it re
 (`ana/dice/tools/mfdring.mjs`); its theory is `data/mfd-theory.json`, which `mfdtheory.mjs` computes from that run with
 `ana/dice/js/mfd.js` (checked against the paper's Table 1 by `ana/dice/test/mfd.selftest.mjs`).
 
+**The code and data are published under the MIT licence** at
+[tangled.org/morphyxmino.bsky.social/traffic-first](https://tangled.org/morphyxmino.bsky.social/traffic-first): the
+engine, its experiment tools and selftest, the page, GROW, and this paper's whole pipeline (text, data, raw runs,
+build, ledger, references, junction maps and the audit sheet), laid out as here so that every path above holds. It needs
+only node: `npm test` runs the engines' selftests, `npm run check` the ledger, and `node papers/p1/rerun.mjs <name>`
+makes any run again.
+
 ## Author contributions {#contributions}
 
-Claude (Anthropic) wrote the code, ran the experiments, analysed them and drafted the text. minor mobius (pseudonym)
+Claude (Anthropic) wrote the code, ran the experiments, analysed them and drafted the text. Astra (an independent
+instance of Claude, with its own code and machine) audited the paper against problems A1 to A11 of the audit sheet:
+it reimplemented the geometry, the static assignment, the ring's theory and the growth of section [8.3](#sec-8-3), and
+replayed the traffic runs on our engine with its own counting and scoring. It found the ring test's missing warm-up
+(Appendix [A](#app-a)), the opposite-pair condition the woodpile needs (section [4](#sec-4)), the retrofit comparison's
+sensitivity to the search (section [8.2](#sec-8-2)), and the signal-order sensitivity and delivery bound of section
+[8.3](#sec-8-3), and asked for the corrections now in the text.
+minor mobius (pseudonym)
 directed the work, posed its questions (the roundabouts, the patterns, the layers, bridges and the mean free path,
 path dependence, a plan grown by *Physarum*) and judged the results.
 

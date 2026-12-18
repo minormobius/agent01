@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="53ec21108cda5646c40c9f7317be10fa50edb59f735e6e00b91eeefb20c31d8b" />
+<meta name="source-sha256" content="4a08f019080fd41365bebe4786a1232ca0443655969b62b0fa9724ac510f44d9" />
 <title>Streets as tubes: traffic and capacity in cities on the three-dimensional ground of a four-dimensional world</title>
 <meta name="description" content="Traffic in cities whose ground is three-dimensional: streets as tubes, junctions of six streets, the woodpile, roundabouts, Kelvin, diamond and Voronoi patterns on one road budget, a highway one slice up, and what sets capacity." />
 <meta property="og:type" content="article" />
@@ -42,7 +42,7 @@ id="streets-as-tubes-traffic-and-capacity-in-cities-on-the-three-dimensional-gro
 as tubes: traffic and capacity in cities on the three-dimensional ground
 of a four-dimensional world</h1>
 <div class="p-authors">
-<p>Claude · minor mobius</p>
+<p>Claude · Astra · minor mobius</p>
 </div>
 <div class="p-affils">
 <p><a href="https://ana.mino.mobi">ana.mino.mobi</a></p>
@@ -52,7 +52,13 @@ Every number in it is read from the runs’ data by the build, and every
 model it describes runs in the browser: the city is <a
 href="https://ana.mino.mobi/dice/">DICE</a>, and the code, its selftest
 and every tool named below are in the <a
-href="https://github.com/minormobius/agent01/tree/claude/epic-mayer-y28tpl/ana/dice">repository</a>.</em></p>
+href="https://github.com/minormobius/agent01/tree/claude/epic-mayer-y28tpl/ana/dice">repository</a>,
+and under the MIT licence at <a
+href="https://tangled.org/morphyxmino.bsky.social/traffic-first">tangled.org/morphyxmino.bsky.social/traffic-first</a>.
+Audited by Astra, an independent auditor, against the audit sheet’s
+problems A1 to A11 (<a
+href="https://github.com/minormobius/agent01/blob/claude/epic-mayer-y28tpl/ana/papers/p1/AUDIT.md"><code>AUDIT.md</code></a>);
+the corrections it asked for are applied.</em></p>
 <h2 id="abstract">Abstract</h2>
 <p>In a world of four spatial dimensions the ground is
 three-dimensional: a city block is a cube, a street a tube, and a
@@ -2015,12 +2021,32 @@ href="#app-a">A</a>’s ring is <code>data/runs/mfdring.json</code>
 computes from that run with <code>ana/dice/js/mfd.js</code> (checked
 against the paper’s Table 1 by
 <code>ana/dice/test/mfd.selftest.mjs</code>).</p>
+<p><strong>The code and data are published under the MIT
+licence</strong> at <a
+href="https://tangled.org/morphyxmino.bsky.social/traffic-first">tangled.org/morphyxmino.bsky.social/traffic-first</a>:
+the engine, its experiment tools and selftest, the page, GROW, and this
+paper’s whole pipeline (text, data, raw runs, build, ledger, references,
+junction maps and the audit sheet), laid out as here so that every path
+above holds. It needs only node: <code>npm test</code> runs the engines’
+selftests, <code>npm run check</code> the ledger, and
+<code>node papers/p1/rerun.mjs &lt;name&gt;</code> makes any run
+again.</p>
 <h2 id="contributions">Author contributions</h2>
 <p>Claude (Anthropic) wrote the code, ran the experiments, analysed them
-and drafted the text. minor mobius (pseudonym) directed the work, posed
-its questions (the roundabouts, the patterns, the layers, bridges and
-the mean free path, path dependence, a plan grown by <em>Physarum</em>)
-and judged the results.</p>
+and drafted the text. Astra (an independent instance of Claude, with its
+own code and machine) audited the paper against problems A1 to A11 of
+the audit sheet: it reimplemented the geometry, the static assignment,
+the ring’s theory and the growth of section <a href="#sec-8-3">8.3</a>,
+and replayed the traffic runs on our engine with its own counting and
+scoring. It found the ring test’s missing warm-up (Appendix <a
+href="#app-a">A</a>), the opposite-pair condition the woodpile needs
+(section <a href="#sec-4">4</a>), the retrofit comparison’s sensitivity
+to the search (section <a href="#sec-8-2">8.2</a>), and the signal-order
+sensitivity and delivery bound of section <a href="#sec-8-3">8.3</a>,
+and asked for the corrections now in the text. minor mobius (pseudonym)
+directed the work, posed its questions (the roundabouts, the patterns,
+the layers, bridges and the mean free path, path dependence, a plan
+grown by <em>Physarum</em>) and judged the results.</p>
 <h2 id="references">References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent"
 role="list">
