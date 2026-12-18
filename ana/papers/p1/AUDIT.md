@@ -4,7 +4,8 @@
 For an independent auditor with their own code and their own machine. Each item is a problem stated so it can be
 solved without our code, the numbers we got, and the tolerance within which we would call it reproduced. Items are
 ordered from exact to model-dependent. **A1 and A2 are exact** (combinatorics, minutes). **A5 to A7 carry the
-paper's argument** about storage and crossing kinematics; A8 and A9 are expensive (hours) and statistical.
+paper's argument** about storage and crossing kinematics; A8, A9 and A11 are expensive (an hour or more) and
+statistical.
 
 This file is generated (`node ana/papers/p1/build.mjs` from `audit.src.md`): its numbers are read from the same data
 as the paper's. Please report the numbers you get, not only pass or fail, and anything in a problem statement that was
@@ -251,6 +252,50 @@ numbers to a few per cent.
 
 ---
 
+## A11. A plan grown from demand (section 8.3, table 9; an hour)
+
+**Problem.** Grow a street plan by Tero, Kobayashi and Nakagaki's rule (2007) in the cube the four-dice city fills
+(side 60 × 4 + 12 × 5 = 300 m), then test its capacity as in A8. *Candidates*: the cubic lattice of spacing a
+with nodes at 6 + i·a m on each axis (6 m is half a street), every axis edge a candidate, for a = 48 and a = 36; and
+a = 72 with both diagonals of every lattice square also candidates. *Demand*: each node is a source in proportion to the
+land's homes at it (the land of A5–A8, seed by seed); 64 sink nodes are drawn once, with probability proportional to the
+land's jobs. *Flow*: each candidate is a tube of conductance D/length; for each sink t, nodes inject their share of a
+unit current and t drains it (Kirchhoff, one node grounded), and F = the mean over the 64 sinks of |Q|^μ with μ = 1.
+*Update*: D ← max(10⁻⁹, D + 0.3 (F − D)), starting from D = 1 ± 2.5% uniform noise, for 300 steps (or until no tube
+changes by more than 10⁻⁵ of itself, after step 21). *Cut*: rank candidates by final D (a diagonal whose crossing
+partner ranks higher is dropped); keep the longest prefix whose plan, after dropping dead ends repeatedly and keeping
+only the largest connected piece, has at most 21,600 m of street centre line (the cube's road, 3K(K+1)²P), then add the
+next strongest one by one while they still fit. Collinear runs through two-street nodes become one street. Lay the plan
+as any pattern of A8 (tubes, two-phase lights by most-opposite pairs) and search its capacity as in A8. Run:
+`ACCEL=1 FRACTIONS=0 LO=0.1 DESIGNS='physarum@1@48|physarum@1|physarum@1@72d' node ana/dice/tools/capacity.mjs 4 10 4 8`;
+structure: `node ana/dice/tools/physarum.mjs 4 2`.
+
+| design | capacity, median (range over 8 seeds) | m per junction | junctions a trip | detour |
+| --- | --- | --- | --- | --- |
+| cube | ×2.65 (2.11–3.33) | 72 m | 3.9 | 1.49 |
+| grown, 48 m lattice | ×1.76 (1.18–1.94) | 51 m | 5.1 | 1.52 |
+| flat, 8 × 8 | ×1.18 (0.96–1.18) | 72 m | 5.0 | 1.28 |
+| grown, 72 m lattice + diagonals | ×1.12 (0.71–1.76) | 84 m | 2.8 | 1.33 |
+| grown, 36 m lattice | ×1.06 (0.71–1.44) | 41 m | 6.2 | 1.52 |
+| diamond | ×0.83 (0.32–1.18) | 37 m | 6.7 | 1.48 |
+| Kelvin | ×0.61 (≤ 0.11–0.96) | 38 m | 7.1 | 1.48 |
+
+**Ours.** Every plan's road 21.53–21.60 km. The 48 m plan comes second at ×1.76 (range ×1.18 to ×1.94); the 36 m
+plan ×1.06; the diagonal plan ×1.12 although its routes cross fewer junctions (2.8 a trip
+against the cube's 3.9) and detour less (1.33 against 1.49). On seed 1 the diagonal
+plan's largest junction joins 12 streets.
+
+**Exact, and worth checking first:** the cube's 300 streets are exactly the axis edges of the a = 72 candidates (their
+total is 21,600 m, the whole road), and each is two axis edges of the a = 36 candidates. So keeping the grid was within
+reach of the cut on both lattices.
+
+**Agreement:** an implementation that differs in its random draws (sinks, noise) will grow different plans seed by seed;
+we would call it reproduced if the medians keep the order: the cube first, the best grown plan above the flat city,
+the diamond lattice and Kelvin's foam, and the diagonal plan below the 48 m plan despite its fewer junctions a trip.
+The capacities themselves to within the seeds' range.
+
+---
+
 ## Not independent: values recorded by hand
 
 These appear in the text but come from one instrumented run or a selftest's printed output, not from a recorded run:
@@ -295,6 +340,12 @@ engine by the ledger (`test/paper.selftest.mjs`).
   waits plans the queue ahead pulling away), and every run with roundabouts or the pull-away rule on the general
   engine was made again. The ring test and Table 1 cannot be affected (no give-ways; no car ever held; Table 1 runs
   on the grid engine) and were not rerun.
+- **Section 8.3's run was designed after a probe.** Two seeds, six bisection steps from ×0.25 to ×8, μ = 0.8, 1 and
+  1.5 on the 36 m lattice, 1 on 48 m, 0.8 and 1 on 72 m with diagonals. It had the 48 m plan at ×1.62 on both seeds.
+  μ = 1 (Tero's) was kept because μ hardly mattered on 36 m and μ = 1.5 grows a tree. The three lattices of the
+  registered run were the probe's. The probe is not in `data/runs/`; the registered eight-seed run moved neither of
+  its verdicts. The sentence on why the diagonal plan loses (junction size or the rule's aim, not separated) and the
+  remark that the grid was among the candidates were written after the run.
 - **The ring test's theory side was corrected after its results.** The registration named the exact diagram Q, computed
   by the cell transmission model. At the step first used (0.1 s), with the startup calibration, that model's congested
   branch sat above the cuts' envelope T, which bounds Q from above (up to 8% at k = 0.1; `PREREG-MFD.md`, Addendum 3).
