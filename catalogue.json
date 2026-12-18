@@ -7328,6 +7328,11 @@
   ],
   "notListed": [
     {
+      "glob": "stride/apartment",
+      "kind": "content",
+      "reason": "Apartment 25 is a room scan and route experiment inside the Stride gait lab at stride.mino.mobi/apartment/"
+    },
+    {
       "glob": "parts/site",
       "kind": "internal",
       "reason": "the served asset root of the parts surface (parts.mino.mobi); parts/ itself is the worker and the index library"

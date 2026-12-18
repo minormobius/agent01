@@ -13,3 +13,7 @@ Static assets from this directory, no build. The owning branch is `claude/stride
 - main.mjs owns the interactive trial and CSV export. studio.mjs renders the simulation with Three.js. Rendering and wall-clock rate must never change the physics timestep.
 - The JS and WASM under vendor/ are a matched pair. The WASM must be served with application/wasm and the modules with a JavaScript MIME type. No cross-origin isolation required. Keep the site usable at a subpath with relative URLs.
 - For local development, serve this directory over HTTP. Check the Ice preset, both central chart squares, pause, orbit, test reruns and CSV on a narrow viewport. Keep local build inputs under tools/source and tools/rebuilt out of git and production.
+
+## Apartment 25
+
+The static /apartment/ subpage shares Stride's G1 meshes and fonts. Its local planner uses a moving disc on an occupancy grid. The walk is a recorded G1 gait. Source for the bundled apartment/app.js, rebuild instructions and route tests live in tools/apartment/ and are excluded from served assets. Keep ARKitScenes attribution and license notices with the page. Only the cropped derived point samples and room annotations ship.

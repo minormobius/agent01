@@ -1091,3 +1091,26 @@ a {
     border-top: none;
   }
 }
+
+header .apt-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 9px;
+  pointer-events: auto;
+  background: #e2e9ff;
+  color: #203ec0;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+header .apt-link:hover { background: #d4dfff; }
+@media (max-width: 820px), (max-height: 500px) {
+  header .apt-link { font-size: 12px; min-height: 31px; padding: 0 7px; }
+}
+@media (max-width: 350px) {
+  header { padding-inline: 8px; }
+  #about { font-size: 0; gap: 0; }
+}

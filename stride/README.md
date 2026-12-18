@@ -2,6 +2,8 @@
 
 This is a browser simulation of Unitree's reduced G1 model. It has a floating pelvis, twelve powered leg joints and a fixed upper body. It has no connection to a real robot. A twin of one particular machine would need calibration and validation against that machine.
 
+[Apartment 25](./apartment/) adds a floor clearance experiment in an ARKitScenes room. [Methods and licenses](./apartment/README.md)
+
 ## Start locally
 
 Unzip the folder. In a terminal in the Stride directory, run the following with Python 3.
