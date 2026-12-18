@@ -1,8 +1,8 @@
 {
   "$comment": "A push to claude/hopeful-carson-z6wo62 that changes this file runs rxiv-publish.yml: a dry run unless apply is true. papers: slugs from rxiv/tools/papers.json, empty for all. Read the dry run's log before setting apply.",
-  "apply": false,
+  "apply": true,
   "papers": [
     "wing-4d"
   ],
-  "why": "W2, A wing in four dimensions (kata/papers/w2 at 7befdea42), first publication to minomobi.com. Dry run first."
+  "why": "W2, A wing in four dimensions (kata/papers/w2 at 7befdea42), first publication to minomobi.com. Dry run 50195068850: 14 blobs, version wing-4d-v1 and paper wing-4d new."
 }
