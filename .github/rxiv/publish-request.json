@@ -1,8 +1,8 @@
 {
   "$comment": "A push to claude/hopeful-carson-z6wo62 that changes this file runs rxiv-publish.yml: a dry run unless apply is true. papers: slugs from rxiv/tools/papers.json, empty for all. Read the dry run's log before setting apply.",
-  "apply": false,
+  "apply": true,
   "papers": [
     "wing-4d"
   ],
-  "why": "W2 rev2 (kata/papers/w2 at 364a337a8) as wing-4d v2, with the paper record updated to point at it. v1 is frozen and untouched. Dry run first."
+  "why": "W2 rev2 (kata/papers/w2 at 364a337a8) as wing-4d v2. Dry run 50201035703: v1 already there, v2 new, paper record replaced."
 }
