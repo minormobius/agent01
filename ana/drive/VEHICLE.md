@@ -213,6 +213,35 @@ For a driver it means three things:
   Boscain and Rossi's on SO(3) [boscain2008kp]). Forward only, which we found nowhere, it is more than a full circle, about R(2π + 3.2·θ^(2/3)) (`PARKING.md`, P1 and P2).
 - A car can park twisted however you like, though no wheel can turn it in place.
 
+### A mechanism that twists (2026-12-18; design reasoning, not yet simulated)
+
+The twist turns the (right, ana) plane and holds (forward, up) still, so up stays up: it is about the heading, like a
+roll, but flat on the ground, like a yaw. Mechanically it is the second kind. The question is what pushes the ground
+the right way.
+
+- **Driving and braking wheels can't do it.** A force along the heading, at an offset p, turns the car in the plane of
+  p and the heading: a yaw. Twisting needs a sideways force, in (right, ana), at a sideways offset. So a tank's skid
+  steer, any mix of wheel speeds, reaches the same two rotations as the stick and never the third.
+- **Wheels on the heading line can be the pivot.** The twist holds still the line along the heading under the centre
+  of mass, so a contact centred on that line need not move. The two-drum car has both its drums there. Give each hub a
+  **twist bearing**, a turntable in the drum's axle plate (the (right, ana) plane), and the drums stand still on the
+  ground while a motor turns the body between them. Nothing rolls and nothing slides; the footprint and the point
+  under the weight don't move, so the 43° tip margin holds throughout. This is the duocylinder's second rotation
+  (§2), the one that "spins it in place", put to use with the body spinning instead of the wheel.
+- **Wheels off the line must roll round it: carousel steering.** A wheel at offset p from the line must move along Jp,
+  p turned a right angle within (right, ana). So it steers a full 90°, to roll square to p, and its axle plate then
+  holds the heading line, which is the Ackermann rule of §4 with the twist's line as the axis. On the box car every
+  wheel steers to a diagonal between right and ana. Heavy-load transporters (SPMTs) have this mode and call it
+  carousel [spmt]; Hyundai Mobis's e-Corner car does it with 90° wheel modules, along with crab driving, all wheels at
+  90°, which is the sideways shift without the parking manoeuvre [ecorner]. The 4D knuckle needs 90° of lock toward
+  any direction in (right, ana), against the 34° of DRIVERS ED's car (`car4.js` LOCK).
+- **Or the ground does it.** A car turntable one dimension up is a cylinder in the ground (a disc in (right, ana)
+  times a length along the bay) turning about the bay's long axis. A lifting foot under the middle with a twist
+  bearing, Brooks Walker's 1938 parking fifth wheel one dimension up [walker1938], is the same thing carried aboard.
+
+Without any of these, the cost is P1's manoeuvre: a quarter twist at the two-drum car's 4.5 m turning radius takes
+R·√((π/2)(4π − π/2)) ≈ 18.7 m of forward, reverse, forward, reverse.
+
 ## 8. Seeing it
 
 You see the slice through the car that holds forward, up and one lateral direction. That lateral is right turned

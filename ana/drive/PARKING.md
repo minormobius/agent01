@@ -62,6 +62,14 @@ SE(3); the plate–ball problem's minimal-twist results; needle-steering reorien
   which is the curve's total torsion mod 2π (up to sign). So P2 asks: **the least total curvature of a closed space curve whose
   total torsion is θ mod 2π.** Fenchel gives 2π at θ = 0. The nearest work found bounds total curvature plus absolute
   torsion for holonomic links, or carries the torsion as a constraint on elastic rods (∫κ², not ∫κ). Treat P2 as "not found".
+- **A targeted search for P2** (Fenchel-type inequalities with torsion) found Fenchel's own 1951 question
+  [fenchel1951]: with curvature and torsion both positive, is total curvature plus total torsion bounded above 2π?
+  He notes the total torsion alone can be made arbitrarily small. Neither is P2, which bounds total curvature by a
+  given signed total torsion with no sign condition. Still "not found".
+- **Hardware can skip the manoeuvre.** Steering and skid steering reach only the two yaw-like rotations, but wheels on
+  the heading line can pivot on a twist bearing, and wheels off it can roll round it (carousel steering, as heavy
+  transporters and Hyundai's e-Corner do in 3D). VEHICLE.md §7, *A mechanism that twists*. P1 and P2 are then the
+  cost of a car without one.
 
 ## Claims
 
