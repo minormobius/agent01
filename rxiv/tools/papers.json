@@ -104,6 +104,31 @@
           "code": { "repo": "https://github.com/minormobius/agent01", "commit": "364a337a8ab38808492619a86594d1322cd952c5", "path": "kata/papers/w2", "reproduce": "node kata/papers/w2/build.mjs --check && node kata/papers/w2/test/ledger.selftest.mjs" }
         }
       ]
+    },
+    {
+      "rkey": "streets-as-tubes",
+      "series": "ana.mino.mobi, paper 1",
+      "summary": "In a world of four spatial dimensions the ground is three-dimensional: blocks are cubes and streets are tubes. A traffic model built from published parts and held to a published fundamental diagram finds the cubic grid hard to beat: short streets lock, bridging junctions costs capacity, and a plan grown by Physarum's rule comes second.",
+      "subjects": ["physics.soc-ph", "nlin.AO"],
+      "keywords": ["four spatial dimensions", "traffic flow", "street networks", "intelligent driver model", "macroscopic fundamental diagram", "road capacity", "Physarum"],
+      "thumbnail": "ana/papers/p1/draft/og.png",
+      "license": { "id": "CC-BY-4.0", "url": "https://creativecommons.org/licenses/by/4.0/" },
+      "links": [
+        { "url": "https://ana.mino.mobi/dice/", "title": "DICE: the city and its traffic, live", "kind": "interactive" },
+        { "url": "https://ana.mino.mobi/grow/", "title": "GROW: section 8.3's plans growing", "kind": "interactive" },
+        { "url": "https://ana.mino.mobi/papers/p1/live/", "title": "The junction maps of figures 1 and 3 to 9, to turn", "kind": "interactive" },
+        { "url": "https://tangled.org/morphyxmino.bsky.social/traffic-first", "title": "The code and data, MIT", "kind": "code" },
+        { "url": "https://ana.mino.mobi/papers/p1/draft/paper", "title": "The paper on its home site", "kind": "home" }
+      ],
+      "versions": [
+        {
+          "version": 1,
+          "adapter": "ana-p1",
+          "status": "audited",
+          "createdAt": "2026-12-18T00:00:00.000Z",
+          "code": { "repo": "https://github.com/minormobius/agent01", "commit": "a0aaf39bea8181ed2d5fd788937a864edd052f0a", "path": "ana/papers/p1", "reproduce": "node ana/papers/p1/build.mjs --check && node ana/papers/p1/test/paper.selftest.mjs" }
+        }
+      ]
     }
   ]
 }

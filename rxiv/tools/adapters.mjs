@@ -239,5 +239,47 @@ export function kataW2() {
 /* the PI's decision of 2026-12-17: Astra, the auditor, is an author here as on R1 and W1 */
 const W2_BYLINE = "Claude · Astra · minor mobius";
 
-export const ADAPTERS = { "four-p1": fourP1, "kata-r1": kataR1, "kata-w1": kataW1, "kata-w2": kataW2 };
+/* ═════════════ ana · paper 1 · Streets as tubes: Pandoc already, with the build's figure grids ═════════════
+   source  ana/papers/p1/: draft/paper.md (build.mjs's output, every number filled), figures/, references.json (pandoc's
+           CSL, each entry with the status REFERENCES.md explains), AUDIT.md (the audit sheet, A1–A11, with what the audit
+           found), PREREG-MFD.md (Appendix A's registration), draft/paper.pdf
+   changes each <figure class="jfig"> (raw HTML, which the reader escapes) → a Pandoc figure div with the same panels,
+             labels, live views (absolute, on ana.mino.mobi) and caption; the "Tap a panel" line dropped;
+           ../figures/ → figures/;
+           the closing "## References" and its #refs div dropped (the reader prints the bibliography);
+           other relative links → absolute under ana.mino.mobi/papers/p1/draft/ */
+export function anaP1() {
+  const dir = "ana/papers/p1", home = "https://ana.mino.mobi/papers/p1/draft/";
+  const unesc = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  let md = readText(`${dir}/draft/paper.md`);
+  md = md.replace(/<figure id="(fig-[^"]+)" class="jfig">([\s\S]*?)<\/figure>/g, (all, id, body) => {
+    const panels = [...body.matchAll(/(<img [^>]*>)\s*<span>([^<]*)<\/span>/g)].map(([, img, label]) => {
+      const src = img.match(/ src="([^"]+)"/)[1], live = (img.match(/ data-live="([^"]*)"/) || [])[1];
+      return `![${unesc(label).replace(/[[\]]/g, "\\$&")}](${src.replace(/^\.\.\/figures\//, "figures/")})${live ? `{live="${new URL(unesc(live), home).href}"}` : ""}`;
+    });
+    const cap = (body.match(/<figcaption>([\s\S]*?)<\/figcaption>/) || [, ""])[1].replace(/<span class="tap">[\s\S]*?<\/span>/g, "").trim();
+    return `::: {#${id}}\n${panels.join("\n")}\n\n${cap}\n:::`;
+  });
+  md = md.replace(/\]\(\.\.\/figures\//g, "](figures/").replace(/\n## References\n[\s\S]*$/, "\n");
+  const files = [{ path: "paper.md", text: md, role: "document" }];
+  for (const [, src] of md.matchAll(/\]\((figures\/[^)\s]+)\)/g)) if (!files.some((f) => f.path === src)) files.push(fileOf(src, `${dir}/${src}`, "figure"));
+  files.push(fileOf("AUDIT.md", `${dir}/AUDIT.md`, "supplement", { title: "The audit sheet: each claim as a problem to reproduce, and what the audit found" }));
+  files.push(fileOf("PREREG-MFD.md", `${dir}/PREREG-MFD.md`, "supplement", { title: "Appendix A's registration: the ring test, written before it ran" }));
+  files.push(fileOf("provenance.json", `${dir}/provenance.json`, "data", { title: "Every data file the numbers are read from, with its SHA-256" }));
+  files.push(fileOf("paper.pdf", `${dir}/draft/paper.pdf`, "rendering", { title: "The authors' PDF" }));
+  const checked = { read: "read", index: "index" };
+  const refs = JSON.parse(readText(`${dir}/references.json`)).map(({ status, ...c }) => ({ id: c.id, csl: c, doi: c.DOI, url: c.URL, checked: checked[status], note: status === "unverified" ? "Not yet confirmed against an index or the source (REFERENCES.md)." : undefined }));
+  files.push({ path: "references.json", text: JSON.stringify({ references: refs }, null, 1), role: "bibliography" });
+  for (const f of files) if (f.text !== undefined && f.path.endsWith(".md")) f.text = absolutize(f.text, files, home);
+  const paper = files[0].text;
+  return {
+    title: title(paper).replace(/\s*\{[^}]*\}$/, ""),
+    abstract: section(paper, "Abstract"),
+    authors: byline(paper.match(/::: p-authors\n(.+)\n:::/)[1]),
+    statusNote: "Audited by Astra against problems A1 to A11 of the audit sheet (a supplement here), with the corrections it asked for applied. Every number is read from the runs' data by the paper's build, and every model runs in the browser at ana.mino.mobi.",
+    source: { format: "pandoc-markdown", entry: "paper.md", bibliography: "references.json", citationStyle: "author-year", files },
+  };
+}
+
+export const ADAPTERS = { "four-p1": fourP1, "kata-r1": kataR1, "kata-w1": kataW1, "kata-w2": kataW2, "ana-p1": anaP1 };
 void existsSync; void basename;
