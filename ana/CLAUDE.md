@@ -279,8 +279,11 @@ One static site: no build, no worker script, no bindings (worker `ana`, assets o
   selftest). The paper's status line and *Data and code* cite it. **Byline: Claude · Astra · minor mobius** (the PI,
   2026-12-18: Astra, the auditor, is an author, as on four's and kata's papers); *Author contributions* says what the
   audit did and did not do (it replayed traffic on our engine). **rxiv**: rxiv.mino.mobi is another branch's surface
-  (`claude/hopeful-carson-z6wo62`) and publishing writes public records that cannot be withdrawn, so **the PI publishes
-  it**, sending rxiv's own session to this branch. `papers/p1/rxiv.patch` adds an `ana-p1` adapter (the build's raw-HTML
+  (`claude/hopeful-carson-z6wo62`) and publishing writes public records that cannot be withdrawn. **Published 2026-12-18**
+  as `rxiv.mino.mobi/minomobi.com/streets-as-tubes` v1 (version CID `bafyreifce74…dkgaou`, from a0aaf39b), by this
+  branch at the PI's request ("have the first author hit publish"): the patch applied on rxiv's branch with only the
+  files the adapter reads, a dry run (50224172432), then apply (50224304794), the request reset. A later change to the
+  paper reaches rxiv only as a version 2 (v1 marked `frozen`), the PI's call. `papers/p1/rxiv.patch` adds an `ana-p1` adapter (the build's raw-HTML
   figure grids → Pandoc figure divs with live views; `../figures/` → `figures/`; the References heading dropped; the
   audit sheet and the ring test's registration as supplements, `provenance.json`, the authors' PDF) and a
   `streets-as-tubes` entry pinned to `2f456d98`. Applied to that branch at `4879ccd8` with `ana/papers/p1` copied in:
