@@ -33,9 +33,9 @@ _Regenerated 2026-12-18 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-12-18, 100 members / 242 posts):
+**Neighborhood spark** (bisk 2026-12-18, 100 members / 243 posts):
 - Mood: Fair 🌤 (trust)
-- Distinctive words: bluesky, hegel, conjectures
+- Distinctive words: bluesky, idk, conjectures
 - Top post: "Bluesky: pangram has a systemic bias against African writers. Reality: pangram has a systemic bias against hypnosis porn" — @moultano.bsky.social
 <!-- BRIEF_END -->
 
