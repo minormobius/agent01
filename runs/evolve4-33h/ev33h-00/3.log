@@ -1,0 +1,11 @@
+$ node four/atom/tools/evolve.mjs four 1e-17 1.55 4 grav=1 ledoux=0.02 fast=1e4 tag=he3f walkfrom=1.25 fit=0.3 zfast=0.3
+file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:395
+    if (!f.s.ok) { if (++fails > 6) throw new Error(`settling failed at ${tp.toPrecision(3)} yr (${f.s.why})`); tp /= 2; continue; } fails = 0;
+                                          ^
+
+Error: settling failed at 1.56 yr (stalled)
+    at run (file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:395:43)
+    at evolve (file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:326:10)
+    at file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:517:13
+
+Node.js v22.24.0

@@ -1,0 +1,33 @@
+{
+ "group": "ev34-12",
+ "status": [
+  {
+   "cmd": "node four/atom/tools/evolve.mjs four 1e-11 1.6 0.2763468589 grav=1 fast=1e4 tag=he3fs",
+   "code": null,
+   "signal": "SIGTERM",
+   "cut": true,
+   "seconds": 19800
+  },
+  {
+   "cmd": "node four/atom/tools/evolve.mjs four 1e-11 1.85 0.2253234766 grav=1 fast=1e4 tag=he3fs",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 7284
+  },
+  {
+   "cmd": "node four/atom/tools/evolve.mjs four 1e-14 1.55 0.4776000014 grav=1 fast=1e4 tag=he3fs",
+   "code": null,
+   "signal": "SIGTERM",
+   "cut": true,
+   "seconds": 19800
+  },
+  {
+   "cmd": "node four/atom/tools/evolve.mjs four 1e-14 1.6 0.4602768703 grav=1 fast=1e4 tag=he3fs",
+   "code": null,
+   "signal": "SIGTERM",
+   "cut": true,
+   "seconds": 19800
+  }
+ ]
+}

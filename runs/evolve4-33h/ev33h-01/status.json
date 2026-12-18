@@ -1,0 +1,12 @@
+{
+ "group": "ev33h-01",
+ "status": [
+  {
+   "cmd": "node four/atom/tools/evolve.mjs four 1e-17 1.55 4 grav=1 ledoux=0.02 fast=1e4 tag=he3fb walkfrom=1.25 fit=0.3 zfast=3",
+   "code": 1,
+   "signal": null,
+   "cut": false,
+   "seconds": 11019
+  }
+ ]
+}

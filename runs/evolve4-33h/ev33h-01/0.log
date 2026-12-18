@@ -1,0 +1,90 @@
+$ node four/atom/tools/evolve.mjs four 1e-17 1.55 4 grav=1 ledoux=0.02 fast=1e4 tag=he3fb walkfrom=1.25 fit=0.3 zfast=3
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.020, L 4.0341e+46 W, Tc 37.24 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.041, L 4.0353e+46 W, Tc 35.53 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.053, L 4.0357e+46 W, Tc 35.04 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.077, L 4.0461e+46 W, Tc 37.03 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.089, L 4.0361e+46 W, Tc 36.74 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.094, L 4.0371e+46 W, Tc 36.53 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.020, L 4.0349e+46 W, Tc 37.26 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.041, L 4.0355e+46 W, Tc 35.53 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.053, L 4.0360e+46 W, Tc 35.04 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.077, L 4.0464e+46 W, Tc 37.03 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.089, L 4.0362e+46 W, Tc 36.74 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.094, L 4.0375e+46 W, Tc 36.53 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.097, L 4.0364e+46 W, Tc 36.46 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.103, L 4.0369e+46 W, Tc 36.31 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.104, L 4.0370e+46 W, Tc 36.30 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.104, L 4.0370e+46 W, Tc 36.29 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.020, L 4.0346e+46 W, Tc 37.26 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.041, L 4.0351e+46 W, Tc 35.53 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.053, L 4.0354e+46 W, Tc 35.04 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.077, L 4.0456e+46 W, Tc 37.03 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.089, L 4.0356e+46 W, Tc 36.73 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.094, L 4.0368e+46 W, Tc 36.53 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.097, L 4.0358e+46 W, Tc 36.46 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.103, L 4.0361e+46 W, Tc 36.31 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.104, L 4.0362e+46 W, Tc 36.30 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.104, L 4.0362e+46 W, Tc 36.29 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.015, L 1.2734e+46 W, Tc 34.37 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.031, L 1.2732e+46 W, Tc 35.61 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.052, L 1.2738e+46 W, Tc 34.47 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.062, L 1.2740e+46 W, Tc 34.01 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.065, L 1.2740e+46 W, Tc 33.94 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.065, L 1.2740e+46 W, Tc 33.93 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.012, L 3.8993e+45 W, Tc 31.62 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.025, L 3.8971e+45 W, Tc 32.69 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.027, L 3.8975e+45 W, Tc 32.56 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.027, L 3.8978e+45 W, Tc 32.52 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.028, L 3.8981e+45 W, Tc 32.50 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.028, L 3.8983e+45 W, Tc 32.49 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.028, L 3.8982e+45 W, Tc 32.49 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.028, L 3.8982e+45 W, Tc 32.48 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.028, L 3.8981e+45 W, Tc 32.48 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.028, L 3.8981e+45 W, Tc 32.48 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.012, L 3.1996e+44 W, Tc 27.73 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.013, L 3.1913e+44 W, Tc 27.59 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.015, L 3.1933e+44 W, Tc 27.35 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.017, L 3.1948e+44 W, Tc 27.20 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.019, L 3.1976e+44 W, Tc 26.95 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.025, L 3.2023e+44 W, Tc 26.60 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.026, L 3.2022e+44 W, Tc 26.52 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.028, L 3.2032e+44 W, Tc 26.43 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.029, L 3.2037e+44 W, Tc 26.37 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.030, L 3.2042e+44 W, Tc 26.32 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.031, L 3.2048e+44 W, Tc 26.26 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.032, L 3.2054e+44 W, Tc 26.20 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.034, L 3.2062e+44 W, Tc 26.12 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.036, L 3.2072e+44 W, Tc 26.05 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.037, L 3.2076e+44 W, Tc 26.00 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.038, L 3.2080e+44 W, Tc 25.96 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.040, L 3.2088e+44 W, Tc 25.88 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.042, L 3.2097e+44 W, Tc 25.80 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.044, L 3.2103e+44 W, Tc 25.74 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.046, L 3.2112e+44 W, Tc 25.71 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.047, L 3.2113e+44 W, Tc 25.67 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.049, L 3.2118e+44 W, Tc 25.59 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.052, L 3.2125e+44 W, Tc 25.52 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.054, L 3.2131e+44 W, Tc 25.47 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.056, L 3.2136e+44 W, Tc 25.41 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.058, L 3.2143e+44 W, Tc 25.35 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.063, L 3.2152e+44 W, Tc 25.24 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.070, L 3.2166e+44 W, Tc 25.11 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.082, L 3.2182e+44 W, Tc 24.90 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.093, L 3.2199e+44 W, Tc 24.72 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.102, L 3.2212e+44 W, Tc 24.61 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.106, L 3.2215e+44 W, Tc 24.55 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.107, L 3.2219e+44 W, Tc 24.54 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.108, L 3.2222e+44 W, Tc 24.53 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.109, L 3.2224e+44 W, Tc 24.52 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.109, L 3.2225e+44 W, Tc 24.51 MK
+4D G 1e-17 s 1.55 4.000 M_Ch zero age by continuation: shell laws ×0.109, L 3.2225e+44 W, Tc 24.51 MK
+file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:378
+  if (!s.ok) throw new Error(`zero-age star didn't solve with shell laws (${s.why})`);
+                   ^
+
+Error: zero-age star didn't solve with shell laws (stalled)
+    at run (file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:378:20)
+    at evolve (file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:326:10)
+    at file:///home/runner/work/agent01/agent01/four/atom/tools/evolve.mjs:517:13
+
+Node.js v22.24.0

@@ -1,0 +1,16 @@
+$ node four/atom/tools/evolve.mjs four 1e-17 1.55 2 grav=1 ledoux=0.02 fast=1e4 tag=he3f walkfrom=1.25
+4D G 1e-17 s 1.55 2.000 M_Ch: resumed at 1.5799 Gyr from /home/runner/work/agent01/agent01/data/tmp/atom4-mainseq/evolve-four-1e-17-1.55-2.000-lp-eg-ld0.02-the3f.ckpt.json
+4D G 1e-17 s 1.55 2.000 M_Ch 1.581 Gyr: L 1.4372e+46 W, R 3.0016e+8 m, Teff 61661 K, Tc 65.42 MK, ρc 2.810e+17 kg/m⁴, Xc 0.0174, stirred core 0.000, pp 1.7%, half the light inside q 0.205, burnt/radiated 1.0112, contraction -0.02% of L
+4D G 1e-17 s 1.55 2.000 M_Ch 1.582 Gyr: L 1.4500e+46 W, R 3.0143e+8 m, Teff 61613 K, Tc 65.58 MK, ρc 2.873e+17 kg/m⁴, Xc 0.0165, stirred core 0.000, pp 1.7%, half the light inside q 0.205, burnt/radiated 1.0113, contraction -0.02% of L
+4D G 1e-17 s 1.55 2.000 M_Ch 1.583 Gyr: L 1.4638e+46 W, R 3.0276e+8 m, Teff 61568 K, Tc 65.70 MK, ρc 2.939e+17 kg/m⁴, Xc 0.0157, stirred core 0.000, pp 1.6%, half the light inside q 0.205, burnt/radiated 1.0130, contraction -0.02% of L
+4D G 1e-17 s 1.55 2.000 M_Ch 1.584 Gyr: L 1.4782e+46 W, R 3.0420e+8 m, Teff 61513 K, Tc 65.78 MK, ρc 3.024e+17 kg/m⁴, Xc 0.0149, stirred core 0.000, pp 1.6%, half the light inside q 0.205, burnt/radiated 1.0148, contraction -0.02% of L
+4D G 1e-17 s 1.55 2.000 M_Ch 1.585 Gyr: L 1.4867e+46 W, R 3.0496e+8 m, Teff 61492 K, Tc 65.79 MK, ρc 3.070e+17 kg/m⁴, Xc 0.0146, stirred core 0.000, pp 1.6%, half the light inside q 0.205, burnt/radiated 1.0166, contraction -0.02% of L
+4D G 1e-17 s 1.55 2.000 M_Ch 1.585 Gyr: L 1.4914e+46 W, R 3.0533e+8 m, Teff 61485 K, Tc 65.80 MK, ρc 3.090e+17 kg/m⁴, Xc 0.0144, stirred core 0.000, pp 1.6%, half the light inside q 0.205, burnt/radiated 1.0172
+4D G 1e-17 s 1.55 2.000 M_Ch 1.585 Gyr: L 1.4925e+46 W, R 3.0538e+8 m, Teff 61489 K, Tc 65.79 MK, ρc 3.093e+17 kg/m⁴, Xc 0.0144, stirred core 0.000, pp 1.6%, half the light inside q 0.205, burnt/radiated 1.0173
+4D G 1e-17 s 1.55 2.000 M_Ch 1.585 Gyr: L 1.4926e+46 W, R 3.0537e+8 m, Teff 61490 K, Tc 65.78 MK, ρc 3.093e+17 kg/m⁴, Xc 0.0144, stirred core 0.000, pp 1.6%, half the light inside q 0.205, burnt/radiated 1.0173
+4D G 1e-17 s 1.55 2.000 M_Ch: stopped at 1.585 Gyr, Xc 0.0144 (the star didn't solve on a smaller step)
+wrote /home/runner/work/agent01/agent01/data/tmp/atom4-mainseq/evolve-four-1e-17-1.55-2.000-lp-eg-ld0.02-the3f.json (1440 s, 1028 models; no solution past Xc 0.0144)
+(node:2459) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/runner/work/agent01/agent01/four/atom/js/mainseq.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/runner/work/agent01/agent01/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
