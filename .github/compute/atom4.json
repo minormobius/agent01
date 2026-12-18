@@ -1,23 +1,24 @@
 {
- "run": "evolve4-33f",
- "why": "evolve4-33 leg f: the 6 still burning (three walked from 1.25 M_Ch); s 1.55 4.0 and s 1.5152 2.0 still held at zero age",
- "minutes": 330,
- "groups": [
-  {
-   "name": "ev33f-00",
-   "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1 grav=1 ledoux=0.02 fast=1e4 tag=he3f",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1.25 grav=1 ledoux=0.02 fast=1e4 tag=he3f",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.55 1.6 grav=1 ledoux=0.02 fast=1e4 tag=he3f walkfrom=1.25",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.55 2 grav=1 ledoux=0.02 fast=1e4 tag=he3f walkfrom=1.25"
-   ]
-  },
-  {
-   "name": "ev33f-01",
-   "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-17 1.55 2.5 grav=1 ledoux=0.02 fast=1e4 tag=he3f walkfrom=1.25 fit=0.3",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 0.7767784799 grav=1 ledoux=0.02 fast=1e4 tag=he3f"
-   ]
-  }
- ]
+  "run": "evolve4-33g",
+  "why": "evolve4-33 leg g: the 5 still burning; and s 1.55 4.0 M_Ch walked from 1.25 at fit 0.5 (and 0.1, tag he3fb) as a runner trial",
+  "minutes": 330,
+  "groups": [
+    {
+      "name": "ev33g-00",
+      "cmds": [
+        "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1 grav=1 ledoux=0.02 fast=1e4 tag=he3f",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.55 1.6 grav=1 ledoux=0.02 fast=1e4 tag=he3f walkfrom=1.25",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.55 2 grav=1 ledoux=0.02 fast=1e4 tag=he3f walkfrom=1.25",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.55 2.5 grav=1 ledoux=0.02 fast=1e4 tag=he3f walkfrom=1.25 fit=0.3"
+      ]
+    },
+    {
+      "name": "ev33g-01",
+      "cmds": [
+        "node four/atom/tools/evolve.mjs four 1e-17 1.5152 0.7767784799 grav=1 ledoux=0.02 fast=1e4 tag=he3f",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.55 4 grav=1 ledoux=0.02 fast=1e4 tag=he3f walkfrom=1.25 fit=0.5",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.55 4 grav=1 ledoux=0.02 fast=1e4 tag=he3fb walkfrom=1.25 fit=0.1"
+      ]
+    }
+  ]
 }

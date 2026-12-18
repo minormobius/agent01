@@ -1200,7 +1200,12 @@ for games, and this is a modelling programme with publications to come. The game
   / 0.237 / 0.025; 1.25 is past v3's stop at 0.2432). Still held: s 1.55 4.0 (sandbox at fit 0.5 / 0.1 never left the
   zero-age continuation) and s 1.5152 2.0 (walked to full mass at fit 0.5 too, then the settling stalls at 1.56 yr).
   **evolve4-33f**: the 6 still burning (walkfrom and fit kept on the walked stars: a resume doesn't walk, but its fit must
-  match the checkpoint's).
+  match the checkpoint's). **Leg f (run 50237581425, collected 2026-12-18 12:10Z):** 57 of 64 settled. G 10⁻¹⁷ s 1.5152
+  1.25 M_Ch stops "no solution past Xc 0.0252" at 13.14 Gyr (f02 / v3 stopped at 0.2432, f02s finished): a lower bound.
+  Burning: the walked s 1.55 1.6 / 2.0 / 2.5 at Xc 0.32 / 0.29 / 0.22 (3.00 / 1.19 / 0.510 Gyr, books ≤ 0.5%); s 1.5152
+  0.78 / 1.0 at Xc 0.231 / 0.112 (159.6 / 40.9 Gyr; 3-model book excursions to 31%). Sandbox trials die with an idle
+  container (the 4.0 walks at fit 0.5 / 0.1 left empty logs), so **evolve4-33g** carries them on the runner: the 5 still
+  burning, plus s 1.55 4.0 `walkfrom=1.25 fit=0.5` (tag he3f) and `fit=0.1` (tag he3fb, its own file name: a trial).
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,
