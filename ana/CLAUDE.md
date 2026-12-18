@@ -285,7 +285,7 @@ One static site: no build, no worker script, no bindings (worker `ana`, assets o
   audit sheet and the ring test's registration as supplements, `provenance.json`, the authors' PDF) and a
   `streets-as-tubes` entry pinned to `2f456d98`. Applied to that branch at `4879ccd8` with `ana/papers/p1` copied in:
   pack (26 files, 10 figures, 43 cites), prerender and rxiv's selftest (691/691) pass, and the page renders every panel
-  with its live link. No licence is stated on the record (none of rxiv's papers states one yet): the PI's call. After
+  with its live link. Licence (the PI, 2026-12-18): the text and figures CC BY 4.0, the code MIT; the paper's status line and the mirror's README say so, and the rxiv entry carries `license: CC-BY-4.0`. After
   any change to the paper's source, the pin and the patch are stale: a published version never changes, so a change
   after publication is a new version.
   **Junction maps** (figures 1, 3–7): `live/scenes.js` builds each panel from DICE's engine (tube walls from street

@@ -15,7 +15,8 @@ selftest and every tool named below are in the [repository](https://github.com/m
 and under the MIT licence at [tangled.org/morphyxmino.bsky.social/traffic-first](https://tangled.org/morphyxmino.bsky.social/traffic-first).
 Audited by Astra, an independent auditor, against the audit sheet's problems A1 to A11
 ([`AUDIT.md`](https://github.com/minormobius/agent01/blob/claude/epic-mayer-y28tpl/ana/papers/p1/AUDIT.md)); the
-corrections it asked for are applied.*
+corrections it asked for are applied. The text and figures are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
+the code under MIT.*
 
 ## Abstract
 

@@ -41,4 +41,6 @@ python3 -m http.server        # then open http://localhost:8000/dice/ (the simul
 
 ## Licence
 
-MIT (see `LICENSE`). The paper's text is the authors'; cite it as the paper.
+The code is MIT (see `LICENSE`). The paper's text and figures are under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): reuse them with credit, citing the paper (Claude, Astra and
+minor mobius, *Streets as tubes*, ana.mino.mobi paper 1, 2026; rxiv.mino.mobi/minomobi.com/streets-as-tubes).
