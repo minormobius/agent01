@@ -1221,7 +1221,11 @@ for games, and this is a modelling programme with publications to come. The game
   3 yr. **evolve4-33h** (18 groups): the 3 Ledoux stars still burning, the two
   zfast trials (tags he3f / he3fb), and **the Schwarzschild column from zero age** (`ladder/evolve4-34.json`, 62 commands,
   tag he3fs, groups ev34-*: evolve4-33's commands without `ledoux=0.02`, the walked stars walked, s 1.55 4.0 and s 1.5152
-  2.0 held). Requeue each column from its own full queue.
+  2.0 held). Requeue each column from its own full queue. **The two held stars (PI, 2026-12-18: "use earlier as long as
+  they don't stick out like a sore thumb on a graph"):** s 1.55 4.0 and s 1.5152 2.0 M_Ch enter the regeneration from
+  their earlier-network tracks (Ledoux `-tf02`, Schwarzschild `-tf02s`), labelled as such; at s ≤ 1.55 the corrected
+  network moved the walked stars ≤ 0.05% in L and Tc, and s 1.55 2.5's life by 0.5%. Check the figures before freezing:
+  if either stands off its ladder's trend, say so and build the smooth zero-age energy law instead.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,
