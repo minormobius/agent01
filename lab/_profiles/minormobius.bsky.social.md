@@ -752,6 +752,28 @@ on future requests: when this requester cites a prior project (in this repo or
 outside it) as the origin of an ask, look for the structural idea being
 generalized, not just the literal feature named.
 
+## `wtf-straightforward`/any-order-hydra (2026-12-19): "build that" pattern extends to a proof-theory/logic paper pitch, and tolerates a rejected scheme named honestly
+An eleventh "build that"-shaped reply to a factory-posted concept advert
+(after `concourse`, `yes-that`/stallpoint, `rootcut`, `that-2`/Sixfold,
+`diffuse`, `porefront`, `site-3`/Superelastic, `monopath`, `site-4`/Fixed
+Orbit, `site-5`/Theta Line) — this time a proof-theory paper (Buchholz's
+hydra game, any-order termination). No back-and-forth to draw a preference
+from yet. Followed the established pattern of attempting the named hard
+part for real (the actual replication/termination rule, not a cosmetic
+animation) rather than faking it, per the `honeyflow-chess`/`that-2`
+"can't cheat the flow" lesson — but this time the first scheme drafted
+(per-node natural-number rank labels, Buchholz-flavored) turned out, on
+working through the termination argument by hand, not to actually
+terminate as intended once an internal node gets exposed as a new leaf.
+Rather than ship the broken-but-plausible-looking version, fell back to
+the classical flat Kirby-Paris rule (verified correct via the standard
+tree-ordinal argument) and said exactly why in BRIEF.md, naming the
+specific flaw and what a correct fixed version would need (a full
+per-node CNF ordinal, not a leaf-rank multiset). No confirmation yet this
+honesty-over-plausibility choice lands well with this requester, but it's
+consistent with their established "go for it" / "cheat the flow" pattern
+valuing real correctness over a good-looking fake.
+
 ## `train-game` (2026-07-28): another terse genre request, "make sure it feels like X"
 "full train game experience, make sure it feels like a train game" — same
 shape as the tube-tetris request above: name the genre, trust the build
