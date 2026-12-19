@@ -1226,6 +1226,18 @@ for games, and this is a modelling programme with publications to come. The game
   their earlier-network tracks (Ledoux `-tf02`, Schwarzschild `-tf02s`), labelled as such; at s ≤ 1.55 the corrected
   network moved the walked stars ≤ 0.05% in L and Tc, and s 1.55 2.5's life by 0.5%. Check the figures before freezing:
   if either stands off its ladder's trend, say so and build the smooth zero-age energy law instead.
+  **Leg h (run 50356129346, collected 2026-12-19 00:00Z).** Ledoux: s 1.55 1.6 M_Ch finished, 4.336 Gyr; s 1.55 2.0 stops
+  "no solution past Xc 0.0144" at 1.585 Gyr (f02 stopped at 1.585 too, Xc 0.0323): a lower bound; s 1.5152 0.78 at Xc
+  0.037, 180.1 Gyr. Schwarzschild (evolve4-34, tag he3fs) leg 1: clean, 20 of 62 ended (all at exhaustion or the 200 Gyr
+  limit), 42 cut, no errors; its walked stars start. **The 4.0 star, unstuck:** at `zfast=0.3` its zero-age star solves
+  at once (149 s), but the settling then jumped the cut from 0.3 yr to max(1 yr, 10² yr) and failed on the steps ("settling
+  failed at 1.56 yr", the same message as s 1.5152 2.0's). With `zfast=` set, the settling now starts at that cut and step
+  (0.3 yr) and widens both together (default unchanged: 10² yr, cut max(1, step)); the burnt-in intermediates then smooth
+  the steps. Sandbox: s 1.55 4.0 M_Ch `fit=0.3 zfast=0.3` settles and ages, and against its f02 track at fixed Xc 0.74–0.70
+  matches to 0.04% in L and Tc (the clock 0.4 Myr later from the slower settling, of an 87-Myr life). So it runs on the
+  corrected network, superseding its earlier-network stand-in. s 1.5152 2.0 is tried on the runner as `walkfrom=1.6
+  fit=0.3` with the gradual settling at `zfast=1` (and 0.3, tag he3fb). **evolve4-33i** (12 groups): the last Ledoux star,
+  the two formerly held stars in both columns, and the Schwarzschild column's leg b (evolve4-34b, the 42 cut).
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,

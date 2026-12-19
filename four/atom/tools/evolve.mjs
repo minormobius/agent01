@@ -391,7 +391,9 @@ function evolve(W, M, { dX = 0.01, tmax = 20 * GYR, Hstop = 1e-3, guess, label, 
   // settling (settle > 0 years): fresh gas has none of its burning's intermediates; burn the shells for 10², 2 × 10², …
   // years up to `settle` at the star's own conditions, re-solving each time, and only then start the clock, so the
   // zero-age star has its short- and middle-lived nuclei in balance (the usual zero-age convention)
-  const settled = C ? C.settled : []; for (let tp = 1e2, fails = 0; !C && tp <= settle * 1.0001; ) { if (W.setFast) W.setFast(Math.min(FASTYR, Math.max(1, tp))); const b = burnAll(W, S, smp, tp * YR), Sn = mix(b.S, smp.stir), f = solve(W, M, Sn, s.p, smp.rows, grav);
+  // with zfast=, settling starts at that cut and widens it with its step from there (a cut that jumps from zfast to 10² yr in
+  // one step lands back on the steps zfast avoided); without, as before: 10² yr, the cut at max(1 yr, the step)
+  const Z0 = W.zfast ?? 1, settled = C ? C.settled : []; for (let tp = W.zfast ?? 1e2, fails = 0; !C && tp <= settle * 1.0001; ) { if (W.setFast) W.setFast(Math.min(FASTYR, Math.max(Z0, tp))); const b = burnAll(W, S, smp, tp * YR), Sn = mix(b.S, smp.stir), f = solve(W, M, Sn, s.p, smp.rows, grav);
     if (!f.s.ok) { if (++fails > 6) throw new Error(`settling failed at ${tp.toPrecision(3)} yr (${f.s.why})`); tp /= 2; continue; } fails = 0;
     S = mix(Sn, sample(W, M, Sn, f.s).stir); s = f.s; grav = f.f; smp = sample(W, M, S, s); settled.push({ yr: tp, L: s.L, Tc: s.Tc, H: W.H(S[0]) }); console.log(`${label} settling ${tp.toPrecision(3)} yr: L ${s.L.toExponential(4)} W, Tc ${(s.Tc / 1e6).toFixed(2)} MK, central H ${W.H(S[0]).toFixed(5)}`); dtLast = tp * YR / 4; tp *= 2; }
   if (W.setFast) W.setFast(FASTYR);
