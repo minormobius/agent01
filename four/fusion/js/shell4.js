@@ -15,7 +15,7 @@ import { plasma } from "../../atom/js/screen.js";
 import { readFileSync } from "node:fs";
 
 const MH = 938.783, MN = 939.565, MU = 1.66053906660e-27, MEVJ = 1.602176634e-13, YR = 3.15576e7;
-const LEGACY = process.env.BURN4 === "legacy";
+const LEGACY = () => process.env.BURN4 === "legacy"; // read at each burn, so a caller can set it after import (evolve.mjs burn=legacy)
 const EPS4 = JSON.parse(readFileSync(new URL("../eps4.json", import.meta.url), "utf8"));
 
 export function shell4(s, mass = "ladder", { screen = false, fastYr = 1 } = {}) {
@@ -87,7 +87,7 @@ export function shell4(s, mass = "ladder", { screen = false, fastYr = 1 } = {}) 
     if (!ok) return null; let E = 0; for (let i = 0; i < NR; i++) if (K[i]) E += fluxI(i, K[i], X) * RS[i].Q * h; return { Y: X, E }; }
   /* the burn over dt: error-controlled (stiff.js span) since 2026-12-14; BURN4=legacy (or { legacy: true }) the old loop,
      backward Euler in steps of up to 25% change with no error control, which the committed tracks before then ran on */
-  function burnK(K, Y0, dt, o) { if (!(o?.legacy ?? LEGACY)) { const r = span({ Y0, be: (S, h) => beK(K, S, h), dt }); return { Y: r.Y, E: r.E * C }; }
+  function burnK(K, Y0, dt, o) { if (!(o?.legacy ?? LEGACY())) { const r = span({ Y0, be: (S, h) => beK(K, S, h), dt }); return { Y: r.Y, E: r.E * C }; }
     const J = JB; let Y = Float64Array.from(Y0), t = 0, h = dt / 32, Eg = 0;
     for (let guard = 0; t < dt * (1 - 1e-12) && guard < 5000; guard++) { if (t + h > dt) h = dt - t; const X = Float64Array.from(Y); let ok = false;
       for (let it = 0; it < 15; it++) { const f = rhsJ(X, K, J); for (let i = 0; i < NS; i++) { const Ai = AB[i], Ji = J[i], P = PAT[i]; Ai.fill(0); for (let p = 0; p < P.length; p++) { const j = P[p]; Ai[j] = (i === j ? 1 : 0) - h * Ji[j]; } BB[i] = -(X[i] - Y[i] - h * f[i]); }
