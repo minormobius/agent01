@@ -1261,7 +1261,8 @@ for games, and this is a modelling programme with publications to come. The game
   (shell4.js reads it at each burn, not at import, so the runner, whose command filter takes no environment, can use it;
   checked: the same burn gives the old loop's energy with it, the span burn without). **evolve4-33k**: the Ledoux column's
   last two, the decomposition of rule (4)'s moves (G 10⁻¹⁷ s 1.7 2.0, s 1.6 1.25, s 1.65 1.25 M_Ch on the old burn, tag
-  he3fL: against he3f at fixed Xc that is the integrator's part, against f02 the capture's), and Schwarzschild leg d.
+  he3fL: against he3f at fixed Xc that is the integrator's part, against f02 the capture's), and Schwarzschild leg d. **PI, 2026-12-19: "I agree with your recommendation, you may proceed"**: hold the regeneration until the
+  decomposition is in, then regenerate with every moved number recorded against its predecessor (rule (2)).
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,
