@@ -1238,6 +1238,14 @@ for games, and this is a modelling programme with publications to come. The game
   corrected network, superseding its earlier-network stand-in. s 1.5152 2.0 is tried on the runner as `walkfrom=1.6
   fit=0.3` with the gradual settling at `zfast=1` (and 0.3, tag he3fb). **evolve4-33i** (12 groups): the last Ledoux star,
   the two formerly held stars in both columns, and the Schwarzschild column's leg b (evolve4-34b, the 42 cut).
+  **Leg i (run 50420229748, collected 2026-12-19 06:30Z): every ladder star now starts on the corrected network.** s 1.55
+  4.0 (`fit=0.3 zfast=0.3`) and s 1.5152 2.0 (`walkfrom=1.6 fit=0.3 zfast=1`) start and age in both columns, books ≤ 0.8%;
+  against their f02 tracks at fixed Xc ≤ 0.04% in L and Tc (clocks 0.4 Myr later: the slower settling). 2.0 at `zfast=0.3`
+  (tag he3fb, a trial) runs within 1.2% in age of `zfast=1`; the latter is kept. The earlier-network stand-ins are not
+  needed. Ledoux: s 1.5152 0.78 stops "no solution past Xc 0.0355" at 180.2 Gyr (a lower bound); all 64 have now ended
+  but those two. Schwarzschild leg b: 6 more ended (26 of 64). Each star's options now sit in the full queues
+  (`ladder/evolve4-33.json`, `evolve4-34.json`), so `requeue.mjs` carries them. **evolve4-33j**: the Ledoux column's last
+  two + the Schwarzschild column's leg c (38).
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,

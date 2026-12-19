@@ -142,7 +142,9 @@
       "name": "ev34-15",
       "cmds": [
         "node four/atom/tools/evolve.mjs four 1e-11 1.75 0.2321507646 grav=1 fast=1e4 tag=he3fs",
-        "node four/atom/tools/evolve.mjs four 1e-14 1.7 0.4426358142 grav=1 fast=1e4 tag=he3fs"
+        "node four/atom/tools/evolve.mjs four 1e-14 1.7 0.4426358142 grav=1 fast=1e4 tag=he3fs",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.55 4 grav=1 fast=1e4 tag=he3fs fit=0.3 zfast=0.3",
+        "node four/atom/tools/evolve.mjs four 1e-17 1.5152 2 grav=1 fast=1e4 tag=he3fs walkfrom=1.6 fit=0.3 zfast=1"
       ]
     }
   ]
