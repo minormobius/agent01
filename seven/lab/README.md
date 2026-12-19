@@ -221,8 +221,12 @@ What it found on 2026-12-19, first day:
 | 3 | 0.820 | 0.823 | |
 | 4 | 0.788 | 0.820 | 0.409 |
 | 5 | 0.589 | 0.821 | 0.367 |
-| 6 | 0.312 | 0.817 | 0.350 |
-| 7 | 0.083 (0.090) | more than 0.5 (the R^3 sheet lifted; still opening when written) | 0.350 |
+| 6 | 0.312 | 0.817 (0.809 from the unzip start) | 0.350 |
+| 7 | 0.083 (0.090) | 0.607 (the R^3 sheet lifted and opened for 45 moves; still rising slowly when the clock stopped it) | 0.350 |
+| 8 | none | | 30% grown with the gap at 0.317 when the local clock ran out; the runners carry on |
+
+Three of these are kept in `sheets/` and pass `verify4.py`: `four_unzipped_6.json` (0.80898, 0 of 81,973 pairs
+meeting), `four_lifted_7.json` (0.60703, 0 of 392,662) and `four_held35_7.json` (0.35005, 0 of 641,427).
 
 Every sheet is unit to 10^-15 with no crossing. In R^4 the gap does not come down with the layers through six: it
 sits at about 0.82, which looks like a limit set by one corner's own seven triangles (not derived). Growing a layer
@@ -247,9 +251,13 @@ coordinate along a direction that all seven faces there see from the same side, 
 | the fanned sheet (eps 0.3), 3 to 9 layers, on the icosahedron surface and both lattice surfaces | no crossing in any; up to 82 copies at one point of the surface at 8 layers. Edge lengths are off, 0.49 to 1.51 |
 | then edges to unit length by `four.py`'s steps, 5 layers, plain lattice surface | a unit sheet, gap 0.79, 0.82 after widening, in two minutes |
 | the same with the gap held at 0.04 | a unit sheet in 41 s |
+| 6 layers, plain lattice surface, gap free | a unit sheet in 17 minutes, gap 0.78, 0.81 after widening |
+| 7 layers, gap held at 0.35 | four moves in an hour on a shared core: the fanned copies are all within reach of each other, so the programme is very large. Left to the runners |
 
 So in R^4 unzip works as a start at five layers, where it jammed in R^3, and the fanning itself has no crossing as
 deep as it was tried. What this does **not** show: that the sheet can stay near the surface. The steps to unit
-length are free to move corners anywhere and do (up to 2.5 from their place at 5 layers, 1.3 with the gap held).
-A proof along these lines would need the corrections to be small against the gaps at every depth, and nothing here
-measures that yet.
+length are free to move corners anywhere and do (up to 2.5 from their place at 5 layers, 2.9 at 6, 1.3 with the
+gap held). A proof along these lines would need the corrections to be small against the gaps at every depth. They
+are not: the fanned sheet's gaps fall by about 0.3 a layer (0.037, 0.0031, 0.00034 at 5, 7, 9) and its length
+errors do not fall at all. [`../papers/p1/NOTE-four.md`](../papers/p1/NOTE-four.md) says what rate is forced and
+what a proof would need instead.
