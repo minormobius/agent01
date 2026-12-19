@@ -53,6 +53,7 @@ the smallest gap; `inflate` widens the gap while edges may stretch by a set frac
 | 4 | 315 | unzip | 0.788 | 3.99 |
 | 5 | 847 | grow (unzip jams) | 0.589 | 4.92 |
 | 6 | 2,240 | grow | 0.312 | 5.82 |
+| 7 | 5,887 | grow2 on a slow schedule (runner), then widened | 0.083 | 6.70 |
 
 "Closest approach" is the smallest distance between two parts of the sheet that share no
 corner. Widening was cut off after 120 moves for layers 5 and 6 and was still creeping
@@ -64,7 +65,7 @@ up, so those two numbers are floors on what the solver could reach, not limits.
   together (about 3e-3 and 2e-4 after 550 moves, on two schedules) and never part. The
   stack there is ten deep. Nothing here says whether that is geometry or the solver.
 - **Growing reaches 5 and 6 layers**, about one minute and eight minutes of one core.
-- **Layer 7 was not reached.** See the note at the foot of this file.
+- **Layer 7 was reached on 2026-12-19**, seven times: once here and six times on the runners. See the note at the foot of this file.
 - **It is not a first-order effect.** `first_order.py` asks, with the copies fanned
   apart and the contacts linearised where they stand, how much of the gap survives once
   every edge error is removed. Two layers: all of it and more. Three layers: none, for
@@ -76,9 +77,10 @@ up, so those two numbers are floors on what the solver could reach, not limits.
 
 ## What it does and does not show
 
-It shows that sheets of 5 and 6 full layers exist off the lattice (the lattice stops at
-4), and that through 6 layers there is no crowding to speak of: the 6-layer sheet keeps
-its parts 0.31 apart.
+It shows that sheets of 5, 6 and 7 full layers exist off the lattice (the lattice stops at
+4). Through 6 layers there is no crowding to speak of: the 6-layer sheet keeps its parts
+0.31 apart. At 7 the room is going: the widest of six sheets keeps its parts 0.083 apart
+after widening, and the six ended between 0.069 and 0.083.
 
 It does not show the sheet can go on forever. Counting says trouble must come: the
 sheet multiplies by 2.618 a layer and its radius grows by at most 1. Nor does the
@@ -88,8 +90,8 @@ forever version needs an ordering of the surface's whole loop group.
 
 Earlier counts in print, for comparison: Howison (2007) 810 triangles; Liu, Kim, Shiau
 and Séquin (Bridges 2015) 1,321 in the paper and 2,197 in the talk, with a symmetric
-sheet centred on a triangle. Six full layers round a corner is 2,240. I have not
-searched for later work.
+sheet centred on a triangle. Six full layers round a corner is 2,240 and seven is 5,887.
+A search on 2026-12-19 found nothing later in print (`../papers/p1/PRIOR-ART.md`).
 
 ## Run it
 
@@ -137,7 +139,9 @@ commands), push it, and read the results on the `seven-data` branch (`.github/co
 
 ## Layer 7
 
-Not reached. On the first attempt the run stopped before growing anything: buds of the
+Reached on the third attempt; the first two are kept here because they say what was wrong.
+
+On the first attempt the run stopped before growing anything: buds of the
 usual size crossed each other on the 6-layer boundary, and my rule for accepting a
 smaller start was too strict. That is a limit of this procedure, not a finding about
 the sheet.
@@ -148,5 +152,35 @@ at 0.019 while the gap fell to 10⁻¹² over 150 moves (3,100 s on one core, th
 hand). By then the solver listed one or two contacts. It resembles the jam of the unzip at
 five layers, where gap and edge error also fell together; the cause is not known in either
 case. Seven layers is 4,264 corners and
-5,887 triangles. Not tried yet: widening layer 6 further first, larger first buds placed
-one at a time, and a slower growth schedule.
+5,887 triangles.
+
+**The third attempt (2026-12-19) got there.** What had gone wrong in the second was the repair rule: each
+repair move was allowed to give up 20% of the gap, so 150 of them took it to nothing. `grow2.py` keeps the last
+state whose lengths were right and returns to it. Twenty schedules ran on GitHub's runners (run `grow7-1`) and
+four here.
+
+| schedule | attempts | reached layer 7 |
+|---|---|---|
+| step at most 0.005 or 0.002 of the way (`--dmax`) | 6 on the runners | 6 |
+| the default step, 0.02, with seeds, more widening, other floors, other buds | 14 on the runners | 0: eleven were cut at 5.5 hours between 93% and 99.7% grown with gaps of 0.001 to 0.02, two gave up above 99.9% with gaps near 0.0001, one found no bud size that fits |
+
+So the step size decided it. The slow runs took three to five hours on a runner core, needed no return at all,
+and ended with gaps of 0.036 to 0.063 before widening and 0.069 to 0.083 after. `sheets/grown_7.json` is the
+widest (`e-floor15-slow`: `--floor 0.15 --dmax 0.005`), `sheets/grown_7b.json` the next (`d-bud04-slow`).
+
+Here, the first sheet came a different way. A run at step 0.005 was 98.6% grown with a gap of 0.012 and losing
+it. `finish.py` took its checkpoint on with a different move: a step small against the gap, then one linear move
+that restores the lengths to first order and spends the remaining freedom on opening the smallest gap, then
+Newton on the lengths. It closed the layer in 11 minutes and the gap rose to 0.047 on the way. On a small test
+(layer 5 from the buds) the same method ends with a gap of 0.58 where `grow2.py` ends with 0.08.
+`grow2.py --handover T` switches to it at the fraction T grown.
+
+Checked three ways, none sharing code with the solver's contact search: `verify.py` (every pair), `check.mjs`
+(the page's audit) and the selftest's pair-against-pair pass. 4,264 corners, 1,625 finished, 10,150 edges of
+length 1 to 9e-16, Euler number 1, no edge through a triangle, closest approach 0.083, corners not joined by an
+edge at least 0.085 apart.
+
+## Layer 8
+
+Queued on the runners as `grow8-1` (15,435 triangles, 11,173 corners): the finisher's method from the buds on,
+the slow `grow2.py` schedule, and handovers part way, from both 7-layer sheets. Not reached yet.

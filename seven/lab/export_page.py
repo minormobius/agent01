@@ -6,7 +6,7 @@ n=next(k for k in range(1,12) if disk(k)[0]==len(x))
 assert [tuple(t) for t in m['T']]==[tuple(t) for t in disk(n)[1]], 'corners must be numbered as disk(n) numbers them'
 flat=','.join(f'{v:.9f}'.rstrip('0').rstrip('.') for v in x.ravel())
 print(f'''// seven/grown.js: a sheet that never joins up with itself, off the lattice, {n} layers deep.
-// Made by seven/lab (grow.py): each layer is budded from the boundary of the one before as small
+// Made by seven/lab (grow2.py and finish.py): each layer is budded from the boundary of the one before as small
 // triangles and enlarged to unit size while a solver keeps every edge on length and lets nothing
 // cross. Nothing here is trusted: fold.js audits it on the page and in the selftest.
 //

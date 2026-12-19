@@ -15,8 +15,8 @@ sheet may join up with itself:
   Berkeley CS285 report (2007) quotes Schwartz and Banchoff calling it open and reaches 810
   triangles. Liu, Kim, Shiau and Séquin (Bridges 2015) reach 1,321 in the paper and 2,197 in
   the talk, with a symmetric sheet centred on a triangle. Lee's infinite {3,7} surface
-  (arXiv:2112.10246) is immersed, not embedded. This page's own sheet (`grown.js`) is 6 full
-  layers, 2,240 triangles.
+  (arXiv:2112.10246) is immersed, not embedded. This page's own sheet (`grown.js`) is 7 full
+  layers, 5,887 triangles.
 
 **Where it is live.** It belongs to the math surface, whose owning branch has not shipped
 it yet. Until it does, `deploy-proofs.yml` stages this directory into the proofs surface at
@@ -46,9 +46,9 @@ node seven/seven.selftest.mjs    # ~14 s, 157 checks
 | `fold.js` | the floating-point side: `trianglesCollide`, `grow()` (fold rules), `icosaOcta()`, `audit()` |
 | `knot.js` | corners in 4D: the loop a corner draws on S³, its clearance, and its knot determinant |
 | `data.js` | witnesses found offline (SAT solver, random search). Nothing in it is trusted; the selftest and the page lay every triangle again |
-| `grown.js` | the 6-layer never-rejoining sheet grown off the lattice by `lab/`: one position per corner, in `disk(6)` order. Not trusted either; `fold.js` audits it on the page and in the selftest |
+| `grown.js` | the 7-layer never-rejoining sheet grown off the lattice by `lab/`: one position per corner, in `disk(7)` order. Not trusted either; `fold.js` audits it on the page and in the selftest |
 | `page.js` | the viewer. It decides what to draw and holds no mathematics |
-| `lab/` | python (numpy, scipy) that made `grown.js`: the unzip experiment and the growers (`grow.py`, and `grow2.py`, which can go back and resume). Not served. Long runs go through `.github/compute/seven.json` to GitHub's runners and come back on the `seven-data` branch. Read [`lab/README.md`](lab/README.md) |
+| `lab/` | python (numpy, scipy) that made `grown.js`: the unzip experiment and the growers (`grow.py`; `grow2.py`, which can go back and resume; `finish.py`, the small-step method that closed layer 7). Not served. Long runs go through `.github/compute/seven.json` to GitHub's runners and come back on the `seven-data` branch. Read [`lab/README.md`](lab/README.md) |
 | `papers/p1/` | the plan for a paper on this problem ([`PLAN.md`](papers/p1/PLAN.md)), its prior-art note, the argument for d ≥ 5 written out (`NOTE-dimensions.md`), the first audit sheet (`AUDIT.md`, asked of Astra by board card `c-71dfbed7cf1d4` on `four-d`), and `probe/greedy.py`, random growth in d dimensions. Not served. Nothing in it is audited yet |
 
 ## What the selftest pins
@@ -60,7 +60,7 @@ node seven/seven.selftest.mjs    # ~14 s, 157 checks
 | FCC / D4 points within n steps | 1, 13, 55, 147, 309, 561 / 1, 25, 169, 625, 1681, 3721 |
 | FCC: four layers exist (witness, 315 triangles), five cannot | 617 corners needed, 561 points in reach |
 | D4: five layers exist (witness, 847 triangles, in the slab \|w\| ≤ 1); counting allows 9 | |
-| off the lattice: six layers exist (`grown.js`) | 2,240 unit triangles, 617 finished corners, Euler number 1, no collision by the grid test and again pair against pair, corners not joined by an edge more than 0.05 apart |
+| off the lattice: seven layers exist (`grown.js`) | 5,887 unit triangles, 1,625 finished corners, Euler number 1, no collision by the grid test and again pair against pair, corners not joined by an edge more than 0.05 apart |
 | ways to set seven round a lattice point | FCC 120 in 4 shapes; D4 37,728 in 26 |
 | closed sheets on the FCC torus (4,4,4) | two, 56 triangles on 24 corners, genus 3 per period |
 | icosahedron surface, 125 units | 7,000 triangles, 2,775 full corners, 0 collisions |
@@ -93,9 +93,9 @@ node seven/seven.selftest.mjs    # ~14 s, 157 checks
 - **The habit mason joins the sheet to itself.** It answers the "may join" case. No
   mason here never rejoins and provably never stops, and the page says so. Do not
   word it as solving the open problem.
-- **`grown.js` is a finite sheet and settles nothing about forever.** Six layers is where
-  the lab's procedure stopped, not where the sheet must. Do not word it as progress on the
-  open problem beyond "six full layers exist". To replace it, run the lab and
+- **`grown.js` is a finite sheet and settles nothing about forever.** Seven layers is where
+  the lab's procedure has got to, not where the sheet must stop. Do not word it as progress on the
+  open problem beyond "seven full layers exist". To replace it, run the lab and
   `export_page.py`; the selftest takes the layer count from the file.
 - **The unzip idea is recorded in `lab/README.md`, with its failures.** It works for 2 to 4
   layers, jams at 5 in that solver, and is not a first-order effect. The page says so in
@@ -117,7 +117,7 @@ node seven/seven.selftest.mjs    # ~14 s, 157 checks
 - `ends`: three fold rules with a fold-angle slider, a scrub over the laying order,
   a bar chart of triangles-before-stopping by angle (tap to pick), `lattice`,
   the four-layer FCC witness with the room table, and `grown` (`m=free`), the
-  six-layer sheet from `grown.js` with a layers slider.
+  seven-layer sheet from `grown.js` with a layers slider.
 - `forever`: the icosahedron surface (audited live, collisions included) and the two
   lattice surfaces, at 1, 27 or 125 units.
 - `mason`: hermit, explorer, habit, long habit; seeded. The habit mason pauses at

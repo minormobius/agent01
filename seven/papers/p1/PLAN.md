@@ -25,11 +25,13 @@ Four things are run together in the folklore, and the paper keeps them apart:
 
 ## 2. What is in hand
 
-- A sheet of **six full layers, 2,240 triangles**, in three dimensions (`seven/grown.js`), unit to 10⁻¹² with a
-  closest approach of 0.31 between parts that share no corner. The largest count found in print is 2,197 with
-  an unfinished last ring, and 1,321 in complete rings (PRIOR-ART.md).
-- Layer 7 has been tried twice and has not been reached. The second try jams 30% of the way through growing
-  the new layer: the gap collapses to 10⁻¹² (`seven/lab/README.md`).
+- A sheet of **seven full layers, 5,887 triangles**, in three dimensions (`seven/grown.js`, since 2026-12-19),
+  unit to 10⁻¹⁵ with a closest approach of 0.083 between parts that share no corner. The six-layer sheet
+  (2,240 triangles, closest approach 0.31) is kept as `seven/lab/sheets/grown_6.json`. The largest count found
+  in print is 2,197 with an unfinished last ring, and 1,321 in complete rings (PRIOR-ART.md).
+- Layer 7 was reached seven times in one night, by every run that took small steps and by none that did not
+  (`seven/lab/README.md`). The room after widening has gone 0.59, 0.31, 0.083 over layers 5, 6, 7. Layer 8
+  (15,435 triangles) is queued.
 - On the face-centred cubic lattice four layers exist and five cannot (617 corners needed, 561 lattice points in
   reach). On the D4 lattice in four dimensions five layers exist and counting allows nine.
 - The unzip experiment: a surface with handles, unrolled and pulled apart, gives sheets of 2, 3 and 4 layers
@@ -47,7 +49,7 @@ Four things are run together in the folklore, and the paper keeps them apart:
 | P2 | **A thick sheet stops (to derive).** The n-layer sheet has 7·F(2n+1) − 6 corners inside a ball of radius n. If corners stay c apart, balls of radius c/2 round them are disjoint, so (c/2)³·(7·F(2n+1) − 6) ≤ (n + c/2)³. That allows at most 9 layers at c = 0.5, 16 at c = 0.1, 24 at c = 0.01, 30 at c = 0.002. The same count in d dimensions stops a thick sheet in every dimension. A sharper version uses the triangles' area against the ball's volume. This is Richter's remark made into a number, and it says what any endless sheet must look like: stacks of nearly parallel leaves, closer without limit. | pencil | a day | P1 |
 | P3 | **In high dimensions it goes on for ever (to derive).** Two steps. *(a) The sheet can always be continued, in any dimension from 3 up, if crossings are ignored.* Each new corner shared by two rim corners lies on a sphere; the only condition a fan puts on it is an angle of at most 120° seen from a rim corner, which removes a cap of angular radius at most 70.5°; two such caps cannot cover a sphere, so a choice exists, and the rest of each fan then closes. *(b) The choices that cause a crossing with a given triangle lie in an affine subspace of dimension at most 4, and each new corner is chosen from a round sphere that spans a subspace of dimension at least d − 2.* A count of dimensions alone gives d ≥ 7. The two old corners of each new triangle are centres of that sphere, and with them the sphere spans the whole space, so no subspace of dimension 4 through them contains it: that gives **d ≥ 5** (written out in `NOTE-dimensions.md`; earlier counts in this plan gave 8, then 7). Five is where two triangles in general position stop meeting, so the argument cannot go lower as it stands. The result is one-to-one, not proper; whether it can be made proper is a further question. **The probe:** see the table below. | pencil, then a careful proof; the probe as a check | a week | P0, P1 |
 | P4 | **Make the six-layer sheet a theorem.** The stored sheet is unit to 10⁻¹², not exactly. Squared edge lengths are quadratic in the coordinates, so a Newton–Kantorovich bound with a verified right inverse of the Jacobian (3,864 equations, 4,875 unknowns) gives an exactly unit sheet within a stated distance of the stored one. Then three finite checks with margins: parts sharing no corner stay apart (0.31 against that distance), no two triangles on an edge fold flat, and every corner's ring of seven is a simple loop on the sphere. Interval or exact rational arithmetic throughout. | computation with proof obligations | a week | none |
-| P5 | **Layer 7 and beyond in three dimensions.** 5,887 triangles would pass Séquin's unfinished 3,481 target and make the count decisive. Ways on: widen layer 6 further before budding, bud inward-safe shapes, slower growth, a contact model that scales, GitHub runners for the long runs. | computation, hours a run | open-ended, boxed to two weeks | none |
+| P5 | **Layer 7 and beyond in three dimensions.** Layer 7 (5,887 triangles) is done, which passes Séquin's unfinished 3,481 target. Layer 8 is 15,435. Ways on: the small-step method of `finish.py` from the buds on, wider 7-layer sheets to start from, a contact model that scales, GitHub runners for the long runs. | computation, hours a run | open-ended, boxed to two weeks | none |
 | P6 | **The clearance curve.** For n = 2 to 6 (7), the largest closest approach we can find, against P2's upper bound. Today: 0.82, 0.82, 0.79, then 0.59 and 0.31 with the widening cut short. The figure that shows whether the sheet is running into the packing bound or into something else. | computation | 3 days | P2 |
 | P7 | **Four dimensions.** Random growth crosses itself in four dimensions as it does in three (below), so nothing is free there. Port the grower: in 4D two triangles cross at a point and the crossing is stable, so the contact model is new. Questions: how many layers; can crossings always be pushed off the rim, as they can for smooth discs; the exact maximum on the D4 lattice (between 5 and 9). **This is where the paper opens a question.** | computation and pencil | 1–2 weeks | P3 |
 | P8 | **The unzip record.** Write down what was tried and what it shows: an exact certificate (Farkas, over Q(√5)) that the unrolled icosahedron surface has no first-order unzipping at 3 layers; the nonlinear success at 2 to 4; the jam at 5, cause unknown. And the ordering fact behind it: a consistent stacking order exists combinatorially (surface groups are orderable), so the obstruction, if any, is geometric. | computation, writing | 4 days | none |
@@ -105,7 +107,7 @@ because the gaps in five dimensions are already tiny: one-to-one, and nowhere ne
 - P3 holds for d ≥ 8 after audit: 75%. For d ≥ 5: 45%. (Written before the argument was tightened to d ≥ 7 and then to d ≥ 5.)
 - P0's second pass finds P3 already published in some form: 25%.
 - P4's certificate for six layers completes: 85%.
-- Layer 7 in three dimensions is reached before the first draft: 40%. Layer 8: 10%.
+- Layer 7 in three dimensions is reached before the first draft: 40%. Layer 8: 10%. (Layer 7 was reached the same night.)
 - The four-dimensional grower reaches eight layers: 55%.
 - Three dimensions is settled either way by this paper: 3%.
 - A sheet larger than 2,197 triangles turns up in print or in a reply from Séquin's group: 15%.

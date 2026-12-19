@@ -89,6 +89,18 @@ a tolerance looser than that would report false crossings.
 
 **Agreement:** the first three rows exactly; the distances within 0.001.
 
+**Added 2026-12-19, the seven-layer sheet:** [`seven/lab/sheets/grown_7.json`](../../lab/sheets/grown_7.json), the
+same format: 4,264 corners, 5,887 triangles. It is the more useful one to check, being the larger.
+
+| check | ours |
+|---|---|
+| it is the 7-layer complex: 1,625 corners with seven triangles, the rest on the rim, Euler number 1 | yes |
+| edges | 10,150, all within 9 × 10⁻¹⁶ of unit length |
+| pairs of triangles that meet other than in a shared corner or edge | 0 |
+| closest approach of two parts that share no corner | 0.0832 |
+| closest two corners not joined by an edge | 0.0853 |
+| radius of the ball about the central corner that holds it | 6.68 |
+
 **Not asked yet:** a proof that an exactly unit sheet lies nearby. That is the plan's P4.
 
 ## A6. Prior art, searched independently
