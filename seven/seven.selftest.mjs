@@ -4,6 +4,7 @@ import * as L from './lattice.js';
 import * as F from './fold.js';
 import * as D from './data.js';
 import * as K from './knot.js';
+import { GROWN, GROWN_LAYERS } from './grown.js';
 
 let pass = 0, fail = 0;
 const ok = (cond, what) => { if (cond) pass++; else { fail++; console.log('  FAIL ' + what); } };
@@ -67,6 +68,38 @@ section('the lattice sheet that never rejoins: four layers in 3D, five in 4D');
   ok(D.D4_DISK_5.every((p) => Math.abs(p[3]) <= 1), '4D witness stays in three layers of w');
   ok(D.D4_DISK_5.some((p) => p[3] === 1) && D.D4_DISK_5.some((p) => p[3] === -1), '4D witness uses both sides');
   ok(L.cumulative(L.ringSizes(5))[5] > L.latticeBall(3, 5)[5], 'the fifth layer needs 617 points and FCC has 561 in reach');
+}
+
+section('the sheet grown off the lattice');
+{
+  const N = GROWN_LAYERS, d = L.disk(N), need = L.cumulative(L.ringSizes(N));
+  ok(N >= 6, 'the grown sheet is at least six layers deep');
+  eq(GROWN.length, need[N], 'one position for every corner of the sheet');
+  const a = F.audit({ P: GROWN, T: d.tris });
+  eq(a.triangles, d.tris.length, 'grown sheet: triangles');
+  eq([a.badLengths, a.edgesOverfull, a.wrongVertices, a.cuts], [0, 0, 0, 0], 'grown sheet: unit edges, no edge shared by three, no bad corner, no collision');
+  eq(a.finished, need[N - 1], 'grown sheet: every corner inside the last layer has seven triangles in one ring');
+  eq(a.vertices - a.edges + a.triangles, 1, 'grown sheet: one simple piece (Euler number 1)');
+  // the same again without the grid audit() uses to find near triangles: every pair, one by one
+  const T = d.tris, P = GROWN, cen = T.map((t) => [0, 1, 2].map((i) => (P[t[0]][i] + P[t[1]][i] + P[t[2]][i]) / 3));
+  let hits = 0, pairs = 0;
+  for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) {
+    if (Math.hypot(cen[i][0] - cen[j][0], cen[i][1] - cen[j][1], cen[i][2] - cen[j][2]) > 1.16) continue;   // two unit triangles this far apart cannot touch
+    const common = T[i].filter((v) => T[j].includes(v)), rest = (t) => t.filter((v) => !common.includes(v));
+    pairs++;
+    if (F.trianglesCollide([...common, ...rest(T[i])].map((v) => P[v]), [...common, ...rest(T[j])].map((v) => P[v]), common.length)) hits++;
+  }
+  eq(hits, 0, 'grown sheet: no collision, pair against pair');
+  ok(pairs > 10 * T.length, 'the pairwise pass really compared near triangles');
+  // corners that are not joined by an edge keep their distance
+  const joined = new Set(); for (const t of T) for (let i = 0; i < 3; i++) { const x = t[i], y = t[(i + 1) % 3]; joined.add(x < y ? x * 1e6 + y : y * 1e6 + x); }
+  let closest = Infinity;
+  for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { if (joined.has(i * 1e6 + j)) continue; const q = Math.hypot(P[i][0] - P[j][0], P[i][1] - P[j][1], P[i][2] - P[j][2]); if (q < closest) closest = q; }
+  ok(closest > 0.05, `grown sheet: corners not joined by an edge stay apart (closest ${closest.toFixed(3)})`);
+  // a control: the same test must object when the sheet is spoiled
+  const bad = P.map((p) => p.slice()); bad[d.V - 1] = bad[0].map((x, i) => x + (i === 0 ? 0.3 : 0.2));
+  const b = F.audit({ P: bad, T: d.tris });
+  ok(b.badLengths > 0, 'control: a moved corner is reported as a wrong edge length');
 }
 
 section('the lattice sheets that go on forever');

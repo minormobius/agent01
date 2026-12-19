@@ -13,3 +13,4 @@ exotic/build-context.mjs
 # staged from ../seven at deploy time (deploy-proofs.yml); its test is not part of the page
 seven/seven.selftest.mjs
 seven/CLAUDE.md
+seven/lab/

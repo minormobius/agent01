@@ -102,6 +102,8 @@ nav.tabs { display: flex; gap: 0; border-bottom: 1px solid var(--rule); flex: 0 
 .ask { font-size: 0.86rem; margin: 0 0 0.55rem; }
 .modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.3rem; margin-bottom: 0.5rem; }
 .modes.three { grid-template-columns: repeat(3, 1fr); }
+.modes.five { grid-template-columns: repeat(5, 1fr); }
+.modes.five .act { padding-left: 0.2rem; padding-right: 0.2rem; }
 .knob { display: grid; grid-template-columns: 4.6rem 1fr 3.6rem; align-items: center; gap: 0.4rem; margin: 0.18rem 0; }
 .knob label { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
 .knob output { font-family: var(--mono); font-size: 0.64rem; text-align: right; color: var(--fg); }
@@ -192,11 +194,12 @@ table.facts td:first-child, table.facts th:first-child { text-align: left; color
 
       <div class="pane active" id="pane-ends">
         <p class="ask">Six equilateral triangles round a corner lie flat. Seven is 60° too many, so the sheet has to ruffle. Lay them by a simple rule and see where it stops.</p>
-        <div class="modes" id="endModes">
+        <div class="modes five" id="endModes">
           <button class="act" data-mode="zigzag">zigzag</button>
           <button class="act" data-mode="twos">twos</button>
           <button class="act" data-mode="cup">cup</button>
           <button class="act" data-mode="lattice">lattice</button>
+          <button class="act" data-mode="free">grown</button>
         </div>
         <div class="knob" id="k-theta">
           <label for="theta">fold</label>
@@ -298,13 +301,14 @@ table.facts td:first-child, table.facts th:first-child { text-align: left; color
         <p>It depends on one thing: whether the sheet may join up with itself.</p>
         <ul>
           <li><strong>If it may, yes.</strong> Icosahedra joined by octahedral tunnels make a surface with seven triangles at every corner that fills space forever. It is one of the pseudo-Platonic polyhedra in Conway, Burgiel and Goodman-Strauss, <em>The Symmetries of Things</em> (<a href="https://en.wikipedia.org/wiki/Skew_apeirohedron">summary</a>). The <em>forever</em> tab builds it and checks it.</li>
-          <li><strong>If it may not, nobody knows.</strong> The sheet that never rejoins is the hyperbolic plane's tiling by triangles, folded into ordinary space. David Howison's <a href="https://people.eecs.berkeley.edu/~sequin/CS285/2007_REPORTS/Howison_Seven-Around.pdf">Berkeley report</a> calls it an open question, citing Richard Schwartz and Thomas Banchoff, and gets to 810 triangles. Dami Lee's <a href="https://arxiv.org/abs/2112.10246">infinite surface of this kind</a> passes through itself.</li>
+          <li><strong>If it may not, nobody knows.</strong> The sheet that never rejoins is the hyperbolic plane's tiling by triangles, folded into ordinary space. Mark Howison's <a href="https://people.eecs.berkeley.edu/~sequin/Z/HyperbolicDisc_7-around/Howison_7-around_report.pdf">Berkeley report</a> calls it an open question, citing Richard Schwartz and Thomas Banchoff, and gets to 810 triangles. Liu, Kim, Shiau and Séquin <a href="https://archive.bridgesmathart.org/2015/bridges2015-391.html">reached 1,321</a> with a symmetric sheet, and <a href="https://lseancs.github.io/sevenaround/sevenaround_slides.pdf">2,197</a> by the time they presented it. Dami Lee's <a href="https://arxiv.org/abs/2112.10246">infinite surface of this kind</a> passes through itself.</li>
         </ul>
 
         <h2>What this page works out</h2>
         <ul>
           <li><strong>Simple fold rules stop.</strong> Three rules, every whole angle from 10° to 80°: all 213 runs end with the next triangle passing through an earlier one. The longest lasts 82 triangles. Letting the rule dodge by folding the other way gets to 151.</li>
           <li><strong>On a lattice the never-rejoining sheet stops after exactly four layers.</strong> Put every corner on the face-centred cubic lattice, where triangles are faces of the packing of tetrahedra and octahedra and so cannot cross. A solver finds four full layers, 315 triangles. A fifth needs 617 corners within five steps of the centre and the lattice has only 561. The same count works for any sheet whose corners keep a fixed distance apart: the sheet grows by a factor of 2.618 a layer and room grows like the cube of the distance. So a sheet that never rejoins and goes on forever, if there is one, must bring corners closer and closer together without touching.</li>
+          <li><strong>Off the lattice it gets further.</strong> I tried two ways to fold the never-rejoining sheet with no lattice to hold the corners. <em>Unzipping</em>: lay the sheet onto the icosahedron surface, where it lies on top of itself in a stack, then pull the copies apart without letting any triangle cross another. That works for 2, 3 and 4 layers and jams at 5, where the stack is ten deep. <em>Growing</em>: bud the next layer from the boundary as small triangles and enlarge them to full size, moving every corner so that edges keep their length and nothing crosses. That gave 5 layers, then 6: 2,240 triangles, every edge of length 1, no collisions. The <em>grown</em> button in the first tab shows it. Six layers is where the computing stopped. It settles nothing about forever.</li>
           <li><strong>Two lattice surfaces go on forever.</strong> An exhaustive search of the smallest repeating box found exactly two, up to symmetry. I did not check them against the published catalogues of infinite polyhedra, so I make no claim that they are new.</li>
           <li><strong>A mason that never stops.</strong> Greedy masons die within about 200 triangles, even looking a move ahead. The one that works thinks first. It works out a short list of triangles that closes up on itself, then only ever lays triangles from that list. That is a proof as well as a habit, since a closed list always has a next triangle. It joins the sheet to itself, so it answers the first case above and not the open one. I did not find a mason that never rejoins and provably never stops. Nobody has.</li>
         </ul>
@@ -319,7 +323,7 @@ table.facts td:first-child, table.facts th:first-child { text-align: left; color
         <p>Looked into and not settled, so not claimed. Klein's quartic is the most symmetric closed seven-around surface, with 24 corners and 56 triangles. With unit triangles it has a two-parameter family of shapes in 4D. All 200 I sampled pass through themselves; that is no proof that every one does. A solver found no finite closed surface in the smallest 4D lattice box and did not finish the next size. Whether the open question is easier in 4D I do not know.</p>
 
         <h2>What is checked</h2>
-        <p>The page and its test run the same code. The test recomputes every number here: the layer counts, both lattice witnesses triangle by triangle, the closed lists, the knotted corners, 7,000 triangles of the icosahedron surface tested pair against pair for collisions, all 213 fold runs, and the masons. Collisions among lattice triangles are not tested numerically. They cannot happen, because every lattice triangle is a face of one packing.</p>
+        <p>The page and its test run the same code. The test recomputes every number here: the layer counts, both lattice witnesses triangle by triangle, the grown sheet for edge lengths and for collisions (once with the grid the page uses to find near triangles, once pair against pair), the closed lists, the knotted corners, 7,000 triangles of the icosahedron surface tested pair against pair for collisions, all 213 fold runs, and the masons. Collisions among lattice triangles are not tested numerically. They cannot happen, because every lattice triangle is a face of one packing.</p>
 
         <div class="crossref">
           sisters ·

@@ -4,6 +4,7 @@ import * as L from './lattice.js';
 import * as F from './fold.js';
 import * as D from './data.js';
 import * as K from './knot.js';
+import { GROWN, GROWN_LAYERS } from './grown.js';
 
 const $ = (id) => document.getElementById(id);
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -44,8 +45,22 @@ const RULES = {
   twos: 'the folds round each corner go up, up, down, down',
   cup: 'every fold goes the same way, like a bowl',
 };
-let disk4 = null;
+let disk4 = null, free = null;
+function freeScene() {
+  // the sheet grown off the lattice (grown.js), audited here before it is shown
+  if (!free) { const d = L.disk(GROWN_LAYERS); free = { d, a: F.audit({ P: GROWN, T: d.tris }) }; }
+  const { d, a } = free, N = GROWN_LAYERS;
+  const layers = Math.max(1, Math.min(N, state.shown === Infinity ? N : state.shown));
+  const tris = [];
+  for (const t of d.tris) { const layer = Math.max(...t.map((v) => d.ring[v])); if (layer <= layers) tris.push({ p: t.map((v) => GROWN[v]), c: CAT7[(layer - 1) % 7] }); }
+  const fine = a.badLengths === 0 && a.edgesOverfull === 0 && a.wrongVertices === 0 && a.cuts === 0;
+  setVerdict(`${fmt(tris.length)} triangles · ${layers} layer${layers > 1 ? 's' : ''} · ${fine ? 'no collisions' : a.cuts + ' collisions'}`, fine ? 'good' : 'bad');
+  $('endNote').innerHTML = `Off the lattice the sheet gets further. This one never joins up with itself and is <strong>${N} layers</strong> deep: ${fmt(a.triangles)} triangles, ${fmt(a.finished)} finished corners. It was grown a layer at a time. The next layer starts as small triangles budding from the boundary. They are enlarged to full size while a solver moves every corner, old and new, so that edges keep their length and nothing crosses. This page has just tested the result: every edge has length 1, every finished corner has seven triangles in one ring, and no triangle passes through another. Each layer has its own colour, and the slider peels them off. ${N} layers is where the computing stopped, not where the sheet must stop.`;
+  $('roomTable').hidden = true;
+  return { tris, max: N, shown: layers };
+}
 function endsScene() {
+  if (state.end === 'free') return freeScene();
   if (state.end === 'lattice') {
     disk4 = disk4 || L.disk(4);
     const layers = Math.max(1, Math.min(4, state.shown === Infinity ? 4 : state.shown));
@@ -76,7 +91,7 @@ function endsScene() {
 }
 let chartKey = '';
 function drawChart() {
-  const box = $('chartBox'); box.hidden = state.end === 'lattice'; if (box.hidden) return;
+  const box = $('chartBox'); box.hidden = state.end === 'lattice' || state.end === 'free'; if (box.hidden) return;
   const k = state.end + state.dodge;
   if (k !== chartKey) {
     chartKey = k; const vals = []; for (let d = 10; d <= 80; d++) vals.push(grown(state.end, d, state.dodge).T.length);
@@ -272,7 +287,7 @@ function setVerdict(text, cls) { const v = $('verdict'); v.textContent = text; v
 function rebuild() {
   if (state.tab === 'ends') {
     const s = endsScene(); scene = s;
-    const lat = state.end === 'lattice';
+    const lat = state.end === 'lattice' || state.end === 'free';
     $('k-theta').hidden = lat; $('tDodge').hidden = lat;
     $('shownLabel').textContent = lat ? 'layers' : 'laid';
     const sl = $('shown'); sl.max = s.max; sl.value = s.shown; $('shownv').textContent = lat ? s.shown : `${s.shown} of ${s.max}`;
@@ -445,12 +460,12 @@ canvas.addEventListener('wheel', (e) => { e.preventDefault(); cam.zoom = Math.ma
 // #t=<tab>&m=<mode>&s=<seed>&a=<angle>
 function saveHash() {
   const mode = { ends: state.end, forever: state.forever, mason: state.brain, four: state.four }[state.tab];
-  try { history.replaceState(null, '', '#t=' + state.tab + (mode ? '&m=' + mode : '') + (state.tab === 'mason' ? '&s=' + state.seed : '') + (state.tab === 'ends' && state.end !== 'lattice' ? '&a=' + state.theta : '')); } catch (e) { /* an embedding frame may refuse; the page works without the permalink */ }
+  try { history.replaceState(null, '', '#t=' + state.tab + (mode ? '&m=' + mode : '') + (state.tab === 'mason' ? '&s=' + state.seed : '') + (state.tab === 'ends' && state.end !== 'lattice' && state.end !== 'free' ? '&a=' + state.theta : '')); } catch (e) { /* an embedding frame may refuse; the page works without the permalink */ }
 }
 function loadHash() {
   const q = new URLSearchParams(location.hash.slice(1)), t = q.get('t'), m = q.get('m');
   if (!['ends', 'forever', 'mason', 'four', 'about'].includes(t)) return;
-  if (t === 'ends' && m in { zigzag: 1, twos: 1, cup: 1, lattice: 1 }) state.end = m;
+  if (t === 'ends' && m in { zigzag: 1, twos: 1, cup: 1, lattice: 1, free: 1 }) state.end = m;
   if (t === 'forever' && m in { icosa: 1, plain: 1, mixed: 1 }) state.forever = m;
   if (t === 'mason' && m in BRAINS) state.brain = m;
   if (t === 'four' && m in { sheet: 1, knot7: 1, knot6: 1 }) state.four = m;
