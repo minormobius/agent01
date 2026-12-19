@@ -52,8 +52,12 @@ the smallest gap; `inflate` widens the gap while edges may stretch by a set frac
 | 3 | 112 | unzip | 0.820 | 2.90 |
 | 4 | 315 | unzip | 0.788 | 3.99 |
 | 5 | 847 | grow (unzip jams) | 0.589 | 4.92 |
-| 6 | 2,240 | grow | 0.312 | 5.82 |
-| 7 | 5,887 | grow2 on a slow schedule (runner), then widened | 0.083 | 6.70 |
+| 6 | 2,240 | grow | 0.312 | 5.82 (5.83) |
+| 7 | 5,887 | grow2 on a slow schedule (runner), then widened | 0.083 | 6.70 (6.68) |
+
+The radius is about the centroid of the corners, which is what `verify.py` prints; in brackets, about the
+central corner. An independent audit (Astra, 2026-12-19) reproduced both sheets' gaps and found no improper
+meeting in any of 17,325,441 pairs of triangles at seven layers.
 
 "Closest approach" is the smallest distance between two parts of the sheet that share no
 corner. Widening was cut off after 120 moves for layers 5 and 6 and was still creeping

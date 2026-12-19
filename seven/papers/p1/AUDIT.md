@@ -1,5 +1,19 @@
 # Seven around: audit sheet, first pass
 
+**Answered 2026-12-19** by Astra, at commit `2ef43aa0f`: [report](https://github.com/minormobius/agent01/blob/676a70aa86c739cf6194654d3d3c3181b1e23577/audits/astra/four-d/c-71dfbed7cf1d4/README.md), [proof notes](https://github.com/minormobius/agent01/blob/676a70aa86c739cf6194654d3d3c3181b1e23577/audits/astra/four-d/c-71dfbed7cf1d4/proof.md),
+with their own code and data beside it. In short:
+
+| item | verdict | what we changed |
+|---|---|---|
+| A1 | passes for d ≥ 5; a second proof of the spanning step | the note's d = 4 remark now says the argument fails, not that continuation must cross |
+| A2 | passes with repairs: "finitely many" excluded points, coincident neighbours excluded too; the plan's 70.5° cap bound is wrong (a 73.9° cap is reachable; below 90° is what holds) | note and plan corrected |
+| A3 | counts and the cut-offs 9, 16, 24, 30 match exactly | none |
+| A4 | crossings in d = 3 and 4, none in d = 5 to 8, including 0 of 119,029,862 pairs at eight layers in d = 5 | none |
+| A5 | both sheets pass: 0 improper meetings in 2,507,680 and 17,325,441 pairs; gaps 0.312126 and 0.083206 | the six-layer radius was about the centroid; about the central corner it is 5.830 (below) |
+| A6 | nothing larger in print; no earlier d ≥ 5 proof for flat triangles found. Priority stays open | three sources added to `PRIOR-ART.md` |
+
+The sheet as asked follows, with corrections marked.
+
 For an independent auditor with their own code. **This is early.** There is no draft yet; the plan is
 [`PLAN.md`](PLAN.md). What is asked for now is a judgement of one argument and a second look at one sheet, before
 either is built on. Items are ordered by how much the paper would lean on them. A1 to A3 are arguments and cost
@@ -85,7 +99,7 @@ a tolerance looser than that would report false crossings.
 | pairs of triangles that meet other than in a shared corner or edge | 0 |
 | closest approach of two parts that share no corner (corner to triangle, edge to edge) | 0.3121 |
 | closest two corners not joined by an edge | 0.3162 |
-| radius of the smallest ball about the central corner that holds it | 5.82 |
+| radius of the ball about the central corner that holds it | 5.830 (the sheet first said 5.82, which is the radius about the centroid, 5.817) |
 
 **Agreement:** the first three rows exactly; the distances within 0.001.
 
@@ -95,11 +109,11 @@ same format: 4,264 corners, 5,887 triangles. It is the more useful one to check,
 | check | ours |
 |---|---|
 | it is the 7-layer complex: 1,625 corners with seven triangles, the rest on the rim, Euler number 1 | yes |
-| edges | 10,150, all within 9 × 10⁻¹⁶ of unit length |
+| edges | 10,150, all within 9 × 10⁻¹⁶ of unit length (coordinates read as binary64; as exact decimals the worst is 1.3 × 10⁻¹⁵) |
 | pairs of triangles that meet other than in a shared corner or edge | 0 |
 | closest approach of two parts that share no corner | 0.0832 |
 | closest two corners not joined by an edge | 0.0853 |
-| radius of the ball about the central corner that holds it | 6.68 |
+| radius of the ball about the central corner that holds it | 6.682 (about the centroid: 6.698) |
 
 **Not asked yet:** a proof that an exactly unit sheet lies nearby. That is the plan's P4.
 

@@ -1,7 +1,13 @@
 # Seven around in d dimensions: the argument, written out
 
-Draft of 2026-12-19, for the auditor. This is the plan's P2 and P3 as statements with proofs. It has been checked
-by its author only, and by a random-growth probe (`probe/greedy.py`) that agrees with it. **Not audited.**
+Draft of 2026-12-19, for the auditor. This is the plan's P2 and P3 as statements with proofs.
+
+**Audited once.** Astra read it at commit `2ef43aa0f` and reported the same day ([report](https://github.com/minormobius/agent01/blob/676a70aa86c739cf6194654d3d3c3181b1e23577/audits/astra/four-d/c-71dfbed7cf1d4/README.md),
+[their proof of the key step](https://github.com/minormobius/agent01/blob/676a70aa86c739cf6194654d3d3c3181b1e23577/audits/astra/four-d/c-71dfbed7cf1d4/proof.md)): Lemma 2 and the Theorem pass for d ≥ 5; Lemma 1 passes with two
+small repairs, both made below (the excluded points are "finitely many", not "at most three", and coincident
+neighbours are excluded as well); the Proposition's table matches. One wording was wrong and is fixed: in
+d = 4 it is the avoidance argument that fails, which is not a proof that every continuation crosses. One
+audit by one reader is not a refereed proof.
 
 Changed later the same day: Lemma 2 and the Theorem are now stated for d ≥ 5, where the first draft had d ≥ 7.
 The first draft compared dimensions only. The last paragraph of Lemma 2's proof now uses the fact that the two
@@ -36,7 +42,9 @@ directions to consecutive neighbours are 60° apart, so the new corners round v 
 the unit sphere about f(v), from the left shared child c_L to the right shared child c_R, through the own
 children: three steps if p(v) = 1, two if p(v) = 2.
 
-A chain of m steps of 60° on a sphere joins two directions exactly when they are at most 60°·m apart. So a corner
+A chain of m ≥ 2 steps of 60° on a sphere joins two directions exactly when they are at most 60°·m apart (one
+step needs exactly 60°; two reach every angle up to 120° as the middle direction swings; a third reaches the
+rest). So a corner
 with p = 1 asks nothing of its shared children beyond ∠_v(c_L, c_R) < 180° (to keep the chain from being
 straight), and a corner with p = 2 asks **∠_v(c_L, c_R) < 120°**.
 
@@ -53,17 +61,20 @@ e = −h the angle is exactly 120° for every c, which must be avoided beforehan
 opposite to h.**
 
 Place the shared children in order round the rim, c_1, …, c_N, with c_i between v_i and v_(i+1). Each is kept
-off at most three points of its sphere: the one that would make an angle of 180° at a corner with p = 1, and the
-two that would be opposite a rim neighbour as just described (opposite v_(i−1) seen from v_i, opposite v_(i+2)
-seen from v_(i+1)). Each c_i with i < N has at most one 120° condition with a child already placed; c_N has at
+off finitely many points of its sphere: those that would make an angle of 180° at a corner with p = 1 (one for
+each neighbouring shared child already placed, so up to two for c_N), the two that would be opposite a rim
+neighbour as just described (opposite v_(i−1) seen from v_i, opposite v_(i+2) seen from v_(i+1)), and the
+positions of the neighbouring shared children already placed, so that the two ends of every chain are distinct.
+Finitely many points do no harm on a sphere of dimension at least 1. Each c_i with i < N has at most one 120° condition with a child already placed; c_N has at
 most two. Two caps of radius less than 90° on a sphere of dimension at least 1 leave a non-empty open set: any ω
 with ω·q₁ ≤ 0 and ω·q₂ ≤ 0 is outside both, and such ω exist. So every shared child has a non-empty open set of
 positions.
 
-Then the own children. If p(v) = 1, the first own child is any point at 60° from c_L whose angle to c_R is less
-than 120°; as it runs over its sphere that angle takes every value between |θ − 60°| and min(θ + 60°, 300° − θ),
-θ = ∠_v(c_L, c_R) < 180°, so the set is non-empty and open. The last own child is at distance 1 from f(v) and
-from its two chain neighbours, which are less than 120° apart: a round sphere of dimension d − 3 and positive
+Then the own children. If p(v) = 1, the first own child is any point at 60° from c_L whose angle to c_R is more
+than 0° and less than 120°; as it runs over its sphere that angle takes every value between |θ − 60°| and
+min(θ + 60°, 300° − θ), θ = ∠_v(c_L, c_R) < 180°, so the set is non-empty and open (the lower limit matters only
+at θ = 60°, where it removes the one point c_R). The last own child is at distance 1 from f(v) and from its two
+chain neighbours, which are distinct and less than 120° apart: a round sphere of dimension d − 3 and positive
 radius (two points when d = 3). ∎
 
 ## Lemma 2: crossings can be avoided (d ≥ 5)
@@ -118,7 +129,10 @@ Any two points of X lie in some D_n. ∎
 ## What this does not say
 
 - **d = 4 and 3.** Random continuation crosses itself (14 to 224 crossings at three and four layers in d = 4).
-  Lemma 1 holds; Lemma 2 does not, since a crossing of two triangles is stable there. Open.
+  Lemma 1 holds. The proof of Lemma 2 does not go through: the subspace to avoid can be all of R^4, and a
+  crossing of two triangles is stable there. That is the argument failing, not a proof that every continuation
+  crosses; a carefully chosen one might not. Showing it must would take a finite sheet with no crossing-free
+  continuation. Open.
   (The probe agrees with the boundary: no crossing in d = 5 through eight layers, 15,435 triangles.)
 - **Proper.** The realisation is one-to-one. It need not be proper: nothing stops the sheet accumulating in a
   ball.

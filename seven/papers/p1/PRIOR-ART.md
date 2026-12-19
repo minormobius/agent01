@@ -17,6 +17,16 @@ an abstract or a search summary was seen. The auditor should be asked to search 
   rule against flat folds. Complete rings to 1,321 triangles in the paper; "final result at conference time
   2197 triangles" in the slides, with the last ring (to 3,481) unfinished. **The largest count found in print.**
   http://archive.bridgesmathart.org/2015/bridges2015-391.html
+  The **extended report** (opened 2026-12-19, after Astra's audit pointed to it) is the primary account of the
+  2,197: 1,321 triangles in three complete swaths plus six sectors of 147 in the fourth, of 2,160 needed to
+  reach 3,481, with a section on changes made over summer 2015. Cite this for the count, not the slides.
+  https://people.eecs.berkeley.edu/~sequin/PAPERS/2015_Bridges_7-around-ext.pdf
+- **Treisman**, *Loop content of bond percolation on hyperbolic triangulations* (arXiv:2609.30347, 2026;
+  abstract opened, §3 not read by us). Astra cites its equation (2) for the ring recursion
+  (one-parent, two-parent) → (2s + t, s + t) behind the counts 7·F(2n). A source to cite for Fact 0.
+- **An eight-ring {3,7} mesh that is not unit** (github.com/leonid066/Hyperbolic_Plane; README opened): a
+  spring-and-repulsion animation, 11,173 corners at ring 8, with a median edge error of 6% by its own account.
+  Not a sheet of unit triangles, so not a rival count, but it should be mentioned so nobody thinks it was missed.
 - **Richter**, *Imbedding H2* (web page; **not opened**, the host was unreachable; search summary only). Asks
   whether the model can be built indefinitely without self-intersection and thinks it unlikely, "because …
   this model of the hyperbolic plane grows exponentially".
