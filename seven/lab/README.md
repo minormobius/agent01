@@ -254,6 +254,19 @@ coordinate along a direction that all seven faces there see from the same side, 
 | 6 layers, plain lattice surface, gap free | a unit sheet in 17 minutes, gap 0.78, 0.81 after widening |
 | 7 layers, gap held at 0.35 | four moves in an hour on a shared core: the fanned copies are all within reach of each other, so the programme is very large. Left to the runners |
 
+### A formula, no solver: `leaf4.py`
+
+Offsetting along the fourth axis alone, by a height carried round the surface by matrices of SL(2,R), gives a
+sheet in R^4 that provably never crosses, with edges between 1 and 1.0014 (as near 1 as wanted). Checked to 12
+layers, 725,760 triangles, in 40 seconds. Forcing its edges to exactly 1 with plain Newton steps makes crossings
+from 6 layers on. Statement, proof and table: [`../papers/p1/NOTE-four.md`](../papers/p1/NOTE-four.md),
+Proposition D.
+
+```bash
+python3 leaf4.py plain 9 --eps 0.1 --pairs     # 9 layers, with the pair-against-pair test
+python3 leaf4.py plain 12 --eps 0.1 --periods 4 --eta 0.05
+```
+
 So in R^4 unzip works as a start at five layers, where it jammed in R^3, and the fanning itself has no crossing as
 deep as it was tried. What this does **not** show: that the sheet can stay near the surface. The steps to unit
 length are free to move corners anywhere and do (up to 2.5 from their place at 5 layers, 2.9 at 6, 1.3 with the

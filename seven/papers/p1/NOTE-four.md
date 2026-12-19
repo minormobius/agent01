@@ -1,6 +1,7 @@
-# What an endless sheet cannot be: few directions, symmetric, regular
+# What an endless sheet cannot be, and one that is nearly there
 
-Draft of 2026-12-19. **Not audited.** Three short arguments and what they mean for a proof in four dimensions.
+Draft of 2026-12-19. **Not audited.** Three short arguments on what an endless sheet cannot be (A, B, C), one
+construction in R^4 that holds for ever with edges as near unit as wanted (D), and what they mean for a proof.
 They came out of two questions: why can the edge directions not live in a small set, as a lattice's do, and
 could a sheet in R^4 be both endless and symmetric. `probe/rep.py` checks the numbers used in Proposition C.
 
@@ -101,6 +102,69 @@ been.
 Not searched: whether C is in the literature on regular polyhedra in R^4. The classifications I know of are
 for discrete symmetry groups, which B excludes here from the start.
 
+## Proposition D: almost unit, for ever, in R^4
+
+Written the same day, after the three above. Not audited. `lab/leaf4.py` builds the sheet and checks it.
+
+**Statement.** For every δ > 0 there is a one-to-one realisation of X in R^4 by flat triangles whose edges all
+have length between 1 and 1 + δ.
+
+It is not a seven-around sheet of unit triangles: the edges are off by up to δ. It is the first statement here
+about R^4 that holds for ever, and it comes from a formula, with no solver.
+
+**Construction.** Let S be a forever surface in R^3 (a "may join" surface: unit triangles, seven at each corner,
+no crossing, periodic under a lattice Λ), P its corner positions, and π: X → S the covering that lays the
+never-rejoining sheet onto it. S₀ = S/Λ is a closed surface; for the lattice surfaces of the page it has 24
+corners, 56 triangles and genus 3.
+
+Choose a matrix M_ab in SL(2,R) near the identity for every directed edge a→b of S₀, with M_ba = M_ab⁻¹ and
+M_ca·M_bc·M_ab = 1 round every triangle. (That is a homomorphism ρ from the group of loops of S₀ to SL(2,R)
+near the trivial one: six free loops and one relation.) A matrix turns the directions of the plane, so near the
+identity it acts on the angle of a direction, as an increasing map h_ab of the real line. Fix a starting angle
+t(v₀) and carry it along edges: t(v) = h_ab(t(u)) for an edge u→v of X over a→b. The relation on triangles
+makes t independent of the path. Put
+
+    f(v) = ( P(π(v)), ε·t(v) )   in R^3 × R.
+
+**Proof.** *Lengths.* An edge of X lies over a unit edge of S, so its length is √(1 + ε²·Δt²), and |Δt| is
+bounded by the largest turn of any M_ab. Take ε small.
+
+*Copies of one triangle are ordered.* Let A and B be triangles of X over the same triangle (a, b, c) of S, with
+different corners over a, and say t_A(a) < t_B(a). Then t_A(b) = h_ab(t_A(a)) < h_ab(t_B(a)) = t_B(b), and the
+same at c. The fourth coordinate is linear on each, so A lies strictly below B over the whole triangle.
+
+*Different triangles.* Two triangles of X over different triangles of S can meet only over the edge or corner
+those share, since S does not cross itself. Over a shared edge the two edges of X are the same edge, or their
+ends over one end are different corners of X, and then the argument above orders them. Over a shared corner
+they meet only if it is the same corner of X.
+
+*Different corners over one point have different heights.* If u and v lie over the same point of S, then
+t(v) = g(t(u)) with g the map of a loop of S, and by the choice of t(v₀) this is the statement that a
+non-trivial loop does not fix the starting angle. A matrix that is not ±1 fixes at most two directions, so
+if ρ sends no non-trivial loop to ±1, all but countably many starting angles will do. Such ρ exist
+arbitrarily near the trivial one: faithful representations are dense in every component of the
+representations of a surface group in PSL(2,R) (DeBlois and Kent, *Surface groups are frequently faithful*,
+Duke Math. J. 2006; **cited from memory, to be checked**). ∎
+
+**Checked by machine** (`leaf4.py`, ε = 0.1, matrices within 0.47 of the identity unless said):
+
+| layers | triangles | edge lengths | most copies over one triangle of S | copies out of order | smallest height gap |
+|---|---|---|---|---|---|
+| 5 | 847 | 1 to 1.00133 | 4 | 0 | 2.2·10⁻⁵; pair against pair: no crossing |
+| 9 | 40,432 | 1 to 1.00133 | 45 | 0 | 1.0·10⁻⁶; pair against pair: no crossing (83 s) |
+| 9, the other lattice surface | 40,432 | 1 to 1.00034 | 68 | 0 | 3.0·10⁻⁷ |
+| 11 | 277,207 | 1 to 1.00133 | 238 | 0 | 3.4·10⁻¹⁰ |
+| 12, smaller matrices | 725,760 | 1 to 1.00007 | 504 | 0 | 1.1·10⁻⁹ |
+
+Twelve layers take 40 seconds. Past that the gaps reach the rounding error of the arithmetic, and a check would
+need exact numbers.
+
+**What breaks when the edges are forced to exactly 1.** The cheapest correction, Newton's method on the lengths
+with the smallest moves, takes the edges to unit within 10⁻¹⁵ and moves no corner more than 0.007. It leaves no
+crossing at 5 layers, 4 at 6 and 31 at 7. The corrections are a thousand times the gaps, and that solver gives
+two nearby copies different corrections. So the correction has to be built so that nearby copies get nearly the
+same one. That is the next section.
+
 ## What this means for a proof in four dimensions
 
 **Freedom.** A corner has d coordinates and, on average, three edges. That leaves d − 3 free numbers a corner:
@@ -123,7 +187,29 @@ its gaps shrink geometrically. A proof by correction needs the corrections below
 solver gets round this by moving corners far from the surface (2.5 at 5 layers, 2.9 at 6), which is exactly
 what a proof could not follow.
 
-**Three shapes a proof could take.**
+**The proof-shaped object: an equation on 24 circles.** In Proposition D a corner is known by two things: which
+of the 24 corners of S₀ it lies over, and its angle t. Look for the corrected sheet in the same form,
+
+    f(v) = ( P(π(v)), ε·t(v) ) + D_a(t(v)),      a the corner of S₀ under v,
+
+with 24 unknown maps D_a from the circle to R^4. Then every copy gets its correction from the same functions,
+nearby copies get nearby corrections, and if the D_a are small with small derivative, f is still one-to-one by
+the argument of D. Unit edges become 84 equations between functions on circles, one for each edge a→b of S₀:
+
+    | P_b − P_a + ( 0, ε·(h_ab(θ) − θ) ) + D_b(h_ab(θ)) − D_a(θ) | = 1     for every angle θ.
+
+This is a problem on a compact space. It can be solved numerically with Fourier series, and a numerical solution
+can be turned into a proof by the standard a-posteriori method (a Newton step with rigorous bounds, as in
+computer-assisted proofs of invariant circles). The finite object a proof assistant or interval arithmetic would
+check is the list of Fourier coefficients and one contraction bound.
+
+Whether it has a solution is not known. Two things stand in the way and both can be tested. The surface S₀ is
+over-braced in R^3 (84 edges, 72 coordinates), so shrinking its edges by the amounts ε²·Δt² is obstructed by
+its self-stresses, and the choice of matrices and heights must be made so that the obstruction vanishes. And
+near the trivial ρ the equation degenerates, so the estimates get worse as the matrices get closer to the
+identity, while Proposition D wants them close.
+
+**Three other shapes a proof could take.**
 
 1. *Induction with a schedule.* A statement of the form "an n-layer sheet with clearance at least g_n and such
    and such room at the rim extends to n + 1 layers with g_(n+1)", with g_n falling no faster than the counts
