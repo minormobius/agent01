@@ -4506,6 +4506,24 @@
       ]
     },
     {
+      "n": "gaze cards",
+      "u": "https://gaze.mino.mobi/cards/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-12-19",
+      "b": "2026-12-19",
+      "p": "gaze",
+      "surface": "gaze",
+      "d": "Twenty patterns worth knowing by sight in raw DNA, in six kinds of picture: a field guide to what each looks like, why the sequence does it and why it matters, and flashcards that bring each pattern back with a new real example, spaced the way Anki spaces them. Cards made in the loom join the reviews.",
+      "tags": [
+        "canvas",
+        "biology",
+        "genomics",
+        "learning"
+      ]
+    },
+    {
       "n": "core",
       "u": "https://ns.mino.mobi/core/",
       "c": "data",

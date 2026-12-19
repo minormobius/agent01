@@ -28,6 +28,8 @@ jobs:
           node tour.selftest.mjs
           node drill/drill.selftest.mjs
           node loom/loom.selftest.mjs
+          node cards/srs.selftest.mjs
+          node cards/deck.selftest.mjs
       - name: Install wrangler
         run: npm install wrangler
       # gaze.mino.mobi is a plain route (no custom-domain slot), and a route makes no DNS:

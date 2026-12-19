@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Genome gazing · learn to read raw DNA, then go looking</title>
-<meta name="description" content="An introduction to genome gazing in eight steps, and three instruments for doing it: a window onto 64,000 letters of raw DNA from public archives, practice problems with the answers hidden, and a loom that redraws the same letters as other pictures.">
+<meta name="description" content="An introduction to genome gazing in eight steps, and four instruments for doing it: a window onto 64,000 letters of raw DNA from public archives, practice problems with the answers hidden, a loom that redraws the same letters as other pictures, and flashcards for the patterns worth knowing by sight.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
@@ -56,7 +56,7 @@ pre.wall .dim { color: var(--muted); } pre.wall .hit { color: var(--stop); font-
 #verdict { margin: 12px 0 0; font-size: 13.5px; color: var(--muted); max-width: 62ch; } #verdict b { color: var(--fg); font-weight: 500; }
 ol.loop { margin: 0; padding: 0 0 0 20px; display: grid; gap: 12px; color: var(--muted); max-width: 62ch; }
 ol.loop b { color: var(--fg); font-weight: 500; }
-.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 900px) { .cards { grid-template-columns: minmax(0, 1fr); } }
 .card { padding: 16px; display: grid; gap: 8px; align-content: start; text-decoration: none; color: inherit; }
 a.card:hover { border-color: var(--muted); }
@@ -118,7 +118,7 @@ h2.band { font: 600 17px/1.2 var(--display); margin: 0 0 -8px; }
         <p>Cells read DNA three letters at a time, and three of the 64 possible triplets mean <b>stop</b>. In random letters a stop turns up about every 21 triplets. A long run without one is unlikely by chance, so it is probably a gene.</p>
         <p>There are three ways to cut a strand into triplets, and three more on the other strand. Each row is one of the six. <b>Ticks are stops; bars are runs of 300 letters or more with none.</b></p>
         <p>Pick out the genes, then tick the box to see what biologists annotated. Nine of the twelve genes sit under a bar. The other three are shorter than 300 letters, and six bars have no gene under them: <b>a bar is a candidate, not a gene</b>.</p>
-        <p class="try"><a id="try-frames" href="window/">Open this stretch in the window</a></p>
+        <p class="try"><a id="try-frames" href="window/">Open this stretch in the window</a> · <a href="cards/#f-frames">What else this map can show</a></p>
       </div>
       <div class="fig">
         <div class="opts"><label><input type="checkbox" id="frames-genes">Show the annotated genes</label></div>
@@ -133,7 +133,7 @@ h2.band { font: 600 17px/1.2 var(--display); margin: 0 0 -8px; }
         <h2 tabindex="-1">The cut matters</h2>
         <p>Here is one gene cut three ways. Each square is a triplet, coloured by how oily or water-loving its amino acid is. <b>Pale squares are stops.</b></p>
         <p>Only one cut reads to the end: its single stop is the last square, where the gene finishes. The other two hit a stop within their first eight triplets, and their colours look much the same as the first. Stops find the frame; the colour only shows there is a protein to read.</p>
-        <p class="try"><a id="try-codons" href="loom/">Open this gene in the loom</a></p>
+        <p class="try"><a id="try-codons" href="loom/">Open this gene in the loom</a> · <a href="cards/#p-clean-cut">More clean cuts, on cards</a></p>
       </div>
       <div class="fig">
         <div class="cuts" id="cuts"></div>
@@ -146,7 +146,7 @@ h2.band { font: 600 17px/1.2 var(--display); margin: 0 0 -8px; }
         <h2 tabindex="-1">Repeats line up</h2>
         <p>Write the letters in rows, one small square each. <b>Drag the slider</b> to change how many letters go in a row.</p>
         <p>At most widths you see static. When the width equals the spacing of a repeat, the copies stack and stripes appear. This is a CRISPR array in <i>E. coli</i>: a short sequence repeated with different spacers between the copies, which is how bacteria keep a record of viruses they have met.</p>
-        <p class="try"><a id="try-repeat" href="loom/">Open this stretch in the loom</a></p>
+        <p class="try"><a id="try-repeat" href="loom/">Open this stretch in the loom</a> · <a href="cards/#f-rows">Stripes, slants and breaks, on cards</a></p>
       </div>
       <div class="fig">
         <div class="opts"><label>Letters a row <input type="range" id="rep-w" min="40" max="80" value="48"><b class="num" id="rep-wv">48</b></label><button type="button" id="rep-find">Find the spacing for me</button></div>
@@ -162,7 +162,7 @@ h2.band { font: 600 17px/1.2 var(--display); margin: 0 0 -8px; }
         <p>So far we assumed three stop triplets. Some organisms changed that. In mycoplasmas, <b>TGA means the amino acid tryptophan</b>.</p>
         <p>This is the minimal cell JCVI-syn3A, a mycoplasma, read by the standard rules. It looks like wreckage. <b>Untick TGA</b>.</p>
         <p>This is what an oddity looks like: a place where a rule you trusted stops fitting. This one is long known. The catalog has 44 conjectures about genetic codes that are not.</p>
-        <p class="try"><a id="try-recode" href="window/">Open this stretch in the window</a></p>
+        <p class="try"><a id="try-recode" href="window/">Open this stretch in the window</a> · <a href="cards/#p-broken-row">More broken rows, on cards</a></p>
       </div>
       <div class="fig">
         <div class="opts"><span>Counts as a stop:</span><label><input type="checkbox" checked disabled>TAA</label><label><input type="checkbox" checked disabled>TAG</label><label><input type="checkbox" id="recode-tga" checked>TGA</label><label><input type="checkbox" id="recode-genes">Show the annotated genes</label></div>
@@ -198,7 +198,7 @@ h2.band { font: 600 17px/1.2 var(--display); margin: 0 0 -8px; }
           <li><b>Hand the same window to a model.</b> One button copies it in the form the paper describes: the letters, the open reading frames, no name. Compare what each of you saw.</li>
           <li><b>Check it against what is known.</b> Untick blind, read the annotation, search the sequence. Anthropic's own protein-search connector, mgdb, works on any Claude plan.</li>
         </ol>
-        <div class="choices"><a class="card panel" style="padding:10px 12px" href="window/"><span class="go">Open the window →</span></a><a class="card panel" style="padding:10px 12px" href="drill/"><span class="go">Do the drills →</span></a><a class="card panel" style="padding:10px 12px" href="loom/"><span class="go">Try the loom →</span></a></div>
+        <div class="choices"><a class="card panel" style="padding:10px 12px" href="window/"><span class="go">Open the window →</span></a><a class="card panel" style="padding:10px 12px" href="drill/"><span class="go">Do the drills →</span></a><a class="card panel" style="padding:10px 12px" href="loom/"><span class="go">Try the loom →</span></a><a class="card panel" style="padding:10px 12px" href="cards/"><span class="go">Learn the patterns →</span></a></div>
       </div>
     </article>
 
@@ -214,80 +214,28 @@ h2.band { font: 600 17px/1.2 var(--display); margin: 0 0 -8px; }
     <a class="card panel" href="window/"><div class="eyebrow">Instrument 1</div><h3>The window</h3><p>Up to 64,000 letters from any public record, or a random one. Six reading frames with switchable stops, a self dot plot, repeat spacing, strand skew and the letters. Read blind, mark what is odd, copy the window as a prompt.</p><span class="go">Open the window →</span></a>
     <a class="card panel" href="drill/"><div class="eyebrow">Instrument 2</div><h3>The drills</h3><p>320 stretches of 240 letters from nine reference genomes with the answer hidden: gene, tRNA, ribosomal RNA, CRISPR array, other RNA or nothing. Then which reading frame. Each answer comes with what gives it away.</p><span class="go">Do the drills →</span></a>
     <a class="card panel" href="loom/"><div class="eyebrow">Instrument 3</div><h3>The loom</h3><p>The same letters as other pictures. Choose how many letters make a packet, where the first one starts, what a packet becomes (a colour, a syllable, a note) and where it lands (rows, a Hilbert curve, a chaos game). Mostly noise. Not always.</p><span class="go">Try the loom →</span></a>
+    <a class="card panel" href="cards/"><div class="eyebrow">Instrument 4</div><h3>The pattern cards</h3><p>Twenty patterns worth knowing by sight, in six kinds of picture: what you see, why the sequence does it, why it matters. Then flashcards that bring each pattern back with a new real example, spaced the way Anki spaces them. Cards you make in the loom join in.</p><span class="go">Learn the patterns →</span></a>
   </section>
 
   <section class="notes">
     <div><h2>What is public and what is not</h2><p>Anthropic released the 270 conjectures, a protein-structure aligner (VIA-align) and the mgdb protein-search connector. <b>Not released:</b> the list of windows read, the prompts, the millions of leads and the benchmark sets. So nobody outside can rerun the campaign; anyone can read the same archives.</p></div>
     <div><h2>Where the letters come from</h2><p>Sequence and annotation come from <b>NCBI Nucleotide</b>, fetched by your browser when you ask for a window. The introduction and the drills use short stretches of public reference genomes stored with the page, so they need no network. Your marks and tallies stay in your browser.</p></div>
-    <div><h2>What this is</h2><p>Three instruments and an introduction, built in a few days after the release. <b>Not affiliated with Anthropic or NCBI.</b> It teaches the ordinary, because you cannot see the odd without it. It does not check your marks for you, and a mark nobody has checked is only a place to look.</p></div>
+    <div><h2>What this is</h2><p>Four instruments and an introduction, built in a few days after the release. <b>Not affiliated with Anthropic or NCBI.</b> It teaches the ordinary, because you cannot see the odd without it. It does not check your marks for you, and a mark nobody has checked is only a place to look.</p></div>
   </section>
 </div>
 
 <script type="module">
 import * as G from './gaze.js';
 import * as L from './loom/loom.js';
+import { mix, INK, CREAM, MID, diverge, rgb, hydro, LETTER } from './loom/paint.js';
+import { drawFrames, hover } from './frames.js';
 
 const $ = id => document.getElementById(id);
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const fmt = n => Math.round(n).toLocaleString('en-US');
 const T = await (await fetch('tour.json')).json();
-const C = { fg: css('--fg'), muted: css('--muted'), line: css('--line'), fwd: css('--fwd'), rev: css('--rev'), bg: css('--bg') };
-
-// The loom's colours, so a picture here looks the same there.
-const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-const BLUE = hex('#338ced'), ORANGE = hex('#e76624'), MID = hex('#8a8f98'), INK = hex('#0b1220'), WHITE = [255, 255, 255], CREAM = hex('#fff1c9');
-const diverge = t => (t < .5 ? mix(BLUE, MID, t * 2) : mix(MID, ORANGE, (t - .5) * 2));
-const shade = (c, y) => (y < .5 ? mix(mix(INK, c, .42), c, y * 2) : mix(c, WHITE, (y - .5) * 1.15));
-const rgb = c => `rgb(${c.map(Math.round).join(',')})`;
-const LETTER = [0, 1, 2, 3].map(v => { const [x, y] = L.cgrCell(v, 1); return shade(diverge(x), y); }); // A, C, G, T
-const hydro = aa => mix(INK, diverge((L.HYDROPATHY[aa] + 4.5) / 9), .78);
-
-function fit(cv, h) {
-  const dpr = window.devicePixelRatio || 1, w = cv.clientWidth;
-  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.height = h + 'px';
-  const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return [ctx, w];
-}
 
 // ---------- six reading frames ----------
-const GUT = 30, ROW = 22;
-function drawFrames(cv, d, stops, genes, out) {
-  const frames = G.sixFrames(d.seq, stops, 300), n = d.seq.length, top = genes ? 50 : 8, H = top + 6 * ROW + 26;
-  const [ctx, W] = fit(cv, H), x = p => GUT + p / n * (W - GUT - 4);
-  ctx.font = `500 11px ${css('--mono')}`; ctx.textBaseline = 'middle';
-  if (genes) for (const g of d.genes) {
-    const y = g.d > 0 ? 6 : 26, x0 = x(g.s), w = Math.max(2, x(g.e) - x0 - 1);
-    ctx.fillStyle = g.d > 0 ? C.fwd : C.rev; ctx.globalAlpha = .28; ctx.fillRect(x0, y, w, 16); ctx.globalAlpha = 1;
-    ctx.fillRect(g.d > 0 ? x0 + w - 2 : x0, y, 2, 16); // the end the gene is read toward
-    if (ctx.measureText(g.n).width < w - 8) { ctx.fillStyle = C.fg; ctx.fillText(g.n, x0 + 4, y + 8.5); }
-  }
-  frames.forEach((f, i) => {
-    const y = top + i * ROW + (i > 2 ? 6 : 0) + ROW / 2;
-    ctx.fillStyle = C.muted; ctx.fillText(f.label, 4, y);
-    ctx.fillStyle = C.line; ctx.fillRect(GUT, y, W - GUT - 4, 1);
-    ctx.fillStyle = C.muted; for (const s of f.stops) ctx.fillRect(Math.round(x(s)), y - 5, 1, 10);
-    ctx.fillStyle = f.strand > 0 ? C.fwd : C.rev; for (const o of f.orfs) ctx.fillRect(x(o.start), y - 5, Math.max(2, x(o.end) - x(o.start)), 10);
-  });
-  ctx.fillStyle = C.muted; ctx.textBaseline = 'alphabetic';
-  ctx.fillText(fmt(d.start), GUT, H - 6); ctx.textAlign = 'right'; ctx.fillText(fmt(d.start + n - 1), W - 4, H - 6); ctx.textAlign = 'left';
-  const longest = Math.max(0, ...frames.flatMap(f => f.orfs.map(o => o.end - o.start)));
-  const bars = frames.reduce((s, f) => s + f.orfs.length, 0);
-  cv._hit = e => {
-    const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, p = Math.floor((px - GUT) / (W - GUT - 4) * n);
-    if (p < 0 || p >= n) return null;
-    if (genes && py < top) { const g = d.genes.find(g => (g.d > 0 ? py < 24 : py >= 24) && p >= g.s && p < g.e); return g ? `annotated gene <b>${g.n}</b> · ${fmt(d.start + g.s)}–${fmt(d.start + g.e - 1)} · ${g.d > 0 ? 'forward' : 'reverse'} strand` : null; }
-    const i = [0, 1, 2, 3, 4, 5].find(i => Math.abs(py - (top + i * ROW + (i > 2 ? 6 : 0) + ROW / 2)) <= ROW / 2);
-    if (i === undefined) return null;
-    const f = frames[i], o = f.orfs.find(o => p >= o.start && p < o.end);
-    return o ? `reading ${f.label} · <b>open for ${fmt(o.end - o.start)} letters</b> (${fmt((o.end - o.start) / 3)} triplets) · ${fmt(d.start + o.start)}–${fmt(d.start + o.end - 1)}` : `reading ${f.label} · ${fmt(f.stops.length)} stops in ${fmt(n)} letters`;
-  };
-  cv._rest = `${d.org} · ${fmt(n)} letters · ${bars} open stretch${bars === 1 ? '' : 'es'} of 300 letters or more, the longest <b>${fmt(longest)}</b>`;
-  out.innerHTML = cv._rest;
-}
-function hover(cv, out) {
-  cv.addEventListener('pointermove', e => { out.innerHTML = cv._hit?.(e) || cv._rest || ''; });
-  cv.addEventListener('pointerleave', () => { out.innerHTML = cv._rest || ''; });
-}
 hover($('frames'), $('frames-out')); hover($('recode'), $('recode-out'));
 const drawLambda = () => drawFrames($('frames'), T.frames, ['TAA', 'TAG', 'TGA'], $('frames-genes').checked, $('frames-out'));
 const drawSyn = () => drawFrames($('recode'), T.recode, $('recode-tga').checked ? ['TAA', 'TAG', 'TGA'] : ['TAA', 'TAG'], $('recode-genes').checked, $('recode-out'));

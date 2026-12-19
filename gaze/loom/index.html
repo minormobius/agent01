@@ -15,6 +15,7 @@
 input[type=text], input[type=number], select { font: 400 13px/1.2 var(--mono); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 7px 8px; max-width: 100%; }
 .bar input[type=text] { width: 15ch; } .bar input[type=number] { width: 13ch; }
 .presets { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 14px; align-items: center; }
+.presets[hidden] { display: none; }
 .presets span { font: 500 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 #status { margin: 0; padding: 10px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; min-height: 40px; }
 #status b { color: var(--fg); font-weight: 500; } #status.err { color: var(--orange); }
@@ -69,6 +70,12 @@ input[type=text], input[type=number], select { font: 400 13px/1.2 var(--mono); c
       <a id="towindow" href="../window/" style="font-size:13px;padding-bottom:8px">Open this stretch in the gazing window</a>
     </form>
     <div class="presets" id="presets"><span>Pictures that are not noise</span></div>
+    <div class="presets" id="cardrow"><span>Pattern cards</span><button type="button" id="mkcard">Make a card of this view</button><a href="../cards/#guide" style="font-size:13px">What the patterns mean: the field guide</a><span id="cardmsg" role="status" style="text-transform:none;letter-spacing:0;font:400 13px/1.3 var(--body)"></span></div>
+    <form class="presets" id="cardform" hidden>
+      <input type="text" id="cardtitle" maxlength="120" placeholder="A question for the front: what repeats here?" style="flex:1 1 260px" aria-label="Question for the front of the card">
+      <input type="text" id="cardnote" maxlength="600" placeholder="What to remember, for the back" style="flex:2 1 320px" aria-label="Note for the back of the card">
+      <button class="primary" type="submit">Save card</button><button type="button" id="cardcancel">Cancel</button>
+    </form>
     <p id="status" role="status" aria-live="polite">Loading…</p>
   </section>
 
@@ -127,6 +134,8 @@ input[type=text], input[type=number], select { font: 400 13px/1.2 var(--mono); c
 <script type="module">
 import * as G from '../gaze.js';
 import * as L from './loom.js';
+import * as P from './paint.js';
+const { mix, INK, CREAM, GAP, diverge, shade, ramp, rgb, gradient } = P;
 
 const E = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/';
 const PRESETS = [
@@ -145,43 +154,12 @@ const S = { acc: '', title: '', start: 1, raw: '', rc: false, k: 1, phase: 0, la
 let D = null;   // derived from S: the strand in use, and per phase its packets and counts
 let V = null;   // the main picture's geometry, for hit-testing
 
-// ---------- colour ----------
-const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-const BLUE = hex('#338ced'), ORANGE = hex('#e76624'), MID = hex('#8a8f98'), INK = hex('#0b1220'), WHITE = [255, 255, 255], CREAM = hex('#fff1c9'), GAP = hex('#2a313c');
-const NAVY = hex('#17294a'), PALE = hex('#e3f0ff');
-const diverge = t => (t < .5 ? mix(BLUE, MID, t * 2) : mix(MID, ORANGE, (t - .5) * 2));
-const shade = (c, y) => (y < .5 ? mix(mix(INK, c, .42), c, y * 2) : mix(c, WHITE, (y - .5) * 1.15));
-const ramp = t => (t < .5 ? mix(NAVY, BLUE, t * 2) : mix(BLUE, PALE, (t - .5) * 2));
-const rgb = c => `rgb(${c.map(Math.round).join(',')})`;
-const gradient = (f, n = 6) => `linear-gradient(90deg,${Array.from({ length: n + 1 }, (_, i) => rgb(f(i / n))).join(',')})`;
-
-function colourOf(v, ph) {
-  const k = S.k;
-  if (S.glyph === 'gc') { let gc = 0, x = v; for (let j = 0; j < k; j++) { const d = x % 4; if (d === 1 || d === 2) gc++; x = Math.floor(x / 4); } return ramp(gc / k); }
-  if (S.glyph === 'recur') return ramp(ph.max > 1 ? Math.log(Math.max(1, ph.counts[v])) / Math.log(ph.max) : 0);
-  if (S.glyph === 'codon' && k === 3) { const aa = G.translate(L.word(v, 3)); return aa === '*' ? CREAM : mix(INK, diverge((L.HYDROPATHY[aa] + 4.5) / 9), .78); }
-  const [x, y] = L.cgrCell(v, k), m = 2 ** k - 1;
-  return shade(diverge(x / m), y / m);
-}
-function table(ph) {
-  const n = 4 ** S.k, t = new Uint8ClampedArray(n * 3);
-  for (let v = 0; v < n; v++) { if (S.glyph === 'recur' && !ph.counts[v]) continue; const c = colourOf(v, ph); t[v * 3] = c[0]; t[v * 3 + 1] = c[1]; t[v * 3 + 2] = c[2]; }
-  return t;
-}
-
 // ---------- state ----------
 function derive() {
   const seq = S.rc ? G.revcomp(S.raw) : S.raw, freq = [0, 0, 0, 0];
   for (let i = 0; i < seq.length; i++) { const c = 'ACGT'.indexOf(seq[i]); if (c >= 0) freq[c]++; }
   const tot = freq.reduce((a, b) => a + b, 0) || 1;
-  const phases = [];
-  for (let p = 0; p < S.k; p++) {
-    const vals = L.packets(seq, S.k, p), counts = L.tally(vals, S.k);
-    let distinct = 0, max = 0;
-    for (let v = 0; v < counts.length; v++) { if (counts[v]) distinct++; if (counts[v] > max) max = counts[v]; }
-    phases.push({ vals, counts, distinct, max, stops: S.k === 3 ? counts[48] + counts[50] + counts[56] : 0 }); // TAA, TAG, TGA
-  }
+  const phases = Array.from({ length: S.k }, (_, p) => P.phaseOf(seq, S.k, p));
   D = { seq, phases, freq: freq.map(f => f / tot) };
   if (S.phase >= S.k) S.phase = 0;
   S.cursor = Math.max(0, Math.min(S.cursor, D.phases[S.phase].vals.length - 1));
@@ -189,36 +167,7 @@ function derive() {
 const cur = () => D.phases[S.phase];
 
 // Paint one phase into a canvas at one pixel per packet. maxRows crops row layouts for the thumbnails.
-function paint(canvas, ph, maxRows = Infinity) {
-  const ctx = canvas.getContext('2d');
-  let cols, rows, lay = null;
-  if (S.layout === 'cgr') {
-    cols = rows = 2 ** S.k; canvas.width = cols; canvas.height = rows;
-    const img = ctx.createImageData(cols, rows), lm = Math.log(1 + ph.max) || 1;
-    for (let v = 0; v < ph.counts.length; v++) {
-      const c = ph.counts[v]; if (!c) continue;
-      const [x, y] = L.cgrCell(v, S.k), o = ((rows - 1 - y) * cols + x) * 4, col = ramp(Math.log(1 + c) / lm);
-      img.data[o] = col[0]; img.data[o + 1] = col[1]; img.data[o + 2] = col[2]; img.data[o + 3] = 255;
-    }
-    ctx.putImageData(img, 0, 0);
-  } else {
-    lay = L.layout(ph.vals.length, S.layout, S.width); cols = lay.cols; rows = Math.min(lay.rows, maxRows);
-    if (lay.order !== undefined) { // a curve rarely fills its square: keep only the part in use
-      let mx = 0, my = 0; for (let i = 0; i < ph.vals.length; i++) { const [x, y] = lay.xy(i); if (x > mx) mx = x; if (y > my) my = y; }
-      cols = mx + 1; rows = my + 1;
-    }
-    canvas.width = cols; canvas.height = rows;
-    const img = ctx.createImageData(cols, rows), t = table(ph), n = ph.vals.length;
-    for (let i = 0; i < n; i++) {
-      const [x, y] = lay.xy(i); if (y >= rows) continue;
-      const v = ph.vals[i], o = (y * cols + x) * 4;
-      if (v < 0) { img.data[o] = GAP[0]; img.data[o + 1] = GAP[1]; img.data[o + 2] = GAP[2]; } else { img.data[o] = t[v * 3]; img.data[o + 1] = t[v * 3 + 1]; img.data[o + 2] = t[v * 3 + 2]; }
-      img.data[o + 3] = 255;
-    }
-    ctx.putImageData(img, 0, 0);
-  }
-  return { cols, rows, lay };
-}
+const paint = (canvas, ph, maxRows) => P.paint(canvas, ph, S, maxRows);
 function size(canvas, cssW, cssH, cols) {
   canvas.style.width = cssW + 'px'; canvas.style.height = cssH + 'px';
   canvas.style.imageRendering = cssW >= cols ? 'pixelated' : 'auto';
@@ -431,6 +380,26 @@ async function load(acc, start, len, set) {
 }
 $('form').onsubmit = e => { e.preventDefault(); load($('acc').value, +$('start').value, +$('len').value); };
 PRESETS.forEach(p => { const b = document.createElement('button'); b.type = 'button'; b.textContent = p.label; b.onclick = () => load(p.acc, p.start, p.len, p.set); $('presets').append(b); });
+
+// ---------- a card of this view, for the pattern cards' reviews ----------
+// The picture's settings and its letters (up to 20,000; a chaos game keeps its word counts
+// instead) are kept in this browser; the cards page draws them with the same painter and schedules the card.
+const MINE = 'gaze.cards.mine.v0';
+$('mkcard').onclick = () => { if (!D) return; $('cardform').hidden = false; $('cardmsg').textContent = ''; $('cardtitle').focus(); };
+$('cardcancel').onclick = () => { $('cardform').hidden = true; };
+$('cardform').onsubmit = e => {
+  e.preventDefault(); if (!D) return;
+  let list = []; try { list = JSON.parse(localStorage.getItem(MINE)) || []; } catch { /* start a new list */ }
+  if (!Array.isArray(list)) list = [];
+  const card = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), made: new Date().toISOString().slice(0, 10), title: $('cardtitle').value.trim(), note: $('cardnote').value.trim(),
+    acc: S.acc, org: S.title.replace(/,.*$/, ''), start: S.start, len: S.raw.length, rc: S.rc ? 1 : 0, view: { k: S.k, phase: S.phase, layout: S.layout, width: S.width, glyph: S.glyph } };
+  if (S.layout === 'cgr' && S.k <= 6) card.counts = [...cur().counts]; // a chaos game is its word counts, whatever the length
+  else if (S.raw.length <= 20000) card.seq = D.seq;
+  const put = () => { try { localStorage.setItem(MINE, JSON.stringify([...list, card])); return true; } catch { return false; } };
+  let ok = put(); if (!ok && (card.seq || card.counts)) { delete card.seq; delete card.counts; ok = put(); }
+  $('cardmsg').innerHTML = ok ? `Saved${card.seq || card.counts ? '' : ' without its picture (over 20,000 letters, or the browser is out of room)'}. You have ${list.length + 1} card${list.length ? 's' : ''} of your own. <a href="../cards/#mine">See them in the pattern cards</a>` : 'This browser would not store the card.';
+  if (ok) { $('cardform').hidden = true; $('cardtitle').value = ''; $('cardnote').value = ''; }
+};
 
 const h = new URLSearchParams(location.hash.slice(1));
 if (h.get('acc')) {

@@ -8,3 +8,4 @@ package.json
 package-lock.json
 build-items.mjs
 build-tour.mjs
+build-deck.mjs

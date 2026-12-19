@@ -3029,6 +3029,15 @@
    "parent": "gaze"
   },
   {
+   "id": "gaze cards",
+   "name": "gaze cards",
+   "url": "https://gaze.mino.mobi/cards/",
+   "cat": "data",
+   "commits": 1,
+   "age": "hot",
+   "parent": "gaze"
+  },
+  {
    "id": "core",
    "name": "core",
    "url": "https://ns.mino.mobi/core/",
