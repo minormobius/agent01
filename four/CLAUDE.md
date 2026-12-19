@@ -1276,6 +1276,24 @@ for games, and this is a modelling programme with publications to come. The game
   too gently concentrated to drive convection, so the centre burns unstirred and empties sooner (whole life 0.777 → 0.660
   Gyr). (3) counted the energy a proton and missed the core. **evolve4-33l**: the last Ledoux star, the two unfinished
   he3fL runs, Schwarzschild leg e (18).
+  **The regeneration on the he3f Ledoux tracks (2026-12-19, after the decomposition).** Staged in scratch (`regen/HE`: the he3f
+  4D files + ours' tv3; s 1.5152 2.0 M_Ch still burning, from its checkpoint): ages4, ash4, metals4, figures, build.mjs,
+  genpages, starcut aged (`stage-starcut`-style folder). Ledger stage `he3rerun` carries the moves (ages4Half 9.6–147 →
+  9.7–153 Gyr, ash4Heavy 7–27% → 7–39%: the G 10⁻¹⁷ s 1.5152 analogue now runs past its switch-off to Xc 0.035,
+  metalsBand1 1.8–5.8 → 1.8–6.0), the runs, and the rule (4) report with the decomposition; the audit and band stages'
+  entries became `then`. **Section 3's text was stale against the 2026-12-16 zero-age rerun** (the build had stopped at
+  a4lateXc before it, so the fill never reached it): it still had helium-3 stranding, Brink's grid, and the 31-point
+  table. Rewritten from tokens: 12 analogues past helium (every s ≤ 1.55; s 1.6–1.65 from G 10⁻¹⁷ down), 20 helium, none
+  helium-3 (build.mjs gates each band contiguous and no helium-3); the grid model's comparison is the last one, on the
+  network before the capture, kept in **`data/massmodels.json`** (12 pairs, ≤ 7.8%, no outcome differs; extracted from
+  lifetimes.json at bcc4b99d1~1), since the grid can't be rebaked; the eps4 grid read from eps4.json (121 × 11, 60 a
+  decade); reproduce steps updated. Figure 2 drops the grid note and shows only outcomes that occur. **Section 4:** the
+  ages are he3f; the edge comparison (bracket4, its table, `bProd*`) stays on f02 / f02s, said so, until he3fs is in;
+  figure 3 draws a Schwarzschild diamond only where bracket4's Ledoux half equals ages4's to 0.1% (the same track), so
+  none at present; a paragraph says what the capture moved and why (the stirred core). Status page and the paper's notice
+  updated. The two formerly held stars sit on their ladders' trends (s 1.55: log slope 4.1–4.4 across 1.6–4.0 M_Ch;
+  s 1.5152: 4.5–4.6). Still to do when evolve4-33l lands: refresh with s 1.5152 2.0's end; when he3fs completes,
+  bracket4 from he3f / he3fs, then freeze and Astra.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,

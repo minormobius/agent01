@@ -449,8 +449,7 @@
      "claim": "what the first stars' metals do to the next generation's opacity",
      "before": "open past element 23 (the rock row: ×1.5 at the centre, up to ×8.6 outside, at Z 0.01)",
      "after": "the band raises it at every depth",
-     "check": "metalsBand1",
-     "now": "1.8–5.8"
+     "then": "1.8–5.8"
     },
     {
      "claim": "the second-generation Sun analogue near our strength",
@@ -624,16 +623,14 @@
      "claim": "the 4D Sun analogue's life",
      "before": "9.1–148 Gyr (helium-3 counted as helium-4 in the gas)",
      "after": "the range below; the helium-3 stars live 10–29% longer to exhaustion, the stars near our strength 1–7%",
-     "check": "ages4Half",
-     "now": "9.6–147",
-     "unit": "Gyr"
+     "unit": "Gyr",
+     "then": "9.6–147"
     },
     {
      "claim": "elements past helium in an aged analogue at s ≤ 1.55, as a share of its mass",
      "before": "7–28%",
      "after": "from the audited tracks; the s 1.5152 and s 1.55 analogues stop where the earlier tracks did (lower bounds)",
-     "check": "ash4Heavy",
-     "now": "7–27%"
+     "then": "7–27%"
     },
     {
      "claim": "how many stars' lives the boundary criterion moves by more than 2%",
@@ -780,12 +777,39 @@
     "lifetimes-he3-2 (runner, 2026-12-15, at 2ec8484a5): the same 96 sequences on the A9-corrected law and integrator, all 96 exit 0, none cut; two ladders (G 10⁻¹⁴, s 1.6 and 1.65) stalled walking down and were rerun in the sandbox on 2026-12-16 after the solver change disclosed in he3rule1, bit-identical on the stars they share with the runner’s",
     "eps4check at the new centres (sandbox, 2026-12-16): the table within 0.89% of the direct burn at every strength’s G 10⁻¹⁷ analogue",
     "evolve4-32, -32b, -32c (runner, 2026-12-16, tag he3): the 64 aged Ledoux tracks; superseded after two legs. Helium-3 now lives 27–391 yr in a core (its capture), but the structure’s energy law put only species living under a year in steady state and held helium-3, which each step’s burn brings to equilibrium: the law and the burn disagreed by up to ×1.7, 23 stars never settled (a growing two-step flip-flop of the core’s temperature), 8 stopped on the energy books and 3 found no solution. Fixed in the code, not in any choice: shell4.js fastYr, evolve.mjs fast= (the cut 10⁴ yr; the zero-age star at the 1-yr cut, the settling widening it with its step). In the sandbox the four kinds of failure run on with the books within 0.1%, and a star that had run (G 10⁻¹⁷ s 1.6 2 M_Ch) is unchanged within 0.14% in age at fixed central hydrogen. The 14 tracks that ended on he3 are kept as the comparison",
-    "evolve4-33 (runner, queued 2026-12-16, tag he3f): the same 64 Ledoux tracks from zero age, fast=1e4"
+    "evolve4-33 (runner, queued 2026-12-16, tag he3f): the same 64 Ledoux tracks from zero age, fast=1e4; legs a–l to 2026-12-19. Five stars would not start at zero age (the energy law's steady-state cut is per shell, so fresh gas's ε jumps where a species crosses it: ×2.8 at 27.2 MK as ceryllium-8 enters, ×2.2 at 32.6 MK with 5-10); a numerical device, worked round in code, not in any choice: s 1.55 1.6/2/2.5 M_Ch walked up in mass from 1.25 (walkfrom=), s 1.55 4.0 solved at a 0.3-yr zero-age cut with the settling widened from there (zfast=), s 1.5152 2.0 walked from 1.6 with that settling at 1 yr; each matches its f02 track at fixed central hydrogen to ≤ 0.05% in L and Tc",
+    "evolve4-34 (runner, from 2026-12-18, tag he3fs): the Schwarzschild column, the same 64 commands without ledoux=0.02",
+    "decomposition (runner, 2026-12-19, tag he3fL, burn=legacy): G 10⁻¹⁷ s 1.7 2.0, s 1.6 1.25, s 1.65 1.25 M_Ch on the old shell burn, to split rule (4)'s moves into the capture's part (f02 → he3fL) and the integrator's (he3fL → he3f)"
    ],
    "rule": "Fixed 2026-12-14, before any result. (1) Nothing is re-chosen: the Sun analogue stays the star whose zero-age core halves its hydrogen in our zero-age Sun's 11.1 Gyr, at each G and s; G 10⁻¹⁷ stays the chosen gravity; the G 10⁻¹⁷ ladders keep their masses in M_Ch; Ledoux ΔX 0.02 stays the main column with Schwarzschild beside it; stops and checkpoints that no longer re-solve are lower bounds, as in the F02 rerun. (2) Every moved number replaces its predecessor, which is kept as then; no result is dropped for being unwelcome. (3) Expected, from the sandbox energy law of 2026-12-13 and the physics (helium-3 now ending as helium-4, about four times the energy a proton where it stranded): ε̄ ×3–5 below 10 MK and ×1–2 at 10–30 MK; a star of a given mass needs less hydrogen for its light where helium-3 stranded (s ≥ 1.7, part of 1.65), so there the analogues move to heavier stars and the lives at fixed mass lengthen; at s ≤ 1.6 analogue masses and aged half-lives move by 10% or less. (4) Reported to the PI before the regeneration goes on: any s ≤ 1.6 analogue or aged half-life moving by more than 10%, any centre changing its outcome (past helium or helium), a new kind of stop, or any move against the directions in (3)",
    "observed": [
     "eps4, against the network before the capture at fixed T, ρ: ε̄ ×1.4–5.1 below 10 MK and ×1.0–2.0 at 10–30 MK at s ≤ 1.6 (×2–4 below 10 MK, up to ×3.4 at 10–30 MK from s 1.65), t½ ×0.4–1.0; ρ_ref unchanged. As expected (3), except one corner not foreseen: at s 1.5152 above ~46 MK and high density ε̄ rises up to ×93 (100 MK, 10¹⁸ kg/m⁴; s 1.55 up to ×4.6). Its cause is the electron capture on nucleus 5-9 alone (removing that one reaction restores the old law exactly): where burning takes years, 5-9’s β⁺ decay was the climb’s waiting point and the capture, 160× faster, opens it. The capture carries ⁷Be’s in-core rate with no density scaling, so the size of this corner follows that convention. Stars there: only the zero-age 2–5 M_Ch stars at G 10⁻¹¹ (cores 46–70 MK) and 4–5 M_Ch at 10⁻¹⁴ at s ≤ 1.55; no Sun analogue (12–23 MK) and no aged ladder star. Not a trigger under (4).",
-    "lifetimes-he3-2 against lifetimes-1 and gravity-1 (both changes together: the capture, and the A9 integrator, which shortened 4D half-lives 1.4–4% at s ≤ 1.65 and 13–21% above, and ours’ from 11.13 to 10.42 Gyr). Sun analogues: s ≤ 1.6 −6.5% to +2.3% in mass (4.6-Gyr cores −9.6% to +2.0%), s 1.65 −2.2% to +9.8%, s ≥ 1.7 +4.7% to +23.6%, heavier as expected (3); cores at s 1.5152–1.65 0.1–1.4 MK cooler. Every helium-3 centre (s 1.8–1.85) now ends as helium, as expected; analogues found where there were none (G 10⁻¹¹ s 1.7 and 1.75, G 10⁻¹⁴ s 1.7). Triggers under (4): four centres changed outcome, all past helium → helium, at the strong-gravity edge of s 1.6–1.65: the analogues at G 10⁻¹⁴ s 1.6 (10.3 → 9.7 MK), G 10⁻¹⁵ s 1.6 (11.1 → 10.5) and G 10⁻¹⁵ s 1.65 (7.9 → 7.6), and the 4.6-Gyr core at G 10⁻¹⁴ s 1.65 (8.5 → 8.0); past helium now ends at G 10⁻¹⁶ there. Reported to the PI on 2026-12-16, who accepted them. No s ≤ 1.6 analogue moved by more than 10%; no new kind of stop. At G 10⁻¹⁷ no outcome changed, but the share of the analogue core burnt past helium fell from 97% to 81% at s 1.6 and from 96% to 77% at s 1.65 (s ≤ 1.55: 99.9% before and after)"
+    "lifetimes-he3-2 against lifetimes-1 and gravity-1 (both changes together: the capture, and the A9 integrator, which shortened 4D half-lives 1.4–4% at s ≤ 1.65 and 13–21% above, and ours’ from 11.13 to 10.42 Gyr). Sun analogues: s ≤ 1.6 −6.5% to +2.3% in mass (4.6-Gyr cores −9.6% to +2.0%), s 1.65 −2.2% to +9.8%, s ≥ 1.7 +4.7% to +23.6%, heavier as expected (3); cores at s 1.5152–1.65 0.1–1.4 MK cooler. Every helium-3 centre (s 1.8–1.85) now ends as helium, as expected; analogues found where there were none (G 10⁻¹¹ s 1.7 and 1.75, G 10⁻¹⁴ s 1.7). Triggers under (4): four centres changed outcome, all past helium → helium, at the strong-gravity edge of s 1.6–1.65: the analogues at G 10⁻¹⁴ s 1.6 (10.3 → 9.7 MK), G 10⁻¹⁵ s 1.6 (11.1 → 10.5) and G 10⁻¹⁵ s 1.65 (7.9 → 7.6), and the 4.6-Gyr core at G 10⁻¹⁴ s 1.65 (8.5 → 8.0); past helium now ends at G 10⁻¹⁶ there. Reported to the PI on 2026-12-16, who accepted them. No s ≤ 1.6 analogue moved by more than 10%; no new kind of stop. At G 10⁻¹⁷ no outcome changed, but the share of the analogue core burnt past helium fell from 97% to 81% at s 1.6 and from 96% to 77% at s 1.65 (s ≤ 1.55: 99.9% before and after)",
+    "evolve4-33 against the f02 tracks: rule (4) triggered and reported to the PI on 2026-12-19 before the regeneration (PI: hold for the decomposition, then proceed). Past 10% at s ≤ 1.6: the analogues G 10⁻¹⁷ s 1.6 (half 17.7 → 13.6 Gyr, mass −0.5%) and G 10⁻²⁰ s 1.55 (−12%), the G 10⁻¹⁷ ladder at s 1.6 1.25 / 1.6 M_Ch (−25 / −13%); against (3)'s direction: s 1.7 shortens at fixed mass (half −18 to −29% at 1.6–2.5 M_Ch); s 1.8 lengthens as expected (+20 to +140%); s ≤ 1.55 within 3%. The decomposition at fixed central hydrogen: the integrator's own part ≤ 0.3% (s 1.7 2.0 −0.2%, s 1.6 1.25 −0.05%), the capture's −24 to −40%. In s 1.65 1.25 the two burns also part by −13 to −18% through the Ledoux gate (the mixed core 0.044 against 0.072 of the mass, the Schwarzschild core alike), a knife-edge of the ΔX 0.02 stand-in that the Schwarzschild column brackets. Why the capture shortens s 1.7, which (3) did not foresee: the stirred core goes (2.0 M_Ch: 0.100 → 0.000 of the mass at Xc 0.7, Tc 15.3 → 13.3 MK, pp share 0.99 → 1.00); helium-3 completing to helium-4 makes the light on the plain chain at a cooler, less concentrated centre, which then burns unstirred and empties sooner; (3) counted the energy a proton and missed the core"
+   ],
+   "moved": [
+    {
+     "claim": "the 4D Sun analogue's life",
+     "before": "9.6–147 Gyr (the f02 tracks, the network before helium-3's capture)",
+     "after": "on the corrected network, 32 analogues (three new: G 10⁻¹¹ s 1.7, 1.75, G 10⁻¹⁴ s 1.7)",
+     "check": "ages4Half",
+     "now": "9.7–153",
+     "unit": "Gyr"
+    },
+    {
+     "claim": "elements past helium in an aged analogue at s ≤ 1.55, as a share of its mass",
+     "before": "7–27%",
+     "after": "the G 10⁻¹⁷ s 1.5152 analogue now runs past its core switch-off to Xc 0.035 (it stopped at 0.371) and holds 39%: a run that went further, not new physics; the rest move by a few points",
+     "check": "ash4Heavy",
+     "now": "7–39%"
+    },
+    {
+     "claim": "what the first stars' metals do to the next generation's opacity",
+     "before": "1.8–5.8 (at Z 0.01, on the f02 analogues)",
+     "after": "on the corrected analogues",
+     "check": "metalsBand1",
+     "now": "1.8–6.0"
+    }
    ]
   },
   {

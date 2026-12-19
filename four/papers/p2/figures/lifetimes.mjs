@@ -24,7 +24,7 @@ let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-fa
   for (let e = y0; e <= y1; e += 2) s += `<text x="${L - 6}" y="${Y(10 ** e) + 4}" text-anchor="end">10${e < 0 ? "⁻" : ""}${"⁰¹²³⁴⁵⁶⁷⁸⁹"[Math.abs(e)]}</text>`;
   s += `<text x="${(L + R) / 2}" y="${B + 34}" text-anchor="middle">the star's mass (Chandrasekhar masses)</text><text x="16" y="${(T + B) / 2}" text-anchor="middle" transform="rotate(-90 16 ${(T + B) / 2})">core half-life (Gyr)</text>`;
   S.forEach((sv, i) => { const lx = L + 8 + (i % 4) * 100, ly = B + 52 + Math.floor(i / 4) * 14; s += `<line x1="${lx}" x2="${lx + 16}" y1="${ly - 4}" y2="${ly - 4}" stroke="${SC[i]}" stroke-width="2"/><text x="${lx + 20}" y="${ly}" font-size="10">s ${sv}</text>`; });
-  s += `<text x="${R}" y="${B + 80}" text-anchor="end" font-size="10" fill="#555">dashed: Brink's grid masses, where they differ</text>`; }
+  if (D.runs.some((q) => q.mass === "grid")) s += `<text x="${R}" y="${B + 80}" text-anchor="end" font-size="10" fill="#555">dashed: Brink's grid masses, where they differ</text>`; }
 // (b) G × s: our Sun's analogue
 // panel b's rows: only the gravities where some strength has an analogue in the masses computed (10⁻²³ has none)
 const GSB = GS.filter((g) => D.runs.some((q) => q.G === g && q.sun));
@@ -40,7 +40,7 @@ const GSB = GS.filter((g) => D.runs.some((q) => q.G === g && q.sun));
       else s += `<circle cx="${cx}" cy="${cy}" r="8" fill="${COL[ka]}" stroke="#333" stroke-width="0.6"><title>${tip}</title></circle><text x="${cx}" y="${cy - 12}" text-anchor="middle" font-size="9">${ta}</text>`; }); });
   S.forEach((sv, i) => (s += `<text x="${X(i)}" y="${B + 4}" text-anchor="end" font-size="10" transform="rotate(-45 ${X(i)} ${B + 4})">${sv}</text>`));
   s += `<text x="${(L + R) / 2}" y="${B + 44}" text-anchor="middle">strength s</text><text x="${L - 44}" y="${(T + B) / 2}" text-anchor="middle" transform="rotate(-90 ${L - 44} ${(T + B) / 2})">G (× ours)</text>`;
-  let ly = T + 6; for (const [k, c] of Object.entries(COL).slice(0, 3)) { s += `<circle cx="${R + 18}" cy="${ly}" r="6" fill="${c}" stroke="#333" stroke-width="0.6"/><text x="${R + 28}" y="${ly + 4}" font-size="10">${k}</text>`; ly += 18; }
+  let ly = T + 6; for (const [k, c] of Object.entries(COL).slice(0, 3).filter(([k]) => D.runs.some((q) => q.sun?.burn?.kind === k))) { s += `<circle cx="${R + 18}" cy="${ly}" r="6" fill="${c}" stroke="#333" stroke-width="0.6"/><text x="${R + 28}" y="${ly + 4}" font-size="10">${k}</text>`; ly += 18; }
   s += `<circle cx="${R + 18}" cy="${ly}" r="6" fill="none" stroke="#999" stroke-dasharray="2 2"/><text x="${R + 28}" y="${ly + 4}" font-size="10">outside the</text><text x="${R + 28}" y="${ly + 16}" font-size="10">masses computed</text>`; ly += 30;
   s += `<text x="${R + 12}" y="${ly + 4}" font-size="9" fill="#555">numbers: MK</text>`; }
 s += `</svg>`; writeFileSync(new URL("./lifetimes.svg", import.meta.url), s); console.log("wrote lifetimes.svg");

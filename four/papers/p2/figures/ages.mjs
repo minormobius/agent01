@@ -12,7 +12,9 @@ const A = JSON.parse(readFileSync(new URL("../data/ages4.json", import.meta.url)
 // diamond says what the edge does, not what a code change between the columns did (since 2026-12-08 both are on the
 // audited gas: Ledoux f02, Schwarzschild f02s)
 const brOf = (x) => BR.stars.find((y) => y.G === x.G && y.s === x.s && Math.abs(y.m / x.m - 1) < 0.01);
-const swHalf = (x) => { const b = brOf(x), l = b?.ledoux?.half, w = b?.schwarzschild?.half; return l && w && Math.abs(w / l - 1) > 0.02 ? w : null; };
+// and only where bracket4's Ledoux side is this star's own track (its half-life equal to ages4's to 0.1%): a bracket built on
+// another network's tracks (helium-3's capture, 2026-12-19: the Schwarzschild column still running) draws no diamond
+const swHalf = (x) => { const b = brOf(x), l = b?.ledoux?.half, w = b?.schwarzschild?.half; return l && w && x.half && Math.abs(l / x.half - 1) < 1e-3 && Math.abs(w / l - 1) > 0.02 ? w : null; };
 // the analogues: the star at each (G, s) whose mass is gravity.json's Sun analogue (the G 1e-17 mass ladders are not)
 const SUNS = JSON.parse(readFileSync(new URL("../data/gravity.json", import.meta.url), "utf8")).runs.filter((r) => r.sun);
 const analog = (x) => SUNS.some((r) => r.G === x.G && r.s === x.s && Math.abs(x.m / r.sun.m - 1) < 0.01);

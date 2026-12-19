@@ -13,8 +13,7 @@ chooses it in effect.
 
 ## 3.1 Results
 
-**Long-lived stars are generic.** {{nSeq}} main sequences were run ({{nSeqL}} in the adopted mass model and
-{{nSeqG}} in Brink's grid where the two once differed, $s \le 1.6$). {{nOK}} of them gave {{nStars}} stars from
+**Long-lived stars are generic.** {{nSeq}} main sequences were run, in the adopted mass model. {{nOK}} of them gave {{nStars}} stars from
 {{mLo}} to {{mHi}} Chandrasekhar masses, each with the time its core, held at its central temperature and density, takes to burn half
 its hydrogen (figure 2a). Lighter stars burn slower, as ours do, by {{decLo}}–{{decHi}} decades across the range at each gravity. The slowest
 take up to {{longHi}} Gyr. At $G$ = {{GHi}} × ours the heaviest burn half their core in {{shortYr11}} years. At $G$
@@ -43,22 +42,25 @@ the window. At $G$ = {{GLo}} it lies above them. The solver found no first star 
 temperature and density):
 
 - {{nBPast}} climb **past helium**, to elements {{ZPastLo}}–{{ZPastHi}}, at {{TBPast}} MK: every analogue at
-  $s \le 1.6$ but one, and $s$ up to {{sPastMax}} where gravity is weak. At our world's strength, $s$ = {{ourS}}, the
-  centre runs at {{s15T}} MK at $G$ = {{s15G}}; at 10^−17^ it ends as {{s15top17}}.
-- {{nBHe}} make **helium**, at {{TBHe}} MK.
-- {{nBHe3}} strand as **helium-3**, at {{TBHe3}} MK: the strongest nuclear forces, where the analogue's centre is too
-  cool for helium-3 to burn itself. That gives way to helium as gravity weakens: at $s = 1.85$ the analogue makes helium
-  from $G$ = {{he3GoneAt}}. These centres were run through the network before helium-3's capture was added (section 2):
-  on the present network helium-3 swallows an electron and ends as helium-4, so these analogues make helium, and every
-  star of sections 3–4 at $s \ge 1.65$ that held helium-3 is yet to be rerun with it.
+  $s \le$ {{sPastAll}}, and at $s$ up to {{sPastMax}} from $G$ = {{pastFromG}} down, where gravity is weaker. At our world's
+  strength, $s$ = {{ourS}}, the centre runs at {{s15T}} MK at $G$ = {{s15G}}; at 10^−17^ it ends as {{s15top17}}.
+- {{nBHe}} make **helium**, at {{TBHe}} MK: every analogue from $s$ = {{sHeAll}} up, and $s$ {{sPastAllNext}}–{{sPastMax}}
+  where gravity is strong.
 
-The two mass models give the same outcome at all {{nPairs}} points where both found an analogue, and its mass
-differs by at most {{dmMax}}, as section 2's bound on the ceryllium cycle predicts.
+None strands as helium-3. On the present network helium-3 swallows an electron and ends as helium-4 (section 2), so the
+centres that stopped at helium-3 before the capture was added now make helium, and centres just past the helium line
+keep less of their core past helium: at $G$ = 10^−17^ the analogues at $s$ = 1.6 and 1.65 end {{past16pc}}% and
+{{past165pc}}% past helium.
+
+On the network before helium-3's capture, the book's two mass models (the adopted one and Brink's grid, run where they
+once differed, $s \le 1.6$) gave the same outcome at all {{nPairs}} points where both found an analogue, its mass
+differing by at most {{dmMax}}, as section 2's bound on the ceryllium cycle predicts. The grid model cannot be rebuilt
+(section 2), so the sequences on the present network are the adopted model's alone.
 
 **Real cores are less dense than the convention's.** The network's reference density is {{rhoRefLo}}–{{rhoRefHi}}
 kg/m⁴ over 10–50 MK. The analogues' centres lie at {{rhocLo}}–{{rhocHi}}, near it at the strongest gravity and
 thinning as gravity weakens. A thinner core must be hotter to burn at the same pace, so weak gravity pushes figure 1's
-pattern towards burning further: helium-3 stranding retreats and the climb past helium reaches higher strengths.
+pattern towards burning further: the climb past helium reaches higher strengths.
 
 **Burning steep enough for convective cores, without a CNO cycle.** In our Sun, the pp chains' rate rises with
 temperature about as $T^{ {{nuPP3}} }$ and the CNO cycle's as $T^{ {{nuCNO3}} }$ (computed from our measured rates the same way as
@@ -75,10 +77,10 @@ is not resolved.
 
 ![**Figure 2. Four-dimensional stars that live.** (a) The time a star's core, held at its zero-age central temperature
 and density, takes to burn half its hydrogen, against the star's mass in Chandrasekhar masses, at $G$ = 10^−17^ × ours,
-one line per strength $s$ (solid: the adopted mass model; dashed: Brink's grid, $s \le 1.6$). Dashed grey: {{oTh}} Gyr,
+one line per strength $s$. Dashed grey: {{oTh}} Gyr,
 our zero-age Sun's core computed the same way; dotted: 4.6 Gyr. (b) For each $G$ and $s$, the star whose core takes
 {{oTh}} Gyr, coloured by what its centre burns its hydrogen to (number: its central temperature, MK); open circles:
-the analogue lies outside the masses computed. Every point is the same in both mass models.](../figures/lifetimes.svg)
+the analogue lies outside the masses computed.](../figures/lifetimes.svg)
 
 ## 3.2 Methods
 
@@ -92,8 +94,8 @@ overlap and four dimensions' weak factor as the network carries them. The networ
 $k_{pp}(T) = n\langle\sigma v\rangle$ at its reference density, so
 $\rho_\mathrm{ref}(T) = m_u k_{pp,\mathrm{net}}(T)/\langle\sigma v\rangle(T)$, and running the network at
 $\rho/\rho_\mathrm{ref}(T)$ is burning at density $\rho$. Every four-dimensional two-body rate shares the
-$1/(\mu^2 (kT)^2)$ form, so one $\rho_\mathrm{ref}(T)$ serves them all. On a grid of 31 temperatures (1–100 MK) by 11
-densities ($10^{13}$–$10^{18}$ kg/m⁴), a fresh primordial core (hydrogen 0.75, helium-4 0.25 by mass) burns at fixed
+$1/(\mu^2 (kT)^2)$ form, so one $\rho_\mathrm{ref}(T)$ serves them all. On a grid of {{epsNT}} temperatures ({{epsTLo}}–{{epsTHi}} MK, {{epsPerDec}} a decade) by {{epsNR}}
+densities ({{epsRLo}}–{{epsRHi}} kg/m⁴), a fresh primordial core (hydrogen 0.75, helium-4 0.25 by mass) burns at fixed
 $T$ and $\rho$ until half its hydrogen is gone. That gives the half-life $t_{1/2}$ and the mean energy rate over it,
 $\bar\varepsilon$: the loss of atomic rest mass over $t_{1/2}$, with the catalysts built up as they are in a real
 core. The neutrinos' share is not taken off; in our pp chains it is about 2%. The weak coupling is the electron-matched
@@ -173,11 +175,9 @@ exponent of $\varepsilon \propto T^\nu$.
 
 ### 3.2.8 Reproducing it
 
-`node four/fusion/tools/eps4.mjs` (with `ALT=<a copy of four/ baked under MASS=grid>`) writes the energy law
-`fusion/eps4.json`, about 15 minutes per mass model.
-`node four/atom/tools/mainseq.mjs net <G> <s> [ladder|grid] 1` builds one sequence, 5–25 minutes each. The
-{{nSeq}} sequences ran as the runner's `lifetimes-1`; the {{nSeqG}} at $s \le 1.6$ in the adopted model were rerun
-after section 2's bound changed the network.
-`node four/fusion/tools/lifetimes4.mjs <their directory>` (with `ALT=` and `OURS=<mainseq.mjs ours's output>`)
-writes `data/lifetimes.json`, `node four/papers/p2/figures/lifetimes.mjs` draws figure 2, and
-`node four/papers/p2/build.mjs` fills this text.
+`node four/fusion/tools/eps4.mjs` writes the energy law `fusion/eps4.json`, about 90 minutes a strength (run strengths in
+parallel with `ONLY=<s,…> PART=<file>` and join with `MERGE=<files>`). `node four/atom/tools/mainseq.mjs net <G> <s> ladder 1`
+builds one sequence, 5–25 minutes each; the {{nSeq}} ran as the runner's `lifetimes-he3-2`.
+`node four/fusion/tools/lifetimes4.mjs <their directory>` (with `OURS=<mainseq.mjs ours's output>`) writes
+`data/lifetimes.json`, `node four/papers/p2/figures/lifetimes.mjs` draws figure 2, and `node four/papers/p2/build.mjs`
+fills this text. The two mass models' last comparison is kept in `data/massmodels.json`.

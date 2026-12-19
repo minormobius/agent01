@@ -10,7 +10,7 @@ four.mino.mobi
 :::
 
 ::: p-notice
-**Under revision after audit (2026-12-03).** An independent audit found that the electron pressure behind the stars' ending failed silently near the Chandrasekhar mass; corrected, no hydrostatic core below the limit ignites its ash. Everything from the explosions on (their yields, section 5's galaxy and the second generation's mix) is conditional on an ending not yet modelled. The four-dimensional gas's composition is corrected too, and every star rerun on it (section 4's ages, and Schwarzschild's column beside them for the edge comparison). The audit's findings and what has been done about each are on [the audit sheet](audit.html#audit-2026-12-03).
+**Under revision after audit (2026-12-03).** An independent audit found that the electron pressure behind the stars' ending failed silently near the Chandrasekhar mass; corrected, no hydrostatic core below the limit ignites its ash. Everything from the explosions on (their yields, section 5's galaxy and the second generation's mix) is conditional on an ending not yet modelled. The four-dimensional gas's composition is corrected too, and every star rerun on it. Since then helium-3's capture has been added to the network (section 2): sections 3 and 4's ages are rerun with it; section 4's comparison of the two core edges and section 5 are not yet. The audit's findings and what has been done about each are on [the audit sheet](audit.html#audit-2026-12-03).
 :::
 
 ## Abstract {.unnumbered}
@@ -24,7 +24,7 @@ only if it is about as strong as ours at the electron's energies. Gravity is pin
 strength is chosen in effect at 10^−17^ of ours, where every element result is computed. Light nuclei are solved from
 the force: two helium-4s bind, so helium burns with no Hoyle state, and at every strength computed the one route to a
 cycle like our CNO cycle, through ceryllium-8, is closed in the adopted nuclear model. Aged shell by shell, stars like our Sun near our strength burn half their central hydrogen in
-9.6–147 Gyr and turn 7–27% of themselves into heavier elements while doing it. **What follows is
+9.7–153 Gyr and turn 7–39% of themselves into heavier elements while doing it. **What follows is
 conditional (audit of 2026-12-03):** we had assumed that a core grown to the Chandrasekhar mass ignites its ash there,
 but with the electron pressure corrected no hydrostatic four-dimensional core below the limit reaches its ash's
 ignition temperature, so how these stars end is open. *If* such a core explodes and burns to nuclear equilibrium, that
@@ -346,72 +346,74 @@ chooses it in effect.
 
 ### 3.1 Results
 
-**Long-lived stars are generic.** 55 main sequences were run (40 in the adopted mass model and
-15 in Brink's grid where the two once differed, $s \le 1.6$). 53 of them gave 553 stars from
+**Long-lived stars are generic.** 40 main sequences were run, in the adopted mass model. 40 of them gave 608 stars from
 0.13 to 5 Chandrasekhar masses, each with the time its core, held at its central temperature and density, takes to burn half
-its hydrogen (figure 2a). Lighter stars burn slower, as ours do, by 6–11 decades across the range at each gravity. The slowest
-take up to 1 × 10^5^ Gyr. At $G$ = 10^−11^ × ours the heaviest burn half their core in 268 years. At $G$
-= 10^−23^ every star computed takes at least 13 Gyr.
+its hydrogen (figure 2a). Lighter stars burn slower, as ours do, by 7–11 decades across the range at each gravity. The slowest
+take up to 5 × 10^5^ Gyr. At $G$ = 10^−11^ × ours the heaviest burn half their core in 215 years. At $G$
+= 10^−23^ every star computed takes at least 11 Gyr.
 
 **A Sun analogue at almost every point.** Our Sun's own centre, built by the same solver at zero age (13.5 MK,
-74 g/cm³) and burnt by our measured rates at fixed temperature and density, takes 11.1 Gyr to burn half its
+74 g/cm³) and burnt by our measured rates at fixed temperature and density, takes 10.4 Gyr to burn half its
 hydrogen. The real centre took about 4.6, because a core heats and compresses as it burns (section 3.2.3). So a
-four-dimensional star whose zero-age core takes 11.1 Gyr is our Sun's analogue, if four-dimensional cores evolve as
-ours do. 29 sequences have one inside the masses computed. Its mass, in Chandrasekhar masses at that gravity,
+four-dimensional star whose zero-age core takes 10.4 Gyr is our Sun's analogue, if four-dimensional cores evolve as
+ours do. 32 sequences have one inside the masses computed. Its mass, in Chandrasekhar masses at that gravity,
 grows as gravity weakens:
 
 | $G$ (× ours) | the analogue's mass ($M_\mathrm{Ch}$) | its centre (MK) |
 |---|---|---|
-| 10^−11^ | 0.20–0.44 | 3–17 |
-| 10^−14^ | 0.39–0.50 | 3–19 |
-| 10^−17^ | 0.78–0.97 | 4–21 |
-| 10^−20^ | 1.75–2.53 | 5–23 |
+| 10^−11^ | 0.23–0.43 | 3–17 |
+| 10^−14^ | 0.44–0.48 | 3–19 |
+| 10^−17^ | 0.78–0.96 | 4–21 |
+| 10^−20^ | 1.74–2.55 | 5–23 |
 | 10^−23^ | above 5 | — |
 
-Where none is found at stronger gravity ($s = 1.7$ at 10^−11^ and $s = 1.75$ at 10^−11^ and $s = 1.7$ at 10^−14^), the solver's sequence starts at 0.4 $M_\mathrm{Ch}$ or more
-and every star in it burns its core within 2.50 Gyr: the analogue lies below the masses computed, not outside
-the window. At $G$ = 10^−23^ it lies above them. The solver found no first star for G = 10^−23^, s = 1.65; G = 10^−23^, s = 1.7.
+Where none is found at stronger gravity (), the solver's sequence starts at — $M_\mathrm{Ch}$ or more
+and every star in it burns its core within — Gyr: the analogue lies below the masses computed, not outside
+the window. At $G$ = 10^−23^ it lies above them. The solver found no first star for none.
 
 **What the analogue burns to** (figure 2b; each centre run through the network to the end of its hydrogen at its own
 temperature and density):
 
-- 13 climb **past helium**, to elements 6–12, at 10–23 MK: every analogue at
-  $s \le 1.6$ but one, and $s$ up to 1.65 where gravity is weak. At our world's strength, $s$ = 1.5152, the
-  centre runs at 17.0, 18.9, 20.8, 23.3 MK at $G$ = 10^−11^, 10^−14^, 10^−17^, 10^−20^; at 10^−17^ it ends as oeon-24 48%, gluorine-23 32%.
-- 10 make **helium**, at 4–11 MK.
-- 6 strand as **helium-3**, at 2.5–4.7 MK: the strongest nuclear forces, where the analogue's centre is too
-  cool for helium-3 to burn itself. That gives way to helium as gravity weakens: at $s = 1.85$ the analogue makes helium
-  from $G$ = 10^−20^. These centres were run through the network before helium-3's capture was added (section 2):
-  on the present network helium-3 swallows an electron and ends as helium-4, so these analogues make helium, and every
-  star of sections 3–4 at $s \ge 1.65$ that held helium-3 is yet to be rerun with it.
+- 12 climb **past helium**, to elements 6–12, at 9–23 MK: every analogue at
+  $s \le$ 1.55, and at $s$ up to 1.65 from $G$ = 10^−17^ down, where gravity is weaker. At our world's
+  strength, $s$ = 1.5152, the centre runs at 17.1, 18.9, 20.8, 23.3 MK at $G$ = 10^−11^, 10^−14^, 10^−17^, 10^−20^; at 10^−17^ it ends as gluorine-22 38%, gluorine-23 37%.
+- 20 make **helium**, at 3–10 MK: every analogue from $s$ = 1.7 up, and $s$ 1.6–1.65
+  where gravity is strong.
 
-The two mass models give the same outcome at all 12 points where both found an analogue, and its mass
-differs by at most 8%, as section 2's bound on the ceryllium cycle predicts.
+None strands as helium-3. On the present network helium-3 swallows an electron and ends as helium-4 (section 2), so the
+centres that stopped at helium-3 before the capture was added now make helium, and centres just past the helium line
+keep less of their core past helium: at $G$ = 10^−17^ the analogues at $s$ = 1.6 and 1.65 end 81% and
+77% past helium.
+
+On the network before helium-3's capture, the book's two mass models (the adopted one and Brink's grid, run where they
+once differed, $s \le 1.6$) gave the same outcome at all 12 points where both found an analogue, its mass
+differing by at most 8%, as section 2's bound on the ceryllium cycle predicts. The grid model cannot be rebuilt
+(section 2), so the sequences on the present network are the adopted model's alone.
 
 **Real cores are less dense than the convention's.** The network's reference density is 3 × 10^17^–6 × 10^18^
-kg/m⁴ over 10–50 MK. The analogues' centres lie at 8 × 10^12^–9 × 10^17^, near it at the strongest gravity and
+kg/m⁴ over 10–50 MK. The analogues' centres lie at 4 × 10^12^–9 × 10^17^, near it at the strongest gravity and
 thinning as gravity weakens. A thinner core must be hotter to burn at the same pace, so weak gravity pushes figure 1's
-pattern towards burning further: helium-3 stranding retreats and the climb past helium reaches higher strengths.
+pattern towards burning further: the climb past helium reaches higher strengths.
 
 **Burning steep enough for convective cores, without a CNO cycle.** In our Sun, the pp chains' rate rises with
-temperature about as $T^{ 4.6 }$ and the CNO cycle's as $T^{ 15–16 }$ (computed from our measured rates the same way as
+temperature about as $T^{ 5.0 }$ and the CNO cycle's as $T^{ 15–16 }$ (computed from our measured rates the same way as
 below; the textbook values are $T^4$ and $T^{18}$ [@pols2026]). The steep CNO cycle is what gives our stars above about 1.25 solar masses a convective core:
 0.19 of the mass at 2.5 solar masses, 0.27 at 5. Four dimensions has no cycle, but where the network climbs
-past helium its captures are as steep. A fresh core's rate rises as $T^{ 5–7 }$ where the pp chains carry it,
-and as $T^{ 15–19 }$ above 18 MK at $s$ = 1.5152, where the climb does; at $s = 1.85$, which never climbs, it
+past helium its captures are as steep. A fresh core's rate rises as $T^{ 4–7 }$ where the pp chains carry it,
+and as $T^{ 15–20 }$ above 18 MK at $s$ = 1.5152, where the climb does; at $s = 1.85$, which never climbs, it
 stays at $T^{ 3–4 }$. At $G$ = 10^−17^ the heaviest star computed (5 $M_\mathrm{Ch}$) has a convective
-core of 0.19 of its mass at $s$ = 1.5152, 0.19 at 1.55 and 0.09 at 1.85. Four dimensions' adiabatic
+core of 0.19 of its mass at $s$ = 1.5152, 0.19 at 1.55 and 0.05 at 1.85. Four dimensions' adiabatic
 gradient is 1/3 against our 2/5, so convection starts more easily. Light stars show small, noisy convective centres
-(0.01–0.06 of the mass from 0.5 $M_\mathrm{Ch}$ up at 10^−17^), where ours have none. These are zero-age cores, and
+(0.00–0.06 of the mass from 0.5 $M_\mathrm{Ch}$ up at 10^−17^), where ours have none. These are zero-age cores, and
 $\bar\varepsilon$ is a mean over the first half of the hydrogen, so a core's sensitivity before its catalysts build up
 is not resolved.
 
 ![**Figure 2. Four-dimensional stars that live.** (a) The time a star's core, held at its zero-age central temperature
 and density, takes to burn half its hydrogen, against the star's mass in Chandrasekhar masses, at $G$ = 10^−17^ × ours,
-one line per strength $s$ (solid: the adopted mass model; dashed: Brink's grid, $s \le 1.6$). Dashed grey: 11.1 Gyr,
+one line per strength $s$. Dashed grey: 10.4 Gyr,
 our zero-age Sun's core computed the same way; dotted: 4.6 Gyr. (b) For each $G$ and $s$, the star whose core takes
-11.1 Gyr, coloured by what its centre burns its hydrogen to (number: its central temperature, MK); open circles:
-the analogue lies outside the masses computed. Every point is the same in both mass models.](../figures/lifetimes.svg)
+10.4 Gyr, coloured by what its centre burns its hydrogen to (number: its central temperature, MK); open circles:
+the analogue lies outside the masses computed.](../figures/lifetimes.svg)
 
 ### 3.2 Methods
 
@@ -425,8 +427,8 @@ overlap and four dimensions' weak factor as the network carries them. The networ
 $k_{pp}(T) = n\langle\sigma v\rangle$ at its reference density, so
 $\rho_\mathrm{ref}(T) = m_u k_{pp,\mathrm{net}}(T)/\langle\sigma v\rangle(T)$, and running the network at
 $\rho/\rho_\mathrm{ref}(T)$ is burning at density $\rho$. Every four-dimensional two-body rate shares the
-$1/(\mu^2 (kT)^2)$ form, so one $\rho_\mathrm{ref}(T)$ serves them all. On a grid of 31 temperatures (1–100 MK) by 11
-densities ($10^{13}$–$10^{18}$ kg/m⁴), a fresh primordial core (hydrogen 0.75, helium-4 0.25 by mass) burns at fixed
+$1/(\mu^2 (kT)^2)$ form, so one $\rho_\mathrm{ref}(T)$ serves them all. On a grid of 121 temperatures (1–100 MK, 60 a decade) by 11
+densities (1 × 10^13^–1 × 10^18^ kg/m⁴), a fresh primordial core (hydrogen 0.75, helium-4 0.25 by mass) burns at fixed
 $T$ and $\rho$ until half its hydrogen is gone. That gives the half-life $t_{1/2}$ and the mean energy rate over it,
 $\bar\varepsilon$: the loss of atomic rest mass over $t_{1/2}$, with the catalysts built up as they are in a real
 core. The neutrinos' share is not taken off; in our pp chains it is about 2%. The weak coupling is the electron-matched
@@ -457,8 +459,8 @@ temperatures.
 A star's core half-life at fixed central conditions is not its lifetime. The core heats and compresses as hydrogen
 turns to heavier nuclei, and burns faster. The solver builds zero-age stars only, so the comparison is made at zero age
 on both sides. Our own zero-age Sun from the same solver (13.5 MK, 74 g/cm³), burnt by REACLIB [@cyburt2010]
-at fixed $T$ and $\rho$, halves its hydrogen in 11.1 Gyr. The real centre has done it in about 4.6. The analogue is
-the four-dimensional star whose zero-age core takes the same 11.1 Gyr, found by interpolating $\ln t_{1/2}$ in
+at fixed $T$ and $\rho$, halves its hydrogen in 10.4 Gyr. The real centre has done it in about 4.6. The analogue is
+the four-dimensional star whose zero-age core takes the same 10.4 Gyr, found by interpolating $\ln t_{1/2}$ in
 $\ln M$ between the two stars around it. This assumes that four-dimensional cores evolve by the same factor as ours;
 it is declared, not computed. The 4.6-Gyr star is kept beside it in the data.
 
@@ -500,20 +502,18 @@ exponent of $\varepsilon \propto T^\nu$.
 
 | | computed | textbook value |
 |---|---|---|
-| pp chains' $\nu$ near our Sun's centre | 4.6 | 4 [@pols2026, eq. 6.51] |
+| pp chains' $\nu$ near our Sun's centre | 5.0 | 4 [@pols2026, eq. 6.51] |
 | CNO cycle's $\nu$ at 20–30 MK | 15–16 | 18 for simple estimates; from 23 at 10 MK to 13 at 50 MK [@pols2026, §6.4.1] |
 | the lightest star with a convective core | 1.25 $M_\odot$ | 1.2 $M_\odot$ on the zero-age main sequence [@pols2026, §9.2.2] |
 
 #### 3.2.8 Reproducing it
 
-`node four/fusion/tools/eps4.mjs` (with `ALT=<a copy of four/ baked under MASS=grid>`) writes the energy law
-`fusion/eps4.json`, about 15 minutes per mass model.
-`node four/atom/tools/mainseq.mjs net <G> <s> [ladder|grid] 1` builds one sequence, 5–25 minutes each. The
-55 sequences ran as the runner's `lifetimes-1`; the 15 at $s \le 1.6$ in the adopted model were rerun
-after section 2's bound changed the network.
-`node four/fusion/tools/lifetimes4.mjs <their directory>` (with `ALT=` and `OURS=<mainseq.mjs ours's output>`)
-writes `data/lifetimes.json`, `node four/papers/p2/figures/lifetimes.mjs` draws figure 2, and
-`node four/papers/p2/build.mjs` fills this text.
+`node four/fusion/tools/eps4.mjs` writes the energy law `fusion/eps4.json`, about 90 minutes a strength (run strengths in
+parallel with `ONLY=<s,…> PART=<file>` and join with `MERGE=<files>`). `node four/atom/tools/mainseq.mjs net <G> <s> ladder 1`
+builds one sequence, 5–25 minutes each; the 40 ran as the runner's `lifetimes-he3-2`.
+`node four/fusion/tools/lifetimes4.mjs <their directory>` (with `OURS=<mainseq.mjs ours's output>`) writes
+`data/lifetimes.json`, `node four/papers/p2/figures/lifetimes.mjs` draws figure 2, and `node four/papers/p2/build.mjs`
+fills this text. The two mass models' last comparison is kept in `data/massmodels.json`.
 
 ## 4 · Stars that age: our Sun first, then four dimensions {#sec-4}
 
@@ -563,29 +563,34 @@ into balance, sits at 14.7 MK and would take 5.8 Gyr, a factor of only 1.20.
 
 **The aged lives.** Ageing the four-dimensional analogues themselves removes the convention. They are aged on this machinery with the
 charge law's plasma (screening under the pinned $1/r$ and the lens vacuum's cutoff on light), the energy of contraction
-in the structure (4.3.5) and the edge of each stirred core set by Ledoux's criterion (4.3.6). Of the 29 Sun
-analogues section 3 found, 28 burn half their central hydrogen, in 9.6–147 Gyr: 2.1–32
-times the 4.6 Gyr section 3 gave them. The last, at G = 10^−11^, s = 1.5152, burns far faster than the rest and stops 0.1% short of half, at 2.3 Gyr, where its stirred core switches off (below). From G = 10⁻¹⁴ to 10⁻²⁰ the slowest sit at the strength nearest ours,
-s = 1.5152: 36, 104, 147 Gyr.
+in the structure (4.3.5) and the edge of each stirred core set by Ledoux's criterion (4.3.6). Of the 32 Sun
+analogues section 3 found, 31 burn half their central hydrogen, in 9.7–153 Gyr: 2.1–33
+times the 4.6 Gyr section 3 gave them. The last, at G = 10^−11^, s = 1.5152, burns far faster than the rest and stops 0.6% short of half, at 2.7 Gyr, where its stirred core switches off (below). These runs are on the network with helium-3's capture and the
+corrected burn (section 2; audit A9). Against the same stars on the network before it, the analogues at $s$ ≤ 1.55 move
+little, and those at $s$ = 1.6–1.7 shorten: completing helium-3 to helium-4 lets the centre run cooler on the plain
+chain, which shrinks or removes the stirred core, so the centre empties sooner. The burn's own correction is a few
+tenths of a per cent. Each moved number is recorded against its predecessor in the paper's ledger (stage `he3rerun`). From G = 10⁻¹⁴ to 10⁻²⁰ the slowest sit at the strength nearest ours,
+s = 1.5152: 37, 108, 153 Gyr.
 
 ![**Figure 3. The four-dimensional Sun analogues, aged.** For each strength of the nucleon force (horizontal) and each
 gravity (a line per $G$, in multiples of ours), the time the centre takes to burn half its hydrogen, on Ledoux's edge
 for the stirred core. Each point is shaded by how much of the star is past helium when its run ends. A dashed ring marks
 a run that stops where its stirred core switches off, a lower bound; the lowest stops just short of half its hydrogen.
-A small diamond on a stem gives the same star on Schwarzschild's edge where the two differ by more than 2%: the gap is
-where a core that shrank grows back into the hydrogen-richer layers it left (the edge of a stirred core, below). The
+Where the same star on Schwarzschild's edge is on the same network and differs by more than 2%, a small diamond on a
+stem gives it: the gap is where a core that shrank grows back into the hydrogen-richer layers it left (the edge of a
+stirred core, below). Until the Schwarzschild column on the present network is in, only stars whose track the network did not move can carry one. The
 dashed line is the 4.6 Gyr section 3's convention gave every analogue.](../figures/ages.svg)
 
 **Where the stirred core switches off.** At that strength three analogues stop at the same point in the core's
-chemistry, at G = 10^−11^, 10^−14^ and 10^−17^. The centre has burnt all its helium and holds, by mass, hydrogen 0.37–0.38, pxygen
-0.59–0.63 and oitrogen 0.00–0.04: the proton captures that turn oitrogen into pxygen-20, the burning that stirred the
-core, are running out of oitrogen, and the stirred core switches off. At G = 10^−11^, over its last 0.55 Gyr, it
-shrank from 0.11 to 0.000 of the mass, while the centre grew 93% denser and 15% cooler and the
-light rose 44%, and the run stops at 2.3 Gyr. No star past that point re-solves: a looser tolerance gains
+chemistry, at G = 10^−11^, 10^−14^ and 10^−17^. The centre has burnt all its helium and holds, by mass, hydrogen 0.04–0.38, pxygen
+0.00–0.59 and oitrogen 0.00–0.05: the proton captures that turn oitrogen into pxygen-20, the burning that stirred the
+core, are running out of oitrogen, and the stirred core switches off. At G = 10^−11^, over its last 0.51 Gyr, it
+shrank from 0.14 to 0.002 of the mass, while the centre grew 72% denser and 16% cooler and the
+light rose 30%, and the run stops at 2.7 Gyr. No star past that point re-solves: a looser tolerance gains
 one model, and relaxation, which follows the star further, does so with the shells burning half the power the structure
-assumes. The mass ladder at G = 10^−17^ meets the same frontier: five of its s = 1.5152 stars stop where a stirred
-core switches off, the heavier ones a second time late in life (with 0.02–0.24 of their central hydrogen left). Three more analogues, at s = 1.55 and G = 10^−11^, 10^−14^ and 10^−20^, stop near the end, with 0.04–0.11 of their
-central hydrogen left and long after halving: two where the centre's density jumps and the shells' burning
+assumes. The mass ladder at G = 10^−17^ meets the same frontier: four of its s = 1.5152 stars stop where a stirred
+core switches off, the heavier ones a second time late in life (with 0.02–0.07 of their central hydrogen left). One more analogues, at s = 1.55 and G = 10^−14^, stop near the end, with 0.07–0.07 of their
+central hydrogen left and long after halving: one where the centre's density jumps and the shells' burning
 parts from the power the structure assumes, by more than the bar the energy books are held to, the other on the
 solver. Every age for those stars is a lower bound, and is marked so. An earlier test, adding the energy of contraction at the stall to
 runs aged without it, carried the analogues at G = 10^−14^ and 10^−11^ 1.5 Gyr and 150 Myr past the switch-off
@@ -616,7 +621,9 @@ into hydrogen-richer layers that Ledoux holds back. What that costs a star is no
 fresh hydrogen in a single step and its run stopped; on the audited gas it finishes, and Ledoux's life is 9% shorter. The ages quoted are Ledoux's, the
 side that carries every star cleanly, with Schwarzschild's beside them in `data/bracket4.json`. Neither side has
 overshoot, which in our own stars above about 1.2 M☉ mixes past the convective edge and lengthens their lives; it would
-lengthen the regrowing stars' further still. Both columns are on the audited gas (audit F02; Ledoux tag f02, Schwarzschild f02s).
+lengthen the regrowing stars' further still. **This comparison, and the table, are from the network before helium-3's
+capture** (both columns on the audited gas: Ledoux tag f02, Schwarzschild f02s). The ages above are on the present
+network (tag he3f); its Schwarzschild column (he3fs) is still running, and the comparison will be redrawn from it.
 
 | $G$ (× ours) | $s$ | mass (M~Ch~) | Ledoux shorter by | Ledoux (Gyr) | Schwarzschild (Gyr) |
 |---|---|---|---|---|---|
@@ -656,9 +663,9 @@ Chandrasekhar mass, which decides whether the star explodes and so tests the dec
 open: the run was stopped there, and carrying it on needs a composition grid that resolves the shell, which has not
 been built.
 
-**What the aged stars hold.** Summed over each analogue's last kept profile, the elements past helium are 7–27% of
-its mass at s ≤ 1.55, mostly element 8, oitrogen, pxygen and gluorine; 0.3–20% at s = 1.6–1.65, element 6, darbon, element 8 and oitrogen; 0.2–0.5% at s = 1.7, none above 1%;
-and at most 0.04% from s = 1.75 up, where the stars burn hydrogen to helium and no further. Where the climb runs,
+**What the aged stars hold.** Summed over each analogue's last kept profile, the elements past helium are 7–39% of
+its mass at s ≤ 1.55, mostly element 8, oitrogen, pxygen, gluorine and oeon; 0.2–14% at s = 1.6–1.65, element 6, darbon, element 8 and oitrogen; 0.06–0.3% at s = 1.7, none above 1%;
+and at most 0.2% from s = 1.75 up, where the stars burn hydrogen to helium and no further. Where the climb runs,
 the stars of weaker gravity (heavier, with hotter cores) mostly make more. This is what the stars hold when their runs
 end, not what they return to the gas.
 
@@ -956,8 +963,8 @@ outside 0.25–2.5 M~Ch~; and what second-generation stars give back. **Code:** 
 **A narrow nuclear window, then generous stars.** The strong force has to be 1.4002 times ours or more, on the force used here, for
 a four-dimensional deuteron to bind, and the weak force has to be about as strong as ours at the electron's energies for
 hydrogen to outlast the first minutes. Inside those windows nothing is starved: long-lived stars exist at every gravity
-computed, and stars like our Sun near our strength take 9.6–147 Gyr to burn half their central hydrogen,
-2.1–32 times what a first convention gave them. Time is not what limits this universe.
+computed, and stars like our Sun near our strength take 9.7–153 Gyr to burn half their central hydrogen,
+2.1–33 times what a first convention gave them. Time is not what limits this universe.
 
 **Stars that burn past helium on the main sequence.** In our world a Sun-like star makes only helium while it burns
 hydrogen, and everything heavier waits for later stages. Near our strength a four-dimensional star climbs past helium in

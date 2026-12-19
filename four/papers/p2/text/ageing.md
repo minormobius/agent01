@@ -51,15 +51,20 @@ into balance, sits at {{freshTc}} MK and would take {{clockFresh}} Gyr, a factor
 charge law's plasma (screening under the pinned $1/r$ and the lens vacuum's cutoff on light), the energy of contraction
 in the structure (4.3.5) and the edge of each stirred core set by Ledoux's criterion (4.3.6). Of the {{a4grid}} Sun
 analogues section 3 found, {{a4n}} burn half their central hydrogen, in {{a4min}}–{{a4max}} Gyr: {{a4rlo}}–{{a4rhi}}
-times the 4.6 Gyr section 3 gave them.{{a4rest}} From G = 10⁻¹⁴ to 10⁻²⁰ the slowest sit at the strength nearest ours,
+times the 4.6 Gyr section 3 gave them.{{a4rest}} These runs are on the network with helium-3's capture and the
+corrected burn (section 2; audit A9). Against the same stars on the network before it, the analogues at $s$ ≤ 1.55 move
+little, and those at $s$ = 1.6–1.7 shorten: completing helium-3 to helium-4 lets the centre run cooler on the plain
+chain, which shrinks or removes the stirred core, so the centre empties sooner. The burn's own correction is a few
+tenths of a per cent. Each moved number is recorded against its predecessor in the paper's ledger (stage `he3rerun`). From G = 10⁻¹⁴ to 10⁻²⁰ the slowest sit at the strength nearest ours,
 s = 1.5152: {{a4s15}} Gyr.
 
 ![**Figure 3. The four-dimensional Sun analogues, aged.** For each strength of the nucleon force (horizontal) and each
 gravity (a line per $G$, in multiples of ours), the time the centre takes to burn half its hydrogen, on Ledoux's edge
 for the stirred core. Each point is shaded by how much of the star is past helium when its run ends. A dashed ring marks
 a run that stops where its stirred core switches off, a lower bound; the lowest stops just short of half its hydrogen.
-A small diamond on a stem gives the same star on Schwarzschild's edge where the two differ by more than 2%: the gap is
-where a core that shrank grows back into the hydrogen-richer layers it left (the edge of a stirred core, below). The
+Where the same star on Schwarzschild's edge is on the same network and differs by more than 2%, a small diamond on a
+stem gives it: the gap is where a core that shrank grows back into the hydrogen-richer layers it left (the edge of a
+stirred core, below). {{agesDiamonds}} The
 dashed line is the 4.6 Gyr section 3's convention gave every analogue.](../figures/ages.svg)
 
 **Where the stirred core switches off.** At that strength {{a4nStall}} analogues stop at the same point in the core's
@@ -102,7 +107,9 @@ into hydrogen-richer layers that Ledoux holds back. What that costs a star is no
 fresh hydrogen in a single step and its run stopped; on the audited gas it finishes, and Ledoux's life is {{b165}} shorter. The ages quoted are Ledoux's, the
 side that carries every star cleanly, with Schwarzschild's beside them in `data/bracket4.json`. Neither side has
 overshoot, which in our own stars above about 1.2 M☉ mixes past the convective edge and lengthens their lives; it would
-lengthen the regrowing stars' further still. Both columns are on the audited gas (audit F02; Ledoux tag f02, Schwarzschild f02s).
+lengthen the regrowing stars' further still. **This comparison, and the table, are from the network before helium-3's
+capture** (both columns on the audited gas: Ledoux tag f02, Schwarzschild f02s). The ages above are on the present
+network (tag he3f); its Schwarzschild column (he3fs) is still running, and the comparison will be redrawn from it.
 
 {{bTable}}
 

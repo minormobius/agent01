@@ -5,7 +5,7 @@
      to provenance.json, never here. -->
 
 The model in this paper was not written down once and run. It was built in stages, from
-2026-11-11 to 2026-12-14. Each stage replaced a guess, a convention or a cruder method with something computed,
+2026-11-11 to 2026-12-16. Each stage replaced a guess, a convention or a cruder method with something computed,
 then ran the cascade again. The main text gives only the final method. This supplement records the route, for two
 reasons.
 
@@ -15,14 +15,14 @@ artefact of a cruder step. Some did not survive. A cycle on ceryllium-8 was foun
 good within two days, and only the last of those rests on something that cannot move: a variational bound.
 
 Second, a sequence of improvements can look like tuning until the answer looks right. Against that, each stage below
-states whether a decision rule was fixed before its results came in. 15 of the 24 stages had
+states whether a decision rule was fixed before its results came in. 16 of the 26 stages had
 none: their results were read as they came. That is said plainly rather than reconstructed after the fact.
 
 **What enters this record.** A stage enters when it changed a stated result, when it was a check that could have
 failed, or when it introduced or replaced a convention. Bugs found and fixed on the way are not stages; they are in the
 code's history. Each stage lists what it replaced and by what, the runs behind it, what moved (with the earlier value
 and where it was recorded), and what held. The earlier values are historical: by their nature they are no longer in the
-data. Of the 72 entries, 30 are marked ✓: the value given is recomputed from the committed data each
+data. Of the 78 entries, 31 are marked ✓: the value given is recomputed from the committed data each
 time the paper is built, and the build stops if they disagree. 0 marked ⧗ waits on a run in progress.
 
 ### S1.1 Proton + proton computed (2026-11-11)
@@ -215,7 +215,7 @@ time the paper is built, and the build stops if they disagree. 0 marked ⧗ wait
 
 | what moved | before | after |
 |---|---|---|
-| what the first stars' metals do to the next generation's opacity | open past element 23 (the rock row: ×1.5 at the centre, up to ×8.6 outside, at Z 0.01) | the band raises it at every depth ✓ |
+| what the first stars' metals do to the next generation's opacity | open past element 23 (the rock row: ×1.5 at the centre, up to ×8.6 outside, at Z 0.01) | the band raises it at every depth |
 | the second-generation Sun analogue near our strength | with 2% of the rock row, 31% fainter (the first look) | with the heavy band that actually returns, several to more than ten times fainter and much slower ✓ |
 
 ### S1.15 The energy of contraction (2026-11-21)
@@ -301,8 +301,8 @@ time the paper is built, and the build stops if they disagree. 0 marked ⧗ wait
 
 | what moved | before | after |
 |---|---|---|
-| the 4D Sun analogue's life | 9.1–148 Gyr (helium-3 counted as helium-4 in the gas) | the range below; the helium-3 stars live 10–29% longer to exhaustion, the stars near our strength 1–7% ✓ |
-| elements past helium in an aged analogue at s ≤ 1.55, as a share of its mass | 7–28% | from the audited tracks; the s 1.5152 and s 1.55 analogues stop where the earlier tracks did (lower bounds) ✓ |
+| the 4D Sun analogue's life | 9.1–148 Gyr (helium-3 counted as helium-4 in the gas) | the range below; the helium-3 stars live 10–29% longer to exhaustion, the stars near our strength 1–7% |
+| elements past helium in an aged analogue at s ≤ 1.55, as a share of its mass | 7–28% | from the audited tracks; the s 1.5152 and s 1.55 analogues stop where the earlier tracks did (lower bounds) |
 | how many stars' lives the boundary criterion moves by more than 2% | 18/45, Schwarzschild's column still on the earlier gas: across the two gases the helium-3 stars would have read as longer under Ledoux | both columns on the audited gas: the same count, two stars in and two out (G 10⁻¹⁷ s 1.65 1.6 and 2.0 in, s 1.65 2.5 and s 1.7 0.82 out); Ledoux always the shorter; v2's runaway at s 1.65 2.0 does not recur ✓ |
 
 | what held | |
@@ -361,7 +361,34 @@ time the paper is built, and the build stops if they disagree. 0 marked ⧗ wait
 
 ### S1.24 Sections 3–5 rerun on the network with helium-3's capture (rules and expectations fixed first) (2026-12-14)
 
-**Replaced:** the energy law (eps4.json), the zero-age sequences (lifetimes-1, gravity-1), the Sun analogues and every aged track, all computed on the network before helium-3's capture, where helium-3 stranded as ash at s ≥ 1.7. **By:** the same tools on data4.js with the capture and the adopted variational gap (he3amend): eps4.mjs, mainseq.mjs net (the 96 sequences of lifetimes-1 and gravity-1), lifetimes4 and gravity4, then the evolve4 ladders (Ledoux ΔX 0.02 the main column, Schwarzschild beside it, tag he3). **Runs:** `eps4 (sandbox, 2026-12-14): fusion/eps4.json on the amended network, ladder model only (the grid model cannot be rebaked); audit points fusion/tools/eps4check.mjs → data/eps4check.json (audit sheet A9)`, `lifetimes-he3-1 (runner, queued 2026-12-14): the 96 zero-age sequences of lifetimes-1 and gravity-1 on the new law`.
+**Replaced:** the energy law (eps4.json), the zero-age sequences (lifetimes-1, gravity-1), the Sun analogues and every aged track, all computed on the network before helium-3's capture, where helium-3 stranded as ash at s ≥ 1.7. **By:** the same tools on data4.js with the capture and the adopted variational gap (he3amend): eps4.mjs, mainseq.mjs net (the 96 sequences of lifetimes-1 and gravity-1), lifetimes4 and gravity4, then the evolve4 ladders (Ledoux ΔX 0.02 the main column, Schwarzschild beside it, tag he3). **Runs:** `eps4 (sandbox, 2026-12-14): fusion/eps4.json on the amended network, ladder model only (the grid model cannot be rebaked); audit points fusion/tools/eps4check.mjs → data/eps4check.json (audit sheet A9)`, `lifetimes-he3-1 (runner, queued 2026-12-14): the 96 zero-age sequences of lifetimes-1 and gravity-1 on the new law; superseded before use by the A9 correction (stage a9integrator)`, `lifetimes-he3-2 (runner, 2026-12-15, at 2ec8484a5): the same 96 sequences on the A9-corrected law and integrator, all 96 exit 0, none cut; two ladders (G 10⁻¹⁴, s 1.6 and 1.65) stalled walking down and were rerun in the sandbox on 2026-12-16 after the solver change disclosed in he3rule1, bit-identical on the stars they share with the runner’s`, `eps4check at the new centres (sandbox, 2026-12-16): the table within 0.89% of the direct burn at every strength’s G 10⁻¹⁷ analogue`, `evolve4-32, -32b, -32c (runner, 2026-12-16, tag he3): the 64 aged Ledoux tracks; superseded after two legs. Helium-3 now lives 27–391 yr in a core (its capture), but the structure’s energy law put only species living under a year in steady state and held helium-3, which each step’s burn brings to equilibrium: the law and the burn disagreed by up to ×1.7, 23 stars never settled (a growing two-step flip-flop of the core’s temperature), 8 stopped on the energy books and 3 found no solution. Fixed in the code, not in any choice: shell4.js fastYr, evolve.mjs fast= (the cut 10⁴ yr; the zero-age star at the 1-yr cut, the settling widening it with its step). In the sandbox the four kinds of failure run on with the books within 0.1%, and a star that had run (G 10⁻¹⁷ s 1.6 2 M_Ch) is unchanged within 0.14% in age at fixed central hydrogen. The 14 tracks that ended on he3 are kept as the comparison`, `evolve4-33 (runner, queued 2026-12-16, tag he3f): the same 64 Ledoux tracks from zero age, fast=1e4; legs a–l to 2026-12-19. Five stars would not start at zero age (the energy law's steady-state cut is per shell, so fresh gas's ε jumps where a species crosses it: ×2.8 at 27.2 MK as ceryllium-8 enters, ×2.2 at 32.6 MK with 5-10); a numerical device, worked round in code, not in any choice: s 1.55 1.6/2/2.5 M_Ch walked up in mass from 1.25 (walkfrom=), s 1.55 4.0 solved at a 0.3-yr zero-age cut with the settling widened from there (zfast=), s 1.5152 2.0 walked from 1.6 with that settling at 1 yr; each matches its f02 track at fixed central hydrogen to ≤ 0.05% in L and Tc`, `evolve4-34 (runner, from 2026-12-18, tag he3fs): the Schwarzschild column, the same 64 commands without ledoux=0.02`, `decomposition (runner, 2026-12-19, tag he3fL, burn=legacy): G 10⁻¹⁷ s 1.7 2.0, s 1.6 1.25, s 1.65 1.25 M_Ch on the old shell burn, to split rule (4)'s moves into the capture's part (f02 → he3fL) and the integrator's (he3fL → he3f)`.
 
 **Decision rule, fixed before the results:** Fixed 2026-12-14, before any result. (1) Nothing is re-chosen: the Sun analogue stays the star whose zero-age core halves its hydrogen in our zero-age Sun's 11.1 Gyr, at each G and s; G 10⁻¹⁷ stays the chosen gravity; the G 10⁻¹⁷ ladders keep their masses in M_Ch; Ledoux ΔX 0.02 stays the main column with Schwarzschild beside it; stops and checkpoints that no longer re-solve are lower bounds, as in the F02 rerun. (2) Every moved number replaces its predecessor, which is kept as then; no result is dropped for being unwelcome. (3) Expected, from the sandbox energy law of 2026-12-13 and the physics (helium-3 now ending as helium-4, about four times the energy a proton where it stranded): ε̄ ×3–5 below 10 MK and ×1–2 at 10–30 MK; a star of a given mass needs less hydrogen for its light where helium-3 stranded (s ≥ 1.7, part of 1.65), so there the analogues move to heavier stars and the lives at fixed mass lengthen; at s ≤ 1.6 analogue masses and aged half-lives move by 10% or less. (4) Reported to the PI before the regeneration goes on: any s ≤ 1.6 analogue or aged half-life moving by more than 10%, any centre changing its outcome (past helium or helium), a new kind of stop, or any move against the directions in (3).
+
+| what moved | before | after |
+|---|---|---|
+| the 4D Sun analogue's life | 9.6–147 Gyr (the f02 tracks, the network before helium-3's capture) | on the corrected network, 32 analogues (three new: G 10⁻¹¹ s 1.7, 1.75, G 10⁻¹⁴ s 1.7) ✓ |
+| elements past helium in an aged analogue at s ≤ 1.55, as a share of its mass | 7–27% | the G 10⁻¹⁷ s 1.5152 analogue now runs past its core switch-off to Xc 0.035 (it stopped at 0.371) and holds 39%: a run that went further, not new physics; the rest move by a few points ✓ |
+| what the first stars' metals do to the next generation's opacity | 1.8–5.8 (at Z 0.01, on the f02 analogues) | on the corrected analogues ✓ |
+
+### S1.25 The network’s time integration given error control (audit A9, Astra) (2026-12-15)
+
+**Replaced:** the network loop of net4.js and net.js (and evolve’s shell burns, shell4.js): backward-Euler steps of up to 25% change with no control of the time error, reporting the first step past the target. Astra’s A9 audit (2026-12-14) found its half-lives 1.4–4% long at s ≤ 1.65 and 11–17% long at s ≥ 1.7, and 634 of eps4.json’s 2316 half-lives off by more than 10%. **By:** fusion/js/stiff.js: integrate (a backward-Euler step and two half steps, combined by Richardson extrapolation, the step controlled at rtol 10⁻⁵, atol 10⁻⁷; the crossing found by secant and bisection to 10⁻⁸; the end time landed exactly) and span (the same for a fixed span, shell4’s burns; BURN4=legacy keeps the old loop). eps4.json rebuilt at 60 temperatures a decade (121 × 11). The same integrator burns ours’ calibration. **Runs:** `eps4 (sandbox, 2026-12-15): fusion/eps4.json rebuilt on the integrator`, `eps4check (sandbox, 2026-12-15): A9’s nine cells and the corner re-run directly → data/eps4check.json`, `lifetimes-he3-2 (runner, 2026-12-15): the 96 zero-age sequences (stage he3rerun)`.
+
+**Decision rule:** none was fixed in advance; the stage's results were read as they came.
+
+| what moved | before | after |
+|---|---|---|
+| our zero-age Sun’s core hydrogen half-life at fixed T and ρ, the Sun analogue’s target (Gyr) | 11.13 (the old loop, kept as ours.thLegacyGyr) | 10.42 ✓ |
+| A9’s cells: the old loop’s half-life over the corrected one | taken as exact | +1.4% to +4.2% at s ≤ 1.65, +12.9% to +20.9% at s ≥ 1.7 |
+
+| what held | |
+|---|---|
+| A9’s nine cells and the corner against Astra’s independent SciPy BDF | within 0.002% |
+
+### S1.26 The Sun analogue defined on the integrator that defines it (an amendment to the he3rerun rule, after the zero-age results and before any aged run) (2026-12-16)
+
+**Replaced:** the he3rerun rule (1)’s Sun analogue at our zero-age Sun’s 11.1 Gyr: the half-life the old network loop gave (11.13 Gyr), which took backward-Euler steps of up to 25% with no control of the time error and reported the first step past the target (audit sheet A9, Astra, 2026-12-14). **By:** the star whose zero-age core halves its hydrogen in our zero-age Sun’s half-life computed by the same integrator as the 4D stars’ (fusion/js/stiff.js, error-controlled, crossing found to 10⁻⁸): 10.42 Gyr since A9. lifetimes4 keeps the old loop’s value beside it (ours.thLegacyGyr). The rule is otherwise unchanged and the amended rule is kept beside the original, which stands as then.
+
+**Decision rule, fixed before the results:** Fixed 2026-12-16, after the zero-age results of lifetimes-he3-2 and before any aged run; the PI decided it. (1) The analogue’s definition is kept, our zero-age Sun’s core half-life, and its number is taken from the integrator now used for both worlds; the old number was that integrator’s error, not a choice. (2) The rest of he3rerun rule (1) stands: G 10⁻¹⁷ stays the chosen gravity, its ladders keep their masses in M_Ch, Ledoux ΔX 0.02 stays the main column with Schwarzschild beside it, and stops and checkpoints that no longer re-solve are lower bounds. Rules (2)–(4) stand. (3) The amendment was allowed only because it changes no outcome: on lifetimes-he3-2 the 88 Sun analogues at 11.13 and at 10.42 Gyr differ by at most 1.9% in mass and 0.19 MK at the centre, and no analogue changes its outcome. (4) Disclosed with it, also made after the zero-age results: the main-sequence solver (atom/js/mainseq.js, tools/mainseq.mjs) now accepts a stall already under its 10⁻⁵ solve bar, halves a failing ladder step up to five times (was three), and starts a still-stalled star afresh as it does the first; a ladder that never stalled is unchanged (two G 10⁻¹⁴ ladders, s 1.6 and 1.65, rerun locally on these, bit-identical on the rows they share with the runner’s).
 

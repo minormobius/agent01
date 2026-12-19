@@ -20,8 +20,10 @@ lives from a frozen zero-age core, and then put them in a galaxy. Six things cam
 > **Helium-3 decays in the book's own masses (2026-12-13).** The triton-like 1-3 is more bound than helium-3 by more than
 > the neutron outweighs a hydrogen atom, so in a star's plasma helium-3 swallows an electron (a half-life of {{he3CoreLife}} years; the gap
 > computed directly since, [audit item A8](audit.html#a8), and checked by the independent audit of 2026-12-14) and the result burns to helium-4. The network now carries that capture. Section 2's map is redrawn on it:
-> the {{nHe3Before}} Sun-paced cores that stranded as helium-3 now end as helium. The stars of sections 3–5 that held
-> helium-3 ($s$ ≥ 1.65) were computed without it and are yet to be rerun.
+> the {{nHe3Before}} Sun-paced cores that stranded as helium-3 now end as helium. Section 3's zero-age stars (2026-12-16) and
+> section 4's aged stars on Ledoux's edge (2026-12-19) are rerun on it: the analogues at $s$ = 1.6–1.7 shorten, those at
+> $s$ ≤ 1.55 barely move. Schwarzschild's column, and so the edge comparison, is still running; section 5 stays on the
+> earlier network (it is conditional on the ending in any case).
 
 1. **Sun-like stars live far longer than assumed.** Of the {{a4grid}} Sun analogues, {{a4n}} burn half their central
    hydrogen in {{a4min}}–{{a4max}} Gyr, {{a4rlo}}–{{a4rhi}} times the 4.6 Gyr the earlier convention gave every one of

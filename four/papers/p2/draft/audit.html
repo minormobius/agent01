@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="528080c7b5e860434736ab007b54be9c1dbe02c5720acd3eb387015920bad243" />
+<meta name="source-sha256" content="195d3257f61a3d0a7a89f8e136f9faa07e256d542f3c41bae1c4fb045ea728d7" />
 <title>Paper 4 · Audit sheet: what to reproduce, and what would count as agreement</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../../p1/paper.css" />
@@ -751,13 +751,13 @@ four-dimensional structure code is the test we would most like and least
 expect. Short of it, re-run ours: each star is deterministic, and a run
 on another machine should reproduce its age to within its step
 control.</p>
-<p><strong>What we found:</strong> of the 29 Sun analogues, 28 burn half
-their central hydrogen, in 9.6–147 Gyr. At
+<p><strong>What we found:</strong> of the 32 Sun analogues, 31 burn half
+their central hydrogen, in 9.7–153 Gyr. At
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
 = 1.5152 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
-= 10<sup>−14</sup>, 10<sup>−17</sup> and 10<sup>−20</sup> of ours: 36,
-104, 147 Gyr. On Ledoux’s and Schwarzschild’s criteria for the stirred
+= 10<sup>−14</sup>, 10<sup>−17</sup> and 10<sup>−20</sup> of ours: 37,
+108, 153 Gyr. On Ledoux’s and Schwarzschild’s criteria for the stirred
 core’s edge, 27 of 45 stars agree to 2% and the rest part by up to
 46%.</p>
 <p><strong>Agreement:</strong> a re-run’s half-hydrogen age within
@@ -1342,7 +1342,8 @@ fresh four-dimensional core burns</h2>
 <p><em>Added 2026-12-14, after the network gained helium-3’s capture
 (A8) and before sections 3–5 are rerun on the new law. The rerun’s rule
 and expectations were fixed first (the ledger, S1, “Sections 3–5
-rerun”).</em></p>
+rerun”). Audited the same day; the audit found the integrator wrong, and
+this item now states the corrected law.</em></p>
 <p><strong>Problem.</strong> This one cannot be posed without our
 network, so it checks the burning and the bookkeeping, not the rates.
 Take <code>four/fusion/data4.js</code> at a strength
@@ -1394,19 +1395,20 @@ in W/kg, with
 = 939.565 MeV (the atomic rest mass lost; no neutrino share taken off).
 The points are the table’s cells nearest each strength’s
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
-= 10⁻¹⁷ Sun analogue’s centre as section 3 has it now (a fixed
-reference, not re-chosen):</p>
+= 10⁻¹⁷ Sun analogue’s centre as section 3 had it when the item was
+posed (a fixed reference, not re-chosen):</p>
 <div class="table-wrap"><table style="width:100%;">
 <colgroup>
-<col style="width: 11%" />
-<col style="width: 11%" />
-<col style="width: 11%" />
-<col style="width: 11%" />
-<col style="width: 11%" />
-<col style="width: 11%" />
-<col style="width: 11%" />
-<col style="width: 11%" />
-<col style="width: 11%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -1424,10 +1426,13 @@ reference, not re-chosen):</p>
 <th>ash at
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">t_{1/2}</annotation></semantics></math>
 (by mass, ≥ 1%)</th>
-<th>without the added:
+<th>ours over Astra’s:
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">t_{1/2}</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>ε</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar\varepsilon</annotation></semantics></math></th>
-<th>before the capture:
+<th>the old loop over ours:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">t_{1/2}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>ε</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar\varepsilon</annotation></semantics></math></th>
+<th>without the added:
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">t_{1/2}</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>ε</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar\varepsilon</annotation></semantics></math></th>
 </tr>
@@ -1438,88 +1443,96 @@ reference, not re-chosen):</p>
 <td>21.54</td>
 <td>3.162 × 10<sup>16</sup></td>
 <td>1.297 × 10<sup>18</sup></td>
-<td>7.808</td>
-<td>5.778 × 10<sup>-3</sup></td>
+<td>7.591</td>
+<td>5.943 × 10<sup>-3</sup></td>
 <td>10‑20 0.58, 10‑21 0.03, 9‑19 0.01</td>
-<td>7.958, 5.670 × 10<sup>-3</sup></td>
-<td>7.958, 5.670 × 10<sup>-3</sup></td>
+<td>+0.002%, −0.002%</td>
+<td>+2.86%, −2.77%</td>
+<td>7.779, 5.802 × 10<sup>-3</sup></td>
 </tr>
 <tr class="even">
 <td>1.55</td>
 <td>18.48</td>
 <td>1.000 × 10<sup>16</sup></td>
 <td>9.541 × 10<sup>17</sup></td>
-<td>10.34</td>
-<td>4.254 × 10<sup>-3</sup></td>
+<td>10.19</td>
+<td>4.309 × 10<sup>-3</sup></td>
 <td>9‑18 0.56, 9‑19 0.02, 8‑17 0.02, 8‑16 0.02, 2‑4 0.01</td>
-<td>19.76, 2.245 × 10<sup>-3</sup></td>
-<td>19.76, 2.245 × 10<sup>-3</sup></td>
+<td>+0.000%, −0.000%</td>
+<td>+1.42%, −1.28%</td>
+<td>19.14, 2.308 × 10<sup>-3</sup></td>
 </tr>
 <tr class="odd">
 <td>1.6</td>
 <td>13.59</td>
 <td>3.162 × 10<sup>15</sup></td>
 <td>5.150 × 10<sup>17</sup></td>
-<td>6.442</td>
-<td>5.654 × 10<sup>-3</sup></td>
-<td>7‑14 0.30, 2‑4 0.30, 7‑15 0.02</td>
-<td>11.03, 3.450 × 10<sup>-3</sup></td>
-<td>11.03, 3.450 × 10<sup>-3</sup></td>
+<td>6.181</td>
+<td>5.750 × 10<sup>-3</sup></td>
+<td>2‑4 0.30, 7‑14 0.29, 7‑15 0.02</td>
+<td>+0.000%, −0.000%</td>
+<td>+4.21%, −1.67%</td>
+<td>10.7, 3.507 × 10<sup>-3</sup></td>
 </tr>
 <tr class="even">
 <td>1.65</td>
 <td>10.00</td>
 <td>1.000 × 10<sup>15</sup></td>
 <td>2.779 × 10<sup>17</sup></td>
-<td>5.043</td>
-<td>7.829 × 10<sup>-3</sup></td>
+<td>4.934</td>
+<td>7.925 × 10<sup>-3</sup></td>
 <td>2‑4 0.36, 6‑12 0.24, 5‑11 0.01</td>
-<td>9.312, 4.386 × 10<sup>-3</sup></td>
-<td>9.312, 4.386 × 10<sup>-3</sup></td>
+<td>+0.000%, −0.000%</td>
+<td>+2.21%, −1.21%</td>
+<td>9.014, 4.454 × 10<sup>-3</sup></td>
 </tr>
 <tr class="odd">
 <td>1.7</td>
 <td>7.36</td>
 <td>3.162 × 10<sup>14</sup></td>
 <td>1.518 × 10<sup>17</sup></td>
-<td>10.82</td>
-<td>3.425 × 10<sup>-3</sup></td>
-<td>2‑4 0.65</td>
-<td>14.74, 1.048 × 10<sup>-3</sup></td>
-<td>14.74, 1.049 × 10<sup>-3</sup></td>
+<td>8.948</td>
+<td>3.890 × 10<sup>-3</sup></td>
+<td>2‑4 0.63</td>
+<td>+0.001%, −0.001%</td>
+<td>+20.9%, −12.0%</td>
+<td>12.61, 1.127 × 10<sup>-3</sup></td>
 </tr>
 <tr class="even">
 <td>1.75</td>
 <td>5.41</td>
 <td>3.162 × 10<sup>14</sup></td>
 <td>8.116 × 10<sup>16</sup></td>
-<td>6.762</td>
-<td>5.958 × 10<sup>-3</sup></td>
-<td>2‑4 0.64</td>
-<td>8.864, 1.712 × 10<sup>-3</sup></td>
-<td>8.864, 1.714 × 10<sup>-3</sup></td>
+<td>5.896</td>
+<td>6.576 × 10<sup>-3</sup></td>
+<td>2‑4 0.63</td>
+<td>+0.001%, −0.001%</td>
+<td>+14.7%, −9.40%</td>
+<td>7.861, 1.857 × 10<sup>-3</sup></td>
 </tr>
 <tr class="odd">
 <td>1.8</td>
 <td>4.64</td>
 <td>1.000 × 10<sup>14</sup></td>
 <td>6.019 × 10<sup>16</sup></td>
-<td>8.15</td>
-<td>5.550 × 10<sup>-3</sup></td>
-<td>2‑4 0.65</td>
-<td>9.85, 1.736 × 10<sup>-3</sup></td>
-<td>9.85, 1.737 × 10<sup>-3</sup></td>
+<td>6.865</td>
+<td>6.240 × 10<sup>-3</sup></td>
+<td>2‑4 0.63</td>
+<td>+0.001%, −0.001%</td>
+<td>+18.7%, −11.1%</td>
+<td>9.153, 1.837 × 10<sup>-3</sup></td>
 </tr>
 <tr class="even">
 <td>1.85</td>
 <td>3.98</td>
 <td>3.162 × 10<sup>13</sup></td>
 <td>4.403 × 10<sup>16</sup></td>
-<td>8.968</td>
-<td>5.409 × 10<sup>-3</sup></td>
-<td>2‑4 0.64</td>
-<td>11.82, 1.673 × 10<sup>-3</sup></td>
-<td>11.82, 1.674 × 10<sup>-3</sup></td>
+<td>7.942</td>
+<td>5.922 × 10<sup>-3</sup></td>
+<td>2‑4 0.63</td>
+<td>+0.001%, −0.001%</td>
+<td>+12.9%, −8.67%</td>
+<td>10.59, 1.804 × 10<sup>-3</sup></td>
 </tr>
 </tbody>
 </table></div>
@@ -1527,45 +1540,173 @@ reference, not re-chosen):</p>
 <code>extras()</code> added on 2026-12-13 (an electron capture on every
 nucleus whose capture is open, ⁷Be’s in-core rate carried at its own
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
-as A8 gives it, and 1-3 + p → ⁴He at the strength’s d + p rate): it
-equals the old law at every point, so every change in the law is
-theirs.</p>
-<p><strong>What moved, and why.</strong> At the analogues’ centres
+as A8 gives it, and 1-3 + p → ⁴He at the strength’s d + p rate), so the
+law with and without them separates what the capture changed.</p>
+<p><strong>What the audit found (Astra, 2026-12-14).</strong> Our burns
+had used backward Euler with steps of up to 25% change in any abundance,
+no control on the time error, and the time of the first step past half
+the hydrogen. Astra’s SciPy BDF and Radau, at tight tolerances, gave
+half-lives 1.4–4% shorter at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+≤ 1.65 and 11–17% shorter from 1.7, about 6% of the error the clock and
+the rest the overshoot past the target; across the whole table 634 of
+2316 half-lives were off by more than 10%. The fix
+(<code>fusion/js/stiff.js</code>, now the default in
+<code>net4.js</code> and <code>net.js</code>): each step is one
+backward-Euler step and two half steps, their difference the local error
+(kept only within
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>Y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>10</mn></mrow></msup></mrow><annotation encoding="application/x-tex">10^{-5}|Y| + 10^{-10}</annotation></semantics></math>
+for every species), the state taken their Richardson combination (second
+order); the step that crosses the target is redone at a shorter step
+until the hydrogen lands on it to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mo>−</mo><mn>8</mn></mrow></msup><annotation encoding="application/x-tex">10^{-8}</annotation></semantics></math>.
+The table was rebuilt on it, with the temperature grid refined to 60
+points a decade (Astra found the table’s bilinear interpolation off by
+up to 4% between the old cells at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+≤ 1.65). The old loop is kept (<code>legacy: true</code>) only for the
+widgets. <strong>Our world’s calibration moves with it:</strong> the
+book’s zero-age Sun, burnt at fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>
+by the same integrator on REACLIB, halves its hydrogen in 10.4 Gyr, not
+11.1; the Sun analogue is still the star whose zero-age core matches
+ours, at the corrected number.</p>
+<p><strong>Agreement now.</strong> At every point above and at the
+corner, ours against Astra’s BDF agree within 0.002% in both
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">t_{1/2}</annotation></semantics></math>
-falls to ×0.52–0.58 at
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>ε</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar\varepsilon</annotation></semantics></math>;
+the old loop’s half-lives were 1.4–4.2% long at
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
-= 1.55–1.65 (×0.98 at 1.5152) and to ×0.73–0.83 from 1.7, where helium-3
-had stranded and now ends as helium-4. At 1.55–1.65 helium-3 never
-stranded; there the capture and 1-3 + p make a shortcut past ³He + ³He
-(removing the capture alone restores the old
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">t_{1/2}</annotation></semantics></math>).
-One corner moved far more than expected: at
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
-= 1.5152 above ~46 MK and high density, up to ×93 in
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>ε</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar\varepsilon</annotation></semantics></math>.
-At 73.6 MK and 3.162 × 10<sup>16</sup> kg/m⁴,
+≤ 1.65 and 13–21% from 1.7 (its
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>ε</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar\varepsilon</annotation></semantics></math>
-is 8.637 × 10<sup>5</sup> W/kg against 1.490 × 10<sup>5</sup> before
-(×5.8), and 1.490 × 10<sup>5</sup> with 5-9’s capture alone removed:
-where a core burns in years, 5-9’s β⁺ decay was the climb’s waiting
-point, and its capture, 160× faster, opens it. That capture carries
-⁷Be’s rate with no density scaling, so the corner’s size follows that
-convention. No Sun analogue (12–23 MK) and no aged star reaches it; the
+1.2–12.0% off). Between cells, at each strength’s Sun analogue centre
+after the rerun, the table’s bilinear value (in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">\ln T</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\ln\rho</annotation></semantics></math>;
+<code>mainseq.mjs</code>’s lookup) against a direct burn at that exact
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>:</p>
+<div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math></th>
+<th>analogue
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">h</mi></mrow></msub><annotation encoding="application/x-tex">M_\mathrm{Ch}</annotation></semantics></math>)</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>c</mi></msub><annotation encoding="application/x-tex">T_c</annotation></semantics></math>
+(MK)</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ρ</mi><mi>c</mi></msub><annotation encoding="application/x-tex">\rho_c</annotation></semantics></math>
+(kg/m⁴)</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">t_{1/2}</annotation></semantics></math>,
+direct (Gyr)</th>
+<th>table over direct:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">t_{1/2}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>ε</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar\varepsilon</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.5152</td>
+<td>0.7768</td>
+<td>20.84</td>
+<td>4.301 × 10<sup>16</sup></td>
+<td>10.63</td>
+<td>−0.14%, +0.13%</td>
+</tr>
+<tr class="even">
+<td>1.55</td>
+<td>0.9533</td>
+<td>17.99</td>
+<td>1.198 × 10<sup>16</sup></td>
+<td>9.802</td>
+<td>+0.89%, −0.89%</td>
+</tr>
+<tr class="odd">
+<td>1.6</td>
+<td>0.9188</td>
+<td>12.44</td>
+<td>3.178 × 10<sup>15</sup></td>
+<td>10.9</td>
+<td>−0.13%, +0.17%</td>
+</tr>
+<tr class="even">
+<td>1.65</td>
+<td>0.929</td>
+<td>9.05</td>
+<td>8.403 × 10<sup>14</sup></td>
+<td>10.9</td>
+<td>−0.17%, +0.30%</td>
+</tr>
+<tr class="odd">
+<td>1.7</td>
+<td>0.95</td>
+<td>7.18</td>
+<td>3.076 × 10<sup>14</sup></td>
+<td>10.34</td>
+<td>+0.032%, −0.032%</td>
+</tr>
+<tr class="even">
+<td>1.75</td>
+<td>0.9521</td>
+<td>5.79</td>
+<td>1.266 × 10<sup>14</sup></td>
+<td>10.34</td>
+<td>+0.027%, −0.027%</td>
+</tr>
+<tr class="odd">
+<td>1.8</td>
+<td>0.9545</td>
+<td>4.77</td>
+<td>5.694 × 10<sup>13</sup></td>
+<td>10.34</td>
+<td>+0.033%, −0.033%</td>
+</tr>
+<tr class="even">
+<td>1.85</td>
+<td>0.9559</td>
+<td>3.94</td>
+<td>2.596 × 10<sup>13</sup></td>
+<td>10.35</td>
+<td>+0.035%, −0.036%</td>
+</tr>
+</tbody>
+</table></div>
+<p>within 0.89% everywhere (the gate is 1%).</p>
+<p><strong>What the capture moved.</strong> At the cells
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">t_{1/2}</annotation></semantics></math>
+with the added reactions over without is ×0.53–0.58 at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+= 1.55–1.65 (×0.98 at 1.5152) and ×0.71–0.75 from 1.7, where helium-3
+had stranded and now ends as helium-4. At 1.55–1.65 helium-3 never
+stranded; there the capture and 1-3 + p make a shortcut past ³He + ³He.
+One corner moved far more: at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+= 1.5152 above ~46 MK and high density. At 73.6 MK and 3.162 ×
+10<sup>16</sup> kg/m⁴,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>ε</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar\varepsilon</annotation></semantics></math>
+is 8.891 × 10<sup>5</sup> W/kg against 1.521 × 10<sup>5</sup> without
+the added (×5.8), and 1.521 × 10<sup>5</sup> with 5-9’s capture alone
+removed: where a core burns in years, 5-9’s β⁺ decay was the climb’s
+waiting point, and its capture, 160× faster, opens it (Astra:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow></msub><annotation encoding="application/x-tex">Q_\mathrm{EC}</annotation></semantics></math>
+= +1.119 MeV, open). That capture carries ⁷Be’s rate with no density
+scaling. Astra tested scaling it with the electron density: the
+reference cells moved by under 0.002%, the corner by −28% to ×1.6. No
+Sun analogue (12–23 MK) and no aged star reaches the corner; the
 zero-age 2–5
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">h</mi></mrow></msub><annotation encoding="application/x-tex">M_\mathrm{Ch}</annotation></semantics></math>
 stars at
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
 = 10⁻¹¹ do.</p>
-<p><strong>Agreement:</strong>
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">t_{1/2}</annotation></semantics></math>
-and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>ε</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar\varepsilon</annotation></semantics></math>
-within 1% at every point, with your own integrator. <strong>Questions we
-would like answered besides:</strong> is a capture on 5-9 open at all on
-these bindings
-(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow></msub><mo>=</mo><msub><mi>B</mi><mi mathvariant="normal">d</mi></msub><mo>−</mo><mi>B</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>m</mi><mi>n</mi></msub><mo>−</mo><msub><mi>m</mi><mi>p</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>m</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">Q_\mathrm{EC} = B_\mathrm{d} - B - (m_n - m_p) + m_e</annotation></semantics></math>,
-with d the daughter), and should a plasma capture’s rate scale with the
-electron density here, which the network’s never has?</p>
 <p><strong>It would overturn the rerun</strong> if any point’s
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">t_{1/2}</annotation></semantics></math>
 or
@@ -1573,7 +1714,10 @@ or
 is off by more than 10%: every Sun analogue is chosen on
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msub><annotation encoding="application/x-tex">t_{1/2}</annotation></semantics></math>,
 so the stars of sections 3–5 would be chosen on a wrong law.</p>
-<p><strong>Audit status: open.</strong></p>
+<p><strong>Audit status: audited 2026-12-14 (Astra, A9); the integrator
+found wrong and fixed, the table rebuilt, and the corrected law agreeing
+with Astra’s BDF at every point.</strong> The capture’s density scaling
+is carried as stated.</p>
 <h2 id="what-this-sheet-does-not-test">What this sheet does not
 test</h2>
 <p>Each is declared in the paper and carried as a band or a stated
@@ -1614,8 +1758,8 @@ node four/fusion/tools/he3gap4.mjs svm 3 1 n=150 out=v-3-1.json
 node four/fusion/tools/he3gap4.mjs svm 4 1.5152 n=150 out=v-4-1.5152.json    # and each strength to 1.85
 node four/fusion/tools/he3gap4.mjs run 4 1.5152 1 out=r-4-1.5152-1.json      # seeds 1 and 2; d 3 s 1 for ours
 node four/fusion/tools/he3gap4.mjs merge r-*.json v-*.json out=he3gap4.json
-# A9 (seconds; before= an eps4.json from before the capture, for the last column)
-node four/fusion/tools/eps4check.mjs before=&lt;older eps4.json&gt;
+# A9 (a few minutes)
+node four/fusion/tools/eps4check.mjs
 # then every number on this page and in the paper, re-read from what those wrote
 node four/papers/p2/build.mjs</code></pre>
 <p>A check that no longer holds stops the last step.</p>

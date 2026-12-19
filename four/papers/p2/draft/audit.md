@@ -288,8 +288,8 @@ The methods page states each, and an independent four-dimensional structure code
 least expect. Short of it, re-run ours: each star is deterministic, and a run on another machine should reproduce its
 age to within its step control.
 
-**What we found:** of the 29 Sun analogues, 28 burn half their central hydrogen, in 9.6–147 Gyr.
-At $s$ = 1.5152 and $G$ = 10^−14^, 10^−17^ and 10^−20^ of ours: 36, 104, 147 Gyr. On Ledoux's and Schwarzschild's criteria for the
+**What we found:** of the 32 Sun analogues, 31 burn half their central hydrogen, in 9.7–153 Gyr.
+At $s$ = 1.5152 and $G$ = 10^−14^, 10^−17^ and 10^−20^ of ours: 37, 108, 153 Gyr. On Ledoux's and Schwarzschild's criteria for the
 stirred core's edge, 27 of 45 stars agree to 2% and the rest part by up to 46%.
 
 **Agreement:** a re-run's half-hydrogen age within 1%.
@@ -448,7 +448,8 @@ in the gap (ours, a little higher in $E$ as a smaller basis should be: −6.8954
 ## A9. The energy law on the corrected network: how fast a fresh four-dimensional core burns {#a9}
 
 *Added 2026-12-14, after the network gained helium-3's capture (A8) and before sections 3–5 are rerun on the new law.
-The rerun's rule and expectations were fixed first (the ledger, S1, "Sections 3–5 rerun").*
+The rerun's rule and expectations were fixed first (the ledger, S1, "Sections 3–5 rerun"). Audited the same day; the
+audit found the integrator wrong, and this item now states the corrected law.*
 
 **Problem.** This one cannot be posed without our network, so it checks the burning and the bookkeeping, not the rates.
 Take `four/fusion/data4.js` at a strength $s$ as given: its species (charge $Z$, neutrons $N$, binding $B$ in MeV) and
@@ -460,43 +461,71 @@ network's own p + p rate equals the absolute 4D p + p rate; the table gives it p
 0.25 by mass; hold $T$ and $\rho$ fixed; stop when half the hydrogen is gone. Report $t_{1/2}$ and
 $\bar\varepsilon = -\Delta M/(m_u\,t_{1/2})$ in W/kg, with $\Delta M = \sum_i \Delta Y_i\,(Z_i m_H + N_i m_n - B_i)$,
 $m_H$ = 938.783 and $m_n$ = 939.565 MeV (the atomic rest mass lost; no neutrino share taken off). The points are the
-table's cells nearest each strength's $G$ = 10⁻¹⁷ Sun analogue's centre as section 3 has it now (a fixed reference, not
-re-chosen):
+table's cells nearest each strength's $G$ = 10⁻¹⁷ Sun analogue's centre as section 3 had it when the item was posed (a
+fixed reference, not re-chosen):
 
-| $s$ | $T$ (MK) | $\rho$ (kg/m⁴) | $\rho_\mathrm{ref}$ (kg/m⁴) | $t_{1/2}$ (Gyr) | $\bar\varepsilon$ (W/kg) | ash at $t_{1/2}$ (by mass, ≥ 1%) | without the added: $t_{1/2}$, $\bar\varepsilon$ | before the capture: $t_{1/2}$, $\bar\varepsilon$ |
-|---|---|---|---|---|---|---|---|---|
-| 1.5152 | 21.54 | 3.162 × 10^16^ | 1.297 × 10^18^ | 7.808 | 5.778 × 10^-3^ | 10‑20 0.58, 10‑21 0.03, 9‑19 0.01 | 7.958, 5.670 × 10^-3^ | 7.958, 5.670 × 10^-3^ |
-| 1.55 | 18.48 | 1.000 × 10^16^ | 9.541 × 10^17^ | 10.34 | 4.254 × 10^-3^ | 9‑18 0.56, 9‑19 0.02, 8‑17 0.02, 8‑16 0.02, 2‑4 0.01 | 19.76, 2.245 × 10^-3^ | 19.76, 2.245 × 10^-3^ |
-| 1.6 | 13.59 | 3.162 × 10^15^ | 5.150 × 10^17^ | 6.442 | 5.654 × 10^-3^ | 7‑14 0.30, 2‑4 0.30, 7‑15 0.02 | 11.03, 3.450 × 10^-3^ | 11.03, 3.450 × 10^-3^ |
-| 1.65 | 10.00 | 1.000 × 10^15^ | 2.779 × 10^17^ | 5.043 | 7.829 × 10^-3^ | 2‑4 0.36, 6‑12 0.24, 5‑11 0.01 | 9.312, 4.386 × 10^-3^ | 9.312, 4.386 × 10^-3^ |
-| 1.7 | 7.36 | 3.162 × 10^14^ | 1.518 × 10^17^ | 10.82 | 3.425 × 10^-3^ | 2‑4 0.65 | 14.74, 1.048 × 10^-3^ | 14.74, 1.049 × 10^-3^ |
-| 1.75 | 5.41 | 3.162 × 10^14^ | 8.116 × 10^16^ | 6.762 | 5.958 × 10^-3^ | 2‑4 0.64 | 8.864, 1.712 × 10^-3^ | 8.864, 1.714 × 10^-3^ |
-| 1.8 | 4.64 | 1.000 × 10^14^ | 6.019 × 10^16^ | 8.15 | 5.550 × 10^-3^ | 2‑4 0.65 | 9.85, 1.736 × 10^-3^ | 9.85, 1.737 × 10^-3^ |
-| 1.85 | 3.98 | 3.162 × 10^13^ | 4.403 × 10^16^ | 8.968 | 5.409 × 10^-3^ | 2‑4 0.64 | 11.82, 1.673 × 10^-3^ | 11.82, 1.674 × 10^-3^ |
+| $s$ | $T$ (MK) | $\rho$ (kg/m⁴) | $\rho_\mathrm{ref}$ (kg/m⁴) | $t_{1/2}$ (Gyr) | $\bar\varepsilon$ (W/kg) | ash at $t_{1/2}$ (by mass, ≥ 1%) | ours over Astra's: $t_{1/2}$, $\bar\varepsilon$ | the old loop over ours: $t_{1/2}$, $\bar\varepsilon$ | without the added: $t_{1/2}$, $\bar\varepsilon$ |
+|---|---|---|---|---|---|---|---|---|---|
+| 1.5152 | 21.54 | 3.162 × 10^16^ | 1.297 × 10^18^ | 7.591 | 5.943 × 10^-3^ | 10‑20 0.58, 10‑21 0.03, 9‑19 0.01 | +0.002%, −0.002% | +2.86%, −2.77% | 7.779, 5.802 × 10^-3^ |
+| 1.55 | 18.48 | 1.000 × 10^16^ | 9.541 × 10^17^ | 10.19 | 4.309 × 10^-3^ | 9‑18 0.56, 9‑19 0.02, 8‑17 0.02, 8‑16 0.02, 2‑4 0.01 | +0.000%, −0.000% | +1.42%, −1.28% | 19.14, 2.308 × 10^-3^ |
+| 1.6 | 13.59 | 3.162 × 10^15^ | 5.150 × 10^17^ | 6.181 | 5.750 × 10^-3^ | 2‑4 0.30, 7‑14 0.29, 7‑15 0.02 | +0.000%, −0.000% | +4.21%, −1.67% | 10.7, 3.507 × 10^-3^ |
+| 1.65 | 10.00 | 1.000 × 10^15^ | 2.779 × 10^17^ | 4.934 | 7.925 × 10^-3^ | 2‑4 0.36, 6‑12 0.24, 5‑11 0.01 | +0.000%, −0.000% | +2.21%, −1.21% | 9.014, 4.454 × 10^-3^ |
+| 1.7 | 7.36 | 3.162 × 10^14^ | 1.518 × 10^17^ | 8.948 | 3.890 × 10^-3^ | 2‑4 0.63 | +0.001%, −0.001% | +20.9%, −12.0% | 12.61, 1.127 × 10^-3^ |
+| 1.75 | 5.41 | 3.162 × 10^14^ | 8.116 × 10^16^ | 5.896 | 6.576 × 10^-3^ | 2‑4 0.63 | +0.001%, −0.001% | +14.7%, −9.40% | 7.861, 1.857 × 10^-3^ |
+| 1.8 | 4.64 | 1.000 × 10^14^ | 6.019 × 10^16^ | 6.865 | 6.240 × 10^-3^ | 2‑4 0.63 | +0.001%, −0.001% | +18.7%, −11.1% | 9.153, 1.837 × 10^-3^ |
+| 1.85 | 3.98 | 3.162 × 10^13^ | 4.403 × 10^16^ | 7.942 | 5.922 × 10^-3^ | 2‑4 0.63 | +0.001%, −0.001% | +12.9%, −8.67% | 10.59, 1.804 × 10^-3^ |
 
 "Without the added" drops the reactions `rates4.mjs` `extras()` added on 2026-12-13 (an electron capture on every nucleus
 whose capture is open, ⁷Be's in-core rate carried at its own $Q$ as A8 gives it, and 1-3 + p → ⁴He at the strength's
-d + p rate): it equals the old law at every point, so every change in the law is theirs.
+d + p rate), so the law with and without them separates what the capture changed.
 
-**What moved, and why.** At the analogues' centres $t_{1/2}$ falls to ×0.52–0.58 at $s$ = 1.55–1.65
-(×0.98 at 1.5152) and to ×0.73–0.83 from 1.7, where helium-3 had stranded and now ends as helium-4.
-At 1.55–1.65 helium-3 never stranded; there the capture and 1-3 + p make a shortcut past ³He + ³He (removing the capture
-alone restores the old $t_{1/2}$). One corner moved far more than expected: at $s$ = 1.5152 above ~46 MK and high
-density, up to ×93 in $\bar\varepsilon$. At 73.6 MK and 3.162 × 10^16^ kg/m⁴, $\bar\varepsilon$ is 8.637 × 10^5^ W/kg against
-1.490 × 10^5^ before (×5.8), and 1.490 × 10^5^ with 5-9's capture alone removed: where a core burns in years, 5-9's β⁺
-decay was the climb's waiting point, and its capture, 160× faster, opens it. That capture carries ⁷Be's rate with no
-density scaling, so the corner's size follows that convention. No Sun analogue (12–23 MK) and no aged star reaches it;
-the zero-age 2–5 $M_\mathrm{Ch}$ stars at $G$ = 10⁻¹¹ do.
+**What the audit found (Astra, 2026-12-14).** Our burns had used backward Euler with steps of up to 25% change in any
+abundance, no control on the time error, and the time of the first step past half the hydrogen. Astra's SciPy BDF and
+Radau, at tight tolerances, gave half-lives 1.4–4% shorter at $s$ ≤ 1.65 and 11–17% shorter from 1.7, about 6% of the
+error the clock and the rest the overshoot past the target; across the whole table 634 of 2316 half-lives were off by
+more than 10%. The fix (`fusion/js/stiff.js`, now the default in `net4.js` and `net.js`): each step is one
+backward-Euler step and two half steps, their difference the local error (kept only within $10^{-5}|Y| + 10^{-10}$
+for every species), the state taken their Richardson combination (second order); the step that crosses the target is
+redone at a shorter step until the hydrogen lands on it to $10^{-8}$. The table was rebuilt on it, with the temperature
+grid refined to 60 points a decade (Astra found the table's bilinear interpolation off by up to 4% between the old
+cells at $s$ ≤ 1.65). The old loop is kept (`legacy: true`) only for the widgets. **Our world's calibration moves with
+it:** the book's zero-age Sun, burnt at fixed $T$, $\rho$ by the same integrator on REACLIB, halves its hydrogen in 10.4
+Gyr, not 11.1; the Sun analogue is still the star whose zero-age core matches ours, at the corrected number.
 
-**Agreement:** $t_{1/2}$ and $\bar\varepsilon$ within 1% at every point, with your own integrator. **Questions we would
-like answered besides:** is a capture on 5-9 open at all on these bindings ($Q_\mathrm{EC} = B_\mathrm{d} - B - (m_n -
-m_p) + m_e$, with d the daughter), and should a plasma capture's rate scale with the electron density here, which the
-network's never has?
+**Agreement now.** At every point above and at the corner, ours against Astra's BDF agree within 0.002% in both
+$t_{1/2}$ and $\bar\varepsilon$; the old loop's half-lives were 1.4–4.2% long at $s$ ≤ 1.65 and
+13–21% from 1.7 (its $\bar\varepsilon$ 1.2–12.0% off). Between cells, at each
+strength's Sun analogue centre after the rerun, the table's bilinear value (in $\ln T$, $\ln\rho$; `mainseq.mjs`'s
+lookup) against a direct burn at that exact $T$, $\rho$:
+
+| $s$ | analogue ($M_\mathrm{Ch}$) | $T_c$ (MK) | $\rho_c$ (kg/m⁴) | $t_{1/2}$, direct (Gyr) | table over direct: $t_{1/2}$, $\bar\varepsilon$ |
+|---|---|---|---|---|---|
+| 1.5152 | 0.7768 | 20.84 | 4.301 × 10^16^ | 10.63 | −0.14%, +0.13% |
+| 1.55 | 0.9533 | 17.99 | 1.198 × 10^16^ | 9.802 | +0.89%, −0.89% |
+| 1.6 | 0.9188 | 12.44 | 3.178 × 10^15^ | 10.9 | −0.13%, +0.17% |
+| 1.65 | 0.929 | 9.05 | 8.403 × 10^14^ | 10.9 | −0.17%, +0.30% |
+| 1.7 | 0.95 | 7.18 | 3.076 × 10^14^ | 10.34 | +0.032%, −0.032% |
+| 1.75 | 0.9521 | 5.79 | 1.266 × 10^14^ | 10.34 | +0.027%, −0.027% |
+| 1.8 | 0.9545 | 4.77 | 5.694 × 10^13^ | 10.34 | +0.033%, −0.033% |
+| 1.85 | 0.9559 | 3.94 | 2.596 × 10^13^ | 10.35 | +0.035%, −0.036% |
+
+within 0.89% everywhere (the gate is 1%).
+
+**What the capture moved.** At the cells $t_{1/2}$ with the added reactions over without is ×0.53–0.58 at
+$s$ = 1.55–1.65 (×0.98 at 1.5152) and ×0.71–0.75 from 1.7, where helium-3 had stranded and now ends as
+helium-4. At 1.55–1.65 helium-3 never stranded; there the capture and 1-3 + p make a shortcut past ³He + ³He. One corner
+moved far more: at $s$ = 1.5152 above ~46 MK and high density. At 73.6 MK and 3.162 × 10^16^ kg/m⁴, $\bar\varepsilon$ is
+8.891 × 10^5^ W/kg against 1.521 × 10^5^ without the added (×5.8), and 1.521 × 10^5^ with 5-9's capture alone removed: where
+a core burns in years, 5-9's β⁺ decay was the climb's waiting point, and its capture, 160× faster, opens it (Astra:
+$Q_\mathrm{EC}$ = +1.119 MeV, open). That capture carries ⁷Be's rate with no density scaling. Astra tested scaling it
+with the electron density: the reference cells moved by under 0.002%, the corner by −28% to ×1.6. No Sun analogue
+(12–23 MK) and no aged star reaches the corner; the zero-age 2–5 $M_\mathrm{Ch}$ stars at $G$ = 10⁻¹¹ do.
 
 **It would overturn the rerun** if any point's $t_{1/2}$ or $\bar\varepsilon$ is off by more than 10%: every Sun analogue
 is chosen on $t_{1/2}$, so the stars of sections 3–5 would be chosen on a wrong law.
 
-**Audit status: open.**
+**Audit status: audited 2026-12-14 (Astra, A9); the integrator found wrong and fixed, the table rebuilt, and the
+corrected law agreeing with Astra's BDF at every point.** The capture's density scaling is carried as stated.
 
 ## What this sheet does not test
 
@@ -533,8 +562,8 @@ node four/fusion/tools/he3gap4.mjs svm 3 1 n=150 out=v-3-1.json
 node four/fusion/tools/he3gap4.mjs svm 4 1.5152 n=150 out=v-4-1.5152.json    # and each strength to 1.85
 node four/fusion/tools/he3gap4.mjs run 4 1.5152 1 out=r-4-1.5152-1.json      # seeds 1 and 2; d 3 s 1 for ours
 node four/fusion/tools/he3gap4.mjs merge r-*.json v-*.json out=he3gap4.json
-# A9 (seconds; before= an eps4.json from before the capture, for the last column)
-node four/fusion/tools/eps4check.mjs before=<older eps4.json>
+# A9 (a few minutes)
+node four/fusion/tools/eps4check.mjs
 # then every number on this page and in the paper, re-read from what those wrote
 node four/papers/p2/build.mjs
 ```

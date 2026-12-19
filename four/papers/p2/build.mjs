@@ -101,7 +101,7 @@ export function numbers() {
   // window C: the lifetimes (data/lifetimes.json from fusion/tools/lifetimes4.mjs) and the energy law (fusion/eps4.json)
   Object.assign(t, lifeNumbers(t, SN, nameOf));
   // stars that age: our Sun by atom/tools/evolve.mjs against standard solar models (data/evolvecheck.json, fusion/tools/suncheck.mjs)
-  Object.assign(t, ageNumbers(), opacityNumbers(), ages4Numbers(), bracketNumbers(), galaxyNumbers(), ash4Numbers(), yields4Numbers(), egravNumbers(), statusNumbers(), methodNumbers(), auditNumbers(), eps4Numbers());
+  Object.assign(t, ageNumbers(), opacityNumbers(), ages4Numbers(), bracketNumbers(), agesDiamonds(), galaxyNumbers(), ash4Numbers(), yields4Numbers(), egravNumbers(), statusNumbers(), methodNumbers(), auditNumbers(), eps4Numbers());
   for (const k of Object.keys(t)) if (typeof t[k] === "string") t[k] = t[k].replace(/(\d)-(\d)/g, "$1–$2").replace(/^-/, "−");
   // the provenance ledger, checked against the data (the supplement's S1); after the dash pass, which would turn its
   // nuclide names (5-11), dates and run names into ranges
@@ -136,13 +136,27 @@ function lifeNumbers(t0, SN, nameOf) {
   const sPast = [...new Set(kinds("past helium").map((r) => r.s))]; t.sPastMax = String(Math.max(...sPast));
   const dis = Gr.filter((r) => { const l = L.find((x) => x.G === r.G && x.s === r.s); return l && (l.sun?.burn?.kind ?? null) !== (r.sun?.burn?.kind ?? null); }); t.nLifeDis = String(dis.length);
   if (dis.length) throw new Error(`lifetimes: the mass models disagree at ${dis.length} points; section 3 says they agree everywhere`);
-  const pairs = Gr.filter((r) => r.sun && L.find((x) => x.G === r.G && x.s === r.s)?.sun), dm = pairs.map((r) => Math.abs(r.sun.m / L.find((x) => x.G === r.G && x.s === r.s).sun.m - 1));
-  t.nPairs = String(pairs.length); t.dmMax = pct(Math.max(...dm));
-  const he3to = (s) => GS.find((g) => L.find((r) => r.G === g && r.s === s)?.sun?.burn.kind === "helium"); t.he3GoneAt = Gs(he3to(1.85));
+  // the two mass models: compared on the present data when it holds grid sequences, else the last comparison (data/massmodels.json,
+  // the network before helium-3's capture; the grid model can't be rebaked)
+  const pairs = Gr.length ? Gr.filter((r) => r.sun && L.find((x) => x.G === r.G && x.s === r.s)?.sun).map((r) => ({ mGrid: r.sun.m, mLadder: L.find((x) => x.G === r.G && x.s === r.s).sun.m, kindGrid: r.sun.burn.kind, kindLadder: L.find((x) => x.G === r.G && x.s === r.s).sun.burn.kind })) : J("massmodels.json").pairs;
+  if (!pairs.length || pairs.some((p) => p.kindGrid !== p.kindLadder)) throw new Error("section 3 says the two mass models agree at every point both found an analogue");
+  t.nPairs = String(pairs.length); t.dmMax = pct(Math.max(...pairs.map((p) => Math.abs(p.mGrid / p.mLadder - 1)))); t.massModelsNow = Gr.length ? "yes" : "no";
+  if (Gr.length) throw new Error("lifetimes.json holds grid sequences again: section 3 says the present network's are the adopted model's alone");
+  // the line between past helium and helium: s past helium at every G, the first s that isn't, and where s up to sPastMax climbs
+  const sAll = [...new Set(S.map((r) => r.s))].sort((a, b) => a - b), allPast = sAll.filter((s) => S.filter((r) => r.s === s).every((r) => r.sun.burn.kind === "past helium"));
+  const lastAll = allPast.at(-1), nextS = sAll.find((s) => s > lastAll), heAll = sAll.find((s) => S.filter((r) => r.s >= s).every((r) => r.sun.burn.kind === "helium"));
+  if (kinds("helium-3").length) throw new Error("an analogue centre strands as helium-3; section 3 says none does on the present network");
+  if (allPast.length !== sAll.indexOf(lastAll) + 1 || S.some((r) => r.s > +t.sPastMax && r.sun.burn.kind === "past helium") || S.some((r) => r.s >= heAll && r.sun.burn.kind !== "helium")) throw new Error("section 3's outcome bands are not contiguous in s");
+  const fromG = GS.filter((g) => S.filter((r) => r.G === g && r.s > lastAll && r.s <= +t.sPastMax).every((r) => r.sun.burn.kind === "past helium") && S.some((r) => r.G === g && r.s === +t.sPastMax));
+  if (!fromG.length || GS.filter((g) => g <= fromG[0] && S.some((r) => r.G === g)).some((g) => !fromG.includes(g))) throw new Error("section 3: past helium at s up to sPastMax is not every G from one down");
+  const pc = (s) => { const r = S.find((r) => r.G === 1e-17 && r.s === s); return f(100 * r.sun.burn.past, 0); };
+  Object.assign(t, { sPastAll: String(lastAll), sPastAllNext: String(nextS), sHeAll: String(heAll), pastFromG: Gs(fromG[0]), past16pc: pc(1.6), past165pc: pc(1.65) });
   const o15 = (g) => L.find((r) => r.G === g && r.s === 1.5152)?.sun; t.s15T = GS.filter((g) => o15(g)).map((g) => f(o15(g).Tc / 1e6, 1)).join(", "); t.s15G = GS.filter((g) => o15(g)).map(Gs).join(", ");
   const o17 = o15(1e-17); t.s15top17 = o17.burn.top.filter(([k]) => +k.split("-")[1] >= 8).slice(0, 2).map(([k, x]) => `${nameOf(k)} ${pct(x)}`).join(", ");
   // the analogue's density against the network's reference density
   const rr = E.models.ladder["1.5152"].rhoRef, Ti = (T) => E.T.findIndex((x) => x >= T); t.rhoRefLo = sci(rr[Ti(1e7)], 1); t.rhoRefHi = sci(rr[Ti(5e7) - 1] ?? rr.at(-1), 1);
+  t.epsNT = String(E.T.length); t.epsNR = String(E.rho.length); t.epsTLo = f(E.T[0] / 1e6, 0); t.epsTHi = f(E.T.at(-1) / 1e6, 0); t.epsRLo = sci(E.rho[0], 1); t.epsRHi = sci(E.rho.at(-1), 1);
+  t.epsPerDec = f((E.T.length - 1) / Math.log10(E.T.at(-1) / E.T[0]), 0);
   const rc = S.map((r) => r.sun.rhoc); t.rhocLo = sci(Math.min(...rc), 1); t.rhocHi = sci(Math.max(...rc), 1);
   // temperature sensitivity: ν = −d ln t½ / d ln T of a fresh core, 4D from the table (two grid steps, at 10¹⁶ kg/m⁴), ours from REACLIB at our zero-age centre's density
   const j = E.rho.findIndex((x) => x >= 1e16), nu4 = (s, T) => { const g = E.models.ladder[s].grid, i = Ti(T), a = g[i - 1]?.[j]?.th, b = g[i + 1]?.[j]?.th; return a && b ? -Math.log(b / a) / Math.log(E.T[i + 1] / E.T[i - 1]) : NaN; };
@@ -444,6 +458,12 @@ function galaxyV2Numbers(D, near, at, sg, rg) {
     gx2Band30: prange(m2(30).map((r) => r.groups.band)), gxBand30: prange(m1(30).map((r) => r.groups.band)),
     gxGapLo: String(lo), gxGapHi: String(hi), bpn56: bpn(56), bpn100: bpn(100), bpn274: bpn(274), nseLowest: String(nseLow), fissionZ: String(Math.round(fiss / 5) * 5) };
 }
+// figure 3 draws a Schwarzschild diamond only where bracket4's Ledoux side is ages4's own track (figures/ages.mjs): say whether any is
+function agesDiamonds() {
+  const A = J("ages4.json"), BR = J("bracket4.json"), same = A.stars.filter((x) => x.half && BR.stars.some((y) => y.G === x.G && y.s === x.s && Math.abs(y.m / x.m - 1) < 0.01 && y.ledoux?.half && Math.abs(y.ledoux.half / x.half - 1) < 1e-3));
+  const halved = A.stars.filter((x) => x.half).length;
+  return { agesDiamonds: same.length === halved ? "" : same.length ? "Until the Schwarzschild column on the present network is in, only stars whose track the network did not move can carry one." : "None is drawn yet: the Schwarzschild column on the present network is still running." };
+}
 function bracketNumbers() {
   const B = J("bracket4.json"), both = B.stars.filter((x) => x.vsSchwarzschild != null), close = both.filter((x) => Math.abs(x.vsSchwarzschild) <= 0.02), held = both.filter((x) => Math.abs(x.vsSchwarzschild) > 0.02);
   const pc = (x) => `${Math.round(Math.abs(100 * x))}%`, sig = (x) => String(Number(x.toPrecision(2)));
@@ -607,7 +627,7 @@ addEventListener("message",e=>{if(on&&e.source===on.f.contentWindow&&e.data&&e.d
    anchored; the methods page and supplement S1 stay their own pages, linked at the end. Built from the filled drafts. */
 const PAPER = ["intro.md", "windows.md", "lifetimes.md", "ageing.md", "abundances.md", "discussion.md"];
 export const TITLE2 = "Choosing the nuclear and gravitational laws for four dimensions: how its stars burn and what they make";
-const NOTICE = "::: p-notice\n**Under revision after audit (2026-12-03).** An independent audit found that the electron pressure behind the stars' ending failed silently near the Chandrasekhar mass; corrected, no hydrostatic core below the limit ignites its ash. Everything from the explosions on (their yields, section 5's galaxy and the second generation's mix) is conditional on an ending not yet modelled. The four-dimensional gas's composition is corrected too, and every star rerun on it (section 4's ages, and Schwarzschild's column beside them for the edge comparison). The audit's findings and what has been done about each are on [the audit sheet](audit.html#audit-2026-12-03).\n:::";
+const NOTICE = "::: p-notice\n**Under revision after audit (2026-12-03).** An independent audit found that the electron pressure behind the stars' ending failed silently near the Chandrasekhar mass; corrected, no hydrostatic core below the limit ignites its ash. Everything from the explosions on (their yields, section 5's galaxy and the second generation's mix) is conditional on an ending not yet modelled. The four-dimensional gas's composition is corrected too, and every star rerun on it. Since then helium-3's capture has been added to the network (section 2): sections 3 and 4's ages are rerun with it; section 4's comparison of the two core edges and section 5 are not yet. The audit's findings and what has been done about each are on [the audit sheet](audit.html#audit-2026-12-03).\n:::";
 function assemblePaper(filled) {
   const clean = (md) => md.replace(/<!--[\s\S]*?-->\n?/g, "").trim();
   const sec = (md, n) => clean(md).replace(/^# (.+)$/m, `## ${n} · $1 {#sec-${n}}`).split("\n").map((l, i) => (i > 0 && /^##+ /.test(l) ? `#${l}` : l)).join("\n");
