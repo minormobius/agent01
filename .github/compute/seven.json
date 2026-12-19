@@ -1,0 +1,52 @@
+{
+ "run": "grow7-1",
+ "why": "Layer 7 of the sheet in three dimensions (4,264 corners, 5,887 triangles) with grow2.py, which returns to the last good state when a repair runs away. Twenty variants of the schedule: seeds, slower growth, more widening, smaller buds, a different gap floor. Each checkpoints under grow7/<name>; push the queue again with a new run name to resume the ones that were cut.",
+ "minutes": 330,
+ "groups": [
+  {
+   "name": "grow7-a",
+   "cmds": [
+    "python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 320 --out grow7/a-plain",
+    "python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 320 --out grow7/a-seed1 --seed 1",
+    "python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 320 --out grow7/a-seed2 --seed 2",
+    "python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 320 --out grow7/a-seed3 --seed 3"
+   ]
+  },
+  {
+   "name": "grow7-b",
+   "cmds": [
+    "python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 320 --out grow7/b-slow --dmax 0.005",
+    "python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 320 --out grow7/b-slow-open --dmax 0.005 --opens 12",
+    "python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 320 --out grow7/b-slower --dmax 0.002 --opens 12",
+    "python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 320 --out grow7/b-open --opens 12"
+   ]
+  },
+  {
+   "name": "grow7-c",
+   "cmds": [
+    "python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 320 --out grow7/c-wide --widen 200",
+    "python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 320 --out grow7/c-wide-slow --widen 200 --dmax 0.005 --opens 12",
+    "python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 320 --out grow7/c-wide-seed1 --widen 200 --seed 1",
+    "python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 320 --out grow7/c-wide-floor --widen 200 --floor 0.03"
+   ]
+  },
+  {
+   "name": "grow7-d",
+   "cmds": [
+    "python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 320 --out grow7/d-bud04 --bud 0.04",
+    "python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 320 --out grow7/d-bud04-slow --bud 0.04 --dmax 0.005 --opens 12",
+    "python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 320 --out grow7/d-bud02 --bud 0.02",
+    "python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 320 --out grow7/d-bud04-swing4 --bud 0.04 --swing 4"
+   ]
+  },
+  {
+   "name": "grow7-e",
+   "cmds": [
+    "python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 320 --out grow7/e-floor03 --floor 0.03",
+    "python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 320 --out grow7/e-floor15 --floor 0.15",
+    "python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 320 --out grow7/e-floor15-slow --floor 0.15 --dmax 0.005 --opens 12",
+    "python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 320 --out grow7/e-floor03-slow --floor 0.03 --dmax 0.005"
+   ]
+  }
+ ]
+}

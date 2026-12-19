@@ -67,6 +67,9 @@ Four things are run together in the folklore, and the paper keeps them apart:
 | 5 | 7 | 5,887 | no | 0 (seeds 1, 2, 3) | below 0.00005, 0.00005, 0.00006 |
 | 6 | 7 | 5,887 | no | 0 (seeds 1, 2, 3) | 0.0019, 0.0080, 0.0014 |
 | 8 | 7 | 5,887 | no | 0 (seeds 1, 2, 3) | 0.040, more than 0.05 twice |
+| 5 | 8 | 15,435 | no | 0 | 0.00001 |
+| 4 | 3 | 112 | no | 50, 24, 14 (seeds 2, 3, 4) | 0 |
+| 4 | 4 | 315 | no | 224, 176, 156 (seeds 2, 3, 4) | 0 |
 
 "Stuck" is step (a) failing; it never did. A crossing is a pair of triangles sharing no corner whose
 distance is below 10⁻⁹; the closest approach is exact below 0.05. These are random sheets and prove nothing.

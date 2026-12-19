@@ -58,3 +58,13 @@ the merge flow skips it, and `main` never needs it.
 - One run at a time (`concurrency`). A second push waits for the first run to finish.
 - Artifacts are kept for 7 days. If the collect job fails, the groups' output can still be fetched from the run
   page.
+
+## The seven-around lab's queue
+
+`seven.json` is a second queue with the same shape, for `seven/lab/*.py` (Python: numpy and scipy), run by
+[`seven-compute.yml`](../workflows/seven-compute.yml) on a push of the queue file to `claude/brave-allen-3un2fh`.
+`seven-plan.mjs` refuses anything but `python seven/lab/<tool>.py <plain words>`; `seven-run.mjs` spawns python3
+without a shell. Results go to the orphan branch **`seven-data`**: `tmp/<out>/` is what each command wrote under
+`$SEVEN_DATA` (checkpoints, sheets, its own `status.json`), `runs/<run>/<group>/` the logs. A command cut at the
+deadline resumes from its checkpoint when the queue is pushed again with a new `run` name. Read each command's own
+`tmp/<out>/status.json`: a group shows green whether or not its growth got anywhere.

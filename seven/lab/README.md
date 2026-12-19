@@ -121,6 +121,20 @@ python3 export_page.py sheets/grown_6.json > ../grown.js
 | `verify.py`, `check.mjs` | the two independent checks |
 | `export_page.py` | writes a sheet as `../grown.js` |
 
+## Growing with a way back, and on runners
+
+`grow2.py` is `grow.py` with three changes: it keeps the last state whose lengths were right and returns to it
+when a repair starts trading gap for length (then widens the gap there and comes on with half the step), it
+checkpoints every five minutes and resumes, and it takes its schedule from the command line.
+
+```bash
+python3 grow2.py sheets/grown_6.json 6 --out run7 --minutes 110     # resume by running it again
+python3 verify.py run7/grown_7.json                                 # the from-scratch check
+```
+
+Long runs go to GitHub's runners: edit `.github/compute/seven.json` (a run name, why, groups of up to four
+commands), push it, and read the results on the `seven-data` branch (`.github/compute/README.md`).
+
 ## Layer 7
 
 Not reached. On the first attempt the run stopped before growing anything: buds of the
