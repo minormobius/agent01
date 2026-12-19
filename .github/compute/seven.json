@@ -1,8 +1,35 @@
 {
- "run": "grow8-1",
- "why": "Layer 8 of the sheet in three dimensions (11,173 corners, 15,435 triangles), from the two widest 7-layer sheets of run grow7-1. Three methods: the finisher's small-step method from the buds on (--handover 0), the slow grow2 schedule that reached layer 7 six times out of six, and grow2 handing over part way. Group e grows layer 7 again from the buds with the finisher's method, to see whether it gives a wider sheet to build on. Each checkpoints under its --out; push the queue again with a new run name to resume the ones that were cut.",
+ "run": "four-1",
+ "why": "Four dimensions: grow the never-rejoining sheet layer after layer in R^4 from three layers up (four.py), holding a fixed gap or opening it as far as it goes; and open the 7-layer R^3 sheet into R^4. Plus the sixteen layer-8 runs in R^3 again, which resume from their checkpoints.",
  "minutes": 330,
  "groups": [
+  {
+   "name": "four-a",
+   "cmds": [
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.35 --out four/a-cap35",
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.35 --seed 1 --out four/a-cap35-s1",
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.35 --seed 2 --out four/a-cap35-s2",
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.35 --dmax 0.1 --out four/a-cap35-fast"
+   ]
+  },
+  {
+   "name": "four-b",
+   "cmds": [
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.5 --out four/b-cap50",
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.25 --out four/b-cap25",
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.15 --out four/b-cap15",
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.6 --out four/b-cap60"
+   ]
+  },
+  {
+   "name": "four-c",
+   "cmds": [
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 9 --minutes 310 --dmax 0.05 --out four/c-open",
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 9 --minutes 310 --dmax 0.05 --seed 1 --out four/c-open-s1",
+    "python seven/lab/four.py lift seven/lab/sheets/grown_7.json --minutes 310 --out four/lift7",
+    "python seven/lab/four.py lift seven/lab/sheets/grown_7.json --minutes 310 --amp 0.04 --seed 1 --out four/lift7-s1"
+   ]
+  },
   {
    "name": "grow8-a",
    "cmds": [
@@ -37,15 +64,6 @@
     "python seven/lab/grow2.py seven/lab/sheets/grown_7b.json 7 --minutes 310 --out grow8/d-hand50-b --dmax 0.005 --handover 0.5",
     "python seven/lab/grow2.py seven/lab/sheets/grown_7.json 7 --minutes 310 --out grow8/d-hand90 --dmax 0.005 --handover 0.9",
     "python seven/lab/grow2.py seven/lab/sheets/grown_7b.json 7 --minutes 310 --out grow8/d-hand90-b --dmax 0.005 --handover 0.9"
-   ]
-  },
-  {
-   "name": "grow8-e",
-   "cmds": [
-    "python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 310 --out grow7f/fin --handover 0 --dmax 0.01",
-    "python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 310 --out grow7f/fin-slow --handover 0 --dmax 0.004",
-    "python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 310 --out grow7f/fin-frac5 --handover 0 --dmax 0.01 --frac 0.5",
-    "python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 310 --out grow7f/fin-wide --handover 0 --dmax 0.01 --widen 200"
    ]
   }
  ]

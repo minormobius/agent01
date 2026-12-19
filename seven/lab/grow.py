@@ -8,7 +8,7 @@ from solve import lp_step, polish
 def bud(xold,n,lam=0.04,kappa=2.0):
     """corners of layer n+1 placed within lam of the boundary of the n-layer sheet"""
     V0,T0,_=disk(n); V1,T1,ring=disk(n+1); assert len(xold)==V0
-    x=np.zeros((V1,3)); x[:V0]=xold
+    x=np.zeros((V1,xold.shape[1])); x[:V0]=xold
     nb0=collections.defaultdict(set)
     for t in T0:
         for v in t: nb0[v].update(t)
