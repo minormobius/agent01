@@ -1,4 +1,4 @@
-// node cell/gaze/drill/build-items.mjs [--cache <dir>]
+// node gaze/drill/build-items.mjs [--cache <dir>]
 //
 // Bakes items.json: 240-letter stretches of nine reference genomes, each labelled by what
 // NCBI's annotation says is there. The recipe follows the prokaryotic annotation benchmark

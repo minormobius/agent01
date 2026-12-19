@@ -1,4 +1,4 @@
-// node cell/gaze/gaze.selftest.mjs — known answers for the gazing window's arithmetic.
+// node gaze/gaze.selftest.mjs — known answers for the gazing window's arithmetic.
 import assert from 'node:assert/strict';
 import { clean, parseFasta, revcomp, sixFrames, gcTracks, period3, lagIdentity, chooseK, dotMatches, translate, parseFeatureTable, parseFeatureRows, frameIndex, unannotatedOrfs } from './gaze.js';
 

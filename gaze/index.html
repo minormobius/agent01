@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Genome gazing · learn to read raw DNA, then go looking</title>
+<meta name="description" content="An introduction to genome gazing in eight steps, and three instruments for doing it: a window onto 64,000 letters of raw DNA from public archives, practice problems with the answers hidden, and a loom that redraws the same letters as other pictures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/gaze.css">
+<style>
+:root { --fwd: #338ced; --rev: #e76624; --stop: #fff1c9; }
+.tour { display: grid; }
+.tourhead { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.tourhead .label { margin: 0; }
+.dots { display: flex; gap: 6px; }
+.dots button { width: 26px; height: 26px; padding: 0; border-radius: 50%; font-size: 11px; color: var(--muted); }
+.dots button[aria-current="step"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.dots button.seen { color: var(--fg); border-color: var(--muted); }
+.slide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 26px; padding: 20px 16px; align-items: start; min-height: 430px; }
+.slide[hidden] { display: none; }
+@media (max-width: 900px) { .slide { grid-template-columns: minmax(0, 1fr); min-height: 0; } }
+.slide h2 { font: 600 clamp(21px, 2.6vw, 27px)/1.12 var(--display); margin: 0 0 10px; text-wrap: balance; }
+.slide h2:focus { outline: none; }
+.slide .say p { margin: 0 0 10px; color: var(--muted); max-width: 54ch; }
+.slide .say p b { color: var(--fg); font-weight: 500; }
+.slide .say p.try { margin-top: 14px; font-size: 13px; }
+.fig { min-width: 0; }
+.fig canvas { display: block; width: 100%; }
+.fig .opts { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 0 0 10px; font-size: 13px; }
+.fig .opts label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.fig .opts input[type=range] { width: min(240px, 50vw); }
+.readout { font: 400 12px/1.45 var(--mono); color: var(--muted); margin: 8px 0 0; min-height: 35px; }
+.readout b { color: var(--fg); font-weight: 500; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
+.key i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.key .ramp { display: inline-block; width: 90px; height: 10px; border-radius: 2px; vertical-align: -1px; margin: 0 6px; }
+.tournav { display: flex; gap: 10px; justify-content: space-between; align-items: center; padding: 12px 16px; border-top: 1px solid var(--line); }
+.tournav span { color: var(--muted); font-size: 12.5px; }
+.funnel { list-style: none; margin: 0; padding: 0; display: grid; }
+.funnel li { display: grid; grid-template-columns: 11ch minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--line); }
+.funnel li:first-child { border-top: 0; }
+.funnel b { font: 500 19px/1 var(--mono); color: var(--fg); text-align: right; font-variant-numeric: tabular-nums; }
+.funnel li:last-child b { color: var(--accent); }
+.funnel span { color: var(--muted); font-size: 13.5px; }
+pre.wall { font: 400 12.5px/1.45 var(--mono); margin: 0; padding: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; overflow-x: auto; color: var(--fg); }
+pre.wall .dim { color: var(--muted); } pre.wall .hit { color: var(--stop); font-weight: 500; } pre.wall .span { text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.cuts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.cuts figure { margin: 0; } .cuts canvas { image-rendering: pixelated; background: var(--bg); }
+.cuts figcaption { font: 400 12px/1.4 var(--mono); color: var(--muted); margin-top: 6px; } .cuts figcaption b { color: var(--fg); font-weight: 500; }
+#rep { image-rendering: pixelated; background: var(--bg); }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.choices button[data-state="right"] { border-color: var(--green); color: var(--green); }
+.choices button[data-state="wrong"] { border-color: var(--orange); color: var(--orange); }
+#verdict { margin: 12px 0 0; font-size: 13.5px; color: var(--muted); max-width: 62ch; } #verdict b { color: var(--fg); font-weight: 500; }
+ol.loop { margin: 0; padding: 0 0 0 20px; display: grid; gap: 12px; color: var(--muted); max-width: 62ch; }
+ol.loop b { color: var(--fg); font-weight: 500; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .cards { grid-template-columns: minmax(0, 1fr); } }
+.card { padding: 16px; display: grid; gap: 8px; align-content: start; text-decoration: none; color: inherit; }
+a.card:hover { border-color: var(--muted); }
+.card .eyebrow { color: var(--muted); }
+.card h3 { font: 600 20px/1.15 var(--display); margin: 0; color: var(--fg); }
+.card p { margin: 0; color: var(--muted); font-size: 13.5px; }
+.card .go { color: var(--accent); font: 500 12px/1 var(--mono); margin-top: 4px; }
+h2.band { font: 600 17px/1.2 var(--display); margin: 0 0 -8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="page">
+    <div class="eyebrow">Genome gazing</div>
+    <h1>Learn to read raw DNA, then go looking</h1>
+    <p class="lede">In December 2026 Anthropic published <a href="https://conjectures.claude.com/">270 conjectures</a> about biology. Most began the same way: a model was handed a stretch of raw DNA and asked what looked odd. <b>The archives it read are public, and so is the method.</b> This is a place to learn to read those letters yourself, on your own or with a model beside you. Start with the introduction; it takes about ten minutes.</p>
+  </header>
+
+  <section class="panel tour" id="start" aria-label="Introduction">
+    <div class="tourhead">
+      <p class="label">Introduction · <span id="count">step 1 of 8</span></p>
+      <div class="dots" id="dots" role="group" aria-label="Steps"></div>
+    </div>
+
+    <article class="slide" data-key="funnel">
+      <div class="say">
+        <h2 tabindex="-1">What happened</h2>
+        <p>Anthropic ran AI agents over public sequence data for weeks. In the largest campaign, which they call <b>genome gazing</b>, a model read a window of DNA with no tools and wrote down anything that seemed new or strange. Other agents, with databases and up to four hours each, then tried to knock the best observations down.</p>
+        <p>What survived was argued over by more agents, then read by scientists. The numbers on the right are from <a href="https://doi.org/10.64898/2026.12.17.774882">the paper</a>.</p>
+        <p>Each one is a <b>conjecture</b>: specific, checkable and not yet tested at a bench.</p>
+      </div>
+      <div class="fig">
+        <ol class="funnel">
+          <li><b>15.4 million</b><span>windows of raw DNA read, each up to 64,000 letters, from 533,564 genomes</span></li>
+          <li><b>280 million</b><span>observations the models wrote down</span></li>
+          <li><b>4.2 million</b><span>reports from agents with tools, which checked the top 1.5%</span></li>
+          <li><b>2.3 million</b><span>distinct leads across three campaigns; gazing gave most of them</span></li>
+          <li><b>331,000</b><span>flagged as promising and worked on further</span></li>
+          <li><b>60,000</b><span>posted to a forum for human review</span></li>
+          <li><b>690</b><span>read closely by 17 scientists</span></li>
+          <li><b>270</b><span>published as conjectures</span></li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="slide" data-key="wall" hidden>
+      <div class="say">
+        <h2 tabindex="-1">What the model was handed</h2>
+        <p>A window of up to <b>64,000 letters</b> and a list of its open reading frames. No organism name, no annotation, no tools.</p>
+        <p>On the right are the first 720 letters of one stretch. A full window is about ninety times this. Every step from here on is a way of making it less of a wall.</p>
+        <p class="try"><a id="try-wall" href="window/">Open this stretch in the window</a></p>
+      </div>
+      <div class="fig"><pre class="wall" id="wall" aria-label="720 letters of DNA"></pre></div>
+    </article>
+
+    <article class="slide" data-key="frames" hidden>
+      <div class="say">
+        <h2 tabindex="-1">Read it in threes</h2>
+        <p>Cells read DNA three letters at a time, and three of the 64 possible triplets mean <b>stop</b>. In random letters a stop turns up about every 21 triplets. A long run without one is unlikely by chance, so it is probably a gene.</p>
+        <p>There are three ways to cut a strand into triplets, and three more on the other strand. Each row is one of the six. <b>Ticks are stops; bars are runs of 300 letters or more with none.</b></p>
+        <p>Pick out the genes, then tick the box to see what biologists annotated. Nine of the twelve genes sit under a bar. The other three are shorter than 300 letters, and six bars have no gene under them: <b>a bar is a candidate, not a gene</b>.</p>
+        <p class="try"><a id="try-frames" href="window/">Open this stretch in the window</a></p>
+      </div>
+      <div class="fig">
+        <div class="opts"><label><input type="checkbox" id="frames-genes">Show the annotated genes</label></div>
+        <canvas id="frames" role="img" aria-label="Six reading frames of 6,600 letters of phage lambda: stop codons as ticks, long open stretches as bars"></canvas>
+        <p class="readout" id="frames-out"></p>
+        <div class="key"><span><i style="background:var(--fwd)"></i>forward strand</span><span><i style="background:var(--rev)"></i>reverse strand</span><span><i style="background:var(--muted);width:2px"></i>stop</span></div>
+      </div>
+    </article>
+
+    <article class="slide" data-key="codons" hidden>
+      <div class="say">
+        <h2 tabindex="-1">The cut matters</h2>
+        <p>Here is one gene cut three ways. Each square is a triplet, coloured by how oily or water-loving its amino acid is. <b>Pale squares are stops.</b></p>
+        <p>Only one cut reads to the end: its single stop is the last square, where the gene finishes. The other two hit a stop within their first eight triplets, and their colours look much the same as the first. Stops find the frame; the colour only shows there is a protein to read.</p>
+        <p class="try"><a id="try-codons" href="loom/">Open this gene in the loom</a></p>
+      </div>
+      <div class="fig">
+        <div class="cuts" id="cuts"></div>
+        <div class="key"><span>amino acid: water-loving<span class="ramp" id="hyd"></span>oily</span><span><i style="background:var(--stop)"></i>stop</span></div>
+      </div>
+    </article>
+
+    <article class="slide" data-key="repeat" hidden>
+      <div class="say">
+        <h2 tabindex="-1">Repeats line up</h2>
+        <p>Write the letters in rows, one small square each. <b>Drag the slider</b> to change how many letters go in a row.</p>
+        <p>At most widths you see static. When the width equals the spacing of a repeat, the copies stack and stripes appear. This is a CRISPR array in <i>E. coli</i>: a short sequence repeated with different spacers between the copies, which is how bacteria keep a record of viruses they have met.</p>
+        <p class="try"><a id="try-repeat" href="loom/">Open this stretch in the loom</a></p>
+      </div>
+      <div class="fig">
+        <div class="opts"><label>Letters a row <input type="range" id="rep-w" min="40" max="80" value="48"><b class="num" id="rep-wv">48</b></label><button type="button" id="rep-find">Find the spacing for me</button></div>
+        <canvas id="rep" role="img" aria-label="1,586 letters of E. coli drawn in rows as coloured squares"></canvas>
+        <p class="readout" id="rep-out"></p>
+        <div class="key" id="rep-key"></div>
+      </div>
+    </article>
+
+    <article class="slide" data-key="recode" hidden>
+      <div class="say">
+        <h2 tabindex="-1">When the rules bend</h2>
+        <p>So far we assumed three stop triplets. Some organisms changed that. In mycoplasmas, <b>TGA means the amino acid tryptophan</b>.</p>
+        <p>This is the minimal cell JCVI-syn3A, a mycoplasma, read by the standard rules. It looks like wreckage. <b>Untick TGA</b>.</p>
+        <p>This is what an oddity looks like: a place where a rule you trusted stops fitting. This one is long known. The catalog has 44 conjectures about genetic codes that are not.</p>
+        <p class="try"><a id="try-recode" href="window/">Open this stretch in the window</a></p>
+      </div>
+      <div class="fig">
+        <div class="opts"><span>Counts as a stop:</span><label><input type="checkbox" checked disabled>TAA</label><label><input type="checkbox" checked disabled>TAG</label><label><input type="checkbox" id="recode-tga" checked>TGA</label><label><input type="checkbox" id="recode-genes">Show the annotated genes</label></div>
+        <canvas id="recode" role="img" aria-label="Six reading frames of 9,100 letters of JCVI-syn3A, with TGA switchable as a stop codon"></canvas>
+        <p class="readout" id="recode-out"></p>
+      </div>
+    </article>
+
+    <article class="slide" data-key="quiz" hidden>
+      <div class="say">
+        <h2 tabindex="-1">Not everything codes for a protein</h2>
+        <p>Some DNA is copied into RNA that does its work as RNA: transfer RNAs, ribosomal RNAs, riboswitches. Reading in threes will not find them. They have their own tells, and you learn them the way you learn bird calls: by <b>meeting a few hundred with the answer hidden</b>.</p>
+        <p>Here is one. Somewhere in these 240 letters is something annotated. What is it?</p>
+        <p class="try"><a href="drill/">320 more in the drills</a></p>
+      </div>
+      <div class="fig">
+        <pre class="wall" id="quiz" aria-label="240 letters of DNA"></pre>
+        <div class="choices" id="choices"></div>
+        <p id="verdict" role="status" aria-live="polite"></p>
+      </div>
+    </article>
+
+    <article class="slide" data-key="loop" hidden>
+      <div class="say">
+        <h2 tabindex="-1">Now go looking</h2>
+        <p>You know what a gene, a repeat and a bent rule look like. That is enough to notice when a stretch does not look like any of them.</p>
+        <p>A mark is <b>a place to look harder, never a finding</b>. In the paper, about 6% of checked reports turned out to be already known, most of the rest were variants or new members of known things, and about 1% were anything categorically new. Those came most often from archaea and bacteria.</p>
+      </div>
+      <div class="fig">
+        <ol class="loop">
+          <li><b>Open a window you have never seen and read it blind.</b> The window can hide the organism's name and the annotation, as it was hidden from the model.</li>
+          <li><b>Mark what looks odd, and write the most boring explanation first.</b> Most oddities are a known thing seen from an unfamiliar side.</li>
+          <li><b>Hand the same window to a model.</b> One button copies it in the form the paper describes: the letters, the open reading frames, no name. Compare what each of you saw.</li>
+          <li><b>Check it against what is known.</b> Untick blind, read the annotation, search the sequence. Anthropic's own protein-search connector, mgdb, works on any Claude plan.</li>
+        </ol>
+        <div class="choices"><a class="card panel" style="padding:10px 12px" href="window/"><span class="go">Open the window →</span></a><a class="card panel" style="padding:10px 12px" href="drill/"><span class="go">Do the drills →</span></a><a class="card panel" style="padding:10px 12px" href="loom/"><span class="go">Try the loom →</span></a></div>
+      </div>
+    </article>
+
+    <div class="tournav">
+      <button type="button" id="prev">Back</button>
+      <span>Arrow keys work too</span>
+      <button type="button" class="primary" id="next">Next</button>
+    </div>
+  </section>
+
+  <h2 class="band">The instruments</h2>
+  <section class="cards">
+    <a class="card panel" href="window/"><div class="eyebrow">Instrument 1</div><h3>The window</h3><p>Up to 64,000 letters from any public record, or a random one. Six reading frames with switchable stops, a self dot plot, repeat spacing, strand skew and the letters. Read blind, mark what is odd, copy the window as a prompt.</p><span class="go">Open the window →</span></a>
+    <a class="card panel" href="drill/"><div class="eyebrow">Instrument 2</div><h3>The drills</h3><p>320 stretches of 240 letters from nine reference genomes with the answer hidden: gene, tRNA, ribosomal RNA, CRISPR array, other RNA or nothing. Then which reading frame. Each answer comes with what gives it away.</p><span class="go">Do the drills →</span></a>
+    <a class="card panel" href="loom/"><div class="eyebrow">Instrument 3</div><h3>The loom</h3><p>The same letters as other pictures. Choose how many letters make a packet, where the first one starts, what a packet becomes (a colour, a syllable, a note) and where it lands (rows, a Hilbert curve, a chaos game). Mostly noise. Not always.</p><span class="go">Try the loom →</span></a>
+  </section>
+
+  <section class="notes">
+    <div><h2>What is public and what is not</h2><p>Anthropic released the 270 conjectures, a protein-structure aligner (VIA-align) and the mgdb protein-search connector. <b>Not released:</b> the list of windows read, the prompts, the millions of leads and the benchmark sets. So nobody outside can rerun the campaign; anyone can read the same archives.</p></div>
+    <div><h2>Where the letters come from</h2><p>Sequence and annotation come from <b>NCBI Nucleotide</b>, fetched by your browser when you ask for a window. The introduction and the drills use short stretches of public reference genomes stored with the page, so they need no network. Your marks and tallies stay in your browser.</p></div>
+    <div><h2>What this is</h2><p>Three instruments and an introduction, built in a few days after the release. <b>Not affiliated with Anthropic or NCBI.</b> It teaches the ordinary, because you cannot see the odd without it. It does not check your marks for you, and a mark nobody has checked is only a place to look.</p></div>
+  </section>
+</div>
+
+<script type="module">
+import * as G from './gaze.js';
+import * as L from './loom/loom.js';
+
+const $ = id => document.getElementById(id);
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const T = await (await fetch('tour.json')).json();
+const C = { fg: css('--fg'), muted: css('--muted'), line: css('--line'), fwd: css('--fwd'), rev: css('--rev'), bg: css('--bg') };
+
+// The loom's colours, so a picture here looks the same there.
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const BLUE = hex('#338ced'), ORANGE = hex('#e76624'), MID = hex('#8a8f98'), INK = hex('#0b1220'), WHITE = [255, 255, 255], CREAM = hex('#fff1c9');
+const diverge = t => (t < .5 ? mix(BLUE, MID, t * 2) : mix(MID, ORANGE, (t - .5) * 2));
+const shade = (c, y) => (y < .5 ? mix(mix(INK, c, .42), c, y * 2) : mix(c, WHITE, (y - .5) * 1.15));
+const rgb = c => `rgb(${c.map(Math.round).join(',')})`;
+const LETTER = [0, 1, 2, 3].map(v => { const [x, y] = L.cgrCell(v, 1); return shade(diverge(x), y); }); // A, C, G, T
+const hydro = aa => mix(INK, diverge((L.HYDROPATHY[aa] + 4.5) / 9), .78);
+
+function fit(cv, h) {
+  const dpr = window.devicePixelRatio || 1, w = cv.clientWidth;
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.height = h + 'px';
+  const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return [ctx, w];
+}
+
+// ---------- six reading frames ----------
+const GUT = 30, ROW = 22;
+function drawFrames(cv, d, stops, genes, out) {
+  const frames = G.sixFrames(d.seq, stops, 300), n = d.seq.length, top = genes ? 50 : 8, H = top + 6 * ROW + 26;
+  const [ctx, W] = fit(cv, H), x = p => GUT + p / n * (W - GUT - 4);
+  ctx.font = `500 11px ${css('--mono')}`; ctx.textBaseline = 'middle';
+  if (genes) for (const g of d.genes) {
+    const y = g.d > 0 ? 6 : 26, x0 = x(g.s), w = Math.max(2, x(g.e) - x0 - 1);
+    ctx.fillStyle = g.d > 0 ? C.fwd : C.rev; ctx.globalAlpha = .28; ctx.fillRect(x0, y, w, 16); ctx.globalAlpha = 1;
+    ctx.fillRect(g.d > 0 ? x0 + w - 2 : x0, y, 2, 16); // the end the gene is read toward
+    if (ctx.measureText(g.n).width < w - 8) { ctx.fillStyle = C.fg; ctx.fillText(g.n, x0 + 4, y + 8.5); }
+  }
+  frames.forEach((f, i) => {
+    const y = top + i * ROW + (i > 2 ? 6 : 0) + ROW / 2;
+    ctx.fillStyle = C.muted; ctx.fillText(f.label, 4, y);
+    ctx.fillStyle = C.line; ctx.fillRect(GUT, y, W - GUT - 4, 1);
+    ctx.fillStyle = C.muted; for (const s of f.stops) ctx.fillRect(Math.round(x(s)), y - 5, 1, 10);
+    ctx.fillStyle = f.strand > 0 ? C.fwd : C.rev; for (const o of f.orfs) ctx.fillRect(x(o.start), y - 5, Math.max(2, x(o.end) - x(o.start)), 10);
+  });
+  ctx.fillStyle = C.muted; ctx.textBaseline = 'alphabetic';
+  ctx.fillText(fmt(d.start), GUT, H - 6); ctx.textAlign = 'right'; ctx.fillText(fmt(d.start + n - 1), W - 4, H - 6); ctx.textAlign = 'left';
+  const longest = Math.max(0, ...frames.flatMap(f => f.orfs.map(o => o.end - o.start)));
+  const bars = frames.reduce((s, f) => s + f.orfs.length, 0);
+  cv._hit = e => {
+    const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, p = Math.floor((px - GUT) / (W - GUT - 4) * n);
+    if (p < 0 || p >= n) return null;
+    if (genes && py < top) { const g = d.genes.find(g => (g.d > 0 ? py < 24 : py >= 24) && p >= g.s && p < g.e); return g ? `annotated gene <b>${g.n}</b> · ${fmt(d.start + g.s)}–${fmt(d.start + g.e - 1)} · ${g.d > 0 ? 'forward' : 'reverse'} strand` : null; }
+    const i = [0, 1, 2, 3, 4, 5].find(i => Math.abs(py - (top + i * ROW + (i > 2 ? 6 : 0) + ROW / 2)) <= ROW / 2);
+    if (i === undefined) return null;
+    const f = frames[i], o = f.orfs.find(o => p >= o.start && p < o.end);
+    return o ? `reading ${f.label} · <b>open for ${fmt(o.end - o.start)} letters</b> (${fmt((o.end - o.start) / 3)} triplets) · ${fmt(d.start + o.start)}–${fmt(d.start + o.end - 1)}` : `reading ${f.label} · ${fmt(f.stops.length)} stops in ${fmt(n)} letters`;
+  };
+  cv._rest = `${d.org} · ${fmt(n)} letters · ${bars} open stretch${bars === 1 ? '' : 'es'} of 300 letters or more, the longest <b>${fmt(longest)}</b>`;
+  out.innerHTML = cv._rest;
+}
+function hover(cv, out) {
+  cv.addEventListener('pointermove', e => { out.innerHTML = cv._hit?.(e) || cv._rest || ''; });
+  cv.addEventListener('pointerleave', () => { out.innerHTML = cv._rest || ''; });
+}
+hover($('frames'), $('frames-out')); hover($('recode'), $('recode-out'));
+const drawLambda = () => drawFrames($('frames'), T.frames, ['TAA', 'TAG', 'TGA'], $('frames-genes').checked, $('frames-out'));
+const drawSyn = () => drawFrames($('recode'), T.recode, $('recode-tga').checked ? ['TAA', 'TAG', 'TGA'] : ['TAA', 'TAG'], $('recode-genes').checked, $('recode-out'));
+$('frames-genes').onchange = drawLambda; $('recode-tga').onchange = drawSyn; $('recode-genes').onchange = drawSyn;
+
+// ---------- one gene, three cuts ----------
+function drawCuts() {
+  const box = $('cuts'), cols = 32; box.textContent = '';
+  for (let p = 0; p < 3; p++) {
+    const vals = L.packets(T.codons.seq, 3, p), rows = Math.ceil(vals.length / cols), fig = document.createElement('figure'), cv = document.createElement('canvas'), cap = document.createElement('figcaption');
+    cv.width = cols; cv.height = rows; cv.setAttribute('role', 'img');
+    const ctx = cv.getContext('2d'), img = ctx.createImageData(cols, rows); let stops = 0, first = -1;
+    vals.forEach((v, i) => {
+      const aa = G.translate(L.word(v, 3)), c = aa === '*' ? CREAM : hydro(aa), o = i * 4;
+      if (aa === '*') { stops++; if (first < 0) first = i; }
+      img.data[o] = c[0]; img.data[o + 1] = c[1]; img.data[o + 2] = c[2]; img.data[o + 3] = 255;
+    });
+    ctx.putImageData(img, 0, 0);
+    cv.setAttribute('aria-label', `The gene cut starting at letter ${p + 1}: ${stops} stops`);
+    cap.innerHTML = `<b>start at letter ${p + 1}</b><br>${stops} stop${stops === 1 ? '' : 's'} in ${fmt(vals.length)} triplets<br>first stop at triplet ${fmt(first + 1)}`;
+    fig.append(cv, cap); box.append(fig);
+  }
+  $('hyd').style.background = `linear-gradient(90deg,${[0, .25, .5, .75, 1].map(t => rgb(mix(INK, diverge(t), .78))).join(',')})`;
+}
+
+// ---------- rows as wide as a repeat ----------
+const REP = T.repeat.seq, REPV = L.packets(REP, 1);
+const chance = (() => { const f = [0, 0, 0, 0]; for (const v of REPV) if (v >= 0) f[v]++; return f.reduce((s, c) => s + (c / REPV.length) ** 2, 0); })();
+const above = w => { let same = 0, tot = 0; for (let i = w; i < REPV.length; i++) { tot++; if (REPV[i] === REPV[i - w]) same++; } return same / tot; };
+function drawRepeat() {
+  const w = +$('rep-w').value, cv = $('rep'), rows = Math.ceil(REPV.length / w);
+  cv.width = w; cv.height = rows; cv.style.aspectRatio = `${w} / ${rows}`;
+  const ctx = cv.getContext('2d'), img = ctx.createImageData(w, rows);
+  REPV.forEach((v, i) => { const c = v < 0 ? MID : LETTER[v], o = i * 4; img.data[o] = c[0]; img.data[o + 1] = c[1]; img.data[o + 2] = c[2]; img.data[o + 3] = 255; });
+  ctx.putImageData(img, 0, 0);
+  $('rep-wv').textContent = w;
+  const m = above(w);
+  $('rep-out').innerHTML = `${w} letters a row · <b>${(m * 100).toFixed(0)}% of letters match the one above</b> · ${(chance * 100).toFixed(0)}% would by chance` + (m > chance + .08 ? ' · the copies have lined up' : '');
+}
+$('rep-w').oninput = drawRepeat;
+$('rep-find').onclick = () => { let best = 40; for (let w = 40; w <= 80; w++) if (above(w) > above(best)) best = w; $('rep-w').value = best; drawRepeat(); };
+$('rep-key').innerHTML = 'ACGT'.split('').map((l, i) => `<span><i style="background:${rgb(LETTER[i])}"></i>${l}</span>`).join('');
+
+// ---------- the wall, and one drill ----------
+const lines = (s, a, b) => { let o = ''; for (let i = a; i < b; i += 60) o += `<span class="dim">${String(i + 1).padStart(4)}</span>  ${s.slice(i, Math.min(b, i + 60)).replace(/(.{10})/g, '$1 ')}\n`; return o; };
+$('wall').innerHTML = lines(T.frames.seq, 0, 720);
+const QUIZ = [['cds', 'A gene for a protein'], ['trna', 'A transfer RNA'], ['crispr', 'A CRISPR array'], ['none', 'Nothing annotated']];
+function drawQuiz(answered) {
+  const q = T.quiz, m = /GTTC[AG]A/g; let html = '';
+  const marks = new Set(); if (answered) { let x; while ((x = m.exec(q.seq))) if (x.index >= q.f[0] && x.index < q.f[1]) for (let j = 0; j < 6; j++) marks.add(x.index + j); }
+  for (let i = 0; i < q.seq.length; i += 60) {
+    html += `<span class="dim">${String(i + 1).padStart(4)}</span>  `;
+    for (let j = i; j < Math.min(q.seq.length, i + 60); j++) {
+      const cls = [answered && j >= q.f[0] && j < q.f[1] ? 'span' : '', marks.has(j) ? 'hit' : ''].filter(Boolean).join(' ');
+      html += (cls ? `<span class="${cls}">${q.seq[j]}</span>` : q.seq[j]) + ((j + 1) % 10 || (j + 1) % 60 === 0 ? '' : ' ');
+    }
+    html += '\n';
+  }
+  $('quiz').innerHTML = html;
+}
+QUIZ.forEach(([cls, label]) => {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+  b.onclick = () => {
+    const q = T.quiz;
+    [...$('choices').children].forEach((x, i) => { x.dataset.state = QUIZ[i][0] === 'trna' ? 'right' : x === b ? 'wrong' : ''; });
+    drawQuiz(true);
+    $('verdict').innerHTML = `<b>${cls === 'trna' ? 'Yes.' : 'It is a transfer RNA.'}</b> The underlined letters, ${q.f[0] + 1} to ${q.f[1]}, are annotated as <b>${q.name}</b> in <i>${q.org}</i>. A tRNA is about 75 letters that fold into a cloverleaf, and its last arm nearly always carries GTTC, then A or G, then A: the bright letters. Once you have seen that a few dozen times you find it without looking.`;
+  };
+  $('choices').append(b);
+});
+drawQuiz(false);
+
+// ---------- links into the instruments ----------
+const at = d => `acc=${d.acc}&start=${d.start}&len=${d.seq.length}`;
+$('try-wall').href = $('try-frames').href = `window/#${at(T.frames)}`;
+$('try-recode').href = `window/#${at(T.recode)}`;
+$('try-codons').href = `loom/#${at(T.codons)}&k=3&lay=rows&w=32&as=codon`;
+$('try-repeat').href = `loom/#${at(T.repeat)}&k=1&lay=rows&w=61&as=identity`;
+
+// ---------- the stepper ----------
+const slides = [...document.querySelectorAll('.slide')], DRAW = { frames: drawLambda, codons: drawCuts, repeat: drawRepeat, recode: drawSyn };
+const seen = new Set();
+let at_ = 0;
+slides.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1; b.setAttribute('aria-label', `Step ${i + 1}: ${s.querySelector('h2').textContent}`); b.onclick = () => show(i, true); $('dots').append(b); });
+function show(i, focus) {
+  at_ = Math.max(0, Math.min(slides.length - 1, i)); seen.add(at_);
+  slides.forEach((s, j) => { s.hidden = j !== at_; });
+  [...$('dots').children].forEach((b, j) => { if (j === at_) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); b.classList.toggle('seen', seen.has(j) && j !== at_); });
+  $('count').textContent = `step ${at_ + 1} of ${slides.length}`;
+  $('prev').disabled = at_ === 0; $('next').textContent = at_ === slides.length - 1 ? 'Start again' : 'Next';
+  DRAW[slides[at_].dataset.key]?.();
+  if (focus) { slides[at_].querySelector('h2').focus({ preventScroll: true }); history.replaceState(null, '', `#step-${at_ + 1}`); }
+}
+$('prev').onclick = () => show(at_ - 1, true);
+$('next').onclick = () => show(at_ === slides.length - 1 ? 0 : at_ + 1, true);
+$('start').addEventListener('keydown', e => {
+  if (e.target.matches('input, select, textarea') || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); show(at_ + 1, true); } else if (e.key === 'ArrowLeft') { e.preventDefault(); show(at_ - 1, true); }
+});
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => DRAW[slides[at_].dataset.key]?.(), 150); });
+const m = /^#step-(\d)$/.exec(location.hash);
+show(m ? +m[1] - 1 : 0, false);
+if (m || location.hash === '#start') $('start').scrollIntoView();
+window.tour = { show, T, get at() { return at_; } };
+</script>
+</body>
+</html>

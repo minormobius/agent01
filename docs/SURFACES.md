@@ -6,7 +6,7 @@
 # Surface index — where everything lives
 
 Every independently-deployed surface in this repo, generated from
-[`deploy-registry.json`](../deploy-registry.json). **118 surfaces.**
+[`deploy-registry.json`](../deploy-registry.json). **119 surfaces.**
 
 This is the index to read first. Root [`CLAUDE.md`](../CLAUDE.md) carries the
 rules that apply everywhere; the per-surface **Docs** column below carries the
@@ -79,6 +79,7 @@ deliberately doesn't have one, because a hand-kept list rots and this doesn't.
 | `fred-proxy` | backend | `workers/fred-proxy` | [fred.mino.mobi](https://fred.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`workers/fred-proxy/CLAUDE.md`](../workers/fred-proxy/CLAUDE.md) | CORS proxy for FRED (Federal Reserve economic data) CSV series, with 1-hour edge caching. Backs the finance pages. |
 | `g` | frontend | `g` | [g.mino.mobi](https://g.mino.mobi) | `claude/morphhdl-sonification-graphs-s9t2qo` | [`g/CLAUDE.md`](../g/CLAUDE.md) | The WebGPU gallery — a shelf of simulations, one canvas each: the Helix Calendar it grew out of, grain-scale sand, molecular dynamics, self-assembling bearings, fractal zooms. |
 | `games` | frontend | `games` | [games.mino.mobi](https://games.mino.mobi) | `claude/minesweeper-voronoi-mesh-4hc4ir` | [`games/CLAUDE.md`](../games/CLAUDE.md) | Multiplayer party games for Bluesky, with real-time rooms orchestrated by Durable Objects. |
+| `gaze` | frontend | `gaze` | [gaze.mino.mobi](https://gaze.mino.mobi) | `claude/funny-feynman-5qixfg` | [`gaze/CLAUDE.md`](../gaze/CLAUDE.md) | Genome gazing: learn to read raw DNA, then go looking… |
 | `golem` | frontend | `golem` | [golem.mino.mobi](https://golem.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`golem/CLAUDE.md`](../golem/CLAUDE.md) | golem.mino.mobi — Minecraft-like builder world over cube3D's smart cellular bricks (sequel to tjs.mino.mobi/cube/)… (full description: golem/CLAUDE.md) |
 | `henderhead` | frontend | `henderhead` | [henderhead.mino.mobi](https://henderhead.mino.mobi) | `claude/henderson-fan-page-demo-xhgtrj` | [`henderhead/CLAUDE.md`](../henderhead/CLAUDE.md) | An unofficial fan site for Matt Henderson’s mathematical demos, which are beautiful and are videos — rebuilt here as things you can turn the knobs on… |
 | `hoop` | frontend | `hoop` | [hoop.mino.mobi](https://hoop.mino.mobi) | `claude/hoop-mino-mobi-deploy-3au5qn` | [`hoop/CLAUDE.md`](../hoop/CLAUDE.md) | Roll one chunk of the ship and read it from above, with a civic vitality score, stats for the people in it, and biome sliders that bias which rooms appear. |

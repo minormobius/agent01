@@ -1,4 +1,4 @@
-// node cell/gaze/drill/drill.selftest.mjs — the baked problem set is what it claims, offline.
+// node gaze/drill/drill.selftest.mjs — the baked problem set is what it claims, offline.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { sixFrames, revcomp } from '../gaze.js';

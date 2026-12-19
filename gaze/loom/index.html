@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
-<link rel="stylesheet" href="../../assets/cell.css">
+<link rel="stylesheet" href="../assets/gaze.css">
 <style>
 .bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; padding: 14px 16px; }
 .bar label, .tools label.f { display: grid; gap: 5px; font: 500 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
@@ -53,7 +53,7 @@ input[type=text], input[type=number], select { font: 400 13px/1.2 var(--mono); c
 </head>
 <body>
 <div class="wrap">
-  <nav class="crumbs"><a href="../../">Minimal Cell Twin</a><span>/</span><a href="../">The gazing window</a><span>/</span><span>The loom</span></nav>
+  <nav class="crumbs"><a href="../">Genome gazing</a><span>/</span><span>The loom</span></nav>
   <header class="page">
     <div class="eyebrow">Genome gazing · instrument 3</div>
     <h1>One stretch of DNA, many pictures</h1>
@@ -66,7 +66,7 @@ input[type=text], input[type=number], select { font: 400 13px/1.2 var(--mono); c
       <label>Start<input type="number" id="start" value="2877001" min="1"></label>
       <label>Letters<input type="number" id="len" value="2000" min="200" max="64000"></label>
       <button class="primary" type="submit">Fetch</button>
-      <a id="towindow" href="../" style="font-size:13px;padding-bottom:8px">Open this stretch in the gazing window</a>
+      <a id="towindow" href="../window/" style="font-size:13px;padding-bottom:8px">Open this stretch in the gazing window</a>
     </form>
     <div class="presets" id="presets"><span>Pictures that are not noise</span></div>
     <p id="status" role="status" aria-live="polite">Loading…</p>
@@ -118,7 +118,7 @@ input[type=text], input[type=number], select { font: 400 13px/1.2 var(--mono); c
   </section>
 
   <section class="notes">
-    <div><h2>Why most of it is noise</h2><p>There are 8 periods, up to 8 phases each, four colourings and five layouts here: several hundred pictures of any one stretch. DNA has structure at only a few of those settings. <b>A stripe, a block or a refrain is a claim you can check</b>: read the letters under it in the <a href="../">gazing window</a>.</p></div>
+    <div><h2>Why most of it is noise</h2><p>There are 8 periods, up to 8 phases each, four colourings and five layouts here: several hundred pictures of any one stretch. DNA has structure at only a few of those settings. <b>A stripe, a block or a refrain is a claim you can check</b>: read the letters under it in the <a href="../window/">gazing window</a>.</p></div>
     <div><h2>What is known to work</h2><p>Period 3 at the right phase is the genetic code. Rows as wide as a repeat unit stand the repeat in columns. The chaos game (Jeffrey, 1990) shows which words a genome overuses and which it avoids. The Hilbert curve (Anders, 2009) keeps neighbours in sequence close on the page, so a region stays a patch.</p></div>
     <div><h2>What is arbitrary</h2><p>Which letter is which two bits, which colour a word gets, which syllable, which pitch: none of that comes from biology, and a different assignment would be as good. <b>Only repetition and contrast carry meaning</b>, never the particular hue or note. Sequence comes from NCBI Nucleotide, fetched by your browser.</p></div>
   </section>
@@ -339,7 +339,7 @@ function syncControls() {
   const rowy = S.layout === 'rows' || S.layout === 'snake';
   $('width').disabled = !rowy; $('glyph').disabled = S.layout === 'cgr';
   const q = `acc=${encodeURIComponent(S.acc)}&start=${S.start}&len=${S.raw.length}`;
-  $('towindow').href = `../#${q}`;
+  $('towindow').href = `../window/#${q}`;
   history.replaceState(null, '', `#${q}&k=${S.k}&ph=${S.phase}&lay=${S.layout}&w=${S.width}&as=${S.glyph}${S.rc ? '&rc=1' : ''}`);
 }
 function showStatus() {

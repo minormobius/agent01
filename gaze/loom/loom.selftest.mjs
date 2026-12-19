@@ -1,4 +1,4 @@
-// node cell/gaze/loom/loom.selftest.mjs — the loom's maps do what they say.
+// node gaze/loom/loom.selftest.mjs — the loom's maps do what they say.
 import assert from 'node:assert/strict';
 import { packets, word, cgrCell, cgrValue, hilbertD2XY, hilbertXY2D, mortonD2XY, mortonXY2D, layout, tally, say, note, HYDROPATHY } from './loom.js';
 

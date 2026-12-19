@@ -2995,29 +2995,38 @@
   {
    "id": "gaze",
    "name": "gaze",
-   "url": "https://cell.mino.mobi/gaze/",
+   "url": "https://gaze.mino.mobi",
+   "cat": "data",
+   "commits": 3,
+   "age": "hot",
+   "parent": null
+  },
+  {
+   "id": "gaze window",
+   "name": "gaze window",
+   "url": "https://gaze.mino.mobi/window/",
    "cat": "data",
    "commits": 1,
    "age": "hot",
-   "parent": "cell"
+   "parent": "gaze"
   },
   {
    "id": "gaze drills",
    "name": "gaze drills",
-   "url": "https://cell.mino.mobi/gaze/drill/",
+   "url": "https://gaze.mino.mobi/drill/",
    "cat": "data",
    "commits": 1,
    "age": "hot",
-   "parent": "cell"
+   "parent": "gaze"
   },
   {
    "id": "gaze loom",
    "name": "gaze loom",
-   "url": "https://cell.mino.mobi/gaze/loom/",
+   "url": "https://gaze.mino.mobi/loom/",
    "cat": "data",
    "commits": 1,
    "age": "hot",
-   "parent": "cell"
+   "parent": "gaze"
   },
   {
    "id": "core",

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
-<link rel="stylesheet" href="../../assets/cell.css">
+<link rel="stylesheet" href="../assets/gaze.css">
 <style>
 .sec { padding: 14px 16px; }
 .row { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
@@ -45,7 +45,7 @@ td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 </head>
 <body>
 <div class="wrap">
-  <nav class="crumbs"><a href="../../">Minimal Cell Twin</a><span>/</span><a href="../">The gazing window</a><span>/</span><span>Drills</span></nav>
+  <nav class="crumbs"><a href="../">Genome gazing</a><span>/</span><span>Drills</span></nav>
   <header class="page">
     <div class="eyebrow">Genome gazing · drills</div>
     <h1>Read 240 letters. Say what they are.</h1>
@@ -83,7 +83,7 @@ td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
   <section class="notes">
     <div><h2>Where the answers come from</h2><p>Sequence and labels are <b>NCBI RefSeq</b> records, baked into this page by a script; nothing is fetched while you practise. "Nothing annotated" means what it says: the pipeline named nothing there, <b>not that nothing is there</b>.</p></div>
     <div><h2>Why these six</h2><p>They are the feature types of the annotation benchmark in <a href="https://doi.org/10.64898/2026.12.17.774882">the Claude Conjectures paper</a>, whose own windows are not published. There the models read up to 64,000 letters with a list of open reading frames; here you get 240 and, if you want it, the stops.</p></div>
-    <div><h2>What this does not teach</h2><p>Finding something new. These are the <b>known</b> things, which is where the paper's leads mostly landed too. The point is to know the ordinary well enough that <a href="../">in the window</a> the odd stands out.</p></div>
+    <div><h2>What this does not teach</h2><p>Finding something new. These are the <b>known</b> things, which is where the paper's leads mostly landed too. The point is to know the ordinary well enough that <a href="../window/">in the window</a> the odd stands out.</p></div>
   </section>
 </div>
 
@@ -217,7 +217,7 @@ function answer(k) {
   if (cur.cls === 'cds') keys.push('<span><i style="background:var(--amber)"></i>the protein, in the gene\'s reading</span>');
   $('key').innerHTML = keys.join('');
   $('teach').textContent = mode === 'frame' ? 'Find the stops first: a reading with TAA, TAG or TGA in step (or TTA, CTA, TCA for the − readings) is out. When more than one survives, the real one tends to look like protein: varied, few runs of one residue, and in GC-rich genomes a G or C at the third letter of most codons.' : TEACH[cur.cls];
-  $('open').href = `../#acc=${encodeURIComponent(cur.acc)}&start=${Math.max(1, cur.start - 6000)}&len=12240`;
+  $('open').href = `../window/#acc=${encodeURIComponent(cur.acc)}&start=${Math.max(1, cur.start - 6000)}&len=12240`;
   $('reveal').style.display = 'block';
   draw(); tally();
   $('next').focus({ preventScroll: true });

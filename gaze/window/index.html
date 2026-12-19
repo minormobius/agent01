@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
-<link rel="stylesheet" href="../assets/cell.css">
+<link rel="stylesheet" href="../assets/gaze.css">
 <style>
 :root { --fwd: #338ced; --rev: #e76624; --stop: #f2b84b; }
 .bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; padding: 14px 16px; }
@@ -49,11 +49,11 @@ canvas { display: block; width: 100%; }
 </head>
 <body>
 <div class="wrap">
-  <nav class="crumbs"><a href="../">Minimal Cell Twin</a><span>/</span><span>The gazing window</span></nav>
+  <nav class="crumbs"><a href="../">Genome gazing</a><span>/</span><span>The window</span></nav>
   <header class="page">
     <div class="eyebrow">Genome gazing · instrument 1</div>
     <h1>64,000 letters of raw DNA, and somewhere to look</h1>
-    <p class="lede">Anthropic's <a href="https://conjectures.claude.com/genome-gazing">Claude Conjectures</a> came mostly from handing a model <b>up to 64,000 letters of raw DNA</b>, with its open reading frames and without the organism's name, and asking what is odd about it. This page gives you the same kind of window from the same public archives, drawn four ways a person can read. It runs in your browser and talks only to NCBI. New to reading sequence? <a href="drill/">Do the drills first</a>. Want a different picture of the same letters? <a href="loom/">Try the loom</a>.</p>
+    <p class="lede">Anthropic's <a href="https://conjectures.claude.com/genome-gazing">Claude Conjectures</a> came mostly from handing a model <b>up to 64,000 letters of raw DNA</b>, with its open reading frames and without the organism's name, and asking what is odd about it. This page gives you the same kind of window from the same public archives, drawn four ways a person can read. It runs in your browser and talks only to NCBI. New to reading sequence? <a href="../#start">Take the introduction</a> or <a href="../drill/">do the drills</a> first. Want a different picture of the same letters? <a href="../loom/">Try the loom</a>.</p>
   </header>
 
   <section class="panel" aria-label="Choose a window">
@@ -83,7 +83,7 @@ canvas { display: block; width: 100%; }
       <label><input type="checkbox" class="stop" value="TGA" checked>TGA</label>
       <label>Bars from <select id="minorf"><option>150</option><option selected>300</option><option>600</option><option>1200</option></select> letters</label>
       <button type="button" id="out">Zoom out</button><button type="button" id="all">Whole window</button>
-      <a id="toloom" href="loom/">See this view as other pictures in the loom</a>
+      <a id="toloom" href="../loom/">See this view as other pictures in the loom</a>
     </div>
     <div class="canvaswrap"><canvas id="ov" height="330" aria-label="Annotation, six reading frames, period-3 signal, GC content and GC skew along the window"></canvas><div class="tip" id="tip"></div></div>
     <div class="key"><span><i style="background:var(--fwd)"></i>forward strand</span><span><i style="background:var(--rev)"></i>reverse strand</span><span><i style="background:var(--muted);width:2px"></i>stop codon</span></div>
@@ -135,7 +135,7 @@ canvas { display: block; width: 100%; }
 </div>
 
 <script type="module">
-import * as G from './gaze.js';
+import * as G from '../gaze.js';
 
 const E = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/';
 const PRESETS = [
@@ -239,7 +239,7 @@ let pending = 0;
 function viewChanged() {
   drawOverview();
   const [a, b] = S.view, sub = S.seq.slice(a, b), ticket = ++pending;
-  $('toloom').href = `loom/#acc=${encodeURIComponent(S.acc)}&start=${S.start + a}&len=${b - a}`;
+  $('toloom').href = `../loom/#acc=${encodeURIComponent(S.acc)}&start=${S.start + a}&len=${b - a}`;
   setTimeout(() => { // let the tracks paint before the heavier two
     if (ticket !== pending) return;
     S.dot = G.dotMatches(sub); S.lag = G.lagIdentity(sub, Math.min(120, sub.length - 1));
