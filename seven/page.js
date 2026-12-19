@@ -460,6 +460,9 @@ function loadHash() {
   showTab(t);
 }
 
+// The page is served from more than one host. The way back is the host's own front page.
+if (location.hostname.startsWith('proofs.')) { const c = document.querySelector('.crumb'); if (c) { c.href = '/'; c.textContent = '← proofs'; } }
+
 if (!gl) {
   canvas.insertAdjacentHTML('afterend', '<div class="nogl">This page draws with WebGL, which this browser has turned off. The text in the tabs still says what was found.</div>');
 } else {

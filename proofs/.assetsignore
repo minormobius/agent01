@@ -10,3 +10,6 @@ riemann/learn/build-context.mjs
 deck/build-narration.mjs
 deck/slides-text.mjs
 exotic/build-context.mjs
+# staged from ../seven at deploy time (deploy-proofs.yml); its test is not part of the page
+seven/seven.selftest.mjs
+seven/CLAUDE.md

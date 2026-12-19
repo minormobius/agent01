@@ -15,6 +15,14 @@ sheet may join up with itself:
   Berkeley CS285 report quotes Schwartz and Banchoff calling it open and reaches 810
   triangles. Lee's infinite {3,7} surface (arXiv:2112.10246) is immersed, not embedded.
 
+**Where it is live.** It belongs to the math surface, whose owning branch has not shipped
+it yet. Until it does, `deploy-proofs.yml` stages this directory into the proofs surface at
+deploy time, so the live URL is `proofs.mino.mobi/seven/` (unlisted on the proofs index).
+There is one source, this directory; nothing is copied in git. `page.js` points the crumb at
+whichever host is serving. When `math.mino.mobi/seven/` is live, remove the staging step,
+the `seven/**` trigger path and the verify step from `deploy-proofs.yml`, `seven/**` from
+the proofs registry entry, and the line in `proofs/.assetsignore`.
+
 The page is a WebGL viewer in the chair44 layout with five tabs: `ends`, `forever`,
 `mason`, `4D`, `about`.
 

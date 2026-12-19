@@ -33,6 +33,16 @@ that have something real to recompute. Repo-wide rules are in
 | `riemann/` | the Riemann hypothesis page. It is **not** a release family; the landing links it by hand above the built pages | hand (+ generated `zeros.js`, `audit.json`) |
 | `.assetsignore` | keeps `CLAUDE.md`, `build.mjs`, `assessment.json` and `wrangler.jsonc` off the web | hand |
 
+## A guest: `/seven/` is staged from the repo root
+
+`proofs.mino.mobi/seven/` is not a proofs page and has nothing to do with the
+release. It is the math pack's [`../seven/`](../seven/CLAUDE.md), staged into this
+surface by `deploy-proofs.yml` (`cp -r ../seven seven`) because the math surface's
+owning branch has not shipped it. It is not linked from the index. There is no
+`proofs/seven/` in git, and there must not be one. The registry entry lists
+`seven/**` so a change there redeploys. Remove all of it once
+`math.mino.mobi/seven/` is live; the list of what to remove is in `seven/CLAUDE.md`.
+
 ## Rebuilding the data
 
 The release is 2.4 GB (1.8 GB of it is the Lean library), so it is **not
