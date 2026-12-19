@@ -1,0 +1,2 @@
+$ python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 320 --out grow7/d-bud04-swing4 --bud 0.04 --swing 4
+  buds of size 0.04 (swing 4.0): crossings 0, smallest gap 1.74e-03

@@ -1,0 +1,57 @@
+$ python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 320 --out grow7/a-seed3 --seed 3
+  buds of size 0.3 (swing 2.0): crossings 52, smallest gap 5.13e-04
+  buds of size 0.3 (swing 4.0): crossings 49, smallest gap 6.60e-05
+  buds of size 0.2 (swing 2.0): crossings 14, smallest gap 1.88e-04
+  buds of size 0.2 (swing 4.0): crossings 14, smallest gap 8.31e-06
+  buds of size 0.12 (swing 2.0): crossings 0, smallest gap 2.49e-04
+  buds of size 0.12 (swing 4.0): crossings 0, smallest gap 2.10e-04
+  buds of size 0.07 (swing 2.0): crossings 0, smallest gap 3.56e-03
+  it     1 grown 0.000 open   edge error 3.0e-03 gap 6.380e-03 contacts 451 room 0.75 returns 0 (28s)
+  it     2 grown 0.000 repair edge error 2.4e-03 gap 6.170e-03 contacts 717 room 0.52 returns 0 (41s)
+  it     3 grown 0.000 repair edge error 1.2e-03 gap 5.801e-03 contacts 654 room 0.37 returns 0 (53s)
+  it    25 grown 0.003 repair edge error 1.7e-04 gap 6.448e-03 contacts 322 room 5.88 returns 0 (1115s)
+  it    50 grown 0.006 repair edge error 3.8e-03 gap 1.298e-02 contacts 1689 room 8.00 returns 0 (1351s)
+  it    75 grown 0.011 repair edge error 2.5e-04 gap 1.302e-02 contacts 426 room 8.00 returns 0 (1551s)
+  it   100 grown 0.017 repair edge error 4.0e-04 gap 2.043e-02 contacts 554 room 8.00 returns 0 (1773s)
+  it   125 grown 0.031 repair edge error 2.4e-04 gap 2.748e-02 contacts 307 room 8.00 returns 0 (1974s)
+  it   150 grown 0.043 open   edge error 6.7e-03 gap 4.245e-02 contacts 14500 room 8.00 returns 0 (2192s)
+  it   175 grown 0.060 repair edge error 4.3e-04 gap 4.489e-02 contacts 234 room 8.00 returns 0 (2415s)
+  it   225 grown 0.129 repair edge error 4.0e-05 gap 3.684e-02 contacts 2 room 8.00 returns 0 (2860s)
+  it   250 grown 0.169 repair edge error 4.4e-03 gap 6.093e-02 contacts 2109 room 8.00 returns 0 (3088s)
+  it   275 grown 0.229 repair edge error 3.2e-03 gap 3.092e-02 contacts 1741 room 8.00 returns 0 (3317s)
+  it   300 grown 0.269 repair edge error 1.1e-04 gap 2.145e-02 contacts 9 room 0.88 returns 0 (3554s)
+  it   325 grown 0.309 repair edge error 1.0e-03 gap 2.826e-02 contacts 1039 room 4.85 returns 0 (3789s)
+  it   350 grown 0.349 repair edge error 2.0e-03 gap 1.747e-02 contacts 265 room 1.34 returns 0 (4038s)
+  it   375 grown 0.369 repair edge error 4.5e-03 gap 3.055e-02 contacts 1291 room 4.54 returns 0 (4284s)
+  it   400 grown 0.409 repair edge error 5.0e-03 gap 3.235e-02 contacts 2267 room 2.54 returns 0 (4527s)
+  it   425 grown 0.429 repair edge error 4.5e-04 gap 3.022e-02 contacts 728 room 4.55 returns 0 (4774s)
+  it   450 grown 0.469 repair edge error 3.8e-05 gap 1.806e-02 contacts 23 room 1.19 returns 0 (5023s)
+  it   475 grown 0.489 open   edge error 6.5e-03 gap 3.443e-02 contacts 2732 room 4.57 returns 0 (5276s)
+  it   500 grown 0.529 repair edge error 8.2e-03 gap 2.020e-02 contacts 2240 room 2.55 returns 0 (5523s)
+  it   525 grown 0.549 repair edge error 2.3e-05 gap 1.414e-02 contacts 21 room 0.80 returns 0 (5777s)
+  it   550 grown 0.569 repair edge error 1.8e-03 gap 2.798e-02 contacts 1005 room 5.25 returns 0 (6019s)
+  it   600 grown 0.629 open   edge error 2.9e-03 gap 2.950e-02 contacts 3512 room 1.46 returns 0 (6523s)
+  it   625 grown 0.649 repair edge error 3.7e-03 gap 3.461e-02 contacts 3865 room 1.22 returns 0 (6786s)
+  it   650 grown 0.689 repair edge error 1.6e-03 gap 1.528e-02 contacts 499 room 0.07 returns 0 (7038s)
+  it   675 grown 0.709 open   edge error 2.9e-03 gap 2.865e-02 contacts 4660 room 0.57 returns 0 (7338s)
+  it   700 grown 0.729 repair edge error 9.1e-04 gap 2.246e-02 contacts 999 room 0.48 returns 0 (7610s)
+  it   725 grown 0.749 repair edge error 1.3e-05 gap 1.661e-02 contacts 149 room 0.86 returns 0 (7876s)
+  it   750 grown 0.769 open   edge error 2.8e-03 gap 3.047e-02 contacts 5402 room 1.55 returns 0 (8143s)
+  it   775 grown 0.789 repair edge error 8.7e-04 gap 2.770e-02 contacts 1711 room 1.30 returns 0 (8432s)
+  it   800 grown 0.829 repair edge error 7.3e-03 gap 2.304e-02 contacts 7759 room 0.73 returns 0 (8710s)
+  it   825 grown 0.849 open   edge error 7.5e-04 gap 2.099e-02 contacts 3459 room 0.28 returns 0 (9028s)
+  it   850 grown 0.869 repair edge error 2.2e-05 gap 1.593e-02 contacts 239 room 0.11 returns 0 (9316s)
+  it   875 grown 0.889 open   edge error 2.0e-03 gap 2.821e-02 contacts 9213 room 0.91 returns 0 (9708s)
+  it   900 grown 0.909 open   edge error 2.0e-03 gap 2.602e-02 contacts 9234 room 3.52 returns 0 (10022s)
+  it   925 grown 0.929 open   edge error 1.6e-03 gap 2.334e-02 contacts 8313 room 8.00 returns 0 (10524s)
+  it   950 grown 0.949 repair edge error 5.8e-04 gap 1.865e-02 contacts 3560 room 1.20 returns 0 (11141s)
+  return 1 to 0.949 grown: gap 1.879e-02 -> 2.193e-02, step now 1.0e-02 (11950s)
+  it   975 grown 0.959 repair edge error 2.5e-03 gap 1.321e-02 contacts 2731 room 0.07 returns 1 (11993s)
+  it  1000 grown 0.970 repair edge error 6.1e-06 gap 8.379e-03 contacts 500 room 0.61 returns 1 (12705s)
+  it  1025 grown 0.984 repair edge error 2.8e-06 gap 5.204e-03 contacts 262 room 0.34 returns 1 (14171s)
+  return 2 to 0.984 grown: gap 9.184e-03 -> 1.058e-02, step now 7.6e-03 (15955s)
+  it  1050 grown 0.991 repair edge error 7.5e-03 gap 8.345e-03 contacts 3168 room 0.07 returns 2 (15970s)
+  return 3 to 0.984 grown: gap 1.058e-02 -> 1.070e-02, step now 3.8e-03 (17346s)
+  it  1075 grown 0.992 repair edge error 1.8e-03 gap 6.112e-03 contacts 4054 room 0.14 returns 3 (18803s)
+
+[cut at the deadline, 330 min]

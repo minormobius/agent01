@@ -1,0 +1,33 @@
+{
+ "group": "grow7-c",
+ "status": [
+  {
+   "cmd": "python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 320 --out grow7/c-wide --widen 200",
+   "code": 3,
+   "signal": null,
+   "cut": false,
+   "seconds": 19405
+  },
+  {
+   "cmd": "python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 320 --out grow7/c-wide-slow --widen 200 --dmax 0.005 --opens 12",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 13885
+  },
+  {
+   "cmd": "python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 320 --out grow7/c-wide-seed1 --widen 200 --seed 1",
+   "code": 3,
+   "signal": null,
+   "cut": false,
+   "seconds": 19232
+  },
+  {
+   "cmd": "python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 320 --out grow7/c-wide-floor --widen 200 --floor 0.03",
+   "code": 3,
+   "signal": null,
+   "cut": false,
+   "seconds": 19203
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+$ python seven/lab/grow2.py seven/lab/sheets/grown_6.json 6 --minutes 320 --out grow7/d-bud02 --bud 0.02
+  buds of size 0.02 (swing 2.0): crossings 0, smallest gap 2.06e-03
+  it     1 grown 0.000 open   edge error 1.1e-03 gap 2.523e-03 contacts 2131 room 0.75 returns 0 (32s)
+  it     2 grown 0.000 repair edge error 6.0e-04 gap 2.310e-03 contacts 1000 room 0.52 returns 0 (39s)
+  it     3 grown 0.000 repair edge error 4.5e-04 gap 2.122e-03 contacts 629 room 0.79 returns 0 (45s)
+
+[cut at the deadline, 330 min]
