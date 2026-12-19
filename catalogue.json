@@ -4436,6 +4436,23 @@
       ]
     },
     {
+      "n": "gaze",
+      "u": "https://cell.mino.mobi/gaze/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-12-19",
+      "b": "2026-12-19",
+      "p": "cell",
+      "surface": "cell",
+      "d": "Pull up to 64,000 letters of raw DNA from NCBI, the window Anthropic's Claude Conjectures gave a model, and read it by eye: six reading frames with switchable stop codons, a self dot plot, repeat lags, GC skew, and the letters themselves. Mark what looks odd and export it.",
+      "tags": [
+        "canvas",
+        "biology",
+        "genomics"
+      ]
+    },
+    {
       "n": "core",
       "u": "https://ns.mino.mobi/core/",
       "c": "data",

@@ -29,6 +29,7 @@ jobs:
           node stage3b/sim.selftest.mjs
           node stage3c/sim.selftest.mjs
           node stage3d/sim.selftest.mjs
+          node gaze/gaze.selftest.mjs
       - name: Install wrangler
         run: npm install wrangler
       # cell.mino.mobi is a plain route (no custom-domain slot), and a route makes no DNS:
