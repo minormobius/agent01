@@ -207,6 +207,32 @@ def grow(a):
     while n < max(a.upto, a.n + 1):
         sheet = grow_one(a, sheet, n, deadline); n += 1
 
+def ripen(a, M, x, L0, tau, moves, deadline, ck, status, n1, t0):
+    """take the edge lengths from L0 to 1 in small steps, each a linear move with its Newton correction, widening
+    in between; checkpoints to ck.  Returns the corners at unit lengths and the number of moves."""
+    L = lambda t: (1 - t) * L0 + t; cap = a.cap or None
+    top = cap + 0.15 if cap else 1.2; g = gap_of(M, x, 0.0, top); rho = 2.0; dt = min(0.002, a.dmax); fails = 0; last = time.time(); span = np.maximum(1 - L0, 1e-9).max()
+    while tau < 1:
+        if time.time() > deadline or time.time() - last > 300:
+            np.savez(ck, x=x, L0=L0, tau=tau, moves=moves); last = time.time(); status(state='running', layers=n1, grown=tau, gap=g, moves=moves)
+            if time.time() > deadline: status(state='time', layers=n1, grown=tau, gap=g, moves=moves); print(f'out of time at {tau:.5f} grown', flush=True); sys.exit(4)
+        for k in range(a.opens if not cap or g < cap else 0):   # widen at fixed lengths while that still gains
+            y, nC, gy = step(M, x, L(tau), rho, g, 1.0, cap); moves += 1
+            if y is None: rho = max(rho / 2, 0.05); break
+            gain = gy / g; x, g = y, gy; rho = min(rho * 1.3, 8)
+            if gain < 1.02: break
+        h = min(dt, a.frac * (min(g, cap) if cap else g) / span, 1 - tau); t1 = tau + h   # one step on, small against the gap
+        y, nC, gy = step(M, x, L(t1), rho, g, a.keep, cap); moves += 1
+        if y is None:
+            dt = h / 2; rho = max(rho / 2, 0.05); fails += 1
+            if fails > 12 or dt < 1e-7:
+                np.savez(ck, x=x, L0=L0, tau=tau, moves=moves); status(state='failed', layers=n1, grown=tau, gap=g, moves=moves)
+                print(f'gave up at {tau:.5f} grown: gap {g:.3e}, step {dt:.1e}', flush=True); sys.exit(3)
+            continue
+        x, tau, g = y, t1, gy; dt = min(h * 1.5, a.dmax); fails = 0; rho = min(rho * 1.3, 8)
+        print(f'  move {moves:5d} grown {tau:.5f} gap {g:.3e} step {h:.1e} contacts {nC} room {rho:.2f} ({time.time()-t0:.0f}s)', flush=True)
+    return x, moves
+
 def grow_one(a, sheet, n, deadline):
     t0 = time.time()
     ck = os.path.join(a.out, f'grow4_{n+1}.npz'); V1, T, _ = disk(n + 1); M = None
@@ -222,32 +248,12 @@ def grow_one(a, sheet, n, deadline):
         else: status(state='failed', why='no bud size fits'); print('no bud size fits', flush=True); sys.exit(3)
         L0 = M.lengths(x); tau = 0.0; moves = 0
         print(f'budded layer {n+1} at size {lam}: {len(x)} corners, gap {gap_of(M, x):.3e}', flush=True)
-    L = lambda t: (1 - t) * L0 + t; cap = a.cap or None
-    top = cap + 0.15 if cap else 1.2; g = gap_of(M, x, 0.0, top); rho = 2.0; dt = min(0.002, a.dmax); fails = 0; last = time.time(); span = np.maximum(1 - L0, 1e-9).max()
-    while tau < 1:
-        if time.time() > deadline or time.time() - last > 300:
-            np.savez(ck, x=x, L0=L0, tau=tau, moves=moves); last = time.time(); status(state='running', layers=n + 1, grown=tau, gap=g, moves=moves)
-            if time.time() > deadline: status(state='time', layers=n + 1, grown=tau, gap=g, moves=moves); print(f'out of time at {tau:.5f} grown', flush=True); sys.exit(4)
-        for k in range(a.opens if not cap or g < cap else 0):   # widen at fixed lengths while that still gains
-            y, nC, gy = step(M, x, L(tau), rho, g, 1.0, cap); moves += 1
-            if y is None: rho = max(rho / 2, 0.05); break
-            gain = gy / g; x, g = y, gy; rho = min(rho * 1.3, 8)
-            if gain < 1.02: break
-        h = min(dt, a.frac * (min(g, cap) if cap else g) / span, 1 - tau); t1 = tau + h   # one step on, small against the gap
-        y, nC, gy = step(M, x, L(t1), rho, g, a.keep, cap); moves += 1
-        if y is None:
-            dt = h / 2; rho = max(rho / 2, 0.05); fails += 1
-            if fails > 12 or dt < 1e-7:
-                np.savez(ck, x=x, L0=L0, tau=tau, moves=moves); status(state='failed', layers=n + 1, grown=tau, gap=g, moves=moves)
-                print(f'gave up at {tau:.5f} grown: gap {g:.3e}, step {dt:.1e}', flush=True); sys.exit(3)
-            continue
-        x, tau, g = y, t1, gy; dt = min(h * 1.5, a.dmax); fails = 0; rho = min(rho * 1.3, 8)
-        print(f'  move {moves:5d} grown {tau:.5f} gap {g:.3e} step {h:.1e} contacts {nC} room {rho:.2f} ({time.time()-t0:.0f}s)', flush=True)
+    x, moves = ripen(a, M, x, L0, tau, moves, deadline, ck, status, n + 1, t0)
     np.savez(ck, x=x, L0=L0, tau=1.0, moves=moves)
     out = os.path.join(a.out, f'grown4_{n+1}.json'); dump = lambda y: json.dump(dict(P=y.tolist(), T=[list(map(int, t)) for t in T]), open(out, 'w'))
     dump(x); report(M, x, n + 1, t0, 'GROWN'); status(state='grown', layers=n + 1, gap=float(gap_of(M, x)), moves=moves)
     def keep(y, it): dump(y); np.savez(ck, x=y, L0=L0, tau=1.0, moves=moves)
-    x, g = widen(M, x, a.widen, deadline, print, save=keep, cap=cap); keep(x, 0)
+    x, g = widen(M, x, a.widen, deadline, print, save=keep, cap=a.cap or None); keep(x, 0)
     if time.time() > deadline: status(state='time', layers=n + 1, grown=1.0, gap=float(g), moves=moves); print('out of time while widening', flush=True); sys.exit(4)
     wide = os.path.join(a.out, f'wide4_{n+1}.json'); os.replace(out, wide)
     status(state='grown', layers=n + 1, gap=float(g), moves=moves, widened=True); report(M, x, n + 1, t0, 'WIDENED'); return wide

@@ -1,6 +1,6 @@
 {
- "run": "four-1",
- "why": "Four dimensions: grow the never-rejoining sheet layer after layer in R^4 from three layers up (four.py), holding a fixed gap or opening it as far as it goes; and open the 7-layer R^3 sheet into R^4. Plus the sixteen layer-8 runs in R^3 again, which resume from their checkpoints. (Queued again so the runners take the contact search that works in slices.)",
+ "run": "four-2",
+ "why": "Four dimensions, second queue. The twelve chains of four-1 again (they resume; the first queue started on the memory-heavy contact search before its fix could reach it). And unzip in R^4 (unzip4.py): fan the copies of the never-rejoining sheet off a forever surface by their place in the hyperbolic disc, then take the edges to unit length, at 6 to 9 layers.",
  "minutes": 330,
  "groups": [
   {
@@ -31,39 +31,30 @@
    ]
   },
   {
-   "name": "grow8-a",
+   "name": "unzip-a",
    "cmds": [
-    "python seven/lab/grow2.py seven/lab/sheets/grown_7.json 7 --minutes 310 --out grow8/a-fin --handover 0 --dmax 0.01",
-    "python seven/lab/grow2.py seven/lab/sheets/grown_7.json 7 --minutes 310 --out grow8/a-fin-slow --handover 0 --dmax 0.004",
-    "python seven/lab/grow2.py seven/lab/sheets/grown_7.json 7 --minutes 310 --out grow8/a-fin-frac5 --handover 0 --dmax 0.01 --frac 0.5",
-    "python seven/lab/grow2.py seven/lab/sheets/grown_7.json 7 --minutes 310 --out grow8/a-fin-seed1 --handover 0 --dmax 0.01 --seed 1"
+    "python seven/lab/unzip4.py plain 6 --eps 0.3 --cap 0.35 --minutes 310 --out unzip4/plain6-c35",
+    "python seven/lab/unzip4.py plain 7 --eps 0.3 --cap 0.35 --minutes 310 --out unzip4/plain7-c35",
+    "python seven/lab/unzip4.py plain 8 --eps 0.3 --cap 0.35 --minutes 310 --out unzip4/plain8-c35",
+    "python seven/lab/unzip4.py plain 9 --eps 0.3 --cap 0.35 --minutes 310 --out unzip4/plain9-c35"
    ]
   },
   {
-   "name": "grow8-b",
+   "name": "unzip-b",
    "cmds": [
-    "python seven/lab/grow2.py seven/lab/sheets/grown_7b.json 7 --minutes 310 --out grow8/b-fin --handover 0 --dmax 0.01",
-    "python seven/lab/grow2.py seven/lab/sheets/grown_7b.json 7 --minutes 310 --out grow8/b-fin-slow --handover 0 --dmax 0.004",
-    "python seven/lab/grow2.py seven/lab/sheets/grown_7b.json 7 --minutes 310 --out grow8/b-fin-frac5 --handover 0 --dmax 0.01 --frac 0.5",
-    "python seven/lab/grow2.py seven/lab/sheets/grown_7b.json 7 --minutes 310 --out grow8/b-fin-bud04 --handover 0 --dmax 0.01 --bud 0.04"
+    "python seven/lab/unzip4.py icosa 7 --eps 0.3 --cap 0.35 --minutes 310 --out unzip4/icosa7-c35",
+    "python seven/lab/unzip4.py mixed 7 --eps 0.3 --cap 0.35 --minutes 310 --out unzip4/mixed7-c35",
+    "python seven/lab/unzip4.py icosa 8 --eps 0.3 --cap 0.35 --minutes 310 --out unzip4/icosa8-c35",
+    "python seven/lab/unzip4.py mixed 8 --eps 0.3 --cap 0.35 --minutes 310 --out unzip4/mixed8-c35"
    ]
   },
   {
-   "name": "grow8-c",
+   "name": "unzip-c",
    "cmds": [
-    "python seven/lab/grow2.py seven/lab/sheets/grown_7.json 7 --minutes 310 --out grow8/c-slow --dmax 0.005",
-    "python seven/lab/grow2.py seven/lab/sheets/grown_7b.json 7 --minutes 310 --out grow8/c-slow-b --dmax 0.005",
-    "python seven/lab/grow2.py seven/lab/sheets/grown_7.json 7 --minutes 310 --out grow8/c-floor15-slow --dmax 0.005 --floor 0.15",
-    "python seven/lab/grow2.py seven/lab/sheets/grown_7.json 7 --minutes 310 --out grow8/c-slower --dmax 0.002 --opens 12"
-   ]
-  },
-  {
-   "name": "grow8-d",
-   "cmds": [
-    "python seven/lab/grow2.py seven/lab/sheets/grown_7.json 7 --minutes 310 --out grow8/d-hand50 --dmax 0.005 --handover 0.5",
-    "python seven/lab/grow2.py seven/lab/sheets/grown_7b.json 7 --minutes 310 --out grow8/d-hand50-b --dmax 0.005 --handover 0.5",
-    "python seven/lab/grow2.py seven/lab/sheets/grown_7.json 7 --minutes 310 --out grow8/d-hand90 --dmax 0.005 --handover 0.9",
-    "python seven/lab/grow2.py seven/lab/sheets/grown_7b.json 7 --minutes 310 --out grow8/d-hand90-b --dmax 0.005 --handover 0.9"
+    "python seven/lab/unzip4.py plain 6 --eps 0.3 --minutes 310 --out unzip4/plain6-open",
+    "python seven/lab/unzip4.py plain 7 --eps 0.3 --minutes 310 --out unzip4/plain7-open",
+    "python seven/lab/unzip4.py plain 8 --eps 0.3 --cap 0.1 --minutes 310 --out unzip4/plain8-c10",
+    "python seven/lab/unzip4.py plain 9 --eps 0.3 --cap 0.1 --minutes 310 --out unzip4/plain9-c10"
    ]
   }
  ]
