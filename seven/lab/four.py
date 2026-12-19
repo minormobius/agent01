@@ -27,7 +27,7 @@ import scipy.sparse as sp
 from scipy.sparse.linalg import lsqr
 from scipy.optimize import linprog
 from scipy.spatial import cKDTree
-from geom import Mesh
+from geom import Mesh, pt_tri, seg_seg
 from disk import disk
 from grow import bud
 
@@ -36,25 +36,40 @@ REACH = 1.0          # contacts further apart than this are not looked at; gaps 
 class MeshD(Mesh):
     """the mesh in R^D, D >= 4: contacts carry five corners (the fifth unused, weight 0, for the 3D kinds)"""
     def contacts(self, x, reach):
-        I, W, d, g = Mesh.contacts(self, x, reach)                      # corner-triangle and edge-edge: any D
-        nv = int((np.abs(W[:, 0] - 1) < 1e-15).sum()) if len(W) else 0
-        ends = (W[:, 0] != 1) & (np.abs(W) < 1e-9).any(1)               # an edge pair closest at an end
-        I = np.column_stack([I, I[:, 0]]); W = np.column_stack([W, np.zeros(len(W))])
-        T = self.T; E = self.E
-        cen = x[T].mean(1); mid = (x[E[:, 0]] + x[E[:, 1]]) / 2
-        pr = cKDTree(cen).query_ball_point(mid, reach + 0.5 + 0.5774)
-        ei = np.repeat(np.arange(len(E)), [len(p) for p in pr]); ti = np.fromiter((j for p in pr for j in p), int, len(ei))
-        keep = (T[ti] != E[ei, 0][:, None]).all(1) & (T[ti] != E[ei, 1][:, None]).all(1); ei = ei[keep]; ti = ti[keep]
-        p = x[E[ei, 0]]; dv = x[E[ei, 1]] - p; a = x[T[ti, 0]]; e1 = x[T[ti, 1]] - a; e2 = x[T[ti, 2]] - a
-        B = np.stack([dv, -e1, -e2], 2); G = np.einsum('nij,nik->njk', B, B); rhs = np.einsum('nij,ni->nj', B, a - p)
-        ok = np.linalg.det(G) > 1e-12
-        G[~ok] = np.eye(3); z = np.linalg.solve(G, rhs[:, :, None])[:, :, 0]; s, u, v = z.T
-        ins = ok & (s > 0) & (s < 1) & (u > 0) & (v > 0) & (u + v < 1)
-        ei = ei[ins]; ti = ti[ins]; s = s[ins]; u = u[ins]; v = v[ins]
-        I5 = np.column_stack([E[ei], T[ti]]); W5 = np.column_stack([1 - s, s, -(1 - u - v), -u, -v])
-        g5 = (x[I5] * W5[:, :, None]).sum(1); d5 = np.linalg.norm(g5, axis=1); k = d5 < reach
-        self.ends = np.concatenate([ends, np.zeros(int(k.sum()), bool)])
-        return np.vstack([I, I5[k]]), np.vstack([W, W5[k]]), np.concatenate([d, d5[k]]), np.vstack([g, g5[k]])
+        """every pair of parts sharing no corner and closer than reach: corner-triangle, edge-edge, and the inside
+        of an edge against the inside of a triangle.  Rows of 5 corners and 5 weights, distance = |sum w_k x_k|.
+        Done in slices, so memory follows the contacts found, not the candidates tried."""
+        T = self.T; E = self.E; out = [[], [], [], [], []]
+        cen = x[T].mean(1); mid = (x[E[:, 0]] + x[E[:, 1]]) / 2; tc = cKDTree(cen); tm = cKDTree(mid)
+        def emit(I, W, ends=None):
+            g = (x[I] * W[:, :, None]).sum(1); d = np.linalg.norm(g, axis=1); k = d < reach
+            for o, v in zip(out, (I[k], W[k], d[k], g[k], (ends if ends is not None else np.zeros(len(I), bool))[k])): o.append(v)
+        def pairs(tree, pts, ids, r):
+            pr = tree.query_ball_point(pts, r); n = [len(p) for p in pr]
+            return np.repeat(ids, n), np.fromiter((j for p in pr for j in p), int, sum(n))
+        for c in range(0, self.V, 4000):                                 # corner against triangle
+            vi, ti = pairs(tc, x[c:c + 4000], np.arange(c, min(self.V, c + 4000)), reach + 0.5774)
+            k = (T[ti] != vi[:, None]).all(1); vi = vi[k]; ti = ti[k]
+            w = pt_tri(x[vi], x[T[ti, 0]], x[T[ti, 1]], x[T[ti, 2]])
+            emit(np.column_stack([vi, T[ti], vi]), np.column_stack([np.ones(len(vi)), -w, np.zeros(len(vi))]))
+        for c in range(0, len(E), 4000):                                 # edge against edge
+            ei, ej = pairs(tm, mid[c:c + 4000], np.arange(c, min(len(E), c + 4000)), reach + 1.0)
+            k = ej > ei; e1 = E[ei[k]]; e2 = E[ej[k]]
+            k = (e1[:, 0] != e2[:, 0]) & (e1[:, 0] != e2[:, 1]) & (e1[:, 1] != e2[:, 0]) & (e1[:, 1] != e2[:, 1]); e1 = e1[k]; e2 = e2[k]
+            p, t = seg_seg(x[e1[:, 0]], x[e1[:, 1]], x[e2[:, 0]], x[e2[:, 1]])
+            W = np.column_stack([1 - p, p, -(1 - t), -t, np.zeros(len(p))])
+            emit(np.column_stack([e1, e2, e1[:, 0]]), W, (np.abs(W[:, :4]) < 1e-9).any(1))
+        for c in range(0, len(E), 4000):                                 # inside of an edge against inside of a triangle
+            ei, ti = pairs(tc, mid[c:c + 4000], np.arange(c, min(len(E), c + 4000)), reach + 0.5 + 0.5774)
+            k = (T[ti] != E[ei, 0][:, None]).all(1) & (T[ti] != E[ei, 1][:, None]).all(1); ei = ei[k]; ti = ti[k]
+            p = x[E[ei, 0]]; dv = x[E[ei, 1]] - p; a = x[T[ti, 0]]; e1 = x[T[ti, 1]] - a; e2 = x[T[ti, 2]] - a
+            B = np.stack([dv, -e1, -e2], 2); G = np.einsum('nij,nik->njk', B, B); rhs = np.einsum('nij,ni->nj', B, a - p)
+            ok = np.linalg.det(G) > 1e-12; G[~ok] = np.eye(3)
+            z = np.linalg.solve(G, rhs[:, :, None])[:, :, 0]; u, v, w = z.T
+            k = ok & (u > 0) & (u < 1) & (v > 0) & (w > 0) & (v + w < 1); ei = ei[k]; ti = ti[k]; u = u[k]; v = v[k]; w = w[k]
+            emit(np.column_stack([E[ei], T[ti]]), np.column_stack([1 - u, u, -(1 - v - w), -v, -w]))
+        I, W, d, g, ends = (np.concatenate(o) for o in out); self.ends = ends
+        return I, W, d, g
     def crossings(self, x):
         """pairs of triangles sharing no corner whose insides meet in a point (D = 4)"""
         T = self.T; cen = x[T].mean(1)
@@ -68,6 +83,15 @@ class MeshD(Mesh):
         z = np.linalg.solve(Mx, (b - a)[:, :, None])[:, :, 0]; e = -1e-12
         hit = ok & (z[:, 0] >= e) & (z[:, 1] >= e) & (z[:, 0] + z[:, 1] <= 1 - e) & (z[:, 2] >= e) & (z[:, 3] >= e) & (z[:, 2] + z[:, 3] <= 1 - e)
         return int(hit.sum())
+
+def gap_of(M, x, guess=0.0, top=1.2):
+    """the smallest gap, looked for no further out than it has to be (and never beyond `top`, which it returns
+    if nothing is closer)"""
+    r = min(top, guess + 0.25)
+    while True:
+        g = M.gap(x, r)
+        if g < r or r >= top: return min(g, top)
+        r = min(top, r + 0.3)
 
 def rigid(M, x, L):
     E = M.E; D = x.shape[1]; nE = len(E)
@@ -108,27 +132,31 @@ def lp_open(M, x, L, rho, reach, cap=None):
 
 def step(M, y, L, rho, g, need, cap=None):
     """one linear move at lengths L with its Newton correction; the longest fraction of it that crosses nothing,
-    has the lengths right and keeps `need` of the gap g (of `cap`, if the gap is above it)"""
-    if cap: g = min(g, cap)
-    s, nC = lp_open(M, y, L, rho, reach=min(REACH, max(0.02, 4 * g)), cap=cap)
-    if s is None: return None, nC
+    has the lengths right and keeps `need` of the gap g (of `cap`, if the gap is above it).  Returns the new
+    corners, the number of contacts in the move, and the new gap (measured up to cap + 0.15 if capped)."""
+    top = cap + 0.15 if cap else 1.2; ge = min(g, cap) if cap else g
+    s, nC = lp_open(M, y, L, rho, reach=min(REACH, top, max(0.02, 4 * ge)), cap=cap)
+    if s is None: return None, nC, g
     a = 1.0
     while a > 0.05:
         w = settle(M, y + a * s, L)
-        if np.abs(M.lengths(w) - L).max() < 1e-9 and M.gap(w, 1.2 if not cap else 1.5 * cap) > need * g and M.crossings(w) == 0: return w, nC
+        if np.abs(M.lengths(w) - L).max() < 1e-9:
+            gw = gap_of(M, w, ge, top)
+            if gw > need * ge and M.crossings(w) == 0: return w, nC, gw
         a /= 2
-    return None, nC
+    return None, nC, g
 
 def widen(M, x, moves, deadline, log, tag='widen', save=None, cap=None):
-    L = np.ones(len(M.E)); g = M.gap(x, 1.2); rho = 2.0; t0 = time.time(); last = time.time()
+    top = cap + 0.15 if cap else 1.2
+    L = np.ones(len(M.E)); g = gap_of(M, x, 0.0, top); rho = 2.0; t0 = time.time(); last = time.time()
     for it in range(moves):
         if time.time() > deadline or (cap and g >= cap): break
-        y, nC = step(M, x, L, rho, g, 1.0, cap)
+        y, nC, gy = step(M, x, L, rho, g, 1.0, cap)
         if y is None:
             rho /= 2
             if rho < 0.02: break
             continue
-        gy = M.gap(y, 1.2); gain = gy / g; x, g = y, gy; rho = min(rho * 1.3, 8)
+        gain = gy / g; x, g = y, gy; rho = min(rho * 1.3, 8)
         if it % 5 == 0: log(f'  {tag} {it} gap {g:.4f} contacts {nC} ({time.time()-t0:.0f}s)', flush=True)
         if save and time.time() - last > 300: save(x, it); last = time.time()
         if gain < 1.0005: break
@@ -144,7 +172,7 @@ def layers(V):
 
 def report(M, x, n, t0, what):
     print(f'{what}: {n} layers in R^{x.shape[1]}, {len(x)} corners, {len(M.T)} triangles, edge error {np.abs(M.lengths(x)-1).max():.1e}, '
-          f'crossings {M.crossings(x)}, smallest gap {M.gap(x,1.2):.4f}, extent in each direction '
+          f'crossings {M.crossings(x)}, smallest gap {gap_of(M, x):.4f}, extent in each direction '
           f'{" ".join(f"{v:.2f}" for v in np.ptp(x,axis=0))} ({time.time()-t0:.0f}s)', flush=True)
 
 def lift(a):
@@ -154,13 +182,13 @@ def lift(a):
     else:
         x = np.zeros((len(x3), 4)); x[:, :x3.shape[1]] = x3
         if x3.shape[1] < 4 or a.amp > 0:
-            rng = np.random.default_rng(a.seed); g0 = M.gap(x, 1.2)
+            rng = np.random.default_rng(a.seed); g0 = gap_of(M, x)
             amp = a.amp if a.amp > 0 else g0
             while True:                                   # the largest push off the hyperplane that crosses nothing
                 y = x.copy(); y[:, 3] += amp * rng.uniform(-1, 1, len(x)); y = settle(M, y, one)
-                if M.crossings(y) == 0 and M.gap(y, 1.2) > 0.3 * g0: break
+                if M.crossings(y) == 0 and gap_of(M, y) > 0.3 * g0: break
                 amp /= 2
-            print(f'lifted: fourth coordinate random within {amp:.3g}; gap {g0:.4f} -> {M.gap(y,1.2):.4f}', flush=True); x = y
+            print(f'lifted: fourth coordinate random within {amp:.3g}; gap {g0:.4f} -> {gap_of(M, y):.4f}', flush=True); x = y
     save = lambda y, it: np.savez(ck, x=y, moves=done + it)
     x, g = widen(M, x, a.moves - done, deadline, print, save=save); save(x, a.moves if time.time() < deadline else 0)
     wide = os.path.join(a.out, 'wide4.json'); json.dump(dict(P=x.tolist(), T=[list(map(int, t)) for t in T]), open(wide, 'w'))
@@ -190,34 +218,34 @@ def grow_one(a, sheet, n, deadline):
         xold, _ = load(sheet); assert xold.shape[1] == 4 and len(xold) == disk(n)[0]
         for lam in [a.bud] if a.bud else [0.3, 0.2, 0.12, 0.07, 0.04, 0.02, 0.01]:
             x, T1, V0 = bud(xold, n, lam); M = MeshD(T, len(x))
-            if M.crossings(x) == 0 and M.gap(x, 1.2) > 0.02 * lam: break
+            if M.crossings(x) == 0 and gap_of(M, x) > 0.02 * lam: break
         else: status(state='failed', why='no bud size fits'); print('no bud size fits', flush=True); sys.exit(3)
         L0 = M.lengths(x); tau = 0.0; moves = 0
-        print(f'budded layer {n+1} at size {lam}: {len(x)} corners, gap {M.gap(x, 1.2):.3e}', flush=True)
+        print(f'budded layer {n+1} at size {lam}: {len(x)} corners, gap {gap_of(M, x):.3e}', flush=True)
     L = lambda t: (1 - t) * L0 + t; cap = a.cap or None
-    g = M.gap(x, 1.2); rho = 2.0; dt = min(0.002, a.dmax); fails = 0; last = time.time(); span = np.maximum(1 - L0, 1e-9).max()
+    top = cap + 0.15 if cap else 1.2; g = gap_of(M, x, 0.0, top); rho = 2.0; dt = min(0.002, a.dmax); fails = 0; last = time.time(); span = np.maximum(1 - L0, 1e-9).max()
     while tau < 1:
         if time.time() > deadline or time.time() - last > 300:
             np.savez(ck, x=x, L0=L0, tau=tau, moves=moves); last = time.time(); status(state='running', layers=n + 1, grown=tau, gap=g, moves=moves)
             if time.time() > deadline: status(state='time', layers=n + 1, grown=tau, gap=g, moves=moves); print(f'out of time at {tau:.5f} grown', flush=True); sys.exit(4)
         for k in range(a.opens if not cap or g < cap else 0):   # widen at fixed lengths while that still gains
-            y, nC = step(M, x, L(tau), rho, g, 1.0, cap); moves += 1
+            y, nC, gy = step(M, x, L(tau), rho, g, 1.0, cap); moves += 1
             if y is None: rho = max(rho / 2, 0.05); break
-            gy = M.gap(y, 1.2); gain = gy / g; x, g = y, gy; rho = min(rho * 1.3, 8)
+            gain = gy / g; x, g = y, gy; rho = min(rho * 1.3, 8)
             if gain < 1.02: break
         h = min(dt, a.frac * (min(g, cap) if cap else g) / span, 1 - tau); t1 = tau + h   # one step on, small against the gap
-        y, nC = step(M, x, L(t1), rho, g, a.keep, cap); moves += 1
+        y, nC, gy = step(M, x, L(t1), rho, g, a.keep, cap); moves += 1
         if y is None:
             dt = h / 2; rho = max(rho / 2, 0.05); fails += 1
             if fails > 12 or dt < 1e-7:
                 np.savez(ck, x=x, L0=L0, tau=tau, moves=moves); status(state='failed', layers=n + 1, grown=tau, gap=g, moves=moves)
                 print(f'gave up at {tau:.5f} grown: gap {g:.3e}, step {dt:.1e}', flush=True); sys.exit(3)
             continue
-        x, tau, g = y, t1, M.gap(y, 1.2); dt = min(h * 1.5, a.dmax); fails = 0; rho = min(rho * 1.3, 8)
+        x, tau, g = y, t1, gy; dt = min(h * 1.5, a.dmax); fails = 0; rho = min(rho * 1.3, 8)
         print(f'  move {moves:5d} grown {tau:.5f} gap {g:.3e} step {h:.1e} contacts {nC} room {rho:.2f} ({time.time()-t0:.0f}s)', flush=True)
     np.savez(ck, x=x, L0=L0, tau=1.0, moves=moves)
     out = os.path.join(a.out, f'grown4_{n+1}.json'); dump = lambda y: json.dump(dict(P=y.tolist(), T=[list(map(int, t)) for t in T]), open(out, 'w'))
-    dump(x); report(M, x, n + 1, t0, 'GROWN'); status(state='grown', layers=n + 1, gap=float(M.gap(x, 1.2)), moves=moves)
+    dump(x); report(M, x, n + 1, t0, 'GROWN'); status(state='grown', layers=n + 1, gap=float(gap_of(M, x)), moves=moves)
     def keep(y, it): dump(y); np.savez(ck, x=y, L0=L0, tau=1.0, moves=moves)
     x, g = widen(M, x, a.widen, deadline, print, save=keep, cap=cap); keep(x, 0)
     if time.time() > deadline: status(state='time', layers=n + 1, grown=1.0, gap=float(g), moves=moves); print('out of time while widening', flush=True); sys.exit(4)
