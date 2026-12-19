@@ -3,6 +3,10 @@
 Draft of 2026-12-19, for the auditor. This is the plan's P2 and P3 as statements with proofs. It has been checked
 by its author only, and by a random-growth probe (`probe/greedy.py`) that agrees with it. **Not audited.**
 
+Changed later the same day: Lemma 2 and the Theorem are now stated for d ≥ 5, where the first draft had d ≥ 7.
+The first draft compared dimensions only. The last paragraph of Lemma 2's proof now uses the fact that the two
+old corners of the new triangle are centres of the sphere the new corner is chosen from.
+
 ## Setting
 
 X is the seven-around complex: a simply connected surface made of triangles, seven at every corner. Fix a corner
@@ -62,13 +66,15 @@ than 120°; as it runs over its sphere that angle takes every value between |θ 
 from its two chain neighbours, which are less than 120° apart: a round sphere of dimension d − 3 and positive
 radius (two points when d = 3). ∎
 
-## Lemma 2: crossings can be avoided (d ≥ 7)
+## Lemma 2: crossings can be avoided (d ≥ 5)
 
-*Let d ≥ 7 and let a realisation of D_n be one-to-one. In the continuation of Lemma 1 each new corner can be
+*Let d ≥ 5 and let a realisation of D_n be one-to-one. In the continuation of Lemma 1 each new corner can be
 chosen so that the realisation stays one-to-one.*
 
 Proof. A new corner c completes one or two triangles τ = (a, b, c) whose other corners a, b are placed and joined
-by an edge. Let σ be a triangle already present. Suppose τ and σ meet in more than their common face.
+by an edge. Let σ be a triangle already present, in D_n or placed earlier in this layer; the hypothesis, carried
+along one corner at a time, is that all of those are one-to-one. Suppose τ and σ meet in more than their common
+face.
 
 - If σ does not contain both a and b: some point x of σ lies in τ, x = αa + βb + γc with weights adding to 1.
   γ = 0 would put x on the edge ab outside the common face, which the one-to-one hypothesis forbids. So
@@ -80,26 +86,40 @@ by an edge. Let σ be a triangle already present. Suppose τ and σ meet in more
 (If c completes two triangles at once, they share the edge from their common old corner to c and are different,
 so they meet only in that edge.)
 
-The sphere c is chosen from spans an affine subspace of dimension d − 1 (shared child, first own child) or d − 2
-(last own child). For d ≥ 7 that is at least 5, so the sphere is not inside H; it meets H in a smaller sphere, a
-point or nothing, which is nowhere dense in it. Finitely many such sets cannot cover the non-empty open set of
-Lemma 1. ∎
+Let Γ be the sphere c is chosen from. **In every case a and b are among the points Γ is defined by**, and Γ
+together with a and b spans all of R^d:
+
+- *Shared child, or first own child.* Γ = {x : |x − a| = |x − b| = 1}, and τ = (a, b, c) is the only new
+  triangle. Γ is a sphere of radius √3/2 and dimension d − 2 ≥ 1 in the hyperplane of points equidistant from a
+  and b, so it spans that hyperplane, and a is not in it.
+- *Last own child.* Γ = {x : |x − v| = |x − y| = |x − z| = 1}, with v the rim corner and y, z the chain
+  neighbours, and the new triangles are (v, y, c) and (v, c, z). The angle at v between y and z is more than 0
+  (they are different points, the realisation so far being one-to-one) and less than 120°, so v, y, z span a
+  plane P and Γ is a sphere of positive radius and dimension d − 3 about the point o of P equidistant from the
+  three, in the flat through o across P. It spans that flat, of dimension d − 2. The point o is not on the line
+  vy: it would be the midpoint, so z would see vy at a right angle, and |v − z| = |v − y| = 1 forbids that. So
+  v − o and y − o span the directions of P, and Γ with v and y spans R^d. The same for v and z.
+
+So an affine subspace that contains a, b and Γ is all of R^d. H contains a and b and has dimension at most 4,
+which is less than d. Hence Γ is not inside H: it meets H in a smaller sphere, a point or nothing, and since Γ
+has dimension at least d − 3 ≥ 2 that is nowhere dense in Γ. So is the single point of the second case. Finitely
+many nowhere dense closed sets cannot cover the non-empty open set of Lemma 1. ∎
+
+(The count behind it: σ, a and b are five points, so H has dimension at most 4, and that is where 5 comes from.
+In d = 4 the five points can span the whole space and the argument says nothing.)
 
 ## Theorem
 
-*For every d ≥ 7 the seven-around complex has a one-to-one realisation in R^d by flat unit triangles.*
+*For every d ≥ 5 the seven-around complex has a one-to-one realisation in R^d by flat unit triangles.*
 
 Proof. Seven unit triangles round a point exist in R^3 without crossing. Apply Lemmas 1 and 2 layer by layer.
 Any two points of X lie in some D_n. ∎
 
 ## What this does not say
 
-- **d = 5 and 6.** Two triangles in general position are disjoint from d = 5 up, and the probe finds no crossing
-  there through eight layers (15,435 triangles). The proof above fails only because a sphere of dimension d − 3
-  could lie inside one of the subspaces H for a special earlier configuration. Choosing every corner generic over
-  the earlier ones should exclude that; it is bookkeeping not yet done.
 - **d = 4 and 3.** Random continuation crosses itself (14 to 224 crossings at three and four layers in d = 4).
   Lemma 1 holds; Lemma 2 does not, since a crossing of two triangles is stable there. Open.
+  (The probe agrees with the boundary: no crossing in d = 5 through eight layers, 15,435 triangles.)
 - **Proper.** The realisation is one-to-one. It need not be proper: nothing stops the sheet accumulating in a
   ball.
 - **Thick.** It cannot be thick, in any dimension (next section).

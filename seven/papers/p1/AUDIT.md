@@ -15,17 +15,18 @@ share.
 
 ---
 
-## A1. Seven around goes on for ever in seven dimensions or more (the claim that matters most)
+## A1. Seven around goes on for ever in five dimensions or more (the claim that matters most)
 
-**Statement and proof:** [`NOTE-dimensions.md`](NOTE-dimensions.md), Lemma 2 and the Theorem. For d ≥ 7 the
+**Statement and proof:** [`NOTE-dimensions.md`](NOTE-dimensions.md), Lemma 2 and the Theorem. For d ≥ 5 the
 infinite complex has a one-to-one realisation in R^d by flat unit triangles.
 
 **To judge:** the proof. In particular: (i) that every way a new triangle can meet an old one improperly puts the
-new corner in the affine hull of the old triangle and the new triangle's old edge; (ii) that a round sphere whose
-affine span has dimension at least 5 meets a 4-dimensional affine subspace in a nowhere dense set; (iii) that
+new corner in the affine hull of the old triangle and the new triangle's old edge; (ii) that the sphere a new corner is chosen from, together with the two old corners of the new triangle, spans
+all of R^d, so that no affine subspace of dimension 4 through those two corners contains the sphere when d ≥ 5
+(the card and the first draft of the note said d ≥ 7, from a count of dimensions alone); (iii) that
 nothing else can go wrong (a new corner landing on an old one, two triangles completed at once, the base case).
 
-**Also wanted:** an opinion on d = 5 and 6 (the note says what is missing), and whether this is known. We found
+**Also wanted:** an opinion on d = 4, and whether this is known. We found
 no source for the question with flat triangles above three dimensions; our search was weak there (A6).
 
 ## A2. A realisation can always be continued, in any dimension from 3 up

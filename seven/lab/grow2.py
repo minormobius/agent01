@@ -68,13 +68,14 @@ def grow2(xold, n, out='.', minutes=1e9, lam=None, swing=None, opens=6, floor=0.
                     log(f'gave up at {tau:.3f} grown: step below 2e-5', flush=True); return None
                 g0 = M.gap(x)
                 for k in range(opens):
+                    if time.time() - t0 > 60 * minutes: break          # the deadline is checked here too: one return can take half an hour
                     g = M.gap(x); s, dmin, nC = lp_step(M, x, rho, 'open', reach=min(0.69, max(0.02, 4 * g)), tcap=min(max(floor, 2 * ref), 2 * g))
                     if s is None: break
                     y, a = move(M, x, s, g, 1.0)
                     if y is None: rho /= 2; continue
                     for _ in range(30):                    # bring the lengths back before the next widening
                         e = np.abs(M.lengths(y) - M.L).max()
-                        if e <= tol: break
+                        if e <= tol or time.time() - t0 > 60 * minutes: break
                         gy = M.gap(y); s2, _, _ = lp_step(M, y, rho, 'repair', reach=min(0.69, max(0.02, 4 * gy)), floor=0.8 * gy)
                         if s2 is None: break
                         y2, a2 = move(M, y, s2, gy, 0.9)
