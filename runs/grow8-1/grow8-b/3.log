@@ -1,0 +1,2 @@
+$ python seven/lab/grow2.py seven/lab/sheets/grown_7b.json 7 --minutes 310 --out grow8/b-fin-bud04 --handover 0 --dmax 0.01 --bud 0.04
+  buds of size 0.04 (swing 2.0): crossings 84, smallest gap 8.08e-06
