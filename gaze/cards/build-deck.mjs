@@ -45,7 +45,7 @@ async function cached(name, url) {
 const pools = Object.fromEntries(Object.keys(PER).map(k => [k, []]));
 const tryCard = (p, card) => { try { card.facts = CHECK[p](card); card.p = p; pools[p].push(card); return true; } catch { return false; } };
 
-// A CRISPR array written in rows: at its own spacing (stripes), one or two off (slanted), or,
+// A CRISPR array written in rows: at its own spacing (stripes), one letter off (slanted: two off no longer reads as a lean), or,
 // when its spacers are of unequal length, at the middle spacing (stripes that stagger).
 function rowsCards(seq, arrays, card) {
   for (const f of arrays) {
@@ -60,7 +60,7 @@ function rowsCards(seq, arrays, card) {
       if ((Math.min(f.end, ss + len) - Math.max(f.start, ss)) / len < 0.6) continue;
       if (!even) tryCard('staggered', card(ss, len, 0, { view: { w: unit }, ans: {} }));
       else if (n % 2 === 0) tryCard('stripes', card(ss, len, 0, { view: { w: unit }, ans: { unit } }));
-      else tryCard('slant', card(ss, len, 0, { view: { w: unit + [-2, -1, 1, 2][int(0, 3)] }, ans: { unit } }));
+      else tryCard('slant', card(ss, len, 0, { view: { w: unit + [-1, 1][int(0, 1)] }, ans: { unit } }));
     }
   }
 }

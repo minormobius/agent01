@@ -100,7 +100,7 @@ export const CHECK = {
     need(sp.mode === w && sp.share >= 0.75 && sp.hi - sp.lo <= 2, 'the copies are not evenly spaced');
     return { match: m, chance: ch, copies: cp.pos.length };
   },
-  slant(c) { const w = c.view.w, u = c.ans.unit, m = above(c.seq, w), mu = above(c.seq, u), ch = chance(c.seq); need([1, 2].includes(Math.abs(w - u)), 'width is not one or two off'); need(mu >= ch + 0.12 && bestWidth(c.seq).w === u, 'no repeat at the stated spacing'); need(m <= mu - 0.08, 'the wrong width matches as well as the right one'); return { match: m, right: mu, chance: ch }; },
+  slant(c) { const w = c.view.w, u = c.ans.unit, m = above(c.seq, w), mu = above(c.seq, u), ch = chance(c.seq); need(Math.abs(w - u) === 1, 'width is not one off'); need(mu >= ch + 0.12 && bestWidth(c.seq).w === u, 'no repeat at the stated spacing'); need(m <= mu - 0.08, 'the wrong width matches as well as the right one'); return { match: m, right: mu, chance: ch }; },
   staggered(c) {
     const cp = copies(c.seq); need(cp && cp.pos.length >= 7, 'fewer than seven copies');
     const sp = spacings(cp.pos), w = c.view.w, wd = wander(c.seq, w);

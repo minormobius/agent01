@@ -54,9 +54,9 @@ export const PATTERNS = {
   },
   slant: {
     family: 'rows', name: 'Slanted stripes', pick: 'Slanted stripes',
-    what: 'Bands that lean, sliding one or two squares sideways with every row.',
-    why: 'The repeat is there, but the rows are a letter or two too wide or too narrow, so each copy lands beside the one above instead of under it. Rows too narrow lean the bands to the right going down; too wide, to the left.',
-    matters: 'A slant is a repeat seen at the wrong width, and the lean tells you the correction: one square a row means one letter out. The loom\'s <i>Fit rows to the strongest repeat</i> does it for you.',
+    what: 'Bands that lean, sliding one square sideways with every row.',
+    why: 'The repeat is there, but the rows are one letter too wide or too narrow, so each copy lands beside the one above instead of under it. Rows too narrow lean the bands to the right going down; too wide, to the left.',
+    matters: 'A slant is a repeat seen at the wrong width, and the lean tells you the correction: one square a row means one letter out. Two letters out, the lean is much harder to see, which is why the width is worth sweeping. The loom\'s <i>Fit rows to the strongest repeat</i> does it for you.',
     fact: (c, f) => `Drawn ${c.view.w} letters a row, where ${pct(f.match)}% of letters match the letter above. The repeat is every <b>${c.ans.unit}</b>: at that width ${pct(f.right)}% match.`,
   },
   staggered: {
