@@ -25,7 +25,7 @@ There is one source, this directory; nothing is copied in git. `page.js` points 
 whichever host is serving. When `math.mino.mobi/seven/` is live, remove the staging step,
 the `seven/**` trigger path and the verify step from `deploy-proofs.yml`, `seven/**` from
 the proofs registry entry, and the lines in `proofs/.assetsignore`. The math deploy copies
-this directory whole, so keep `seven/lab/` out of what it serves there too.
+this directory whole, so keep `seven/lab/` and `seven/papers/` out of what it serves there too.
 
 The page is a WebGL viewer in the chair44 layout with five tabs: `ends`, `forever`,
 `mason`, `4D`, `about`.
@@ -49,6 +49,7 @@ node seven/seven.selftest.mjs    # ~14 s, 157 checks
 | `grown.js` | the 6-layer never-rejoining sheet grown off the lattice by `lab/`: one position per corner, in `disk(6)` order. Not trusted either; `fold.js` audits it on the page and in the selftest |
 | `page.js` | the viewer. It decides what to draw and holds no mathematics |
 | `lab/` | python (numpy, scipy) that made `grown.js`: the unzip experiment and the grower. Not served. Read [`lab/README.md`](lab/README.md) |
+| `papers/p1/` | the plan for a paper on this problem ([`PLAN.md`](papers/p1/PLAN.md)), its prior-art note, and `probe/greedy.py`, random growth in d dimensions. Not served. Nothing in it is a result yet |
 
 ## What the selftest pins
 

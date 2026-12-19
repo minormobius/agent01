@@ -127,3 +127,12 @@ Not reached. On the first attempt the run stopped before growing anything: buds 
 usual size crossed each other on the 6-layer boundary, and my rule for accepting a
 smaller start was too strict. That is a limit of this procedure, not a finding about
 the sheet.
+
+The second attempt (2026-12-19, with the acceptance rule relaxed to buds of size 0.07) grew
+30% of the way and jammed: at 24% the smallest gap was 0.011, at 30% the edge error stuck
+at 0.019 while the gap fell to 10⁻¹² over 150 moves (3,100 s on one core, then stopped by
+hand). By then the solver listed one or two contacts. It resembles the jam of the unzip at
+five layers, where gap and edge error also fell together; the cause is not known in either
+case. Seven layers is 4,264 corners and
+5,887 triangles. Not tried yet: widening layer 6 further first, larger first buds placed
+one at a time, and a slower growth schedule.
