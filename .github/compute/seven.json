@@ -1,6 +1,6 @@
 {
  "run": "four-1",
- "why": "Four dimensions: grow the never-rejoining sheet layer after layer in R^4 from three layers up (four.py), holding a fixed gap or opening it as far as it goes; and open the 7-layer R^3 sheet into R^4. Plus the sixteen layer-8 runs in R^3 again, which resume from their checkpoints.",
+ "why": "Four dimensions: grow the never-rejoining sheet layer after layer in R^4 from three layers up (four.py), holding a fixed gap or opening it as far as it goes; and open the 7-layer R^3 sheet into R^4. Plus the sixteen layer-8 runs in R^3 again, which resume from their checkpoints. (Queued again so the runners take the contact search that works in slices.)",
  "minutes": 330,
  "groups": [
   {
