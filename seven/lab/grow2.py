@@ -4,7 +4,9 @@
 # and tries again with a smaller step.  It writes a checkpoint, so a run cut off by a deadline picks up again.
 #
 #   python3 grow2.py <sheet.json> <layers in it> [--out DIR] [--minutes M] [--bud LAM] [--swing K]
-#                    [--opens K] [--floor F] [--dmax D] [--widen MOVES] [--seed S]
+#                    [--opens K] [--floor F] [--dmax D] [--widen MOVES] [--seed S] [--handover T] [--frac F]
+#
+# --handover T passes the run to finish.py's method once the layer is the fraction T grown (0: from the buds on).
 #
 # Writes DIR/grown_<n+1>.json and DIR/grown_wide_<n+1>.json when it gets there, DIR/status.json always.
 import numpy as np, sys, json, time, os, argparse
@@ -22,7 +24,7 @@ def move(M, x, s, gap, keep):
         a /= 2
     return None, 0
 
-def grow2(xold, n, out='.', minutes=1e9, lam=None, swing=None, opens=6, floor=0.08, dmax=0.02, seed=0, log=print):
+def grow2(xold, n, out='.', minutes=1e9, lam=None, swing=None, opens=6, floor=0.08, dmax=0.02, seed=0, handover=2.0, log=print):
     t0 = time.time(); ck = os.path.join(out, f'grow_{n+1}.npz'); rng = np.random.default_rng(seed)
     V1, T, _ = disk(n + 1)
     status = lambda **k: json.dump(k, open(os.path.join(out, 'status.json'), 'w'))
@@ -58,6 +60,8 @@ def grow2(xold, n, out='.', minutes=1e9, lam=None, swing=None, opens=6, floor=0.
             keepx, keept = x, tau; x, tau = good[0].copy(), good[1]; save(); x, tau = keepx, keept; last_save = time.time()
             status(state='running', grown=good[1], gap=good[2], moves=moves, returns=backs)
         err = np.abs(M.lengths(x) - M.L).max(); gap = M.gap(x); reach = min(0.69, max(0.02, 4 * gap)); moves += 1
+        if tau >= handover and tau < 1 and err <= tol:
+            save(); status(state='handover', grown=tau, gap=gap, moves=moves, returns=backs); log(f'handing over at {tau:.3f} grown, gap {gap:.3e}', flush=True); return 'handover'
         want = tol if tau < 1 else 1e-10
         if err > want:
             if reps >= 40 or gap < 0.35 * good[2] or fails > 8:
@@ -114,6 +118,7 @@ if __name__ == '__main__':
     ap.add_argument('--opens', type=int, default=6); ap.add_argument('--floor', type=float, default=0.08)
     ap.add_argument('--dmax', type=float, default=0.02); ap.add_argument('--widen', type=int, default=0)
     ap.add_argument('--seed', type=int, default=0)
+    ap.add_argument('--handover', type=float, default=2.0); ap.add_argument('--frac', type=float, default=0.25)
     a = ap.parse_args(); a.out = os.path.join(os.environ.get('SEVEN_DATA', ''), a.out); os.makedirs(a.out, exist_ok=True); t0 = time.time()
     from chain import widen
     m = json.load(open(a.sheet)); x = np.array(m['P']); n = a.n
@@ -125,7 +130,10 @@ if __name__ == '__main__':
             print(f'widened {n} layers first: smallest gap {g:.4f} ({time.time()-t0:.0f}s)', flush=True)
     done = os.path.join(a.out, f'grown_{n+1}.json')
     if os.path.exists(done): print('already grown'); sys.exit(0)
-    res = grow2(x, n, out=a.out, minutes=a.minutes - (time.time() - t0) / 60, lam=a.bud, swing=a.swing, opens=a.opens, floor=a.floor, dmax=a.dmax, seed=a.seed)
+    res = grow2(x, n, out=a.out, minutes=a.minutes - (time.time() - t0) / 60, lam=a.bud, swing=a.swing, opens=a.opens, floor=a.floor, dmax=a.dmax, seed=a.seed, handover=a.handover)
+    if res == 'handover':
+        from finish import finish
+        res = finish(a.out, n, minutes=a.minutes - (time.time() - t0) / 60, frac=a.frac, dmax=a.dmax)
     if not res: sys.exit(3)
     y, T, M = res; M.L = None; T = [list(map(int, t)) for t in T]
     json.dump(dict(P=y.tolist(), T=T), open(done, 'w'))

@@ -5,9 +5,11 @@
 # then Newton on the lengths alone takes out the second-order remainder.  Between steps it widens at fixed
 # lengths the same way.  It writes its own checkpoint in the same form, so it can be cut and restarted.
 #
-#   python3 finish.py <dir holding grow_<n+1>.npz> <n> [--minutes M] [--frac F] [--keep K] [--opens K]
+#   python3 finish.py <dir holding grow_<n+1>.npz> <n> [--minutes M] [--frac F] [--keep K] [--opens K] [--dmax D] [--floor G]
 #
-# Writes DIR/grown_<n+1>.json when the layer is unit size, DIR/finish.json always.
+# It also grows a whole layer this way, from a checkpoint grow2.py wrote at the start (grow2.py ... --minutes 0).
+#
+# Writes DIR/grown_<n+1>.json when the layer is unit size, DIR/status.json always.
 import numpy as np, sys, json, time, os, argparse
 import scipy.sparse as sp
 from scipy.sparse.linalg import lsqr
@@ -26,11 +28,11 @@ def settle(M, x, L, its=8):
         x = x + lsqr(R, -r, atol=1e-15, btol=1e-15, iter_lim=20000)[0].reshape(V, 3)
     return x
 
-def finish(d, n, minutes=1e9, frac=0.25, keep=0.8, opens=4, log=print):
+def finish(d, n, minutes=1e9, frac=0.25, keep=0.8, opens=4, dmax=0.004, floor=1.0, log=print):
     t0 = time.time(); ck = os.path.join(d, f'grow_{n+1}.npz')
     z = np.load(ck); x = z['x']; L0 = z['L0']; tau = float(z['tau']); moves = int(z['moves']); backs = int(z['backs'])
     V1, T, _ = disk(n + 1); M = Mesh(T, len(x)); L = lambda t: (1 - t) * L0 + t
-    status = lambda **k: json.dump(k, open(os.path.join(d, 'finish.json'), 'w'))
+    status = lambda **k: json.dump(k, open(os.path.join(d, 'status.json'), 'w'))
     err = lambda y, t: np.abs(M.lengths(y) - L(t)).max()
     def step(y, t, rho, g, need):
         """one linear move at lengths L(t) with its Newton correction; the longest fraction that crosses nothing,
@@ -45,7 +47,7 @@ def finish(d, n, minutes=1e9, frac=0.25, keep=0.8, opens=4, log=print):
         return None, nC
     y = settle(M, x, L(tau))
     if M.crossings(y) == 0 and M.gap(y) > 0.9 * M.gap(x): x = y
-    g = M.gap(x); best = g; rho = 2.0; dt = 0.002; fails = 0; last = time.time(); span = np.maximum(1 - L0, 1e-9).max()
+    g = M.gap(x); best = g; rho = 2.0; dt = min(0.002, dmax); fails = 0; last = time.time(); span = np.maximum(1 - L0, 1e-9).max()
     log(f'finishing from {tau:.5f} grown: edge error {err(x, tau):.1e}, gap {g:.3e}', flush=True)
     while True:
         if time.time() - t0 > 60 * minutes or time.time() - last > 300:
@@ -54,8 +56,8 @@ def finish(d, n, minutes=1e9, frac=0.25, keep=0.8, opens=4, log=print):
             if time.time() - t0 > 60 * minutes: status(state='time', grown=tau, gap=g, moves=moves); log(f'out of time at {tau:.5f} grown', flush=True); return None
         if tau >= 1:
             status(state='grown', gap=float(M.gap(x, 1.2)), moves=moves); return x, T, M
-        # widen at fixed lengths while that still gains
-        for k in range(opens):
+        # widen at fixed lengths while that still gains (only below `floor`, if one is given)
+        for k in range(opens if g < floor else 0):
             y, nC = step(x, tau, rho, g, 1.0); moves += 1
             if y is None: rho = max(rho / 2, 0.05); break
             gy = M.gap(y); gain = gy / g; x, g = y, gy; rho = min(rho * 1.3, 8)
@@ -69,15 +71,16 @@ def finish(d, n, minutes=1e9, frac=0.25, keep=0.8, opens=4, log=print):
             if fails > 12 or dt < 1e-7:
                 status(state='failed', grown=tau, gap=g, moves=moves); log(f'gave up at {tau:.5f} grown: gap {g:.3e}, step {dt:.1e}', flush=True); return None
             continue
-        x, tau, g = y, t1, M.gap(y); dt = min(h * 1.5, 0.004); fails = 0; rho = min(rho * 1.3, 8)
+        x, tau, g = y, t1, M.gap(y); dt = min(h * 1.5, dmax); fails = 0; rho = min(rho * 1.3, 8)
         log(f'  move {moves:5d} grown {tau:.5f} gap {g:.3e} step {h:.1e} contacts {nC} room {rho:.2f} ({time.time()-t0:.0f}s)', flush=True)
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('dir'); ap.add_argument('n', type=int); ap.add_argument('--minutes', type=float, default=1e9)
     ap.add_argument('--frac', type=float, default=0.25); ap.add_argument('--keep', type=float, default=0.8); ap.add_argument('--opens', type=int, default=4)
+    ap.add_argument('--dmax', type=float, default=0.004); ap.add_argument('--floor', type=float, default=1.0)
     a = ap.parse_args(); a.dir = os.path.join(os.environ.get('SEVEN_DATA', ''), a.dir); t0 = time.time()
-    res = finish(a.dir, a.n, a.minutes, a.frac, a.keep, a.opens)
+    res = finish(a.dir, a.n, a.minutes, a.frac, a.keep, a.opens, a.dmax, a.floor)
     if not res: sys.exit(3)
     y, T, M = res; T = [list(map(int, t)) for t in T]
     json.dump(dict(P=y.tolist(), T=T), open(os.path.join(a.dir, f'grown_{a.n+1}.json'), 'w'))
