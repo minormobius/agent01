@@ -1,0 +1,217 @@
+{
+  "packing": {
+    "layers_vertices_faces": [
+      [
+        1,
+        8,
+        7
+      ],
+      [
+        2,
+        29,
+        35
+      ],
+      [
+        3,
+        85,
+        112
+      ],
+      [
+        4,
+        232,
+        315
+      ],
+      [
+        5,
+        617,
+        847
+      ],
+      [
+        6,
+        1625,
+        2240
+      ],
+      [
+        7,
+        4264,
+        5887
+      ],
+      [
+        8,
+        11173,
+        15435
+      ]
+    ],
+    "last_allowed": {
+      "0.5": 9,
+      "0.1": 16,
+      "0.01": 24,
+      "0.002": 30
+    }
+  },
+  "sheet": {
+    "sha256": "b238a0b2cf8288b20cc1d14aab649536c986c7829b7bb9b057b2c29b1b4f3acb",
+    "vertices": 1625,
+    "faces": 2240,
+    "edge_count": 3864,
+    "rim": 1008,
+    "full": 617,
+    "Euler": 1,
+    "lab": {
+      "edges": {
+        "min_signed": -1.3918509147439686e-12,
+        "min_edge": [
+          105,
+          286
+        ],
+        "max_signed": 1.1602800493138268e-12,
+        "max_edge": [
+          344,
+          912
+        ]
+      },
+      "central": {
+        "distance": 5.829638834474486,
+        "vertex": 1084
+      },
+      "centroid": {
+        "distance": 5.817153672512922,
+        "vertex": 1486
+      },
+      "pairs_by_common_vertices": [
+        2495801,
+        9023,
+        2856
+      ],
+      "disjoint_overlapping_boxes": 4685,
+      "improper": 0,
+      "gap": 0.3121263168315478,
+      "gap_faces": [
+        1438,
+        929
+      ],
+      "gap_features": [
+        [
+          427,
+          1129
+        ],
+        [
+          263,
+          699
+        ]
+      ],
+      "gap_squared": "5786994229780563988553954557728592874190859383796406351430559104397489/59400797275547115676453904609613081520249006259000000000000000000000000",
+      "nearest_unjoined": 0.3161757301730359,
+      "nearest_vertices": [
+        1537,
+        1566
+      ],
+      "edge_tolerance_met": true,
+      "central_tolerance_met": false
+    },
+    "binary64": {
+      "edges": {
+        "min_signed": -1.391976103291334e-12,
+        "min_edge": [
+          105,
+          286
+        ],
+        "max_signed": 1.16002797983343e-12,
+        "max_edge": [
+          344,
+          912
+        ]
+      },
+      "central": {
+        "distance": 5.829638834474486,
+        "vertex": 1084
+      },
+      "centroid": {
+        "distance": 5.817153672512921,
+        "vertex": 1486
+      },
+      "pairs_by_common_vertices": [
+        2495801,
+        9023,
+        2856
+      ],
+      "disjoint_overlapping_boxes": 4685,
+      "improper": 0,
+      "gap": 0.3121263168315478,
+      "gap_faces": [
+        1438,
+        929
+      ],
+      "gap_features": [
+        [
+          427,
+          1129
+        ],
+        [
+          263,
+          699
+        ]
+      ],
+      "gap_squared": "193139760183755577965355625921192431757793334453652346911962156792997013913558493675002154441/1982489576623974165737061594870635291868895609832513067168967760211101512885851797195698733056",
+      "nearest_unjoined": 0.31617573017303596,
+      "nearest_vertices": [
+        1537,
+        1566
+      ],
+      "edge_tolerance_met": true,
+      "central_tolerance_met": false
+    },
+    "page": {
+      "edges": {
+        "min_signed": -1.360164638925024e-09,
+        "min_edge": [
+          126,
+          342
+        ],
+        "max_signed": 1.3551541760817786e-09,
+        "max_edge": [
+          242,
+          395
+        ]
+      },
+      "central": {
+        "distance": 5.829638834410214,
+        "vertex": 1084
+      },
+      "centroid": {
+        "distance": 5.817153672344843,
+        "vertex": 1486
+      },
+      "pairs_by_common_vertices": [
+        2495801,
+        9023,
+        2856
+      ],
+      "disjoint_overlapping_boxes": 4685,
+      "improper": 0,
+      "gap": 0.312126317008523,
+      "gap_faces": [
+        1438,
+        929
+      ],
+      "gap_features": [
+        [
+          427,
+          1129
+        ],
+        [
+          263,
+          699
+        ]
+      ],
+      "gap_squared": "90421785633317241257199136136129513897663425816369/928137464517651712164388825233307796875000000000000",
+      "nearest_unjoined": 0.3161757302273312,
+      "nearest_vertices": [
+        1537,
+        1566
+      ]
+    },
+    "page_sha256": "65363ed7750eaef0c8e98ff2936530f76578485670dbdec711571c2fccf61135",
+    "page_shifted_error": 8.373780508229243e-10
+  }
+}
