@@ -8,3 +8,4 @@ package.json
 package-lock.json
 build-genome.mjs
 build-metabolism.mjs
+build-items.mjs

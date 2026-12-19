@@ -4453,6 +4453,23 @@
       ]
     },
     {
+      "n": "gaze drills",
+      "u": "https://cell.mino.mobi/gaze/drill/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-12-19",
+      "b": "2026-12-19",
+      "p": "cell",
+      "surface": "cell",
+      "d": "Practice reading raw DNA: 320 stretches of 240 letters from nine reference genomes. Say whether it is a gene, a tRNA, ribosomal RNA, a CRISPR array, another RNA or nothing annotated, or which reading frame a gene is in; then see NCBI's answer and what gives it away.",
+      "tags": [
+        "biology",
+        "genomics",
+        "quiz"
+      ]
+    },
+    {
       "n": "core",
       "u": "https://ns.mino.mobi/core/",
       "c": "data",

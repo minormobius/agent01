@@ -167,8 +167,9 @@ export function translate(seq, offset = 0) {
 
 // NCBI's 5-column feature table. Coordinates are 1-based, relative to the fetched slice;
 // start > end means the minus strand; < and > mark features cut off by the slice.
-const KEEP = new Set(['CDS', 'tRNA', 'rRNA', 'ncRNA', 'tmRNA', 'misc_RNA', 'repeat_region', 'mobile_element']);
-export function parseFeatureTable(text) {
+// parseFeatureRows returns every feature as written: parts counts its intervals (a joined
+// or frameshifted gene has more than one) and partial says whether an end was cut off.
+export function parseFeatureRows(text) {
   const feats = [];
   let cur = null;
   for (const line of text.split(/\r?\n/)) {
@@ -177,12 +178,19 @@ export function parseFeatureTable(text) {
     if (cols[0] !== '') {
       const a = parseInt(cols[0].replace(/[<>]/g, ''), 10), b = parseInt(cols[1].replace(/[<>]/g, ''), 10);
       if (Number.isNaN(a) || Number.isNaN(b)) continue;
-      if (cols[2]) { cur = { type: cols[2], strand: a <= b ? 1 : -1, start: Math.min(a, b) - 1, end: Math.max(a, b), q: {} }; feats.push(cur); }
-      else if (cur) { cur.start = Math.min(cur.start, Math.min(a, b) - 1); cur.end = Math.max(cur.end, Math.max(a, b)); } // further interval of the same feature
+      const cut = /[<>]/.test(cols[0] + cols[1]);
+      if (cols[2]) { cur = { type: cols[2], strand: a <= b ? 1 : -1, start: Math.min(a, b) - 1, end: Math.max(a, b), parts: 1, partial: cut, q: {} }; feats.push(cur); }
+      else if (cur) { cur.start = Math.min(cur.start, Math.min(a, b) - 1); cur.end = Math.max(cur.end, Math.max(a, b)); cur.parts++; cur.partial = cur.partial || cut; }
     } else if (cur && cols[3]) {
       if (!(cols[3] in cur.q)) cur.q[cols[3]] = cols[4] || '';
     }
   }
+  return feats;
+}
+
+const KEEP = new Set(['CDS', 'tRNA', 'rRNA', 'ncRNA', 'tmRNA', 'misc_RNA', 'repeat_region', 'mobile_element']);
+export function parseFeatureTable(text) {
+  const feats = parseFeatureRows(text);
   // one row per locus: keep CDS / RNA features (they carry the product), fall back to bare genes
   const named = feats.filter(f => KEEP.has(f.type));
   const covered = new Set(named.map(f => f.start + ':' + f.end));
@@ -191,6 +199,14 @@ export function parseFeatureTable(text) {
   const out = [...named, ...genes.filter(g => !covered.has(g.start + ':' + g.end))];
   for (const f of out) f.name = f.q.gene || nameAt.get(f.start + ':' + f.end) || f.q.locus_tag || f.q.product || f.type;
   return out.sort((x, y) => x.start - y.start);
+}
+
+// Which of sixFrames' rows a gene occupies in a snippet that starts at snippetStart
+// (all three in the record's 0-based coordinates). A forward gene's codons start at
+// gene.start, start+3, …; a reverse gene's codons end at gene.end, end-3, ….
+export function frameIndex(gene, snippetStart) {
+  const anchor = gene.strand === 1 ? gene.start : gene.end;
+  return (gene.strand === 1 ? 0 : 3) + (((anchor - snippetStart) % 3) + 3) % 3;
 }
 
 // Open stretches that no annotated feature overlaps by more than `overlap` of their length.

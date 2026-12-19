@@ -1,6 +1,6 @@
 // node cell/gaze/gaze.selftest.mjs — known answers for the gazing window's arithmetic.
 import assert from 'node:assert/strict';
-import { clean, parseFasta, revcomp, sixFrames, gcTracks, period3, lagIdentity, chooseK, dotMatches, translate, parseFeatureTable, unannotatedOrfs } from './gaze.js';
+import { clean, parseFasta, revcomp, sixFrames, gcTracks, period3, lagIdentity, chooseK, dotMatches, translate, parseFeatureTable, parseFeatureRows, frameIndex, unannotatedOrfs } from './gaze.js';
 
 let seed = 7;
 const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; // mulberry32
@@ -80,8 +80,25 @@ assert.equal(translate('NATGTGA', 1), 'M*');
   assert.deepEqual([f[0].start, f[0].end, f[0].strand, f[0].name, f[0].type], [0, 275, -1, 'umpG', 'CDS']);
   assert.deepEqual([f[1].start, f[1].end, f[1].strand, f[1].name], [399, 900, 1, 'b0001']);
   assert.equal(f[2].name, 'tRNA-Gly');
+  const rows = parseFeatureRows(ft + '\n2000\t2100\tCDS\n2200\t2500\n\t\t\tproduct\tjoined');
+  assert.deepEqual(rows.map(r => r.parts), [1, 1, 1, 1, 2]);
+  assert.deepEqual(rows.map(r => r.partial), [true, true, true, false, false]);
   const frames = [{ label: '+1', orfs: [{ start: 0, end: 270 }, { start: 2000, end: 2900 }] }];
   assert.deepEqual(unannotatedOrfs(frames, f), [{ start: 2000, end: 2900, label: '+1' }]);
+}
+
+// frameIndex agrees with sixFrames: plant a gene on each strand and find its row stop-free.
+{
+  const codons = ['GCT', 'GAA', 'AAA', 'CTG', 'GGT', 'ACC', 'TTC', 'CAG'];
+  let gene = ''; for (let i = 0; i < 150; i++) gene += codons[Math.floor(rnd() * codons.length)];
+  for (const strand of [1, -1]) for (const pad of [100, 101, 102]) {
+    const seq = random(pad) + (strand === 1 ? gene : revcomp(gene)) + random(120);
+    const g = { strand, start: pad, end: pad + gene.length };
+    for (const ss of [pad + 30, pad + 31, pad + 32]) {
+      const snip = seq.slice(ss, ss + 240), fr = sixFrames(snip, ['TAA', 'TAG', 'TGA'], 1e9);
+      assert.equal(fr[frameIndex(g, ss)].stops.length, 0, `strand ${strand} pad ${pad} ss ${ss}`);
+    }
+  }
 }
 
 console.log('gaze.selftest: ok');
