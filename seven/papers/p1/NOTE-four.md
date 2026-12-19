@@ -142,9 +142,11 @@ they meet only if it is the same corner of X.
 t(v) = g(t(u)) with g the map of a loop of S, and by the choice of t(v₀) this is the statement that a
 non-trivial loop does not fix the starting angle. A matrix that is not ±1 fixes at most two directions, so
 if ρ sends no non-trivial loop to ±1, all but countably many starting angles will do. Such ρ exist
-arbitrarily near the trivial one: faithful representations are dense in every component of the
-representations of a surface group in PSL(2,R) (DeBlois and Kent, *Surface groups are frequently faithful*,
-Duke Math. J. 2006; **cited from memory, to be checked**). ∎
+arbitrarily near the trivial one: DeBlois and Kent, *Surface groups are frequently faithful*, Duke Math. J.
+131 (2006) 351–362, [arXiv:math/0411270](https://arxiv.org/abs/math/0411270). Their abstract: the faithful
+representations of a closed orientable hyperbolic surface group are dense in both irreducible components of
+the PSL₂(K) representation variety, K = C or R. **Only the abstract was read.** The auditor should confirm
+that this gives faithful representations near the trivial one in the real case, which is what is used. ∎
 
 **Checked by machine** (`leaf4.py`, ε = 0.1, matrices within 0.47 of the identity unless said):
 
