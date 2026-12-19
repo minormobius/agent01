@@ -126,16 +126,31 @@ def lp_open(M, x, L, rho, reach, cap=None):
     J = sp.csr_matrix(((W[:, :, None] * nrm[:, None, :]).reshape(nC, 5 * D).ravel(), (rows, cols)), shape=(nC, D * V))
     res = linprog(np.concatenate([np.zeros(D * V), [-1.0]]), A_ub=sp.hstack([-J, sp.csr_matrix(np.ones((nC, 1)))]).tocsr(), b_ub=dist,
                   A_eq=sp.hstack([R, sp.csr_matrix((len(r), 1))]).tocsr(), b_eq=-r,
-                  bounds=[(-b, b) for b in np.repeat(box, D)] + [(None, cap)], method='highs-ipm')
+                  bounds=[(-b, b) for b in np.repeat(box, D)] + [(None, cap)], method='highs-ipm', options=dict(time_limit=1800))
     if res.status != 0: return None, nC
     return res.x[:D * V].reshape(V, D), nC
 
-def step(M, y, L, rho, g, need, cap=None):
-    """one linear move at lengths L with its Newton correction; the longest fraction of it that crosses nothing,
-    has the lengths right and keeps `need` of the gap g (of `cap`, if the gap is above it).  Returns the new
-    corners, the number of contacts in the move, and the new gap (measured up to cap + 0.15 if capped)."""
+def push(M, y, L, cap):
+    """the cheap move, when gaps need not open beyond `cap`: Newton towards the lengths L while lifting every
+    contact below `cap` by half its distance.  Least squares, no linear programme."""
+    D = y.shape[1]; R, r = rigid(M, y, L)
+    I, W, dist, g = M.contacts(y, cap); k = ~M.ends; I = I[k]; W = W[k]; dist = dist[k]; g = g[k]; nC = len(dist)
+    if nC:
+        nrm = g / dist[:, None]; rows = np.repeat(np.arange(nC), 5 * D); cols = (D * I[:, :, None] + np.arange(D)).reshape(nC, 5 * D).ravel()
+        J = sp.csr_matrix(((W[:, :, None] * nrm[:, None, :]).reshape(nC, 5 * D).ravel(), (rows, cols)), shape=(nC, D * M.V))
+        R = sp.vstack([R, J]).tocsr(); r = np.concatenate([r, -np.minimum(cap - dist, 0.5 * dist + 1e-4)])
+    s = lsqr(R, -r, atol=1e-10, btol=1e-10, iter_lim=5000)[0].reshape(y.shape)
+    return s * min(1.0, 0.05 / max(np.abs(s).max(), 1e-12)), nC
+
+def step(M, y, L, rho, g, need, cap=None, how='lp'):
+    """one move at lengths L with its Newton correction; the longest fraction of it that crosses nothing, has the
+    lengths right and keeps `need` of the gap g (of `cap`, if the gap is above it).  The move is a linear programme
+    ('lp'), the least-squares push ('push', capped only), or nothing but the Newton correction ('newton').
+    Returns the new corners, the number of contacts in the move, and the new gap (measured up to cap + 0.15 if capped)."""
     top = cap + 0.15 if cap else 1.2; ge = min(g, cap) if cap else g
-    s, nC = lp_open(M, y, L, rho, reach=min(REACH, top, max(0.02, 4 * ge)), cap=cap)
+    if how == 'newton': s, nC = np.zeros_like(y), 0
+    elif how == 'push': s, nC = push(M, y, L, cap)
+    else: s, nC = lp_open(M, y, L, rho, reach=min(REACH, top, max(0.02, 4 * ge)), cap=cap)
     if s is None: return None, nC, g
     a = 1.0
     while a > 0.05:
@@ -143,15 +158,27 @@ def step(M, y, L, rho, g, need, cap=None):
         if np.abs(M.lengths(w) - L).max() < 1e-9:
             gw = gap_of(M, w, ge, top)
             if gw > need * ge and M.crossings(w) == 0: return w, nC, gw
+        if how == 'newton': break
         a /= 2
     return None, nC, g
 
-def widen(M, x, moves, deadline, log, tag='widen', save=None, cap=None):
+def steps(M, y, L, rho, g, need, cap, cheap=False):
+    """the programme; or, if `cheap` and capped, the cheapest move that works: Newton alone if it loses no gap, then
+    the push, then the programme.  (Cheap moves hold the gap worse: on by --push only.)"""
+    if cap and cheap:
+        w, nC, gw = step(M, y, L, rho, g, 1.0 - 1e-9, cap, 'newton')
+        if w is not None: return w, nC, gw, 'n'
+        w, nC, gw = step(M, y, L, rho, g, need, cap, 'push')
+        if w is not None: return w, nC, gw, 'p'
+    return (*step(M, y, L, rho, g, need, cap, 'lp'), 'l')
+
+def widen(M, x, moves, deadline, log, tag='widen', save=None, cap=None, cheap=False):
     top = cap + 0.15 if cap else 1.2
     L = np.ones(len(M.E)); g = gap_of(M, x, 0.0, top); rho = 2.0; t0 = time.time(); last = time.time()
     for it in range(moves):
         if time.time() > deadline or (cap and g >= cap): break
-        y, nC, gy = step(M, x, L, rho, g, 1.0, cap)
+        y, nC, gy = step(M, x, L, rho, g, 1.0, cap, 'push') if cap and cheap else (None, 0, g)
+        if y is None: y, nC, gy = step(M, x, L, rho, g, 1.0, cap)
         if y is None:
             rho /= 2
             if rho < 0.02: break
@@ -217,12 +244,12 @@ def ripen(a, M, x, L0, tau, moves, deadline, ck, status, n1, t0):
             np.savez(ck, x=x, L0=L0, tau=tau, moves=moves); last = time.time(); status(state='running', layers=n1, grown=tau, gap=g, moves=moves)
             if time.time() > deadline: status(state='time', layers=n1, grown=tau, gap=g, moves=moves); print(f'out of time at {tau:.5f} grown', flush=True); sys.exit(4)
         for k in range(a.opens if not cap or g < cap else 0):   # widen at fixed lengths while that still gains
-            y, nC, gy = step(M, x, L(tau), rho, g, 1.0, cap); moves += 1
+            y, nC, gy = step(M, x, L(tau), rho, g, 1.0, cap, 'push' if cap and a.push else 'lp'); moves += 1
             if y is None: rho = max(rho / 2, 0.05); break
             gain = gy / g; x, g = y, gy; rho = min(rho * 1.3, 8)
             if gain < 1.02: break
         h = min(dt, a.frac * (min(g, cap) if cap else g) / span, 1 - tau); t1 = tau + h   # one step on, small against the gap
-        y, nC, gy = step(M, x, L(t1), rho, g, a.keep, cap); moves += 1
+        y, nC, gy, how = steps(M, x, L(t1), rho, g, a.keep, cap, a.push); moves += 1
         if y is None:
             dt = h / 2; rho = max(rho / 2, 0.05); fails += 1
             if fails > 12 or dt < 1e-7:
@@ -230,7 +257,7 @@ def ripen(a, M, x, L0, tau, moves, deadline, ck, status, n1, t0):
                 print(f'gave up at {tau:.5f} grown: gap {g:.3e}, step {dt:.1e}', flush=True); sys.exit(3)
             continue
         x, tau, g = y, t1, gy; dt = min(h * 1.5, a.dmax); fails = 0; rho = min(rho * 1.3, 8)
-        print(f'  move {moves:5d} grown {tau:.5f} gap {g:.3e} step {h:.1e} contacts {nC} room {rho:.2f} ({time.time()-t0:.0f}s)', flush=True)
+        print(f'  move {moves:5d} {how} grown {tau:.5f} gap {g:.3e} step {h:.1e} contacts {nC} room {rho:.2f} ({time.time()-t0:.0f}s)', flush=True)
     return x, moves
 
 def grow_one(a, sheet, n, deadline):
@@ -253,7 +280,7 @@ def grow_one(a, sheet, n, deadline):
     out = os.path.join(a.out, f'grown4_{n+1}.json'); dump = lambda y: json.dump(dict(P=y.tolist(), T=[list(map(int, t)) for t in T]), open(out, 'w'))
     dump(x); report(M, x, n + 1, t0, 'GROWN'); status(state='grown', layers=n + 1, gap=float(gap_of(M, x)), moves=moves)
     def keep(y, it): dump(y); np.savez(ck, x=y, L0=L0, tau=1.0, moves=moves)
-    x, g = widen(M, x, a.widen, deadline, print, save=keep, cap=a.cap or None); keep(x, 0)
+    x, g = widen(M, x, a.widen, deadline, print, save=keep, cap=a.cap or None, cheap=a.push); keep(x, 0)
     if time.time() > deadline: status(state='time', layers=n + 1, grown=1.0, gap=float(g), moves=moves); print('out of time while widening', flush=True); sys.exit(4)
     wide = os.path.join(a.out, f'wide4_{n+1}.json'); os.replace(out, wide)
     status(state='grown', layers=n + 1, gap=float(g), moves=moves, widened=True); report(M, x, n + 1, t0, 'WIDENED'); return wide
@@ -267,7 +294,7 @@ if __name__ == '__main__':
     p.add_argument('--frac', type=float, default=0.25); p.add_argument('--keep', type=float, default=0.8); p.add_argument('--opens', type=int, default=4)
     p.add_argument('--widen', type=int, default=200); p.add_argument('--upto', type=int, default=0)
     p.add_argument('--amp', type=float, default=0.0); p.add_argument('--seed', type=int, default=0); p.add_argument('--moves', type=int, default=120)
-    p.add_argument('--cap', type=float, default=0.0)
+    p.add_argument('--cap', type=float, default=0.0); p.add_argument('--push', action='store_true')
     a = ap.parse_args(); a.out = os.path.join(os.environ.get('SEVEN_DATA', ''), a.out)
     if not os.path.isabs(a.sheet) and not os.path.exists(a.sheet):
         for base in (os.environ.get('SEVEN_DATA', ''), os.path.dirname(os.path.abspath(__file__))):

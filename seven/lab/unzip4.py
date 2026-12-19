@@ -50,7 +50,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('surface'); ap.add_argument('n', type=int); ap.add_argument('--eps', type=float, default=0.3)
     ap.add_argument('--out', default='.'); ap.add_argument('--minutes', type=float, default=1e9); ap.add_argument('--cap', type=float, default=0.0)
     ap.add_argument('--dmax', type=float, default=0.05); ap.add_argument('--frac', type=float, default=0.25); ap.add_argument('--keep', type=float, default=0.8)
-    ap.add_argument('--opens', type=int, default=4); ap.add_argument('--widen', type=int, default=100); ap.add_argument('--scan', action='store_true')
+    ap.add_argument('--opens', type=int, default=4); ap.add_argument('--widen', type=int, default=100); ap.add_argument('--scan', action='store_true'); ap.add_argument('--push', action='store_true')
     a = ap.parse_args(); a.out = os.path.abspath(os.path.join(os.environ.get('SEVEN_DATA', ''), a.out)); t0 = time.time(); deadline = t0 + 60 * a.minutes
     os.chdir(os.path.dirname(os.path.abspath(__file__)))                 # surf.py reads fcc444_all.json from here
     S = Surface(*(icosa(2) if a.surface == 'icosa' else lattice(a.surface))); n = a.n

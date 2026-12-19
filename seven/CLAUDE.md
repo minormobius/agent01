@@ -48,7 +48,7 @@ node seven/seven.selftest.mjs    # ~14 s, 157 checks
 | `data.js` | witnesses found offline (SAT solver, random search). Nothing in it is trusted; the selftest and the page lay every triangle again |
 | `grown.js` | the 7-layer never-rejoining sheet grown off the lattice by `lab/`: one position per corner, in `disk(7)` order. Not trusted either; `fold.js` audits it on the page and in the selftest |
 | `page.js` | the viewer. It decides what to draw and holds no mathematics |
-| `lab/` | python (numpy, scipy) that made `grown.js`: the unzip experiment and the growers (`grow.py`; `grow2.py`, which can go back and resume; `finish.py`, the small-step method that closed layer 7). Not served. Long runs go through `.github/compute/seven.json` to GitHub's runners and come back on the `seven-data` branch. Read [`lab/README.md`](lab/README.md) |
+| `lab/` | python (numpy, scipy) that made `grown.js`: the unzip experiment and the growers (`grow.py`; `grow2.py`, which can go back and resume; `finish.py`, the small-step method that closed layer 7), and the four-dimensional side: `four.py` (the grower in R^4), `unzip4.py` (unzip in R^4) and `verify4.py`. Not served. Long runs go through `.github/compute/seven.json` to GitHub's runners and come back on the `seven-data` branch. Read [`lab/README.md`](lab/README.md) |
 | `papers/p1/` | the plan for a paper on this problem ([`PLAN.md`](papers/p1/PLAN.md)), its prior-art note, the argument for d ≥ 5 written out (`NOTE-dimensions.md`), the first audit sheet (`AUDIT.md`, asked of Astra by board card `c-71dfbed7cf1d4` on `four-d`), and `probe/greedy.py`, random growth in d dimensions. Not served. Astra audited the note and both sheets once, on 2026-12-19; the verdicts are at the top of `AUDIT.md` |
 
 ## What the selftest pins
@@ -109,7 +109,9 @@ node seven/seven.selftest.mjs    # ~14 s, 157 checks
 - **Explored offline and deliberately not claimed on the page**: unit-triangle
   realisations of Klein's quartic in R⁴ (a 2-parameter family exists numerically;
   200 samples all self-intersect), a finite closed surface on D4 (box 3⁴ is UNSAT,
-  4·4·4·3 did not finish in 25 minutes), and whether the open problem is easier in 4D.
+  4·4·4·3 did not finish in 25 minutes). Whether the open problem is easier in 4D is being measured in
+  `lab/` (`four.py`; first results in `lab/README.md`, "Four dimensions"): six layers with the gap still at 0.82.
+  Finite sheets; not on the page.
 
 ## The page
 

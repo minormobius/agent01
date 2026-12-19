@@ -126,6 +126,7 @@ python3 export_page.py sheets/grown_6.json > ../grown.js
 | `first_order.py` | the first-order test with contacts linearised in place |
 | `verify.py`, `check.mjs` | the two independent checks |
 | `export_page.py` | writes a sheet as `../grown.js` |
+| `four.py`, `unzip4.py`, `verify4.py` | four dimensions: the grower (`lift`, `grow`), unzip by the hyperbolic disc, and the independent check |
 
 ## Growing with a way back, and on runners
 
@@ -186,5 +187,69 @@ edge at least 0.085 apart.
 
 ## Layer 8
 
-Queued on the runners as `grow8-1` (15,435 triangles, 11,173 corners): the finisher's method from the buds on,
-the slow `grow2.py` schedule, and handovers part way, from both 7-layer sheets. Not reached yet.
+Not reached, and the sixteen attempts of `grow8-1` never started growing: all stopped at the first step with "no bud
+size fits". The new layer is seeded as slivers on the rim, and on both 7-layer sheets the slivers cross the sheet at
+every size tried (9,752 crossings at size 0.3, 113 at 0.07, 67 at 0.01). So this is the seeding rule of
+`grow.py: bud` failing at a closest approach of 0.08, not a measured jam of the growth itself. A rule that aims each
+sliver by its own surroundings is the next thing to try. The same run regrew layer 7 four times by the finisher's
+method from the buds on (`grow7f/*`): closest approach 0.064 to 0.085 before widening, 0.073 to 0.090 after, in
+two to three and a half hours. The widest 7-layer sheet is now `grow7f/fin-slow` at 0.0903 (on `seven-data`); the
+page and the audit still use the 0.0832 one.
+
+## Four dimensions
+
+`four.py` is `finish.py` for R^4, with what the extra dimension changes:
+
+- **Contacts.** Two triangles that share no corner can come closest with the inside of an edge against the inside of
+  a triangle (a line and a plane in R^4 are skew), so there are three kinds of contact, not two.
+- **Crossings.** A crossing is one point where the insides of two triangles meet, and it is stable. It starts when
+  an edge reaches a triangle, so keeping all contact distances positive along a path keeps the sheet one-to-one;
+  `crossings()` tests for the point after every move all the same.
+- **A flat start gains nothing.** A sheet lying in R^3 sees no first-order gain from the fourth direction, so
+  `lift` pushes every corner off it by a random amount first.
+- **`--cap G`.** At a gap of 0.8 every corner's own fan is a contact and the linear programme is huge. With a cap the
+  grower holds gaps at G and leaves out contacts that cannot come down to it. This is what makes 7 layers and more
+  affordable; without it a 7-layer move takes tens of minutes.
+
+`verify4.py` checks a sheet pair against pair with its own distance routine (all 49 pairs of faces of two
+triangles). It reproduces 0.58928 for the 3D five-layer sheet and agrees with `four.py` on every sheet below.
+
+What it found on 2026-12-19, first day:
+
+| layers | closest approach in R^3 | in R^4, opened as far as it goes | in R^4, held at 0.35 |
+|---|---|---|---|
+| 3 | 0.820 | 0.823 | |
+| 4 | 0.788 | 0.820 | 0.409 |
+| 5 | 0.589 | 0.821 | 0.367 |
+| 6 | 0.312 | 0.817 | 0.350 |
+| 7 | 0.083 (0.090) | more than 0.5 (the R^3 sheet lifted; still opening when written) | 0.350 |
+
+Every sheet is unit to 10^-15 with no crossing. In R^4 the gap does not come down with the layers through six: it
+sits at about 0.82, which looks like a limit set by one corner's own seven triangles (not derived). Growing a layer
+takes minutes where R^3 took hours, and the gap rises while a layer grows in. The packing bound still holds in R^4:
+a gap of 0.8 cannot last past layer 12, 0.5 past 15, 0.35 past 17. **These are finite sheets and settle nothing
+about for ever in R^4.**
+
+Cost: the linear programme at 8 layers (44,692 unknowns) takes about 100 s a move on one core, so layers 8 and up
+are runner work (`four-1`, `four-2` in the queue). A least-squares move without the programme exists (`--push`);
+it is quicker a move and holds the gap worse, and is off by default.
+
+### Unzip, again, in four dimensions
+
+`unzip4.py`. In R^3 the copies of the sheet over one place of the forever surface can only be stacked in a line, and
+unzip jammed at five layers on the stacking order. In R^4 there are two directions across the surface, and the
+sheet has a coordinate that tells all its copies apart at once: each corner's point in the hyperbolic disc, when the
+sheet is laid out as the {3,7} tiling. Corner v goes to its place on the surface plus eps times its disc point, one
+coordinate along a direction that all seven faces there see from the same side, the other along the fourth axis.
+
+| what | result |
+|---|---|
+| the fanned sheet (eps 0.3), 3 to 9 layers, on the icosahedron surface and both lattice surfaces | no crossing in any; up to 82 copies at one point of the surface at 8 layers. Edge lengths are off, 0.49 to 1.51 |
+| then edges to unit length by `four.py`'s steps, 5 layers, plain lattice surface | a unit sheet, gap 0.79, 0.82 after widening, in two minutes |
+| the same with the gap held at 0.04 | a unit sheet in 41 s |
+
+So in R^4 unzip works as a start at five layers, where it jammed in R^3, and the fanning itself has no crossing as
+deep as it was tried. What this does **not** show: that the sheet can stay near the surface. The steps to unit
+length are free to move corners anywhere and do (up to 2.5 from their place at 5 layers, 1.3 with the gap held).
+A proof along these lines would need the corrections to be small against the gaps at every depth, and nothing here
+measures that yet.
