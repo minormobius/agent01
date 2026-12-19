@@ -1246,6 +1246,15 @@ for games, and this is a modelling programme with publications to come. The game
   but those two. Schwarzschild leg b: 6 more ended (26 of 64). Each star's options now sit in the full queues
   (`ladder/evolve4-33.json`, `evolve4-34.json`), so `requeue.mjs` carries them. **evolve4-33j**: the Ledoux column's last
   two + the Schwarzschild column's leg c (38).
+  **Dry regeneration (2026-12-19, scratch `regen/HE`, nothing committed): he3rerun's rule (4) is triggered, the
+  regeneration is held for the PI.** ages4 / ash4 / metals4 run cleanly on the he3f Ledoux tracks (+ ours' tv3). Analogues
+  (32 now) halve in 9.7–152.6 Gyr (f02 9.6–146.9). Moves past the rule's 10% at s ≤ 1.6: analogues G 10⁻¹⁷ s 1.6 −23%
+  (13.6 against 17.7 Gyr, mass −0.5%), G 10⁻²⁰ s 1.55 −12%; G 10⁻¹⁷ ladder at fixed mass s 1.6 1.25 / 1.6 M_Ch −25 / −13%
+  (s 1.65 1.25 −40%). Against (3)'s direction: s 1.7 shortens at fixed mass (half −18 to −29% at 1.6–2.5 M_Ch), where (3)
+  expected lives to lengthen; s 1.8 lengthens as expected (+20 to +140%). s ≤ 1.55 within 3%. Two changes are mixed in
+  every comparison: the capture (and the past-helium share it lowers: G 10⁻¹⁷ s 1.6 / 1.65 analogue centres 97 → 81% /
+  96 → 77%) and the A9 shell burn (the legacy burn under-burnt hydrogen up to 1.6% a step); `BURN4=legacy` on one star
+  would separate them.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,
