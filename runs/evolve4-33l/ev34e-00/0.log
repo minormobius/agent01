@@ -1,0 +1,14 @@
+$ node four/atom/tools/evolve.mjs four 1e-14 1.5152 0.4846004736 grav=1 fast=1e4 tag=he3fs
+4D G 1e-14 s 1.5152 0.4846 M_Ch: resumed at 40.6363 Gyr from /home/runner/work/agent01/agent01/data/tmp/atom4-mainseq/evolve-four-1e-14-1.5152-0.4846-lp-eg-the3fs.ckpt.json
+4D G 1e-14 s 1.5152 0.4846 M_Ch 40.794 Gyr: L 1.7348e+39 W, R 5.8080e+6 m, Teff 27186 K, Tc 17.67 MK, ρc 4.006e+17 kg/m⁴, Xc 0.3711, stirred core 0.000, pp 5.5%, half the light inside q 0.227, burnt/radiated 0.9970, contraction 0.01% of L
+4D G 1e-14 s 1.5152 0.4846 M_Ch 40.920 Gyr: L 1.7448e+39 W, R 5.8027e+6 m, Teff 27232 K, Tc 17.88 MK, ρc 4.008e+17 kg/m⁴, Xc 0.3711, stirred core 0.000, pp 5.5%, half the light inside q 0.230, burnt/radiated 0.9973, contraction 0.01% of L
+4D G 1e-14 s 1.5152 0.4846 M_Ch 41.046 Gyr: L 1.7537e+39 W, R 5.7962e+6 m, Teff 27279 K, Tc 18.14 MK, ρc 3.999e+17 kg/m⁴, Xc 0.3710, stirred core 0.001, pp 5.5%, half the light inside q 0.230, burnt/radiated 0.9976, contraction 0.01% of L
+4D G 1e-14 s 1.5152 0.4846 M_Ch 41.172 Gyr: L 1.7608e+39 W, R 5.7881e+6 m, Teff 27323 K, Tc 18.46 MK, ρc 3.980e+17 kg/m⁴, Xc 0.3710, stirred core 0.002, pp 5.5%, half the light inside q 0.232, burnt/radiated 0.9974, contraction 0.01% of L
+4D G 1e-14 s 1.5152 0.4846 M_Ch 41.298 Gyr: L 1.7623e+39 W, R 5.7758e+6 m, Teff 27363 K, Tc 18.91 MK, ρc 3.938e+17 kg/m⁴, Xc 0.3709, stirred core 0.004, pp 5.5%, half the light inside q 0.234, burnt/radiated 0.9978, contraction 0.01% of L
+4D G 1e-14 s 1.5152 0.4846 M_Ch 41.424 Gyr: L 1.7699e+39 W, R 5.7692e+6 m, Teff 27405 K, Tc 19.14 MK, ρc 3.942e+17 kg/m⁴, Xc 0.3708, stirred core 0.006, pp 5.5%, half the light inside q 0.234, burnt/radiated 0.9972, contraction 0.01% of L
+4D G 1e-14 s 1.5152 0.4846 M_Ch: stopped at 41.424 Gyr, Xc 0.3708 (the star didn't solve on a smaller step)
+wrote /home/runner/work/agent01/agent01/data/tmp/atom4-mainseq/evolve-four-1e-14-1.5152-0.4846-lp-eg-the3fs.json (3563 s, 893 models; no solution past Xc 0.3708)
+(node:2284) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/runner/work/agent01/agent01/four/atom/js/mainseq.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/runner/work/agent01/agent01/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

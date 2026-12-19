@@ -1,0 +1,26 @@
+{
+ "group": "ev33l-00",
+ "status": [
+  {
+   "cmd": "node four/atom/tools/evolve.mjs four 1e-17 1.5152 2 grav=1 ledoux=0.02 fast=1e4 tag=he3f walkfrom=1.6 fit=0.3 zfast=1",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 9580
+  },
+  {
+   "cmd": "node four/atom/tools/evolve.mjs four 1e-17 1.6 1.25 grav=1 ledoux=0.02 fast=1e4 tag=he3fL burn=legacy",
+   "code": null,
+   "signal": "SIGTERM",
+   "cut": true,
+   "seconds": 19800
+  },
+  {
+   "cmd": "node four/atom/tools/evolve.mjs four 1e-17 1.65 1.25 grav=1 ledoux=0.02 fast=1e4 tag=he3fL burn=legacy",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 1455
+  }
+ ]
+}
