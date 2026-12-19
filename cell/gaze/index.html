@@ -53,7 +53,7 @@ canvas { display: block; width: 100%; }
   <header class="page">
     <div class="eyebrow">Genome gazing · instrument 1</div>
     <h1>64,000 letters of raw DNA, and somewhere to look</h1>
-    <p class="lede">Anthropic's <a href="https://conjectures.claude.com/genome-gazing">Claude Conjectures</a> came partly from handing a model <b>up to 64,000 letters of raw DNA</b> and asking what is odd about it. This page gives you the same window from the same public archives, drawn four ways a person can read. It runs in your browser and talks only to NCBI.</p>
+    <p class="lede">Anthropic's <a href="https://conjectures.claude.com/genome-gazing">Claude Conjectures</a> came mostly from handing a model <b>up to 64,000 letters of raw DNA</b>, with its open reading frames and without the organism's name, and asking what is odd about it. This page gives you the same kind of window from the same public archives, drawn four ways a person can read. It runs in your browser and talks only to NCBI.</p>
   </header>
 
   <section class="panel" aria-label="Choose a window">
@@ -69,6 +69,7 @@ canvas { display: block; width: 100%; }
       <button type="button" id="spin">Spin</button>
     </form>
     <div class="presets" id="presets"><span>Start with</span></div>
+    <div class="presets"><label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;font-size:13px"><input type="checkbox" id="blind">Read blind: hide the organism's name and the annotation, as the model reads it. Mark first, then untick.</label></div>
     <p id="status" role="status" aria-live="polite">Loading…</p>
   </section>
 
@@ -106,7 +107,7 @@ canvas { display: block; width: 100%; }
 
   <section class="panel sec" aria-label="The letters">
     <h2>The letters</h2>
-    <p class="how">What the model is given, from the place you clicked. Under each line, the three forward readings in amino acids; <span style="color:var(--stop)">*</span> is a stop. The model gets no such help.</p>
+    <p class="how">The letters, from the place you clicked. Under each line, the three forward readings in amino acids; <span style="color:var(--stop)">*</span> is a stop. The model reads these letters and a list of open reading frames, with no tools and no organism name; the button copies the current view in that form.</p>
     <div class="tools"><button type="button" id="prev">← back</button><button type="button" id="next">on →</button><button type="button" id="copy">Copy this window as a prompt for Claude</button></div>
     <pre id="letters" tabindex="0"></pre>
   </section>
@@ -128,7 +129,7 @@ canvas { display: block; width: 100%; }
   <section class="notes">
     <div><h2>What this is</h2><p>A first instrument, not a discovery engine. The four displays are standard sequence analysis (frame maps, dot plots, autocorrelation, skew), chosen because <b>eyes are good at them</b>. A mark here is a place to look harder, never a finding.</p></div>
     <div><h2>What it assumes</h2><p>Stops are the three of the standard code until you say otherwise, and translation under the letters always uses the standard table. Several conjectures in the catalog are exactly cases where <b>that assumption fails</b>, which is why the stops are switches.</p></div>
-    <div><h2>Where it comes from</h2><p>Sequence and annotation: <b>NCBI Nucleotide</b>, through E-utilities, fetched by your browser. Not affiliated with Anthropic or NCBI. Random windows are drawn from RefSeq phages, bacteria, archaea and organelles only.</p></div>
+    <div><h2>Where it comes from</h2><p>Sequence and annotation: <b>NCBI Nucleotide</b>, through E-utilities, fetched by your browser. Not affiliated with Anthropic or NCBI. Random windows are drawn from RefSeq phages, bacteria, archaea and organelles only. In <a href="https://doi.org/10.64898/2026.12.17.774882">the paper</a>, <b>archaea and bacteria</b> gave the most categorically new leads per report.</p></div>
   </section>
 </div>
 
@@ -181,9 +182,9 @@ async function load(acc, start, len) {
     S.p3 = G.period3(S.seq, 351, Math.max(15, Math.round(S.seq.length / 1600)));
     $('acc').value = acc; $('start').value = start; $('len').value = S.seq.length;
     history.replaceState(null, '', `#acc=${encodeURIComponent(acc)}&start=${start}&len=${S.seq.length}`);
-    const title = fa.header.replace(/^\S+\s*/, '');
-    setStatus(`<b>${esc(title || acc)}</b> · ${esc(acc)} ${fmt(start)}–${fmt(start + S.seq.length - 1)} · ${fmt(S.seq.length)} letters · ${feats.length ? fmt(feats.length) + ' annotated features' : annotated ? 'no annotation in this stretch of the record' : 'NCBI did not return the annotation; fetch again to retry'}`);
-    recompute();
+    S.title = fa.header.replace(/^\S+\s*/, '') || acc;
+    S.annNote = feats.length ? fmt(feats.length) + ' annotated features' : annotated ? 'no annotation in this stretch of the record' : 'NCBI did not return the annotation; fetch again to retry';
+    showStatus(); recompute();
   } catch (e) {
     setStatus(`Could not load ${esc(acc)}: ${esc(e.message)}. Check the accession, or try again in a moment.`, true);
   }
@@ -206,13 +207,19 @@ async function spin() {
   } catch (e) { setStatus(`Could not pick a record: ${esc(e.message)}.`, true); }
 }
 
+const blind = () => $('blind').checked;
+function showStatus() {
+  const where = `${esc(S.acc)} ${fmt(S.start)}–${fmt(S.start + S.seq.length - 1)} · ${fmt(S.seq.length)} letters`;
+  setStatus(blind() ? `<b>Name hidden</b> · ${where} · annotation hidden` : `<b>${esc(S.title)}</b> · ${where} · ${S.annNote}`);
+}
+
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
 function stops() { return [...document.querySelectorAll('.stop')].filter(c => c.checked).map(c => c.value); }
 
 function recompute() {
   S.frames = G.sixFrames(S.seq, stops(), +$('minorf').value);
-  const dark = S.feats.length ? G.unannotatedOrfs(S.frames, S.feats).slice(0, 6) : [];
+  const dark = S.feats.length && !blind() ? G.unannotatedOrfs(S.frames, S.feats).slice(0, 6) : [];
   $('dark').innerHTML = dark.length
     ? `<p class="how" style="margin:14px 0 0">Long open stretches that no annotation covers, longest first:</p><div class="chips">${dark.map((o, i) => `<button type="button" data-i="${i}">${fmt(S.start + o.start)}–${fmt(S.start + o.end - 1)}<br>frame ${o.label} · ${fmt(o.end - o.start)} letters</button>`).join('')}</div>` : '';
   $('dark').querySelectorAll('button').forEach(b => b.onclick = () => { const o = dark[+b.dataset.i], pad = Math.round((o.end - o.start) * 0.6); zoom(o.start - pad, o.end + pad); S.cursor = o.start; drawLetters(); });
@@ -264,7 +271,7 @@ function drawOverview() {
   ctx.save(); ctx.beginPath(); ctx.rect(GUT, 0, pw, 330); ctx.clip();
   // annotation
   const lastLabel = { 1: -1e9, '-1': -1e9 };
-  for (const f of S.feats) {
+  for (const f of blind() ? [] : S.feats) {
     if (f.end < a || f.start > b) continue;
     const x0 = X(f.start), x1 = X(f.end), y = TR.ann + (f.strand === 1 ? 0 : 15);
     ctx.fillStyle = f.strand === 1 ? C.fwd : C.rev; ctx.globalAlpha = f.type === 'CDS' ? 0.85 : 0.5;
@@ -299,7 +306,7 @@ function drawOverview() {
   else if (hoverX !== null) { ctx.fillStyle = C.muted; ctx.fillRect(hoverX, 16, 1, 314); }
   if (S.cursor >= a && S.cursor <= b) { ctx.fillStyle = css('--accent'); ctx.fillRect(X(S.cursor), 16, 1.5, 314); }
   ctx.restore();
-  label('known', TR.ann + 12);
+  label(blind() ? 'hidden' : 'known', TR.ann + 12);
   S.frames.forEach((fr, i) => label(fr.label, TR.frames + i * 14 + (i > 2 ? 4 : 0) + 5));
   label('period', TR.p3 + 16); label('of 3', TR.p3 + 29);
   label('GC', TR.gc + 16); label(`${Math.round(gclo * 100)}–${Math.round(gchi * 100)}%`, TR.gc + 29);
@@ -311,10 +318,10 @@ function posAt(clientX) { const r = $('ov').getBoundingClientRect(), [a, b] = S.
 function tipFor(ev) {
   const p = Math.round(posAt(ev.clientX)), tip = $('tip'), r = $('ov').getBoundingClientRect();
   if (p < S.view[0] || p >= S.view[1]) { tip.style.display = 'none'; return; }
-  const feat = S.feats.filter(f => p >= f.start && p < f.end).map(f => `${f.name}${f.q.product && f.q.product !== f.name ? ' · ' + f.q.product : ''} (${f.type}, ${f.strand === 1 ? 'forward' : 'reverse'})`);
+  const feat = (blind() ? [] : S.feats).filter(f => p >= f.start && p < f.end).map(f => `${f.name}${f.q.product && f.q.product !== f.name ? ' · ' + f.q.product : ''} (${f.type}, ${f.strand === 1 ? 'forward' : 'reverse'})`);
   const open = S.frames.map(fr => { const o = fr.orfs.find(o => p >= o.start && p < o.end); return o ? `${fr.label}: open for ${fmt(o.end - o.start)}` : null; }).filter(Boolean);
   const near = (t, ys) => { let best = 0; for (let i = 1; i < t.length; i++) if (Math.abs(t[i] - p) < Math.abs(t[best] - p)) best = i; return ys[best]; };
-  tip.textContent = [`position ${fmt(S.start + p)}`, ...(feat.length ? feat : S.feats.length ? ['nothing annotated here'] : []), ...open,
+  tip.textContent = [`position ${fmt(S.start + p)}`, ...(feat.length ? feat : S.feats.length && !blind() ? ['nothing annotated here'] : []), ...open,
     `GC ${(near(S.gc.x, S.gc.gc) * 100).toFixed(0)}% · skew ${near(S.gc.x, S.gc.skew).toFixed(2)} · period-3 ×${near(S.p3.x, S.p3.p).toFixed(1)}`].join('\n');
   tip.style.display = 'block';
   const x = ev.clientX - r.left; tip.style.left = Math.max(0, Math.min(x + 12, r.width - 250)) + 'px'; tip.style.top = (ev.clientY - r.top + 16) + 'px';
@@ -406,12 +413,16 @@ function drawLetters() {
   $('letters').innerHTML = html;
 }
 
+// The form the paper describes for a gazing pass: the sequence and its ORFs, no tools, no
+// organism name, and the instruction quoted in its Methods. Positions count from the view's
+// first letter, because the record's coordinates would name the organism.
 function prompt() {
-  const [a, b] = S.view;
-  return `Below are ${fmt(b - a)} letters of raw DNA: ${S.header.replace(/^\S+\s*/, '')} (${S.acc}, positions ${S.start + a}-${S.start + b - 1}).\n\n` +
-    'Without specialist software, read the sequence itself and identify noteworthy patterns: anything that looks novel, unusual, or unprecedented that would, if true, change our understanding of biology or provide a lead for a new tool.\n\n' +
-    'For each pattern give its coordinates, what you see, the most boring explanation, and one check in public data that would tell the two apart.\n\n' +
-    `>${S.acc}:${S.start + a}-${S.start + b - 1}\n` + S.seq.slice(a, b).replace(/(.{70})/g, '$1\n');
+  const [a, b] = S.view, sub = S.seq.slice(a, b), min = +$('minorf').value;
+  const orfs = G.sixFrames(sub, stops(), min).flatMap(fr => fr.orfs.map(o => `${fr.label}\t${o.start + 1}\t${o.end}\t${Math.floor((o.end - o.start) / 3)} codons`));
+  return `Below are ${fmt(b - a)} letters of raw DNA, then its open reading frames. The source organism is deliberately not named, and you should use no tools.\n\n` +
+    'Report anything that seems novel, unusual, interesting or previously undescribed. For each observation give its coordinates, a score for interest from 1 to 5, the most boring explanation, and one check in public data that would tell the two apart.\n\n' +
+    `>window 1-${b - a}\n` + sub.replace(/(.{70})/g, '$1\n') +
+    `\n\nOpen reading frames (stop to stop, at least ${min} letters, stops ${stops().join(' ') || 'none'}; frame, start, end, length):\n` + orfs.join('\n') + '\n';
 }
 
 const KEY = 'gaze.marks.v0';
@@ -428,14 +439,15 @@ $('spin').onclick = spin;
 PRESETS.forEach(p => { const b = document.createElement('button'); b.type = 'button'; b.textContent = p.label; b.onclick = async () => { await load(p.acc, p.start, p.len); if (p.view && S.acc === p.acc) zoom(p.view[0] - S.start, p.view[1] - S.start); }; $('presets').append(b); });
 document.querySelectorAll('.stop').forEach(c => c.onchange = recompute);
 $('minorf').onchange = recompute;
+$('blind').onchange = () => { showStatus(); recompute(); };
 $('out').onclick = () => { const [a, b] = S.view, h = (b - a) / 2; zoom(a - h, b + h); };
 $('all').onclick = () => zoom(0, S.seq.length);
 $('prev').onclick = () => { S.cursor = Math.max(0, S.cursor - LINE * LINES); drawOverview(); drawLetters(); };
 $('next').onclick = () => { S.cursor = Math.min(S.seq.length - 1, S.cursor + LINE * LINES); drawOverview(); drawLetters(); };
-$('copy').onclick = async () => { try { await navigator.clipboard.writeText(prompt()); $('copy').textContent = 'Copied the current view'; } catch { $('copy').textContent = 'Copy blocked by the browser'; } setTimeout(() => $('copy').textContent = 'Copy this window as a prompt for Claude', 2200); };
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText(prompt()); $('copy').textContent = 'Copied: positions count from the view\'s first letter'; } catch { $('copy').textContent = 'Copy blocked by the browser'; } setTimeout(() => $('copy').textContent = 'Copy this window as a prompt for Claude', 3200); };
 $('mark').onclick = () => {
   const [a, b] = S.view, l = marks();
-  l.unshift({ schema: 'gaze.mark/0', accession: S.acc, start: S.start + a, end: S.start + b - 1, window: [S.start, S.seq.length], tag: $('tag').value, note: $('note').value.trim(), stops: stops(), created: new Date().toISOString() });
+  l.unshift({ schema: 'gaze.mark/0', accession: S.acc, start: S.start + a, end: S.start + b - 1, window: [S.start, S.seq.length], tag: $('tag').value, note: $('note').value.trim(), stops: stops(), blind: blind(), created: new Date().toISOString() });
   localStorage.setItem(KEY, JSON.stringify(l)); $('note').value = ''; drawMarks();
 };
 $('export').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(marks(), null, 2)], { type: 'application/json' })); a.download = 'gaze-marks.json'; a.click(); };
@@ -444,7 +456,7 @@ let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTime
 drawMarks();
 const h = new URLSearchParams(location.hash.slice(1));
 if (h.get('acc')) load(h.get('acc'), +h.get('start') || 1, +h.get('len') || G.WINDOW_MAX); else load(PRESETS[0].acc, PRESETS[0].start, PRESETS[0].len);
-window.gaze = S; // for the console, and for the browser check
+window.gaze = S; window.gazePrompt = prompt; // for the console, and for the browser check
 </script>
 </body>
 </html>
