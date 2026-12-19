@@ -1,0 +1,469 @@
+// seven/page.js: the viewer. All the mathematics is in lattice.js, fold.js and data.js, which the
+// selftest imports unchanged; this file only decides what to draw.
+import * as L from './lattice.js';
+import * as F from './fold.js';
+import * as D from './data.js';
+import * as K from './knot.js';
+
+const $ = (id) => document.getElementById(id);
+const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const hex = (h) => { h = h.replace('#', ''); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255); };
+const fmt = (n) => n.toLocaleString('en-US');
+
+// ================================================================ colour ====
+const CAT = ['#3b7ea1', '#d98c3f', '#5a9e6f', '#b0578d', '#8b79c9', '#c9b03a'].map(hex);
+const CAT7 = ['#3b7ea1', '#d98c3f', '#5a9e6f', '#b0578d', '#8b79c9', '#c9b03a', '#c2605a'].map(hex);
+const RED = hex('#d8433b'), GOLD = hex('#f2c230'), W_NEG = hex('#3b7ea1'), W_ZERO = hex('#c9c4c0'), W_POS = hex('#d98c3f');
+const hsl = (h, s, l) => { const k = (n) => (n + h / 30) % 12, a = s * Math.min(l, 1 - l), f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1)); return [f(0), f(8), f(4)]; };
+const age = (t) => hsl(190 + 110 * t, 0.42, 0.5 + 0.14 * t);   // first laid is teal, last laid is violet; red and gold are kept for the collision
+const wColour = (w) => w < 0 ? W_NEG.map((c, i) => c + (W_ZERO[i] - c) * (1 + w)) : W_ZERO.map((c, i) => c + (W_POS[i] - c) * w);
+
+// ================================================================= state ====
+const state = {
+  tab: 'ends',
+  end: 'zigzag', theta: 59, shown: Infinity, dodge: false,
+  forever: 'icosa', size: 1,
+  brain: 'hermit', seed: 1, speed: 1.8, playing: true,
+  four: 'sheet', layers4: 5, turn: 35, tumble: false,
+  edges: true, spin: true,
+};
+// what is on the stage: triangles as { p: [a, b, c], c: rgb or [rgb, rgb, rgb] }, points in 3 numbers
+let scene = { tris: [] }, dirty = true, refit = true;
+const RT2 = Math.SQRT2;
+const lat3 = (p) => [p[0] / RT2, p[1] / RT2, p[2] / RT2];
+
+// ================================================================= (a) ends ==
+const growCache = new Map();
+function grown(rule, theta, dodge) {
+  const k = rule + theta + dodge;
+  if (!growCache.has(k)) growCache.set(k, F.grow({ rule, theta: theta * Math.PI / 180, dodge, maxTriangles: 3000 }));
+  return growCache.get(k);
+}
+const RULES = {
+  zigzag: 'the folds round each corner alternate: up, down, up, down',
+  twos: 'the folds round each corner go up, up, down, down',
+  cup: 'every fold goes the same way, like a bowl',
+};
+let disk4 = null;
+function endsScene() {
+  if (state.end === 'lattice') {
+    disk4 = disk4 || L.disk(4);
+    const layers = Math.max(1, Math.min(4, state.shown === Infinity ? 4 : state.shown));
+    const tris = [];
+    for (const t of disk4.tris) { const layer = Math.max(...t.map((v) => disk4.ring[v])); if (layer <= layers) tris.push({ p: t.map((v) => lat3(D.FCC_DISK_4[v])), c: CAT[layer - 1] }); }
+    const need = L.cumulative(L.ringSizes(5)), have = L.latticeBall(3, 5);
+    setVerdict(layers === 4 ? `${fmt(tris.length)} triangles · four layers · no room for a fifth` : `${fmt(tris.length)} triangles · ${layers} layer${layers > 1 ? 's' : ''}`, layers === 4 ? 'bad' : '');
+    $('endNote').innerHTML = `Every corner sits on a point of the face-centred cubic lattice, and the sheet never joins up with itself. A solver found this one. It is as far as any such sheet can go. A sheet of <em>n</em> layers has a fixed number of corners, and they must all sit on different lattice points within <em>n</em> steps of the centre:`;
+    $('roomTable').hidden = false;
+    $('roomTable').innerHTML = '<thead><tr><th>layers</th><th>corners needed</th><th>lattice points in reach</th><th></th></tr></thead><tbody>' +
+      [1, 2, 3, 4, 5].map((n) => `<tr><td>${n}</td><td>${fmt(need[n])}</td><td>${fmt(have[n])}</td><td class="${need[n] <= have[n] ? 'good' : 'bad'}">${need[n] <= have[n] ? (n <= 4 ? 'built' : 'fits') : 'cannot fit'}</td></tr>`).join('') + '</tbody>';
+    return { tris, max: 4, shown: layers };
+  }
+  const g = grown(state.end, state.theta, state.dodge), n = g.T.length;
+  const shown = Math.max(1, Math.min(n, state.shown));
+  const tris = g.T.slice(0, shown).map((t, i) => ({ p: t.map((v) => g.P[v]), c: age(i / Math.max(1, n - 1)) }));
+  let how = '', focus = null;
+  if (g.end.why === 'cut') {
+    if (shown === n) { tris[g.end.through].c = GOLD; tris.push({ p: g.ghost.map((v) => g.P[v]), c: RED }); focus = g.ghost.map((v) => g.P[v]).reduce((a, q) => a.map((x, j) => x + q[j] / 3), [0, 0, 0]); }
+    how = `Triangle ${n + 1} (red) would pass through triangle ${g.end.through + 1} (yellow), so it stops at <strong>${n}</strong>.`;
+    setVerdict(`stops at ${n} · the next one hits triangle ${g.end.through + 1}`, 'bad');
+  } else if (g.end.why === 'gap') { how = `At ${n} triangles a corner is left with a gap two triangles cannot bridge.`; setVerdict(`stops at ${n} · a gap too wide to close`, 'bad'); }
+  else { how = `Still going at ${n}.`; setVerdict(`${n} triangles and still going`, 'good'); }
+  $('roomTable').hidden = true;
+  $('endNote').innerHTML = `<strong>${state.end}</strong>: ${RULES[state.end]}, each by ${state.theta}°. Corners are finished oldest first. The last two triangles at a corner are forced, since they must close the ring of seven. ${how}` +
+    (state.dodge ? ` With <em>dodge</em> on, a triangle that would collide is folded the other way first${g.dodged ? ` (used ${g.dodged} time${g.dodged > 1 ? 's' : ''} here)` : ''}.` : '');
+  return { tris, max: n, shown, focus };
+}
+let chartKey = '';
+function drawChart() {
+  const box = $('chartBox'); box.hidden = state.end === 'lattice'; if (box.hidden) return;
+  const k = state.end + state.dodge;
+  if (k !== chartKey) {
+    chartKey = k; const vals = []; for (let d = 10; d <= 80; d++) vals.push(grown(state.end, d, state.dodge).T.length);
+    const top = Math.max(...vals); drawChart.vals = vals; drawChart.top = top;
+    $('chart').innerHTML = vals.map((v, i) => `<rect class="bar" data-d="${i + 10}" x="${i * 4}" y="${60 - 58 * v / top}" width="3.2" height="${58 * v / top}"></rect>`).join('');
+    $('chartCap').textContent = `triangles before it stops · best ${top} at ${vals.indexOf(top) + 10}° · tap to pick`;
+  }
+  for (const r of $('chart').children) r.classList.toggle('on', +r.dataset.d === state.theta);
+}
+
+// ============================================================== (b) forever ==
+const foreverCache = new Map();
+function foreverScene() {
+  const k = state.forever + state.size;
+  if (!foreverCache.has(k)) {
+    let out;
+    if (state.forever === 'icosa') {
+      const g = F.icosaOcta(state.size), a = F.audit(g);
+      out = { tris: g.T.map((t, i) => ({ p: t.map((v) => g.P[v]), c: g.kind[i] === 'I' ? CAT[0] : CAT[1] })), a, cuts: a.cuts };
+    } else {
+      const card = new L.Stencil(3, D.CARD_PERIOD, state.forever === 'plain' ? D.CARD_PLAIN : D.CARD_MIXED);
+      const s = new L.Sheet(3); for (const t of card.block(-4 * state.size, 4 + 4 * state.size)) s.lay(...t);
+      const a = s.audit(), tris = [];
+      for (const t of s.tris.values()) {
+        const u = t[1].map((x, i) => x - t[0][i]), v = t[2].map((x, i) => x - t[0][i]);
+        const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+        const cls = (n[0] * n[1] > 0 ? 0 : 1) + (n[0] * n[2] > 0 ? 0 : 2);        // which of the four face directions
+        tris.push({ p: t.map(lat3), c: CAT[cls] });
+      }
+      out = { tris, a: { ...a, badLengths: a.notEquilateral }, cuts: null, complete: card.complete() };
+    }
+    foreverCache.set(k, out);
+  }
+  const s = foreverCache.get(k), a = s.a;
+  const fine = a.badLengths === 0 && a.edgesOverfull === 0 && a.wrongVertices === 0 && !s.cuts;
+  setVerdict(`${fmt(a.triangles)} triangles · ${fmt(a.finished)} full corners · ${s.cuts === null ? 'cannot collide' : s.cuts + ' collisions'}`, fine ? 'good' : 'bad');
+  if (state.forever === 'icosa') {
+    $('foreverLegend').innerHTML = `<span><i style="background:#3b7ea1"></i>icosahedron (4 at each corner)</span><span><i style="background:#d98c3f"></i>tunnel (3 at each corner)</span>`;
+    $('foreverNote').innerHTML = `Regular icosahedra sit where the atoms of diamond sit. Each has four faces removed, and an octahedron with two faces removed joins each opening to the next icosahedron. One repeating unit is 56 triangles. This block was just built and tested here: every edge has length 1, every corner away from the cut boundary has exactly seven triangles in one ring, and no triangle passes through another (each tested against its neighbours in space).`;
+  } else {
+    $('foreverLegend').innerHTML = `<span>${['#3b7ea1', '#d98c3f', '#5a9e6f', '#b0578d'].map((c) => `<i style="background:${c}"></i>`).join('')} one colour for each of the four directions a lattice triangle can face</span>`;
+    $('foreverNote').innerHTML = (state.forever === 'plain'
+      ? `Every corner here is folded the same way: three flat joins, three as sharp as an octahedron's, one as sharp as a tetrahedron's. The surface cuts space into two identical halves.`
+      : `Three corners in four are folded like those of <em>lattice i</em>; the fourth has two tetrahedron-sharp folds and two flat ones. The two sides of this surface are different.`) +
+      ` Corners are lattice points and triangles are faces of the packing of tetrahedra and octahedra, which is why they cannot cross. One repeating box holds 56 triangles on 24 corners, a surface with three handles. A search of that box found these two and no others.`;
+  }
+  return { tris: s.tris };
+}
+
+// ================================================================ (c) mason ==
+let mason = null, masonSheet = null, masonCard = null, masonMsg = '', masonAcc = 0, masonThinking = false;
+const HABIT_CAP = 12000;
+const BRAINS = {
+  hermit: 'never lays a triangle onto a corner the sheet already has elsewhere. The sheet stays one simple piece. It looks one move ahead and refuses a choice that would strand a neighbour.',
+  explorer: 'may join the sheet to itself when it meets it, and looks one move ahead. Free to do anything the lattice allows.',
+  habit: 'thinks before it builds. It works out a list of 56 triangles that closes up on itself, then only ever lays a triangle from the list, repeated through space.',
+  habit2: 'the same, with a list of 112 triangles in a box twice as long. Different seeds find different lists.',
+};
+function newMason() {
+  masonSheet = new L.Sheet(3); mason = null; masonCard = null; masonAcc = 0; refit = true;
+  const habit = state.brain.startsWith('habit');
+  if (!habit) { mason = new L.Mason(masonSheet, { brain: state.brain, seed: state.seed }); masonMsg = ''; dirty = true; return; }
+  masonThinking = true; masonMsg = 'thinking…'; dirty = true;
+  const brain = state.brain, seed = state.seed;
+  setTimeout(() => {
+    if (brain !== state.brain || seed !== state.seed) return;
+    const t0 = performance.now(), card = L.think(3, brain === 'habit' ? [4, 4, 4] : [4, 4, 8], seed, 1500);
+    masonThinking = false;
+    if (!card || !card.complete()) { masonMsg = 'Gave up thinking with this seed. Try another.'; dirty = true; return; }
+    masonCard = card; masonSheet = new L.Sheet(3);
+    mason = new L.Mason(masonSheet, { brain: 'habit', seed, stencil: card });
+    masonMsg = `Thought for ${card.thought} steps (${Math.round(performance.now() - t0)} ms) and wrote a list of ${card.triangles.length} triangles that closes up.`;
+    dirty = true;
+  }, 30);
+}
+function masonTick(dt) {
+  if (!mason || mason.dead || !state.playing) return;
+  if (masonSheet.tris.size >= HABIT_CAP) return;
+  masonAcc += dt * Math.pow(10, state.speed);
+  let n = Math.min(400, Math.floor(masonAcc)); masonAcc -= Math.floor(masonAcc);
+  const t0 = performance.now();
+  while (n-- > 0 && mason.step() && masonSheet.tris.size < HABIT_CAP && performance.now() - t0 < 24);
+  dirty = true;
+}
+const MARK = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+const MARK_T = [[0, 2, 4], [2, 1, 4], [1, 3, 4], [3, 0, 4], [2, 0, 5], [1, 2, 5], [3, 1, 5], [0, 3, 5]];
+function masonScene() {
+  const tris = [], s = masonSheet, n = s ? s.order.length : 0;
+  if (s) {
+    const stuck = mason && mason.dead && mason.dead.p ? L.key(mason.dead.p) : null;
+    s.order.forEach((tk, i) => {
+      const t = s.tris.get(tk); let c = hsl(150 + 150 * (0.5 + 0.5 * Math.sin(i / 45)), 0.45, 0.56);     // green to violet and back; red is kept for the stuck corner
+      if (stuck && t.some((q) => L.key(q) === stuck)) c = RED;
+      tris.push({ p: t.map(lat3), c });
+    });
+    const at = mason && (mason.dead && mason.dead.p ? mason.dead.p : mason.at);
+    if (at) { const o = lat3(at), r = 0.16; for (const t of MARK_T) tris.push({ p: t.map((i) => MARK[i].map((x, j) => o[j] + r * x)), c: mason.dead ? RED : GOLD }); }
+  }
+  const st = s ? s.stats() : { triangles: 0, finished: 0 };
+  let line = `<strong>${state.brain === 'habit2' ? 'long habit' : state.brain}</strong>: ${BRAINS[state.brain]} `;
+  if (masonMsg) line += masonMsg + ' ';
+  if (mason && mason.dead) {
+    line += `<strong>Stopped at ${fmt(n)} triangles.</strong> The red corner has ${mason.dead.has} of its seven and ${mason.dead.why === 'no lattice triangle fits here' ? 'no lattice triangle fits next to them' : 'every way to finish it would leave a neighbour that cannot be finished'}.`;
+    setVerdict(`stopped at ${fmt(n)} triangles · seed ${state.seed}`, 'bad');
+  } else if (mason && masonCard) {
+    const capped = n >= HABIT_CAP;
+    line += capped ? `<strong>Paused at ${fmt(n)}</strong> to spare your device. It was never stuck, and it cannot be: every corner on a closed list has all seven of its triangles on the list.` : `It cannot get stuck: every corner on a closed list has all seven of its triangles on the list.`;
+    setVerdict(`${fmt(n)} triangles · ${fmt(st.finished)} corners finished · ${capped ? 'paused, not stuck' : 'never stuck'}`, 'good');
+  } else if (mason) {
+    setVerdict(`${fmt(n)} triangles · ${fmt(st.finished)} corners finished${mason.welds ? ' · ' + mason.welds + ' joins' : ''}`, '');
+  } else setVerdict(masonThinking ? 'thinking…' : '—', '');
+  $('masonNote').innerHTML = line;
+  $('mPlay').textContent = state.playing ? 'pause' : 'play'; $('mPlay').setAttribute('aria-pressed', state.playing);
+  $('mStep').disabled = !mason || !!mason.dead;
+  return { tris };
+}
+
+// =================================================================== (d) 4D ==
+let disk5 = null;
+const U4 = [1 / Math.sqrt(3), 1 / Math.sqrt(3), 1 / Math.sqrt(3)];
+function shadow(p, phi) {       // turn by phi in the plane of w and the body diagonal, then drop w
+  const along = p[0] * U4[0] + p[1] * U4[1] + p[2] * U4[2], k = (Math.cos(phi) - 1) * along + p[3] * Math.sin(phi);
+  return [(p[0] + U4[0] * k) / RT2, (p[1] + U4[1] * k) / RT2, (p[2] + U4[2] * k) / RT2];
+}
+const knotCache = new Map();
+function knotScene(n) {
+  if (!knotCache.has(n)) {
+    const U = n === 7 ? D.KNOT_CORNER_7 : D.KNOT_CORNER_6, m = 28;
+    const mean = U[0].map((_, j) => -U.reduce((s, u) => s + u[j], 0)), ml = Math.hypot(...mean);
+    const SC = 5, P = K.stereo(K.loop(U, m), mean.map((x) => x / ml)).map((p) => p.map((x) => x * SC)), N = P.length, tris = [], r = 0.07, SIDES = 8;
+    // a tube round the loop, one colour for each triangle's outer edge
+    let nrm = null; const rings = [];
+    for (let i = 0; i < N; i++) {
+      const a = P[(i + N - 1) % N], b = P[(i + 1) % N]; let t = [b[0] - a[0], b[1] - a[1], b[2] - a[2]]; const tl = Math.hypot(...t); t = t.map((x) => x / tl);
+      if (!nrm) nrm = Math.abs(t[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0];
+      const d = nrm[0] * t[0] + nrm[1] * t[1] + nrm[2] * t[2]; nrm = nrm.map((x, j) => x - d * t[j]); const nl = Math.hypot(...nrm); nrm = nrm.map((x) => x / nl);
+      const bi = [t[1] * nrm[2] - t[2] * nrm[1], t[2] * nrm[0] - t[0] * nrm[2], t[0] * nrm[1] - t[1] * nrm[0]];
+      rings.push(Array.from({ length: SIDES }, (_, q) => { const a2 = 2 * Math.PI * q / SIDES; return P[i].map((x, j) => x + r * (Math.cos(a2) * nrm[j] + Math.sin(a2) * bi[j])); }));
+    }
+    for (let i = 0; i < N; i++) {
+      const A = rings[i], B = rings[(i + 1) % N], c = CAT7[Math.floor(i / m)];
+      let shift = 0, best = Infinity;                                   // line the last ring up with the first
+      for (let q = 0; q < SIDES; q++) { const d = Math.hypot(A[0][0] - B[q][0], A[0][1] - B[q][1], A[0][2] - B[q][2]); if (d < best) { best = d; shift = q; } }
+      for (let q = 0; q < SIDES; q++) { const q2 = (q + 1) % SIDES; tris.push({ p: [A[q], A[q2], B[(q + shift) % SIDES]], c }, { p: [A[q2], B[(q2 + shift) % SIDES], B[(q + shift) % SIDES]], c }); }
+    }
+    for (const u of K.stereo(U, mean.map((x) => x / ml))) for (const t of MARK_T) tris.push({ p: t.map((q) => MARK[q].map((x, j) => u[j] * SC + 0.15 * x)), c: W_ZERO });
+    knotCache.set(n, { tris, kn: K.cornerKnot(U, L.mulberry32(11), 12), err: K.cornerError(U), room: K.clearance(U, 80) });
+  }
+  const s = knotCache.get(n), good = s.kn.determinant === 3 && s.err < 1e-12;
+  setVerdict(`${n} triangles round one corner · rim is ${good ? 'a trefoil knot' : 'not verified'}`, good ? 'good' : 'bad');
+  $('fourNote').innerHTML = `Stand at one corner in four dimensions. The directions you can look in form a sphere with three dimensions of its own, and the outer edges of the corner's ${n === 7 ? 'seven' : 'six'} triangles draw a loop of ${n === 7 ? 'seven' : 'six'} arcs on it, each 60° long. Here that sphere is flattened into ordinary space, one colour to an arc, a bead where two triangles share an edge. <strong>The loop is a trefoil knot.</strong> Checked just now: every side of every triangle is 1 to within ${s.err.toExponential(0)}, arcs that are not neighbours stay ${s.room.toFixed(2)} apart (so the triangles meet only along shared edges), and the knot determinant is ${s.kn.determinant} in all ${s.kn.views} views tried, with ${s.kn.fewestCrossings} crossings in the plainest.` +
+    (n === 7 ? ` In three dimensions this cannot happen, since the loop would lie on an ordinary sphere. About one random corner of seven in 600 is knotted like this.` : ` Six triangles is the flat number: these would lie flat on a table. In four dimensions they can still be tied in a knot. Five cannot: their loop is too short to leave half the sphere, and five straight sticks cannot make a knot.`);
+  return { tris: s.tris, noEdges: true };
+}
+function fourScene() {
+  const knot = state.four !== 'sheet';
+  $('k-layers4').hidden = knot; $('k-turn').hidden = knot; $('tTumble').hidden = knot; $('fourLegend').hidden = knot;
+  if (knot) return knotScene(state.four === 'knot7' ? 7 : 6);
+  disk5 = disk5 || L.disk(5);
+  const phi = state.turn * Math.PI / 180, tris = [];
+  for (const t of disk5.tris) {
+    if (Math.max(...t.map((v) => disk5.ring[v])) > state.layers4) continue;
+    tris.push({ p: t.map((v) => shadow(D.D4_DISK_5[v], phi)), c: t.map((v) => wColour(D.D4_DISK_5[v][3])) });
+  }
+  setVerdict(`${fmt(tris.length)} triangles · ${state.layers4} layer${state.layers4 > 1 ? 's' : ''} · shadow of a 4D sheet`, state.layers4 === 5 ? 'good' : '');
+  $('fourNote').innerHTML = `The lattice game one dimension up. In 3D the sheet that never rejoins stops at four layers; in 4D it reaches a fifth. Every corner is a point with four whole-number coordinates. The fourth, w, takes only the values −1, 0 and 1 here, and is shown as colour. You are looking at a shadow, which squashes triangles and lets them pass through each other. In four dimensions they are all equilateral and none touches another except along a shared edge or corner. Turn the slider and the same sheet casts a different shadow.`;
+  return { tris };
+}
+let fourDone = false;
+function fourTable() {
+  if (fourDone) return; fourDone = true;
+  setTimeout(() => {
+    const need = L.cumulative(L.ringSizes(10)), most = (dim) => { const b = L.latticeBall(dim, 10); let n = 0; while (n < 10 && need[n + 1] <= b[n + 1]) n++; return n; };
+    const s3 = L.stars(3), s4 = L.stars(4);
+    const a3 = L.layDisk(3, D.FCC_DISK_4, 4).audit(), a4 = L.layDisk(4, D.D4_DISK_5, 5).audit();
+    const okA = (a) => a.notEquilateral === 0 && a.edgesOverfull === 0 && a.wrongVertices === 0;
+    const rows = [
+      ['steps from a lattice point', L.neighbours(3).length, L.neighbours(4).length],
+      ['ways to set seven round a point', `${fmt(s3.length)} in ${new Set(s3.map(L.starShape)).size} shapes`, `${fmt(s4.length)} in ${new Set(s4.map(L.starShape)).size} shapes`],
+      ['layers that counting allows', most(3), most(4)],
+      ['layers built', `4 <span class="${okA(a3) ? 'good' : 'bad'}">${okA(a3) ? '✓' : '✗'}</span> ${fmt(a3.triangles)} tri.`, `5 <span class="${okA(a4) ? 'good' : 'bad'}">${okA(a4) ? '✓' : '✗'}</span> ${fmt(a4.triangles)} tri.`],
+      ['neighbours behind the outermost corner', '6 of 12: too few', '12 of 24: enough'],
+      ['finite closed surface on the lattice', 'impossible', 'not ruled out'],
+      ['closed sheet, 24 corners: unknowns − equations', String(L.freedom(24, 3)).replace('-', '−'), '+' + L.freedom(24, 4)],
+      ['a knotted corner', 'impossible', 'from six triangles up'],
+    ];
+    $('fourTable').innerHTML = '<thead><tr><th></th><th>3D</th><th>4D</th></tr></thead><tbody>' + rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('') + '</tbody>';
+  }, 60);
+}
+
+// =================================================================== scene ==
+function setVerdict(text, cls) { const v = $('verdict'); v.textContent = text; v.className = 'verdict' + (cls ? ' ' + cls : ''); }
+function rebuild() {
+  if (state.tab === 'ends') {
+    const s = endsScene(); scene = s;
+    const lat = state.end === 'lattice';
+    $('k-theta').hidden = lat; $('tDodge').hidden = lat;
+    $('shownLabel').textContent = lat ? 'layers' : 'laid';
+    const sl = $('shown'); sl.max = s.max; sl.value = s.shown; $('shownv').textContent = lat ? s.shown : `${s.shown} of ${s.max}`;
+    $('thetav').textContent = state.theta + '°';
+    drawChart();
+  } else if (state.tab === 'forever') {
+    scene = foreverScene();
+    $('sizev').textContent = ['1 unit', '27 units', '125 units'][state.size];
+  } else if (state.tab === 'mason') {
+    scene = masonScene();
+    $('seedv').textContent = state.seed; $('speedv').textContent = Math.round(Math.pow(10, state.speed)) + '/s';
+  } else if (state.tab === 'four') {
+    scene = fourScene(); fourTable();
+    $('layers4v').textContent = state.layers4; $('turnv').textContent = Math.round(state.turn) + '°';
+  }
+  upload();
+}
+
+// ================================================================ renderer ==
+const canvas = $('gl');
+const gl = canvas.getContext('webgl', { antialias: true, alpha: false });
+let prog, loc, triBuf, lineBuf, triCount = 0, lineCount = 0;
+const cam = { yaw: 0.6, pitch: 0.35, zoom: 1, centre: [0, 0, 0], radius: 2, tc: [0, 0, 0], tr: 2 };
+const VERT = `
+attribute vec3 aPos; attribute vec3 aNormal; attribute vec3 aColor;
+uniform mat4 uMVP; uniform mat3 uN; uniform mat4 uMV;
+varying vec3 vN; varying vec3 vC; varying float vZ;
+void main() { vN = uN * aNormal; vC = aColor; vec4 e = uMV * vec4(aPos, 1.0); vZ = -e.z; gl_Position = uMVP * vec4(aPos, 1.0); }`;
+const FRAG = `
+precision mediump float;
+varying vec3 vN; varying vec3 vC; varying float vZ;
+uniform float uFlat; uniform vec3 uBg; uniform vec2 uFog; uniform vec3 uLine;
+void main() {
+  vec3 n = normalize(vN);
+  float d = abs(dot(n, normalize(vec3(0.35, 0.6, 0.72))));
+  vec3 c = uFlat > 0.5 ? uLine : vC * (0.56 + 0.5 * d);
+  float fog = clamp((vZ - uFog.x) / (uFog.y - uFog.x), 0.0, 1.0);
+  gl_FragColor = vec4(mix(c, uBg, fog * 0.6), 1.0);
+}`;
+function initGL() {
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+  prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(prog); gl.useProgram(prog);
+  loc = {}; for (const a of ['aPos', 'aNormal', 'aColor']) loc[a] = gl.getAttribLocation(prog, a);
+  for (const u of ['uMVP', 'uN', 'uMV', 'uFlat', 'uBg', 'uFog', 'uLine']) loc[u] = gl.getUniformLocation(prog, u);
+  triBuf = gl.createBuffer(); lineBuf = gl.createBuffer();
+  gl.enable(gl.DEPTH_TEST); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 1);
+}
+function upload() {
+  const T = scene.tris, n = T.length;
+  const tri = new Float32Array(n * 27), line = new Float32Array(n * 18);
+  let lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < n; i++) {
+    const [a, b, c] = T[i].p, col = T[i].c, per = Array.isArray(col[0]);
+    const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+    let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const nl = Math.hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
+    for (let k = 0; k < 3; k++) {
+      const p = T[i].p[k], q = T[i].p[(k + 1) % 3], cc = per ? col[k] : col, o = i * 27 + k * 9;
+      tri[o] = p[0]; tri[o + 1] = p[1]; tri[o + 2] = p[2]; tri[o + 3] = nx; tri[o + 4] = ny; tri[o + 5] = nz; tri[o + 6] = cc[0]; tri[o + 7] = cc[1]; tri[o + 8] = cc[2];
+      const l = i * 18 + k * 6; line[l] = p[0]; line[l + 1] = p[1]; line[l + 2] = p[2]; line[l + 3] = q[0]; line[l + 4] = q[1]; line[l + 5] = q[2];
+      for (let j = 0; j < 3; j++) { if (p[j] < lo[j]) lo[j] = p[j]; if (p[j] > hi[j]) hi[j] = p[j]; }
+    }
+  }
+  if (n) { cam.tc = lo.map((x, j) => (x + hi[j]) / 2); cam.tr = Math.max(1.2, Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) / 2); }
+  if (refit) {
+    cam.centre = cam.tc.slice(); cam.radius = cam.tr; refit = false;
+    if (scene.focus) {                 // turn the collision toward the viewer, a little off square
+      const d = scene.focus.map((x, j) => x - cam.centre[j]), h = Math.hypot(d[0], d[2]);
+      if (h + Math.abs(d[1]) > 1e-6) { cam.yaw = Math.atan2(-d[0], d[2]) + 0.3; cam.pitch = Math.max(-1.3, Math.min(1.3, Math.atan2(d[1], h) + 0.2)); idle = -2.5; }
+    }
+  }
+  gl.bindBuffer(gl.ARRAY_BUFFER, triBuf); gl.bufferData(gl.ARRAY_BUFFER, tri, gl.DYNAMIC_DRAW); triCount = n * 3;
+  gl.bindBuffer(gl.ARRAY_BUFFER, lineBuf); gl.bufferData(gl.ARRAY_BUFFER, line, gl.DYNAMIC_DRAW); lineCount = n * 6;
+}
+const mul4 = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s; } return o; };
+function draw() {
+  const dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.max(1, Math.round(canvas.clientWidth * dpr)), h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  gl.viewport(0, 0, w, h);
+  const bg = hex(css('--stage')); gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  if (!triCount) return;
+  const aspect = w / h, fov = 0.6, fit = Math.min(1, aspect);
+  const dist = cam.radius / Math.sin(fov / 2) / fit * 1.02 / cam.zoom;
+  const near = Math.max(0.05, dist - cam.radius * 1.6), far = dist + cam.radius * 1.6, f = 1 / Math.tan(fov / 2);
+  const P = new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) / (near - far), -1, 0, 0, 2 * far * near / (near - far), 0]);
+  const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw), cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+  // view rotation Rx(pitch)·Ry(yaw), as columns: where x, y and z go
+  const R = [cy, sy * sp, -sy * cp, 0, cp, sp, sy, -cy * sp, cy * cp];
+  const c = cam.centre, t = [-(R[0] * c[0] + R[3] * c[1] + R[6] * c[2]), -(R[1] * c[0] + R[4] * c[1] + R[7] * c[2]), -(R[2] * c[0] + R[5] * c[1] + R[8] * c[2]) - dist];
+  const MV = new Float32Array([R[0], R[1], R[2], 0, R[3], R[4], R[5], 0, R[6], R[7], R[8], 0, t[0], t[1], t[2], 1]);
+  gl.uniformMatrix4fv(loc.uMVP, false, mul4(P, MV)); gl.uniformMatrix4fv(loc.uMV, false, MV); gl.uniformMatrix3fv(loc.uN, false, new Float32Array(R));
+  gl.uniform3f(loc.uBg, bg[0], bg[1], bg[2]); gl.uniform2f(loc.uFog, dist - cam.radius * 0.2, dist + cam.radius * 1.3);
+  gl.bindBuffer(gl.ARRAY_BUFFER, triBuf);
+  gl.enableVertexAttribArray(loc.aPos); gl.enableVertexAttribArray(loc.aNormal); gl.enableVertexAttribArray(loc.aColor);
+  gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 36, 0); gl.vertexAttribPointer(loc.aNormal, 3, gl.FLOAT, false, 36, 12); gl.vertexAttribPointer(loc.aColor, 3, gl.FLOAT, false, 36, 24);
+  gl.uniform1f(loc.uFlat, 0); gl.drawArrays(gl.TRIANGLES, 0, triCount);
+  if (state.edges && !scene.noEdges) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, lineBuf); gl.disableVertexAttribArray(loc.aNormal); gl.disableVertexAttribArray(loc.aColor);
+    gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 12, 0); gl.vertexAttrib3f(loc.aNormal, 0, 0, 1); gl.vertexAttrib3f(loc.aColor, 0, 0, 0);
+    gl.uniform1f(loc.uFlat, 1); gl.uniform3f(loc.uLine, 0.09, 0.08, 0.09); gl.drawArrays(gl.LINES, 0, lineCount);
+  }
+}
+let last = 0, idle = 0;
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000 || 0); last = now;
+  if (state.tab === 'mason') masonTick(dt);
+  if (state.tab === 'four' && state.four === 'sheet' && state.tumble) { state.turn = (state.turn + dt * 14) % 180; $('turn').value = Math.round(state.turn); dirty = true; }
+  if (dirty) { dirty = false; rebuild(); }
+  for (let j = 0; j < 3; j++) cam.centre[j] += (cam.tc[j] - cam.centre[j]) * Math.min(1, dt * 4);
+  cam.radius += (cam.tr - cam.radius) * Math.min(1, dt * 4);
+  if (state.spin && idle > 1.5) cam.yaw += dt * 0.22;
+  idle += dt;
+  draw();
+  requestAnimationFrame(frame);
+}
+
+// ================================================================ controls ==
+function modeButtons(id, key, after) {
+  const box = $(id);
+  const paint = () => { for (const b of box.children) b.setAttribute('aria-pressed', b.dataset.mode === state[key]); };
+  box.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; state[key] = b.dataset.mode; paint(); after && after(); refit = true; dirty = true; saveHash(); });
+  paint(); return paint;
+}
+const paints = [
+  modeButtons('endModes', 'end', () => { state.shown = Infinity; }),
+  modeButtons('foreverModes', 'forever'),
+  modeButtons('masonModes', 'brain', () => { state.playing = true; newMason(); }),
+  modeButtons('fourModes', 'four'),
+];
+const slider = (id, fn) => $(id).addEventListener('input', (e) => { fn(+e.target.value); dirty = true; });
+slider('theta', (v) => { state.theta = v; state.shown = Infinity; refit = true; saveHash(); });
+slider('shown', (v) => { state.shown = v; });
+slider('size', (v) => { state.size = v; refit = true; });
+slider('seed', (v) => { state.seed = v; state.playing = true; newMason(); saveHash(); });
+slider('speed', (v) => { state.speed = v; });
+slider('layers4', (v) => { state.layers4 = v; });
+slider('turn', (v) => { state.turn = v; state.tumble = false; $('tTumble').setAttribute('aria-pressed', false); });
+const toggle = (id, key, after) => $(id).addEventListener('click', () => { state[key] = !state[key]; $(id).setAttribute('aria-pressed', state[key]); after && after(); dirty = true; });
+toggle('tDodge', 'dodge', () => { state.shown = Infinity; refit = true; });
+toggle('tEdges', 'edges'); toggle('tSpin', 'spin'); toggle('tTumble', 'tumble');
+$('tHome').addEventListener('click', () => { cam.yaw = 0.6; cam.pitch = 0.35; cam.zoom = 1; refit = true; dirty = true; });
+$('mPlay').addEventListener('click', () => { state.playing = !state.playing; dirty = true; });
+$('mStep').addEventListener('click', () => { state.playing = false; if (mason) mason.step(); dirty = true; });
+$('mAgain').addEventListener('click', () => { state.playing = true; newMason(); });
+$('chart').addEventListener('pointerdown', (e) => {
+  const r = $('chart').getBoundingClientRect(), d = Math.max(10, Math.min(80, 10 + Math.floor((e.clientX - r.left) / r.width * 71)));
+  state.theta = d; $('theta').value = d; state.shown = Infinity; refit = true; dirty = true; saveHash();
+});
+function showTab(name) {
+  state.tab = name;
+  for (const t of document.querySelectorAll('.tab')) t.classList.toggle('active', t.dataset.pane === name);
+  for (const p of document.querySelectorAll('.pane')) p.classList.toggle('active', p.id === 'pane-' + name);
+  if (name === 'mason' && !mason && !masonThinking) newMason();
+  if (name !== 'about') { refit = true; dirty = true; }
+  saveHash();
+}
+document.querySelector('nav.tabs').addEventListener('click', (e) => { const t = e.target.closest('.tab'); if (t) showTab(t.dataset.pane); });
+
+// orbit: one finger turns, two pinch
+const pts = new Map(); let pinch = 0;
+canvas.addEventListener('pointerdown', (e) => { canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); idle = 0; $('hint').classList.add('gone'); });
+canvas.addEventListener('pointermove', (e) => {
+  if (!pts.has(e.pointerId)) return; const prev = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); idle = 0;
+  if (pts.size === 1) { cam.yaw += (e.clientX - prev[0]) * 0.008; cam.pitch = Math.max(-1.5, Math.min(1.5, cam.pitch + (e.clientY - prev[1]) * 0.008)); }
+  else if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) cam.zoom = Math.max(0.3, Math.min(12, cam.zoom * d / pinch)); pinch = d; }
+});
+const up = (e) => { pts.delete(e.pointerId); pinch = 0; };
+canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+canvas.addEventListener('wheel', (e) => { e.preventDefault(); cam.zoom = Math.max(0.3, Math.min(12, cam.zoom * Math.exp(-e.deltaY * 0.0012))); idle = 0; }, { passive: false });
+
+// #t=<tab>&m=<mode>&s=<seed>&a=<angle>
+function saveHash() {
+  const mode = { ends: state.end, forever: state.forever, mason: state.brain, four: state.four }[state.tab];
+  try { history.replaceState(null, '', '#t=' + state.tab + (mode ? '&m=' + mode : '') + (state.tab === 'mason' ? '&s=' + state.seed : '') + (state.tab === 'ends' && state.end !== 'lattice' ? '&a=' + state.theta : '')); } catch (e) { /* an embedding frame may refuse; the page works without the permalink */ }
+}
+function loadHash() {
+  const q = new URLSearchParams(location.hash.slice(1)), t = q.get('t'), m = q.get('m');
+  if (!['ends', 'forever', 'mason', 'four', 'about'].includes(t)) return;
+  if (t === 'ends' && m in { zigzag: 1, twos: 1, cup: 1, lattice: 1 }) state.end = m;
+  if (t === 'forever' && m in { icosa: 1, plain: 1, mixed: 1 }) state.forever = m;
+  if (t === 'mason' && m in BRAINS) state.brain = m;
+  if (t === 'four' && m in { sheet: 1, knot7: 1, knot6: 1 }) state.four = m;
+  const s = +q.get('s'); if (s >= 1 && s <= 60) { state.seed = Math.round(s); $('seed').value = state.seed; }
+  const a = +q.get('a'); if (a >= 10 && a <= 80) { state.theta = Math.round(a); $('theta').value = state.theta; }
+  paints.forEach((p) => p());
+  showTab(t);
+}
+
+if (!gl) {
+  canvas.insertAdjacentHTML('afterend', '<div class="nogl">This page draws with WebGL, which this browser has turned off. The text in the tabs still says what was found.</div>');
+} else {
+  initGL(); loadHash();
+  window.__seven = { state, cam, get scene() { return scene; }, get mason() { return mason; } };
+  requestAnimationFrame(frame);
+}

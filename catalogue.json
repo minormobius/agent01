@@ -4942,6 +4942,23 @@
       ]
     },
     {
+      "n": "seven",
+      "u": "https://math.mino.mobi/seven/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-12-19",
+      "b": "2026-12-19",
+      "p": "geometry",
+      "surface": "math",
+      "d": "Equilateral triangles, seven at every corner, never passing through each other: can it go on forever? Fold rules that run into themselves within 82 triangles. A lattice sheet that provably stops after four layers. Three surfaces that do go on forever, each checked for collisions as it is built. A mason that lays one triangle at a time, works out a habit of 56 triangles, and then cannot get stuck. And four dimensions, where the sheet gets a fifth layer and a single corner of seven triangles can be tied in a trefoil knot.",
+      "tags": [
+        "webgl",
+        "math",
+        "3d"
+      ]
+    },
+    {
       "n": "chair44",
       "u": "https://math.mino.mobi/chair44/",
       "c": "data",
@@ -6217,6 +6234,11 @@
       "glob": "equivelar",
       "kind": "pending",
       "reason": "catalogued at math.mino.mobi/equivelar/, which is the surface that deploys it; the apex copy becomes real only when the root surface next deploys from its own branch — same as szilassi, csaszar and conjectures"
+    },
+    {
+      "glob": "seven",
+      "kind": "pending",
+      "reason": "catalogued at math.mino.mobi/seven/, which is the surface that deploys it; the apex copy becomes real only when the root surface next deploys from its own branch — same as szilassi, csaszar and conjectures"
     },
     {
       "glob": "chair44",

@@ -1,0 +1,103 @@
+# /seven/ — seven equilateral triangles at every corner
+
+Part of the **math** surface (`math.mino.mobi`). See [`../geometry/CLAUDE.md`](../geometry/CLAUDE.md)
+for the pack it belongs to and [`../CLAUDE.md`](../CLAUDE.md) for repo-wide rules.
+
+Join unit equilateral triangles edge to edge with seven at every corner and never
+let one pass through another. Can it go on forever? Robert Fathauer posted a viewer
+for the game in December 2026 and guessed no. The answer depends on whether the
+sheet may join up with itself:
+
+- **May join: yes.** Icosahedra at diamond-lattice sites joined by octahedral
+  tunnels (a pseudo-Platonic polyhedron in *The Symmetries of Things*) is a
+  seven-around surface that fills space.
+- **May not join (the hyperbolic {3,7} tiling folded into space): open.** Howison's
+  Berkeley CS285 report quotes Schwartz and Banchoff calling it open and reaches 810
+  triangles. Lee's infinite {3,7} surface (arXiv:2112.10246) is immersed, not embedded.
+
+The page is a WebGL viewer in the chair44 layout with five tabs: `ends`, `forever`,
+`mason`, `4D`, `about`.
+
+## Run this first
+
+```bash
+node seven/seven.selftest.mjs    # ~13 s, 147 checks
+```
+
+`preflight.mjs` picks it up automatically for changed dirs.
+
+## Files
+
+| file | holds |
+|---|---|
+| `lattice.js` | the exact side: FCC (3D) and D4 (4D) lattices, `Sheet` (a triangle complex with the seven-around rules), `disk(n)`, `Stencil` (a closed list of triangles on a torus), `Mason`, `think()`, `stars()`, the counting functions |
+| `fold.js` | the floating-point side: `trianglesCollide`, `grow()` (fold rules), `icosaOcta()`, `audit()` |
+| `knot.js` | corners in 4D: the loop a corner draws on S³, its clearance, and its knot determinant |
+| `data.js` | witnesses found offline (SAT solver, random search). Nothing in it is trusted; the selftest and the page lay every triangle again |
+| `page.js` | the viewer. It decides what to draw and holds no mathematics |
+
+## What the selftest pins
+
+| claim | value |
+|---|---|
+| corners at distance n in the never-rejoining sheet | 1, 7, 21, 56, 147, 385 = 7·Fib(2n) |
+| triangles in n layers | 7, 35, 112, 315, 847 |
+| FCC / D4 points within n steps | 1, 13, 55, 147, 309, 561 / 1, 25, 169, 625, 1681, 3721 |
+| FCC: four layers exist (witness, 315 triangles), five cannot | 617 corners needed, 561 points in reach |
+| D4: five layers exist (witness, 847 triangles, in the slab \|w\| ≤ 1); counting allows 9 | |
+| ways to set seven round a lattice point | FCC 120 in 4 shapes; D4 37,728 in 26 |
+| closed sheets on the FCC torus (4,4,4) | two, 56 triangles on 24 corners, genus 3 per period |
+| icosahedron surface, 125 units | 7,000 triangles, 2,775 full corners, 0 collisions |
+| fold rules, 3 rules × 71 angles | all 213 stop on a collision; longest 82 (zigzag, 59°); 151 with dodge at 62° |
+| masons | hermit and explorer stop on every seed tested; habit lays 3,000 and has exactly one way on at every open corner |
+| unknowns − equations for a closed sheet of 24 corners | −18 in 3D, +2 in 4D |
+| knotted corners in 4D | explicit corners of 7 and of 6 with determinant 3 in 24 views, 3 crossings in the plainest; no knotted corner of 5 in 1,000+ tries |
+
+## Things that bite
+
+- **"Layers" are layers of triangles.** `disk(n)` has every corner within n−1 steps
+  finished and the corners at distance n on its rim. Howison's "rings" count
+  differently and his table is wrong from the fourth entry (Euler's formula and the
+  coordination sequence both give 315 and 847).
+- **Lattice triangles are never tested for collision, on purpose.** Every unit
+  triangle of FCC is a face of the tetrahedron–octahedron packing, and every unit
+  triangle of D4 is a 2-face of the 16-cell honeycomb, so two of them meet in a
+  shared face or not at all. What `Sheet` enforces is combinatorial: at most two
+  triangles on an edge, one fan per lattice point, a ring that closes only as the
+  seventh. A lattice point used by two different parts of the sheet is refused by
+  `linkOk`.
+- **`linkOk` needs the fan count.** Without `v.n + 1 + fans <= 7` a corner can reach
+  seven triangles as two open fans, which is not a finished corner and crashes
+  `ringOf`.
+- **The habit mason's guarantee is the closed list, not luck.** `Stencil.complete()`
+  checks the torus sheet has no open edge. Then every corner of the unrolled surface
+  has all seven triangles on the list, and the selftest checks each open corner has
+  exactly one completion. Period (4,4,4) and (4,4,8) are found in under a second;
+  (4,6,6) and larger blow the `think()` budget, though a SAT solver finds them.
+- **The habit mason joins the sheet to itself.** It answers the "may join" case. No
+  mason here never rejoins and provably never stops, and the page says so. Do not
+  word it as solving the open problem.
+- **Fold rules are this page's own**, not Fathauer's presets (his growth rule is not
+  published). The three rules are a sample, not a classification.
+- **The knot check is a determinant**, so it can prove a loop knotted but not
+  unknotted. "Trefoil" is justified by determinant 3 together with a view that has
+  only three crossings. Clearance is sampled; the stored corners clear by 0.23 and
+  0.055, far above the sampling error at m = 200.
+- **Explored offline and deliberately not claimed on the page**: unit-triangle
+  realisations of Klein's quartic in R⁴ (a 2-parameter family exists numerically;
+  200 samples all self-intersect), a finite closed surface on D4 (box 3⁴ is UNSAT,
+  4·4·4·3 did not finish in 25 minutes), and whether the open problem is easier in 4D.
+
+## The page
+
+- `#t=<tab>&m=<mode>&s=<seed>&a=<angle>` permalinks the view.
+- `ends`: three fold rules with a fold-angle slider, a scrub over the laying order,
+  a bar chart of triangles-before-stopping by angle (tap to pick), and `lattice`,
+  the four-layer FCC witness with the room table.
+- `forever`: the icosahedron surface (audited live, collisions included) and the two
+  lattice surfaces, at 1, 27 or 125 units.
+- `mason`: hermit, explorer, habit, long habit; seeded. The habit mason pauses at
+  12,000 triangles to spare phones.
+- `4D`: the five-layer D4 witness as a shadow (a rotation in the plane of w and the
+  body diagonal, then drop w), and the knotted corners of 7 and 6 drawn as their loop
+  on S³ under stereographic projection.

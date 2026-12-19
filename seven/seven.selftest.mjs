@@ -1,0 +1,207 @@
+// seven/seven.selftest.mjs: every number the page states, recomputed by the modules the page runs.
+//   node seven/seven.selftest.mjs
+import * as L from './lattice.js';
+import * as F from './fold.js';
+import * as D from './data.js';
+import * as K from './knot.js';
+
+let pass = 0, fail = 0;
+const ok = (cond, what) => { if (cond) pass++; else { fail++; console.log('  FAIL ' + what); } };
+const eq = (a, b, what) => ok(JSON.stringify(a) === JSON.stringify(b), `${what}: got ${JSON.stringify(a)}, want ${JSON.stringify(b)}`);
+const section = (s) => console.log('· ' + s);
+const clean = (a) => a.notEquilateral === 0 && a.edgesOverfull === 0 && a.wrongVertices === 0;
+
+section('how fast the sheet grows, and how much room a lattice has');
+{
+  const rings = L.ringSizes(10), fib = [0, 1]; while (fib.length < 24) fib.push(fib[fib.length - 1] + fib[fib.length - 2]);
+  eq(rings.slice(0, 7), [1, 7, 21, 56, 147, 385, 1008], 'vertices at each distance');
+  for (let r = 1; r <= 10; r++) ok(rings[r] === 7 * fib[2 * r], `ring ${r} is 7·Fib(${2 * r})`);
+  eq(L.cumulative(rings).slice(0, 6), [1, 8, 29, 85, 232, 617], 'vertices within each distance');
+  const faces = [1, 2, 3, 4, 5].map((n) => L.disk(n).tris.length);
+  eq(faces, [7, 35, 112, 315, 847], 'triangles in the sheet of n layers');
+  for (let n = 1; n <= 5; n++) { const d = L.disk(n); ok(d.V === L.cumulative(rings)[n], `disk(${n}) has the counted vertices`); }
+  eq(L.latticeBall(3, 6), [1, 13, 55, 147, 309, 561, 923], 'FCC points within n steps');
+  eq(L.latticeBall(4, 6), [1, 25, 169, 625, 1681, 3721, 7225], 'D4 points within n steps');
+  // where the sheet outgrows the lattice
+  const need = L.cumulative(rings), first = (dim) => { const b = L.latticeBall(dim, 10); for (let n = 0; n <= 10; n++) if (need[n] > b[n]) return n; };
+  eq(first(3), 5, 'FCC: the sheet no longer fits at distance');
+  eq(first(4), 10, 'D4: the sheet no longer fits at distance');
+  eq(L.neighbours(3).length, 12, 'FCC neighbours'); eq(L.neighbours(4).length, 24, 'D4 neighbours');
+}
+
+section('the stars a lattice allows');
+{
+  const s3 = L.stars(3), census = {}; for (const r of s3) { const k = L.starShape(r); census[k] = (census[k] || 0) + 1; }
+  eq(s3.length, 120, 'rings of seven round an FCC point');
+  eq(census, { 2424266: 24, 2446644: 24, 2464666: 48, 2466664: 24 }, 'their four shapes');
+  const s4 = L.stars(4); eq(s4.length, 37728, 'rings of seven round a D4 point');
+  eq(new Set(s4.map(L.starShape)).size, 26, 'their shapes');
+  // No finite closed sheet on FCC: push a plane in from far away in a direction no lattice step is
+  // perpendicular to. The first vertex it meets has every neighbour on the far side. Only half
+  // of the twelve steps point that way, and seven are needed.
+  const rand = L.mulberry32(7); let worst3 = 0, min4 = 99;
+  for (let i = 0; i < 200; i++) {
+    const u3 = [rand() - 0.5, rand() - 0.5, rand() - 0.5], u4 = [...u3, rand() - 0.5];
+    worst3 = Math.max(worst3, L.neighbours(3).filter((d) => d[0] * u3[0] + d[1] * u3[1] + d[2] * u3[2] > 0).length);
+    min4 = Math.min(min4, L.neighbours(4).filter((d) => d.reduce((s, x, j) => s + x * u4[j], 0) > 0).length);
+  }
+  eq(worst3, 6, 'FCC steps on one side of a generic plane'); eq(min4, 12, 'D4 steps on one side of a generic hyperplane');
+  const u = [1, 0.31, 0.17, 0.05];
+  ok(s4.some((r) => r.every((d) => d.reduce((s, x, j) => s + x * u[j], 0) > 0)), 'in D4 a whole star does fit on one side, so the argument stops at three dimensions');
+  ok(!s3.some((r) => r.every((d) => d[0] + 0.31 * d[1] + 0.17 * d[2] > 0)), 'in FCC none does');
+}
+
+section('the lattice sheet that never rejoins: four layers in 3D, five in 4D');
+{
+  const s3 = L.layDisk(3, D.FCC_DISK_4, 4), a3 = s3.audit();
+  ok(clean(a3), '3D witness is a legal sheet');
+  eq([a3.triangles, a3.vertices, a3.finished], [315, 232, 85], '3D witness: triangles, points, finished');
+  eq(a3.vertices - a3.edges + a3.triangles, 1, '3D witness is a disk (Euler characteristic)');
+  eq(new Set(D.FCC_DISK_4.map(L.key)).size, 232, '3D witness never visits a point twice');
+  ok(D.FCC_DISK_4.every((p) => p.reduce((s, x) => s + x, 0) % 2 === 0), '3D witness is on the FCC lattice');
+  const s4 = L.layDisk(4, D.D4_DISK_5, 5), a4 = s4.audit();
+  ok(clean(a4), '4D witness is a legal sheet');
+  eq([a4.triangles, a4.vertices, a4.finished], [847, 617, 232], '4D witness: triangles, points, finished');
+  eq(a4.vertices - a4.edges + a4.triangles, 1, '4D witness is a disk');
+  eq(new Set(D.D4_DISK_5.map(L.key)).size, 617, '4D witness never visits a point twice');
+  ok(D.D4_DISK_5.every((p) => Math.abs(p[3]) <= 1), '4D witness stays in three layers of w');
+  ok(D.D4_DISK_5.some((p) => p[3] === 1) && D.D4_DISK_5.some((p) => p[3] === -1), '4D witness uses both sides');
+  ok(L.cumulative(L.ringSizes(5))[5] > L.latticeBall(3, 5)[5], 'the fifth layer needs 617 points and FCC has 561 in reach');
+}
+
+section('the lattice sheets that go on forever');
+{
+  for (const [name, card, census] of [['plain', D.CARD_PLAIN, { 2464666: 24 }], ['mixed', D.CARD_MIXED, { 2446644: 6, 2464666: 18 }]]) {
+    const st = new L.Stencil(3, D.CARD_PERIOD, card), a = st.torus.audit();
+    ok(st.complete(), `${name} card closes up`);
+    eq([a.triangles, a.vertices, a.edges], [56, 24, 84], `${name} card: triangles, vertices, edges`);
+    eq(a.vertices - a.edges + a.triangles, -4, `${name} card has genus 3 per period`);
+    const c = {}; for (const v of st.torus.verts.values()) { const k = st.torus.shape(v.p); c[k] = (c[k] || 0) + 1; }
+    eq(c, census, `${name} card: shapes of its vertices`);
+    // unroll a block and audit it from scratch
+    const s = new L.Sheet(3); let refused = 0;
+    for (const t of st.block(-6, 10)) { if (s.canLay(...t)) s.lay(...t); else refused++; }
+    const b = s.audit(); let inner = 0, innerDone = 0;
+    for (const v of s.verts.values()) if (v.p.every((x) => x >= -4 && x < 8)) { inner++; if (v.n === 7 && s.ringOf(v.p)) innerDone++; }
+    ok(refused === 0 && clean(b), `${name} card unrolls legally`);
+    ok(inner > 600 && inner === innerDone, `${name} card: all ${inner} inner vertices of the block have their seven`);
+  }
+}
+
+section('the surface of icosahedra and tunnels');
+{
+  const g0 = F.icosaOcta(0); eq(g0.T.length, 56, 'one repeating unit');
+  eq([g0.kind.filter((k) => k === 'I').length, g0.kind.filter((k) => k === 'O').length], [32, 24], 'icosahedron and tunnel triangles in it');
+  const g1 = F.icosaOcta(1), a1 = F.audit(g1);
+  eq([a1.triangles, a1.finished, a1.badLengths, a1.edgesOverfull, a1.wrongVertices, a1.cuts], [1512, 567, 0, 0, 0, 0], '27 units: triangles, finished, bad lengths, crowded edges, wrong vertices, cuts');
+  const g2 = F.icosaOcta(2), a2 = F.audit(g2);
+  eq([a2.triangles, a2.finished, a2.badLengths, a2.edgesOverfull, a2.wrongVertices, a2.cuts], [7000, 2775, 0, 0, 0, 0], '125 units');
+  ok(Math.abs(g1.period[0] - 3.8016394) < 1e-6, 'repeat distance');
+  // every vertex with its seven has four icosahedron triangles and three tunnel triangles
+  const at = g1.P.map(() => ({ I: 0, O: 0 })); g1.T.forEach((t, i) => t.forEach((v) => at[v][g1.kind[i]]++));
+  ok(at.filter((c) => c.I + c.O === 7).every((c) => c.I === 4 && c.O === 3), 'four and three at every finished vertex');
+  // the collision test itself
+  const A = [[0, 0, 0], [1, 0, 0], [0, 1, 0]];
+  ok(F.trianglesCollide(A, [[0.2, 0.2, -1], [0.2, 0.2, 1], [1, 1, 1]]), 'a pierced triangle is caught');
+  ok(!F.trianglesCollide(A, [[0.2, 0.2, 1], [0.2, 0.3, 1], [1, 1, 1]]), 'a distant one is not');
+  ok(!F.trianglesCollide(A, [[0, 0, 0], [1, 0, 0], [0, 0.5, 0.8]], 2), 'two triangles folded on a shared edge are fine');
+  ok(F.trianglesCollide(A, [[0, 0, 0], [1, 0, 0], [0.2, 0.9, 0]], 2), 'folded flat onto each other is a collision');
+  ok(F.trianglesCollide(A, [[0, 0, 0], [0.6, 0.6, -1], [0.6, 0.6, 1]], 1), 'a triangle through a neighbour at a shared corner is caught');
+  ok(!F.trianglesCollide(A, [[0, 0, 0], [-1, 0, 1], [0, -1, 1]], 1), 'touching at a corner only is fine');
+}
+
+section('fold rules: each one ends');
+{
+  const best = {}; let ended = 0, runs = 0, cuts = 0, gaps = 0;
+  for (const rule of ['zigzag', 'twos', 'cup']) {
+    best[rule] = [0, 0];
+    for (let deg = 10; deg <= 80; deg++) {
+      const g = F.grow({ theta: deg * Math.PI / 180, rule, maxTriangles: 3000 }); runs++;
+      if (g.end.why !== 'limit') ended++;
+      if (g.end.why === 'cut') cuts++; if (g.end.why === 'gap') gaps++;
+      if (g.T.length > best[rule][0]) best[rule] = [g.T.length, deg];
+      const a = F.audit(g); if (a.badLengths || a.edgesOverfull || a.wrongVertices || a.cuts) { ok(false, `${rule} at ${deg}° built something illegal: ${JSON.stringify(a)}`); }
+    }
+  }
+  eq(ended, runs, 'every rule at every whole angle from 10° to 80° stops');
+  eq(best, { zigzag: [82, 59], twos: [57, 41], cup: [47, 15] }, 'the longest run of each rule, and its angle');
+  eq([cuts, gaps], [213, 0], 'and every one of them stops because the next triangle would pass through another');
+  const d = F.grow({ theta: 62 * Math.PI / 180, rule: 'zigzag', dodge: true, maxTriangles: 3000 });
+  eq([d.T.length, d.end.why], [151, 'cut'], 'zigzag at 62° allowed to dodge');
+  let dodgeBest = 0, dodgeEnded = 0;
+  for (const rule of ['zigzag', 'twos', 'cup']) for (let deg = 10; deg <= 80; deg++) { const g2 = F.grow({ theta: deg * Math.PI / 180, rule, dodge: true, maxTriangles: 3000 }); if (g2.end.why !== 'limit') dodgeEnded++; dodgeBest = Math.max(dodgeBest, g2.T.length); }
+  eq([dodgeEnded, dodgeBest], [213, 151], 'with dodging every run still stops, and none gets past 151');
+  const g = F.grow({ theta: 59 * Math.PI / 180, rule: 'zigzag' });
+  ok(g.end.why === 'cut' && g.end.through >= 0 && g.ghost.length === 3, 'a cut names the triangle and what it runs into');
+}
+
+section('the mason');
+{
+  const hermit = [], explorer = [];
+  for (let seed = 1; seed <= 6; seed++) {
+    for (const [brain, out] of [['hermit', hermit], ['explorer', explorer]]) {
+      const s = new L.Sheet(3), m = new L.Mason(s, { brain, seed }); m.run(4000);
+      ok(!!m.dead && m.dead.why !== 'closed', `${brain} ${seed} stops`); ok(clean(s.audit()), `${brain} ${seed} built a legal sheet`);
+      if (brain === 'hermit') { const a = s.audit(); ok(a.vertices - a.edges + a.triangles === 1 && m.welds === 0, `hermit ${seed} kept a disk`); }
+      out.push(s.tris.size);
+    }
+  }
+  console.log('    hermit stopped at', hermit.join(', '), '· explorer at', explorer.join(', '));
+  ok(Math.max(...hermit) < 847, 'no hermit passes the lattice bound');
+  for (let seed = 1; seed <= 4; seed++) {
+    const card = L.think(3, [4, 4, 4], seed);
+    ok(card && card.complete(), `habit ${seed}: the card closes up`);
+    eq(card.triangles.length, 56, `habit ${seed}: card size`);
+    const s = new L.Sheet(3), m = new L.Mason(s, { brain: 'habit', seed, stencil: card }); m.run(3000);
+    const a = s.audit();
+    ok(!m.dead && a.triangles === 3000 && clean(a), `habit ${seed}: 3000 triangles laid and still going`);
+    ok(a.finished > 1000, `habit ${seed}: ${a.finished} vertices finished`);
+  }
+  // why it can never stop: every triangle it lays is on the card, and on a card that closes up
+  // every vertex's seven are all on the card, so there is always a next triangle to lay
+  const card = L.think(3, [4, 4, 4], 1), s = new L.Sheet(3), m = new L.Mason(s, { brain: 'habit', seed: 1, stencil: card }); m.run(1500);
+  ok([...s.tris.values()].every((t) => card.has(...t)), 'every triangle the habit mason laid is on its card');
+  let okAll = true; for (const v of s.verts.values()) if (v.n < 7 && s.completions(v.p, { allow: (a, b, c) => card.has(a, b, c), limit: 2 }).length !== 1) okAll = false;
+  ok(okAll, 'every unfinished vertex has exactly one way on, and the card supplies it');
+}
+
+section('four dimensions: the count of freedoms');
+{
+  eq(L.freedom(24, 3), -18, 'a closed sheet of 24 vertices in 3D');
+  eq(L.freedom(24, 4), 2, 'the same in 4D');
+  eq([L.freedom(100, 3, 6) + 6, L.freedom(100, 4, 8) + 10], [0, 0], 'the tipping point is six round a vertex in 3D and eight in 4D');
+}
+
+section('four dimensions: a knotted corner');
+{
+  const curve = (f) => Array.from({ length: 240 }, (_, i) => f(2 * Math.PI * i / 240));
+  const tre = curve((t) => [Math.sin(t) + 2 * Math.sin(2 * t), Math.cos(t) - 2 * Math.cos(2 * t), -Math.sin(3 * t)]);
+  const fig8 = curve((t) => [(2 + Math.cos(2 * t)) * Math.cos(3 * t), (2 + Math.cos(2 * t)) * Math.sin(3 * t), Math.sin(4 * t)]);
+  const ring = curve((t) => [Math.cos(t), Math.sin(t), 0.1 * Math.sin(3 * t)]);
+  for (const dir of [[0.1, 0.2, 1], [1, 0.3, 0.2], [0.4, -1, 0.3]]) {
+    eq(K.knotView(tre, dir).determinant, 3, 'the test knows a trefoil');
+    eq(K.knotView(fig8, dir).determinant, 5, 'the test knows a figure-eight');
+    eq(K.knotView(ring, dir).determinant, 1, 'the test knows a plain ring');
+  }
+  for (const [n, U, room] of [[7, D.KNOT_CORNER_7, 0.2], [6, D.KNOT_CORNER_6, 0.05]]) {
+    eq(U.length, n, `corner of ${n}: triangles`);
+    ok(K.cornerError(U) < 1e-12, `corner of ${n}: every triangle is unit equilateral`);
+    ok(K.clearance(U, 200) > room, `corner of ${n}: triangles that are not neighbours stay more than ${room} apart`);
+    const kn = K.cornerKnot(U, L.mulberry32(11), 24);
+    eq([kn.determinant, kn.fewestCrossings, kn.views], [3, 3, 24], `corner of ${n}: determinant 3 in every one of 24 views, and three crossings in the plainest`);
+    ok(U.every((u) => u[0] > 0), `corner of ${n}: the loop lies in half of the sphere`);
+  }
+  // five or fewer cannot knot (their loop is shorter than a great circle, so it sits in half the
+  // sphere and flattens to a polygon of at most five sticks); a spot check that the code agrees
+  const rand = L.mulberry32(3); let tried = 0, knotted = 0;
+  for (let i = 0; i < 1500; i++) { const U = K.randomCorner(rand, 5); if (!U) continue; tried++; const kn = K.cornerKnot(U, rand, 2); if (kn.determinant !== 1) knotted++; }
+  ok(tried > 1000 && knotted === 0, `${tried} random corners of five: none knotted`);
+  // and knotted corners of seven are not rare flukes
+  let seen = 0, hit = 0;
+  for (let i = 0; i < 6000; i++) { const U = K.randomCorner(rand, 7); if (!U) continue; seen++; const one = K.cornerKnot(U, rand, 1); if (one.determinant === 1) continue; if (K.cornerKnot(U, rand, 6).determinant === 3) hit++; }
+  ok(hit >= 2, `${hit} of ${seen} random corners of seven are knotted`);
+  console.log(`    random corners of seven: ${hit} of ${seen} knotted`);
+}
+
+console.log(`\n${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);

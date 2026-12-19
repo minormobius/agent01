@@ -3254,6 +3254,15 @@
    "parent": "os"
   },
   {
+   "id": "seven",
+   "name": "seven",
+   "url": "https://math.mino.mobi/seven/",
+   "cat": "data",
+   "commits": 1,
+   "age": "hot",
+   "parent": "geometry"
+  },
+  {
    "id": "chair44",
    "name": "chair44",
    "url": "https://math.mino.mobi/chair44/",
