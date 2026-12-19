@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Play your genes · four keys, one strand</title>
+<meta name="description" content="A stretch of real DNA falls down four lanes, one letter a beat, and you play it on four keys: A, C, G and T. Learn the short words worth knowing by letter (a start, the three stops, the ribosome's landing site, the arm of a transfer RNA) by playing them, then from memory.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/gaze.css">
+<style>
+h2.band { font: 600 20px/1.2 var(--display); margin: 8px 0 -10px; }
+#game { padding: 16px; display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 14px 26px; align-items: start; }
+@media (max-width: 860px) { #game { grid-template-columns: minmax(0, 1fr); } }
+.board { display: grid; gap: 8px; max-width: 420px; }
+#lanes { display: block; width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; touch-action: manipulation; }
+.side { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.side h2 { font: 600 24px/1.15 var(--display); margin: 0; }
+.side .from { margin: 0; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+#hud { font: 400 13px/1.5 var(--mono); color: var(--muted); margin: 0; min-height: 40px; }
+#hud b { color: var(--fg); font-weight: 500; } #hud .mk { color: var(--cream); }
+.row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.row .lab { font: 500 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+#result { margin: 0; padding: 10px 12px; border-left: 2px solid var(--accent); background: var(--bg); font-size: 13.5px; max-width: 60ch; }
+#result b { font-weight: 500; }
+dl.primer { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 0; max-width: 70ch; font-size: 13.5px; }
+dl.primer dt { font: 500 10.5px/1.9 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+dl.primer dd { margin: 0; }
+@media (max-width: 640px) { dl.primer { grid-template-columns: minmax(0, 1fr); gap: 2px; } dl.primer dd { margin-bottom: 8px; } }
+#memory { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 10px; }
+#memory h3 { font: 600 17px/1.2 var(--display); margin: 0; }
+#memory p { margin: 0; color: var(--muted); font-size: 13px; }
+.menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.menu button { display: grid; gap: 6px; padding: 12px; text-align: left; line-height: 1.3; }
+.menu button b { font: 600 16px/1.2 var(--display); color: var(--fg); }
+.menu button span { font: 400 12px/1.4 var(--mono); color: var(--muted); letter-spacing: .04em; overflow-wrap: anywhere; }
+.menu button[aria-pressed="true"] { border-color: var(--accent); }
+.how { margin: 0; color: var(--muted); font-size: 13px; max-width: 80ch; } .how b { color: var(--fg); font-weight: 500; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumbs"><a href="../">Genome gazing</a><span>/</span><span>Play</span></nav>
+  <header class="page">
+    <div class="eyebrow">Genome gazing · instrument 5</div>
+    <h1>Play your genes</h1>
+    <p class="lede">Real DNA falls down four lanes, one letter a beat. <b>Press each letter as it reaches the line</b> and you play the strand. The short words that recur in every genome become riffs your hands learn: play one along, then <b>from memory</b>. Keys <b>D F J K</b>, or the letters themselves, or tap.</p>
+  </header>
+
+  <section class="panel" id="game" aria-label="The game">
+    <div class="board">
+      <canvas id="lanes" height="380" aria-label="Letters falling down four lanes"></canvas>
+      <div id="padhost"></div>
+    </div>
+    <div class="side">
+      <div><h2 id="title">…</h2><p class="from" id="from"></p></div>
+      <div class="row">
+        <button type="button" class="primary" id="go">Start</button>
+        <button type="button" id="listen">Play it for me</button>
+        <span class="lab">Letters a minute</span><span class="seg" id="speed"></span>
+      </div>
+      <p id="hud" role="status"></p>
+      <p id="result" hidden></p>
+      <div id="about"></div>
+      <div id="memory" hidden>
+        <h3>Now from memory</h3>
+        <p id="cue"></p>
+        <div id="recall"></div>
+        <p id="memout" role="status"></p>
+        <div class="row"><button type="button" id="again">Try again</button><a id="tocards" href="../cards/#f-riffs" style="font-size:13px">Put these words in your reviews →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="band">Words worth knowing by letter</h2>
+  <p class="how">Seven short words that mean something wherever they turn up. Each plays four times over; then try it with the lanes empty.</p>
+  <div class="menu" id="riffs"></div>
+
+  <h2 class="band">Longer pieces</h2>
+  <p class="how">Real stretches from the <a href="../cards/">pattern cards</a>, a different one each time. <b>Ringed letters</b> belong to a word you know. Where a gene is being read, <b>a line marks every third letter</b>, so the beat falls in threes.</p>
+  <div class="menu" id="songs"></div>
+
+  <section class="notes">
+    <div><h2>What the notes are</h2><p>A, C and G sound as the notes <b>A, C and G</b>. T is not a note, so it takes the A an octave up. That puts partners in the double helix an octave apart (A with T) or a fifth apart (C with G), and it means the same word is always the same tune. It is a mnemonic. Nothing about it comes from biology.</p></div>
+    <div><h2>Why play it</h2><p>You will not find a new gene with four buttons. But recognising AGGAGG or GTTCGA in a wall of letters is a matter of having met them often, and hands and ears remember what eyes skim. A repeat comes round as a chorus. A gene has a beat of three.</p></div>
+    <div><h2>Where the letters come from</h2><p>The longer pieces are real sequence from NCBI's public reference genomes, stored with the page, and <a href="../loom/">the loom</a> can send any stretch here from its sound panel. Nothing is fetched while you play. Your best scores stay in this browser. <b>Not affiliated with Anthropic or NCBI.</b></p></div>
+  </section>
+</div>
+
+<script type="module">
+import { LETTER, rgb, CREAM } from '../loom/paint.js';
+import { LETTERS, KEYS, RIFFS, riff, chart, judge, pick, lapse, tally } from './keys.js';
+import { riffTrack, cardTrack, seqTrack, LIMIT } from './tracks.js';
+import { makeSynth } from './synth.js';
+import { recall, padOf } from './recall.js';
+import { PATTERNS } from '../cards/patterns.js';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const tint = l => rgb(LETTER[LETTERS.indexOf(l)]);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const K = { fg: css('--fg'), muted: css('--muted'), line: css('--line'), bg: css('--bg'), green: css('--green'), mono: css('--mono'), cream: rgb(CREAM) };
+const synth = makeSynth();
+
+const KEY = 'gaze.play.v0';
+let mem = {}; try { mem = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* nothing kept */ }
+mem.best ??= {}; if (![60, 90, 120, 160].includes(mem.perMin)) mem.perMin = 90;
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch { /* private mode */ } };
+
+// ---------- the board ----------
+const cv = $('lanes'), H = 380, HIT = H - 40, PPB = 42; // pixels a beat
+let W = 0, ctx = null;
+function fit() { const dpr = window.devicePixelRatio || 1; W = cv.clientWidth; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.height = H + 'px'; ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+const flash = { A: null, C: null, G: null, T: null }; // { at: performance.now(), good }
+let T = null;   // the track
+let C = null;   // its chart at the current speed
+let run = null; // { t0, auto, strays, streak, raf } while playing
+const inMark = at => T.marks.find(m => at >= m.a && at < m.b);
+
+function box(x, y, s, r) { ctx.beginPath(); ctx.roundRect(x - s / 2, y - s / 2, s, s, r); }
+function draw(now) {
+  const lw = W / 4, size = Math.min(34, lw - 16), pps = PPB / C.beat, yOf = t => HIT - (t - now) * pps;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = K.line; for (let i = 1; i < 4; i++) ctx.fillRect(Math.round(i * lw), 0, 1, H);
+  // a line before every third letter of a reading frame
+  if (T.bars !== null) {
+    ctx.fillStyle = K.muted; ctx.globalAlpha = .55;
+    const first = Math.max(T.bars, T.bars + 3 * Math.floor(((now - 2) / C.beat - T.bars) / 3) - 3);
+    for (let j = first; j <= T.text.length; j += 3) { const y = yOf(2 + (j - 0.5) * C.beat); if (y < -4) break; if (y <= H) ctx.fillRect(6, Math.round(y), W - 12, 1); }
+    ctx.globalAlpha = 1;
+  }
+  // the line, and a target for each letter
+  ctx.fillStyle = K.muted; ctx.fillRect(0, HIT + size / 2 + 5, W, 1);
+  const tnow = performance.now();
+  [...LETTERS].forEach((l, i) => {
+    const x = (i + .5) * lw, f = flash[l], on = f && tnow - f.at < 130;
+    box(x, HIT, size + 6, 6);
+    if (on) { ctx.fillStyle = f.good ? K.green : K.muted; ctx.globalAlpha = .35; ctx.fill(); ctx.globalAlpha = 1; }
+    ctx.strokeStyle = on ? K.fg : K.muted; ctx.lineWidth = 1; ctx.stroke();
+  });
+  ctx.font = `600 16px ${K.mono}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (const n of C.notes) {
+    const y = yOf(n.t); if (y < -size) break; if (y > H + size) continue;
+    if (n.hit === 'exact' || n.hit === 'near') continue;
+    const x = (LETTERS.indexOf(n.l) + .5) * lw, c = LETTER[LETTERS.indexOf(n.l)], lost = n.hit === 'missed';
+    ctx.globalAlpha = lost ? .3 : 1;
+    box(x, y, size, 5); ctx.fillStyle = rgb(c); ctx.fill();
+    if (inMark(n.at)) { box(x, y, size + 5, 7); ctx.strokeStyle = K.cream; ctx.lineWidth = 2; ctx.stroke(); }
+    ctx.fillStyle = (c[0] * .299 + c[1] * .587 + c[2] * .114) > 140 ? '#0b1220' : '#ffffff'; ctx.fillText(n.l, x, y + 1);
+    ctx.globalAlpha = 1;
+  }
+  // the targets' letters, under the line
+  ctx.fillStyle = K.muted; ctx.font = `500 11px ${K.mono}`; [...LETTERS].forEach((l, i) => ctx.fillText(l, (i + .5) * lw, H - 9));
+}
+function hud(now) {
+  const s = tally(C), near = C.notes.find(n => n.t >= now - C.beat / 2), m = near && inMark(near.at);
+  const coming = !m && near ? T.marks.find(k => k.a > near.at && (k.a - near.at) <= 8) : null;
+  $('hud').innerHTML = (run ? `<b>${s.played}</b> of ${s.total} played${run.auto ? '' : ` · run of <b>${run.streak}</b>`}` : `${C.notes.length} letters · ${C.end - 2 < 90 ? Math.round(C.end - 2) + ' seconds' : ((C.end - 2) / 60).toFixed(1) + ' minutes'} at this pace`)
+    + (m ? `<br><span class="mk">now: ${esc(m.label)}</span>` : coming ? `<br>coming: ${esc(coming.label)}` : '<br>&nbsp;');
+}
+
+// ---------- playing ----------
+function frame() {
+  const now = synth.now() - run.t0;
+  if (run.auto) for (const n of C.notes) { if (n.t - now > 0.25) break; if (!n.sched) { n.sched = true; synth.tone(n.l, run.t0 + n.t); } if (n.hit === null && n.t <= now) { n.hit = 'exact'; flash[n.l] = { at: performance.now(), good: true }; } }
+  else if (lapse(C, now)) run.streak = 0;
+  draw(now); hud(now);
+  if (now > C.end + 0.5) return finish();
+  run.raf = requestAnimationFrame(frame);
+}
+function start(auto) {
+  stop(); C = chart(T.text, mem.perMin, 2);
+  run = { t0: synth.now(), auto, strays: 0, streak: 0, raf: 0 };
+  $('result').hidden = true; $('go').textContent = 'Stop'; $('listen').disabled = true;
+  run.raf = requestAnimationFrame(frame);
+}
+function stop() {
+  if (run) cancelAnimationFrame(run.raf);
+  run = null; $('go').textContent = 'Start'; $('listen').disabled = false;
+}
+function finish() {
+  const s = tally(C), auto = run.auto, strays = run.strays; stop();
+  C = chart(T.text, mem.perMin, 2); draw(0); hud(0);
+  if (auto) return;
+  const pct = Math.round(s.share * 100), was = mem.best[T.id];
+  if (T.id !== 'seq' && (was === undefined || pct > was)) { mem.best[T.id] = pct; keep(); }
+  $('result').hidden = false;
+  $('result').innerHTML = `You played <b>${s.played} of ${s.total}</b> letters (${pct}%), ${s.exact} of them dead on. Longest run: <b>${s.best}</b>.${strays ? ` ${strays} stray press${strays === 1 ? '' : 'es'}.` : ''}${was !== undefined && T.id !== 'seq' ? ` Your best here was ${was}%.` : ''}${pct < 60 ? ' Try a slower pace.' : pct === 100 && mem.perMin < 160 ? ' Try it faster.' : ''}`;
+  paintMenu();
+}
+function press(letter) {
+  const good = (() => {
+    if (!run) { synth.tone(letter); return true; } // not playing: the keys are just an instrument
+    if (run.auto) return false;
+    const now = synth.now() - run.t0, i = pick(C, letter, now);
+    if (i < 0) { synth.tone(letter, undefined, 0.45); run.strays++; run.streak = 0; return false; }
+    C.notes[i].hit = judge(now - C.notes[i].t, C.window) || 'near'; run.streak++; synth.tone(letter); return true;
+  })();
+  flash[letter] = { at: performance.now(), good };
+  if (!run) { draw(0); setTimeout(() => { if (!run) draw(0); }, 150); }
+}
+
+// ---------- choosing what to play ----------
+const pad = padOf(press, tint); $('padhost').append(pad);
+let rec = null;
+function setTrack(t) {
+  stop(); rec?.destroy(); rec = null; T = t; C = chart(T.text, mem.perMin, 2);
+  $('title').textContent = T.title; $('from').innerHTML = T.from;
+  $('result').hidden = true; $('memout').textContent = '';
+  const r = T.riff ? riff(T.riff) : null;
+  $('about').innerHTML = r ? `<dl class="primer"><dt>What</dt><dd>${r.what}</dd><dt>Why</dt><dd>${r.why}</dd><dt>Why it matters</dt><dd>${r.matters}</dd></dl>` : T.link ? `<p class="how">${T.link}</p>` : '';
+  $('memory').hidden = !r;
+  if (r) { $('cue').textContent = r.cue; armRecall(r); }
+  fit(); draw(0); hud(0); paintMenu();
+}
+function armRecall(r) {
+  rec?.destroy(); $('memout').textContent = '';
+  rec = recall($('recall'), r, synth, res => { $('memout').innerHTML = res.pass ? `<b style="color:var(--green)">All ${res.total} right.</b>` : `${res.right} of ${res.total} right. The orange slots show what belonged there.`; }, tint);
+}
+$('again').onclick = () => { const r = riff(T.riff); if (r) armRecall(r); };
+
+let deck = null;
+const getDeck = async () => (deck ??= await (await fetch('../cards/deck.json')).json());
+const SONGS = [
+  { p: 'trna', name: 'A transfer RNA', say: 'About ninety letters. The T arm is ringed.' },
+  { p: 'gene-start', name: 'The start of a gene', say: 'The landing site, the start, then a beat of three.' },
+  { p: 'gene-inside', name: 'Inside a gene', say: 'Ninety letters in threes, and no stop.' },
+  { p: 'stripes', name: 'A CRISPR array', say: 'The repeat is the chorus; the spacers are the verses.' },
+];
+async function fromHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get('riff') && riff(h.get('riff'))) return setTrack(riffTrack(riff(h.get('riff'))));
+  if (h.get('card')) {
+    const c = (await getDeck()).cards.find(x => x.id === h.get('card')), song = c && SONGS.find(s => s.p === c.p);
+    const t = c && cardTrack(c, song ? song.name : PATTERNS[c.p].name);
+    if (t) { t.link = `This is one of the examples of <a href="../cards/#p-${c.p}">${esc(PATTERNS[c.p].name)}</a> in the pattern cards${c.seq.length > t.text.length ? `, cut to ${t.text.length} letters` : ''}.`; return setTrack(t); }
+  }
+  if (h.get('seq')) { const t = seqTrack(h.get('seq'), h.get('name')); if (t) { t.link = `Sent from <a href="../loom/">the loom</a>${h.get('seq').length > LIMIT ? `, cut to ${LIMIT} letters` : ''}.`; return setTrack(t); } }
+  setTrack(riffTrack(RIFFS[0]));
+}
+function paintMenu() {
+  const rh = $('riffs'), sh = $('songs'); rh.replaceChildren(); sh.replaceChildren();
+  for (const r of RIFFS) {
+    const b = document.createElement('button'), best = mem.best['riff:' + r.id]; b.type = 'button'; b.setAttribute('aria-pressed', T && T.riff === r.id);
+    b.innerHTML = `<b>${esc(r.name)}</b><span>${r.play ? `${r.play} or ${r.play.slice(0, 4)}A${r.play.slice(5)}` : r.seq}${best !== undefined ? ` · best ${best}%` : ''}</span>`;
+    b.onclick = () => { location.hash = 'riff=' + r.id; $('game').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    rh.append(b);
+  }
+  for (const s of SONGS) {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', !!(T && T.id.startsWith('card:' + s.p + '-')));
+    b.innerHTML = `<b>${s.name}</b><span>${s.say}</span>`;
+    b.onclick = async () => { const pool = (await getDeck()).cards.filter(c => c.p === s.p && 'card:' + c.id !== T.id), c = pool[Math.floor(Math.random() * pool.length)]; location.hash = 'card=' + c.id; $('game').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    sh.append(b);
+  }
+}
+
+// ---------- controls ----------
+for (const n of [60, 90, 120, 160]) {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', n === mem.perMin);
+  b.onclick = () => { mem.perMin = n; keep(); [...$('speed').children].forEach(x => x.setAttribute('aria-pressed', x === b)); stop(); C = chart(T.text, n, 2); draw(0); hud(0); };
+  $('speed').append(b);
+}
+$('go').onclick = () => (run ? (stop(), C = chart(T.text, mem.perMin, 2), draw(0), hud(0)) : start(false));
+$('listen').onclick = () => start(true);
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  const l = KEYS[e.key.toLowerCase()];
+  if (l) { e.preventDefault(); press(l); const b = pad.querySelector(`[data-l="${l}"]`); b.classList.add('down'); setTimeout(() => b.classList.remove('down'), 110); }
+});
+addEventListener('resize', () => { if (T) { fit(); if (!run) draw(0); } });
+addEventListener('hashchange', fromHash);
+await fromHash();
+window.game = { get T() { return T; }, get C() { return C; }, get run() { return run; }, start, stop, press, synth };
+</script>
+</body>
+</html>

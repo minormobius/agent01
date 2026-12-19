@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Genome gazing · learn to read raw DNA, then go looking</title>
-<meta name="description" content="An introduction to genome gazing in eight steps, and four instruments for doing it: a window onto 64,000 letters of raw DNA from public archives, practice problems with the answers hidden, a loom that redraws the same letters as other pictures, and flashcards for the patterns worth knowing by sight.">
+<meta name="description" content="An introduction to genome gazing in eight steps, and five instruments for doing it: a window onto 64,000 letters of raw DNA from public archives, practice problems with the answers hidden, a loom that redraws the same letters as other pictures, flashcards for the patterns worth knowing by sight, and a four-key game that plays a strand as a tune.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
@@ -56,7 +56,7 @@ pre.wall .dim { color: var(--muted); } pre.wall .hit { color: var(--stop); font-
 #verdict { margin: 12px 0 0; font-size: 13.5px; color: var(--muted); max-width: 62ch; } #verdict b { color: var(--fg); font-weight: 500; }
 ol.loop { margin: 0; padding: 0 0 0 20px; display: grid; gap: 12px; color: var(--muted); max-width: 62ch; }
 ol.loop b { color: var(--fg); font-weight: 500; }
-.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
 @media (max-width: 900px) { .cards { grid-template-columns: minmax(0, 1fr); } }
 .card { padding: 16px; display: grid; gap: 8px; align-content: start; text-decoration: none; color: inherit; }
 a.card:hover { border-color: var(--muted); }
@@ -198,7 +198,7 @@ h2.band { font: 600 17px/1.2 var(--display); margin: 0 0 -8px; }
           <li><b>Hand the same window to a model.</b> One button copies it in the form the paper describes: the letters, the open reading frames, no name. Compare what each of you saw.</li>
           <li><b>Check it against what is known.</b> Untick blind, read the annotation, search the sequence. Anthropic's own protein-search connector, mgdb, works on any Claude plan.</li>
         </ol>
-        <div class="choices"><a class="card panel" style="padding:10px 12px" href="window/"><span class="go">Open the window →</span></a><a class="card panel" style="padding:10px 12px" href="drill/"><span class="go">Do the drills →</span></a><a class="card panel" style="padding:10px 12px" href="loom/"><span class="go">Try the loom →</span></a><a class="card panel" style="padding:10px 12px" href="cards/"><span class="go">Learn the patterns →</span></a></div>
+        <div class="choices"><a class="card panel" style="padding:10px 12px" href="window/"><span class="go">Open the window →</span></a><a class="card panel" style="padding:10px 12px" href="drill/"><span class="go">Do the drills →</span></a><a class="card panel" style="padding:10px 12px" href="loom/"><span class="go">Try the loom →</span></a><a class="card panel" style="padding:10px 12px" href="cards/"><span class="go">Learn the patterns →</span></a><a class="card panel" style="padding:10px 12px" href="play/"><span class="go">Play a strand →</span></a></div>
       </div>
     </article>
 
@@ -215,12 +215,13 @@ h2.band { font: 600 17px/1.2 var(--display); margin: 0 0 -8px; }
     <a class="card panel" href="drill/"><div class="eyebrow">Instrument 2</div><h3>The drills</h3><p>320 stretches of 240 letters from nine reference genomes with the answer hidden: gene, tRNA, ribosomal RNA, CRISPR array, other RNA or nothing. Then which reading frame. Each answer comes with what gives it away.</p><span class="go">Do the drills →</span></a>
     <a class="card panel" href="loom/"><div class="eyebrow">Instrument 3</div><h3>The loom</h3><p>The same letters as other pictures. Choose how many letters make a packet, where the first one starts, what a packet becomes (a colour, a syllable, a note) and where it lands (rows, a Hilbert curve, a chaos game). Mostly noise. Not always.</p><span class="go">Try the loom →</span></a>
     <a class="card panel" href="cards/"><div class="eyebrow">Instrument 4</div><h3>The pattern cards</h3><p>Twenty patterns worth knowing by sight, in six kinds of picture: what you see, why the sequence does it, why it matters. Then flashcards that bring each pattern back with a new real example, spaced the way Anki spaces them. Cards you make in the loom join in.</p><span class="go">Learn the patterns →</span></a>
+    <a class="card panel" href="play/"><div class="eyebrow">Instrument 5</div><h3>Play your genes</h3><p>Real DNA falls down four lanes, one letter a beat, and you play it on four keys. A repeat comes round as a chorus; a gene has a beat of three. Seven short words worth knowing by letter become riffs: play each along, then from memory.</p><span class="go">Play →</span></a>
   </section>
 
   <section class="notes">
     <div><h2>What is public and what is not</h2><p>Anthropic released the 270 conjectures, a protein-structure aligner (VIA-align) and the mgdb protein-search connector. <b>Not released:</b> the list of windows read, the prompts, the millions of leads and the benchmark sets. So nobody outside can rerun the campaign; anyone can read the same archives.</p></div>
     <div><h2>Where the letters come from</h2><p>Sequence and annotation come from <b>NCBI Nucleotide</b>, fetched by your browser when you ask for a window. The introduction and the drills use short stretches of public reference genomes stored with the page, so they need no network. Your marks and tallies stay in your browser.</p></div>
-    <div><h2>What this is</h2><p>Four instruments and an introduction, built in a few days after the release. <b>Not affiliated with Anthropic or NCBI.</b> It teaches the ordinary, because you cannot see the odd without it. It does not check your marks for you, and a mark nobody has checked is only a place to look.</p></div>
+    <div><h2>What this is</h2><p>Five instruments and an introduction, built in a few days after the release. <b>Not affiliated with Anthropic or NCBI.</b> It teaches the ordinary, because you cannot see the odd without it. It does not check your marks for you, and a mark nobody has checked is only a place to look.</p></div>
   </section>
 </div>
 

@@ -53,3 +53,17 @@ button.primary { background: var(--fg); color: var(--bg); border-color: var(--fg
 .notes p b { color: var(--fg); font-weight: 500; }
 
 .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* four keys: the playing pad and the from-memory slots (play/, cards/) */
+.pad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 420px; }
+.pad button { display: grid; gap: 5px; justify-items: center; padding: 13px 0 9px; border-bottom: 3px solid var(--l, var(--line)); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.pad button b { font: 600 22px/1 var(--mono); }
+.pad button kbd { font: 500 10.5px/1 var(--mono); color: var(--muted); }
+.pad button.down { background: var(--line); border-color: var(--fg); }
+.pad.off { opacity: .45; pointer-events: none; }
+.slots { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.slots .slot { width: 36px; height: 44px; border: 1px solid var(--line); border-radius: 4px; display: grid; place-items: center; align-content: center; gap: 3px; font: 600 17px/1 var(--mono); background: var(--bg); }
+.slots .slot.ok { border-color: var(--green); color: var(--green); }
+.slots .slot.no { border-color: var(--orange); color: var(--orange); font-size: 13px; }
+.slots .slot small { font: 400 10px/1 var(--mono); color: var(--muted); text-decoration: line-through; }
+.slots .gap { width: 12px; }

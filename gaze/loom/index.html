@@ -120,6 +120,7 @@ input[type=text], input[type=number], select { font: 400 13px/1.2 var(--mono); c
         <button type="button" class="primary" id="playbtn">Play</button>
         <label>Packets a second<input type="range" id="tempo" min="2" max="24" value="8"><span class="num" id="tempoval">8</span></label>
       </div>
+      <p class="how" style="margin:10px 0 0"><a id="toplay" href="../play/">Play it yourself</a>: the 300 letters from the ringed packet on, falling down four lanes, one key a letter.</p>
       <p class="readout" id="playout"></p>
     </div>
   </section>
@@ -400,6 +401,14 @@ $('cardform').onsubmit = e => {
   $('cardmsg').innerHTML = ok ? `Saved${card.seq || card.counts ? '' : ' without its picture (over 20,000 letters, or the browser is out of room)'}. You have ${list.length + 1} card${list.length ? 's' : ''} of your own. <a href="../cards/#mine">See them in the pattern cards</a>` : 'This browser would not store the card.';
   if (ok) { $('cardform').hidden = true; $('cardtitle').value = ''; $('cardnote').value = ''; }
 };
+
+// Hand the letters from the ringed packet on to the playing game. The link is filled in at
+// the click, because the ring moves without a redraw.
+$('toplay').addEventListener('click', () => {
+  if (!D) return;
+  const off = S.phase + S.cursor * S.k, pos = S.rc ? S.start + S.raw.length - 1 - off : S.start + off;
+  $('toplay').href = `../play/#seq=${D.seq.slice(off, off + 300)}&name=${encodeURIComponent(`${S.acc}:${fmt(pos)}${S.rc ? ', opposite strand' : ''}`)}`;
+});
 
 const h = new URLSearchParams(location.hash.slice(1));
 if (h.get('acc')) {

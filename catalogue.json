@@ -4524,6 +4524,24 @@
       ]
     },
     {
+      "n": "gaze play",
+      "u": "https://gaze.mino.mobi/play/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-12-19",
+      "b": "2026-12-19",
+      "p": "gaze",
+      "surface": "gaze",
+      "d": "Play your genes: real DNA falls down four lanes, one letter a beat, and you play it on four keys. A repeat comes round as a chorus, a gene has a beat of three, and seven short words worth knowing by letter (a start, the three stops, the ribosome's landing site, the arm of a transfer RNA) are learned by playing them, then from memory.",
+      "tags": [
+        "game",
+        "audio",
+        "genomics",
+        "learning"
+      ]
+    },
+    {
       "n": "core",
       "u": "https://ns.mino.mobi/core/",
       "c": "data",
