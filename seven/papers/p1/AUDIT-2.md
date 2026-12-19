@@ -1,0 +1,72 @@
+# Seven around: audit sheet, second pass (four dimensions)
+
+For an independent auditor with their own code. Asked 2026-12-19 by card `c-a0b3edfda7318` on the `four-d` board. Conventions
+are those of the first sheet ([`AUDIT.md`](AUDIT.md)). Everything here is in
+[`NOTE-four.md`](NOTE-four.md) and is **unaudited**; it was written in one day. Items are ordered by how much
+the paper would lean on them. Please report numbers, not only pass or fail, and anything in a statement that
+was ambiguous.
+
+## B1. Almost unit, for ever, in R^4 (the claim that matters most)
+
+**Statement and proof:** `NOTE-four.md`, Proposition D. For every δ > 0 the never-rejoining complex has a
+one-to-one realisation in R^4 by flat triangles with every edge between 1 and 1 + δ.
+
+**To judge:** (i) the three steps of the proof, in particular "different triangles", where the surface S not
+crossing itself is used; (ii) the last step. It needs a homomorphism from the loops of the closed genus-3
+surface to SL(2,R), near the trivial one, that sends no non-trivial loop of the *infinite* surface S (the
+kernel of the map to the lattice) to ±1. The note cites DeBlois and Kent (Duke 2006,
+[arXiv:math/0411270](https://arxiv.org/abs/math/0411270)) and only its abstract was read. Does their theorem
+give this in the real case, near the trivial representation? If not, is there another way to get it?
+(iii) whether the statement is new or a known consequence of something (see B6).
+
+**To reproduce** (`seven/lab/leaf4.py`, numpy and scipy; or your own code from the construction):
+
+| layers | triangles | edge lengths (ε = 0.1) | copies out of order | smallest height gap |
+|---|---|---|---|---|
+| 5 | 847 | 1 to 1.00133 | 0 | 2.2·10⁻⁵ |
+| 9 | 40,432 | 1 to 1.00133 | 0 | 1.0·10⁻⁶, and no crossing pair against pair |
+| 11 | 277,207 | 1 to 1.00133 | 0 | 3.4·10⁻¹⁰ |
+
+The matrices are random (seed 0), so your gaps will differ; zero out of order and no crossing are what should
+repeat. Also in the note: plain Newton steps to exactly unit edges leave 0, 4 and 31 crossings at 5, 6 and 7
+layers. A second count of those would be welcome.
+
+## B2. No regular sheet in R^3 or R^4
+
+**Statement and proof:** Proposition C. **To judge:** Step 2 (the classes of homomorphisms to SO(3)), Step 3
+(that the list of linear parts in SO(4) is complete, and that a pair with one side trivial does not lift),
+Step 4 (the two dimension counts; `probe/rep.py` prints them: cocycles 3 and coboundaries 3 on R^3, 4 and 4 for
+the irreducible action on R^4), Step 5 (the star heptagon).
+
+## B3. A periodic sheet is not proper
+
+**Statement and proof:** Proposition B. **To judge:** the use of Bieberbach's theorem for a group that is not
+assumed discrete or finitely generated in advance, and that finitely many orbits of triangles gives finite
+index in the (2,3,7) group. Note what it does not claim: no crossing is produced.
+
+## B4. Finitely many edge directions
+
+**Statement and proof:** Proposition A. **To check:** the count C(n+k, k) ≥ 7·F(2n+1) − 6 first fails at
+n = 17 for k = 12, n = 40 for k = 24, n = 229 for k = 120, and the constant 2·log₂φ − 1 = 0.388.
+
+## B5. Three sheets in R^4 (unit triangles, finite)
+
+In `seven/lab/sheets/`, as `{P: positions in R^4, T: triangles}`. Our own all-pairs check
+(`seven/lab/verify4.py`) gives:
+
+| file | layers | triangles | pairs sharing no corner that could meet | meeting | closest approach |
+|---|---|---|---|---|---|
+| `four_unzipped_6.json` | 6 | 2,240 | 81,973 | 0 | 0.80898 |
+| `four_lifted_7.json` | 7 | 5,887 | 333,083 | 0 | 0.70686 |
+| `four_held35_7.json` | 7 | 5,887 | 641,427 | 0 | 0.35005 |
+
+**To check:** unit edges, seven at every finished corner, the abstract sheet, no improper meeting (triangles
+that share a corner or an edge included), and the closest approach. In R^4 two triangles can cross at a single
+point with no edge of either touching the other.
+
+## B6. Prior art
+
+Is Proposition D, or any embedding of the {3,7} tiling in R^4 with nearly equal edges, in print? Is the
+non-existence of a regular {3,7} in R^4 (Proposition C) a known case of the classification of regular
+polyhedra in R^4, or outside it because the group cannot be discrete? Anything on unit-triangle {3,7} in R^4
+at all.
