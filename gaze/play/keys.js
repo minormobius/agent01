@@ -6,9 +6,12 @@
 // C with G a fifth. A mnemonic, not biology.
 export const LETTERS = 'ACGT';
 export const FREQ = { A: 220, C: 261.63, G: 392, T: 440 };
-// Home-row keys in lane order, and the letters themselves.
-export const KEYS = { d: 'A', f: 'C', j: 'G', k: 'T', a: 'A', c: 'C', g: 'G', t: 'T' };
-export const HOME = { A: 'D', C: 'F', G: 'J', T: 'K' };
+export const MIDI = { A: 57, C: 60, G: 67, T: 69 }; // the same four pitches, for the baked piano and guitar
+export const NOTE_SECONDS = 1.6, NOTE_RATE = 22050; // how piano.wav and guitar.wav are cut (build-notes.mjs)
+// Q W O P in lane order: two fingers of each hand, far apart, so the hands cannot help each
+// other. D F J K and the letters themselves work too.
+export const KEYS = { q: 'A', w: 'C', o: 'G', p: 'T', d: 'A', f: 'C', j: 'G', k: 'T', a: 'A', c: 'C', g: 'G', t: 'T' };
+export const HOME = { A: 'Q', C: 'W', G: 'O', T: 'P' };
 
 // A word may leave a letter open: R is A or G.
 const OPEN = { A: 'A', C: 'C', G: 'G', T: 'T', R: 'AG', Y: 'CT', N: 'ACGT' };
@@ -46,6 +49,14 @@ export const RIFFS = [
     what: 'TATAAT, about ten letters before copying begins and 16 to 18 after the first box.',
     why: 'A and T hold each other more weakly than G and C, and this box is where the two strands are pulled apart.',
     matters: 'Also the textbook spelling from <i>E. coli</i>. The distance between the two boxes matters as much as their letters.' },
+  { id: 'anti', name: 'The ribosome\'s tail', seq: 'CCTCC', cue: 'Five letters. Near the very end of the ribosome\'s small RNA. It pairs with the landing site.',
+    what: 'CCTCC, within the last sixteen letters of the ribosome\'s small RNA.',
+    why: 'Read it backwards with the partners swapped and it says GGAGG. This is the strand the landing site pairs with: the other half of that handshake.',
+    matters: 'It is why AGGAGG means "begin here" at all, and it has stayed put in bacteria and archaea alike. Of the eleven such genes stored with this page, ten end this way; the eleventh is annotated as ending CACCTCAT.' },
+  { id: 'mark16', name: 'A ribosomal landmark', seq: 'AAGTCGTAACAAGG', cue: 'Fourteen letters. About fifty before the end of the ribosome\'s small RNA.',
+    what: 'AAGTCGTAACAAGG, 48 to 59 letters before the end of the ribosome\'s small RNA.',
+    why: 'The ribosome\'s RNA does the ribosome\'s work, so its letters are among the slowest to change anywhere. This run is letter for letter the same in all eleven genes stored with this page, from ten genomes, three of them archaea.',
+    matters: 'Meet it in bare sequence and you are in a ribosomal RNA gene, near its end, reading the strand the RNA is made from. Runs like this are what a census of microbes hooks onto.' },
 ];
 export const riff = id => RIFFS.find(r => r.id === id);
 export const played = r => r.play || r.seq;
@@ -77,3 +88,9 @@ export function tally(c) {
   for (const n of c.notes) { if (n.hit === 'exact' || n.hit === 'near') { played++; if (n.hit === 'exact') exact++; run++; if (run > best) best = run; } else run = 0; }
   return { total: c.notes.length, played, exact, best, share: c.notes.length ? played / c.notes.length : 0 };
 }
+
+// Footing, for a run that ends when you fall. It starts at 1, a clean letter restores a
+// little, a letter let go by or a stray press costs a lot, and at 0 you are down. Five
+// letters missed in a row fells anyone; one miss in five can be carried indefinitely.
+export const FOOT = { exact: 0.06, near: 0.03, missed: -0.2, stray: -0.1, rest: 0.3 };
+export const footing = (foot, what) => Math.max(0, Math.min(1, Math.round((foot + (FOOT[what] ?? 0)) * 1e6) / 1e6));

@@ -9,3 +9,5 @@ package-lock.json
 build-items.mjs
 build-tour.mjs
 build-deck.mjs
+build-notes.mjs
+build-setlist.mjs

@@ -113,7 +113,7 @@ details.fam > summary .chip.on { color: var(--green); border-color: var(--green)
   <header class="page">
     <div class="eyebrow">Genome gazing · instrument 4</div>
     <h1>Patterns worth knowing by sight</h1>
-    <p class="lede">Gazing is recognition, and recognition is trained by repetition. Below are <b>twenty patterns</b> in six kinds of picture, each explained in the field guide and each shown on real sequence, and <b>seven short words</b> to know by letter. Add a picture's patterns to your reviews and the cards bring each one back <b>with a new example every time</b>, a little later after each right answer and straight away after a wrong one. A few minutes a day.</p>
+    <p class="lede">Gazing is recognition, and recognition is trained by repetition. Below are <b>twenty patterns</b> in six kinds of picture, each explained in the field guide and each shown on real sequence, and <b>nine short words</b> to know by letter. Add a picture's patterns to your reviews and the cards bring each one back <b>with a new example every time</b>, a little later after each right answer and straight away after a wrong one. A few minutes a day.</p>
   </header>
 
   <section class="panel today" aria-label="Today">
@@ -156,7 +156,7 @@ const STD = ['TAA', 'TAG', 'TGA'];
 const FAM = Object.fromEntries(FAMILIES.map(f => [f.id, f]));
 const patternsOf = fam => Object.keys(PATTERNS).filter(p => PATTERNS[p].family === fam);
 // The seventh section is not a picture: short words played from memory on four keys (../play/).
-const WORDS = { id: 'riffs', name: 'Seven words, by letter' };
+const WORDS = { id: 'riffs', name: 'Nine words, by letter' };
 const idsOf = fam => (fam === 'riffs' ? RIFFS.map(r => 'riff:' + r.id) : patternsOf(fam));
 const famOf = id => (id.startsWith('riff:') ? 'riffs' : PATTERNS[id]?.family);
 const TOTAL = Object.keys(PATTERNS).length + RIFFS.length;
@@ -393,7 +393,7 @@ const wordPrimer = r => el('dl', 'primer', `<dt>What</dt><dd>${r.what}</dd><dt>W
 function hear(r) { const t0 = synth.now() + 0.05; [...played(r)].forEach((ch, i) => { if (ch !== ' ') synth.tone(ch, t0 + i * 0.3); }); }
 function frontRiff(r) {
   const host = el('div');
-  stage.replaceChildren(head('By letter'), el('h2', '', `Play it from memory: ${esc(r.name)}`), el('p', 'how', `${esc(r.cue)} Keys <b>D F J K</b>, the letters themselves, or tap.`), host);
+  stage.replaceChildren(head('By letter'), el('h2', '', `Play it from memory: ${esc(r.name)}`), el('p', 'how', `${esc(r.cue)} Keys <b>Q W O P</b>, the letters themselves, or tap.`), host);
   ses.rec = recall(host, r, synth, res => {
     ses.shown = true; ses.right = res.pass;
     const back = el('div', 'back');
