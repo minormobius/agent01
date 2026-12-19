@@ -1263,6 +1263,19 @@ for games, and this is a modelling programme with publications to come. The game
   last two, the decomposition of rule (4)'s moves (G 10⁻¹⁷ s 1.7 2.0, s 1.6 1.25, s 1.65 1.25 M_Ch on the old burn, tag
   he3fL: against he3f at fixed Xc that is the integrator's part, against f02 the capture's), and Schwarzschild leg d. **PI, 2026-12-19: "I agree with your recommendation, you may proceed"**: hold the regeneration until the
   decomposition is in, then regenerate with every moved number recorded against its predecessor (rule (2)).
+  **Leg k (run 50486920221, collected 2026-12-19 18:20Z).** Ledoux: s 1.55 4.0 M_Ch finished, 0.087 Gyr (f02 0.0875); only
+  s 1.5152 2.0 still burns (Xc 0.077, 1.37 Gyr). Schwarzschild leg d: 46 of 64 ended, no new stop. **The decomposition**
+  (time at fixed Xc; the capture = f02 → he3fL, the integrator = he3fL → he3f): s 1.7 2.0 M_Ch capture −40 → −15% (Xc 0.6 →
+  0.01), integrator −0.2%; s 1.6 1.25 capture −24 to −25% (Xc 0.6–0.3), integrator −0.05%; s 1.65 1.25 capture −20 to −27%,
+  and he3fL → he3f −13 to −18%, but not from the burn: the Ledoux-mixed core differs (0.044 of the mass on he3f against
+  0.072 on he3fL, the Schwarzschild core 0.08–0.09 on both), the ΔX 0.02 gate admitting or blocking the same layers on a
+  tiny early difference; a smaller mixed core empties its centre faster. So **the integrator's own part is ≤ 0.3%; the
+  moves are the capture's**, plus that one star's mixing knife-edge (the Schwarzschild column brackets it). **Why the
+  capture shortens s 1.7 (against (3)'s direction):** at 2.0 M_Ch the stirred core goes away (qcc 0.100 → 0.000 at Xc 0.7;
+  Tc 15.3 → 13.3 MK; pp share 0.99 → 1.00): helium-3 completing to helium-4 makes the light 2 MK cooler on the plain chain,
+  too gently concentrated to drive convection, so the centre burns unstirred and empties sooner (whole life 0.777 → 0.660
+  Gyr). (3) counted the energy a proton and missed the core. **evolve4-33l**: the last Ledoux star, the two unfinished
+  he3fL runs, Schwarzschild leg e (18).
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,
