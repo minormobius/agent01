@@ -1,0 +1,22 @@
+$ node four/atom/tools/evolve.mjs four 1e-11 1.65 0.2503975633 grav=1 fast=1e4 tag=he3fs
+4D G 1e-11 s 1.65 0.2504 M_Ch: resumed at 32.5244 Gyr from /home/runner/work/agent01/agent01/data/tmp/atom4-mainseq/evolve-four-1e-11-1.65-0.2504-lp-eg-the3fs.ckpt.json
+4D G 1e-11 s 1.65 0.2504 M_Ch 32.525 Gyr: L 1.9234e+35 W, R 1.0044e+6 m, Teff 12606 K, Tc 9.95 MK, ρc 4.908e+16 kg/m⁴, Xc 0.0011, stirred core 0.066, pp 64.2%, half the light inside q 0.013, burnt/radiated 1.0014, contraction 0.10% of L
+4D G 1e-11 s 1.65 0.2504 M_Ch 32.525 Gyr: L 1.9221e+35 W, R 1.0042e+6 m, Teff 12606 K, Tc 9.95 MK, ρc 4.910e+16 kg/m⁴, Xc 0.0011, stirred core 0.066, pp 64.2%, half the light inside q 0.013, burnt/radiated 1.0014, contraction 0.12% of L
+4D G 1e-11 s 1.65 0.2504 M_Ch 32.525 Gyr: L 1.9214e+35 W, R 1.0041e+6 m, Teff 12606 K, Tc 9.95 MK, ρc 4.911e+16 kg/m⁴, Xc 0.0011, stirred core 0.066, pp 64.3%, half the light inside q 0.013, burnt/radiated 1.0013, contraction 0.13% of L
+4D G 1e-11 s 1.65 0.2504 M_Ch 32.525 Gyr: L 1.9213e+35 W, R 1.0040e+6 m, Teff 12606 K, Tc 9.95 MK, ρc 4.913e+16 kg/m⁴, Xc 0.0011, stirred core 0.066, pp 64.3%, half the light inside q 0.013, burnt/radiated 1.0014, contraction 0.13% of L
+4D G 1e-11 s 1.65 0.2504 M_Ch 32.525 Gyr: L 1.9213e+35 W, R 1.0040e+6 m, Teff 12607 K, Tc 9.95 MK, ρc 4.914e+16 kg/m⁴, Xc 0.0011, stirred core 0.066, pp 64.4%, half the light inside q 0.013, burnt/radiated 1.0014, contraction 0.13% of L
+4D G 1e-11 s 1.65 0.2504 M_Ch 32.525 Gyr: L 1.9214e+35 W, R 1.0039e+6 m, Teff 12607 K, Tc 9.95 MK, ρc 4.916e+16 kg/m⁴, Xc 0.0011, stirred core 0.066, pp 64.5%, half the light inside q 0.013, burnt/radiated 1.0014, contraction 0.13% of L
+4D G 1e-11 s 1.65 0.2504 M_Ch 32.525 Gyr: L 1.9213e+35 W, R 1.0039e+6 m, Teff 12607 K, Tc 9.95 MK, ρc 4.917e+16 kg/m⁴, Xc 0.0011, stirred core 0.066, pp 64.5%, half the light inside q 0.013, burnt/radiated 1.0014, contraction 0.13% of L
+4D G 1e-11 s 1.65 0.2504 M_Ch 32.525 Gyr: L 1.9210e+35 W, R 1.0038e+6 m, Teff 12608 K, Tc 9.95 MK, ρc 4.919e+16 kg/m⁴, Xc 0.0010, stirred core 0.066, pp 64.6%, half the light inside q 0.013, burnt/radiated 1.0013, contraction 0.13% of L
+4D G 1e-11 s 1.65 0.2504 M_Ch 32.525 Gyr: L 1.9211e+35 W, R 1.0037e+6 m, Teff 12608 K, Tc 9.95 MK, ρc 4.921e+16 kg/m⁴, Xc 0.0010, stirred core 0.066, pp 64.6%, half the light inside q 0.014, burnt/radiated 1.0014, contraction 0.13% of L
+4D G 1e-11 s 1.65 0.2504 M_Ch 32.526 Gyr: L 1.9212e+35 W, R 1.0037e+6 m, Teff 12609 K, Tc 9.95 MK, ρc 4.922e+16 kg/m⁴, Xc 0.0010, stirred core 0.066, pp 64.7%, half the light inside q 0.014, burnt/radiated 1.0014, contraction 0.13% of L
+4D G 1e-11 s 1.65 0.2504 M_Ch 32.526 Gyr: L 1.9210e+35 W, R 1.0036e+6 m, Teff 12609 K, Tc 9.95 MK, ρc 4.924e+16 kg/m⁴, Xc 0.0010, stirred core 0.066, pp 64.7%, half the light inside q 0.014, burnt/radiated 1.0014, contraction 0.13% of L
+4D G 1e-11 s 1.65 0.2504 M_Ch 32.526 Gyr: L 1.9210e+35 W, R 1.0036e+6 m, Teff 12609 K, Tc 9.95 MK, ρc 4.925e+16 kg/m⁴, Xc 0.0010, stirred core 0.066, pp 64.8%, half the light inside q 0.014, burnt/radiated 1.0014, contraction 0.13% of L
+4D G 1e-11 s 1.65 0.2504 M_Ch 32.526 Gyr: L 1.9211e+35 W, R 1.0035e+6 m, Teff 12610 K, Tc 9.95 MK, ρc 4.927e+16 kg/m⁴, Xc 0.0010, stirred core 0.066, pp 64.8%, half the light inside q 0.014, burnt/radiated 1.0014, contraction 0.13% of L
+4D G 1e-11 s 1.65 0.2504 M_Ch 32.526 Gyr: L 1.9210e+35 W, R 1.0034e+6 m, Teff 12610 K, Tc 9.95 MK, ρc 4.928e+16 kg/m⁴, Xc 0.0010, stirred core 0.066, pp 64.9%, half the light inside q 0.014, burnt/radiated 1.0014, contraction 0.13% of L
+4D G 1e-11 s 1.65 0.2504 M_Ch 32.526 Gyr: L 1.9210e+35 W, R 1.0034e+6 m, Teff 12611 K, Tc 9.95 MK, ρc 4.930e+16 kg/m⁴, Xc 0.0010, stirred core 0.066, pp 65.0%, half the light inside q 0.014, burnt/radiated 1.0014, contraction 0.14% of L
+wrote /home/runner/work/agent01/agent01/data/tmp/atom4-mainseq/evolve-four-1e-11-1.65-0.2504-lp-eg-the3fs.json (83 s, 918 models; central hydrogen below 0.001)
+(node:2518) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/runner/work/agent01/agent01/four/atom/js/mainseq.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/runner/work/agent01/agent01/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
