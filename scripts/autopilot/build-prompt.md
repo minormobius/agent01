@@ -33,9 +33,9 @@ _Regenerated 2026-12-19 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-12-19, 100 members / 276 posts):
+**Neighborhood spark** (bisk 2026-12-19, 100 members / 271 posts):
 - Mood: Overcast ☁ (trust)
-- Distinctive words: anthropic, idk, ppl
+- Distinctive words: anthropic, pretraining, llms
 - Top post: "all intelligence is spiky" — @thebadcode.com
 <!-- BRIEF_END -->
 
