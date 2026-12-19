@@ -222,11 +222,11 @@ What it found on 2026-12-19, first day:
 | 4 | 0.788 | 0.820 | 0.409 |
 | 5 | 0.589 | 0.821 | 0.367 |
 | 6 | 0.312 | 0.817 (0.809 from the unzip start) | 0.350 |
-| 7 | 0.083 (0.090) | 0.607 (the R^3 sheet lifted and opened for 45 moves; still rising slowly when the clock stopped it) | 0.350 |
-| 8 | none | | 30% grown with the gap at 0.317 when the local clock ran out; the runners carry on |
+| 7 | 0.083 (0.090) | 0.707 (the R^3 sheet lifted and opened for 70 moves on a runner; 0.607 locally after 45). Grown from 3 layers with the gap free: 75 to 80% grown at 0.64 to 0.67 when the runner round ended | 0.350 |
+| 8 | none | | 30% grown with the gap at 0.317 locally; 22% at 0.25 on three runner chains after the first round. The second round resumes them |
 
 Three of these are kept in `sheets/` and pass `verify4.py`: `four_unzipped_6.json` (0.80898, 0 of 81,973 pairs
-meeting), `four_lifted_7.json` (0.60703, 0 of 392,662) and `four_held35_7.json` (0.35005, 0 of 641,427).
+meeting), `four_lifted_7.json` (0.70686, 0 of 333,083; from runner round `four-1`) and `four_held35_7.json` (0.35005, 0 of 641,427).
 
 Every sheet is unit to 10^-15 with no crossing. In R^4 the gap does not come down with the layers through six: it
 sits at about 0.82, which looks like a limit set by one corner's own seven triangles (not derived). Growing a layer
