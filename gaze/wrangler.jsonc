@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gaze",
+  "compatibility_date": "2026-02-20",
+  // Genome gazing: a landing with an eight-step introduction, and three instruments
+  // (window/, drill/, loom/). No build, no worker script, no bindings: the directory IS the site.
+  // CLAUDE.md, the node selftests and the two builders are kept out of the upload by .assetsignore.
+  "assets": {
+    "directory": "."
+  },
+  // A PLAIN ROUTE, not a custom domain: costs none of the zone's 100 custom-domain
+  // slots (routes cap at 1000). A route makes no DNS, so deploy-gaze.yml runs
+  // scripts/route-dns.mjs before wrangler deploy. Do NOT turn this into a custom_domain.
+  "routes": [
+    { "pattern": "gaze.mino.mobi/*", "zone_name": "mino.mobi" }
+  ]
+}
