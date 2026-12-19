@@ -1,0 +1,9 @@
+$ node four/atom/tools/evolve.mjs four 1e-17 1.5152 0.7767784799 grav=1 ledoux=0.02 fast=1e4 tag=he3f
+4D G 1e-17 s 1.5152 0.7768 M_Ch: resumed at 180.1390 Gyr from /home/runner/work/agent01/agent01/data/tmp/atom4-mainseq/evolve-four-1e-17-1.5152-0.7768-lp-eg-ld0.02-the3f.ckpt.json
+4D G 1e-17 s 1.5152 0.7768 M_Ch 180.227 Gyr: L 7.6776e+43 W, R 1.3458e+8 m, Teff 35040 K, Tc 51.22 MK, ρc 9.010e+17 kg/m⁴, Xc 0.0355, stirred core 0.001, pp 1.4%, half the light inside q 0.265, burnt/radiated 0.9980, contraction -0.01% of L
+4D G 1e-17 s 1.5152 0.7768 M_Ch: stopped at 180.227 Gyr, Xc 0.0355 (the star didn't solve on a smaller step)
+wrote /home/runner/work/agent01/agent01/data/tmp/atom4-mainseq/evolve-four-1e-17-1.5152-0.7768-lp-eg-ld0.02-the3f.json (1834 s, 1530 models; no solution past Xc 0.0355)
+(node:2463) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/runner/work/agent01/agent01/four/atom/js/mainseq.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/runner/work/agent01/agent01/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
