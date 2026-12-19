@@ -1,0 +1,33 @@
+{
+ "group": "grow8-a",
+ "status": [
+  {
+   "cmd": "python seven/lab/grow2.py seven/lab/sheets/grown_7.json 7 --minutes 310 --out grow8/a-fin --handover 0 --dmax 0.01",
+   "code": 3,
+   "signal": null,
+   "cut": false,
+   "seconds": 65
+  },
+  {
+   "cmd": "python seven/lab/grow2.py seven/lab/sheets/grown_7.json 7 --minutes 310 --out grow8/a-fin-slow --handover 0 --dmax 0.004",
+   "code": 3,
+   "signal": null,
+   "cut": false,
+   "seconds": 64
+  },
+  {
+   "cmd": "python seven/lab/grow2.py seven/lab/sheets/grown_7.json 7 --minutes 310 --out grow8/a-fin-frac5 --handover 0 --dmax 0.01 --frac 0.5",
+   "code": 3,
+   "signal": null,
+   "cut": false,
+   "seconds": 65
+  },
+  {
+   "cmd": "python seven/lab/grow2.py seven/lab/sheets/grown_7.json 7 --minutes 310 --out grow8/a-fin-seed1 --handover 0 --dmax 0.01 --seed 1",
+   "code": 3,
+   "signal": null,
+   "cut": false,
+   "seconds": 64
+  }
+ ]
+}

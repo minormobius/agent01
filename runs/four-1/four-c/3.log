@@ -1,0 +1,18 @@
+$ python seven/lab/four.py lift seven/lab/sheets/grown_7.json --minutes 310 --amp 0.04 --seed 1 --out four/lift7-s1
+lifted: fourth coordinate random within 0.04; gap 0.0832 -> 0.0814
+  widen 0 gap 0.0842 contacts 35683 (42s)
+  widen 5 gap 0.1854 contacts 65831 (1785s)
+  widen 10 gap 0.2793 contacts 78614 (2118s)
+  widen 15 gap 0.3569 contacts 83202 (2496s)
+  widen 20 gap 0.4147 contacts 92624 (2916s)
+  widen 25 gap 0.4598 contacts 99914 (3377s)
+  widen 30 gap 0.5070 contacts 107992 (4764s)
+  widen 35 gap 0.5453 contacts 111081 (5312s)
+  widen 40 gap 0.5761 contacts 118180 (5886s)
+  widen 45 gap 0.6017 contacts 124108 (6483s)
+  widen 50 gap 0.6284 contacts 138163 (7109s)
+  widen 55 gap 0.6551 contacts 158813 (7760s)
+  widen 60 gap 0.6752 contacts 154035 (8447s)
+  widen 65 gap 0.6944 contacts 156544 (9107s)
+  widen 70 gap 0.7069 contacts 159101 (9851s)
+WIDE: 7 layers in R^4, 4264 corners, 5887 triangles, edge error 3.6e-15, crossings 0, smallest gap 0.7069, extent in each direction 12.35 12.35 12.66 3.98 (9872s)

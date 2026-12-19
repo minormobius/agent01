@@ -1,0 +1,4 @@
+$ python seven/lab/four.py lift seven/lab/sheets/grown_7.json --minutes 310 --out four/lift7
+lifted: fourth coordinate random within 0.0832; gap 0.0832 -> 0.0684
+
+[cut at the deadline, 330 min]

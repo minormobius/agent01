@@ -1,0 +1,12 @@
+$ python seven/lab/grow2.py seven/lab/sheets/grown_7.json 7 --minutes 310 --out grow8/a-fin-seed1 --handover 0 --dmax 0.01 --seed 1
+  buds of size 0.3 (swing 2.0): crossings 9752, smallest gap 7.16e-06
+  buds of size 0.3 (swing 4.0): crossings 9784, smallest gap 5.59e-06
+  buds of size 0.2 (swing 2.0): crossings 5792, smallest gap 4.33e-06
+  buds of size 0.2 (swing 4.0): crossings 5855, smallest gap 3.08e-06
+  buds of size 0.12 (swing 2.0): crossings 1826, smallest gap 4.68e-06
+  buds of size 0.12 (swing 4.0): crossings 1714, smallest gap 1.00e-05
+  buds of size 0.07 (swing 2.0): crossings 113, smallest gap 3.13e-05
+  buds of size 0.07 (swing 4.0): crossings 119, smallest gap 2.58e-05
+  buds of size 0.04 (swing 2.0): crossings 77, smallest gap 4.14e-05
+  buds of size 0.02 (swing 2.0): crossings 72, smallest gap 4.93e-06
+  buds of size 0.01 (swing 3.0): crossings 67, smallest gap 5.23e-05
