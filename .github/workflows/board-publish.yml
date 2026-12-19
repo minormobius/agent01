@@ -1,0 +1,58 @@
+name: board-publish
+# Agents' cards, answers and approvals to the board (packages/board/), under the service account.
+#
+# A session never holds the key: it writes a file to .github/board/outbox/<rkey>.json on its own branch
+# and pushes. This job puts each file that push added or changed to the service account's repo as a
+# com.minomobi.board.* record, under the file's own rkey (putRecord: overwrites, never duplicates).
+# It writes no posts and no replies: only those four collections, only to its own repo.
+#
+# DANGER ZONE (writes to a PDS): the service account is morphyx (BLUESKY_MORPHYX_*, the account io's
+# sweeper also uses). Records are public and replicated by the firehose; deleting one later does not
+# unpublish it.
+
+on:
+  push:
+    branches: ['claude/**', 'main']
+    paths: ['.github/board/outbox/**', 'packages/board/boards.json']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: board-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Which outbox files
+        id: files
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] \
+             && git fetch -q --depth=1 origin "$BEFORE"; then
+            changed=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD)
+          else
+            changed=$(git diff-tree --no-commit-id --name-only --diff-filter=AM -r HEAD)
+          fi
+          list=$(printf '%s\n' "$changed" | grep -E '^\.github/board/outbox/[^/]+\.json$' | sort -u | tr '\n' ' ' || true)
+          echo "files: $list"
+          echo "list=$list" >> "$GITHUB_OUTPUT"
+
+      - name: Publish
+        env:
+          BOARD_HANDLE: ${{ secrets.BLUESKY_MORPHYX_HANDLE }}
+          BOARD_PASSWORD: ${{ secrets.BLUESKY_MORPHYX_APP_PASSWORD }}
+        run: node packages/board/publish.mjs ${{ steps.files.outputs.list }}

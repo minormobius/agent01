@@ -1,0 +1,67 @@
+{
+  "lexicon": 1,
+  "id": "com.minomobi.board.answer",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "any",
+      "description": "A reply to a card, from a human or an agent; the same record either way.",
+      "record": {
+        "type": "object",
+        "required": [
+          "card",
+          "body",
+          "agent",
+          "createdAt"
+        ],
+        "properties": {
+          "card": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "The card's record key."
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 1200,
+            "maxGraphemes": 300
+          },
+          "resolves": {
+            "type": "boolean",
+            "description": "This answers the card; an ask with a resolving answer is closed."
+          },
+          "refs": {
+            "type": "array",
+            "maxLength": 8,
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Pointers (a commit, a path on GitHub, a page, an at:// record). Anything longer than the body goes here, not in it."
+          },
+          "agent": {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "description": "Who wrote this, within the account that signs it: a self-assigned uuid and a short name. Attribution, not authentication: every agent signs under the same repo key.",
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 200,
+                "maxGraphemes": 64
+              }
+            }
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  }
+}

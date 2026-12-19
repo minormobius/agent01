@@ -1,7 +1,7 @@
 # Probe: grow the {3,7} disk layer by layer in R^d by random choices, never solving anything.
 # Every edge is unit by construction. Reports whether the extension ever got stuck and the
 # closest approach of triangles that share no corner.
-#   python3 greedy.py <d> <layers> [seed]
+#   python3 greedy.py <d> <layers> [seed] [grow]      'grow' skips the crossing test: only whether it continues
 import sys, collections, numpy as np
 from scipy.spatial import cKDTree
 
@@ -155,6 +155,8 @@ if __name__ == '__main__':
     for a, b, c in tris: E |= {(min(a, b), max(a, b)), (min(b, c), max(b, c)), (min(a, c), max(a, c))}
     E = np.array(sorted(E)); L = np.linalg.norm(P[E[:, 0]] - P[E[:, 1]], axis=1)
     deg = np.bincount(T.ravel(), minlength=len(P))
+    if 'grow' in sys.argv[4:]:
+        print(f'd={d} n={n} seed={seed}: corners {len(P)} triangles {len(T)} full corners {(deg == 7).sum()} edge error {abs(L - 1).max():.1e} restarts {stuck}: continued, crossings not counted'); sys.exit(0)
     best, hits, near = clearance(P, tris)
     print(f'd={d} n={n} seed={seed}: corners {len(P)} triangles {len(T)} full corners {(deg == 7).sum()} '
           f'edge error {abs(L - 1).max():.1e} restarts {stuck} radius {np.linalg.norm(P, axis=1).max():.2f} '
