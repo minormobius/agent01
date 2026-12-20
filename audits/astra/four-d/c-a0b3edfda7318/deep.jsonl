@@ -1,0 +1,6 @@
+{"file": "before-10-0.3.json", "vertices": 76616, "triangles": 105875, "cut": 0.0, "checked": 4849150, "incident": 562877, "exact_incident": 3, "exact_disjoint": 5, "crossings": []}
+{"file": "deep-10-0.3.json", "vertices": 76616, "triangles": 105875, "cut": 0.0, "checked": 4849224, "incident": 562877, "exact_incident": 2, "exact_disjoint": 3, "crossings": [{"faces": [29853, 97055], "weights": [1.5153396445799013e-08, 0.6306185380691205, 0.3693814467774831, 4.401801608843786e-09, 0.36938145352575275, 0.6306185420724456]}]}
+{"file": "deep-10-0.7.json", "vertices": 76616, "triangles": 105875, "cut": 0.0, "checked": 5036352, "incident": 562877, "exact_incident": 0, "exact_disjoint": 0, "crossings": []}
+{"file": "deep-10-1.1.json", "vertices": 76616, "triangles": 105875, "cut": 0.0, "checked": 5484057, "incident": 562877, "exact_incident": 0, "exact_disjoint": 0, "crossings": []}
+{"file": "deep-10-2.0.json", "vertices": 76616, "triangles": 105875, "cut": 0.0, "checked": 7930603, "incident": 562877, "exact_incident": 15, "exact_disjoint": 0, "crossings": []}
+{"file": "deep-10-2.7.json", "vertices": 76616, "triangles": 105875, "cut": 0.0, "checked": 6753427, "incident": 562877, "exact_incident": 6, "exact_disjoint": 0, "crossings": []}
