@@ -1,0 +1,31 @@
+$ python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.35 --dmax 0.1 --out four/a-cap35-fast
+resuming at 0.26152 grown after 27 moves
+  move    30 l grown 0.26352 gap 2.816e-01 step 2.0e-03 contacts 73394 room 4.39 (1218s)
+  move    32 l grown 0.26652 gap 2.845e-01 step 3.0e-03 contacts 63979 room 7.43 (1775s)
+  move    34 l grown 0.27102 gap 2.891e-01 step 4.5e-03 contacts 57355 room 8.00 (2473s)
+  move    36 l grown 0.27777 gap 2.939e-01 step 6.8e-03 contacts 54339 room 8.00 (3092s)
+  move    38 l grown 0.28789 gap 2.995e-01 step 1.0e-02 contacts 51153 room 8.00 (3655s)
+  move    40 l grown 0.30308 gap 3.156e-01 step 1.5e-02 contacts 48712 room 8.00 (4213s)
+  move    42 l grown 0.32586 gap 3.336e-01 step 2.3e-02 contacts 46738 room 8.00 (4699s)
+  move    44 l grown 0.36003 gap 3.405e-01 step 3.4e-02 contacts 47150 room 8.00 (5186s)
+  move    46 l grown 0.41129 gap 3.402e-01 step 5.1e-02 contacts 42235 room 8.00 (5507s)
+  move    50 l grown 0.44973 gap 3.419e-01 step 3.8e-02 contacts 38996 room 6.76 (5901s)
+  move    52 l grown 0.50740 gap 3.408e-01 step 5.8e-02 contacts 38744 room 8.00 (6115s)
+  move    56 l grown 0.55065 gap 3.411e-01 step 4.3e-02 contacts 35683 room 6.76 (6591s)
+  move    58 l grown 0.61552 gap 3.411e-01 step 6.5e-02 contacts 36490 room 8.00 (7052s)
+  move    62 l grown 0.66061 gap 3.438e-01 step 4.5e-02 contacts 38576 room 6.76 (7600s)
+  move    64 l grown 0.72825 gap 3.445e-01 step 6.8e-02 contacts 41124 room 8.00 (8100s)
+  move    68 l grown 0.77385 gap 3.433e-01 step 4.6e-02 contacts 44641 room 6.76 (8680s)
+  move    70 l grown 0.84224 gap 3.442e-01 step 6.8e-02 contacts 44510 room 8.00 (9050s)
+  move    74 l grown 0.88788 gap 3.431e-01 step 4.6e-02 contacts 48147 room 6.76 (9661s)
+  move    76 l grown 0.95634 gap 3.436e-01 step 6.8e-02 contacts 50020 room 8.00 (10318s)
+  move    78 l grown 1.00000 gap 3.441e-01 step 4.4e-02 contacts 54720 room 8.00 (11010s)
+GROWN: 8 layers in R^4, 11173 corners, 15435 triangles, edge error 7.8e-16, crossings 0, smallest gap 0.3441, extent in each direction 11.32 12.31 11.48 7.28 (11029s)
+  widen 0 gap 0.3472 contacts 56920 (186s)
+  widen 5 gap 0.3490 contacts 49406 (1019s)
+WIDENED: 8 layers in R^4, 11173 corners, 15435 triangles, edge error 8.9e-16, crossings 0, smallest gap 0.3491, extent in each direction 11.29 12.39 11.56 7.37 (12274s)
+budded layer 9 at size 0.2: 29261 corners, gap 2.180e-02
+  move     3 l grown 0.00200 gap 3.434e-02 step 2.0e-03 contacts 17012 room 4.39 (2341s)
+  move     6 l grown 0.00500 gap 3.460e-02 step 3.0e-03 contacts 20050 room 8.00 (4671s)
+
+[cut at the deadline, 330 min]
