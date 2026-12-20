@@ -4,8 +4,8 @@ import {location as place} from './navigation.js';
 const $=id=>document.getElementById(id);
 function describe(v){
  if(!v)return 'No swim yet';
- const loc=v.ending?(v.ending==='alone'?'The open sea':'The first star'):place({x:v.pos[0],z:v.pos[2]});
- return loc+' · '+Math.floor(v.light)+' light · '+v.lamps.length+'/4 lamps · '+new Date(v.saved).toLocaleString();
+ const loc=v.ending?(v.ending==='keeper'?'The long day':v.ending==='alone'?'The open sea':'The first star'):place({x:v.pos[0],z:v.pos[2]});
+ return loc+' · '+Math.floor(v.light)+' light · '+v.lamps.length+'/4 lamps · '+(v.farm?v.farm.broods+'/3 broods · ':'')+new Date(v.saved).toLocaleString();
 }
 export function archive(clearance,restore,restart){
  let local=null,raw=null,issue='',stale=false;

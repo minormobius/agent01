@@ -1,3 +1,4 @@
+import {decodeField} from './crop.js';
 // Same lexicon and codec as Hoop, with an independent, non-seed record key.
 import {loadOwnSave, putSave, SAVE_NSID} from '../../hoop/story/atproto.js';
 export const WORLD='ancestown-v1', KEY='ances:swim:v1';
@@ -16,11 +17,12 @@ export function decode(v,clearance){
     !range(v.light,0,100)||!integer(v.debt,0,36)||!range(v.cooldown,0,1)||
     typeof v.paid!=='boolean'||typeof v.follow!=='boolean'||!indices(v.eaten,12)||
     !indices(v.lamps,4)||!indices(v.visited,22)||!integer(v.target,-1,3)||
-    ![null,'alone','signal'].includes(v.ending)||!integer(v.record,0,3)||
+    ![null,'alone','signal','keeper'].includes(v.ending)||!integer(v.record,0,7)||(v.ending==='keeper'&&v.farm?.broods!==3)||
     !Array.isArray(v.flags)||v.flags.length>40||!v.flags.every(k=>typeof k==='string'&&k.length<64))
   throw Error('Unrecognized swim');
  const {version,saved,pos,vel,sim,yaw,pitch,light,debt,cooldown,paid,follow,eaten,lamps,visited,target,ending,record,flags}=v;
- return {version,saved,pos,vel,sim,yaw,pitch,light,debt,cooldown,paid,follow,eaten,lamps,visited,target,ending,record,flags};
+ return {version,saved,pos,vel,sim,yaw,pitch,light,debt,cooldown,paid,follow,eaten,lamps,visited,target,ending,record,flags,
+  ...(v.farm===undefined?{}:{farm:decodeField(v.farm)})};
 }
 
 // AuthClient.request lets us keep the CID for compare-and-swap. The standard

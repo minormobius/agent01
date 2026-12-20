@@ -73,3 +73,60 @@ test('Hoop record round-trip, separate key and compare-and-swap on concurrent up
   await assert.rejects(readSwim({request:async()=>Response.json({error:'Unavailable'},{status})},repo,clearance));
  }
 });
+
+import {field,tend,cast,fish,catchAlga,reap,brightness,litFor} from './web/crop.js';
+import {motion} from './web/motion.cjs';
+const beat=new WebAssembly.Instance(new WebAssembly.Module(readFileSync(new URL('./web/heart.wasm',import.meta.url)))).exports;
+const tide=motion({clearance},beat);
+function plant(f){for(let i=0;i<3;i++)assert(catchAlga(f))}
+test('Only a full catch plants a bed. Rattle drives growth, reserve planting and the light budget',()=>{
+ const f=field();
+ assert.equal(tend(f,tide,42,true,16),0);
+ assert.equal(litFor(f),86);
+ assert.equal(f.growth,-1);
+ assert.equal(reap(f,'brood',42),null);
+ plant(f);assert.equal(f.growth,0);assert.equal(f.seed,0);
+ assert.equal(tend(f,tide,.5,true,.4),.4);
+ assert(f.growth>0&&f.growth<1);
+ const copy=structuredClone(f);
+ for(let i=0;i<360;i++){tend(f,tide,1/90,true,90);tend(copy,tide,1/90)}
+ assert.equal(f.growth,1);assert(copy.growth<.4);
+ assert.equal(tend(f,tide,2,true,16),0);
+ plant(f);assert.equal(catchAlga(f),false);
+ assert.equal(reap(f,'oil',100),null);
+ assert.equal(reap(f,'oil',92),8);
+ assert.equal(f.seed,0);assert.equal(f.growth,0);assert.equal(f.oil,1);
+ assert.equal(reap(f,'oil',30),null);
+});
+test('Brighter descendants, posthumous light and the third ending survive the Hoop codec',async()=>{
+ const f=field();
+ for(let i=0;i<3;i++){
+  plant(f);tend(f,tide,21);
+  const glow=brightness(f,tide);
+  assert.equal(reap(f,'brood',42),0);
+  assert(brightness(f,tide)>glow);
+ }
+ plant(f);tend(f,tide,21);assert.equal(reap(f,'brood',42),null);
+ const saved={...sample,pos:[0,0,1],farm:f,record:7,ending:'keeper'};
+ const auth={request:async(path,opts)=>{
+  if(opts){auth.value=JSON.parse(opts.body).record;return Response.json({cid:'v1'})}
+  return Response.json({cid:'v1',value:auth.value});
+ }};
+ await publishSwim(auth,'did:plc:example',null,saved);
+ assert.deepEqual((await readSwim(auth,'did:plc:example',clearance)).swim,saved);
+ assert.deepEqual(decode(sample,clearance),sample);
+ for(const bad of [{broods:4},{growth:2},{seed:4},{time:null},{seed:3,growth:-1},{broods:2}]){
+  assert.throws(()=>decode({...saved,farm:{...f,...bad}},clearance));
+ }
+});
+test('Nets follow Rattle drift, intercept once, and cannot collect while snagged',()=>{
+ const net=cast(),step=()=>fish(net,0,1/90,tide);
+ assert(tide.drift(8,1)>tide.drift(0,1));
+ net.next=4;
+ const item=bad=>({bad,x:.5,y:.769,spin:0});
+ net.items.push(item(false));assert.equal(step(),'alga');assert.equal(step(),'');
+ net.items.push(item(true));assert.equal(step(),'shell');
+ net.items.push(item(false));assert.equal(step(),'');
+ for(let i=0;i<90;i++)assert.equal(step(),'');
+ net.items.push(item(false));assert.equal(step(),'alga');
+});

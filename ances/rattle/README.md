@@ -1,11 +1,11 @@
 # How a whale reaches the browser
 
-The whale's contraction, water currents, swimming, bracing, collision allowance and light arithmetic are [written in Rattle](heart/main.rt). They run on every swim. A native executable and the browser module share the same compiler output.
+The whale's contraction, water currents, swimming, bracing, collision allowance light arithmetic, net drift and crop growth are [written in Rattle](heart/main.rt). They run on every swim. A native executable and the browser module share the same compiler output.
 
 ## Compiler
 
 1. Anthropic's [reference compiler](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/reference/stage0) parses and type-checks the two crates in [crates](crates), then lowers them to Rattle MIR. The prelude is empty. These functions need only primitive values.
-2. The bootstrap backend emits a native x86-64 Linux executable. Its entry point runs nine smoke checks. The build rejects skipped items, missing implementations and a nonzero exit status.
+2. The bootstrap backend emits a native x86-64 Linux executable. Its entry point runs twelve smoke checks. The build rejects skipped items, missing implementations and a nonzero exit status.
 3. [wasm.cjs](wasm.cjs) is a small WebAssembly backend written for these equations. It reads the reference compiler's normalized MIR and function names. It maps local scalar storage to WebAssembly locals, adjusts branch depths, preserves binary32 constants and emits direct calls. The module needs no imports. This backend supports a narrow subset of MIR and has no formal correctness proof.
 4. [motion.cjs](../web/motion.cjs) supplies a clock modulo 14 and the animal's sine waves. The game calls the module for movement and light. The vertex shader samples a pressure texture rebuilt from the same module at 337 points down the bowel each frame. The static water field is a separate Rust module. JavaScript, Three.js and GLSL handle the scene, controls and rendering.
 

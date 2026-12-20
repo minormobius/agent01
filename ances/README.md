@@ -20,6 +20,9 @@ Read *The shell ledger* on the title screen, then leave the nest. You start with
 | Leave alone | Space at vent | Leave |
 | Pause or resume | P or Escape | Pause or Resume |
 | Sound | M | Speaker |
+| Night farm | T | Night farm or Farm |
+| Fish | A / D or arrows | Drag the net or tap a lane |
+| Lend light to the bed | Hold Space while growing | Hold to shine |
 | Bowel map, lamps and saves | G | Map |
 
 ## Life in the lee
@@ -36,13 +39,23 @@ Open [the chart](https://ances.mino.mobi/#cuts) to pause, see the current squeez
 
 [The whale](https://ances.mino.mobi/#whale) locates the mines at the mouth of the cecum. See [the measurements and their limits](NATURAL-HISTORY.md).
 
+## The night farm
+
+Grandmother lived for 41 tides. Her light organs have worked another 83 since her death. The family feeds them scraps, fishes the waste stream for living algae and raises the crop in the lee of the first bridge. The family owes her a second funeral.
+
+Open [the night farm](https://ances.mino.mobi/#farm) from the menu or while swimming. Move the net below green chains. Orange shell fragments briefly snag it. Three chains plant a bed. Fish three more to automatically plant the next bed at harvest. The clock runs while swimming and tending, and stops when paused or away. Hold to shine to spend two light per second for faster growth.
+
+Press a ripe crop for up to 24 light in town, or feed a brood. Its brightest hatchling joins the watch, increasing the growing light by 32% of the original per brood. After three broods, choose to stay as keeper in Ancestown for a third ending. The next swim inherits the family’s crop, stored chains, clock and watch. The two routes to the sea are always open.
+
+The waste stream supplies new organic matter. The fictional algae use both food and light. The brightness, growth rates and survival of a dead krill’s organs are inventions. Rattle computes the field illumination, growth and downstream speed. The farm clock follows the same period as the swimming model but advances independently while the swimmer rests. [crop.js](web/crop.js) handles the catch and harvest, [illustration.js](web/illustration.js) draws the close-up, and [world.js](web/world.js) shows the same crop and hatchlings in the town.
+
 ## Carry a swim across devices
 
-[Saved swims](https://ances.mino.mobi/#saves) uses a single local slot per browser. It checkpoints at five-second intervals, on pause, when you open the map, on important trades and recoveries, and at the end. A reload returns to a paused swim. A new swim resets the expedition and retains which endings you have seen.
+[Saved swims](https://ances.mino.mobi/#saves) uses a single local slot per browser. It checkpoints at five-second intervals, on pause, when you open the map, on important trades and recoveries, and at the end. A reload returns to a paused swim. A new swim resets the expedition and retains the family farm and which endings you have seen.
 
 Choose **Publish device save** to put a **public** record on your account. On the other device, sign in and choose **Load from account**. Each direction needs an explicit choice. Normal swimming never publishes anything. Starting over locally leaves the remote copy alone.
 
-The browser bundles the [shared OAuth client](../packages/oauth-client/auth.js) and [Hoop save bridge](../hoop/story/atproto.js). Its record is `at://<did>/com.minomobi.hoop.story.save/ancestown-v1`. It uses the existing [lexicon](../hoop/lexicons/story.save.json) and an independent world key. The adapter passes the last read CID as `swapRecord` to reject stale writes. On conflict, refresh, compare the two copies, and choose one. The snapshot includes the simulation clock and motion, light, debts, guide, eaten food, explored stations, miners, current goal and ending history. The save contains no credentials.
+The browser bundles the [shared OAuth client](../packages/oauth-client/auth.js) and [Hoop save bridge](../hoop/story/atproto.js). Its record is `at://<did>/com.minomobi.hoop.story.save/ancestown-v1`. It uses the existing [lexicon](../hoop/lexicons/story.save.json) and an independent world key. The adapter passes the last read CID as `swapRecord` to reject stale writes. On conflict, refresh, compare the two copies, and choose one. The snapshot includes the simulation clock and motion, light, debts, guide, eaten food, explored stations, miners, current goal, farm and ending history. Records made before the farm was added load with an empty field. The save contains no credentials.
 
 ## Build and test
 

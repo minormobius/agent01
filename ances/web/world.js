@@ -303,3 +303,49 @@ export function lantern(scene,p){
  combine(g);glow(g,V(),3.7,0xff4099,1);glow(g,V(),1.5,0xff86cd,1);
  g.position.copy(p);scene.add(g);return g;
 }
+
+// The first bridge carries the family's field. It shares the close-up's bed,
+// harvest colour and watch. The body overhead no longer beats its legs.
+export function bridgeFarm(scene){
+ const root=new T.Group(),rig=new T.Group(),plants=new T.Group();
+ scene.add(root);root.add(rig,plants);
+ root.position.set(1.08,-1.25,4.17);root.scale.setScalar(.84);root.rotation.y=-.21;
+ const cord=(a,b)=>line(rig,[a,a.clone().lerp(b,.54).add(V(.024,0,.035)),b],.009,rope);
+ const grandmother=animal();
+ grandmother.rotation.y=pi;grandmother.position.y=1.64;
+ root.add(grandmother);
+ const lamp=glow(root,V(0,1.53,.21),1.2,0x40fde7,.79);
+ for(const side of [-1,1]){
+  cord(V(side*.22,1.7,0),V(side*.5,4.9,.13));
+  cord(V(side*.73,.03,0),V(side*.62,4.9,.12));
+  for(let i=0;i<3;i++){
+   const z=side*i*.083;
+   line(rig,[V(-.77,.05,0),V(-.4,-.065,z),V(.3,-.1,z),V(.77,.045,0)],.028,i===1?claw:rib,10);
+  }
+ }
+ const blades=lit(0x61eb99),tips=lit(0xbcff88);
+ for(let i=0;i<31;i++){
+  const x=(i-15)*.043,z=.14*sin(i*5),h=.43+.22*sin(i*14.6);
+  const stem=j=>V(x+.036*cos(i+j),h*j/6,z+.021*sin(i+j));
+  for(let j=0;j<=6;j++)egg(plants,stem(j),[.016,.048,.015],j===6?tips:blades,.51*cos(i+j));
+  line(rig,[V(x,-.19,z),V(x*.98,-.14,z),V(x,0,z)],.009,rope);
+ }
+ combine(rig);combine(plants);
+ const pool=glow(root,V(0,.2,0),1.7,0x52ff6a,.55);
+ const young=Array.from({length:3},()=>krill(root,V(),.18));
+ return function update(t,f,pos){
+  root.visible=pos.z> -9;
+  if(!root.visible)return;
+  const height=Math.max(f.growth,0);
+  lamp.scale.setScalar(1.08+.14*sin(t*tau/2.7)+.21*f.broods);
+  plants.rotation.z=.07*sin(t*1.5);
+  plants.scale.y=.19+.98*height;
+  blades.color.setHex(height===1?0xd2fb49:0x5bdf8d);
+  pool.scale.setScalar(.64+1.1*height);
+  for(const [i,k] of young.entries()){
+   k.visible=i<f.broods;
+   k.position.set(.55*sin(.72*t+i*2.1),.96+.095*cos(i+t*2),.19*cos(.72*t+i*2.1));
+   k.rotation.y=.72*t+i*2.1;
+  }
+ };
+}

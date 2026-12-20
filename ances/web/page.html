@@ -163,7 +163,7 @@ h1,h2{font-size:51px;margin:10px 0}.story{font-size:15px;margin-bottom:14px}.pil
 <header><div><div id="place" class="area">Ancestown</div><div id="task">Find the salt vent beyond the teeth.</div></div></header>
 <div id="dot"></div><div id="way" hidden><i id="chev">◇</i><span id="pilot">Pip</span></div>
 <div id="words" role="status"></div>
-<button id="pledge" hidden></button><button id="prompt" hidden></button>
+<button id="farmHud" title="Night farm (T)">Farm</button><button id="pledge" hidden></button><button id="prompt" hidden></button>
 <div id="meters"><div style="color:var(--sea)">Light &nbsp; <b id="balance">72</b><span id="debt"></span><span class="track"><i id="fuel"></i></span></div><div style="text-align:right;color:var(--amber)"><b id="stress">In the lee</b><span class="track"><i id="current"></i></span></div></div>
 <div id="hint">Space · kick &nbsp; Shift · brace &nbsp; P · pause</div>
 <div id="touch" class="touch"><div id="pad"><div id="thumb"></div></div><div id="action"><button id="pilotBtn" hidden style="grid-column:span 2;height:34px;border-radius:18px">Face Pip</button><button id="up">Rise</button><button id="down">Dive</button><button id="brake">Brace</button><button id="kick">Kick</button></div></div>
@@ -174,8 +174,8 @@ h1,h2{font-size:51px;margin:10px 0}.story{font-size:15px;margin-bottom:14px}.pil
 <div class="story" id="story">I sleep inside my grandmother’s jaw. When the whale turns, her teeth take the wind for us.<br><br>Today I tasted salt coming through a cut in the wall. I want to know what’s on the other side.</div>
 <button class="pill" id="start">Leave the nest <span>→</span></button>
 <button id="read">The shell ledger</button>
-<button id="saveBtn">Saved swims · AT Protocol ↗</button>
-<div id="controls"><div id="keys"><b>WASD</b> swim &nbsp; <b>Drag / arrows</b> look &nbsp; <b>Q / R</b> dive / rise<br><b>Space</b> tail kick &nbsp; <b>Shift</b> brace &nbsp; <b>E</b> trade &nbsp; <b>P</b> pause &nbsp; <b>G</b> map</div><div id="mobileTip">Left pad to swim · drag to look · tap to trade</div></div>
+<div id="menuLinks"><button id="farmBtn"><svg viewBox="0 0 24 24"><path d="M12 22Q9 9 21 3Q23 13 12 17M11 19Q10 9 2 9Q1 17 11 19M12 12Q11 3 7 2Q5 10 12 12"/></svg>Night farm</button><button id="saveBtn">Saved swims · AT Protocol ↗</button></div>
+<div id="controls"><div id="keys"><b>WASD</b> swim &nbsp; <b>Drag / arrows</b> look &nbsp; <b>Q / R</b> dive / rise<br><b>Space</b> tail kick &nbsp; <b>Shift</b> brace &nbsp; <b>E</b> trade &nbsp; <b>P</b> pause &nbsp; <b>G</b> map &nbsp; <b>T</b> farm</div><div id="mobileTip">Left pad to swim · drag to look · tap to trade</div></div>
 </div></section>
 <template id="proofNote"><aside>
 The tide, swimming and light calculations are written in Rattle. AnTT checked both routes in the tube model. The narrowest radius is 2.15 body lengths. The swimmer needs at most 1.13. That leaves a way through, even at full squeeze. Current, steering and the town’s shellwork are outside the proof.<br>

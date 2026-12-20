@@ -54,6 +54,22 @@ fn light(balance: f32, food: f32, cost: f32, dt: f32) -> f32 {
     if after < 0.0 { 0.0 } else if after > 100.0 { 100.0 } else { after }
 }
 
+// The net catches food as well as algae. One catch feeds one bed.
+// The inherited lamps pulse with the whale. A swimmer may lend light
+// for a faster harvest. These units are fictional.
+fn radiance(broods: f32, pulse: f32, shine: f32) -> f32 {
+    (1.0 + 0.32 * broods) * (1.0 + 0.23 * pulse) + 3.0 * shine
+}
+
+fn bloom(size: f32, glow: f32, dt: f32) -> f32 {
+    clamp(size + glow * dt / 15.0)
+}
+
+// Downstream velocity in fractions of the fishing screen per second.
+fn drift(flow: f32, weight: f32) -> f32 {
+    (0.23 + 0.22 * clamp((flow + 1.0) / 10.0)) * weight
+}
+
 // Native smoke checks. Distinct failures have distinct exit statuses.
 fn main() -> u8 {
     let peak = pressure(10.85);
@@ -66,5 +82,8 @@ fn main() -> u8 {
     if surge(1.0, 0.0, 10.85, peak) < 8.0 { return 7; }
     if velocity(0.0, 1.0, 0.0, 1.0, 0.01) > 0.02 { return 8; }
     if light(72.0, 0.0, 24.0, 0.0) != 48.0 { return 9; }
+    if radiance(0.0, 0.0, 1.0) != 4.0 { return 10; }
+    if bloom(0.5, 1.0, 15.0) != 1.0 { return 11; }
+    if drift(8.0, 1.0) < 0.4 { return 12; }
     0
 }
