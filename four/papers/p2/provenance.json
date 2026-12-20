@@ -636,9 +636,8 @@
      "claim": "how many stars' lives the boundary criterion moves by more than 2%",
      "before": "18/45, Schwarzschild's column still on the earlier gas: across the two gases the helium-3 stars would have read as longer under Ledoux",
      "after": "both columns on the audited gas: the same count, two stars in and two out (G 10⁻¹⁷ s 1.65 1.6 and 2.0 in, s 1.65 2.5 and s 1.7 0.82 out); Ledoux always the shorter; v2's runaway at s 1.65 2.0 does not recur",
-     "check": "bracketMoved",
-     "now": "18/45",
-     "unit": "stars moved / compared"
+     "unit": "stars moved / compared",
+     "then": "18/45"
     }
    ],
    "held": [
@@ -809,6 +808,14 @@
      "after": "on the corrected analogues",
      "check": "metalsBand1",
      "now": "1.8–6.0"
+    },
+    {
+     "claim": "how many stars' lives the boundary criterion moves by more than 2%",
+     "before": "18/45 (f02 / f02s, the network before helium-3's capture)",
+     "after": "both columns on the corrected network (he3f / he3fs, evolve4-33 and -34). Of the G 10⁻¹⁷ ladder stars both comparisons hold, five moved in (s 1.55 1.25; s 1.6 1.6, 2.0, 2.5, 4.0) and four out (s 1.55 1.6; s 1.65 1.6, 2.0; s 1.8 2.5); the analogues are new stars at new masses: six of the seven that moved before still do (G 10⁻¹¹ s 1.65; 10⁻¹⁴ s 1.6, 1.65; 10⁻¹⁷ s 1.6, 1.65; 10⁻²⁰ s 1.7), G 10⁻¹⁷ s 1.55 joins them, and G 10⁻¹¹ s 1.6 leaves the comparison (it stops on Schwarzschild at central hydrogen 0.027, already 14% past Ledoux's whole life). Ledoux is still the shorter side wherever the two differ; the largest gap is now the G 10⁻¹⁷ s 1.6 analogue, 52% (was 46%). G 10⁻¹¹ s 1.55 stops on Schwarzschild at central hydrogen 0.0027, 20.79 Gyr (Ledoux finished at 20.32): a lower bound, not compared",
+     "check": "bracketMoved",
+     "now": "19/49",
+     "unit": "stars moved / compared"
     }
    ]
   },

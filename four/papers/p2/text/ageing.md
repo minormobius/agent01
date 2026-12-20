@@ -86,8 +86,9 @@ at most {{egM2}}% (its life by {{egM2life}}). Contraction supplies a few parts i
 and rises to {{egM2C}} of the 2 M☉ star's as its core runs dry. Against the earlier runs, which had no such term, an
 older quadrature for the pinned gravity and stirred cores burnt shell by shell, the four-dimensional lives come out
 {{bProdLo}}–{{bProdHi}} shorter wherever the edge of the core does not matter; most of that is the gravity. The stars at
-$s$ ≥ 1.8 are the exception, {{bProdHeLo}}–{{bProdHeHi}} longer: their gas is now counted with its helium-3 (audit F02), which
-lengthens them by more than the gravity shortens them.
+$s$ ≥ 1.8 are the exception, {{bProdHeLo}}–{{bProdHeHi}} longer: their helium-3, which the earlier runs left as ash, now
+burns on to helium-4 (section 2 of the paper), more energy from each proton, and their gas is counted with it (audit F02);
+together these lengthen them by more than the gravity shortens them.
 
 **The edge of a stirred core.** A stirred core that shrinks leaves behind it a gradient of composition, hydrogen
 rising outward through the layers it once mixed. If later the core wants to grow again, Schwarzschild's criterion mixes
@@ -100,13 +101,12 @@ semiconvective mixing: the stand-in is not shown to be a limit of it, and oversh
 within 2%. Every other one is shorter under Ledoux: {{bMidN}} by {{bMidLo}}–{{bMidHi}}, and {{bBigN}} by
 {{bBigLo}}–{{bBigHi}} (the table below). In each, at some point in its life the unstable region runs past the mixed core
 into hydrogen-richer layers that Ledoux holds back. What that costs a star is not simply how far it runs: up to
-{{bRegrowMax}} of the mass, in stars that agree as well as in those that do not. Our own stars move the same way and less: {{bOursMove}}. On the earlier gas one star under Schwarzschild, at G = 10^−17^, s = 1.65 and 2.0 M~Ch~, mixed its regrowing core into
-fresh hydrogen in a single step and its run stopped; on the audited gas it finishes, and Ledoux's life is {{b165}} shorter. The ages quoted are Ledoux's, the
+{{bRegrowMax}} of the mass, in stars that agree as well as in those that do not. Our own stars move the same way and less: {{bOursMove}}. On the earliest gas one star under Schwarzschild, at G = 10^−17^, s = 1.65 and 2.0 M~Ch~, mixed its regrowing core into
+fresh hydrogen in a single step and its run stopped; on the present network it finishes both ways, the two within {{b165}}. Some stars stop on Schwarzschild late in their main sequence after their Ledoux twin has finished, and are not counted: {{bLateS}}. Their Schwarzschild lives are lower bounds, already longer. The ages quoted are Ledoux's, the
 side that carries every star cleanly, with Schwarzschild's beside them in `data/bracket4.json`. Neither side has
 overshoot, which in our own stars above about 1.2 M☉ mixes past the convective edge and lengthens their lives; it would
-lengthen the regrowing stars' further still. **This comparison, and the table, are from the network before helium-3's
-capture** (both columns on the audited gas: Ledoux tag f02, Schwarzschild f02s). The ages above are on the present
-network (tag he3f); its Schwarzschild column (he3fs) is still running, and the comparison will be redrawn from it.
+lengthen the regrowing stars' further still. Both columns are on the present network (Ledoux tag he3f, Schwarzschild
+he3fs); on the network before helium-3's capture the count was {{bMovedF02}}, and which stars moved is in supplement S1.
 
 {{bTable}}
 

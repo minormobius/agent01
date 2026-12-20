@@ -50,7 +50,7 @@ cores near our strength, and 6–20% off in the helium-3 layers of stars at $s$ 
 been rerun on Ledoux's edge with the corrected code (runs evolve4-30 to -30g, the last star carried on in evolve4-31b): the helium-3 stars live 10–29% longer to
 exhaustion, the stars near our strength 1–7%, the rest within about 1%, and all twelve of the earlier tracks' stops
 recur at the same central hydrogen. Section 4's ages and held ash are from these tracks (the ledger's stage
-"audit"). Schwarzschild's column is rerun the same way (evolve4-31 to -31h, tag f02s), and the edge comparison is redone on it: Ledoux is still the shorter side wherever the two differ, and the stars it moves by more than 2% are 18 of 45, as before; four of the earlier Schwarzschild stops recur at the same central hydrogen (G 10^−17^, s 1.5152, 1.0 M~Ch~ at 0.0551 against 0.0550), and its one runaway (G 10^−17^, s 1.65, 2.0 M~Ch~) does not. Four stars whose Ledoux runs stop were still burning on Schwarzschild when the rerun ended (G 10^−17^, s 1.5152, 0.78 M~Ch~ at central hydrogen 0.176, just short of the earlier stop at 0.175, and 1.25 M~Ch~ at 0.027; s 1.55 at G 10^−11^ and 10^−14^ at 0.038 and 0.008): their Schwarzschild lives are lower bounds, and none enters the comparison. The second generation and the explosion chain are not rerun (the latter is blocked by
+"audit"). Schwarzschild's column is rerun the same way (evolve4-31 to -31h, tag f02s), and the edge comparison is redone on it: Ledoux is still the shorter side wherever the two differ, and the stars it moves by more than 2% were 18 of 45, as before; four of the earlier Schwarzschild stops recur at the same central hydrogen (G 10^−17^, s 1.5152, 1.0 M~Ch~ at 0.0551 against 0.0550), and its one runaway (G 10^−17^, s 1.65, 2.0 M~Ch~) does not. Four stars whose Ledoux runs stop were still burning on Schwarzschild when the rerun ended (G 10^−17^, s 1.5152, 0.78 M~Ch~ at central hydrogen 0.176, just short of the earlier stop at 0.175, and 1.25 M~Ch~ at 0.027; s 1.55 at G 10^−11^ and 10^−14^ at 0.038 and 0.008): their Schwarzschild lives are lower bounds, and none enters the comparison. The second generation and the explosion chain are not rerun (the latter is blocked by
 F01).
 
 **F03 (high): "Ledoux" is a stand-in. Text corrected; the criterion itself is not implemented.** The rule that runs
@@ -291,7 +291,7 @@ age to within its step control.
 
 **What we found:** of the 32 Sun analogues, 31 burn half their central hydrogen, in 9.7–153 Gyr.
 At $s$ = 1.5152 and $G$ = 10^−14^, 10^−17^ and 10^−20^ of ours: 37, 108, 153 Gyr. On Ledoux's and Schwarzschild's criteria for the
-stirred core's edge, 27 of 45 stars agree to 2% and the rest part by up to 46%.
+stirred core's edge, 30 of 49 stars agree to 2% and the rest part by up to 52%.
 
 **Agreement:** a re-run's half-hydrogen age within 1%.
 

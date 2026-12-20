@@ -123,7 +123,7 @@ Each line says how it stands: **computed** (the book's own calculation, checked 
 - **The energy of contraction** (computed; section 4). In every final run. It moves our Sun by at most {{egSun}}% and a
   2 M☉ star to the end of its hydrogen by at most {{egM2}}%. With it, a new quadrature for the pinned gravity and the
   stirred core burnt as one zone, the four-dimensional lives come out {{bProdLo}}–{{bProdHi}} shorter than the earlier
-  runs' where the core's edge does not matter, except at $s$ ≥ 1.8, {{bProdHeLo}}–{{bProdHeHi}} longer for their helium-3 (F02).
+  runs' where the core's edge does not matter, except at $s$ ≥ 1.8, {{bProdHeLo}}–{{bProdHeHi}} longer, their helium-3 now burnt on to helium-4 and counted in the gas (F02).
 - **The edge of a stirred core** (computed; section 4). Ledoux against Schwarzschild over {{bN}} stars aged both ways:
   {{bClose}} within 2%, {{bMidN}} shorter by {{bMidLo}}–{{bMidHi}} and {{bBigN}} by {{bBigLo}}–{{bBigHi}} under Ledoux;
   ours {{bOursMove}}.
@@ -206,7 +206,7 @@ once aged than any other, and stalls early: the zero-age choice of analogue is n
 4. **The depth of the valley** (sandbox). An explosion with a density profile, each layer burnt at its own density,
    would set how much matter lands between the rock row and the band, where the model now puts none.
 5. **Writing it up.** Restructured from a storyboard (2026-12-20): a main article of six sections and supplements S1–S6
-   ([the paper](paper.html)); next, the edge comparison redrawn on the present network, then freeze and audit A10.
+   ([the paper](paper.html)); the edge comparison is redrawn on the present network; next, freeze and audit A10.
 
 ## How it was built
 

@@ -64,7 +64,7 @@ for the stirred core. Each point is shaded by how much of the star is past heliu
 a run that stops where its stirred core switches off, a lower bound; the lowest stops just short of half its hydrogen.
 Where the same star on Schwarzschild's edge is on the same network and differs by more than 2%, a small diamond on a
 stem gives it: the gap is where a core that shrank grows back into the hydrogen-richer layers it left (the edge of a
-stirred core, below). Until the Schwarzschild column on the present network is in, only stars whose track the network did not move can carry one. The
+stirred core, below).  The
 dashed line is the 4.6 Gyr S3's convention gave every analogue.](../figures/ages.svg)
 
 **Where the stirred core switches off.** At that strength three analogues stop at the same point in the core's
@@ -85,9 +85,10 @@ flares or the method has met its edge is open.
 at most 0.14% (its life by 0.05%). Contraction supplies a few parts in 10⁴ of the Sun's light (0.03%)
 and rises to 1.3% of the 2 M☉ star's as its core runs dry. Against the earlier runs, which had no such term, an
 older quadrature for the pinned gravity and stirred cores burnt shell by shell, the four-dimensional lives come out
-1%–11% shorter wherever the edge of the core does not matter; most of that is the gravity. The stars at
-$s$ ≥ 1.8 are the exception, 2%–9% longer: their gas is now counted with its helium-3 (audit F02), which
-lengthens them by more than the gravity shortens them.
+6%–14% shorter wherever the edge of the core does not matter; most of that is the gravity. The stars at
+$s$ ≥ 1.8 are the exception, 19%–55% longer: their helium-3, which the earlier runs left as ash, now
+burns on to helium-4 (section 2 of the paper), more energy from each proton, and their gas is counted with it (audit F02);
+together these lengthen them by more than the gravity shortens them.
 
 **The edge of a stirred core.** A stirred core that shrinks leaves behind it a gradient of composition, hydrogen
 rising outward through the layers it once mixed. If later the core wants to grow again, Schwarzschild's criterion mixes
@@ -96,38 +97,38 @@ gradient of mean particle mass outweighs the excess of the radiative over the ad
 it. What runs instead is a stand-in: the stirred core takes a layer only while that layer's hydrogen is within 0.02 of
 the core's mixed mean, and leaves the rest of the unstable run unmixed. Below, "Ledoux" names that rule. Every star here
 is aged both ways, and the gap between the two is a measure of how much the edge's treatment matters, not a bracket on
-semiconvective mixing: the stand-in is not shown to be a limit of it, and overshoot is in neither. Of the 45 four-dimensional stars aged to their end both ways, 27 agree to
-within 2%. Every other one is shorter under Ledoux: 6 by 2%–9%, and 12 by
-11%–46% (the table below). In each, at some point in its life the unstable region runs past the mixed core
+semiconvective mixing: the stand-in is not shown to be a limit of it, and overshoot is in neither. Of the 49 four-dimensional stars aged to their end both ways, 30 agree to
+within 2%. Every other one is shorter under Ledoux: 8 by 2%–9%, and 11 by
+13%–52% (the table below). In each, at some point in its life the unstable region runs past the mixed core
 into hydrogen-richer layers that Ledoux holds back. What that costs a star is not simply how far it runs: up to
-0.082 of the mass, in stars that agree as well as in those that do not. Our own stars move the same way and less: 5% shorter at 1.25 M☉ and 6% shorter at 1.6 M☉, 1, 2 and 3 M☉ within 1%, and 0.6 and 0.8 M☉ outliving the 20 Gyr limit either way. On the earlier gas one star under Schwarzschild, at G = 10^−17^, s = 1.65 and 2.0 M~Ch~, mixed its regrowing core into
-fresh hydrogen in a single step and its run stopped; on the audited gas it finishes, and Ledoux's life is 9% shorter. The ages quoted are Ledoux's, the
+0.092 of the mass, in stars that agree as well as in those that do not. Our own stars move the same way and less: 5% shorter at 1.25 M☉ and 6% shorter at 1.6 M☉, 1, 2 and 3 M☉ within 1%, and 0.6 and 0.8 M☉ outliving the 20 Gyr limit either way. On the earliest gas one star under Schwarzschild, at G = 10^−17^, s = 1.65 and 2.0 M~Ch~, mixed its regrowing core into
+fresh hydrogen in a single step and its run stopped; on the present network it finishes both ways, the two within 1%. Some stars stop on Schwarzschild late in their main sequence after their Ledoux twin has finished, and are not counted: G = 10^−11^, s = 1.55 (0.3319 M~Ch~), central hydrogen 0.0027 at 20.79 Gyr against Ledoux's whole 20.32; G = 10^−11^, s = 1.6 (0.2763 M~Ch~), central hydrogen 0.0272 at 25.11 Gyr against Ledoux's whole 22.02. Their Schwarzschild lives are lower bounds, already longer. The ages quoted are Ledoux's, the
 side that carries every star cleanly, with Schwarzschild's beside them in `data/bracket4.json`. Neither side has
 overshoot, which in our own stars above about 1.2 M☉ mixes past the convective edge and lengthens their lives; it would
-lengthen the regrowing stars' further still. **This comparison, and the table, are from the network before helium-3's
-capture** (both columns on the audited gas: Ledoux tag f02, Schwarzschild f02s). The ages above are on the present
-network (tag he3f); its Schwarzschild column (he3fs) is still running, and the comparison will be redrawn from it.
+lengthen the regrowing stars' further still. Both columns are on the present network (Ledoux tag he3f, Schwarzschild
+he3fs); on the network before helium-3's capture the count was 18 of 45, and which stars moved is in supplement S1.
 
 | $G$ (× ours) | $s$ | mass (M~Ch~) | Ledoux shorter by | Ledoux (Gyr) | Schwarzschild (Gyr) |
 |---|---|---|---|---|---|
-| 10^−14^ | 1.65 | 0.4078 | 46% | 32 | 60 |
-| 10^−14^ | 1.6 | 0.4623 | 42% | 17 | 30 |
-| 10^−17^ | 1.7 | 1.6 | 35% | 1.9 | 2.9 |
-| 10^−17^ | 1.6 | 0.9245 | 35% | 31 | 48 |
-| 10^−17^ | 1.7 | 2 | 33% | 0.78 | 1.2 |
-| 10^−17^ | 1.8 | 4 | 31% | 0.047 | 0.067 |
-| 10^−17^ | 1.7 | 1.25 | 27% | 6.4 | 8.7 |
-| 10^−17^ | 1.65 | 0.9024 | 26% | 40 | 54 |
-| 10^−20^ | 1.7 | 2.41 | 24% | 31 | 41 |
-| 10^−11^ | 1.6 | 0.2827 | 22% | 18 | 23 |
-| 10^−17^ | 1.65 | 1.25 | 17% | 11 | 13 |
-| 10^−17^ | 1.7 | 2.5 | 11% | 0.42 | 0.48 |
-| 10^−11^ | 1.65 | 0.2316 | 9% | 43 | 48 |
-| 10^−17^ | 1.65 | 2 | 9% | 1.5 | 1.7 |
-| 10^−17^ | 1.65 | 1.6 | 7% | 4.1 | 4.4 |
-| 10^−17^ | 1.8 | 2.5 | 7% | 0.38 | 0.41 |
-| 10^−17^ | 1.6 | 1.25 | 5% | 11 | 12 |
-| 10^−17^ | 1.55 | 1.6 | 2% | 4.4 | 4.5 |
+| 10^−17^ | 1.6 | 0.9188 | 52% | 22 | 47 |
+| 10^−17^ | 1.65 | 0.929 | 49% | 24 | 48 |
+| 10^−17^ | 1.7 | 2 | 43% | 0.67 | 1.2 |
+| 10^−14^ | 1.6 | 0.4603 | 35% | 20 | 31 |
+| 10^−17^ | 1.7 | 2.5 | 34% | 0.29 | 0.45 |
+| 10^−17^ | 1.7 | 1.6 | 31% | 2.2 | 3.2 |
+| 10^−14^ | 1.65 | 0.4476 | 30% | 25 | 36 |
+| 10^−17^ | 1.8 | 4 | 23% | 0.055 | 0.071 |
+| 10^−20^ | 1.7 | 2.523 | 15% | 33 | 38 |
+| 10^−17^ | 1.6 | 1.25 | 15% | 9.6 | 11 |
+| 10^−17^ | 1.7 | 1.25 | 13% | 8.6 | 9.9 |
+| 10^−17^ | 1.65 | 1.25 | 9% | 10 | 11 |
+| 10^−11^ | 1.65 | 0.2504 | 8% | 30 | 33 |
+| 10^−17^ | 1.6 | 1.6 | 4% | 3.8 | 4 |
+| 10^−17^ | 1.55 | 0.9533 | 3% | 51 | 53 |
+| 10^−17^ | 1.55 | 1.25 | 3% | 14 | 14 |
+| 10^−17^ | 1.6 | 2.5 | 3% | 0.61 | 0.63 |
+| 10^−17^ | 1.6 | 2 | 2% | 1.5 | 1.5 |
+| 10^−17^ | 1.6 | 4 | 2% | 0.096 | 0.098 |
 
 Table: **The stars whose lives the edge of a stirred core moves by more than 2%**, largest first: each star's life to central hydrogen 10⁻³ on Ledoux's edge and on Schwarzschild's (`data/bracket4.json`).
 

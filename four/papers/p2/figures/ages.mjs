@@ -4,7 +4,7 @@
    the share of the star's mass past helium when its run ends (white none, dark 30%); a ring marks a run that stops where its
    stirred core switches off (a lower bound). A small diamond on a thin stem gives the same star on Schwarzschild's edge
    (data/bracket4.json) where the two differ by more than 2%: the no-overshoot limits of semiconvective mixing. The dashed
-   line is the 4.6 Gyr section 3's convention gave every analogue. Writes ages.svg beside it.
+   line is the 4.6 Gyr the zero-age convention (supplement S3) gave every analogue. Writes ages.svg beside it.
      node four/papers/p2/figures/ages.mjs */
 import { readFileSync, writeFileSync } from "node:fs";
 const A = JSON.parse(readFileSync(new URL("../data/ages4.json", import.meta.url), "utf8")), H = JSON.parse(readFileSync(new URL("../data/ash4.json", import.meta.url), "utf8")), BR = JSON.parse(readFileSync(new URL("../data/bracket4.json", import.meta.url), "utf8"));
@@ -28,7 +28,7 @@ let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Ht}" font-f
 s += `<text x="${L}" y="${T - 18}" font-weight="600">Four-dimensional Sun analogues, aged: how long the centre takes to burn half its hydrogen</text>`;
 const swCount = stars.filter((x) => x.half && swHalf(x)).length;
 for (const t of [2, 5, 10, 20, 50, 100, 200]) s += `<line x1="${L}" x2="${R}" y1="${Y(t)}" y2="${Y(t)}" stroke="#eee"/><text x="${L - 6}" y="${Y(t) + 4}" text-anchor="end" fill="#555">${t}</text>`;
-s += `<line x1="${L}" x2="${R}" y1="${Y(4.6)}" y2="${Y(4.6)}" stroke="#888" stroke-dasharray="5 4"/><text x="${R - 4}" y="${Y(4.6) - 5}" text-anchor="end" fill="#666">4.6 Gyr: section 3's convention</text>`;
+s += `<line x1="${L}" x2="${R}" y1="${Y(4.6)}" y2="${Y(4.6)}" stroke="#888" stroke-dasharray="5 4"/><text x="${R - 4}" y="${Y(4.6) - 5}" text-anchor="end" fill="#666">4.6 Gyr: the zero-age convention</text>`;
 for (const sv of S) s += `<text x="${X(sv)}" y="${B + 16}" text-anchor="middle" fill="#555">${sv}</text>`;
 s += `<text x="${(L + R) / 2}" y="${B + 34}" text-anchor="middle">strength of the nucleon force, s (1.5152 nearest ours)</text>`;
 s += `<text transform="translate(${L - 44},${(T + B) / 2}) rotate(-90)" text-anchor="middle">Gyr to half the central hydrogen</text>`;

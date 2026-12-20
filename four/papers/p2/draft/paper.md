@@ -10,7 +10,7 @@ four.mino.mobi
 :::
 
 ::: p-notice
-**Draft.** The ages are on the present network; section 4's comparison of the stirred core's two edges is being redrawn on it. What changed in the work, and why, is [supplement S1](stages.html) and the [audit sheet](audit.html).
+**Draft.** The ages and section 4's comparison of the stirred core's two edges are on the present network. What changed in the work, and why, is [supplement S1](stages.html) and the [audit sheet](audit.html).
 :::
 
 ## Abstract {.unnumbered}
@@ -204,7 +204,7 @@ $s$ = 1.5152: 37, 108, 153 Gyr from G = 10^−14^ to 10^−20^. Time is not what
 gravity (a line per $G$, in multiples of ours), the time the centre takes to burn half its hydrogen. Each point is shaded
 by how much of the star is past helium when its run ends. A dashed ring marks a run that stops where its stirred core
 switches off, a lower bound; the lowest stops just short of half its hydrogen. Where the same star on Schwarzschild's
-edge differs by more than 2%, a small diamond on a stem gives it. Until the Schwarzschild column on the present network is in, only stars whose track the network did not move can carry one. The dashed line is
+edge differs by more than 2%, a small diamond on a stem gives it.  The dashed line is
 4.6 Gyr.](../figures/ages.svg)
 
 **Burning past helium on the main sequence.** In our world a Sun-like star makes only helium while it burns hydrogen,
@@ -224,9 +224,8 @@ core, which matters more here than in ours. A core that shrinks leaves a gradien
 later grows it meets that gradient. Schwarzschild's criterion mixes the layers in as soon as they turn unstable, fresh
 hydrogen with them; the ages here use a stand-in for Ledoux's, which takes a layer only while its hydrogen is within 0.02
 of the core's mixed mean. The stand-in is not shown to be a limit of semiconvective mixing, and overshoot is in neither.
-Aged both ways (on the network before helium-3's capture; the present network's Schwarzschild column is being redrawn,
-[S4](ageing.html)), 27 of 45 stars agree to within 2% and the rest are shorter under the stand-in, by up to
-46%: the stars whose cores shrink and regrow. Our own stars move the same way and less.
+Aged both ways ([S4](ageing.html)), 30 of 49 stars agree to within 2% and the rest are shorter under the stand-in, by up to
+52%: the stars whose cores shrink and regrow. Our own stars move the same way and less.
 
 The second is where the stirred core switches off. At $s$ = 1.5152 the proton captures that stir the core, oitrogen to
 pxygen-20, run out of oitrogen; the stirred core vanishes and the centre contracts faster than a structure in complete

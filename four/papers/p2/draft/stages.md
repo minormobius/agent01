@@ -22,7 +22,7 @@ none: their results were read as they came. That is said plainly rather than rec
 failed, or when it introduced or replaced a convention. Bugs found and fixed on the way are not stages; they are in the
 code's history. Each stage lists what it replaced and by what, the runs behind it, what moved (with the earlier value
 and where it was recorded), and what held. The earlier values are historical: by their nature they are no longer in the
-data. Of the 78 entries, 31 are marked ✓: the value given is recomputed from the committed data each
+data. Of the 79 entries, 31 are marked ✓: the value given is recomputed from the committed data each
 time the paper is built, and the build stops if they disagree. 0 marked ⧗ waits on a run in progress.
 
 ### S1.1 Proton + proton computed (2026-11-11)
@@ -303,7 +303,7 @@ time the paper is built, and the build stops if they disagree. 0 marked ⧗ wait
 |---|---|---|
 | the 4D Sun analogue's life | 9.1–148 Gyr (helium-3 counted as helium-4 in the gas) | the range below; the helium-3 stars live 10–29% longer to exhaustion, the stars near our strength 1–7% |
 | elements past helium in an aged analogue at s ≤ 1.55, as a share of its mass | 7–28% | from the audited tracks; the s 1.5152 and s 1.55 analogues stop where the earlier tracks did (lower bounds) |
-| how many stars' lives the boundary criterion moves by more than 2% | 18/45, Schwarzschild's column still on the earlier gas: across the two gases the helium-3 stars would have read as longer under Ledoux | both columns on the audited gas: the same count, two stars in and two out (G 10⁻¹⁷ s 1.65 1.6 and 2.0 in, s 1.65 2.5 and s 1.7 0.82 out); Ledoux always the shorter; v2's runaway at s 1.65 2.0 does not recur ✓ |
+| how many stars' lives the boundary criterion moves by more than 2% | 18/45, Schwarzschild's column still on the earlier gas: across the two gases the helium-3 stars would have read as longer under Ledoux | both columns on the audited gas: the same count, two stars in and two out (G 10⁻¹⁷ s 1.65 1.6 and 2.0 in, s 1.65 2.5 and s 1.7 0.82 out); Ledoux always the shorter; v2's runaway at s 1.65 2.0 does not recur |
 
 | what held | |
 |---|---|
@@ -370,6 +370,7 @@ time the paper is built, and the build stops if they disagree. 0 marked ⧗ wait
 | the 4D Sun analogue's life | 9.6–147 Gyr (the f02 tracks, the network before helium-3's capture) | on the corrected network, 32 analogues (three new: G 10⁻¹¹ s 1.7, 1.75, G 10⁻¹⁴ s 1.7) ✓ |
 | elements past helium in an aged analogue at s ≤ 1.55, as a share of its mass | 7–27% | the G 10⁻¹⁷ s 1.5152 analogue now runs past its core switch-off to Xc 0.035 (it stopped at 0.371) and holds 39%: a run that went further, not new physics; the rest move by a few points ✓ |
 | what the first stars' metals do to the next generation's opacity | 1.8–5.8 (at Z 0.01, on the f02 analogues) | on the corrected analogues ✓ |
+| how many stars' lives the boundary criterion moves by more than 2% | 18/45 (f02 / f02s, the network before helium-3's capture) | both columns on the corrected network (he3f / he3fs, evolve4-33 and -34). Of the G 10⁻¹⁷ ladder stars both comparisons hold, five moved in (s 1.55 1.25; s 1.6 1.6, 2.0, 2.5, 4.0) and four out (s 1.55 1.6; s 1.65 1.6, 2.0; s 1.8 2.5); the analogues are new stars at new masses: six of the seven that moved before still do (G 10⁻¹¹ s 1.65; 10⁻¹⁴ s 1.6, 1.65; 10⁻¹⁷ s 1.6, 1.65; 10⁻²⁰ s 1.7), G 10⁻¹⁷ s 1.55 joins them, and G 10⁻¹¹ s 1.6 leaves the comparison (it stops on Schwarzschild at central hydrogen 0.027, already 14% past Ledoux's whole life). Ledoux is still the shorter side wherever the two differ; the largest gap is now the G 10⁻¹⁷ s 1.6 analogue, 52% (was 46%). G 10⁻¹¹ s 1.55 stops on Schwarzschild at central hydrogen 0.0027, 20.79 Gyr (Ledoux finished at 20.32): a lower bound, not compared ✓ |
 
 ### S1.25 The network’s time integration given error control (audit A9, Astra) (2026-12-15)
 

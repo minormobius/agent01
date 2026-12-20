@@ -54,8 +54,7 @@ core, which matters more here than in ours. A core that shrinks leaves a gradien
 later grows it meets that gradient. Schwarzschild's criterion mixes the layers in as soon as they turn unstable, fresh
 hydrogen with them; the ages here use a stand-in for Ledoux's, which takes a layer only while its hydrogen is within 0.02
 of the core's mixed mean. The stand-in is not shown to be a limit of semiconvective mixing, and overshoot is in neither.
-Aged both ways (on the network before helium-3's capture; the present network's Schwarzschild column is being redrawn,
-[S4](ageing.html)), {{bClose}} of {{bN}} stars agree to within 2% and the rest are shorter under the stand-in, by up to
+Aged both ways ([S4](ageing.html)), {{bClose}} of {{bN}} stars agree to within 2% and the rest are shorter under the stand-in, by up to
 {{bBigHi}}: the stars whose cores shrink and regrow. Our own stars move the same way and less.
 
 The second is where the stirred core switches off. At $s$ = 1.5152 the proton captures that stir the core, oitrogen to

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="f948703c63bb7e0e61b12a19c8e38ece5897be68586c0f30db46c72ad83234e4" />
+<meta name="source-sha256" content="ae14fd417a86dc860aa488f3727db8b0687895193ec0e44394497979fc8f4343" />
 <title>Paper 4 · Supplement S1: how the model was built, and what each stage changed</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../../p1/paper.css" />
@@ -47,7 +47,7 @@ way are not stages; they are in the code’s history. Each stage lists
 what it replaced and by what, the runs behind it, what moved (with the
 earlier value and where it was recorded), and what held. The earlier
 values are historical: by their nature they are no longer in the data.
-Of the 78 entries, 31 are marked ✓: the value given is recomputed from
+Of the 79 entries, 31 are marked ✓: the value given is recomputed from
 the committed data each time the paper is built, and the build stops if
 they disagree. 0 marked ⧗ waits on a run in progress.</p>
 <h3 id="s1.1-proton-proton-computed-2026-11-11">S1.1 Proton + proton
@@ -1204,8 +1204,8 @@ where the earlier tracks did (lower bounds)</td>
 two gases the helium-3 stars would have read as longer under Ledoux</td>
 <td>both columns on the audited gas: the same count, two stars in and
 two out (G 10⁻¹⁷ s 1.65 1.6 and 2.0 in, s 1.65 2.5 and s 1.7 0.82 out);
-Ledoux always the shorter; v2’s runaway at s 1.65 2.0 does not recur
-✓</td>
+Ledoux always the shorter; v2’s runaway at s 1.65 2.0 does not
+recur</td>
 </tr>
 </tbody>
 </table></div>
@@ -1545,6 +1545,23 @@ not new physics; the rest move by a few points ✓</td>
 opacity</td>
 <td>1.8–5.8 (at Z 0.01, on the f02 analogues)</td>
 <td>on the corrected analogues ✓</td>
+</tr>
+<tr class="even">
+<td>how many stars’ lives the boundary criterion moves by more than
+2%</td>
+<td>18/45 (f02 / f02s, the network before helium-3’s capture)</td>
+<td>both columns on the corrected network (he3f / he3fs, evolve4-33 and
+-34). Of the G 10⁻¹⁷ ladder stars both comparisons hold, five moved in
+(s 1.55 1.25; s 1.6 1.6, 2.0, 2.5, 4.0) and four out (s 1.55 1.6; s 1.65
+1.6, 2.0; s 1.8 2.5); the analogues are new stars at new masses: six of
+the seven that moved before still do (G 10⁻¹¹ s 1.65; 10⁻¹⁴ s 1.6, 1.65;
+10⁻¹⁷ s 1.6, 1.65; 10⁻²⁰ s 1.7), G 10⁻¹⁷ s 1.55 joins them, and G 10⁻¹¹
+s 1.6 leaves the comparison (it stops on Schwarzschild at central
+hydrogen 0.027, already 14% past Ledoux’s whole life). Ledoux is still
+the shorter side wherever the two differ; the largest gap is now the G
+10⁻¹⁷ s 1.6 analogue, 52% (was 46%). G 10⁻¹¹ s 1.55 stops on
+Schwarzschild at central hydrogen 0.0027, 20.79 Gyr (Ledoux finished at
+20.32): a lower bound, not compared ✓</td>
 </tr>
 </tbody>
 </table></div>

@@ -58,8 +58,8 @@ lives from a frozen zero-age core, and then put them in a galaxy. Six things cam
    on the drop's single most bound nucleus.)
 5. **Where a stirred core's edge is drawn matters for some stars, and the two choices bracket their lives.** Every star
    is aged twice, its stirred core's edge set by Ledoux's criterion and by Schwarzschild's: slow (semiconvective) mixing at
-   its two limits, none and instant, with no overshoot in either. 27 of 45 agree to within 2%. Where a core
-   regrows into the gradient it left behind, Ledoux's lives are up to 46% shorter. The ages quoted are Ledoux's,
+   its two limits, none and instant, with no overshoot in either. 30 of 49 agree to within 2%. Where a core
+   regrows into the gradient it left behind, Ledoux's lives are up to 52% shorter. The ages quoted are Ledoux's,
    with Schwarzschild's beside them. Near our strength ($s$ = 1.5152) the runs stop where the stirred core switches off as
    its oitrogen runs out, so those ages are lower bounds.
 6. **A galaxy of these stars fills its gas with the heavy band within a few gigayears.** Put the first stars in a
@@ -122,10 +122,10 @@ Each line says how it stands: **computed** (the book's own calculation, checked 
   that point re-solves; five stars of the $s$ = 1.5152 mass ladder stop the same way. Their ages are lower bounds.
 - **The energy of contraction** (computed; section 4). In every final run. It moves our Sun by at most 0.099% and a
   2 M☉ star to the end of its hydrogen by at most 0.14%. With it, a new quadrature for the pinned gravity and the
-  stirred core burnt as one zone, the four-dimensional lives come out 1%–11% shorter than the earlier
-  runs' where the core's edge does not matter, except at $s$ ≥ 1.8, 2%–9% longer for their helium-3 (F02).
-- **The edge of a stirred core** (computed; section 4). Ledoux against Schwarzschild over 45 stars aged both ways:
-  27 within 2%, 6 shorter by 2%–9% and 12 by 11%–46% under Ledoux;
+  stirred core burnt as one zone, the four-dimensional lives come out 6%–14% shorter than the earlier
+  runs' where the core's edge does not matter, except at $s$ ≥ 1.8, 19%–55% longer, their helium-3 now burnt on to helium-4 and counted in the gas (F02).
+- **The edge of a stirred core** (computed; section 4). Ledoux against Schwarzschild over 49 stars aged both ways:
+  30 within 2%, 8 shorter by 2%–9% and 11 by 13%–52% under Ledoux;
   ours 5% shorter at 1.25 M☉ and 6% shorter at 1.6 M☉, 1, 2 and 3 M☉ within 1%, and 0.6 and 0.8 M☉ outliving the 20 Gyr limit either way.
 - **Past the end of the hydrogen** (a first look; one star, on the earlier runs' track, stopped). The 1.25 M~Ch~ star on the explosion line, carried
   220 Myr past it into a red giant: its hydrogen-free core grows from 0.026 to 0.29 M~Ch~ and the star
@@ -206,7 +206,7 @@ once aged than any other, and stalls early: the zero-age choice of analogue is n
 4. **The depth of the valley** (sandbox). An explosion with a density profile, each layer burnt at its own density,
    would set how much matter lands between the rock row and the band, where the model now puts none.
 5. **Writing it up.** Restructured from a storyboard (2026-12-20): a main article of six sections and supplements S1–S6
-   ([the paper](paper.html)); next, the edge comparison redrawn on the present network, then freeze and audit A10.
+   ([the paper](paper.html)); the edge comparison is redrawn on the present network; next, freeze and audit A10.
 
 ## How it was built
 

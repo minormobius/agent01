@@ -1308,6 +1308,17 @@ for games, and this is a modelling programme with publications to come. The game
   G 10⁻¹¹ s 1.55 cut at Xc 0.021, 20.45 Gyr (Ledoux finished at 20.33). **evolve4-33n** runs it alone; then bracket4.
   **Leg n (run 50589336537):** it crawls: Xc 0.021 → 0.0063 in 563 models (20.70 Gyr), ~12% per 60 models, light moving out
   to the stirred core's edge (q 0.164); about 0.15 Gyr more by that rate. **evolve4-33o** carries it on.
+  **Leg o (collected 2026-12-20 18:10Z): the Schwarzschild column is done.** G 10⁻¹¹ s 1.55 stops "no solution past Xc
+  0.0027" at 20.79 Gyr (Ledoux finished at 20.32): a lower bound. **bracket4 on the present network** (`bracket4.mjs
+  ledoux=regen/HE schwarzschild=regen/SH production=regen/PR scan=keep`; SH = the 64 he3fs files from atom4-data + ours'
+  tv2k; no stuck= needed: the four skipped stars enter as cut lower bounds): 49 compared, 30 within 2%, 19 moved (8 by
+  2–9%, 11 by 13–52%), Ledoux always the shorter; largest the G 10⁻¹⁷ s 1.6 analogue −52%. Against f02 / f02s (18 of 45):
+  G 10⁻¹⁷ s 1.55 1.25 and s 1.6 1.6–4.0 in, s 1.55 1.6, s 1.65 1.6 / 2.0 and s 1.8 2.5 out; s 1.65 2.0 now within 1%
+  (gate and text changed). Two stars stop on Schwarzschild after their Ledoux twins finished (G 10⁻¹¹ s 1.55 and 1.6;
+  `bLateS`), named in S4, not counted. Ledger: he3rerun gains bracketMoved now 19/49, the audit stage's becomes `then`
+  (read back as `bMovedF02` in audit F02's history). Figure 3b draws 10 diamonds; `agesDiamonds`' match allows ages4's
+  0.01-Gyr rounding of ladder halves. §4's caveat, the NOTICE's "being redrawn" and S4's "from the network before" are
+  gone. Against production the s ≥ 1.8 stars now run 19–55% longer (helium-3 burnt on, and F02). Next: freeze, Astra A10.
   **The restructure, storyboarded first (PI, 2026-12-20: "Full restructure … a planning pass with a storyboarding exercise
   for the article. I want economy, and to keep the important things … infinity supplemental, but main article should be
   coherent").** `papers/p2/STORYBOARD.md` (agents' copy) and `storyboard.html` (the PI's view; built by hand from a scratch

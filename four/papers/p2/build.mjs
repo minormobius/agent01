@@ -516,7 +516,7 @@ function galaxyV2Numbers(D, near, at, sg, rg) {
 }
 // figure 3 draws a Schwarzschild diamond only where bracket4's Ledoux side is ages4's own track (figures/ages.mjs): say whether any is
 function agesDiamonds() {
-  const A = J("ages4.json"), BR = J("bracket4.json"), same = A.stars.filter((x) => x.half && BR.stars.some((y) => y.G === x.G && y.s === x.s && Math.abs(y.m / x.m - 1) < 0.01 && y.ledoux?.half && Math.abs(y.ledoux.half / x.half - 1) < 1e-3));
+  const A = J("ages4.json"), BR = J("bracket4.json"), same = A.stars.filter((x) => x.half && BR.stars.some((y) => y.G === x.G && y.s === x.s && Math.abs(y.m / x.m - 1) < 0.01 && y.ledoux?.half && Math.abs(y.ledoux.half - x.half) <= Math.max(1e-3 * x.half, 0.006))); // ages4 rounds a ladder star's half to 0.01 Gyr
   const halved = A.stars.filter((x) => x.half).length;
   return { agesDiamonds: same.length === halved ? "" : same.length ? "Until the Schwarzschild column on the present network is in, only stars whose track the network did not move can carry one." : "None is drawn yet: the Schwarzschild column on the present network is still running." };
 }
@@ -532,14 +532,14 @@ function bracketNumbers() {
   const mv = B.ours.filter((x) => x.vsSchwarzschild != null && Math.abs(x.vsSchwarzschild) > 0.01), still = B.ours.filter((x) => x.vsSchwarzschild != null && Math.abs(x.vsSchwarzschild) <= 0.01);
   if (mv.some((x) => x.vsSchwarzschild > 0)) throw new Error("bracket4: one of ours lives longer on Ledoux");
   const r = B.stars.find((x) => x.G === 1e-17 && x.s === 1.65 && x.m === 2);
-  if (!r || r.ledoux?.bound || r.schwarzschild?.bound || !(r.vsSchwarzschild < -0.02)) throw new Error("bracket4: the text says G 1e-17 s 1.65 2.0 finishes both ways on the audited gas, shorter under Ledoux");
+  if (!r || r.ledoux?.bound || r.schwarzschild?.bound || !(Math.abs(r.vsSchwarzschild) <= 0.02)) throw new Error("bracket4: the text says G 1e-17 s 1.65 2.0 finishes both ways on the present network, the two within 2%");
   const sc = (dX) => { const v = B.scan?.runs.find((x) => x.dX === dX); if (!v) throw new Error(`bracket4: no tolerance-scan run at ΔX ${dX}`); return f(v.Xc, 3); };
   return { bN: String(both.length), bClose: String(close.length), bMidN: String(midd.length), bMidLo: pc(Math.max(...hv(midd))), bMidHi: pc(Math.min(...hv(midd))), bBigN: String(big.length), bBigList: big.map(name).join("; "),
     // every star the edge moves by more than 2%, as a table: gravity, strength, mass, both lives, the difference
     bTable: ["| $G$ (× ours) | $s$ | mass (M~Ch~) | Ledoux shorter by | Ledoux (Gyr) | Schwarzschild (Gyr) |", "|---|---|---|---|---|---|",
       ...held.slice().sort((a, b) => a.vsSchwarzschild - b.vsSchwarzschild).map((x) => `| ${Gs(x.G)} | ${x.s} | ${x.m} | ${pc(x.vsSchwarzschild)} | ${sig(x.ledoux.life)} | ${sig(x.schwarzschild.life)} |`)].join("\n"),
     bBigLo: pc(Math.max(...hv(big))), bBigHi: pc(Math.min(...hv(big))), bRegrowMax: sig(Math.max(...both.map((x) => x.regrow))), bProdLo: pc(Math.max(...pv)), bProdHi: pc(Math.min(...pv)), bProdHeLo: pc(Math.min(...pl.map((x) => x.vsProduction))), bProdHeHi: pc(Math.max(...pl.map((x) => x.vsProduction))),
-    bOursMove: `${mv.map((x) => `${pc(x.vsSchwarzschild)} shorter at ${x.m} M☉`).join(" and ")}, ${still.map((x) => x.m).join(", ").replace(/, ([^,]*)$/, " and $1")} M☉ within 1%, and ${B.ours.filter((x) => x.ledoux?.bound === "limit").map((x) => x.m).join(" and ")} M☉ outliving the 20 Gyr limit either way`, b165: pc(r.vsSchwarzschild), bMovedN: `${held.length} of ${both.length}`,
+    bOursMove: `${mv.map((x) => `${pc(x.vsSchwarzschild)} shorter at ${x.m} M☉`).join(" and ")}, ${still.map((x) => x.m).join(", ").replace(/, ([^,]*)$/, " and $1")} M☉ within 1%, and ${B.ours.filter((x) => x.ledoux?.bound === "limit").map((x) => x.m).join(" and ")} M☉ outliving the 20 Gyr limit either way`, b165: pc(r.vsSchwarzschild), bMovedN: `${held.length} of ${both.length}`, bLateS: (() => { const late = B.stars.filter((x) => x.vsSchwarzschild == null && x.ledoux?.life && !x.ledoux.bound && x.schwarzschild?.bound === "stop" && x.schwarzschild.life > x.ledoux.life); if (!late.length) throw new Error("bracket4: the text names Schwarzschild stops past Ledoux's whole life; there are none"); return late.map((x) => `G = ${Gs(x.G)}, s = ${x.s} (${x.m} M~Ch~), central hydrogen ${f(x.schwarzschild.Xc, 4)} at ${f(x.schwarzschild.life, 2)} Gyr against Ledoux's whole ${f(x.ledoux.life, 2)}`).join("; "); })(), bMovedF02: (() => { const e = JSON.parse(readFileSync(path.join(here, "provenance.json"), "utf8")).stages.find((x) => x.id === "audit").moved.find((x) => /boundary criterion moves/.test(x.claim)); if (!e?.then) throw new Error("provenance: the audit stage's bracketMoved should be a 'then'"); return e.then.replace("/", " of "); })(),
     bScan01: sc(0.01), bScan02: sc(0.02), bScan05: sc(0.05), bScanSw: sc(null) };
 }
 function ageNumbers() {
@@ -683,7 +683,7 @@ addEventListener("message",e=>{if(on&&e.source===on.f.contentWindow&&e.data&&e.d
    anchored; the methods page and supplement S1 stay their own pages, linked at the end. Built from the filled drafts. */
 const PAPER = ["intro.md", "nuclei.md", "sun.md", "stars.md", "ending.md", "discussion.md"];
 export const TITLE2 = "Choosing the nuclear and gravitational laws for four dimensions: how its stars burn, and what they hold";
-const NOTICE = "::: p-notice\n**Draft.** The ages are on the present network; section 4's comparison of the stirred core's two edges is being redrawn on it. What changed in the work, and why, is [supplement S1](stages.html) and the [audit sheet](audit.html).\n:::";
+const NOTICE = "::: p-notice\n**Draft.** The ages and section 4's comparison of the stirred core's two edges are on the present network. What changed in the work, and why, is [supplement S1](stages.html) and the [audit sheet](audit.html).\n:::";
 function assemblePaper(filled) {
   const clean = (md) => md.replace(/<!--[\s\S]*?-->\n?/g, "").trim();
   const sec = (md, n) => clean(md).replace(/^# (.+)$/m, `## ${n} · $1 {#sec-${n}}`).split("\n").map((l, i) => (i > 0 && /^##+ /.test(l) ? `#${l}` : l)).join("\n");
