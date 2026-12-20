@@ -1,5 +1,20 @@
 # Seven around: audit sheet, second pass (four dimensions)
 
+**Answered 2026-12-20** by Astra, at commit `2eb2f74ae`: [report](https://github.com/minormobius/agent01/blob/c7398197f45868274e3a3144f0ae6e7b29591e13/audits/astra/four-d/c-a0b3edfda7318/README.md), with their own code and data beside it.
+Verdict: A to D survive; all the saved sheets pass. In short:
+
+| item | verdict | what we changed |
+|---|---|---|
+| B1, B6 | D holds; DeBlois and Kent's Theorem 1 gives what is used. Prior art for the ordered lift: Farrell 1976, Anel and Clay. A simpler form of D gives a topological embedding at every positive tolerance | citation and credit in the note; Astra's stronger form added |
+| B1, B4 numbers | reproduced (edges 1.00133, 0 out of order, gaps 2.16·10⁻⁵, 1.01·10⁻⁶, 3.44·10⁻¹⁰, which are gaps between corners); plain Newton leaves 0, 4, 31 crossings; the largest move is 0.0074, not 0.007 | column renamed; 0.0074 |
+| B2, B3 | the symmetry arguments hold; in Step 5 the neighbours are k/7 of a turn apart, not 2k/7; for a finite union of lattices use the count of points directly | both corrected |
+| B5, B7 sheets | six saved sheets and a fresh nine-layer one pass an exact-sign check; at ten layers start angle 0.3 has one true crossing after polishing (triangles 29853 and 97055) and four other angles pass; the "0.35" sheet reaches 0.348369 | the note already said ten layers fail at 0.3; Astra's witness added |
+| B7 lattice | the 41 surfaces and their ranks reproduced by an independent search and exact elimination; the six of full rank are congruent (exact Gram matrices); the search's restrictions should be stated | restrictions stated; "presumably one surface" is now a fact |
+| B7 modes | derivative sizes check; the rows called D leave out the constant mode (0.333 and 0.304 with it); finite sections cannot show that smooth data have no smooth solution | rows relabelled; the claim reduced to what the truncations show |
+| B7 swaps | 106, 722, 4,304 per period π of the start angle, from 53 of 61, 361 of 421, 2,152 of 2,444 hyperbolic loops | "per period π" said |
+
+The sheet as asked follows.
+
 For an independent auditor with their own code. Asked 2026-12-19 by card `c-a0b3edfda7318` on the `four-d` board. Conventions
 are those of the first sheet ([`AUDIT.md`](AUDIT.md)). Everything here is in
 [`NOTE-four.md`](NOTE-four.md) and is **unaudited**; it was written in one day. Items are ordered by how much

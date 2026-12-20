@@ -56,6 +56,25 @@ an abstract or a search summary was seen. The auditor should be asked to search 
 - **The packing bound.** Richter's remark above is the volume argument in words. No source was found that
   turns it into a number.
 
+## Added after the second and third audits (2026-12-20, found by Astra)
+
+- **Ordered lifts of a covering.** F. T. Farrell, *Right-orderable deck transformation groups*, Rocky Mountain
+  J. Math. 6 (1976) 441, Theorem 2.3; M. Anel and A. Clay, *Orderable groups and bundles*,
+  [arXiv:1208.5844](https://arxiv.org/abs/1208.5844), Theorem 4.5 and Corollary 4.6. Lifting the universal cover
+  into (base) × R by a right order on the deck group. Proposition D of `NOTE-four.md` is such a lift and must
+  credit it. The seven-around application with a length bound was not found.
+- **Sums of squares over a matrix ring of a group ring.** M. Kaluba, P. Mizerka, P. Nowak, *Spectral gap for the
+  cohomological Laplacian of SL₃(Z)*, [arXiv:2207.02783](https://arxiv.org/abs/2207.02783). The machinery of the
+  certificate in Proposition E. Its use on a rigidity operator was not found.
+- **Periodic rigidity.** S. Power, *Crystal frameworks, symmetry and affinely periodic flexes*,
+  [arXiv:1103.1914](https://arxiv.org/abs/1103.1914). Context, under other symmetry hypotheses.
+- **Regular polyhedra in four dimensions.** P. McMullen, *Four-dimensional regular polyhedra*, Discrete Comput.
+  Geom. 38 (2007), finite ones; McMullen and Schulte, [arXiv:math/0503389](https://arxiv.org/abs/math/0503389),
+  where geometric apeirotopes are required to be discrete. Neither decides the unrestricted infinite one-to-one
+  case; Proposition C has to handle non-discrete symmetry groups.
+- **Faithful representations near the trivial one.** DeBlois and Kent, Theorem 1 and Section 3, read by Astra:
+  density in Hom(π, PSL₂(R)) in the classical topology.
+
 ## Not found
 
 - Any exact-unit-triangle seven-around disk in R³ larger than 2,197 triangles, or any certified one.

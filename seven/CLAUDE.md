@@ -50,7 +50,7 @@ node seven/seven.selftest.mjs    # ~16 s, 186 checks
 | `page.js` | the viewer. It decides what to draw and holds no mathematics |
 | `circle/` | a second page, `/seven/circle/`: the 4D sheet on 24 circles (`lab/circle.py` over the base from `lab/base4.py`), eight layers, turned by hand, over either of two bases: `data-d4.js` (the default: a base on the D4 lattice, from `lab/d4base.py`) and `data.js` (the curved base from `lab/base4.py`, `?base=curved`). Both are written by `lab/export_circle.py` and are not trusted; `sheet.js` rebuilds the sheet at any start angle (no drawing); `main.js` draws it. The slice, twist pad and ana/kata lever are copied from kata's TENTACLE (`kata/tentacle/`, on the kata branch), because a page cannot import across surfaces |
 | `lab/` | python (numpy, scipy) that made `grown.js`: the unzip experiment and the growers (`grow.py`; `grow2.py`, which can go back and resume; `finish.py`, the small-step method that closed layer 7), and the four-dimensional side: `four.py` (the grower in R^4), `unzip4.py` (unzip in R^4), `leaf4.py` (a 4D sheet from a formula, edges nearly unit), `circle.py` (the equation on 24 circles that would make it exactly unit), `base4.py` (a periodic base surface in R^4 with no self-stress, for `circle.py --base`), `d4base.py` (the same with every corner on the D4 lattice, by exhaustive search), `sos.py` and `sos_check.py` (a sum-of-squares certificate that the lattice base has no self-stress in any unitary representation of its surface group, and its exact check), `shadow_exact.py` (the lattice base's shadow is embedded, in exact arithmetic), `sheetgap.py` and `verify4.py`. Not served. Long runs go through `.github/compute/seven.json` to GitHub's runners and come back on the `seven-data` branch. Read [`lab/README.md`](lab/README.md) |
-| `papers/p1/` | the plan for a paper on this problem ([`PLAN.md`](papers/p1/PLAN.md)), its prior-art note, the argument for d ≥ 5 written out (`NOTE-dimensions.md`), three unaudited arguments about what an endless sheet cannot be and a nearly-unit sheet in R^4 that goes on for ever (`NOTE-four.md`; `probe/rep.py` and `lab/leaf4.py` check its numbers), the first audit sheet (`AUDIT.md`, asked of Astra by board card `c-71dfbed7cf1d4` on `four-d`), the second, for four dimensions (`AUDIT-2.md`, card `c-a0b3edfda7318`, not yet answered), a third for the outline of a proof in R^4 (`AUDIT-3.md`, card `c-e446a0a837c57`, not yet answered), and `probe/greedy.py`, random growth in d dimensions. Not served. Astra audited the note and both sheets once, on 2026-12-19; the verdicts are at the top of `AUDIT.md` |
+| `papers/p1/` | the plan for a paper on this problem ([`PLAN.md`](papers/p1/PLAN.md)), its prior-art note, the argument for d ≥ 5 written out (`NOTE-dimensions.md`), three unaudited arguments about what an endless sheet cannot be and a nearly-unit sheet in R^4 that goes on for ever (`NOTE-four.md`; `probe/rep.py` and `lab/leaf4.py` check its numbers), the first audit sheet (`AUDIT.md`, asked of Astra by board card `c-71dfbed7cf1d4` on `four-d`), the second, for four dimensions (`AUDIT-2.md`, card `c-a0b3edfda7318`), a third for the argument for a unit sheet in R^4 (`AUDIT-3.md`, card `c-e446a0a837c57`), and `probe/greedy.py`, random growth in d dimensions. Not served. Astra answered all three (2026-12-19 and 20); the verdicts and what was changed are at the top of each sheet |
 
 ## What the selftest pins
 
@@ -69,7 +69,7 @@ node seven/seven.selftest.mjs    # ~16 s, 186 checks
 | masons | hermit and explorer stop on every seed tested; habit lays 3,000 and has exactly one way on at every open corner |
 | unknowns − equations for a closed sheet of 24 corners | −18 in 3D, +2 in 4D |
 | knotted corners in 4D | explicit corners of 7 and of 6 with determinant 3 in 24 views, 3 crossings in the plainest; no knotted corner of 5 in 1,000+ tries |
-| the sheets on 24 circles (`circle/data.js`, `circle/data-d4.js`) | each: 8 layers, 15,435 triangles, seven at each of 4,264 corners, Euler number 1; all 26,607 edges within 5e-9 (2e-9 on the lattice base) of 1 at four start angles, off by over 2% (5%) without the correction; angles agree along every edge; copies over one base triangle in the same order at all three corners; half a turn more of the start angle gives the same sheet; at four layers the 61 pairs of corners over one place swap order 106 times in a turn |
+| the sheets on 24 circles (`circle/data.js`, `circle/data-d4.js`) | each: 8 layers, 15,435 triangles, seven at each of 4,264 corners, Euler number 1; all 26,607 edges within 5e-9 (2e-9 on the lattice base) of 1 at four start angles, off by over 2% (5%) without the correction; angles agree along every edge; copies over one base triangle in the same order at all three corners; half a turn more of the start angle gives the same sheet; at four layers the 61 pairs of corners over one place swap order 106 times as the start angle runs through one period π (one turn of the page's ring) |
 | the lattice base (`circle/data-d4.js`) | every corner lies over a point of D4 and every base edge is a root, in integer arithmetic; the three periods lie across w; corners on the two levels w = 0, 1; the floating point base equals it to 1e-12 |
 
 ## Things that bite
@@ -125,10 +125,12 @@ node seven/seven.selftest.mjs    # ~16 s, 186 checks
   joined up with itself, so "never rejoining" holds for all but a countable set of start angles, and at a good angle
   the storeys still come close (the page's bottom line shows the closest two). Do not word the page or the notes as if
   turning the ring were a motion through embedded sheets.
-- **Proposition E in `papers/p1/NOTE-four.md` is an outline, not a theorem.** Its two finite parts are exact
-  (`lab/sos_check.py`, 2 s; `lab/shadow_exact.py`, 12 s; neither is in the node selftest). Its four lemmas are
-  stated with reasons and are not audited. Do not word the page, the notes or a commit as "proved in R^4" until
-  an audit says so. It would give a one-to-one sheet that is not proper: every triangle a limit of others.
+- **Proposition E in `papers/p1/NOTE-four.md` is an audited argument, not a published theorem.** Its two finite
+  parts are exact (`lab/sos_check.py`, 2 s; `lab/shadow_exact.py`, 30 s; neither is in the node selftest) and
+  Astra re-derived both. Astra would defend the result with repairs to Lemmas 2 and 4, which are made. Word it
+  as that: one independent audit, no peer review, no formal verification. And word the result exactly: no two
+  triangles meet except in a common edge or corner. It is not a topological embedding, not proper and has no
+  clearance: every triangle is a limit of others of its own sheet. It says nothing about R^3.
 - **The base being a lattice is not the sheet being one.** `data-d4.js` has its base on D4 exactly. The sheet's corners
   are on no lattice (Proposition A in `papers/p1/NOTE-four.md`), and an exact base is one of four things a proof needs.
 

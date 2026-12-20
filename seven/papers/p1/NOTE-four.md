@@ -1,8 +1,9 @@
 # What an endless sheet cannot be, and one that is nearly there
 
-Draft of 2026-12-19. **Not audited.** Three short arguments on what an endless sheet cannot be (A, B, C), one
+Draft of 2026-12-19 and 20. **Audited twice by Astra on 2026-12-20** ([A to D and the computed sheets](https://github.com/minormobius/agent01/blob/c7398197f45868274e3a3144f0ae6e7b29591e13/audits/astra/four-d/c-a0b3edfda7318/README.md); [Proposition E](https://github.com/minormobius/agent01/blob/75aa17883527c88f7e076723fd7e0db442851f2f/audits/astra/four-d/c-e446a0a837c57/README.md)): A to D
+survive, and Astra would defend E with repairs, which are made in the text and marked. Nothing here is peer reviewed. Three short arguments on what an endless sheet cannot be (A, B, C), one
 construction in R^4 that holds for ever with edges as near unit as wanted (D), what they mean for a proof, and
-the outline of one (E): exactly unit, one-to-one, in R^4, resting on two exact finite checks and four lemmas.
+an argument for one (E): exactly unit, one-to-one, in R^4, resting on two exact finite checks and four lemmas.
 They came out of two questions: why can the edge directions not live in a small set, as a lattice's do, and
 could a sheet in R^4 be both endless and symmetric. `probe/rep.py` checks the numbers used in Proposition C.
 
@@ -26,8 +27,9 @@ For a fixed k the count fails at an explicit layer: with the 12 directions of th
 true answer there is 5, for the sharper reason that the lattice has only 561 points in reach). With the 24 of
 the D4 lattice by layer 40, with 120 by layer 229.
 
-**What it says.** No lattice, no finite union of lattices and no finite set of prototile orientations moved by
-translations alone can carry the sheet. Polynomial growth comes from translations commuting, and the sheet grows
+**What it says.** No lattice and no finite set of prototile orientations moved by translations alone can carry
+the sheet. Nor can a finite union of lattices, for a plainer reason (several lattices together need not have
+finitely many edge directions, but they have only polynomially many points in a ball). Polynomial growth comes from translations commuting, and the sheet grows
 exponentially. A sheet built from finitely many corner shapes must therefore move them by rotations that do not
 commute, and Propositions B and C say what that costs.
 
@@ -89,7 +91,7 @@ computes both ranks).
 f(v). If the linear part is irreducible on R⁴, r fixes only O, so f(v) = O for every corner, and corners
 coincide. Otherwise r turns one plane by 2πk/7 with k = 2 or 3 and fixes everything orthogonal to it. The seven
 neighbours of v are w, r(w), …, r⁶(w): the corners of a regular heptagon in a plane Π, with consecutive
-neighbours 2k/7 of a turn apart. That is the star heptagon {7/k}, whose sides cross. If f(v) is not in Π, the
+neighbours k/7 of a turn apart, up to orientation. That is the star heptagon {7/k}, whose sides cross. If f(v) is not in Π, the
 two triangles at v over two crossing sides share the segment from f(v) to the crossing point. If f(v) is in Π
 it is the centre and the seven triangles are flat with angle 2πk/7 at v, not 60°. If the linear part is trivial
 the action is trivial. In no case is the realisation one-to-one. ∎
@@ -144,14 +146,28 @@ t(v) = g(t(u)) with g the map of a loop of S, and by the choice of t(v₀) this 
 non-trivial loop does not fix the starting angle. A matrix that is not ±1 fixes at most two directions, so
 if ρ sends no non-trivial loop to ±1, all but countably many starting angles will do. Such ρ exist
 arbitrarily near the trivial one: DeBlois and Kent, *Surface groups are frequently faithful*, Duke Math. J.
-131 (2006) 351–362, [arXiv:math/0411270](https://arxiv.org/abs/math/0411270). Their abstract: the faithful
-representations of a closed orientable hyperbolic surface group are dense in both irreducible components of
-the PSL₂(K) representation variety, K = C or R. **Only the abstract was read.** The auditor should confirm
-that this gives faithful representations near the trivial one in the real case, which is what is used. ∎
+131 (2006) 351–362, [arXiv:math/0411270](https://arxiv.org/abs/math/0411270). Astra read the paper (second and
+third audits): Theorem 1 on its first page, with the real case in Section 3, gives density of the faithful
+representations in Hom(π, PSL₂(K)) in the classical topology for K = R as well as C, so in every neighbourhood
+of the trivial representation. The lifts: take real lifts of the maps near the identity and inverse lifts on
+reversed edges; round a triangle the total shift is a multiple of π and smaller than π, so it is zero. ∎
+
+**Prior art for the idea** (found by Astra). Lifting a covering into (base) × R by an order on the deck group
+is Farrell, *Right-orderable deck transformation groups*, Rocky Mountain J. Math. 6 (1976) 441, Theorem 2.3;
+see Anel and Clay, *Orderable groups and bundles*, [arXiv:1208.5844](https://arxiv.org/abs/1208.5844), Theorem
+4.5 and Corollary 4.6. The construction above is an ordered lift of that kind and should be credited so. Its
+use for seven-around sheets with a length bound was not found in print.
+
+**A stronger form, and simpler** (Astra's, second audit). The loops of S form a free group, which can be
+ordered. Order the corners over each point of S accordingly, give the j-th of them the weight 2⁻ʲ, and put a
+corner at height ε × (the total weight of the corners below it + half its own). Edges are then between 1 and
+√(1 + ε²), copies are ordered as before, and every corner keeps a height gap of at least ε × half its own weight
+from every other corner over its point. So the inverse map is continuous: this is a topological embedding, in a
+slab, though still not proper. The exactly unit sheet of Proposition E does not have this property.
 
 **Checked by machine** (`leaf4.py`, ε = 0.1, matrices within 0.47 of the identity unless said):
 
-| layers | triangles | edge lengths | most copies over one triangle of S | copies out of order | smallest height gap |
+| layers | triangles | edge lengths | most copies over one triangle of S | copies out of order | smallest height gap between two corners over one point |
 |---|---|---|---|---|---|
 | 5 | 847 | 1 to 1.00133 | 4 | 0 | 2.2·10⁻⁵; pair against pair: no crossing |
 | 9 | 40,432 | 1 to 1.00133 | 45 | 0 | 1.0·10⁻⁶; pair against pair: no crossing (83 s) |
@@ -163,7 +179,7 @@ Twelve layers take 40 seconds. Past that the gaps reach the rounding error of th
 need exact numbers.
 
 **What breaks when the edges are forced to exactly 1.** The cheapest correction, Newton's method on the lengths
-with the smallest moves, takes the edges to unit within 10⁻¹⁵ and moves no corner more than 0.007. It leaves no
+with the smallest moves, takes the edges to unit within 10⁻¹⁵ and moves no corner more than 0.0074. It leaves no
 crossing at 5 layers, 4 at 6 and 31 at 7. The corrections are a thousand times the gaps, and that solver gives
 two nearby copies different corrections. So the correction has to be built so that nearby copies get nearly the
 same one. That is the next section.
@@ -241,7 +257,7 @@ the mean-square sizes of the solution and its derivatives, by the highest freque
 |---|---|---|---|---|---|
 | largest error (s = 3) | 6.1·10⁻⁴ | 5.1·10⁻⁵ | 2.5·10⁻⁶ | 1.9·10⁻⁷ | 8.0·10⁻⁹ |
 | change in D from the level before | | 1.5·10⁻² | 6.8·10⁻³ | 1.7·10⁻³ | 2.6·10⁻⁴ |
-| D | 0.1152 | 0.1115 | 0.1175 | 0.1169 | 0.1167 |
+| D, without its constant part | 0.1152 | 0.1115 | 0.1175 | 0.1169 | 0.1167 |
 | first derivative | 0.2610 | 0.2623 | 0.2776 | 0.2774 | 0.2771 |
 | second | 0.901 | 0.995 | 1.048 | 1.056 | 1.055 |
 | third | 5.84 | 7.11 | 7.33 | 7.38 | 7.37 |
@@ -274,8 +290,10 @@ not the cut-off of the unknowns), and 2.8·10⁻³, 1.5·10⁻³, 7.6·10⁻⁴ 
 halves each time K doubles. With two derivatives it falls by about three each time. The right-hand sides that
 cause this are smooth (mostly constant in the angle, in the pattern of a self-stress of the surface), and their
 smallest solutions lie almost wholly along the fourth axis with the same size in every octave of frequency. So
-**for some smooth right-hand sides the linearised equation has no smooth solution**, only a square-integrable
-one. An earlier version of this note said the right inverse was bounded and gave a Newton–Kantorovich number
+**on these truncations some smooth right-hand sides have only rough smallest solutions.** That is not a proof
+that the full equation fails for smooth data (Astra, second audit): the worst right-hand side can be a
+different one at each cut-off, the unknowns left out matter, composition and squaring send high modes back to
+low ones, and a loss of one derivative is compatible with smooth solutions when a tame estimate holds. An earlier version of this note said the right inverse was bounded and gave a Newton–Kantorovich number
 of 0.05; that was the mean-square norm, in which the equation is not even differentiable, and it does not
 survive the change to a norm a proof could use.
 
@@ -302,7 +320,9 @@ difference between its ends, so its first-order effect vanishes wherever the two
 
 At 10 layers the first start angle (0.3, the one used above) fails: before the finishing steps the sheet has no
 crossing but two copies lie 1.4·10⁻⁹ apart, the finishing steps move corners by 5·10⁻⁷, and one pair of
-triangles ends up crossing. Start angles 0.7, 1.1, 2.0 and 2.7 have no such pair and come out clean. This is the
+triangles ends up crossing (Astra, by exact signs: triangles 29853 and 97055, counted from 0, meet in the
+interior of both). Start angles 0.7, 1.1, 2.0 and 2.7 have no such pair and come out clean, in Astra's check
+too. This is the
 limit of a finite resolution, as it should be: the gaps shrink with depth without bound, the error of a computed
 solution does not, so each solution is good for a certain depth and no further. Only an exact solution of the
 equation gives every layer at once.
@@ -343,7 +363,7 @@ The equation on 24 circles over S′ (the same matrices, ε = 0.2):
 |---|---|---|---|---|---|
 | largest error | 2.6·10⁻⁴ | 2.5·10⁻⁵ | 2.2·10⁻⁶ | 6.8·10⁻⁸ | 4.4·10⁻⁹ |
 | change in D from the level before | | 5.1·10⁻³ | 8.6·10⁻⁴ | 8.1·10⁻⁵ | 4.4·10⁻⁶ |
-| D, mean square | 0.0706 | 0.0711 | 0.0711 | 0.0711 | 0.0711 |
+| D, without its constant part, mean square | 0.0706 | 0.0711 | 0.0711 | 0.0711 | 0.0711 |
 | first derivative | 0.1427 | 0.1436 | 0.1438 | 0.1438 | 0.1438 |
 | second | 0.2983 | 0.3003 | 0.3005 | 0.3005 | 0.3005 |
 | third | 0.7236 | 0.7283 | 0.7290 | 0.7290 | 0.7290 |
@@ -386,8 +406,9 @@ to be below one half is of the order of 10⁻⁶ (norms not matched; an order of
 coordinates are floating point numbers. The same pattern exists on the lattice D4 itself. In coordinates scaled
 by √2, D4 is the integer points with even sum and the unit steps are its 24 roots (±1, ±1, 0, 0). Ask for a
 lattice point q_c for each of the 24 corner classes and three period vectors in D4, such that each of the 84
-edges is a root. An exhaustive search with every corner within one step of its flat place in x, y, z and within
-two in w finds 41 such surfaces:
+edges is a root. A search with one triangle held (corners 0, 2, 6), one representative of each corner class, every corner and
+every period within one step of its flat place in x, y, z and within two in w, and distinct roots at each corner,
+exhaustive under those restrictions, finds 41 such surfaces:
 
 | rigidity rank (of 84, periods fixed) | surfaces | |
 |---|---|---|
@@ -397,8 +418,9 @@ two in w finds 41 such surfaces:
 | **84** | **6** | embedded in R⁴, and embedded after the direction normal to the three periods is dropped (gap 0.408) |
 
 The ranks are computed in integer arithmetic modulo a prime, which can only undercount, so 84 is exact. The six
-of rank 84 have the same singular values (smallest 0.09998), so they are presumably one surface in six positions;
-that is not checked. With the box widened to two steps there are 173 surfaces, 98 of rank 84, 90 of those with
+of rank 84 have the same singular values (smallest 0.09998) and are one surface in six positions: Astra matched
+their 84 edge vectors by exact Gram matrices under the 24 automorphisms of the closed surface, and reproduced
+the 41 surfaces and their ranks with an independent search and exact elimination. With the box widened to two steps there are 173 surfaces, 98 of rank 84, 90 of those with
 an embedded shadow; the best braced has smallest singular value 0.109.
 
 The one kept (`sheets/base_d4.npz`), turned by a symmetry of D4 so that the normal to its periods is the fourth
@@ -412,7 +434,9 @@ Over it the circle equation behaves as over S′, a little better (ε = 0.2, sam
 |---|---|---|---|---|---|
 | error of the lengths | 7.2·10⁻⁴ | 6.1·10⁻⁵ | 2.9·10⁻⁶ | 5.4·10⁻⁸ | 1.4·10⁻⁹ |
 
-The mean-square sizes of D and its first four derivatives settle to 0.1172, 0.2398, 0.5283, 1.504, 7.02. The
+The mean-square sizes of D without its constant part and of its first four derivatives settle to 0.1172,
+0.2398, 0.5283, 1.504, 7.02 (with the constants D is 0.304 here and 0.333 over S′; Astra's correction: the rows
+called D in these tables leave the constant mode out). The
 height rises with the angle at a rate of at least 0.122 and copies of a triangle move apart at 0.031 per unit of
 angle (0.049 before the correction; smaller than over S′, still positive). The linearised equation at the
 solution has smallest singular value 0.115, 0.110, 0.108 in mean square at 8, 16, 32 modes, 0.109, 0.102, 0.100
@@ -434,8 +458,10 @@ singular values falling steadily through 14 places with no gap.
 **Storeys pass through each other as the start angle turns.** Two corners over one point of the base have
 angles t and g(t), g the rule of the loop between them. Where t is a fixed point of g the two corners are the
 same point, and the sheet has joined up with itself. A hyperbolic g has two fixed points in a turn. Measured on
-the sheet: with 4 layers 53 of the 61 pairs of corners over one point swap order twice in one turn of the start
-angle (106 swaps) and 8 never do; with 5 layers 722 swaps, with 6 layers 4,304. So the statement to prove is for
+the sheet: with 4 layers 53 of the 61 pairs of corners over one point swap order twice as the start
+angle runs through one period π (106 swaps) and 8 never do; with 5 layers 722 swaps, with 6 layers 4,304. A
+full turn of 2π doubles these. Astra finds the same from the matrices: 53 of 61, 361 of 421 and 2,152 of 2,444
+loops are hyperbolic. So the statement to prove is for
 all start angles outside a countable set, dense as far as one can see, and at a fixed good angle the storeys
 still come close: the closest two corners over one point are 3·10⁻³ apart at 3 layers, 6·10⁻⁵ at 5, 4·10⁻⁶ at 8
 (start angle 0.3, over S′). That is the fall Proposition A's count forces, not a defect of the method.
@@ -473,134 +499,198 @@ in every unitary representation of Γ the operator R R* is at least λ. Windows 
 The certificate is stored in integers (`lab/sheets/sos_d4_2.npz`: lower triangular L_c with P_c = L_c L_cᵀ/4⁴⁰,
 positive semidefinite by its form). `lab/sos_check.py` rebuilds the sheet and the windows, forms the remainder
 r = R R* − Σ P in exact arithmetic for one edge of each of the 84 classes, and bounds it: its diagonal is
-0.004983612 in lattice units and its rows sum to at most 7·10⁻¹¹ off the diagonal. Hence
+0.004983612 in lattice units and its rows sum to at most 7.2·10⁻¹¹ off the diagonal. Hence
 
   **in every unitary representation of Γ, |R* s| ≥ 0.04991 |s| for every stress s.**
 
 That is within 11% of the ceiling 0.0559 set by the characters. The check takes two seconds and uses integers
 only. It covers the base, every cover of it, the infinite sheet, and any representation on functions on a circle
-in which the surface group acts by maps that preserve the norm. It is not audited.
+in which the surface group acts by maps that preserve the norm.
+
+Astra checked it independently from the triangle list, the integer positions and the stored factors alone
+(third audit): 18 windows for every edge, 84 rows, and the exact bound
+μ = 3012408755766615655311 / 1208925819614629174706176 > 0.0024918 with unit edges, so 0.0499179. Attempts to
+break it: characters 0.0558984 at best; flat transports that do not commute, in dimensions 2 and 3, 0.0665 and
+0.0734 at least in 20 trials each.
 
 **The shadow of the lattice base is embedded: exact** (`lab/shadow_exact.py`). With the fourth coordinate dropped
 the base is a periodic surface in R³ with integer corners. One triangle of each of the 56 classes against every
 triangle of the 139 translates in reach: 168 pairs share an edge and none is folded flat, 672 share one corner
 and meet only there, and for each of 435,008 pairs with no common corner an integer separating axis is found.
-The least distance between two triangles with no common corner is exactly √(1/6) = 0.4082 of an edge.
+The least distance between two triangles with no common corner is exactly γ = √(1/6) = 0.4082 of an edge.
 
-## Proposition E (outline): a one-to-one sheet in R^4 with unit edges, with no numerics in the proof
+A stronger form (Astra's test, now also in `shadow_exact.py`): take any two triangles of the shadow, the same
+one included, give each corner they share to one side or the other, and drop it from the other side. The two
+residues are at least γ apart, for all 437,360 such pairs. Consequence, used in Lemma 4: for two points p, q of
+the shadow with barycentric weights λ, μ on the corners of their triangles,
 
-**Not audited.** The finite parts are exact and checked by the three programs just named. The analysis is
-four lemmas of a standard kind, written below as a first draft: each constant C depends on s and on the base
-only, and none has been worked out. Until an auditor has been through it this is an outline and not a theorem.
+  |p − q| ≥ γ m,  m = ½ Σ |λ_i − μ_i|,
+
+because after the common weight is cancelled p − q is m times the difference of a point of one residue and a
+point of the other.
+
+## Proposition E: a one-to-one sheet in R^4 with unit edges, with no floating point in the proof
+
+**Audited once** (Astra, 2026-12-20, card `c-e446a0a837c57`, [report](https://github.com/minormobius/agent01/blob/75aa17883527c88f7e076723fd7e0db442851f2f/audits/astra/four-d/c-e446a0a837c57/README.md)): "I would defend the existence of an
+injective, facewise isometric realization of the simply connected {3,7} complex in Euclidean four-space with
+these repairs." Astra checked both exact inputs with independent code and asked for Lemma 2 and Lemma 4 to be
+revised and the second sentence of the statement to be qualified. The text below is the repaired one; the
+repairs are Astra's and are marked. It is a mathematical review with computer-checked finite steps. The analysis
+is not formally verified and nothing here is peer reviewed. Each constant C depends on s, ε and the base only,
+and none has been worked out.
 
 **Statement.** There is a realisation of X in R^4 by unit equilateral triangles, seven at every corner, in which
-no two triangles meet except in a common edge or corner. In fact there is a one-parameter family of them, pairwise
-disjoint, filling a three-dimensional set that is periodic in four directions.
+no two triangles meet except in a common edge or corner. There are continuum many such sheets, pairwise
+disjoint. *(Qualified after the audit:)* they are indexed by the free orbits of a countable group on the start
+angles, not by the start angle itself: two start angles in one orbit give the same sheet. Together with
+countably many exceptional leaves, which are quotients of X, they fill a set that is locally three-dimensional
+and periodic in four directions.
 
 **What goes in.**
 
-1. *The base* B: the lattice surface above, with its fourth axis ŵ across its three periods, its shadow embedded
-   (exact) and R R* ≥ λ₀ = 0.00249 in every unitary representation of Γ (exact).
+1. *The base* B: the lattice surface above, with its fourth axis ŵ across its three periods, the separation
+   |p − q| ≥ γ m of its shadow (exact, γ = √(1/6)) and R R* ≥ μ = 0.0024918 in every unitary representation of Γ
+   (exact).
 2. *A flat connection.* A homomorphism ρ of Γ into PSL(2, R) that is one-to-one, with the generators as near the
-   identity as wanted. DeBlois and Kent (Duke Math. J. 131, 2006) prove that the faithful representations of a
-   closed surface group are dense in Hom(Γ, PSL(2, R)) in the classical topology, so there are faithful ones in
-   every neighbourhood of the trivial one. Write η for the distance of the generators from the identity. Each
-   edge a → b of the closed surface then carries a map h_ab of the circle of directions, within η of the identity
-   with all its derivatives, and these compose to the identity round every triangle.
+   identity as wanted: DeBlois and Kent, Theorem 1, as in Proposition D. Fix a spanning tree of the closed
+   surface; every edge then carries a word in the generators from a finite list, so all the edge maps are small
+   together. Write η for their distance from the identity in C^(s+1). Each edge a → b carries a map h_ab of the
+   circle of directions, lifted to the real line near the identity, and the lifts compose to the identity round
+   every triangle (the total shift is a multiple of π and smaller than π).
 3. *The unknowns*, as in Proposition D and the circle equation: corner v of the sheet over base corner a, with
    angle t(v), is put at B(v) + ε t(v) ŵ + D_a(t(v)), with 24 unknown maps D_a from the circle to R^4.
 
-**Notation.** Γ acts freely on the corners and edges of X̃ = X with 24 and 84 orbits. Each directed edge
-a → b of the closed surface carries h_ab; along a path of X the maps compose, and round a closed path of X they
-give the identity. H is H^s of the circle of directions (functions of period π), s ≥ 2 an integer, and
-U_ab f = f∘h_ab. For a path p write U_p for the product along it. A Γ-invariant matrix M on the edges of X with
-finite reach acts on H^84 by π(M)_(e f̄) = Σ over edges f in the class f̄ of M(e, f) U_(e→f), where e is the chosen
-edge of its class and e → f any path between their first corners. π respects sums and products. If every U_ab
-is unitary it also respects adjoints, with (U_p)* = U of the reversed path.
+Throughout, **ε > 0 is fixed and η is taken small.** Small εη alone is not enough: Lemma 2 needs η small.
+
+**Notation.** Γ acts freely on the corners and edges of X with 24 and 84 orbits. Each directed edge a → b of
+the closed surface carries h_ab; along a path of X the maps compose, and round a closed path of X they give the
+identity. H is H^s of the circle of directions (functions of period π), s ≥ 2 an integer, with the norm whose
+square is the sum of the squared L² norms of the derivatives up to order s, and U_ab f = f∘h_ab. For a path p
+write U_p for the product along it, taken in the order of the path. A Γ-invariant matrix M on the edges of X
+with finite reach acts on H^84 by π(M)_(e f̄) = Σ over edges f in the class f̄ of M(e, f) U_(e→f), where e is the
+chosen edge of its class and e → f any path between their first corners. π respects sums and products. If every
+U_ab is unitary it also respects adjoints, with (U_p)* = U of the reversed path. Write ♯ for the adjoint in the
+group ring: the transpose with every transport replaced by its inverse.
 
 **Lemma 1 (the maps almost preserve the norm).** If h is within η of the identity in C^(s+1) then
-(1 − Cη)‖f‖² ≤ ‖f∘h‖² ≤ (1 + Cη)‖f‖² in H^s, with C depending on s only. So ‖U*U − 1‖ ≤ Cη, and
-‖U* − U⁻¹‖ ≤ Cη(1 + Cη). *Proof.* (f∘h)^(j) = (h′)^j f^(j)∘h + Σ over i < j of c_ij f^(i)∘h, where each c_ij
-is a polynomial in h″, …, h^(j) with no constant term, so |c_ij| ≤ Cη; and ∫|g∘h|² = ∫|g|²/h′∘h⁻¹ lies between
-(1 ± Cη)∫|g|². Sum over j ≤ s. U*U − 1 is self-adjoint and its quadratic form is ‖Uf‖² − ‖f‖². ∎
+(1 − Cη)‖f‖² ≤ ‖f∘h‖² ≤ (1 + Cη)‖f‖² in H, with C depending on s only. So ‖U*U − 1‖ ≤ Cη and
+‖U* − U⁻¹‖ ≤ Cη. *Proof.* (f∘h)^(j) = (h′)^j f^(j)∘h + Σ over i < j of c_ij f^(i)∘h, where every c_ij contains
+a derivative of h of order at least two, so |c_ij| ≤ Cη; and ∫|g∘h|² = ∫|g|²/h′∘h⁻¹ lies between (1 ± Cη)∫|g|².
+The leading terms give (1 + O(η))‖f‖², the cross terms are O(η)‖f‖² by Cauchy–Schwarz; first for smooth f, then
+by density. U*U − 1 is self-adjoint with quadratic form ‖Uf‖² − ‖f‖², and U* − U⁻¹ = (U*U − 1)U⁻¹. Nothing is
+claimed about U − 1, which is not small in norm. ∎
 
-**Lemma 2 (the certificate survives).** Let κ bound ‖U_p* − U_p⁻¹‖ over paths p of at most five edges. Then
-R_π R_π* ≥ λ₀ − Cκ on H^84, where R_π is R in this representation, R_π* its adjoint in H, and C depends on the
-certificate only. *Proof.* Fix for each class c one corner v_c and its window W_c of 63 edges. Define
-A_c : H^84 → H^63 by (A_c ξ)_j = U_(v_c→j) ξ_(class of j), and A_c^♯ : H^63 → H^84 by
-(A_c^♯ ζ)_e = Σ over j in W_c of class e of (U_(v_c→j))⁻¹ ζ_j. Collecting the sum over corners by the class of
-the corner and the place of the edge in its window gives π(Σ P) = Σ_c A_c^♯ (P_c ⊗ 1) A_c. The true adjoint
-A_c* has (U_(v_c→j))* in place of the inverse, so ‖A_c^♯ − A_c*‖ ≤ 63κ, and
-π(Σ P) = Σ_c A_c* (P_c ⊗ 1) A_c + E₁ with the first sum positive and ‖E₁‖ ≤ C₁κ. In the same way
-π(R R*) = R_π R_π^♯ with ‖R_π^♯ − R_π*‖ ≤ C₂κ. The identity of the certificate, R R* = λ₀ + Σ P + r, is
-an identity between invariant matrices, so it holds under π: R_π R_π^♯ = λ₀ + π(Σ P) + π(r), and
-‖π(r)‖ ≤ (1 + Cη) × the row sum bound of r. Together R_π R_π* ≥ λ₀ − (C₁ + C₂‖R_π‖ + 1)κ − ‖r‖. ∎
+**Lemma 2 (the certificate survives).** *(Proof revised after the audit: the diagonal of the remainder is kept
+as it is and its off-diagonal part is charged once.)* For η small, R_π R_π* ≥ μ − Cη on H^84, where R_π is R
+in this representation and R_π* its adjoint in H. *Proof.* Fix for each class c one corner v_c and its window
+W_c of 63 edges. Define A_c : H^84 → H^63 by (A_c ξ)_j = U_(v_c→j) ξ_(class of j) and A_c^♯ : H^63 → H^84 by
+(A_c^♯ ζ)_e = Σ over slots j of W_c of class e of (U_(v_c→j))⁻¹ ζ_j. For each window class and each slot over
+a given edge class exactly one deck translate puts that slot on a given edge of X, because Γ acts freely and
+transitively on the edges of a class; so collecting the sum over corners by the class of the corner and the slot
+gives, with unit edges,
 
-With Lemma 1, κ ≤ Cη. So for η small R_π has the right inverse R_π*(R_π R_π*)⁻¹, of norm at most
-(λ₀ − Cη)^(−1/2).
+  R_π R_π^♯ = Σ_c A_c^♯ (P_c/2 ⊗ 1) A_c + diag(d_i) + E_π,
+
+where the d_i are the diagonal entries of the remainder (all at least 0.0024918) and E its off-diagonal part,
+whose rows sum in absolute value to at most e = 3.6·10⁻¹¹ after equal columns are collected. A path from the
+centre of a window to a slot has at most two edges and a path between two slots at most four, so every transport
+that occurs has norm 1 + O(η), and the block form of Schur's test gives ‖E_π‖ ≤ (1 + Cη) e. Now replace ♯ by *
+in each factor: by Lemma 1 each replacement costs O(η) in norm times the norms of the remaining factors, which
+are bounded, and there are finitely many factors. Sum the norms of the individual terms here, since
+cancellations inside a collected row need not survive the replacement. The first sum becomes
+Σ_c A_c* (P_c/2 ⊗ 1) A_c, which is positive, and taking real parts
+R_π R_π* ≥ min d_i − e − Cη = μ − Cη. ∎
+
+So for η small R_π has the right inverse J = R_π*(R_π R_π*)⁻¹, of norm at most (μ − Cη)^(−1/2).
 
 **Lemma 3 (the equation has a solution).** Write τ_ab(t) = h_ab(t) − t, a smooth function of period π with
 all derivatives O(η). The equation for the edge a → b is
 
-  F(D)_ab = |B_ab + ε τ_ab ŵ + D_b∘h_ab − D_a|² − 1 = F(0)_ab + (L D)_ab + |D_b∘h_ab − D_a|²,
+  F(D)_ab = |B_ab + ε τ_ab ŵ + D_b∘h_ab − D_a|² − 1 = F(0)_ab + (L D)_ab + Q(D)_ab,
 
-with F(0)_ab = 2ε τ_ab (B_ab · ŵ) + ε² τ_ab², of norm at most C εη in H; L = 2R_π + (a term of norm at most
-C εη), so L has a right inverse A with ‖A‖ ≤ a := (λ₀ − Cη − Cεη)^(−1/2); and the last term at most β‖D‖², because
-H is an algebra and the U_ab are bounded. The map D ↦ −A(F(0) + Q(D)) sends the ball of radius r = 2a‖F(0)‖ to
-itself and contracts it as soon as 4a²β‖F(0)‖ < 1. Its fixed point has F(D) = 0 and ‖D‖ ≤ 2aCεη. Since
-s ≥ 2, D and D′ are continuous and at most C′εη pointwise. ∎
+with F(0)_ab = 2ε τ_ab (B_ab · ŵ) + ε² τ_ab², of norm at most C εη in H; L = 2R_π + W with ‖W‖ ≤ C εη; and
+Q(D)_ab = |D_b∘h_ab − D_a|². L has the right inverse A = (J/2)(1 + WJ/2)⁻¹, by a Neumann series, with a bound
+a that does not depend on η. H is an algebra and the U_ab are bounded, so by polarisation
+‖Q(x) − Q(y)‖ ≤ β(‖x‖ + ‖y‖)‖x − y‖. The map D ↦ −A(F(0) + Q(D)) sends the ball of radius 2a‖F(0)‖ to itself
+and contracts it when 4a²β‖F(0)‖ < 1. Its fixed point has F(D) = 0, because L A = 1, and ‖D‖ ≤ 2aCεη. H²
+controls the C¹ norm on the circle, so D and D′ are continuous and at most C′εη pointwise. There is no loss of
+derivatives here, and no claim that the solution is unique: L has a kernel. ∎
 
 Corner v of X, of class a and with angle t(v), is put at f(v) = B(v) + ε t(v) ŵ + D_a(t(v)). Every edge is then
 exactly 1, the triangles are flat and equilateral, and seven meet at every corner because the complex is X.
 
-**Lemma 4 (nothing meets).** Let Γ′ be the kernel of the map from Γ to the periods of B: the loops that close
-up in R^4. Let N = (X × R)/Γ′, with Γ′ acting on R through the lifted maps. A point of N is a point of the sheet
-with start angle θ, and Φ : N → R^4 sends it to its place. Over the star of a corner c of B, N is the product
-star × R, with coordinates the point p of the star and the angle s at c; there
+**Lemma 4 (nothing meets).** *(Rewritten after the audit with Astra's estimate, which keeps every factor and
+needs no constant of the star.)* Let Γ′ be the kernel of the map from Γ to the periods of B: the loops that close
+up in R^4. Γ′ acts on X by deck transformations and on the start angles through the lifted maps (for δ in Γ′,
+move the start angle to the old angle at δ⁻¹ of the base corner, so that the angle carried to δv is the old one
+at v). Let N = (X × R)/Γ′. A point of N is a point of the sheet with a start angle, and Φ : N → R^4 sends it to
+its place; Φ is well defined because f depends on a corner only through its class and its angle. Over the star
+of a corner c of B, N is the product star × R, with coordinates the point p of the star and the angle s at c;
+this holds across the edges of the star too. There
 
-  Φ(p, s) = B(p) + ε g(p, s) ŵ + Ψ(p, s),  g = Σ λ_i(p) h_(c→i)(s),  Ψ = Σ λ_i(p) D_i(h_(c→i)(s)),
+  Φ(p, s) = B(p) + ε g(p, s) ŵ + Ψ(p, s),  g = Σ λ_i(p) h_i(s),  Ψ = Σ λ_i(p) D_i(h_i(s)),
 
-λ_i the barycentric coordinates of p in its triangle. Suppose Φ(x) = Φ(y).
+λ_i the barycentric coordinates of p in its triangle and h_i the transport from c to corner i. Put
+b₀ = max |D|, b₁ = max |D′|, H = max |h_i(s) − s| and b₋ ≤ h_i′ ≤ b₊ over the finitely many transports of a
+star. H = O(η), b₋ and b₊ tend to 1, and b₀, b₁ ≤ C′εη by Lemma 3. Suppose Φ(x) = Φ(y).
 
-*They lie over one star.* |Ψ| ≤ ‖D‖_∞, so the shadows of B(x) and B(y) are within 2‖D‖_∞. Triangles of the
-shadow with no common corner are at least 0.408 apart (exact), so for 2‖D‖_∞ < 0.408 the two base triangles
-share a corner c.
+*They lie over one star.* The shadows of B(x) and B(y) are within 2b₀. Triangles of the shadow with no common
+corner are at least γ apart, so if 2b₀ < γ the two base triangles share a corner c.
 
-*In one star they are the same point.* Write d for the distance from p to p′ in the star and Δ = s − s′. The
-shadow of the star is an embedded cone of seven triangles (exact), so the shadows of B(p) and B(p′) are at least
-c_B d apart for a constant c_B > 0 of the base. Ψ changes by at most C‖D‖_∞ d + ‖D′‖_∞(1 + Cη)|Δ|. Equal
-shadows give d ≤ 2‖D′‖_∞|Δ|/c_B once C‖D‖_∞ < c_B/2. Along ŵ, the height of B changes by at most d, g by at
-least (1 − Cη)|Δ| − Cη d, and Ψ as before; equal heights give
-ε(1 − Cη)|Δ| ≤ 2d + 2‖D′‖_∞|Δ| ≤ (4/c_B + 2)‖D′‖_∞|Δ|. If ‖D′‖_∞ < ε(1 − Cη)c_B/(4 + 2c_B) this forces
-Δ = 0, then d = 0. By Lemma 3, ‖D‖_∞ and ‖D′‖_∞ are at most C′εη, so all three conditions hold for η small. ∎
+*In one star they are the same point.* Let Δ be the difference of the angles at c and m = ½ Σ |λ_i(p) − λ_i(q)|.
+Compare first at a fixed angle, then at fixed weights. The shadow of B moves by at least γ m, and Ψ by at most
+2b₀ m and then b₁ b₊ |Δ|; the fourth coordinates of the base lie in an interval of length 1/√2, so the height of
+B moves by at most m/√2, ε g by at most 2εH m and then at least ε b₋ |Δ|. Equal shadows and equal heights give
 
-*Leaves.* For a start angle θ the sheet is the image of X × {θ} in N. It is a copy of X exactly when no element
-of Γ′ other than the identity fixes θ and the angles it is carried to. ρ is one-to-one, a non-trivial element
-of PSL(2, R) fixes at most two directions, and Γ′ is countable, so all but countably many θ qualify. For such
-θ, Φ restricted to the leaf is a one-to-one map of X.
+  (γ − 2b₀) m ≤ b₁ b₊ |Δ|,
+  (ε b₋ − b₁ b₊) |Δ| ≤ (1/√2 + 2εH + 2b₀) m.
 
-**The regime, seen in numbers** (`lab/circle.py --eta 0.005`, lattice base, ε = 0.2; matrices within 0.019 of
-the identity). The solver reaches an error of 1.4·10⁻¹⁴ with 16 modes; |D| ≤ 0.0027 and |D′| ≤ 0.0041, which is
-0.7·εη and 2% of ε; the height rises at 0.196 against ε = 0.2 and copies of a triangle move apart at 0.1107
-(0.1119 without D). With matrices 0.132 and 0.223 from the identity |D| is 0.0144 and 0.0318: linear in η, as
-Lemma 3 says. The 8-layer sheet built from it (15,435 triangles) is unit to 6·10⁻¹⁵ with no polishing step and
-has no crossing in the lab's test or in `verify4.py` (8,216,299 pairs of triangles); its closest approach is 8.5·10⁻⁸, small because loops turn the angle by
-little when the matrices are small. This is the outline's conclusion observed at one small η, not a check of
-the lemmas' constants: those ask for η of order 10⁻⁵.
+For η small at fixed ε the product of the two left coefficients exceeds the product of the two right ones
+(the left tends to γ ε, the right to 0), so m = 0 and Δ = 0. ∎
 
-**What the statement does not say.** The sheet is one-to-one but not proper: it winds through a periodic
-three-dimensional set and every triangle of it is a limit of others (as Proposition B forces for anything
-periodic; here it is the family that is periodic). Whether a proper sheet, or one with a positive clearance,
-exists in R^4 is a different question, and the grown sheets with the gap held at 0.35 are the evidence on it.
-It says nothing about R^3: there the base has no fourth axis to stack along and the count of unknowns against
-equations is −18, not +2.
+*Leaves.* For a start angle θ the sheet is the image of X × {θ} in N. Two start angles give the same leaf
+exactly when they are in one orbit of Γ′. The leaf is a copy of X exactly when no element of Γ′ other than the
+identity fixes θ. ρ is one-to-one, a non-trivial element of PSL(2, R) fixes at most two directions, and Γ′ is
+countable, so the exceptional set is countable. For every other θ, Φ restricted to the leaf is a one-to-one map
+of X, and leaves of different orbits are disjoint. There are continuum many orbits.
 
-**What an audit should attack first.** (a) Whether the sum over all corners in the certificate is what
-`sos_check.py` examines: every window holding a given edge, named the same way at every corner of a class. (b)
-Lemma 2: that a sum of squares in the group ring gives positivity up to O(κ) when the generators only nearly
-preserve the norm, with the constant finite. (c) Lemma 4's use of the star of a corner, and the claim that
-without D the map is bi-Lipschitz. (d) That the theorem of DeBlois and Kent is being used as stated: density in
-the classical topology of Hom(Γ, PSL(2, R)), at the trivial representation.
+**The regime, seen in numbers** (`lab/circle.py`, lattice base, ε = 0.2; the solution is archived as
+`lab/sheets/circle_d4_near.npz`, matrices within 0.0189 of the identity). The solver reaches an error of
+1.4·10⁻¹⁴ with 16 modes; |D| ≤ 0.0027 and |D′| ≤ 0.0041, which is 0.7·εη and 2% of ε; the height rises at 0.196
+against ε = 0.2 and copies of a triangle move apart at 0.1107 (0.1119 without D). With matrices 0.132 and 0.223
+from the identity |D| is 0.0144 and 0.0318: linear in η, as Lemma 3 says. The 8-layer sheet built from it
+(15,435 triangles) is unit to 6·10⁻¹⁵ with no polishing step and has no crossing in the lab's test or in
+`verify4.py` (8,216,299 pairs of triangles); its closest approach is 8.5·10⁻⁸, small because loops turn the
+angle by little when the matrices are small. A fresh run from the seed does not give the same matrices: Astra's
+gave 0.0249 from the identity and a closest approach of 3.04·10⁻⁸, again with no crossing (exact signs on the
+stored coordinates), and bounds 0.00355 and 0.00513 on |D| and |D′| from the coefficients. So load the archived
+file to reproduce these figures. They are the conclusion observed at one small η. They do not enter the proof
+and are no threshold for η: the lemmas' constants would ask for far smaller η.
+
+**What the statement does not say.**
+
+- *The sheet is not a topological embedding and not proper.* Every triangle is a limit of other triangles of
+  its own leaf. Astra's argument: take two free handle loops a, b of the closed surface and put u₀ = b,
+  u_(j+1) = [a, u_j]. For j ≥ 1 these lie in Γ′, because the periods commute, and none is trivial. With a and b
+  near the identity a commutator is at most a constant times the product of the two distances from the
+  identity, so the u_j tend to the identity in the lifted action, and by faithfulness infinitely many of them
+  are different. Their translates of a triangle converge to it corner by corner and leave every compact part of
+  X. (Proposition B says the same of any periodic one-to-one sheet; here it is the family that is periodic.)
+- *So state the open problem by its intersection condition.* What is shown is: no two triangles meet except in
+  a common edge or corner. A question that asks for a topological embedding, for local finiteness in space, or
+  for a positive clearance is not answered by this, in R^4 either. The grown sheets with the gap held at 0.35
+  are the evidence on that question. Proposition D's almost-unit sheet can be made a topological embedding
+  (Astra's stronger form above); the exactly unit one here cannot, by this construction.
+- *Nothing about R^3.* There the base has no fourth axis to stack along and the count of unknowns against
+  equations is −18, not +2.
+
+**What is new, as far as a limited search shows** (Astra's, not a determination of priority). No precedent or
+contradiction was found. Lee's infinite {3,7} surface (arXiv:2112.10246) is an immersed cover of the Klein
+quartic in three-space, a different cover and a different condition. McMullen's four-dimensional regular
+polyhedra (Discrete Comput. Geom. 2007) are finite, and McMullen and Schulte require discreteness. Sums of
+squares over a matrix ring of a group ring are Kaluba, Mizerka and Nowak's (arXiv:2207.02783); what would be
+new is their use on a rigidity operator, and the perturbation to maps of a circle. Power's crystal frameworks
+(arXiv:1103.1914) are the context for periodic rigidity, under other hypotheses.
 
 ## The computed sheets as evidence, and what a proof by numbers would need
 
@@ -610,7 +700,10 @@ layers over the flat base, 9 over S′). Over S′ it is also the right kind of 
 such a computation into a proof (one Newton step with rigorous bounds, in a space of functions with a bounded
 derivative) needs a bounded right inverse in that space, and over S′ the truncations have one with room to
 spare. It is not a proof. Proposition E is a different route, with small matrices and no numerics. What a proof
-at these particular numbers (ε = 0.2, matrices 0.47 from the identity) would still need:
+at these particular numbers (ε = 0.2, matrices 0.47 from the identity) would still need (Astra adds: the
+two-point estimate in a common star, rigorous bounds on the transports and lifts, and either a proof that these
+matrices are faithful or a perturbation to faithful ones with uniform bounds; an interval solution of the
+surface relation alone does not give faithfulness):
 
 1. a rigorous lower bound for the linearised operator on the whole function space, not on truncations. At
    ε = 0 and D = 0 this is now done, for every unitary representation at once, by the certificate above

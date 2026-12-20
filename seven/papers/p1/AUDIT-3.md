@@ -1,5 +1,22 @@
 # Seven around: audit sheet, third pass (an outline of a proof in R^4)
 
+**Answered 2026-12-20** by Astra, at commit `2eb2f74ae`: [report](https://github.com/minormobius/agent01/blob/75aa17883527c88f7e076723fd7e0db442851f2f/audits/astra/four-d/c-e446a0a837c57/README.md), with their own code and data beside it.
+Verdict: "I would defend the existence of an injective, facewise isometric realization of the simply connected
+{3,7} complex in Euclidean four-space with these repairs. ... The result does not give a topological embedding,
+a proper surface, or positive clearance." In short:
+
+| item | verdict | what we changed |
+|---|---|---|
+| C1 | the bound survives an independent integer check: 18 windows an edge, μ > 0.0024918, σ > 0.0499179; not broken by characters (0.0558984) or by non-commuting transports in dimensions 2 and 3 | the note's 7·10⁻¹¹ is now 7.2·10⁻¹¹ |
+| C2 | reproduced (168, 672, 435,008), and strengthened: after common corners are shared out the residues are √(1/6) apart, so \|p − q\| ≥ γ m | the stronger test is in `lab/shadow_exact.py` and is what Lemma 4 now uses |
+| C3 | Lemma 1 holds; Lemma 2 had a gap (a fixed ‖r‖ subtracted from an already reduced λ₀) | Lemma 2 rewritten: the diagonal is kept, the off-diagonal part charged once by Schur, ♯ changed to * factor by factor |
+| C4 | the contraction works, with ε fixed and η small (small εη alone is not enough); the recorded numbers do not reproduce from the seed (0.0249 and 3.04·10⁻⁸ against 0.019 and 8.5·10⁻⁸; still no crossing) | explicit right inverse in Lemma 3; the solution is archived as `lab/sheets/circle_d4_near.npz` |
+| C5 | injectivity holds, by two explicit inequalities; the "one-parameter family" must be indexed by orbits of Γ′, not by the angle; every triangle is a limit of others of its own leaf, so no topological embedding | Lemma 4 rewritten with Astra's estimate; the statement qualified; the caveat is in the note with Astra's argument |
+| C6 | DeBlois and Kent, Theorem 1 and Section 3, read: classical density in Hom(π, PSL₂(R)), so near the trivial representation | the note cites the theorem, not the abstract |
+| C7 | no precedent or contradiction in a limited search; not a determination of priority | four sources added to `PRIOR-ART.md` |
+
+The sheet as asked follows.
+
 For an independent auditor with their own code. Asked 2026-12-20 by card `c-e446a0a837c57` on the `four-d` board. Conventions
 are those of the first two sheets ([`AUDIT.md`](AUDIT.md), [`AUDIT-2.md`](AUDIT-2.md)). Everything here is in
 [`NOTE-four.md`](NOTE-four.md), sections "The base has no self-stress in any unitary representation" and

@@ -8,7 +8,8 @@
 #   - sharing one corner: the two angles at that corner must meet only there;
 #   - sharing nothing: a separating axis is exhibited (integer vector, strict gap).
 # One triangle of each of the 56 classes against every triangle of every translate that could reach it.  It also
-# reports the least distance between two triangles with no common corner, as an exact number.
+# reports the least distance between two triangles with no common corner, as an exact number, and runs the stronger
+# test described before it below.
 #   python3 shadow_exact.py [sheets/base_d4.npz]
 import numpy as np, sys, itertools
 from fractions import Fraction as F
@@ -110,8 +111,33 @@ for i, (T1, N1) in enumerate(tris):
                     if least is None or box < least:                    # the boxes round them are already further apart than the least so far: skip
                         d = dist2(T1, T2)
                         if least is None or d < least: least = d
+# A stronger form, used in the star estimate of Proposition E (the test is Astra's, from the third audit): take two triangles,
+# the same one included, give each corner they share to one side or the other, and drop it from the other side.  What is
+# left on the two sides is separated by at least sqrt(1/6) of an edge: an integer normal n with projection gap g and
+# 3 g^2 >= n . n (lattice units).  Then for two points p, q of the shadow with barycentric weights lam, mu on the corners
+# of their triangles, |p - q| >= sqrt(1/6) * m, m = half the sum of |lam_i - mu_i|: cancel the common weight and what
+# remains is m times a point of one residue minus m times a point of the other.
+NORMALS = sorted((n for n in itertools.product(range(-3, 4), repeat=3) if n != (0, 0, 0)), key=lambda n: dot(n, n))
+def apart(A, B):
+    for n in NORMALS:
+        a = [dot(n, P) for P in A]; b = [dot(n, P) for P in B]; g = max(min(a) - max(b), min(b) - max(a))
+        if g > 0 and 3 * g * g >= dot(n, n): return True
+    return False
+resid = 0; weak = []
+for i, (T1, N1) in enumerate(tris):
+    for n in ns:
+        s = shift(n)[:3]
+        for j, (T0, N0) in enumerate(tris):
+            T2 = tuple(add(P, s) for P in T0); N2 = tuple((c, add(m, n)) for c, m in N0); common = [nm for nm in N1 if nm in N2]
+            own1 = [P for P, nm in zip(T1, N1) if nm not in common]; own2 = [P for P, nm in zip(T2, N2) if nm not in common]; shared = [P for P, nm in zip(T1, N1) if nm in common]
+            for give in itertools.product((0, 1), repeat=len(shared)):
+                A = own1 + [P for P, g in zip(shared, give) if g == 0]; B = own2 + [P for P, g in zip(shared, give) if g == 1]
+                if not A or not B: continue
+                resid += 1
+                if not apart(A, B): weak.append((i, j, n, give))
+print(f'residues after sharing out common corners: {resid} pairs, each separated by at least sqrt(1/6) of an edge; failures: {len(weak)}' + (f'  first: {weak[:3]}' if weak else ''))
 print(f'{len(tris)} triangles a period, corners integer, periods {[pi[:3] for pi in p]}; {len(ns)} translates in reach')
 print(f'pairs examined: {count["edge"]} sharing an edge, {count["corner"]} sharing a corner, {count["apart"]} sharing nothing')
 print(f'failures: {len(bad)}' + (f'  first: {bad[:3]}' if bad else ''))
 if least is not None: print(f'least distance between two triangles with no common corner: sqrt({least}) in lattice units = {float(least) ** .5 / 2 ** .5:.6f} edge lengths')
-print('the shadow is embedded: exact' if not bad else 'NOT embedded')
+print('the shadow is embedded, and |p - q| >= sqrt(1/6) m for any two of its points: exact' if not bad and not weak else 'FAILED')
