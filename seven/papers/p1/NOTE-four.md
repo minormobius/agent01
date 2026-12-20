@@ -584,7 +584,7 @@ the identity). The solver reaches an error of 1.4·10⁻¹⁴ with 16 modes; |D|
 0.7·εη and 2% of ε; the height rises at 0.196 against ε = 0.2 and copies of a triangle move apart at 0.1107
 (0.1119 without D). With matrices 0.132 and 0.223 from the identity |D| is 0.0144 and 0.0318: linear in η, as
 Lemma 3 says. The 8-layer sheet built from it (15,435 triangles) is unit to 6·10⁻¹⁵ with no polishing step and
-has no crossing in the lab's test; its closest approach is 8.5·10⁻⁸, small because loops turn the angle by
+has no crossing in the lab's test or in `verify4.py` (8,216,299 pairs of triangles); its closest approach is 8.5·10⁻⁸, small because loops turn the angle by
 little when the matrices are small. This is the outline's conclusion observed at one small η, not a check of
 the lemmas' constants: those ask for η of order 10⁻⁵.
 
