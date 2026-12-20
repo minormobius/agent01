@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="source-sha256" content="761860340cdb1bd3f68237ef6f4f1cebb6a1b4555892377bbdaa8611941bfd73" />
+<title>Paper 4 · Supplement S5. The ending model: a first account of how a four-dimensional core ends</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="../../p1/paper.css" />
+<style>a.wk{color:inherit;text-decoration:underline dotted #999;text-underline-offset:3px}a.wk:hover{color:#1f6fb4;text-decoration-style:solid}
+.tcap{font-size:.92em;margin:16px 0 4px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0;max-width:100%}.table-wrap table{margin:0 auto;border-collapse:collapse}.table-wrap th,.table-wrap td{padding:3px 8px;white-space:nowrap}
+math[display="block"]{overflow-x:auto;overflow-y:hidden;max-width:100%}pre{overflow-x:auto;max-width:100%}.p-notice,.status-note blockquote,blockquote{border-left:4px solid #c0392b;background:rgba(192,57,43,.08);padding:.6em 1em;margin:1em 0}
+.live-fig{position:relative}.live-fig img[data-live]{cursor:pointer}.live-fig .wake{position:absolute;right:8px;top:8px;font:12px system-ui,sans-serif;padding:3px 9px;border-radius:6px;border:1px solid #1f6fb4;background:#fff;color:#1f6fb4;cursor:pointer}
+.live-fig iframe{display:block;width:100%;border:1px solid #ddd;border-radius:6px;background:#fff}
+@media (max-width:640px){.p-body{font-size:15px}.table-wrap{font-size:12px}}
+@media print{a.wk{text-decoration:none}.live-fig .wake{display:none}}</style>
+</head>
+<body>
+<div class="toolbar"><span class="brand"><a href="../../">four · papers</a></span><span>paper 4 · draft section</span><span class="grow" style="flex:1"></span><a href="../OUTLINE.md">outline</a></div>
+<article class="sheet">
+<div class="p-venue">four.mino.mobi · paper 4 of the mino.mobi journal · in preparation</div>
+<div class="p-body single">
+<h1
+id="supplement-s5.-the-ending-model-a-first-account-of-how-a-four-dimensional-core-ends">Supplement
+S5. The ending model: a first account of how a four-dimensional core
+ends</h1>
+<p>Section 5 of the paper rests on rung 1b, which is audit item <a
+href="audit.html#a10">A10</a>; the rest of this page is a first model of
+what happens past the cold limit, run in the sandbox and not yet
+audited. Masses are in the Chandrasekhar estimate’s units, the
+gas-polytrope estimate (index
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">d/2</annotation></semantics></math>)
+the whole programme counts in.</p>
+<p><strong>Rung 1b: the hottest standing core</strong>
+(<code>fusion/tools/hottest4.mjs</code>). A core of one ash, isentropic,
+in hydrostatic equilibrium, solved by Hachisu’s self-consistent field
+method on a grid of central density and temperature; the hottest state
+at each mass is the top of its sequence. The cold sequences level off at
+1.52 of the estimate in four dimensions (1.51 in ours, the textbook
+<a class="wk" href="https://en.wikipedia.org/wiki/Chandrasekhar_limit" title="Wikipedia: Chandrasekhar limit">Chandrasekhar mass</a>). The hottest central temperature, GK:</p>
+<div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>core mass (estimate’s units)</th>
+<th>over the cold limit</th>
+<th>A 12</th>
+<th>A 16</th>
+<th>A 20</th>
+<th>A 24</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>0.656</td>
+<td>—</td>
+<td>—</td>
+<td>0.71</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>1.2</td>
+<td>0.787</td>
+<td>—</td>
+<td>—</td>
+<td>1.03</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>1.4</td>
+<td>0.919</td>
+<td>1.41</td>
+<td>1.49</td>
+<td>1.55</td>
+<td>1.60</td>
+</tr>
+<tr class="even">
+<td>1.5</td>
+<td>0.984</td>
+<td>1.81</td>
+<td>1.96</td>
+<td>2.06</td>
+<td>2.13</td>
+</tr>
+<tr class="odd">
+<td>1.52</td>
+<td>0.997</td>
+<td>1.94</td>
+<td>2.11</td>
+<td>2.24</td>
+<td>2.33</td>
+</tr>
+</tbody>
+</table></div>
+<p>Element 8 lights at 2.62 GK, element 9 at 3.65, element 12 at 7.45,
+each with itself at our O + O pace (the heavy rows of the book’s nuclei
+chapter). The margin at the limit for element 8 is 24%.</p>
+<p><strong>Rung 1: past the limit, no flash</strong>
+(<code>collapse4.mjs</code>). A core past the limit has no hottest
+state. Followed up its hot track, it reaches each ash’s ignition on a
+branch where temperature rises slowly with density (the logarithmic
+slope 0.08–0.25 at all 63 points, against the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">2/d</annotation></semantics></math>
+above which burning would run away), so its burning is thermostatted as
+in our massive stars’ cores, however <a class="wk" href="https://en.wikipedia.org/wiki/Electron_degeneracy_pressure" title="Wikipedia: Electron degeneracy pressure">degenerate</a> the electrons.</p>
+<p><strong>Rung 2: the climb to collapse</strong>
+(<code>climb4.mjs</code>). The ash fuses with itself stage by stage (the
+heavy rows and their shedding), with four-dimensional light, pairs,
+<a class="wk" href="https://en.wikipedia.org/wiki/Electron_capture" title="Wikipedia: Electron capture">electron captures</a> at two declared edges, and nuclear statistical
+equilibrium on the trusted <a class="wk" href="https://en.wikipedia.org/wiki/Liquid_drop_model" title="Wikipedia: Liquid drop model">liquid drop</a> once the temperature reaches the
+cheapest separation energy. Pinned four-dimensional gravity needs an
+adiabatic index above 5/4, and relativistic electrons, pairs and light
+sit at exactly 5/4, so only the ions hold a margin. Of the 23 cores
+climbed, the 9 past the cold limit (masses 1.6, 2, 3) reach equilibrium
+at 14–15 GK, which turns the core into the band of very heavy nuclei
+(mean charge 160–162, mass 384–393, electron fraction 0.41–0.42 on the
+capture edge) and leaves the ions too little of the pressure: they
+collapse at 20–33 GK. The climb was run from 1.01 of the estimate,
+before rung 1b placed the cold limit; its lighter cores, which would
+stand, are not counted.</p>
+<p><strong>Rung 3: the remnant and the budget</strong>
+(<code>remnant4.mjs</code>). Cold catalysed matter from the drop’s
+nuclei below half saturation and uniform matter from the book’s
+nuclear-matter scans above, in Newtonian pinned hydrostatics: a stable
+remnant exists. The collapse releases about 97 MeV a nucleon (64 in
+ours, computed the same way, which is about half the textbook’s, being
+Newtonian). Taking the infalling band apart costs 42.5 MeV a nucleon to
+free nucleons and 24.3 to helium-4 (ours, iron: 8.75 and 1.67). The
+outer core’s dissociation takes 12–36% of the release over trapped
+electron fractions 0.41–0.18 (4.5–12% in ours). So a prompt shock fails
+harder than ours; an explosion is not excluded by the energy, and
+whether <a class="wk" href="https://en.wikipedia.org/wiki/Neutrino" title="Wikipedia: Neutrino">neutrinos</a> revive the shock is the map paper’s question.</p>
+<p>Not modelled: hydrodynamics, rotation, the neutrino transport, the
+core’s growth after its hydrogen (declared in the paper), and relativity
+(the book has none, so the remnant has no maximum mass).</p>
+
+</div>
+<div class="p-source">Generated from <code>papers/p2/text/endmodel.md</code>: every number in it is read by <code>build.mjs</code> from the computed data or the solvers, so this text says what the code does.</div>
+</article>
+<script>(()=>{let on=null;const off=()=>{if(on){on.f.remove();on.b.remove();on.i.style.display="";on.w.style.display="";on=null}};
+document.querySelectorAll("img[data-live]").forEach(i=>{const p=i.parentNode;p.classList.add("live-fig");const w=document.createElement("button");w.type="button";w.className="wake";w.textContent="▶ live";w.title="Make this figure live";p.prepend(w);w.addEventListener("click",()=>i.click())});
+document.addEventListener("click",e=>{const i=e.target.closest("img[data-live]");if(!i)return;off();const f=document.createElement("iframe"),b=document.createElement("button"),w=i.parentNode.querySelector(".wake");f.src=i.dataset.live;f.title=(i.alt||"figure")+" (live)";f.style.height=Math.max(i.offsetHeight,360)+"px";b.type="button";b.className="wake";b.textContent="picture";b.addEventListener("click",ev=>{ev.stopPropagation();off()});i.style.display="none";if(w)w.style.display="none";i.after(f);i.parentNode.prepend(b);on={f,b,i,w:w||b}});
+addEventListener("message",e=>{if(on&&e.source===on.f.contentWindow&&e.data&&e.data.liveHeight)on.f.style.height=Math.ceil(e.data.liveHeight)+"px"})})();</script>
+</body>
+</html>

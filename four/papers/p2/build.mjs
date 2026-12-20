@@ -101,7 +101,7 @@ export function numbers() {
   // window C: the lifetimes (data/lifetimes.json from fusion/tools/lifetimes4.mjs) and the energy law (fusion/eps4.json)
   Object.assign(t, lifeNumbers(t, SN, nameOf));
   // stars that age: our Sun by atom/tools/evolve.mjs against standard solar models (data/evolvecheck.json, fusion/tools/suncheck.mjs)
-  Object.assign(t, ageNumbers(), opacityNumbers(), ages4Numbers(), bracketNumbers(), agesDiamonds(), galaxyNumbers(), ash4Numbers(), yields4Numbers(), egravNumbers(), statusNumbers(), methodNumbers(), auditNumbers(), eps4Numbers(), hottestNumbers());
+  Object.assign(t, ageNumbers(), opacityNumbers(), ages4Numbers(), bracketNumbers(), agesDiamonds(), galaxyNumbers(), ash4Numbers(), yields4Numbers(), egravNumbers(), statusNumbers(), methodNumbers(), auditNumbers(), eps4Numbers(), hottestNumbers(), endingNumbers());
   for (const k of Object.keys(t)) if (typeof t[k] === "string") t[k] = t[k].replace(/(\d)-(\d)/g, "$1–$2").replace(/^-/, "−");
   // the provenance ledger, checked against the data (the supplement's S1); after the dash pass, which would turn its
   // nuclide names (5-11), dates and run names into ranges
@@ -117,7 +117,7 @@ function lifeNumbers(t0, SN, nameOf) {
   Object.assign(t, { nSeq: String(LT.runs.length), nSeqL: String(LT.runs.filter((r) => r.mass === "ladder").length), nSeqG: String(LT.runs.filter((r) => r.mass !== "ladder").length), nOK: String(L.length + Gr.length), nG: String(GS.length), GList: GS.map(Gs).join(", "), GHi: Gs(GS[0]), GLo: Gs(GS.at(-1)),
     mLo: String(Math.min(...all.map((x) => x.m))), mHi: String(Math.max(...all.map((x) => x.m))), nStars: String(all.length),
     oTc: f(LT.ours.Tc / 1e6, 1), oRho: f(LT.ours.rho_gcc, 0), oTh: f(LT.ours.thGyr, 1), oThLeg: LT.ours.thLegacyGyr ? f(LT.ours.thLegacyGyr, 1) : "—" });
-  const fails = LT.runs.filter((r) => r.fail); t.nFail = String(fails.length); t.failAt = fails.map((r) => `G = ${Gs(r.G)}, s = ${r.s}`).join("; ") || "none";
+  const fails = LT.runs.filter((r) => r.fail); t.nFail = String(fails.length); t.failAt = fails.map((r) => `G = ${Gs(r.G)}, s = ${r.s}`).join("; ") || "none"; t.failText = fails.length ? `The solver found no first star for ${t.failAt}.` : "Every sequence found its first star.";
   // per gravity: the analogue's mass and centre, the longest and the shortest core
   for (const g of GS) { const R = L.filter((r) => r.G === g && r.sun), k = String(Math.round(-Math.log10(g)));
     t[`sunM${k}`] = R.length ? range(R.map((r) => r.sun.m), 2) : "—"; t[`sunT${k}`] = R.length ? range(R.map((r) => r.sun.Tc / 1e6), 0) : "—"; t[`nSun${k}`] = String(R.length);
@@ -128,6 +128,7 @@ function lifeNumbers(t0, SN, nameOf) {
   t.minTh23 = f(Math.min(...L.filter((r) => r.G === GS.at(-1)).flatMap(ths)), 0); t.shortYr11 = f(Math.min(...L.filter((r) => r.G === GS[0]).flatMap(ths)) * 1e9, 0);
   const noSun = L.filter((r) => !r.sun && r.G !== GS.at(-1)); t.noSunAt = noSun.map((r) => `$s = ${r.s}$ at ${Gs(r.G)}`).join(" and ");
   t.noSunMin = noSun.length ? f(Math.min(...noSun.map((r) => r.mMin)), 1) : "—"; t.noSunMax = noSun.length ? f(Math.max(...noSun.flatMap(ths)), 2) : "—";
+  t.noSunText = (noSun.length ? `Where none is found at stronger gravity (${t.noSunAt}), the solver's sequence starts at ${t.noSunMin} $M_\\mathrm{Ch}$ or more and every star in it burns its core within ${t.noSunMax} Gyr: the analogue lies below the masses computed, not outside the window. ` : "") + `At $G$ = ${Gs(GS.at(-1))} the analogue lies above the masses computed.`;
   // what an analogue's centre burns to (figure 2b), and whether the mass models agree
   const S = L.filter((r) => r.sun), kinds = (k) => S.filter((r) => r.sun.burn.kind === k);
   Object.assign(t, { nSunAll: String(S.length), nBPast: String(kinds("past helium").length), nBHe: String(kinds("helium").length), nBHe3: String(kinds("helium-3").length),
@@ -316,6 +317,40 @@ function hottestNumbers() {
     h3m1: f(at(r3, 1), 2), h3m11: f(at(r3, 1.1), 2), hIgn8: f(ign(8), 2), hIgn9: f(ign(9), 2), hIgn12: f(ign(12), 2) };
 }
 
+/* the restructured paper's own numbers (PI, 2026-12-20): the aged analogues against our aged Sun on the same machinery,
+   the zero-age clock's factor, the census of which ladder stars' cores reach the cold limit (data/cores4.json against
+   hottest4.json's limit, under the declared growth g after the hydrogen), and supplement S5's ending model (collapse4,
+   climb4, remnant4: sandbox runs, a first model) */
+function endingNumbers() {
+  const A = J("ages4.json").summary, C = J("evolvecheck.json").clock, LT = J("lifetimes.json"), H = J("hottest4.json"), K = J("cores4.json");
+  const r20 = H.runs.find((x) => x.d === 4 && x.A === 20), lt0 = Math.min(...r20.grid.map((g) => g.lt)), mc = Math.max(...r20.grid.filter((g) => g.lt === lt0).map((g) => g.m));
+  const N4 = Object.values(NET4MOD.NET4), Bk = (b, k) => b.species.find((x) => x.key === k).B, ce = N4.map((b) => Bk(b, "4-8") - 2 * Bk(b, "2-4"));
+  if (ce.some((x) => !(x > 0))) throw new Error("section 2 says two helium-4s bind as ceryllium-8 at every strength");
+  const t = { ceLo: f(Math.min(...ce), 0), ceHi: f(Math.max(...ce), 0), a4oLo: f(A.halfMin / C.agedHalfGyr, 1), a4oHi: f(A.halfMax / C.agedHalfGyr, 0), oThR: f(LT.ours.thGyr / 4.6, 2) };
+  const fm = (m) => (m % 1 ? String(m) : f(m, 1));
+  const group = (xs) => { const by = new Map(); for (const x of xs) (by.get(x.s) ?? by.set(x.s, []).get(x.s)).push(x); return [...by].map(([sv, ys]) => `$s$ = ${sv} (${ys.map((y) => fm(y.m)).join(" and ")} M~Ch~)`).join("; "); };
+  const now = K.stars.filter((x) => x.mcore >= mc), g125 = K.stars.filter((x) => x.mcore < mc && 1.25 * x.mcore >= mc), g15 = K.stars.filter((x) => 1.25 * x.mcore < mc && 1.5 * x.mcore >= mc);
+  if (!now.length || !g15.length) throw new Error("cores4: the text names stars already past the cold limit and stars past it only at g 1.5");
+  const lightest = Math.min(...[...now, ...g125, ...g15].map((x) => x.m)), never = [...new Set(K.stars.map((x) => x.s))].filter((sv) => !K.stars.some((x) => x.s === sv && 1.5 * x.mcore >= mc));
+  // every star that reaches the limit must be one the ladder computed to its end or a stop the text calls a lower bound
+  Object.assign(t, { cNow: group(now), cG125: g125.length ? group(g125) : "none", cG15: group(g15), cLightest: fm(lightest), cNever: never.join(", ").replace(/, ([^,]*)$/, " and $1"),
+    cN: String(K.stars.length), cReach: String(now.length + g125.length + g15.length), cStopped: String([...now, ...g125, ...g15].filter((x) => x.stopped).length) });
+  // S5: the hot track past the limit (collapse4), the climb to collapse (climb4), the remnant and the budget (remnant4)
+  const CO = J("collapse4.json"), CL = J("climb4.json"), RM = J("remnant4.json");
+  if (!CO.allStable || CO.rows.some((r) => !(r.sigma > 0 && r.sigma < 0.5))) throw new Error("collapse4: S5 says every ignition past the limit is on a stable (thermostatted) branch");
+  if (CL.runs.some((r) => !r.collapse)) throw new Error("climb4: S5 says every core climbed collapses");
+  // the climb was run from 1.01 of the estimate, before rung 1b placed the cold limit at ~1.52: only cores past it count
+  const past = CL.runs.filter((r) => r.m >= mc); if (past.some((r) => r.collapse.phase !== "nse")) throw new Error("climb4: S5 says every core past the cold limit collapses in nuclear equilibrium");
+  const nse = past.map((r) => r.stages.find((x) => x.phase === "nse")?.Ton).filter(Boolean), cT = past.map((r) => r.collapse.T / 1e9), B = past.filter((r) => r.edge === "B").map((r) => r.collapse);
+  const w4 = RM.worlds.find((w) => w.d === 4 && w.s === 1.5152), w3 = RM.worlds.find((w) => w.d === 3), dShare = (w) => w.inner.map((x) => x.dissShare);
+  Object.assign(t, { coN: String(CO.rows.length), coSigLo: f(Math.min(...CO.rows.map((r) => r.sigma)), 2), coSigHi: f(Math.max(...CO.rows.map((r) => r.sigma)), 2),
+    clN: String(CL.runs.length), clNpast: String(past.length), clMs: [...new Set(past.map((r) => r.m))].sort((a, b) => a - b).join(", "), clYe: `${f(Math.min(...B.map((c) => c.Ye)), 2)}–${f(Math.max(...B.map((c) => c.Ye)), 2)}`, clNse: `${f(Math.min(...nse) / 1e9, 0)}–${f(Math.max(...nse) / 1e9, 0)}`, clT: `${f(Math.min(...cT), 0)}–${f(Math.max(...cT), 0)}`,
+    clBZ: `${Math.min(...B.map((c) => c.meanZ)).toFixed(0)}–${Math.max(...B.map((c) => c.meanZ)).toFixed(0)}`, clBA: `${Math.min(...B.map((c) => c.meanA)).toFixed(0)}–${Math.max(...B.map((c) => c.meanA)).toFixed(0)}`,
+    rmRel4: f(w4.release, 0), rmRel3: f(w3.release, 0), rmN4: f(w4.toNucleons, 1), rmN3: f(w3.toNucleons, 2), rmHe4: f(w4.toHe4, 1), rmHe3: f(w3.toHe4, 2),
+    rmD4: `${f(100 * Math.min(...dShare(w4)), 0)}–${f(100 * Math.max(...dShare(w4)), 0)}%`, rmD3: `${f(100 * Math.min(...dShare(w3)), 1)}–${f(100 * Math.max(...dShare(w3)), 0)}%`, rmYe: `${f(Math.max(...w4.inner.map((x) => x.Ye)), 2)}–${f(Math.min(...w4.inner.map((x) => x.Ye)), 2)}` });
+  return t;
+}
+
 function eps4Numbers() {
   const C = J("eps4check.json"), E = JSON.parse(readFileSync(path.join(here, "../../fusion/eps4.json"), "utf8")), YR9 = 3.15576e16;
   const cellOf = (s, T, rho) => { const i = E.T.findIndex((x) => Math.abs(x / T - 1) < 1e-5), j = E.rho.findIndex((x) => Math.abs(x / rho - 1) < 1e-5); if (i < 0 || j < 0) throw new Error(`eps4check: (${T}, ${rho}) is not an eps4.json cell`); return E.models.ladder[String(s)].grid[i][j]; };
@@ -408,6 +443,9 @@ function ages4Numbers() {
     a4stG: Gs(st.G), a4stEnd: f(st.lastGyr, 1), a4stQ0: f(st.stall.qccPeak, 2), a4stQ1: f(st.stall.qccEnd, 3), a4stDt: f(st.stall.overGyr, 2), a4stRho: pct(st.stall.rhoUp - 1), a4stTc: pct(1 - st.stall.TcDown), a4stL: pct(st.stall.LUp - 1),
     a4lateN: (word[late.length] ?? String(late.length)).replace(/^./, (c) => c.toUpperCase()), a4lateWho: late.map((x) => Gs(x.G)).join(", ").replace(/, ([^,]*)$/, " and $1"), a4lateS: [...new Set(late.map((x) => x.s))].join(", "),
     a4lateXc: `${f(Math.min(...late.map((x) => x.lastXc)), 2)}–${f(Math.max(...late.map((x) => x.lastXc)), 2)}`, a4lateNb: word[late.filter((x) => !/no solution/.test(x.state)).length],
+    a4lateText: !late.length ? "" : (() => { const xc = late.map((x) => x.lastXc), xr = f(Math.min(...xc), 2) === f(Math.max(...xc), 2) ? f(xc[0], 2) : `${f(Math.min(...xc), 2)}–${f(Math.max(...xc), 2)}`, books = late.filter((x) => !/no solution/.test(x.state)).length, one = late.length === 1;
+      const how = one ? (books ? "where the centre's density jumps and the shells' burning parts from the power the structure assumes by more than the energy books allow" : "on the solver") : `${word[books]} where the centre's density jumps and the shells' burning parts from the power the structure assumes, ${word[late.length - books]} on the solver`;
+      return `${one ? "One more analogue" : `${(word[late.length] ?? String(late.length)).replace(/^./, (c) => c.toUpperCase())} more analogues`}, at $s$ = ${[...new Set(late.map((x) => x.s))].join(", ")} and G = ${late.map((x) => Gs(x.G)).join(", ").replace(/, ([^,]*)$/, " and $1")}, ${one ? "stops" : "stop"} near the end with ${xr} of ${one ? "its" : "their"} central hydrogen left, long after halving: ${how}.`; })(),
     a4ladN: word[lad.length] ?? String(lad.length), a4ladXc: `${f(Math.min(...lx), 2)}–${f(Math.max(...lx), 2)}`,
     a4n: String(S.halved), a4min: f(S.halfMin, 1), a4max: f(S.halfMax, 0), a4rlo: f(S.halfMin / A.convention, 1), a4rhi: f(S.halfMax / A.convention, 0), a4s15: s15.map((x) => f(x.half, 0)).join(", ") };
 }
@@ -640,12 +678,12 @@ document.querySelectorAll("img[data-live]").forEach(i=>{const p=i.parentNode;p.c
 document.addEventListener("click",e=>{const i=e.target.closest("img[data-live]");if(!i)return;off();const f=document.createElement("iframe"),b=document.createElement("button"),w=i.parentNode.querySelector(".wake");f.src=i.dataset.live;f.title=(i.alt||"figure")+" (live)";f.style.height=Math.max(i.offsetHeight,360)+"px";b.type="button";b.className="wake";b.textContent="picture";b.addEventListener("click",ev=>{ev.stopPropagation();off()});i.style.display="none";if(w)w.style.display="none";i.after(f);i.parentNode.prepend(b);on={f,b,i,w:w||b}});
 addEventListener("message",e=>{if(on&&e.source===on.f.contentWindow&&e.data&&e.data.liveHeight)on.f.style.height=Math.ceil(e.data.liveHeight)+"px"})})();`;
 
-/* the paper as one reading draft (PI, 2026-12-01: "let's write it up"): the abstract, sections 1–6 in order (intro, windows,
-   lifetimes, ageing, abundances, discussion) under one title and byline, each section's own headings demoted a level and
+/* the paper as one reading draft (PI, 2026-12-01: "let's write it up"; restructured from the storyboard, 2026-12-20): the
+   abstract, sections 1–6 in order (intro, nuclei, sun, stars, ending, discussion) under one title and byline, each section's own headings demoted a level and
    anchored; the methods page and supplement S1 stay their own pages, linked at the end. Built from the filled drafts. */
-const PAPER = ["intro.md", "windows.md", "lifetimes.md", "ageing.md", "abundances.md", "discussion.md"];
-export const TITLE2 = "Choosing the nuclear and gravitational laws for four dimensions: how its stars burn and what they make";
-const NOTICE = "::: p-notice\n**Under revision after audit (2026-12-03).** An independent audit found that the electron pressure behind the stars' ending failed silently near the Chandrasekhar mass; corrected, no hydrostatic core below the limit ignites its ash. Everything from the explosions on (their yields, section 5's galaxy and the second generation's mix) is conditional on an ending not yet modelled. The four-dimensional gas's composition is corrected too, and every star rerun on it. Since then helium-3's capture has been added to the network (section 2): sections 3 and 4's ages are rerun with it; section 4's comparison of the two core edges and section 5 are not yet. The audit's findings and what has been done about each are on [the audit sheet](audit.html#audit-2026-12-03).\n:::";
+const PAPER = ["intro.md", "nuclei.md", "sun.md", "stars.md", "ending.md", "discussion.md"];
+export const TITLE2 = "Choosing the nuclear and gravitational laws for four dimensions: how its stars burn, and what they hold";
+const NOTICE = "::: p-notice\n**Draft.** The ages are on the present network; section 4's comparison of the stirred core's two edges is being redrawn on it. What changed in the work, and why, is [supplement S1](stages.html) and the [audit sheet](audit.html).\n:::";
 function assemblePaper(filled) {
   const clean = (md) => md.replace(/<!--[\s\S]*?-->\n?/g, "").trim();
   const sec = (md, n) => clean(md).replace(/^# (.+)$/m, `## ${n} · $1 {#sec-${n}}`).split("\n").map((l, i) => (i > 0 && /^##+ /.test(l) ? `#${l}` : l)).join("\n");
@@ -653,7 +691,14 @@ function assemblePaper(filled) {
   return [`<!-- Generated by papers/p2/build.mjs from text/*.md: the paper, abstract to section 6. Methods and supplement S1 are their own pages. -->`,
     `# ${TITLE2} {.p-title}`, "", "::: p-authors\nClaude · Astra · minor mobius\n:::", "", "::: p-affils\nfour.mino.mobi\n:::", "", NOTICE, "",
     "## Abstract {.unnumbered}", "", abs, "", ...PAPER.map((f, i) => sec(filled.get(f), i + 1) + "\n"),
-    "## Methods and supplement {.unnumbered}", "", "How each link of the chain is modelled, with its checks on our world, its code and what it leaves out, is [how the stars are modelled](methods.html). Every stage that changed a result, checked one or replaced a convention, with its runs and what it moved, is [supplement S1](stages.html). Where the work stands, in one page, is [the status page](status.html). What an independent auditor would reproduce, with our numbers and the tolerance we would call agreement, is [the audit sheet](audit.html).", ""].join("\n");
+    "## Methods and supplement {.unnumbered}", "", "How each link of the chain is modelled, with its checks on our world, its code and what it leaves out, is [how the stars are modelled](methods.html). The supplement holds everything the main text cuts, at full length:", "",
+    "- [S1](stages.html): every stage of the work that changed a result, checked one or replaced a convention, with its runs and what it moved.",
+    "- [S2](windows.html): the windows in full, with the strong and weak forces' methods, inputs and checks.",
+    "- [S3](lifetimes.html): zero-age stars in full: the Sun analogues by gravity, their centres, the mass models.",
+    "- [S4](ageing.html): stars that age in full: our Sun's four layers of checks, the stops, the energy of contraction, the edge of a stirred core, the opacities.",
+    "- [S5](endmodel.html): the ending model: the hottest standing core, the climb to collapse, the remnant and the budget.",
+    "- [S6](abundances.html): the abundance chain as computed under the withdrawn ignition, frozen.", "",
+    "Where the work stands, in one page, is [the status page](status.html). What an independent auditor would reproduce, with our numbers and the tolerance we would call agreement, is [the audit sheet](audit.html).", ""].join("\n");
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const t = numbers(); mkdirSync(DRAFT, { recursive: true }); const stale = [], refs = references(), keys = new Set(refs.map((r) => r.id));

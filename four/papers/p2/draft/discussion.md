@@ -1,45 +1,32 @@
-# What this universe's elements look like
+# What this universe is like
 
-<!-- Paper 4, section 6 (draft). Every double-braced token is read by build.mjs; write numbers as tokens, never by hand. -->
+<!-- Paper 4, section 6 (panel 12 of the storyboard). Every double-braced token is read by build.mjs; write numbers as
+     tokens, never by hand. -->
 
-**A narrow nuclear window, then generous stars.** The strong force has to be 1.4002 times ours or more, on the force used here, for
-a four-dimensional deuteron to bind, and the weak force has to be about as strong as ours at the electron's energies for
-hydrogen to outlast the first minutes. Inside those windows nothing is starved: long-lived stars exist at every gravity
-computed, and stars like our Sun near our strength take 9.7–153 Gyr to burn half their central hydrogen,
-2.1–33 times what a first convention gave them. Time is not what limits this universe.
+**A narrow nuclear window.** The strong force has to be 1.4002–1.8909 times ours, on the force used here, for a
+four-dimensional deuteron to bind and the diproton not to, and the weak force has to be about as strong as ours at the
+electron's energies for hydrogen to outlast the first minutes. Each force is held near a value another sets: the strong
+force by the deuteron, the weak force by the electron, and both together by $p + p$. Our own forces, carried over, sit
+inside every window.
 
-**Stars that burn past helium on the main sequence.** In our world a Sun-like star makes only helium while it burns
-hydrogen, and everything heavier waits for later stages. Near our strength a four-dimensional star climbs past helium in
-its core while still burning hydrogen, because two helium-4s hold together and the captures that follow have nothing to
-stop them. That is also why the core's edge matters more here: a core that shrinks and regrows meets the gradient its
-own burning left, and Ledoux's and Schwarzschild's criteria, the two no-overshoot limits of slow mixing, part by up to
-46% in a star's life (27 of 45 stars agree to 2%).
+**Generous stars.** Inside those windows nothing is starved. Long-lived stars exist at every gravity computed, and stars
+like our Sun near our strength take 9.7–153 Gyr to burn half their central hydrogen, 2.0–32
+times our own Sun on the same machinery. Their burning is steep enough for convective cores with no cycle like CNO.
 
-**Explosions that skip the middle of the table.** A four-dimensional core lights its ash only at the Chandrasekhar mass,
-far denser than our exploding white dwarfs, and burns almost wholly to equilibrium. Because binding per nucleon keeps
-rising almost to the band, equilibrium lands far up the table, at elements 132–139, which decay to 116–122. With
-no neutron source for slow capture and no fission below about element 245, nothing in the model fills the
-middle, and a galaxy's gas comes to hold a band of very heavy elements, a trace of the rock row and a little light ash
-(99% of its metals the band). Its helium falls as its metals rise, the opposite of ours.
+**Ash made on the main sequence, and held.** Near our strength a four-dimensional star climbs past helium in its core
+while still burning hydrogen, because two helium-4s hold together and the captures that follow have nothing to stop them,
+and it ends its hydrogen holding 7–39% of itself as elements past helium. Whether it ever gives that ash back is open.
+No core that can stand gets hot enough to light the ash of the stars nearest our strength, so most stars end as cold
+dwarfs that keep it. Only the heaviest stars' cores pass the cold limit, and past it a first model has the core collapse;
+whether the collapse throws anything off is a question for neutrinos and the weak force.
 
-**A slow second generation.** The band raises a star's opacity several times over, so stars born from that gas are
-far fainter: 1.7–3.6 times slower to burn half their hydrogen at 2% of it, 1.7–8.2 at 10%. Fed back into the galaxy
-they hold back its metals by 30–34% over its first ten gigayears. A four-dimensional galaxy past its first
-generation is a galaxy of faint, cool, very long-lived stars in gas rich in elements our world barely has.
+**What is not settled.** How far a core grows after its hydrogen is declared, not computed, and decides which stars reach
+the limit. The edge of a stirred core is a stand-in, and the stars that stop where a stirred core switches off have
+lower-bound ages. The collapse model is a first one. And the abundances a galaxy of these stars would build wait on the
+ending; the chain computed under the earlier assumption that every core at the limit explodes is kept, frozen, as
+[supplement S6](abundances.html).
 
-**What is not settled.** How far a star's core grows after its hydrogen, which decides which stars explode and so how
-much of what returns is the band, is declared and carried as a band; one star has been followed past the end of its
-hydrogen, and it stopped before its core's fate was settled. Near our strength the runs stop where a stirred core switches off, so those ages are lower
-bounds. Where the band sits rests on a liquid-drop model of four-dimensional nuclei, which allows anywhere from about
-element 100 to 250. How deep the valley in the middle of the table is would take an explosion with a density profile.
-And what second-generation stars give back is not yet computed. Above all, how a star ends once its core reaches the
-Chandrasekhar mass is open: the independent audit of 2026-12-03 found that the electron pressure we used failed silently
-at the densities of a core near the limit, and with it corrected no hydrostatic core below the limit reaches its ash's
-ignition temperature. The explosion, its yields, the galaxy's gas and the second generation's mix all assume that
-ignition, so they are conditional on it, and the main finding is: *if* the cores that reach the limit explode and burn
-to equilibrium, a four-dimensional universe makes its heavy elements in one place, far up the table, and makes them
-slowly. Whether they do needs a model of the collapse itself.
-
-**What comes next.** The gas a planet forms from is about three-quarters hydrogen, a fifth helium, and a band of heavy
-elements most of which, 117–120, have no counterpart among ours. What those elements do with hydrogen and with each
-other decides what a four-dimensional planet is made of, and that is the next paper's question.
+**What follows.** The map paper puts neutrinos in scope: their cross sections in four dimensions, their share in the
+stars, and whether a stronger weak force revives the collapse's shock, which would decide whether this universe's heavy
+elements ever reach its gas. Then a chosen world: one set of laws, its stars and their abundances, carried into the
+molecular work.

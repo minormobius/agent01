@@ -40,18 +40,26 @@ Title: *Choosing the nuclear and gravitational laws for four dimensions: how its
 | 11 | How they end: open | a core that can stand has a hottest state, ≤ 2.33 GK below the cold limit (1.52 of the estimate); element 8 needs 2.62, so the s ≤ 1.55 ash never lights in a standing core; which stars' cores reach the limit; past it the core collapses (a first model), and whether it explodes is a neutrino question for the map paper | **new Fig 4**: (a) hottest states against ignition, (b) which stars reach the limit | 700 | F01; rung 1b (`hottest4.json`, audit A10); census |
 | 12 | What this universe is like | a narrow nuclear window, generous stars, ash made on the main sequence and held; what follows: the map paper, the chosen world | — | 400 | §6, rewrite |
 
-## The supplement
+## The supplement (as built, 2026-12-20)
 
-| | Holds | From |
+The old section pages became the supplements whole, so links and cross-references hold (a small change from the plan,
+which split our Sun from the aged stars):
+
+| | Holds | Page |
 |---|---|---|
-| Methods | how each link is modelled (as now) | methods page |
-| S1 | every stage that moved a number, with what it moved | stages page (as now) |
-| S2 | zero-age stars in full: the analogue table by G, core densities, the mass models, today's figure 2b | §3 |
-| S3 | our Sun in full: the four layers, OPAL, the book's opacity, metal-free MIST | §4.1, 4.2's opacity |
-| S4 | aged stars in full: the stops, the energy of contraction, the edge table, the look past hydrogen, held ash by element | §4.2 |
-| S5 | the ending model: hot track, hottest states, the climb to collapse, the remnant and the budget | rungs 1, 1b, 2, 3 |
-| S6 | the abundance chain as computed under the withdrawn ignition: yields, the band, the galaxy, the second generation (figures 4b, 5, 6). Frozen and labelled, not regenerated; the map paper picks it up | §4.2 "give back", §5 |
-| Audit sheet, status page | as now; A10 added 2026-12-20 | |
+| Methods | how each link is modelled | methods.md |
+| S1 | every stage that moved a number, with what it moved | stages.md |
+| S2 | the windows in full: methods, inputs, checks (figure 1) | windows.md (old §2) |
+| S3 | zero-age stars in full: the analogue table by G, core densities, the mass models, the whole old figure 2 | lifetimes.md (old §3) |
+| S4 | our Sun and the aged stars in full: the four layers, OPAL, the book's opacity, metal-free MIST; the stops, the energy of contraction, the edge table, the look past hydrogen | ageing.md (old §4) |
+| S5 | the ending model: hottest states, no flash past the limit, the climb to collapse, the remnant and the budget | endmodel.md (new) |
+| S6 | the abundance chain as computed under the withdrawn ignition, frozen: give back (moved from §4.2), the galaxy, the second generation | abundances.md (old §5) |
+| Audit sheet, status | as before; A10 added 2026-12-20 | audit.md, status.md |
+
+The main article: abstract.md, intro.md (§1), nuclei.md (§2, panels 2–5), sun.md (§3, panel 6), stars.md (§4, panels
+7–10), ending.md (§5, panel 11), discussion.md (§6). Figures: 1 windows.svg, 2 path.svg (new, `figures/path.mjs`), 3a
+lifetimes-a.svg (`figures/lifetimes.mjs a`), 3b ages.svg, 4 ending.svg (new, `figures/ending.mjs`, from hottest4.json and
+cores4.json, `fusion/tools/cores4.mjs`). Table 1 in sun.md.
 
 ## Defects to fix on the way
 

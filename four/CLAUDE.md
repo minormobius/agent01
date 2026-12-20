@@ -1313,6 +1313,20 @@ for games, and this is a modelling programme with publications to come. The game
   ignition. Nothing in `text/` moves until the PI signs off on the four decisions at its foot. **Audit A10** (the hottest a
   standing 4D core gets; `build.mjs hottestNumbers()` from `hottest4.json`, gated: no ash from element 8 up reaches its
   ignition) is on the audit sheet and on the four-d board for Astra (card c-0529ffcffbde3).
+  **The restructure, built (PI, 2026-12-20: "Go with your recommendations on all four, start the restructure").** Title
+  *… how its stars burn, and what they hold* (build.mjs TITLE2). Main article (`PAPER`): intro, **nuclei** (§2, panels 2–5),
+  **sun** (§3, table 1), **stars** (§4, panels 7–10), **ending** (§5, panel 11), discussion; about 4,600 words, figures 1
+  windows, 2 **path.svg** (`figures/path.mjs`: the burning path, numbers from data4.js / qbound4.json / lifetimes.json), 3a
+  **lifetimes-a.svg** (`figures/lifetimes.mjs a`), 3b ages.svg, 4 **ending.svg** (`figures/ending.mjs`: hottest4.json against
+  element 8's ignition; the census from **`data/cores4.json`**, `fusion/tools/cores4.mjs <dir> criterion=ledoux`, each
+  G 10⁻¹⁷ ladder star's processed core by yields4's rule, no choices). The old section pages are the supplement, whole:
+  S2 windows.md, S3 lifetimes.md, S4 ageing.md, S6 abundances.md (frozen notice; "what they give back" and the fates
+  figure moved in from S4), plus new **S5 endmodel.md** (rungs 1, 1b, 2, 3 as tokens from collapse4 / climb4 / remnant4;
+  only climb4 runs past the cold limit counted). Cross-references in them, status, methods and audit were renumbered
+  (old §3 → S3, §5 → S6, subsections → S2.x / S3.x / S4.x). New tokens in `endingNumbers()` (census cNow / cG125 / cG15,
+  ceryllium-8's binding, the aged analogues over our aged Sun, S5's), `a4lateText`, `noSunText`, `failText` (the three
+  defects). Main-text rule: on the present network or not in the main text, one clock, no dated notices; the one exception
+  left is §4's edge comparison (f02 / f02s), flagged until he3fs lands.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,

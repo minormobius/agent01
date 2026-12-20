@@ -38,7 +38,7 @@ models disagreed on, whether a ceryllium cycle can close, was settled by a varia
 size. **Checked:** on our world the same machinery is set against measured masses [@wang2021]: the ladder underbinds,
 the grid overbinds, and the two models are carried as the band's edges. Since the bound, they give the same stars at
 every point computed. **Code:** `atom/js/nuclear.js`, `atom/js/brink.js`, `fusion/tools/nuc4.mjs`,
-`fusion/tools/masscheck.mjs`. **Detail:** section 2.2.
+`fusion/tools/masscheck.mjs`. **Detail:** supplement S2.2.
 
 ## 3 Reaction rates
 
@@ -49,7 +49,7 @@ calculation of its own, a rate is **carried**: our world's REACLIB rate [@cyburt
 taken relative to our proton + proton, passed back through our Coulomb barrier and forward through four dimensions'.
 β decays and electron captures take 4D's own weak force at each one's energy. **Checked:** our proton + proton
 reproduces the Sun's rate. **Code:** `atom/tools/ppfusion.mjs`, `fusion/tools/rates4.mjs` (→ `fusion/data4.js`).
-**Limit:** the carried rates are the largest single assumption below the stars; section 2.2.6 lists which they are.
+**Limit:** the carried rates are the largest single assumption below the stars; supplement S2.2.6 lists which they are.
 
 ## 4 Burning
 
@@ -59,7 +59,7 @@ shell carries its own composition; species that live less than a year sit at the
 evolved. The energy is the loss of atomic rest mass, neutrinos not taken off. Reactions between charged nuclei are
 screened by the plasma (link 6). **Checked:** the same scheme on our REACLIB network burns our Sun's centre at
 0.96–1.04 times Model S's energy generation [@jcd1996]. **Code:** `fusion/js/net4.js`,
-`fusion/js/shell4.js`; ours `fusion/js/shell.js`. **Section 3's shortcut:** for zero-age stars the network is reduced
+`fusion/js/shell4.js`; ours `fusion/js/shell.js`. **Supplement S3's shortcut:** for zero-age stars the network is reduced
 to a table, a fresh core burnt at fixed temperature and density to half its hydrogen, its mean energy rate and
 half-life on a grid (`fusion/tools/eps4.mjs`); the ageing below burns shell by shell instead.
 
@@ -89,7 +89,7 @@ hundredfold by mid-mass, which left Newton's method ill-conditioned there. A New
 - **Opacity:** electrons scatter light through the lens vacuum, with a cross-section falling as $1/\omega$; free
   electrons absorb it passing ions (classical free–free, which in four dimensions needs no Gaunt logarithm); the
   Rosseland mean over four dimensions' Planck spectrum, with the plasma's cutoff (link 6). Metals: link 10.
-- **The surface** is the photosphere at optical depth 2/3. **The first star** of each run is built on section 3's
+- **The surface** is the photosphere at optical depth 2/3. **The first star** of each run is built on supplement S3's
   energy table and carried to the shell-by-shell burning by walking a scale on it from what balances the first star
   to 1, or started from the zero-age sequence's own star of that mass.
 
@@ -128,10 +128,10 @@ and temperature, refitted until the luminosity settles. Every star is first **se
 dimensions), so its burning's intermediate nuclei come into balance before the clock starts. Runs checkpoint
 themselves and resume. **Checked:** our Sun (section 4): its light against the standard model to its present age, its
 central hydrogen's exhaustion against the textbook's. **The energy a contracting core releases**
-($\varepsilon_\mathrm{grav}$) is in every run quoted (section 4.3.5); it moves our Sun by at most 0.099%, and a step it
+($\varepsilon_\mathrm{grav}$) is in every run quoted (supplement S4.3.5); it moves our Sun by at most 0.099%, and a step it
 fails is re-solved without it. **A stirred core's edge** is Ledoux's: the core mixes in a layer only while its hydrogen
 is within 0.02 of the core's own, so a core cannot regrow into the gradient it left; every star is also run on
-Schwarzschild's criterion, and the two bracket semiconvective mixing (section 4.3.6, `fusion/tools/bracket4.mjs`).
+Schwarzschild's criterion, and the two bracket semiconvective mixing (supplement S4.3.6, `fusion/tools/bracket4.mjs`).
 Also left out, as in many first models of ours:
 overshoot past the convective edge, element diffusion, rotation and mass loss on the main sequence. **Code:**
 `atom/tools/evolve.mjs`; collected by `fusion/tools/ages4.mjs` (each run's finished file or checkpoint, whichever got

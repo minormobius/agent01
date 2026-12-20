@@ -6,9 +6,10 @@
 
 For an independent auditor with their own code and their own machine. Each item is a self-contained problem, the
 numbers we got, and the tolerance within which we would call it reproduced. Items are ordered by how much the paper
-leans on them. **A1 is what every later number sits on**: each star, explosion and galaxy in the paper is computed at the
-strength it finds. **A3 is the paper's headline**: where four-dimensional explosions put the heavy elements. A1, A2, A3,
-A7, A8 and A9 are cheap (seconds to minutes). A10, added 2026-12-20, is what the stars' ending now rests on (an hour or two). A8, added 2026-12-13, decides one nucleus: whether four-dimensional helium-3
+leans on them. **A1 is what every later number sits on**: each star in the paper is computed at the strength it finds. **A10 is what the paper's ending rests on** (added
+2026-12-20; an hour or two): that no core that can stand lights the ash of the stars nearest our strength. A3, where
+four-dimensional explosions would put the heavy elements, was the headline until the ignition behind it was withdrawn;
+it now serves the frozen supplement S6. A1, A2, A3, A7, A8 and A9 are cheap (seconds to minutes). A8, added 2026-12-13, decides one nucleus: whether four-dimensional helium-3
 lives, which sorts a third of section 2's map. A4 and A5 take a few hours of a model you may already have. A6 cannot be redone
 without rebuilding the four-dimensional star; it says what to run of ours and what would overturn the paper.
 
@@ -57,7 +58,7 @@ holds a layer out of the stirred core when its hydrogen differs from the core's 
 so, and no longer claims the two criteria bracket semiconvective mixing; the gap between them is read as a sensitivity.
 
 **F04 (medium): the burning is first order. Text corrected.** Each burn is backward Euler inside a predictor–corrector,
-so the scheme is first order in the step; section 4.3.3 and the methods page said second order.
+so the scheme is first order in the step; supplement S4.3.3 and the methods page said second order.
 
 **F05 (medium): the energy books' tolerance is a target, not a bound. Text corrected; per-run accounts to publish.** A
 step is held to {{mBal}} unless the mismatch is structural, and a run stops only after {{mBalRun}} models in a row
@@ -442,7 +443,7 @@ network's own p + p rate equals the absolute 4D p + p rate; the table gives it p
 0.25 by mass; hold $T$ and $\rho$ fixed; stop when half the hydrogen is gone. Report $t_{1/2}$ and
 $\bar\varepsilon = -\Delta M/(m_u\,t_{1/2})$ in W/kg, with $\Delta M = \sum_i \Delta Y_i\,(Z_i m_H + N_i m_n - B_i)$,
 $m_H$ = 938.783 and $m_n$ = 939.565 MeV (the atomic rest mass lost; no neutrino share taken off). The points are the
-table's cells nearest each strength's $G$ = 10⁻¹⁷ Sun analogue's centre as section 3 had it when the item was posed (a
+table's cells nearest each strength's $G$ = 10⁻¹⁷ Sun analogue's centre as supplement S3 had it when the item was posed (a
 fixed reference, not re-chosen):
 
 {{e4Table}}

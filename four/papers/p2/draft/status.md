@@ -20,9 +20,9 @@ lives from a frozen zero-age core, and then put them in a galaxy. Six things cam
 > **Helium-3 decays in the book's own masses (2026-12-13).** The triton-like 1-3 is more bound than helium-3 by more than
 > the neutron outweighs a hydrogen atom, so in a star's plasma helium-3 swallows an electron (a half-life of 27–391 years; the gap
 > computed directly since, [audit item A8](audit.html#a8), and checked by the independent audit of 2026-12-14) and the result burns to helium-4. The network now carries that capture. Section 2's map is redrawn on it:
-> the 27 Sun-paced cores that stranded as helium-3 now end as helium. Section 3's zero-age stars (2026-12-16) and
+> the 27 Sun-paced cores that stranded as helium-3 now end as helium. Supplement S3's zero-age stars (2026-12-16) and
 > section 4's aged stars on Ledoux's edge (2026-12-19) are rerun on it: the analogues at $s$ = 1.6–1.7 shorten, those at
-> $s$ ≤ 1.55 barely move. Schwarzschild's column, and so the edge comparison, is still running; section 5 stays on the
+> $s$ ≤ 1.55 barely move. Schwarzschild's column, and so the edge comparison, is still running; supplement S6 stays on the
 > earlier network (it is conditional on the ending in any case).
 
 1. **Sun-like stars live far longer than assumed.** Of the 32 Sun analogues, 31 burn half their central
@@ -64,7 +64,7 @@ lives from a frozen zero-age core, and then put them in a galaxy. Six things cam
    its oitrogen runs out, so those ages are lower bounds.
 6. **A galaxy of these stars fills its gas with the heavy band within a few gigayears.** Put the first stars in a
    one-zone galaxy, with how fast it forms stars, how much gas falls in and is blown out, and the spread of star masses
-   all declared and varied ([section 5](abundances.html)). Near our strength the gas is 0.0012–0.0016 elements past helium at
+   all declared and varied ([supplement S6](abundances.html)). Near our strength the gas is 0.0012–0.0016 elements past helium at
    1 Gyr and 0.084–0.095 at 10 Gyr at the middle choice (0.014–0.51 over every choice), 99% of it the
    equilibrium band; its helium falls as its metals rise. It passes 1% metals at 0.7–2.5 Gyr over every choice, and
    past that the stars it makes are born with the band and burn 1.7–3.6 times more slowly at 2% of it, 1.7–8.2 at
@@ -75,7 +75,7 @@ lives from a frozen zero-age core, and then put them in a galaxy. Six things cam
 What is still declared rather than computed is the stars' lives after hydrogen: how their cores grow, and which end
 as dead remnants and which explode. That decides what goes back into the gas for the next generation, and it is the
 largest open question. Also open, by choice: which four-dimensional star answers to our Sun. The "Sun analogues" here are a declared
-first-generation stand-in (section 3.2.3); our Sun is a later-generation star, and the true counterpart is chosen
+first-generation stand-in (supplement S3.2.3); our Sun is a later-generation star, and the true counterpart is chosen
 downstream of planetary-system formation and the molecular work.
 
 ![**The four-dimensional Sun analogues, aged.** For each strength of the nucleon force (horizontal) and each strength
@@ -109,7 +109,7 @@ Each line says how it stands: **computed** (the book's own calculation, checked 
   its own atoms, does almost as well.
 - **The windows** (computed, rates partly carried; [section 2](windows.html)). Of the grid of strong and weak forces,
   14 points burn hydrogen past helium, in the hottest cores (7.2–18.8 MK).
-- **Stars that live** (computed at zero age, the analogue's definition calibrated on ours; [section 3](lifetimes.html)).
+- **Stars that live** (computed at zero age, the analogue's definition calibrated on ours; [supplement S3](lifetimes.html)).
   Every gravity from 10⁻¹⁴ to 10⁻²⁰ has long-lived stars; 12 analogues climb past helium, to elements
   6–12.
 - **The charge law in the stellar plasma** (computed). The pinned $1/r$ screens nuclear reactions (proton + proton
@@ -136,7 +136,7 @@ Each line says how it stands: **computed** (the book's own calculation, checked 
   0.2–14% at 1.6–1.65 (element 6, darbon, element 8 and oitrogen), 0.06–0.3% at 1.7, and at most 0.2% from 1.75 up, where stars burn hydrogen to
   helium and stop.
 - **The second generation's lives** (computed; evolve4-29, mass ladders at $s$ = 1.5152 and 1.55 born with 2% and 10% of
-  the band, aged to the end on section 4's machinery; [section 5](abundances.html)). Time to burn half the central
+  the band, aged to the end on section 4's machinery; [supplement S6](abundances.html)). Time to burn half the central
   hydrogen ×1.7–3.6 the first generation's at 2%, ×1.7–8.2 at 10%, matching the whole-life ratio to within 12%
   where both ran to the end. In the galaxy: 30–34% less metal in the gas over its first ten gigayears.
 - **The second generation, a first look** (computed; one analogue, zero age and the first 3 Gyr). The star built
@@ -160,7 +160,7 @@ Each line says how it stands: **computed** (the book's own calculation, checked 
   rock row (elements 13–23) 1%. Equilibrium makes elements 132–139, which decay to 116–122
   (1.5 MeV a nucleon). Only 1–4% is the light ash the stars held (9–30% with strong winds). 5 of the 29 short-lived stars stopped or were cut short of exhaustion (at most
   0.24 of their central hydrogen left) and are carried on at their last rate.
-- **The gas against age** (computed on a declared galaxy, first-generation stars only; [section 5](abundances.html)).
+- **The gas against age** (computed on a declared galaxy, first-generation stars only; [supplement S6](abundances.html)).
   432 one-zone galaxies at each strength. Near our strength the gas is 0.084–0.095 metals at 10 Gyr at the middle
   choice, 0.014–0.51 over every choice, most of the spread from inflow and outflow; 99% of the metals are
   the equilibrium band and 0.3–0.49% light ash (4.2–4.8% at 1.6–1.65). It passes Z 0.01 at 0.7–2.5 Gyr, past
@@ -205,8 +205,8 @@ once aged than any other, and stalls early: the zero-age choice of analogue is n
    opacity above leaves out.
 4. **The depth of the valley** (sandbox). An explosion with a density profile, each layer burnt at its own density,
    would set how much matter lands between the rock row and the band, where the model now puts none.
-5. **Writing it up.** Sections 2–5 are drafted from the data above and assembled into one reading draft
-   ([the paper](paper.html)); next, read through whole and golfed down.
+5. **Writing it up.** Restructured from a storyboard (2026-12-20): a main article of six sections and supplements S1–S6
+   ([the paper](paper.html)); next, the edge comparison redrawn on the present network, then freeze and audit A10.
 
 ## How it was built
 

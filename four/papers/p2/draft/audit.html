@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="0e2c5392dd40d68e4c95c0bc632a326abba47bf89921014c08dff04f8667638d" />
+<meta name="source-sha256" content="f9ea09cf3194ba400509d518473f034b0feb9dc090eb9a08a7595ac0d84ac908" />
 <title>Paper 4 · Audit sheet: what to reproduce, and what would count as agreement</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../../p1/paper.css" />
@@ -27,16 +27,18 @@ sheet: what to reproduce, and what would count as agreement</h1>
 Each item is a self-contained problem, the numbers we got, and the
 tolerance within which we would call it reproduced. Items are ordered by
 how much the paper leans on them. <strong>A1 is what every later number
-sits on</strong>: each star, explosion and galaxy in the paper is
-computed at the strength it finds. <strong>A3 is the paper’s
-headline</strong>: where four-dimensional explosions put the heavy
-elements. A1, A2, A3, A7, A8 and A9 are cheap (seconds to minutes). A10,
-added 2026-12-20, is what the stars’ ending now rests on (an hour or
-two). A8, added 2026-12-13, decides one nucleus: whether
-four-dimensional helium-3 lives, which sorts a third of section 2’s map.
-A4 and A5 take a few hours of a model you may already have. A6 cannot be
-redone without rebuilding the four-dimensional star; it says what to run
-of ours and what would overturn the paper.</p>
+sits on</strong>: each star in the paper is computed at the strength it
+finds. <strong>A10 is what the paper’s ending rests on</strong> (added
+2026-12-20; an hour or two): that no core that can stand lights the ash
+of the stars nearest our strength. A3, where four-dimensional explosions
+would put the heavy elements, was the headline until the ignition behind
+it was withdrawn; it now serves the frozen supplement S6. A1, A2, A3,
+A7, A8 and A9 are cheap (seconds to minutes). A8, added 2026-12-13,
+decides one nucleus: whether four-dimensional helium-3 lives, which
+sorts a third of section 2’s map. A4 and A5 take a few hours of a model
+you may already have. A6 cannot be redone without rebuilding the
+four-dimensional star; it says what to run of ours and what would
+overturn the paper.</p>
 <p>This page is generated (<code>node four/papers/p2/build.mjs</code>
 from <code>text/audit.md</code>): its numbers are read from the same
 data files and code as the paper’s, and the inputs each problem states
@@ -138,8 +140,8 @@ criteria bracket semiconvective mixing; the gap between them is read as
 a sensitivity.</p>
 <p><strong>F04 (medium): the burning is first order. Text
 corrected.</strong> Each burn is backward Euler inside a
-predictor–corrector, so the scheme is first order in the step; section
-4.3.3 and the methods page said second order.</p>
+predictor–corrector, so the scheme is first order in the step;
+supplement S4.3.3 and the methods page said second order.</p>
 <p><strong>F05 (medium): the energy books’ tolerance is a target, not a
 bound. Text corrected; per-run accounts to publish.</strong> A step is
 held to 0.3% unless the mismatch is structural, and a run stops only
@@ -1396,7 +1398,7 @@ in W/kg, with
 = 939.565 MeV (the atomic rest mass lost; no neutrino share taken off).
 The points are the table’s cells nearest each strength’s
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
-= 10⁻¹⁷ Sun analogue’s centre as section 3 had it when the item was
+= 10⁻¹⁷ Sun analogue’s centre as supplement S3 had it when the item was
 posed (a fixed reference, not re-chosen):</p>
 <div class="table-wrap"><table style="width:100%;">
 <colgroup>

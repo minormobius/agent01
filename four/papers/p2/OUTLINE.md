@@ -10,10 +10,12 @@ roadmap's physics spine (`atom/ROADMAP.md`: A1 weak, A2 strong, B stability, C l
 Tags, as the book uses them: **computed** (from the book's own solvers), **carried** (our world's number put through 4D's
 physics), **convention** (a scale fixed by hand to compare worlds), **chosen** (a stated choice), **open**.
 
-## Title · *to choose*
+## Title · *chosen (PI, 2026-12-20)*
 
+- **Chosen:** *Choosing the nuclear and gravitational laws for four dimensions: how its stars burn, and what they hold*
+  (the storyboard, STORYBOARD.md; the main article's structure is there too).
 - *Choosing the nuclear and gravitational laws for four dimensions: how its stars burn and what they make* (the
-  choices first, as paper 1's title is).
+  choices first, as paper 1's title is; superseded once the ending was found open).
 - *Stars and the elements in four spatial dimensions* (the results first).
 
 ## Authors · *to settle (PI)*

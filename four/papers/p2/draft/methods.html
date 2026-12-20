@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="0f34d1afd7ca572186e56455ccf4a6e3c761440133dfc02f811230bb2640e729" />
+<meta name="source-sha256" content="da6f6d448faed92f80db84464f8c23587efcb7d2b2de943344bd04fc1152f36e" />
 <title>Paper 4 · How the stars are modelled</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../../p1/paper.css" />
@@ -93,7 +93,7 @@ at every point computed. <strong>Code:</strong>
 <code>atom/js/nuclear.js</code>, <code>atom/js/brink.js</code>,
 <code>fusion/tools/nuc4.mjs</code>,
 <code>fusion/tools/masscheck.mjs</code>. <strong>Detail:</strong>
-section 2.2.</p>
+supplement S2.2.</p>
 <h2 id="reaction-rates">3 Reaction rates</h2>
 <p><strong>What:</strong> how fast each pair of nuclei fuses at each
 temperature. <strong>How:</strong> proton + proton from the <a class="wk" href="https://en.wikipedia.org/wiki/Deuterium" title="Wikipedia: Deuterium">deuteron</a>’s
@@ -113,7 +113,7 @@ reaction, taken relative to our proton + proton, passed back through our
 <strong>Code:</strong> <code>atom/tools/ppfusion.mjs</code>,
 <code>fusion/tools/rates4.mjs</code> (→ <code>fusion/data4.js</code>).
 <strong>Limit:</strong> the carried rates are the largest single
-assumption below the stars; section 2.2.6 lists which they are.</p>
+assumption below the stars; supplement S2.2.6 lists which they are.</p>
 <h2 id="burning">4 Burning</h2>
 <p><strong>What:</strong> what a hot gas turns into, and the energy it
 releases. <strong>How:</strong> a reaction network on those rates,
@@ -129,11 +129,11 @@ data-cites="jcd1996">(<a href="#ref-jcd1996"
 role="doc-biblioref">Christensen-Dalsgaard et al. 1996</a>)</span>.
 <strong>Code:</strong> <code>fusion/js/net4.js</code>,
 <code>fusion/js/shell4.js</code>; ours <code>fusion/js/shell.js</code>.
-<strong>Section 3’s shortcut:</strong> for zero-age stars the network is
-reduced to a table, a fresh core burnt at fixed temperature and density
-to half its hydrogen, its mean energy rate and half-life on a grid
-(<code>fusion/tools/eps4.mjs</code>); the ageing below burns shell by
-shell instead.</p>
+<strong>Supplement S3’s shortcut:</strong> for zero-age stars the
+network is reduced to a table, a fresh core burnt at fixed temperature
+and density to half its hydrogen, its mean energy rate and half-life on
+a grid (<code>fusion/tools/eps4.mjs</code>); the ageing below burns
+shell by shell instead.</p>
 <h2 id="the-star">5 The star</h2>
 <p><strong>What:</strong> a star in hydrostatic and thermal balance.
 <strong>How:</strong> the four structure equations in
@@ -191,8 +191,8 @@ four dimensions needs no Gaunt logarithm); the <a class="wk" href="https://en.wi
 dimensions’ Planck spectrum, with the plasma’s cutoff (link 6). Metals:
 link 10.</li>
 <li><strong>The surface</strong> is the photosphere at optical depth
-2/3. <strong>The first star</strong> of each run is built on section 3’s
-energy table and carried to the shell-by-shell burning by walking a
+2/3. <strong>The first star</strong> of each run is built on supplement
+S3’s energy table and carried to the shell-by-shell burning by walking a
 scale on it from what balances the first star to 1, or started from the
 zero-age sequence’s own star of that mass.</li>
 </ul>
@@ -271,12 +271,12 @@ our Sun (section 4): its light against the standard model to its present
 age, its central hydrogen’s exhaustion against the textbook’s.
 <strong>The energy a contracting core releases</strong>
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ε</mi><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">v</mi></mrow></msub><annotation encoding="application/x-tex">\varepsilon_\mathrm{grav}</annotation></semantics></math>)
-is in every run quoted (section 4.3.5); it moves our Sun by at most
+is in every run quoted (supplement S4.3.5); it moves our Sun by at most
 0.099%, and a step it fails is re-solved without it. <strong>A stirred
 core’s edge</strong> is Ledoux’s: the core mixes in a layer only while
 its hydrogen is within 0.02 of the core’s own, so a core cannot regrow
 into the gradient it left; every star is also run on Schwarzschild’s
-criterion, and the two bracket semiconvective mixing (section 4.3.6,
+criterion, and the two bracket semiconvective mixing (supplement S4.3.6,
 <code>fusion/tools/bracket4.mjs</code>). Also left out, as in many first
 models of ours: overshoot past the convective edge, element diffusion,
 rotation and mass loss on the <a class="wk" href="https://en.wikipedia.org/wiki/Main_sequence" title="Wikipedia: Main sequence">main sequence</a>. <strong>Code:</strong>

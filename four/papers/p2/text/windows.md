@@ -1,6 +1,6 @@
-# The windows: which strong and weak forces let a four-dimensional universe burn hydrogen
+# Supplement S2. The windows in full: which strong and weak forces let a four-dimensional universe burn hydrogen
 
-<!-- Paper 4, section 2 (draft): the technical content and methods for figure 1. Every double-braced token is read by build.mjs
+<!-- Paper 4, S2 (draft): the technical content and methods for figure 1. Every double-braced token is read by build.mjs
      from data/windows.json, data/masscheck.json or the solvers; write numbers as tokens, never by hand. -->
 
 A universe with four dimensions of space has to choose its nuclear forces; nothing carries ours over. The book fixes the
@@ -10,7 +10,7 @@ which has units of mass$^{-3}$ and so no value inherited from ours. Figure 1 lay
 draws on it every constraint the book has computed, each from its own calculation. Each one rules out a part of the
 plane, and what is left is narrower than any one constraint suggests.
 
-## 2.1 Results
+## S2.1 Results
 
 **The strong force's window.** The deuteron binds once $s > {{sDeut}}$, and the spin-singlet pair of nucleons binds
 once $s > {{sDip}}$. Above that, two protons (or two neutrons) hold together by the strong force alone, and the slow
@@ -33,7 +33,7 @@ and which this section leaves open) the coloured line marks where exactly half t
 The lines are flat in $s$, and they step down by exactly half a decade in $G_4$ for every decade of the clock:
 $\log_{10} G_4 / (G_F/M_W) = {{edge_0p01}}, {{edge_0p1}}, {{edge_1}}, {{edge_10}}, {{edge_100}}$ at clocks of
 {{clocks}} s (a slope of {{edgeSlope}} per decade; each line flat in $s$ to {{edgeSpread}} wherever $p + p$ is open). Both
-facts are the physics of freeze-out (section 2.2.4). The rate that converts neutrons and protons grows as
+facts are the physics of freeze-out (S2.2.4). The rate that converts neutrons and protons grows as
 $G_4^2 T^{2d-1}$ and the expansion rate as $T^{(d+1)/2}/t_1$, so the freeze-out temperature depends only on $G_4^2 t_1$.
 At the edge the frozen neutron fraction is a quarter, $T_f = Q/\ln 3 = {{TfHalf}}$ MeV (computed: {{TfEdge}} MeV). The
 free neutron then lives {{tauEdgeDays}} days, far longer than the wait for deuterium, so the deuteron's binding hardly
@@ -52,7 +52,7 @@ primordial helium at the temperature where half its hydrogen goes in 4.6 billion
 centre, the book's convention until stellar lifetimes are computed. Each point is coloured by what that core ends as;
 the number above it is the core's temperature in millions of kelvin. The points are the adopted mass model's; the book's
 other mass model agreed with it at every point on the network before helium-3's capture was added ({{nDisagree}}
-differed; section 2.2.5):
+differed; S2.2.5):
 
 - {{nHeL}} points end as **helium-4** ({{THeL}} MK).
 - {{nPastL}} points climb **past helium**, to elements 6–13, at {{TPastL}} MK: the hottest cores, at the low-$s$ end
@@ -84,7 +84,7 @@ at the same pace, and a climb past helium in place of helium.
 5-11 plus a proton could throw out a helium-4 and give ceryllium-8 back, the primordial helium would make its own catalyst
 (two helium-4s are bound as ceryllium-8, and protons climb from there to 5-11) and get it back: a cycle like our CNO
 cycle, needing no earlier stars' carbon. Treated with every cluster free, in one calculation for all three nuclei, that
-step costs at least {{qbNegL}} MeV at $s = 1.5152$, rising to {{qbNegH}} at 1.85 (section 2.2.5). There is no cycle, and
+step costs at least {{qbNegL}} MeV at $s = 1.5152$, rising to {{qbNegH}} at 1.85 (S2.2.5). There is no cycle, and
 the low-$s$ cores climb past helium.
 
 **Our world's point.** The star marks both forces as ours, carried over: the deuteron bound by {{BdOurs}} MeV, as
@@ -108,9 +108,9 @@ burns to at the temperature where half its hydrogen goes in 4.6 billion years (n
 point on the network before helium-3's capture). Star: our world's forces carried over (the deuteron binds as ours;
 $G_4 = G_F/m_e$). $G_F/M_W$ itself is 0 on this axis, below the plane.](../figures/windows.svg)
 
-## 2.2 Methods
+## S2.2 Methods
 
-### 2.2.1 The plane
+### S2.2.1 The plane
 
 $s$ multiplies the attractive terms of the Minnesota nucleon force [@thompson1977], whose two Gaussians and
 repulsive core are kept as functions of distance in both worlds. The force's shape is a borrowing, and its strength is
@@ -120,7 +120,7 @@ $10^{ {{gxHi}} }$ times $G_F/M_W$ in steps of {{gxStep}} decades, at clocks of {
 own scale ($g_5^2 M_W = g^2$), and quoting every $G_4$ against it keeps the axis dimensionless. Produced by
 `fusion/tools/windows4.mjs`, drawn by `papers/p2/figures/windows.mjs`.
 
-### 2.2.2 The strong window's edges
+### S2.2.2 The strong window's edges
 
 Two nucleons in an s-wave with the triplet (deuteron) or singlet (diproton) Minnesota force, solved as a radial problem
 in four dimensions. The s-wave carries the centrifugal-like term $\hbar^2 (d-1)(d-3)/8\mu r^2$, a barrier in 4D that our
@@ -129,7 +129,7 @@ deuteron does not have. Bound states are found by Sturm bisection on a finite-di
 edge is computed without the Coulomb force, so it is strictly the dineutron's. The diproton binds a little above it, and
 the dashed line is the conservative edge.
 
-### 2.2.3 Proton + proton
+### S2.2.3 Proton + proton
 
 The positron route needs $B_d > (m_n - m_p) + m_e$ and the electron-capture (pep) route $B_d > (m_n - m_p) - m_e$, each
 with the deuteron's binding from 2.2.2. Where it is open, the $p + p$ rate is computed, not assumed. The nuclear part is
@@ -138,7 +138,7 @@ force. The lepton part is the positron's phase space at that world's endpoint, a
 $S(0) = 4.01 \times 10^{-22}$ keV b [@adelberger2011] (`nuclear.js` `ppOverlap`; on ours it gives $\Lambda^2 = 7.04$
 against the evaluated 7.035 of the same review).
 
-### 2.2.4 The first minutes
+### S2.2.4 The first minutes
 
 Weak rates are Fermi's contact theory [@fermi1934] in $d$ dimensions (`atom/js/weak.js`). The coupling $G_d$ has units of
 mass$^{-(d-1)}$, and a decay's rate is
@@ -162,13 +162,13 @@ equilibrium puts as many deuterons as neutrons, with baryons per photon η = {{e
 helium made is $Y = 2X_f\, e^{-t_D/\tau_n}$ (`atom/js/bbn.js` `firstMinutes`). The edge drawn is $Y = 1/2$, found on the
 grid and interpolated linearly in $\log G_4$.
 
-The scaling of section 2.1 follows from the rate's dimensions. With massless leptons the conversion rate is
+The scaling of S2.1 follows from the rate's dimensions. With massless leptons the conversion rate is
 $\propto G_d^2 T^{2d-1}$ and the expansion rate $H = T^{(d+1)/2}/(q\, t_1)$, so $\Gamma = H$ at
 $T_f \propto (G_d^2 t_1)^{-2/(3d-3)}$, a function of $G_d^2 t_1$ alone. Contours of constant helium are lines of slope
 $-1/2$ in $\log G$ against $\log t_1$. The computed slope, with the electron's mass and the integration kept, is
 {{edgeSlope}}.
 
-### 2.2.5 Hydrogen burning at the network's points
+### S2.2.5 Hydrogen burning at the network's points
 
 **Nuclei.** The light 4D nuclei, by protons and neutrons, are $k$ helium-4s plus at most one small cluster (a nucleon,
 two nucleons, a triton-like or helium-3-like cluster). Their bindings come from three calculations:
@@ -242,7 +242,7 @@ Each burn records why it stopped. All but {{nStopT}} reach the hydrogen target (
 **Not in it.** Electron screening; neutron captures; reverse rates' partition functions; the star around the core (no
 structure, no mixing, no lifetime: the pace is the convention). Pinned gravity's clock is a parameter, not a result.
 
-### 2.2.6 What is computed, carried and chosen
+### S2.2.6 What is computed, carried and chosen
 
 | | status | from |
 |---|---|---|
@@ -254,7 +254,7 @@ structure, no mixing, no lifetime: the pace is the convention). Pinned gravity's
 | the core's temperature | convention | our Sun's pace, until lifetimes |
 | $s$, $G_4$, the clock | chosen | the axes; gravity will fix the clock |
 
-### 2.2.7 Checks on our own world
+### S2.2.7 Checks on our own world
 
 | | computed | measured |
 |---|---|---|
@@ -264,7 +264,7 @@ structure, no mixing, no lifetime: the pace is the convention). Pinned gravity's
 | ¹¹B + p → 3α, $Q$ (grid / adopted / free-cluster bound) | {{q11grid}} / {{q11lad}} / ≤ {{qb3}} MeV | {{q11real}} MeV |
 | α-cluster binding, ¹²C–²⁴Mg | ladder under, grid over | (table above) |
 
-### 2.2.8 Reproducing it
+### S2.2.8 Reproducing it
 
 `node four/fusion/tools/rates4.mjs <s,…>` bakes the network (about 2.5 minutes a strength; `MASS=grid` for the other
 model, into a copy of `four/`; `rates4.mjs amend` lays the plasma captures and 1-3 + p on a network baked before them, by
