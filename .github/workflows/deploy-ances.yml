@@ -36,7 +36,7 @@ jobs:
           npm run wasm
           npm test
           npm run build
-          git diff --exit-code --stat -- web/tide.wasm index.html
+          git diff --exit-code --stat -- web/tide.wasm web/heart.wasm index.html
           mkdir -p dist
           cp index.html swim.mp4 dist/
           sed -i "s/<!-- release -->/<!-- $GITHUB_SHA -->/" dist/index.html

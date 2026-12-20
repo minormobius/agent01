@@ -120,18 +120,24 @@ function vessels(){
  return tex;
 }
 
-export function buildBody(scene,field){
- const uniforms={clock:{value:0},tissue:{value:tissue()},lantern:{value:.8},vessels:{value:vessels()},guide:{value:new T.Vector3(0,0,1)}};
+export function buildBody(scene,field,pressure){
+ // Sample the same Rattle function the swimmer feels. The texture covers
+ // z = 18 … -66 at quarter-body intervals, aligned on texel centers.
+ const samples=new Uint8Array(337);
+ const squeeze=new T.DataTexture(samples,samples.length,1,T.RedFormat);
+ squeeze.minFilter=squeeze.magFilter=T.LinearFilter;
+ squeeze.unpackAlignment=1;
+ const uniforms={squeeze:{value:squeeze},clock:{value:0},tissue:{value:tissue()},lantern:{value:.8},vessels:{value:vessels()},guide:{value:new T.Vector3(0,0,1)}};
  const mat=new T.ShaderMaterial({uniforms,side:T.DoubleSide,vertexShader:`
  uniform float clock;
+ uniform sampler2D squeeze;
  attribute vec3 inward;
  varying vec3 wp,nn,anchor;
  varying float beat,press;
  void main(){
    nn=normal;anchor=position;vec3 p=position;
-   float t=mod(clock+6.-p.z*.104,14.);
-   float k=(t-10.85)/1.07;
-   press=(1.-smoothstep(52.,57.,-p.z))/(1.+k*k*k*k);
+   float depth=(.5+4.*(18.-p.z))/337.;
+   press=(1.-smoothstep(52.,57.,-p.z))*texture2D(squeeze,vec2(depth,.5)).r;
    // A double pulse passes through the capillary bed between squeezes.
    float pulse=mod(clock-.046*p.z+.52-.046*sin(1.7*p.x+p.y),2.7)-.61;
    beat=exp(-31.*pulse*pulse)+.57*exp(-43.*(pulse-.39)*(pulse-.39));
@@ -207,5 +213,9 @@ export function buildBody(scene,field){
   #include <colorspace_fragment>
  }`});
  const mesh=new T.Mesh(mucosa(field),mat);scene.add(mesh);
- return uniforms;
+ return {...uniforms,updatePressure(t){
+   uniforms.clock.value=t;
+   for(let i=0;i<samples.length;i++)samples[i]=Math.round(255*pressure(t,18-i*.25));
+   squeeze.needsUpdate=true;
+ }};
 }

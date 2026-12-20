@@ -3,9 +3,10 @@
   "version": "1.0.0",
   "description": "A first-person swim through a city of krill inside a whale.",
   "scripts": {
-    "build": "node build.cjs",
+    "build": "node rattle/wasm.cjs && node build.cjs",
     "wasm": "sh wasm.sh",
-    "test": "node check.cjs"
+    "test": "node rattle/wasm.cjs --check && node check.cjs",
+    "rattle": "bash rattle/build.sh"
   },
   "type": "commonjs",
   "dependencies": {

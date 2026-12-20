@@ -31,9 +31,10 @@ The flight path weaves through 22 connected sections. The simulated whale has a 
 
 ## Build and test
 
-Run `npm ci`, `npm test` and `npm run build` with Node.js. This rebuilds the offline HTML using the supplied simulation module. To rebuild the module first, install the Rust target with `rustup target add wasm32-unknown-unknown` and run `npm run wasm`. Native tests run with `rustc --edition=2024 --test test.rs -o tide-test && ./tide-test`.
+Run `npm ci`, `npm test` and `npm run build` with Node.js. This rebuilds the offline HTML and compiles the stored Rattle MIR to WebAssembly. For a fresh native compilation, see [the Rattle build](rattle/README.md). To regenerate static terrain, install the Rust target with `rustup target add wasm32-unknown-unknown` and run `npm run wasm`. Native tests run with `rustc --edition=2024 --test test.rs -o tide-test && ./tide-test`.
 
-- `tide/src/lib.rs` contains the water field, whale, drag, and light arithmetic. The ABI wrapper in `abi.rs` exposes them to JavaScript.
+- `rattle/heart/main.rt` drives the whale, the swimmer and light balance. Its WebAssembly module is `web/heart.wasm`.
+- `tide/src/lib.rs` contains the water field and the original equations for reference. The ABI in `abi.rs` exports only the field as `web/tide.wasm`.
 - `web/flesh.js` turns the water field into a continuous surface with surface nets. It synthesizes the capillary, color and bump texture and lights the folds in GLSL. Vessels dilate on a 2.7-second double heartbeat. A 14-second pressure wave moves the wall inward along smoothed normals. Collision uses an approximation of the squeeze on the rest surface.
 - `web/world.js` builds shells, antennae, torsos, luminous organs, and the lashings. Some large shells and baffles obstruct movement. Small details such as antennae, nets and lamps are decorative.
 - `web/navigation.js` supplies the pathfinder's route graph. `web/main.js` handles movement, light, bargains and endings. `web/sea.js`, `web/ledger.js`, and `web/audio.js` supply the ending, reading room and sound.
@@ -41,8 +42,6 @@ Run `npm ci`, `npm test` and `npm run build` with Node.js. This rebuilds the off
 
 ## Rattle
 
-The scalar model is written for [Rattle's Rust dialect](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/dialect). The optional Bazel files assume a checkout of anthropics/rattle alongside the agent01 repository at that commit, bootstrapped following its build instructions. The proposed command from this folder is `bazel build //tide:tide`. The shipping browser build uses Rust 1.90 to compile to WebAssembly. The Rattle target has not been compiled or verified. The release targets x86-64 Linux and its guarantees do not transfer to WebAssembly or GLSL.
-
-One experiment would be to bound the drag update under a specified input range. Another would be to check whether the pilot's recommended turns always leave space for a body as the wall moves. The current tests sample both routes at their centerlines.
+The [Rattle reference compiler and browser backend](rattle/README.md) build the live simulation. The [Proof of passage](https://ances.mino.mobi/#passage) chapter of the shell ledger shows Pip’s map. AnTT checks that both tube paths stay open under the model’s maximum contraction. Whether a swimmer can beat the current is a separate question.
 
 Three.js is distributed under the MIT license. The bundled JavaScript includes the license text.

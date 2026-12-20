@@ -1,18 +1,21 @@
 import * as T from 'three';
-import wasm from './tide.wasm';
+import terrain from './tide.wasm';
+import heart from './heart.wasm';
+import {motion} from './motion.cjs';
 import {buildBody} from './flesh.js';
 import {V,krill,town,feelers,glow,swimClock,gift,R} from './world.js';
 const $=id=>document.getElementById(id);
 import {ledger} from './ledger.js';
 ledger();
-const tide=new WebAssembly.Instance(new WebAssembly.Module(Uint8Array.from(atob(wasm),c=>c.charCodeAt(0)))).exports;
+const loadModule=wasm=>new WebAssembly.Instance(new WebAssembly.Module(Uint8Array.from(atob(wasm),c=>c.charCodeAt(0)))).exports;
+const tide=motion(loadModule(terrain),loadModule(heart));
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(73,innerWidth/innerHeight,.021,64);
 const renderer=new T.WebGLRenderer({canvas:$('window'),antialias:false,alpha:false,powerPreference:'high-performance'});
 renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.13;
 renderer.setSize(innerWidth,innerHeight,false);
 scene.background=new T.Color(0x240811);scene.fog=new T.FogExp2(0x390715,.067);
 scene.add(cam);
-const u=buildBody(scene,tide.clearance);
+const u=buildBody(scene,tide.clearance,tide.pressure);
 const {neighbors,solids,playerLight,guideLight}=town(scene,tide.clearance);
 import {ocean} from './sea.js';
 const sea=ocean(scene);
@@ -141,7 +144,7 @@ $('kick').onpointerdown=kick;
 $('pilotBtn').onclick=()=>{follow=!follow};
 const f=(x,y,z)=>tide.clearance(x,y,z);
 function walls(){
- const clearance=.49+.64*tide.pressure(sim,pos.z)*clamp((pos.z+57)/5,0,1);
+ const clearance=tide.required(pos.z,tide.pressure(sim,pos.z));
  for(let j=0;j<4;j++){
   const {x,y,z}=pos,h=.04,d=f(x,y,z);
   if(d>=clearance)break;
@@ -176,9 +179,10 @@ function step(dt){
  aim.copy(heading).multiplyScalar(move);aim.x+=side*cos(yaw);aim.z+=side*sin(yaw);
  aim.y+=k('KeyR')-k('KeyQ');aim.clampLength(0,1);
  braced=k('ShiftLeft')||k('ShiftRight');
+ if(pos.z< -56.8)current.set(0,0,0);
+ else tide.currents(sim,pos.x,pos.y,pos.z,current);
  for(let i=0;i<3;i++){
-  const c=tide.flow(sim,pos.x,pos.y,pos.z,i);
-  current.setComponent(i,pos.z< -56.8?0:c);vel.setComponent(i,tide.velocity(vel.getComponent(i),current.getComponent(i),aim.getComponent(i),braced,dt));
+  vel.setComponent(i,tide.velocity(vel.getComponent(i),current.getComponent(i),aim.getComponent(i),braced,dt));
  }
  back.copy(pos);pos.addScaledVector(vel,dt);walls();
  bank=tide.light(bank,0,0,dt);hit*=exp(-dt*4);flare*=exp(-dt*3.);
@@ -251,7 +255,7 @@ function visual(t,dt){
  cam.rotation.set(pitch+.009*sin(.92*t),-yaw+(play?0:.087*sin(.22*t)),.014*sin(.64*t)+.016*current.x-.019*vel.x,'YXZ');
  arms.rotation.z=.035*sin(3.44*t)+vel.x*.012+.07*sw*sin(t*9.0);arms.rotation.x=.029*sin(5.1*t)+.045*flare-.09*sw;arms.visible=play;
  arms.scale.x=Math.min(1,cam.aspect/.93)*(.97+.055*sin(t*1.81)-.19*sw);
- u.clock.value=t;u.lantern.value=.17+.94*bank/100+flare;
+ u.updatePressure(t);u.lantern.value=.17+.94*bank/100+flare;
  playerLight.position.copy(pos);playerLight.intensity=1.9*u.lantern.value;
  guideLight.position.copy(boat.position);u.guide.value.copy(boat.position);boat.visible=pos.z> -56.5;
  for(let {p,m,id} of neighbors){

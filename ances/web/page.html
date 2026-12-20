@@ -85,6 +85,10 @@ h1,h2{font-size:51px;margin:10px 0}.story{font-size:15px;margin-bottom:14px}.pil
 #book::backdrop{background:#060306b0;backdrop-filter:blur(7px)}
 #book h2{font-size:clamp(34px,5vw,48px);line-height:1.05;letter-spacing:-.03em;margin-top:27px}
 #sheet p{font:clamp(17px,1.6vw,20px)/1.48 Georgia,serif;margin:0 0 16px}
+#sheet figure{margin:0 0 20px}#sheet svg{display:block;width:100%;max-height:24svh}
+#sheet figcaption{color:#ffcd92;font:italic 14px Georgia,serif}
+#sheet aside{padding-top:14px;border-top:1px solid #ffc37e54;font-size:13px;line-height:1.6;color:#e7cbb7}
+#sheet a{color:var(--sea);display:inline-block;padding:6px 0}
 #book footer{display:flex;gap:5px;justify-content:space-between;margin-top:28px;color:var(--sea)}
 #book button{padding:10px 0;font:13px ui-monospace,monospace}
 @media(max-width:460px){#read{margin-left:12px;font-size:14px}.pill{gap:10px;min-width:0;padding:14px}#book{max-height:89vh}}
@@ -112,7 +116,11 @@ h1,h2{font-size:51px;margin:10px 0}.story{font-size:15px;margin-bottom:14px}.pil
 <button id="read">The shell ledger</button>
 <div id="controls"><div id="keys"><b>WASD</b> swim &nbsp; <b>Drag / arrows</b> look &nbsp; <b>Q / R</b> dive / rise<br><b>Space</b> tail kick &nbsp; <b>Shift</b> brace &nbsp; <b>E</b> trade &nbsp; <b>P</b> pause</div><div id="mobileTip">Left pad to swim · drag to look · tap to trade</div></div>
 </div></section>
-<dialog id="book" aria-labelledby="chapter"><div class="tag" id="number"></div><h2 id="chapter"></h2><div id="sheet"></div><footer><button id="prev">← Back</button><button id="close">Close</button><button id="next">Next →</button></footer></dialog>
+<template id="proofNote"><aside>
+The tide, swimming and light calculations are written in Rattle. AnTT checked both routes in the tube model. The narrowest radius is 2.15 body lengths. The swimmer needs at most 1.13. That leaves a way through, even at full squeeze. Current, steering and the town’s shellwork are outside the proof.<br>
+<a href="https://github.com/minormobius/agent01/tree/claude/ancestown/ances/rattle" target="_blank" rel="noopener">Read the Rattle source and proof</a>
+</aside></template>
+<dialog id="book" aria-labelledby="chapter"><div class="tag" id="number"></div><h2 id="chapter"></h2><div id="sheet"></div><footer><button id="prev">← Back</button><button id="close" autofocus>Close</button><button id="next">Next →</button></footer></dialog>
 <nav><button id="audio" aria-label="Toggle sound" title="Sound (M)"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/><path id="muted" d="M4 3l17 18" hidden/></svg></button>
 <button id="pause" aria-label="Pause" title="Pause (P)" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button></nav>
 <div id="load"><div class="tag">Growing the lower sea</div></div>
