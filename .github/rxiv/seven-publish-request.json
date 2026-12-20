@@ -1,5 +1,5 @@
 {
   "paper": "seven-triangles",
-  "apply": false,
+  "apply": true,
   "note": "Read by rxiv-seven-publish.yml on a push that changes this file. false: pack, check against expected.json, and print what would be written. true: write the records. Set it back to false after a publish."
 }
