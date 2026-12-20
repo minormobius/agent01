@@ -328,6 +328,34 @@ python3 circle.py plain --base sheets/base_d4.npz --even --K 64 --K0 4 --galerki
 python3 export_circle.py sheets/circle_d4_128.npz --lattice sheets/base_d4.npz --out ../circle/data-d4.js
 ```
 
+`verify4.py sheets/circle_d4_8.json` passes: 15,435 triangles, edges unit to 8.9·10⁻¹⁶, 7,995,790 pairs of
+triangles with no common corner and none meeting, closest approach 1.979·10⁻⁶.
+
+**`sos.py`, `sos_check.py`: no self-stress in any unitary representation.** R is the rigidity operator of the
+sheet over the lattice base (stress on the edges to force at the corners). `sos.py` looks for 24 positive
+semidefinite matrices of size 63, one for each corner of the closed surface, such that R R* − λ is the sum over
+all corners of the sheet of the matrix of that corner's class placed on the 63 edges within two steps of it. That
+is a sum of squares in the matrix ring over the group ring of the surface group, so R R* ≥ λ in every unitary
+representation. Found for λ up to 0.002493 (windows of one step give 0). The certificate is stored in integers
+(`sheets/sos_d4_2.npz`), and `sos_check.py` checks it with integers only: in every unitary representation
+|R* s| ≥ 0.04991 |s|. `sos.py` needs `pip install cvxpy clarabel`; `sos_check.py` needs nothing beyond numpy.
+
+**`shadow_exact.py`: the lattice base's shadow is embedded.** Integers and fractions only: every pair of
+triangles of the periodic shadow, 435,008 with a separating axis; least distance exactly √(1/6) of an edge.
+
+**`sheetgap.py`: two measurements the certificate must sit under.** The least singular value on the n-layer sheet
+(0.186 at 4 layers, 0.0958 at 13, falling to a limit between 0.07 and 0.09) and the least over characters of the
+surface group (0.0559). The certificate's 0.0499 is below both, as it must be.
+
+```bash
+python3 sos.py --d 2 --out sheets/sos_d4_2.npz    # 15 minutes, 10 GB: the search, then the integer certificate
+python3 sos_check.py                              # 2 s: the exact check, and the bound it proves
+python3 shadow_exact.py                           # 12 s: the shadow is embedded, exactly
+python3 sheetgap.py sheet 4 13                    # 13 layers is 3.3 million edges, 3 minutes
+python3 sheetgap.py characters 40                 # a few minutes
+python3 circle.py plain --eta 0.005 --even --base sheets/base_d4.npz --K 16 --layers 8 --pairs   # matrices 0.019 from the identity: the regime of Proposition E
+```
+
 `MeshD.crossings` in `four.py` now works a block of triangles at a time; in a thin stack every triangle has
 hundreds of candidates and the one-shot version ran out of memory at 10 layers.
 

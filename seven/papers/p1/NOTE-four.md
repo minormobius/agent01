@@ -1,7 +1,8 @@
 # What an endless sheet cannot be, and one that is nearly there
 
 Draft of 2026-12-19. **Not audited.** Three short arguments on what an endless sheet cannot be (A, B, C), one
-construction in R^4 that holds for ever with edges as near unit as wanted (D), and what they mean for a proof.
+construction in R^4 that holds for ever with edges as near unit as wanted (D), what they mean for a proof, and
+the outline of one (E): exactly unit, one-to-one, in R^4, resting on two exact finite checks and four lemmas.
 They came out of two questions: why can the edge directions not live in a small set, as a lattice's do, and
 could a sheet in R^4 be both endless and symmetric. `probe/rep.py` checks the numbers used in Proposition C.
 
@@ -417,7 +418,7 @@ angle (0.049 before the correction; smaller than over S′, still positive). The
 solution has smallest singular value 0.115, 0.110, 0.108 in mean square at 8, 16, 32 modes, 0.109, 0.102, 0.100
 with one derivative and 0.095, 0.089, 0.088 with two. The 8-layer sheet (15,435 triangles,
 `sheets/circle_d4_8.json`) is within 7·10⁻¹⁰ of unit before the last Newton step, moves 7·10⁻¹⁰ in it, and has
-no crossing in the lab's test, closest approach 2.0·10⁻⁶.
+no crossing in the lab's test or in `verify4.py` (7,995,790 pairs of triangles), closest approach 2.0·10⁻⁶.
 
 **What is a lattice here and what cannot be.** The base is a lattice surface. The family of all the sheets
 together is periodic too: the three periods of the base, and ε·π along w (a start angle larger by π gives the
@@ -439,21 +440,145 @@ all start angles outside a countable set, dense as far as one can see, and at a 
 still come close: the closest two corners over one point are 3·10⁻³ apart at 3 layers, 6·10⁻⁵ at 5, 4·10⁻⁶ at 8
 (start angle 0.3, over S′). That is the fall Proposition A's count forces, not a defect of the method.
 
+**The base has no self-stress in any unitary representation: an exact certificate** (`lab/sos.py`,
+`lab/sos_check.py`, 2026-12-20). Item 1 of the list below asked for a lower bound on the linearised operator that
+holds on the whole function space. At ε = 0 and D = 0 that operator is the rigidity operator R of the base,
+acting through a representation of the surface group Γ of the closed surface (24 corners, genus 3). Three
+measurements first, all on the lattice base, in units of the edge (`lab/sheetgap.py`):
+
+- *the base itself* (the trivial representation): least singular value 0.09998;
+- *the base twisted by a character* (a flat phase on every edge; the characters form a 6-torus): 40 descents end at
+  0.0559 (25 times) or 0.0606 (15 times). So no bound that holds in every unitary representation can exceed 0.0559;
+- *the never-rejoining sheet itself* (the regular representation): stresses on the edges of the n-layer sheet,
+  forces at every corner they touch. Each value is an upper bound for the infinite sheet, and they fall to its value:
+
+| layers | 4 | 6 | 8 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|---|
+| edges | 546 | 3,864 | 26,607 | 182,490 | 477,799 | 1,250,928 | 3,275,006 |
+| least singular value | 0.1857 | 0.1388 | 0.1179 | 0.1063 | 0.1016 | 0.0983 | 0.0958 |
+
+  Fits of the form a + c/(n − k)², the law for the lowest mode on hyperbolic balls, put the limit between 0.07 and
+  0.09. The lowest stress is spread over 26 edges at 4 layers and 196 at 13: it lives in the bulk, not at the rim.
+
+Then the certificate. R R* is a matrix on the edges of the sheet, invariant under Γ, with 2 on the diagonal and
+±(e · f) for two edges e, f at a common corner. A semidefinite program finds 24 positive semidefinite matrices
+P_c of size 63, one for each corner of the closed surface, with
+
+  R R* − λ = Σ over corners v of the sheet of P_(class of v), placed on the 63 edges within two steps of v,
+
+for λ up to 0.002493. The right side is a sum of squares in the matrix ring over the group ring of Γ (the form
+used in the computer proofs of property (T) and, for matrices over a group ring, by Kaluba, Mizerka and Nowak), so
+in every unitary representation of Γ the operator R R* is at least λ. Windows of one step give only λ = 0.
+
+The certificate is stored in integers (`lab/sheets/sos_d4_2.npz`: lower triangular L_c with P_c = L_c L_cᵀ/4⁴⁰,
+positive semidefinite by its form). `lab/sos_check.py` rebuilds the sheet and the windows, forms the remainder
+r = R R* − Σ P in exact arithmetic for one edge of each of the 84 classes, and bounds it: its diagonal is
+0.004983612 in lattice units and its rows sum to at most 7·10⁻¹¹ off the diagonal. Hence
+
+  **in every unitary representation of Γ, |R* s| ≥ 0.04991 |s| for every stress s.**
+
+That is within 11% of the ceiling 0.0559 set by the characters. The check takes two seconds and uses integers
+only. It covers the base, every cover of it, the infinite sheet, and any representation on functions on a circle
+in which the surface group acts by maps that preserve the norm. It is not audited.
+
+**The shadow of the lattice base is embedded: exact** (`lab/shadow_exact.py`). With the fourth coordinate dropped
+the base is a periodic surface in R³ with integer corners. One triangle of each of the 56 classes against every
+triangle of the 139 translates in reach: 168 pairs share an edge and none is folded flat, 672 share one corner
+and meet only there, and for each of 435,008 pairs with no common corner an integer separating axis is found.
+The least distance between two triangles with no common corner is exactly √(1/6) = 0.4082 of an edge.
+
+## Proposition E (outline): a one-to-one sheet in R^4 with unit edges, with no numerics in the proof
+
+**Not audited, and not yet written at the level of a paper.** The finite parts are exact and checked by the three
+programs just named. The analysis is four lemmas of a standard kind; they are stated here with the reason each
+should hold, not proved in full.
+
+**Statement.** There is a realisation of X in R^4 by unit equilateral triangles, seven at every corner, in which
+no two triangles meet except in a common edge or corner. In fact there is a one-parameter family of them, pairwise
+disjoint, filling a three-dimensional set that is periodic in four directions.
+
+**What goes in.**
+
+1. *The base* B: the lattice surface above, with its fourth axis ŵ across its three periods, its shadow embedded
+   (exact) and R R* ≥ λ₀ = 0.00249 in every unitary representation of Γ (exact).
+2. *A flat connection.* A homomorphism ρ of Γ into PSL(2, R) that is one-to-one, with the generators as near the
+   identity as wanted. DeBlois and Kent (Duke Math. J. 131, 2006) prove that the faithful representations of a
+   closed surface group are dense in Hom(Γ, PSL(2, R)) in the classical topology, so there are faithful ones in
+   every neighbourhood of the trivial one. Write η for the distance of the generators from the identity. Each
+   edge a → b of the closed surface then carries a map h_ab of the circle of directions, within η of the identity
+   with all its derivatives, and these compose to the identity round every triangle.
+3. *The unknowns*, as in Proposition D and the circle equation: corner v of the sheet over base corner a, with
+   angle t(v), is put at B(v) + ε t(v) ŵ + D_a(t(v)), with 24 unknown maps D_a from the circle to R^4.
+
+**Lemma 1 (the maps almost preserve a norm).** On H^s of the circle, s ≥ 2 an integer, composition with h has
+‖f∘h‖² = (1 + O(η)) ‖f‖². Reason: the s-th derivative of f∘h is (h′)^s f^(s)∘h plus terms with a derivative of
+h′ in them, all O(η), and a change of variable costs a factor 1/h′.
+
+**Lemma 2 (the certificate survives).** The identity R R* − λ₀ = Σ P holds in the group ring, where the adjoint of
+a group element is its inverse. In a representation where the generators preserve the norm up to κ, the true
+adjoint differs from the inverse by O(κ) on words of bounded length, and the identity involves finitely many
+words of length at most five, with coefficients of total size 36 in each row (in lattice units, where λ₀ is
+0.005). So R R* ≥ λ₀ − Cκ there, and R has a right inverse of norm at most (λ₀ − Cκ)^(−1/2). With Lemma 1,
+κ = O(η).
+
+**Lemma 3 (the equation has a solution).** The equations are quadratic: F(D) = F(0) + L D + Q(D, D), with
+F(0) = 2ε (h_ab(t) − t)(B_ab · ŵ) + ε² (h_ab(t) − t)², of size O(εη) in H^s; L is twice R in the representation
+of Lemma 1 plus a term of size O(εη); and Q is bounded because H^s is an algebra. A right inverse A of L and the
+contraction D ↦ −A(F(0) + Q(D, D)) give a solution with ‖D‖ ≤ C εη in H^s, hence D and its first derivative
+are O(εη) pointwise. The edges are then exactly unit, and seven triangles meet at every corner because the
+combinatorics are those of X.
+
+**Lemma 4 (nothing meets).** Let N be the three-dimensional space of all (point of the sheet, start angle),
+modulo the loops of the base that close up in R^4. Without D the map N → R^4 is one-to-one: the shadow decides
+the point of the base, because the shadow is embedded, and over one point of the base the height ε t rises with
+the angle. It is bi-Lipschitz with constants 1 along the base and ε along the angle. D changes it by a map that
+is O(εη) pointwise and O(εη) in Lipschitz norm, so for η small against these constants and against the gap
+0.408 the map stays one-to-one: two points with the same image have shadows within 2|D|, so they lie over one
+corner's star of the base, and there the two Lipschitz bounds contradict each other unless the points are the
+same. A sheet is one leaf of N. It is X itself, and not a quotient of it, exactly when no loop fixes its start
+angle; ρ is one-to-one, each of its countably many non-trivial elements fixes at most two directions, so all but
+countably many start angles are good.
+
+**The regime, seen in numbers** (`lab/circle.py --eta 0.005`, lattice base, ε = 0.2; matrices within 0.019 of
+the identity). The solver reaches an error of 1.4·10⁻¹⁴ with 16 modes; |D| ≤ 0.0027 and |D′| ≤ 0.0041, which is
+0.7·εη and 2% of ε; the height rises at 0.196 against ε = 0.2 and copies of a triangle move apart at 0.1107
+(0.1119 without D). With matrices 0.132 and 0.223 from the identity |D| is 0.0144 and 0.0318: linear in η, as
+Lemma 3 says. The 8-layer sheet built from it (15,435 triangles) is unit to 6·10⁻¹⁵ with no polishing step and
+has no crossing in the lab's test; its closest approach is 8.5·10⁻⁸, small because loops turn the angle by
+little when the matrices are small. This is the outline's conclusion observed at one small η, not a check of
+the lemmas' constants: those ask for η of order 10⁻⁵.
+
+**What the statement does not say.** The sheet is one-to-one but not proper: it winds through a periodic
+three-dimensional set and every triangle of it is a limit of others (as Proposition B forces for anything
+periodic; here it is the family that is periodic). Whether a proper sheet, or one with a positive clearance,
+exists in R^4 is a different question, and the grown sheets with the gap held at 0.35 are the evidence on it.
+It says nothing about R^3: there the base has no fourth axis to stack along and the count of unknowns against
+equations is −18, not +2.
+
+**What an audit should attack first.** (a) Whether the sum over all corners in the certificate is what
+`sos_check.py` examines: every window holding a given edge, named the same way at every corner of a class. (b)
+Lemma 2: that a sum of squares in the group ring gives positivity up to O(κ) when the generators only nearly
+preserve the norm, with the constant finite. (c) Lemma 4's use of the star of a corner, and the claim that
+without D the map is bi-Lipschitz. (d) That the theorem of DeBlois and Kent is being used as stated: density in
+the classical topology of Hom(Γ, PSL(2, R)), at the trivial representation.
+
+## The computed sheets as evidence, and what a proof by numbers would need
+
 **What this is and is not.** It is evidence that the equation has a smooth solution: the error falls fast, the
 derivatives settle, and the sheets built from it are unit and one-to-one as deep as the resolution reaches (11
 layers over the flat base, 9 over S′). Over S′ it is also the right kind of evidence: the standard way to turn
 such a computation into a proof (one Newton step with rigorous bounds, in a space of functions with a bounded
 derivative) needs a bounded right inverse in that space, and over S′ the truncations have one with room to
-spare. It is not a proof. What a proof still needs, none of it done:
+spare. It is not a proof. Proposition E is a different route, with small matrices and no numerics. What a proof
+at these particular numbers (ε = 0.2, matrices 0.47 from the identity) would still need:
 
-1. a rigorous lower bound for the linearised operator on the whole function space, not on truncations. The
-   truncations' value is steady, but the tail has to be bounded by an argument. At ε = 0 and D = 0 the operator is
-   an element of the matrix ring over the group ring of π₁(S₀) acting through its action on the circle; a
-   lower bound for such an element can be certified by writing it, minus a constant, as a sum of squares in the
-   group ring, a finite object (the method of the computer proofs of property (T)). Not tried;
+1. a rigorous lower bound for the linearised operator on the whole function space, not on truncations. At
+   ε = 0 and D = 0 this is now done, for every unitary representation at once, by the certificate above
+   (0.0499). At ε = 0.2 with matrices 0.47 from the identity the maps of the circle do not preserve any one norm
+   closely, so the certificate does not transfer as it stands: Proposition E avoids this by taking the matrices
+   near the identity. For the computed sheets themselves the bound is still only measured (0.088 to 0.115);
 2. exact data: the six matrices with the group relation holding exactly (interval Newton). The base needs
-   nothing if the lattice surface is used; what remains there is to prove its shadow embedded, a finite check
-   on one period with rational coordinates, so far done in floating point (gap 0.408);
+   nothing: it is the lattice surface, and its shadow is proved embedded in exact arithmetic (gap √(1/6));
 3. a rigorous bound on the error of the computed solution in the chosen norm (interval arithmetic on the Fourier
    coefficients), and on the constants in the Newton–Kantorovich inequality;
 4. the one-to-one argument made rigorous: the projection of S′ embedded (a finite check on one period), the fold
