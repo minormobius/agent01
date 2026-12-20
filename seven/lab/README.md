@@ -267,6 +267,20 @@ python3 leaf4.py plain 9 --eps 0.1 --pairs     # 9 layers, with the pair-against
 python3 leaf4.py plain 12 --eps 0.1 --periods 4 --eta 0.05
 ```
 
+### The equation on 24 circles: `circle.py`
+
+Looks for the correction to `leaf4.py`'s sheet as 24 functions on a circle, one for each corner of the closed
+surface, so that every copy of a corner is corrected by the same function. Solved in Fourier series, the error
+falls as modes are added (1.4·10⁻⁵ at 64 modes on the plain surface, 6·10⁻⁷ at 32 on the other). The corrected
+sheet, finished with plain Newton steps, is unit to 10⁻¹⁵ with no crossing at 6, 7, 8 and 9 layers; the 8-layer
+one is `sheets/four_exact_8.json` and passes `verify4.py`. The solution is `sheets/circle_plain_64.npz`
+(coefficients and matrices). Tables and caveats: `NOTE-four.md`. It is evidence, not a proof.
+
+```bash
+python3 circle.py plain --K 64 --K0 8 --eps 0.2 --galerkin --s 2 --layers 9 --pairs      # solve, build, test (7 minutes)
+python3 circle.py plain --load sheets/circle_plain_64.npz --layers 8 --sheet out.json    # the stored solution
+```
+
 So in R^4 unzip works as a start at five layers, where it jammed in R^3, and the fanning itself has no crossing as
 deep as it was tried. What this does **not** show: that the sheet can stay near the surface. The steps to unit
 length are free to move corners anywhere and do (up to 2.5 from their place at 5 layers, 2.9 at 6, 1.3 with the

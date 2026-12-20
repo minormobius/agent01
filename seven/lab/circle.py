@@ -8,6 +8,7 @@
 # finer grid, the size of D and of its derivative, and then builds the sheet to n layers and tests it.
 #   python3 circle.py <plain|mixed> [--K 16] [--eps 0.2] [--eta 0.15] [--seed 0] [--s 1] [--layers 7] [--pairs] [--out F.npz]
 import numpy as np, sys, json, time, argparse, collections
+import scipy.linalg as sl
 from surf import Surface, lattice, develop
 from leaf4 import closed_surface, connection
 
@@ -46,15 +47,42 @@ def solve(Pb, K, s=1.0, C=None, its=30, log=print, over=1, lam=1e-9):
     m = 2 * K + 1; th = 2 * np.pi * (np.arange(over * m) + 0.5) / (over * m); k = np.concatenate([[0], np.arange(1, K + 1), np.arange(1, K + 1)])
     w = np.tile((1.0 + k * k) ** (-s / 2), Pb.nc * 4)                         # smooth corrections are cheap, rough ones dear
     if C is None: C = np.zeros((Pb.nc, 4, m))
+    if over == 1:                                                              # as many unknowns as wanted: the smoothest exact step
+        for it in range(its):
+            r, J = Pb.residual(C, th, K, jac=True)
+            if np.abs(r).max() < 1e-13: break
+            y = np.linalg.lstsq(J * w, -r, rcond=1e-12)[0]; C = C + (w * y).reshape(C.shape)
+            log(f'    K {K} step {it}: residual {np.abs(r).max():.2e}, correction {np.abs(w * y).max():.2e}')
+        return C
+    r, J = Pb.residual(C, th, K, jac=True)                                     # more equations than unknowns: Levenberg-Marquardt
     for it in range(its):
-        r, J = Pb.residual(C, th, K, jac=True)
-        if np.abs(r).max() < 1e-13: break
-        A = J * w
-        if over == 1: y = np.linalg.lstsq(A, -r, rcond=1e-12)[0]                    # as many unknowns as wanted: the smoothest exact step
-        else: G = A.T @ A; y = np.linalg.solve(G + lam * np.trace(G) / len(G) * np.eye(len(G)), -A.T @ r)   # more equations: least squares, damped
-        C = C + (w * y).reshape(C.shape)
-        log(f'    K {K} step {it}: residual {np.abs(r).max():.2e}, correction {np.abs(w * y).max():.2e}')
-        if np.abs(w * y).max() < 1e-9 or (over > 1 and it >= 7): break
+        A = J * w; n = A.shape[1]; scale = np.sqrt((A * A).sum() / n)
+        y = sl.lstsq(np.vstack([A, np.sqrt(lam) * scale * np.eye(n)]), np.concatenate([-r, np.zeros(n)]), lapack_driver='gelsy', check_finite=False)[0]
+        C1 = C + (w * y).reshape(C.shape); r1, J1 = Pb.residual(C1, th, K, jac=True); step = np.abs(w * y).max()
+        if np.linalg.norm(r1) < np.linalg.norm(r): C, r, J = C1, r1, J1; lam = max(lam * 0.3, 1e-13); ok = 'taken'
+        else: lam *= 10; ok = 'refused'
+        log(f'    K {K} step {it}: residual max {np.abs(r).max():.2e} rms {np.sqrt((r * r).mean()):.2e}, step {step:.2e} {ok}, damping {lam:.0e}')
+        if step < 1e-11 or lam > 1e3: break
+    return C
+
+def galerkin(Pb, K, s=1.0, C=None, its=25, log=print):
+    """Newton on the Fourier modes of the equations up to K (so no wiggle between sample points), each step the smoothest"""
+    m = 2 * K + 1; nf = 4 * m; th = 2 * np.pi * np.arange(nf) / nf; B0 = basis(th, K); Pm = B0.T * (2.0 / nf); Pm[0] /= 2
+    k = np.concatenate([[0], np.arange(1, K + 1), np.arange(1, K + 1)]); w = np.tile((1.0 + k * k) ** (-s / 2), Pb.nc * 4)
+    if C is None: C = np.zeros((Pb.nc, 4, m))
+    hs = [turns(Mi, th) for Mi in Pb.M]; B1s = [basis(h, K) for h in hs]
+    for it in range(its):
+        r = np.zeros(len(Pb.edges) * m); J = np.zeros((len(Pb.edges) * m, Pb.nc * 4 * m)); worst = 0
+        for i, (a, b) in enumerate(Pb.edges):
+            E = np.concatenate([np.tile(Pb.e[i], (nf, 1)), Pb.eps * (hs[i] - th)[:, None]], 1) + B1s[i] @ C[b].T - B0 @ C[a].T
+            ri = (E * E).sum(1) - 1; worst = max(worst, np.abs(ri).max()); rows = slice(i * m, (i + 1) * m); r[rows] = Pm @ ri
+            for d in range(4):
+                J[rows, (b * 4 + d) * m:(b * 4 + d + 1) * m] += Pm @ (2 * E[:, [d]] * B1s[i])
+                J[rows, (a * 4 + d) * m:(a * 4 + d + 1) * m] -= Pm @ (2 * E[:, [d]] * B0)
+        J *= w; A = J; G = A @ A.T; G[np.diag_indices_from(G)] += 1e-13 * np.trace(G) / len(G)
+        y = A.T @ sl.solve(G, -r, assume_a='pos', check_finite=False); C = C + (w * y).reshape(C.shape)
+        log(f'    K {K} step {it}: modes of the residual up to K {np.abs(r).max():.2e}, residual {worst:.2e}, step {np.abs(w * y).max():.2e}')
+        if np.abs(w * y).max() < 1e-12: break
     return C
 
 def grow_modes(C, K2):
@@ -64,20 +92,28 @@ def grow_modes(C, K2):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('surface'); ap.add_argument('--K', type=int, default=16); ap.add_argument('--eps', type=float, default=0.2)
     ap.add_argument('--eta', type=float, default=0.15); ap.add_argument('--seed', type=int, default=0); ap.add_argument('--s', type=float, default=1.0)
-    ap.add_argument('--layers', type=int, default=7); ap.add_argument('--pairs', action='store_true'); ap.add_argument('--out', default=''); ap.add_argument('--periods', type=int, default=3); ap.add_argument('--over', type=int, default=1); ap.add_argument('--lam', type=float, default=1e-9)
+    ap.add_argument('--layers', type=int, default=7); ap.add_argument('--pairs', action='store_true'); ap.add_argument('--out', default=''); ap.add_argument('--periods', type=int, default=3); ap.add_argument('--over', type=int, default=1); ap.add_argument('--lam', type=float, default=1e-6); ap.add_argument('--its', type=int, default=30); ap.add_argument('--K0', type=int, default=4); ap.add_argument('--galerkin', action='store_true'); ap.add_argument('--load', default=''); ap.add_argument('--sheet', default='')
     a = ap.parse_args(); t0 = time.time(); S = Surface(*lattice(a.surface, a.periods)); cls, nc, btris = closed_surface(S)
-    M, gens, worst, size = connection(nc, btris, a.eta, a.seed); Pb = Problem(S, cls, nc, M, a.eps)
+    M, gens, worst, size = connection(nc, btris, a.eta, a.seed)
+    if a.load:                                                                 # a stored solution carries its own matrices and eps
+        z = np.load(a.load); a.eps = float(z['eps'])
+        if 'M' in z: M = {}; [M.update({(int(u), int(v)): m, (int(v), int(u)): np.linalg.inv(m)}) for (u, v), m in zip(z['edges'], z['M'])]; size = max(np.abs(m - np.eye(2)).max() for m in M.values())
+    Pb = Problem(S, cls, nc, M, a.eps)
     print(f'{nc} circles, {len(Pb.edges)} edges; matrices within {size:.3f} of the identity; eps {a.eps}; unknowns {nc * 4 * (2 * a.K + 1)}, equations {len(Pb.edges) * (2 * a.K + 1)}', flush=True)
-    C = None; K = 4
+    C = None; K = min(a.K0, a.K)
+    if a.load: C = np.load(a.load)['C']; K = (C.shape[2] - 1) // 2
+    if a.load and a.out: np.savez(a.out, C=C, eps=a.eps, eta=a.eta, seed=a.seed, surface=a.surface, edges=np.array(Pb.edges), M=np.array(Pb.M))
     while True:
-        C = solve(Pb, K, a.s, C if C is None else grow_modes(C, K), over=a.over, lam=a.lam); fine = 2 * np.pi * np.arange(16 * K) / (16 * K)
+        C0 = C if C is None else grow_modes(C, K)
+        if not a.load: C = galerkin(Pb, K, a.s, C0, its=a.its) if a.galerkin else solve(Pb, K, a.s, C0, over=a.over, lam=a.lam, its=a.its)
+        fine = 2 * np.pi * np.arange(16 * K) / (16 * K)
         r, _ = Pb.residual(C, fine, K); amp = np.sqrt((C[:, :, 1:] ** 2).reshape(nc, 4, 2, K).sum(2)).max((0, 1))      # size of mode k
         D = np.einsum('tm,adm->atd', basis(fine, K), C); dD = np.einsum('tm,adm->atd', dbasis(fine, K), C)
         print(f'K {K}: residual off the grid {np.abs(r).max():.2e} (rms {np.sqrt((r * r).mean()):.2e}); |D| up to {np.linalg.norm(D[:, :, :3], axis=2).max():.4f} across, {np.abs(D[:, :, 3]).max():.4f} along w; '
               f'|dD/dth| up to {np.linalg.norm(dD[:, :, :3], axis=2).max():.4f} across, {np.abs(dD[:, :, 3]).max():.4f} along w (eps {a.eps}); modes 1, K/2, K: {amp[0]:.1e} {amp[K // 2 - 1]:.1e} {amp[K - 1]:.1e}; height rises with the angle at a rate of at least {a.eps + dD[:, :, 3].min():.4f} ({time.time() - t0:.0f}s)', flush=True)
-        if K >= a.K: break
+        if K >= a.K or a.load: break
         K = min(2 * K, a.K)
-    if a.out: np.savez(a.out, C=C, eps=a.eps, eta=a.eta, seed=a.seed)
+    if a.out: np.savez(a.out, C=C, eps=a.eps, eta=a.eta, seed=a.seed, surface=a.surface, edges=np.array(Pb.edges), M=np.array(Pb.M))
     # the sheet
     V, tris, ringno, img, timg = develop(S, a.layers); tris = [tuple(t) for t in tris]; c = np.array([cls[img[v]] for v in range(V)]); nb = collections.defaultdict(set)
     for tr in tris:
@@ -91,6 +127,7 @@ if __name__ == '__main__':
     x0 = np.array([np.append(S.P[img[v]], a.eps * t[v]) for v in range(V)]); Bv = basis(t, K); x = x0 + np.einsum('vm,vdm->vd', Bv, C[c])
     E = np.array([(u, v) for u in nb for v in nb[u] if u < v]); L = np.linalg.norm(x[E[:, 0]] - x[E[:, 1]], axis=1); L0 = np.linalg.norm(x0[E[:, 0]] - x0[E[:, 1]], axis=1)
     print(f'sheet, {a.layers} layers, {len(tris)} triangles: edges were {L0.min():.6f} to {L0.max():.6f}, now within {np.abs(L - 1).max():.2e} of 1', flush=True)
+    if a.sheet: json.dump(dict(P=x.tolist(), T=[list(map(int, tr)) for tr in tris]), open(a.sheet, 'w'))
     if a.pairs:
         from four import MeshD, gap_of
         Mh = MeshD(tris, V); print(f'  pair against pair: crossings before {Mh.crossings(x0)}, after {Mh.crossings(x)}; closest approach before {gap_of(Mh, x0):.3e}, after {gap_of(Mh, x):.3e} ({time.time() - t0:.0f}s)', flush=True)

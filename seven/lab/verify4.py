@@ -43,7 +43,7 @@ def verify(path, cut=1.0):
         d = tri_tri(np.broadcast_to(P[i], (len(j), 3, D)), P[j]); tried += len(j); meet += int((d < 1e-9).sum()); dmin = min(dmin, d.min())
     print(f'{path}: {n} layers in R^{D}, the abstract sheet matches: {same}; {len(T)} triangles, {V} corners ({full} full), {len(E)} edges, '
           f'euler {V-len(E)+len(T)}; worst edge error {np.abs(lens-1).max():.1e}; pairs of triangles sharing no corner tried: {tried}, '
-          f'meeting: {meet}; closest approach: {dmin:.5f}{"" if dmin < cut else " or more"}; extent {" ".join(f"{v:.2f}" for v in np.ptp(x, axis=0))}', flush=True)
+          f'meeting: {meet}; closest approach: {(f"{dmin:.5f}" if dmin >= 1e-3 else f"{dmin:.3e}")}{"" if dmin < cut else " or more"}; extent {" ".join(f"{v:.2f}" for v in np.ptp(x, axis=0))}', flush=True)
 
 if __name__ == '__main__':
     verify(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1.0)

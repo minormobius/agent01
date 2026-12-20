@@ -211,6 +211,41 @@ its self-stresses, and the choice of matrices and heights must be made so that t
 near the trivial ρ the equation degenerates, so the estimates get worse as the matrices get closer to the
 identity, while Proposition D wants them close.
 
+**First numbers on the equation, 2026-12-20** (`lab/circle.py`). The D_a are Fourier series with K modes; the
+equations are imposed on their modes up to K and solved by Newton's method, which converges to rounding error in
+about ten steps. What is left is the part of the equations above mode K, measured on a fine grid:
+
+| | K = 8 | 16 | 32 | 64 |
+|---|---|---|---|---|
+| plain lattice surface, matrices within 0.47 of the identity, ε = 0.2: largest error in an edge's length squared | 4.3·10⁻⁴ | 3.7·10⁻⁴ | 8.8·10⁻⁵ | 1.4·10⁻⁵ |
+| the same, root mean square | 5.4·10⁻⁵ | 2.5·10⁻⁵ | 4.7·10⁻⁶ | 7.2·10⁻⁷ |
+| matrices within 0.22 | 1.2·10⁻⁴ | 4.9·10⁻⁵ | 7.8·10⁻⁶ | |
+| the other lattice surface, matrices within 0.31 | 1.0·10⁻⁴ | 1.3·10⁻⁵ | 6.2·10⁻⁷ | |
+
+The error falls as modes are added, by a power of K and not exponentially (about K^−2.6 in the first row,
+faster in the others). The solution itself settles: at K = 64 the corrections are at most 0.004 across the
+surface and 0.07 along the fourth axis, and the height still rises with the angle everywhere, at a rate of at
+least 0.095 where ε = 0.2 is the rate before correction. That is what the argument of D needs.
+
+The sheet built from the K = 64 solution has edges within 7·10⁻⁶ of 1 at 9 layers and no crossing. Finishing
+it with plain Newton steps, which now move no corner more than 1.4·10⁻⁵, gives sheets that are unit to 10⁻¹⁵:
+
+| layers | triangles | edge error | crossings | closest approach | checked by `verify4.py` |
+|---|---|---|---|---|---|
+| 6 | 2,240 | 8·10⁻¹⁶ | 0 | 4.1·10⁻⁵ | |
+| 7 | 5,887 | 9·10⁻¹⁶ | 0 | 7.3·10⁻⁶ | |
+| 8 | 15,435 | 1·10⁻¹⁵ | 0 | 3.3·10⁻⁶ | 0 of 5,299,462 pairs meeting (`lab/sheets/four_exact_8.json`) |
+| 9 | 40,432 | 1·10⁻¹⁵ | 0 | 2.3·10⁻⁶ | running when this was written |
+
+Without the circle correction the same finishing steps made 4 crossings at 6 layers and 31 at 7 (above). The
+whole computation for 9 layers takes minutes, against hours for 7 layers by the grower.
+
+**What this is and is not.** It is evidence that the equation has a solution, continuous with a continuous
+derivative and probably not much smoother. It is not a proof: the error at fixed K is not zero, the rate is
+slow, and a power law cannot be told from a stall by four points. The finished sheets are finite. A proof
+would need a rigorous bound that an exact solution lies near the computed one, in a space of functions with a
+bounded derivative, and a bound on the derivative that keeps the sheet one-to-one.
+
 **Three other shapes a proof could take.**
 
 1. *Induction with a schedule.* A statement of the form "an n-layer sheet with clearance at least g_n and such

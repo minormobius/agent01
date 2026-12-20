@@ -64,6 +64,15 @@ In `seven/lab/sheets/`, as `{P: positions in R^4, T: triangles}`. Our own all-pa
 that share a corner or an edge included), and the closest approach. In R^4 two triangles can cross at a single
 point with no edge of either touching the other.
 
+## B7. Added 2026-12-20: an exactly unit sheet of 8 layers in R^4, and the equation behind it
+
+`seven/lab/sheets/four_exact_8.json`: 15,435 triangles. Ours: unit to 1.1·10⁻¹⁵, 0 of 5,299,462 pairs meeting,
+closest approach 3.318·10⁻⁶. **To check** as in B5. The gap is small, so the test needs care with tolerances.
+
+It was made from a numerical solution of the equation in `NOTE-four.md` ("The proof-shaped object" and "First
+numbers"), stored in `sheets/circle_plain_64.npz`. **To judge:** whether the table of errors against the
+number of modes supports "a solution exists", and what you would want to see before believing it.
+
 ## B6. Prior art
 
 Is Proposition D, or any embedding of the {3,7} tiling in R^4 with nearly equal edges, in print? Is the
