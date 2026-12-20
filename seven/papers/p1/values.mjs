@@ -64,6 +64,7 @@ const M = {
   // sheets grown by a solver
   r3Close7: ["0.083", "python3 verify.py sheets/grown_7.json; Astra 0.083206"], r3Close6: ["0.312", "python3 verify.py sheets/grown_6.json; Astra 0.312126"],
   r4Close8: ["0.348", "python3 verify4.py sheets/four_held35_8.json (0.34837, 0 of 2,457,650 pairs)"], r4Open6: ["0.82", "lab/README.md, Four dimensions"],
+  r4Close8h: ["0.498", "python3 verify4.py sheets/four_held50_8.json (0.49839, 0 of 1,703,957 pairs; runner round four-4)"], r4Pairs8h: ["1,703,957", "same"], r4Thick8h: ["8.7", "same: extent along w"],
   // the equation on 24 circles at the page's connection (circle.py, lattice base, even modes)
   circErr8: ["7.2·10⁻⁴", "python3 circle.py plain --eta 0.15 --even --base sheets/base_d4.npz --K 128 (the level log)"], circErr128: ["1.4·10⁻⁹", "same"],
 };
@@ -76,7 +77,7 @@ export const V = { baseTable: baseTable() };
 for (const [k, [v]] of Object.entries(M)) V[k] = v;
 for (let n = 1; n <= 13; n++) { V["T" + n] = commas(triangles(n)); V["B" + n] = commas(corners(n)); }
 for (const d of [3, 4, 5]) for (const c of [0.5, 0.35, 0.1, 0.01]) V[`last${d}_${String(c).replace("0.", "")}`] = String(lastLayer(d, c));
-V.last4_35t = String(lastLayer(4, 0.35) + 1);   // for the gap between triangles: one layer later (section 3)
+V.last4_35t = String(lastLayer(4, 0.35) + 1); V.last4_5t = String(lastLayer(4, 0.5) + 1);   // for the gap between triangles: one layer later (section 3)
 V.rate3 = (PHI ** (-2 / 3)).toFixed(2); V.rate4 = (PHI ** (-2 / 4)).toFixed(2); V.dirRate = (Math.floor(100 * (2 * Math.log2(PHI) - 1)) / 100).toFixed(2);
 V.dirFcc = String(directionsFail(12)); V.dirD4 = String(directionsFail(24)); V.dir120 = String(directionsFail(120));
 V.gamma = Math.sqrt(1 / 6).toFixed(4); V.level = Math.SQRT1_2.toFixed(3);

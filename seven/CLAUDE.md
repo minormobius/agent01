@@ -115,7 +115,7 @@ node seven/seven.selftest.mjs    # ~17 s, 217 checks
   realisations of Klein's quartic in R⁴ (a 2-parameter family exists numerically;
   200 samples all self-intersect), a finite closed surface on D4 (box 3⁴ is UNSAT,
   4·4·4·3 did not finish in 25 minutes). Whether the open problem is easier in 4D is being measured in
-  `lab/` (`four.py`; first results in `lab/README.md`, "Four dimensions"): six layers with the gap still at 0.82, eight with it held at 0.35.
+  `lab/` (`four.py`; first results in `lab/README.md`, "Four dimensions"): six layers with the gap still at 0.82, eight with it held at 0.35, and eight at 0.498 with it held at 0.5 (`lab/sheets/four_held50_8.json`).
   Finite sheets; not on the main page. (The staircase sheet is: see `4D` under "The page".)
 - **`circle/` shows a computed sheet and checks only edge lengths.** That triangles do not cross was checked offline
   (`lab/verify4.py`, eight layers at start angle 0.3); the page says so and says it is not a proof. With the slice
