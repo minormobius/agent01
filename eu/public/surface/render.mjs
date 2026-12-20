@@ -143,6 +143,18 @@ export async function createRenderer(canvas, orbit) {
     return fb;
   }
   const shadows = [shadowTexture(5), shadowTexture(6)];
+  texture(7);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  let skinGrid;
+  function setSkin(colors = new Uint8Array(4), span = 1, x = 0, z = 0, spacing = 1) {
+    gl.activeTexture(gl.TEXTURE7);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, span, span, 0, gl.RGBA, gl.UNSIGNED_BYTE, colors);
+    skinGrid = [x, z, 1 / (spacing * span), span > 1 ? 1 : 0];
+  }
+  setSkin();
   const vertexBuffer = gl.createBuffer(),
     indexBuffer = gl.createBuffer(),
     pieceBuffer = gl.createBuffer();
@@ -233,7 +245,7 @@ export async function createRenderer(canvas, orbit) {
     gl.clear(gl.DEPTH_BUFFER_BIT);
     const sun = light.slice(6);
     gl.disable(gl.DEPTH_TEST);
-    sky({ camera, lens, sun, clouds: [3], axis: state.sky.axis, jupiter: state.sky.jupiter });
+    sky({ camera, lens, sun, beam: state.beam, clouds: [3], axis: state.sky.axis, jupiter: state.sky.jupiter });
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.enable(gl.DEPTH_TEST);
     ground({
@@ -243,6 +255,9 @@ export async function createRenderer(canvas, orbit) {
       sun,
       light,
       lightCenter,
+      skinGrid,
+      skinMap: [7],
+      beam: state.beam,
       nearDepth: [5],
       farDepth: [6],
       slab: [0],
@@ -256,7 +271,7 @@ export async function createRenderer(canvas, orbit) {
     });
     draw();
   }
-  return { update, render };
+  return { update, render, setSkin };
 }
 function projection(ratio, fov) {
   const t = Math.tan((rad * fov) / 2);

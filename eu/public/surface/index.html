@@ -133,6 +133,9 @@
       <p id="method">Keep the survey points fixed and change the ice between them.</p>
       <p id="ice-note" hidden></p>
       <a id="ice-lab" href="/ice/">Ice motion experiment →</a>
+      <div class="bar"><label for="weather">Water cycle</label><input id="weather" type="checkbox" checked></div>
+      <p id="weatherNote"></p>
+      <a id="frost-map" href="/frost/">Frost &amp; shadow map →</a>
       <div class="bar"><label for="sunEl">Sun elevation</label><output id="sunElValue"></output></div>
       <input id="sunEl" type="range" min="4" max="80" />
       <div class="bar"><label for="sunAz">Sun direction</label><output id="sunAzValue"></output></div>
@@ -174,6 +177,7 @@
         <button class="close" aria-label="Close notes">×</button>
       </div>
       <div id="source"></div>
+      <p><a href="/frost/" id="water-study">Explore shade, temperature and frost here →</a></p>
       <p><a href="/ice/" id="ice-study">How do tides and ocean heat move the ice? →</a></p>
       <p>
         A grid interval describes the spacing of elevation estimates. The smallest feature we can resolve may

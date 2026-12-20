@@ -584,4 +584,14 @@ button:disabled {
   opacity: 0.42;
   cursor: default;
 }
-#ice-lab {color:#8adda9;margin:12px 0 20px;font-weight:540}
+#ice-lab, #frost-map {
+  display: block;
+  color: #8ce2d2;
+  margin: 12px 0 20px;
+  font-weight: 540;
+}
+#weather {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}

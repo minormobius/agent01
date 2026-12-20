@@ -7443,6 +7443,23 @@
         "simulation",
         "procgen"
       ]
+    },
+    {
+      "n": "Frost and shadow",
+      "u": "https://eu.mino.mobi/frost/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-20",
+      "b": "2026-12-20",
+      "surface": "eu",
+      "p": "Europa Atlas",
+      "d": "Map shadows, temperature and frost on Europa. Test how sunlight and radiation drive a simulated water cycle using Galileo data.",
+      "tags": [
+        "science",
+        "simulation",
+        "procgen"
+      ]
     }
   ],
   "notListed": [

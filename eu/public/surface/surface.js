@@ -1,3 +1,5 @@
+import { settings, encode } from '../frost/patch.mjs';
+import { sky, steps } from '../frost/thermal.mjs';
 import { inside, select, scenario, parameters } from '../ice/scene.mjs';
 import { createRenderer, direction } from './render.mjs';
 import { rad, R, frame, sample, contains, terrain, clamp, mod, delta, cell } from './world.mjs';
@@ -13,7 +15,10 @@ if (!inPatch) $('style').querySelector('[value=shear]').remove();
 const style =
   [...$('style').options].find((o) => o.value === params.get('style'))?.value || (inPatch ? 'shear' : 'broken');
 let experiment, icePlates;
+const weather = settings(params);
+let phase = params.has('phase') ? Math.round(num('phase', 0, 0, steps - 1)) : null;
 const state = {
+  beam: 1,
   heading: num('h', 258, 0, 360),
   pitch: num('p', -4, -87, 87),
   fov: num('fov', 68, 28, 95),
@@ -23,6 +28,13 @@ const state = {
   seed: num('seed', 1, 1, 99999) | 0,
   style,
 };
+if (phase != null) {
+  const sun = sky(la, lo, (phase * 360) / steps, weather.eclipse, 360 / steps);
+  state.sunEl = sun.el;
+  state.sunAz = sun.az;
+  state.beam = sun.up > 0 ? sun.sun : 0;
+}
+$('weather').checked = params.get('frost') !== '0';
 // Preserve the local scatter grid when sharing a view after walking.
 let origin = [Math.round(la * 2) / 2, mod(Math.round(lo * 2) / 2)];
 const shared = params.get('frame')?.split(',').map(Number);
@@ -152,6 +164,85 @@ function requestMesh(first = false) {
     first ? { origin, site, seed: state.seed, style: state.style, plates: icePlates, x, z } : { x, z },
   );
 }
+let frostWorker, skinOrigin;
+function waterMap() {
+  const url = viewURL();
+  url.pathname = '/frost/';
+  if (phase != null) url.searchParams.set('t', phase);
+  $('frost-map').href = $('water-study').href = url;
+}
+function weatherLayer(first = false) {
+  if (!renderer) return;
+  if (frostWorker) frostWorker.terminate();
+  frostWorker = null;
+  if (first) {
+    delete canvas.dataset.weather;
+    renderer.setSkin();
+  }
+  if (!$('weather').checked) {
+    $('weatherNote').textContent = 'Surface processing off.';
+    refresh();
+    return;
+  }
+  let px = x,
+    pz = z;
+  if (first && params.has('anchor')) {
+    const a = params.get('anchor').split(',').map(Number);
+    if (a.length === 2 && a.every(Number.isFinite) && Math.abs(a[0]) <= 90) {
+      const [u, v] = state.frame.local(...a);
+      if (Math.hypot(u - x, v - z) < weather.spacing * 70) {
+        px = u;
+        pz = v;
+      }
+    }
+  }
+  skinOrigin = [px, pz];
+  $('weatherNote').textContent = 'Solving the local water cycle…';
+  const job = new Worker(new URL('../frost/worker.mjs', import.meta.url), { type: 'module' });
+  frostWorker = job;
+  const end = () => {
+    job.terminate();
+    if (frostWorker === job) frostWorker = null;
+  };
+  function failed() {
+    end();
+    skinOrigin = null;
+    delete canvas.dataset.weather;
+    renderer.setSkin();
+    refresh();
+    $('weatherNote').textContent = 'Weather data unavailable. Showing base ice.';
+  }
+  job.onerror = failed;
+  job.onmessage = ({ data }) => {
+    if (job !== frostWorker) return;
+    if (data.error) return failed();
+    if (!data.colors) return;
+    renderer.setSkin(data.colors, data.span, px, pz, weather.spacing);
+    $('weatherNote').textContent =
+      'Simulated frost, residue and crystal highlights. ' +
+      (phase == null
+        ? 'Lighting is adjustable.'
+        : 'Lighting follows the selected orbital phase. Move a Sun control to override it.');
+    canvas.dataset.weather = 'ready';
+    end();
+    refresh();
+    if (Math.hypot(x - px, z - pz) > 32 * weather.spacing) weatherLayer();
+  };
+  job.postMessage({
+    origin,
+    site,
+    seed: state.seed,
+    style: state.style,
+    plates: icePlates,
+    x: px,
+    z: pz,
+    opts: weather,
+    paint: true,
+  });
+}
+$('weather').onchange = () => {
+  weatherLayer(true);
+};
 function showSource() {
   const [lat, lon] = state.frame.coords(x, z);
   const v = sample(site, lat, lon);
@@ -204,6 +295,14 @@ function updatePosition() {
     (site ? '&site=' + site.id : '');
   $('backlink').href = $('locator').href = link;
   locator(lat, lon);
+  if (!$('panel').hidden || !$('info').hidden) waterMap();
+  if (
+    skinOrigin &&
+    !frostWorker &&
+    $('weather').checked &&
+    Math.hypot(x - skinOrigin[0], z - skinOrigin[1]) > 32 * weather.spacing
+  )
+    weatherLayer();
 }
 const tiles = new Map();
 function locator(lat, lon) {
@@ -387,7 +486,10 @@ function viewURL() {
     az: state.sunAz,
     seed: state.seed,
     style: state.style,
+    frost: +$('weather').checked,
+    ...encode(weather),
   });
+  if (phase != null) url.searchParams.set('phase', phase);
   if (experiment)
     for (const [key, value] of Object.entries(parameters(experiment))) url.searchParams.set(key, value);
   if (site) url.searchParams.set('site', site.id);
@@ -568,6 +670,7 @@ for (const [key, id] of Object.entries(panels)) {
     $(id).hidden = !show;
     $(key).setAttribute('aria-expanded', String(show));
     if (id === 'info' && show) showSource();
+    if (show) waterMap();
   };
 }
 document.querySelectorAll('.close').forEach((btn) => (btn.onclick = closePanels));
@@ -591,9 +694,19 @@ $('fullscreen').onclick = async () => {
 };
 for (const id of ['sunEl', 'sunAz']) {
   $(id).value = state[id];
-  $(id + 'Value').textContent = state[id] + '°';
+  $(id + 'Value').textContent = Math.round(state[id]) + '°';
   $(id).oninput = () => {
+    if (phase != null) {
+      phase = null;
+      state.beam = 1;
+      for (const key of ['sunEl', 'sunAz']) {
+        state[key] = +$(key).value;
+        $(key + 'Value').textContent = state[key] + '°';
+      }
+      if ($('weather').checked) $('weatherNote').textContent = 'Modeled frost with manual lighting.';
+    }
     state[id] = +$(id).value;
+    waterMap();
     $(id + 'Value').textContent = state[id] + '°';
     refresh();
   };
@@ -636,6 +749,8 @@ function rebuild() {
     $('style').disabled = false;
     $('notice').hidden = true;
     methods();
+    weatherLayer(true);
+    waterMap();
     history.replaceState(null, '', viewURL());
   };
 }
@@ -727,6 +842,8 @@ async function main() {
   renderer.render(state, eye(), false);
   canvas.dataset.ready = true;
   loaded = true;
+  waterMap();
+  weatherLayer(true);
   $('loading').hidden = true;
   setTimeout(() => ($('help').hidden = true), 8500);
 }

@@ -1,8 +1,8 @@
 # Europa Atlas
 
-Static assets in public/ serve eu.mino.mobi, /map/, /surface/, /interior/, /evolution/, /ocean/, /ice/ and /paper/. The owning branch is
+Static assets in public/ serve eu.mino.mobi, /map/, /surface/, /interior/, /evolution/, /ocean/, /ice/, /frost/ and /paper/. The owning branch is
 claude/europa. The deploy job provisions the proxied DNS record, deploys the
-plain route and checks all eight pages and the compiled module. No runtime API,
+plain route and checks all nine pages and the compiled module. No runtime API,
 credentials, npm build or database. Run a static HTTP server in public/.
 
 ## Sources and refresh
@@ -190,6 +190,29 @@ existing files. The ZIP includes both forcings and the full primary CSV.
 This supplement is outside the frozen paper release. The /ice/ card build
 also produces the thumbnail for the home page.
 
+## Frost and shadow
+
+The /frost/ experiment and /surface/ use the same local ice geometry and
+water-cycle worker. Global fields are periodic equinox scenarios. The
+Galileo inputs are approximated from published figures. Keep the coverage
+mask and the measured versus modeled temperature discrepancy visible.
+See public/frost/methods.md for scope, provenance and uncertainty.
+
+From eu, the optional first command requires the exact Lange v2 PDF and
+Python dependencies listed in papers/frost/README.md. Omit --check to
+regenerate the corresponding data. Bundle after rebuilding and formatting.
+The supplement is separate from the archived 0.3 release.
+
+```sh
+python3 papers/frost/digitize.py /path/to/2604.14374v2.pdf --check
+node papers/frost/build.mjs --check
+node papers/frost/sensitivity.mjs --check
+node papers/frost/conamara.mjs --check
+node share/build.cjs frost surface
+node atlas.selftest.mjs
+python3 papers/frost/bundle.py
+```
+
 ## Link cards
 
 Every route has a static Open Graph and large-image Twitter preview, including
@@ -197,7 +220,7 @@ shared links with camera or model parameters. The image describes the tool
 itself. Edit share/metadata.cjs for the card text, share/card.css for the
 layout and share/art.js for the map projection and model views.
 
-From eu, run `node share/build.cjs` to render all eight JPEGs and refresh
+From eu, run `node share/build.cjs` to render all nine JPEGs and refresh
 the HTML heads. Pass one or more names such as `map paper` to render a subset.
 Use Node 22+, Playwright (tested with 1.62.1) and Chromium with WebGL 2.
 Set CHROMIUM to the executable path if it differs from /usr/bin/chromium.

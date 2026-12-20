@@ -62,6 +62,14 @@ const cards = {
       'Watch 139 simulated ice blocks shift and turn. Test how ocean heat and tides shape the ice against a reconstruction from Galileo images.',
     alt: 'Orange arrows trace the simulated motion of fractured blue ice blocks at Conamara Chaos.',
   },
+  frost: {
+    heading: 'Frost &amp;<br>shadow',
+    caption: 'Water cycle · Conamara',
+    title: 'Frost and shadow on Europa',
+    description:
+      'Watch sunlight cross the ice of Conamara Chaos. Map temperature, sublimation and frost across a simulated Europa grounded in Galileo measurements.',
+    alt: 'A simulation of sunlight reaching the ridges of Conamara Chaos, with deep blue shadows and golden sunlit slopes.',
+  },
   paper: {
     heading: 'Inventing<br>Europa',
     caption: 'Working paper · 0.3',

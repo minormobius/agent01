@@ -47,8 +47,9 @@ function probe() {
     point.lon +
     '° E. Select a block or use the arrow keys. Shear is peak resolved cyclic stress before friction.';
   updateLink();
-  $('walk-block').href =
-    '/surface/?' + new URLSearchParams({ ...parameters(current), ...point, style: 'shear' });
+  const pin = new URLSearchParams({ ...parameters(current), ...point, style: 'shear' });
+  $('walk-block').href = '/surface/?' + pin;
+  $('shade-block').href = '/frost/?layer=shade&' + pin;
 }
 function draw() {
   const progress = +$('progress').value;
@@ -155,6 +156,7 @@ function paint() {
   );
   $('match').value = current.law === 'combined' && current.mode === 'full' ? at : -1;
   $('walk').href = '/surface/?style=shear&' + url;
+  $('frost').href = '/frost/?style=shear&' + url;
   $('paper').href = '/paper/#draw-' + q.draw;
   $('ocean').href =
     '/ocean/?' + new URLSearchParams({ ...current.world.input, onset: q.onset, x: 400, y: 121, level: 'ice' });

@@ -5,6 +5,7 @@ out vec4 color;
 uniform mat3 camera;
 uniform vec2 lens;
 uniform vec3 sun,jupiter,axis;
+uniform float beam;
 uniform sampler2D clouds;
 float hash(vec3 p){
  p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);
@@ -22,7 +23,7 @@ void main(){
   float S=stars(ray*88.,.19)+stars(ray*213.,.28)*.58;
   vec3 rgb=vec3(.009,.014,.023)+S*vec3(.65,.7,.77);
   float d=length(ray-sun);
-  rgb+=vec3(1.,.86,.69)*(.00054/max(.00016,d*d)+.47*exp(-d*68.));
+  rgb+=beam*vec3(1.,.86,.69)*(.00054/max(.00016,d*d)+.47*exp(-d*68.));
   // Jovian angular radius at Europa's orbital distance. Project a sphere
   // against the line to Jupiter. Use its approximate pole, and a fixed
   // rotation of the Cassini cloud mosaic (not current weather).

@@ -401,6 +401,11 @@ function inspect(p, f) {
   walk.href = surfaceURL(p);
   walk.textContent = 'Simulated surface view →';
   content.append(walk);
+  const frost = document.createElement('a');
+  frost.className = 'surfaceLink';
+  frost.href = surfaceURL(p).replace('/surface/', '/frost/');
+  frost.textContent = 'Shade and temperature →';
+  content.append(frost);
   const small = innerWidth < 700;
   L.popup({
     maxHeight: Math.max(135, innerHeight - (small && site ? 420 : 235)),

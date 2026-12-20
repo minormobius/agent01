@@ -38,7 +38,8 @@ async function render(browser, key) {
   try {
     if (key === 'surface') {
       await page.goto(origin + '/surface/?h=252&p=-4&fov=55');
-      await page.waitForSelector('#scene[data-ready]');
+      await page.waitForSelector('#scene[data-ready][data-weather="ready"]');
+      await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
       await page.addStyleTag({ content: 'body > :not(#scene):not(#card){display:none!important;}' });
     } else await page.goto(origin + '/card');
     await page.addStyleTag({ path: join(__dirname, 'card.css') });
@@ -63,14 +64,14 @@ async function render(browser, key) {
     );
     if (errors.length) throw errors[0];
     const data = await page.screenshot({ path: join(write, key + '.jpg'), type: 'jpeg', quality: 93 });
-    if (key === 'ice') {
+    if (key === 'ice' || key === 'frost') {
       const preview = await page.evaluate(() => {
         const c = document.createElement('canvas');
         c.width = c.height = 430;
         c.getContext('2d').drawImage(document.querySelector('main canvas'), 260, 355, 580, 580, 0, 0, 430, 430);
         return c.toDataURL('image/jpeg', 0.93).split(',')[1];
       });
-      writeFileSync(join(root, 'ice/preview.jpg'), Buffer.from(preview, 'base64'));
+      writeFileSync(join(root, key + '/preview.jpg'), Buffer.from(preview, 'base64'));
     }
     sync(key, true);
     console.log(key, data.length);

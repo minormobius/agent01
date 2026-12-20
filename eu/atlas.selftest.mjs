@@ -1,3 +1,4 @@
+import './frost.test.mjs';
 import './ocean.test.mjs';
 import './paper.test.mjs';
 import './ice.test.mjs';

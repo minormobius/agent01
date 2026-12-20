@@ -10,7 +10,9 @@ uniform sampler2DShadow nearDepth,farDepth;
 uniform sampler2D slab,veins,frost,orbit;
 uniform vec4 photoUV;
 uniform vec2 screen;
-uniform float grain;
+uniform float grain,beam;
+uniform sampler2D skinMap;
+uniform vec4 skinGrid;
 
 float hash(vec2 p){
   vec3 q=fract(p.xyx*vec3(.1031,.1030,.0973));
@@ -90,6 +92,17 @@ void main(){
     ao=mix(1.,ao,.48+.5*damage);
     red*=.45;
   }
+  // The four channels are supplied by the same calculation as the frost map.
+  vec2 grid=(P.xz-skinGrid.xy)*skinGrid.z;
+  vec4 skin=texture(skinMap,.5+grid);
+  float coverWeight=skinGrid.w*(1.-smoothstep(.38,.50,max(abs(grid.x),abs(grid.y))));
+  float fresh=skin.r*coverWeight, ordered=skin.g*coverWeight;
+  float lag=skin.b*coverWeight, bonded=skin.a*coverWeight;
+  float hoar=fresh*(.82+.18*noise(uv*24.))*(.35+.65*flatness);
+  snow=mix(snow,.97,.68*hoar);
+  red=clamp(red*(1.-hoar)+.52*lag,0.,1.);
+  bump=mix(bump,.38*frostA.xy+.12*micro.xy,.65*hoar)*(1.-.4*bonded);
+  albedo*=1.+.19*hoar-.12*lag;
   vec3 perturbed=normalize(n+vec3(bump.x,-.13*length(bump),-bump.y));
   vec3 ice=mix(vec3(.078,.205,.273),vec3(.82,.86,.89),snow);
   ice=mix(ice,vec3(.41,.195,.10),red*.83);
@@ -103,10 +116,14 @@ void main(){
   float glint=pow(shine,160.)*.66+pow(shine,1200.)*2.8;
   float fres=pow(1.-nv,4.);
   float lightFacing=clamp(dot(n,sun)*2.6+.53,0.,1.);
-  float diffuse=max(0.,nl)*shadow*lightFacing;
+  float diffuse=beam*max(0.,nl)*shadow*lightFacing;
   vec3 lit=ice*(vec3(1.53,1.32,1.12)*diffuse*1.28+vec3(.031,.074,.14)*(.52+.45*flatness)*ao);
   lit+=vec3(.037,.072,.119)*(1.-snow)*(.4+.6*shadow)*ao;
-  lit+=vec3(.98,.92,.8)*glint*shadow*lightFacing*(.2+fres+exposed*.55);
+  lit+=beam*vec3(.98,.92,.8)*glint*shadow*lightFacing*(.2+fres+exposed*.55+.75*ordered+.34*bonded);
+  // Scattered highlights from exposed grains. Order and frost abundance
+  // are separate channels and can take opposite values in cold shadows.
+  float sparkle=pow(noise(floor(uv*72.)),24.)*(1.-smoothstep(1.5,13.,distance));
+  lit+=vec3(.75,.93,1.)*sparkle*diffuse*(.4*hoar+1.7*ordered);
   lit+=vec3(.042,.059,.083)*fres*ao;
   lit*=mix(.69,1.,ao);
   // Limited sensor contrast in the distance, no atmospheric sky or fog.

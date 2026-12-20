@@ -168,6 +168,26 @@ async function art(key) {
   if (key === 'interior') await interior();
   if (key === 'evolution') await evolution();
   if (key === 'ocean') await ocean();
+  if (key === 'frost') {
+    const { field } = await import('/frost/map.mjs');
+    const { locationModel, presets } = await import('/frost/place.mjs');
+    const { settings } = await import('/frost/patch.mjs');
+    const opts = settings(new URLSearchParams());
+    const model = await locationModel(...presets.inset.slice(1), {});
+    const worker = new Worker('/frost/worker.mjs', { type: 'module' });
+    const out = await new Promise((resolve, reject) => {
+      worker.onerror = (e) => reject(Error(e.message));
+      worker.onmessage = ({ data }) => {
+        if (data.error) reject(Error(data.error));
+        if (data.out) resolve(data.out);
+      };
+      worker.postMessage({ ...model, opts });
+    });
+    worker.terminate();
+    const c = plate(1164);
+    field(c, out, 'sun', 84, null, false);
+    main.append(c);
+  }
   if (key === 'ice') {
     const { map } = await import('/ice/map.mjs');
     const { scenario, select } = await import('/ice/scene.mjs');
