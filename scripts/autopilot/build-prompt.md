@@ -33,10 +33,10 @@ _Regenerated 2026-12-20 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-12-20, 100 members / 247 posts):
+**Neighborhood spark** (bisk 2026-12-20, 100 members / 222 posts):
 - Mood: Fair 🌤 (trust)
-- Distinctive words: anthropic, pretraining, idk
-- Top post: "" — @gracekind.net
+- Distinctive words: anthropic, simcluster, pretraining
+- Top post: "" — @eriskii.net
 <!-- BRIEF_END -->
 
 ## Step 1 — Load context
