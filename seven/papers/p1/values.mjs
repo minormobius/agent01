@@ -1,0 +1,76 @@
+/* The paper's numbers, by name. text.md carries {{name}} tokens and build.mjs fills them from here.
+   Two kinds. COMPUTED values are worked out below, on every build, from a formula or from the page's own modules.
+   MEASURED values are literals copied from the output of a lab script; each carries the command that prints it
+   (run from seven/lab/) so the audit can rerun it. test/ledger.selftest.mjs checks the computed ones against the
+   page's code and that every measured value names its source. Numbers quoted from other people's work are literals
+   in text.md. */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+const here = path.dirname(fileURLToPath(import.meta.url));
+const commas = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+const sci = (x, d = 1) => { const [m, e] = x.toExponential(d).split("e"); return `${m}·10${String(+e).replace("-", "⁻").replace(/\d/g, (c) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[c])}`; };
+
+/* ---- counting ---- */
+export const fib = (n) => { let a = 0n, b = 1n; for (let i = 0; i < n; i++) [a, b] = [b, a + b]; return a; };
+export const lucas = (n) => fib(n - 1) + fib(n + 1);
+export const corners = (n) => 7n * fib(2 * n + 1) - 6n;            // corners within n steps: |B_n|
+export const triangles = (n) => 7n * (lucas(2 * n) - 2n);          // triangles in n layers
+export const PHI = (1 + Math.sqrt(5)) / 2;
+/* the last layer a sheet can reach if corners not joined by an edge stay c apart, in R^d (Proposition 2) */
+export function lastLayer(d, c) { let n = 1; while ((c / 2) ** d * Number(corners(n + 1)) <= (n + 1 + c / 2) ** d) n++; return n; }
+/* the largest clearance the count allows at n layers in R^d: c <= 2n / (|B_n|^(1/d) - 1) */
+export const ceiling = (d, n) => Math.min(1, (2 * n) / (Number(corners(n)) ** (1 / d) - 1));
+/* Proposition 3: with k edge vectors the count C(n+k, k) >= |B_n| first fails at this layer */
+export function directionsFail(k) { const C = (n) => { let r = 1n; for (let i = 1n; i <= BigInt(k); i++) r = (r * (BigInt(n) + i)) / i; return r; }; let n = 1; while (C(n) >= corners(n)) n++; return n; }
+
+/* ---- the base surface, from data/base.json (written by lab/sos_check.py's own construction; see the appendix) ---- */
+export const BASE = JSON.parse(fs.readFileSync(path.join(here, "data/base.json"), "utf8"));
+const root = (v) => "(" + v.map((x) => (x < 0 ? "−" + -x : String(x))).join(",") + ")";
+function baseTable() {
+  const rows = BASE.corners.map((c, i) => `| ${i} | ${root(c.at.map((x, j) => (j === 3 ? x + 1 : x)))} | ${c.ring.map(([v, k]) => `${k} ${root(v)}`).join(" · ")} |`);
+  return ["| corner | at | its seven neighbours in order round it: corner, and the step to it |", "|---|---|---|", ...rows].join("\n");
+}
+
+/* ---- measured: [value, command or file that gives it] ---- */
+const M = {
+  // the certificate (sos_check.py) and Astra's independent exact value
+  sosRows: ["84", "python3 sos_check.py"], sosTerms: ["95,256", "python3 sos_check.py"], sosWindows: ["18", "python3 sos_check.py"],
+  sosDiag: ["0.004983612", "python3 sos_check.py"], sosOff: ["7.2·10⁻¹¹", "python3 sos_check.py (prints 7.133e-11)"],
+  mu: ["0.0024918", "python3 sos_check.py; Astra's exact value 3012408755766615655311 / 1208925819614629174706176"],
+  sigma: ["0.0499", "python3 sos_check.py (0.049918)"], lamSdp: ["0.002493", "python3 sos.py --d 2"],
+  charMin: ["0.0559", "python3 sheetgap.py characters; Astra 0.0558984"], trivMin: ["0.09998", "python3 sheetgap.py characters"],
+  gap4: ["0.1857", "python3 sheetgap.py sheet 4 13"], gap8: ["0.1179", "python3 sheetgap.py sheet 4 13"], gap13: ["0.0958", "python3 sheetgap.py sheet 4 13"], edges13: ["3,275,006", "python3 sheetgap.py sheet 4 13"],
+  // the shadow (shadow_exact.py)
+  shEdge: ["168", "python3 shadow_exact.py"], shCorner: ["672", "python3 shadow_exact.py"], shFar: ["435,008", "python3 shadow_exact.py"], shTranslates: ["139", "python3 shadow_exact.py"], shResidues: ["437,360", "python3 shadow_exact.py"],
+  // the lattice search (d4base.py)
+  d4Found: ["41", "python3 d4base.py"], d4Full: ["6", "python3 d4base.py; congruent by Astra's exact Gram matrices"],
+  // the regime of the theorem, seen at one small connection (circle.py on the archived solution)
+  nearEta: ["0.0189", "python3 circle.py plain --load sheets/circle_d4_near.npz --layers 8 --pairs"], nearErr: ["1.4·10⁻¹⁴", "same"], nearD: ["0.0027", "same"], nearD1: ["0.0041", "same"],
+  nearRise: ["0.196", "same"], nearFold: ["0.1107", "same"], nearUnit: ["6·10⁻¹⁵", "same"], nearPairs: ["8,216,299", "python3 verify4.py on the sheet written by the same command with --sheet"], nearClose: ["8.5·10⁻⁸", "same"],
+  // the sheet drawn on the page: lattice base, matrices 0.47 from the identity, start angle 0.3 (sheets/circle_d4_8.json)
+  pageEta: ["0.47", "python3 circle.py plain --load sheets/circle_d4_128.npz --layers 8 --pairs"], pagePairs: ["7,995,790", "python3 verify4.py sheets/circle_d4_8.json"], pageClose: ["2.0·10⁻⁶", "python3 verify4.py sheets/circle_d4_8.json (1.979e-6)"],
+  pageSpan: ["11.4", "extent of sheets/circle_d4_8.json along x, y, z: 11.39, 10.71, 11.40"], pageThick: ["1.13", "extent of sheets/circle_d4_8.json along w"], pageStack: ["22", "sheets/circle_d4_8.json: triangles grouped by shadow centre (within 0.15); the largest group"], pageBand: ["0.13", "the same group: the spread of its centres along w (0.127); least step 3.5e-4"],
+  // sheets grown by a solver
+  r3Close7: ["0.083", "python3 verify.py sheets/grown_7.json; Astra 0.083206"], r3Close6: ["0.312", "python3 verify.py sheets/grown_6.json; Astra 0.312126"],
+  r4Close8: ["0.348", "python3 verify4.py sheets/four_held35_8.json (0.34837, 0 of 2,457,650 pairs)"], r4Open6: ["0.82", "lab/README.md, Four dimensions"],
+  // the equation on 24 circles at the page's connection (circle.py, lattice base, even modes)
+  circErr8: ["7.2·10⁻⁴", "python3 circle.py plain --eta 0.15 --even --base sheets/base_d4.npz --K 128 (the level log)"], circErr128: ["1.4·10⁻⁹", "same"],
+};
+/* closest approach of the page's sheet, layer by layer (circle.py --load sheets/circle_d4_128.npz --layers n --pairs, start angle 0.3) */
+export const SERIES = { page: [[3, 1.558e-3], [4, 5.706e-4], [5, 2.615e-5], [6, 1.398e-5], [7, 4.857e-6], [8, 1.979e-6]],
+  r3: [[2, 0.82], [3, 0.82], [4, 0.79], [5, 0.59], [6, 0.312], [7, 0.083]],
+  r4: [[4, 0.35], [5, 0.35], [6, 0.350], [7, 0.350], [8, 0.348]] };
+
+export const V = { baseTable: baseTable() };
+for (const [k, [v]] of Object.entries(M)) V[k] = v;
+for (let n = 1; n <= 13; n++) { V["T" + n] = commas(triangles(n)); V["B" + n] = commas(corners(n)); }
+for (const d of [3, 4, 5]) for (const c of [0.5, 0.35, 0.1, 0.01]) V[`last${d}_${String(c).replace("0.", "")}`] = String(lastLayer(d, c));
+V.rate3 = (PHI ** (-2 / 3)).toFixed(2); V.rate4 = (PHI ** (-2 / 4)).toFixed(2); V.dirRate = (Math.floor(100 * (2 * Math.log2(PHI) - 1)) / 100).toFixed(2);
+V.dirFcc = String(directionsFail(12)); V.dirD4 = String(directionsFail(24)); V.dir120 = String(directionsFail(120));
+V.gamma = Math.sqrt(1 / 6).toFixed(4); V.level = Math.SQRT1_2.toFixed(3);
+V.seriesPage = SERIES.page.map(([n, c]) => `${sci(c)} at ${n}`).join(", ");
+export const SOURCES = M;
+
+export function fill(text) { const missing = []; const out = text.replace(/\{\{([A-Za-z0-9_]+)\}\}/g, (m, k) => (k in V ? V[k] : (missing.push(k), m))); return { out, missing: [...new Set(missing)] }; }
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) for (const [k, v] of Object.entries(V)) if (k !== "baseTable") console.log(k.padEnd(14), v);

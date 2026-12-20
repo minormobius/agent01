@@ -6,6 +6,10 @@ plan (`kata/papers/w2/PLAN.md` on kata's branch). Nothing below is a result of t
 Statements marked **(in hand)** are computed, stored in this directory's parent and tested by
 `seven/seven.selftest.mjs` or `seven/lab/verify.py`, but not audited by anyone else.
 
+**2026-12-20: a first draft exists** ([`DRAFT.md`](DRAFT.md), `paper.html`, `paper.pdf`; source `text.md`). Its centre is not the one planned below: it is
+the theorem in four dimensions (P7, by the route of `NOTE-four.md`'s Proposition E), with P2, P3 and the
+propositions on symmetric sheets round it. P4, P6, P8 and P9 are not in it.
+
 Prior art is in [`PRIOR-ART.md`](PRIOR-ART.md). The page is `seven/`; the lab is `seven/lab/`.
 
 ## 1. The question
