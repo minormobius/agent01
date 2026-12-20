@@ -1,8 +1,8 @@
 # Europa Atlas
 
-Static assets in public/ serve eu.mino.mobi and /map/. The owning branch is
+Static assets in public/ serve eu.mino.mobi, /map/ and /surface/. The owning branch is
 claude/europa. The deploy job provisions the proxied DNS record, deploys the
-plain route and checks both pages and the compiled module. No runtime API,
+plain route and checks all three pages and the compiled module. No runtime API,
 credentials, npm build or database. Run a static HTTP server in public/.
 
 ## Sources and refresh
@@ -35,3 +35,40 @@ and binary. The scalar backend is adapted from ances/rattle/wasm.cjs on
 claude/ancestown (bd9a347). The reference bootstrap's --unproved flag
 means the program has no formal proof of source contracts. Native and
 browser tests check numerical behavior.
+
+
+## Simulated surface
+
+Select the walking icon on /map/ and click anywhere, or start at
+/surface/ on the Conamara detail grid. Requires WebGL 2 and module workers.
+The scene runs locally. Shared URLs include the camera, grid, seed, terrain
+style, lighting and tangent frame. Use the chain icon to copy the current
+view. The browser address alone can be stale after walking.
+
+- `world.mjs` evaluates seeded relief in body-fixed Cartesian coordinates
+  on a 1,560.8 km sphere. A local tangent frame keeps WebGL coordinates small.
+  For each valid elevation grid centre subtract the synthetic height from
+  the published value. Interpolate this residual with a separable Catmull–Rom
+  cubic or a bilinear fit and add it to the continuous synthetic height.
+  Taper residuals towards their mean over eight samples outside the mask.
+  Smooth survey uses a zero synthetic amplitude. Interpolation and
+  extrapolation can overshoot and have no associated accuracy estimate.
+- The fit uses one local datum at a time. Prefer a selected model, then
+  the finest valid grid, then a nearby survey within 16 km. Source arrays
+  and no-data masks are read-only. Run `node atlas.selftest.mjs` to check
+  every sample centre across all five styles. These are tests of the
+  continuous function. Triangles and detached ice fragments are for
+  display. Never use their coordinates as published elevations.
+- `mesh.mjs` builds concentric stitched grids with spacing from 0.5 m
+  near the walker to 512 m at the horizon. The worker also builds
+  scattered, bevelled ice blocks. The shaders in `public/surface/`
+  use two shadow maps, orbital brightness for tint, synthetic fractures
+  and texture scans. The Sun is art-directed. The approximate direction
+  of Jupiter assumes synchronous rotation with zero libration.
+- `jupiter.jpg` is NASA/JPL/Space Science Institute PIA07782
+  (https://images-assets.nasa.gov/image/PIA07782/PIA07782~orig.jpg).
+  Earth analog textures are CC0 from Poly Haven, 1K JPG versions.
+  `slab.jpg` and `veins.jpg` are Normal GL and Diffuse from
+  https://polyhaven.com/a/marble_cliff_05 by Amal Kumar.
+  `frost.jpg` is Normal GL from https://polyhaven.com/a/snow_03
+  by Rob Tuytel.

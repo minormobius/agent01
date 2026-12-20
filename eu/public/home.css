@@ -140,8 +140,12 @@ h1 {
   letter-spacing: -0.018em;
   text-wrap: pretty;
 }
-.launch {
+.launches {
+  display: flex;
+  gap: 14px;
   margin-top: 32px;
+}
+.launch {
   width: max-content;
   gap: 12px;
   color: #130c09;
@@ -154,6 +158,17 @@ h1 {
 }
 .launch:hover {
   background: #ff976e;
+}
+.launch.surface {
+  background: #16191fc7;
+  color: #fff;
+  border: 1px solid #ffffff4d;
+}
+.launch.surface:hover {
+  background: #2b3038;
+}
+.surface svg {
+  color: var(--accent);
 }
 .launch svg:last-child {
   margin-left: 16px;
@@ -436,11 +451,19 @@ footer {
     line-height: 1.5;
     max-width: 350px;
   }
-  .launch {
+  .launches {
     margin-top: 24px;
+    gap: 10px;
+  }
+  .launch {
     height: 50px;
-    padding: 0 18px;
-    font-size: 15px;
+    gap: 8px;
+    justify-content: center;
+    padding: 0 3.7vw;
+    font-size: clamp(13px, 4vw, 15px);
+  }
+  .launch:not(.surface) svg:last-child {
+    display: none;
   }
   .kicker {
     font-size: 11px;

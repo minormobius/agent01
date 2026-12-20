@@ -67,6 +67,7 @@ let site = null,
   overlay = null,
   elevation = true,
   measuring = false,
+  picking = false,
   points = [],
   pin = null;
 const pos = (s) => L.latLngBounds(s.box).getCenter();
@@ -102,12 +103,14 @@ document.addEventListener('keydown', (e) => {
     closeMenus();
     $('q').blur();
     if (measuring) toggleMeasure();
+    if (picking) togglePick();
   }
 });
 $('plus').onclick = () => map.zoomIn();
 $('minus').onclick = () => map.zoomOut();
 $('reset').onclick = () => {
   if (measuring) toggleMeasure();
+  if (picking) togglePick();
   globalView();
 };
 
@@ -298,6 +301,7 @@ function leaveSite() {
 $('closeSite').onclick = leaveSite;
 async function visit(s, visible = true, fit = true) {
   if (measuring) toggleMeasure();
+  if (picking) togglePick();
   closeMenus();
   leaveSite();
   site = s;
@@ -342,6 +346,23 @@ for (const s of sites) {
   $('sites').append(button);
 }
 
+function surfaceURL(p) {
+  const q = new URLSearchParams({ lat: p.lat.toFixed(7), lon: mod(p.lng).toFixed(7) });
+  if (site && L.latLngBounds(shift(site)).contains(p)) q.set('site', site.id);
+  return '/surface/?' + q;
+}
+function togglePick() {
+  if (measuring) toggleMeasure();
+  map.closePopup();
+  closeMenus();
+  picking = !picking;
+  $('map').classList.toggle('picking', picking);
+  $('walk').setAttribute('aria-pressed', String(picking));
+  if (picking) toast('Pick a point to walk the simulated surface', 6000);
+  else $('notice').hidden = true;
+}
+$('walk').onclick = togglePick;
+
 function inspect(p, f) {
   map.closePopup();
   pin = p;
@@ -375,8 +396,14 @@ function inspect(p, f) {
     btn.onclick = () => visit(s);
     content.append(btn);
   }
+  const walk = document.createElement('a');
+  walk.className = 'surfaceLink';
+  walk.href = surfaceURL(p);
+  walk.textContent = 'Simulated surface view →';
+  content.append(walk);
   const small = innerWidth < 700;
   L.popup({
+    maxHeight: Math.max(135, innerHeight - (small && site ? 420 : 235)),
     autoPanPaddingTopLeft: [12, 72],
     autoPanPaddingBottomRight: [15, small && site ? 270 : 50],
     maxWidth: 245,
@@ -390,7 +417,10 @@ map.on('popupclose', () => (pin = null));
 map.on('click', (e) => {
   closeMenus();
   if (Math.abs(e.latlng.lat) > 90) return;
-  if (measuring) {
+  if (picking) {
+    togglePick();
+    location.assign(surfaceURL(e.latlng));
+  } else if (measuring) {
     if (points.length >= 50) return toast('A path can contain up to 50 points.');
     points.push(e.latlng);
     drawRoute();
@@ -430,6 +460,7 @@ function matches() {
 }
 function locate(p, f) {
   if (measuring) toggleMeasure();
+  if (picking) togglePick();
   leaveSite();
   $('q').value = f ? f.name : coord(p);
   const zoom = f && f.size ? Math.max(1, Math.min(7, Math.log2(2500 / f.size))) : 5;
@@ -545,6 +576,7 @@ function drawRoute() {
   $('actions').hidden = !points.length;
 }
 function toggleMeasure() {
+  if (picking) togglePick();
   measuring = !measuring;
   points = [];
   map.closePopup();
@@ -610,3 +642,4 @@ if (shared && shared.length <= 1400) {
     drawRoute();
   }
 }
+if (params.has('walk') && !measuring) togglePick();

@@ -7341,6 +7341,23 @@
         "rattle",
         "wasm"
       ]
+    },
+    {
+      "n": "Europa surface view",
+      "u": "https://eu.mino.mobi/surface/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-20",
+      "b": "2026-12-20",
+      "surface": "eu",
+      "p": "Europa Atlas",
+      "d": "Walk across simulated ice on Europa and compare procedural terrain with published stereo elevation grids.",
+      "tags": [
+        "maps",
+        "webgl",
+        "procgen"
+      ]
     }
   ],
   "notListed": [

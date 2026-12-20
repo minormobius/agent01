@@ -1,3 +1,4 @@
+import { sample, terrain } from './public/surface/world.mjs';
 import { reference } from './public/map/numeric.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -49,6 +50,42 @@ for (const s of sites) {
     assert.equal(Math.floor(m.row(north - (y + 0.5) * step, north, step)), y);
   }
 }
+// Reconstruct the position of every stored sample. The continuous
+// procedural height function must hit the same post for each terrain style.
+let checked = 0;
+for (const s of sites) {
+  const buf = readFileSync('public/data/' + s.id + '.bin');
+  s.data = new Float32Array(buf.buffer, buf.byteOffset, buf.length / 4);
+  const original = s.data.slice();
+  const [[south, west], [north, east]] = s.box;
+  const origin = [(south + north) / 2, (west + east) / 2];
+  for (const [seed, style] of [
+    [1, 'broken'],
+    [333, 'quiet'],
+    [42, 'chaos'],
+    [8, 'linear'],
+    [7, 'smooth'],
+  ]) {
+    const m = terrain(origin, s, seed, style);
+    for (let i = 0; i < original.length; i++) {
+      const lat = north - ((Math.floor(i / s.w) + 0.5) * (north - south)) / s.h;
+      const lon = west + (((i % s.w) + 0.5) * (east - west)) / s.w;
+      const v = original[i];
+      assert.equal(sample(s, lat, lon), v === -32768 ? null : v);
+      if (v === -32768) continue;
+      const [x, z] = m.frame.local(lat, lon);
+      assert(Math.abs(m.height(x, z) - v) < 1e-5, s.id + ' ' + style + ' at ' + i);
+      checked++;
+    }
+  }
+  assert.deepEqual(s.data, original);
+}
+const h = (lat, lon, seed) => terrain([lat, lon], null, seed).height(0, 0);
+assert.equal(h(25, 12, 4), h(25, 12, 4));
+assert.notEqual(h(25, 12, 4), h(25, 12, 5));
+for (const lat of [-90, -30, 0, 63, 90]) assert(Math.abs(h(lat, 0, 8) - h(lat, 360, 8)) < 1e-6);
+for (const lat of [-90, 90]) assert(Math.abs(h(lat, 0, 8) - h(lat, 153, 8)) < 1e-6);
+console.log(checked + ' surface anchor checks passed, including the smooth comparison.');
 const radians = Math.PI / 180;
 for (const [lat1, lat2, dlon, expected] of [
   [0, 0, 90, 90],
