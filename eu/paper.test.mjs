@@ -33,6 +33,11 @@ for (let i = 1; i <= 8; i++) {
   const svg = asset('page-' + i + '.svg').toString();
   assert.match(svg, /^<svg /);
   assert.ok(svg.includes('</svg>'));
+  assert.doesNotMatch(
+    svg,
+    /&(?!amp;|lt;|gt;|quot;|apos;|#\d+;|#x[0-9a-fA-F]+;)/,
+    'Invalid XML entity on page ' + i,
+  );
 }
 assert.equal(asset('rxiv.pdf').subarray(0, 5).toString(), '%PDF-');
 assert.ok(asset('europa.zip').includes('typst/main.typ'));

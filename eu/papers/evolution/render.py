@@ -12,6 +12,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+from xml.etree import ElementTree
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 HERE = Path(__file__).resolve().parent
@@ -81,7 +82,13 @@ def publish_assets(folder, work, typst, page):
     if count != 8:
         raise ValueError(f'Update the page index for {count} pages.')
     for i in range(1, count + 1):
-        shutil.copyfile(work / f'page-{i}.svg', OUT / f'page-{i}.svg')
+        # Typst 0.15.1 emits raw query separators in SVG link attributes.
+        # Preserve their URL value while making the standalone document valid XML.
+        name = f'page-{i}.svg'
+        svg = (work / name).read_text()
+        svg = re.sub(r'&(?=[a-zA-Z0-9_-]+=)', '&amp;', svg)
+        ElementTree.fromstring(svg)
+        (OUT / name).write_text(svg)
     for name in FIGURES + ['paper.md', 'SOURCES.md', 'references.json', 'crossings.csv']:
         shutil.copyfile(HERE / name, OUT / name)
     # Native reflow uses the exact reader body, math and formatted citations.
