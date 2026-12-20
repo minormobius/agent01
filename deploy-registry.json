@@ -1997,7 +1997,9 @@
       "endpoint": "ances.mino.mobi",
       "type": "frontend",
       "branch": "claude/ancestown",
-      "uses": [],
+      "uses": [
+        "auth.mino.mobi"
+      ],
       "provides": null,
       "note": "Ancestown. Swim out of a whale as a luminous krill. A city made of ancestors, a shell mortgage and a maze of living flesh (full description: ances/CLAUDE.md)",
       "paths": [

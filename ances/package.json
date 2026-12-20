@@ -5,10 +5,10 @@
   "scripts": {
     "build": "node rattle/wasm.cjs && node build.cjs",
     "wasm": "sh wasm.sh",
-    "test": "node rattle/wasm.cjs --check && node check.cjs",
+    "test": "node rattle/wasm.cjs --check && node check.cjs && node --test voyage.test.mjs",
     "rattle": "bash rattle/build.sh"
   },
-  "type": "commonjs",
+  "type": "module",
   "dependencies": {
     "esbuild": "^0.25.2",
     "three": "^0.173.0"

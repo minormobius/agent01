@@ -1,21 +1,33 @@
-import {V} from './world.js';
+import {Vector3} from 'three';
 export const stations=[
- [0,0,11],[0,0,1],[0,0,-5],[0,0,-13],[-6,-1,-19],[-7,1,-26],[-2,2,-33],[3,1,-36],
+ [0,0,10],[0,0,1],[0,0,-5],[0,0,-13],[-6,-1,-19],[-7,1,-26],[-2,2,-33],[3,1,-36],
  [6,1.5,-18],[7,2,-24],[3,-1,-30],[-11,-3,-23],[-12,-3.5,-29],[12,0,-29],[11,-1,-34],
  [8,2,-40],[7,3,-45],[-2,-1,-42],[-5,-1,-48],[0,1,-54],[0,1,-60],[-8,1,-40]
-].map(a=>V(...a));
+].map(a=>new Vector3(...a));
 export const routes=[[0,1,2,3,4,5,6,7,17,18,19,20],[3,8,9,10,7],[4,11,12],[9,13,14],[7,15,16],[17,21]];
 const edges=[];
-const dist=stations.map(()=>1e8);dist[20]=0;
+
 for(let r of routes)for(let i=1;i<r.length;i++){
  const a=r[i-1],b=r[i];edges.push([a,b,stations[a].distanceTo(stations[b])]);
 }
-for(let k=0;k<stations.length;k++)for(let [a,b,d] of edges){
+export const lamps=[
+ {at:12,name:'Ada',cut:'Widow’s pocket',line:'My sister knows this flash. Ada used to mind us while our mothers moulted.'},
+ {at:14,name:'Molt',cut:'The blind sac',line:'Molt scratched a tally on her lamp. One notch for each roof she cut from a friend.'},
+ {at:21,name:'Rill',cut:'The old nursery',line:'Rill kept the nursery warm. There are still eggs clinging to his wick.'},
+ {at:16,name:'Veer',cut:'The false dawn',line:'Veer died facing the light. It was his own reflection in a blister.'}
+];
+const distances=new Map();
+for(const goal of [20,...lamps.map(l=>l.at)]){
+ const dist=stations.map(()=>1e8);dist[goal]=0;
+ for(let k=0;k<stations.length;k++)for(let [a,b,d] of edges){
  dist[a]=Math.min(dist[a],dist[b]+d);dist[b]=Math.min(dist[b],dist[a]+d)
+ }
+ distances.set(goal,dist);
 }
 // Find the closest cut, then walk 3.7 body lengths along the shortest
-// route to the vent. Only a hired pilot reveals this to the swimmer.
-export function route(p){
+// route to the selected lamp or vent. Only a hired pilot reveals this to the swimmer.
+export function route(p,goal=20){
+ const dist=distances.get(goal);
  let min=Infinity,foot,to,remain=Infinity;
  for(let [i,j,d] of edges){
    let a=stations[i], b=stations[j];
@@ -27,7 +39,7 @@ export function route(p){
    }
  }
  let target=stations[to],l=foot.distanceTo(target),reach=Math.max(1.25,3.8-min*.82);
- if(l<reach&&to!==20){
+ if(l<reach&&to!==goal){
   let pick=-1,best=1e8;
   for(let [i,j,d] of edges){
    if(i!==to&&j!==to)continue;
@@ -47,6 +59,7 @@ export function location(p){
  if(p.z > -33)return p.x<0?'The suture':'The gullet mine';
  if(p.z > -38)return 'The second throat';
  if(p.x>4)return 'The false dawn';
+ if(p.x< -5.5&&p.z> -44)return 'The old nursery';
  if(p.z> -51)return 'The pilgrim cut';
  return 'The salt vent';
 }

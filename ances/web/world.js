@@ -289,3 +289,17 @@ export function gift(scene,p){
  }
  glow(g,V(),2.23,0xffab39,1.0);scene.add(g);return g;
 }
+
+// A dead miner's photophore hangs in a cage of paired, severed legs.
+export function lantern(scene,p){
+ const g=new T.Group(),core=lit(0xffc5fa),wick=lit(0xff62b9);
+ egg(g,V(),[.12,.22,.12],core);
+ for(let i=0;i<6;i++){
+  const x=cos(i*pi/3),z=sin(i*pi/3);
+  line(g,[V(0,-.36,0),V(x*.24,-.06,z*.24),V(x*.19,.19,z*.19),V(0,.38,0)],t=>.025*(1.3-t),ivory);
+  egg(g,V(.16*x,.05,.16*z),[.047,.085,.047],wick);
+ }
+ line(g,[V(0,.32,0),V(.09,.52,0),V(0,.6,0),V(-.09,.52,0),V(0,.32,0)],.018,rib);
+ combine(g);glow(g,V(),3.7,0xff4099,1);glow(g,V(),1.5,0xff86cd,1);
+ g.position.copy(p);scene.add(g);return g;
+}
