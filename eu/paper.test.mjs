@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 const read = (name) => readFileSync(new URL(name, import.meta.url));
 const asset = (name) => read("./public/paper/" + name);
 const html = asset("index.html").toString();
+assert.ok(html.includes(read("./papers/evolution/mirror.html").toString().trim()));
+assert.ok(html.includes('href="https://tangled.org/morphyxmino.bsky.social/inventing-europa"'));
 const refs = JSON.parse(asset("references.json"));
 const unique = new Set(refs.map((r) => r.id));
 assert.equal(unique.size, 24);

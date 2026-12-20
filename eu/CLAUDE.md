@@ -144,3 +144,17 @@ limitations in public/ocean/methods.md current. After changing the model,
 run `node ocean.test.mjs`, update the table with
 `node papers/ocean/bench.mjs > papers/ocean/results.csv` and then run
 `python3 papers/ocean/bundle.py` to refresh the reproducibility archive.
+
+## Paper distribution
+
+The Tangled repository at https://tangled.org/morphyxmino.bsky.social/inventing-europa
+holds the extracted, audited draft 0.3 package (commit e6cf9de9662226369c353dfa96470311d06de62f,
+repository DID did:plc:v77uq65lchj2lrklqzfmanhb). See the root AUDIT.md in
+that snapshot. The reader adds papers/evolution/mirror.html to the website
+outside the ZIP. Run the proof builder with --rxiv-repo /path/to/agent01
+when rebuilding the Markdown from a standalone copy of the study.
+
+The mirror-europa-tangled workflow is pinned to the reviewed ZIP hash.
+It checks for an identical tree on re-runs and refuses to replace an existing
+tree. Future drafts need a separate release and a fast-forward update.
+Atlas deployments are independent of this snapshot.
