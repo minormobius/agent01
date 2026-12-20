@@ -144,7 +144,9 @@ node seven/seven.selftest.mjs    # ~17 s, 217 checks
   mirror from the PDS before packing (rxiv's packer copies a frozen version from the mirror; ours starts empty),
   rerun `pack.mjs --write`, read the diff of `expected.json`, then publish through
   `.github/rxiv/seven-publish-request.json`: `apply` false first, read the log, then true, then back to false.
-  `paper.html` is not in the record (only its toolbar links changed after publishing). Do not rerun `pdf.mjs` unless
+  `paper.html` is not in the record (its toolbar links and og: tags changed after publishing). The link card is
+  `papers/p1/og.png` (drawn by `og.mjs` from the page's `sheet` view), the paper record's thumbnail: that record is the
+  mutable one, so a new card or summary is a republish of it alone (run 50692774210 did exactly that), not a version. Do not rerun `pdf.mjs` unless
   a new version is intended: Chromium stamps the time, so the bytes change.
 - **Proposition E in `papers/p1/NOTE-four.md` is an audited argument, not a published theorem.** Its two finite
   parts are exact (`lab/sos_check.py`, 2 s; `lab/shadow_exact.py`, 30 s; neither is in the node selftest) and
