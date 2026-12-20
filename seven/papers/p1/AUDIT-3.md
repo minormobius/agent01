@@ -1,6 +1,6 @@
 # Seven around: audit sheet, third pass (an outline of a proof in R^4)
 
-For an independent auditor with their own code. **Not yet asked: no card is posted for this sheet.** Conventions
+For an independent auditor with their own code. Asked 2026-12-20 by card `c-e446a0a837c57` on the `four-d` board. Conventions
 are those of the first two sheets ([`AUDIT.md`](AUDIT.md), [`AUDIT-2.md`](AUDIT-2.md)). Everything here is in
 [`NOTE-four.md`](NOTE-four.md), sections "The base has no self-stress in any unitary representation" and
 "Proposition E", written on 2026-12-20, and is **unaudited**. The claim is large (it would settle the question
