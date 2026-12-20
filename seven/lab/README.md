@@ -222,20 +222,25 @@ What it found on 2026-12-19, first day:
 | 4 | 0.788 | 0.820 | 0.409 |
 | 5 | 0.589 | 0.821 | 0.367 |
 | 6 | 0.312 | 0.817 (0.809 from the unzip start) | 0.350 |
-| 7 | 0.083 (0.090) | 0.707 (the R^3 sheet lifted and opened for 70 moves on a runner; 0.607 locally after 45). Grown from 3 layers with the gap free: 75 to 80% grown at 0.64 to 0.67 when the runner round ended | 0.350 |
-| 8 | none | | 30% grown with the gap at 0.317 locally; 22% at 0.25 on three runner chains after the first round. The second round resumes them |
+| 7 | 0.083 (0.090) | 0.722 (the R^3 sheet lifted and opened on a runner until it stopped gaining; 0.707 from another start). Grown from 3 layers with the gap free: stuck at 70 to 75% grown, gap 0.62 to 0.64, in two runner rounds | 0.350; held at 0.5: 0.4995 |
+| 8 | none | | **0.348, 0.350, 0.349** on three runner chains (seeds 0, 1, 2), 69 moves for the layer; 0.2496 held at 0.25. Held at 0.5: 34% grown with the gap at 0.35 |
+| 9 | | | begun on four chains: 2 to 3% grown, gap 0.05 to 0.07 (the gap starts near zero when a layer buds and opens as it grows). About 800 s a move, so two or three more runner rounds (`four-3` resumes them) |
 
-Three of these are kept in `sheets/` and pass `verify4.py`: `four_unzipped_6.json` (0.80898, 0 of 81,973 pairs
-meeting), `four_lifted_7.json` (0.70686, 0 of 333,083; from runner round `four-1`) and `four_held35_7.json` (0.35005, 0 of 641,427).
+Kept in `sheets/`, each passing `verify4.py`: `four_unzipped_6.json` (0.80898, 0 of 81,973 pairs meeting),
+`four_lifted_7.json` (0.70686, 0 of 333,083; runner round `four-1`), `four_lifted_7b.json` (0.72226, 0 of 323,481;
+`four-2`), `four_held35_7.json` (0.35005, 0 of 641,427) and `four_held35_8.json` (**8 layers, 15,435 triangles,
+0.34837, 0 of 2,457,650**; `four-2`). The 8-layer chain held at 0.25 passes too (0.24962, 0 of 3,142,703; not kept).
 
 Every sheet is unit to 10^-15 with no crossing. In R^4 the gap does not come down with the layers through six: it
 sits at about 0.82, which looks like a limit set by one corner's own seven triangles (not derived). Growing a layer
-takes minutes where R^3 took hours, and the gap rises while a layer grows in. The packing bound still holds in R^4:
+takes minutes where R^3 took hours, and the gap rises while a layer grows in. Held at 0.35, layers 4 to 8 each grew
+in without the gap being forced down; R^3 has no 8-layer sheet at any gap. The packing bound still holds in R^4:
 a gap of 0.8 cannot last past layer 12, 0.5 past 15, 0.35 past 17. **These are finite sheets and settle nothing
 about for ever in R^4.**
 
-Cost: the linear programme at 8 layers (44,692 unknowns) takes about 100 s a move on one core, so layers 8 and up
-are runner work (`four-1`, `four-2` in the queue). A least-squares move without the programme exists (`--push`);
+Cost: the linear programme at 8 layers (44,692 unknowns) takes 100 to 270 s a move and about 800 s at 9 layers, so
+layers 8 and up are runner work (`four-1`, `four-2`, `four-3` in the queue). Unzip in R^4 at 7 layers and more did
+not get going on the runners in 5.5 hours (the fanned copies are all within reach of each other) and is dropped. A least-squares move without the programme exists (`--push`);
 it is quicker a move and holds the gap worse, and is off by default.
 
 ### Unzip, again, in four dimensions
@@ -254,6 +259,14 @@ coordinate along a direction that all seven faces there see from the same side, 
 | 6 layers, plain lattice surface, gap free | a unit sheet in 17 minutes, gap 0.78, 0.81 after widening |
 | 7 layers, gap held at 0.35 | four moves in an hour on a shared core: the fanned copies are all within reach of each other, so the programme is very large. Left to the runners |
 
+So in R^4 unzip works as a start at five layers, where it jammed in R^3, and the fanning itself has no crossing as
+deep as it was tried. What this does **not** show: that the sheet can stay near the surface. The steps to unit
+length are free to move corners anywhere and do (up to 2.5 from their place at 5 layers, 2.9 at 6, 1.3 with the
+gap held). A proof along these lines would need the corrections to be small against the gaps at every depth. They
+are not: the fanned sheet's gaps fall by about 0.3 a layer (0.037, 0.0031, 0.00034 at 5, 7, 9) and its length
+errors do not fall at all. [`../papers/p1/NOTE-four.md`](../papers/p1/NOTE-four.md) says what rate is forced and
+what a proof would need instead.
+
 ### A formula, no solver: `leaf4.py`
 
 Offsetting along the fourth axis alone, by a height carried round the surface by matrices of SL(2,R), gives a
@@ -271,20 +284,24 @@ python3 leaf4.py plain 12 --eps 0.1 --periods 4 --eta 0.05
 
 Looks for the correction to `leaf4.py`'s sheet as 24 functions on a circle, one for each corner of the closed
 surface, so that every copy of a corner is corrected by the same function. Solved in Fourier series, the error
-falls as modes are added (by a factor of 16 to 18 for each doubling; 10⁻⁷ at 128 modes). The corrected
-sheet, finished with plain Newton steps, is unit to 10⁻¹⁵ with no crossing at 6, 7, 8 and 9 layers; the 8-layer
-one is `sheets/four_exact_8.json` and passes `verify4.py`. The solutions are `sheets/circle_plain_64.npz` and
-`circle_plain_128.npz` (coefficients and matrices). Tables and caveats: `NOTE-four.md`. It is evidence, not a proof.
+falls as modes are added (by a factor of 16 to 18 for each doubling; 10⁻⁷ at 128 modes), and the solution's
+derivatives settle through the fourth. The corrected sheet, finished with plain Newton steps (`--polish`), is unit
+to 10⁻¹⁵ with no crossing at 6 to 10 layers. The 8-layer one is `sheets/four_exact_8.json`; it and the 9-layer one
+(40,432 triangles, 0 of 29,060,513 pairs meeting) pass `verify4.py`. At 10 layers (105,875 triangles) four of five
+start angles come out clean and one has a single crossing, because two copies there lie 1.4·10⁻⁹ apart and the
+finishing steps move corners by 5·10⁻⁷: a computed solution is good to a certain depth and no further. The
+solutions are `sheets/circle_plain_64.npz` and `circle_plain_128.npz` (coefficients and matrices).
+
+It is evidence, not a proof, and the proof is further off than it first looked: the linearised equation has a
+bounded right inverse in mean square but loses that bound once a derivative is measured (the smallest singular
+value halves each time the modes double). Tables and caveats: `NOTE-four.md`.
+
+`MeshD.crossings` in `four.py` now works a block of triangles at a time; in a thin stack every triangle has
+hundreds of candidates and the one-shot version ran out of memory at 10 layers.
 
 ```bash
-python3 circle.py plain --K 128 --K0 8 --eps 0.2 --galerkin --s 3 --layers 9 --pairs     # solve, build, test (20 minutes)
-python3 circle.py plain --load sheets/circle_plain_128.npz --layers 9 --sheet out.json   # the stored solution
+python3 circle.py plain --K 128 --K0 8 --eps 0.2 --galerkin --s 3 --layers 9 --pairs     # solve, build, test
+python3 circle.py plain --even --K 64 --K0 8 --eps 0.2 --galerkin --s 3 --out E.npz      # even modes only: the same resolution, 9 minutes
+python3 circle.py plain --start E.npz --K 128 --galerkin --s 3 --out E2.npz              # go on from a stored solution
+python3 circle.py plain --load sheets/circle_plain_128.npz --layers 10 --angle 1.1 --polish --sheet out.json   # an exactly unit sheet
 ```
-
-So in R^4 unzip works as a start at five layers, where it jammed in R^3, and the fanning itself has no crossing as
-deep as it was tried. What this does **not** show: that the sheet can stay near the surface. The steps to unit
-length are free to move corners anywhere and do (up to 2.5 from their place at 5 layers, 2.9 at 6, 1.3 with the
-gap held). A proof along these lines would need the corrections to be small against the gaps at every depth. They
-are not: the fanned sheet's gaps fall by about 0.3 a layer (0.037, 0.0031, 0.00034 at 5, 7, 9) and its length
-errors do not fall at all. [`../papers/p1/NOTE-four.md`](../papers/p1/NOTE-four.md) says what rate is forced and
-what a proof would need instead.

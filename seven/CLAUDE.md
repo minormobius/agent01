@@ -110,7 +110,7 @@ node seven/seven.selftest.mjs    # ~14 s, 157 checks
   realisations of Klein's quartic in R⁴ (a 2-parameter family exists numerically;
   200 samples all self-intersect), a finite closed surface on D4 (box 3⁴ is UNSAT,
   4·4·4·3 did not finish in 25 minutes). Whether the open problem is easier in 4D is being measured in
-  `lab/` (`four.py`; first results in `lab/README.md`, "Four dimensions"): six layers with the gap still at 0.82.
+  `lab/` (`four.py`; first results in `lab/README.md`, "Four dimensions"): six layers with the gap still at 0.82, eight with it held at 0.35.
   Finite sheets; not on the page.
 
 ## The page

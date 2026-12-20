@@ -200,10 +200,11 @@ the argument of D. Unit edges become 84 equations between functions on circles, 
 
     | P_b − P_a + ( 0, ε·(h_ab(θ) − θ) ) + D_b(h_ab(θ)) − D_a(θ) | = 1     for every angle θ.
 
-This is a problem on a compact space. It can be solved numerically with Fourier series, and a numerical solution
-can be turned into a proof by the standard a-posteriori method (a Newton step with rigorous bounds, as in
-computer-assisted proofs of invariant circles). The finite object a proof assistant or interval arithmetic would
-check is the list of Fourier coefficients and one contraction bound.
+This is a problem on a compact space. It can be solved numerically with Fourier series. The hope was that a
+numerical solution could then be turned into a proof by the standard a-posteriori method (a Newton step with
+rigorous bounds, as in computer-assisted proofs of invariant circles), the finite object to check being the list
+of Fourier coefficients and one contraction bound. The measurements below say the standard form of that method
+does not apply as it stands.
 
 Whether it has a solution is not known. Two things stand in the way and both can be tested. The surface S₀ is
 over-braced in R^3 (84 edges, 72 coordinates), so shrinking its edges by the amounts ε²·Δt² is obstructed by
@@ -229,6 +230,23 @@ Plain lattice surface, matrices within 0.47 of the identity, ε = 0.2, largest e
 Other choices, s = 2: matrices within 0.22 of the identity, 1.2·10⁻⁴, 4.9·10⁻⁵, 7.8·10⁻⁶ at K = 8, 16, 32; the
 other lattice surface, 1.0·10⁻⁴, 1.3·10⁻⁵, 6.2·10⁻⁷.
 
+Every matrix sends θ + π to h(θ) + π, and the solution found has even modes only (odd ones below 10⁻⁹). A second
+run keeps just the even modes (`--even`), which halves the work for the same resolution. It starts from a
+different first level, and since there are many solutions it lands on a slightly different one. Its errors, and
+the mean-square sizes of the solution and its derivatives, by the highest frequency kept:
+
+| highest frequency | 16 | 32 | 64 | 128 |
+|---|---|---|---|---|
+| largest error (s = 3) | 6.1·10⁻⁴ | 5.1·10⁻⁵ | 2.5·10⁻⁶ | 1.9·10⁻⁷ |
+| D | 0.115 | 0.112 | 0.118 | 0.117 |
+| first derivative | 0.261 | 0.262 | 0.278 | 0.277 |
+| second | 0.90 | 1.00 | 1.05 | 1.06 |
+| third | 5.8 | 7.1 | 7.3 | 7.4 |
+| fourth | 54 | 85 | 93 | 95 |
+
+The derivatives settle through the fourth. So the computed solutions are not merely small: they are bounded in a
+norm with four derivatives as modes are added, which is what a smooth exact solution would look like.
+
 With s = 3 the error falls by a factor of 16 to 18 each time K doubles, over the last three doublings. The rate
 follows s, which is what one sees when smooth solutions exist and the method is choosing among them. The
 solution settles: from K = 64 to 128 it changes by 0.003, against 0.017 for each earlier doubling. At K = 128
@@ -236,12 +254,28 @@ the corrections are at most 0.004 across the surface and 0.08 along the fourth a
 with the angle everywhere, at a rate of at least 0.071, where ε = 0.2 is the rate before correction. That is
 what the argument of D needs.
 
-**The linearised equation has a bounded right inverse, as far as it was measured.** Its smallest singular
-value (on square-integrable functions, at D = 0) is 1.4·10⁻³, 1.5·10⁻³, 1.6·10⁻³, 1.4·10⁻³ at K = 4, 8, 16, 32:
-small, and not falling with K. Small because the surface is over-braced in R^3 and only the fourth axis, through
-the small height steps, relieves it. With an inverse of norm about 700 and an error below 10⁻⁷, the product
-that Newton–Kantorovich asks to be small (error × norm²) is about 0.05. That is measured in the wrong norm for
-a proof and on truncations, but it is the right order of magnitude for one to exist.
+**The linearised equation: a bounded right inverse in mean square, not with derivatives.** Its smallest
+singular value on square-integrable functions (at D = 0) is 1.4·10⁻³, 1.5·10⁻³, 1.6·10⁻³, 1.4·10⁻³, 0.9·10⁻³ at
+K = 4, 8, 16, 32, 64: small, and falling slowly if at all. Small because the surface is over-braced in R^3 and only
+the fourth axis, through the small height steps, relieves it. It is proportional to ε, and falls steeply as the matrices approach the identity: 1.4·10⁻⁴, 1.6·10⁻³, 2.2·10⁻³
+at η = 0.05, 0.15, 0.3 (K = 16, ε = 0.2).
+
+Measured in a norm with one derivative on both sides, the picture changes. The smallest singular value is then
+2.1·10⁻³, 1.1·10⁻³, 5.5·10⁻⁴ at K = 8, 16, 32 (equations up to mode K, unknowns allowed up to mode 8K, so it is
+not the cut-off of the unknowns), and 2.8·10⁻³, 1.5·10⁻³, 7.6·10⁻⁴ linearised at the computed solution: it
+halves each time K doubles. With two derivatives it falls by about three each time. The right-hand sides that
+cause this are smooth (mostly constant in the angle, in the pattern of a self-stress of the surface), and their
+smallest solutions lie almost wholly along the fourth axis with the same size in every octave of frequency. So
+**for some smooth right-hand sides the linearised equation has no smooth solution**, only a square-integrable
+one. An earlier version of this note said the right inverse was bounded and gave a Newton–Kantorovich number
+of 0.05; that was the mean-square norm, in which the equation is not even differentiable, and it does not
+survive the change to a norm a proof could use.
+
+Why the computed solutions are smooth all the same: once the equations up to some mode are solved, adding
+modes only asks the linearised equation for right-hand sides at the new, high frequencies, and those are cheap
+in every norm. The hard, low-frequency directions are met once, at the first level. One fact that may be behind
+the loss, not tested: the fourth coordinate enters an edge's equation only through the square of the height
+difference between its ends, so its first-order effect vanishes wherever the two ends are level.
 
 **Exactly unit sheets.** The sheet built from the stored solution, finished with plain Newton steps, is unit to
 10⁻¹⁵:
@@ -251,24 +285,46 @@ a proof and on truncations, but it is the right order of magnitude for one to ex
 | 6 | 2,240 | 64 | 10⁻⁵ | 0 | 4.1·10⁻⁵ | |
 | 7 | 5,887 | 64 | 10⁻⁵ | 0 | 7.3·10⁻⁶ | |
 | 8 | 15,435 | 64 | 9.0·10⁻⁶ | 0 | 3.3·10⁻⁶ | 0 of 5,299,462 pairs meeting (`lab/sheets/four_exact_8.json`) |
-| 9 | 40,432 | 128 | 4.1·10⁻⁷ | 0 | 2.3·10⁻⁶ | running when this was written |
+| 9 | 40,432 | 128 | 4.1·10⁻⁷ | 0 | 2.3·10⁻⁶ | 0 of 29,060,513 pairs meeting, closest approach 2.277·10⁻⁶ |
+| 10 | 105,875 | 128 | 1.2 to 2.1·10⁻⁷ | 0 of 37,056,738 pairs, at four of five start angles | 2.3 to 3.5·10⁻⁷ | running |
+
+At 10 layers the first start angle (0.3, the one used above) fails: before the finishing steps the sheet has no
+crossing but two copies lie 1.4·10⁻⁹ apart, the finishing steps move corners by 5·10⁻⁷, and one pair of
+triangles ends up crossing. Start angles 0.7, 1.1, 2.0 and 2.7 have no such pair and come out clean. This is the
+limit of a finite resolution, as it should be: the gaps shrink with depth without bound, the error of a computed
+solution does not, so each solution is good for a certain depth and no further. Only an exact solution of the
+equation gives every layer at once.
+
+Do neighbouring copies fold over? Over one triangle of the closed surface the copies form a family of triangles
+moving with the angle. They sweep without folding if the three corners always move off the triangle's plane to
+the same side. The smallest such speed, over all 56 triangles and 720 angles, is 0.065 for the stored solution
+(0.085 before the correction, 0.051 for the even-mode run): positive, with room.
+
+Any of these sheets is rebuilt from the stored solution by
+`python3 circle.py plain --load sheets/circle_plain_128.npz --layers 10 --angle 1.1 --polish --sheet out.json`.
 
 Without the circle correction the same finishing steps made 4 crossings at 6 layers and 31 at 7 (above). The
 whole computation takes minutes, against hours for 7 layers by the grower. The solutions are stored as
 `lab/sheets/circle_plain_64.npz` and `circle_plain_128.npz` (coefficients and matrices).
 
-**What this is and is not.** It is evidence that the equation has a smooth solution. It is not a proof: the
-error at fixed K is not zero, and the sheets are finite. A proof would need a rigorous bound that an exact
-solution lies near the computed one, in a space of functions with a bounded derivative, a bound on the right
-inverse there, and a bound on the derivative that keeps the sheet one-to-one. The matrices would have to be
-exact too (they are a numerical solution of one relation in SL(2,R)).
+**What this is and is not.** It is evidence that the equation has a smooth solution: the error falls fast, the
+derivatives settle, and the sheets built from it are unit and one-to-one as deep as the resolution reaches. It is
+not a proof: the error at fixed K is not zero, and the sheets are finite. The standard way to turn such a
+computation into a proof (one Newton step with rigorous bounds, in a space of functions with a bounded
+derivative) needs a bounded right inverse in that space, and the measurements above say there is none. So a
+proof along this line needs something more: either a scheme that tolerates the loss of derivatives (the
+Nash–Moser kind, which needs the loss to be finite and uniform; not measured), or a formulation in which the hard
+directions are removed by hand (the equations up to a fixed mode solved exactly, the rest by a contraction on the
+high frequencies), or a different choice of unknowns. The matrices would have to be exact too (they are a
+numerical solution of one relation in SL(2,R)).
 
 **Three other shapes a proof could take.**
 
 1. *Induction with a schedule.* A statement of the form "an n-layer sheet with clearance at least g_n and such
    and such room at the rim extends to n + 1 layers with g_(n+1)", with g_n falling no faster than the counts
-   above demand. The grower's chains are the data to look for the statement in: layers 4 to 7 with the gap held
-   at 0.35 each grew without the gap being forced down.
+   above demand. The grower's chains are the data to look for the statement in: layers 4 to 8 with the gap held
+   at 0.35 each grew without the gap being forced down (8 layers, 15,435 triangles, closest approach 0.348, on
+   three chains; `lab/sheets/four_held35_8.json`), and layer 9 is growing.
 2. *An exact unzip.* A fanning whose edges are unit by construction, so that no correction is needed. One free
    number a corner is what there is to build it from.
 3. *A finite certificate.* By A the sheet cannot repeat by translations, by C it cannot be regular, and by B a

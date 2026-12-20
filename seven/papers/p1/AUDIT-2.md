@@ -73,6 +73,19 @@ It was made from a numerical solution of the equation in `NOTE-four.md` ("The pr
 numbers"), stored in `sheets/circle_plain_64.npz` (a second, at twice the resolution, is `circle_plain_128.npz`). **To judge:** whether the table of errors against the
 number of modes supports "a solution exists", and what you would want to see before believing it.
 
+*Added later on 2026-12-20, after the card was posted.* Three things changed in the note and bear on this item.
+(1) The note's first version said the linearised equation has a bounded right inverse. That holds in mean square
+only; with one derivative measured the smallest singular value halves each time the modes double. The note now
+says so, and says the standard a-posteriori argument does not apply as it stands. **To judge:** whether the
+explanation given there (smooth solutions are still reached because later levels only meet high-frequency
+right-hand sides) is sound, and whether the loss looks like one a Nash–Moser scheme could carry. (2) The
+derivatives of the computed solution settle through the fourth as modes are added (table in the note). (3) Sheets
+of 9 layers (passes `verify4.py`: 0 of 29,060,513 pairs) and 10 layers (four start angles of five; the fifth has
+one crossing, explained in the note). They are rebuilt from `circle_plain_128.npz` by the command in the note.
+
+A fourth sheet for B5: `sheets/four_held35_8.json`, 8 layers, 15,435 triangles, grown on a runner with the gap
+held at 0.35. Ours: unit to 8.9·10⁻¹⁶, 0 of 2,457,650 pairs meeting, closest approach 0.34837.
+
 ## B6. Prior art
 
 Is Proposition D, or any embedding of the {3,7} tiling in R^4 with nearly equal edges, in print? Is the

@@ -1,60 +1,28 @@
 {
- "run": "four-2",
- "why": "Four dimensions, second queue. The twelve chains of four-1 again (they resume; the first queue started on the memory-heavy contact search before its fix could reach it). And unzip in R^4 (unzip4.py): fan the copies of the never-rejoining sheet off a forever surface by their place in the hyperbolic disc, then take the edges to unit length, at 6 to 9 layers.",
+ "run": "four-3",
+ "why": "Four dimensions, third queue. Round four-2 finished 8 full layers in R^4 on four chains (gap 0.35 on three, 0.25 on one; verify4 passes) and began layer 9. This resumes those four, two to a runner so each has two cores, and the three chains still in layers 7 and 8. The unzip4 jobs and the free-gap chains are dropped: they did not move in two rounds.",
  "minutes": 330,
  "groups": [
   {
-   "name": "four-a",
+   "name": "nine-a",
    "cmds": [
     "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.35 --out four/a-cap35",
-    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.35 --seed 1 --out four/a-cap35-s1",
-    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.35 --seed 2 --out four/a-cap35-s2",
-    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.35 --dmax 0.1 --out four/a-cap35-fast"
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.35 --seed 1 --out four/a-cap35-s1"
    ]
   },
   {
-   "name": "four-b",
+   "name": "nine-b",
+   "cmds": [
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.35 --seed 2 --out four/a-cap35-s2",
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.25 --out four/b-cap25"
+   ]
+  },
+  {
+   "name": "eight",
    "cmds": [
     "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.5 --out four/b-cap50",
-    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.25 --out four/b-cap25",
-    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.15 --out four/b-cap15",
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.35 --dmax 0.1 --out four/a-cap35-fast",
     "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.6 --out four/b-cap60"
-   ]
-  },
-  {
-   "name": "four-c",
-   "cmds": [
-    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 9 --minutes 310 --dmax 0.05 --out four/c-open",
-    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 9 --minutes 310 --dmax 0.05 --seed 1 --out four/c-open-s1",
-    "python seven/lab/four.py lift seven/lab/sheets/grown_7.json --minutes 310 --out four/lift7",
-    "python seven/lab/four.py lift seven/lab/sheets/grown_7.json --minutes 310 --amp 0.04 --seed 1 --out four/lift7-s1"
-   ]
-  },
-  {
-   "name": "unzip-a",
-   "cmds": [
-    "python seven/lab/unzip4.py plain 6 --eps 0.3 --cap 0.35 --minutes 310 --out unzip4/plain6-c35",
-    "python seven/lab/unzip4.py plain 7 --eps 0.3 --cap 0.35 --minutes 310 --out unzip4/plain7-c35",
-    "python seven/lab/unzip4.py plain 8 --eps 0.3 --cap 0.35 --minutes 310 --out unzip4/plain8-c35",
-    "python seven/lab/unzip4.py plain 9 --eps 0.3 --cap 0.35 --minutes 310 --out unzip4/plain9-c35"
-   ]
-  },
-  {
-   "name": "unzip-b",
-   "cmds": [
-    "python seven/lab/unzip4.py icosa 7 --eps 0.3 --cap 0.35 --minutes 310 --out unzip4/icosa7-c35",
-    "python seven/lab/unzip4.py mixed 7 --eps 0.3 --cap 0.35 --minutes 310 --out unzip4/mixed7-c35",
-    "python seven/lab/unzip4.py icosa 8 --eps 0.3 --cap 0.35 --minutes 310 --out unzip4/icosa8-c35",
-    "python seven/lab/unzip4.py mixed 8 --eps 0.3 --cap 0.35 --minutes 310 --out unzip4/mixed8-c35"
-   ]
-  },
-  {
-   "name": "unzip-c",
-   "cmds": [
-    "python seven/lab/unzip4.py plain 6 --eps 0.3 --minutes 310 --out unzip4/plain6-open",
-    "python seven/lab/unzip4.py plain 7 --eps 0.3 --minutes 310 --out unzip4/plain7-open",
-    "python seven/lab/unzip4.py plain 8 --eps 0.3 --cap 0.1 --minutes 310 --out unzip4/plain8-c10",
-    "python seven/lab/unzip4.py plain 9 --eps 0.3 --cap 0.1 --minutes 310 --out unzip4/plain9-c10"
    ]
   }
  ]

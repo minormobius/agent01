@@ -71,18 +71,21 @@ class MeshD(Mesh):
         I, W, d, g, ends = (np.concatenate(o) for o in out); self.ends = ends
         return I, W, d, g
     def crossings(self, x):
-        """pairs of triangles sharing no corner whose insides meet in a point (D = 4)"""
-        T = self.T; cen = x[T].mean(1)
-        pp = cKDTree(cen).query_pairs(2 * 0.5774 + 1e-9, output_type='ndarray')
-        if not len(pp): return 0
-        A = T[pp[:, 0]]; B = T[pp[:, 1]]
-        keep = (A[:, :, None] != B[:, None, :]).all((1, 2)); A = A[keep]; B = B[keep]
-        a = x[A[:, 0]]; b = x[B[:, 0]]
-        Mx = np.stack([x[A[:, 1]] - a, x[A[:, 2]] - a, -(x[B[:, 1]] - b), -(x[B[:, 2]] - b)], 2)
-        ok = np.abs(np.linalg.det(Mx)) > 1e-12; Mx[~ok] = np.eye(x.shape[1])
-        z = np.linalg.solve(Mx, (b - a)[:, :, None])[:, :, 0]; e = -1e-12
-        hit = ok & (z[:, 0] >= e) & (z[:, 1] >= e) & (z[:, 0] + z[:, 1] <= 1 - e) & (z[:, 2] >= e) & (z[:, 3] >= e) & (z[:, 2] + z[:, 3] <= 1 - e)
-        return int(hit.sum())
+        """pairs of triangles sharing no corner whose insides meet in a point (D = 4).  A block of triangles at a
+        time: a thin stack of many sheets has hundreds of candidates for each triangle"""
+        T = self.T; cen = x[T].mean(1); tree = cKDTree(cen); hits = 0; e = -1e-12; step = 1500
+        for lo in range(0, len(T), step):
+            nb = tree.query_ball_point(cen[lo:lo + step], 2 * 0.5774 + 1e-9)
+            I = np.repeat(np.arange(lo, lo + len(nb)), [len(v) for v in nb]); Jn = np.concatenate([np.asarray(v, dtype=np.int64) for v in nb])
+            k = Jn > I; A = T[I[k]]; B = T[Jn[k]]
+            keep = (A[:, :, None] != B[:, None, :]).all((1, 2)); A = A[keep]; B = B[keep]
+            if not len(A): continue
+            a = x[A[:, 0]]; b = x[B[:, 0]]
+            Mx = np.stack([x[A[:, 1]] - a, x[A[:, 2]] - a, -(x[B[:, 1]] - b), -(x[B[:, 2]] - b)], 2)
+            ok = np.abs(np.linalg.det(Mx)) > 1e-12; Mx[~ok] = np.eye(x.shape[1])
+            z = np.linalg.solve(Mx, (b - a)[:, :, None])[:, :, 0]
+            hits += int((ok & (z[:, 0] >= e) & (z[:, 1] >= e) & (z[:, 0] + z[:, 1] <= 1 - e) & (z[:, 2] >= e) & (z[:, 3] >= e) & (z[:, 2] + z[:, 3] <= 1 - e)).sum())
+        return hits
 
 def gap_of(M, x, guess=0.0, top=1.2):
     """the smallest gap, looked for no further out than it has to be (and never beyond `top`, which it returns
