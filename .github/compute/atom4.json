@@ -1,10 +1,10 @@
 {
- "run": "evolve4-33n",
- "why": "evolve4-33 leg n: the Schwarzschild column's last comparable star, G 1e-11 s 1.55 (cut at Xc 0.021, 20.45 Gyr in leg m); G 1e-17 s 1.55 0.95 finished in leg m",
+ "run": "evolve4-33o",
+ "why": "evolve4-33 leg o: G 1e-11 s 1.55 on Schwarzschild, the column's last comparable star (cut at Xc 0.0063, 20.70 Gyr in leg n; central hydrogen falling ~12% per 60 models, so one to two more legs)",
  "minutes": 330,
  "groups": [
   {
-   "name": "ev33n-00",
+   "name": "ev33o-00",
    "cmds": [
     "node four/atom/tools/evolve.mjs four 1e-11 1.55 0.3319343702 grav=1 fast=1e4 tag=he3fs"
    ]

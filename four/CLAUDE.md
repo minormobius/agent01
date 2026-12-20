@@ -1306,6 +1306,8 @@ for games, and this is a modelling programme with publications to come. The game
   bracket4 from he3f / he3fs. (requeue.mjs's `skip=` matches s and m only, not G.)
   **Leg m (run 50558584650, collected 2026-12-20 06:10Z):** G 10⁻¹⁷ s 1.55 0.95 M_Ch finished, 53.19 Gyr (Ledoux 51.35, +3.6%);
   G 10⁻¹¹ s 1.55 cut at Xc 0.021, 20.45 Gyr (Ledoux finished at 20.33). **evolve4-33n** runs it alone; then bracket4.
+  **Leg n (run 50589336537):** it crawls: Xc 0.021 → 0.0063 in 563 models (20.70 Gyr), ~12% per 60 models, light moving out
+  to the stirred core's edge (q 0.164); about 0.15 Gyr more by that rate. **evolve4-33o** carries it on.
   **The restructure, storyboarded first (PI, 2026-12-20: "Full restructure … a planning pass with a storyboarding exercise
   for the article. I want economy, and to keep the important things … infinity supplemental, but main article should be
   coherent").** `papers/p2/STORYBOARD.md` (agents' copy) and `storyboard.html` (the PI's view; built by hand from a scratch
