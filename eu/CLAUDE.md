@@ -1,8 +1,8 @@
 # Europa Atlas
 
-Static assets in public/ serve eu.mino.mobi, /map/, /surface/, /interior/, /evolution/, /ocean/ and /paper/. The owning branch is
+Static assets in public/ serve eu.mino.mobi, /map/, /surface/, /interior/, /evolution/, /ocean/, /ice/ and /paper/. The owning branch is
 claude/europa. The deploy job provisions the proxied DNS record, deploys the
-plain route and checks all seven pages and the compiled module. No runtime API,
+plain route and checks all eight pages and the compiled module. No runtime API,
 credentials, npm build or database. Run a static HTTP server in public/.
 
 ## Sources and refresh
@@ -56,7 +56,7 @@ view. The browser address alone can be stale after walking.
 - The fit uses one local datum at a time. Prefer a selected model, then
   the finest valid grid, then a nearby survey within 16 km. Source arrays
   and no-data masks are read-only. Run `node atlas.selftest.mjs` to check
-  every sample centre across all five styles. These are tests of the
+  every sample centre across all five global styles and two ice motion scenarios on both Conamara grids. These are tests of the
   continuous function. Triangles and detached ice fragments are for
   display. Never use their coordinates as published elevations.
 - `mesh.mjs` builds concentric stitched grids with spacing from 0.5 m
@@ -159,6 +159,37 @@ It checks for an identical tree on re-runs and refuses to replace an existing
 tree. Future drafts need a separate release and a fast-forward update.
 Atlas deployments are independent of this snapshot.
 
+## Ice in motion
+
+The /ice/ viewer and Conamara walkthrough share public/ice/scene.mjs.
+The walkthrough defaults to shear inside the 100 km patch around 9 N, 87 E.
+Older shared links with an explicit style keep that style. The
+plate locations, contact directions and cracks are synthetic. Never use them
+as fiducials for the published reconstruction. See public/ice/methods.md
+for the screen, follow-up models, sources, uncertainties and controls.
+
+Use Node 22+ (reference build 24.22.3) and Python 3. From eu, save the
+absolute directory and work from an empty temporary directory outside Git.
+
+```sh
+repo=$PWD
+work=$(mktemp -d)
+cd "$work"
+node "$repo/papers/ice/forcing.mjs"
+node "$repo/papers/ice/forcing.mjs" --neutral
+node "$repo/papers/ice/study.mjs" --csv
+node "$repo/ice.test.mjs"
+python3 "$repo/papers/ice/bundle.py"
+cd "$repo"
+node share/build.cjs ice surface
+node atlas.selftest.mjs
+```
+
+The scripts accept --check to compare the two forcings and results against
+existing files. The ZIP includes both forcings and the full primary CSV.
+This supplement is outside the frozen paper release. The /ice/ card build
+also produces the thumbnail for the home page.
+
 ## Link cards
 
 Every route has a static Open Graph and large-image Twitter preview, including
@@ -166,7 +197,7 @@ shared links with camera or model parameters. The image describes the tool
 itself. Edit share/metadata.cjs for the card text, share/card.css for the
 layout and share/art.js for the map projection and model views.
 
-From eu, run `node share/build.cjs` to render all seven JPEGs and refresh
+From eu, run `node share/build.cjs` to render all eight JPEGs and refresh
 the HTML heads. Pass one or more names such as `map paper` to render a subset.
 Use Node 22+, Playwright (tested with 1.62.1) and Chromium with WebGL 2.
 Set CHROMIUM to the executable path if it differs from /usr/bin/chromium.

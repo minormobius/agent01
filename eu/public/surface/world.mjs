@@ -1,3 +1,4 @@
+import { fabric } from './fabric.mjs';
 // Right handed local frame: +x east, +y up, +z south. Positions in metres.
 // Construct the surface in body-fixed coordinates so it continues over 0°
 // longitude and the poles. Keep the large planet radius out of GPU floats.
@@ -116,7 +117,7 @@ function cubic(a, b, c, d, t) {
 // At a valid post the correction is exactly measured minus generated.
 // Extrapolate only the correction into gaps. It tapers to zero after eight
 // cells. The mask in s.data is deliberately never filled or changed.
-function correction(s, seed, strength, linear) {
+function correction(s, base, linear) {
   const w = s.w + 2 * pad,
     h = s.h + 2 * pad,
     n = w * h;
@@ -134,8 +135,7 @@ function correction(s, seed, strength, linear) {
       if (value === -32768) continue;
       const id = (j + pad) * w + i + pad,
         lon = (west + (i + 0.5) * dx) * rad;
-      grid[id] =
-        value - (strength ? strength * synthetic(h0 * Math.cos(lon), h0 * Math.sin(lon), z, seed) : 0);
+      grid[id] = value - base(h0 * Math.cos(lon), h0 * Math.sin(lon), z, lat / rad, lon / rad);
       age[id] = 1;
     }
   }
@@ -186,19 +186,30 @@ function correction(s, seed, strength, linear) {
     return cubic(line(i - w, u), line(i, u), line(i + w, u), line(i + 2 * w, u), v);
   };
 }
-export function terrain(origin, site, seed = 1, style = 'broken') {
+export function terrain(origin, site, seed = 1, style = 'broken', plates = null) {
   const s = Math.imul(seed, 13371337),
     strength = style === 'smooth' ? 0 : style === 'quiet' ? 0.28 : style === 'chaos' ? 1.65 : 1;
-  const fit = site ? correction(site, s, strength, style === 'linear') : null;
+  const ice = style === 'shear' && plates ? fabric(plates, seed) : null;
+  function base(x, y, z, lat, lon, detail) {
+    if (!strength) return 0;
+    const raw = synthetic(x, y, z, s);
+    if (!ice) return strength * raw;
+    const a = ice(lat, lon);
+    if (detail) Object.assign(detail, a);
+    return raw * (0.28 + a.weight * (0.35 * a.damage - 0.18)) + a.relief;
+  }
+  // Refit every survey post to the same deformed basis used by the viewer.
+  const fit = site ? correction(site, base, style === 'linear') : null;
   const frame0 = frame(...origin);
-  function height(x, z) {
+  function height(x, z, detail) {
     const [a, b, c] = frame0.point(x, z);
-    const base = strength ? strength * synthetic(a, b, c, s) : 0;
-    return fit ? base + fit(Math.asin(c / R) / rad, mod(Math.atan2(b, a) / rad)) : base;
+    const lat = Math.asin(c / R) / rad,
+      lon = mod(Math.atan2(b, a) / rad);
+    return base(a, b, c, lat, lon, detail) + (fit ? fit(lat, lon) : 0);
   }
   // Drop the horizon away relative to a fixed tangent plane.
-  function ground(x, z) {
-    return height(x, z) + Math.sqrt(R * R - x * x - z * z) - R;
+  function ground(x, z, detail) {
+    return height(x, z, detail) + Math.sqrt(R * R - x * x - z * z) - R;
   }
-  return { height, ground, frame: frame0, strength };
+  return { height, ground, frame: frame0, strength, ice };
 }

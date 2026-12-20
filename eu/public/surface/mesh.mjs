@@ -9,7 +9,8 @@ function build(cx, cz) {
     half = side / 2,
     width = side + 1,
     levels = 11;
-  const stride = 8,
+  const detail = {};
+  const stride = 10,
     per = width * width;
   const vertex = new Float32Array(levels * per * stride);
   const indices = new Uint32Array(levels * side * side * 6);
@@ -32,7 +33,12 @@ function build(cx, cz) {
         if (hole(x - 2 * step, z - 2 * step) && hole(x + step, z + step)) continue;
         const k = at(i, j);
         vertex[k] = x;
-        vertex[k + 1] = model.ground(x, z);
+        vertex[k + 1] = model.ground(x, z, detail);
+        if (model.ice && detail.weight) {
+          vertex[k + 7] = -1 - detail.damage;
+          vertex[k + 8] = detail.u;
+          vertex[k + 9] = detail.v;
+        }
         vertex[k + 2] = z;
         if (i < side && j < side && !hole(x, z)) {
           const a = base + j * width + i;
@@ -110,9 +116,9 @@ function build(cx, cz) {
     const d = Math.hypot(x, y, z) || 1;
     for (const p of [a, b, c]) shards.push(...p, x / d, y / d, z / d, shade, type);
   }
-  function block(x, z, r, rand) {
+  function block(x, z, r, rand, axis) {
     const y = model.ground(x, z) - 0.16 * r;
-    const angle = rand() * 6.28,
+    const angle = axis == null ? rand() * 6.28 : axis + (rand() - 0.5) * 0.65,
       cs = Math.cos(angle),
       sn = Math.sin(angle);
     const top = 0.39 + rand() * 0.74,
@@ -166,10 +172,12 @@ function build(cx, cz) {
           z = (j + rand()) * size;
         const density =
           0.05 + 0.53 * random(Math.floor(x / (size * 5)), Math.floor(z / (size * 5)), seed + 33) ** 3;
-        if (rand() > density * model.strength) continue;
+        const ice = model.ice?.(...model.frame.coords(x, z));
+        const amount = ice?.weight ? 0.05 + 1.3 * ice.damage ** 2 : model.strength;
+        if (rand() > density * amount) continue;
         const fade = clamp(4 * (1 - Math.hypot(cx - x, cz - z) / reach));
         const r = fade * (0.055 + 0.43 * rand() ** 2) * size * Math.min(1, (4 / size) ** 0.4);
-        if (r > 0.02) block(x, z, r, rand);
+        if (r > 0.02) block(x, z, r, rand, ice?.weight ? ice.angle : null);
       }
     }
   }
@@ -180,7 +188,7 @@ self.onmessage = ({ data }) => {
   const { origin, site, x, z, style } = data;
   if (origin) {
     seed = data.seed;
-    model = terrain(origin, site, seed, style);
+    model = terrain(origin, site, seed, style, data.plates);
   }
   const result = build(x, z);
   self.postMessage(result, [result.vertex.buffer, result.indices.buffer, result.pieces.buffer]);

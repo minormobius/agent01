@@ -86,6 +86,13 @@ main > * {
   top: -65px;
   right: -140px;
 }
+.ice canvas {
+  width: 970px;
+  right: -218px;
+  top: -175px;
+  transform: rotate(-12deg);
+}
+.ice section,
 .ocean section,
 .surface section {
   background: linear-gradient(90deg, #04090ff5 2%, #06090ecc 29%, #06090e55 56%, transparent 77%);

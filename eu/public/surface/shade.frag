@@ -2,7 +2,7 @@
 precision highp float;
 precision highp sampler2DShadow;
 in vec3 P,N;
-in vec2 uv,mat;
+in vec2 uv,mat,drift;
 out vec4 color;
 uniform vec3 eye,sun,lightCenter;
 uniform mat3 light;
@@ -63,6 +63,11 @@ void main(){
   // The smoothstep width grows with the footprint to avoid distant aliasing.
   vec2 seamUV=skew+vec2(.25*noise(skew*1.7),.18*noise(skew*2.6));
   float tensile=noise(seamUV*vec2(.096,.20))+.057*noise(seamUV*2.3)-.49;
+  // Fine fractures follow the rotated, advected plate coordinates.
+  bool movingIce=mat.y<-.5;
+  float damage=clamp(-mat.y-1.,0.,1.);
+  float joint=drift.x+.52*sin(drift.y*.36)+.45*noise(drift*.64);
+  if(movingIce)tensile=sin(.24*joint+.56*noise(drift*.042));
   float seam=abs(tensile);
   float pixel=clamp(fwidth(tensile),.0002,.21);
   float line=(1.-smoothstep(.001,.004+pixel,seam))*.009/(.009+pixel);
@@ -75,12 +80,20 @@ void main(){
   float bands=texture(veins,vec2((uv.x+uv.y)*.11,P.y*.63+warp*.34)).r;
   float face=clamp(1.-flatness+rock*.68,0.,1.);
   bump+=cuts.xy*.57*face;
-  vec3 perturbed=normalize(n+vec3(bump.x,-.13*length(bump),-bump.y));
   float ao=mat.x*(1.-.55*cracks);
   float snow=clamp((.3+.60*flatness)+.18*warp-.51*exposed-.25*rock+.39*cap,0.,1.);
+  if(movingIce){
+    float lamina=.5+.5*sin(joint*2.3+1.2*warp);
+    bump=bump*(.2+.54*damage)+.16*frostA.xy;
+    snow=clamp(.41+.41*flatness-.32*damage+.09*lamina,0.,1.);
+    albedo*=.98+.09*lamina;
+    ao=mix(1.,ao,.48+.5*damage);
+    red*=.45;
+  }
+  vec3 perturbed=normalize(n+vec3(bump.x,-.13*length(bump),-bump.y));
   vec3 ice=mix(vec3(.078,.205,.273),vec3(.82,.86,.89),snow);
   ice=mix(ice,vec3(.41,.195,.10),red*.83);
-  ice*=albedo*clamp(.29+.83*detail+.42*stripe,.25,1.37);
+  ice*=albedo*mix(clamp(.29+.83*detail+.42*stripe,.25,1.37),1.,movingIce?.68:0.);
   ice*=mix(1.,clamp(bands*1.87,.37,1.38),face);
   ice=mix(ice,vec3(.035,.14,.22),(line*.79+halo*.21)*(.48+.51*exposed));
   // A low direct beam, blue bounce in shadow and forward scattering on edges.

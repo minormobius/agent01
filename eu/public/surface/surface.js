@@ -1,3 +1,4 @@
+import { inside, select, scenario, parameters } from '../ice/scene.mjs';
 import { createRenderer, direction } from './render.mjs';
 import { rad, R, frame, sample, contains, terrain, clamp, mod, delta, cell } from './world.mjs';
 const $ = (id) => document.getElementById(id);
@@ -7,7 +8,11 @@ const num = (k, fallback, min, max) =>
   params.has(k) && Number.isFinite(+params.get(k)) ? clamp(+params.get(k), min, max) : fallback;
 const la = num('lat', 8.981645, -90, 90),
   lo = mod(num('lon', 85.720824, -360, 360));
-const style = [...$('style').options].find((o) => o.value === params.get('style'))?.value || 'broken';
+const inPatch = inside(la, lo);
+if (!inPatch) $('style').querySelector('[value=shear]').remove();
+const style =
+  [...$('style').options].find((o) => o.value === params.get('style'))?.value || (inPatch ? 'shear' : 'broken');
+let experiment, icePlates;
 const state = {
   heading: num('h', 258, 0, 360),
   pitch: num('p', -4, -87, 87),
@@ -143,7 +148,9 @@ function refresh() {
 }
 function requestMesh(first = false) {
   building = true;
-  worker.postMessage(first ? { origin, site, seed: state.seed, style: state.style, x, z } : { x, z });
+  worker.postMessage(
+    first ? { origin, site, seed: state.seed, style: state.style, plates: icePlates, x, z } : { x, z },
+  );
 }
 function showSource() {
   const [lat, lon] = state.frame.coords(x, z);
@@ -176,6 +183,7 @@ function showSource() {
   } else
     text +=
       '<p>No local elevation survey is loaded here. All relief is generated. Orbital imagery influences shading only.</p>';
+  if (state.style === 'shear') text += '<p>' + $('ice-note').textContent + '</p>';
   if (src.innerHTML !== text) src.innerHTML = text;
 }
 const miniContext = $('mini').getContext('2d');
@@ -380,6 +388,8 @@ function viewURL() {
     seed: state.seed,
     style: state.style,
   });
+  if (experiment)
+    for (const [key, value] of Object.entries(parameters(experiment))) url.searchParams.set(key, value);
   if (site) url.searchParams.set('site', site.id);
   url.searchParams.set('frame', origin.join(','));
   return url;
@@ -597,14 +607,17 @@ function methods() {
   $('style').value = state.style;
   $('seed').textContent = String(state.seed).padStart(5, '0');
   $('variation').disabled = state.style === 'smooth';
+  $('ice-note').hidden = state.style !== 'shear';
   $('method').textContent =
-    state.style === 'smooth'
-      ? 'Only the smooth survey fit shapes the terrain. It levels off outside coverage. The ice texture is simulated.'
-      : !site
-        ? 'All terrain here is generated. Vary the seed to build a new landscape at these coordinates.'
-        : state.style === 'linear'
-          ? 'Bilinear interpolation joins survey samples with straight slopes. Each sample stays fixed.'
-          : 'Keep survey samples fixed and change the ice between them using a smooth cubic fit.';
+    state.style === 'shear'
+      ? 'Old ridges shift and turn with the ice. New cracks cross the direction of stretch. Fragments cluster along damaged edges. Survey samples stay fixed.'
+      : state.style === 'smooth'
+        ? 'Only the smooth survey fit shapes the terrain. It levels off outside coverage. The ice texture is simulated.'
+        : !site
+          ? 'All terrain here is generated. Vary the seed to build a new landscape at these coordinates.'
+          : state.style === 'linear'
+            ? 'Bilinear interpolation joins survey samples with straight slopes. Each sample stays fixed.'
+            : 'Keep survey samples fixed and change the ice between them using a smooth cubic fit.';
 }
 function rebuild() {
   target = flight = null;
@@ -616,7 +629,7 @@ function rebuild() {
   startWorker();
   requestMesh(true);
   worker.onmessage = ({ data }) => {
-    model = terrain(origin, site, state.seed, state.style);
+    model = terrain(origin, site, state.seed, state.style, icePlates);
     worker.onmessage = ({ data }) => apply(data);
     loaded = true;
     apply(data);
@@ -668,9 +681,36 @@ async function main() {
     }
     if (['linear', 'smooth'].includes(state.style)) state.style = 'broken';
   }
+  if (inPatch) {
+    try {
+      const r = await fetch('/ice/forcing.json');
+      if (!r.ok) throw Error('Missing forcing');
+      experiment = select(await r.json(), params);
+      const result = scenario(experiment);
+      icePlates = result.plates;
+      const m = result.metrics;
+      $('ice-note').textContent =
+        'Conamara simulation · Draw ' +
+        experiment.world.id +
+        ' · ' +
+        experiment.world.onset +
+        ' Gyr onset. ' +
+        m.moved +
+        ' of 139 model blocks move at least 0.5 km. Displacements are illustrative within the 100 km patch.' +
+        (m.extreme ? ' Extreme shifts are limited for display.' : '');
+      $('ice-study').href = $('ice-lab').href = '/ice/?' + new URLSearchParams(parameters(experiment));
+    } catch (e) {
+      console.warn(e);
+      $('style').querySelector('[value=shear]').remove();
+      if (state.style === 'shear') {
+        state.style = 'quiet';
+        notice('Ice model unavailable. Showing low relief.', 8000);
+      }
+    }
+  }
   methods();
   $('location').textContent = site ? (site.id === 'inset' ? 'Conamara Chaos' : site.name) : 'Europa';
-  model = terrain(origin, site, state.seed, state.style);
+  model = terrain(origin, site, state.seed, state.style, icePlates);
   startWorker();
   const meshReady = new Promise((resolve) => {
     worker.onmessage = ({ data }) => resolve(data);

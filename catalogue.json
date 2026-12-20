@@ -7426,6 +7426,23 @@
         "simulation",
         "procgen"
       ]
+    },
+    {
+      "n": "Ice in motion",
+      "u": "https://eu.mino.mobi/ice/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-20",
+      "b": "2026-12-20",
+      "surface": "eu",
+      "p": "Europa Atlas",
+      "d": "Test how tides and ocean heat move ice blocks at Conamara Chaos against a reconstruction from Galileo images.",
+      "tags": [
+        "science",
+        "simulation",
+        "procgen"
+      ]
     }
   ],
   "notListed": [

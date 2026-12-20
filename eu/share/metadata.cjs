@@ -54,6 +54,14 @@ const cards = {
       'Follow simulated currents through a hidden ocean. Change the tides and grain size to see where sediment moves and how the ice responds.',
     alt: 'Turquoise and gold current bands traced by particles in a simulation of Europa’s ocean.',
   },
+  ice: {
+    heading: 'Ice in<br>motion',
+    caption: 'Conamara · simulation',
+    title: 'Ice in motion at Conamara Chaos — Europa Atlas',
+    description:
+      'Watch 139 simulated ice blocks shift and turn. Test how ocean heat and tides shape the ice against a reconstruction from Galileo images.',
+    alt: 'Orange arrows trace the simulated motion of fractured blue ice blocks at Conamara Chaos.',
+  },
   paper: {
     heading: 'Inventing<br>Europa',
     caption: 'Working paper · 0.3',

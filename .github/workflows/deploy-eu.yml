@@ -53,6 +53,8 @@ jobs:
                curl -fsS https://eu.mino.mobi/evolution/terrain.mjs | cmp - public/evolution/terrain.mjs &&
                curl -fsS https://eu.mino.mobi/ocean/ | cmp - public/ocean/index.html &&
                curl -fsS https://eu.mino.mobi/ocean/model.mjs | cmp - public/ocean/model.mjs &&
+               curl -fsS https://eu.mino.mobi/ice/ | cmp - public/ice/index.html &&
+               curl -fsS https://eu.mino.mobi/ice/results.json | cmp - public/ice/results.json &&
                curl -fsS https://eu.mino.mobi/paper/ | cmp - public/paper/index.html &&
                curl -fsS https://eu.mino.mobi/paper/rxiv.pdf | cmp - public/paper/rxiv.pdf &&
                curl -fsS https://eu.mino.mobi/terrain.wasm | cmp - public/terrain.wasm; then

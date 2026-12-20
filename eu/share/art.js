@@ -168,6 +168,14 @@ async function art(key) {
   if (key === 'interior') await interior();
   if (key === 'evolution') await evolution();
   if (key === 'ocean') await ocean();
+  if (key === 'ice') {
+    const { map } = await import('/ice/map.mjs');
+    const { scenario, select } = await import('/ice/scene.mjs');
+    const worlds = await (await fetch('/ice/forcing.json')).json();
+    const c = plate(1320);
+    map(c, scenario(select(worlds, new URLSearchParams())), 1, 59);
+    main.append(c);
+  }
   if (key === 'paper') {
     for (const page of [1, 11, 7]) main.append(await load('/paper/page-' + page + '.svg'));
   }

@@ -1,6 +1,6 @@
 // Offline renderer. CSS, fonts, images, map tiles, modules and paper pages all come from this checkout.
 const { chromium } = require('playwright');
-const { mkdirSync } = require('node:fs');
+const { mkdirSync, writeFileSync } = require('node:fs');
 const { join, resolve } = require('node:path');
 const root = resolve(__dirname, '../public');
 const write = join(root, 'share');
@@ -63,6 +63,15 @@ async function render(browser, key) {
     );
     if (errors.length) throw errors[0];
     const data = await page.screenshot({ path: join(write, key + '.jpg'), type: 'jpeg', quality: 93 });
+    if (key === 'ice') {
+      const preview = await page.evaluate(() => {
+        const c = document.createElement('canvas');
+        c.width = c.height = 430;
+        c.getContext('2d').drawImage(document.querySelector('main canvas'), 260, 355, 580, 580, 0, 0, 430, 430);
+        return c.toDataURL('image/jpeg', 0.93).split(',')[1];
+      });
+      writeFileSync(join(root, 'ice/preview.jpg'), Buffer.from(preview, 'base64'));
+    }
     sync(key, true);
     console.log(key, data.length);
   } finally {

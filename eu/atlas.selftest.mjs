@@ -1,5 +1,7 @@
 import './ocean.test.mjs';
 import './paper.test.mjs';
+import './ice.test.mjs';
+import { select, scenario } from './public/ice/scene.mjs';
 import share from './share/metadata.cjs';
 import './evolution.test.mjs';
 import './interior.test.mjs';
@@ -58,6 +60,10 @@ for (const s of sites) {
 }
 // Reconstruct the position of every stored sample. The continuous
 // procedural height function must hit the same post for each terrain style.
+const worlds = JSON.parse(readFileSync('public/ice/forcing.json'));
+const models = ['', 'draw=1513&onset=3.5&eta=15&pressure=0.06'].map(
+  (q) => scenario(select(worlds, new URLSearchParams(q))).plates,
+);
 let checked = 0;
 for (const s of sites) {
   const buf = readFileSync('public/data/' + s.id + '.bin');
@@ -65,14 +71,15 @@ for (const s of sites) {
   const original = s.data.slice();
   const [[south, west], [north, east]] = s.box;
   const origin = [(south + north) / 2, (west + east) / 2];
-  for (const [seed, style] of [
+  for (const [seed, style, ice] of [
     [1, 'broken'],
     [333, 'quiet'],
     [42, 'chaos'],
     [8, 'linear'],
     [7, 'smooth'],
+    ...(['conamara', 'inset'].includes(s.id) ? models.map((model, i) => [i + 1, 'shear', model]) : []),
   ]) {
-    const m = terrain(origin, s, seed, style);
+    const m = terrain(origin, s, seed, style, ice);
     for (let i = 0; i < original.length; i++) {
       const lat = north - ((Math.floor(i / s.w) + 0.5) * (north - south)) / s.h;
       const lon = west + (((i % s.w) + 0.5) * (east - west)) / s.w;

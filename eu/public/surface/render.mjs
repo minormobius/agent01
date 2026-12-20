@@ -148,9 +148,17 @@ export async function createRenderer(canvas, orbit) {
     pieceBuffer = gl.createBuffer();
   function vertices(buffer) {
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    const surface = buffer === vertexBuffer;
+    if (surface) {
+      gl.enableVertexAttribArray(3);
+      gl.vertexAttribPointer(3, 2, gl.FLOAT, false, 40, 32);
+    } else {
+      gl.disableVertexAttribArray(3);
+      gl.vertexAttrib2f(3, 0, 0);
+    }
     for (let k = 0; k < 3; k++) {
       gl.enableVertexAttribArray(k);
-      gl.vertexAttribPointer(k, k === 2 ? 2 : 3, gl.FLOAT, false, 32, k * 12);
+      gl.vertexAttribPointer(k, k === 2 ? 2 : 3, gl.FLOAT, false, surface ? 40 : 32, k * 12);
     }
   }
   let n = 0,
