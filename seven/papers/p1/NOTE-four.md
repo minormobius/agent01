@@ -489,9 +489,9 @@ The least distance between two triangles with no common corner is exactly √(1/
 
 ## Proposition E (outline): a one-to-one sheet in R^4 with unit edges, with no numerics in the proof
 
-**Not audited, and not yet written at the level of a paper.** The finite parts are exact and checked by the three
-programs just named. The analysis is four lemmas of a standard kind; they are stated here with the reason each
-should hold, not proved in full.
+**Not audited.** The finite parts are exact and checked by the three programs just named. The analysis is
+four lemmas of a standard kind, written below as a first draft: each constant C depends on s and on the base
+only, and none has been worked out. Until an auditor has been through it this is an outline and not a theorem.
 
 **Statement.** There is a realisation of X in R^4 by unit equilateral triangles, seven at every corner, in which
 no two triangles meet except in a common edge or corner. In fact there is a one-parameter family of them, pairwise
@@ -510,34 +510,74 @@ disjoint, filling a three-dimensional set that is periodic in four directions.
 3. *The unknowns*, as in Proposition D and the circle equation: corner v of the sheet over base corner a, with
    angle t(v), is put at B(v) + ε t(v) ŵ + D_a(t(v)), with 24 unknown maps D_a from the circle to R^4.
 
-**Lemma 1 (the maps almost preserve a norm).** On H^s of the circle, s ≥ 2 an integer, composition with h has
-‖f∘h‖² = (1 + O(η)) ‖f‖². Reason: the s-th derivative of f∘h is (h′)^s f^(s)∘h plus terms with a derivative of
-h′ in them, all O(η), and a change of variable costs a factor 1/h′.
+**Notation.** Γ acts freely on the corners and edges of X̃ = X with 24 and 84 orbits. Each directed edge
+a → b of the closed surface carries h_ab; along a path of X the maps compose, and round a closed path of X they
+give the identity. H is H^s of the circle of directions (functions of period π), s ≥ 2 an integer, and
+U_ab f = f∘h_ab. For a path p write U_p for the product along it. A Γ-invariant matrix M on the edges of X with
+finite reach acts on H^84 by π(M)_(e f̄) = Σ over edges f in the class f̄ of M(e, f) U_(e→f), where e is the chosen
+edge of its class and e → f any path between their first corners. π respects sums and products. If every U_ab
+is unitary it also respects adjoints, with (U_p)* = U of the reversed path.
 
-**Lemma 2 (the certificate survives).** The identity R R* − λ₀ = Σ P holds in the group ring, where the adjoint of
-a group element is its inverse. In a representation where the generators preserve the norm up to κ, the true
-adjoint differs from the inverse by O(κ) on words of bounded length, and the identity involves finitely many
-words of length at most five, with coefficients of total size 36 in each row (in lattice units, where λ₀ is
-0.005). So R R* ≥ λ₀ − Cκ there, and R has a right inverse of norm at most (λ₀ − Cκ)^(−1/2). With Lemma 1,
-κ = O(η).
+**Lemma 1 (the maps almost preserve the norm).** If h is within η of the identity in C^(s+1) then
+(1 − Cη)‖f‖² ≤ ‖f∘h‖² ≤ (1 + Cη)‖f‖² in H^s, with C depending on s only. So ‖U*U − 1‖ ≤ Cη, and
+‖U* − U⁻¹‖ ≤ Cη(1 + Cη). *Proof.* (f∘h)^(j) = (h′)^j f^(j)∘h + Σ over i < j of c_ij f^(i)∘h, where each c_ij
+is a polynomial in h″, …, h^(j) with no constant term, so |c_ij| ≤ Cη; and ∫|g∘h|² = ∫|g|²/h′∘h⁻¹ lies between
+(1 ± Cη)∫|g|². Sum over j ≤ s. U*U − 1 is self-adjoint and its quadratic form is ‖Uf‖² − ‖f‖². ∎
 
-**Lemma 3 (the equation has a solution).** The equations are quadratic: F(D) = F(0) + L D + Q(D, D), with
-F(0) = 2ε (h_ab(t) − t)(B_ab · ŵ) + ε² (h_ab(t) − t)², of size O(εη) in H^s; L is twice R in the representation
-of Lemma 1 plus a term of size O(εη); and Q is bounded because H^s is an algebra. A right inverse A of L and the
-contraction D ↦ −A(F(0) + Q(D, D)) give a solution with ‖D‖ ≤ C εη in H^s, hence D and its first derivative
-are O(εη) pointwise. The edges are then exactly unit, and seven triangles meet at every corner because the
-combinatorics are those of X.
+**Lemma 2 (the certificate survives).** Let κ bound ‖U_p* − U_p⁻¹‖ over paths p of at most five edges. Then
+R_π R_π* ≥ λ₀ − Cκ on H^84, where R_π is R in this representation, R_π* its adjoint in H, and C depends on the
+certificate only. *Proof.* Fix for each class c one corner v_c and its window W_c of 63 edges. Define
+A_c : H^84 → H^63 by (A_c ξ)_j = U_(v_c→j) ξ_(class of j), and A_c^♯ : H^63 → H^84 by
+(A_c^♯ ζ)_e = Σ over j in W_c of class e of (U_(v_c→j))⁻¹ ζ_j. Collecting the sum over corners by the class of
+the corner and the place of the edge in its window gives π(Σ P) = Σ_c A_c^♯ (P_c ⊗ 1) A_c. The true adjoint
+A_c* has (U_(v_c→j))* in place of the inverse, so ‖A_c^♯ − A_c*‖ ≤ 63κ, and
+π(Σ P) = Σ_c A_c* (P_c ⊗ 1) A_c + E₁ with the first sum positive and ‖E₁‖ ≤ C₁κ. In the same way
+π(R R*) = R_π R_π^♯ with ‖R_π^♯ − R_π*‖ ≤ C₂κ. The identity of the certificate, R R* = λ₀ + Σ P + r, is
+an identity between invariant matrices, so it holds under π: R_π R_π^♯ = λ₀ + π(Σ P) + π(r), and
+‖π(r)‖ ≤ (1 + Cη) × the row sum bound of r. Together R_π R_π* ≥ λ₀ − (C₁ + C₂‖R_π‖ + 1)κ − ‖r‖. ∎
 
-**Lemma 4 (nothing meets).** Let N be the three-dimensional space of all (point of the sheet, start angle),
-modulo the loops of the base that close up in R^4. Without D the map N → R^4 is one-to-one: the shadow decides
-the point of the base, because the shadow is embedded, and over one point of the base the height ε t rises with
-the angle. It is bi-Lipschitz with constants 1 along the base and ε along the angle. D changes it by a map that
-is O(εη) pointwise and O(εη) in Lipschitz norm, so for η small against these constants and against the gap
-0.408 the map stays one-to-one: two points with the same image have shadows within 2|D|, so they lie over one
-corner's star of the base, and there the two Lipschitz bounds contradict each other unless the points are the
-same. A sheet is one leaf of N. It is X itself, and not a quotient of it, exactly when no loop fixes its start
-angle; ρ is one-to-one, each of its countably many non-trivial elements fixes at most two directions, so all but
-countably many start angles are good.
+With Lemma 1, κ ≤ Cη. So for η small R_π has the right inverse R_π*(R_π R_π*)⁻¹, of norm at most
+(λ₀ − Cη)^(−1/2).
+
+**Lemma 3 (the equation has a solution).** Write τ_ab(t) = h_ab(t) − t, a smooth function of period π with
+all derivatives O(η). The equation for the edge a → b is
+
+  F(D)_ab = |B_ab + ε τ_ab ŵ + D_b∘h_ab − D_a|² − 1 = F(0)_ab + (L D)_ab + |D_b∘h_ab − D_a|²,
+
+with F(0)_ab = 2ε τ_ab (B_ab · ŵ) + ε² τ_ab², of norm at most C εη in H; L = 2R_π + (a term of norm at most
+C εη), so L has a right inverse A with ‖A‖ ≤ a := (λ₀ − Cη − Cεη)^(−1/2); and the last term at most β‖D‖², because
+H is an algebra and the U_ab are bounded. The map D ↦ −A(F(0) + Q(D)) sends the ball of radius r = 2a‖F(0)‖ to
+itself and contracts it as soon as 4a²β‖F(0)‖ < 1. Its fixed point has F(D) = 0 and ‖D‖ ≤ 2aCεη. Since
+s ≥ 2, D and D′ are continuous and at most C′εη pointwise. ∎
+
+Corner v of X, of class a and with angle t(v), is put at f(v) = B(v) + ε t(v) ŵ + D_a(t(v)). Every edge is then
+exactly 1, the triangles are flat and equilateral, and seven meet at every corner because the complex is X.
+
+**Lemma 4 (nothing meets).** Let Γ′ be the kernel of the map from Γ to the periods of B: the loops that close
+up in R^4. Let N = (X × R)/Γ′, with Γ′ acting on R through the lifted maps. A point of N is a point of the sheet
+with start angle θ, and Φ : N → R^4 sends it to its place. Over the star of a corner c of B, N is the product
+star × R, with coordinates the point p of the star and the angle s at c; there
+
+  Φ(p, s) = B(p) + ε g(p, s) ŵ + Ψ(p, s),  g = Σ λ_i(p) h_(c→i)(s),  Ψ = Σ λ_i(p) D_i(h_(c→i)(s)),
+
+λ_i the barycentric coordinates of p in its triangle. Suppose Φ(x) = Φ(y).
+
+*They lie over one star.* |Ψ| ≤ ‖D‖_∞, so the shadows of B(x) and B(y) are within 2‖D‖_∞. Triangles of the
+shadow with no common corner are at least 0.408 apart (exact), so for 2‖D‖_∞ < 0.408 the two base triangles
+share a corner c.
+
+*In one star they are the same point.* Write d for the distance from p to p′ in the star and Δ = s − s′. The
+shadow of the star is an embedded cone of seven triangles (exact), so the shadows of B(p) and B(p′) are at least
+c_B d apart for a constant c_B > 0 of the base. Ψ changes by at most C‖D‖_∞ d + ‖D′‖_∞(1 + Cη)|Δ|. Equal
+shadows give d ≤ 2‖D′‖_∞|Δ|/c_B once C‖D‖_∞ < c_B/2. Along ŵ, the height of B changes by at most d, g by at
+least (1 − Cη)|Δ| − Cη d, and Ψ as before; equal heights give
+ε(1 − Cη)|Δ| ≤ 2d + 2‖D′‖_∞|Δ| ≤ (4/c_B + 2)‖D′‖_∞|Δ|. If ‖D′‖_∞ < ε(1 − Cη)c_B/(4 + 2c_B) this forces
+Δ = 0, then d = 0. By Lemma 3, ‖D‖_∞ and ‖D′‖_∞ are at most C′εη, so all three conditions hold for η small. ∎
+
+*Leaves.* For a start angle θ the sheet is the image of X × {θ} in N. It is a copy of X exactly when no element
+of Γ′ other than the identity fixes θ and the angles it is carried to. ρ is one-to-one, a non-trivial element
+of PSL(2, R) fixes at most two directions, and Γ′ is countable, so all but countably many θ qualify. For such
+θ, Φ restricted to the leaf is a one-to-one map of X.
 
 **The regime, seen in numbers** (`lab/circle.py --eta 0.005`, lattice base, ε = 0.2; matrices within 0.019 of
 the identity). The solver reaches an error of 1.4·10⁻¹⁴ with 16 modes; |D| ≤ 0.0027 and |D′| ≤ 0.0041, which is

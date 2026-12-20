@@ -46,13 +46,13 @@ and six in-plane edge normals), and that 139 translates are all that can reach o
 
 **Statement.** On H^s of the circle (s ≥ 2), composition with a map h within η of the identity in C^(s+1) has
 ‖f∘h‖² = (1 + O(η))‖f‖². In a representation of the edge groupoid by such maps, R R* ≥ λ₀ − Cη, where R* is the
-true adjoint. **To judge:** the step from "identity in the group ring, adjoint = inverse" to "inequality with
+true adjoint. Proofs: `NOTE-four.md`, Lemmas 1 and 2. **To judge:** the step from "identity in the group ring, adjoint = inverse" to "inequality with
 the Hilbert adjoint", and that C is finite (words of length at most five, row sums 36 in lattice units).
 
 ## C4. Lemma 3: the solution
 
 **Statement.** For εη small the equations |edge| = 1 have a solution D with ‖D‖ in H^s of order εη.
-**To judge:** the contraction (the equations are quadratic; H^s is an algebra; composition is bounded).
+Proof: Lemma 3. **To judge:** the contraction (the equations are quadratic; H^s is an algebra; composition is bounded).
 **To reproduce:** `circle.py plain --eta 0.005 --even --base sheets/base_d4.npz --K 16 --layers 8 --pairs`:
 matrices 0.019 from the identity, error 1.4·10⁻¹⁴ at 16 modes, |D| ≤ 0.0027, |D′| ≤ 0.0041, 8 layers unit to
 6·10⁻¹⁵ with no polishing, no crossing, closest approach 8.5·10⁻⁸.
@@ -60,7 +60,7 @@ matrices 0.019 from the identity, error 1.4·10⁻¹⁴ at 16 modes, |D| ≤ 0.0
 ## C5. Lemma 4: nothing meets
 
 **Statement.** With D and D′ of order εη and η small, the map from N (all sheets at once) to R^4 is one-to-one;
-a leaf whose start angle no loop fixes is a one-to-one copy of X with unit triangles. **To judge:** the
+a leaf whose start angle no loop fixes is a one-to-one copy of X with unit triangles. Proof: Lemma 4. **To judge:** the
 bi-Lipschitz claim without D, the reduction to one corner's star, and the last step. Also the wording: the sheet
 is one-to-one but not proper (every triangle is a limit of others). Is "no two triangles meet" the property the
 open question asks for, or does the literature mean a proper (closed) surface?
