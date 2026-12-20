@@ -353,7 +353,16 @@ The solution settles to four figures in every derivative through the third by fr
 at most 0.061 across and 0.165 along w, with derivative at most 0.098 along w against ε = 0.2, so the height
 still rises everywhere; copies of a triangle move apart at 0.090 (0.076 before the correction). A 9-layer sheet
 built from it is within 2.2·10⁻⁹ of unit, the finishing steps move corners by 2.4·10⁻⁹, and it has no crossing
-(40,432 triangles, closest approach 2.2·10⁻⁶). The solution is `lab/sheets/circle_base4_128.npz`.
+(40,432 triangles, closest approach 2.2·10⁻⁶). The 8-layer one passes `verify4.py`: 15,435 triangles, unit to
+10⁻¹⁵, 0 of 6,303,311 pairs meeting, closest approach 3.947·10⁻⁶. The solution is
+`lab/sheets/circle_base4_128.npz`.
+
+Other choices behave the same way. The other lattice surface: flat rank 69 again, four starts of four give a
+stress-free embedded base, and over the best of them (smallest singular value 0.075; matrices within 0.31 of the
+identity) the error is 2.7·10⁻⁵, 7.1·10⁻⁷, 7.7·10⁻⁹ at frequencies 8, 16, 32, the solution settled to four
+figures. A steeper base (edges rising up to 0.59) with matrices within 1.03 of the identity: 3.3·10⁻³, 2.8·10⁻⁴,
+4.4·10⁻⁵, slower because the circle maps are far from rotations, and the 7-layer sheets have no crossing in
+either case.
 
 And the linearised equation, smallest singular value (equations up to mode K, unknowns to 2K):
 
