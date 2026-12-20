@@ -78,7 +78,7 @@ function clearance() {
   body += `<text x="${(L + W - R) / 2}" y="${H - 8}" text-anchor="middle">layers</text><text x="14" y="${T - 6}">closest approach of two parts that share no corner, in edge lengths</text></g>`;
   const line = (pts, col, dash) => `<path d="M${pts.map(([n, c]) => f1(X(n)) + " " + f1(Y(c))).join("L")}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
   const dots = (pts, col) => pts.map(([n, c]) => `<circle cx="${f1(X(n))}" cy="${f1(Y(c))}" r="4.5" fill="${col}" stroke="#ffffff" stroke-width="2"/>`).join("");
-  const ceil = (d) => Array.from({ length: n1 - n0 + 1 }, (_, i) => [n0 + i, ceiling(d, n0 + i)]);
+  const ceil = (d) => Array.from({ length: n1 - n0 + 1 }, (_, i) => [n0 + i, ceiling(d, n0 + i - 1)]);   // for triangles: the corner bound one layer in
   body += line(ceil(4), SOFT, "5 4") + line(ceil(3), SOFT, "2 4");
   for (const [pts, col] of [[SERIES.r3, S1], [SERIES.r4, S2], [SERIES.page, S3]]) body += line(pts, col) + dots(pts, col);
   let lx = L + 14; const ly = Y(1e-4);

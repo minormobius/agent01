@@ -66,6 +66,7 @@ export const V = { baseTable: baseTable() };
 for (const [k, [v]] of Object.entries(M)) V[k] = v;
 for (let n = 1; n <= 13; n++) { V["T" + n] = commas(triangles(n)); V["B" + n] = commas(corners(n)); }
 for (const d of [3, 4, 5]) for (const c of [0.5, 0.35, 0.1, 0.01]) V[`last${d}_${String(c).replace("0.", "")}`] = String(lastLayer(d, c));
+V.last4_35t = String(lastLayer(4, 0.35) + 1);   // for the gap between triangles: one layer later (section 3)
 V.rate3 = (PHI ** (-2 / 3)).toFixed(2); V.rate4 = (PHI ** (-2 / 4)).toFixed(2); V.dirRate = (Math.floor(100 * (2 * Math.log2(PHI) - 1)) / 100).toFixed(2);
 V.dirFcc = String(directionsFail(12)); V.dirD4 = String(directionsFail(24)); V.dir120 = String(directionsFail(120));
 V.gamma = Math.sqrt(1 / 6).toFixed(4); V.level = Math.SQRT1_2.toFixed(3);
