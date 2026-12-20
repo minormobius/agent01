@@ -74,7 +74,7 @@ core, are running out of oitrogen, and the stirred core switches off. At G = 10^
 shrank from 0.14 to 0.002 of the mass, while the centre grew 72% denser and 16% cooler and the
 light rose 30%, and the run stops at 2.7 Gyr. No star past that point re-solves: a looser tolerance gains
 one model, and relaxation, which follows the star further, does so with the shells burning half the power the structure
-assumes. The mass ladder at G = 10^−17^ meets the same frontier: four of its s = 1.5152 stars stop where a stirred
+assumes. The mass ladder at G = 10^−17^ meets the same frontier: five of its s = 1.5152 stars stop where a stirred
 core switches off, the heavier ones a second time late in life (with 0.02–0.07 of their central hydrogen left). One more analogues, at s = 1.55 and G = 10^−14^, stop near the end, with 0.07–0.07 of their
 central hydrogen left and long after halving: one where the centre's density jumps and the shells' burning
 parts from the power the structure assumes, by more than the bar the energy books are held to, the other on the

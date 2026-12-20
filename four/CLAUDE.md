@@ -1294,6 +1294,16 @@ for games, and this is a modelling programme with publications to come. The game
   updated. The two formerly held stars sit on their ladders' trends (s 1.55: log slope 4.1–4.4 across 1.6–4.0 M_Ch;
   s 1.5152: 4.5–4.6). Still to do when evolve4-33l lands: refresh with s 1.5152 2.0's end; when he3fs completes,
   bracket4 from he3f / he3fs, then freeze and Astra.
+  **Leg l (evolve4-33l, run 50522612552, collected 2026-12-20 00:20Z): the Ledoux column is complete.** G 10⁻¹⁷ s 1.5152
+  2.0 M_Ch stops "no solution past Xc 0.0595" at 1.391 Gyr (f02 0.0677): a lower bound; 64 of 64 ended. ages4 / ash4
+  refreshed from `regen/HE` with its finished file (the analogue range unmoved; "five" s 1.5152 ladder stops, was four),
+  metals4 unchanged, starcut aged rebuilt. **The decomposition, whole lives** (he3fL against he3f, to Xc 10⁻³): s 1.7 2.0
+  −0.2%; s 1.65 1.25 +2.7% (younger by 9–18% at every Xc to 0.01, then a slower last stretch: the mixing knife-edge);
+  s 1.6 1.25 −0.1% to Xc 0.04, not run further. Schwarzschild (he3fs) leg e: 58 of 64 ended; new stops G 10⁻¹⁴ s 1.5152 at
+  the switch-off (Xc 0.371) and G 10⁻¹⁷ s 1.5152 1.6 M_Ch at Xc 0.397 (books 1224% in its last models). Of the 6 still
+  burning, 4 have Ledoux twins that stop (G 10⁻¹⁴ s 1.55, G 10⁻¹⁷ s 1.5152 0.78 / 1.0 / 1.25), so they can't be compared
+  and are left as lower bounds (`skip=`); **evolve4-33m** runs the other two (G 10⁻¹¹ s 1.55, G 10⁻¹⁷ s 1.55 0.95), then
+  bracket4 from he3f / he3fs. (requeue.mjs's `skip=` matches s and m only, not G.)
   **The restructure, storyboarded first (PI, 2026-12-20: "Full restructure … a planning pass with a storyboarding exercise
   for the article. I want economy, and to keep the important things … infinity supplemental, but main article should be
   coherent").** `papers/p2/STORYBOARD.md` (agents' copy) and `storyboard.html` (the PI's view; built by hand from a scratch

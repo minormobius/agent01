@@ -119,7 +119,7 @@ Each line says how it stands: **computed** (the book's own calculation, checked 
   in 9.7–153 Gyr. The slowest are at $s$ = 1.5152: 37, 108, 153 Gyr from $G$ = 10⁻¹⁴ to 10⁻²⁰.
 - **Where the stirred core switches off** (computed; section 4). At $G$ = 10^−11^, 10^−14^ and 10^−17^, $s$ = 1.5152, the centre holds
   hydrogen 0.04–0.38, pxygen 0.00–0.59 and oitrogen 0.00–0.05 by mass when the stirred core switches off, and no star past
-  that point re-solves; four stars of the $s$ = 1.5152 mass ladder stop the same way. Their ages are lower bounds.
+  that point re-solves; five stars of the $s$ = 1.5152 mass ladder stop the same way. Their ages are lower bounds.
 - **The energy of contraction** (computed; section 4). In every final run. It moves our Sun by at most 0.099% and a
   2 M☉ star to the end of its hydrogen by at most 0.14%. With it, a new quadrature for the pinned gravity and the
   stirred core burnt as one zone, the four-dimensional lives come out 1%–11% shorter than the earlier
