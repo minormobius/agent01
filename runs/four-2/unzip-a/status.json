@@ -1,0 +1,33 @@
+{
+ "group": "unzip-a",
+ "status": [
+  {
+   "cmd": "python seven/lab/unzip4.py plain 6 --eps 0.3 --cap 0.35 --minutes 310 --out unzip4/plain6-c35",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 991
+  },
+  {
+   "cmd": "python seven/lab/unzip4.py plain 7 --eps 0.3 --cap 0.35 --minutes 310 --out unzip4/plain7-c35",
+   "code": null,
+   "signal": "SIGTERM",
+   "cut": true,
+   "seconds": 19800
+  },
+  {
+   "cmd": "python seven/lab/unzip4.py plain 8 --eps 0.3 --cap 0.35 --minutes 310 --out unzip4/plain8-c35",
+   "code": null,
+   "signal": "SIGTERM",
+   "cut": true,
+   "seconds": 19800
+  },
+  {
+   "cmd": "python seven/lab/unzip4.py plain 9 --eps 0.3 --cap 0.35 --minutes 310 --out unzip4/plain9-c35",
+   "code": null,
+   "signal": "SIGTERM",
+   "cut": true,
+   "seconds": 19800
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+$ python seven/lab/unzip4.py icosa 7 --eps 0.3 --cap 0.35 --minutes 310 --out unzip4/icosa7-c35
+icosa, 7 layers, fanned by 0.3 along the disc: 4264 corners on 500 points of the surface (up to 41 copies at one), crossings 0, smallest gap 9.236e-04, edge lengths 0.486 to 1.514
+
+[cut at the deadline, 330 min]

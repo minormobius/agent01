@@ -1,0 +1,33 @@
+{
+ "group": "four-c",
+ "status": [
+  {
+   "cmd": "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 9 --minutes 310 --dmax 0.05 --out four/c-open",
+   "code": null,
+   "signal": "SIGTERM",
+   "cut": true,
+   "seconds": 19800
+  },
+  {
+   "cmd": "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 9 --minutes 310 --dmax 0.05 --seed 1 --out four/c-open-s1",
+   "code": null,
+   "signal": "SIGTERM",
+   "cut": true,
+   "seconds": 19800
+  },
+  {
+   "cmd": "python seven/lab/four.py lift seven/lab/sheets/grown_7.json --minutes 310 --out four/lift7",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 10177
+  },
+  {
+   "cmd": "python seven/lab/four.py lift seven/lab/sheets/grown_7.json --minutes 310 --amp 0.04 --seed 1 --out four/lift7-s1",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 10
+  }
+ ]
+}

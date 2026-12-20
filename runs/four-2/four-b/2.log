@@ -1,0 +1,23 @@
+$ python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.15 --out four/b-cap15
+lifted: fourth coordinate random within 0.82; gap 0.8195 -> 0.7749
+  widen 0 gap 0.7983 contacts 909 (0s)
+  widen 5 gap 0.8232 contacts 894 (1s)
+WIDE: 3 layers in R^4, 85 corners, 112 triangles, edge error 2.2e-16, crossings 0, smallest gap 0.8232, extent in each direction 4.56 5.39 5.40 1.47 (1s)
+budded layer 4 at size 0.3: 232 corners, gap 1.261e-01
+  move     2 grown 0.00200 gap 1.277e-01 step 2.0e-03 contacts 140 room 3.38 (1s)
+  move     4 grown 0.00500 gap 1.302e-01 step 3.0e-03 contacts 143 room 5.71 (2s)
+  move     6 grown 0.00950 gap 1.326e-01 step 4.5e-03 contacts 148 room 8.00 (2s)
+  move     8 grown 0.01625 gap 1.394e-01 step 6.8e-03 contacts 168 room 8.00 (3s)
+  move    10 grown 0.02638 gap 1.418e-01 step 1.0e-02 contacts 183 room 8.00 (3s)
+  move    13 grown 0.04156 gap 1.564e-01 step 1.5e-02 contacts 185 room 8.00 (4s)
+  move    14 grown 0.06434 gap 1.658e-01 step 2.3e-02 contacts 190 room 8.00 (4s)
+  move    15 grown 0.09852 gap 1.655e-01 step 3.4e-02 contacts 197 room 8.00 (4s)
+  move    16 grown 0.14157 gap 1.832e-01 step 4.3e-02 contacts 101 room 8.00 (4s)
+  move    17 grown 0.18463 gap 2.072e-01 step 4.3e-02 contacts 96 room 8.00 (4s)
+  move    18 grown 0.22769 gap 2.318e-01 step 4.3e-02 contacts 19 room 8.00 (5s)
+  move    19 grown 0.27075 gap 2.418e-01 step 4.3e-02 contacts 7 room 8.00 (5s)
+  move    20 grown 0.31380 gap 2.639e-01 step 4.3e-02 contacts 2 room 8.00 (5s)
+  move    21 grown 0.35686 gap 2.767e-01 step 4.3e-02 contacts 2 room 8.00 (5s)
+  move    22 grown 0.39992 gap 2.767e-01 step 4.3e-02 contacts 1 room 8.00 (5s)
+  move    23 grown 0.44298 gap 3.000e-01 step 4.3e-02 contacts 1 room 8.00 (5s)
+gave up at 0.44298 grown: gap 3.000e-01, step 5.3e-06

@@ -1,0 +1,4 @@
+$ python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 9 --minutes 310 --dmax 0.05 --out four/c-open
+resuming at 0.74852 grown after 46 moves
+
+[cut at the deadline, 330 min]

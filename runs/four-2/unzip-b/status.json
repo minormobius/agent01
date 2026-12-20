@@ -1,0 +1,33 @@
+{
+ "group": "unzip-b",
+ "status": [
+  {
+   "cmd": "python seven/lab/unzip4.py icosa 7 --eps 0.3 --cap 0.35 --minutes 310 --out unzip4/icosa7-c35",
+   "code": null,
+   "signal": "SIGTERM",
+   "cut": true,
+   "seconds": 19800
+  },
+  {
+   "cmd": "python seven/lab/unzip4.py mixed 7 --eps 0.3 --cap 0.35 --minutes 310 --out unzip4/mixed7-c35",
+   "code": null,
+   "signal": "SIGTERM",
+   "cut": true,
+   "seconds": 19800
+  },
+  {
+   "cmd": "python seven/lab/unzip4.py icosa 8 --eps 0.3 --cap 0.35 --minutes 310 --out unzip4/icosa8-c35",
+   "code": null,
+   "signal": "SIGTERM",
+   "cut": true,
+   "seconds": 19800
+  },
+  {
+   "cmd": "python seven/lab/unzip4.py mixed 8 --eps 0.3 --cap 0.35 --minutes 310 --out unzip4/mixed8-c35",
+   "code": null,
+   "signal": "SIGTERM",
+   "cut": true,
+   "seconds": 19800
+  }
+ ]
+}

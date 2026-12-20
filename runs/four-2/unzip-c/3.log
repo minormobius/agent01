@@ -1,0 +1,4 @@
+$ python seven/lab/unzip4.py plain 9 --eps 0.3 --cap 0.1 --minutes 310 --out unzip4/plain9-c10
+plain, 9 layers, fanned by 0.3 along the disc: 29261 corners on 1642 points of the surface (up to 75 copies at one), crossings 0, smallest gap 3.439e-04, edge lengths 0.510 to 1.490
+
+[cut at the deadline, 330 min]
