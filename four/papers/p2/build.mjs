@@ -101,7 +101,7 @@ export function numbers() {
   // window C: the lifetimes (data/lifetimes.json from fusion/tools/lifetimes4.mjs) and the energy law (fusion/eps4.json)
   Object.assign(t, lifeNumbers(t, SN, nameOf));
   // stars that age: our Sun by atom/tools/evolve.mjs against standard solar models (data/evolvecheck.json, fusion/tools/suncheck.mjs)
-  Object.assign(t, ageNumbers(), opacityNumbers(), ages4Numbers(), bracketNumbers(), agesDiamonds(), galaxyNumbers(), ash4Numbers(), yields4Numbers(), egravNumbers(), statusNumbers(), methodNumbers(), auditNumbers(), eps4Numbers());
+  Object.assign(t, ageNumbers(), opacityNumbers(), ages4Numbers(), bracketNumbers(), agesDiamonds(), galaxyNumbers(), ash4Numbers(), yields4Numbers(), egravNumbers(), statusNumbers(), methodNumbers(), auditNumbers(), eps4Numbers(), hottestNumbers());
   for (const k of Object.keys(t)) if (typeof t[k] === "string") t[k] = t[k].replace(/(\d)-(\d)/g, "$1–$2").replace(/^-/, "−");
   // the provenance ledger, checked against the data (the supplement's S1); after the dash pass, which would turn its
   // nuclide names (5-11), dates and run names into ranges
@@ -298,6 +298,24 @@ function he3Numbers(gap) {
 }
 /* the energy law's audit points (A9; fusion/tools/eps4check.mjs → data/eps4check.json): each point must be eps4.json's cell,
    match Astra's BDF to 1%, and the table must match a direct burn at every G 1e-17 Sun analogue's centre to 1% */
+// A10: the hottest a standing core gets (data/hottest4.json from fusion/tools/hottest4.mjs merge), against the ash's
+// ignition (atom/js/nucleidata.js heavy: barrier-only at our oxygen + oxygen's pace, carried)
+function hottestNumbers() {
+  const H = J("hottest4.json"), run = (d, A) => { const r = H.runs.find((x) => x.d === d && x.A === A); if (!r) throw new Error(`hottest4.json: no run d ${d} A ${A}`); return r; };
+  const cold = (r) => { const lt0 = Math.min(...r.grid.map((g) => g.lt)); return Math.max(...r.grid.filter((g) => g.lt === lt0).map((g) => g.m)); };
+  const at = (r, m) => { const h = r.hottest.find((x) => x.m === m); if (!h) throw new Error(`hottest4.json d ${r.d} A ${r.A}: no hottest state at m ${m}`); return h.TmaxGK; };
+  const A4 = [12, 16, 20, 24].map((A) => run(4, A)), r20 = run(4, 20), r3 = run(3, 14), mc = cold(r20), MS = [1, 1.2, 1.4, 1.5, 1.52];
+  const ign = (Z) => { const r = NUCLEI.heavy.rows.find((x) => x.Z === Z); if (!r) throw new Error(`nucleidata heavy: no row Z ${Z}`); return r.T / 1e9; };
+  const top = Math.max(...A4.flatMap((r) => r.hottest.filter((h) => h.m <= mc).map((h) => h.TmaxGK)));
+  // the claim the ending rests on: no ash from element 8 up lights in a standing core
+  for (const r of A4) if (r.Z >= 8 && Math.max(...r.hottest.map((h) => h.TmaxGK)) >= ign(r.Z)) throw new Error(`A10: a standing core of element ${r.Z} reaches its ignition`);
+  const cell = (r, m) => { const h = r.hottest.find((x) => x.m === m); return h ? f(h.TmaxGK, 2) : "—"; };
+  const table = ["| core mass (estimate's units) | over the cold limit | A 12 | A 16 | A 20 | A 24 |", "|---|---|---|---|---|---|",
+    ...MS.map((m) => `| ${m} | ${f(m / mc, 3)} | ${A4.map((r) => cell(r, m)).join(" | ")} |`)].join("\n");
+  return { hTable: table, hCold: f(mc, 2), hCold3: f(cold(r3), 2), hTop: f(top, 2), h16Margin: pct(ign(8) / at(run(4, 16), 1.52) - 1), h16Top: f(at(run(4, 16), 1.52), 2),
+    h3m1: f(at(r3, 1), 2), h3m11: f(at(r3, 1.1), 2), hIgn8: f(ign(8), 2), hIgn9: f(ign(9), 2), hIgn12: f(ign(12), 2) };
+}
+
 function eps4Numbers() {
   const C = J("eps4check.json"), E = JSON.parse(readFileSync(path.join(here, "../../fusion/eps4.json"), "utf8")), YR9 = 3.15576e16;
   const cellOf = (s, T, rho) => { const i = E.T.findIndex((x) => Math.abs(x / T - 1) < 1e-5), j = E.rho.findIndex((x) => Math.abs(x / rho - 1) < 1e-5); if (i < 0 || j < 0) throw new Error(`eps4check: (${T}, ${rho}) is not an eps4.json cell`); return E.models.ladder[String(s)].grid[i][j]; };

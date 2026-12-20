@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="195d3257f61a3d0a7a89f8e136f9faa07e256d542f3c41bae1c4fb045ea728d7" />
+<meta name="source-sha256" content="d6f0049c080d0e05d672fb5a33b6db0e07b647ea5ef802a56f92febfb79e0d4f" />
 <title>Paper 4 · Audit sheet: what to reproduce, and what would count as agreement</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../../p1/paper.css" />
@@ -30,12 +30,13 @@ how much the paper leans on them. <strong>A1 is what every later number
 sits on</strong>: each star, explosion and galaxy in the paper is
 computed at the strength it finds. <strong>A3 is the paper’s
 headline</strong>: where four-dimensional explosions put the heavy
-elements. A1, A2, A3, A7, A8 and A9 are cheap (seconds to minutes). A8,
-added 2026-12-13, decides one nucleus: whether four-dimensional helium-3
-lives, which sorts a third of section 2’s map. A4 and A5 take a few
-hours of a model you may already have. A6 cannot be redone without
-rebuilding the four-dimensional star; it says what to run of ours and
-what would overturn the paper.</p>
+elements. A1, A2, A3, A7, A8 and A9 are cheap (seconds to minutes). A10,
+added 2026-12-20, is what the stars’ ending now rests on (an hour or
+two). A8, added 2026-12-13, decides one nucleus: whether
+four-dimensional helium-3 lives, which sorts a third of section 2’s map.
+A4 and A5 take a few hours of a model you may already have. A6 cannot be
+redone without rebuilding the four-dimensional star; it says what to run
+of ours and what would overturn the paper.</p>
 <p>This page is generated (<code>node four/papers/p2/build.mjs</code>
 from <code>text/audit.md</code>): its numbers are read from the same
 data files and code as the paper’s, and the inputs each problem states
@@ -1718,6 +1719,162 @@ so the stars of sections 3–5 would be chosen on a wrong law.</p>
 found wrong and fixed, the table rebuilt, and the corrected law agreeing
 with Astra’s BDF at every point.</strong> The capture’s density scaling
 is carried as stated.</p>
+<h2 id="a10">A10. The hottest a standing four-dimensional core gets</h2>
+<p><em>Added 2026-12-20. The restructured paper’s ending rests on it:
+the ash the aged stars hold lights only if the core holding it gets hot
+enough before it can no longer hold itself up. It replaces A3’s premise
+(ignition at the limit), which the 2026-12-03 audit withdrew
+(F01).</em></p>
+<p><strong>Problem.</strong> A core of one ash nucleus (charge
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>,
+mass number
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>e</mi></msub><mo>=</mo><mi>Z</mi><mi>/</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">Y_e = Z/A</annotation></semantics></math>),
+isentropic, in hydrostatic equilibrium under four-dimensional gravity
+pinned at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">1/r</annotation></semantics></math>:
+a thin shell’s potential is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mn>4</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mo>min</mo><mi>/</mi><mo>max</mo><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mo>max</mo></mrow><annotation encoding="application/x-tex">k_4(\min/\max)/\max</annotation></semantics></math>,
+paper 1’s shell kernel (<code>four/atom/js/kernel.js</code>), so there
+is no shell theorem. The gas: ideal non-degenerate ions; electrons and
+positrons in Fermi–Dirac equilibrium with pair creation, relativistic,
+with four-dimensional phase space (states
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∝</mo><msup><mi>p</mi><mn>3</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">\propto p^3\,dp</annotation></semantics></math>,
+two spins); radiation with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mn>0.94557</mn><mspace width="0.167em"></mspace><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>5</mn></msup><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>ℏ</mi><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">u = 0.94557\,(kT)^5/(\hbar c)^4</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mi>u</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">P = u/4</annotation></semantics></math>.
+A core of fixed mass contracting heats, and once its electrons go
+degenerate it cools: along
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+= const its central temperature has a maximum, the hottest state. Find
+(i) the cold limit, the most massive
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T \to 0</annotation></semantics></math>
+structure, and (ii) the hottest central temperature for cores of a given
+fraction of it, for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+= 12, 16, 20 and 24
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mi>A</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">Z = A/2</annotation></semantics></math>).
+Express masses as fractions of your cold limit: then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+drops out. Ours uses burning.js’s estimate as its unit (the
+index-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">d/2</annotation></semantics></math>
+gas <a class="wk" href="https://en.wikipedia.org/wiki/Polytrope" title="Wikipedia: Polytrope">polytrope</a>’s Chandrasekhar mass, <code>chandraMass</code>), in which
+the cold sequence for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+= 20 levels off at 1.52 (ours,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+= 3,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+= 14: 1.51); the second column converts.</p>
+<p><strong>Our numbers</strong> (hottest central temperature, GK;
+Hachisu’s self-consistent field on 160 shells, the adiabat followed down
+nine decades in density; a dash where the grid holds no turnover):</p>
+<div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>core mass (estimate’s units)</th>
+<th>over the cold limit</th>
+<th>A 12</th>
+<th>A 16</th>
+<th>A 20</th>
+<th>A 24</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>0.656</td>
+<td>—</td>
+<td>—</td>
+<td>0.71</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>1.2</td>
+<td>0.787</td>
+<td>—</td>
+<td>—</td>
+<td>1.03</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>1.4</td>
+<td>0.919</td>
+<td>1.41</td>
+<td>1.49</td>
+<td>1.55</td>
+<td>1.60</td>
+</tr>
+<tr class="even">
+<td>1.5</td>
+<td>0.984</td>
+<td>1.81</td>
+<td>1.96</td>
+<td>2.06</td>
+<td>2.13</td>
+</tr>
+<tr class="odd">
+<td>1.52</td>
+<td>0.997</td>
+<td>1.94</td>
+<td>2.11</td>
+<td>2.24</td>
+<td>2.33</td>
+</tr>
+</tbody>
+</table></div>
+<p>The hottest, the heaviest ash just under the limit, is 2.33 GK.
+Against each ash’s own ignition (the book’s rule: the ash fusing with
+itself, barrier-only, at our oxygen + oxygen pace, carried;
+<code>NUCLEI.heavy</code>): element 8 lights at 2.62 GK, 9 at 3.65, 12
+at 7.45, so from element 8 up nothing lights in a standing core. The
+closest call is element 8 just under the limit, 2.11 against 2.62 GK.
+Element 6, whose ignition is lower, does light, by 1.4 in our unit. (A
+hot core can stand a little past the cold limit, held partly by its
+heat; the grid’s turnovers there are not quoted.) <strong>Our own world
+as the check</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+= 3, Newton,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+= 14): a core of 1.0 and 1.1 in the same unit peaks at 0.85 and 1.02 GK,
+which puts carbon ignition near 1.05, where stellar models put the
+lightest core that lights carbon.</p>
+<p><strong>Agreement:</strong> the cold limit within 1% of ours in our
+unit, and the hottest temperatures within 5% at the same fraction of
+it.</p>
+<p><strong>It would overturn the paper’s ending</strong> if a standing
+core of element 8 or heavier passed its ignition below the cold limit.
+The ash of every star near our strength (elements 8–14) could then light
+in a core that still stands, and the ending would not be the open
+collapse question the paper says it is. A hottest state 24% higher for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+= 16 would be enough.</p>
+<p><strong>Declared, not tested:</strong> the core is isentropic (a real
+one has a temperature profile shaped by its own cooling, and neutrino
+cooling, absent here, would lower the peak); one ash nucleus at a time;
+the ignition rule, which carries our oxygen’s pace and so our neutrino
+balance.</p>
+<p><strong>Run:</strong>
+<code>node four/fusion/tools/hottest4.mjs 4 Z=10 A=20 out=g20.json</code>
+(about 4 s a grid point; <code>lr=</code> and <code>lt=</code> set the
+grid in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>10</mn></msub><msub><mi>ρ</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">\log_{10}\rho_c</annotation></semantics></math>,
+kg/m⁴, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>10</mn></msub><msub><mi>T</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">\log_{10}T_c</annotation></semantics></math>),
+<code>node four/fusion/tools/hottest4.mjs tracks g20.json</code> for the
+hottest states, and <code>merge</code> writes
+<code>four/papers/p2/data/hottest4.json</code>.</p>
+<p><strong>Audit status:</strong> not yet audited.</p>
 <h2 id="what-this-sheet-does-not-test">What this sheet does not
 test</h2>
 <p>Each is declared in the paper and carried as a band or a stated
@@ -1760,6 +1917,9 @@ node four/fusion/tools/he3gap4.mjs run 4 1.5152 1 out=r-4-1.5152-1.json      # s
 node four/fusion/tools/he3gap4.mjs merge r-*.json v-*.json out=he3gap4.json
 # A9 (a few minutes)
 node four/fusion/tools/eps4check.mjs
+# A10 (an hour or two for a full grid; the default grid is lr=21,27,0.1 lt=8,10.5,0.05)
+node four/fusion/tools/hottest4.mjs 4 Z=10 A=20 out=g20.json
+node four/fusion/tools/hottest4.mjs tracks g20.json
 # then every number on this page and in the paper, re-read from what those wrote
 node four/papers/p2/build.mjs</code></pre>
 <p>A check that no longer holds stops the last step.</p>

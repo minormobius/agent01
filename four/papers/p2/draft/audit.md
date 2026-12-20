@@ -8,7 +8,7 @@ For an independent auditor with their own code and their own machine. Each item 
 numbers we got, and the tolerance within which we would call it reproduced. Items are ordered by how much the paper
 leans on them. **A1 is what every later number sits on**: each star, explosion and galaxy in the paper is computed at the
 strength it finds. **A3 is the paper's headline**: where four-dimensional explosions put the heavy elements. A1, A2, A3,
-A7, A8 and A9 are cheap (seconds to minutes). A8, added 2026-12-13, decides one nucleus: whether four-dimensional helium-3
+A7, A8 and A9 are cheap (seconds to minutes). A10, added 2026-12-20, is what the stars' ending now rests on (an hour or two). A8, added 2026-12-13, decides one nucleus: whether four-dimensional helium-3
 lives, which sorts a third of section 2's map. A4 and A5 take a few hours of a model you may already have. A6 cannot be redone
 without rebuilding the four-dimensional star; it says what to run of ours and what would overturn the paper.
 
@@ -527,6 +527,60 @@ is chosen on $t_{1/2}$, so the stars of sections 3–5 would be chosen on a wron
 **Audit status: audited 2026-12-14 (Astra, A9); the integrator found wrong and fixed, the table rebuilt, and the
 corrected law agreeing with Astra's BDF at every point.** The capture's density scaling is carried as stated.
 
+## A10. The hottest a standing four-dimensional core gets {#a10}
+
+*Added 2026-12-20. The restructured paper's ending rests on it: the ash the aged stars hold lights only if the core
+holding it gets hot enough before it can no longer hold itself up. It replaces A3's premise (ignition at the limit),
+which the 2026-12-03 audit withdrew (F01).*
+
+**Problem.** A core of one ash nucleus (charge $Z$, mass number $A$, so $Y_e = Z/A$), isentropic, in hydrostatic
+equilibrium under four-dimensional gravity pinned at $1/r$: a thin shell's potential is $k_4(\min/\max)/\max$, paper 1's
+shell kernel (`four/atom/js/kernel.js`), so there is no shell theorem. The gas: ideal non-degenerate ions; electrons and
+positrons in Fermi–Dirac equilibrium with pair creation, relativistic, with four-dimensional phase space (states
+$\propto p^3\,dp$, two spins); radiation with $u = 0.94557\,(kT)^5/(\hbar c)^4$ and $P = u/4$. A core of fixed mass
+contracting heats, and once its electrons go degenerate it cools: along $M$ = const its central temperature has a
+maximum, the hottest state. Find (i) the cold limit, the most massive $T \to 0$ structure, and (ii) the hottest central
+temperature for cores of a given fraction of it, for $A$ = 12, 16, 20 and 24 ($Z = A/2$). Express masses as fractions of
+your cold limit: then $G$ drops out. Ours uses burning.js's estimate as its unit (the index-$d/2$ gas polytrope's
+Chandrasekhar mass, `chandraMass`), in which the cold sequence for $A$ = 20 levels off at 1.52 (ours, $d$ = 3, $A$ =
+14: 1.51); the second column converts.
+
+**Our numbers** (hottest central temperature, GK; Hachisu's self-consistent field on 160 shells, the adiabat followed
+down nine decades in density; a dash where the grid holds no turnover):
+
+| core mass (estimate's units) | over the cold limit | A 12 | A 16 | A 20 | A 24 |
+|---|---|---|---|---|---|
+| 1 | 0.656 | — | — | 0.71 | — |
+| 1.2 | 0.787 | — | — | 1.03 | — |
+| 1.4 | 0.919 | 1.41 | 1.49 | 1.55 | 1.60 |
+| 1.5 | 0.984 | 1.81 | 1.96 | 2.06 | 2.13 |
+| 1.52 | 0.997 | 1.94 | 2.11 | 2.24 | 2.33 |
+
+The hottest, the heaviest ash just under the limit, is 2.33 GK. Against each ash's own ignition (the book's rule: the ash fusing with itself, barrier-only, at
+our oxygen + oxygen pace, carried; `NUCLEI.heavy`): element 8 lights at 2.62 GK, 9 at 3.65, 12 at 7.45,
+so from element 8 up nothing lights in a standing core. The closest call is element 8 just under the limit, 2.11
+against 2.62 GK. Element 6, whose ignition is lower, does light, by 1.4 in our unit. (A hot core can stand a little past the cold limit, held partly by its heat; the grid's turnovers there are not quoted.) **Our own world as the check**
+($d$ = 3, Newton, $A$ = 14): a core of 1.0 and 1.1 in the same unit peaks at 0.85 and 1.02 GK, which puts carbon
+ignition near 1.05, where stellar models put the lightest core that lights carbon.
+
+**Agreement:** the cold limit within 1% of ours in our unit, and the hottest temperatures within 5% at the same
+fraction of it.
+
+**It would overturn the paper's ending** if a standing core of element 8 or heavier passed its ignition below the cold
+limit. The ash of every star near our strength (elements 8–14) could then light in a core that still stands, and the
+ending would not be the open collapse question the paper says it is. A hottest state 24% higher for $A$ = 16 would be
+enough.
+
+**Declared, not tested:** the core is isentropic (a real one has a temperature profile shaped by its own cooling, and
+neutrino cooling, absent here, would lower the peak); one ash nucleus at a time; the ignition rule, which carries our
+oxygen's pace and so our neutrino balance.
+
+**Run:** `node four/fusion/tools/hottest4.mjs 4 Z=10 A=20 out=g20.json` (about 4 s a grid point; `lr=` and `lt=` set the
+grid in $\log_{10}\rho_c$, kg/m⁴, and $\log_{10}T_c$), `node four/fusion/tools/hottest4.mjs tracks g20.json` for the hottest
+states, and `merge` writes `four/papers/p2/data/hottest4.json`.
+
+**Audit status:** not yet audited.
+
 ## What this sheet does not test
 
 Each is declared in the paper and carried as a band or a stated choice, not computed: how far a star's core grows after
@@ -564,6 +618,9 @@ node four/fusion/tools/he3gap4.mjs run 4 1.5152 1 out=r-4-1.5152-1.json      # s
 node four/fusion/tools/he3gap4.mjs merge r-*.json v-*.json out=he3gap4.json
 # A9 (a few minutes)
 node four/fusion/tools/eps4check.mjs
+# A10 (an hour or two for a full grid; the default grid is lr=21,27,0.1 lt=8,10.5,0.05)
+node four/fusion/tools/hottest4.mjs 4 Z=10 A=20 out=g20.json
+node four/fusion/tools/hottest4.mjs tracks g20.json
 # then every number on this page and in the paper, re-read from what those wrote
 node four/papers/p2/build.mjs
 ```

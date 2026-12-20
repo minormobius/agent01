@@ -1294,6 +1294,15 @@ for games, and this is a modelling programme with publications to come. The game
   updated. The two formerly held stars sit on their ladders' trends (s 1.55: log slope 4.1–4.4 across 1.6–4.0 M_Ch;
   s 1.5152: 4.5–4.6). Still to do when evolve4-33l lands: refresh with s 1.5152 2.0's end; when he3fs completes,
   bracket4 from he3f / he3fs, then freeze and Astra.
+  **The restructure, storyboarded first (PI, 2026-12-20: "Full restructure … a planning pass with a storyboarding exercise
+  for the article. I want economy, and to keep the important things … infinity supplemental, but main article should be
+  coherent").** `papers/p2/STORYBOARD.md` (agents' copy) and `storyboard.html` (the PI's view; built by hand from a scratch
+  script): 12 panels, one claim and one piece of evidence each, ~5,700 words, figures 1 (plane), 2 (new: the burning path),
+  3 (2a + today's 3), 4 (new: hottest states against ignition, and which stars reach the cold limit), table 1 (our Sun);
+  supplement S2 zero-age, S3 our Sun, S4 aged in full, S5 the ending model, S6 the abundance chain frozen under the withdrawn
+  ignition. Nothing in `text/` moves until the PI signs off on the four decisions at its foot. **Audit A10** (the hottest a
+  standing 4D core gets; `build.mjs hottestNumbers()` from `hottest4.json`, gated: no ash from element 8 up reaches its
+  ignition) is on the audit sheet and on the four-d board for Astra (card c-0529ffcffbde3).
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,
