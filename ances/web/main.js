@@ -1,0 +1,302 @@
+import * as T from 'three';
+import wasm from './tide.wasm';
+import {buildBody} from './flesh.js';
+import {V,krill,town,feelers,glow,swimClock,gift,R} from './world.js';
+const $=id=>document.getElementById(id);
+import {ledger} from './ledger.js';
+ledger();
+const tide=new WebAssembly.Instance(new WebAssembly.Module(Uint8Array.from(atob(wasm),c=>c.charCodeAt(0)))).exports;
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(73,innerWidth/innerHeight,.021,64);
+const renderer=new T.WebGLRenderer({canvas:$('window'),antialias:false,alpha:false,powerPreference:'high-performance'});
+renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.13;
+renderer.setSize(innerWidth,innerHeight,false);
+scene.background=new T.Color(0x240811);scene.fog=new T.FogExp2(0x390715,.067);
+scene.add(cam);
+const u=buildBody(scene,tide.clearance);
+const {neighbors,solids,playerLight,guideLight}=town(scene,tide.clearance);
+import {ocean} from './sea.js';
+const sea=ocean(scene);
+const arms=feelers(cam);
+const boat=krill(scene,V(-.83,-.18,4.85),1);
+const pos=V(0,.05,7.85),vel=V();
+cam.position.copy(pos);playerLight.position.copy(pos);guideLight.position.copy(boat.position);
+const food=[[-1,-.7,-8],[-3,-.55,-16.3],[4,1,-17],[-7,.5,-25],[7,1.7,-24],[-11,-3,-28],[10,-.1,-32],[-1,2,-34],[3,.4,-37],[7,3,-44],[-4,-1,-47],[.35,.5,-54]].map(x=>gift(scene,V(...x)));
+import {location as place,route} from './navigation.js';
+import {listen,ring,sound} from './audio.js';
+const PI=Math.PI,{sin,cos,exp}=Math,clamp=(x,l,h)=>Math.max(l,Math.min(h,x)),mix=(a,b,f)=>a+(b-a)*f;
+const motes=new Float32Array(2304*3);
+for(let i=0;i<motes.length;i++)motes[i]=32*R()-16;
+const plankton=new T.BufferGeometry(),attr=new T.BufferAttribute(motes,3);
+plankton.setAttribute('position',attr);
+const dust=new T.Points(plankton,new T.ShaderMaterial({
+ transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+ vertexShader:`varying float f;varying float seed;
+ void main(){
+ vec4 p=modelViewMatrix*vec4(position,1.);
+ seed=fract(72.147*float(gl_VertexID));
+ f=(1.-smoothstep(6.,14.,length(p.xyz)))*smoothstep(.08,1.,-p.z);
+ gl_Position=projectionMatrix*p;gl_PointSize=clamp((8.+13.*seed)/-p.z,1.,22.);
+ }`,fragmentShader:`varying float f;varying float seed;
+ void main(){vec2 p=gl_PointCoord*2.-1.;float a=max(0.,1.-dot(p,p));gl_FragColor=vec4(mix(vec3(.4,.96,.95),vec3(1.,.56,.23),seed),a*a*.65*f);}`
+}));dust.frustumCulled=false;scene.add(dust);
+const keys=new Set(),stick={x:0,y:0};
+let sim=0,menuTime=0,mode='title',audio=true,yaw=0,pitch=0,bank=72,harvest=0,paid=false,braced=false,until=-1,flare=0,hit=0,previous=performance.now(),kickReady=0,guideDist=0;
+let debt=0,answer=0,endTime=0;
+let lastArea='',flag=new Set(),drag=null,joy=null,story='',follow=false;
+let quality=1,cheap=0;
+const aim=V(),heading=V(0,0,-1),back=V(),dir=V(),grad=V(),current=V();
+function reset(){
+ debt=0;pos.set(0,.05,7.85);heading.set(0,0,-1);vel.set(0,0,0);sim=0;yaw=0;pitch=0;bank=72;harvest=0;paid=false;until=-1;hit=0;flare=0;kickReady=0;lastArea='';flag.clear();follow=false;
+ food.forEach(m=>m.visible=true);boat.position.set(-.83,-.18,4.85);
+}
+function tip(s,n=4){story=s;until=sim+n;$('words').textContent=s}
+function once(k,s,n){if(!flag.has(k)){tip(s,n);flag.add(k)}}
+function clearInput(){keys.clear();joy=null;drag=null;stick.x=stick.y=0;$('thumb').style.transform=''}
+function begin(){
+ if(mode==='end'||mode==='title'){
+  reset();tip('Pip knows the cuts. Twenty-four lights will feed her brood for a tide.',6);
+ }
+ mode='play';$('menu').hidden=true;$('hud').hidden=false;$('pause').hidden=false;
+ $('start').blur();clearInput();listen(audio);previous=performance.now();
+}
+function panel(state,tag,name,body,action){
+ mode=state;clearInput();$('hud').hidden=true;$('menu').hidden=false;$('pause').hidden=true;
+ $('label').textContent=tag;$('title').textContent=name;$('story').textContent=body;$('start').innerHTML=action+' <span>→</span>';
+ $('controls').hidden=state==='end';listen(false);$('start').focus({preventScroll:true})
+}
+function pause(){
+ if(mode==='pause')return begin();
+ if(mode!=='play')return;
+ panel('pause','A breath between tides',place(pos),'Gold droplets feed your light. A tail kick costs eight. When the water draws back, a contraction is coming. Brace to let it pass. '+(paid?'Tap F to face Pip. You still have to swim.':'Pip sells passage advice back in Ancestown. Follow the blue water at the last fork.'),'Resume')
+}
+function borrow(){
+ if(mode!=='play'||debt||pos.z< -4)return;
+ const advance=Math.min(28,Math.floor(100-bank+.9999));
+ if(advance<1)return;
+ debt=advance+8;bank=Math.min(100,bank+advance);ring(2);
+ tip('They measure me for a roof. If I leave, I owe '+debt+' light. My sister stands surety.',5);
+}
+function end(signal){
+ if(signal&&bank<36+debt)return;
+ endTime=0;answer=signal;
+ const due=debt?bank<debt?' My sister will have to work off the last '+Math.ceil(debt-bank)+' lights.':' I have bought back my shell. My sister is free.':'';
+ bank=Math.max(0,bank-debt);
+ if(signal)bank-=36;
+ panel('end',Math.round(sim)+' seconds   /   '+harvest+' droplets   /   '+Math.floor(bank)+' light left',signal?'The first star':'The open sea',(signal?
+ 'I spend thirty-six lights on a single long flash down the cut. For a while, nothing. Then a pinprick answers. Then another. The old ones will have to invent a word for the sky.':
+ 'The water goes on in every direction. For the first time in my life, I cannot feel a heartbeat. I keep my lamp covered until I can no longer see the whale.')+due,'Swim again')
+}
+function hire(){
+ if(mode!=='play')return;
+ if(pos.z< -56.8){end(true);return}
+ if(pos.z< -4||paid)return;
+ if(bank<24){tip('Pip needs 24 light. Take a gold droplet and come back.');return}
+ bank-=24;paid=true;ring(2);tip('“Keep me between your feelers. When the flesh draws in, brace.”',4);
+}
+function kick(){
+ if(mode!=='play'||sim<kickReady)return;
+ if(pos.z< -56.8){end(false);return}
+ if(bank<8){tip('Too dim to kick. Swim slowly while your light returns.',1.8);return}
+ vel.addScaledVector(heading,10.7);kickReady=sim+.65;flare=1;bank=tide.light(bank,0,8,0);ring(1)
+}
+function toggleAudio(){
+ audio=!audio;listen(mode==='play'&&audio);$('muted').style.display=audio?'none':'block';$('audio').setAttribute('aria-pressed',String(audio));
+}
+$('pledge').onclick=borrow;$('audio').onclick=toggleAudio;$('start').onclick=begin;$('pause').onclick=pause;$('prompt').onclick=hire;
+addEventListener('keydown',e=>{
+ if($('book').open)return;
+ if(e.code==='KeyM'&&!e.repeat)toggleAudio();
+ if((e.code==='KeyP'||e.code==='Escape')&&!e.repeat)pause();
+ if(mode!=='play'){if(e.code==='Enter'&&e.target===document.body)begin();return}
+ if(e.code.startsWith('Arrow')||e.code==='Space')e.preventDefault();
+ keys.add(e.code);
+ if(e.repeat)return;
+ if(e.code==='KeyB')borrow();if(e.code==='Space')kick();if(e.code==='KeyE')hire();
+ if(e.code==='KeyF'&&paid)follow=!follow;
+ if(e.code.startsWith('Arrow'))follow=false;
+});
+addEventListener('keyup',e=>keys.delete(e.code));
+addEventListener('blur',()=>{if(mode==='play')pause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')pause()});
+const canvas=$('window');
+canvas.onpointerdown=e=>{if(mode==='play'){canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,id:e.pointerId};follow=false}};
+canvas.onpointermove=e=>{
+ if(!drag||e.pointerId!==drag.id)return;
+ yaw+=(e.clientX-drag.x)*2.45/innerHeight;pitch=clamp(pitch-(e.clientY-drag.y)*2.16/innerHeight,-1.41,1.41);drag.x=e.clientX;drag.y=e.clientY;
+};
+canvas.onlostpointercapture=()=>drag=null;
+function pad(e){
+ if(joy!==e.pointerId)return;
+ const b=$('pad').getBoundingClientRect(),x=e.clientX-b.left-b.width*.5,y=e.clientY-b.top-b.height*.5;
+ const m=Math.max(32,Math.hypot(x,y));stick.x=x/m;stick.y=y/m;
+ $('thumb').style.transform='translate('+(stick.x*30)+'px,'+(stick.y*30)+'px)';
+}
+$('pad').onpointerdown=e=>{joy=e.pointerId;$('pad').setPointerCapture(joy);pad(e)};
+$('pad').onpointermove=pad;$('pad').onlostpointercapture=()=>{joy=null;stick.x=stick.y=0;$('thumb').style.transform=''};
+for(let [id,k] of [['brake','ShiftLeft'],['up','KeyR'],['down','KeyQ']]){
+ let b=$(id);b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys.add(k)};
+ b.onlostpointercapture=()=>keys.delete(k);
+}
+$('kick').onpointerdown=kick;
+$('pilotBtn').onclick=()=>{follow=!follow};
+const f=(x,y,z)=>tide.clearance(x,y,z);
+function walls(){
+ const clearance=.49+.64*tide.pressure(sim,pos.z)*clamp((pos.z+57)/5,0,1);
+ for(let j=0;j<4;j++){
+  const {x,y,z}=pos,h=.04,d=f(x,y,z);
+  if(d>=clearance)break;
+  grad.set(f(x+h,y,z)-f(x-h,y,z),f(x,y+h,z)-f(x,y-h,z),f(x,y,z+h)-f(x,y,z-h)).normalize();
+  if(grad.lengthSq()<.05){pos.copy(back);vel.multiplyScalar(0);break}
+  const s=vel.dot(grad);
+  pos.addScaledVector(grad,Math.min(.39,(clearance-d)*.76));
+  if(s<0){vel.addScaledVector(grad,-s*1.08);hit=Math.max(hit,Math.min(.65,-s*.08))}
+ }
+ if(f(pos.x,pos.y,pos.z)<.15){pos.copy(back);vel.multiplyScalar(.12)}
+ if(pos.z>-8){
+  for(let [p,r] of solids){
+   const d=pos.distanceTo(p);
+   if(d<r+.19){
+    grad.copy(pos).sub(p).normalize();pos.addScaledVector(grad,r+.19-d);
+    vel.addScaledVector(grad,-Math.min(0,vel.dot(grad)));
+   }
+  }
+ }
+}
+function step(dt){
+ sim+=dt;
+ const k=x=>Number(keys.has(x));
+ if(follow&&paid){
+  const p=route(pos).p.sub(pos).normalize(),goal=Math.atan2(p.x,-p.z),turn=goal-yaw;
+  yaw+=Math.atan2(sin(turn),cos(turn))*Math.min(1,dt*5);
+  pitch=mix(pitch,Math.asin(p.y),Math.min(1,dt*5));
+ }
+ yaw+=1.48*(k('ArrowRight')-k('ArrowLeft'))*dt;pitch=clamp(pitch+1.27*(k('ArrowUp')-k('ArrowDown'))*dt,-1.43,1.43);
+ heading.set(sin(yaw)*cos(pitch),sin(pitch),-cos(yaw)*cos(pitch));
+ const move=k('KeyW')-k('KeyS')-stick.y,side=k('KeyD')-k('KeyA')+stick.x;
+ aim.copy(heading).multiplyScalar(move);aim.x+=side*cos(yaw);aim.z+=side*sin(yaw);
+ aim.y+=k('KeyR')-k('KeyQ');aim.clampLength(0,1);
+ braced=k('ShiftLeft')||k('ShiftRight');
+ for(let i=0;i<3;i++){
+  const c=tide.flow(sim,pos.x,pos.y,pos.z,i);
+  current.setComponent(i,pos.z< -56.8?0:c);vel.setComponent(i,tide.velocity(vel.getComponent(i),current.getComponent(i),aim.getComponent(i),braced,dt));
+ }
+ back.copy(pos);pos.addScaledVector(vel,dt);walls();
+ bank=tide.light(bank,0,0,dt);hit*=exp(-dt*4);flare*=exp(-dt*3.);
+ for(let m of food){
+  if(m.visible&&pos.distanceTo(m.position)<1.47&&bank<99.9){
+    m.visible=false;let old=bank;bank=tide.light(bank,27,0,0);harvest++;ring(0);
+    tip('Whale fat.  +'+Math.round(bank-old)+' light',1.75);
+  }
+ }
+ if(paid){
+   const q=route(pos);guideDist=q.remain;
+   boat.position.copy(q.p);boat.position.y+=.17*sin(sim*2.1);
+   dir.copy(boat.position).sub(pos).normalize();
+   boat.quaternion.setFromUnitVectors(V(1,0,0),dir);
+   boat.rotateY(.37*sin(sim*4.4));boat.rotateZ(.07*sin(sim*1.7));
+ }
+ if(pos.z< -56.8&&bank<36+debt)once('under','I need '+(36+debt)+' light to signal home. I can still go alone.',3);
+ if(pos.z< -57.32){pos.z=-57.32;vel.z=Math.max(0,vel.z)}
+ if(pos.z< -56.8&&move>=0&&!side){
+   pos.x*=1.-dt*2;pos.y+=(1.-pos.y)*dt*2;
+ }
+}
+function text(){
+ const p=place(pos),risk=tide.pressure(sim,pos.z),phase=tide.phase(sim,pos.z),safe=pos.z> -4;
+ if(p!==lastArea){
+  $('place').textContent=p;lastArea=p;
+  const line={
+  'The windward teeth':'Every tooth here has a name. We tie the newest ones on the outside.',
+  'The cleft':'Two cuts. Both taste of iron. The gold beads are fat. I can eat those.',
+  'The suture':'I used to think the whale was all there was.',
+  'The gullet mine':'My father worked this face until the flesh grew back over him.',
+  'The second throat':'Cold water, somewhere on the left.',
+  'Widow’s pocket':'The miners left a meal for whoever finds this dead end.',
+  'The false dawn':'No way through. I have to turn around.',
+  'The blind sac':'The salt is weaker here. Back to the fork.',
+  'The pilgrim cut':'Thirty-six lights would carry a signal all the way home.',
+  'The salt vent':'I can see something on the other side. It has no walls.'};
+  if(line[p])once(p,line[p],3.7);
+ }
+ const vent=pos.z< -56.8;
+ $('task').textContent=vent?'Signal home or swim out alone.':safe?'Find the salt vent beyond the teeth.':paid?'Follow Pip · '+Math.ceil(guideDist)+' body lengths to sea':'Find seawater. Eat gold droplets for light.';
+ const advance=Math.min(28,Math.floor(100-bank+.9999));
+ $('pledge').hidden=!safe||debt>0||advance<1;
+ $('pledge').textContent='B · Pledge shell +'+advance+' · owe '+(advance+8);
+ $('debt').textContent=debt?' / '+debt+' due':'';
+ const prompt=$('prompt');prompt.hidden=!(safe&&!paid||vent);
+ prompt.textContent=vent?(bank>=36+debt?'E · Signal home · '+(36+debt)+' light':'Need '+(36+debt)+' light · Find more fat'):'E · Hire Pip for 24 light';
+ $('balance').textContent=String(Math.floor(bank));
+ $('fuel').style.width=bank+'%';$('current').style.width=Math.min(100,5+Math.abs(current.z)*11.3)+'%';
+ $('stress').textContent=vent?'Still water':safe?'In the lee':braced?'Braced':risk>.4?'Contraction':phase>7.35&&phase<10.6?'Drawback · brace':'Drift';
+ $('hint').textContent=vent?'Space · Leave alone':paid?(follow?'F · Free look   W · Swim   Shift · Brace':'F · Face Pip   Shift · Brace   Space · Kick'):'Space · Kick   Shift · Brace   P · Pause';
+ $('kick').textContent=vent?'Leave':'Kick';
+ $('pilotBtn').hidden=!paid||vent;$('pilotBtn').textContent=follow?'Free look':'Face Pip';
+ $('words').style.opacity=sim<until?'1':'0';
+ $('way').hidden=!paid||vent;
+ if(paid){
+  const q=boat.position.clone().project(cam),off=q.z>1||Math.abs(q.x)>.9||Math.abs(q.y)>.8;
+  const x=q.z>1?-Math.sign(q.x)*.8:clamp(q.x,-.8,.8),y=q.z>1?0:clamp(q.y,-.64,.74);
+  $('way').style.left=(50+50*x)+'%';$('way').style.top=(50-50*y-7)+'%';
+  $('chev').textContent=off?(Math.abs(x)>.7?(x>0?'→':'←'):y>0?'↑':'↓'):'◇';
+  $('pilot').textContent='Pip';
+ }
+ $('shade').style.setProperty('--risk',Math.min(1,hit+tide.exposure(pos.z)*risk*.6));
+}
+function visual(t,dt){
+ if(!paid){boat.position.set(-.92+.31*sin(t*.77),-.18+.19*sin(t*1.22),4.86+.18*cos(t*.63));boat.rotation.set(0,.24*sin(t*.68),.13*sin(t*1.42))}
+ swimClock(t);sea.uniforms.time.value=t;sea.uniforms.family.value=0;
+ const play=mode==='play',sw=tide.pressure(t,pos.z),speed=vel.length();
+ cam.position.copy(pos);cam.position.y+=.047*sin(t*1.84)+.016*sin(t*5.13);
+ cam.rotation.set(pitch+.009*sin(.92*t),-yaw+(play?0:.087*sin(.22*t)),.014*sin(.64*t)+.016*current.x-.019*vel.x,'YXZ');
+ arms.rotation.z=.035*sin(3.44*t)+vel.x*.012+.07*sw*sin(t*9.0);arms.rotation.x=.029*sin(5.1*t)+.045*flare-.09*sw;arms.visible=play;
+ arms.scale.x=Math.min(1,cam.aspect/.93)*(.97+.055*sin(t*1.81)-.19*sw);
+ u.clock.value=t;u.lantern.value=.17+.94*bank/100+flare;
+ playerLight.position.copy(pos);playerLight.intensity=1.9*u.lantern.value;
+ guideLight.position.copy(boat.position);u.guide.value.copy(boat.position);boat.visible=pos.z> -56.5;
+ for(let {p,m,id} of neighbors){
+  const a=t*.45+id*3.,s=sin(a);
+  m.position.copy(p).add(V(.89*s,.33*sin(t*1.34+id),.61*cos(a)));
+  m.rotation.set(.1*sin(a),a,.13*cos(2.1*t+id));
+  m.visible=pos.z> -12&&m.position.distanceToSquared(pos)>.58;
+ }
+ for(let i=0;i<food.length;i++){food[i].rotation.y=t*1.1+i;food[i].rotation.z=sin(t*.87+i)}
+ for(let i=0;i<motes.length;i+=3){
+  motes[i]+=dt*(current.x+.15*sin(t+2.63*i));
+  motes[i+1]+=dt*(current.y+.12*cos(t*1.2+i));
+  motes[i+2]+=dt*(current.z+.13+.07*sin(i));
+  if(Math.abs(motes[i]-pos.x)>16)motes[i]-=Math.sign(motes[i]-pos.x)*32;
+  if(Math.abs(motes[i+1]-pos.y)>16)motes[i+1]-=Math.sign(motes[i+1]-pos.y)*32;
+  if(Math.abs(motes[i+2]-pos.z)>16)motes[i+2]-=Math.sign(motes[i+2]-pos.z)*32;
+ }
+ attr.needsUpdate=true;dust.position.set(0,0,0);
+ cam.updateMatrixWorld();
+ if(play){text();sound(t,sw,tide.exposure(pos.z),speed)}
+ renderer.render(scene,cam)
+}
+function resize(){
+ const w=innerWidth,h=innerHeight;cam.aspect=w/h;cam.fov=cam.aspect<.9?85:73;
+ cam.updateProjectionMatrix();
+ const s=Math.min(devicePixelRatio,Math.sqrt((matchMedia("(any-pointer: coarse)").matches?940000:2250000)/(w*h)))*quality;
+ renderer.setSize(Math.round(w*s),Math.round(h*s),false);if(mode==="pause")renderer.render(scene,cam);
+}
+addEventListener('resize',resize);resize();
+function frame(ms){
+ const dt=clamp((ms-previous)*.001,0,.13);previous=ms;
+ if($('book').open){requestAnimationFrame(frame);return}
+ if(mode==='play'||mode==='title'){
+  if(dt>.05){cheap++;if(cheap>8&&quality>.51){cheap=0;quality=Math.max(.50,quality*.82);resize()}}else cheap=Math.max(0,cheap-1);
+ }
+ if(mode==='play'){
+  const count=Math.ceil(dt*90);
+  for(let j=0;j<count;j++)step(dt/count);
+  visual(sim,dt);
+ }else if(mode==='title'){menuTime+=dt;visual(menuTime,dt)}
+ else if(mode==='end'){
+  endTime+=dt;sea.uniforms.time.value=sim+endTime;sea.uniforms.family.value=answer?endTime:0;sea.draw(renderer)
+ }
+ requestAnimationFrame(frame)
+}
+visual(0,0);
+$('load').hidden=true;
+requestAnimationFrame(frame);

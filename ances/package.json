@@ -1,0 +1,16 @@
+{
+  "name": "ancestown",
+  "version": "1.0.0",
+  "description": "A first-person swim through a city of krill inside a whale.",
+  "scripts": {
+    "build": "node build.cjs",
+    "wasm": "sh wasm.sh",
+    "test": "node check.cjs"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "esbuild": "^0.25.2",
+    "three": "^0.173.0"
+  },
+  "private": true
+}

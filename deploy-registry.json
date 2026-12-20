@@ -1992,6 +1992,20 @@
       "status": "NEW (2026-11-12): a plain route from the start (no custom-domain slot). Its physics copies ana's habitat.js byte for byte (the selftest checks)."
     },
     {
+      "surface": "ances",
+      "dir": "ances",
+      "endpoint": "ances.mino.mobi",
+      "type": "frontend",
+      "branch": "claude/ancestown",
+      "uses": [],
+      "provides": null,
+      "note": "Ancestown. Swim out of a whale as a luminous krill. A city made of ancestors, a shell mortgage and a maze of living flesh (full description: ances/CLAUDE.md)",
+      "paths": [
+        "ances/**",
+        ".github/workflows/deploy-ances.yml"
+      ]
+    },
+    {
       "surface": "kata",
       "dir": "kata",
       "endpoint": "kata.mino.mobi",
