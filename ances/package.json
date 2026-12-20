@@ -3,10 +3,12 @@
   "version": "1.0.0",
   "description": "A first-person swim through a city of krill inside a whale.",
   "scripts": {
-    "build": "node rattle/wasm.cjs && node build.cjs",
+    "build": "node rattle/wasm.cjs && node rattle/wasm.cjs --song && node build.cjs",
     "wasm": "sh wasm.sh",
-    "test": "node rattle/wasm.cjs --check && node check.cjs && node --test voyage.test.mjs",
-    "rattle": "bash rattle/build.sh"
+    "test": "node rattle/wasm.cjs --check && node rattle/wasm.cjs --check --song && node check.cjs && node --test voyage.test.mjs music.test.mjs",
+    "rattle": "bash rattle/build.sh",
+    "soundtrack": "node music/render.mjs",
+    "rattle:song": "bash rattle/build.sh --song"
   },
   "type": "module",
   "dependencies": {

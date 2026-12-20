@@ -96,7 +96,8 @@ h1,h2{font-size:51px;margin:10px 0}.story{font-size:15px;margin-bottom:14px}.pil
 .intro{max-width:100%}.screen{padding:14px 16px;align-items:flex-start}.story{font-size:15px;margin-bottom:10px}#controls{margin-top:10px}
 }
 @media(max-width:365px){.screen{padding-inline:14px}#read{font-size:13px;margin-left:7px}.pill{font-size:10px;padding-inline:10px}#prompt{bottom:32%}#words{bottom:41%}}
-#mapBtn{display:flex;gap:6px;align-items:center;padding:0 12px;border-radius:36px;letter-spacing:.08em;text-transform:uppercase;color:var(--sea);background:#081919bd}
+#menu[hidden]~nav #musicBtn{display:none}
+#musicBtn,#mapBtn{display:flex;gap:6px;align-items:center;padding:0 12px;border-radius:36px;letter-spacing:.08em;text-transform:uppercase;color:var(--sea);background:#081919bd}
 #saveBtn{display:block;color:#f4d2b1;font:12px ui-monospace,monospace;letter-spacing:.07em;margin-top:14px;padding:7px 0}
 #saveBtn:hover{color:var(--sea)}
 #atlas{--rule:#edb2803d;width:min(790px,96vw);max-width:none;height:auto;max-height:94svh;background:radial-gradient(ellipse at 24% 20%,#321723,#180d14 65%);border:1px solid #c780618a;color:#fff0d9;box-shadow:0 35px 140px #000;padding:0;touch-action:pan-y}
@@ -325,7 +326,7 @@ This drawing is a schematic. <a target="_blank" rel="noopener" href="https://doi
 </section>
 </div>
 </dialog>
-<nav><button id="mapBtn" title="Bowel map (G)"><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg>Map</button><button id="audio" aria-label="Toggle sound" title="Sound (M)"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/><path id="muted" d="M4 3l17 18" hidden/></svg></button>
+<nav><button id="musicBtn" title="Listening room"><svg viewBox="0 0 24 24"><path d="M9 17V5L20 2v13M9 9l11-3"/><ellipse cx="5.5" cy="18" rx="3.5" ry="3"/><ellipse cx="16.5" cy="15.5" rx="3.5" ry="3"/></svg>Music</button><button id="mapBtn" title="Bowel map (G)"><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg>Map</button><button id="audio" aria-label="Toggle sound" title="Sound (M)"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/><path id="muted" d="M4 3l17 18" hidden/></svg></button>
 <button id="pause" aria-label="Pause" title="Pause (P)" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button></nav>
 <div id="load"><div class="tag">Growing the lower sea</div></div>
 <template id="fallback">
@@ -333,7 +334,7 @@ This drawing is a schematic. <a target="_blank" rel="noopener" href="https://doi
 <h1>Ancestown</h1>
 <p>To swim, open this page in a browser with WebGL 2, WebAssembly and hardware acceleration. You can watch the crossing here.</p>
 <video muted playsinline loop controls preload="metadata" src="./swim.mp4"></video>
-<a href="./swim.mp4">Watch the 14-second film</a>
+<a href="./swim.mp4">Watch the 14-second film</a> · <a href="#song">Hear the score</a>
 </section>
 </template>
 <script>
@@ -347,5 +348,6 @@ function showFilm(){
 addEventListener('error',()=>{if(!document.getElementById('load').hidden)showFilm()});
 document.getElementById('window').addEventListener('webglcontextlost',showFilm);
 </script>
+<script type="text/plain" id="instruments">/*SCORE*/</script>
 <script>/*BUNDLE*/</script>
 </body></html>

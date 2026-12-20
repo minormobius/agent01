@@ -138,17 +138,19 @@ function parse(text){
  const tree=term();assert.equal(cursor,tokens.length);return tree;
 }
 
+const song=process.argv.includes('--song');
+const crate=song?'song':'heart';
 const digest=require('node:crypto').createHash('sha256');
-for(const file of ['crates','core/lib.rt','heart/main.rt'])digest.update(fs.readFileSync(path.join(__dirname,file)));
+for(const file of [song?'song-crates':'crates','core/lib.rt',crate+'/main.rt'])digest.update(fs.readFileSync(path.join(__dirname,file)));
 const source=digest.digest('hex');
-const snapshot=path.join(__dirname,'heart.mir.json');
-const output=path.join(__dirname,'../web/heart.wasm');
+const snapshot=path.join(__dirname,crate+'.mir.json');
+const output=path.join(__dirname,'../web/'+crate+'.wasm');
 
 function extract(work){
  const read=name=>fs.readFileSync(path.join(work,name),'utf8');
  for(const name of ['stubs','skipped'])assert.equal(read(name),'');
  const names={};
- for(const match of read('Crate_heart').matchAll(/record \{id = (\d+); name = ([^;]+); parent = (\d+); crate = (\d+);/gu)){
+ for(const match of read('Crate_'+crate).matchAll(/record \{id = (\d+); name = ([^;]+); parent = (\d+); crate = (\d+);/gu)){
   if(match[3]===match[4]&&match[2]!=='[]')names[match[1]]=String.fromCodePoint(...match[2].match(/\d+/g).map(Number));
  }
  const batches=fs.readdirSync(work).filter(s=>/^Mir\d+$/.test(s)).sort().map(read);
@@ -174,13 +176,14 @@ function lower({source:stamp,names,batches}){
  }
  return compile(functions);
 }
-if(process.argv[2]&&process.argv[2]!=='--check'){
- const mir=extract(process.argv[2]),binary=lower(mir);
+const work=process.argv.slice(2).find(arg=>!arg.startsWith('--'));
+if(work){
+ const mir=extract(work),binary=lower(mir);
  fs.writeFileSync(snapshot,JSON.stringify(mir,null,2)+'\n');
  fs.writeFileSync(output,binary);
 }else{
  const binary=lower(JSON.parse(fs.readFileSync(snapshot,'utf8')));
- if(process.argv[2]==='--check')assert.deepEqual(fs.readFileSync(output),binary);
+ if(process.argv.includes('--check'))assert.deepEqual(fs.readFileSync(output),binary);
  else fs.writeFileSync(output,binary);
 }
 console.log('Rattle MIR → WebAssembly:',fs.statSync(output).size,'bytes');

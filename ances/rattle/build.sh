@@ -18,21 +18,28 @@ export ANTT="$PWD/build/cargo/release/antt"
 out="$project/.rattle"
 mkdir -p "$out"
 export WORK
-WORK=$(mktemp -d "$out/heart.XXXXXXXX")
+
 (cd "$project" && node rattle/maze.cjs)
 (cd "$project/rattle/proof" && "$ANTT" check --no-cache src)
 # The bootstrap path checks the backend theorem. It does not verify source
 # contracts, so this explicit switch is mandatory in upstream stage0.sh.
-reference/stage0/stage0.sh --unproved "$project/rattle/crates" "$WORK/heart"
-for report in skipped stubs; do
-  test -f "$WORK/$report" && ! test -s "$WORK/$report" || {
-    echo "Check the compiler report at $WORK/$report" >&2
-    exit 1
-  }
-done
-"$WORK/heart"
-printf 'Native smoke checks passed. Output in %s\n' "$WORK"
+compile_module(){
+  local name=$1 crates=$2
+  shift 2
+  WORK=$(mktemp -d "$out/$name.XXXXXXXX")
+  reference/stage0/stage0.sh --unproved "$project/rattle/$crates" "$WORK/$name"
+  for report in skipped stubs; do
+    test -f "$WORK/$report" && ! test -s "$WORK/$report" || {
+      echo "Check the compiler report at $WORK/$report" >&2
+      exit 1
+    }
+  done
+  "$WORK/$name"
+  printf 'Native smoke checks passed. Output in %s\n' "$WORK"
+  node "$project/rattle/wasm.cjs" "$WORK" "$@"
+}
+if [[ ${1:-} != --song ]]; then compile_module heart crates; fi
+compile_module song song-crates --song
 cd "$project"
-node rattle/wasm.cjs "$WORK"
 npm test
 npm run build

@@ -1,3 +1,5 @@
+import './room.js';
+import {passage,singBack} from './orchestra.js';
 import * as T from 'three';
 import terrain from './tide.wasm';
 import heart from './heart.wasm';
@@ -115,13 +117,16 @@ function reset(){
 function tip(s,n=4){story=s;until=sim+n;$('words').textContent=s}
 function once(k,s,n){if(!flag.has(k)){tip(s,n);flag.add(k)}}
 function clearInput(){keys.clear();joy=null;drag=null;stick.x=stick.y=0;$('thumb').style.transform=''}
+function arrangement(){
+ return inTract(pos)?2:pos.z< -4?1:0;
+}
 function begin(){
  if(mode==='end'||mode==='title'){
   const pin=mode==='title'?target:-1;
   reset();target=pin;tip('The mines open into the great bowel. Four lost lamps still burn along the way.',5);
  }
  mode='play';$('menu').hidden=true;$('hud').hidden=false;$('pause').hidden=false;
- $('start').blur();clearInput();listen(audio);previous=performance.now();checkpoint();
+ $('start').blur();clearInput();passage(arrangement(),0);listen(audio);previous=performance.now();checkpoint();
 }
 function panel(state,tag,name,body,action){
  mode=state;clearInput();$('hud').hidden=true;$('menu').hidden=false;$('pause').hidden=true;
@@ -154,7 +159,7 @@ function promiseKept(signal){
 function callHome(){
  if(!canCall())return;
  if(bank<signalCost()){tip('I need '+signalCost()+' light. Find fat or recover more lamps.',3);return}
- bank-=signalCost();flag.add('sent');life.answer(sim);flare=2;ring(2);
+ bank-=signalCost();flag.add('sent');life.answer(sim);singBack();flare=2;ring(2);
  tip(found.size===4?'Four mothers answer. Then a fifth light, from the wrong bank.':'A pinprick in the mine mouth. Miri is waving. The whole river is full of stars.',6);
  readingUntil=sim+6;checkpoint();
 }
@@ -192,7 +197,7 @@ function toggleAudio(){
 }
 $('pledge').onclick=borrow;$('audio').onclick=toggleAudio;$('start').onclick=begin;$('pause').onclick=pause;$('prompt').onclick=hire;
 addEventListener('keydown',e=>{
- if($('book').open||$('atlas').open||$('farm').open||$('borough').open)return;
+ if($('song').open||$('book').open||$('atlas').open||$('farm').open||$('borough').open)return;
  if(e.code==='KeyC'&&!e.repeat){village.open(mode==='play'?nearby:null);return}
  if(e.code==='KeyT'&&!e.repeat){$('farmBtn').click();return}
  if(e.code==='KeyG'&&!e.repeat){$('mapBtn').click();return}
@@ -207,6 +212,7 @@ addEventListener('keydown',e=>{
  if(e.code.startsWith('Arrow'))follow=false;
 });
 addEventListener('keyup',e=>keys.delete(e.code));
+addEventListener('hashchange',()=>{if($('song').open&&mode==='play')pause()});
 addEventListener('blur',()=>{if(mode==='play'&&!$('atlas').open&&!$('farm').open&&!$('borough').open)pause()});
 addEventListener('pagehide',()=>{if((mode==='play'&&!$('atlas').open)||(mode==='pause'&&$('farm').open))checkpoint()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play'&&!$('atlas').open&&!$('farm').open&&!$('borough').open)pause()});
@@ -444,7 +450,7 @@ function visual(t,dt){
  }
  attr.needsUpdate=true;dust.position.set(0,0,0);
  cam.updateMatrixWorld();
- if(play){text();sound(t,sw,tide.exposure(pos.z),speed)}
+ if(play){text();sound(t,sw,tide.exposure(pos.z),speed,arrangement())}
  renderer.render(scene,cam)
 }
 function resize(){
@@ -457,7 +463,7 @@ addEventListener('resize',resize);resize();
 function frame(ms){
  const dt=clamp((ms-previous)*.001,0,.13);previous=ms;
  if($('farm').open){farm.frame(ms);requestAnimationFrame(frame);return}
- if($('book').open||$('atlas').open||$('borough').open){requestAnimationFrame(frame);return}
+ if($('song').open||$('book').open||$('atlas').open||$('borough').open){requestAnimationFrame(frame);return}
  if(mode==='play'||mode==='title'){
   if(dt>.05){cheap++;if(cheap>8&&quality>.51){cheap=0;quality=Math.max(.50,quality*.82);resize()}}else cheap=Math.max(0,cheap-1);
  }
@@ -484,7 +490,7 @@ const village=neighbourhood({
  state:()=>({mode,home:pos.z>=-4,bank,audio,paid,debt,farm:farm.data,found:found.size,called:called()}),
  begin,checkpoint,clearInput,hire,change:value=>{bank=value},refreshPause:()=>{visual(sim,0);savedPanel()}
 });
-visual(0,0);
+if(!$('song').open)visual(0,0);
 if(saves.local)restore(saves.local);
 farm.link();village.link();
 atlas({

@@ -2,6 +2,12 @@
 
 A short first-person story in the bowel of a whale. The playable build is `index.html`. It embeds the engine, shaders, simulator and scenery. Open it in a modern WebGL 2 and WebAssembly browser with hardware acceleration. Audio starts on entering the game. Swims save automatically on this device. You can also carry a swim between devices through your AT Protocol account. If graphics initialization fails on the live site, a 14-second capture of the game is available at `swim.mp4`.
 
+## The Other Bank
+
+Open **Music** from the title or pause menu, or go straight to the [listening room](https://ances.mino.mobi/#song). Press Play to hear the piano knock Miri’s invitation. Try the three arrangements, call the whale and export a stereo WAV. The levels follow you into the swim. M mutes the score and the water together.
+
+The score changes with your route and the pressure around you. Studio’s piano and guitar play a [Rattle score](rattle/song/main.rt), joined by a synthetic whale in the main current. [Music tools, stem exports and instrument credits](music/README.md).
+
 ## A first crossing
 
 Read *The shell ledger* on the title screen, then leave the nest. You start with 72 lights. Press E in town to hire Pip for 24, F to keep facing her, and W to swim. Release W and hold Shift when the crumbs reverse. Gold fat droplets refill up to 27 light. A direct crossing to the outlet takes about 40 seconds of continuous swimming with Pip. Both sides of the first fork eventually meet. Several mines go nowhere.
@@ -91,6 +97,7 @@ The browser bundles the [shared OAuth client](../packages/oauth-client/auth.js) 
 
 Run `npm ci`, `npm test` and `npm run build` with Node.js. This rebuilds the offline HTML and compiles the stored Rattle MIR to WebAssembly. For a fresh native compilation, see [the Rattle build](rattle/README.md). To regenerate static terrain, install the Rust target with `rustup target add wasm32-unknown-unknown` and run `npm run wasm`. Native tests run with `rustc --edition=2024 --test test.rs -o tide-test && ./tide-test`.
 
+- `rattle/song/main.rt` drives the score and whale voice. The worker loads `web/song.wasm`, Studio’s pfstream module and the Contreras response from the bundled page.
 - `rattle/heart/main.rt` drives the whale, the swimmer and light balance. Its WebAssembly module is `web/heart.wasm`.
 - `tide/src/lib.rs` contains the water field and the original equations for reference. The ABI in `abi.rs` exports only the field as `web/tide.wasm`.
 - `web/flesh.js` turns the water field into a continuous surface with surface nets. It synthesizes the capillary, color and bump texture and lights the folds in GLSL. Vessels dilate on a 2.7-second double heartbeat. A 14-second pressure wave moves the wall inward along smoothed normals. Collision uses an approximation of the squeeze on the rest surface.
