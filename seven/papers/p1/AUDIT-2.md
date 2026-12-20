@@ -70,7 +70,7 @@ point with no edge of either touching the other.
 closest approach 3.318·10⁻⁶. **To check** as in B5. The gap is small, so the test needs care with tolerances.
 
 It was made from a numerical solution of the equation in `NOTE-four.md` ("The proof-shaped object" and "First
-numbers"), stored in `sheets/circle_plain_64.npz`. **To judge:** whether the table of errors against the
+numbers"), stored in `sheets/circle_plain_64.npz` (a second, at twice the resolution, is `circle_plain_128.npz`). **To judge:** whether the table of errors against the
 number of modes supports "a solution exists", and what you would want to see before believing it.
 
 ## B6. Prior art

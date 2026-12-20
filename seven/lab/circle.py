@@ -102,7 +102,7 @@ def galerkin(Pb, K, s=1.0, C=None, its=25, log=print, sigma=0.0, least=False):
         y = At(sl.cho_solve(sl.cho_factor(G, overwrite_a=True, check_finite=False), rhs, check_finite=False)); del G
         Cn = (w * y).reshape(C.shape) if least else C + (w * y).reshape(C.shape); step = np.abs(Cn - C).max(); C = Cn
         log(f'    K {K} step {it}: modes of the residual up to K {np.abs(r).max():.2e}, residual {worst:.2e}, step {step:.2e}')
-        if step < 1e-12: break
+        if step < 2e-11: break
     return C
 
 def grow_modes(C, K2):

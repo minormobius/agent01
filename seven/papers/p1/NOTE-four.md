@@ -211,40 +211,57 @@ its self-stresses, and the choice of matrices and heights must be made so that t
 near the trivial ρ the equation degenerates, so the estimates get worse as the matrices get closer to the
 identity, while Proposition D wants them close.
 
-**First numbers on the equation, 2026-12-20** (`lab/circle.py`). The D_a are Fourier series with K modes; the
+**Numbers on the equation, 2026-12-20** (`lab/circle.py`). The D_a are Fourier series with K modes; the
 equations are imposed on their modes up to K and solved by Newton's method, which converges to rounding error in
-about ten steps. What is left is the part of the equations above mode K, measured on a fine grid:
+about ten steps. What is left is the part of the equations above mode K, measured on a fine grid. Each Newton
+step is the smallest one in a norm that charges mode k by (1 + k²)^(s/2); a larger s picks a smoother solution
+out of the many there are (96 unknown functions, 84 equations).
 
-| | K = 8 | 16 | 32 | 64 |
-|---|---|---|---|---|
-| plain lattice surface, matrices within 0.47 of the identity, ε = 0.2: largest error in an edge's length squared | 4.3·10⁻⁴ | 3.7·10⁻⁴ | 8.8·10⁻⁵ | 1.4·10⁻⁵ |
-| the same, root mean square | 5.4·10⁻⁵ | 2.5·10⁻⁵ | 4.7·10⁻⁶ | 7.2·10⁻⁷ |
-| matrices within 0.22 | 1.2·10⁻⁴ | 4.9·10⁻⁵ | 7.8·10⁻⁶ | |
-| the other lattice surface, matrices within 0.31 | 1.0·10⁻⁴ | 1.3·10⁻⁵ | 6.2·10⁻⁷ | |
+Plain lattice surface, matrices within 0.47 of the identity, ε = 0.2, largest error in an edge's length squared
+(root mean square in brackets):
 
-The error falls as modes are added, by a power of K and not exponentially (about K^−2.6 in the first row,
-faster in the others). The solution itself settles: at K = 64 the corrections are at most 0.004 across the
-surface and 0.07 along the fourth axis, and the height still rises with the angle everywhere, at a rate of at
-least 0.095 where ε = 0.2 is the rate before correction. That is what the argument of D needs.
-
-The sheet built from the K = 64 solution has edges within 7·10⁻⁶ of 1 at 9 layers and no crossing. Finishing
-it with plain Newton steps, which now move no corner more than 1.4·10⁻⁵, gives sheets that are unit to 10⁻¹⁵:
-
-| layers | triangles | edge error | crossings | closest approach | checked by `verify4.py` |
+| K | 8 | 16 | 32 | 64 | 128 |
 |---|---|---|---|---|---|
-| 6 | 2,240 | 8·10⁻¹⁶ | 0 | 4.1·10⁻⁵ | |
-| 7 | 5,887 | 9·10⁻¹⁶ | 0 | 7.3·10⁻⁶ | |
-| 8 | 15,435 | 1·10⁻¹⁵ | 0 | 3.3·10⁻⁶ | 0 of 5,299,462 pairs meeting (`lab/sheets/four_exact_8.json`) |
-| 9 | 40,432 | 1·10⁻¹⁵ | 0 | 2.3·10⁻⁶ | running when this was written |
+| s = 3 | 9.1·10⁻⁴ (7.6·10⁻⁵) | 2.5·10⁻⁴ (1.4·10⁻⁵) | 2.8·10⁻⁵ (1.9·10⁻⁶) | 1.7·10⁻⁶ (9.3·10⁻⁸) | 9.7·10⁻⁸ (3.8·10⁻⁹) |
+| s = 2 | 4.3·10⁻⁴ | 3.7·10⁻⁴ | 8.8·10⁻⁵ | 1.4·10⁻⁵ | |
+| s = 1 | 1.1·10⁻³ | 6.3·10⁻⁴ | 3.4·10⁻⁴ | | |
+
+Other choices, s = 2: matrices within 0.22 of the identity, 1.2·10⁻⁴, 4.9·10⁻⁵, 7.8·10⁻⁶ at K = 8, 16, 32; the
+other lattice surface, 1.0·10⁻⁴, 1.3·10⁻⁵, 6.2·10⁻⁷.
+
+With s = 3 the error falls by a factor of 16 to 18 each time K doubles, over the last three doublings. The rate
+follows s, which is what one sees when smooth solutions exist and the method is choosing among them. The
+solution settles: from K = 64 to 128 it changes by 0.003, against 0.017 for each earlier doubling. At K = 128
+the corrections are at most 0.004 across the surface and 0.08 along the fourth axis, and the height still rises
+with the angle everywhere, at a rate of at least 0.071, where ε = 0.2 is the rate before correction. That is
+what the argument of D needs.
+
+**The linearised equation has a bounded right inverse, as far as it was measured.** Its smallest singular
+value (on square-integrable functions, at D = 0) is 1.4·10⁻³, 1.5·10⁻³, 1.6·10⁻³, 1.4·10⁻³ at K = 4, 8, 16, 32:
+small, and not falling with K. Small because the surface is over-braced in R^3 and only the fourth axis, through
+the small height steps, relieves it. With an inverse of norm about 700 and an error below 10⁻⁷, the product
+that Newton–Kantorovich asks to be small (error × norm²) is about 0.05. That is measured in the wrong norm for
+a proof and on truncations, but it is the right order of magnitude for one to exist.
+
+**Exactly unit sheets.** The sheet built from the stored solution, finished with plain Newton steps, is unit to
+10⁻¹⁵:
+
+| layers | triangles | from K | finishing moves at most | crossings | closest approach | `verify4.py` |
+|---|---|---|---|---|---|---|
+| 6 | 2,240 | 64 | 10⁻⁵ | 0 | 4.1·10⁻⁵ | |
+| 7 | 5,887 | 64 | 10⁻⁵ | 0 | 7.3·10⁻⁶ | |
+| 8 | 15,435 | 64 | 9.0·10⁻⁶ | 0 | 3.3·10⁻⁶ | 0 of 5,299,462 pairs meeting (`lab/sheets/four_exact_8.json`) |
+| 9 | 40,432 | 128 | 4.1·10⁻⁷ | 0 | 2.3·10⁻⁶ | running when this was written |
 
 Without the circle correction the same finishing steps made 4 crossings at 6 layers and 31 at 7 (above). The
-whole computation for 9 layers takes minutes, against hours for 7 layers by the grower.
+whole computation takes minutes, against hours for 7 layers by the grower. The solutions are stored as
+`lab/sheets/circle_plain_64.npz` and `circle_plain_128.npz` (coefficients and matrices).
 
-**What this is and is not.** It is evidence that the equation has a solution, continuous with a continuous
-derivative and probably not much smoother. It is not a proof: the error at fixed K is not zero, the rate is
-slow, and a power law cannot be told from a stall by four points. The finished sheets are finite. A proof
-would need a rigorous bound that an exact solution lies near the computed one, in a space of functions with a
-bounded derivative, and a bound on the derivative that keeps the sheet one-to-one.
+**What this is and is not.** It is evidence that the equation has a smooth solution. It is not a proof: the
+error at fixed K is not zero, and the sheets are finite. A proof would need a rigorous bound that an exact
+solution lies near the computed one, in a space of functions with a bounded derivative, a bound on the right
+inverse there, and a bound on the derivative that keeps the sheet one-to-one. The matrices would have to be
+exact too (they are a numerical solution of one relation in SL(2,R)).
 
 **Three other shapes a proof could take.**
 
