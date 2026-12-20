@@ -62,3 +62,20 @@ miscited, and is "what we have not found in print" in sections 5.2 and 11 a fair
 
 Not a check: your judgement. What in this draft would you want changed before it is shown to a mathematician
 who works on polyhedral surfaces or on rigidity?
+
+## Changed after the card was posted (draft 2, 2026-12-20)
+
+The PI asked for pictures that show the shape. Draft 2 differs from the draft the card was posted with in these ways,
+and D2 and D3 should be read as covering them:
+
+- Four figures in place of two. Figures 1, 2 and 3a to 3c are pictures taken from the page itself
+  (`seven/index.html`, by `figures.mjs`), so the paper and the viewer show the same thing.
+- One new paragraph, "Ramps", in section 8, and one in section 2 that points at figure 2. The new statements:
+  the base has 84 closed walks of six edges per period that do not bound a patch, and none shorter; under the
+  connection of section 8 they fall in six kinds of 14 by trace (2.164, 2.160, 2.008, 2.005, 2.002, 1.998); the
+  ribbons over the five with trace above 2 settle between two heights, with steps shrinking in the end by
+  1/λ² a lap; the ribbon over the sixth climbs for ever, so that computed sheet lies in no slab. All of this is
+  about the computed connection (matrices within 0.47 of the identity), not the regime of the theorem.
+- `seven/stair.js` computes these, `values.mjs` reads them on each build, and `node seven/seven.selftest.mjs`
+  pins them (216 checks).
+- Figure 2's lift is not a projection: it adds the height above B, magnified, along the tunnel. The caption says so.

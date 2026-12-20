@@ -33,7 +33,7 @@ function base() {
   fs.writeFileSync(path.join(FIG, "base.svg"), svg(W, H, body)); return tris.length;
 }
 
-/* ---- the stored sheet of figure 1 ---- */
+/* ---- the stored sheet of figure 3 ---- */
 const SH = JSON.parse(fs.readFileSync(path.join(here, "../../lab/sheets/circle_d4_8.json"), "utf8")), PT = SH.P, TR = SH.T;
 
 /* ---- (b) the sheet seen along its three wide directions: across one of them, upright along w, to scale ---- */
@@ -82,9 +82,46 @@ function clearance() {
   body += line(ceil(4), SOFT, "5 4") + line(ceil(3), SOFT, "2 4");
   for (const [pts, col] of [[SERIES.r3, S1], [SERIES.r4, S2], [SERIES.page, S3]]) body += line(pts, col) + dots(pts, col);
   let lx = L + 14; const ly = Y(1e-4);
-  for (const [t, col] of [["grown in R³ (stops at seven layers so far)", S1], ["grown in R⁴, gap held at 0.35", S2], ["the staircase of figure 1, in R⁴", S3]]) { body += `<g font-size="12"><rect x="${X(10)}" y="${ly + lx - L - 24}" width="12" height="12" rx="2" fill="${col}"/><text x="${X(10) + 19}" y="${ly + lx - L - 14}" fill="${INK}">${t}</text></g>`; lx += 20; }
+  for (const [t, col] of [["grown in R³ (stops at seven layers so far)", S1], ["grown in R⁴, gap held at 0.35", S2], ["the staircase of figure 3, in R⁴", S3]]) { body += `<g font-size="12"><rect x="${X(10)}" y="${ly + lx - L - 24}" width="12" height="12" rx="2" fill="${col}"/><text x="${X(10) + 19}" y="${ly + lx - L - 14}" fill="${INK}">${t}</text></g>`; lx += 20; }
   body += `<g font-size="12" fill="${SOFT}"><text x="${X(20) + 8}" y="${Y(ceiling(4, 20)) - 2}">ceiling in R⁴</text><text x="${X(20) + 8}" y="${Y(ceiling(3, 20)) + 12}">ceiling in R³</text><text x="${X(20) + 8}" y="${Y(ceiling(3, 20)) + 27}">(Proposition 2)</text></g>`;
   fs.writeFileSync(path.join(FIG, "clearance.svg"), svg(W, H, body));
+}
+
+// ---- pictures taken from the page itself (../../index.html), so the paper and the viewer show the same thing.
+// Each is [file, hash, script to run first, yaw, pitch, zoom, width as a share of height].
+const shown = (n) => `(() => { const e = document.getElementById('shown'); e.value = ${n}; e.dispatchEvent(new Event('input')); })()`;
+const SHOTS = [
+  ["r3-1.png", "#t=ends&m=free", shown(1), 0.6, 0.95, 1.25, 1], ["r3-3.png", "#t=ends&m=free", shown(3), 0.6, 0.6, 1.45, 1], ["r3-7.png", "#t=ends&m=free", "", 0.6, 0.4, 1.5, 1],
+  ["plan.png", "#t=four&m=stair&v=plan", "", null, 0, 1.0, 1],
+  ["ramp-1.png", "#t=four&m=stair&v=ramp&k=1&c=8&l=20", "", 2.1, 0.1, 1.05, 0.5], ["ramp-3.png", "#t=four&m=stair&v=ramp&k=3&c=8&l=20", "", 0.5, 0.1, 1.05, 0.5], ["ramp-6.png", "#t=four&m=stair&v=ramp&k=6&c=8&l=30", "", 0.5, 0.1, 1.05, 0.5],
+  ["sheet-4.png", "#t=four&m=stair&v=sheet&n=4", "", null, 0, 1.3, 1], ["sheet-6.png", "#t=four&m=stair&v=sheet&n=6", "", null, 0, 1.3, 1], ["sheet-8.png", "#t=four&m=stair&v=sheet&n=8", "", null, 0, 1.3, 1],
+];
+async function shots(chromium) {
+  const root = path.join(here, "..", ".."), types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json" };
+  const http = await import("node:http");
+  const server = http.createServer((req, res) => {
+    const f = path.join(root, decodeURIComponent(req.url.split("?")[0]).replace(/^\/+/, "") || "index.html");
+    if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end(); return; }
+    res.writeHead(200, { "content-type": types[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(res);
+  });
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  const url = `http://127.0.0.1:${server.address().port}/index.html`, said = [];
+  const br = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+  for (const [file, hash, js, yaw, pitch, zoom, share] of SHOTS) {
+    const pg = await br.newPage({ viewport: { width: 1040, height: 660 }, deviceScaleFactor: 2 });
+    await pg.goto(url + hash);
+    await pg.addStyleTag({ content: ":root{--stage:#ffffff!important} #hint,#verdict{display:none!important}" });
+    await pg.waitForFunction(() => window.__seven && window.__seven.scene.tris.length > 0, null, { timeout: 60000 });
+    if (js) { await pg.evaluate(js); await pg.waitForTimeout(500); }
+    await pg.evaluate(([y, p, z]) => { const s = window.__seven; s.state.spin = false; if (y !== null) { s.cam.yaw = y; s.cam.pitch = p; } s.cam.zoom = z; }, [yaw, pitch, zoom]);
+    await pg.waitForTimeout(1800);
+    const box = await pg.locator("#gl").boundingBox(), h = Math.min(box.height, box.width), w = h * share;
+    await pg.screenshot({ path: path.join(FIG, file), clip: { x: box.x + (box.width - w) / 2, y: box.y + (box.height - h) / 2, width: w, height: h } });
+    said.push(`${file}: ${await pg.evaluate(() => document.getElementById("verdict").textContent)}`);
+    await pg.close();
+  }
+  await br.close(); server.close();
+  return said;
 }
 
 const nb = base(), st = stack(), sd = side(); clearance();
@@ -92,3 +129,4 @@ const { chromium } = (await import("node:module")).createRequire(import.meta.url
 const br = await chromium.launch(), pg = await br.newPage({ viewport: { width: sd.W, height: sd.H }, deviceScaleFactor: 2 });
 await pg.setContent(`<body style="margin:0">${sd.svg}</body>`); await pg.screenshot({ path: path.join(FIG, "side.png"), clip: { x: 0, y: 0, width: sd.W, height: sd.H } }); await br.close();
 console.error(`base: ${nb} triangles, by corners on the upper level ${base.count}; side: ${sd.edges} edges, ${sd.W}x${sd.H}; stack: ${st.copies} copies in ${st.span.toFixed(4)}, least step ${st.gmin.toExponential(2)}`);
+for (const line of await shots(chromium)) console.error("  " + line);

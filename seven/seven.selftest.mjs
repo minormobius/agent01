@@ -322,7 +322,9 @@ for (const [file, DATA, tol, bareMin] of [['data.js', CIRCLE, 5e-9, 0.02], ['dat
   // tunnels: six-edge loops that are not the rim of a patch, in six kinds; five settle and one climbs
   const loops = A.loops(), kinds = new Map();
   for (const l of loops) { const k = l.trace.toFixed(3); kinds.set(k, (kinds.get(k) || []).concat([l])); }
-  eq([loops.length, [...kinds.values()].map((v) => v.length)], [144, [24, 24, 24, 24, 24, 24]], '144 six-edge loops round tunnels, 24 of each of six kinds');
+  eq(A.periods, [[4, 0, 0], [0, 4, 0], [0, 0, 4]], 'the periods are 4 along each place coordinate (loops are named with that)');
+  eq([loops.length, [...kinds.values()].map((v) => v.length)], [84, [14, 14, 14, 14, 14, 14]], '84 six-edge loops round tunnels to a repeat, 14 of each of six kinds');
+  eq([A.loops(4).length, A.loops(5).length], [0, 0], 'no shorter loop goes round a tunnel');
   eq([...kinds.keys()].map(Number).sort((a, b) => b - a).map((t) => t > 2), [true, true, true, true, true, false], 'five kinds turn the height like a stretch (it settles), one like a rotation (it climbs)');
   let worst = 0, close = Infinity, same = 0;
   for (const [k, list] of kinds) {

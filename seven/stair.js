@@ -57,8 +57,9 @@ export function makeStair(D, th0 = 0.3) {
     const [lo, hi] = S.lengths(S.edgeCount[n]); off.push(Math.max(1 - lo, hi - 1));
   }
   const most = copies.map((c) => c.reduce((m, q) => Math.max(m, q), 0));
-  // ---- loops: closed walks of six edges on B that come back to the same place and are not the rim of a patch.
-  // The test is the product of the matrices round the walk: the identity for a rim, anything else for a tunnel.
+  // ---- loops: closed walks of six edges on B that come back to the same place and are not the rim of a patch, one of
+  // each up to the periods. The test is the product of the matrices round the walk: the identity for a rim, anything
+  // else for a tunnel. (The periods are 4 along each of the data file's three place coordinates.)
   const Mof = (a, b) => { const o = (a * nc + b) * 4; return [S.M[o], S.M[o + 1], S.M[o + 2], S.M[o + 3]]; };
   const mul = (A, B) => [A[0] * B[0] + A[1] * B[2], A[0] * B[1] + A[1] * B[3], A[2] * B[0] + A[3] * B[2], A[2] * B[1] + A[3] * B[3]];
   function loops(len = 6) {
@@ -68,7 +69,10 @@ export function makeStair(D, th0 = 0.3) {
       (function walk(a, p, M) {
         if (path.length && a === a0 && !p[0] && !p[1] && !p[2]) {
           const trace = Math.abs(M[0] + M[3]); if (Math.abs(trace - 2) < 1e-6) return;
-          const key = path.map(([c, q]) => c + ':' + q).sort().join('|');
+          // one name for the loop whichever corner it was started from and whichever period it lies in: put each
+          // corner in turn in the home repeat, and take the first name in dictionary order
+          const abs = path.map(([c, q]) => [c, q.map((e, i) => e + P[home[a0] * 3 + i])]);
+          const key = abs.map(([, o]) => { const sh = o.map((e) => Math.floor(e / 4) * 4); return abs.map(([c, q]) => c + ':' + q.map((e, i) => e - sh[i])).sort().join('|'); }).sort()[0];
           if (!seen.has(key)) { seen.add(key); out.push({ corners: path.map(([c, q]) => [c, q.slice()]), trace }); }
           return;
         }
@@ -78,7 +82,6 @@ export function makeStair(D, th0 = 0.3) {
         for (const s of star[a]) {
           const q = [p[0] + s.d[0], p[1] + s.d[1], p[2] + s.d[2]];
           if (before && s.b === before[0] && q[0] === before[1][0] && q[1] === before[1][1] && q[2] === before[1][2]) continue;
-          if (Math.abs(q[0]) + Math.abs(q[1]) + Math.abs(q[2]) > 3) continue;
           walk(s.b, q, mul(Mof(a, s.b), M));
         }
         path.pop();

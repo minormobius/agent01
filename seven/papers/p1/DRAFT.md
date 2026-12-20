@@ -1,6 +1,6 @@
 # Seven triangles at every corner, for ever, in four dimensions
 
-*Draft 1, 2026-12-20. The mathematics was audited by the PI's independent auditor, Astra, in three passes on 2026-12-19 and 20, from notes in the repository; section 11 says which statement was audited where, and what in this draft is newer than the audits. Astra would defend Theorem 1 with two repairs, which are made here. Nothing in this paper is peer reviewed or formally verified.*
+*Draft 2, 2026-12-20. The mathematics was audited by the PI's independent auditor, Astra, in three passes on 2026-12-19 and 20, from notes in the repository; section 11 says which statement was audited where, and what in this draft is newer than the audits. Astra would defend Theorem 1 with two repairs, which are made here. Nothing in this paper is peer reviewed or formally verified.*
 
 ## Abstract
 
@@ -8,7 +8,9 @@ Join flat unit equilateral triangles edge to edge with seven at every corner, ne
 
 ## 1. The question
 
-Six equilateral triangles round a point lie flat. Five close up into a cap, and the cap closes into an icosahedron. Seven do not fit: the corner has to ruffle, like the edge of a lettuce leaf. The game is to go on. Join unit equilateral triangles edge to edge with seven at every corner, keep every triangle flat, and never let one pass through another. Can the sheet go on for ever?
+Six equilateral triangles round a point lie flat. Five close up into a cap, and the cap closes into an icosahedron. Seven do not fit: the corner has to ruffle, like the edge of a lettuce leaf. The game is to go on. Join unit equilateral triangles edge to edge with seven at every corner, keep every triangle flat, and never let one pass through another. Can the sheet go on for ever? Figure 1 shows how it starts.
+
+[[fig:1]]
 
 It depends on whether the sheet may join up with itself. If it may, the answer is yes: icosahedra set at the sites of the diamond lattice and joined by octahedral tunnels make a seven-around surface that fills space, one of the pseudo-Platonic polyhedra of [CBG]. The question that is open is the other one, for the sheet that never rejoins: the hyperbolic tiling with seven triangles at each point, folded into space. Howison [H] reports Schwartz and Banchoff calling it open, and built 810 triangles. Liu, Kim, Shiau and Séquin [L] reached 1,321 triangles in complete rings and 2,197 with a last ring unfinished, the largest count we have found in print. Richter [R] thinks it unlikely to go on, because the sheet grows exponentially and space does not. Fathauer [F] posted a viewer for the game in December 2026 with the same guess, which is where this paper started.
 
@@ -40,6 +42,8 @@ A one-to-one realisation need not be a topological embedding: the surface's own 
 **Theorem 1.** *The seven-around complex has a one-to-one realisation in R⁴ by flat unit triangles.*
 
 The proof (sections 5 to 7) gives more. There are continuum many such sheets, pairwise disjoint, and together they fill a set that is periodic in four independent directions. Each sheet lies near a hyperplane in the following sense: for any σ > 0 it can be chosen so that a corner n steps from v₀ has fourth coordinate within 1 + σn of that of v₀. And the sheet is as far from thick as a sheet can be: every triangle is a limit of other triangles of the same sheet.
+
+The sheet is built like a multi-storey car park (figure 2). Its floor plan is a surface that repeats in three directions and joins up with itself through its tunnels. Over it, a walk round a tunnel does not come back to its start but to another storey, a little further along the fourth direction, and no walk ever comes back to a storey it has left.
 
 Some of that cannot be helped, in any dimension:
 
@@ -144,6 +148,8 @@ Fix a start angle θ at v₀ and carry it along edges: t(v) = h_ab(t(u)) for an 
 
 Two remarks, both from the audit. The idea is not new: lifting a covering into (base) × R by an order on its deck group is Farrell's [Fa], see also [AC]; f₀ is an ordered lift of that kind, and what we have not found in print is its use on this problem. And there is a simpler lift with a stronger conclusion (Astra's): the loops in question form a free group, which can be ordered; order the corners over each point of B accordingly, give the j-th of them the weight 2⁻ʲ, and put a corner at height ε times the total weight of the corners below it plus half its own. Edges are still within ε of 1 and copies are still ordered, and now every corner keeps a definite distance from every other corner over its point. That sheet is a topological embedding, lying in a slab.
 
+[[fig:2]]
+
 ### 5.3 The equation on 24 circles
 
 The sheet f₀ is not made of unit triangles: its edges are off by about ε times the turn of a matrix. Correcting them corner by corner fails for a reason that section 3 explains. The gaps between the storeys of the staircase shrink geometrically with depth, any correction is far larger than the deep gaps, and a solver that treats corners one at a time gives two nearby copies different corrections. (Measured: the smallest corrections that make the edges unit move no corner by more than 0.0074 and leave 4 crossings at six layers and 31 at seven.)
@@ -245,15 +251,17 @@ of the height of v₀, and κ = O(η) is as small as wanted. A sheet with unit e
 
 By Proposition 2 no sheet in any dimension keeps a fixed clearance, so some of this is the price of the problem. What is particular to this construction is where the crowding happens. A proper sheet would push it out to infinity. This one, like every periodic sheet (Proposition 4), has it at every triangle.
 
-**In numbers.** The theorem asks for a connection nearer the identity than anyone has computed with. But the equation can be solved numerically at connections that are not small, and the resulting sheets look the same. Figure 1 is the sheet drawn on this paper's page: the base B, ε = 0.2, matrices within 0.47 of the identity, 24 Fourier series for the D_a, eight layers, 15,435 triangles. Its edges are unit to 10⁻⁹ and a last Newton step takes them to 10⁻¹⁵; no two of its triangles meet (every pair whose bounding boxes come within one edge length is tested, 7,995,790 pairs); the closest two are 2.0·10⁻⁶ apart. It spans 11.4 edge lengths in each of the three directions of the base and 1.13 along the fourth axis, of which 0.707 is the base's own. Up to 22 copies of one triangle lie over a single place, their shadows within 0.005 of each other, in a band 0.13 tall; the closest two of those are 0.0003 apart.
+**In numbers.** The theorem asks for a connection nearer the identity than anyone has computed with. But the equation can be solved numerically at connections that are not small, and the resulting sheets look the same. Figure 3 is the sheet drawn on this paper's page: the base B, ε = 0.2, matrices within 0.47 of the identity, 24 Fourier series for the D_a, eight layers, 15,435 triangles. Its edges are unit to 10⁻⁹ and a last Newton step takes them to 10⁻¹⁵; no two of its triangles meet (every pair whose bounding boxes come within one edge length is tested, 7,995,790 pairs); the closest two are 2.0·10⁻⁶ apart. It spans 11.4 edge lengths in each of the three directions of the base and 1.13 along the fourth axis, of which 0.707 is the base's own. Up to 22 copies of one triangle lie over a single place, their shadows within 0.005 of each other, in a band 0.13 tall; the closest two of those are 0.0003 apart.
 
-[[fig:1]]
+[[fig:3]]
 
-The closest approach of that sheet, layer by layer, and of the same solution carried one layer further: 1.6·10⁻³ at 3, 5.7·10⁻⁴ at 4, 2.6·10⁻⁵ at 5, 1.4·10⁻⁵ at 6, 4.9·10⁻⁶ at 7, 2.0·10⁻⁶ at 8, 1.0·10⁻⁶ at 9 layers (figure 2), with no two triangles meeting at any of them. The fall is the one Proposition 2 forces, and faster: the staircase stacks all its copies along one axis, over a base with only polynomially many places, where the count would let them spread in four dimensions.
+The closest approach of that sheet, layer by layer, and of the same solution carried one layer further: 1.6·10⁻³ at 3, 5.7·10⁻⁴ at 4, 2.6·10⁻⁵ at 5, 1.4·10⁻⁵ at 6, 4.9·10⁻⁶ at 7, 2.0·10⁻⁶ at 8, 1.0·10⁻⁶ at 9 layers (figure 4), with no two triangles meeting at any of them. The fall is the one Proposition 2 forces, and faster: the staircase stacks all its copies along one axis, over a base with only polynomially many places, where the count would let them spread in four dimensions.
 
-[[fig:2]]
+[[fig:4]]
 
-**Turning the start angle.** The family is a circle's worth of sheets, but turning the start angle is not a motion through one-to-one sheets. Two corners over one point of B have angles t and g(t), g the map of the loop between them; where t is a fixed point of g the two corners are the same point, and the sheet has joined up with itself. Most loops have two fixed points. On the sheet of figure 1, as the start angle runs through its period, pairs of corners over one point swap order 106 times within four layers, 722 times within five and 4,304 within six. So the good start angles are the complement of a countable set that is, as far as we can see, dense.
+**Ramps.** The sheet is easiest to see one tunnel at a time (figure 2). On B the shortest closed walks that are not the rim of a patch of triangles have six edges. There are 84 of them to a period, in 6 kinds of 14, told apart by the trace of the matrix the connection gives the walk: 2.164, 2.160, 2.008, 2.005, 2.002 and 1.998 for the connection of this section. Follow such a walk through the sheet, and each lap comes back over the same six corners of B with its angle moved on by the walk's map of the circle. Five of the six maps have trace above 2, so two fixed directions. Their laps step away from one and toward the other, in the end by the factor 1/λ² a lap, where λ + 1/λ is the trace: 0.45 for the first kind, whose biggest step is 0.084 and whose smallest among the 16 laps drawn is 1.1·10⁻⁴. That ribbon winds for ever between two heights and reaches neither. It is the lack of clearance in its plainest form: laps as close together as you like, and no two the same. The sixth map has trace below 2 and no fixed direction. Its ribbon climbs for ever, by between 0.010 and 0.023 a lap over the laps drawn, so this sheet lies in no slab. Which kinds occur depends on ρ. The ribbons are drawn from the formula of section 5.2, which gives the sheet as far out as one cares to follow it; they run well past the layers that were tested for crossings.
+
+**Turning the start angle.** The family is a circle's worth of sheets, but turning the start angle is not a motion through one-to-one sheets. Two corners over one point of B have angles t and g(t), g the map of the loop between them; where t is a fixed point of g the two corners are the same point, and the sheet has joined up with itself. Most loops have two fixed points. On the sheet of figure 3, as the start angle runs through its period, pairs of corners over one point swap order 106 times within four layers, 722 times within five and 4,304 within six. So the good start angles are the complement of a countable set that is, as far as we can see, dense.
 
 **In the regime of the theorem.** At a small connection the picture is the one the lemmas describe. With matrices within 0.0189 of the identity the solver reaches an error of 1.4·10⁻¹⁴ with 16 Fourier modes; |D| ≤ 0.0027 and |D′| ≤ 0.0041, about 0.7·εη; the height rises with the angle at 0.196, against ε = 0.2 before the correction; and copies of a triangle move apart at 0.1107 per unit of angle. The eight-layer sheet built from it is unit to 6·10⁻¹⁵ with no finishing step and has no two triangles meeting (8,216,299 pairs tested); its closest approach is 8.5·10⁻⁸. These numbers do not enter the proof and are no threshold for η. The constants of the lemmas, if worked out, would ask for a far smaller one.
 
@@ -294,7 +302,7 @@ The work was done by one AI agent (Claude) over three days, directed by the PI, 
 | Lemmas 1 to 4 and Theorem 1 | third audit | Lemmas 1 and 3 hold; Lemma 2 had a gap and Lemma 4 lacked an explicit estimate; both are given here in the audit's repaired form. "I would defend the existence of an injective, facewise isometric realization of the simply connected {3,7} complex in Euclidean four-space with these repairs." |
 | the theorem of DeBlois and Kent as used | second and third audits | read: their Theorem 1 with the real case in their section 3 |
 
-**Newer than the audits.** This draft's wording throughout. The bound on the sheet's height at the end of section 7. The extent and stacking figures of section 8 and both figures. The layer-by-layer series of figure 2.
+**Newer than the audits.** This draft's wording throughout. The bound on the sheet's height at the end of section 7. The extent and stacking numbers of section 8 and all four figures. The layer-by-layer series of figure 4. The paragraph on ramps in section 8, with its count of tunnel walks, their traces and the steps of the two ribbons; these are computed from the stored sheet on each build (`values.mjs`) and pinned by `node seven/seven.selftest.mjs`.
 
 **What kind of proof this is.** Propositions 7 and 8 are finite computations in exact arithmetic that anyone can rerun in under a minute. Everything else is argument on paper, reviewed once. The constants in Lemmas 1 to 4 are not computed, so the theorem says that small enough η works without saying how small. A semidefinite programme and many floating-point experiments found the objects and none of them is used in the proof.
 
@@ -306,7 +314,7 @@ The work was done by one AI agent (Claude) over three days, directed by the PI, 
 - `python3 shadow_exact.py` checks Proposition 7, in 30 seconds;
 - `python3 d4base.py` runs the lattice search;
 - `python3 circle.py plain --load sheets/circle_d4_near.npz --layers 8 --pairs` rebuilds the sheet of section 8's last paragraph;
-- `python3 verify4.py sheets/circle_d4_8.json` checks the sheet of figure 1 pair against pair.
+- `python3 verify4.py sheets/circle_d4_8.json` checks the sheet of figure 3 pair against pair.
 
 The page that draws the sheet and lets the start angle be turned by hand is at proofs.mino.mobi/seven/circle/.
 

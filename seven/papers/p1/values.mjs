@@ -7,6 +7,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { makeStair } from "../../stair.js";
+import { CIRCLE as PAGE_SHEET } from "../../circle/data-d4.js";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const commas = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 const sci = (x, d = 1) => { const [m, e] = x.toExponential(d).split("e"); return `${m}·10${String(+e).replace("-", "⁻").replace(/\d/g, (c) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[c])}`; };
@@ -71,6 +73,19 @@ V.rate3 = (PHI ** (-2 / 3)).toFixed(2); V.rate4 = (PHI ** (-2 / 4)).toFixed(2); 
 V.dirFcc = String(directionsFail(12)); V.dirD4 = String(directionsFail(24)); V.dir120 = String(directionsFail(120));
 V.gamma = Math.sqrt(1 / 6).toFixed(4); V.level = Math.SQRT1_2.toFixed(3);
 V.seriesPage = SERIES.page.map(([n, c]) => `${sci(c)} at ${n}`).join(", ");
+// the staircase as the page and figures 2 and 3 show it, worked out here from the stored sheet (../../stair.js)
+export const STAIR = (() => {
+  const A = makeStair(PAGE_SHEET), kinds = new Map();
+  for (const l of A.loops()) { const k = l.trace.toFixed(3); kinds.set(k, (kinds.get(k) || []).concat([l])); }
+  const order = [...kinds.keys()].sort((a, b) => b - a), first = kinds.get(order[0])[0], last = kinds.get(order[order.length - 1])[0];
+  const lam = (first.trace + Math.sqrt(first.trace ** 2 - 4)) / 2, climb = A.ribbon(last, 8, 8).rise.map(Math.abs), settle = A.ribbon(first, 8, 8).rise.map(Math.abs);
+  return { most: A.most, loops: [...kinds.values()].reduce((n, v) => n + v.length, 0), each: kinds.get(order[0]).length, order, ratio: 1 / lam / lam, climb, settle };
+})();
+V.stairMost = String(STAIR.most[7]); V.stairMost4 = String(STAIR.most[3]); V.stairMost6 = String(STAIR.most[5]);
+V.loopCount = String(STAIR.loops); V.loopKinds = String(STAIR.order.length); V.loopEach = String(STAIR.each);
+V.loopTraces = STAIR.order.slice(0, -1).join(", ") + " and " + STAIR.order[STAIR.order.length - 1];
+V.rampRatio = STAIR.ratio.toFixed(2); V.rampBig = Math.max(...STAIR.settle).toFixed(3); V.rampSmall = sci(Math.min(...STAIR.settle));
+V.climbLo = Math.min(...STAIR.climb).toFixed(3); V.climbHi = Math.max(...STAIR.climb).toFixed(3);
 export const SOURCES = M;
 
 export function fill(text) { const missing = []; const out = text.replace(/\{\{([A-Za-z0-9_]+)\}\}/g, (m, k) => (k in V ? V[k] : (missing.push(k), m))); return { out, missing: [...new Set(missing)] }; }

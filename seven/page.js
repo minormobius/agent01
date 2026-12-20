@@ -312,7 +312,7 @@ function stairScene() {
   setVerdict(`${fmt(nt)} triangles · ${n} layer${n > 1 ? 's' : ''} · up to ${most} storey${most > 1 ? 's' : ''} over one place · every edge within ${sci(A.off[n - 1])} of 1`, 'good');
   $('stairLegend').innerHTML = swatch([['#ece4d8', '1 storey here'], ['#e3b77c', ''], ['#d98c3f', ''], ['#a8502b', ''], ['#5e2418', 'the most']]);
   $('fourNote').innerHTML = `<strong>The sheet that never rejoins, ${n} layer${n > 1 ? 's' : ''} out from one corner.</strong> Each corner is drawn at its place on the floor plan; the real corner is within 0.10 of that, plus its height in the fourth direction. As the layers are added the sheet runs out through the tunnels and comes back over ground it has already covered, on a new storey each time. Colour counts the storeys: at ${n} layer${n > 1 ? 's' : ''} the most over one place is ${most}. They are apart only in the fourth direction, and all of them fit in a slab ${stairThick(A, n).toFixed(2)} thick. The edge lengths in the line above are measured here from the real corners. <a href="circle/">The same sheet with four-dimensional tools</a>: slice it, turn it in w, and turn the circle of start angles.` + SAFE;
-  return { tris, look: [0.62, 0.42], back: [0.2, 0.18, 0.22, 0.35] };
+  return { tris, look: [0.62, 0.42], back: [0.2, 0.18, 0.22, 0.2] };
 }
 // a thin three-sided rod from a to b
 function tube(tris, a, b, r, c) {
