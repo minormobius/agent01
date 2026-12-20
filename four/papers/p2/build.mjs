@@ -117,7 +117,7 @@ function lifeNumbers(t0, SN, nameOf) {
   Object.assign(t, { nSeq: String(LT.runs.length), nSeqL: String(LT.runs.filter((r) => r.mass === "ladder").length), nSeqG: String(LT.runs.filter((r) => r.mass !== "ladder").length), nOK: String(L.length + Gr.length), nG: String(GS.length), GList: GS.map(Gs).join(", "), GHi: Gs(GS[0]), GLo: Gs(GS.at(-1)),
     mLo: String(Math.min(...all.map((x) => x.m))), mHi: String(Math.max(...all.map((x) => x.m))), nStars: String(all.length),
     oTc: f(LT.ours.Tc / 1e6, 1), oRho: f(LT.ours.rho_gcc, 0), oTh: f(LT.ours.thGyr, 1), oThLeg: LT.ours.thLegacyGyr ? f(LT.ours.thLegacyGyr, 1) : "—" });
-  const fails = LT.runs.filter((r) => r.fail); t.nFail = String(fails.length); t.failAt = fails.map((r) => `G = ${Gs(r.G)}, s = ${r.s}`).join("; ") || "none"; t.failText = fails.length ? `The solver found no first star for ${t.failAt}.` : "Every sequence found its first star.";
+  const fails = LT.runs.filter((r) => r.fail); t.nFail = String(fails.length); t.failAt = fails.map((r) => `$G$ = ${Gs(r.G)}, $s$ = ${r.s}`).join("; ") || "none"; t.failText = fails.length ? `The solver found no first star for ${t.failAt}.` : "Every sequence found its first star.";
   // per gravity: the analogue's mass and centre, the longest and the shortest core
   for (const g of GS) { const R = L.filter((r) => r.G === g && r.sun), k = String(Math.round(-Math.log10(g)));
     t[`sunM${k}`] = R.length ? range(R.map((r) => r.sun.m), 2) : "—"; t[`sunT${k}`] = R.length ? range(R.map((r) => r.sun.Tc / 1e6), 0) : "—"; t[`nSun${k}`] = String(R.length);
@@ -418,7 +418,7 @@ function methodNumbers() {
 }
 function ages4Numbers() {
   const GRS = J("gravity.json").runs.filter((r) => r.sun), A = J("ages4.json"), S = A.summary, s15 = A.stars.filter((x) => x.s === 1.5152 && x.half && (x.G !== 1e-17 || Math.abs(x.m - 0.7812) < 0.01)).sort((a, b) => b.G - a.G);
-  const word = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight"], who = (k) => { const [g, s] = k.split("/"); return `G = ${Gs(+g)} at s = ${s}`; };
+  const word = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight"], who = (k) => { const [g, s] = k.split("/"); return `$G$ = ${Gs(+g)} at $s$ = ${s}`; };
   // an analogue not yet halved is either still running (cut) or stopped where its stirred core switched off (with its record)
   const unhalved = A.stars.filter((x) => !x.half && S.notHalved.includes(`${x.G}/${x.s}`));
   if (unhalved.some((x) => x.state !== "cut" && !x.stall)) throw new Error(`ages4: an analogue stopped before halving, not at the described switch-off: ${S.notHalved}`);
@@ -433,8 +433,8 @@ function ages4Numbers() {
   const st = stalls.reduce((p, x) => (x.stall.qccPeak - x.stall.qccEnd > p.stall.qccPeak - p.stall.qccEnd ? x : p));
   if (!(st.stall.qccPeak > 0.05 && st.stall.qccEnd < 0.01)) throw new Error("ages4: no stopped analogue shows its stirred core switching off");
   const rest = (S.notAged.length ? ` ${word[S.notAged.length] ?? S.notAged.length} more (${S.notAged.map(who).join("; ")}) are still being aged.`.replace(/^ ./, (c) => c.toUpperCase()) : "")
-    + unhalved.filter((x) => x.stall).map((x) => ` The ${S.analogues === S.inGravity ? "last" : "other"}, at G = ${Gs(x.G)}, s = ${x.s}, burns far faster than the rest and stops ${f(100 * x.stall.short, 1)}% short of half, at ${f(x.lastGyr, 1)} Gyr, where its stirred core switches off (below).`).join("")
-    + unhalved.filter((x) => !x.stall).map((x) => ` One is still burning: at G = ${Gs(x.G)}, s = ${x.s}, the centre is down to ${f(x.lastXc, 2)} of its hydrogen after ${f(x.lastGyr, 1)} Gyr, and the run goes on.`).join("");
+    + unhalved.filter((x) => x.stall).map((x) => ` The ${S.analogues === S.inGravity ? "last" : "other"}, at $G$ = ${Gs(x.G)}, $s$ = ${x.s}, burns far faster than the rest and stops ${f(100 * x.stall.short, 1)}% short of half, at ${f(x.lastGyr, 1)} Gyr, where its stirred core switches off (below).`).join("")
+    + unhalved.filter((x) => !x.stall).map((x) => ` One is still burning: at $G$ = ${Gs(x.G)}, $s$ = ${x.s}, the centre is down to ${f(x.lastXc, 2)} of its hydrogen after ${f(x.lastGyr, 1)} Gyr, and the run goes on.`).join("");
   // the G 1e-17 s 1.5152 mass ladder's stops (ladder stars, not analogues: kept as `stop`)
   const lad = A.stars.filter((x) => x.G === 1e-17 && x.s === 1.5152 && x.stop), lx = lad.map((x) => x.lastXc);
   if (!lad.length) throw new Error("ages4: the text says the s 1.5152 ladder stops at core switch-offs and none does");
@@ -445,7 +445,7 @@ function ages4Numbers() {
     a4lateXc: `${f(Math.min(...late.map((x) => x.lastXc)), 2)}–${f(Math.max(...late.map((x) => x.lastXc)), 2)}`, a4lateNb: word[late.filter((x) => !/no solution/.test(x.state)).length],
     a4lateText: !late.length ? "" : (() => { const xc = late.map((x) => x.lastXc), xr = f(Math.min(...xc), 2) === f(Math.max(...xc), 2) ? f(xc[0], 2) : `${f(Math.min(...xc), 2)}–${f(Math.max(...xc), 2)}`, books = late.filter((x) => !/no solution/.test(x.state)).length, one = late.length === 1;
       const how = one ? (books ? "where the centre's density jumps and the shells' burning parts from the power the structure assumes by more than the energy books allow" : "on the solver") : `${word[books]} where the centre's density jumps and the shells' burning parts from the power the structure assumes, ${word[late.length - books]} on the solver`;
-      return `${one ? "One more analogue" : `${(word[late.length] ?? String(late.length)).replace(/^./, (c) => c.toUpperCase())} more analogues`}, at $s$ = ${[...new Set(late.map((x) => x.s))].join(", ")} and G = ${late.map((x) => Gs(x.G)).join(", ").replace(/, ([^,]*)$/, " and $1")}, ${one ? "stops" : "stop"} near the end with ${xr} of ${one ? "its" : "their"} central hydrogen left, long after halving: ${how}.`; })(),
+      return `${one ? "One more analogue" : `${(word[late.length] ?? String(late.length)).replace(/^./, (c) => c.toUpperCase())} more analogues`}, at $s$ = ${[...new Set(late.map((x) => x.s))].join(", ")} and $G$ = ${late.map((x) => Gs(x.G)).join(", ").replace(/, ([^,]*)$/, " and $1")}, ${one ? "stops" : "stop"} near the end with ${xr} of ${one ? "its" : "their"} central hydrogen left, long after halving: ${how}.`; })(),
     a4ladN: word[lad.length] ?? String(lad.length), a4ladXc: `${f(Math.min(...lx), 2)}–${f(Math.max(...lx), 2)}`,
     a4n: String(S.halved), a4min: f(S.halfMin, 1), a4max: f(S.halfMax, 0), a4rlo: f(S.halfMin / A.convention, 1), a4rhi: f(S.halfMax / A.convention, 0), a4s15: s15.map((x) => f(x.half, 0)).join(", ") };
 }
@@ -528,7 +528,7 @@ function bracketNumbers() {
   const big = held.filter((x) => x.vsSchwarzschild < -0.1), midd = held.filter((x) => x.vsSchwarzschild >= -0.1), hv = (a) => a.map((x) => x.vsSchwarzschild), pp = close.filter((x) => x.vsProduction != null), pv = pp.filter((x) => x.vsProduction < 0).map((x) => x.vsProduction), pl = pp.filter((x) => x.vsProduction > 0);
   // the audited gas lengthens the helium-3 stars (F02): against production, only those at s ≥ 1.8 may come out longer
   if (!pv.length || !pl.length || pl.some((x) => x.s < 1.8)) throw new Error("bracket4: the text says the stars at s ≥ 1.8 alone outlive production, the rest shorter");
-  const name = (x) => `G = ${Gs(x.G)}, s = ${x.s}, ${x.m} M~Ch~`;
+  const name = (x) => `$G$ = ${Gs(x.G)}, $s$ = ${x.s}, ${x.m} M~Ch~`;
   const mv = B.ours.filter((x) => x.vsSchwarzschild != null && Math.abs(x.vsSchwarzschild) > 0.01), still = B.ours.filter((x) => x.vsSchwarzschild != null && Math.abs(x.vsSchwarzschild) <= 0.01);
   if (mv.some((x) => x.vsSchwarzschild > 0)) throw new Error("bracket4: one of ours lives longer on Ledoux");
   const r = B.stars.find((x) => x.G === 1e-17 && x.s === 1.65 && x.m === 2);
@@ -539,7 +539,7 @@ function bracketNumbers() {
     bTable: ["| $G$ (× ours) | $s$ | mass (M~Ch~) | Ledoux shorter by | Ledoux (Gyr) | Schwarzschild (Gyr) |", "|---|---|---|---|---|---|",
       ...held.slice().sort((a, b) => a.vsSchwarzschild - b.vsSchwarzschild).map((x) => `| ${Gs(x.G)} | ${x.s} | ${x.m} | ${pc(x.vsSchwarzschild)} | ${sig(x.ledoux.life)} | ${sig(x.schwarzschild.life)} |`)].join("\n"),
     bBigLo: pc(Math.max(...hv(big))), bBigHi: pc(Math.min(...hv(big))), bRegrowMax: sig(Math.max(...both.map((x) => x.regrow))), bProdLo: pc(Math.max(...pv)), bProdHi: pc(Math.min(...pv)), bProdHeLo: pc(Math.min(...pl.map((x) => x.vsProduction))), bProdHeHi: pc(Math.max(...pl.map((x) => x.vsProduction))),
-    bOursMove: `${mv.map((x) => `${pc(x.vsSchwarzschild)} shorter at ${x.m} M☉`).join(" and ")}, ${still.map((x) => x.m).join(", ").replace(/, ([^,]*)$/, " and $1")} M☉ within 1%, and ${B.ours.filter((x) => x.ledoux?.bound === "limit").map((x) => x.m).join(" and ")} M☉ outliving the 20 Gyr limit either way`, b165: pc(r.vsSchwarzschild), bMovedN: `${held.length} of ${both.length}`, bLateS: (() => { const late = B.stars.filter((x) => x.vsSchwarzschild == null && x.ledoux?.life && !x.ledoux.bound && x.schwarzschild?.bound === "stop" && x.schwarzschild.life > x.ledoux.life); if (!late.length) throw new Error("bracket4: the text names Schwarzschild stops past Ledoux's whole life; there are none"); return late.map((x) => `G = ${Gs(x.G)}, s = ${x.s} (${x.m} M~Ch~), central hydrogen ${f(x.schwarzschild.Xc, 4)} at ${f(x.schwarzschild.life, 2)} Gyr against Ledoux's whole ${f(x.ledoux.life, 2)}`).join("; "); })(), bMovedF02: (() => { const e = JSON.parse(readFileSync(path.join(here, "provenance.json"), "utf8")).stages.find((x) => x.id === "audit").moved.find((x) => /boundary criterion moves/.test(x.claim)); if (!e?.then) throw new Error("provenance: the audit stage's bracketMoved should be a 'then'"); return e.then.replace("/", " of "); })(),
+    bOursMove: `${mv.map((x) => `${pc(x.vsSchwarzschild)} shorter at ${x.m} M☉`).join(" and ")}, ${still.map((x) => x.m).join(", ").replace(/, ([^,]*)$/, " and $1")} M☉ within 1%, and ${B.ours.filter((x) => x.ledoux?.bound === "limit").map((x) => x.m).join(" and ")} M☉ outliving the 20 Gyr limit either way`, b165: pc(r.vsSchwarzschild), bMovedN: `${held.length} of ${both.length}`, bLateS: (() => { const late = B.stars.filter((x) => x.vsSchwarzschild == null && x.ledoux?.life && !x.ledoux.bound && x.schwarzschild?.bound === "stop" && x.schwarzschild.life > x.ledoux.life); if (!late.length) throw new Error("bracket4: the text names Schwarzschild stops past Ledoux's whole life; there are none"); return late.map((x) => `$G$ = ${Gs(x.G)}, $s$ = ${x.s} (${x.m} M~Ch~), central hydrogen ${f(x.schwarzschild.Xc, 4)} at ${f(x.schwarzschild.life, 2)} Gyr against Ledoux's whole ${f(x.ledoux.life, 2)}`).join("; "); })(), bMovedF02: (() => { const e = JSON.parse(readFileSync(path.join(here, "provenance.json"), "utf8")).stages.find((x) => x.id === "audit").moved.find((x) => /boundary criterion moves/.test(x.claim)); if (!e?.then) throw new Error("provenance: the audit stage's bracketMoved should be a 'then'"); return e.then.replace("/", " of "); })(),
     bScan01: sc(0.01), bScan02: sc(0.02), bScan05: sc(0.05), bScanSw: sc(null) };
 }
 function ageNumbers() {
@@ -683,7 +683,7 @@ addEventListener("message",e=>{if(on&&e.source===on.f.contentWindow&&e.data&&e.d
    anchored; the methods page and supplement S1 stay their own pages, linked at the end. Built from the filled drafts. */
 const PAPER = ["intro.md", "nuclei.md", "sun.md", "stars.md", "ending.md", "discussion.md"];
 export const TITLE2 = "Choosing the nuclear and gravitational laws for four dimensions: how its stars burn, and what they hold";
-const NOTICE = "::: p-notice\n**Draft.** The ages and section 4's comparison of the stirred core's two edges are on the present network. What changed in the work, and why, is [supplement S1](stages.html) and the [audit sheet](audit.html).\n:::";
+const NOTICE = "::: p-notice\n**Draft, frozen for audit (2026-12-20).** Every number is on the present network. The text is held while the auditor checks it (item A10 on the [audit sheet](audit.html)); what changed in the work, and why, is [supplement S1](stages.html).\n:::";
 function assemblePaper(filled) {
   const clean = (md) => md.replace(/<!--[\s\S]*?-->\n?/g, "").trim();
   const sec = (md, n) => clean(md).replace(/^# (.+)$/m, `## ${n} · $1 {#sec-${n}}`).split("\n").map((l, i) => (i > 0 && /^##+ /.test(l) ? `#${l}` : l)).join("\n");

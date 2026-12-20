@@ -28,7 +28,7 @@ analogue; dotted: 4.6 Gyr.](../figures/lifetimes-a.svg)
 vacuum's cutoff on light) and the energy of contraction, {{a4n}} of the {{a4grid}} analogues burn half their central
 hydrogen, in {{a4min}}–{{a4max}} Gyr (figure 3b).{{a4rest}} Our own Sun, aged on the same machinery, does it in
 {{clockAged}} Gyr, so the analogues are {{a4oLo}}–{{a4oHi}} times slower. The slowest sit at the strength nearest ours,
-$s$ = 1.5152: {{a4s15}} Gyr from G = 10^−14^ to 10^−20^. Time is not what limits this universe.
+$s$ = 1.5152: {{a4s15}} Gyr from $G$ = 10^−14^ to 10^−20^. Time is not what limits this universe.
 
 ![**Figure 3b. The four-dimensional Sun analogues, aged.** For each strength of the nucleon force (horizontal) and each
 gravity (a line per $G$, in multiples of ours), the time the centre takes to burn half its hydrogen. Each point is shaded
@@ -59,7 +59,7 @@ Aged both ways ([S4](ageing.html)), {{bClose}} of {{bN}} stars agree to within 2
 
 The second is where the stirred core switches off. At $s$ = 1.5152 the proton captures that stir the core, oitrogen to
 pxygen-20, run out of oitrogen; the stirred core vanishes and the centre contracts faster than a structure in complete
-equilibrium can follow. The runs stop there for {{a4nStall}} analogues (G = {{a4stGs}}), and {{a4ladN}} of the $s$ = 1.5152 mass
+equilibrium can follow. The runs stop there for {{a4nStall}} analogues ($G$ = {{a4stGs}}), and {{a4ladN}} of the $s$ = 1.5152 mass
 ladder's stars stop at a later switch-off with {{a4ladXc}} of their central hydrogen left. {{a4lateText}} Every age for
 those stars is a lower bound and is marked so. Overshoot, absent from these stars as from ours here, would lengthen
 the regrowing stars' lives further; the settling of helium, also absent, would shorten them a little, as section 3 found

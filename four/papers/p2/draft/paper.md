@@ -10,7 +10,7 @@ four.mino.mobi
 :::
 
 ::: p-notice
-**Draft.** The ages and section 4's comparison of the stirred core's two edges are on the present network. What changed in the work, and why, is [supplement S1](stages.html) and the [audit sheet](audit.html).
+**Draft, frozen for audit (2026-12-20).** Every number is on the present network. The text is held while the auditor checks it (item A10 on the [audit sheet](audit.html)); what changed in the work, and why, is [supplement S1](stages.html).
 :::
 
 ## Abstract {.unnumbered}
@@ -22,8 +22,8 @@ cannot be ours: a window of strengths binds the deuteron and not the diproton ($
 if it is about as strong as ours at the electron's energies. Gravity is pinned at $1/r$ like the charge law, its strength
 an axis, chosen in effect at 10^−17^ of ours. Two helium-4s bind, so helium burns with no Hoyle state; no step closes a
 cycle like our CNO cycle; and helium-3 captures an electron, so the hydrogen chain always finishes. Built and aged shell
-by shell on machinery checked against our Sun, stars like ours near our strength burn half their central hydrogen in
-9.7–153 Gyr and climb past helium while doing it, ending their hydrogen with 7–39% of their mass in heavier elements. Whether they
+by shell on machinery checked against our Sun, stars like ours burn half their central hydrogen in
+9.7–153 Gyr, and near our strength they climb past helium while doing it, ending their hydrogen with 7–39% of their mass in heavier elements. Whether they
 give that ash back is open: no core that can stand gets hotter than 2.33 GK, short of the 2.62 GK the lightest of
 that ash needs, so most stars keep it; only the heaviest stars' cores pass the cold limit, and in a first model those
 collapse. What is computed, what is carried from our world and what is chosen is said at every step.
@@ -196,9 +196,9 @@ analogue; dotted: 4.6 Gyr.](../figures/lifetimes-a.svg)
 
 **The aged lives.** Aged shell by shell with the charge law's plasma (screening under the pinned $1/r$ and the lens
 vacuum's cutoff on light) and the energy of contraction, 31 of the 32 analogues burn half their central
-hydrogen, in 9.7–153 Gyr (figure 3b). The last, at G = 10^−11^, s = 1.5152, burns far faster than the rest and stops 0.6% short of half, at 2.7 Gyr, where its stirred core switches off (below). Our own Sun, aged on the same machinery, does it in
+hydrogen, in 9.7–153 Gyr (figure 3b). The last, at $G$ = 10^−11^, $s$ = 1.5152, burns far faster than the rest and stops 0.6% short of half, at 2.7 Gyr, where its stirred core switches off (below). Our own Sun, aged on the same machinery, does it in
 4.84 Gyr, so the analogues are 2.0–32 times slower. The slowest sit at the strength nearest ours,
-$s$ = 1.5152: 37, 108, 153 Gyr from G = 10^−14^ to 10^−20^. Time is not what limits this universe.
+$s$ = 1.5152: 37, 108, 153 Gyr from $G$ = 10^−14^ to 10^−20^. Time is not what limits this universe.
 
 ![**Figure 3b. The four-dimensional Sun analogues, aged.** For each strength of the nucleon force (horizontal) and each
 gravity (a line per $G$, in multiples of ours), the time the centre takes to burn half its hydrogen. Each point is shaded
@@ -229,8 +229,8 @@ Aged both ways ([S4](ageing.html)), 30 of 49 stars agree to within 2% and the re
 
 The second is where the stirred core switches off. At $s$ = 1.5152 the proton captures that stir the core, oitrogen to
 pxygen-20, run out of oitrogen; the stirred core vanishes and the centre contracts faster than a structure in complete
-equilibrium can follow. The runs stop there for three analogues (G = 10^−11^, 10^−14^ and 10^−17^), and five of the $s$ = 1.5152 mass
-ladder's stars stop at a later switch-off with 0.02–0.07 of their central hydrogen left. One more analogue, at $s$ = 1.55 and G = 10^−14^, stops near the end with 0.07 of its central hydrogen left, long after halving: where the centre's density jumps and the shells' burning parts from the power the structure assumes by more than the energy books allow. Every age for
+equilibrium can follow. The runs stop there for three analogues ($G$ = 10^−11^, 10^−14^ and 10^−17^), and five of the $s$ = 1.5152 mass
+ladder's stars stop at a later switch-off with 0.02–0.07 of their central hydrogen left. One more analogue, at $s$ = 1.55 and $G$ = 10^−14^, stops near the end with 0.07 of its central hydrogen left, long after halving: where the centre's density jumps and the shells' burning parts from the power the structure assumes by more than the energy books allow. Every age for
 those stars is a lower bound and is marked so. Overshoot, absent from these stars as from ours here, would lengthen
 the regrowing stars' lives further; the settling of helium, also absent, would shorten them a little, as section 3 found
 for our Sun.
@@ -291,8 +291,8 @@ force by the deuteron, the weak force by the electron, and both together by $p +
 inside every window.
 
 **Generous stars.** Inside those windows nothing is starved. Long-lived stars exist at every gravity computed, and stars
-like our Sun near our strength take 9.7–153 Gyr to burn half their central hydrogen, 2.0–32
-times our own Sun on the same machinery. Their burning is steep enough for convective cores with no cycle like CNO.
+like our Sun take 9.7–153 Gyr to burn half their central hydrogen, 2.0–32
+times our own Sun on the same machinery, the slowest near our strength. Their burning is steep enough for convective cores with no cycle like CNO.
 
 **Ash made on the main sequence, and held.** Near our strength a four-dimensional star climbs past helium in its core
 while still burning hydrogen, because two helium-4s hold together and the captures that follow have nothing to stop them,

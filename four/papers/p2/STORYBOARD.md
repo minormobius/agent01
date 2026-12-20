@@ -84,4 +84,4 @@ cores4.json, `fusion/tools/cores4.mjs`). Table 1 in sun.md.
 2. Figures 2 and 4 (new); figure 3 merged from today's 2a and 3.
 3. Cut material into S2–S6; the defects fixed as it moves.
 4. Abstract, introduction and discussion written last, from the panels.
-5. Panel 10's numbers when the Schwarzschild column (he3fs) lands; then freeze, then Astra on A10.
+5. Panel 10's numbers when the Schwarzschild column (he3fs) lands; then freeze, then Astra on A10. **Done: frozen 2026-12-20.**

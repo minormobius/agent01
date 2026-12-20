@@ -10,8 +10,8 @@ force by the deuteron, the weak force by the electron, and both together by $p +
 inside every window.
 
 **Generous stars.** Inside those windows nothing is starved. Long-lived stars exist at every gravity computed, and stars
-like our Sun near our strength take {{a4min}}–{{a4max}} Gyr to burn half their central hydrogen, {{a4oLo}}–{{a4oHi}}
-times our own Sun on the same machinery. Their burning is steep enough for convective cores with no cycle like CNO.
+like our Sun take {{a4min}}–{{a4max}} Gyr to burn half their central hydrogen, {{a4oLo}}–{{a4oHi}}
+times our own Sun on the same machinery, the slowest near our strength. Their burning is steep enough for convective cores with no cycle like CNO.
 
 **Ash made on the main sequence, and held.** Near our strength a four-dimensional star climbs past helium in its core
 while still burning hydrogen, because two helium-4s hold together and the captures that follow have nothing to stop them,

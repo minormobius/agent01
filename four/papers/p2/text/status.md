@@ -206,7 +206,7 @@ once aged than any other, and stalls early: the zero-age choice of analogue is n
 4. **The depth of the valley** (sandbox). An explosion with a density profile, each layer burnt at its own density,
    would set how much matter lands between the rock row and the band, where the model now puts none.
 5. **Writing it up.** Restructured from a storyboard (2026-12-20): a main article of six sections and supplements S1–S6
-   ([the paper](paper.html)); the edge comparison is redrawn on the present network; next, freeze and audit A10.
+   ([the paper](paper.html)); the edge comparison is redrawn on the present network. Frozen for audit A10 on 2026-12-20.
 
 ## How it was built
 

@@ -51,7 +51,7 @@ into balance, sits at 14.7 MK and would take 5.8 Gyr, a factor of only 1.20.
 charge law's plasma (screening under the pinned $1/r$ and the lens vacuum's cutoff on light), the energy of contraction
 in the structure (S4.3.5) and the edge of each stirred core set by Ledoux's criterion (S4.3.6). Of the 32 Sun
 analogues S3 found, 31 burn half their central hydrogen, in 9.7–153 Gyr: 2.1–33
-times the 4.6 Gyr S3 gave them. The last, at G = 10^−11^, s = 1.5152, burns far faster than the rest and stops 0.6% short of half, at 2.7 Gyr, where its stirred core switches off (below). These runs are on the network with helium-3's capture and the
+times the 4.6 Gyr S3 gave them. The last, at $G$ = 10^−11^, $s$ = 1.5152, burns far faster than the rest and stops 0.6% short of half, at 2.7 Gyr, where its stirred core switches off (below). These runs are on the network with helium-3's capture and the
 corrected burn (S2; audit A9). Against the same stars on the network before it, the analogues at $s$ ≤ 1.55 move
 little, and those at $s$ = 1.6–1.7 shorten: completing helium-3 to helium-4 lets the centre run cooler on the plain
 chain, which shrinks or removes the stirred core, so the centre empties sooner. The burn's own correction is a few
@@ -75,7 +75,7 @@ shrank from 0.14 to 0.002 of the mass, while the centre grew 72% denser and 16% 
 light rose 30%, and the run stops at 2.7 Gyr. No star past that point re-solves: a looser tolerance gains
 one model, and relaxation, which follows the star further, does so with the shells burning half the power the structure
 assumes. The mass ladder at G = 10^−17^ meets the same frontier: five of its s = 1.5152 stars stop where a stirred
-core switches off, the heavier ones a second time late in life (with 0.02–0.07 of their central hydrogen left). One more analogue, at $s$ = 1.55 and G = 10^−14^, stops near the end with 0.07 of its central hydrogen left, long after halving: where the centre's density jumps and the shells' burning parts from the power the structure assumes by more than the energy books allow. Every age for those stars is a lower bound, and is marked so. An earlier test, adding the energy of contraction at the stall to
+core switches off, the heavier ones a second time late in life (with 0.02–0.07 of their central hydrogen left). One more analogue, at $s$ = 1.55 and $G$ = 10^−14^, stops near the end with 0.07 of its central hydrogen left, long after halving: where the centre's density jumps and the shells' burning parts from the power the structure assumes by more than the energy books allow. Every age for those stars is a lower bound, and is marked so. An earlier test, adding the energy of contraction at the stall to
 runs aged without it, carried the analogues at G = 10^−14^ and 10^−11^ 1.5 Gyr and 150 Myr past the switch-off
 before they stopped again; aged with it from the start, they stop at the switch-off itself. Whether the centre then
 flares or the method has met its edge is open.
@@ -102,7 +102,7 @@ within 2%. Every other one is shorter under Ledoux: 8 by 2%–9%, and 11 by
 13%–52% (the table below). In each, at some point in its life the unstable region runs past the mixed core
 into hydrogen-richer layers that Ledoux holds back. What that costs a star is not simply how far it runs: up to
 0.092 of the mass, in stars that agree as well as in those that do not. Our own stars move the same way and less: 5% shorter at 1.25 M☉ and 6% shorter at 1.6 M☉, 1, 2 and 3 M☉ within 1%, and 0.6 and 0.8 M☉ outliving the 20 Gyr limit either way. On the earliest gas one star under Schwarzschild, at G = 10^−17^, s = 1.65 and 2.0 M~Ch~, mixed its regrowing core into
-fresh hydrogen in a single step and its run stopped; on the present network it finishes both ways, the two within 1%. Some stars stop on Schwarzschild late in their main sequence after their Ledoux twin has finished, and are not counted: G = 10^−11^, s = 1.55 (0.3319 M~Ch~), central hydrogen 0.0027 at 20.79 Gyr against Ledoux's whole 20.32; G = 10^−11^, s = 1.6 (0.2763 M~Ch~), central hydrogen 0.0272 at 25.11 Gyr against Ledoux's whole 22.02. Their Schwarzschild lives are lower bounds, already longer. The ages quoted are Ledoux's, the
+fresh hydrogen in a single step and its run stopped; on the present network it finishes both ways, the two within 1%. Some stars stop on Schwarzschild late in their main sequence after their Ledoux twin has finished, and are not counted: $G$ = 10^−11^, $s$ = 1.55 (0.3319 M~Ch~), central hydrogen 0.0027 at 20.79 Gyr against Ledoux's whole 20.32; $G$ = 10^−11^, $s$ = 1.6 (0.2763 M~Ch~), central hydrogen 0.0272 at 25.11 Gyr against Ledoux's whole 22.02. Their Schwarzschild lives are lower bounds, already longer. The ages quoted are Ledoux's, the
 side that carries every star cleanly, with Schwarzschild's beside them in `data/bracket4.json`. Neither side has
 overshoot, which in our own stars above about 1.2 M☉ mixes past the convective edge and lengthens their lives; it would
 lengthen the regrowing stars' further still. Both columns are on the present network (Ledoux tag he3f, Schwarzschild

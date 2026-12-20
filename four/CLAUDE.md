@@ -1346,6 +1346,10 @@ for games, and this is a modelling programme with publications to come. The game
   "Conditional (2026-12-20)" notice (no standing core lights the ash, cores past ~1.52 collapse, S5; the pages are S6's chain,
   frozen); the hub's and catalogue's lines say conditional; the book's landing (genpages.py: "Heavy 4D cores don't explode as
   our white dwarfs do", give back reopened, rock) and chapter 15's heavy section (gennuclei.py, a "revised" note) likewise.
+  **Paper 4 frozen for audit A10 (PI, 2026-12-20: "Let's close out").** After a last nitpick pass (the abstract and
+  discussion no longer scope "near our strength" onto the life range; build.mjs's tokens write $G$ and $s$ as maths;
+  S2–S4's prose likewise) the NOTICE says "Draft, frozen for audit"; status item 5 and STORYBOARD step 5 say frozen.
+  The text is held until Astra reports on A10 (card c-0529ffcffbde3); then change A10's status line in `text/audit.md`.
   **The strong dial's chain is now the present network's:** `atom/tools/ppfusion.mjs dialchain` rewrites only the chain in
   `strong/data.js` (a Sun-paced zone at each baked strength, the default G₄, burnt to the end of its hydrogen, summed by
   element; `dial` uses the same `netChain`). One bar a strength (the old two draws were nuclei.mjs's chain, before the
