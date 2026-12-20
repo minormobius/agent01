@@ -204,7 +204,8 @@ This is a problem on a compact space. It can be solved numerically with Fourier 
 numerical solution could then be turned into a proof by the standard a-posteriori method (a Newton step with
 rigorous bounds, as in computer-assisted proofs of invariant circles), the finite object to check being the list
 of Fourier coefficients and one contraction bound. The measurements below say the standard form of that method
-does not apply as it stands.
+does not apply over the flat base S, and that over a base surface which itself uses the fourth axis it looks as if
+it does.
 
 Whether it has a solution is not known. Two things stand in the way and both can be tested. The surface S₀ is
 over-braced in R^3 (84 edges, 72 coordinates), so shrinking its edges by the amounts ε²·Δt² is obstructed by
@@ -279,7 +280,10 @@ survive the change to a norm a proof could use.
 
 Why the computed solutions are smooth all the same: once the equations up to some mode are solved, adding
 modes only asks the linearised equation for right-hand sides at the new, high frequencies, and those are cheap
-in every norm. The hard, low-frequency directions are met once, at the first level. One fact that may be behind
+in every norm. The hard, low-frequency directions are met once, at the first level. Measured: with the
+equations restricted to the top octave of modes (above K/2) the smallest singular value, linearised at the
+computed solution, is 0.051, 0.044, 0.026 at K = 16, 32, 64, ten to twenty times that of the whole system. It is
+still falling at K = 64, so "cheap at high frequency, uniformly" is not established either. One fact that may be behind
 the loss, not tested: the fourth coordinate enters an edge's equation only through the square of the height
 difference between its ends, so its first-order effect vanishes wherever the two ends are level.
 
@@ -293,6 +297,7 @@ difference between its ends, so its first-order effect vanishes wherever the two
 | 8 | 15,435 | 64 | 9.0·10⁻⁶ | 0 | 3.3·10⁻⁶ | 0 of 5,299,462 pairs meeting (`lab/sheets/four_exact_8.json`) |
 | 9 | 40,432 | 128 | 4.1·10⁻⁷ | 0 | 2.3·10⁻⁶ | 0 of 29,060,513 pairs meeting, closest approach 2.277·10⁻⁶ |
 | 10 | 105,875 | 128 | 1.2 to 2.1·10⁻⁷ | 0 of 37,056,738 pairs, at four of five start angles | 2.3 to 3.5·10⁻⁷ | running |
+| 11 | 277,207 | 256 (even modes) | 9.9·10⁻⁹ | 0 | 5.6·10⁻⁸ | |
 
 At 10 layers the first start angle (0.3, the one used above) fails: before the finishing steps the sheet has no
 crossing but two copies lie 1.4·10⁻⁹ apart, the finishing steps move corners by 5·10⁻⁷, and one pair of
@@ -313,16 +318,78 @@ Without the circle correction the same finishing steps made 4 crossings at 6 lay
 whole computation takes minutes, against hours for 7 layers by the grower. The solutions are stored as
 `lab/sheets/circle_plain_64.npz` and `circle_plain_128.npz` (coefficients and matrices).
 
+**A base that uses the fourth axis: the loss goes away** (`lab/base4.py`, 2026-12-20). The trouble above comes
+from the base surface, not from the method. S lies in R^3, where its closed quotient is over-braced: 84 edges on
+72 coordinates, and its rigidity matrix has rank 69, so fifteen self-stresses. The fourth axis cannot relieve
+them to first order, because the surface is flat in it. With the periods fixed, sixteen starts of Newton's method off S
+all fell back towards it, so S looks isolated there (not proved). With the periods free it is not. Send a corner
+at P to L·P + u_c, with L a 4×3 matrix near the inclusion of R^3 and u_c in R^4 the same for every copy of corner
+c: unit edges are 84 equations in 108 unknowns, and from a random start along w Newton's method converges in six
+steps to a surface S′ whose edges are unit to 10⁻¹⁵, rise and fall along w by up to 0.4, and whose periods have
+shrunk by a few per cent. Eighteen starts gave eighteen such surfaces. For every one:
+
+- the rigidity matrix (84 rows, 96 columns) has rank 84: **no self-stress**. Its smallest singular value is 0.045
+  to 0.11; the one kept (`lab/sheets/base4_plain.npz`) has 0.092;
+- a block of 19,208 triangles has no crossing in R^4 (gap 0.61), and none after w is dropped (gap 0.60, edges
+  0.92 to 1). The second is what Proposition D needs: copies over different triangles of S′ lie over different
+  triangles of an embedded surface in R^3 and cannot meet whatever their heights, and copies over one triangle
+  are ordered as before. So Proposition D holds over S′ word for word, with edges now off by a first-order amount
+  (0.963 to 1.033 at ε = 0.2).
+
+The equation on 24 circles over S′ (the same matrices, ε = 0.2):
+
+| highest frequency | 8 | 16 | 32 | 64 | 128 |
+|---|---|---|---|---|---|
+| largest error | 2.6·10⁻⁴ | 2.5·10⁻⁵ | 2.2·10⁻⁶ | 6.8·10⁻⁸ | 4.4·10⁻⁹ |
+| change in D from the level before | | 5.1·10⁻³ | 8.6·10⁻⁴ | 8.1·10⁻⁵ | 4.4·10⁻⁶ |
+| D, mean square | 0.0706 | 0.0711 | 0.0711 | 0.0711 | 0.0711 |
+| first derivative | 0.1427 | 0.1436 | 0.1438 | 0.1438 | 0.1438 |
+| second | 0.2983 | 0.3003 | 0.3005 | 0.3005 | 0.3005 |
+| third | 0.7236 | 0.7283 | 0.7290 | 0.7290 | 0.7290 |
+| fourth | 2.637 | 2.830 | 2.883 | 2.890 | 2.891 |
+| height rises with the angle at least | 0.1295 | 0.1305 | 0.1304 | 0.1304 | 0.1304 |
+
+The solution settles to four figures in every derivative through the third by frequency 32. The corrections are
+at most 0.061 across and 0.165 along w, with derivative at most 0.098 along w against ε = 0.2, so the height
+still rises everywhere; copies of a triangle move apart at 0.090 (0.076 before the correction). A 9-layer sheet
+built from it is within 2.2·10⁻⁹ of unit, the finishing steps move corners by 2.4·10⁻⁹, and it has no crossing
+(40,432 triangles, closest approach 2.2·10⁻⁶). The solution is `lab/sheets/circle_base4_128.npz`.
+
+And the linearised equation, smallest singular value (equations up to mode K, unknowns to 2K):
+
+| norm | where | K = 8 | 16 | 32 |
+|---|---|---|---|---|
+| mean square | D = 0 | 0.0970 | 0.0963 | 0.0961 |
+| one derivative | D = 0 | 0.0912 | 0.0903 | 0.0900 |
+| two derivatives | D = 0 | 0.0773 | 0.0761 | 0.0759 |
+| mean square | the solution | 0.0771 | 0.0748 | 0.0739 |
+| one derivative | the solution | 0.0640 | 0.0632 | 0.0631 |
+| two derivatives | the solution | 0.0521 | 0.0518 | 0.0518 |
+
+Steady as modes are added, in norms with derivatives, and about the size of the base surface's own rigidity
+(0.092). Over the flat base the same numbers were 0.0014 and falling. So over S′ the linearised equation has, as
+far as it was measured, a bounded right inverse in the norms a proof needs, of norm about 8 for the length-squared
+equations. With an error of 4.4·10⁻⁹ and a second derivative bounded by 8, the product Newton–Kantorovich asks
+to be below one half is of the order of 10⁻⁶ (norms not matched; an order of magnitude, with five to spare).
+
 **What this is and is not.** It is evidence that the equation has a smooth solution: the error falls fast, the
-derivatives settle, and the sheets built from it are unit and one-to-one as deep as the resolution reaches. It is
-not a proof: the error at fixed K is not zero, and the sheets are finite. The standard way to turn such a
-computation into a proof (one Newton step with rigorous bounds, in a space of functions with a bounded
-derivative) needs a bounded right inverse in that space, and the measurements above say there is none. So a
-proof along this line needs something more: either a scheme that tolerates the loss of derivatives (the
-Nash–Moser kind, which needs the loss to be finite and uniform; not measured), or a formulation in which the hard
-directions are removed by hand (the equations up to a fixed mode solved exactly, the rest by a contraction on the
-high frequencies), or a different choice of unknowns. The matrices would have to be exact too (they are a
-numerical solution of one relation in SL(2,R)).
+derivatives settle, and the sheets built from it are unit and one-to-one as deep as the resolution reaches (11
+layers over the flat base, 9 over S′). Over S′ it is also the right kind of evidence: the standard way to turn
+such a computation into a proof (one Newton step with rigorous bounds, in a space of functions with a bounded
+derivative) needs a bounded right inverse in that space, and over S′ the truncations have one with room to
+spare. It is not a proof. What a proof still needs, none of it done:
+
+1. a rigorous lower bound for the linearised operator on the whole function space, not on truncations. The
+   truncations' value is steady, but the tail has to be bounded by an argument. At ε = 0 and D = 0 the operator is
+   an element of the matrix ring over the group ring of π₁(S₀) acting through its action on the circle; a
+   lower bound for such an element can be certified by writing it, minus a constant, as a sum of squares in the
+   group ring, a finite object (the method of the computer proofs of property (T)). Not tried;
+2. exact data: the six matrices with the group relation holding exactly, and S′ as an exact solution of its 84
+   equations (interval Newton would give both);
+3. a rigorous bound on the error of the computed solution in the chosen norm (interval arithmetic on the Fourier
+   coefficients), and on the constants in the Newton–Kantorovich inequality;
+4. the one-to-one argument made rigorous: the projection of S′ embedded (a finite check on one period), the fold
+   speed positive (from the derivative bounds), ρ one-to-one on the loops of S and the starting angle generic.
 
 **Three other shapes a proof could take.**
 

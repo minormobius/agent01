@@ -286,7 +286,7 @@ Looks for the correction to `leaf4.py`'s sheet as 24 functions on a circle, one 
 surface, so that every copy of a corner is corrected by the same function. Solved in Fourier series, the error
 falls as modes are added (by a factor of 16 to 18 for each doubling; 10⁻⁷ at 128 modes), and the solution's
 derivatives settle through the fourth. The corrected sheet, finished with plain Newton steps (`--polish`), is unit
-to 10⁻¹⁵ with no crossing at 6 to 10 layers. The 8-layer one is `sheets/four_exact_8.json`; it and the 9-layer one
+to 10⁻¹⁵ with no crossing at 6 to 11 layers (11 layers: 277,207 triangles, from the frequency-256 solution). The 8-layer one is `sheets/four_exact_8.json`; it and the 9-layer one
 (40,432 triangles, 0 of 29,060,513 pairs meeting) pass `verify4.py`. At 10 layers (105,875 triangles) four of five
 start angles come out clean and one has a single crossing, because two copies there lie 1.4·10⁻⁹ apart and the
 finishing steps move corners by 5·10⁻⁷: a computed solution is good to a certain depth and no further. The
@@ -296,6 +296,21 @@ matrices; the last keeps even modes only, to frequency 256, error 8·10⁻⁹).
 It is evidence, not a proof, and the proof is further off than it first looked: the linearised equation has a
 bounded right inverse in mean square but loses that bound once a derivative is measured (the smallest singular
 value halves each time the modes double). Tables and caveats: `NOTE-four.md`.
+
+**`base4.py`: a base that is not over-braced.** The flat lattice surface has fifteen self-stresses in R^3 and the
+fourth axis does not relieve them to first order; that is where the loss of a derivative comes from. `base4.py`
+moves the surface into R^4 with its periods free (a corner at P goes to L P + u_c) and finds, from every random
+start tried, a unit-edge periodic surface that rises and falls along w, has **no self-stress** (rigidity rank 84
+of 84, smallest singular value 0.05 to 0.11) and is embedded both in R^4 and with w dropped. `circle.py --base`
+solves the equation over it: the error falls to 4·10⁻⁹ at frequency 128, the solution settles to four figures,
+and the linearised equation's smallest singular value is 0.09 at D = 0 and 0.07 at the solution, steady as modes
+are added, **with one and two derivatives measured as well**. Kept: `sheets/base4_plain.npz` (L and u) and
+`sheets/circle_base4_128.npz` (the solution over it; `--load` restores the base too).
+
+```bash
+python3 base4.py plain --amp 0.3 --seeds 6 --out base.npz                                 # find base surfaces, keep the best braced
+python3 circle.py plain --base sheets/base4_plain.npz --even --K 64 --K0 4 --galerkin --s 3 --layers 9 --polish   # 5 minutes
+```
 
 `MeshD.crossings` in `four.py` now works a block of triangles at a time; in a thin stack every triangle has
 hundreds of candidates and the one-shot version ran out of memory at 10 layers.

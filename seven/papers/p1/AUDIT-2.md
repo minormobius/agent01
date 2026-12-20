@@ -83,6 +83,13 @@ derivatives of the computed solution settle through the fourth as modes are adde
 of 9 layers (passes `verify4.py`: 0 of 29,060,513 pairs) and 10 layers (four start angles of five; the fifth has
 one crossing, explained in the note). They are rebuilt from `circle_plain_128.npz` by the command in the note.
 
+(4) The loss of a derivative goes away over a base surface that uses the fourth axis (`lab/base4.py`; the note's
+"A base that uses the fourth axis"). **To check:** `python3 seven/lab/base4.py plain --amp 0.3 --seeds 6` reports
+rank 84 of 84 and no crossing for every seed; `sheets/base4_plain.npz` is seed 4 (smallest singular value 0.092).
+**To judge:** whether Proposition D's one-to-one argument carries over to a tilted base as the note says (copies
+over different triangles are kept apart by the surface with w dropped being embedded), and whether the list of
+four things a proof still needs is complete.
+
 A fourth sheet for B5: `sheets/four_held35_8.json`, 8 layers, 15,435 triangles, grown on a runner with the gap
 held at 0.35. Ours: unit to 8.9·10⁻¹⁶, 0 of 2,457,650 pairs meeting, closest approach 0.34837.
 
