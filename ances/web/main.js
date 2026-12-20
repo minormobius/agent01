@@ -20,7 +20,9 @@ renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.13;
 renderer.setSize(innerWidth,innerHeight,false);
 scene.background=new T.Color(0x240811);scene.fog=new T.FogExp2(0x390715,.067);
 scene.add(cam);
-const u=buildBody(scene,tide.clearance,tide.pressure);
+const f=waterField(tide.clearance);
+const u=buildBody(scene,f,tide);
+const life=lumenLife(scene,tide);
 const {neighbors,solids,playerLight,guideLight}=town(scene,tide.clearance);
 import {ocean} from './sea.js';
 const sea=ocean(scene);
@@ -31,9 +33,11 @@ const district=parish(scene,boat,kin);
 const pos=V(0,.05,7.85),vel=V();
 cam.position.copy(pos);playerLight.position.copy(pos);guideLight.position.copy(boat.position);
 const food=[[-1,-.7,-8],[-3,-.55,-16.3],[4,1,-17],[-7,.5,-25],[7,1.7,-24],[-11,-3,-28],[10,-.1,-32],[-1,2,-34],[3,.4,-37],[7,3,-44],[-4,-1,-47],[.35,.5,-54]].map(x=>gift(scene,V(...x)));
+import {waterField,stream,sample,inTract,atOutlet,inStream,OUTLET} from './tract.js';
+import {lumenLife} from './flotsam.js';
 import {atlas} from './atlas.js';
 import {archive} from './archive.js';
-import {location as place,route,stations,lamps} from './navigation.js';
+import {location as place,route,stations,lamps,marks,outlet,junction} from './navigation.js';
 import {listen,ring,sound} from './audio.js';
 const PI=Math.PI,{sin,cos,exp}=Math,clamp=(x,l,h)=>Math.max(l,Math.min(h,x)),mix=(a,b,f)=>a+(b-a)*f;
 const motes=new Float32Array(2304*3);
@@ -58,8 +62,19 @@ let lastArea='',flag=new Set(),drag=null,joy=null,story='',follow=false;
 let quality=1,cheap=0;
 const beacons=lamps.map(l=>lantern(scene,stations[l.at]));
 let found=new Set(),visited=new Set([0]),target=-1,lastSave=0,record=0;
-const guide=()=>route(pos,target<0?20:lamps[target].at);
-const price=()=>36-found.size*6+debt;
+const guide=()=>route(pos,target<0?outlet:marks[target].at);
+function positionGuide(t){
+ const q=guide();guideDist=q.remain;
+ boat.position.copy(q.p);boat.position.y+=.17*sin(t*2.1);
+ dir.copy(boat.position).sub(pos).normalize();
+ boat.quaternion.setFromUnitVectors(V(1,0,0),dir);
+ boat.rotateY(.37*sin(t*4.4));boat.rotateZ(.07*sin(t*1.7));
+}
+const guiding=()=>paid||inTract(pos)||marks[target]?.at===1;
+const called=()=>flag.has('sent');
+const canCall=()=>!called()&&inStream(pos)&&!atOutlet(pos);
+const signalCost=()=>36-found.size*6;
+const price=()=>(called()?0:signalCost())+debt;
 const aim=V(),heading=V(0,0,-1),back=V(),dir=V(),grad=V(),current=V();
 function checkpoint(){
  if(mode==='title')return;
@@ -72,8 +87,8 @@ function checkpoint(){
 function restore(v){
  reset();farm.restore(v.farm);village.restore(v.house);
  pos.fromArray(v.pos);vel.fromArray(v.vel);sim=lastSave=v.sim;yaw=v.yaw;pitch=v.pitch;
- bank=v.light;debt=v.debt;kickReady=sim+v.cooldown;paid=v.paid;follow=v.follow&&paid;record=v.record;
- flag=new Set(v.flags);found=new Set(v.lamps);visited=new Set(v.visited);target=found.has(v.target)?-1:v.target;
+ bank=v.light;debt=v.debt;kickReady=sim+v.cooldown;paid=v.paid;record=v.record;
+ flag=new Set(v.flags);found=new Set(v.lamps);visited=new Set(v.visited);target=found.has(v.target)?-1:v.target;follow=v.follow&&guiding();
  for(let i of v.eaten)food[i].visible=false;
  harvest=v.eaten.length;
  for(let i of found)beacons[i].visible=false;
@@ -89,10 +104,10 @@ function restore(v){
  }
 }
 function savedPanel(){
-  panel('pause','Ancestown · saved swim',place(pos),Math.floor(bank)+' light · '+debt+' due · '+found.size+' of 4 lamps recovered. '+(target>=0?'We’re looking for '+lamps[target].name+'.':'The salt vent is still open.'),'Resume');
+  panel('pause','Ancestown · saved swim',place(pos),Math.floor(bank)+' light · '+debt+' due · '+found.size+' of 4 lamps recovered. '+(target>=0?'We’re looking for '+marks[target].name+'.':called()?'They saw your light.':'The bowel lies beyond the cuts.'),'Resume');
 }
 function reset(){
- keeper=false;readingUntil=0;found.clear();visited=new Set([0]);target=-1;lastSave=0;current.set(0,0,0);
+ life.answer(-100);keeper=false;readingUntil=0;found.clear();visited=new Set([0]);target=-1;lastSave=0;current.set(0,0,0);
  for(let m of beacons)m.visible=true;
  debt=0;pos.set(0,.05,7.85);heading.set(0,0,-1);vel.set(0,0,0);sim=0;yaw=0;pitch=0;bank=startingLight(village.data);harvest=0;paid=false;until=-1;hit=0;flare=0;kickReady=0;lastArea='';flag.clear();follow=false;
  food.forEach(m=>m.visible=true);boat.position.set(-.83,-.18,4.85);
@@ -103,7 +118,7 @@ function clearInput(){keys.clear();joy=null;drag=null;stick.x=stick.y=0;$('thumb
 function begin(){
  if(mode==='end'||mode==='title'){
   const pin=mode==='title'?target:-1;
-  reset();target=pin;tip('Four miners went missing. Their lamps still burn in the blind cuts. Look at the map.',6);
+  reset();target=pin;tip('The mines open into the great bowel. Four lost lamps still burn along the way.',5);
  }
  mode='play';$('menu').hidden=true;$('hud').hidden=false;$('pause').hidden=false;
  $('start').blur();clearInput();listen(audio);previous=performance.now();checkpoint();
@@ -116,7 +131,7 @@ function panel(state,tag,name,body,action){
 function pause(){
  if(mode==='pause')return begin();
  if(mode!=='play')return;
- checkpoint();panel('pause','A breath between tides',place(pos),'Gold droplets feed your light. A tail kick costs eight. When the water draws back, a contraction is coming. Brace to let it pass. '+(paid?'Tap F to face Pip. You still have to swim.':'Pip sells passage advice back in Ancestown. Follow the blue water at the last fork.'),'Resume')
+ checkpoint();panel('pause','A breath between tides',place(pos),'Gold droplets feed your light. A tail kick costs eight. When the water draws back, a contraction is coming. Brace to let it pass. '+(paid?'Tap F to face Pip. You still have to swim.':'Pip sells passage advice back in Ancestown. The mines open into the bowel. Follow the flow to sea.'),'Resume')
 }
 function borrow(){
  if(mode!=='play'||debt||pos.z< -4)return;
@@ -136,8 +151,17 @@ function promiseKept(signal){
  if(village.data.promise===2)return ' I told Miri I would stay. Tonight she will have to take down the extra hook.';
  return '';
 }
+function callHome(){
+ if(!canCall())return;
+ if(bank<signalCost()){tip('I need '+signalCost()+' light. Find fat or recover more lamps.',3);return}
+ bank-=signalCost();flag.add('sent');life.answer(sim);flare=2;ring(2);
+ tip(found.size===4?'Four mothers answer. Then a fifth light, from the wrong bank.':'A pinprick in the mine mouth. Miri is waving. The whole river is full of stars.',6);
+ readingUntil=sim+6;checkpoint();
+}
 function end(signal){
- if(signal&&bank<price())return;
+ const sent=called();
+ if(sent)signal=true;
+ if(signal&&!sent&&bank<price())return;
  record|=signal?2:1;
  endTime=0;answer=signal;
  const due=debt?bank<debt?' My sister will have to work off the last '+Math.ceil(debt-bank)+' lights.':' I have bought back my shell. My sister is free.':'';
@@ -145,12 +169,13 @@ function end(signal){
  const cost=price()-debt;
  if(signal)bank-=cost;
  panel('end',Math.round(sim)+' seconds   /   '+harvest+' droplets   /   '+Math.floor(bank)+' light left',signal?'The first star':'The open sea',(signal?
- (found.size===4?'Ada, Molt, Rill and Veer. I light them in the order their mothers taught me. Four mothers answer from the dark.':'I spend '+cost+' lights on a single long flash down the cut. A pinprick answers. Then another. The old ones will have to invent a word for the sky.'):
+ (sent?'I can still see Miri’s answer when I close my eyes. The sea looks just like the gut did from home.':found.size===4?'Ada, Molt, Rill and Veer. I light them in the order their mothers taught me. Four mothers answer from the dark.':'I spend '+cost+' lights on a single long flash down the cut. A pinprick answers. Then another. The old ones will have to invent a word for the sky.'):
  'The water goes on in every direction. For the first time in my life, I cannot feel a heartbeat. I keep my lamp covered until I can no longer see the whale.')+due+promiseKept(signal),'Swim again');checkpoint()
 }
 function hire(){
  if(mode!=='play'&&mode!=='pause')return;
- if(pos.z< -56.8){end(true);return}
+ if(atOutlet(pos)){end(true);return}
+ if(canCall()){callHome();return}
  if(pos.z< -4||paid)return;
  const fare=fee(village.data);
  if(bank<fare){tip('Pip needs '+fare+' light. Take a gold droplet and come back.');return}
@@ -158,7 +183,7 @@ function hire(){
 }
 function kick(){
  if(mode!=='play'||sim<kickReady)return;
- if(pos.z< -56.8){end(false);return}
+ if(atOutlet(pos)){end(false);return}
  if(bank<8){tip('Too dim to kick. Swim slowly while your light returns.',1.8);return}
  vel.addScaledVector(heading,10.7);kickReady=sim+.65;flare=1;bank=tide.light(bank,0,8,0);ring(1)
 }
@@ -178,7 +203,7 @@ addEventListener('keydown',e=>{
  keys.add(e.code);
  if(e.repeat)return;
  if(e.code==='KeyB')borrow();if(e.code==='Space')kick();if(e.code==='KeyE')hire();
- if(e.code==='KeyF'&&paid)follow=!follow;
+ if(e.code==='KeyF'&&guiding())follow=!follow;
  if(e.code.startsWith('Arrow'))follow=false;
 });
 addEventListener('keyup',e=>keys.delete(e.code));
@@ -206,9 +231,9 @@ for(let [id,k] of [['brake','ShiftLeft'],['up','KeyR'],['down','KeyQ']]){
 }
 $('kick').onpointerdown=kick;
 $('pilotBtn').onclick=()=>{follow=!follow};
-const f=(x,y,z)=>tide.clearance(x,y,z);
+
 function walls(){
- const clearance=tide.required(pos.z,tide.pressure(sim,pos.z));
+ const clearance=pos.z< -59?.49+sample(tide,sim,pos).pinch:tide.required(pos.z,tide.pressure(sim,pos.z));
  for(let j=0;j<4;j++){
   const {x,y,z}=pos,h=.04,d=f(x,y,z);
   if(d>=clearance)break;
@@ -233,7 +258,7 @@ function step(dt){
  sim+=dt;
  if(farm.swim(dt)){ring(2);tip('A green flash from home. The crop is ripe.',3);checkpoint()}
  const k=x=>Number(keys.has(x));
- if(follow&&paid){
+ if(follow&&guiding()){
   const p=guide().p.sub(pos).normalize(),goal=Math.atan2(p.x,-p.z),turn=goal-yaw;
   yaw+=Math.atan2(sin(turn),cos(turn))*Math.min(1,dt*5);
   pitch=mix(pitch,Math.asin(p.y),Math.min(1,dt*5));
@@ -244,12 +269,25 @@ function step(dt){
  aim.copy(heading).multiplyScalar(move);aim.x+=side*cos(yaw);aim.z+=side*sin(yaw);
  aim.y+=k('KeyR')-k('KeyQ');aim.clampLength(0,1);
  braced=k('ShiftLeft')||k('ShiftRight');
- if(pos.z< -56.8)current.set(0,0,0);
+ if(inTract(pos))stream(tide,sim,pos,current);
+ else if(pos.z< -56.8)current.set(0,0,0);
  else tide.currents(sim,pos.x,pos.y,pos.z,current);
  for(let i=0;i<3;i++){
   vel.setComponent(i,tide.velocity(vel.getComponent(i),current.getComponent(i),aim.getComponent(i),braced,dt));
  }
  back.copy(pos);pos.addScaledVector(vel,dt);walls();
+ if(pos.x>OUTLET){pos.x=OUTLET;vel.x=Math.min(0,vel.x)}
+ if(target>=lamps.length&&pos.distanceToSquared(stations[marks[target].at])<2.56){
+  const name=marks[target].name;
+  target=-1;follow=false;
+  tip(name+' · Open Map to choose your next crossing.',2.7);checkpoint();
+ }
+ if(!guiding())follow=false;
+ if(inTract(pos)){
+  if(life.catchSeed(pos,flag,farm.data)){
+   ring(0);tip(farm.data.growth===0?'Three chains. The first bed is planted.':'A living chain of algae. '+farm.data.seed+'/3 in the net.',3);checkpoint();
+  }
+ }
  bank=tide.light(bank,0,0,dt);hit*=exp(-dt*4);flare*=exp(-dt*3.);
  if(pos.distanceToSquared(district.comb.position)<2.25&&pickComb(village.data)){
   readingUntil=sim+5;tip('Sedge’s comb. A green thread still caught in it. Turn back to town.',5);ring(2);checkpoint();
@@ -271,18 +309,23 @@ function step(dt){
    checkpoint();
   }
  }
- if(paid){
-   const q=guide();guideDist=q.remain;
-   boat.position.copy(q.p);boat.position.y+=.17*sin(sim*2.1);
-   dir.copy(boat.position).sub(pos).normalize();
-   boat.quaternion.setFromUnitVectors(V(1,0,0),dir);
-   boat.rotateY(.37*sin(sim*4.4));boat.rotateZ(.07*sin(sim*1.7));
+ if(atOutlet(pos)&&!called()&&bank<price())once('under','I need '+price()+' light to settle up and signal home. I can still go alone.',3);
+}
+function rideLine(){
+ if(mode==='end'||!(pos.z>=-4||inTract(pos)&&pos.distanceTo(stations[junction])<=12))return;
+ const home=inTract(pos);
+ if(mode!=='play')begin();
+ pos.set(0,home?.05:1,home?7.85:-76);vel.set(0,0,0);current.set(0,0,0);
+ yaw=home?0:1.21;pitch=home?0:.10;follow=false;lastArea='';
+ if(home||target<lamps.length||[junction,1].includes(marks[target].at))target=-1;
+ if(!home&&target>=0){
+  const ahead=guide().p.sub(pos).normalize();
+  yaw=Math.atan2(ahead.x,-ahead.z);pitch=Math.asin(ahead.y);
  }
- if(pos.z< -56.8&&bank<price())once('under','I need '+price()+' light to signal home. I can still go alone.',3);
- if(pos.z< -57.32){pos.z=-57.32;vel.z=Math.max(0,vel.z)}
- if(pos.z< -56.8&&move>=0&&!side){
-   pos.x*=1.-dt*2;pos.y+=(1.-pos.y)*dt*2;
- }
+ visited.add(home?0:junction);clearInput();
+ tip(home?'The line ends under Grandmother’s jaw.':target>=0?'Facing the '+marks[target].name.toLowerCase()+'. Swim forward and brace when the wall gathers.':'The bowel. Upstream to the green. Downstream to sea. The line is behind me.',5);
+ readingUntil=sim+5;checkpoint();visual(sim,0);
+
 }
 let nearby=null;
 function findCaller(){
@@ -307,7 +350,8 @@ function findCaller(){
 }
 $('hail').onclick=()=>village.open(nearby);
 function text(){
- const p=place(pos),risk=tide.pressure(sim,pos.z),phase=tide.phase(sim,pos.z),safe=pos.z> -4;
+ const p=place(pos),h=inTract(pos)?sample(tide,sim,pos):null;
+ const risk=h?h.pressure*h.area:tide.pressure(sim,pos.z),phase=h?h.phase:tide.phase(sim,pos.z),safe=pos.z> -4;
  if(p!==lastArea){
   $('place').textContent=p;lastArea=p;
   const line={
@@ -319,51 +363,67 @@ function text(){
   'Widow’s pocket':'The miners left a meal for whoever finds this dead end.',
   'The false dawn':'No way through. I have to turn around.',
   'The blind sac':'The salt is weaker here. Back to the fork.',
-  'The pilgrim cut':'I need '+price()+' light to settle up and signal home.',
-  'The salt vent':'I can see something on the other side. It has no walls.'};
-  if(line[p]&&!(sim<readingUntil))once(p,line[p],3.7);
+  'The pilgrim cut':'There’s a current running across the end of the cut.',
+  'The mine mouth':'What we called the sky has another bank.',
+  'The inner lip':'Straight ahead is the blind pouch. Left to the green. Right to the sea.',
+  'The junction':'I can flash home from here. I can even go back.',
+  'Cecum':'The current passes overhead. Everything that falls out of it lands here.',
+  'Ileal opening':'The walls touch each other between breaths. I should brace.',
+  'Ileum':'Chains of algae. If I swim through one I can bring it home.',
+  'The green tide':'A meal fills the passage ahead. Beyond it are miles of bowel.',
+  'Colon':'The centre carries me. At the edges I can swim against it.',
+  'Rectum':'The water thickens. The last rings of muscle turn blue.',
+  'The outlet':'The pulse stops just beyond those lips.'};
+  if(line[p]&&sim>=readingUntil)once(p,line[p],3.7);
  }
- const vent=pos.z< -56.8;
+ const vent=atOutlet(pos),call=canCall();
  $('farmHud').textContent=farm.data.growth===1?'Harvest':farm.data.growth<0?'Farm':'Farm '+Math.floor(100*farm.data.growth)+'%';
- $('task').textContent=vent?'Signal home or swim out alone.':target>=0?'Find '+lamps[target].name+(paid&&guideDist?' · '+Math.ceil(guideDist)+' lengths':' · '+lamps[target].cut):safe?'Find the vent · '+found.size+'/4 lamps':paid?'Pip · '+Math.ceil(guideDist)+' lengths to sea':'Find the vent · '+found.size+'/4 lamps';
- if(!vent&&target<0&&village.data.comb===1)$('task').textContent=safe?'Find the violet comb beyond the arch.':pos.z< -9?'Turn back to the teeth for the comb.':'Touch the violet comb.';
- if(village.data.comb===2&&!vent&&target<0)$('task').textContent=safe?'Town · Return the comb to Sedge.':'Bring the comb back to town.';
+ const seeking=target>=0?marks[target].name:inTract(pos)?'Outlet':'Junction';
+ const distance=guiding()&&guideDist?' · '+Math.ceil(guideDist)+' BL':'';
+ $('task').textContent=vent?(called()?'Swim out to sea.':'Signal home or leave alone.'):
+  target>=0||h?seeking+distance:paid?'Pip · '+Math.ceil(guideDist)+' BL to sea':'Find the bowel · '+found.size+'/4 lamps';
+ if(h&&target<0&&called())$('task').textContent='Sent · Outlet'+distance;
+ if(!h&&target<0&&village.data.comb===1)$('task').textContent=safe?'Find the violet comb beyond the arch.':pos.z< -9?'Turn back to the teeth for the comb.':'Touch the violet comb.';
+ if(village.data.comb===2&&!h&&target<0)$('task').textContent=safe?'Town · Return the comb to Sedge.':'Bring the comb back to town.';
  findCaller();
  const advance=Math.min(28,Math.floor(100-bank+.9999));
  $('pledge').hidden=!safe||debt>0||advance<1;
  $('pledge').textContent='B · Pledge shell +'+advance+' · owe '+(advance+8);
  $('debt').textContent=debt?' / '+debt+' due':'';
- const prompt=$('prompt');prompt.hidden=!(safe&&!paid||vent);
- prompt.textContent=vent?(bank>=price()?'E · Signal home · '+price()+' light':'Need '+price()+' light · Find more fat'):'E · Hire Pip for '+fee(village.data)+' light';
+ const prompt=$('prompt');prompt.hidden=!(safe&&!paid||vent||call);
+ prompt.textContent=call?'E · Signal home · '+signalCost()+' light':vent?(called()?'E · Swim to sea':bank>=price()?'E · Signal home · '+price()+' light':'Need '+price()+' light · Find more fat'):'E · Hire Pip for '+fee(village.data)+' light';
  $('balance').textContent=String(Math.floor(bank));
- $('fuel').style.width=bank+'%';$('current').style.width=Math.min(100,5+Math.abs(current.z)*11.3)+'%';
- $('stress').textContent=vent?'Still water':safe?'In the lee':braced?'Braced':risk>.4?'Contraction':phase>7.35&&phase<10.6?'Drawback · brace':'Drift';
- $('hint').textContent=vent?'Space · Leave alone':paid?(follow?'F · Free look   W · Swim   Shift · Brace':'F · Face Pip   Shift · Brace   Space · Kick'):'Space · Kick   Shift · Brace   P · Pause';
+ $('fuel').style.width=bank+'%';$('current').style.width=Math.min(100,5+current.length()*10.5)+'%';
+ $('stress').textContent=vent?'Still water':h&&h.shelter>.8?'In the lee':safe?'In the lee':braced?'Braced':risk>.4?'Contraction':phase>7.35&&phase<10.6?'Drawback · brace':h?(h.flow<0?'Reversal':h.radial>.78?'Wall drift':'Downstream'):'Drift';
+ $('hint').textContent=vent?(called()?'Space · Leave':'Space · Leave alone'):guiding()&&!paid?'F · Face mark   W · Swim   G · Chart':paid?(follow?'F · Free look   W · Swim   Shift · Brace':'F · Face Pip   Shift · Brace   Space · Kick'):'Space · Kick   Shift · Brace   P · Pause';
  $('kick').textContent=vent?'Leave':'Kick';
- $('pilotBtn').hidden=!paid||vent;$('pilotBtn').textContent=follow?'Free look':'Face Pip';
+ $('pilotBtn').hidden=!guiding()||vent;$('pilotBtn').textContent=follow?'Free look':paid?'Face Pip':'Face mark';
  $('words').style.opacity=sim<until?'1':'0';
- $('way').hidden=!paid||vent;
- if(paid){
+ $('way').hidden=!guiding()||vent;
+ if(guiding()){
   const q=boat.position.clone().project(cam),off=q.z>1||Math.abs(q.x)>.9||Math.abs(q.y)>.8;
   const x=q.z>1?-Math.sign(q.x)*.8:clamp(q.x,-.8,.8),y=q.z>1?0:clamp(q.y,-.64,.74);
   $('way').style.left=(50+50*x)+'%';$('way').style.top=(50-50*y-7)+'%';
   $('chev').textContent=off?(Math.abs(x)>.7?(x>0?'→':'←'):y>0?'↑':'↓'):'◇';
-  $('pilot').textContent='Pip';
+  $('pilot').textContent=paid?'Pip':seeking;
  }
  $('shade').style.setProperty('--risk',Math.min(1,hit+tide.exposure(pos.z)*risk*.6));
 }
 function visual(t,dt){
- if(!paid){boat.position.set(-.92+.31*sin(t*.77),-.18+.19*sin(t*1.22),4.86+.18*cos(t*.63));boat.rotation.set(0,.24*sin(t*.68),.13*sin(t*1.42))}
+ if(guiding())positionGuide(t);
+ else {boat.position.set(-.92+.31*sin(t*.77),-.18+.19*sin(t*1.22),4.86+.18*cos(t*.63));boat.rotation.set(0,.24*sin(t*.68),.13*sin(t*1.42))}
  district.update(t,pos,lights(village.data),village.data.comb===1);
  farmView(t,farm.data,pos);swimClock(t);sea.uniforms.time.value=t;sea.uniforms.family.value=0;
- const play=mode==='play',sw=tide.pressure(t,pos.z),speed=vel.length();
+ const h=inTract(pos)?sample(tide,t,pos):null;
+ life.update(t,dt,pos,flag);
+ const play=mode==='play',sw=h?h.pressure*h.area:tide.pressure(t,pos.z),speed=vel.length();
  cam.position.copy(pos);cam.position.y+=.047*sin(t*1.84)+.016*sin(t*5.13);
  cam.rotation.set(pitch+.009*sin(.92*t),-yaw+(play?0:.087*sin(.22*t)),.014*sin(.64*t)+.016*current.x-.019*vel.x,'YXZ');
  arms.rotation.z=.035*sin(3.44*t)+vel.x*.012+.07*sw*sin(t*9.0);arms.rotation.x=.029*sin(5.1*t)+.045*flare-.09*sw;arms.visible=play;
  arms.scale.x=Math.min(1,cam.aspect/.93)*(.97+.055*sin(t*1.81)-.19*sw);
- u.updatePressure(t);u.lantern.value=.17+.94*bank/100+flare;
+ u.updatePressure(t,pos);u.lantern.value=.17+.94*bank/100+flare;
  playerLight.position.copy(pos);playerLight.intensity=1.9*u.lantern.value;
- guideLight.position.copy(boat.position);u.guide.value.copy(boat.position);boat.visible=pos.z> -56.5;
+ guideLight.position.copy(boat.position);u.guide.value.copy(boat.position);boat.visible=(paid||!guiding())&&!atOutlet(pos);
  for(let {p,m,id} of neighbors){
   const a=t*.45+id*3.,s=sin(a);
   m.position.copy(p).add(V(.89*s,.33*sin(t*1.34+id),.61*cos(a)));
@@ -421,7 +481,7 @@ const farm=nightFarm({
  change:amount=>{bank=tide.light(bank,Math.max(amount,0),Math.max(-amount,0),0)},finish:()=>stay()
 });
 const village=neighbourhood({
- state:()=>({mode,home:pos.z>=-4,bank,audio,paid,debt,farm:farm.data,found:found.size}),
+ state:()=>({mode,home:pos.z>=-4,bank,audio,paid,debt,farm:farm.data,found:found.size,called:called()}),
  begin,checkpoint,clearInput,hire,change:value=>{bank=value},refreshPause:()=>{visual(sim,0);savedPanel()}
 });
 visual(0,0);
@@ -429,7 +489,7 @@ if(saves.local)restore(saves.local);
 farm.link();village.link();
 atlas({
  archive:saves,checkpoint:()=>{if(mode==='play')checkpoint()},
- state:()=>({pos,yaw,visited,found,target,paid,tide,sim,finished:mode==='end'}),
+ state:()=>({pos,yaw,visited,found,target,paid,tide,sim,called:called(),finished:mode==='end'}),rideLine,
  select:i=>{target=i;checkpoint()},
  freeze:()=>{clearInput();listen(false)},
  thaw:()=>{previous=performance.now();if(mode==='play')listen(audio)}

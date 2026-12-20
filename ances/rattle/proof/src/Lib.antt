@@ -4,7 +4,7 @@ pub mod Maze
 
 from Prim.Native.Nat use ℕ, ◌+◌, ◌*◌, ◌≤◌, ◌<◌
 from native.Nat use mul-le-mul_right
-from Passage.Maze use Tunnel, town, sea
+from Passage.Maze use Tunnel, town, mouth
 use Passage.Maze as M
 
 -- Interpolate the endpoint radii a and b with nonnegative weights l and r.
@@ -33,7 +33,7 @@ pub data Route : ℕ → ℕ → Type 0 where
   done : {x : ℕ} → Route x x
   swim : {x y z a b : ℕ} → Tunnel x y a b → Open a b → Route y z → Route x z
 
-pub left : Route town sea
+pub left : Route town mouth
 left =
   swim M.leg0 (pass 690 810 omega omega) (
   swim M.leg1 (pass 810 590 omega omega) (
@@ -48,7 +48,7 @@ left =
   swim M.leg20 (pass 215 260 omega omega) (
   done)))))))))))
 
-pub right : Route town sea
+pub right : Route town mouth
 right =
   swim M.leg0 (pass 690 810 omega omega) (
   swim M.leg1 (pass 810 590 omega omega) (

@@ -1,17 +1,30 @@
+import {section} from './tract.js';
 import * as T from 'three';
 // Surface nets on the very same water field used for collisions. Each cell
 // spanning the boundary gets one vertex at the mean of the edge crossings.
 function mucosa(field){
- const step=.225,n=146,m=90,l=369,nm=n*m;
+ // Preserve the mine grid exactly. Widen the same lattice beyond its
+ // edges so the lip and the main channel share vertices at the junction.
+ const step=.225,n=496,m=122,l=468,nm=n*m;
+ const columns=Array.from({length:n},(_,i)=>{
+  const k=i-199;
+  return section(k< -73?-73*step+(k+73)*.32:k>72?72*step+(k-72)*.32:k*step);
+ });
+ const depth=k=>k<=344?18-k*step:18-344*step-(k-344)*.33;
  const verts=[],idx=[],a=new Float32Array(nm*2),cells=new Int32Array(nm*2);
  const delta=[1,n,nm],corners=[0,1,n,n+1,nm,nm+1,nm+n,nm+n+1], edges=[];
  for(let c=0;c<8;c++)for(let j=0;j<3;j++)if(!(c&(1<<j)))edges.push([c,j]);
  const val=new Float32Array(8);
  for(let k=0;k<l;k++){
-   const off=k%2*nm,z=18-k*step;
-   for(let j=0;j<m;j++)for(let i=0;i<n;i++){
-    let o=off+i+j*n,x=(i-73)*step,y=(j-45)*step;
-    const f=a[o]=field(x,y,z);
+   const off=k%2*nm,z=depth(k),dz=depth(k-1)-z;
+   if(z> -58){
+     // Skip the empty margin around the mined portion.
+     a.fill(-20,off,off+nm);
+   }
+   const start=z> -58?126:0,end=z> -58?272:n;
+   for(let j=0;j<m;j++)for(let i=start;i<end;i++){
+    let o=off+i+j*n,x=columns[i].x,y=(j-61)*step;
+    const f=a[o]=field(x,y,z,columns[i]);
     if(!i||!j||!k||Math.abs(f)>1.6)continue;
     let mask=0;
     for(let c=0;c<8;c++){
@@ -25,7 +38,7 @@ function mucosa(field){
       u+=jj===0?s:c&1; v+=jj===1?s:(c>>1)&1; w+=jj===2?s:c>>2;
     }
     const id=verts.length/3;cells[o]=id;
-    verts.push(x-step*u/r,y-step*v/r,z+step*w/r);
+    verts.push(x-(x-columns[i-1].x)*u/r,y-step*v/r,z+dz*w/r);
     for(let axis=0;axis<3;axis++){
       if((val[7]>0)===(val[7^(1<<axis)]>0))continue;
       const d=delta[(axis+1)%3],e=delta[(axis+2)%3];
@@ -120,17 +133,23 @@ function vessels(){
  return tex;
 }
 
-export function buildBody(scene,field,pressure){
+export function buildBody(scene,field,tide){
  // Sample the same Rattle function the swimmer feels. The texture covers
  // z = 18 … -66 at quarter-body intervals, aligned on texel centers.
  const samples=new Uint8Array(337);
  const squeeze=new T.DataTexture(samples,samples.length,1,T.RedFormat);
  squeeze.minFilter=squeeze.magFilter=T.LinearFilter;
  squeeze.unpackAlignment=1;
- const uniforms={squeeze:{value:squeeze},clock:{value:0},tissue:{value:tissue()},lantern:{value:.8},vessels:{value:vessels()},guide:{value:new T.Vector3(0,0,1)}};
+ // RG stores local pressure and radial displacement. The same Rattle
+ // functions set the collision allowance during each physics tick.
+ const axes=Array.from({length:569},(_,i)=>section(-56+i*.25));
+ const data=new Uint8Array(axes.length*2);
+ const bowel=new T.DataTexture(data,axes.length,1,T.RGFormat);
+ bowel.minFilter=bowel.magFilter=T.LinearFilter;bowel.unpackAlignment=1;
+ const uniforms={bowel:{value:bowel},squeeze:{value:squeeze},clock:{value:0},tissue:{value:tissue()},lantern:{value:.8},vessels:{value:vessels()},guide:{value:new T.Vector3(0,0,1)}};
  const mat=new T.ShaderMaterial({uniforms,side:T.DoubleSide,vertexShader:`
  uniform float clock;
- uniform sampler2D squeeze;
+ uniform sampler2D squeeze,bowel;
  attribute vec3 inward;
  varying vec3 wp,nn,anchor;
  varying float beat,press;
@@ -138,11 +157,14 @@ export function buildBody(scene,field,pressure){
    nn=normal;anchor=position;vec3 p=position;
    float depth=(.5+4.*(18.-p.z))/337.;
    press=(1.-smoothstep(52.,57.,-p.z))*texture2D(squeeze,vec2(depth,.5)).r;
+   vec2 gut=texture2D(bowel,vec2((.5+4.*(p.x+56.))/569.,.5)).rg;
+   float core=smoothstep(59.,67.,-p.z)*(1.-.82*smoothstep(82.,88.,-p.z)*(1.-smoothstep(6.,10.,abs(p.x+2.))));
+   press+=core*gut.r;
    // A double pulse passes through the capillary bed between squeezes.
    float pulse=mod(clock-.046*p.z+.52-.046*sin(1.7*p.x+p.y),2.7)-.61;
    beat=exp(-31.*pulse*pulse)+.57*exp(-43.*(pulse-.39)*(pulse-.39));
    float flex=.5+.5*sin(p.z*2.2+p.y*.89+sin(p.x*1.65)+clock*1.36);
-   p+=inward*(.064*sin(1.7*p.y+p.x+clock*1.5)+.16*beat+(.64+.17*flex)*press);
+   p+=inward*(.064*sin(1.7*p.y+p.x+clock*1.5)+.16*beat+(.64+.17*flex)*(press-core*gut.r)+core*gut.g*3.);
    p.z+=.21*press*sin(.78*p.z+clock*1.6)+.043*beat;
    p+=normal*(.042+.049*beat)*flex;
    wp=p;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
@@ -201,21 +223,75 @@ export function buildBody(scene,field,pressure){
   col+=light(vec3(-4.,1.,4.),vec3(.16,1.63,1.66),1.4);
   col+=light(vec3(-1.,0.,-14.),vec3(.68,.11,.086),2.35);
   col+=light(guide,vec3(.06,1.,.99),1.6);
-  col+=light(vec3(0.,1.,-58.),vec3(.27,3.4,5.7),2.9);
+  col+=light(vec3(0.,1.,-61.),vec3(.18,1.7,1.43),2.75);
+  float lumen=smoothstep(56.,67.,-wp.z);
+  if(lumen>.0){
+    // Translucent muscle and scattered light across the far bank.
+    float up=1.-smoothstep(-17.,-7.,wp.x);
+    float weave=sin(.79*anchor.x+anchor.y*.42+anchor.z*.31);
+    vec3 trans=mix(vec3(.91,.18,.095),vec3(1.1,.46,.18),up);
+    col+=lumen*(skin*trans*(.24+.17*weave+.25*beat)+trans*(.018+.041*press)*h);
+    col+=light(vec3(-3.,-.8,-90.),vec3(1.8,.33,.84),3.6);
+    col+=light(vec3(0.,1.,-76.),vec3(.23,1.33,1.0),4.1);
+    col+=light(vec3(33.,-1.,-78.),vec3(1.6,.57,.19),4.8);
+    col+=light(vec3(-39.,1.,-81.),vec3(.63,1.53,.31),3.6);
+    col+=light(vec3(79.,.2,-78.),vec3(.31,3.7,4.3),4.);
+    col+=light(cameraPosition,vec3(.29,1.1,1.42)*lantern,3.4)*lumen;
+    col*=mix(1.,.23+.77*max(0.,dot(v,n)),.59*lumen);
+    col*=1.-.62*lumen*smoothstep(7.,17.,dist);
+    col+=light(vec3(12.,3.,-80.),vec3(.89,.26,.03),3.6);
+    col+=light(vec3(22.,-1.,-84.),vec3(.18,.72,.72),3.5);
+    col+=light(vec3(46.,.5,-69.),vec3(.84,.35,.27),4.3);
+  }
   float fres=pow(max(.0,1.-abs(dot(n,v))),5.);
   col+=vec3(.13,.067,.069)*fres*(.38+.62*h);
   col*=.96+.041*sin(clock*2.96+wp.z);
-  float sky=smoothstep(45.,61.,-wp.z);
-  vec3 fog=mix(vec3(.021,.0025,.005),vec3(.012,.21,.26),sky);
-  col=mix(col,fog,1.-exp(-.0036*dist*dist));
+  float sky=smoothstep(66.,80.,wp.x);
+  vec3 fog=mix(mix(vec3(.021,.0025,.005),vec3(.025,.003,.008),lumen),vec3(.012,.21,.26),sky);
+  col=mix(col,fog,1.-exp(-mix(.0036,.00265,lumen)*dist*dist));
   gl_FragColor=vec4(col,1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
  }`});
- const mesh=new T.Mesh(mucosa(field),mat);scene.add(mesh);
- return {...uniforms,updatePressure(t){
+ // Keep the normals shared across section boundaries, but let Three
+ // discard entire bends behind the camera. The same vertex buffers back
+ // every section. Expand each bound for the largest possible contraction.
+ const skin=mucosa(field),pos=skin.attributes.position.array,idx=skin.index.array;
+ const regions=new Map();
+ for(let i=0;i<idx.length;i+=3){
+  const a=3*idx[i],x=pos[a],z=pos[a+2];
+  const key=z> -58?Math.floor((18-z)/12):20+Math.floor(x/12);
+  let part=regions.get(key);
+  if(!part){
+   part={indices:[],min:[Infinity,Infinity,Infinity],max:[-Infinity,-Infinity,-Infinity]};
+   regions.set(key,part);
+  }
+  for(let j=0;j<3;j++){
+   const index=idx[i+j];part.indices.push(index);
+   for(let k=0;k<3;k++){
+    const v=pos[index*3+k];
+    part.min[k]=Math.min(part.min[k],v);part.max[k]=Math.max(part.max[k],v);
+   }
+  }
+ }
+ const sections=[];
+ for(const {indices,min,max} of regions.values()){
+  const geo=new T.BufferGeometry();
+  for(const name of ['position','normal','inward'])geo.setAttribute(name,skin.attributes[name]);
+  geo.setIndex(indices);
+  const box=new T.Box3(new T.Vector3(...min),new T.Vector3(...max)).expandByScalar(3.3);
+  geo.boundingSphere=box.getBoundingSphere(new T.Sphere());
+  const m=new T.Mesh(geo,mat);scene.add(m);sections.push({box,m});
+ }
+ return {...uniforms,updatePressure(t,swimmer){
+   for(const {box,m} of sections)m.visible=box.distanceToPoint(swimmer)<36;
    uniforms.clock.value=t;
-   for(let i=0;i<samples.length;i++)samples[i]=Math.round(255*pressure(t,18-i*.25));
-   squeeze.needsUpdate=true;
+   for(let i=0;i<samples.length;i++)samples[i]=Math.round(255*tide.pressure(t,18-i*.25));
+   for(let i=0;i<axes.length;i++){
+    const a=axes[i],phase=tide.lumenPhase(t,a.x);
+    data[2*i]=Math.round(255*tide.pulse(phase));
+    data[2*i+1]=Math.round(85*tide.pinch(phase,a.r));
+   }
+   bowel.needsUpdate=squeeze.needsUpdate=true;
  }};
 }

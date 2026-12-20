@@ -130,7 +130,7 @@ export function neighbourhood({state,begin,checkpoint,clearInput,change,refreshP
    if(s.needle===1)action('Visit Sedge for the needle →',()=>visit(1),'lead');
    if(s.needle===2)back('Return the bent needle · +8 light','mend');
    if(!s.promise)action('Ask what she wants for you',()=>{
-    say('When the vent opens, will you go? I need to know how many beds to make up.','What do you want for me?');
+    say('When you reach the last ring, will you go? I need to know how many beds to make up.','What do you want for me?');
     $('answers').replaceChildren();talkAction('I’ll send you a star.','sea');talkAction('I want to stay.','stay');
     action('I don’t know yet.',()=>visit(0));
    });

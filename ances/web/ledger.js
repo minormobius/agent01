@@ -5,7 +5,7 @@ function passage(){
  const figure=document.createElement('figure'),ns='http://www.w3.org/2000/svg';
  const svg=document.createElementNS(ns,'svg');
  svg.setAttribute('viewBox','0 0 420 154');
- svg.setAttribute('role','img');svg.setAttribute('aria-label','Both branches of the first fork rejoin and lead to the salt vent. Four side passages are blind.');
+ svg.setAttribute('role','img');svg.setAttribute('aria-label','Both branches of the first fork rejoin and lead to the bowel. Four side passages are blind.');
  function mark(kind,attrs,label=''){
   const n=document.createElementNS(ns,kind);
   for(const [key,v] of Object.entries(attrs))n.setAttribute(key,v);
@@ -23,10 +23,10 @@ function passage(){
   const [cx,cy]=point(i);
   mark('circle',{cx,cy,r:i===19?6:3,stroke:i===19?'#ffb86a':'#9af8e2',fill:'#1e1014','stroke-width':2});
  }
- for(const [x,y,label] of [[7,57,'NEST'],[117,61,'FORK'],[316,104,'NARROWS'],[380,57,'SEA']])
+ for(const [x,y,label] of [[7,57,'NEST'],[117,61,'FORK'],[316,104,'NARROWS'],[370,57,'GUT']])
   mark('text',{x,y,fill:'#ffd69e','font-size':11,'letter-spacing':1.5,'font-family':'monospace'},label);
  const note=document.createElement('figcaption');
- note.textContent='Pip’s chart  /  A gold ring marks the narrowest crossing.';
+ note.textContent='Pip’s chart  /  The gold ring marks the narrowest crossing to the bowel.';
  figure.append(svg,note);
  return figure;
 }
@@ -59,6 +59,10 @@ const pages=[
   'The old cuts close as the whale heals. Every morning the miners eat their way back to work. Sometimes a shaft opens into yesterday’s shaft and they find their own footprints in the pink.',
   'The miners say you can always find the way home by following the heart. Last night I asked Pip what you follow when you want to leave.',
   'She touched the tips of her feelers to mine and held them there until we could feel the faint, cold pull from the left.'],
+ ['The other bank',
+  'As a child I thought the dark at the mouth was the sky. Then a green chain crossed it sideways. Behind the chain I saw a vein.',
+  'The left bank is warm. Swim up that way and you can feel the rough edges of the whale’s last meal. Straight across is the great blind bag where our old skins collect.',
+  'On the right, everything goes the same way. Pip says the sea lies past the last ring of muscle. She will take me as far as the light.'],
  ['Proof of passage',
   'Pip scratched the two cuts into the soft side of a shell. “Even where the cuts run thinnest, even when the walls kiss my whiskers, there’s room for one of us.”',
   '“Then why doesn’t everybody leave?”',

@@ -1,5 +1,6 @@
+import {section,OUTLET} from './tract.js';
 import * as T from 'three';
-// A patch of open ocean seen through the wound. The end view holds the same
+// A patch of open ocean seen beyond the rectum. The end view holds the same
 // horizon as the opening, with a school climbing through the light.
 export function ocean(scene){
  const uniforms={time:{value:0},family:{value:0}};
@@ -36,10 +37,11 @@ export function ocean(scene){
     }
     gl_FragColor=vec4(sky,1.);
   }`});
- const pane=new T.Mesh(new T.CircleGeometry(1.99,72),mat);
- pane.position.set(0,1,-59.95);scene.add(pane);
+ const pane=new T.Mesh(new T.CircleGeometry(2.78,72),mat);
+ const a=section(OUTLET);
+ pane.rotation.y=-Math.PI/2;pane.position.set(OUTLET+1.9,a.y,a.z);scene.add(pane);
  const endView=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,10),endPlane=new T.Mesh(new T.PlaneGeometry(2,2),mat);
  cam.position.z=1;endView.add(endPlane);
- const lamp=new T.PointLight(0x70eeff,17,9,1.8);lamp.position.set(0,1,-58.);scene.add(lamp);
+ const lamp=new T.PointLight(0x70eeff,17,9,1.8);lamp.position.set(OUTLET+.7,a.y,a.z);scene.add(lamp);
  return {uniforms,draw(renderer){renderer.render(endView,cam)}};
 }

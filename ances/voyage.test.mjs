@@ -2,10 +2,12 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {decode,readSwim,publishSwim,WORLD,SAVE_NSID} from './web/saves.mjs';
-import {lamps,route,stations,routes} from './web/navigation.js';
+import {lamps,route,stations,routes,tractRoutes,marks,outlet,junction,location} from './web/navigation.js';
 import maze from './rattle/maze.cjs';
 
-const {clearance}=new WebAssembly.Instance(new WebAssembly.Module(readFileSync(new URL('./web/tide.wasm',import.meta.url)))).exports;
+import {waterField,section,stream,sample as flowSample,inStream,atOutlet,UPSTREAM,OUTLET} from './web/tract.js';
+const {clearance:mine}=new WebAssembly.Instance(new WebAssembly.Module(readFileSync(new URL('./web/tide.wasm',import.meta.url)))).exports;
+const clearance=waterField(mine);
 const sample={
  version:1,saved:1710901230000,pos:[-12,-3.5,-29],vel:[1,2,-3],sim:32.14,yaw:-.81,pitch:.32,
  light:80,debt:36,cooldown:.29,paid:true,follow:true,eaten:[1,5],lamps:[0],visited:[0,1,2,3,4,11,12],
@@ -18,10 +20,10 @@ test('Every charted link is a physical tube, including the four lamp shafts',()=
  const mouths=stations.map((_,i)=>i).filter(i=>i!==0&&i!==20&&maze.edges.filter(([a,b])=>a===i||b===i).length===1);
  assert.deepEqual(lamps.map(l=>l.at).sort(),mouths.sort());
 });
-test('Pip can guide a swimmer from every station to every lamp and back to the vent',()=>{
- for(const start of stations)for(const goal of [20,...lamps.map(l=>l.at)]){
+test('Pip can guide a swimmer from every station to every lamp and through the tract to every destination',()=>{
+ for(const start of stations)for(const goal of [20,...marks.map(l=>l.at)]){
   const p=start.clone();
-  for(let i=0;i<420&&p.distanceTo(stations[goal])>1.5;i++){
+  for(let i=0;i<850&&p.distanceTo(stations[goal])>1.5;i++){
    const q=route(p,goal);
    assert(Number.isFinite(q.remain));
    p.addScaledVector(q.p.sub(p).normalize(),.32);
@@ -33,7 +35,7 @@ test('Pip can guide a swimmer from every station to every lamp and back to the v
 test('Reject foreign or broken saves, out-of-water positions and nonfinite values',()=>{
  assert.deepEqual(decode({...sample,private:'do not serialize'},clearance),sample);
  for(const bad of [{version:2},{pos:[0,56,0]},{vel:[Infinity,0,0]},{light:-1},{debt:37},{lamps:[1,1]},
-   {target:4},{visited:[22]},{eaten:[12]},{flags:[{}]},{sim:NaN},{ending:'missing'}]){
+   {target:marks.length},{visited:[stations.length]},{eaten:[12]},{flags:[{}]},{sim:NaN},{ending:'missing'}]){
   assert.throws(()=>decode({...sample,...bad},clearance));
  }
 });
@@ -220,4 +222,69 @@ test('Old swims load without a household. The Hoop round trip preserves just the
  }};
  await publishSwim(auth,'did:plc:example',null,saved);
  assert.deepEqual((await readSwim(auth,'did:plc:example',clearance)).swim,saved);
+});
+
+test('Both banks share one lumen with a single blind sac, a side opening and a downstream outlet',()=>{
+ const [branch,up,down]=tractRoutes;
+ assert.equal(branch[0],20);
+ assert.equal(up[0],junction);assert.equal(down[0],junction);
+ assert.equal(down.at(-1),outlet);
+ assert.equal(location(stations[branch.at(-1)]),'Cecum');
+ assert.equal(location(stations[up.at(-1)]),'The green tide');
+ assert.equal(location(stations[down[21]]),'Rectum');
+ assert(!atOutlet(stations[20]));assert(!inStream(stations[20]));
+ assert(inStream(stations[junction]));assert(!inStream(stations[branch.at(-1)]));
+ assert(atOutlet(stations[outlet]));
+ for(const chain of tractRoutes)for(let i=1;i<chain.length;i++){
+  const a=stations[chain[i-1]],b=stations[chain[i]];
+  for(let j=0;j<=40;j++){
+   const p=a.clone().lerp(b,j/40);
+   const radius=clearance(...p.toArray());
+   assert(radius>.49+flowSample(tide,4.85+.12*p.x+14,p).pinch,'Closed at '+p.toArray());
+  }
+ }
+ for(let x=UPSTREAM;x<=OUTLET;x+=.25){
+  const a=section(x);
+  assert(clearance(x,a.y,a.z)>0);
+  assert(clearance(x,13.3,a.z)<0&&clearance(x,-13.3,a.z)<0);
+ }
+ assert(clearance(-3,-1.5,-98)<0);
+ assert(clearance(-55,0,-83)<0);
+});
+test('A squeeze runs downstream. The centre surges, reverses and leaves a slower return along the wall',()=>{
+ for(const x of [-48,-20,0,12,42,78])for(const t of [0,3.7,10,14,41.9]){
+  const phase=(t+6-.12*x+14)%14;
+  assert(Math.abs(tide.lumenPhase(t,x)-phase)<.00001);
+  const peak=1/(1+((phase-10.85)/1.07)**4);
+  const draw=1/(1+((phase-8.7)/.72)**4);
+  assert(Math.abs(tide.convey(phase,0,0)-(1.38+8.72*peak-2.35*draw))<.00002);
+  assert(Math.abs(tide.pinch(phase,section(x).r)-.32*section(x).r*peak)<.00001);
+ }
+ const centre=stations[junction],out=centre.clone();
+ const peak=stream(tide,4.85,centre,out);
+ assert(out.x>4.8&&peak.flow>9.9);
+ const edge=centre.clone();edge.y+=5.6;
+ assert(flowSample(tide,4.85,edge).flow<peak.flow*.55);
+ assert(flowSample(tide,4.85,stations[tractRoutes[0].at(-1)]).flow<.1);
+ stream(tide,2.7,centre,out);assert(out.x<0);
+});
+test('Core positions and the signal persist through Hoop. A former vent save remains playable',async()=>{
+ const auth={async request(_,opts){
+  if(opts)auth.record=JSON.parse(opts.body).record;
+  return Response.json({cid:'tract',value:auth.record});
+ }};
+ const old={...sample,pos:[0,1,-57.32]};
+ assert.deepEqual(decode(old,clearance),old);
+ assert(!atOutlet({x:0,z:old.pos[2]}));
+ const swim={...sample,visited:stations.map((_,i)=>i),target:5,flags:['seed0','sent']};
+ for(const path of tractRoutes)for(const id of path){
+  const s={...swim,pos:stations[id].toArray()};
+  assert.deepEqual(decode(s,clearance),s);
+ }
+ const s={...swim,pos:stations[outlet].toArray()};
+ await publishSwim(auth,'did:plc:example',null,s);
+ assert.deepEqual((await readSwim(auth,'did:plc:example',clearance)).swim,s);
+ for(const pos of [[79,1,-77],[3,1,-99],[30,0,-57],[0,17,-76],[-44,0,-54]]){
+  assert.throws(()=>decode({...s,pos},clearance));
+ }
 });

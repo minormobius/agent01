@@ -4,8 +4,8 @@ from Prim.Native.Nat use ℕ
 abbrev pub town : ℕ
 town = 0
 
-abbrev pub sea : ℕ
-sea = 20
+abbrev pub mouth : ℕ
+mouth = 20
 
 pub data Tunnel : ℕ → ℕ → ℕ → ℕ → Type 0 where
   leg0 : Tunnel 0 1 690 810

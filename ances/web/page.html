@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0c0507">
 <meta name="description" content="A first-person swim through a whale. You are a krill born in a city of ancestral shells. Can you find the sea and still have enough light to signal home?">
 <link rel="canonical" href="https://ances.mino.mobi/">
-<title>Ancestown • The salt vent</title>
+<title>Ancestown • The lower sea</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--sea:#96ffec;--amber:#ffcb83;--paper:#fff2da;--g:clamp(15px,3.7vw,64px)}
@@ -156,11 +156,40 @@ h1,h2{font-size:51px;margin:10px 0}.story{font-size:15px;margin-bottom:14px}.pil
 @media(max-width:365px){#lamps span{display:none}#mapBtn svg{display:none}#lamps button{padding-inline:1px}.area{font-size:19px}}
 @media(max-height:510px) and (min-width:580px){#tunnels{max-height:none}#atlas #cuts{display:grid;grid-template-columns:47% 1fr}.area{max-width:none}#pages #cuts{padding:12px}#saveBtn{margin-top:2px}}
 @media(max-height:580px){#saveBtn{font-size:11px;margin-top:0}#controls{margin-top:6px}.screen{padding-top:45px}}
+#tract{display:grid;grid-template-columns:53% 1fr;gap:24px;align-items:center}
+#tractPlate{background:radial-gradient(ellipse,#31192270,#130b11a6),repeating-linear-gradient(0deg,#eabf8415 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,#eabf8415 0 1px,transparent 1px 22px);border:1px solid var(--rule)}
+#tractRead{display:flex;justify-content:space-between;align-items:center;padding:14px 13px 4px;gap:6px}
+#tractPlace{color:var(--sea);font:italic 19px/1.05 Georgia,serif}
+#riverClock{color:#ffb18e;font:11px ui-monospace,monospace;text-align:right}
+#river{display:block;width:100%;max-height:55svh}
+#river [data-course]{cursor:pointer}
+#courses{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px}
+#courses button{display:flex;justify-content:space-between;align-items:center;gap:4px;border-bottom:1px solid var(--rule);padding:12px 3px}
+#courses button[aria-pressed=true]{background:#113232;color:var(--sea)}
+#courses span{font:11px monospace;color:var(--sea)}
+#courses strong{font:17px Georgia,serif}
+#toTract,#fromWhale,#line{background:#0c2828;color:var(--sea);border:1px solid #68beb2a1;padding:12px;font:13px/1.35 system-ui,sans-serif}
+#line,#toTract{width:100%;margin-bottom:10px}
+#atlas #courseNote{margin:13px 0 0}
+@media(max-width:740px){
+ #pages #tract{display:block;padding:12px 14px 16px}
+ #river{max-height:32svh}
+ #tractRead{padding:10px 9px 0}#tractPlace{font-size:16px}#riverClock{font-size:10px}
+ #riverCopy .tag{display:none}#pages #riverCopy h2{font-size:32px;margin:12px 0 5px}
+ #atlas #riverStory{font-size:16px;margin:5px 0 10px}
+ #courses strong{font-size:16px}#courses span{font-size:10px}#line{margin-bottom:4px}
+}
+@media(max-width:360px){#courses strong{font-size:14px}#tabs button{padding-inline:4px}#atlas #courses span{font-size:9px}}
+@media(max-height:510px) and (orientation:landscape){
+ #pages #tract{display:grid;grid-template-columns:47% 1fr;align-items:start;gap:12px;padding:14px}
+ #tractPlate{position:sticky;top:3px}#river{max-height:61svh}#pages #riverCopy h2{margin-top:0;font-size:30px}
+ #riverCopy .tag{display:none}
+}
 </style></head>
 <body>
 <canvas id="window"></canvas><div id="shade"></div>
 <main id="hud" hidden>
-<header><div><div id="place" class="area">Ancestown</div><div id="task">Find the salt vent beyond the teeth.</div></div></header>
+<header><div><div id="place" class="area">Ancestown</div><div id="task">Find the bowel beyond the mines.</div></div></header>
 <div id="dot"></div><div id="way" hidden><i id="chev">◇</i><span id="pilot">Pip</span></div>
 <div id="words" role="status"></div>
 <button id="townHud" title="House calls (C)">Town</button><button id="hail" hidden></button>
@@ -172,27 +201,41 @@ h1,h2{font-size:51px;margin:10px 0}.story{font-size:15px;margin-bottom:14px}.pil
 <section id="menu" class="screen"><div class="intro">
 <div class="tag" id="label">A life inside the whale</div>
 <h1 id="title">Ancestown</h1>
-<div class="story" id="story">I sleep inside my grandmother’s jaw. When the whale turns, her teeth take the wind for us.<br><br>Today I tasted salt coming through a cut in the wall. I want to know what’s on the other side.</div>
+<div class="story" id="story">I sleep inside my grandmother’s jaw. When the whale turns, her teeth take the wind for us.<br><br>The miners say the sky runs past the end of the cut. Today I want to swim in it.</div>
 <button class="pill" id="start">Leave the nest <span>→</span></button>
 <button id="read">The shell ledger</button>
 <div id="menuLinks"><button id="townBtn">Neighbours</button><button id="farmBtn"><svg viewBox="0 0 24 24"><path d="M12 22Q9 9 21 3Q23 13 12 17M11 19Q10 9 2 9Q1 17 11 19M12 12Q11 3 7 2Q5 10 12 12"/></svg>Night farm</button><button id="saveBtn">Saved swims ↗</button></div>
 <div id="controls"><div id="keys"><b>WASD</b> swim &nbsp; <b>Drag / arrows</b> look &nbsp; <b>Q / R</b> dive / rise<br><b>Space</b> tail kick &nbsp; <b>Shift</b> brace &nbsp; <b>E</b> trade &nbsp; <b>P</b> pause &nbsp; <b>G</b> map &nbsp; <b>T</b> farm &nbsp; <b>C</b> chat</div><div id="mobileTip">Left pad to swim · drag to look · tap to trade</div></div>
 </div></section>
 <template id="proofNote"><aside>
-The tide, swimming and light calculations are written in Rattle. AnTT checked both routes in the tube model. The narrowest radius is 2.15 body lengths. The swimmer needs at most 1.13. That leaves a way through, even at full squeeze. Current, steering and the town’s shellwork are outside the proof.<br>
+The tide, swimming and light calculations are written in Rattle. AnTT checked both routes from the nest to the bowel in the tube model. The narrowest radius is 2.15 body lengths. The swimmer needs at most 1.13. That leaves a way through, even at full squeeze. Current, steering and the town’s shellwork are outside the proof.<br>
 <a href="https://github.com/minormobius/agent01/tree/claude/ancestown/ances/rattle" target="_blank" rel="noopener">Read the Rattle source and proof</a>
 </aside></template>
 <dialog id="book" aria-labelledby="chapter"><div class="tag" id="number"></div><h2 id="chapter"></h2><div id="sheet"></div><footer><button id="prev">← Back</button><button id="close" autofocus>Close</button><button id="next">Next →</button></footer></dialog>
 <dialog id="atlas" aria-label="Bowel atlas and saved swims">
-<div id="tabs"><button id="cutsTab">The cuts</button><button id="whaleTab">The whale</button><button id="savesTab">Saves</button><button id="fold" aria-label="Close map" autofocus>×</button></div>
+<div id="tabs"><button id="cutsTab">Cuts</button><button id="tractTab">Tract</button><button id="whaleTab">Whale</button><button id="savesTab">Saves</button><button id="fold" aria-label="Close map" autofocus>×</button></div>
 <div id="pages">
 <section id="cuts">
-<div id="chart"><span id="here"></span><span id="squeeze"></span><svg id="tunnels" viewBox="0 0 340 355" role="img" aria-label="Plan of the wall mines. The green arrow is you. The vent is at the top. Pink stars mark lamps."></svg></div>
+<div id="chart"><span id="here"></span><span id="squeeze"></span><svg id="tunnels" viewBox="0 0 340 355" role="img" aria-label="Plan of the wall mines. The green arrow is you. The bowel is at the top. Pink stars mark lamps."></svg></div>
 <div>
 <div class="tag" id="tally"></div>
 <h2>The lost lamps</h2>
-<p>Four miners went into the wall. Swim up to their pink lamps. Each one saves six light on the signal home.</p>
-<div id="lamps"></div><p id="memory" hidden></p><p class="fine" id="directions"></p>
+<p id="lampStory">Four miners went into the wall. Swim up to their pink lamps. Each one saves six light on the signal home.</p>
+<button id="toTract">Explore the main tract →</button><div id="lamps"></div><p id="memory" hidden></p><p class="fine" id="directions"></p>
+</div>
+</section>
+<section id="tract" hidden>
+<div id="tractPlate">
+<div id="tractRead"><span id="tractPlace"></span><span id="riverClock"></span></div>
+<svg id="river" viewBox="0 0 430 300" role="img" aria-label="The ileum enters from the left, the cecum is blind, and the colon runs right to the rectum. The mines meet the junction from below."></svg>
+</div>
+<div id="riverCopy">
+<div class="tag">The main tract</div>
+<h2>The lower sea</h2>
+<p id="riverStory"></p>
+<button id="line"></button>
+<div id="courses"></div>
+<p class="fine" id="courseNote"></p>
 </div>
 </section>
 <section id="whale" hidden>
@@ -261,11 +304,11 @@ The tide, swimming and light calculations are written in Rattle. AnTT checked bo
 </figure>
 <div class="measure"><div><b>35.4 m</b><small>Small intestine</small></div><div><b>39 cm</b><small>Cecum</small></div><div><b>3.04 m</b><small>Colon &amp; rectum</small></div></div>
 <p>The great road winds back on itself. Only once does it fork. A little blind bag hangs where the small bowel meets the large. We call it the lee.</p>
-<p>Our town clings to the lip of that bag. The miners dug the cuts. Nobody will say who opened the vent.</p>
-<button id="toCuts">Explore the wall mines →</button>
+<p>Our mines reach the junction. The last stretch of ileum carries food from the left. A meal blocks the way upstream. The colon and rectum lead to the sea.</p>
+<button id="fromWhale">Explore the main tract →</button> <button id="toCuts">Wall mines →</button>
 <details class="fine"><summary>Measurements &amp; field notes</summary>
 This drawing is a schematic. <a target="_blank" rel="noopener" href="https://doi.org/10.1515/mammalia-2015-0168">Pérez and colleagues</a> measured one young Antarctic minke. Its 35.4 metres of small intestine held 10.3 kg. Spread evenly at water density, that would fill a tube of radius 9.6 mm. Living tissue stretches and collapses. The radius of the living bowel will vary. In the same paper, the chart of total intestinal lengths puts a humpback at about 73 m and a fin whale at about 100 m.<br><br>
-<a target="_blank" rel="noopener" href="https://doi.org/10.2960/J.v22.a7">Icelandic fin whale data</a> suggest 15–18 hours from forestomach to anus. Three samples from the middle of the small intestine averaged 7.35% dry matter. Neither speed during a contraction nor viscosity was measured. The giant chambers, cuts, tide and breach to the sea are inventions.
+<a target="_blank" rel="noopener" href="https://doi.org/10.2960/J.v22.a7">Icelandic fin whale data</a> suggest 15–18 hours from forestomach to anus. Three samples from the middle of the small intestine averaged 7.35% dry matter. Neither speed during a contraction nor viscosity was measured. The bends and branches follow this layout. The widths, folds, current speeds and wall mines are imagined. You can swim the lower tract and the last stretch of ileum.
 </details>
 </section>
 <section id="saves" hidden>

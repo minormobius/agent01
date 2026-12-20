@@ -16,7 +16,7 @@ export const kin=[
   prayer:'Ila flashed once, long, then once again. Through the wall the lost answered her. Her lamp is dark now. We take turns.',
   job:'Forty-one mouths',request:'All forty-one eggs went clear this morning. I can see their eyes. Bring me one ripe bed of algae and I’ll take your family through the cuts for half my fee.',
   hello:'Hush. You can hear them turning inside the eggs. Like fat hitting a hot tooth.',
-  topic:'What’s the sea like?',story:'Nobody has ever brought a cup of it back. But there’s a place in the last cut where you can taste the salt on your own feet.'},
+  topic:'What’s the sea like?',story:'Nobody has ever brought a cup of it back. But there’s a place by the last ring where you can taste the salt on your own feet.'},
  {name:'Orr',role:'Keeper of names',home:'The listening loft',color:'#ff9dc8',sign:'--.',meaning:'Remember',ancestor:'Toll',
   prayer:'Toll washed the other three and laid himself across them. They say before he let go he asked us to remember that he liked to dance.',
   job:'The missing beat',request:'I’ve forgotten the answer to a lost child’s call. Pip teaches it to her hatchlings. Learn it from her, then flash it to me.',
@@ -63,6 +63,7 @@ export function greeting(s,i,wasHere,ctx){
  if(i===1&&s.comb===2)return 'My comb! Let me see if all the teeth are there.';
  if(i===2&&s.meal===1&&ctx.farm.growth===1)return 'I can smell green on you. Are you bringing that over here?';
  if(!wasHere)return kin[i].hello;
+ if(i===0&&ctx.called)return 'I saw your star go by. I flashed “come in” until the whole field was answering me.';
  if(i===0&&ctx.debt)return 'The clerk was here again. I told her we’re still using your shell.';
  if(i===0&&ctx.farm.broods===3)return 'Dawn slept with the lamps last night. I told the carpenter to keep his measuring string to himself.';
  if(i===0&&s.promise)return s.promise===1?'You promised a star. I’ve told the little ones which way to look.':'I’ve put another hook in the ceiling. You said you’d stay.';

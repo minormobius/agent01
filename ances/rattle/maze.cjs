@@ -35,8 +35,8 @@ from Prim.Native.Nat use ℕ
 abbrev pub town : ℕ
 town = ${ids[0]}
 
-abbrev pub sea : ℕ
-sea = ${ids[1]}
+abbrev pub mouth : ℕ
+mouth = ${ids[1]}
 
 pub data Tunnel : ℕ → ℕ → ℕ → ℕ → Type 0 where
 `;

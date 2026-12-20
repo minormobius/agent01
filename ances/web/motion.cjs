@@ -10,7 +10,8 @@ function motion(terrain,heart) {
   out.y=heart.vertical(s,Math.sin(t*.31),Math.cos(x+y),eddy,squeeze);
   out.z=heart.surge(s,tail,p,squeeze);
  }
- return {radiance:heart.radiance,bloom:heart.bloom,drift:heart.drift,clearance:terrain.clearance,phase,pressure,currents,
+ return {lumenPhase:(t,x)=>heart.lumen_phase(t%14,x),convey:heart.convey,pinch:heart.pinch,pulse:heart.pressure,
+  radiance:heart.radiance,bloom:heart.bloom,drift:heart.drift,clearance:terrain.clearance,phase,pressure,currents,
   required:heart.required,velocity:heart.velocity,light:heart.light,exposure:heart.exposure};
 }
 module.exports={motion};

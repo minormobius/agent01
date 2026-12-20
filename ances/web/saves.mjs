@@ -1,3 +1,5 @@
+import {stations,marks} from './navigation.js';
+import {OUTLET} from './tract.js';
 import {decodeHouse} from './neighbours.js';
 import {decodeField} from './crop.js';
 // Same lexicon and codec as Hoop, with an independent, non-seed record key.
@@ -13,13 +15,13 @@ const indices=(v,n)=>Array.isArray(v)&&v.length<=n&&new Set(v).size===v.length&&
 // explicitly so a foreign record can't attach extra data to the next upload.
 export function decode(v,clearance){
  if(!v||v.version!==1||!integer(v.saved,1,8640000000000000)||
-    !triple(v.pos,70)||v.pos[2]<-57.33||v.pos[2]>18||!(clearance(...v.pos)>.1)||
+    !triple(v.pos,102)||v.pos[0]>OUTLET+.01||v.pos[2]<-99||v.pos[2]>18||!(clearance(...v.pos)>.1)||
     !triple(v.vel,40)||!range(v.sim,0,1e7)||!range(v.yaw,-1e7,1e7)||!range(v.pitch,-1.58,1.58)||
     !range(v.light,0,100)||!integer(v.debt,0,36)||!range(v.cooldown,0,1)||
     typeof v.paid!=='boolean'||typeof v.follow!=='boolean'||!indices(v.eaten,12)||
-    !indices(v.lamps,4)||!indices(v.visited,22)||!integer(v.target,-1,3)||
+    !indices(v.lamps,4)||!indices(v.visited,stations.length)||!integer(v.target,-1,marks.length-1)||
     ![null,'alone','signal','keeper'].includes(v.ending)||!integer(v.record,0,7)||(v.ending==='keeper'&&v.farm?.broods!==3)||
-    !Array.isArray(v.flags)||v.flags.length>40||!v.flags.every(k=>typeof k==='string'&&k.length<64))
+    !Array.isArray(v.flags)||v.flags.length>64||!v.flags.every(k=>typeof k==='string'&&k.length<64))
   throw Error('Unrecognized swim');
  const {version,saved,pos,vel,sim,yaw,pitch,light,debt,cooldown,paid,follow,eaten,lamps,visited,target,ending,record,flags}=v;
  return {version,saved,pos,vel,sim,yaw,pitch,light,debt,cooldown,paid,follow,eaten,lamps,visited,target,ending,record,flags,

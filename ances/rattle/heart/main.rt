@@ -70,6 +70,26 @@ fn drift(flow: f32, weight: f32) -> f32 {
     (0.23 + 0.22 * clamp((flow + 1.0) / 10.0)) * weight
 }
 
+// The main channel runs left to right. A squeeze takes 0.12 s per body
+// length to travel downstream. The host passes x in [-56, 86].
+fn lumen_phase(t: f32, x: f32) -> f32 {
+    let p = t + 6.0 - x * 0.12;
+    if p < 0.0 { p + 14.0 } else if p >= 14.0 { p - 14.0 } else { p }
+}
+
+// Friction near the lining and the blind sac shelter a returning swimmer.
+// The withdrawal before a wave briefly reverses the centre stream.
+fn convey(p: f32, radial: f32, shelter: f32) -> f32 {
+    let r = clamp(radial);
+    let draw = bell((p - 8.7) / 0.72);
+    let current = 1.38 + 8.72 * pressure(p) - 2.35 * draw;
+    current * (1.0 - 0.91 * r * r) * (1.0 - 0.97 * clamp(shelter))
+}
+
+fn pinch(p: f32, radius: f32) -> f32 {
+    0.32 * radius * pressure(p)
+}
+
 // Native smoke checks. Distinct failures have distinct exit statuses.
 fn main() -> u8 {
     let peak = pressure(10.85);
@@ -85,5 +105,9 @@ fn main() -> u8 {
     if radiance(0.0, 0.0, 1.0) != 4.0 { return 10; }
     if bloom(0.5, 1.0, 15.0) != 1.0 { return 11; }
     if drift(8.0, 1.0) < 0.4 { return 12; }
+    if lumen_phase(0.0, 75.0) != 11.0 { return 13; }
+    if convey(10.85, 0.0, 0.0) < 9.9 { return 14; }
+    if convey(10.85, 1.0, 0.0) > 1.0 { return 15; }
+    if pinch(10.85, 8.0) < 2.55 { return 16; }
     0
 }
