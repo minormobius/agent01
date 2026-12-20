@@ -1,5 +1,6 @@
 {
   "paper": "seven-triangles",
   "apply": false,
+  "what": "the paper record's thumbnail becomes the link card, seven/papers/p1/og.png; version 1 is untouched",
   "note": "Read by rxiv-seven-publish.yml on a push that changes this file. false: pack, check against expected.json, and print what would be written. true: write the records. Set it back to false after a publish."
 }
