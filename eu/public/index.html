@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Europa Atlas — Explore Jupiter’s icy moon</title>
+    <meta
+      name="description"
+      content="Search Europa’s named features, measure distances, and inspect stereo elevations on a map built from Voyager and Galileo observations."
+    />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="home.css" />
+    <meta property="og:image" content="https://eu.mino.mobi/europa.jpg" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute">
+      <defs>
+        <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></symbol>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" /></symbol>
+      </defs>
+    </svg>
+    <header>
+      <a class="brand" href="/"><img src="mark.svg" alt="" />Europa Atlas</a>
+      <nav aria-label="Main">
+        <a href="/" aria-current="page">Overview</a><a href="/map/">Map</a><a href="#data">Data sources</a>
+      </nav>
+      <a class="external" href="https://mino.mobi"
+        >mino.mobi <svg><use href="#up" /></svg
+      ></a>
+    </header>
+    <main>
+      <section class="hero">
+        <canvas id="sky" aria-hidden="true"></canvas>
+        <div class="moon">
+          <img
+            src="europa.jpg"
+            alt="A Galileo mosaic of Europa’s icy surface crossed by reddish fractures"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="intro">
+          <div class="mono kicker">Jupiter II &nbsp;/&nbsp; Galilean moon</div>
+          <h1>Europa</h1>
+          <p>
+            Explore the fractured ice of Jupiter’s ocean moon through spacecraft imagery and measured terrain.
+          </p>
+          <a class="launch" href="/map/"
+            ><svg viewBox="0 0 24 24"><path d="m2 5 6-3 8 3 6-3v17l-6 3-8-3-6 3ZM8 2v17m8-14v17" /></svg>Open
+            map<svg><use href="#arrow" /></svg
+          ></a>
+        </div>
+        <dl class="stats">
+          <div>
+            <dt>Mean radius</dt>
+            <dd>1,560.8 <span>km</span></dd>
+          </div>
+          <div>
+            <dt>Orbital period</dt>
+            <dd>3.55 <span>days</span></dd>
+          </div>
+          <div>
+            <dt>Named features</dt>
+            <dd>129</dd>
+          </div>
+        </dl>
+
+        <a href="#imagery" class="credit mono"
+          ><svg viewBox="0 0 24 24">
+            <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          Galileo SSI &nbsp; / &nbsp; PIA19048</a
+        >
+      </section>
+      <section class="featured">
+        <div class="title">
+          <h2>Featured regions</h2>
+          <div class="step">
+            <button id="prev" aria-label="Previous regions">
+              <svg><use href="#arrow" /></svg></button
+            ><button id="next" aria-label="Next regions">
+              <svg><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </div>
+        <div id="cards"></div>
+      </section>
+      <section id="data">
+        <div>
+          <span class="mono kicker">Data sources</span>
+          <h2>How much of Europa have we mapped?</h2>
+          <p>
+            We can trace fractures across much of Europa. Measuring their height takes overlapping views from
+            different angles. The ten stereo models in this atlas cover
+            <strong>less than 0.09% of the surface</strong> across nine areas. Their valid cells total about
+            27,000 km² before subtracting overlap at Conamara Chaos.
+          </p>
+          <p>
+            Each model has its own height reference. Compare heights within a single model. Outside the
+            colored areas, this atlas has no elevation readings.
+          </p>
+          <p>
+            NASA’s <a href="https://science.nasa.gov/mission/europa-clipper/">Europa Clipper</a> is due at
+            Jupiter in 2030. Over 49 planned flybys, its
+            <a href="https://doi.org/10.5194/egusphere-egu25-20919">imaging team aims</a> to photograph at
+            least 90% of Europa at 100 m per pixel or finer. Stereo coverage for measuring relief will be more
+            limited.
+          </p>
+        </div>
+        <div class="sources">
+          <article id="imagery">
+            <h3>
+              <a
+                href="https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Europa_Voyager_GalileoSSI_global_mosaic_500m_pds3.lbl"
+                >Voyager &amp; Galileo imagery ↗</a
+              >
+            </h3>
+            <p>
+              The USGS global mosaic uses a 500 m grid. Only about 14% of Europa has been photographed at that
+              resolution or better. The mosaic has gaps near the south pole. Zoom in for 17
+              <a
+                href="https://stac.astrogeology.usgs.gov/api/collections/galileo_usgs_photogrammetrically_controlled_mosaics"
+                >controlled Galileo mosaics</a
+              >
+              at 6–179 m per pixel. Older and newer products can shift at their edges.
+            </p>
+            <p>
+              Cover image <a href="https://images.nasa.gov/details/PIA19048">PIA19048</a> by
+              NASA/JPL-Caltech/SETI Institute. The color mosaic includes reconstructed color in gaps.
+            </p>
+          </article>
+          <article>
+            <h3>
+              <a
+                href="https://stac.astrogeology.usgs.gov/api/collections/galileo_usgs_photogrammetrically_controlled_dtms"
+                >USGS stereo terrain ↗</a
+              >
+            </h3>
+            <p>
+              Five Galileo stereo models, with estimated vertical precision of 36–100 m depending on the site.
+              Effective horizontal resolution is typically two to three grid intervals.
+              <a href="https://doi.org/10.3390/rs13245097">Read the evaluation.</a>
+            </p>
+          </article>
+          <article>
+            <h3><a href="https://doi.org/10.17632/fdzhc3wywr.1">Additional stereo surveys ↗</a></h3>
+            <p>
+              Gregor Steinbrügge (2020), Digital Terrain Models of Europa from Galileo stereo images, Mendeley
+              Data v1, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Five grids
+              extracted, colored and shaded for display. The Conamara detail uses nearest-neighbor
+              reprojection. These older models may be offset from newer imagery.
+            </p>
+          </article>
+          <article>
+            <h3><a href="https://planetarynames.wr.usgs.gov/GIS_Downloads">IAU place names ↗</a></h3>
+            <p>
+              USGS Gazetteer of Planetary Nomenclature. Coordinates are planetocentric, east-positive from 0°
+              to 360°. Distances follow great circles on a 1,560.8 km sphere.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="/"><img src="mark.svg" alt="" />Europa Atlas</a><a href="/map/">Open map ↗</a>
+    </footer>
+    <script src="home.js"></script>
+  </body>
+</html>

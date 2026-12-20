@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Surface map — Europa Atlas</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/vendor/leaflet.css" />
+    <link rel="stylesheet" href="/base.css" />
+    <link rel="stylesheet" href="map.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/" aria-label="Europa Atlas home"
+        ><img src="/mark.svg" alt="" /><span>Europa Atlas</span></a
+      >
+      <div id="searchBox">
+        <form role="search">
+          <svg viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 6 6" /></svg
+          ><input
+            aria-label="Search Europa"
+            type="search"
+            autocomplete="off"
+            placeholder="Search Europa or enter lat, lon"
+            id="q"
+          />
+        </form>
+        <div id="results" class="panel list" hidden></div>
+      </div>
+      <div class="tools">
+        <button id="measure" aria-label="Measure distance" title="Measure distance">
+          <svg viewBox="0 0 24 24"><path d="m2 16 14-14 6 6L8 22ZM6 12l3 3m1-7 2 2m2-6 3 3" /></svg
+          ><span>Measure</span>
+        </button>
+        <button id="share" title="Copy map link" aria-label="Copy map link">
+          <svg viewBox="0 0 24 24">
+            <path d="m10 13 4-4m-6 1-3 3a4.25 4.25 0 0 0 6 6l3-3m-4-8 3-3a4.25 4.25 0 0 1 6 6l-3 3" /></svg
+          ><span>Share</span>
+        </button>
+        <a href="/#data" aria-label="Data sources" title="Data sources"
+          ><svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 11v5m0-9v.3" /></svg
+        ></a>
+      </div>
+    </header>
+    <main>
+      <div id="map" aria-label="Interactive map of Europa"></div>
+      <div id="left">
+        <div class="panel modes">
+          <button id="surveys" aria-expanded="false">
+            <svg viewBox="0 0 24 24"><path d="M1 18 9 5l5 8 3-5 6 10Zm5-8 3 2 3-2" /></svg>Terrain sites
+            <span>9</span><svg viewBox="0 0 24 24"><path d="m6 10 6 6 6-6" /></svg>
+          </button>
+          <button id="layers" title="Map layers" aria-label="Map layers" aria-expanded="false">
+            <svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5" /></svg>
+          </button>
+        </div>
+        <div class="panel list" id="sites" hidden></div>
+        <div class="panel" id="options" hidden>
+          <label><input type="checkbox" id="names" checked />Place names</label>
+          <label><input type="checkbox" id="markers" checked />Terrain sites</label>
+          <label><input type="checkbox" id="detail" checked />Regional imagery</label>
+          <label><input type="checkbox" id="grid" />Coordinate grid</label>
+          <details>
+            <summary>Galileo image index</summary>
+            <div id="sequences"></div>
+          </details>
+        </div>
+      </div>
+      <div id="widget" class="panel" hidden>
+        <div class="row">
+          <strong id="siteName"></strong><button id="closeSite" aria-label="Close terrain">×</button>
+        </div>
+        <div class="tabs"><button id="photo">Imagery</button><button id="relief">Elevation</button></div>
+        <div id="legend">
+          <div class="spectrum"></div>
+          <div class="row"><span id="lo"></span>Local height<span id="hi"></span></div>
+          <label id="opacity"
+            >Opacity <input type="range" min="0" max="100" value="88" aria-label="Terrain opacity"
+          /></label>
+        </div>
+        <div class="row" id="meta"></div>
+      </div>
+      <div class="panel" id="distance" hidden>
+        <div class="row">
+          <strong>Measure distance</strong><button aria-label="Stop measuring" id="stop">×</button>
+        </div>
+        <div id="total" role="status"></div>
+        <div id="profile" hidden>
+          <canvas height="140" width="400" aria-label="Relative height along the measured path"></canvas>
+          <div class="row"><span></span><span></span></div>
+        </div>
+        <div id="actions" hidden><button id="undo">Undo</button><button id="clear">Clear</button></div>
+      </div>
+      <div class="panel zoom">
+        <button id="reset" title="Global view" aria-label="Global view">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <ellipse cx="12" cy="12" rx="4" ry="9" />
+            <path d="M3 12h18" />
+          </svg>
+        </button>
+        <button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button>
+      </div>
+      <div id="notice" role="status" class="panel" hidden></div>
+      <footer>
+        <div id="scale"></div>
+        <span id="coords"></span><a href="/#data">NASA · USGS · IAU</a>
+      </footer>
+    </main>
+    <script src="/vendor/leaflet.js"></script>
+    <script type="module" src="map.js"></script>
+  </body>
+</html>

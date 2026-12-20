@@ -7308,6 +7308,39 @@
         "canvas",
         "math"
       ]
+    },
+    {
+      "n": "Europa Atlas",
+      "u": "https://eu.mino.mobi",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-20",
+      "b": "2026-12-20",
+      "surface": "eu",
+      "d": "Explore the ice of Jupiter’s moon Europa and see where spacecraft have measured relief. The atlas explains how much terrain stereo imaging can resolve.",
+      "tags": [
+        "maps",
+        "science",
+        "wasm"
+      ]
+    },
+    {
+      "n": "Europa surface map",
+      "u": "https://eu.mino.mobi/map/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-20",
+      "b": "2026-12-20",
+      "surface": "eu",
+      "p": "Europa Atlas",
+      "d": "Search the IAU gazetteer, inspect Galileo stereo elevations and measure great-circle distances on Europa.",
+      "tags": [
+        "maps",
+        "rattle",
+        "wasm"
+      ]
     }
   ],
   "notListed": [

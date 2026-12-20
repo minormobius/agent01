@@ -2005,6 +2005,21 @@
         ".github/workflows/deploy-kata.yml"
       ],
       "status": "NEW (2026-10-31): a plain route from the start (no custom-domain slot). Lean's engine is a copy of four's IRIS⁴."
+    },
+    {
+      "surface": "eu",
+      "dir": "eu",
+      "endpoint": "eu.mino.mobi",
+      "type": "frontend",
+      "branch": "claude/europa",
+      "uses": [],
+      "provides": null,
+      "paths": [
+        "eu/**",
+        ".github/workflows/deploy-eu.yml",
+        "scripts/route-dns.mjs"
+      ],
+      "note": "Europa Atlas. Static assets under eu/public, with a Rattle WebAssembly module, Voyager and Galileo imagery and local stereo terrain."
     }
   ],
   "unmanaged": {

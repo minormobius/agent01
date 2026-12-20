@@ -6,7 +6,7 @@
 # Surface index — where everything lives
 
 Every independently-deployed surface in this repo, generated from
-[`deploy-registry.json`](../deploy-registry.json). **118 surfaces.**
+[`deploy-registry.json`](../deploy-registry.json). **119 surfaces.**
 
 This is the index to read first. Root [`CLAUDE.md`](../CLAUDE.md) carries the
 rules that apply everywhere; the per-surface **Docs** column below carries the
@@ -64,6 +64,7 @@ deliberately doesn't have one, because a hand-kept list rots and this doesn't.
 | `duck` | frontend | `duck` | [duck.mino.mobi](https://duck.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`duck/CLAUDE.md`](../duck/CLAUDE.md) | Two WebGPU games on one worker (`duck`, custom_domain duck.mino.mobi). Pure-static, no build, no secrets… |
 | `duffel-proxy` | backend | `workers/duffel-proxy` | [air.mino.mobi](https://air.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`workers/duffel-proxy/CLAUDE.md`](../workers/duffel-proxy/CLAUDE.md) | CORS/auth proxy for the Duffel flight-search API — holds the bearer token as a worker secret so the browser never sees it. Backs the flights explorer. |
 | `empathy` | frontend | `empathy` | [empath.mino.mobi](https://empath.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`empathy/CLAUDE.md`](../empathy/CLAUDE.md) | See Bluesky as anyone sees it… |
+| `eu` | frontend | `eu` | [eu.mino.mobi](https://eu.mino.mobi) | `claude/europa` | [`eu/CLAUDE.md`](../eu/CLAUDE.md) | Explore the ice of Jupiter’s moon Europa and see where spacecraft have measured relief. The atlas explains how much terrain stereo imaging can resolve. |
 | `fable` | frontend | `fable` | [fable.mino.mobi](https://fable.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`fable/CLAUDE.md`](../fable/CLAUDE.md) | Generated two-player card games, each certified by simulated opponents to end, reward skill and play fair, and then played against the bot that certified it. |
 | `farm` | frontend | `farm` | [farm.mino.mobi](https://farm.mino.mobi) | `claude/farmville-atproto-game-745mcr` | [`farm/CLAUDE.md`](../farm/CLAUDE.md) | Harvestople — farming on ATProto. Plant real organisms that grow on the wall clock, mine the seven planetary metals, brew Galenic alchemy from what you harvest, and post your deeds to Bluesky… |
 | `farm-next` | frontend | `farm` | [farm-next.mino.mobi](https://farm-next.mino.mobi) | `claude/farm-next` | [`farm/CLAUDE.md`](../farm/CLAUDE.md) | Harvestople's testing table. Petition a change from inside the farm and the town council builds it here — live within the hour, playable with your real save… |
