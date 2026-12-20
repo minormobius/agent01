@@ -1327,6 +1327,15 @@ for games, and this is a modelling programme with publications to come. The game
   ceryllium-8's binding, the aged analogues over our aged Sun, S5's), `a4lateText`, `noSunText`, `failText` (the three
   defects). Main-text rule: on the present network or not in the main text, one clock, no dated notices; the one exception
   left is §4's edge comparison (f02 / f02s), flagged until he3fs lands.
+  **The widgets brought to the restructure (PI, 2026-12-20: "fix it all").** `/abundance/` and `/compare/` carry a
+  "Conditional (2026-12-20)" notice (no standing core lights the ash, cores past ~1.52 collapse, S5; the pages are S6's chain,
+  frozen); the hub's and catalogue's lines say conditional; the book's landing (genpages.py: "Heavy 4D cores don't explode as
+  our white dwarfs do", give back reopened, rock) and chapter 15's heavy section (gennuclei.py, a "revised" note) likewise.
+  **The strong dial's chain is now the present network's:** `atom/tools/ppfusion.mjs dialchain` rewrites only the chain in
+  `strong/data.js` (a Sun-paced zone at each baked strength, the default G₄, burnt to the end of its hydrogen, summed by
+  element; `dial` uses the same `netChain`). One bar a strength (the old two draws were nuclei.mjs's chain, before the
+  network; kept in ppfusion.json `sunPace`). On it: s 1.5152 18.4 MK → gluorine 98%; s 1.55 11.9 MK → element 8 73%,
+  darbon 22%, helium 5%; from s 1.6 helium ≥ 98%.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,
