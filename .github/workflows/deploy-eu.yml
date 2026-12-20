@@ -61,6 +61,7 @@ jobs:
                curl -fsS https://eu.mino.mobi/paper/layers/ | cmp - public/paper/layers/index.html &&
                curl -fsS https://eu.mino.mobi/paper/layers/layers.pdf | cmp - public/paper/layers/layers.pdf &&
                curl -fsS https://eu.mino.mobi/paper/rxiv.pdf | cmp - public/paper/rxiv.pdf &&
+               curl -fsS https://eu.mino.mobi/paper/europa.zip | cmp - public/paper/europa.zip &&
                curl -fsS https://eu.mino.mobi/terrain.wasm | cmp - public/terrain.wasm; then
               echo "Verified eu.mino.mobi"; exit 0
             fi

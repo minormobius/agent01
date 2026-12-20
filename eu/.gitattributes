@@ -5,3 +5,4 @@ public/frost/*.u8 binary
 public/paper/layers/*.bin binary
 public/paper/layers/*.pdf binary
 papers/layers/*.bin binary
+public/paper/0.3/rxiv.pdf binary

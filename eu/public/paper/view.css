@@ -288,7 +288,7 @@ button:disabled {
   box-shadow: 0 3px 10px #0005;
   scroll-margin: 24px;
 }
-#pages img + img {
+.sheet + .sheet {
   margin-top: 20px;
 }
 #text {
@@ -497,12 +497,12 @@ button:disabled {
     padding: 0;
     overflow: auto;
   }
-  #pages img {
+  .sheet {
     width: calc(100% * var(--scale, 1));
     max-width: none;
     scroll-margin: 56px;
   }
-  #pages img + img {
+  .sheet + .sheet {
     margin-top: 8px;
   }
   #text {
@@ -863,4 +863,41 @@ body:has(#draw[open]) {
 #draw #meltNote {
   color: #ffc296;
   margin-top: 6px;
+}
+
+.sheet {
+  position: relative;
+  scroll-margin: 24px;
+}
+.sheet a {
+  position: absolute;
+  border-bottom: 1px solid #11666c66;
+}
+.sheet a:hover, .sheet a:focus-visible {
+  background: #00baa930;
+  outline: 2px solid #126f74;
+}
+.tools {
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: #ffad90;
+}
+.tools summary {
+  font-weight: 570;
+  cursor: pointer;
+}
+.tools a {
+  display: block;
+  padding: 9px 0 3px 15px;
+  color: #bceae6;
+}
+.archive {
+  margin-top: 14px;
+  color: #a6b5c3;
+  font-size: 13px;
+}
+.archive a { text-decoration: underline; text-underline-offset: 3px; }
+.tools :is(a,summary):hover, .archive a:hover { color: white; }
+@media (max-width:850px) {
+  .sheet { scroll-margin: 56px; }
 }

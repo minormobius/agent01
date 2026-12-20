@@ -1182,5 +1182,496 @@
     "DOI": "10.1029/2007jf000831",
     "URL": "https://doi.org/10.1029/2007jf000831",
     "container-title": "Journal of Geophysical Research: Earth Surface"
+  },
+  {
+    "id": "floes",
+    "type": "article-journal",
+    "title": "Conamara Chaos Region, Europa: Reconstruction of mobile polygonal ice blocks",
+    "author": [
+      {
+        "given": "N. A.",
+        "family": "Spaun"
+      },
+      {
+        "given": "J. W.",
+        "family": "Head"
+      },
+      {
+        "given": "G. C.",
+        "family": "Collins"
+      },
+      {
+        "given": "L. M.",
+        "family": "Prockter"
+      },
+      {
+        "given": "R. T.",
+        "family": "Pappalardo"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1998
+        ]
+      ]
+    },
+    "DOI": "10.1029/1998GL900176",
+    "container-title": "Geophysical Research Letters",
+    "volume": "25",
+    "page": "4277-4280",
+    "issue": "23"
+  },
+  {
+    "id": "ppr",
+    "type": "article-journal",
+    "title": "Thermophysical properties of the Europa surface constrained by Galileo photopolarimeter-radiometer temperature measurements",
+    "author": [
+      {
+        "given": "L.",
+        "family": "Lange"
+      },
+      {
+        "given": "S.",
+        "family": "Piqueux"
+      },
+      {
+        "given": "P. O.",
+        "family": "Hayne"
+      },
+      {
+        "given": "C.",
+        "family": "Mergny"
+      },
+      {
+        "given": "A.",
+        "family": "Le Gall"
+      },
+      {
+        "given": "F.",
+        "family": "Schmidt"
+      },
+      {
+        "given": "J.",
+        "family": "Rathbun"
+      },
+      {
+        "given": "J.",
+        "family": "Spencer"
+      },
+      {
+        "given": "T.",
+        "family": "Nordheim"
+      },
+      {
+        "given": "K.",
+        "family": "Sorli"
+      },
+      {
+        "given": "S.",
+        "family": "Howes"
+      },
+      {
+        "given": "C.",
+        "family": "Howett"
+      },
+      {
+        "given": "C. S.",
+        "family": "Edwards"
+      },
+      {
+        "given": "P. R.",
+        "family": "Christensen"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.1051/0004-6361/202660450",
+    "container-title": "Astronomy &amp; Astrophysics",
+    "volume": "713",
+    "page": "A123"
+  },
+  {
+    "id": "webb",
+    "type": "article-journal",
+    "title": "JWST Reveals Spectral Tracers of Recent Surface Modification on Europa",
+    "author": [
+      {
+        "given": "Richard J.",
+        "family": "Cartwright"
+      },
+      {
+        "given": "Charles A.",
+        "family": "Hibbitts"
+      },
+      {
+        "given": "Bryan J.",
+        "family": "Holler"
+      },
+      {
+        "given": "Ujjwal",
+        "family": "Raut"
+      },
+      {
+        "given": "Tom A.",
+        "family": "Nordheim"
+      },
+      {
+        "given": "Marc",
+        "family": "Neveu"
+      },
+      {
+        "given": "Silvia",
+        "family": "Protopapa"
+      },
+      {
+        "given": "Christopher R.",
+        "family": "Glein"
+      },
+      {
+        "given": "Erin J.",
+        "family": "Leonard"
+      },
+      {
+        "given": "Lorenz",
+        "family": "Roth"
+      },
+      {
+        "given": "Chloe B.",
+        "family": "Beddingfield"
+      },
+      {
+        "given": "Geronimo L.",
+        "family": "Villanueva"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "DOI": "10.3847/PSJ/adcab9",
+    "container-title": "The Planetary Science Journal",
+    "volume": "6",
+    "page": "125",
+    "issue": "5"
+  },
+  {
+    "id": "sinter",
+    "type": "article-journal",
+    "title": "LunaIcy: Exploring Europa’s Icy Surface Microstructure through Multiphysics Simulations",
+    "author": [
+      {
+        "family": "Mergny",
+        "given": "Cyril"
+      },
+      {
+        "family": "Schmidt",
+        "given": "Frédéric"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "The Planetary Science Journal",
+    "volume": "5",
+    "issue": "10",
+    "page": "216",
+    "DOI": "10.3847/PSJ/ad6d6d"
+  },
+  {
+    "id": "lattice",
+    "type": "article-journal",
+    "title": "The blinking crystallinity of Europa: A competition between irradiation and thermal alteration",
+    "author": [
+      {
+        "given": "Cyril",
+        "family": "Mergny"
+      },
+      {
+        "given": "Frédéric",
+        "family": "Schmidt"
+      },
+      {
+        "given": "Félix",
+        "family": "Keil"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.icarus.2025.116700",
+    "container-title": "Icarus",
+    "volume": "441",
+    "page": "116700"
+  },
+  {
+    "id": "oxygen",
+    "type": "article-journal",
+    "title": "Oxygen production from dissociation of Europa’s water-ice surface",
+    "author": [
+      {
+        "given": "J. R.",
+        "family": "Szalay"
+      },
+      {
+        "given": "F.",
+        "family": "Allegrini"
+      },
+      {
+        "given": "R. W.",
+        "family": "Ebert"
+      },
+      {
+        "given": "F.",
+        "family": "Bagenal"
+      },
+      {
+        "given": "S. J.",
+        "family": "Bolton"
+      },
+      {
+        "given": "S.",
+        "family": "Fatemi"
+      },
+      {
+        "given": "D. J.",
+        "family": "McComas"
+      },
+      {
+        "given": "A.",
+        "family": "Pontoni"
+      },
+      {
+        "given": "J.",
+        "family": "Saur"
+      },
+      {
+        "given": "H. T.",
+        "family": "Smith"
+      },
+      {
+        "given": "D. F.",
+        "family": "Strobel"
+      },
+      {
+        "given": "S. D.",
+        "family": "Vance"
+      },
+      {
+        "given": "A.",
+        "family": "Vorburger"
+      },
+      {
+        "given": "R. J.",
+        "family": "Wilson"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "DOI": "10.1038/s41550-024-02206-x",
+    "container-title": "Nature Astronomy",
+    "volume": "8",
+    "page": "567-576",
+    "issue": "5"
+  },
+  {
+    "id": "vapor",
+    "type": "article-journal",
+    "title": "A Stable H₂O Atmosphere on Europa’s Trailing Hemisphere From HST Images",
+    "author": [
+      {
+        "given": "Lorenz",
+        "family": "Roth"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "DOI": "10.1029/2021GL094289",
+    "container-title": "Geophysical Research Letters",
+    "volume": "48",
+    "issue": "20"
+  },
+  {
+    "id": "escape",
+    "type": "article-journal",
+    "title": "A measurement of water vapour amid a largely quiescent environment on Europa",
+    "author": [
+      {
+        "given": "L.",
+        "family": "Paganini"
+      },
+      {
+        "given": "G. L.",
+        "family": "Villanueva"
+      },
+      {
+        "given": "L.",
+        "family": "Roth"
+      },
+      {
+        "given": "A. M.",
+        "family": "Mandell"
+      },
+      {
+        "given": "T. A.",
+        "family": "Hurford"
+      },
+      {
+        "given": "K. D.",
+        "family": "Retherford"
+      },
+      {
+        "given": "M. J.",
+        "family": "Mumma"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "DOI": "10.1038/s41550-019-0933-6",
+    "container-title": "Nature Astronomy",
+    "volume": "4",
+    "page": "266-272",
+    "issue": "3"
+  },
+  {
+    "id": "eclipse",
+    "type": "paper-conference",
+    "title": "Thermal Redistribution and Recrystallization of Ice on Europa's Surface",
+    "author": [
+      {
+        "given": "Paul",
+        "family": "Hayne"
+      },
+      {
+        "given": "Kya",
+        "family": "Sorli"
+      },
+      {
+        "given": "Richard",
+        "family": "Cartwright"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.5194/egusphere-egu26-14922",
+    "container-title": "EGU General Assembly 2026, EGU26-14922"
+  },
+  {
+    "id": "stereo",
+    "type": "article-journal",
+    "title": "How Well Do We Know Europa’s Topography? An Evaluation of the Variability in Digital Terrain Models of Europa",
+    "author": [
+      {
+        "given": "Michael T.",
+        "family": "Bland"
+      },
+      {
+        "given": "Randolph L.",
+        "family": "Kirk"
+      },
+      {
+        "given": "Donna M.",
+        "family": "Galuszka"
+      },
+      {
+        "given": "David P.",
+        "family": "Mayer"
+      },
+      {
+        "given": "Ross A.",
+        "family": "Beyer"
+      },
+      {
+        "given": "Robin L.",
+        "family": "Fergason"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "DOI": "10.3390/rs13245097",
+    "container-title": "Remote Sensing",
+    "volume": "13",
+    "page": "5097",
+    "issue": "24"
+  },
+  {
+    "id": "inset",
+    "type": "dataset",
+    "title": "Digital Terrain Models of Europa from Galileo stereo images",
+    "author": [
+      {
+        "family": "Steinbrügge",
+        "given": "Gregor"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "container-title": "Mendeley Data, version 1",
+    "DOI": "10.17632/fdzhc3wywr.1"
+  },
+  {
+    "id": "iapws",
+    "type": "report",
+    "title": "Revised Release on the Pressure along the Melting and Sublimation Curves of Ordinary Water Substance",
+    "author": [
+      {
+        "literal": "IAPWS"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2011
+        ]
+      ]
+    },
+    "container-title": "R14-08(2011)",
+    "URL": "https://iapws.org/public/documents/MdUFK/MeltSub2011.pdf"
   }
 ]

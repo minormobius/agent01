@@ -1,6 +1,6 @@
 # Source and assumption guide
 
-The keys match citations in paper.md and the 24 records in references.json. The bundle stores bibliographic metadata and links. It includes no third-party full texts. Where sources disagree or emphasize different mechanisms, the experiment retains the uncertainty.
+The keys match citations in paper.md and the 36 records in references.json. The bundle stores bibliographic metadata and links. It includes no third-party full texts. Where sources disagree or emphasize different mechanisms, the experiment retains the uncertainty.
 
 ## Measured quantities and conditional comparisons
 
@@ -64,3 +64,20 @@ order to bound the computation. The test matching the ice generator and
 the full-history control were prompted by the reference speed reversal.
 The no-memory run, stronger cooling and shifted melt onset are exploratory
 follow-ups. None of these tests uses a held-out measurement of Europa.
+
+## Ice motion and the surface in draft 0.4
+
+| Key and location | Use and limits |
+|---|---|
+| [floes · Spaun et al.](https://doi.org/10.1029/1998GL900176), abstract | 139 polygons, travel fractions, turns and qualitative directions. The three tests use regional summaries. The detection limits, the block positions and the post hoc direction windows are ours. |
+| [inset · Steinbrügge](https://doi.org/10.17632/fdzhc3wywr.1), Mendeley Data v1 | Nearest-neighbor reprojection of the Conamara detail, distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See eu/etl/build.py and eu/public/data/sites.json for the survey URLs, grid bounds, other extracts and missing values. |
+| [stereo · Bland et al.](https://doi.org/10.3390/rs13245097) | Inter-model variability and limits of Galileo stereo elevations. The inset's sample spacing gives no accuracy estimate. |
+| [ppr · Lange et al.](https://doi.org/10.1051/0004-6361/202660450), [preprint v2](https://arxiv.org/abs/2604.14374v2), figures 2a and 3 | The four comparison temperatures and maps are read from figures. The [replication archive](https://doi.org/10.7910/DVN/QE5QXM) was unavailable to us. The hash, sampling and color thresholds are in eu/papers/frost/digitize.py. These pixels are secondary estimates. |
+| [iapws · R14-08(2011)](https://iapws.org/public/documents/MdUFK/MeltSub2011.pdf), equations 1 and 6 | Pure ice Ih melting and sublimation curves. The salt offset and free sublimation assumptions are separate. |
+| [oxygen · Szalay et al.](https://doi.org/10.1038/s41550-024-02206-x) | Oxygen production estimate from Juno. Our chemical equivalent, assumed damage pattern, return fractions and intact yield have distinct roles. |
+| [vapor · Roth](https://doi.org/10.1029/2021GL094289) and [escape · Paganini et al.](https://doi.org/10.1038/s41550-019-0933-6) | Context for a tenuous and variable water component. No plume source or pressure field is fitted here. |
+| [webb · Cartwright et al.](https://doi.org/10.3847/PSJ/adcab9) | Shallow 3.1 µm signal, deeper 1.65 µm signal and radiation timescale. The comparison windows were selected after reading the paper. |
+| [sinter · Mergny and Schmidt](https://doi.org/10.3847/PSJ/ad6d6d) and [lattice · Mergny et al.](https://doi.org/10.1016/j.icarus.2025.116700) | Motivate tracking warm intervals, grain bonding and crystal order separately. The illustrative annealing law follows the form associated with Schmitt et al. (1989), ESA SP-302, p. 65. See eu/public/frost/methods.md for its coefficients and assumptions. |
+| [eclipse · Hayne and Sorli](https://doi.org/10.5194/egusphere-egu26-14922) | Related conference abstract. The equinox geometry and ratios are our own calculation. |
+
+The block study uses a separate selection protocol in eu/papers/ice/protocol.md. The full contact law, original failures, extensions and sensitivity settings are in eu/public/ice/methods.md. The 32 terrain trials are indexed in eu/public/paper/layers/trace.json. Figures 7 and 8 use eu/papers/layers/samples.bin. No irradiance or topography measurement selects a ridge seed or infrared multiplier.

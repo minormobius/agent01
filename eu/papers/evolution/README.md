@@ -114,3 +114,13 @@ contrast, grain, burst and mobility. All ranges are inclusive.
   Figures 4–6. The numerical results, including those of the additional
   tests, are conditional on these exploratory choices. The maps are
   invented. All scripts use relative paths and the same Atlas solver.
+
+## Draft 0.4
+
+The combined manuscript reuses the frozen 0.3 thermal and ocean tables.
+See REVIEW.md for the subsequent trials and their provenance. The last
+two figures come from public/paper/layers. Install requirements.txt for
+the proof builder, which uses PyMuPDF to carry URL annotations from the
+PDF to the scalable web pages. Check chapters.json against the final page
+breaks when editing. The review package is built by package_study.py from
+the same proof, the local experiment sources and the archived ice table.

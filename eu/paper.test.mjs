@@ -7,18 +7,18 @@ assert.ok(html.includes(read("./papers/evolution/mirror.html").toString().trim()
 assert.ok(html.includes('href="https://tangled.org/morphyxmino.bsky.social/inventing-europa"'));
 const refs = JSON.parse(asset("references.json"));
 const unique = new Set(refs.map((r) => r.id));
-assert.equal(unique.size, 24);
+assert.equal(unique.size, 36);
 for (const key of unique) {
   assert.ok(html.includes('id="ref-' + key + '"'), key);
   assert.ok(html.includes('href="#ref-' + key + '"'), key);
 }
 for (const [, id] of html.matchAll(/(?:href="#|data-text=")([a-z0-9-]+)"/g))
   if (id.startsWith("draw-"))
-    assert.ok(Number(id.slice(5)) >= 1 && Number(id.slice(5)) <= 4096);
+    assert.ok(/^draw-([1-9]\d*)(-varied)?$/.test(id) && Number(id.split("-")[1]) <= 4096);
   else assert.ok(html.includes('id="' + id + '"'), id);
-assert.equal((html.match(/<math\b/g) || []).length, 172);
-assert.equal((html.match(/<figure\b/g) || []).length, 6);
-assert.equal((html.match(/<table>/g) || []).length, 7);
+assert.equal((html.match(/<math\b/g) || []).length, 211);
+assert.equal((html.match(/<figure\b/g) || []).length, 8);
+assert.equal((html.match(/<table>/g) || []).length, 9);
 assert.doesNotMatch(
   html,
   /draft\.invalid|<merror|math-error|<!--MANUSCRIPT-->/,
@@ -41,12 +41,26 @@ for (const file of [
 ]) {
   assert.deepEqual(asset(file), read("./papers/evolution/" + file));
 }
+assert.equal((html.match(/class="sheet"/g) || []).length, 20);
+assert.equal((html.match(/class="live"/g) || []).length, 8);
+assert.match(html, /0\.4<\/span> · Audit pending/);
+const proof = html.split('<div id="pages">')[1].split("</div>")[0];
+for (const url of ["interior/", "map/?site=inset", "evolution/", "ocean/", "ice/?draw=110",
+                   "surface/?draw=110", "frost/?layer=net&amp;cell=4704", "paper/layers/?ir=0.75"])
+  assert.ok(proof.includes('href="https://eu.mino.mobi/' + url), url);
+assert.ok(proof.includes('href="#draw-110"'));
+for (const file of ["comparison.png", "reversal.png"])
+  assert.deepEqual(asset(file), asset("layers/" + file));
+for (const file of ["rxiv.pdf", "europa.zip"]) {
+  assert.ok(html.includes('href="0.3/' + file + '"'));
+  assert.ok(asset("0.3/" + file).length > 1000000);
+}
 for (const path of ["", "evolution/"])
   assert.match(
     read("./public/" + path + "index.html").toString(),
     /href="\/paper\/"/,
   );
-for (let i = 1; i <= 14; i++) {
+for (let i = 1; i <= 20; i++) {
   const svg = asset("page-" + i + ".svg").toString();
   assert.match(svg, /^<svg /);
   assert.ok(svg.includes("</svg>"));
@@ -64,7 +78,13 @@ console.log(
 for (const file of [
   "Inventing-Europa.pdf",
   "SHA256SUMS",
-  "AUDIT.md",
+  "REVIEW.md",
+  "scenarios.csv",
+  "neutral-forcing.json",
+  "eu/papers/layers/samples.bin",
+  "eu/papers/frost/digitize.py",
+  "eu/public/ice/forcing.json",
+  "eu/papers/evolution/archive/0.3-AUDIT.md",
   "eu/papers/evolution/verify.mjs",
 ])
   assert.ok(asset("europa.zip").includes(file));

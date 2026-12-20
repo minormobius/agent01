@@ -1,18 +1,20 @@
 ---
 title: "Inventing Europa"
-subtitle: "How tides shape a hidden ocean and its seafloor"
+subtitle: "From tidal heating to frost at Conamara Chaos"
 bibliography: references.json
 status: Unreviewed working draft
-date: "Working draft 0.3 · 20 December 2026"
+date: "Working draft 0.4 · 20 December 2026"
 ---
 
 ## Abstract
 
-How much can two ocean histories differ if they leave Europa with nearly identical ice thicknesses? We couple a bulk thermal model to synthetic ocean boundaries and a two-layer circulation calculation. Of 4,096 paired draws, 540 pass liquid, ice and inertia checks under both early and delayed tidal heating. Inertia alone selects the same pairs. Their final ice thicknesses differ by a median of 0.52 km, yet in 62 pairs only early heating produces a metal core. In a separate experiment, rock power compared with conductive loss through a fully frozen shell correctly classifies 4,064 of 4,082 initially wet outcomes after 500 Myr without tides. Doubling the prescribed heat loss changes the survival result substantially. In 128 paired basins, later heating gives faster currents today but less cumulative sediment export under fixed transport assumptions. Matching the heating history used to generate ice relief removes the speed advantage in 126 pairs. The maps expose a dependence on our synthetic geography. All results describe model behavior with uncalibrated material and transport laws.
+What can broken ice and frost tell us about the ocean beneath Europa? We test how far information about tidal heating survives a sequence of forward models. Of 4,096 paired histories, 540 meet the same present-day constraints under early and delayed heating. Their ice thicknesses differ by a median of 0.52 km. Only the early history forms a metal core in 62 pairs. In 128 synthetic basins, a change to the ice geometry removes the apparent speed advantage of delayed tides in 126. Of 158,760 ice-motion trials, 71 match three summaries of disrupted blocks at Conamara Chaos. Only nine avoid extreme motions. At one stereo survey, adding ridges between elevation samples increases shade. The same ridges can raise or lower sublimation depending on infrared exchange between slopes. These reversals identify assumptions that would need independent tests before surface patterns could constrain an ocean history.
 
 ## Scope and evidence
 
-Can gradual heating separate a cold moon into rock, ocean and ice, and what could we infer about the motion of the rock from those layers alone? We explore this question with a deliberately small forward model. Our seafloor and ice underside are synthetic. The [Atlas surface map](https://eu.mino.mobi/#data) displays published mosaics and stereo elevations separately. Neither enters these simulations.
+A ridge casts a shadow. It also blocks some of the cold sky and radiates toward nearby ice. To ask which effect wins, we need the shape of the ridge, the optical properties of its surface and the temperature of the surrounding slopes. Galileo constrains parts of this problem. The remaining choices can change even the sign of the answer.
+
+We use five models. A radial section gives a reference structure. A time-dependent energy budget generates histories. A circulation model moves water and sediment between synthetic boundaries. A local ice model converts stresses into hypothetical block motions. Finally, a surface model traces sunlight and water exchange on terrain shaped by those motions. The [Atlas map](https://eu.mino.mobi/map/) displays published mosaics and local stereo elevations. Only the surface experiment uses measured topography. No surface observation supplies the shape of the seabed or the underside of the ice.
 
 The experiment starts **after assembly**, at the present mass and radius. Slow growth in a replenished circumjovian disk motivates cold starts [@origin]. Thermal release of water from hydrated rock and late segregation of metal are plausible outcomes [@metamorphic; @trinh]. Partial differentiation is also consistent with geophysical and chemical modeling [@petricca]. We allow these possibilities without specifying a particular accretion chronology.
 
@@ -20,9 +22,9 @@ Galileo induction supports a salty ocean [@ocean]. Doppler tracking constrains t
 
 ### What does this model add?
 
-Coupled thermal and orbital evolution has been studied for decades [@orbitheat]. The cold-start calculations of @trinh already track ocean and core formation. Other studies generate plausible seafloors to predict gravity signals [@seafloor] and simulate transport of heat through the ocean to the ice [@mantleice]. This experiment asks a narrower question. With identical ingredients, how large a difference in ocean chronology can survive simple checks on the final state?
+Coupled thermal and orbital evolution has been studied for decades [@orbitheat]. The cold-start calculations of @trinh already track ocean and core formation. Other studies generate plausible seafloors to predict gravity signals [@seafloor] and simulate transport of heat through the ocean to the ice [@mantleice]. We hold the ingredients fixed within each pair, change the onset of heating and ask which consequences remain distinguishable when we vary the next model in the sequence.
 
-We compare paired histories, derive a heat balance criterion for freezing and test whether faster currents today imply more sediment movement over time. The map generator assigns local features from a seed and a few global scalars. No observation selects one seed. The visual realism of a feature provides no evidence for its existence.
+We compare paired histories, derive a heat balance criterion for freezing and test whether faster currents today imply more sediment movement over time. The map generator assigns local features from a seed and a few global scalars. The same logic extends to regional ice displacement and to the relief between survey points. No observation selects one seed. The visual realism of a feature provides no evidence for its existence.
 
 Table 1 separates measured inputs from quantities we prescribe or generate.
 
@@ -34,12 +36,21 @@ Table 1 separates measured inputs from quantities we prescribe or generate.
 | Liquid depth, segregated metal and heat flux | Quantities calculated for each time step |
 | Seafloor and underside relief | Synthetic counterparts of two unobserved boundaries |
 | Currents, bed changes and basal melting | Responses to prescribed spatial heating and transport laws |
+| Reconstructed block motions | Regional comparison with synthetic ice tracers |
+| Stereo heights and published thermal maps | Local elevation anchors and partial coverage of surface properties |
+| Meter-scale ridges and frost | Generated terrain and modeled exchange on that terrain |
 
 : Table 1. Evidence and assumptions used by the simulator.
 
 ## Methods
 
 We separate the long-term heat balance, the tests for motion and the generation of relief. The first advances reservoirs of energy and material. The second estimates which instabilities are possible under stated material assumptions. Only the third uses a geographic seed. The ocean calculation then takes the heat budget and generated relief as inputs. This separation lets us change a speculative landscape without changing a heat budget.
+
+### A reference section through Europa
+
+The [interactive cutaway](https://eu.mino.mobi/interior/) separates three material boundaries from the five calculations above. In the example a metal core of radius 450 km lies inside rock, an 81 km ocean and 29 km of ice. Assign densities of 7,000, 1,030 and 930 kg/m³ to metal, water and ice. Solve for a uniform rock density by subtracting their masses from the total and dividing by the remaining volume. In each layer integrate $dP/dr=-\rho GM(r)/r^2$ from zero surface pressure, with $M(r)$ the enclosed mass. The result is continuous across the boundaries. Other partitions can meet the same mass constraint.
+
+At the ice base, 35.8 MPa gives 268.5 K after subtracting an assumed 1.8 K salinity correction from the melting curve [@iapws]. The ocean follows an approximate adiabat. Uniform heating in the rock supplies 225 GW by conduction above an isothermal core. With ice conductivity $651/T$ in SI units we solve for the additional uniform ice heating needed to reach 100 K at the surface. These are steady reference profiles. The time-dependent [thermal experiment](https://eu.mino.mobi/evolution/) shares the mass and radius and calculates its own boundaries.
 
 ### Reservoirs and initial state
 
@@ -360,6 +371,111 @@ We then set $V_t$ to zero in both map generators at every epoch and reran all 12
 
 The speed reversal is thus evidence about a choice in the generator. An observed map of ice thickness or a coupled ice and ocean calculation would provide a much stronger test of the imposed correlation.
 
+## Can broken ice distinguish the histories?
+
+Broken bands in an image of Conamara Chaos can be followed across gaps. Matching their ends gives some indication of how far the pieces moved. In a reconstruction of 139 polygons, @floes report that 78% translated, most by 1–5 km, and 81% rotated, with a mean turn of about 11°. We use the summaries in their abstract. We lack the individual correspondences and uncertainties. The displacements tell us neither when a piece moved nor the stress on it today.
+
+### From ocean cells to moving blocks
+
+Return to **all 540 pairs**. For both onsets we regenerate the ocean with the draw's transport settings. We retain 25 cells on a 5 by 5 grid of 2° spacing centered at 9° N, 87° E. These supply upper-layer velocity $\mathbf v$, initial ice thickness $H_0$, net heat anomaly $q$ and a separate heat redistribution $m$ proportional to the anomaly in $|\mathbf v|/(0.03+|\mathbf v|)$ for speed in m/s. The scale for this last term is 0.65 times the sum of the mean rock and ice tidal heat inputs per area. The two heat terms share inputs. Accumulated sediment displacement plays no role here.
+
+We apply one Myr of steady forcing. Subtract $(q+m)\Delta t/(\rho_w L)$ from $H_0$, limiting the change to 10% in either direction. The anomalies have zero global area mean before clipping. At the inner nine cells we approximate gravitational spreading of a floating shell and current drag by the horizontal traction
+
+$$
+\mathbf f=-\rho_i g H (1-\rho_i/\rho_w)\nabla H+\rho_w C_d |\mathbf v|\mathbf v .
+$$
+
+Here $H$ is the perturbed thickness. Use ice and water densities of 917 and 1,000 kg/m³, $L=334$ kJ/kg, $g=1.315$ m/s² and $C_d=0.0025$. The regional gradients come from cells about 54 km apart. We interpolate them onto 139 jittered tracers in a 100 km square. Their positions, sizes, contact angles, loads and softness are generated with seed 1610. Their common count with the reconstruction permits a comparison of fractions only.
+
+The leading eccentricity tide produces an oscillating plane stress with prescribed elastic responses. On two opposing contacts of each tracer, we remove traction during opening. For compression $N>0$ the transmitted excess has the sign of tangential stress and magnitude $\max(0,|\tau|-5\,000-0.45N)$ in Pa. We integrate active intervals analytically over a cycle. Half the difference of the two averages drives translation along the contact. Half their sum drives rotation. The [ice methods](https://eu.mino.mobi/ice/methods.md) give the stress tensor, phase convention and load distribution.
+
+Displacement scales with traction times mobile thickness and duration divided by effective viscosity. We assume 1 km and 100 kyr. The viscosity uses a conductive temperature proxy at 83% of the global mean ice thickness and a 60 kJ/mol activation energy. Longer exposure can mimic softer ice. The first rotation law, using contact torque alone, failed. We then added local spin, half the curl of a displacement fit to four neighbors. Spin alone also failed. The combined law risks counting the same motion twice. Blocks do not collide or feed back on the flow.
+
+### A narrow and unstable match
+
+We count translations of at least 0.5 km and turns of at least 3°. Require both fractions within ten percentage points of the published summaries and a strict majority of movers traveling 1–5 km. These are our tolerances. We vary contact pressure from 3% to 100% of the weight of 300 m of ice at seven settings. Reference viscosities at 230 K advance in quarter decades. Both original matches sit at the soft edge. We extended the grid after seeing that result.
+
+| Log viscosity in Pa s | Trials | Travel | Also turn | No extreme |
+|:---|---:|---:|---:|---:|
+| 15.50–19.00 | 113,400 | 3,602 | 2 | 0 |
+| 14.00–15.25 | 45,360 | 3,981 | 69 | 9 |
+| Combined | 158,760 | 7,583 | 71 | 9 |
+
+: Table 8. Successive screens for the combined law. Travel includes both translation checks. The final diagnostic flags any individual displacement over 10 km or rotation over 90°.
+
+The 71 matches represent 42 endpoints from 34 parent draws. No pair passes with identical pressure and viscosity. Allow those properties to differ and **eight parents pass under either onset**. Repeating with ten other layouts gives 58–176 matches. Tightening the fraction tolerances to five points leaves three, all with extreme motions. Fractional counts from this grid cannot serve as probabilities for the timing of tides.
+
+Of the nine cases without a flag, two also have mean inward motion at radii of at least 40 km and clockwise travel within 25 km. Compare [early 3928](https://eu.mino.mobi/ice/?draw=3928&onset=0.5&pressure=0.06&eta=14&layer=region) with [late 1513](https://eu.mino.mobi/ice/?draw=1513&onset=3.5&pressure=0.06&eta=15&layer=region). Widening the inner radius to 30 km reverses the sign for 1513. Draw 3928 lies at the new viscosity boundary. These directional tests were chosen after the initial screen and reuse the same source.
+
+| Change to the ice calculation | Passes | Original matches retained |
+|:---|---:|---:|
+| Full calculation | 71 | 71 |
+| Remove current drag | 71 | 71 |
+| Also remove redistribution by currents | 91 | 37 |
+| Also remove the net heat anomaly | 113 | 1 |
+| Remove only periodic contact stress | 0 | 0 |
+| Regenerate roof without integrated tidal heating | 128 | 12 |
+
+: Table 9. Overlap requires the same draw, onset, pressure and viscosity. The first three removals are cumulative. The last two start from the full calculation.
+
+Removing direct drag leaves every passing decision unchanged. Changing the treatment of heat alters which histories pass. Simply counting how many cases survive would conceal this dependence. The final control repeats the test of the ocean roof above. Just 12 of the 71 passes survive a change in that generator.
+
+## A water budget for the surface
+
+Europa has a tenuous oxygen atmosphere. Ultraviolet observations suggest a persistent water component on the trailing hemisphere [@vapor]. Direct searches have also recorded long periods without a detection [@escape]. A grain can shed water into near vacuum while other molecules arrive from distant ice. We calculate gross release, incoming water and net mass change separately.
+
+### How much of the thermal map is measured?
+
+Galileo photopolarimeter-radiometer (PPR) observations at several local times constrain surface properties through a thermal model [@ppr]. We could not retrieve the [replication files](https://doi.org/10.7910/DVN/QE5QXM). We digitized figures 2a and 3 of the [second preprint version](https://arxiv.org/abs/2604.14374v2). Removing common brightness and matching the color scale gives approximate Bond albedo $A$ and thermal inertia $\Gamma$. Each 2° cell requires 72 usable samples out of 144 on each map. We recover 3,621 of 16,200 cells, or **30.67% by area**. The [coverage mask](https://eu.mino.mobi/frost/?scope=world&layer=mapped) shows where this worked. Elsewhere we interpolate broad hemispheric and latitude trends described in the [surface methods](https://eu.mino.mobi/frost/methods.md).
+
+We repeat an equinox day at 5.2 au in 144 phase bins with a 2.90 h central eclipse. At each surface point the absorbed direct irradiance, internal heat and infrared input from surrounding terrain balance thermal emission, sublimation and downward conduction. We advance a vertical column by backward Euler over ten orbits with a nonlinear radiating boundary, emissivity 0.9 and latent heat of 2.83 MJ/kg. The free sublimation flux is
+
+$$
+J(T)=p_i(T)/\sqrt{2\pi R_v T}.
+$$
+
+Use pure ice vapor pressure [@iapws], $R_v=461.52$ J/(kg K) and unit accommodation. Average $J$ over time and convert to compact ice at 920 kg/m³. Holding a grain at 125 K would release 0.106 µm per Earth year. At 130 K the equivalent is 0.671 µm. Brief warm periods matter disproportionately.
+
+At 0.1° N, 330° E, the retrieved properties give an afternoon prediction of 115.9 K against 121.1 K read from the figure. Three evening predictions are 2.1–2.6 K cold. Varying albedo by up to 0.04, inertia by up to 20 SI units and distance from 4.95 to 5.45 au leaves 13 of 243 combinations within 2 K of all four readings. Even those 13 span a factor of 4.5 in annual sublimation. This comparison reuses the retrieval observations. It lacks the actual observation geometry and a withheld test.
+
+### Fresh arrivals on a shrinking surface
+
+On the [global release map](https://eu.mino.mobi/frost/?scope=world&layer=loss), area-mean gross thermal release $S$ is 0.02881 µm/yr. Rank cells by $S$ and integrate to exactly 1% of the area, splitting the final cell. That area supplies 56.53% of the release. Dark pixels, mixed materials and color-reading errors could strongly affect this concentration. Removing the eclipse raises the mean to 0.03021 µm/yr. The eclipse thus suppresses release by 4.61% relative to uninterrupted illumination. On every other row and column, varying only assumed albedos in gaps by 0.03 in either direction changes the suppression from 2.42% to 8.19%. See also the eclipse analysis in the conference abstract by @eclipse.
+
+Return 95% of thermally released water using an area-normalized Gaussian in chord distance with width 95 km. This approximates collisionless transport. Juno implies oxygen production of $12\pm6$ kg/s [@oxygen]. At two water molecules per oxygen molecule the central value corresponds to 0.01513 µm/yr of water conversion. We distribute this term with an assumed radiation index $D=1+0.5\sin\lambda\cos\phi$ in east longitude and latitude. We also assume intact ejection of $0.010D$ µm/yr and uniform return of half its global mean. Chemical conversion need not imply atmospheric escape.
+
+Let $F$ be total arrival and $B$ total removal. The mean of $F-B$ is −0.02157 µm/yr. In the reference run 3.37% of the area gains ice. Across 27 choices of transport width, return fraction and oxygen production, the gaining fraction spans 0.20–8.01%. Those choices carry no probability weights.
+
+For a well-mixed 10 µm layer initially free of recent arrivals, set $U=\max(F,B)$. The returned fraction after $t$ years is $(F/U)[1-\exp(-Ut/10)]$ with rates in µm/yr. Crystal order follows a separate competition between thermal annealing and radiation damage [@lattice]. We adopt a 15-day damage time at unit exposure motivated by the shallow Webb signal [@webb]. A third proxy compares exchanged ice with a 100 µm grain to illustrate bonding [@sinter]. The surface renderer uses these fields to vary scattering and roughness. They cannot determine composition or grain size.
+
+Our order proxy is higher south of the equator in two windows near Tara and Powys, as is the reported shallow 3.1 µm signal. We selected those windows after reading the study. We have no spectral transfer calculation or match to individual footprints. The deeper 1.65 µm feature has a different pattern. This qualitative comparison cannot date the ice.
+
+## Following one history to a ridge
+
+Select [draw 110](https://eu.mino.mobi/paper/#draw-110), the first case in draw order to pass the motion screen without an extreme flag. Early heating leaves 24.32 km of ice, 114.66 km of liquid and no separated metal core. The [upper ocean](https://eu.mino.mobi/ocean/?start=440&water=8.1&bound=25&metal=7&radio=0.95&viscosity=20.5&seed=300402&memory=135&contrast=0.65&grain=25&burst=3.5&mobility=1&onset=0.5&x=400&y=121&level=ice) moves at 4.17 mm/s in the central regional cell. With 6% pressure and log viscosity 14.5, [114 blocks translate and 99 turn](https://eu.mino.mobi/ice/?draw=110&onset=0.5&pressure=0.06&eta=14.5). The rotation count lies exactly at the lower cutoff. This case misses the inward direction.
+
+### Holding a survey fixed
+
+At [8.981645° N, 85.720824° E](https://eu.mino.mobi/map/?site=inset&view=8.981645,85.720824,9&path=8.981645,85.720824/8.981645,85.730824) we use a reprojected Galileo stereo model [@inset]. Its 30 m grid gives relative heights with the usual limitations of stereo reconstruction [@stereo]. The thermal retrieval leaves a gap here. We use the regional estimates even though the elevation has local constraints.
+
+In the [walkthrough](https://eu.mino.mobi/surface/?draw=110&style=shear&phase=89) we carry inherited ridges with the blocks, break their margins and orient younger fissures across estimated extension. We interpolate the residual between generated and surveyed height at every valid grid center and add it to the generated field. This forces agreement at the samples. Any number of invented ridge patterns can satisfy that identity. Even the nine cases without a motion flag reach maximum shear strains of 0.62–0.95, challenging the small-strain interpretation.
+
+The [local frost calculation](https://eu.mino.mobi/frost/?layer=net&cell=4704) uses 97 by 97 samples at 2 m spacing. We trace 48 horizon directions out to 63 grid intervals and integrate the projected fraction of visible sky $V$. Arrival scales with $V$ at fixed global supply. Local release does not feed back into the global map. At the central point the reference peak is 129.36 K. The model loses about 5.6 µm in a century while new arrivals supply 27% of the mixed layer. A nine-case test changing albedo by ±0.03 and inertia by ±25% yields peaks of 124.26–134.70 K and release of 0.0095–0.3852 µm/yr, a factor of 40.
+
+![Figure 7. Gross thermal release on the same 30 m stereo grid interpolated smoothly (left) and with generated ridges (right). Seed 1, full estimated infrared exchange, 50 mW/m² internal heat. The color scale is logarithmic.](comparison.png){#fig-7 live="https://eu.mino.mobi/paper/layers/?ir=1&seed=1&heat=default"}
+
+### Why the sign changes
+
+Estimate incoming radiation from terrain as $b(1-V)\epsilon^2\sigma T_{\rm flat}^4$, using a flat reference column at the same location. This treats a sunlit wall and a shaded wall of the same geometry alike. We cross smooth interpolation and three ridge seeds with four values of $b$ and two heat inputs. The 32 trials use identical elevation anchors. We chose the intermediate multipliers after the extremes gave opposite results.
+
+At $b=1$ the first ridge field raises the fraction of geometrical daylight in terrain shade from 15.2% to 20.5%. Yet mean gross release rises from 0.06234 to 0.07211 µm/yr. The warmest parts dominate. The most active tenth of the samples supplies 34% of the release on ridged ice against 26% on smooth ice.
+
+![Figure 8. Three possible ridge fields relative to the smooth control at the same infrared multiplier. Each marker averages 9,409 samples at 50 mW/m². Lines connect trials.](reversal.png){#fig-8 live="https://eu.mino.mobi/paper/layers/?ir=0.75&seed=1&heat=default"}
+
+At full strength the ridges increase sublimation by 11.1–17.2%. Set the [infrared control to 75%](https://eu.mino.mobi/paper/layers/?ir=0.75&seed=1&heat=default) and the differences become −0.7%, −11.9% and −2.5%. At half strength they span −9.5% to −24.8%. The reversal survives weighting by estimated sloping area and substituting draw 110's global mean of 25.98 mW/m². The latter assumes immediate transmission of internal heat to the surface. The smallest contrast is too close to zero for a confident physical interpretation.
+
+More shade alone cannot tell us whether neighboring slopes lose more ice. A useful next test would compute the fraction of radiation exchanged by each pair of visible slopes, solve for their temperatures together and predict observations at withheld Sun angles. The values of $b$ here locate a sensitivity in our approximation. They give no estimate of the true exchange.
+
 ## Verification and limits
 
 Halving the thermal step to 0.5 Myr in the original six examples changes final rock temperature by less than 0.018 K, ice by less than 0.0002 km, ocean by less than 0.006 km and core radius by less than 0.008 km. The maximum absolute fractional energy residual across the three main Monte Carlo branches stays below $3\times10^{-10}$. We repeated the interruption with half steps for all draws within 0.05 of heat balance, both melt cases and every 64th draw. Across these 227 histories the final liquid depth changes by at most 0.038 km. No frozen or wet classification changes.
@@ -368,11 +484,15 @@ The flow tests recover an exact constant-coefficient solution, check transport a
 
 The strongest numerical result is the heat balance test for freezing under this conductive law. Its apparent success depends on the same physics generating both the predictor and the histories. Heating partition, ice convection, salt, solidus, pressure and the uncertain rheology of rock all require independent constraints. The sediment calculations have additional uncertainties in cohesion, supply and the duration of high stresses. None of these experiments measures Europa's age, volcanic activity or erosion rates.
 
+For ice motion, 512 phases reproduce the analytic travel and joint classifications on the original grid. For six flat thermal columns, increasing time and depth resolution and doubling the number of orbits changes peak temperature by at most 0.040 K. These checks cannot establish that the ice geometry, material law or heat exchange is right. The largest uncertainties enter where one model hands a quantity to the next. Roof geometry affects currents, heat redistribution changes which ice cases pass, and the treatment of nearby slopes determines the sign of the ridge contrast. A photographically convincing scene supplies no additional constraint.
+
 ## Reproducibility and authorship
 
-Use the [draw explorer](https://eu.mino.mobi/paper/#draw-1) to compare individual trajectories, the [thermal simulator](https://eu.mino.mobi/evolution/) to vary the interior, and the [ocean viewer](https://eu.mino.mobi/ocean/) to inspect maps. The [source bundle](https://eu.mino.mobi/paper/europa.zip) contains the equations as executable code, tests, complete draw tables, plots, manuscript and Typst input. The underlying models are eu-evolution-1 and eu-ocean-1. The interruption and material tests are optional extensions used for this draft.
+The [source bundle](https://eu.mino.mobi/paper/europa.zip) and [Tangled repository](https://tangled.org/morphyxmino.bsky.social/inventing-europa) include executable models, trial tables, a source guide, checksums, review instructions and Typst input. The [draw explorer](https://eu.mino.mobi/paper/#draw-1) links individual trajectories to the model controls. The [companion experiment](https://eu.mino.mobi/paper/layers/) compares the 32 surfaces. The reference section is independent. All subsequent transfers are one way, with separate clocks for thermal evolution, block motion and frost.
 
-The project originator proposed the experiment. OpenAI Codex implemented it and prepared the analysis, figures and prose under that direction. Scientific review and authorship remain open.
+The [Rattle implementation note](https://eu.mino.mobi/paper/layers/#rattle) traces the two-point map profile. A 978-byte WebAssembly module handles coordinate indexing, color normalization and parts of spherical distance calculations. JavaScript runs the physics and generates terrain. Python prepares data and plots. WebGL renders the walkthrough. At the example pin, the map reports −83 m in the local survey datum and a 269 m route. These are a sampled height and a spherical distance. The continuous surface can differ between survey centers.
+
+The project originator proposed the experiment. OpenAI Codex implemented it and prepared the analysis, figures and prose under that direction. The earlier review applies to [draft 0.3](https://eu.mino.mobi/paper/0.3/rxiv.pdf) alone. Draft 0.4 awaits independent audit. Authorship remains open.
 
 ## References
 

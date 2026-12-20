@@ -1,20 +1,21 @@
 # Inventing Europa
 
-**How tides shape a hidden ocean and its seafloor** · Working draft 0.3 · 20 December 2026
+**From tidal heating to frost at Conamara Chaos** · Working draft 0.4 · 20 December 2026
 
-[Read the PDF](Inventing-Europa.pdf) · [Interactive paper](https://eu.mino.mobi/paper/) · [Explore the draws](https://eu.mino.mobi/paper/#draw-1) · [Audit](AUDIT.md)
+[Read the PDF](Inventing-Europa.pdf) · [Interactive paper](https://eu.mino.mobi/paper/) · [Review guide](REVIEW.md) · [Sources](eu/papers/evolution/SOURCES.md)
 
-Can two ocean histories leave almost the same ice thickness today? In
-540 pairs passing our checks, the median difference is 0.52 km. In 62
-pairs only early heating produces a metal core. The inertia interval
-alone selects these same 540 pairs. A separate test shows how the
-assumed shape of the ice underside affects predicted current speeds.
+**Awaiting independent audit.** How much of an ocean history can survive in a patch of broken ice? Explore [draw 110](https://eu.mino.mobi/paper/#draw-110), inspect the [ice motion](https://eu.mino.mobi/ice/?draw=110&onset=0.5&pressure=0.06&eta=14.5) and [change the heat exchanged between slopes](https://eu.mino.mobi/paper/layers/?ir=0.75&seed=1&heat=default). The calculated effect of extra ridges on sublimation changes sign while the stereo survey stays fixed.
 
-These results describe a model. We generate synthetic seafloors and ice
-undersides from seeded noise, prescribed heating and the thermal histories.
-The [surface atlas](https://eu.mino.mobi/#data) uses previously assembled
-Voyager and Galileo mosaics and published stereo elevations. Those data
-are separate from this experiment and are not in the package.
+This package includes the five models, the manuscript, eight figures, 4,096 paired draws, 158,760 ice trials and 32 terrain runs. These are conditional calculations. Map imagery and visualization textures are hosted separately. No photograph is needed for the numerical experiments.
+
+| Stage | Interactive view | Implementation and data |
+|---|---|---|
+| Reference interior | [Cutaway](https://eu.mino.mobi/interior/) | eu/public/interior/model.mjs |
+| Thermal history | [Time evolution](https://eu.mino.mobi/evolution/) | eu/papers/evolution and eu/public/evolution |
+| Currents and sediment | [Ocean](https://eu.mino.mobi/ocean/?view=bed) | eu/public/ocean and eu/papers/ocean |
+| Block motion | [Conamara](https://eu.mino.mobi/ice/) | eu/public/ice, eu/papers/ice, scenarios.csv and neutral-forcing.json |
+| Water exchange | [Global coverage](https://eu.mino.mobi/frost/?scope=world&layer=mapped) · [Frost](https://eu.mino.mobi/frost/?layer=net&cell=4704) | eu/public/frost and eu/papers/frost |
+| Connections | [Survey](https://eu.mino.mobi/map/?site=inset) · [Walkthrough](https://eu.mino.mobi/surface/?draw=110&style=shear&phase=89) · [Slope comparison](https://eu.mino.mobi/paper/layers/) | eu/public/data, eu/public/surface, eu/papers/layers and eu/public/paper/layers |
 
 ## Check the results
 
@@ -24,8 +25,13 @@ The tests use local files and require no npm dependencies.
 ```sh
 sha256sum -c SHA256SUMS
 node eu/papers/evolution/verify.mjs
+node eu/interior.test.mjs
 node eu/evolution.test.mjs
 node eu/ocean.test.mjs
+node eu/ice.test.mjs
+node eu/frost.test.mjs
+node eu/layers.test.mjs
+node eu/rattle/wasm.cjs --check
 node eu/papers/evolution/build.mjs --check
 ```
 
@@ -34,7 +40,9 @@ the reported selection counts and key thermal and circulation comparisons
 from the CSVs. The remaining commands exercise the solvers and regenerate
 the small sweep in memory.
 
-## Repeat the experiments
+See [REVIEW.md](REVIEW.md) for full numerical replays, including the ice, frost and terrain comparisons. Byte comparisons used Node 24.22.3 on Linux x86-64. The [Rattle build notes](eu/papers/layers/README.md) document the compiler for regenerating intermediate code.
+
+## Repeat the thermal and circulation experiments
 
 See the [experiment guide](eu/papers/evolution/README.md),
 [transport methods](eu/public/ocean/methods.md) and
@@ -52,6 +60,7 @@ node eu/papers/evolution/stress.mjs
 node eu/papers/ocean/bench.mjs > benchmark.csv
 cmp benchmark.csv eu/papers/ocean/results.csv
 python eu/papers/evolution/plots.py
+python eu/papers/layers/figures.py
 node eu/papers/evolution/verify.mjs
 ```
 
@@ -79,5 +88,7 @@ support the paper build. The full Atlas website is hosted separately.
 The project originator proposed the experiment. OpenAI Codex implemented
 it and prepared the analysis, figures and text. The byline is pending.
 This is an unreviewed working draft with no AT Protocol paper record.
+The reprojected Conamara detail and four additional extracts use Gregor Steinbrügge’s [Galileo terrain models](https://doi.org/10.17632/fdzhc3wywr.1), Mendeley Data v1, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The other elevation grids are from [USGS Astrogeology](https://stac.astrogeology.usgs.gov/api/collections/galileo_usgs_photogrammetrically_controlled_dtms). See eu/public/data/sites.json for attribution per grid. Thermal inputs were digitized from [Lange et al.](https://arxiv.org/abs/2604.14374v2). Vendor licenses accompany their files.
+
 No new reuse license is granted with this snapshot. Cited third-party
 materials retain their own terms.

@@ -213,6 +213,6 @@ async function art(key) {
     main.append(c);
   }
   if (key === 'paper') {
-    for (const page of [1, 11, 7]) main.append(await load('/paper/page-' + page + '.svg'));
+    for (const page of [1, 7, 16]) main.append(await load('/paper/page-' + page + '.svg'));
   }
 }

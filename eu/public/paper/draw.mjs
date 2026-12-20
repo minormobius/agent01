@@ -100,6 +100,8 @@ function updateLinks() {
   const r = current;
   const ocean = flow.get(r.id)?.filter((s) => s.law === $('law').value);
   $('oceanRuns').hidden = !ocean;
+  $('blocks').hidden = !pass(r);
+  $('blocks').href = '/ice/?draw=' + r.id + '&onset=0.5&pressure=0.06&eta=14.5';
   if (ocean) {
     const format = (x) => (x === 0 ? '0' : Number(x.toPrecision(3)));
     $('exports').textContent =

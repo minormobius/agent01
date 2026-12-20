@@ -134,7 +134,7 @@ papers/evolution/README.md to rebuild the proof, HTML and source archive.
 Run node papers/evolution/build.mjs --check and node paper.test.mjs before
 shipping. The field names, section anchors and page count are checked.
 
-The 0.3 draft includes a 4,096-draw Monte Carlo study and an interactive
+The 0.4 draft retains a 4,096-draw Monte Carlo study and an interactive
 reader at /paper/#draw-1. Rebuild the ensemble, stress tests and plots as
 documented in papers/evolution/README.md before rendering if the model
 changes. The ocean archive also ships the thermal model.
@@ -154,16 +154,18 @@ run `node ocean.test.mjs`, update the table with
 ## Paper distribution
 
 The Tangled repository at https://tangled.org/morphyxmino.bsky.social/inventing-europa
-holds the extracted, audited draft 0.3 package (commit e6cf9de9662226369c353dfa96470311d06de62f,
-repository DID did:plc:v77uq65lchj2lrklqzfmanhb). See the root AUDIT.md in
-that snapshot. The reader adds papers/evolution/mirror.html to the website
-outside the ZIP. Run the proof builder with --rxiv-repo /path/to/agent01
-when rebuilding the Markdown from a standalone copy of the study.
+contains the extracted study. Draft 0.3 and its earlier computational review
+remain at e6cf9de9662226369c353dfa96470311d06de62f. The previous PDF and ZIP
+are also available in /paper/0.3/. Draft 0.4 awaits independent review.
+Its package includes the thermal and ocean studies, ice, frost, slope comparison,
+Rattle code, the PDF and its Typst sources. Follow papers/evolution/REVIEW.md.
+Rebuild with the pinned dependencies in papers/evolution/requirements.txt.
+Use --rxiv-repo /path/to/agent01 when running render.py from a standalone study.
 
-The mirror-europa-tangled workflow is pinned to the reviewed ZIP hash.
-It checks for an identical tree on re-runs and refuses to replace an existing
-tree. Future drafts need a separate release and a fast-forward update.
-Atlas deployments are independent of this snapshot.
+The mirror-europa-tangled workflow verifies the ZIP hash, the existing
+repository identity and the expected parent before a fast-forward. An
+identical tree is a no-op. Pin both the release digest and parent for
+subsequent authorized mirrors. Deployments are independent of the mirror.
 
 ## Ice in motion
 
@@ -193,7 +195,7 @@ node atlas.selftest.mjs
 
 The scripts accept --check to compare the two forcings and results against
 existing files. The ZIP includes both forcings and the full primary CSV.
-This supplement is outside the frozen paper release. The /ice/ card build
+The 0.4 package includes this supplement. The /ice/ card build
 also produces the thumbnail for the home page.
 
 ## Frost and shadow
@@ -249,5 +251,5 @@ Its shading and tint are decorative.
 After rebuilding the paper, run `node share/build.cjs paper` to capture the
 new proof, checking the version and page choices. For an unchanged proof,
 `node share/metadata.cjs --write` restores just the HTML metadata without a
-browser. Keeping this site step separate preserves the audited source ZIP.
+browser. Keeping this site step separate preserves the frozen source ZIP.
 Run `node atlas.selftest.mjs` to check metadata and image sizes before deploying.

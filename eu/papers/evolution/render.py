@@ -5,7 +5,6 @@ publishing workflow is involved. The ZIP also carries the compiled input
 for recompiling the PDF with Typst alone.
 """
 import argparse
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -14,18 +13,16 @@ import shutil
 import subprocess
 import tempfile
 from xml.etree import ElementTree
-from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+from html import escape
+import fitz
+from package_study import make_archive
 
 HERE = Path(__file__).resolve().parent
 EU = HERE.parents[1]
 OUT = EU / 'public/paper'
 REV = '9f52d030228cfc49a0b5f10c2e4454d943689a20'
 VERSION = Path('draft.invalid/inventing-europa/v1')
-FIGURES = ['histories.png', 'pairs.png', 'interfaces.png','freeze.png','flow.png','exchange.png']
-FILES = ['paper.md', 'references.json', 'SOURCES.md', 'README.md', 'build.mjs', 'figures.py',
-         'render.py', 'reader.html', 'experiments.csv', 'refinement.csv', 'histories.csv',
-         'sensitivity.csv', 'crossings.csv', 'maps.mjs', 'plots.py', 'paired-flow.mjs', 'stress.mjs', 'ensemble.mjs', 'thermal.csv', 'stress.csv', 'circulation.csv', 'neutral.csv', *FIGURES]
-
+FIGURES = ['histories.png', 'pairs.png', 'interfaces.png','freeze.png','flow.png','exchange.png','comparison.png','reversal.png']
 # An adapter runs only inside a disposable copy of rxiv. Empty byline is deliberate.
 ADAPTER = r"""
 ADAPTERS.eu = () => {
@@ -35,52 +32,58 @@ ADAPTERS.eu = () => {
     {path:'paper.md', text:md, role:'document'},
     {path:'references.json', text:load('references.json').toString(), role:'bibliography'}
   ];
-  for (const path of ['histories.png','pairs.png','interfaces.png','freeze.png','flow.png','exchange.png'])
-    files.push({path, role:'figure', bytes:load(path)});
+  for (const path of ['histories.png','pairs.png','interfaces.png','freeze.png','flow.png','exchange.png','comparison.png','reversal.png'])
+    files.push({path, role:'figure', bytes:load(['comparison.png','reversal.png'].includes(path) ? '../../public/paper/layers/'+path : path)});
   return {
     title: 'Inventing Europa',
     abstract: md.split('## Abstract')[1].split('## Scope')[0].trim(),
     authors: [],
-    statusNote:'How tides shape a hidden ocean and its seafloor. Working draft for review. Authorship pending.',
+    statusNote:'From tidal heating to frost at Conamara Chaos. Independent audit and authorship pending.',
     source:{format:'pandoc-markdown',entry:'paper.md',bibliography:'references.json',citationStyle:'author-year',files}
   };
 };
 """
 CONFIG = dict(repo='did:web:draft.invalid', handle='draft.invalid', pds='https://draft.invalid', papers=[
     dict(rkey='inventing-europa', series='Europa Atlas',
-         summary='Could faster currents today have moved less sediment over time?',
+         summary='What can broken ice and frost tell us about the ocean beneath Europa?',
          subjects=['astro-ph.EP'], keywords=['Europa', 'thermal evolution', 'ocean worlds'], links=[],
          versions=[dict(adapter='eu', version=1, status='draft', createdAt='2026-12-20T00:00:00Z')])
 ])
 
 
-def make_archive(work):
-    # Standalone distributions put the package documentation at the root.
-    docs = HERE if (HERE / 'AUDIT.md').is_file() else EU.parent
-    files = {'README.md': HERE / 'bundle.md', 'eu/evolution.test.mjs': EU / 'evolution.test.mjs',
-             'Inventing-Europa.pdf': OUT / 'rxiv.pdf', 'AUDIT.md': docs / 'AUDIT.md',
-             'requirements.txt': docs / 'requirements.txt', 'eu/papers/evolution/verify.mjs': HERE / 'verify.mjs'}
-    for name in FILES + ['bundle.md']:
-        files['eu/papers/evolution/' + name] = HERE / name
-    for name in ('interior/model.mjs', 'evolution/history.mjs', 'evolution/terrain.mjs',
-                 'evolution/preview.svg', 'paper/view.js', 'paper/view.css','paper/draw.mjs'):
-        files['eu/public/' + name] = EU / 'public' / name
-    for name in ['ocean.test.mjs','public/ocean/model.mjs','public/ocean/projection.mjs','public/ocean/methods.md',
-                 'papers/ocean/bench.mjs','papers/ocean/results.csv']:
-        files['eu/'+name] = EU / name
-    files['typst/main.typ'] = work / 'main.typ'
-    for image in (work / 'img').iterdir():
-        files['typst/img/' + image.name] = image
-    with ZipFile(OUT / 'europa.zip', 'w') as z:
-        sums = []
-        def add(key, data):
-            z.writestr(ZipInfo(key, (2026, 12, 20, 0, 0, 0)), data,
-                       compress_type=ZIP_DEFLATED, compresslevel=9)
-        for key, file in sorted(files.items()):
-            data = file.read_bytes()
-            add(key, data)
-            sums.append(f'{hashlib.sha256(data).hexdigest()}  {key}\n')
-        add('SHA256SUMS', ''.join(sums).encode())
+def add_proof(reader, article, pdf):
+    # The browser treats an SVG in an img as a static image. Preserve the
+    # URL annotations of the same Typst proof at every zoom level.
+    chapters = json.loads((HERE / 'chapters.json').read_text())
+    nav, pages = [], []
+    labels = {url: text for text, url in re.findall(r'\[([^\]\n]+)\]\((https?://[^)]+)\)', (HERE / 'paper.md').read_text())}
+    with fitz.open(pdf) as doc:
+        if len(chapters) != len(doc):
+            raise ValueError(f'Update chapters.json for {len(doc)} pages')
+        for i, (page, (key, label)) in enumerate(zip(doc, chapters), 1):
+            assert f'id="{key}"' in article, key
+            name = escape(label)
+            nav.append(f'<a href="#page-{i}" data-text="{key}">{name}</a>')
+            load = 'fetchpriority="high"' if i == 1 else 'loading="lazy"'
+            pages.append(f'<section class="sheet" id="page-{i}"><img alt="Page {i}. {name}" '
+                         f'src="page-{i}.svg" width="595" height="842" {load} />')
+            for link in page.get_links():
+                url = link.get('uri', '')
+                if not url.startswith(('https://', 'http://')):
+                    continue
+                box = link['from']
+                title = labels.get(url, url)
+                if url.startswith('https://eu.mino.mobi/paper/#draw-'):
+                    url = '#' + url.split('#')[-1]
+                x, y = 100 / page.rect.width, 100 / page.rect.height
+                pos = (f'left:{x*box.x0:.4f}%;top:{y*box.y0:.4f}%;'
+                       f'width:{x*box.width:.4f}%;height:{y*box.height:.4f}%')
+                pages.append(f'<a style="{pos}" href="{escape(url)}" aria-label="{escape(title)}"></a>')
+            pages.append('</section>')
+    return (reader.replace('<!--PAGES-->', '\n'.join(pages))
+            .replace('<!--CHAPTERS-->', '\n'.join(nav))
+            .replace('PAGE_COUNT', str(len(chapters)))
+            .replace('SOURCE_COUNT', str(article.count('class="ref"'))))
 
 
 def publish_assets(folder, work, typst, page):
@@ -93,8 +96,7 @@ def publish_assets(folder, work, typst, page):
     subprocess.run([typst, 'compile', '--ignore-system-fonts', '--root', work,
                     work / 'main.typ', work / 'page-{p}.svg'], check=True)
     count = len(list(work.glob('page-*.svg')))
-    if count != 14:
-        raise ValueError(f'Update the reader for {count} pages.')
+    print('Pages:', count)
     for i in range(1, count + 1):
         # Typst 0.15.1 emits raw query separators in SVG link attributes.
         # Preserve their URL value while making the standalone document valid XML.
@@ -104,7 +106,7 @@ def publish_assets(folder, work, typst, page):
         ElementTree.fromstring(svg)
         (OUT / name).write_text(svg)
     for name in FIGURES + ['paper.md', 'SOURCES.md', 'references.json', 'crossings.csv', 'thermal.csv', 'stress.csv', 'circulation.csv', 'neutral.csv']:
-        shutil.copyfile(HERE / name, OUT / name)
+        shutil.copyfile((OUT / 'layers' if name in FIGURES[-2:] else HERE) / name, OUT / name)
     # Native reflow uses the exact reader body, math and formatted citations.
     article = page.split('<div class="body" id="body">', 1)[1].split(
         '</div>\n      <section class="reviews"', 1)[0]
@@ -114,7 +116,8 @@ def publish_assets(folder, work, typst, page):
                      lambda m: '<img loading="lazy" src="' + next(images) + '"', article)
     assert not any(s in article for s in ['draft.invalid', '<script', 'math-error', '<merror', ':::'])
     assert article.count('class="ref"') == len(json.loads((HERE / 'references.json').read_text()))
-    reader = (HERE / 'reader.html').read_text().replace('<!--MANUSCRIPT-->', article)
+    reader = add_proof((HERE / 'reader.html').read_text(), article, pdf)
+    reader = reader.replace('<!--MANUSCRIPT-->', article)
     # Only advertise an available mirror. The website link is outside the frozen archive.
     link = HERE / 'mirror.html'
     if link.is_file():
@@ -147,7 +150,7 @@ def render(tmp, typst, repo):
     # rxiv's integer record version is unrelated to the working draft number.
     label = '<span class="status s-draft">draft</span> · version 1 ·'
     assert page.count(label) == 1
-    page = page.replace(label, 'draft 0.3 ·')
+    page = page.replace(label, 'draft 0.4 ·')
     # Disambiguate the two Nimmo et al. papers in print as well as on screen.
     for key, year in [('origin', '2026a'), ('dynamics', '2026b')]:
         page, cites = re.subn(f'(<a href="#ref-{key}" class="cite">)2026</a>',
@@ -156,6 +159,9 @@ def render(tmp, typst, repo):
                              rf'\g<1>{year}.', page)
         assert cites and refs == 1
     html.write_text(page)
+    template = site / 'tools/typst/rxiv.typ'
+    template.write_text(template.read_text().replace('show link: it => it',
+        'show link: it => text(fill: rgb("#11666c"), it)'))
     run('node', 'rxiv/tools/typeset.mjs', '--typst', typst, '--report')
     publish_assets(folder, site / '.typst-build' / VERSION, typst, page)
 

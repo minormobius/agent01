@@ -81,11 +81,11 @@ const cards = {
   },
   paper: {
     heading: 'Inventing<br>Europa',
-    caption: 'Working paper · 0.3',
-    title: 'Inventing Europa — How tides shape a hidden ocean and its seafloor',
+    caption: 'Working paper · 0.4',
+    title: 'Inventing Europa — From tidal heating to frost at Conamara Chaos',
     description:
-      'Can two ocean histories leave almost the same ice thickness today? Read the working draft, explore 4,096 paired simulations and download the code and data.',
-    alt: 'Pages of Inventing Europa, working draft 0.3, open to simulated maps of the seafloor and the underside of the ice.',
+      'Can broken ice tell us when Europa’s ocean formed? Follow 4,096 paired simulations from tidal heating to frost, explore the models and download the code.',
+    alt: 'Pages of Inventing Europa, working draft 0.4, open to simulated maps of water loss on smooth and ridged ice.',
   },
 };
 
