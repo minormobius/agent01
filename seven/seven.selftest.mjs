@@ -6,6 +6,7 @@ import * as D from './data.js';
 import * as K from './knot.js';
 import { GROWN, GROWN_LAYERS } from './grown.js';
 import { CIRCLE } from './circle/data.js';
+import { CIRCLE as CIRCLE_D4 } from './circle/data-d4.js';
 import { makeSheet } from './circle/sheet.js';
 
 let pass = 0, fail = 0;
@@ -238,9 +239,9 @@ section('four dimensions: a knotted corner');
   console.log(`    random corners of seven: ${hit} of ${seen} knotted`);
 }
 
-section('the sheet on 24 circles (circle/data.js): a 4D sheet with a circle of shapes');
-{
-  const S = makeSheet(CIRCLE), n = S.layers, V = S.V, T = S.T, rings = L.ringSizes(n), cum = L.cumulative(rings);
+for (const [file, DATA, tol, bareMin] of [['data.js', CIRCLE, 5e-9, 0.02], ['data-d4.js', CIRCLE_D4, 2e-9, 0.05]]) {
+  section(`the sheet on 24 circles (circle/${file}): a 4D sheet with a circle of shapes`);
+  const S = makeSheet(DATA), n = S.layers, V = S.V, T = S.T, rings = L.ringSizes(n), cum = L.cumulative(rings);
   eq(S.triangles, [7, 35, 112, 315, 847, 2240, 5887, 15435].slice(0, n), 'triangles by layer');
   eq(S.corners, cum.slice(1, n + 1), 'corners by layer are the counted ones');
   // it is the never-rejoining sheet: seven triangles at every corner within n - 1 steps, two at most on an edge, Euler number 1
@@ -261,15 +262,39 @@ section('the sheet on 24 circles (circle/data.js): a 4D sheet with a circle of s
     for (const list of by.values()) { list.sort((a, b) => a[0] - b[0]); copies = Math.max(copies, list.length); for (let i = 1; i < list.length; i++) if (!(list[i][0] > list[i - 1][0] && list[i][1] > list[i - 1][1] && list[i][2] > list[i - 1][2])) order++; }
     S.build(th, { correct: false }); const [l0, h0] = S.lengths(); bare = Math.min(bare, Math.max(1 - l0, h0 - 1));
   }
-  ok(worst < 5e-9, `all ${S.edges.length / 2} edges within ${worst.toExponential(1)} of 1 at four start angles`);
-  ok(bare > 0.02, `control: without the loops they are off by at least ${bare.toFixed(3)}`);
+  ok(worst < tol, `all ${S.edges.length / 2} edges within ${worst.toExponential(1)} of 1 at four start angles`);
+  ok(bare > bareMin, `control: without the correction they are off by at least ${bare.toFixed(3)}`);
   ok(flat < 1e-12, `angles agree along every edge (${flat.toExponential(1)})`);
   ok(order === 0 && copies > 5, `up to ${copies} copies over one base triangle, none out of order`);
   S.build(0.3); const x0 = Float64Array.from(S.x); S.build(0.3 + Math.PI); let d = 0; for (let i = 0; i < x0.length; i++) d = Math.max(d, Math.abs(S.x[i] - x0[i]));
   ok(d < 1e-12, 'half a turn more of the start angle gives the same sheet: the family is a circle');
   S.build(0.3); S.build(0.3 + 1, {}); let moved = 0; for (let i = 0; i < x0.length; i++) moved = Math.max(moved, Math.abs(S.x[i] - x0[i]));
   ok(moved > 0.05, `and in between it really moves (a corner by ${moved.toFixed(2)})`);
-  console.log(`    ${n} layers, ${T.length / 3} triangles, edges within ${worst.toExponential(1)} of 1; a corner moves up to ${moved.toFixed(2)} for one radian of start angle`);
+  // storeys over one place swap order as the start angle turns: the family passes through sheets that have joined up
+  const nv = S.corners[3], pairs = []; for (let u = 0; u < nv; u++) for (let v = u + 1; v < nv; v++) if (S.groupOf[u] === S.groupOf[v]) pairs.push([u, v]);
+  const sign = new Int8Array(pairs.length); let swaps = 0;
+  for (let k = 0; k <= 4000; k++) { S.build((Math.PI * k) / 4000, { nv, correct: false }); pairs.forEach(([u, v], i) => { const sg = S.t[u] > S.t[v] ? 1 : -1; if (k && sg !== sign[i]) swaps++; sign[i] = sg; }); }
+  ok(pairs.length > 20 && swaps > pairs.length && swaps % 2 === 0, `four layers: ${pairs.length} pairs of corners over one place swap order ${swaps} times in one turn`);
+  console.log(`    ${n} layers, ${T.length / 3} triangles, edges within ${worst.toExponential(1)} of 1; a corner moves up to ${moved.toFixed(2)} for one radian of start angle; ${swaps} swaps a turn at four layers`);
+  if (S.lattice) {
+    // the base surface is on the D4 lattice exactly: corner v of class c at flat place P is the point q[c] + ((P - flat[c]) / 4) . p
+    const Lt = S.lattice, P = DATA.P, Z = new Int32Array(S.V * 4); let offGrid = 0, odd = 0, roots = 0, off = 0;
+    for (let v = 0; v < S.V; v++) {
+      const c = S.cls[v], m = [0, 1, 2].map((k) => (P[v * 3 + k] - Lt.flat[c * 3 + k]) / 4); if (m.some((x) => !Number.isInteger(x))) offGrid++;
+      for (let d = 0; d < 4; d++) Z[v * 4 + d] = Lt.q[c * 4 + d] + m[0] * Lt.p[d] + m[1] * Lt.p[4 + d] + m[2] * Lt.p[8 + d];
+      if ((Z[v * 4] + Z[v * 4 + 1] + Z[v * 4 + 2] + Z[v * 4 + 3]) % 2) odd++;
+    }
+    for (let i = 0; i < S.edges.length; i += 2) { const a = S.edges[i] * 4, b = S.edges[i + 1] * 4; if ([0, 1, 2, 3].map((k) => Math.abs(Z[a + k] - Z[b + k])).sort().join('') === '0011') roots++; }
+    ok(offGrid === 0 && odd === 0, 'lattice base: every corner lies over a point of D4');
+    eq(roots, S.edges.length / 2, 'lattice base: every edge of the base is a root of D4');
+    eq([Lt.nu, [0, 1, 2].map((i) => Lt.p[i * 4 + 3])], [[0, 0, 0, 1], [0, 0, 0]], 'lattice base: the stacking direction is the fourth axis and the three periods lie across it');
+    // and the floating point base the sheet is built on is that lattice surface (coordinates over sqrt 2, up to a shift)
+    const c0 = [0, 1, 2, 3].map((k) => S.base[k] - Z[k] * Math.SQRT1_2);
+    for (let i = 0; i < S.V * 4; i++) off = Math.max(off, Math.abs(S.base[i] - Z[i] * Math.SQRT1_2 - c0[i & 3]));
+    ok(off < 1e-12, `lattice base: the base used is that surface (${off.toExponential(1)})`);
+    const hs = new Set(); for (let v = 0; v < S.V; v++) hs.add(Z[v * 4 + 3]);
+    eq([...hs].sort((a, b) => a - b), [0, 1], 'lattice base: its corners are on two neighbouring levels of w');
+  }
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

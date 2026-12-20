@@ -313,6 +313,21 @@ python3 circle.py plain --base sheets/base4_plain.npz --even --K 64 --K0 4 --gal
 python3 export_circle.py sheets/circle_base4_128.npz --layers 8    # writes ../circle/data.js for the page at /seven/circle/
 ```
 
+**`d4base.py`: the base on the D4 lattice.** The same pattern, searched for with every corner a point of D4 and
+every edge a root (exhaustive inside a box round the flat surface). Box 1: 41 surfaces, six of them with no
+self-stress (rank 84 of 84 in exact arithmetic), embedded, and embedded after the normal to their periods is
+dropped. The one kept (`sheets/base_d4.npz`) has periods (−2,−2,−2,0), (−2,2,−2,0), (2,−2,−2,0) and its corners on
+the levels w = 0 and 1. `circle.py --base sheets/base_d4.npz` solves over it to an error of 1.4·10⁻⁹ at
+frequency 128 (`sheets/circle_d4_128.npz`; the 8-layer sheet is `sheets/circle_d4_8.json`), and the linearised
+equation's smallest singular value there is 0.11 in mean square, 0.10 with one derivative, 0.09 with two.
+
+```bash
+python3 d4base.py plain --box 1 --out base.npz          # 25 s: every lattice surface in the box, ranks, embedding; keeps the best
+python3 d4base.py plain --box 2 --list                  # 12 minutes: 173 surfaces
+python3 circle.py plain --base sheets/base_d4.npz --even --K 64 --K0 4 --galerkin --s 3 --layers 8 --polish   # 4 minutes
+python3 export_circle.py sheets/circle_d4_128.npz --lattice sheets/base_d4.npz --out ../circle/data-d4.js
+```
+
 `MeshD.crossings` in `four.py` now works a block of triangles at a time; in a thin stack every triangle has
 hundreds of candidates and the one-shot version ran out of memory at 10 layers.
 

@@ -4,13 +4,16 @@
 // TENTACLE (kata/tentacle/js/main.js), copied because a page cannot import across surfaces. kata draws only what lies in
 // your slice. A surface meets a slice in curves, which is too little to read, so here the slice's contents are gold and
 // the rest of the sheet is drawn as its shadow in the slice, coloured by side as kata's inset does.
-import { CIRCLE } from "./data.js";
 import { makeSheet } from "./sheet.js";
 
 const $ = (id) => document.getElementById(id), glc = $("gl"), ov = $("ov");
 const add = (a, b, k = 1) => a.map((v, i) => v + k * b[i]), dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0), unit = (v) => { const m = Math.hypot(...v); return v.map((x) => x / m); };
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const S = makeSheet(CIRCLE), q = new URLSearchParams(location.search);
+// two sheets: over a base surface whose corners are points of the D4 lattice (the default), or over the curved one
+// found by Newton's method (?base=curved)
+const q = new URLSearchParams(location.search), curved = q.get("base") === "curved";
+const { CIRCLE } = await import(curved ? "./data.js" : "./data-d4.js");
+const S = makeSheet(CIRCLE);
 const coarse = matchMedia("(pointer: coarse)").matches;
 const sel = { th: +(q.get("a") || 0.3), layers: Math.max(1, Math.min(S.layers, +(q.get("n") || 5))), exact: q.get("exact") !== "0", loops: q.get("loops") !== "0", hue: q.get("hue") === "1", reach: Infinity, play: q.get("play") === "1", dirty: true };
 
@@ -147,11 +150,11 @@ gl.bindVertexArray(null);
 // each of the 24 loops sampled round once, for drawing them (the corners themselves use the full series)
 const NS = 96, table = new Float64Array(S.nc * NS * 4);
 for (let a = 0; a < S.nc; a++) for (let i = 0; i < NS; i++) S.loop(a, (Math.PI * i) / NS, table, (a * NS + i) * 4);
-const info = { lo: 1, hi: 1, cut: 0, nv: 0 };
+const info = { lo: 1, hi: 1, cut: 0, nv: 0, near: Infinity };
 function rebuild() {
   const nv = S.corners[sel.layers - 1], ne = S.edgeCount[sel.layers - 1];
   S.build(sel.th, { nv, correct: sel.exact });
-  [info.lo, info.hi] = S.lengths(ne); info.nv = nv;
+  [info.lo, info.hi] = S.lengths(ne); info.nv = nv; info.near = S.closest(nv)[0];
   for (let i = 0; i < nv * 4; i++) pos32[i] = S.x[i];
   for (let v = 0; v < nv; v++) ang32[v] = S.t[v];
   gl.bindBuffer(gl.ARRAY_BUFFER, posB); gl.bufferSubData(gl.ARRAY_BUFFER, 0, pos32, 0, nv * 4);
@@ -195,6 +198,8 @@ $("loopB").onclick = () => { sel.loops = !sel.loops; sel.dirty = true; mark(); }
 $("hueB").onclick = () => { sel.hue = !sel.hue; mark(); };
 $("fixB").onclick = () => { sel.exact = !sel.exact; sel.dirty = true; mark(); };
 $("gearB").onclick = () => { $("panel").hidden = !$("panel").hidden; };
+$("baseB").textContent = curved ? "base: curved" : "base: lattice";
+$("baseB").onclick = () => { const u = new URLSearchParams(location.search); if (curved) u.delete("base"); else u.set("base", "curved"); u.set("a", sel.th.toFixed(4)); u.set("n", sel.layers); location.search = u.toString(); };
 $("cap").innerHTML = "<b>Seven triangles at every corner, in four dimensions.</b> Every corner sits on a wavy white line that runs along w, and its place on the line is an angle. <b>Drag round the ring</b> to turn the angle at the centre: every corner moves along its line, the sheet flexes, and every edge stays 1 (the number at the bottom is measured as you turn). The waves repeat, so once round the ring the sheet is back where it started. The <b>pad</b> twists your slice into w; <b>?</b> says more.";
 $("cap").onclick = () => $("cap").classList.toggle("min");
 
@@ -283,7 +288,8 @@ function overlay() {
   const dev = (x) => { const d = Math.abs(x - 1); return d < 1e-12 ? "0" : d.toExponential(1).replace("e-", "e\u2212"); };
   const lines = [
     `${sel.layers} layer${sel.layers === 1 ? "" : "s"} · ${nt.toLocaleString("en")} triangles · seven at each of ${sel.layers > 1 ? S.corners[sel.layers - 2].toLocaleString("en") : 1} corner${sel.layers > 1 ? "s" : ""}`,
-    sel.exact ? `every edge within ${dev(Math.abs(info.lo - 1) > Math.abs(info.hi - 1) ? info.lo : info.hi)} of 1` : `without the loops: edges from ${info.lo.toFixed(3)} to ${info.hi.toFixed(3)}`,
+    (sel.exact ? `every edge within ${dev(Math.abs(info.lo - 1) > Math.abs(info.hi - 1) ? info.lo : info.hi)} of 1` : `without the correction: edges from ${info.lo.toFixed(3)} to ${info.hi.toFixed(3)}`) +
+      (info.near < Infinity ? ` · closest two storeys ${info.near < 1e-3 ? info.near.toExponential(1).replace("e-", "e\u2212") : info.near.toFixed(3)} apart` : ""),
     `your slice cuts ${cut.toLocaleString("en")} triangle${cut === 1 ? "" : "s"} · ${frame.off >= 0 ? "+" : "\u2212"}${Math.abs(frame.off).toFixed(2)} ana of the centre · angle ${(((sel.th / Math.PI) % 1 + 1) % 1).toFixed(3)} of a turn`,
   ];
   const wrapped = lines.flatMap((l) => (g.measureText(l).width < w - 24 ? [l] : l.split(" · ")));
@@ -307,4 +313,4 @@ const tipped = () => { squareUp(); twistSlice([0, 1, 0], (35 * Math.PI) / 180); 
 if (q.get("frame") === "wup") wUp(); else if (q.get("frame") !== "square") tipped();
 view.dist = +(q.get("dist") || homeDist()); mark();
 requestAnimationFrame(draw);
-window.CIRCLE4 = { S, sel, frame, view, info, twistSlice, squareUp, wUp, rebuild };
+window.CIRCLE4 = { S, sel, frame, view, info, twistSlice, squareUp, wUp, rebuild, curved };

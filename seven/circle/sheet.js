@@ -79,6 +79,23 @@ export function makeSheet(D) {
     }
     return [lo, hi];
   }
-  return { V, nc, K, q, eps, par, cls, T, edges, edgeCount, base, groupOf, groups, t, x, M, turn: (a, b, th) => turn(M, (a * nc + b) * 4, th), loop, build, lengths,
+  // the closest two corners that lie over one point of the base surface, among the first nv: [distance, difference of angle].
+  // Storeys over one place are in order of angle; when two angles meet, the two corners are the same point.
+  const byGroup = groups.map(() => []);
+  for (let v = 0; v < V; v++) byGroup[groupOf[v]].push(v);
+  function closest(nv = V) {
+    let best = Infinity, dt = Infinity; const l = [];
+    for (const g of byGroup) {
+      l.length = 0; for (const v of g) { if (v >= nv) break; l.push(v); }
+      if (l.length < 2) continue;
+      l.sort((a, b) => t[a] - t[b]);
+      for (let i = 1; i < l.length; i++) {
+        const a = l[i] * 4, b = l[i - 1] * 4, d = Math.hypot(x[a] - x[b], x[a + 1] - x[b + 1], x[a + 2] - x[b + 2], x[a + 3] - x[b + 3]);
+        if (d < best) { best = d; dt = t[l[i]] - t[l[i - 1]]; }
+      }
+    }
+    return [best, dt];
+  }
+  return { V, nc, K, q, eps, par, cls, T, edges, edgeCount, base, groupOf, groups, t, x, M, closest, lattice: D.lattice || null, turn: (a, b, th) => turn(M, (a * nc + b) * 4, th), loop, build, lengths,
     triangles: D.triangles, corners: D.corners, layers: D.layers };
 }

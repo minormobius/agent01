@@ -90,6 +90,16 @@ rank 84 of 84 and no crossing for every seed; `sheets/base4_plain.npz` is seed 4
 over different triangles are kept apart by the surface with w dropped being embedded), and whether the list of
 four things a proof still needs is complete.
 
+(5) Added later on 2026-12-20: the base can be a lattice surface (`lab/d4base.py`; the note's "The base can be a
+lattice surface"). **To check:** `python3 d4base.py plain --box 1` lists 41 surfaces on D4, six of rank 84 that are
+embedded with an embedded shadow; `sheets/base_d4.npz` has integer `q` (24 corners, on the levels w = 0, 1) and
+`p` (three periods across w); `python3 circle.py plain --base sheets/base_d4.npz --even --K 64 --K0 4 --galerkin
+--s 3 --layers 8 --polish` gives the error table in the note; `sheets/circle_d4_8.json` is a fifth sheet for B5.
+**To judge:** whether the search (one triangle held, corners and periods boxed round the flat surface) is
+exhaustive inside its box as claimed, and whether rank modulo a prime is a sound certificate of full rank (it
+can only undercount). Also new in the note: as the start angle turns, corners over one point of the base swap
+order (106 times a turn at 4 layers), so the claim is for start angles outside a countable set.
+
 A fourth sheet for B5: `sheets/four_held35_8.json`, 8 layers, 15,435 triangles, grown on a runner with the gap
 held at 0.35. Ours: unit to 8.9·10⁻¹⁶, 0 of 2,457,650 pairs meeting, closest approach 0.34837.
 

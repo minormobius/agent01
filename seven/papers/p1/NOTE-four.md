@@ -381,6 +381,64 @@ far as it was measured, a bounded right inverse in the norms a proof needs, of n
 equations. With an error of 4.4·10⁻⁹ and a second derivative bounded by 8, the product Newton–Kantorovich asks
 to be below one half is of the order of 10⁻⁶ (norms not matched; an order of magnitude, with five to spare).
 
+**The base can be a lattice surface** (`lab/d4base.py`, 2026-12-20). S′ came from Newton's method, so its
+coordinates are floating point numbers. The same pattern exists on the lattice D4 itself. In coordinates scaled
+by √2, D4 is the integer points with even sum and the unit steps are its 24 roots (±1, ±1, 0, 0). Ask for a
+lattice point q_c for each of the 24 corner classes and three period vectors in D4, such that each of the 84
+edges is a root. An exhaustive search with every corner within one step of its flat place in x, y, z and within
+two in w finds 41 such surfaces:
+
+| rigidity rank (of 84, periods fixed) | surfaces | |
+|---|---|---|
+| 69 | 1 | the flat surface |
+| 77, 79, 80 | 8, 8, 10 | embedded, shadow embedded, still over-braced |
+| 83 | 8 | meet themselves |
+| **84** | **6** | embedded in R⁴, and embedded after the direction normal to the three periods is dropped (gap 0.408) |
+
+The ranks are computed in integer arithmetic modulo a prime, which can only undercount, so 84 is exact. The six
+of rank 84 have the same singular values (smallest 0.09998), so they are presumably one surface in six positions;
+that is not checked. With the box widened to two steps there are 173 surfaces, 98 of rank 84, 90 of those with
+an embedded shadow; the best braced has smallest singular value 0.109.
+
+The one kept (`sheets/base_d4.npz`), turned by a symmetry of D4 so that the normal to its periods is the fourth
+axis: periods (−2, −2, −2, 0), (−2, 2, −2, 0), (2, −2, −2, 0), a body-centred cubic lattice of cube edge 4, and
+its 24 corners on the two levels w = 0 and w = 1. So the base of the construction can be taken exact, with
+integer coordinates, no self-stress, and nothing to enclose.
+
+Over it the circle equation behaves as over S′, a little better (ε = 0.2, same matrices, even modes):
+
+| highest frequency | 8 | 16 | 32 | 64 | 128 |
+|---|---|---|---|---|---|
+| error of the lengths | 7.2·10⁻⁴ | 6.1·10⁻⁵ | 2.9·10⁻⁶ | 5.4·10⁻⁸ | 1.4·10⁻⁹ |
+
+The mean-square sizes of D and its first four derivatives settle to 0.1172, 0.2398, 0.5283, 1.504, 7.02. The
+height rises with the angle at a rate of at least 0.122 and copies of a triangle move apart at 0.031 per unit of
+angle (0.049 before the correction; smaller than over S′, still positive). The linearised equation at the
+solution has smallest singular value 0.115, 0.110, 0.108 in mean square at 8, 16, 32 modes, 0.109, 0.102, 0.100
+with one derivative and 0.095, 0.089, 0.088 with two. The 8-layer sheet (15,435 triangles,
+`sheets/circle_d4_8.json`) is within 7·10⁻¹⁰ of unit before the last Newton step, moves 7·10⁻¹⁰ in it, and has
+no crossing in the lab's test, closest approach 2.0·10⁻⁶.
+
+**What is a lattice here and what cannot be.** The base is a lattice surface. The family of all the sheets
+together is periodic too: the three periods of the base, and ε·π along w (a start angle larger by π gives the
+same sheet moved by ε·π; checked to 10⁻¹⁵). One sheet is not periodic and its corners are on no lattice:
+Proposition A forbids it in every dimension. It is a leaf winding through a periodic family, as a line of
+irrational slope winds round a torus. What the periodicity buys is that the unknowns are 24 functions on a
+circle and not one position for each of infinitely many corners.
+
+The corrections do not look like a closed formula. Measured on the solution over S′: their Fourier coefficients fall like 0.72^k with no cut-off,
+and the Hankel matrices of the coefficients, which have finite rank for a rational function of e^(2iθ), have
+singular values falling steadily through 14 places with no gap.
+
+**Storeys pass through each other as the start angle turns.** Two corners over one point of the base have
+angles t and g(t), g the rule of the loop between them. Where t is a fixed point of g the two corners are the
+same point, and the sheet has joined up with itself. A hyperbolic g has two fixed points in a turn. Measured on
+the sheet: with 4 layers 53 of the 61 pairs of corners over one point swap order twice in one turn of the start
+angle (106 swaps) and 8 never do; with 5 layers 722 swaps, with 6 layers 4,304. So the statement to prove is for
+all start angles outside a countable set, dense as far as one can see, and at a fixed good angle the storeys
+still come close: the closest two corners over one point are 3·10⁻³ apart at 3 layers, 6·10⁻⁵ at 5, 4·10⁻⁶ at 8
+(start angle 0.3, over S′). That is the fall Proposition A's count forces, not a defect of the method.
+
 **What this is and is not.** It is evidence that the equation has a smooth solution: the error falls fast, the
 derivatives settle, and the sheets built from it are unit and one-to-one as deep as the resolution reaches (11
 layers over the flat base, 9 over S′). Over S′ it is also the right kind of evidence: the standard way to turn
@@ -393,8 +451,9 @@ spare. It is not a proof. What a proof still needs, none of it done:
    an element of the matrix ring over the group ring of π₁(S₀) acting through its action on the circle; a
    lower bound for such an element can be certified by writing it, minus a constant, as a sum of squares in the
    group ring, a finite object (the method of the computer proofs of property (T)). Not tried;
-2. exact data: the six matrices with the group relation holding exactly, and S′ as an exact solution of its 84
-   equations (interval Newton would give both);
+2. exact data: the six matrices with the group relation holding exactly (interval Newton). The base needs
+   nothing if the lattice surface is used; what remains there is to prove its shadow embedded, a finite check
+   on one period with rational coordinates, so far done in floating point (gap 0.408);
 3. a rigorous bound on the error of the computed solution in the chosen norm (interval arithmetic on the Fourier
    coefficients), and on the constants in the Newton–Kantorovich inequality;
 4. the one-to-one argument made rigorous: the projection of S′ embedded (a finite check on one period), the fold
