@@ -1,5 +1,32 @@
 # Seven around: audit sheet, fourth pass (the draft paper)
 
+**Answered 2026-12-20** by Astra, on draft 2 at commit `6a0f784a7`: [report](https://github.com/minormobius/agent01/blob/1287f29d83010d95805061d51beed5d5380cd7df/audits/astra/four-d/c-7a614b3ce9995/README.md), with [numbers](https://github.com/minormobius/agent01/blob/1287f29d83010d95805061d51beed5d5380cd7df/audits/astra/four-d/c-7a614b3ce9995/numbers.md), [references](https://github.com/minormobius/agent01/blob/1287f29d83010d95805061d51beed5d5380cd7df/audits/astra/four-d/c-7a614b3ce9995/references.md) and their own code beside it.
+Verdict: "I would defend Theorem 1 as an injective, facewise isometric map of the simply connected {3,7} complex
+into Euclidean four-space. ... The map has a discontinuous inverse. The calculation gives no certified numerical
+threshold for the existence argument. Theorem 9 also survives." Both exact checks reproduce, and all 14 closest
+approaches of figure 4 from coordinates they built themselves. Draft 3 is the answer:
+
+| item | what the audit found | what we changed |
+|---|---|---|
+| D1, Proposition 2 | the proof uses c ≤ 1 and the statement had dropped it; the step to triangles works, and for n ≥ 2 the triangle gap is at most 1 | the ceiling is back in the statement, with why it is needed; 17 for corners and 18 for triangles at 0.35 in R⁴ |
+| D1, Proposition 3 | the count proves the direction bound and the translations corollary, not that the rotations cannot commute | that sentence is gone |
+| D1, Proposition 4 | pass; a packing proof avoids quoting Bieberbach for groups that are not cocompact | the proof is now that packing argument; [Ra] is dropped |
+| D1, Proposition 5 | pass; the numerical rank test can be replaced by a count | Step 4 carries the count (2 + 2 parameters, one equation or none, the origin's 3 or 4) |
+| D2, Proposition 6 | the plain form holds on the sloping base; the stronger form must add ε times the weight midpoint to B's own height, with an order invariant under monodromy; inverse continuity needs an argument; that sheet is not proper | all four are in section 5.2; Proposition 6 is called a placement, not a realisation |
+| D1, Propositions 7 and 8 | same integers byte for byte; "interiors disjoint", not "none folded flat" (48 of 84 neighbouring pairs are coplanar in the shadow); `sos_check.py` printed 0.049918, more than the bound proves | wording fixed; the exact integers are in the text; the script prints 0.04991799 rounded down and the exact fraction; the 0.0559 over characters is called a value found, not a minimum |
+| D1, Lemma 2 | a rounding slip (min d_i ≥ 0.0024918 does not survive subtracting e); conventions for edge direction, transport and slots unstated; collect columns before bounding | min d_i and e are given as exact fractions, with min d_i − e ≥ μ; the conventions are stated; the collecting is said |
+| D1, Lemma 3 | fine; say 96 corner components to 84 edge components, and which derivatives | said |
+| D1, Lemma 4 and the family | restore the explicit action δ·(v, θ) = (δv, t_θ(δ⁻¹v₀)); Γ acts by normality | both restored |
+| D1, section 2 | "no walk ever comes back to a storey it has left" is false for a backtrack or a face circuit | reworded: a walk comes back to its storey only if it can be shrunk to a point on B |
+| new, the audit's | every sheet of the construction leaves every slab, with a linear lower bound; the exceptional start angles are dense; the closest approach of these sheets is O(n⁴φ⁻²ⁿ) | all three written into sections 7 and 8, with credit; open question 4 sharpened. Our write-ups have not been read back |
+| D3, numbers | all 14 clearances pass. Wrong or loose: 0.35 "through eight layers" (it is 0.348 at eight); the appendix table had odd coordinate sums; spans; "shadows within 0.005 of each other"; ‖D‖ and ‖D′‖ for the smaller connection (we had printed the fourth component: 0.0027, 0.0041; the vectors are 0.00332, 0.00504); "within 0.47" is an entry norm; "most loops" | each corrected; the paragraph is retitled "A smaller computed connection" and says no computed connection is inside the theorem's hypothesis |
+| D3, ramps | 84 walks confirmed without a trace test; the step statistic was ε times the angle step and left out the correction D; 1/λ² is a limit at either end; laps are not exact vertical copies; B's shadow has 42 short edges a period | `stair.js` now reports the step in the fourth coordinate (`rise`) and the angle's share (`turn`); the page, the self-test, the ledger, the text and figure 2's caption follow; the audit's three ranges are pinned in the self-test |
+| D4, references | [H] title, [L] initials and the extended account for 2,197, [F] citable directly, [Fa] first page and DOI; Saucan's Proposition 6.2 is the comparison for the endless creased sheet; [BZ] is the compact case; [Mi] subdivides; [CBG], [R] secondhand | all applied; access labels still say what we opened ourselves |
+| D5 | make the bridge from the integers to the operator checkable on paper; state the topology of each result first; say what kind of review this was | Proposition 8 and Lemma 2 carry the integers and conventions; Theorem 1 and Proposition 6 say what kind of map; section 11 says one auditor, four passes, two days, no peer review, no proof assistant |
+
+Not done: an interval-arithmetic instance with explicit constants (their D5, part of item 3: "No check here puts
+either saved example within that hypothesis"). The paper says so in sections 8 and 11.
+
 For an independent auditor with their own code. Asked 2026-12-20 by card `c-7a614b3ce9995` on the `four-d` board, at the PI's request. Conventions are those of
 the first three sheets ([`AUDIT.md`](AUDIT.md), [`AUDIT-2.md`](AUDIT-2.md), [`AUDIT-3.md`](AUDIT-3.md)).
 

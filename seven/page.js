@@ -263,7 +263,7 @@ function loadStair() {
 const COPY = ['#ece4d8', '#e3b77c', '#d98c3f', '#a8502b', '#5e2418'].map(hex);
 const copyColour = (n, most) => { const f = most > 1 ? Math.log(n) / Math.log(most) * 4 : 0, i = Math.min(3, Math.floor(f)), g = f - i; return COPY[i].map((c, j) => c + (COPY[i + 1][j] - c) * g); };
 const swatch = (rows) => rows.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join('');
-const SAFE = ` This is a computed sheet. That its triangles do not cross was checked offline for the eight layers in the <em>sheet</em> view; that it goes on for ever is an argument in a draft paper which has had one independent audit and no peer review.`;
+const SAFE = ` This is a computed sheet. That its triangles do not cross was checked offline for the eight layers in the <em>sheet</em> view; that it goes on for ever is an argument in a draft paper which one independent auditor has read and would defend, and which has had no peer review.`;
 function stairScene() {
   for (const [id, view] of [['k-layersS', 'sheet'], ['k-blockS', 'plan'], ['k-tunnel', 'ramp'], ['k-laps', 'ramp'], ['k-lift', 'ramp']]) $(id).hidden = state.stair !== view;
   if (!stair) { loadStair(); setVerdict('reading the sheet…', ''); return { tris: [] }; }
@@ -275,7 +275,7 @@ function stairScene() {
     for (const q of stair.plans.get(r)) tris.push({ p: q.map((c) => [c[0], c[1], c[2]]), c: W_NEG });
     setVerdict(`${fmt(tris.length)} triangles of the floor plan · 56 to a repeat · it joins up with itself`, '');
     $('stairLegend').innerHTML = swatch([['#3b7ea1', 'one side of the surface'], ['#d98c3f', 'the other side']]);
-    $('fourNote').innerHTML = `<strong>Start with the floor plan.</strong> This is a surface of unit triangles, seven at every corner, that repeats in three directions like a climbing frame, with 24 corners and 56 triangles to a repeat and tunnels running through it. Every corner is a point of the 4D lattice. It uses the fourth direction only as two levels, and what is drawn is the other three, so an edge that joins the two levels looks shorter than the rest. It joins up with itself round every tunnel, so it is not an answer to the open question. The sheet that is one lies over it: see <em>one ramp</em>.`;
+    $('fourNote').innerHTML = `<strong>Start with the floor plan.</strong> This is a surface of unit triangles, seven at every corner, that repeats in three directions like a climbing frame, with 24 corners and 56 triangles to a repeat and tunnels running through it. Every corner is a point of the 4D lattice. It uses the fourth direction only as two levels, and what is drawn is the other three, so the half of the edges that join the two levels look shorter than the rest. It joins up with itself round every tunnel, so it is not an answer to the open question. The sheet that is one lies over it: see <em>one ramp</em>.`;
     return { tris, look: [0.62, 0.42], back: [...W_POS, 1] };
   }
   if (state.stair === 'ramp') {
@@ -298,9 +298,9 @@ function stairScene() {
     setVerdict(`${fmt(tris.length)} triangles · one collar, ${2 * laps} laps · ${climbs ? 'climbs for ever' : 'settles between two heights'}`, 'good');
     $('stairLegend').innerHTML = swatch([['#3b7ea1', 'lowest lap'], ['#c9c4c0', ''], ['#d98c3f', 'highest lap']]);
     $('fourNote').innerHTML = `<strong>Walk round one tunnel of the floor plan and you do not come back to where you started.</strong> You come back over the same triangles on another storey, a little further along the fourth direction. Here the collar of triangles round one tunnel is cut out of the endless sheet and followed for ${2 * laps} laps. ` +
-      (k ? `The picture adds each corner's height in the fourth direction, times ${k}, along the tunnel, so the laps come apart like a coiled spring. ` : `With no lift every lap lies on the last in the picture: they differ only in the fourth direction. Raise <em>lift</em>. `) +
-      (climbs ? `Round this tunnel the ribbon climbs for ever. The laps shown are between ${small.toFixed(4)} and ${big.toFixed(4)} apart, on triangles of side 1.`
-        : `Round this tunnel the steps shrink by a fixed ratio lap after lap, in both directions: the biggest step shown is ${big.toFixed(3)} and the smallest ${sci(small)}. The ribbon winds for ever between two heights and reaches neither. No lap lands on another, and yet the laps come as close together as you like. The ${2 * laps} shown span ${(hi - lo).toFixed(2)}.`) +
+      (k ? `The picture adds each corner's height in the fourth direction, times ${k}, along the tunnel, so the laps come apart like a coiled spring. ` : `With no lift every lap lies almost on the last in the picture: they differ in the fourth direction and hardly at all in the other three. Raise <em>lift</em>. `) +
+      (climbs ? `Round this tunnel the ribbon climbs for ever. From one lap to the next the walk's first corner moves between ${small.toFixed(4)} and ${big.toFixed(4)} along the fourth direction, on triangles of side 1.`
+        : `Round this tunnel the steps shrink lap after lap in both directions, in the end by a fixed ratio: from one lap to the next the walk's first corner moves at most ${big.toFixed(3)} along the fourth direction and, in the laps shown, at least ${sci(small)}. The ribbon winds for ever between two heights and reaches neither. No lap lands on another, and yet the laps come as close together as you like. The ${2 * laps} shown span ${(hi - lo).toFixed(2)}.`) +
       ` The whole sheet is this at every tunnel at once. Edges of this ribbon are within ${sci(ribbonOff(R))} of length 1.` + SAFE;
     return { tris, look: [2.1, 0.1], back: [0.2, 0.18, 0.22, 0.3] };
   }

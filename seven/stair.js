@@ -92,7 +92,7 @@ export function makeStair(D, th0 = 0.3) {
   // ---- a ribbon: the triangles round the corners of a loop (all of them, or those on one side of it), followed for `back` laps one way and `fwd` the other,
   // starting on the sheet's own corner over the loop's first corner. Returns corners (4 numbers each, the mean rise
   // held as in sheet.js), the height of each above its place on B, its lap, triangles as triples of corner numbers, the
-  // walk itself as corner numbers, and the rise from each lap to the next.
+  // walk itself as corner numbers, and the steps from each lap to the next (`rise`, `turn`).
   function ribbon(loop, back, fwd, side = 0) {
     const m = loop.corners.length, v0 = home[loop.corners[0][0]], shift = [0, 1, 2].map((c) => P[v0 * 3 + c] - loop.corners[0][1][c]);
     const pts = [], h = [], lap = [], tris = [], path = [], id = new Map();
@@ -120,8 +120,14 @@ export function makeStair(D, th0 = 0.3) {
         if (b !== prev && c !== prev && (side === 0 || left(j) === (side === 1))) tris.push([me, b, c]);
       }
     }
-    const rise = []; for (let l = -back; l < fwd; l++) rise.push(S.eps * (ts.get((l + 1) * m) - ts.get(l * m)));
-    return { pts, h, lap, tris, path, rise };
+    // from each return to the walk's first corner to the next: `rise` is the step in the fourth coordinate itself (the
+    // angle's share and the correction's), `turn` is eps times the step of the angle alone, which is what the walk's matrix governs
+    const rise = [], turn = [];
+    for (let l = -back; l < fwd; l++) {
+      rise.push(pts[path[(l + 1 + back) * m]][3] - pts[path[(l + back) * m]][3]);
+      turn.push(S.eps * (ts.get((l + 1) * m) - ts.get(l * m)));
+    }
+    return { pts, h, lap, tris, path, rise, turn };
   }
   return { S, x, star, home, at, level, cell, periods, block, copies, most, off, loops, ribbon };
 }

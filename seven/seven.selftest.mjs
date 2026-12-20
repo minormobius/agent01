@@ -328,18 +328,21 @@ for (const [file, DATA, tol, bareMin] of [['data.js', CIRCLE, 5e-9, 0.02], ['dat
   eq([...kinds.keys()].map(Number).sort((a, b) => b - a).map((t) => t > 2), [true, true, true, true, true, false], 'five kinds turn the height like a stretch (it settles), one like a rotation (it climbs)');
   let worst = 0, close = Infinity, same = 0;
   for (const [k, list] of kinds) {
-    const R = A.ribbon(list[0], 12, 12), tr = +k, step = R.rise.map(Math.abs);
+    const R = A.ribbon(list[0], 12, 12), tr = +k, step = R.turn.map(Math.abs), climb = R.rise.map(Math.abs);   // turn: eps times the angle's step, which the matrix governs; rise: the step in the fourth coordinate itself
     for (const t of R.tris) for (let j = 0; j < 3; j++) worst = Math.max(worst, Math.abs(d4(R.pts[t[j]], R.pts[t[(j + 1) % 3]]) - 1));
     for (let i = 6; i < R.path.length; i += 1) { const g = d4(R.pts[R.path[i]], R.pts[R.path[i - 6]]); if (g < close) close = g; }   // one lap on, over the same place
-    ok(R.rise.every((r) => r * R.rise[0] > 0), `kind ${k}: every lap goes the same way`);
+    ok(R.rise.every((r) => r * R.rise[0] > 0) && R.turn.every((r) => r * R.rise[0] > 0), `kind ${k}: every lap goes the same way, in angle and in the fourth coordinate`);
     if (tr > 2) {
       const lam = (tr + Math.sqrt(tr * tr - 4)) / 2, sum = step.reduce((a, b) => a + b, 0);
       ok(Math.abs(step[23] / step[22] * lam * lam - 1) < 0.12 && Math.abs(step[0] / step[1] * lam * lam - 1) < 0.12, `kind ${k}: at both ends the steps shrink by ${(1 / lam / lam).toFixed(3)} a lap (${(step[23] / step[22]).toFixed(3)}, ${(step[0] / step[1]).toFixed(3)})`);
       ok(sum < S.eps * Math.PI, `kind ${k}: 24 laps rise ${sum.toFixed(3)} in all, under eps pi`);
-    } else ok(Math.min(...step) > 0.004, `kind ${k}: the ribbon climbs at least ${Math.min(...step).toFixed(4)} every lap`);
+    } else ok(Math.min(...climb) > 0.004, `kind ${k}: the ribbon climbs at least ${Math.min(...climb).toFixed(4)} in the fourth coordinate every lap`);
     const one = A.ribbon(list[0], 2, 2, 1), other = A.ribbon(list[0], 2, 2, 2), both = A.ribbon(list[0], 2, 2);
     if (one.tris.length + other.tris.length === both.tris.length && one.tris.length && other.tris.length) same++;
   }
+  // the steps in the fourth coordinate from one return to the walk's first corner to the next, over the 16 laps the paper draws (Astra's fourth audit recomputed these)
+  const drawn = [...kinds.keys()].sort((a, b) => b - a).filter((_, i) => [0, 2, 5].includes(i)).map((k) => { const r = A.ribbon(kinds.get(k)[0], 8, 8, 1).rise.map(Math.abs); return [Math.min(...r).toFixed(8), Math.max(...r).toFixed(8)]; });
+  eq(drawn, [['0.00012658', '0.07739190'], ['0.00377187', '0.04129717'], ['0.00888899', '0.02434308']], 'steps in the fourth coordinate over the 16 laps drawn, for the three tunnels of the paper\'s figure 2');
   ok(worst < 2e-9, `ribbons of 24 laps round each kind of tunnel: every edge within 2e-9 of 1 (${worst.toExponential(1)})`);
   ok(close > 1e-7, `no lap of a ribbon lands on the lap before (closest ${close.toExponential(1)})`);
   eq(same, 6, 'the two sides of a walk split its collar');

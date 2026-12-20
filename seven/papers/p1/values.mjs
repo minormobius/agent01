@@ -29,8 +29,10 @@ export function directionsFail(k) { const C = (n) => { let r = 1n; for (let i = 
 /* ---- the base surface, from data/base.json (written by lab/sos_check.py's own construction; see the appendix) ---- */
 export const BASE = JSON.parse(fs.readFileSync(path.join(here, "data/base.json"), "utf8"));
 const root = (v) => "(" + v.map((x) => (x < 0 ? "−" + -x : String(x))).join(",") + ")";
+/* data/base.json has the two levels at w = -1 and 0. The table moves every corner by the lattice vector (-1, 0, 0, 1), so the levels read 0 and 1
+   and every corner is still a point with even coordinate sum. */
 function baseTable() {
-  const rows = BASE.corners.map((c, i) => `| ${i} | ${root(c.at.map((x, j) => (j === 3 ? x + 1 : x)))} | ${c.ring.map(([v, k]) => `${k} ${root(v)}`).join(" · ")} |`);
+  const rows = BASE.corners.map((c, i) => `| ${i} | ${root(c.at.map((x, j) => (j === 3 ? x + 1 : j === 0 ? x - 1 : x)))} | ${c.ring.map(([v, k]) => `${k} ${root(v)}`).join(" · ")} |`);
   return ["| corner | at | its seven neighbours in order round it: corner, and the step to it |", "|---|---|---|", ...rows].join("\n");
 }
 
@@ -40,19 +42,25 @@ const M = {
   sosRows: ["84", "python3 sos_check.py"], sosTerms: ["95,256", "python3 sos_check.py"], sosWindows: ["18", "python3 sos_check.py"],
   sosDiag: ["0.004983612", "python3 sos_check.py"], sosOff: ["7.2·10⁻¹¹", "python3 sos_check.py (prints 7.133e-11)"],
   mu: ["0.0024918", "python3 sos_check.py; Astra's exact value 3012408755766615655311 / 1208925819614629174706176"],
-  sigma: ["0.0499", "python3 sos_check.py (0.049918)"], lamSdp: ["0.002493", "python3 sos.py --d 2"],
-  charMin: ["0.0559", "python3 sheetgap.py characters; Astra 0.0558984"], trivMin: ["0.09998", "python3 sheetgap.py characters"],
+  sigma: ["0.0499", "python3 sos_check.py (0.04991799, rounded down)"],
+  sosDiagN: ["6024817597768608492765", "python3 sos_check.py, the line that begins 'exactly'"], sosOffN: ["86235377182143", "same"], muCert: ["3012408755766615655311/1208925819614629174706176", "same; Astra's independent verifier gives the same fraction"], lamSdp: ["0.002493", "python3 sos.py --d 2"],
+  charMin: ["0.0559", "python3 sheetgap.py characters (a search, not a proven minimum); Astra 0.0558984"], trivMin: ["0.09998", "python3 sheetgap.py characters"],
   gap4: ["0.1857", "python3 sheetgap.py sheet 4 13"], gap8: ["0.1179", "python3 sheetgap.py sheet 4 13"], gap13: ["0.0958", "python3 sheetgap.py sheet 4 13"], edges13: ["3,275,006", "python3 sheetgap.py sheet 4 13"],
   // the shadow (shadow_exact.py)
   shEdge: ["168", "python3 shadow_exact.py"], shCorner: ["672", "python3 shadow_exact.py"], shFar: ["435,008", "python3 shadow_exact.py"], shTranslates: ["139", "python3 shadow_exact.py"], shResidues: ["437,360", "python3 shadow_exact.py"],
   // the lattice search (d4base.py)
   d4Found: ["41", "python3 d4base.py"], d4Full: ["6", "python3 d4base.py; congruent by Astra's exact Gram matrices"],
   // the regime of the theorem, seen at one small connection (circle.py on the archived solution)
-  nearEta: ["0.0189", "python3 circle.py plain --load sheets/circle_d4_near.npz --layers 8 --pairs"], nearErr: ["1.4·10⁻¹⁴", "same"], nearD: ["0.0027", "same"], nearD1: ["0.0041", "same"],
+  nearEta: ["0.0189", "python3 circle.py plain --load sheets/circle_d4_near.npz --layers 8 --pairs"], nearErr: ["1.4·10⁻¹⁴", "same"], nearEtaS: ["0.0226", "largest spectral norm of M - 1 in sheets/circle_d4_near.npz (0.02256); Astra's fourth audit, recomputed here"],
+  nearD: ["0.00332", "largest length of the four-vector D_a over 16,384 angles, from the coefficients in sheets/circle_d4_near.npz (0.003315); Astra's fourth audit, recomputed here. Draft 2 printed the fourth component alone"], nearD1: ["0.00504", "the same for the derivative (0.005031)"],
+  nearTestL: ["0.076", "Astra's fourth audit, numbers.md: the two sides of the inequality that ends Lemma 4, from sampled norms"], nearTestR: ["0.0038", "same"],
   nearRise: ["0.196", "same"], nearFold: ["0.1107", "same"], nearUnit: ["6·10⁻¹⁵", "same"], nearPairs: ["8,216,299", "python3 verify4.py on the sheet written by the same command with --sheet"], nearClose: ["8.5·10⁻⁸", "same"],
   // the sheet drawn on the page: lattice base, matrices 0.47 from the identity, start angle 0.3 (sheets/circle_d4_8.json)
-  pageEta: ["0.47", "python3 circle.py plain --load sheets/circle_d4_128.npz --layers 8 --pairs"], pagePairs: ["7,995,790", "python3 verify4.py sheets/circle_d4_8.json"], pageClose: ["2.0·10⁻⁶", "python3 verify4.py sheets/circle_d4_8.json (1.979e-6)"],
-  pageSpan: ["11.4", "extent of sheets/circle_d4_8.json along x, y, z: 11.39, 10.71, 11.40"], pageThick: ["1.13", "extent of sheets/circle_d4_8.json along w"], pageStack: ["22", "sheets/circle_d4_8.json: triangles grouped by shadow centre (within 0.15); the largest group"], pageBand: ["0.13", "the same group: the spread of its centres along w (0.127); least step 3.5e-4"],
+  pageEta: ["0.47", "python3 circle.py plain --load sheets/circle_d4_128.npz --layers 8 --pairs (largest entry of M - 1, 0.4723)"], pageEtaS: ["0.57", "largest spectral norm of M - 1 in sheets/circle_d4_128.npz (0.5704); Astra's fourth audit, recomputed here"], pagePairs: ["7,995,790", "python3 verify4.py sheets/circle_d4_8.json"], pageClose: ["2.0·10⁻⁶", "python3 verify4.py sheets/circle_d4_8.json (1.979e-6)"],
+  pageSpan: ["11.4 by 10.7 by 11.4", "extent of sheets/circle_d4_8.json along x, y, z: 11.387, 10.713, 11.403"], pageThick: ["1.13", "extent of sheets/circle_d4_8.json along w"], pageStack: ["22", "the page's eight layers: triangles grouped by the three corners of B they lie over; the largest group"], pageBand: ["0.127", "the same group: the spread of its centres along w (0.12749)"],
+  pageStackStep: ["0.00035", "the same group: least step between centres along w (0.000348)"], pageStackR: ["0.0047", "the same group: centres of the shadows, farthest from their mean (0.004704; the farthest two are 0.0083 apart)"],
+  hyp4: ["53 of 61", "Astra's fourth audit, numbers.md: pairs of corners over one place whose relative transport has two fixed directions"], hyp5: ["361 of 421", "same"], hyp6: ["2,152 of 2,444", "same"],
+  shCoplanar: ["48", "Astra's fourth audit: pairs of neighbouring triangles of the shadow that are coplanar, of 84"],
   // sheets grown by a solver
   r3Close7: ["0.083", "python3 verify.py sheets/grown_7.json; Astra 0.083206"], r3Close6: ["0.312", "python3 verify.py sheets/grown_6.json; Astra 0.312126"],
   r4Close8: ["0.348", "python3 verify4.py sheets/four_held35_8.json (0.34837, 0 of 2,457,650 pairs)"], r4Open6: ["0.82", "lab/README.md, Four dimensions"],
@@ -78,13 +86,16 @@ export const STAIR = (() => {
   const A = makeStair(PAGE_SHEET), kinds = new Map();
   for (const l of A.loops()) { const k = l.trace.toFixed(3); kinds.set(k, (kinds.get(k) || []).concat([l])); }
   const order = [...kinds.keys()].sort((a, b) => b - a), first = kinds.get(order[0])[0], last = kinds.get(order[order.length - 1])[0];
-  const lam = (first.trace + Math.sqrt(first.trace ** 2 - 4)) / 2, climb = A.ribbon(last, 8, 8).rise.map(Math.abs), settle = A.ribbon(first, 8, 8).rise.map(Math.abs);
-  return { most: A.most, loops: [...kinds.values()].reduce((n, v) => n + v.length, 0), each: kinds.get(order[0]).length, order, ratio: 1 / lam / lam, climb, settle };
+  const ratio = (l) => { const t = Math.abs(l.trace), lam = (t + Math.sqrt(t * t - 4)) / 2; return 1 / lam / lam; };
+  // rise: the step in the fourth coordinate from one return to the walk's first corner to the next, over the 16 laps of figure 2
+  const R = A.ribbon(first, 8, 8, 1), m = first.corners.length, climb = A.ribbon(last, 8, 8).rise.map(Math.abs), settle = R.rise.map(Math.abs);
+  let side = 0; for (let i = 0; i < 16; i++) { const a = R.pts[R.path[i * m]], b = R.pts[R.path[(i + 1) * m]]; side = Math.max(side, Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])); }
+  return { most: A.most, loops: [...kinds.values()].reduce((n, v) => n + v.length, 0), each: kinds.get(order[0]).length, order, ratio: ratio(first), ratio3: ratio(kinds.get(order[2])[0]), climb, settle, side };
 })();
 V.stairMost = String(STAIR.most[7]); V.stairMost4 = String(STAIR.most[3]); V.stairMost6 = String(STAIR.most[5]);
 V.loopCount = String(STAIR.loops); V.loopKinds = String(STAIR.order.length); V.loopEach = String(STAIR.each);
 V.loopTraces = STAIR.order.slice(0, -1).join(", ") + " and " + STAIR.order[STAIR.order.length - 1];
-V.rampRatio = STAIR.ratio.toFixed(2); V.rampBig = Math.max(...STAIR.settle).toFixed(3); V.rampSmall = sci(Math.min(...STAIR.settle));
+V.rampRatio = STAIR.ratio.toFixed(2); V.rampRatio3 = STAIR.ratio3.toFixed(2); V.rampSide = STAIR.side.toFixed(3); V.rampBig = Math.max(...STAIR.settle).toFixed(3); V.rampSmall = sci(Math.min(...STAIR.settle));
 V.climbLo = Math.min(...STAIR.climb).toFixed(3); V.climbHi = Math.max(...STAIR.climb).toFixed(3);
 export const SOURCES = M;
 

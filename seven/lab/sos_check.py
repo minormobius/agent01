@@ -10,7 +10,7 @@
 # and with unit edges (R divided by sqrt 2) R R* >= mu / 2: every stress s has |R* s| >= sqrt(mu / 2) |s|.
 # Every row of r is examined for one edge of each of the 84 classes; the windows are rebuilt here from the sheet.
 #   python3 sos_check.py [sheets/sos_d4_2.npz]
-import numpy as np, sys, collections
+import numpy as np, sys, collections, math
 from fractions import Fraction as F
 from surf import Surface, lattice, develop
 from leaf4 import closed_surface
@@ -70,5 +70,6 @@ for e0 in sorted(reps.values()):
 mu = min(diag) - max(off)
 print(f'certificate {sys.argv[1] if len(sys.argv) > 1 else "sheets/sos_d4_2.npz"}: windows of radius {d} ({m} edges), 24 blocks L L^T / 4^{bits}; {len(reps)} rows of the remainder examined, {terms} terms; each edge lies in {min(nwin)} to {max(nwin)} windows')
 print(f'remainder: diagonal between {float(min(diag)):.9f} and {float(max(diag)):.9f}; off the diagonal, row sums at most {float(max(off)):.3e}')
+print(f'exactly: least diagonal entry {min(diag) * den} / 4^{bits}, largest off-diagonal row sum {max(off) * den} / 4^{bits}, so with unit edges R R* >= {mu / 2}')
 print(f'PROVED (given the sheet as built here): in every unitary representation of the surface group R R* >= {float(mu):.9f} in lattice units,')
-print(f'   that is R R* >= {float(mu) / 2:.9f} with unit edges: every stress s has |R* s| >= {(float(mu) / 2) ** .5:.6f} |s|')
+print(f'   that is R R* >= {float(mu) / 2:.9f} with unit edges: every stress s has |R* s| >= {math.isqrt(int(mu / 2 * 10 ** 16)) / 10 ** 8:.8f} |s| (rounded down)')
