@@ -1,13 +1,12 @@
 {
- "run": "evolve4-33m",
- "why": "evolve4-33 leg m: the Schwarzschild column's last two comparable stars (G 1e-11 s 1.55, G 1e-17 s 1.55 0.95); the four whose Ledoux twins stop (G 1e-14 s 1.55, G 1e-17 s 1.5152 0.78 / 1.0 / 1.25) are left as lower bounds",
+ "run": "evolve4-33n",
+ "why": "evolve4-33 leg n: the Schwarzschild column's last comparable star, G 1e-11 s 1.55 (cut at Xc 0.021, 20.45 Gyr in leg m); G 1e-17 s 1.55 0.95 finished in leg m",
  "minutes": 330,
  "groups": [
   {
-   "name": "ev33m-00",
+   "name": "ev33n-00",
    "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-11 1.55 0.3319343702 grav=1 fast=1e4 tag=he3fs",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.55 0.9533084994 grav=1 fast=1e4 tag=he3fs"
+    "node four/atom/tools/evolve.mjs four 1e-11 1.55 0.3319343702 grav=1 fast=1e4 tag=he3fs"
    ]
   }
  ]
