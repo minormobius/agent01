@@ -263,7 +263,7 @@ function loadStair() {
 const COPY = ['#ece4d8', '#e3b77c', '#d98c3f', '#a8502b', '#5e2418'].map(hex);
 const copyColour = (n, most) => { const f = most > 1 ? Math.log(n) / Math.log(most) * 4 : 0, i = Math.min(3, Math.floor(f)), g = f - i; return COPY[i].map((c, j) => c + (COPY[i + 1][j] - c) * g); };
 const swatch = (rows) => rows.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join('');
-const SAFE = ` This is a computed sheet. That its triangles do not cross was checked offline for the eight layers in the <em>sheet</em> view; that it goes on for ever is an argument in a draft paper which one independent auditor has read and would defend, and which has had no peer review.`;
+const SAFE = ` This is a computed sheet. That its triangles do not cross was checked offline for the eight layers in the <em>sheet</em> view; that it goes on for ever is an argument in <a href="https://rxiv.mino.mobi/minomobi.com/seven-triangles">a paper</a> which one independent auditor has read and would defend, and which has had no peer review.`;
 function stairScene() {
   for (const [id, view] of [['k-layersS', 'sheet'], ['k-blockS', 'plan'], ['k-tunnel', 'ramp'], ['k-laps', 'ramp'], ['k-lift', 'ramp']]) $(id).hidden = state.stair !== view;
   if (!stair) { loadStair(); setVerdict('reading the sheet…', ''); return { tris: [] }; }

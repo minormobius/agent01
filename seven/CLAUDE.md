@@ -27,10 +27,12 @@ the `seven/**` trigger path and the verify step from `deploy-proofs.yml`, `seven
 the proofs registry entry, and the lines in `proofs/.assetsignore`. The math deploy copies
 this directory whole, so keep `seven/lab/` and `seven/papers/` out of what it serves there too.
 
-**The paper's draft is served for the PI's review** at `proofs.mino.mobi/seven/papers/p1/paper.html` (unlisted,
-`noindex`, nothing on the page links to it), with its figures, PDF, source and audit sheets. `proofs/.assetsignore`
-keeps the build scripts, tests, probes and plan off. It is not published: the rxiv record is a separate step that
-needs the PI's go-ahead (see `papers/p1/PLAN.md`, P11).
+**The paper is published** (2026-12-20, at the PI's request) as two ATProto records in `minomobi.com`'s repository:
+[rxiv.mino.mobi/minomobi.com/seven-triangles](https://rxiv.mino.mobi/minomobi.com/seven-triangles), version 1, status
+`audited`, no licence stated. Its home copy is `proofs.mino.mobi/seven/papers/p1/paper.html` with its figures, PDF,
+source and audit sheets; `proofs/.assetsignore` keeps the build scripts, tests, probes, plan, `mirror/` and `rxiv/` off.
+The code is mirrored to [tangled.org/morphyxmino.bsky.social/seven-triangles](https://tangled.org/morphyxmino.bsky.social/seven-triangles)
+(MIT) by `mirror-seven-tangled.yml` on every push that touches `seven/`.
 
 The page is a WebGL viewer in the chair44 layout with five tabs: `ends`, `forever`,
 `mason`, `4D`, `about`.
@@ -56,6 +58,8 @@ node seven/seven.selftest.mjs    # ~17 s, 217 checks
 | `stair.js` | the 4D staircase as the main page shows it, built on `circle/sheet.js` and `circle/data-d4.js`: the floor plan (the periodic base surface: stars, the 56 triangles of a repeat, a block of repeats), how many corners of the sheet lie over each place, the six kinds of six-edge loop round a tunnel, and `ribbon()`, the collar round such a loop followed lap after lap through the endless sheet by the sheet's own formula. No drawing |
 | `circle/` | a second page, `/seven/circle/`: the 4D sheet on 24 circles (`lab/circle.py` over the base from `lab/base4.py`), eight layers, turned by hand, over either of two bases: `data-d4.js` (the default: a base on the D4 lattice, from `lab/d4base.py`) and `data.js` (the curved base from `lab/base4.py`, `?base=curved`). Both are written by `lab/export_circle.py` and are not trusted; `sheet.js` rebuilds the sheet at any start angle (no drawing); `main.js` draws it. The slice, twist pad and ana/kata lever are copied from kata's TENTACLE (`kata/tentacle/`, on the kata branch), because a page cannot import across surfaces |
 | `lab/` | python (numpy, scipy) that made `grown.js`: the unzip experiment and the growers (`grow.py`; `grow2.py`, which can go back and resume; `finish.py`, the small-step method that closed layer 7), and the four-dimensional side: `four.py` (the grower in R^4), `unzip4.py` (unzip in R^4), `leaf4.py` (a 4D sheet from a formula, edges nearly unit), `circle.py` (the equation on 24 circles that would make it exactly unit), `base4.py` (a periodic base surface in R^4 with no self-stress, for `circle.py --base`), `d4base.py` (the same with every corner on the D4 lattice, by exhaustive search), `sos.py` and `sos_check.py` (a sum-of-squares certificate that the lattice base has no self-stress in any unitary representation of its surface group, and its exact check), `shadow_exact.py` (the lattice base's shadow is embedded, in exact arithmetic), `sheetgap.py` and `verify4.py`. Not served. Long runs go through `.github/compute/seven.json` to GitHub's runners and come back on the `seven-data` branch. Read [`lab/README.md`](lab/README.md) |
+| `mirror/` | the Tangled copy: `build.mjs` stages every tracked file under `seven/` at its own path (less this file, the plan and `papers/p1/rxiv/`) with `README.md` and `LICENSE`, and `--check` runs the two selftests in the staged copy. Not served |
+| `papers/p1/rxiv/` | the paper as rxiv records: `adapters.mjs` turns `DRAFT.md` into rxiv's source form (its header lists the mechanical changes), `papers.json` is the paper's card, links and versions, `pack.mjs --rxiv <rxiv dir at its PIN> --out <scratch>` packs with the rxiv surface's own `pack.mjs` and checks the records against rxiv's lexicons and `expected.json`. Not served |
 | `papers/p1/` | the plan for a paper on this problem ([`PLAN.md`](papers/p1/PLAN.md)), its prior-art note, the argument for d ≥ 5 written out (`NOTE-dimensions.md`), three unaudited arguments about what an endless sheet cannot be and a nearly-unit sheet in R^4 that goes on for ever (`NOTE-four.md`; `probe/rep.py` and `lab/leaf4.py` check its numbers), the first audit sheet (`AUDIT.md`, asked of Astra by board card `c-71dfbed7cf1d4` on `four-d`), the second, for four dimensions (`AUDIT-2.md`, card `c-a0b3edfda7318`), a third for the argument for a unit sheet in R^4 (`AUDIT-3.md`, card `c-e446a0a837c57`), a fourth for the draft paper itself (`AUDIT-4.md`, card `c-7a614b3ce9995`), and `probe/greedy.py`, random growth in d dimensions. Not served. Astra answered all four (2026-12-19 and 20); the verdicts and what was changed are at the top of each sheet. **The paper's draft (draft 3, which answers the fourth audit) is here too**: edit `text.md` only; `values.mjs` is the ledger of its numbers (computed ones worked out on each build, measured ones with the lab command that prints them), `figures.mjs` draws `fig/` (the charts by hand as SVG, and the pictures of figures 1 to 3 by opening `../../index.html` in a headless browser, so rerun it after changing what the page's `ends` → `grown` or `4D` → `staircase` views draw), `build.mjs` writes `DRAFT.md` and `paper.html`, `pdf.mjs` prints `paper.pdf`, and `test/ledger.selftest.mjs` (26 checks) fails if the built files are stale. `data/base.json` is the lattice base as a table, the paper's appendix A |
 
 ## What the selftest pins
@@ -132,6 +136,16 @@ node seven/seven.selftest.mjs    # ~17 s, 217 checks
   joined up with itself, so "never rejoining" holds for all but a countable set of start angles, and at a good angle
   the storeys still come close (the page's bottom line shows the closest two). Do not word the page or the notes as if
   turning the ring were a motion through embedded sheets.
+- **Version 1 of the paper is published and cannot change.** Its record pins `DRAFT.md`, the figures, `paper.pdf`, the
+  audit sheets and the notes as they were at commit `bf35b6301` (run 50691764727, after dry run 50691494809). Any edit
+  to one of those files changes what `rxiv/pack.mjs` gives, so it stops with a CID mismatch against `expected.json`:
+  that is the guard, not a bug. A changed paper is **version 2**: add a `versions` entry to `rxiv/papers.json` (new
+  `code.commit`, a `changes` line), mark version 1 `"frozen": true` and put its record and blobs into the scratch
+  mirror from the PDS before packing (rxiv's packer copies a frozen version from the mirror; ours starts empty),
+  rerun `pack.mjs --write`, read the diff of `expected.json`, then publish through
+  `.github/rxiv/seven-publish-request.json`: `apply` false first, read the log, then true, then back to false.
+  `paper.html` is not in the record (only its toolbar links changed after publishing). Do not rerun `pdf.mjs` unless
+  a new version is intended: Chromium stamps the time, so the bytes change.
 - **Proposition E in `papers/p1/NOTE-four.md` is an audited argument, not a published theorem.** Its two finite
   parts are exact (`lab/sos_check.py`, 2 s; `lab/shadow_exact.py`, 30 s; neither is in the node selftest) and
   Astra re-derived both. Astra would defend the result with repairs to Lemmas 2 and 4, which are made, and said so again of the paper's Theorem 1 in the fourth audit. Word it
