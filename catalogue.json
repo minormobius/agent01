@@ -6236,6 +6236,11 @@
       "reason": "catalogued at math.mino.mobi/equivelar/, which is the surface that deploys it; the apex copy becomes real only when the root surface next deploys from its own branch — same as szilassi, csaszar and conjectures"
     },
     {
+      "glob": "seven/circle",
+      "kind": "content",
+      "reason": "a page inside seven: the 4D viewer for the sheet on 24 circles, linked from seven's 4D and about tabs"
+    },
+    {
       "glob": "seven",
       "kind": "pending",
       "reason": "catalogued at math.mino.mobi/seven/, which is the surface that deploys it; the apex copy becomes real only when the root surface next deploys from its own branch — same as szilassi, csaszar and conjectures"

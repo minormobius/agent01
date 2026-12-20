@@ -310,6 +310,7 @@ are added, **with one and two derivatives measured as well**. Kept: `sheets/base
 ```bash
 python3 base4.py plain --amp 0.3 --seeds 6 --out base.npz                                 # find base surfaces, keep the best braced
 python3 circle.py plain --base sheets/base4_plain.npz --even --K 64 --K0 4 --galerkin --s 3 --layers 9 --polish   # 5 minutes
+python3 export_circle.py sheets/circle_base4_128.npz --layers 8    # writes ../circle/data.js for the page at /seven/circle/
 ```
 
 `MeshD.crossings` in `four.py` now works a block of triangles at a time; in a thin stack every triangle has

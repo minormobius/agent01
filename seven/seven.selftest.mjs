@@ -5,6 +5,8 @@ import * as F from './fold.js';
 import * as D from './data.js';
 import * as K from './knot.js';
 import { GROWN, GROWN_LAYERS } from './grown.js';
+import { CIRCLE } from './circle/data.js';
+import { makeSheet } from './circle/sheet.js';
 
 let pass = 0, fail = 0;
 const ok = (cond, what) => { if (cond) pass++; else { fail++; console.log('  FAIL ' + what); } };
@@ -234,6 +236,40 @@ section('four dimensions: a knotted corner');
   for (let i = 0; i < 6000; i++) { const U = K.randomCorner(rand, 7); if (!U) continue; seen++; const one = K.cornerKnot(U, rand, 1); if (one.determinant === 1) continue; if (K.cornerKnot(U, rand, 6).determinant === 3) hit++; }
   ok(hit >= 2, `${hit} of ${seen} random corners of seven are knotted`);
   console.log(`    random corners of seven: ${hit} of ${seen} knotted`);
+}
+
+section('the sheet on 24 circles (circle/data.js): a 4D sheet with a circle of shapes');
+{
+  const S = makeSheet(CIRCLE), n = S.layers, V = S.V, T = S.T, rings = L.ringSizes(n), cum = L.cumulative(rings);
+  eq(S.triangles, [7, 35, 112, 315, 847, 2240, 5887, 15435].slice(0, n), 'triangles by layer');
+  eq(S.corners, cum.slice(1, n + 1), 'corners by layer are the counted ones');
+  // it is the never-rejoining sheet: seven triangles at every corner within n - 1 steps, two at most on an edge, Euler number 1
+  const deg = new Int32Array(V), onEdge = new Map(); let over = 0;
+  for (let i = 0; i < T.length; i += 3) for (let k = 0; k < 3; k++) { deg[T[i + k]]++; const a = T[i + k], b = T[i + (k + 1) % 3], key = Math.min(a, b) * V + Math.max(a, b), c = (onEdge.get(key) || 0) + 1; onEdge.set(key, c); if (c > 2) over++; }
+  let seven = 0; for (let v = 0; v < S.corners[n - 2]; v++) if (deg[v] === 7) seven++;
+  ok(seven === S.corners[n - 2] && over === 0, `seven triangles at each of the ${seven} inner corners, no edge with three`);
+  eq(V - onEdge.size + T.length / 3, 1, 'Euler number');
+  ok(S.par.every((p, v) => p < v) && S.edges.length / 2 === onEdge.size, 'parents come first; the edge list is complete');
+  let worst = 0, flat = 0, bare = Infinity, order = 0, copies = 0;
+  for (const th of [0.3, 1.1, 2.5, -0.7]) {
+    S.build(th); const [lo, hi] = S.lengths(); worst = Math.max(worst, 1 - lo, hi - 1);
+    // the angle does not depend on the path: every edge carries it, not only the edges to parents
+    for (let i = 0; i < S.edges.length; i += 2) { const a = S.edges[i], b = S.edges[i + 1]; flat = Math.max(flat, Math.abs(S.turn(S.cls[a], S.cls[b], S.t[a]) - S.t[b])); }
+    // copies of one triangle of the base surface are in the same order of angle at all three corners (why the uncorrected sheet cannot cross itself)
+    const by = new Map();
+    for (let i = 0; i < T.length; i += 3) { const c = [T[i], T[i + 1], T[i + 2]].sort((a, b) => S.groupOf[a] - S.groupOf[b]), key = c.map((v) => S.groupOf[v]).join(','); if (!by.has(key)) by.set(key, []); by.get(key).push(c.map((v) => S.t[v])); }
+    for (const list of by.values()) { list.sort((a, b) => a[0] - b[0]); copies = Math.max(copies, list.length); for (let i = 1; i < list.length; i++) if (!(list[i][0] > list[i - 1][0] && list[i][1] > list[i - 1][1] && list[i][2] > list[i - 1][2])) order++; }
+    S.build(th, { correct: false }); const [l0, h0] = S.lengths(); bare = Math.min(bare, Math.max(1 - l0, h0 - 1));
+  }
+  ok(worst < 5e-9, `all ${S.edges.length / 2} edges within ${worst.toExponential(1)} of 1 at four start angles`);
+  ok(bare > 0.02, `control: without the loops they are off by at least ${bare.toFixed(3)}`);
+  ok(flat < 1e-12, `angles agree along every edge (${flat.toExponential(1)})`);
+  ok(order === 0 && copies > 5, `up to ${copies} copies over one base triangle, none out of order`);
+  S.build(0.3); const x0 = Float64Array.from(S.x); S.build(0.3 + Math.PI); let d = 0; for (let i = 0; i < x0.length; i++) d = Math.max(d, Math.abs(S.x[i] - x0[i]));
+  ok(d < 1e-12, 'half a turn more of the start angle gives the same sheet: the family is a circle');
+  S.build(0.3); S.build(0.3 + 1, {}); let moved = 0; for (let i = 0; i < x0.length; i++) moved = Math.max(moved, Math.abs(S.x[i] - x0[i]));
+  ok(moved > 0.05, `and in between it really moves (a corner by ${moved.toFixed(2)})`);
+  console.log(`    ${n} layers, ${T.length / 3} triangles, edges within ${worst.toExponential(1)} of 1; a corner moves up to ${moved.toFixed(2)} for one radian of start angle`);
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

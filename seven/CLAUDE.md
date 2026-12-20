@@ -33,7 +33,7 @@ The page is a WebGL viewer in the chair44 layout with five tabs: `ends`, `foreve
 ## Run this first
 
 ```bash
-node seven/seven.selftest.mjs    # ~14 s, 157 checks
+node seven/seven.selftest.mjs    # ~14 s, 168 checks
 ```
 
 `preflight.mjs` picks it up automatically for changed dirs.
@@ -48,6 +48,7 @@ node seven/seven.selftest.mjs    # ~14 s, 157 checks
 | `data.js` | witnesses found offline (SAT solver, random search). Nothing in it is trusted; the selftest and the page lay every triangle again |
 | `grown.js` | the 7-layer never-rejoining sheet grown off the lattice by `lab/`: one position per corner, in `disk(7)` order. Not trusted either; `fold.js` audits it on the page and in the selftest |
 | `page.js` | the viewer. It decides what to draw and holds no mathematics |
+| `circle/` | a second page, `/seven/circle/`: the 4D sheet on 24 circles (`lab/circle.py` over the base from `lab/base4.py`), eight layers, turned by hand. `data.js` is written by `lab/export_circle.py` and is not trusted; `sheet.js` rebuilds the sheet at any start angle (no drawing); `main.js` draws it. The slice, twist pad and ana/kata lever are copied from kata's TENTACLE (`kata/tentacle/`, on the kata branch), because a page cannot import across surfaces |
 | `lab/` | python (numpy, scipy) that made `grown.js`: the unzip experiment and the growers (`grow.py`; `grow2.py`, which can go back and resume; `finish.py`, the small-step method that closed layer 7), and the four-dimensional side: `four.py` (the grower in R^4), `unzip4.py` (unzip in R^4), `leaf4.py` (a 4D sheet from a formula, edges nearly unit), `circle.py` (the equation on 24 circles that would make it exactly unit), `base4.py` (a periodic base surface in R^4 with no self-stress, for `circle.py --base`) and `verify4.py`. Not served. Long runs go through `.github/compute/seven.json` to GitHub's runners and come back on the `seven-data` branch. Read [`lab/README.md`](lab/README.md) |
 | `papers/p1/` | the plan for a paper on this problem ([`PLAN.md`](papers/p1/PLAN.md)), its prior-art note, the argument for d ≥ 5 written out (`NOTE-dimensions.md`), three unaudited arguments about what an endless sheet cannot be and a nearly-unit sheet in R^4 that goes on for ever (`NOTE-four.md`; `probe/rep.py` and `lab/leaf4.py` check its numbers), the first audit sheet (`AUDIT.md`, asked of Astra by board card `c-71dfbed7cf1d4` on `four-d`), the second, for four dimensions (`AUDIT-2.md`, card `c-a0b3edfda7318`, not yet answered), and `probe/greedy.py`, random growth in d dimensions. Not served. Astra audited the note and both sheets once, on 2026-12-19; the verdicts are at the top of `AUDIT.md` |
 
@@ -68,6 +69,7 @@ node seven/seven.selftest.mjs    # ~14 s, 157 checks
 | masons | hermit and explorer stop on every seed tested; habit lays 3,000 and has exactly one way on at every open corner |
 | unknowns − equations for a closed sheet of 24 corners | −18 in 3D, +2 in 4D |
 | knotted corners in 4D | explicit corners of 7 and of 6 with determinant 3 in 24 views, 3 crossings in the plainest; no knotted corner of 5 in 1,000+ tries |
+| the sheet on 24 circles (`circle/data.js`) | 8 layers, 15,435 triangles, seven at each of 4,264 corners, Euler number 1; all 26,607 edges within 5e-9 of 1 at four start angles (off by over 2% without the correction); angles agree along every edge; copies over one base triangle in the same order at all three corners; half a turn more of the start angle gives the same sheet |
 
 ## Things that bite
 
@@ -111,7 +113,12 @@ node seven/seven.selftest.mjs    # ~14 s, 157 checks
   200 samples all self-intersect), a finite closed surface on D4 (box 3⁴ is UNSAT,
   4·4·4·3 did not finish in 25 minutes). Whether the open problem is easier in 4D is being measured in
   `lab/` (`four.py`; first results in `lab/README.md`, "Four dimensions"): six layers with the gap still at 0.82, eight with it held at 0.35.
-  Finite sheets; not on the page.
+  Finite sheets; not on the main page beyond one sentence in the about tab that links to `circle/`.
+- **`circle/` shows a computed sheet and checks only edge lengths.** That triangles do not cross was checked offline
+  (`lab/verify4.py`, eight layers at start angle 0.3); the page says so and says it is not a proof. With the slice
+  squared up the storeys lie on top of each other in the shadow, which is correct: they are apart along w. The page holds
+  the sheet's mean height still (`hold` in `sheet.js`), so one turn of the ring returns it exactly; the ring shows twice
+  the angle because the family has period pi. To change the sheet, rerun `lab/export_circle.py`.
 
 ## The page
 
@@ -124,6 +131,8 @@ node seven/seven.selftest.mjs    # ~14 s, 157 checks
   lattice surfaces, at 1, 27 or 125 units.
 - `mason`: hermit, explorer, habit, long habit; seeded. The habit mason pauses at
   12,000 triangles to spare phones.
+- `circle/` (its own page): kata's conventions. `?a=<angle>&n=<layers>&frame=square|wup&dist=<d>&play=1`;
+  `window.CIRCLE4` exposes the state for tests.
 - `4D`: the five-layer D4 witness as a shadow (a rotation in the plane of w and the
   body diagonal, then drop w), and the knotted corners of 7 and 6 drawn as their loop
   on S³ under stereographic projection.
