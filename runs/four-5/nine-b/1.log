@@ -1,0 +1,15 @@
+$ python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.25 --out four/b-cap25
+resuming at 0.30270 grown after 61 moves
+  move    63 l grown 0.30470 gap 2.426e-01 step 2.0e-03 contacts 131682 room 3.38 (1255s)
+  move    65 l grown 0.30770 gap 2.412e-01 step 3.0e-03 contacts 124773 room 5.71 (2326s)
+  move    67 l grown 0.31220 gap 2.412e-01 step 4.5e-03 contacts 119702 room 8.00 (3334s)
+  move    69 l grown 0.31895 gap 2.410e-01 step 6.8e-03 contacts 115124 room 8.00 (4254s)
+  move    71 l grown 0.32907 gap 2.430e-01 step 1.0e-02 contacts 113020 room 8.00 (5179s)
+  move    73 l grown 0.34426 gap 2.411e-01 step 1.5e-02 contacts 112087 room 8.00 (6094s)
+  move    75 l grown 0.36704 gap 2.419e-01 step 2.3e-02 contacts 111372 room 8.00 (7027s)
+  move    77 l grown 0.40122 gap 2.417e-01 step 3.4e-02 contacts 104898 room 8.00 (8023s)
+  move    79 l grown 0.45122 gap 2.415e-01 step 5.0e-02 contacts 107474 room 8.00 (9620s)
+  move    81 l grown 0.50122 gap 2.408e-01 step 5.0e-02 contacts 120230 room 8.00 (11399s)
+  move    84 l grown 0.55122 gap 2.421e-01 step 5.0e-02 contacts 128373 room 8.00 (14046s)
+  move    86 l grown 0.60122 gap 2.420e-01 step 5.0e-02 contacts 139343 room 8.00 (16388s)
+out of time at 0.60122 grown

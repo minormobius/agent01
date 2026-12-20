@@ -1,0 +1,6 @@
+$ python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.5 --out four/b-cap50
+resuming at 0.23954 grown after 25 moves
+  move    27 l grown 0.24154 gap 2.740e-01 step 2.0e-03 contacts 267058 room 1.30 (3508s)
+  move    35 l grown 0.24192 gap 2.782e-01 step 3.8e-04 contacts 104835 room 0.09 (16287s)
+  move    37 l grown 0.24248 gap 2.761e-01 step 5.6e-04 contacts 259649 room 0.15 (19139s)
+out of time at 0.24248 grown
