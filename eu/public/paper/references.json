@@ -1051,5 +1051,136 @@
     "DOI": "10.3847/psj/ac82aa",
     "URL": "https://doi.org/10.3847/psj/ac82aa",
     "container-title": "The Planetary Science Journal"
+  },
+  {
+    "type": "article-journal",
+    "id": "rotating",
+    "title": "Exploring Ocean Circulation on Icy Moons Heated From Below",
+    "author": [
+      {
+        "family": "Bire",
+        "given": "Suyash"
+      },
+      {
+        "family": "Kang",
+        "given": "Wanying"
+      },
+      {
+        "family": "Ramadhan",
+        "given": "Ali"
+      },
+      {
+        "family": "Campin",
+        "given": "Jean‐Michel"
+      },
+      {
+        "family": "Marshall",
+        "given": "John"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "volume": "127",
+    "DOI": "10.1029/2021je007025",
+    "URL": "https://doi.org/10.1029/2021je007025",
+    "container-title": "Journal of Geophysical Research: Planets",
+    "page": "e2021JE007025"
+  },
+  {
+    "type": "article-journal",
+    "id": "drag",
+    "title": "Turbulent Drag at the Ice‐Ocean Interface of Europa in Simulations of Rotating Convection: Implications for Nonsynchronous Rotation of the Ice Shell",
+    "author": [
+      {
+        "family": "Hay",
+        "given": "H. C. F. C."
+      },
+      {
+        "family": "Fenty",
+        "given": "I."
+      },
+      {
+        "family": "Pappalardo",
+        "given": "R. T."
+      },
+      {
+        "family": "Nakayama",
+        "given": "Y."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "volume": "128",
+    "DOI": "10.1029/2022je007648",
+    "URL": "https://doi.org/10.1029/2022je007648",
+    "container-title": "Journal of Geophysical Research: Planets",
+    "page": "e2022JE007648"
+  },
+  {
+    "type": "article-journal",
+    "id": "melting",
+    "title": "Rotating convection with a melting boundary: An application to the icy moons",
+    "author": [
+      {
+        "family": "Gastine",
+        "given": "T."
+      },
+      {
+        "family": "Favier",
+        "given": "B."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "volume": "429",
+    "DOI": "10.1016/j.icarus.2024.116441",
+    "URL": "https://doi.org/10.1016/j.icarus.2024.116441",
+    "container-title": "Icarus",
+    "page": "116441"
+  },
+  {
+    "type": "article-journal",
+    "id": "shields",
+    "title": "Is the critical Shields stress for incipient sediment motion dependent on channel‐bed slope?",
+    "author": [
+      {
+        "family": "Lamb",
+        "given": "Michael P."
+      },
+      {
+        "family": "Dietrich",
+        "given": "William E."
+      },
+      {
+        "family": "Venditti",
+        "given": "Jeremy G."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2008
+        ]
+      ]
+    },
+    "volume": "113",
+    "DOI": "10.1029/2007jf000831",
+    "URL": "https://doi.org/10.1029/2007jf000831",
+    "container-title": "Journal of Geophysical Research: Earth Surface"
   }
 ]

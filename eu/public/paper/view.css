@@ -610,3 +610,257 @@ button:disabled {
     display: none;
   }
 }
+
+#explore {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  color: #79dfcd;
+  font-weight: 550;
+  font-size: 13px;
+  margin: 16px 0 0;
+}
+#explore svg {
+  width: 16px;
+}
+#explore:hover {
+  color: white;
+}
+#chapters {
+  margin-top: 20px;
+  padding: 16px 0;
+}
+#chapters a {
+  min-height: 31px;
+  font-size: 13px;
+}
+#draw {
+  margin: auto;
+  width: min(735px, 96vw);
+  max-width: 96vw;
+  max-height: 94dvh;
+  border: 1px solid #3a4751;
+  border-radius: 15px;
+  padding: 0;
+  color: #e6eaee;
+  background: #10161d;
+  box-shadow: 0 40px 120px #000b;
+}
+#draw::backdrop {
+  background: #04070bc9;
+  backdrop-filter: blur(6px);
+}
+body:has(#draw[open]) {
+  overflow: hidden;
+}
+.drawbody {
+  padding: 20px clamp(16px, 3vw, 32px) 25px;
+}
+.drawhead,
+.pick,
+.pick > div,
+#actions,
+#summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.drawhead {
+  color: #7be2ce;
+}
+#draw h2 {
+  font-size: clamp(21px, 3vw, 29px);
+  letter-spacing: -0.04em;
+  margin: 0 0 6px;
+  font-weight: 560;
+}
+#draw p {
+  font-size: 13px;
+  color: #bbc7d1;
+  line-height: 1.5;
+}
+#draw #busy {
+  margin-top: 40px;
+}
+#draw button,
+#draw select,
+#draw input,
+#actions a {
+  padding: 6px 9px;
+  border: 1px solid #ffffff32;
+  border-radius: 6px;
+  color: inherit;
+  font:
+    13px Inter,
+    sans-serif;
+  background: #151e28;
+}
+#draw input {
+  font: 13px var(--mono);
+  width: 75px;
+}
+#draw button {
+  font-size: 17px;
+  padding: 4px 9px;
+}
+#draw button:hover,
+#draw a:hover {
+  border-color: #86dfd9;
+}
+#draw #close {
+  color: #d5d8df;
+  font-size: 24px;
+  line-height: 1;
+  border: none;
+  background: none;
+}
+#draw #close:hover {
+  color: white;
+}
+.pick {
+  margin: 16px 0 8px;
+  flex-wrap: wrap;
+  font:
+    13px Inter,
+    sans-serif;
+}
+#draw #ingredients,
+#draw #caption {
+  font-size: 12px;
+  color: #a6b6c3;
+}
+.pick.graph {
+  border-top: 1px solid #ffffff22;
+  padding-top: 14px;
+}
+.traces span {
+  font-weight: 500;
+  margin-right: 7px;
+}
+.traces span:first-child,
+#summary > div:first-child span:first-child {
+  color: #6ddece;
+}
+.traces span:nth-child(2),
+#summary > div:nth-child(2) span:first-child {
+  color: #ffae75;
+}
+.traces span:nth-child(3),
+#summary > div:nth-child(3) span:first-child {
+  color: #b9adff;
+}
+#plot {
+  display: block;
+  width: 100%;
+  height: clamp(134px, 24dvh, 232px);
+}
+#draw .axis {
+  text-align: center;
+  font-size: 11px;
+  color: #a1b3c0;
+}
+#summary {
+  margin: 13px 0;
+  align-items: flex-start;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 9px 0;
+  border-block: 1px solid #ffffff22;
+  font-size: 13px;
+  line-height: 1.55;
+}
+#summary span {
+  display: block;
+}
+#summary span:first-child {
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+#summary span:last-child {
+  color: #93a9ba;
+  font-size: 12px;
+}
+#draw h3 {
+  font-size: 14px;
+  margin: 0;
+  font-weight: 550;
+}
+#actions {
+  margin: 16px 0 12px;
+  justify-content: start;
+  flex-wrap: wrap;
+}
+#actions a {
+  color: #79dfcd;
+  font-size: 13px;
+}
+@media (max-width: 850px) {
+  #explore {
+    max-width: 330px;
+  }
+}
+@media (max-width: 630px) {
+  header nav a:nth-child(4) {
+    display: none;
+  }
+  #draw #summary,
+  #draw #summary span:last-child {
+    font-size: 11px;
+  }
+  #draw #actions a {
+    font-size: 12px;
+  }
+  #actions {
+    gap: 5px;
+  }
+  #draw #actions a {
+    padding: 7px;
+  }
+}
+@media (max-width: 415px) {
+  header nav a:nth-child(5) {
+    display: none;
+  }
+  #draw .pick > div:not(.traces),
+  #subset {
+    width: 100%;
+  }
+  #draw .drawbody {
+    padding: 12px;
+  }
+}
+@media (max-width: 365px) {
+  #summary {
+    gap: 4px;
+  }
+  #draw #summary {
+    font-size: 10px;
+  }
+}
+#heatTest {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #c6bfff;
+}
+#heatTest[hidden] {
+  display: none;
+}
+#draw #strong {
+  width: auto;
+  accent-color: #a898ff;
+}
+#draw .endpoint {
+  font-size: 12px;
+  margin: 12px 0 0;
+}
+#draw #summary {
+  margin-top: 5px;
+}
+#draw #meltNote {
+  color: #ffc296;
+  margin-top: 6px;
+}

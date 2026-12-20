@@ -8,7 +8,7 @@ Working methods and results for *Inventing Europa* · Supplement 1 · eu-ocean-1
 
 The reference basin produces currents that can persist for billions of years without moving a single test grain. With a 50 μm loose grain, the specified drag law gives a threshold of 5.10 cm/s. The fastest present-day steady current reaches 1.58 cm/s. The first cell would need a speed multiplier just above 3.22 today. We open the viewer on a 4× stress test to show both sides of that transition. Europa's peak speeds, marine sediments and erosion history are unknown.
 
-The experiment asks what follows from an assumed basin, heat distribution and entrainment law. Gravity and orbital data cannot determine these fields. In particular, the global tidal power does not specify local currents or the magnitude of brief turbulent events. We prescribe those events independently of tidal power. The original working paper predates this extension.
+The experiment asks what follows from an assumed basin, heat distribution and entrainment law. Gravity and orbital data cannot determine these fields. In particular, the global tidal power does not specify local currents or the magnitude of brief turbulent events. We prescribe those events independently of tidal power. Draft 0.3 of the working paper incorporates this extension and tests the effect of changing the generator in paired Monte Carlo simulations.
 
 ## Numerical experiments
 

@@ -1,6 +1,6 @@
 # Source and assumption guide
 
-The keys match citations in paper.md and the 20 records in references.json. The bundle stores bibliographic metadata and links. It includes no third-party full texts. Where sources disagree or emphasize different mechanisms, the experiment retains the uncertainty.
+The keys match citations in paper.md and the 24 records in references.json. The bundle stores bibliographic metadata and links. It includes no third-party full texts. Where sources disagree or emphasize different mechanisms, the experiment retains the uncertainty.
 
 ## Measured quantities and conditional comparisons
 
@@ -43,3 +43,24 @@ The keys match citations in paper.md and the 20 records in references.json. The 
 - **Motion.** The conductive reference length, Nusselt closure, properties of water in pores and idealized 500 m porous bed require sensitivity analysis. Fluid circulation cannot transport energy back into this calculation. The current seafloor could be impermeable.
 - **Maps.** The amplitudes, correlation, spherical noise, ridges, angular tide weighting, memory integrals, clipping and seeds are invented. The cell coordinates are reproducible but cannot be used as measured geology. The companion cutaway alone uses [PIA00502](https://images.nasa.gov/details/PIA00502) from NASA/JPL/DLR as an exterior texture.
 - **Selection.** The two histories featured in the abstract were chosen after exploratory runs. The CSV files retain all 72 sweep members, including failures. There is no posterior or confidence level on the 1.307 Gyr difference.
+
+## Ocean circulation and sediment in draft 0.3
+
+| Mechanism and citation | Use in the experiment |
+|---|---|
+| [rotating · Bire et al. (2022)](https://doi.org/10.1029/2021JE007025) | Rotating convection on icy moons heated from below motivates studying ocean circulation. Our projected two-layer thermal wind estimate does not resolve their convective dynamics. |
+| [drag · Hay et al. (2023)](https://doi.org/10.1029/2022JE007648) | Ice–ocean drag can result from rotating convection. The event multiplier and bed drag in our sediment model are independent assumptions. |
+| [melting · Gastine and Favier (2025)](https://doi.org/10.1016/j.icarus.2024.116441) | Convection with a melting boundary informs the question of ice exchange. Our zero-mean melt perturbation has no feedback on the parent boundaries. |
+| [shields · Lamb, Dietrich and Venditti (2008)](https://doi.org/10.1029/2007JF000831) | The terrestrial incipient-motion threshold depends on bed conditions. We choose 0.05 for a test with loose grains. No Europan measurement constrains that choice. |
+
+## Additional exploratory decisions
+
+The 4 Gyr interruption, factor of two change in surface heat loss and
+100 K shift of the silicate melting window test sensitivity. These values
+have no inferred likelihood. The rock power criterion follows algebraically
+from the spherical heat loss law. Its comparison against the full model is
+an internal check. The first 128 qualifying pairs were selected in draw
+order to bound the computation. The test matching the ice generator and
+the full-history control were prompted by the reference speed reversal.
+The no-memory run, stronger cooling and shifted melt onset are exploratory
+follow-ups. None of these tests uses a held-out measurement of Europa.

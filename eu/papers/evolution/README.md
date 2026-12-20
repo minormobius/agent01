@@ -58,3 +58,59 @@ of its pack, prerender and typeset tools with a local draft adapter. The
 draft URL replaces the unpublished record identifier in the print header.
 The PDF and SVG pages use the same generated Typst source. The Text view
 uses the same HTML with local citations, MathML and figures.
+
+## Draft 0.3 ensemble
+
+From eu, use Node 22 or newer. The complete ensemble takes several minutes.
+The checked-in CSVs retain all draws in generation order. No packages or
+network access are needed for the calculations. Set WORKERS=2 to use two
+worker threads instead of four. To regenerate the plots install pandas,
+Matplotlib and NumPy in the Python environment.
+
+```sh
+node ocean.test.mjs
+node papers/ocean/bench.mjs > papers/ocean/results.csv
+node papers/evolution/ensemble.mjs
+node papers/evolution/stress.mjs
+python papers/evolution/plots.py
+```
+
+Use --check with either numerical script to recompute and compare instead
+of writing. The ensemble accepts --thermal-only to verify or regenerate the
+thermal table alone. Use --flow-only to read thermal.csv for the paired
+subset. Adding --neutral-only to --flow-only runs only the ice control.
+Xorshift32 starts with 0x4555524f. Left, logical right and left shifts by
+13, 17 and 5 update the state before every sample. Divide its unsigned
+value by 2^32, multiply by the number of levels and round down. The exact
+input order is start, water, bound, metal, radio, viscosity, seed, memory,
+contrast, grain, burst and mobility. All ranges are inclusive.
+
+- thermal.csv has one row per draw. Early and late columns use 0.5 and
+  3.5 Gyr onsets, terminal eccentricity 0.0094 and permeability 10^-10 m².
+  The third history copies the early parameters and switches both tidal
+  power terms off at 4 Gyr. Fractions use spherical liquid volume relative
+  to the volume then. rock_support compares rock power then with the loss
+  through a fully frozen layer at 268 K. Blank crossings never occurred.
+  Blank fractions mean no initial liquid. Wet duration counts 1 Myr
+  samples with at least 1 km liquid. A frozen state has zero liquid.
+- stress.csv joins on id. The first four fields after id use the lower
+  silicate threshold on the uninterrupted early history for all draws.
+  strong_loss multiplies the loss after cutoff by two only in the 540
+  matched cases. refined columns use half steps within 0.05 of heat
+  balance, in the two baseline melt cases and for IDs divisible by 64.
+  Empty fields in these last two tests indicate runs outside the subset.
+- circulation.csv pairs the first 128 passing IDs in draw order. Each has
+  two onsets per ocean setting. fixed uses the settings in methods.md,
+  with one new geographic seed per pair. varied uses that seed and the
+  five ocean draws. matched fields substitute only the early final
+  integrated tidal power in the roof at the delayed endpoint. The two
+  histories retain their own time-varying maps for sediment transport.
+- neutral.csv repeats the fixed experiment with the tidal integral in
+  the roof set to zero for every sample of both arms. No orbital or
+  thermal input changes. cap_hit records a cell within 0.1 mm of 100 m
+  cover at a sampled epoch. export_m counts repeated crossings.
+  relocated_m is the spherical area mean of final positive deficits.
+- maps.mjs streams ten float32 fields for Figure 5. plots.py makes
+  Figures 4–6. The numerical results, including those of the additional
+  tests, are conditional on these exploratory choices. The maps are
+  invented. All scripts use relative paths and the same Atlas solver.

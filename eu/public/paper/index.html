@@ -6,7 +6,7 @@
     <title>Inventing Europa — Working paper · Europa Atlas</title>
     <meta
       name="description"
-      content="Read the working paper on Europa’s thermal evolution and synthetic ocean boundaries. Preview the rxiv Typst layout, inspect assumptions and reproduce the experiments."
+      content="Read the working paper on Europa’s thermal history, glaciation and ocean circulation. Preview the rxiv Typst layout, inspect assumptions and reproduce the experiments."
     />
     <link rel="icon" href="/mark.svg" />
     <link rel="stylesheet" href="/base.css" />
@@ -27,7 +27,7 @@
       <a class="brand" href="/"><img alt="" src="/mark.svg" />Europa Atlas</a>
       <nav aria-label="Main">
         <a href="/">Overview</a><a href="/map/">Map</a><a href="/surface/">Surface</a
-        ><a href="/interior/">Interior</a><a href="/evolution/">Evolution</a
+        ><a href="/interior/">Interior</a><a href="/evolution/">Evolution</a><a href="/ocean/">Ocean</a
         ><a href="/paper/" aria-current="page">Paper</a>
       </nav>
       <a class="external" href="/evolution/"
@@ -36,10 +36,10 @@
     </header>
     <main>
       <aside>
-        <div class="mono tag"><i></i>Working draft <span>0.2</span></div>
+        <div class="mono tag"><i></i>Working draft <span>0.3</span></div>
         <h1>Inventing Europa</h1>
-        <p class="sub">Heat, water and the two faces of a hidden ocean</p>
-        <p class="meta">20 Dec 2026 &nbsp; · &nbsp; 8 pages &nbsp; · &nbsp; 20 sources</p>
+        <p class="sub">How tides shape a hidden ocean and its seafloor</p>
+        <p class="meta">20 Dec 2026 &nbsp; · &nbsp; 14 pages &nbsp; · &nbsp; 24 sources</p>
         <div class="files">
           <a class="pdf" href="rxiv.pdf" target="_blank" rel="noopener"
             ><svg><use href="#up" /></svg>Open PDF</a
@@ -48,16 +48,25 @@
             ><svg><use href="#archive" /></svg>Source ZIP</a
           >
         </div>
+        <a id="explore" href="#draw-1"
+          >Explore 4,096 Monte Carlo draws <svg><use href="#up" /></svg
+        ></a>
         <nav id="chapters" aria-label="Contents">
           <div class="mono">Contents</div>
           <a href="#page-1" data-text="abstract">Abstract &amp; scope</a>
-          <a href="#page-2" data-text="methods">Model &amp; methods</a>
+          <a href="#page-2" data-text="methods">Reservoirs &amp; methods</a>
           <a href="#page-3" data-text="heating-and-transport">Heating &amp; transport</a>
           <a href="#page-4" data-text="inventing-two-ocean-boundaries">Ocean boundaries</a>
-          <a href="#page-5" data-text="fig-1">Four simulated histories</a>
+          <a href="#page-5" data-text="fig-1">Four thermal histories</a>
           <a href="#page-6" data-text="a-controlled-comparison">When does an ocean form?</a>
-          <a href="#page-7" data-text="fig-3">Synthetic maps &amp; limits</a>
-          <a href="#page-8" data-text="references">References</a>
+          <a href="#page-7" data-text="fig-3">Maps &amp; Monte Carlo design</a>
+          <a href="#page-8" data-text="when-would-the-ocean-freeze">When would an ocean freeze?</a>
+          <a href="#page-9" data-text="fig-4">Ice growth &amp; rock melting</a>
+          <a href="#page-10" data-text="driving-the-flow">Currents &amp; erosion</a>
+          <a href="#page-11" data-text="fig-5">Sediment over time</a>
+          <a href="#page-12" data-text="fig-6">Testing the ice map</a>
+          <a href="#page-13" data-text="reproducibility-and-authorship">Reproducibility &amp; sources</a>
+          <a href="#page-14" data-text="ref-metamorphic">References, continued</a>
         </nav>
         <div class="note">
           <p>
@@ -66,6 +75,18 @@
           </p>
           <a href="SOURCES.md" download
             >Source guide <svg><use href="#export" /></svg
+          ></a>
+          <a href="thermal.csv" download
+            >Thermal draws <svg><use href="#export" /></svg
+          ></a>
+          <a href="circulation.csv" download
+            >Ocean runs <svg><use href="#export" /></svg
+          ></a>
+          <a href="stress.csv" download
+            >Sensitivity tests <svg><use href="#export" /></svg
+          ></a>
+          <a href="neutral.csv" download
+            >Ice control <svg><use href="#export" /></svg
           ></a>
           <a href="crossings.csv" download
             >Threshold data <svg><use href="#export" /></svg
@@ -84,7 +105,7 @@
             <button id="prev" aria-label="Previous page">
               <svg viewBox="0 0 24 24"><path d="m6 14 6-6 6 6" /></svg>
             </button>
-            <span id="status" aria-live="polite"><span id="number">1</span> / 8</span>
+            <span id="status" aria-live="polite"><span id="number">1</span> / 14</span>
             <button id="next" aria-label="Next page">
               <svg viewBox="0 0 24 24"><path d="m6 10 6 6 6-6" /></svg>
             </button>
@@ -101,91 +122,140 @@
         <div class="scroll" id="scroller" tabindex="0" aria-label="Scroll to read the paper">
           <div id="pages">
             <img
+              alt="Page 1. Abstract &amp; scope"
               src="page-1.svg"
-              alt="Page 1. Abstract and scope"
               id="page-1"
+              width="595"
+              height="842"
               fetchpriority="high"
-              width="595"
-              height="842"
             />
             <img
+              alt="Page 2. Reservoirs &amp; methods"
               src="page-2.svg"
-              alt="Page 2. Reservoirs and initial state"
               id="page-2"
-              loading="lazy"
               width="595"
               height="842"
+              loading="lazy"
             />
             <img
+              alt="Page 3. Heating &amp; transport"
               src="page-3.svg"
-              alt="Page 3. Heating and transport"
               id="page-3"
-              loading="lazy"
               width="595"
               height="842"
+              loading="lazy"
             />
             <img
+              alt="Page 4. Ocean boundaries"
               src="page-4.svg"
-              alt="Page 4. Inventing two ocean boundaries"
               id="page-4"
-              loading="lazy"
               width="595"
               height="842"
+              loading="lazy"
             />
             <img
+              alt="Page 5. Four thermal histories"
               src="page-5.svg"
-              alt="Page 5. Comparison of four thermal histories"
               id="page-5"
-              loading="lazy"
               width="595"
               height="842"
+              loading="lazy"
             />
             <img
+              alt="Page 6. When does an ocean form?"
               src="page-6.svg"
-              alt="Page 6. A controlled experiment with different times of tidal onset"
               id="page-6"
-              loading="lazy"
               width="595"
               height="842"
+              loading="lazy"
             />
             <img
+              alt="Page 7. Monte Carlo design"
               src="page-7.svg"
-              alt="Page 7. Seafloor and ice maps, limits and reproducibility"
               id="page-7"
-              loading="lazy"
               width="595"
               height="842"
+              loading="lazy"
             />
             <img
+              alt="Page 8. When would an ocean freeze?"
               src="page-8.svg"
-              alt="Page 8. References"
               id="page-8"
-              loading="lazy"
               width="595"
               height="842"
+              loading="lazy"
+            />
+            <img
+              alt="Page 9. Ice growth &amp; rock melting"
+              src="page-9.svg"
+              id="page-9"
+              width="595"
+              height="842"
+              loading="lazy"
+            />
+            <img
+              alt="Page 10. Currents &amp; erosion"
+              src="page-10.svg"
+              id="page-10"
+              width="595"
+              height="842"
+              loading="lazy"
+            />
+            <img
+              alt="Page 11. Sediment over time"
+              src="page-11.svg"
+              id="page-11"
+              width="595"
+              height="842"
+              loading="lazy"
+            />
+            <img
+              alt="Page 12. Testing the ice map"
+              src="page-12.svg"
+              id="page-12"
+              width="595"
+              height="842"
+              loading="lazy"
+            />
+            <img
+              alt="Page 13. Reproducibility &amp; sources"
+              src="page-13.svg"
+              id="page-13"
+              width="595"
+              height="842"
+              loading="lazy"
+            />
+            <img
+              alt="Page 14. References, continued"
+              src="page-14.svg"
+              id="page-14"
+              width="595"
+              height="842"
+              loading="lazy"
             />
           </div>
           <article id="text" hidden>
             <h1>Inventing Europa</h1>
-            <p class="subtitle">Heat, water and the two faces of a hidden ocean</p>
+            <p class="subtitle">How tides shape a hidden ocean and its seafloor</p>
             <p class="status">Europa Atlas · Working draft for review · 20 December 2026</p>
             <h2 id="abstract">Abstract</h2>
-<p>How old is an ocean beneath 25 km of ice? We couple a bulk rock reservoir to a freezing and melting outer layer over 4.5 Gyr. Heating comes from four long-lived radionuclides and a prescribed orbit. In two illustrative runs, delaying the start of tides by 3 Gyr changes final ice thickness by only 0.70 km but delays the first kilometer of ocean by 1.307 Gyr. Both endpoints satisfy coarse ice and inertia checks. Across 11 pairs meeting these checks with liquid present, the first kilometer arrives 1.10 to 1.75 Gyr later under delayed forcing. In the delayed case, liquid accumulates before tidal heating starts. This example shows why the ice thickness alone cannot date the ocean in this model. A separate, seeded generator illustrates the range of relief compatible with the same global thicknesses. All maps of buried boundaries are synthetic.</p>
+<p>How much can two ocean histories differ if they leave Europa with nearly identical ice thicknesses? We couple a bulk thermal model to synthetic ocean boundaries and a two-layer circulation calculation. Of 4,096 paired Monte Carlo draws, 540 pass coarse liquid, ice and inertia checks under both early and delayed tidal heating. Their final ice thicknesses differ by a median of 0.52 km, yet in 62 pairs only early heating produces a metal core. In a separate experiment, rock power compared with conductive loss through a fully frozen shell correctly classifies 4,064 of 4,082 initially wet outcomes after 500 Myr without tides. Doubling the prescribed heat loss changes the survival result substantially. In 128 paired basins, later heating gives faster currents today but less cumulative sediment export under fixed transport assumptions. Matching the heating history used to generate ice relief removes the speed advantage in 126 pairs. The maps expose a dependence on our synthetic geography. All results describe model behavior with uncalibrated material and transport laws.</p>
 <h2 id="scope-and-evidence">Scope and evidence</h2>
 <p>Can gradual heating separate a cold moon into rock, ocean and ice, and what could we infer about the motion of the rock from those layers alone? We explore this question with a deliberately small forward model. The associated terrain generator illustrates consequences of assumptions. It cannot retrieve topography from spacecraft data.</p>
 <p>The experiment starts <strong>after assembly</strong>, at the present mass and radius. Slow growth in a replenished circumjovian disk motivates cold starts <span class="citation" data-cites="origin">(Nimmo et al. <a href="#ref-origin" class="cite">2026</a>)</span>. Thermal release of water from hydrated rock and late segregation of metal are plausible outcomes <span class="citation" data-cites="metamorphic trinh">(Melwani Daswani et al. <a href="#ref-metamorphic" class="cite">2021</a>; Trinh et al. <a href="#ref-trinh" class="cite">2023</a>)</span>. Partial differentiation is also consistent with geophysical and chemical modeling <span class="citation" data-cites="petricca">(Petricca et al. <a href="#ref-petricca" class="cite">2025</a>)</span>. We allow these possibilities without specifying a particular accretion chronology.</p>
 <p>Galileo induction supports a salty ocean <span class="citation" data-cites="ocean">(Roberts et al. <a href="#ref-ocean" class="cite">2023</a>)</span>. Doppler tracking constrains the mass distribution, subject to assumptions about equilibrium <span class="citation" data-cites="gravity">(Gomez Casajus et al. <a href="#ref-gravity" class="cite">2021</a>)</span>. Juno microwave sounding favors a <math><semantics><mrow><mn>29</mn><mo>±</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">29\pm10</annotation></semantics></math> km conductive layer in the ideal pure-ice case <span class="citation" data-cites="juno">(Levin et al. <a href="#ref-juno" class="cite">2026</a>)</span>. A warmer convecting layer and dissolved impurities complicate comparisons. These observations provide context and consistency checks. We do not invert them for a thermal history.</p>
 <h3 id="what-does-this-model-add">What does this model add?</h3>
 <p>Coupled thermal and orbital evolution has been studied for decades <span class="citation" data-cites="orbitheat">(Hussmann and Spohn <a href="#ref-orbitheat" class="cite">2004</a>)</span>. The cold-start calculations of <span class="citation" data-cites="trinh">Trinh et al. (<a href="#ref-trinh" class="cite">2023</a>)</span> already track ocean and core formation. Other studies generate plausible seafloors to predict gravity signals <span class="citation" data-cites="seafloor">(Koh et al. <a href="#ref-seafloor" class="cite">2022</a>)</span> and simulate transport of heat through the ocean to the ice <span class="citation" data-cites="mantleice">(Lemasquerier et al. <a href="#ref-mantleice" class="cite">2023</a>)</span>. This experiment asks a narrower question. With identical ingredients, how large a difference in ocean chronology can survive simple checks on the final state?</p>
-<p>We provide paired runs that can be inspected in a browser, followed by a separate demonstration of how many geographic fields can share the same layer means. The map generator assigns local features from a seed and a few global scalars. No observation selects one seed. The visual realism of a feature provides no evidence for its existence.</p>
+<p>We compare paired histories, derive a heat balance criterion for freezing and test whether faster currents today imply more sediment movement over time. The map generator assigns local features from a seed and a few global scalars. No observation selects one seed. The visual realism of a feature provides no evidence for its existence.</p>
 <p>Table 1 separates measured inputs from quantities we prescribe or generate.</p>
 <div class="table-wrap"><table><caption>Table 1. Evidence and assumptions used by the simulator.</caption><thead><tr><th style="text-align:left">Evidence</th><th style="text-align:left">Role in the calculation</th></tr></thead><tbody><tr><td style="text-align:left">Mass, radius and approximate orbital period</td><td style="text-align:left">Fixed inputs that set scale and tidal power</td></tr>
 <tr><td style="text-align:left">Magnetic induction, gravity and microwave sounding</td><td style="text-align:left">Independent comparisons with the endpoint</td></tr>
 <tr><td style="text-align:left">Composition, heat sources and viscosity</td><td style="text-align:left">Inputs varied across hypothetical histories</td></tr>
 <tr><td style="text-align:left">Liquid depth, segregated metal and heat flux</td><td style="text-align:left">Quantities calculated for each time step</td></tr>
-<tr><td style="text-align:left">Seafloor and underside relief</td><td style="text-align:left">Synthetic counterparts of two unobserved boundaries</td></tr></tbody></table></div>
+<tr><td style="text-align:left">Seafloor and underside relief</td><td style="text-align:left">Synthetic counterparts of two unobserved boundaries</td></tr>
+<tr><td style="text-align:left">Currents, bed changes and basal melting</td><td style="text-align:left">Responses to prescribed spatial heating and transport laws</td></tr></tbody></table></div>
 <h2 id="methods">Methods</h2>
-<p>We separate the long-term heat balance, the tests for motion and the generation of relief. The first advances reservoirs of energy and material. The second estimates which instabilities are possible under stated material assumptions. Only the third uses a geographic seed. This separation lets us change a speculative landscape without changing a heat budget.</p>
+<p>We separate the long-term heat balance, the tests for motion and the generation of relief. The first advances reservoirs of energy and material. The second estimates which instabilities are possible under stated material assumptions. Only the third uses a geographic seed. The ocean calculation then takes the heat budget and generated relief as inputs. This separation lets us change a speculative landscape without changing a heat budget.</p>
 <h3 id="reservoirs-and-initial-state">Reservoirs and initial state</h3>
 <p>Time <math><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> is elapsed Myr, with 365.25 days per year. We use SI units for rates and the fixed values <math><semantics><mrow><mi>R</mi><mo>=</mo><mn>1</mn><mspace width="0.1667em"></mspace><mn>560</mn><mspace width="0.1667em"></mspace><mn>800</mn></mrow><annotation encoding="application/x-tex">R=1\,560\,800</annotation></semantics></math> m, <math><semantics><mrow><mi>G</mi><mi>M</mi><mo>=</mo><mn>3.2027121</mn><mo>×</mo><msup><mn>10</mn><mn>12</mn></msup></mrow><annotation encoding="application/x-tex">GM=3.2027121\times10^{12}</annotation></semantics></math> m<math><semantics><msup><mrow></mrow><mn>3</mn></msup><annotation encoding="application/x-tex">^3</annotation></semantics></math> s<math><semantics><msup><mrow></mrow><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>2</mn></mrow></msup><annotation encoding="application/x-tex">^{-2}</annotation></semantics></math> <span class="citation" data-cites="jpl">(NASA Jet Propulsion Laboratory <a href="#ref-jpl" class="cite">n.d.</a>)</span>, and <math><semantics><mrow><mi>G</mi><mo>=</mo><mn>6.6743</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>11</mn></mrow></msup></mrow><annotation encoding="application/x-tex">G=6.6743\times10^{-11}</annotation></semantics></math> in SI. Write <math><semantics><mrow><mi>M</mi><mo>=</mo><mi>G</mi><mi>M</mi><mi>/</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">M=GM/G</annotation></semantics></math>, <math><semantics><mrow><mi>V</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>r</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>4</mn><mi>π</mi><msup><mi>r</mi><mn class="tml-sml-pad">3</mn></msup><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">V(r)=4\pi r^3/3</annotation></semantics></math>, <math><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math> for all water, <math><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> for initially bound water, <math><semantics><mrow><mi>D</mi><mo>=</mo><mi>M</mi><mo>−</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">D=M-W</annotation></semantics></math> for dry mass and <math><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math> for potentially segregating metal within <math><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>. All unbound water starts as exterior ice. There is no initial core. One temperature <math><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> represents the deep solid reservoir, including any metal. It is a bulk thermal variable and cannot give a radial temperature profile.</p>
 <p>Write <math><semantics><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[x]</annotation></semantics></math> for clipping to <math><semantics><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>0,1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>. At each step <math><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> and <math><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> are the running maxima of <math><semantics><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>T</mi><mo>−</mo><mn>620</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mn>280</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[(T-620)/280]</annotation></semantics></math> and <math><semantics><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>T</mi><mo>−</mo><mn>1400</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mn>300</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[(T-1400)/300]</annotation></semantics></math>. These track irreversible dehydration and segregation. A reversible silicate melt proxy is <math><semantics><mrow><mi>f</mi><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>T</mi><mo>−</mo><mn>1650</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mn>500</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></mrow><annotation encoding="application/x-tex">f=[(T-1650)/500]</annotation></semantics></math>. We assign the effective enthalpy in joules</p>
@@ -229,7 +299,7 @@ Q_s=\frac{4\pi aR}{R-a}\,651\log(T_b/100).</annotation></semantics></math></div>
 <p>Let <math><semantics><mrow><mi>U</mi><mo>=</mo><mo movablelimits="false">∫</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>N</mi><mi>u</mi><mo>−</mo><mn>1</mn><mo>+</mo><mi>f</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">U=\int (Nu-1+f)\,dt</annotation></semantics></math> and <math><semantics><mrow><msub><mi>V</mi><mi>t</mi></msub><mo>=</mo><mo movablelimits="false">∫</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>P</mi><mi>t</mi></msub><mi>/</mi><mn>1</mn><mspace width="0.1667em"></mspace><mpadded lspace="0"><mi>TW</mi></mpadded><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">V_t=\int (P_t/1\,{\rm TW})\,dt</annotation></semantics></math> using time in Gyr. Set <math><semantics><mrow><msub><mi>s</mi><mi>r</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><mrow><mi>exp</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">−</mo><mi>U</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">s_r=1-\exp(-U)</annotation></semantics></math> and <math><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><mrow><mi>exp</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">−</mo><msub><mi>V</mi><mi>t</mi></msub><mi>/</mi><mn>2</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">s_i=1-\exp(-V_t/2)</annotation></semantics></math>. With mean ocean thickness <math><semantics><mi>O</mi><annotation encoding="application/x-tex">O</annotation></semantics></math>, mean ice thickness <math><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> in km and current rock flux <math><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> in mW m<math><semantics><msup><mrow></mrow><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>2</mn></mrow></msup><annotation encoding="application/x-tex">^{-2}</annotation></semantics></math>, we choose the following amplitudes in km.</p>
 <div class="math-display"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><msub><mi>A</mi><mi>r</mi></msub><mo>=</mo><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0.35</mn><mi>O</mi><mo separator="true">,</mo><mn>1.6</mn><mo>+</mo><mn>1.9</mn><msub><mi>s</mi><mi>r</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">A_r=\min(0.35 O,1.6+1.9s_r),</annotation></semantics></math></div>
 <div class="math-display"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><msub><mi>A</mi><mi>i</mi></msub><mo>=</mo><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0.35</mn><mi>O</mi><mo separator="true">,</mo><mn>0.4</mn><mi>H</mi><mo separator="true">,</mo><mn>1.5</mn><mo>+</mo><mn>4</mn><msub><mi>s</mi><mi>i</mi></msub><mo>+</mo><mn>1.5</mn><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>q</mi><mi>/</mi><mn>25</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">A_i=\min(0.35 O,0.4 H,1.5+4s_i+1.5[q/25]).</annotation></semantics></math></div>
-<p>The rock and ice anomalies are <math><semantics><mrow><mi>r</mi><mo>=</mo><msub><mi>A</mi><mi>r</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mn>0.55</mn><msub><mi>s</mi><mi>r</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>F</mi><mo>+</mo><mn>0.55</mn><msub><mi>s</mi><mi>r</mi></msub><mi>J</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">r=A_r((1-0.55s_r)F+0.55s_r J)</annotation></semantics></math> and <math><semantics><mrow><mi>i</mi><mo>=</mo><msub><mi>A</mi><mi>i</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mn>0.55</mn><msub><mi>s</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>I</mi><mo>+</mo><mn>0.55</mn><msub><mi>s</mi><mi>i</mi></msub><mi>P</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">i=A_i((1-0.55s_i)I+0.55s_i P)</annotation></semantics></math>. Positive anomalies point outward on both interfaces. Local ice, ocean and rock depth are therefore <math><semantics><mrow><mi>H</mi><mo>−</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">H-i</annotation></semantics></math>, <math><semantics><mrow><mi>O</mi><mo>+</mo><mi>i</mi><mo>−</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">O+i-r</annotation></semantics></math> and <math><semantics><mrow><mi>H</mi><mo>+</mo><mi>O</mi><mo>−</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">H+O-r</annotation></semantics></math>. The convex mixtures guarantee at least <math><semantics><mrow><mn>0.30</mn><mi>O</mi></mrow><annotation encoding="application/x-tex">0.30 O</annotation></semantics></math> of local liquid and <math><semantics><mrow><mn>0.60</mn><mi>H</mi></mrow><annotation encoding="application/x-tex">0.60 H</annotation></semantics></math> of ice. The fields preserve mean thickness, with no exact correction for the volume of curved relief. They disappear when liquid vanishes. This construction rules out local grounding and isolated lakes by design. It is a one-way visualization, with no feedback on heat transport.</p>
+<p>The rock and ice anomalies are <math><semantics><mrow><mi>r</mi><mo>=</mo><msub><mi>A</mi><mi>r</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mn>0.55</mn><msub><mi>s</mi><mi>r</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>F</mi><mo>+</mo><mn>0.55</mn><msub><mi>s</mi><mi>r</mi></msub><mi>J</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">r=A_r((1-0.55s_r)F+0.55s_r J)</annotation></semantics></math> and <math><semantics><mrow><mi>i</mi><mo>=</mo><msub><mi>A</mi><mi>i</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mn>0.55</mn><msub><mi>s</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>I</mi><mo>+</mo><mn>0.55</mn><msub><mi>s</mi><mi>i</mi></msub><mi>P</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">i=A_i((1-0.55s_i)I+0.55s_i P)</annotation></semantics></math>. Positive anomalies point outward on both interfaces. Local ice, ocean and rock depth are therefore <math><semantics><mrow><mi>H</mi><mo>−</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">H-i</annotation></semantics></math>, <math><semantics><mrow><mi>O</mi><mo>+</mo><mi>i</mi><mo>−</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">O+i-r</annotation></semantics></math> and <math><semantics><mrow><mi>H</mi><mo>+</mo><mi>O</mi><mo>−</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">H+O-r</annotation></semantics></math>. The convex mixtures guarantee at least <math><semantics><mrow><mn>0.30</mn><mi>O</mi></mrow><annotation encoding="application/x-tex">0.30 O</annotation></semantics></math> of local liquid and <math><semantics><mrow><mn>0.60</mn><mi>H</mi></mrow><annotation encoding="application/x-tex">0.60 H</annotation></semantics></math> of ice. The fields preserve mean thickness, with no exact correction for the volume of curved relief. They disappear when liquid vanishes. This construction rules out local grounding and isolated lakes by design. It supplies the basin for the flow calculation without feedback on the thermal reservoirs.</p>
 <h2 id="numerical-experiments">Numerical experiments</h2>
 <p>The first four runs deliberately span contrasting behaviors. They share 6.5 wt% total water and 6% available metal by dry mass. In the table, <math><semantics><mrow><mi>B</mi><mi>/</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">B/W</annotation></semantics></math> is the initial bound share in percent, <math><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> the inventory multiplier, and the final two columns are base-ten logarithms of viscosity in Pa s at 1600 K and permeability in m<math><semantics><msup><mrow></mrow><mn>2</mn></msup><annotation encoding="application/x-tex">^2</annotation></semantics></math>.</p>
 <div class="table-wrap"><table><caption>Table 2. Illustrative inputs to the four presets. Several quantities vary at once.</caption><thead><tr><th style="text-align:left">Run</th><th style="text-align:right"><math><semantics><msub><mi>T</mi><mn>0</mn></msub><annotation encoding="application/x-tex">T_0</annotation></semantics></math> (K)</th><th style="text-align:right"><math><semantics><mrow><mi>B</mi><mi>/</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">B/W</annotation></semantics></math></th><th style="text-align:right"><math><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math></th><th style="text-align:right"><math><semantics><msub><mi>e</mi><mo form="prefix" stretchy="false">∗</mo></msub><annotation encoding="application/x-tex">e_*</annotation></semantics></math></th><th style="text-align:right">Onset (Gyr)</th><th style="text-align:right"><math><semantics><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>η</mi></mrow><annotation encoding="application/x-tex">\log\eta</annotation></semantics></math></th><th style="text-align:right"><math><semantics><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msub><mi>K</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">\log K_p</annotation></semantics></math></th></tr></thead><tbody><tr><td style="text-align:left">Reference</td><td style="text-align:right">250</td><td style="text-align:right">55</td><td style="text-align:right">1.00</td><td style="text-align:right">0.0094</td><td style="text-align:right">0.5</td><td style="text-align:right">19</td><td style="text-align:right">−10</td></tr>
@@ -259,21 +329,95 @@ Q_s=\frac{4\pi aR}{R-a}\,651\log(T_b/100).</annotation></semantics></math></div>
 <h3 id="a-landscape-consistent-with-the-layer-means">A landscape consistent with the layer means</h3>
 <figure id="fig-3"><img loading="lazy" src="interfaces.png" alt="Figure 3. Synthetic heights above each mean boundary at 4.5 Gyr. Coordinates are degrees east and north. Each panel has its own scale." loading="lazy"> <a class="live" href="https://eu.mino.mobi/evolution/?case=reference&amp;seed=1610#geography" target="_blank" rel="noopener">live ↗</a><figcaption>Figure 3. Synthetic heights above each mean boundary at 4.5 Gyr. Coordinates are degrees east and north. Each panel has its own scale.</figcaption></figure>
 <p>Here the reference rock stays conductive, so only the seed shapes the seafloor. Accumulated tidal heating also shapes the ice. Changing the seed alters both landscapes but preserves the thermal solution.</p>
+<h2 id="how-much-history-can-a-thin-lid-conceal">How much history can a thin lid conceal?</h2>
+<p>The small grid holds much of the interior fixed. We expanded the experiment to ask whether the timing result survives a wider range of starting conditions. We used 4,096 Monte Carlo draws. Each combines six independent discrete uniform choices from Table 5. For every draw we ran both tidal onsets, with the same final eccentricity of 0.0094 and the same material properties within a pair. A third run tests loss of tidal power. This gives 12,288 thermal histories before sensitivity tests.</p>
+<div class="table-wrap"><table><caption>Table 5. Sampling grid. Percent steps are percentage points. Viscosity uses a base-ten logarithm in Pa s.</caption><thead><tr><th style="text-align:left">Property</th><th style="text-align:left">Range including endpoints</th><th style="text-align:right">Step</th></tr></thead><tbody><tr><td style="text-align:left">Starting rock temperature</td><td style="text-align:left">180 to 500 K</td><td style="text-align:right">10 K</td></tr>
+<tr><td style="text-align:left">Water by total mass</td><td style="text-align:left">5 to 8.5%</td><td style="text-align:right">0.1%</td></tr>
+<tr><td style="text-align:left">Initially bound share</td><td style="text-align:left">10 to 80%</td><td style="text-align:right">5%</td></tr>
+<tr><td style="text-align:left">Metal by dry mass</td><td style="text-align:left">2 to 10%</td><td style="text-align:right">0.5%</td></tr>
+<tr><td style="text-align:left">Radioactive inventory</td><td style="text-align:left">0.5 to 2 times reference</td><td style="text-align:right">0.05</td></tr>
+<tr><td style="text-align:left">Log viscosity at 1600 K</td><td style="text-align:left">17 to 22</td><td style="text-align:right">0.25</td></tr></tbody></table></div>
+<p>Each point has equal weight in its own coordinate. The chosen ranges are exploratory. They do not describe a population of moons or a probability distribution for Europa. We use xorshift32 with seed 0x4555524f, drawing the six thermal inputs in table order, then a geographic seed and five ocean settings per draw. The two onsets differ within every pair by exactly 3 Gyr.</p>
+<p>Of the early and delayed runs, 675 and 601 respectively pass the three endpoint checks. We retain the <strong>540 pairs</strong> that pass in both arms for matched comparisons. Their final lids differ by a median of 0.52 km. Yet 130 early runs and only 68 delayed runs separate any metal. In 62 pairs, the choice of tidal onset determines whether a core exists at all under the prescribed segregation rule.</p>
+<p>The liquid history also depends on the range of interiors sampled. All 540 delayed runs reach 1 km before their tides begin. In 440 they already reach <strong>50 km</strong> before then. Across the pairs, the median delay is 441 Myr at 1 km and 881 Myr at 50 km. The 50 km delay ranges from 245 to 2,975 Myr. The narrow span near 3 Gyr in Table 4 therefore depends on holding most interior properties fixed. The earliest water in some delayed histories receives no tidal heat at all.</p>
+<h2 id="when-would-the-ocean-freeze">When would the ocean freeze?</h2>
+<p>At 4 Gyr we switch off both shares of tidal dissipation in a copy of every early run. We leave the orbit prescribed and allow the rock to cool, radiogenic heat to decay and bound water to escape as before. This abrupt change measures thermal sensitivity. It makes no claim about whether Europa left a resonance. At the interruption, 4,082 histories have positive liquid volume. We keep all of them for this test, including shallow oceans below the 1 km flow cutoff.</p>
+<h3 id="a-heat-balance-at-the-last-drop">A heat balance at the last drop</h3>
+<p>At the instant of the cut, imagine freezing all exterior water while keeping the base just at 268 K. In the spherical loss law this places the ice base at the rock radius <math><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>. Compare the actual rock power to the power lost through that hypothetical shell.</p>
+<div class="math-display"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mi>S</mi><mo>=</mo><mfrac><mrow><msub><mi>Q</mi><mi>b</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>R</mi><mo>−</mo><mi>b</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mrow><mn>4</mn><mi>π</mi><mspace width="0.1667em"></mspace><mn>651</mn><mspace width="0.1667em"></mspace><mi>b</mi><mi>R</mi><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>268</mn><mi>/</mi><mn>100</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">S=\frac{Q_b(R-b)}{4\pi\,651\,bR\log(268/100)}.</annotation></semantics></math></div>
+<p>If <math><semantics><mrow><mi>S</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">S&gt;1</annotation></semantics></math>, rock alone supplies more heat than the thickest possible shell can lose at the melting point. Holding <math><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> and <math><semantics><msub><mi>Q</mi><mi>b</mi></msub><annotation encoding="application/x-tex">Q_b</annotation></semantics></math> fixed, equating the two powers gives a candidate equilibrium ice-base radius</p>
+<div class="math-display"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><msub><mi>a</mi><mo form="prefix" stretchy="false">∗</mo></msub><mo>=</mo><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mi>b</mi><mo separator="true">,</mo><mfrac><mrow><mi>R</mi><mi>S</mi><mi>b</mi></mrow><mrow><mi>R</mi><mo>−</mo><mi>b</mi><mo>+</mo><mi>S</mi><mi>b</mi></mrow></mfrac><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">a_* = \max\left(b,\frac{R S b}{R-b+S b}\right).</annotation></semantics></math></div>
+<p>This estimate uses only the state at interruption and no fitted coefficient. The time-dependent integration can depart from it as heat supply or inventory changes, or if 500 Myr is too short to attain equilibrium.</p>
+<div class="table-wrap"><table><caption>Table 6. An equilibrium criterion applied to a finite cooling interval. Any remaining liquid counts.</caption><thead><tr><th style="text-align:left">Heat ratio at interruption</th><th style="text-align:right">Frozen after 500 Myr</th><th style="text-align:right">Liquid after 500 Myr</th></tr></thead><tbody><tr><td style="text-align:left">Below one</td><td style="text-align:right">927</td><td style="text-align:right">4</td></tr>
+<tr><td style="text-align:left">At least one</td><td style="text-align:right">14</td><td style="text-align:right">3137</td></tr></tbody></table></div>
+<p>The rule agrees with 4,064 of 4,082 outcomes. All 18 exceptions have <math><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> between 0.988 and 1.022. For initial ice-base radius <math><semantics><msub><mi>a</mi><mn>0</mn></msub><annotation encoding="application/x-tex">a_0</annotation></semantics></math>, compare <math><semantics><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msubsup><mi>a</mi><mo form="prefix" stretchy="false">∗</mo><mn>3</mn></msubsup><mo>−</mo><msup><mi>b</mi><mn>3</mn></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msubsup><mi>a</mi><mn>0</mn><mn>3</mn></msubsup><mo>−</mo><msup><mi>b</mi><mn>3</mn></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">(a_*^3-b^3)/(a_0^3-b^3)</annotation></semantics></math> with the ratio of final to initial liquid volume from the full integration. The median absolute error is 1.03 percentage points. This agreement tests a reduction of the same equations. It provides no independent observational validation.</p>
+<figure id="fig-4"><img loading="lazy" src="freeze.png" alt="Figure 4. Response to the loss of tidal dissipation. A shows all initially wet draws and highlights the 540 paired survivors of the original endpoint checks. The dashed line marks heat balance. B compares liquid retention after 500 Myr under two shell loss laws for the same 540 interiors." loading="lazy"> <a class="live" href="https://eu.mino.mobi/paper/#draw-1" target="_blank" rel="noopener">live ↗</a><figcaption>Figure 4. Response to the loss of tidal dissipation. A shows all initially wet draws and highlights the 540 paired survivors of the original endpoint checks. The dashed line marks heat balance. B compares liquid retention after 500 Myr under two shell loss laws for the same 540 interiors.</figcaption></figure>
+<h3 id="what-changes-the-answer">What changes the answer?</h3>
+<p>In the full wet set 941 oceans freeze completely, with a median time of 105 Myr among those that freeze. Among the 540 paired cases none freezes. Their exterior water layers are 117 to 146 km thick at the early endpoint and their heat ratios at interruption all exceed 1.24. The median interrupted run retains 64.0% of the liquid it had at the cut. Its final ice thickness exceeds that of the corresponding uninterrupted run by a median of 40.2 km.</p>
+<p>This survival result is conditional on shell transport. We repeated the 540 interruptions, doubling the conductive loss term immediately after the cut as a stress test. The median fraction remaining falls to <strong>16.1%</strong>, and 145 oceans freeze completely. This factor is an imposed change in efficiency. It does not simulate ice convection. In this test the heat balance boundary moves to <math><semantics><mrow><mi>S</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">S=2</annotation></semantics></math> in the original units. It separates the final states with one exception.</p>
+<h3 id="rock-melting-and-the-limits-of-a-volcanic-interpretation">Rock melting and the limits of a volcanic interpretation</h3>
+<p>Of the 4,096 uninterrupted early runs, 105 exceed the deep convection threshold at some point. Just two reach the bulk silicate melting window. Both start at 490 K with twice the reference radioactive inventory. Both have oceans during melting, for 1,056 and 740 Myr respectively. Neither retains melt at 4.5 Gyr. No delayed run crosses 1650 K.</p>
+<p>We reran all 4,096 early histories with the lower end of the assumed melt interval shifted down 100 K, holding its 500 K width and energy cost fixed. The enthalpy calculation now gives melt in 131 runs, with 91 still partially molten at the endpoint. Only 12 of the original 540 screened early histories reach this lower threshold on rerun. This sensitivity limits any inference about volcanism. Even when rock melts beneath a wet seafloor, melt extraction, buoyancy and fracture through the lid are independent requirements <span class="citation" data-cites="tidal mag byrne">(Běhounková et al. <a href="#ref-tidal" class="cite">2021</a>; Green et al. <a href="#ref-mag" class="cite">2025</a>; Byrne et al. <a href="#ref-byrne" class="cite">2026</a>)</span>.</p>
+<h2 id="from-a-heat-budget-to-a-moving-ocean">From a heat budget to a moving ocean</h2>
+<p>A heat source gives a power, but the current depends on <strong>where heat enters and leaves</strong>. We now use the invented basin to make that dependence explicit. Simulations of rotating oceans show how interior heating can reach an ice boundary <span class="citation" data-cites="rotating mantleice">(Bire et al. <a href="#ref-rotating" class="cite">2022</a>; Lemasquerier et al. <a href="#ref-mantleice" class="cite">2023</a>)</span>. Our much smaller calculation estimates the shear between two layers. It omits mean transport through the full depth, salinity, magnetic forcing, explicit tides and vertical convection.</p>
+<h3 id="driving-the-flow">Driving the flow</h3>
+<p>Average each 3 by 3 block of the synthetic fields by spherical area. This gives a 180 by 90 grid at 2 degrees, about 52 km at the equator on a representative ocean radius of 1500 km. Write <math><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> for local liquid thickness in meters. Let <math><semantics><msub><mi>q</mi><mi>r</mi></msub><annotation encoding="application/x-tex">q_r</annotation></semantics></math>, <math><semantics><msub><mi>q</mi><mi>t</mi></msub><annotation encoding="application/x-tex">q_t</annotation></semantics></math> and <math><semantics><msub><mi>q</mi><mi>s</mi></msub><annotation encoding="application/x-tex">q_s</annotation></semantics></math> be <math><semantics><msub><mi>Q</mi><mi>b</mi></msub><annotation encoding="application/x-tex">Q_b</annotation></semantics></math>, <math><semantics><mrow><mn>0.92</mn><msub><mi>P</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">0.92P_t</annotation></semantics></math> and <math><semantics><msub><mi>Q</mi><mi>s</mi></msub><annotation encoding="application/x-tex">Q_s</annotation></semantics></math>, each divided by <math><semantics><mrow><mn>4</mn><mi>π</mi><msup><mi>R</mi><mn class="tml-med-pad">2</mn></msup></mrow><annotation encoding="application/x-tex">4\pi R^2</annotation></semantics></math>. For normalized rock texture <math><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>, tidal template <math><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>, shell relief <math><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> and mean ice thickness <math><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>, define</p>
+<div class="math-display"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mi>q</mi><mo>=</mo><msub><mi>C</mi><mi>h</mi></msub><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mn>0.60</mn><msub><mi>q</mi><mi>r</mi></msub><mi>A</mi><mo>+</mo><mn>0.65</mn><msub><mi>q</mi><mi>t</mi></msub><mi>P</mi><mo>−</mo><msub><mi>q</mi><mi>s</mi></msub><mfrac><mi>i</mi><mrow><mi>H</mi><mo>−</mo><mi>i</mi></mrow></mfrac><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">q=C_h\left(0.60q_r A+0.65q_t P-q_s\frac{i}{H-i}\right).</annotation></semantics></math></div>
+<p>The last term increases cooling where ice is thinner. Subtract the spherical mean to obtain <math><semantics><msup><mi>q</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup><annotation encoding="application/x-tex">q&#x27;</annotation></semantics></math>. Set the temperature perturbation to <math><semantics><mrow><mn>0.5</mn><mrow><mspace width="0.1667em"></mspace><mi>tanh</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2</mn><msub><mi>t</mi><mi>m</mi></msub><msup><mi>q</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>ρ</mi><msub><mi>c</mi><mi>p</mi></msub><mi>h</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">0.5\tanh(2t_m q&#x27;/(\rho c_p h))</annotation></semantics></math> K, with <math><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>1000</mn></mrow><annotation encoding="application/x-tex">\rho=1000</annotation></semantics></math> kg per cubic meter and <math><semantics><mrow><msub><mi>c</mi><mi>p</mi></msub><mo>=</mo><mn>4000</mn></mrow><annotation encoding="application/x-tex">c_p=4000</annotation></semantics></math> J per kg per kelvin. We cap the magnitude at 0.5 K and smooth twice over several cells to suppress short wavelengths. The heat contrast <math><semantics><msub><mi>C</mi><mi>h</mi></msub><annotation encoding="application/x-tex">C_h</annotation></semantics></math>, mixing time <math><semantics><msub><mi>t</mi><mi>m</mi></msub><annotation encoding="application/x-tex">t_m</annotation></semantics></math> and weights prescribe the unresolved physics. The ocean may receive only part of the outer tidal power.</p>
+<p>For equal, opposing layers, a thermal-wind estimate across half the depth gives the target gradient <math><semantics><mrow><mi>K</mi><mo form="prefix" stretchy="false">∇</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">K\nabla\theta</annotation></semantics></math> of the lower transport streamfunction. Here <math><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> is the smoothed perturbation and, at latitude <math><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>,</p>
+<div class="math-display"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><msub><mi>f</mi><mi>c</mi></msub><mo>=</mo><mn>2</mn><mi>n</mi><mrow><mspace width="0.1667em"></mspace><mi>sin</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>ϕ</mi><mo separator="true">,</mo><mspace width="2em"></mspace><mi>K</mi><mo>=</mo><mfrac><mrow><mi>g</mi><mi>α</mi><msup><mi>h</mi><mn>2</mn></msup><msub><mi>f</mi><mi>c</mi></msub></mrow><mrow><mn>8</mn><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msubsup><mi>f</mi><mi>c</mi><mn class="tml-lrg-pad">2</mn></msubsup><mo>+</mo><msup><mi>λ</mi><mn>2</mn></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">f_c=2n\sin\phi,\qquad
+K=\frac{g\alpha h^2 f_c}{8(f_c^2+\lambda^2)}.</annotation></semantics></math></div>
+<p>We choose <math><semantics><mrow><mi>g</mi><mo>=</mo><mn>1.3</mn></mrow><annotation encoding="application/x-tex">g=1.3</annotation></semantics></math> m per second squared, expansion coefficient <math><semantics><mrow><mi>α</mi><mo>=</mo><msup><mn>10</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\alpha=10^{-4}</annotation></semantics></math> per kelvin and regularization <math><semantics><mrow><mi>λ</mi><mo>=</mo><mn>1.2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\lambda=1.2\times10^{-5}</annotation></semantics></math> per second to limit the response near the equator.</p>
+<p>Because <math><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> varies, a single potential generally cannot match every target edge difference. We solve for corner values <math><semantics><mi>ψ</mi><annotation encoding="application/x-tex">\psi</annotation></semantics></math> minimizing</p>
+<div class="math-display"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mrow><munder><mo movablelimits="false">∑</mo><mrow><mi>j</mi><mi>k</mi></mrow></munder></mrow><msub><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><msup><mrow><mo fence="true" form="prefix" stretchy="true">[</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>ψ</mi><mi>j</mi></msub><mo>−</mo><msub><mi>ψ</mi><mi>k</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>−</mo><mfrac><mrow><msub><mi>K</mi><mi>j</mi></msub><mo>+</mo><msub><mi>K</mi><mi>k</mi></msub></mrow><mn>2</mn></mfrac><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>θ</mi><mi>j</mi></msub><mo>−</mo><msub><mi>θ</mi><mi>k</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="true">]</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_{jk} w_{jk}\left[(\psi_j-\psi_k)
+-\frac{K_j+K_k}{2}(\theta_j-\theta_k)\right]^2 .</annotation></semantics></math></div>
+<p>Weights are the cosine of midpoint latitude on meridians and its reciprocal on parallels. A periodic Fourier expansion leaves tridiagonal latitude systems, with each pole collapsed to one node. Differences of the two corner values along each face give signed water transports. Summing around a cell gives zero exactly in real arithmetic. Dividing paired transports by their combined face area gives velocity. The upper layer reverses direction. The two layers have equal speed by construction.</p>
+<h3 id="what-can-move">What can move?</h3>
+<p>Use the lower-layer speed <math><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> as a bed proxy. For grain diameter <math><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> in meters, event multiplier <math><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> and grain density 3000 kg per cubic meter, set</p>
+<div class="math-display"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mi>τ</mi><mo>=</mo><mn>0.0025</mn><mi>ρ</mi><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>p</mi><mi>u</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mi>τ</mi><mi>c</mi></msub><mo>=</mo><mn>0.05</mn><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>3000</mn><mo>−</mo><mi>ρ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>g</mi><mi>d</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\tau=0.0025\rho(pu)^2,\qquad
+\tau_c=0.05(3000-\rho)g d .</annotation></semantics></math></div>
+<p>The assumed critical Shields parameter neglects bed slope and grain cohesion <span class="citation" data-cites="shields">(Lamb et al. <a href="#ref-shields" class="cite">2008</a>)</span>. A 50 micrometer grain needs 5.10 cm/s. The reference steady maximum today is 1.58 cm/s. Even a threefold speed peak produces no transport over that run. We chose <strong>fourfold peaks</strong> to explore a regime with motion. Tidal power does not determine these peaks.</p>
+<p>Each cell starts with 10 m of loose sediment over fixed rock. Above threshold we multiply upstream cover by <math><semantics><mrow><mn>4</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>10</mn></mrow></msup><mi>p</mi><mi>m</mi><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>τ</mi><mi>c</mi></msub><mi>/</mi><mi>τ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mn>3</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4\times10^{-10}p m(1-\tau_c/\tau)^{3/2}</annotation></semantics></math>, where <math><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> is a mobility multiplier. The small coefficient absorbs unknown durations and entrainment. Multiply this thickness by face transport divided by the local mean half-depth. Transfer equal volumes between neighbors, limited by donor availability and room below a 100 m storage cap. A grain crossing five faces counts five times toward cumulative export. Net bed change counts only the material gained or lost locally. No part of this law cuts bedrock.</p>
+<p>We also diagnose the response of the ice base to faster exchange <span class="citation" data-cites="drag melting">(Hay et al. <a href="#ref-drag" class="cite">2023</a>; Gastine and Favier <a href="#ref-melting" class="cite">2025</a>)</span>. For <math><semantics><mrow><mi>w</mi><mo>=</mo><mi>u</mi><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0.03</mn><mo>+</mo><mi>u</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">w=u/(0.03+u)</annotation></semantics></math> in SI, redistribute <math><semantics><mrow><mn>0.65</mn><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>q</mi><mi>r</mi></msub><mo>+</mo><msub><mi>q</mi><mi>t</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">0.65(q_r+q_t)</annotation></semantics></math> in proportion to <math><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> minus its area mean. Divide by density and latent heat to give an excess melt speed. Integrate this rate with a 1 Myr relaxation. Limit the displacement to 10% of the smaller mean ice or ocean thickness by uniform rescaling. The mean shift is zero. Sediment and ice perturbations leave the input basin unchanged.</p>
+<p>We integrate in 25 Myr blocks using the middle sample of each contiguous interval with at least 1 km of mean liquid, rounding down. A shallower interval stops bed transport and clears the extra ice displacement. Displayed velocities are instantaneous endpoint estimates. The <a href="https://eu.mino.mobi/ocean/methods.md" rel="noopener" target="_blank">full specification</a> gives stencils, constants and benchmark cases.</p>
+<h3 id="a-reversal-in-the-reference-basin">A reversal in the reference basin</h3>
+<figure id="fig-5"><img loading="lazy" src="flow.png" alt="Figure 5. Seed 1610 with tidal onset at 0.5 Gyr (left) or 3.5 Gyr (right). Upper panels show current speed at 4.5 Gyr. Lower panels enlarge the boxed regions. Orange cells lost sediment and teal cells gained it. Each row shares one scale." loading="lazy"> <a class="live" href="https://eu.mino.mobi/ocean/?view=bed" target="_blank" rel="noopener">live ↗</a><figcaption>Figure 5. Seed 1610 with tidal onset at 0.5 Gyr (left) or 3.5 Gyr (right). Upper panels show current speed at 4.5 Gyr. Lower panels enlarge the boxed regions. Orange cells lost sediment and teal cells gained it. Each row shares one scale.</figcaption></figure>
+<p>In the <a href="https://eu.mino.mobi/ocean/?view=bed" rel="noopener" target="_blank">reference basin</a>, delaying onset alone raises the present root mean square (RMS) speed from 0.708 to 0.776 cm/s. The fraction of bed over threshold grows from 1.73% to 2.81%, yet mean cumulative export falls <strong>45%</strong>, from 0.410 to 0.226 m. First export is recorded by 0.750 and 3.675 Gyr respectively. At 31 degrees north and 125 degrees east the early run exports 26.10 m of equivalent thickness but loses 9.49 m net. The rest came from neighboring cells. At the same settings, increasing grain diameter to 100 micrometers or reducing mixing time from 100 to 10 kyr eliminates transport. The reference endpoints fail the inertia screen, so we tested this reversal in other interiors.</p>
+<h3 id="does-the-reversal-generalize">Does the reversal generalize?</h3>
+<p>We took the first 128 qualifying pairs in draw order, without inspecting their flows. Each pair shares one seed from 0 to 999999. We ran two sets of ocean experiments on each. The first holds heat contrast at one, mixing time at 100 kyr, grain size at 50 micrometers, peak factor at four and mobility at one. The second samples independent discrete uniform settings shared between onsets. The ranges and steps are 0.5 to 1 by 0.05 for contrast, 10 to 150 kyr by 5 for mixing, 20 to 100 micrometers by 5 for grains, 1 to 6 by 0.5 for peak factor and 0.5 to 1.5 by 0.1 for mobility.</p>
+<div class="table-wrap"><table><caption>Table 7. Counts out of 128 pairs per column. Speed, area and export measure different outcomes.</caption><thead><tr><th style="text-align:left">Outcome under later onset</th><th style="text-align:right">Fixed settings</th><th style="text-align:right">Varied settings</th></tr></thead><tbody><tr><td style="text-align:left">Higher RMS speed today</td><td style="text-align:right">128</td><td style="text-align:right">128</td></tr>
+<tr><td style="text-align:left">More bed above threshold today</td><td style="text-align:right">128</td><td style="text-align:right">32</td></tr>
+<tr><td style="text-align:left">Less cumulative export</td><td style="text-align:right">128</td><td style="text-align:right">36</td></tr>
+<tr><td style="text-align:left">Greater cumulative export</td><td style="text-align:right">0</td><td style="text-align:right">1</td></tr>
+<tr><td style="text-align:left">No export in either run</td><td style="text-align:right">0</td><td style="text-align:right">91</td></tr></tbody></table></div>
+<p>With fixed ocean parameters, the median within-pair decline in export is <strong>35.8%</strong>. The direction holds in all 83 pairs where neither run fills a cell to the storage cap. As a separate check on repeat transport, we summed final bed deficits over area and divided by total area. This gives the equivalent thickness still displaced from its starting distribution. It too decreases in all 128 pairs.</p>
+<p>With varied parameters, only 35 pairs move sediment under both onsets. Of those, 34 export less under delayed tides. In the exception, <a href="https://eu.mino.mobi/paper/#draw-567-varied" rel="noopener" target="_blank">draw 567</a>, mean export rises from 2.48 to 3.80 mm as the area above threshold today increases more than fourfold. Two pairs export only under early forcing. The large fraction of immobile beds is a consequence of the sampled ranges and the sharp threshold.</p>
+<figure id="fig-6"><img loading="lazy" src="exchange.png" alt="Figure 6. Fixed ocean settings. A compares cumulative export in the same basin under the two onsets. The dashed line denotes equal export. B shows paired differences in RMS speed before and after matching the heat integral used by the ice generator. Horizontal bars are medians." loading="lazy"> <a class="live" href="https://eu.mino.mobi/paper/#draw-1" target="_blank" rel="noopener">live ↗</a><figcaption>Figure 6. Fixed ocean settings. A compares cumulative export in the same basin under the two onsets. The dashed line denotes equal export. B shows paired differences in RMS speed before and after matching the heat integral used by the ice generator. Horizontal bars are medians.</figcaption></figure>
+<h3 id="an-effect-introduced-by-the-ice-map">An effect introduced by the ice map</h3>
+<p>Why would delayed tides accelerate the present flow? The generator uses accumulated tidal heating twice. It changes the amplitude of ice relief and the weight of the tidal pattern in that relief. Thinning the roof where tidal power is large increases local conductive loss. This can cancel part of the imposed lateral heating contrast.</p>
+<p>To isolate this dependence, we replaced only the delayed run&#39;s final <math><semantics><msub><mi>V</mi><mi>t</mi></msub><annotation encoding="application/x-tex">V_t</annotation></semantics></math> in the map generator with the early value. We kept its own instantaneous heating, mean depth, shell thickness and rock history. Under fixed ocean settings the median late-minus-early speed difference changes from <strong>+0.080 to −0.011 cm/s</strong>. Only two pairs still have higher late speeds. This endpoint test leaves the history of sediment transport untouched.</p>
+<p>We then set <math><semantics><msub><mi>V</mi><mi>t</mi></msub><annotation encoding="application/x-tex">V_t</annotation></semantics></math> to zero in both map generators at every epoch and reran all 128 fixed-setting pairs. Instantaneous heating and the effect of rock heat flux on the roof remain. Only two delayed runs have higher present speeds. Yet <strong>all 128 still export less sediment</strong>, with a median decline of 60.3%. This direction holds in the 66 pairs that never reach the storage cap. The shorter interval of strong forcing can reduce export even when the present speed difference changes sign.</p>
+<p>The speed reversal is thus evidence about a choice in the generator. An observed map of ice thickness or a coupled ice and ocean calculation would provide a much stronger test of the imposed correlation.</p>
 <h2 id="verification-and-limits">Verification and limits</h2>
-<p>Halving the step to 0.5 Myr in the six examples changes final rock temperature by less than 0.018 K, ice by less than 0.0002 km, ocean by less than 0.006 km and core radius by less than 0.008 km. First crossings shift by at most 1 Myr. Maximum absolute fractional energy residual stays below <math><semantics><mrow><mn>3</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>10</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3\times10^{-10}</annotation></semantics></math>. Tests cover mass balance, irreversible transitions, tidal scaling, repeatability, the geographic seam, mean relief and layer ordering.</p>
-<p>These checks address numerical consistency. The age of the real ocean remains unknown. Vary dissipation, its partition and reaction costs independently before attempting inference. Compare against radial models with pressure, mineral equilibria and ice convection. Testing a synthetic landscape would also require linking relief to an observable such as gravity <span class="citation" data-cites="seafloor">(Koh et al. <a href="#ref-seafloor" class="cite">2022</a>)</span>.</p>
+<p>Halving the thermal step to 0.5 Myr in the original six examples changes final rock temperature by less than 0.018 K, ice by less than 0.0002 km, ocean by less than 0.006 km and core radius by less than 0.008 km. The maximum absolute fractional energy residual across the three main Monte Carlo branches stays below <math><semantics><mrow><mn>3</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>10</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3\times10^{-10}</annotation></semantics></math>. We repeated the interruption with half steps for all draws within 0.05 of heat balance, both melt cases and every 64th draw. Across these 227 histories the final liquid depth changes by at most 0.038 km. No frozen or wet classification changes.</p>
+<p>The flow tests recover an exact constant-coefficient solution, check transport across the longitude seam and both poles, and enforce finite sediment supply. In the 512 fixed and varied circulation histories, the absolute area mean of net bed change is below <math><semantics><mrow><mn>4</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>9</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4\times10^{-9}</annotation></semantics></math> m at the endpoint. Reducing the reference transport step from 25 to 5 Myr changes the final bed map by an area-weighted mean absolute 0.43 mm. The end of the first time bin with transport shifts by 25 Myr. We have not established convergence in spatial resolution.</p>
+<p>The strongest numerical result is the heat balance test for freezing under this conductive law. Its apparent success depends on the same physics generating both the predictor and the histories. Heating partition, ice convection, salt, solidus, pressure and the uncertain rheology of rock all require independent constraints. The sediment calculations have additional uncertainties in cohesion, supply and the duration of high stresses. None of these experiments measures Europa&#39;s age, volcanic activity or erosion rates.</p>
 <h2 id="reproducibility-and-authorship">Reproducibility and authorship</h2>
-<p>The <a href="https://eu.mino.mobi/evolution/" rel="noopener" target="_blank">simulator</a> uses <a href="https://github.com/minormobius/agent01/tree/34ffa2234dc4740719077d07ff281df43e2a5c88/eu" rel="noopener" target="_blank">eu-evolution-1</a>. The <a href="https://eu.mino.mobi/paper/europa.zip" rel="noopener" target="_blank">source bundle</a> includes the solver, tests, sweep, threshold analysis and plots.</p>
+<p>Use the <a href="https://eu.mino.mobi/paper/#draw-1" rel="noopener" target="_blank">draw explorer</a> to compare individual trajectories, the <a href="https://eu.mino.mobi/evolution/" rel="noopener" target="_blank">thermal simulator</a> to vary the interior, and the <a href="https://eu.mino.mobi/ocean/" rel="noopener" target="_blank">ocean viewer</a> to inspect maps. The <a href="https://eu.mino.mobi/paper/europa.zip" rel="noopener" target="_blank">source bundle</a> contains the equations as executable code, tests, complete draw tables, plots, manuscript and Typst input. The underlying models are eu-evolution-1 and eu-ocean-1. The interruption and material tests are optional extensions used for this draft.</p>
 <p>The project originator proposed the experiment. OpenAI Codex implemented it and prepared the analysis, figures and prose under that direction. Scientific review and authorship remain open.</p>
 <h2 id="references">References</h2>
 <div id="refs" class="references"><ol class="bib bib-author-year">
 <li id="ref-tidal" class="ref">Běhounková, Marie, Tobie, Gabriel, Choblet, Gaël, Kervazo, Mathilde, Melwani Daswani, Mohit, Dumoulin, Caroline, and Vance, Steven D. 2021. “Tidally Induced Magmatic Pulses on the Oceanic Floor of Jupiter&#39;s Moon Europa.” <em>Geophysical Research Letters</em> 48: e2020GL090077. <a href="https://doi.org/10.1029/2020gl090077" target="_blank" rel="noopener">doi:10.1029/2020gl090077</a> </li>
+<li id="ref-rotating" class="ref">Bire, Suyash, Kang, Wanying, Ramadhan, Ali, Campin, Jean‐Michel, and Marshall, John. 2022. “Exploring Ocean Circulation on Icy Moons Heated From Below.” <em>Journal of Geophysical Research: Planets</em> 127: e2021JE007025. <a href="https://doi.org/10.1029/2021je007025" target="_blank" rel="noopener">doi:10.1029/2021je007025</a> </li>
 <li id="ref-byrne" class="ref">Byrne, Paul K., Dawson, Henry G., Klimczak, Christian, Regensburger, Paul V., Crane, Kelsey T., Catalano, Jeffrey G., Elder, Catherine M., et al. 2026. “Little to no active faulting likely at Europa’s seafloor today.” <em>Nature Communications</em> 17: 4. <a href="https://doi.org/10.1038/s41467-025-67151-3" target="_blank" rel="noopener">doi:10.1038/s41467-025-67151-3</a> </li>
 <li id="ref-hydro" class="ref">Fisher, A. T., Dickerson, K. L., Blackman, D. K., Randolph‐Flagg, N. G., German, C. R., and Sotin, C. 2024. “Sustaining Hydrothermal Circulation With Gravity Relevant to Ocean Worlds.” <em>Journal of Geophysical Research: Planets</em> 129: e2023JE008202. <a href="https://doi.org/10.1029/2023je008202" target="_blank" rel="noopener">doi:10.1029/2023je008202</a> </li>
+<li id="ref-melting" class="ref">Gastine, T., and Favier, B. 2025. “Rotating convection with a melting boundary: An application to the icy moons.” <em>Icarus</em> 429: 116441. <a href="https://doi.org/10.1016/j.icarus.2024.116441" target="_blank" rel="noopener">doi:10.1016/j.icarus.2024.116441</a> </li>
 <li id="ref-gravity" class="ref">Gomez Casajus, Luis, Zannoni, Marco, Modenini, Dario, Tortora, Paolo, Nimmo, Francis, Van Hoolst, Tim, Buccino, Dustin, and Oudrhiri, Kamal. 2021. “Updated Europa gravity field and interior structure from a reanalysis of Galileo tracking data.” <em>Icarus</em> 358: 114187. <a href="https://doi.org/10.1016/j.icarus.2020.114187" target="_blank" rel="noopener">doi:10.1016/j.icarus.2020.114187</a> </li>
 <li id="ref-mag" class="ref">Green, A. P., Elder, C. M., Bland, M. T., Tackley, P. J., and Byrne, P. K. 2025. “No magmatic driving force for Europan sea-floor volcanism.” <em>Nature Astronomy</em> 9: 640-649. <a href="https://doi.org/10.1038/s41550-025-02508-8" target="_blank" rel="noopener">doi:10.1038/s41550-025-02508-8</a> </li>
+<li id="ref-drag" class="ref">Hay, H. C. F. C., Fenty, I., Pappalardo, R. T., and Nakayama, Y. 2023. “Turbulent Drag at the Ice‐Ocean Interface of Europa in Simulations of Rotating Convection: Implications for Nonsynchronous Rotation of the Ice Shell.” <em>Journal of Geophysical Research: Planets</em> 128: e2022JE007648. <a href="https://doi.org/10.1029/2022je007648" target="_blank" rel="noopener">doi:10.1029/2022je007648</a> </li>
 <li id="ref-orbitheat" class="ref">Hussmann, Hauke, and Spohn, Tilman. 2004. “Thermal-orbital evolution of Io and Europa.” <em>Icarus</em> 171: 391-410. <a href="https://doi.org/10.1016/j.icarus.2004.05.020" target="_blank" rel="noopener">doi:10.1016/j.icarus.2004.05.020</a> </li>
 <li id="ref-seafloor" class="ref">Koh, Ze-Wen, Nimmo, Francis, Lunine, Jonathan I., Mazarico, Erwan, and Dombard, Andrew J. 2022. “Assessing the Detectability of Europa’s Seafloor Topography from Europa Clipper’s Gravity Data.” <em>The Planetary Science Journal</em> 3: 197. <a href="https://doi.org/10.3847/psj/ac82aa" target="_blank" rel="noopener">doi:10.3847/psj/ac82aa</a> </li>
+<li id="ref-shields" class="ref">Lamb, Michael P., Dietrich, William E., and Venditti, Jeremy G. 2008. “Is the critical Shields stress for incipient sediment motion dependent on channel‐bed slope?.” <em>Journal of Geophysical Research: Earth Surface</em> 113. <a href="https://doi.org/10.1029/2007jf000831" target="_blank" rel="noopener">doi:10.1029/2007jf000831</a> </li>
 <li id="ref-darcy" class="ref">Lapwood, E. R. 1948. “Convection of a fluid in a porous medium.” <em>Mathematical Proceedings of the Cambridge Philosophical Society</em> 44: 508-521. <a href="https://doi.org/10.1017/s030500410002452x" target="_blank" rel="noopener">doi:10.1017/s030500410002452x</a> </li>
 <li id="ref-mantleice" class="ref">Lemasquerier, D. G., Bierson, C. J., and Soderlund, K. M. 2023. “Europa&#39;s Ocean Translates Interior Tidal Heating Patterns to the Ice‐Ocean Boundary.” <em>AGU Advances</em> 4: e2023AV000994. <a href="https://doi.org/10.1029/2023av000994" target="_blank" rel="noopener">doi:10.1029/2023av000994</a> </li>
 <li id="ref-juno" class="ref">Levin, S. M., Zhang, Z., Bolton, S. J., Brown, S., Ermakov, A. I., Feng, J., Hand, K., et al. 2026. “Europa’s ice thickness and subsurface structure characterized by the Juno microwave radiometer.” <em>Nature Astronomy</em> 10: 84-91. <a href="https://doi.org/10.1038/s41550-025-02718-0" target="_blank" rel="noopener">doi:10.1038/s41550-025-02718-0</a> </li>
@@ -293,6 +437,70 @@ Q_s=\frac{4\pi aR}{R-a}\,651\log(T_b/100).</annotation></semantics></math></div>
         </div>
       </section>
     </main>
+    <dialog id="draw" aria-label="Monte Carlo explorer">
+      <div class="drawbody">
+        <div class="drawhead">
+          <span class="mono">Monte Carlo · Draft 0.3</span
+          ><button id="close" aria-label="Close explorer">×</button>
+        </div>
+        <h2>One interior, three histories</h2>
+        <p id="intro">
+          Each draw tests the same interior with early tides, late tides and a loss of tidal heating after 4
+          billion years.
+        </p>
+        <p id="busy" role="status">Loading the ensemble…</p>
+        <section id="compare" hidden>
+          <div class="pick">
+            <select aria-label="Filter draws" id="subset"></select>
+            <div>
+              <button id="back" aria-label="Previous draw">←</button
+              ><label>Draw <input type="number" min="1" max="4096" id="drawID" /></label
+              ><button id="forward" aria-label="Next draw">→</button>
+            </div>
+          </div>
+          <p id="ingredients"></p>
+          <div class="pick graph">
+            <div class="traces"><span>Early</span><span>Late</span><span>Cutoff</span></div>
+            <select id="variable" aria-label="Chart variable">
+              <option value="ocean">Liquid depth · km</option>
+              <option value="ice">Ice thickness · km</option>
+              <option value="core">Core radius · km</option>
+              <option value="temperature">Rock · K</option>
+            </select>
+          </div>
+          <canvas
+            id="plot"
+            width="700"
+            height="230"
+            aria-label="Time series for the three histories"
+          ></canvas>
+          <p class="axis">Time since assembly · Gyr</p>
+          <div class="pick endpoint">
+            <span>Final state · 4.5 Gyr</span
+            ><label id="heatTest"><input id="strong" type="checkbox" /> Double heat loss after cutoff</label>
+          </div>
+          <div id="summary"></div>
+          <p id="cut"></p>
+          <p id="meltNote" hidden></p>
+          <div class="results" id="oceanRuns" hidden>
+            <div class="pick">
+              <h3>Mean sediment export</h3>
+              <select id="law" aria-label="Transport assumptions">
+                <option value="fixed">Fixed settings</option>
+                <option value="varied">Varied settings</option>
+              </select>
+            </div>
+            <p id="exports"></p>
+          </div>
+          <div id="actions"><a id="early"></a><a id="late"></a><a href="thermal.csv" download>Data ↓</a></div>
+          <p id="caption">
+            Exploratory simulations. Both endpoints must have liquid, 19–39 km of ice and an inertia factor of
+            0.3523–0.3571 to pass. A pass only indicates consistency with these checks.
+          </p>
+        </section>
+      </div>
+    </dialog>
+    <script type="module" src="draw.mjs"></script>
     <script src="view.js" defer></script>
   </body>
 </html>

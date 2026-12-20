@@ -1,14 +1,14 @@
 ---
 title: "Inventing Europa"
-subtitle: "Heat, water and the two faces of a hidden ocean"
+subtitle: "How tides shape a hidden ocean and its seafloor"
 bibliography: references.json
 status: Unreviewed working draft
-date: "Working draft 0.2 · 20 December 2026"
+date: "Working draft 0.3 · 20 December 2026"
 ---
 
 ## Abstract
 
-How old is an ocean beneath 25 km of ice? We couple a bulk rock reservoir to a freezing and melting outer layer over 4.5 Gyr. Heating comes from four long-lived radionuclides and a prescribed orbit. In two illustrative runs, delaying the start of tides by 3 Gyr changes final ice thickness by only 0.70 km but delays the first kilometer of ocean by 1.307 Gyr. Both endpoints satisfy coarse ice and inertia checks. Across 11 pairs meeting these checks with liquid present, the first kilometer arrives 1.10 to 1.75 Gyr later under delayed forcing. In the delayed case, liquid accumulates before tidal heating starts. This example shows why the ice thickness alone cannot date the ocean in this model. A separate, seeded generator illustrates the range of relief compatible with the same global thicknesses. All maps of buried boundaries are synthetic.
+How much can two ocean histories differ if they leave Europa with nearly identical ice thicknesses? We couple a bulk thermal model to synthetic ocean boundaries and a two-layer circulation calculation. Of 4,096 paired Monte Carlo draws, 540 pass coarse liquid, ice and inertia checks under both early and delayed tidal heating. Their final ice thicknesses differ by a median of 0.52 km, yet in 62 pairs only early heating produces a metal core. In a separate experiment, rock power compared with conductive loss through a fully frozen shell correctly classifies 4,064 of 4,082 initially wet outcomes after 500 Myr without tides. Doubling the prescribed heat loss changes the survival result substantially. In 128 paired basins, later heating gives faster currents today but less cumulative sediment export under fixed transport assumptions. Matching the heating history used to generate ice relief removes the speed advantage in 126 pairs. The maps expose a dependence on our synthetic geography. All results describe model behavior with uncalibrated material and transport laws.
 
 ## Scope and evidence
 
@@ -22,7 +22,7 @@ Galileo induction supports a salty ocean [@ocean]. Doppler tracking constrains t
 
 Coupled thermal and orbital evolution has been studied for decades [@orbitheat]. The cold-start calculations of @trinh already track ocean and core formation. Other studies generate plausible seafloors to predict gravity signals [@seafloor] and simulate transport of heat through the ocean to the ice [@mantleice]. This experiment asks a narrower question. With identical ingredients, how large a difference in ocean chronology can survive simple checks on the final state?
 
-We provide paired runs that can be inspected in a browser, followed by a separate demonstration of how many geographic fields can share the same layer means. The map generator assigns local features from a seed and a few global scalars. No observation selects one seed. The visual realism of a feature provides no evidence for its existence.
+We compare paired histories, derive a heat balance criterion for freezing and test whether faster currents today imply more sediment movement over time. The map generator assigns local features from a seed and a few global scalars. No observation selects one seed. The visual realism of a feature provides no evidence for its existence.
 
 Table 1 separates measured inputs from quantities we prescribe or generate.
 
@@ -33,12 +33,13 @@ Table 1 separates measured inputs from quantities we prescribe or generate.
 | Composition, heat sources and viscosity | Inputs varied across hypothetical histories |
 | Liquid depth, segregated metal and heat flux | Quantities calculated for each time step |
 | Seafloor and underside relief | Synthetic counterparts of two unobserved boundaries |
+| Currents, bed changes and basal melting | Responses to prescribed spatial heating and transport laws |
 
 : Table 1. Evidence and assumptions used by the simulator.
 
 ## Methods
 
-We separate the long-term heat balance, the tests for motion and the generation of relief. The first advances reservoirs of energy and material. The second estimates which instabilities are possible under stated material assumptions. Only the third uses a geographic seed. This separation lets us change a speculative landscape without changing a heat budget.
+We separate the long-term heat balance, the tests for motion and the generation of relief. The first advances reservoirs of energy and material. The second estimates which instabilities are possible under stated material assumptions. Only the third uses a geographic seed. The ocean calculation then takes the heat budget and generated relief as inputs. This separation lets us change a speculative landscape without changing a heat budget.
 
 ### Reservoirs and initial state
 
@@ -143,7 +144,7 @@ $$
 A_i=\min(0.35 O,0.4 H,1.5+4s_i+1.5[q/25]).
 $$
 
-The rock and ice anomalies are $r=A_r((1-0.55s_r)F+0.55s_r J)$ and $i=A_i((1-0.55s_i)I+0.55s_i P)$. Positive anomalies point outward on both interfaces. Local ice, ocean and rock depth are therefore $H-i$, $O+i-r$ and $H+O-r$. The convex mixtures guarantee at least $0.30 O$ of local liquid and $0.60 H$ of ice. The fields preserve mean thickness, with no exact correction for the volume of curved relief. They disappear when liquid vanishes. This construction rules out local grounding and isolated lakes by design. It is a one-way visualization, with no feedback on heat transport.
+The rock and ice anomalies are $r=A_r((1-0.55s_r)F+0.55s_r J)$ and $i=A_i((1-0.55s_i)I+0.55s_i P)$. Positive anomalies point outward on both interfaces. Local ice, ocean and rock depth are therefore $H-i$, $O+i-r$ and $H+O-r$. The convex mixtures guarantee at least $0.30 O$ of local liquid and $0.60 H$ of ice. The fields preserve mean thickness, with no exact correction for the volume of curved relief. They disappear when liquid vanishes. This construction rules out local grounding and isolated lakes by design. It supplies the basin for the flow calculation without feedback on the thermal reservoirs.
 
 ## Numerical experiments
 
@@ -206,15 +207,168 @@ Every delayed run in Table 4 reaches 1 km before tides start at 3.5 Gyr. Reachin
 
 Here the reference rock stays conductive, so only the seed shapes the seafloor. Accumulated tidal heating also shapes the ice. Changing the seed alters both landscapes but preserves the thermal solution.
 
+## How much history can a thin lid conceal?
+
+The small grid holds much of the interior fixed. We expanded the experiment to ask whether the timing result survives a wider range of starting conditions. We used 4,096 Monte Carlo draws. Each combines six independent discrete uniform choices from Table 5. For every draw we ran both tidal onsets, with the same final eccentricity of 0.0094 and the same material properties within a pair. A third run tests loss of tidal power. This gives 12,288 thermal histories before sensitivity tests.
+
+| Property | Range including endpoints | Step |
+|:---|:---|---:|
+| Starting rock temperature | 180 to 500 K | 10 K |
+| Water by total mass | 5 to 8.5% | 0.1% |
+| Initially bound share | 10 to 80% | 5% |
+| Metal by dry mass | 2 to 10% | 0.5% |
+| Radioactive inventory | 0.5 to 2 times reference | 0.05 |
+| Log viscosity at 1600 K | 17 to 22 | 0.25 |
+
+: Table 5. Sampling grid. Percent steps are percentage points. Viscosity uses a base-ten logarithm in Pa s.
+
+Each point has equal weight in its own coordinate. The chosen ranges are exploratory. They do not describe a population of moons or a probability distribution for Europa. We use xorshift32 with seed 0x4555524f, drawing the six thermal inputs in table order, then a geographic seed and five ocean settings per draw. The two onsets differ within every pair by exactly 3 Gyr.
+
+Of the early and delayed runs, 675 and 601 respectively pass the three endpoint checks. We retain the **540 pairs** that pass in both arms for matched comparisons. Their final lids differ by a median of 0.52 km. Yet 130 early runs and only 68 delayed runs separate any metal. In 62 pairs, the choice of tidal onset determines whether a core exists at all under the prescribed segregation rule.
+
+The liquid history also depends on the range of interiors sampled. All 540 delayed runs reach 1 km before their tides begin. In 440 they already reach **50 km** before then. Across the pairs, the median delay is 441 Myr at 1 km and 881 Myr at 50 km. The 50 km delay ranges from 245 to 2,975 Myr. The narrow span near 3 Gyr in Table 4 therefore depends on holding most interior properties fixed. The earliest water in some delayed histories receives no tidal heat at all.
+
+## When would the ocean freeze?
+
+At 4 Gyr we switch off both shares of tidal dissipation in a copy of every early run. We leave the orbit prescribed and allow the rock to cool, radiogenic heat to decay and bound water to escape as before. This abrupt change measures thermal sensitivity. It makes no claim about whether Europa left a resonance. At the interruption, 4,082 histories have positive liquid volume. We keep all of them for this test, including shallow oceans below the 1 km flow cutoff.
+
+### A heat balance at the last drop
+
+At the instant of the cut, imagine freezing all exterior water while keeping the base just at 268 K. In the spherical loss law this places the ice base at the rock radius $b$. Compare the actual rock power to the power lost through that hypothetical shell.
+
+$$
+S=\frac{Q_b(R-b)}{4\pi\,651\,bR\log(268/100)}.
+$$
+
+If $S>1$, rock alone supplies more heat than the thickest possible shell can lose at the melting point. Holding $b$ and $Q_b$ fixed, equating the two powers gives a candidate equilibrium ice-base radius
+
+$$
+a_* = \max\left(b,\frac{R S b}{R-b+S b}\right).
+$$
+
+This estimate uses only the state at interruption and no fitted coefficient. The time-dependent integration can depart from it as heat supply or inventory changes, or if 500 Myr is too short to attain equilibrium.
+
+| Heat ratio at interruption | Frozen after 500 Myr | Liquid after 500 Myr |
+|:---|---:|---:|
+| Below one | 927 | 4 |
+| At least one | 14 | 3137 |
+
+: Table 6. An equilibrium criterion applied to a finite cooling interval. Any remaining liquid counts.
+
+The rule agrees with 4,064 of 4,082 outcomes. All 18 exceptions have $S$ between 0.988 and 1.022. For initial ice-base radius $a_0$, compare $(a_*^3-b^3)/(a_0^3-b^3)$ with the ratio of final to initial liquid volume from the full integration. The median absolute error is 1.03 percentage points. This agreement tests a reduction of the same equations. It provides no independent observational validation.
+
+![Figure 4. Response to the loss of tidal dissipation. A shows all initially wet draws and highlights the 540 paired survivors of the original endpoint checks. The dashed line marks heat balance. B compares liquid retention after 500 Myr under two shell loss laws for the same 540 interiors.](freeze.png){#fig-4 live="https://eu.mino.mobi/paper/#draw-1"}
+
+### What changes the answer?
+
+In the full wet set 941 oceans freeze completely, with a median time of 105 Myr among those that freeze. Among the 540 paired cases none freezes. Their exterior water layers are 117 to 146 km thick at the early endpoint and their heat ratios at interruption all exceed 1.24. The median interrupted run retains 64.0% of the liquid it had at the cut. Its final ice thickness exceeds that of the corresponding uninterrupted run by a median of 40.2 km.
+
+This survival result is conditional on shell transport. We repeated the 540 interruptions, doubling the conductive loss term immediately after the cut as a stress test. The median fraction remaining falls to **16.1%**, and 145 oceans freeze completely. This factor is an imposed change in efficiency. It does not simulate ice convection. In this test the heat balance boundary moves to $S=2$ in the original units. It separates the final states with one exception.
+
+### Rock melting and the limits of a volcanic interpretation
+
+Of the 4,096 uninterrupted early runs, 105 exceed the deep convection threshold at some point. Just two reach the bulk silicate melting window. Both start at 490 K with twice the reference radioactive inventory. Both have oceans during melting, for 1,056 and 740 Myr respectively. Neither retains melt at 4.5 Gyr. No delayed run crosses 1650 K.
+
+We reran all 4,096 early histories with the lower end of the assumed melt interval shifted down 100 K, holding its 500 K width and energy cost fixed. The enthalpy calculation now gives melt in 131 runs, with 91 still partially molten at the endpoint. Only 12 of the original 540 screened early histories reach this lower threshold on rerun. This sensitivity limits any inference about volcanism. Even when rock melts beneath a wet seafloor, melt extraction, buoyancy and fracture through the lid are independent requirements [@tidal; @mag; @byrne].
+
+
+## From a heat budget to a moving ocean
+
+A heat source gives a power, but the current depends on **where heat enters and leaves**. We now use the invented basin to make that dependence explicit. Simulations of rotating oceans show how interior heating can reach an ice boundary [@rotating; @mantleice]. Our much smaller calculation estimates the shear between two layers. It omits mean transport through the full depth, salinity, magnetic forcing, explicit tides and vertical convection.
+
+### Driving the flow
+
+Average each 3 by 3 block of the synthetic fields by spherical area. This gives a 180 by 90 grid at 2 degrees, about 52 km at the equator on a representative ocean radius of 1500 km. Write $h$ for local liquid thickness in meters. Let $q_r$, $q_t$ and $q_s$ be $Q_b$, $0.92P_t$ and $Q_s$, each divided by $4\pi R^2$. For normalized rock texture $A$, tidal template $P$, shell relief $i$ and mean ice thickness $H$, define
+
+$$
+q=C_h\left(0.60q_r A+0.65q_t P-q_s\frac{i}{H-i}\right).
+$$
+
+The last term increases cooling where ice is thinner. Subtract the spherical mean to obtain $q'$. Set the temperature perturbation to $0.5\tanh(2t_m q'/(\rho c_p h))$ K, with $\rho=1000$ kg per cubic meter and $c_p=4000$ J per kg per kelvin. We cap the magnitude at 0.5 K and smooth twice over several cells to suppress short wavelengths. The heat contrast $C_h$, mixing time $t_m$ and weights prescribe the unresolved physics. The ocean may receive only part of the outer tidal power.
+
+For equal, opposing layers, a thermal-wind estimate across half the depth gives the target gradient $K\nabla\theta$ of the lower transport streamfunction. Here $\theta$ is the smoothed perturbation and, at latitude $\phi$,
+
+$$
+f_c=2n\sin\phi,\qquad
+K=\frac{g\alpha h^2 f_c}{8(f_c^2+\lambda^2)}.
+$$
+
+We choose $g=1.3$ m per second squared, expansion coefficient $\alpha=10^{-4}$ per kelvin and regularization $\lambda=1.2\times10^{-5}$ per second to limit the response near the equator.
+
+Because $K$ varies, a single potential generally cannot match every target edge difference. We solve for corner values $\psi$ minimizing
+
+$$
+\sum_{jk} w_{jk}\left[(\psi_j-\psi_k)
+-\frac{K_j+K_k}{2}(\theta_j-\theta_k)\right]^2 .
+$$
+
+Weights are the cosine of midpoint latitude on meridians and its reciprocal on parallels. A periodic Fourier expansion leaves tridiagonal latitude systems, with each pole collapsed to one node. Differences of the two corner values along each face give signed water transports. Summing around a cell gives zero exactly in real arithmetic. Dividing paired transports by their combined face area gives velocity. The upper layer reverses direction. The two layers have equal speed by construction.
+
+### What can move?
+
+Use the lower-layer speed $u$ as a bed proxy. For grain diameter $d$ in meters, event multiplier $p$ and grain density 3000 kg per cubic meter, set
+
+$$
+\tau=0.0025\rho(pu)^2,\qquad
+\tau_c=0.05(3000-\rho)g d .
+$$
+
+The assumed critical Shields parameter neglects bed slope and grain cohesion [@shields]. A 50 micrometer grain needs 5.10 cm/s. The reference steady maximum today is 1.58 cm/s. Even a threefold speed peak produces no transport over that run. We chose **fourfold peaks** to explore a regime with motion. Tidal power does not determine these peaks.
+
+Each cell starts with 10 m of loose sediment over fixed rock. Above threshold we multiply upstream cover by $4\times10^{-10}p m(1-\tau_c/\tau)^{3/2}$, where $m$ is a mobility multiplier. The small coefficient absorbs unknown durations and entrainment. Multiply this thickness by face transport divided by the local mean half-depth. Transfer equal volumes between neighbors, limited by donor availability and room below a 100 m storage cap. A grain crossing five faces counts five times toward cumulative export. Net bed change counts only the material gained or lost locally. No part of this law cuts bedrock.
+
+We also diagnose the response of the ice base to faster exchange [@drag; @melting]. For $w=u/(0.03+u)$ in SI, redistribute $0.65(q_r+q_t)$ in proportion to $w$ minus its area mean. Divide by density and latent heat to give an excess melt speed. Integrate this rate with a 1 Myr relaxation. Limit the displacement to 10% of the smaller mean ice or ocean thickness by uniform rescaling. The mean shift is zero. Sediment and ice perturbations leave the input basin unchanged.
+
+We integrate in 25 Myr blocks using the middle sample of each contiguous interval with at least 1 km of mean liquid, rounding down. A shallower interval stops bed transport and clears the extra ice displacement. Displayed velocities are instantaneous endpoint estimates. The [full specification](https://eu.mino.mobi/ocean/methods.md) gives stencils, constants and benchmark cases.
+
+### A reversal in the reference basin
+
+![Figure 5. Seed 1610 with tidal onset at 0.5 Gyr (left) or 3.5 Gyr (right). Upper panels show current speed at 4.5 Gyr. Lower panels enlarge the boxed regions. Orange cells lost sediment and teal cells gained it. Each row shares one scale.](flow.png){#fig-5 live="https://eu.mino.mobi/ocean/?view=bed"}
+
+In the [reference basin](https://eu.mino.mobi/ocean/?view=bed), delaying onset alone raises the present root mean square (RMS) speed from 0.708 to 0.776 cm/s. The fraction of bed over threshold grows from 1.73% to 2.81%, yet mean cumulative export falls **45%**, from 0.410 to 0.226 m. First export is recorded by 0.750 and 3.675 Gyr respectively. At 31 degrees north and 125 degrees east the early run exports 26.10 m of equivalent thickness but loses 9.49 m net. The rest came from neighboring cells. At the same settings, increasing grain diameter to 100 micrometers or reducing mixing time from 100 to 10 kyr eliminates transport. The reference endpoints fail the inertia screen, so we tested this reversal in other interiors.
+
+
+### Does the reversal generalize?
+
+We took the first 128 qualifying pairs in draw order, without inspecting their flows. Each pair shares one seed from 0 to 999999. We ran two sets of ocean experiments on each. The first holds heat contrast at one, mixing time at 100 kyr, grain size at 50 micrometers, peak factor at four and mobility at one. The second samples independent discrete uniform settings shared between onsets. The ranges and steps are 0.5 to 1 by 0.05 for contrast, 10 to 150 kyr by 5 for mixing, 20 to 100 micrometers by 5 for grains, 1 to 6 by 0.5 for peak factor and 0.5 to 1.5 by 0.1 for mobility.
+
+| Outcome under later onset | Fixed settings | Varied settings |
+|:---|---:|---:|
+| Higher RMS speed today | 128 | 128 |
+| More bed above threshold today | 128 | 32 |
+| Less cumulative export | 128 | 36 |
+| Greater cumulative export | 0 | 1 |
+| No export in either run | 0 | 91 |
+
+: Table 7. Counts out of 128 pairs per column. Speed, area and export measure different outcomes.
+
+With fixed ocean parameters, the median within-pair decline in export is **35.8%**. The direction holds in all 83 pairs where neither run fills a cell to the storage cap. As a separate check on repeat transport, we summed final bed deficits over area and divided by total area. This gives the equivalent thickness still displaced from its starting distribution. It too decreases in all 128 pairs.
+
+With varied parameters, only 35 pairs move sediment under both onsets. Of those, 34 export less under delayed tides. In the exception, [draw 567](https://eu.mino.mobi/paper/#draw-567-varied), mean export rises from 2.48 to 3.80 mm as the area above threshold today increases more than fourfold. Two pairs export only under early forcing. The large fraction of immobile beds is a consequence of the sampled ranges and the sharp threshold.
+
+![Figure 6. Fixed ocean settings. A compares cumulative export in the same basin under the two onsets. The dashed line denotes equal export. B shows paired differences in RMS speed before and after matching the heat integral used by the ice generator. Horizontal bars are medians.](exchange.png){#fig-6 live="https://eu.mino.mobi/paper/#draw-1"}
+
+### An effect introduced by the ice map
+
+Why would delayed tides accelerate the present flow? The generator uses accumulated tidal heating twice. It changes the amplitude of ice relief and the weight of the tidal pattern in that relief. Thinning the roof where tidal power is large increases local conductive loss. This can cancel part of the imposed lateral heating contrast.
+
+To isolate this dependence, we replaced only the delayed run's final $V_t$ in the map generator with the early value. We kept its own instantaneous heating, mean depth, shell thickness and rock history. Under fixed ocean settings the median late-minus-early speed difference changes from **+0.080 to −0.011 cm/s**. Only two pairs still have higher late speeds. This endpoint test leaves the history of sediment transport untouched.
+
+We then set $V_t$ to zero in both map generators at every epoch and reran all 128 fixed-setting pairs. Instantaneous heating and the effect of rock heat flux on the roof remain. Only two delayed runs have higher present speeds. Yet **all 128 still export less sediment**, with a median decline of 60.3%. This direction holds in the 66 pairs that never reach the storage cap. The shorter interval of strong forcing can reduce export even when the present speed difference changes sign.
+
+The speed reversal is thus evidence about a choice in the generator. An observed map of ice thickness or a coupled ice and ocean calculation would provide a much stronger test of the imposed correlation.
+
 ## Verification and limits
 
-Halving the step to 0.5 Myr in the six examples changes final rock temperature by less than 0.018 K, ice by less than 0.0002 km, ocean by less than 0.006 km and core radius by less than 0.008 km. First crossings shift by at most 1 Myr. Maximum absolute fractional energy residual stays below $3\times10^{-10}$. Tests cover mass balance, irreversible transitions, tidal scaling, repeatability, the geographic seam, mean relief and layer ordering.
+Halving the thermal step to 0.5 Myr in the original six examples changes final rock temperature by less than 0.018 K, ice by less than 0.0002 km, ocean by less than 0.006 km and core radius by less than 0.008 km. The maximum absolute fractional energy residual across the three main Monte Carlo branches stays below $3\times10^{-10}$. We repeated the interruption with half steps for all draws within 0.05 of heat balance, both melt cases and every 64th draw. Across these 227 histories the final liquid depth changes by at most 0.038 km. No frozen or wet classification changes.
 
-These checks address numerical consistency. The age of the real ocean remains unknown. Vary dissipation, its partition and reaction costs independently before attempting inference. Compare against radial models with pressure, mineral equilibria and ice convection. Testing a synthetic landscape would also require linking relief to an observable such as gravity [@seafloor].
+The flow tests recover an exact constant-coefficient solution, check transport across the longitude seam and both poles, and enforce finite sediment supply. In the 512 fixed and varied circulation histories, the absolute area mean of net bed change is below $4\times10^{-9}$ m at the endpoint. Reducing the reference transport step from 25 to 5 Myr changes the final bed map by an area-weighted mean absolute 0.43 mm. The end of the first time bin with transport shifts by 25 Myr. We have not established convergence in spatial resolution.
+
+The strongest numerical result is the heat balance test for freezing under this conductive law. Its apparent success depends on the same physics generating both the predictor and the histories. Heating partition, ice convection, salt, solidus, pressure and the uncertain rheology of rock all require independent constraints. The sediment calculations have additional uncertainties in cohesion, supply and the duration of high stresses. None of these experiments measures Europa's age, volcanic activity or erosion rates.
 
 ## Reproducibility and authorship
 
-The [simulator](https://eu.mino.mobi/evolution/) uses [eu-evolution-1](https://github.com/minormobius/agent01/tree/34ffa2234dc4740719077d07ff281df43e2a5c88/eu). The [source bundle](https://eu.mino.mobi/paper/europa.zip) includes the solver, tests, sweep, threshold analysis and plots.
+Use the [draw explorer](https://eu.mino.mobi/paper/#draw-1) to compare individual trajectories, the [thermal simulator](https://eu.mino.mobi/evolution/) to vary the interior, and the [ocean viewer](https://eu.mino.mobi/ocean/) to inspect maps. The [source bundle](https://eu.mino.mobi/paper/europa.zip) contains the equations as executable code, tests, complete draw tables, plots, manuscript and Typst input. The underlying models are eu-evolution-1 and eu-ocean-1. The interruption and material tests are optional extensions used for this draft.
 
 The project originator proposed the experiment. OpenAI Codex implemented it and prepared the analysis, figures and prose under that direction. Scientific review and authorship remain open.
 

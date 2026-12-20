@@ -57,6 +57,7 @@ function goto(target, push = true) {
   update();
 }
 function route() {
+  if (/^#draw-/.test(location.hash)) return;
   const target = $(location.hash.slice(1));
   format(Boolean(target && $('text').contains(target)));
   if (target) goto(target, false);
@@ -86,7 +87,7 @@ $('next').onclick = () => goto(pages[page + 1]);
 $('proof').onclick = () => switchTo(false);
 $('flow').onclick = () => switchTo(true);
 document.addEventListener('keydown', (e) => {
-  if (e.altKey || e.ctrlKey || e.metaKey || flow || zoom[0] > 1) return;
+  if ($('draw').open || e.altKey || e.ctrlKey || e.metaKey || flow || zoom[0] > 1) return;
   if (e.key === 'ArrowRight') goto(pages[page + 1]);
   if (e.key === 'ArrowLeft') goto(pages[page - 1]);
 });

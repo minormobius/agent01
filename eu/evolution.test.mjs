@@ -113,3 +113,18 @@ for (const frame of [ref, A.active.at(-1), A.quiet.at(-1), A.active.find((s) => 
   close(meanDepth / weights, frame.ice + frame.ocean, 1e-7);
 }
 console.log('Evolution ✓ budgets, phases, forcing, refinement, motion and two synthetic interfaces');
+
+const interrupted = evolve({}, 1, { stopMyr: 4000 });
+assert.equal(interrupted[4000].ocean, A.reference[4000].ocean);
+assert.equal(interrupted[4000].heatDose, A.reference[4000].heatDose);
+assert.equal(interrupted.at(-1).heatDose, interrupted[4000].heatDose);
+assert.equal(interrupted.at(-1).tides, 0);
+assert.equal(interrupted.at(-1).radio, ref.radio);
+assert(interrupted.at(-1).ice > ref.ice);
+assert(evolve({}, 1, { stopMyr: 4000, lossAfterStop: 2 }).at(-1).ice > interrupted.at(-1).ice);
+const warmDraw = { start: 490, water: 6.8, bound: 15, radio: 2, viscosity: 20.5 };
+const lower = evolve(warmDraw, 1, { solidus: 1550 });
+assert(lower.some((s) => s.melt > 0));
+for (const run of [interrupted, lower]) assert(run.every((s) => Math.abs(s.imbalance) < 1e-8));
+assert.throws(() => evolve({}, 1, { stopMyr: 150.5 }));
+assert.throws(() => evolve({}, 1, { lossAfterStop: -1 }));

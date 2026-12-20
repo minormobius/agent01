@@ -128,6 +128,11 @@ papers/evolution/README.md to rebuild the proof, HTML and source archive.
 Run node papers/evolution/build.mjs --check and node paper.test.mjs before
 shipping. The field names, section anchors and page count are checked.
 
+The 0.3 draft includes a 4,096-draw Monte Carlo study and an interactive
+reader at /paper/#draw-1. Rebuild the ensemble, stress tests and plots as
+documented in papers/evolution/README.md before rendering if the model
+changes. The ocean archive also ships the thermal model.
+
 ## Ocean currents
 
 The /ocean/ page imports the thermal history and candidate maps from

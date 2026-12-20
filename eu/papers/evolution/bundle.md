@@ -1,6 +1,6 @@
 # Inventing Europa
 
-This is working draft 0.2, prepared for review at https://eu.mino.mobi/paper/.
+This is working draft 0.3, prepared for review at https://eu.mino.mobi/paper/.
 The reader renders the current draft as a single proof version. There is no
 AT Protocol paper or version record. The byline is pending scientific review.
 
@@ -9,14 +9,25 @@ AT Protocol paper or version record. The byline is pending scientific review.
 - Run the following from the extracted folder with Node 22 or newer.
 
     node eu/evolution.test.mjs
+    node eu/ocean.test.mjs
     node eu/papers/evolution/build.mjs --check
 
 The data and calculation sources are included. To regenerate the tables and figures run
 
     node eu/papers/evolution/build.mjs
     python eu/papers/evolution/figures.py
+    node eu/papers/evolution/ensemble.mjs
+    node eu/papers/evolution/stress.mjs
+    python eu/papers/evolution/plots.py
 
-The last step uses Matplotlib and NumPy. To recreate the PDF from the exact
+The ensemble uses four worker threads by default. The paired inputs and
+all outputs are already in eu/papers/evolution. The extra ocean benchmarks
+are in eu/papers/ocean/results.csv and can be regenerated with
+`node eu/papers/ocean/bench.mjs`. See eu/public/ocean/methods.md for the
+transport details. The figures require Python 3 with NumPy, pandas and
+Matplotlib.
+
+To recreate the PDF from the exact
 typesetting input, use Typst 0.15.1 with access to the mitex 0.2.7 package
 on the first run. Use the following Unix command from the extracted folder.
 

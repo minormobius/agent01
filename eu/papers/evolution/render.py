@@ -20,10 +20,10 @@ EU = HERE.parents[1]
 OUT = EU / 'public/paper'
 REV = '9f52d030228cfc49a0b5f10c2e4454d943689a20'
 VERSION = Path('draft.invalid/inventing-europa/v1')
-FIGURES = ['histories.png', 'pairs.png', 'interfaces.png']
+FIGURES = ['histories.png', 'pairs.png', 'interfaces.png','freeze.png','flow.png','exchange.png']
 FILES = ['paper.md', 'references.json', 'SOURCES.md', 'README.md', 'build.mjs', 'figures.py',
          'render.py', 'reader.html', 'experiments.csv', 'refinement.csv', 'histories.csv',
-         'sensitivity.csv', 'crossings.csv', *FIGURES]
+         'sensitivity.csv', 'crossings.csv', 'maps.mjs', 'plots.py', 'paired-flow.mjs', 'stress.mjs', 'ensemble.mjs', 'thermal.csv', 'stress.csv', 'circulation.csv', 'neutral.csv', *FIGURES]
 
 # An adapter runs only inside a disposable copy of rxiv. Empty byline is deliberate.
 ADAPTER = r"""
@@ -34,20 +34,20 @@ ADAPTERS.eu = () => {
     {path:'paper.md', text:md, role:'document'},
     {path:'references.json', text:load('references.json').toString(), role:'bibliography'}
   ];
-  for (const path of ['histories.png','pairs.png','interfaces.png'])
+  for (const path of ['histories.png','pairs.png','interfaces.png','freeze.png','flow.png','exchange.png'])
     files.push({path, role:'figure', bytes:load(path)});
   return {
     title: 'Inventing Europa',
     abstract: md.split('## Abstract')[1].split('## Scope')[0].trim(),
     authors: [],
-    statusNote:'Heat, water and the two faces of a hidden ocean. Working draft for review. Authorship pending.',
+    statusNote:'How tides shape a hidden ocean and its seafloor. Working draft for review. Authorship pending.',
     source:{format:'pandoc-markdown',entry:'paper.md',bibliography:'references.json',citationStyle:'author-year',files}
   };
 };
 """
 CONFIG = dict(repo='did:web:draft.invalid', handle='draft.invalid', pds='https://draft.invalid', papers=[
     dict(rkey='inventing-europa', series='Europa Atlas',
-         summary='Can the thickness of Europa’s ice tell us when the ocean first appeared?',
+         summary='Could faster currents today have moved less sediment over time?',
          subjects=['astro-ph.EP'], keywords=['Europa', 'thermal evolution', 'ocean worlds'], links=[],
          versions=[dict(adapter='eu', version=1, status='draft', createdAt='2026-12-20T00:00:00Z')])
 ])
@@ -58,8 +58,11 @@ def make_archive(work):
     for name in FILES + ['bundle.md']:
         files['eu/papers/evolution/' + name] = HERE / name
     for name in ('interior/model.mjs', 'evolution/history.mjs', 'evolution/terrain.mjs',
-                 'evolution/preview.svg', 'paper/view.js', 'paper/view.css'):
+                 'evolution/preview.svg', 'paper/view.js', 'paper/view.css','paper/draw.mjs'):
         files['eu/public/' + name] = EU / 'public' / name
+    for name in ['ocean.test.mjs','public/ocean/model.mjs','public/ocean/projection.mjs','public/ocean/methods.md',
+                 'papers/ocean/bench.mjs','papers/ocean/results.csv']:
+        files['eu/'+name] = EU / name
     files['typst/main.typ'] = work / 'main.typ'
     for image in (work / 'img').iterdir():
         files['typst/img/' + image.name] = image
@@ -79,8 +82,8 @@ def publish_assets(folder, work, typst, page):
     subprocess.run([typst, 'compile', '--ignore-system-fonts', '--root', work,
                     work / 'main.typ', work / 'page-{p}.svg'], check=True)
     count = len(list(work.glob('page-*.svg')))
-    if count != 8:
-        raise ValueError(f'Update the page index for {count} pages.')
+    if count != 14:
+        raise ValueError(f'Update the reader for {count} pages.')
     for i in range(1, count + 1):
         # Typst 0.15.1 emits raw query separators in SVG link attributes.
         # Preserve their URL value while making the standalone document valid XML.
@@ -89,7 +92,7 @@ def publish_assets(folder, work, typst, page):
         svg = re.sub(r'&(?=[a-zA-Z0-9_-]+=)', '&amp;', svg)
         ElementTree.fromstring(svg)
         (OUT / name).write_text(svg)
-    for name in FIGURES + ['paper.md', 'SOURCES.md', 'references.json', 'crossings.csv']:
+    for name in FIGURES + ['paper.md', 'SOURCES.md', 'references.json', 'crossings.csv', 'thermal.csv', 'stress.csv', 'circulation.csv', 'neutral.csv']:
         shutil.copyfile(HERE / name, OUT / name)
     # Native reflow uses the exact reader body, math and formatted citations.
     article = page.split('<div class="body" id="body">', 1)[1].split(

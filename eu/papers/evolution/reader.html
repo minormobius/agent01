@@ -6,7 +6,7 @@
     <title>Inventing Europa — Working paper · Europa Atlas</title>
     <meta
       name="description"
-      content="Read the working paper on Europa’s thermal evolution and synthetic ocean boundaries. Preview the rxiv Typst layout, inspect assumptions and reproduce the experiments."
+      content="Read the working paper on Europa’s thermal history, glaciation and ocean circulation. Preview the rxiv Typst layout, inspect assumptions and reproduce the experiments."
     />
     <link rel="icon" href="/mark.svg" />
     <link rel="stylesheet" href="/base.css" />
@@ -27,7 +27,7 @@
       <a class="brand" href="/"><img alt="" src="/mark.svg" />Europa Atlas</a>
       <nav aria-label="Main">
         <a href="/">Overview</a><a href="/map/">Map</a><a href="/surface/">Surface</a
-        ><a href="/interior/">Interior</a><a href="/evolution/">Evolution</a
+        ><a href="/interior/">Interior</a><a href="/evolution/">Evolution</a><a href="/ocean/">Ocean</a
         ><a href="/paper/" aria-current="page">Paper</a>
       </nav>
       <a class="external" href="/evolution/"
@@ -36,10 +36,10 @@
     </header>
     <main>
       <aside>
-        <div class="mono tag"><i></i>Working draft <span>0.2</span></div>
+        <div class="mono tag"><i></i>Working draft <span>0.3</span></div>
         <h1>Inventing Europa</h1>
-        <p class="sub">Heat, water and the two faces of a hidden ocean</p>
-        <p class="meta">20 Dec 2026 &nbsp; · &nbsp; 8 pages &nbsp; · &nbsp; 20 sources</p>
+        <p class="sub">How tides shape a hidden ocean and its seafloor</p>
+        <p class="meta">20 Dec 2026 &nbsp; · &nbsp; 14 pages &nbsp; · &nbsp; 24 sources</p>
         <div class="files">
           <a class="pdf" href="rxiv.pdf" target="_blank" rel="noopener"
             ><svg><use href="#up" /></svg>Open PDF</a
@@ -48,16 +48,25 @@
             ><svg><use href="#archive" /></svg>Source ZIP</a
           >
         </div>
+        <a id="explore" href="#draw-1"
+          >Explore 4,096 Monte Carlo draws <svg><use href="#up" /></svg
+        ></a>
         <nav id="chapters" aria-label="Contents">
           <div class="mono">Contents</div>
           <a href="#page-1" data-text="abstract">Abstract &amp; scope</a>
-          <a href="#page-2" data-text="methods">Model &amp; methods</a>
+          <a href="#page-2" data-text="methods">Reservoirs &amp; methods</a>
           <a href="#page-3" data-text="heating-and-transport">Heating &amp; transport</a>
           <a href="#page-4" data-text="inventing-two-ocean-boundaries">Ocean boundaries</a>
-          <a href="#page-5" data-text="fig-1">Four simulated histories</a>
+          <a href="#page-5" data-text="fig-1">Four thermal histories</a>
           <a href="#page-6" data-text="a-controlled-comparison">When does an ocean form?</a>
-          <a href="#page-7" data-text="fig-3">Synthetic maps &amp; limits</a>
-          <a href="#page-8" data-text="references">References</a>
+          <a href="#page-7" data-text="fig-3">Maps &amp; Monte Carlo design</a>
+          <a href="#page-8" data-text="when-would-the-ocean-freeze">When would an ocean freeze?</a>
+          <a href="#page-9" data-text="fig-4">Ice growth &amp; rock melting</a>
+          <a href="#page-10" data-text="driving-the-flow">Currents &amp; erosion</a>
+          <a href="#page-11" data-text="fig-5">Sediment over time</a>
+          <a href="#page-12" data-text="fig-6">Testing the ice map</a>
+          <a href="#page-13" data-text="reproducibility-and-authorship">Reproducibility &amp; sources</a>
+          <a href="#page-14" data-text="ref-metamorphic">References, continued</a>
         </nav>
         <div class="note">
           <p>
@@ -66,6 +75,18 @@
           </p>
           <a href="SOURCES.md" download
             >Source guide <svg><use href="#export" /></svg
+          ></a>
+          <a href="thermal.csv" download
+            >Thermal draws <svg><use href="#export" /></svg
+          ></a>
+          <a href="circulation.csv" download
+            >Ocean runs <svg><use href="#export" /></svg
+          ></a>
+          <a href="stress.csv" download
+            >Sensitivity tests <svg><use href="#export" /></svg
+          ></a>
+          <a href="neutral.csv" download
+            >Ice control <svg><use href="#export" /></svg
           ></a>
           <a href="crossings.csv" download
             >Threshold data <svg><use href="#export" /></svg
@@ -84,7 +105,7 @@
             <button id="prev" aria-label="Previous page">
               <svg viewBox="0 0 24 24"><path d="m6 14 6-6 6 6" /></svg>
             </button>
-            <span id="status" aria-live="polite"><span id="number">1</span> / 8</span>
+            <span id="status" aria-live="polite"><span id="number">1</span> / 14</span>
             <button id="next" aria-label="Next page">
               <svg viewBox="0 0 24 24"><path d="m6 10 6 6 6-6" /></svg>
             </button>
@@ -101,79 +122,191 @@
         <div class="scroll" id="scroller" tabindex="0" aria-label="Scroll to read the paper">
           <div id="pages">
             <img
+              alt="Page 1. Abstract &amp; scope"
               src="page-1.svg"
-              alt="Page 1. Abstract and scope"
               id="page-1"
+              width="595"
+              height="842"
               fetchpriority="high"
-              width="595"
-              height="842"
             />
             <img
+              alt="Page 2. Reservoirs &amp; methods"
               src="page-2.svg"
-              alt="Page 2. Reservoirs and initial state"
               id="page-2"
-              loading="lazy"
               width="595"
               height="842"
+              loading="lazy"
             />
             <img
+              alt="Page 3. Heating &amp; transport"
               src="page-3.svg"
-              alt="Page 3. Heating and transport"
               id="page-3"
-              loading="lazy"
               width="595"
               height="842"
+              loading="lazy"
             />
             <img
+              alt="Page 4. Ocean boundaries"
               src="page-4.svg"
-              alt="Page 4. Inventing two ocean boundaries"
               id="page-4"
-              loading="lazy"
               width="595"
               height="842"
+              loading="lazy"
             />
             <img
+              alt="Page 5. Four thermal histories"
               src="page-5.svg"
-              alt="Page 5. Comparison of four thermal histories"
               id="page-5"
-              loading="lazy"
               width="595"
               height="842"
+              loading="lazy"
             />
             <img
+              alt="Page 6. When does an ocean form?"
               src="page-6.svg"
-              alt="Page 6. A controlled experiment with different times of tidal onset"
               id="page-6"
-              loading="lazy"
               width="595"
               height="842"
+              loading="lazy"
             />
             <img
+              alt="Page 7. Monte Carlo design"
               src="page-7.svg"
-              alt="Page 7. Seafloor and ice maps, limits and reproducibility"
               id="page-7"
-              loading="lazy"
               width="595"
               height="842"
+              loading="lazy"
             />
             <img
+              alt="Page 8. When would an ocean freeze?"
               src="page-8.svg"
-              alt="Page 8. References"
               id="page-8"
-              loading="lazy"
               width="595"
               height="842"
+              loading="lazy"
+            />
+            <img
+              alt="Page 9. Ice growth &amp; rock melting"
+              src="page-9.svg"
+              id="page-9"
+              width="595"
+              height="842"
+              loading="lazy"
+            />
+            <img
+              alt="Page 10. Currents &amp; erosion"
+              src="page-10.svg"
+              id="page-10"
+              width="595"
+              height="842"
+              loading="lazy"
+            />
+            <img
+              alt="Page 11. Sediment over time"
+              src="page-11.svg"
+              id="page-11"
+              width="595"
+              height="842"
+              loading="lazy"
+            />
+            <img
+              alt="Page 12. Testing the ice map"
+              src="page-12.svg"
+              id="page-12"
+              width="595"
+              height="842"
+              loading="lazy"
+            />
+            <img
+              alt="Page 13. Reproducibility &amp; sources"
+              src="page-13.svg"
+              id="page-13"
+              width="595"
+              height="842"
+              loading="lazy"
+            />
+            <img
+              alt="Page 14. References, continued"
+              src="page-14.svg"
+              id="page-14"
+              width="595"
+              height="842"
+              loading="lazy"
             />
           </div>
           <article id="text" hidden>
             <h1>Inventing Europa</h1>
-            <p class="subtitle">Heat, water and the two faces of a hidden ocean</p>
+            <p class="subtitle">How tides shape a hidden ocean and its seafloor</p>
             <p class="status">Europa Atlas · Working draft for review · 20 December 2026</p>
             <!--MANUSCRIPT-->
           </article>
         </div>
       </section>
     </main>
+    <dialog id="draw" aria-label="Monte Carlo explorer">
+      <div class="drawbody">
+        <div class="drawhead">
+          <span class="mono">Monte Carlo · Draft 0.3</span
+          ><button id="close" aria-label="Close explorer">×</button>
+        </div>
+        <h2>One interior, three histories</h2>
+        <p id="intro">
+          Each draw tests the same interior with early tides, late tides and a loss of tidal heating after 4
+          billion years.
+        </p>
+        <p id="busy" role="status">Loading the ensemble…</p>
+        <section id="compare" hidden>
+          <div class="pick">
+            <select aria-label="Filter draws" id="subset"></select>
+            <div>
+              <button id="back" aria-label="Previous draw">←</button
+              ><label>Draw <input type="number" min="1" max="4096" id="drawID" /></label
+              ><button id="forward" aria-label="Next draw">→</button>
+            </div>
+          </div>
+          <p id="ingredients"></p>
+          <div class="pick graph">
+            <div class="traces"><span>Early</span><span>Late</span><span>Cutoff</span></div>
+            <select id="variable" aria-label="Chart variable">
+              <option value="ocean">Liquid depth · km</option>
+              <option value="ice">Ice thickness · km</option>
+              <option value="core">Core radius · km</option>
+              <option value="temperature">Rock · K</option>
+            </select>
+          </div>
+          <canvas
+            id="plot"
+            width="700"
+            height="230"
+            aria-label="Time series for the three histories"
+          ></canvas>
+          <p class="axis">Time since assembly · Gyr</p>
+          <div class="pick endpoint">
+            <span>Final state · 4.5 Gyr</span
+            ><label id="heatTest"><input id="strong" type="checkbox" /> Double heat loss after cutoff</label>
+          </div>
+          <div id="summary"></div>
+          <p id="cut"></p>
+          <p id="meltNote" hidden></p>
+          <div class="results" id="oceanRuns" hidden>
+            <div class="pick">
+              <h3>Mean sediment export</h3>
+              <select id="law" aria-label="Transport assumptions">
+                <option value="fixed">Fixed settings</option>
+                <option value="varied">Varied settings</option>
+              </select>
+            </div>
+            <p id="exports"></p>
+          </div>
+          <div id="actions"><a id="early"></a><a id="late"></a><a href="thermal.csv" download>Data ↓</a></div>
+          <p id="caption">
+            Exploratory simulations. Both endpoints must have liquid, 19–39 km of ice and an inertia factor of
+            0.3523–0.3571 to pass. A pass only indicates consistency with these checks.
+          </p>
+        </section>
+      </div>
+    </dialog>
+    <script type="module" src="draw.mjs"></script>
     <script src="view.js" defer></script>
   </body>
 </html>

@@ -85,18 +85,21 @@ export function forcing(c, dry, time) {
   const radio = c.radio * 3.5e-12 * dry * activity;
   const ramp = clamp((time - c.onset * 1000) / 200);
   const eccentricity = c.ecc * ramp * ramp * (3 - 2 * ramp);
-  return { radio, tides: tideFactor * eccentricity ** 2, eccentricity };
+  // Optional counterfactual for the paper. Cut dissipation at the specified
+  // time while keeping the imposed orbit and radiogenic sources unchanged.
+  const tides = time >= c.stopMyr ? 0 : tideFactor * eccentricity ** 2;
+  return { radio, tides, eccentricity };
 }
 
 // A constant-density, water-equivalent outer layer. Warming a frozen
 // shell uses an effective heat capacity. Further energy melts it from below.
-function hydrosphere(energy, mass) {
+function hydrosphere(energy, mass, lossFactor = 1) {
   const base = Ts + Math.min(warm, energy / mass) / capacity;
   const liquid = Math.max(0, (energy - mass * warm) / latent);
   const iceMass = mass - liquid;
   const B = radius(sphere(R) - mass / 1000);
   const A = radius(sphere(R) - iceMass / 1000);
-  const loss = (4 * pi * 651 * A * R * Math.log(base / Ts)) / Math.max(0.01, R - A);
+  const loss = (lossFactor * 4 * pi * 651 * A * R * Math.log(base / Ts)) / Math.max(0.01, R - A);
   return { base, liquid, B, A, loss };
 }
 function transport(T, water, c, core) {
@@ -115,10 +118,10 @@ function composition(config) {
     metal = (dry * config.metal) / 100;
   return { inventory, dry, bound, metal };
 }
-function phases(T, p, old) {
+function phases(T, p, old, solidus) {
   const released = Math.max(old.released, clamp((T - 620) / 280));
   const separated = Math.max(old.separated, clamp((T - 1400) / 300));
-  const melt = clamp((T - 1650) / 500);
+  const melt = clamp((T - solidus) / 500);
   const enthalpy =
     p.dry * 1000 * T +
     p.bound * 2.5e6 * released +
@@ -174,12 +177,20 @@ function sample(c, p, rock, water, time, imbalance) {
   };
 }
 
-export function evolve(input = {}, step = 1) {
+export function evolve(input = {}, step = 1, { stopMyr = Infinity, lossAfterStop = 1, solidus = 1650 } = {}) {
   const c = parseConfig(input),
     p = composition(c);
   if (!Number.isInteger(span / step) || step < 0.05 || step > 2)
     throw Error('Use a step from 0.05 to 2 Myr dividing 4500.');
-  let rock = phases(c.start, p, { released: 0, separated: 0 });
+  if (
+    stopMyr !== Infinity &&
+    (!Number.isFinite(stopMyr) || stopMyr < 0 || stopMyr > span || !Number.isInteger(stopMyr / step))
+  )
+    throw Error('Choose a stopping time on the integration grid.');
+  if (!Number.isFinite(lossAfterStop) || lossAfterStop <= 0 || !Number.isFinite(solidus) || solidus < 900)
+    throw Error('Invalid material assumptions.');
+  c.stopMyr = stopMyr;
+  let rock = phases(c.start, p, { released: 0, separated: 0 }, solidus);
   let E = capacity * (Math.min(c.start, Tm) - Ts) * (p.inventory - p.bound);
   let water = hydrosphere(E, p.inventory - p.bound);
   const initial = rock.enthalpy + E,
@@ -203,11 +214,12 @@ export function evolve(input = {}, step = 1) {
       high = target / (1000 * p.dry);
     for (let k = 0; k < 42; k++) {
       const mid = (low + high) / 2;
-      if (phases(mid, p, rock).enthalpy < target) low = mid;
+      if (phases(mid, p, rock, solidus).enthalpy < target) low = mid;
       else high = mid;
     }
-    rock = phases((low + high) / 2, p, rock);
+    rock = phases((low + high) / 2, p, rock, solidus);
     const { mass } = geometry(p, rock);
+    const lossFactor = time > stopMyr ? lossAfterStop : 1;
     const available = E + dt * (exchange + 0.92 * tides);
     // Backward Euler for the cooling term. At zero energy loss is zero,
     // at full melt it diverges. Solve for the new stored enthalpy.
@@ -215,11 +227,11 @@ export function evolve(input = {}, step = 1) {
     high = Math.min(available, mass * (warm + latent));
     for (let k = 0; k < 42; k++) {
       const mid = (low + high) / 2;
-      if (mid + dt * hydrosphere(mid, mass).loss < available) low = mid;
+      if (mid + dt * hydrosphere(mid, mass, lossFactor).loss < available) low = mid;
       else high = mid;
     }
     E = (low + high) / 2;
-    water = hydrosphere(E, mass);
+    water = hydrosphere(E, mass, lossFactor);
     inputJ += dt * (radio + tides);
     outputJ += dt * water.loss;
     const error = (rock.enthalpy + E - initial - inputJ + outputJ) / (initial + inputJ);
