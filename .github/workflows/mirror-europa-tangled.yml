@@ -1,0 +1,50 @@
+name: Mirror audited Europa draft to Tangled
+
+# Only release this exact reviewed snapshot. Routine Atlas changes never publish.
+on:
+  push:
+    branches: ['claude/europa']
+    paths:
+      - '.github/workflows/mirror-europa-tangled.yml'
+      - 'eu/mirror/publish.mjs'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirror-inventing-europa
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PACKAGE_SHA256: '7db5e77418c6d07fe046f431cb2d6f73d6184695ae94dd58158109fdb5ae03c7'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            eu/mirror
+            eu/public/paper
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify the reviewed archive in isolation
+        run: |
+          set -euo pipefail
+          echo "$PACKAGE_SHA256  eu/public/paper/europa.zip" | sha256sum -c
+          unzip -q eu/public/paper/europa.zip -d "$RUNNER_TEMP/study"
+          cmp eu/public/paper/rxiv.pdf "$RUNNER_TEMP/study/Inventing-Europa.pdf"
+          cd "$RUNNER_TEMP/study"
+          sha256sum --quiet -c SHA256SUMS
+          node eu/papers/evolution/verify.mjs
+          node eu/evolution.test.mjs
+          node eu/ocean.test.mjs
+          node eu/papers/evolution/build.mjs --check
+          sha256sum --quiet -c SHA256SUMS
+      - name: Publish only the study package
+        env:
+          MIRROR_PASSWORD: ${{ secrets.BLUESKY_MORPHYX_APP_PASSWORD }}
+        run: node eu/mirror/publish.mjs "$RUNNER_TEMP/study"

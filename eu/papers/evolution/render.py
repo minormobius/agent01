@@ -5,6 +5,7 @@ publishing workflow is involved. The ZIP also carries the compiled input
 for recompiling the PDF with Typst alone.
 """
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -54,7 +55,11 @@ CONFIG = dict(repo='did:web:draft.invalid', handle='draft.invalid', pds='https:/
 
 
 def make_archive(work):
-    files = {'README.md': HERE / 'bundle.md', 'eu/evolution.test.mjs': EU / 'evolution.test.mjs'}
+    # Standalone distributions put the package documentation at the root.
+    docs = HERE if (HERE / 'AUDIT.md').is_file() else EU.parent
+    files = {'README.md': HERE / 'bundle.md', 'eu/evolution.test.mjs': EU / 'evolution.test.mjs',
+             'Inventing-Europa.pdf': OUT / 'rxiv.pdf', 'AUDIT.md': docs / 'AUDIT.md',
+             'requirements.txt': docs / 'requirements.txt', 'eu/papers/evolution/verify.mjs': HERE / 'verify.mjs'}
     for name in FILES + ['bundle.md']:
         files['eu/papers/evolution/' + name] = HERE / name
     for name in ('interior/model.mjs', 'evolution/history.mjs', 'evolution/terrain.mjs',
@@ -67,9 +72,15 @@ def make_archive(work):
     for image in (work / 'img').iterdir():
         files['typst/img/' + image.name] = image
     with ZipFile(OUT / 'europa.zip', 'w') as z:
-        for key, file in sorted(files.items()):
-            z.writestr(ZipInfo(key, (2026, 12, 20, 0, 0, 0)), file.read_bytes(),
+        sums = []
+        def add(key, data):
+            z.writestr(ZipInfo(key, (2026, 12, 20, 0, 0, 0)), data,
                        compress_type=ZIP_DEFLATED, compresslevel=9)
+        for key, file in sorted(files.items()):
+            data = file.read_bytes()
+            add(key, data)
+            sums.append(f'{hashlib.sha256(data).hexdigest()}  {key}\n')
+        add('SHA256SUMS', ''.join(sums).encode())
 
 
 def publish_assets(folder, work, typst, page):
@@ -103,17 +114,22 @@ def publish_assets(folder, work, typst, page):
                      lambda m: '<img loading="lazy" src="' + next(images) + '"', article)
     assert not any(s in article for s in ['draft.invalid', '<script', 'math-error', '<merror', ':::'])
     assert article.count('class="ref"') == len(json.loads((HERE / 'references.json').read_text()))
-    (OUT / 'index.html').write_text((HERE / 'reader.html').read_text().replace('<!--MANUSCRIPT-->', article))
+    reader = (HERE / 'reader.html').read_text().replace('<!--MANUSCRIPT-->', article)
+    # Only advertise an available mirror. The website link is outside the frozen archive.
+    link = HERE / 'mirror.html'
+    if link.is_file():
+        reader = reader.replace('<!--MIRROR-->', link.read_text().strip())
+    (OUT / 'index.html').write_text(reader)
     make_archive(work)
 
 
-def render(tmp, typst):
+def render(tmp, typst, repo):
     def run(*args):
         subprocess.run(args, check=True, cwd=tmp, env=dict(os.environ, EU_DRAFT=str(HERE)))
 
     with (tmp / 'reader.tar').open('wb') as target:
         subprocess.run(['git', 'archive', REV, 'rxiv/tools', 'rxiv/js', 'rxiv/lexicons', 'rxiv/spec',
-                        'rxiv/vendor/temml', 'rxiv/package.json'], cwd=EU.parent, stdout=target, check=True)
+                        'rxiv/vendor/temml', 'rxiv/package.json'], cwd=repo, stdout=target, check=True)
     run('tar', '-xf', 'reader.tar')
     site = tmp / 'rxiv'
     with (site / 'tools/adapters.mjs').open('a') as adapters:
@@ -128,6 +144,17 @@ def render(tmp, typst):
                       '<p class="print-only">eu.mino.mobi/paper/ · rxiv typesetting preview · No publication record</p>',
                       html.read_text())
     assert n == 1
+    # rxiv's integer record version is unrelated to the working draft number.
+    label = '<span class="status s-draft">draft</span> · version 1 ·'
+    assert page.count(label) == 1
+    page = page.replace(label, 'draft 0.3 ·')
+    # Disambiguate the two Nimmo et al. papers in print as well as on screen.
+    for key, year in [('origin', '2026a'), ('dynamics', '2026b')]:
+        page, cites = re.subn(f'(<a href="#ref-{key}" class="cite">)2026</a>',
+                              rf'\g<1>{year}</a>', page)
+        page, refs = re.subn(f'(<li id="ref-{key}" class="ref">[^<]*?)2026[.]',
+                             rf'\g<1>{year}.', page)
+        assert cites and refs == 1
     html.write_text(page)
     run('node', 'rxiv/tools/typeset.mjs', '--typst', typst, '--report')
     publish_assets(folder, site / '.typst-build' / VERSION, typst, page)
@@ -136,8 +163,10 @@ def render(tmp, typst):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--typst', default='typst')
-    binary = str(Path(shutil.which(parser.parse_args().typst) or 'typst').resolve())
+    parser.add_argument('--rxiv-repo', type=Path, default=EU.parent)
+    args = parser.parse_args()
+    binary = str(Path(shutil.which(args.typst) or 'typst').resolve())
     if not subprocess.check_output([binary, '--version']).startswith(b'typst 0.15.1 '):
         raise ValueError('Use the same Typst 0.15.1 release as rxiv.')
     with tempfile.TemporaryDirectory(dir=HERE) as root:
-        render(Path(root), binary)
+        render(Path(root), binary, args.rxiv_repo.resolve())

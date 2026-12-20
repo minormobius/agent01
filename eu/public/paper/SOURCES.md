@@ -42,7 +42,7 @@ The keys match citations in paper.md and the 24 records in references.json. The 
 - **Materials.** The effective heat capacities, enthalpy costs, uniform densities, thresholds for water release and metal separation, reversible melt window, reference temperatures, conductivities and viscosity law are prescribed. Transport uses representative constants. Treat these as sensitivity parameters. In particular, the nominal 268 K melt temperature stands in for unresolved chemistry and pressure.
 - **Motion.** The conductive reference length, Nusselt closure, properties of water in pores and idealized 500 m porous bed require sensitivity analysis. Fluid circulation cannot transport energy back into this calculation. The current seafloor could be impermeable.
 - **Maps.** The amplitudes, correlation, spherical noise, ridges, angular tide weighting, memory integrals, clipping and seeds are invented. The cell coordinates are reproducible but cannot be used as measured geology. The companion cutaway alone uses [PIA00502](https://images.nasa.gov/details/PIA00502) from NASA/JPL/DLR as an exterior texture.
-- **Selection.** The two histories featured in the abstract were chosen after exploratory runs. The CSV files retain all 72 sweep members, including failures. There is no posterior or confidence level on the 1.307 Gyr difference.
+- **Selection.** The two histories in the controlled comparison (8.1 wt% water, 20% initially bound) were chosen after exploratory runs. The CSV files retain all 72 sweep members, including failures. There is no posterior or confidence level on the 1.307 Gyr difference.
 
 ## Ocean circulation and sediment in draft 0.3
 
