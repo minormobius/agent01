@@ -1,6 +1,6 @@
 {
- "run": "four-3",
- "why": "Four dimensions, third queue. Round four-2 finished 8 full layers in R^4 on four chains (gap 0.35 on three, 0.25 on one; verify4 passes) and began layer 9. This resumes those four, two to a runner so each has two cores, and the three chains still in layers 7 and 8. The unzip4 jobs and the free-gap chains are dropped: they did not move in two rounds.",
+ "run": "four-4",
+ "why": "Four dimensions, fourth queue. Round four-3 took layer 9 from 2-3% to 15-24% grown on four chains, with the gap opening from 0.05-0.07 to 0.17-0.25 (cap 0.35 on three, 0.25 on one), still moving at the deadline; the fast chain budded layer 9; the chains held at 0.5 and 0.6 are 65% and 41% through layer 8. Same commands and --out names, so every chain resumes.",
  "minutes": 330,
  "groups": [
   {
