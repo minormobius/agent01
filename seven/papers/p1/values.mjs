@@ -58,7 +58,7 @@ const M = {
   circErr8: ["7.2·10⁻⁴", "python3 circle.py plain --eta 0.15 --even --base sheets/base_d4.npz --K 128 (the level log)"], circErr128: ["1.4·10⁻⁹", "same"],
 };
 /* closest approach of the page's sheet, layer by layer (circle.py --load sheets/circle_d4_128.npz --layers n --pairs, start angle 0.3) */
-export const SERIES = { page: [[3, 1.558e-3], [4, 5.706e-4], [5, 2.615e-5], [6, 1.398e-5], [7, 4.857e-6], [8, 1.979e-6]],
+export const SERIES = { page: [[3, 1.558e-3], [4, 5.706e-4], [5, 2.615e-5], [6, 1.398e-5], [7, 4.857e-6], [8, 1.979e-6], [9, 1.011e-6]],
   r3: [[2, 0.82], [3, 0.82], [4, 0.79], [5, 0.59], [6, 0.312], [7, 0.083]],
   r4: [[4, 0.35], [5, 0.35], [6, 0.350], [7, 0.350], [8, 0.348]] };
 

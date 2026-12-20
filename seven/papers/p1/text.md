@@ -249,7 +249,7 @@ By Proposition 2 no sheet in any dimension keeps a fixed clearance, so some of t
 
 [[fig:1]]
 
-The closest approach of that sheet, layer by layer: {{seriesPage}} layers (figure 2). The fall is the one Proposition 2 forces, and faster: the staircase stacks all its copies along one axis, over a base with only polynomially many places, where the count would let them spread in four dimensions.
+The closest approach of that sheet, layer by layer, and of the same solution carried one layer further: {{seriesPage}} layers (figure 2), with no two triangles meeting at any of them. The fall is the one Proposition 2 forces, and faster: the staircase stacks all its copies along one axis, over a base with only polynomially many places, where the count would let them spread in four dimensions.
 
 [[fig:2]]
 
