@@ -20,6 +20,7 @@ Read *The shell ledger* on the title screen, then leave the nest. You start with
 | Leave alone | Space at vent | Leave |
 | Pause or resume | P or Escape | Pause or Resume |
 | Sound | M | Speaker |
+| Neighbours | C to answer the nearest call or open Homes | Neighbours, Town or the name above a swimmer |
 | Night farm | T | Night farm or Farm |
 | Fish | A / D or arrows | Drag the net or tap a lane |
 | Lend light to the bed | Hold Space while growing | Hold to shine |
@@ -29,9 +30,24 @@ Read *The shell ledger* on the title screen, then leave the nest. You start with
 
 The settlement keeps accounts in *lights*. A light measures enough oil to run a lamp through a heartbeat. Light can become shelter, speed, passage, or a message. A family whose lamp goes dark risks losing its place behind the windbreak. Pip has priced a crossing in meals for her brood.
 
-A clerk will advance up to 28 lights against your shell. At sea the lender loses a future building, so the advance plus eight is due at departure. Your sister guarantees the difference if you leave short. Signalling back to the town costs another 36 lights, less six per recovered lamp. These are the prototype's implemented trades. The lamp rent and mining customs in the ledger are story material.
+A clerk will advance up to 28 lights against your shell. At sea the lender loses a future building, so the advance plus eight is due at departure. Your sister guarantees the difference if you leave short. Signalling back to the town costs another 36 lights, less six per recovered lamp. The lamp rent and mining customs in the ledger are story material.
 
 The flight path weaves through 22 connected sections. The simulated whale has a dive, tail beat, eddies, and a traveling contraction with a 14-second period. Each part of the passage experiences a small pull before the shove. The town admits about 3.5 percent of the exposed flow. Teach a new swimmer to notice the floating crumbs before watching the pressure gauge.
+
+## House calls
+
+Open [Neighbours](https://ances.mino.mobi/#town) and tap a window. Try asking your sister Miri about Sedge, then ask her about work. Home visits pause the swim. You can call from the cuts, but you need to come back to town to hand things over. **Favours** shows who needs what. Your first visit starts a swim if you have none.
+
+This is a single-player neighbourhood. Each neighbour has written replies to short questions about their family, home, the others, work, food, the sea and the dead. Use **Flash a message** to answer a knock in three beats. You can hear the pattern, watch the light or read it. Your neighbours remember their knocks and your promises. Typed questions stay out of both the local and public saves.
+
+- **Miri** needs a bent needle back from Sedge. There are eight lights in the nursery net fund.
+- **Sedge** pays ten for his violet comb. Swim out through the first arch to touch it, then swim backwards or turn around and head home.
+- **Pip** has forty-one eggs. Give her a whole ripe bed of algae to bring the family fare down from 24 to 12. She refunds the difference if you already hired her.
+- **Orr** has forgotten the answer to a lost child’s call. Learn it from Pip and flash it to him for six lights.
+
+Your share of Grandmother’s jaw has space for amber chimes, algae curtains and a double hammock. Sedge fits them for 6, 10 and 14 lights. Wages that won't fit in your pouch go in a jar in **Your room**.
+
+Each favour lights an ancestral shell in the [Temple of the Cornerstones](https://ances.mino.mobi/#temple) above the first arch. Choose a founder to hear the family call and learn which part of the town still rests on their body. Light all four and call everyone to supper. Your neighbours pack eight extra lights for every new swim after the meal.
 
 ## The wall mines
 
@@ -51,11 +67,11 @@ The waste stream supplies new organic matter. The fictional algae use both food 
 
 ## Carry a swim across devices
 
-[Saved swims](https://ances.mino.mobi/#saves) uses a single local slot per browser. It checkpoints at five-second intervals, on pause, when you open the map, on important trades and recoveries, and at the end. A reload returns to a paused swim. A new swim resets the expedition and retains the family farm and which endings you have seen.
+[Saved swims](https://ances.mino.mobi/#saves) uses a single local slot per browser. It checkpoints at five-second intervals, on pause, when you open the map, on important trades and recoveries, and at the end. A reload returns to a paused swim. A new swim resets the expedition and retains the family farm, neighbours, favours, furnishings, jar, family fare, supper and which endings you have seen.
 
 Choose **Publish device save** to put a **public** record on your account. On the other device, sign in and choose **Load from account**. Each direction needs an explicit choice. Normal swimming never publishes anything. Starting over locally leaves the remote copy alone.
 
-The browser bundles the [shared OAuth client](../packages/oauth-client/auth.js) and [Hoop save bridge](../hoop/story/atproto.js). Its record is `at://<did>/com.minomobi.hoop.story.save/ancestown-v1`. It uses the existing [lexicon](../hoop/lexicons/story.save.json) and an independent world key. The adapter passes the last read CID as `swapRecord` to reject stale writes. On conflict, refresh, compare the two copies, and choose one. The snapshot includes the simulation clock and motion, light, debts, guide, eaten food, explored stations, miners, current goal, farm and ending history. Records made before the farm was added load with an empty field. The save contains no credentials.
+The browser bundles the [shared OAuth client](../packages/oauth-client/auth.js) and [Hoop save bridge](../hoop/story/atproto.js). Its record is `at://<did>/com.minomobi.hoop.story.save/ancestown-v1`. It uses the existing [lexicon](../hoop/lexicons/story.save.json) and an independent world key. The adapter passes the last read CID as `swapRecord` to reject stale writes. On conflict, refresh, compare the two copies, and choose one. The snapshot includes the simulation clock and motion, light, debts, guide, eaten food, explored stations, miners, current goal, household milestones, farm and ending history. Older records start with an empty household or field if either is missing. The save contains no credentials.
 
 ## Build and test
 
@@ -66,6 +82,7 @@ Run `npm ci`, `npm test` and `npm run build` with Node.js. This rebuilds the off
 - `web/flesh.js` turns the water field into a continuous surface with surface nets. It synthesizes the capillary, color and bump texture and lights the folds in GLSL. Vessels dilate on a 2.7-second double heartbeat. A 14-second pressure wave moves the wall inward along smoothed normals. Collision uses an approximation of the squeeze on the rest surface.
 - `web/world.js` builds shells, antennae, torsos, luminous organs, and the lashings. Some large shells and baffles obstruct movement. The four mine lamps have proximity triggers.
 - `web/navigation.js` supplies the pathfinder's route graph. `web/main.js` handles movement, light, bargains and endings. `web/sea.js`, `web/ledger.js`, and `web/audio.js` supply the ending, reading room and sound.
+- [neighbours.js](web/neighbours.js) handles dialogue, exchanges and household state. [town.js](web/town.js) runs visits and the temple. [lamps.js](web/lamps.js) draws the portraits, homes and ritual in SVG.
 - This is a hand-authored maze. The whale's movements and the krill economy are fictional.
 
 ## Rattle

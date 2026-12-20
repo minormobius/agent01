@@ -1,3 +1,4 @@
+import {decodeHouse} from './neighbours.js';
 import {decodeField} from './crop.js';
 // Same lexicon and codec as Hoop, with an independent, non-seed record key.
 import {loadOwnSave, putSave, SAVE_NSID} from '../../hoop/story/atproto.js';
@@ -22,6 +23,7 @@ export function decode(v,clearance){
   throw Error('Unrecognized swim');
  const {version,saved,pos,vel,sim,yaw,pitch,light,debt,cooldown,paid,follow,eaten,lamps,visited,target,ending,record,flags}=v;
  return {version,saved,pos,vel,sim,yaw,pitch,light,debt,cooldown,paid,follow,eaten,lamps,visited,target,ending,record,flags,
+  ...(v.house===undefined?{}:{house:decodeHouse(v.house)}),
   ...(v.farm===undefined?{}:{farm:decodeField(v.farm)})};
 }
 

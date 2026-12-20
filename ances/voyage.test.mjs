@@ -130,3 +130,94 @@ test('Nets follow Rattle drift, intercept once, and cannot collect while snagged
  for(let i=0;i<90;i++)assert.equal(step(),'');
  net.items.push(item(false));assert.equal(step(),'alga');
 });
+
+import {household,kin,ask,greeting,respond,exchange,pickComb,lights,count,startingLight,fee} from './web/neighbours.js';
+function family(bank=72){
+ const house=household(),ctx={bank,farm:field(),home:true,paid:false};
+ function doIt(action){
+  const result=exchange(house,action,ctx);
+  if(result)ctx.bank=result.bank;
+  return result?.line;
+ }
+ return {house,ctx,doIt};
+}
+test('Neighbours remember a knock, a promise, and a favour. Questions stay out of saves',()=>{
+ const {house,ctx,doIt}=family();
+ assert.equal(new Set(kin.map(k=>k.sign)).size,4);
+ for(const [i,k] of kin.entries()){
+  assert.equal(ask(house,i,'Can I help?',ctx),k.request);
+  assert.match(ask(house,i,'Who are the Cornerstones?',ctx),new RegExp(k.ancestor));
+  assert.match(ask(house,i,'How do I signal?',ctx),new RegExp(k.meaning));
+  assert.equal(house.answered&(1<<i),0);
+  respond(house,i,k.sign);
+  assert.match(greeting(house,i,true,ctx),/familiar flash/);
+ }
+ assert.equal(house.answered,15);
+ const before=ask(house,0,'Tell me about Sedge',ctx);
+ doIt('sea');assert.equal(doIt('stay'),undefined);
+ assert.match(greeting(house,0,true,ctx),/star/);
+ assert.equal(doIt('mend'),undefined);
+ assert(doIt('needle'));
+ ctx.home=false;assert.equal(doIt('fetch'),undefined);
+ ctx.home=true;assert(doIt('fetch'));assert(doIt('mend'));
+ assert.equal(doIt('mend'),undefined);
+ assert.equal(ctx.bank,80);
+ assert.deepEqual(lights(house),[true,false,false,false]);
+ assert.notEqual(before,ask(house,0,'Tell me about Sedge',ctx));
+ ask(house,1,'a private question',ctx);
+ assert(!JSON.stringify(house).includes('private'));
+});
+test('A visitor must actually collect the comb, learn the lost call and feed the eggs to gather the town',()=>{
+ const {ctx,house,doIt}=family();
+ assert.equal(startingLight(house),72);
+ assert(!pickComb(house));assert(doIt('comb'));assert(!doIt('return'));
+ assert(pickComb(house));assert(!pickComb(house));
+ ctx.home=false;assert(!doIt('return'));
+ ctx.home=true;assert(doIt('return'));assert(!doIt('return'));
+ assert(doIt('needle'));assert(doIt('fetch'));assert(doIt('mend'));
+ assert(!doIt('learn'));assert(doIt('call'));
+ assert.notEqual(respond(house,3,kin[2].sign),'relay');
+ assert(doIt('learn'));assert.notEqual(respond(house,3,'...'),'relay');
+ assert.equal(house.call,2);assert(doIt(respond(house,3,kin[2].sign)));assert(!doIt('relay'));
+ assert.equal(ctx.bank,96);assert.equal(count(house),3);
+ assert(!doIt('supper'));assert(doIt('meal'));assert(!doIt('serve'));
+ assert.equal(fee(house),24);plant(ctx.farm);assert(!doIt('serve'));
+ tend(ctx.farm,tide,21);plant(ctx.farm);
+ ctx.home=false;assert(!doIt('serve'));assert.equal(ctx.farm.growth,1);
+ ctx.home=true;assert(doIt('serve'));assert(!doIt('serve'));assert.equal(fee(house),12);
+ assert.equal(ctx.farm.growth,0);assert.equal(ctx.farm.seed,0);
+ assert.equal(ctx.farm.broods,0);assert.equal(ctx.farm.oil,0);assert.equal(ctx.bank,96);
+ assert.equal(count(house),4);
+ ctx.home=false;assert(!doIt('supper'));
+ ctx.home=true;assert(doIt('supper'));assert(!doIt('supper'));assert.equal(startingLight(house),80);
+});
+test('Wages and an earlier fare refund fill the family jar. A fitting costs light once',()=>{
+ const {ctx,house,doIt}=family(98.5);
+ ctx.paid=true;plant(ctx.farm);tend(ctx.farm,tide,21);
+ for(const action of ['meal','serve','needle','fetch','mend','call','learn','relay','comb'])assert(doIt(action));
+ assert(pickComb(house));assert(doIt('return'));
+ assert.equal(ctx.bank,99.5);assert.equal(house.jar,35);assert(!doIt('jar'));
+ assert(!doIt('buy3'));ctx.home=false;assert(!doIt('buy0'));ctx.home=true;
+ for(const action of ['buy0','buy1','buy2']){
+  assert(doIt(action));assert(!doIt(action));
+ }
+ assert.equal(house.goods,7);assert.equal(ctx.bank,69.5);
+ assert(doIt('jar'));assert.equal(house.jar,5);assert.equal(ctx.bank,99.5);
+ assert(!family(5).doIt('buy0'));
+});
+test('Old swims load without a household. The Hoop round trip preserves just the household fields',async()=>{
+ const house={...household(),met:15,answered:4,goods:3,needle:3,meal:2,call:3,comb:3,supper:true,jar:12,promise:2};
+ const saved={...sample,house,farm:field()};
+ assert.deepEqual(decode(sample,clearance),sample);
+ assert.deepEqual(decode({...saved,house:{...house,chat:'secret'}},clearance),saved);
+ for(const bad of [{supper:1},{comb:2},{needle:4},{answered:-1},{met:16},{call:1.2},{goods:8},{promise:3},{jar:37},{jar:NaN}]){
+  assert.throws(()=>decode({...saved,house:{...house,...bad}},clearance));
+ }
+ let value;
+ const auth={async request(_,opts){
+  if(opts)value=JSON.parse(opts.body).record;
+  return Response.json({cid:'abc',value});
+ }};
+ await publishSwim(auth,'did:plc:example',null,saved);
+ assert.deepEqual((await readSwim(auth,'did:plc:example',clearance)).swim,saved);
+});

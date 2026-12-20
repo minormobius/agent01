@@ -3,9 +3,11 @@ import terrain from './tide.wasm';
 import heart from './heart.wasm';
 import {motion} from './motion.cjs';
 import {buildBody} from './flesh.js';
-import {V,krill,town,bridgeFarm,feelers,lantern,swimClock,gift,R} from './world.js';
+import {V,krill,town,parish,bridgeFarm,feelers,lantern,swimClock,gift,R} from './world.js';
 const $=id=>document.getElementById(id);
 import {ledger} from './ledger.js';
+import {neighbourhood} from './town.js';
+import {kin,lights,startingLight,fee,pickComb} from './neighbours.js';
 import {nightFarm} from './farm.js';
 import farmPage from './farm.html';
 document.body.insertAdjacentHTML('beforeend',farmPage);
@@ -25,6 +27,7 @@ const sea=ocean(scene);
 const farmView=bridgeFarm(scene);
 const arms=feelers(cam);
 const boat=krill(scene,V(-.83,-.18,4.85),1);
+const district=parish(scene,boat,kin);
 const pos=V(0,.05,7.85),vel=V();
 cam.position.copy(pos);playerLight.position.copy(pos);guideLight.position.copy(boat.position);
 const food=[[-1,-.7,-8],[-3,-.55,-16.3],[4,1,-17],[-7,.5,-25],[7,1.7,-24],[-11,-3,-28],[10,-.1,-32],[-1,2,-34],[3,.4,-37],[7,3,-44],[-4,-1,-47],[.35,.5,-54]].map(x=>gift(scene,V(...x)));
@@ -64,10 +67,10 @@ function checkpoint(){
  saves.write({version:1,saved:Date.now(),pos:pos.toArray(),vel:vel.toArray(),sim,yaw,pitch,light:bank,debt,
   cooldown:Math.max(0,kickReady-sim),paid,follow,eaten:food.flatMap((m,i)=>m.visible?[]:[i]),
   lamps:[...found],visited:[...visited],target,flags:[...flag],record,
-  farm:{...farm.data},ending:mode==='end'?(keeper?'keeper':answer?'signal':'alone'):null});
+  farm:{...farm.data},house:{...village.data},ending:mode==='end'?(keeper?'keeper':answer?'signal':'alone'):null});
 }
 function restore(v){
- reset();farm.restore(v.farm);
+ reset();farm.restore(v.farm);village.restore(v.house);
  pos.fromArray(v.pos);vel.fromArray(v.vel);sim=lastSave=v.sim;yaw=v.yaw;pitch=v.pitch;
  bank=v.light;debt=v.debt;kickReady=sim+v.cooldown;paid=v.paid;follow=v.follow&&paid;record=v.record;
  flag=new Set(v.flags);found=new Set(v.lamps);visited=new Set(v.visited);target=found.has(v.target)?-1:v.target;
@@ -91,7 +94,7 @@ function savedPanel(){
 function reset(){
  keeper=false;readingUntil=0;found.clear();visited=new Set([0]);target=-1;lastSave=0;current.set(0,0,0);
  for(let m of beacons)m.visible=true;
- debt=0;pos.set(0,.05,7.85);heading.set(0,0,-1);vel.set(0,0,0);sim=0;yaw=0;pitch=0;bank=72;harvest=0;paid=false;until=-1;hit=0;flare=0;kickReady=0;lastArea='';flag.clear();follow=false;
+ debt=0;pos.set(0,.05,7.85);heading.set(0,0,-1);vel.set(0,0,0);sim=0;yaw=0;pitch=0;bank=startingLight(village.data);harvest=0;paid=false;until=-1;hit=0;flare=0;kickReady=0;lastArea='';flag.clear();follow=false;
  food.forEach(m=>m.visible=true);boat.position.set(-.83,-.18,4.85);
 }
 function tip(s,n=4){story=s;until=sim+n;$('words').textContent=s}
@@ -125,8 +128,13 @@ function borrow(){
 function stay(restoring=false){
  keeper=true;record|=4;answer=false;endTime=0;
  panel('end','Three broods fed · Keeper of the lamps','The long day',
-  'They give me a hook and my grandmother’s name. I go up among the lamps to take my first watch. From down in the field, a little one asks if I am alive. '+(debt?'The clerk has marked a rafter for my shell. My sister is free.':'I flash twice for yes.'),'Swim again');
+  'They give me a hook and my grandmother’s name. I go up among the lamps to take my first watch. From down in the field, a little one asks if I am alive. '+(debt?'The clerk has marked a rafter for my shell. My sister is free.':'I flash twice for yes.')+(village.data.promise===2?' Miri hangs our second bowl beside the first. I kept my word.':''),'Swim again');
  if(!restoring)checkpoint();
+}
+function promiseKept(signal){
+ if(village.data.promise===1)return signal?' Miri has kept the window clear.':' I promised Miri a star.';
+ if(village.data.promise===2)return ' I told Miri I would stay. Tonight she will have to take down the extra hook.';
+ return '';
 }
 function end(signal){
  if(signal&&bank<price())return;
@@ -138,14 +146,15 @@ function end(signal){
  if(signal)bank-=cost;
  panel('end',Math.round(sim)+' seconds   /   '+harvest+' droplets   /   '+Math.floor(bank)+' light left',signal?'The first star':'The open sea',(signal?
  (found.size===4?'Ada, Molt, Rill and Veer. I light them in the order their mothers taught me. Four mothers answer from the dark.':'I spend '+cost+' lights on a single long flash down the cut. A pinprick answers. Then another. The old ones will have to invent a word for the sky.'):
- 'The water goes on in every direction. For the first time in my life, I cannot feel a heartbeat. I keep my lamp covered until I can no longer see the whale.')+due,'Swim again');checkpoint()
+ 'The water goes on in every direction. For the first time in my life, I cannot feel a heartbeat. I keep my lamp covered until I can no longer see the whale.')+due+promiseKept(signal),'Swim again');checkpoint()
 }
 function hire(){
- if(mode!=='play')return;
+ if(mode!=='play'&&mode!=='pause')return;
  if(pos.z< -56.8){end(true);return}
  if(pos.z< -4||paid)return;
- if(bank<24){tip('Pip needs 24 light. Take a gold droplet and come back.');return}
- bank-=24;paid=true;ring(2);checkpoint();tip('“Keep me between your feelers. When the flesh draws in, brace.”',4);
+ const fare=fee(village.data);
+ if(bank<fare){tip('Pip needs '+fare+' light. Take a gold droplet and come back.');return}
+ bank-=fare;paid=true;ring(2);checkpoint();tip('“Keep me between your feelers. When the flesh draws in, brace.”',4);
 }
 function kick(){
  if(mode!=='play'||sim<kickReady)return;
@@ -158,7 +167,8 @@ function toggleAudio(){
 }
 $('pledge').onclick=borrow;$('audio').onclick=toggleAudio;$('start').onclick=begin;$('pause').onclick=pause;$('prompt').onclick=hire;
 addEventListener('keydown',e=>{
- if($('book').open||$('atlas').open||$('farm').open)return;
+ if($('book').open||$('atlas').open||$('farm').open||$('borough').open)return;
+ if(e.code==='KeyC'&&!e.repeat){village.open(mode==='play'?nearby:null);return}
  if(e.code==='KeyT'&&!e.repeat){$('farmBtn').click();return}
  if(e.code==='KeyG'&&!e.repeat){$('mapBtn').click();return}
  if(e.code==='KeyM'&&!e.repeat)toggleAudio();
@@ -172,9 +182,9 @@ addEventListener('keydown',e=>{
  if(e.code.startsWith('Arrow'))follow=false;
 });
 addEventListener('keyup',e=>keys.delete(e.code));
-addEventListener('blur',()=>{if(mode==='play'&&!$('atlas').open&&!$('farm').open)pause()});
+addEventListener('blur',()=>{if(mode==='play'&&!$('atlas').open&&!$('farm').open&&!$('borough').open)pause()});
 addEventListener('pagehide',()=>{if((mode==='play'&&!$('atlas').open)||(mode==='pause'&&$('farm').open))checkpoint()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play'&&!$('atlas').open&&!$('farm').open)pause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play'&&!$('atlas').open&&!$('farm').open&&!$('borough').open)pause()});
 const canvas=$('window');
 canvas.onpointerdown=e=>{if(mode==='play'){canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,id:e.pointerId};follow=false}};
 canvas.onpointermove=e=>{
@@ -241,6 +251,9 @@ function step(dt){
  }
  back.copy(pos);pos.addScaledVector(vel,dt);walls();
  bank=tide.light(bank,0,0,dt);hit*=exp(-dt*4);flare*=exp(-dt*3.);
+ if(pos.distanceToSquared(district.comb.position)<2.25&&pickComb(village.data)){
+  readingUntil=sim+5;tip('Sedge’s comb. A green thread still caught in it. Turn back to town.',5);ring(2);checkpoint();
+ }
  for(let m of food){
   if(m.visible&&pos.distanceTo(m.position)<1.47&&bank<99.9){
     m.visible=false;let old=bank;bank=tide.light(bank,27,0,0);harvest++;ring(0);
@@ -271,6 +284,28 @@ function step(dt){
    pos.x*=1.-dt*2;pos.y+=(1.-pos.y)*dt*2;
  }
 }
+let nearby=null;
+function findCaller(){
+ const label=$('hail');label.hidden=true;nearby=null;
+ if(pos.z< -4)return;
+ let best=Infinity;
+ function mark(point,key,caption,color){
+  const q=point.clone().project(cam);
+  if(q.z<0||q.z>=1||Math.abs(q.x)>.92||q.y<-.4||q.y>.68)return;
+  const score=q.x*q.x+q.y*q.y+.0015*pos.distanceToSquared(point);
+  if(score>=best)return;
+  best=score;nearby=key;
+  label.style.left=clamp((1+q.x)*innerWidth*.5,66,innerWidth-66)+'px';
+  label.style.top=clamp((1-q.y)*innerHeight*.5-15,innerHeight<510?134:164,innerHeight*.57)+'px';
+  label.textContent=caption;label.style.color=color;label.hidden=false;
+ }
+ district.residents.forEach(({m},i)=>{
+  if(i===2&&paid)return;
+  mark(m.position,i,'Talk · '+kin[i].name,kin[i].color);
+ });
+ mark(district.chapel.position.clone().add(V(0,.36,.28)),'temple','Temple','#ffda94');
+}
+$('hail').onclick=()=>village.open(nearby);
 function text(){
  const p=place(pos),risk=tide.pressure(sim,pos.z),phase=tide.phase(sim,pos.z),safe=pos.z> -4;
  if(p!==lastArea){
@@ -291,12 +326,15 @@ function text(){
  const vent=pos.z< -56.8;
  $('farmHud').textContent=farm.data.growth===1?'Harvest':farm.data.growth<0?'Farm':'Farm '+Math.floor(100*farm.data.growth)+'%';
  $('task').textContent=vent?'Signal home or swim out alone.':target>=0?'Find '+lamps[target].name+(paid&&guideDist?' · '+Math.ceil(guideDist)+' lengths':' · '+lamps[target].cut):safe?'Find the vent · '+found.size+'/4 lamps':paid?'Pip · '+Math.ceil(guideDist)+' lengths to sea':'Find the vent · '+found.size+'/4 lamps';
+ if(!vent&&target<0&&village.data.comb===1)$('task').textContent=safe?'Find the violet comb beyond the arch.':pos.z< -9?'Turn back to the teeth for the comb.':'Touch the violet comb.';
+ if(village.data.comb===2&&!vent&&target<0)$('task').textContent=safe?'Town · Return the comb to Sedge.':'Bring the comb back to town.';
+ findCaller();
  const advance=Math.min(28,Math.floor(100-bank+.9999));
  $('pledge').hidden=!safe||debt>0||advance<1;
  $('pledge').textContent='B · Pledge shell +'+advance+' · owe '+(advance+8);
  $('debt').textContent=debt?' / '+debt+' due':'';
  const prompt=$('prompt');prompt.hidden=!(safe&&!paid||vent);
- prompt.textContent=vent?(bank>=price()?'E · Signal home · '+price()+' light':'Need '+price()+' light · Find more fat'):'E · Hire Pip for 24 light';
+ prompt.textContent=vent?(bank>=price()?'E · Signal home · '+price()+' light':'Need '+price()+' light · Find more fat'):'E · Hire Pip for '+fee(village.data)+' light';
  $('balance').textContent=String(Math.floor(bank));
  $('fuel').style.width=bank+'%';$('current').style.width=Math.min(100,5+Math.abs(current.z)*11.3)+'%';
  $('stress').textContent=vent?'Still water':safe?'In the lee':braced?'Braced':risk>.4?'Contraction':phase>7.35&&phase<10.6?'Drawback · brace':'Drift';
@@ -316,6 +354,7 @@ function text(){
 }
 function visual(t,dt){
  if(!paid){boat.position.set(-.92+.31*sin(t*.77),-.18+.19*sin(t*1.22),4.86+.18*cos(t*.63));boat.rotation.set(0,.24*sin(t*.68),.13*sin(t*1.42))}
+ district.update(t,pos,lights(village.data),village.data.comb===1);
  farmView(t,farm.data,pos);swimClock(t);sea.uniforms.time.value=t;sea.uniforms.family.value=0;
  const play=mode==='play',sw=tide.pressure(t,pos.z),speed=vel.length();
  cam.position.copy(pos);cam.position.y+=.047*sin(t*1.84)+.016*sin(t*5.13);
@@ -358,7 +397,7 @@ addEventListener('resize',resize);resize();
 function frame(ms){
  const dt=clamp((ms-previous)*.001,0,.13);previous=ms;
  if($('farm').open){farm.frame(ms);requestAnimationFrame(frame);return}
- if($('book').open||$('atlas').open){requestAnimationFrame(frame);return}
+ if($('book').open||$('atlas').open||$('borough').open){requestAnimationFrame(frame);return}
  if(mode==='play'||mode==='title'){
   if(dt>.05){cheap++;if(cheap>8&&quality>.51){cheap=0;quality=Math.max(.50,quality*.82);resize()}}else cheap=Math.max(0,cheap-1);
  }
@@ -378,12 +417,16 @@ const saves=archive(f,v=>{$('atlas').close();restore(v)},()=>{
  $('atlas').close();target=-1;mode='title';begin();
 });
 const farm=nightFarm({
- tide,state:()=>({mode,home:pos.z>=-4,bank,audio}),begin,checkpoint,clearInput,refreshPause:()=>{visual(sim,0);savedPanel()},
+ tide,visitPip:()=>village.open(2),state:()=>({mode,home:pos.z>=-4,bank,audio,meal:village.data.meal===1}),begin,checkpoint,clearInput,refreshPause:()=>{visual(sim,0);savedPanel()},
  change:amount=>{bank=tide.light(bank,Math.max(amount,0),Math.max(-amount,0),0)},finish:()=>stay()
+});
+const village=neighbourhood({
+ state:()=>({mode,home:pos.z>=-4,bank,audio,paid,debt,farm:farm.data,found:found.size}),
+ begin,checkpoint,clearInput,hire,change:value=>{bank=value},refreshPause:()=>{visual(sim,0);savedPanel()}
 });
 visual(0,0);
 if(saves.local)restore(saves.local);
-farm.link();
+farm.link();village.link();
 atlas({
  archive:saves,checkpoint:()=>{if(mode==='play')checkpoint()},
  state:()=>({pos,yaw,visited,found,target,paid,tide,sim,finished:mode==='end'}),

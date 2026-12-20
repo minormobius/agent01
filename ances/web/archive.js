@@ -1,3 +1,4 @@
+import {count} from './neighbours.js';
 import {AuthClient} from '../../packages/oauth-client/auth.js';
 import {KEY,SAVE_NSID,decode,readSwim,publishSwim} from './saves.mjs';
 import {location as place} from './navigation.js';
@@ -5,7 +6,7 @@ const $=id=>document.getElementById(id);
 function describe(v){
  if(!v)return 'No swim yet';
  const loc=v.ending?(v.ending==='keeper'?'The long day':v.ending==='alone'?'The open sea':'The first star'):place({x:v.pos[0],z:v.pos[2]});
- return loc+' · '+Math.floor(v.light)+' light · '+v.lamps.length+'/4 lamps · '+(v.farm?v.farm.broods+'/3 broods · ':'')+new Date(v.saved).toLocaleString();
+ return loc+' · '+Math.floor(v.light)+' light · '+v.lamps.length+'/4 lamps · '+(v.farm?v.farm.broods+'/3 broods · ':'')+(v.house?count(v.house)+'/4 favours · ':'')+new Date(v.saved).toLocaleString();
 }
 export function archive(clearance,restore,restart){
  let local=null,raw=null,issue='',stale=false;
@@ -85,7 +86,7 @@ export function archive(clearance,restore,restart){
   write(remote.swim,true);restore(local);
  };
  $('fresh').onclick=()=>{
-  if(!confirm('Start over on this device? Your online save will stay as it is.'))return;
+  if(!confirm('Start a new swim? Your household and farm will carry over. Your online save will stay as it is.'))return;
   if(stale){try{raw=localStorage.getItem(KEY)}catch{}}
   restart();
  };

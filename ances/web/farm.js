@@ -8,7 +8,7 @@ const letters=[
  'Dawn can light all three rows alone. A carpenter has already come to measure her.'
 ];
 
-export function nightFarm({tide,state,begin,checkpoint,clearInput,change,finish,refreshPause}){
+export function nightFarm({tide,state,begin,checkpoint,clearInput,change,finish,refreshPause,visitPip}){
  const d=$('farm'),canvas=$('acre'),keys=new Set();
  let draw=null,net=null,shine=false,notice='',expires=0,art=0,previous=0,lastSave=0;
  let f=field();
@@ -38,6 +38,8 @@ export function nightFarm({tide,state,begin,checkpoint,clearInput,change,finish,
   $('farmProgress').hidden=!growing||!!net;
   $('shine').hidden=!!net||!growing||ended;
   $('shine').disabled=bank<=0;
+  $('takeToPip').hidden=!!net||!ripe||ended||!state().meal;
+  $('takeToPip').disabled=!home;
   $('feed').hidden=!!net||!ripe||ended||f.broods===3;
   $('press').hidden=!!net||!ripe||ended;
   $('press').textContent=home?(bank>=100?'Oil pouch full':'Press oil +'+Math.ceil(Math.min(24,100-bank))):'Press oil at home';
@@ -62,6 +64,7 @@ export function nightFarm({tide,state,begin,checkpoint,clearInput,change,finish,
    if(f.broods||f.oil)title='The harvest';
    story=f.broods<3?'The brightest hatchlings get the beds nearest the lamps. When they can swim, they take a shift lighting the next crop.':'Three broods can light this field. My sister leaves a place beside them for me.';
    tip=(f.broods<3?'Feed a brood for 32% more growing light, or press up to 24 light for yourself. ':'Press the crop for oil or stay to tend the farm. ')+(!home?'Return to town for oil or to stay.':'');
+   if(state().meal)tip=home?'Pip is waiting for this bed. Take it to her uncut for the family fare, or keep the harvest for yourself.':'Pip is waiting. Bring the crop home uncut for the family fare.';
   }else if(growing){
    title='Under her ribs';
    story='There is food in the brown water. The algae take it in. Under Grandmother’s lights the green comes back.';
@@ -116,6 +119,7 @@ export function nightFarm({tide,state,begin,checkpoint,clearInput,change,finish,
   showNote(choice==='oil'?'My sister slips '+Math.ceil(gain)+' light under my tongue. “If anybody asks, the harvest was poor.”':letters[f.broods-1]);
   commit();
  }
+ $('takeToPip').onclick=()=>{close();visitPip()};
  $('feed').onclick=()=>serve('brood');$('press').onclick=()=>serve('oil');
  $('stay').onclick=()=>{
   if(f.broods!==3||!state().home||!active())return;

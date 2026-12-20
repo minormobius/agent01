@@ -37,7 +37,7 @@ export function reap(f,choice,bank){
  else if(choice==='oil'&&bank<100){
   gain=Math.min(100-bank,24);
   f.oil++;
- }else return null;
+ }else if(choice!=='meal')return null;
  f.growth=-1;sow(f);
  return gain;
 }

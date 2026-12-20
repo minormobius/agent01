@@ -33,3 +33,8 @@ export function sound(t,swell,exposed,speed){
  low.frequency.setTargetAtTime(116+370*swell+21*speed,ctx.currentTime,.14);
  water.gain.setTargetAtTime(.22+.64*swell*(.23+exposed),ctx.currentTime,.17);
 }
+export function blink(i,long){
+ const f=[526,352,703,441][i];
+ voice(f,f*1.04,long?.52:.18,.085);
+ voice(2*f,2.06*f,long?.39:.11,.026,.03);
+}

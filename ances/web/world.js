@@ -349,3 +349,54 @@ export function bridgeFarm(scene){
   }
  };
 }
+
+// The votive lights sit above the first arch, clear of the swimming line.
+// Three residents keep their doors here. The pilot already has a model.
+export function parish(scene,boat,kin){
+ const chapel=new T.Group(),frame=new T.Group(),votive=[];
+ chapel.add(frame);scene.add(chapel);chapel.position.set(0,1.48,-.38);
+ for(const side of [-1,1]){
+  for(let i=0;i<4;i++){
+   const x=side*(.92-i*.14);
+   line(frame,[V(x,0,0),V(x*.9,.69,.04),V(x*.45,1.07-i*.08,.13),V(0,1.47-.15*i,0)],u=>.069*(1-u)+.012,rib,14);
+  }
+  line(frame,[V(1.09*side,.04,0),V(1.15*side,.44,0),V(.98*side,.78,0)],t=>.135*(1-t)+.01,claw);
+ }
+ for(let i=0;i<3;i++)egg(frame,V(0,-.1*i,0),[1.17+.09*i,.08,.48+.09*i],i%2?amber:ivory);
+ const residents=kin.map((person,i)=>{
+  const x=(i-1.5)*.42,y=.36+.08*sin(i*1.05);
+  egg(frame,V(x,y-.11,.25),[.19,.34,.19],claw);
+  egg(frame,V(x,y,.39),[.134,.16,.07],eye);
+  const glass=new T.Group();chapel.add(glass);
+  egg(glass,V(x,y,.46),[.085,.096,.06],lit(person.color));
+  glow(glass,V(x,y,.5),1.43,person.color,.86);votive.push(glass);
+  const start=[V(1.19,.29,3.54),V(-2.13,.5,1.42),boat.position,V(1.61,.7,-.05)][i];
+  const m=i===2?boat:krill(scene,start,.75);
+  const flare=glow(m,V(0,.13,0),1.1,person.color,1);
+  return {m,start,flare,sign:person.sign};
+ });
+ wick(frame,V(0,1.15,0),.08,true);
+ combine(frame);
+ const comb=new T.Group();
+ for(let j=-4;j<=4;j++){
+  line(comb,[V(j*.086,-.14,0),V(j*.091,.07,0),V(j*.1,.26-.006*j*j,.05)],u=>.034*(1-u)+.009,rib);
+ }
+ line(comb,[V(-.43,-.08,0),V(0,-.16,0),V(.43,-.08,0)],.064,lit(0xe79aff));
+ combine(comb);glow(comb,V(),2.6,0xcb59ff,.95);scene.add(comb);comb.position.set(.26,.18,-7.6);
+ function update(t,pos,litUp,searching){
+  chapel.visible=pos.z>-10;comb.visible=searching;
+  comb.rotation.set(0,.59*sin(t),.24*sin(2*t));comb.position.y=.16+.11*sin(t*1.6);
+  residents.forEach(({m,start,flare,sign},i)=>{
+   votive[i].visible=litUp[i];
+   if(i!==2){
+    m.visible=pos.z>-9;
+    m.position.copy(start).add(V(.28*sin(.65*t+i),.23*sin(1.3*t+i*2),.36*cos(t*.6+i)));
+    m.rotation.set(.12*sin(t),start.x>0?pi+.5:.4,.15*cos(t*1.24+i));
+   }
+   const beat=(t+i*2.15)%8;
+   const on=beat<2.1&&beat%.7<(sign[Math.floor(beat/.7)]==='.'?.19:.48);
+   flare.scale.setScalar(on?2.5:.47);
+  });
+ }
+ return {residents,chapel,comb,update};
+}
