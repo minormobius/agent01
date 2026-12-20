@@ -1,7 +1,7 @@
 /* Paper 4, figure 4 (section 5, how the stars end): (a) the hottest state of a standing four-dimensional core of one ash
    (data/hottest4.json, fusion/tools/hottest4.mjs; audit A10) against its mass in the Chandrasekhar estimate's units, a line
    per ash mass A, beside the ignition temperature of element 8, the lightest of the s ≤ 1.55 ash in the heavy rows, (atom/js/nucleidata.js heavy rows: the element with itself
-   at our O + O pace) and the cold limit read from the A 20 grid; (b) which aged stars' processed cores (data/cores4.json,
+   at our O + O pace) and the cold limit (the relativistic polytrope; open dots: each ash's limiting hottest state there, A10); (b) which aged stars' processed cores (data/cores4.json,
    fusion/tools/cores4.mjs, G 10⁻¹⁷) could reach that limit once grown by the declared factor g = 1–1.5 after their
    hydrogen. Writes ending.svg beside it.
      node four/papers/p2/figures/ending.mjs */
@@ -10,7 +10,8 @@ import { NUCLEI } from "../../../atom/js/nucleidata.js";
 const J = (f) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), "utf8"));
 const H = J("hottest4.json"), C = J("cores4.json");
 const run = (A) => H.runs.find((r) => r.d === 4 && r.A === A), r20 = run(20);
-const lt0 = Math.min(...r20.grid.map((g) => g.lt)), MC = Math.max(...r20.grid.filter((g) => g.lt === lt0).map((g) => g.m));
+// the cold limit and each ash's hottest state approached at it: A10's endpoint (data/hottest4-limit.json, audit 2026-12-20)
+const LIM = J("hottest4-limit.json"), MC = LIM.cold4;
 const ign = (Z) => NUCLEI.heavy.rows.find((x) => x.Z === Z).T / 1e9;
 const W = 900, Ht = 470, AC = ["#56B4E9", "#009E73", "#E69F00", "#D55E00"];
 let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Ht}" font-family="system-ui, sans-serif" font-size="12"><rect width="${W}" height="${Ht}" fill="#fff"/>`;
@@ -26,13 +27,13 @@ const fx = (x, n = 2) => x.toFixed(n);
   s += `<text transform="translate(${L - 38} ${(T + B) / 2}) rotate(-90)" text-anchor="middle">hottest central temperature (GK)</text>`;
   // the cold limit: no core stands past it
   s += `<rect x="${X(MC)}" y="${T}" width="${R - X(MC)}" height="${B - T}" fill="#f3f3f3"/><line x1="${X(MC)}" x2="${X(MC)}" y1="${T}" y2="${B}" stroke="#333" stroke-dasharray="5 3"/>`;
-  s += `<text x="${X(MC) + 5}" y="${T + 14}" fill="#333">cold limit ${fx(MC)}</text><text x="${X(MC) + 5}" y="${T + 28}" fill="#666">no core stands</text>`;
+  s += `<text x="${X(MC) + 5}" y="${T + 14}" fill="#333">cold limit ${fx(MC)}</text><text x="${X(MC) + 5}" y="${T + 28}" fill="#666">no cold equilibrium</text>`;
   // ignition lines
   { const t = ign(8); s += `<line x1="${L}" x2="${X(MC)}" y1="${Y(t)}" y2="${Y(t)}" stroke="#c0392b" stroke-width="1.4"/><text x="${L + 4}" y="${Y(t) - 4}" fill="#c0392b">element 8 lights: ${fx(t)} GK</text>`; }
   s += `<text x="${L + 4}" y="${T + 12}" fill="#c0392b">elements 9–14 light at ${fx(ign(9), 1)}–${fx(ign(14), 1)} GK (off the scale)</text>`;
-  [12, 16, 20, 24].forEach((A, i) => { const r = run(A), pts = r.hottest.filter((h) => h.m <= MC + 1e-9).sort((a, b) => a.m - b.m);
+  [12, 16, 20, 24].forEach((A, i) => { const r = run(A), e = LIM.edge.find((x) => x.A === A), pts = [...r.hottest.filter((h) => h.m < MC).sort((a, b) => a.m - b.m), { m: MC, TmaxGK: e.TmaxGK, edge: true }];
     s += `<polyline fill="none" stroke="${AC[i]}" stroke-width="2" points="${pts.map((h) => `${X(h.m).toFixed(1)},${Y(h.TmaxGK).toFixed(1)}`).join(" ")}"/>`;
-    for (const h of pts) s += `<circle cx="${X(h.m).toFixed(1)}" cy="${Y(h.TmaxGK).toFixed(1)}" r="2.5" fill="${AC[i]}"/>`;
+    for (const h of pts) s += `<circle cx="${X(h.m).toFixed(1)}" cy="${Y(h.TmaxGK).toFixed(1)}" r="2.5" fill="${h.edge ? "#fff" : AC[i]}" stroke="${AC[i]}" stroke-width="1.4"/>`;
     s += `<rect x="${L + 10}" y="${B - 70 + i * 15}" width="14" height="3" fill="${AC[i]}"/><text x="${L + 30}" y="${B - 66 + i * 15}">ash of mass ${A} (element ${r.Z})</text>`; });
 }
 // (b) which cores reach the limit

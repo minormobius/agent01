@@ -1350,6 +1350,17 @@ for games, and this is a modelling programme with publications to come. The game
   discussion no longer scope "near our strength" onto the life range; build.mjs's tokens write $G$ and $s$ as maths;
   S2–S4's prose likewise) the NOTICE says "Draft, frozen for audit"; status item 5 and STORYBOARD step 5 say frozen.
   The text is held until Astra reports on A10 (card c-0529ffcffbde3); then change A10's status line in `text/audit.md`.
+  **A10 audited (Astra, 2026-12-20): table and cold limit pass, the 2.33 GK ceiling failed** (it was the largest sampled
+  peak; peaks rise to the limit). Revised: the cold limit is now the relativistic polytrope **1.52008**
+  (`papers/p2/data/hottest4-limit.json`, hand-written from Astra's peaks.json with its URL; build and ending.mjs read
+  `cold4` from it, not the A 20 grid's finite-density proxy 1.52405); the table gains a "from below" row (A 12–24: 1.99,
+  2.17, 2.31, 2.41 GK) and the guard checks each ash Z 6–14 at that endpoint; element 8's margin is 20.6% (was 24%);
+  §5/S5/fig 4 say "no cold equilibrium" past the limit (a hot A 16 core at 1.015 of it crosses ignition standing);
+  S5 rung 1 counts only collapse4's 21 of 63 points past the limit. Census unchanged. **Still owed:** rerun
+  `hottest4.mjs` with direct enthalpy (its 0.05 dex pressure trapezoid inflates masses ~0.33%; the table's second
+  column divides by 1.524 for that reason) and a cold-endpoint solve, then retire the borrowed endpoint row. The
+  `Mcold` metadata's mp/mu bug is fixed (now 1.5201). Building needs pandoc; `pip install pypandoc_binary` gives 3.9,
+  whose output churns every page; commit only the pages whose `.md` changed.
   **The strong dial's chain is now the present network's:** `atom/tools/ppfusion.mjs dialchain` rewrites only the chain in
   `strong/data.js` (a Sun-paced zone at each baked strength, the default G₄, burnt to the end of its hydrogen, summed by
   element; `dial` uses the same `netChain`). One bar a strength (the old two draws were nuclei.mjs's chain, before the

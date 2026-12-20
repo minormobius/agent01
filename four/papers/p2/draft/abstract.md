@@ -12,6 +12,6 @@ an axis, chosen in effect at 10^−17^ of ours. Two helium-4s bind, so helium bu
 cycle like our CNO cycle; and helium-3 captures an electron, so the hydrogen chain always finishes. Built and aged shell
 by shell on machinery checked against our Sun, stars like ours burn half their central hydrogen in
 9.7–153 Gyr, and near our strength they climb past helium while doing it, ending their hydrogen with 7–39% of their mass in heavier elements. Whether they
-give that ash back is open: no core that can stand gets hotter than 2.33 GK, short of the 2.62 GK the lightest of
-that ash needs, so most stars keep it; only the heaviest stars' cores pass the cold limit, and in a first model those
+give that ash back is open: below the cold limit a core of the lightest of that ash, element 8, heats to just under
+2.17 GK, short of the 2.62 GK it needs to light, and heavier ash falls further short, so most stars keep it; only the heaviest stars' cores pass the cold limit, and in a first model those
 collapse. What is computed, what is carried from our world and what is chosen is said at every step.

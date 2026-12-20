@@ -11,23 +11,37 @@ estimate's units, the gas-polytrope estimate (index $d/2$) the whole programme c
 
 **Rung 1b: the hottest standing core** (`fusion/tools/hottest4.mjs`). A core of one ash, isentropic, in hydrostatic
 equilibrium, solved by Hachisu's self-consistent field method on a grid of central density and temperature; the
-hottest state at each mass is the top of its sequence. The cold sequences level off at 1.52 of the estimate in four
-dimensions (1.51 in ours, the textbook Chandrasekhar mass). The hottest central temperature, GK:
+hottest state at each mass is the top of its sequence. The cold limit is the relativistic index-$d$ polytrope:
+1.52 of the estimate in four dimensions (1.51 in ours, the textbook Chandrasekhar mass). The hottest central
+temperature, GK; the last row is each ash's hottest state followed continuously to the cold limit from below, a limit
+no core below it reaches (Astra's independent solve in the A10 audit, adopted until our grid is rerun). The grid's
+masses run about 0.33% high (its pressure integral), so the second column divides by the grid's own limit, 1.524:
 
-| core mass (estimate's units) | over the cold limit | A 12 | A 16 | A 20 | A 24 |
+| core mass (estimate's units) | of the cold limit | A 12 | A 16 | A 20 | A 24 |
 |---|---|---|---|---|---|
 | 1 | 0.656 | — | — | 0.71 | — |
 | 1.2 | 0.787 | — | — | 1.03 | — |
 | 1.4 | 0.919 | 1.41 | 1.49 | 1.55 | 1.60 |
 | 1.5 | 0.984 | 1.81 | 1.96 | 2.06 | 2.13 |
 | 1.52 | 0.997 | 1.94 | 2.11 | 2.24 | 2.33 |
+| 1.520, from below | 1 | 1.99 | 2.17 | 2.31 | 2.41 |
 
 Element 8 lights at 2.62 GK, element 9 at 3.65, element 12 at 7.45, each with itself at our O + O pace
-(the heavy rows of the book's nuclei chapter). The margin at the limit for element 8 is 24%.
+(the heavy rows of the book's nuclei chapter). Element 8 would need a hottest state 20.6% above its limiting
+value to light below the limit; the next closest, element 9, 62%.
+
+**Past the cold limit a hot core can still stand.** The cold limit bounds cold equilibria, not hot ones: a core a little
+heavier is held partly by its heat. At 1.5433 (1.015 of the limit) an element-8 core in hydrostatic equilibrium
+crosses its ignition; at 1.5295 one heats, cools a little, then heats again as it contracts. So the boundary between
+cores that keep their ash and cores that burn it is the cold limit itself, and a core past it may light while it still
+stands; rung 1 asks how it burns.
 
 **Rung 1: past the limit, no flash** (`collapse4.mjs`). A core past the limit has no hottest state. Followed up its hot
 track, it reaches each ash's ignition on a branch where temperature rises slowly with density (the logarithmic slope
-0.08–0.25 at all 63 points, against the $2/d$ above which burning would run away), so its burning is
+0.22–0.25 at the 21 of its 63 points that lie past the cold limit, masses 1.6, 2, 3 in that
+model's gas polytrope with $\mu_e$ = 2; the other points were run before the limit was placed and lie below it;
+recomputed as isentropic cores, the 21 first crossings give 0.10–0.24; all against the $2/d$ above
+which burning would run away), so its burning is
 thermostatted as in our massive stars' cores, however degenerate the electrons.
 
 **Rung 2: the climb to collapse** (`climb4.mjs`). The ash fuses with itself stage by stage (the heavy rows and their

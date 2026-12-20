@@ -302,18 +302,23 @@ function he3Numbers(gap) {
 // A10: the hottest a standing core gets (data/hottest4.json from fusion/tools/hottest4.mjs merge), against the ash's
 // ignition (atom/js/nucleidata.js heavy: barrier-only at our oxygen + oxygen's pace, carried)
 function hottestNumbers() {
-  const H = J("hottest4.json"), run = (d, A) => { const r = H.runs.find((x) => x.d === d && x.A === A); if (!r) throw new Error(`hottest4.json: no run d ${d} A ${A}`); return r; };
-  const cold = (r) => { const lt0 = Math.min(...r.grid.map((g) => g.lt)); return Math.max(...r.grid.filter((g) => g.lt === lt0).map((g) => g.m)); };
+  const H = J("hottest4.json"), LIM = J("hottest4-limit.json"), run = (d, A) => { const r = H.runs.find((x) => x.d === d && x.A === A); if (!r) throw new Error(`hottest4.json: no run d ${d} A ${A}`); return r; };
   const at = (r, m) => { const h = r.hottest.find((x) => x.m === m); if (!h) throw new Error(`hottest4.json d ${r.d} A ${r.A}: no hottest state at m ${m}`); return h.TmaxGK; };
-  const A4 = [12, 16, 20, 24].map((A) => run(4, A)), r20 = run(4, 20), r3 = run(3, 14), mc = cold(r20), MS = [1, 1.2, 1.4, 1.5, 1.52];
+  // the cold limit is the relativistic polytrope (A10 audit; hottest4-limit.json), not the grid's finite-density proxy
+  const A4 = [12, 16, 20, 24].map((A) => run(4, A)), r3 = run(3, 14), mc = LIM.cold4, MS = [1, 1.2, 1.4, 1.5, 1.52];
   const ign = (Z) => { const r = NUCLEI.heavy.rows.find((x) => x.Z === Z); if (!r) throw new Error(`nucleidata heavy: no row Z ${Z}`); return r.T / 1e9; };
-  const top = Math.max(...A4.flatMap((r) => r.hottest.filter((h) => h.m <= mc).map((h) => h.TmaxGK)));
-  // the claim the ending rests on: no ash from element 8 up lights in a standing core
-  for (const r of A4) if (r.Z >= 8 && Math.max(...r.hottest.map((h) => h.TmaxGK)) >= ign(r.Z)) throw new Error(`A10: a standing core of element ${r.Z} reaches its ignition`);
+  const edge = (A) => { const e = LIM.edge.find((x) => x.A === A); if (!e) throw new Error(`hottest4-limit.json: no endpoint for A ${A}`); return e.TmaxGK; };
+  // the claim the ending rests on: no ash from element 8 up lights in a core below the cold limit, checked at the limit itself
+  for (const e of LIM.edge) if (e.Z >= 8 && e.TmaxGK >= ign(e.Z)) throw new Error(`A10: a core of element ${e.Z} reaches its ignition at the cold limit`);
+  for (const r of A4) if (r.Z >= 8 && Math.max(...r.hottest.filter((h) => h.m < mc).map((h) => h.TmaxGK)) >= ign(r.Z)) throw new Error(`A10: a standing core of element ${r.Z} reaches its ignition`);
+  const heavy = LIM.edge.filter((e) => e.Z >= 8), next = heavy.filter((e) => e.Z > 8).map((e) => ign(e.Z) / e.TmaxGK - 1);
   const cell = (r, m) => { const h = r.hottest.find((x) => x.m === m); return h ? f(h.TmaxGK, 2) : "—"; };
-  const table = ["| core mass (estimate's units) | over the cold limit | A 12 | A 16 | A 20 | A 24 |", "|---|---|---|---|---|---|",
-    ...MS.map((m) => `| ${m} | ${f(m / mc, 3)} | ${A4.map((r) => cell(r, m)).join(" | ")} |`)].join("\n");
-  return { hTable: table, hCold: f(mc, 2), hCold3: f(cold(r3), 2), hTop: f(top, 2), h16Margin: pct(ign(8) / at(run(4, 16), 1.52) - 1), h16Top: f(at(run(4, 16), 1.52), 2),
+  const table = ["| core mass (estimate's units) | of the cold limit | A 12 | A 16 | A 20 | A 24 |", "|---|---|---|---|---|---|",
+    ...MS.map((m) => `| ${m} | ${f(m / LIM.gridProxy4, 3)} | ${A4.map((r) => cell(r, m)).join(" | ")} |`),
+    `| ${f(mc, 3)}, from below | 1 | ${[12, 16, 20, 24].map((A) => f(edge(A), 2)).join(" | ")} |`].join("\n");
+  return { hTable: table, hCold: f(mc, 2), hCold3: f(LIM.cold3, 2), hTop: f(edge(24), 2), hTopGrid: f(Math.max(...A4.flatMap((r) => r.hottest.filter((h) => h.m < mc).map((h) => h.TmaxGK))), 2),
+    hLim16: f(edge(16), 2), hLim28: f(edge(28), 2), h16Margin: `${f(100 * (ign(8) / edge(16) - 1), 1)}%`, hNextMargin: `${f(100 * Math.min(...next), 0)}%`, h16Top: f(at(run(4, 16), 1.52), 2),
+    hSupM: f(LIM.support.m, 4), hSupF: f(LIM.support.m / mc, 3), hRevM: f(LIM.support.mReverse, 4),
     h3m1: f(at(r3, 1), 2), h3m11: f(at(r3, 1.1), 2), hIgn8: f(ign(8), 2), hIgn9: f(ign(9), 2), hIgn12: f(ign(12), 2) };
 }
 
@@ -323,7 +328,7 @@ function hottestNumbers() {
    climb4, remnant4: sandbox runs, a first model) */
 function endingNumbers() {
   const A = J("ages4.json").summary, C = J("evolvecheck.json").clock, LT = J("lifetimes.json"), H = J("hottest4.json"), K = J("cores4.json");
-  const r20 = H.runs.find((x) => x.d === 4 && x.A === 20), lt0 = Math.min(...r20.grid.map((g) => g.lt)), mc = Math.max(...r20.grid.filter((g) => g.lt === lt0).map((g) => g.m));
+  const mc = J("hottest4-limit.json").cold4;
   const N4 = Object.values(NET4MOD.NET4), Bk = (b, k) => b.species.find((x) => x.key === k).B, ce = N4.map((b) => Bk(b, "4-8") - 2 * Bk(b, "2-4"));
   if (ce.some((x) => !(x > 0))) throw new Error("section 2 says two helium-4s bind as ceryllium-8 at every strength");
   const t = { ceLo: f(Math.min(...ce), 0), ceHi: f(Math.max(...ce), 0), a4oLo: f(A.halfMin / C.agedHalfGyr, 1), a4oHi: f(A.halfMax / C.agedHalfGyr, 0), oThR: f(LT.ours.thGyr / 4.6, 2) };
@@ -343,7 +348,9 @@ function endingNumbers() {
   const past = CL.runs.filter((r) => r.m >= mc); if (past.some((r) => r.collapse.phase !== "nse")) throw new Error("climb4: S5 says every core past the cold limit collapses in nuclear equilibrium");
   const nse = past.map((r) => r.stages.find((x) => x.phase === "nse")?.Ton).filter(Boolean), cT = past.map((r) => r.collapse.T / 1e9), B = past.filter((r) => r.edge === "B").map((r) => r.collapse);
   const w4 = RM.worlds.find((w) => w.d === 4 && w.s === 1.5152), w3 = RM.worlds.find((w) => w.d === 3), dShare = (w) => w.inner.map((x) => x.dissShare);
-  Object.assign(t, { coN: String(CO.rows.length), coSigLo: f(Math.min(...CO.rows.map((r) => r.sigma)), 2), coSigHi: f(Math.max(...CO.rows.map((r) => r.sigma)), 2),
+  const coPast = CO.rows.filter((r) => r.m > mc), S5L = J("hottest4-limit.json").s5; if (!coPast.length) throw new Error("collapse4: S5 says some of its points lie past the cold limit");
+  Object.assign(t, { coN: String(CO.rows.length), coNpast: String(coPast.length), coSigLo: f(Math.min(...coPast.map((r) => r.sigma)), 2), coSigHi: f(Math.max(...coPast.map((r) => r.sigma)), 2),
+    coIsoLo: f(S5L.slopeLo, 2), coIsoHi: f(S5L.slopeHi, 2), coMs: [...new Set(coPast.map((r) => r.m))].sort((a, b) => a - b).join(", "),
     clN: String(CL.runs.length), clNpast: String(past.length), clMs: [...new Set(past.map((r) => r.m))].sort((a, b) => a - b).join(", "), clYe: `${f(Math.min(...B.map((c) => c.Ye)), 2)}–${f(Math.max(...B.map((c) => c.Ye)), 2)}`, clNse: `${f(Math.min(...nse) / 1e9, 0)}–${f(Math.max(...nse) / 1e9, 0)}`, clT: `${f(Math.min(...cT), 0)}–${f(Math.max(...cT), 0)}`,
     clBZ: `${Math.min(...B.map((c) => c.meanZ)).toFixed(0)}–${Math.max(...B.map((c) => c.meanZ)).toFixed(0)}`, clBA: `${Math.min(...B.map((c) => c.meanA)).toFixed(0)}–${Math.max(...B.map((c) => c.meanA)).toFixed(0)}`,
     rmRel4: f(w4.release, 0), rmRel3: f(w3.release, 0), rmN4: f(w4.toNucleons, 1), rmN3: f(w3.toNucleons, 2), rmHe4: f(w4.toHe4, 1), rmHe3: f(w3.toHe4, 2),

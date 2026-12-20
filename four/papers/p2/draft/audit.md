@@ -543,24 +543,26 @@ contracting heats, and once its electrons go degenerate it cools: along $M$ = co
 maximum, the hottest state. Find (i) the cold limit, the most massive $T \to 0$ structure, and (ii) the hottest central
 temperature for cores of a given fraction of it, for $A$ = 12, 16, 20 and 24 ($Z = A/2$). Express masses as fractions of
 your cold limit: then $G$ drops out. Ours uses burning.js's estimate as its unit (the index-$d/2$ gas polytrope's
-Chandrasekhar mass, `chandraMass`), in which the cold sequence for $A$ = 20 levels off at 1.52 (ours, $d$ = 3, $A$ =
-14: 1.51); the second column converts.
+Chandrasekhar mass, `chandraMass`), in which the cold limit is 1.52 (ours, $d$ = 3, $A$ = 14: 1.51); the second
+column converts, against the grid's own limit (1.524), since the grid's masses run about 0.33% high.
 
 **Our numbers** (hottest central temperature, GK; Hachisu's self-consistent field on 160 shells, the adiabat followed
 down nine decades in density; a dash where the grid holds no turnover):
 
-| core mass (estimate's units) | over the cold limit | A 12 | A 16 | A 20 | A 24 |
+| core mass (estimate's units) | of the cold limit | A 12 | A 16 | A 20 | A 24 |
 |---|---|---|---|---|---|
 | 1 | 0.656 | — | — | 0.71 | — |
 | 1.2 | 0.787 | — | — | 1.03 | — |
 | 1.4 | 0.919 | 1.41 | 1.49 | 1.55 | 1.60 |
 | 1.5 | 0.984 | 1.81 | 1.96 | 2.06 | 2.13 |
 | 1.52 | 0.997 | 1.94 | 2.11 | 2.24 | 2.33 |
+| 1.520, from below | 1 | 1.99 | 2.17 | 2.31 | 2.41 |
 
-The hottest, the heaviest ash just under the limit, is 2.33 GK. Against each ash's own ignition (the book's rule: the ash fusing with itself, barrier-only, at
+The last row is each ash's hottest state followed to the cold limit from below, a limit no core below it reaches:
+2.41 GK for $A$ = 24 (the grid's largest entry, 2.33, is a sample, not a ceiling). Against each ash's own ignition (the book's rule: the ash fusing with itself, barrier-only, at
 our oxygen + oxygen pace, carried; `NUCLEI.heavy`): element 8 lights at 2.62 GK, 9 at 3.65, 12 at 7.45,
-so from element 8 up nothing lights in a standing core. The closest call is element 8 just under the limit, 2.11
-against 2.62 GK. Element 6, whose ignition is lower, does light, by 1.4 in our unit. (A hot core can stand a little past the cold limit, held partly by its heat; the grid's turnovers there are not quoted.) **Our own world as the check**
+so from element 8 up nothing lights in a core below the cold limit. The closest call is element 8 at the limit,
+2.17 against 2.62 GK, 20.6% short; element 9 is next, 62% short. Element 6, whose ignition is lower, does light, by 1.4 in our unit. (A hot core can stand past the cold limit, held partly by its heat, and an element-8 core at 1.015 of the limit crosses its ignition while standing: the cold limit is the boundary the ending uses, not a temperature ceiling for hot cores.) **Our own world as the check**
 ($d$ = 3, Newton, $A$ = 14): a core of 1.0 and 1.1 in the same unit peaks at 0.85 and 1.02 GK, which puts carbon
 ignition near 1.05, where stellar models put the lightest core that lights carbon.
 
@@ -569,7 +571,7 @@ fraction of it.
 
 **It would overturn the paper's ending** if a standing core of element 8 or heavier passed its ignition below the cold
 limit. The ash of every star near our strength (elements 8–14) could then light in a core that still stands, and the
-ending would not be the open collapse question the paper says it is. A hottest state 24% higher for $A$ = 16 would be
+ending would not be the open collapse question the paper says it is. A hottest state 20.6% higher for $A$ = 16 would be
 enough.
 
 **Declared, not tested:** the core is isentropic (a real one has a temperature profile shaped by its own cooling, and
@@ -580,7 +582,13 @@ oxygen's pace and so our neutrino balance.
 grid in $\log_{10}\rho_c$, kg/m⁴, and $\log_{10}T_c$), `node four/fusion/tools/hottest4.mjs tracks g20.json` for the hottest
 states, and `merge` writes `four/papers/p2/data/hottest4.json`.
 
-**Audit status:** not yet audited.
+**Audit status: audited 2026-12-20 (Astra, [card c-0529ffcffbde3](https://github.com/minormobius/agent01/blob/869b92cd2c39ba858393b311b56f3363e4228bb3/audits/astra/four-d/c-0529ffcffbde3/README.md)).** The cold
+limit, 1.520080 independently, passes 1%; all 14 quoted temperatures pass 5% (largest gap 1.64%). The paper's 2.33 GK
+ceiling failed: it was the largest sampled peak, and the peaks keep rising to the limit. The limit is now the
+relativistic polytrope, not the grid's finite-density point (1.52405); the last table row and the margins are Astra's
+endpoint solve (`data/hottest4-limit.json`). Found, not yet fixed in our tool: `hottest4.mjs`'s 0.05 dex trapezoid in
+pressure inflates masses by about 0.33% (use the enthalpy directly), and its `Mcold` metadata used the proton mass
+for the atomic mass unit. The overturning test did not fire, and the census of stars reaching the limit is unchanged.
 
 ## What this sheet does not test
 

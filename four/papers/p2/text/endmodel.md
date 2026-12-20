@@ -11,17 +11,30 @@ estimate's units, the gas-polytrope estimate (index $d/2$) the whole programme c
 
 **Rung 1b: the hottest standing core** (`fusion/tools/hottest4.mjs`). A core of one ash, isentropic, in hydrostatic
 equilibrium, solved by Hachisu's self-consistent field method on a grid of central density and temperature; the
-hottest state at each mass is the top of its sequence. The cold sequences level off at {{hCold}} of the estimate in four
-dimensions ({{hCold3}} in ours, the textbook Chandrasekhar mass). The hottest central temperature, GK:
+hottest state at each mass is the top of its sequence. The cold limit is the relativistic index-$d$ polytrope:
+{{hCold}} of the estimate in four dimensions ({{hCold3}} in ours, the textbook Chandrasekhar mass). The hottest central
+temperature, GK; the last row is each ash's hottest state followed continuously to the cold limit from below, a limit
+no core below it reaches (Astra's independent solve in the A10 audit, adopted until our grid is rerun). The grid's
+masses run about 0.33% high (its pressure integral), so the second column divides by the grid's own limit, 1.524:
 
 {{hTable}}
 
 Element 8 lights at {{hIgn8}} GK, element 9 at {{hIgn9}}, element 12 at {{hIgn12}}, each with itself at our O + O pace
-(the heavy rows of the book's nuclei chapter). The margin at the limit for element 8 is {{h16Margin}}.
+(the heavy rows of the book's nuclei chapter). Element 8 would need a hottest state {{h16Margin}} above its limiting
+value to light below the limit; the next closest, element 9, {{hNextMargin}}.
+
+**Past the cold limit a hot core can still stand.** The cold limit bounds cold equilibria, not hot ones: a core a little
+heavier is held partly by its heat. At {{hSupM}} ({{hSupF}} of the limit) an element-8 core in hydrostatic equilibrium
+crosses its ignition; at {{hRevM}} one heats, cools a little, then heats again as it contracts. So the boundary between
+cores that keep their ash and cores that burn it is the cold limit itself, and a core past it may light while it still
+stands; rung 1 asks how it burns.
 
 **Rung 1: past the limit, no flash** (`collapse4.mjs`). A core past the limit has no hottest state. Followed up its hot
 track, it reaches each ash's ignition on a branch where temperature rises slowly with density (the logarithmic slope
-{{coSigLo}}–{{coSigHi}} at all {{coN}} points, against the $2/d$ above which burning would run away), so its burning is
+{{coSigLo}}–{{coSigHi}} at the {{coNpast}} of its {{coN}} points that lie past the cold limit, masses {{coMs}} in that
+model's gas polytrope with $\mu_e$ = 2; the other points were run before the limit was placed and lie below it;
+recomputed as isentropic cores, the {{coNpast}} first crossings give {{coIsoLo}}–{{coIsoHi}}; all against the $2/d$ above
+which burning would run away), so its burning is
 thermostatted as in our massive stars' cores, however degenerate the electrons.
 
 **Rung 2: the climb to collapse** (`climb4.mjs`). The ash fuses with itself stage by stage (the heavy rows and their

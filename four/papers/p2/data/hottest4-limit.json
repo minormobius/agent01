@@ -1,0 +1,74 @@
+{
+ "about": "A10's cold-limit endpoint (paper 4, section 5, S5): the cold limit as the relativistic index-4 polytrope in the Chandrasekhar estimate's units, and each ash's hottest central temperature followed continuously to that limit from below. Not computed by four's grid: hottest4.mjs's 0.05 dex pressure trapezoid inflates masses by ~0.33%, and its grid proxy (1.52405) is a finite-density, finite-temperature point. These are Astra's independent solves (A10 audit, 2026-12-20), adopted until hottest4.mjs is rerun with direct enthalpy and a cold endpoint.",
+ "source": "https://github.com/minormobius/agent01/blob/869b92cd2c39ba858393b311b56f3363e4228bb3/audits/astra/four-d/c-0529ffcffbde3/peaks.json",
+ "card": "c-0529ffcffbde3",
+ "cold4": 1.52008,
+ "cold3": 1.505039,
+ "gridProxy4": 1.52405,
+ "edge": [
+  {
+   "Z": 6,
+   "A": 12,
+   "TmaxGK": 1.98774,
+   "lr": 23.8302
+  },
+  {
+   "Z": 7,
+   "A": 15,
+   "TmaxGK": 2.0893,
+   "lr": 23.9811
+  },
+  {
+   "Z": 8,
+   "A": 16,
+   "TmaxGK": 2.17443,
+   "lr": 24.0554
+  },
+  {
+   "Z": 9,
+   "A": 19,
+   "TmaxGK": 2.24715,
+   "lr": 24.1705
+  },
+  {
+   "Z": 10,
+   "A": 20,
+   "TmaxGK": 2.31021,
+   "lr": 24.2287
+  },
+  {
+   "Z": 11,
+   "A": 23,
+   "TmaxGK": 2.36559,
+   "lr": 24.3215
+  },
+  {
+   "Z": 12,
+   "A": 24,
+   "TmaxGK": 2.41471,
+   "lr": 24.3691
+  },
+  {
+   "Z": 13,
+   "A": 27,
+   "TmaxGK": 2.45868,
+   "lr": 24.4467
+  },
+  {
+   "Z": 14,
+   "A": 28,
+   "TmaxGK": 2.49834,
+   "lr": 24.4869
+  }
+ ],
+ "support": {
+  "note": "a hot core past the cold limit can still stand, held by its heat: at m 1.5433 (1.0153 of the cold limit) a hydrostatic A 16 sequence crosses element 8's ignition (2.62168 GK) at log10 rho 24.90; at m 1.52955 an A 16 sequence heats to 2.3046 GK, cools to 2.2852, then heats again",
+  "m": 1.5433,
+  "mReverse": 1.52955
+ },
+ "s5": {
+  "note": "collapse4.json's rows above the cold limit, recomputed as isentropic cores: first ignition crossings' slopes",
+  "slopeLo": 0.1043,
+  "slopeHi": 0.243
+ }
+}

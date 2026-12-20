@@ -14,9 +14,11 @@ collapse. A four-dimensional core's ash is heavier, and nuclei of higher charge 
 heats only until its electrons turn degenerate, then cools: its centre has a hottest temperature, which rises with its
 mass up to the cold limit, the most massive core electron degeneracy can hold. Computed as isentropic cores in
 four-dimensional hydrostatic equilibrium, the cold limit is 1.52 of the Chandrasekhar estimate the programme
-counts masses in, and below it no core of any ash computed gets hotter than 2.33 GK (figure 4a). Element 8, the
-lightest ash the stars at $s$ ≤ 1.55 make in quantity, lights only at 2.62 GK, and heavier ash needs hotter still.
-So **the ash of the stars nearest our strength never lights in a core that can stand.** The same calculation on our world
+counts masses in. As a core's mass approaches it from below, its hottest central temperature approaches 2.41 GK for
+ash of mass 24 and 2.17 GK for element 8 at mass 16 (figure 4a); these limiting values are not themselves reached
+by any core below the limit. Element 8, the lightest ash the stars at $s$ ≤ 1.55 make in quantity, lights only at
+2.62 GK, 20.6% above its limiting value, and each heavier ash tested (elements 9–14) falls further short of
+its own ignition. So **the ash of the stars nearest our strength never lights in a core below the cold limit.** The same calculation on our world
 puts a core's hottest state at 0.85 GK at the estimate and 1.02 GK at 1.1 of it, where stellar models light
 carbon; the cold limit it finds there, 1.51 of the estimate, is the textbook Chandrasekhar mass. The method is audit
 item [A10](audit.html#a10). The lighter ash of the stars from $s$ ≈ 1.7 up does light below the limit; what follows that
@@ -30,7 +32,9 @@ again: $s$ = 1.5152 (2.0 M~Ch~); $s$ = 1.55 (2.0 M~Ch~); $s$ = 1.7 (4.0 M~Ch~); 
 come from runs that stopped early: their cores are lower bounds. Every other star's core stays under the limit, and
 the star ends, if it ends within the ages computed, as a cold dwarf that keeps its ash.
 
-**Past the limit.** A core with no hottest state goes on contracting and heating. In a first model ([supplement S5](endmodel.html))
+**Past the limit.** Past the cold limit no cold core stands, but a hot one still can, held partly by its heat, and
+as it contracts it can cool for a while and then heat again; at 1.015 of the limit an element-8 core standing in
+hydrostatic equilibrium already passes its ignition. Such a core has no hottest state: it goes on contracting and heating. In a first model ([supplement S5](endmodel.html))
 it burns its ash stage by stage, thermostatted rather than in a flash, reaches nuclear equilibrium in the band of very heavy
 nuclei at 14–15 GK, and collapses at 20–33 GK. Whether that collapse throws anything off is a neutrino question:
 the infall releases about 97 MeV a nucleon, against 64 in ours, but taking the infalling band apart costs
@@ -42,7 +46,8 @@ was computed and labelled, in [supplement S6](abundances.html).
 
 ![**Figure 4. How the stars end.** (a) The hottest central temperature a standing core of one ash reaches, against its
 mass in units of the Chandrasekhar estimate, one line per ash (mass 12–24), computed as isentropic cores in
-four-dimensional hydrostatic equilibrium; past the dashed line (the cold limit, 1.52) no core stands. Red: the
+four-dimensional hydrostatic equilibrium; past the dashed line (the cold limit, 1.52) there is no cold
+equilibrium, though a hot core can still stand there, held by its heat. Open dots: each ash's limiting value at the cold limit. Red: the
 temperature at which element 8 lights, 2.62 GK; heavier ash lights hotter still. (b) Each aged star of the mass
 ladders at $G$ = 10^−17^: its processed core when its hydrogen runs out (dot; open where its run stopped early, a lower
 bound) and grown by half again (bar top), against the cold limit. Red: past the limit already; orange: past it only if

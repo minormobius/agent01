@@ -72,7 +72,7 @@ function adiabat(rc, Tc) { const s0 = state(rc, Tc).s, rows = []; let T = Tc;
 const law = LAWS[d === 4 ? "pinned4" : "newton"], NR = 160, dr = 1 / NR, rr = Float64Array.from({ length: NR }, (_, i) => (i + 0.5) * dr), AREA = d === 4 ? 2 * Math.PI ** 2 : 4 * Math.PI;
 const shellV = rr.map((q) => AREA * q ** (d - 1) * dr), Km = new Float64Array(NR * NR); for (let i = 0; i < NR; i++) for (let j = 0; j < NR; j++) Km[i * NR + j] = law.kernel(rr[i], rr[j]);
 const K1 = rr.map((q) => law.kernel(1, q));
-const Gs = d === 4 ? +(kv.G ?? 1e-17) : 6.674e-11, Mest = BU.chandraMass(d, { G: Gs, mue: 1 / Ye }), Mcold = GS.chandrasekhar(d, { mue: 1 / Ye }).mass(Gs) * (SI.mu / 1.67262192369e-27) ** 0;
+const Gs = d === 4 ? +(kv.G ?? 1e-17) : 6.674e-11, Mest = BU.chandraMass(d, { G: Gs, mue: 1 / Ye }), Mcold = GS.chandrasekhar(d, { mue: 1 / Ye }).mass(Gs) * (1.67262192369e-27 / SI.mu) ** ((d + 1) / (d - 1)); // gscale counts in the proton mass, this gas in the atomic mass unit (A10 audit)
 function mass(H) { const hc = H.at(-1).h, rhoOfH = (h) => { if (h <= 0) return 0; let lo = 0, hi = H.length - 1; if (h >= H[hi].h) return H[hi].rho; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (H[m].h > h) hi = m; else lo = m; } const f = (h - H[lo].h) / (H[hi].h - H[lo].h); return Math.exp(Math.log(H[lo].rho) * (1 - f) + Math.log(H[hi].rho) * f); };
   let rho = rr.map((q) => rhoOfH(hc * (1 - q * q))), Rdm1 = 0, ch = 1, it = 0;
   for (; it < 400 && ch > 1e-7; it++) { const Phi = new Float64Array(NR); for (let i = 0; i < NR; i++) { let s = 0; for (let j = 0; j < NR; j++) s += Km[i * NR + j] * rho[j] * shellV[j]; Phi[i] = s; }
