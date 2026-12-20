@@ -70,6 +70,15 @@ const cards = {
       'Watch sunlight cross the ice of Conamara Chaos. Map temperature, sublimation and frost across a simulated Europa grounded in Galileo measurements.',
     alt: 'A simulation of sunlight reaching the ridges of Conamara Chaos, with deep blue shadows and golden sunlit slopes.',
   },
+  layers: {
+    path: 'paper/layers',
+    heading: 'From tides<br>to frost',
+    caption: 'Research note · Conamara',
+    title: 'From tides to frost — Europa Atlas',
+    description:
+      'Follow five physical models from Europa’s interior to a single patch of ice. Compare how ridges can shelter frost or accelerate its loss.',
+    alt: 'Maps of computed sublimation over a smooth slope and over generated ridges at Conamara Chaos.',
+  },
   paper: {
     heading: 'Inventing<br>Europa',
     caption: 'Working paper · 0.3',
@@ -82,12 +91,12 @@ const cards = {
 
 function head(key) {
   const { title, description, alt } = cards[key];
-  const url = origin + (key === 'home' ? '/' : '/' + key + '/');
+  const url = origin + (key === 'home' ? '/' : '/' + (cards[key].path ?? key) + '/');
   const image = origin + '/share/' + key + '.jpg';
   const tags = {
     description,
     'og:site_name': 'Europa Atlas',
-    'og:type': key === 'paper' ? 'article' : 'website',
+    'og:type': ['paper', 'layers'].includes(key) ? 'article' : 'website',
     'og:url': url,
     'og:title': title,
     'og:description': description,
@@ -121,7 +130,7 @@ function head(key) {
 }
 
 function sync(key, write = false) {
-  const file = resolve(root, key === 'home' ? '' : key, 'index.html');
+  const file = resolve(root, key === 'home' ? '' : (cards[key].path ?? key), 'index.html');
   const html = readFileSync(file, 'utf8');
   const old = html.match(/<head>[\s\S]*?<\/head>/)[0];
   const clean = old

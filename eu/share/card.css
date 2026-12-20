@@ -93,6 +93,12 @@ main > * {
   top: -175px;
   transform: rotate(-12deg);
 }
+.layers canvas {
+  top: -15px;
+  right: -34px;
+  width: 1320px;
+}
+.layers section,
 .frost section,
 .ice section,
 .ocean section,

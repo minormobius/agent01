@@ -1,3 +1,4 @@
+import './layers.test.mjs';
 import './frost.test.mjs';
 import './ocean.test.mjs';
 import './paper.test.mjs';
@@ -14,6 +15,9 @@ import { readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 share.check();
+for (const path of ['public/index.html', 'public/paper/index.html', 'public/frost/index.html'])
+  assert(readFileSync(path).includes('href="/paper/layers/"'));
+
 const data = (name) => JSON.parse(readFileSync('public/data/' + name + '.json'));
 const sites = data('sites'),
   images = data('images'),

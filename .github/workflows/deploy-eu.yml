@@ -58,6 +58,8 @@ jobs:
                curl -fsS https://eu.mino.mobi/frost/ | cmp - public/frost/index.html &&
                curl -fsS https://eu.mino.mobi/frost/budget.json | cmp - public/frost/budget.json &&
                curl -fsS https://eu.mino.mobi/paper/ | cmp - public/paper/index.html &&
+               curl -fsS https://eu.mino.mobi/paper/layers/ | cmp - public/paper/layers/index.html &&
+               curl -fsS https://eu.mino.mobi/paper/layers/layers.pdf | cmp - public/paper/layers/layers.pdf &&
                curl -fsS https://eu.mino.mobi/paper/rxiv.pdf | cmp - public/paper/rxiv.pdf &&
                curl -fsS https://eu.mino.mobi/terrain.wasm | cmp - public/terrain.wasm; then
               echo "Verified eu.mino.mobi"; exit 0

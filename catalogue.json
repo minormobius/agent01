@@ -7460,6 +7460,23 @@
         "simulation",
         "procgen"
       ]
+    },
+    {
+      "n": "From tides to frost",
+      "u": "https://eu.mino.mobi/paper/layers/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-20",
+      "b": "2026-12-20",
+      "surface": "eu",
+      "p": "Europa Atlas",
+      "d": "Follow one patch of Europa through five physical models. Test how infrared heating changes sublimation and see where the map uses Rattle.",
+      "tags": [
+        "science",
+        "simulation",
+        "procgen"
+      ]
     }
   ],
   "notListed": [

@@ -1,8 +1,8 @@
 # Europa Atlas
 
-Static assets in public/ serve eu.mino.mobi, /map/, /surface/, /interior/, /evolution/, /ocean/, /ice/, /frost/ and /paper/. The owning branch is
+Static assets in public/ serve eu.mino.mobi, /map/, /surface/, /interior/, /evolution/, /ocean/, /ice/, /frost/, /paper/ and /paper/layers/. The owning branch is
 claude/europa. The deploy job provisions the proxied DNS record, deploys the
-plain route and checks all nine pages and the compiled module. No runtime API,
+plain route and checks all ten pages and the compiled module. No runtime API,
 credentials, npm build or database. Run a static HTTP server in public/.
 
 ## Sources and refresh
@@ -37,6 +37,12 @@ means the program has no formal proof of source contracts. Native and
 browser tests check numerical behavior.
 
 
+Only /map/ loads the Rattle module. It calls column, row, ramp, haversine
+and kilometers. Clamp supports the last two bounded operations, ramp and
+haversine. Host code handles trigonometry, index rounding and masks. The
+JavaScript reference is a fallback. The terrain generator, physical
+solvers and WebGL shaders are separate from this map computation.
+
 ## Simulated surface
 
 Select the walking icon on /map/ and click anywhere, or start at
@@ -63,7 +69,7 @@ view. The browser address alone can be stale after walking.
   near the walker to 512 m at the horizon. The worker also builds
   scattered, bevelled ice blocks. The shaders in `public/surface/`
   use two shadow maps, orbital brightness for tint, synthetic fractures
-  and texture scans. The Sun is art-directed. The approximate direction
+  and texture scans. Sun controls are manual unless the link specifies an orbital phase. The approximate direction
   of Jupiter assumes synchronous rotation with zero libration.
 - `jupiter.jpg` is NASA/JPL/Space Science Institute PIA07782
   (https://images-assets.nasa.gov/image/PIA07782/PIA07782~orig.jpg).
@@ -213,6 +219,18 @@ node atlas.selftest.mjs
 python3 papers/frost/bundle.py
 ```
 
+## From tides to frost
+
+The /paper/layers/ research note uses a separate, three-page Typst proof.
+Keep papers/evolution/mirror.html and the paper reader links in sync.
+The archived 0.3 manuscript, independent audit and earlier bundles are unchanged.
+See papers/layers/README.md for reproduction. After editing the note, run
+`TYPST=/path/to/typst python3 papers/layers/render.py` then
+`node share/build.cjs layers`, `python3 papers/layers/bundle.py` and
+`node atlas.selftest.mjs`. To rebuild the comparison first run
+`node papers/layers/run.mjs` and `python3 papers/layers/figures.py`.
+Add --check to the numerical run for a byte comparison without edits.
+
 ## Link cards
 
 Every route has a static Open Graph and large-image Twitter preview, including
@@ -220,7 +238,7 @@ shared links with camera or model parameters. The image describes the tool
 itself. Edit share/metadata.cjs for the card text, share/card.css for the
 layout and share/art.js for the map projection and model views.
 
-From eu, run `node share/build.cjs` to render all nine JPEGs and refresh
+From eu, run `node share/build.cjs` to render all ten JPEGs and refresh
 the HTML heads. Pass one or more names such as `map paper` to render a subset.
 Use Node 22+, Playwright (tested with 1.62.1) and Chromium with WebGL 2.
 Set CHROMIUM to the executable path if it differs from /usr/bin/chromium.

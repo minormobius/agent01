@@ -2,3 +2,6 @@ public/paper/rxiv.pdf binary
 public/paper/page-*.svg -diff linguist-generated
 public/frost/*.bin binary
 public/frost/*.u8 binary
+public/paper/layers/*.bin binary
+public/paper/layers/*.pdf binary
+papers/layers/*.bin binary

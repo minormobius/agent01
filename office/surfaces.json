@@ -4667,6 +4667,15 @@
    "parent": "Europa Atlas"
   },
   {
+   "id": "From tides to frost",
+   "name": "From tides to frost",
+   "url": "https://eu.mino.mobi/paper/layers/",
+   "cat": "data",
+   "commits": 2,
+   "age": "hot",
+   "parent": "Europa Atlas"
+  },
+  {
    "id": "poll/evaluation.html",
    "name": "evaluation",
    "url": "https://poll.mino.mobi/evaluation.html",

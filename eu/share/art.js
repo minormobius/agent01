@@ -196,6 +196,22 @@ async function art(key) {
     map(c, scenario(select(worlds, new URLSearchParams())), 1, 59);
     main.append(c);
   }
+  if (key === 'layers') {
+    const { tile } = await import('/paper/layers/plot.mjs');
+    const data = await (await fetch('/paper/layers/loss.bin')).arrayBuffer();
+    const trace = await (await fetch('/paper/layers/trace.json')).json();
+    const c = plate(1320, 660);
+    const ctx = c.getContext('2d');
+    const n = trace.span;
+    for (const [i, style] of ['smooth', 'shear'].entries()) {
+      const k = trace.cases.findIndex(
+        (r) => r.style === style && r.seed === 1 && r.infrared === 1 && r.heat === 0.05,
+      );
+      const map = tile(new Float32Array(data, k * n * n * 4, n * n), n);
+      ctx.drawImage(map, 660 * i, 0, 660, 660);
+    }
+    main.append(c);
+  }
   if (key === 'paper') {
     for (const page of [1, 11, 7]) main.append(await load('/paper/page-' + page + '.svg'));
   }
