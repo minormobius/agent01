@@ -1,5 +1,6 @@
 import './ocean.test.mjs';
 import './paper.test.mjs';
+import share from './share/metadata.cjs';
 import './evolution.test.mjs';
 import './interior.test.mjs';
 import { sample, terrain } from './public/surface/world.mjs';
@@ -9,6 +10,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
+share.check();
 const data = (name) => JSON.parse(readFileSync('public/data/' + name + '.json'));
 const sites = data('sites'),
   images = data('images'),

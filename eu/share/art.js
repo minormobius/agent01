@@ -1,0 +1,174 @@
+// Rendered in a local Chromium tab at build time only.
+const rad = Math.PI / 180;
+const { sin, cos } = Math;
+const plate = (w, h = w) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+async function load(src) {
+  const image = new Image();
+  image.src = src;
+  await image.decode();
+  return image;
+}
+
+// A view of the same east-positive, simple cylindrical tiles shown by Leaflet.
+// The mapping from pixels to lat/lon is the inverse of project() below.
+async function surfaceMap() {
+  const atlas = plate(5120, 2560),
+    ctx = atlas.getContext('2d');
+  await Promise.all(
+    Array.from({ length: 32 }, async (_, i) => {
+      const x = i % 8,
+        y = Math.floor(i / 8);
+      ctx.drawImage(await load('/tiles/2-' + x + '-' + y + '.webp'), x * 640, y * 640);
+    }),
+  );
+  const globe = plate(2400, 1260),
+    g = globe.getContext('2d');
+  document.querySelector('main').append(globe);
+  const source = ctx.getImageData(0, 0, 5120, 2560).data;
+  const out = g.createImageData(globe.width, globe.height);
+  const cx = 1040,
+    cy = 328,
+    r = 562,
+    center = 188,
+    lat0 = -5 * rad;
+  function project(lon, lat) {
+    const a = (lon - center) * rad,
+      b = lat * rad;
+    return [cx + r * sin(a) * cos(b), cy - r * (sin(b) * cos(lat0) - cos(b) * cos(a) * sin(lat0))];
+  }
+  for (let j = 0; j < globe.height; j++)
+    for (let i = 0; i < globe.width; i++) {
+      const x = ((i + 0.5) / 2 - cx) / r,
+        y = (cy - (j + 0.5) / 2) / r;
+      if (x * x + y * y > 1) continue;
+      const z = Math.sqrt(1 - x * x - y * y);
+      const lon = center + Math.atan2(x, z * cos(lat0) - y * sin(lat0)) / rad;
+      const lat = Math.asin(z * sin(lat0) + y * cos(lat0)) / rad;
+      const u = Math.floor((lon * 5120) / 360),
+        v = Math.floor(((90 - lat) * 2560) / 180);
+      const luma = source[4 * (u + v * 5120)];
+      // A cool shadow / warm highlight display stretch. No elevation inference.
+      const tone = Math.max(0, Math.min(1, (luma - 74) / 122));
+      const light = Math.max(0.14, 0.07 + 0.54 * z + 0.55 * y - 0.71 * x);
+      const k = (j * globe.width + i) * 4;
+      out.data[k] = (6 + 261 * tone) * light;
+      out.data[k + 1] = (29 + 206 * tone) * light;
+      out.data[k + 2] = (51 + 153 * tone) * light;
+      out.data[k + 3] = 255;
+    }
+  g.putImageData(out, 0, 0);
+  g.scale(2, 2);
+  g.beginPath();
+  g.arc(cx, cy, r, 0, Math.PI * 2);
+  g.clip();
+  g.lineWidth = 1;
+  g.strokeStyle = '#fff6db66';
+  g.beginPath();
+  for (let lat = -60; lat <= 60; lat += 15) {
+    g.moveTo(...project(center - 90, lat));
+    for (let a = -89; a <= 90; a++) g.lineTo(...project(center + a, lat));
+  }
+  for (let lon = 30; lon <= 150; lon += 15) {
+    g.moveTo(...project(lon, -85));
+    for (let b = -84; b <= 85; b++) g.lineTo(...project(lon, b));
+  }
+  g.stroke();
+  g.beginPath();
+  g.arc(cx, cy, r - 1, 0, Math.PI * 2);
+  g.strokeStyle = '#ffe4bfba';
+  g.lineWidth = 2.6;
+  g.stroke();
+  const places = await fetch('/data/places.json').then((r) => r.json());
+  for (const [name, label, focus] of [
+    ['Rhadamanthys Linea', 'Rhadamanthys Linea'],
+    ['Cilix', 'Cilix Crater', true],
+    ['Yelland Linea', 'Yelland Linea'],
+  ]) {
+    const { lat, lon } = places.find((p) => p.name === name);
+    const [x, y] = project(lon, lat);
+    g.save();
+    g.translate(x, y);
+    g.fillStyle = '#ff794d';
+    g.lineWidth = 3;
+    g.strokeStyle = '#101622';
+    if (focus) {
+      g.beginPath();
+      g.arc(0, 0, 32, 0, 2 * Math.PI);
+      g.fillStyle = '#fc5b2399';
+      g.fill();
+      g.strokeStyle = '#ff7a44';
+      g.stroke();
+      g.beginPath();
+      g.moveTo(0, 1);
+      g.bezierCurveTo(-5, -8, -21, -22, -21, -35);
+      g.arc(0, -35, 21, Math.PI, Math.PI * 2);
+      g.bezierCurveTo(21, -22, 5, -8, 0, 1);
+      g.strokeStyle = '#2a1613';
+      g.fillStyle = '#ff7042';
+      g.fill();
+      g.stroke();
+      g.fillStyle = '#fff8eb';
+    }
+    g.beginPath();
+    g.arc(0, focus ? -35 : 0, focus ? 8 : 7, 0, 2 * Math.PI);
+    g.fill();
+    g.stroke();
+    g.font = '610 ' + (focus ? 32 : 25) + 'px Inter';
+    g.fillStyle = 'white';
+    g.lineJoin = 'round';
+    g.lineWidth = 5;
+    g.shadowColor = '#060609';
+    g.shadowBlur = 9;
+    g.strokeStyle = '#070b10c4';
+    const dy = focus ? 70 : 38;
+    g.textAlign = 'center';
+    g.strokeText(label, 0, dy);
+    g.fillText(label, 0, dy);
+    g.restore();
+  }
+}
+
+async function interior() {
+  const { makeFigure } = await import('/interior/cutaway.mjs');
+  const { interior } = await import('/interior/model.mjs');
+  const figure = makeFigure(plate(1), await load('/interior/hemispheres.jpg'));
+  figure.setModel(interior(), true);
+  const canvas = plate(1200);
+  canvas.getContext('2d').drawImage(figure.base, 6, 18, 1200, 1200, 0, 0, 1200, 1200);
+  document.querySelector('main').append(canvas);
+}
+
+async function ocean() {
+  const { evolve } = await import('/evolution/history.mjs');
+  const { flow, basin, settings } = await import('/ocean/model.mjs');
+  const { paint, particles } = await import('/ocean/map.mjs');
+  const f = flow(evolve().at(-1), basin(settings.seed), settings);
+  paint(f, null, 'current');
+  // The page seeds its trails deterministically before its first frame.
+  particles(f, false, true, 'current', true);
+  const canvas = plate(1440, 720),
+    g = canvas.getContext('2d');
+  for (const id of ['back', 'trails']) g.drawImage(document.getElementById(id), 0, 0, 1440, 720);
+  document.querySelector('main').append(canvas);
+}
+
+async function evolution() {
+  const { evolve } = await import('/evolution/history.mjs');
+  const { relief, templates } = await import('/evolution/terrain.mjs');
+  const { paintMap } = await import('/evolution/charts.mjs');
+  const end = evolve().at(-1);
+  paintMap(relief(templates(1610), end), 'floor', end);
+  document.querySelector('main').append(document.getElementById('field'));
+}
+
+async function art(key) {
+  const main = document.querySelector('main');
+  if (key === 'home') main.append(await load('/europa.jpg'));
+  if (key === 'map') await surfaceMap();
+  if (key === 'interior') await interior();
+  if (key === 'evolution') await evolution();
+  if (key === 'ocean') await ocean();
+  if (key === 'paper') {
+    for (const page of [1, 11, 7]) main.append(await load('/paper/page-' + page + '.svg'));
+  }
+}

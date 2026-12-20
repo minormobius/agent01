@@ -158,3 +158,24 @@ The mirror-europa-tangled workflow is pinned to the reviewed ZIP hash.
 It checks for an identical tree on re-runs and refuses to replace an existing
 tree. Future drafts need a separate release and a fast-forward update.
 Atlas deployments are independent of this snapshot.
+
+## Link cards
+
+Every route has a static Open Graph and large-image Twitter preview, including
+shared links with camera or model parameters. The image describes the tool
+itself. Edit share/metadata.cjs for the card text, share/card.css for the
+layout and share/art.js for the map projection and model views.
+
+From eu, run `node share/build.cjs` to render all seven JPEGs and refresh
+the HTML heads. Pass one or more names such as `map paper` to render a subset.
+Use Node 22+, Playwright (tested with 1.62.1) and Chromium with WebGL 2.
+Set CHROMIUM to the executable path if it differs from /usr/bin/chromium.
+The renderer uses only local Atlas assets. The map card projects the USGS
+tiles onto a globe and places markers using the IAU coordinates in places.json.
+Its shading and tint are decorative.
+
+After rebuilding the paper, run `node share/build.cjs paper` to capture the
+new proof, checking the version and page choices. For an unchanged proof,
+`node share/metadata.cjs --write` restores just the HTML metadata without a
+browser. Keeping this site step separate preserves the audited source ZIP.
+Run `node atlas.selftest.mjs` to check metadata and image sizes before deploying.
