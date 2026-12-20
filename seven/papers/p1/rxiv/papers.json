@@ -25,7 +25,7 @@
      "createdAt": "2026-12-20T00:00:00.000Z",
      "code": {
       "repo": "https://github.com/minormobius/agent01",
-      "commit": "b77f5aabac61567b6edbe367589314b84e8812ae",
+      "commit": "bf35b6301979e536dfdec18a78229be95e3418fe",
       "path": "seven/papers/p1",
       "reproduce": "node seven/papers/p1/build.mjs --check && node seven/papers/p1/test/ledger.selftest.mjs && python3 seven/lab/sos_check.py && python3 seven/lab/shadow_exact.py"
      }
