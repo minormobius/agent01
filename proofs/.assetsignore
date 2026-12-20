@@ -14,4 +14,9 @@ exotic/build-context.mjs
 seven/seven.selftest.mjs
 seven/CLAUDE.md
 seven/lab/
-seven/papers/
+# the paper's draft is served for review at /seven/papers/p1/paper.html (unlisted, noindex), with the
+# figures, PDF, source and audit sheets it links to; its build scripts, tests, probes and plan are not
+seven/papers/p1/*.mjs
+seven/papers/p1/probe/
+seven/papers/p1/test/
+seven/papers/p1/PLAN.md

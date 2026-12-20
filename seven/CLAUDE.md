@@ -27,6 +27,11 @@ the `seven/**` trigger path and the verify step from `deploy-proofs.yml`, `seven
 the proofs registry entry, and the lines in `proofs/.assetsignore`. The math deploy copies
 this directory whole, so keep `seven/lab/` and `seven/papers/` out of what it serves there too.
 
+**The paper's draft is served for the PI's review** at `proofs.mino.mobi/seven/papers/p1/paper.html` (unlisted,
+`noindex`, nothing on the page links to it), with its figures, PDF, source and audit sheets. `proofs/.assetsignore`
+keeps the build scripts, tests, probes and plan off. It is not published: the rxiv record is a separate step that
+needs the PI's go-ahead (see `papers/p1/PLAN.md`, P11).
+
 The page is a WebGL viewer in the chair44 layout with five tabs: `ends`, `forever`,
 `mason`, `4D`, `about`.
 
