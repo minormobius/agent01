@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Test atlas data, Rattle module and surface fits
+      - name: Test atlas data, Rattle module, surface fits and interior profiles
         run: node atlas.selftest.mjs
       - name: Install wrangler
         run: npm install --no-save wrangler@4
@@ -39,13 +39,15 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      - name: Verify atlas, map, simulated surface and terrain
+      - name: Verify atlas, map, simulated surface, interior and terrain
         run: |
           for attempt in {1..10}; do
             if curl -fsS https://eu.mino.mobi/ | grep -q 'Europa Atlas' &&
                curl -fsS https://eu.mino.mobi/map/ | grep -q 'Surface map' &&
                curl -fsS https://eu.mino.mobi/surface/ | grep -q 'Surface view' &&
                curl -fsS https://eu.mino.mobi/surface/world.mjs | cmp - public/surface/world.mjs &&
+               curl -fsS https://eu.mino.mobi/interior/ | grep -q 'Inside Europa' &&
+               curl -fsS https://eu.mino.mobi/interior/model.mjs | cmp - public/interior/model.mjs &&
                curl -fsS https://eu.mino.mobi/terrain.wasm | cmp - public/terrain.wasm; then
               echo "Verified eu.mino.mobi"; exit 0
             fi

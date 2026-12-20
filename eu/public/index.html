@@ -23,7 +23,8 @@
     <header>
       <a class="brand" href="/"><img src="mark.svg" alt="" />Europa Atlas</a>
       <nav aria-label="Main">
-        <a href="/" aria-current="page">Overview</a><a href="/map/">Map</a><a href="#data">Data sources</a>
+        <a href="/" aria-current="page">Overview</a><a href="/map/">Map</a><a href="/surface/">Surface</a
+        ><a href="/interior/">Interior</a><a href="#data">Data sources</a>
       </nav>
       <a class="external" href="https://mino.mobi"
         >mino.mobi <svg><use href="#up" /></svg
@@ -81,6 +82,16 @@
           Galileo SSI &nbsp; / &nbsp; PIA19048</a
         >
       </section>
+      <a href="/interior/" class="inside">
+        <canvas id="cut" width="420" height="420" aria-hidden="true"></canvas>
+        <div>
+          <h2>Inside Europa</h2>
+          <p>Explore the layers beneath the ice. Model temperature and pressure down to the center.</p>
+        </div>
+        <span
+          ><svg><use href="#arrow" /></svg
+        ></span>
+      </a>
       <section class="featured">
         <div class="title">
           <h2>Featured regions</h2>
@@ -179,5 +190,6 @@
       <a class="brand" href="/"><img src="mark.svg" alt="" />Europa Atlas</a><a href="/map/">Open map ↗</a>
     </footer>
     <script src="home.js"></script>
+    <script type="module" src="/interior/preview.js"></script>
   </body>
 </html>

@@ -1,8 +1,8 @@
 # Europa Atlas
 
-Static assets in public/ serve eu.mino.mobi, /map/ and /surface/. The owning branch is
+Static assets in public/ serve eu.mino.mobi, /map/, /surface/ and /interior/. The owning branch is
 claude/europa. The deploy job provisions the proxied DNS record, deploys the
-plain route and checks all three pages and the compiled module. No runtime API,
+plain route and checks all four pages and the compiled module. No runtime API,
 credentials, npm build or database. Run a static HTTP server in public/.
 
 ## Sources and refresh
@@ -72,3 +72,32 @@ view. The browser address alone can be stale after walking.
   https://polyhaven.com/a/marble_cliff_05 by Amal Kumar.
   `frost.jpg` is Normal GL from https://polyhaven.com/a/snow_03
   by Rob Tuytel.
+
+## Inside Europa
+
+The /interior/ page and landing thumbnail share a canvas diagram with
+orthographically projected, perpendicular cut planes. The surface image is
+the natural-color panel of NASA/JPL/DLR Galileo PIA00502, fetched from
+https://images-assets.nasa.gov/image/PIA00502/PIA00502~orig.jpg.
+Textures inside the cutaway are illustrative. The page exports PNG
+diagrams and CSV depth profiles. Share links carry model settings, depth,
+zoom and local ridge height. Update the default static exports
+`inside-europa.png` and `profile.csv` via Save diagram and Profile CSV
+from a desktop viewport after changes to the model or drawing.
+
+The four-layer, spherical scenario uses JPL JUP365 gravity and radius and
+solves for bulk rock density by mass balance. The normalized inertia
+comparison assumes hydrostatic equilibrium. A 29 km conductive ice shell,
+110 km combined ice and ocean layer, 450 km candidate core radius, 225 GW
+power in rock and 1.8 K freezing point depression are example inputs.
+Fit core size only minimizes the discrepancy with the 2021 inertia estimate
+over the displayed core-radius steps. It does not infer a unique structure.
+
+Pressure is analytic within each shell. Ice and rock have uniform volume
+heating with independent conductivities. Ice power is inferred from the
+temperature boundary conditions. The model uses a mixed ocean adiabat,
+an isothermal core and no phase change within layers. See the page for
+equations, sources and omissions. Local draft is an independent illustration
+of hydrostatic compensation with no flexural support. Run
+`node interior.test.mjs` for the physics checks or `node atlas.selftest.mjs`
+for all Europa checks. Keep calculated values out of the survey data.

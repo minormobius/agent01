@@ -1,3 +1,4 @@
+import './interior.test.mjs';
 import { sample, terrain } from './public/surface/world.mjs';
 import { reference } from './public/map/numeric.mjs';
 import assert from 'node:assert/strict';

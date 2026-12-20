@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Inside Europa — Europa Atlas</title>
+    <meta
+      name="description"
+      content="Explore a to-scale cutaway of Europa. Follow temperature, pressure and gravity from the ice to the center and test different interiors."
+    />
+    <meta property="og:image" content="https://eu.mino.mobi/interior/inside-europa.png" />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/base.css" />
+    <link rel="stylesheet" href="interior.css" />
+    <link rel="preload" as="image" href="hemispheres.jpg" />
+  </head>
+  <body>
+    <noscript>
+      <p>
+        <a href="inside-europa.png">View the cutaway diagram</a> or
+        <a href="profile.csv">download the default temperature and pressure profile</a>. Enable JavaScript to
+        adjust the model.
+      </p>
+    </noscript>
+    <header>
+      <a class="brand" href="/"><img src="/mark.svg" alt="" />Europa Atlas</a>
+      <nav aria-label="Main">
+        <a href="/">Overview</a><a href="/map/">Map</a><a href="/surface/">Surface</a
+        ><a href="/interior/" aria-current="page">Interior</a>
+      </nav>
+      <a class="sources" href="#science">Data sources <span aria-hidden="true">↓</span></a>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <h1>Inside Europa</h1>
+          <p>Explore one possible interior, from the frozen surface to the center.</p>
+        </div>
+        <div class="tools">
+          <button id="share" title="Copy a link to this model" aria-label="Copy a link to this model">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 4a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"
+              /></svg
+            ><span>Share</span>
+          </button>
+          <button
+            id="save"
+            title="Download the cutaway diagram as a PNG"
+            aria-label="Download the cutaway diagram as a PNG"
+          >
+            <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg
+            ><span>Save diagram</span>
+          </button>
+        </div>
+      </section>
+      <div class="explorer">
+        <figure>
+          <canvas
+            id="globe"
+            width="1700"
+            height="1240"
+            aria-label="Europa with one octant removed. Select a layer on the diagram or use the boundary controls below."
+            aria-describedby="composition"
+          ></canvas>
+          <figcaption>
+            <span
+              ><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="7" />
+                <path d="M12 2v5m0 10v5M2 12h5m10 0h5" />
+              </svg>
+              Select a layer or drag across the cut</span
+            ><span>To scale</span>
+          </figcaption>
+        </figure>
+        <section class="instrument" aria-label="Interior controls">
+          <div class="navrow">
+            <button class="tab" id="showProbe" aria-pressed="true" aria-controls="profiles">
+              Radial profile
+            </button>
+            <button class="tab" id="showModel" aria-pressed="false" aria-controls="assumptions">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 7h4m5 0h9m-18 10h9m5 0h4" />
+                <circle cx="9.5" cy="7" r="2.5" />
+                <circle cx="14.5" cy="17" r="2.5" /></svg
+              >Model settings
+            </button>
+          </div>
+          <div class="pane" id="profiles">
+            <div class="readhead">
+              <div>
+                <span class="mono">Depth</span>
+                <div class="depth">
+                  <input
+                    id="depth"
+                    type="number"
+                    aria-label="Depth below the surface in kilometers"
+                    min="0"
+                    max="1560.8"
+                    step="0.1"
+                    inputmode="decimal"
+                  />
+                  <span>km</span>
+                </div>
+              </div>
+              <div class="current"><strong id="layer"></strong><small id="radius"></small></div>
+            </div>
+            <div class="measures">
+              <div><span>Temperature</span><b id="temp"></b><small id="celsius"></small></div>
+              <div><span>Pressure</span><b id="pressure"></b><small id="atm"></small></div>
+            </div>
+            <div id="range" aria-label="Profile range">
+              <button aria-pressed="true" id="all">Full radius</button
+              ><button aria-pressed="false" id="shell">Ice &amp; ocean</button
+              ><button aria-pressed="false" id="liquid">Ocean only</button>
+            </div>
+            <canvas id="graph" width="800" height="350" aria-hidden="true"></canvas>
+            <input
+              id="probe"
+              aria-label="Depth below surface in kilometers"
+              type="range"
+              min="0"
+              max="1560.8"
+              step="0.1"
+            />
+            <div class="ends">
+              <span id="start">Surface</span><span>Depth (km)</span><span id="end">Center</span>
+            </div>
+            <div class="gravity">
+              <span>Gravity <b id="gravity"></b></span><button id="csv">Profile CSV ↓</button>
+            </div>
+          </div>
+          <div id="assumptions" class="pane" hidden>
+            <p>Change the layer sizes and heat budget. Europa’s measured mass stays fixed.</p>
+            <div id="parameters"></div>
+            <div class="fit">
+              <span>Inertia factor <b id="inertia"></b></span><span id="fit"></span>
+            </div>
+            <p id="check"></p>
+            <div class="controls">
+              <button id="reset">Reset</button
+              ><button
+                id="match"
+                title="Adjust only the core radius to best match Galileo’s inferred inertia"
+              >
+                Fit core size</button
+              ><button id="apply">View profile →</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div id="toast" role="status" hidden></div>
+      <section class="section boundaries">
+        <div>
+          <span class="mono eyebrow">Model results</span>
+          <h2>Layer boundaries</h2>
+          <p id="composition"></p>
+          <p id="summary"></p>
+          <p class="note">These are calculated scenarios. Select a boundary to inspect the profile.</p>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Boundary</th>
+              <th>Depth</th>
+              <th>Temp.</th>
+              <th>Pressure</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </section>
+      <section class="section tide">
+        <div>
+          <span class="mono eyebrow">Thermal model</span>
+          <h2>Where does the heat go?</h2>
+          <p>
+            Europa’s slightly eccentric orbit changes Jupiter’s pull. Repeated flexing turns some of that
+            motion into heat. Radioactive decay in rock adds more.
+          </p>
+          <p>
+            Ice conducts heat toward space. A circulating ocean moves heat with very little temperature
+            change. Deep in the rock, the temperature depends strongly on where heat is released and how
+            efficiently it escapes.
+          </p>
+        </div>
+        <div class="budget">
+          <h3>Heat needed to sustain this shell</h3>
+          <div id="bar"><div></div></div>
+          <div class="budgetrow">
+            <span>From rock <b id="rockHeat"></b></span><span>Generated in ice <b id="iceHeat"></b></span>
+          </div>
+          <p id="heatText"></p>
+          <button class="action" id="edit">Change the model →</button>
+        </div>
+      </section>
+      <section class="section relief" id="ridge">
+        <div>
+          <span class="mono eyebrow">Ice mechanics</span>
+          <h2>Under a ridge</h2>
+          <p>
+            The shape of the ice ceiling is its <em>basal topography</em>. A floating patch of thicker ice can
+            stand a little higher at the surface and extend much farther into the ocean.
+          </p>
+          <p>
+            Try a broad, freely floating rise. Nearby ice can also support a load by bending, and faults can
+            push ridges upward. Those effects break this simple relationship. A surface map alone cannot
+            reveal the underside.
+          </p>
+        </div>
+        <div class="draft">
+          <svg
+            viewBox="0 0 460 192"
+            aria-label="Schematic of a surface rise and the deeper floating ice root"
+            role="img"
+          >
+            <defs>
+              <linearGradient id="sheet" x2="0" y2="1">
+                <stop stop-color="#abc8d7" />
+                <stop offset="1" stop-color="#5188a4" />
+              </linearGradient>
+              <linearGradient id="sea" x2="0" y2="1">
+                <stop stop-color="#0b6393" />
+                <stop offset="1" stop-color="#0a263f" />
+              </linearGradient>
+            </defs>
+            <rect width="460" height="192" fill="#0c151d" />
+            <rect y="68" width="460" height="124" fill="url(#sea)" />
+            <path id="shape" fill="url(#sheet)" />
+            <path d="M0 39H460M0 90H460" stroke="#fff" opacity=".68" stroke-dasharray="4 5" />
+            <text x="17" y="26" id="up"></text>
+            <text x="17" y="70" fill="#071e2a">ICE</text>
+            <text x="17" y="115">OCEAN</text>
+            <text x="443" y="178" text-anchor="end" id="down"></text>
+          </svg>
+          <label for="rise">Surface rise <output id="riseOut"></output></label>
+          <input type="range" id="rise" min="0" max="200" step="5" value="100" />
+          <p id="ratio"></p>
+          <small>Local isostasy · schematic with exaggerated relief</small>
+        </div>
+      </section>
+      <section class="section" id="science">
+        <div>
+          <span class="mono eyebrow">Evidence &amp; methods</span>
+          <h2>What can a flyby tell us?</h2>
+          <p>
+            Flight paths reveal how mass is distributed. The magnetic response points to a conductor.
+            Microwave emission probes the ice. Many interiors can produce similar signals.
+          </p>
+        </div>
+        <div>
+          <details open>
+            <summary>Gravity and the rocky interior</summary>
+            <p>
+              <a href="https://ssd.jpl.nasa.gov/sats/phys_par/">JPL’s JUP365 solution</a> gives a mean radius
+              of 1,560.8 km and a gravitational parameter GM of 3,202.71210 km³/s². That means a mean density
+              near 3,013 kg/m³, far too dense to be mostly water.
+            </p>
+            <p>
+              A
+              <a href="https://doi.org/10.1016/j.icarus.2020.114187">reanalysis of Galileo tracking</a> gives
+              a normalized moment of inertia of 0.3547 ± 0.0024 assuming hydrostatic equilibrium. A separate
+              metal core remains uncertain. Try a zero core radius. Or vary the combined ice and ocean
+              thickness, then use <b>Fit core size</b> to find the nearest inertia match in this simplified
+              model. <a href="https://doi.org/10.1007/s11214-023-00990-y">Europa Clipper interior review</a>
+            </p>
+          </details>
+          <details>
+            <summary>Ice thickness and ocean evidence</summary>
+            <p>
+              <a href="https://doi.org/10.1038/s41550-025-02718-0">Juno microwave measurements</a> support a
+              conductive layer 29 ± 10 km thick in a pure ice model. Salt can lower that estimate, and warmer
+              convecting ice below could add thickness. This is a starting value for a uniform shell.
+            </p>
+            <p>
+              <a href="https://science.nasa.gov/mission/europa-clipper/why-europa-evidence-for-an-ocean/"
+                >Galileo’s induced magnetic field</a
+              >
+              strongly favors a global salty ocean. Its salinity and depth remain uncertain. We choose 110 km
+              of combined ice and ocean and a 450 km core radius to illustrate one mass distribution
+              consistent with the gravity estimate.
+            </p>
+          </details>
+          <details>
+            <summary>Pressure and gravity equations</summary>
+            <p>
+              Each layer has constant density. Ice, ocean and metal are set to 930, 1,030 and 7,000 kg/m³. The
+              rock density that reproduces Europa’s mass is <b id="density"></b>. C/(MR²) describes how
+              concentrated that mass is toward the center. The settings compare it with one published range,
+              which is sensitive to the equilibrium assumption.
+            </p>
+            <p>
+              At radius r, gravity g = GM(&lt;r)/r² depends on enclosed mass. We integrate dP/dr = −ρg through
+              each layer, starting at zero surface pressure. Gravity goes to zero at the center while pressure
+              reaches its maximum. Compression, rotation and local tidal stresses are omitted.
+            </p>
+          </details>
+          <details>
+            <summary>Temperature and heat transport</summary>
+            <p>
+              This one-dimensional, steady model fixes the mean surface at 100 K. The ice base follows the
+              <a href="https://iapws.org/technical-guidance/release/MeltSub">IAPWS ice Ih melting curve</a>
+              minus a chosen freezing point depression for salt. That offset is a simple approximation. The
+              ocean follows d ln T/dP = α/(ρcₚ), with α = 10⁻⁴ K⁻¹ and cₚ = 4,000 J/(kg K).
+            </p>
+            <p>
+              For outward power Q, dT/dr = −Q/(4πr²k). The rock releases heat uniformly by volume with
+              effective k = 3.5 W/(m K). The core contributes no net heat and is isothermal. The ocean
+              transports the rock power to the ice. We use k = 651/T W/(m K) in ice and solve for the uniform
+              internal heating that puts its base at melting. Additional ice heating is attributed to tides in
+              this scenario.
+            </p>
+            <p>
+              Real dissipation can be localized. Convection, melting, freezing and thermal history could
+              change the profile substantially. Extreme settings illustrate sensitivities and may imply
+              melting or implausible heat budgets. Deep temperatures are especially uncertain.
+              <a href="https://doi.org/10.1029/2026JE010021">Compare a published thermal inversion</a> and
+              <a href="https://doi.org/10.1029/2003JE002099">tidally heated convection models</a>.
+            </p>
+          </details>
+          <details>
+            <summary>Diagram and floating ice calculation</summary>
+            <p>
+              The globe uses Galileo’s natural-color view from
+              <a href="https://images.nasa.gov/details/PIA00502">PIA00502, NASA/JPL/DLR</a> with illustrative
+              shading. The cut removes one octant. Each face shows the modeled radii in orthographic
+              projection. Rock textures and colors are illustrative.
+            </p>
+            <p>
+              The ridge example assumes equal pressure at depth and no elastic strength. Extra draft divided
+              by surface rise is ρᵢ/(ρₒ − ρᵢ). The ice is treated as a floating column at constant local
+              gravity. It is a separate experiment with no effect on the radial profile.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer><a href="/">← Europa Atlas</a><a href="/map/">Open map</a></footer>
+    <script type="module" src="interior.js"></script>
+  </body>
+</html>

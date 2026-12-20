@@ -7358,6 +7358,23 @@
         "webgl",
         "procgen"
       ]
+    },
+    {
+      "n": "Inside Europa",
+      "u": "https://eu.mino.mobi/interior/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-20",
+      "b": "2026-12-20",
+      "surface": "eu",
+      "p": "Europa Atlas",
+      "d": "Probe a cutaway of Europa and model pressure, temperature and gravity from the ice to the center.",
+      "tags": [
+        "science",
+        "canvas",
+        "simulation"
+      ]
     }
   ],
   "notListed": [
