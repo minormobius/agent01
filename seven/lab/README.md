@@ -290,7 +290,8 @@ to 10⁻¹⁵ with no crossing at 6 to 10 layers. The 8-layer one is `sheets/fou
 (40,432 triangles, 0 of 29,060,513 pairs meeting) pass `verify4.py`. At 10 layers (105,875 triangles) four of five
 start angles come out clean and one has a single crossing, because two copies there lie 1.4·10⁻⁹ apart and the
 finishing steps move corners by 5·10⁻⁷: a computed solution is good to a certain depth and no further. The
-solutions are `sheets/circle_plain_64.npz` and `circle_plain_128.npz` (coefficients and matrices).
+solutions are `sheets/circle_plain_64.npz`, `circle_plain_128.npz` and `circle_plain_even_256.npz` (coefficients and
+matrices; the last keeps even modes only, to frequency 256, error 8·10⁻⁹).
 
 It is evidence, not a proof, and the proof is further off than it first looked: the linearised equation has a
 bounded right inverse in mean square but loses that bound once a derivative is measured (the smallest singular

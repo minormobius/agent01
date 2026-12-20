@@ -235,17 +235,23 @@ run keeps just the even modes (`--even`), which halves the work for the same res
 different first level, and since there are many solutions it lands on a slightly different one. Its errors, and
 the mean-square sizes of the solution and its derivatives, by the highest frequency kept:
 
-| highest frequency | 16 | 32 | 64 | 128 |
-|---|---|---|---|---|
-| largest error (s = 3) | 6.1·10⁻⁴ | 5.1·10⁻⁵ | 2.5·10⁻⁶ | 1.9·10⁻⁷ |
-| D | 0.115 | 0.112 | 0.118 | 0.117 |
-| first derivative | 0.261 | 0.262 | 0.278 | 0.277 |
-| second | 0.90 | 1.00 | 1.05 | 1.06 |
-| third | 5.8 | 7.1 | 7.3 | 7.4 |
-| fourth | 54 | 85 | 93 | 95 |
+| highest frequency | 16 | 32 | 64 | 128 | 256 |
+|---|---|---|---|---|---|
+| largest error (s = 3) | 6.1·10⁻⁴ | 5.1·10⁻⁵ | 2.5·10⁻⁶ | 1.9·10⁻⁷ | 8.0·10⁻⁹ |
+| change in D from the level before | | 1.5·10⁻² | 6.8·10⁻³ | 1.7·10⁻³ | 2.6·10⁻⁴ |
+| D | 0.1152 | 0.1115 | 0.1175 | 0.1169 | 0.1167 |
+| first derivative | 0.2610 | 0.2623 | 0.2776 | 0.2774 | 0.2771 |
+| second | 0.901 | 0.995 | 1.048 | 1.056 | 1.055 |
+| third | 5.84 | 7.11 | 7.33 | 7.38 | 7.37 |
+| fourth | 54 | 85 | 93 | 95 | 96 |
+| height rises with the angle at least | 0.072 | 0.082 | 0.066 | 0.0627 | 0.0627 |
 
-The derivatives settle through the fourth. So the computed solutions are not merely small: they are bounded in a
-norm with four derivatives as modes are added, which is what a smooth exact solution would look like.
+The first three derivatives settle to three figures and the fourth is settling. The last doubling changed the
+solution by 2.6·10⁻⁴ and left the smallest rate of rise where it was. So the computed solutions are not merely
+small: they are bounded in a norm with four derivatives as modes are added, which is what a smooth exact solution
+would look like. This solution is stored as `lab/sheets/circle_plain_even_256.npz`; a 9-layer sheet built from it
+is within 4·10⁻⁹ of unit before the finishing steps, which then move corners by 1.9·10⁻⁸ (no crossing, closest
+approach 2.25·10⁻⁶).
 
 With s = 3 the error falls by a factor of 16 to 18 each time K doubles, over the last three doublings. The rate
 follows s, which is what one sees when smooth solutions exist and the method is choosing among them. The
@@ -298,7 +304,7 @@ equation gives every layer at once.
 Do neighbouring copies fold over? Over one triangle of the closed surface the copies form a family of triangles
 moving with the angle. They sweep without folding if the three corners always move off the triangle's plane to
 the same side. The smallest such speed, over all 56 triangles and 720 angles, is 0.065 for the stored solution
-(0.085 before the correction, 0.051 for the even-mode run): positive, with room.
+(0.085 before the correction; 0.051 for the even-mode run at frequency 128 and 0.052 at 256): positive, with room.
 
 Any of these sheets is rebuilt from the stored solution by
 `python3 circle.py plain --load sheets/circle_plain_128.npz --layers 10 --angle 1.1 --polish --sheet out.json`.
