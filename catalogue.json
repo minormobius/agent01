@@ -7375,6 +7375,23 @@
         "canvas",
         "simulation"
       ]
+    },
+    {
+      "n": "Europa through time",
+      "u": "https://eu.mino.mobi/evolution/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-20",
+      "b": "2026-12-20",
+      "surface": "eu",
+      "p": "Europa Atlas",
+      "d": "Simulate 4.5 billion years of Europa’s thermal evolution and explore synthetic seafloor and ice relief.",
+      "tags": [
+        "science",
+        "simulation",
+        "procgen"
+      ]
     }
   ],
   "notListed": [

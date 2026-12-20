@@ -1,8 +1,8 @@
 # Europa Atlas
 
-Static assets in public/ serve eu.mino.mobi, /map/, /surface/ and /interior/. The owning branch is
+Static assets in public/ serve eu.mino.mobi, /map/, /surface/, /interior/ and /evolution/. The owning branch is
 claude/europa. The deploy job provisions the proxied DNS record, deploys the
-plain route and checks all four pages and the compiled module. No runtime API,
+plain route and checks all five pages and the compiled module. No runtime API,
 credentials, npm build or database. Run a static HTTP server in public/.
 
 ## Sources and refresh
@@ -101,3 +101,26 @@ equations, sources and omissions. Local draft is an independent illustration
 of hydrostatic compensation with no flexural support. Run
 `node interior.test.mjs` for the physics checks or `node atlas.selftest.mjs`
 for all Europa checks. Keep calculated values out of the survey data.
+
+## Evolution experiment
+
+The interactive /evolution/ page runs a two-reservoir enthalpy model from
+assembly to 4500 Myr. Its controls, definitions and four scenario presets
+live in public/evolution/history.mjs. Time is measured forward from
+assembly. The nominal orbit is prescribed. Ice and water use a common
+reference density. Do not feed these results into observed elevation maps
+or treat the current-day texture as an ancient surface reconstruction.
+The Rayleigh tests are conditional screens. No seafloor fault mechanics,
+magma transport, plate motion or hydrothermal vent locations are solved.
+The atlas links use ?case=reference, quiet, active or late, with optional
+overrides named after each control. Terrain is deterministic at a given
+seed, thermal history and time. Positive relief points radially outward
+on both interfaces. Coordinates are cell centers on a 540 by 270 grid.
+
+Run node evolution.test.mjs to check budgets, phases, step refinement,
+first crossings, repeatability and local layer ordering. Run
+node papers/evolution/build.mjs after changing the solver or presets
+to refresh the CSV experiments and the landing page sparkline.
+Use --check to verify these files. Run python papers/evolution/figures.py
+with NumPy and Matplotlib to render the plots locally. The manuscript
+itself is an unpublished working draft kept outside the public repository.

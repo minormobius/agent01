@@ -259,7 +259,12 @@ export function makeFigure(canvas, source) {
       g.fillStyle = inks[i];
       g.font = (compact ? 24 : 17) + 'px Plex,monospace';
       const suffix = i === 3 ? ' km radius' : ' km';
-      g.fillText(!w ? 'No core' : num(w) + suffix, lx, ty + (compact ? 44 : 35), W - lx - 2);
+      g.fillText(
+        w < 1e-8 ? (i === 1 ? 'Frozen' : 'No core') : num(w) + suffix,
+        lx,
+        ty + (compact ? 44 : 35),
+        W - lx - 2,
+      );
       bounds.push({ left: lx - 50, top: ty - 51, bottom: ty + 66 });
     }
   }

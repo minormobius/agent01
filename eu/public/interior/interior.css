@@ -803,3 +803,20 @@ footer {
     font-size: 10px;
   }
 }
+
+@media (max-width: 450px) {
+  .brand img {
+    display: none;
+  }
+  nav {
+    gap: 10px;
+  }
+}
+@media (max-width: 365px) {
+  nav {
+    gap: 7px;
+  }
+  nav a {
+    font-size: 11px;
+  }
+}

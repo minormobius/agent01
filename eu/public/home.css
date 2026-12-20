@@ -525,7 +525,8 @@ footer {
   border-bottom: 1px solid var(--line);
   padding: 20px 0;
 }
-#cut {
+#cut,
+.epochs {
   width: clamp(130px, 12vw, 195px);
   height: auto;
   flex: none;
@@ -576,7 +577,8 @@ footer {
     line-height: 1.4;
     margin-top: 6px;
   }
-  #cut {
+  #cut,
+  .epochs {
     width: 25vw;
   }
   .inside span {
@@ -602,5 +604,40 @@ footer {
   }
   .inside span {
     display: none;
+  }
+}
+
+@media (max-width: 1120px) {
+  nav {
+    position: static;
+    transform: none;
+    gap: 18px;
+  }
+}
+@media (max-width: 620px) {
+  nav {
+    gap: 11px;
+  }
+  nav a {
+    font-size: 12px;
+  }
+}
+@media (max-width: 450px) {
+  .brand img {
+    display: none;
+  }
+  .brand {
+    font-size: 16px;
+  }
+}
+@media (max-width: 365px) {
+  nav {
+    gap: 7px;
+  }
+  nav a {
+    font-size: 11px;
+  }
+  .brand {
+    font-size: 15px;
   }
 }
