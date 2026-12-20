@@ -1,0 +1,67 @@
+{
+ "at": "2026-12-20T09:29:51.164Z",
+ "changed": false,
+ "ok": true,
+ "sites": [
+  "agent-test",
+  "comma-pump",
+  "delve-graph",
+  "delve-rooms",
+  "delve-town",
+  "dice",
+  "gangs",
+  "garden",
+  "genre",
+  "handmade",
+  "humans",
+  "jams",
+  "keyholder",
+  "longevity",
+  "monochord",
+  "now",
+  "pluck",
+  "rack",
+  "rhizome",
+  "rk-kit",
+  "score",
+  "seam",
+  "sierpinski",
+  "sphere-conp",
+  "studio",
+  "wander"
+ ],
+ "errors": [],
+ "note": "unchanged since the last publish",
+ "skipped": [
+  "www/agent-test/round1/score.py: not a file type the corner serves",
+  "www/agent-test/round1/score_test.py: not a file type the corner serves",
+  "www/now/corrections.jsonl: not a file type the corner serves"
+ ],
+ "api": {
+  "live": [
+   "jams",
+   "roll",
+   "rooms"
+  ],
+  "held": [
+   {
+    "name": "play",
+    "why": "needs two parts' signatures on digest 6e5b19dd112d8b90; has none"
+   }
+  ]
+ },
+ "bots": {
+  "live": [
+   "miniphim-works"
+  ],
+  "held": []
+ },
+ "feeds": {
+  "live": [
+   "human-thread",
+   "humans",
+   "welcome-desk"
+  ],
+  "held": []
+ }
+}

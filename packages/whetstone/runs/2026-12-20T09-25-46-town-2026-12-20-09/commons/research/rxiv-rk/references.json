@@ -1,0 +1,1 @@
+{"references":[{"id":"plc-spec","text":"Bluesky PBC. DID PLC Method (did:plc), v0.1. Rotation keys are listed in descending authority; a higher-authority key may nullify operations signed by a lower one within 72 hours.","url":"https://web.plc.directory/spec/v0.1/did-plc","checked":"read","note":"read 2026-12-14"}]}
