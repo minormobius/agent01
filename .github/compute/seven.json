@@ -1,6 +1,6 @@
 {
- "run": "four-5",
- "why": "Four dimensions, fifth queue. Round four-4 took layer 9 to 27-30% grown on four chains (gaps 0.24 to 0.30, steps 0.015 to 0.05, still moving at the deadline); the fast chain is 16% in; the chain held at 0.5 finished eight layers at 0.498 and is 24% into layer 9; the chain held at 0.6 is 55% through layer 8 with its steps shrinking. Same commands and --out names, so every chain resumes.",
+ "run": "four-6",
+ "why": "Four dimensions, sixth queue. Round four-5: the chain held at 0.25 went from 30% to 60% through layer 9 at full steps and could finish it in this round; two of the three held at 0.35 are at 31% and 36%, the third and the chain held at 0.5 gained under half a percent with tiny steps; the chain held at 0.6 is 77% through layer 8 and moving at full steps again. Same commands and --out names, so every chain resumes.",
  "minutes": 330,
  "groups": [
   {
