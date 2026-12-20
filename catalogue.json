@@ -7409,6 +7409,23 @@
         "research",
         "simulation"
       ]
+    },
+    {
+      "n": "Ocean currents",
+      "u": "https://eu.mino.mobi/ocean/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-20",
+      "b": "2026-12-20",
+      "surface": "eu",
+      "p": "Europa Atlas",
+      "d": "Simulate ocean currents, sediment transport and ice melt beneath Europa’s ice shell.",
+      "tags": [
+        "science",
+        "simulation",
+        "procgen"
+      ]
     }
   ],
   "notListed": [

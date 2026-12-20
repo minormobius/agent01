@@ -401,6 +401,7 @@ dd {
   font-size: 14px;
 }
 .compare a,
+#toOcean,
 #methods a {
   color: var(--blue);
 }
@@ -543,6 +544,7 @@ dd {
   margin: 10px 0 24px;
   line-height: 1.7;
 }
+#toOcean:hover,
 #methods a:hover,
 .compare a:hover {
   text-decoration: underline;

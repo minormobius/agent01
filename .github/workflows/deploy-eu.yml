@@ -39,7 +39,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      - name: Verify atlas, map, simulated surface, interior, evolution, paper and terrain
+      - name: Verify atlas, map, simulated surface, interior, evolution, ocean, paper and terrain
         run: |
           for attempt in {1..10}; do
             if curl -fsS https://eu.mino.mobi/ | grep -q 'Europa Atlas' &&
@@ -51,6 +51,8 @@ jobs:
                curl -fsS https://eu.mino.mobi/evolution/ | grep -q 'Europa through time' &&
                curl -fsS https://eu.mino.mobi/evolution/history.mjs | cmp - public/evolution/history.mjs &&
                curl -fsS https://eu.mino.mobi/evolution/terrain.mjs | cmp - public/evolution/terrain.mjs &&
+               curl -fsS https://eu.mino.mobi/ocean/ | cmp - public/ocean/index.html &&
+               curl -fsS https://eu.mino.mobi/ocean/model.mjs | cmp - public/ocean/model.mjs &&
                curl -fsS https://eu.mino.mobi/paper/ | cmp - public/paper/index.html &&
                curl -fsS https://eu.mino.mobi/paper/rxiv.pdf | cmp - public/paper/rxiv.pdf &&
                curl -fsS https://eu.mino.mobi/terrain.wasm | cmp - public/terrain.wasm; then

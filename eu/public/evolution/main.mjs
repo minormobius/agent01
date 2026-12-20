@@ -189,6 +189,9 @@ function renderMap(force = false) {
     drawnTime = time;
   }
   section(grid, s, x, y);
+  const params = stateParams();
+  params.set('level', layer === 'roof' ? 'ice' : 'bed');
+  $('toOcean').href = '/ocean/?' + params;
 }
 function playback(on) {
   playing = on;
@@ -354,9 +357,9 @@ $('grid').onclick = () => {
   }
   download('synthetic-europa-' + seed + '-' + time + 'Myr.csv', rows.join('\n'));
 };
-$('share').onclick = async () => {
+function stateParams() {
   const name = nameFor(config);
-  const params = new URLSearchParams({
+  return new URLSearchParams({
     ...(name ? { case: name } : config),
     t: time,
     layer,
@@ -365,7 +368,9 @@ $('share').onclick = async () => {
     x,
     y,
   });
-  const url = location.origin + location.pathname + '?' + params;
+}
+$('share').onclick = async () => {
+  const url = location.origin + location.pathname + '?' + stateParams();
   try {
     await navigator.clipboard.writeText(url);
     $('share').querySelector('span').textContent = 'Copied';

@@ -1,8 +1,8 @@
 # Europa Atlas
 
-Static assets in public/ serve eu.mino.mobi, /map/, /surface/, /interior/, /evolution/ and /paper/. The owning branch is
+Static assets in public/ serve eu.mino.mobi, /map/, /surface/, /interior/, /evolution/, /ocean/ and /paper/. The owning branch is
 claude/europa. The deploy job provisions the proxied DNS record, deploys the
-plain route and checks all six pages and the compiled module. No runtime API,
+plain route and checks all seven pages and the compiled module. No runtime API,
 credentials, npm build or database. Run a static HTTP server in public/.
 
 ## Sources and refresh
@@ -127,3 +127,15 @@ record. Keep the preview and publication processes separate. See
 papers/evolution/README.md to rebuild the proof, HTML and source archive.
 Run node papers/evolution/build.mjs --check and node paper.test.mjs before
 shipping. The field names, section anchors and page count are checked.
+
+## Ocean currents
+
+The /ocean/ page imports the thermal history and candidate maps from
+/evolution/. Send the current basin, probe and epoch with the link in
+the geography section. The ocean worker coarsens the grid to 2°, solves
+two-layer circulation and integrates sediment volume and the ice response.
+All results are hypothetical. Keep the assumptions, test cases and
+limitations in public/ocean/methods.md current. After changing the model,
+run `node ocean.test.mjs`, update the table with
+`node papers/ocean/bench.mjs > papers/ocean/results.csv` and then run
+`python3 papers/ocean/bundle.py` to refresh the reproducibility archive.

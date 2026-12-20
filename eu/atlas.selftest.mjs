@@ -1,3 +1,4 @@
+import './ocean.test.mjs';
 import './paper.test.mjs';
 import './evolution.test.mjs';
 import './interior.test.mjs';
