@@ -88,11 +88,14 @@ if (process.argv.includes('--fields')) {
   record('histories.csv', histories);
   record('refinement.csv', refinement);
   const grid = [];
+  const thresholds = [0.1, 1, 10, 50];
+  const depthResults = [];
   for (const water of [7, 7.5, 8, 8.1, 8.3, 8.5])
     for (const bound of [15, 20, 25, 30, 35, 40])
       for (const onset of [0.5, 3.5]) {
         const frames = evolve({ water, bound, onset }),
           s = end(frames);
+        depthResults.push(thresholds.map((km) => frames.find((f) => f.ocean >= km)?.time));
         grid.push({
           water,
           bound,
@@ -104,6 +107,40 @@ if (process.argv.includes('--fields')) {
       }
   record('sensitivity.csv', grid);
   const pairs = grid.filter((row, i) => i % 2 === 0 && row.screen && grid[i + 1].screen);
+  const delays = [];
+  for (let i = 0; i < grid.length; i += 2) {
+    const a = grid[i],
+      b = grid[i + 1];
+    if (!a.screen || !b.screen) continue;
+    assert.equal(a.water, b.water);
+    assert.equal(a.bound, b.bound);
+    assert.ok(b.ocean_Myr < b.onset * 1000);
+    for (const [j, depth_km] of thresholds.entries()) {
+      const early_Myr = depthResults[i][j],
+        late_Myr = depthResults[i + 1][j];
+      assert.ok(Number.isFinite(early_Myr) && Number.isFinite(late_Myr));
+      delays.push({
+        water: a.water,
+        bound: a.bound,
+        depth_km,
+        early_Myr,
+        late_Myr,
+        delay_Myr: late_Myr - early_Myr,
+      });
+    }
+  }
+  record('crossings.csv', delays);
+  assert.equal(pairs.length, 11);
+  const manuscript = readFileSync(here('paper.md'), 'utf8');
+  for (const depth of thresholds) {
+    const diff = delays.filter((x) => x.depth_km === depth).map((x) => x.delay_Myr);
+    assert.equal(diff.length, pairs.length);
+    const extrema = [Math.min(...diff), Math.max(...diff)].map((t) => (t / 1000).toFixed(3));
+    assert.ok(
+      manuscript.includes('| ' + depth + ' km | ' + extrema.join(' | ') + ' |'),
+      'Update Table 4 for ' + depth + ' km',
+    );
+  }
   console.log('Controlled grid:', grid.length, 'runs,', pairs.length, 'pairs inside both intervals');
   console.log(check ? 'Verified paper data and home preview.' : 'Wrote paper data and home preview.');
 }

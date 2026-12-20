@@ -1,3 +1,4 @@
+import './paper.test.mjs';
 import './evolution.test.mjs';
 import './interior.test.mjs';
 import { sample, terrain } from './public/surface/world.mjs';

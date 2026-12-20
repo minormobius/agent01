@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Inventing Europa — Working paper · Europa Atlas</title>
+    <meta
+      name="description"
+      content="Read the working paper on Europa’s thermal evolution and synthetic ocean boundaries. Preview the rxiv Typst layout, inspect assumptions and reproduce the experiments."
+    />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/base.css" />
+    <link rel="stylesheet" href="view.css" />
+    <link rel="preload" as="image" href="page-1.svg" />
+  </head>
+  <body>
+    <svg style="width: 0; height: 0; position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></symbol>
+        <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></symbol>
+        <symbol id="archive" viewBox="0 0 24 24">
+          <path d="M3 6h7l2 2h9v12H3ZM3 6V4h7l2 2h7v2M9 14h6" />
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <a class="brand" href="/"><img alt="" src="/mark.svg" />Europa Atlas</a>
+      <nav aria-label="Main">
+        <a href="/">Overview</a><a href="/map/">Map</a><a href="/surface/">Surface</a
+        ><a href="/interior/">Interior</a><a href="/evolution/">Evolution</a
+        ><a href="/paper/" aria-current="page">Paper</a>
+      </nav>
+      <a class="external" href="/evolution/"
+        >Open simulator <svg><use href="#up" /></svg
+      ></a>
+    </header>
+    <main>
+      <aside>
+        <div class="mono tag"><i></i>Working draft <span>0.2</span></div>
+        <h1>Inventing Europa</h1>
+        <p class="sub">Heat, water and the two faces of a hidden ocean</p>
+        <p class="meta">20 Dec 2026 &nbsp; · &nbsp; 8 pages &nbsp; · &nbsp; 20 sources</p>
+        <div class="files">
+          <a class="pdf" href="rxiv.pdf" target="_blank" rel="noopener"
+            ><svg><use href="#up" /></svg>Open PDF</a
+          >
+          <a href="europa.zip" download title="Download Markdown, Typst, figures, code and data"
+            ><svg><use href="#archive" /></svg>Source ZIP</a
+          >
+        </div>
+        <nav id="chapters" aria-label="Contents">
+          <div class="mono">Contents</div>
+          <a href="#page-1" data-text="abstract">Abstract &amp; scope</a>
+          <a href="#page-2" data-text="methods">Model &amp; methods</a>
+          <a href="#page-3" data-text="heating-and-transport">Heating &amp; transport</a>
+          <a href="#page-4" data-text="inventing-two-ocean-boundaries">Ocean boundaries</a>
+          <a href="#page-5" data-text="fig-1">Four simulated histories</a>
+          <a href="#page-6" data-text="a-controlled-comparison">When does an ocean form?</a>
+          <a href="#page-7" data-text="fig-3">Synthetic maps &amp; limits</a>
+          <a href="#page-8" data-text="references">References</a>
+        </nav>
+        <div class="note">
+          <p>
+            Typeset with <a href="https://rxiv.mino.mobi/spec/">rxiv’s Typst renderer</a>. This preview has no
+            publication record or peer review.
+          </p>
+          <a href="SOURCES.md" download
+            >Source guide <svg><use href="#export" /></svg
+          ></a>
+          <a href="crossings.csv" download
+            >Threshold data <svg><use href="#export" /></svg
+          ></a>
+        </div>
+      </aside>
+      <section aria-label="Draft reader" class="reader">
+        <div class="toolbar">
+          <div class="switch" role="group" aria-label="Reading format">
+            <button id="proof" aria-pressed="true" title="Show the typeset pages">
+              Typst<span> proof</span>
+            </button>
+            <button id="flow" aria-pressed="false" title="Read as resizable text">Text</button>
+          </div>
+          <div class="stepper" aria-label="Pages">
+            <button id="prev" aria-label="Previous page">
+              <svg viewBox="0 0 24 24"><path d="m6 14 6-6 6 6" /></svg>
+            </button>
+            <span id="status" aria-live="polite"><span id="number">1</span> / 8</span>
+            <button id="next" aria-label="Next page">
+              <svg viewBox="0 0 24 24"><path d="m6 10 6 6 6-6" /></svg>
+            </button>
+          </div>
+          <a class="open-source" href="paper.md" hidden download
+            >Markdown <svg><use href="#export" /></svg
+          ></a>
+          <div class="zoom" role="group" aria-label="Zoom">
+            <button id="less" aria-label="Zoom out">−</button
+            ><button id="fit" aria-label="Reset zoom" title="Reset zoom">100%</button
+            ><button id="more" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+        <div class="scroll" id="scroller" tabindex="0" aria-label="Scroll to read the paper">
+          <div id="pages">
+            <img
+              src="page-1.svg"
+              alt="Page 1. Abstract and scope"
+              id="page-1"
+              fetchpriority="high"
+              width="595"
+              height="842"
+            />
+            <img
+              src="page-2.svg"
+              alt="Page 2. Reservoirs and initial state"
+              id="page-2"
+              loading="lazy"
+              width="595"
+              height="842"
+            />
+            <img
+              src="page-3.svg"
+              alt="Page 3. Heating and transport"
+              id="page-3"
+              loading="lazy"
+              width="595"
+              height="842"
+            />
+            <img
+              src="page-4.svg"
+              alt="Page 4. Inventing two ocean boundaries"
+              id="page-4"
+              loading="lazy"
+              width="595"
+              height="842"
+            />
+            <img
+              src="page-5.svg"
+              alt="Page 5. Comparison of four thermal histories"
+              id="page-5"
+              loading="lazy"
+              width="595"
+              height="842"
+            />
+            <img
+              src="page-6.svg"
+              alt="Page 6. A controlled experiment with different times of tidal onset"
+              id="page-6"
+              loading="lazy"
+              width="595"
+              height="842"
+            />
+            <img
+              src="page-7.svg"
+              alt="Page 7. Seafloor and ice maps, limits and reproducibility"
+              id="page-7"
+              loading="lazy"
+              width="595"
+              height="842"
+            />
+            <img
+              src="page-8.svg"
+              alt="Page 8. References"
+              id="page-8"
+              loading="lazy"
+              width="595"
+              height="842"
+            />
+          </div>
+          <article id="text" hidden>
+            <h1>Inventing Europa</h1>
+            <p class="subtitle">Heat, water and the two faces of a hidden ocean</p>
+            <p class="status">Europa Atlas · Working draft for review · 20 December 2026</p>
+            <!--MANUSCRIPT-->
+          </article>
+        </div>
+      </section>
+    </main>
+    <script src="view.js" defer></script>
+  </body>
+</html>

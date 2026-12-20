@@ -36,3 +36,25 @@ then ice, with 270 rows by 540 columns, starting northwest at the dateline
 and moving east by cell centres. Units are km above each mean surface.
 These fields use the reference preset at 4500 Myr and seed 1610. They are
 entirely synthetic. Geographic fields never change the thermal model.
+
+## Working paper
+
+The draft at /paper/ is public on Europa Atlas. No article or version has
+been submitted to rxiv. References are CSL-JSON. See SOURCES.md for a guide.
+The source ZIP includes the editable paper, data, solver and Typst input.
+
+The first-depth analysis in crossings.csv uses both members of every pair
+inside the endpoint intervals, including the liquid requirement. It
+records the first crossing of 0.1, 1, 10 and 50 km on the original 1 Myr
+grid, with the early crossing time subtracted from the late crossing time.
+The same 11 pairs contribute to all four thresholds. build.mjs compares
+the extremes with Table 4 in paper.md.
+
+Run python papers/evolution/render.py --typst /path/to/typst from eu to
+regenerate /paper/ from reader.html and the manuscript. This requires
+Typst 0.15.1 with mitex 0.2.7, Python 3, Node 22+, tar and Git access to
+the rxiv revision pinned in the script. The script uses a disposable copy
+of its pack, prerender and typeset tools with a local draft adapter. The
+draft URL replaces the unpublished record identifier in the print header.
+The PDF and SVG pages use the same generated Typst source. The Text view
+uses the same HTML with local citations, MathML and figures.

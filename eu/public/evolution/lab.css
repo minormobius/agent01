@@ -758,3 +758,18 @@ button:disabled {
   opacity: 0.48;
   cursor: default;
 }
+
+@media (max-width: 1120px) {
+  .intro .tools {
+    gap: 6px;
+  }
+  .intro .tools .action {
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 365px) {
+  .intro .tools .action {
+    padding-inline: 7px;
+    gap: 5px;
+  }
+}

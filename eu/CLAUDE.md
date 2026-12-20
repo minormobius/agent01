@@ -1,8 +1,8 @@
 # Europa Atlas
 
-Static assets in public/ serve eu.mino.mobi, /map/, /surface/, /interior/ and /evolution/. The owning branch is
+Static assets in public/ serve eu.mino.mobi, /map/, /surface/, /interior/, /evolution/ and /paper/. The owning branch is
 claude/europa. The deploy job provisions the proxied DNS record, deploys the
-plain route and checks all five pages and the compiled module. No runtime API,
+plain route and checks all six pages and the compiled module. No runtime API,
 credentials, npm build or database. Run a static HTTP server in public/.
 
 ## Sources and refresh
@@ -122,5 +122,8 @@ first crossings, repeatability and local layer ordering. Run
 node papers/evolution/build.mjs after changing the solver or presets
 to refresh the CSV experiments and the landing page sparkline.
 Use --check to verify these files. Run python papers/evolution/figures.py
-with NumPy and Matplotlib to render the plots locally. The manuscript
-itself is an unpublished working draft kept outside the public repository.
+with NumPy and Matplotlib to render the plots locally. The working paper is public on the Atlas at /paper/. It has no AT Protocol
+record. Keep the preview and publication processes separate. See
+papers/evolution/README.md to rebuild the proof, HTML and source archive.
+Run node papers/evolution/build.mjs --check and node paper.test.mjs before
+shipping. The field names, section anchors and page count are checked.

@@ -1,0 +1,45 @@
+# Source and assumption guide
+
+The keys match citations in paper.md and the 20 records in references.json. The bundle stores bibliographic metadata and links. It includes no third-party full texts. Where sources disagree or emphasize different mechanisms, the experiment retains the uncertainty.
+
+## Measured quantities and conditional comparisons
+
+| Key and location | How the draft uses it |
+|---|---|
+| [jpl · JPL planetary satellite physical parameters](https://ssd.jpl.nasa.gov/sats/phys_par/), Jupiter, Europa, JUP365 | Uses mean radius 1560.8 km and gravitational parameter 3202.7121 km³/s². The spherical mass uses the adopted gravitational constant. |
+| [orbit · Williams](https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html), orbital parameters, Galilean satellites | Rounds 3.551181 days to 3.551 days. The tabulated eccentricity is rounded to 0.009. The simulation imposes a terminal eccentricity near this scale and uses 0.0094 as its reference setting. |
+| [ocean · Roberts et al.](https://doi.org/10.1007/s11214-023-00990-y), induction discussion | Supports the presence of a conducting subsurface layer interpreted as salty liquid water. The simulation tests only whether liquid exists. It does not fit the induction signal. |
+| [gravity · Gomez Casajus et al.](https://doi.org/10.1016/j.icarus.2020.114187) and [dynamics §2.4](https://doi.org/10.1007/s11214-026-01293-8) | Galileo tracking gives normalized inertia 0.3547 ± 0.0024 if the shape is hydrostatic. It is a model-dependent comparison, with no compulsory core radius. |
+| [juno · Levin et al.](https://doi.org/10.1038/s41550-025-02718-0), abstract and pure-ice interpretation | Juno microwave radiometry favors a 29 ± 10 km conducting layer for idealized pure ice. A salt correction alone may change this estimate by several km. Direct comparison with water-equivalent thickness is approximate. Online publication was in December 2025, with the volume dated 2026. |
+
+## Mechanisms, equations and alternatives
+
+| Key and location | What it supports and what remains open |
+|---|---|
+| [origin · Nimmo, Canup et al.](https://doi.org/10.1007/s11214-026-01295-6) | Accretion in Jupiter's disk and thermal histories. The numerical initial condition is a fully assembled body. |
+| [metamorphic · Melwani Daswani et al.](https://doi.org/10.1029/2021GL094143) | Interior release of volatiles can supply ocean water. The present exercise does not track dissolved species. |
+| [trinh · Trinh et al.](https://doi.org/10.1126/sciadv.adf3955) | Slow cold evolution can produce water release and late or incomplete core formation. We simplify to bulk temperatures and irreversible ramps. |
+| [petricca · Petricca et al.](https://doi.org/10.1038/s41550-024-02469-4) | A partially differentiated body deserves consideration. Densities here follow mass closure with selected uniform endmembers. |
+| [rad · McDonough et al.](https://doi.org/10.1029/2019GC008865), [preprint](https://arxiv.org/abs/1912.04655), table 2, NNDC column | Supplies the four decay half-lives only. The authors compare two sets of half-lives. This code consistently uses the first column. Present abundances are uncertain. |
+| [dynamics · Nimmo, Ermakov et al.](https://doi.org/10.1007/s11214-026-01293-8), equations 1–2 and §§2.2–2.4 | Small-eccentricity tidal power at zero obliquity, Rayleigh number, order-of-magnitude rock threshold and possibility of greater polar ice heating. The fixed tidal response, partition, effective viscosity and relief functions remain assumptions. |
+| [ice · Tobie et al.](https://doi.org/10.1029/2003JE002099) | Convective ice with distributed tidal heating can change the lid thickness. That alternative is omitted from the principal model. |
+| [tidal · Běhounková et al.](https://doi.org/10.1029/2020GL090077) and [mag · Green et al.](https://doi.org/10.1038/s41550-025-02508-8) | Read together when discussing the generation of partial melt and the separate challenge of magma reaching the seafloor. The model ends at the thermal proxy. |
+| [byrne · Byrne et al.](https://doi.org/10.1038/s41467-025-67151-3) | Low expected driving stresses relative to rock strength argue against widespread active seafloor faulting today. We do not resolve a lithospheric stress field. |
+| [darcy · Lapwood](https://doi.org/10.1017/S030500410002452X) | Classical thermal convection threshold for an ideal saturated porous layer. Its boundary conditions need not hold at an ocean interface. |
+| [hydro · Fisher et al.](https://doi.org/10.1029/2023JE008202) | Gravity, permeability and connectivity matter for hydrothermal flow. A positive screen cannot demonstrate an active vent. |
+
+## Closely related work
+
+| Key | Relationship to this draft |
+|---|---|
+| [orbitheat · Hussmann and Spohn (2004)](https://doi.org/10.1016/j.icarus.2004.05.020) | Examined thermal and orbital evolution of Io and Europa. Our simple eccentricity history is prescribed and has no dynamical feedback. |
+| [seafloor · Koh et al. (2022)](https://doi.org/10.3847/PSJ/ac82aa) | Generated hypothetical seafloor topography, including planetary analogs, and calculated its observable gravity signal. Our fields preserve layer means but lack such an observation model. |
+| [mantleice · Lemasquerier et al. (2023)](https://doi.org/10.1029/2023AV000994) | Simulated heat transfer through the rotating ocean and its effects on ice thickness. Our local correlation and large-scale angular pattern are imposed by the generator. |
+
+## Assumptions to revisit before publication
+
+- **Forcing.** We chose 4.5 Gyr duration, four present-day heat shares, 3.5 pW/kg dry normalization, fixed 0.00135 tidal factor, 200 Myr eccentricity ramp, 8% rock partition and the input ranges. Their purpose is to generate a variety of trajectories. The reference is an example.
+- **Materials.** The effective heat capacities, enthalpy costs, uniform densities, thresholds for water release and metal separation, reversible melt window, reference temperatures, conductivities and viscosity law are prescribed. Transport uses representative constants. Treat these as sensitivity parameters. In particular, the nominal 268 K melt temperature stands in for unresolved chemistry and pressure.
+- **Motion.** The conductive reference length, Nusselt closure, properties of water in pores and idealized 500 m porous bed require sensitivity analysis. Fluid circulation cannot transport energy back into this calculation. The current seafloor could be impermeable.
+- **Maps.** The amplitudes, correlation, spherical noise, ridges, angular tide weighting, memory integrals, clipping and seeds are invented. The cell coordinates are reproducible but cannot be used as measured geology. The companion cutaway alone uses [PIA00502](https://images.nasa.gov/details/PIA00502) from NASA/JPL/DLR as an exterior texture.
+- **Selection.** The two histories featured in the abstract were chosen after exploratory runs. The CSV files retain all 72 sweep members, including failures. There is no posterior or confidence level on the 1.307 Gyr difference.

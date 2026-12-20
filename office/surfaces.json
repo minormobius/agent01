@@ -4631,6 +4631,15 @@
    "parent": "Europa Atlas"
   },
   {
+   "id": "Inventing Europa",
+   "name": "Inventing Europa",
+   "url": "https://eu.mino.mobi/paper/",
+   "cat": "data",
+   "commits": 2,
+   "age": "hot",
+   "parent": "Europa Atlas"
+  },
+  {
    "id": "poll/evaluation.html",
    "name": "evaluation",
    "url": "https://poll.mino.mobi/evaluation.html",

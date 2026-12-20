@@ -7392,6 +7392,23 @@
         "simulation",
         "procgen"
       ]
+    },
+    {
+      "n": "Inventing Europa",
+      "u": "https://eu.mino.mobi/paper/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-20",
+      "b": "2026-12-20",
+      "surface": "eu",
+      "p": "Europa Atlas",
+      "d": "Read the Europa Atlas working paper, inspect the rxiv Typst proof and reproduce the ocean timing experiments.",
+      "tags": [
+        "science",
+        "research",
+        "simulation"
+      ]
     }
   ],
   "notListed": [

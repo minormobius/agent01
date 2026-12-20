@@ -641,3 +641,28 @@ footer {
     font-size: 15px;
   }
 }
+
+.folio {
+  position: relative;
+  width: clamp(130px, 12vw, 195px);
+  aspect-ratio: 1.3;
+  flex: none;
+}
+.folio img {
+  width: 48%;
+  left: 10%;
+  top: 4%;
+  position: absolute;
+  transform: rotate(-11deg);
+  box-shadow: 1px 3px 14px #0008;
+}
+.folio img + img {
+  left: 42%;
+  top: 7%;
+  transform: rotate(10deg);
+}
+@media (max-width: 620px) {
+  .folio {
+    width: 25vw;
+  }
+}
