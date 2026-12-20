@@ -33,7 +33,7 @@ The page is a WebGL viewer in the chair44 layout with five tabs: `ends`, `foreve
 ## Run this first
 
 ```bash
-node seven/seven.selftest.mjs    # ~16 s, 186 checks
+node seven/seven.selftest.mjs    # ~17 s, 214 checks
 ```
 
 `preflight.mjs` picks it up automatically for changed dirs. After touching the paper: `node seven/papers/p1/build.mjs && node seven/papers/p1/pdf.mjs && node seven/papers/p1/test/ledger.selftest.mjs`.
@@ -48,6 +48,7 @@ node seven/seven.selftest.mjs    # ~16 s, 186 checks
 | `data.js` | witnesses found offline (SAT solver, random search). Nothing in it is trusted; the selftest and the page lay every triangle again |
 | `grown.js` | the 7-layer never-rejoining sheet grown off the lattice by `lab/`: one position per corner, in `disk(7)` order. Not trusted either; `fold.js` audits it on the page and in the selftest |
 | `page.js` | the viewer. It decides what to draw and holds no mathematics |
+| `stair.js` | the 4D staircase as the main page shows it, built on `circle/sheet.js` and `circle/data-d4.js`: the floor plan (the periodic base surface: stars, the 56 triangles of a repeat, a block of repeats), how many corners of the sheet lie over each place, the six kinds of six-edge loop round a tunnel, and `ribbon()`, the collar round such a loop followed lap after lap through the endless sheet by the sheet's own formula. No drawing |
 | `circle/` | a second page, `/seven/circle/`: the 4D sheet on 24 circles (`lab/circle.py` over the base from `lab/base4.py`), eight layers, turned by hand, over either of two bases: `data-d4.js` (the default: a base on the D4 lattice, from `lab/d4base.py`) and `data.js` (the curved base from `lab/base4.py`, `?base=curved`). Both are written by `lab/export_circle.py` and are not trusted; `sheet.js` rebuilds the sheet at any start angle (no drawing); `main.js` draws it. The slice, twist pad and ana/kata lever are copied from kata's TENTACLE (`kata/tentacle/`, on the kata branch), because a page cannot import across surfaces |
 | `lab/` | python (numpy, scipy) that made `grown.js`: the unzip experiment and the growers (`grow.py`; `grow2.py`, which can go back and resume; `finish.py`, the small-step method that closed layer 7), and the four-dimensional side: `four.py` (the grower in R^4), `unzip4.py` (unzip in R^4), `leaf4.py` (a 4D sheet from a formula, edges nearly unit), `circle.py` (the equation on 24 circles that would make it exactly unit), `base4.py` (a periodic base surface in R^4 with no self-stress, for `circle.py --base`), `d4base.py` (the same with every corner on the D4 lattice, by exhaustive search), `sos.py` and `sos_check.py` (a sum-of-squares certificate that the lattice base has no self-stress in any unitary representation of its surface group, and its exact check), `shadow_exact.py` (the lattice base's shadow is embedded, in exact arithmetic), `sheetgap.py` and `verify4.py`. Not served. Long runs go through `.github/compute/seven.json` to GitHub's runners and come back on the `seven-data` branch. Read [`lab/README.md`](lab/README.md) |
 | `papers/p1/` | the plan for a paper on this problem ([`PLAN.md`](papers/p1/PLAN.md)), its prior-art note, the argument for d ≥ 5 written out (`NOTE-dimensions.md`), three unaudited arguments about what an endless sheet cannot be and a nearly-unit sheet in R^4 that goes on for ever (`NOTE-four.md`; `probe/rep.py` and `lab/leaf4.py` check its numbers), the first audit sheet (`AUDIT.md`, asked of Astra by board card `c-71dfbed7cf1d4` on `four-d`), the second, for four dimensions (`AUDIT-2.md`, card `c-a0b3edfda7318`), a third for the argument for a unit sheet in R^4 (`AUDIT-3.md`, card `c-e446a0a837c57`), a fourth for the draft paper itself (`AUDIT-4.md`, card `c-7a614b3ce9995`, not yet answered), and `probe/greedy.py`, random growth in d dimensions. Not served. Astra answered all three (2026-12-19 and 20); the verdicts and what was changed are at the top of each sheet. **The paper's first draft is here too**: edit `text.md` only; `values.mjs` is the ledger of its numbers (computed ones worked out on each build, measured ones with the lab command that prints them), `figures.mjs` draws `fig/`, `build.mjs` writes `DRAFT.md` and `paper.html`, `pdf.mjs` prints `paper.pdf`, and `test/ledger.selftest.mjs` (26 checks) fails if the built files are stale. `data/base.json` is the lattice base as a table, the paper's appendix A |
@@ -70,6 +71,7 @@ node seven/seven.selftest.mjs    # ~16 s, 186 checks
 | unknowns − equations for a closed sheet of 24 corners | −18 in 3D, +2 in 4D |
 | knotted corners in 4D | explicit corners of 7 and of 6 with determinant 3 in 24 views, 3 crossings in the plainest; no knotted corner of 5 in 1,000+ tries |
 | the sheets on 24 circles (`circle/data.js`, `circle/data-d4.js`) | each: 8 layers, 15,435 triangles, seven at each of 4,264 corners, Euler number 1; all 26,607 edges within 5e-9 (2e-9 on the lattice base) of 1 at four start angles, off by over 2% (5%) without the correction; angles agree along every edge; copies over one base triangle in the same order at all three corners; half a turn more of the start angle gives the same sheet; at four layers the 61 pairs of corners over one place swap order 106 times as the start angle runs through one period π (one turn of the page's ring) |
+| the staircase views (`stair.js`) | floor plan: 24 corners, 56 unit triangles to a repeat, 84 edges each on two triangles, periods equal to the lattice base's; most corners over one place by layer 1, 1, 2, 2, 5, 8, 13, 30; every corner within 0.10 of its place on the floor plan; 144 six-edge tunnel loops, 24 of each of six kinds, five that settle (matrix trace above 2) and one that climbs (below 2); ribbons of 24 laps round each kind have every edge within 2e-9 of 1; a settling ribbon's steps shrink at both ends by the ratio its matrix gives and rise less than eps·pi in all; the climbing one rises at least 0.004 every lap |
 | the lattice base (`circle/data-d4.js`) | every corner lies over a point of D4 and every base edge is a root, in integer arithmetic; the three periods lie across w; corners on the two levels w = 0, 1; the floating point base equals it to 1e-12 |
 
 ## Things that bite
@@ -114,7 +116,7 @@ node seven/seven.selftest.mjs    # ~16 s, 186 checks
   200 samples all self-intersect), a finite closed surface on D4 (box 3⁴ is UNSAT,
   4·4·4·3 did not finish in 25 minutes). Whether the open problem is easier in 4D is being measured in
   `lab/` (`four.py`; first results in `lab/README.md`, "Four dimensions"): six layers with the gap still at 0.82, eight with it held at 0.35.
-  Finite sheets; not on the main page beyond one sentence in the about tab that links to `circle/`.
+  Finite sheets; not on the main page. (The staircase sheet is: see `4D` under "The page".)
 - **`circle/` shows a computed sheet and checks only edge lengths.** That triangles do not cross was checked offline
   (`lab/verify4.py`, eight layers at start angle 0.3); the page says so and says it is not a proof. With the slice
   squared up the storeys lie on top of each other in the shadow, which is correct: they are apart along w. The page holds
@@ -147,6 +149,14 @@ node seven/seven.selftest.mjs    # ~16 s, 186 checks
   12,000 triangles to spare phones.
 - `circle/` (its own page): kata's conventions. `?base=curved&a=<angle>&n=<layers>&frame=square|wup&dist=<d>&play=1`;
   `window.CIRCLE4` exposes the state for tests.
-- `4D`: the five-layer D4 witness as a shadow (a rotation in the plane of w and the
+- `4D`, mode `staircase` (the default): the sheet of `papers/p1` in three views, `#t=four&m=stair&v=plan|ramp|sheet`.
+  `plan` is the periodic base surface, one side blue and the other orange (the shader's `uBack`, which a scene sets
+  with `back`). `ramp` (`&k=<tunnel 1-6>&c=<laps each way>&l=<lift>`) is the collar on one side of a six-edge loop round
+  a tunnel, followed for laps both ways, with each corner moved along the tunnel by its height in w times the lift and
+  the walk itself drawn as a red rod. `sheet` (`&n=<layers>`) is the eight computed layers with each corner drawn at
+  its place on the floor plan and colour counting the corners over that place. The lift is not a projection: it
+  magnifies the height above the floor plan only, and the note under the picture says so. Ribbons go beyond the eight
+  layers that were checked for crossings; the page says the crossing check covers the sheet view only.
+- `4D`, the other modes: the five-layer D4 witness as a shadow (a rotation in the plane of w and the
   body diagonal, then drop w), and the knotted corners of 7 and 6 drawn as their loop
   on S³ under stereographic projection.

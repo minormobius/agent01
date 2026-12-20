@@ -8,6 +8,7 @@ import { GROWN, GROWN_LAYERS } from './grown.js';
 import { CIRCLE } from './circle/data.js';
 import { CIRCLE as CIRCLE_D4 } from './circle/data-d4.js';
 import { makeSheet } from './circle/sheet.js';
+import { makeStair } from './stair.js';
 
 let pass = 0, fail = 0;
 const ok = (cond, what) => { if (cond) pass++; else { fail++; console.log('  FAIL ' + what); } };
@@ -295,6 +296,51 @@ for (const [file, DATA, tol, bareMin] of [['data.js', CIRCLE, 5e-9, 0.02], ['dat
     const hs = new Set(); for (let v = 0; v < S.V; v++) hs.add(Z[v * 4 + 3]);
     eq([...hs].sort((a, b) => a - b), [0, 1], 'lattice base: its corners are on two neighbouring levels of w');
   }
+}
+
+{
+  section('the staircase as the main page shows it (stair.js): floor plan, storeys, ramps');
+  const A = makeStair(CIRCLE_D4), S = A.S, d4 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2], a[3] - b[3]);
+  // the floor plan: 24 corners with seven neighbours each, 56 unit triangles to a repeat, every edge on exactly two of them
+  eq([A.star.filter((r) => r && r.length === 7).length, A.cell.length], [24, 56], 'floor plan: 24 corners, 56 triangles to a repeat');
+  let bad = 0; const onEdge = new Map();
+  for (const tri of A.cell) for (let k = 0; k < 3; k++) {
+    const [a, pa] = tri[k], [b, pb] = tri[(k + 1) % 3];
+    if (Math.abs(d4(A.at(a, pa), A.at(b, pb)) - 1) > 1e-12) bad++;
+    const key = a < b ? `${a}|${b}|${pb.map((q, c) => q - pa[c])}` : `${b}|${a}|${pa.map((q, c) => q - pb[c])}`;
+    onEdge.set(key, (onEdge.get(key) || 0) + 1);
+  }
+  eq([bad, onEdge.size, [...onEdge.values()].filter((c) => c !== 2).length], [0, 84, 0], 'floor plan: unit triangles, 84 edges, each on exactly two triangles, so it has no rim');
+  const per = A.periods.map((p) => { const a = A.at(0, p), b = A.at(0, [0, 0, 0]); return a.map((q, c) => Math.round((q - b[c]) * Math.SQRT2)); });
+  eq(per, [0, 1, 2].map((i) => CIRCLE_D4.lattice.p.slice(i * 4, i * 4 + 4)), 'floor plan: the three periods are the lattice base\'s');
+  const B = A.block(3), keys = new Set(B.map((q) => q.map((c) => c.map((x) => x.toFixed(6)).join()).sort().join('|')));
+  ok(B.length === keys.size && B.length > 300 && B.every((q) => [0, 1, 2].every((k) => Math.abs(d4(q[k], q[(k + 1) % 3]) - 1) < 1e-12)), `floor plan: a block of ${B.length} triangles, none twice, all unit`);
+  // the storeys
+  eq(A.most, [1, 1, 2, 2, 5, 8, 13, 30], 'most corners of the sheet over one place, by layer');
+  let dev = 0; for (let v = 0; v < S.V; v++) dev = Math.max(dev, Math.hypot(A.x[v * 4] - S.base[v * 4], A.x[v * 4 + 1] - S.base[v * 4 + 1], A.x[v * 4 + 2] - S.base[v * 4 + 2]));
+  ok(dev < 0.1, `every corner is within 0.10 of its place on the floor plan, in the three directions drawn (${dev.toFixed(3)})`);
+  // tunnels: six-edge loops that are not the rim of a patch, in six kinds; five settle and one climbs
+  const loops = A.loops(), kinds = new Map();
+  for (const l of loops) { const k = l.trace.toFixed(3); kinds.set(k, (kinds.get(k) || []).concat([l])); }
+  eq([loops.length, [...kinds.values()].map((v) => v.length)], [144, [24, 24, 24, 24, 24, 24]], '144 six-edge loops round tunnels, 24 of each of six kinds');
+  eq([...kinds.keys()].map(Number).sort((a, b) => b - a).map((t) => t > 2), [true, true, true, true, true, false], 'five kinds turn the height like a stretch (it settles), one like a rotation (it climbs)');
+  let worst = 0, close = Infinity, same = 0;
+  for (const [k, list] of kinds) {
+    const R = A.ribbon(list[0], 12, 12), tr = +k, step = R.rise.map(Math.abs);
+    for (const t of R.tris) for (let j = 0; j < 3; j++) worst = Math.max(worst, Math.abs(d4(R.pts[t[j]], R.pts[t[(j + 1) % 3]]) - 1));
+    for (let i = 6; i < R.path.length; i += 1) { const g = d4(R.pts[R.path[i]], R.pts[R.path[i - 6]]); if (g < close) close = g; }   // one lap on, over the same place
+    ok(R.rise.every((r) => r * R.rise[0] > 0), `kind ${k}: every lap goes the same way`);
+    if (tr > 2) {
+      const lam = (tr + Math.sqrt(tr * tr - 4)) / 2, sum = step.reduce((a, b) => a + b, 0);
+      ok(Math.abs(step[23] / step[22] * lam * lam - 1) < 0.12 && Math.abs(step[0] / step[1] * lam * lam - 1) < 0.12, `kind ${k}: at both ends the steps shrink by ${(1 / lam / lam).toFixed(3)} a lap (${(step[23] / step[22]).toFixed(3)}, ${(step[0] / step[1]).toFixed(3)})`);
+      ok(sum < S.eps * Math.PI, `kind ${k}: 24 laps rise ${sum.toFixed(3)} in all, under eps pi`);
+    } else ok(Math.min(...step) > 0.004, `kind ${k}: the ribbon climbs at least ${Math.min(...step).toFixed(4)} every lap`);
+    const one = A.ribbon(list[0], 2, 2, 1), other = A.ribbon(list[0], 2, 2, 2), both = A.ribbon(list[0], 2, 2);
+    if (one.tris.length + other.tris.length === both.tris.length && one.tris.length && other.tris.length) same++;
+  }
+  ok(worst < 2e-9, `ribbons of 24 laps round each kind of tunnel: every edge within 2e-9 of 1 (${worst.toExponential(1)})`);
+  ok(close > 1e-7, `no lap of a ribbon lands on the lap before (closest ${close.toExponential(1)})`);
+  eq(same, 6, 'the two sides of a walk split its collar');
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

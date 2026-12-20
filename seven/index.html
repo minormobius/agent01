@@ -268,12 +268,44 @@ table.facts td:first-child, table.facts th:first-child { text-align: left; color
       </div>
 
       <div class="pane" id="pane-four">
-        <p class="ask">Four dimensions change the game in two ways you can see: there is more room, and a single corner can be tied in a knot.</p>
-        <div class="modes three" id="fourModes">
-          <button class="act" data-mode="sheet">sheet</button>
+        <p class="ask">In four dimensions there is a sheet that never rejoins and, as far as we can tell, never stops. It is built like a car park: a floor plan, and a ramp round every tunnel. Four dimensions also give a lattice sheet more room, and let a single corner be tied in a knot.</p>
+        <div class="modes" id="fourModes">
+          <button class="act" data-mode="stair">staircase</button>
+          <button class="act" data-mode="sheet">lattice</button>
           <button class="act" data-mode="knot7">knotted 7</button>
           <button class="act" data-mode="knot6">knotted 6</button>
         </div>
+        <div class="modes three" id="stairModes">
+          <button class="act" data-mode="plan">floor plan</button>
+          <button class="act" data-mode="ramp">one ramp</button>
+          <button class="act" data-mode="sheet">the sheet</button>
+        </div>
+        <div class="knob" id="k-blockS">
+          <label for="blockS">size</label>
+          <input type="range" id="blockS" min="0" max="2" step="1" value="0">
+          <output id="blockSv"></output>
+        </div>
+        <div class="knob" id="k-tunnel">
+          <label for="tunnel">tunnel</label>
+          <input type="range" id="tunnel" min="0" max="5" step="1" value="0">
+          <output id="tunnelv"></output>
+        </div>
+        <div class="knob" id="k-laps">
+          <label for="laps">laps</label>
+          <input type="range" id="laps" min="1" max="12" step="1" value="8">
+          <output id="lapsv"></output>
+        </div>
+        <div class="knob" id="k-lift">
+          <label for="lift">lift</label>
+          <input type="range" id="lift" min="0" max="40" step="1" value="20">
+          <output id="liftv"></output>
+        </div>
+        <div class="knob" id="k-layersS">
+          <label for="layersS">layers</label>
+          <input type="range" id="layersS" min="1" max="8" step="1" value="6">
+          <output id="layersSv"></output>
+        </div>
+        <div class="legend" id="stairLegend"></div>
         <div class="knob" id="k-layers4">
           <label for="layers4">layers</label>
           <input type="range" id="layers4" min="1" max="5" step="1" value="5">
@@ -290,7 +322,7 @@ table.facts td:first-child, table.facts th:first-child { text-align: left; color
         <div class="legend" id="fourLegend"><span><i style="background:#3b7ea1"></i>w = −1</span><span><i style="background:#c9c4c0"></i>w = 0</span><span><i style="background:#d98c3f"></i>w = +1</span></div>
         <p class="note" id="fourNote"></p>
         <table class="facts" id="fourTable"><tbody><tr><td>counting…</td></tr></tbody></table>
-        <p class="note">The counts in the table are recomputed in your browser when this tab opens. The 4D sheet was found by a SAT solver and the knotted corners by random search; both are checked here from their coordinates. What I looked into and could not settle is in the <em>about</em> tab.</p>
+        <p class="note">The counts in the table are recomputed in your browser when this tab opens. The staircase was computed offline and its edges are measured here. The lattice sheet was found by a SAT solver and the knotted corners by random search; both are checked here from their coordinates. What I looked into and could not settle is in the <em>about</em> tab.</p>
       </div>
 
       <div class="pane prose" id="pane-about">
@@ -315,12 +347,13 @@ table.facts td:first-child, table.facts th:first-child { text-align: left; color
 
         <h2>Four dimensions</h2>
         <ul>
+          <li><strong>A sheet that never rejoins and never stops.</strong> Take a surface of unit triangles, seven round every corner, that repeats in three directions and has every corner on the 4D lattice: the <em>floor plan</em> in the 4D tab. It joins up with itself round its tunnels. Now give every corner a small height in the fourth direction which changes each time you go round a tunnel, by a rule that never brings you back to a height you have had over that place. The result is one sheet, never rejoining, lying over the floor plan like the storeys of a car park whose ramps go round every tunnel. A small correction makes every edge exactly 1. That it can be done, and that no two triangles of the result cross, is an argument of ours which uses two finite facts checked in exact arithmetic. It has had one independent audit, which found two gaps that are now repaired. It has not been peer reviewed or formally verified. What you see in the tab is a computed piece of such a sheet: eight layers, 15,435 triangles. The storeys come arbitrarily close together, and the argument says nothing about three dimensions. <a href="circle/">The same sheet with four-dimensional tools</a>.</li>
           <li><strong>More room.</strong> The 4D lattice sheet reaches five layers, one more than is possible in 3D, and counting alone allows up to nine. It still must stop: the count that kills the lattice sheet works in every dimension.</li>
           <li><strong>The rigidity count changes sign.</strong> A closed sheet has one equation for each edge. With seven triangles at a corner that is 3½ equations a corner against 3 coordinates in 3D, and against 4 coordinates in 4D. So in 3D a closed seven-around surface is over-determined and exists only by coincidence of symmetry. In 4D it has freedom to spare. The tipping point is six triangles a corner in 3D and eight in 4D.</li>
           <li><strong>A corner can be knotted.</strong> Look outward from a corner and the far edges of its triangles draw a closed loop on the sphere of directions. In 3D that sphere is an ordinary one and a loop on it is just a loop. In 4D it has three dimensions, and the loop can be a knot. The <em>4D</em> tab shows seven unit triangles round one point whose loop is a trefoil. Six can do it too. Five cannot. About one random corner of seven in 600 is knotted, so a 4D mason laying triangles blindly will tie some. A surface with such a corner is still a legal sheet, but no amount of smoothing can iron that corner flat.</li>
           <li><strong>A finite closed surface is not ruled out.</strong> On the 3D lattice it is impossible: the corner furthest out in any direction has only six of its twelve neighbours behind it, and needs seven. In 4D it has twelve of twenty-four.</li>
         </ul>
-        <p>Looked into and not settled, so not claimed. Klein's quartic is the most symmetric closed seven-around surface, with 24 corners and 56 triangles. With unit triangles it has a two-parameter family of shapes in 4D. All 200 I sampled pass through themselves; that is no proof that every one does. A solver found no finite closed surface in the smallest 4D lattice box and did not finish the next size. Whether the open question is easier in 4D I do not know. One thing computed since: a never-rejoining sheet in 4D, eight layers so far, that flexes through a circle of shapes with every edge staying 1. You can turn it by hand at <a href="circle/">the circle</a>. It is a computation, not a proof that the sheet goes on for ever.</p>
+        <p>Looked into and not settled, so not claimed. Klein's quartic is the most symmetric closed seven-around surface, with 24 corners and 56 triangles. With unit triangles it has a two-parameter family of shapes in 4D. All 200 I sampled pass through themselves; that is no proof that every one does. A solver found no finite closed surface in the smallest 4D lattice box and did not finish the next size. In 4D the open question itself looks to have an answer: see the first bullet of this section.</p>
 
         <h2>What is checked</h2>
         <p>The page and its test run the same code. The test recomputes every number here: the layer counts, both lattice witnesses triangle by triangle, the grown sheet for edge lengths and for collisions (once with the grid the page uses to find near triangles, once pair against pair), the closed lists, the knotted corners, 7,000 triangles of the icosahedron surface tested pair against pair for collisions, all 213 fold runs, and the masons. Collisions among lattice triangles are not tested numerically. They cannot happen, because every lattice triangle is a face of one packing.</p>

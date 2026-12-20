@@ -10,6 +10,7 @@ const $ = (id) => document.getElementById(id);
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const hex = (h) => { h = h.replace('#', ''); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255); };
 const fmt = (n) => n.toLocaleString('en-US');
+const sci = (x) => { const [m, e] = x.toExponential(0).split('e'); return `${m} × 10${[...String(+e)].map((c) => c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('')}`; };
 
 // ================================================================ colour ====
 const CAT = ['#3b7ea1', '#d98c3f', '#5a9e6f', '#b0578d', '#8b79c9', '#c9b03a'].map(hex);
@@ -25,7 +26,7 @@ const state = {
   end: 'zigzag', theta: 59, shown: Infinity, dodge: false,
   forever: 'icosa', size: 1,
   brain: 'hermit', seed: 1, speed: 1.8, playing: true,
-  four: 'sheet', layers4: 5, turn: 35, tumble: false,
+  four: 'stair', layers4: 5, turn: 35, tumble: false, stair: 'plan', layersS: 6, blockS: 0, tunnel: 0, laps: 8, lift: 20,
   edges: true, spin: true,
 };
 // what is on the stage: triangles as { p: [a, b, c], c: rgb or [rgb, rgb, rgb] }, points in 3 numbers
@@ -246,10 +247,95 @@ function knotScene(n) {
     (n === 7 ? ` In three dimensions this cannot happen, since the loop would lie on an ordinary sphere. About one random corner of seven in 600 is knotted like this.` : ` Six triangles is the flat number: these would lie flat on a table. In four dimensions they can still be tied in a knot. Five cannot: their loop is too short to leave half the sphere, and five straight sticks cannot make a knot.`);
   return { tris: s.tris, noEdges: true };
 }
+// The staircase: the sheet on 24 circles over the D4 lattice base (circle/, stair.js), read in when first asked for.
+// Three views: the floor plan (the periodic base surface), one ramp (the collar round one tunnel, followed lap after
+// lap through the endless sheet), and the sheet (the eight computed layers, drawn on the floor plan).
+let stair = null, stairAsked = false;
+function loadStair() {
+  if (stairAsked) return; stairAsked = true;
+  Promise.all([import('./circle/data-d4.js'), import('./stair.js')]).then(([d, m]) => {
+    const A = m.makeStair(d.CIRCLE), kinds = new Map();
+    for (const l of A.loops()) { const k = l.trace.toFixed(3); if (!kinds.has(k)) kinds.set(k, l); }      // one tunnel of each kind
+    stair = { A, tunnels: [...kinds.values()].sort((p, q) => q.trace - p.trace), plans: new Map(), ramps: new Map() };
+    if (state.tab === 'four' && state.four === 'stair') { refit = true; dirty = true; }
+  }).catch(() => { stair = { failed: true }; dirty = true; });
+}
+const COPY = ['#ece4d8', '#e3b77c', '#d98c3f', '#a8502b', '#5e2418'].map(hex);
+const copyColour = (n, most) => { const f = most > 1 ? Math.log(n) / Math.log(most) * 4 : 0, i = Math.min(3, Math.floor(f)), g = f - i; return COPY[i].map((c, j) => c + (COPY[i + 1][j] - c) * g); };
+const swatch = (rows) => rows.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join('');
+const SAFE = ` This is a computed sheet. That its triangles do not cross was checked offline for the eight layers in the <em>sheet</em> view; that it goes on for ever is an argument in a draft paper which has had one independent audit and no peer review.`;
+function stairScene() {
+  for (const [id, view] of [['k-layersS', 'sheet'], ['k-blockS', 'plan'], ['k-tunnel', 'ramp'], ['k-laps', 'ramp'], ['k-lift', 'ramp']]) $(id).hidden = state.stair !== view;
+  if (!stair) { loadStair(); setVerdict('reading the sheet…', ''); return { tris: [] }; }
+  if (stair.failed) { setVerdict('the sheet did not load', 'bad'); return { tris: [] }; }
+  const { A } = stair, S = A.S, tris = [];
+  if (state.stair === 'plan') {
+    const r = [2, 3, 4.4][state.blockS];
+    if (!stair.plans.has(r)) stair.plans.set(r, A.block(r, [0.35, 0.35, 0.35]));
+    for (const q of stair.plans.get(r)) tris.push({ p: q.map((c) => [c[0], c[1], c[2]]), c: W_NEG });
+    setVerdict(`${fmt(tris.length)} triangles of the floor plan · 56 to a repeat · it joins up with itself`, '');
+    $('stairLegend').innerHTML = swatch([['#3b7ea1', 'one side of the surface'], ['#d98c3f', 'the other side']]);
+    $('fourNote').innerHTML = `<strong>Start with the floor plan.</strong> This is a surface of unit triangles, seven at every corner, that repeats in three directions like a climbing frame, with 24 corners and 56 triangles to a repeat and tunnels running through it. Every corner is a point of the 4D lattice. It uses the fourth direction only as two levels, and what is drawn is the other three, so an edge that joins the two levels looks shorter than the rest. It joins up with itself round every tunnel, so it is not an answer to the open question. The sheet that is one lies over it: see <em>one ramp</em>.`;
+    return { tris, look: [0.62, 0.42], back: [...W_POS, 1] };
+  }
+  if (state.stair === 'ramp') {
+    const loop = stair.tunnels[state.tunnel], laps = state.laps, key = state.tunnel + ':' + laps;
+    if (!stair.ramps.has(key)) {
+      const R = A.ribbon(loop, laps, laps, 1), c = loop.corners.map(([a, p]) => A.at(a, p)), mid = [0, 1, 2].map((j) => c.reduce((m, q) => m + q[j], 0) / c.length);
+      let ax = [0, 0, 0];                                               // the tunnel's axis: across the loop
+      for (let i = 0; i < c.length; i++) { const u = c[i].map((q, j) => q - mid[j]), v = c[(i + 1) % c.length].map((q, j) => q - mid[j]); ax = [ax[0] + u[1] * v[2] - u[2] * v[1], ax[1] + u[2] * v[0] - u[0] * v[2], ax[2] + u[0] * v[1] - u[1] * v[0]]; }
+      const al = Math.hypot(...ax); ax = ax.map((q) => q / al);
+      let e1 = Math.abs(ax[0]) < 0.8 ? [1, 0, 0] : [0, 1, 0]; const d = e1[0] * ax[0] + e1[1] * ax[1] + e1[2] * ax[2]; e1 = e1.map((q, j) => q - d * ax[j]); const el = Math.hypot(...e1); e1 = e1.map((q) => q / el);
+      const e2 = [ax[1] * e1[2] - ax[2] * e1[1], ax[2] * e1[0] - ax[0] * e1[2], ax[0] * e1[1] - ax[1] * e1[0]];
+      const o = R.pts[0], flat = R.pts.map((q) => { const v = [q[0] - o[0], q[1] - o[1], q[2] - o[2]]; return [v[0] * e1[0] + v[1] * e1[1] + v[2] * e1[2], v[0] * ax[0] + v[1] * ax[1] + v[2] * ax[2], v[0] * e2[0] + v[1] * e2[1] + v[2] * e2[2]]; });
+      stair.ramps.set(key, { R, flat, lo: Math.min(...R.h), hi: Math.max(...R.h) });
+    }
+    const { R, flat, lo, hi } = stair.ramps.get(key), k = state.lift, col = R.h.map((h) => wColour(2 * (h - lo) / (hi - lo) - 1));
+    const up = (v) => [flat[v][0], flat[v][1] + k * R.h[v], flat[v][2]];
+    for (const t of R.tris) tris.push({ p: t.map(up), c: t.map((v) => col[v]) });
+    for (let i = 1; i < R.path.length; i++) tube(tris, up(R.path[i - 1]), up(R.path[i]), 0.035, RED);       // the walk itself
+    const steps = R.rise.map(Math.abs), climbs = loop.trace < 2, big = Math.max(...steps), small = Math.min(...steps);
+    setVerdict(`${fmt(tris.length)} triangles · one collar, ${2 * laps} laps · ${climbs ? 'climbs for ever' : 'settles between two heights'}`, 'good');
+    $('stairLegend').innerHTML = swatch([['#3b7ea1', 'lowest lap'], ['#c9c4c0', ''], ['#d98c3f', 'highest lap']]);
+    $('fourNote').innerHTML = `<strong>Walk round one tunnel of the floor plan and you do not come back to where you started.</strong> You come back over the same triangles on another storey, a little further along the fourth direction. Here the collar of triangles round one tunnel is cut out of the endless sheet and followed for ${2 * laps} laps. ` +
+      (k ? `The picture adds each corner's height in the fourth direction, times ${k}, along the tunnel, so the laps come apart like a coiled spring. ` : `With no lift every lap lies on the last in the picture: they differ only in the fourth direction. Raise <em>lift</em>. `) +
+      (climbs ? `Round this tunnel the ribbon climbs for ever. The laps shown are between ${small.toFixed(4)} and ${big.toFixed(4)} apart, on triangles of side 1.`
+        : `Round this tunnel the steps shrink by a fixed ratio lap after lap, in both directions: the biggest step shown is ${big.toFixed(3)} and the smallest ${sci(small)}. The ribbon winds for ever between two heights and reaches neither. No lap lands on another, and yet the laps come as close together as you like. The ${2 * laps} shown span ${(hi - lo).toFixed(2)}.`) +
+      ` The whole sheet is this at every tunnel at once. Edges of this ribbon are within ${sci(ribbonOff(R))} of length 1.` + SAFE;
+    return { tris, look: [2.1, 0.1], back: [0.2, 0.18, 0.22, 0.3] };
+  }
+  const n = state.layersS, nt = S.triangles[n - 1], cp = A.copies[n - 1], most = A.most[n - 1];
+  for (let i = 0; i < nt; i++) {
+    const t = [S.T[3 * i], S.T[3 * i + 1], S.T[3 * i + 2]];
+    tris.push({ p: t.map((v) => [S.base[v * 4], S.base[v * 4 + 1], S.base[v * 4 + 2]]), c: t.map((v) => copyColour(cp[S.groupOf[v]], Math.max(most, 8))) });
+  }
+  setVerdict(`${fmt(nt)} triangles · ${n} layer${n > 1 ? 's' : ''} · up to ${most} storey${most > 1 ? 's' : ''} over one place · every edge within ${sci(A.off[n - 1])} of 1`, 'good');
+  $('stairLegend').innerHTML = swatch([['#ece4d8', '1 storey here'], ['#e3b77c', ''], ['#d98c3f', ''], ['#a8502b', ''], ['#5e2418', 'the most']]);
+  $('fourNote').innerHTML = `<strong>The sheet that never rejoins, ${n} layer${n > 1 ? 's' : ''} out from one corner.</strong> Each corner is drawn at its place on the floor plan; the real corner is within 0.10 of that, plus its height in the fourth direction. As the layers are added the sheet runs out through the tunnels and comes back over ground it has already covered, on a new storey each time. Colour counts the storeys: at ${n} layer${n > 1 ? 's' : ''} the most over one place is ${most}. They are apart only in the fourth direction, and all of them fit in a slab ${stairThick(A, n).toFixed(2)} thick. The edge lengths in the line above are measured here from the real corners. <a href="circle/">The same sheet with four-dimensional tools</a>: slice it, turn it in w, and turn the circle of start angles.` + SAFE;
+  return { tris, look: [0.62, 0.42], back: [0.2, 0.18, 0.22, 0.35] };
+}
+// a thin three-sided rod from a to b
+function tube(tris, a, b, r, c) {
+  const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = Math.hypot(...d) || 1, t = d.map((q) => q / l);
+  let u = Math.abs(t[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]; const k = u[0] * t[0] + u[1] * t[1] + u[2] * t[2]; u = u.map((q, j) => q - k * t[j]); const ul = Math.hypot(...u); u = u.map((q) => q / ul);
+  const v = [t[1] * u[2] - t[2] * u[1], t[2] * u[0] - t[0] * u[2], t[0] * u[1] - t[1] * u[0]];
+  const ring = (p) => [0, 1, 2].map((i) => { const an = 2 * Math.PI * i / 3; return p.map((q, j) => q + r * (Math.cos(an) * u[j] + Math.sin(an) * v[j])); });
+  const A = ring(a), B = ring(b);
+  for (let i = 0; i < 3; i++) { const j = (i + 1) % 3; tris.push({ p: [A[i], A[j], B[i]], c, rod: true }, { p: [A[j], B[j], B[i]], c, rod: true }); }
+}
+function ribbonOff(R) {
+  let off = 0;
+  for (const t of R.tris) for (let j = 0; j < 3; j++) { const a = R.pts[t[j]], b = R.pts[t[(j + 1) % 3]]; off = Math.max(off, Math.abs(Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2], a[3] - b[3]) - 1)); }
+  return off;
+}
+function stairThick(A, n) { let lo = Infinity, hi = -Infinity; for (let v = 0; v < A.S.corners[n - 1]; v++) { const w = A.x[v * 4 + 3]; if (w < lo) lo = w; if (w > hi) hi = w; } return hi - lo; }
 function fourScene() {
-  const knot = state.four !== 'sheet';
-  $('k-layers4').hidden = knot; $('k-turn').hidden = knot; $('tTumble').hidden = knot; $('fourLegend').hidden = knot;
-  if (knot) return knotScene(state.four === 'knot7' ? 7 : 6);
+  const mode = state.four, lat = mode === 'sheet', st = mode === 'stair';
+  $('k-layers4').hidden = !lat; $('k-turn').hidden = !lat; $('tTumble').hidden = !lat; $('fourLegend').hidden = !lat;
+  $('stairModes').hidden = !st; $('stairLegend').hidden = !st;
+  if (!st) for (const id of ['k-layersS', 'k-blockS', 'k-tunnel', 'k-laps', 'k-lift']) $(id).hidden = true;
+  if (st) return stairScene();
+  if (!lat) return knotScene(mode === 'knot7' ? 7 : 6);
   disk5 = disk5 || L.disk(5);
   const phi = state.turn * Math.PI / 180, tris = [];
   for (const t of disk5.tris) {
@@ -302,6 +388,8 @@ function rebuild() {
   } else if (state.tab === 'four') {
     scene = fourScene(); fourTable();
     $('layers4v').textContent = state.layers4; $('turnv').textContent = Math.round(state.turn) + '°';
+    $('layersSv').textContent = state.layersS; $('blockSv').textContent = ['small', 'middle', 'large'][state.blockS]; $('tunnelv').textContent = (state.tunnel + 1) + ' of 6';
+    $('lapsv').textContent = 2 * state.laps; $('liftv').textContent = state.lift ? '×' + state.lift : 'none';
   }
   upload();
 }
@@ -319,11 +407,12 @@ void main() { vN = uN * aNormal; vC = aColor; vec4 e = uMV * vec4(aPos, 1.0); vZ
 const FRAG = `
 precision mediump float;
 varying vec3 vN; varying vec3 vC; varying float vZ;
-uniform float uFlat; uniform vec3 uBg; uniform vec2 uFog; uniform vec3 uLine;
+uniform float uFlat; uniform vec3 uBg; uniform vec2 uFog; uniform vec3 uLine; uniform vec4 uBack;
 void main() {
   vec3 n = normalize(vN);
   float d = abs(dot(n, normalize(vec3(0.35, 0.6, 0.72))));
-  vec3 c = uFlat > 0.5 ? uLine : vC * (0.56 + 0.5 * d);
+  vec3 face = gl_FrontFacing ? vC : mix(vC, uBack.rgb, uBack.a);       // a scene may give the far side of the sheet its own colour
+  vec3 c = uFlat > 0.5 ? uLine : face * (0.56 + 0.5 * d);
   float fog = clamp((vZ - uFog.x) / (uFog.y - uFog.x), 0.0, 1.0);
   gl_FragColor = vec4(mix(c, uBg, fog * 0.6), 1.0);
 }`;
@@ -331,7 +420,7 @@ function initGL() {
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
   prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(prog); gl.useProgram(prog);
   loc = {}; for (const a of ['aPos', 'aNormal', 'aColor']) loc[a] = gl.getAttribLocation(prog, a);
-  for (const u of ['uMVP', 'uN', 'uMV', 'uFlat', 'uBg', 'uFog', 'uLine']) loc[u] = gl.getUniformLocation(prog, u);
+  for (const u of ['uMVP', 'uN', 'uMV', 'uFlat', 'uBg', 'uFog', 'uLine', 'uBack']) loc[u] = gl.getUniformLocation(prog, u);
   triBuf = gl.createBuffer(); lineBuf = gl.createBuffer();
   gl.enable(gl.DEPTH_TEST); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 1);
 }
@@ -344,7 +433,7 @@ function upload() {
     const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
     let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const nl = Math.hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
     for (let k = 0; k < 3; k++) {
-      const p = T[i].p[k], q = T[i].p[(k + 1) % 3], cc = per ? col[k] : col, o = i * 27 + k * 9;
+      const p = T[i].p[k], q = T[i].rod ? p : T[i].p[(k + 1) % 3], cc = per ? col[k] : col, o = i * 27 + k * 9;     // a rod gets no outline
       tri[o] = p[0]; tri[o + 1] = p[1]; tri[o + 2] = p[2]; tri[o + 3] = nx; tri[o + 4] = ny; tri[o + 5] = nz; tri[o + 6] = cc[0]; tri[o + 7] = cc[1]; tri[o + 8] = cc[2];
       const l = i * 18 + k * 6; line[l] = p[0]; line[l + 1] = p[1]; line[l + 2] = p[2]; line[l + 3] = q[0]; line[l + 4] = q[1]; line[l + 5] = q[2];
       for (let j = 0; j < 3; j++) { if (p[j] < lo[j]) lo[j] = p[j]; if (p[j] > hi[j]) hi[j] = p[j]; }
@@ -353,6 +442,7 @@ function upload() {
   if (n) { cam.tc = lo.map((x, j) => (x + hi[j]) / 2); cam.tr = Math.max(1.2, Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) / 2); }
   if (refit) {
     cam.centre = cam.tc.slice(); cam.radius = cam.tr; refit = false;
+    if (scene.look) { cam.yaw = scene.look[0]; cam.pitch = scene.look[1]; }
     if (scene.focus) {                 // turn the collision toward the viewer, a little off square
       const d = scene.focus.map((x, j) => x - cam.centre[j]), h = Math.hypot(d[0], d[2]);
       if (h + Math.abs(d[1]) > 1e-6) { cam.yaw = Math.atan2(-d[0], d[2]) + 0.3; cam.pitch = Math.max(-1.3, Math.min(1.3, Math.atan2(d[1], h) + 0.2)); idle = -2.5; }
@@ -382,6 +472,7 @@ function draw() {
   gl.bindBuffer(gl.ARRAY_BUFFER, triBuf);
   gl.enableVertexAttribArray(loc.aPos); gl.enableVertexAttribArray(loc.aNormal); gl.enableVertexAttribArray(loc.aColor);
   gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 36, 0); gl.vertexAttribPointer(loc.aNormal, 3, gl.FLOAT, false, 36, 12); gl.vertexAttribPointer(loc.aColor, 3, gl.FLOAT, false, 36, 24);
+  const back = scene.back || [0, 0, 0, 0]; gl.uniform4f(loc.uBack, back[0], back[1], back[2], back[3]);
   gl.uniform1f(loc.uFlat, 0); gl.drawArrays(gl.TRIANGLES, 0, triCount);
   if (state.edges && !scene.noEdges) {
     gl.bindBuffer(gl.ARRAY_BUFFER, lineBuf); gl.disableVertexAttribArray(loc.aNormal); gl.disableVertexAttribArray(loc.aColor);
@@ -415,6 +506,7 @@ const paints = [
   modeButtons('foreverModes', 'forever'),
   modeButtons('masonModes', 'brain', () => { state.playing = true; newMason(); }),
   modeButtons('fourModes', 'four'),
+  modeButtons('stairModes', 'stair'),
 ];
 const slider = (id, fn) => $(id).addEventListener('input', (e) => { fn(+e.target.value); dirty = true; });
 slider('theta', (v) => { state.theta = v; state.shown = Infinity; refit = true; saveHash(); });
@@ -423,6 +515,11 @@ slider('size', (v) => { state.size = v; refit = true; });
 slider('seed', (v) => { state.seed = v; state.playing = true; newMason(); saveHash(); });
 slider('speed', (v) => { state.speed = v; });
 slider('layers4', (v) => { state.layers4 = v; });
+slider('layersS', (v) => { state.layersS = v; saveHash(); });
+slider('blockS', (v) => { state.blockS = v; refit = true; });
+slider('tunnel', (v) => { state.tunnel = v; refit = true; saveHash(); });
+slider('laps', (v) => { state.laps = v; saveHash(); });
+slider('lift', (v) => { state.lift = v; saveHash(); });
 slider('turn', (v) => { state.turn = v; state.tumble = false; $('tTumble').setAttribute('aria-pressed', false); });
 const toggle = (id, key, after) => $(id).addEventListener('click', () => { state[key] = !state[key]; $(id).setAttribute('aria-pressed', state[key]); after && after(); dirty = true; });
 toggle('tDodge', 'dodge', () => { state.shown = Infinity; refit = true; });
@@ -457,10 +554,10 @@ const up = (e) => { pts.delete(e.pointerId); pinch = 0; };
 canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
 canvas.addEventListener('wheel', (e) => { e.preventDefault(); cam.zoom = Math.max(0.3, Math.min(12, cam.zoom * Math.exp(-e.deltaY * 0.0012))); idle = 0; }, { passive: false });
 
-// #t=<tab>&m=<mode>&s=<seed>&a=<angle>
+// #t=<tab>&m=<mode>&s=<seed>&a=<angle>, and for the staircase &v=<view> with &n=<layers> or &k=<tunnel>&c=<laps>&l=<lift>
 function saveHash() {
   const mode = { ends: state.end, forever: state.forever, mason: state.brain, four: state.four }[state.tab];
-  try { history.replaceState(null, '', '#t=' + state.tab + (mode ? '&m=' + mode : '') + (state.tab === 'mason' ? '&s=' + state.seed : '') + (state.tab === 'ends' && state.end !== 'lattice' && state.end !== 'free' ? '&a=' + state.theta : '')); } catch (e) { /* an embedding frame may refuse; the page works without the permalink */ }
+  try { history.replaceState(null, '', '#t=' + state.tab + (mode ? '&m=' + mode : '') + (state.tab === 'mason' ? '&s=' + state.seed : '') + (state.tab === 'ends' && state.end !== 'lattice' && state.end !== 'free' ? '&a=' + state.theta : '') + (state.tab === 'four' && state.four === 'stair' ? '&v=' + state.stair + (state.stair === 'sheet' ? '&n=' + state.layersS : state.stair === 'ramp' ? '&k=' + (state.tunnel + 1) + '&c=' + state.laps + '&l=' + state.lift : '') : '')); } catch (e) { /* an embedding frame may refuse; the page works without the permalink */ }
 }
 function loadHash() {
   const q = new URLSearchParams(location.hash.slice(1)), t = q.get('t'), m = q.get('m');
@@ -468,7 +565,11 @@ function loadHash() {
   if (t === 'ends' && m in { zigzag: 1, twos: 1, cup: 1, lattice: 1, free: 1 }) state.end = m;
   if (t === 'forever' && m in { icosa: 1, plain: 1, mixed: 1 }) state.forever = m;
   if (t === 'mason' && m in BRAINS) state.brain = m;
-  if (t === 'four' && m in { sheet: 1, knot7: 1, knot6: 1 }) state.four = m;
+  if (t === 'four' && m in { stair: 1, sheet: 1, knot7: 1, knot6: 1 }) state.four = m;
+  const set = (key, id, lo, hi) => { const v = q.get(key); if (v !== null && +v >= lo && +v <= hi) { state[id] = Math.round(+v); $(id).value = state[id]; } };
+  if (q.get('v') in { plan: 1, ramp: 1, sheet: 1 }) state.stair = q.get('v');
+  set('n', 'layersS', 1, 8); set('l', 'lift', 0, 40); set('c', 'laps', 1, 12);
+  if (+q.get('k') >= 1 && +q.get('k') <= 6) { state.tunnel = Math.round(+q.get('k')) - 1; $('tunnel').value = state.tunnel; }
   const s = +q.get('s'); if (s >= 1 && s <= 60) { state.seed = Math.round(s); $('seed').value = state.seed; }
   const a = +q.get('a'); if (a >= 10 && a <= 80) { state.theta = Math.round(a); $('theta').value = state.theta; }
   paints.forEach((p) => p());
