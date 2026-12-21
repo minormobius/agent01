@@ -218,8 +218,19 @@ page and the audit still use the 0.0832 one.
   from before), prints why a move failed (no programme, lengths, gap, a crossing), and with `--slack S` skips the
   widening programme between steps while the gap is within S of its cap: on a chain sitting at 0.24 under a cap of 0.25
   that programme ran before every step for a gain of about 1%. Checked on a 5-layer run stopped and resumed: the
-  resumed run makes the same moves as the uninterrupted one. Not yet known: whether this is the whole story, since the
-  failed moves of the earlier rounds were not logged.
+  resumed run makes the same moves as the uninterrupted one. In `four-9`, the first round with it, the chain held at
+  0.25 made its first move at the carried step in 17 minutes and finished growing the layer.
+- **At layer 9 a move that fails is the solver running out of time, not the sheet.** `four-9` logged every failed
+  move: 14, and each one was the linear programme reaching its 30-minute limit (HiGHS status 1). None was a gap lost,
+  a crossing or lengths that would not settle. The grower had been treating a timeout as a failed move: half an hour
+  gone, the step halved and the room halved, and on the chain held at 0.6 the same widening programme was run out
+  three times in a row. Which steps finish differs from chain to chain and there is no warning: on seed 2 of the chains
+  held at 0.35 every programme that finished took 17 to 28 minutes, steps up to 0.026 finished and 0.029, 0.034 and
+  0.038 did not; on the fast chain a step of 0.011 ran out after one of 0.015 had finished. `four.py` now retries a
+  timed-out step at half the size without touching the room, keeps later steps under three quarters of the one that was
+  too slow (easing by a tenth a move), does not repeat a widening programme that ran out until three steps have been
+  made, and takes the limit from `--lp-minutes`. So the stalls of rounds `four-5` to `four-8` say little about how hard
+  the sheet is to grow: where the cause was logged, it was the clock.
 
 `verify4.py` checks a sheet pair against pair with its own distance routine (all 49 pairs of faces of two
 triangles). It reproduces 0.58928 for the 3D five-layer sheet and agrees with `four.py` on every sheet below.
@@ -234,7 +245,7 @@ What it found on 2026-12-19, first day:
 | 6 | 0.312 | 0.817 (0.809 from the unzip start) | 0.350 |
 | 7 | 0.083 (0.090) | 0.722 (the R^3 sheet lifted and opened on a runner until it stopped gaining; 0.707 from another start). Grown from 3 layers with the gap free: stuck at 70 to 75% grown, gap 0.62 to 0.64, in two runner rounds | 0.350; held at 0.5: 0.4995 |
 | 8 | none | | **0.348, 0.350, 0.349** on three runner chains (seeds 0, 1, 2), 69 moves for the layer; 0.2496 held at 0.25. **Held at 0.5: 0.498** (finished in `four-4`, 0 of 1,703,957 pairs meeting, 8.7 edge lengths thick along w). **Held at 0.6: 0.597** (finished in `four-6`, 0 of 1,291,413 pairs meeting, 9.1 edge lengths thick along w; its steps fell to 0.014 in `four-4` and came back) |
-| 9 | | | not finished. After round `four-8` (5.5 hours more, 33 in all on layer 9): **88% grown on the chain held at 0.25** (gap 0.240; it was at 86% and gained only 2% because it spent the round climbing back from a step of 0.001, see "A resumed run" above). Held at 0.35: seed 2 at 51% (gap 0.341; +0.2% this round after +15% the round before), seeds 0 and 1 at 34% and 32%, each +0.1% for the second round running and now dropped (seed 2 is the same experiment, further on). The fast chain is at 32% (0.31), held at 0.5 at 33% (0.35; +0.2%), held at 0.6 at 30% (0.34). The best round of any chain so far is 20% of the layer (`four-7`: held at 0.25 and held at 0.6). The gap starts near zero when a layer buds and opens as it grows. `four-9` resumes five chains with the step carried over |
+| 9 | none | | **grown in round `four-9` on the chain held at 0.25**, 38 hours of runner time on the layer: 40,432 triangles on 29,261 corners, edges unit to 8.9e-16, no crossings, smallest gap 0.2353 by the grower's own count (0.2386 after one widening move, where the round was cut; `four-10` goes on widening). The independent check (`verify4.py`) is running as this is written. The other chains are still on the layer: held at 0.35, seed 2 at 64% (gap 0.339) and the fast chain at 36% (0.338); held at 0.5 at 39% (0.396); held at 0.6 at 39% (0.402). Seeds 0 and 1 of held-at-0.35 were dropped at 34% and 32% after `four-8` |
 
 Kept in `sheets/`, each passing `verify4.py`: `four_unzipped_6.json` (0.80898, 0 of 81,973 pairs meeting),
 `four_lifted_7.json` (0.70686, 0 of 333,083; runner round `four-1`), `four_lifted_7b.json` (0.72226, 0 of 323,481;
@@ -249,7 +260,7 @@ a gap of 0.8 cannot last past layer 12, 0.5 past 15, 0.35 past 17. **These are f
 about for ever in R^4.**
 
 Cost: the linear programme at 8 layers (44,692 unknowns) takes 100 to 270 s a move and about 800 s at 9 layers, so
-layers 8 and up are runner work (`four-1` to `four-8` done, `four-9` in the queue). "Held at 0.35" names the target: the eight-layer sheets reach 0.348 to 0.350. Unzip in R^4 at 7 layers and more did
+layers 8 and up are runner work (`four-1` to `four-9` done, `four-10` in the queue). "Held at 0.35" names the target: the eight-layer sheets reach 0.348 to 0.350. Unzip in R^4 at 7 layers and more did
 not get going on the runners in 5.5 hours (the fanned copies are all within reach of each other) and is dropped. A least-squares move without the programme exists (`--push`);
 it is quicker a move and holds the gap worse, and is off by default.
 
