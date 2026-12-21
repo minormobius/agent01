@@ -1,0 +1,1 @@
+{"name":"stride-g1-lab","version":"0.1.0","private":true,"type":"module","scripts":{"test":"node experiment.mjs"}}

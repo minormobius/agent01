@@ -3257,6 +3257,13 @@
           "kind": "app",
           "domain": "writing",
           "wing": "study"
+        },
+        {
+          "u": "stride.mino.mobi",
+          "action": "keep",
+          "kind": "app",
+          "domain": "science",
+          "wing": "bench"
         }
       ]
     }

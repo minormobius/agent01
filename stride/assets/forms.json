@@ -1,0 +1,515 @@
+[
+ {
+  "name": "pelvis",
+  "body": 1,
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "quat": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "dark": true,
+  "offset": 0,
+  "nv": 1947,
+  "nf": 3499
+ },
+ {
+  "name": "pelvis_contour_link",
+  "body": 1,
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "quat": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "dark": false,
+  "offset": 67724,
+  "nv": 4817,
+  "nf": 8906
+ },
+ {
+  "name": "left_hip_pitch_link",
+  "body": 2,
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "quat": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "dark": true,
+  "offset": 236768,
+  "nv": 2117,
+  "nf": 3500
+ },
+ {
+  "name": "left_hip_roll_link",
+  "body": 3,
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "quat": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "dark": false,
+  "offset": 308576,
+  "nv": 2590,
+  "nf": 3500
+ },
+ {
+  "name": "left_hip_yaw_link",
+  "body": 4,
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "quat": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "dark": false,
+  "offset": 391736,
+  "nv": 2374,
+  "nf": 3500
+ },
+ {
+  "name": "left_knee_link",
+  "body": 5,
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "quat": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "dark": false,
+  "offset": 469712,
+  "nv": 2593,
+  "nf": 3500
+ },
+ {
+  "name": "left_ankle_pitch_link",
+  "body": 6,
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "quat": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "dark": false,
+  "offset": 552944,
+  "nv": 1046,
+  "nf": 1422
+ },
+ {
+  "name": "left_ankle_roll_link",
+  "body": 7,
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "quat": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "dark": true,
+  "offset": 586580,
+  "nv": 2029,
+  "nf": 3499
+ },
+ {
+  "name": "right_hip_pitch_link",
+  "body": 8,
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "quat": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "dark": true,
+  "offset": 656272,
+  "nv": 2107,
+  "nf": 3500
+ },
+ {
+  "name": "right_hip_roll_link",
+  "body": 9,
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "quat": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "dark": false,
+  "offset": 727840,
+  "nv": 2594,
+  "nf": 3500
+ },
+ {
+  "name": "right_hip_yaw_link",
+  "body": 10,
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "quat": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "dark": false,
+  "offset": 811096,
+  "nv": 2387,
+  "nf": 3499
+ },
+ {
+  "name": "right_knee_link",
+  "body": 11,
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "quat": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "dark": false,
+  "offset": 889380,
+  "nv": 2695,
+  "nf": 3500
+ },
+ {
+  "name": "right_ankle_pitch_link",
+  "body": 12,
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "quat": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "dark": false,
+  "offset": 975060,
+  "nv": 1046,
+  "nf": 1422
+ },
+ {
+  "name": "right_ankle_roll_link",
+  "body": 13,
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "quat": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "dark": true,
+  "offset": 1008696,
+  "nv": 1943,
+  "nf": 3499
+ },
+ {
+  "name": "torso_link_23dof_rev_1_0",
+  "body": 1,
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "quat": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "dark": false,
+  "offset": 1076324,
+  "nv": 16395,
+  "nf": 21231
+ },
+ {
+  "name": "logo_link",
+  "body": 1,
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "quat": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "dark": true,
+  "offset": 1597192,
+  "nv": 3622,
+  "nf": 3499
+ },
+ {
+  "name": "head_link",
+  "body": 1,
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "quat": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "dark": true,
+  "offset": 1705116,
+  "nv": 3740,
+  "nf": 6200
+ },
+ {
+  "name": "left_shoulder_pitch_link",
+  "body": 1,
+  "pos": [
+   -7.2e-06,
+   0.10022,
+   0.29178
+  ],
+  "quat": [
+   0.990264,
+   0.139201,
+   1.38722e-05,
+   -9.86868e-05
+  ],
+  "dark": false,
+  "offset": 1832076,
+  "nv": 1922,
+  "nf": 3500
+ },
+ {
+  "name": "left_shoulder_roll_link",
+  "body": 1,
+  "pos": [
+   3.73942e-07,
+   0.14056,
+   0.288961
+  ],
+  "quat": [
+   1.0,
+   3.00026e-05,
+   2.74716e-05,
+   -9.57958e-05
+  ],
+  "dark": false,
+  "offset": 1899204,
+  "nv": 2333,
+  "nf": 3500
+ },
+ {
+  "name": "left_shoulder_yaw_link",
+  "body": 1,
+  "pos": [
+   -4.10007e-06,
+   0.146807,
+   0.185762
+  ],
+  "quat": [
+   1.0,
+   3.00026e-05,
+   2.74716e-05,
+   -9.57958e-05
+  ],
+  "dark": false,
+  "offset": 1976196,
+  "nv": 2118,
+  "nf": 3500
+ },
+ {
+  "name": "left_elbow_link",
+  "body": 1,
+  "pos": [
+   0.0157745,
+   0.146808,
+   0.105243
+  ],
+  "quat": [
+   1.0,
+   3.00026e-05,
+   2.74716e-05,
+   -9.57958e-05
+  ],
+  "dark": false,
+  "offset": 2048028,
+  "nv": 1075,
+  "nf": 1774
+ },
+ {
+  "name": "left_wrist_roll_rubber_hand",
+  "body": 1,
+  "pos": [
+   0.115774,
+   0.148678,
+   0.0952374
+  ],
+  "quat": [
+   1.0,
+   3.00026e-05,
+   2.74716e-05,
+   -9.57958e-05
+  ],
+  "dark": false,
+  "offset": 2084472,
+  "nv": 1938,
+  "nf": 3500
+ },
+ {
+  "name": "right_shoulder_pitch_link",
+  "body": 1,
+  "pos": [
+   -7.2e-06,
+   -0.10021,
+   0.29178
+  ],
+  "quat": [
+   0.990264,
+   -0.139201,
+   1.38722e-05,
+   9.86868e-05
+  ],
+  "dark": false,
+  "offset": 2151984,
+  "nv": 1922,
+  "nf": 3500
+ },
+ {
+  "name": "right_shoulder_roll_link",
+  "body": 1,
+  "pos": [
+   3.73942e-07,
+   -0.14055,
+   0.288961
+  ],
+  "quat": [
+   1.0,
+   -3.00026e-05,
+   2.74716e-05,
+   9.57958e-05
+  ],
+  "dark": false,
+  "offset": 2219112,
+  "nv": 2362,
+  "nf": 3500
+ },
+ {
+  "name": "right_shoulder_yaw_link",
+  "body": 1,
+  "pos": [
+   -4.10007e-06,
+   -0.146797,
+   0.185762
+  ],
+  "quat": [
+   1.0,
+   -3.00026e-05,
+   2.74716e-05,
+   9.57958e-05
+  ],
+  "dark": false,
+  "offset": 2296800,
+  "nv": 2109,
+  "nf": 3499
+ },
+ {
+  "name": "right_elbow_link",
+  "body": 1,
+  "pos": [
+   0.0157745,
+   -0.146798,
+   0.105243
+  ],
+  "quat": [
+   1.0,
+   -3.00026e-05,
+   2.74716e-05,
+   9.57958e-05
+  ],
+  "dark": false,
+  "offset": 2368412,
+  "nv": 1063,
+  "nf": 1774
+ },
+ {
+  "name": "right_wrist_roll_rubber_hand",
+  "body": 1,
+  "pos": [
+   0.115774,
+   -0.148668,
+   0.0952374
+  ],
+  "quat": [
+   1.0,
+   -3.00026e-05,
+   2.74716e-05,
+   9.57958e-05
+  ],
+  "dark": false,
+  "offset": 2404568,
+  "nv": 1958,
+  "nf": 3500
+ }
+]

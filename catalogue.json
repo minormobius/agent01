@@ -7351,9 +7351,35 @@
         "webgl",
         "atproto"
       ]
+    },
+    {
+      "n": "stride",
+      "u": "https://stride.mino.mobi",
+      "c": "tools",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-12-15",
+      "b": "2026-12-15",
+      "surface": "stride",
+      "d": "Push a walking Unitree G1 sideways on a slippery floor. Change its gait by 20 milliseconds and see which steps keep it upright. Replay 42 simulations and export the measurements.",
+      "tags": [
+        "wasm",
+        "webgl",
+        "robotics"
+      ]
     }
   ],
   "notListed": [
+    {
+      "glob": "stride/bench",
+      "kind": "content",
+      "reason": "Workbench is the fixed-base upper-body experiment in Stride at stride.mino.mobi/bench/"
+    },
+    {
+      "glob": "stride/apartment",
+      "kind": "content",
+      "reason": "Apartment 25 is a room scan and route experiment inside the Stride gait lab at stride.mino.mobi/apartment/"
+    },
     {
       "glob": "parts/site",
       "kind": "internal",

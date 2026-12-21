@@ -2064,6 +2064,22 @@
         ".github/workflows/deploy-aether.yml"
       ],
       "note": "First-person Bluesky reader with a manuscript archive, a mutuals carousel, Studio skies and sound. Personalized feeds use the bsky.mino.mobi relay."
+    },
+    {
+      "surface": "stride",
+      "dir": "stride",
+      "endpoint": "stride.mino.mobi",
+      "type": "frontend",
+      "branch": "claude/stride-g1",
+      "uses": [],
+      "provides": null,
+      "note": "A Unitree G1 gait lab in the browser. Change foot friction, gait period and push timing, replay a balance test and export the trajectory. (full description: stride/CLAUDE.md)",
+      "paths": [
+        "stride/**",
+        ".github/workflows/deploy-stride.yml",
+        "scripts/route-dns.mjs"
+      ],
+      "status": "MANAGED — static assets on a plain route. The deploy job ensures DNS and verifies the live module and physics engine."
     }
   ],
   "unmanaged": {

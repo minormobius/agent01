@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "esbuild app.mjs --bundle --format=esm --target=es2021 --minify --external:../vendor/mujoco.js --external:./sim.mjs --outfile=../../bench/app.js",
+    "test": "node validate.mjs"
+  },
+  "dependencies": { "three": "0.180.0", "esbuild": "0.25.12" }
+}
