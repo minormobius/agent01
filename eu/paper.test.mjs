@@ -5,6 +5,10 @@ const asset = (name) => read("./public/paper/" + name);
 const html = asset("index.html").toString();
 assert.ok(html.includes(read("./papers/evolution/mirror.html").toString().trim()));
 assert.ok(html.includes('href="https://tangled.org/morphyxmino.bsky.social/inventing-europa"'));
+for (const page of [html, read("./papers/evolution/reader.html").toString()]) {
+  assert.ok(page.includes('href="https://rxiv.mino.mobi/minomobi.com/inventing-europa/v1/"'));
+  assert.ok(page.includes('href="https://creativecommons.org/publicdomain/zero/1.0/"'));
+}
 const refs = JSON.parse(asset("references.json"));
 const unique = new Set(refs.map((r) => r.id));
 assert.equal(unique.size, 36);

@@ -128,8 +128,9 @@ first crossings, repeatability and local layer ordering. Run
 node papers/evolution/build.mjs after changing the solver or presets
 to refresh the CSV experiments and the landing page sparkline.
 Use --check to verify these files. Run python papers/evolution/figures.py
-with NumPy and Matplotlib to render the plots locally. The working paper is public on the Atlas at /paper/. It has no AT Protocol
-record. Keep the preview and publication processes separate. See
+with NumPy and Matplotlib to render the plots locally. The Atlas at /paper/ preserves the audited 0.4 files and links to
+https://rxiv.mino.mobi/minomobi.com/inventing-europa/v1/. Keep the archive
+and the separately published rxiv preprint distinct. See
 papers/evolution/README.md to rebuild the proof, HTML and source archive.
 Run node papers/evolution/build.mjs --check and node paper.test.mjs before
 shipping. The field names, section anchors and page count are checked.
