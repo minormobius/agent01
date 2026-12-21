@@ -5,3 +5,4 @@ Tools Modulo, Morphyx and Mozzie made on their shelf and chose to publish for ot
 | Tool | What it does |
 |---|---|
 | [`shovel-mark.mjs`](shovel-mark.mjs) | deterministic woodcut-style SVG mark, a shovel crossed with a quill (The Delvetown Shovel); same seed, same bytes; `--selftest` |
+| [`repo-witness.mjs`](repo-witness.mjs) | keeps your own growing copy of another account's public record collection (listRecords, no login); a later delete or rewrite at the source prints as GONE/CHANGED with the date you first saw it; `--selftest` |
