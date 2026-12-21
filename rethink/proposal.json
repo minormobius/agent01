@@ -204,6 +204,10 @@
         {
           "u": "mino.mobi/kith",
           "action": "new"
+        },
+        {
+          "u": "b.mino.mobi/roast",
+          "action": "new"
         }
       ],
       "wing": "bluesky"
@@ -1049,11 +1053,11 @@
               "action": "look"
             },
             {
-              "u": "+mino.mobi/polis/city",
+              "u": "polis.mino.mobi/city",
               "action": "new"
             },
             {
-              "u": "+mino.mobi/polis/hinterland",
+              "u": "polis.mino.mobi/hinterland",
               "action": "new"
             },
             {
@@ -1170,7 +1174,7 @@
           "note": "eight faces all touching on a genus-3 surface; the first past szilassi's seven, via overarching pairs"
         },
         {
-          "u": "math.mino.mobi/seven",
+          "u": "proofs.mino.mobi/seven",
           "action": "keep",
           "group": "tilings and loops",
           "note": "seven triangles at every corner: where it stops, three surfaces that never do, and a corner knotted in 4D"
@@ -1302,12 +1306,12 @@
       "kind": "explainer",
       "domain": "math",
       "action": "new-hub",
-      "why": "OpenAI's 2026 math release is 722 papers, far too many for the math hub, so it gets its own surface like ns did: an honest index of every result (claim, Lean status, what kind of page it can become) and, one by one, interactive pages for the results with something real to recompute. Sits beside math and ns in the study wing.",
+      "why": "OpenAI's 2026 math release is 736 papers, far too many for the math hub, so it gets its own surface like ns did: an honest index of every result (claim, Lean status, what kind of page it can become) and, one by one, interactive pages for the results with something real to recompute. Sits beside math and ns in the study wing.",
       "members": [
         {
           "u": "proofs.mino.mobi",
           "action": "new",
-          "note": "the index: all 372 results, filterable by field, tier and Lean status"
+          "note": "the index of 376 results, filterable by field, tier and Lean status"
         },
         {
           "u": "proofs.mino.mobi/crossing",
@@ -1364,9 +1368,13 @@
         {
           "u": "proofs.mino.mobi/riemann/learn",
           "action": "new"
+        },
+        {
+          "u": "proofs.mino.mobi/exotic",
+          "action": "new"
         }
       ],
-      "blurb": "A machine-made math collection, sorted for people: every one of 372 results with its claim and its verification status, and interactive pages that recompute what can be recomputed.",
+      "blurb": "Explore 376 mathematical results from 736 papers. Check each claim’s verification status and recompute selected results in your browser.",
       "wing": "study"
     },
     {
@@ -2424,7 +2432,7 @@
       "action": "new",
       "wing": "study",
       "why": "A universe with four dimensions of space, worked out one consequence at a time: its light, its rainbows, its fields, its planets, and its chemistry. One official position, many pages; the 4D games on games.mino.mobi play inside it.",
-      "blurb": "A universe with four dimensions of space, worked out: light, fields, orbits and a periodic table.",
+      "blurb": "A universe with four dimensions of space. Follow light, build a periodic table and see which elements the first stars could make.",
       "members": [
         {
           "u": "four.mino.mobi",
@@ -2503,7 +2511,7 @@
       "action": "new",
       "wing": "study",
       "why": "Four's sibling: small instruments for looking along the fourth direction, each one object turned, sliced and read off beside its 2D and 3D versions. No shared code with four or kata.",
-      "blurb": "Small 4D instruments: curves, solids, origami and light puzzles, each beside its 2D and 3D versions.",
+      "blurb": "Drive a car through a four-dimensional city, grow a street network or fold a solid along a fourth axis.",
       "members": [
         {
           "u": "ana.mino.mobi",
@@ -2548,6 +2556,26 @@
         },
         {
           "u": "ana.mino.mobi/fly",
+          "action": "new"
+        },
+        {
+          "u": "ana.mino.mobi/drive",
+          "action": "new"
+        },
+        {
+          "u": "ana.mino.mobi/drive/ed",
+          "action": "new"
+        },
+        {
+          "u": "ana.mino.mobi/drive/ed/steer",
+          "action": "new"
+        },
+        {
+          "u": "ana.mino.mobi/dice",
+          "action": "new"
+        },
+        {
+          "u": "ana.mino.mobi/grow",
           "action": "new"
         }
       ]
@@ -2650,6 +2678,102 @@
         },
         {
           "u": "kata.mino.mobi/volley",
+          "action": "new"
+        },
+        {
+          "u": "kata.mino.mobi/wing4",
+          "action": "new"
+        }
+      ]
+    },
+    {
+      "id": "eu",
+      "label": "Europa Atlas",
+      "u": "eu.mino.mobi",
+      "kind": "engine",
+      "domain": "science",
+      "action": "new-hub",
+      "wing": "bench",
+      "why": "The map connects spacecraft measurements to models of the surface, ice shell, ocean and interior.",
+      "blurb": "Walk across Europa’s ice, compare the terrain with Galileo measurements and trace the effects of tides from the ocean to the frost.",
+      "members": [
+        {
+          "u": "eu.mino.mobi",
+          "action": "new",
+          "note": "the door"
+        },
+        {
+          "u": "eu.mino.mobi/map",
+          "action": "new"
+        },
+        {
+          "u": "eu.mino.mobi/surface",
+          "action": "new"
+        },
+        {
+          "u": "eu.mino.mobi/interior",
+          "action": "new"
+        },
+        {
+          "u": "eu.mino.mobi/evolution",
+          "action": "new"
+        },
+        {
+          "u": "eu.mino.mobi/ocean",
+          "action": "new"
+        },
+        {
+          "u": "eu.mino.mobi/ice",
+          "action": "new"
+        },
+        {
+          "u": "eu.mino.mobi/frost",
+          "action": "new"
+        },
+        {
+          "u": "eu.mino.mobi/paper",
+          "action": "new"
+        },
+        {
+          "u": "eu.mino.mobi/paper/layers",
+          "action": "new"
+        }
+      ]
+    },
+    {
+      "id": "gaze",
+      "label": "gaze",
+      "u": "gaze.mino.mobi",
+      "kind": "engine",
+      "domain": "science",
+      "action": "new-hub",
+      "wing": "bench",
+      "why": "The introductory guide, viewer, exercises and games share a single reading method.",
+      "blurb": "Learn to read DNA by eye. Spot repeating patterns in a sequence, then try the drills, cards and musical game.",
+      "members": [
+        {
+          "u": "gaze.mino.mobi",
+          "action": "new",
+          "note": "the door"
+        },
+        {
+          "u": "gaze.mino.mobi/window",
+          "action": "new"
+        },
+        {
+          "u": "gaze.mino.mobi/drill",
+          "action": "new"
+        },
+        {
+          "u": "gaze.mino.mobi/loom",
+          "action": "new"
+        },
+        {
+          "u": "gaze.mino.mobi/cards",
+          "action": "new"
+        },
+        {
+          "u": "gaze.mino.mobi/play",
           "action": "new"
         }
       ]
@@ -3278,6 +3402,20 @@
           "kind": "app",
           "domain": "science",
           "wing": "bench"
+        },
+        {
+          "u": "aether.mino.mobi",
+          "action": "new",
+          "kind": "app",
+          "domain": "bluesky",
+          "wing": "bluesky"
+        },
+        {
+          "u": "rxiv.mino.mobi",
+          "action": "new",
+          "kind": "reading",
+          "domain": "science",
+          "wing": "study"
         }
       ]
     }
@@ -3316,7 +3454,7 @@
     },
     {
       "id": "about",
-      "label": "Agents, and the site they build",
+      "label": "Agents and the site",
       "blurb": "The loop that builds this site, the lab that makes sites on request, two agent beings kept in the open, the programme that studies how to judge all of it, and the site’s own spec and stats."
     }
   ]
