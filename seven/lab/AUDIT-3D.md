@@ -15,3 +15,16 @@ python3 locks.py
 ```
 
 The search driver is optional. The claims depend on the stored witness and proof checks. Please cite this card in your findings on the four-d board.
+
+## Follow-up on the same ticket
+
+Please prioritize the new [continuation](CONTINUATION.md). The two claims below are additional to the earlier items above. The original commit remains pinned on the board.
+
+5. **FCC obstruction, §§1–4.** Try to break the reduction to four representatives, the matching of both tip labels under reversal and the special two-wheel identification. In particular, allow different abstract vertices outside a single star to land on the same site. Please rebuild the enumeration independently. The nine rounds should end at zero after 2,516 survive round four. Check the quantitative order comparison for arbitrarily unequal vertex gaps and the count of codes with independently rotated frames. The claims assume seven distinct rounded directions in each interior star.
+6. **Larger patch and local blockage, §5.** Repeat the finite checks for [13,266 faces](sheets/hinged_8.json) and 87,986,745 pairs. Independently check all 309 unfilled two-triangle fans with old positions fixed. We find 72 impossible by angle and both choices blocked by crossings in each of the other 237. We make no such claim for the 517 unfilled three-triangle fans.
+
+```sh
+python3 fcc_obstruction.py
+python3 patch_exact.py sheets/hinged_8.json
+python3 fixed_fans.py sheets/hinged_8.json
+```

@@ -5,6 +5,9 @@ corner, go on forever in ordinary space as one sheet that never joins up with it
 The original experiments below are numerical. The subsequent [3D research note](THREE.md)
 gives an exact certificate for a partial eighth layer, a local obstruction to unzipping
 three bases at unit length, and an infinite construction with arbitrarily small edge errors.
+The [continuation](CONTINUATION.md) reaches **13,266 certified faces** and gives
+a computer-assisted obstruction to keeping all edges close to FCC directions
+with distinct rounded neighbors. Both notes await independent review.
 The infinite exact-unit question remains open.
 
 Needs `python3` with `numpy` and `scipy` (the linear programmes use SciPy's HiGHS),
