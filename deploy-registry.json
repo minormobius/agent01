@@ -2080,6 +2080,21 @@
         "scripts/route-dns.mjs"
       ],
       "status": "MANAGED — static assets on a plain route. The deploy job ensures DNS and verifies the live module and physics engine."
+    },
+    {
+      "surface": "gaze",
+      "dir": "gaze",
+      "endpoint": "gaze.mino.mobi",
+      "type": "frontend",
+      "branch": "claude/funny-feynman-5qixfg",
+      "uses": [],
+      "provides": null,
+      "paths": [
+        "gaze/**",
+        ".github/workflows/deploy-gaze.yml"
+      ],
+      "note": "Genome gazing: learn to read raw DNA, then go looking. Landing at / with an eight-step introduction whose figures are computed from stored reference sequence; three instruments: window/ (64,000 letters from NCBI, six frames, dot plot, lags, blind reading, marks), drill/ (320 practice stretches with hidden answers), loom/ (period, phase, glyph and layout as independent controls). Thin assets Worker (worker `gaze`, plain route gaze.mino.mobi/*). No build, no D1, no secrets; the browser talks only to NCBI E-utilities. (full description: gaze/CLAUDE.md)",
+      "status": "ROUTE SURFACE (2026-12-19): plain route gaze.mino.mobi/*, no custom-domain slot. deploy-gaze.yml runs the four selftests, then scripts/route-dns.mjs, then fails unless the host serves. Began as cell/gaze/ on the same day and moved out before it ever deployed."
     }
   ],
   "unmanaged": {
