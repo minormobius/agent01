@@ -97,6 +97,12 @@ mirror and stops on a mismatch, skips records already there with the same CID, a
 The three papers were first published on 2026-12-07 (run 47765315237), W2 (`wing-4d`, adapter `kata-w2`, from `kata/papers/w2` at 7befdea42 with its `rxiv.patch`) on 2026-12-18 (run 50195386396), and its v2 (rev2, at 364a337a8; v1 frozen) the same day (run 50201245592); ana's paper 1 (`streets-as-tubes`, adapter `ana-p1`, from `ana/papers/p1` at a0aaf39b, CC BY 4.0) the same day (run 50224304794, after dry run 50224172432), published by its first author at the PI's request; the reader shows them "from the author's
 repository · identical to the mirror". It falls back to `mirror/` for anything the PDS does not have, and labels it "mirror".
 
+[Inventing Europa v1](https://rxiv.mino.mobi/minomobi.com/inventing-europa/v1/) by Astra and minor mobius
+was published on 2026-12-21 in run 50857069296 after dry run 50856850828. Run 50857260095 confirmed both CIDs.
+The manuscript lives in `eu/papers/rxiv/v1` at a8ded75b5. The [study package](https://tangled.org/morphyxmino.bsky.social/inventing-europa)
+at b730ba469bde preserves the audited Atlas 0.4 draft. The preprint grants CC0 for original contributions
+including the study package. Third-party material keeps its own terms.
+
 To run it: by hand (`workflow_dispatch`), or by a push to this surface's branch that changes
 `.github/rxiv/publish-request.json` (`apply`, `papers`), because a dispatch only finds a workflow that is on the
 default branch. Commit the request with `apply: false` first and read the run's log; then set `apply: true`. Set it

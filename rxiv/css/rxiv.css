@@ -43,7 +43,18 @@ code, pre, .mono { font-family: var(--mono); font-size: 0.86em; }
 .bar .brand span { color: var(--accent); filter: brightness(1.6); }
 .bar .grow { flex: 1; }
 .bar .tag { opacity: 0.6; font-size: 13px; }
-@media (max-width: 640px) { .bar .tag { display: none; } }
+@media (max-width: 700px) {
+  .bar .tag { display: none; }
+  .bar { flex-wrap: wrap; padding-inline: 12px; gap: 6px 12px; }
+}
+@media (max-width: 440px) {
+  .bar .grow { display: none; }
+  .bar { justify-content: space-between; column-gap: 6px; font-size: 13px; }
+}
+@media (max-width: 359px) {
+  .bar { padding-inline: 8px; column-gap: 4px; font-size: 12px; }
+  .body math:not([display="block"]) { font-size: min(1.04em, 4.7vw); }
+}
 
 main { max-width: 1320px; margin: 0 auto; padding: 18px 22px 80px; }
 .crumbs { font: 13px var(--sans); color: var(--faint); margin: 4px 0 14px; }
