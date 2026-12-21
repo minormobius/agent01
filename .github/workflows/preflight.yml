@@ -28,7 +28,9 @@ concurrency:
 jobs:
   preflight:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # Integration PRs can touch hundreds of selftests across many surfaces.
+    # The 238-test sweep in #81 outlasted the usual 25-minute push budget.
+    timeout-minutes: ${{ github.event_name == 'pull_request' && 60 || 25 }}
     steps:
       - uses: actions/checkout@v4
         with:
