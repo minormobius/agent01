@@ -1,6 +1,6 @@
 {
- "run": "four-7",
- "why": "Four dimensions, seventh queue. Round four-6: no chain finished layer 9. The chain held at 0.25 went from 60% to 67% (gap 0.243, steps back up to 0.023); the three held at 0.35 are at 34%, 31% and 36% (the third gained 0.3% with steps of 0.0006); the fast chain is at 23%, and the chain held at 0.5, which looked stalled, gained 4% and is at 28%. The chain held at 0.6 finished eight layers and is 6% into the ninth. No chain has gained under 1% two rounds running, so all seven resume. Same commands and --out names.",
+ "run": "four-8",
+ "why": "Four dimensions, eighth queue. Round four-7: no chain finished layer 9. The chain held at 0.25 went from 67% to 86% (gap 0.247, steps at the full 0.05) and should finish in this round. Of the three held at 0.35, seed 2 went from 36% to 51% after a round standing still; seeds 0 and 1 gained about 0.1% each (34% and 32%), their first round under 1%, so they stay one more round. The fast chain is at 29%, held at 0.5 at 33%, held at 0.6 at 26%. Same commands and --out names.",
  "minutes": 330,
  "groups": [
   {

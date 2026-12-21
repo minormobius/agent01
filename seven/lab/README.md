@@ -224,7 +224,7 @@ What it found on 2026-12-19, first day:
 | 6 | 0.312 | 0.817 (0.809 from the unzip start) | 0.350 |
 | 7 | 0.083 (0.090) | 0.722 (the R^3 sheet lifted and opened on a runner until it stopped gaining; 0.707 from another start). Grown from 3 layers with the gap free: stuck at 70 to 75% grown, gap 0.62 to 0.64, in two runner rounds | 0.350; held at 0.5: 0.4995 |
 | 8 | none | | **0.348, 0.350, 0.349** on three runner chains (seeds 0, 1, 2), 69 moves for the layer; 0.2496 held at 0.25. **Held at 0.5: 0.498** (finished in `four-4`, 0 of 1,703,957 pairs meeting, 8.7 edge lengths thick along w). **Held at 0.6: 0.597** (finished in `four-6`, 0 of 1,291,413 pairs meeting, 9.1 edge lengths thick along w; its steps fell to 0.014 in `four-4` and came back) |
-| 9 | | | not finished. After round `four-6` (5.5 hours more, 22 in all on layer 9): **67% grown on the chain held at 0.25** (gap 0.243, up from 60%; steps of 0.015 to 0.023); 34%, 31% and 36% on the three held at 0.35 (gaps 0.32, 0.32, 0.34), of which seed 2 gained only 0.3% with steps near 0.0006; 23% on the fast chain (0.23); 28% on the chain held at 0.5 (gap 0.31), which gained 0.3% in `four-5` and 4% in this round, so it was not stuck; and the chain held at 0.6 is 6% into the layer. A round adds 2 to 7% of the layer on a chain that is moving. The gap starts near zero when a layer buds and opens as it grows. `four-7` resumes all seven |
+| 9 | | | not finished. After round `four-7` (5.5 hours more, 27 in all on layer 9): **86% grown on the chain held at 0.25** (gap 0.247, up from 67%; steps back at the full 0.05). Of the three held at 0.35, seed 2 broke free: 36% to 51% (gap 0.340, steps 0.05), after a round at steps near 0.0006; the other two stood still at 34% and 32% (gaps 0.33, 0.32; each gained about 0.1% with steps of 0.0003 to 0.0006, their first round under 1%). The fast chain is at 29% (0.28), the chain held at 0.5 at 33% (0.34), and the chain held at 0.6 at 26% (0.30). A chain that is moving adds 4 to 20% of the layer in a round, and a chain can stand still for a round and then move again (held at 0.5 in `four-5`, seed 2 in `four-6`). The gap starts near zero when a layer buds and opens as it grows. `four-8` resumes all seven |
 
 Kept in `sheets/`, each passing `verify4.py`: `four_unzipped_6.json` (0.80898, 0 of 81,973 pairs meeting),
 `four_lifted_7.json` (0.70686, 0 of 333,083; runner round `four-1`), `four_lifted_7b.json` (0.72226, 0 of 323,481;
@@ -239,7 +239,7 @@ a gap of 0.8 cannot last past layer 12, 0.5 past 15, 0.35 past 17. **These are f
 about for ever in R^4.**
 
 Cost: the linear programme at 8 layers (44,692 unknowns) takes 100 to 270 s a move and about 800 s at 9 layers, so
-layers 8 and up are runner work (`four-1` to `four-6` done, `four-7` in the queue). "Held at 0.35" names the target: the eight-layer sheets reach 0.348 to 0.350. Unzip in R^4 at 7 layers and more did
+layers 8 and up are runner work (`four-1` to `four-7` done, `four-8` in the queue). "Held at 0.35" names the target: the eight-layer sheets reach 0.348 to 0.350. Unzip in R^4 at 7 layers and more did
 not get going on the runners in 5.5 hours (the fanned copies are all within reach of each other) and is dropped. A least-squares move without the programme exists (`--push`);
 it is quicker a move and holds the gap worse, and is off by default.
 
