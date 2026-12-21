@@ -90,17 +90,6 @@ main:has(#distance:not([hidden])) #deck {
   outline: 2px solid var(--accent);
   outline-offset: 0;
 }
-#deck [data-layer='current'] i::after,
-#deck [data-layer='spread'] i::after {
-  content: '→   →   →';
-  color: white;
-  text-shadow: 0 0 4px #000;
-  font-size: 17px;
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-}
 #library {
   width: min(900px, 95vw);
   max-height: 90dvh;
@@ -453,40 +442,9 @@ main:has(#distance:not([hidden])) #deck {
   }
 }
 @media (max-width: 809px) {
-  #deck {
-    max-width: none;
-    left: var(--gap);
-    right: var(--gap);
-    bottom: 44px;
-    transform: none;
-    gap: 6px;
-    padding: 6px;
-  }
-  #deck button {
-    width: 79px;
-    gap: 4px;
-  }
-  #deck i {
-    height: 34px;
-  }
-  #deck #browse {
-    width: 62px;
-    gap: 5px;
-  }
   #deck #browse svg {
     width: 20px;
     height: 20px;
-  }
-  .zoom {
-    bottom: 128px;
-  }
-  main:has(#widget:not([hidden]), #distance:not([hidden])) .zoom {
-    bottom: 45px;
-  }
-  #library {
-    padding: 0 13px 14px;
-    width: 97vw;
-    max-height: 92dvh;
   }
   #catalog {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -502,17 +460,6 @@ main:has(#distance:not([hidden])) #deck {
   }
   #catalog i {
     width: 24px;
-  }
-  #key {
-    top: calc(var(--gap) + 54px);
-    padding: 6px 12px 10px;
-    max-height: calc(100dvh - 270px);
-  }
-  #modelTools {
-    margin-top: 9px;
-  }
-  #scaleBar {
-    margin: 8px 0 4px;
   }
   #alt {
     margin-left: auto;
@@ -737,3 +684,25 @@ main:has(#distance:not([hidden])) #deck {
   gap: 20px;
   flex-wrap: wrap;
 }
+
+#flowTools {
+  border-block: 1px solid var(--line);
+  padding-block: 5px;
+  margin-top: 9px;
+  font-size: 12px;
+}
+#flowTools label { min-height: 32px; }
+#flowLevel, #streamToggle {
+  background: #222c35;
+  border: 1px solid #fff2;
+  padding: 6px 7px;
+  color: #e5f0f4;
+  border-radius: 7px;
+  font: 12px Inter;
+}
+#flowLevel { margin-left: auto; }
+#streamToggle { min-width: 54px; color: #9be9f3; }
+#streamToggle:disabled { opacity: .5; }
+#dry { color: #ffc5a2; }
+#epoch { min-width: 50px; flex: 1; }
+#epochText { min-width: 75px; font: 12px var(--mono); color: #cfe8f0; }

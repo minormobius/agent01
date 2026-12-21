@@ -1,3 +1,4 @@
+import { streams } from './streams.mjs';
 import { layers, palette, scale } from './catalog.mjs';
 import { coords, local } from '../ice/mechanics.mjs';
 import { scenario, select } from '../ice/scene.mjs';
@@ -97,7 +98,18 @@ export function createRaster(key, data) {
         Math.hypot(east, northward) > 0 ? ((Math.atan2(east, northward) * 180) / Math.PI + 360) % 360 : null,
     };
   }
-  return { canvas, layer, limits, west, north, extent, height, sample, points: data.points };
+  return {
+    canvas,
+    layer,
+    flow: layer.flow ? data : null,
+    limits,
+    west,
+    north,
+    extent,
+    height,
+    sample,
+    points: data.points,
+  };
 }
 
 // Draw only the viewport, including wrapped copies. At high zoom keep
@@ -110,7 +122,8 @@ export function overlay(map, L) {
   canvas.id = 'field';
   pane.append(canvas);
   const ctx = canvas.getContext('2d');
-  let grid, queued;
+  const traces = streams(map, L, pane);
+  let grid, queued, depth;
   function paint() {
     queued = false;
     if (!grid) return;
@@ -151,7 +164,8 @@ export function overlay(map, L) {
         }
       }
     }
-    if (!vectors[grid.layer.key]) return;
+    traces(grid, { origin, res, w, h, dpr }, depth);
+    if (grid.layer.key !== 'motion') return;
     // Arrows are true east/north vectors projected into the cylindrical view.
     const spacing = 43;
     ctx.beginPath();
@@ -190,10 +204,12 @@ export function overlay(map, L) {
     }
   });
   return {
-    set(data) {
+    set(data, level) {
+      depth = level;
       grid = data;
       canvas.hidden = !grid;
       if (grid) paint();
+      else traces(null);
     },
     opacity(value) {
       canvas.style.opacity = value;

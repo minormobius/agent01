@@ -16,12 +16,22 @@ export function settings(params) {
     factor: val('factor', 0.5, 1.5, 1),
     dose: val('dose', 0.25, 4, 1),
     spacing: q.spacing === '30' ? 30 : 2,
+    ir: val('ir', 0, 1, 1),
     heat: val('heat', 0.005, 0.2, 0.05),
   };
 }
 export function encode(opts) {
   const { eclipse, feedback, bias, factor, dose, spacing, heat } = opts;
-  return { eclipse: +eclipse, feedback: +feedback, bias, factor, dose, spacing, heat };
+  return {
+    eclipse: +eclipse,
+    feedback: +feedback,
+    bias,
+    factor,
+    dose,
+    spacing,
+    heat,
+    ...(opts.ir < 1 ? { ir: opts.ir } : {}),
+  };
 }
 // A tracer accounting exercise, evolving a 10 um surface layer for 100
 // Earth years under the prior flux. Retain the nonvolatile component
@@ -84,7 +94,8 @@ export function horizon(grid, id, angles) {
     const { path, dx, dz } = beams[j];
     for (const [x, z, u, v, r] of path) {
       const n = k + x + w * z;
-      const dh = (1 - v) * ((1 - u) * h[n] + u * h[n + 1]) + v * ((1 - u) * h[n + w] + u * h[n + w + 1]) - h[k];
+      const dh =
+        (1 - v) * ((1 - u) * h[n] + u * h[n + 1]) + v * ((1 - u) * h[n + w] + u * h[n + w + 1]) - h[k];
       slope = Math.max(slope, dh / (spacing * r));
     }
     angles[j] = Math.atan(slope) / rad;
@@ -121,7 +132,7 @@ export function setup(p) {
   const { lat, lon, opts, albedo, gamma, dose } = p;
   const suns = track(lat, lon, opts.eclipse);
   const ref = flat(suns, albedo, gamma, opts.heat, dose);
-  const thermal = Float64Array.from(ref.series, (v) => 0.9 * sigma * v ** 4);
+  const thermal = Float64Array.from(ref.series, (v) => 0.9 * sigma * v ** 4 * (opts.ir ?? 1));
   return { ...p, suns, ref, thermal, solve: column(gamma) };
 }
 export function forcing(ctx, angles, normal, flux) {
@@ -152,7 +163,11 @@ export function sample(ctx, flux, view, output = new Float32Array(steps), q = ne
   if (!opts.feedback) return initial;
   // One bounded sensitivity step. The patch exchanges water with the fixed
   // planetary reservoir. These response coefficients are exploratory.
-  const a = clip(albedo + 0.05 * initial.fresh - 0.35 * (initial.salt - 0.02) - 0.025 * initial.neck, 0.3, 0.9);
+  const a = clip(
+    albedo + 0.05 * initial.fresh - 0.35 * (initial.salt - 0.02) - 0.025 * initial.neck,
+    0.3,
+    0.9,
+  );
   const g = gamma * (1 + 0.25 * initial.neck - 0.12 * initial.fresh);
   return solve(a, g);
 }

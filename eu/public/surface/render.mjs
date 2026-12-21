@@ -1,5 +1,9 @@
 import { rad } from './world.mjs';
 
+// IAU nominal solar radius and astronomical unit in km. Use the same
+// representative distance as the frost model's equinox irradiance.
+export const solarRadius = Math.asin(695700 / (5.2 * 149597870.7));
+
 const skyVertex = `#version 300 es
 out vec2 v;
 void main(){
@@ -245,7 +249,16 @@ export async function createRenderer(canvas, orbit) {
     gl.clear(gl.DEPTH_BUFFER_BIT);
     const sun = light.slice(6);
     gl.disable(gl.DEPTH_TEST);
-    sky({ camera, lens, sun, beam: state.beam, clouds: [3], axis: state.sky.axis, jupiter: state.sky.jupiter });
+    sky({
+      camera,
+      lens,
+      sun,
+      sunRadius: solarRadius,
+      beam: state.beam,
+      clouds: [3],
+      axis: state.sky.axis,
+      jupiter: state.sky.jupiter,
+    });
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.enable(gl.DEPTH_TEST);
     ground({

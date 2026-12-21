@@ -5,7 +5,7 @@ out vec4 color;
 uniform mat3 camera;
 uniform vec2 lens;
 uniform vec3 sun,jupiter,axis;
-uniform float beam;
+uniform float beam,sunRadius;
 uniform sampler2D clouds;
 float hash(vec3 p){
  p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);
@@ -23,7 +23,16 @@ void main(){
   float S=stars(ray*88.,.19)+stars(ray*213.,.28)*.58;
   vec3 rgb=vec3(.009,.014,.023)+S*vec3(.65,.7,.77);
   float d=length(ray-sun);
-  rgb+=beam*vec3(1.,.86,.69)*(.00054/max(.00016,d*d)+.47*exp(-d*68.));
+  // Compare chords for precision near the center. Filter the edge over a
+  // pixel and blend toward a flux-weighted point for unresolved disks.
+  float r=2.*sin(.5*sunRadius);
+  float pixel=max(1e-7,sqrt(length(cross(dFdx(ray),dFdy(ray)))));
+  float edge=1.-smoothstep(-.55,.55,(d-r)/pixel);
+  float point=2.*(r/pixel)*(r/pixel)*exp(-2.*(d/pixel)*(d/pixel));
+  float disk=mix(point,edge,smoothstep(.32,.7,r/pixel));
+  float fringe=max(d-r,0.);
+  float glare=.11*exp(-fringe/.002)+.022*exp(-fringe/.009);
+  rgb+=beam*(vec3(1.,.965,.89)*disk+vec3(1.,.81,.62)*glare);
   // Jovian angular radius at Europa's orbital distance. Project a sphere
   // against the line to Jupiter. Use its approximate pole, and a fixed
   // rotation of the Cassini cloud mosaic (not current weather).

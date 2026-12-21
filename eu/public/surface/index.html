@@ -134,6 +134,10 @@
       <p id="ice-note" hidden></p>
       <a id="ice-lab" href="/ice/">Ice motion experiment →</a>
       <div class="bar"><label for="weather">Water cycle</label><input id="weather" type="checkbox" checked></div>
+      <div id="slopeHeating">
+        <div class="bar"><label for="slopeIR">Infrared from slopes</label><output id="slopeIRValue"></output></div>
+        <input type="range" min="0" max="100" id="slopeIR" />
+      </div>
       <p id="weatherNote"></p>
       <a id="frost-map" href="/frost/">Frost &amp; shadow map →</a>
       <div class="bar"><label for="sunEl">Sun elevation</label><output id="sunElValue"></output></div>
@@ -188,8 +192,8 @@
         view interpolates one survey at a time so different height references stay separate.
       </p>
       <p>
-        Jupiter’s direction assumes synchronous rotation. Its cloud pattern and the Sun’s position are
-        illustrative. Drag to look around, tap the ground to move, or use WASD. Hold Shift to travel faster.
+        The Sun spans 0.102° at 5.2 AU. Glare is illustrative. Jupiter’s direction assumes synchronous
+        rotation. Drag to look around, tap the ground to move, or use WASD. Hold Shift to travel faster.
       </p>
       <p>
         <a href="/#data">Survey sources</a> ·

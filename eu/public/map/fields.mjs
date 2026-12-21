@@ -1,8 +1,7 @@
 // Map coordinates use east longitude from 0°. The evolution and ocean grids
 // start at -180°. Keep arrays in their native order, including the frost grid.
-import { evolve } from '../evolution/history.mjs';
 import { relief, templates, column, width, height } from '../evolution/terrain.mjs';
-import { basin, flow, integrate, lat, lon, W, H, N } from '../ocean/model.mjs';
+import { flow, lat, lon, W, H, N } from '../ocean/model.mjs';
 import { rhoIce as rho, rhoWater as water, gravity } from './flexure.mjs';
 import { stress } from '../ice/mechanics.mjs';
 
@@ -68,9 +67,24 @@ export function geometry(frame, seed) {
 // The analytic eclipse-day frost experiment is a separate, fixed scenario.
 export function circulation(frame, fields, config) {
   const w = flow(frame, fields, config);
-  if (!w.wet) throw Error('No wet basin');
+
   const out = {};
-  for (const key of ['current', 'east', 'north', 'heat', 'melt', 'spread', 'sx', 'sy', 'lid', 'tide', 'drag'])
+  for (const key of [
+    'current',
+    'east',
+    'north',
+    'heat',
+    'tidalHeat',
+    'melt',
+    'waterDepth',
+    'iceDepth',
+    'spread',
+    'sx',
+    'sy',
+    'lid',
+    'tide',
+    'drag',
+  ])
     out[key] = new Float32Array(N);
   const h = new Float64Array(N);
   for (let k = 0; k < N; k++) {
@@ -78,6 +92,10 @@ export function circulation(frame, fields, config) {
     out.east[k] = -w.east[k] * 1000;
     out.north[k] = -w.north[k] * 1000;
     out.heat[k] = w.heating[k] * 1000;
+    // Same prescribed tidal term as ocean/model.mjs, including the mean.
+    out.tidalHeat[k] = w.qTide * 1000 * (1 + config.contrast * 0.65 * fields[3][k]);
+    out.waterDepth[k] = w.gap[k] / 1000;
+    out.iceDepth[k] = frame.ice - w.roof[k] / 1000;
     out.melt[k] = w.melt[k] * 31557600 * 1000;
     out.drag[k] = water * 0.0025 * w.speed[k] ** 2 * 1e6;
     const raw = frame.ice * 1000 - w.roof[k];
@@ -103,17 +121,4 @@ export function circulation(frame, fields, config) {
     }
   }
   return out;
-}
-export function generate(world, send, history = false) {
-  const config = { ...world.input, onset: world.onset };
-  const frames = evolve(config),
-    frame = frames.at(-1);
-  const fields = basin(config.seed);
-  if (!history) {
-    send(geometry(frame, config.seed));
-    send(circulation(frame, fields, config));
-  } else {
-    const { bed, lid, gross } = integrate(frames, fields, config).at(-1);
-    send({ bed, shift: lid, gross });
-  }
 }

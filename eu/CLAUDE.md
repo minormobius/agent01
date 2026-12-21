@@ -156,7 +156,8 @@ run `node ocean.test.mjs`, update the table with
 The Tangled repository at https://tangled.org/morphyxmino.bsky.social/inventing-europa
 contains the extracted study. Draft 0.3 and its earlier computational review
 remain at e6cf9de9662226369c353dfa96470311d06de62f. The previous PDF and ZIP
-are also available in /paper/0.3/. Draft 0.4 awaits independent review.
+are also available in /paper/0.3/. The independent audit of 0.4 is complete.
+The Atlas reader carries two qualifications. Keep the reviewed files intact.
 Its package includes the thermal and ocean studies, ice, frost, slope comparison,
 Rattle code, the PDF and its Typst sources. Follow papers/evolution/REVIEW.md.
 Rebuild with the pinned dependencies in papers/evolution/requirements.txt.
@@ -257,10 +258,10 @@ Run `node atlas.selftest.mjs` to check metadata and image sizes before deploying
 ## Map layers and flotation
 
 The atlas at /map/ keeps spacecraft imagery and local stereo distinct from
-the 40 additional fields in public/map/catalog.mjs. Share links use layer,
-draw, onset and opacity alongside view, pin, path and display toggles. The
+the 41 additional fields in public/map/catalog.mjs. Share links use layer,
+draw, onset, t (Myr), level, motion and opacity alongside view, pin and path. The
 default is early draw 110. The 540 paired parent settings come from
-public/ice/forcing.json. A worker evaluates the actual endpoint solvers
+public/ice/forcing.json. A worker evaluates the endpoint and selected ocean epoch
 and only integrates sediment history when needed. The frost grid is the
 independent fixed run. The Conamara regions show nearest synthetic blocks.
 Mean Jupiter geometry uses east-positive longitude and the walker's local

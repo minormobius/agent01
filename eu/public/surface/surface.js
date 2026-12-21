@@ -219,10 +219,7 @@ function weatherLayer(first = false) {
     if (!data.colors) return;
     renderer.setSkin(data.colors, data.span, px, pz, weather.spacing);
     $('weatherNote').textContent =
-      'Simulated frost, residue and crystal highlights. ' +
-      (phase == null
-        ? 'Lighting is adjustable.'
-        : 'Lighting follows the selected orbital phase. Move a Sun control to override it.');
+      'Frost, residue and ice grains · ' + Math.round(weather.heat * 1000) + ' mW/m² internal heat.';
     canvas.dataset.weather = 'ready';
     end();
     refresh();
@@ -240,8 +237,21 @@ function weatherLayer(first = false) {
     paint: true,
   });
 }
-$('weather').onchange = () => {
+$('slopeHeating').hidden = !$('weather').checked;
+$('slopeIR').value = weather.ir * 100;
+$('slopeIRValue').textContent = $('slopeIR').value + '%';
+$('slopeIR').oninput = () => {
+  $('slopeIRValue').textContent = $('slopeIR').value + '%';
+};
+$('slopeIR').onchange = () => {
+  weather.ir = +$('slopeIR').value / 100;
   weatherLayer(true);
+  waterMap();
+};
+$('weather').onchange = () => {
+  $('slopeHeating').hidden = !$('weather').checked;
+  weatherLayer(true);
+  waterMap();
 };
 function showSource() {
   const [lat, lon] = state.frame.coords(x, z);

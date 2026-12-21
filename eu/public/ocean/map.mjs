@@ -1,4 +1,5 @@
-import { W, H, N, radius, scale } from './model.mjs';
+import { advect, metersPerCell, point, sample } from './advection.mjs';
+import { W, H, N, scale } from './model.mjs';
 import { clamp } from '../evolution/history.mjs';
 export const $ = (id) => document.getElementById(id);
 export const signed = (v, places = 2) =>
@@ -43,18 +44,6 @@ const context = $('back').getContext('2d', { alpha: false }),
   height = $('back').height;
 const pixels = context.createImageData(width, height);
 const relief = new Float32Array(N);
-const point = (x) => ((x % W) + W) % W;
-function sample(a, x, y) {
-  const fx = Math.floor(x - 0.5),
-    fy = Math.floor(y - 0.5);
-  const rx = x - 0.5 - fx,
-    ry = y - 0.5 - fy;
-  const j = clamp(fy, 0, H - 1) * W,
-    k = clamp(fy + 1, 0, H - 1) * W;
-  const i = fx < 0 ? W - 1 : fx,
-    r = (i + 1) % W;
-  return (1 - ry) * (a[j + i] * (1 - rx) + a[j + r] * rx) + ry * (a[k + i] * (1 - rx) + a[k + r] * rx);
-}
 export function paint(flow, s, layer) {
   const a = layer === 'current' ? flow.speed : layer === 'heat' ? flow.heating : s?.[layer];
   if (!a) return;
@@ -119,7 +108,7 @@ function spawn(i) {
   py[i] = 0.4 + random() * (H - 0.8);
   age[i] = 0.6 + random() * 2.9;
 }
-const deg = (radius * Math.PI) / H;
+const next = new Float64Array(2);
 const trailsX = canvas.width / W,
   trailsY = canvas.height / H;
 let field,
@@ -140,18 +129,13 @@ function draw(dt) {
   ctx.lineCap = 'round';
   ctx.lineWidth = 1.36;
   ctx.beginPath();
-  const t = ((dt * 31557600) / deg) * sign;
+  const t = ((dt * 31557600) / metersPerCell) * sign;
   for (let k = 0; k < count; k++) {
     const x = px[k],
       y = py[k];
-    const dy = -sample(field.north, x, y) * t;
-    const dx = (sample(field.east, x, y) * t) / scale[Math.floor(y)];
-    // Midpoint advection cuts down drift along tight bends. Skip strokes
-    // crossing the dateline, respawn tracers near the coordinate singularity.
-    const mx = point(x + 0.5 * dx),
-      my = clamp(y + 0.5 * dy, 0.01, H - 0.01);
-    const X = x + (sample(field.east, mx, my) * t) / scale[Math.floor(my)];
-    const Y = y - sample(field.north, mx, my) * t;
+    advect(field, x, y, t, next);
+    const X = next[0],
+      Y = next[1];
     age[k] -= dt;
     if (Y <= 0.25 || Y >= H - 0.25 || age[k] < 0) {
       spawn(k);

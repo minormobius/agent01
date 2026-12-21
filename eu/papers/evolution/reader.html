@@ -36,7 +36,7 @@
     </header>
     <main>
       <aside>
-        <div class="mono tag"><i></i>Working draft <span>0.4</span> · Audit pending</div>
+        <div class="mono tag"><i></i>Atlas release <span>0.4</span> · Audit complete</div>
         <h1>Inventing Europa</h1>
         <p class="sub">From tidal heating to frost at Conamara Chaos</p>
         <p class="meta">20 Dec 2026 &nbsp; · &nbsp; PAGE_COUNT pages &nbsp; · &nbsp; SOURCE_COUNT sources</p>
@@ -52,6 +52,13 @@
         <a id="explore" href="#draw-1"
           >Explore 4,096 Monte Carlo draws <svg><use href="#up" /></svg
         ></a>
+        <details class="tools">
+          <summary>0.4 audit notes</summary>
+          <p>Astra reproduced all 18 numerical checks. The PDF and ZIP retain the reviewed draft. Two results need context.</p>
+          <p><b>Figure 8.</b> At 75% slope heating, 50 mW/m² internal heat and 2 m spacing, mean sublimation fell for all three ridged terrains. More exposed area raised total release across the same 192 m square by 4.38%, 3.09% and 5.11%. The totals depend on resolution.</p>
+          <p><b>Table 8.</b> The grid yielded 71 matches from 34 parent draws. With continuous viscosity at the same seven pressures, the number of parents fitting at least one tidal onset rises from 34 to 65. With separate parameters for each onset, the number fitting both rises from 8 to 35. None fit both with identical parameters.</p>
+          <a href="/map/isostasy.pdf">Separate study · Flexural isostasy ↗</a>
+        </details>
         <details class="tools">
           <summary>Open an experiment</summary>
           <a href="/interior/">Inside Europa</a>
@@ -74,8 +81,8 @@
         </nav>
         <div class="note">
           <p>
-            Typeset with <a href="https://rxiv.mino.mobi/spec/">rxiv’s Typst renderer</a>. This preview has no
-            publication record or peer review.
+            Typeset with <a href="https://rxiv.mino.mobi/spec/">rxiv’s Typst renderer</a>. This Atlas edition has no
+            rxiv record or peer review.
           </p>
           <a href="SOURCES.md" download
             >Source guide <svg><use href="#export" /></svg
@@ -97,7 +104,7 @@
           ></a>
         </div>
       </aside>
-      <section aria-label="Draft reader" class="reader">
+      <section aria-label="Paper reader" class="reader">
         <div class="toolbar">
           <div class="switch" role="group" aria-label="Reading format">
             <button id="proof" aria-pressed="true" title="Show the typeset pages">
@@ -128,7 +135,7 @@
           <article id="text" hidden>
             <h1>Inventing Europa</h1>
             <p class="subtitle">From tidal heating to frost at Conamara Chaos</p>
-            <p class="status">Europa Atlas · Working draft for review · 20 December 2026</p>
+            <p class="status">Europa Atlas · Release 0.4 · 20 December 2026</p>
             <!--MANUSCRIPT-->
           </article>
         </div>
@@ -137,7 +144,7 @@
     <dialog id="draw" aria-label="Monte Carlo explorer">
       <div class="drawbody">
         <div class="drawhead">
-          <span class="mono">Monte Carlo · Draft 0.4</span
+          <span class="mono">Monte Carlo · 0.4</span
           ><button id="close" aria-label="Close explorer">×</button>
         </div>
         <h2>One interior, three histories</h2>

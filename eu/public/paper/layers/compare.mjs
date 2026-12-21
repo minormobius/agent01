@@ -61,6 +61,7 @@ async function start() {
         cell: k,
         seed: pair[1].seed,
         heat: pair[1].heat,
+        ir: pair[1].infrared,
       });
   }
   function remember() {
@@ -95,8 +96,7 @@ async function start() {
       '% of daylight there, compared with ' +
       (pair[0].meanShade * 100).toFixed(1) +
       '% on the smooth survey.';
-    $('open').textContent =
-      ir === 1 ? 'Inspect the ridges in Frost & shadow →' : 'Open the same point with full infrared heating →';
+    $('open').textContent = 'Inspect the ridges in Frost & shadow →';
     paint();
     if (e) remember();
   }

@@ -38,6 +38,8 @@ export function atlas({
   refresh,
   redraw,
   restorePin,
+  panelTop,
+  mobile,
 }) {
   const drawing = overlay(map, L);
   const fields = { jupiter: skyGrid() },
@@ -54,6 +56,12 @@ export function atlas({
     spot;
   let draw = +params.get('draw') || 110,
     onset = params.get('onset') === '3.5' ? 3.5 : 0.5;
+  let epoch = Math.max(0, Math.min(4500, Math.round(+(params.get('t') ?? 4500) / 25) * 25));
+  if (!Number.isFinite(epoch)) epoch = 4500;
+  let level = params.get('level') === 'bed' ? 'bed' : 'ice';
+  let animate = params.has('motion')
+    ? params.get('motion') !== '0'
+    : !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const initialTe = params.get('te');
   let te = initialTe && elasticOptions.includes(+initialTe) ? +initialTe : defaultElastic;
   const fixed = (k) => layers[k]?.climate || layers[k]?.sky;
@@ -75,7 +83,7 @@ export function atlas({
       return ['/frost/?' + q, 'Frost model'];
     }
     if (!world) return;
-    if (info.regional || ['spread', 'tide', 'lid', 'drag'].includes(key))
+    if (info.regional)
       return ['/ice/?' + new URLSearchParams({ ...options(), pressure: 0.06, eta: 14.5 }), 'Conamara blocks'];
     const i = location(lat, lon, 540);
     const input = { ...world.input, onset, x: i % 540, y: Math.floor(i / 540) };
@@ -83,8 +91,13 @@ export function atlas({
       input.layer = ['rock', 'floor'].includes(key) ? 'floor' : 'roof';
       return ['/evolution/?' + new URLSearchParams(input) + '#geography', 'Boundary model'];
     }
-    input.level = key === 'bottom' ? 'bed' : 'ice';
-    input.view = { heat: 'heat', shift: 'lid', bed: 'bed', gross: 'bed', melt: 'lid' }[key] || 'current';
+    input.level = level;
+    input.t = epoch;
+    input.motion = +animate;
+    input.view =
+      { heat: 'heat', tide: 'heat', tidalHeat: 'heat', shift: 'lid', bed: 'bed', gross: 'bed', melt: 'lid' }[
+        key
+      ] || 'current';
     return ['/ocean/?' + new URLSearchParams(input), 'Ocean model'];
   }
   function updateLink() {
@@ -104,8 +117,11 @@ export function atlas({
   function details(open) {
     $('explain').setAttribute('aria-expanded', open);
     $('facts').hidden = !open;
-    if (open && innerWidth <= 810) closeProbe();
-    if (open) updateLink();
+    if (open && mobile.matches) closeProbe();
+    if (open) {
+      updateLink();
+      if (mobile.matches) $('controls').scrollTop = $('key').offsetTop;
+    } else panelTop();
   }
   function available(k) {
     return !!source(k)[k === 'bottom' ? 'current' : k];
@@ -130,6 +146,14 @@ export function atlas({
     const info = layers[key];
     $('fieldName').textContent = info.name;
     $('worldChoice').hidden = fixed(key);
+    $('flowTools').hidden = !info.flow;
+    $('flowLevel').value = level;
+    $('epoch').value = epoch;
+    $('epochText').textContent = epoch === 4500 ? 'Present' : (epoch / 1000).toFixed(3) + ' Gyr';
+    $('streamToggle').textContent = animate ? 'Pause' : 'Play';
+    $('streamToggle').setAttribute('aria-pressed', animate);
+    $('dry').hidden = models.wet !== false;
+    $('streamToggle').disabled = models.wet === false;
     $('plate').hidden = !info.plate;
     $('elastic').value = te;
     $('wavelength').textContent = te
@@ -186,7 +210,7 @@ export function atlas({
     l.textContent = (['loss', 'net'].includes(key) ? '≤ ' : '') + format(key, low, false);
     m.textContent = key === 'mapped' ? '' : format(key, mid, false);
     h.textContent = (['loss', 'net'].includes(key) ? '≥ ' : '') + format(key, high);
-    drawing.set(grid);
+    drawing.set(grid, info.flow && animate ? level : null);
     hover(spot || map.getCenter());
     updateLink();
     if (!$('distance').hidden) redraw();
@@ -220,13 +244,14 @@ export function atlas({
       if (key !== 'surface' && !fixed(key)) failed('Calculation failed. Reload to retry.');
     };
     worker.onmessage = ({ target, data }) => {
-      if (target !== worker || (data.flex && data.te !== te)) return;
+      if (target !== worker || (data.epoch != null && data.epoch !== epoch) || (data.flex && data.te !== te))
+        return;
       Object.assign(models, data);
       previews();
       if (Object.hasOwn(data, key === 'bottom' ? 'current' : key) || (layers[key]?.regional && data.ice))
         update();
     };
-    worker.postMessage({ world, te });
+    worker.postMessage({ world, te, epoch });
     if (key !== 'surface' && !fixed(key)) {
       prepare();
       update();
@@ -236,19 +261,22 @@ export function atlas({
     if (!world) return;
     if (layers[key].regional && !models.points) Object.assign(models, regional(world));
     if (layers[key].history && !historyRequested) {
-      worker.postMessage({ world, history: true });
+      worker.postMessage({ epoch, history: true });
       historyRequested = true;
     }
   }
   const buttons = [];
-  function activate(next, fit = true) {
+  function activate(next, fit = true, sharedLevel = false) {
     if (!Object.hasOwn(layers, next)) next = 'surface';
     if (fit && next !== key) details(false);
     closeMenus();
     $('library').close();
+    panelTop();
     const wasRegion = layers[key]?.regional;
     if (layers[next]?.regional && !wasRegion) closeProbe();
     key = next;
+    if (key === 'bottom' || (!sharedLevel && ['bed', 'gross'].includes(key))) level = 'bed';
+    if (key === 'current' || (!sharedLevel && ['drag', 'shift', 'melt'].includes(key))) level = 'ice';
     if (key !== 'surface') leaveSite();
     document.querySelector('main').classList.toggle('modeled', key !== 'surface');
     $('key').hidden = key === 'surface';
@@ -274,8 +302,8 @@ export function atlas({
   }
   function focusRegion() {
     map.fitBounds(regionBounds, {
-      paddingTopLeft: innerWidth < 810 ? [15, 210] : [300, 85],
-      paddingBottomRight: [60, 135],
+      paddingTopLeft: mobile.matches ? [18, 20] : [300, 85],
+      paddingBottomRight: mobile.matches ? [58, 44] : [60, 135],
       animate: false,
     });
   }
@@ -299,8 +327,15 @@ export function atlas({
   }
   $('browse').onclick = () => {
     closeMenus();
-    $('library').showModal();
+    if (mobile.matches) {
+      $('library').show();
+      panelTop();
+    } else $('library').showModal();
   };
+  $('library').addEventListener('close', panelTop);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobile.matches && $('library').open) $('library').close();
+  });
   $('dismiss').onclick = () => $('library').close();
   $('library').onclick = (e) => {
     if (e.target !== $('library')) return;
@@ -336,6 +371,45 @@ export function atlas({
     update();
   }
   $('elastic').onchange = () => setElastic(+$('elastic').value);
+  $('flowLevel').onchange = () => {
+    level = $('flowLevel').value;
+    if (['current', 'bottom'].includes(key)) activate(level === 'bed' ? 'bottom' : 'current', false);
+    else update();
+  };
+  $('streamToggle').onclick = () => {
+    animate = !animate;
+    update();
+  };
+  let timer;
+  function requestEpoch() {
+    clearTimeout(timer);
+    const value = +$('epoch').value;
+    if (value === epoch) return;
+    epoch = value;
+    // Scrubbing should not queue an entire transport history per tick.
+    for (const k in layers)
+      if (layers[k].flow) {
+        delete models[k];
+        rasters.delete(k);
+      }
+    delete models.wet;
+    historyRequested = false;
+    for (const [k] of shortcuts)
+      if (layers[k]?.flow)
+        $('favorites')
+          .querySelector('[data-layer="' + k + '"] i')
+          .replaceChildren();
+    worker?.postMessage({ epoch });
+    prepare();
+    update();
+  }
+  $('epoch').oninput = () => {
+    const value = +$('epoch').value;
+    $('epochText').textContent = value === 4500 ? 'Present' : (value / 1000).toFixed(3) + ' Gyr';
+    clearTimeout(timer);
+    timer = setTimeout(requestEpoch, 80);
+  };
+  $('epoch').onchange = requestEpoch;
   const guide = plateGuide(() => te, setElastic);
   $('openPlate').onclick = guide;
   $('blend').oninput = () => drawing.opacity(+$('blend').value / 100);
@@ -346,7 +420,7 @@ export function atlas({
   });
   function startup() {
     const initial = params.get('layer') || 'surface';
-    activate(initial, !params.has('view'));
+    activate(initial, !params.has('view'), ['ice', 'bed'].includes(params.get('level')));
     if (layers[key]?.plate && params.get('guide') === '1') guide();
     fetch('/ice/forcing.json')
       .then((r) => {
@@ -392,7 +466,47 @@ export function atlas({
         '</b></div>';
       if (info.climate) html += '<small>Thermal inputs · ' + format('mapped', fields.mapped[i]) + '</small>';
       else if (info.regional && value == null) html += '<small>Outside the 100 km Conamara patch</small>';
-      else if (!fixed(key) && models.ice) {
+      else if (info.flow && models.current) {
+        const sign = level === 'bed' ? -1 : 1;
+        const speed = models.current[i];
+        const direction =
+          speed > 0
+            ? ' · ' +
+              bearing(
+                (360 + (Math.atan2(sign * models.east[i], sign * models.north[i]) * 180) / Math.PI) % 360,
+              )
+            : '';
+        if (!['current', 'bottom'].includes(key) && models.wet)
+          html +=
+            '<div>' +
+            (level === 'bed' ? 'Near bed' : 'Under ice') +
+            '<b>' +
+            format('current', speed) +
+            direction +
+            '</b></div>';
+        for (const [k, label] of [
+          ['iceDepth', 'Ice shell'],
+          ['waterDepth', 'Liquid'],
+          ['heat', 'Heat anomaly'],
+          ['tidalHeat', 'Tidal heating'],
+        ]) {
+          if (k !== key)
+            html +=
+              '<div>' +
+              label +
+              '<b>' +
+              format(k === 'iceDepth' ? 'ice' : k === 'waterDepth' ? 'ocean' : k, models[k][i]) +
+              '</b></div>';
+        }
+        html +=
+          '<small>Draw ' +
+          draw +
+          ' · ' +
+          (epoch / 1000).toFixed(3) +
+          ' Gyr · ' +
+          (onset === 0.5 ? 'Early' : 'Late') +
+          '</small>';
+      } else if (!fixed(key) && models.ice) {
         const j = location(lat, lng, 540);
         const readings = info.plate
           ? [
@@ -445,6 +559,11 @@ export function atlas({
     write: (q) => {
       if (key === 'surface') return;
       q.set('layer', key);
+      if (layers[key].flow) {
+        q.set('level', level);
+        q.set('motion', +animate);
+        q.set('t', epoch);
+      }
       if (layers[key].plate || te !== defaultElastic) q.set('te', te);
       if (!fixed(key) || draw !== 110 || onset !== 0.5) {
         q.set('draw', draw);

@@ -882,6 +882,7 @@ body:has(#draw[open]) {
   font-size: 14px;
   color: #ffad90;
 }
+.tools p { color: #d4dee5; line-height: 1.52; margin: 12px 0; }
 .tools summary {
   font-weight: 570;
   cursor: pointer;

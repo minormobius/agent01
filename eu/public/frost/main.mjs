@@ -99,7 +99,11 @@ function paint() {
   const label =
     s.up <= 0 ? 'Night' : s.sun === 0 ? 'Eclipse' : direct(r, id, t) === 0 ? 'Local shade' : 'Sunlit';
   $('state').textContent =
-    String(Math.floor(local / 60)).padStart(2, '0') + ':' + String(local % 60).padStart(2, '0') + ' · ' + label;
+    String(Math.floor(local / 60)).padStart(2, '0') +
+    ':' +
+    String(local % 60).padStart(2, '0') +
+    ' · ' +
+    label;
   $('orbit').textContent = fmt(((t / steps) * day) / 3600) + ' h · Sun ' + fmt(s.el, 0) + '°';
   $('clock').value = t;
   $('clock').setAttribute('aria-valuetext', $('orbit').textContent);
@@ -163,7 +167,10 @@ function inspect() {
   $('source').textContent = global
     ? '2° cells · 0° E at the left and right edges. Select a point to inspect it, then choose Terrain to trace nearby horizons.'
     : (model.site
-        ? model.site.name + ' · ' + Math.round(model.site.step) + ' m elevation grid anchors the wider scene. '
+        ? model.site.name +
+          ' · ' +
+          Math.round(model.site.step) +
+          ' m elevation grid anchors the wider scene. '
         : 'No elevation grid in this scene. ') +
       'Contours every ' +
       (opts.spacing === 2 ? '5' : '50') +
@@ -188,12 +195,14 @@ function stop() {
   if (r) links();
 }
 function sliders() {
-  for (const k of ['bias', 'factor', 'dose', 'heat']) {
+  for (const k of ['bias', 'factor', 'dose', 'heat', 'ir']) {
     $(k).value = opts[k];
     $(k + 'Out').textContent =
-      k === 'heat'
-        ? fmt(opts[k] * 1000, 0) + ' mW/m²'
-        : (k === 'bias' ? (opts[k] > 0 ? '+' : '') : '×') + fmt(opts[k], 2);
+      k === 'ir'
+        ? fmt(opts.ir * 100, 0) + '%'
+        : k === 'heat'
+          ? fmt(opts[k] * 1000, 0) + ' mW/m²'
+          : (k === 'bias' ? (opts[k] > 0 ? '+' : '') : '×') + fmt(opts[k], 2);
   }
 }
 async function calculate() {
@@ -379,7 +388,7 @@ $('focus').onclick = $('patch').onclick = () => {
   calculate();
   window.scrollTo(0, $('patch').getBoundingClientRect().top + scrollY - 20);
 };
-for (const k of ['bias', 'factor', 'dose', 'heat']) {
+for (const k of ['bias', 'factor', 'dose', 'heat', 'ir']) {
   $(k).oninput = () => {
     opts[k] = +$(k).value;
     sliders();

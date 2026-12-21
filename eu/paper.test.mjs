@@ -43,7 +43,9 @@ for (const file of [
 }
 assert.equal((html.match(/class="sheet"/g) || []).length, 20);
 assert.equal((html.match(/class="live"/g) || []).length, 8);
-assert.match(html, /0\.4<\/span> · Audit pending/);
+assert.match(html, /Atlas release <span>0\.4<\/span>/);
+assert.match(html, /0\.4 audit notes/);
+assert.doesNotMatch(html, /Audit pending/);
 const proof = html.split('<div id="pages">')[1].split("</div>")[0];
 for (const url of ["interior/", "map/?site=inset", "evolution/", "ocean/", "ice/?draw=110",
                    "surface/?draw=110", "frost/?layer=net&amp;cell=4704", "paper/layers/?ir=0.75"])

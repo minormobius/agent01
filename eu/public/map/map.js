@@ -13,6 +13,10 @@ const normalize = (s) =>
     .toLowerCase()
     .normalize('NFD')
     .replace(/\p{Mark}/gu, '');
+const mobile = matchMedia('(max-width: 809px), (max-width: 960px) and (max-height: 530px)');
+function panelTop() {
+  if (mobile.matches) $('controls').scrollTop = 0;
+}
 let timer;
 function toast(msg, ms = 2400) {
   clearTimeout(timer);
@@ -96,6 +100,7 @@ function globalView() {
   map.setView([5, center], z, { animate: false });
 }
 function closeMenus() {
+  if (mobile.matches && $('library').open) $('library').close();
   for (const id of ['results', 'sites', 'options']) $(id).hidden = true;
   for (const id of ['layers', 'surveys']) $(id).setAttribute('aria-expanded', 'false');
 }
@@ -107,14 +112,15 @@ for (const [id, box] of [
     const open = $(box).hidden;
     closeMenus();
     $(box).hidden = !open;
+    if (mobile.matches) panelTop();
     $(id).setAttribute('aria-expanded', open);
   };
 }
 document.addEventListener('pointerdown', (e) => {
-  if (!e.target.closest('#searchBox,#left')) closeMenus();
+  if (!e.target.closest(mobile.matches ? '#searchBox,#controls' : '#searchBox,#left')) closeMenus();
 });
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !$('library').open) {
+  if (e.key === 'Escape' && !$('library').open && !$('plateGuide').open) {
     closeMenus();
     $('q').blur();
     if (measuring) toggleMeasure();
@@ -373,10 +379,9 @@ async function visit(s, visible = true, fit = true) {
   site = s;
   $('q').value = '';
   if (fit) {
-    const mobile = innerWidth < 700;
     map.fitBounds(s.box, {
-      paddingTopLeft: [mobile ? 20 : 340, 80],
-      paddingBottomRight: [mobile ? 22 : 80, mobile ? 290 : 70],
+      paddingTopLeft: mobile.matches ? [16, 18] : [340, 80],
+      paddingBottomRight: mobile.matches ? [55, 44] : [80, 70],
       maxZoom: 10,
       animate: false,
     });
@@ -392,6 +397,7 @@ async function visit(s, visible = true, fit = true) {
     (s.usgs ? 'USGS' : 'Steinbrügge') +
     ' ↗</a>';
   $('widget').hidden = false;
+  panelTop();
   mode(visible);
   try {
     s.values ??= await load(s.id + '.bin');
@@ -435,6 +441,7 @@ function closeProbe() {
   if (dot) dot.remove();
   dot = pin = feature = null;
   $('probePanel').hidden = true;
+  panelTop();
   if (map.getZoom() !== undefined) status(map.getCenter());
 }
 $('unpin').onclick = closeProbe;
@@ -451,7 +458,7 @@ function inspect(p, f) {
     color: '#fff',
     interactive: false,
   }).addTo(map);
-  if (!preserve && innerWidth <= 810) layers.collapse();
+  if (!preserve && mobile.matches) layers.collapse();
 
   feature = f;
   const content = document.createElement('div');
@@ -520,10 +527,11 @@ function inspect(p, f) {
   $('probe').replaceChildren(content);
   $('probePanel').hidden = false;
   $('probePanel').scrollTop = 0;
-  if (!preserve && innerWidth <= 810 && map.getZoom() > 1) {
+  if (!preserve && mobile.matches) panelTop();
+  if (!preserve && mobile.matches && map.getZoom() > 1) {
     map.panInside(p, {
-      paddingTopLeft: [26, 90],
-      paddingBottomRight: [68, Math.min(420, map.getSize().y * 0.54)],
+      paddingTopLeft: [20, 22],
+      paddingBottomRight: [64, 48],
       animate: false,
     });
   }
@@ -723,6 +731,7 @@ function toggleMeasure() {
   closeMenus();
   $('measure').classList.toggle('active', measuring);
   $('distance').hidden = !measuring;
+  panelTop();
   $('map').style.cursor = measuring ? 'crosshair' : '';
   annotate();
   drawRoute();
@@ -786,11 +795,21 @@ layers = atlas({
   redraw: () => {
     if (measuring) drawRoute();
   },
+  panelTop,
+  mobile,
   restorePin: () => {
     if (pin) inspect(pin, feature);
   },
 });
 layers.startup();
+mobile.addEventListener('change', () => {
+  $('library').close();
+  $('controls').scrollTop = 0;
+});
+new ResizeObserver(() => {
+  map.invalidateSize({ pan: true, animate: false });
+  map.setMinZoom(Math.min(0, Math.log2(map.getSize().x / 1280)));
+}).observe($('map'));
 if (selected && layers.layer === 'surface') await visit(selected, !params.has('photo'), !view);
 if (marker) inspect(L.latLng(marker[0], near(marker[1])));
 

@@ -6,12 +6,16 @@ import { layers, scale, format } from './public/map/catalog.mjs';
 import { regional, skyGrid } from './public/map/raster.mjs';
 import { stress, field } from './public/ice/mechanics.mjs';
 import { frame } from './public/surface/world.mjs';
-import { basin } from './public/ocean/model.mjs';
+import { solarRadius } from './public/surface/render.mjs';
+import { advect, sample, metersPerCell } from './public/ocean/advection.mjs';
+import { basin, flow, mean, W, N } from './public/ocean/model.mjs';
 import { evolve } from './public/evolution/history.mjs';
 const json = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const w = json('public/ice/forcing.json').find((o) => o.id === 110 && o.onset === 0.5);
 const near = (a, b, tol = 1e-5) => assert(Math.abs(a - b) < tol, a + ' vs ' + b);
-const f = evolve({ ...w.input, onset: w.onset }).at(-1);
+near((solarRadius * 360) / Math.PI, 0.10248, 0.00002);
+const frames = evolve({ ...w.input, onset: w.onset });
+const f = frames.at(-1);
 const grid = geometry(f, w.input.seed);
 for (let i = 0; i < grid.ice.length; i++) {
   near(grid.ice[i] + grid.ocean[i], grid.rock[i], 2e-5);
@@ -31,7 +35,37 @@ for (const [index, z] of profiles.entries()) {
     if (index === 0) near(changed.flexBase[i], grid.roof[i] * 917, 0.001);
   }
 }
-const currents = circulation(f, basin(w.input.seed), w.input);
+const fields = basin(w.input.seed);
+const currents = circulation(f, fields, w.input);
+for (const epoch of [0, 2000, 4500]) {
+  const atlas = epoch === 4500 ? currents : circulation(frames[epoch], fields, w.input);
+  const ocean = flow(frames[epoch], fields, w.input);
+  near(mean(atlas.tidalHeat), ocean.qTide * 1000);
+  near(mean(atlas.heat), 0);
+  for (const i of [0, W - 1, location(9, 87, W), N - 1]) {
+    near(atlas.waterDepth[i], ocean.gap[i] / 1000);
+    near(atlas.east[i], -ocean.east[i] * 1000);
+    near(atlas.north[i], -ocean.north[i] * 1000);
+    near(atlas.heat[i], ocean.heating[i] * 1000);
+  }
+  if (!epoch) assert(atlas.current.every((v) => v === 0) && atlas.tide.every((v) => v === 0));
+}
+// The map uses upper-layer mm/s. The ocean viewer uses lower-layer m/s.
+const ocean = flow(f, fields, w.input),
+  a = [],
+  b = [];
+for (const sign of [-1, 1]) {
+  const dt = (sign * 31557600) / 30 / metersPerCell;
+  advect(currents, W + 133.5, 40.5, dt / 1000, a);
+  advect(ocean, 133.5, 40.5, -dt, b);
+  near(a[0] - W, b[0], 1e-7);
+  near(a[1], b[1], 1e-7);
+}
+near(sample(currents.east, 0, 40.5), sample(currents.east, W, 40.5));
+const uniform = { east: new Float32Array(N).fill(1), north: new Float32Array(N) };
+advect(uniform, W - 0.01, 45, 0.1, a);
+assert(a[0] > W && a[0] < W + 0.1);
+near(a[1], 45);
 const cells = field(w, 'noDrag');
 for (let j = 0; j < 3; j++)
   for (let i = 0; i < 3; i++) {

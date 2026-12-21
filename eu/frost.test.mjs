@@ -29,6 +29,7 @@ import {
 } from './public/frost/globe.mjs';
 import {
   settings,
+  encode,
   skin,
   elevations,
   horizon,
@@ -88,6 +89,14 @@ const p = {
 };
 const flux = new Float64Array(steps);
 const ctx = setup(p);
+assert.equal(p.opts.ir, 1);
+for (const ir of [0, 0.75, 1]) {
+  const opts = settings(new URLSearchParams(encode({ ...p.opts, ir })));
+  assert.equal(opts.ir, ir);
+  const adjusted = setup({ ...p, opts });
+  assert.deepEqual(adjusted.suns, ctx.suns);
+  adjusted.thermal.forEach((v, i) => near(v, ctx.thermal[i] * ir));
+}
 near(forcing(ctx, angles, normal, flux).shade, 0);
 near(sample(ctx, flux, 1).loss, eclipse.loss);
 near(sensitivity(level, p, center).bounds[4].high, eclipse.high);
