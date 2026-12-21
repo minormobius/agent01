@@ -223,13 +223,13 @@ What it found on 2026-12-19, first day:
 | 5 | 0.589 | 0.821 | 0.367 |
 | 6 | 0.312 | 0.817 (0.809 from the unzip start) | 0.350 |
 | 7 | 0.083 (0.090) | 0.722 (the R^3 sheet lifted and opened on a runner until it stopped gaining; 0.707 from another start). Grown from 3 layers with the gap free: stuck at 70 to 75% grown, gap 0.62 to 0.64, in two runner rounds | 0.350; held at 0.5: 0.4995 |
-| 8 | none | | **0.348, 0.350, 0.349** on three runner chains (seeds 0, 1, 2), 69 moves for the layer; 0.2496 held at 0.25. **Held at 0.5: 0.498** (finished in `four-4`, 0 of 1,703,957 pairs meeting, 8.7 edge lengths thick along w). Held at 0.6: 77% grown, gap 0.59, after `four-5`; its steps fell to 0.014 in `four-4` and are back at 0.05 |
-| 9 | | | not finished. After round `four-5` (5.5 hours more): **60% grown on the chain held at 0.25** (gap 0.245, full steps of 0.05, up from 30%); 31%, 29% and 36% on the three held at 0.35 (gaps 0.31, 0.29, 0.34), of which seed 1 gained only 0.4% with steps near 0.001; 19% on the fast chain (0.20); and the chain held at 0.5 gained 0.3% in the whole round (24.2%, gap 0.28, steps 0.0005): stalled, not yet shown to be stuck. The gap starts near zero when a layer buds and opens as it grows. `four-6` resumes them |
+| 8 | none | | **0.348, 0.350, 0.349** on three runner chains (seeds 0, 1, 2), 69 moves for the layer; 0.2496 held at 0.25. **Held at 0.5: 0.498** (finished in `four-4`, 0 of 1,703,957 pairs meeting, 8.7 edge lengths thick along w). **Held at 0.6: 0.597** (finished in `four-6`, 0 of 1,291,413 pairs meeting, 9.1 edge lengths thick along w; its steps fell to 0.014 in `four-4` and came back) |
+| 9 | | | not finished. After round `four-6` (5.5 hours more, 22 in all on layer 9): **67% grown on the chain held at 0.25** (gap 0.243, up from 60%; steps of 0.015 to 0.023); 34%, 31% and 36% on the three held at 0.35 (gaps 0.32, 0.32, 0.34), of which seed 2 gained only 0.3% with steps near 0.0006; 23% on the fast chain (0.23); 28% on the chain held at 0.5 (gap 0.31), which gained 0.3% in `four-5` and 4% in this round, so it was not stuck; and the chain held at 0.6 is 6% into the layer. A round adds 2 to 7% of the layer on a chain that is moving. The gap starts near zero when a layer buds and opens as it grows. `four-7` resumes all seven |
 
 Kept in `sheets/`, each passing `verify4.py`: `four_unzipped_6.json` (0.80898, 0 of 81,973 pairs meeting),
 `four_lifted_7.json` (0.70686, 0 of 333,083; runner round `four-1`), `four_lifted_7b.json` (0.72226, 0 of 323,481;
 `four-2`), `four_held35_7.json` (0.35005, 0 of 641,427) and `four_held35_8.json` (**8 layers, 15,435 triangles,
-0.34837, 0 of 2,457,650**; `four-2`) and `four_held50_8.json` (**8 layers, 15,435 triangles, 0.49839, 0 of 1,703,957**; `four-4`). The 8-layer chain held at 0.25 passes too (0.24962, 0 of 3,142,703; not kept).
+0.34837, 0 of 2,457,650**; `four-2`) and `four_held50_8.json` (**8 layers, 15,435 triangles, 0.49839, 0 of 1,703,957**; `four-4`) and `four_held60_8.json` (**8 layers, 15,435 triangles, 0.59737, 0 of 1,291,413**; `four-6`). The 8-layer chain held at 0.25 passes too (0.24962, 0 of 3,142,703; not kept).
 
 Every sheet is unit to 10^-15 with no crossing. In R^4 the gap does not come down with the layers through six: it
 sits at about 0.82, which looks like a limit set by one corner's own seven triangles (not derived). Growing a layer
@@ -239,7 +239,7 @@ a gap of 0.8 cannot last past layer 12, 0.5 past 15, 0.35 past 17. **These are f
 about for ever in R^4.**
 
 Cost: the linear programme at 8 layers (44,692 unknowns) takes 100 to 270 s a move and about 800 s at 9 layers, so
-layers 8 and up are runner work (`four-1` to `four-5` done, `four-6` in the queue). "Held at 0.35" names the target: the eight-layer sheets reach 0.348 to 0.350. Unzip in R^4 at 7 layers and more did
+layers 8 and up are runner work (`four-1` to `four-6` done, `four-7` in the queue). "Held at 0.35" names the target: the eight-layer sheets reach 0.348 to 0.350. Unzip in R^4 at 7 layers and more did
 not get going on the runners in 5.5 hours (the fanned copies are all within reach of each other) and is dropped. A least-squares move without the programme exists (`--push`);
 it is quicker a move and holds the gap worse, and is off by default.
 

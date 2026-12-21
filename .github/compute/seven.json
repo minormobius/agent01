@@ -1,6 +1,6 @@
 {
- "run": "four-6",
- "why": "Four dimensions, sixth queue. Round four-5: the chain held at 0.25 went from 30% to 60% through layer 9 at full steps and could finish it in this round; two of the three held at 0.35 are at 31% and 36%, the third and the chain held at 0.5 gained under half a percent with tiny steps; the chain held at 0.6 is 77% through layer 8 and moving at full steps again. Same commands and --out names, so every chain resumes.",
+ "run": "four-7",
+ "why": "Four dimensions, seventh queue. Round four-6: no chain finished layer 9. The chain held at 0.25 went from 60% to 67% (gap 0.243, steps back up to 0.023); the three held at 0.35 are at 34%, 31% and 36% (the third gained 0.3% with steps of 0.0006); the fast chain is at 23%, and the chain held at 0.5, which looked stalled, gained 4% and is at 28%. The chain held at 0.6 finished eight layers and is 6% into the ninth. No chain has gained under 1% two rounds running, so all seven resume. Same commands and --out names.",
  "minutes": 330,
  "groups": [
   {
