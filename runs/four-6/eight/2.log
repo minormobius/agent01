@@ -1,0 +1,26 @@
+$ python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.6 --out four/b-cap60
+resuming at 0.77302 grown after 93 moves
+  move    95 l grown 0.77502 gap 5.902e-01 step 2.0e-03 contacts 91149 room 3.38 (1023s)
+  move    97 l grown 0.77802 gap 5.885e-01 step 3.0e-03 contacts 81740 room 5.71 (1671s)
+  move    99 l grown 0.78252 gap 5.899e-01 step 4.5e-03 contacts 73996 room 8.00 (1998s)
+  move   101 l grown 0.78927 gap 5.886e-01 step 6.8e-03 contacts 69036 room 8.00 (2328s)
+  move   103 l grown 0.79939 gap 5.909e-01 step 1.0e-02 contacts 65460 room 8.00 (2679s)
+  move   105 l grown 0.81458 gap 5.886e-01 step 1.5e-02 contacts 58642 room 8.00 (2932s)
+  move   107 l grown 0.83736 gap 5.859e-01 step 2.3e-02 contacts 55631 room 8.00 (3212s)
+  move   109 l grown 0.87153 gap 5.922e-01 step 3.4e-02 contacts 53501 room 8.00 (3611s)
+  move   111 l grown 0.92153 gap 5.944e-01 step 5.0e-02 contacts 53235 room 8.00 (3940s)
+  move   113 l grown 0.97153 gap 5.938e-01 step 5.0e-02 contacts 56772 room 8.00 (4515s)
+  move   115 l grown 1.00000 gap 5.907e-01 step 2.8e-02 contacts 61073 room 8.00 (5049s)
+GROWN: 8 layers in R^4, 11173 corners, 15435 triangles, edge error 8.9e-16, crossings 0, smallest gap 0.5907, extent in each direction 12.28 13.27 13.36 9.06 (5063s)
+  widen 0 gap 0.5947 contacts 62609 (152s)
+WIDENED: 8 layers in R^4, 11173 corners, 15435 triangles, edge error 7.8e-16, crossings 0, smallest gap 0.5974, extent in each direction 12.33 13.29 13.36 9.07 (5850s)
+budded layer 9 at size 0.3: 29261 corners, gap 8.211e-02
+  move     2 l grown 0.00200 gap 8.379e-02 step 2.0e-03 contacts 17894 room 3.38 (1778s)
+  move     4 l grown 0.00500 gap 8.533e-02 step 3.0e-03 contacts 18914 room 5.71 (3116s)
+  move     6 l grown 0.00950 gap 9.059e-02 step 4.5e-03 contacts 19839 room 8.00 (4631s)
+  move     8 l grown 0.01625 gap 9.655e-02 step 6.8e-03 contacts 21220 room 8.00 (6255s)
+  move    10 l grown 0.02638 gap 1.049e-01 step 1.0e-02 contacts 23087 room 8.00 (8006s)
+  move    12 l grown 0.04156 gap 1.190e-01 step 1.5e-02 contacts 25162 room 8.00 (9601s)
+  move    14 l grown 0.06434 gap 1.336e-01 step 2.3e-02 contacts 30027 room 8.00 (11287s)
+
+[cut at the deadline, 330 min]
