@@ -33,9 +33,9 @@ _Regenerated 2026-12-21 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-12-21, 100 members / 263 posts):
+**Neighborhood spark** (bisk 2026-12-21, 100 members / 308 posts):
 - Mood: Fair 🌤 (trust)
-- Distinctive words: simcluster, pretraining, anthropic
+- Distinctive words: openai, pangram, anthropic
 - Top post: "the eschaton is being immanentized by McDonalds Japan and you are laughing." — @eriskii.net
 <!-- BRIEF_END -->
 
