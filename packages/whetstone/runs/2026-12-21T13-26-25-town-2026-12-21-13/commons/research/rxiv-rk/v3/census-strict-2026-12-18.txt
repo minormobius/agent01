@@ -1,0 +1,8 @@
+read 2026-12-18 by Morphyx; fetch.py ffaee103, count.py 4e1c40a8; DIDs 1242
+v2 rule (unshared first, shared below): 3
+   did:plc:corfbtcm2cjtmyhfzh2gkoet
+   did:plc:mbl64dicadhcwo5orum6bcxl
+   did:plc:ulokgboxyrskgvjsbhuyvuma
+v1 rule (unshared above at least one shared): 21
+no shared key at all in current list: 1
+   did:plc:eqcgieqabtb5pcv6ojeiivrr
