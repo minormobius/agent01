@@ -36,13 +36,41 @@ export function chandraMass(d, { G, mue = 2 }) {
    density comes out n_e */
 const ECONST = (d) => ((2 * SD[d]) / (2 * Math.PI * SI.hbar) ** d) * (SI.me * SI.c) ** d;
 export function electronPressure(d, ne, T) {
-  const th = (SI.k * T) / (SI.me * SI.c ** 2), A = ECONST(d), N = 120;
-  const integ = (mu, wantP) => { const emax = Math.max(mu, 0) + 60 * th, xmax = Math.sqrt((emax + 1) ** 2 - 1); let s = 0;
+  // a non-finite density or temperature is a solver's wild trial, not a state: NaN lets the caller reject the step (the
+  // old capped bracket returned a finite number here; since F01's throw, zero-age searches died on it, 2026-12-04)
+  if (!Number.isFinite(ne) || !Number.isFinite(T)) return NaN;
+  const th = (SI.k * T) / (SI.me * SI.c ** 2), A = ECONST(d);
+  const integ = (mu, wantP, N = 120) => { const emax = Math.max(mu, 0) + 60 * th, xmax = Math.sqrt((emax + 1) ** 2 - 1); let s = 0;
     for (let i = 0; i < N; i++) { const x = (xmax * (i + 0.5)) / N, e = Math.sqrt(1 + x * x) - 1, z = (e - mu) / th, f = z > 700 ? 0 : 1 / (Math.exp(z) + 1); s += (wantP ? (x * x) / (d * Math.sqrt(1 + x * x)) : 1) * x ** (d - 1) * f; }
     return s * (xmax / N); };
+  // past the old bracket: the occupied range split at the Fermi edge, Simpson on the filled part below μ − 40 kT (its
+  // occupation is 1 to e⁻⁴⁰, the integrand a smooth power of x) and the midpoint rule at ≥ 8 nodes per kT across the edge
+  // to μ + 60 kT. A single midpoint grid fine enough for the edge took up to 200 000 nodes a call, and zero-age searches,
+  // whose wild trials land here, took hours (2026-12-04)
+  const edge = (mu, wantP) => { const g = (x, full) => { const e = Math.sqrt(1 + x * x) - 1, z = (e - mu) / th, f = full ? 1 : z > 700 ? 0 : 1 / (Math.exp(z) + 1); return (wantP ? (x * x) / (d * Math.sqrt(1 + x * x)) : 1) * x ** (d - 1) * f; };
+    const xe = (e) => Math.sqrt((e + 1) ** 2 - 1), ea = Math.max(mu - 40 * th, 0), emax = Math.max(mu, 0) + 60 * th, xa = xe(ea), xb = xe(emax); let s = 0;
+    // below μ − 40 kT the occupation is 1 to e⁻⁴⁰, so taken as 1 (and at kT under μ's rounding the edge is a step there)
+    if (xa > 0) { const n = 400, h = xa / n; let t = g(0, true) + g(xa, true); for (let i = 1; i < n; i++) t += (i % 2 ? 4 : 2) * g(i * h, true); s += (t * h) / 3; }
+    const n2 = Math.max(400, Math.ceil((8 * (emax - ea)) / th)), h2 = (xb - xa) / n2; for (let i = 0; i < n2; i++) s += g(xa + (i + 0.5) * h2) * h2;
+    return s; };
   const target = ne / A; let lo = -200 * th - 1, hi = 50; // μ in units of m_e c²
-  for (let it = 0; it < 46; it++) { const m = (lo + hi) / 2; if (integ(m, false) < target) lo = m; else hi = m; }
-  return A * SI.me * SI.c ** 2 * integ((lo + hi) / 2, true);
+  // the root must lie in the bracket (audit 2026-12-03, F01: a fixed ceiling of 50 m_e c² silently returned the pressure
+  // at the ceiling for denser electrons, p_F ≳ 51 m_e c, and a core read the missing pressure as heat). Inside the old
+  // bracket nothing changes, bit for bit; outside it the bracket grows until it holds the root, the quadrature is fine
+  // enough for the Fermi edge (`edge`, above), and a density not met stops the caller
+  const inside = integ(hi, false) >= target && integ(lo, false) <= target;
+  const I = inside ? integ : edge;
+  if (!inside) {
+    // grown on the accurate integral: the coarse one runs ~0.2% high near a cold edge, and a bracket grown on it could
+    // stop just short of the root (seen at n_e ~ 10⁶⁶ m⁻⁴, 2026-12-04)
+    for (let k = 0; k < 200 && I(hi, false) < target; k++) hi = 2 * hi + 1;
+    for (let k = 0; k < 200 && I(lo, false) > target; k++) lo = 2 * lo - 1;
+    if (!(I(hi, false) >= target && I(lo, false) <= target)) throw new Error(`electronPressure: no chemical potential gives n_e = ${ne} at T = ${T} (d ${d})`);
+  }
+  for (let it = 0; it < (inside ? 46 : 80); it++) { const m = (lo + hi) / 2; if (I(m, false) < target) lo = m; else hi = m; }
+  const mu = (lo + hi) / 2;
+  if (!inside && Math.abs(I(mu, false) / target - 1) > 1e-6) throw new Error(`electronPressure: density residual ${I(mu, false) / target - 1} at n_e = ${ne}, T = ${T} (d ${d})`);
+  return A * SI.me * SI.c ** 2 * I(mu, true);
 }
 /* the central temperature (K) of a core of mass M (kg) at radius R (m): P_c = n_i kT + P_e(n_e, T), solved for T
    (−Infinity where the electrons alone, cold, already exceed P_c) */

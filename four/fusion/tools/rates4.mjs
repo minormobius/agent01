@@ -15,11 +15,12 @@
    A capture whose compound nucleus can throw out a helium-4 (the energy above that threshold > 0) also gets the (p,α)
    channel, with our ¹⁵N(p,α)'s factor carried (¹⁴N + p and ⁷Li + p are ours' analogues of which way that goes).
    Left out: photodisintegration (the stages here are ≤ 0.3 GK, every separation ≥ several MeV), neutron channels.
-     node four/fusion/tools/rates4.mjs <s,…>     → four/fusion/data4.js (all the strengths given), then stages4.mjs */
+     node four/fusion/tools/rates4.mjs <s,…>     → four/fusion/data4.js (all the strengths given), then stages4.mjs
+     node four/fusion/tools/rates4.mjs amend     → lay extras() (plasma captures, 1-3 + p) on the committed data4.js, then stages4.mjs */
 import { writeFileSync, readFileSync, existsSync } from "node:fs";
 import { logRate, gamow, KB_MEV } from "../../atom/js/stars.js";
 import { lambda, RX } from "../js/net.js";
-import { table } from "./nuc4.mjs";
+import { table, he3Gap } from "./nuc4.mjs";
 import * as WK from "../../atom/js/weak.js";
 
 /* 4D's own weak force (the roadmap's A1, atom/js/weak.js): G₄ = 10^G4X × G_F/M_W, by default matched to ours at the
@@ -102,17 +103,53 @@ function bake(s) {
   const ce = get(4, 4), c12a = get(6, 6), oo = oursS(["o16", "o16"], ["he4", "si28"], 2e9) + oursS(["o16", "o16"], ["p", "p31"], 2e9);
   if (ce && c12a) add(["4-8", "4-8"], ["6-12", "2-4"], "ours carried (¹⁶O + ¹⁶O); out as element 6 + ⁴He, the helium-4 channel (the nucleon channel is open too)", twoBody(ce, ce, oo));
   const species = nuc.map((x) => ({ key: id(x), Z: x.Z, N: x.N, A: x.A, B: +x.B.toFixed(3), how: x.how, half: null }));
-  for (const r of reactions) if (r.lam != null) { const sp = species.find((q) => q.key === r.r[0]); if (sp) sp.half = Math.LN2 / r.lam; }
   for (const r of reactions) if (r.k) r.k = r.k.map((v) => +v.toPrecision(5));
-  return { s, mass: N.mass, r: N.r, Ba: N.Ba, Fp, Fa, species, reactions, ppx: PPX, weak: G4 ? { G4, G4X, ppR: Rpp } : null };
+  return finish({ s, mass: N.mass, r: N.r, Ba: N.Ba, Fp, Fa, species, reactions, ppx: PPX, weak: G4 ? { G4, G4X, ppR: Rpp } : null });
 }
 
-const S_LIST = (process.argv[2] ?? "1.5152,1.7").split(",").map(Number), out = {};
-for (const s of S_LIST) { const b = bake(s); out[s] = b; console.log(`s ${s}: ${b.species.length} nuclei, ${b.reactions.length} reactions; computed-capture excess Fp ${b.Fp.toFixed(1)}, Fa ${b.Fa.toFixed(1)}`); }
+/* Added 2026-12-13 (papers/p3, the Δm map): two pieces the network lacked, built from a baked strength's own species and
+   rates, so they can be laid on a network baked before them (`amend`) as well as in a full bake.
+   (1) Electron capture in the plasma on every nucleus whose capture is open (atomic Q_EC = B_daughter − B − (m_n − m_p) + m_e
+       > 0) bar ⁷Be, which has its own: ⁷Be's in-core rate at its Q (as above) scaled to ¹³N's |M|² (ft ⁷Be/¹³N = 10^(3.32−3.67)).
+       Helium-3 is the one it matters for: nuc4.mjs put 1-3 above 2-3 by ours' 0.764 MeV × the 4D nucleus's size
+       (0.91–1.07 MeV over s 1.5152–1.85), more than m_n − m_H 0.782, so ³He + e⁻ → ³H is open. Computed since (he3gap4.mjs,
+       the helium-3 audit) the gap is 0.86–1.03 MeV by the Monte Carlo, 0.91–1.10 by the variational check adopted since: still open, Q +0.13 to
+       +0.32 MeV. Beside an open β⁺ it adds a few per cent.
+   (2) 1-3 + p → ⁴He, which nothing else burns, at the network's own d + p rate (same charges; ours' ³H(p,γ) is not in the
+       REACLIB snapshot). The stars it feeds don't depend on it: ×10⁻⁴ moves no outcome (dmmap4.mjs tpf=). */
+function extras(b) {
+  const sp = new Map(b.species.map((x) => [x.key, x])), get = (Z, Nn) => sp.get(`${Z}-${Z + Nn}`), out = [], g4 = b.weak?.G4 ?? null; // the strength's own G₄
+  const ecW = (Q) => (g4 ? ((g4 * WK.ME) / WK.GF) ** 2 * ((WK.omega(4) / (2 * Math.PI) ** 4) / (WK.omega(3) / (2 * Math.PI) ** 3)) * (Q / WK.ME) : 1);
+  for (const x of b.species) { if (x.A < 2 || x.key === "4-7") continue; const d = get(x.Z - 1, x.N + 1); if (!d) continue;
+    const Q = d.B - x.B - WK.Q_NP + ME; if (!(Q > 0)) continue;
+    out.push({ r: [x.key], p: [d.key], how: `electron capture in the plasma, Q ${Q.toFixed(3)} MeV: ⁷Be's in-core rate at its Q, ¹³N's |M|²${g4 ? ", 4D's weak force" : ""} (added 2026-12-13)`, lam: (1 / (140 * 86400)) * (Q / 0.862) ** 2 * ecW(Q) * 10 ** (3.32 - 3.67), kind: "ec", added: true }); }
+  const dp = b.reactions.find((r) => r.r.join() === "1-1,1-2" && r.p.join() === "2-3");
+  if (dp && get(1, 2)) out.push({ r: ["1-1", "1-3"], p: ["2-4"], how: "1-3 + p at the network's d + p rate (same charges; added 2026-12-13)", k: dp.k.slice(), added: true });
+  return out;
+}
+function finish(b) {
+  // helium-3 from its computed gap to 1-3 (nuc4.mjs he3Gap; the helium-3 audit), so amend carries it as a full bake does
+  const h = b.species.find((x) => x.key === "2-3"), t = b.species.find((x) => x.key === "1-3"), G3 = he3Gap(b.s);
+  // full precision (not keV): the capture's Q = gap − (m_n − m_H) is a small difference, and its sign must come from the gap
+  if (h && t && G3) { h.B = t.B - G3.gap; h.how = `computed (Coulomb computed, ${G3.method}: 1-3 − ${G3.gap.toFixed(4)} MeV, he3gap4)`; }
+  b.reactions = [...b.reactions.filter((r) => !r.added), ...extras(b)];
+  const lam = new Map(); for (const r of b.reactions) if (r.lam != null) lam.set(r.r[0], (lam.get(r.r[0]) ?? 0) + r.lam);
+  for (const x of b.species) x.half = lam.has(x.key) ? Math.LN2 / lam.get(x.key) : null;
+  return b;
+}
+
+/* amend: lay extras() on the committed data4.js without rebaking (a full bake needs the runner's nuclei cache, including the
+   strength-scan files MN-capture-scan / MN-protonflow-scan, which aren't kept on atom4-data). Idempotent: earlier additions
+   are dropped first. A full bake runs the same extras(), so the two agree. */
+const AMEND = process.argv[2] === "amend", out = {};
+if (AMEND) { const { NET4 } = await import(`../data4.js?${Date.now()}`);
+  for (const [s, b] of Object.entries(NET4)) { const n0 = b.reactions.length; out[s] = finish(b); console.log(`s ${s}: ${b.reactions.length} reactions (${b.reactions.filter((r) => r.added).length} added; was ${n0})`); } }
+else for (const s of (process.argv[2] ?? "1.5152,1.7").split(",").map(Number)) { const b = bake(s); out[s] = b; console.log(`s ${s}: ${b.species.length} nuclei, ${b.reactions.length} reactions; computed-capture excess Fp ${b.Fp.toFixed(1)}, Fa ${b.Fa.toFixed(1)}`); }
 writeFileSync(new URL("../data4.js", import.meta.url), `/* Generated by four/fusion/tools/rates4.mjs; do not edit. The 4D burning network at each strong-force strength s:
    nuclei (k helium-4s + a small cluster, binding in MeV and where it came from, under the mass model \`mass\`, nuc4.mjs) and reactions (two-body k on TGRID at our
    Sun's centre density, or decay λ), each with where its rate came from. */
 export const TGRID = ${JSON.stringify(TGRID.map((t) => +t.toPrecision(5)))};
 export const NET4 = ${JSON.stringify(out)};\n`);
 console.log("wrote four/fusion/data4.js");
+if (AMEND) process.env.STAGES_KEEP_HE = "1"; // the helium stage needs the capture cache; amend keeps the committed one
 await import("./stages4.mjs"); // the stages' temperatures, from the new network

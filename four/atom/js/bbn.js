@@ -31,14 +31,14 @@ export function thermal(d, T, table) {
   return s / (GHALF[d] * T ** (d / 2));
 }
 /* the first minutes: helium-4's mass fraction Y, and the mass fractions made past it */
-export function firstMinutes({ d, B, eta = OURS.eta, t1 = OURS.t1, q = (d + 1) / 2, Tf = OURS.Tf, tau = OURS.tau, aa = null, pa = null }) {
-  const TD = bottleneck(d, B, eta), t = (T) => t1 * Math.pow(T, -q), Xf = 1 / (1 + Math.exp(Q / Tf));
+export function firstMinutes({ d, B, eta = OURS.eta, t1 = OURS.t1, q = (d + 1) / 2, Tf = OURS.Tf, tau = OURS.tau, aa = null, pa = null, Qnp = Q }) {
+  const TD = bottleneck(d, B, eta), t = (T) => t1 * Math.pow(T, -q), Xf = 1 / (1 + Math.exp(Qnp / Tf)); // Qnp = m_n − m_p; below 0 neutrons outnumber protons
   if (!(TD > 0)) return { TD: 0, tD: Infinity, Y: 0, X5: 0, X8: 0, Yleft: 0, f5: 0 };
-  const tD = t(TD), Y = Math.min(1, 2 * Xf * Math.exp(-tD / tau)), Yp = 1 - Y;
+  const tD = t(TD), Xn = Xf * Math.exp(-tD / tau), Y = Math.min(1, 2 * Math.min(Xn, 1 - Xn)), Xnf = Math.max(0, 2 * Xn - 1), Yp = 1 - Y - Xnf; // Xnf free neutrons left (Xn > ½); each helium-4 takes two of each: the scarcer sets Y
   // from T_D down a hundredfold, cooling: each helium-4 meets protons (abundant, barely used up) and other helium-4s
   let Ya = Y / 4, Y5 = 0, Y8 = 0; const n = 600, lo = Math.log(TD / 100), hi = Math.log(TD);
   for (let k = n - 1; k >= 0; k--) { const T = Math.exp(lo + ((hi - lo) * (k + 0.5)) / n), dt = q * t(T) * ((hi - lo) / n), nb = eta * photons(d, T);
     const rp = pa ? nb * Yp * thermal(d, T, pa) * C_FM : 0, ra = aa ? nb * Ya * thermal(d, T, aa) * C_FM : 0, lost = Ya * (1 - Math.exp(-(rp + ra) * dt));
     Y5 += (rp + ra > 0 ? (rp / (rp + ra)) * lost : 0); Y8 += (rp + ra > 0 ? (ra / (rp + ra)) * lost / 2 : 0); Ya -= lost; }
-  return { TD, tD, Y, X5: 5 * Y5, X8: 8 * Y8, Yleft: 4 * Ya, f5: Y > 0 ? (5 * Y5) / (1.25 * Y) : 0 };
+  return { TD, tD, Y, X5: 5 * Y5, X8: 8 * Y8, Yleft: 4 * Ya, f5: Y > 0 ? (5 * Y5) / (1.25 * Y) : 0, ...(Xnf > 0 ? { Xnfree: Xnf } : {}) };
 }

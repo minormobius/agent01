@@ -5823,7 +5823,7 @@
       "t": "2026-10-26",
       "b": "2026-10-24",
       "surface": "four",
-      "d": "A universe with four dimensions of space, worked out, in two halves. The model: paper 1, a periodic table for four dimensions, which is the front door; ATOM⁴, the official position, in seventeen chapters; the 140-element table; the methods, and the solvers released under the MIT licence. Then the widgets for making sense of it, grouped by what they teach (charges, light and atoms; moving through four dimensions; shapes; soft matter and life), whether they live here, on kata or in the arcade.",
+      "d": "A universe with four dimensions of space, worked out. The papers: paper 1, a periodic table for four dimensions, which is the front door; paper 4, how its stars burn and which elements they make; and kata's rope and hot-wire papers. The model: ATOM⁴, the official position, in seventeen chapters; the 140-element table; the methods, and the solvers released under the MIT licence. Then the widgets for making sense of it, grouped by what they teach (charges, light and atoms; nuclei and stars; moving through four dimensions; shapes; rope and flow; soft matter and life), whether they live here, on kata, on ana or in the arcade.",
       "tags": [
         "canvas",
         "math",
@@ -6161,7 +6161,7 @@
       "b": "2026-11-29",
       "p": "four",
       "surface": "four",
-      "d": "Our world and the four-dimensional one side by side. A histogram by nuclear charge of what a galaxy's gas is made of: our Sun above, a galaxy of the first 4D stars below, which near our nuclear strength make almost nothing but a narrow band of very heavy elements, 116–122. Then a table of how the two worlds differ, from the number of dimensions through each of the four forces to where their stars stop making elements, each line marked computed, chosen, carried or open.",
+      "d": "Our world and the four-dimensional one side by side. A histogram by nuclear charge of what a galaxy's gas is made of: our Sun above, a galaxy of the first 4D stars below, which near our nuclear strength would make almost nothing but a narrow band of very heavy elements, 116–122, if their heavy cores exploded: a conditional result, since paper 4 now finds they collapse instead. Then a table of how the two worlds differ, from the number of dimensions through each of the four forces to where their stars stop making elements, each line marked computed, chosen, carried or open.",
       "tags": [
         "svg",
         "math"
@@ -6177,7 +6177,7 @@
       "b": "2026-11-22",
       "p": "four",
       "surface": "four",
-      "d": "What the first stars of a four-dimensional universe give back, element by element, set on both periodic tables beside our Sun's metals (Asplund et al. 2009). Each 4D element sits where its counterpart sits in ours. Our Sun's metals are three-quarters our second row, oxygen and carbon above all; near our nuclear strength the first 4D stars put almost nothing there: their exploding cores burn to equilibrium, which in four dimensions lies far up the table, a band of elements 116–122 after decay. Set the strong force's strength and how much a star's core grows, and see what moves.",
+      "d": "What the first stars of a four-dimensional universe give back, element by element, set on both periodic tables beside our Sun's metals (Asplund et al. 2009). Each 4D element sits where its counterpart sits in ours. Our Sun's metals are three-quarters our second row, oxygen and carbon above all; near our nuclear strength the first 4D stars would put almost nothing there if their heavy cores exploded, burning to equilibrium far up the table, a band of elements 116–122 after decay. Paper 4 now finds those cores collapse instead, so the page is a frozen, conditional result. Set the strong force's strength and how much a star's core grows, and see what moves.",
       "tags": [
         "canvas",
         "math"
@@ -6225,7 +6225,7 @@
       "b": "2026-11-04",
       "p": "four",
       "surface": "four",
-      "d": "How a physics paper gets made, in the open: paper 1, a periodic table for four dimensions, from solver to bake to data. Its seven claims are recomputed from the baked table on every build, and a test fails the build if one stops holding. 21 references, each marked by how far it's been checked (Crossref corrected four). A reproduction anyone can run gets the same numbers to the last digit. Plus a journal of what happened and what's still to do before a word of prose. Paper 2, on the nuclear and gravitational laws and what four-dimensional stars make, is drafted beside it.",
+      "d": "How a physics paper gets made, in the open: paper 1, a periodic table for four dimensions, from solver to bake to data. Its seven claims are recomputed from the baked table on every build, and a test fails the build if one stops holding. 21 references, each marked by how far it's been checked (Crossref corrected four). A reproduction anyone can run gets the same numbers to the last digit. Plus a journal of what happened and what's still to do before a word of prose. Paper 4, on the nuclear and gravitational laws and what four-dimensional stars make, is drafted beside it.",
       "tags": [
         "math"
       ]

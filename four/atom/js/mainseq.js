@@ -52,8 +52,16 @@ export function rhoOf(d, P, T, comp) {
   // T = 0 (a trial integration whose ln T underflowed): the bisection below returns Infinity there (the ideal-gas guess is
   // infinite), after 37 pressures off the table's edge, each a direct Fermi–Dirac integral (~1 ms). Same answer, at once.
   if (!(T > 0)) return Infinity;
-  const ye = (1 + comp.X) / 2, yi = comp.X + comp.Y / 4 + comp.Z / 14, pe = peTable(d).at(T), Pof = (rho) => (rho / SI.mu) * yi * SI.k * T + pe((rho / SI.mu) * ye);
-  const r0 = (Pg * muOf(comp) * SI.mu) / (SI.k * T); let lo = r0 * 1e-3, hi = r0 * 1.0000001; if (Pof(hi) < Pg) return r0;
+  // electrons and ions per nucleon mass: a composition that knows them carries ye = Σ y Z and yi = Σ y (y per nucleon;
+  // evolve.mjs's 4D world does), else the old counting, every non-hydrogen nucleus with Z/A = 1/2, the Y part as helium-4
+  // and the Z part at A/(1 + Z) = 14 (audit F02, 2026-12-03: that counted 4D helium-3 as helium-4, 6–20% off in density
+  // where it piles up at s ≥ 1.65)
+  const exact = comp.ye != null && comp.yi != null, ye = exact ? comp.ye : (1 + comp.X) / 2, yi = exact ? comp.yi : comp.X + comp.Y / 4 + comp.Z / 14;
+  const pe = peTable(d).at(T), Pof = (rho) => (rho / SI.mu) * yi * SI.k * T + pe((rho / SI.mu) * ye);
+  const r0 = (Pg * (exact ? 1 / (ye + yi) : muOf(comp)) * SI.mu) / (SI.k * T); let lo = r0 * 1e-3, hi = r0 * 1.0000001;
+  // the ideal gas at the same particle count is the densest the gas can be, so Pof(r0) ≥ Pg whenever the count is
+  // right. Before F02 a mismatched count could leave Pof(r0) < Pg and this returned r0 unsolved; now the bracket widens
+  if (Pof(hi) < Pg) { for (let k = 0; k < 60 && Pof(hi) < Pg; k++) { lo = hi; hi *= 2; } if (!(Pof(hi) >= Pg)) return NaN; }
   for (let it = 0; it < 36; it++) { const m = Math.sqrt(lo * hi); if (Pof(m) < Pg) lo = m; else hi = m; } return Math.sqrt(lo * hi);
 }
 
@@ -93,7 +101,7 @@ const PLASMA4 = (() => { const cache = new Map(), W = (x) => (x ** 5 * Math.exp(
     return Math.exp(cell(i, j) * (1 - u) * (1 - w) + cell(i + 1, j) * u * (1 - w) + cell(i, j + 1) * (1 - u) * w + cell(i + 1, j + 1) * u * w); }; })();
 export const lensPlasma4 = (rho, T, X, nzOverN = 1) => { const ne = (rho / SI.mu) * ((1 + X) / 2), x0 = (SI.hbar * SI.c) / (SI.k * T), r = (rho / SI.mu) * nzOverN * ((4 * Math.PI ** 2) / 3) * (1 / 137.035999) * x0 ** 4;
   return PLASMA4(r, (4 * Math.PI ** 2 * (1 / 137.035999) * SI.hbar * SI.c * ne * x0 ** 3) / (SI.me * SI.c * SI.c)); };
-export const kappaFF4 = (comp, ff = 1, { plasma = false } = {}) => (rho, T) => { const nz = (rho / SI.mu) * (comp.X + comp.Y), ne = (rho / SI.mu) * ((1 + comp.X) / 2), x0 = (SI.hbar * SI.c) / (SI.k * T);
+export const kappaFF4 = (comp, ff = 1, { plasma = false } = {}) => (rho, T) => { const nz = (rho / SI.mu) * (comp.X + comp.Y), ne = (rho / SI.mu) * (comp.ye ?? (1 + comp.X) / 2), x0 = (SI.hbar * SI.c) / (SI.k * T);
   const B = ne * ((3 * Math.PI ** 3) / 4) * RE * RE * x0, r = ff * nz * ((4 * Math.PI ** 2) / 3) * (1 / 137.035999) * x0 ** 4, k = (B * ROSS4(r)) / rho;
   return plasma ? k * PLASMA4(r, (4 * Math.PI ** 2 * (1 / 137.035999) * SI.hbar * SI.c * ne * x0 ** 3) / (SI.me * SI.c * SI.c)) : k; };
 
@@ -103,7 +111,9 @@ function integrate(rhs, m0, m1, y0, { tol = 1e-6, h0 } = {}) {
   const step = (m, y, h) => { const k1 = rhs(m, y), k2 = rhs(m + h / 2, y.map((v, i) => v + (h / 2) * k1[i])), k3 = rhs(m + h / 2, y.map((v, i) => v + (h / 2) * k2[i])), k4 = rhs(m + h, y.map((v, i) => v + h * k3[i])); return y.map((v, i) => v + (h / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i])); };
   while (sgn * (m1 - m) > 0 && guard++ < 200000) {
     if (sgn * (m + h - m1) > 0) h = m1 - m;
-    const a = step(m, y, h), b = step(m + h / 2, step(m, y, h / 2), h / 2);
+    // a trial state the electrons' pressure can't be solved at (burning.js throws rather than cap, audit F01) is a failed
+    // step, as a non-finite one is: Newton's wild trials reach n_e ~ 10³⁰⁶, T ~ 10⁻²²⁰ K. Anything else still throws
+    let a, b; try { a = step(m, y, h); b = step(m + h / 2, step(m, y, h / 2), h / 2); } catch (e) { if (!String(e?.message).startsWith("electronPressure:")) throw e; a = b = [NaN]; }
     if (a.some((v) => !isFinite(v)) || b.some((v) => !isFinite(v))) { h /= 4; if (Math.abs(h) < 1e-30 * Math.abs(m1 - m0)) return { y: null, path }; continue; }
     const err = Math.max(...a.map((v, i) => Math.abs(v - b[i]) / (i === 3 ? Math.abs(b[3]) + Math.abs(y0[3] || 0) * 1e-6 + 1e-300 : 1)));
     if (err > tol && Math.abs(h) > 1e-14 * Math.abs(m1 - m0)) { h /= 2; continue; }
@@ -141,7 +151,7 @@ export function equations(opts) {
       // (the 4D giant's, X 0.37 with Z 0.44 at m/M 0.47, where it sat 0.65× the interior's ρ at every T, μ not ionization)
       // ρ, κ and c_p take the interior physics' ratio between the local composition and the envelope's at the same (P, T):
       // exact where the gas is ionized, first order in its partial-ionization zones; an identity where nothing burnt
-      if (cm !== c0 && (Math.abs(cm.X - c0.X) > 1e-9 || Math.abs((cm.Y ?? 0) - (c0.Y ?? 0)) > 1e-9)) { const ri = wc < 1 ? rho : rhoOf(d, P, T, cm), r0 = rhoOf(d, P, T, c0); fr = ri / r0; fk = kappa(ri, T, m) / kappa(r0, T, M); }
+      if (cm !== c0 && (Math.abs(cm.X - c0.X) > 1e-9 || Math.abs((cm.Y ?? 0) - (c0.Y ?? 0)) > 1e-9 || Math.abs((cm.yi ?? 0) - (c0.yi ?? 0)) > 1e-9)) { const ri = wc < 1 ? rho : rhoOf(d, P, T, cm), r0 = rhoOf(d, P, T, c0); fr = ri / r0; fk = kappa(ri, T, m) / kappa(r0, T, M); }
       const rc = gs.rho * fr, kc = gs.kappa * fk, dTdmRad = (-d * kc * L) / (SI.c * (d + 1) * a * T ** d * S * S * r ** (2 * (d - 1))), grad = (dTdmRad * P) / (T * dPdm);
       const nc = cool.nabla(T, P, rc, g, kc, gs.gad, gs.delta, gs.cp / fr, grad).nab; if (!(rc > 0) || !Number.isFinite(nc)) return [NaN, NaN, NaN, NaN];
       if (wc === 1) { rho = rc; nab = nc; } else { rho = Math.exp((1 - wc) * Math.log(rho) + wc * Math.log(rc)); nab = (1 - wc) * nab + wc * nc; } }
@@ -166,6 +176,9 @@ export function star(opts, guess) {
     if (J.some((x) => !x)) return { ok: false, p, why: "jacobian", it };
     const dx = solve4([0, 1, 2, 3].map((i) => [0, 1, 2, 3].map((j) => J[j][i])), R0.r.map((v) => -v)); let next = null;
     for (let lam = 1; lam > 1e-4; lam /= 2) { const q = p.map((v, i) => v + lam * Math.max(-1, Math.min(1, dx[i]))), Rq = resid(q); if (Rq && Math.hypot(...Rq.r) < n0) { p = q; next = Rq; break; } }
+    // a stall already under the acceptance bar (10⁻⁵, below) is a converged star, not a failure: it had been refused
+    // when the line search found nothing better than a residual between 10⁻⁶ and 10⁻⁵ (lifetimes-he3-2, G 1e-14 s 1.65)
+    if (!next && n0 < 1e-5) break;
     if (!next) { if (n0 < (opts.loose ?? 0)) { loose = n0; break; } return { ok: false, p, why: "stalled", it, res: n0 }; } R0 = next;
   }
   if (!R0) return { ok: false, p, why: "integration", it };
@@ -208,7 +221,7 @@ export function toPinned(opts, s0) {
 export function nextPinned(opts, guess, fq) {
   const { M } = opts; let s = null, f = (m) => fq(m / M);
   // each pass's gravity is the mean of the last and the new profile's, which damps the swing a steep opacity gives it
-  for (let k = 0; k < 30; k++) { const t = star({ ...opts, f }, s ? s.p : guess); if (!t.ok) return s ? { ...s, ok: false, why: t.why } : t;
+  for (let k = 0; k < 30; k++) { const t = star({ ...opts, f }, s ? s.p : guess); if (!t.ok) return s ? { ...s, ok: false, why: t.why, res: t.res } : t;
     if (s && Math.abs(Math.log(t.L / s.L)) < 1e-3) return { ...t, f, dL: Math.abs(Math.log(t.L / s.L)) }; s = t; const fo = f, fn = pinnedF(t.prof); f = (m) => 0.5 * (fo(m) + fn(m)); }
   return { ...s, f, ok: false, why: "gravity didn't settle" };
 }

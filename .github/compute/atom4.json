@@ -1,13 +1,12 @@
 {
- "run": "evolve4-29e",
- "why": "Section 5's second generation, leg 5: the last two of evolve4-29's second-generation ladder stars still burning (G 1e-17 s 1.5152 1.6 M_Ch at Z 0.1, Xc 0.058; s 1.55 4.0 at Z 0.02, Xc 0.002) resume; s 1.5152 2.5 at Z 0.1, whose checkpoint no longer re-solves, is left out as a stop.",
+ "run": "evolve4-33o",
+ "why": "evolve4-33 leg o: G 1e-11 s 1.55 on Schwarzschild, the column's last comparable star (cut at Xc 0.0063, 20.70 Gyr in leg n; central hydrogen falling ~12% per 60 models, so one to two more legs)",
  "minutes": 330,
  "groups": [
   {
-   "name": "ev29e-00",
+   "name": "ev33o-00",
    "cmds": [
-    "node four/atom/tools/evolve.mjs four 1e-17 1.55 4 gen2=band Z2=0.02 grav=1 ledoux=0.02 tag=g3",
-    "node four/atom/tools/evolve.mjs four 1e-17 1.5152 1.6 gen2=band Z2=0.1 grav=1 ledoux=0.02 tag=g3"
+    "node four/atom/tools/evolve.mjs four 1e-11 1.55 0.3319343702 grav=1 fast=1e4 tag=he3fs"
    ]
   }
  ]

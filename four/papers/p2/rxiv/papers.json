@@ -1,0 +1,37 @@
+{
+ "repo": "did:plc:gd6m4mw3km2betcnbbs6362q",
+ "handle": "minomobi.com",
+ "pds": "https://rhizopogon.us-west.host.bsky.network",
+ "papers": [
+  {
+   "rkey": "stars-4d",
+   "series": "four.mino.mobi, paper 4",
+   "summary": "In a universe with four spatial dimensions, three more laws must be chosen before any element can be counted: a strong force in the window between deuteron and dineutron binding, a weak force, and gravity pinned at 1/r. Two helium-4s bind, so helium burns with no Hoyle state, and helium-3 captures an electron. Aged shell by shell, Sun-like stars burn half their central hydrogen in 9.7–153 Gyr, and their ash, from element 8 up, stays unlit in any core that can stand.",
+   "subjects": ["astro-ph.SR", "nucl-th", "physics.comp-ph"],
+   "keywords": ["four spatial dimensions", "stellar evolution", "nucleosynthesis", "strong force", "weak force", "Chandrasekhar mass", "reaction network", "anthropic windows", "core collapse"],
+   "license": { "id": "MIT", "url": "https://tangled.org/morphyxmino.bsky.social/first-stars" },
+   "thumbnail": "four/papers/p2/v1/og.png",
+   "links": [
+    { "url": "https://four.mino.mobi/star/", "title": "A star, cut open: four-dimensional stars beside ours, aged", "kind": "interactive" },
+    { "url": "https://four.mino.mobi/strong/", "title": "The strong-force dial: the deuteron, p + p and what a Sun-paced core burns to", "kind": "interactive" },
+    { "url": "https://four.mino.mobi/fusion/", "title": "How stars burn, in three and four dimensions", "kind": "interactive" },
+    { "url": "https://tangled.org/morphyxmino.bsky.social/first-stars", "title": "The code, the data and the text, MIT: one command recomputes every number", "kind": "code" },
+    { "url": "https://four.mino.mobi/papers/p2/v1/paper", "title": "The paper on its home site, with the audit sheet and the living draft", "kind": "home" }
+   ],
+   "versions": [
+    {
+     "version": 1,
+     "adapter": "four-p2",
+     "status": "audited",
+     "createdAt": "2026-12-21T00:00:00.000Z",
+     "code": {
+      "repo": "https://github.com/minormobius/agent01",
+      "commit": "cb44f37f4e99be33222cfc4d3097a48438dc371b",
+      "path": "four/papers/p2",
+      "reproduce": "node four/papers/p2/build.mjs --check && node four/fusion/test/fusion.selftest.mjs"
+     }
+    }
+   ]
+  }
+ ]
+}
