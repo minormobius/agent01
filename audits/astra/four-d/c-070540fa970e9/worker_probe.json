@@ -1,0 +1,21 @@
+{
+  "args": [
+    "--job",
+    "{\"part\":\"one\",\"k\":0.05}"
+  ],
+  "workers": "NaN",
+  "warm": "NaN",
+  "run": 1200,
+  "entersWarmLoop": false,
+  "observed": {
+    "part": "one",
+    "k": 0.05005787037037037,
+    "kNominal": 0.05,
+    "q": 0.19678819444444445,
+    "cars": 173,
+    "cycle": 44,
+    "squeezed": 0,
+    "idmEq": 0.4825845702706621
+  },
+  "grants": 11335
+}
