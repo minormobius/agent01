@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#07080c" />
+<meta name="description" content="A sheet of unit triangles in four dimensions, seven at every corner, that slides round a circle of shapes with every edge staying 1. Turn the ring to move it; twist your slice into w to see its storeys." />
+<title>the circle · seven around</title>
+<link rel="icon" href="data:," />
+<style>
+/* The bar, caption, twist pad and ana/kata lever follow kata.mino.mobi's TENTACLE (kata/tentacle/css/tentacle.css), copied
+   because a page cannot import across surfaces. The ring is this page's own. */
+:root { --bg: #07080c; --panel: rgba(14, 16, 23, 0.92); --text: #e9e4da; --dim: #9a958c; --gold: #ffd27a; --mono: ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace; --sans: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); overflow: hidden; overscroll-behavior: none; }
+html, body, button, canvas, #view { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+[hidden] { display: none !important; }
+#view { position: fixed; inset: 0; }
+#gl, #ov { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#gl { touch-action: none; } #ov { pointer-events: none; }
+#bar { position: absolute; left: 0; right: 0; top: 0; display: flex; gap: 10px; align-items: center; padding: calc(6px + env(safe-area-inset-top)) 8px 6px 12px; background: linear-gradient(rgba(7, 8, 12, 0.88), rgba(7, 8, 12, 0)); }
+#bar > a { font: 800 13px var(--mono); letter-spacing: 0.1em; color: var(--text); text-decoration: none; flex: none; }
+#exps { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; }
+#exps::-webkit-scrollbar { display: none; }
+#exps button { flex: none; font: 600 12px var(--mono); background: rgba(7, 8, 12, 0.6); color: var(--text); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 8px; padding: 5px 9px; cursor: pointer; touch-action: manipulation; }
+#exps button.on { border-color: var(--gold); color: var(--gold); }
+#exps i { flex: none; font: 600 12px var(--mono); font-style: normal; color: var(--dim); align-self: center; padding: 0 2px; }
+#cap { position: absolute; left: 10px; top: calc(44px + env(safe-area-inset-top)); max-width: min(540px, 58%); font: 13px/1.5 var(--sans); color: #d9d3c8; background: rgba(7, 8, 12, 0.66); border-radius: 10px; padding: 8px 11px; cursor: pointer; }
+#cap.min { max-height: 2.3em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+#cap b { color: var(--gold); }
+@media (orientation: portrait) { #cap { max-width: none; right: 10px; font-size: 12px; } }
+#panel { position: absolute; right: 8px; top: calc(44px + env(safe-area-inset-top)); width: min(350px, 94vw); max-height: 72vh; overflow-y: auto; background: var(--panel); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px; padding: 10px 12px; font: 12px var(--mono); }
+#panel label { display: grid; grid-template-columns: 1fr; gap: 2px; margin: 4px 0 8px; color: var(--dim); }
+#panel input { width: 100%; } #panel label span { color: var(--text); }
+.foot { color: var(--dim); margin: 6px 0 0; line-height: 1.6; } .foot a, .foot b { color: var(--text); }
+.pad { position: absolute; width: 104px; height: 104px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.28); background: rgba(7, 8, 12, 0.35); touch-action: none; cursor: grab; }
+.pad.live, .lever.live, #dial.live { border-color: rgba(255, 210, 122, 0.75); }
+#twistKnob { position: absolute; left: 50%; top: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; background: rgba(255, 255, 255, 0.35); pointer-events: none; }
+.pad span, #dial span { position: absolute; left: -14px; right: -14px; top: -17px; text-align: center; font: 10px var(--mono); color: var(--dim); pointer-events: none; }
+.lever { position: absolute; width: 44px; height: 120px; border-radius: 22px; border: 2px solid rgba(255, 255, 255, 0.28); background: linear-gradient(rgba(56, 242, 224, 0.18), rgba(7, 8, 12, 0.3) 50%, rgba(255, 102, 184, 0.18)); touch-action: none; cursor: ns-resize; }
+#anaKnob { position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: rgba(255, 255, 255, 0.35); pointer-events: none; }
+.lever b, .lever i { position: absolute; left: 0; right: 0; text-align: center; font: 600 10px var(--mono); font-style: normal; pointer-events: none; }
+.lever b { top: -15px; color: #38f2e0; } .lever i { bottom: -15px; color: #ff66b8; }
+/* the ring: drag round it to turn the angle. Its knob and the dots are drawn on the overlay canvas */
+#dial { position: absolute; width: 116px; height: 116px; border-radius: 50%; border: 2px solid rgba(255, 210, 122, 0.45); background: rgba(7, 8, 12, 0.35); touch-action: none; cursor: grab; }
+#dial span { color: var(--gold); }
+</style>
+</head>
+<body>
+<div id="view">
+  <canvas id="gl" aria-label="A sheet of triangles in four dimensions, drawn in your three-dimensional slice: what lies in the slice in gold, the rest as a shadow coloured by which side of the slice it is on"></canvas>
+  <canvas id="ov" aria-hidden="true"></canvas>
+  <div id="bar">
+    <a href="../">SEVEN</a>
+    <div id="exps">
+      <button type="button" id="playB" aria-label="turn the ring by itself">turn</button>
+      <button type="button" id="lessB" aria-label="one layer fewer">−</button><i id="layN">5</i><button type="button" id="moreB" aria-label="one layer more">+</button>
+      <button type="button" id="tipB" aria-label="tip your slice 35 degrees into w, as at the start">tip</button>
+      <button type="button" id="wupB" aria-label="put w upright in your slice">w up</button>
+      <button type="button" id="squareB" aria-label="square your slice up: w dropped">⊞</button>
+      <button type="button" id="nearB" aria-label="go close to the centre corner, or back out">corner</button>
+      <button type="button" id="slabB" aria-label="how far from your slice the shadow is drawn">shadow: all</button>
+      <button type="button" id="loopB" aria-label="draw the lines the corners move along, and the corners as beads">lines</button>
+      <button type="button" id="hueB" aria-label="colour by side of your slice, or by angle on the circle">colour: side</button>
+      <button type="button" id="fixB" aria-label="the correction that makes every edge 1, on or off">exact</button>
+      <button type="button" id="baseB" aria-label="the repeating surface underneath: on the D4 lattice, or curved">base: lattice</button>
+      <button type="button" id="gearB" aria-label="help">?</button>
+    </div>
+  </div>
+  <div id="cap"></div>
+  <div id="twist" class="pad" aria-label="twist your slice into w"><div id="twistKnob"></div><span>twist into w</span></div>
+  <div id="dial" aria-label="turn the angle on the circle"><span>turn the circle</span></div>
+  <div id="ana" class="lever" aria-label="move your slice ana and kata"><div id="anaKnob"></div><b>ana</b><i>kata</i></div>
+  <div id="panel" hidden>
+    <p class="foot"><b>What this is.</b> Unit triangles joined edge to edge, seven at every corner, in four dimensions, laid out from one centre corner in layers. It lies over a repeating surface with 24 corners in each period: the holes you see are that surface's. With <b>base: lattice</b> every corner of the repeating surface is a point of the D4 lattice, so that part is exact. The sheet itself is not a lattice and cannot be: it has more corners within n steps than any lattice has points. It goes round the repeating surface again and again, a storey higher along w each time.</p>
+    <p class="foot"><b>The circle.</b> Every corner has an angle. Going along an edge changes the angle by a fixed rule, one rule for each edge of the repeating surface. A corner with angle t sits at its place on the repeating surface, raised by 0.2 t along w, plus a small correction that depends on t and repeats when t goes up by half a turn: the wavy white <b>lines</b>. The 24 corrections were computed together so that every edge is 1 whatever angle the centre starts from. So the sheet has a whole circle of shapes, and the <b>ring</b> takes you round it. Once round, every corner has climbed one wave of its line and the sheet is the same shape again; the page takes that climb out, so the sheet stays in place.</p>
+    <p class="foot"><b>Storeys meet.</b> As the ring turns, two storeys over the same place sometimes meet and pass through each other: several hundred times in one turn at five layers. At exactly those angles the sheet has joined up with itself. At every other angle it has not, but storeys can be very close, and the more layers the closer. The bottom line shows the closest two.</p>
+    <p class="foot"><b>Looking.</b> Drag to turn the view, pinch or scroll to zoom. You see a three-dimensional slice of four-dimensional space. What lies in your slice is <b style="color:#ffd27a">gold</b>; the rest is drawn as its shadow in the slice, <b style="color:#38f2e0">cyan</b> on the ana side and <b style="color:#ff66b8">pink</b> on the kata side. The pad twists your slice into w (J L, I K), the lever moves it ana and kata (R F). <b>⊞</b> or Z squares the slice up, so that w is the direction dropped and you see the repeating surface with the sheet's storeys lying on top of each other. <b>tip</b> is the starting view; <b>w up</b> stands w upright. <b>shadow</b> limits how far from your slice the shadow reaches. The dots on the ring are the angles of the corners near the centre. Keys A and D turn the ring; space starts and stops it.</p>
+    <p class="foot"><b>What is checked.</b> The bottom line measures every edge drawn, in your browser, each time the ring moves. <b>exact</b> off removes the corrections: the edges are then off by several per cent. That no two triangles pass through each other was checked offline, pair against pair, for eight layers at one angle on each base; this page does not check it. This is a computed sheet, not a proof that it goes on for ever.</p>
+    <label>shadow reach <span id="reachV">all</span><input id="reachR" type="range" min="0" max="100" value="100" /></label>
+    <p class="foot"><a href="../">seven around</a> · controls after <a href="https://kata.mino.mobi/">kata</a></p>
+  </div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

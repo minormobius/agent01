@@ -87,3 +87,13 @@ from it, so a run cut at the deadline continues when the queue is pushed again w
 ```bash
 git fetch origin kata-data && git archive FETCH_HEAD tmp/kata-wing4 | tar -x -C /tmp     # then copy the .json files into kata/wing4/data/
 ```
+
+## The seven-around lab's queue
+
+`seven.json` is a second queue with the same shape, for `seven/lab/*.py` (Python: numpy and scipy), run by
+[`seven-compute.yml`](../workflows/seven-compute.yml) on a push of the queue file to `claude/brave-allen-3un2fh`.
+`seven-plan.mjs` refuses anything but `python seven/lab/<tool>.py <plain words>`; `seven-run.mjs` spawns python3
+without a shell. Results go to the orphan branch **`seven-data`**: `tmp/<out>/` is what each command wrote under
+`$SEVEN_DATA` (checkpoints, sheets, its own `status.json`), `runs/<run>/<group>/` the logs. A command cut at the
+deadline resumes from its checkpoint when the queue is pushed again with a new `run` name. Read each command's own
+`tmp/<out>/status.json`: a group shows green whether or not its growth got anywhere.

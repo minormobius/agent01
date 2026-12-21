@@ -1170,6 +1170,12 @@
           "note": "eight faces all touching on a genus-3 surface; the first past szilassi's seven, via overarching pairs"
         },
         {
+          "u": "math.mino.mobi/seven",
+          "action": "keep",
+          "group": "tilings and loops",
+          "note": "seven triangles at every corner: where it stops, three surfaces that never do, and a corner knotted in 4D"
+        },
+        {
           "u": "math.mino.mobi/chair44",
           "action": "keep",
           "group": "tilings and loops",

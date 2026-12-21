@@ -32,7 +32,7 @@ MANAGED — additive launch via deploy-math.yml (Worker `math`, custom_domain ma
 
 ## The geometry pack (`/geometry/` + siblings) — interactive math explainers
 
-Single-file static canvas pages on extremal-geometry results, sharing a scaffold (crumb → mino.mobi, accent colour, sister crossref, tabs, docs). Hub at `/geometry/` (sortable resemblance table + roadmap in `geometry/IDEAS.md`). Members: `erdos`, `guthkatz`, `hadwiger`, `runner`, `kakeya`, `capset`, `szemeredi-trotter`, `heilbronn`, `borsuk`, `viazovska`, `cohomology`, `voronoi`, `arnold`, `szilassi`, `csaszar`, `equivelar`, `chair44`, `grad`, `commit`; plus the adjacent `/elements/` periodic-table mandala. Pure static — deploy with the root Pages site. When adding one: follow `geometry/IDEAS.md` anti-patterns, validate the math in the commit body, add to the root `index.html` PROJECTS array, and re-run `scripts/generate-search-catalog.mjs` + `scripts/generate-og-card.mjs`.
+Single-file static canvas pages on extremal-geometry results, sharing a scaffold (crumb → mino.mobi, accent colour, sister crossref, tabs, docs). Hub at `/geometry/` (sortable resemblance table + roadmap in `geometry/IDEAS.md`). Members: `erdos`, `guthkatz`, `hadwiger`, `runner`, `kakeya`, `capset`, `szemeredi-trotter`, `heilbronn`, `borsuk`, `viazovska`, `cohomology`, `voronoi`, `arnold`, `szilassi`, `csaszar`, `equivelar`, `chair44`, `grad`, `commit`, `seven`; plus the adjacent `/elements/` periodic-table mandala. Pure static — deploy with the root Pages site. When adding one: follow `geometry/IDEAS.md` anti-patterns, validate the math in the commit body, add to the root `index.html` PROJECTS array, and re-run `scripts/generate-search-catalog.mjs` + `scripts/generate-og-card.mjs`.
 
 ## `/conjectures/`: claimed resolutions (`claims.js`)
 
@@ -260,6 +260,25 @@ eighths of a cube edge. The selftest recomputes the preprint's **finite** census
 from the recipe and checks the 44 legal contacts against the paper's Figure 7
 pose by pose. It does **not** check the continuous-geometry registration
 lemmas, and the page says so. Full notes in [`../chair44/CLAUDE.md`](../chair44/CLAUDE.md).
+
+## `/seven/` — seven triangles at every corner
+
+`seven/` takes Robert Fathauer's game (unit equilateral triangles, seven at every
+corner, none passing through another) and asks whether it can go on forever. With
+handles it can, and the page builds three such surfaces. Without handles it is an
+open problem, and the page shows what can be proved on a lattice: four layers and
+no fifth in 3D, five in 4D. A mason agent lays triangles one at a time; the one that
+never stops first works out a closed list of 56. In 4D a single corner can be a
+trefoil knot.
+
+```bash
+node seven/seven.selftest.mjs   # ~13 s, 147 checks
+```
+
+Same architecture as its siblings: `lattice.js`, `fold.js` and `knot.js` are the
+only copy of the maths, imported by both the page and the selftest. Full notes,
+including what was explored and deliberately not claimed, in
+[`../seven/CLAUDE.md`](../seven/CLAUDE.md).
 
 ## `/grad/` — Grad's conjecture, disproved in closed form
 

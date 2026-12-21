@@ -4571,7 +4571,7 @@
       "t": "2026-10-06",
       "b": "2026-10-06",
       "surface": "proofs",
-      "d": "OpenAI's October 2026 release of 722 model-written mathematics papers, sorted for people. Each of its 372 results is shown with what it claims, whether it has a Lean proof, and whether it can become an interactive page: a computation the browser can rerun, a setting it can honestly simulate, or just a card. Search and filter by field. Starts with Turán's brickyard.",
+      "d": "OpenAI's 2026 release of model-written mathematics papers (722 in October, 736 after the 4 December update, including exotic four-spheres), sorted for people. Each of its 376 results is shown with what it claims, whether it has a Lean proof, and whether it can become an interactive page: a computation the browser can rerun, a setting it can honestly simulate, or just a card. Search and filter by field. Starts with Turán's brickyard.",
       "tags": [
         "math",
         "index",
@@ -7754,6 +7754,41 @@
         "simulation",
         "procgen"
       ]
+    },
+    {
+      "n": "exotic",
+      "u": "https://proofs.mino.mobi/exotic/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-05",
+      "b": "2026-12-05",
+      "p": "proofs",
+      "surface": "proofs",
+      "d": "Spheres in higher dimensions and the strangeness of four, as a phone deck of live widgets with notes, an autopilot lecturer and a chatbot. The unit ball peaks in dimension five, S³ is seen by slicing it and the plane is a sphere minus a point. Then homeomorphic versus diffeomorphic, Milnor's 28 seven-spheres (with the Bernoulli formula computed exactly), why surfaces in four dimensions can't slip apart, and Khovanov homology of small knots computed live and checked against the Jones polynomial. It ends with the December 2026 claim (family 381) that the smooth four-dimensional Poincaré conjecture is false, which is unverified.",
+      "tags": [
+        "svg",
+        "math",
+        "learn",
+        "selftest"
+      ]
+    },
+    {
+      "n": "seven",
+      "u": "https://math.mino.mobi/seven/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-12-19",
+      "b": "2026-12-19",
+      "p": "geometry",
+      "surface": "math",
+      "d": "Equilateral triangles, seven at every corner, never passing through each other: can it go on forever? Fold rules that run into themselves within 82 triangles. A lattice sheet that provably stops after four layers. Three surfaces that do go on forever, each checked for collisions as it is built. A mason that lays one triangle at a time, works out a habit of 56 triangles, and then cannot get stuck. And four dimensions, where the sheet gets a fifth layer and a single corner of seven triangles can be tied in a trefoil knot.",
+      "tags": [
+        "webgl",
+        "math",
+        "3d"
+      ]
     }
   ],
   "notListed": [
@@ -8386,6 +8421,16 @@
       "glob": "ana/papers/p1/live",
       "kind": "content",
       "reason": "paper 1's live junction maps (tap a figure to wake one) inside ana.mino.mobi, opened from the paper"
+    },
+    {
+      "glob": "seven/circle",
+      "kind": "content",
+      "reason": "a page inside seven: the 4D viewer for the sheet on 24 circles, linked from seven's 4D and about tabs"
+    },
+    {
+      "glob": "seven",
+      "kind": "pending",
+      "reason": "catalogued at math.mino.mobi/seven/, which is the surface that deploys it; the apex copy becomes real only when the root surface next deploys from its own branch — same as szilassi, csaszar and conjectures"
     }
   ],
   "$notListed": "Reachable endpoints deliberately kept off the landing page. kind=internal: build output or source dirs. kind=content: real pages inside an already-listed site. kind=pending: a genuine sub-site that is not catalogued yet — the backlog, printed by `node scripts/catalogue-coverage.mjs --pending`. Rules are first-match-wins, and a rule matching nothing fails the gate.",
