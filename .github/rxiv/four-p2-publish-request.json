@@ -1,6 +1,6 @@
 {
   "paper": "stars-4d",
-  "apply": false,
+  "apply": true,
   "what": "paper 4 of the mino.mobi journal (four.mino.mobi, the stars paper), version 1 as frozen at four/papers/p2/v1/: the paper record stars-4d with its link card (v1/og.png) and the version record stars-4d-v1",
   "note": "Read by rxiv-four-p2-publish.yml on a push that changes this file. false: pack, check against expected.json, and print what would be written. true: write the records. Set it back to false after a publish."
 }
