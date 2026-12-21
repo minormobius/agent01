@@ -1,28 +1,26 @@
 {
- "run": "four-8",
- "why": "Four dimensions, eighth queue. Round four-7: no chain finished layer 9. The chain held at 0.25 went from 67% to 86% (gap 0.247, steps at the full 0.05) and should finish in this round. Of the three held at 0.35, seed 2 went from 36% to 51% after a round standing still; seeds 0 and 1 gained about 0.1% each (34% and 32%), their first round under 1%, so they stay one more round. The fast chain is at 29%, held at 0.5 at 33%, held at 0.6 at 26%. Same commands and --out names.",
+ "run": "four-9",
+ "why": "Four dimensions, ninth queue. Round four-8 added little: held at 0.25 went 86% to 88%, the fast chain 29% to 32%, held at 0.6 26% to 30%; seed 2 of held-at-0.35 and held-at-0.5 gained 0.2% each, and seeds 0 and 1 of held-at-0.35 gained 0.1% for the second round running, so those two are dropped (seed 2 is the same experiment and is at 51%). The cause of the slow rounds is in the grower, not the sheet: every resume started again from a step of 0.002 and took eight moves, most of a round at 10 to 30 minutes a programme, to climb back to 0.05. four.py now keeps the step and the room in the checkpoint, says why a move failed, and with --slack 0.95 skips the widening programme while the gap is within 5% of its cap. --dt0 and --rho0 carry over the step each healthy chain stopped at (these checkpoints predate the change); the two crawling chains restart at the default. Five chains on three runners.",
  "minutes": 330,
  "groups": [
   {
-   "name": "nine-a",
-   "cmds": [
-    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.35 --out four/a-cap35",
-    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.35 --seed 1 --out four/a-cap35-s1"
-   ]
-  },
-  {
    "name": "nine-b",
    "cmds": [
-    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.35 --seed 2 --out four/a-cap35-s2",
-    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.25 --out four/b-cap25"
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --slack 0.95 --cap 0.35 --seed 2 --out four/a-cap35-s2",
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --slack 0.95 --cap 0.25 --dt0 0.0114 --rho0 8 --out four/b-cap25"
    ]
   },
   {
    "name": "eight",
    "cmds": [
-    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.5 --out four/b-cap50",
-    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.35 --dmax 0.1 --out four/a-cap35-fast",
-    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.6 --out four/b-cap60"
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --slack 0.95 --cap 0.5 --out four/b-cap50",
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --slack 0.95 --cap 0.35 --dmax 0.1 --dt0 0.015 --rho0 8 --out four/a-cap35-fast"
+   ]
+  },
+  {
+   "name": "nine-a",
+   "cmds": [
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --slack 0.95 --cap 0.6 --dt0 0.023 --rho0 8 --out four/b-cap60"
    ]
   }
  ]

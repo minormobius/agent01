@@ -21,7 +21,10 @@
 #       call resumes.
 #       A sheet in R^3 is lifted first (--amp, --seed, --moves as for lift).  --cap G: do not try to open gaps
 #       beyond G.  Far cheaper, since at a gap of 0.8 every corner's own fan is a contact; the reported gap is then
-#       a floor (it is measured out to 1.2 at the end of each layer all the same).
+#       a floor (it is measured out to 1.2 at the end of each layer all the same).  --slack S: with a cap, widen
+#       between steps only when the gap is under S times the cap (default 1: whenever it is under the cap).
+#       A second call goes on with the step and the room the first stopped at (they are in the checkpoint);
+#       --dt0 and --rho0 give them for a checkpoint written before that.  A move that fails says why.
 import numpy as np, sys, json, time, os, argparse
 import scipy.sparse as sp
 from scipy.sparse.linalg import lsqr
@@ -31,6 +34,7 @@ from geom import Mesh, pt_tri, seg_seg
 from disk import disk
 from grow import bud
 
+WHY = ['']             # why the last move failed, for the log
 REACH = 1.0          # contacts further apart than this are not looked at; gaps in R^4 pass the 0.69 that R^3 never needed
 
 class MeshD(Mesh):
@@ -130,7 +134,7 @@ def lp_open(M, x, L, rho, reach, cap=None):
     res = linprog(np.concatenate([np.zeros(D * V), [-1.0]]), A_ub=sp.hstack([-J, sp.csr_matrix(np.ones((nC, 1)))]).tocsr(), b_ub=dist,
                   A_eq=sp.hstack([R, sp.csr_matrix((len(r), 1))]).tocsr(), b_eq=-r,
                   bounds=[(-b, b) for b in np.repeat(box, D)] + [(None, cap)], method='highs-ipm', options=dict(time_limit=1800))
-    if res.status != 0: return None, nC
+    if res.status != 0: WHY[0] = f'no programme (status {res.status}, {nC} contacts)'; return None, nC
     return res.x[:D * V].reshape(V, D), nC
 
 def push(M, y, L, cap):
@@ -157,10 +161,12 @@ def step(M, y, L, rho, g, need, cap=None, how='lp'):
     if s is None: return None, nC, g
     a = 1.0
     while a > 0.05:
-        w = settle(M, y + a * s, L)
-        if np.abs(M.lengths(w) - L).max() < 1e-9:
+        w = settle(M, y + a * s, L); err = np.abs(M.lengths(w) - L).max()
+        if err < 1e-9:
             gw = gap_of(M, w, ge, top)
             if gw > need * ge and M.crossings(w) == 0: return w, nC, gw
+            WHY[0] = f'gap {gw:.4f} under {need * ge:.4f}' if gw <= need * ge else 'a crossing'
+        else: WHY[0] = f'lengths off by {err:.1e}'
         if how == 'newton': break
         a /= 2
     return None, nC, g
@@ -237,26 +243,29 @@ def grow(a):
     while n < max(a.upto, a.n + 1):
         sheet = grow_one(a, sheet, n, deadline); n += 1
 
-def ripen(a, M, x, L0, tau, moves, deadline, ck, status, n1, t0):
+def ripen(a, M, x, L0, tau, moves, deadline, ck, status, n1, t0, dt=None, rho=None):
     """take the edge lengths from L0 to 1 in small steps, each a linear move with its Newton correction, widening
-    in between; checkpoints to ck.  Returns the corners at unit lengths and the number of moves."""
+    in between; checkpoints to ck (with the step and the room, so that a second call goes on as the first would have:
+    starting again from a step of 0.002 cost each runner round most of its time).  Returns the corners at unit lengths
+    and the number of moves."""
     L = lambda t: (1 - t) * L0 + t; cap = a.cap or None
-    top = cap + 0.15 if cap else 1.2; g = gap_of(M, x, 0.0, top); rho = 2.0; dt = min(0.002, a.dmax); fails = 0; last = time.time(); span = np.maximum(1 - L0, 1e-9).max()
+    top = cap + 0.15 if cap else 1.2; g = gap_of(M, x, 0.0, top); rho = rho or 2.0; dt = min(dt or 0.002, a.dmax); fails = 0; last = time.time(); span = np.maximum(1 - L0, 1e-9).max()
     while tau < 1:
         if time.time() > deadline or time.time() - last > 300:
-            np.savez(ck, x=x, L0=L0, tau=tau, moves=moves); last = time.time(); status(state='running', layers=n1, grown=tau, gap=g, moves=moves)
+            np.savez(ck, x=x, L0=L0, tau=tau, moves=moves, dt=dt, rho=rho); last = time.time(); status(state='running', layers=n1, grown=tau, gap=g, moves=moves)
             if time.time() > deadline: status(state='time', layers=n1, grown=tau, gap=g, moves=moves); print(f'out of time at {tau:.5f} grown', flush=True); sys.exit(4)
-        for k in range(a.opens if not cap or g < cap else 0):   # widen at fixed lengths while that still gains
+        for k in range(a.opens if not cap or g < a.slack * cap else 0):   # widen at fixed lengths while that still gains (--slack: only once the gap is that far under the cap; a programme a step that gains 1% is half a layer-9 round)
             y, nC, gy = step(M, x, L(tau), rho, g, 1.0, cap, 'push' if cap and a.push else 'lp'); moves += 1
-            if y is None: rho = max(rho / 2, 0.05); break
+            if y is None: print(f'  move {moves:5d} did not widen, room {rho:.2f}: {WHY[0]} ({time.time()-t0:.0f}s)', flush=True); rho = max(rho / 2, 0.05); break
             gain = gy / g; x, g = y, gy; rho = min(rho * 1.3, 8)
             if gain < 1.02: break
         h = min(dt, a.frac * (min(g, cap) if cap else g) / span, 1 - tau); t1 = tau + h   # one step on, small against the gap
         y, nC, gy, how = steps(M, x, L(t1), rho, g, a.keep, cap, a.push); moves += 1
         if y is None:
+            print(f'  move {moves:5d} failed at step {h:.1e}, room {rho:.2f}: {WHY[0]} ({time.time()-t0:.0f}s)', flush=True)
             dt = h / 2; rho = max(rho / 2, 0.05); fails += 1
             if fails > 12 or dt < 1e-7:
-                np.savez(ck, x=x, L0=L0, tau=tau, moves=moves); status(state='failed', layers=n1, grown=tau, gap=g, moves=moves)
+                np.savez(ck, x=x, L0=L0, tau=tau, moves=moves, dt=dt, rho=rho); status(state='failed', layers=n1, grown=tau, gap=g, moves=moves)
                 print(f'gave up at {tau:.5f} grown: gap {g:.3e}, step {dt:.1e}', flush=True); sys.exit(3)
             continue
         x, tau, g = y, t1, gy; dt = min(h * 1.5, a.dmax); fails = 0; rho = min(rho * 1.3, 8)
@@ -269,16 +278,17 @@ def grow_one(a, sheet, n, deadline):
     status = lambda **k: json.dump(k, open(os.path.join(a.out, 'status.json'), 'w'))
     if os.path.exists(ck):
         z = np.load(ck); x = z['x']; L0 = z['L0']; tau = float(z['tau']); moves = int(z['moves']); M = MeshD(T, len(x))
-        print(f'resuming at {tau:.5f} grown after {moves} moves', flush=True)
+        dt, rho = (float(z['dt']), float(z['rho'])) if 'dt' in z.files else (a.dt0 or None, a.rho0 or None)   # --dt0, --rho0: for a checkpoint from before these were kept
+        print(f'resuming at {tau:.5f} grown after {moves} moves' + (f', step {dt:.1e}, room {rho:.2f}' if dt else ''), flush=True)
     else:
         xold, _ = load(sheet); assert xold.shape[1] == 4 and len(xold) == disk(n)[0]
         for lam in [a.bud] if a.bud else [0.3, 0.2, 0.12, 0.07, 0.04, 0.02, 0.01]:
             x, T1, V0 = bud(xold, n, lam); M = MeshD(T, len(x))
             if M.crossings(x) == 0 and gap_of(M, x) > 0.02 * lam: break
         else: status(state='failed', why='no bud size fits'); print('no bud size fits', flush=True); sys.exit(3)
-        L0 = M.lengths(x); tau = 0.0; moves = 0
+        L0 = M.lengths(x); tau = 0.0; moves = 0; dt = rho = None
         print(f'budded layer {n+1} at size {lam}: {len(x)} corners, gap {gap_of(M, x):.3e}', flush=True)
-    x, moves = ripen(a, M, x, L0, tau, moves, deadline, ck, status, n + 1, t0)
+    x, moves = ripen(a, M, x, L0, tau, moves, deadline, ck, status, n + 1, t0, dt, rho)
     np.savez(ck, x=x, L0=L0, tau=1.0, moves=moves)
     out = os.path.join(a.out, f'grown4_{n+1}.json'); dump = lambda y: json.dump(dict(P=y.tolist(), T=[list(map(int, t)) for t in T]), open(out, 'w'))
     dump(x); report(M, x, n + 1, t0, 'GROWN'); status(state='grown', layers=n + 1, gap=float(gap_of(M, x)), moves=moves)
@@ -298,6 +308,7 @@ if __name__ == '__main__':
     p.add_argument('--widen', type=int, default=200); p.add_argument('--upto', type=int, default=0)
     p.add_argument('--amp', type=float, default=0.0); p.add_argument('--seed', type=int, default=0); p.add_argument('--moves', type=int, default=120)
     p.add_argument('--cap', type=float, default=0.0); p.add_argument('--push', action='store_true')
+    p.add_argument('--dt0', type=float, default=0.0); p.add_argument('--rho0', type=float, default=0.0); p.add_argument('--slack', type=float, default=1.0)
     a = ap.parse_args(); a.out = os.path.join(os.environ.get('SEVEN_DATA', ''), a.out)
     if not os.path.isabs(a.sheet) and not os.path.exists(a.sheet):
         for base in (os.environ.get('SEVEN_DATA', ''), os.path.dirname(os.path.abspath(__file__))):
