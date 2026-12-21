@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gazing Drills · 320 stretches of real DNA with the answers hidden</title>
+<meta name="description" content="Practice reading raw DNA: 240 letters at a time from nine reference genomes, say what it is or which reading frame the gene is in, then see the annotation and what gives it away.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/gaze.css">
+<style>
+.sec { padding: 14px 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.row label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; font-size: 13px; }
+#q { font: 600 19px/1.25 var(--display); margin: 0 0 4px; }
+#sub { margin: 0 0 12px; color: var(--muted); font-size: 13px; max-width: 76ch; }
+#snip { font: 400 14px/1.3 var(--mono); overflow-x: auto; margin: 0; padding: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; }
+#snip .pos, #snip .aid { color: var(--muted); }
+#snip .dim { color: #8793a3; } #snip .mid { color: var(--fg); font-weight: 500; }
+#snip .ft { box-shadow: inset 0 -2px 0 var(--accent); }
+#snip .hit { background: rgba(242, 184, 75, .28); color: var(--cream); }
+#snip .aa { color: var(--amber); }
+.answers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+@media (max-width: 620px) { .answers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.answers button { padding: 11px 10px; text-align: left; line-height: 1.3; }
+.answers button kbd { color: var(--muted); margin-right: 6px; font: inherit; }
+.answers button[disabled] { cursor: default; opacity: .55; }
+.answers button.right { border-color: var(--green); opacity: 1; }
+.answers button.wrong { border-color: var(--orange); opacity: 1; }
+#reveal { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; display: none; }
+#reveal h3 { font: 600 17px/1.2 var(--display); margin: 0 0 4px; }
+#reveal p { margin: 0 0 8px; max-width: 78ch; font-size: 13.5px; }
+#reveal .meta { color: var(--muted); font: 400 12px/1.5 var(--mono); }
+.key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 10px; font-size: 12.5px; color: var(--muted); }
+.key i { display: inline-block; width: 16px; height: 10px; margin-right: 5px; vertical-align: -1px; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-bottom: 12px; }
+.facts div { font: 400 12px/1.3 var(--mono); color: var(--muted); }
+.facts b { display: block; font: 500 20px/1.2 var(--mono); color: var(--fg); font-variant-numeric: tabular-nums; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 6px 10px 6px 0; border-top: 1px solid var(--line); }
+th { font: 500 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border-top: 0; }
+td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumbs"><a href="../">Genome gazing</a><span>/</span><span>Drills</span></nav>
+  <header class="page">
+    <div class="eyebrow">Genome gazing · drills</div>
+    <h1>Read 240 letters. Say what they are.</h1>
+    <p class="lede">320 stretches of real DNA from nine reference genomes, three of them archaea. You answer from the letters; then NCBI's annotation is shown with <b>what gives it away</b>. The organism stays hidden until you answer, as it was for the models.</p>
+  </header>
+
+  <section class="panel sec row" aria-label="Drill settings">
+    <div class="seg" role="group" aria-label="Drill">
+      <button type="button" id="m-what" aria-pressed="true">What is it?</button>
+      <button type="button" id="m-frame" aria-pressed="false">Which reading?</button>
+    </div>
+    <label><input type="checkbox" id="hint">Show stop codons in all six readings (easier)</label>
+  </section>
+
+  <section class="panel sec" aria-label="The problem">
+    <h2 id="q"></h2>
+    <p id="sub"></p>
+    <pre id="snip" tabindex="0"></pre>
+    <div class="answers" id="answers"></div>
+    <div id="reveal" aria-live="polite">
+      <h3 id="verdict"></h3>
+      <p class="meta" id="meta"></p>
+      <div class="key" id="key"></div>
+      <p id="teach"></p>
+      <div class="row"><button type="button" class="primary" id="next">Next (Enter)</button><a id="open" href="#">Open this place in the gazing window</a></div>
+    </div>
+  </section>
+
+  <section class="panel sec" aria-label="Your tally">
+    <div class="facts"><div><b id="t-n">0</b>answered</div><div><b id="t-ok">–</b>right</div><div><b id="t-streak">0</b>in a row</div><div><b id="t-left">0</b>not yet seen</div></div>
+    <div id="table"></div>
+    <div class="row" style="margin-top:12px"><button type="button" id="reset">Forget this drill's tally</button></div>
+  </section>
+
+  <section class="notes">
+    <div><h2>Where the answers come from</h2><p>Sequence and labels are <b>NCBI RefSeq</b> records, baked into this page by a script; nothing is fetched while you practise. "Nothing annotated" means what it says: the pipeline named nothing there, <b>not that nothing is there</b>.</p></div>
+    <div><h2>Why these six</h2><p>They are the feature types of the annotation benchmark in <a href="https://doi.org/10.64898/2026.12.17.774882">the Claude Conjectures paper</a>, whose own windows are not published. There the models read up to 64,000 letters with a list of open reading frames; here you get 240 and, if you want it, the stops.</p></div>
+    <div><h2>What this does not teach</h2><p>Finding something new. These are the <b>known</b> things, which is where the paper's leads mostly landed too. The point is to know the ordinary well enough that <a href="../window/">in the window</a> the odd stands out.</p></div>
+  </section>
+</div>
+
+<script type="module">
+import * as G from '../gaze.js';
+
+const $ = id => document.getElementById(id);
+const LINE = 60;
+const CLS = [
+  ['cds', 'Protein-coding'], ['trna', 'tRNA'], ['rrna', 'Ribosomal RNA'],
+  ['crispr', 'CRISPR array'], ['rna', 'Another structured RNA'], ['none', 'Nothing annotated'],
+];
+const TEACH = {
+  cds: 'One of the six readings runs the whole stretch without a stop: TAA, TAG or TGA going right, TTA, CTA or TCA when the gene is on the other strand. The other five usually hit one within a few dozen letters. The amber row is the protein.',
+  trna: 'About 75 letters that fold into a cloverleaf. The first seven pair with seven near the end, and the last arm nearly always carries GTTC followed by A or G and then A, the highlighted letters. Longer ones (serine, leucine) carry an extra arm.',
+  rrna: 'No reading stays open and nothing repeats, yet this is among the most conserved sequence in any genome. In 16S, four short runs are close to universal and worth knowing on sight: GTGCCAGCMGCCGCGGTAA, ATTAGATACCC, ACACACCGCCCGT and AAGTCGTAACAAGG. Any that fall in this stretch are highlighted.',
+  crispr: 'One short unit, usually 24 to 37 letters, comes back again and again, with a different spacer of about the same length between each copy. The copies are highlighted; the spacers are what the cell remembers of past invaders.',
+  rna: 'A riboswitch, RNase P, the signal recognition particle RNA or tmRNA. No open reading and no repeats: what defines it is a conserved fold, which is the hardest thing to see in letters. In the paper\'s benchmark this was the class the older models missed most.',
+  none: 'Between annotated features: promoters, terminators, and sometimes things nobody has named. It is the commonest label in a genome and the least certain one. Stops tend to turn up in every reading, though not always within 240 letters.',
+};
+const LANDMARKS = [/GTGCCAGC[AC]GCCGCGGTAA/g, /ATTAGATACCC/g, /ACACACCGCCCGT/g, /AAGTCGTAACAAGG/g];
+const SAY = { cds: 'protein-coding', trna: 'a tRNA', rrna: 'ribosomal RNA', crispr: 'a CRISPR array', rna: 'another structured RNA', none: 'a stretch with nothing annotated' };
+const FRAMES = ['+1', '+2', '+3', '−1', '−2', '−3'];
+const FSTOPS = new Set(['TAA', 'TAG', 'TGA']), RSTOPS = new Set(['TTA', 'CTA', 'TCA']);
+
+const set = await (await fetch('items.json')).json();
+const byId = new Map(set.items.map(i => [i.id, i]));
+const POOL = {
+  what: set.items.filter(i => i.cls !== 'cds' || +i.id.slice(3) <= 40),
+  frame: set.items.filter(i => i.cls === 'cds'),
+};
+const KEY = 'gaze.drill.v0';
+const store = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })();
+const log = mode => (store[mode] = store[mode] || []);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { /* private mode */ } };
+
+let mode = 'what', queue = [], cur = null, answered = null;
+
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+// Unseen first, then the ones last got wrong, then the rest.
+function refill() {
+  const last = new Map(log(mode).map(([id, , ok]) => [id, ok]));
+  const pool = POOL[mode];
+  queue = [...shuffle(pool.filter(i => !last.has(i.id))), ...shuffle(pool.filter(i => last.get(i.id) === false)), ...shuffle(pool.filter(i => last.get(i.id) === true))];
+}
+
+// Every place a pattern occurs on either strand, as [start, end) on the forward string.
+function findBoth(seq, patterns, strands = [1, -1]) {
+  const out = [], rc = G.revcomp(seq);
+  for (const re of patterns) for (const s of strands) for (const m of (s === 1 ? seq : rc).matchAll(re)) out.push(s === 1 ? [m.index, m.index + m[0].length] : [seq.length - m.index - m[0].length, seq.length - m.index]);
+  return out;
+}
+
+function hits(item) {
+  if (item.cls === 'crispr') return findBoth(item.seq, [new RegExp(item.unit, 'g')], [1]);
+  if (item.cls === 'rrna') return findBoth(item.seq, LANDMARKS);
+  if (item.cls === 'trna') return findBoth(item.seq, [/GTTC[AG]A/g], [item.strand]).filter(([a, b]) => a >= item.f[0] && b <= item.f[1]);
+  return [];
+}
+
+function draw() {
+  const item = cur, seq = item.seq, shown = answered !== null, hint = $('hint').checked;
+  const mark = new Array(seq.length).fill(''), h = shown ? hits(item) : [];
+  for (let i = 0; i < seq.length; i++) {
+    let c = mode === 'what' && !shown ? (i >= 90 && i < 150 ? 'mid' : 'dim') : 'mid';
+    if (shown && item.f && item.cls !== 'cds' && i >= item.f[0] && i < item.f[1]) c += ' ft';
+    mark[i] = c;
+  }
+  for (const [a, b] of h) for (let i = a; i < b; i++) mark[i] += ' hit';
+  const row = (label, cells, cls) => `<span class="${cls}"><span class="pos">${label.padStart(4)}  </span>${cells}</span>\n`;
+  let html = '';
+  for (let o = 0; o < seq.length; o += LINE) {
+    let line = '', open = null;
+    for (let i = o; i < Math.min(o + LINE, seq.length); i++) {
+      if (mark[i] !== open) { line += (open !== null ? '</span>' : '') + `<span class="${mark[i]}">`; open = mark[i]; }
+      line += seq[i];
+    }
+    html += `<span class="pos">${String(o + 1).padStart(4)}  </span>${line}</span>\n`;
+    if (shown && item.cls === 'cds') {
+      const cells = new Array(LINE).fill(' ');
+      for (let i = item.fi % 3; i + 3 <= seq.length; i += 3) if (i + 1 >= o && i + 1 < o + LINE) cells[i + 1 - o] = G.translate(item.fi >= 3 ? G.revcomp(seq.substr(i, 3)) : seq.substr(i, 3));
+      html += row(FRAMES[item.fi], cells.join(''), 'aa');
+    }
+    if (hint) for (let fi = 0; fi < 6; fi++) {
+      const cells = new Array(LINE).fill(' '), stops = fi < 3 ? FSTOPS : RSTOPS;
+      for (let i = fi % 3; i + 3 <= seq.length; i += 3) if (i >= o && i < o + LINE && stops.has(seq.substr(i, 3))) cells[i - o] = '*';
+      html += row(FRAMES[fi], cells.join(''), 'aid');
+    }
+    html += '\n';
+  }
+  $('snip').innerHTML = html.trimEnd();
+}
+
+function ask() {
+  if (!queue.length) refill();
+  cur = queue.shift(); answered = null;
+  const n = log(mode).length + 1;
+  if (mode === 'what') {
+    $('q').textContent = `${n}. What is at the middle of this stretch?`;
+    $('sub').textContent = 'The brighter letters are the middle. The whole stretch may be one thing, or the thing may sit in the middle with its neighbours either side.';
+  } else {
+    $('q').textContent = `${n}. This is the inside of a gene. Which reading is it in?`;
+    $('sub').textContent = '+1 groups the letters in threes from the first letter, +2 from the second, +3 from the third. −1, −2 and −3 use the same groupings for a gene on the other strand, read right to left.';
+  }
+  const opts = mode === 'what' ? CLS.map(([k, name]) => [k, name]) : FRAMES.map((f, i) => [i, f]);
+  $('answers').innerHTML = opts.map(([k, name], i) => `<button type="button" data-k="${k}"><kbd>${i + 1}</kbd>${name}</button>`).join('');
+  $('answers').querySelectorAll('button').forEach(b => b.onclick = () => answer(b.dataset.k));
+  $('reveal').style.display = 'none';
+  draw(); tally();
+}
+
+function answer(k) {
+  if (answered !== null) return;
+  const truth = mode === 'what' ? cur.cls : String(cur.fi), ok = String(k) === truth;
+  answered = k;
+  log(mode).push([cur.id, mode === 'what' ? k : +k, ok, $('hint').checked ? 1 : 0]);
+  if (log(mode).length > 4000) log(mode).splice(0, log(mode).length - 4000);
+  save();
+  $('answers').querySelectorAll('button').forEach(b => { b.disabled = true; if (b.dataset.k === truth) { b.classList.add('right'); b.insertAdjacentText('beforeend', ' ✓'); } else if (b.dataset.k === String(k)) { b.classList.add('wrong'); b.insertAdjacentText('beforeend', ' ✗'); } });
+  if (mode === 'what') $('verdict').textContent = ok ? `Right: ${SAY[cur.cls]}.` : `It is ${SAY[cur.cls]}, not ${SAY[k]}.`;
+  else {
+    const open = G.sixFrames(cur.seq, [...FSTOPS], 1e9).map((f, i) => f.stops.length ? null : FRAMES[i]).filter(Boolean);
+    $('verdict').textContent = (ok ? `Right: ${FRAMES[cur.fi]}.` : `It is ${FRAMES[cur.fi]}, not ${FRAMES[k]}.`) + (open.length === 1 ? ' It is the only reading with no stop here.' : ` ${open.length} readings have no stop here (${open.join(', ')}), so stops alone do not settle it.`);
+  }
+  const end = cur.start + cur.seq.length - 1;
+  $('meta').textContent = `${cur.name}${cur.kind && cur.cls !== 'rrna' && !cur.name.toLowerCase().includes(cur.kind.toLowerCase()) ? ' (' + cur.kind + ')' : ''} · ${cur.org} · ${cur.acc} ${cur.start.toLocaleString('en-US')}–${end.toLocaleString('en-US')}${cur.strand ? (cur.strand === 1 ? ' · forward strand' : ' · reverse strand') : ''}`;
+  const h = hits(cur), keys = [];
+  if (cur.f && cur.cls !== 'cds') keys.push('<span><i style="box-shadow:inset 0 -2px 0 var(--accent)"></i>the annotated feature</span>');
+  if (h.length) keys.push(`<span><i style="background:rgba(242,184,75,.28)"></i>${cur.cls === 'crispr' ? 'the repeated unit' : cur.cls === 'trna' ? 'the GTTC arm' : 'a 16S landmark'}</span>`);
+  if (cur.cls === 'cds') keys.push('<span><i style="background:var(--amber)"></i>the protein, in the gene\'s reading</span>');
+  $('key').innerHTML = keys.join('');
+  $('teach').textContent = mode === 'frame' ? 'Find the stops first: a reading with TAA, TAG or TGA in step (or TTA, CTA, TCA for the − readings) is out. When more than one survives, the real one tends to look like protein: varied, few runs of one residue, and in GC-rich genomes a G or C at the third letter of most codons.' : TEACH[cur.cls];
+  $('open').href = `../window/#acc=${encodeURIComponent(cur.acc)}&start=${Math.max(1, cur.start - 6000)}&len=12240`;
+  $('reveal').style.display = 'block';
+  draw(); tally();
+  $('next').focus({ preventScroll: true });
+}
+
+function tally() {
+  const L = log(mode), ok = L.filter(r => r[2]).length;
+  let streak = 0; for (let i = L.length - 1; i >= 0 && L[i][2]; i--) streak++;
+  $('t-n').textContent = L.length; $('t-ok').textContent = L.length ? Math.round(ok / L.length * 100) + '%' : '–'; $('t-streak').textContent = streak;
+  $('t-left').textContent = POOL[mode].length - new Set(L.map(r => r[0])).size;
+  if (!L.length) { $('table').innerHTML = ''; return; }
+  const rows = mode === 'what' ? CLS.map(([k, name]) => [name, L.filter(r => byId.get(r[0])?.cls === k), r => Object.fromEntries(CLS)[r[1]]])
+    : [['Only one reading open', true], ['Several readings open', false]].map(([name, single]) => [name, L.filter(r => { const it = byId.get(r[0]); return it && (G.sixFrames(it.seq, [...FSTOPS], 1e9).filter(f => !f.stops.length).length === 1) === single; }), r => FRAMES[r[1]]]);
+  $('table').innerHTML = `<table><thead><tr><th>${mode === 'what' ? 'When it was' : 'When'}</th><th>Right</th><th>Most often mistaken for</th></tr></thead><tbody>` + rows.map(([name, rs, label]) => {
+    const wrong = {}; rs.filter(r => !r[2]).forEach(r => { const l = label(r); wrong[l] = (wrong[l] || 0) + 1; });
+    const top = Object.entries(wrong).sort((a, b) => b[1] - a[1])[0];
+    return `<tr><td>${name}</td><td class="num">${rs.length ? `${rs.filter(r => r[2]).length} of ${rs.length}` : '–'}</td><td>${top ? `${top[0]} (${top[1]})` : '–'}</td></tr>`;
+  }).join('') + '</tbody></table>';
+}
+
+function setMode(m) { mode = m; $('m-what').setAttribute('aria-pressed', m === 'what'); $('m-frame').setAttribute('aria-pressed', m === 'frame'); refill(); ask(); }
+$('m-what').onclick = () => setMode('what'); $('m-frame').onclick = () => setMode('frame');
+$('hint').onchange = draw;
+$('next').onclick = ask;
+$('reset').onclick = () => { store[mode] = []; save(); refill(); ask(); };
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input:not([type=checkbox]), select, textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (answered === null && e.key >= '1' && e.key <= '6') { $('answers').querySelectorAll('button')[+e.key - 1]?.click(); e.preventDefault(); }
+  else if (answered !== null && (e.key === 'Enter' || e.key === 'ArrowRight')) { ask(); e.preventDefault(); }
+});
+window.drill = { get cur() { return cur; }, answer };
+setMode('what');
+</script>
+</body>
+</html>

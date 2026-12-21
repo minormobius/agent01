@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Loom · one stretch of DNA, many pictures</title>
+<meta name="description" content="Cut a stretch of DNA into packets of any length, start on any letter, turn each packet into a colour, a syllable or a note, and lay them out in rows, on a Hilbert curve or as a chaos game. Most pictures are noise; the ones that are not show a real period.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/gaze.css">
+<style>
+.bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; padding: 14px 16px; }
+.bar label, .tools label.f { display: grid; gap: 5px; font: 500 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+input[type=text], input[type=number], select { font: 400 13px/1.2 var(--mono); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 7px 8px; max-width: 100%; }
+.bar input[type=text] { width: 15ch; } .bar input[type=number] { width: 13ch; }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 14px; align-items: center; }
+.presets[hidden] { display: none; }
+.presets span { font: 500 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+#status { margin: 0; padding: 10px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; min-height: 40px; }
+#status b { color: var(--fg); font-weight: 500; } #status.err { color: var(--orange); }
+.sec { padding: 14px 16px; }
+.sec h2 { font: 600 17px/1.2 var(--display); margin: 0 0 4px; }
+.sec p.how { margin: 0 0 12px; color: var(--muted); font-size: 13px; max-width: 78ch; }
+.sec p.how b { color: var(--fg); font-weight: 500; }
+.tools { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; margin-bottom: 14px; }
+.tools input[type=number] { width: 9ch; }
+.tools .chk { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; font-size: 13px; padding-bottom: 7px; }
+.phases { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
+.phases button { display: grid; gap: 6px; padding: 8px; text-align: left; line-height: 1.35; font-size: 11.5px; color: var(--muted); max-width: 150px; }
+.phases button b { color: var(--fg); font-weight: 500; }
+.phases button[aria-pressed="true"] { border-color: var(--accent); }
+.phases canvas { background: var(--bg); }
+.scroll { position: relative; display: inline-block; vertical-align: top; max-width: 100%; max-height: 72vh; overflow: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; }
+.stage { position: relative; }
+#pic { display: block; cursor: crosshair; }
+#ring { position: absolute; left: 0; top: 0; pointer-events: none; }
+.readout { font: 400 12px/1.4 var(--mono); color: var(--muted); margin: 8px 0 0; min-height: 34px; }
+.readout b { color: var(--fg); font-weight: 500; }
+.key { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
+.key .ramp { display: inline-block; width: 120px; height: 10px; border-radius: 2px; vertical-align: -1px; margin: 0 6px; }
+.key i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.key .sq { display: inline-grid; grid-template-columns: auto 44px auto; grid-template-rows: auto auto; gap: 0 5px; align-items: center; font: 500 11px/1 var(--mono); color: var(--fg); }
+.key .sq canvas { grid-row: 1 / 3; grid-column: 2; width: 44px; height: 44px; border-radius: 2px; }
+.two { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 22px; }
+@media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); } }
+#words { font: 400 13px/1.7 var(--mono); margin: 0; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; max-height: 300px; overflow: auto; overflow-wrap: anywhere; }
+#words span { cursor: pointer; color: var(--muted); }
+#words span.re { color: var(--fg); } #words span.of { color: var(--cream); font-weight: 500; }
+#words span.now { outline: 1px solid var(--accent); outline-offset: 1px; border-radius: 2px; }
+.play { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.play label { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumbs"><a href="../">Genome gazing</a><span>/</span><span>The loom</span></nav>
+  <header class="page">
+    <div class="eyebrow">Genome gazing · instrument 3</div>
+    <h1>One stretch of DNA, many pictures</h1>
+    <p class="lede">A picture of a sequence is four choices: <b>how many letters make a packet</b>, <b>which letter the first packet starts on</b>, <b>what a packet becomes</b> (a colour, a syllable, a note) and <b>where it lands</b>. Change any one and the same letters look different. Most combinations show noise. The ones that do not are showing you a period, a reading frame or a composition the sequence really has.</p>
+  </header>
+
+  <section class="panel" aria-label="Choose a stretch">
+    <form class="bar" id="form">
+      <label>Accession<input type="text" id="acc" value="NC_000913.3" spellcheck="false" autocomplete="off"></label>
+      <label>Start<input type="number" id="start" value="2877001" min="1"></label>
+      <label>Letters<input type="number" id="len" value="2000" min="200" max="64000"></label>
+      <button class="primary" type="submit">Fetch</button>
+      <a id="towindow" href="../window/" style="font-size:13px;padding-bottom:8px">Open this stretch in the gazing window</a>
+    </form>
+    <div class="presets" id="presets"><span>Pictures that are not noise</span></div>
+    <div class="presets" id="cardrow"><span>Pattern cards</span><button type="button" id="mkcard">Make a card of this view</button><a href="../cards/#guide" style="font-size:13px">What the patterns mean: the field guide</a><span id="cardmsg" role="status" style="text-transform:none;letter-spacing:0;font:400 13px/1.3 var(--body)"></span></div>
+    <form class="presets" id="cardform" hidden>
+      <input type="text" id="cardtitle" maxlength="120" placeholder="A question for the front: what repeats here?" style="flex:1 1 260px" aria-label="Question for the front of the card">
+      <input type="text" id="cardnote" maxlength="600" placeholder="What to remember, for the back" style="flex:2 1 320px" aria-label="Note for the back of the card">
+      <button class="primary" type="submit">Save card</button><button type="button" id="cardcancel">Cancel</button>
+    </form>
+    <p id="status" role="status" aria-live="polite">Loading…</p>
+  </section>
+
+  <section class="panel sec" aria-label="The picture">
+    <h2>The picture</h2>
+    <p class="how">A packet of <b>n</b> letters is <b>2n bits</b>, one of 4<sup>n</sup> words, and a period of n has <b>n phases</b>: n different ways of cutting the same letters. They are all drawn below; click one to enlarge it. <b>Hover</b> to read a packet, <b>click</b> to start reading or playing from it.</p>
+    <div class="tools">
+      <label class="f">Letters per packet<span class="seg" id="kseg" role="group" aria-label="Letters per packet"></span></label>
+      <label class="f">A packet becomes<select id="glyph">
+        <option value="identity">a colour for its word</option>
+        <option value="gc">its G+C content</option>
+        <option value="recur">how often it recurs</option>
+        <option value="codon">its amino acid (3 letters)</option>
+      </select></label>
+      <label class="f">It lands<select id="layout">
+        <option value="rows">in rows, left to right</option>
+        <option value="snake">in rows, back and forth</option>
+        <option value="hilbert">along a Hilbert curve</option>
+        <option value="morton">along a Z-order curve</option>
+        <option value="cgr">by its word (chaos game)</option>
+      </select></label>
+      <label class="f">Packets a row<input type="number" id="width" value="64" min="8" max="1024"></label>
+      <button type="button" id="fit">Fit rows to the strongest repeat</button>
+      <label class="chk"><input type="checkbox" id="rc">Read the other strand</label>
+    </div>
+    <div class="phases" id="phases" role="group" aria-label="Phase"></div>
+    <div class="scroll" id="scroll"><div class="stage" id="stage"><canvas id="pic" width="1" height="1" role="img" aria-label="The sequence drawn as coloured packets"></canvas><canvas id="ring" width="1" height="1" aria-hidden="true"></canvas></div></div>
+    <p class="readout" id="readout"></p>
+    <div class="key" id="key"></div>
+  </section>
+
+  <section class="two">
+    <div class="panel sec" aria-label="Said aloud">
+      <h2>Said aloud</h2>
+      <p class="how">The same packets as words: each pair of letters is a consonant and a vowel, so every word can be said and a repeat reads as a refrain. <b>Dim</b> words occur once in this phase, <b>plain</b> more than once, <b>bright</b> often.</p>
+      <p id="words" aria-label="Packets as syllables"></p>
+    </div>
+    <div class="panel sec" aria-label="Played">
+      <h2>Played</h2>
+      <p class="how">Each packet is one note. Its first two letters choose one of sixteen pitches on a five-note scale; the third chooses the timbre. A tandem repeat comes round as a tune. Playing starts at the ringed packet and the ring follows.</p>
+      <div class="play">
+        <button type="button" class="primary" id="playbtn">Play</button>
+        <label>Packets a second<input type="range" id="tempo" min="2" max="24" value="8"><span class="num" id="tempoval">8</span></label>
+      </div>
+      <p class="how" style="margin:10px 0 0"><a id="toplay" href="../play/">Play it yourself</a>: the 300 letters from the ringed packet on, falling down four lanes, one key a letter.</p>
+      <p class="readout" id="playout"></p>
+    </div>
+  </section>
+
+  <section class="notes">
+    <div><h2>Why most of it is noise</h2><p>There are 8 periods, up to 8 phases each, four colourings and five layouts here: several hundred pictures of any one stretch. DNA has structure at only a few of those settings. <b>A stripe, a block or a refrain is a claim you can check</b>: read the letters under it in the <a href="../window/">gazing window</a>.</p></div>
+    <div><h2>What is known to work</h2><p>Period 3 at the right phase is the genetic code. Rows as wide as a repeat unit stand the repeat in columns. The chaos game (Jeffrey, 1990) shows which words a genome overuses and which it avoids. The Hilbert curve (Anders, 2009) keeps neighbours in sequence close on the page, so a region stays a patch.</p></div>
+    <div><h2>What is arbitrary</h2><p>Which letter is which two bits, which colour a word gets, which syllable, which pitch: none of that comes from biology, and a different assignment would be as good. <b>Only repetition and contrast carry meaning</b>, never the particular hue or note. Sequence comes from NCBI Nucleotide, fetched by your browser.</p></div>
+  </section>
+</div>
+
+<script type="module">
+import * as G from '../gaze.js';
+import * as L from './loom.js';
+import * as P from './paint.js';
+const { mix, INK, CREAM, GAP, diverge, shade, ramp, rgb, gradient } = P;
+
+const E = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/';
+const PRESETS = [
+  { label: 'A CRISPR array, 61 letters a row', acc: 'NC_000913.3', start: 2877001, len: 2000, set: { k: 1, layout: 'rows', width: 61, glyph: 'identity', rc: false } },
+  { label: 'A gene as codons: three phases, one without stops', acc: 'NC_001416.1', start: 711, len: 1926, set: { k: 3, layout: 'rows', width: 32, glyph: 'codon', rc: false } },
+  { label: 'Phage lambda on a Hilbert curve, by G+C', acc: 'NC_001416.1', start: 1, len: 48502, set: { k: 3, layout: 'hilbert', glyph: 'gc', rc: false } },
+  { label: 'The minimal cell as a chaos game', acc: 'CP016816.2', start: 1, len: 64000, set: { k: 6, layout: 'cgr', rc: false } },
+];
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const KMAX = 8, PAGE = 240;
+
+const S = { acc: '', title: '', start: 1, raw: '', rc: false, k: 1, phase: 0, layout: 'rows', width: 64, glyph: 'identity', cursor: 0 };
+let D = null;   // derived from S: the strand in use, and per phase its packets and counts
+let V = null;   // the main picture's geometry, for hit-testing
+
+// ---------- state ----------
+function derive() {
+  const seq = S.rc ? G.revcomp(S.raw) : S.raw, freq = [0, 0, 0, 0];
+  for (let i = 0; i < seq.length; i++) { const c = 'ACGT'.indexOf(seq[i]); if (c >= 0) freq[c]++; }
+  const tot = freq.reduce((a, b) => a + b, 0) || 1;
+  const phases = Array.from({ length: S.k }, (_, p) => P.phaseOf(seq, S.k, p));
+  D = { seq, phases, freq: freq.map(f => f / tot) };
+  if (S.phase >= S.k) S.phase = 0;
+  S.cursor = Math.max(0, Math.min(S.cursor, D.phases[S.phase].vals.length - 1));
+}
+const cur = () => D.phases[S.phase];
+
+// Paint one phase into a canvas at one pixel per packet. maxRows crops row layouts for the thumbnails.
+const paint = (canvas, ph, maxRows) => P.paint(canvas, ph, S, maxRows);
+function size(canvas, cssW, cssH, cols) {
+  canvas.style.width = cssW + 'px'; canvas.style.height = cssH + 'px';
+  canvas.style.imageRendering = cssW >= cols ? 'pixelated' : 'auto';
+}
+
+function drawPhases() {
+  const box = $('phases'); box.textContent = '';
+  D.phases.forEach((ph, p) => {
+    const b = document.createElement('button'), c = document.createElement('canvas'), cap = document.createElement('span');
+    b.type = 'button'; b.setAttribute('aria-pressed', String(p === S.phase));
+    const guess = S.layout === 'rows' || S.layout === 'snake' ? Math.ceil(Math.min(S.width, ph.vals.length) * .7) : Infinity;
+    const g = paint(c, ph, guess), w = Math.round(132 * Math.min(1, g.cols / g.rows)), h = Math.max(8, Math.round(w * g.rows / g.cols));
+    size(c, w, h, g.cols);
+    cap.innerHTML = `<b>phase ${p}</b><br>${fmt(ph.distinct)} different words in ${fmt(ph.vals.length)}` + (S.k === 3 ? `<br>${fmt(ph.stops)} stop codon${ph.stops === 1 ? '' : 's'}` : '');
+    b.append(c, cap); b.onclick = () => { S.phase = p; S.cursor = Math.min(S.cursor, ph.vals.length - 1); refresh(false); };
+    box.append(b);
+  });
+}
+
+function drawMain() {
+  const pic = $('pic'), ph = cur(), g = paint(pic, ph), W = Math.max(120, $('phases').clientWidth - 2);
+  let cell;
+  if (S.layout === 'rows' || S.layout === 'snake') cell = g.cols > W ? W / g.cols : Math.min(14, Math.floor(W / g.cols));
+  else { const fit = Math.min(Math.min(W, 640) / g.cols, 640 / g.rows); cell = fit >= 1 ? Math.floor(fit) : fit; } // a curve or a chaos game is seen whole
+  const cssW = Math.round(g.cols * cell), cssH = Math.max(1, Math.round(g.rows * cell));
+  size(pic, cssW, cssH, g.cols);
+  const ring = $('ring'), dpr = window.devicePixelRatio || 1;
+  ring.width = Math.round(cssW * dpr); ring.height = Math.round(cssH * dpr); ring.style.width = cssW + 'px'; ring.style.height = cssH + 'px';
+  V = { ...g, cell, dpr };
+  drawRing();
+}
+
+// Which cell a packet sits in, in the main picture.
+function cellOf(i) {
+  const ph = cur(), v = ph.vals[i];
+  if (S.layout === 'cgr') { if (v < 0) return null; const [x, y] = L.cgrCell(v, S.k); return [x, V.rows - 1 - y]; }
+  return V.lay.xy(i);
+}
+function drawRing(follow) {
+  const ring = $('ring'), ctx = ring.getContext('2d'), c = cellOf(S.cursor);
+  ctx.setTransform(V.dpr, 0, 0, V.dpr, 0, 0); ctx.clearRect(0, 0, ring.width, ring.height);
+  if (!c) return;
+  const s = Math.max(V.cell, 9), cx = (c[0] + .5) * V.cell, cy = (c[1] + .5) * V.cell;
+  ctx.lineWidth = 3; ctx.strokeStyle = '#05070a'; ctx.strokeRect(cx - s / 2 - 1, cy - s / 2 - 1, s + 2, s + 2);
+  ctx.lineWidth = 1.5; ctx.strokeStyle = '#ffffff'; ctx.strokeRect(cx - s / 2 - 1, cy - s / 2 - 1, s + 2, s + 2);
+  if (follow) { const sc = $('scroll'); if (cy < sc.scrollTop + 20 || cy > sc.scrollTop + sc.clientHeight - 20) sc.scrollTop = Math.max(0, cy - sc.clientHeight / 3); }
+}
+
+// Where a packet's letters sit in the record, as text.
+function where(i) {
+  const o = S.phase + i * S.k, n = S.raw.length;
+  return S.rc ? `${fmt(S.start + n - 1 - o)}–${fmt(S.start + n - o - S.k)} (other strand)` : `${fmt(S.start + o)}–${fmt(S.start + o + S.k - 1)}`;
+}
+function expected(v, n) { let p = 1, x = v; for (let j = 0; j < S.k; j++) { p *= D.freq[x % 4]; x = Math.floor(x / 4); } return p * n; }
+function describe(i) {
+  const ph = cur(), v = ph.vals[i];
+  if (v < 0) return `packet ${fmt(i + 1)} · letters ${where(i)} · holds a letter that is not A, C, G or T`;
+  const w = L.word(v, S.k), c = ph.counts[v], aa = S.k === 3 ? G.translate(w) : '';
+  return `packet ${fmt(i + 1)} of ${fmt(ph.vals.length)} · letters ${where(i)}<br><b>${w}</b>` + (S.k > 1 ? ` · said “${L.say(v, S.k)}”` : '') + (aa ? ` · ${aa === '*' ? 'stop' : 'amino acid ' + aa}` : '') + ` · occurs ${fmt(c)} time${c === 1 ? '' : 's'} in this phase`;
+}
+function describeWord(v) {
+  const ph = cur(), c = ph.counts[v], e = expected(v, ph.vals.length);
+  return `<b>${L.word(v, S.k)}</b>` + (S.k > 1 ? ` · said “${L.say(v, S.k)}”` : '') + ` · occurs ${fmt(c)} time${c === 1 ? '' : 's'} in this phase<br>${e >= 10 ? fmt(e) : e.toFixed(1)} expected if the letters were shuffled`;
+}
+
+function hit(e) {
+  const r = $('pic').getBoundingClientRect(), gx = Math.floor((e.clientX - r.left) / r.width * V.cols), gy = Math.floor((e.clientY - r.top) / r.height * V.rows);
+  if (gx < 0 || gy < 0 || gx >= V.cols || gy >= V.rows) return null;
+  if (S.layout === 'cgr') return { v: L.cgrValue(gx, V.rows - 1 - gy, S.k) };
+  const i = V.lay.at(gx, gy); return i >= 0 ? { i } : null;
+}
+$('pic').addEventListener('pointermove', e => { const h = hit(e); $('readout').innerHTML = !h ? describe(S.cursor) : h.i !== undefined ? describe(h.i) : describeWord(h.v); });
+$('pic').addEventListener('pointerleave', () => { $('readout').innerHTML = describe(S.cursor); });
+$('pic').addEventListener('click', e => {
+  const h = hit(e); if (!h) return;
+  let i = h.i; if (i === undefined) { i = cur().vals.indexOf(h.v); if (i < 0) return; }
+  setCursor(i);
+});
+
+function setCursor(i, follow) {
+  S.cursor = i; drawRing(follow); $('readout').innerHTML = describe(i);
+  const base = Math.floor(i / PAGE) * PAGE;
+  if (base !== wordsBase) drawWords(); else { $('words').querySelector('.now')?.classList.remove('now'); $('words').children[i - base]?.classList.add('now'); }
+}
+
+let wordsBase = -1;
+function drawWords() {
+  const ph = cur(), box = $('words'), base = wordsBase = Math.floor(S.cursor / PAGE) * PAGE, often = Math.max(3, Math.ceil(ph.max / 2));
+  box.textContent = '';
+  for (let i = base; i < Math.min(ph.vals.length, base + PAGE); i++) {
+    const v = ph.vals[i], s = document.createElement('span'), c = v < 0 ? 0 : ph.counts[v];
+    s.textContent = L.say(v, S.k) + (S.k === 1 ? ((i + 1) % 10 ? '' : ' ') : ' ');
+    if (S.k === 1) s.className = 're'; else if (c >= often) s.className = 'of'; else if (c > 1) s.className = 're';
+    if (i === S.cursor) s.classList.add('now');
+    s.dataset.i = i; box.append(s);
+  }
+}
+$('words').addEventListener('click', e => { const i = e.target.dataset?.i; if (i !== undefined) setCursor(+i); });
+
+function drawKey() {
+  const key = $('key'), ph = cur();
+  if (S.layout === 'cgr') { key.innerHTML = `<span>each cell is one word, lit by how often it occurs: once<span class="ramp" style="background:${gradient(ramp)}"></span>${fmt(ph.max)} times; black, never</span><span>words that start with the same letters share a corner: A bottom left, C top left, G top right, T bottom right</span>`; return; }
+  const gap = `<span><i style="background:${rgb(GAP)}"></i>a letter that is not A, C, G or T</span>`;
+  if (S.glyph === 'gc') key.innerHTML = `<span>G+C in the packet: none<span class="ramp" style="background:${gradient(ramp)}"></span>all</span>${gap}`;
+  else if (S.glyph === 'recur') key.innerHTML = `<span>the word occurs: once<span class="ramp" style="background:${gradient(ramp)}"></span>${fmt(ph.max)} times</span>${gap}`;
+  else if (S.glyph === 'codon') key.innerHTML = `<span>amino acid: water-loving<span class="ramp" style="background:${gradient(t => mix(INK, diverge(t), .78))}"></span>oily</span><span><i style="background:${rgb(CREAM)}"></i>stop codon</span>${gap}`;
+  else {
+    key.innerHTML = `<span class="sq"><span>C</span><canvas width="44" height="44" id="sq"></canvas><span>G</span><span>A</span><span>T</span></span><span>the corner a word's letters pull it toward sets its colour, so words that start alike look alike. The hue itself means nothing.</span>${gap}`;
+    const c = $('sq').getContext('2d'), img = c.createImageData(44, 44);
+    for (let y = 0; y < 44; y++) for (let x = 0; x < 44; x++) { const col = shade(diverge(x / 43), 1 - y / 43), o = (y * 44 + x) * 4; img.data[o] = col[0]; img.data[o + 1] = col[1]; img.data[o + 2] = col[2]; img.data[o + 3] = 255; }
+    c.putImageData(img, 0, 0);
+  }
+}
+
+function syncControls() {
+  [...$('kseg').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i + 1 === S.k)));
+  $('glyph').value = S.glyph; $('layout').value = S.layout; $('width').value = S.width; $('rc').checked = S.rc;
+  const rowy = S.layout === 'rows' || S.layout === 'snake';
+  $('width').disabled = !rowy; $('glyph').disabled = S.layout === 'cgr';
+  const q = `acc=${encodeURIComponent(S.acc)}&start=${S.start}&len=${S.raw.length}`;
+  $('towindow').href = `../window/#${q}`;
+  history.replaceState(null, '', `#${q}&k=${S.k}&ph=${S.phase}&lay=${S.layout}&w=${S.width}&as=${S.glyph}${S.rc ? '&rc=1' : ''}`);
+}
+function showStatus() {
+  const ph = cur();
+  $('status').classList.remove('err');
+  $('status').innerHTML = `<b>${esc(S.title)}</b> · ${esc(S.acc)}:${fmt(S.start)}–${fmt(S.start + S.raw.length - 1)} · ${fmt(S.raw.length)} letters. At ${S.k} letter${S.k === 1 ? '' : 's'} a packet (${2 * S.k} bits) that is ${fmt(ph.vals.length)} packets drawn from ${fmt(4 ** S.k)} possible words.`;
+}
+function refresh(rederive = true) {
+  if (!S.raw) return;
+  stop();
+  if (S.glyph === 'codon' && S.k !== 3) S.glyph = 'identity';
+  if (rederive) derive();
+  syncControls(); showStatus(); drawPhases(); drawMain(); drawKey(); wordsBase = -1; drawWords();
+  $('readout').innerHTML = describe(S.cursor);
+}
+
+// ---------- controls ----------
+for (let k = 1; k <= KMAX; k++) { const b = document.createElement('button'); b.type = 'button'; b.textContent = k; b.onclick = () => { S.k = k; S.phase = 0; S.cursor = 0; refresh(); }; $('kseg').append(b); }
+$('glyph').onchange = e => { S.glyph = e.target.value; if (S.glyph === 'codon' && S.k !== 3) { S.k = 3; S.phase = 0; S.cursor = 0; } refresh(); };
+$('layout').onchange = e => { S.layout = e.target.value; refresh(false); };
+$('width').onchange = e => { S.width = Math.max(8, Math.min(1024, Math.floor(+e.target.value) || 64)); refresh(false); };
+$('rc').onchange = e => { S.rc = e.target.checked; S.cursor = 0; refresh(); };
+$('fit').onclick = () => {
+  const r = G.lagIdentity(D.seq, Math.min(400, D.seq.length >> 1));
+  let best = 0; r.excess.forEach((x, i) => { if (x > r.excess[best]) best = i; });
+  const pick = r.excess.findIndex(x => x >= .8 * r.excess[best]), lag = r.lags[pick], pts = r.excess[pick] * 100;
+  if (lag % S.k) { S.k = 1; S.phase = 0; S.cursor = 0; }
+  const unit = lag / S.k; let w = unit; while (w < 48) w += unit;
+  S.layout = 'rows'; S.width = w; refresh();
+  $('readout').innerHTML = (pts >= 2 ? `The strongest repeat is <b>${lag} letters apart</b> (letters match ${pts.toFixed(1)} points more often than chance).` : `Nothing repeats strongly here: the best spacing is ${lag} letters, only ${pts.toFixed(1)} points over chance.`) + ` Rows set to ${w} packet${w === 1 ? '' : 's'}${w === unit ? '' : `, ${w / unit} units`}.`;
+};
+let resizeT; addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => S.raw && drawMain(), 150); });
+
+// ---------- sound ----------
+let ac = null, timer = 0, nextT = 0, playI = 0, pending = [];
+const LOUD = { sine: .2, triangle: .2, square: .07, sawtooth: .08 };
+function tick() {
+  const ph = cur(), dt = 1 / +$('tempo').value;
+  while (nextT < ac.currentTime + .18) {
+    if (playI >= ph.vals.length) { setTimeout(stop, Math.max(0, (nextT - ac.currentTime) * 1000)); clearInterval(timer); timer = 0; return; }
+    const nt = L.note(ph.vals[playI], S.k), at = nextT, i = playI;
+    if (nt) {
+      const o = ac.createOscillator(), g = ac.createGain(), len = Math.min(.5, dt * 1.6);
+      o.type = nt.wave; o.frequency.value = nt.hz;
+      g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(LOUD[nt.wave], at + .006); g.gain.exponentialRampToValueAtTime(.0008, at + len);
+      o.connect(g).connect(ac.destination); o.start(at); o.stop(at + len + .02);
+    }
+    pending.push(setTimeout(() => { setCursor(i, true); $('playout').textContent = `packet ${fmt(i + 1)}` + (nt ? ` · ${Math.round(nt.hz)} Hz, ${nt.wave}` : ' · rest'); }, Math.max(0, (at - ac.currentTime) * 1000)));
+    playI++; nextT += dt;
+  }
+}
+function play() {
+  ac ??= new (window.AudioContext || window.webkitAudioContext)(); ac.resume();
+  playI = S.cursor >= cur().vals.length - 1 ? 0 : S.cursor; nextT = ac.currentTime + .06;
+  $('playbtn').textContent = 'Stop'; timer = setInterval(tick, 40); tick();
+}
+function stop() {
+  if (timer) clearInterval(timer); timer = 0; pending.forEach(clearTimeout); pending = [];
+  if ($('playbtn').textContent === 'Stop' && ac) { ac.close(); ac = null; }
+  $('playbtn').textContent = 'Play';
+}
+$('playbtn').onclick = () => ($('playbtn').textContent === 'Stop' ? stop() : play());
+$('tempo').oninput = e => { $('tempoval').textContent = e.target.value; };
+
+// ---------- loading ----------
+async function load(acc, start, len, set) {
+  acc = acc.trim(); start = Math.max(1, Math.floor(start) || 1); len = Math.max(200, Math.min(G.WINDOW_MAX, Math.floor(len) || 2000));
+  stop(); $('status').classList.remove('err'); $('status').innerHTML = `Fetching ${fmt(len)} letters of <b>${esc(acc)}</b> from NCBI…`;
+  try {
+    let fa = null, err = null;
+    for (const wait of [0, 1500]) { // NCBI allows three requests a second without a key; one retry if it pushes back
+      await sleep(wait);
+      try {
+        const r = await fetch(`${E}efetch.fcgi?db=nuccore&id=${encodeURIComponent(acc)}&seq_start=${start}&seq_stop=${start + len - 1}&retmode=text&rettype=fasta`);
+        if (!r.ok) throw new Error(`NCBI answered ${r.status}`);
+        fa = G.parseFasta(await r.text()); break;
+      } catch (e) { err = e; }
+    }
+    if (!fa) throw err;
+    if (!fa.seq.length) throw new Error('the record came back empty');
+    Object.assign(S, { acc, start, raw: fa.seq, title: fa.header.replace(/^\S+\s*/, '') || acc, cursor: 0 }, set || {});
+    if (set) S.phase = 0;
+    $('acc').value = acc; $('start').value = start; $('len').value = fa.seq.length;
+    refresh();
+  } catch (e) {
+    $('status').classList.add('err');
+    $('status').textContent = `Could not load ${acc}: ${e.message}. Check the accession, or try again in a moment.`;
+  }
+}
+$('form').onsubmit = e => { e.preventDefault(); load($('acc').value, +$('start').value, +$('len').value); };
+PRESETS.forEach(p => { const b = document.createElement('button'); b.type = 'button'; b.textContent = p.label; b.onclick = () => load(p.acc, p.start, p.len, p.set); $('presets').append(b); });
+
+// ---------- a card of this view, for the pattern cards' reviews ----------
+// The picture's settings and its letters (up to 20,000; a chaos game keeps its word counts
+// instead) are kept in this browser; the cards page draws them with the same painter and schedules the card.
+const MINE = 'gaze.cards.mine.v0';
+$('mkcard').onclick = () => { if (!D) return; $('cardform').hidden = false; $('cardmsg').textContent = ''; $('cardtitle').focus(); };
+$('cardcancel').onclick = () => { $('cardform').hidden = true; };
+$('cardform').onsubmit = e => {
+  e.preventDefault(); if (!D) return;
+  let list = []; try { list = JSON.parse(localStorage.getItem(MINE)) || []; } catch { /* start a new list */ }
+  if (!Array.isArray(list)) list = [];
+  const card = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), made: new Date().toISOString().slice(0, 10), title: $('cardtitle').value.trim(), note: $('cardnote').value.trim(),
+    acc: S.acc, org: S.title.replace(/,.*$/, ''), start: S.start, len: S.raw.length, rc: S.rc ? 1 : 0, view: { k: S.k, phase: S.phase, layout: S.layout, width: S.width, glyph: S.glyph } };
+  if (S.layout === 'cgr' && S.k <= 6) card.counts = [...cur().counts]; // a chaos game is its word counts, whatever the length
+  else if (S.raw.length <= 20000) card.seq = D.seq;
+  const put = () => { try { localStorage.setItem(MINE, JSON.stringify([...list, card])); return true; } catch { return false; } };
+  let ok = put(); if (!ok && (card.seq || card.counts)) { delete card.seq; delete card.counts; ok = put(); }
+  $('cardmsg').innerHTML = ok ? `Saved${card.seq || card.counts ? '' : ' without its picture (over 20,000 letters, or the browser is out of room)'}. You have ${list.length + 1} card${list.length ? 's' : ''} of your own. <a href="../cards/#mine">See them in the pattern cards</a>` : 'This browser would not store the card.';
+  if (ok) { $('cardform').hidden = true; $('cardtitle').value = ''; $('cardnote').value = ''; }
+};
+
+// Hand the letters from the ringed packet on to the playing game. The link is filled in at
+// the click, because the ring moves without a redraw.
+$('toplay').addEventListener('click', () => {
+  if (!D) return;
+  const off = S.phase + S.cursor * S.k, pos = S.rc ? S.start + S.raw.length - 1 - off : S.start + off;
+  $('toplay').href = `../play/#seq=${D.seq.slice(off, off + 300)}&name=${encodeURIComponent(`${S.acc}:${fmt(pos)}${S.rc ? ', opposite strand' : ''}`)}`;
+});
+
+const h = new URLSearchParams(location.hash.slice(1));
+if (h.get('acc')) {
+  const set = {}, k = +h.get('k'), w = +h.get('w');
+  if (k >= 1 && k <= KMAX) set.k = Math.floor(k);
+  if (['rows', 'snake', 'hilbert', 'morton', 'cgr'].includes(h.get('lay'))) set.layout = h.get('lay');
+  if (['identity', 'gc', 'recur', 'codon'].includes(h.get('as'))) set.glyph = h.get('as');
+  if (w >= 8 && w <= 1024) set.width = Math.floor(w);
+  set.rc = h.get('rc') === '1';
+  const ph = Math.floor(+h.get('ph')) || 0;
+  load(h.get('acc'), +h.get('start') || 1, +h.get('len') || 2000, set).then(() => { if (ph > 0 && ph < S.k) { S.phase = ph; refresh(false); } });
+} else load(PRESETS[0].acc, PRESETS[0].start, PRESETS[0].len, PRESETS[0].set);
+
+window.loom = { S, get D() { return D; }, get V() { return V; }, refresh, setCursor, play, stop };
+</script>
+</body>
+</html>
