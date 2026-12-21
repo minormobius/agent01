@@ -45,6 +45,11 @@
             "command": "node packages/homunculus/ship-session.mjs",
             "timeout": 90,
             "async": true
+          },
+          {
+            "type": "command",
+            "command": "node packages/homunculus/ship-check.mjs",
+            "timeout": 10
           }
         ]
       }

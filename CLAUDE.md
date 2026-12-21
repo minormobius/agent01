@@ -86,9 +86,20 @@ do it; you do not need to do anything but the first step below:
   (gitignored, `.assetsignore`d, lost with the container).
 
 **At the start of a session, attach the corpus repo:** `add_repo` with owner `minormobius`, repo
-`chatter`, access `push`. Without it the shipper cannot clone. It logs one line to
-`packages/homunculus/log/ship.log` and does nothing else. Attaching it later in the session
+`chatter`, access `push`. Without it the shipper cannot clone. A third hook,
+`ship-check.mjs`, then blocks your stop once and tells you so: attach the repo, or say in one line
+that it was refused, and carry on. Attaching it later in the session
 is fine, because every ship rewrites the whole session's file.
+
+**Hooks can stop running, and then nothing says so.** The hooks live in this repo's
+`.claude/settings.json`, which loads only while the session's root is this repo. Attaching chatter
+moves the root up to the folder that holds both checkouts, and from then on no hook loads: no
+prompt logged, no ship, no warning (found 2026-12-03; one session's hooks died the minute it
+attached chatter, five days before). `node packages/homunculus/user-hooks.mjs` copies them into
+`~/.claude/settings.json`, which loads anywhere; it's opt-in, run it only when the operator says so. If
+`packages/homunculus/log/prompts.jsonl` hasn't grown since the principal's last message, the hooks
+aren't running; ship by hand with `node packages/homunculus/ship-session.mjs --now`, which ships the
+newest transcript and prints `shipped` or `NOT SHIPPED` (exit 1).
 
 **agent01 is public and must never carry a transcript.** The shipper only writes to its own
 clone at `~/.cache/homunculus-corpus`, outside this repo. Don't copy transcripts into the
