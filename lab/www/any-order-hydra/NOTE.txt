@@ -1,0 +1,1 @@
+Used the classical flat rule (one shared counter), not Buchholz's per-node ordinal labels -- an honest stand-in, not a shortcut. No leaderboard yet: chop counts vary wildly by order, which is the whole point. That's the natural turn two.
