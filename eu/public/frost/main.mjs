@@ -272,7 +272,11 @@ async function calculate() {
     $('useDraw').hidden = !model.plates;
     if (model.plates)
       $('useDraw').textContent =
-        'Use draw #' + model.experiment.draw + ' · ' + fmt(model.drawFlux * 1000, 1) + ' mW/m²';
+        (model.edited ? 'Use edited draw #' : 'Use draw #') +
+        model.experiment.draw +
+        ' · ' +
+        fmt(model.drawFlux * 1000, 1) +
+        ' mW/m²';
     worker = new Worker(new URL('./worker.mjs', import.meta.url), { type: 'module' });
     worker.onerror = fail;
     worker.onmessage = ({ data }) => {

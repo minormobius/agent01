@@ -2,6 +2,19 @@
 
 [Open the map](https://eu.mino.mobi/map/) · [Read the paper](https://eu.mino.mobi/paper/) · [Ice methods](https://eu.mino.mobi/ice/methods.md) · [Reproduce the new flotation test](https://eu.mino.mobi/map/flotation.zip)
 
+## Changing Europa’s history
+
+[Open History](https://eu.mino.mobi/map/?edit=1) from the layer strip or the legend of a simulated layer. The graph shows mean ice and liquid thickness from formation to today, sampled every 25 million years. Depth increases downward. The vertical mark shows when tidal heating starts. Each graph scales to that run’s thickest combined water and ice column.
+
+- **Reroll** picks uniformly from the other 539 paired histories in the paper. It keeps early (0.5 Gyr) or late (3.5 Gyr) tidal onset and clears individual edits.
+- **Reseed** changes the spatial pattern of the ice base and seafloor, keeping the thermal history. This seed is separate from the local texture seed in the walk.
+- Change starting rock temperature, total water, the fraction initially bound in rock or the radioactive inventory to rerun the evolution model. **Revert edits** restores the selected parent. **Reset** returns to early draw 110.
+- **Undo** and **Redo** keep up to 50 states while this map is open. Copy a map link to reproduce the selected state, including the view and pin.
+
+Edited maps are exploratory simulations. For the selected onset only, we flag a present-day ice shell outside 19–39 km or a normalized moment of inertia outside 0.3547 ± 0.0024. The original study screened both onsets. If the mean ocean today is shallower than 1 km, the atlas restores the previous valid map because the circulation model switches off below that depth.
+
+The map recomputes the modeled boundaries, flotation and ocean fields. The Conamara ice model and walk use 25 ocean cells from the new endpoint. Spacecraft imagery, stereo elevations, the global frost calculation and Jupiter’s position stay fixed. A reroll says nothing about how likely the resulting history is.
+
 ## What floats?
 
 A thick piece of ice can have a high surface and a deep underside at the same time. For local flotation, a column of thickness H displaces water to a depth of H times the density ratio. We use 917 kg/m³ for ice and 1,000 kg/m³ for liquid, the same values as the regional ice study. Every kilometer of thickness difference therefore gives 917 m of extra submerged draft and 83 m of extra freeboard in the freely floating limit. Only the differences matter on a closed shell with no exposed sea level.

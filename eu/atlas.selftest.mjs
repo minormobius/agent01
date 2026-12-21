@@ -1,5 +1,6 @@
 import './flexure.test.mjs';
 import './map.test.mjs';
+import './history.test.mjs';
 import './layers.test.mjs';
 import './frost.test.mjs';
 import './ocean.test.mjs';

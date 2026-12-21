@@ -1,3 +1,5 @@
+import { historyEditor } from './history.mjs';
+import { worldParams } from '../ice/history.mjs';
 import { groups, layers, shortcuts, layerTitle, format } from './catalog.mjs';
 import { defaultElastic, elasticOptions, halfWave } from './flexure.mjs';
 import { plateGuide } from './guide.mjs';
@@ -39,6 +41,7 @@ export function atlas({
   redraw,
   restorePin,
   panelTop,
+  toast,
   mobile,
 }) {
   const drawing = overlay(map, L);
@@ -47,7 +50,7 @@ export function atlas({
   let frostError = false,
     modelError = false,
     models = {},
-    worlds,
+    editor,
     world,
     grid,
     key = 'surface',
@@ -67,7 +70,7 @@ export function atlas({
   const fixed = (k) => layers[k]?.climate || layers[k]?.sky;
   const source = (k) => (fixed(k) ? fields : models);
   function options() {
-    return { draw, onset };
+    return world ? worldParams(world) : { draw, onset };
   }
   function modelLink(p) {
     if (key === 'surface' || Math.abs(p.lat) > 90) return;
@@ -166,7 +169,9 @@ export function atlas({
       ? 'Mean orbit'
       : info.climate
         ? 'Equinox · fixed'
-        : '#' + draw + (onset === 0.5 ? ' · Early' : ' · Late');
+        : world?.edits
+          ? 'Custom history'
+          : 'Paper draw';
     $('sourceTag').textContent = info.sky
       ? 'Geometry'
       : info.group === 'Galileo inputs'
@@ -186,7 +191,11 @@ export function atlas({
     );
     const ready = available(key);
     $('loadingLayer').hidden = ready;
-    $('reading').hidden = $('scaleBar').hidden = $('key').querySelector('.ticks').hidden = !ready;
+    $('reading').hidden = !ready;
+    // Reserve the scale while a new draw loads so controls stay under the pointer.
+    $('scaleBar').style.visibility = $('key').querySelector('.ticks').style.visibility = ready
+      ? ''
+      : 'hidden';
     if (!ready) {
       $('loadingLayer').textContent = info.history
         ? 'Integrating transport history…'
@@ -195,6 +204,7 @@ export function atlas({
           : 'Computing regional fields…';
       drawing.set(null);
       grid = null;
+      if (!$('distance').hidden) redraw();
       if (fixed(key) ? frostError : modelError) failed('Field unavailable. Reload the map to retry.');
       restorePin();
       updateLink();
@@ -220,14 +230,10 @@ export function atlas({
     $('loadingLayer').hidden = false;
     $('loadingLayer').textContent = text;
   }
-  function chooseWorld() {
-    if (!worlds) return;
-    world =
-      worlds.find((w) => w.id === draw && w.onset === onset) ??
-      worlds.find((w) => w.id === 110 && w.onset === onset);
+  function chooseWorld(next) {
+    world = next;
     draw = world.id;
-    $('draw').value = draw;
-    $('onset').value = onset;
+    onset = world.onset;
     worker?.terminate();
     models = {};
     historyRequested = false;
@@ -246,6 +252,19 @@ export function atlas({
     worker.onmessage = ({ target, data }) => {
       if (target !== worker || (data.epoch != null && data.epoch !== epoch) || (data.flex && data.te !== te))
         return;
+      if (data.dryEndpoint) {
+        toast(editor.reject(), 5000);
+        return;
+      }
+      if (data.summary) return editor.accept(data.summary);
+      if (data.forcing) {
+        world = data.forcing;
+        if (layers[key]?.regional) {
+          prepare();
+          update();
+        }
+        return;
+      }
       Object.assign(models, data);
       previews();
       if (Object.hasOwn(data, key === 'bottom' ? 'current' : key) || (layers[key]?.regional && data.ice))
@@ -259,7 +278,7 @@ export function atlas({
   }
   function prepare() {
     if (!world) return;
-    if (layers[key].regional && !models.points) Object.assign(models, regional(world));
+    if (layers[key].regional && world.cells && !models.points) Object.assign(models, regional(world));
     if (layers[key].history && !historyRequested) {
       worker.postMessage({ epoch, history: true });
       historyRequested = true;
@@ -268,7 +287,10 @@ export function atlas({
   const buttons = [];
   function activate(next, fit = true, sharedLevel = false) {
     if (!Object.hasOwn(layers, next)) next = 'surface';
-    if (fit && next !== key) details(false);
+    if (fit && next !== key) {
+      details(false);
+      toggleHistory(false);
+    }
     closeMenus();
     $('library').close();
     panelTop();
@@ -349,14 +371,23 @@ export function atlas({
   };
   $('closeLayer').onclick = () => activate('surface');
   $('explain').onclick = () => details($('facts').hidden);
-  $('draw').onchange = () => {
-    draw = +$('draw').value;
-    chooseWorld();
+  function toggleHistory(open) {
+    $('historyToggle').setAttribute('aria-expanded', open);
+    $('historyPanel').hidden = !open;
+    if (open) {
+      const scroller = mobile.matches ? $('controls') : $('key');
+      const start = $('worldChoice').getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+      scroller.scrollTop += start - 8;
+    } else {
+      $('key').scrollTop = 0;
+      panelTop();
+    }
+  }
+  $('historyHome').onclick = () => {
+    activate('ice');
+    toggleHistory(true);
   };
-  $('onset').onchange = () => {
-    onset = +$('onset').value;
-    chooseWorld();
-  };
+  $('historyToggle').onclick = () => toggleHistory($('historyPanel').hidden);
   for (const value of elasticOptions)
     $('elastic').append(new Option(value ? value + ' km' : '0 · Free', value));
   function setElastic(value) {
@@ -419,7 +450,7 @@ export function atlas({
     if (grid) updateLink();
   });
   function startup() {
-    const initial = params.get('layer') || 'surface';
+    const initial = params.get('layer') || (params.get('edit') === '1' ? 'ice' : 'surface');
     activate(initial, !params.has('view'), ['ice', 'bed'].includes(params.get('level')));
     if (layers[key]?.plate && params.get('guide') === '1') guide();
     fetch('/ice/forcing.json')
@@ -428,9 +459,9 @@ export function atlas({
         return r.json();
       })
       .then((all) => {
-        worlds = all;
-        for (const w of all) if (w.onset === 0.5) $('draw').append(new Option('Draw ' + w.id, w.id));
-        chooseWorld();
+        editor = historyEditor(all, params, chooseWorld);
+        if (params.get('edit') === '1' && key !== 'surface' && !fixed(key)) toggleHistory(true);
+        if (key === 'surface' || fixed(key)) restorePin();
       })
       .catch(() => {
         modelError = true;
@@ -499,7 +530,8 @@ export function atlas({
               '</b></div>';
         }
         html +=
-          '<small>Draw ' +
+          '<small>' +
+          (world.edits ? 'Edited draw ' : 'Draw ') +
           draw +
           ' · ' +
           (epoch / 1000).toFixed(3) +
@@ -527,7 +559,12 @@ export function atlas({
           if (k !== key) html += '<div>' + label + '<b>' + format(k, models[k][j]) + '</b></div>';
         }
         if (info.plate) html += '<div>Elastic thickness<b>' + te + ' km</b></div>';
-        html += '<small>Simulated · Draw ' + draw + (onset === 0.5 ? ' early' : ' late') + '</small>';
+        html +=
+          '<small>Simulated · ' +
+          (world.edits ? 'Edited draw ' : 'Draw ') +
+          draw +
+          (onset === 0.5 ? ' early' : ' late') +
+          '</small>';
       }
       html += '</div>';
       const dest = modelLink(p);
@@ -557,7 +594,10 @@ export function atlas({
       return layers[key]?.regional;
     },
     write: (q) => {
+      if (world?.edits || draw !== 110 || onset !== 0.5 || (key !== 'surface' && !fixed(key)))
+        for (const [name, value] of Object.entries(options())) q.set(name, value);
       if (key === 'surface') return;
+      if (!fixed(key) && !$('historyPanel').hidden) q.set('edit', 1);
       q.set('layer', key);
       if (layers[key].flow) {
         q.set('level', level);
@@ -565,10 +605,6 @@ export function atlas({
         q.set('t', epoch);
       }
       if (layers[key].plate || te !== defaultElastic) q.set('te', te);
-      if (!fixed(key) || draw !== 110 || onset !== 0.5) {
-        q.set('draw', draw);
-        q.set('onset', onset);
-      }
       if ($('blend').value !== '86') q.set('opacity', $('blend').value);
     },
   };

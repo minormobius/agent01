@@ -1,4 +1,5 @@
 import { fractions, coords, count, targets, directions } from './mechanics.mjs';
+import { selectHistory } from './history.mjs';
 import { select, scenario, parameters, viscosities } from './scene.mjs';
 import { map } from './map.mjs';
 const $ = (id) => document.getElementById(id);
@@ -154,12 +155,14 @@ function paint() {
   const at = matches.findIndex(
     (v) => v.id === q.draw && v.onset === q.onset && v.e === q.eta && v.p === current.p,
   );
-  $('match').value = current.law === 'combined' && current.mode === 'full' ? at : -1;
+  $('customHistory').hidden = !current.world.edits;
+  $('match').value = !current.world.edits && current.law === 'combined' && current.mode === 'full' ? at : -1;
   $('walk').href = '/surface/?style=shear&' + url;
   $('frost').href = '/frost/?style=shear&' + url;
   $('paper').href = '/paper/#draw-' + q.draw;
   $('ocean').href =
-    '/ocean/?' + new URLSearchParams({ ...current.world.input, onset: q.onset, x: 400, y: 121, level: 'ice' });
+    '/ocean/?' +
+    new URLSearchParams({ ...current.world.input, onset: q.onset, x: 400, y: 121, level: 'ice' });
   const { metrics: m, grid } = result,
     g = grid[4];
   $('lid').textContent = fmt(g.h / 1000) + ' km';
@@ -201,7 +204,8 @@ function paint() {
     d.center +
     ' inner movers contribute.';
   $('warning').textContent = m.extreme
-    ? m.extreme + ' blocks exceed 10 km or 90°. The model is unreliable here. Only the illustration is capped.'
+    ? m.extreme +
+      ' blocks exceed 10 km or 90°. The model is unreliable here. Only the illustration is capped.'
     : '';
   $('progress').value = 100;
   $('play').textContent = 'Replay';
@@ -210,6 +214,7 @@ function paint() {
   chart();
 }
 function load(v) {
+  $('status').hidden = true;
   current = select(
     worlds,
     new URLSearchParams({ draw: v.id, onset: v.onset, pressure: fractions[v.p], eta: v.e }),
@@ -252,7 +257,16 @@ async function init() {
   };
   for (const id of controls)
     $(id).onchange = () => {
-      current = select(worlds, new URLSearchParams(controls.map((k) => [k, $(k).value])));
+      const q = new URLSearchParams(controls.map((k) => [k, $(k).value]));
+      if (id !== 'draw') for (const [key, v] of Object.entries(current.world.edits || {})) q.set(key, v);
+      try {
+        current = selectHistory(worlds, q, current.world);
+        $('status').hidden = true;
+      } catch (error) {
+        if (!(error instanceof RangeError)) throw error;
+        $('status').hidden = false;
+        $('status').textContent = error.message;
+      }
       paint();
     };
   $('progress').oninput = () => {
@@ -331,7 +345,14 @@ async function init() {
   $('status').hidden = true;
   document.querySelector('.lab').hidden = false;
   const url = new URLSearchParams(location.search);
-  current = select(worlds, url);
+  try {
+    current = selectHistory(worlds, url);
+  } catch (error) {
+    if (!(error instanceof RangeError)) throw error;
+    current = select(worlds, url);
+    $('status').hidden = false;
+    $('status').textContent = error.message + ' Showing the parent draw.';
+  }
   const block = Number(url.get('block'));
   if (Number.isInteger(block) && block >= 1 && block <= count) selected = block - 1;
   paint();

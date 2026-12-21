@@ -20,7 +20,7 @@ export function select(worlds, params) {
   };
 }
 export function parameters({ world, p, e, law, mode }) {
-  return { draw: world.id, onset: world.onset, pressure: fractions[p], eta: e, law, mode };
+  return { draw: world.id, onset: world.onset, ...world.edits, pressure: fractions[p], eta: e, law, mode };
 }
 export function scenario(selection) {
   const { world, p, e, law, mode } = selection;

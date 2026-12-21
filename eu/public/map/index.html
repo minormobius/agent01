@@ -102,6 +102,44 @@
           <div class="row"><strong id="fieldName"></strong><output id="reading"></output></div>
           <div id="scaleBar"></div>
           <div class="row ticks"><span></span><span></span><span></span></div>
+          <div id="worldChoice" hidden>
+            <div class="row" id="historyBar">
+              <button id="historyToggle" disabled aria-expanded="false" aria-controls="historyPanel">History <span>⌄</span></button>
+              <span id="worldName"></span>
+              <button id="reroll" title="Pick another of 540 paired histories" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c5 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-2 4-4m4-5c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg>Reroll
+              </button>
+            </div>
+            <p id="historyNotice" role="status" hidden></p>
+            <div id="historyPanel" hidden>
+              <div id="waterHistory">
+                <div class="row" id="depths"><span id="todayIce"></span><span id="todayWater"></span></div>
+                <svg viewBox="0 0 300 64" preserveAspectRatio="none" role="img" aria-label="Mean ice and ocean thickness since formation">
+                  <path id="waterArea" fill="#1973a6"/>
+                  <path id="iceArea" fill="#9adddc"/>
+                  <path id="onsetMarker" stroke="#fc975a" stroke-dasharray="3,3"/>
+                </svg>
+                <div class="row"><span>Formation</span><span id="tideTime"></span><span>Today</span></div>
+              </div>
+              <div class="row" id="historyActions">
+                <button id="historyBack" disabled>Undo</button>
+                <button id="historyForward" disabled>Redo</button>
+                <button id="resetHistory">Reset to #110</button>
+              </div>
+              <label>Parent draw<select id="draw" aria-label="Parent draw"></select></label>
+              <label>Tidal onset<select id="onset">
+                <option value="0.5">Early · 0.5 Gyr</option>
+                <option value="3.5">Late · 3.5 Gyr</option>
+              </select></label>
+              <div id="historyInputs"></div>
+              <div class="row" id="reliefChoice">
+                <label for="reliefSeed">Relief seed</label>
+                <input id="reliefSeed" type="number" inputmode="numeric" min="0" max="999999" step="1">
+                <button id="rerollRelief" title="Change relief only">Reseed</button>
+              </div>
+              <div class="row" id="historyLinks"><button id="revertHistory">Revert edits</button><a id="openHistory" href="/evolution/">Full history →</a></div>
+            </div>
+          </div>
           <div id="flowTools" hidden>
             <div class="row">
               <label for="flowLevel">Ocean flow</label>
@@ -150,15 +188,6 @@
               <button data-layer="flex" id="tryPlate">Explore flexural isostasy →</button>
               <a href="flotation.zip" download>Download this follow-up test ↓</a>
             </details>
-            <div id="worldChoice">
-              <label>Draw<select id="draw" aria-label="Parent draw"></select></label>
-              <label
-                >Tidal onset<select id="onset">
-                  <option value="0.5">Early · 0.5 Gyr</option>
-                  <option value="3.5">Late · 3.5 Gyr</option>
-                </select></label
-              >
-            </div>
             <label
               >Opacity<input id="blend" type="range" value="86" min="0" max="100" aria-label="Layer opacity"
             /></label>
@@ -177,6 +206,9 @@
               <rect x="14" y="14" width="7" height="7" rx="1.4" />
             </svg>
             All layers
+          </button>
+          <button id="historyHome" disabled title="Edit or reroll Europa’s history">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14h18M6 14l4-5 4 3 6-8"/></svg>History
           </button>
           <div id="favorites"></div>
         </nav>

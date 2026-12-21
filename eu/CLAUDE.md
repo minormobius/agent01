@@ -269,6 +269,11 @@ east/up/south frame. Run node map.test.mjs and node atlas.selftest.mjs.
 For touch regressions, serve public/ and run
 `node map.mobile.test.cjs http://127.0.0.1:8126` with Playwright.
 Set CHROMIUM or WEBKIT to the browser executable to test that engine.
+The history editor at /map/?edit=1 accepts start, water, bound, radio and
+reliefSeed as overrides. The walk uses seed separately for local texture.
+Edited Conamara stencils must match papers/ice/forcing.mjs. Check the
+mapping with node history.test.mjs and the UI with
+`node map.history.test.cjs http://127.0.0.1:8126`.
 
 The flotation sensitivity check is a separate follow-up to frozen 0.4.
 From eu run node papers/flotation/study.mjs --check to test the archived

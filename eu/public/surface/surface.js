@@ -1,6 +1,7 @@
 import { settings, encode } from '../frost/patch.mjs';
 import { sky, steps } from '../frost/thermal.mjs';
-import { inside, select, scenario, parameters } from '../ice/scene.mjs';
+import { editable, selectHistory, worldParams } from '../ice/history.mjs';
+import { inside, scenario, parameters } from '../ice/scene.mjs';
 import { createRenderer, direction } from './render.mjs';
 import { rad, R, frame, sample, contains, terrain, clamp, mod, delta, cell } from './world.mjs';
 const $ = (id) => document.getElementById(id);
@@ -13,8 +14,13 @@ const la = num('lat', 8.981645, -90, 90),
 const inPatch = inside(la, lo);
 if (!inPatch) $('style').querySelector('[value=shear]').remove();
 const style =
-  [...$('style').options].find((o) => o.value === params.get('style'))?.value || (inPatch ? 'shear' : 'broken');
+  [...$('style').options].find((o) => o.value === params.get('style'))?.value ||
+  (inPatch ? 'shear' : 'broken');
 let experiment, icePlates;
+// Retain the selected map history on return, even outside the shear patch.
+const mapParams = new URLSearchParams();
+for (const key of ['draw', 'onset', ...editable, 'reliefSeed'])
+  if (params.has(key)) mapParams.set(key, params.get(key));
 const weather = settings(params);
 let phase = params.has('phase') ? Math.round(num('phase', 0, 0, steps - 1)) : null;
 const state = {
@@ -302,7 +308,8 @@ function updatePosition() {
     lat.toFixed(6) +
     ',' +
     lon.toFixed(6) +
-    (site ? '&site=' + site.id : '');
+    (site ? '&site=' + site.id : '') +
+    (mapParams.size ? '&' + mapParams : '');
   $('backlink').href = $('locator').href = link;
   locator(lat, lon);
   if (!$('panel').hidden || !$('info').hidden) waterMap();
@@ -500,6 +507,7 @@ function viewURL() {
     ...encode(weather),
   });
   if (phase != null) url.searchParams.set('phase', phase);
+  for (const [key, value] of mapParams) url.searchParams.set(key, value);
   if (experiment)
     for (const [key, value] of Object.entries(parameters(experiment))) url.searchParams.set(key, value);
   if (site) url.searchParams.set('site', site.id);
@@ -810,12 +818,13 @@ async function main() {
     try {
       const r = await fetch('/ice/forcing.json');
       if (!r.ok) throw Error('Missing forcing');
-      experiment = select(await r.json(), params);
+      experiment = selectHistory(await r.json(), params);
+      for (const [key, value] of Object.entries(worldParams(experiment.world))) mapParams.set(key, value);
       const result = scenario(experiment);
       icePlates = result.plates;
       const m = result.metrics;
       $('ice-note').textContent =
-        'Conamara simulation · Draw ' +
+        (experiment.world.edits ? 'Conamara · Edited draw ' : 'Conamara simulation · Draw ') +
         experiment.world.id +
         ' · ' +
         experiment.world.onset +

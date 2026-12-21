@@ -1,4 +1,6 @@
 import { basin, integrate, step } from '../ocean/model.mjs';
+import { summary } from './history.mjs';
+import { customForcing } from '../ice/history.mjs';
 import { evolve } from '../evolution/history.mjs';
 import { circulation, geometry } from './fields.mjs';
 import { columns, plate, defaultElastic } from './flexure.mjs';
@@ -20,11 +22,19 @@ self.onmessage = ({ data: { world, history, te = defaultElastic, epoch } }) => {
   if (world) {
     config = { ...world.input, onset: world.onset };
     frames = evolve(config);
-    const grid = geometry(frames.at(-1), config.seed);
+    const end = frames.at(-1);
+    if (end.ocean < 1) {
+      self.postMessage({ dryEndpoint: true });
+      self.onmessage = null;
+      return;
+    }
+    self.postMessage({ summary: summary(frames) });
+    const grid = geometry(end, config.seed);
     reference = { freeboard: grid.freeboard.slice(), roof: grid.roof.slice(), ocean: grid.ocean.slice() };
     send(grid);
     bend(te);
     fields = basin(config.seed);
+    if (world.edits) self.postMessage({ forcing: customForcing(world, end, fields) });
   }
   if (epoch == null) return bend(te);
   if (history) {

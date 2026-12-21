@@ -187,6 +187,7 @@ main:has(#distance:not([hidden])) #deck {
   box-shadow: 0 0 0 1px #fff2;
 }
 .ticks {
+  min-height: 14px;
   font: 11px var(--mono);
   color: #e4e7ec;
 }
@@ -681,3 +682,62 @@ main:has(#distance:not([hidden])) #deck {
 #dry { color: #ffc5a2; }
 #epoch { min-width: 50px; flex: 1; }
 #epochText { min-width: 75px; font: 12px var(--mono); color: #cfe8f0; }
+
+/* The history editor sits in the legend and shares its scroll container. */
+#deck #historyHome {
+  width: 72px;
+  border: 1px solid #8ed6dc44;
+  color: #9ee6e8;
+  gap: 9px;
+  background: #142630;
+}
+main.modeled #historyHome { display: none; }
+#worldChoice { margin-top: 9px; font-size: 12px; }
+#historyBar { gap: 4px; }
+#worldChoice button {
+  font: 560 12px Inter, sans-serif;
+  min-height: 32px;
+  color: #a3e1e7;
+  padding: 0 3px;
+}
+#worldChoice button:disabled { color: #79838c; cursor: default; }
+#worldChoice button:enabled:hover, #worldChoice a:hover { color: white; }
+#worldChoice #historyToggle { color: white; padding-left: 0; font-size: 13px; }
+#historyToggle span { display: inline-block; }
+#historyToggle[aria-expanded='true'] span { transform: rotate(180deg); }
+#worldChoice #reroll {
+  color: #ff9a74;
+  border: 1px solid #ff91604d;
+  background: #ff794d10;
+  border-radius: 7px;
+  padding: 0 8px;
+}
+#reroll svg { width: 15px; height: 15px; margin-right: 5px; }
+#worldName { color: #c3cbd3; font-size: 11px; }
+#historyPanel { border-bottom: 1px solid var(--line); padding: 5px 0 3px; }
+#historyPanel label { justify-content: space-between; min-height: 35px; }
+#historyPanel select, #reliefSeed {
+  background: #202831;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 5px;
+  min-width: 0;
+  font: 12px var(--mono);
+  color: #f6f6fb;
+}
+#historyPanel select { width: 56%; }
+#reliefSeed { width: 7.7em; }
+#historyInputs label { min-height: 19px; margin-top: 6px; }
+#historyInputs input { width: 100%; margin: 0; height: 22px; display:block; }
+#historyInputs output { font: 12px var(--mono); color: #ffd1ad; }
+#historyPanel a { color: #ffad8c; }
+#historyLinks, #historyActions { border-top: 1px solid var(--line); }
+#historyActions { border-block: 1px solid var(--line); margin-bottom: 4px; }
+#historyActions #resetHistory { margin-left:auto; }
+#reliefChoice { margin-block: 5px; }
+#waterHistory { margin: 5px 0 10px; font: 10px var(--mono); color: #b8c4ce; }
+#waterHistory svg { width: 100%; height: 60px; display:block; margin: 5px 0; background:#0a1118; border-radius: 4px; stroke: none; }
+#depths { font-size: 11px; color: #9adddc; }
+#todayWater { color: #69bcf5; }
+#tideTime, #historyNotice { color: #ffae88; }
+#historyNotice { margin: 6px 0; line-height: 1.5; }

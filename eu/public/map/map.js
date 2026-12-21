@@ -421,7 +421,7 @@ for (const s of sites) {
 function surfaceURL(p) {
   const q = new URLSearchParams({ lat: p.lat.toFixed(7), lon: mod(p.lng).toFixed(7) });
   if (site && L.latLngBounds(shift(site)).contains(p)) q.set('site', site.id);
-  if (layers.layer !== 'surface') for (const [k, v] of Object.entries(layers.options())) q.set(k, v);
+  for (const [k, v] of Object.entries(layers.options())) q.set(k, v);
   return '/surface/?' + q;
 }
 function togglePick() {
@@ -796,9 +796,18 @@ layers = atlas({
     if (measuring) drawRoute();
   },
   panelTop,
+  toast,
   mobile,
   restorePin: () => {
-    if (pin) inspect(pin, feature);
+    if (!pin) return;
+    // Readings expand above the editor when the worker finishes. Keep the
+    // controls in place if the pin itself has already scrolled out of view.
+    const tray = $('controls');
+    const keep = mobile.matches && !$('historyPanel').hidden &&
+      $('probePanel').getBoundingClientRect().bottom <= tray.getBoundingClientRect().top;
+    const top = keep && $('worldChoice').getBoundingClientRect().top;
+    inspect(pin, feature);
+    if (keep) tray.scrollTop += $('worldChoice').getBoundingClientRect().top - top;
   },
 });
 layers.startup();

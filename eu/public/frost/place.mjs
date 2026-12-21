@@ -1,5 +1,6 @@
 import { frame, mod, delta, rad, R, clamp, sample } from '../surface/world.mjs';
-import { inside, select, scenario, parameters } from '../ice/scene.mjs';
+import { selectHistory } from '../ice/history.mjs';
+import { inside, scenario, parameters } from '../ice/scene.mjs';
 export const presets = {
   inset: ['Conamara Chaos', 8.981645, 85.720824],
   conamara: ['Conamara wide', 8.782698, 86.714289],
@@ -32,7 +33,9 @@ export async function locationModel(la, lo, q) {
   const distance = (s) => {
     const [[bottom, left], [top, right]] = s.box;
     return (
-      R * rad * Math.hypot(la - clamp(la, bottom, top), delta(lo - clamp(lo, left, right)) * Math.cos(la * rad))
+      R *
+      rad *
+      Math.hypot(la - clamp(la, bottom, top), delta(lo - clamp(lo, left, right)) * Math.cos(la * rad))
     );
   };
   const nearby = sites.filter((s) => distance(s) < 16000).sort((a, b) => a.step - b.step);
@@ -49,17 +52,19 @@ export async function locationModel(la, lo, q) {
   if (site) allowed.push('linear', 'smooth');
   let plates,
     experiment = {},
-    drawFlux;
+    drawFlux,
+    edited;
   if (inside(la, lo)) {
     allowed.unshift('shear');
-    const selection = select(await get('/ice/forcing.json'), new URLSearchParams(q));
+    const selection = selectHistory(await get('/ice/forcing.json'), new URLSearchParams(q));
     plates = scenario(selection).plates;
     experiment = parameters(selection);
     drawFlux = selection.world.flux;
+    edited = !!selection.world.edits;
   }
   const style = allowed.includes(q.style) ? q.style : inside(la, lo) ? 'shear' : 'broken';
   const origin = [Math.round(la * 2) / 2, mod(Math.round(lo * 2) / 2)];
   const [x, z] = frame(...origin).local(la, lo);
   const seed = clamp(Math.floor(+q.seed) || 1, 1, 99999);
-  return { x, z, origin, site, plates, seed, style, allowed, experiment, drawFlux };
+  return { x, z, origin, site, plates, seed, style, allowed, experiment, drawFlux, edited };
 }
