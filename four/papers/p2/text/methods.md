@@ -221,5 +221,9 @@ bound–free, their free–free already counting in the structure's own.
   replaced a convention: what it replaced, the runs, the decision rule fixed beforehand, what moved and what held.
 - **Our world first.** Each method above is run on our own Sun and nuclei before four dimensions, and its check is
   stated with it. Where a check fails or only half passes, that is reported too (the book's metal opacity, for one).
-- **The code.** All of it is in the repository under `four/` (paths above). The atomic solvers already have a
-  standalone, licensed mirror with a known-answer test; the stellar code (links 4–10) is to join it.
+- **The code.** Everything this paper ran, the data it wrote and the paper's own text and build are released under the
+  MIT licence at [tangled.org/morphyxmino.bsky.social/first-stars](https://tangled.org/morphyxmino.bsky.social/first-stars),
+  at the paths above and refreshed on every change to them. There `npm test` recomputes every number in the paper from
+  that code and data, compares the text with these drafts, and runs the burning network's known-answer test. The aged
+  tracks themselves stay on `atom4-data`. The atomic solvers behind paper 1 are mirrored at
+  [four-atom](https://tangled.org/morphyxmino.bsky.social/four-atom).

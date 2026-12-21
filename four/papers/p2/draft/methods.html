@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="7ef01cf408a2ef36d19024db65deba75f04c45307e5bda8bdd3ab82ff073f330" />
+<meta name="source-sha256" content="f3b7ec8d24e2ac1de9f276e411f21468fe936d717d7e1792ac0afee4200c3956" />
 <title>Paper 4 · How the stars are modelled</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../../p1/paper.css" />
@@ -434,10 +434,17 @@ runs, the decision rule fixed beforehand, what moved and what held.</li>
 own Sun and nuclei before four dimensions, and its check is stated with
 it. Where a check fails or only half passes, that is reported too (the
 book’s metal opacity, for one).</li>
-<li><strong>The code.</strong> All of it is in the repository under
-<code>four/</code> (paths above). The atomic solvers already have a
-standalone, licensed mirror with a known-answer test; the stellar code
-(links 4–10) is to join it.</li>
+<li><strong>The code.</strong> Everything this paper ran, the data it
+wrote and the paper’s own text and build are released under the MIT
+licence at <a
+href="https://tangled.org/morphyxmino.bsky.social/first-stars">tangled.org/morphyxmino.bsky.social/first-stars</a>,
+at the paths above and refreshed on every change to them. There
+<code>npm test</code> recomputes every number in the paper from that
+code and data, compares the text with these drafts, and runs the burning
+network’s known-answer test. The aged tracks themselves stay on
+<code>atom4-data</code>. The atomic solvers behind paper 1 are mirrored
+at <a
+href="https://tangled.org/morphyxmino.bsky.social/four-atom">four-atom</a>.</li>
 </ul>
 <h1 class="unnumbered" id="bibliography">References</h1>
 <div id="refs" class="references csl-bib-body hanging-indent"

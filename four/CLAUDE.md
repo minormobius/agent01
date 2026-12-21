@@ -2329,6 +2329,19 @@ for games, and this is a modelling programme with publications to come. The game
   every push touching those files, and skips the push with a notice until the repo exists on tangled. It also carries paper 1's `papers/p1/reproduce.mjs` (with `atom/tools/bake.mjs` and
   `js/periodic.js`) and the paper's data (`DATA`), and the workflow runs the reproduction's sample. A new solver
   module goes in `MODULES`; a new method-only selftest block in `BLOCKS`; neither may import baked data.
+- **paper 4's mirror, `tangled.org/morphyxmino.bsky.social/first-stars`** (PI, 2026-12-21: "Mirror the useful code to
+  this tangled repo and give it a license, ref it in the paper"; repo DID `did:plc:t2eo5ifkqmeef4pbtomdog5p`, knot1.tangled.sh,
+  created empty by the PI): MIT, same key and push recipe as four-atom (`.github/workflows/mirror-first-stars-tangled.yml`;
+  on an empty repo the knot may not advertise its object format, so it tries SHA-256 then SHA-1). `mirror/build-stars.mjs`
+  decides what ships: the import closure of `SEEDS` (every `fusion/tools/*.mjs` but the map paper's cno4 / dmmap4 / nmass4,
+  the fusion selftest, `atom/tools/{evolve,mainseq,nuclei,ppfusion,stars}.mjs`, `papers/p2/build.mjs`, glossary,
+  figures), following static and dynamic imports and `new URL(…, import.meta.url)`, plus `READS` (files read with
+  readFileSync: eps4/qbound4, p2's data, text, drafts and figures, he3gap4.json, compare/data.js, p1's paper.css);
+  `mirror/README-stars.md` ships as its README. ~220 files, 15 MB. **The staged copy must pass `node papers/p2/build.mjs
+  --check` (every number in the paper recomputed from the shipped code and data) and the fusion selftest**, alone in a
+  temp dir: `node four/mirror/build-stars.mjs --check` (~1 min). A new file the build or a tool reads with readFileSync
+  goes in `READS`, or the staged check fails. The aged tracks stay on atom4-data. The paper cites it in the intro, the
+  methods page's "The code" and the audit sheet; the hub's paper-4 line links it.
 - **The plan of record (PI, 2026-12-17: "I'm on board … neutrinos in scope … then we finish up paper 4"):**
   `papers/PLAN.md` (the record) and `papers/plan.html` (the readable page, linked from /papers/; change both together).
   Four deliverables kept apart: (1) paper 4 (`papers/p2/`) on the **default world only** (G 10⁻¹⁷, G4X 5.20, our Δm),

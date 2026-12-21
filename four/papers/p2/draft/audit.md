@@ -15,7 +15,8 @@ without rebuilding the four-dimensional star; it says what to run of ours and wh
 
 This page is generated (`node four/papers/p2/build.mjs` from `text/audit.md`): its numbers are read from the same data
 files and code as the paper's, and the inputs each problem states are read from the code that ran. Please report the
-numbers you get, not only pass or fail, and anything in a problem statement that was ambiguous.
+numbers you get, not only pass or fail, and anything in a problem statement that was ambiguous. Our code and data, to compare against
+once you have your own numbers, are at [tangled.org/morphyxmino.bsky.social/first-stars](https://tangled.org/morphyxmino.bsky.social/first-stars) (MIT).
 
 Conventions throughout: $\hbar = c = 1$ where a formula says so; energies in MeV, lengths in fm, $\hbar^2/m_N$ =
 41.47106 MeV fm$^2$ for every nucleon (proton and neutron alike); "four dimensions" is four dimensions of space. The

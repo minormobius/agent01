@@ -1,0 +1,112 @@
+name: Mirror paper 4's code to Tangled
+
+# Publishes paper 4 ("how its stars burn, and what they hold") as its own MIT-licensed repo on tangled: the nuclear and
+# stellar code, the tools that ran every result, the data they wrote, and the paper's text and build, so a reader can
+# recompute every number in the paper without the monorepo.
+#
+#   git@tangled.org:<TANGLED_REPO_DID>       (the repo's own did:plc, which survives renames; the named form
+#   git@tangled.org:<TANGLED_HANDLE>/<TANGLED_REPO> is tried if it doesn't answer)
+#
+# What ships is decided by four/mirror/build-stars.mjs: the import closure of the paper's tools, build and figures, the
+# files they read, README-stars.md (as README.md) and LICENSE (MIT). The staged copy has to pass its own checks (the
+# paper's build --check: every number recomputed from the shipped code and data; the fusion selftest) before anything
+# is pushed. Same account and key as mirror-four-tangled.yml. Force-push: the mirror has no history of its own.
+
+on:
+  push:
+    branches: ['claude/minesweeper-voronoi-mesh-4hc4ir']
+    paths:
+      - 'four/atom/js/**'
+      - 'four/atom/tools/evolve.mjs'
+      - 'four/atom/tools/mainseq.mjs'
+      - 'four/atom/tools/nuclei.mjs'
+      - 'four/atom/tools/ppfusion.*'
+      - 'four/atom/tools/stars.mjs'
+      - 'four/fusion/**'
+      - 'four/papers/p2/**'
+      - 'four/papers/p3/data/he3gap4.json'
+      - 'four/compare/data.js'
+      - 'four/abundance/data.js'
+      - 'four/strong/data.js'
+      - 'four/mirror/build-stars.mjs'
+      - 'four/mirror/README-stars.md'
+      - 'four/mirror/LICENSE'
+      - '.github/workflows/mirror-first-stars-tangled.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: mirror-first-stars-tangled
+  cancel-in-progress: true
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    env:
+      TANGLED_KNOT: tangled.org
+      TANGLED_HANDLE: morphyxmino.bsky.social
+      TANGLED_REPO: first-stars
+      TANGLED_REPO_DID: did:plc:t2eo5ifkqmeef4pbtomdog5p   # first-stars, created 2026-12-21 on knot1.tangled.sh
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Stage the mirror and prove it runs alone
+        run: |
+          set -euo pipefail
+          OUT="$(mktemp -d)/four"
+          node four/mirror/build-stars.mjs "$OUT"
+          ( cd "$OUT" && node papers/p2/build.mjs --check )            # every number in the paper, from the copy
+          ( cd "$OUT" && node fusion/test/fusion.selftest.mjs | tail -1 )
+          echo "OUT=$OUT" >> "$GITHUB_ENV"
+          echo "staged $(find "$OUT" -type f | wc -l) files, $(du -sh "$OUT" | cut -f1)"
+
+      - name: Set up SSH deploy key
+        run: |
+          test -n "${{ secrets.TANGLED_SSH_KEY_MORPHYX }}" || { echo "✗ secret TANGLED_SSH_KEY_MORPHYX not set"; exit 1; }
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.TANGLED_SSH_KEY_MORPHYX }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          # IPv4: the knot sits behind Cloudflare and the runner usually has no IPv6 route
+          ssh-keyscan -4 -H "$TANGLED_KNOT" >> ~/.ssh/known_hosts 2>/dev/null || true
+
+      - name: Force-push to tangled (skipped if the repo isn't reachable)
+        run: |
+          set -euo pipefail
+          export GIT_SSH_COMMAND="ssh -4 -o StrictHostKeyChecking=accept-new -i ~/.ssh/id_ed25519"
+          REMOTE=""
+          for r in "git@${TANGLED_KNOT}:${TANGLED_REPO_DID}" "git@${TANGLED_KNOT}:${TANGLED_HANDLE}/${TANGLED_REPO}"; do
+            if git ls-remote "$r" >/dev/null 2>&1; then REMOTE="$r"; break; fi
+            echo "  $r did not answer over SSH"
+          done
+          if [ -z "$REMOTE" ]; then
+            echo "::warning::tangled repo ${TANGLED_HANDLE}/${TANGLED_REPO} (${TANGLED_REPO_DID}) not reachable over SSH. Staged and tested; nothing pushed."
+            echo "### first-stars: staged and tested, not pushed (${TANGLED_HANDLE}/${TANGLED_REPO} not reachable over SSH)" >> "$GITHUB_STEP_SUMMARY"
+            ( set +e; ssh -4 -o BatchMode=yes -o StrictHostKeyChecking=accept-new -i ~/.ssh/id_ed25519 -T "git@${TANGLED_KNOT}" 2>&1 | head -5 )
+            exit 0
+          fi
+          # Tangled's knot makes new repos SHA-256 and a SHA-1 repo can't push to one: take the remote's format
+          # (an empty repo may not advertise one; then try sha256 first, as new repos are)
+          FMT="$( { GIT_TRACE_PACKET=1 git -c protocol.version=2 ls-remote "$REMOTE" 2>&1 || true; } | grep -m1 -o 'git< object-format=sha[0-9]*' || true)"
+          FMT="${FMT##*=}"
+          echo "remote ${REMOTE}, object format ${FMT:-not advertised}"
+          cd "$OUT"
+          for fmt in ${FMT:-sha256 sha1}; do
+            rm -rf .git
+            git init -q -b main --object-format="$fmt"
+            git add -A
+            git -c user.name='four-mirror' -c user.email='mirror@morphyxmino.bsky.social' \
+              commit -qm "mirror paper 4's code and data — ${GITHUB_SHA::7}, $(date -u +%Y-%m-%d)"
+            git remote add origin "$REMOTE"
+            # the knot rate-limits by address; wait and push again
+            for attempt in 1 2 3 4; do
+              if git push -f origin main; then PUSHED=1; break 2; fi
+              echo "  push refused ($fmt, attempt $attempt); waiting $((attempt * 30)) s"; sleep $((attempt * 30))
+            done
+          done
+          [ "${PUSHED:-}" = 1 ] || { echo "✗ the knot refused the push"; exit 1; }
+          echo "✓ mirrored paper 4 → ${TANGLED_HANDLE}/${TANGLED_REPO} on ${TANGLED_KNOT}"
+          echo "### first-stars mirrored" >> "$GITHUB_STEP_SUMMARY"
+          echo "git clone https://tangled.org/${TANGLED_HANDLE}/${TANGLED_REPO}" >> "$GITHUB_STEP_SUMMARY"

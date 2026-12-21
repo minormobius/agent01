@@ -22,3 +22,5 @@ own solvers, **carried** from our world through four-dimensional physics, **chos
 Where a choice can't be avoided it is declared and carried as a band over its plausible values. How each link is
 modelled is the [methods page](methods.html); every stage of the work that moved a result is recorded with what it moved
 in [supplement S1](stages.html); what an independent auditor would reproduce is the [audit sheet](audit.html).
+The code, the data and this text are released under the MIT licence at [tangled.org/morphyxmino.bsky.social/first-stars](https://tangled.org/morphyxmino.bsky.social/first-stars),
+where one command recomputes every number in the paper.
