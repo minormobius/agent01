@@ -1,0 +1,1677 @@
+[
+  {
+    "type": "article-journal",
+    "id": "darcy",
+    "title": "Convection of a fluid in a porous medium",
+    "author": [
+      {
+        "family": "Lapwood",
+        "given": "E. R."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1948
+        ]
+      ]
+    },
+    "volume": "44",
+    "DOI": "10.1017/s030500410002452x",
+    "URL": "https://doi.org/10.1017/s030500410002452x",
+    "container-title": "Mathematical Proceedings of the Cambridge Philosophical Society",
+    "page": "508-521"
+  },
+  {
+    "type": "article-journal",
+    "id": "dynamics",
+    "title": "Internal Structure and Dynamics of the Galilean Satellites",
+    "author": [
+      {
+        "family": "Nimmo",
+        "given": "Francis"
+      },
+      {
+        "family": "Ermakov",
+        "given": "Anton"
+      },
+      {
+        "family": "Kang",
+        "given": "Wanying"
+      },
+      {
+        "family": "Rovira-Navarro",
+        "given": "Marc"
+      },
+      {
+        "family": "Tobie",
+        "given": "Gabriel"
+      },
+      {
+        "family": "Van Hoolst",
+        "given": "Tim"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "volume": "222",
+    "DOI": "10.1007/s11214-026-01293-8",
+    "URL": "https://doi.org/10.1007/s11214-026-01293-8",
+    "container-title": "Space Science Reviews",
+    "page": "50"
+  },
+  {
+    "type": "article-journal",
+    "id": "gravity",
+    "title": "Updated Europa gravity field and interior structure from a reanalysis of Galileo tracking data",
+    "author": [
+      {
+        "family": "Gomez Casajus",
+        "given": "Luis"
+      },
+      {
+        "family": "Zannoni",
+        "given": "Marco"
+      },
+      {
+        "family": "Modenini",
+        "given": "Dario"
+      },
+      {
+        "family": "Tortora",
+        "given": "Paolo"
+      },
+      {
+        "family": "Nimmo",
+        "given": "Francis"
+      },
+      {
+        "family": "Van Hoolst",
+        "given": "Tim"
+      },
+      {
+        "family": "Buccino",
+        "given": "Dustin"
+      },
+      {
+        "family": "Oudrhiri",
+        "given": "Kamal"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "volume": "358",
+    "DOI": "10.1016/j.icarus.2020.114187",
+    "URL": "https://doi.org/10.1016/j.icarus.2020.114187",
+    "container-title": "Icarus",
+    "page": "114187"
+  },
+  {
+    "type": "article-journal",
+    "id": "hydro",
+    "title": "Sustaining Hydrothermal Circulation With Gravity Relevant to Ocean Worlds",
+    "author": [
+      {
+        "family": "Fisher",
+        "given": "A. T."
+      },
+      {
+        "family": "Dickerson",
+        "given": "K. L."
+      },
+      {
+        "family": "Blackman",
+        "given": "D. K."
+      },
+      {
+        "family": "Randolph‐Flagg",
+        "given": "N. G."
+      },
+      {
+        "family": "German",
+        "given": "C. R."
+      },
+      {
+        "family": "Sotin",
+        "given": "C."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "volume": "129",
+    "DOI": "10.1029/2023je008202",
+    "URL": "https://doi.org/10.1029/2023je008202",
+    "container-title": "Journal of Geophysical Research: Planets",
+    "page": "e2023JE008202"
+  },
+  {
+    "type": "article-journal",
+    "id": "ice",
+    "title": "Tidally heated convection: Constraints on Europa's ice shell thickness",
+    "author": [
+      {
+        "family": "Tobie",
+        "given": "Gabriel"
+      },
+      {
+        "family": "Choblet",
+        "given": "Gaël"
+      },
+      {
+        "family": "Sotin",
+        "given": "Christophe"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2003
+        ]
+      ]
+    },
+    "volume": "108",
+    "DOI": "10.1029/2003je002099",
+    "URL": "https://doi.org/10.1029/2003je002099",
+    "container-title": "Journal of Geophysical Research: Planets",
+    "page": "2003JE002099"
+  },
+  {
+    "type": "article-journal",
+    "id": "juno",
+    "title": "Europa’s ice thickness and subsurface structure characterized by the Juno microwave radiometer",
+    "author": [
+      {
+        "family": "Levin",
+        "given": "S. M."
+      },
+      {
+        "family": "Zhang",
+        "given": "Z."
+      },
+      {
+        "family": "Bolton",
+        "given": "S. J."
+      },
+      {
+        "family": "Brown",
+        "given": "S."
+      },
+      {
+        "family": "Ermakov",
+        "given": "A. I."
+      },
+      {
+        "family": "Feng",
+        "given": "J."
+      },
+      {
+        "family": "Hand",
+        "given": "K."
+      },
+      {
+        "family": "Misra",
+        "given": "S."
+      },
+      {
+        "family": "Siegler",
+        "given": "M."
+      },
+      {
+        "family": "Stevenson",
+        "given": "D."
+      },
+      {
+        "family": "McKinnon",
+        "given": "W."
+      },
+      {
+        "family": "Akiba",
+        "given": "R."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "volume": "10",
+    "DOI": "10.1038/s41550-025-02718-0",
+    "URL": "https://doi.org/10.1038/s41550-025-02718-0",
+    "container-title": "Nature Astronomy",
+    "page": "84-91"
+  },
+  {
+    "type": "article-journal",
+    "id": "mag",
+    "title": "No magmatic driving force for Europan sea-floor volcanism",
+    "author": [
+      {
+        "family": "Green",
+        "given": "A. P."
+      },
+      {
+        "family": "Elder",
+        "given": "C. M."
+      },
+      {
+        "family": "Bland",
+        "given": "M. T."
+      },
+      {
+        "family": "Tackley",
+        "given": "P. J."
+      },
+      {
+        "family": "Byrne",
+        "given": "P. K."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "volume": "9",
+    "DOI": "10.1038/s41550-025-02508-8",
+    "URL": "https://doi.org/10.1038/s41550-025-02508-8",
+    "container-title": "Nature Astronomy",
+    "page": "640-649"
+  },
+  {
+    "type": "article-journal",
+    "id": "metamorphic",
+    "title": "A Metamorphic Origin for Europa's Ocean",
+    "author": [
+      {
+        "family": "Melwani Daswani",
+        "given": "Mohit"
+      },
+      {
+        "family": "Vance",
+        "given": "Steven D."
+      },
+      {
+        "family": "Mayne",
+        "given": "Matthew J."
+      },
+      {
+        "family": "Glein",
+        "given": "Christopher R."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "volume": "48",
+    "DOI": "10.1029/2021gl094143",
+    "URL": "https://doi.org/10.1029/2021gl094143",
+    "container-title": "Geophysical Research Letters",
+    "page": "e2021GL094143"
+  },
+  {
+    "type": "article-journal",
+    "id": "ocean",
+    "title": "Exploring the Interior of Europa with the Europa Clipper",
+    "author": [
+      {
+        "family": "Roberts",
+        "given": "James H."
+      },
+      {
+        "family": "McKinnon",
+        "given": "William B."
+      },
+      {
+        "family": "Elder",
+        "given": "Catherine M."
+      },
+      {
+        "family": "Tobie",
+        "given": "Gabriel"
+      },
+      {
+        "family": "Biersteker",
+        "given": "John B."
+      },
+      {
+        "family": "Young",
+        "given": "Duncan"
+      },
+      {
+        "family": "Park",
+        "given": "Ryan S."
+      },
+      {
+        "family": "Steinbrügge",
+        "given": "Gregor"
+      },
+      {
+        "family": "Nimmo",
+        "given": "Francis"
+      },
+      {
+        "family": "Howell",
+        "given": "Samuel M."
+      },
+      {
+        "family": "Castillo-Rogez",
+        "given": "Julie C."
+      },
+      {
+        "family": "Cable",
+        "given": "Morgan L."
+      },
+      {
+        "family": "Abrahams",
+        "given": "Jacob N."
+      },
+      {
+        "family": "Bland",
+        "given": "Michael T."
+      },
+      {
+        "family": "Chivers",
+        "given": "Chase"
+      },
+      {
+        "family": "Cochrane",
+        "given": "Corey J."
+      },
+      {
+        "family": "Dombard",
+        "given": "Andrew J."
+      },
+      {
+        "family": "Ernst",
+        "given": "Carolyn"
+      },
+      {
+        "family": "Genova",
+        "given": "Antonio"
+      },
+      {
+        "family": "Gerekos",
+        "given": "Christopher"
+      },
+      {
+        "family": "Glein",
+        "given": "Christopher"
+      },
+      {
+        "family": "Harris",
+        "given": "Camilla D."
+      },
+      {
+        "family": "Hay",
+        "given": "Hamish C. F. C."
+      },
+      {
+        "family": "Hayne",
+        "given": "Paul O."
+      },
+      {
+        "family": "Hedman",
+        "given": "Matthew"
+      },
+      {
+        "family": "Hussmann",
+        "given": "Hauke"
+      },
+      {
+        "family": "Jia",
+        "given": "Xianzhe"
+      },
+      {
+        "family": "Khurana",
+        "given": "Krishan"
+      },
+      {
+        "family": "Kiefer",
+        "given": "Walter S."
+      },
+      {
+        "family": "Kirk",
+        "given": "Randolph"
+      },
+      {
+        "family": "Kivelson",
+        "given": "Margaret"
+      },
+      {
+        "family": "Lawrence",
+        "given": "Justin"
+      },
+      {
+        "family": "Leonard",
+        "given": "Erin J."
+      },
+      {
+        "family": "Lunine",
+        "given": "Jonathan I."
+      },
+      {
+        "family": "Mazarico",
+        "given": "Erwan"
+      },
+      {
+        "family": "McCord",
+        "given": "Thomas B."
+      },
+      {
+        "family": "McEwen",
+        "given": "Alfred"
+      },
+      {
+        "family": "Paty",
+        "given": "Carol"
+      },
+      {
+        "family": "Quick",
+        "given": "Lynnae C."
+      },
+      {
+        "family": "Raymond",
+        "given": "Carol A."
+      },
+      {
+        "family": "Retherford",
+        "given": "Kurt D."
+      },
+      {
+        "family": "Roth",
+        "given": "Lorenz"
+      },
+      {
+        "family": "Rymer",
+        "given": "Abigail"
+      },
+      {
+        "family": "Saur",
+        "given": "Joachim"
+      },
+      {
+        "family": "Scanlan",
+        "given": "Kirk"
+      },
+      {
+        "family": "Schroeder",
+        "given": "Dustin M."
+      },
+      {
+        "family": "Senske",
+        "given": "David A."
+      },
+      {
+        "family": "Shao",
+        "given": "Wencheng"
+      },
+      {
+        "family": "Soderlund",
+        "given": "Krista"
+      },
+      {
+        "family": "Spiers",
+        "given": "Elizabeth"
+      },
+      {
+        "family": "Styczinski",
+        "given": "Marshall J."
+      },
+      {
+        "family": "Tortora",
+        "given": "Paolo"
+      },
+      {
+        "family": "Vance",
+        "given": "Steven D."
+      },
+      {
+        "family": "Villarreal",
+        "given": "Michaela N."
+      },
+      {
+        "family": "Weiss",
+        "given": "Benjamin P."
+      },
+      {
+        "family": "Westlake",
+        "given": "Joseph H."
+      },
+      {
+        "family": "Withers",
+        "given": "Paul"
+      },
+      {
+        "family": "Wolfenbarger",
+        "given": "Natalie"
+      },
+      {
+        "family": "Buratti",
+        "given": "Bonnie"
+      },
+      {
+        "family": "Korth",
+        "given": "Haje"
+      },
+      {
+        "family": "Pappalardo",
+        "given": "Robert T."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "volume": "219",
+    "DOI": "10.1007/s11214-023-00990-y",
+    "URL": "https://doi.org/10.1007/s11214-023-00990-y",
+    "container-title": "Space Science Reviews",
+    "page": "46"
+  },
+  {
+    "type": "article-journal",
+    "id": "origin",
+    "title": "Origin and Evolution of the Galilean Satellites Within the Jovian System",
+    "author": [
+      {
+        "family": "Nimmo",
+        "given": "Francis"
+      },
+      {
+        "family": "Canup",
+        "given": "Robin"
+      },
+      {
+        "family": "Fujii",
+        "given": "Yuri"
+      },
+      {
+        "family": "Izidoro",
+        "given": "André"
+      },
+      {
+        "family": "Ji",
+        "given": "Jianghui"
+      },
+      {
+        "family": "McKinnon",
+        "given": "William"
+      },
+      {
+        "family": "Mousis",
+        "given": "Olivier"
+      },
+      {
+        "family": "Ormel",
+        "given": "Chris"
+      },
+      {
+        "family": "Ogihara",
+        "given": "Masahiro"
+      },
+      {
+        "family": "Stevenson",
+        "given": "Dave"
+      },
+      {
+        "family": "Blanc",
+        "given": "Michel"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "volume": "222",
+    "DOI": "10.1007/s11214-026-01295-6",
+    "URL": "https://doi.org/10.1007/s11214-026-01295-6",
+    "container-title": "Space Science Reviews",
+    "page": "46"
+  },
+  {
+    "type": "article-journal",
+    "id": "petricca",
+    "title": "Partial differentiation of Europa and implications for the origin of materials in the Jupiter system",
+    "author": [
+      {
+        "family": "Petricca",
+        "given": "Flavio"
+      },
+      {
+        "family": "Castillo-Rogez",
+        "given": "Julie C."
+      },
+      {
+        "family": "Genova",
+        "given": "Antonio"
+      },
+      {
+        "family": "Melwani Daswani",
+        "given": "Mohit"
+      },
+      {
+        "family": "Styczinski",
+        "given": "Marshall J."
+      },
+      {
+        "family": "Cochrane",
+        "given": "Corey J."
+      },
+      {
+        "family": "Vance",
+        "given": "Steven D."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "volume": "9",
+    "DOI": "10.1038/s41550-024-02469-4",
+    "URL": "https://doi.org/10.1038/s41550-024-02469-4",
+    "container-title": "Nature Astronomy",
+    "page": "501-511"
+  },
+  {
+    "type": "article-journal",
+    "id": "tidal",
+    "title": "Tidally Induced Magmatic Pulses on the Oceanic Floor of Jupiter's Moon Europa",
+    "author": [
+      {
+        "family": "Běhounková",
+        "given": "Marie"
+      },
+      {
+        "family": "Tobie",
+        "given": "Gabriel"
+      },
+      {
+        "family": "Choblet",
+        "given": "Gaël"
+      },
+      {
+        "family": "Kervazo",
+        "given": "Mathilde"
+      },
+      {
+        "family": "Melwani Daswani",
+        "given": "Mohit"
+      },
+      {
+        "family": "Dumoulin",
+        "given": "Caroline"
+      },
+      {
+        "family": "Vance",
+        "given": "Steven D."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "volume": "48",
+    "DOI": "10.1029/2020gl090077",
+    "URL": "https://doi.org/10.1029/2020gl090077",
+    "container-title": "Geophysical Research Letters",
+    "page": "e2020GL090077"
+  },
+  {
+    "type": "article-journal",
+    "id": "trinh",
+    "title": "Slow evolution of Europa’s interior: metamorphic ocean origin, delayed metallic core formation, and limited seafloor volcanism",
+    "author": [
+      {
+        "family": "Trinh",
+        "given": "Kevin T."
+      },
+      {
+        "family": "Bierson",
+        "given": "Carver J."
+      },
+      {
+        "family": "O’Rourke",
+        "given": "Joseph G."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "volume": "9",
+    "DOI": "10.1126/sciadv.adf3955",
+    "URL": "https://doi.org/10.1126/sciadv.adf3955",
+    "container-title": "Science Advances",
+    "page": "eadf3955"
+  },
+  {
+    "type": "article-journal",
+    "id": "rad",
+    "title": "Radiogenic Power and Geoneutrino Luminosity of the Earth and Other Terrestrial Bodies Through Time",
+    "author": [
+      {
+        "family": "McDonough",
+        "given": "William F."
+      },
+      {
+        "family": "Šrámek",
+        "given": "Ondřej"
+      },
+      {
+        "family": "Wipperfurth",
+        "given": "Scott A."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "volume": "21",
+    "DOI": "10.1029/2019gc008865",
+    "URL": "https://doi.org/10.1029/2019gc008865",
+    "container-title": "Geochemistry Geophysics Geosystems",
+    "page": "e2019GC008865"
+  },
+  {
+    "type": "article-journal",
+    "id": "byrne",
+    "title": "Little to no active faulting likely at Europa’s seafloor today",
+    "author": [
+      {
+        "family": "Byrne",
+        "given": "Paul K."
+      },
+      {
+        "family": "Dawson",
+        "given": "Henry G."
+      },
+      {
+        "family": "Klimczak",
+        "given": "Christian"
+      },
+      {
+        "family": "Regensburger",
+        "given": "Paul V."
+      },
+      {
+        "family": "Crane",
+        "given": "Kelsey T."
+      },
+      {
+        "family": "Catalano",
+        "given": "Jeffrey G."
+      },
+      {
+        "family": "Elder",
+        "given": "Catherine M."
+      },
+      {
+        "family": "Foley",
+        "given": "Bradford J."
+      },
+      {
+        "family": "German",
+        "given": "Christopher R."
+      },
+      {
+        "family": "Green",
+        "given": "Austin P."
+      },
+      {
+        "family": "Hemingway",
+        "given": "D."
+      },
+      {
+        "family": "Melwani Daswani",
+        "given": "Mohit"
+      },
+      {
+        "family": "Panning",
+        "given": "Mark Paul"
+      },
+      {
+        "family": "Randolph‐Flagg",
+        "given": "N. G."
+      },
+      {
+        "family": "Sherwood Lollar",
+        "given": "Barbara"
+      },
+      {
+        "family": "Skemer",
+        "given": "Philip"
+      },
+      {
+        "family": "Vance",
+        "given": "S."
+      },
+      {
+        "family": "Wiens",
+        "given": "Douglas A."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "volume": "17",
+    "DOI": "10.1038/s41467-025-67151-3",
+    "URL": "https://doi.org/10.1038/s41467-025-67151-3",
+    "container-title": "Nature Communications",
+    "page": "4"
+  },
+  {
+    "id": "jpl",
+    "type": "webpage",
+    "author": [
+      {
+        "literal": "NASA Jet Propulsion Laboratory"
+      }
+    ],
+    "title": "Planetary Satellite Physical Parameters, JUP365",
+    "URL": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          20
+        ]
+      ]
+    }
+  },
+  {
+    "id": "orbit",
+    "type": "webpage",
+    "title": "Jovian Satellite Fact Sheet",
+    "author": [
+      {
+        "family": "Williams",
+        "given": "David R."
+      }
+    ],
+    "publisher": "NASA Goddard Space Flight Center",
+    "URL": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+    "issued": {
+      "date-parts": [
+        [
+          2023,
+          12,
+          6
+        ]
+      ]
+    },
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          20
+        ]
+      ]
+    }
+  },
+  {
+    "id": "orbitheat",
+    "type": "article-journal",
+    "title": "Thermal-orbital evolution of Io and Europa",
+    "author": [
+      {
+        "family": "Hussmann",
+        "given": "Hauke"
+      },
+      {
+        "family": "Spohn",
+        "given": "Tilman"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2004
+        ]
+      ]
+    },
+    "volume": "171",
+    "page": "391-410",
+    "DOI": "10.1016/j.icarus.2004.05.020",
+    "URL": "https://doi.org/10.1016/j.icarus.2004.05.020",
+    "container-title": "Icarus"
+  },
+  {
+    "id": "mantleice",
+    "type": "article-journal",
+    "title": "Europa's Ocean Translates Interior Tidal Heating Patterns to the Ice‐Ocean Boundary",
+    "author": [
+      {
+        "family": "Lemasquerier",
+        "given": "D. G."
+      },
+      {
+        "family": "Bierson",
+        "given": "C. J."
+      },
+      {
+        "family": "Soderlund",
+        "given": "K. M."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "volume": "4",
+    "page": "e2023AV000994",
+    "DOI": "10.1029/2023av000994",
+    "URL": "https://doi.org/10.1029/2023av000994",
+    "container-title": "AGU Advances"
+  },
+  {
+    "id": "seafloor",
+    "type": "article-journal",
+    "title": "Assessing the Detectability of Europa’s Seafloor Topography from Europa Clipper’s Gravity Data",
+    "author": [
+      {
+        "family": "Koh",
+        "given": "Ze-Wen"
+      },
+      {
+        "family": "Nimmo",
+        "given": "Francis"
+      },
+      {
+        "family": "Lunine",
+        "given": "Jonathan I."
+      },
+      {
+        "family": "Mazarico",
+        "given": "Erwan"
+      },
+      {
+        "family": "Dombard",
+        "given": "Andrew J."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "volume": "3",
+    "page": "197",
+    "DOI": "10.3847/psj/ac82aa",
+    "URL": "https://doi.org/10.3847/psj/ac82aa",
+    "container-title": "The Planetary Science Journal"
+  },
+  {
+    "type": "article-journal",
+    "id": "rotating",
+    "title": "Exploring Ocean Circulation on Icy Moons Heated From Below",
+    "author": [
+      {
+        "family": "Bire",
+        "given": "Suyash"
+      },
+      {
+        "family": "Kang",
+        "given": "Wanying"
+      },
+      {
+        "family": "Ramadhan",
+        "given": "Ali"
+      },
+      {
+        "family": "Campin",
+        "given": "Jean‐Michel"
+      },
+      {
+        "family": "Marshall",
+        "given": "John"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "volume": "127",
+    "DOI": "10.1029/2021je007025",
+    "URL": "https://doi.org/10.1029/2021je007025",
+    "container-title": "Journal of Geophysical Research: Planets",
+    "page": "e2021JE007025"
+  },
+  {
+    "type": "article-journal",
+    "id": "drag",
+    "title": "Turbulent Drag at the Ice‐Ocean Interface of Europa in Simulations of Rotating Convection: Implications for Nonsynchronous Rotation of the Ice Shell",
+    "author": [
+      {
+        "family": "Hay",
+        "given": "H. C. F. C."
+      },
+      {
+        "family": "Fenty",
+        "given": "I."
+      },
+      {
+        "family": "Pappalardo",
+        "given": "R. T."
+      },
+      {
+        "family": "Nakayama",
+        "given": "Y."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "volume": "128",
+    "DOI": "10.1029/2022je007648",
+    "URL": "https://doi.org/10.1029/2022je007648",
+    "container-title": "Journal of Geophysical Research: Planets",
+    "page": "e2022JE007648"
+  },
+  {
+    "type": "article-journal",
+    "id": "melting",
+    "title": "Rotating convection with a melting boundary: An application to the icy moons",
+    "author": [
+      {
+        "family": "Gastine",
+        "given": "T."
+      },
+      {
+        "family": "Favier",
+        "given": "B."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "volume": "429",
+    "DOI": "10.1016/j.icarus.2024.116441",
+    "URL": "https://doi.org/10.1016/j.icarus.2024.116441",
+    "container-title": "Icarus",
+    "page": "116441"
+  },
+  {
+    "type": "article-journal",
+    "id": "shields",
+    "title": "Is the critical Shields stress for incipient sediment motion dependent on channel‐bed slope?",
+    "author": [
+      {
+        "family": "Lamb",
+        "given": "Michael P."
+      },
+      {
+        "family": "Dietrich",
+        "given": "William E."
+      },
+      {
+        "family": "Venditti",
+        "given": "Jeremy G."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2008
+        ]
+      ]
+    },
+    "volume": "113",
+    "DOI": "10.1029/2007jf000831",
+    "URL": "https://doi.org/10.1029/2007jf000831",
+    "container-title": "Journal of Geophysical Research: Earth Surface"
+  },
+  {
+    "id": "floes",
+    "type": "article-journal",
+    "title": "Conamara Chaos Region, Europa: Reconstruction of mobile polygonal ice blocks",
+    "author": [
+      {
+        "given": "N. A.",
+        "family": "Spaun"
+      },
+      {
+        "given": "J. W.",
+        "family": "Head"
+      },
+      {
+        "given": "G. C.",
+        "family": "Collins"
+      },
+      {
+        "given": "L. M.",
+        "family": "Prockter"
+      },
+      {
+        "given": "R. T.",
+        "family": "Pappalardo"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1998
+        ]
+      ]
+    },
+    "DOI": "10.1029/1998GL900176",
+    "container-title": "Geophysical Research Letters",
+    "volume": "25",
+    "page": "4277-4280",
+    "issue": "23"
+  },
+  {
+    "id": "ppr",
+    "type": "article-journal",
+    "title": "Thermophysical properties of the Europa surface constrained by Galileo photopolarimeter-radiometer temperature measurements",
+    "author": [
+      {
+        "given": "L.",
+        "family": "Lange"
+      },
+      {
+        "given": "S.",
+        "family": "Piqueux"
+      },
+      {
+        "given": "P. O.",
+        "family": "Hayne"
+      },
+      {
+        "given": "C.",
+        "family": "Mergny"
+      },
+      {
+        "given": "A.",
+        "family": "Le Gall"
+      },
+      {
+        "given": "F.",
+        "family": "Schmidt"
+      },
+      {
+        "given": "J.",
+        "family": "Rathbun"
+      },
+      {
+        "given": "J.",
+        "family": "Spencer"
+      },
+      {
+        "given": "T.",
+        "family": "Nordheim"
+      },
+      {
+        "given": "K.",
+        "family": "Sorli"
+      },
+      {
+        "given": "S.",
+        "family": "Howes"
+      },
+      {
+        "given": "C.",
+        "family": "Howett"
+      },
+      {
+        "given": "C. S.",
+        "family": "Edwards"
+      },
+      {
+        "given": "P. R.",
+        "family": "Christensen"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.1051/0004-6361/202660450",
+    "container-title": "Astronomy &amp; Astrophysics",
+    "volume": "713",
+    "page": "A123"
+  },
+  {
+    "id": "webb",
+    "type": "article-journal",
+    "title": "JWST Reveals Spectral Tracers of Recent Surface Modification on Europa",
+    "author": [
+      {
+        "given": "Richard J.",
+        "family": "Cartwright"
+      },
+      {
+        "given": "Charles A.",
+        "family": "Hibbitts"
+      },
+      {
+        "given": "Bryan J.",
+        "family": "Holler"
+      },
+      {
+        "given": "Ujjwal",
+        "family": "Raut"
+      },
+      {
+        "given": "Tom A.",
+        "family": "Nordheim"
+      },
+      {
+        "given": "Marc",
+        "family": "Neveu"
+      },
+      {
+        "given": "Silvia",
+        "family": "Protopapa"
+      },
+      {
+        "given": "Christopher R.",
+        "family": "Glein"
+      },
+      {
+        "given": "Erin J.",
+        "family": "Leonard"
+      },
+      {
+        "given": "Lorenz",
+        "family": "Roth"
+      },
+      {
+        "given": "Chloe B.",
+        "family": "Beddingfield"
+      },
+      {
+        "given": "Geronimo L.",
+        "family": "Villanueva"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "DOI": "10.3847/PSJ/adcab9",
+    "container-title": "The Planetary Science Journal",
+    "volume": "6",
+    "page": "125",
+    "issue": "5"
+  },
+  {
+    "id": "sinter",
+    "type": "article-journal",
+    "title": "LunaIcy: Exploring Europa’s Icy Surface Microstructure through Multiphysics Simulations",
+    "author": [
+      {
+        "family": "Mergny",
+        "given": "Cyril"
+      },
+      {
+        "family": "Schmidt",
+        "given": "Frédéric"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "The Planetary Science Journal",
+    "volume": "5",
+    "issue": "10",
+    "page": "216",
+    "DOI": "10.3847/PSJ/ad6d6d"
+  },
+  {
+    "id": "lattice",
+    "type": "article-journal",
+    "title": "The blinking crystallinity of Europa: A competition between irradiation and thermal alteration",
+    "author": [
+      {
+        "given": "Cyril",
+        "family": "Mergny"
+      },
+      {
+        "given": "Frédéric",
+        "family": "Schmidt"
+      },
+      {
+        "given": "Félix",
+        "family": "Keil"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.icarus.2025.116700",
+    "container-title": "Icarus",
+    "volume": "441",
+    "page": "116700"
+  },
+  {
+    "id": "oxygen",
+    "type": "article-journal",
+    "title": "Oxygen production from dissociation of Europa’s water-ice surface",
+    "author": [
+      {
+        "given": "J. R.",
+        "family": "Szalay"
+      },
+      {
+        "given": "F.",
+        "family": "Allegrini"
+      },
+      {
+        "given": "R. W.",
+        "family": "Ebert"
+      },
+      {
+        "given": "F.",
+        "family": "Bagenal"
+      },
+      {
+        "given": "S. J.",
+        "family": "Bolton"
+      },
+      {
+        "given": "S.",
+        "family": "Fatemi"
+      },
+      {
+        "given": "D. J.",
+        "family": "McComas"
+      },
+      {
+        "given": "A.",
+        "family": "Pontoni"
+      },
+      {
+        "given": "J.",
+        "family": "Saur"
+      },
+      {
+        "given": "H. T.",
+        "family": "Smith"
+      },
+      {
+        "given": "D. F.",
+        "family": "Strobel"
+      },
+      {
+        "given": "S. D.",
+        "family": "Vance"
+      },
+      {
+        "given": "A.",
+        "family": "Vorburger"
+      },
+      {
+        "given": "R. J.",
+        "family": "Wilson"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "DOI": "10.1038/s41550-024-02206-x",
+    "container-title": "Nature Astronomy",
+    "volume": "8",
+    "page": "567-576",
+    "issue": "5"
+  },
+  {
+    "id": "vapor",
+    "type": "article-journal",
+    "title": "A Stable H₂O Atmosphere on Europa’s Trailing Hemisphere From HST Images",
+    "author": [
+      {
+        "given": "Lorenz",
+        "family": "Roth"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "DOI": "10.1029/2021GL094289",
+    "container-title": "Geophysical Research Letters",
+    "volume": "48",
+    "issue": "20"
+  },
+  {
+    "id": "escape",
+    "type": "article-journal",
+    "title": "A measurement of water vapour amid a largely quiescent environment on Europa",
+    "author": [
+      {
+        "given": "L.",
+        "family": "Paganini"
+      },
+      {
+        "given": "G. L.",
+        "family": "Villanueva"
+      },
+      {
+        "given": "L.",
+        "family": "Roth"
+      },
+      {
+        "given": "A. M.",
+        "family": "Mandell"
+      },
+      {
+        "given": "T. A.",
+        "family": "Hurford"
+      },
+      {
+        "given": "K. D.",
+        "family": "Retherford"
+      },
+      {
+        "given": "M. J.",
+        "family": "Mumma"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "DOI": "10.1038/s41550-019-0933-6",
+    "container-title": "Nature Astronomy",
+    "volume": "4",
+    "page": "266-272",
+    "issue": "3"
+  },
+  {
+    "id": "eclipse",
+    "type": "paper-conference",
+    "title": "Thermal Redistribution and Recrystallization of Ice on Europa's Surface",
+    "author": [
+      {
+        "given": "Paul",
+        "family": "Hayne"
+      },
+      {
+        "given": "Kya",
+        "family": "Sorli"
+      },
+      {
+        "given": "Richard",
+        "family": "Cartwright"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.5194/egusphere-egu26-14922",
+    "container-title": "EGU General Assembly 2026, EGU26-14922"
+  },
+  {
+    "id": "stereo",
+    "type": "article-journal",
+    "title": "How Well Do We Know Europa’s Topography? An Evaluation of the Variability in Digital Terrain Models of Europa",
+    "author": [
+      {
+        "given": "Michael T.",
+        "family": "Bland"
+      },
+      {
+        "given": "Randolph L.",
+        "family": "Kirk"
+      },
+      {
+        "given": "Donna M.",
+        "family": "Galuszka"
+      },
+      {
+        "given": "David P.",
+        "family": "Mayer"
+      },
+      {
+        "given": "Ross A.",
+        "family": "Beyer"
+      },
+      {
+        "given": "Robin L.",
+        "family": "Fergason"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "DOI": "10.3390/rs13245097",
+    "container-title": "Remote Sensing",
+    "volume": "13",
+    "page": "5097",
+    "issue": "24"
+  },
+  {
+    "id": "inset",
+    "type": "dataset",
+    "title": "Digital Terrain Models of Europa from Galileo stereo images",
+    "author": [
+      {
+        "family": "Steinbrügge",
+        "given": "Gregor"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "container-title": "Mendeley Data, version 1",
+    "DOI": "10.17632/fdzhc3wywr.1"
+  },
+  {
+    "id": "iapws",
+    "type": "report",
+    "title": "Revised Release on the Pressure along the Melting and Sublimation Curves of Ordinary Water Substance",
+    "author": [
+      {
+        "literal": "IAPWS"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2011
+        ]
+      ]
+    },
+    "container-title": "R14-08(2011)",
+    "URL": "https://iapws.org/public/documents/MdUFK/MeltSub2011.pdf"
+  }
+]

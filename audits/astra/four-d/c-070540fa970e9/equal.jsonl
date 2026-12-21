@@ -1,0 +1,9 @@
+{"K":3,"seed":5,"demand":2574.9,"trips":708,"tripTime":104703.00000001235,"tripDist":299813.04870669916,"nodeWait":41417.60000000523,"nodePass":5287,"active":86}
+{"K":3,"seed":6,"demand":2606.7,"trips":795,"tripTime":118412.00000001256,"tripDist":334925.23090248846,"nodeWait":47420.40000000529,"nodePass":5963,"active":99}
+{"K":3,"seed":7,"demand":2607.9,"trips":784,"tripTime":113341.80000001326,"tripDist":323334.177861514,"nodeWait":44479.00000000537,"nodePass":5694,"active":100}
+{"K":6,"seed":5,"demand":15841.199999999999,"trips":4289,"tripTime":910371.4000001043,"tripDist":2476635.29938486,"nodeWait":393315.2000000208,"nodePass":46515,"active":990}
+{"K":6,"seed":6,"demand":15840,"trips":4270,"tripTime":912529.4000001032,"tripDist":2481066.743867178,"nodeWait":393005.8000000228,"nodePass":46585,"active":970}
+{"K":6,"seed":7,"demand":15860.099999999999,"trips":4366,"tripTime":943728.4000001096,"tripDist":2553293.255942664,"nodeWait":402986.0000000217,"nodePass":47559,"active":967}
+{"K":9,"seed":5,"demand":48526.799999999996,"trips":11846,"tripTime":3464232.000000424,"tripDist":8839301.320567744,"nodeWait":1557078.4000004523,"nodePass":179786,"active":4316}
+{"K":9,"seed":6,"demand":48481.2,"trips":11775,"tripTime":3417986.8000004273,"tripDist":8729985.59590089,"nodeWait":1548803.6000004855,"nodePass":178598,"active":4333}
+{"K":9,"seed":7,"demand":48554.4,"trips":11880,"tripTime":3446956.800000441,"tripDist":8812537.344124464,"nodeWait":1547257.400000431,"nodePass":178653,"active":4288}

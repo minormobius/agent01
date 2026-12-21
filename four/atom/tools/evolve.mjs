@@ -129,14 +129,16 @@ function kappaFactor4(g) { const lt = Array.from({ length: 21 }, (_, i) => 5 + 0
    heavier ones as an inert stand-in, the network's heaviest nucleus (declared). kappa: a factor on the structure's
    opacity, κ with the metals over κ without, from surface.js / metals.js on a grid of T and ρ at the gas's start (fixed
    in time; declared), bound–free only when the seeds are in (their free–free already counts in kappaFF4's Σ n Z²). */
-function fourWorld(Grel, s, ff = 1, plasma = false, gen2 = null) {
-  const sh = shell4(s, "ladder", { screen: plasma }), iP = sh.I["1-1"], A = sh.AS, Z = sh.ZS;
+function fourWorld(Grel, s, ff = 1, plasma = false, gen2 = null, fastYr = 1) {
+  const sh = shell4(s, "ladder", { screen: plasma, fastYr }), iP = sh.I["1-1"], A = sh.AS, Z = sh.ZS;
   const X0 = { "1-1": 0.75 * (gen2?.seeds ? 1 - gen2.Z : 1), "2-4": 0.25 * (gen2?.seeds ? 1 - gen2.Z : 1) };
   if (gen2?.seeds) { const top = sh.SPEC.at(-1); for (const [z, share] of Object.entries(gen2.mix)) { const k = [`${z}-${2 * z}`, `${z}-${2 * z + 1}`, `${z}-${2 * z - 1}`].find((x) => sh.SPEC.includes(x)) ?? top; X0[k] = (X0[k] ?? 0) + gen2.Z * share; } }
   // kfPow: the metals' opacity factor raised to this power; 1 always, except while the zero-age solve continues in it
   const init = sh.fromX(X0), kf = gen2?.kappa ? kappaFactor4(gen2) : null; let kfPow = 1;
-  const parts = (y) => { let X = y[iP] * A[iP], He = 0, ions = 0, zz = 0; for (let i = 0; i < sh.NS; i++) { const x = y[i] * A[i]; zz += y[i] * Z[i] * Z[i]; if (i === iP) continue; if (Z[i] <= 2) He += x; else ions += y[i]; } return { X, He, ions, zz }; };
-  const comp = (y) => { const p = parts(y); return { X: p.X, Y: p.He, Z: 14 * p.ions }; }; // rhoOf counts ions as X + Y/4 + Z/14
+  const parts = (y) => { let X = y[iP] * A[iP], He = 0, ions = 0, zz = 0, ye = 0, yi = 0; for (let i = 0; i < sh.NS; i++) { const x = y[i] * A[i]; zz += y[i] * Z[i] * Z[i]; ye += y[i] * Z[i]; yi += y[i]; if (i === iP) continue; if (Z[i] <= 2) He += x; else ions += y[i]; } return { X, He, ions, zz, ye, yi }; };
+  // ye, yi: electrons and ions per nucleon mass, counted species by species (audit F02: X, Y, Z alone made every
+  // non-proton with Z ≤ 2 a helium-4 and every nucleus Z/A = 1/2); X, Y, Z stay for what reads them (the envelope's ratios)
+  const comp = (y) => { const p = parts(y); return { X: p.X, Y: p.He, Z: 14 * p.ions, ye: p.ye, yi: p.yi }; };
   // Tburn: shells cooler than this neither burn nor enter the structure's energy law. Ours' 2 MK sits far below the Sun's
   // burning; a 4D core at s 1.8–1.85 burns at 2.5–3.5 MK, so a 2 MK cut switched shells on and off as the star moved and
   // stalled the solve mid-life (evolve4-1/2, G 1e-11/1e-14). shell4.js gives nothing below 1 MK anyway.
@@ -145,10 +147,10 @@ function fourWorld(Grel, s, ff = 1, plasma = false, gen2 = null) {
   // fit: where the shooting meets (mass fraction; ours 0.5). In a 4D core at 2.5–3.5 MK a change of 10⁻⁵ in ln T_c grew
   // ×300 by mid-mass, so the Jacobian went near-singular (P_c and T_c columns parallel) and Newton overshot: the mid-life
   // stall of evolve4-1/2. Meeting at 0.2 of the mass, the stalled G 1e-11 s 1.85 star runs on with no failed solve.
-  return { name: `4D s ${s} G ${Grel} ff ${ff}`, d: 4, Tburn: 1e6, loose: +(process.env.LOOSE ?? 5e-4), fit: 0.2, G: G0 * Grel, pinned: true, Mch: fourNet(Grel, s, "ladder", ff).Mch, init: () => Float64Array.from(init), H: (y) => y[iP] * A[iP], comp,
-    kappa: (rho, T, y) => { const p = parts(y); return kappaFF4({ X: p.X, Y: p.zz - p.X, Z: 0 }, ff, { plasma })(rho, T) * (kf ? kf(rho, T) ** kfPow : 1); },
+  return { name: `4D s ${s} G ${Grel} ff ${ff}`, d: 4, fastYr, setFast: (yr) => sh.setFast(yr), Tburn: 1e6, loose: +(process.env.LOOSE ?? 5e-4), fit: 0.2, G: G0 * Grel, pinned: true, Mch: fourNet(Grel, s, "ladder", ff).Mch, init: () => Float64Array.from(init), H: (y) => y[iP] * A[iP], comp,
+    kappa: (rho, T, y) => { const p = parts(y); return kappaFF4({ X: p.X, Y: p.zz - p.X, Z: 0, ye: p.ye }, ff, { plasma })(rho, T) * (kf ? kf(rho, T) ** kfPow : 1); },
     ...(kf ? { setKfPow: (q) => { kfPow = q; } } : {}),
-    kcomp: (y) => { const p = parts(y); return { X: p.X, Y: p.zz - p.X, Z: 0 }; }, kappaC: (rho, T, c) => kappaFF4(c, ff, { plasma })(rho, T) * (kf ? kf(rho, T) ** kfPow : 1), // Y here carries Σ n Z² less hydrogen's
+    kcomp: (y) => { const p = parts(y); return { X: p.X, Y: p.zz - p.X, Z: 0, ye: p.ye }; }, kappaC: (rho, T, c) => kappaFF4(c, ff, { plasma })(rho, T) * (kf ? kf(rho, T) ** kfPow : 1), // Y here carries Σ n Z² less hydrogen's
     eps: (rho, T, y) => sh.eps(rho, T, y), dHdt: (rho, T, y) => sh.dYdt(rho, T, y)[iP] * A[iP],
     // a stirred zone's burning, one model for the structure and the burn. Species that live longer than the zone's turnover
     // are mixed (the zone's mean abundance); faster ones sit in local equilibrium, shell by shell, on top of those. The
@@ -170,10 +172,10 @@ function fourWorld(Grel, s, ff = 1, plasma = false, gen2 = null) {
     // the first star: from the zero-age sequence's own star at this mass where mainseq.mjs net has one (its centre, size
     // and light as Newton's guess; a ladder star far from the analogue can defeat firstStar's search), else firstStar
     first: (M) => { const o = { ...fourNet(Grel, s, "ladder", ff), fit: 0.2 };
-      // the zero-age guess: the network sequence's star at this mass, else its nearest within 30% (G 1e-11 s 1.6 / 1.85's
+      // the zero-age guess: the network sequence's star at this mass, else its nearest within 50% (30% until 2026-12-16; a stalled ladder can leave its analogue 37% from the nearest row, G 1e-14 s 1.6 in lifetimes-he3-2) (G 1e-11 s 1.6 / 1.85's
       // analogues, 0.283 / 0.202 M_Ch, sit between rows 0.25–0.32 and just past 0.20; firstStar alone failed on both)
       const nf = path.join(DIR, `net-${Grel}-${s}-ladder-ff${ff}.json`), rows = existsSync(nf) ? JSON.parse(readFileSync(nf, "utf8")).rows.filter((r) => r.Pc && r.L) : [];
-      const row = rows.find((r) => Math.abs(r.M / M - 1) < 0.01) ?? rows.filter((r) => Math.abs(Math.log(r.M / M)) < Math.log(1.3)).sort((a, b) => Math.abs(Math.log(a.M / M)) - Math.abs(Math.log(b.M / M)))[0] ?? null;
+      const row = rows.find((r) => Math.abs(r.M / M - 1) < 0.01) ?? rows.filter((r) => Math.abs(Math.log(r.M / M)) < Math.log(1.5)).sort((a, b) => Math.abs(Math.log(a.M / M)) - Math.abs(Math.log(b.M / M)))[0] ?? null;
       if (row) { const g0 = [Math.log(row.Pc), Math.log(row.Tc), Math.log(row.R), Math.log(row.L)], a = star({ ...o, M }, g0); if (a.ok) { const t = toPinned({ ...o, M }, a); if (t.ok) return t; }
         // else walk the mass from the row's star to M (Newtonian g), each solve guessing from the last, then pin gravity
         let p = star({ ...o, M: row.M }, g0); for (let k = 1; p.ok && k <= 8; k++) { const mk = row.M * (M / row.M) ** (k / 8), q = star({ ...o, M: mk }, p.p); if (!q.ok) { p = q; break; } p = q; }
@@ -327,11 +329,11 @@ function evolve(W, M, { dX = 0.01, tmax = 20 * GYR, Hstop = 1e-3, guess, label, 
   // the zero-age star on the shell laws, from the first star on the network's law: directly, or, where the two laws
   // disagree too much for Newton (G 1e-11 s 1.5152: on the first star's profile the shell laws burn 80× the network's law), by
   // continuation: the shell laws scaled until they balance the first star's own light, then the scale walked to 1
-  function firstShell(s0) { const at = sample(W, M, S, s0).rows, d = solve(W, M, S, s0.p, at, s0.f ?? null); if (d.s.ok) return d;
-    const lnuc = at.reduce((t, r, j) => t + WQ[j] * (r.T > (W.Tburn ?? 2e6) ? W.eps(r.rho, r.T, S[j]).eps : 0), 0) * M; let k = s0.L / lnuc;
+  function firstShell(s0, Mx = M) { const at = sample(W, Mx, S, s0).rows, d = solve(W, Mx, S, s0.p, at, s0.f ?? null); if (d.s.ok) return d;
+    const lnuc = at.reduce((t, r, j) => t + WQ[j] * (r.T > (W.Tburn ?? 2e6) ? W.eps(r.rho, r.T, S[j]).eps : 0), 0) * Mx; let k = s0.L / lnuc;
     if (process.env.DEBUG_SOLVE) console.log(`    first star L ${s0.L.toExponential(3)}, shell laws give ${lnuc.toExponential(3)} on its profile (×${k.toPrecision(3)}); direct solve ${d.s.why}, residual ${d.s.res?.toExponential(2)}`);
-    if (!(k > 0) || Math.abs(Math.log(k)) < 1e-3) return d; let cur = solve(W, M, S, s0.p, at, s0.f ?? null, k); if (process.env.DEBUG_SOLVE) console.log(`    scaled solve: ${cur.s.ok ? "ok" : cur.s.why + " " + cur.s.res?.toExponential(2)}`); if (!cur.s.ok) return d; let step = 0.5;
-    while (k !== 1) { const kn = k > 1 ? Math.max(1, k * Math.exp(-step)) : Math.min(1, k * Math.exp(step)), t = solve(W, M, S, cur.s.p, cur.at, cur.f, kn); if (!t.s.ok) { step /= 2; if (step < 1e-3) return t; continue; }
+    if (!(k > 0) || Math.abs(Math.log(k)) < 1e-3) return d; let cur = solve(W, Mx, S, s0.p, at, s0.f ?? null, k); if (process.env.DEBUG_SOLVE) console.log(`    scaled solve: ${cur.s.ok ? "ok" : cur.s.why + " " + cur.s.res?.toExponential(2)}`); if (!cur.s.ok) return d; let step = 0.5;
+    while (k !== 1) { const kn = k > 1 ? Math.max(1, k * Math.exp(-step)) : Math.min(1, k * Math.exp(step)), t = solve(W, Mx, S, cur.s.p, cur.at, cur.f, kn); if (!t.s.ok) { step /= 2; if (step < 1e-3) return t; continue; }
       cur = t; k = kn; step = Math.min(1, step * 1.5); console.log(`${label} zero age by continuation: shell laws ×${k.toFixed(3)}, L ${cur.s.L.toExponential(4)} W, Tc ${(cur.s.Tc / 1e6).toFixed(2)} MK`); }
     return cur; }
   const s0 = C ? null : W.first ? W.first(M) : star({ d: W.d, M, G: W.G, comp: W.comp(S[0]), eps: (rho, T) => W.eps(rho, T, S[0]).eps, kappa: (rho, T) => W.kappa(rho, T, S[0]), ...(W.envelope ? { envelope: W.envelope(M) } : {}) }, guess);
@@ -341,6 +343,8 @@ function evolve(W, M, { dX = 0.01, tmax = 20 * GYR, Hstop = 1e-3, guess, label, 
   // (f2bfbd11b) made the G 1e-11 s 1.5152 Sun analogue's first star 1.7× brighter, and at 0.2 of the mass its continuation's
   // first scaled solve no longer integrates; at 0.3 the star solves directly
   function firstShellAny(s0) { const r = firstShell(s0); if (r.s.ok) return r; const f0 = W.fit;
+    // walkfrom=<M_Ch> (or WALK_FIRST=1 in the sandbox): the mass walk first, from that lighter star (one known to start)
+    if (W.walkFrom || process.env.WALK_FIRST) { const w = walkMass(W.walkFrom); if (w?.s.ok) return w; }
     for (const fit of [0.3, 0.1, 0.5]) { if (fit === f0) continue; W.fit = fit; const t = firstShell(s0); W.fit = f0; if (!t.s.ok) continue;
       const back = solve(W, M, S, t.s.p, t.at, t.f), use = back.s.ok ? back : t; console.log(`${label}: the zero-age star solved meeting at ${fit} of the mass (not at ${f0 ?? 0.5})${back.s.ok ? `, then at ${f0 ?? 0.5} from there` : `; kept as solved at ${fit}`}`); return use; }
     // a second-generation star much more opaque than its primordial first star (gen2=band at Z 0.1: ×9–16): continue in
@@ -349,7 +353,27 @@ function evolve(W, M, { dX = 0.01, tmax = 20 * GYR, Hstop = 1e-3, guess, label, 
       while (lam < 1) { const ln = Math.min(1, lam + step); W.setKfPow(ln); const t = solve(W, M, S, cur.s.p, cur.at, cur.f); if (!t.s.ok) { step /= 2; if (step < 1e-3) { W.setKfPow(1); return t; } continue; }
         cur = t; lam = ln; step = Math.min(0.25, step * 1.5); }
       console.log(`${label}: the zero-age star solved by continuation in the metals' opacity`); return cur; }
-    return r; }
+    // a heavy star whose continuation stalls (he3f, 2026-12-17: G 1e-17 s 1.5152 2.0, s 1.55 1.6 / 2.0 / 2.5 / 4.0 M_Ch; on the
+    // first star's profile the shell laws burn ~80× its light and the scale's walk two-cycles near 0.6): solve a lighter star
+    // of the same fresh gas that starts, then walk the mass up to M on the shell laws, each solve from the last (its
+    // unknowns ln Pc, ln Tc, ln R, ln L; pinned gravity carried at the same fraction of the mass)
+    return walkMass() ?? r; }
+  function walkMass(Mfrom = null) {
+    if (W.first) for (let fr = Mfrom ? Mfrom / M : 0.8; fr >= 0.3; fr = Mfrom ? 0 : fr * 0.8) { const M0 = M * fr, a = W.first(M0); if (!a?.ok) continue; const b = firstShell(a, M0); if (!b.s.ok) continue;
+      console.log(`${label}: the zero-age star solved at ${fr.toFixed(3)} of the mass; walking the mass up`);
+      let cur = b, m = M0, step = Math.log(1 / fr) / 4;
+      while (m < M) { const mn = Math.min(M, m * Math.exp(step)), fo = cur.f, fs = fo ? (x) => fo((x * m) / mn) : null, t = solve(W, mn, S, cur.s.p, cur.at, fs);
+        if (!t.s.ok) { step /= 2; if (step < 2e-3) break; continue; }
+        cur = t; m = mn; step = Math.min(Math.log(1 / fr) / 2, step * 1.5); console.log(`${label} zero age by mass: ${(m / M).toFixed(4)} of the mass, L ${cur.s.L.toExponential(4)} W, Tc ${(cur.s.Tc / 1e6).toFixed(2)} MK`); }
+      if (m === M && cur.s.ok) { const back = solve(W, M, S, cur.s.p, cur.at, cur.f); return back.s.ok ? back : cur; } }
+    return null; }
+  // fast= (4D; fastYr, default 1): the structure's steady-state cut. A wider cut can't start from fresh gas (helium-3 at
+  // equilibrium at once: the shell laws burn 2–2.5× the first star's light and the zero-age solve fails), so the zero-age
+  // star is solved at the 1-yr cut and the settling widens it with its step (a species living less than the burn is in
+  // balance by its end; a tenth of the step kept the radiative G 1e-11 s 1.6 star flip-flopping to 800 yr), until it reaches
+  // fastYr; a resumed run takes fastYr at once. zfast=<yr> moves the zero-age solve's cut (default 1): the cut is per shell,
+  // so a species whose life crosses it in the core makes the energy law jump there (a suspect for walls in the mass walk)
+  const FASTYR = W.fastYr ?? 1; if (W.setFast) W.setFast(C ? FASTYR : (W.zfast ?? 1));
   let { s, f: grav } = C ? { s: s1, f: g1 } : firstShellAny(s0);
   if (!s.ok) throw new Error(`zero-age star didn't solve with shell laws (${s.why})`);
   let smp = sample(W, M, S, s), dtLast = C ? C.dtLast : 1e3 * YR, eBal = null, balRef = 1, lgrav = null, booksOff = 0, gOff = false;
@@ -367,9 +391,12 @@ function evolve(W, M, { dX = 0.01, tmax = 20 * GYR, Hstop = 1e-3, guess, label, 
   // settling (settle > 0 years): fresh gas has none of its burning's intermediates; burn the shells for 10², 2 × 10², …
   // years up to `settle` at the star's own conditions, re-solving each time, and only then start the clock, so the
   // zero-age star has its short- and middle-lived nuclei in balance (the usual zero-age convention)
-  const settled = C ? C.settled : []; for (let tp = 1e2, fails = 0; !C && tp <= settle * 1.0001; ) { const b = burnAll(W, S, smp, tp * YR), Sn = mix(b.S, smp.stir), f = solve(W, M, Sn, s.p, smp.rows, grav);
+  // with zfast=, settling starts at that cut and widens it with its step from there (a cut that jumps from zfast to 10² yr in
+  // one step lands back on the steps zfast avoided); without, as before: 10² yr, the cut at max(1 yr, the step)
+  const Z0 = W.zfast ?? 1, settled = C ? C.settled : []; for (let tp = W.zfast ?? 1e2, fails = 0; !C && tp <= settle * 1.0001; ) { if (W.setFast) W.setFast(Math.min(FASTYR, Math.max(Z0, tp))); const b = burnAll(W, S, smp, tp * YR), Sn = mix(b.S, smp.stir), f = solve(W, M, Sn, s.p, smp.rows, grav);
     if (!f.s.ok) { if (++fails > 6) throw new Error(`settling failed at ${tp.toPrecision(3)} yr (${f.s.why})`); tp /= 2; continue; } fails = 0;
     S = mix(Sn, sample(W, M, Sn, f.s).stir); s = f.s; grav = f.f; smp = sample(W, M, S, s); settled.push({ yr: tp, L: s.L, Tc: s.Tc, H: W.H(S[0]) }); console.log(`${label} settling ${tp.toPrecision(3)} yr: L ${s.L.toExponential(4)} W, Tc ${(s.Tc / 1e6).toFixed(2)} MK, central H ${W.H(S[0]).toFixed(5)}`); dtLast = tp * YR / 4; tp *= 2; }
+  if (W.setFast) W.setFast(FASTYR);
   const track = C ? C.track : [], profiles = C ? C.profiles : [], keepProf = (s, smp) => profiles.push({ tGyr: t / GYR, R: s.R, L: s.L, rows: smp.rows.filter((_, j) => j % 10 === 0).map((r, i) => ({ q: r.q, r: +r.r.toPrecision(5), T: +r.T.toPrecision(5), rho: +r.rho.toPrecision(5), l: +r.l.toPrecision(5), H: +W.H(S[i * 10]).toPrecision(5), stir: smp.stir[i * 10], ...Object.fromEntries(Object.entries(W.extra(S[i * 10])).map(([k, v]) => [k, +v.toPrecision(4)])) })) });
   const keep = () => { const c = smp.rows[0], e = smp.rows.map((r, j) => W.eps(r.rho, r.T, S[j])), lpp = e.reduce((a, x, j) => a + WQ[j] * x.pp, 0), lcno = e.reduce((a, x, j) => a + WQ[j] * x.cno, 0);
     const lq = (f) => { for (let j = 1; j <= NQ; j++) if (smp.rows[j].l >= f) return QS[j]; return 1; };
@@ -486,7 +513,7 @@ if (cmd === "ours") {
   // plasma: the charge law's plasma, on by default: the lens vacuum's cutoff in the opacity (mainseq.js kappaFF4) and
   // screening of the network's rates (shell4.js, atom/js/screen.js); its runs' files carry -lp
   const kv = Object.fromEntries(args.filter((a) => a.includes("=")).map((a) => a.split("="))), pos = args.filter((a) => !a.includes("="));
-  const Grel = +pos[0], sv = +pos[1], ff = +(kv.ff ?? 1), dX = +(pos[3] ?? 0.01), tmax = kv.tmax ? +kv.tmax * GYR : 200 * GYR, plasma = kv.plasma !== "0", Hstop = +(kv.Hstop ?? 1e-3), gen2 = kv.gen2 ? gen2Of(kv, Grel, sv) : null, W = fourWorld(Grel, sv, ff, plasma, gen2), t0 = Date.now(); W.grav = kv.grav === "1"; W.ledoux = kv.ledoux ? +kv.ledoux : 0; if (kv.fit) W.fit = +kv.fit; if (kv.loose) W.loose = +kv.loose; if (kv.relax) { W.relax = kv.relax !== "0"; if (+kv.relax > 1) W.relaxN = +kv.relax; } if (kv.baltol) W.baltol = +kv.baltol; if (kv.balmax) W.balmax = +kv.balmax; if (kv.cool) { const c0 = W.comp(W.init()), E = makeEnvelope(4, { X: c0.X, Y: c0.Y, Z: 0, ff, alpha: kv.cool === "1" ? 1.61 : +kv.cool }); W.cool = { gas: E.gas, nabla: E.nabla, photosphere: E.photosphere }; }
+  const Grel = +pos[0], sv = +pos[1], ff = +(kv.ff ?? 1), dX = +(pos[3] ?? 0.01), tmax = kv.tmax ? +kv.tmax * GYR : 200 * GYR, plasma = kv.plasma !== "0", Hstop = +(kv.Hstop ?? 1e-3), gen2 = kv.gen2 ? gen2Of(kv, Grel, sv) : null, W = fourWorld(Grel, sv, ff, plasma, gen2, +(kv.fast ?? 1)), t0 = Date.now(); W.grav = kv.grav === "1"; W.ledoux = kv.ledoux ? +kv.ledoux : 0; if (kv.fit) W.fit = +kv.fit; if (kv.walkfrom) W.walkFrom = +kv.walkfrom * W.Mch; if (kv.zfast) W.zfast = +kv.zfast; if (kv.burn === "legacy") process.env.BURN4 = "legacy"; if (kv.loose) W.loose = +kv.loose; if (kv.relax) { W.relax = kv.relax !== "0"; if (+kv.relax > 1) W.relaxN = +kv.relax; } if (kv.baltol) W.baltol = +kv.baltol; if (kv.balmax) W.balmax = +kv.balmax; if (kv.cool) { const c0 = W.comp(W.init()), E = makeEnvelope(4, { X: c0.X, Y: c0.Y, Z: 0, ff, alpha: kv.cool === "1" ? 1.61 : +kv.cool }); W.cool = { gas: E.gas, nabla: E.nabla, photosphere: E.photosphere }; }
   let m = pos[2]; if (m === "sun") { const GR = JSON.parse((await import("node:fs")).readFileSync(new URL("../../papers/p2/data/gravity.json", import.meta.url), "utf8")).runs, r = GR.find((x) => x.G === Grel && x.s === sv); if (!r?.sun) throw new Error(`no Sun analogue at G ${Grel}, s ${sv} in gravity.json`); m = r.sun.m; }
   m = +m; const file = path.join(DIR, `evolve-four-${pos[0]}-${pos[1]}-${(+m).toPrecision(4)}${ff !== 1 ? `-ff${ff}` : ""}${plasma ? "-lp" : ""}${gen2 ? `-g2${kv.gen2}-Z${gen2.Z}-${gen2.seeds ? "s" : ""}${gen2.kappa ? "k" : ""}` : ""}${W.grav ? "-eg" : ""}${W.ledoux ? `-ld${W.ledoux}` : ""}${dX !== 0.01 ? `-dX${dX}` : ""}${NQ !== 400 ? `-nq${NQ}` : ""}${kv.Hstop ? `-Hs${kv.Hstop}` : ""}${kv.tmax ? `-to${kv.tmax}` : ""}${kv.tag ? `-t${kv.tag}` : ""}.json`);
   const r = evolve(W, m * W.Mch, { dX, tmax, Hstop, from: kv.from ?? null, gravAfter: +(kv.gravAfter ?? 0), settle: +(kv.settle ?? 1e6), ckpt: file.replace(/\.json$/, ".ckpt.json"), label: `4D G ${Grel} s ${sv} ${m.toPrecision(4)} M_Ch` });

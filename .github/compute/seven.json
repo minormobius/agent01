@@ -1,0 +1,29 @@
+{
+ "run": "four-7",
+ "why": "Four dimensions, seventh queue. Round four-6: no chain finished layer 9. The chain held at 0.25 went from 60% to 67% (gap 0.243, steps back up to 0.023); the three held at 0.35 are at 34%, 31% and 36% (the third gained 0.3% with steps of 0.0006); the fast chain is at 23%, and the chain held at 0.5, which looked stalled, gained 4% and is at 28%. The chain held at 0.6 finished eight layers and is 6% into the ninth. No chain has gained under 1% two rounds running, so all seven resume. Same commands and --out names.",
+ "minutes": 330,
+ "groups": [
+  {
+   "name": "nine-a",
+   "cmds": [
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.35 --out four/a-cap35",
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.35 --seed 1 --out four/a-cap35-s1"
+   ]
+  },
+  {
+   "name": "nine-b",
+   "cmds": [
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.35 --seed 2 --out four/a-cap35-s2",
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.25 --out four/b-cap25"
+   ]
+  },
+  {
+   "name": "eight",
+   "cmds": [
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.5 --out four/b-cap50",
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.35 --dmax 0.1 --out four/a-cap35-fast",
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.6 --out four/b-cap60"
+   ]
+  }
+ ]
+}

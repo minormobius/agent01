@@ -1,4 +1,4 @@
-/* The second generation's lives against the first's, per mass (paper 2 section 5, v2): what galaxy4.mjs needs to let a
+/* The second generation's lives against the first's, per mass (paper 4 section 5, v2): what galaxy4.mjs needs to let a
    galaxy's own metals slow its stars. From the final run's first-generation Ledoux tracks (-lp-eg-ld0.02-tv3) and
    evolve4-29's second-generation ladders (G 10⁻¹⁷, s 1.5152 and 1.55, born with the heavy equilibrium band at Z 0.02 and
    0.1: -lp-g2band-Z<Z>-sk-eg-ld0.02-tg3), per star:

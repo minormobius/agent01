@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "esbuild": "^0.25.12",
+    "fflate": "^0.8.2",
+    "three": "^0.180.0"
+  },
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/app.mjs --bundle --format=esm --target=es2021 --minify --outfile=../../apartment/app.js",
+    "test": "node validate.mjs"
+  }
+}

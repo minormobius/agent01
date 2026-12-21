@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="mino-landing" content="1">
 <title>minomobi</title>
-<meta name="description" content="Five hundred small websites, one door. Generators, lenses on Bluesky, an O'Neill cylinder, medieval tales, math explainers, a universe in four dimensions, and the tools that built them.">
+<meta name="description" content="Over 500 small websites, one door. Explore Europa’s ice, drive through a four-dimensional city, read medieval tales or browse Bluesky through a new lens.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="minomobi">
 <meta property="og:title" content="minomobi">
-<meta property="og:description" content="Five hundred small websites, one door. Generators, lenses on Bluesky, an O'Neill cylinder, medieval tales, math explainers, a universe in four dimensions, and the tools that built them.">
-<meta property="og:image" content="https://mino.mobi/og.png?v=3">
+<meta property="og:description" content="Over 500 small websites, one door. Explore Europa’s ice, drive through a four-dimensional city, read medieval tales or browse Bluesky through a new lens.">
+<meta property="og:image" content="https://mino.mobi/og.png?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The whole of mino.mobi as one radial tree: seven wings, the hubs inside them, and every page beneath.">
 <meta property="og:url" content="https://mino.mobi/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="minomobi">
-<meta name="twitter:description" content="Five hundred small websites, one door.">
-<meta name="twitter:image" content="https://mino.mobi/og.png?v=3">
+<meta name="twitter:description" content="Over 500 small websites, one door.">
+<meta name="twitter:image" content="https://mino.mobi/og.png?v=4">
 <link rel="canonical" href="https://mino.mobi/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -50,10 +50,12 @@
 .week h3{font-size:.72rem;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:6px}
 .week ul{list-style:none;margin:0;padding:0;font-size:.9rem}
 .week li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:5px 0;border-top:1px solid var(--line-2);align-items:baseline}
+.week li[hidden]{display:none}
 .week li:first-child{border-top:0}
 .week li .d{font-family:var(--mono);font-size:.72rem;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums}
 .week li a{font-weight:600;color:var(--ink)}
 .week li span.s{color:var(--ink-3);font-size:.82rem;margin-left:6px}
+.week .more button{background:none;border:0;padding:4px 0;color:var(--accent);font:inherit;cursor:pointer}
 .week .more{font-size:.8rem;color:var(--ink-3);margin-top:6px;font-family:var(--mono)}
 
 /* shelf */
@@ -66,7 +68,7 @@
 .kind .kh h2{font-size:1.5rem}
 .kind .kh p{margin:0;color:var(--ink-3);font-size:.9rem}
 .kind .kh .n{font-family:var(--mono);font-size:.74rem;color:var(--ink-3);margin-left:auto}
-.hubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.hubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:12px}
 .hub{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .hub.pinned{border-color:var(--w);box-shadow:var(--shadow);grid-column:1/-1}
 .hub{border-left:3px solid var(--w)}
@@ -140,7 +142,7 @@ noscript p{padding:24px 0;color:var(--ink-2)}
   <div class="hero">
     <svg id="sun" viewBox="0 0 1240 900" role="img" aria-label="Every page on mino.mobi as one radial tree"></svg>
     <aside class="side">
-      <div class="tagline" id="tagline">Five hundred small websites, one door.<small id="counts"></small></div>
+      <div class="tagline" id="tagline">Over 500 small websites, one door.<small id="counts"></small></div>
       <div class="crumbs" id="crumbs"><span class="hint">hover the figure · click to go</span></div>
       <div class="week"><h3>This week</h3><ul id="week"></ul><div class="more" id="week-more"></div></div>
     </aside>
@@ -210,11 +212,24 @@ noscript p{padding:24px 0;color:var(--ink-2)}
   document.getElementById('counts').textContent = (R.wings||[]).length + ' wings · ' + S.after.hubs + ' hubs · ' + S.after.sites + ' sites · ' + (S.space||{}).reachable + ' pages · ' + R.generated;
   document.getElementById('gen').textContent = R.generated;
   var wk = R.thisWeek || [], ul = document.getElementById('week');
-  ul.innerHTML = wk.slice(0, 9).map(function(w){
+  ul.innerHTML = wk.map(function(w, i){
     var m = byId[w.door], name = m ? (m.label || m.n) : w.surface, url = m ? href(m) : w.url;
-    return '<li><div><a href="'+esc(url)+'">'+esc(name)+'</a>'+(m && m.top && m.top !== 'sites' && m.top !== name ? '<span class="s">in '+esc(m.top)+'</span>' : '')+'</div><span class="d">'+esc(w.last.slice(5))+' · '+w.total+'</span></li>';
+    return '<li' + (i >= 9 ? ' hidden' : '') + '><div><a href="'+esc(url)+'">'+esc(name)+'</a>'+(m && m.top && m.top !== 'sites' && m.top !== name && m.top !== w.surface ? '<span class="s">in '+esc(m.top)+'</span>' : '')+'</div><span class="d">'+esc(w.last.slice(5))+' · '+w.total+(w.total === 1 ? ' commit' : ' commits')+'</span></li>';
   }).join('');
-  document.getElementById('week-more').textContent = wk.length > 9 ? '+' + (wk.length - 9) + ' more surfaces touched in the last seven days' : (wk.length ? wk.length + ' surfaces touched in the last seven days' : 'a quiet week');
+  var moreWeek = document.getElementById('week-more');
+  if (wk.length > 9) {
+    var toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.setAttribute('aria-controls', 'week');
+    function expandWeek(open){
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? 'Show fewer' : 'Show ' + (wk.length - 9) + ' more';
+      Array.prototype.forEach.call(ul.children, function(li, i){ li.hidden = !open && i >= 9; });
+    }
+    toggle.addEventListener('click', function(){ expandWeek(toggle.getAttribute('aria-expanded') !== 'true'); });
+    expandWeek(false);
+    moreWeek.appendChild(toggle);
+  } else if (!wk.length) moreWeek.textContent = 'a quiet week';
 
   // ---- shelf --------------------------------------------------------------
   var hubs = tops.filter(function(t){ return t.id !== 'sites'; });
@@ -227,7 +242,7 @@ noscript p{padding:24px 0;color:var(--ink-2)}
     var shown = list.slice(0, limit), rest = list.slice(limit);
     function chip(m, extra){ return '<a class="chip'+(extra?' hidden extra':'')+(m.isNew?' new':'')+(m.dead?' dead':'')+'" href="'+esc(href(m))+'" data-k="'+esc(m.id+' '+m.n+' '+(m.d||''))+'"'+(m.dead?' title="dead as of the last probe ('+esc(m.dead)+')"':'')+'>'+esc(m.n)+'</a>'; }
     return shown.map(function(m){ return chip(m, false); }).join('')
-      + (rest.length ? '<span class="chip more" data-more="1">+'+rest.length+'</span>' + rest.map(function(m){ return chip(m, true); }).join('') : '');
+      + (rest.length ? '<button class="chip more" type="button" aria-label="Show all pages">+'+rest.length+'</button>' + rest.map(function(m){ return chip(m, true); }).join('') : '');
   }
   function hubCard(t){
     var pages = hubPages(t), deep = hubDeep(t), tech = hubTech(t);
@@ -251,7 +266,7 @@ noscript p{padding:24px 0;color:var(--ink-2)}
     var ss = (byTop.sites||[]).filter(function(m){ return m.depth === 1 && live(m) && m.wing === w.id; });
     if (!hs.length && !ss.length) return;
     var pages = hs.reduce(function(a,t){ return a + (byTop[t.id]||[]).length; }, 0) + ss.length;
-    html += '<section class="kind" id="wing-'+esc(w.id)+'" data-wing="'+esc(w.id)+'" style="--w:'+WING[w.id]+'"><div class="kh"><h2><i></i>'+esc(w.label)+'</h2><p>'+esc(w.blurb||'')+'</p><span class="n">'+hs.length+' hubs · '+ss.length+' sites · '+pages+' pages</span></div>'
+    html += '<section class="kind" id="wing-'+esc(w.id)+'" data-wing="'+esc(w.id)+'" style="--w:'+WING[w.id]+'"><div class="kh"><h2><i></i>'+esc(w.label)+'</h2><p>'+esc(w.blurb||'')+'</p><span class="n">'+hs.length+(hs.length === 1 ? ' hub' : ' hubs')+' · '+ss.length+(ss.length === 1 ? ' site' : ' sites')+' · '+pages+' pages</span></div>'
       + (hs.length ? '<div class="hubs">'+hs.map(hubCard).join('')+'</div>' : '')
       + (ss.length ? '<div class="sites">'+ss.map(siteRow).join('')+'</div>' : '')
       + '</section>';
@@ -277,12 +292,22 @@ noscript p{padding:24px 0;color:var(--ink-2)}
     if (!s) document.getElementById('counts').textContent = countsDefault;
     var any = false;
     Array.prototype.forEach.call(shelf.querySelectorAll('.hub, .site'), function(el){
-      var hit = !s || el.dataset.k.indexOf(s) >= 0;
+      var chips = el.querySelectorAll('.chip[data-k]');
+      var matching = function(c){ return c.dataset.k.toLowerCase().indexOf(s) >= 0; };
+      var hit = !s || el.dataset.k.indexOf(s) >= 0 || Array.prototype.some.call(chips, matching);
       el.classList.toggle('hidden', !hit);
       if (hit) any = true;
-      if (s && hit && el.classList.contains('hub')) {
-        // open matching chips so the page that matched is visible
-        Array.prototype.forEach.call(el.querySelectorAll('.chip.extra'), function(c){ c.classList.toggle('hidden', (c.dataset.k||'').toLowerCase().indexOf(s) < 0); });
+      // Reveal matches without collapsing a list the visitor already expanded.
+      var more = el.querySelector('.chip.more');
+      if (more) {
+        var hidden = 0;
+        Array.prototype.forEach.call(el.querySelectorAll('.chip.extra'), function(c){
+          var hide = !s || !matching(c);
+          c.classList.toggle('hidden', hide);
+          if (hide) hidden++;
+        });
+        more.textContent = '+' + hidden;
+        more.classList.toggle('hidden', !hidden);
       }
     });
     Array.prototype.forEach.call(shelf.querySelectorAll('.kind'), function(sec){ sec.classList.toggle('hidden', !sec.querySelector('.hub:not(.hidden), .site:not(.hidden)')); });

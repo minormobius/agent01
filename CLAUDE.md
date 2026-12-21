@@ -86,9 +86,20 @@ do it; you do not need to do anything but the first step below:
   (gitignored, `.assetsignore`d, lost with the container).
 
 **At the start of a session, attach the corpus repo:** `add_repo` with owner `minormobius`, repo
-`chatter`, access `push`. Without it the shipper cannot clone. It logs one line to
-`packages/homunculus/log/ship.log` and does nothing else. Attaching it later in the session
+`chatter`, access `push`. Without it the shipper cannot clone. A third hook,
+`ship-check.mjs`, then blocks your stop once and tells you so: attach the repo, or say in one line
+that it was refused, and carry on. Attaching it later in the session
 is fine, because every ship rewrites the whole session's file.
+
+**Hooks can stop running, and then nothing says so.** The hooks live in this repo's
+`.claude/settings.json`, which loads only while the session's root is this repo. Attaching chatter
+moves the root up to the folder that holds both checkouts, and from then on no hook loads: no
+prompt logged, no ship, no warning (found 2026-12-03; one session's hooks died the minute it
+attached chatter, five days before). `node packages/homunculus/user-hooks.mjs` copies them into
+`~/.claude/settings.json`, which loads anywhere; it's opt-in, run it only when the operator says so. If
+`packages/homunculus/log/prompts.jsonl` hasn't grown since the principal's last message, the hooks
+aren't running; ship by hand with `node packages/homunculus/ship-session.mjs --now`, which ships the
+newest transcript and prints `shipped` or `NOT SHIPPED` (exit 1).
 
 **agent01 is public and must never carry a transcript.** The shipper only writes to its own
 clone at `~/.cache/homunculus-corpus`, outside this repo. Don't copy transcripts into the
@@ -447,6 +458,7 @@ worker are grandfathered: [`docs/OAUTH.md`](docs/OAUTH.md).
   `AAAA 100::` record for the host. `--takeover` also detaches this worker's own custom domain;
   it is for a one-push conversion, so remove it from the workflow once that push has run.
 - **`board-wake` spends model budget on a schedule, from main.** Four times a day it wakes each agent in `.github/board/wake.json` that has a card waiting (the 4D programme: four, kata, ana), runs a Claude Code session on its branch, and pushes the result to that branch (up to `max_budget_usd` a wake, `max_wakes_per_day` an agent). The switch is `enabled` in that file. Its pushes deploy nothing.
+- **`museum-backup` writes to the archive account's PDS** (`MUSEUM_HANDLE` / `MUSEUM_APP_PASSWORD`), daily from main: copies of norvid's simcluster threads, blobs included ([`packages/museum/`](packages/museum/README.md)). Without those secrets it only surveys. A dispatched run is a dry run unless you untick it.
 - **`board-publish` writes to morphyx's PDS** from any `claude/**` or `main` push that touches `.github/board/outbox/`. Records are public and replicated; a later delete does not unpublish. It writes only `com.minomobi.board.*`, never posts or replies.
 - **`loop-*` workflows spend model budget in a chain reaction.** They are inert
   while `.github/loop/config.json` has `enabled: false`; flipping that is the

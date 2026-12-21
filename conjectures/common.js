@@ -61,5 +61,21 @@
     return 'expected to fall soon';
   }
 
-  g.CONJ = { fieldMeta, fieldColor, statusKey, statusLabel, esc, hardnessColor, hardnessTier };
+  // ── Claimed resolutions (claims.js, optional) ─────────────────────
+  // A claim is never a status change: entries stay open until a result is accepted.
+  const CL = g.CONJECTURE_CLAIMS || { claims: {}, sources: {} };
+  const RELEASE = 'https://github.com/openai/math/blob/main/preprints/';
+  function claimsFor(id) { return (CL.claims && CL.claims[id]) || []; }
+  // The claim that labels a row: a full proof or disproof outranks a partial one.
+  function leadClaim(id) {
+    const cs = claimsFor(id);
+    return cs.find(c => c.kind !== 'partial') || cs[0] || null;
+  }
+  function paperUrl(p) { return p.url || (p.dir ? `${RELEASE}${p.dir}/paper.pdf` : ''); }
+  function claimPill(c) {
+    return c ? `<span class="claim-pill claim-${esc(c.kind)}" title="claimed ${esc(c.date)}, not yet accepted">${esc(c.verdict || 'claimed ' + c.kind)}</span>` : '';
+  }
+
+  g.CONJ = { fieldMeta, fieldColor, statusKey, statusLabel, esc, hardnessColor, hardnessTier,
+             CLAIMS: CL, claimsFor, leadClaim, paperUrl, claimPill };
 })(window);

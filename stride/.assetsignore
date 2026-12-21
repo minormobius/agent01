@@ -1,0 +1,10 @@
+.assetsignore
+.gitignore
+.wrangler/
+node_modules/
+tools/
+CLAUDE.md
+launch.py
+experiment.mjs
+package*.json
+wrangler.jsonc

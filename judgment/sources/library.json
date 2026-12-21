@@ -16,6 +16,7 @@
     "formation",
     "judgment",
     "learning",
+    "method",
     "organization",
     "scene",
     "temporal"
@@ -2907,6 +2908,535 @@
       "note": "A lead, not yet assessed. Added 29 November 2026 from external Audit Note 002 (judge.mino.mobi/reviews/); the audit proposes the tier shown, the ranking is not yet changed.",
       "added": "2026-11-29",
       "proposed_tier": "lead"
+    },
+    {
+      "id": "work-143",
+      "rank": 125,
+      "tier": "N",
+      "branch": "economics",
+      "authors": [
+        "Benjamin F. Jones"
+      ],
+      "title": "The Burden of Knowledge and the “Death of the Renaissance Man”: Is Innovation Getting Harder?",
+      "year": "2009",
+      "relevance": "Why judgment is distributed: as knowledge accumulates, expertise narrows and work moves to teams",
+      "links": [
+        {
+          "url": "https://www.kellogg.northwestern.edu/faculty/jones-ben/htm/burdenofknowledge.pdf",
+          "kind": "full",
+          "label": "Author's copy (Kellogg, PDF)"
+        },
+        {
+          "url": "https://doi.org/10.1111/j.1467-937X.2008.00531.x",
+          "kind": "publisher",
+          "label": "DOI (Review of Economic Studies 76(1):283–317)"
+        }
+      ],
+      "status": "verified",
+      "note": "Six facts from US patent micro-data: age at first invention, specialization and team size all rise over time, and specialization and teamwork are greater in deeper fields; a model ties them to a growing educational burden. Bears on the thesis twice: it is the economic reason oversight can't rest on one person who checks everything, and agents that carry the knowledge burden would reverse its prediction (one person directing wide work again). Proposed tier A, beside Hayek (rank 24) and Galbraith (rank 31). Added 6 December 2026 from a Bluesky thread by @elucidating.extradimensional.space (bsky.app/profile/elucidating.extradimensional.space/post/3n3zhgkguhk2c), which cites it for the claim that no single accountable grand knower exists, even in principle.",
+      "added": "2026-12-06",
+      "proposed_tier": "A"
+    },
+    {
+      "id": "work-144",
+      "rank": 126,
+      "tier": "N",
+      "branch": "automation",
+      "authors": [
+        "Luciano Floridi"
+      ],
+      "title": "Technology’s In-Betweeness",
+      "year": "2013",
+      "relevance": "Third-order technology: machines with machines on both sides, and a human at most at the ends",
+      "links": [
+        {
+          "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3859237",
+          "kind": "full",
+          "label": "Author's upload (SSRN)"
+        },
+        {
+          "url": "https://doi.org/10.1007/s13347-013-0106-y",
+          "kind": "publisher",
+          "label": "DOI (Philosophy & Technology 26(2):111–115)"
+        }
+      ],
+      "status": "verified",
+      "note": "A short editorial: first-order technology sits between a human and nature, second-order between a human and other technology, third-order between technologies, with the human out of the loop. A clean vocabulary for agent-to-agent work (the board's agents and wakes are third-order, with the operator's approval as the one human gate). The fuller treatment is in Floridi's The Fourth Revolution (2014), ch. 2. Proposed tier B. SSRN refuses automated fetches, so the copy was confirmed through Crossref (10.2139/ssrn.3859237), not downloaded. Added 6 December 2026 from a Bluesky thread by @elucidating.extradimensional.space (bsky.app/profile/elucidating.extradimensional.space/post/3n3zhgkguhk2c), which cites it for the claim that no single accountable grand knower exists, even in principle.",
+      "added": "2026-12-06",
+      "proposed_tier": "B"
+    },
+    {
+      "id": "work-145",
+      "rank": 127,
+      "tier": "N",
+      "branch": "economics",
+      "authors": [
+        "Stefan Wuchty",
+        "Benjamin F. Jones",
+        "Brian Uzzi"
+      ],
+      "title": "The Increasing Dominance of Teams in Production of Knowledge",
+      "year": "2007",
+      "relevance": "Across 19.9 million papers and 2.1 million patents, teams take over knowledge production and produce the most-cited work",
+      "links": [
+        {
+          "url": "https://www.kellogg.northwestern.edu/faculty/jones-ben/htm/Teams.ScienceExpress.pdf",
+          "kind": "full",
+          "label": "Author's copy (Kellogg, PDF)"
+        },
+        {
+          "url": "https://doi.org/10.1126/science.1136099",
+          "kind": "publisher",
+          "label": "DOI (Science 316(5827):1036–1039)"
+        }
+      ],
+      "status": "verified",
+      "note": "The empirical companion to Jones's burden of knowledge: team size rises in almost every field for fifty years, and team work is cited more. When one head can't hold a field, the field is held by many. Proposed tier B. Added 6 December 2026.",
+      "added": "2026-12-06",
+      "proposed_tier": "B"
+    },
+    {
+      "id": "work-146",
+      "rank": 128,
+      "tier": "N",
+      "branch": "economics",
+      "authors": [
+        "Nicholas Bloom",
+        "Charles I. Jones",
+        "John Van Reenen",
+        "Michael Webb"
+      ],
+      "title": "Are Ideas Getting Harder to Find?",
+      "year": "2020",
+      "relevance": "Research productivity falls about 5% a year: the same growth needs ever more researchers",
+      "links": [
+        {
+          "url": "https://web.stanford.edu/~chadj/IdeaPF.pdf",
+          "kind": "full",
+          "label": "Author's copy (Stanford, PDF)"
+        },
+        {
+          "url": "https://doi.org/10.1257/aer.20180338",
+          "kind": "publisher",
+          "label": "DOI (American Economic Review 110(4):1104–1144)"
+        }
+      ],
+      "status": "verified",
+      "note": "Measured in chips (Moore's law), crop yields, drugs and firms: holding growth constant takes a researcher count that doubles roughly every 13 years. The aggregate consequence of the knowledge burden, and the baseline against which agents that raise each person's reach would show up. Proposed tier B. Added 6 December 2026.",
+      "added": "2026-12-06",
+      "proposed_tier": "B"
+    },
+    {
+      "id": "work-147",
+      "rank": 129,
+      "tier": "N",
+      "branch": "organization",
+      "authors": [
+        "V. A. Graicunas"
+      ],
+      "title": "Relationship in Organization",
+      "year": "1937",
+      "relevance": "Span of control: a supervisor's relationships grow far faster than the people supervised",
+      "links": [
+        {
+          "url": "https://openlibrary.org/works/OL18323367W",
+          "kind": "catalog",
+          "label": "Open Library (in Gulick & Urwick, eds., Papers on the Science of Administration)"
+        }
+      ],
+      "status": "verified",
+      "note": "With n direct reports a supervisor must manage n(2^(n−1) + n − 1) relationships: direct, cross and group. 5 reports give 100, 6 give 222. First published in the Bulletin of the International Management Institute (1933). The closest classical statement of the operator's thread limit: what grows isn't the threads but the relations among them, which is why keeping agents' threads independent (as the board's design does) matters more than how many there are. Proposed tier A. Added 6 December 2026.",
+      "added": "2026-12-06",
+      "proposed_tier": "A"
+    },
+    {
+      "id": "work-148",
+      "rank": 130,
+      "tier": "N",
+      "branch": "cognition",
+      "authors": [
+        "R. I. M. Dunbar"
+      ],
+      "title": "Neocortex size as a constraint on group size in primates",
+      "year": "1992",
+      "relevance": "The origin of 'Dunbar's number': a cognitive ceiling on the relationships one mind can keep",
+      "links": [
+        {
+          "url": "https://doi.org/10.1016/0047-2484(92)90081-J",
+          "kind": "publisher",
+          "label": "DOI (Journal of Human Evolution 22(6):469–493)"
+        }
+      ],
+      "status": "verified",
+      "note": "Group size in primates tracks relative neocortex size; extrapolated to humans, about 150. Read with Lindenfors et al. (2021), which finds the human estimate unsupported. Useful here as the shape of the claim (a per-mind ceiling on live relations), not as a number. Proposed tier B. Added 6 December 2026.",
+      "added": "2026-12-06",
+      "proposed_tier": "B"
+    },
+    {
+      "id": "work-149",
+      "rank": 131,
+      "tier": "N",
+      "branch": "cognition",
+      "authors": [
+        "Patrik Lindenfors",
+        "Andreas Wartel",
+        "Johan Lind"
+      ],
+      "title": "‘Dunbar's number’ deconstructed",
+      "year": "2021",
+      "relevance": "The counterweight: the data give a 95% interval of roughly 2 to 520 for a human group-size limit",
+      "links": [
+        {
+          "url": "https://doi.org/10.1098/rsbl.2021.0158",
+          "kind": "full",
+          "label": "Open access, CC BY (Biology Letters 17(5):20210158)"
+        }
+      ],
+      "status": "verified",
+      "note": "Re-running Dunbar's comparative analysis with modern methods and data gives estimates too wide to name a number. A warning for any 'ideodunbar' claim: measure the operator's limit directly, don't borrow one. Proposed tier B. Added 6 December 2026.",
+      "added": "2026-12-06",
+      "proposed_tier": "B"
+    },
+    {
+      "id": "work-150",
+      "rank": 132,
+      "tier": "N",
+      "branch": "cognition",
+      "authors": [
+        "Nelson Cowan"
+      ],
+      "title": "The magical number 4 in short-term memory: A reconsideration of mental storage capacity",
+      "year": "2001",
+      "relevance": "Working memory holds about four chunks: a hard floor under how much context one person keeps active",
+      "links": [
+        {
+          "url": "https://doi.org/10.1017/S0140525X01003922",
+          "kind": "publisher",
+          "label": "DOI (Behavioral and Brain Sciences 24(1):87–114)"
+        }
+      ],
+      "status": "verified",
+      "note": "Revises Miller's seven to about four chunks once rehearsal and grouping are controlled for. The operator holds more than four threads only by chunking them, and a well-kept thread is one that chunks: a status line, a board card. Proposed tier B. Added 6 December 2026.",
+      "added": "2026-12-06",
+      "proposed_tier": "B"
+    },
+    {
+      "id": "work-151",
+      "rank": 133,
+      "tier": "N",
+      "branch": "attention",
+      "authors": [
+        "Sophie Leroy"
+      ],
+      "title": "Why is it so hard to do my work? The challenge of attention residue when switching between work tasks",
+      "year": "2009",
+      "relevance": "Switching threads leaves attention behind on the last one, and unfinished tasks leave the most",
+      "links": [
+        {
+          "url": "https://doi.org/10.1016/j.obhdp.2009.04.002",
+          "kind": "publisher",
+          "label": "DOI (Organizational Behavior and Human Decision Processes 109(2):168–181)"
+        }
+      ],
+      "status": "verified",
+      "note": "Experiments: people perform worse on a new task after leaving an unfinished one, unless the first was finished or the switch was under time pressure. The per-switch cost of holding many agent threads, and an argument for closing threads (or parking them in a record) rather than leaving them open. Proposed tier A. Added 6 December 2026.",
+      "added": "2026-12-06",
+      "proposed_tier": "A"
+    },
+    {
+      "id": "work-152",
+      "rank": 134,
+      "tier": "N",
+      "branch": "organization",
+      "authors": [
+        "Peter J. Denning"
+      ],
+      "title": "Thrashing: its causes and prevention",
+      "year": "1968",
+      "relevance": "Throughput rises with the jobs run at once, then collapses once their working sets no longer fit: the curve P11 finds in one operator",
+      "links": [
+        {
+          "url": "https://doi.org/10.1145/1476589.1476705",
+          "kind": "publisher",
+          "label": "DOI (AFIPS Fall Joint Computer Conference, 1968)"
+        }
+      ],
+      "status": "verified",
+      "note": "The original account of thrashing: past a critical multiprogramming level, a computer spends its time swapping pages between jobs instead of running them, and throughput falls. The mechanism the operator's Laffer curve needs: each live thread has a working set of context, and past what fits, switching eats the work. Proposed tier A. Added 6 December 2026.",
+      "added": "2026-12-06",
+      "proposed_tier": "A"
+    },
+    {
+      "id": "work-153",
+      "rank": 135,
+      "tier": "N",
+      "branch": "organization",
+      "authors": [
+        "Peter J. Denning"
+      ],
+      "title": "The working set model for program behavior",
+      "year": "1968",
+      "relevance": "A thread's working set: the context it must have in hand to make progress, measured over a window",
+      "links": [
+        {
+          "url": "https://doi.org/10.1145/363095.363141",
+          "kind": "publisher",
+          "label": "DOI (Communications of the ACM 11(5):323–333)"
+        }
+      ],
+      "status": "verified",
+      "note": "Defines the working set and the policy that prevents thrashing: run only as many jobs as have their working sets resident. The human version is a cap on live threads sized to what one head holds. Proposed tier B. Added 6 December 2026.",
+      "added": "2026-12-06",
+      "proposed_tier": "B"
+    },
+    {
+      "id": "work-154",
+      "rank": 136,
+      "tier": "N",
+      "branch": "attention",
+      "authors": [
+        "Peter J. Denning"
+      ],
+      "title": "Multitasking without thrashing",
+      "year": "2017",
+      "relevance": "Denning carries thrashing from machines to people: the same curve, the same cure",
+      "links": [
+        {
+          "url": "https://doi.org/10.1145/3126494",
+          "kind": "publisher",
+          "label": "DOI (Communications of the ACM 60(9):32–34)"
+        }
+      ],
+      "status": "verified",
+      "note": "A short column by the author of the working-set model arguing that people multitasking thrash as machines do, and that the operating-system remedy (limit work in progress to what fits) applies. The closest prior statement of P11; the contribution here is a measurement of the knee for one operator of agents. Proposed tier A. Added 6 December 2026.",
+      "added": "2026-12-06",
+      "proposed_tier": "A"
+    },
+    {
+      "id": "work-155",
+      "rank": 137,
+      "tier": "N",
+      "branch": "attention",
+      "authors": [
+        "Víctor M. González",
+        "Gloria Mark"
+      ],
+      "title": "“Constant, constant, multi-tasking craziness”: managing multiple working spheres",
+      "year": "2004",
+      "relevance": "Knowledge workers juggle many working spheres and switch every few minutes: threads, observed",
+      "links": [
+        {
+          "url": "https://doi.org/10.1145/985692.985707",
+          "kind": "publisher",
+          "label": "DOI (Proceedings of CHI 2004, 113–120)"
+        }
+      ],
+      "status": "verified",
+      "note": "Shadowing study of information workers: work is organised in working spheres (units of work with their own people, artefacts and goals), many at once, with switches every few minutes. The nearest empirical prior for counting an operator's threads. Proposed tier A. Added 6 December 2026.",
+      "added": "2026-12-06",
+      "proposed_tier": "A"
+    },
+    {
+      "id": "work-156",
+      "rank": 138,
+      "tier": "N",
+      "branch": "attention",
+      "authors": [
+        "Gloria Mark",
+        "Víctor M. González",
+        "Justin Harris"
+      ],
+      "title": "No task left behind? Examining the nature of fragmented work",
+      "year": "2005",
+      "relevance": "Interrupted work is resumed, but late: the cost of a thread set aside",
+      "links": [
+        {
+          "url": "https://doi.org/10.1145/1054972.1055017",
+          "kind": "publisher",
+          "label": "DOI (Proceedings of CHI 2005, 321–330)"
+        }
+      ],
+      "status": "verified",
+      "note": "Observation of information workers: most interrupted work is resumed the same day, but only after a delay and other activities in between. Explains why a finish rate per thread can fall while the chance of finishing does not. Proposed tier B. Added 6 December 2026.",
+      "added": "2026-12-06",
+      "proposed_tier": "B"
+    },
+    {
+      "id": "work-157",
+      "rank": 139,
+      "tier": "N",
+      "branch": "organization",
+      "authors": [
+        "John D. C. Little"
+      ],
+      "title": "A proof for the queuing formula: L = λW",
+      "year": "1961",
+      "relevance": "Work in progress equals throughput times time in system: why more open threads means slower ones, at the same output",
+      "links": [
+        {
+          "url": "https://doi.org/10.1287/opre.9.3.383",
+          "kind": "publisher",
+          "label": "DOI (Operations Research 9(3):383–387)"
+        }
+      ],
+      "status": "verified",
+      "note": "Little's law. Holding throughput fixed, more threads open means each takes longer; it says nothing about throughput itself falling, which is what thrashing adds. The baseline a reader will check P11 against. Proposed tier B. Added 6 December 2026.",
+      "added": "2026-12-06",
+      "proposed_tier": "B"
+    },
+    {
+      "id": "work-158",
+      "rank": 140,
+      "tier": "N",
+      "branch": "organization",
+      "authors": [
+        "Donald G. Reinertsen"
+      ],
+      "title": "The Principles of Product Development Flow: Second Generation Lean Product Development",
+      "year": "2009",
+      "relevance": "Queues, batch size and work-in-progress limits in development work, argued from queueing theory",
+      "links": [
+        {
+          "url": "https://openlibrary.org/works/OL17530761W",
+          "kind": "catalog",
+          "label": "Open Library record"
+        }
+      ],
+      "status": "verified",
+      "note": "The practitioner's case for WIP limits in product development: queues are invisible, their cost grows nonlinearly with utilisation, and a cap on work in progress is the cheapest control. The managerial form of the remedy P11 suggests. Proposed tier B. Added 6 December 2026.",
+      "added": "2026-12-06",
+      "proposed_tier": "B"
+    },
+    {
+      "id": "work-159",
+      "rank": 141,
+      "tier": "N",
+      "branch": "method",
+      "authors": [
+        "Per Runeson",
+        "Martin Höst"
+      ],
+      "title": "Guidelines for conducting and reporting case study research in software engineering",
+      "year": "2009",
+      "relevance": "The template for a single-case study in software engineering: design, triangulation, validity threats",
+      "links": [
+        {
+          "url": "https://doi.org/10.1007/s10664-008-9102-8",
+          "kind": "publisher",
+          "label": "DOI (Empirical Software Engineering 14(2):131–164)"
+        }
+      ],
+      "status": "verified",
+      "note": "The standard reference for case study research in software engineering: when a case study is the right method, how to triangulate data sources, and how to report threats to construct, internal and external validity. The genre for writing up P11's retrospective record. Proposed tier A. Added 6 December 2026.",
+      "added": "2026-12-06",
+      "proposed_tier": "A"
+    },
+    {
+      "id": "work-160",
+      "rank": 142,
+      "tier": "N",
+      "branch": "method",
+      "authors": [
+        "Gordon Guyatt",
+        "David Sackett",
+        "D. Wayne Taylor",
+        "John Chong",
+        "Robin Roberts",
+        "Stewart Pugsley"
+      ],
+      "title": "Determining optimal therapy: randomized trials in individual patients",
+      "year": "1986",
+      "relevance": "The randomized trial within one person: how a case becomes an experiment",
+      "links": [
+        {
+          "url": "https://doi.org/10.1056/NEJM198604033141406",
+          "kind": "publisher",
+          "label": "DOI (New England Journal of Medicine 314(14):889–892)"
+        }
+      ],
+      "status": "verified",
+      "note": "Introduces the N-of-1 randomized trial: one patient, treatments assigned to periods at random, analysed within the person. The design for testing P11 prospectively: the operator's cap on live threads assigned to weeks at random. Proposed tier A. Added 6 December 2026.",
+      "added": "2026-12-06",
+      "proposed_tier": "A"
+    },
+    {
+      "id": "work-161",
+      "rank": 143,
+      "tier": "N",
+      "branch": "method",
+      "authors": [
+        "Thomas R. Kratochwill",
+        "John H. Hitchcock",
+        "Robert H. Horner",
+        "Joel R. Levin",
+        "Samuel L. Odom",
+        "David M. Rindskopf",
+        "William R. Shadish"
+      ],
+      "title": "Single-case intervention research design standards",
+      "year": "2013",
+      "relevance": "What a single-case design must have to support a causal claim",
+      "links": [
+        {
+          "url": "https://doi.org/10.1177/0741932512452794",
+          "kind": "publisher",
+          "label": "DOI (Remedial and Special Education 34(1):26–38)"
+        }
+      ],
+      "status": "verified",
+      "note": "The What Works Clearinghouse standards for single-case designs: at least three demonstrations of an effect at different times, enough data points per phase, and replication. A checklist for the prospective test. Proposed tier B. Added 6 December 2026.",
+      "added": "2026-12-06",
+      "proposed_tier": "B"
+    },
+    {
+      "id": "work-162",
+      "rank": 144,
+      "tier": "N",
+      "branch": "method",
+      "authors": [
+        "Uri Simonsohn",
+        "Joseph P. Simmons",
+        "Leif D. Nelson"
+      ],
+      "title": "Specification curve analysis",
+      "year": "2020",
+      "relevance": "Run every reasonable analysis, not the one you happened to pick, and show them all",
+      "links": [
+        {
+          "url": "https://doi.org/10.1038/s41562-020-0912-z",
+          "kind": "publisher",
+          "label": "DOI (Nature Human Behaviour 4(11):1208–1214)"
+        }
+      ],
+      "status": "verified",
+      "note": "A method for robustness to analytic choices: enumerate the defensible specifications, run all of them, and test whether the set as a whole shows the effect. Applied here to the definitions of load, finish and window behind P11's knee. Proposed tier B. Added 6 December 2026.",
+      "added": "2026-12-06",
+      "proposed_tier": "B"
+    },
+    {
+      "id": "work-163",
+      "rank": 145,
+      "tier": "N",
+      "branch": "attention",
+      "authors": [
+        "Mary Czerwinski",
+        "Eric Horvitz",
+        "Susan Wilhite"
+      ],
+      "title": "A diary study of task switching and interruptions",
+      "year": "2004",
+      "relevance": "Returning to a set-aside task is the hard part: the cost of reloading a thread",
+      "links": [
+        {
+          "url": "https://doi.org/10.1145/985692.985715",
+          "kind": "publisher",
+          "label": "DOI (Proceedings of CHI 2004, 175–182)"
+        }
+      ],
+      "status": "verified",
+      "note": "A week-long diary study of information workers: tasks are switched often, and the ones returned to after an interruption take longer and are rated harder. Supports the reload cost behind thrashing. Proposed tier B. Added 6 December 2026.",
+      "added": "2026-12-06",
+      "proposed_tier": "B"
     }
   ]
 }

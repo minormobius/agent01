@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-36 -34 72 68" fill="none" stroke="#ffdf99" stroke-linejoin="round">
+<defs>
+<linearGradient id="wing" x2=".3" y2="1"><stop stop-color="#fff1c5"/><stop offset="1" stop-color="#d29c4d"/></linearGradient>
+<g id="half">
+<path d="M0 7C-3-5-21-24-33-24Q-31 7-14 5Q-31 10-13 22Q-6 26 0 7Z" stroke-width="1.5"/>
+<path d="M-2 6Q-10-11-30-21Q-24-4-2 6ZM-3 8Q-15 6-18 12Q-13 19-3 8Z" fill="url(#wing)" stroke="none"/>
+<path d="M-30-17Q-27 5-9 3Q-23-2-30-17ZM-3 10Q-12 21-18 15Q-9 29-3 10Z" fill="url(#wing)" stroke="none"/>
+<path d="M0 6Q-1-10-9-15M-25-24A32 32 0 0 1-5-31M-32 2A32 32 0 0 0-6 31" stroke-width=".8"/>
+<circle cx="-9" cy="-15" r="1.2" fill="#ffdf99"/><circle cx="-32" cy="2" r="1.3" fill="#ffdf99"/>
+</g>
+</defs>
+<use href="#half"/><use href="#half" transform="scale(-1 1)"/>
+<path d="M0-32L1.8-24L8-23L1.8-22L0-14L-1.8-22L-8-23L-1.8-24ZM0 0L1 7L0 30L-1 7Z" fill="#fff0b8"/>
+</svg>

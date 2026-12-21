@@ -1,0 +1,102 @@
+{
+ "about": "Paper 4 section 3: the book's two mass models (adopted ladder, Brink's grid at s <= 1.6) compared at each analogue, on the network before helium-3's capture and the fixed integrator: data/lifetimes.json as of commit bcc4b99d1~1 (lifetimes-1, 40 ladder + 15 grid sequences). The grid mass model cannot be rebaked (four/CLAUDE.md), so the rerun on the present network (lifetimes-he3-2) ran the ladder alone; this file keeps the last comparison, as windows.json's altBefore does for figure 1. Extracted with the pairing rule build.mjs used.",
+ "from": "bcc4b99d1~1:four/papers/p2/data/lifetimes.json",
+ "pairs": [
+  {
+   "G": 1e-11,
+   "s": 1.5152,
+   "mLadder": 0.4373955800089462,
+   "mGrid": 0.4370105728373147,
+   "kindLadder": "past helium",
+   "kindGrid": "past helium"
+  },
+  {
+   "G": 1e-11,
+   "s": 1.55,
+   "mLadder": 0.3454988376108392,
+   "mGrid": 0.34785262678027945,
+   "kindLadder": "past helium",
+   "kindGrid": "past helium"
+  },
+  {
+   "G": 1e-11,
+   "s": 1.6,
+   "mLadder": 0.28272590573065853,
+   "mGrid": 0.28204900782588405,
+   "kindLadder": "helium",
+   "kindGrid": "helium"
+  },
+  {
+   "G": 1e-14,
+   "s": 1.5152,
+   "mLadder": 0.4869932197219038,
+   "mGrid": 0.4959231475557657,
+   "kindLadder": "past helium",
+   "kindGrid": "past helium"
+  },
+  {
+   "G": 1e-14,
+   "s": 1.55,
+   "mLadder": 0.49647464644669337,
+   "mGrid": 0.5095847362229758,
+   "kindLadder": "past helium",
+   "kindGrid": "past helium"
+  },
+  {
+   "G": 1e-14,
+   "s": 1.6,
+   "mLadder": 0.4623049801083731,
+   "mGrid": 0.46271495356385606,
+   "kindLadder": "past helium",
+   "kindGrid": "past helium"
+  },
+  {
+   "G": 1e-17,
+   "s": 1.5152,
+   "mLadder": 0.7811811943709271,
+   "mGrid": 0.8196920177529539,
+   "kindLadder": "past helium",
+   "kindGrid": "past helium"
+  },
+  {
+   "G": 1e-17,
+   "s": 1.55,
+   "mLadder": 0.9742027890271528,
+   "mGrid": 1.0216976658954415,
+   "kindLadder": "past helium",
+   "kindGrid": "past helium"
+  },
+  {
+   "G": 1e-17,
+   "s": 1.6,
+   "mLadder": 0.9244504399659313,
+   "mGrid": 0.9372341617021014,
+   "kindLadder": "past helium",
+   "kindGrid": "past helium"
+  },
+  {
+   "G": 1e-20,
+   "s": 1.5152,
+   "mLadder": 1.7543876002303898,
+   "mGrid": 1.8911115305759167,
+   "kindLadder": "past helium",
+   "kindGrid": "past helium"
+  },
+  {
+   "G": 1e-20,
+   "s": 1.55,
+   "mLadder": 2.2795359522245313,
+   "mGrid": 2.382623100366827,
+   "kindLadder": "past helium",
+   "kindGrid": "past helium"
+  },
+  {
+   "G": 1e-20,
+   "s": 1.6,
+   "mLadder": 2.5145759623693715,
+   "mGrid": 2.6729699373523688,
+   "kindLadder": "past helium",
+   "kindGrid": "past helium"
+  }
+ ]
+}

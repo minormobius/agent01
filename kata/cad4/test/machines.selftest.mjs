@@ -31,5 +31,14 @@ const P = Math.PI, off = (a, b) => Math.abs(a / b - 1), pc = (x) => (x * 100).to
   const gap = [[0.47, 0, 0], [0, 0.47, 0], [0, -0.47, 0], [0, 0, 0.47], [0, 0, -0.47], [0.33, 0.33, 0], [0.27, 0.27, 0.27]];
   ok(gap.every((d) => part.plate(1 + d[0], 0.1, d[1], d[2]) > 0.03) && part.plate(1, 0.4, 0.47, 0) < 0 && part.plate(1, 0.4, 0, -0.47) < 0 && part.plate(1.33, 0.4, 0.33, 0) > 0.03 && part.plate(1.1, 0.1, 0.05, 0.1) < 0 && part.hose(1.47, -1, 0, 0) < 0 && part.hose(1, -1, 0, 0.47) < 0 && part.hose(1, -1, 0, 0) > 0.3, "its plug is solid and stands in a gap that is open all round at the mouth, crossed only by struts upstream; what comes out is closed in x, z and w and hollow inside");
 }
+{ // the wings (papers/w2): the stretch op against a brute-force distance, the round wing's volume and its slices
+  const E = K.compile({ op: "stretch", k: [0.5, 0.05], of: { op: "disc", r: 1 } }), ring = []; for (let i = 0; i < 40000; i++) { const t = (i / 40000) * 2 * Math.PI; ring.push([0.5 * Math.cos(t), 0.05 * Math.sin(t)]); }
+  let over = 0, sign = true, seed = 7; const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32) * 1.6 - 0.8;
+  for (let n = 0; n < 400; n++) { const x = rnd(), y = rnd() * 0.3; let best = 1e9; for (const q of ring) best = Math.min(best, Math.hypot(x - q[0], y - q[1])); const f = E.sdf(x, y, 0, 0), inside = (x / 0.5) ** 2 + (y / 0.05) ** 2 < 1; if ((f < 0) !== inside) sign = false; over = Math.max(over, Math.abs(f) - best); }
+  const W = K.compile(PARTS.wing, { alpha: 0 }), vol = K.measure(W, 80, 2).volume, exact = Math.PI * 0.5 * 0.05 * Math.PI * 16, at = (z, w) => W.sdf(0, 0, z, w) < 0;
+  const names = ["wing", "wingspan", "wingelliptic", "wingsheet", "wingstrip", "wingellipse", "wingrect", "wingring"];
+  ok(sign && over < 1e-3 && Math.abs(vol / exact - 1) < 0.12 && at(3.9, 0) && !at(4.1, 0) && at(2.6, 3) && !at(2.7, 3) && !at(0, 4.1) && names.every((k) => ORDER.includes(k)) && K.compile(PARTS.wingring).sdf(0, 0, 0, 0) > 0 && K.compile(PARTS.wingstrip).sdf(0, 0, 0, 5.9) < 0,
+    `the wings: a stretched disc's function has the ellipse's sign and never exceeds the true distance (worst excess ${over.toExponential(1)}); the round wing's 4-volume is ${vol.toFixed(2)} against π²·0.4 = ${exact.toFixed(2)}; its slice at w = 3 has half-span √7 and it ends at w = 4; the ring has a hole and the strip runs on along w`);
+}
 console.log(`\n${checks - fails}/${checks} checks`);
 process.exit(fails ? 1 : 0);

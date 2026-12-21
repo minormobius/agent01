@@ -4,22 +4,23 @@
    element: the share of the star's mass that is hydrogen, helium and each element made (isotopes summed), and the
    stirred core's own make-up. What a star returns to the gas, by winds or by its end, is the next step; this is what it
    holds when the run ends.
-     node four/fusion/tools/ash4.mjs <dir of evolve-four-*-lp*.json>   → papers/p2/data/ash4.json */
-import { readFileSync, writeFileSync, readdirSync } from "node:fs";
+     node four/fusion/tools/ash4.mjs <dir of evolve-four-*-lp*.json> [criterion=ledoux|schwarzschild] [stuck=G/s/m,…]   → papers/p2/data/ash4.json */
+import { readFileSync, writeFileSync } from "node:fs";
+import { runSet } from "./runset.mjs";
 
-const dir = process.argv[2], recs = new Map();
-for (const f of readdirSync(dir).filter((x) => /^evolve-four-.*-lp(\.ckpt)?\.json$/.test(x))) { const key = f.replace(".ckpt", ""), j = JSON.parse(readFileSync(`${dir}/${f}`, "utf8")), end = j.track?.at(-1)?.tGyr ?? -1, o = recs.get(key);
-  if (!o || end > o.end + 1e-9 || (Math.abs(end - o.end) <= 1e-9 && !f.includes("ckpt"))) recs.set(key, { f, j, end }); }
+// each star once, known by its own file's metadata (runset.mjs, audit F06: the old -lp name filter missed the runs
+// evolve.mjs writes, -lp-eg-ld0.02-t<tag>); of a run's finished file and checkpoint, whichever reached further
+const args = process.argv.slice(2), dir = args.find((a) => !a.includes("=")), kv = Object.fromEntries(args.filter((a) => a.includes("=")).map((a) => a.split("=")));
+const recs = runSet(dir, { criterion: kv.criterion ?? null, stuck: (kv.stuck ?? "").split(",").filter(Boolean) });
 const byZ = (row) => { const o = {}; for (const [k, v] of Object.entries(row)) { const m = k.match(/^(\d+)-\d+$/); if (m) o[m[1]] = (o[m[1]] ?? 0) + v; } return o; };
 const stars = [];
-for (const [key, { f, j }] of recs) {
-  const [, G, s, m] = key.match(/^evolve-four-([^-]+e-\d+)-([\d.]+)-([\d.]+)-lp\.json$/) ?? []; if (!G) continue;
+for (const { j, G, s, m, cut } of recs) {
   const P = j.profiles?.at(-1), T = j.track; if (!P || !T?.length || T.at(-1).Xc >= 0.7499) continue;
   const rows = P.rows, Z = new Set(rows.flatMap((r) => Object.keys(byZ(r)))), made = {};
   for (const z of Z) { let s2 = 0; for (let i = 1; i < rows.length; i++) { const a = byZ(rows[i - 1])[z] ?? 0, b = byZ(rows[i])[z] ?? 0; s2 += 0.5 * (a + b) * (rows[i].q - rows[i - 1].q); } made[z] = +s2.toFixed(5); }
   const core = rows.filter((r) => r.stir === 1 && r.q < 0.6), qcc = core.length ? core.at(-1).q : 0, c0 = byZ(rows[0]);
   const heavy = Object.entries(made).filter(([z]) => +z >= 3).sort((a, b) => b[1] - a[1]);
-  stars.push({ G: +G, s: +s, m: +m, tGyr: +P.tGyr.toFixed(2), runEndGyr: +T.at(-1).tGyr.toFixed(2), Xc: +T.at(-1).Xc.toFixed(4), state: f.includes("ckpt") ? "cut" : j.stopped,
+  stars.push({ G: +G, s: +s, m: +m, tGyr: +P.tGyr.toFixed(2), runEndGyr: +T.at(-1).tGyr.toFixed(2), Xc: +T.at(-1).Xc.toFixed(4), state: cut ? "cut" : j.stopped,
     made, heavyShare: +heavy.reduce((t, [, v]) => t + v, 0).toFixed(5), lead: heavy.slice(0, 3).map(([z, v]) => [+z, v]), qcc: +qcc.toFixed(3), centre: Object.fromEntries(Object.entries(c0).map(([z, v]) => [z, +v.toFixed(4)])) });
 }
 stars.sort((a, b) => b.G - a.G || a.s - b.s || a.m - b.m);

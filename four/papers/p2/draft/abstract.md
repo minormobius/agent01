@@ -1,19 +1,19 @@
 # Abstract
 
-<!-- Paper 2's abstract (draft). Every double-braced token is read by build.mjs; write numbers as tokens, never by hand. -->
+<!-- Paper 4's abstract (panel 0 of the storyboard). Every double-braced token is read by build.mjs; write numbers as
+     tokens, never by hand. -->
 
 Paper 1 chose a charge law for a universe with four dimensions of space and built its periodic table. Which of those
-elements exist, and in what amounts, takes nuclei, stars and time, and in four dimensions three more laws have to be
-chosen first. The strong force cannot be ours, which leaves four-dimensional deuterium unbound; a window of strengths
-binds the deuteron and not the diproton ($s$ = 1.4002–1.8909 times ours, 1.5152 binding it as ours). The weak
-force cannot simply be carried over either, since its coupling has other units, and hydrogen survives the first minutes
-only if it is about as strong as ours at the electron's energies. Gravity is pinned at $1/r$ like the charge law, and its
-strength is chosen in effect at 10^−17^ of ours, where every element result is computed. Light nuclei are solved from
-the force: two helium-4s bind, so helium burns with no Hoyle state, and no cycle like our CNO cycle exists at any
-strength. Aged shell by shell, stars like our Sun near our strength burn half their central hydrogen in
-9.1–148 Gyr and turn 7–28% of themselves into heavier elements while doing it. Stars that grow a
-Chandrasekhar-mass core explode at that mass and burn almost wholly to nuclear equilibrium, which in four dimensions lies
-far up the table: elements 132–139, decaying to 116–122. A galaxy of these stars fills its gas with that band,
-0.084–0.095 of the gas by mass after 10 Gyr near our strength, and with almost nothing between the lightest ash and the
-band. Stars born from that gas burn 1.7–3.6 times more slowly at 2% of it, and fed back, they slow the galaxy by
-30–34%. What is computed, what is carried from our world and what is chosen is said at every step.
+elements exist takes nuclei and stars, and in four dimensions three more laws have to be chosen first. The strong force
+cannot be ours. We use the window between deuteron and dineutron binding ($s$ = 1.4002–1.8909 times ours,
+1.5152 reproducing our deuteron binding). The weak force's coupling has other units, and hydrogen survives the first minutes only
+if it is about as strong as ours at the electron's energies. Gravity is pinned at $1/r$ like the charge law, its strength
+an axis, chosen in effect at 10^−17^ of ours. Two helium-4s bind, so helium burns with no Hoyle state; no step closes a
+cycle like our CNO cycle; and helium-3 captures an electron, so the hydrogen chain always finishes. Built and aged shell
+by shell on machinery checked against our Sun, 31 of 32 Sun analogues burn half their central hydrogen in
+9.7–153 Gyr. Near our strength, the 8 analogues hold 7–39% of their mass in elements heavier
+than helium at their last saved profiles. The 3 that reach central hydrogen exhaustion hold 10.6–27.5%.
+Whether they give that ash back is open. Below the cold limit, the hottest pure element-8 core approaches
+2.1744 GK, short of the 2.62 GK assumed for ignition. Each heavier ash tested falls further short.
+Only the heaviest stars in our sample have calculated cores that can pass the cold limit within our assumed growth
+range. A first model of such cores ends in collapse. What is computed, what is carried from our world and what is chosen is said at every step.

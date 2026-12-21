@@ -1,0 +1,7 @@
+72 nodes 125 edges 780 grid pieces present 300 of 300
+72 natural pure swaps 0 prefix 300 kept 300 road 21600 phase changes 0
+72 permuted pure swaps 37 prefix 300 kept 300 road 21600 phase changes 50
+36 nodes 729 edges 1944 grid pieces present 600 of 600
+36 natural pure swaps 0 prefix 609 kept 609 road 21600 phase changes 0
+36 permuted pure swaps 20 prefix 613 kept 613 road 21600 phase changes 74
+48 nodes 343 edges 882 grid pieces present 0 of 300

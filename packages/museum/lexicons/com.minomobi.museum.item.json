@@ -1,0 +1,45 @@
+{
+  "lexicon": 1,
+  "id": "com.minomobi.museum.item",
+  "description": "One public post, copied into an archive: the original record verbatim (its blobs re-uploaded byte for byte, so their CIDs are unchanged), with where it came from and why it was kept. The record key is the source's DID and rkey joined by a colon.",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "any",
+      "record": {
+        "type": "object",
+        "required": ["source", "author", "collection", "role", "post", "capturedAt"],
+        "properties": {
+          "source": { "type": "ref", "ref": "com.atproto.repo.strongRef", "description": "The original post and the CID of the version copied." },
+          "author": { "type": "ref", "ref": "#author" },
+          "collection": { "type": "string", "maxLength": 128, "description": "Which curated thread this belongs to, e.g. simcluster-art-projects." },
+          "chapter": { "type": "integer", "minimum": 1, "description": "Which of the collection's threads (a new thread opens a new chapter)." },
+          "role": { "type": "string", "knownValues": ["thread", "quoted"], "description": "thread: a post in the thread itself. quoted: a work a thread post quoted." },
+          "via": { "type": "string", "format": "at-uri", "description": "For a quoted work, the thread post that quoted it first." },
+          "post": { "type": "unknown", "description": "The app.bsky.feed.post record, verbatim, except that a blob not copied is replaced by a #missingBlob." },
+          "capturedAt": { "type": "string", "format": "datetime" }
+        }
+      }
+    },
+    "author": {
+      "type": "object",
+      "required": ["did"],
+      "properties": {
+        "did": { "type": "string", "format": "did" },
+        "handle": { "type": "string", "format": "handle", "description": "At the time of capture." },
+        "displayName": { "type": "string", "maxLength": 640 }
+      }
+    },
+    "missingBlob": {
+      "type": "object",
+      "description": "A blob the archive did not copy, and why (video in an images-only run, over the size cap, unreachable).",
+      "required": ["cid", "reason"],
+      "properties": {
+        "cid": { "type": "string" },
+        "mimeType": { "type": "string" },
+        "size": { "type": "integer" },
+        "reason": { "type": "string", "maxLength": 300 }
+      }
+    }
+  }
+}

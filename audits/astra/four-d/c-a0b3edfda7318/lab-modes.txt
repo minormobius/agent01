@@ -1,0 +1,8 @@
+24 circles, 84 edges; matrices within 0.475 of the identity; eps 0.2; unknowns 12384, equations 10836
+K 4: residual off the grid 4.22e-04 (rms 4.76e-05); |D| up to 0.0825 across, 0.1165 along w; |dD/dth| up to 0.0934 across, 0.1099 along w (eps 0.2); modes 1, K/2, K: 4.2e-02 5.1e-03 3.4e-04; height rises with the angle at a rate of at least 0.1304 (2s)
+K 8: residual off the grid 7.05e-05 (rms 3.50e-06); |D| up to 0.0813 across, 0.1189 along w; |dD/dth| up to 0.0952 across, 0.1108 along w (eps 0.2); modes 1, K/2, K: 4.2e-02 2.5e-04 6.7e-06; height rises with the angle at a rate of at least 0.1316 (2s)
+K 16: residual off the grid 1.31e-06 (rms 5.15e-08); |D| up to 0.0839 across, 0.1192 along w; |dD/dth| up to 0.0952 across, 0.1107 along w (eps 0.2); modes 1, K/2, K: 4.2e-02 4.0e-06 8.2e-08; height rises with the angle at a rate of at least 0.1317 (3s)
+K 32: residual off the grid 3.58e-08 (rms 1.41e-09); |D| up to 0.0839 across, 0.1192 along w; |dD/dth| up to 0.0952 across, 0.1107 along w (eps 0.2); modes 1, K/2, K: 4.2e-02 5.5e-08 1.5e-09; height rises with the angle at a rate of at least 0.1317 (8s)
+K 64: residual off the grid 5.76e-10 (rms 1.67e-11); |D| up to 0.0839 across, 0.1192 along w; |dD/dth| up to 0.0952 across, 0.1107 along w (eps 0.2); modes 1, K/2, K: 4.2e-02 1.1e-09 5.9e-12; height rises with the angle at a rate of at least 0.1317 (35s)
+sheet, 8 layers, 15435 triangles: edges were 0.925489 to 1.090096, now within 2.89e-10 of 1
+  polished: edges within 8.9e-16 of 1, corners moved at most 1.98e-10; crossings 0, closest approach 7.184e-07

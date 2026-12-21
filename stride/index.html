@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Stride / G1 gait lab</title>
+    <meta
+      name="description"
+      content="Walk a simulated Unitree G1 across a slippery floor. Change its gait, push it sideways and find out which steps keep it upright."
+    />
+    <meta name="theme-color" content="#f4f5f7" />
+    <link rel="canonical" href="https://stride.mino.mobi/" />
+    <meta property="og:title" content="Stride · G1 gait lab" />
+    <meta
+      property="og:description"
+      content="Can 20 milliseconds change whether a walking robot falls? Try the experiment in your browser."
+    />
+    <meta property="og:url" content="https://stride.mino.mobi/" />
+    <meta property="og:type" content="website" />
+    <link rel="modulepreload" href="./vendor/mujoco.js" />
+    <link rel="modulepreload" href="./vendor/three.mjs" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f50eb'/%3E%3Cpath stroke='white' stroke-width='4' d='M6 24L15 8M15 24L24 8'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <svg
+      style="position: absolute; width: 0; height: 0"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <symbol id="i-replay" viewBox="0 0 24 24">
+        <path d="M4 4v6h6M5 9a8 8 0 1 1-.5 5" />
+      </symbol>
+      <symbol id="i-go" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M6 3l15 9-15 9Z" />
+      </symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />
+      </symbol>
+      <symbol id="i-force" viewBox="0 0 24 24">
+        <path d="M2 12h14m-6-6 6 6-6 6M21 4v16" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 43 28" fill="currentColor">
+          <path
+            d="M0 27 15 1h8L8 27zm12 0L27 1h8L20 27zm12 0 9-15h8l-9 15z"
+          /></svg
+        >STRIDE
+      </div>
+      <div class="sub">Gait laboratory</div>
+      <div class="spacer"></div>
+      <a class="apt-link bench-link" href="./bench/">Workbench</a>
+      <a class="apt-link" href="./apartment/">Apartment 25</a>
+      <button class="quiet" id="about" aria-label="Field notes">
+        Field notes
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v2m0 2v6" />
+        </svg>
+      </button>
+    </header>
+    <main>
+      <section class="stage">
+        <div id="view">
+          <div id="load">Loading physics…</div>
+          <div id="impact" class="mono" hidden>150 N PUSH</div>
+          <div class="label">
+            <small>UNITREE</small><strong>G1</strong><span>12 DOF</span>
+          </div>
+          <div id="mode" class="mono">LOADING</div>
+          <div class="views segmented">
+            <button data-view="orbit" class="active">Orbit</button
+            ><button data-view="side">Side</button
+            ><button data-view="top">Top</button>
+          </div>
+          <div class="legend mono"><i></i> 1 M</div>
+        </div>
+        <div class="transport">
+          <button
+            id="toggle"
+            title="Pause or resume (space)"
+            aria-label="Pause simulation"
+            class="primary"
+          >
+            <svg><use href="#i-stop" /></svg>
+          </button>
+          <button
+            id="reset"
+            title="Reset with the current settings (R)"
+            aria-label="Reset simulation"
+          >
+            <svg><use href="#i-replay" /></svg>
+          </button>
+          <div id="timer" class="mono">00:00.00</div>
+          <div class="spacer"></div>
+          <button id="slow" aria-pressed="false" title="Slow motion">
+            ¼ speed
+          </button>
+          <button id="csv" title="Download CSV" aria-label="Download CSV">
+            <svg><use href="#i-download" /></svg><span>CSV</span>
+          </button>
+        </div>
+        <div class="stats">
+          <div>Speed<b id="speedOut">0.00</b><small>m/s</small></div>
+          <div>Travel<b id="distance">0.00</b><small>m</small></div>
+          <div>Pelvis<b id="height">0.79</b><small>m</small></div>
+          <div>Work<b id="work">0</b><small>J</small></div>
+        </div>
+        <div class="trace">
+          <div class="row">
+            <h2>Foot contact</h2>
+            <small class="mono">LAST 5 S</small>
+          </div>
+          <div class="plot">
+            <div class="feet mono"><b>L</b><b>R</b></div>
+            <canvas
+              id="trace"
+              aria-label="Foot contact in the last five seconds"
+            ></canvas>
+          </div>
+        </div>
+      </section>
+      <aside>
+        <div class="row">
+          <h1>Walking style</h1>
+          <button id="defaults" class="quiet">Restore</button>
+        </div>
+        <div class="presets">
+          <button class="active" data-p="Walk">Walk</button
+          ><button data-p="Hurry">Hurry</button><button data-p="Arc">Arc</button
+          ><button data-p="Ice">Ice</button>
+        </div>
+        <div class="params">
+          <label
+            >Forward command <output for="speed"></output
+            ><input
+              id="speed"
+              type="range"
+              min="0"
+              max="1.2"
+              step="0.05"
+              value="0.55"
+          /></label>
+          <label
+            >Turn rate <output for="turn"></output
+            ><input
+              id="turn"
+              type="range"
+              min="-1.2"
+              max="1.2"
+              step="0.05"
+              value="0"
+          /></label>
+          <label
+            >Gait period <output for="period"></output
+            ><input
+              id="period"
+              type="range"
+              min=".45"
+              max="1.25"
+              step=".01"
+              value=".8"
+          /></label>
+          <label
+            >Foot friction <output for="grip"></output
+            ><input
+              id="grip"
+              type="range"
+              min=".05"
+              max="1.4"
+              step=".01"
+              value="1"
+          /></label>
+        </div>
+        <button id="push">
+          <svg><use href="#i-force" /></svg>Side push<span class="mono"
+            >150 N · 120 ms</span
+          >
+        </button>
+        <div class="trial">
+          <h2>Balance test</h2>
+          <p>Start fresh. Take a side push. Stay up for 10 seconds.</p>
+          <label
+            >Push time <output for="when"></output
+            ><input
+              id="when"
+              type="range"
+              min="1.6"
+              max="2.4"
+              step=".04"
+              value="2" /></label
+          ><button class="primary" id="test">Run test <span>→</span></button>
+          <div id="result" aria-live="polite"></div>
+        </div>
+      </aside>
+    </main>
+    <section id="survey" hidden>
+      <div class="row">
+        <h2>When does it fall?</h2>
+        <a href="./timing.csv" download>Trial data ↓</a>
+      </div>
+      <p>
+        42 simulated runs on the Ice preset. Each column shifts the push by 40
+        ms. Tap a square to rerun that test.
+      </p>
+      <div id="chart"></div>
+      <div class="axis mono">
+        <span>1.60 s</span><span>2.00 s</span><span>2.40 s</span>
+      </div>
+      <div class="key">
+        <span class="stand"></span>Stayed up <span class="down"></span>Fell
+        <span class="spacer"></span>Push time →
+      </div>
+    </section>
+    <footer class="mono">
+      <span><b id="engine">MUJOCO</b> · 500 HZ</span>
+      <span>UNITREE LSTM · 50 HZ</span>
+    </footer>
+    <section id="deck" aria-label="Gait controls and instruments">
+      <nav aria-label="Control panel">
+        <button data-panel="drive" aria-pressed="true">Drive</button>
+        <button data-panel="gait" aria-pressed="false">Gait</button>
+        <button data-panel="data" aria-pressed="false">Data</button>
+        <button data-panel="tests" aria-pressed="false">Tests</button>
+      </nav>
+      <div id="sheets">
+        <div id="steer">
+          <div class="padrow">
+            <div id="pad" role="group" tabindex="0" aria-describedby="padhelp">
+              <div id="grid">
+                <i id="marker"></i>
+              </div>
+              <span id="north"></span>
+              <span id="west"></span>
+              <span id="east"></span>
+              <span id="locked">Test running</span>
+            </div>
+            <div id="values">
+              <div class="readout">
+                <span
+                  ><svg viewBox="0 0 16 16">
+                    <path d="M8 15V2M3 7l5-5 5 5" /></svg
+                  ><span id="ylabel"></span></span
+                ><b id="yval"></b>
+              </div>
+              <div class="readout">
+                <span
+                  ><svg viewBox="0 0 16 16">
+                    <path d="M1 8h13M9 3l5 5-5 5" /></svg
+                  ><span id="xlabel"></span></span
+                ><b id="xval"></b>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="readings">
+          <div class="row"><h2>Live readings</h2></div>
+          <details id="fine">
+            <summary>Fine controls</summary>
+          </details>
+        </div>
+        <div id="trials"></div>
+      </div>
+    </section>
+    <dialog id="notes">
+      <form method="dialog">
+        <button aria-label="Close field notes">×</button>
+      </form>
+      <h1>Field notes</h1>
+      <p>
+        Stride runs a floating-base G1 in your browser using Unitree’s leg
+        controller. The arms and torso are rigid. The controller sees the
+        robot’s orientation, joint state, commands, previous actions and a gait
+        clock. It never sees the friction slider.
+      </p>
+      <h2>Play</h2>
+      <p>
+        Drag the robot view to orbit. Pinch or scroll to zoom. Presets restart
+        the simulation. Sliders change it live. Try Ice and run the balance
+        test. Then set the gait period to 0.82 s and test again. What else
+        changed about the instant of impact? The period controls a cue to the
+        controller, so the actual step timing may differ.
+      </p>
+      <p id="padhelp">
+        On a phone, drag on Drive to steer left or right and move up for speed.
+        Gait adjusts the period across and grip upwards. Tap to set a point or
+        use the arrow keys. Scroll beside the pad for readings, fine controls
+        and tests. Switching pads keeps your settings.
+      </p>
+      <h2>Compare</h2>
+      <p>
+        Each test resets the body and the controller’s memory and applies the
+        same lateral force in the robot’s frame. A trial ends if the pelvis
+        drops below 0.33 m. Choose CSV to export up to the last 120 seconds,
+        including the inputs. Repeating a trial checks reproducibility. Each run
+        starts from the same pose.
+      </p>
+      <h2>Read the instruments</h2>
+      <p>
+        Speed is smoothed horizontal pelvis speed. Travel sums the horizontal
+        path, including sway. Work integrates absolute joint power and does not
+        measure battery drain. A contact segment means at least one sole sphere
+        reached the floor within a 20 ms window.
+      </p>
+      <p>
+        This is a simulation of a specific model, uncalibrated to physical
+        hardware. No robot connection or telemetry upload.
+        <a href="./README.md">Sources and limitations</a> ·
+        <a
+          href="https://github.com/minormobius/agent01/tree/claude/stride-g1/stride"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Source code ↗</a
+        >
+      </p>
+    </dialog>
+    <script type="module" src="./main.mjs"></script>
+  </body>
+</html>

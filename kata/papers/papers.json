@@ -1,0 +1,18 @@
+{
+  "$comment": "The register of kata's papers: what a reader, the PI or the auditor needs to find one. Hand-edited: title, what it is, where it stands with the audit, its board card, its live pages. The draft number and date come from each DRAFT.md, and the document links from which files exist. node kata/papers/index.mjs writes index.html here and in each paper's directory.",
+  "board": "https://judge.mino.mobi/board/?board=four-d",
+  "papers": [
+    { "id": "w2", "title": "A wing in four dimensions",
+      "what": "A wing is a sheet with a two-dimensional span. Its least induced drag, the best planform, a lifting line and a lifting surface, the same theory in any number of dimensions, and the round wing's viscous flow computed to a chord Reynolds number of 1600.",
+      "audit": "part", "auditNote": "Audited by Astra, 2026-12-16, against draft 12: B1 to B7 reproduced (theory, lifting line and surface, section); B8, the viscous wing, not rerun; for B9 an inviscid control. Draft 13 applies the four qualifications (REVIEW.md); draft 14 is a pass over wording and figures, no number changed.", "card": "c-ab01871d68f71",
+      "pages": [["the law, live", "../wing4/"], ["the flow, drawn", "../wing4/flow/"], ["the wings in CAD⁴", "../cad4/#wing"], ["code (MIT)", "https://tangled.org/morphyxmino.bsky.social/wing-four"]] },
+    { "id": "w1", "title": "A hot wire in four dimensions",
+      "what": "A hot-wire anemometer in a four-dimensional pipe. The wire's wake ripples along the wire before a sphere's wake is unstable at all; the wire is a blunt instrument; the ribbon is the body that is our hot wire.",
+      "audit": "part", "auditNote": "Audited in part by Astra, 2026-11-27, 2026-11-29 and 2026-12-02. The paper's section 8 says what was reproduced and what is ours alone.",
+      "pages": [["the instrument, live", "../wire4/"]] },
+    { "id": "r1", "title": "Rope after the knot: what holds in four dimensions",
+      "what": "Knots untie in four dimensions, but rope does not go with them: twist, grip, braiding and making fast each come back when one of the two parts is a surface.",
+      "audit": "part", "auditNote": "Reviewed twice on 2026-11-16 and rechecked by Astra on 2026-11-18. Closed as a draft.",
+      "pages": [["the tensile bench", "../pull/"], ["CAD⁴", "../cad4/"]] }
+  ]
+}

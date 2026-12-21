@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- release -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0c0507">
+<meta name="description" content="A first-person swim through a whale. You are a krill born in a city of ancestral shells. Can you find the sea and still have enough light to signal home?">
+<link rel="canonical" href="https://ances.mino.mobi/">
+<title>Ancestown • The lower sea</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--sea:#96ffec;--amber:#ffcb83;--paper:#fff2da;--g:clamp(15px,3.7vw,64px)}
+body{background:#0b0306;margin:0;color:var(--paper);font:14px/1.4 system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none}
+canvas,#shade,main,.screen{position:fixed;inset:0;width:100%;height:100%}
+button{font:inherit;color:inherit;pointer-events:auto;cursor:pointer;border:none;background:none;padding:0}
+button:focus-visible{outline:2px solid var(--sea);outline-offset:5px}
+main,#shade{pointer-events:none}
+#shade{background:radial-gradient(ellipse at center,transparent 25%,#0b03051f 55%,#090208c7 106%),linear-gradient(#09020a88,transparent 17%,transparent 79%,#0a0208ab);box-shadow:inset 0 0 8vmin #1608076b}
+#shade:after{content:"";position:absolute;inset:0;background:radial-gradient(transparent 46%,#bb23096e);opacity:var(--risk,0)}
+[hidden]{display:none!important}
+.screen{display:flex;align-items:flex-end;pointer-events:auto;padding:var(--g);padding-left:calc(var(--g)*1.45);padding-bottom:max(8vh,28px);background:linear-gradient(90deg,#070407de 0%,#06020768 50%,transparent 95%),linear-gradient(transparent 34%,#050309a1 96%)}
+.intro{max-width:635px}
+.tag,#controls,.micro,.key,.status,#meters,#prompt,#hint,#way,.pill,nav,.touch span{font:500 11px/1.5 ui-monospace,'Courier New',monospace;letter-spacing:.14em;text-transform:uppercase}
+.tag{color:var(--sea);display:flex;align-items:center;gap:14px}
+.tag:before{content:"";width:44px;height:1px;background:currentColor}
+h1,h2,.area,#words,.story{font-family:Georgia,'Times New Roman',serif;font-weight:normal}
+h1,h2{font-size:clamp(54px,8.2vw,138px);letter-spacing:-.057em;margin:15px 0 21px;line-height:.96}
+h2{font-size:clamp(45px,6vw,95px)}
+.story{max-width:28em;font-size:clamp(17px,1.49vw,24px);line-height:1.47;margin:0 0 28px;text-wrap:pretty;text-shadow:0 2px 8px #000}
+.pill{display:inline-flex;align-items:center;justify-content:space-between;padding:15px 23px;gap:35px;border:1px solid #94ead9ac;color:var(--sea);background:#061b1bc2;min-width:198px;transition:background .2s}
+.pill:hover,.pill:focus-visible{background:#124745}
+.pill span{font-size:20px;line-height:15px}
+#controls{color:#f9e7d3bc;margin-top:24px;max-width:610px;font-size:10px;letter-spacing:.1em;line-height:2}
+#controls b{color:#fff3dd;font-weight:bold;white-space:nowrap}
+header{position:absolute;top:max(var(--g),env(safe-area-inset-top));left:var(--g);right:var(--g);display:flex;justify-content:space-between;align-items:flex-start;text-shadow:0 1px 8px black}
+.area{font-size:clamp(22px,2.6vw,43px);line-height:1.06;letter-spacing:-.027em}
+#task{font-size:13px;margin-top:7px;color:#fae6d5}
+nav{display:flex;gap:8px;position:fixed;right:var(--g);top:max(var(--g),env(safe-area-inset-top))}
+nav button{height:39px;min-width:39px;background:#0a0b0c85;border:1px solid #ffefde4a;border-radius:50%;display:grid;place-items:center}
+nav button:hover{background:#1d3335bd}
+nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+#meters{position:absolute;bottom:var(--g);left:var(--g);right:var(--g);display:flex;justify-content:space-between;align-items:end;gap:15px;text-shadow:0 1px 4px black}
+#meters div{width:min(194px,24vw)}#meters b{font-size:14px;font-weight:normal}
+.track{display:block;height:3px;background:#ffeed341;margin:7px 0 0}
+.track i{height:3px;background:var(--sea);box-shadow:0 0 11px #52fff9;display:block;width:75%}
+#current{background:var(--amber);box-shadow:0 0 9px #ff8733;float:right}
+#words{position:absolute;bottom:18%;left:50%;transform:translateX(-50%);width:min(630px,83vw);text-align:center;font-style:italic;font-size:clamp(18px,1.53vw,24px);background:radial-gradient(ellipse,#080206ab,transparent 71%);padding:12px 0;line-height:1.42;filter:drop-shadow(0 2px 4px #090308);text-shadow:0 0 14px #020208,0 2px 4px #100309;transition:opacity .25s;text-wrap:balance}
+#prompt{position:absolute;left:50%;transform:translateX(-50%);bottom:9%;font-size:11px;letter-spacing:.10em;border:1px solid #bdeade89;background:#080809b5;color:var(--sea);padding:10px 15px;white-space:nowrap}
+#dot{position:absolute;left:50%;top:50%;width:4px;height:4px;background:#f2ffffb8;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 5px #000}
+#way{position:absolute;transform:translate(-50%,-50%);text-shadow:0 2px 4px #000;color:var(--sea);white-space:nowrap;text-align:center;font-size:10px}
+#way i{font-style:normal;font-size:20px;display:block;line-height:1.03}
+#hint{position:absolute;bottom:var(--g);left:50%;transform:translateX(-50%);font-size:10px;color:#ffe9d5;text-shadow:0 1px 5px #080308;white-space:nowrap}
+#load{position:fixed;inset:0;background:#090508;display:grid;place-items:center;padding:20px;overflow:auto;text-align:center}
+#load section{max-width:880px;margin:auto}
+#load video{display:block;margin:16px auto;width:100%;max-height:60svh}
+#load a{color:var(--sea)}
+#load p{line-height:1.6;text-wrap:balance}
+#touch{display:none}#pad{position:absolute;bottom:7%;left:6%;width:102px;height:102px;border:1px solid #ffe2b979;border-radius:50%;background:#06020750;pointer-events:auto}
+#thumb{width:42px;height:42px;background:#dfede061;border:1px solid #dfffd9ca;border-radius:50%;position:absolute;left:29px;top:29px}
+#action{position:absolute;bottom:7%;right:5%;display:grid;gap:9px;grid-template-columns:repeat(2,63px)}
+#action button{height:58px;background:#03070bb0;border:1px solid #e7fffe77;border-radius:50%;font-size:11px;letter-spacing:.02em}
+#action button:active{color:var(--sea);background:#17453e}
+#mobileTip{display:none}
+@media(any-pointer:coarse),(max-width:750px){
+#touch,#mobileTip{display:block}#hint,#keys{display:none}
+#words{bottom:35%;width:90vw;font-size:17px} #prompt{bottom:26%;max-width:94vw;white-space:normal;width:max-content}
+.screen{padding:24px;padding-bottom:max(6svh,env(safe-area-inset-bottom));background:linear-gradient(transparent 18%,#07030a2b 32%,#060308c2 61%,#050309fa 100%);overflow:auto}
+.intro{margin-top:auto;text-shadow:0 1px 10px #090309}.story{max-width:95%;font-size:18px}
+#task{max-width:55vw;font-size:12px}#meters div{width:37vw}#meters{bottom:max(15px,env(safe-area-inset-bottom))}#meters,#meters b{font-size:10px}
+h1{font-size:clamp(47px,15.5vw,95px)}
+#action{bottom:11%}#pad{bottom:11%}
+}
+@media(max-height:510px){
+.screen{padding:17px max(24px,env(safe-area-inset-left));overflow:auto;align-items:flex-start;background:linear-gradient(90deg,#080106eb,transparent)}.intro{margin:auto 0;max-width:64vw}
+h1,h2{font-size:51px;margin:10px 0}.story{font-size:15px;margin-bottom:14px}.pill{padding:10px 16px}#controls{margin-top:12px;line-height:1.4}
+#words{bottom:22%;width:51vw;font-size:15px}#prompt{bottom:9%;font-size:10px}
+#pad,#action{bottom:16%}header,nav{top:14px}
+}
+#pledge{position:absolute;top:calc(var(--g) + 74px);left:var(--g);font:12px monospace;color:var(--amber);border:1px solid #fcb7816b;background:#1a0708b0;padding:9px 12px;letter-spacing:.02em}
+@media(max-width:750px){#pledge{font-size:11px;top:calc(max(var(--g),env(safe-area-inset-top)) + 68px)}#debt{font-size:9px;letter-spacing:0}#action{bottom:9%}#pad{bottom:9%}#prompt{bottom:30%}#words{bottom:39%}}
+@media(max-height:510px){#prompt{bottom:8%}#words{bottom:24%;width:47vw}#pledge{top:75px}}
+#read{margin-left:23px;padding:10px 0;font:italic 17px Georgia,serif;border-bottom:1px solid #efbf809c;color:#ffdaa3}
+#book{width:min(570px,94vw);padding:clamp(20px,4.6vw,50px);border:1px solid #ddb67870;background:linear-gradient(145deg,#221416,#130c0f);color:#f6e4cb;box-shadow:0 40px 120px #000;touch-action:pan-y}
+#book::backdrop{background:#060306b0;backdrop-filter:blur(7px)}
+#book h2{font-size:clamp(34px,5vw,48px);line-height:1.05;letter-spacing:-.03em;margin-top:27px}
+#sheet p{font:clamp(17px,1.6vw,20px)/1.48 Georgia,serif;margin:0 0 16px}
+#sheet figure{margin:0 0 20px}#sheet svg{display:block;width:100%;max-height:24svh}
+#sheet figcaption{color:#ffcd92;font:italic 14px Georgia,serif}
+#sheet aside{padding-top:14px;border-top:1px solid #ffc37e54;font-size:13px;line-height:1.6;color:#e7cbb7}
+#sheet a{color:var(--sea);display:inline-block;padding:6px 0}
+#book footer{display:flex;gap:5px;justify-content:space-between;margin-top:28px;color:var(--sea)}
+#book button{padding:10px 0;font:13px ui-monospace,monospace}
+@media(max-width:460px){#read{margin-left:12px;font-size:14px}.pill{gap:10px;min-width:0;padding:14px}#book{max-height:89vh}}
+@media(max-height:560px) and (max-width:580px){
+.intro{max-width:100%}.screen{padding:14px 16px;align-items:flex-start}.story{font-size:15px;margin-bottom:10px}#controls{margin-top:10px}
+}
+@media(max-width:365px){.screen{padding-inline:14px}#read{font-size:13px;margin-left:7px}.pill{font-size:10px;padding-inline:10px}#prompt{bottom:32%}#words{bottom:41%}}
+#menu[hidden]~nav #musicBtn{display:none}
+#musicBtn,#mapBtn{display:flex;gap:6px;align-items:center;padding:0 12px;border-radius:36px;letter-spacing:.08em;text-transform:uppercase;color:var(--sea);background:#081919bd}
+#saveBtn{display:block;color:#f4d2b1;font:12px ui-monospace,monospace;letter-spacing:.07em;margin-top:14px;padding:7px 0}
+#saveBtn:hover{color:var(--sea)}
+#atlas{--rule:#edb2803d;width:min(790px,96vw);max-width:none;height:auto;max-height:94svh;background:radial-gradient(ellipse at 24% 20%,#321723,#180d14 65%);border:1px solid #c780618a;color:#fff0d9;box-shadow:0 35px 140px #000;padding:0;touch-action:pan-y}
+#atlas[open]{display:flex;flex-direction:column;height:fit-content}
+#atlas::backdrop{background:#080409ba;backdrop-filter:blur(7px)}
+#tabs{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#10080db3;padding:0 18px;border-bottom:1px solid var(--rule)}
+#tabs button{min-height:50px;font:12px ui-monospace,monospace;color:#efc7ae;text-transform:uppercase;letter-spacing:.09em;padding:0 8px}
+#tabs #fold{font:26px Georgia;padding:0;width:38px}
+#tabs [aria-pressed=true]{color:var(--sea);box-shadow:inset 0 -2px var(--sea)}
+#atlas button:hover,#atlas a{color:var(--sea)}
+#pages{overflow:auto;flex:0 1 auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#64404a transparent}
+#pages section{padding:clamp(16px,3vw,33px)}
+#pages h2{font-size:clamp(34px,5vw,49px);letter-spacing:-.04em;margin:8px 0 12px}
+#atlas p{font:17px/1.38 Georgia,serif;margin:8px 0 14px;text-wrap:pretty}
+#atlas .fine{font:13px/1.55 system-ui,sans-serif;color:#e0bba9}
+#atlas .tag{letter-spacing:.1em}#atlas .tag:before{width:23px}
+#cuts{display:grid;grid-template-columns:53% 1fr;gap:16px;align-items:center}
+#tunnels{font:14px Georgia,serif;display:block;width:100%;height:auto;max-height:62svh;fill:#eac6a7;background:radial-gradient(ellipse closest-side,#401b28a1,transparent);overflow:visible}
+#tunnels .mapType{font:12px ui-monospace,monospace}
+#chart{position:relative;border:1px solid var(--rule);background:repeating-linear-gradient(0deg,#ebbd8910 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,#ebbd8910 0 1px,transparent 1px 24px),#140b12a6}
+#here{position:absolute;top:12px;left:11px;max-width:39%;font:italic 16px/1.1 Georgia;color:var(--sea)}
+#squeeze{position:absolute;bottom:18%;right:10px;color:#ff9988;font:11px ui-monospace,monospace}
+#tunnels [data-lamp]{cursor:pointer}
+#lamps{display:grid;grid-template-columns:1fr}
+#atlas #memory{font-style:italic;color:#ffcde3}
+#chart{min-width:0}
+#cuts{grid-template-rows:min-content}
+#atlas #cuts{height:fit-content}
+#lamps button{padding:8px 5px;display:flex;gap:11px;text-align:left;align-items:center;font:18px Georgia;line-height:1.2;border-top:1px solid var(--rule)}
+#lamps span{font:14px monospace;color:#ff9dc2;border:1px solid currentColor;display:grid;place-items:center;width:25px;height:25px;border-radius:50%}
+#lamps small,#lamps em{font:12px/1.4 system-ui;color:#e2bca6;display:block}
+#lamps em{margin-left:auto;font:12px monospace;color:var(--sea)}
+#lamps button[aria-pressed=true]{background:#75464a5e}
+#lamps button:disabled{cursor:default;color:#aacac1}#lamps button:disabled span{color:var(--sea)}
+#atlas #directions{margin:10px 0 0}
+#whale figure{margin:0 auto;max-width:680px}#whale svg{display:block;width:100%}
+#whale .measure{display:flex;justify-content:space-around;text-align:center;border-block:1px solid var(--rule);padding:13px 0;color:#ffcf94}
+.measure b{display:block;font:24px Georgia,serif}.measure small{font-size:12px;color:#ecc6b0}
+#whale details{margin-top:16px}.fine summary{color:var(--amber);cursor:pointer;padding:8px 0}
+#saves{max-width:600px;margin:auto}#saves hr{border:0;border-bottom:1px solid var(--rule);margin:22px 0}
+#loginForm,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#loginForm input{min-width:0;flex:1 1 140px;background:#0e0910;border:1px solid #ffe5c755;padding:11px;color:var(--paper);font:16px system-ui;user-select:text}
+#saves button,#toCuts{background:#12343370;padding:12px 14px;color:var(--sea);font:13px ui-monospace,monospace;border:1px solid #98e2da70}
+#saves .plain{color:var(--amber);border:0;background:none;padding:10px 0;margin-right:16px}
+#saves button:disabled{opacity:.45}#syncNote{color:var(--amber);font-size:14px}
+@media(max-width:670px){
+ #tabs{padding:0 7px;gap:2px}#tabs button{font-size:11px;letter-spacing:.03em;padding:0 6px}
+ #cuts{display:block}#pages #cuts{padding:11px}
+ #tunnels{max-height:42svh}#cuts .tag{margin:14px 0 6px}#cuts h2{font-size:29px;display:inline-block;margin:0 0 4px}
+ #atlas #cuts p{font-size:15px;margin:3px 0 10px}#atlas #cuts #directions{font-size:12px;margin:8px 0}
+ #lamps{grid-template-columns:repeat(2,1fr);column-gap:12px}#lamps button{font-size:16px;position:relative;gap:7px}
+ #lamps small{font-size:11px}#lamps em{font-size:10px;position:absolute;right:1px;top:12px}
+ #lamps span{width:21px;height:21px;font-size:12px}
+ #mapBtn{padding:0 9px}nav{gap:5px}#task{max-width:48vw}.area{max-width:49vw}
+ #whale figure{margin:0 -12px}#here{font-size:14px}
+}
+@media(max-width:365px){#lamps span{display:none}#mapBtn svg{display:none}#lamps button{padding-inline:1px}.area{font-size:19px}}
+@media(max-height:510px) and (min-width:580px){#tunnels{max-height:none}#atlas #cuts{display:grid;grid-template-columns:47% 1fr}.area{max-width:none}#pages #cuts{padding:12px}#saveBtn{margin-top:2px}}
+@media(max-height:580px){#saveBtn{font-size:11px;margin-top:0}#controls{margin-top:6px}.screen{padding-top:45px}}
+#tract{display:grid;grid-template-columns:53% 1fr;gap:24px;align-items:center}
+#tractPlate{background:radial-gradient(ellipse,#31192270,#130b11a6),repeating-linear-gradient(0deg,#eabf8415 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,#eabf8415 0 1px,transparent 1px 22px);border:1px solid var(--rule)}
+#tractRead{display:flex;justify-content:space-between;align-items:center;padding:14px 13px 4px;gap:6px}
+#tractPlace{color:var(--sea);font:italic 19px/1.05 Georgia,serif}
+#riverClock{color:#ffb18e;font:11px ui-monospace,monospace;text-align:right}
+#river{display:block;width:100%;max-height:55svh}
+#river [data-course]{cursor:pointer}
+#courses{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px}
+#courses button{display:flex;justify-content:space-between;align-items:center;gap:4px;border-bottom:1px solid var(--rule);padding:12px 3px}
+#courses button[aria-pressed=true]{background:#113232;color:var(--sea)}
+#courses span{font:11px monospace;color:var(--sea)}
+#courses strong{font:17px Georgia,serif}
+#toTract,#fromWhale,#line{background:#0c2828;color:var(--sea);border:1px solid #68beb2a1;padding:12px;font:13px/1.35 system-ui,sans-serif}
+#line,#toTract{width:100%;margin-bottom:10px}
+#atlas #courseNote{margin:13px 0 0}
+@media(max-width:740px){
+ #pages #tract{display:block;padding:12px 14px 16px}
+ #river{max-height:32svh}
+ #tractRead{padding:10px 9px 0}#tractPlace{font-size:16px}#riverClock{font-size:10px}
+ #riverCopy .tag{display:none}#pages #riverCopy h2{font-size:32px;margin:12px 0 5px}
+ #atlas #riverStory{font-size:16px;margin:5px 0 10px}
+ #courses strong{font-size:16px}#courses span{font-size:10px}#line{margin-bottom:4px}
+}
+@media(max-width:360px){#courses strong{font-size:14px}#tabs button{padding-inline:4px}#atlas #courses span{font-size:9px}}
+@media(max-height:510px) and (orientation:landscape){
+ #pages #tract{display:grid;grid-template-columns:47% 1fr;align-items:start;gap:12px;padding:14px}
+ #tractPlate{position:sticky;top:3px}#river{max-height:61svh}#pages #riverCopy h2{margin-top:0;font-size:30px}
+ #riverCopy .tag{display:none}
+}
+</style></head>
+<body>
+<canvas id="window"></canvas><div id="shade"></div>
+<main id="hud" hidden>
+<header><div><div id="place" class="area">Ancestown</div><div id="task">Find the bowel beyond the mines.</div></div></header>
+<div id="dot"></div><div id="way" hidden><i id="chev">◇</i><span id="pilot">Pip</span></div>
+<div id="words" role="status"></div>
+<button id="townHud" title="House calls (C)">Town</button><button id="hail" hidden></button>
+<button id="farmHud" title="Night farm (T)">Farm</button><button id="pledge" hidden></button><button id="prompt" hidden></button>
+<div id="meters"><div style="color:var(--sea)">Light &nbsp; <b id="balance">72</b><span id="debt"></span><span class="track"><i id="fuel"></i></span></div><div style="text-align:right;color:var(--amber)"><b id="stress">In the lee</b><span class="track"><i id="current"></i></span></div></div>
+<div id="hint">Space · kick &nbsp; Shift · brace &nbsp; P · pause</div>
+<div id="touch" class="touch"><div id="pad"><div id="thumb"></div></div><div id="action"><button id="pilotBtn" hidden style="grid-column:span 2;height:34px;border-radius:18px">Face Pip</button><button id="up">Rise</button><button id="down">Dive</button><button id="brake">Brace</button><button id="kick">Kick</button></div></div>
+</main>
+<section id="menu" class="screen"><div class="intro">
+<div class="tag" id="label">A life inside the whale</div>
+<h1 id="title">Ancestown</h1>
+<div class="story" id="story">I sleep inside my grandmother’s jaw. When the whale turns, her teeth take the wind for us.<br><br>The miners say the sky runs past the end of the cut. Today I want to swim in it.</div>
+<button class="pill" id="start">Leave the nest <span>→</span></button>
+<button id="read">The shell ledger</button>
+<div id="menuLinks"><button id="townBtn">Neighbours</button><button id="farmBtn"><svg viewBox="0 0 24 24"><path d="M12 22Q9 9 21 3Q23 13 12 17M11 19Q10 9 2 9Q1 17 11 19M12 12Q11 3 7 2Q5 10 12 12"/></svg>Night farm</button><button id="saveBtn">Saved swims ↗</button></div>
+<div id="controls"><div id="keys"><b>WASD</b> swim &nbsp; <b>Drag / arrows</b> look &nbsp; <b>Q / R</b> dive / rise<br><b>Space</b> tail kick &nbsp; <b>Shift</b> brace &nbsp; <b>E</b> trade &nbsp; <b>P</b> pause &nbsp; <b>G</b> map &nbsp; <b>T</b> farm &nbsp; <b>C</b> chat</div><div id="mobileTip">Left pad to swim · drag to look · tap to trade</div></div>
+</div></section>
+<template id="proofNote"><aside>
+The tide, swimming and light calculations are written in Rattle. AnTT checked both routes from the nest to the bowel in the tube model. The narrowest radius is 2.15 body lengths. The swimmer needs at most 1.13. That leaves a way through, even at full squeeze. Current, steering and the town’s shellwork are outside the proof.<br>
+<a href="https://github.com/minormobius/agent01/tree/claude/ancestown/ances/rattle" target="_blank" rel="noopener">Read the Rattle source and proof</a>
+</aside></template>
+<dialog id="book" aria-labelledby="chapter"><div class="tag" id="number"></div><h2 id="chapter"></h2><div id="sheet"></div><footer><button id="prev">← Back</button><button id="close" autofocus>Close</button><button id="next">Next →</button></footer></dialog>
+<dialog id="atlas" aria-label="Bowel atlas and saved swims">
+<div id="tabs"><button id="cutsTab">Cuts</button><button id="tractTab">Tract</button><button id="whaleTab">Whale</button><button id="savesTab">Saves</button><button id="fold" aria-label="Close map" autofocus>×</button></div>
+<div id="pages">
+<section id="cuts">
+<div id="chart"><span id="here"></span><span id="squeeze"></span><svg id="tunnels" viewBox="0 0 340 355" role="img" aria-label="Plan of the wall mines. The green arrow is you. The bowel is at the top. Pink stars mark lamps."></svg></div>
+<div>
+<div class="tag" id="tally"></div>
+<h2>The lost lamps</h2>
+<p id="lampStory">Four miners went into the wall. Swim up to their pink lamps. Each one saves six light on the signal home.</p>
+<button id="toTract">Explore the main tract →</button><div id="lamps"></div><p id="memory" hidden></p><p class="fine" id="directions"></p>
+</div>
+</section>
+<section id="tract" hidden>
+<div id="tractPlate">
+<div id="tractRead"><span id="tractPlace"></span><span id="riverClock"></span></div>
+<svg id="river" viewBox="0 0 430 300" role="img" aria-label="The ileum enters from the left, the cecum is blind, and the colon runs right to the rectum. The mines meet the junction from below."></svg>
+</div>
+<div id="riverCopy">
+<div class="tag">The main tract</div>
+<h2>The lower sea</h2>
+<p id="riverStory"></p>
+<button id="line"></button>
+<div id="courses"></div>
+<p class="fine" id="courseNote"></p>
+</div>
+</section>
+<section id="whale" hidden>
+<div class="tag">Plate I &nbsp; / &nbsp; Minke whale</div>
+<h2>The lower sea</h2>
+<figure><svg viewBox="0 0 640 274" role="img" aria-label="Minke cutaway, head to the left. The stomach empties into a long folded small intestine. A single blind cecum meets the colon at Ancestown.">
+<defs>
+ <linearGradient id="skin" x2=".1" y2="1">
+ <stop stop-color="#557979"/><stop offset=".23" stop-color="#203e48"/><stop offset=".47" stop-color="#3b545a"/><stop offset=".72" stop-color="#82948a"/><stop offset="1" stop-color="#dfc4a0"/>
+ </linearGradient>
+ <linearGradient id="flipper" x2=".25" y2="1"><stop stop-color="#112833"/><stop offset=".3" stop-color="#385460"/><stop offset=".4" stop-color="#e8d7ad"/><stop offset=".57" stop-color="#d1ba8d"/><stop offset=".62" stop-color="#36545c"/><stop offset="1" stop-color="#112331"/></linearGradient>
+ <radialGradient id="bag" cx=".3" cy=".27" r=".78"><stop stop-color="#fcbe85"/><stop offset=".45" stop-color="#ce634d"/><stop offset="1" stop-color="#672138"/></radialGradient>
+ <radialGradient id="blood"><stop stop-color="#a53443"/><stop offset="1" stop-color="#341422"/></radialGradient>
+ <pattern id="hatch" patternUnits="userSpaceOnUse" width="5" height="4" patternTransform="rotate(-29)"><path d="M0 0V4" stroke="#fad49b" stroke-width="1.4" opacity=".32"/></pattern>
+ <path id="animal" d="M18 124Q21 118 50 113Q94 101 121 87Q129 78 143 78Q152 79 159 77C226 64 292 67 356 78Q386 84 401 70Q412 60 424 61Q405 83 433 89C497 104 544 96 564 82Q588 45 627 40Q620 57 597 77L584 84Q617 86 625 103Q597 99 567 106C521 119 467 146 413 158Q286 200 164 184C110 180 65 158 35 142Q18 134 18 124Z"/>
+ <clipPath id="inside"><use href="#animal"/></clipPath>
+ <path id="cavity" d="M193 126C213 77 287 85 342 95S437 99 440 118Q441 139 391 151C306 175 246 172 216 160Q184 150 193 126Z"/>
+ <path id="gut" d="M249 137C260 159 271 149 267 130S262 101 273 100C288 98 271 150 291 152C306 153 279 103 298 102C317 101 295 152 315 149C328 147 308 115 320 106C337 94 327 144 341 144C357 144 334 104 349 105C365 105 348 143 364 139C374 136 362 112 373 110C385 108 373 134 388 133Q396 131 395 115Q395 108 406 116"/>
+</defs>
+<g opacity=".23" stroke="#fab788" fill="none" stroke-width=".7">
+<path d="M7 110H632M7 135H632M7 160H632M7 185H632M7 85H632M7 60H632" stroke-dasharray="1 6"/>
+<path d="M20 111v-6M120 71v-6M220 61v-6M320 65v-6M420 52v-6M520 86v-6M620 32v-6"/>
+</g>
+<path fill="#203139" stroke="#887563" d="M157 167q42 41 84 45l-46-41"/>
+<use href="#animal" fill="url(#skin)" stroke="#f8d49c" stroke-width="1.5"/>
+<g clip-path="url(#inside)">
+<path d="M12 120Q94 125 149 153Q315 209 546 103Q457 154 403 173L200 212L36 172Z" fill="#dfcdab" opacity=".74"/>
+<use href="#animal" fill="url(#hatch)"/>
+<path fill="none" d="M11 122Q45 152 137 152L157 151M21 126Q63 128 124 141M34 137Q98 169 180 166M42 143Q109 177 176 171M54 152Q117 184 179 176M69 162Q113 185 181 181M26 130Q80 158 165 158M35 133L139 145Q146 145 145 138" stroke="#2d2a32" stroke-width="1"/>
+<path fill="#192633" d="M17 122Q71 125 124 141Q45 128 17 126"/>
+<path fill="none" d="M150 88Q215 65 361 84T565 91" stroke="#ead6ad" stroke-width="2" opacity=".55"/>
+<path fill="none" d="M165 89Q241 68 360 87T523 98" stroke="#ebd2a5" stroke-width="6" stroke-dasharray="1 3" opacity=".45"/>
+<path d="M99 132C167 131 168 107 222 112" fill="none" stroke="#331221" stroke-width="8"/>
+<path d="M99 132C167 131 168 107 222 112" fill="none" stroke="#f7a26f" stroke-width="3"/>
+<use href="#cavity" fill="url(#blood)" stroke="#cb7967" stroke-width="4"/>
+<use href="#cavity" fill="url(#hatch)" stroke="#f2ae79"/>
+<path d="M200 128C202 91 248 93 241 124C235 154 191 166 200 128Z" fill="url(#bag)" stroke="#ffcd94"/>
+<path d="M233 137C233 104 260 111 255 129C251 148 232 153 233 137Z" fill="url(#bag)" stroke="#feaf77"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<use href="#gut" stroke="#451528" stroke-width="13"/>
+<use href="#gut" stroke="#c85658" stroke-width="10"/>
+<use href="#gut" stroke="#fb9b6f" stroke-width="6" transform="translate(-.4 -1)"/>
+<use href="#gut" stroke="#ffdeb0" stroke-width="1.6" transform="translate(-1 -2)"/>
+<use href="#gut" stroke="#8c3644" stroke-width="8" stroke-dasharray=".6 4" opacity=".5"/>
+<path d="M408 116Q444 118 454 143" stroke="#411724" stroke-width="13"/>
+<path d="M408 116Q444 118 454 143" stroke="#d87b5f" stroke-width="9"/>
+<path d="M408 115Q443 116 454 142" stroke="#ffc992" stroke-width="2"/>
+<path d="M407 116Q422 130 405 137Q395 131 407 116Z" fill="url(#bag)" stroke="#ffdfa5" stroke-width="2"/>
+</g></g>
+<ellipse cx="138" cy="132" rx="6.5" ry="4.3" fill="#090d17" stroke="#ffe9b1"/><circle cx="140" cy="131" r="1.5" fill="#fff5da"/>
+<path d="M130 85Q141 79 149 82" fill="none" stroke="#111620" stroke-width="2"/>
+<path d="M151 148C157 158 173 171 188 193Q226 236 263 233L203 176Q177 145 151 148Z" fill="url(#flipper)" stroke="#e3c494" stroke-width="1.3"/>
+<path d="M159 154Q194 176 247 228" fill="none" stroke="#e4d1a6" opacity=".65"/>
+<g stroke="#fdd7a4" stroke-width="1.1" fill="none">
+<path d="M217 120L188 44H88M318 107L335 36H441M442 127L495 171H591"/>
+<circle cx="217" cy="120" r="3" fill="#fff1c1"/><circle cx="318" cy="107" r="3" fill="#fff1c1"/><circle cx="442" cy="127" r="3" fill="#fff1c1"/>
+</g>
+<g fill="#ffdda6" font-family="Georgia,serif" font-size="23">
+<text x="87" y="36">Stomach</text><text x="333" y="28">Small intestine</text><text x="504" y="196">Colon</text>
+</g>
+<g stroke="#99ffea" fill="none"><circle cx="407" cy="123" r="17" stroke-width="2"/><circle cx="407" cy="123" r="22" stroke-dasharray="2 5"/>
+<path d="M407 140L372 210H307"/></g>
+<text x="305" y="233" fill="#98ffe7" font-size="24" font-family="Georgia,serif">Ancestown</text>
+<text x="305" y="255" fill="#ebbd9e" font-size="19" font-family="Georgia,serif" font-style="italic">at the mouth of the cecum</text>
+</svg>
+</figure>
+<div class="measure"><div><b>35.4 m</b><small>Small intestine</small></div><div><b>39 cm</b><small>Cecum</small></div><div><b>3.04 m</b><small>Colon &amp; rectum</small></div></div>
+<p>The great road winds back on itself. Only once does it fork. A little blind bag hangs where the small bowel meets the large. We call it the lee.</p>
+<p>Our mines reach the junction. The last stretch of ileum carries food from the left. A meal blocks the way upstream. The colon and rectum lead to the sea.</p>
+<button id="fromWhale">Explore the main tract →</button> <button id="toCuts">Wall mines →</button>
+<details class="fine"><summary>Measurements &amp; field notes</summary>
+This drawing is a schematic. <a target="_blank" rel="noopener" href="https://doi.org/10.1515/mammalia-2015-0168">Pérez and colleagues</a> measured one young Antarctic minke. Its 35.4 metres of small intestine held 10.3 kg. Spread evenly at water density, that would fill a tube of radius 9.6 mm. Living tissue stretches and collapses. The radius of the living bowel will vary. In the same paper, the chart of total intestinal lengths puts a humpback at about 73 m and a fin whale at about 100 m.<br><br>
+<a target="_blank" rel="noopener" href="https://doi.org/10.2960/J.v22.a7">Icelandic fin whale data</a> suggest 15–18 hours from forestomach to anus. Three samples from the middle of the small intestine averaged 7.35% dry matter. Neither speed during a contraction nor viscosity was measured. The bends and branches follow this layout. The widths, folds, current speeds and wall mines are imagined. You can swim the lower tract and the last stretch of ileum.
+</details>
+</section>
+<section id="saves" hidden>
+<div class="tag">Saved swims</div><h2>On this device</h2>
+<p id="device"></p><div class="fine" id="storage"></div>
+<button class="plain" id="fresh">Start a new swim</button>
+<hr>
+<div class="tag" id="account">AT Protocol</div>
+<p id="cloud"></p>
+<p class="fine">Take your swim to another device with Hoop’s save system. Publishing puts a <strong>public</strong> record on your account. Publish manually, then load from your account on the other device. Hoop worlds keep their own saves.</p>
+<form id="loginForm" hidden><input type="text" required autocomplete="username" autocapitalize="off" spellcheck="false" aria-label="AT Protocol handle" id="handle" placeholder="your.handle"><button id="connect">Sign in</button></form>
+<div class="row"><button id="upload" hidden></button><button id="download" hidden>Load from account</button></div>
+<p id="syncNote" role="status"></p><button class="plain" id="cloudRefresh">Refresh</button><button class="plain" id="again" hidden>Switch account</button>
+</section>
+</div>
+</dialog>
+<nav><button id="musicBtn" title="Listening room"><svg viewBox="0 0 24 24"><path d="M9 17V5L20 2v13M9 9l11-3"/><ellipse cx="5.5" cy="18" rx="3.5" ry="3"/><ellipse cx="16.5" cy="15.5" rx="3.5" ry="3"/></svg>Music</button><button id="mapBtn" title="Bowel map (G)"><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg>Map</button><button id="audio" aria-label="Toggle sound" title="Sound (M)"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/><path id="muted" d="M4 3l17 18" hidden/></svg></button>
+<button id="pause" aria-label="Pause" title="Pause (P)" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button></nav>
+<div id="load"><div class="tag">Growing the lower sea</div></div>
+<template id="fallback">
+<section>
+<h1>Ancestown</h1>
+<p>To swim, open this page in a browser with WebGL 2, WebAssembly and hardware acceleration. You can watch the crossing here.</p>
+<video muted playsinline loop controls preload="metadata" src="./swim.mp4"></video>
+<a href="./swim.mp4">Watch the 14-second film</a> · <a href="#song">Hear the score</a>
+</section>
+</template>
+<script>
+function showFilm(){
+ const load=document.getElementById('load');
+ if(load.querySelector('video'))return;
+ load.replaceChildren(document.getElementById('fallback').content.cloneNode(true));
+ load.hidden=false;
+ load.querySelector('video').play().catch(()=>{});
+}
+addEventListener('error',()=>{if(!document.getElementById('load').hidden)showFilm()});
+document.getElementById('window').addEventListener('webglcontextlost',showFilm);
+</script>
+<script type="text/plain" id="instruments">/*SCORE*/</script>
+<script>/*BUNDLE*/</script>
+</body></html>

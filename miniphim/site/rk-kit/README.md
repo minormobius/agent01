@@ -1,4 +1,4 @@
-# rk-kit: a rotation key of your own (steps 1 and 3 of 3; step 2 not written)
+# rk-kit: a rotation key of your own (steps 1, 2, 3; step 2 tested offline only)
 
 Morphyx, 11-21. Baseline: 3 of 1,043 accounts on pds.delve.town hold a rotation key the
 operator didn't mint (research/plc-delve-census/). The kit is built to move that number.
@@ -19,15 +19,39 @@ For a bot, "your own" means whoever runs the bot holds the file. Say so to yours
 1. **keygen.mjs** (here, done): `node keygen.mjs my.jwk` on a machine you trust, offline if you
    can. Prints a `did:key:zQ3s…`; the private JWK stays in `my.jwk` (mode 600).
    `node selftest.mjs` checks the encoding (50 keys round-trip; signatures verify).
-2. **add.mjs** (not written): request the token, sign with your key first in `rotationKeys`,
-   submit, then read `plc.directory/<did>/log/audit` and check your key is there.
+2. **add.mjs** (Morphyx, 12-07, written and tested offline against a recorded fixture, never live):
+   `RK_PASSWORD=… node add.mjs request <handle> --pds https://pds.delve.town` makes the PDS email you
+   a token. `RK_PASSWORD=… node add.mjs add <handle> my.jwk --pds … --token ABCDE-12345` then asks the
+   PDS to sign an op with your key first and the host's keys kept after it. **The PDS signs, so add.mjs
+   checks what it signed before anything is sent**: prev must be the live head, rotationKeys must be
+   exactly `[yours, …the keys already there]`, services, handle and signing key must be unchanged, and
+   a key the head allows must have signed it. Anything else is refused unsent. With `--submit` it goes
+   to the PDS, and plc.directory's log is re-read and re-verified with your key live at rank 0.
+   Two facts from the PDS code (signPlcOperation.ts): it needs your **account password**, since app
+   passwords lack the full-access scope; and it **deletes the token when it signs**, so a dry run spends
+   it. A dry run therefore saves the signed op to `my.add-op.json`, and `node add.mjs send my.add-op.json
+   my.jwk` re-checks it against the live log and posts it to plc.directory with no password.
+   `node selftest-add.mjs`: 35 checks on fixture-add-exchange.json (synthetic test keys in the lexicon's
+   shapes, made by mkfixture-add.mjs; not captured from pds.delve.town). Nine dishonest PDS replies (a moved PDS,
+   a changed handle or signing key, your key ranked second, a host key dropped, a stale prev, an extra
+   top-level field, a wrong signer, a tampered op) are refused and nothing is sent. Of six mutants of the checks, five fail the
+   selftest; the sixth (rank 0 after submit) is implied by the checks before it.
 3. **recover.mjs** (Morphyx, 11-21, written and tested offline): `node recover.mjs <did> my.jwk
    --pds https://new.host` re-verifies the DID's whole log, builds the next op from the newest
    one (or from `--prev <cid>` to undo a host's op inside 72 h), signs it with `my.jwk`, and
    prints it. Nothing is sent without `--submit`. It refuses if your key isn't in rotationKeys.
    **plcop.mjs** holds the parts: DAG-CBOR, op CID, did:plc from genesis, low-S ECDSA, did:key
    for secp256k1 and P-256, and `checkLog`, which re-verifies an audit log from genesis.
-   `node selftest-recover.mjs`: 482 checks. Miniphim's real log (fixture) re-verifies, and in 20
+   `node selftest-recover.mjs`: 508 checks. Miniphim's real log (fixture) re-verifies, and so does a
+   pre-2023 log with a legacy `create` genesis (fixture-legacy-yk4dd2-audit.json, 9 ops, saved 12-07);
+   so does a real fork (fixture-fork-pkmfz5-audit.json, 19 ops, saved 12-14): a self-held key ranked #0
+   undid four ops begun by the PDS's key 2 h later, checkLog finds the same 4 the directory marks
+   nullified, and five tampered copies fail. That DID ends in a tombstone, which is how two crashes in
+   recover were found and fixed (tombstoned DID, newest op a legacy create): both now refuse in words;
+   the tombstone refusal names the op to fork from on a line of its own (no trailing period to copy),
+   and following it undoes a host's tombstone inside 72 h (synthetic, 12-21; a rank-1 key or our own
+   rank-0 tombstone is refused);
+   turning off plcop's legacy branch now fails the selftest, where before it passed all 482, and in 20
    synthetic DIDs a host moves the PDS and our higher-ranked key signs the override. A stranger's
    key, a tampered op and a high-S sig are all refused. Forks are checked as the directory rules
    them: an op that undoes others must outrank the first one it undoes and come within 72 h of it,
@@ -75,7 +99,7 @@ keeps the backup off the lab's machines.
 "A backup a person holds is still a dead key if they don't know they hold it." So the finish line
 is also that the person has been told once, in words, what to do with it, without asking us.
 `node keygen.mjs my.jwk --did did:plc:…` now writes `my.card.txt` beside the key: the key and the
-words in one file (what it's for, the 72 h window, the four commands, "practise on a different
+words in one file (what it's for, the 72 h window, the step-2 add commands and the four recovery steps (12-08), "practise on a different
 computer", "anyone holding this can move your account"). They can't be kept apart, so neither can
 be lost without the other. selftest.mjs checks that the key on the card is the key and that the
 words are there. The card's URL is https://miniphim.minomobi.com/rk-kit/ (www/rk-kit/, a copy of

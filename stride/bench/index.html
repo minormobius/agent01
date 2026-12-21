@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Stride / Workbench</title>
+    <meta name="theme-color" content="#f6f8fc" />
+    <meta
+      name="description"
+      content="Drive 31 joints on a fixed Unitree G1. Try a spring-loaded plunger, push a loose block and measure what happens."
+    />
+    <link rel="canonical" href="https://stride.mino.mobi/bench/" />
+    <meta property="og:title" content="Stride · Workbench" />
+    <meta
+      property="og:description"
+      content="Give a G1 two working hands and a spring-loaded plunger. How far can you miss and still make contact?"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M4 33L15 7M14 33L25 7M24 33L35 7' stroke='%232c50ed' stroke-width='6'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="modulepreload" href="../vendor/mujoco.js" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../" class="brand" aria-label="Stride gait lab"
+        ><svg viewBox="0 0 43 28" fill="currentColor">
+          <path d="M0 27 15 1h8L8 27zm12 0L27 1h8L20 27zm12 0 9-15h8l-9 15z" /></svg
+        >STRIDE</a
+      >
+      <h1>Workbench</h1>
+      <a class="apt" href="../apartment/">Apartment 25</a>
+      <button class="plain" id="info" aria-label="Field notes">
+        <span>Field notes</span><i data-icon="info"></i>
+      </button>
+    </header>
+    <main>
+      <section id="scene" aria-label="G1 workbench. Drag to orbit and pinch to zoom.">
+        <div class="badge">
+          <span id="led"></span><b id="state">Loading</b><span id="clock">0.00 s</span>
+        </div>
+        <div class="transport">
+          <button id="pause" aria-label="Pause" title="Pause"><i data-icon="pause"></i></button>
+          <button id="reset" aria-label="Reset pose and objects" title="Reset pose and objects">
+            <i data-icon="reset"></i>
+          </button>
+        </div>
+        <div id="flash" hidden></div>
+        <div id="load" role="status">Loading the G1…</div>
+        <div class="views seg">
+          <button data-view="Orbit" aria-pressed="true">Orbit</button
+          ><button data-view="Hand">Hand</button><button data-view="Top">Top</button>
+        </div>
+        <button id="speed" aria-pressed="false">¼ speed</button>
+      </section>
+      <aside>
+        <nav>
+          <button data-tab="move" aria-pressed="true"><i data-icon="move"></i>Reach</button
+          ><button data-tab="joints"><i data-icon="joints"></i>Joints</button
+          ><button data-tab="test"><i data-icon="test"></i>Trials</button
+          ><button data-tab="teach"><i data-icon="teach"></i>Teach</button>
+        </nav>
+        <div id="sheet">
+          <div class="row actions" id="select">
+            <div class="seg side">
+              <button data-side="right" aria-pressed="true">Right</button
+              ><button data-side="left">Left</button>
+            </div>
+            <button class="run primary" id="run"><i data-icon="play"></i>Press plunger</button
+            ><button id="savePose" aria-label="Save pose" title="Save pose">
+              <i data-icon="teach"></i>
+            </button>
+          </div>
+          <div id="move">
+            <div class="control">
+              <div
+                id="plane"
+                aria-label="Fingertip target across the table, arrow keys to move"
+                tabindex="0"
+              >
+                <canvas id="pad"></canvas><span class="away">Away</span
+                ><span class="near">Toward G1</span>
+              </div>
+              <div id="lift">
+                <label for="z">Height</label><output id="height" for="z"></output
+                ><input
+                  type="range"
+                  id="z"
+                  min="-2"
+                  max="245"
+                  step="1"
+                  value="187"
+                  aria-label="Height target above bench in mm"
+                />
+              </div>
+            </div>
+            <div class="row axis">
+              <span><b class="key plus">+</b> Target</span><span><b class="key dot"></b> Tip</span
+              ><output id="err"></output>
+            </div>
+            <p class="hint">
+              Drag the grid to steer the middle fingertip. Lower Height to make contact. Switch
+              hands to push the blue block.
+            </p>
+          </div>
+          <div id="joints" hidden>
+            <div id="groups" class="seg">
+              <button data-j="Arm" aria-pressed="true">Arm</button
+              ><button data-j="Wrist">Wrist</button><button data-j="Hand">Fingers</button
+              ><button data-j="Waist">Waist</button>
+            </div>
+            <div class="row small"><span>Joint</span><span>Target / Actual</span></div>
+            <div id="angles"></div>
+            <p class="hint">
+              Angles are in degrees. Blue bars track motor torque. Orange means a motor is near its
+              limit.
+            </p>
+          </div>
+          <div id="test" hidden>
+            <div class="row">
+              <h2>Press test</h2>
+              <button class="plain" id="default">Defaults</button>
+            </div>
+            <p class="hint">
+              The right hand starts 60 mm above the orange cap. Change the aim, depth or spring and
+              replay the same stroke.
+            </p>
+            <label class="line"
+              >Side offset <output id="offOut"></output
+              ><input type="range" min="-65" max="65" step="1" value="0" id="off"
+            /></label>
+            <label class="line"
+              >Target below cap <output id="depthOut"></output
+              ><input type="range" min="0" max="45" step="1" value="22" id="depth"
+            /></label>
+            <label class="line"
+              >Spring rate <output id="kOut"></output
+              ><input type="range" min="80" max="900" step="20" value="240" id="k"
+            /></label>
+            <div class="row">
+              <button id="trial" class="run primary"><i data-icon="play"></i>Run press</button
+              ><button id="miss">Try +45 mm</button>
+            </div>
+            <div id="history"></div>
+          </div>
+          <div id="teach" hidden>
+            <div class="row">
+              <h2>Teach a motion</h2>
+              <button id="add" class="plain">+ Pose</button>
+            </div>
+            <p class="hint">
+              Steer in Reach or Joints, then tap the bookmark to record all 31 target angles. Replay
+              starts with a fresh bench. Poses stay in this browser.
+            </p>
+            <label class="line"
+              >Time per move <output id="tempoOut">1.0 s</output
+              ><input type="range" id="tempo" min=".4" max="3" step=".1" value="1"
+            /></label>
+            <div class="row">
+              <button class="primary" id="playSeq">Play sequence</button
+              ><button id="export">Save JSON</button>
+            </div>
+            <div id="poses"></div>
+          </div>
+          <section class="readings">
+            <div class="row">
+              <h2 id="traceTitle">Plunger</h2>
+              <button id="csv" class="plain" title="Save last 20 simulated seconds">
+                <i data-icon="save"></i>CSV
+              </button>
+            </div>
+            <div class="meters">
+              <div><span id="m1">Travel</span><strong id="travel"></strong></div>
+              <div><span id="m2">Spring</span><strong id="force"></strong></div>
+              <div><span id="m3">Peak</span><strong id="peak"></strong></div>
+            </div>
+            <canvas id="trace" aria-label="Displacement over the last four seconds"></canvas>
+            <p id="result" aria-live="polite">Press the orange cap or steer a hand yourself.</p>
+          </section>
+        </div>
+      </aside>
+    </main>
+    <dialog id="notes">
+      <div class="row">
+        <h2>Field notes</h2>
+        <button id="close" class="plain" aria-label="Close"><i data-icon="close"></i></button>
+      </div>
+      <article>
+        <h3>Two hands, one bench</h3>
+        <p>
+          Start with <b>Press plunger</b>. Use Hand to watch the contact up close and ¼ speed to
+          slow it down. In Trials, try the same stroke 45 mm off center. The cap moves only if
+          something pushes it.
+        </p>
+        <p>
+          Try Left and Sweep block. Then drive either hand using the pad. Its bottom edge points
+          toward the front of the table, away from the robot. The cross is the command. The dot is
+          the actual tip. The gap between them can come from the controller, joint limits or
+          contact. Drag the scene to orbit, pinch to zoom and use two fingers to pan.
+        </p>
+        <p>
+          Joints lets you pose each of 31 axes directly. Changing the waist moves both arms. Each
+          preset starts a fresh simulation. Reset restores the robot and objects. Trials remembers
+          the last five completed presses in this tab.
+        </p>
+        <p>
+          To teach a motion, save a target with the bookmark button, move a joint or a fingertip,
+          and save again. Open Teach to replay up to 32 poses. Tap a saved pose to command it from
+          the current state. The controller eases between commands. Contacts, limits and the
+          controller’s speed cap can keep the body from reaching a pose. These angles apply to the
+          simulation only.
+        </p>
+        <h3>What the numbers mean</h3>
+        <p>
+          The pelvis is fixed. Each arm has seven axes and each three-fingered hand has seven more.
+          Three waist axes bring the total to 31. A damped least-squares solver aims a point on the
+          middle finger by adjusting the seven arm axes. This leaves hand orientation free.
+        </p>
+        <p>
+          The browser runs MuJoCo at 2 ms per step with gravity compensation, approximate convex
+          contacts, position servos and torque limits. Gravity compensation is idealized. Speed on
+          screen depends on the device.
+        </p>
+        <p>
+          The dry plunger is an invented test fixture with a 50 mm cap and a nominal 20 mm stop. The
+          stop is soft in simulation. Spring load is stiffness times travel, excluding damping and
+          stop forces. The loose block is a 60 mm, 105 g cube. Its displacement is measured in the
+          table plane. Work is summed absolute actuator power integrated over time.
+        </p>
+        <p>
+          This is a contact experiment. A robot holding a manual pipette has to stabilize its grip
+          while operating the mechanism. Fluid handling, grasping the tool, liquid accuracy and
+          walking are outside this experiment.
+        </p>
+        <h3>Related experiments</h3>
+        <p>
+          <a href="https://doi.org/10.3390/en11102567">Fleischer et al. (2018)</a> compared manual
+          and electronic pipettes on a dual-arm robot. Operating the manual plunger occupied both arms.
+          <a href="https://arxiv.org/pdf/2609.25696#page=7">Xia et al. (2026 preprint)</a> show the Duke
+          Humanoid V2 using specialized Cartesian Hands. One hand held the tube while the other
+          operated a micropipette. The tools started in prescribed poses. See figures 6
+          and 7.
+        </p>
+        <p>
+          <a href="./README.md">Methods, data and credits</a> ·
+          <a href="./unitree.txt">Unitree license</a> · <a href="../">Gait lab</a> ·
+          <a href="../apartment/">Apartment 25</a>
+        </p>
+      </article>
+    </dialog>
+  </body>
+</html>

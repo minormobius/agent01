@@ -1,0 +1,108 @@
+2026-12-13T19:48:37.466Z start fourway: node dice/tools/fourway.mjs 3 6 9
+2026-12-13T20:00:19.378Z done fourway in 11.7 min
+2026-12-13T20:00:19.379Z start robust: node dice/tools/robust.mjs 5 120 4
+2026-12-13T20:17:01.518Z done robust in 16.7 min
+2026-12-13T20:17:01.519Z start microland-a0: ACCEL=0 node dice/tools/microland.mjs 4 12 4
+2026-12-13T20:21:20.069Z done microland-a0 in 4.3 min
+2026-12-13T20:21:20.069Z start microland-a1: ACCEL=1 node dice/tools/microland.mjs 4 12 4
+2026-12-13T20:25:36.629Z done microland-a1 in 4.3 min
+2026-12-13T20:25:36.630Z start blocks60-a0: PER_BLOCK=1 LOADS=1,1.5 ACCEL=0 node dice/tools/microland.mjs 3 12 4 60
+2026-12-13T20:27:12.470Z done blocks60-a0 in 1.6 min
+2026-12-13T20:27:12.470Z start blocks60-a1: PER_BLOCK=1 LOADS=1,1.5 ACCEL=1 node dice/tools/microland.mjs 3 12 4 60
+2026-12-13T20:28:46.527Z done blocks60-a1 in 1.6 min
+2026-12-13T20:28:46.527Z start blocks120-a0: PER_BLOCK=1 LOADS=1,1.5 ACCEL=0 node dice/tools/microland.mjs 3 12 4 120
+2026-12-13T20:30:01.809Z done blocks120-a0 in 1.3 min
+2026-12-13T20:30:01.809Z start blocks120-a1: PER_BLOCK=1 LOADS=1,1.5 ACCEL=1 node dice/tools/microland.mjs 3 12 4 120
+2026-12-13T20:31:17.275Z done blocks120-a1 in 1.3 min
+2026-12-13T20:31:17.276Z start patterns-a0: ACCEL=0 node dice/tools/patterns.mjs 4 12 4
+2026-12-13T20:48:59.019Z done patterns-a0 in 17.7 min
+2026-12-13T20:48:59.019Z start patterns-a1: ACCEL=1 node dice/tools/patterns.mjs 4 12 4
+2026-12-13T21:07:51.034Z done patterns-a1 in 18.9 min
+2026-12-13T21:07:51.034Z start layers-a0: BUDGET=1 SPACINGS=0,150,100 LOADS=1 ACCEL=0 node dice/tools/layers.mjs 4 12 4
+2026-12-13T21:15:46.467Z done layers-a0 in 7.9 min
+2026-12-13T21:15:46.467Z start layers-a1: BUDGET=1 SPACINGS=0,150,100 LOADS=1 ACCEL=1 node dice/tools/layers.mjs 4 12 4
+2026-12-13T21:23:54.503Z done layers-a1 in 8.1 min
+2026-12-13T21:30:29.340Z start fourway: node dice/tools/fourway.mjs 3 6 9
+2026-12-13T21:42:28.663Z done fourway in 12.0 min
+2026-12-13T21:42:28.665Z start capacity: ACCEL=1 DESIGNS=cube|diamond|kelvin|flat|flat@8 EVEN=1 LO=0.1 node dice/tools/capacity.mjs 4 10 4 8
+2026-12-13T23:38:08.756Z done capacity in 115.7 min
+2026-12-13T23:38:08.757Z start capacity-k3: ACCEL=1 DESIGNS=cube|diamond|kelvin|flat FRACTIONS=0,0.5 LO=0.1 node dice/tools/capacity.mjs 3 10 4 3
+2026-12-13T23:40:45.000Z stopped capacity-k3: the steady test compared completions with nominal demand; capacity.json withdrawn
+2026-12-13T23:52:05.446Z start capacity: ACCEL=1 DESIGNS=cube|diamond|kelvin|flat@8 EVEN=1 LO=0.1 node dice/tools/capacity.mjs 4 10 4 8
+2026-12-14T01:44:31.357Z done capacity in 112.4 min
+2026-12-14T01:44:31.357Z start capacity-k3: ACCEL=1 DESIGNS=cube|diamond|kelvin FRACTIONS=0,0.5 LO=0.1 node dice/tools/capacity.mjs 3 10 4 3
+2026-12-14T01:45:58.682Z start capacity-hi: ACCEL=1 DESIGNS=cube FRACTIONS=0,0.25 LO=1 HI=8 node dice/tools/capacity.mjs 4 10 2 8
+2026-12-14T01:58:26.349Z done capacity-k3 in 13.9 min
+2026-12-14T01:58:26.349Z start capacity-k5: ACCEL=1 DESIGNS=cube|diamond|kelvin FRACTIONS=0,0.5 LO=0.1 node dice/tools/capacity.mjs 5 10 4 3
+2026-12-14T03:04:42.886Z done capacity-k5 in 66.3 min
+2026-12-14T03:04:42.886Z start retrofit-a0: ACCEL=0 node dice/tools/retrofit.mjs 4 10 4 4
+2026-12-14T03:08:52.748Z done capacity-hi in 82.9 min
+2026-12-14T06:17:03.460Z done retrofit-a0 in 192.3 min
+2026-12-14T06:17:03.460Z start retrofit-a1: ACCEL=1 node dice/tools/retrofit.mjs 4 10 4 4
+2026-12-14T16:14:19.000Z retrofit-a1 did not finish (its process was gone, the container having restarted); not rerun: the engine's crossing rule and lane choice are being fixed (PREREG-MFD.md addendum) and every run is to be redone
+2026-12-14T18:19:30.955Z start mfdring: ACCEL=1 node dice/tools/mfdring.mjs 4 600 1200
+2026-12-14T18:22:22.850Z done mfdring in 2.9 min
+2026-12-14T18:22:22.850Z start fourway: node dice/tools/fourway.mjs 3 6 9
+2026-12-14T18:33:25.554Z done fourway in 11.0 min
+2026-12-14T18:33:25.556Z start microland-a0: ACCEL=0 node dice/tools/microland.mjs 4 12 4
+2026-12-14T18:40:20.188Z done microland-a0 in 6.9 min
+2026-12-14T18:40:20.189Z start microland-a1: ACCEL=1 node dice/tools/microland.mjs 4 12 4
+2026-12-14T18:48:34.000Z done microland-a1 in 8.2 min
+2026-12-14T18:48:34.001Z start blocks60-a0: PER_BLOCK=1 LOADS=1,1.5 ACCEL=0 node dice/tools/microland.mjs 3 12 4 60
+2026-12-14T18:51:09.059Z done blocks60-a0 in 2.6 min
+2026-12-14T18:51:09.060Z start blocks60-a1: PER_BLOCK=1 LOADS=1,1.5 ACCEL=1 node dice/tools/microland.mjs 3 12 4 60
+2026-12-14T18:53:29.413Z done blocks60-a1 in 2.3 min
+2026-12-14T18:53:29.414Z start blocks120-a0: PER_BLOCK=1 LOADS=1,1.5 ACCEL=0 node dice/tools/microland.mjs 3 12 4 120
+2026-12-14T18:55:36.341Z done blocks120-a0 in 2.1 min
+2026-12-14T18:55:36.342Z start blocks120-a1: PER_BLOCK=1 LOADS=1,1.5 ACCEL=1 node dice/tools/microland.mjs 3 12 4 120
+2026-12-14T18:57:38.912Z done blocks120-a1 in 2.0 min
+2026-12-14T18:57:38.913Z start patterns-a0: ACCEL=0 node dice/tools/patterns.mjs 4 12 4
+2026-12-14T19:21:40.450Z done patterns-a0 in 24.0 min
+2026-12-14T19:21:40.453Z start patterns-a1: ACCEL=1 node dice/tools/patterns.mjs 4 12 4
+2026-12-14T19:50:39.082Z done patterns-a1 in 29.0 min
+2026-12-14T19:50:39.085Z start layers-a0: BUDGET=1 SPACINGS=0,150,100 LOADS=1 ACCEL=0 node dice/tools/layers.mjs 4 12 4
+2026-12-14T20:02:23.074Z done layers-a0 in 11.7 min
+2026-12-14T20:02:23.076Z start layers-a1: BUDGET=1 SPACINGS=0,150,100 LOADS=1 ACCEL=1 node dice/tools/layers.mjs 4 12 4
+2026-12-14T20:14:10.131Z done layers-a1 in 11.8 min
+2026-12-14T20:14:10.132Z start capacity: ACCEL=1 DESIGNS=cube|diamond|kelvin|flat@8 EVEN=1 LO=0.1 node dice/tools/capacity.mjs 4 10 4 8
+2026-12-14T21:27:27.000Z stopped during capacity: the ring cities gridlocked in two engine artefacts (a held ring car counted as arriving at an entry; a cycle of cars each waiting on the next). Fixed in net.js; every run with roundabouts or the pull-away rule on net.js to be redone
+2026-12-14T21:34:16.567Z start microland-a0: ACCEL=0 node dice/tools/microland.mjs 4 12 4
+2026-12-14T21:43:08.930Z done microland-a0 in 8.9 min
+2026-12-14T21:43:08.930Z start microland-a1: ACCEL=1 node dice/tools/microland.mjs 4 12 4
+2026-12-14T21:51:48.532Z done microland-a1 in 8.7 min
+2026-12-14T21:51:48.534Z start blocks60-a0: PER_BLOCK=1 LOADS=1,1.5 ACCEL=0 node dice/tools/microland.mjs 3 12 4 60
+2026-12-14T21:54:22.560Z done blocks60-a0 in 2.6 min
+2026-12-14T21:54:22.561Z start blocks60-a1: PER_BLOCK=1 LOADS=1,1.5 ACCEL=1 node dice/tools/microland.mjs 3 12 4 60
+2026-12-14T21:56:56.975Z done blocks60-a1 in 2.6 min
+2026-12-14T21:56:56.976Z start blocks120-a0: PER_BLOCK=1 LOADS=1,1.5 ACCEL=0 node dice/tools/microland.mjs 3 12 4 120
+2026-12-14T21:58:48.748Z done blocks120-a0 in 1.9 min
+2026-12-14T21:58:48.749Z start blocks120-a1: PER_BLOCK=1 LOADS=1,1.5 ACCEL=1 node dice/tools/microland.mjs 3 12 4 120
+2026-12-14T22:00:43.256Z done blocks120-a1 in 1.9 min
+2026-12-14T22:00:43.256Z start patterns-a0: ACCEL=0 node dice/tools/patterns.mjs 4 12 4
+2026-12-14T22:25:48.978Z done patterns-a0 in 25.1 min
+2026-12-14T22:25:48.979Z start patterns-a1: ACCEL=1 node dice/tools/patterns.mjs 4 12 4
+2026-12-15T00:31:51.000Z container restarted; patterns-a1 (started 22:25) lost; restarted from it (engine unchanged since 4d0850b3)
+2026-12-15T00:31:52.122Z start patterns-a1: ACCEL=1 node dice/tools/patterns.mjs 4 12 4
+2026-12-15T02:31:35.000Z container reclaimed while idle; patterns-a1 lost again; restarted from it
+2026-12-15T02:31:35.911Z start patterns-a1: ACCEL=1 node dice/tools/patterns.mjs 4 12 4
+2026-12-15T02:52:03.637Z done patterns-a1 in 20.5 min
+2026-12-15T02:52:03.637Z start layers-a0: BUDGET=1 SPACINGS=0,150,100 LOADS=1 ACCEL=0 node dice/tools/layers.mjs 4 12 4
+2026-12-15T03:00:35.147Z done layers-a0 in 8.5 min
+2026-12-15T03:00:35.148Z start layers-a1: BUDGET=1 SPACINGS=0,150,100 LOADS=1 ACCEL=1 node dice/tools/layers.mjs 4 12 4
+2026-12-15T03:09:30.627Z done layers-a1 in 8.9 min
+2026-12-15T03:09:30.628Z start capacity: ACCEL=1 DESIGNS=cube|diamond|kelvin|flat@8 EVEN=1 LO=0.1 node dice/tools/capacity.mjs 4 10 4 8
+2026-12-15T05:14:54.376Z done capacity in 125.4 min
+2026-12-15T05:14:54.377Z start capacity-hi: ACCEL=1 DESIGNS=cube FRACTIONS=0,0.25 LO=1 HI=8 node dice/tools/capacity.mjs 4 10 2 8
+2026-12-15T06:36:56.363Z done capacity-hi in 82.0 min
+2026-12-15T06:36:56.363Z start capacity-k3: ACCEL=1 DESIGNS=cube|diamond|kelvin FRACTIONS=0,0.5 LO=0.1 node dice/tools/capacity.mjs 3 10 4 3
+2026-12-15T06:47:20.947Z done capacity-k3 in 10.4 min
+2026-12-15T06:47:20.947Z start capacity-k5: ACCEL=1 DESIGNS=cube|diamond|kelvin FRACTIONS=0,0.5 LO=0.1 node dice/tools/capacity.mjs 5 10 4 3
+2026-12-15T07:38:02.714Z done capacity-k5 in 50.7 min
+2026-12-15T07:38:02.715Z start retrofit-a0: ACCEL=0 node dice/tools/retrofit.mjs 4 10 4 4
+2026-12-15T11:15:58.466Z done retrofit-a0 in 217.9 min
+2026-12-15T11:15:58.466Z start retrofit-a1: ACCEL=1 node dice/tools/retrofit.mjs 4 10 4 4
+2026-12-15T14:44:11.379Z start mfdring: ACCEL=1 node dice/tools/mfdring.mjs 4 600 1200
+2026-12-15T14:48:14.283Z done mfdring in 4.0 min
+2026-12-15T15:40:56.785Z done retrofit-a1 in 265.0 min
+2026-12-17T04:01:29.949Z start physarum: ACCEL=1 DESIGNS=physarum@1@48|physarum@1|physarum@1@72d FRACTIONS=0 LO=0.1 node dice/tools/capacity.mjs 4 10 4 8
+2026-12-17T04:59:46.645Z done physarum in 58.3 min

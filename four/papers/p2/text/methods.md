@@ -1,11 +1,11 @@
 # How the stars are modelled
 
-<!-- Paper 2's methods overview: the modelling chain from the forces to a galaxy's gas, one technique per link, what it
+<!-- Paper 4's methods overview: the modelling chain from the forces to a galaxy's gas, one technique per link, what it
      is checked against, where its code lives and what it leaves out. The sections' own methods (2.2, 3.2, 4.2) hold
      the detail; this page ties them together and covers what they don't yet (the 4D ageing, the plasma, the metals, the
      yields). Every number is a token: the code's own constants are read from the code by build.mjs methodNumbers(). -->
 
-Paper 2 builds four-dimensional stars from the bottom up: from a choice of forces, through the nuclei those forces
+Paper 4 builds four-dimensional stars from the bottom up: from a choice of forces, through the nuclei those forces
 bind and the reactions between them, to stars that burn and age, what those stars make, and what they give back to
 the gas the next stars form from. Every link is a calculation written for any number of dimensions and run first on
 our own world, where the answer is known, before it is run in four. This page walks the chain one link at a time:
@@ -13,13 +13,14 @@ what each link computes, how, what it is checked against, where its code lives, 
 
 ![**The modelling chain.** Each link's technique and its code (in the repository under `four/`). The colour says how
 it stands: computed by the book's own physics and checked on our world, partly carried from our world, a set of
-declared choices carried as a band, or provisional while runs finish. The dashed arrow is the loop not yet closed: the
-gas's metals feeding a second generation of stars, so far as a first look.](../figures/pipeline.svg)
+declared choices carried as a band. The dashed arrow is the loop closed in part: the gas's metals slow the second
+generation's stars, and those slower lives are fed back into the galaxy, but what the second generation gives back is
+still the first generation's.](../figures/pipeline.svg)
 
 ## 1 The forces
 
 Three forces are not given by four dimensions and have to be chosen. The nucleon force is taken as one of two
-standard shapes from our world, Minnesota's and Malfliet–Tjon's, with its attraction multiplied by a strength $s$; the
+standard shapes from our world, Minnesota's [@thompson1977] and Malfliet–Tjon's [@malfliet1969], with its attraction multiplied by a strength $s$; the
 weak force is Fermi's contact theory in 4 + 1 dimensions [@fermi1934] with its own coupling $G_4$; gravity is pinned
 at $1/r$ like the charge law, with strength $G$ in multiples of ours. None is fitted to a wanted outcome. Each is
 scanned, and the paper reports where in each scan a universe can burn hydrogen at all: the windows of
@@ -37,7 +38,7 @@ models disagreed on, whether a ceryllium cycle can close, was settled by a varia
 size. **Checked:** on our world the same machinery is set against measured masses [@wang2021]: the ladder underbinds,
 the grid overbinds, and the two models are carried as the band's edges. Since the bound, they give the same stars at
 every point computed. **Code:** `atom/js/nuclear.js`, `atom/js/brink.js`, `fusion/tools/nuc4.mjs`,
-`fusion/tools/masscheck.mjs`. **Detail:** section 2.2.
+`fusion/tools/masscheck.mjs`. **Detail:** supplement S2.2.
 
 ## 3 Reaction rates
 
@@ -48,7 +49,7 @@ calculation of its own, a rate is **carried**: our world's REACLIB rate [@cyburt
 taken relative to our proton + proton, passed back through our Coulomb barrier and forward through four dimensions'.
 β decays and electron captures take 4D's own weak force at each one's energy. **Checked:** our proton + proton
 reproduces the Sun's rate. **Code:** `atom/tools/ppfusion.mjs`, `fusion/tools/rates4.mjs` (→ `fusion/data4.js`).
-**Limit:** the carried rates are the largest single assumption below the stars; section 2.2.6 lists which they are.
+**Limit:** the carried rates are the largest single assumption below the stars; supplement S2.2.6 lists which they are.
 
 ## 4 Burning
 
@@ -58,7 +59,7 @@ shell carries its own composition; species that live less than a year sit at the
 evolved. The energy is the loss of atomic rest mass, neutrinos not taken off. Reactions between charged nuclei are
 screened by the plasma (link 6). **Checked:** the same scheme on our REACLIB network burns our Sun's centre at
 {{epsLo}}–{{epsHi}} times Model S's energy generation [@jcd1996]. **Code:** `fusion/js/net4.js`,
-`fusion/js/shell4.js`; ours `fusion/js/shell.js`. **Section 3's shortcut:** for zero-age stars the network is reduced
+`fusion/js/shell4.js`; ours `fusion/js/shell.js`. **Supplement S3's shortcut:** for zero-age stars the network is reduced
 to a table, a fresh core burnt at fixed temperature and density to half its hydrogen, its mean energy rate and
 half-life on a grid (`fusion/tools/eps4.mjs`); the ageing below burns shell by shell instead.
 
@@ -67,8 +68,9 @@ half-life on a grid (`fusion/tools/eps4.mjs`); the ageing below burns shell by s
 **What:** a star in hydrostatic and thermal balance. **How:** the four structure equations in $d$ dimensions, in the
 mass $m$ inside radius $r$, with $S_d$ the area of the unit sphere ($2\pi^2$ in four dimensions):
 
-$$ \frac{dr}{dm} = \frac{1}{S_d r^{d-1}\rho}, \quad \frac{dP}{dm} = -\frac{g}{S_d r^{d-1}}, \quad
-\frac{dT}{dm} = \nabla\,\frac{T}{P}\frac{dP}{dm}, \quad \frac{dL}{dm} = \varepsilon , $$
+$$\frac{dr}{dm} = \frac{1}{S_d r^{d-1}\rho}, \qquad \frac{dP}{dm} = -\frac{g}{S_d r^{d-1}},$$
+
+$$\frac{dT}{dm} = \nabla\,\frac{T}{P}\frac{dP}{dm}, \qquad \frac{dL}{dm} = \varepsilon ,$$
 
 with $\nabla$ the radiative gradient or, where radiation cannot carry the flux, the adiabatic one, $2/(d+2)$
 (Schwarzschild's criterion for the temperature gradient; no overshoot; what a stirred core mixes is Ledoux's, below). They are solved by **shooting**: integrated from the centre and from the
@@ -87,7 +89,7 @@ hundredfold by mid-mass, which left Newton's method ill-conditioned there. A New
 - **Opacity:** electrons scatter light through the lens vacuum, with a cross-section falling as $1/\omega$; free
   electrons absorb it passing ions (classical free–free, which in four dimensions needs no Gaunt logarithm); the
   Rosseland mean over four dimensions' Planck spectrum, with the plasma's cutoff (link 6). Metals: link 10.
-- **The surface** is the photosphere at optical depth 2/3. **The first star** of each run is built on section 3's
+- **The surface** is the photosphere at optical depth 2/3. **The first star** of each run is built on supplement S3's
   energy table and carried to the shell-by-shell burning by walking a scale on it from what balances the first star
   to 1, or started from the zero-age sequence's own star of that mass.
 
@@ -117,18 +119,19 @@ pressure correction [@pols2026]. **Code:** `atom/js/screen.js`, `atom/js/mainseq
 **What:** the star's life, hydrogen burnt shell by shell. **How:** the composition lives on {{mNQ1}} points in the
 mass, spaced as $q = (j/{{mNQ}})^{1.5}$ to be finer at the centre. Each step burns every shell implicitly at its own
 temperature and density; a region the solver finds stirred (convective) burns as one zone, on its shells'
-mass-weighted rate constants, so the stirring feeds the centre. Each step is second-order: half a step's burning,
-re-solve, then the whole step at that half-way star. **A step is kept only if what the shells burnt matches what the
-star radiated to {{mBal}}**, else it is halved, unless halving leaves the mismatch where it was, which marks it as
-structural rather than an error of the step. In the structure each shell's energy is a local power law in density
+mass-weighted rate constants, so the stirring feeds the centre. Each step is a predictor–corrector (half a step's burning, re-solve, then the whole step at
+that half-way star), each burn backward Euler, so first order in the step. **A step is kept only if what the shells
+burnt matches what the star radiated to {{mBal}}**, else it is halved, unless halving leaves the mismatch where it was,
+which marks it as structural rather than an error of the step (later steps are judged against that level); a run stops
+if the mismatch stays above {{mBalMax}} for {{mBalRun}} models in a row. In the structure each shell's energy is a local power law in density
 and temperature, refitted until the luminosity settles. Every star is first **settled** ({{mSettle}} years in four
 dimensions), so its burning's intermediate nuclei come into balance before the clock starts. Runs checkpoint
 themselves and resume. **Checked:** our Sun (section 4): its light against the standard model to its present age, its
 central hydrogen's exhaustion against the textbook's. **The energy a contracting core releases**
-($\varepsilon_\mathrm{grav}$) is in every run quoted (section 4.3.5); it moves our Sun by at most {{egSun}}%, and a step it
-fails is re-solved without it. **A stirred core's edge** is Ledoux's: the core mixes in a layer only while its hydrogen
-is within 0.02 of the core's own, so a core cannot regrow into the gradient it left; every star is also run on
-Schwarzschild's criterion, and the two bracket semiconvective mixing (section 4.3.6, `fusion/tools/bracket4.mjs`).
+($\varepsilon_\mathrm{grav}$) is in every run quoted (supplement S4.3.5); it moves our Sun by at most {{egSun}}%, and a step it
+fails is re-solved without it. **A stirred core's edge.** Our proxy for Ledoux mixing admits a layer only while its hydrogen
+is within 0.02 of the core's own. Repeating the calculation with Schwarzschild's criterion tests sensitivity
+to the choice of edge (supplement S4.3.6, `fusion/tools/bracket4.mjs`).
 Also left out, as in many first models of ours:
 overshoot past the convective edge, element diffusion, rotation and mass loss on the main sequence. **Code:**
 `atom/tools/evolve.mjs`; collected by `fusion/tools/ages4.mjs` (each run's finished file or checkpoint, whichever got
@@ -137,14 +140,24 @@ further). **Detail:** sections 4.3.1–4.3.6.
 ## 8 What a star holds, and how it ends
 
 **Held** (computed): each run's last kept profile summed over the star's mass element by element
-(`fusion/tools/ash4.mjs`). **How it ends** (declared, carried as a band): nothing in the chain yet computes a star's
-life after hydrogen, so its end is a set of stated choices. The star's **processed core** is everything burning has
+(`fusion/tools/ash4.mjs`). The last saved profile can precede the last recorded age.
+
+**The current test in section 5.** On the last composition checkpoint, `fusion/tools/cores4.mjs` finds
+the outermost shell where hydrogen has dropped by more than 0.05 from its initial central share or elements
+heavier than helium exceed 1% by mass. We retain the last profile's stirred edge if it lies farther out.
+We multiply this processed mass by the declared growth factor $g$ and compare with the cold limit
+{{cLimit}} at $Y_e = 1/2$. [Supplement S5](endmodel.html) follows pure ashes and describes a first collapse model.
+How much escapes remains open.
+
+**Earlier return model, frozen in [S6](abundances.html).** The following assumptions belong to the archived
+yield calculation in this section and section 9. The star's **processed core** is everything burning has
 touched; shell burning afterwards grows it by $g$ = {{mGs}}. A core that stays under the Chandrasekhar mass ends as a
 dead remnant, and the star returns its envelope plus a share $w$ = {{mWs}} of the core's ash by winds. A core that
 reaches the Chandrasekhar mass explodes and returns everything, its ash burnt as `atom/tools/nuclei.mjs explode` finds:
-equilibrium, the rock row (elements 13–23) or unburnt, by how hot each shell gets, for a core at the limit itself (a
-4D core reaches its ash's ignition temperature only within a few parts in ten thousand of it, so every core that
-grows to the limit ignites there). That calculation's one free number, how far the core expands before the burning
+equilibrium, the rock row (elements 13–23) or unburnt, by how hot each shell gets, for a core at the limit itself.
+This ignition assumption depended on an error in the electron pressure (audit F01). On the corrected
+sequences the tested ashes from element 8 through 14 stay below their ignition thresholds below the
+cold limit. The yields that follow are conditional on the earlier assumption. That calculation's one free number, how far the core expands before the burning
 reaches it ($f$ = {{mFs}}), is calibrated on our own exploding white dwarfs; the rock row would take over only at $f$
 a hundred to a thousand times larger. Equilibrium's products: 4D nuclear statistical equilibrium (Saha in four
 dimensions, ground states, Y~e~ = 0.5) on the Minnesota liquid drop at $s$ = 1.5152 with helium-4 at its computed
@@ -208,5 +221,9 @@ bound–free, their free–free already counting in the structure's own.
   replaced a convention: what it replaced, the runs, the decision rule fixed beforehand, what moved and what held.
 - **Our world first.** Each method above is run on our own Sun and nuclei before four dimensions, and its check is
   stated with it. Where a check fails or only half passes, that is reported too (the book's metal opacity, for one).
-- **The code.** All of it is in the repository under `four/` (paths above). The atomic solvers already have a
-  standalone, licensed mirror with a known-answer test; the stellar code (links 4–10) is to join it.
+- **The code.** Everything this paper ran, the data it wrote and the paper's own text and build are released under the
+  MIT licence at [tangled.org/morphyxmino.bsky.social/first-stars](https://tangled.org/morphyxmino.bsky.social/first-stars),
+  at the paths above and refreshed on every change to them. There `npm test` recomputes every number in the paper from
+  that code and data, compares the text with these drafts, and runs the burning network's known-answer test. The aged
+  tracks themselves stay on `atom4-data`. The atomic solvers behind paper 1 are mirrored at
+  [four-atom](https://tangled.org/morphyxmino.bsky.social/four-atom).

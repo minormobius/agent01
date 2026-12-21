@@ -31,7 +31,7 @@
  */
 
 import { execFileSync } from 'node:child_process';
-import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -40,6 +40,9 @@ import { distil } from './capture-session.mjs';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = join(HERE, '..', '..');
 const LOG = join(HERE, 'log', 'ship.log');
+// The last ship's outcome, for ship-check.mjs: this hook runs async, so it can't tell the session
+// anything itself; the check runs in the foreground at the next stop and says it out loud.
+export const STATE = join(HERE, 'log', 'ship.state.json');
 export const CONFIG = JSON.parse(readFileSync(join(HERE, 'corpus.json'), 'utf8'));
 
 /** The file written for one session. Pure — exported for the selftest. */
@@ -53,6 +56,13 @@ export function sessionRecord(payload, lines, { source, now } = {}) {
     stats: { prompts: stats.prompts, replies: stats.replies, promptWords: stats.promptWords, mode: stats.mode },
     turns,
   };
+}
+
+function state(ok, session, why = null) {
+  try {
+    mkdirSync(dirname(STATE), { recursive: true });
+    writeFileSync(STATE, JSON.stringify({ ok, session, why, at: new Date().toISOString() }) + '\n');
+  } catch { /* rule 1 */ }
 }
 
 function log(msg) {
@@ -75,17 +85,41 @@ function transcriptPath(payload) {
   return existsSync(guess) ? guess : null;
 }
 
+// By hand (`--now`): the newest transcript in ~/.claude/projects is this session's. For when the hooks
+// aren't running at all, which no hook can report: on 2026-12-03 one session's hooks stopped after its
+// first turn (the prompt logger, which writes unconditionally, went silent too), five days unseen.
+export function newestTranscript(root = join(homedir(), '.claude', 'projects')) {
+  let best = null;
+  for (const d of (existsSync(root) ? readdirSync(root) : [])) {
+    let files = []; try { files = readdirSync(join(root, d)); } catch { continue; }
+    for (const f of files) {
+      if (!f.endsWith('.jsonl')) continue;
+      const p = join(root, d, f), m = statSync(p).mtimeMs;
+      if (!best || m > best.m) best = { p, m, id: f.slice(0, -6) };
+    }
+  }
+  return best && { session_id: best.id, transcript_path: best.p };
+}
+
 async function main() {
-  let raw = '';
-  for await (const chunk of process.stdin) raw += chunk;
   let payload;
-  try { payload = JSON.parse(raw); } catch { return; }
+  if (process.argv.includes('--now')) { rmSync(STATE, { force: true }); payload = newestTranscript(); }
+  else {
+    let raw = '';
+    for await (const chunk of process.stdin) raw += chunk;
+    try { payload = JSON.parse(raw); } catch { return; }
+  }
+  if (!payload) return;
   if (process.env.HOMUNCULUS_SHIP === '0') return; // opt out for one session
 
   const path = transcriptPath(payload);
   if (!path) return;
   let branch = null;
-  try { branch = git(['rev-parse', '--abbrev-ref', 'HEAD'], REPO, 5000); } catch {}
+  // The branch of the checkout it runs in (an old session runs a borrowed copy of this script from its
+  // own checkout), else of the repo this script sits in.
+  for (const dir of [process.cwd(), REPO]) {
+    try { const b = git(['rev-parse', '--abbrev-ref', 'HEAD'], dir, 5000); if (b && b !== 'HEAD') { branch = b; break; } } catch {}
+  }
   const record = sessionRecord(payload, readFileSync(path, 'utf8').split('\n'), {
     source: { repo: CONFIG.source, branch },
     now: new Date().toISOString(),
@@ -103,6 +137,7 @@ async function main() {
       const url = `https://github.com/${CONFIG.repo}.git`;
       try { git(['ls-remote', '--heads', url], undefined, 30000); } catch (e) {
         log(`cannot reach ${CONFIG.repo} — is it attached to this session with push access? ${why(e)}`);
+        state(false, record.session, `cannot reach ${CONFIG.repo}: ${why(e)}`);
         return;
       }
       rmSync(clone, { recursive: true, force: true });
@@ -128,9 +163,9 @@ async function main() {
     git(['-c', 'user.name=homunculus', '-c', 'user.email=homunculus@users.noreply.github.com',
       'commit', '-q', '-m', `session ${record.session}: ${record.stats.prompts} prompts, ${record.stats.replies} replies`], clone);
     for (let i = 0; i < 3; i++) {
-      try { git(['push', '-q', 'origin', `HEAD:${CONFIG.branch}`], clone, 60000); return; }
+      try { git(['push', '-q', 'origin', `HEAD:${CONFIG.branch}`], clone, 60000); state(true, record.session); return; }
       catch (e) {
-        if (i === 2) { log(`push failed: ${why(e)}`); return; }
+        if (i === 2) { log(`push failed: ${why(e)}`); state(false, record.session, `push failed: ${why(e)}`); return; }
         // another session pushed first; files are per-session, so the rebase is always clean
         try { git(['pull', '--rebase', '-q', 'origin', CONFIG.branch], clone); } catch {}
       }
@@ -141,6 +176,11 @@ async function main() {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  try { await main(); } catch (e) { log(`error: ${e.message}`); }
+  try { await main(); } catch (e) { log(`error: ${e.message}`); state(false, null, `error: ${e.message}`); }
+  if (process.argv.includes('--now')) { // by hand: say what happened, and fail loudly
+    let st = null; try { st = JSON.parse(readFileSync(STATE, 'utf8')); } catch {}
+    console.log(st ? `${st.ok ? 'shipped' : 'NOT SHIPPED'}: session ${st.session ?? '?'}${st.why ? ` (${st.why})` : ''} at ${st.at}` : 'NOT SHIPPED: no outcome recorded (see log/ship.log)');
+    process.exit(st?.ok ? 0 : 1);
+  }
   process.exit(0);
 }

@@ -83,7 +83,7 @@ function use4D(s) {
     { key: "he", title: "Ielium", T: STAGE_T[s].he, rho: 1, fuel: "2-4", until: 1e-3, blurb: BLURB4.he(s, cyc) },
     { key: "ce", title: "Ceryllium", T: STAGE_T[s].ce, rho: 1, fuel: "4-8", until: 1e-2, blurb: BLURB4.ce(s, cyc) },
   ];
-  run = (o) => { const R = m.run({ T: o.T, rhoX: o.rho, X0: o.X0, fuel: o.fuel, until: o.until, tmax: o.tmax, mult: o.mult });
+  run = (o) => { const R = m.run({ T: o.T, rhoX: o.rho, X0: o.X0, fuel: o.fuel, until: o.until, tmax: o.tmax, mult: o.mult, legacy: true }); // legacy: the widget keeps the fast uncontrolled loop (stiff.js)
     if (R.snaps.length < 2) R.snaps.push({ t: 0, Y: Float64Array.from(R.snaps[0].Y) }); // nothing to burn: the stage is a still frame
     return R; };
   SOURCE = `the book's 4D network at s = ${s} (data4.js)`;

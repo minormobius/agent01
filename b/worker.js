@@ -4,6 +4,7 @@
 // a user's feed definition record from their PDS and running the shared evaluator.
 // Stateless: feeds live entirely on ATProto, no database.
 import { evaluate } from './feedgen/pipeline.js';
+import { feedUris as museumFeed, FEEDS as MUSEUM_FEEDS, INDEX_NSID as MUSEUM_INDEX } from '../packages/museum/museum.js';
 import * as gc from './lib/gc.js';
 import { circle as squaresCircle } from './squares/circle.js';
 import { circle as orbitCircle, deck as orbitDeck, avatar as orbitAvatar } from './orbit/api.js';
@@ -84,6 +85,26 @@ const FEED_CACHE = new Map();
 const CACHE_TTL = 60 * 1000;
 const CACHE_MAX = 300;
 
+// The museum feeds (packages/museum/): a museum-* generator's posts come from
+// the index record its own account publishes (com.minomobi.museum.index, rkey
+// self, the orders in a JSON blob), built by the museum-backup workflow. The
+// feed points at the original posts, so a deleted work just drops out.
+const MUSEUM_CACHE = new Map();
+async function museumIndex(did) {
+  const hit = MUSEUM_CACHE.get(did);
+  if (hit && Date.now() - hit.at < 10 * 60 * 1000) return hit.index;
+  let index = null;
+  try {
+    const pds = await resolvePds(did);
+    const r = pds && await fetch(`${pds}/xrpc/com.atproto.repo.getRecord?repo=${encodeURIComponent(did)}&collection=${MUSEUM_INDEX}&rkey=self`);
+    const cid = r && r.ok ? (await r.json()).value?.index?.ref?.$link : null;
+    const b = cid && await fetch(`${pds}/xrpc/com.atproto.sync.getBlob?did=${encodeURIComponent(did)}&cid=${cid}`);
+    if (b && b.ok) index = await b.json();
+  } catch { index = null; }
+  MUSEUM_CACHE.set(did, { at: Date.now(), index });
+  return index;
+}
+
 async function rankedUris(feed, did, rkey, env) {
   const hit = FEED_CACHE.get(feed);
   if (hit && (Date.now() - hit.at) < CACHE_TTL) return hit.uris;
@@ -106,7 +127,7 @@ async function getFeedSkeleton(url, env) {
   const offset = parseInt(url.searchParams.get('cursor') || '0', 10) || 0;
   const m = feed.match(/^at:\/\/([^/]+)\/app\.bsky\.feed\.generator\/([^/]+)$/);
   if (!m) return json({ feed: [] });
-  const uris = await rankedUris(feed, m[1], m[2], env);
+  const uris = MUSEUM_FEEDS[m[2]] ? (museumFeed(await museumIndex(m[1]), m[2], new Date().toISOString().slice(0, 10)) || []) : await rankedUris(feed, m[1], m[2], env);
   const page = uris.slice(offset, offset + pageLimit);
   const out = { feed: page.map((u) => ({ post: u })) };
   const next = offset + pageLimit;

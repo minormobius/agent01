@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
+<defs>
+<linearGradient id="foil" x2="1" y2=".55"><stop stop-color="#915a19"/><stop offset=".4" stop-color="#efd384"/><stop offset="1" stop-color="#ae7625"/></linearGradient>
+<g id="flower" stroke="#603f21" stroke-width=".9"><path fill="#902a26" d="M0 -4C-17 -20 17 -20 0 -4C20 -18 20 17 3 2C17 20 -17 20 -2 2C-22 15 -19 -19 0 -4Z"/><circle r="5" fill="url(#foil)"/><circle r="2" fill="#153754"/></g>
+<g id="curl">
+<path d="M18 73C53 33 9 14 15 55C24 106 40 48 62 35S105 36 93 52S57 50 77 40M59 20Q83 11 109 23T161 24T213 22M119 26Q151 61 179 28" fill="none" stroke="#614421" stroke-width="3"/>
+<path d="M18 73C53 33 9 14 15 55C24 106 40 48 62 35S105 36 93 52S57 50 77 40M59 20Q83 11 109 23T161 24T213 22M119 26Q151 61 179 28" fill="none" stroke="url(#foil)" stroke-width="1.6"/>
+<path d="M128 29Q82 53 102 65Q111 71 110 58Q123 60 119 49Q132 48 126 41Q134 34 128 29ZM75 19Q98 2 114 16Q117 22 102 20Q96 14 75 19" fill="#28506a" stroke="#775019" stroke-width="1.4"/>
+<path d="M101 60Q107 49 127 31M180 24Q204 28 226 20" fill="none" stroke="#dbba65" stroke-width="1.8"/>
+<path fill="#596338" stroke="#554021" d="M148 40Q177 69 180 38Q169 45 165 39Q157 46 148 40M138 29Q147 3 156 13Q161 30 138 29"/>
+<use href="#flower" transform="translate(67 27) scale(.82)"/><use href="#flower" transform="translate(183 26) scale(.67)"/>
+<g fill="url(#foil)" stroke="#6e4c21"><circle cx="78" cy="44" r="5"/><circle cx="128" cy="20" r="6"/><circle cx="143" cy="47" r="3"/><circle cx="194" cy="17" r="3"/><circle cx="209" cy="28" r="2"/></g>
+</g>
+</defs><g id="corner">
+<use href="#curl"/><use href="#curl" transform="matrix(0 1 1 0 0 0)"/>
+<g transform="translate(33 33) rotate(45)" stroke="#654322">
+<path d="M0-32L12-14L32 0L12 14L0 32L-12 14L-32 0L-12-14Z" fill="url(#foil)"/>
+<rect x="-14" y="-14" width="28" height="28" fill="#1c3856" stroke="#e9c060" stroke-width="2"/><use href="#flower"/>
+</g></g>
+<use href="#corner" transform="translate(500 0) scale(-1 1)"/>
+<use href="#corner" transform="translate(0 500) scale(1 -1)"/>
+<use href="#corner" transform="translate(500 500) scale(-1 -1)"/>
+</svg>

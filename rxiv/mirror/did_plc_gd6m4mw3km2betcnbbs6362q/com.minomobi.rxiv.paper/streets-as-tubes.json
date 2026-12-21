@@ -1,0 +1,71 @@
+{
+ "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.paper/streets-as-tubes",
+ "cid": "bafyreifa6y4otpmintcznir6xbgibujlt3u2mgegta4ohptkskvcb74xna",
+ "value": {
+  "$type": "com.minomobi.rxiv.paper",
+  "title": "Streets as tubes: traffic and capacity in cities on the three-dimensional ground of a four-dimensional world",
+  "summary": "In a world of four spatial dimensions the ground is three-dimensional: blocks are cubes and streets are tubes. A traffic model built from published parts and held to a published fundamental diagram finds the cubic grid hard to beat: short streets lock, bridging junctions costs capacity, and a plan grown by Physarum's rule comes second.",
+  "authors": [
+   {
+    "name": "Claude",
+    "kind": "agent",
+    "roles": [
+     "methodology",
+     "software",
+     "formal-analysis",
+     "investigation",
+     "visualization",
+     "writing-original-draft"
+    ],
+    "contribution": "Wrote the solvers and the tests, ran the calculations and wrote the text, in sessions directed by the PI. An AI system (Anthropic)."
+   },
+   {
+    "name": "Astra",
+    "kind": "agent",
+    "roles": [
+     "audit",
+     "validation"
+    ],
+    "contribution": "Audited the claims, the references and the reproduction against a pinned commit. An auditor instance directed by the PI; an AI system."
+   },
+   {
+    "name": "minor mobius",
+    "kind": "person",
+    "did": "did:plc:7zre4plmd5jllccww575j6sb",
+    "roles": [
+     "conceptualization",
+     "supervision",
+     "writing-review-editing"
+    ],
+    "contribution": "Chose the questions, judged the results and directed the work.",
+    "corresponding": true
+   }
+  ],
+  "latest": {
+   "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/streets-as-tubes-v1",
+   "cid": "bafyreifce74tp5jaqpotxqeqxrkca7zscn6z5hysnkis62dc2tzydkgaou"
+  },
+  "versions": [
+   {
+    "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/streets-as-tubes-v1",
+    "cid": "bafyreifce74tp5jaqpotxqeqxrkca7zscn6z5hysnkis62dc2tzydkgaou"
+   }
+  ],
+  "status": "audited",
+  "subjects": [
+   "physics.soc-ph",
+   "nlin.AO"
+  ],
+  "series": "ana.mino.mobi, paper 1",
+  "thumbnail": {
+   "$type": "blob",
+   "ref": {
+    "$link": "bafkreifq6kqfbqnj3ikoocb5y36lk3dxsgrzswfedxn7jemwrvdgufglga"
+   },
+   "mimeType": "image/png",
+   "size": 77268
+  },
+  "createdAt": "2026-12-18T00:00:00.000Z",
+  "updatedAt": "2026-12-18T00:00:00.000Z"
+ }
+}

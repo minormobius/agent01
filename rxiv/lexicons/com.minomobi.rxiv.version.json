@@ -1,0 +1,37 @@
+{
+  "lexicon": 1,
+  "id": "com.minomobi.rxiv.version",
+  "description": "One version of a paper, whole: its source as the author wrote it, every file that source reads, and the metadata a reader or an index needs without rendering it. Written once and never edited: a revision is a new version record. Cite a version by strongRef (its at-uri and CID), which pins its exact content.",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "any",
+      "description": "Record key by convention `<paper rkey>-v<n>`, e.g. atoms-4d-v1.",
+      "record": {
+        "type": "object",
+        "required": ["paper", "version", "title", "authors", "source", "createdAt"],
+        "properties": {
+          "paper": { "type": "string", "format": "at-uri", "description": "The com.minomobi.rxiv.paper record this is a version of: a plain at-uri, not a strongRef, because the paper record changes with each new version." },
+          "version": { "type": "integer", "minimum": 1 },
+          "title": { "type": "string", "maxLength": 3000, "maxGraphemes": 300, "description": "Plain text; TeX math as $…$ allowed." },
+          "abstract": { "type": "string", "maxLength": 30000, "maxGraphemes": 5000, "description": "In the source's format, so math and emphasis survive. Readers that do not render it should show it as text." },
+          "authors": { "type": "array", "minLength": 1, "maxLength": 256, "items": { "type": "ref", "ref": "com.minomobi.rxiv.defs#author" } },
+          "status": { "type": "string", "maxLength": 64, "knownValues": ["draft", "preprint", "audited", "submitted", "published", "withdrawn"], "description": "What the authors claim for this version. `audited`: an independent party reproduced some of it (see `reviews`)." },
+          "statusNote": { "type": "string", "maxLength": 3000, "maxGraphemes": 600, "description": "The status in the authors' words: 'Draft 7. Audited in part, three times; section 8 lists what was reproduced.'" },
+          "subjects": { "type": "array", "maxLength": 8, "items": { "type": "string", "maxLength": 64 }, "description": "arXiv-style categories where they fit (physics.atom-ph, cond-mat.soft), or free terms." },
+          "keywords": { "type": "array", "maxLength": 32, "items": { "type": "string", "maxLength": 128 } },
+          "license": { "type": "ref", "ref": "com.minomobi.rxiv.defs#license" },
+          "source": { "type": "ref", "ref": "com.minomobi.rxiv.defs#source" },
+          "figures": { "type": "array", "maxLength": 128, "items": { "type": "ref", "ref": "com.minomobi.rxiv.defs#figure" } },
+          "cites": { "type": "array", "maxLength": 1000, "items": { "type": "ref", "ref": "com.minomobi.rxiv.defs#cite" } },
+          "code": { "type": "ref", "ref": "com.minomobi.rxiv.defs#code" },
+          "links": { "type": "array", "maxLength": 32, "items": { "type": "ref", "ref": "com.minomobi.rxiv.defs#link" }, "description": "Interactive companions, a home page, a discussion." },
+          "previous": { "type": "ref", "ref": "com.atproto.repo.strongRef", "description": "The version this one revises." },
+          "changes": { "type": "string", "maxLength": 10000, "maxGraphemes": 2000, "description": "What changed since `previous`." },
+          "doi": { "type": "string", "maxLength": 256, "description": "If the version has one elsewhere." },
+          "createdAt": { "type": "string", "format": "datetime" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Surface map and physical layers — Europa Atlas</title>
+    <!-- Share card -->
+    <link rel="canonical" href="https://eu.mino.mobi/map/" />
+    <meta name="description" content="Explore Galileo imagery and stereo heights alongside simulated ice thickness, seafloor depth, currents and frost. Find where Jupiter is overhead." />
+    <meta property="og:site_name" content="Europa Atlas" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eu.mino.mobi/map/" />
+    <meta property="og:title" content="Interactive map of Europa" />
+    <meta property="og:description" content="Explore Galileo imagery and stereo heights alongside simulated ice thickness, seafloor depth, currents and frost. Find where Jupiter is overhead." />
+    <meta property="og:image" content="https://eu.mino.mobi/share/map.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A pin marks Cilix Crater on a globe made from Voyager and Galileo imagery. A coordinate grid crosses the fractures of Rhadamanthys Linea and Yelland Linea." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Interactive map of Europa" />
+    <meta name="twitter:description" content="Explore Galileo imagery and stereo heights alongside simulated ice thickness, seafloor depth, currents and frost. Find where Jupiter is overhead." />
+    <meta name="twitter:image" content="https://eu.mino.mobi/share/map.jpg" />
+    <meta name="twitter:image:alt" content="A pin marks Cilix Crater on a globe made from Voyager and Galileo imagery. A coordinate grid crosses the fractures of Rhadamanthys Linea and Yelland Linea." />
+    <!-- /Share card -->
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/vendor/leaflet.css" />
+    <link rel="stylesheet" href="/base.css" />
+    <link rel="stylesheet" href="map.css" />
+    <link rel="stylesheet" href="layers.css" />
+    <link rel="stylesheet" href="mobile.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/" aria-label="Europa Atlas home"
+        ><img src="/mark.svg" alt="" /><span>Europa Atlas</span></a
+      >
+      <div id="searchBox">
+        <form role="search">
+          <svg viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 6 6" /></svg
+          ><input
+            aria-label="Search Europa"
+            type="search"
+            autocomplete="off"
+            placeholder="Search Europa or enter lat, lon"
+            id="q"
+          />
+        </form>
+        <div id="results" class="panel list" hidden></div>
+      </div>
+      <div class="tools">
+        <button id="measure" aria-label="Measure distance" title="Measure distance">
+          <svg viewBox="0 0 24 24"><path d="m2 16 14-14 6 6L8 22ZM6 12l3 3m1-7 2 2m2-6 3 3" /></svg
+          ><span>Measure</span>
+        </button>
+        <button id="share" title="Copy map link" aria-label="Copy map link">
+          <svg viewBox="0 0 24 24">
+            <path d="m10 13 4-4m-6 1-3 3a4.25 4.25 0 0 0 6 6l3-3m-4-8 3-3a4.25 4.25 0 0 1 6 6l-3 3" /></svg
+          ><span>Share</span>
+        </button>
+        <a href="/#data" aria-label="Data sources" title="Data sources"
+          ><svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 11v5m0-9v.3" /></svg
+        ></a>
+      </div>
+    </header>
+    <main>
+      <div id="map" aria-label="Interactive map of Europa"></div>
+      <section id="controls" aria-label="Map controls">
+        <div id="left">
+          <div class="panel modes">
+            <button id="surveys" aria-expanded="false">
+              <svg viewBox="0 0 24 24"><path d="M1 18 9 5l5 8 3-5 6 10Zm5-8 3 2 3-2" /></svg>Terrain sites
+              <span>9</span><svg viewBox="0 0 24 24"><path d="m6 10 6 6 6-6" /></svg>
+            </button>
+            <button id="layers" title="Map overlays" aria-label="Map overlays" aria-expanded="false">
+              <svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5" /></svg>
+            </button>
+            <button id="findJupiter" title="Go to the sub-Jovian point"><i class="planet"></i>Jupiter</button>
+          </div>
+          <div class="panel list" id="sites" hidden></div>
+          <div class="panel" id="options" hidden>
+            <label><input type="checkbox" id="names" checked />Place names</label>
+            <label><input type="checkbox" id="markers" checked />Terrain sites</label>
+            <label><input type="checkbox" id="detail" checked />Regional imagery</label>
+            <label><input type="checkbox" id="jovian" checked />Jupiter marker</label>
+            <label><input type="checkbox" id="grid" />Coordinate grid</label>
+            <details>
+              <summary>Galileo image index</summary>
+              <div id="sequences"></div>
+            </details>
+          </div>
+        </div>
+        <section class="panel" id="key" aria-label="Layer legend" hidden>
+          <div class="row">
+            <span id="sourceTag" class="mono"></span>
+            <button id="closeLayer" title="Return to imagery" aria-label="Return to imagery">×</button>
+          </div>
+          <div class="row"><strong id="fieldName"></strong><output id="reading"></output></div>
+          <div id="scaleBar"></div>
+          <div class="row ticks"><span></span><span></span><span></span></div>
+          <div id="flowTools" hidden>
+            <div class="row">
+              <label for="flowLevel">Ocean flow</label>
+              <select id="flowLevel"><option value="ice">Under ice</option><option value="bed">Near bed</option></select>
+              <button id="streamToggle" aria-pressed="true">Pause</button>
+            </div>
+            <label for="epoch"><output id="epochText"></output>
+              <input type="range" id="epoch" aria-label="Time since formation in million years" min="0" max="4500" step="25" value="4500">
+            </label>
+            <span id="dry" hidden>Ocean below 1 km · flow off</span>
+          </div>
+          <div id="plate" hidden>
+            <div class="row">
+              <label for="elastic">Elastic thickness</label>
+              <select id="elastic"></select>
+            </div>
+            <div id="plateFields" role="group" aria-label="Flexural isostasy layers">
+              <button data-layer="flex">Surface</button>
+              <button data-layer="change">Change</button>
+              <button data-layer="flexBase">Base</button>
+              <button data-layer="flexOcean">Ocean</button>
+            </div>
+            <div class="row">
+              <span id="wavelength"></span>
+              <button id="openPlate" aria-haspopup="dialog">How it bends ↗</button>
+            </div>
+          </div>
+          <div class="row" id="modelTools">
+            <button id="explain" aria-expanded="false" aria-controls="facts">
+              Settings <span>⌄</span>
+            </button>
+            <span id="scenario"></span>
+          </div>
+          <div id="facts" hidden>
+            <p id="definition"></p>
+            <details id="buoyancy">
+              <summary>How much does buoyancy matter?</summary>
+              <p>
+                In the floating limit, another kilometer of ice raises the surface by 83 m and lowers the base
+                by 917 m. An intact shell can support some of that load.
+              </p>
+              <p>
+                Of 158,760 Conamara trials, 71 matched the travel and rotation summaries. Removing slope-driven
+                spreading or cyclic contact slip left zero matches. This tests our assumptions about motion.
+              </p>
+              <button data-layer="flex" id="tryPlate">Explore flexural isostasy →</button>
+              <a href="flotation.zip" download>Download this follow-up test ↓</a>
+            </details>
+            <div id="worldChoice">
+              <label>Draw<select id="draw" aria-label="Parent draw"></select></label>
+              <label
+                >Tidal onset<select id="onset">
+                  <option value="0.5">Early · 0.5 Gyr</option>
+                  <option value="3.5">Late · 3.5 Gyr</option>
+                </select></label
+              >
+            </div>
+            <label
+              >Opacity<input id="blend" type="range" value="86" min="0" max="100" aria-label="Layer opacity"
+            /></label>
+            <div class="row">
+              <a id="sourceModel"></a><a href="methods.md" target="_blank" rel="noopener">Methods</a>
+            </div>
+          </div>
+          <div id="loadingLayer" role="status" hidden>Calculating…</div>
+        </section>
+        <nav id="deck" class="panel" aria-label="Map layers">
+          <button id="browse" aria-haspopup="dialog" aria-label="All map layers">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7" rx="1.4" />
+              <rect x="14" y="3" width="7" height="7" rx="1.4" />
+              <rect x="3" y="14" width="7" height="7" rx="1.4" />
+              <rect x="14" y="14" width="7" height="7" rx="1.4" />
+            </svg>
+            All layers
+          </button>
+          <div id="favorites"></div>
+        </nav>
+        <dialog id="library" class="panel" aria-labelledby="catalogTitle">
+          <div class="row">
+            <h2 id="catalogTitle">Map layers</h2>
+            <button id="dismiss" aria-label="Close layer library">×</button>
+          </div>
+          <div id="catalog">
+            <section>
+              <h3>Spacecraft data</h3>
+              <div id="imagery">
+                <button data-layer="surface"><i></i>Surface imagery</button>
+                <button id="pickSite"><i></i>Stereo elevations</button>
+              </div>
+            </section>
+          </div>
+          <p>
+            Subsurface relief and ice motion are simulated. Thermal inputs include gaps filled with regional
+            estimates.
+          </p>
+        </dialog>
+        <aside id="probePanel" class="panel" hidden aria-label="Selected point">
+          <button id="unpin" aria-label="Close selected point">×</button>
+          <div class="leaflet-popup-content" id="probe" aria-live="polite"></div>
+        </aside>
+        <div id="widget" class="panel" hidden>
+          <div class="row">
+            <strong id="siteName"></strong><button id="closeSite" aria-label="Close terrain">×</button>
+          </div>
+          <div class="tabs"><button id="photo">Imagery</button><button id="relief">Elevation</button></div>
+          <div id="legend">
+            <div class="spectrum"></div>
+            <div class="row"><span id="lo"></span>Local height<span id="hi"></span></div>
+            <label id="opacity"
+              >Opacity <input type="range" min="0" max="100" value="88" aria-label="Terrain opacity"
+            /></label>
+          </div>
+          <div class="row" id="meta"></div>
+        </div>
+        <div class="panel" id="distance" hidden>
+          <div class="row">
+            <strong>Measure distance</strong><button aria-label="Stop measuring" id="stop">×</button>
+          </div>
+          <div id="total" role="status"></div>
+          <div id="profile" hidden>
+            <canvas height="140" width="400" aria-label="Relative height along the measured path"></canvas>
+            <div class="row"><span></span><span></span></div>
+          </div>
+          <div id="actions" hidden><button id="undo">Undo</button><button id="clear">Clear</button></div>
+        </div>
+      </section>
+      <dialog id="plateGuide" class="panel" aria-labelledby="guideTitle">
+        <div class="row">
+          <span class="mono">Europa · Flexural isostasy</span>
+          <button id="closePlate" aria-label="Close flexure guide" autofocus>×</button>
+        </div>
+        <h2 id="guideTitle">How much does the ice rise?</h2>
+        <p>Imagine a wave in the thickness of the shell. At its thickest point there’s an extra kilometer of ice. A stiff lid can bridge narrow bumps, while broad ones lift it almost freely.</p>
+        <div class="diagram">
+          <div class="row">
+            <span>Surface rise <b id="rise"></b></span>
+            <span>Base shift <b id="sink"></b></span>
+          </div>
+          <svg viewBox="0 0 480 192" role="img" aria-label="A cross section through one wavelength. The dashed line is the freely floating surface.">
+            <defs>
+              <linearGradient id="profileIce" x2="0" y2="1"><stop stop-color="#c9f3ff"/><stop offset="1" stop-color="#549dba"/></linearGradient>
+              <linearGradient id="profileWater" x2="0" y2="1"><stop stop-color="#115171"/><stop offset="1" stop-color="#102338"/></linearGradient>
+            </defs>
+            <path id="waterBody" fill="url(#profileWater)"/>
+            <path id="iceBody" fill="url(#profileIce)"/>
+            <path d="M240 4V188" stroke="#264861" stroke-dasharray="2 5"/>
+            <path id="iceLine" stroke="#ecfcff" stroke-width="2"/>
+            <path id="baseLine" stroke="#6be4f4" stroke-width="2"/>
+            <path id="freeLine" stroke="#ff844f" stroke-dasharray="5 5" stroke-width="2"/>
+            <text x="17" y="103" fill="#0b3850">ICE</text>
+            <text x="17" y="165" fill="#9fddfb">OCEAN</text>
+          </svg>
+          <div class="caption"><i></i> Free flotation · vertical scales exaggerated separately</div>
+        </div>
+        <div id="waveInputs">
+          <label for="guideTe">Elastic thickness<select id="guideTe"></select></label>
+          <div>
+            <label for="waveKm">Wavelength <output id="waveLabel"></output></label>
+            <input type="range" id="waveKm" min="25" max="300" value="50" step="5"/>
+          </div>
+        </div>
+        <p id="waveText"></p>
+        <p class="caption">Elastic thickness describes bending strength. The whole ice shell can be much thicker. The slider shows an ideal wave. The map uses many waves on a grid about 18 km apart at the equator. Very short waves are poorly resolved.</p>
+        <h3>Why two ridges along a crack?</h3>
+        <p>Compression can buckle the margins or squeeze up debris. A paired ridge with a long central trough needs a way to raise both sides. One possibility comes from a double ridge in Greenland.</p>
+        <svg viewBox="0 0 480 88" role="img" aria-label="A sheet of shallow water freezes around a central fracture, then pressure lifts the two flanks. Schematic.">
+          <defs><linearGradient id="coldIce" x2="0" y2="1"><stop stop-color="#c6eff8"/><stop offset="1" stop-color="#648bac"/></linearGradient></defs>
+          <path fill="url(#coldIce)" d="M0 24H150V85H0Z M165 24H315V85H165Z M330 24H351C371 24 374 1 388 8Q398 11 405 23Q414 10 422 8C438 1 440 24 460 24H480V85H330Z"/>
+          <path fill="#155178" d="M16 61Q74 38 134 61Q74 79 16 61Z M181 61Q236 39 299 61Q239 78 181 61Z M347 61Q374 35 402 56V63Q376 73 347 61Z M408 56Q437 35 463 61Q436 73 408 63Z"/>
+          <path d="M240 67V45L235 38L241 24 M405 66V47L401 39L405 23" stroke="#e9fdff" stroke-width="6"/>
+          <path d="M370 49L386 26M377 29L386 26L387 36 M440 49L424 26M433 29L424 26L423 36" stroke="#123e5c" stroke-width="3"/>
+        </svg>
+        <div class="steps"><span>Shallow water</span><span>Frozen plug</span><span>Flanks lift</span></div>
+        <p>Water expands as it freezes. In the <a href="https://doi.org/10.1038/s41467-022-29458-3" target="_blank" rel="noopener">Greenland interpretation</a>, a plug splits a shallow sheet of water. Further freezing drives pressurized water up the weaker sides, lifting two crests. On Europa, <a href="https://doi.org/10.1029/2000JE001476" target="_blank" rel="noopener">frictional heating during sideways slip</a> could also raise the margins and allow the middle to collapse. The origin remains open. This diagram illustrates a hypothesis at scales below the map grid.</p>
+        <h3>What the stereo data say</h3>
+        <p>Across 92 cells in five surveys, a 2 km elastic lid reduces the error relative to free flotation for 769 of 1,080 simulated endpoints. The median reduction is only 0.10 m. Simply scaling the floating relief to the same amplitude does about as well. These data cannot pick an elastic thickness.</p>
+        <p class="resources"><a href="isostasy.pdf" target="_blank" rel="noopener">Read the model note ↗</a><a href="isostasy.zip" download>Code &amp; results ↓</a></p>
+      </dialog>
+      <div class="panel zoom">
+        <button
+          id="walk"
+          aria-pressed="false"
+          title="Pick a point for simulated surface view"
+          aria-label="Pick a point for simulated surface view"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="13.5" cy="3.5" r="1.5" />
+            <path d="m5 12 2-4 5-1 3 5 4 1m-7-6-2 7 5 3 1 5M5 21l4-4 1-3" />
+          </svg>
+        </button>
+        <button id="reset" title="Global view" aria-label="Global view">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <ellipse cx="12" cy="12" rx="4" ry="9" />
+            <path d="M3 12h18" />
+          </svg>
+        </button>
+        <button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button>
+      </div>
+      <div id="notice" role="status" class="panel" hidden></div>
+      <footer>
+        <div id="scale"></div>
+        <span id="coords"></span><span id="alt"></span><a id="credit" href="/#data">NASA · USGS · IAU</a>
+      </footer>
+    </main>
+    <script src="/vendor/leaflet.js"></script>
+    <script type="module" src="map.js"></script>
+  </body>
+</html>

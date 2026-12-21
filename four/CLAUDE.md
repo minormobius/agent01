@@ -30,7 +30,9 @@ for games, and this is a modelling programme with publications to come. The game
 (Foam⁴, PLATEAU, KATABASIS, Anakata, Anabasis, Hinton) stay in the arcade, and the hub links to them.
 
 - **the hub at `/`**: `index.html`, in two halves (PI, 2026-11-11). Paper 1 leads, as the front door (the paper, the
-  supplement, the PDF, how it's made, the code). **The model**: the table, ATOM⁴, papers, methods. **Making sense of it**:
+  supplement, the PDF, how it's made, the code). Under it the papers row (PI, 2026-12-02): paper 2's draft and the two kata papers (rope R1, hot wire
+  W1; linked live on kata.mino.mobi, by title: kata numbers them in the mino.mobi journal, which collides with ours). Ana (ana.mino.mobi,
+  hyperball) has widgets, no papers; its widgets sit in the groups tagged `ana`, and kata's paper labs in "Rope and flow". **The model**: the table, ATOM⁴, papers, methods. **Making sense of it**:
   the widgets, grouped by what they teach (charges, light and atoms; moving through four dimensions; shapes and solids;
   soft matter and life), whether they live here, on kata.mino.mobi (its own branch; linked live, not copied) or in the
   arcade. A new widget anywhere gets a line in its group. It borrows ATOM⁴'s stylesheet (`atom/css/atom4.css`).
@@ -663,6 +665,728 @@ for games, and this is a modelling programme with publications to come. The game
   element 23), heavier stars' advanced burning and collapse, spallation. So the middle is a valley of uncomputed depth,
   not excluded; an explosion with a density profile, burning each layer at its own density, would set it. The compare
   page carries this as caution (4).
+  **The stars paper is journal paper 4 (PI, 2026-12-03: "pubdate is probably what matters"):** the mino.mobi journal
+  numbers by publication, kata's rope (2) and hot wire (3) first. Every page, the paper's chrome and the generators say
+  paper 4; its directory stays `papers/p2/` (links) and notes below still say paper 2. The runs ledger (`js/ledger.js`,
+  from atom4-data's queue files) keeps the old name in its records.
+  **Paper 4's audit sheet (PI, 2026-12-03, for the auditor Astra):** `papers/p2/text/audit.md` → `draft/audit.{md,html}`,
+  built with the sections (it is not in the reading draft; the paper's end, the status page and the hub link it). Kata's
+  W1 pattern: each item a self-contained problem, our numbers, an agreement tolerance, "it would overturn the paper if",
+  and an audit status, ordered by how much the paper leans on them (A1 the strong window, A2 the first minutes, A3 the
+  equilibrium band, A4 the free-cluster bound, A5 our Sun on the ageing machinery, A6 the 4D lives, A7 a galaxy from the
+  star table). The inputs each problem states (Minnesota's terms, the drop's coefficients, the weak constants, Brink's
+  u and ν, the star table) are tokens from `build.mjs auditNumbers()`, read from the code and data that ran, so a refit
+  re-states the problem. When Astra reports, change that item's status line in the source. `fill()` now stops the build
+  on a token that is NaN, undefined or Infinity (it caught the methods page's `mLoose` printing "NaN × 10NaN" after
+  evolve.mjs's `loose` became an env override, and S1's ledger printing "undefined" rows for held entries written as
+  plain sentences).
+  **Astra's first audit (2026-12-03) and what it changed.** F01 (blocking): `burning.js` `electronPressure` bracketed μ
+  only to 50 m_ec², so past p_F ≈ 51 m_ec it capped silently and `coreT` read the missing pressure as heat. Fixed: inside
+  the old bracket the result is bit-identical (every star's EOS table unchanged); outside it widens the bracket, refines
+  the quadrature and throws if it can't match n_e (selftest 54b). Corrected, no hydrostatic 4D core below M_Ch gets past
+  ~1.2–1.3 GK, so the ash never ignites (2.6–7.4 GK): **the explosion chain (explode shares, nse4, yields4's explosions,
+  abund4, galaxy4, compare4, gen 2's mix) is conditional, kept as computed, and blocked until an ending (collapse) model
+  exists.** `nse4.mjs` now stops with that reason; don't regenerate nse4.json. nucleidata.js's heavy rows (massFor
+  0.99958) and the element-20 burning stage (1.44 GK) are stale; stages to element 18 (1.24 GK) are unchanged. F06: the
+  collectors parse runs through `fusion/tools/runset.mjs` (metadata, not file-name regexes; `criterion=ledoux|schwarzschild`;
+  stops on empty, mixed or duplicate sets; checkpoint vs finished by whichever got further). F03/F04/F05 corrected in the
+  text ("Ledoux" is the 0.02 hydrogen-matching stand-in, not a bracket on semiconvection; backward Euler, first order;
+  `mBalMax`/`mBalRun` read from evolve.mjs). F02 (the 4D EOS's composition: every Z ≤ 2 non-proton as helium-4,
+  Y_e = (1+X)/2, an unbracketed density shortcut) is **fixed in code (2026-12-04)**: evolve.mjs's 4D `comp` carries
+  `ye`/`yi` counted species by species, `rhoOf` uses them when present (ours' {X, Y, Z} path unchanged), widens its bracket
+  instead of returning the ideal guess, and `kappaFF4`'s n_e takes `comp.ye`. Measured on the v3 tracks' profiles: ≤ 2% in
+  density in heavy-ash cores (s ≤ 1.6), 6–20% in the helium-3 layers (q 0.1–0.33) at s ≥ 1.65; the shortcut fired on 72 of
+  ~27 000 shells. Runs on the fixed code take `tag=f02` (sandbox trials: s 1.85/1.75/1.65/1.6 analogues). **F01's throw broke zero-age
+  searches (found 2026-12-04):** Newton's wild trials (T ~ 10³⁰ K, n_e = ∞) reached `electronPressure`, which now threw
+  where the capped bracket had returned a number the integrator then rejected; G 10⁻¹⁴ s 1.55 died at zero age.
+  `electronPressure` returns NaN for a non-finite n_e or T (the integrator shrinks the step on non-finite values); a
+  finite density it can't match still throws. Any rerun on the corrected code needs this. **Then three more (same day),
+  which had stuck the s 1.6 / 1.55 analogues at zero age for hours:** (1) past the old bracket the F01 path integrated on
+  up to 200 000 midpoint nodes a call; `edge` now splits at the Fermi edge (Simpson below μ − 40 kT, occupation taken as 1;
+  the midpoint at 8 nodes per kT across the edge), within 3 × 10⁻⁷ of the fine grid at p_F 52–1000 m_ec, 1 MK–100 GK,
+  both worlds, ~150× faster, and inside the old bracket unchanged bit for bit; (2) the bracket grew on the coarse
+  120-node integral, ~0.2% high near a cold edge, so it could stop short of the root (a spurious "no chemical potential"
+  at n_e ~ 10⁶⁶): it grows on the accurate one; (3) `mainseq.js` `integrate` treats an `electronPressure:` throw inside a
+  trial step as a failed (non-finite) step, since Newton's trials reach n_e ~ 10³⁰⁶ at T ~ 10⁻²²⁰ K; any other error still
+  throws. The pre-audit code (27f7145cc) starts G 10⁻¹⁴ s 1.6 in minutes; so does this.
+  **F02's sandbox trials (2026-12-05), lives at fixed central hydrogen against the v3 tracks:** G 10⁻¹⁴ s 1.6 +2.1% (Xc 0.5)
+  → +2.6% (0.1), L −2.5 to −3.2%; helium-3 stars G 10⁻¹⁴ s 1.75 +1.9 / +10.9 / +18.2% and G 10⁻¹⁷ s 1.85 +5.0 / +9.1 /
+  +15.9 / +23.2% at Xc 0.5 / 0.25 / 0.1 / 0.01, L −4 to −5%. Past the 2% bar everywhere, so **evolve4-30** (PI, 2026-12-05:
+  "Yes queue the ledoux") reruns all 61 4D Ledoux ladder stars, `tag=f02` (files `-eg-ld0.02-tf02`), 16 groups
+  (`final-ladder.mjs … tag=f02 noours`; ours untouched by F01/F02). The Schwarzschild column is not rerun (PI's call:
+  rerun as a second wave, or keep labelled as the old code). Gate 3's panel (Astra: five cases, grid / step / mixing
+  threshold varied independently) is not in it and needs a grid option first. **Leg 1 (run 47475626726, 330 min):** 10 of
+  61 finished, none stopped, books ≤ 2.5% (one 1-model run, G 10⁻¹⁷ s 1.8 4.0, at 9.8%); group ev30-06 lost its runner
+  and wrote nothing (G 10⁻¹⁷ s 1.65 at 1.25 / 1.6 / 2 / 2.5). Whole lives against v3: G 10⁻¹⁴ s 1.6 17.42 Gyr (+2.5%),
+  s 1.65 31.96 (+9.4%); G 10⁻¹⁷ s 1.7 0.823 / 1.25 / 1.6 / 2.0 +11.6 / +5.8 / +2.5 / +1.1%, s 1.8 2.5 / 4.0 +7.4 / +2.2%;
+  G 10⁻²⁰ s 1.7 +4.3%. At Xc 0.1 the unfinished helium-3 stars run +14 to +27% (G 10⁻¹¹ s 1.65 +26.9%); every s 1.5152 /
+  1.55 star is within ±1.3% at Xc 0.5. So F02 lengthens the late main sequence most where the helium-3 shell and the
+  convective core meet, and least near ours and at high mass. **evolve4-30b** requeues the 51 unfinished
+  (`requeue.mjs … lost=ev30-06`: a lost group's stars start fresh instead of erroring). **Leg b (run 47507546718):** all
+  13 groups ran; 25 of 61 finished, none stopped; books ≤ 3.2% except G 10⁻¹⁷ s 1.7 2.5 (two models at 12.3% near Xc
+  0.015, recovered to 0.03%). New whole lives against v3: G 10⁻¹¹ s 1.6 +7.0%, s 1.65 +26.4% (43.33 Gyr); G 10⁻¹⁴ s 1.75
+  / 1.8 / 1.85 +20.5 / +22.0 / +22.6%; G 10⁻¹⁷ s 1.75 0.82 +15.9%, s 1.8 1.25 / 1.6 / 2.0 +14.8 / +12.0 / +9.5%, s 1.85
+  +20.0%, s 1.7 2.0 / 4.0 +1.1 / −0.3%; G 10⁻²⁰ s 1.75 / 1.8 / 1.85 +10.8 / +14.9 / +17.2%. So the helium-3 stars live
+  10–26% longer under F02, and the ages and fates that rest on them move by that much. **evolve4-30c** requeues the 36
+  unfinished (9 groups). **Leg c (run 47539335354):** all 9 groups ran; 41 of 61 finished. The four 4D stops of v3
+  recur at the same central hydrogen, so they are not EOS artefacts: G 10⁻¹¹ / 10⁻¹⁴ s 1.5152 "no solution past Xc
+  0.375" (v3 0.378 / 0.373), G 10⁻¹¹ / 10⁻¹⁴ s 1.55 the books stop at Xc 0.106 / 0.099 (v3 0.106 / 0.097); their ages to
+  the stop move +5.0 / −5.5 / −0.6 / −1.0%. The G 10⁻¹⁷ / 10⁻²⁰ s 1.5152 stars have reached Xc ~0.375 too, where Xc
+  wanders by ±0.005 over the leg (a core mixing back hydrogen), so they may stop there as v3's 0.78 did. New whole lives:
+  G 10⁻¹¹ s 1.8 / 1.85 +29.3 / +27.8%, G 10⁻¹⁷ s 1.8 0.82 +18.3%, s 1.65 0.90 +3.2%; every s 1.55–1.65 star from 1.6 up
+  and G 10⁻²⁰ s 1.65 within ±0.8%. **evolve4-30d** requeues the 20 unfinished. **Leg d (run 47573676484):** 49 of 61
+  finished; the 8 new ones (G 10⁻¹⁷ s 1.55–1.65 at 1.25–4, G 10⁻²⁰ s 1.6) within −0.8 to +1.1% of v3, and v3's stops at
+  G 10⁻¹⁷ s 1.5152 2.5 (Xc 0.0678) and s 1.55 2.5 (0.0541) recur to four figures. The G 10⁻¹⁷ / 10⁻²⁰ s 1.5152 stars got
+  past Xc 0.375 (now 0.07–0.31), except 0.78, crawling at 0.371 where v3 stopped (0.3705) on steps now ~0.5 Gyr; G 10⁻¹⁷
+  s 1.55 1.25 had a core-mixing episode (Xc 0.039 → 0.085) and is burning down again. Slow stars make ~40–250 models a
+  leg. **evolve4-30e** requeues the last 12 (3 groups). **Leg e (run 47604940309):** 57 of 61 finished, 8 new, all within
+  −0.8% of v3 bar one; v3's stops at G 10⁻¹⁷ s 1.5152 1.25 / 2.0 and G 10⁻²⁰ s 1.55 recur (Xc 0.2432 / 0.0677 / 0.0368),
+  G 10⁻²⁰ s 1.5152 again reaches tmax 200 Gyr. One new stop: G 10⁻¹⁷ s 1.55 2.0, "no solution past Xc 0.0323" at 1.585 Gyr
+  (v3 finished at 1.638, so −3.3% and a lower bound). G 10⁻¹⁷ s 1.5152 0.78's checkpoint no longer re-solves (resume
+  stalls, residual 1.3 × 10⁻²): a stop at Xc 0.3706, 113.33 Gyr, as v3's 0.3705 — `skip=` from here on. **evolve4-30f**
+  runs the last 3 (G 10⁻¹⁷ s 1.5152 1.0 / 1.6 at Xc 0.245 / 0.121, s 1.55 0.97 at 0.007). **Leg f (run 47634310882):**
+  59 of 61 settled (the 0.78 skip counted as a stop): s 1.5152 1.6 stops at Xc 0.0689 as v3 did (3.863 Gyr, −0.7%), s 1.55
+  0.97 finishes at 50.543 Gyr (−0.7%). **evolve4-30g** runs the last, G 10⁻¹⁷ s 1.5152 1.0 (Xc 0.174 at 39.50 Gyr, ~0.07
+  a leg; v3 stopped at 0.0241, 42.83 Gyr). **The collectors, fixed before the f02 regeneration (2026-12-06):** F06's
+  `runset.mjs` silently dropped every checkpoint (evolve.mjs writes none of the run's metadata into it: `{S, t, dtLast, p,
+  at, …, track, profiles}`), so a cut run vanished and a checkpoint further than its finished file lost to it; a checkpoint
+  now takes its finished twin's metadata (bar `stopped`), or its file name's. `stuck=G/s/m,…` (ages4, ash4, yields4 via
+  runSet) makes a checkpoint that no longer re-solves a stop (`cut` is false; `stopped` says so). `ages4.mjs` had lost its
+  `runs` argument in F06 (a ReferenceError on every run); restored. `ash4.mjs` and `bracket4.mjs` read through runSet (the
+  old `-lp`-name filter needed hand-renamed folders); bracket4 takes one column a folder, ours' OPAL runs by name
+  (Ledoux by `-ld`), and `scan=keep` carries the committed scan. Check: on the v3 / v2 / production folders as atom4-data
+  holds them (ours' Schwarzschild is `-tv2k`; `-tv2` ours stopped at 1 Myr), ages4, ash4 and bracket4 reproduce the committed
+  files byte for byte. Selftest: a bare checkpoint alone and beside a shorter finished twin. `metals4.mjs` likewise (runSet;
+  it now picks gravity.json's Sun analogues itself, where earlier runs relied on an analogues-only folder; byte for byte).
+  **The f02 regeneration (PI, 2026-12-06: "Pursue it! I'm on board").** Staged in scratch with no renaming: the Ledoux
+  column's `-tf02` 4D files plus ours' `-tv3` OPAL set (ours untouched by F01/F02). `ages4.mjs <dir> stuck=1e-17/1.55/2.5,
+  1e-17/1.5152/0.7812`, `ash4.mjs` (same), `metals4.mjs`, figures, `build.mjs`, `genpages.py`, and `starcut.mjs aged <dir>
+  -X0.7068-Z0.0143-opal-a1.61-s1e6-eg-ld0.02-tv3` on a folder where each checkpoint-only run is written as a finished-like
+  file (metadata by runSet's rules, M_Ch from a same-G sibling: it depends on G alone). Moved (ledger stage `audit`):
+  analogues halve in 9.6–147 Gyr (was 9.1–148), held ash past helium at s ≤ 1.55 7–27% (was 7–28%), metals4's factors in
+  the fourth figure (the zero-age gas is H and ⁴He, which the old gas counted right). **Not regenerated:** bracket4
+  stays on the v3 / v2 pair, since across codes every helium-3 star reads 15–29% *longer* on Ledoux than Schwarzschild
+  (no edge does that; it is F02); `figures/ages.mjs` now draws a Schwarzschild diamond only where bracket4's own pair
+  differs by > 2% (12 stars; across codes it drew 24). yields4 / abund4 / galaxy4 / gen2 stay as computed (the explosion
+  chain is blocked by F01; gen 2's ladders ran on the pre-F02 gas). The paper's notice, the status page, section 4 (a
+  caveat on the edge comparison) and the audit sheet's F02 entry say so. **Leg g (run 47667555880):** G 10⁻¹⁷ s 1.5152
+  1.0 still burns, Xc 0.174 → 0.112 at 41.09 Gyr (v3 stopped at 0.0241, 42.83), 0.4–0.6% younger than v3 at fixed Xc
+  (0.5 → 0.112). **evolve4-31** (queued 2026-12-06 21:35Z, 17 groups, 62 commands): the Schwarzschild column on the
+  audited gas, the 61 commands of evolve4-30 without `ledoux=0.02`, `tag=f02s` (ev31-00 … 15), plus that last Ledoux star
+  carried on (ev31-16); then bracket4 from f02 / f02s and the ledger's bracketMoved, and a small refresh of ages4 / ash4 /
+  `star/aged.js` once the Ledoux star lands. **evolve4-31 leg 1 (run 47703863957, collected 2026-12-07 03:25Z):**
+  all 17 groups ran; 2 of 61 f02s ended (G 10⁻¹⁷ s 1.5152 0.25 / 0.5 at the 200 Gyr limit), none stopped. Books ≤ 3.4%
+  but for core-regrowth excursions: G 10⁻¹⁴ s 1.65 63% (a 4-model run, under the 10-model bar), G 10⁻¹⁷ s 1.7 2.0 9.7%,
+  s 1.55 2.0 9.2%, s 1.65 1.25 8.7%. Against v2 at fixed Xc (`$S/cmp31.mjs`), F02 moves the Schwarzschild column as it
+  moved Ledoux: the helium-3 stars (s ≥ 1.7, and s 1.65 at low mass) +3–7% at Xc 0.5, +8–12% at 0.25, +14–38% at 0.1,
+  +24% at 0.01; s ≤ 1.6 within ±1% at Xc 0.5 from 1 M_Ch up (G 10⁻¹¹ / 10⁻¹⁴ s 1.6 +2–5%). v2's G 10⁻¹⁷ s 1.65 2.0 stop
+  (the runaway regrowth, Xc 0.365) is passed: f02s is at Xc 0.488. The last Ledoux star (G 10⁻¹⁷ s 1.5152 1.0, ev31-16)
+  burns radiatively at Xc 0.0253, 42.45 Gyr, just short of v3's stop (0.0241 at 42.83), −0.8% in age at
+  fixed Xc 0.1–0.026; 114 models a leg. **evolve4-31b:** the 59 unfinished f02s + that star (16 groups). **Leg b (run 47741946098, collected 2026-12-07 09:20Z):** 19 more f02s
+  ended (21 of 61), none stopped; books excursions where cores regrow, up to 476% / 595% in single models at G 10⁻¹⁷ s 1.65
+  1.25 / 1.6 (v2's reached 3039%), none a 10-model run. Whole lives against v2: the helium-3 stars +9 to +29% (G 10⁻¹¹ s 1.8
+  +29.4%, G 10⁻¹⁴ s 1.75–1.85 +21–23%, G 10⁻¹⁷ s 1.75–1.85 0.82 +16–20%, s 1.8 1.25 → 4.0 +14.8 → +3.4%, G 10⁻²⁰ s 1.75–1.85
+  +11–17%), the high-mass s 1.7 4.0 −0.7%; s ≤ 1.6 within ±1% where compared, as on Ledoux. **The last Ledoux star stopped**
+  ("no solution past Xc 0.0245", 42.47 Gyr; v3 0.0241 at 42.83), so **all twelve of v3's 4D stops recur** on the audited gas
+  and the f02 Ledoux column is complete. Refreshed from it (`$R/LF`, the star's finished file in place of its checkpoint):
+  ages4 (the star now a stop; the analogue range unmoved), ash4, metals4 (unchanged), figure 3, build.mjs (section 4 and
+  the status page: "five" s 1.5152 ladder stops, was four), the ledger's audit stage (held: all twelve recur), the audit
+  sheet's F02 entry, starcut aged. **evolve4-31c:** the 41 unfinished f02s (11 groups). **Leg c (run 47788767102, collected 2026-12-07
+  15:15Z):** 31 of 61 f02s ended, none stopped; single-model books excursions up to 1584% (G 10⁻¹⁴ s 1.55), 1169% (G 10⁻¹¹
+  s 1.5152), 776% (G 10⁻¹¹ s 1.55), never a 10-model run. New whole lives against v2: G 10⁻¹¹ s 1.65 / 1.85 +25.3 / +27.9%;
+  G 10⁻¹⁴ s 1.65 +1.9% (v2's late regrowth had lengthened it); G 10⁻¹⁷ s 1.7 1.25–2.5 +1.9 to +4.4%, s 1.55 4.0 / s 1.6 2.5
+  −0.8 / −0.7%, s 1.65 2.5 −6.8%; G 10⁻²⁰ s 1.65 +0.3%. **evolve4-31d:** the 30 unfinished. **Leg d (run 47851167790, collected 2026-12-07 21:10Z):**
+  40 of 61 f02s ended, none stopped (books excursions to 1708% in single models, no 10-model run). **v2's runaway at G 10⁻¹⁷
+  s 1.65 2.0 M_Ch (the Schwarzschild regrowth that stopped it at Xc 0.365, the reason Ledoux was adopted) does not recur
+  on the audited gas: f02s runs to exhaustion at 1.681 Gyr** (v2's stop at 1.061). New whole lives against v2: G 10⁻¹¹
+  s 1.6 +7.1%, G 10⁻¹⁷ s 1.65 0.90 / 1.25 / 1.6 +7.2 / +12.2 / +6.2%, s 1.6 0.92–2.0 and G 10⁻²⁰ s 1.6 −0.1 to −0.7%.
+  The s 1.5152 analogues are at v2's stop points (G 10⁻¹⁴ Xc 0.374, v2 0.3725; G 10⁻¹⁷ 0.78 at 0.371, where Ledoux stopped)
+  and crawl (~100 models a leg). **evolve4-31e:** the 21 unfinished. **Leg e (run 47919116168, collected 2026-12-08 03:05Z):** 45 of
+  61 f02s ended, none stopped. **Group ev31e-00 lost its runner at 78 min** ("lost communication with the server", as
+  ev30-06 did; its log is gone), so its four s 1.5152 stars (G 10⁻¹¹ 0.437, G 10⁻¹⁴ 0.487, G 10⁻¹⁷ 1.0 / 1.25) got nothing this
+  leg and resume from their earlier checkpoints. New whole lives against v2: G 10⁻¹⁴ s 1.6 +2.8%; G 10⁻¹⁷ s 1.55 1.25, s 1.6
+  / 1.65 4.0 −0.6 / −1.0 / −1.1%; G 10⁻²⁰ s 1.5152 to the 200 Gyr limit at Xc 0.291 (v2 0.294). **evolve4-31f:** the 16
+  unfinished, dealt one heavy s 1.5152 star a group (4 groups). **Leg f (run 47975570885, collected 2026-12-08 09:00Z):** all 4 groups ran;
+  53 of 61 f02s settled. **Three of v2's stops recur:** G 10⁻¹¹ s 1.5152 "no solution past Xc 0.3115" (v2 0.3126; age to the stop
+  −1.5%), G 10⁻¹⁴ s 1.5152 at Xc 0.3738 (v2 0.3725; −4.9%), and G 10⁻²⁰ s 1.55, whose checkpoint (Xc 0.044, 80.61 Gyr; v2
+  stopped at 0.047) no longer re-solves (the command errors after ~2 min, two legs running): `skip=` from here on. New whole
+  lives against v2, all near our strength: G 10⁻¹⁷ s 1.5152 2.0 / 2.5, s 1.55 0.97 / 2.0 / 2.5, s 1.6 1.25 −0.5 to −1.1%.
+  **evolve4-31g:** the last 7 (G 10⁻¹⁷ s 1.5152 0.78 / 1.0 / 1.25 / 1.6 at Xc 0.24 / 0.24 / 0.19 / 0.02, s 1.55 1.6 at 0.006,
+  G 10⁻¹¹ / 10⁻¹⁴ s 1.55 at 0.070 / 0.157), 4 groups. **Leg g (run 48024468721, collected 2026-12-08 14:50Z):** all 4 groups
+  ran; 55 of 61 ended. G 10⁻¹⁷ s 1.5152 1.6 and s 1.55 1.6 finished, −0.7% each against v2. The 5 still burning are all
+  helium-3 stars whose Ledoux tracks stop, so none can enter the bracket's comparison: G 10⁻¹⁷ s 1.5152 1.0 (Xc 0.165, past
+  nothing yet: v2 stopped at 0.055), 0.78 (0.237, crawling: 34 models a leg; v2 stopped at 0.175), 1.25 (Xc wandered
+  0.18 → 0.23 → 0.20; v2 finished), G 10⁻¹¹ s 1.55 (wandering 0.08–0.10; v2 cut at 0.087), G 10⁻¹⁴ s 1.55 (0.157 → 0.066).
+  **evolve4-31h:** those 5, one a group. **The bracket rebuilt on the audited gas (2026-12-08)** from f02 / f02s meanwhile
+  (these 5 enter as lower bounds; they stop on Ledoux, so none is compared): `bracket4.mjs ledoux=$R/LF schwarzschild=$R/SW2
+  production=$R/PR scan=keep stuck=1e-17/1.55/2.5,1e-17/1.5152/0.7812 stuckS=1e-20/1.55/2.279535952` (`stuckS=` new: a run
+  stuck on one criterion can still be burning on the other; SW2 = d31's f02s files + ours' tv2k). 45 compared, 27 within 2%,
+  18 moved (as before: in G 10⁻¹⁷ s 1.65 1.6 / 2.0, out s 1.65 2.5 / s 1.7 0.82), the largest −46% (was −50%); the cross-code
+  artefact (helium-3 stars longer on Ledoux) is gone, the largest vs +0.02%. v2's runaway at s 1.65 2.0 does not recur, so
+  the text and its gate say it finishes both ways, 9% shorter on Ledoux. Against production the stars at s ≥ 1.8 now come
+  out 2–9% longer (their helium-3, F02), the rest 1–11% shorter: a new gate (`bProdHe*`) holds that only s ≥ 1.8 outlive
+  production. Removed: the §4 caveat, the status notice's and audit F02's "being rerun", build.mjs NOTICE's; the ledger's
+  final-stage bracketMoved becomes `then`, the audit stage carries it (`now` 18/45). Figure 3 redrawn (11 diamonds).
+  **Leg h (run 48086752528, collected 2026-12-08 20:45Z), the last:** all 5 groups ran. **A fourth v2 stop recurs:** G 10⁻¹⁷
+  s 1.5152 1.0 "no solution past Xc 0.0551" (v2 0.0550). Still burning when the rerun ended, and left as lower bounds (no more
+  legs: all four stop on Ledoux, so none can be compared): G 10⁻¹⁷ s 1.5152 0.78 at Xc 0.176 (v2 stopped at 0.1746, so
+  probably about to), 1.25 at 0.027 (v2 finished), G 10⁻¹¹ / 10⁻¹⁴ s 1.55 at 0.038 / 0.0077. bracket4 rebuilt with the
+  same command: only these bounds moved; build, figure 3 and the pages unchanged; audit.md's F02 entry closed. The reading
+  draft, status page and hub carry the notice; the audit sheet's "audit of 2026-12-03" section tracks each finding.
+  **Side calculations after the audit (2026-12-08, sandbox, not in the paper).** (1) **The α scan** (PI: "yes scan it"): the
+  electric force ×f enters the barrier only as Z₁Z₂e², so heavy's ignition (`nuclei.mjs heavy`: each ash element with
+  itself, barrier-only, at our O + O pace at 2 GK, 4D geometry) at Z₁ → fZ₁; the ceiling (`burning.js maxCoreT`, the hottest
+  a hydrostatic core below M_Ch gets: 0.88 / 1.14 / 1.28 / 1.42 GK at μ_i 8 / 16 / 24 / 40 at 0.9999 M_Ch, G-free) has no α.
+  Ignition GK at f = 1 / 0.8 / 0.6 / 0.5 / 0.4: element 6 1.10 / 0.80 / 0.52 / 0.40 / 0.28, 7 (darbon) 1.81 / 1.33 / 0.89 /
+  0.69 / 0.50, 8 2.62 / 1.95 / 1.32 / 1.02 / 0.75, 9 3.65 / 2.75 / 1.89 / 1.48 / 1.09, 10 (pxygen) 4.77 / 3.61 / 2.51 / 1.98
+  / 1.47, 12 7.45 / 5.72 / 4.04 / 3.23 / 2.44, 14 10.6 / 8.2 / 5.9 / 4.7 / 3.6 (≈ f^1.2–1.3, not f²: the target rate is held).
+  Lit below M_Ch today: elements 4–6 (cores ≥ 0.59 / 0.89 / 0.99 M_Ch); darbon from f ≈ 0.7, element 8 from 0.5, element 9
+  from 0.4; pxygen-20 needs f ≈ 0.33, element 14 ≈ 0.15–0.2. So the s ≤ 1.55 ash (elements 9–14) lights only at a third of
+  our α or less; the s 1.65–1.7 ash (elements 6–8, darbon leading) from 0.5–0.7. Whether a lit core runs away is not
+  computed. The trusted drop (MN s 1.5152 b 1.4) with a_c ×f: f = 1 reproduces A 274 (stable charge 120), the stable line's
+  most bound A 387 (43.0 MeV/n), fission from Z 243; at 0.7 / 0.5 / 0.4 the N = Z peak is A 392 / 549 / 686 (stable charge
+  173 / 244 / 307), fission from Z 339 / 465 / 574. Not touched: the strong window, p + p, the first minutes, opacity, the
+  star model (each moves with α). (2) **Abundances with no explosions** (the F01 floor): `yields4.mjs` with every core that
+  reaches M_Ch kept whole (envelope + w of the core's ash back, as a dead star), on the f02 Ledoux tracks, middle choice
+  (α 2.35, g 1.25, w 3%, 10 Gyr): p 0.0020 (s 1.5152), 0.0022 (1.55), 0.0017 (1.6), 0.0015 (1.65), 2 × 10⁻⁴ (1.7), 10⁻⁵ (1.8),
+  ≈ 10× higher at w 30%; with explosions (f02) 0.074 / 0.078 / 0.034 / 0.029 / 0.003 / 3 × 10⁻⁴ (v3 0.074 / 0.083: F02 barely
+  moves p). The floor's metals are light ash: at s ≤ 1.55 pxygen 19–20%, gluorine 18–20%, oeon 17%, oitrogen 16%, todium
+  14%, nagnesium 8–9%, element 8 2–7%; at 1.65 element 8 40%, darbon 38%, element 6 15%. No band, no rock row.
+  **The ending model, rung 1 (PI, 2026-12-09: "We need it, so let's get after it").** `fusion/tools/collapse4.mjs track
+  Z=<list> out=<f>` (minutes a Z; run the Zs in parallel) and `merge <files> yields=<yields4-format json>` →
+  **generated** `papers/p2/data/collapse4.json` (sandbox; not in the paper yet). A core of m × M_Ch contracting on burning.js's
+  hot track (the gas polytrope, P_c = n_i kT + P_e(n_e, T) on the F01-corrected electrons): below the limit its hottest
+  state is ~1.2–1.4 GK (ash never lights); **past it there is no hottest state, and every ash lights on the rising branch**
+  (σ = d ln T/d ln ρ along the family 0.08–0.25 at all 63 points, elements 6–14 × m 1.0005–3; stable needs 0 < σ < 2/d,
+  since the ions' entropy changes by (d/2 − 1/σ) d ln T). So **no 4D core ignites in a flash**: past the limit the burning
+  is thermostatted, as in our massive stars' cores, however degenerate (E_F/kT 1–30 at m 1.03–3; the thermal ions carry
+  1–14% of the central pressure). The ignition density runs away as m → 1⁺ (pxygen: p_F 11 m_ec at m 1.1, 63 at 1.01,
+  1084 at 1.0005; binding 1.2 / 6.4 / 109 MeV a nucleon), so cores barely past the limit reach the electrons' capture
+  thresholds first (the network's odd-odd N = Z nuclei: 5–12 MeV at s 1.5152–1.55, to 15 at 1.65). The census (the f02
+  tracks' processed cores, scratch `y-ex.json`): already past the limit at the end of hydrogen (g = 1): s 1.5152 2.0 / 2.5
+  (1.17 / 1.46 M_Ch), s 1.55 2.0 / 2.5 / 4.0 (1.24 / 1.54 / 2.60), s 1.6 2.5 / 4.0, s 1.65 2.5 / 4.0, s 1.7 4.0, s 1.8 2.5 /
+  4.0; their centres then are E_F/kT 0.4–1, so they cross hot. Crossing only by growth (g 1.25–1.5): s 1.5152 / 1.55 1.6,
+  s 1.6–1.65 2.0, s 1.7 2.5, s 1.8 1.6 / 2.0; whether they cross hot or after going degenerate is the open part of rung 2.
+  **Consequence:** the old chain's ending (ignition at the limit, a degenerate flash burning 97–100% to the band) has no
+  counterpart: a 4D core past the limit burns its ash stage by stage and ends, out of fuel, in a collapse, the analogue
+  of our core collapse, not of our thermonuclear supernovae. Scale (gas polytrope, crude): collapse to the drop's
+  saturation density (0.191 fm⁻⁴, 3.2 × 10³² kg/m⁴) releases ~80–175 MeV a nucleon of the core (m 1.03–3), against 43
+  to undo the band (ours ~100–200 against 8.8). Next: rung 2, the stage sequence each core climbs (fusion only:
+  photodisintegration needs kT ~ S/30 ≈ 3–10 MeV in 4D, so no silicon-burning-style quasi-equilibrium below ~30 GK)
+  against captures and neutrino losses, which sets what the core is made of when it falls; rung 3, the collapse itself
+  (4D nuclear matter: the drop's symmetry term a_a 84 MeV, ours ~23, makes neutronization dear) and whether anything is
+  thrown off.
+  **The ending model, rung 2 (PI, 2026-12-10: "keep pressing on, who knows where we end up").** `fusion/tools/climb4.mjs
+  m=<m> [Z0=10 A0=20] [edge=B|A] [kappa=34] out=<f>` (minutes a core; its header states the model) and `merge=<files>` →
+  **generated** `papers/p2/data/climb4.json` (sandbox; not in the paper yet); `check` holds its electrons (Fermi–Dirac with
+  pairs) to burning.js and its shedding to heavy's rows. A core of m × M_Ch climbs the hot track with the ash fusing with
+  itself stage by stage (heavy's ignition and `shed`), 4D light, pairs, NSE on the trusted drop once kT·κ reaches the
+  cheapest separation energy (κ 34 from our ²⁸Si), captures at two edges (A none; B weak equilibrium on the drop's
+  thresholds, a capture plateau holding n_e). **Stability: pinned 4D gravity needs Γ1 > 5/4, and relativistic electrons,
+  pairs and light sit at exactly 5/4,** so only the ions hold a margin; Γ1 averaged ∫Γ1 P dV/∫P dV with each shell on the
+  centre's adiabat in its own stage. **Result, 23 runs (m 1.01–3, Z0 8 / 10, both edges, κ 25 / 34 / 45): every core
+  collapses.** From pxygen-20: 10 → 16-33 at ~4.8 GK (10 MeV/n), → 27-56 at ~14 GK, NSE at 15–19 GK; equilibrium turns
+  the core into the band (edge B: A 384–405, Z 160–165, on the drop's stable line; edge A: A ~290, Z ~140; free nucleons
+  ≤ 0.1%), leaving ~0.5% of the pressure in ions, and the average falls under 5/4: edge B at ρ 9 × 10²⁵–4.5 × 10²⁶ kg/m⁴,
+  T 27–33 GK, Y_e 0.41 (m ≥ 1.03); edge A at 1.3 × 10²⁵–5 × 10²⁸, 20–38 GK, Y_e 0.48. Just past the limit on edge B the
+  collapse comes first by capture: m 1.01 from Z0 10 at 8.7 GK with the core on pxygen's 11.42 MeV plateau and element 16
+  at the centre; m 1.03 / 1.1 from Z0 8 at 9–10 GK on element 20. κ 25 / 45 moves the collapse density ×1.3 / ×0.56. Radiation
+  carries up to ~28% of the pressure and pairs ~7% at m 2–3. **So the 4D core's end is our massive stars' core collapse,
+  through a quasi-equilibrium of the band, not a thermonuclear flash.** **A caveat found after (2026-12-10):** m is in
+  burning.js `chandraMass`'s units, the gas-polytrope estimate (index d/2) that the whole programme (mainseq, yields4,
+  nuclei.mjs, collapse4) uses; the cold limit, the index-d polytrope (gscale.js `chandrasekhar`, ours 1.457 M☉), is ×1.50
+  of it in 4D (×1.48 ours). The collapse criterion (Γ1 under 5/4) doesn't depend on it, but which cores reach that far does:
+  rung 1's "past the limit" census is in the estimate's units, and a core between 1 and 1.5 of them may in a proper
+  structure find a hottest state and cool as a dwarf. **Settled the same day, rung 1b:** `fusion/tools/hottest4.mjs <d> Z= A=
+  lr= lt= out=` (an isentropic core of one ash in hydrostatic equilibrium by Hachisu's SCF, M(ρc, Tc) on a grid, ≈4 s a 4D
+  point; `tracks`, and `merge` → **generated** `papers/p2/data/hottest4.json`). The cold limit comes out **1.52 of the
+  estimate in 4D (1.505 ours**; gscale.js's 1.50 / 1.48 are in proton masses, the grids in m_u; the cold sequences level
+  off there). Ours as the check: a core of ~1.05–1.1 M☉ peaks near 1 GK, where carbon lights, as stellar models' ~1.05.
+  **Every 4D core below the limit has a hottest state, and none passes ~2.4 GK:** A 20 ash 0.71 GK at m 1, 1.03 at 1.2,
+  1.55 at 1.4, 2.06 at 1.5, 2.30 at 1.525; heavier ions run a little hotter (just under the limit 1.98 / 2.17 / 2.30 /
+  2.40 GK for A 12 / 16 / 20 / 24). Against heavy's ignition: element 6 (1.10 GK) lights from m ≈ 1.3, darbon (1.81)
+  only within ~1% of the limit, **element 8 and everything heavier (≥ 2.62 GK, all the s ≤ 1.55 ash) never in a core that
+  can stand.** So F01's conclusion holds with the ceiling raised (1.2–1.3 → ~2.3 GK), and rungs 1–2 hold past the limit,
+  but the limit is 1.52 m, not 1: **only cores reaching ~1.52 of the estimate collapse.** The census (y-ex's processed
+  cores × growth g 1 / 1.25 / 1.5) at that line: s 1.5152 2.5 M_Ch at g ≥ 1.25, 2.0 at g 1.5; s 1.55 4.0 always, 2.5 from
+  g 1 (1.54, marginal), 2.0 at g ≥ 1.25 (marginal at 1.25); s 1.6–1.65 4.0 always, 2.5 at g ≥ 1.25; s 1.7 4.0 at
+  g ≥ 1.25; s 1.8 4.0 at g ≥ 1.25, 2.5 at g 1.5. Rung 1's list (s 1.5152–1.8 from 2.0 M_Ch at g 1) was in the estimate's
+  units and is superseded. Light-ash cores (elements 5–6, s ≥ 1.7–1.8) do light below the limit; what follows (a flash
+  at ψ ~ 7–14, then a heavier-ash dwarf, as our ONe cores?) is open.
+  **The ending model, rung 3 (2026-12-10): the remnant and the energy budget.** `fusion/tools/remnant4.mjs <d> out=<f>`
+  (seconds; header states the model) and `merge <ours> <4d>` → **generated** `papers/p2/data/remnant4.json`. Cold
+  catalysed matter: the drop's nuclei with drip and their own volume below, uniform β-matter from the book's MN matter
+  scans above (4D: ρ0 0.1998 fm⁻⁴, E/A −89.8, K ~2900, S(ρ0) 117 MeV, Y_e 0.18 at ρ0; ours 0.19 fm⁻³, K 260, S 43), joined
+  at a declared 0.5 ρ0 (the drop has no pressure balance with the gas there; 4D's uniform pressure turns positive only
+  at 0.67 ρ0, where it joins); Newtonian / pinned hydrostatics by SCF. The crust grows huge, neutron-rich nuclei in 4D
+  (the band A 388 at low density, A 726 Z 223 at 3 × 10⁻⁴ fm⁻⁴, the A 1600 cap by 0.02: a limit of the scan, its energy
+  ~0). **A stable 4D remnant exists** (mass rising with central density from ~0.3 of the estimate; ρc 1.2–1.3 ρ0 at
+  1.4–1.6, radius ~1.5 m at G 10⁻¹⁷; no relativity in the book, so no maximum mass; |W|/m_uc² ≈ 0.15, ours' size).
+  **4D neutron-star matter is far less bound than what it collapses from:** e at ρ0 +5.7 MeV/n against the band's −42
+  (ours +25 against iron's −8.3). **Budget at each world's cold limit (ours as the check, Newtonian, so its numbers are
+  about half the textbook's):** the collapse releases 64 MeV/n ours, 97 in 4D; taking the infalling matter apart costs
+  8.75 / 42.5 MeV/n to nucleons (×7.3 / ×2.3 of the release) and 1.67 / 24.3 to helium-4 (×38 / ×4.0). The inner core
+  M_Ch(Y_e) = m_lim (2Y_e)^((d+1)/(d−1)): ours at Y_e 0.30 0.54 of the estimate (0.52 M☉, the textbook's inner core);
+  the outer core's dissociation takes 4.5–12% of the release ours, **12–36% in 4D** (trapped Y_e 0.41 → 0.18; 25% at
+  0.30, against ours' 8.7%). **Verdict:** the prompt shock fails harder than ours (≈3× the share); whether neutrinos
+  revive it is open (the 4D weak force's neutrino opacity is not computed); energetically an explosion is not excluded
+  (the release is 2.3× even total dissociation). If they fail, the core and its ash go into the remnant and only the
+  envelope returns (the F01 floor: p ~0.002 at s ≤ 1.55, light ash, no band); if they succeed, the inner ejecta
+  recombine to the band at Y_e ~0.4 and shock-heated ash layers burn incompletely to elements ~16–30 (rung 2's stages),
+  the first channel into the empty middle's lower edge.
+  **The ending model, rung 4 (PI, 2026-12-11: "It's bearish the entire enterprise if we cannot reach explosion, but this
+  calculation might show a path to push weak force toward a more interesting world"): neutrinos, with the 4D weak force a
+  dial.** `fusion/tools/neutrino4.mjs [gx=…] [fE= fhot= rg= rs= mdot3= r04= sat= free=]` (seconds; header states the model)
+  and `scan` → **generated** `papers/p2/data/neutrino4.json` (sandbox; not in the paper). Reads remnant4.json. Cross
+  sections in d dimensions from weak.js's G (absorption G²|M|²Ω_d p^(d−2)E/(2π)^(d−1), ours' textbook pE/π; free-nucleon
+  and coherent scattering with a form factor); trapping along the catalysed infall (t_diff > t_dyn, Y_L the Y_e there, so
+  resolved only to remnant4.json's thinned rows: r04 moves nothing); after bounce an accretion luminosity ¼GMṀ/R_ν through
+  a neutrinosphere at 3 × the cold remnant's radius, **Ṁ calibrated once so ours accretes 0.3 M☉/s and carried to 4D**
+  (ours then: τ_gain 0.096, the textbook ~0.1; T_ν 2.7, ⟨E⟩ 8.6 MeV; L 6 × 10⁴⁴ W, under the real ~4 × 10⁴⁵, accretion
+  only). **The gain layer's free nucleons:** post-shock equilibrium among nucleons, helium-4 and the infalling heavy nucleus
+  at e = GMm_u/r: ours all nucleons at ~2.3 MeV (the textbook), **4D only ~0.3** (taking the band apart costs 42.5 MeV/n,
+  1.9× the free-fall energy at the shock; ours 0.6×), and only free nucleons absorb. Figure X = absorbed power per nucleon ×
+  t_adv / GMm_u/r_g (Janka's t_adv/t_heat on this recipe), quoted against ours. **Result: at the default G4X 5.20 a 4D core
+  heats 0.15 of ours** (prompt-shock dissociation share 18.7% vs ours' 7.9%, Y_L 0.36, ⟨E_ν⟩ 21 MeV); **it matches ours at
+  G4X 5.67** (5.29–6.02 with each choice moved alone: fhot 2–4 the widest, then fE, Ṁ; without the free-nucleon cut 5.38),
+  ×3.5 at 6, ×7–11 from 6.25 (the layer opaque, τ > 1, where the thin-layer picture fails). Raising G4X also traps earlier
+  (Y_L 0.39–0.40, the dissociation share 14–15% at 6–6.5, still twice ours'). **Upstream at G4X 5.7–6.5** (weak.js; windows.json):
+  neutron life 29 / 6 / 0.6 min (default 4.2 h, ours 15.8 min), freeze-out neutron fraction 1% / 0.1% / 2 × 10⁻⁶ (default
+  6.5%), so the first minutes leave even less helium; the Sun-paced core at s 1.5152 still climbs past helium (16.3 MK at
+  6, 13.0 at 6.5, helium at 7), but **s 1.55 ends as helium from G4X ≈ 6 and s ≥ 1.6 from 5.5**: the weak dial up narrows
+  the strong window to s ≈ 1.50–1.53. So a 4D world with a weak force 3–20× the default (G4X 5.7–6.5) is as near a
+  neutrino-driven explosion as ours, at the strong strength the programme already uses, and the default is ~6× short.
+  Not modelled: hydrodynamics (convection, SASI), the core's diffusion luminosity, ν̄_e and heavy flavours, absorption on
+  nuclei, the lepton fraction's evolution after trapping, and the stellar ladder at a new G4X (lives, cores, rung 1–3 at
+  that weak force).
+  **Over the strong force and gravity (same day; PI: "we have been ignoring neutrinos, but the universe doesn't").**
+  `remnant4.mjs` takes `s=` (a strength with an MN matter scan and a b 1.4 drop: 1.4002, 1.5152, 1.8909; helium-4 from the
+  same strength; `amax=` the crust's cap, 3200 at 1.8909) and remnant4.json now holds ours + all three 4D worlds (1.5152
+  reproduces the old world byte for byte). The well is the same at all three (remnant ~1.5 m, W ≈ −135 MeV/n at the
+  limit); the band's binding is not: to nucleons 30.7 / 42.5 / 89.3 MeV/n, the burden at the shock 1.34 / 1.87 / 3.88,
+  free nucleons in the gain layer 0.70 / 0.32 / ~0. `neutrino4.mjs` takes `s=` and `G=` (R ∝ G^(−1/3), energies per
+  nucleon G-free), and `scan` writes `grid` (s × G 10⁻¹¹–10⁻²³). **The crossing G4X is c(s) − log₁₀(G/10⁻¹⁷)/6, c = 5.46 /
+  5.67 / 7.46**: weaker gravity buys weak strength (at G 10⁻²⁰ the default G₄ already heats as ours, ×1.15), a stronger
+  strong force costs it. **The map layer:** `node four/papers/p2/figures/windows.mjs nu=<out.svg>` draws figure 1 with
+  the crossing (G 10⁻¹⁷ thick, 10⁻¹⁴ / 10⁻²⁰ thin, computed at the three strengths and joined straight) → 
+  `papers/p3/figures/nulayer.svg`; without `nu=` windows.svg is byte-identical. **A paper of its own (PI):** `papers/p3/`
+  holds the outline (`OUTLINE.md`: cross sections in d dimensions, the first minutes, the stars' neutrino share, late
+  neutrino cooling, trapping, heating, the map, and an inventory of where the programme leaves neutrinos out); no
+  draft, build or index page yet. The inventory's largest gap: no thermal neutrino cooling anywhere (4D or ours), while
+  4D's ignition rule ("our O + O pace at 2 GK") carries ours' neutrino balance over, and pair emission grows with G₄².
+  **The 4D CNO loop (same day; PI: "If we have two windows that nearly overlap, my bet is there's a small choice we could
+  make to crack it together").** The network already holds a CNO-shaped loop, 6-12 (p,γ) 7-13 (β⁺) 6-13 (p,γ) 7-14 (p,γ)
+  8-15 (β⁺) 7-15, ours' ¹²C → … → ¹⁵N; it closes only if 7-15 + p → 6-12 + ⁴He is exothermic, and it isn't at any network
+  strength (−7.7 MeV at s 1.5152, −13.7 at 1.55, −22.9 at 1.6), so the would-be catalysts climb on as ash (the climb past
+  helium is the loop unrolled). Neutrinos can't open it (Q is a binding difference). (6-14 (p,α) 5-11 is open, +15 MeV, but
+  6-14 is off the path: it β⁻-decays to 7-14.) `fusion/tools/cno4.mjs` → `papers/p3/data/cno4.json`: Q extrapolated below
+  the network (linear / quadratic from the lowest strengths) opens the loop below s 1.470 / 1.466, and less ours' offset
+  (the same ladder puts ours' ¹⁵N(p,α) at 10.07 MeV against 4.97 measured: 5.1 too open) below 1.441 / 1.431. **The
+  other edge is the deuteron, not p + p:** p + p → d e⁺ν needs B_d > Δm + m_e (s ≥ 1.498, figure 1's shaded strip), but the
+  deuteron is stable and pep (p + e⁻ + p → d ν) makes it from B_d > Δm − m_e: s ≥ 1.452 at our Δm = m_n − m_p 1.293. So on
+  the raw ladder the windows already overlap (s 1.452–1.47, burning by pep); corrected by ours' offset they miss by ~0.01–0.02
+  in s, and a neutron–proton mass difference of 1.1 / 0.9 MeV (ours 1.29; 4D's is carried, not computed: its
+  electromagnetic share would differ under the lens vacuum) moves the pep edge to 1.441 / 1.430, inside the loop's
+  window. Not computed: pep's rate near threshold (slow, so hotter cores), whether a first star makes its own catalysts by
+  the climb, the network below s 1.5152, and the costs of a smaller Δm (a longer neutron life, more helium from the first
+  minutes, shifted β⁺ endpoints). **The free-cluster bound fails ours' check one helium-4 up:** `nuclei.mjs qbound <d> <s>
+  [K] k=3` gives ours ≤ −19.4 MeV (K 240) against +4.97 measured (the central-force model, no spin–orbit, underbinds ¹²C by
+  9–14 MeV and binds compact four-cluster shapes, ¹⁵N and ¹⁶O, too well: 4α −158 against −128 measured at K 80 with
+  screening), so its 4D ≤ −102 MeV decides nothing; it settled the ceryllium step only because ours' check passed there.
+  **4D's own neutron–proton mass difference (same day; PI: "who knew god put all these little cheats in here").**
+  `fusion/tools/nmass4.mjs [a=0.84]` (~30 s) → `papers/p3/data/nmass4.json` (reads cno4.json). The book keeps ours' α under
+  the pinned 1/r, so Δm's electric part (the proton heavier; ours 0.76–1.00 MeV: Gasser–Leutwyler 1982, BMW 2015's lattice
+  −1.00(16) QED / +2.52(30) QCD) moves only by geometry: ⟨1/r⟩·√⟨r²⟩ = √(d/2)Γ((d−1)/2)/Γ(d/2) for a Gaussian distance
+  (1.382 / 1.253), a uniform ball by Monte Carlo (1.293 / 1.192). Quark Coulomb (E_C(p) − E_C(n) = ⅓αħc⟨1/r₁₂⟩, ⟨r₁₂²⟩ =
+  3a²) gives ours 0.46 MeV, a classical cloud 0.84: they bracket the literature. 4D over ours: ×0.91 at the same charge
+  radius, ×0.79 at the same confinement width per axis (×0.92 / ×0.80 for the ball). **So 4D's Δm is 1.33–1.51 MeV, a
+  little above ours: the electric part pushes the wrong way and CNO is not a prediction.** On the raw ladder it needn't
+  be (pep reaches the loop for Δm ≤ ~1.6); less ours' offset pep needs Δm ≤ 1.09 (linear) / 0.92 (quadratic), i.e. the
+  carried quark-mass part ×0.74–0.88 of ours: **a choice of m_d − m_u 12–26% smaller.** Costs at G4X 5.197: neutron life
+  20 h / 2.3 d / 7.9 d at Δm 1.1 / 1.0 / 0.9 (4.2 h at ours'), frozen neutron fraction 9–13% (6.5%; freeze-out T held);
+  hydrogen needs Δm > m_e. Not modelled: the magnetic part, inelastic structure, what sets 4D's quark masses.
+  **Δm as a fourth axis (2026-12-13; PI: "Strong, weak, grav, and dm … Does anything weird happen in a far corner of that
+  map? And what is the full tail of implications").** `fusion/tools/dmmap4.mjs minutes clock=<t1> out=` (~3 min a clock),
+  `burn s=<s> [ec=0|1] [gxs=] [dms=] [tpf=] [ecf=] out=` (~10–60 s a point; s 1.5152's climbing points are the slow ones) and
+  `merge <files>` → **generated** `papers/p3/data/dmmap4.json`; figure `papers/p3/figures/dmmap.mjs` → `dmmap.svg` (three
+  panels: (s, Δm), (G4X, Δm) at s 1.5152, the stars over s × Δm). `atom/js/weak.js` (`neutronLife`, `npRate`,
+  `freezeOut`, `neutronFraction`) and `bbn.js` (`firstMinutes` `Qnp`, free neutrons left when Xn > ½) now take Δm;
+  defaults unchanged (checked identical against HEAD). Δm < 0 is computed by the n ↔ p mirror (exact in a lepton-neutral
+  bath), Δm = 0 at ±10⁻⁴. `burn` rebuilds every decay from the species' bindings by rates4's rules (held to the baked ones
+  within 3%, else it throws) and scales p + p by its phase space plus **pep**, which the network leaves out (pep/pp at
+  s 1.5152 5–27% over 10–25 MK; ≤ 1.7 × 10⁻³ from 1.55; ours' Sun-centre check 2.6 × 10⁻³ against the SSM's 2.4). The pace is
+  the coolest T halving the hydrogen in 4.6 Gyr (log scan, then bisection). **Validated:** with `ec=0` at ours' Δm, all 56
+  windows.json points reproduce their outcome, T within 2.5%. **Two gotchas found on the way:** (1) holding p + p by index
+  into `M.reactions` breaks once the loop replaces the array (it scaled a different reaction from the second point on, and
+  looked like chaos in the pace); hold it by identity. (2) at s 1.5152 nucleus 5-9's β⁺ endpoint is 0.097 MeV, closed by
+  Δm 1.39; the baked network has no electron capture but ⁷Be's, so the decay vanished and the core jumped to 85–280 MK.
+  `ec=1` (default) gives every β⁺ nucleus a plasma capture (⁷Be's in-core rate at its Q, scaled to ¹³N's |M|²).
+  **Helium-3 is radioactive in the book's own masses (a gap at ours' Δm too):** nuc4.mjs puts the triton-like 1-3 above
+  helium-3 by ours' 0.764 MeV × the 4D nucleus's smaller size, 0.912–1.065 MeV over s 1.5152–1.85, more than
+  m_n − m_H (0.782), so ³He + e⁻ → ³H is open (atomic Q +0.13 to +0.28 MeV; +0.05 to +0.18 with nmass4's 4D geometry factor
+  ×0.907), lives in a core 60–600 yr at the default G₄ (10⁴ yr on the geometric gap), and nothing in the network burns 1-3.
+  With `ec=1` 1-3 + p → ⁴He is added at the network's d + p rate: **every baked "helium-3" point becomes helium at ours' Δm**
+  (s 1.55–1.85, all G₄; cores 0–10% cooler), unchanged with the triton's burning ×10⁻⁴ or the capture ×10⁻⁶. So figure 1's
+  helium-3 stranding (27 of 56 points) rests on a capture the network lacks; helium-3 is stable only for Δm > 1.42–1.58
+  (1.34–1.48 geometric), which is where nmass4 puts 4D's own Δm. (Lives here are mean lives 1/λ; half-lives 40–410 yr.)
+  **Fixed in the network (PI, 2026-12-13: "Yes very good").** `rates4.mjs` `extras()`: a plasma electron capture on every
+  nucleus whose capture is open (atomic Q_EC = B_d − B − (m_n − m_p) + m_e > 0; ⁷Be's in-core rate at its Q × 10^(3.32−3.67),
+  `kind: "ec"`, `added: true`) and 1-3 + p → ⁴He at the strength's own d + p rate; species `half` is now ln 2 / Σλ (⁷Be's had
+  shown its β⁺ alone). **A full rebake can't be reproduced** (the strength scans' MN-capture-scan / MN-protonflow-scan files
+  and the 4D helium-3 Monte Carlo files MN-he-4-<s>-none-3 were never archived; atom4-data's tmp/atom4-nuclei has the
+  plusmore runs but not these), so `rates4.mjs amend` lays extras() on the committed data4.js (idempotent: added
+  reactions dropped first) and stages4.mjs keeps the committed helium stage (`STAGES_KEEP_HE`). A full bake runs the
+  same extras(). dmmap4.mjs drops `added` reactions and rebuilds its own (its ec=/tpf= knobs unchanged). windows4 on the
+  amended network: 14 past helium / 42 helium / 0 helium-3 (was 14/15/27), cores 0–10% cooler, ours' point past helium
+  (element 11, 18.4 MK). **The grid mass model can't be rebaked either**, so windows4 without ALT writes `altBefore` (the
+  last comparison, on the network before the extras: 56/56 agree) instead of burnAlt; build.mjs reads it for nDisagree
+  and the bound stage's checks. Paper 4: section 2's text (a "No helium-3 is left" paragraph, the methods' captures,
+  the grid's status), figure 1 (legend shows only outcomes that occur), provenance stage `he3capture`, notices on
+  section 3 and the status page; papers/p3/figures/nulayer.svg redrawn. **Not yet rerun on the new network:** eps4.json
+  (the energy law), the lifetimes-1 sequences and lifetimes.json (section 3: its helium-3 analogues), and every evolve4
+  track that held helium-3 (s ≥ 1.65; shell4.js reads data4.js live, so new runs get the capture). **Measured, not committed
+  (sandbox eps4 on the amended network):** ε̄ rises ×3–5 below 10 MK at every strength (helium-3 now ends as helium-4:
+  ~19 MeV a proton where it had stopped at ~5) and ×1.0–2.0 at 10–30 MK; t½ at fixed T, ρ falls to ×0.5–0.8 (each
+  helium-3 takes one more proton). So the analogues, their lives and the ladders move at every s, most at s ≥ 1.65: the
+  rerun is lifetimes-1 → lifetimes4/gravity, then the evolve4 ladders and the regeneration. Capture-rate sensitivity
+  (dmmap4 ecf 0.01): helium-3's part none; the climb's captures (5-9's EC is 160× its β⁺ at s 1.5152) move Sun-paced
+  T by up to ~7% (s 1.6 G4X 4: 13.3 MK at ecf 1, 14.2 at 0.01, 14.7 without), no outcome. All captures carry ⁷Be's
+  in-core rate with no density scaling (as the network's ⁷Be capture always has). **The map:**
+  the deuteron's edges (pep needs Δm < B_d + m_e, p + p < B_d − m_e, d → nne⁺ν below −B_d − m_e); protons decay below
+  −m_e; **below m_e (the far corner) hydrogen atoms capture their own electron** (life 2.6 × 10¹⁰ yr at Δm 0.5, 2.6 × 10⁷ at
+  0.4, 2.6 × 10⁵ at 0, G4X 5.197; ∝ G₄⁻²(m_e − Δm)⁻³) **and a core's free protons burn by capture with no Coulomb barrier**
+  (n_e S ~8 × 10⁴ × the atom's |ψ(0)|²: within 4.6 Gyr for any Δm more than ~1 keV under m_e), neutrons are stable, and the
+  first minutes' leftover hydrogen ends as free neutrons; Δm → 0 makes the first minutes all helium; Δm < 0 leaves free
+  neutrons (n = 1 − Y). First minutes at s 1.5152, clock 1, G4X 5.197: H 0.50 / 0.69 / 0.86 / 0.95 at Δm 0.6 / 0.9 /
+  1.29 / 1.6. **The stars (ec=1):** a larger Δm slows p + p (phase space), so Sun-paced cores run hotter and climb further;
+  at G4X 5.197 s 1.55 climbs past helium from Δm 1.0 (helium at 0.9, the CNO choice), s 1.6 from 2.0; s 1.5152 climbs
+  everywhere (12.9 MK at Δm 0.6 → 18.7, where the helium climb sets the pace) until 5-9 can't even capture (Q_EC = 2.41 − Δm):
+  at Δm 2.5 the core needs 44–310 MK (G4X 7 → 5.197), more than 400 at G4X ≤ 5. Lower Δm trades against the weak axis (cooler cores).
+  **The helium-3 audit (PI, 2026-12-13: "Should we format this in an auditable form before we go for it?").** The gap was
+  computed, not scaled, under a rule committed before any run (provenance stage `he3audit`): `fusion/tools/he3gap4.mjs run
+  <d> <s> <seed>` (~5 min; nuclear.js `fixedNode`, which gained an `observe` hook, default path bit-identical) gives the
+  protons' ⟨e²/r₁₂⟩ in helium-3 by the mass-3 Monte Carlo (mixed, trial by Metropolis, extrapolated 2·mixed − trial), two
+  seeds, ours and the eight strengths; `merge … net=<pre-audit data4.js>` → **generated** `papers/p3/data/he3gap4.json`
+  (the `nuc4` field is the network's gap at merge time, hence `net=`). Gap = 0.764 × E_C,4/E_C,3: 0.864–1.030 MeV (was
+  0.912–1.065), Q +0.08 to +0.25, ≥ 16σ: **captures at all eight**. The Monte Carlo's energies equal the network's
+  B(1-3) to the keV (same code, settings, seeds). `nuc4.mjs` exports `he3Gap(s)` and takes helium-3 from it; rates4.mjs
+  `finish()` sets 2-3's B from it, so `amend` carries it (done: only 2-3's B, how, half and its capture changed; stages
+  unchanged; windows4: no outcome moved, T within 0.7%; helium-3's core half-life 59–1659 yr). helium-4's Coulomb is
+  still the size estimate (declared). **The check, added after the runs: `he3gap4.mjs svm <d> <s> n=150`** (stochastic
+  variational, correlated Gaussians in two Jacobi vectors, analytic in d, Cholesky + Jacobi; ~2 s; deuteron 2.2020 MeV).
+  In 4D it agrees with the Monte Carlo (E ≤ 0.08 MeV, E_C ≤ 0.8%); **in ours the Monte Carlo is off**: E −6.605 against the
+  variational bound −6.895, E_C 0.787 against 0.738 (+6.6%; mixed and trial far apart). Ours is the ratio's denominator,
+  so the variational gaps are 0.914–1.103 (Q +0.13 to +0.32). (The network carried the rule's Monte Carlo gap until Astra's audit, below.) Nothing in figure 1 depends on which. The book's averaged force underbinds ours' triton (−6.9, real
+  8.48; Minnesota with its spin dependence ~8.4). Audit sheet item A8 (`text/audit.md`, tokens `he3Numbers()`); build.mjs
+  stops if data4.js's gap isn't he3gap4's or the rule's verdict isn't "captures". `dmmap4.mjs helium3` rewrites that block
+  of dmmap4.json from he3gap4.json (the figure's dashed line is now the variational check, not ×0.907); its burn rows were
+  run on the size-estimate gap (rate-insensitive). The rerun of sections 3–5 is held for the PI.
+  **Astra's audit of A8 (2026-12-14) and the dated amendment (provenance stage `he3amend`).** Reproduced, with corrections.
+  The Monte Carlo's d = 3 bias is mostly the pair guide (squared overlap with the ground state 0.828; ideal extrapolation
+  39.65 keV high; 9.19 keV unexplained). Capture stays open under the spin-dependent force (Q +0.150), every transfer
+  convention (smallest +112.5 keV; +12.5 only if the 100 keV beyond point Coulomb is dropped in 4D), and finite-size protons
+  (+75 to +95 keV); Nogga et al. 2003 (`nogga2003`) splits ours' 764 keV. **Kept:** the he3audit rule and its Monte Carlo
+  decision ("captures", he3gap4.json's `four` rows untouched). **Adopted for later calculations:** the variational gap,
+  he3gap4.json `adopted` {method: "variational", since 2026-12-14}; `nuc4.mjs` `he3Gap(s)` returns `check.ratio.gap` when
+  present (method named in each `how`), and rates4.mjs `finish()` sets 2-3's B **at full precision** (the keV rounding had put
+  s 1.65 at Q ≈ −1 eV in dmmap). `amend`: 2-3's B, how, half and its capture changed only (λ ∝ Q³: rates ×2.18–4.32,
+  core half-lives 27–391 yr), stages unchanged; windows4 no outcome moved, T ≤ 0.75%, figure 1 byte-identical.
+  **`he3gap4.mjs merge` no longer reads the live network by default:** without `net=` it carries `nuc4`/`Btriton` from
+  the existing he3gap4.json (it had silently rewritten the historical column), and `out=` writes elsewhere.
+  **Stopping reasons:** net4.js `run()` returns `stop` ("fuel" | "tmax" | "steps") and `left`; windows4's burn rows carry
+  `stop`, `hLeft`, `tEnd`; build.mjs stops on a burn without one or one stopped on the step cap. Two burns stop at 10²² s
+  (s 1.5152 at G4X 4 / 4.5, hydrogen 6.62% / 0.301% left, past helium either way). The audit's significance counted
+  sampling error only (stated). The dmmap4 burn grid was rerun on the amended network (Astra found 3 of 18 targeted rows
+  stale against the Monte Carlo network); against the old rows, on the adopted gap, 6 of 864 change: s 1.85 at Δm 1.6,
+  helium-3 → helium at every G₄ (Astra's three, s 1.6–1.65 at Δm 1.45, keep theirs). dmmap4's burn rows now carry `stop`
+  (and `hLeft`, `tEnd` when not "fuel"): 34 of 860 burns stop at 10²² s, none on the step cap, with up to 31% of the
+  hydrogen left (s 1.5152, G4X 4, Δm 2: 77% past helium), and none could change outcome if the rest went to the runner-up.
+  Its `helium3` block: `dmBelow` on the adopted gap, `dmBelowMC` on the rule's (the figure's dashed line). **Gotcha:**
+  a jobs file whose lines end in a blank, fed to `xargs -L 1`, joins each line to the next. The paper states Astra's claim: capture open at all eight strengths under the
+  prescribed force, 1/r law, 3D calibration and fixed masses; the rate and the critical Δm depend on the gap model.
+  Carried, not recomputed: the explosion crossing (neutrino4's absorption Q moves a few %), the capture thresholds in the
+  collapse (5–15 MeV, small shifts), the drop's valley (~0.1 charge at A 274).
+  **Astra's audit of A9 (2026-12-14): the burns' integrator was wrong, and is fixed.** net4.js and net.js `run()` took
+  backward-Euler steps of up to 25% change with no time-error control and reported the first step past the fuel target:
+  half-lives 1.4–4% long at s ≤ 1.65, 11–17% from 1.7 (mostly the overshoot), 634 of 2316 table half-lives off > 10%.
+  `fusion/js/stiff.js` `integrate` (default in both; `legacy: true` replays the old loop, kept only for the widgets
+  life.js/world.js): each step a BE step and two half steps, local error ≤ rtol·|Y| + atol (1e-5, 1e-7 since 2026-12-15; the
+  table was built at 1e-10, 3.4× slower, and the two agree within 2 × 10⁻⁵ at A9's cells), Richardson
+  state, the crossing step redone by secant + bisection to land the fuel on target to 1e-8, tmax landed exactly. Against
+  Astra's SciPy BDF at A9's nine cells: within 0.0012% (eps4check.json). **eps4.json rebuilt** at 60 T points a decade
+  (121 × 11; the old 15 a decade interpolated 1–4% wrong between cells at s ≤ 1.65), ~90 min a strength: run strengths in
+  parallel with `ONLY=<s,…> PART=<f>` and join with `MERGE=<f,…>` (sorted by s). At every G 10⁻¹⁷ analogue centre the
+  table is within 0.18% of a direct burn (gate 1%). **Ours' calibration moves:** the zero-age Sun's core t½ is 10.41 Gyr
+  on the fixed burn (11.13 legacy; lifetimes4 writes both). **The shells' burns too** (shell4.js `burnK`, evolve's): the
+  old loop under-burnt hydrogen by up to 1.6% a structure step (s 1.5152, X_H 0.4, ΔX 0.01); now `stiff.js` `span`
+  (Richardson on Y and E, rtol 1e-3, atol 1e-8): ≤ 0.02% in H and E, ≤ 0.04% in any species, 2–3× the old cost (a few ms
+  a shell). `BURN4=legacy` replays the old burn (committed tracks before 2026-12-15). Ours' shell.js keeps its old burn
+  (ours is not rerun). **mainseq.mjs, two fixes the new table needed:** its bilinear lookup extrapolated past the grid on
+  the last cell's slopes, and on the 4× finer T grid the cross term ran away (ε̄ 10⁻¹² W/kg at 5 GK): outside the grid it
+  now extrapolates from a bracket ≥ 1/15 decade wide (inside unchanged; eps4check's copy too); and `firstStar`'s
+  diffusion bracket stops at the table's top (`Ttop`), since at s 1.5152 the capture's hot corner flattens ε̄ in ρ and
+  extrapolating it to 5 GK left no crossing (the stale table's "no first star" at G 10⁻²⁰ / 4 × 10⁻¹⁷ / 3.17 × 10⁻¹⁷ /
+  10⁻²³ s 1.5152 and 10⁻²³ s 1.65). **Speed (2026-12-15):** the controlled burn took the fusion selftest to ~10 min (CI caps
+  a selftest at 120 s); atol 1e-7, preallocated Newton buffers, sunPace's trials stopped at 4.6 Gyr (only whether they halve
+  by then decides) and bisected to 10⁻⁷ in T (memoised per model, mix and options) bring it to ~1 min; ours' silicon stage
+  (~17 s) is now the slowest piece.
+  **The zero-age rerun collected (2026-12-16; provenance stages `a9integrator`, `he3rule1`, `he3rerun` observed).**
+  lifetimes-he3-2 (96 sequences, all exit 0) → lifetimes.json, gravity-runs.json, gravity.json; eps4check at the new
+  centres (table within 0.89%). **Ladder stalls:** two G 10⁻¹⁴ ladders (s 1.6, 1.65) stopped walking down; `nextPinned`
+  used to report the *last good* pass's residual with a failure (a stall logged at 8.4e-7 was really 7.5e-2), now the
+  failing one's; the zero-age ladder halves a failing step five times (was three), and a step that still stalls is
+  started afresh (`firstStar` → `toPinned`, as the 1 M_Ch star); `star()` accepts a stall already under its 1e-5 bar.
+  Ladders that never stalled are unchanged; both reruns bit-identical to the runner's on shared rows. **Rule (1)
+  amended by the PI (`he3rule1`):** the analogue's target is our zero-age Sun's half-life on the same integrator, 10.42
+  Gyr (11.13 was the old loop's error); at 11.13 the 88 analogues differ ≤ 1.9% in mass, 0.19 MK, no outcome. **Results:**
+  s ≥ 1.7 analogues 5–24% heavier, every helium-3 centre now helium; four centres went past helium → helium at the
+  strong-gravity edge of s 1.6–1.65 (G 10⁻¹⁴–10⁻¹⁵; past helium now ends at G 10⁻¹⁶ there), accepted by the PI. At
+  G 10⁻¹⁷ no outcome moved but the analogue core's share burnt past helium fell 97 → 81% (s 1.6) and 96 → 77% (s 1.65),
+  ~1.6 / ~0.8 MK above the 50% line; s ≤ 1.55 stays 99.9%. The ledger's old `stars` convention now checks
+  `oursFixedHalfLegacy` (ours.thLegacyGyr). **Aged ladders: `ladder/stars.txt` now 64 stars** (29 analogues at their new
+  masses + 3 new: G 10⁻¹¹ s 1.7, 1.75, G 10⁻¹⁴ s 1.7; the 32 G 10⁻¹⁷ grid masses unchanged), queued as **evolve4-32**
+  (`final-ladder.mjs … tag=he3 noours`, Ledoux; Schwarzschild after). atom4-data holds the runner's *stalled* G 10⁻¹⁴
+  s 1.6 / 1.65 net files (the sandbox reruns weren't pushed there), so evolve's zero-age guess now takes the nearest row
+  within 50% (was 30%): on the stalled file the s 1.6 analogue (0.4603, 37% below the 0.63 row) starts in ~6 min, the same
+  zero-age star as on the refilled file; with 30% it fell to firstStar and found nothing in 15 min. The paper build stops at `a4lateXc` until the
+  aged data are regenerated (ages4 etc. still hold the f02 tracks at the old analogue masses).
+  **evolve4-32 superseded; the steady-state cut (2026-12-16).** Two legs on tag he3: 14 ended, 23 never settled
+  ("settling failed … (stalled)": Tc flip-flopping 7.0↔7.2 MK with a swing growing as the settling step doubled), 8 stopped
+  on the energy books (burnt/structure 0.58–0.71 in every layer of a radiative star; 1.2 in a convective one), 3 found no
+  solution. One cause: helium-3 lives 27–391 yr in a core since its capture, and shell4's energy law put only species
+  living under **1 yr** in steady state, so it held helium-3 at whatever it had while each step's burn took it to
+  equilibrium (on a checkpoint: law with helium-3 steady = a 10⁵-yr burn to three figures). Not the span burn, not Ledoux
+  (both rejected by test). **Fix:** `shell4(s, mass, { fastYr })` (default 1, committed tracks unchanged; `setFast(yr)`;
+  a stirred zone's mixed abundances take it too, zoneModel's Zb) and `evolve.mjs … fast=1e4`. A wide cut can't start from
+  fresh gas (helium-3 at equilibrium at once: the shell laws burn 2–2.5× the first star's light, the zero-age solve fails),
+  so the zero-age star is solved at 1 yr and the settling widens the cut to its own step (a tenth of it still flip-flopped);
+  a resumed run takes fastYr at once. Sandbox: all four failure kinds run on, books within 0.1% (G 1e-11 s 1.6, G 1e-14
+  s 1.65 to 17 Gyr, G 1e-17 s 1.8 1.6 M_Ch to Xc 0.14, G 1e-20 s 1.75 2.53); G 1e-17 s 1.6 2 M_Ch, which ran on he3, within
+  0.14% at fixed Xc. **evolve4-33** reruns all 64 from zero age, `tag=he3f` (files `-eg-ld0.02-the3f`), queued by
+  `final-ladder.mjs … tag=he3f noours extra=fast=1e4`; the 14 ended he3 tracks are the comparison set. **Leg 1 (run 49944865620,
+  collected 2026-12-17 06:30Z):** clean: no stop, no settling failure, books worst 2.2% (never a model run over 3%); 32 of
+  64 ended, 27 cut. Every s ≥ 1.6 Sun analogue at G 10⁻¹¹ / 10⁻¹⁴ finished (s 1.6: 22.0 / 19.9 Gyr; s 1.65: 30.0 / 24.9),
+  and G 10⁻¹⁷ s 1.6 / 1.65 (22.5 / 24.4 Gyr). Against the he3 tracks that also reached Xc 10⁻³: −0.15 to +0.01% in life (five
+  stars), so the cut moves only what it was meant to. **Five stars fail at zero age, as on he3** (not the cut: the zero-age
+  solve runs at 1 yr either way): G 10⁻¹⁷ s 1.5152 2.0, s 1.55 1.6 / 2.0 / 2.5 / 4.0 M_Ch; firstShell's continuation (shell
+  laws ×0.03–0.6 of the first star's light, walked to 1) stalls. Held (`skip=`) for a fix. The full queue as first pushed
+  is `ladder/evolve4-33.json`. **evolve4-33b**: the 27 cut. **Leg b (run 49992491727, collected 2026-12-17 12:30Z):** 39 of 64 ended,
+  none stopped; books over 3% only in single models (G 10⁻¹¹ s 1.55 102% near Xc 0.004, G 10⁻¹⁷ s 1.7 2.5 M_Ch 21.5%). New:
+  G 10⁻¹⁷ s 1.65 1.25 / 2.0 / 2.5 / 4.0 (10.30 / 1.488 / 0.603 / 0.098 Gyr), s 1.6 2.5 (0.607), s 1.7 2.5 / 4.0 (0.295 /
+  0.085). **evolve4-33c**: the 20 still burning (the five zero-age failures still held). **Leg c (run 50052684452, collected
+  2026-12-17 18:30Z):** 50 of 64 settled. Three stops, each where the f02 / v3 tracks stopped: G 10⁻¹¹ s 1.5152 "no
+  solution past Xc 0.3772" (the core switch-off; v3 0.378), G 10⁻¹⁷ s 1.5152 2.5 M_Ch at Xc 0.0677 (v3 0.0678), G 10⁻¹⁴
+  s 1.55 on the books at Xc 0.067 (v3 0.097, f02 0.099): lower bounds. Ended: G 10⁻¹¹ s 1.55 20.33 Gyr, G 10⁻¹⁷ s 1.55 1.25
+  M_Ch 13.58, the whole G 10⁻¹⁷ s 1.6 ladder (1.25 → 4.0 M_Ch: 9.61 / 3.83 / 1.50 / 0.607 / 0.096 Gyr), G 10⁻²⁰ s 1.65 46.18.
+  A pre-burn fallback for the five zero-age failures (burn the fresh gas in place at the first star's conditions) was tried
+  and reverted (ff1c2c6e6): there the shell laws release 70–150× the first star's light, so 3 Myr took central hydrogen
+  0.75 → 0.46–0.68 before the clock. Next for them: walk the zero-age star up in mass from a lighter neighbour that starts.
+  **evolve4-33d**: the 9 still burning. **Leg d (run 50125975462, collected 2026-12-18 00:20Z):** 54 of 64 settled. Ended:
+  G 10⁻¹⁷ s 1.55 0.95 M_Ch 51.35 Gyr (f02 50.54), G 10⁻²⁰ s 1.55 73.71 Gyr (f02 stopped at Xc 0.044, 80.6 Gyr: it now
+  finishes). Stops: G 10⁻¹⁴ s 1.5152 at Xc 0.3732 (the switch-off; f02 0.3738), G 10⁻¹⁷ s 1.5152 1.6 M_Ch at Xc 0.0257 (f02 /
+  v3 stopped at 0.0689, so it got further). Books excursions in 3-model runs only (G 10⁻¹⁷ s 1.5152 0.78 31%, 1.0 21%).
+  **The zero-age mass walk (`walkfrom=<M_Ch>`, 54b8c7ec1):** the five held stars' continuation stalls because on the first
+  star's profile the shell laws burn ~80× its light; instead a lighter star of the same fresh gas that starts is solved and
+  the mass walked up on the shell laws, each solve from the last (pinned gravity carried at the same q). Sandbox: s 1.55
+  1.6 and 2.0 (from 1.25) start, settle and age with books 1.0000–1.0004, and against their f02 tracks at fixed Xc agree
+  ≤ 0.05% in L and Tc (≤ 1.3% in age): the same star. s 1.55 2.5 needs `fit=0.3` too (at 0.2 its settling stalls at the
+  first step), then matches f02 to 0.02%; the meeting point is numerical. Still held: s 1.55 4.0 (the walk stalls at 0.87
+  of the mass at fit 0.3, at 0.97 at 0.2) and s 1.5152 2.0 (walks to full mass from 1.6 at fit 0.3 / 0.1, then the settling
+  stalls at 1.56 yr; 0.5 on trial). `WALK_FIRST=1` (sandbox) tries the walk before the other fits. **evolve4-33e**: the 5
+  still burning + s 1.55 1.6 / 2 / 2.5 with walkfrom=1.25 (2.5 with fit=0.3), 2 groups. **Leg e (run 50190584968,
+  collected 2026-12-18 06:10Z):** 56 of 64 settled. **The three walked stars start and age on the runner,** books worst
+  0.0%: G 10⁻¹⁷ s 1.55 1.6 / 2.0 / 2.5 M_Ch at Xc 0.541 / 0.524 / 0.526 (1.53 / 0.596 / 0.223 Gyr). Ended: G 10⁻²⁰ s 1.5152
+  to the 200 Gyr limit (Xc 0.301), G 10⁻²⁰ s 1.6 54.05 Gyr. Still burning: G 10⁻¹⁷ s 1.5152 0.78 / 1.0 / 1.25 M_Ch (Xc 0.301
+  / 0.237 / 0.025; 1.25 is past v3's stop at 0.2432). Still held: s 1.55 4.0 (sandbox at fit 0.5 / 0.1 never left the
+  zero-age continuation) and s 1.5152 2.0 (walked to full mass at fit 0.5 too, then the settling stalls at 1.56 yr).
+  **evolve4-33f**: the 6 still burning (walkfrom and fit kept on the walked stars: a resume doesn't walk, but its fit must
+  match the checkpoint's). **Leg f (run 50237581425, collected 2026-12-18 12:10Z):** 57 of 64 settled. G 10⁻¹⁷ s 1.5152
+  1.25 M_Ch stops "no solution past Xc 0.0252" at 13.14 Gyr (f02 / v3 stopped at 0.2432, f02s finished): a lower bound.
+  Burning: the walked s 1.55 1.6 / 2.0 / 2.5 at Xc 0.32 / 0.29 / 0.22 (3.00 / 1.19 / 0.510 Gyr, books ≤ 0.5%); s 1.5152
+  0.78 / 1.0 at Xc 0.231 / 0.112 (159.6 / 40.9 Gyr; 3-model book excursions to 31%). Sandbox trials die with an idle
+  container (the 4.0 walks at fit 0.5 / 0.1 left empty logs), so **evolve4-33g** carries them on the runner: the 5 still
+  burning, plus s 1.55 4.0 `walkfrom=1.25 fit=0.5` (tag he3f) and `fit=0.1` (tag he3fb, its own file name: a trial).
+  **Leg g (run 50291919151, collected 2026-12-18 18:05Z):** 59 of 64 settled. s 1.55 2.5 M_Ch finished, 0.610 Gyr (f02
+  0.607); s 1.5152 1.0 M_Ch stops "no solution past Xc 0.0219", 42.44 Gyr (v3 0.0241 at 42.83, f02 0.0245): a lower bound.
+  Burning: s 1.55 1.6 / 2.0 at Xc 0.0097 / 0.018 (books worst 5.1%, 2-model runs), s 1.5152 0.78 at Xc 0.167, 169.2 Gyr.
+  **Both 4.0 trials stall at the same wall:** walked from 1.25 they reach 0.86–0.87 of the mass (fit 0.5), 0.87–0.97 (fit
+  0.1), then "didn't solve with shell laws (stalled)", as at 0.2 and 0.3: a wall that no fit or step moves. **Cause,
+  confirmed:** the energy law's steady-state cut is per shell (a species whose destruction rate passes 1/fastYr is put in
+  balance there), and in fresh gas the held species sit at zero, blocking the climb behind them. So ε(T) on fresh gas
+  (s 1.55, ρ 9 × 10¹⁴, the 4.0 star's zero-age centre) has steps: ×2.8 at 27.15 MK (ceryllium-8, 4-8, enters balance and
+  4-9, 5-9 flow) and ×2.2 at 32.63 MK (5-10). The 1.6–2.5 M_Ch stars' continuation had to cross the first (the walk does);
+  the 4.0 walk stalls just under the second (Tc 31.1–32.4 MK). Moving the cut moves the steps (3 yr: 24.4 / 29.7 MK; 0.3
+  yr: one ×1.36 step at 30.6 MK). The cut is a numerical device; a smooth zero-age energy law (e.g. the fast set lagged a
+  solve, or blended by rate) would remove the steps. `zfast=<yr>` (new) sets the zero-age solve's cut; trials at 0.3 and
+  3 yr. **evolve4-33h** (18 groups): the 3 Ledoux stars still burning, the two
+  zfast trials (tags he3f / he3fb), and **the Schwarzschild column from zero age** (`ladder/evolve4-34.json`, 62 commands,
+  tag he3fs, groups ev34-*: evolve4-33's commands without `ledoux=0.02`, the walked stars walked, s 1.55 4.0 and s 1.5152
+  2.0 held). Requeue each column from its own full queue. **The two held stars (PI, 2026-12-18: "use earlier as long as
+  they don't stick out like a sore thumb on a graph"):** s 1.55 4.0 and s 1.5152 2.0 M_Ch enter the regeneration from
+  their earlier-network tracks (Ledoux `-tf02`, Schwarzschild `-tf02s`), labelled as such; at s ≤ 1.55 the corrected
+  network moved the walked stars ≤ 0.05% in L and Tc, and s 1.55 2.5's life by 0.5%. Check the figures before freezing:
+  if either stands off its ladder's trend, say so and build the smooth zero-age energy law instead.
+  **Leg h (run 50356129346, collected 2026-12-19 00:00Z).** Ledoux: s 1.55 1.6 M_Ch finished, 4.336 Gyr; s 1.55 2.0 stops
+  "no solution past Xc 0.0144" at 1.585 Gyr (f02 stopped at 1.585 too, Xc 0.0323): a lower bound; s 1.5152 0.78 at Xc
+  0.037, 180.1 Gyr. Schwarzschild (evolve4-34, tag he3fs) leg 1: clean, 20 of 62 ended (all at exhaustion or the 200 Gyr
+  limit), 42 cut, no errors; its walked stars start. **The 4.0 star, unstuck:** at `zfast=0.3` its zero-age star solves
+  at once (149 s), but the settling then jumped the cut from 0.3 yr to max(1 yr, 10² yr) and failed on the steps ("settling
+  failed at 1.56 yr", the same message as s 1.5152 2.0's). With `zfast=` set, the settling now starts at that cut and step
+  (0.3 yr) and widens both together (default unchanged: 10² yr, cut max(1, step)); the burnt-in intermediates then smooth
+  the steps. Sandbox: s 1.55 4.0 M_Ch `fit=0.3 zfast=0.3` settles and ages, and against its f02 track at fixed Xc 0.74–0.70
+  matches to 0.04% in L and Tc (the clock 0.4 Myr later from the slower settling, of an 87-Myr life). So it runs on the
+  corrected network, superseding its earlier-network stand-in. s 1.5152 2.0 is tried on the runner as `walkfrom=1.6
+  fit=0.3` with the gradual settling at `zfast=1` (and 0.3, tag he3fb). **evolve4-33i** (12 groups): the last Ledoux star,
+  the two formerly held stars in both columns, and the Schwarzschild column's leg b (evolve4-34b, the 42 cut).
+  **Leg i (run 50420229748, collected 2026-12-19 06:30Z): every ladder star now starts on the corrected network.** s 1.55
+  4.0 (`fit=0.3 zfast=0.3`) and s 1.5152 2.0 (`walkfrom=1.6 fit=0.3 zfast=1`) start and age in both columns, books ≤ 0.8%;
+  against their f02 tracks at fixed Xc ≤ 0.04% in L and Tc (clocks 0.4 Myr later: the slower settling). 2.0 at `zfast=0.3`
+  (tag he3fb, a trial) runs within 1.2% in age of `zfast=1`; the latter is kept. The earlier-network stand-ins are not
+  needed. Ledoux: s 1.5152 0.78 stops "no solution past Xc 0.0355" at 180.2 Gyr (a lower bound); all 64 have now ended
+  but those two. Schwarzschild leg b: 6 more ended (26 of 64). Each star's options now sit in the full queues
+  (`ladder/evolve4-33.json`, `evolve4-34.json`), so `requeue.mjs` carries them. **evolve4-33j**: the Ledoux column's last
+  two + the Schwarzschild column's leg c (38).
+  **Dry regeneration (2026-12-19, scratch `regen/HE`, nothing committed): he3rerun's rule (4) is triggered, the
+  regeneration is held for the PI.** ages4 / ash4 / metals4 run cleanly on the he3f Ledoux tracks (+ ours' tv3). Analogues
+  (32 now) halve in 9.7–152.6 Gyr (f02 9.6–146.9). Moves past the rule's 10% at s ≤ 1.6: analogues G 10⁻¹⁷ s 1.6 −23%
+  (13.6 against 17.7 Gyr, mass −0.5%), G 10⁻²⁰ s 1.55 −12%; G 10⁻¹⁷ ladder at fixed mass s 1.6 1.25 / 1.6 M_Ch −25 / −13%
+  (s 1.65 1.25 −40%). Against (3)'s direction: s 1.7 shortens at fixed mass (half −18 to −29% at 1.6–2.5 M_Ch), where (3)
+  expected lives to lengthen; s 1.8 lengthens as expected (+20 to +140%). s ≤ 1.55 within 3%. Two changes are mixed in
+  every comparison: the capture (and the past-helium share it lowers: G 10⁻¹⁷ s 1.6 / 1.65 analogue centres 97 → 81% /
+  96 → 77%) and the A9 shell burn (the legacy burn under-burnt hydrogen up to 1.6% a step); `BURN4=legacy` on one star
+  would separate them. **Leg j (run 50454439186, collected 2026-12-19 12:25Z):** the two formerly held Ledoux stars run
+  clean (s 1.5152 2.0 Xc 0.308 at 1.00 Gyr, s 1.55 4.0 Xc 0.186 at 0.074, books ≤ 1.8%). Schwarzschild leg c: 35 of 64
+  ended; two stops, both lower bounds: G 10⁻¹¹ s 1.5152 at the core switch-off (Xc 0.376, as on every criterion), and
+  G 10⁻¹¹ s 1.6 on the energy books at Xc 0.027 (25.1 Gyr). **`burn=legacy`** (new): evolve.mjs sets BURN4 for the run
+  (shell4.js reads it at each burn, not at import, so the runner, whose command filter takes no environment, can use it;
+  checked: the same burn gives the old loop's energy with it, the span burn without). **evolve4-33k**: the Ledoux column's
+  last two, the decomposition of rule (4)'s moves (G 10⁻¹⁷ s 1.7 2.0, s 1.6 1.25, s 1.65 1.25 M_Ch on the old burn, tag
+  he3fL: against he3f at fixed Xc that is the integrator's part, against f02 the capture's), and Schwarzschild leg d. **PI, 2026-12-19: "I agree with your recommendation, you may proceed"**: hold the regeneration until the
+  decomposition is in, then regenerate with every moved number recorded against its predecessor (rule (2)).
+  **Leg k (run 50486920221, collected 2026-12-19 18:20Z).** Ledoux: s 1.55 4.0 M_Ch finished, 0.087 Gyr (f02 0.0875); only
+  s 1.5152 2.0 still burns (Xc 0.077, 1.37 Gyr). Schwarzschild leg d: 46 of 64 ended, no new stop. **The decomposition**
+  (time at fixed Xc; the capture = f02 → he3fL, the integrator = he3fL → he3f): s 1.7 2.0 M_Ch capture −40 → −15% (Xc 0.6 →
+  0.01), integrator −0.2%; s 1.6 1.25 capture −24 to −25% (Xc 0.6–0.3), integrator −0.05%; s 1.65 1.25 capture −20 to −27%,
+  and he3fL → he3f −13 to −18%, but not from the burn: the Ledoux-mixed core differs (0.044 of the mass on he3f against
+  0.072 on he3fL, the Schwarzschild core 0.08–0.09 on both), the ΔX 0.02 gate admitting or blocking the same layers on a
+  tiny early difference; a smaller mixed core empties its centre faster. So **the integrator's own part is ≤ 0.3%; the
+  moves are the capture's**, plus that one star's mixing knife-edge (the Schwarzschild column brackets it). **Why the
+  capture shortens s 1.7 (against (3)'s direction):** at 2.0 M_Ch the stirred core goes away (qcc 0.100 → 0.000 at Xc 0.7;
+  Tc 15.3 → 13.3 MK; pp share 0.99 → 1.00): helium-3 completing to helium-4 makes the light 2 MK cooler on the plain chain,
+  too gently concentrated to drive convection, so the centre burns unstirred and empties sooner (whole life 0.777 → 0.660
+  Gyr). (3) counted the energy a proton and missed the core. **evolve4-33l**: the last Ledoux star, the two unfinished
+  he3fL runs, Schwarzschild leg e (18).
+  **The regeneration on the he3f Ledoux tracks (2026-12-19, after the decomposition).** Staged in scratch (`regen/HE`: the he3f
+  4D files + ours' tv3; s 1.5152 2.0 M_Ch still burning, from its checkpoint): ages4, ash4, metals4, figures, build.mjs,
+  genpages, starcut aged (`stage-starcut`-style folder). Ledger stage `he3rerun` carries the moves (ages4Half 9.6–147 →
+  9.7–153 Gyr, ash4Heavy 7–27% → 7–39%: the G 10⁻¹⁷ s 1.5152 analogue now runs past its switch-off to Xc 0.035,
+  metalsBand1 1.8–5.8 → 1.8–6.0), the runs, and the rule (4) report with the decomposition; the audit and band stages'
+  entries became `then`. **Section 3's text was stale against the 2026-12-16 zero-age rerun** (the build had stopped at
+  a4lateXc before it, so the fill never reached it): it still had helium-3 stranding, Brink's grid, and the 31-point
+  table. Rewritten from tokens: 12 analogues past helium (every s ≤ 1.55; s 1.6–1.65 from G 10⁻¹⁷ down), 20 helium, none
+  helium-3 (build.mjs gates each band contiguous and no helium-3); the grid model's comparison is the last one, on the
+  network before the capture, kept in **`data/massmodels.json`** (12 pairs, ≤ 7.8%, no outcome differs; extracted from
+  lifetimes.json at bcc4b99d1~1), since the grid can't be rebaked; the eps4 grid read from eps4.json (121 × 11, 60 a
+  decade); reproduce steps updated. Figure 2 drops the grid note and shows only outcomes that occur. **Section 4:** the
+  ages are he3f; the edge comparison (bracket4, its table, `bProd*`) stays on f02 / f02s, said so, until he3fs is in;
+  figure 3 draws a Schwarzschild diamond only where bracket4's Ledoux half equals ages4's to 0.1% (the same track), so
+  none at present; a paragraph says what the capture moved and why (the stirred core). Status page and the paper's notice
+  updated. The two formerly held stars sit on their ladders' trends (s 1.55: log slope 4.1–4.4 across 1.6–4.0 M_Ch;
+  s 1.5152: 4.5–4.6). Still to do when evolve4-33l lands: refresh with s 1.5152 2.0's end; when he3fs completes,
+  bracket4 from he3f / he3fs, then freeze and Astra.
+  **Leg l (evolve4-33l, run 50522612552, collected 2026-12-20 00:20Z): the Ledoux column is complete.** G 10⁻¹⁷ s 1.5152
+  2.0 M_Ch stops "no solution past Xc 0.0595" at 1.391 Gyr (f02 0.0677): a lower bound; 64 of 64 ended. ages4 / ash4
+  refreshed from `regen/HE` with its finished file (the analogue range unmoved; "five" s 1.5152 ladder stops, was four),
+  metals4 unchanged, starcut aged rebuilt. **The decomposition, whole lives** (he3fL against he3f, to Xc 10⁻³): s 1.7 2.0
+  −0.2%; s 1.65 1.25 +2.7% (younger by 9–18% at every Xc to 0.01, then a slower last stretch: the mixing knife-edge);
+  s 1.6 1.25 −0.1% to Xc 0.04, not run further. Schwarzschild (he3fs) leg e: 58 of 64 ended; new stops G 10⁻¹⁴ s 1.5152 at
+  the switch-off (Xc 0.371) and G 10⁻¹⁷ s 1.5152 1.6 M_Ch at Xc 0.397 (books 1224% in its last models). Of the 6 still
+  burning, 4 have Ledoux twins that stop (G 10⁻¹⁴ s 1.55, G 10⁻¹⁷ s 1.5152 0.78 / 1.0 / 1.25), so they can't be compared
+  and are left as lower bounds (`skip=`); **evolve4-33m** runs the other two (G 10⁻¹¹ s 1.55, G 10⁻¹⁷ s 1.55 0.95), then
+  bracket4 from he3f / he3fs. (requeue.mjs's `skip=` matches s and m only, not G.)
+  **Leg m (run 50558584650, collected 2026-12-20 06:10Z):** G 10⁻¹⁷ s 1.55 0.95 M_Ch finished, 53.19 Gyr (Ledoux 51.35, +3.6%);
+  G 10⁻¹¹ s 1.55 cut at Xc 0.021, 20.45 Gyr (Ledoux finished at 20.33). **evolve4-33n** runs it alone; then bracket4.
+  **Leg n (run 50589336537):** it crawls: Xc 0.021 → 0.0063 in 563 models (20.70 Gyr), ~12% per 60 models, light moving out
+  to the stirred core's edge (q 0.164); about 0.15 Gyr more by that rate. **evolve4-33o** carries it on.
+  **Leg o (collected 2026-12-20 18:10Z): the Schwarzschild column is done.** G 10⁻¹¹ s 1.55 stops "no solution past Xc
+  0.0027" at 20.79 Gyr (Ledoux finished at 20.32): a lower bound. **bracket4 on the present network** (`bracket4.mjs
+  ledoux=regen/HE schwarzschild=regen/SH production=regen/PR scan=keep`; SH = the 64 he3fs files from atom4-data + ours'
+  tv2k; no stuck= needed: the four skipped stars enter as cut lower bounds): 49 compared, 30 within 2%, 19 moved (8 by
+  2–9%, 11 by 13–52%), Ledoux always the shorter; largest the G 10⁻¹⁷ s 1.6 analogue −52%. Against f02 / f02s (18 of 45):
+  G 10⁻¹⁷ s 1.55 1.25 and s 1.6 1.6–4.0 in, s 1.55 1.6, s 1.65 1.6 / 2.0 and s 1.8 2.5 out; s 1.65 2.0 now within 1%
+  (gate and text changed). Two stars stop on Schwarzschild after their Ledoux twins finished (G 10⁻¹¹ s 1.55 and 1.6;
+  `bLateS`), named in S4, not counted. Ledger: he3rerun gains bracketMoved now 19/49, the audit stage's becomes `then`
+  (read back as `bMovedF02` in audit F02's history). Figure 3b draws 10 diamonds; `agesDiamonds`' match allows ages4's
+  0.01-Gyr rounding of ladder halves. §4's caveat, the NOTICE's "being redrawn" and S4's "from the network before" are
+  gone. Against production the s ≥ 1.8 stars now run 19–55% longer (helium-3 burnt on, and F02). Next: freeze, Astra A10.
+  **The restructure, storyboarded first (PI, 2026-12-20: "Full restructure … a planning pass with a storyboarding exercise
+  for the article. I want economy, and to keep the important things … infinity supplemental, but main article should be
+  coherent").** `papers/p2/STORYBOARD.md` (agents' copy) and `storyboard.html` (the PI's view; built by hand from a scratch
+  script): 12 panels, one claim and one piece of evidence each, ~5,700 words, figures 1 (plane), 2 (new: the burning path),
+  3 (2a + today's 3), 4 (new: hottest states against ignition, and which stars reach the cold limit), table 1 (our Sun);
+  supplement S2 zero-age, S3 our Sun, S4 aged in full, S5 the ending model, S6 the abundance chain frozen under the withdrawn
+  ignition. Nothing in `text/` moves until the PI signs off on the four decisions at its foot. **Audit A10** (the hottest a
+  standing 4D core gets; `build.mjs hottestNumbers()` from `hottest4.json`, gated: no ash from element 8 up reaches its
+  ignition) is on the audit sheet and on the four-d board for Astra (card c-0529ffcffbde3).
+  **The restructure, built (PI, 2026-12-20: "Go with your recommendations on all four, start the restructure").** Title
+  *… how its stars burn, and what they hold* (build.mjs TITLE2). Main article (`PAPER`): intro, **nuclei** (§2, panels 2–5),
+  **sun** (§3, table 1), **stars** (§4, panels 7–10), **ending** (§5, panel 11), discussion; about 4,600 words, figures 1
+  windows, 2 **path.svg** (`figures/path.mjs`: the burning path, numbers from data4.js / qbound4.json / lifetimes.json), 3a
+  **lifetimes-a.svg** (`figures/lifetimes.mjs a`), 3b ages.svg, 4 **ending.svg** (`figures/ending.mjs`: hottest4.json against
+  element 8's ignition; the census from **`data/cores4.json`**, `fusion/tools/cores4.mjs <dir> criterion=ledoux`, each
+  G 10⁻¹⁷ ladder star's processed core by yields4's rule, no choices). The old section pages are the supplement, whole:
+  S2 windows.md, S3 lifetimes.md, S4 ageing.md, S6 abundances.md (frozen notice; "what they give back" and the fates
+  figure moved in from S4), plus new **S5 endmodel.md** (rungs 1, 1b, 2, 3 as tokens from collapse4 / climb4 / remnant4;
+  only climb4 runs past the cold limit counted). Cross-references in them, status, methods and audit were renumbered
+  (old §3 → S3, §5 → S6, subsections → S2.x / S3.x / S4.x). New tokens in `endingNumbers()` (census cNow / cG125 / cG15,
+  ceryllium-8's binding, the aged analogues over our aged Sun, S5's), `a4lateText`, `noSunText`, `failText` (the three
+  defects). Main-text rule: on the present network or not in the main text, one clock, no dated notices; the one exception
+  left is §4's edge comparison (f02 / f02s), flagged until he3fs lands.
+  **The widgets brought to the restructure (PI, 2026-12-20: "fix it all").** `/abundance/` and `/compare/` carry a
+  "Conditional (2026-12-20)" notice (no standing core lights the ash, cores past ~1.52 collapse, S5; the pages are S6's chain,
+  frozen); the hub's and catalogue's lines say conditional; the book's landing (genpages.py: "Heavy 4D cores don't explode as
+  our white dwarfs do", give back reopened, rock) and chapter 15's heavy section (gennuclei.py, a "revised" note) likewise.
+  **Paper 4 frozen for audit A10 (PI, 2026-12-20: "Let's close out").** After a last nitpick pass (the abstract and
+  discussion no longer scope "near our strength" onto the life range; build.mjs's tokens write $G$ and $s$ as maths;
+  S2–S4's prose likewise) the NOTICE says "Draft, frozen for audit"; status item 5 and STORYBOARD step 5 say frozen.
+  The text is held until Astra reports on A10 (card c-0529ffcffbde3); then change A10's status line in `text/audit.md`.
+  **A10 audited (Astra, 2026-12-20): table and cold limit pass, the 2.33 GK ceiling failed** (it was the largest sampled
+  peak; peaks rise to the limit). Revised: the cold limit is now the relativistic polytrope **1.52008**
+  (`papers/p2/data/hottest4-limit.json`, hand-written from Astra's peaks.json with its URL; build and ending.mjs read
+  `cold4` from it, not the A 20 grid's finite-density proxy 1.52405); the table gains a "from below" row (A 12–24: 1.99,
+  2.17, 2.31, 2.41 GK) and the guard checks each ash Z 6–14 at that endpoint; element 8's margin is 20.6% (was 24%);
+  §5/S5/fig 4 say "no cold equilibrium" past the limit (a hot A 16 core at 1.015 of it crosses ignition standing);
+  S5 rung 1 counts only collapse4's 21 of 63 points past the limit. Census unchanged. **Still owed:** rerun
+  `hottest4.mjs` with direct enthalpy (its 0.05 dex pressure trapezoid inflates masses ~0.33%; the table's second
+  column divides by 1.524 for that reason) and a cold-endpoint solve, then retire the borrowed endpoint row. The
+  `Mcold` metadata's mp/mu bug is fixed (now 1.5201). Building needs pandoc; `pip install pypandoc_binary` gives 3.9,
+  whose output churns every page; commit only the pages whose `.md` changed.
+  **Astra's review of the whole paper (2026-12-21, uploaded by the PI as Stars-Audit.zip): the ignition repair holds;
+  tweaks acted on.** (1) ash4's shares are at each analogue's last kept profile (only 3 of the 8 at s ≤ 1.55 reach Xc
+  10⁻³: 10.6–27.5%); tokens `ashAn`/`ashAfin`/`ashAdone`, said in the abstract, §4, §6, S4, status. (2) **`cores4.mjs`
+  reads the processed edge from the run's checkpoint, all 401 shells** (q = (j/400)^1.5, shell4's species order, X = A·Y;
+  the last profile's stirred edge kept; it throws without a checkpoint beside each run); it keeps `mcore41`/`mnext41`
+  (the 41-node profile's) and `mnext`. The census at g 1 / 1.25 / 1.5 goes 4 / 7 / 12 → 4 / 10 / 12 (s 1.5152 2.0, s 1.55
+  2.0, s 1.8 4.0 move), exactly Astra's; Y_e = 1/2 stated; the six short runs below the line (all s 1.5152) named
+  unresolved. Run: `cores4.mjs <regen/HE> criterion=ledoux`. (3) §6's "no core that can stand" → "on the calculated
+  sequences below the cold limit"; abstract 2.1744 GK; A10's margins "increase" vs "short". (4) The edge comparison says
+  "time to central hydrogen 10⁻³". (5) A board agent's push (d57066b) deploys nothing, so the live page served the pre-A10
+  ceiling until the next real push from a session.
+  **Astra's release review (2026-12-21, Stars-release-review.zip): "ship after the Figure 1 correction".** The strong
+  window's upper edge (`nuclear.js` `window(4, MN)`.diproton, 1.8909) is the spin-singlet pair **without its charge**, so
+  the dineutron's; with +E2/r the diproton binds only from s 1.955060 (R 80 fm; reproduced with `levels`), and at s 1.90
+  the dineutron is bound by 0.048 MeV, the diproton not. Kept as a conservative cutoff, renamed everywhere it is
+  narrated: figure 1, §2, S2, abstract, §6, `strong/` (page and readout), the book (gennuclei.py, genmethods.py), the
+  compare table. The `diproton` key in data and code stays (renaming it would touch every reader). Astra's patch was
+  applied as proposed (consistency: §4's past-helium statement dated to the zero-age burns, the census in §6, Methods 8
+  split into the current test and the frozen return model, figure 4a's grid samples placed by their fraction of the
+  grid's limit, figure 4b drawing the zero core). Regenerating the book also refreshed the stars chapter's
+  Schwarzschild figure (86% → 107%, the −52% of d82a0e364 seen from the other side).
+  **The strong dial's chain is now the present network's:** `atom/tools/ppfusion.mjs dialchain` rewrites only the chain in
+  `strong/data.js` (a Sun-paced zone at each baked strength, the default G₄, burnt to the end of its hydrogen, summed by
+  element; `dial` uses the same `netChain`). One bar a strength (the old two draws were nuclei.mjs's chain, before the
+  network; kept in ppfusion.json `sunPace`). On it: s 1.5152 18.4 MK → gluorine 98%; s 1.55 11.9 MK → element 8 73%,
+  darbon 22%, helium 5%; from s 1.6 helium ≥ 98%.
   **Paper 2 written up (PI, 2026-12-01: "let's write it up! Make sure the figures hold their weight. Make sure the widgets
   and explainer pages are up to date, don't worry about length").** `build.mjs` assembles `draft/paper.md|html` from
   the filled drafts: new `text/abstract.md`, `intro.md` (section 1), `discussion.md` (section 6) around sections 2–5,
@@ -677,6 +1401,20 @@ for games, and this is a modelling programme with publications to come. The game
   /star/ (`endTxt`: lower-bound lives said as such, from aged.js `stopped`), /strong/ (its chain labelled the zero-age
   convention), /fusion/ (4D notes), /abundance/ (the galaxy, not the closed box), and ATOM⁴'s generators (gennuclei,
   genpages, genstars, gengas: the band, not "element 103–137, this world's iron"; G chosen in effect; ash numbers).
+  **Reading on a phone, and live figures (PI, 2026-12-02: kata's wire paper as the model).** `build.mjs` `page()` runs
+  every page through `papers/p2/glossary.mjs` `linkTerms` (a term's first appearance a page links its Wikipedia article;
+  outside links, code, maths, headings, the references; numbered placeholders so a later term can't match inside an
+  earlier link; check a new title answers 200 before adding it), lifts a table's caption out as `p.tcap` and wraps the
+  table in a scrolling `.table-wrap` (a phone scrolls the table; the caption wraps). **No `aligned` in display maths:**
+  Chromium's MathML ignores `columnalign`, so an aligned block spreads its columns across the page; split long equations
+  into separate `$$` lines. Section 4's list of stars the edge moves is a table (`bTable`, from bracket4.json, "shorter
+  by" next to the mass so it shows on a phone). **Live figures** (`LIVE` in build.mjs: figure name → `live/<page>`): the
+  static SVG stays (print, PDF); a "▶ live" button or a tap on the picture swaps in an iframe of `papers/p2/live/<page>`,
+  "picture" swaps back, one live at a time; the page posts `{liveHeight}` (its `.w`'s height, not the document's, which
+  never shrinks below the frame) and the frame fits it. `live/elements.html` (figure 6: age chips, play, tap the chart to
+  step through time, the bars animate; reads compare/data.js) and `live/galaxy.html` (figure 5: every declared choice a
+  button, v1/v2 where computed, the band and the middle track; reads **generated** `live/galaxy-data.js`, 383 kB, from
+  `fusion/tools/galaxylive4.mjs`: rerun it after `galaxy4.mjs`).
   **The liquid drop, checked (PI, 2026-11-22: "liquid drop first, let's get somewhere defensible there"):**
   `fusion/tools/dropcheck.mjs <mass_1.mas20>` → `papers/p2/data/dropcheck.json` (AME2020 from
   www-nds.iaea.org/amdc/ame2020/mass_1.mas20.txt; measured values only). It builds drops with nuclei.mjs bake's own
@@ -1590,7 +2328,46 @@ for games, and this is a modelling programme with publications to come. The game
   selftest 42 checks it still stages. `.github/workflows/mirror-four-tangled.yml` stages, tests and force-pushes on
   every push touching those files, and skips the push with a notice until the repo exists on tangled. It also carries paper 1's `papers/p1/reproduce.mjs` (with `atom/tools/bake.mjs` and
   `js/periodic.js`) and the paper's data (`DATA`), and the workflow runs the reproduction's sample. A new solver
-  module goes in `MODULES`; a new method-only selftest block in `BLOCKS`; neither may import baked data.
+  module goes in `MODULES`; a new method-only selftest block in `BLOCKS`; neither may import baked data. (It was red
+  2026-12-13 → 12-21: selftest 56 began importing `relax.js`, which `MODULES` lacked; four-atom went stale meanwhile.)
+- **paper 4's mirror, `tangled.org/morphyxmino.bsky.social/first-stars`** (PI, 2026-12-21: "Mirror the useful code to
+  this tangled repo and give it a license, ref it in the paper"; repo DID `did:plc:t2eo5ifkqmeef4pbtomdog5p`, knot1.tangled.sh,
+  created empty by the PI): MIT, same key and push recipe as four-atom (`.github/workflows/mirror-first-stars-tangled.yml`;
+  the empty repo advertised no object format; SHA-256 was refused and SHA-1 pushed, so it is SHA-1 like four-atom; first mirrored at 2d7a46c37). `mirror/build-stars.mjs`
+  decides what ships: the import closure of `SEEDS` (every `fusion/tools/*.mjs` but the map paper's cno4 / dmmap4 / nmass4,
+  the fusion selftest, `atom/tools/{evolve,mainseq,nuclei,ppfusion,stars}.mjs`, `papers/p2/build.mjs`, glossary,
+  figures), following static and dynamic imports and `new URL(…, import.meta.url)`, plus `READS` (files read with
+  readFileSync: eps4/qbound4, p2's data, text, drafts and figures, he3gap4.json, compare/data.js, p1's paper.css);
+  `mirror/README-stars.md` ships as its README. ~220 files, 15 MB. **The staged copy must pass `node papers/p2/build.mjs
+  --check` (every number in the paper recomputed from the shipped code and data) and the fusion selftest**, alone in a
+  temp dir: `node four/mirror/build-stars.mjs --check` (~1 min). A new file the build or a tool reads with readFileSync
+  goes in `READS`, or the staged check fails. The aged tracks stay on atom4-data. The paper cites it in the intro, the
+  methods page's "The code" and the audit sheet; the hub's paper-4 line links it.
+- **paper 4's release (PI, 2026-12-21: "Let's publish it … via atproto record not by pushing to that branch")**: the
+  draft says version 1 (build.mjs NOTICE, venue) and every page carries a link card (og/twitter meta; `CARD_DESC` reads
+  the lives from the filled abstract; image `draft/og.png` from `papers/p2/card.cjs`, Playwright: title, byline, finding,
+  figure 1). `papers/p2/freeze.mjs <N>` copies every draft page, the figures, og.png and references.json to
+  `papers/p2/v<N>/` (refuses a dirty tree or an existing version; rewrites figure links and the card to v<N>). v1 is the
+  frozen copy to cite. It is published as rxiv records (`com.minomobi.rxiv.paper` / `.version`) on minomobi.com, the
+  journal's historical account, by this branch's own one-off workflow (seven-triangles' pattern, not a push to rxiv's
+  branch): `papers/p2/rxiv/` (adapter, pack pinned to an rxiv commit, papers.json, expected.json CIDs),
+  `.github/rxiv/four-p2-publish-request.json` (`apply`), `.github/workflows/rxiv-four-p2-publish.yml`. Records are public
+  and permanent; the publisher never overwrites a version, so a v2 is a new version record. Records only: the PI posts
+  the link on Bluesky. **Published 2026-12-21** (run 50737491385, apply flipped at the commit after cc839030c):
+  paper stars-4d bafyreifkb5w3…, version stars-4d-v1 bafyreig64bwt…, both checked on the PDS; rxiv.mino.mobi/minomobi.com/stars-4d
+  serves the card (og:image = the thumbnail blob, byte-identical to v1/og.png). The request file is back at apply false.
+- **The plan of record (PI, 2026-12-17: "I'm on board … neutrinos in scope … then we finish up paper 4"):**
+  `papers/PLAN.md` (the record) and `papers/plan.html` (the readable page, linked from /papers/; change both together).
+  Four deliverables kept apart: (1) paper 4 (`papers/p2/`) on the **default world only** (G 10⁻¹⁷, G4X 5.20, our Δm),
+  ending at "the ash is made; whether it is returned turns on the collapse" — **the current effort**; (2) the map
+  paper (`papers/p3/`, the neutrino outline widened: the range of worlds over s, G4X, G, Δm with neutrinos as the
+  explosion layer); (3) a chosen world, picked against criteria fixed before the comparison in `papers/p3/provenance.json`
+  stage `chosenworld` (C1 hydrogen lasts, C2 Sun-paced cores burn past helium, C3 a collapse heats ≥ ours, C4 CNO
+  recorded only; fewest dials moved; the PI picks; its expected results registered before its ladders run), then run in
+  full with **explosion yields** the one new build; (4) per-world abundance files with each element tagged
+  computed / carried / assumed, for the molecular work. Candidates on committed data: A G 10⁻²⁰ at the default G4X
+  (X ×1.15 ours), B G4X ≈ 5.7 at G 10⁻¹⁷ (narrows the strong window to s ≈ 1.50–1.53); the lean recorded is A.
+  The rerun of paper 4 was never meant to carry a higher weak force: no G4X was ever adopted as a default.
 - **papers**: paper 1, a periodic table for four dimensions, started 2026-11-04. `papers/p1/OUTLINE.md` holds the
   sections (each claim mapped to its baked file and selftest block), the figure plan, the companion objects (paper
   page, data release, `reproduce/p1.mjs` in the mirror, widgets, `refs.json`) and the checklist before prose. The kit

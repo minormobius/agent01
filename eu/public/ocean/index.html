@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ocean currents — Europa Atlas</title>
+    <!-- Share card -->
+    <link rel="canonical" href="https://eu.mino.mobi/ocean/" />
+    <meta name="description" content="Follow simulated currents through a hidden ocean. Change the tides and grain size to see where sediment moves and how the ice responds." />
+    <meta property="og:site_name" content="Europa Atlas" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eu.mino.mobi/ocean/" />
+    <meta property="og:title" content="Ocean currents beneath Europa’s ice" />
+    <meta property="og:description" content="Follow simulated currents through a hidden ocean. Change the tides and grain size to see where sediment moves and how the ice responds." />
+    <meta property="og:image" content="https://eu.mino.mobi/share/ocean.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Turquoise and gold current bands traced by particles in a simulation of Europa’s ocean." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ocean currents beneath Europa’s ice" />
+    <meta name="twitter:description" content="Follow simulated currents through a hidden ocean. Change the tides and grain size to see where sediment moves and how the ice responds." />
+    <meta name="twitter:image" content="https://eu.mino.mobi/share/ocean.jpg" />
+    <meta name="twitter:image:alt" content="Turquoise and gold current bands traced by particles in a simulation of Europa’s ocean." />
+    <!-- /Share card -->
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/base.css" />
+    <link rel="stylesheet" href="ocean.css" />
+  </head>
+  <body>
+    <svg style="position: absolute; height: 0; width: 0" aria-hidden="true">
+      <defs>
+        <symbol id="file" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></symbol>
+        <symbol id="link" viewBox="0 0 24 24">
+          <path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 4a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2" />
+        </symbol>
+        <symbol id="play" viewBox="0 0 24 24"><path d="M7 4L20 12 7 20Z" fill="currentColor" /></symbol>
+        <symbol id="stop" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4" /></symbol>
+        <symbol id="tune" viewBox="0 0 24 24">
+          <path d="M3 7h3m6 0h9M3 17h10m6 0h2" />
+          <circle cx="9" cy="7" r="3" />
+          <circle cx="16" cy="17" r="3" />
+        </symbol>
+        <symbol id="target" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="7" />
+          <path d="M12 2v5m0 10v5M2 12h5m10 0h5" />
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <a class="brand" href="/"><img src="/mark.svg" alt="" />Europa Atlas</a>
+      <nav aria-label="Main">
+        <a href="/">Overview</a><a href="/map/">Map</a><a href="/surface/">Surface</a
+        ><a href="/interior/">Interior</a><a href="/evolution/">Evolution</a
+        ><a href="/ocean/" aria-current="page">Ocean</a><a href="/paper/">Paper</a>
+      </nav>
+      <a href="#methods">Methods ↓</a>
+    </header>
+    <main>
+      <div class="intro row">
+        <div>
+          <h1>Ocean currents</h1>
+          <p>Simulate water flowing beneath the ice and test where it could carry sediment.</p>
+        </div>
+        <div class="actions">
+          <button id="share">
+            <svg><use href="#link" /></svg><span>Share</span>
+          </button>
+          <button id="save" disabled>
+            <svg><use href="#file" /></svg>Grid CSV
+          </button>
+          <button id="adjust" aria-controls="params" aria-expanded="false">
+            <svg><use href="#tune" /></svg>Settings
+          </button>
+        </div>
+      </div>
+      <noscript>This experiment needs JavaScript. <a href="methods.md">Read the methods</a>.</noscript>
+      <section id="params" hidden aria-label="Experiment settings">
+        <div class="row">
+          <h2>Experiment settings</h2>
+          <button id="reset">Reset all</button>
+        </div>
+        <div class="controls">
+          <label>Geography seed<input id="seed" type="number" min="0" max="999999" step="1" /></label>
+          <label
+            >Heat contrast <output id="contrastOut"></output
+            ><input id="contrast" type="range" min="0" max="1" step=".05"
+          /></label>
+          <label
+            >Mixing time <output id="memoryOut"></output
+            ><input id="memory" type="range" min="5" max="200" step="5"
+          /></label>
+          <label
+            >Grain diameter <output id="grainOut"></output
+            ><input id="grain" type="range" min="10" max="500" step="5"
+          /></label>
+          <label
+            >Peak bed speed <output id="burstOut"></output
+            ><input id="burst" type="range" min="1" max="8" step=".5"
+          /></label>
+          <label
+            >Sediment mobility <output id="mobilityOut"></output
+            ><input id="mobility" type="range" min="0" max="4" step=".1"
+          /></label>
+        </div>
+        <p>
+          Longer mixing times allow larger temperature differences. Peak speed is an assumed multiplier for
+          brief events at the bed. Changes apply to the full history.
+        </p>
+      </section>
+      <div class="topbar row">
+        <div id="layers" class="switch" role="group" aria-label="Map layer">
+          <button data-key="current">Currents</button><button data-key="bed">Sediment</button
+          ><button data-key="lid">Ice base</button><button data-key="heat">Heat flux</button>
+        </div>
+        <div class="row worlds">
+          <label class="world"
+            ><span>History</span
+            ><select id="scenario" aria-label="Thermal history">
+              <option value="reference">Reference</option>
+              <option value="active">Hot start</option>
+              <option value="late">Late tides</option>
+              <option value="quiet">Weak tides</option>
+              <option value="custom" hidden>Custom</option>
+            </select></label
+          >
+          <button id="new">
+            <svg viewBox="0 0 24 24"><path d="M20 8A9 9 0 1 0 21 14M20 3v6h-6" /></svg><span>Seed 1610</span>
+          </button>
+        </div>
+      </div>
+      <section class="study" aria-label="Ocean experiment">
+        <div class="atlas">
+          <div id="map">
+            <canvas id="back" width="1080" height="540" aria-hidden="true"></canvas>
+            <canvas
+              id="trails"
+              width="1440"
+              height="720"
+              tabindex="0"
+              role="img"
+              aria-label="Modelled ocean, north up and 0° longitude in the center. Select a point or use the arrow keys to move the probe."
+            ></canvas>
+            <div class="graticule"></div>
+            <div class="marker" hidden><i></i></div>
+            <div id="dry" hidden></div>
+            <div id="load" role="status">Preparing the ocean…</div>
+            <div class="overlay">
+              <button id="depth" title="Switch between the two layers" aria-label="Switch current layer">
+                <svg viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 4Zm0 5 9 4 9-4m-18 5 9 4 9-4" /></svg
+                ><span>Near bed</span></button
+              ><button id="animate">
+                <svg><use href="#stop" /></svg><span>Tracers</span>
+              </button>
+            </div>
+          </div>
+          <div class="legend">
+            <span id="low">0</span>
+            <div id="scale"></div>
+            <span id="high"></span><strong id="legend">Speed · cm/s</strong>
+          </div>
+          <p id="explain">
+            Synthetic ocean · Tracer motion is accelerated. Select a point to see its history.
+          </p>
+          <div class="transport">
+            <div class="bar">
+              <button id="run" aria-label="Play geological history" disabled>
+                <svg><use href="#play" /></svg>
+              </button>
+              <div class="track">
+                <input
+                  id="time"
+                  type="range"
+                  min="0"
+                  max="4500"
+                  step="25"
+                  value="4500"
+                  aria-label="Millions of years since assembly"
+                />
+                <div class="row">
+                  <button id="first">Assembly</button><span>Time since assembly</span
+                  ><button id="last">Today</button>
+                </div>
+              </div>
+              <div class="stamp"><span id="date">4.500</span> Gyr</div>
+            </div>
+          </div>
+        </div>
+        <aside>
+          <div class="row">
+            <div class="mono">
+              <svg><use href="#target" /></svg>Local probe
+            </div>
+            <span id="pos"></span>
+          </div>
+          <div class="jump">
+            <button id="fast">Fastest</button><button id="scour">Most scour</button
+            ><button id="pile">Most buildup</button>
+          </div>
+          <div class="velocity">
+            <div>
+              <span id="level">Near-bed current</span>
+              <div><b id="velocity">—</b> cm/s</div>
+            </div>
+            <div class="direction">
+              <svg viewBox="0 0 56 56" aria-hidden="true">
+                <circle cx="28" cy="28" r="24" />
+                <path d="M28 4v4m0 40v4M4 28h4m40 0h4" />
+                <path id="needle" d="M28 12 35 37 28 32 21 37Z" /></svg
+              ><span id="bearing">—</span>
+            </div>
+          </div>
+          <dl>
+            <div>
+              <dt>Ocean depth</dt>
+              <dd id="gap">—</dd>
+            </div>
+            <div>
+              <dt>Peak bed stress <span id="boost"></span></dt>
+              <dd id="tau">—</dd>
+            </div>
+            <div>
+              <dt>Motion threshold <span id="size"></span></dt>
+              <dd id="critical">—</dd>
+            </div>
+            <div>
+              <dt>Net sediment change</dt>
+              <dd id="shift">—</dd>
+            </div>
+            <div>
+              <dt>Ice base shift</dt>
+              <dd id="ice">—</dd>
+            </div>
+          </dl>
+          <div id="notice"></div>
+          <div class="row graphlabel">
+            <h3>Seafloor history</h3>
+            <button id="series" disabled>
+              <svg><use href="#file" /></svg>CSV
+            </button>
+          </div>
+          <canvas
+            id="chart"
+            width="400"
+            height="128"
+            role="img"
+            aria-label="Net accumulation or loss of sediment in meters through the full run"
+          ></canvas>
+          <div class="chartlabel"><span>0 Gyr</span><span>Net change · m</span><span>4.5 Gyr</span></div>
+        </aside>
+      </section>
+      <section class="row summary" aria-label="Ocean-wide results">
+        <div><span>Heat from rock</span><strong id="rock">—</strong></div>
+        <div><span>Outer tidal heating</span><strong id="tidal">—</strong></div>
+        <div><span>RMS current speed</span><strong id="rms">—</strong></div>
+        <div><span>Bed above threshold</span><strong id="fraction">—</strong></div>
+      </section>
+      <section id="scenarioNote">
+        <div>
+          <div id="throughput"></div>
+          <h2 id="testTitle">What if the flow stays steady?</h2>
+          <p id="testNote">
+            The default run tests brief bursts at four times the mean flow speed. Compare it with steady
+            transport at the same point.
+          </p>
+        </div>
+        <button id="compare">Try steady flow</button>
+      </section>
+      <section id="methods">
+        <div class="mono">Model notes</div>
+        <h2>From heat to currents to erosion</h2>
+        <p>
+          The <a id="origin" href="/evolution/">thermal history</a> provides the changing heat supply. Its two
+          synthetic maps define a basin. The local heating pattern, ocean mixing, mobile sediment and episodic
+          bed speeds are experimental assumptions. No current, sediment thickness or erosion rate here was
+          measured on Europa.
+        </p>
+        <details open>
+          <summary>What makes the water move?</summary>
+          <p>
+            We distribute rock and tidal heating across the basin and estimate cooling through the local ice.
+            Heat differences create small temperature contrasts. Rotation turns the resulting pressure
+            gradients into currents. Each of two equal layers carries water in the opposite direction to the
+            other. The calculation balances flow into and out of every cell. See
+            <a href="https://doi.org/10.1029/2021JE007025">Bire et al.</a> on rotating convection,
+            <a href="https://doi.org/10.1029/2023AV000994">Lemasquerier et al.</a> on ocean heat transport and
+            <a href="https://doi.org/10.1029/2022JE007648">Hay et al.</a> on ice–ocean drag.
+          </p>
+        </details>
+        <details open>
+          <summary>Could faster currents today leave less evidence on the floor?</summary>
+          <p>
+            Try changing only the time when tidal heating begins. In the
+            <a href="?view=bed&amp;onset=0.5">early run</a>, heating starts 0.5 billion years after assembly.
+            In the <a href="?view=bed&amp;onset=3.5">delayed run</a>, it starts 3 billion years later. The
+            delayed ocean has faster currents today and 2.81% of the bed above threshold, up from 1.73%. But
+            it has had much less time to move grains. Mean cumulative export falls by 45%, from 0.410 to 0.226
+            m. This comparison depends on the assumed 4× events.
+          </p>
+        </details>
+        <details>
+          <summary>What moves along the seafloor?</summary>
+          <p>
+            We assume a 10 m blanket of loose, noncohesive grains over fixed rock. Once peak bed stress
+            exceeds an assumed <a href="https://doi.org/10.1029/2007JF000831">Shields threshold</a>, water
+            moves sediment to neighboring cells. The amount leaving one cell enters another. No bedrock is
+            cut. The actual cover, grain cohesion and frequency of bursts on Europa are unknown. A flat
+            history can be a real result of this experiment.
+          </p>
+        </details>
+        <details>
+          <summary>What would it take to move a grain?</summary>
+          <p>
+            For a loose 50 μm grain, our assumptions give a critical speed of 5.10 cm/s. The fastest steady
+            flow in the present-day reference basin reaches 1.58 cm/s. Brief peaks at four times local speed
+            would let 1.73% of the bed cross the threshold. Doubling the grain diameter or shortening the
+            mixing time to 10,000 years stops transport throughout that run.
+          </p>
+          <p>
+            <a href="?case=reference&amp;view=bed&amp;burst=4">See the reference experiment</a> or
+            <a href="?case=reference&amp;view=bed&amp;grain=100">try 100 μm grains</a>. The history records
+            how much sediment remains at each site. A grain can be carried from cell to cell several times, so
+            total export can exceed the initial cover.
+          </p>
+        </details>
+        <details>
+          <summary>How does the underside of the ice change?</summary>
+          <p>
+            Faster currents are assumed to increase heat exchange. The model redistributes a share of the
+            available heat, giving relative melting in some regions and freezing in others. A one-million-year
+            relaxation limits the added relief. Positive shift means the ice base rises and the ice thins. See
+            <a href="https://doi.org/10.1016/j.icarus.2024.116441">Gastine et al.</a> for simulations of a
+            melting boundary. The changes shown here are diagnostics and do not alter the original candidate
+            maps or heat budget.
+          </p>
+        </details>
+        <details>
+          <summary>What can we infer from the animation?</summary>
+          <p>
+            Tracers show the direction and speed of a representative flow at one epoch. The timeline instead
+            samples 4.5 billion years in 25-million-year increments. It pauses transport below 1 km of mean
+            liquid depth. We omit salinity, vertical turbulence, individual tidal cycles, magnetic forcing and
+            changing ocean chemistry. The color ranges adapt to each epoch.
+          </p>
+          <p>
+            Probe positions are the centers of 2° cells. Longitudes run from 180° west to 180° east, with
+            north at the top. The probe reports local water thickness before the extra sediment and ice
+            shifts.
+          </p>
+        </details>
+        <p class="resources">
+          <a href="methods.md">Methods &amp; results (Markdown)</a
+          ><a href="experiment.zip" download>Code &amp; test data ↓</a
+          ><a href="/ice/">How currents affect ice motion →</a
+          ><a href="/paper/">Working paper &amp; Monte Carlo results ↗</a>
+        </p>
+      </section>
+    </main>
+    <footer><a href="/">← Europa Atlas</a><a href="/evolution/">Europa through time →</a></footer>
+    <script type="module" src="main.mjs"></script>
+  </body>
+</html>

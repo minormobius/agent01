@@ -1,30 +1,45 @@
-# Paper 2: where it stands
+# Paper 4: where it stands
 
-<!-- The status page for paper 2 (fusion, stars, abundances and gravity in four dimensions): what is established, what
+<!-- The status page for paper 4 (fusion, stars, abundances and gravity in four dimensions): what is established, what
      it means, what comes next. Every number is a token read by build.mjs from the committed data, so the page moves
      when a run lands; write numbers as tokens, never by hand. Rewrite the prose when a result changes its meaning. -->
 
-**In one screen.** Paper 2 asks what kind of stars a four-dimensional universe would have, and what they would make.
+**In one screen.** Paper 4 asks what kind of stars a four-dimensional universe would have, and what they would make.
 The forces that decide it are not given, so the paper narrows them in windows: how strong the nucleon force is (its
 strength $s$, with 1.5152 the value nearest ours), how strong the weak force is, and how strong gravity is ($G$, in
 multiples of ours). The latest stretch of work aged the stars themselves, shell by shell, instead of judging their
 lives from a frozen zero-age core, and then put them in a galaxy. Six things came out of it.
 
-1. **Sun-like stars live far longer than assumed.** Of the 29 Sun analogues, 28 burn half their central
-   hydrogen in 9.1–148 Gyr, 2.0–32 times the 4.6 Gyr the earlier convention gave every one of
+> **After audit.** The corrected electron pressure removes the ignition assumed in the old return model.
+> [Section 5](paper.html#sec-5) now tests the cold limit and [S5](endmodel.html) gives a first collapse model.
+> Findings 4–6 below and the second generation's mix in finding 3 use the earlier, conditional ending in [S6](abundances.html).
+> The gas's composition (F02) is corrected and every four-dimensional star rerun on Ledoux's edge
+> (2026-12-06): the helium-3 stars live 10–29% longer, the rest move by a few per cent at most; Schwarzschild's column,
+> rerun the same way, keeps the edge comparison within one gas. The audit's six findings and what has been done about each: [the audit sheet](audit.html#audit-2026-12-03).
+>
+> **Helium-3 decays in the book's own masses (2026-12-13).** The triton-like 1-3 is more bound than helium-3 by more than
+> the neutron outweighs a hydrogen atom, so in a star's plasma helium-3 swallows an electron (a half-life of 27–391 years; the gap
+> computed directly since, [audit item A8](audit.html#a8), and checked by the independent audit of 2026-12-14) and the result burns to helium-4. The network now carries that capture. Section 2's map is redrawn on it:
+> the 27 Sun-paced cores that stranded as helium-3 now end as helium. Supplement S3's zero-age stars (2026-12-16) and
+> section 4's aged stars on Ledoux's edge (2026-12-19) are rerun on it: the analogues at $s$ = 1.6–1.7 shorten, those at
+> $s$ ≤ 1.55 barely move. The comparison with Schwarzschild's criterion is complete for 49 stars that reached central
+> hydrogen exhaustion both ways. Supplement S6 retains the earlier network.
+
+1. **Sun-like stars live far longer than assumed.** Of the 32 Sun analogues, 31 burn half their central
+   hydrogen in 9.7–153 Gyr, 2.1–33 times the 4.6 Gyr the earlier convention gave every one of
    them. Time is not what limits this universe.
-2. **Near our strength, the stars make heavy elements while still burning hydrogen.** At $s$ ≤ 1.55, 7–28% of a star
-   is past helium by the end of its run, mostly element 8, oitrogen, pxygen and gluorine. Our own main-sequence stars make only helium.
+2. **Near our strength, the stars make heavy elements while still burning hydrogen.** At $s$ ≤ 1.55, 7–39% of a star
+   is past helium at its last saved profile (10.6–27.5% in the 3 of 8 that reach the end of their hydrogen), mostly element 8, oitrogen, pxygen, gluorine and oeon. Our own main-sequence stars make only helium.
 3. **What metals do depends on which metals.** One to two per cent of the first stars' own ash (elements 6–12) moves a
-   four-dimensional star's opacity by only −0.8% to +5.3%: absorption by a light ion falls much faster
+   four-dimensional star's opacity by only −1.0% to +11.0%: absorption by a light ion falls much faster
    with its charge than in our world. The rock row (elements 13–23) is different:
-   ×1.02–6.4 at the centre and ×2.00–14 at 0.9 of the mass, where heavy ions keep their inner electrons.
+   ×1.03–6.5 at the centre and ×1.99–13 at 0.9 of the mass, where heavy ions keep their inner electrons.
    The first second-generation star bears that out: the Sun analogue at $G$ = 10⁻¹⁷, $s$ = 1.5152, built with 2% of
    the rock row, comes out 31% fainter, 23% larger and 18% cooler at the surface than the same star built
    primordial, and over its first 3 Gyr its centre burns 16% slower. With 2% of the stars' own ash instead,
    nothing moves by more than 11%. But what the exploding stars actually return is the heavy equilibrium band,
    elements around 116–122 (finding 4), and it does far more. Its ions keep many bound electrons even at the centre:
-   1% of it raises the opacity 1.8–5.8 times along the analogues, 2% 2.6–9.7 times. The same analogue built with
+   1% of it raises the opacity 1.8–6.0 times along the analogues, 2% 2.6–9.9 times. The same analogue built with
    2% of the band comes out 3.5–3.9 times fainter and burns its hydrogen at 0.32–0.36 of the primordial pace; with 10%,
    about what a galaxy's gas holds near our strength by 10 Gyr (finding 6: 0.084–0.095), 11.2–16.1 times fainter at 0.08–0.13 of the pace.
    **Near our strength the second generation is faint, cool and very long-lived.**
@@ -43,13 +58,13 @@ lives from a frozen zero-age core, and then put them in a galaxy. Six things cam
    on the drop's single most bound nucleus.)
 5. **Where a stirred core's edge is drawn matters for some stars, and the two choices bracket their lives.** Every star
    is aged twice, its stirred core's edge set by Ledoux's criterion and by Schwarzschild's: slow (semiconvective) mixing at
-   its two limits, none and instant, with no overshoot in either. 27 of 45 agree to within 2%. Where a core
-   regrows into the gradient it left behind, Ledoux's lives are up to 50% shorter. The ages quoted are Ledoux's,
+   its two limits, none and instant, with no overshoot in either. 30 of 49 agree to within 2%. Where a core
+   regrows into the gradient it left behind, Ledoux's lives are up to 52% shorter. The ages quoted are Ledoux's,
    with Schwarzschild's beside them. Near our strength ($s$ = 1.5152) the runs stop where the stirred core switches off as
    its oitrogen runs out, so those ages are lower bounds.
 6. **A galaxy of these stars fills its gas with the heavy band within a few gigayears.** Put the first stars in a
    one-zone galaxy, with how fast it forms stars, how much gas falls in and is blown out, and the spread of star masses
-   all declared and varied ([section 5](abundances.html)). Near our strength the gas is 0.0012–0.0016 elements past helium at
+   all declared and varied ([supplement S6](abundances.html)). Near our strength the gas is 0.0012–0.0016 elements past helium at
    1 Gyr and 0.084–0.095 at 10 Gyr at the middle choice (0.014–0.51 over every choice), 99% of it the
    equilibrium band; its helium falls as its metals rise. It passes 1% metals at 0.7–2.5 Gyr over every choice, and
    past that the stars it makes are born with the band and burn 1.7–3.6 times more slowly at 2% of it, 1.7–8.2 at
@@ -60,7 +75,7 @@ lives from a frozen zero-age core, and then put them in a galaxy. Six things cam
 What is still declared rather than computed is the stars' lives after hydrogen: how their cores grow, and which end
 as dead remnants and which explode. That decides what goes back into the gas for the next generation, and it is the
 largest open question. Also open, by choice: which four-dimensional star answers to our Sun. The "Sun analogues" here are a declared
-first-generation stand-in (section 3.2.3); our Sun is a later-generation star, and the true counterpart is chosen
+first-generation stand-in (supplement S3.2.3); our Sun is a later-generation star, and the true counterpart is chosen
 downstream of planetary-system formation and the molecular work.
 
 ![**The four-dimensional Sun analogues, aged.** For each strength of the nucleon force (horizontal) and each strength
@@ -85,7 +100,7 @@ equilibrium (decayed to elements 116–122), the rock row (elements 13–23), an
 ## What is established
 
 Each line says how it stands: **computed** (the book's own calculation, checked where a check exists), **carried**
-(taken from our world), **declared** (a stated choice) or **provisional** (computed, waiting on a run).
+(taken from our world), **declared** (a stated choice) or **a first look** (computed once, not carried through).
 
 - **Our Sun first, as the check** (computed; [section 4](ageing.html)). The ageing machinery burns 0.96–1.04
   times Model S's energy on its own conditions, puts our Sun's centre at 15.73 MK against the standard model's
@@ -93,35 +108,35 @@ Each line says how it stands: **computed** (the book's own calculation, checked 
   (MIST) and 0.99–1.03 of their surface temperature at half their hydrogen. The book's own opacity, built from
   its own atoms, does almost as well.
 - **The windows** (computed, rates partly carried; [section 2](windows.html)). Of the grid of strong and weak forces,
-  14 points burn hydrogen past helium, in the hottest cores (7.8–18.8 MK).
-- **Stars that live** (computed at zero age, the analogue's definition calibrated on ours; [section 3](lifetimes.html)).
-  Every gravity from 10⁻¹⁴ to 10⁻²⁰ has long-lived stars; 13 analogues climb past helium, to elements
+  14 points burn hydrogen past helium, in the hottest cores (7.2–18.8 MK).
+- **Stars that live** (computed at zero age, the analogue's definition calibrated on ours; [supplement S3](lifetimes.html)).
+  Every gravity from 10⁻¹⁴ to 10⁻²⁰ has long-lived stars; 12 analogues climb past helium, to elements
   6–12.
 - **The charge law in the stellar plasma** (computed). The pinned $1/r$ screens nuclear reactions (proton + proton
   ×1.02–1.38) and cuts long-wave light out of the opacity (up to ×1.55 at the strongest gravity), and
   changes the pressure by −3.5 to −0.2 %. Both bites are in the aged stars; they barely move the lives.
-- **Stars that age** (computed; [section 4](ageing.html)). 28 of 29 analogues halve their central hydrogen
-  in 9.1–148 Gyr. The slowest are at $s$ = 1.5152: 37, 105, 148 Gyr from $G$ = 10⁻¹⁴ to 10⁻²⁰.
+- **Stars that age** (computed; [section 4](ageing.html)). 31 of 32 analogues halve their central hydrogen
+  in 9.7–153 Gyr. The slowest are at $s$ = 1.5152: 37, 108, 153 Gyr from $G$ = 10⁻¹⁴ to 10⁻²⁰.
 - **Where the stirred core switches off** (computed; section 4). At $G$ = 10^−11^, 10^−14^ and 10^−17^, $s$ = 1.5152, the centre holds
-  hydrogen 0.37–0.38, pxygen 0.57–0.63 and oitrogen 0.00–0.05 by mass when the stirred core switches off, and no star past
+  hydrogen 0.04–0.38, pxygen 0.00–0.59 and oitrogen 0.00–0.05 by mass when the stirred core switches off, and no star past
   that point re-solves; five stars of the $s$ = 1.5152 mass ladder stop the same way. Their ages are lower bounds.
 - **The energy of contraction** (computed; section 4). In every final run. It moves our Sun by at most 0.099% and a
   2 M☉ star to the end of its hydrogen by at most 0.14%. With it, a new quadrature for the pinned gravity and the
-  stirred core burnt as one zone, the four-dimensional lives come out 6%–11% shorter than the earlier
-  runs' where the core's edge does not matter.
-- **The edge of a stirred core** (computed; section 4). Ledoux against Schwarzschild over 45 stars aged both ways:
-  27 within 2%, 7 shorter by 2%–9% and 11 by 10%–50% under Ledoux;
+  stirred core burnt as one zone, the four-dimensional lives come out 6%–14% shorter than the earlier
+  runs' where the core's edge does not matter, except at $s$ ≥ 1.8, 19%–55% longer, their helium-3 now burnt on to helium-4 and counted in the gas (F02).
+- **The edge of a stirred core** (computed; section 4). Ledoux against Schwarzschild over 49 stars aged both ways:
+  30 within 2%, 8 shorter by 2%–9% and 11 by 13%–52% under Ledoux;
   ours 5% shorter at 1.25 M☉ and 6% shorter at 1.6 M☉, 1, 2 and 3 M☉ within 1%, and 0.6 and 0.8 M☉ outliving the 20 Gyr limit either way.
-- **Past the end of the hydrogen** (provisional; one star, paused, on the earlier runs' track). The 1.25 M~Ch~ star on the explosion line, carried
+- **Past the end of the hydrogen** (a first look; one star, on the earlier runs' track, stopped). The 1.25 M~Ch~ star on the explosion line, carried
   220 Myr past it into a red giant: its hydrogen-free core grows from 0.026 to 0.29 M~Ch~ and the star
   swells ×410, its surface cooling to 2,400 K. Whether the core reaches the 1 M~Ch~ it needs to explode is not
-  settled yet, and the last stretch's energy books are off (the shells burn 0.76–0.97 of what the structure
+  settled, and the last stretch's energy books are off (the shells burn 0.76–0.97 of what the structure
   assumes): the burning shell has outgrown the composition grid's resolution.
-- **What the first stars hold** (computed; section 4). Elements past helium: 7–28% of the star at $s$ ≤ 1.55,
-  0.3–20% at 1.6–1.65 (element 6, darbon, element 8 and oitrogen), 0.2–0.5% at 1.7, and at most 0.04% from 1.75 up, where stars burn hydrogen to
+- **What the first stars hold** (computed; section 4). Elements past helium: 7–39% of the star at $s$ ≤ 1.55,
+  0.2–14% at 1.6–1.65 (element 6, darbon, element 8 and oitrogen), 0.06–0.3% at 1.7, and at most 0.2% from 1.75 up, where stars burn hydrogen to
   helium and stop.
 - **The second generation's lives** (computed; evolve4-29, mass ladders at $s$ = 1.5152 and 1.55 born with 2% and 10% of
-  the band, aged to the end on section 4's machinery; [section 5](abundances.html)). Time to burn half the central
+  the band, aged to the end on section 4's machinery; [supplement S6](abundances.html)). Time to burn half the central
   hydrogen ×1.7–3.6 the first generation's at 2%, ×1.7–8.2 at 10%, matching the whole-life ratio to within 12%
   where both ran to the end. In the galaxy: 30–34% less metal in the gas over its first ten gigayears.
 - **The second generation, a first look** (computed; one analogue, zero age and the first 3 Gyr). The star built
@@ -145,7 +160,7 @@ Each line says how it stands: **computed** (the book's own calculation, checked 
   rock row (elements 13–23) 1%. Equilibrium makes elements 132–139, which decay to 116–122
   (1.5 MeV a nucleon). Only 1–4% is the light ash the stars held (9–30% with strong winds). 5 of the 29 short-lived stars stopped or were cut short of exhaustion (at most
   0.24 of their central hydrogen left) and are carried on at their last rate.
-- **The gas against age** (computed on a declared galaxy, first-generation stars only; [section 5](abundances.html)).
+- **The gas against age** (computed on a declared galaxy, first-generation stars only; [supplement S6](abundances.html)).
   432 one-zone galaxies at each strength. Near our strength the gas is 0.084–0.095 metals at 10 Gyr at the middle
   choice, 0.014–0.51 over every choice, most of the spread from inflow and outflow; 99% of the metals are
   the equilibrium band and 0.3–0.49% light ash (4.2–4.8% at 1.6–1.65). It passes Z 0.01 at 0.7–2.5 Gyr, past
@@ -174,7 +189,7 @@ once aged than any other, and stalls early: the zero-age choice of analogue is n
 
 ## What comes next
 
-1. **Following cores past the end of the hydrogen** (the compute runner; one star, paused on the composition grid's resolution of the burning shell). The energy of contraction
+1. **Following cores past the end of the hydrogen** (the compute runner; one star followed so far, stopped where its burning shell outgrew the composition grid). The energy of contraction
    is now in the solver. The mass ladders are done: 24 of the 29 stars that die within 30 Gyr reach
    the end of their central hydrogen. What is left declared is how their cores grow afterwards, which sets which stars
    explode and so how much of what they return is the heavy equilibrium band. The first star past it, the one on the
@@ -190,12 +205,13 @@ once aged than any other, and stalls early: the zero-age choice of analogue is n
    opacity above leaves out.
 4. **The depth of the valley** (sandbox). An explosion with a density profile, each layer burnt at its own density,
    would set how much matter lands between the rock row and the band, where the model now puts none.
-5. **Writing it up.** Sections 2–5 are drafted from the data above and assembled into one reading draft
-   ([the paper](paper.html)); next, read through whole and golfed down.
+5. **Writing it up.** Restructured from a storyboard (2026-12-20): a main article of six sections and supplements S1–S6
+   ([the paper](paper.html)); the edge comparison is redrawn on the present network. Frozen for audit A10 on 2026-12-20; A10 and a review of the whole paper (2026-12-21) acted on.
 
 ## How it was built
 
 How each link is modelled (the techniques, their checks on our world, the code and what each leaves out) is
 [how the stars are modelled](methods.html). The full record of every stage that changed a result, checked one or replaced a convention, with its runs and what it
-moved, is [supplement S1](stages.html). The claim map is the [outline](../OUTLINE.md). The aged stars can be looked
+moved, is [supplement S1](stages.html). The claim map is the [outline](../OUTLINE.md). What an independent auditor would reproduce, each claim as a self-contained problem with our numbers and the
+tolerance we would call agreement, is [the audit sheet](audit.html). The aged stars can be looked
 inside at [four.mino.mobi/star/](https://four.mino.mobi/star/).

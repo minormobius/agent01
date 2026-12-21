@@ -22,8 +22,9 @@ jobs:
           node-version: '20'
       - name: Selftest
         run: node club.selftest.mjs
-      - name: Install wrangler
-        run: npm install wrangler
+      # the worker bundles the atproto Spaces SDK (space.js); wrangler resolves it from here
+      - name: Install the worker's dependencies, and wrangler
+        run: npm ci && npm install --no-save wrangler
       # club.mino.mobi is a plain route (no custom-domain slot), and a route makes no DNS:
       # without a proxied record the host is dead however green the deploy.
       - name: Ensure DNS for plain routes

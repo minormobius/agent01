@@ -1,0 +1,168 @@
+// One canonical card per tool. Map and simulator links can carry arbitrary camera
+// and model parameters, so the preview describes the tool, not a particular run.
+const { readFileSync, writeFileSync } = require('node:fs');
+const { resolve } = require('node:path');
+const assert = require('node:assert/strict');
+const root = resolve(__dirname, '../public');
+const origin = 'https://eu.mino.mobi';
+const cards = {
+  home: {
+    heading: 'Explore<br>Europa',
+    caption: 'Jupiter’s ocean moon',
+    title: 'Europa Atlas — Explore Jupiter’s icy moon',
+    description:
+      'Explore Voyager and Galileo images, walk across simulated ice and follow the heat that could keep an ocean liquid beneath Europa’s surface.',
+    alt: 'The sunlit arc of Europa, crossed by reddish fractures, in a Galileo color mosaic.',
+  },
+  map: {
+    heading: 'Map of<br>Europa',
+    caption: 'Voyager + Galileo',
+    title: 'Interactive map of Europa',
+    description:
+      'Explore Galileo imagery and stereo heights alongside simulated ice thickness, seafloor depth, currents and frost. Find where Jupiter is overhead.',
+    alt: 'A pin marks Cilix Crater on a globe made from Voyager and Galileo imagery. A coordinate grid crosses the fractures of Rhadamanthys Linea and Yelland Linea.',
+  },
+  surface: {
+    heading: 'Walk on<br>Europa',
+    caption: 'Simulated terrain',
+    title: 'Walk across Europa’s ice',
+    description:
+      'Look out toward Jupiter from Conamara Chaos. Explore simulated terrain anchored to Galileo stereo elevations where available.',
+    alt: 'Jupiter above the ridges and broken ice of a simulated landscape at Conamara Chaos.',
+  },
+  interior: {
+    heading: 'Inside<br>Europa',
+    caption: 'Interior model',
+    title: 'Inside Europa, from ice to core',
+    description:
+      'Explore a cutaway of Europa. Change the thickness of the ice and ocean and trace pressure, temperature and gravity down to the center.',
+    alt: 'A model of Europa with one eighth cut away to show an ice shell, ocean, rocky mantle and possible metal core.',
+  },
+  evolution: {
+    heading: 'Europa<br>through time',
+    caption: '4.5 billion years · Simulation',
+    title: 'Europa through 4.5 billion years',
+    description:
+      'Change the starting temperature, water content and tidal heating of a model Europa. Watch an ocean form and explore a possible seafloor.',
+    alt: 'A simulated seafloor map shows deep blue basins and rust-colored ridges in a model of Europa’s evolution.',
+  },
+  ocean: {
+    heading: 'Ocean<br>currents',
+    caption: 'Circulation model',
+    title: 'Ocean currents beneath Europa’s ice',
+    description:
+      'Follow simulated currents through a hidden ocean. Change the tides and grain size to see where sediment moves and how the ice responds.',
+    alt: 'Turquoise and gold current bands traced by particles in a simulation of Europa’s ocean.',
+  },
+  ice: {
+    heading: 'Ice in<br>motion',
+    caption: 'Conamara · simulation',
+    title: 'Ice in motion at Conamara Chaos — Europa Atlas',
+    description:
+      'Watch 139 simulated ice blocks shift and turn. Test how ocean heat and tides shape the ice against a reconstruction from Galileo images.',
+    alt: 'Orange arrows trace the simulated motion of fractured blue ice blocks at Conamara Chaos.',
+  },
+  frost: {
+    heading: 'Frost &amp;<br>shadow',
+    caption: 'Water cycle · Conamara',
+    title: 'Frost and shadow on Europa',
+    description:
+      'Watch sunlight cross the ice of Conamara Chaos. Map temperature, sublimation and frost across a simulated Europa grounded in Galileo measurements.',
+    alt: 'A simulation of sunlight reaching the ridges of Conamara Chaos, with deep blue shadows and golden sunlit slopes.',
+  },
+  layers: {
+    path: 'paper/layers',
+    heading: 'From tides<br>to frost',
+    caption: 'Research note · Conamara',
+    title: 'From tides to frost — Europa Atlas',
+    description:
+      'Follow five physical models from Europa’s interior to a single patch of ice. Compare how ridges can shelter frost or accelerate its loss.',
+    alt: 'Maps of computed sublimation over a smooth slope and over generated ridges at Conamara Chaos.',
+  },
+  paper: {
+    heading: 'Inventing<br>Europa',
+    caption: 'Working paper · 0.4',
+    title: 'Inventing Europa — From tidal heating to frost at Conamara Chaos',
+    description:
+      'Can broken ice tell us when Europa’s ocean formed? Follow 4,096 paired simulations from tidal heating to frost, explore the models and download the code.',
+    alt: 'Pages of Inventing Europa, working draft 0.4, open to simulated maps of water loss on smooth and ridged ice.',
+  },
+};
+
+function head(key) {
+  const { title, description, alt } = cards[key];
+  const url = origin + (key === 'home' ? '/' : '/' + (cards[key].path ?? key) + '/');
+  const image = origin + '/share/' + key + '.jpg';
+  const tags = {
+    description,
+    'og:site_name': 'Europa Atlas',
+    'og:type': ['paper', 'layers'].includes(key) ? 'article' : 'website',
+    'og:url': url,
+    'og:title': title,
+    'og:description': description,
+    'og:image': image,
+    'og:image:type': 'image/jpeg',
+    'og:image:width': '1200',
+    'og:image:height': '630',
+    'og:image:alt': alt,
+    'twitter:card': 'summary_large_image',
+    'twitter:title': title,
+    'twitter:description': description,
+    'twitter:image': image,
+    'twitter:image:alt': alt,
+  };
+  const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+  return [
+    '    <!-- Share card -->',
+    '    <link rel="canonical" href="' + url + '" />',
+    ...Object.entries(tags).map(
+      ([id, value]) =>
+        '    <meta ' +
+        (id.startsWith('og:') ? 'property' : 'name') +
+        '="' +
+        id +
+        '" content="' +
+        escape(value) +
+        '" />',
+    ),
+    '    <!-- /Share card -->',
+  ].join('\n');
+}
+
+function sync(key, write = false) {
+  const file = resolve(root, key === 'home' ? '' : (cards[key].path ?? key), 'index.html');
+  const html = readFileSync(file, 'utf8');
+  const old = html.match(/<head>[\s\S]*?<\/head>/)[0];
+  const clean = old
+    .replace(/    <!-- Share card -->[\s\S]*?<!-- \/Share card -->\n/g, '')
+    .replace(/^    <meta\s+(?:name="(?:description|twitter:[^"]+)"|property="og:[^"]+")[^>]*>\n/gm, '')
+    .replace(/^    <link rel="canonical"[^>]*>\n/gm, '');
+  const next = clean.replace('</title>', '</title>\n' + head(key));
+  assert(next.includes('og:image'), file);
+  if (write && next !== old) writeFileSync(file, html.replace(old, next));
+  else assert(next === old, 'Refresh ' + key + ' with node share/metadata.cjs --write');
+}
+
+function check() {
+  const images = new Set();
+  for (const key of Object.keys(cards)) {
+    sync(key);
+    const jpeg = readFileSync(resolve(root, 'share', key + '.jpg'));
+    // Chromium produces a baseline JPEG. The SOF0 header gives the true dimensions.
+    assert.equal(jpeg.readUInt16BE(0), 0xffd8);
+    const marker = jpeg.indexOf(Buffer.from([0xff, 0xc0]));
+    assert(marker > 0 && jpeg.length < 1000000, key);
+    assert.equal(jpeg.readUInt16BE(marker + 5), 630, key);
+    assert.equal(jpeg.readUInt16BE(marker + 7), 1200, key);
+    images.add(jpeg.toString('base64'));
+  }
+  assert.equal(images.size, Object.keys(cards).length);
+  console.log(
+    'Verified unique 1200 × 630 social images, Open Graph and large Twitter cards for all Atlas pages.',
+  );
+}
+if (require.main === module) {
+  if (process.argv.includes('--write')) for (const key of Object.keys(cards)) sync(key, true);
+  check();
+}
+module.exports = { cards, check, sync };

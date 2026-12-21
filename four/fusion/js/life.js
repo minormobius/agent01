@@ -20,7 +20,7 @@ export function runLife(c, keep = null) {
   for (let i = 0; i < STAGES.length; i++) { const st = STAGES[i];
     if (keep && keep[i] && keep[i].sig === sig(c, i)) { out.push(keep[i]); continue; }
     const X0 = i === 0 ? mix(c) : Object.fromEntries(toX(out[i - 1].Y).map((x, j) => [NUC[j].k, x]).filter(([, x]) => x > 1e-12));
-    const T = c.T[st.key] ?? st.T, rho = c.rho[st.key] ?? st.rho, R = run({ ...st, T, rho, X0, mult }), fi = IDX[st.fuel];
+    const T = c.T[st.key] ?? st.T, rho = c.rho[st.key] ?? st.rho, R = run({ ...st, T, rho, X0, mult, legacy: true }), fi = IDX[st.fuel]; // legacy: the widget keeps the fast uncontrolled loop (stiff.js)
     R.t90 = R.snaps.find((x) => x.Y[fi] < 0.1 * R.snaps[0].Y[fi])?.t ?? R.t; R.stuck = R.snaps.at(-1).Y[fi] > 0.5 * R.snaps[0].Y[fi];
     out.push({ ...R, st, T, rho, X0, sig: sig(c, i), i });
   }

@@ -97,7 +97,7 @@ if (typeof document !== 'undefined' && $('parts')) {
     const { T, ev } = events(seed, +$('tempo').value, ac.sampleRate, pick, +$('copies').value);
     $('tune').innerHTML = `seed ${seed}: ${T.map(n => nm(n.d)).join(' ')}. <a href="../score/?seed=${seed}">See it on the staff.</a> ${ev.length} notes for the rack.`;
     history.replaceState(null, '', '?seed=' + seed);
-    $('api') && ($('api').textContent = $('api').href = '/api/jams/rack/' + seed);
+    $('api') && ($('api').textContent = $('api').href = '/api/play/track/garden/' + seed);
     node.port.postMessage({ events: H.start({ name: `rack-seed${seed}`, seed, bpm: +$('tempo').value, sampleRate: ac.sampleRate, copies: +$('copies').value, rack_sha: R.WASM_SHA, score_sha: S.WASM_SHA }, ev) });
   };
   $('stop').onclick = () => { W = null; node && node.port.postMessage({ stop: true }); };

@@ -1,0 +1,8 @@
+{
+  "name": "eu",
+  "compatibility_date": "2026-03-14",
+  "assets": { "directory": "./public" },
+  "routes": [
+    { "pattern": "eu.mino.mobi/*", "zone_name": "mino.mobi" }
+  ]
+}

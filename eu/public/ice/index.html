@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ice in motion — Europa Atlas</title>
+    <!-- Share card -->
+    <link rel="canonical" href="https://eu.mino.mobi/ice/" />
+    <meta name="description" content="Watch 139 simulated ice blocks shift and turn. Test how ocean heat and tides shape the ice against a reconstruction from Galileo images." />
+    <meta property="og:site_name" content="Europa Atlas" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eu.mino.mobi/ice/" />
+    <meta property="og:title" content="Ice in motion at Conamara Chaos — Europa Atlas" />
+    <meta property="og:description" content="Watch 139 simulated ice blocks shift and turn. Test how ocean heat and tides shape the ice against a reconstruction from Galileo images." />
+    <meta property="og:image" content="https://eu.mino.mobi/share/ice.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Orange arrows trace the simulated motion of fractured blue ice blocks at Conamara Chaos." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ice in motion at Conamara Chaos — Europa Atlas" />
+    <meta name="twitter:description" content="Watch 139 simulated ice blocks shift and turn. Test how ocean heat and tides shape the ice against a reconstruction from Galileo images." />
+    <meta name="twitter:image" content="https://eu.mino.mobi/share/ice.jpg" />
+    <meta name="twitter:image:alt" content="Orange arrows trace the simulated motion of fractured blue ice blocks at Conamara Chaos." />
+    <!-- /Share card -->
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/base.css" />
+    <link rel="stylesheet" href="ice.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/"><img src="/mark.svg" alt="" />Europa Atlas</a>
+      <nav aria-label="Main">
+        <a href="/">Overview</a><a href="/map/">Map</a><a href="/surface/">Surface</a><a href="/ocean/">Ocean</a
+        ><a href="/ice/" aria-current="page">Ice</a><a id="frost" href="/frost/">Frost</a><a href="/paper/">Paper</a>
+      </nav>
+      <a href="#study">Results ↓</a>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <div class="mono eyebrow">Conamara Chaos &nbsp; / &nbsp; Mechanics experiment</div>
+          <h1>Ice in motion</h1>
+          <p>Galileo saw broken plains. Can tides and ocean heat explain how the pieces moved?</p>
+        </div>
+        <a id="walk" class="primary" href="/surface/?style=shear">Walk this ice →</a>
+      </div>
+      <p id="status" role="status">Loading the paired ocean histories…</p>
+      <div class="lab" hidden>
+        <section class="viewer">
+          <div class="row">
+            <div class="tabs">
+              <button id="distance" aria-pressed="true">Travel</button
+              ><button id="rotation" aria-pressed="false">Rotation</button
+              ><button id="region" aria-pressed="false">Flow</button>
+            </div>
+            <span class="mono">Model · 100 km</span>
+          </div>
+          <div class="viewport">
+            <canvas
+              id="patch"
+              width="1320"
+              height="1320"
+              aria-label="Model blocks across Conamara. Select a block or use the arrow keys."
+              tabindex="0"
+            ></canvas
+            ><span class="north">↑ N</span>
+            <div class="scale">10 km</div>
+          </div>
+          <div class="row legend">
+            <span id="key">Travel · km</span><span>0</span><i></i><span id="max">5+</span>
+          </div>
+          <div class="row time">
+            <button id="play">Replay</button
+            ><input
+              aria-label="Fraction of model displacement"
+              id="progress"
+              type="range"
+              min="0"
+              max="100"
+              value="100"
+            /><output id="percent">100%</output>
+          </div>
+          <p class="fine" id="caption">
+            Orange arrows trace shifts of at least 0.35 km. Replay interpolates between endpoints. The shapes
+            and paths are hypothetical.
+          </p>
+          <section class="probe" id="zones" hidden>
+            <h2>Direction of travel</h2>
+            <table>
+              <tbody>
+                <tr>
+                  <td>Inward beyond 40 km</td>
+                  <td id="inward"></td>
+                </tr>
+                <tr>
+                  <td>Clockwise within 25 km</td>
+                  <td id="clockwise"></td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="fine" id="directionnote"></p>
+          </section>
+          <section class="probe">
+            <div class="row"><b id="block"></b><a id="shade-block">Shade →</a><a id="walk-block">Walk here →</a></div>
+            <div class="values">
+              <span>Travel<b id="travel"></b></span><span>Rotation<b id="angle"></b></span
+              ><span>Peak shear<b id="stress"></b></span>
+            </div>
+            <p class="fine" id="blocknote"></p>
+            <p class="fine" id="strain"></p>
+          </section>
+        </section>
+        <section class="controls">
+          <div class="row">
+            <h2>Candidate Europa</h2>
+            <button id="copy">Copy link</button>
+          </div>
+          <label>Explore matches<select id="match" aria-label="Explore matches"></select></label>
+          <div class="fields">
+            <label>Parent draw<select id="draw"></select></label
+            ><label
+              >Tidal onset<select id="onset">
+                <option value="0.5">Early · 0.5 Gyr</option>
+                <option value="3.5">Late · 3.5 Gyr</option>
+              </select></label
+            >
+            <label>Contact load<select id="pressure"></select></label
+            ><label>log₁₀ viscosity · Pa s<select id="eta"></select></label>
+          </div>
+          <label
+            >Forcing<select id="mode">
+              <option value="full">Tides, heat and currents</option>
+              <option value="noDrag">Remove direct current drag</option>
+              <option value="still">Remove drag and current heat exchange</option>
+              <option value="uniform">Remove drag and both heat anomalies</option>
+              <option value="noTide">Remove cyclic fault stress</option>
+            </select></label
+          >
+          <label
+            >Source of rotation<select id="law">
+              <option value="combined">Fault slip + surrounding ice</option>
+              <option value="contacts">Fault slip alone</option>
+              <option value="matrix">Surrounding ice alone</option>
+            </select></label
+          >
+          <div class="values">
+            <span>Ice thickness<b id="lid"></b></span><span>Ocean speed<b id="speed"></b></span
+            ><span>Heat anomaly<b id="heat"></b></span>
+          </div>
+          <p class="fine" id="exchange"></p>
+          <div class="row links"><a id="ocean">Source ocean →</a><a id="paper">Parent draw →</a></div>
+          <div class="rule"></div>
+          <div class="row">
+            <h2>Against Galileo</h2>
+            <strong id="decision" aria-live="polite"></strong>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>139 blocks</th>
+                <th>Model</th>
+                <th>Study</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Translated</td>
+                <td id="moved"></td>
+                <td>78%</td>
+              </tr>
+              <tr>
+                <td>Movers traveling 1–5 km</td>
+                <td id="range"></td>
+                <td>Most</td>
+              </tr>
+              <tr>
+                <td>Rotated</td>
+                <td id="turned"></td>
+                <td>81%</td>
+              </tr>
+              <tr>
+                <td>Mean turn of rotators</td>
+                <td id="mean"></td>
+                <td>~11°*</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="fine" id="angleCheck"></p>
+          <p class="warning" id="warning"></p>
+          <a href="#rules">How the screen works ↓</a>
+        </section>
+      </div>
+      <section class="study" id="study">
+        <div class="mono eyebrow">Research supplement &nbsp; / &nbsp; 02</div>
+        <h2>Can ice motion tell two histories apart?</h2>
+        <p>
+          We started with 540 interiors that passed the <a href="/paper/">paper’s endpoint checks</a> under both
+          early and late heating. Each ocean supplied a different ice thickness map, heat balance and current
+          field. We varied contact pressure and the resistance of warm ice to flow.
+        </p>
+        <div class="numbers">
+          <span><b>158,760</b>scenarios tested</span><span><b>7,583</b>pass translation checks</span
+          ><span><b>71</b>also pass rotation</span><span><b>9</b>without extreme motion</span>
+        </div>
+        <h3>Which histories survive?</h3>
+        <p>
+          Each dot represents a scenario that passed both travel checks. The shaded box shows our tolerances. A
+          diamond marks the current selection when it falls in view. Select a dot to inspect an example.
+          Multiple runs can land on the same point.
+        </p>
+        <div class="scatter">
+          <canvas
+            id="plot"
+            width="1800"
+            height="650"
+            aria-label="Comparison of translation and rotation frequencies in simulations passing the travel checks. Matches can also be selected above."
+          ></canvas>
+          <div class="key">
+            <span>● &nbsp; Early heating</span><span>● &nbsp; Late heating</span
+            ><span id="plotkey">◇ Selected</span>
+          </div>
+        </div>
+        <p>
+          <b>The first two matches were misleading.</b> Both came from late heating at the softest end of our
+          first viscosity grid. Both included extreme motions and overpredicted mean rotation. Extending the
+          grid to softer ice added 34 early and 35 late matches. Of the nine matches without extreme motion,
+          five have early heating and four have late heating. They represent eight distinct parent interiors.
+        </p>
+        <p>
+          Across all 71 matches, 34 parent interiors survive. Holding the same pressure and viscosity fixed, no
+          parent passes with both onset times. Allow those two unknowns to vary and eight parents can pass under
+          either history.
+        </p>
+        <p>
+          <b>Too few blocks turn in most matches.</b> The 71 matches have a median of 101 rotating blocks. The
+          reconstruction suggests about 113. Among the nine cases without extreme motion, the typical turn is
+          too large at 15° for detected rotators. Counting every block brings the median of the means down to
+          11.4°.
+        </p>
+        <h3>Did the ice move the right way?</h3>
+        <p>
+          The Galileo reconstruction describes blocks moving inward at the margins and clockwise around the
+          center. Only 14 of the 71 matches show both tendencies. Two of those avoid extreme motion. Try the
+          <a href="?draw=3928&amp;onset=0.5&amp;eta=14&amp;pressure=0.06&amp;layer=region" data-draw="3928">early case #3928</a>
+          and the
+          <a href="?draw=1513&amp;onset=3.5&amp;eta=15&amp;pressure=0.06&amp;layer=region" data-draw="1513">late case #1513</a>
+          in the Flow view.
+        </p>
+        <p>
+          We average how closely each mover follows the reported direction, from −1 to +1. Travel around the
+          center differs from a block turning on its own axis. We chose the center and radii. Expanding the
+          central circle from 25 to 30 km reverses the weak clockwise signal in #1513. The early case keeps both
+          signs, but it sits at the lowest viscosity we tested. Neither is a unique solution.
+        </p>
+        <h3>Where the ocean matters</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Paired test</th>
+              <th>Matches</th>
+              <th>In common with full run</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Full calculation</td>
+              <td>71</td>
+              <td>71</td>
+            </tr>
+            <tr>
+              <td>Remove direct drag</td>
+              <td>71</td>
+              <td>71</td>
+            </tr>
+            <tr>
+              <td>Also remove current heat exchange</td>
+              <td>91</td>
+              <td>37</td>
+            </tr>
+            <tr>
+              <td>Also remove other local heat anomalies</td>
+              <td>113</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td>Remove cyclic fault stress only</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <td>Remove past tidal imprint on ice relief only</td>
+              <td>128</td>
+              <td>12</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Direct ocean drag left every classification unchanged. Changing where currents deliver heat swapped
+          out 34 of the original 71 matches. These are sensitivities to assumed heat transport, with the
+          original ocean held fixed in the first four tests. The last test recomputes circulation after removing
+          the tidal history term from the synthetic ice underside.
+        </p>
+        <h3 id="rules">What counts as motion?</h3>
+        <p>
+          <a href="https://doi.org/10.1029/1998GL900176">Spaun and colleagues (1998)</a> matched disrupted
+          ridges in Galileo images to reconstruct past motion. We use their published regional summaries. The
+          model’s 139 test blocks have synthetic positions and sizes. The map cannot locate a particular real
+          fault or tell us how fast it moves today. The opening example is the first match in draw order without
+          extreme motion. It misses the inward trend.
+        </p>
+        <p>
+          We count travel from 0.5 km and turns from 3°. We allow ten percentage points either side of the
+          reported moving and rotating fractions and require a majority of movers to travel 1–5 km. These
+          cutoffs are our choices. We flag runs with any shift beyond 10 km or turn beyond 90°, where the fixed
+          geometry is particularly suspect.
+        </p>
+        <p>
+          * The reported mean of about 11° stays outside the screen. We show means over all blocks and over
+          detected rotators because the abstract leaves the denominator uncertain. This comparison uses the same
+          study. It cannot establish accuracy in another region.
+        </p>
+        <p>
+          Fault slip alone and rotation from neighboring motion alone produced zero matches. We tested their
+          combination after seeing the first failure. Ten alternative sets of block positions and properties
+          gave 58–176 matches each across both grids. All ten favored late heating by raw count. These counts
+          depend on how we sampled the model. No result determines Europa’s true viscosity, exact surface or age
+          of heating.
+        </p>
+        <div class="downloads">
+          <a class="primary" href="study.zip" download>Code, methods &amp; data ↓</a
+          ><a href="methods.md">Methods and sources →</a><a href="/paper/">Working paper →</a>
+        </div>
+        <p class="fine">
+          Exploratory extension to draft 0.3. This experiment has not been independently audited or peer
+          reviewed.
+        </p>
+      </section>
+    </main>
+    <script type="module" src="main.mjs"></script>
+  </body>
+</html>

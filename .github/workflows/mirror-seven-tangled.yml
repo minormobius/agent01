@@ -1,0 +1,95 @@
+name: Mirror the seven-triangles code to Tangled
+
+# Publishes the code, sheets and source of the paper "Seven triangles at every corner, for ever, in four dimensions"
+# (seven/, rxiv.mino.mobi/minomobi.com/seven-triangles) as its own small, MIT-licensed repo on tangled, so a reader of
+# the paper clones a few megabytes instead of the monorepo, under a licence the monorepo doesn't carry.
+#
+#   git@tangled.org:<TANGLED_HANDLE>/<TANGLED_REPO>
+#
+# What ships is decided by seven/mirror/build.mjs: every tracked file under seven/ at its own path (the page, the lab,
+# the stored sheets, the paper's source and audit sheets), less the monorepo's own instructions, with a README and
+# LICENSE (MIT). The staged copy has to pass its own checks before anything is pushed.
+#
+# The repo was created on tangled by its owner on 2026-12-20 (same account and key as mirror-four-tangled.yml:
+# TANGLED_SSH_KEY_MORPHYX under morphyxmino.bsky.social). If it does not answer the push is skipped with a notice,
+# not an error. Force-push: the mirror has no history of its own.
+
+on:
+  push:
+    branches: ['claude/brave-allen-3un2fh']
+    paths:
+      - 'seven/**'
+      - '.github/workflows/mirror-seven-tangled.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: mirror-seven-tangled
+  cancel-in-progress: true
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    env:
+      TANGLED_KNOT: tangled.org
+      TANGLED_HANDLE: morphyxmino.bsky.social
+      TANGLED_REPO: seven-triangles
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Stage the mirror and prove it runs alone
+        run: |
+          set -euo pipefail
+          OUT="$(mktemp -d)/seven-triangles"
+          node seven/mirror/build.mjs "$OUT"
+          ( cd "$OUT" && npm test | grep -E "passed|failed" )   # the page's checks, and the paper against its ledger
+          echo "OUT=$OUT" >> "$GITHUB_ENV"
+          echo "staged $(find "$OUT" -type f | wc -l) files, $(du -sh "$OUT" | cut -f1)"
+
+      - name: Set up SSH deploy key
+        run: |
+          test -n "${{ secrets.TANGLED_SSH_KEY_MORPHYX }}" || { echo "✗ secret TANGLED_SSH_KEY_MORPHYX not set"; exit 1; }
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.TANGLED_SSH_KEY_MORPHYX }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          # IPv4: the knot sits behind Cloudflare and the runner usually has no IPv6 route
+          ssh-keyscan -4 -H "$TANGLED_KNOT" >> ~/.ssh/known_hosts 2>/dev/null || true
+
+      - name: Force-push to tangled (skipped until the repo exists)
+        run: |
+          set -euo pipefail
+          export GIT_SSH_COMMAND="ssh -4 -o StrictHostKeyChecking=accept-new -i ~/.ssh/id_ed25519"
+          REMOTE=""
+          for r in "git@${TANGLED_KNOT}:${TANGLED_HANDLE}/${TANGLED_REPO}"; do
+            if git ls-remote "$r" >/dev/null 2>&1; then REMOTE="$r"; break; fi
+            echo "  $r did not answer over SSH"
+          done
+          if [ -z "$REMOTE" ]; then
+            echo "::warning::tangled repo ${TANGLED_HANDLE}/${TANGLED_REPO} not reachable over SSH: is TANGLED_SSH_KEY_MORPHYX's public key in morphyxmino.bsky.social's Tangled keys (the knot reads them from the PDS, cached up to an hour)? Staged and tested; nothing pushed."
+            echo "### seven: staged and tested, not pushed (${TANGLED_HANDLE}/${TANGLED_REPO} not reachable over SSH)" >> "$GITHUB_STEP_SUMMARY"
+            ( set +e; ssh -4 -o BatchMode=yes -o StrictHostKeyChecking=accept-new -i ~/.ssh/id_ed25519 -T "git@${TANGLED_KNOT}" 2>&1 | head -5 )
+            exit 0
+          fi
+          # Tangled's Rust knot makes new repos SHA-256 and a SHA-1 repo can't push to one: take the remote's format
+          # (grep -m1, not | head: under pipefail a head that closes the pipe early kills the step with SIGPIPE)
+          FMT="$( { GIT_TRACE_PACKET=1 git -c protocol.version=2 ls-remote "$REMOTE" 2>&1 || true; } | grep -m1 -o 'git< object-format=sha[0-9]*' || true)"
+          FMT="${FMT##*=}"; FMT="${FMT:-sha1}"
+          echo "remote ${REMOTE}, object format ${FMT}"
+          cd "$OUT"
+          git init -q -b main --object-format="$FMT"
+          git add -A
+          git -c user.name='seven-mirror' -c user.email='mirror@morphyxmino.bsky.social' \
+            commit -qm "mirror the seven-triangles code — ${GITHUB_SHA::7}, $(date -u +%Y-%m-%d)"
+          git remote add origin "$REMOTE"
+          # the knot rate-limits by address; wait and push again
+          for attempt in 1 2 3 4; do
+            if git push -f origin main; then break; fi
+            [ "$attempt" = 4 ] && { echo "✗ the knot refused the push four times"; exit 1; }
+            echo "  push refused (attempt $attempt); waiting $((attempt * 30)) s"; sleep $((attempt * 30))
+          done
+          echo "✓ mirrored the seven-triangles code → ${TANGLED_HANDLE}/${TANGLED_REPO} on ${TANGLED_KNOT}"
+          echo "### seven mirrored" >> "$GITHUB_STEP_SUMMARY"
+          echo "git clone https://tangled.org/${TANGLED_HANDLE}/${TANGLED_REPO}" >> "$GITHUB_STEP_SUMMARY"
