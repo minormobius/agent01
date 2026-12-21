@@ -7473,6 +7473,21 @@
         "genomics",
         "learning"
       ]
+    },
+    {
+      "n": "ancestown",
+      "u": "https://ances.mino.mobi/",
+      "c": "games",
+      "k": 3,
+      "a": "hot",
+      "t": "2026-12-20",
+      "b": "2026-12-20",
+      "surface": "ances",
+      "d": "You are a luminous krill living in a whale. Grandmother’s jaw keeps the wind out. Pledge your shell, hire a guide and slip through contracting flesh to find the sea. Keep enough light to signal home.",
+      "tags": [
+        "games",
+        "canvas"
+      ]
     }
   ],
   "notListed": [

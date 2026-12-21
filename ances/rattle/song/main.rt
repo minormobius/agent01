@@ -1,0 +1,171 @@
+// THE OTHER BANK. Four bars of 7/8 in each fourteen-second breath.
+// Numeric score interface for Studio's pfstream. Seconds, MIDI, string
+// numbers (1 is the high E), piano velocity 0..1, pluck force 20..220.
+// Scene 0 is the settlement, 1 the wall, 2 the open channel.
+#![targets("x86_64-linux")]
+
+fn unit(x: f32) -> f32 {
+    if x < 0.0 { 0.0 } else if x > 1.0 { 1.0 } else { x }
+}
+
+fn smooth(x: f32) -> f32 {
+    let u = unit(x);
+    u * u * (3.0 - 2.0 * u)
+}
+
+fn bar_seconds() -> f32 { 3.5 }
+
+fn chord(bar: f32) -> f32 {
+    if bar < 4.0 { bar }
+    else if bar < 5.0 { 4.0 }
+    else if bar < 6.0 { 1.0 }
+    else if bar < 7.0 { 5.0 }
+    else if bar < 8.0 { 6.0 }
+    else if bar < 9.0 { 2.0 }
+    else if bar < 10.0 { 4.0 }
+    else if bar < 11.0 { 3.0 }
+    else if bar < 12.0 { 0.0 }
+    else if bar < 13.0 { 5.0 }
+    else if bar < 14.0 { 6.0 }
+    else if bar < 15.0 { 0.0 }
+    else { 7.0 }
+}
+
+// Fingers on six real strings, from low to high. Zero is an unplayed string.
+fn shape(s: f32, e: f32, a: f32, d: f32, g: f32, b: f32, h: f32) -> f32 {
+    if s == 6.0 { e }
+    else if s == 5.0 { a }
+    else if s == 4.0 { d }
+    else if s == 3.0 { g }
+    else if s == 2.0 { b }
+    else { h }
+}
+
+fn guitar_pitch(c: f32, s: f32) -> f32 {
+    if c == 0.0 { shape(s, 0.0, 45.0, 50.0, 57.0, 62.0, 65.0) }
+    else if c == 1.0 { shape(s, 43.0, 48.0, 52.0, 55.0, 59.0, 64.0) }
+    else if c == 2.0 { shape(s, 0.0, 46.0, 53.0, 57.0, 62.0, 65.0) }
+    else if c == 3.0 { shape(s, 43.0, 0.0, 50.0, 58.0, 62.0, 64.0) }
+    else if c == 4.0 { shape(s, 41.0, 48.0, 53.0, 57.0, 60.0, 64.0) }
+    else if c == 5.0 { shape(s, 40.0, 46.0, 50.0, 55.0, 62.0, 64.0) }
+    else if c == 6.0 { shape(s, 0.0, 45.0, 52.0, 55.0, 61.0, 64.0) }
+    else { shape(s, 0.0, 45.0, 50.0, 57.0, 62.0, 64.0) }
+}
+
+fn guitar_string(c: f32, tick: f32, scene: f32, turn: f32) -> f32 {
+    if tick == 0.0 {
+        if c == 0.0 { 4.0 }
+        else if guitar_pitch(c, 6.0) == 0.0 { 5.0 }
+        else { 6.0 }
+    } else if tick == 1.0 { if scene > 0.0 { 0.0 } else { 3.0 } }
+    else if tick == 2.0 { if scene == 2.0 { 0.0 } else { 2.0 } }
+    else if tick == 3.0 { if turn == 1.0 { 2.0 } else { 1.0 } }
+    else if tick == 4.0 { if scene == 0.0 { 2.0 } else { 0.0 } }
+    else if tick == 5.0 { if scene == 2.0 { 0.0 } else { 3.0 } }
+    else if scene == 1.0 { 4.0 }
+    else if turn == 1.0 { 1.0 } else { 0.0 }
+}
+
+fn pluck(tick: f32, scene: f32, wave: f32) -> f32 {
+    let stress = if tick == 0.0 { 1.18 } else if tick == 3.0 { 1.07 } else { 0.84 };
+    (103.0 - scene * 10.0 + 16.0 * unit(wave)) * stress
+}
+
+fn bass(c: f32) -> f32 {
+    if c == 0.0 { 38.0 }
+    else if c == 1.0 { 36.0 }
+    else if c == 2.0 { 34.0 }
+    else if c == 3.0 { 31.0 }
+    else if c == 4.0 { 41.0 }
+    else if c == 5.0 { 40.0 }
+    else if c == 6.0 { 33.0 }
+    else { 38.0 }
+}
+
+// Miri knocks short, short, long. The second half hands the answer down
+// through the octaves. An empty position lets the strings ring.
+fn notes(n: f32, a: f32, b: f32, c: f32, d: f32) -> f32 {
+    if n == 0.0 { a }
+    else if n == 1.0 { b }
+    else if n == 2.0 { c }
+    else { d }
+}
+fn tune(bar: f32, n: f32) -> f32 {
+    if bar == 0.0 { notes(n, 74.0, 76.0, 77.0, 0.0) }
+    else if bar == 1.0 { notes(n, 76.0, 0.0, 72.0, 71.0) }
+    else if bar == 2.0 { notes(n, 69.0, 72.0, 74.0, 0.0) }
+    else if bar == 3.0 { notes(n, 0.0, 0.0, 67.0, 69.0) }
+    else if bar == 4.0 { notes(n, 72.0, 74.0, 76.0, 77.0) }
+    else if bar == 5.0 { notes(n, 79.0, 0.0, 76.0, 0.0) }
+    else if bar == 6.0 { notes(n, 74.0, 70.0, 67.0, 0.0) }
+    else if bar == 7.0 { notes(n, 0.0, 0.0, 73.0, 0.0) }
+    else if bar == 8.0 { notes(n, 74.0, 76.0, 77.0, 81.0) }
+    else if bar == 9.0 { notes(n, 84.0, 0.0, 81.0, 79.0) }
+    else if bar == 10.0 { notes(n, 76.0, 77.0, 74.0, 0.0) }
+    else if bar == 11.0 { notes(n, 69.0, 0.0, 0.0, 65.0) }
+    else if bar == 12.0 { notes(n, 67.0, 69.0, 70.0, 74.0) }
+    else if bar == 13.0 { notes(n, 73.0, 0.0, 69.0, 67.0) }
+    else if bar == 14.0 { notes(n, 65.0, 64.0, 62.0, 0.0) }
+    else { 0.0 }
+}
+
+fn piano_pitch(bar: f32, n: f32, scene: f32, turn: f32) -> f32 {
+    let p = tune(bar, n);
+    let gap: f32 = if scene == 2.0 {
+        if n == 1.0 { 1.0 } else if n == 3.0 { 1.0 } else { 0.0 }
+    } else { 0.0 };
+    if n == 4.0 { bass(chord(bar)) }
+    else if n == 5.0 {
+        if scene == 0.0 { 0.0 } else { guitar_pitch(chord(bar), 2.0) - 12.0 }
+    } else if gap > 0.0 { 0.0 }
+    else if p == 0.0 { 0.0 }
+    else if scene == 1.0 { p - 12.0 }
+    else if turn == 2.0 { p - 12.0 }
+    else { p }
+}
+
+fn piano_time(n: f32, turn: f32) -> f32 {
+    let lead = if turn == 1.0 { 0.242 } else { 0.038 };
+    if n == 4.0 { 0.012 }
+    else if n == 5.0 { 1.51 }
+    else { lead + notes(n, 0.0, 0.5, 1.0, 2.51) }
+}
+
+fn piano_hold(n: f32) -> f32 {
+    if n == 4.0 { 3.25 }
+    else if n == 5.0 { 1.69 }
+    else { notes(n, 0.49, 0.44, 1.68, 0.68) }
+}
+
+fn hammer(n: f32, scene: f32, wave: f32) -> f32 {
+    let v = if n == 4.0 { 0.225 } else if n == 5.0 { 0.19 } else { notes(n, 0.36, 0.28, 0.39, 0.29) };
+    v * (1.0 - 0.105 * scene + 0.14 * unit(wave))
+}
+
+// A fictional baleen voice. Each call has a pressure-driven pitch curve,
+// an unsteady fundamental, an upper formant and a noisy onset. The caller
+// integrates frequency and supplies the sinusoidal and breath components.
+fn whale_pitch(u: f32, kind: f32, wave: f32, wobble: f32) -> f32 {
+    let bend = if kind == 0.0 {
+        104.0 + 54.0 * smooth(u * 3.8) - 86.0 * smooth((u - 0.32) * 1.65)
+    } else if kind == 1.0 {
+        193.0 - 92.0 * smooth(u * 1.37) + 13.0 * smooth((u - 0.76) * 4.0)
+    } else {
+        69.0 + 39.0 * smooth(u * 1.6) + 8.0 * smooth((u - 0.78) * 4.5)
+    };
+    bend * (1.0 + 0.019 * wobble + 0.031 * unit(wave))
+}
+
+fn whale_sample(u: f32, wave: f32, tone: f32, second: f32, upper: f32, air: f32) -> f32 {
+    let breath = smooth(u * 6.0) * smooth((1.0 - u) * 3.5);
+    let edge = 0.15 + unit(wave) * 0.14 + 0.4 * smooth((u - 0.21) * 2.5);
+    breath * (0.57 * tone + 0.32 * second + edge * upper + 0.12 * air)
+}
+
+fn main() -> u8 {
+    if piano_pitch(0.0, 0.0, 0.0, 0.0) != 74.0 { return 1; }
+    if guitar_pitch(0.0, 4.0) != 50.0 { return 2; }
+    if whale_sample(1.0, 1.0, 1.0, 1.0, 1.0, 1.0) != 0.0 { return 3; }
+    if whale_pitch(0.0, 0.0, 0.0, 0.0) != 104.0 { return 4; }
+    0
+}

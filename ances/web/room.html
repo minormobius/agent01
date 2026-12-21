@@ -1,0 +1,66 @@
+<style>
+#song{--rule:#a0e9e331;--pad:clamp(16px,4vw,32px);width:min(568px,96vw);max-width:none;max-height:94svh;padding:0 var(--pad);border:1px solid #80c8c154;border-radius:17px;overflow:auto;touch-action:pan-y;color:#fff0d6;background:linear-gradient(164deg,#0e292e,#071a20 44%,#07141a);box-shadow:0 32px 100px #000b;scrollbar-width:thin}
+#song::backdrop{background:radial-gradient(ellipse at 50% 60%,#06111e99,#01070cf7);backdrop-filter:blur(10px)}
+#song .tag{font-size:10px;color:var(--sea);padding:26px 36px 0 0;line-height:16px}
+#song h2{font-size:clamp(34px,9.8vw,57px);margin:10px 0 6px;letter-spacing:-.045em}
+#songClose{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--rule);font:23px/1 Georgia}
+#songArt{position:relative;inset:auto;display:block;height:auto;width:calc(100% + var(--pad)*2);margin:0 calc(-1*var(--pad));mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+#song .transport,#places{display:flex;align-items:center;gap:9px}
+#song button{border-radius:24px;min-height:40px;white-space:nowrap}
+#song .transport button{font-weight:550;font-size:14px;padding:0 17px}
+#songPlay{color:#05191a;background:var(--sea);min-width:96px}
+#songPlay:before{content:"";display:inline-block;width:0;height:0;border:6px solid transparent;border-left:9px solid;border-right:0;margin-right:7px;vertical-align:-1px}
+#songPlay[data-playing=true]:before{border:0;border-inline:3px solid;width:4px;height:12px}
+#songCall{color:#ffafa1;border:1px solid #ffa49975}
+#songBar{margin-left:auto;color:#89bdbf;text-transform:uppercase;font:11px/1.4 ui-monospace,monospace;letter-spacing:.07em;text-align:right}
+#songInfo{min-height:2.5em;font:italic 17px/1.24 Georgia,serif;margin:16px 0;color:#f3e1c4;text-wrap:pretty}
+#places{gap:0;padding:3px;border:1px solid var(--rule);border-radius:28px;background:#02111490}
+#places button{flex:1;font:15px Georgia,serif;color:#b3ceca}
+#places [aria-pressed=true]{color:var(--sea);background:#16393b}
+#faders{margin:14px 0}
+#faders label{display:flex;align-items:center;gap:14px;font:18px Georgia,serif;color:var(--ink)}
+#faders span{width:58px}
+#faders input{flex:1;min-width:0;width:0;height:38px;margin:0;cursor:pointer;accent-color:var(--ink);touch-action:pan-y}
+#faders output{font:12px ui-monospace,monospace;width:3em;text-align:right}
+#scoreFile{display:flex;align-items:center;justify-content:space-between;margin:-3px 0 7px;color:var(--sea);font-size:13px}
+#scoreFile span{color:#acc5bf}
+#scoreFile a{padding:10px 0}
+#song details{border-top:1px solid var(--rule);font-size:13px;color:#aac4bf;padding:13px 0 18px;line-height:1.6;user-select:text}
+#song summary{cursor:pointer;min-height:28px;padding:4px 0}
+#song a{color:var(--sea)}
+#song button:hover{box-shadow:inset 0 0 0 1px #e2fdfb99}
+@media(max-width:370px){
+ #song .transport button{font-size:13px;padding:0 12px;min-width:78px}
+ #song .tag{letter-spacing:.08em}#song .tag:before{display:none}#songBar{font-size:10px}#places button{font-size:13px}#songInfo{font-size:16px}
+}
+@media(max-height:715px){
+ #song .tag{padding-top:13px}#song h2{font-size:35px}
+ #songArt{margin-top:-5px;margin-bottom:-6px;max-height:29svh;object-fit:contain}
+ #faders{margin:6px 0}#songInfo{margin:9px 0}#song details{padding:6px 0}
+}
+</style>
+<dialog id="song" aria-labelledby="songName">
+ <button id="songClose" aria-label="Close listening room">×</button>
+ <div class="tag">Ancestown · Listening room</div>
+ <h2 id="songName">The Other Bank</h2>
+ <canvas id="songArt" width="1280" height="540" aria-label="Pitch trails of the three voices inside the whale"></canvas>
+ <div class="transport">
+  <button id="songPlay" autofocus>Play</button>
+  <button id="songCall">Call whale</button>
+  <span id="songBar">7/8</span>
+ </div>
+ <p id="songInfo" role="status"></p>
+ <div id="places" role="group" aria-label="Arrangement"></div>
+ <div id="faders"></div>
+ <div id="scoreFile">
+  <span>16 bars · Stereo WAV</span>
+  <button id="bounce">Render mix ↓</button>
+  <a id="downloadTake" hidden>Save WAV ↓</a>
+ </div>
+ <details>
+  <summary>About the instruments &amp; your mix</summary>
+  <p>These levels carry over to your swim on this device. Turn all three down to hear just the water, the heart and your kin. The arrangement changes at the next bar. Render mix makes a fresh one-minute recording from the start of the selected arrangement, with the automatic calls. It leaves out manual calls.</p>
+  <p>Four bars of 7/8 to a contraction. Rattle writes the notes, chooses the strings and bends the voice of an imaginary whale. A call waits for the last breath to finish.</p>
+  <p>Piano and guitar from Studio, modelled by John O’Laughlin’s pfsynth (MIT). Guitar body by Manuel Contreras, Madrid, 1971. <a href="https://zenodo.org/records/4604577" target="_blank" rel="noopener">Robert Mores, measured guitars, g34</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), normalized and convolved with the strings and room.</p>
+ </details>
+</dialog>

@@ -2095,6 +2095,22 @@
       ],
       "note": "Genome gazing: learn to read raw DNA, then go looking. Landing at / with an eight-step introduction whose figures are computed from stored reference sequence; three instruments: window/ (64,000 letters from NCBI, six frames, dot plot, lags, blind reading, marks), drill/ (320 practice stretches with hidden answers), loom/ (period, phase, glyph and layout as independent controls). Thin assets Worker (worker `gaze`, plain route gaze.mino.mobi/*). No build, no D1, no secrets; the browser talks only to NCBI E-utilities. (full description: gaze/CLAUDE.md)",
       "status": "ROUTE SURFACE (2026-12-19): plain route gaze.mino.mobi/*, no custom-domain slot. deploy-gaze.yml runs the four selftests, then scripts/route-dns.mjs, then fails unless the host serves. Began as cell/gaze/ on the same day and moved out before it ever deployed."
+    },
+    {
+      "surface": "ances",
+      "dir": "ances",
+      "endpoint": "ances.mino.mobi",
+      "type": "frontend",
+      "branch": "claude/ancestown",
+      "uses": [
+        "auth.mino.mobi"
+      ],
+      "provides": null,
+      "note": "Ancestown. Swim out of a whale as a luminous krill. A city made of ancestors, a shell mortgage and a maze of living flesh (full description: ances/CLAUDE.md)",
+      "paths": [
+        "ances/**",
+        ".github/workflows/deploy-ances.yml"
+      ]
     }
   ],
   "unmanaged": {

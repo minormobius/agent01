@@ -1,0 +1,64 @@
+-- A certificate for the two tube paths, in hundredths of a body length.
+-- Maze is generated from the actual endpoints and radii in tide/src/lib.rs.
+pub mod Maze
+
+from Prim.Native.Nat use ℕ, ◌+◌, ◌*◌, ◌≤◌, ◌<◌
+from native.Nat use mul-le-mul_right
+from Passage.Maze use Tunnel, town, mouth
+use Passage.Maze as M
+
+-- Interpolate the endpoint radii a and b with nonnegative weights l and r.
+-- Multiply through by l+r to avoid rounding. The pressure can take ANY
+-- value between slack and full squeeze. Even allowing a deviation of 74
+-- from the axis, the radius stays above the roughness cutoff of 140.
+abbrev pub Open : ℕ → ℕ → Type 0
+Open a b =
+    (l r drift squeeze : ℕ) → 1 ≤ l + r → drift ≤ 74 → squeeze ≤ 64 →
+    ((140 + drift) * (l + r) < a * l + b * r)
+    × ((49 + squeeze + drift) * (l + r) < a * l + b * r)
+
+pass : (a b : ℕ) → 215 ≤ a → 215 ≤ b → Open a b
+pass a b ha hb l r drift squeeze nonzero near bounded =
+    (omega (mul-le-mul_right l ha, mul-le-mul_right r hb,
+            mul-le-mul_right (l + r) near),
+     omega (mul-le-mul_right l ha, mul-le-mul_right r hb,
+            mul-le-mul_right (l + r) near, mul-le-mul_right (l + r) bounded))
+
+-- A pressure-independent invariant on the protected part of a passage.
+pub swimmer-fits : (clearance squeeze : ℕ) → 140 < clearance → squeeze ≤ 64 →
+    49 + squeeze + 28 ≤ clearance
+swimmer-fits clearance squeeze roomy bounded = omega
+
+pub data Route : ℕ → ℕ → Type 0 where
+  done : {x : ℕ} → Route x x
+  swim : {x y z a b : ℕ} → Tunnel x y a b → Open a b → Route y z → Route x z
+
+pub left : Route town mouth
+left =
+  swim M.leg0 (pass 690 810 omega omega) (
+  swim M.leg1 (pass 810 590 omega omega) (
+  swim M.leg2 (pass 590 350 omega omega) (
+  swim M.leg3 (pass 350 260 omega omega) (
+  swim M.leg4 (pass 260 310 omega omega) (
+  swim M.leg5 (pass 310 245 omega omega) (
+  swim M.leg6 (pass 245 325 omega omega) (
+  swim M.leg17 (pass 325 265 omega omega) (
+  swim M.leg18 (pass 265 290 omega omega) (
+  swim M.leg19 (pass 290 215 omega omega) (
+  swim M.leg20 (pass 215 260 omega omega) (
+  done)))))))))))
+
+pub right : Route town mouth
+right =
+  swim M.leg0 (pass 690 810 omega omega) (
+  swim M.leg1 (pass 810 590 omega omega) (
+  swim M.leg2 (pass 590 350 omega omega) (
+  swim M.leg7 (pass 350 245 omega omega) (
+  swim M.leg8 (pass 245 325 omega omega) (
+  swim M.leg9 (pass 325 230 omega omega) (
+  swim M.leg10 (pass 230 325 omega omega) (
+  swim M.leg17 (pass 325 265 omega omega) (
+  swim M.leg18 (pass 265 290 omega omega) (
+  swim M.leg19 (pass 290 215 omega omega) (
+  swim M.leg20 (pass 215 260 omega omega) (
+  done)))))))))))

@@ -3223,6 +3223,14 @@
           "note": "Imp (DSPy in Elixir) measured from outside; the A/B ballot lives at /vote/"
         },
         {
+          "u": "ances.mino.mobi",
+          "action": "new",
+          "kind": "game",
+          "domain": "games",
+          "wing": "play",
+          "note": "a krill swims out of a whale through a maze of contracting flesh"
+        },
+        {
           "u": "hyperball.mino.mobi",
           "action": "new",
           "kind": "game",

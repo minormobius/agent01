@@ -1,0 +1,90 @@
+<style>
+#townBtn{font:italic 18px Georgia,serif;padding:10px 0;color:#ffdaaa;border-bottom:1px solid #ffcb8180}
+#menuLinks{gap:clamp(13px,2vw,25px);align-items:center}
+#menuLinks #saveBtn{margin:0}
+#townHud,#hail{font:12px ui-monospace,monospace;position:absolute;color:var(--sea);background:#061f20d9;right:var(--g);top:calc(max(var(--g),env(safe-area-inset-top)) + 118px);padding:10px 12px;border:1px solid #83e8d08c}
+#hail{transform:translate(-50%,-100%);right:auto;white-space:nowrap;min-height:37px;border-radius:22px;border-color:currentColor;padding:7px 13px;background:#100917c9}
+#borough{--tint:#9df7e5;--rule:#eeb5794d;width:min(960px,96vw);max-width:none;max-height:94svh;overflow:auto;overscroll-behavior:contain;background:radial-gradient(ellipse at 11% 40%,#222d2f,#141017 71%);color:var(--paper);border:1px solid #e9b67f7a;padding:0;touch-action:pan-y;box-shadow:0 24px 140px #050308;scrollbar-color:#66454b #120d11;scrollbar-width:thin}
+#borough:focus{outline:none}#borough::backdrop{background:#09050ace;backdrop-filter:blur(5px)}
+#borough button:focus-visible{outline-offset:0}
+#streetBar,#rail{display:flex;align-items:center;gap:15px;background:#0f0b11;min-height:47px;padding:0 15px;border-bottom:1px solid var(--rule);font:12px ui-monospace,monospace}
+#streetBar{position:sticky;top:0;z-index:4}
+#streetBar button,#rail button{min-height:43px;color:var(--sea)}
+#streetBar #shut{font:26px Georgia;width:28px;color:var(--paper)}
+#coin{margin-left:auto;color:#ffda94;white-space:nowrap}
+#townLayout{display:grid;grid-template-columns:51% 1fr;align-items:center;min-height:435px}
+#streetView{position:relative;overflow:hidden;background:#150a16}
+#streetView svg{display:block;width:100%}
+#rail{justify-content:space-evenly;border:0;border-top:1px solid var(--rule);background:#100c13aa;gap:9px}
+#streetView .door{position:absolute;display:grid;place-items:end center;transform:translate(-50%,-66%);width:30%;height:29%}
+#streetView .door span{background:#100c13ed;border:1px solid currentColor;color:var(--door);padding:6px 12px;font:16px/1.1 Georgia,serif;box-shadow:0 4px 12px #09071387;border-radius:25px;white-space:nowrap}
+#streetView .door:hover span{box-shadow:0 0 18px var(--door)}
+#streetView .knock{animation:throb 3s ease-in-out infinite alternate}
+#streetView .listening{animation:suspend 4s ease-in-out infinite}
+@keyframes suspend{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+@keyframes throb{from{opacity:.82}to{opacity:1}}
+#streetView .replyGlow{opacity:.6}
+#streetView.flash .replyGlow,#streetView.flash .answering{opacity:1;filter:brightness(1.6) drop-shadow(0 0 6px var(--tint))}
+#streetView.flash{box-shadow:0 0 32px -8px var(--tint)}
+#visitor{padding:21px clamp(17px,2.7vw,32px) 24px;min-width:0}
+#visitor h2{font:normal clamp(34px,4.2vw,48px)/1.04 Georgia,serif;letter-spacing:-.04em;margin:8px 0 12px}
+#doorplate{font:11px/1.4 ui-monospace,monospace;color:var(--tint);letter-spacing:.1em;text-transform:uppercase}
+#quote,#visitor p{font:19px/1.39 Georgia,serif;margin:0 0 15px;text-wrap:pretty;overflow-wrap:anywhere}
+#quote b{color:var(--tint);font-weight:normal}
+#spoken{color:#f7d0ad;font:italic 15px/1.4 Georgia,serif;overflow-wrap:anywhere;margin-bottom:7px}
+#answers,#pulses,#hands{display:flex;flex-wrap:wrap;gap:7px}
+#answers button,#pulses button,#hands button,#ask button{color:#f5dfc8;min-height:42px;font:14px/1.25 system-ui,sans-serif;border:1px solid #edbd803d;background:#21181f;padding:10px 13px;text-align:left;flex:1 0 auto;max-width:100%}
+#answers button.lead{background:#132626;color:var(--tint);border-color:#83d8c672;flex-basis:100%}
+#answers button.job{display:block;flex-basis:100%;color:#ffdbab}
+#answers small{display:block;margin-top:5px;color:#c0d8ce;font:13px/1.35 system-ui,sans-serif}
+#answers button:disabled{opacity:.65;cursor:default}
+#answers button:enabled:hover,#ask button:hover,#hands button:hover,#pulses button:hover{border-color:var(--tint)}
+#ask{display:flex;margin-top:12px;border:1px solid var(--rule);background:#0e0b12}
+#ask input{background:none;color:var(--paper);font:16px system-ui,sans-serif;padding:10px 12px;flex:1;min-width:0;border:0;user-select:text}
+#ask button{flex:none;color:var(--tint);font:14px monospace;border:0}
+#hintLine,#signalLine{color:#e7c7b4;font:13px/1.5 system-ui,sans-serif;margin-top:12px}
+#signalLine{color:var(--tint);font:14px/1.5 ui-monospace,monospace;margin:11px 0}
+#pulses button,#hands button{color:var(--tint);text-align:center;min-width:40px;padding:8px}
+#hands{margin:0 0 15px}#hands [aria-pressed=true]{background:#2d3c3a;border-color:currentColor}
+#hands button{font-family:Georgia,serif;font-size:17px}
+@media(max-width:780px) and (orientation:portrait){
+ #borough{width:min(96vw,500px)}#townLayout{display:block;min-height:0}
+ #streetBar,#rail{gap:11px;min-height:43px;padding:0 10px;font-size:11px}
+ #visitor{padding:15px 16px 18px}#visitor h2{font-size:32px;margin:6px 0 9px}#quote,#visitor p{font-size:17px;margin-bottom:12px}
+ #streetView{margin:auto;max-width:54svh}
+ #streetView .door span{font-size:15px;padding:5px 10px}
+ #answers button,#pulses button,#hands button{font-size:13px;padding:9px 10px}
+ #answers button{min-height:40px}#hintLine{font-size:12px}
+}
+@media(max-width:460px){
+ #menuLinks #saveBtn{font-size:10px;letter-spacing:0}
+ #menuLinks #farmBtn,#townBtn{font-size:16px}
+ #menuLinks #farmBtn svg{display:none}
+ #townHud{top:calc(max(var(--g),env(safe-area-inset-top)) + 110px);padding:9px 10px;font-size:11px}
+}
+@media(max-width:365px){#menuLinks{gap:10px}#menuLinks #saveBtn{font-size:9px}#menuLinks #farmBtn,#townBtn{font-size:15px}}
+@media(max-height:540px) and (orientation:landscape){
+ #townLayout{grid-template-columns:45% 1fr;align-items:start;min-height:0}#streetView{max-width:65svh;margin:auto;position:sticky;top:47px}
+ #visitor{padding:12px 14px}#visitor h2{font-size:29px}#quote,#visitor p{font-size:16px}
+ #streetBar{min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){#streetView .listening,#streetView .knock{animation:none}}
+</style>
+<dialog id="borough" aria-labelledby="visiting">
+<div id="streetBar"><button id="homes">Homes</button><button id="requests">Favours</button><span id="coin"></span><button id="shut" aria-label="Close neighbourhood" autofocus>×</button></div>
+<div id="townLayout">
+<div id="streetView"></div>
+<div id="visitor">
+<div id="doorplate"></div>
+<h2 id="visiting"></h2>
+<div id="spoken" hidden></div>
+<div id="quote" aria-live="polite"></div>
+<div id="hands" hidden></div>
+<div id="answers"></div>
+<form id="ask" hidden><input id="question" autocomplete="off" placeholder="Ask about home, food, the sea…" maxlength="120" aria-label="Ask this neighbour"><button type="submit">Ask</button></form>
+<div id="signalLine" hidden></div><div id="pulses" hidden></div>
+<div id="hintLine" hidden></div>
+</div>
+</div>
+<div id="rail"><button id="hearth">Your room</button><button id="shop">Sedge’s stall</button><button id="worship">Temple</button></div>
+</dialog>
