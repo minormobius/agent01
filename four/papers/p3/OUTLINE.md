@@ -111,6 +111,9 @@ heats as ours: s ≈ 1.50–1.53 at G4X 5.7–6.5 (G 10⁻¹⁷); at G 10⁻²�
 5.2) and s 1.55. The strong force cuts both ways: stronger binds the band harder (no free nucleons to heat), weaker
 closes p + p.
 
+A possible fifth axis, not in this paper's scope: gravity's exponent η (pinned 1/r^η). The cold limit exists only at
+η = 1, so η < 1 could reopen thermonuclear explosions. Future work, see `../PLAN.md` § Future work.
+
 ## 9. Inventory (from a read of the code, 2026-12-11)
 | stage | treatment | missing |
 |---|---|---|

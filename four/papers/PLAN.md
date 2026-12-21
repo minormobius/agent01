@@ -51,11 +51,36 @@ against criteria written down before the runs that test it (the he3rerun pattern
 4. The chosen world's ladders on the runner, then explosion yields, then its abundance.
 5. The map paper written around the map, with the chosen world as its worked example.
 
+## Future work, not scheduled
+
+**Gravity's exponent η (PI, 2026-12-21: "very interesting but … future work").** Every result so far pins gravity at
+1/r, like the charge law. Under a pinned 1/r^η a self-gravitating ball balances as K·M^(Γ−2) ~ G·R^(d(Γ−1)−η) and is
+stable only for Γ₁ > 1 + η/d. Fully relativistic electrons have Γ = 1 + 1/d, so **a cold limit (Chandrasekhar's mass)
+exists only at η = 1, in any dimension**, and paper 4's ending (no ignition below the limit, collapse past it) rests on
+that. Expected, not computed:
+
+- η < 1 (e.g. ½; stability needs Γ₁ > 1.125 in 4D): relativistic electrons and radiation are stable, so there is no
+  cold limit. A heavier core is smaller and denser and its hottest state keeps rising, so a heavy enough core should
+  light element-8 ash while degenerate. That is a thermonuclear flash, the explosion route F01 closed, reopened by the law.
+- η = 1.5 (Γ₁ > 1.375): electrons fail before they are fully relativistic, so the turnover comes at lower density and
+  cores stay cooler. Radiation-dominated stars go unstable at lower mass. Gas keeps half today's margin (0.125, was 0.25).
+- η = 2, 4D's Gauss law (Γ₁ > 1.5): ordinary gas is marginal and no star is stable; the reason gravity was pinned.
+- Also: orbits stay stable for η < 2 but close only at η = 1, so other values give precessing rosettes (the orrery). The
+  limit's clean scaling with gravity's strength, N_Ch ∝ α_G^(−d/(d−1)), is itself an η = 1 result.
+
+Whether η is a choice: if gravity and charge share the vacuum, gravity's η is the charges', which paper 1 fixed at 1
+(bracketing atoms at 0.5 and 1.5). Moving gravity's alone would be a new **chosen** axis, a fifth beside s, G4X, G and
+Δm. Tools that exist: the shell kernel for any η (`atom/js/kernel.js` `k4eta`, `kEtaTab`, from paper 1) and the star
+code's law table (`atom/js/stars.js` `LAWS`). **First step when picked up** (sandbox, about an hour, nothing frozen
+touched): the cold sequence and hottest states at η = 0.75, 1, 1.25 and 1.5. Does a cold limit exist, and does
+element-8 ash light below it? Only if that moves the ending does it earn the full pipeline: zero-age tables, analogues,
+lives, ladders, all rebuilt at each η.
+
 ## Status
 
-| deliverable | where | state (2026-12-17) |
+| deliverable | where | state (2026-12-17, paper 4's row 2026-12-21) |
 |---|---|---|
-| 1 paper 4 | `papers/p2/` | rerun leg 4 of the 64 Ledoux tracks running (evolve4-33d, 9 stars); 5 stars held at zero age; regeneration waits on both |
+| 1 paper 4 | `papers/p2/` | (2026-12-21) regenerated, frozen, audited (A10 and a whole-paper review, both acted on); Astra asked to confirm for release (card c-077babf400d9c) |
 | 2 the map | `papers/p3/` | layers computed in the sandbox (windows, neutrino4 grid, Δm map); outline only, no draft |
 | 3 the chosen world | `p3/provenance.json` `chosenworld` | criteria registered; candidate comparison not run |
 | 4 the abundance | `abundance/` | the default world's from the earlier network; versioned, tagged files not built |
