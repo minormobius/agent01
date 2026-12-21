@@ -35,7 +35,7 @@ for (const f of pages) {
   h = h.replaceAll('src="../figures/', 'src="figures/').replaceAll('href="../figures/', 'href="figures/')
     .replaceAll(DRAFT_URL, URL) // the card's og:url and og:image
     .replace(/(<div class="p-venue">[^<]*?)version \d+, \d{4}-\d\d-\d\d/, `$1version ${n}, frozen ${date}`)
-    .replace(/(<div class="p-venue">[^<]*<\/div>)/, `$1\n${note}`);
+    .replace(h.includes('<div class="p-affils">') ? /(<div class="p-affils">[\s\S]*?<\/div>)/ : /(<div class="p-venue">[^<]*<\/div>)/, `$1\n${note}`);
   if (h === before || !h.includes(`Version ${n}, frozen`) || !h.includes(URL)) throw new Error(`${f}: the rewrite didn't take; build.mjs's markup may have changed`);
   if (/(?:href|src)="\.\.\/(?!\.\.\/|draft\/|live\/|OUTLINE\.md)/.test(h)) throw new Error(`${f}: a relative link still reaches outside the version`);
   writeFileSync(path.join(OUT, f), h);
