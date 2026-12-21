@@ -19,7 +19,7 @@ const cards = {
     caption: 'Voyager + Galileo',
     title: 'Interactive map of Europa',
     description:
-      'Zoom from a global mosaic to ridges in the ice. Find 129 named features, measure distances and explore stereo elevations from Galileo.',
+      'Explore Galileo imagery and stereo heights alongside simulated ice thickness, seafloor depth, currents and frost. Find where Jupiter is overhead.',
     alt: 'A pin marks Cilix Crater on a globe made from Voyager and Galileo imagery. A coordinate grid crosses the fractures of Rhadamanthys Linea and Yelland Linea.',
   },
   surface: {

@@ -3,15 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <title>Surface map — Europa Atlas</title>
+    <title>Surface map and physical layers — Europa Atlas</title>
     <!-- Share card -->
     <link rel="canonical" href="https://eu.mino.mobi/map/" />
-    <meta name="description" content="Zoom from a global mosaic to ridges in the ice. Find 129 named features, measure distances and explore stereo elevations from Galileo." />
+    <meta name="description" content="Explore Galileo imagery and stereo heights alongside simulated ice thickness, seafloor depth, currents and frost. Find where Jupiter is overhead." />
     <meta property="og:site_name" content="Europa Atlas" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://eu.mino.mobi/map/" />
     <meta property="og:title" content="Interactive map of Europa" />
-    <meta property="og:description" content="Zoom from a global mosaic to ridges in the ice. Find 129 named features, measure distances and explore stereo elevations from Galileo." />
+    <meta property="og:description" content="Explore Galileo imagery and stereo heights alongside simulated ice thickness, seafloor depth, currents and frost. Find where Jupiter is overhead." />
     <meta property="og:image" content="https://eu.mino.mobi/share/map.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
@@ -19,7 +19,7 @@
     <meta property="og:image:alt" content="A pin marks Cilix Crater on a globe made from Voyager and Galileo imagery. A coordinate grid crosses the fractures of Rhadamanthys Linea and Yelland Linea." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Interactive map of Europa" />
-    <meta name="twitter:description" content="Zoom from a global mosaic to ridges in the ice. Find 129 named features, measure distances and explore stereo elevations from Galileo." />
+    <meta name="twitter:description" content="Explore Galileo imagery and stereo heights alongside simulated ice thickness, seafloor depth, currents and frost. Find where Jupiter is overhead." />
     <meta name="twitter:image" content="https://eu.mino.mobi/share/map.jpg" />
     <meta name="twitter:image:alt" content="A pin marks Cilix Crater on a globe made from Voyager and Galileo imagery. A coordinate grid crosses the fractures of Rhadamanthys Linea and Yelland Linea." />
     <!-- /Share card -->
@@ -27,6 +27,7 @@
     <link rel="stylesheet" href="/vendor/leaflet.css" />
     <link rel="stylesheet" href="/base.css" />
     <link rel="stylesheet" href="map.css" />
+    <link rel="stylesheet" href="layers.css" />
   </head>
   <body>
     <header>
@@ -73,15 +74,17 @@
             <svg viewBox="0 0 24 24"><path d="M1 18 9 5l5 8 3-5 6 10Zm5-8 3 2 3-2" /></svg>Terrain sites
             <span>9</span><svg viewBox="0 0 24 24"><path d="m6 10 6 6 6-6" /></svg>
           </button>
-          <button id="layers" title="Map layers" aria-label="Map layers" aria-expanded="false">
+          <button id="layers" title="Map overlays" aria-label="Map overlays" aria-expanded="false">
             <svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5" /></svg>
           </button>
+          <button id="findJupiter" title="Go to the sub-Jovian point"><i class="planet"></i>Jupiter</button>
         </div>
         <div class="panel list" id="sites" hidden></div>
         <div class="panel" id="options" hidden>
           <label><input type="checkbox" id="names" checked />Place names</label>
           <label><input type="checkbox" id="markers" checked />Terrain sites</label>
           <label><input type="checkbox" id="detail" checked />Regional imagery</label>
+          <label><input type="checkbox" id="jovian" checked />Jupiter marker</label>
           <label><input type="checkbox" id="grid" />Coordinate grid</label>
           <details>
             <summary>Galileo image index</summary>
@@ -89,6 +92,87 @@
           </details>
         </div>
       </div>
+      <section class="panel" id="key" aria-label="Layer legend" hidden>
+        <div class="row">
+          <span id="sourceTag" class="mono"></span>
+          <button id="closeLayer" title="Return to imagery" aria-label="Return to imagery">×</button>
+        </div>
+        <div class="row"><strong id="fieldName"></strong><output id="reading"></output></div>
+        <div id="scaleBar"></div>
+        <div class="row ticks"><span></span><span></span><span></span></div>
+        <div class="row" id="modelTools">
+          <button id="explain" aria-expanded="false" aria-controls="facts">
+            Layer details <span>⌄</span>
+          </button>
+          <span id="scenario"></span>
+        </div>
+        <div id="facts" hidden>
+          <p id="definition"></p>
+          <details id="buoyancy">
+            <summary>How much does buoyancy matter?</summary>
+            <p>
+              In the floating limit, another kilometer of ice raises the surface by 83 m and lowers the base
+              by 917 m. An intact shell can support some of that load.
+            </p>
+            <p>
+              Of 158,760 Conamara trials, 71 matched the travel and rotation summaries. Removing slope-driven
+              spreading or cyclic contact slip left zero matches. This tests our assumptions about motion.
+            </p>
+            <a href="flotation.zip" download>Download this follow-up test ↓</a>
+          </details>
+          <div id="worldChoice">
+            <label>Parent draw<select id="draw" aria-label="Parent draw"></select></label>
+            <label
+              >Tidal onset<select id="onset">
+                <option value="0.5">Early · 0.5 Gyr</option>
+                <option value="3.5">Late · 3.5 Gyr</option>
+              </select></label
+            >
+          </div>
+          <label
+            >Opacity<input id="blend" type="range" value="86" min="0" max="100" aria-label="Layer opacity"
+          /></label>
+          <div class="row">
+            <a id="sourceModel"></a><a href="methods.md" target="_blank" rel="noopener">Methods</a>
+          </div>
+        </div>
+        <div id="loadingLayer" role="status" hidden>Calculating…</div>
+      </section>
+      <nav id="deck" class="panel" aria-label="Map layers">
+        <button id="browse" aria-haspopup="dialog" aria-label="All map layers">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1.4" />
+            <rect x="14" y="3" width="7" height="7" rx="1.4" />
+            <rect x="3" y="14" width="7" height="7" rx="1.4" />
+            <rect x="14" y="14" width="7" height="7" rx="1.4" />
+          </svg>
+          All layers
+        </button>
+        <div id="favorites"></div>
+      </nav>
+      <dialog id="library" class="panel" aria-labelledby="catalogTitle">
+        <div class="row">
+          <h2 id="catalogTitle">Map layers</h2>
+          <button id="dismiss" aria-label="Close layer library">×</button>
+        </div>
+        <div id="catalog">
+          <section>
+            <h3>Spacecraft data</h3>
+            <div id="imagery">
+              <button data-layer="surface"><i></i>Surface imagery</button>
+              <button id="pickSite"><i></i>Stereo elevations</button>
+            </div>
+          </section>
+        </div>
+        <p>
+          Subsurface relief and ice motion are simulated. Thermal inputs include gaps filled with regional
+          estimates.
+        </p>
+      </dialog>
+      <aside id="probePanel" class="panel" hidden aria-label="Selected point">
+        <button id="unpin" aria-label="Close selected point">×</button>
+        <div class="leaflet-popup-content" id="probe" aria-live="polite"></div>
+      </aside>
       <div id="widget" class="panel" hidden>
         <div class="row">
           <strong id="siteName"></strong><button id="closeSite" aria-label="Close terrain">×</button>
@@ -138,7 +222,7 @@
       <div id="notice" role="status" class="panel" hidden></div>
       <footer>
         <div id="scale"></div>
-        <span id="coords"></span><a href="/#data">NASA · USGS · IAU</a>
+        <span id="coords"></span><span id="alt"></span><a id="credit" href="/#data">NASA · USGS · IAU</a>
       </footer>
     </main>
     <script src="/vendor/leaflet.js"></script>

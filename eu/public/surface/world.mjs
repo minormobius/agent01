@@ -31,7 +31,7 @@ export function frame(lat, lon) {
       b = (lo - lon) * rad;
     return [R * Math.cos(a) * Math.sin(b), R * (sp * Math.cos(a) * Math.cos(b) - cp * Math.sin(a))];
   }
-  return { point, coords, local, up: [0, 1, 0], axis: [0, sp, -cp], jupiter: [-sl, cp * cl, -sp * cl] };
+  return { point, coords, local, up: [0, 1, 0], axis: [0, sp, -cp], jupiter: [-sl, cp * cl, sp * cl] };
 }
 
 function hash(i) {

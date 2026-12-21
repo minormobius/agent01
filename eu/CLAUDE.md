@@ -253,3 +253,21 @@ new proof, checking the version and page choices. For an unchanged proof,
 `node share/metadata.cjs --write` restores just the HTML metadata without a
 browser. Keeping this site step separate preserves the frozen source ZIP.
 Run `node atlas.selftest.mjs` to check metadata and image sizes before deploying.
+
+## Map layers and flotation
+
+The atlas at /map/ keeps spacecraft imagery and local stereo distinct from
+the 36 additional fields in public/map/catalog.mjs. Share links use layer,
+draw, onset and opacity alongside view, pin, path and display toggles. The
+default is early draw 110. The 540 paired parent settings come from
+public/ice/forcing.json. A worker evaluates the actual endpoint solvers
+and only integrates sediment history when needed. The frost grid is the
+independent fixed run. The Conamara regions show nearest synthetic blocks.
+Mean Jupiter geometry uses east-positive longitude and the walker's local
+east/up/south frame. Run node map.test.mjs and node atlas.selftest.mjs.
+
+The flotation sensitivity check is a separate follow-up to frozen 0.4.
+From eu run node papers/flotation/study.mjs --check to test the archived
+result. To prepare a new comparison run without --check and rebuild with
+python3 papers/flotation/package.py. Keep public/map/methods.md, the map
+legend and the tests consistent. The original paper archive is unchanged.

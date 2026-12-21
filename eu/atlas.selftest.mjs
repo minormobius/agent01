@@ -1,3 +1,4 @@
+import './map.test.mjs';
 import './layers.test.mjs';
 import './frost.test.mjs';
 import './ocean.test.mjs';

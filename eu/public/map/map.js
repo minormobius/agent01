@@ -1,3 +1,6 @@
+import { atlas } from './atlas.mjs';
+import { jupiter } from './fields.mjs';
+import { format } from './catalog.mjs';
 import { loadMath } from './numeric.mjs';
 const $ = (id) => document.getElementById(id);
 const mod = (x) => ((x % 360) + 360) % 360;
@@ -45,7 +48,7 @@ const map = L.map('map', {
   zoomControl: false,
   attributionControl: false,
   zoomSnap: 0.1,
-  minZoom: 0,
+  minZoom: Math.min(0, Math.log2(innerWidth / 1280)),
   maxZoom: 11,
   maxBounds: [
     [-90, -540],
@@ -56,13 +59,22 @@ const map = L.map('map', {
   fadeAnimation: false,
   worldCopyJump: false,
 });
-L.tileLayer('/tiles/{z}-{x}-{y}.webp', { tileSize: 640, maxNativeZoom: 4, maxZoom: 11, keepBuffer: 1 }).addTo(
-  map,
-);
+L.tileLayer('/tiles/{z}-{x}-{y}.webp', {
+  tileSize: 640,
+  minZoom: -3,
+  minNativeZoom: 0,
+  maxNativeZoom: 4,
+  maxZoom: 11,
+  keepBuffer: 1,
+}).addTo(map);
 const labels = L.layerGroup().addTo(map),
   grid = L.layerGroup().addTo(map),
   route = L.layerGroup().addTo(map);
 const photos = new Map();
+map.createPane('regional').style.zIndex = 350;
+map.createPane('selected').style.zIndex = 630;
+let layers, feature;
+
 let site = null,
   overlay = null,
   elevation = true,
@@ -78,7 +90,10 @@ function shift(s) {
 }
 function globalView() {
   leaveSite();
-  map.setView([5, 145], Math.max(0.35, Math.log2(map.getSize().y / 640) + 0.14), { animate: false });
+  const { x, y } = map.getSize();
+  const z = Math.max(0.35, Math.log2(y / 640) + 0.14);
+  const center = x < 800 ? 98 : Math.min(145, ((x / 2 - 96) * 180) / (640 * 2 ** z));
+  map.setView([5, center], z, { animate: false });
 }
 function closeMenus() {
   for (const id of ['results', 'sites', 'options']) $(id).hidden = true;
@@ -99,11 +114,13 @@ document.addEventListener('pointerdown', (e) => {
   if (!e.target.closest('#searchBox,#left')) closeMenus();
 });
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
+  if (e.key === 'Escape' && !$('library').open) {
     closeMenus();
     $('q').blur();
     if (measuring) toggleMeasure();
     if (picking) togglePick();
+    closeProbe();
+    layers?.collapse();
   }
 });
 $('plus').onclick = () => map.zoomIn();
@@ -111,7 +128,15 @@ $('minus').onclick = () => map.zoomOut();
 $('reset').onclick = () => {
   if (measuring) toggleMeasure();
   if (picking) togglePick();
-  globalView();
+  if (layers?.regional) {
+    closeProbe();
+    layers.focusRegion();
+  } else {
+    leaveSite();
+    map.setView([0, 120], Math.log2(Math.min(map.getSize().x / 1280, map.getSize().y / 640)), {
+      animate: false,
+    });
+  }
 };
 
 function regional() {
@@ -123,7 +148,11 @@ function regional() {
       const key = im.id + ':' + Math.round(box[0][1]);
       show.add(key);
       if (!photos.has(key)) {
-        const tile = L.imageOverlay('/data/' + im.id + '.webp', box, { className: 'detail', zIndex: i + 1 });
+        const tile = L.imageOverlay('/data/' + im.id + '.webp', box, {
+          pane: 'regional',
+          className: 'detail',
+          zIndex: i + 1,
+        });
         tile.on('error', () => toast('Regional image could not load.'));
         photos.set(key, tile.addTo(map));
       }
@@ -142,6 +171,7 @@ for (const im of [...images].reverse()) {
   btn.onclick = () => {
     closeMenus();
     leaveSite();
+    layers.surface();
     $('detail').checked = true;
     map.fitBounds(im.box, { padding: [20, 50], animate: false });
     if (map.getZoom() < 4) map.setZoom(4);
@@ -193,6 +223,31 @@ function annotate() {
     }
   }
   const occupied = [];
+  if ($('jovian').checked) {
+    for (let x = 360 * Math.ceil(b.getWest() / 360); x <= b.getEast(); x += 360) {
+      const p = L.latLng(0, x);
+      if (!b.contains(p)) continue;
+      const pixel = map.latLngToContainerPoint(p);
+      occupied.push({ x: pixel.x - 15, y: pixel.y, w: 154 });
+      const icon = L.divIcon({
+        html: '<i class="planet"></i><span>Jupiter overhead</span>',
+        className: 'overhead',
+        iconAnchor: [12, 12],
+        iconSize: null,
+      });
+      L.marker(p, {
+        icon,
+        interactive: !measuring,
+        keyboard: !measuring,
+        title: 'Mean sub-Jovian point',
+        zIndexOffset: 800,
+      })
+        .on('click', () => inspect(p))
+        .addTo(labels);
+    }
+  }
+  const model = layers && layers.layer !== 'surface';
+
   function mark(p, name, spot, click) {
     if (!b.contains(p)) return;
     const { x, y } = map.latLngToContainerPoint(p),
@@ -210,22 +265,30 @@ function annotate() {
       .on('click', click)
       .addTo(labels);
   }
-  if ($('markers').checked)
+  if ($('markers').checked && !layers?.regional)
     for (const s of sites) {
-      if ((s.id === 'inset' && z < 6) || s === site || (site && L.latLngBounds(site.box).contains(pos(s))))
+      if (
+        (z < -0.5 && s.id !== 'conamara') ||
+        (s.id === 'inset' && z < 6) ||
+        s === site ||
+        (site && L.latLngBounds(site.box).contains(pos(s)))
+      )
         continue;
       const p = pos(s);
       p.lng = near(p.lng);
-      mark(p, s.name, true, () => visit(s, true));
+      mark(p, s.name, true, () => (model ? inspect(p) : visit(s, true)));
     }
-  if ($('names').checked)
+  if ($('names').checked && !layers?.regional)
     for (const f of [...places].sort((a, b) => b.size - a.size)) {
+      if ((model && z < 3 && f.size < 500 / 2 ** z) || (z < 0 && f.size < 250)) continue;
       const p = L.latLng(f.lat, near(f.lon));
       if (site && elevation && L.latLngBounds(shift(site)).contains(p)) continue;
       mark(p, f.name, false, () => inspect(p, f));
     }
 }
 function status(p) {
+  layers?.hover(pin ?? p);
+  p = pin ?? p;
   $('coords').textContent = Math.abs(p.lat) > 90 ? 'Outside map' : coord(p, 4);
 }
 function refresh() {
@@ -233,16 +296,18 @@ function refresh() {
   annotate();
   const c = map.getCenter();
   status(c);
-  const kmPx = (math.kilometers(rad) * Math.cos(c.lat * rad) * 180) / (640 * 2 ** map.getZoom());
-  const base = 10 ** Math.floor(Math.log10(125 * kmPx));
-  const km = [5, 2, 1].map((v) => base * v).find((v) => v / kmPx <= 125);
+  const kmPx =
+    (math.kilometers(rad) * Math.max(0.00001, Math.cos(c.lat * rad)) * 180) / (640 * 2 ** map.getZoom());
+  const limit = innerWidth < 620 ? 86 : 125;
+  const base = 10 ** Math.floor(Math.log10(limit * kmPx));
+  const km = [5, 2, 1].map((v) => base * v).find((v) => v / kmPx <= limit);
   $('scale').style.width = km / kmPx + 'px';
   $('scale').textContent = km < 1 ? Math.round(km * 1000) + ' m' : Math.round(km) + ' km';
   if (overlay) overlay.setBounds(shift(site));
 }
 map.on('moveend resize', refresh);
 map.on('mousemove', (e) => status(e.latlng));
-for (const id of ['markers', 'grid', 'detail', 'names']) $(id).onchange = refresh;
+for (const id of ['markers', 'grid', 'detail', 'names', 'jovian']) $(id).onchange = refresh;
 
 // Color each original post, explicitly keeping no-data transparent.
 // Northwest illumination is for visual contrast only; the probe reads the grid.
@@ -295,11 +360,12 @@ function leaveSite() {
   overlay = site = null;
   $('profile').hidden = true;
   $('widget').hidden = true;
-  map.closePopup();
+  closeProbe();
   if (map.getZoom() !== undefined) annotate();
 }
 $('closeSite').onclick = leaveSite;
 async function visit(s, visible = true, fit = true) {
+  layers.surface();
   if (measuring) toggleMeasure();
   if (picking) togglePick();
   closeMenus();
@@ -349,11 +415,12 @@ for (const s of sites) {
 function surfaceURL(p) {
   const q = new URLSearchParams({ lat: p.lat.toFixed(7), lon: mod(p.lng).toFixed(7) });
   if (site && L.latLngBounds(shift(site)).contains(p)) q.set('site', site.id);
+  if (layers.layer !== 'surface') for (const [k, v] of Object.entries(layers.options())) q.set(k, v);
   return '/surface/?' + q;
 }
 function togglePick() {
   if (measuring) toggleMeasure();
-  map.closePopup();
+  closeProbe();
   closeMenus();
   picking = !picking;
   $('map').classList.toggle('picking', picking);
@@ -363,11 +430,42 @@ function togglePick() {
 }
 $('walk').onclick = togglePick;
 
+let dot;
+function closeProbe() {
+  if (dot) dot.remove();
+  dot = pin = feature = null;
+  $('probePanel').hidden = true;
+  if (map.getZoom() !== undefined) status(map.getCenter());
+}
+$('unpin').onclick = closeProbe;
 function inspect(p, f) {
-  map.closePopup();
+  const preserve = pin === p;
+  if (dot) dot.remove();
   pin = p;
+  dot = L.circleMarker(p, {
+    pane: 'selected',
+    radius: 7,
+    weight: 3,
+    fillColor: '#ff794d',
+    fillOpacity: 1,
+    color: '#fff',
+    interactive: false,
+  }).addTo(map);
+  if (!preserve && innerWidth <= 810) layers.collapse();
+
+  feature = f;
   const content = document.createElement('div');
-  content.innerHTML = '<h3>' + escapeText(f ? f.name : 'Surface point') + '</h3>' + coord(p, 4);
+  content.innerHTML =
+    '<h3>' +
+    escapeText(
+      f
+        ? f.name
+        : Math.abs(p.lat) < 1e-6 && Math.abs(mod(p.lng)) < 1e-6
+          ? 'Jupiter overhead'
+          : 'Surface point',
+    ) +
+    '</h3>' +
+    coord(p, 4);
   if (f)
     content.innerHTML +=
       '<p>' +
@@ -378,6 +476,7 @@ function inspect(p, f) {
       '</p><a target="_blank" rel="noopener" href="https://planetarynames.wr.usgs.gov/Feature/' +
       f.id +
       '">IAU entry ↗</a>';
+  content.innerHTML += layers.describe(p);
   const options = sites.filter((s) => L.latLngBounds(shift(s)).contains(p));
   const value = site ? sample(site, p) : null;
   if (value !== null) {
@@ -387,7 +486,7 @@ function inspect(p, f) {
       ' m · local height</p>' +
       escapeText(site.name) +
       (site.usgs ? '<p>USGS models have 36–100 m vertical precision across sites.</p>' : '');
-  } else if (!options.length || options.includes(site))
+  } else if (layers.layer === 'surface' && (!options.length || options.includes(site)))
     content.innerHTML +=
       '<p>No elevation here in ' + (options.includes(site) ? escapeText(site.name) : 'this atlas') + '.</p>';
   for (const s of options.filter((o) => o !== site)) {
@@ -401,24 +500,35 @@ function inspect(p, f) {
   walk.href = surfaceURL(p);
   walk.textContent = 'Simulated surface view →';
   content.append(walk);
+  const planet = jupiter(p.lat, p.lng);
+  if (planet.altitude >= -1e-8) {
+    const face = document.createElement('a');
+    face.href =
+      surfaceURL(p) +
+      '&h=' +
+      (planet.bearing ?? 0).toFixed(2) +
+      '&p=' +
+      Math.min(87, planet.altitude).toFixed(2);
+    face.textContent = 'Look toward Jupiter →';
+    content.append(face);
+  }
   const frost = document.createElement('a');
   frost.className = 'surfaceLink';
   frost.href = surfaceURL(p).replace('/surface/', '/frost/');
   frost.textContent = 'Shade and temperature →';
   content.append(frost);
-  const small = innerWidth < 700;
-  L.popup({
-    maxHeight: Math.max(135, innerHeight - (small && site ? 420 : 235)),
-    autoPanPaddingTopLeft: [12, 72],
-    autoPanPaddingBottomRight: [15, small && site ? 270 : 50],
-    maxWidth: 245,
-    minWidth: 185,
-  })
-    .setLatLng(p)
-    .setContent(content)
-    .openOn(map);
+  $('probe').replaceChildren(content);
+  $('probePanel').hidden = false;
+  $('probePanel').scrollTop = 0;
+  if (!preserve && innerWidth <= 810 && map.getZoom() > 1) {
+    map.panInside(p, {
+      paddingTopLeft: [26, 90],
+      paddingBottomRight: [68, Math.min(420, map.getSize().y * 0.54)],
+      animate: false,
+    });
+  }
+  status(p);
 }
-map.on('popupclose', () => (pin = null));
 map.on('click', (e) => {
   closeMenus();
   if (Math.abs(e.latlng.lat) > 90) return;
@@ -453,6 +563,8 @@ function matches() {
     const p = L.latLng(+pair[1] * (pair[2] === 's' ? -1 : 1), mod(+pair[3] * (pair[4] === 'w' ? -1 : 1)));
     result(coord(p), 'Coordinates', () => locate(p));
   }
+  if (q && ['jupiter', 'sub-jovian point', 'subjovian'].some((s) => s.startsWith(q)))
+    result('Jupiter overhead', '0° N, 0° E', findJupiter);
   if (q)
     for (const s of sites.filter((s) => normalize(s.name).includes(q)))
       result(s.name, 'Terrain', () => visit(s));
@@ -463,6 +575,20 @@ function matches() {
   }
   if (!list.children.length) list.innerHTML = '<p>No match. Try Pwyll or -25.2, 88.6</p>';
 }
+function findJupiter() {
+  if (measuring) toggleMeasure();
+  if (picking) togglePick();
+  closeMenus();
+  if (layers.regional) layers.surface();
+  leaveSite();
+  $('q').value = '';
+  $('jovian').checked = true;
+  const p = L.latLng(0, near(0));
+  map.setView(p, 1.2, { animate: false });
+  annotate();
+  inspect(p);
+}
+$('findJupiter').onclick = findJupiter;
 function locate(p, f) {
   if (measuring) toggleMeasure();
   if (picking) togglePick();
@@ -492,7 +618,7 @@ function arc(a, b) {
 function profile(path, total) {
   const box = $('profile');
   box.hidden = true;
-  if (!site?.values || !total) return;
+  if ((!site?.values && !layers?.grid) || !total) return;
   const heights = [];
   let sum = 0;
   for (let i = 1; i < path.length; i++) {
@@ -502,8 +628,10 @@ function profile(path, total) {
     const steps = Math.max(1, Math.ceil((600 * length) / total));
     for (let j = 0; j <= steps; j++) {
       const t = j / steps;
-      const v = sample(site, { lat: a.lat + (b.lat - a.lat) * t, lng: a.lng + (b.lng - a.lng) * t });
-      heights.push([(sum + t * length) / total, v]);
+      const lat = a.lat + (b.lat - a.lat) * t,
+        lng = a.lng + (b.lng - a.lng) * t;
+      const v = layers.grid ? layers.grid.sample(lat, lng).value : sample(site, { lat, lng });
+      heights.push([(sum + t * length) / total, Number.isFinite(v) ? v : null]);
     }
     sum += length;
   }
@@ -531,6 +659,13 @@ function profile(path, total) {
   const [left, right] = box.querySelectorAll('span');
   left.textContent = 'Local height';
   right.textContent = Math.round(low) + ' to ' + Math.round(high) + ' m';
+  if (layers.grid) {
+    left.textContent = layers.grid.layer.name;
+    right.textContent =
+      layers.layer === 'mapped'
+        ? 'Coverage'
+        : format(layers.layer, low, false) + ' to ' + format(layers.layer, high);
+  }
   box.hidden = false;
 }
 function drawRoute() {
@@ -584,7 +719,7 @@ function toggleMeasure() {
   if (picking) togglePick();
   measuring = !measuring;
   points = [];
-  map.closePopup();
+  closeProbe();
   closeMenus();
   $('measure').classList.toggle('active', measuring);
   $('distance').hidden = !measuring;
@@ -605,6 +740,9 @@ $('share').onclick = async () => {
   const url = new URL(location.pathname, location.origin);
   const p = map.getCenter();
   url.searchParams.set('view', [p.lat.toFixed(6), mod(p.lng).toFixed(6), map.getZoom().toFixed(1)].join(','));
+  layers.write(url.searchParams);
+  for (const name of ['markers', 'names', 'jovian', 'grid', 'detail'])
+    if ($(name).checked !== $(name).defaultChecked) url.searchParams.set(name, +$(name).checked);
   if (site) url.searchParams.set('site', site.id);
   if (site && !elevation) url.searchParams.set('photo', '1');
   if (measuring && points.length > 0 && points.length <= 50) {
@@ -630,9 +768,30 @@ function param(key, n) {
 const view = param('view', 3),
   marker = param('pin', 2),
   selected = sites.find((s) => s.id === params.get('site'));
+for (const name of ['markers', 'names', 'jovian', 'grid', 'detail'])
+  if (params.has(name)) $(name).checked = params.get(name) === '1';
 if (view) map.setView(view.slice(0, 2), view[2]);
 else globalView();
-if (selected) await visit(selected, !params.has('photo'), !view);
+layers = atlas({
+  map,
+  L,
+  params,
+  closeMenus,
+  closeProbe,
+  leaveSite: () => {
+    if (site) leaveSite();
+  },
+  visitSites: () => $('surveys').click(),
+  refresh,
+  redraw: () => {
+    if (measuring) drawRoute();
+  },
+  restorePin: () => {
+    if (pin) inspect(pin, feature);
+  },
+});
+layers.startup();
+if (selected && layers.layer === 'surface') await visit(selected, !params.has('photo'), !view);
 if (marker) inspect(L.latLng(marker[0], near(marker[1])));
 
 const shared = params.get('path');
