@@ -5,7 +5,7 @@ import { defaultElastic, elasticOptions, halfWave } from './flexure.mjs';
 import { plateGuide } from './guide.mjs';
 import { regional, skyGrid, regionBounds, createRaster, overlay } from './raster.mjs';
 import { jupiter, location } from './fields.mjs';
-import { globe } from '../frost/globe.mjs';
+import { globe as frostGrid } from '../frost/globe.mjs';
 import { skin } from '../frost/patch.mjs';
 
 const $ = (id) => document.getElementById(id);
@@ -31,6 +31,7 @@ function control(title, key) {
 
 export function atlas({
   map,
+  globe,
   L,
   params,
   closeMenus,
@@ -44,7 +45,7 @@ export function atlas({
   toast,
   mobile,
 }) {
-  const drawing = overlay(map, L);
+  const drawing = overlay(map, L, globe);
   const fields = { jupiter: skyGrid() },
     rasters = new Map();
   let frostError = false,
@@ -104,7 +105,7 @@ export function atlas({
     return ['/ocean/?' + new URLSearchParams(input), 'Ocean model'];
   }
   function updateLink() {
-    const dest = modelLink(spot || map.getCenter());
+    const dest = modelLink(spot || (globe.active ? globe.center : map.getCenter()));
     $('sourceModel').hidden = !dest;
     if (dest) [$('sourceModel').href, $('sourceModel').textContent] = [dest[0], dest[1] + ' →'];
   }
@@ -221,7 +222,7 @@ export function atlas({
     m.textContent = key === 'mapped' ? '' : format(key, mid, false);
     h.textContent = (['loss', 'net'].includes(key) ? '≥ ' : '') + format(key, high);
     drawing.set(grid, info.flow && animate ? level : null);
-    hover(spot || map.getCenter());
+    hover(spot || (globe.active ? globe.center : map.getCenter()));
     updateLink();
     if (!$('distance').hidden) redraw();
     restorePin();
@@ -315,7 +316,12 @@ export function atlas({
       $('credit').textContent = 'NASA · USGS · IAU';
       $('credit').href = '/#data';
     } else {
-      if (fit && layers[key].regional && (!wasRegion || !map.getBounds().contains([9, 87]))) focusRegion();
+      if (
+        fit &&
+        layers[key].regional &&
+        (!wasRegion || (!globe.active && !map.getBounds().contains([9, 87])))
+      )
+        focusRegion();
       prepare();
       update();
     }
@@ -323,6 +329,7 @@ export function atlas({
     redraw();
   }
   function focusRegion() {
+    if (globe.active) return globe.focus(regionBounds);
     map.fitBounds(regionBounds, {
       paddingTopLeft: mobile.matches ? [18, 20] : [300, 85],
       paddingBottomRight: mobile.matches ? [58, 44] : [60, 135],
@@ -467,7 +474,7 @@ export function atlas({
         modelError = true;
         if (key !== 'surface' && !fixed(key)) failed('Missing model inputs. Reload to retry.');
       });
-    globe()
+    frostGrid()
       .then((w) => {
         for (const k of ['crystal', 'sinter']) w[k] = w[k].map((v) => v * 100);
         w.fresh = w.loss.map((v, k) => skin(v, w.arrival[k], w.dose[k]).fresh * 100);
@@ -576,6 +583,7 @@ export function atlas({
   }
   return {
     startup,
+    projection: () => drawing.set(grid, grid?.layer.flow && animate ? level : null),
     hover,
     describe,
     collapse: () => details(false),

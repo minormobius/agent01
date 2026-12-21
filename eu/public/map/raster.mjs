@@ -114,7 +114,7 @@ export function createRaster(key, data) {
 
 // Draw only the viewport, including wrapped copies. At high zoom keep
 // cell edges visible rather than suggesting extra resolution by smoothing.
-export function overlay(map, L) {
+export function overlay(map, L, globe) {
   const pane = map.createPane('fields');
   pane.style.zIndex = 380;
   pane.style.pointerEvents = 'none';
@@ -126,7 +126,7 @@ export function overlay(map, L) {
   let grid, queued, depth;
   function paint() {
     queued = false;
-    if (!grid) return;
+    if (!grid || globe.active) return;
     const { x: w, y: h } = map.getSize(),
       dpr = Math.min(devicePixelRatio, 2);
     const origin = map.containerPointToLatLng([0, 0]),
@@ -207,11 +207,13 @@ export function overlay(map, L) {
     set(data, level) {
       depth = level;
       grid = data;
-      canvas.hidden = !grid;
-      if (grid) paint();
+      globe.layer(grid, level);
+      canvas.hidden = !grid || globe.active;
+      if (grid && !globe.active) paint();
       else traces(null);
     },
     opacity(value) {
+      globe.opacity(value);
       canvas.style.opacity = value;
     },
   };

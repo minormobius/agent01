@@ -2,6 +2,12 @@
 
 [Open the map](https://eu.mino.mobi/map/) · [Read the paper](https://eu.mino.mobi/paper/) · [Ice methods](https://eu.mino.mobi/ice/methods.md) · [Reproduce the new flotation test](https://eu.mino.mobi/map/flotation.zip)
 
+## Turning the globe
+
+[Rotate Europa](https://eu.mino.mobi/map/?globe=1) with a drag or the arrow keys. Pinch, scroll or use the zoom buttons to move closer. Tap a point to read a value. The globe and flat map use the same imagery and grids, including the [moving current field](https://eu.mino.mobi/map/?globe=1&layer=current&motion=1). Share saves the projection, viewing direction and zoom along with the experiment.
+
+The globe uses an orthographic projection of a sphere with a radius of 1,560.8 km. North is up. The horizontal scale applies at the center. Distances look shorter toward the limb, where features turn out of view. The measuring tool follows great circles on the sphere. Heights change the overlay color only. The shading toward the edge of the imagery is a display effect, independent of modeled sunlight and temperature.
+
 ## Changing Europa’s history
 
 [Open History](https://eu.mino.mobi/map/?edit=1) from the layer strip or the legend of a simulated layer. The graph shows mean ice and liquid thickness from formation to today, sampled every 25 million years. Depth increases downward. The vertical mark shows when tidal heating starts. Each graph scales to that run’s thickest combined water and ice column.

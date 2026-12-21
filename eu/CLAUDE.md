@@ -275,6 +275,12 @@ Edited Conamara stencils must match papers/ice/forcing.mjs. Check the
 mapping with node history.test.mjs and the UI with
 `node map.history.test.cjs http://127.0.0.1:8126`.
 
+Use /map/?globe=1 to open the north-up orthographic globe. Its view tuple
+is latitude, east longitude and log2 magnification from a full disk. Check
+sphere.mjs with node globe.test.mjs. Serve public/ and run
+`ALL_LAYERS=1 node map.globe.test.cjs http://127.0.0.1:8126` to compare pins
+across all fields. The globe, flat view and walk share the same inputs.
+
 The flotation sensitivity check is a separate follow-up to frozen 0.4.
 From eu run node papers/flotation/study.mjs --check to test the archived
 result. To prepare a new comparison run without --check and rebuild with

@@ -1,0 +1,77 @@
+#projection {
+  color: #a2e5eb;
+  background: #12232d;
+  border: 1px solid #8ed6dc44;
+  border-radius: 10px;
+  padding: 0 13px;
+}
+#projection[aria-pressed='true'] {
+  color: #ffac88;
+  border-color: #ff91605c;
+  background: #281c19;
+}
+#projection[aria-pressed='false'] svg + svg,
+#projection[aria-pressed='true'] svg:first-child {
+  display: none;
+}
+#projection:hover {
+  color: white;
+}
+#globe {
+  position: absolute;
+  inset: 0 0 var(--tray, 0);
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at center, #121e29, #060b11 64%, #030609);
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  outline: 0;
+}
+#globe:focus-visible {
+  outline: 2px solid #ff9160;
+  outline-offset: -2px;
+}
+#globe:active {
+  cursor: grabbing;
+}
+#globe.aiming {
+  cursor: crosshair;
+}
+#globe canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#globeLabels button {
+  position: absolute;
+  transform: translateY(-50%);
+}
+#globeLabels .overhead {
+  color: #ffe1b9;
+  font-size: 12px;
+  text-shadow: 0 1px 3px black;
+}
+@media (max-width: 960px) {
+  #projection {
+    padding: 0 7px;
+  }
+  #projection span {
+    display: none;
+  }
+}
+@media (max-width: 620px) {
+  #projection {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+  }
+  #globeLabels .place {
+    font-size: 11px;
+  }
+  #globeLabels .spot {
+    font-size: 10px;
+  }
+}

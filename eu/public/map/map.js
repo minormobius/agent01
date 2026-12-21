@@ -1,3 +1,4 @@
+import { globeView } from './globe.mjs';
 import { atlas } from './atlas.mjs';
 import { jupiter } from './fields.mjs';
 import { format } from './catalog.mjs';
@@ -77,7 +78,8 @@ const labels = L.layerGroup().addTo(map),
 const photos = new Map();
 map.createPane('regional').style.zIndex = 350;
 map.createPane('selected').style.zIndex = 630;
-let layers, feature;
+let layers, feature, globe;
+let globePath = [];
 
 let site = null,
   overlay = null,
@@ -87,7 +89,8 @@ let site = null,
   points = [],
   pin = null;
 const pos = (s) => L.latLngBounds(s.box).getCenter();
-const near = (x, ref = map.getCenter().lng) => x + 360 * Math.round((ref - x) / 360);
+const center = () => (globe?.active ? globe.center : map.getCenter());
+const near = (x, ref = center().lng) => x + 360 * Math.round((ref - x) / 360);
 function shift(s) {
   const offset = near(pos(s).lng) - pos(s).lng;
   return s.box.map(([y, x]) => [y, x + offset]);
@@ -129,8 +132,8 @@ document.addEventListener('keydown', (e) => {
     layers?.collapse();
   }
 });
-$('plus').onclick = () => map.zoomIn();
-$('minus').onclick = () => map.zoomOut();
+$('plus').onclick = () => (globe.active ? globe.zoomBy(0.65) : map.zoomIn());
+$('minus').onclick = () => (globe.active ? globe.zoomBy(-0.65) : map.zoomOut());
 $('reset').onclick = () => {
   if (measuring) toggleMeasure();
   if (picking) togglePick();
@@ -139,6 +142,7 @@ $('reset').onclick = () => {
     layers.focusRegion();
   } else {
     leaveSite();
+    if (globe.active) return globe.look({ lat: 8, lng: 98 }, 0);
     map.setView([0, 120], Math.log2(Math.min(map.getSize().x / 1280, map.getSize().y / 640)), {
       animate: false,
     });
@@ -179,14 +183,18 @@ for (const im of [...images].reverse()) {
     leaveSite();
     layers.surface();
     $('detail').checked = true;
-    map.fitBounds(im.box, { padding: [20, 50], animate: false });
-    if (map.getZoom() < 4) map.setZoom(4);
+    if (globe.active) globe.focus(im.box);
+    else {
+      map.fitBounds(im.box, { padding: [20, 50], animate: false });
+      if (map.getZoom() < 4) map.setZoom(4);
+    }
     toast(im.id + ' · ' + im.step + ' m per pixel');
   };
   $('sequences').append(btn);
 }
 
 function annotate() {
+  if (globe?.active) return globe.invalidate();
   labels.clearLayers();
   grid.clearLayers();
   const b = map.getBounds(),
@@ -298,18 +306,22 @@ function status(p) {
   $('coords').textContent = Math.abs(p.lat) > 90 ? 'Outside map' : coord(p, 4);
 }
 function refresh() {
+  if (globe?.active) return globe.invalidate();
   regional();
   annotate();
   const c = map.getCenter();
   status(c);
   const kmPx =
     (math.kilometers(rad) * Math.max(0.00001, Math.cos(c.lat * rad)) * 180) / (640 * 2 ** map.getZoom());
+  scaleBar(kmPx);
+  if (overlay) overlay.setBounds(shift(site));
+}
+function scaleBar(kmPx) {
   const limit = innerWidth < 620 ? 86 : 125;
   const base = 10 ** Math.floor(Math.log10(limit * kmPx));
   const km = [5, 2, 1].map((v) => base * v).find((v) => v / kmPx <= limit);
   $('scale').style.width = km / kmPx + 'px';
   $('scale').textContent = km < 1 ? Math.round(km * 1000) + ' m' : Math.round(km) + ' km';
-  if (overlay) overlay.setBounds(shift(site));
 }
 map.on('moveend resize', refresh);
 map.on('mousemove', (e) => status(e.latlng));
@@ -339,6 +351,8 @@ function relief(s) {
     img.data[i * 4 + 3] = 255;
   });
   ctx.putImageData(img, 0, 0);
+  const [[sLat, west], [north, east]] = s.box;
+  s.color = { w: s.w, h: s.h, data: img.data, west, north, extent: east - west, height: north - sLat };
   return canvas.toDataURL();
 }
 function sample(s, p) {
@@ -378,7 +392,8 @@ async function visit(s, visible = true, fit = true) {
   leaveSite();
   site = s;
   $('q').value = '';
-  if (fit) {
+  if (fit && globe.active) globe.focus(s.box);
+  else if (fit) {
     map.fitBounds(s.box, {
       paddingTopLeft: mobile.matches ? [16, 18] : [340, 80],
       paddingBottomRight: mobile.matches ? [55, 44] : [80, 70],
@@ -429,6 +444,7 @@ function togglePick() {
   closeProbe();
   closeMenus();
   picking = !picking;
+  globe.invalidate();
   $('map').classList.toggle('picking', picking);
   $('walk').setAttribute('aria-pressed', String(picking));
   if (picking) toast('Pick a point to walk the simulated surface', 6000);
@@ -442,13 +458,15 @@ function closeProbe() {
   dot = pin = feature = null;
   $('probePanel').hidden = true;
   panelTop();
-  if (map.getZoom() !== undefined) status(map.getCenter());
+  globe?.invalidate();
+  if (map.getZoom() !== undefined) status(center());
 }
 $('unpin').onclick = closeProbe;
 function inspect(p, f) {
   const preserve = pin === p;
   if (dot) dot.remove();
   pin = p;
+  globe.invalidate();
   dot = L.circleMarker(p, {
     pane: 'selected',
     radius: 7,
@@ -528,7 +546,7 @@ function inspect(p, f) {
   $('probePanel').hidden = false;
   $('probePanel').scrollTop = 0;
   if (!preserve && mobile.matches) panelTop();
-  if (!preserve && mobile.matches && map.getZoom() > 1) {
+  if (!preserve && mobile.matches && !globe.active && map.getZoom() > 1) {
     map.panInside(p, {
       paddingTopLeft: [20, 22],
       paddingBottomRight: [64, 48],
@@ -537,18 +555,19 @@ function inspect(p, f) {
   }
   status(p);
 }
-map.on('click', (e) => {
+map.on('click', (e) => selectPoint(e.latlng));
+function selectPoint(p) {
   closeMenus();
-  if (Math.abs(e.latlng.lat) > 90) return;
+  if (Math.abs(p.lat) > 90) return;
   if (picking) {
     togglePick();
-    location.assign(surfaceURL(e.latlng));
+    location.assign(surfaceURL(p));
   } else if (measuring) {
     if (points.length >= 50) return toast('A path can contain up to 50 points.');
-    points.push(e.latlng);
+    points.push(p);
     drawRoute();
-  } else inspect(e.latlng);
-});
+  } else inspect(p);
+}
 
 function matches() {
   closeMenus();
@@ -592,7 +611,8 @@ function findJupiter() {
   $('q').value = '';
   $('jovian').checked = true;
   const p = L.latLng(0, near(0));
-  map.setView(p, 1.2, { animate: false });
+  if (globe.active) globe.look(p, 0);
+  else map.setView(p, 1.2, { animate: false });
   annotate();
   inspect(p);
 }
@@ -603,7 +623,8 @@ function locate(p, f) {
   leaveSite();
   $('q').value = f ? f.name : coord(p);
   const zoom = f && f.size ? Math.max(1, Math.min(7, Math.log2(2500 / f.size))) : 5;
-  map.setView(p, zoom, { animate: false });
+  if (globe.active) globe.look(p, Math.max(0, zoom - 1));
+  else map.setView(p, zoom, { animate: false });
   inspect(p, f);
 }
 $('q').oninput = $('q').onfocus = matches;
@@ -714,6 +735,8 @@ function drawRoute() {
     }).addTo(route);
   }
   L.polyline(path, { color: '#ff794d', weight: 3, interactive: false }).addTo(route);
+  globePath = path;
+  globe.invalidate();
   profile(path, total);
   $('total').textContent =
     points.length > 1
@@ -747,8 +770,10 @@ $('clear').onclick = () => {
 $('stop').onclick = $('measure').onclick = toggleMeasure;
 $('share').onclick = async () => {
   const url = new URL(location.pathname, location.origin);
-  const p = map.getCenter();
-  url.searchParams.set('view', [p.lat.toFixed(6), mod(p.lng).toFixed(6), map.getZoom().toFixed(1)].join(','));
+  const p = center();
+  if (globe.active) url.searchParams.set('globe', 1);
+  const z = globe.active ? globe.zoom.toFixed(4) : map.getZoom().toFixed(1);
+  url.searchParams.set('view', [p.lat.toFixed(6), mod(p.lng).toFixed(6), z].join(','));
   layers.write(url.searchParams);
   for (const name of ['markers', 'names', 'jovian', 'grid', 'detail'])
     if ($(name).checked !== $(name).defaultChecked) url.searchParams.set(name, +$(name).checked);
@@ -779,10 +804,52 @@ const view = param('view', 3),
   selected = sites.find((s) => s.id === params.get('site'));
 for (const name of ['markers', 'names', 'jovian', 'grid', 'detail'])
   if (params.has(name)) $(name).checked = params.get(name) === '1';
-if (view) map.setView(view.slice(0, 2), view[2]);
+globe = globeView({
+  images,
+  sites,
+  places,
+  mobile,
+  visit,
+  state: () => ({ pin, points, path: globePath, measuring, picking, site: elevation ? site : null }),
+  warning: toast,
+  hover: status,
+  changed: (p, r) => {
+    status(p);
+    scaleBar(math.kilometers(1) / r);
+  },
+  select: (p, f) => {
+    const latlng = L.latLng(p.lat, p.lng);
+    if (f && !picking && !measuring) inspect(latlng, f);
+    else selectPoint(latlng);
+  },
+});
+function projection(active, initial = false) {
+  closeMenus();
+  $('map').style.visibility = active ? 'hidden' : '';
+  const btn = $('projection');
+  btn.setAttribute('aria-pressed', active);
+  btn.title = active ? 'Switch to flat map' : 'Switch to globe';
+  btn.setAttribute('aria-label', btn.title);
+  btn.querySelector('span').textContent = active ? 'Flat map' : 'Globe';
+  if (active) {
+    if (initial) globe.open(view ? L.latLng(view[0], view[1]) : { lat: 8, lng: 98 }, view?.[2] ?? 0);
+    else globe.open(map.getCenter(), map.getZoom(), true);
+  } else {
+    globe.hide();
+    const lng = pin ? near(globe.center.lng, pin.lng) : globe.center.lng;
+    map.setView([globe.center.lat, lng], globe.flatZoom, { animate: false });
+  }
+  layers?.projection();
+  refresh();
+}
+$('projection').onclick = () => projection(!globe.active);
+const startGlobe = params.get('globe') === '1';
+if (view && !startGlobe) map.setView(view.slice(0, 2), view[2]);
 else globalView();
+if (startGlobe) projection(true, true);
 layers = atlas({
   map,
+  globe,
   L,
   params,
   closeMenus,
@@ -803,7 +870,9 @@ layers = atlas({
     // Readings expand above the editor when the worker finishes. Keep the
     // controls in place if the pin itself has already scrolled out of view.
     const tray = $('controls');
-    const keep = mobile.matches && !$('historyPanel').hidden &&
+    const keep =
+      mobile.matches &&
+      !$('historyPanel').hidden &&
       $('probePanel').getBoundingClientRect().bottom <= tray.getBoundingClientRect().top;
     const top = keep && $('worldChoice').getBoundingClientRect().top;
     inspect(pin, feature);
