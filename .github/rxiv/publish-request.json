@@ -1,8 +1,8 @@
 {
   "$comment": "A push to claude/hopeful-carson-z6wo62 that changes this file runs rxiv-publish.yml: a dry run unless apply is true. papers: slugs from rxiv/tools/papers.json, empty for all. Read the dry run's log before setting apply.",
-  "apply": true,
+  "apply": false,
   "papers": [
     "inventing-europa"
   ],
-  "why": "Publish Inventing Europa v1 under minomobi.com as requested by minor mobius. Dry run 50856850828 verified two new records, 11 blobs and no replacements."
+  "why": "(reset after use) Run 50857069296 published Inventing Europa v1 to minomobi.com on 2026-12-21 after dry run 50856850828. Check the same two records read-only."
 }
