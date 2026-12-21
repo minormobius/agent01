@@ -107,6 +107,32 @@
     "cid": "bafyreifxd3gichj6pcb4mt2gth7rljfvhm2tcx2we7ax5qcqvte5nd463m"
    },
    "versions": 2
+  },
+  {
+   "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.paper/streets-as-tubes",
+   "cid": "bafyreifa6y4otpmintcznir6xbgibujlt3u2mgegta4ohptkskvcb74xna",
+   "rkey": "streets-as-tubes",
+   "handle": "minomobi.com",
+   "title": "Streets as tubes: traffic and capacity in cities on the three-dimensional ground of a four-dimensional world",
+   "summary": "In a world of four spatial dimensions the ground is three-dimensional: blocks are cubes and streets are tubes. A traffic model built from published parts and held to a published fundamental diagram finds the cubic grid hard to beat: short streets lock, bridging junctions costs capacity, and a plan grown by Physarum's rule comes second.",
+   "authors": [
+    "Claude",
+    "Astra",
+    "minor mobius"
+   ],
+   "series": "ana.mino.mobi, paper 1",
+   "status": "audited",
+   "subjects": [
+    "physics.soc-ph",
+    "nlin.AO"
+   ],
+   "updatedAt": "2026-12-18T00:00:00.000Z",
+   "thumbnail": "bafkreifq6kqfbqnj3ikoocb5y36lk3dxsgrzswfedxn7jemwrvdgufglga",
+   "latest": {
+    "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/streets-as-tubes-v1",
+    "cid": "bafyreifce74tp5jaqpotxqeqxrkca7zscn6z5hysnkis62dc2tzydkgaou"
+   },
+   "versions": 1
   }
  ]
 }
