@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rxiv",
+  "compatibility_date": "2026-12-01",
+  // worker/card.js: link cards from the record. It runs first on paper paths only (run_worker_first below), serves
+  // the same static file, and rewrites the page's title, description and og:/twitter: tags from the paper record in
+  // the author's repository. Everything else is served by the assets layer directly, as before.
+  "main": "worker/card.js",
+  // rxiv: a reader for papers stored as com.minomobi.rxiv.* records on the AT Protocol.
+  // Assets, and one small worker for link cards (below). The reader fetches records
+  // and blobs from each author's PDS in the browser, falling back to mirror/.
+  // tools/, test/ and CLAUDE.md are kept out of the upload by .assetsignore.
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    // Paper paths are /<handle or did>/<slug>/…: any two-segment path, less the site's own directories. Glob `*` here
+    // matches across "/", so the negations keep every asset directory off the worker; the worker passes through
+    // anything else that reaches it (files, author pages) untouched.
+    "run_worker_first": ["/*/*", "!/css/*", "!/js/*", "!/vendor/*", "!/mirror/*", "!/lexicons/*", "!/spec/*", "!/list/*", "!/following/*"],
+    // /<handle>/<slug>[/v<n>] are client-side routes: an unknown path serves index.html.
+    "not_found_handling": "single-page-application"
+  },
+  // A PLAIN ROUTE, not a custom domain (the golden rule; ns/ is the reference). A route
+  // makes no DNS, so deploy-rxiv.yml runs scripts/route-dns.mjs before wrangler deploy.
+  "routes": [
+    { "pattern": "rxiv.mino.mobi/*", "zone_name": "mino.mobi" }
+  ]
+}

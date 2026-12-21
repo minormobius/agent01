@@ -1,0 +1,79 @@
+{
+ "references": [
+  {
+   "id": "G",
+   "text": "R. K. Getoor, First passage times for symmetric stable processes in space, Trans. Amer. Math. Soc. 101 (1961) 75–90",
+   "note": "Content used: the fractional Laplacian of (1 − \\. Status: x\\."
+  },
+  {
+   "id": "D",
+   "text": "B. Dyda, Fractional calculus for power functions and eigenvalues of the fractional Laplacian, Fract. Calc. Appl. Anal. 15 (2012) 536–555, arXiv:1103.3387",
+   "note": "Content used: Theorem 1, Table 3 row 1: the constant is 2^α Γ(α/2 + 1) Γ((d + α)/2)/Γ(d/2), with the Fourier-symbol normalisation \\. Status: ξ\\."
+  },
+  {
+   "id": "GNR",
+   "text": "M. Goldman, M. Novaga and B. Ruffini, Second variation of the fractional torsion energy and linear stability of the ball, arXiv:2610.40240",
+   "note": "Content used: eq. (4.1): the ball's torsion function at order ½ is A_n √(1 − \\. Status: y\\."
+  },
+  {
+   "id": "GNR2",
+   "text": "M. Goldman, M. Novaga and B. Ruffini, The fractional Faber–Krahn inequality in sharp quantitative form, arXiv:2610.40232",
+   "checked": "read",
+   "note": "Content used: Theorem 1.2: asymmetry² ≤ C (T(ball) − T(Ω)), n ≥ 2, every order in (0, 1). Status: read (statement only); implies the inequality and its equality case for n ≥ 2."
+  },
+  {
+   "id": "BCV",
+   "text": "L. Brasco, E. Cinti and S. Vita, A quantitative stability estimate for the fractional Faber–Krahn inequality, J. Funct. Anal. 279 (2020) 108560, arXiv:1901.10845",
+   "checked": "read",
+   "note": "Content used: Corollary 1.5: quantitative fractional Saint-Venant, N ≥ 2. Status: read (statement only). The plain inequality is not stated separately there; it attributes the rearrangement step to Almgren–Lieb (Theorem 9.2) and the equality case to Frank–Seiringer (Theorem A.1)."
+  },
+  {
+   "id": "BFPV",
+   "text": "B. Brandolini, I. de Bonis, V. Ferone, G. Piscitelli and B. Volzone, First eigenvalue and torsional rigidity: isoperimetric inequalities for the fractional Laplacian, arXiv:2512.17400",
+   "checked": "read",
+   "note": "Content used: Proposition 3.4: T(Ω) ≤ T(ball of the same measure) for bounded open Lipschitz Ω, equality only for a ball, every order in (0, 1). Status: read (statement only). The most explicit statement found; they say it had not been stated explicitly before. A preprint."
+  },
+  {
+   "id": "KK",
+   "text": "A. L. Karakhanyan and Y. Katgi, On the weak formulation of Prandtl's minimum drag problem, arXiv:2606.12757",
+   "checked": "read",
+   "note": "Content used: Proposition 3.7: Prandtl's drag functional is π times the half-Laplacian's quadratic form. Status: read (abstract and the proposition). On the periodic circle, then carried to an interval."
+  },
+  {
+   "id": "L",
+   "text": "H. Lamb, *Hydrodynamics*, 6th ed. (1932), arts. 102 (20), 108 (5)",
+   "checked": "read",
+   "note": "Content used: the disc's added mass, (8/3)ρa³. Status: read in the text of a scanned copy (archive.org). The fraction is garbled there; the sentence \"2/π (= .6366) times the mass of a spherical portion of the fluid, of the same radius\" fixes it: (2/π)(4/3)πρa³ = (8/3)ρa³."
+  },
+  {
+   "id": "M1",
+   "text": "M. M. Munk, The minimum induced drag of aerofoils, NACA Report 121 (1921)",
+   "checked": "read",
+   "note": "Content used: the least-drag theorem: at given lift the induced drag is least when the wake moves as a rigid body. Status: read (opened; the passage on distributed lift over the front view), as recorded in `PRIOR-ART.md`."
+  },
+  {
+   "id": "M2",
+   "text": "M. M. Munk, Elements of the wing section theory and of the wing theory, NACA Report 191 (1924)",
+   "checked": "read",
+   "note": "Content used: the same in its apparent-mass form, D = L²/(2U²M′). Status: read (opened; the sentence quoted in `PRIOR-ART.md` gives D = L²/(4(ρV²/2)K), our form with M′ = ρK)."
+  },
+  {
+   "id": "CYZ",
+   "text": "Cui and others, arXiv:1901.08766, section 3.5",
+   "checked": "read",
+   "note": "Content used: NACA 0012 at Re 500 and zero incidence: drag coefficient 0.178, with two earlier values within 1%. Status: read (the section and its table); see the comparison table below."
+  },
+  {
+   "id": "P",
+   "text": "Peerzada, MSc thesis, Middle East Technical University (2023), Table 3.2",
+   "checked": "read",
+   "note": "Content used: NACA 0012 at Re 1000 and zero incidence: drag coefficient 0.120, with two other methods at 0.119. Status: read (the table); see the comparison table below."
+  },
+  {
+   "id": "W",
+   "text": "wxyhly, 4D World (IX): Aircraft Design (2023), wxyhly-en.github.io/archives/aircraft4d",
+   "checked": "read",
+   "note": "Content used: a qualitative essay on 4D aircraft design; prior art for the aeroplane, not for the wing theory. Status: read; see `PRIOR-ART.md`."
+  }
+ ]
+}

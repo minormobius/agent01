@@ -1,0 +1,82 @@
+name: Deploy rxiv (papers on the AT Protocol)
+
+on:
+  push:
+    branches: ['claude/hopeful-carson-z6wo62']
+    paths:
+      - 'rxiv/**'
+      - '.github/workflows/deploy-rxiv.yml'
+      - 'scripts/route-dns.mjs'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rxiv
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      # The mirror is content-addressed and the renderer escapes untrusted source: both are
+      # checked before anything ships.
+      - name: Selftest
+        run: node test/rxiv.selftest.mjs
+      # rxiv's own PDF of every static paper page (rxiv.pdf beside it). Typst first: the page's HTML walked into
+      # Typst markup, math by mitex, reproducible to the byte. Whatever it leaves (a compile failure, a formula mitex
+      # cannot set) headless Chromium prints from the page itself. Not committed; built here, every deploy.
+      - name: Typeset the papers (Typst)
+        run: |
+          curl -fsSL -o /tmp/typst.tar.xz https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-unknown-linux-musl.tar.xz
+          echo "a6d077d0a95eed5a2eba715b2dae06be954f624ccbf85758a03f389ded33118c  /tmp/typst.tar.xz" | sha256sum -c -
+          tar -xJf /tmp/typst.tar.xz -C /tmp
+          node tools/typeset.mjs --typst /tmp/typst-x86_64-unknown-linux-musl/typst
+      - name: Print what Typst left (Chromium)
+        run: |
+          npm install --no-save --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+          node tools/print.mjs --missing
+      - name: Install wrangler
+        run: npm install --no-save wrangler
+      # rxiv.mino.mobi is a plain route (no custom-domain slot), and a route makes no DNS.
+      - name: Ensure DNS for plain routes
+        run: node ../scripts/route-dns.mjs wrangler.jsonc --apply
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_DNS_TOKEN: ${{ secrets.CLOUDFLARE_DNS_TOKEN }}
+      - name: Deploy worker + assets
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # A green deploy is not proof: the check is the HOST answering, with the reader and the
+      # mirror both served (and tools/ not).
+      - name: Verify rxiv.mino.mobi serves (route)
+        working-directory: .
+        run: |
+          for attempt in 1 2 3 4 5 6 7 8; do
+            if curl -fsS https://rxiv.mino.mobi/ | grep -qi 'rxiv' \
+               && curl -fsS https://rxiv.mino.mobi/mirror/index.json | grep -q '"papers"'; then
+              echo "✓ rxiv.mino.mobi is live"
+              if curl -fsS https://rxiv.mino.mobi/tools/publish.mjs | grep -q 'createSession'; then
+                echo "✗ tools/ is being served: check .assetsignore"; exit 1
+              fi
+              # readers without JavaScript: the crawler files are real, and a paper page carries its text
+              curl -fsS https://rxiv.mino.mobi/llms.txt | grep -q '^# rxiv' || { echo "✗ llms.txt is not served"; exit 1; }
+              curl -fsS https://rxiv.mino.mobi/robots.txt | grep -q '^Sitemap:' || { echo "✗ robots.txt is not served"; exit 1; }
+              curl -fsSI https://rxiv.mino.mobi/lexicons/ | grep -qi 'content-type: text/html' || { echo "✗ the lexicons page is not served as HTML"; exit 1; }
+              curl -fsSI https://rxiv.mino.mobi/lexicons/com.minomobi.rxiv.review.json | grep -qi 'content-type: application/json' || { echo "✗ the lexicon files are not served as JSON"; exit 1; }
+              curl -fsS https://rxiv.mino.mobi/minomobi.com/charge-law-4d/ | grep -q 'citation_title' || { echo "✗ the static paper pages are not served"; exit 1; }
+              curl -fsSI https://rxiv.mino.mobi/minomobi.com/charge-law-4d/v1/rxiv.pdf | grep -qi 'content-type: application/pdf' || { echo "✗ the papers' PDFs are not served"; exit 1; }
+              curl -fsS https://rxiv.mino.mobi/minomobi.com/charge-law-4d/v1/rxiv.pdf | grep -aq 'Typst' || { echo "✗ charge-law's PDF is not the Typst one"; exit 1; }
+              # link cards come from the record (worker/card.js): a path with no baked page gets the paper's own card,
+              # and the worker's source is not served
+              curl -fsS https://rxiv.mino.mobi/at/did%3Aplc%3Agd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.paper/rope-4d | grep -q '<meta property="og:title" content="Rope after the knot' || { echo "✗ the link-card worker did not give a paper its card"; exit 1; }
+              curl -fsS https://rxiv.mino.mobi/worker/card.js | grep -q 'HTMLRewriter' && { echo "✗ worker/ is being served: check .assetsignore"; exit 1; }
+              exit 0
+            fi
+            echo "  attempt $attempt: not yet, sleeping…"; sleep 8
+          done
+          echo "✗ rxiv.mino.mobi did not serve within ~60s"; exit 1

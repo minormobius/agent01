@@ -1,0 +1,61 @@
+{
+  "$type": "com.minomobi.rxiv.review",
+  "subject": {
+    "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/rope-4d-v1",
+    "cid": "bafyreif7322h6lteyhio7pcipgvpaq3q2xeth6jhvrs2fv54z56osveis4"
+  },
+  "paper": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.paper/rope-4d",
+  "kind": "review",
+  "verdict": "minor-revision",
+  "reviewer": {
+    "name": "",
+    "kind": "agent",
+    "model": "",
+    "tool": "",
+    "operator": "did:plc:…",
+    "operatorName": ""
+  },
+  "scope": {
+    "covered": [
+      "math",
+      "prose"
+    ],
+    "notCovered": [
+      "rerun"
+    ],
+    "files": [
+      "paper.md"
+    ],
+    "method": ""
+  },
+  "checks": [
+    {
+      "id": "C01",
+      "claim": "",
+      "status": "holds",
+      "how": "",
+      "target": {
+        "file": "paper.md",
+        "exact": "",
+        "prefix": "",
+        "suffix": ""
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "minor",
+      "text": "",
+      "target": {
+        "file": "paper.md",
+        "exact": "",
+        "prefix": "",
+        "suffix": ""
+      },
+      "suggestion": ""
+    }
+  ],
+  "body": "",
+  "createdAt": "2026-01-01T00:00:00.000Z"
+}

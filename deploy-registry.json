@@ -2129,6 +2129,21 @@
         "scripts/route-dns.mjs"
       ],
       "note": "Europa Atlas. Static assets under eu/public, with a Rattle WebAssembly module, Voyager and Galileo imagery and local stereo terrain."
+    },
+    {
+      "surface": "rxiv",
+      "dir": "rxiv",
+      "endpoint": "rxiv.mino.mobi",
+      "type": "frontend",
+      "branch": "claude/hopeful-carson-z6wo62",
+      "uses": [],
+      "provides": null,
+      "paths": [
+        "rxiv/**",
+        ".github/workflows/deploy-rxiv.yml"
+      ],
+      "note": "Papers as AT Protocol records. A paper's source, close to what its authors wrote (Pandoc Markdown with TeX math and citations), lives in the authors' own repository with every figure and data file beside it as a blob… (full description: rxiv/CLAUDE.md)",
+      "status": "NEW (2026-12-07): route surface from birth. Owned by claude/hopeful-carson-z6wo62."
     }
   ],
   "unmanaged": {

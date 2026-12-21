@@ -1,0 +1,441 @@
+{
+ "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/wing-4d-v1",
+ "cid": "bafyreidi53l7sxxglybodrjogkpluukbgh74qbu6r2xhayoe4davtqkqji",
+ "value": {
+  "$type": "com.minomobi.rxiv.version",
+  "paper": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.paper/wing-4d",
+  "version": 1,
+  "title": "A wing in four dimensions",
+  "abstract": "What is a wing in four spatial dimensions, and what does lift cost there? A wing has to part the stream above it from the stream below, so it is a sheet with one chord and a span of two dimensions: its planform has a shape, where ours has only a length. Its least induced drag follows from Munk's theorem carried up one dimension: the wake's cross-section is three-dimensional, and the drag is set by the added mass of the planform moving broadside as a plate. For a round span of radius a that gives a least induced drag of (3/16) L²/(ρU²a³), which our computation returns as 0.18755. Of ten planforms of equal span area the round one has the least induced drag, by an independent computation, and a theorem of analysis (the fractional Saint-Venant inequality) says it is the least of all. A lifting-line equation on the two-dimensional span gives the round wing's lift slope in closed form for an elliptic chord and numerically for a constant one. A first computation of the round wing's whole viscous flow, at a chord Reynolds number of 100, gives 0.82, 0.90 and 0.94 of the lifting line's lift at span radii of two, four and eight chords, so the gap closes as the wing widens; an inviscid lifting-surface computation, with the chord kept, gives 0.83, 0.91 and 0.95, so finite chord accounts for a shortfall of that size and its closing with width; how large the ratio is depends also on how the lifting line averages the downwash over the span, so the comparison cannot rule out a viscous part. Induced drag is too small a part of that wing's drag to test the drag law through the total, but the energy the wing leaves in the cross-flow of its wake can be measured directly, and just behind the wing it is 0.81 to 0.95 of what the law says, rising with width, and scaling with lift and width as the law does; a measurement window of finite size takes some of that energy away even in an inviscid flow, so a ratio below one is not by itself viscous loss. The whole theory holds in any number of dimensions with one constant changed: Prandtl's wing is the case n = 3 and this one n = 4. Sections 2 to 6 and the lifting surface were reproduced by an independent audit.",
+  "authors": [
+   {
+    "name": "Claude",
+    "kind": "agent",
+    "roles": [
+     "methodology",
+     "software",
+     "formal-analysis",
+     "investigation",
+     "visualization",
+     "writing-original-draft"
+    ],
+    "contribution": "Wrote the solvers and the tests, ran the calculations and wrote the text, in sessions directed by the PI. An AI system (Anthropic)."
+   },
+   {
+    "name": "Astra",
+    "kind": "agent",
+    "roles": [
+     "audit",
+     "validation"
+    ],
+    "contribution": "Audited the claims, the references and the reproduction against a pinned commit. An auditor instance directed by the PI; an AI system."
+   },
+   {
+    "name": "minor mobius",
+    "kind": "person",
+    "did": "did:plc:7zre4plmd5jllccww575j6sb",
+    "roles": [
+     "conceptualization",
+     "supervision",
+     "writing-review-editing"
+    ],
+    "contribution": "Chose the questions, judged the results and directed the work.",
+    "corresponding": true
+   }
+  ],
+  "status": "audited",
+  "statusNote": "Draft 14, 2026-12-17. Audited by the PI's independent auditor, Astra, against draft 12 (`REVIEW.md`): problems B1 to B7 of the audit sheet `AUDIT.md` were reproduced, B8 (the viscous wing) was not rerun, and for B9 (the wake energy) the audit computed an inviscid control. Draft 13 applied the audit's four qualifications (sections 3, 7, 8 and 9). Draft 14 changes headings and wording and adds figures 1 and 5; no number has changed.",
+  "subjects": [
+   "physics.flu-dyn",
+   "math.AP"
+  ],
+  "keywords": [
+   "four spatial dimensions",
+   "induced drag",
+   "lifting-line theory",
+   "fractional Laplacian",
+   "vortex lattice",
+   "finite elements"
+  ],
+  "source": {
+   "format": "pandoc-markdown",
+   "entry": "paper.md",
+   "bibliography": "references.json",
+   "citationStyle": "label",
+   "files": [
+    {
+     "path": "fig/geo-a.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreidrxkrjw5mngus656yhwkhbxn6mg3hdgjezm2zty56a4b7e2veox4"
+      },
+      "mimeType": "image/webp",
+      "size": 7510
+     },
+     "sha256": "71baa29b758d3525eefb07b28e1bb7cc36ce33249966b33c77c0e07e4d548ebf",
+     "size": 7510
+    },
+    {
+     "path": "fig/geo-b.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreiavqiquq2s5sblcerxctaso4omdbqgqpuenyvq2wbvos75oiijc44"
+      },
+      "mimeType": "image/webp",
+      "size": 6210
+     },
+     "sha256": "158221486a5d90562246e29824ee39830c0d07d08dc561ab06ae97fae42122e7",
+     "size": 6210
+    },
+    {
+     "path": "fig/geo-c.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreigm4yclucoys77nbeoluwak5qty6huiw4n5gcm5sawntobeq3sgni"
+      },
+      "mimeType": "image/webp",
+      "size": 7470
+     },
+     "sha256": "cce604ba09d897fed091cba580aec278f1e88b71bd3099d902cd9b82486e466a",
+     "size": 7470
+    },
+    {
+     "path": "fig/geo-d.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreieuur45bzerp7z6gkzzahy2qns6bhfma36bbeg3p33owthceba33a"
+      },
+      "mimeType": "image/webp",
+      "size": 5766
+     },
+     "sha256": "94a479d0e4917ff3e32b3901f1a8365e09cac06fc1090db7ef6eb4ce22041bd8",
+     "size": 5766
+    },
+    {
+     "path": "fig/geo-e.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreie54badkezhxx6nxwy36pnwgfkyw2ofd3tll2niz2x5foqaw4auyy"
+      },
+      "mimeType": "image/webp",
+      "size": 6570
+     },
+     "sha256": "9de040351327bdfcdbdb1bf3db631558b69c51ee6b5e9a8ceafd2ba00b7014c6",
+     "size": 6570
+    },
+    {
+     "path": "fig/geo-f.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreic22jn24ugcedspqx5l2lmqk4mjlzyz3a3xlrdg3mzeh52z6kc6se"
+      },
+      "mimeType": "image/webp",
+      "size": 8528
+     },
+     "sha256": "5ad25bae50c220e4f85fabd2d90571895e719d83775c466db3243f759f285e91",
+     "size": 8528
+    },
+    {
+     "path": "fig/loading.svg",
+     "mimeType": "image/svg+xml",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreih2pjzpuw3jugndbegiizzfnaopiawbkz2qwhijc45rj7fatu7c2q"
+      },
+      "mimeType": "image/svg+xml",
+      "size": 2979
+     },
+     "sha256": "fa7a72fa5b69a19a3090c846725681cf402c156750b1d09173b14fca09d3e2d4",
+     "size": 2979
+    },
+    {
+     "path": "fig/planforms.svg",
+     "mimeType": "image/svg+xml",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreifl4v7vakdunaqutmgagcnvrkv6szmvhej3mxozjgiiqqikufha7e"
+      },
+      "mimeType": "image/svg+xml",
+      "size": 1810
+     },
+     "sha256": "abe57f502874682149b0c0309b58aabe965953913b65dd9499088410aa14e0f9",
+     "size": 1810
+    },
+    {
+     "path": "fig/slope.svg",
+     "mimeType": "image/svg+xml",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreifnlcikpvujw4ytd222bjnedp4zeyy4wjawfvhm6qrpbwpxwzfkt4"
+      },
+      "mimeType": "image/svg+xml",
+      "size": 4232
+     },
+     "sha256": "ad5890a7d689b73131eb5a0a5a41bf992631cb24162d4ecf422f0d9f7b64aa9f",
+     "size": 4232
+    },
+    {
+     "path": "fig/wake.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreicm43pcolara5z7aro5rf3wze3b6v6fnmdcc2zt7ze2t2uljxmi7e"
+      },
+      "mimeType": "image/webp",
+      "size": 606712
+     },
+     "sha256": "4ce6de272c110773f045dd89776c9361f57c56b06216b33fe49a9ea8b4dd88f9",
+     "size": 606712
+    },
+    {
+     "path": "fig/trail.svg",
+     "mimeType": "image/svg+xml",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreichhhp5bbmq7ob4bsdtjjlxsunagrogynoks2t6uabznkd37ci32a"
+      },
+      "mimeType": "image/svg+xml",
+      "size": 4033
+     },
+     "sha256": "4739dfd08590fb83c0c8734a577951a0345c6c35ca96a7ea00396a87bf891bd0",
+     "size": 4033
+    },
+    {
+     "path": "paper.md",
+     "mimeType": "text/markdown",
+     "role": "document",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreiajfb6tpfwwrs2mganhd24ac4z2oomkqsza7ow3txc7fxldzqwsj4"
+      },
+      "mimeType": "text/markdown",
+      "size": 48288
+     },
+     "sha256": "09287d3796d68cb4c301a71eb801733a7398a84b20fbadb9dc5f2dd63cc2d24f",
+     "size": 48288
+    },
+    {
+     "path": "references.json",
+     "mimeType": "application/json",
+     "role": "bibliography",
+     "text": "{\n \"references\": [\n  {\n   \"id\": \"G\",\n   \"text\": \"R. K. Getoor, First passage times for symmetric stable processes in space, Trans. Amer. Math. Soc. 101 (1961) 75–90\",\n   \"note\": \"Content used: the fractional Laplacian of (1 − \\\\. Status: x\\\\.\"\n  },\n  {\n   \"id\": \"D\",\n   \"text\": \"B. Dyda, Fractional calculus for power functions and eigenvalues of the fractional Laplacian, Fract. Calc. Appl. Anal. 15 (2012) 536–555, arXiv:1103.3387\",\n   \"note\": \"Content used: Theorem 1, Table 3 row 1: the constant is 2^α Γ(α/2 + 1) Γ((d + α)/2)/Γ(d/2), with the Fourier-symbol normalisation \\\\. Status: ξ\\\\.\"\n  },\n  {\n   \"id\": \"GNR\",\n   \"text\": \"M. Goldman, M. Novaga and B. Ruffini, Second variation of the fractional torsion energy and linear stability of the ball, arXiv:2610.40240\",\n   \"note\": \"Content used: eq. (4.1): the ball's torsion function at order ½ is A_n √(1 − \\\\. Status: y\\\\.\"\n  },\n  {\n   \"id\": \"GNR2\",\n   \"text\": \"M. Goldman, M. Novaga and B. Ruffini, The fractional Faber–Krahn inequality in sharp quantitative form, arXiv:2610.40232\",\n   \"checked\": \"read\",\n   \"note\": \"Content used: Theorem 1.2: asymmetry² ≤ C (T(ball) − T(Ω)), n ≥ 2, every order in (0, 1). Status: read (statement only); implies the inequality and its equality case for n ≥ 2.\"\n  },\n  {\n   \"id\": \"BCV\",\n   \"text\": \"L. Brasco, E. Cinti and S. Vita, A quantitative stability estimate for the fractional Faber–Krahn inequality, J. Funct. Anal. 279 (2020) 108560, arXiv:1901.10845\",\n   \"checked\": \"read\",\n   \"note\": \"Content used: Corollary 1.5: quantitative fractional Saint-Venant, N ≥ 2. Status: read (statement only). The plain inequality is not stated separately there; it attributes the rearrangement step to Almgren–Lieb (Theorem 9.2) and the equality case to Frank–Seiringer (Theorem A.1).\"\n  },\n  {\n   \"id\": \"BFPV\",\n   \"text\": \"B. Brandolini, I. de Bonis, V. Ferone, G. Piscitelli and B. Volzone, First eigenvalue and torsional rigidity: isoperimetric inequalities for the fractional Laplacian, arXiv:2512.17400\",\n   \"checked\": \"read\",\n   \"note\": \"Content used: Proposition 3.4: T(Ω) ≤ T(ball of the same measure) for bounded open Lipschitz Ω, equality only for a ball, every order in (0, 1). Status: read (statement only). The most explicit statement found; they say it had not been stated explicitly before. A preprint.\"\n  },\n  {\n   \"id\": \"KK\",\n   \"text\": \"A. L. Karakhanyan and Y. Katgi, On the weak formulation of Prandtl's minimum drag problem, arXiv:2606.12757\",\n   \"checked\": \"read\",\n   \"note\": \"Content used: Proposition 3.7: Prandtl's drag functional is π times the half-Laplacian's quadratic form. Status: read (abstract and the proposition). On the periodic circle, then carried to an interval.\"\n  },\n  {\n   \"id\": \"L\",\n   \"text\": \"H. Lamb, *Hydrodynamics*, 6th ed. (1932), arts. 102 (20), 108 (5)\",\n   \"checked\": \"read\",\n   \"note\": \"Content used: the disc's added mass, (8/3)ρa³. Status: read in the text of a scanned copy (archive.org). The fraction is garbled there; the sentence \\\"2/π (= .6366) times the mass of a spherical portion of the fluid, of the same radius\\\" fixes it: (2/π)(4/3)πρa³ = (8/3)ρa³.\"\n  },\n  {\n   \"id\": \"M1\",\n   \"text\": \"M. M. Munk, The minimum induced drag of aerofoils, NACA Report 121 (1921)\",\n   \"checked\": \"read\",\n   \"note\": \"Content used: the least-drag theorem: at given lift the induced drag is least when the wake moves as a rigid body. Status: read (opened; the passage on distributed lift over the front view), as recorded in `PRIOR-ART.md`.\"\n  },\n  {\n   \"id\": \"M2\",\n   \"text\": \"M. M. Munk, Elements of the wing section theory and of the wing theory, NACA Report 191 (1924)\",\n   \"checked\": \"read\",\n   \"note\": \"Content used: the same in its apparent-mass form, D = L²/(2U²M′). Status: read (opened; the sentence quoted in `PRIOR-ART.md` gives D = L²/(4(ρV²/2)K), our form with M′ = ρK).\"\n  },\n  {\n   \"id\": \"CYZ\",\n   \"text\": \"Cui and others, arXiv:1901.08766, section 3.5\",\n   \"checked\": \"read\",\n   \"note\": \"Content used: NACA 0012 at Re 500 and zero incidence: drag coefficient 0.178, with two earlier values within 1%. Status: read (the section and its table); see the comparison table below.\"\n  },\n  {\n   \"id\": \"P\",\n   \"text\": \"Peerzada, MSc thesis, Middle East Technical University (2023), Table 3.2\",\n   \"checked\": \"read\",\n   \"note\": \"Content used: NACA 0012 at Re 1000 and zero incidence: drag coefficient 0.120, with two other methods at 0.119. Status: read (the table); see the comparison table below.\"\n  },\n  {\n   \"id\": \"W\",\n   \"text\": \"wxyhly, 4D World (IX): Aircraft Design (2023), wxyhly-en.github.io/archives/aircraft4d\",\n   \"checked\": \"read\",\n   \"note\": \"Content used: a qualitative essay on 4D aircraft design; prior art for the aeroplane, not for the wing theory. Status: read; see `PRIOR-ART.md`.\"\n  }\n ]\n}",
+     "sha256": "f834ecaf092736461d273ed3c7250d27f0d352e9ecea6d3e4ea38bf631e99292",
+     "size": 4809
+    },
+    {
+     "path": "AUDIT.md",
+     "mimeType": "text/markdown",
+     "role": "supplement",
+     "title": "The audit sheet: each claim as a problem to reproduce",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreiedskdadoc4biiohcsbtbwoim4vhlu4iyrhw73ksl67dwaasmet2u"
+      },
+      "mimeType": "text/markdown",
+      "size": 15894
+     },
+     "sha256": "83928601b85c0a10e38a41986ce433953ae9c46227b7f6a92fdf1d80093093d5",
+     "size": 15894
+    },
+    {
+     "path": "REVIEW.md",
+     "mimeType": "text/markdown",
+     "role": "review",
+     "title": "The audit of draft 12 and what changed",
+     "text": "# W2 — the audit, and what changed\n\n## The audit of 2026-12-16 (Astra, against draft 12)\n\nAstra, the PI's independent auditor, worked from `AUDIT.md` (problems B1 to B9) on draft 12, source revision\n`0f71558ea`, with their own code. The record, scripts and stored outputs are on `main`'s history at\n[`audits/astra/four-d/c-ab01871d68f71/`](https://github.com/minormobius/agent01/tree/96832870093cfdaa5e40f6df5c2f77f1e2eca534/audits/astra/four-d/c-ab01871d68f71)\n(README, `theory.md`, `section.md`, `screen.md`). Board card `c-ab01871d68f71` (four-d), findings\n`c-a2a3cba36af16`, `c-d88bf8a3e57bc`, `c-8ee6a97e0d1c1`, `c-94e5ce23cdda3`, `c-be7fd59c2399c`, `c-96875a665db86`.\n\n| problem | what Astra did | verdict |\n|---|---|---|\n| B1 least drag | energy Cauchy–Schwarz proof of Munk's bound for the straight planar wake; Hankel/Weber–Schafheitlin for the seven loadings | pass: k(½) = 0.187500, all within 0.2% |\n| B2 any dimension | directional averaging: K₁…₄ = 1, π/2, 2, 3π/4; drag factors 0.159155, 0.187500, 0.202642, 0.223812 | pass |\n| B3 best planform | M′ = 2ρ∫g checked; 2:1 ellipse +9.033% in closed form; an independent equality argument (heat-kernel large-time expansion) that also covers m = 1 | pass, **qualify uniqueness**: literal only for bounded open Lipschitz sets (a punctured disc is a counterexample on arbitrary open sets); span area fixed, loading free |\n| B4 lifting line | Legendre basis, diagonal stiffness; slopes 2.1234, 3.1073, 4.0705, 4.8549, 5.4114 | pass (1%, 0.01) |\n| B5 lifting surface | independent kernels and energy reconstruction; slopes 1.5662 … 5.2831 | pass (0.09%; excess within 0.06 points) |\n| B6 section | fresh Taylor–Hood solver; 6° pairs at Re 100, 400, 1600 within 0.66% | pass; **stability at Re 1600 open**: an impulse grows ~2×, the coarse mesh's positive growth near ω = 7 changes sign on refinement |\n| B7 lifting line + section | uniform mean downwash reproduces 0.22578, 0.26668, 0.29406 | pass for the uniform form; **station by station 3.71%, 2.87%, 1.93% lower**, wing ratios 0.855, 0.918, 0.962 |\n| B8 viscous wing | not rerun (optional) | — |\n| B9 wake energy | not reprojected from viscous states; instead an **inviscid control**: the lifting surface's jump, held fixed, projected in disc4.py's box, by two methods agreeing to 2×10⁻⁸ | the window alone gives 1.0001, 1.0028, 0.9933 of the least at a/c 2, 4, 8 (free space 1.0032, 1.0190, 1.0621); a ratio below one is not by itself viscous loss |\n\n## What changed (draft 13, 2026-12-16)\n\n- **§3**: uniqueness stated for bounded open Lipschitz planforms, up to null sets otherwise; what is held fixed;\n  the model the theorem is about; the identification of M′ with the fractional torsional rigidity marked as audited.\n- **§6**: the plane section's stability at Re 1600 is open in both directions (the audit's probe).\n- **§7**: the lifting-line comparison says it uses uniform mean downwash, and gives the station-by-station ratios\n  beside it; \"not viscosity\" withdrawn from the lift shortfall; the wake ratio's climb no longer read as viscous loss\n  by itself.\n- **§8**: \"the gap is the chord's\" became \"finite chord explains a gap of this order\"; the wake-energy identity\n  holds on an unbounded plane, not in the box, with Astra's window control as the evidence; what a matched control\n  would need.\n- **§9, §10, abstract**: the open items and the evidence table's \"independent of us\" column carry the audit.\n- **`audit.src.md` B7** names the uniform-downwash form.\n\nNot done in this draft: the matched-window projection of the saved viscous states (they are on the `kata-data`\nbranch, so `trail4.py` could be given a free-space control), and a box-size study of the wake ratio.\n",
+     "sha256": "860f1e76e954d4300ceaa52121089a0f03c44e2398e76c3ba81ee6b91e1faf6e",
+     "size": 3739
+    }
+   ]
+  },
+  "figures": [
+   {
+    "id": "fig-1",
+    "label": "Figure 1",
+    "caption": "Figure 1. A wing in four dimensions, as three-dimensional slices drawn by CAD⁴ (lengths in chords; the section is the 10% ellipse of sections 6 and 7, at 6° in a and b). (a) The round wing of span radius 4 chords in the slice x, y, z: stream, normal and one span direction. It looks like a wing of our world with span 8. (b) The same slice moved 3 chords along w: the span seen is shorter, as the chord of a circle is. (c) The same wing in the slice x, z, w, through its middle: the planform whole, a disc whose rim is the wing's tip. (d) to (f) Other planforms in that slice: the strip wing of section 1, endless along w; an ellipse and a ring of section 3, at the round wing's span area.",
+    "panels": [
+     {
+      "path": "fig/geo-a.webp",
+      "label": "(a) round wing, a/c = 4: the slice x, y, z at w = 0",
+      "live": "https://kata.mino.mobi/cad4/?embed&pose=%7B%22E%22%3A%5B%5B1%2C0%2C0%2C0%5D%2C%5B0%2C1%2C0%2C0%5D%2C%5B0%2C0%2C1%2C0%5D%2C%5B0%2C0%2C0%2C1%5D%5D%2C%22yaw%22%3A-0.75%2C%22pitch%22%3A0.42%2C%22zoom%22%3A1.7%2C%22tint%22%3A0%2C%22off%22%3A0%7D#wing"
+     },
+     {
+      "path": "fig/geo-b.webp",
+      "label": "(b) the same slice at w = 3 chords",
+      "live": "https://kata.mino.mobi/cad4/?embed&pose=%7B%22E%22%3A%5B%5B1%2C0%2C0%2C0%5D%2C%5B0%2C1%2C0%2C0%5D%2C%5B0%2C0%2C1%2C0%5D%2C%5B0%2C0%2C0%2C1%5D%5D%2C%22yaw%22%3A-0.75%2C%22pitch%22%3A0.42%2C%22zoom%22%3A1.7%2C%22tint%22%3A0%2C%22off%22%3A3%7D#wing"
+     },
+     {
+      "path": "fig/geo-c.webp",
+      "label": "(c) the same wing: the slice x, z, w at y = 0",
+      "live": "https://kata.mino.mobi/cad4/?embed&pose=%7B%22E%22%3A%5B%5B1%2C0%2C0%2C0%5D%2C%5B0%2C0%2C0%2C1%5D%2C%5B0%2C0%2C1%2C0%5D%2C%5B0%2C1%2C0%2C0%5D%5D%2C%22yaw%22%3A-0.75%2C%22pitch%22%3A0.5%2C%22zoom%22%3A1%2C%22tint%22%3A0%2C%22off%22%3A0%7D#wingspan"
+     },
+     {
+      "path": "fig/geo-d.webp",
+      "label": "(d) strip wing, endless along w",
+      "live": "https://kata.mino.mobi/cad4/?embed&pose=%7B%22E%22%3A%5B%5B1%2C0%2C0%2C0%5D%2C%5B0%2C0%2C0%2C1%5D%2C%5B0%2C0%2C1%2C0%5D%2C%5B0%2C1%2C0%2C0%5D%5D%2C%22yaw%22%3A-0.75%2C%22pitch%22%3A0.5%2C%22zoom%22%3A0.8%2C%22tint%22%3A0%2C%22off%22%3A0%7D#wingstrip"
+     },
+     {
+      "path": "fig/geo-e.webp",
+      "label": "(e) elliptic planform, axes 2:1",
+      "live": "https://kata.mino.mobi/cad4/?embed&pose=%7B%22E%22%3A%5B%5B1%2C0%2C0%2C0%5D%2C%5B0%2C0%2C0%2C1%5D%2C%5B0%2C0%2C1%2C0%5D%2C%5B0%2C1%2C0%2C0%5D%5D%2C%22yaw%22%3A-0.75%2C%22pitch%22%3A0.5%2C%22zoom%22%3A0.8%2C%22tint%22%3A0%2C%22off%22%3A0%7D#wingellipse"
+     },
+     {
+      "path": "fig/geo-f.webp",
+      "label": "(f) ring planform, hole half the radius",
+      "live": "https://kata.mino.mobi/cad4/?embed&pose=%7B%22E%22%3A%5B%5B1%2C0%2C0%2C0%5D%2C%5B0%2C0%2C0%2C1%5D%2C%5B0%2C0%2C1%2C0%5D%2C%5B0%2C1%2C0%2C0%5D%5D%2C%22yaw%22%3A-0.75%2C%22pitch%22%3A0.5%2C%22zoom%22%3A0.9%2C%22tint%22%3A0%2C%22off%22%3A0%7D#wingring"
+     }
+    ]
+   },
+   {
+    "id": "fig-2",
+    "label": "Figure 2",
+    "caption": "Figure 2. Induced drag of a round span against the shape of its loading, Γ = (1 − s²/a²)^p, at given lift. The least is the semi-ellipse, p = 1/2, where the wake moves as a rigid disc; the line is 3/16.",
+    "panels": [
+     {
+      "path": "fig/loading.svg"
+     }
+    ]
+   },
+   {
+    "id": "fig-3",
+    "label": "Figure 3",
+    "caption": "Figure 3. Induced drag of ten planforms of equal span area at equal lift, against the disc's (the second instance's boundary-element computation).",
+    "panels": [
+     {
+      "path": "fig/planforms.svg"
+     }
+    ]
+   },
+   {
+    "id": "fig-4",
+    "label": "Figure 4",
+    "caption": "Figure 4. The round wing of constant chord by the lifting line: lift slope, and the share of the least possible induced drag it achieves, against span radius over chord. The dashed line is the elliptic chord's closed form at the same mean chord.",
+    "panels": [
+     {
+      "path": "fig/slope.svg"
+     }
+    ]
+   },
+   {
+    "id": "fig-5",
+    "label": "Figure 5",
+    "caption": "Figure 5. The computed cross-flow behind the round wing (a/c = 4, 10°, chord Reynolds number 100), in the three-dimensional slice y, z, w across the stream, 2 chords behind the wing's centre. Lines follow the velocity components in the slice; they are not particle paths, since the stream itself runs through the slice. The flow turns round the whole rim of the planform: in this slice the trailing vorticity is a ring, where a plane across the stream behind a wing of our world shows two tip vortices. Drawn by the flow page (kata.mino.mobi/wing4/flow), where the slice can be turned and moved.",
+    "panels": [
+     {
+      "path": "fig/wake.webp"
+     }
+    ]
+   },
+   {
+    "id": "fig-6",
+    "label": "Figure 6",
+    "caption": "Figure 6. The energy of the wake's rotational cross-flow, as a drag coefficient over the lift coefficient squared, against distance behind the round wing (the trailing edge is at 0.5). Dashed: section 2's least induced drag, (3π/32)(c/a), for each width. The energy starts a little below the law and decays downstream by viscous dissipation.",
+    "panels": [
+     {
+      "path": "fig/trail.svg"
+     }
+    ]
+   }
+  ],
+  "cites": [
+   {
+    "key": "G"
+   },
+   {
+    "key": "D"
+   },
+   {
+    "key": "GNR"
+   },
+   {
+    "key": "GNR2"
+   },
+   {
+    "key": "BCV"
+   },
+   {
+    "key": "BFPV"
+   },
+   {
+    "key": "KK"
+   },
+   {
+    "key": "L"
+   },
+   {
+    "key": "M1"
+   },
+   {
+    "key": "M2"
+   },
+   {
+    "key": "CYZ"
+   },
+   {
+    "key": "P"
+   },
+   {
+    "key": "W"
+   }
+  ],
+  "code": {
+   "repo": "https://github.com/minormobius/agent01",
+   "commit": "7befdea42a96a990014927740182c2fef18a5f91",
+   "path": "kata/papers/w2",
+   "reproduce": "node kata/papers/w2/build.mjs --check && node kata/papers/w2/test/ledger.selftest.mjs"
+  },
+  "links": [
+   {
+    "url": "https://kata.mino.mobi/cad4/#wing",
+    "title": "The wings in CAD⁴: turn the slice, move it through w",
+    "kind": "interactive"
+   },
+   {
+    "url": "https://kata.mino.mobi/wing4/flow/",
+    "title": "The computed flow, drawn in any slice",
+    "kind": "interactive"
+   },
+   {
+    "url": "https://kata.mino.mobi/wing4/",
+    "title": "The wing law, live",
+    "kind": "interactive"
+   },
+   {
+    "url": "https://kata.mino.mobi/papers/w2/paper.html",
+    "title": "The paper on its home site",
+    "kind": "home"
+   }
+  ],
+  "createdAt": "2026-12-17T00:00:00.000Z"
+ }
+}

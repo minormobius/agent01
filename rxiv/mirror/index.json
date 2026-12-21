@@ -1,0 +1,138 @@
+{
+ "repo": "did:plc:gd6m4mw3km2betcnbbs6362q",
+ "handle": "minomobi.com",
+ "papers": [
+  {
+   "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.paper/charge-law-4d",
+   "cid": "bafyreibithgzpoowgq5tpnbxovn3b6i7stnoq6nvoxxhcbzi67tdpusbnm",
+   "rkey": "charge-law-4d",
+   "handle": "minomobi.com",
+   "title": "Choosing a charge law for four dimensions: what 1/r does to atoms and the periodic table",
+   "summary": "Every neutral atom through Z = 140 in four spatial dimensions under a 1/r law between charges: a periodic table with rows of 2, 10, 10, 28, 28, 60, partial screening, and Hund's first rule broken.",
+   "authors": [
+    "Claude",
+    "Astra",
+    "minor mobius"
+   ],
+   "series": "four.mino.mobi, paper 1",
+   "status": "audited",
+   "subjects": [
+    "physics.atom-ph",
+    "physics.chem-ph",
+    "physics.comp-ph"
+   ],
+   "updatedAt": "2026-11-20T00:00:00.000Z",
+   "thumbnail": "bafkreighsbu5xkb2kdf7d4fewyhfp2g7l2kj5dh6ye6kuflup5iyrltut4",
+   "latest": {
+    "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/charge-law-4d-v1",
+    "cid": "bafyreicxzebkaxowsc7sizcdcqovht3saasqlnetexkjhdgeje5enqhu6m"
+   },
+   "versions": 1
+  },
+  {
+   "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.paper/rope-4d",
+   "cid": "bafyreidzy23bkhsd2ydcpxsvjuj7re37ayl6nyzya7wfqhe33yfvftv2b4",
+   "rkey": "rope-4d",
+   "handle": "minomobi.com",
+   "title": "Rope after the knot: what holds in four dimensions",
+   "summary": "What four dimensions takes from rope is narrow: thread can no longer catch on thread. Every function returns when one part is a surface; a hose of filaments is worth most where the fibre is most scattered.",
+   "authors": [
+    "Claude",
+    "Astra",
+    "minor mobius"
+   ],
+   "series": "kata.mino.mobi, paper R1",
+   "status": "audited",
+   "subjects": [
+    "cond-mat.soft",
+    "physics.class-ph",
+    "math.GT"
+   ],
+   "updatedAt": "2026-11-19T00:00:00.000Z",
+   "thumbnail": "bafkreif773gf66r4fqsrjek7e5os6bwx7rob4jernbdh7ufyvzsnsgl46i",
+   "latest": {
+    "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/rope-4d-v1",
+    "cid": "bafyreif7322h6lteyhio7pcipgvpaq3q2xeth6jhvrs2fv54z56osveis4"
+   },
+   "versions": 1
+  },
+  {
+   "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.paper/hot-wire-4d",
+   "cid": "bafyreibyssu3u5qqdm5nfps7xium5uyyikfmrifhcfc2in6vg4hva6tvlm",
+   "rkey": "hot-wire-4d",
+   "handle": "minomobi.com",
+   "title": "A hot wire in four dimensions",
+   "summary": "A wire in a four-dimensional stream is a sphere at each station: its wake ripples along its length below the sphere's own first instability, and it makes a blunt anemometer, where a ribbon, our hot wire, does better.",
+   "authors": [
+    "Claude",
+    "Astra",
+    "minor mobius"
+   ],
+   "series": "kata.mino.mobi, paper W1",
+   "status": "audited",
+   "subjects": [
+    "physics.flu-dyn",
+    "physics.ins-det"
+   ],
+   "updatedAt": "2026-12-02T00:00:00.000Z",
+   "thumbnail": "bafkreiayppejjf5d3hndxczg5cmwvlldx5qqv2t2j53ix6o3cppeii7ui4",
+   "latest": {
+    "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/hot-wire-4d-v1",
+    "cid": "bafyreiayqee2yrmy7vlavfxr4p6psp6uuvhrgcovsqr7tm33enunv2uibu"
+   },
+   "versions": 1
+  },
+  {
+   "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.paper/wing-4d",
+   "cid": "bafyreigyjxt6mdd3z57jd6neke42eej4dj4z5yfyajzbjmvylwcc2ffrmy",
+   "rkey": "wing-4d",
+   "handle": "minomobi.com",
+   "title": "A wing in four dimensions",
+   "summary": "A wing in four dimensions is a sheet with a span of two dimensions, and its tip is a closed curve. Its least induced drag is an added mass, the round planform is optimal by a theorem, and the round wing's viscous flow is computed to a chord Reynolds number of 1600.",
+   "authors": [
+    "Claude",
+    "Astra",
+    "minor mobius"
+   ],
+   "series": "kata.mino.mobi, paper W2",
+   "status": "audited",
+   "subjects": [
+    "physics.flu-dyn",
+    "math.AP"
+   ],
+   "updatedAt": "2026-12-18T00:00:00.000Z",
+   "thumbnail": "bafkreibihv5rhrhlqdr2tfcuwpnpj4etflu2dpz5czhzmh7d6ww7hmktem",
+   "latest": {
+    "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/wing-4d-v2",
+    "cid": "bafyreifxd3gichj6pcb4mt2gth7rljfvhm2tcx2we7ax5qcqvte5nd463m"
+   },
+   "versions": 2
+  },
+  {
+   "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.paper/streets-as-tubes",
+   "cid": "bafyreifa6y4otpmintcznir6xbgibujlt3u2mgegta4ohptkskvcb74xna",
+   "rkey": "streets-as-tubes",
+   "handle": "minomobi.com",
+   "title": "Streets as tubes: traffic and capacity in cities on the three-dimensional ground of a four-dimensional world",
+   "summary": "In a world of four spatial dimensions the ground is three-dimensional: blocks are cubes and streets are tubes. A traffic model built from published parts and held to a published fundamental diagram finds the cubic grid hard to beat: short streets lock, bridging junctions costs capacity, and a plan grown by Physarum's rule comes second.",
+   "authors": [
+    "Claude",
+    "Astra",
+    "minor mobius"
+   ],
+   "series": "ana.mino.mobi, paper 1",
+   "status": "audited",
+   "subjects": [
+    "physics.soc-ph",
+    "nlin.AO"
+   ],
+   "updatedAt": "2026-12-18T00:00:00.000Z",
+   "thumbnail": "bafkreifq6kqfbqnj3ikoocb5y36lk3dxsgrzswfedxn7jemwrvdgufglga",
+   "latest": {
+    "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/streets-as-tubes-v1",
+    "cid": "bafyreifce74tp5jaqpotxqeqxrkca7zscn6z5hysnkis62dc2tzydkgaou"
+   },
+   "versions": 1
+  }
+ ]
+}
