@@ -89,6 +89,7 @@ function fromHydrated(post) {
     createdAt: post.record?.createdAt || post.indexedAt,
     record: post.record,
     author: post.author,
+    labels: post.labels || [],  // Keep AppView moderation labels for downstream readers.
     // The hydrated `#view` embed, where the CDN URLs already exist. Raw
     // Jetstream posts have no such thing and get reconstructed from blob refs
     // — see lib/blobs.js.

@@ -2022,6 +2022,48 @@
         "scripts/route-dns.mjs"
       ],
       "status": "MANAGED — static assets on a plain route. The deploy job ensures DNS and verifies the published edition."
+    },
+    {
+      "surface": "aether",
+      "dir": "aether",
+      "endpoint": "aether.mino.mobi",
+      "type": "fullstack",
+      "branch": "codex/aether",
+      "uses": [
+        "auth.mino.mobi",
+        "feed.mino.mobi",
+        "bisk.mino.mobi"
+      ],
+      "provides": null,
+      "paths": [
+        "aether/**",
+        "bsky/lib/feedgen.js",
+        "bsky/lib/blobs.js",
+        "bsky/lib/video.js",
+        "studio/cycle/astro.js",
+        "studio/cycle/stars.js",
+        "studio/radio/composer.js",
+        "studio/radio/stream.js",
+        "studio/radio/worker.js",
+        "studio/cycle/music.js",
+        "studio/cycle/compose.js",
+        "rite/lexicon/data/afinn.json",
+        "bsky/lib/sources.js",
+        "bsky/lib/tid.js",
+        "packages/atproto/jetstream.js",
+        "packages/atproto/constellation.js",
+        "packages/atproto/bsky.js",
+        "foam/vendor/three.module.min.js",
+        "studio/lib/band.js",
+        "studio/lib/pfsynth-core.js",
+        "studio/lib/piano-worker.js",
+        "studio/vendor/pfsynth/**",
+        "packages/oauth-client/auth.js",
+        "b/coin/compose.js",
+        "scripts/route-dns.mjs",
+        ".github/workflows/deploy-aether.yml"
+      ],
+      "note": "First-person Bluesky reader with a manuscript archive, a mutuals carousel, Studio skies and sound. Personalized feeds use the bsky.mino.mobi relay."
     }
   ],
   "unmanaged": {
