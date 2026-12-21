@@ -518,7 +518,8 @@ The last row is each ash's hottest state followed to the cold limit from below, 
 {{hTop}} GK for $A$ = 24 (the grid's largest entry, {{hTopGrid}}, is a sample, not a ceiling). Against each ash's own ignition (the book's rule: the ash fusing with itself, barrier-only, at
 our oxygen + oxygen pace, carried; `NUCLEI.heavy`): element 8 lights at {{hIgn8}} GK, 9 at {{hIgn9}}, 12 at {{hIgn12}},
 so from element 8 up nothing lights in a core below the cold limit. The closest call is element 8 at the limit,
-{{hLim16}} against {{hIgn8}} GK, {{h16Margin}} short; element 9 is next, {{hNextMargin}} short. Element 6, whose ignition is lower, does light, by 1.4 in our unit. (A hot core can stand past the cold limit, held partly by its heat, and an element-8 core at {{hSupF}} of the limit crosses its ignition while standing: the cold limit is the boundary the ending uses, not a temperature ceiling for hot cores.) **Our own world as the check**
+{{hLim16}} against {{hIgn8}} GK: it requires a {{h16Margin}} increase to light ({{h16Short}} short of its ignition); element 9
+is next, requiring a {{hNextMargin}} increase ({{hNextShort}} short). Element 6, whose ignition is lower, does light, by 1.4 in our unit. (A hot core can stand past the cold limit, held partly by its heat, and an element-8 core at {{hSupF}} of the limit crosses its ignition while standing: the cold limit is the boundary the ending uses, not a temperature ceiling for hot cores.) **Our own world as the check**
 ($d$ = 3, Newton, $A$ = 14): a core of 1.0 and 1.1 in the same unit peaks at {{h3m1}} and {{h3m11}} GK, which puts carbon
 ignition near 1.05, where stellar models put the lightest core that lights carbon.
 
@@ -545,6 +546,19 @@ relativistic polytrope, not the grid's finite-density point (1.52405); the last 
 endpoint solve (`data/hottest4-limit.json`). Found, not yet fixed in our tool: `hottest4.mjs`'s 0.05 dex trapezoid in
 pressure inflates masses by about 0.33% (use the enthalpy directly), and its `Mcold` metadata used the proton mass
 for the atomic mass unit. The overturning test did not fire, and the census of stars reaching the limit is unchanged.
+
+**Review of the whole paper, 2026-12-21 (Astra).** The corrected ignition calculation holds: every limiting value, the
+cold limit (1.520080) and the margins were recomputed independently and agree. Acted on: (1) the share of a star past
+helium is read at each analogue's last kept profile, which is not always the end of its hydrogen; the abstract, section
+4, section 6 and S4 now say so and give the {{ashAfin}} of {{ashAn}} analogues at $s$ ≤ 1.55 that reach central hydrogen
+10^−3^ ({{ashAdone}}). (2) Figure 4b's census depended on where the processed core's edge fell between the 41 shells of a
+kept profile: `cores4.mjs` now reads it from the run's last accepted state on all 401 shells, and the count at a quarter's
+growth is {{cG125n}} (it was {{cG125p41}}); at no growth and at half again it is unchanged. The census holds $Y_e$ = 1/2,
+said where it is quoted, and the runs that end short and below the line are named as unresolved. (3) "No core that can
+stand" became "on the calculated sequences below the cold limit"; element 8's limiting value is given as 2.174 GK in the
+abstract; the margins say "increase" against the peak and "short" against ignition. (4) The edge comparison is labelled
+as the time to central hydrogen 10^−3^. (5) The live page had not been redeployed after the A10 changes (a board agent's
+push starts no deploy); it is now.
 
 ## What this sheet does not test
 

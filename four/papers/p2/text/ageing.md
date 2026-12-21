@@ -98,7 +98,7 @@ it. What runs instead is a stand-in: the stirred core takes a layer only while t
 the core's mixed mean, and leaves the rest of the unstable run unmixed. Below, "Ledoux" names that rule. Every star here
 is aged both ways, and the gap between the two is a measure of how much the edge's treatment matters, not a bracket on
 semiconvective mixing: the stand-in is not shown to be a limit of it, and overshoot is in neither. Of the {{bN}} four-dimensional stars aged to their end both ways, {{bClose}} agree to
-within 2%. Every other one is shorter under Ledoux: {{bMidN}} by {{bMidLo}}–{{bMidHi}}, and {{bBigN}} by
+within 2% in the time to central hydrogen 10^−3^. Every other one is shorter under Ledoux: {{bMidN}} by {{bMidLo}}–{{bMidHi}}, and {{bBigN}} by
 {{bBigLo}}–{{bBigHi}} (the table below). In each, at some point in its life the unstable region runs past the mixed core
 into hydrogen-richer layers that Ledoux holds back. What that costs a star is not simply how far it runs: up to
 {{bRegrowMax}} of the mass, in stars that agree as well as in those that do not. Our own stars move the same way and less: {{bOursMove}}. On the earliest gas one star under Schwarzschild, at G = 10^−17^, s = 1.65 and 2.0 M~Ch~, mixed its regrowing core into
@@ -131,7 +131,9 @@ been built.
 its mass at s ≤ 1.55, mostly {{ashAel}}; {{ashB}} at s = 1.6–1.65, {{ashBel}}; {{ashC}} at s = 1.7, {{ashCel}};
 and at most {{ashDmax}} from s = 1.75 up, where the stars burn hydrogen to helium and no further. Where the climb runs,
 the stars of weaker gravity (heavier, with hotter cores) mostly make more. This is what the stars hold when their runs
-end, not what they return to the gas.
+end, which is not always the end of their hydrogen: of the {{ashAn}} analogues at s ≤ 1.55, {{ashAfin}} reach central
+hydrogen 10^−3^ ({{ashAdone}} past helium); the others stopped earlier or reached the 200 Gyr limit. It is not what they
+return to the gas.
 
 **What they give back** is supplement S6: computed under the ignition the audit withdrew, frozen there.
 

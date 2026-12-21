@@ -195,6 +195,11 @@ function ash4Numbers() {
   for (const [k, ok] of bands) { const xs = Object.entries(A.byS).filter(([s]) => ok(+s)).flatMap(([, v]) => v); if (!xs.length) throw new Error(`ash4: no analogues in band ${k}`);
     const h = xs.map((x) => x.heavyShare), els = [...new Set(xs.flatMap((x) => x.lead.filter(([, v]) => v >= 0.01).map(([z]) => z)))].sort((a, b) => a - b);
     const p1 = (x) => (100 * x < 0.1 ? f(100 * x, 2) : 100 * x < 1 ? f(100 * x, 1) : f(100 * x, 0)); t[`ash${k}`] = `${p1(Math.min(...h))}–${p1(Math.max(...h))}%`; t[`ash${k}max`] = `${p1(Math.max(...h))}%`; t[`ash${k}el`] = els.length ? list(els.map(nm)) : "none above 1%"; }
+  // the shares are at each analogue's last kept profile, not at the end of its hydrogen (Astra's stars audit): say how many got there
+  const nearA = Object.entries(A.byS).filter(([s]) => +s <= 1.55).flatMap(([, v]) => v), doneA = nearA.filter((x) => x.Xc <= 1e-3);
+  if (!doneA.length) throw new Error("ash4: the text quotes the analogues at s <= 1.55 that reach the end of their hydrogen");
+  const p1 = (x) => f(100 * x, 1);
+  Object.assign(t, { ashAn: String(nearA.length), ashAfin: String(doneA.length), ashAdone: `${p1(Math.min(...doneA.map((x) => x.heavyShare)))}–${p1(Math.max(...doneA.map((x) => x.heavyShare)))}%` });
   return t;
 }
 /* what the first generation gives back (data/yields4.json, fusion/tools/yields4.mjs, the G 1e-17 mass ladders): the net
@@ -317,7 +322,7 @@ function hottestNumbers() {
     ...MS.map((m) => `| ${m} | ${f(m / LIM.gridProxy4, 3)} | ${A4.map((r) => cell(r, m)).join(" | ")} |`),
     `| ${f(mc, 3)}, from below | 1 | ${[12, 16, 20, 24].map((A) => f(edge(A), 2)).join(" | ")} |`].join("\n");
   return { hTable: table, hCold: f(mc, 2), hCold3: f(LIM.cold3, 2), hTop: f(edge(24), 2), hTopGrid: f(Math.max(...A4.flatMap((r) => r.hottest.filter((h) => h.m < mc).map((h) => h.TmaxGK))), 2),
-    hLim16: f(edge(16), 2), hLim28: f(edge(28), 2), h16Margin: `${f(100 * (ign(8) / edge(16) - 1), 1)}%`, hNextMargin: `${f(100 * Math.min(...next), 0)}%`, h16Top: f(at(run(4, 16), 1.52), 2),
+    hLim16: f(edge(16), 2), hLim16x: f(edge(16), 4), h16Up: `${f(100 * (ign(8) / edge(16) - 1), 1)}%`, h16Short: `${f(100 * (1 - edge(16) / ign(8)), 1)}%`, hLim28: f(edge(28), 2), h16Margin: `${f(100 * (ign(8) / edge(16) - 1), 1)}%`, hNextMargin: `${f(100 * Math.min(...next), 1)}%`, hNextShort: `${f(100 * Math.min(...heavy.filter((e) => e.Z > 8).map((e) => 1 - e.TmaxGK / ign(e.Z))), 1)}%`, h16Top: f(at(run(4, 16), 1.52), 2),
     hSupM: f(LIM.support.m, 4), hSupF: f(LIM.support.m / mc, 3), hRevM: f(LIM.support.mReverse, 4),
     h3m1: f(at(r3, 1), 2), h3m11: f(at(r3, 1.1), 2), hIgn8: f(ign(8), 2), hIgn9: f(ign(9), 2), hIgn12: f(ign(12), 2) };
 }
@@ -340,6 +345,12 @@ function endingNumbers() {
   // every star that reaches the limit must be one the ladder computed to its end or a stop the text calls a lower bound
   Object.assign(t, { cNow: group(now), cG125: g125.length ? group(g125) : "none", cG15: group(g15), cLightest: fm(lightest), cNever: never.join(", ").replace(/, ([^,]*)$/, " and $1"),
     cN: String(K.stars.length), cReach: String(now.length + g125.length + g15.length), cStopped: String([...now, ...g125, ...g15].filter((x) => x.stopped).length) });
+  // the census is on the last accepted state's 401 shells (Astra's stars audit): say what the kept 41-node profiles gave, and which stars moved
+  if (K.stars.some((x) => x.mcore41 == null || x.mnext == null)) throw new Error("cores4.json: rerun cores4.mjs (no full-resolution edge)");
+  const cls = (v) => (v >= mc ? 0 : 1.25 * v >= mc ? 1 : 1.5 * v >= mc ? 2 : 3), moved = K.stars.filter((x) => cls(x.mcore) !== cls(x.mcore41));
+  const unres = K.stars.filter((x) => !x.reached && 1.5 * x.mcore < mc);
+  Object.assign(t, { cG125n: String(now.length + g125.length), cG125p41: String(K.stars.filter((x) => 1.25 * x.mcore41 >= mc).length), cMoved: moved.length ? group(moved) : "none",
+    cMovedN: String(moved.length), cUnresN: String(unres.length), cUnres: group(unres), cLimit: f(mc, 6) });
   // S5: the hot track past the limit (collapse4), the climb to collapse (climb4), the remnant and the budget (remnant4)
   const CO = J("collapse4.json"), CL = J("climb4.json"), RM = J("remnant4.json");
   if (!CO.allStable || CO.rows.some((r) => !(r.sigma > 0 && r.sigma < 0.5))) throw new Error("collapse4: S5 says every ignition past the limit is on a stable (thermostatted) branch");
@@ -690,7 +701,7 @@ addEventListener("message",e=>{if(on&&e.source===on.f.contentWindow&&e.data&&e.d
    anchored; the methods page and supplement S1 stay their own pages, linked at the end. Built from the filled drafts. */
 const PAPER = ["intro.md", "nuclei.md", "sun.md", "stars.md", "ending.md", "discussion.md"];
 export const TITLE2 = "Choosing the nuclear and gravitational laws for four dimensions: how its stars burn, and what they hold";
-const NOTICE = "::: p-notice\n**Draft, frozen for audit (2026-12-20).** Every number is on the present network. The text is held while the auditor checks it (item A10 on the [audit sheet](audit.html)); what changed in the work, and why, is [supplement S1](stages.html).\n:::";
+const NOTICE = "::: p-notice\n**Draft, audited.** Every number is on the present network. The auditor's check of the ending (A10, 2026-12-20) and review of the whole paper (2026-12-21) are acted on, as the [audit sheet](audit.html) records; what changed in the work, and why, is [supplement S1](stages.html).\n:::";
 function assemblePaper(filled) {
   const clean = (md) => md.replace(/<!--[\s\S]*?-->\n?/g, "").trim();
   const sec = (md, n) => clean(md).replace(/^# (.+)$/m, `## ${n} · $1 {#sec-${n}}`).split("\n").map((l, i) => (i > 0 && /^##+ /.test(l) ? `#${l}` : l)).join("\n");

@@ -10,7 +10,7 @@ four.mino.mobi
 :::
 
 ::: p-notice
-**Draft, frozen for audit (2026-12-20).** Every number is on the present network. The text is held while the auditor checks it (item A10 on the [audit sheet](audit.html)); what changed in the work, and why, is [supplement S1](stages.html).
+**Draft, audited.** Every number is on the present network. The auditor's check of the ending (A10, 2026-12-20) and review of the whole paper (2026-12-21) are acted on, as the [audit sheet](audit.html) records; what changed in the work, and why, is [supplement S1](stages.html).
 :::
 
 ## Abstract {.unnumbered}
@@ -23,9 +23,11 @@ if it is about as strong as ours at the electron's energies. Gravity is pinned a
 an axis, chosen in effect at 10^−17^ of ours. Two helium-4s bind, so helium burns with no Hoyle state; no step closes a
 cycle like our CNO cycle; and helium-3 captures an electron, so the hydrogen chain always finishes. Built and aged shell
 by shell on machinery checked against our Sun, stars like ours burn half their central hydrogen in
-9.7–153 Gyr, and near our strength they climb past helium while doing it, ending their hydrogen with 7–39% of their mass in heavier elements. Whether they
-give that ash back is open: below the cold limit a core of the lightest of that ash, element 8, heats to just under
-2.17 GK, short of the 2.62 GK it needs to light, and heavier ash falls further short, so most stars keep it; only the heaviest stars' cores pass the cold limit, and in a first model those
+9.7–153 Gyr, and near our strength they climb past helium while doing it: at their last saved profiles the 8 analogues there
+hold 7–39% of their mass in heavier elements, and the 3 that reach the end of their central hydrogen,
+10.6–27.5%. Whether they
+give that ash back is open: below the cold limit a core of the lightest of that ash, element 8, approaches
+2.1744 GK, short of the 2.62 GK it needs to light, and heavier ash falls further short, so most stars keep it; only the heaviest stars' cores pass the cold limit, and in a first model those
 collapse. What is computed, what is carried from our world and what is chosen is said at every step.
 
 ## 1 · Introduction {#sec-1}
@@ -216,15 +218,16 @@ $s$ = 1.5152, against our CNO cycle's $T^{ 15–16 }$. So four-dimensional stars
 cycle: 0.19 of the mass in the heaviest star computed at $G$ = 10^−17^ at $s$ = 1.5152, against 0.05 at 1.85,
 which never climbs. Summed over each aged analogue's last kept profile, the elements past helium are 7–39% of its mass
 at $s$ ≤ 1.55 (mostly element 8, oitrogen, pxygen, gluorine and oeon), 0.2–14% at 1.6–1.65, 0.06–0.3% at 1.7 and at most 0.2% from 1.75 up, where the
-stars burn hydrogen to helium and stop. This is what the stars hold when their hydrogen runs out, not what they return
-to the gas; what returns depends on how they end (section 5).
+stars burn hydrogen to helium and stop. These are the shares when each run ended, not always at the end of its
+hydrogen: of the 8 analogues at $s$ ≤ 1.55, 3 reach central hydrogen 10^−3^ (they hold 10.6–27.5%), and
+the rest stopped earlier or reached the 200 Gyr limit. It is what the stars hold, not what they return to the gas; what returns depends on how they end (section 5).
 
 **Where the lives are bounded.** Two things in the model set limits on these ages. The first is the edge of a stirred
 core, which matters more here than in ours. A core that shrinks leaves a gradient of composition behind it, and if it
 later grows it meets that gradient. Schwarzschild's criterion mixes the layers in as soon as they turn unstable, fresh
 hydrogen with them; the ages here use a stand-in for Ledoux's, which takes a layer only while its hydrogen is within 0.02
 of the core's mixed mean. The stand-in is not shown to be a limit of semiconvective mixing, and overshoot is in neither.
-Aged both ways ([S4](ageing.html)), 30 of 49 stars agree to within 2% and the rest are shorter under the stand-in, by up to
+Aged both ways ([S4](ageing.html)), 30 of 49 stars agree to within 2% in the time to central hydrogen 10^−3^ and the rest are shorter under the stand-in, by up to
 52%: the stars whose cores shrink and regrow. Our own stars move the same way and less.
 
 The second is where the stirred core switches off. At $s$ = 1.5152 the proton captures that stir the core, oitrogen to
@@ -258,12 +261,18 @@ item [A10](audit.html#a10). The lighter ash of the stars from $s$ ≈ 1.7 up doe
 (a flash, then a heavier dwarf, as in our oxygen–neon cores?) is open.
 
 **Which stars' cores reach the limit.** After its hydrogen a star's core grows by shell burning, a factor $g$ the model
-does not compute; it is declared at 1–1.5 and carried as a band. Of the 40 aged stars of the mass ladders at
-$G$ = 10^−17^, 12 have processed cores that reach the cold limit somewhere in that band (figure 4b). Already past
-it when their hydrogen runs out: $s$ = 1.55 (2.5 and 4.0 M~Ch~); $s$ = 1.6 (4.0 M~Ch~); $s$ = 1.65 (4.0 M~Ch~). Past it once the core grows by a quarter: $s$ = 1.5152 (2.5 M~Ch~); $s$ = 1.6 (2.5 M~Ch~); $s$ = 1.65 (2.5 M~Ch~). Past it only at half
-again: $s$ = 1.5152 (2.0 M~Ch~); $s$ = 1.55 (2.0 M~Ch~); $s$ = 1.7 (4.0 M~Ch~); $s$ = 1.8 (2.5 and 4.0 M~Ch~). No star lighter than 2.0 M~Ch~ gets there, nor any at $s$ = 1.75 and 1.85. Of those, 3
-come from runs that stopped early: their cores are lower bounds. Every other star's core stays under the limit, and
-the star ends, if it ends within the ages computed, as a cold dwarf that keeps its ash.
+does not compute; it is declared at 1–1.5 and carried as a band. Each star's processed core is read from the last
+accepted state of its run, on all of the run's composition shells, and set against the cold limit of a core with as
+many neutrons as protons ($Y_e$ = 1/2, 1.520080; a neutron-richer core's limit is lower, as $(2Y_e)^{5/3}$). Of the
+40 aged stars of the mass ladders at $G$ = 10^−17^, 12 have processed cores that reach the cold limit
+somewhere in that band (figure 4b). Already past it at the end of the run: $s$ = 1.55 (2.5 and 4.0 M~Ch~); $s$ = 1.6 (4.0 M~Ch~); $s$ = 1.65 (4.0 M~Ch~). Past it once the core grows by a
+quarter: $s$ = 1.5152 (2.0 and 2.5 M~Ch~); $s$ = 1.55 (2.0 M~Ch~); $s$ = 1.6 (2.5 M~Ch~); $s$ = 1.65 (2.5 M~Ch~); $s$ = 1.8 (4.0 M~Ch~). Past it only at half again: $s$ = 1.7 (4.0 M~Ch~); $s$ = 1.8 (2.5 M~Ch~). No star lighter than 2.0 M~Ch~ gets there, nor any at
+$s$ = 1.75 and 1.85. Of those, 3 come from runs that stopped early: their cores are lower bounds. The count at a
+quarter's growth turns on the core's edge: on the 41 shells kept in the saved profiles it is 7, not
+10, because the line falls inside one saved interval for $s$ = 1.5152 (2.0 M~Ch~); $s$ = 1.55 (2.0 M~Ch~); $s$ = 1.8 (4.0 M~Ch~). Unresolved are the 6 runs that ended
+short of their hydrogen's end with cores below the line at every $g$, all at $s$ = 1.5152 (two still burning at the 200
+Gyr limit, the rest stopped). Every other star's core stays under the limit, and the star ends, if it ends within the ages
+computed, as a cold dwarf that keeps its ash.
 
 **Past the limit.** Past the cold limit no cold core stands, but a hot one still can, held partly by its heat, and
 as it contracts it can cool for a while and then heat again; at 1.015 of the limit an element-8 core standing in
@@ -282,8 +291,8 @@ mass in units of the Chandrasekhar estimate, one line per ash (mass 12–24), co
 four-dimensional hydrostatic equilibrium; past the dashed line (the cold limit, 1.52) there is no cold
 equilibrium, though a hot core can still stand there, held by its heat. Open dots: each ash's limiting value at the cold limit. Red: the
 temperature at which element 8 lights, 2.62 GK; heavier ash lights hotter still. (b) Each aged star of the mass
-ladders at $G$ = 10^−17^: its processed core when its hydrogen runs out (dot; open where its run stopped early, a lower
-bound) and grown by half again (bar top), against the cold limit. Red: past the limit already; orange: past it only if
+ladders at $G$ = 10^−17^: its processed core at the end of its run, on all its shells (dot; open where its run stopped
+early, a lower bound) and grown by half again (bar top), against the cold limit. Red: past the limit already; orange: past it only if
 its core grows by the declared factor.](../figures/ending.svg)
 
 ## 6 · What this universe is like {#sec-6}
@@ -301,9 +310,10 @@ times our own Sun on the same machinery, the slowest near our strength. Their bu
 
 **Ash made on the main sequence, and held.** Near our strength a four-dimensional star climbs past helium in its core
 while still burning hydrogen, because two helium-4s hold together and the captures that follow have nothing to stop them,
-and it ends its hydrogen holding 7–39% of itself as elements past helium. Whether it ever gives that ash back is open.
-No core that can stand gets hot enough to light the ash of the stars nearest our strength, so most stars end as cold
-dwarfs that keep it. Only the heaviest stars' cores pass the cold limit, and past it a first model has the core collapse;
+and by the last saved profile of each analogue there 7–39% of it is elements past helium (10.6–27.5% in the
+3 of 8 that reach the end of their central hydrogen). Whether it ever gives that ash back is open. On the
+calculated sequences below the cold limit, none of the pure ashes tested from element 8 through 14 reaches its assumed
+ignition temperature, so most stars end as cold dwarfs that keep it. Only the heaviest stars' cores pass the cold limit, and past it a first model has the core collapse;
 whether the collapse throws anything off is a question for neutrinos and the weak force.
 
 **What is not settled.** How far a core grows after its hydrogen is declared, not computed, and decides which stars reach

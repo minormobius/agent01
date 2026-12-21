@@ -28,7 +28,8 @@ masses run about 0.33% high (its pressure integral), so the second column divide
 
 Element 8 lights at 2.62 GK, element 9 at 3.65, element 12 at 7.45, each with itself at our O + O pace
 (the heavy rows of the book's nuclei chapter). Element 8 would need a hottest state 20.6% above its limiting
-value to light below the limit; the next closest, element 9, 62%.
+value to light below the limit; the next closest, element 9, 62.4%
+above its own.
 
 **Past the cold limit a hot core can still stand.** The cold limit bounds cold equilibria, not hot ones: a core a little
 heavier is held partly by its heat. At 1.5433 (1.015 of the limit) an element-8 core in hydrostatic equilibrium

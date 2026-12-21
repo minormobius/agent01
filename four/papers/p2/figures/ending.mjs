@@ -49,7 +49,7 @@ const fx = (x, n = 2) => x.toFixed(n);
     s += `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${a.toFixed(1)}" y2="${b.toFixed(1)}" stroke="${col}" stroke-width="2"/>`;
     s += `<circle cx="${cx.toFixed(1)}" cy="${a.toFixed(1)}" r="3.2" fill="${x.reached ? col : "#fff"}" stroke="${col}" stroke-width="1.4"/>`;
     if (x.m >= 2) s += `<text x="${(cx + 5).toFixed(1)}" y="${(b + 3).toFixed(1)}" font-size="9.5" fill="#555">${x.m}</text>`; }
-  s += `<g font-size="10" transform="translate(200 0)"><circle cx="${L + 10}" cy="${T + 14}" r="3.2" fill="#999"/><text x="${L + 18}" y="${T + 18}">core when hydrogen ends;</text>`;
+  s += `<g font-size="10" transform="translate(200 0)"><circle cx="${L + 10}" cy="${T + 14}" r="3.2" fill="#999"/><text x="${L + 18}" y="${T + 18}">core at the run's end;</text>`;
   s += `<text x="${L + 18}" y="${T + 31}">bar: grown ×1.5 after it</text><circle cx="${L + 10}" cy="${T + 44}" r="3.2" fill="#fff" stroke="#999"/><text x="${L + 18}" y="${T + 48}">stopped early (lower bound)</text>`;
   s += `<rect x="${L + 6}" y="${T + 58}" width="8" height="3" fill="#c0392b"/><text x="${L + 18}" y="${T + 63}" fill="#c0392b">past the limit already</text>`;
   s += `<rect x="${L + 6}" y="${T + 72}" width="8" height="3" fill="#E69F00"/><text x="${L + 18}" y="${T + 77}" fill="#b07000">past it only if it grows</text></g>`;

@@ -25,12 +25,18 @@ item [A10](audit.html#a10). The lighter ash of the stars from $s$ ≈ 1.7 up doe
 (a flash, then a heavier dwarf, as in our oxygen–neon cores?) is open.
 
 **Which stars' cores reach the limit.** After its hydrogen a star's core grows by shell burning, a factor $g$ the model
-does not compute; it is declared at 1–1.5 and carried as a band. Of the {{cN}} aged stars of the mass ladders at
-$G$ = 10^−17^, {{cReach}} have processed cores that reach the cold limit somewhere in that band (figure 4b). Already past
-it when their hydrogen runs out: {{cNow}}. Past it once the core grows by a quarter: {{cG125}}. Past it only at half
-again: {{cG15}}. No star lighter than {{cLightest}} M~Ch~ gets there, nor any at $s$ = {{cNever}}. Of those, {{cStopped}}
-come from runs that stopped early: their cores are lower bounds. Every other star's core stays under the limit, and
-the star ends, if it ends within the ages computed, as a cold dwarf that keeps its ash.
+does not compute; it is declared at 1–1.5 and carried as a band. Each star's processed core is read from the last
+accepted state of its run, on all of the run's composition shells, and set against the cold limit of a core with as
+many neutrons as protons ($Y_e$ = 1/2, {{cLimit}}; a neutron-richer core's limit is lower, as $(2Y_e)^{5/3}$). Of the
+{{cN}} aged stars of the mass ladders at $G$ = 10^−17^, {{cReach}} have processed cores that reach the cold limit
+somewhere in that band (figure 4b). Already past it at the end of the run: {{cNow}}. Past it once the core grows by a
+quarter: {{cG125}}. Past it only at half again: {{cG15}}. No star lighter than {{cLightest}} M~Ch~ gets there, nor any at
+$s$ = {{cNever}}. Of those, {{cStopped}} come from runs that stopped early: their cores are lower bounds. The count at a
+quarter's growth turns on the core's edge: on the 41 shells kept in the saved profiles it is {{cG125p41}}, not
+{{cG125n}}, because the line falls inside one saved interval for {{cMoved}}. Unresolved are the {{cUnresN}} runs that ended
+short of their hydrogen's end with cores below the line at every $g$, all at $s$ = 1.5152 (two still burning at the 200
+Gyr limit, the rest stopped). Every other star's core stays under the limit, and the star ends, if it ends within the ages
+computed, as a cold dwarf that keeps its ash.
 
 **Past the limit.** Past the cold limit no cold core stands, but a hot one still can, held partly by its heat, and
 as it contracts it can cool for a while and then heat again; at {{hSupF}} of the limit an element-8 core standing in
@@ -49,6 +55,6 @@ mass in units of the Chandrasekhar estimate, one line per ash (mass 12–24), co
 four-dimensional hydrostatic equilibrium; past the dashed line (the cold limit, {{hCold}}) there is no cold
 equilibrium, though a hot core can still stand there, held by its heat. Open dots: each ash's limiting value at the cold limit. Red: the
 temperature at which element 8 lights, {{hIgn8}} GK; heavier ash lights hotter still. (b) Each aged star of the mass
-ladders at $G$ = 10^−17^: its processed core when its hydrogen runs out (dot; open where its run stopped early, a lower
-bound) and grown by half again (bar top), against the cold limit. Red: past the limit already; orange: past it only if
+ladders at $G$ = 10^−17^: its processed core at the end of its run, on all its shells (dot; open where its run stopped
+early, a lower bound) and grown by half again (bar top), against the cold limit. Red: past the limit already; orange: past it only if
 its core grows by the declared factor.](../figures/ending.svg)

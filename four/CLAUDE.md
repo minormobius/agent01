@@ -1361,6 +1361,17 @@ for games, and this is a modelling programme with publications to come. The game
   column divides by 1.524 for that reason) and a cold-endpoint solve, then retire the borrowed endpoint row. The
   `Mcold` metadata's mp/mu bug is fixed (now 1.5201). Building needs pandoc; `pip install pypandoc_binary` gives 3.9,
   whose output churns every page; commit only the pages whose `.md` changed.
+  **Astra's review of the whole paper (2026-12-21, uploaded by the PI as Stars-Audit.zip): the ignition repair holds;
+  tweaks acted on.** (1) ash4's shares are at each analogue's last kept profile (only 3 of the 8 at s ≤ 1.55 reach Xc
+  10⁻³: 10.6–27.5%); tokens `ashAn`/`ashAfin`/`ashAdone`, said in the abstract, §4, §6, S4, status. (2) **`cores4.mjs`
+  reads the processed edge from the run's checkpoint, all 401 shells** (q = (j/400)^1.5, shell4's species order, X = A·Y;
+  the last profile's stirred edge kept; it throws without a checkpoint beside each run); it keeps `mcore41`/`mnext41`
+  (the 41-node profile's) and `mnext`. The census at g 1 / 1.25 / 1.5 goes 4 / 7 / 12 → 4 / 10 / 12 (s 1.5152 2.0, s 1.55
+  2.0, s 1.8 4.0 move), exactly Astra's; Y_e = 1/2 stated; the six short runs below the line (all s 1.5152) named
+  unresolved. Run: `cores4.mjs <regen/HE> criterion=ledoux`. (3) §6's "no core that can stand" → "on the calculated
+  sequences below the cold limit"; abstract 2.1744 GK; A10's margins "increase" vs "short". (4) The edge comparison says
+  "time to central hydrogen 10⁻³". (5) A board agent's push (d57066b) deploys nothing, so the live page served the pre-A10
+  ceiling until the next real push from a session.
   **The strong dial's chain is now the present network's:** `atom/tools/ppfusion.mjs dialchain` rewrites only the chain in
   `strong/data.js` (a Sun-paced zone at each baked strength, the default G₄, burnt to the end of its hydrogen, summed by
   element; `dial` uses the same `netChain`). One bar a strength (the old two draws were nuclei.mjs's chain, before the

@@ -15,9 +15,10 @@ times our own Sun on the same machinery, the slowest near our strength. Their bu
 
 **Ash made on the main sequence, and held.** Near our strength a four-dimensional star climbs past helium in its core
 while still burning hydrogen, because two helium-4s hold together and the captures that follow have nothing to stop them,
-and it ends its hydrogen holding {{ashA}} of itself as elements past helium. Whether it ever gives that ash back is open.
-No core that can stand gets hot enough to light the ash of the stars nearest our strength, so most stars end as cold
-dwarfs that keep it. Only the heaviest stars' cores pass the cold limit, and past it a first model has the core collapse;
+and by the last saved profile of each analogue there {{ashA}} of it is elements past helium ({{ashAdone}} in the
+{{ashAfin}} of {{ashAn}} that reach the end of their central hydrogen). Whether it ever gives that ash back is open. On the
+calculated sequences below the cold limit, none of the pure ashes tested from element 8 through 14 reaches its assumed
+ignition temperature, so most stars end as cold dwarfs that keep it. Only the heaviest stars' cores pass the cold limit, and past it a first model has the core collapse;
 whether the collapse throws anything off is a question for neutrinos and the weak force.
 
 **What is not settled.** How far a core grows after its hydrogen is declared, not computed, and decides which stars reach

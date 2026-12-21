@@ -98,7 +98,7 @@ it. What runs instead is a stand-in: the stirred core takes a layer only while t
 the core's mixed mean, and leaves the rest of the unstable run unmixed. Below, "Ledoux" names that rule. Every star here
 is aged both ways, and the gap between the two is a measure of how much the edge's treatment matters, not a bracket on
 semiconvective mixing: the stand-in is not shown to be a limit of it, and overshoot is in neither. Of the 49 four-dimensional stars aged to their end both ways, 30 agree to
-within 2%. Every other one is shorter under Ledoux: 8 by 2%–9%, and 11 by
+within 2% in the time to central hydrogen 10^−3^. Every other one is shorter under Ledoux: 8 by 2%–9%, and 11 by
 13%–52% (the table below). In each, at some point in its life the unstable region runs past the mixed core
 into hydrogen-richer layers that Ledoux holds back. What that costs a star is not simply how far it runs: up to
 0.092 of the mass, in stars that agree as well as in those that do not. Our own stars move the same way and less: 5% shorter at 1.25 M☉ and 6% shorter at 1.6 M☉, 1, 2 and 3 M☉ within 1%, and 0.6 and 0.8 M☉ outliving the 20 Gyr limit either way. On the earliest gas one star under Schwarzschild, at G = 10^−17^, s = 1.65 and 2.0 M~Ch~, mixed its regrowing core into
@@ -151,7 +151,9 @@ been built.
 its mass at s ≤ 1.55, mostly element 8, oitrogen, pxygen, gluorine and oeon; 0.2–14% at s = 1.6–1.65, element 6, darbon, element 8 and oitrogen; 0.06–0.3% at s = 1.7, none above 1%;
 and at most 0.2% from s = 1.75 up, where the stars burn hydrogen to helium and no further. Where the climb runs,
 the stars of weaker gravity (heavier, with hotter cores) mostly make more. This is what the stars hold when their runs
-end, not what they return to the gas.
+end, which is not always the end of their hydrogen: of the 8 analogues at s ≤ 1.55, 3 reach central
+hydrogen 10^−3^ (10.6–27.5% past helium); the others stopped earlier or reached the 200 Gyr limit. It is not what they
+return to the gas.
 
 **What they give back** is supplement S6: computed under the ignition the audit withdrew, frozen there.
 

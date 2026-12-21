@@ -46,15 +46,16 @@ $s$ = 1.5152, against our CNO cycle's $T^{ 15–16 }$. So four-dimensional stars
 cycle: 0.19 of the mass in the heaviest star computed at $G$ = 10^−17^ at $s$ = 1.5152, against 0.05 at 1.85,
 which never climbs. Summed over each aged analogue's last kept profile, the elements past helium are 7–39% of its mass
 at $s$ ≤ 1.55 (mostly element 8, oitrogen, pxygen, gluorine and oeon), 0.2–14% at 1.6–1.65, 0.06–0.3% at 1.7 and at most 0.2% from 1.75 up, where the
-stars burn hydrogen to helium and stop. This is what the stars hold when their hydrogen runs out, not what they return
-to the gas; what returns depends on how they end (section 5).
+stars burn hydrogen to helium and stop. These are the shares when each run ended, not always at the end of its
+hydrogen: of the 8 analogues at $s$ ≤ 1.55, 3 reach central hydrogen 10^−3^ (they hold 10.6–27.5%), and
+the rest stopped earlier or reached the 200 Gyr limit. It is what the stars hold, not what they return to the gas; what returns depends on how they end (section 5).
 
 **Where the lives are bounded.** Two things in the model set limits on these ages. The first is the edge of a stirred
 core, which matters more here than in ours. A core that shrinks leaves a gradient of composition behind it, and if it
 later grows it meets that gradient. Schwarzschild's criterion mixes the layers in as soon as they turn unstable, fresh
 hydrogen with them; the ages here use a stand-in for Ledoux's, which takes a layer only while its hydrogen is within 0.02
 of the core's mixed mean. The stand-in is not shown to be a limit of semiconvective mixing, and overshoot is in neither.
-Aged both ways ([S4](ageing.html)), 30 of 49 stars agree to within 2% and the rest are shorter under the stand-in, by up to
+Aged both ways ([S4](ageing.html)), 30 of 49 stars agree to within 2% in the time to central hydrogen 10^−3^ and the rest are shorter under the stand-in, by up to
 52%: the stars whose cores shrink and regrow. Our own stars move the same way and less.
 
 The second is where the stirred core switches off. At $s$ = 1.5152 the proton captures that stir the core, oitrogen to

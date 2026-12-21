@@ -29,7 +29,7 @@ lives from a frozen zero-age core, and then put them in a galaxy. Six things cam
    hydrogen in 9.7–153 Gyr, 2.1–33 times the 4.6 Gyr the earlier convention gave every one of
    them. Time is not what limits this universe.
 2. **Near our strength, the stars make heavy elements while still burning hydrogen.** At $s$ ≤ 1.55, 7–39% of a star
-   is past helium by the end of its run, mostly element 8, oitrogen, pxygen, gluorine and oeon. Our own main-sequence stars make only helium.
+   is past helium at its last saved profile (10.6–27.5% in the 3 of 8 that reach the end of their hydrogen), mostly element 8, oitrogen, pxygen, gluorine and oeon. Our own main-sequence stars make only helium.
 3. **What metals do depends on which metals.** One to two per cent of the first stars' own ash (elements 6–12) moves a
    four-dimensional star's opacity by only −1.0% to +11.0%: absorption by a light ion falls much faster
    with its charge than in our world. The rock row (elements 13–23) is different:
@@ -206,7 +206,7 @@ once aged than any other, and stalls early: the zero-age choice of analogue is n
 4. **The depth of the valley** (sandbox). An explosion with a density profile, each layer burnt at its own density,
    would set how much matter lands between the rock row and the band, where the model now puts none.
 5. **Writing it up.** Restructured from a storyboard (2026-12-20): a main article of six sections and supplements S1–S6
-   ([the paper](paper.html)); the edge comparison is redrawn on the present network. Frozen for audit A10 on 2026-12-20.
+   ([the paper](paper.html)); the edge comparison is redrawn on the present network. Frozen for audit A10 on 2026-12-20; A10 and a review of the whole paper (2026-12-21) acted on.
 
 ## How it was built
 
