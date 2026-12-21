@@ -1,0 +1,26 @@
+1680 rooted walks, 240 cyclic links, 4 representatives
+14396 neighborhoods, 12033 locked
+1172 neighborhoods, 304 locked
+39891 neighborhoods, 25035 locked
+27179 neighborhoods, 12695 locked
+remaining 32571
+link checks 3818
+link checks 2890
+link checks 2544
+link checks 2516
+with joint lock 2410
+with joint lock 2238
+with joint lock 668
+with joint lock 18
+with joint lock 0
+PASS: every radius-12 disk with simple FCC links contains a lock
+9830 vertices, 23095 edges, 13266 faces, 3438 full stars, 1813 added fans
+right inverse bound 11152913520664 squared length error <= 31924121114756699661028028085183491048369716384115304385952416237881583391017549708490764524112000034 / Q^2
+overlapping boxes by common vertex count [164770, 52746, 16703]
+PASS: 87986745 triangle pairs covered
+provably blocked two-step fans with points fixed: 72
+two-step chords strictly feasible by angle: 237 undecided: 0
+9830 vertices, 23095 edges, 13266 faces, 3438 full stars, 1813 added fans
+right inverse bound 11152913520664 squared length error <= 31924121114756699661028028085183491048369716384115304385952416237881583391017549708490764524112000034 / Q^2
+72 blocked by angle, 237 blocked by crossings, 0 unresolved
+PASS: every remaining two-step fan requires moving the patch

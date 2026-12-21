@@ -1,0 +1,16 @@
+FCC 1 forces {0: (-54, -60, 62), 2: (96, 88, -8), 3: (0, -12, 4), 4: (8, -43, -35), 5: (-50, 27, -23)}
+FCC 0 forces {0: (0, -20, 4), 1: (-20, 8, -12), 2: (8, 12, 20), 4: (12, 0, -12)}
+tunnel signs [1, 1, 1, 1]
+tunnel signs [-1, -1, -1, -1]
+8471 vertices, 19488 edges, 11018 faces, 2549 full stars, 924 added fans
+right inverse bound 1714658399758 squared length error <= 30652456581227670651519967316002662448907669949707725272442246614009339527414221333920511786384786690 / Q^2
+overlapping boxes by common vertex count [106543, 43494, 13566]
+PASS: 60692653 triangle pairs covered
+provably blocked two-step fans with points fixed: 0
+two-step chords strictly feasible by angle: 728 undecided: 0
+8479 vertices, 19512 edges, 11034 faces, 2557 full stars, 932 added fans
+right inverse bound 1714658399758 squared length error <= 30652456581227670651519967316002662448907669949707725272442246614009339527414221333920511786384786690 / Q^2
+overlapping boxes by common vertex count [106846, 43562, 13590]
+PASS: 60869061 triangle pairs covered
+provably blocked two-step fans with points fixed: 0
+two-step chords strictly feasible by angle: 720 undecided: 0
