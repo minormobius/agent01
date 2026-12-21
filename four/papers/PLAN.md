@@ -80,7 +80,7 @@ lives, ladders, all rebuilt at each η.
 
 | deliverable | where | state (2026-12-17, paper 4's row 2026-12-21) |
 |---|---|---|
-| 1 paper 4 | `papers/p2/` | (2026-12-21) regenerated, frozen, audited (A10 and a whole-paper review, both acted on); Astra asked to confirm for release (card c-077babf400d9c) |
+| 1 paper 4 | `papers/p2/` | (2026-12-21) **released**: version 1 frozen at `papers/p2/v1/`, audited (A10, a whole-paper review and a release review, all acted on), published as rxiv records on minomobi.com; code and data at tangled `first-stars` (MIT) |
 | 2 the map | `papers/p3/` | layers computed in the sandbox (windows, neutrino4 grid, Δm map); outline only, no draft |
 | 3 the chosen world | `p3/provenance.json` `chosenworld` | criteria registered; candidate comparison not run |
 | 4 the abundance | `abundance/` | the default world's from the earlier network; versioned, tagged files not built |

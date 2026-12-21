@@ -10,7 +10,7 @@ four.mino.mobi
 :::
 
 ::: p-notice
-**Draft, audited.** The main results use the present network. Supplement S6 preserves the earlier network and a withdrawn ignition assumption. The auditor's check of the ending (A10, 2026-12-20) and review of the whole paper (2026-12-21) are acted on, as the [audit sheet](audit.html) records; what changed in the work, and why, is [supplement S1](stages.html).
+**Version 1, 2026-12-21, audited.** The auditor's check of the ending (A10, 2026-12-20) and reviews of the whole paper and of the release (2026-12-21) are acted on, as the [audit sheet](audit.html) records. The main results use the present network; supplement S6 preserves the earlier network and a withdrawn ignition assumption. What changed in the work, and why, is [supplement S1](stages.html).
 :::
 
 ## Abstract {.unnumbered}

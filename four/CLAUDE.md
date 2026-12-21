@@ -2343,6 +2343,17 @@ for games, and this is a modelling programme with publications to come. The game
   temp dir: `node four/mirror/build-stars.mjs --check` (~1 min). A new file the build or a tool reads with readFileSync
   goes in `READS`, or the staged check fails. The aged tracks stay on atom4-data. The paper cites it in the intro, the
   methods page's "The code" and the audit sheet; the hub's paper-4 line links it.
+- **paper 4's release (PI, 2026-12-21: "Let's publish it … via atproto record not by pushing to that branch")**: the
+  draft says version 1 (build.mjs NOTICE, venue) and every page carries a link card (og/twitter meta; `CARD_DESC` reads
+  the lives from the filled abstract; image `draft/og.png` from `papers/p2/card.cjs`, Playwright: title, byline, finding,
+  figure 1). `papers/p2/freeze.mjs <N>` copies every draft page, the figures, og.png and references.json to
+  `papers/p2/v<N>/` (refuses a dirty tree or an existing version; rewrites figure links and the card to v<N>). v1 is the
+  frozen copy to cite. It is published as rxiv records (`com.minomobi.rxiv.paper` / `.version`) on minomobi.com, the
+  journal's historical account, by this branch's own one-off workflow (seven-triangles' pattern, not a push to rxiv's
+  branch): `papers/p2/rxiv/` (adapter, pack pinned to an rxiv commit, papers.json, expected.json CIDs),
+  `.github/rxiv/four-p2-publish-request.json` (`apply`), `.github/workflows/rxiv-four-p2-publish.yml`. Records are public
+  and permanent; the publisher never overwrites a version, so a v2 is a new version record. Records only: the PI posts
+  the link on Bluesky.
 - **The plan of record (PI, 2026-12-17: "I'm on board … neutrinos in scope … then we finish up paper 4"):**
   `papers/PLAN.md` (the record) and `papers/plan.html` (the readable page, linked from /papers/; change both together).
   Four deliverables kept apart: (1) paper 4 (`papers/p2/`) on the **default world only** (G 10⁻¹⁷, G4X 5.20, our Δm),

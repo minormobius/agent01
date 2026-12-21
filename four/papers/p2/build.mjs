@@ -662,14 +662,24 @@ function page(name, md) {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="source-sha256" content="${stamp(name, md)}" />
 <title>Paper 4 · ${title.replace(/[<>&]/g, "")}</title>
+<meta name="description" content="${CARD_DESC}" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="${(name === "paper.md" ? TITLE2 : title + " · paper 4").replace(/[<>&"]/g, "")}" />
+<meta property="og:description" content="${CARD_DESC}" />
+<meta property="og:url" content="${CARD_URL}${name.replace(/\.md$/, "")}" />
+<meta property="og:image" content="${CARD_URL}og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Paper 4's title beside figure 1: which strong-force strengths and gravities let hydrogen burn" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../../p1/paper.css" />
 <style>${PAGE_CSS}</style>
 </head>
 <body>
-<div class="toolbar"><span class="brand"><a href="../../">four · papers</a></span><span>paper 4 · draft section</span><span class="grow" style="flex:1"></span><a href="../OUTLINE.md">outline</a></div>
+<div class="toolbar"><span class="brand"><a href="../../">four · papers</a></span><span>paper 4 · ${name === "paper.md" ? "the paper" : "section"}</span><span class="grow" style="flex:1"></span><a href="../OUTLINE.md">outline</a></div>
 <article class="sheet">
-<div class="p-venue">four.mino.mobi · paper 4 of the mino.mobi journal · in preparation</div>
+<div class="p-venue">four.mino.mobi · paper 4 of the mino.mobi journal · version 1, 2026-12-21</div>
 <div class="p-body single">
 ${body}
 </div>
@@ -701,7 +711,11 @@ addEventListener("message",e=>{if(on&&e.source===on.f.contentWindow&&e.data&&e.d
    anchored; the methods page and supplement S1 stay their own pages, linked at the end. Built from the filled drafts. */
 const PAPER = ["intro.md", "nuclei.md", "sun.md", "stars.md", "ending.md", "discussion.md"];
 export const TITLE2 = "Choosing the nuclear and gravitational laws for four dimensions: how its stars burn, and what they hold";
-const NOTICE = "::: p-notice\n**Draft, audited.** The main results use the present network. Supplement S6 preserves the earlier network and a withdrawn ignition assumption. The auditor's check of the ending (A10, 2026-12-20) and review of the whole paper (2026-12-21) are acted on, as the [audit sheet](audit.html) records; what changed in the work, and why, is [supplement S1](stages.html).\n:::";
+/* the link card (og.png from card.cjs; freeze rewrites the draft's address to the version's). The description is the
+   card's own line, with the lives read from the filled abstract so it can't drift from the paper. */
+const CARD_URL = "https://four.mino.mobi/papers/p2/draft/";
+let CARD_DESC = "";
+const NOTICE = "::: p-notice\n**Version 1, 2026-12-21, audited.** The auditor's check of the ending (A10, 2026-12-20) and reviews of the whole paper and of the release (2026-12-21) are acted on, as the [audit sheet](audit.html) records. The main results use the present network; supplement S6 preserves the earlier network and a withdrawn ignition assumption. What changed in the work, and why, is [supplement S1](stages.html).\n:::";
 function assemblePaper(filled) {
   const clean = (md) => md.replace(/<!--[\s\S]*?-->\n?/g, "").trim();
   const sec = (md, n) => clean(md).replace(/^# (.+)$/m, `## ${n} · $1 {#sec-${n}}`).split("\n").map((l, i) => (i > 0 && /^##+ /.test(l) ? `#${l}` : l)).join("\n");
@@ -722,6 +736,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const t = numbers(); mkdirSync(DRAFT, { recursive: true }); const stale = [], refs = references(), keys = new Set(refs.map((r) => r.id));
   if (!process.argv.includes("--check")) writeFileSync(CSL, JSON.stringify(refs, null, 1));
   for (const name of sections()) for (const [, k] of readFileSync(path.join(TEXT, name), "utf8").matchAll(/@([a-z]+\d{4}[a-z]?)/g)) if (!keys.has(k)) throw new Error(`${name}: unknown source @${k} (add it to refs.json)`);
+  { const abs = fill(readFileSync(path.join(TEXT, "abstract.md"), "utf8"), t), lives = abs.match(/burn half their central hydrogen in\s+([\d.]+–[\d.]+ Gyr)/);
+    if (!lives) throw new Error("abstract.md: the card's lives sentence moved (build.mjs CARD_DESC, card.cjs)");
+    CARD_DESC = `A universe with four dimensions of space: which strong, weak and gravitational laws let its stars burn hydrogen; Sun-like stars that take ${lives[1]} to burn half of it; and ash, from element 8 up, that no core able to stand can light. Paper 4 of the mino.mobi journal.`; }
   for (const name of sections()) { const md = fill(readFileSync(path.join(TEXT, name), "utf8"), t), out = path.join(DRAFT, name), html = out.replace(/\.md$/, ".html");
     if (process.argv.includes("--check")) { const ok = existsSync(out) && readFileSync(out, "utf8") === md && existsSync(html) && readFileSync(html, "utf8").includes(stamp(name, md)); if (!ok) stale.push(name); continue; }
     writeFileSync(out, md); writeFileSync(html, page(name, md)); console.log(`wrote draft/${name} and .html`); }
