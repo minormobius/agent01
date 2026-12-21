@@ -14,7 +14,11 @@
 #projection[aria-pressed='true'] svg:first-child {
   display: none;
 }
-#projection:hover {
+#projection:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+#projection:enabled:hover {
   color: white;
 }
 #globe {

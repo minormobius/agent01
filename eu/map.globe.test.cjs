@@ -46,7 +46,22 @@ async function check(browser, mobile) {
     }, selector);
   }
   const visit = (q) => page.goto(origin + '/map/?' + q);
+  // The load event can precede the data that initializes the map.
+  let resume;
+  const delay = new Promise((resolve) => {
+    resume = resolve;
+  });
+  await page.route(
+    '**/data/sites.json',
+    async (route) => {
+      await delay;
+      await route.continue();
+    },
+    { times: 1 },
+  );
   await visit('view=10,359,0&names=0&markers=0&jovian=0');
+  assert(await el('#projection').isDisabled());
+  resume();
   await press('#projection');
   await drawn();
   const start = (await copy()).searchParams.get('view').split(',').map(Number);

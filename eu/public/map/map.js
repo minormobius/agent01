@@ -880,6 +880,7 @@ layers = atlas({
   },
 });
 layers.startup();
+$('projection').disabled = false;
 mobile.addEventListener('change', () => {
   $('library').close();
   $('controls').scrollTop = 0;
