@@ -2328,11 +2328,12 @@ for games, and this is a modelling programme with publications to come. The game
   selftest 42 checks it still stages. `.github/workflows/mirror-four-tangled.yml` stages, tests and force-pushes on
   every push touching those files, and skips the push with a notice until the repo exists on tangled. It also carries paper 1's `papers/p1/reproduce.mjs` (with `atom/tools/bake.mjs` and
   `js/periodic.js`) and the paper's data (`DATA`), and the workflow runs the reproduction's sample. A new solver
-  module goes in `MODULES`; a new method-only selftest block in `BLOCKS`; neither may import baked data.
+  module goes in `MODULES`; a new method-only selftest block in `BLOCKS`; neither may import baked data. (It was red
+  2026-12-13 → 12-21: selftest 56 began importing `relax.js`, which `MODULES` lacked; four-atom went stale meanwhile.)
 - **paper 4's mirror, `tangled.org/morphyxmino.bsky.social/first-stars`** (PI, 2026-12-21: "Mirror the useful code to
   this tangled repo and give it a license, ref it in the paper"; repo DID `did:plc:t2eo5ifkqmeef4pbtomdog5p`, knot1.tangled.sh,
   created empty by the PI): MIT, same key and push recipe as four-atom (`.github/workflows/mirror-first-stars-tangled.yml`;
-  on an empty repo the knot may not advertise its object format, so it tries SHA-256 then SHA-1). `mirror/build-stars.mjs`
+  the empty repo advertised no object format; SHA-256 was refused and SHA-1 pushed, so it is SHA-1 like four-atom; first mirrored at 2d7a46c37). `mirror/build-stars.mjs`
   decides what ships: the import closure of `SEEDS` (every `fusion/tools/*.mjs` but the map paper's cno4 / dmmap4 / nmass4,
   the fusion selftest, `atom/tools/{evolve,mainseq,nuclei,ppfusion,stars}.mjs`, `papers/p2/build.mjs`, glossary,
   figures), following static and dynamic imports and `new URL(…, import.meta.url)`, plus `READS` (files read with

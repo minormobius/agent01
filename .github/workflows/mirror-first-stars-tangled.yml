@@ -88,12 +88,12 @@ jobs:
             exit 0
           fi
           # Tangled's knot makes new repos SHA-256 and a SHA-1 repo can't push to one: take the remote's format
-          # (an empty repo may not advertise one; then try sha256 first, as new repos are)
+          # (an empty repo may not advertise one; first-stars took SHA-1 when it was empty, so that first, then SHA-256)
           FMT="$( { GIT_TRACE_PACKET=1 git -c protocol.version=2 ls-remote "$REMOTE" 2>&1 || true; } | grep -m1 -o 'git< object-format=sha[0-9]*' || true)"
           FMT="${FMT##*=}"
           echo "remote ${REMOTE}, object format ${FMT:-not advertised}"
           cd "$OUT"
-          for fmt in ${FMT:-sha256 sha1}; do
+          for fmt in ${FMT:-sha1 sha256}; do
             rm -rf .git
             git init -q -b main --object-format="$fmt"
             git add -A
