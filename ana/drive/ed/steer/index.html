@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#07080c" />
+<meta name="description" content="STEER⁴: how a four-dimensional car steers, part by part. Steering never involves up, so the whole mechanism lives in the 3D ground: seen from up, it is a 3D machine. A stick geared to two crossed racks moves a tie plate; each wheel's arm rides in a slot of the plate; the knuckle turns on a gimbal (two pins, which twist it) or a constant-velocity joint (which doesn't). Watch what turns, and read the Ackermann error, twist, scrub and steering effort in every direction of the stick." />
+<title>STEER — ana</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="../../css/drive.css" />
+<style>
+  #view { touch-action: none; cursor: grab; }
+  #stick { position: absolute; left: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); width: 128px; height: 128px; border-radius: 50%; background: rgba(7, 8, 12, 0.45); border: 2px solid rgba(255, 255, 255, 0.28); touch-action: none; cursor: grab; }
+  #stick.live { border-color: rgba(255, 210, 122, 0.75); }
+  #stickL { position: absolute; left: 12px; width: 128px; bottom: calc(144px + env(safe-area-inset-bottom)); text-align: center; font: 10px var(--mono); color: var(--dim); pointer-events: none; }
+  #polar { width: 100%; max-width: 340px; aspect-ratio: 1; display: block; margin: 4px auto 8px; }
+  .legend { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; font: 11.5px var(--mono); margin: 4px 0 10px; }
+  .legend i { display: inline-block; width: 22px; height: 3px; vertical-align: middle; border-radius: 2px; }
+  @media (max-width: 560px) { #stick { width: 104px; height: 104px; } #stickL { width: 104px; bottom: calc(118px + env(safe-area-inset-bottom)); } }
+</style>
+</head>
+<body class="is4">
+<div class="app">
+  <div class="stage">
+    <canvas id="view" aria-label="The steering mechanism, drawn in the 3D ground as seen from up: forward, right and ana. Drag to turn it."></canvas>
+    <div id="bar">
+      <a class="home" href="../">drivers ed</a>
+      <b>STEER</b>
+      <select id="layoutS" aria-label="car">
+        <option value="box">box: four steer</option><option value="octa">octa: front and rear</option><option value="trike">trike⁴: one steers</option><option value="two">two drums: one steers</option>
+      </select>
+      <div class="seg"><button type="button" id="cvB" class="on">CV joint</button><button type="button" id="gimbalB">gimbal</button></div>
+      <div class="seg"><button type="button" id="discB" class="on">discs</button><button type="button" id="drumB">drums</button></div>
+      <button type="button" id="showB">show me</button>
+    </div>
+    <div id="cap">This is a 4D car <b>seen from up</b>. Steering never moves anything up or down: every part of it turns within the 3D ground, so the whole mechanism is a 3D machine, and here the vertical on your screen is <b style="color:var(--ana)">ana</b>. Push the stick and follow the chain: racks, tie plate, arms, knuckles, wheels.</div>
+    <div id="toast"></div>
+    <div id="stickL">steer: right ↔ left, ana ↑ kata ↓</div>
+    <canvas id="stick" aria-label="The steering stick: right and left, ana and kata. It springs back."></canvas>
+  </div>
+  <div class="panel">
+    <section>
+      <h2>NOW</h2>
+      <div id="facts" class="rows"></div>
+    </section>
+    <section>
+      <h2>ARMS</h2>
+      <div class="slider"><span>Ackermann</span><input type="range" id="ackR" min="0" max="1.5" value="1" step="0.05" /><span id="ackV">100%</span></div>
+      <p class="dim" style="opacity:.75;margin:0 0 8px">0% points every arm straight back; 100% at the centre of the fixed wheels' plate, the 3D rule.</p>
+    </section>
+    <section>
+      <h2>EVERY WAY THE STICK POINTS</h2>
+      <canvas id="polar" aria-label="Round the circle, each direction of the stick at 80% lock: the worst wheel's Ackermann error (gold) and the knuckles' twist (rose), in degrees from the centre."></canvas>
+      <div id="sweepT" class="rows"></div>
+    </section>
+    <section>
+      <h2>THE PARTS</h2>
+      <div class="legend">
+        <span><i style="background:#ffd27a"></i></span><span>the stick, the arms, each wheel's heading</span>
+        <span><i style="background:#e9e4da"></i></span><span>rack along right, its pinion; the gimbal's inner pin</span>
+        <span><i style="background:#38f2e0"></i></span><span>rack along ana, its pinion; the gimbal's outer pin; each wheel's ideal heading</span>
+        <span><i style="background:#8d96a8"></i></span><span>the tie plate and its slots</span>
+        <span><i style="background:#ff66b8"></i></span><span>the turn's axis: the line the car turns about</span>
+      </div>
+    </section>
+    <details open><summary>how a 4D car steers</summary>
+      <p>A 3D knuckle turns one way, about its kingpin, so one tie rod sets it. A 4D knuckle must turn its wheel toward right <b>and</b> toward ana: two ways. So its arm's end is held in two directions. Here it rides in a slot in a <b>tie plate</b>, free to slide forward and back, and the plate is moved right–left by one rack and ana–kata by another, crossed, both geared to the stick.</p>
+      <p>The knuckle's joint. Turning a wheel toward right holds the plane of ana and up still: seen from up, a pin along ana. Turning toward ana holds right and up still: a pin along right. A <b>gimbal</b> stacks the two, like a camera mount, and reaches every heading, but the two turns don't commute: the knuckle ends up twisted about its own heading, 5° at two-thirds lock and more with angled arms. That twist is the holonomy from the lessons, inside the steering. A <b>constant-velocity joint</b> swings straight toward the stick with no twist; that's what the twist-free knuckle costs, one more mechanism.</p>
+      <p><b>Ackermann.</b> Every wheel must roll round the turn's axis line, so wheels further from it need less lock. Wheels spread along the axis need no correction; wheels spread across it do. Point every arm at the centre of the fixed wheels' plate (the 3D rule) and the worst error falls from about 4–5° to 2°, in every direction of the stick, worst on the diagonals. A single steered wheel, or a front and rear that mirror each other, is exact.</p>
+      <p><b>What it costs.</b> A wheel that is off its ideal heading slides sideways; a wide patch scrubs across the turn. Swivelling a patch at a standstill takes μN times its mean distance from the joint's still plane: a thin disc is light to steer, a 1.6 m drum about six times heavier (2,350 N·m against 364). <a href="../../VEHICLE.md">the theory</a> · <a href="../">drivers ed</a></p>
+    </details>
+    <details><summary>controls</summary>
+      <p>Drag the view to turn it, scroll to zoom. The stick (or the arrow keys) steers; it springs back. <b>Show me</b> sweeps the stick round the circle. The numbers assume a 1,200 kg car, μ = 0.9, weight shared evenly, every wheel fully sliding where it slips (an upper bound).</p>
+    </details>
+  </div>
+</div>
+<script type="module" src="../js/steer-main.js"></script>
+</body>
+</html>

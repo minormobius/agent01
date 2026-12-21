@@ -7505,6 +7505,86 @@
         "canvas",
         "simulation"
       ]
+    },
+    {
+      "n": "ana-drive",
+      "u": "https://ana.mino.mobi/drive/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-04",
+      "b": "2026-12-04",
+      "p": "ana",
+      "surface": "ana",
+      "d": "Drive a car through a city laid out for four dimensions, by hand or on autopilot. Its ground is 3D, so a street is a sheet and a road is where two sheets cross: a lattice on three axes with six ways out of every crossing, and lights that give each axis its turn. You see the slice through your car that holds forward, right and up, so every turn leaves what you can see, partly right or left and partly ana or kata, and the slice turns with you onto a new street cut from the same city. Lanes sit along the diagonal between a road's two cross axes (a line in 3D ground has no right), so both lanes are in view. The buildings and 600 cars of traffic are FLY's native city, cut exactly: a WebGL renderer with shadows, facades by style, lane markings, day, evening and night, on a planet whose horizon is 70 m from the driver's seat. Links across the border sheets make the six districts one city to drive.",
+      "tags": [
+        "webgl",
+        "math"
+      ]
+    },
+    {
+      "n": "ana-drive-ed",
+      "u": "https://ana.mino.mobi/drive/ed/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-06",
+      "b": "2026-12-06",
+      "p": "ana",
+      "surface": "ana",
+      "d": "Drivers ed for a four-dimensional car. A rotation turns a plane and holds a plane still, so a wheel's axle is a plate and the natural wheel is a drum (a disc times a square); the ground is 3D, so a car needs four contacts not in one plane to stand, and two drums already do it. Design mode cuts the car with your slice (swing it, slide it ana) and shows its footprint, how far it leans before it tips, its turn axis (a line, not a point) and Ackermann one dimension up. Drive mode teaches the stick: the heading is a point on a sphere, steered right-left and ana-kata, read from the sphere of orientation (a windscreen map of the whole sky, and a globe), through gates out of sight, ending with the twist: three quarter turns that turn you a quarter turn about your own heading.",
+      "tags": [
+        "math",
+        "game"
+      ]
+    },
+    {
+      "n": "ana-dice",
+      "u": "https://ana.mino.mobi/dice/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-09",
+      "b": "2026-12-09",
+      "p": "ana",
+      "surface": "ana",
+      "d": "A traffic simulation for a four-dimensional city: eight cube blocks on a 3D ground, with streets as tubes whose cross-section is a grid of lanes. The core drives, the whole sheath parks (six times our kerb), and junctions run by signals (Webster timing) or by reservation with no lights. Cars follow the published IDM and MOBIL models. Compare the flat city and the 3D one on the same settings: in 3D crossing lanes can miss each other.",
+      "tags": [
+        "math",
+        "game"
+      ]
+    },
+    {
+      "n": "ana-grow",
+      "u": "https://ana.mino.mobi/grow/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-17",
+      "b": "2026-12-17",
+      "p": "ana",
+      "surface": "ana",
+      "d": "A city's streets grown by slime mould. Every candidate street in a 300 m cube of three-dimensional ground is a tube; homes push traffic to the jobs by Kirchhoff's laws, and by the rule Physarum follows (Tero et al., the rule that regrew the Tokyo rail network) tubes that carry flow thicken and the rest wither. Watch the network form, drag a centre of jobs and watch it re-form, change how hard strong tubes win, then cut it to the city's 21.6 km of road. It is the code of paper 1's section 8.3, stepped live: grown on a 48 m lattice, these plans came second only to the grid.",
+      "tags": [
+        "math",
+        "data"
+      ]
+    },
+    {
+      "n": "ana-drive-steer",
+      "u": "https://ana.mino.mobi/drive/ed/steer/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-08",
+      "b": "2026-12-08",
+      "p": "ana",
+      "surface": "ana",
+      "d": "The steering mechanism of a four-dimensional car, drawn part by part. Steering never involves up (every steering motion turns the 3D ground about itself), so seen from up the whole mechanism is a 3D machine: a stick geared to two crossed racks moves a tie plate, each wheel's arm rides in a slot of the plate, and each knuckle turns on a gimbal (an outer pin along ana carrying an inner pin along right, which twists the wheel about its heading on the diagonals) or a constant-velocity joint (which doesn't). The linkage is solved exactly. Push the stick and watch what turns; a polar plot shows the Ackermann error and the twist for every direction of the stick, with scrub drag and steering effort for discs and drums.",
+      "tags": [
+        "math",
+        "game"
+      ]
     }
   ],
   "notListed": [
@@ -8132,6 +8212,11 @@
       "glob": "kata/wing4/flow",
       "kind": "content",
       "reason": "the computed-flow viewer inside WING⁴ (kata.mino.mobi/wing4/flow/): streamlines and pressure round the round wing, in slices"
+    },
+    {
+      "glob": "ana/papers/p1/live",
+      "kind": "content",
+      "reason": "paper 1's live junction maps (tap a figure to wake one) inside ana.mino.mobi, opened from the paper"
     }
   ],
   "$notListed": "Reachable endpoints deliberately kept off the landing page. kind=internal: build output or source dirs. kind=content: real pages inside an already-listed site. kind=pending: a genuine sub-site that is not catalogued yet — the backlog, printed by `node scripts/catalogue-coverage.mjs --pending`. Rules are first-match-wins, and a rule matching nothing fails the gate.",

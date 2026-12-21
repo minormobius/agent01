@@ -1,0 +1,16 @@
+
+Realistic peak: 22500 trips an hour, 5 dice a side, 120 cities
+| design | commute, mean | worst 10% of cities | access time | best in | regret, mean | regret, worst | equilibrium gap, worst |
+|---|---|---|---|---|---|---|---|
+| six-way, lights | 98 s | 104 s | 105 s | 0 of 120 | 36.8 s | 43 s | 0.1% |
+| four-way woodpile, lights | 67 s | 72 s | 70 s | 0 of 120 | 6.1 s | 10 s | 0.1% |
+| crown roundabouts | 71 s | 75 s | 74 s | 0 of 120 | 9.7 s | 12 s | 0.1% |
+| flat rings, third street through | 61 s | 64 s | 63 s | 120 of 120 | 0.0 s | 0 s | 0.1% |
+
+5× the peak: 112500 trips an hour, 5 dice a side, 120 cities
+| design | commute, mean | worst 10% of cities | access time | best in | regret, mean | regret, worst | equilibrium gap, worst |
+|---|---|---|---|---|---|---|---|
+| six-way, lights | 143 s | 295 s | 141 s | 12 of 120 | 26.3 s | 73 s | 2.8% |
+| four-way woodpile, lights | 160 s | 396 s | 139 s | 6 of 120 | 43.4 s | 235 s | 3.2% |
+| crown roundabouts | 191 s | 835 s | 127 s | 0 of 120 | 74.2 s | 1246 s | 26.9% |
+| flat rings, third street through | 137 s | 489 s | 109 s | 102 of 120 | 20.5 s | 460 s | 8.2% |
