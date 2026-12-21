@@ -1,0 +1,85 @@
+{
+  "box": [
+    {
+      "R_fm": 80,
+      "h_fm": 0.01,
+      "e2": 0,
+      "threshold": 1.890929727776782,
+      "lowestBoxEnergyAt1_90_MeV": -0.047749181616205796
+    },
+    {
+      "R_fm": 80,
+      "h_fm": 0.01,
+      "e2": 1.43996,
+      "threshold": 1.9550597978882034,
+      "lowestBoxEnergyAt1_90_MeV": 0.1240469128808433
+    },
+    {
+      "R_fm": 160,
+      "h_fm": 0.01,
+      "e2": 0,
+      "threshold": 1.8902941954555077,
+      "lowestBoxEnergyAt1_90_MeV": -0.048083005762997566
+    },
+    {
+      "R_fm": 160,
+      "h_fm": 0.01,
+      "e2": 1.43996,
+      "threshold": 1.9549735432470448,
+      "lowestBoxEnergyAt1_90_MeV": 0.04120515202279462
+    },
+    {
+      "R_fm": 160,
+      "h_fm": 0.005,
+      "e2": 0,
+      "threshold": 1.8903125443742317,
+      "lowestBoxEnergyAt1_90_MeV": -0.04797679745035746
+    },
+    {
+      "R_fm": 160,
+      "h_fm": 0.005,
+      "e2": 1.43996,
+      "threshold": 1.9549925888350526,
+      "lowestBoxEnergyAt1_90_MeV": 0.041205224125347266
+    }
+  ],
+  "exterior": [
+    {
+      "match_fm": 10,
+      "e2": 0,
+      "relativeTolerance": 1e-09,
+      "threshold": 1.8901074268885554
+    },
+    {
+      "match_fm": 10,
+      "e2": 1.43996,
+      "relativeTolerance": 1e-09,
+      "threshold": 1.9549954009106825
+    },
+    {
+      "match_fm": 14,
+      "e2": 0,
+      "relativeTolerance": 1e-11,
+      "threshold": 1.8901074268889804
+    },
+    {
+      "match_fm": 14,
+      "e2": 1.43996,
+      "relativeTolerance": 1e-11,
+      "threshold": 1.954995400911124
+    },
+    {
+      "match_fm": 20,
+      "e2": 0,
+      "relativeTolerance": 1e-12,
+      "threshold": 1.8901074268889817
+    },
+    {
+      "match_fm": 20,
+      "e2": 1.43996,
+      "relativeTolerance": 1e-12,
+      "threshold": 1.9549954009111297
+    }
+  ],
+  "shift": 0.06488797402214797
+}
