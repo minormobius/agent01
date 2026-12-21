@@ -8,12 +8,29 @@
 //   com.minomobi.club.note      a member's note, on a chapter or general
 // Anyone can write those collections; only the roster's records are gathered.
 
-/** The club. Membership is the Bluesky list plus the owner, who is not on it. */
+/** The club. Membership is the Bluesky list plus the owner (who may also be on it).
+ *  The list ("Long Sun Crew", 2026-12-03) belongs to bskybookclub.bsky.social, an
+ *  account the host and huwupy co-moderate, so either can change who is in. */
 export const CLUB = {
-  name: 'Bsky Book Club',
-  list: 'at://did:plc:7zre4plmd5jllccww575j6sb/app.bsky.graph.list/3kgxgxi27mj27',
+  name: 'Long Sun Crew',
+  list: 'at://did:plc:ccds3muuxcfbvgwzbd24e5n6/app.bsky.graph.list/3n3s2o3lj5h26',
   owner: 'did:plc:7zre4plmd5jllccww575j6sb',
 };
+
+/**
+ * What to change so the space's members match the roster. The host is the
+ * space's authority and is never put or removed. An empty list (only the host
+ * left) removes nobody: a list emptied by accident, or a failed read, must not
+ * lock the whole club out. `current` is the space's member DIDs.
+ */
+export function memberDiff(rosterDids, current, host = CLUB.owner) {
+  const want = new Set(rosterDids.filter((d) => d && d !== host));
+  const have = new Set(current.filter((d) => d && d !== host));
+  return {
+    add: [...want].filter((d) => !have.has(d)),
+    remove: want.size ? [...have].filter((d) => !want.has(d)) : [],
+  };
+}
 
 /** Members in order: the owner first, then the list's order, each DID once. */
 export function roster(listDids, owner = CLUB.owner) {
@@ -58,7 +75,15 @@ export function validBook(r) {
 }
 export function validProgress(r) { return !!r && str(r.book, 512) && nat(r.chapter) && str(r.updatedAt, 64); }
 // a blob as listRecords returns it: { $type: 'blob', ref: { $link: cid }, mimeType, size }
-export const blobCid = (b) => (b && typeof b === 'object' ? (typeof b.ref?.$link === 'string' ? b.ref.$link : typeof b.cid === 'string' ? b.cid : null) : null);
+// (in JSON, from listRecords); the Spaces SDK hands records over decoded, where
+// `ref` is a CID object, so its string form is the CID too.
+export const blobCid = (b) => {
+  if (!b || typeof b !== 'object') return null;
+  const r = b.ref;
+  if (typeof r?.$link === 'string') return r.$link;
+  if (r && typeof r === 'object' && r.constructor !== Object && typeof r.toString === 'function') { const s = r.toString(); return /^b[a-z2-7]{20,}$/.test(s) ? s : null; }
+  return typeof b.cid === 'string' ? b.cid : null;
+};
 const isBlob = (b, kind, max) => !!blobCid(b) && typeof b.mimeType === 'string' && b.mimeType.startsWith(kind + '/') && (b.size === undefined || (Number.isInteger(b.size) && b.size <= max));
 export function validNote(r) {
   if (!r || !str(r.book, 512) || !str(r.createdAt, 64) || !(r.chapter === undefined || nat(r.chapter))) return false;
@@ -66,13 +91,55 @@ export function validNote(r) {
   if ((r.text || '').length > 3000) return false;
   if (r.images !== undefined && !(Array.isArray(r.images) && r.images.length <= 4 && r.images.every((i) => i && isBlob(i.image, 'image', 2000000) && typeof i.alt === 'string' && i.alt.length <= 2000))) return false;
   if (r.audio !== undefined && !(r.audio && isBlob(r.audio.blob, 'audio', 5000000) && Number.isInteger(r.audio.durationMs) && r.audio.durationMs >= 0 && r.audio.durationMs <= 600000)) return false;
+  // threads and quotes, in app.bsky.feed.post's shape: reply.{root,parent}.uri, and the quoted note's uri
+  const ref = (x) => !!x && typeof x.uri === 'string' && x.uri.length <= 512 && x.uri.startsWith('at:');
+  if (r.reply !== undefined && !(r.reply && ref(r.reply.root) && ref(r.reply.parent))) return false;
+  if (r.quote !== undefined && !ref(r.quote)) return false;
   return !!((r.text || '').trim() || r.images?.length || r.audio);   // a note says something
 }
 
-export const NSID = { book: 'com.minomobi.club.book', progress: 'com.minomobi.club.progress', note: 'com.minomobi.club.note' };
+export const NSID = { book: 'com.minomobi.club.book', progress: 'com.minomobi.club.progress', note: 'com.minomobi.club.note', listing: 'com.minomobi.club.listing' };
+
+// ── the public listing: the one thing about the club the host makes public ───
+// The book and its schedule live in the private space. If the host chooses, a
+// copy of just those (title, author, chapters, part names, deadlines) goes in a
+// PUBLIC record in the host's own repo, rkey `self`, and the club's link card
+// draws it. Never notes, never anyone's progress.
+export const LISTING_SCOPE = `repo:${NSID.listing}`;
+const BOOK_FIELDS = ['title', 'author', 'chapters', 'chapterLabels', 'schedule', 'createdAt'];
+export function listingOf(book, space) {
+  const rec = { $type: NSID.listing, space };
+  for (const k of BOOK_FIELDS) if (book?.[k] !== undefined) rec[k] = book[k];
+  rec.updatedAt = new Date().toISOString();
+  return rec;
+}
+export const validListing = (r, space) => !!r && r.space === space && validBook(r);
+/** Does the published listing still say what the book says? */
+export const listingCurrent = (listing, book) => !!listing && !!book && BOOK_FIELDS.every((k) => JSON.stringify(listing[k] ?? null) === JSON.stringify(book[k] ?? null));
+// ── the club's space (atproto Spaces) ────────────────────────────────────────
+// A member space with the host as its authority. The key names the club.
+export const SPACE_TYPE = 'com.minomobi.club.space';
+export const SKEY = 'bskybc';
+export const SPACE = `at:space/${CLUB.owner}/${SPACE_TYPE}/${SKEY}`;
+// Permissions, in the canonical form @atproto/oauth-scopes prints, because the
+// authorization server compares them exactly with the ceiling declared in
+// workers/auth/src/oauth/scope.ts (SPACE_SCOPES). Collections are named: the
+// space type's lexicon is not published, so a bare space:<type> grant would
+// carry no write targets.
+export const SPACE_SCOPE = `space:${SPACE_TYPE}?authority=*&collection=${NSID.book}&collection=${NSID.note}&collection=${NSID.progress}`;
+// The host's grant repeats the collections on purpose. The authorization
+// server's consent page must fetch the space type's declaration (its lexicon)
+// for any space: grant that names no collections, and ours is unpublished:
+// a bare `?manage=create&manage=update` failed with "Unable to retrieve space
+// declarations" (2026-12-03). Naming them makes the lookup optional.
+export const MANAGE_SCOPE = `${SPACE_SCOPE}&manage=create&manage=update`;
 // uploads ride on blob: scopes; a note with pictures or a voice note needs them
 export const MEDIA_SCOPE = 'blob:image/* blob:audio/*';
-export const SCOPE = `atproto repo:${NSID.book} repo:${NSID.progress} repo:${NSID.note} ${MEDIA_SCOPE}`;
+// what a member signs in with. The host additionally needs MANAGE_SCOPE (asked
+// once, when creating the club or adding members) and, to move the club's old
+// public records into the space, repo: on the three collections (PUBLIC_SCOPE).
+export const SCOPE = `atproto ${SPACE_SCOPE} ${MEDIA_SCOPE}`;
+export const PUBLIC_SCOPE = `repo:${NSID.book} repo:${NSID.progress} repo:${NSID.note}`;
 export const rkeyOf = (uri) => String(uri || '').split('/').pop();
 
 /**
@@ -101,6 +168,8 @@ export function assemble({ members, books = [], progress = [], notes = [] }) {
       // media stays on the author's PDS; the page fetches it from there by CID
       images: (n.value.images || []).map((i) => ({ cid: blobCid(i.image), mime: i.image.mimeType, alt: i.alt, w: i.aspectRatio?.width || null, h: i.aspectRatio?.height || null })),
       audio: n.value.audio ? { cid: blobCid(n.value.audio.blob), mime: n.value.audio.blob.mimeType, durationMs: n.value.audio.durationMs } : null,
+      reply: n.value.reply ? { root: n.value.reply.root.uri, parent: n.value.reply.parent.uri } : null,
+      quote: n.value.quote?.uri || null,
     }));
   return { book, progress: [...latest.values()], notes: ns };
 }
@@ -220,13 +289,47 @@ export function discussion(book, notes, mine, me = null) {
   const ms = milestones(book);
   const general = [], sections = ms.map((m) => ({ ...m, name: rangeName(book, m.start, m.end), open: mine >= m.end, notes: [], locked: 0 }));
   const byTime = (a, b) => String(a.createdAt).localeCompare(String(b.createdAt));
+  const byUri = new Map(notes.map((n) => [n.uri, n]));
+  // A reply files under its root; one whose root is gone stands on its own.
+  const rootOf = (n) => (n.reply && n.reply.root !== n.uri && byUri.has(n.reply.root) ? n.reply.root : null);
+  const threads = new Map();
+  for (const n of notes) { const r = rootOf(n); if (r) { if (!threads.has(r)) threads.set(r, []); threads.get(r).push(n); } }
+  const withThread = (t) => {
+    const all = (threads.get(t.uri) || []).sort(byTime);
+    const seen = all.filter((n) => canSee(book, n, mine, me));
+    const hidden = all.filter((n) => !seen.includes(n));
+    return { ...t, replies: seen, hiddenReplies: hidden.length, hiddenUntil: hidden.length ? Math.min(...hidden.map((n) => sectionEnd(book, n.chapter))) : null };
+  };
   for (const n of [...notes].sort(byTime)) {
-    if (!Number.isInteger(n.chapter)) { general.push(n); continue; }
+    if (rootOf(n)) continue;
+    if (!Number.isInteger(n.chapter)) { general.push(withThread(n)); continue; }
     const s = sections.find((x) => n.chapter >= x.start && n.chapter <= x.end);
     if (!s) continue;
-    if (s.open || (me && n.author === me)) s.notes.push(n); else s.locked++;
+    if (s.open || (me && n.author === me)) s.notes.push(withThread(n)); else s.locked++;
   }
   return { general, sections };
+}
+
+/** The last chapter of the stretch holding `chapter`: what a reader must reach to see it. */
+export function sectionEnd(book, chapter) {
+  if (!Number.isInteger(chapter)) return 0;
+  return milestones(book).find((m) => chapter >= m.start && chapter <= m.end)?.end ?? chapter;
+}
+
+/** May this reader see this note without being spoiled? Their own always; general talk always. */
+export function canSee(book, n, mine, me = null) {
+  return !!n && ((me && n.author === me) || !Number.isInteger(n.chapter) || mine >= sectionEnd(book, n.chapter));
+}
+
+/**
+ * The chapter a new note is filed at: the latest of where it is posted, the
+ * thread it answers, and the note it quotes. So a reply or a quote never lands
+ * earlier than anything it carries, and can never spoil a reader who sees it.
+ * Undefined when none is tied to a chapter (general talk).
+ */
+export function chapterFor(...chapters) {
+  const c = chapters.filter(Number.isInteger);
+  return c.length ? Math.max(...c) : undefined;
 }
 
 /** Where the schedule says a reader should be on `today` (YYYY-MM-DD), as a
@@ -241,4 +344,46 @@ export function expectedChapter(book, today) {
     if (t <= ts[k][0]) { const [t0, c0] = ts[k - 1], [t1, c1] = ts[k]; return c0 + (c1 - c0) * ((t - t0) / Math.max(1, t1 - t0)); }
   }
   return ts.at(-1)[1];
+}
+
+// ── one note, by link: share a locked discussion on the public timeline ──────
+// A link names the note and, optionally, the chapter it is on (`?c=`), which the
+// sharer chose to say in public. It never carries a word of the note: the words
+// live only in the space, and only a member who has read that far sees them.
+export const ORIGIN = 'https://club.mino.mobi';
+
+/** "/n/<did>/<rkey>" → { did, rkey }, else null. */
+export function parseNoteLink(pathname) {
+  const m = /^\/n\/(did:(?:plc|web):[a-zA-Z0-9._:%-]+)\/([a-zA-Z0-9._~:-]{1,64})\/?$/.exec(String(pathname || ''));
+  return m ? { did: m[1], rkey: m[2] } : null;
+}
+
+/** The shareable link for a note: its stretch's last chapter rides along, so the card can say "spoilers through …". */
+export function noteLink(book, n) {
+  const [did, , rkey] = String(n.uri).split('/').slice(-3);
+  const c = Number.isInteger(n.chapter) ? sectionEnd(book, n.chapter) : null;
+  return `${ORIGIN}/n/${did}/${rkey}${c ? `?c=${c}` : ''}`;
+}
+
+/**
+ * What a reader who followed a link to `uri` may see.
+ *   { state: 'missing' }                       deleted, or not this club's
+ *   { state: 'locked', need, note }            read through chapter `need` first
+ *   { state: 'open', thread, target }          the whole thread, gated reply by reply
+ * The thread is the note's whole conversation: a reply opens at its root.
+ */
+export function focus(book, notes, uri, mine, me = null) {
+  const byUri = new Map(notes.map((n) => [n.uri, n]));
+  const target = byUri.get(uri);
+  if (!target) return { state: 'missing' };
+  const root = (target.reply && byUri.get(target.reply.root)) || target;
+  if (!canSee(book, root, mine, me) || !canSee(book, target, mine, me)) {
+    const ch = chapterFor(root.chapter, target.chapter);
+    return { state: 'locked', need: sectionEnd(book, ch), note: target };
+  }
+  // the root is visible to this reader, so their own discussion holds its thread, gated reply by reply
+  const D = discussion(book, notes, mine, me);
+  const thread = [...D.general, ...D.sections.flatMap((s) => s.notes)].find((t) => t.uri === root.uri);
+  if (!thread) return { state: 'missing' };
+  return { state: 'open', thread, target: uri };
 }

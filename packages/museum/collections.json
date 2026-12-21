@@ -1,0 +1,14 @@
+{
+  "$comment": "What the museum backs up. A collection is one curated thread, in chapters; every post whose reply.root is a chapter's root is in it, and so is every post those posts quote (the works). Add a chapter when a new thread opens.",
+  "collections": [
+    {
+      "key": "simcluster-art-projects",
+      "title": "SIMCLUSTER ART PROJECTS THREAD",
+      "curator": "did:plc:mssgex5rqek4wc66wgvzztbc",
+      "chapters": [
+        { "n": 1, "root": "at://did:plc:mssgex5rqek4wc66wgvzztbc/app.bsky.feed.post/3mfrqrq2jdk2x" },
+        { "n": 2, "root": "at://did:plc:mssgex5rqek4wc66wgvzztbc/app.bsky.feed.post/3mxendi6xuc2y" }
+      ]
+    }
+  ]
+}
