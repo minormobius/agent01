@@ -36,7 +36,7 @@ export function recover(audit, jwk, ch = {}) {
   if (at < 0) throw Error('prev ' + ch.prev + ' is not a live op in this log');
   const base = live[at].operation;
   // a tombstone has no keys or document to build on; undoing one is a fork from the op before it (12-14, a real log)
-  if (base.type === 'plc_tombstone') throw Error(`this DID was tombstoned at ${live[at].cid}; there is no document to build on. A higher-ranked key can undo the tombstone within 72 h: pass --prev ${at > 0 ? live[at - 1].cid : '<the op before it>'}. Nothing was signed.`);
+  if (base.type === 'plc_tombstone') throw Error(`this DID was tombstoned at ${live[at].cid}; there is no document to build on. A higher-ranked key can undo the tombstone within 72 h: pass\n  --prev ${at > 0 ? live[at - 1].cid : '<the op before it>'}\n(the op before the tombstone). Nothing was signed.`);
   const keys = base.type === 'create' ? [base.recoveryKey, base.signingKey] : (base.rotationKeys || []);
   const mine = didKeyFromJwk(createPublicKey({ key: jwk, format: 'jwk' }).export({ format: 'jwk' }));
   const rank = keys.indexOf(mine);

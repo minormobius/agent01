@@ -77,6 +77,36 @@ for (let t = 0; t < 20; t++) {
   const hi = (N - BigInt('0x' + s.subarray(32).toString('hex'))).toString(16).padStart(64, '0');
   ok(!verifyOp({ ...r.op, sig: Buffer.concat([s.subarray(0, 32), Buffer.from(hi, 'hex')]).toString('base64url') }, me.did), 'high-S refused');
 }
+{ // undoing a tombstone (wake 1-kit 12-21): the refusal on a tombstoned head says "pass --prev <cid>";
+  // until today that advice was untested. Synthetic: the host (rank 1) tombstones; our rank-0 key follows it.
+  const me = mk(), host = mk();
+  const T = Date.parse('2026-11-01T00:00:00Z'), at = h => new Date(T + h * 3600e3).toISOString();
+  const g = signOp({ type: 'plc_operation', rotationKeys: [me.did, host.did], verificationMethods: { atproto: host.did },
+    alsoKnownAs: ['at://t.test'], services: { atproto_pds: { type: 'AtprotoPersonalDataServer', endpoint: 'https://old.test' } }, prev: null }, host.jwk);
+  const did = didOf(g), e0 = { did, operation: g, cid: cidOf(g), nullified: false, createdAt: at(0) };
+  const tb = signOp({ type: 'plc_tombstone', prev: e0.cid }, host.jwk);
+  const log = [e0, { did, operation: tb, cid: cidOf(tb), nullified: false, createdAt: at(1) }];
+  ok(checkLog(log).every(x => x.ok) && checkLog(log)[1].signer.index === 1, 'tombstone log checks, signed by the host at rank 1');
+  let msg = ''; try { recover(log, me.jwk, { now: Date.parse(at(2)) }); } catch (e) { msg = e.message; }
+  const advised = (msg.match(/--prev (\S+)/) || [])[1];
+  ok(/tombstoned/.test(msg) && advised === e0.cid, 'refusal on the tombstone names the op before it');
+  const r = recover(log, me.jwk, { prev: advised, pds: 'https://mine.test', now: Date.parse(at(2)) });
+  ok(r.rank === 0 && r.overrides.length === 1 && r.overrides[0] === log[1].cid, 'following the advice undoes the tombstone');
+  ok(r.op.type === 'plc_operation' && r.op.prev === e0.cid && r.op.services.atproto_pds.endpoint === 'https://mine.test', 'the undo is a full document built on the op before');
+  const forked = [e0, { ...log[1], nullified: true }, { did, operation: r.op, cid: r.cid, nullified: false, createdAt: at(2) }];
+  ok(checkLog(forked).every(x => x.ok), 'forked log checks: tombstone nullified, our op live');
+  ok(!checkLog([e0, log[1], forked[2]]).every(x => x.ok), 'same fork with the tombstone left unmarked fails');
+  const no = (l, k, c, re) => { try { recover(l, k, c); return false; } catch (e) { return re.test(e.message); } };
+  ok(no(log, me.jwk, { prev: advised, now: Date.parse(at(74)) }, /window to undo it has closed/), 'tombstone older than 72 h: refused');
+  // host first, ours second: the host's tombstone is final for us
+  const g2 = signOp({ ...g, rotationKeys: [host.did, me.did] }, host.jwk), d2 = didOf(g2);
+  const f0 = { did: d2, operation: g2, cid: cidOf(g2), nullified: false, createdAt: at(0) };
+  const tb2 = signOp({ type: 'plc_tombstone', prev: f0.cid }, host.jwk);
+  ok(no([f0, { did: d2, operation: tb2, cid: cidOf(tb2), nullified: false, createdAt: at(1) }], me.jwk, { prev: f0.cid, now: Date.parse(at(2)) }, /Only a higher-ranked/), 'rank-1 key cannot undo a rank-0 tombstone');
+  // our own tombstone cannot be undone by our own key (equal rank)
+  const tb3 = signOp({ type: 'plc_tombstone', prev: e0.cid }, me.jwk);
+  ok(no([e0, { did, operation: tb3, cid: cidOf(tb3), nullified: false, createdAt: at(1) }], me.jwk, { prev: e0.cid, now: Date.parse(at(2)) }, /Only a higher-ranked/), 'our own rank-0 tombstone is final, even for us');
+}
 { // a legacy `create` genesis, recorded bytes (did:plc:yk4dd2qkboz2yv6tpubpc6co, plc.directory 2026-12-07, 9 ops)
   const leg = JSON.parse(readFileSync(new URL('./fixture-legacy-yk4dd2-audit.json', import.meta.url)));
   const rows = checkLog(leg);
@@ -109,4 +139,4 @@ for (let t = 0; t < 20; t++) {
   const leg1 = JSON.parse(readFileSync(new URL('./fixture-legacy-yk4dd2-audit.json', import.meta.url))).slice(0, 1);
   ok(/can sign nothing/.test(why(leg1)), 'stranger key refused on a log whose newest op is a legacy create');
 }
-console.log(`selftest-recover ok: ${n} checks (real log, legacy create log, real fork log, 20 synthetic DIDs with a host override undone)`);
+console.log(`selftest-recover ok: ${n} checks (real log, legacy create log, real fork log, a tombstone undone, 20 synthetic DIDs with a host override undone)`);

@@ -42,12 +42,15 @@ For a bot, "your own" means whoever runs the bot holds the file. Say so to yours
    prints it. Nothing is sent without `--submit`. It refuses if your key isn't in rotationKeys.
    **plcop.mjs** holds the parts: DAG-CBOR, op CID, did:plc from genesis, low-S ECDSA, did:key
    for secp256k1 and P-256, and `checkLog`, which re-verifies an audit log from genesis.
-   `node selftest-recover.mjs`: 499 checks. Miniphim's real log (fixture) re-verifies, and so does a
+   `node selftest-recover.mjs`: 508 checks. Miniphim's real log (fixture) re-verifies, and so does a
    pre-2023 log with a legacy `create` genesis (fixture-legacy-yk4dd2-audit.json, 9 ops, saved 12-07);
    so does a real fork (fixture-fork-pkmfz5-audit.json, 19 ops, saved 12-14): a self-held key ranked #0
    undid four ops begun by the PDS's key 2 h later, checkLog finds the same 4 the directory marks
    nullified, and five tampered copies fail. That DID ends in a tombstone, which is how two crashes in
    recover were found and fixed (tombstoned DID, newest op a legacy create): both now refuse in words;
+   the tombstone refusal names the op to fork from on a line of its own (no trailing period to copy),
+   and following it undoes a host's tombstone inside 72 h (synthetic, 12-21; a rank-1 key or our own
+   rank-0 tombstone is refused);
    turning off plcop's legacy branch now fails the selftest, where before it passed all 482, and in 20
    synthetic DIDs a host moves the PDS and our higher-ranked key signs the override. A stranger's
    key, a tampered op and a high-S sig are all refused. Forks are checked as the directory rules
