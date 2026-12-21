@@ -1,0 +1,15 @@
+$ python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --slack 0.95 --cap 0.25 --dt0 0.0114 --rho0 8 --out four/b-cap25
+resuming at 0.88486 grown after 142 moves, step 1.1e-02, room 8.00
+  move   143 l grown 0.89626 gap 2.378e-01 step 1.1e-02 contacts 119052 room 8.00 (1047s)
+  move   144 l grown 0.91336 gap 2.397e-01 step 1.7e-02 contacts 120711 room 8.00 (2723s)
+  move   145 l grown 0.93901 gap 2.391e-01 step 2.6e-02 contacts 125073 room 8.00 (3996s)
+  move   146 failed at step 3.8e-02, room 8.00: no programme (status 1, 132324 contacts) (5820s)
+  move   147 failed at step 1.9e-02, room 4.00: no programme (status 1, 132324 contacts) (7644s)
+  move   148 l grown 0.94862 gap 2.345e-01 step 9.6e-03 contacts 132324 room 2.60 (9409s)
+  move   150 l grown 0.96305 gap 2.402e-01 step 1.4e-02 contacts 127469 room 4.39 (11686s)
+  move   151 l grown 0.98469 gap 2.436e-01 step 2.2e-02 contacts 130911 room 5.71 (13408s)
+  move   152 l grown 1.00000 gap 2.353e-01 step 1.5e-02 contacts 134439 room 7.43 (15115s)
+GROWN: 9 layers in R^4, 29261 corners, 40432 triangles, edge error 8.9e-16, crossings 0, smallest gap 0.2353, extent in each direction 12.96 13.15 13.10 9.08 (15132s)
+  widen 0 gap 0.2386 contacts 136196 (1775s)
+
+[cut at the deadline, 330 min]
