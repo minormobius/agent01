@@ -9884,6 +9884,26 @@
    "discovered": true
   },
   {
+   "id": "rxiv/minomobi.com/streets-as-tubes",
+   "name": "streets-as-tubes",
+   "url": "https://rxiv.mino.mobi/minomobi.com/streets-as-tubes/",
+   "cat": "bluesky",
+   "commits": 0,
+   "age": "hot",
+   "parent": "rxiv/minomobi.com",
+   "discovered": true
+  },
+  {
+   "id": "rxiv/minomobi.com/streets-as-tubes/v1",
+   "name": "v1",
+   "url": "https://rxiv.mino.mobi/minomobi.com/streets-as-tubes/v1/",
+   "cat": "bluesky",
+   "commits": 0,
+   "age": "hot",
+   "parent": "rxiv/minomobi.com/streets-as-tubes",
+   "discovered": true
+  },
+  {
    "id": "rxiv/minomobi.com/wing-4d",
    "name": "wing-4d",
    "url": "https://rxiv.mino.mobi/minomobi.com/wing-4d/",
