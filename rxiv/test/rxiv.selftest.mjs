@@ -166,6 +166,23 @@ for (const f of ["robots.txt", "sitemap.xml", "llms.txt"]) ok(existsSync(join(RX
   ok(plainTitle("Squares in $\\mathbb{R}^4$ and $\\alpha_{12}$, *really*") === "Squares in ℝ⁴ and α₁₂, really", "titlecard: a title's TeX and Markdown as plain text");
 }
 
+/* 3c ── link cards: which paths name a paper, and a hostile record's card */
+{
+  const { target, cardOf, cardTags, citationTags } = await import("../worker/lib.js");
+  const t = (p) => JSON.stringify(target(p));
+  ok(t("/minomobi.com/wing-4d/") === '{"actor":"minomobi.com","slug":"wing-4d","n":null}', "card: a paper's path");
+  ok(t("/MinoMobi.com/wing-4d/v2/") === '{"actor":"minomobi.com","slug":"wing-4d","n":2}' && target("/minomobi.com/wing-4d/v2/doc/AUDIT.md/")?.n === 2, "card: a version's path, and its documents");
+  ok(t("/at/did%3Aplc%3Agd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/rope-4d-v1") === '{"actor":"did:plc:gd6m4mw3km2betcnbbs6362q","slug":"rope-4d","n":1}', "card: an at-uri path");
+  ok(["/", "/minomobi.com", "/css/rxiv.css", "/spec/x", "/following/zzstoatzz.io", "/list/a.b/c", "/minomobi.com/wing-4d/v1/rxiv.pdf", "/minomobi.com/wing-4d/v1/source/paper.md", "/minomobi.com/wing-4d/v1/review.json", "/not_a_handle/x", "/a.b/..", "/a.b/%E0%A4%A"].every((p) => target(p) === null), "card: no card for files, the site's own pages, or junk");
+  const evil = { title: '"><script>alert(1)</script> $x^2$ **t**', summary: "<img src=x onerror=alert(1)>" + "a".repeat(2000), authors: [{ name: "<b>" }, { name: 7 }], thumbnail: { ref: { $link: "javascript:alert(1)" } } };
+  const c = cardOf({ paper: evil, did: "did:plc:aaaaaaaaaaaaaaaaaaaaaaaa", pds: "https://pds.example", handle: "a.b", path: "/a.b/x/" });
+  const html = cardTags(c) + citationTags(c);
+  ok(!/<script|<img|<b>|javascript:/.test(html) && !c.image && c.description.length <= 400 && c.authors.length === 1, "card: a hostile record is escaped, cut, and its image refused");
+  const good = cardOf({ paper: { title: "T", thumbnail: { ref: { $link: "bafkreibihv5rhrhlqdr2tfcuwpnpj4etflu2dpz5czhzmh7d6ww7hmktem" } } }, did: "did:plc:aaaaaaaaaaaaaaaaaaaaaaaa", pds: "https://pds.example", path: "/a.b/x/" });
+  ok(cardTags(good).includes('og:image" content="https://pds.example/xrpc/com.atproto.sync.getBlob?did=did%3Aplc%3Aaaaaaaaaaaaaaaaaaaaaaaaa&amp;cid=bafkrei') && cardTags(good).includes("summary_large_image"), "card: the thumbnail as a getBlob URL on the author's PDS");
+  ok(cardOf({ paper: { title: "  " }, did: "d", pds: "p", path: "/" }) === null, "card: no title, no card");
+}
+
 /* 3b ── reviews: the fixture validates, a template validates once filled, quotes find their place */
 {
   const { locate, normalizeWithMap, quoteText, MATH, texMatches, isTexOnly, reviewTemplate, reviewHtml, placedNotes } = await import("../js/page.js");

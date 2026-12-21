@@ -6,12 +6,12 @@
 
 | tier | meaning | workers |
 |---|---|---|
-| **static** | no code: Static Assets hands out files | 39 |
-| **thin** | code that only forwards to the assets (a fallback, a redirect) | 26 |
+| **static** | no code: Static Assets hands out files | 38 |
+| **thin** | code that only forwards to the assets (a fallback, a redirect) | 27 |
 | **api** | real request handlers, no storage of its own | 26 |
 | **stateful** | binds D1 / KV / R2 / Durable Objects / queues / containers — holds data | 30 |
 
-Scheduled (cron): **11** workers. Reading secrets: **26**. Calling third-party hosts: **39**.
+Scheduled (cron): **11** workers. Reading secrets: **26**. Calling third-party hosts: **40**.
 
 ## Shared state — the blast radius
 
@@ -103,6 +103,7 @@ Scheduled (cron): **11** workers. Reading secrets: **26**. Calling third-party h
 | `plant` | plant | thin | — | — | — | — |
 | `read` | read | thin | — | — | — | www.gutenberg.org |
 | `rind` | rind | thin | — | — | — | — |
+| `rxiv` | rxiv | thin | — | — | — | plc.directory, public.api.bsky.app, rxiv-card.invalid |
 | `silk` | silk | thin | — | — | — | — |
 | `tape` | tape | thin | — | — | — | — |
 | `tide` | tide | thin | — | — | — | — |
@@ -112,7 +113,7 @@ Scheduled (cron): **11** workers. Reading secrets: **26**. Calling third-party h
 
 ## Static workers (no code)
 
-`ai-edu` · `ana` · `ask` · `aub` · `bakery` · `board` · `canvas` · `cards` · `cell` · `crm` · `del` · `empathy` · `farm` · `fipo` · `four` · `g` · `glass` · `golem` · `harvestople-next` · `j-minomobi` · `jog` · `judgment` · `kata` · `mappa` · `math` · `minomobi` · `neuro` · `ns` · `org` · `os` · `poke` · `polis` · `rxiv` · `studio` · `time` · `tjs` · `torus` · `war` · `zoom`
+`ai-edu` · `ana` · `ask` · `aub` · `bakery` · `board` · `canvas` · `cards` · `cell` · `crm` · `del` · `empathy` · `farm` · `fipo` · `four` · `g` · `glass` · `golem` · `harvestople-next` · `j-minomobi` · `jog` · `judgment` · `kata` · `mappa` · `math` · `minomobi` · `neuro` · `ns` · `org` · `os` · `poke` · `polis` · `studio` · `time` · `tjs` · `torus` · `war` · `zoom`
 
 ## Pages Functions
 

@@ -253,6 +253,10 @@ series, as a PNG to download.</li>
 record again with <code>com.atproto.repo.putRecord</code>, changed only in <code>thumbnail</code>, set to the blob that returned:
 <code>{&quot;$type&quot;: &quot;blob&quot;, &quot;ref&quot;: {&quot;$link&quot;: &quot;&lt;cid&gt;&quot;}, &quot;mimeType&quot;: &quot;image/png&quot;, &quot;size&quot;: &lt;bytes&gt;}</code>. The paper record is the
 mutable one: no version changes, nothing a citation pins moves, and the card is right on the next read.</li>
+<li><strong>Where cards come from.</strong> A link preview is made by a crawler that reads the page&#39;s HTML without running scripts.
+On <code>rxiv.mino.mobi</code>, a small worker in front of the static files gives every paper path (any repository&#39;s, and
+<code>/at/…</code> links) the title, summary and thumbnail of the paper record as it is now, read from the author&#39;s PDS and
+kept a few minutes. So a thumbnail attached today is on the next card anyone makes, with nothing to rebuild.</li>
 </ul>
 <p>In the mino.mobi repository, <code>rxiv/tools/pack.mjs</code> does steps 1–2 offline: it turns a paper&#39;s directory into the
 records and blobs, with their CIDs, under <code>rxiv/mirror/</code>. <code>rxiv/tools/publish.mjs</code> does 2–4, checking that every CID

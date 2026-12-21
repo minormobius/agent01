@@ -71,6 +71,10 @@ jobs:
               curl -fsS https://rxiv.mino.mobi/minomobi.com/charge-law-4d/ | grep -q 'citation_title' || { echo "✗ the static paper pages are not served"; exit 1; }
               curl -fsSI https://rxiv.mino.mobi/minomobi.com/charge-law-4d/v1/rxiv.pdf | grep -qi 'content-type: application/pdf' || { echo "✗ the papers' PDFs are not served"; exit 1; }
               curl -fsS https://rxiv.mino.mobi/minomobi.com/charge-law-4d/v1/rxiv.pdf | grep -aq 'Typst' || { echo "✗ charge-law's PDF is not the Typst one"; exit 1; }
+              # link cards come from the record (worker/card.js): a path with no baked page gets the paper's own card,
+              # and the worker's source is not served
+              curl -fsS https://rxiv.mino.mobi/at/did%3Aplc%3Agd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.paper/rope-4d | grep -q '<meta property="og:title" content="Rope after the knot' || { echo "✗ the link-card worker did not give a paper its card"; exit 1; }
+              curl -fsS https://rxiv.mino.mobi/worker/card.js | grep -q 'HTMLRewriter' && { echo "✗ worker/ is being served: check .assetsignore"; exit 1; }
               exit 0
             fi
             echo "  attempt $attempt: not yet, sleeping…"; sleep 8

@@ -18,12 +18,12 @@ every field of them at `/lexicons/`.
 |---|---|
 | Surface | `rxiv` |
 | Endpoint | `rxiv.mino.mobi` (plain route, no custom-domain slot) |
-| Worker | `rxiv`, assets only, `not_found_handling: single-page-application` |
+| Worker | `rxiv`: the static files (`not_found_handling: single-page-application`), and `worker/card.js` in front of paper paths only (`run_worker_first`), which rewrites the page's link card from the record |
 | Owning branch | `claude/hopeful-carson-z6wo62` |
 | Deploy | `.github/workflows/deploy-rxiv.yml`: selftest, `tools/typeset.mjs` (Typst 0.15.1, pinned by sha256), `tools/print.mjs --missing` (Playwright, Chromium) for what Typst left, `route-dns.mjs --apply`, `wrangler deploy`, then the host must serve `/` and `/mirror/index.json` and charge-law's Typst `rxiv.pdf`, and must **not** serve `/tools/` |
 | Publish | `.github/workflows/rxiv-publish.yml`, by hand, dry run unless `apply`. **Danger zone**: writes public records |
 | Tangled | `.github/workflows/mirror-rxiv-tangled.yml` → `morphyxmino.bsky.social/rxiv` (MIT; skipped with a notice until the repo exists) |
-| Bindings, secrets | none for the site. Publishing signs in as **minomobi.com** with `BLUESKY_BOT_HANDLE` / `BLUESKY_BOT_APP_PASSWORD` (the bsky-bot's secrets), passed to `publish.mjs` as `RXIV_HANDLE` / `RXIV_APP_PASSWORD` |
+| Bindings, secrets | `ASSETS` only (the worker reads public records, holds nothing). Publishing signs in as **minomobi.com** with `BLUESKY_BOT_HANDLE` / `BLUESKY_BOT_APP_PASSWORD` (the bsky-bot's secrets), passed to `publish.mjs` as `RXIV_HANDLE` / `RXIV_APP_PASSWORD` |
 | Author repo | `minomobi.com`, `did:plc:gd6m4mw3km2betcnbbs6362q`, PDS `rhizopogon.us-west.host.bsky.network` (`papers.json` `repo`, `handle`, `pds`). The authors listed *in* each paper are unchanged: minor mobius by the principal's DID, Claude and Astra as agents |
 
 ## Layout
@@ -53,10 +53,11 @@ every field of them at `/lexicons/`.
 | `tools/serve.mjs` | local server with SPA fallback, `:8787` |
 | `test/fixtures/review.json` | a review of charge-law-4d v1 marked as a fixture: the selftest validates it and checks its quotations; use it with mocked Constellation and PDS answers to see the reader draw a review. Never publish it |
 | `test/rxiv.selftest.mjs` | CIDs, lexicon validation of every mirror record, mirror integrity, `pack --check`, `prerender --check` (and that each static page carries its paper), renderer and citation units |
+| `worker/card.js`, `worker/lib.js` | **link cards from the record.** A crawler (Bluesky's cardyb, any preview) reads og: tags without running JS, and the static HTML on a paper's path is either a page baked at deploy or the front page as the app's fallback. So the worker runs first on `/<actor>/<slug>[/v<n>[/doc/…]]` and `/at/<did>/<ns>.paper|version/<rkey>`, serves the same file, and rewrites only the title, description, og: and twitter: tags (and the fallback's canonical, and citation_ tags where the page has none) from the paper record, the version record on a `/v<n>` page. Thumbnail → a `getBlob` URL on the author's PDS. Cached 5 min per path in the colo's cache; any failure serves the page untouched. Header `x-rxiv-card: from the record` when it did. `lib.js` is the pure half (a Workers module can export nothing but its handler: named exports are entrypoints, and a constant fails at startup), unit-tested in the selftest's 3c. `.assetsignore`d. Local: `npx wrangler dev` in `rxiv/` (needs no account) |
 | `_redirects` | `/minormobius.bsky.social/*` → `/minomobi.com/*`: where the papers were going to live before they moved, unpublished |
 | `tangled/` | README and LICENSE for the Tangled copy |
 
-`.assetsignore` keeps `tools/`, `test/`, `tangled/`, `.typst-build/`, this file, `package.json` and `wrangler.jsonc` off the site.
+`.assetsignore` keeps `tools/`, `test/`, `tangled/`, `worker/`, `.typst-build/`, this file, `package.json` and `wrangler.jsonc` off the site.
 
 ## Changing a paper
 
@@ -68,7 +69,8 @@ A published version is **never** changed: its CID is what citations pin. So:
   `node rxiv/tools/pack.mjs` then `node rxiv/tools/prerender.mjs`, run the selftest, commit, then run rxiv-publish
   (dry run, read it, then apply);
 - only the paper's card changed (summary, links, thumbnail) → edit `papers.json`, pack, prerender, publish: the paper
-  record is mutable, the versions are untouched.
+  record is mutable, the versions are untouched. Link cards follow the record within five minutes of the publish
+  (worker/card.js); the deploy only refreshes the baked page's body.
 
 A page's look changed (`js/page.js`, `js/pandoc.js`, `js/cite.js`, `js/latex.js`, `spec/SPEC.md`) → run
 `prerender.mjs` too: the static pages are built with the same code, and the selftest fails while they are stale.
