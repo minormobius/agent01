@@ -1,0 +1,19 @@
+{
+ "group": "nine-a",
+ "status": [
+  {
+   "cmd": "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.35 --out four/a-cap35",
+   "code": 4,
+   "signal": null,
+   "cut": false,
+   "seconds": 19592
+  },
+  {
+   "cmd": "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --cap 0.35 --seed 1 --out four/a-cap35-s1",
+   "code": 4,
+   "signal": null,
+   "cut": false,
+   "seconds": 19777
+  }
+ ]
+}
