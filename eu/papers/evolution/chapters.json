@@ -1,0 +1,22 @@
+[
+  ["abstract", "Abstract & scope"],
+  ["methods", "Inside Europa"],
+  ["heating-and-transport", "Heating & transport"],
+  ["numerics-and-tests-for-motion", "Testing for motion"],
+  ["numerical-experiments", "Thermal experiments"],
+  ["fig-1", "Four histories"],
+  ["fig-2", "From depth to geography"],
+  ["how-much-history-can-a-thin-lid-conceal", "Monte Carlo design"],
+  ["fig-4", "Freezing & rock melting"],
+  ["from-a-heat-budget-to-a-moving-ocean", "Driving ocean currents"],
+  ["fig-5", "Sediment over time"],
+  ["fig-6", "Testing the ice map"],
+  ["can-broken-ice-distinguish-the-histories", "Ice motion at Conamara"],
+  ["a-narrow-and-unstable-match", "Which motions fit?"],
+  ["fresh-arrivals-on-a-shrinking-surface", "Water exchange & frost"],
+  ["holding-a-survey-fixed", "From a survey to a ridge"],
+  ["why-the-sign-changes", "Why the sign changes"],
+  ["reproducibility-and-authorship", "Reproduction & sources"],
+  ["ref-drag", "References · H–S"],
+  ["ref-oxygen", "References · S–W"]
+]

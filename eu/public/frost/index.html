@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Frost &amp; shadow — Europa Atlas</title>
+    <!-- Share card -->
+    <link rel="canonical" href="https://eu.mino.mobi/frost/" />
+    <meta name="description" content="Watch sunlight cross the ice of Conamara Chaos. Map temperature, sublimation and frost across a simulated Europa grounded in Galileo measurements." />
+    <meta property="og:site_name" content="Europa Atlas" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eu.mino.mobi/frost/" />
+    <meta property="og:title" content="Frost and shadow on Europa" />
+    <meta property="og:description" content="Watch sunlight cross the ice of Conamara Chaos. Map temperature, sublimation and frost across a simulated Europa grounded in Galileo measurements." />
+    <meta property="og:image" content="https://eu.mino.mobi/share/frost.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A simulation of sunlight reaching the ridges of Conamara Chaos, with deep blue shadows and golden sunlit slopes." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Frost and shadow on Europa" />
+    <meta name="twitter:description" content="Watch sunlight cross the ice of Conamara Chaos. Map temperature, sublimation and frost across a simulated Europa grounded in Galileo measurements." />
+    <meta name="twitter:image" content="https://eu.mino.mobi/share/frost.jpg" />
+    <meta name="twitter:image:alt" content="A simulation of sunlight reaching the ridges of Conamara Chaos, with deep blue shadows and golden sunlit slopes." />
+    <!-- /Share card -->
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/base.css" />
+    <link rel="stylesheet" href="frost.css" />
+  </head>
+  <body>
+    <header>
+      <a href="/" class="brand"><img src="/mark.svg" alt="" />Europa Atlas</a>
+      <nav>
+        <a href="/map/">Map</a><a href="/surface/">Surface</a><a href="/ice/">Ice</a
+        ><a href="/frost/" aria-current="page">Frost</a><a href="/paper/">Paper</a>
+      </nav>
+      <a href="#study">Findings ↓</a>
+    </header>
+    <main>
+      <div class="intro row">
+        <div>
+          <div class="mono eyebrow">Surface physics &nbsp; / &nbsp; Water cycle</div>
+          <h1>Frost &amp; shadow</h1>
+          <p>
+            Follow sunlight over broken ice. Find where water leaves, where it settles and where it can
+            crystallize.
+          </p>
+        </div>
+        <a id="walk" class="primary" hidden>Walk here →</a>
+      </div>
+      <div class="lab">
+        <section class="viewer">
+          <div class="row tools">
+            <div class="switch">
+              <button id="patch" aria-pressed="true">Terrain</button
+              ><button id="world" aria-pressed="false">Whole moon</button>
+            </div>
+            <select id="place" aria-label="Choose a location"></select>
+          </div>
+          <div id="views" class="row">
+            <select aria-label="Map layer" id="layer"></select
+            ><span id="extent" class="mono"></span>
+          </div>
+          <div class="map">
+            <canvas
+              width="1164"
+              height="1164"
+              id="map"
+              tabindex="0"
+              aria-label="Select a location by tapping or using arrow keys. North is up."
+            ></canvas>
+            <div id="north">↑ N</div>
+            <div id="scale"></div>
+            <div id="loading" role="status">
+              <div><b id="work">Tracing the horizon…</b><progress id="progress" max="1"></progress></div>
+            </div>
+          </div>
+          <div class="legend"><span id="min"></span><i id="ramp"></i><span id="max"></span></div>
+          <p class="fine" id="hint"></p>
+          <div class="row axis">
+            <button id="play">Play</button
+            ><input id="clock" type="range" min="0" max="143" value="89" aria-label="Orbital phase" /><button
+              id="eclipsenow"
+            >
+              Eclipse
+            </button>
+          </div>
+          <div class="row fine"><span id="orbit"></span><span>1 orbit · 85.23 hours</span></div>
+          <p class="fine" id="source"></p>
+        </section>
+        <section class="readout">
+          <div class="row">
+            <h2 id="site">Sample the ice</h2>
+            <button id="copy">Copy link</button>
+          </div>
+          <div class="mono" id="coords"></div>
+          <div class="row current"><b id="temp">— K</b><span id="state"></span></div>
+          <div class="row fine"><span>Surface · K</span><span>Local solar hour</span></div>
+          <canvas
+            width="760"
+            height="346"
+            id="plot"
+            aria-label="Temperature over one Europa day with local sunlight marked in amber."
+          ></canvas>
+          <p class="fine" id="band"></p>
+          <div class="values">
+            <div>Peak<b id="high">—</b></div>
+            <div>Coldest<b id="low">—</b></div>
+            <div id="third">Terrain shade<b id="shade">—</b></div>
+          </div>
+          <div class="bar"></div>
+          <h2>Where the water goes</h2>
+          <p class="fine">
+            Equivalent ice thickness per Earth year at this repeating equinox. Positive balance adds frost.
+          </p>
+          <table>
+            <tbody>
+              <tr>
+                <td>Sublimation</td>
+                <td id="loss"></td>
+              </tr>
+              <tr>
+                <td>Radiolysis &amp; sputtering</td>
+                <td id="erosion"></td>
+              </tr>
+              <tr>
+                <td>Returning frost</td>
+                <td id="arrival"></td>
+              </tr>
+              <tr>
+                <th>Net ice balance</th>
+                <th id="net"></th>
+              </tr>
+            </tbody>
+          </table>
+          <p id="range" class="fine"></p>
+          <div class="values">
+            <div>Crystal order<b id="crystal">—</b></div>
+            <div>Above 115 K<b id="sinter">—</b></div>
+            <div>Sky visible<b id="view">—</b></div>
+          </div>
+          <p id="skin" class="fine"></p>
+          <div class="bar"></div>
+          <div class="row">
+            <h2>Forcing</h2>
+            <button id="reset">Reset</button>
+          </div>
+          <label class="check"><input type="checkbox" id="eclipse" checked />Include Jupiter’s shadow</label>
+          <p class="fine" id="properties"></p>
+          <details id="settings" open>
+            <summary>Local assumptions</summary>
+            <label class="row" for="bias">Reflectivity offset <output id="biasOut"></output></label
+            ><input type="range" min="-0.08" max="0.08" step="0.01" id="bias" />
+            <label class="row" for="factor">Thermal inertia <output id="factorOut"></output></label
+            ><input type="range" min="0.5" max="1.5" step=".05" id="factor" />
+            <label class="row" for="dose">Radiation dose <output id="doseOut"></output></label
+            ><input type="range" min=".25" max="4" step=".25" id="dose" />
+            <label class="row" for="ir">Infrared from slopes <output id="irOut"></output></label>
+            <input type="range" min="0" max="1" step=".01" id="ir" />
+            <label class="row" for="heat">Internal heat <output id="heatOut"></output></label
+            ><input type="range" min=".005" max=".2" step=".001" id="heat" />
+            <button id="useDraw" hidden></button>
+            <label class="check"
+              ><input id="feedback" type="checkbox" />Test 100 years of surface changes</label
+            >
+            <p class="fine">
+              One experimental update to reflectivity and heat storage from fresh frost, residue and grain
+              bonding.
+            </p>
+            <label class="row"
+              >Grid
+              <select id="spacing">
+                <option value="2">2 m · close</option>
+                <option value="30">30 m · wide</option>
+              </select></label
+            >
+            <label class="row"
+              >Terrain
+              <select id="style"></select
+            ></label>
+          </details>
+          <button class="wide" id="focus" hidden>Trace terrain here →</button>
+          <div class="row links">
+            <a id="parent" href="/ice/">Ice model →</a><button id="export" disabled>Map CSV ↓</button>
+          </div>
+        </section>
+      </div>
+      <section id="study">
+        <div class="mono eyebrow">Research supplement &nbsp; / &nbsp; 03</div>
+        <h2>A water cycle without rain</h2>
+        <p>
+          Europa’s tenuous, oxygen-rich atmosphere lets most water molecules travel freely between encounters
+          with the surface. As sunlight warms the ice, some molecules escape their crystal lattice. Some travel
+          in arcs and stick to another part of Europa. Charged particles from Jupiter can also eject intact
+          water or split it into hydrogen and oxygen. Where returning water outpaces the losses, frost builds
+          up.
+        </p>
+        <p>
+          In this experiment, 95% of thermally released molecules return to the surface after a hop on the scale
+          of 100 km. Those assumptions control the frost map. A shaded hollow can lose very little water to heat
+          and still lose ice overall if little vapor reaches it or radiation removes it faster.
+          <a href="?layer=shade">See the shade map</a> and compare it with
+          <a href="?layer=net">the ice balance</a>.
+        </p>
+        <p>
+          Warmth can restore order to a crystal lattice. Radiation disrupts it. Fresh frost may be chemically
+          clean and still have little crystalline order. Water vapor can also move between grains, welding them
+          together without melting. <a href="https://doi.org/10.3847/psj/ad6d6d">One sintering model</a> finds
+          that even brief periods above 115 K can matter over geological time.
+        </p>
+        <h3>Can fresh frost hide a shrinking surface?</h3>
+        <p>
+          At the starting point in Conamara, the model returns 0.043 µm of water ice per year and removes 0.100
+          µm through sublimation and radiation processes. After 100 years, returning molecules account for 27%
+          of a well-mixed surface layer 10 µm deep. The ice has lost 5.6 µm overall. Try the
+          <a href="?layer=fresh">fresh frost layer</a> to see where the two effects overlap.
+        </p>
+        <p>
+          At this point, changing reflectivity by ±0.03 and thermal inertia by ±25% moves the peak from 124.3 to
+          134.7 K. That moves the average sublimation rate from 0.0095 to 0.385 µm per year, a factor of 40.
+          These nine scenarios illustrate sensitivity. Their range has no assigned probability.
+        </p>
+        <h3>How much work does the warmest ice do?</h3>
+        <div class="stats">
+          <div>
+            <b>56.5%</b>of thermal export comes from the 1% of terrain with the highest sublimation rates
+          </div>
+          <div><b>4.6%</b>less thermal export when Jupiter blocks the Sun</div>
+          <div><b>3.4%</b>of the modeled surface gains ice after all losses</div>
+        </div>
+        <p>
+          These are results of one repeated equinox scenario. Try
+          <a href="?scope=world&amp;layer=loss">the global loss map</a>. The brightest source is near 7° S, 107°
+          E. Its influence is large because the vapor pressure of ice rises steeply with temperature. A little
+          extra sunlight during the warmest hour can matter more than many hours of cold.
+        </p>
+        <p>
+          We reconstructed coarse reflectivity and thermal inertia from
+          <a href="https://doi.org/10.1051/0004-6361/202660450">Lange et al.’s Galileo analysis</a>. The
+          <a href="?scope=world&amp;layer=mapped">coverage layer</a> marks the 3,621 out of 16,200 cells with
+          both estimates, covering 31% of the surface by area. The rest use smooth hemispheric trends. The
+          global grid treats each cell as flat. Terrain mode traces local horizons on the same generated relief
+          you can walk across.
+        </p>
+        <h3>What if the gaps are darker?</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Surface assumption</th>
+              <th>Thermal loss<br />µm/yr</th>
+              <th>Eclipse reduction</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Reference subset</td>
+              <td>0.0301</td>
+              <td>4.5%</td>
+            </tr>
+            <tr>
+              <td>Gaps darker by 0.03</td>
+              <td>0.0377</td>
+              <td>8.2%</td>
+            </tr>
+            <tr>
+              <td>Gaps brighter by 0.03</td>
+              <td>0.0273</td>
+              <td>2.4%</td>
+            </tr>
+            <tr>
+              <td>Hemispheric trends everywhere</td>
+              <td>0.0069</td>
+              <td>16.6%</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Here we sampled every other row and column in all four calculations. Even the reference subset differs
+          slightly from the full grid. The eclipse effect survives these tests. Its size depends on where the
+          dark ice is.
+        </p>
+        <p>
+          The frost balance is more uncertain. Changing only the scale of water transport from 45 to 190 km
+          changes the area gaining frost from 1.6% to 5.7%. Across 27 combinations of transport distance, return
+          fraction and radiation loss, that area spans 0.2% to 8.0%.
+        </p>
+        <h3>A check against Galileo</h3>
+        <p>
+          Near 0.1° N, 330° E we used the parameters reported for the example in figure 2 of Lange et al. Their
+          radiometer points and our simpler equinox calculation differ by more than the study’s adopted ±2 K
+          tolerance.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Local hour</th>
+              <th>Galileo · K</th>
+              <th>Model · K</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>13.72</td>
+              <td>121.1</td>
+              <td>115.9</td>
+            </tr>
+            <tr>
+              <td>20.50</td>
+              <td>88.0</td>
+              <td>85.8</td>
+            </tr>
+            <tr>
+              <td>20.94</td>
+              <td>87.1</td>
+              <td>85.0</td>
+            </tr>
+            <tr>
+              <td>21.29</td>
+              <td>87.0</td>
+              <td>84.4</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Varying reflectivity, thermal inertia and solar distance left 13 of 243 combinations within 2 K of all
+          four points. Those fits still span a factor of 4.5 in thermal loss. They reuse the same observations
+          and the evening samples are close together. This test cannot establish how well the model works
+          elsewhere.
+        </p>
+        <h3>Which ice is crystalline?</h3>
+        <p>
+          <a href="https://doi.org/10.3847/PSJ/adcab9">Webb observed exposed crystalline ice</a> in parts of
+          Tara and Powys Regiones. The crystal layer tests whether daytime heating can repair radiation damage
+          quickly enough. It has no direct calibration to Webb’s spectra. Salt, porosity and the depth reached
+          by each wavelength complicate that comparison.
+        </p>
+        <p>
+          Webb’s 3.1 µm signal is stronger in the south. We compared southern cells near each region with their
+          reflections across the equator, keeping only pairs with Galileo estimates on both sides. The model
+          also predicts greater crystal order to the south in both regions. At Tara it averages 35% versus 21%
+          across 44 pairs. At Powys it averages 14% versus 8% across 97 pairs. We chose these neighborhoods
+          after reading the Webb results, so this is a qualitative check.
+        </p>
+        <p>
+          The annual rates assume the same equinox repeats. The model omits seasonal warming of the poles, an
+          evolving atmosphere, plumes and the long-term movement of the crust. Vapor can travel between places
+          at different temperatures. We do not assume a single equilibrium vapor pressure. The simulated color
+          and grain texture in the walkthrough illustrate possible appearances.
+        </p>
+        <div class="downloads">
+          <a class="primary" href="study.zip" download>Methods, code &amp; data ↓</a
+          ><a href="methods.md">Read methods →</a><a href="/paper/">Working paper →</a>
+          <a href="/paper/layers/">Compare two landscapes →</a>
+        </div>
+        <p class="fine">
+          Exploratory extension to draft 0.3. This supplement has not been independently audited or peer
+          reviewed.
+        </p>
+      </section>
+    </main>
+    <script type="module" src="main.mjs"></script>
+  </body>
+</html>

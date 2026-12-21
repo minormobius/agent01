@@ -7585,6 +7585,175 @@
         "math",
         "game"
       ]
+    },
+    {
+      "n": "Europa Atlas",
+      "u": "https://eu.mino.mobi",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-20",
+      "b": "2026-12-20",
+      "surface": "eu",
+      "d": "Explore the ice of Jupiter’s moon Europa and see where spacecraft have measured relief. The atlas explains how much terrain stereo imaging can resolve.",
+      "tags": [
+        "maps",
+        "science",
+        "wasm"
+      ]
+    },
+    {
+      "n": "Europa surface map",
+      "u": "https://eu.mino.mobi/map/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-20",
+      "b": "2026-12-20",
+      "surface": "eu",
+      "p": "Europa Atlas",
+      "d": "Search the IAU gazetteer, inspect Galileo stereo elevations and measure great-circle distances on Europa.",
+      "tags": [
+        "maps",
+        "rattle",
+        "wasm"
+      ]
+    },
+    {
+      "n": "Europa surface view",
+      "u": "https://eu.mino.mobi/surface/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-20",
+      "b": "2026-12-20",
+      "surface": "eu",
+      "p": "Europa Atlas",
+      "d": "Walk across simulated ice on Europa and compare procedural terrain with published stereo elevation grids.",
+      "tags": [
+        "maps",
+        "webgl",
+        "procgen"
+      ]
+    },
+    {
+      "n": "Inside Europa",
+      "u": "https://eu.mino.mobi/interior/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-20",
+      "b": "2026-12-20",
+      "surface": "eu",
+      "p": "Europa Atlas",
+      "d": "Probe a cutaway of Europa and model pressure, temperature and gravity from the ice to the center.",
+      "tags": [
+        "science",
+        "canvas",
+        "simulation"
+      ]
+    },
+    {
+      "n": "Europa through time",
+      "u": "https://eu.mino.mobi/evolution/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-20",
+      "b": "2026-12-20",
+      "surface": "eu",
+      "p": "Europa Atlas",
+      "d": "Simulate 4.5 billion years of Europa’s thermal evolution and explore synthetic seafloor and ice relief.",
+      "tags": [
+        "science",
+        "simulation",
+        "procgen"
+      ]
+    },
+    {
+      "n": "Inventing Europa",
+      "u": "https://eu.mino.mobi/paper/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-20",
+      "b": "2026-12-20",
+      "surface": "eu",
+      "p": "Europa Atlas",
+      "d": "Read the Europa Atlas working paper, inspect the rxiv Typst proof and reproduce the ocean timing experiments.",
+      "tags": [
+        "science",
+        "research",
+        "simulation"
+      ]
+    },
+    {
+      "n": "Ocean currents",
+      "u": "https://eu.mino.mobi/ocean/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-20",
+      "b": "2026-12-20",
+      "surface": "eu",
+      "p": "Europa Atlas",
+      "d": "Simulate ocean currents, sediment transport and ice melt beneath Europa’s ice shell.",
+      "tags": [
+        "science",
+        "simulation",
+        "procgen"
+      ]
+    },
+    {
+      "n": "Ice in motion",
+      "u": "https://eu.mino.mobi/ice/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-20",
+      "b": "2026-12-20",
+      "surface": "eu",
+      "p": "Europa Atlas",
+      "d": "Test how tides and ocean heat move ice blocks at Conamara Chaos against a reconstruction from Galileo images.",
+      "tags": [
+        "science",
+        "simulation",
+        "procgen"
+      ]
+    },
+    {
+      "n": "Frost and shadow",
+      "u": "https://eu.mino.mobi/frost/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-20",
+      "b": "2026-12-20",
+      "surface": "eu",
+      "p": "Europa Atlas",
+      "d": "Map shadows, temperature and frost on Europa. Test how sunlight and radiation drive a simulated water cycle using Galileo data.",
+      "tags": [
+        "science",
+        "simulation",
+        "procgen"
+      ]
+    },
+    {
+      "n": "From tides to frost",
+      "u": "https://eu.mino.mobi/paper/layers/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-20",
+      "b": "2026-12-20",
+      "surface": "eu",
+      "p": "Europa Atlas",
+      "d": "Follow one patch of Europa through five physical models. Test how infrared heating changes sublimation and see where the map uses Rattle.",
+      "tags": [
+        "science",
+        "simulation",
+        "procgen"
+      ]
     }
   ],
   "notListed": [

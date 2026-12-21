@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Inventing Europa — Working paper · Europa Atlas</title>
+    <meta
+      name="description"
+      content="Read the working paper on Europa’s thermal history, ocean currents, ice motion and frost. Preview the rxiv Typst layout, inspect assumptions and reproduce the experiments."
+    />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/base.css" />
+    <link rel="stylesheet" href="view.css" />
+    <link rel="preload" as="image" href="page-1.svg" />
+  </head>
+  <body>
+    <svg style="width: 0; height: 0; position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></symbol>
+        <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></symbol>
+        <symbol id="archive" viewBox="0 0 24 24">
+          <path d="M3 6h7l2 2h9v12H3ZM3 6V4h7l2 2h7v2M9 14h6" />
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <a class="brand" href="/"><img alt="" src="/mark.svg" />Europa Atlas</a>
+      <nav aria-label="Main">
+        <a href="/">Overview</a><a href="/map/">Map</a><a href="/surface/">Surface</a
+        ><a href="/interior/">Interior</a><a href="/evolution/">Evolution</a><a href="/ocean/">Ocean</a
+        ><a href="/paper/" aria-current="page">Paper</a>
+      </nav>
+      <a class="external" href="/evolution/"
+        >Open simulator <svg><use href="#up" /></svg
+      ></a>
+    </header>
+    <main>
+      <aside>
+        <div class="mono tag"><i></i>Atlas release <span>0.4</span> · Audit complete</div>
+        <h1>Inventing Europa</h1>
+        <p class="sub">From tidal heating to frost at Conamara Chaos</p>
+        <p class="meta">20 Dec 2026 &nbsp; · &nbsp; PAGE_COUNT pages &nbsp; · &nbsp; SOURCE_COUNT sources</p>
+        <div class="files">
+          <a class="pdf" href="rxiv.pdf" target="_blank" rel="noopener"
+            ><svg><use href="#up" /></svg>Open PDF</a
+          >
+          <a href="europa.zip" download title="Download the PDF, Markdown, Typst, figures, code, data and review guide"
+            ><svg><use href="#archive" /></svg>Source ZIP</a
+          >
+        </div>
+        <!--MIRROR-->
+        <a id="explore" href="#draw-1"
+          >Explore 4,096 Monte Carlo draws <svg><use href="#up" /></svg
+        ></a>
+        <details class="tools">
+          <summary>0.4 audit notes</summary>
+          <p>Astra reproduced all 18 numerical checks. The PDF and ZIP retain the reviewed draft. Two results need context.</p>
+          <p><b>Figure 8.</b> At 75% slope heating, 50 mW/m² internal heat and 2 m spacing, mean sublimation fell for all three ridged terrains. More exposed area raised total release across the same 192 m square by 4.38%, 3.09% and 5.11%. The totals depend on resolution.</p>
+          <p><b>Table 8.</b> The grid yielded 71 matches from 34 parent draws. With continuous viscosity at the same seven pressures, the number of parents fitting at least one tidal onset rises from 34 to 65. With separate parameters for each onset, the number fitting both rises from 8 to 35. None fit both with identical parameters.</p>
+          <a href="/map/isostasy.pdf">Separate study · Flexural isostasy ↗</a>
+        </details>
+        <details class="tools">
+          <summary>Open an experiment</summary>
+          <a href="/interior/">Inside Europa</a>
+          <a href="/evolution/?water=8.1&amp;bound=20&amp;onset=3.5">Delayed heating</a>
+          <a href="/ocean/?view=bed">Sediment transport</a>
+          <a href="#draw-110">Conamara · Draw 110</a>
+          <a href="/ice/?draw=110&amp;onset=0.5&amp;pressure=0.06&amp;eta=14.5">Ice in motion</a>
+          <a href="/map/?site=inset&amp;view=8.981645,85.720824,9&amp;path=8.981645,85.720824/8.981645,85.730824">Survey profile</a>
+          <a href="/surface/?draw=110&amp;style=shear&amp;phase=89">Walk the ridges</a>
+          <a href="/frost/?layer=net&amp;cell=4704">Local frost balance</a>
+          <a href="/frost/?scope=world&amp;layer=mapped">Thermal coverage</a>
+          <a href="/paper/layers/">From tides to frost</a>
+          <a href="/paper/layers/?ir=0.75&amp;seed=1&amp;heat=default">Test slope heating at 75%</a>
+          <a href="/paper/layers/#rattle">How the map uses Rattle</a>
+        </details>
+        <div class="archive">Draft 0.3 &nbsp; <a href="0.3/rxiv.pdf">PDF</a> · <a href="0.3/europa.zip">Source ZIP</a></div>
+        <nav id="chapters" aria-label="Contents">
+          <div class="mono">Contents</div>
+          <!--CHAPTERS-->
+        </nav>
+        <div class="note">
+          <p>
+            Typeset with <a href="https://rxiv.mino.mobi/spec/">rxiv’s Typst renderer</a>. This Atlas edition has no
+            rxiv record or peer review.
+          </p>
+          <a href="SOURCES.md" download
+            >Source guide <svg><use href="#export" /></svg
+          ></a>
+          <a href="thermal.csv" download
+            >Thermal draws <svg><use href="#export" /></svg
+          ></a>
+          <a href="circulation.csv" download
+            >Ocean runs <svg><use href="#export" /></svg
+          ></a>
+          <a href="stress.csv" download
+            >Sensitivity tests <svg><use href="#export" /></svg
+          ></a>
+          <a href="neutral.csv" download
+            >Ice control <svg><use href="#export" /></svg
+          ></a>
+          <a href="crossings.csv" download
+            >Threshold data <svg><use href="#export" /></svg
+          ></a>
+        </div>
+      </aside>
+      <section aria-label="Paper reader" class="reader">
+        <div class="toolbar">
+          <div class="switch" role="group" aria-label="Reading format">
+            <button id="proof" aria-pressed="true" title="Show the typeset pages">
+              Typst<span> proof</span>
+            </button>
+            <button id="flow" aria-pressed="false" title="Read as resizable text">Text</button>
+          </div>
+          <div class="stepper" aria-label="Pages">
+            <button id="prev" aria-label="Previous page">
+              <svg viewBox="0 0 24 24"><path d="m6 14 6-6 6 6" /></svg>
+            </button>
+            <span id="status" aria-live="polite"><span id="number">1</span> / PAGE_COUNT</span>
+            <button id="next" aria-label="Next page">
+              <svg viewBox="0 0 24 24"><path d="m6 10 6 6 6-6" /></svg>
+            </button>
+          </div>
+          <a class="open-source" href="paper.md" hidden download
+            >Markdown <svg><use href="#export" /></svg
+          ></a>
+          <div class="zoom" role="group" aria-label="Zoom">
+            <button id="less" aria-label="Zoom out">−</button
+            ><button id="fit" aria-label="Reset zoom" title="Reset zoom">100%</button
+            ><button id="more" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+        <div class="scroll" id="scroller" tabindex="0" aria-label="Scroll to read the paper">
+          <div id="pages"><!--PAGES--></div>
+          <article id="text" hidden>
+            <h1>Inventing Europa</h1>
+            <p class="subtitle">From tidal heating to frost at Conamara Chaos</p>
+            <p class="status">Europa Atlas · Release 0.4 · 20 December 2026</p>
+            <!--MANUSCRIPT-->
+          </article>
+        </div>
+      </section>
+    </main>
+    <dialog id="draw" aria-label="Monte Carlo explorer">
+      <div class="drawbody">
+        <div class="drawhead">
+          <span class="mono">Monte Carlo · 0.4</span
+          ><button id="close" aria-label="Close explorer">×</button>
+        </div>
+        <h2>One interior, three histories</h2>
+        <p id="intro">
+          Each draw tests the same interior with early tides, late tides and a loss of tidal heating after 4
+          billion years.
+        </p>
+        <p id="busy" role="status">Loading the ensemble…</p>
+        <section id="compare" hidden>
+          <div class="pick">
+            <select aria-label="Filter draws" id="subset"></select>
+            <div>
+              <button id="back" aria-label="Previous draw">←</button
+              ><label>Draw <input type="number" min="1" max="4096" id="drawID" /></label
+              ><button id="forward" aria-label="Next draw">→</button>
+            </div>
+          </div>
+          <p id="ingredients"></p>
+          <div class="pick graph">
+            <div class="traces"><span>Early</span><span>Late</span><span>Cutoff</span></div>
+            <select id="variable" aria-label="Chart variable">
+              <option value="ocean">Liquid depth · km</option>
+              <option value="ice">Ice thickness · km</option>
+              <option value="core">Core radius · km</option>
+              <option value="temperature">Rock · K</option>
+            </select>
+          </div>
+          <canvas
+            id="plot"
+            width="700"
+            height="230"
+            aria-label="Time series for the three histories"
+          ></canvas>
+          <p class="axis">Time since assembly · Gyr</p>
+          <div class="pick endpoint">
+            <span>Final state · 4.5 Gyr</span
+            ><label id="heatTest"><input id="strong" type="checkbox" /> Double heat loss after cutoff</label>
+          </div>
+          <div id="summary"></div>
+          <p id="cut"></p>
+          <p id="meltNote" hidden></p>
+          <div class="results" id="oceanRuns" hidden>
+            <div class="pick">
+              <h3>Mean sediment export</h3>
+              <select id="law" aria-label="Transport assumptions">
+                <option value="fixed">Fixed settings</option>
+                <option value="varied">Varied settings</option>
+              </select>
+            </div>
+            <p id="exports"></p>
+          </div>
+          <div id="actions"><a id="early"></a><a id="late"></a><a id="blocks" hidden>Early ice motion →</a><a href="thermal.csv" download>Data ↓</a></div>
+          <p id="caption">
+            Exploratory simulations. Both endpoints must have liquid, 19–39 km of ice and an inertia factor of
+            0.3523–0.3571 to pass. A pass only indicates consistency with these checks.
+          </p>
+        </section>
+      </div>
+    </dialog>
+    <script type="module" src="draw.mjs"></script>
+    <script src="view.js" defer></script>
+  </body>
+</html>

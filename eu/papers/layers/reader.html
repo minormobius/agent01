@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>From tides to frost — Europa Atlas</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/base.css" />
+    <link rel="stylesheet" href="reader.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/"><img src="/mark.svg" alt="">Europa Atlas</a>
+      <nav><a href="/map/">Map</a><a href="/ice/">Ice</a><a href="/frost/">Frost</a><a href="/paper/">Paper</a></nav>
+      <a class="pdf" href="layers.pdf">Read PDF →</a>
+    </header>
+    <main>
+      <div class="intro">
+        <a href="/paper/" class="mono">Inventing Europa &nbsp; / &nbsp; Research note</a>
+        <h1>From tides to frost</h1>
+        INTRO
+        <div class="jump">
+          <a href="#models">Five physical models ↓</a>
+          <a href="#experiment">Results ↓</a>
+          <a href="#rattle">Rattle ↓</a>
+          <a href="study.zip" download>Code &amp; data ↓</a>
+        </div>
+      </div>
+      <section class="explorer" aria-labelledby="question">
+        <div class="tag mono">Conamara Chaos &nbsp; / &nbsp; 194 m square</div>
+        <h2 id="question">Do ridges shelter the ice?</h2>
+        <p>Both landscapes fit the same elevation readings. Compare how much ice turns to vapor as you change how strongly the surrounding slopes warm one another.</p>
+        <div id="controls" hidden>
+          <label>Heat from nearby slopes
+            <select id="ir">
+              <option value="1">Full estimate</option><option value="0.75">75% of estimate</option>
+              <option value="0.5">Half estimate</option><option value="0">None</option>
+            </select>
+          </label>
+          <label>Heat from below
+            <select id="heat">
+              <option value="default">50 mW/m²</option><option value="draw">26 mW/m² · Draw 110</option>
+            </select>
+          </label>
+          <label>Generated ridges
+            <select id="seed"><option value="1">Seed 1</option><option value="2">Seed 2</option><option value="3">Seed 3</option></select>
+          </label>
+        </div>
+        <img src="comparison.png" id="static" alt="Sublimation on the smooth survey and on simulated ridges. Bright streaks mark stronger local loss on the ridges.">
+        <div id="interactive" hidden>
+          <div class="plots">
+            <div><h3>Smooth survey</h3><canvas width="582" height="582" id="smooth" tabindex="0" aria-label="Smoothed survey sublimation map. Pick a cell or use arrow keys."></canvas><div class="reading"><span>Mean</span> <b id="m0"></b></div></div>
+            <div><h3>With ridges</h3><canvas width="582" height="582" id="shear" tabindex="0" aria-label="Generated terrain sublimation map. Pick a cell or use arrow keys."></canvas><div class="reading"><span>Mean</span> <b id="m1"></b></div></div>
+          </div>
+          <div class="legend"><div>Gross sublimation &nbsp; · &nbsp; µm per Earth year</div><div id="bar"></div>
+            <div class="ticks"><span>≤0.001</span><span>0.01</span><span>0.1</span><span>≥1</span></div>
+          </div>
+          <div class="change" aria-live="polite"><strong id="effect"></strong><span id="result"></span></div>
+          <div class="probe"><span id="pin"></span><span id="reading"></span></div>
+          <p class="fine">Select either map or use the arrow keys. North is up. Each color interval represents a tenfold increase. The controls compare 32 precomputed cases. The annual rates repeat equinox conditions.</p>
+          <a id="open" href="/frost/">Inspect the ridges in Frost &amp; shadow →</a>
+        </div>
+        <p id="error" role="status" hidden>The interactive maps could not load. The figure shows the full heating estimate with seed 1. The results below cover all settings.</p>
+      </section>
+      <article>
+        CONTENT
+      </article>
+      <footer><a href="/paper/">← Working paper</a><a href="layers.pdf">Typst PDF →</a><a download href="study.zip">Reproduction archive ↓</a></footer>
+    </main>
+    <script type="module" src="compare.mjs"></script>
+  </body>
+</html>

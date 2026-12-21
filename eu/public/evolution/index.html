@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Europa through time — Europa Atlas</title>
+    <!-- Share card -->
+    <link rel="canonical" href="https://eu.mino.mobi/evolution/" />
+    <meta name="description" content="Change the starting temperature, water content and tidal heating of a model Europa. Watch an ocean form and explore a possible seafloor." />
+    <meta property="og:site_name" content="Europa Atlas" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eu.mino.mobi/evolution/" />
+    <meta property="og:title" content="Europa through 4.5 billion years" />
+    <meta property="og:description" content="Change the starting temperature, water content and tidal heating of a model Europa. Watch an ocean form and explore a possible seafloor." />
+    <meta property="og:image" content="https://eu.mino.mobi/share/evolution.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A simulated seafloor map shows deep blue basins and rust-colored ridges in a model of Europa’s evolution." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Europa through 4.5 billion years" />
+    <meta name="twitter:description" content="Change the starting temperature, water content and tidal heating of a model Europa. Watch an ocean form and explore a possible seafloor." />
+    <meta name="twitter:image" content="https://eu.mino.mobi/share/evolution.jpg" />
+    <meta name="twitter:image:alt" content="A simulated seafloor map shows deep blue basins and rust-colored ridges in a model of Europa’s evolution." />
+    <!-- /Share card -->
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/base.css" />
+    <link rel="stylesheet" href="lab.css" />
+    <link rel="preload" as="image" href="/interior/hemispheres.jpg" />
+  </head>
+  <body>
+    <svg style="position: absolute; width: 0; height: 0" aria-hidden="true">
+      <defs>
+        <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></symbol>
+        <symbol id="link" viewBox="0 0 24 24">
+          <path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 4a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2" />
+        </symbol>
+        <symbol id="sliders" viewBox="0 0 24 24">
+          <path d="M3 7h3m6 0h9M3 17h10m6 0h2" />
+          <circle cx="9" cy="7" r="3" />
+          <circle cx="16" cy="17" r="3" />
+        </symbol>
+        <symbol id="go" viewBox="0 0 24 24"><path d="M7 4L20 12 7 20Z" fill="currentColor" /></symbol>
+        <symbol id="stop" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4" /></symbol>
+      </defs>
+    </svg>
+    <header>
+      <a class="brand" href="/"><img src="/mark.svg" alt="" />Europa Atlas</a>
+      <nav aria-label="Main">
+        <a href="/">Overview</a><a href="/map/">Map</a><a href="/surface/">Surface</a
+        ><a href="/interior/">Interior</a><a href="/evolution/" aria-current="page">Evolution</a>
+      </nav>
+      <a href="#methods">Methods ↓</a>
+    </header>
+    <main>
+      <noscript
+        >Enable JavaScript to run the model. Its assumptions and sources are available below.</noscript
+      >
+      <div class="intro row">
+        <div>
+          <h1>Europa through time</h1>
+          <p>Change the starting conditions and watch a moon evolve over 4.5 billion years.</p>
+        </div>
+        <div class="tools">
+          <a class="action" href="/paper/">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 3h9l5 5v13H5ZM14 3v6h5M9 13h6M9 17h6" />
+            </svg>
+            Paper
+          </a>
+          <button id="share" class="action">
+            <svg><use href="#link" /></svg><span>Share</span>
+          </button>
+          <button id="csv" class="action">
+            <svg><use href="#download" /></svg>History CSV
+          </button>
+        </div>
+      </div>
+      <div class="options row">
+        <div class="group" id="cases" role="group" aria-label="Starting scenarios">
+          <button data-case="reference">Reference</button><button data-case="quiet">Weak tides</button
+          ><button data-case="active">Hot start</button><button data-case="late">Late tides</button>
+        </div>
+        <button class="action" aria-controls="controls" aria-expanded="false" id="adjust">
+          <svg><use href="#sliders" /></svg><span>Parameters</span>
+        </button>
+      </div>
+      <div id="controls" hidden>
+        <div class="row">
+          <p>
+            Change one input at a time to isolate its effect. Bound water is a share of total water. Both
+            logarithmic controls show powers of ten.
+          </p>
+          <button class="reset" id="reset">Reset</button>
+        </div>
+        <div id="params"></div>
+      </div>
+      <section class="stage" aria-label="Evolution simulator">
+        <figure class="moon">
+          <canvas
+            id="globe"
+            width="1700"
+            height="1240"
+            aria-label="Cutaway at the selected time"
+            role="img"
+          ></canvas>
+          <figcaption>
+            <span class="dot"></span>Simulated layers to scale · Present-day surface texture
+          </figcaption>
+        </figure>
+        <div class="plot">
+          <div class="row">
+            <div>
+              <div class="mono">Time since assembly</div>
+              <div class="age"><span id="age">4.500</span> <small>Gyr</small></div>
+            </div>
+            <button class="play" aria-label="Play history">
+              <svg><use href="#go" /></svg><span>Play</span>
+            </button>
+          </div>
+          <div class="scrub">
+            <input
+              type="range"
+              class="time"
+              min="0"
+              max="4500"
+              value="4500"
+              aria-label="Time since assembly in millions of years"
+            />
+            <div class="ends"><button id="start">Assembly</button><button id="end">Today</button></div>
+          </div>
+          <div class="group" id="graphs" role="group" aria-label="Graph variable">
+            <button data-graph="water">Water</button><button data-graph="temp">Temp.</button
+            ><button data-graph="core">Core</button><button data-graph="power">Power</button>
+          </div>
+          <div id="legend"></div>
+          <canvas
+            id="history"
+            height="172"
+            width="500"
+            role="img"
+            aria-label="Time series. Select a time by clicking the plot or using the slider above."
+          ></canvas>
+          <div id="onsets">
+            <span class="mono">First crossings</span>
+            <div id="events"></div>
+          </div>
+        </div>
+      </section>
+      <dl class="physics">
+        <div>
+          <dt>Rock temperature</dt>
+          <dd id="rock"></dd>
+          <small id="melt"></small>
+        </div>
+        <div>
+          <dt>Rock convection</dt>
+          <dd id="convection"></dd>
+          <small id="rayleigh"></small>
+        </div>
+        <div>
+          <dt>Porous circulation</dt>
+          <dd id="flow"></dd>
+          <small id="darcy"></small>
+        </div>
+        <div>
+          <dt>Heat through rock</dt>
+          <dd id="flux"></dd>
+          <small id="surface"></small>
+        </div>
+      </dl>
+      <div class="compare">
+        <div>
+          <h3>Does this run resemble Europa today?</h3>
+          <p id="comparison"></p>
+        </div>
+        <a href="#methods">Check the assumptions ↓</a>
+      </div>
+      <section class="terrain" id="geography">
+        <div class="row">
+          <div>
+            <div class="mono">Procedural geography</div>
+            <h2>Two sides of an ocean</h2>
+          </div>
+          <div class="tools">
+            <button class="action" id="reroll">
+              <svg viewBox="0 0 24 24"><path d="M20 8A9 9 0 1 0 21 14M20 3v6h-6" /></svg
+              ><span id="seed"></span></button
+            ><button class="action" id="grid">
+              <svg><use href="#download" /></svg>Grid CSV
+            </button>
+          </div>
+        </div>
+        <p>
+          Explore invented relief at the same instant. Select a point to cut through the ice, ocean and rock
+          along its latitude. <a id="toOcean" href="/ocean/">Simulate currents and erosion in this basin →</a>
+        </p>
+        <div class="pair">
+          <div>
+            <div class="row mapbar">
+              <div class="group" id="layers" role="group" aria-label="Map layer">
+                <button data-layer="floor">Seafloor</button><button data-layer="roof">Ice underside</button>
+              </div>
+              <span class="mono">Synthetic</span>
+            </div>
+            <div class="map" id="map" role="group" aria-label="Relief map">
+              <canvas
+                id="field"
+                width="540"
+                height="270"
+                tabindex="0"
+                aria-label="Generated topography. Use arrow keys to move the probe."
+              ></canvas
+              ><i id="cross"></i>
+              <div id="empty" hidden>No liquid water at this time</div>
+            </div>
+            <div class="scale">
+              <span id="min"></span>
+              <div id="ramp"></div>
+              <span id="max"></span>
+            </div>
+            <p>
+              Height relative to the layer mean, positive outward. Colors rescale with time. North is up, 0°
+              east is at center.
+            </p>
+          </div>
+          <div class="section">
+            <div class="row mapbar">
+              <h3>East–west section</h3>
+              <span id="location"></span>
+            </div>
+            <canvas
+              id="section"
+              width="500"
+              height="218"
+              aria-label="Depth section along selected latitude, with exaggerated vertical scale"
+              role="img"
+            ></canvas>
+            <dl class="profile">
+              <div>
+                <dt>Ice</dt>
+                <dd id="thickness"></dd>
+              </div>
+              <div>
+                <dt>Water</dt>
+                <dd id="gap"></dd>
+              </div>
+              <div>
+                <dt>Rock depth</dt>
+                <dd id="depth"></dd>
+              </div>
+            </dl>
+            <div class="row local">
+              <button class="play" aria-label="Play history">
+                <svg><use href="#go" /></svg>
+              </button>
+              <input
+                type="range"
+                class="time"
+                min="0"
+                max="4500"
+                value="4500"
+                aria-label="Section time in millions of years"
+              /><span id="stamp"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="methods">
+        <h2>Methods &amp; sources</h2>
+        <p>
+          <a href="/paper/">Read the working paper</a> for the equations, numerical checks and a comparison of
+          36 pairs of thermal histories.
+        </p>
+        <p>
+          These experiments start with an assembled moon. The presets change several assumptions together. Try
+          changing just the tidal onset under Parameters to see how two similar oceans can have very different
+          ages.
+        </p>
+        <details open>
+          <summary>What can we check against observations?</summary>
+          <p>
+            Mass and radius come from <a href="https://ssd.jpl.nasa.gov/sats/phys_par/">JPL JUP365</a>.
+            <a href="https://doi.org/10.1007/s11214-023-00990-y">Magnetic induction</a> supports a salty
+            ocean. Galileo tracking suggests
+            <a href="https://doi.org/10.1016/j.icarus.2020.114187">C/MR² of 0.3547 ± 0.0024</a> under
+            hydrostatic equilibrium. Lower values indicate more mass near the center.
+            <a href="https://doi.org/10.1038/s41550-025-02718-0">Juno microwave data</a> suggest 29 ± 10 km of
+            conducting ice in a pure-ice model. Here thickness is water equivalent. A convecting ice layer,
+            salt and porosity complicate the comparison. The end-state checks are approximate and always refer
+            to 4.5 Gyr.
+          </p>
+          <p>
+            Try a controlled comparison. In these
+            <a href="?water=8.1&amp;bound=20&amp;onset=0.5">early tide</a> and
+            <a href="?water=8.1&amp;bound=20&amp;onset=3.5">late tide</a> runs only the onset changes. Both
+            end up near 25 km of ice and within the hydrostatic inertia range. Yet their oceans reach 1 km
+            more than a billion years apart.
+          </p>
+        </details>
+        <details>
+          <summary>Where do the water and metal go?</summary>
+          <p>
+            We begin after
+            <a href="https://doi.org/10.1007/s11214-026-01295-6">accretion around Jupiter</a> with some water
+            in ice and some locked in minerals. Stored heat drives irreversible water release from 620 to 900
+            K, then metal segregation from 1,400 to 1,700 K. The reversible melting proxy rises from 1,650 to
+            2,150 K. Those windows are modeling choices inspired by work on
+            <a href="https://doi.org/10.1029/2021GL094143">metamorphic water</a>,
+            <a href="https://doi.org/10.1126/sciadv.adf3955">delayed core formation</a> and
+            <a href="https://doi.org/10.1038/s41550-024-02469-4">partial differentiation</a>. We use 1,000
+            kg/m³ for ice and water and 7,000 for metal. Rock density follows from mass balance. The
+            <a href="/interior/">static profile</a> uses separate densities and a pressure-dependent freezing
+            point.
+          </p>
+        </details>
+        <details>
+          <summary>How is energy conserved?</summary>
+          <p>
+            Each million years, the model advances two heat reservoirs.
+            <a href="https://doi.org/10.1029/2019GC008865">Four radioactive isotopes</a> supply heat to the
+            deep interior. The assumed inventory at 1× supplies 3.5 pW/kg of dry mass today. Eccentricity
+            rises over 200 Myr and stays fixed.
+            <a href="https://doi.org/10.1007/s11214-026-01293-8">Tidal power</a> varies with eccentricity
+            squared. We assume k₂/Q of 0.00135, 8% dissipated in rock and 92% deposited under the ice. We
+            subtract heat transferred to water from rock and solve for conductive loss through ice to a 100 K
+            surface. Basal melting costs 334 kJ/kg at 268 K.
+            <a href="https://doi.org/10.1029/2003JE002099">Ice convection</a> and orbital feedback are
+            omitted.
+          </p>
+          <p id="balance"></p>
+        </details>
+        <details>
+          <summary>Can solid rock move? Could water circulate?</summary>
+          <p>
+            Hot rock can creep. We enhance heat transfer above a rock Rayleigh number of 10⁸ using
+            temperature-dependent viscosity. Deep convection can coexist with a
+            <a href="https://doi.org/10.1038/s41467-025-67151-3">strong, quiet seafloor</a>. Even if
+            <a href="https://doi.org/10.1029/2020GL090077">melting occurs</a>,
+            <a href="https://doi.org/10.1038/s41550-025-02508-8">magma may stall</a>. The porous flow test
+            asks whether a connected, saturated 500 m bed would cross the
+            <a href="https://doi.org/10.1017/S030500410002452X">ideal instability threshold</a> of 4π². It
+            requires liquid water.
+            <a href="https://doi.org/10.1029/2023JE008202">Hydrothermal circulation</a> also depends on real
+            pathways. We cannot identify active faults, eruptions or vents.
+          </p>
+        </details>
+        <details>
+          <summary>How are the two maps invented?</summary>
+          <p>
+            A seed fixes smooth noise and ridges on a sphere. The accumulated enhancement of heat transport
+            and melt proxy amplify rocky relief. Integrated tidal energy and current rock heat flux change the
+            underside of the ice. Each field has zero area-weighted mean and the two surfaces cannot cross.
+            The maps have no feedback on the heat calculation. Their geography is entirely synthetic. The
+            cutaway uses a present-day
+            <a href="https://images.nasa.gov/details/PIA00502">Galileo texture, NASA/JPL/DLR</a> at every age.
+          </p>
+          <p>
+            Download the <a href="history.mjs" download>thermal model</a> or
+            <a href="terrain.mjs" download>terrain generator</a>. Share links preserve settings, time, view,
+            seed and probe location.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer><a href="/">← Europa Atlas</a><a href="/interior/">Inside Europa →</a></footer>
+    <script type="module" src="main.mjs"></script>
+  </body>
+</html>

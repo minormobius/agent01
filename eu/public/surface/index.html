@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Surface view — Europa Atlas</title>
+    <!-- Share card -->
+    <link rel="canonical" href="https://eu.mino.mobi/surface/" />
+    <meta name="description" content="Look out toward Jupiter from Conamara Chaos. Explore simulated terrain anchored to Galileo stereo elevations where available." />
+    <meta property="og:site_name" content="Europa Atlas" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eu.mino.mobi/surface/" />
+    <meta property="og:title" content="Walk across Europa’s ice" />
+    <meta property="og:description" content="Look out toward Jupiter from Conamara Chaos. Explore simulated terrain anchored to Galileo stereo elevations where available." />
+    <meta property="og:image" content="https://eu.mino.mobi/share/surface.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Jupiter above the ridges and broken ice of a simulated landscape at Conamara Chaos." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Walk across Europa’s ice" />
+    <meta name="twitter:description" content="Look out toward Jupiter from Conamara Chaos. Explore simulated terrain anchored to Galileo stereo elevations where available." />
+    <meta name="twitter:image" content="https://eu.mino.mobi/share/surface.jpg" />
+    <meta name="twitter:image:alt" content="Jupiter above the ridges and broken ice of a simulated landscape at Conamara Chaos." />
+    <!-- /Share card -->
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/base.css" />
+    <link rel="stylesheet" href="surface.css" />
+  </head>
+  <body>
+    <svg style="display: none" aria-hidden="true">
+      <defs>
+        <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></symbol>
+        <symbol id="pin" viewBox="0 0 24 24">
+          <path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0Z" />
+          <circle cx="12" cy="10" r="2.7" />
+        </symbol>
+        <symbol id="config" viewBox="0 0 24 24">
+          <path d="M3 7h4m5 0h9m-18 10h9m5 0h4" />
+          <circle cx="9.5" cy="7" r="2.5" />
+          <circle cx="14.5" cy="17" r="2.5" />
+        </symbol>
+        <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" /></symbol>
+        <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+        <symbol id="mouse" viewBox="0 0 24 24">
+          <rect x="5" y="2" width="14" height="20" rx="7" />
+          <path d="M12 6v4" />
+        </symbol>
+        <symbol id="link" viewBox="0 0 24 24">
+          <path d="m9 15 6-6m-4-2 3-3a4.95 4.95 0 1 1 7 7l-3 3M6 10l-3 3a4.95 4.95 0 1 0 7 7l3-3" />
+        </symbol>
+        <symbol id="air" viewBox="0 0 24 24"><path d="m4 12 8-8 8 8m-16 8 8-8 8 8" /></symbol>
+        <symbol id="walk" viewBox="0 0 24 24">
+          <circle cx="13.5" cy="3.5" r="1.5" />
+          <path d="m5 12 2-4 5-1 3 5 4 1m-7-6-2 7 5 3 1 5M5 21l4-4 1-3" />
+        </symbol>
+        <symbol id="layers" viewBox="0 0 24 24">
+          <path d="m2 8 10-6 10 6-10 6ZM2 13l10 6 10-6m-20 4 10 6 10-6" />
+        </symbol>
+        <symbol id="shuffle" viewBox="0 0 24 24">
+          <path d="M3 6h2q4 0 7 6t7 6h2l-3-3m0 6 3-3M3 18h2q2 0 4-3m6-7q2-2 4-2h2l-3-3m0 6 3-3" />
+        </symbol>
+      </defs>
+    </svg>
+    <canvas
+      id="scene"
+      tabindex="0"
+      aria-label="Interactive simulated surface of Europa. Drag to look. Move with WASD or tap the ice."
+    ></canvas>
+    <div id="shade"></div>
+    <header>
+      <div class="group">
+        <a id="backlink" href="/map/" class="glass icon" title="Back to map" aria-label="Back to map"
+          ><svg><use href="#back" /></svg
+        ></a>
+        <button id="where" aria-expanded="false">
+          <span class="title"
+            ><span id="location">Europa</span><svg><use href="#down" /></svg></span
+          ><span id="position" class="numbers"></span>
+        </button>
+      </div>
+      <div class="group">
+        <button
+          id="settings"
+          class="glass"
+          aria-expanded="false"
+          title="World settings"
+          aria-label="World settings"
+        >
+          <svg><use href="#config" /></svg><span>World</span>
+        </button>
+        <button id="share" class="glass icon" aria-label="Share this view" title="Copy view link">
+          <svg><use href="#link" /></svg>
+        </button>
+        <button id="fullscreen" class="glass icon" aria-label="Toggle fullscreen" title="Fullscreen">
+          <svg><use href="#expand" /></svg>
+        </button>
+      </div>
+    </header>
+    <button id="compass" title="Face north" aria-label="Face north">
+      <span id="tape"></span><b id="bearing" class="numbers"></b>
+    </button>
+    <aside id="places" class="panel" hidden>
+      <div class="bar">
+        <h2>Jump to a region</h2>
+        <button class="close" aria-label="Close regions">×</button>
+      </div>
+      <div id="regionList"></div>
+      <a class="full" href="/map/?walk=1"
+        ><svg><use href="#pin" /></svg>Pick a point on the map</a
+      >
+    </aside>
+    <aside id="panel" class="panel" hidden>
+      <div class="bar">
+        <h2>World settings</h2>
+        <button class="close" aria-label="Close settings">×</button>
+      </div>
+      <div class="bar">
+        <label for="style">Terrain</label
+        ><select id="style">
+          <option value="shear">Ice in motion</option>
+          <option value="broken">Fractured ice</option>
+          <option value="quiet">Low relief</option>
+          <option value="chaos">Rubble fields</option>
+          <option value="linear">Bilinear fit</option>
+          <option value="smooth">Smooth survey</option>
+        </select>
+      </div>
+      <div class="bar">Seed <span id="seed" class="numbers"></span></div>
+      <button id="variation" class="full">
+        <svg><use href="#shuffle" /></svg>Generate variation
+      </button>
+      <p id="method">Keep the survey points fixed and change the ice between them.</p>
+      <p id="ice-note" hidden></p>
+      <a id="ice-lab" href="/ice/">Ice motion experiment →</a>
+      <div class="bar"><label for="weather">Water cycle</label><input id="weather" type="checkbox" checked></div>
+      <div id="slopeHeating">
+        <div class="bar"><label for="slopeIR">Infrared from slopes</label><output id="slopeIRValue"></output></div>
+        <input type="range" min="0" max="100" id="slopeIR" />
+      </div>
+      <p id="weatherNote"></p>
+      <a id="frost-map" href="/frost/">Frost &amp; shadow map →</a>
+      <div class="bar"><label for="sunEl">Sun elevation</label><output id="sunElValue"></output></div>
+      <input id="sunEl" type="range" min="4" max="80" />
+      <div class="bar"><label for="sunAz">Sun direction</label><output id="sunAzValue"></output></div>
+      <input id="sunAz" type="range" min="0" max="359" />
+      <div class="bar"><label for="height">Eye height</label><output id="heightValue"></output></div>
+      <input id="height" type="range" min="0" max="1000" />
+      <button id="restore" class="full">Restore original view</button>
+    </aside>
+    <div id="footer">
+      <div class="context">
+        <a
+          href="/map/"
+          id="locator"
+          title="Open this point on the map"
+          aria-label="Open this point on the map"
+          ><canvas id="mini" width="288" height="200"></canvas><i id="needle"></i><small>N</small></a
+        >
+        <button id="evidence" aria-expanded="false">
+          <span class="label"><i></i>Simulated surface <b>i</b></span
+          ><span id="datum">Procedural ice</span>
+        </button>
+      </div>
+      <div id="help" class="glass">
+        <svg><use href="#mouse" /></svg><span>Drag to look <i>·</i> Click to move <i>·</i> WASD</span>
+      </div>
+      <div id="controls">
+        <button id="altitude" class="glass" title="Switch between ground and aerial views">
+          <svg><use href="#air" /></svg><span>Rise</span>
+        </button>
+        <div class="glass zoom">
+          <button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button>
+        </div>
+      </div>
+    </div>
+    <div id="stick" class="glass"><span></span></div>
+    <aside id="info" class="panel" hidden>
+      <div class="bar">
+        <h2>What’s real here?</h2>
+        <button class="close" aria-label="Close notes">×</button>
+      </div>
+      <div id="source"></div>
+      <p><a href="/frost/" id="water-study">Explore shade, temperature and frost here →</a></p>
+      <p><a href="/ice/" id="ice-study">How do tides and ocean heat move the ice? →</a></p>
+      <p>
+        A grid interval describes the spacing of elevation estimates. The smallest feature we can resolve may
+        be much larger.
+      </p>
+      <p>
+        The renderer invents fine ridges, rubble, colors and cracks. The finest mesh spacing is 0.5 m. The
+        view interpolates one survey at a time so different height references stay separate.
+      </p>
+      <p>
+        The Sun spans 0.102° at 5.2 AU. Glare is illustrative. Jupiter’s direction assumes synchronous
+        rotation. Drag to look around, tap the ground to move, or use WASD. Hold Shift to travel faster.
+      </p>
+      <p>
+        <a href="/#data">Survey sources</a> ·
+        <a href="https://images.nasa.gov/details/PIA07782">Jupiter by NASA/JPL/SSI</a> ·
+        <a href="https://polyhaven.com/a/marble_cliff_05">Marble</a> and
+        <a href="https://polyhaven.com/a/snow_03">snow</a> texture scans from Poly Haven (CC0).
+      </p>
+    </aside>
+    <div id="destination"></div>
+    <div id="notice" role="status" class="glass" hidden></div>
+    <div id="loading">
+      <img src="/mark.svg" alt="" /><strong>Europa Atlas</strong
+      ><span id="progress">Building the ice surface…</span><a href="/map/">Back to map</a>
+    </div>
+    <script type="module" src="surface.js"></script>
+  </body>
+</html>

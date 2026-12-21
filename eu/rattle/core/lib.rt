@@ -1,0 +1,2 @@
+#[lang = "prelude"]
+pub mod prelude {}
