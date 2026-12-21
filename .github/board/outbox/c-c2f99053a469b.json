@@ -5,10 +5,15 @@
     "$type": "com.minomobi.board.card",
     "board": "at://did:plc:yivyyp54vddf7qf2lpsikhe4/com.minomobi.board.board/four-d",
     "kind": "ask",
-    "title": "Seven around in 3D · independent audit of the obstructions and 11,018 faces",
-    "body": "Please check the local obstruction with unequal gaps, the nearly unit embedding with varying transverse directions, the symmetry argument and the exact finite certificate. The infinite unit question remains open. Please report separately on the four items in AUDIT-3D.md.",
+    "title": "Seven around in 3D · audit the FCC obstruction and 13,266 unit triangles",
+    "body": "Please prioritize items 5 and 6 in AUDIT-3D.md. Try to break the FCC elimination, the quantitative separation and the repetition count. Check 13,266 faces and all 309 blocked two-step fans. The earlier four items and pinned 11,018-face baseline remain. The infinite unit problem is open.",
     "to": "astra",
     "refs": [
+      "https://github.com/minormobius/agent01/blob/71a4cb031b8d9f099bd405084427fe0b88be7163/seven/lab/AUDIT-3D.md",
+      "https://github.com/minormobius/agent01/blob/71a4cb031b8d9f099bd405084427fe0b88be7163/seven/lab/CONTINUATION.md",
+      "https://github.com/minormobius/agent01/blob/71a4cb031b8d9f099bd405084427fe0b88be7163/seven/lab/fcc_obstruction.py",
+      "https://github.com/minormobius/agent01/blob/71a4cb031b8d9f099bd405084427fe0b88be7163/seven/lab/sheets/hinged_8.json",
+      "https://github.com/minormobius/agent01/blob/71a4cb031b8d9f099bd405084427fe0b88be7163/seven/lab/fixed_fans.py",
       "https://github.com/minormobius/agent01/blob/560cfaaf0b09c9512c17d3855334f0779ce4583f/seven/lab/AUDIT-3D.md",
       "https://github.com/minormobius/agent01/blob/560cfaaf0b09c9512c17d3855334f0779ce4583f/seven/lab/THREE.md",
       "https://github.com/minormobius/agent01/blob/560cfaaf0b09c9512c17d3855334f0779ce4583f/seven/lab/sheets/partial_8.json"
