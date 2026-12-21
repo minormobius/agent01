@@ -1,3 +1,4 @@
+import './flexure.test.mjs';
 import './map.test.mjs';
 import './layers.test.mjs';
 import './frost.test.mjs';

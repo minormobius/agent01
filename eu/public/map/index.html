@@ -100,6 +100,22 @@
         <div class="row"><strong id="fieldName"></strong><output id="reading"></output></div>
         <div id="scaleBar"></div>
         <div class="row ticks"><span></span><span></span><span></span></div>
+        <div id="plate" hidden>
+          <div class="row">
+            <label for="elastic">Elastic thickness</label>
+            <select id="elastic"></select>
+          </div>
+          <div id="plateFields" role="group" aria-label="Flexural isostasy layers">
+            <button data-layer="flex">Surface</button>
+            <button data-layer="change">Change</button>
+            <button data-layer="flexBase">Base</button>
+            <button data-layer="flexOcean">Ocean</button>
+          </div>
+          <div class="row">
+            <span id="wavelength"></span>
+            <button id="openPlate" aria-haspopup="dialog">How it bends ↗</button>
+          </div>
+        </div>
         <div class="row" id="modelTools">
           <button id="explain" aria-expanded="false" aria-controls="facts">
             Layer details <span>⌄</span>
@@ -118,6 +134,7 @@
               Of 158,760 Conamara trials, 71 matched the travel and rotation summaries. Removing slope-driven
               spreading or cyclic contact slip left zero matches. This tests our assumptions about motion.
             </p>
+            <button data-layer="flex" id="tryPlate">Explore flexural isostasy →</button>
             <a href="flotation.zip" download>Download this follow-up test ↓</a>
           </details>
           <div id="worldChoice">
@@ -150,6 +167,58 @@
         </button>
         <div id="favorites"></div>
       </nav>
+      <dialog id="plateGuide" class="panel" aria-labelledby="guideTitle">
+        <div class="row">
+          <span class="mono">Europa · Flexural isostasy</span>
+          <button id="closePlate" aria-label="Close flexure guide" autofocus>×</button>
+        </div>
+        <h2 id="guideTitle">How much does the ice rise?</h2>
+        <p>Imagine a wave in the thickness of the shell. At its thickest point there’s an extra kilometer of ice. A stiff lid can bridge narrow bumps, while broad ones lift it almost freely.</p>
+        <div class="diagram">
+          <div class="row">
+            <span>Surface rise <b id="rise"></b></span>
+            <span>Base shift <b id="sink"></b></span>
+          </div>
+          <svg viewBox="0 0 480 192" role="img" aria-label="A cross section through one wavelength. The dashed line is the freely floating surface.">
+            <defs>
+              <linearGradient id="profileIce" x2="0" y2="1"><stop stop-color="#c9f3ff"/><stop offset="1" stop-color="#549dba"/></linearGradient>
+              <linearGradient id="profileWater" x2="0" y2="1"><stop stop-color="#115171"/><stop offset="1" stop-color="#102338"/></linearGradient>
+            </defs>
+            <path id="waterBody" fill="url(#profileWater)"/>
+            <path id="iceBody" fill="url(#profileIce)"/>
+            <path d="M240 4V188" stroke="#264861" stroke-dasharray="2 5"/>
+            <path id="iceLine" stroke="#ecfcff" stroke-width="2"/>
+            <path id="baseLine" stroke="#6be4f4" stroke-width="2"/>
+            <path id="freeLine" stroke="#ff844f" stroke-dasharray="5 5" stroke-width="2"/>
+            <text x="17" y="103" fill="#0b3850">ICE</text>
+            <text x="17" y="165" fill="#9fddfb">OCEAN</text>
+          </svg>
+          <div class="caption"><i></i> Free flotation · vertical scales exaggerated separately</div>
+        </div>
+        <div id="waveInputs">
+          <label for="guideTe">Elastic thickness<select id="guideTe"></select></label>
+          <div>
+            <label for="waveKm">Wavelength <output id="waveLabel"></output></label>
+            <input type="range" id="waveKm" min="25" max="300" value="50" step="5"/>
+          </div>
+        </div>
+        <p id="waveText"></p>
+        <p class="caption">Elastic thickness describes bending strength. The whole ice shell can be much thicker. The slider shows an ideal wave. The map uses many waves on a grid about 18 km apart at the equator. Very short waves are poorly resolved.</p>
+        <h3>Why two ridges along a crack?</h3>
+        <p>Compression can buckle the margins or squeeze up debris. A paired ridge with a long central trough needs a way to raise both sides. One possibility comes from a double ridge in Greenland.</p>
+        <svg viewBox="0 0 480 88" role="img" aria-label="A sheet of shallow water freezes around a central fracture, then pressure lifts the two flanks. Schematic.">
+          <defs><linearGradient id="coldIce" x2="0" y2="1"><stop stop-color="#c6eff8"/><stop offset="1" stop-color="#648bac"/></linearGradient></defs>
+          <path fill="url(#coldIce)" d="M0 24H150V85H0Z M165 24H315V85H165Z M330 24H351C371 24 374 1 388 8Q398 11 405 23Q414 10 422 8C438 1 440 24 460 24H480V85H330Z"/>
+          <path fill="#155178" d="M16 61Q74 38 134 61Q74 79 16 61Z M181 61Q236 39 299 61Q239 78 181 61Z M347 61Q374 35 402 56V63Q376 73 347 61Z M408 56Q437 35 463 61Q436 73 408 63Z"/>
+          <path d="M240 67V45L235 38L241 24 M405 66V47L401 39L405 23" stroke="#e9fdff" stroke-width="6"/>
+          <path d="M370 49L386 26M377 29L386 26L387 36 M440 49L424 26M433 29L424 26L423 36" stroke="#123e5c" stroke-width="3"/>
+        </svg>
+        <div class="steps"><span>Shallow water</span><span>Frozen plug</span><span>Flanks lift</span></div>
+        <p>Water expands as it freezes. In the <a href="https://doi.org/10.1038/s41467-022-29458-3" target="_blank" rel="noopener">Greenland interpretation</a>, a plug splits a shallow sheet of water. Further freezing drives pressurized water up the weaker sides, lifting two crests. On Europa, <a href="https://doi.org/10.1029/2000JE001476" target="_blank" rel="noopener">frictional heating during sideways slip</a> could also raise the margins and allow the middle to collapse. The origin remains open. This diagram illustrates a hypothesis at scales below the map grid.</p>
+        <h3>What the stereo data say</h3>
+        <p>Across 92 cells in five surveys, a 2 km elastic lid reduces the error relative to free flotation for 769 of 1,080 simulated endpoints. The median reduction is only 0.10 m. Simply scaling the floating relief to the same amplitude does about as well. These data cannot pick an elastic thickness.</p>
+        <p class="resources"><a href="isostasy.pdf" target="_blank" rel="noopener">Read the model note ↗</a><a href="isostasy.zip" download>Code &amp; results ↓</a></p>
+      </dialog>
       <dialog id="library" class="panel" aria-labelledby="catalogTitle">
         <div class="row">
           <h2 id="catalogTitle">Map layers</h2>

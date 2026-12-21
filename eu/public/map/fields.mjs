@@ -3,6 +3,7 @@
 import { evolve } from '../evolution/history.mjs';
 import { relief, templates, column, width, height } from '../evolution/terrain.mjs';
 import { basin, flow, integrate, lat, lon, W, H, N } from '../ocean/model.mjs';
+import { rhoIce as rho, rhoWater as water, gravity } from './flexure.mjs';
 import { stress } from '../ice/mechanics.mjs';
 
 const rad = Math.PI / 180;
@@ -41,10 +42,7 @@ export function peakShear(phi, lambda, ecc = 0.0094) {
   return Math.sqrt((u + v + Math.hypot(u - v, 2 * d)) / 2);
 }
 
-const rho = 917,
-  gravity = 1.315,
-  water = 1000,
-  free = 1 - rho / water;
+const free = 1 - rho / water;
 export function geometry(frame, seed) {
   const out = {};
   const grid = relief(templates(seed), frame);

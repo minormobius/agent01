@@ -1,4 +1,6 @@
 import { groups, layers, shortcuts, layerTitle, format } from './catalog.mjs';
+import { defaultElastic, elasticOptions, halfWave } from './flexure.mjs';
+import { plateGuide } from './guide.mjs';
 import { regional, skyGrid, regionBounds, createRaster, overlay } from './raster.mjs';
 import { jupiter, location } from './fields.mjs';
 import { globe } from '../frost/globe.mjs';
@@ -52,6 +54,8 @@ export function atlas({
     spot;
   let draw = +params.get('draw') || 110,
     onset = params.get('onset') === '3.5' ? 3.5 : 0.5;
+  const initialTe = params.get('te');
+  let te = initialTe && elasticOptions.includes(+initialTe) ? +initialTe : defaultElastic;
   const fixed = (k) => layers[k]?.climate || layers[k]?.sky;
   const source = (k) => (fixed(k) ? fields : models);
   function options() {
@@ -63,6 +67,7 @@ export function atlas({
       lat = +p.lat.toFixed(6),
       lon = +(((p.lng % 360) + 360) % 360).toFixed(6);
     const q = new URLSearchParams({ lat, lon });
+    if (info.plate) return ['isostasy.pdf', 'Model & stereo test'];
     if (info.sky) return ['/map/?layer=jupiter&view=0,0,1&pin=0,0', 'Sub-Jovian point'];
     if (info.climate) {
       q.set('scope', 'world');
@@ -125,6 +130,12 @@ export function atlas({
     const info = layers[key];
     $('fieldName').textContent = info.name;
     $('worldChoice').hidden = fixed(key);
+    $('plate').hidden = !info.plate;
+    $('elastic').value = te;
+    $('wavelength').textContent = te
+      ? 'Half response · ' + Math.round(halfWave(te)) + ' km'
+      : 'Local flotation';
+    $('tryPlate').hidden = info.plate;
     $('definition').textContent =
       info.description + (info.regional ? ' Load 6%, log viscosity 14.5. Dots are synthetic centers.' : '');
     $('scenario').textContent = info.sky
@@ -143,7 +154,12 @@ export function atlas({
         : 'Thermal model'
       : 'Synthetic interior';
     $('credit').href = 'methods.md';
-    $('buoyancy').hidden = !(info.group === 'Flotation & tides' || info.regional || key === 'ice');
+    $('buoyancy').hidden = !(
+      info.plate ||
+      info.group === 'Flotation & tides' ||
+      info.regional ||
+      key === 'ice'
+    );
     const ready = available(key);
     $('loadingLayer').hidden = ready;
     $('reading').hidden = $('scaleBar').hidden = $('key').querySelector('.ticks').hidden = !ready;
@@ -204,13 +220,13 @@ export function atlas({
       if (key !== 'surface' && !fixed(key)) failed('Calculation failed. Reload to retry.');
     };
     worker.onmessage = ({ target, data }) => {
-      if (target !== worker) return;
+      if (target !== worker || (data.flex && data.te !== te)) return;
       Object.assign(models, data);
       previews();
       if (Object.hasOwn(data, key === 'bottom' ? 'current' : key) || (layers[key]?.regional && data.ice))
         update();
     };
-    worker.postMessage({ world });
+    worker.postMessage({ world, te });
     if (key !== 'surface' && !fixed(key)) {
       prepare();
       update();
@@ -236,8 +252,10 @@ export function atlas({
     if (key !== 'surface') leaveSite();
     document.querySelector('main').classList.toggle('modeled', key !== 'surface');
     $('key').hidden = key === 'surface';
-    for (const b of buttons) b.setAttribute('aria-pressed', b.dataset.layer === key);
-    const fav = $('favorites').querySelector('[data-layer="' + key + '"]');
+    const shortcut = layers[key]?.plate ? 'flex' : key;
+    for (const b of buttons)
+      b.setAttribute('aria-pressed', b.dataset.layer === (b.closest('#favorites') ? shortcut : key));
+    const fav = $('favorites').querySelector('[data-layer="' + shortcut + '"]');
     $('browse').classList.toggle('selected', !fav);
     if (fav) $('favorites').scrollLeft = fav.offsetLeft - ($('favorites').clientWidth - fav.offsetWidth) / 2;
     if (key === 'surface') {
@@ -304,6 +322,22 @@ export function atlas({
     onset = +$('onset').value;
     chooseWorld();
   };
+  for (const value of elasticOptions)
+    $('elastic').append(new Option(value ? value + ' km' : '0 · Free', value));
+  function setElastic(value) {
+    te = value;
+    for (const k in layers)
+      if (layers[k].plate) {
+        delete models[k];
+        rasters.delete(k);
+      }
+    $('favorites').querySelector('[data-layer="flex"] i').replaceChildren();
+    worker?.postMessage({ te });
+    update();
+  }
+  $('elastic').onchange = () => setElastic(+$('elastic').value);
+  const guide = plateGuide(() => te, setElastic);
+  $('openPlate').onclick = guide;
   $('blend').oninput = () => drawing.opacity(+$('blend').value / 100);
   if (params.has('opacity')) $('blend').value = Math.min(100, Math.max(0, +params.get('opacity')));
   $('blend').oninput();
@@ -313,6 +347,7 @@ export function atlas({
   function startup() {
     const initial = params.get('layer') || 'surface';
     activate(initial, !params.has('view'));
+    if (layers[key]?.plate && params.get('guide') === '1') guide();
     fetch('/ice/forcing.json')
       .then((r) => {
         if (!r.ok) throw Error('No ice inputs');
@@ -359,14 +394,25 @@ export function atlas({
       else if (info.regional && value == null) html += '<small>Outside the 100 km Conamara patch</small>';
       else if (!fixed(key) && models.ice) {
         const j = location(lat, lng, 540);
-        for (const [k, label] of [
-          ['ice', 'Ice shell'],
-          ['ocean', 'Liquid'],
-          ['rock', 'Depth to rock'],
-          ['freeboard', 'Freeboard Δ'],
-        ]) {
+        const readings = info.plate
+          ? [
+              ['ice', 'Ice shell'],
+              ['freeboard', 'Free flotation'],
+              ['flex', 'Flexural relief'],
+              ['change', 'Bending effect'],
+              ['flexBase', 'Ice base Δ'],
+              ['flexOcean', 'Liquid'],
+            ]
+          : [
+              ['ice', 'Ice shell'],
+              ['ocean', 'Liquid'],
+              ['rock', 'Depth to rock'],
+              ['freeboard', 'Freeboard Δ'],
+            ];
+        for (const [k, label] of readings) {
           if (k !== key) html += '<div>' + label + '<b>' + format(k, models[k][j]) + '</b></div>';
         }
+        if (info.plate) html += '<div>Elastic thickness<b>' + te + ' km</b></div>';
         html += '<small>Simulated · Draw ' + draw + (onset === 0.5 ? ' early' : ' late') + '</small>';
       }
       html += '</div>';
@@ -399,6 +445,7 @@ export function atlas({
     write: (q) => {
       if (key === 'surface') return;
       q.set('layer', key);
+      if (layers[key].plate || te !== defaultElastic) q.set('te', te);
       if (!fixed(key) || draw !== 110 || onset !== 0.5) {
         q.set('draw', draw);
         q.set('onset', onset);

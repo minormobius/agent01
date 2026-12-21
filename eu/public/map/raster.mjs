@@ -58,7 +58,8 @@ export function createRaster(key, data) {
     north = layer.regional ? ne[0] : 90;
   const extent = layer.regional ? ne[1] - west : 360,
     height = layer.regional ? north - sw[0] : 180;
-  const limits = scale(key, values),
+  // A common range keeps changing plate strength from recoloring the reference.
+  const limits = scale(key, key === 'flex' ? data.freeboard : values),
     colors = palette(layer.colors);
   const canvas = document.createElement('canvas');
   canvas.width = w;

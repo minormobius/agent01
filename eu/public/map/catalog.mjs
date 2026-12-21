@@ -90,6 +90,39 @@ export const groups = [
     ],
   ],
   [
+    'Flexural isostasy',
+    [
+      [
+        'flex',
+        'Flexural relief',
+        'm',
+        diverge,
+        'Surface height relative to the mean for a uniform elastic plate over water. The ice thickens from below.',
+      ],
+      [
+        'change',
+        'Bending effect',
+        'm',
+        diverge,
+        'Surface height with bending minus local freeboard. Negative values show where support lowers the surface.',
+      ],
+      [
+        'flexBase',
+        'Flexed ice base',
+        'm',
+        diverge,
+        'Ice underside relative to its mean. Both boundaries shift together, preserving the prescribed ice thickness.',
+      ],
+      [
+        'flexOcean',
+        'Flexed ocean depth',
+        km,
+        ocean,
+        'Water column after the ice moves vertically over a fixed seafloor. Currents still use the original basin.',
+      ],
+    ],
+  ],
+  [
     'Ocean & sediment',
     [
       [
@@ -266,7 +299,7 @@ export const groups = [
   ],
 ];
 export const layers = Object.fromEntries(
-  groups.flatMap(([group, items], g) =>
+  groups.flatMap(([group, items]) =>
     items.map(([key, name, unit, colors, description]) => [
       key,
       {
@@ -276,11 +309,12 @@ export const layers = Object.fromEntries(
         colors,
         description,
         group,
-        climate: g === 3 || g === 4,
-        regional: g === 5,
-        sky: g === 6,
+        climate: ['Surface & frost', 'Galileo inputs'].includes(group),
+        regional: group === 'Conamara · 100 km',
+        sky: group === 'Sky',
+        plate: group === 'Flexural isostasy',
         history: ['shift', 'bed', 'gross'].includes(key),
-        structure: g === 0 || ['freeboard', 'draft'].includes(key),
+        structure: ['Structure', 'Flexural isostasy'].includes(group) || ['freeboard', 'draft'].includes(key),
       },
     ]),
   ),
@@ -288,6 +322,7 @@ export const layers = Object.fromEntries(
 export const shortcuts = [
   ['surface', 'Imagery'],
   ['ice', 'Ice thickness'],
+  ['flex', 'Isostasy'],
   ['rock', 'Rock depth'],
   ['current', 'Currents'],
   ['spread', 'Spreading'],
@@ -343,17 +378,19 @@ export function format(key, v, unit = true) {
   const suffix = layers[key].unit;
   const n = Math.abs(v);
   const num =
-    n === 0
-      ? '0'
-      : n < 0.001
-        ? v.toExponential(1)
-        : n < 0.1
-          ? +v.toPrecision(3)
-          : n < 10
-            ? +v.toFixed(2)
-            : n < 200
-              ? +v.toFixed(1)
-              : Math.round(v);
+    key === 'flexOcean'
+      ? v.toFixed(3)
+      : n === 0
+        ? '0'
+        : n < 0.001
+          ? v.toExponential(1)
+          : n < 0.1
+            ? +v.toPrecision(3)
+            : n < 10
+              ? +v.toFixed(2)
+              : n < 200
+                ? +v.toFixed(1)
+                : Math.round(v);
   return (
     String(num).replace(/^-/, '−') +
     (unit && suffix ? (['%', '°', '×'].includes(suffix) ? '' : ' ') + suffix : '')

@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { peakShear, geometry, circulation, location, jupiter } from './public/map/fields.mjs';
+import { plate, columns, elasticOptions } from './public/map/flexure.mjs';
 import { layers, scale, format } from './public/map/catalog.mjs';
 import { regional, skyGrid } from './public/map/raster.mjs';
 import { stress, field } from './public/ice/mechanics.mjs';
@@ -17,6 +18,18 @@ for (let i = 0; i < grid.ice.length; i++) {
   near(grid.ice[i] - grid.draft[i], grid.ice[i] * 0.083);
   near(grid.freeboard[i], 83 * (grid.ice[i] - f.ice), 0.001);
   near(grid.pressure[i], grid.ice[i] * 0.917 * 1.315);
+}
+const profiles = plate()(grid.freeboard, elasticOptions);
+for (const [index, z] of profiles.entries()) {
+  const changed = columns(grid, z);
+  for (const k in changed) assert(layers[k].plate && layers[k].structure);
+  for (let i = 0; i < z.length; i++) {
+    near(changed.flex[i] - changed.change[i], grid.freeboard[i], 5e-5);
+    near(f.ice + (changed.flex[i] - changed.flexBase[i]) / 1000, grid.ice[i], 1e-5);
+    near(changed.flexOcean[i], grid.ocean[i] + z[i] / 1000, 1e-5);
+    assert(changed.flexOcean[i] > 0);
+    if (index === 0) near(changed.flexBase[i], grid.roof[i] * 917, 0.001);
+  }
 }
 const currents = circulation(f, basin(w.input.seed), w.input);
 const cells = field(w, 'noDrag');

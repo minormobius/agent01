@@ -257,7 +257,7 @@ Run `node atlas.selftest.mjs` to check metadata and image sizes before deploying
 ## Map layers and flotation
 
 The atlas at /map/ keeps spacecraft imagery and local stereo distinct from
-the 36 additional fields in public/map/catalog.mjs. Share links use layer,
+the 40 additional fields in public/map/catalog.mjs. Share links use layer,
 draw, onset and opacity alongside view, pin, path and display toggles. The
 default is early draw 110. The 540 paired parent settings come from
 public/ice/forcing.json. A worker evaluates the actual endpoint solvers
@@ -271,3 +271,14 @@ From eu run node papers/flotation/study.mjs --check to test the archived
 result. To prepare a new comparison run without --check and rebuild with
 python3 papers/flotation/package.py. Keep public/map/methods.md, the map
 legend and the tests consistent. The original paper archive is unchanged.
+
+## Flexural isostasy
+
+`/map/?layer=flex&te=2&guide=1` opens the analytic wave example. Use
+`flex`, `change`, `flexBase` or `flexOcean` for the four modeled fields.
+The plate moves both ice boundaries over a fixed bed and preserves the
+specified local thickness. The old fields, survey elevations and audited
+0.4 bundle retain their original conventions. Keep the numerical plate
+in public/map/flexure.mjs common to the worker and study. Run
+`node flexure.test.mjs`, `node map.test.mjs` and `node atlas.selftest.mjs`.
+See papers/isostasy/README.md for the paper replay, rendering and ZIP.

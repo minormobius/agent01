@@ -12,6 +12,33 @@ A thick piece of ice can have a high surface and a deep underside at the same ti
 
 [Peak tidal shear](https://eu.mino.mobi/map/?layer=tide) is the maximum in-plane shear amplitude over an orbit and over possible fault orientations. The two components are half the east–north normal stress difference and the east–north shear stress. The largest singular value of their cosine and sine coefficients gives the peak. It assumes eccentricity 0.0094 and a fixed elastic response. This scalar cannot be added directly to spreading. Actual slip in the model depends on the sign and phase of the resolved stress, whether each contact opens and whether it exceeds friction.
 
+## Flexural isostasy
+
+[Explore the cross-section](https://eu.mino.mobi/map/?layer=flex&te=2&guide=1) · [Read the two-page note](https://eu.mino.mobi/map/isostasy.pdf) · [Download solver, tests and results](https://eu.mino.mobi/map/isostasy.zip)
+
+**What is held fixed?** Assume a thickness difference ΔH created beneath an elastic surface plate, positive for thicker ice. Write z for its upward surface anomaly. The base anomaly relative to the mean is z − ΔH. The upward pressure difference is ρw g (ΔH − z) − ρi g ΔH. With a uniform plate, the equation in SI units is
+
+    D ∇⁴z + ρw g z = (ρw − ρi) g ΔH
+    D = E Te³ / [12 (1 − ν²)]
+
+The elastic thickness Te parametrizes strength and can be much less than total ice thickness. We assume E = 9 GPa, ν = 0.33, g = 1.315 m/s², R = 1,560.8 km, ρi = 917 and ρw = 1,000 kg/m³. Explore Te = 0, 1, 2, 5 or 10 km. The 2 km default is illustrative. At zero rigidity the response is exactly 83 m per additional kilometer of ice. These constants are scenario inputs. A surface load, a density change and an imposed basal displacement would require different forcing.
+
+**Reading the layers.** [Surface](https://eu.mino.mobi/map/?layer=flex&te=2) shows z. [Change](https://eu.mino.mobi/map/?layer=change&te=2) shows z minus free flotation. Both signs occur because neighboring columns exert forces. [Base](https://eu.mino.mobi/map/?layer=flexBase&te=2) shows z − ΔH. [Ocean](https://eu.mino.mobi/map/?layer=flexOcean&te=2) adds z to the original liquid column, holding rock fixed. The new layers preserve local ice thickness. They do not feed back into the archived water-equivalent thermal history, circulation, spreading stress, block motion, frost or terrain fits. The original structure layers remain the fixed-surface reference.
+
+**Scale.** An ideal flat sinusoid of wavelength λ retains 1/[1 + (λ₅₀/λ)⁴] of its floating rise with λ₅₀ = 2π[D/(ρw g)]^(1/4). The interactive diagram uses this continuous expression. Its wave slider only changes that example. The map uses the spherical Laplacian twice, with an area-weighted flux stencil on the 540 × 270 angular grid. Longitude is periodic. Flux across the poles is zero. The solver transforms longitude and factors the fourth-order operator into two complex tridiagonal solves per mode. An independent spatial stencil checks load balance. A degree-60 spherical harmonic test gives maximum errors of 0.0802, 0.0195 and 0.00485 per unit input on grids 270, 540 and 1,080 cells wide. The finest structure in each realization is sensitive to sampling. The 1 km lid's 31.6 km half-response wavelength is below two equatorial grid cells.
+
+**Limits.** This static bending approximation omits membrane stresses in a curved shell, yielding or fault cuts, variations in modulus and density, self-gravity, time-dependent relaxation and vertical tidal displacement. It treats the lid as continuous. The observed surface includes additional geological relief. See [Hurford et al. (2005)](https://doi.org/10.1016/j.icarus.2005.06.019) for a different application involving ridge loads and [Nimmo et al. (2007)](https://doi.org/10.1016/j.icarus.2007.04.021) for global shape constraints.
+
+### Stereo test across 540 pairs
+
+We compared within-survey differences using the gridded stereo data before procedural terrain fitting. The surface generator honors measured centers by construction. A comparison at those fitted points cannot test flotation. The high-resolution Conamara inset occupies one model cell. The −83 m pixel recorded at the walkthrough pin has its own survey reference, unrelated to the 83 m/km coefficient.
+
+After weighting by observed area and allowing a constant per survey, 92 qualifying cells in five surveys give 99.69 m RMSE for a constant alone. Early draw 110 gives 86.93 m freely floating and 86.62 m with a 2 km elastic lid. Excluding Agenor, that figure becomes 61.61 m versus a constant baseline of 58.93 m. Of 1,080 paired endpoints, 769 improve relative to free flotation at 2 km. The median paired improvement is 0.104 m. Only 497 improve over the same floating patterns rescaled to the flexed RMS amplitude on identical support. These are descriptive comparisons of synthetic thickness maps and a response law. They cannot identify the actual strength of Europa's ice. Direct thickness contrasts and gravity-referenced heights at matched wavelengths would help separate the two.
+
+### Why paired ridges?
+
+Opening a fracture creates a weak zone. Later compression can buckle its edges or squeeze up material trapped inside. Repeated sideways slip can also generate heat, producing uplift with possible melt-related collapse in the middle ([Nimmo & Gaidos 2002](https://doi.org/10.1029/2000JE001476)). A double ridge in northwest Greenland supplied radar evidence for a third route. A shallow sheet of trapped water partially freezes, the central fracture fills and seals, and further freezing drives water up the flanks of the plug ([Culberg et al. 2022](https://doi.org/10.1038/s41467-022-29458-3), especially Fig. 4). This is a terrestrial analog. A paired ridge on Europa alone cannot establish a liquid pocket or a conduit to the ocean. Individual double ridges are below this model's grid scale.
+
 ## A separate check after draft 0.4
 
 We repeated the [Conamara](https://eu.mino.mobi/ice/?draw=110&onset=0.5&pressure=0.06&eta=14.5) screen for 540 parent draws, two histories, seven load settings and 21 viscosities. We switched off one mechanical term at a time. Thermal history, current-related heating, tracer layout, compliance, friction parameters and the combined rotation law stay fixed. The no-spreading calculation subtracts the drag-free traction vector from the full vector at each block, leaving direct drag. All four calculations use the same motion thresholds.

@@ -569,3 +569,171 @@ main:has(#distance:not([hidden])) #deck {
     bottom: 39px;
   }
 }
+
+/* Adjustable plate and single-wavelength explanation */
+#plate {
+  margin-top: 9px;
+  padding: 2px 0 9px;
+  border-block: 1px solid var(--line);
+  font-size: 12px;
+}
+#plateFields {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #080c10;
+  border-radius: 7px;
+  padding: 3px;
+  margin: 3px 0 10px;
+}
+#plateFields button {
+  color: #cdd6dd;
+  font-size: 11px;
+  border-radius: 5px;
+  padding-block: 7px;
+}
+#plateFields [aria-pressed='true'] {
+  background: #2c424e;
+  color: #c0f4ff;
+}
+#plate select,
+#guideTe {
+  font: 12px var(--mono);
+  border-radius: 6px;
+  border: 1px solid #ffffff30;
+  background: #242930;
+  padding: 5px;
+  color: white;
+}
+#wavelength,
+#plate .row button {
+  font: 11px Inter;
+  color: #a3bfd1;
+}
+#plate .row button,
+#tryPlate,
+#plateGuide a {
+  color: #ff9b72;
+  font-weight: 550;
+  padding: 0;
+}
+#tryPlate {
+  display: block;
+  margin: 7px 0;
+}
+#plateGuide {
+  width: min(560px, 95vw);
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+  border-radius: 18px;
+  padding: 0 clamp(15px, 4vw, 25px) 12px;
+  background: #10161d;
+  color: #cbd6df;
+  font-weight: 410;
+  line-height: 1.55;
+}
+#plateGuide::backdrop {
+  background: #05090dc9;
+}
+#plateGuide > .row {
+  position: sticky;
+  top: 0;
+  padding: 13px 0;
+  background: #10161d;
+  border-bottom: 1px solid var(--line);
+  color: #8bdbe7;
+}
+#plateGuide .mono {
+  font-size: 11px;
+}
+#plateGuide h2,
+#plateGuide h3 {
+  font-size: clamp(21px, 4vw, 26px);
+  line-height: 1.16;
+  color: #f5f9fc;
+  font-weight: 560;
+  letter-spacing: -0.04em;
+  margin: 18px 0 10px;
+}
+#plateGuide h3 {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  font-size: 20px;
+}
+#plateGuide p {
+  margin: 9px 0 16px;
+}
+#plateGuide svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  stroke: none;
+  font: 14px var(--mono);
+  letter-spacing: 1px;
+}
+#plateGuide .diagram {
+  background: #081019;
+  border-radius: 12px;
+  overflow: hidden;
+}
+#plateGuide .diagram .row {
+  padding: 13px 16px 4px;
+  font-size: 12px;
+}
+#plateGuide b {
+  display: block;
+  font: 19px var(--mono);
+  color: #f3fafc;
+}
+#plateGuide .caption,
+#plateGuide .steps {
+  font-size: 12px;
+  color: #acbdcc;
+}
+#plateGuide .diagram .caption {
+  padding: 9px 13px;
+  font-size: 11px;
+}
+#plateGuide i {
+  display: inline-block;
+  width: 16px;
+  border-bottom: 2px dashed #ff844f;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+#plateGuide .steps,
+#waveInputs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  text-align: center;
+  margin: 5px 0 12px;
+}
+#waveInputs {
+  grid-template-columns: 1fr 1.25fr;
+  gap: 16px;
+  margin-top: 14px;
+}
+#waveInputs label {
+  display: flex;
+  justify-content: space-between;
+  min-height: 22px;
+  gap: 4px;
+  font-size: 12px;
+}
+#waveInputs input,
+#guideTe {
+  width: 100%;
+}
+#waveInputs > label {
+  flex-direction: column;
+  align-items: flex-start;
+}
+#plateGuide output {
+  color: #a6e8fa;
+  font: 13px var(--mono);
+}
+#plateGuide .resources {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
