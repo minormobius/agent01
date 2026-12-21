@@ -2353,7 +2353,9 @@ for games, and this is a modelling programme with publications to come. The game
   branch): `papers/p2/rxiv/` (adapter, pack pinned to an rxiv commit, papers.json, expected.json CIDs),
   `.github/rxiv/four-p2-publish-request.json` (`apply`), `.github/workflows/rxiv-four-p2-publish.yml`. Records are public
   and permanent; the publisher never overwrites a version, so a v2 is a new version record. Records only: the PI posts
-  the link on Bluesky.
+  the link on Bluesky. **Published 2026-12-21** (run 50737491385, apply flipped at the commit after cc839030c):
+  paper stars-4d bafyreifkb5w3…, version stars-4d-v1 bafyreig64bwt…, both checked on the PDS; rxiv.mino.mobi/minomobi.com/stars-4d
+  serves the card (og:image = the thumbnail blob, byte-identical to v1/og.png). The request file is back at apply false.
 - **The plan of record (PI, 2026-12-17: "I'm on board … neutrinos in scope … then we finish up paper 4"):**
   `papers/PLAN.md` (the record) and `papers/plan.html` (the readable page, linked from /papers/; change both together).
   Four deliverables kept apart: (1) paper 4 (`papers/p2/`) on the **default world only** (G 10⁻¹⁷, G4X 5.20, our Δm),
