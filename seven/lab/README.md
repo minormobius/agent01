@@ -2,8 +2,10 @@
 
 The open question behind `/seven/`: can unit equilateral triangles, seven at every
 corner, go on forever in ordinary space as one sheet that never joins up with itself?
-This lab tests one idea for attacking it and one fallback. It is numerical work. It
-proves nothing about forever.
+The original experiments below are numerical. The subsequent [3D research note](THREE.md)
+gives an exact certificate for a partial eighth layer, a local obstruction to unzipping
+three bases at unit length, and an infinite construction with arbitrarily small edge errors.
+The infinite exact-unit question remains open.
 
 Needs `python3` with `numpy` and `scipy` (the linear programmes use SciPy's HiGHS),
 and `node` for the independent check. Not part of the page; `proofs/.assetsignore`
@@ -187,7 +189,9 @@ edge at least 0.085 apart.
 
 ## Layer 8
 
-Not reached, and the sixteen attempts of `grow8-1` never started growing: all stopped at the first step with "no bud
+The full layer remains open. See [the partial layer and its checks](THREE.md).
+
+In the earlier work the sixteen attempts of `grow8-1` never started growing: all stopped at the first step with "no bud
 size fits". The new layer is seeded as slivers on the rim, and on both 7-layer sheets the slivers cross the sheet at
 every size tried (9,752 crossings at size 0.3, 113 at 0.07, 67 at 0.01). So this is the seeding rule of
 `grow.py: bud` failing at a closest approach of 0.08, not a measured jam of the growth itself. A rule that aims each
