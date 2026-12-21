@@ -9,7 +9,7 @@
 ::: p-notice
 **Frozen (2026-12-20).** Everything on this page was computed under an assumption the audit of 2026-12-03 withdrew:
 that a core grown to the Chandrasekhar mass lights its ash there and explodes, burning to nuclear equilibrium. With the
-electron pressure corrected, no core that can stand lights the ash of the stars nearest our strength, and how the
+electron pressure corrected, the calculated pure ashes from element 8 through 14 stay below ignition below the cold limit, and how the
 heaviest stars end is open (the paper's section 5; supplement S5). The chain is kept as it was computed, on the network
 and tracks of its day, and is not regenerated; the map paper takes it up once the ending is settled. Read every yield,
 abundance and galaxy below as conditional on that ignition.
@@ -35,8 +35,8 @@ to light its ash only at the Chandrasekhar mass itself, within a few parts in te
 denser than our exploding white dwarfs (its electrons' Fermi momentum about fifty times their mass, ours about ten),
 so every core that reaches the limit burns almost wholly to equilibrium. **That ignition is withdrawn (audit F01,
 2026-12-03):** the electron pressure there was computed outside its solver's range and capped silently, and the core's
-temperature took up the missing pressure as heat; corrected, no hydrostatic core below the limit gets hotter than about
-1.3 GK, short of the 2.6–7.4 GK its ash needs. The yields below assume that such a core explodes and burns to
+temperature took up the missing pressure as heat; the subsequent [A10 calculation](audit.html#a10) puts the limiting element-8 peak at
+{{hLim16x}} GK, below the assumed {{hIgn8}} GK for ignition. The yields below assume that such a core explodes and burns to
 equilibrium all the same; they are conditional on how it ends, which is open. That is {{yIronA}} of $p$ at s ≤ 1.55 over
 the choices (the rest is light ash from dead stars' winds, most where winds take 30% of a core) and {{yIronB}} from
 s = 1.6 up at the middle choice (α = 2.35, $g$ = 1.25, $w$ = 3%, stars dying within 30 Gyr).

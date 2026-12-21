@@ -10,10 +10,10 @@ strength $s$, with 1.5152 the value nearest ours), how strong the weak force is,
 multiples of ours). The latest stretch of work aged the stars themselves, shell by shell, instead of judging their
 lives from a frozen zero-age core, and then put them in a galaxy. Six things came out of it.
 
-> **Under revision after audit (2026-12-03).** An independent audit found that the electron pressure behind the stars'
-> ending failed silently near the Chandrasekhar mass (finding F01); corrected, no hydrostatic core below the limit
-> ignites its ash. So findings 4–6 below, and the second generation's mix in finding 3, are conditional on an ending not
-> yet modelled. The gas's composition (F02) is corrected and every four-dimensional star rerun on Ledoux's edge
+> **After audit.** The corrected electron pressure removes the ignition assumed in the old return model.
+> [Section 5](paper.html#sec-5) now tests the cold limit and [S5](endmodel.html) gives a first collapse model.
+> Findings 4–6 below and the second generation's mix in finding 3 use the earlier, conditional ending in [S6](abundances.html).
+> The gas's composition (F02) is corrected and every four-dimensional star rerun on Ledoux's edge
 > (2026-12-06): the helium-3 stars live 10–29% longer, the rest move by a few per cent at most; Schwarzschild's column,
 > rerun the same way, keeps the edge comparison within one gas. The audit's six findings and what has been done about each: [the audit sheet](audit.html#audit-2026-12-03).
 >
@@ -22,8 +22,8 @@ lives from a frozen zero-age core, and then put them in a galaxy. Six things cam
 > computed directly since, [audit item A8](audit.html#a8), and checked by the independent audit of 2026-12-14) and the result burns to helium-4. The network now carries that capture. Section 2's map is redrawn on it:
 > the 27 Sun-paced cores that stranded as helium-3 now end as helium. Supplement S3's zero-age stars (2026-12-16) and
 > section 4's aged stars on Ledoux's edge (2026-12-19) are rerun on it: the analogues at $s$ = 1.6–1.7 shorten, those at
-> $s$ ≤ 1.55 barely move. Schwarzschild's column, and so the edge comparison, is still running; supplement S6 stays on the
-> earlier network (it is conditional on the ending in any case).
+> $s$ ≤ 1.55 barely move. The comparison with Schwarzschild's criterion is complete for 49 stars that reached central
+> hydrogen exhaustion both ways. Supplement S6 retains the earlier network.
 
 1. **Sun-like stars live far longer than assumed.** Of the 32 Sun analogues, 31 burn half their central
    hydrogen in 9.7–153 Gyr, 2.1–33 times the 4.6 Gyr the earlier convention gave every one of

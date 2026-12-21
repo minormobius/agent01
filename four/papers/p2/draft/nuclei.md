@@ -10,9 +10,9 @@ $G_4$, Fermi's constant's four-dimensional counterpart. Every constraint the boo
 each from its own calculation, and each cuts what the last one left. The methods, checks and inputs are in
 [supplement S2](windows.html).
 
-**The strong window.** The deuteron binds once $s > 1.4002$. The spin-singlet pair of nucleons binds once
-$s > 1.8909$, and above that two protons hold together by the strong force alone, so the slow weak step that paces
-hydrogen burning in our Sun disappears. Between the two edges the deuteron's binding rises from zero to 16.5 MeV; at
+**The strong window.** The deuteron binds once $s > 1.4002$. The dineutron binds once
+$s > 1.8909$ in the same calculation. We take this neutral singlet threshold as a conservative upper edge.
+Two protons also repel, so they remain unbound there. Between the two edges the deuteron's binding rises from zero to 16.5 MeV; at
 $s = 1.5152$ it binds by 2.224 MeV, as ours does. These two edges bound the plane's horizontal axis.
 
 **The weak window.** $G_4$ has units of mass$^{-3}$, so nothing fixes its value from ours. The universe's first minutes
@@ -47,8 +47,8 @@ past helium (gluorine-22 92%, gluorine-23 7%) at 18.4 MK. Each force is held to 
 strong force by the deuteron, the weak force by the electron, and both together by $p + p$.
 
 ![**Figure 1. The strong–weak plane.** Horizontal: the strength $s$ of the nucleon force (Minnesota's attraction scaled
-by $s$; the deuteron binds as ours at 1.5152), from the deuteron's threshold to past the singlet pair's (dashed: the
-diproton binds). Vertical: $\log_{10}$ of the weak coupling $G_4$ over $G_F/M_W$. Grey: $p + p \to d\,e^+\nu$ closed
+by $s$; the deuteron binds as ours at 1.5152), from the deuteron threshold to just beyond the dashed line at the
+dineutron threshold. The charged diproton requires stronger attraction. Vertical: $\log_{10}$ of the weak coupling $G_4$ over $G_F/M_W$. Grey: $p + p \to d\,e^+\nu$ closed
 (the deuteron binds by less than 1.804 MeV; above $s$ = 1.4516 deuterons still come slowly through
 $p + e^- + p$). Lines: where the first minutes leave exactly half the hydrogen, one per clock (the universe's age at
 1 MeV); above a line, more survives. Points: what a core of hydrogen and primordial helium burns to at the temperature

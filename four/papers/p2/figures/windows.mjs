@@ -14,7 +14,7 @@ let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-fa
 // p + p closed (B_d < m_n − m_p + m_e)
 const sOpen = D.S.find((v) => D.Bd[v] > D.PP_MIN);
 s += `<rect x="${X(x0)}" y="${Y(y1)}" width="${X(sOpen) - X(x0)}" height="${Y(y0) - Y(y1)}" fill="#ddd"/><text x="${(X(x0) + X(sOpen)) / 2}" y="${Y(6.6)}" text-anchor="middle" fill="#555" transform="rotate(-90 ${(X(x0) + X(sOpen)) / 2} ${Y(6.6)})">p + p → d e⁺ν closed</text>`;
-s += `<line x1="${X(D.S_DIPROTON)}" y1="${Y(y0)}" x2="${X(D.S_DIPROTON)}" y2="${Y(y1)}" stroke="#555" stroke-dasharray="4 3"/><text x="${X(D.S_DIPROTON) - 4}" y="${Y(3.15)}" text-anchor="end" fill="#555">diproton binds →</text>`;
+s += `<line x1="${X(D.S_DIPROTON)}" y1="${Y(y0)}" x2="${X(D.S_DIPROTON)}" y2="${Y(y1)}" stroke="#555" stroke-dasharray="4 3"/><text x="${X(D.S_DIPROTON) - 4}" y="${Y(3.15)}" text-anchor="end" fill="#555">dineutron binds →</text>`;
 // the first minutes: for each clock, the least G₄ that leaves half the hydrogen, against s
 D.rows.forEach((r, ci) => { const pts = []; D.S.forEach((sv, i) => { if (D.Bd[sv] <= 0) return; const j = r.grid[i].findIndex((c) => c.Y <= 0.5); if (j > 0) { const a = r.grid[i][j - 1].Y, b = r.grid[i][j].Y, g = D.GX[j - 1] + ((a - 0.5) / (a - b)) * (D.GX[j] - D.GX[j - 1]); pts.push([X(sv), Y(g)]); } else if (j === 0) pts.push([X(sv), Y(y0)]); });
   s += `<polyline fill="none" stroke="${CLK[ci]}" stroke-width="2" points="${pts.map((p) => p.join(",")).join(" ")}"/>`; const p = pts.at(-1); s += `<text x="${W - R + 8}" y="${p[1] + 4}" fill="${CLK[ci]}">clock ${r.t1} s</text>`; });

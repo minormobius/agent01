@@ -129,9 +129,9 @@ dimensions), so its burning's intermediate nuclei come into balance before the c
 themselves and resume. **Checked:** our Sun (section 4): its light against the standard model to its present age, its
 central hydrogen's exhaustion against the textbook's. **The energy a contracting core releases**
 ($\varepsilon_\mathrm{grav}$) is in every run quoted (supplement S4.3.5); it moves our Sun by at most {{egSun}}%, and a step it
-fails is re-solved without it. **A stirred core's edge** is Ledoux's: the core mixes in a layer only while its hydrogen
-is within 0.02 of the core's own, so a core cannot regrow into the gradient it left; every star is also run on
-Schwarzschild's criterion, and the two bracket semiconvective mixing (supplement S4.3.6, `fusion/tools/bracket4.mjs`).
+fails is re-solved without it. **A stirred core's edge.** Our proxy for Ledoux mixing admits a layer only while its hydrogen
+is within 0.02 of the core's own. Repeating the calculation with Schwarzschild's criterion tests sensitivity
+to the choice of edge (supplement S4.3.6, `fusion/tools/bracket4.mjs`).
 Also left out, as in many first models of ours:
 overshoot past the convective edge, element diffusion, rotation and mass loss on the main sequence. **Code:**
 `atom/tools/evolve.mjs`; collected by `fusion/tools/ages4.mjs` (each run's finished file or checkpoint, whichever got
@@ -140,15 +140,24 @@ further). **Detail:** sections 4.3.1–4.3.6.
 ## 8 What a star holds, and how it ends
 
 **Held** (computed): each run's last kept profile summed over the star's mass element by element
-(`fusion/tools/ash4.mjs`). **How it ends** (declared, carried as a band): nothing in the chain yet computes a star's
-life after hydrogen, so its end is a set of stated choices. The star's **processed core** is everything burning has
+(`fusion/tools/ash4.mjs`). The last saved profile can precede the last recorded age.
+
+**The current test in section 5.** On the last composition checkpoint, `fusion/tools/cores4.mjs` finds
+the outermost shell where hydrogen has dropped by more than 0.05 from its initial central share or elements
+heavier than helium exceed 1% by mass. We retain the last profile's stirred edge if it lies farther out.
+We multiply this processed mass by the declared growth factor $g$ and compare with the cold limit
+{{cLimit}} at $Y_e = 1/2$. [Supplement S5](endmodel.html) follows pure ashes and describes a first collapse model.
+How much escapes remains open.
+
+**Earlier return model, frozen in [S6](abundances.html).** The following assumptions belong to the archived
+yield calculation in this section and section 9. The star's **processed core** is everything burning has
 touched; shell burning afterwards grows it by $g$ = {{mGs}}. A core that stays under the Chandrasekhar mass ends as a
 dead remnant, and the star returns its envelope plus a share $w$ = {{mWs}} of the core's ash by winds. A core that
 reaches the Chandrasekhar mass explodes and returns everything, its ash burnt as `atom/tools/nuclei.mjs explode` finds:
-equilibrium, the rock row (elements 13–23) or unburnt, by how hot each shell gets, for a core at the limit itself (this assumed that a 4D core reaches its ash's ignition temperature within a few parts in ten thousand of the limit;
-the audit of 2026-12-03 found that result came from an electron pressure capped outside its solver's range, and with
-it corrected no hydrostatic core below the limit ignites its ash, so everything from here on is conditional on an
-ending not yet modelled). That calculation's one free number, how far the core expands before the burning
+equilibrium, the rock row (elements 13–23) or unburnt, by how hot each shell gets, for a core at the limit itself.
+This ignition assumption depended on an error in the electron pressure (audit F01). On the corrected
+sequences the tested ashes from element 8 through 14 stay below their ignition thresholds below the
+cold limit. The yields that follow are conditional on the earlier assumption. That calculation's one free number, how far the core expands before the burning
 reaches it ($f$ = {{mFs}}), is calibrated on our own exploding white dwarfs; the rock row would take over only at $f$
 a hundred to a thousand times larger. Equilibrium's products: 4D nuclear statistical equilibrium (Saha in four
 dimensions, ground states, Y~e~ = 0.5) on the Minnesota liquid drop at $s$ = 1.5152 with helium-4 at its computed

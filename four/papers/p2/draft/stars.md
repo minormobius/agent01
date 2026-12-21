@@ -39,15 +39,15 @@ edge differs by more than 2%, a small diamond on a stem gives it.  The dashed li
 
 **Burning past helium on the main sequence.** In our world a Sun-like star makes only helium while it burns hydrogen,
 and everything heavier waits for later stages. Near our strength a four-dimensional core climbs past helium while it is
-still burning hydrogen (section 2): every analogue at $s \le$ 1.55 ends its central hydrogen past helium, and at
-$s$ up to 1.65 where gravity is weak enough. The climb's captures are as steep in temperature as our CNO cycle: a
+still burning hydrogen (section 2). In the fixed-temperature, fixed-density burns of the zero-age centres,
+every analogue at $s \le$ 1.55 climbs past helium, as do some up to $s$ = 1.65 at weak gravity.
+The climb's captures are as steep in temperature as our CNO cycle: a
 fresh core's rate rises as $T^{ 4–7 }$ where the chain carries it and as $T^{ 15–20 }$ above 18 MK at
 $s$ = 1.5152, against our CNO cycle's $T^{ 15–16 }$. So four-dimensional stars have convective cores with no
 cycle: 0.19 of the mass in the heaviest star computed at $G$ = 10^−17^ at $s$ = 1.5152, against 0.05 at 1.85,
 which never climbs. Summed over each aged analogue's last kept profile, the elements past helium are 7–39% of its mass
 at $s$ ≤ 1.55 (mostly element 8, oitrogen, pxygen, gluorine and oeon), 0.2–14% at 1.6–1.65, 0.06–0.3% at 1.7 and at most 0.2% from 1.75 up, where the
-stars burn hydrogen to helium and stop. These are the shares when each run ended, not always at the end of its
-hydrogen: of the 8 analogues at $s$ ≤ 1.55, 3 reach central hydrogen 10^−3^ (they hold 10.6–27.5%), and
+stars burn hydrogen to helium and stop. A saved profile can precede the last step of a run. Of the 8 analogues at $s$ ≤ 1.55, 3 reach central hydrogen 10^−3^ (they hold 10.6–27.5%), and
 the rest stopped earlier or reached the 200 Gyr limit. It is what the stars hold, not what they return to the gas; what returns depends on how they end (section 5).
 
 **Where the lives are bounded.** Two things in the model set limits on these ages. The first is the edge of a stirred

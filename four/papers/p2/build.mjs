@@ -701,7 +701,7 @@ addEventListener("message",e=>{if(on&&e.source===on.f.contentWindow&&e.data&&e.d
    anchored; the methods page and supplement S1 stay their own pages, linked at the end. Built from the filled drafts. */
 const PAPER = ["intro.md", "nuclei.md", "sun.md", "stars.md", "ending.md", "discussion.md"];
 export const TITLE2 = "Choosing the nuclear and gravitational laws for four dimensions: how its stars burn, and what they hold";
-const NOTICE = "::: p-notice\n**Draft, audited.** Every number is on the present network. The auditor's check of the ending (A10, 2026-12-20) and review of the whole paper (2026-12-21) are acted on, as the [audit sheet](audit.html) records; what changed in the work, and why, is [supplement S1](stages.html).\n:::";
+const NOTICE = "::: p-notice\n**Draft, audited.** The main results use the present network. Supplement S6 preserves the earlier network and a withdrawn ignition assumption. The auditor's check of the ending (A10, 2026-12-20) and review of the whole paper (2026-12-21) are acted on, as the [audit sheet](audit.html) records; what changed in the work, and why, is [supplement S1](stages.html).\n:::";
 function assemblePaper(filled) {
   const clean = (md) => md.replace(/<!--[\s\S]*?-->\n?/g, "").trim();
   const sec = (md, n) => clean(md).replace(/^# (.+)$/m, `## ${n} · $1 {#sec-${n}}`).split("\n").map((l, i) => (i > 0 && /^##+ /.test(l) ? `#${l}` : l)).join("\n");

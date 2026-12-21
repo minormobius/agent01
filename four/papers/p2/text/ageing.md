@@ -130,8 +130,8 @@ been built.
 **What the aged stars hold.** Summed over each analogue's last kept profile, the elements past helium are {{ashA}} of
 its mass at s ≤ 1.55, mostly {{ashAel}}; {{ashB}} at s = 1.6–1.65, {{ashBel}}; {{ashC}} at s = 1.7, {{ashCel}};
 and at most {{ashDmax}} from s = 1.75 up, where the stars burn hydrogen to helium and no further. Where the climb runs,
-the stars of weaker gravity (heavier, with hotter cores) mostly make more. This is what the stars hold when their runs
-end, which is not always the end of their hydrogen: of the {{ashAn}} analogues at s ≤ 1.55, {{ashAfin}} reach central
+the stars of weaker gravity (heavier, with hotter cores) mostly make more. These profiles can precede the final step.
+Of the {{ashAn}} analogues at s ≤ 1.55, {{ashAfin}} reach central
 hydrogen 10^−3^ ({{ashAdone}} past helium); the others stopped earlier or reached the 200 Gyr limit. It is not what they
 return to the gas.
 

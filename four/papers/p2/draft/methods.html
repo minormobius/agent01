@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="a2a9619c1f48176ef723a764dd7f492ac1d6753da348e3f33f28972ded4157a0" />
+<meta name="source-sha256" content="7ef01cf408a2ef36d19024db65deba75f04c45307e5bda8bdd3ab82ff073f330" />
 <title>Paper 4 · How the stars are modelled</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../../p1/paper.css" />
@@ -273,10 +273,10 @@ age, its central hydrogen’s exhaustion against the textbook’s.
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ε</mi><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">v</mi></mrow></msub><annotation encoding="application/x-tex">\varepsilon_\mathrm{grav}</annotation></semantics></math>)
 is in every run quoted (supplement S4.3.5); it moves our Sun by at most
 0.099%, and a step it fails is re-solved without it. <strong>A stirred
-core’s edge</strong> is Ledoux’s: the core mixes in a layer only while
-its hydrogen is within 0.02 of the core’s own, so a core cannot regrow
-into the gradient it left; every star is also run on Schwarzschild’s
-criterion, and the two bracket semiconvective mixing (supplement S4.3.6,
+core’s edge.</strong> Our proxy for Ledoux mixing admits a layer only
+while its hydrogen is within 0.02 of the core’s own. Repeating the
+calculation with Schwarzschild’s criterion tests sensitivity to the
+choice of edge (supplement S4.3.6,
 <code>fusion/tools/bracket4.mjs</code>). Also left out, as in many first
 models of ours: overshoot past the convective edge, element diffusion,
 rotation and mass loss on the <a class="wk" href="https://en.wikipedia.org/wiki/Main_sequence" title="Wikipedia: Main sequence">main sequence</a>. <strong>Code:</strong>
@@ -288,9 +288,22 @@ checkpoint, whichever got further). <strong>Detail:</strong> sections
 it ends</h2>
 <p><strong>Held</strong> (computed): each run’s last kept profile summed
 over the star’s mass element by element
-(<code>fusion/tools/ash4.mjs</code>). <strong>How it ends</strong>
-(declared, carried as a band): nothing in the chain yet computes a
-star’s life after hydrogen, so its end is a set of stated choices. The
+(<code>fusion/tools/ash4.mjs</code>). The last saved profile can precede
+the last recorded age.</p>
+<p><strong>The current test in section 5.</strong> On the last
+composition checkpoint, <code>fusion/tools/cores4.mjs</code> finds the
+outermost shell where hydrogen has dropped by more than 0.05 from its
+initial central share or elements heavier than helium exceed 1% by mass.
+We retain the last profile’s stirred edge if it lies farther out. We
+multiply this processed mass by the declared growth factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+and compare with the cold limit 1.520080 at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>e</mi></msub><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">Y_e = 1/2</annotation></semantics></math>.
+<a href="endmodel.html">Supplement S5</a> follows pure ashes and
+describes a first collapse model. How much escapes remains open.</p>
+<p><strong>Earlier return model, frozen in <a
+href="abundances.html">S6</a>.</strong> The following assumptions belong
+to the archived yield calculation in this section and section 9. The
 star’s <strong>processed core</strong> is everything burning has
 touched; shell burning afterwards grows it by
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
@@ -301,13 +314,12 @@ as a dead remnant, and the star returns its envelope plus a share
 Chandrasekhar mass explodes and returns everything, its ash burnt as
 <code>atom/tools/nuclei.mjs explode</code> finds: equilibrium, the rock
 row (elements 13–23) or unburnt, by how hot each shell gets, for a core
-at the limit itself (this assumed that a 4D core reaches its ash’s
-ignition temperature within a few parts in ten thousand of the limit;
-the audit of 2026-12-03 found that result came from an electron pressure
-capped outside its solver’s range, and with it corrected no hydrostatic
-core below the limit ignites its ash, so everything from here on is
-conditional on an ending not yet modelled). That calculation’s one free
-number, how far the core expands before the burning reaches it
+at the limit itself. This ignition assumption depended on an error in
+the electron pressure (audit F01). On the corrected sequences the tested
+ashes from element 8 through 14 stay below their ignition thresholds
+below the cold limit. The yields that follow are conditional on the
+earlier assumption. That calculation’s one free number, how far the core
+expands before the burning reaches it
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
 = 30 and 100), is calibrated on our own <a class="wk" href="https://en.wikipedia.org/wiki/Type_Ia_supernova" title="Wikipedia: Type Ia supernova">exploding white dwarfs</a>; the rock
 row would take over only at

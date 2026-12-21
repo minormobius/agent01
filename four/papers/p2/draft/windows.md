@@ -12,9 +12,9 @@ plane, and what is left is narrower than any one constraint suggests.
 
 ## S2.1 Results
 
-**The strong force's window.** The deuteron binds once $s > 1.4002$, and the spin-singlet pair of nucleons binds
-once $s > 1.8909$. Above that, two protons (or two neutrons) hold together by the strong force alone, and the slow
-weak step that paces hydrogen burning in our Sun disappears. Between them the deuteron's binding rises from zero to
+**The strong force's window.** The deuteron binds once $s > 1.4002$, and the dineutron binds
+once $s > 1.8909$. We stop at this neutral singlet threshold. Two protons need a stronger attraction to
+overcome their electrical repulsion. Between them the deuteron's binding rises from zero to
 16.5 MeV. At $s = 1.5152$ it binds by 2.224 MeV, as ours does. These two edges bound the plane's horizontal
 axis.
 
@@ -23,8 +23,8 @@ by more than the neutron–proton mass difference plus an electron mass, 1.804 M
 $s = 1.4984$, so the lowest 20% of the strong window (shaded) has no positron-emitting route to deuterium.
 The electron-capturing route $p + e^- + p \to d + \nu$ needs only 0.782 MeV and opens at $s = 1.4516$; in our Sun
 it runs at a few parts in a thousand of $p + p$ [@vinyoles2017], so across the 10% of the window between the two thresholds
-deuterium is made, but slowly. The figure shades the whole strip, where $p + p$ itself is closed. Of the plane drawn,
-78% has $p + p$ open and no bound diproton.
+deuterium is made, but slowly. The figure shades the whole strip, where $p + p$ itself is closed. Of the grid points,
+78% have $p + p$ open and lie below our conservative dineutron cutoff.
 
 **The first minutes.** The universe's first minutes turn every neutron that survives them into helium-4. A weak force
 too feeble freezes the neutrons out of balance with the protons while there are still many of them, and the universe
@@ -38,7 +38,7 @@ $G_4^2 T^{2d-1}$ and the expansion rate as $T^{(d+1)/2}/t_1$, so the freeze-out 
 At the edge the frozen neutron fraction is a quarter, $T_f = Q/\ln 3 = 1.18$ MeV (computed: 1.18 MeV). The
 free neutron then lives 6 days, far longer than the wait for deuterium, so the deuteron's binding hardly
 enters. The lines bend down only near the deuteron's threshold, where the wait for deuterium becomes long enough for
-neutrons to decay. Depending on the clock, the first minutes leave half their hydrogen on 32–69% of the plane.
+neutrons to decay. Depending on the clock, 32–69% of the full grid passes both this strong-force cut and the half-hydrogen test.
 
 The weak window's lower edge says something about $G_4$ in units of the electron: half the hydrogen survives only if
 $G_4 m_e^3$ is within a few orders of ours' $G_F m_e^2$. The figure's reference $G_F/M_W$, the weak force "as strong as
@@ -92,15 +92,15 @@ ours is ($s$ = 1.5152), and the weak force matched to ours at the electron's ene
 the figure's scale). Its first minutes leave helium $Y$ = 0.59, 0.38, 0.14, 0.01, 0.00 at clocks of 0.01, 0.1, 1, 10, 100 s (ours: 0.245). A core burning at the Sun's pace there ends past helium (gluorine-22 92%, gluorine-23 7%) at 18.4 MK. So our own forces, carried into four dimensions, sit inside every window drawn for any clock longer than
 0.029 s, and their stars climb past helium.
 
-**What is left.** A strong force between the diproton's edge and $p + p$'s threshold; a weak force above the first
+**What is left.** A strong force between the $p + p$ positron threshold and the dineutron cutoff; a weak force above the first
 minutes' line for the universe's clock; and within that, hydrogen burning that ends as helium everywhere and climbs
 past it, toward the heavier elements a later star starts from, only for $s$ below about 1.6 at the electron-matched
 $G_4$, and lower for a stronger weak force. The window is real and not small, but each force is held to within about an order of magnitude of a value set by
 another: the strong force by the deuteron, the weak force by the electron, and both together by $p + p$.
 
 ![**Figure 1. The strong–weak plane.** Horizontal: the strength $s$ of the nucleon force (Minnesota's attraction scaled
-by $s$; the deuteron binds as ours at 1.5152), from the deuteron's threshold to past the singlet pair's (dashed: the
-diproton binds). Vertical: $\log_{10}$ of the weak coupling $G_4$ over $G_F/M_W$. Grey: $p + p \to d\,e^+\nu$ closed
+by $s$; the deuteron binds as ours at 1.5152), from the deuteron threshold to just beyond the dashed line at the
+dineutron threshold. The charged diproton requires stronger attraction. Vertical: $\log_{10}$ of the weak coupling $G_4$ over $G_F/M_W$. Grey: $p + p \to d\,e^+\nu$ closed
 (the deuteron binds by less than 1.804 MeV; above $s$ = 1.4516 deuterons still come slowly through $p + e^- + p$). Lines: where the first minutes leave exactly half the hydrogen, one per
 clock (the universe's age at 1 MeV); above a line, more survives. Points: what a core of hydrogen and primordial helium
 burns to at the temperature where half its hydrogen goes in 4.6 billion years (number: that temperature in MK), at the
@@ -122,7 +122,7 @@ own scale ($g_5^2 M_W = g^2$), and quoting every $G_4$ against it keeps the axis
 
 ### S2.2.2 The strong window's edges
 
-Two nucleons in an s-wave with the triplet (deuteron) or singlet (diproton) Minnesota force, solved as a radial problem
+Two nucleons in an s-wave with the triplet (deuteron) or singlet (dineutron) Minnesota force, solved as a radial problem
 in four dimensions. The s-wave carries the centrifugal-like term $\hbar^2 (d-1)(d-3)/8\mu r^2$, a barrier in 4D that our
 deuteron does not have. Bound states are found by Sturm bisection on a finite-difference grid (`atom/js/nuclear.js`,
 `levels`; the deuteron with its wavefunction by `deuteron`), and each edge by bisection in $s$ (`window`). The singlet

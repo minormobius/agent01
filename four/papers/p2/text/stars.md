@@ -39,15 +39,15 @@ edge differs by more than 2%, a small diamond on a stem gives it. {{agesDiamonds
 
 **Burning past helium on the main sequence.** In our world a Sun-like star makes only helium while it burns hydrogen,
 and everything heavier waits for later stages. Near our strength a four-dimensional core climbs past helium while it is
-still burning hydrogen (section 2): every analogue at $s \le$ {{sPastAll}} ends its central hydrogen past helium, and at
-$s$ up to {{sPastMax}} where gravity is weak enough. The climb's captures are as steep in temperature as our CNO cycle: a
+still burning hydrogen (section 2). In the fixed-temperature, fixed-density burns of the zero-age centres,
+every analogue at $s \le$ {{sPastAll}} climbs past helium, as do some up to $s$ = {{sPastMax}} at weak gravity.
+The climb's captures are as steep in temperature as our CNO cycle: a
 fresh core's rate rises as $T^{ {{nuPP4}} }$ where the chain carries it and as $T^{ {{nuHot4}} }$ above 18 MK at
 $s$ = 1.5152, against our CNO cycle's $T^{ {{nuCNO3}} }$. So four-dimensional stars have convective cores with no
 cycle: {{qcc15}} of the mass in the heaviest star computed at $G$ = 10^−17^ at $s$ = 1.5152, against {{qcc185}} at 1.85,
 which never climbs. Summed over each aged analogue's last kept profile, the elements past helium are {{ashA}} of its mass
 at $s$ ≤ 1.55 (mostly {{ashAel}}), {{ashB}} at 1.6–1.65, {{ashC}} at 1.7 and at most {{ashDmax}} from 1.75 up, where the
-stars burn hydrogen to helium and stop. These are the shares when each run ended, not always at the end of its
-hydrogen: of the {{ashAn}} analogues at $s$ ≤ 1.55, {{ashAfin}} reach central hydrogen 10^−3^ (they hold {{ashAdone}}), and
+stars burn hydrogen to helium and stop. A saved profile can precede the last step of a run. Of the {{ashAn}} analogues at $s$ ≤ 1.55, {{ashAfin}} reach central hydrogen 10^−3^ (they hold {{ashAdone}}), and
 the rest stopped earlier or reached the 200 Gyr limit. It is what the stars hold, not what they return to the gas; what returns depends on how they end (section 5).
 
 **Where the lives are bounded.** Two things in the model set limits on these ages. The first is the edge of a stirred

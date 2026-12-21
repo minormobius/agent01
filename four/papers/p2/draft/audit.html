@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="source-sha256" content="eaaf537837af1a195235128bcec917734bac2aa6570437beeadd0a7c64631480" />
+<meta name="source-sha256" content="a167c0c897641b75ea4e829bbc12ae202f4c60ba3febd4a7b6ee13b5fde1c2a5" />
 <title>Paper 4 · Audit sheet: what to reproduce, and what would count as agreement</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="../../p1/paper.css" />
@@ -29,16 +29,16 @@ tolerance within which we would call it reproduced. Items are ordered by
 how much the paper leans on them. <strong>A1 is what every later number
 sits on</strong>: each star in the paper is computed at the strength it
 finds. <strong>A10 is what the paper’s ending rests on</strong> (added
-2026-12-20; an hour or two): that no core that can stand lights the ash
-of the stars nearest our strength. A3, where four-dimensional explosions
-would put the heavy elements, was the headline until the ignition behind
-it was withdrawn; it now serves the frozen supplement S6. A1, A2, A3,
-A7, A8 and A9 are cheap (seconds to minutes). A8, added 2026-12-13,
-decides one nucleus: whether four-dimensional helium-3 lives, which
-sorts a third of section 2’s map. A4 and A5 take a few hours of a model
-you may already have. A6 cannot be redone without rebuilding the
-four-dimensional star; it says what to run of ours and what would
-overturn the paper.</p>
+2026-12-20; an hour or two): the pure ashes tested from element 8
+through 14 stay below ignition on the calculated subcritical sequences.
+A3, where four-dimensional explosions would put the heavy elements, was
+the headline until the ignition behind it was withdrawn; it now serves
+the frozen supplement S6. A1, A2, A3, A7, A8 and A9 are cheap (seconds
+to minutes). A8, added 2026-12-13, decides one nucleus: whether
+four-dimensional helium-3 lives, which sorts a third of section 2’s map.
+A4 and A5 take a few hours of a model you may already have. A6 cannot be
+redone without rebuilding the four-dimensional star; it says what to run
+of ours and what would overturn the paper.</p>
 <p>This page is generated (<code>node four/papers/p2/build.mjs</code>
 from <code>text/audit.md</code>): its numbers are read from the same
 data files and code as the paper’s, and the inputs each problem states
@@ -84,16 +84,13 @@ refines its quadrature and throws if it cannot match the density (ATOM⁴
 selftest 54b holds cold <a class="wk" href="https://en.wikipedia.org/wiki/Electron_degeneracy_pressure" title="Wikipedia: Electron degeneracy pressure">degeneracy</a> to 0.2% at Fermi momenta 40–200
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>e</mi></msub><mi>c</mi></mrow><annotation encoding="application/x-tex">m_ec</annotation></semantics></math>
 and continuity across the old edge); every ordinary star’s pressure is
-unchanged bit for bit. Corrected, the hottest hydrostatic core below the
-limit reaches about 1.2–1.3 GK, short of the 2.6–7.4 GK the ash needs,
-so <strong>no core ignites its ash below the Chandrasekhar
-mass</strong>. The explosion’s shares, the equilibrium band’s density,
-the yields, the galaxy’s <a class="wk" href="https://en.wikipedia.org/wiki/Metallicity" title="Wikipedia: Metallicity">metals</a> and the second generation’s mix all
-assumed that ignition. They are kept as computed and marked conditional
-throughout (abstract, sections 4–6, status page); what replaces them
-needs a model of the collapse. The book’s burning stages below 1.3 GK do
-not move; its last stage (element 20 ash, 1.44 GK) can no longer be
-reached by a hydrostatic core.</p>
+unchanged bit for bit. The original correction used a preliminary
+temperature estimate, superseded by <a href="#a10">A10</a>. The
+calculated sequences for pure elements 8–14 stay below their assumed
+ignition thresholds below the cold limit. Lighter ash can ignite there.
+Hot equilibria can persist above the limit. The old explosion shares,
+yields and second-generation mixture depend on the withdrawn ignition
+and remain conditional in <a href="abundances.html">S6</a>.</p>
 <p><strong>F02 (high): the gas’s composition in the four-dimensional
 equation of state. Fixed in code (2026-12-04); the Ledoux column rerun
 (2026-12-06), Schwarzschild’s (2026-12-08).</strong> Every non-proton
@@ -524,7 +521,7 @@ the mass range within 10 in
 conditions left most of the mass as nucleons and helium-4, or landed
 below about
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
-= 100: the abstract’s band of very heavy elements, the galaxy’s metals
+= 100: the abstract’s band of very heavy elements, the galaxy’s <a class="wk" href="https://en.wikipedia.org/wiki/Metallicity" title="Wikipedia: Metallicity">metals</a>
 (A7) and the second generation’s opacity all rest on it.</p>
 <p><strong>Not tested here:</strong> the drop’s coefficients (from
 four-dimensional nuclear matter with a three-nucleon force of range 1.4
@@ -1914,18 +1911,45 @@ the 3 of 8 analogues at
 ≤ 1.55 that reach central hydrogen 10<sup>−3</sup> (10.6–27.5%). (2)
 Figure 4b’s census depended on where the processed core’s edge fell
 between the 41 shells of a kept profile: <code>cores4.mjs</code> now
-reads it from the run’s last accepted state on all 401 shells, and the
+reads the last saved composition checkpoint on all 401 shells, and the
 count at a quarter’s growth is 10 (it was 7); at no growth and at half
 again it is unchanged. The census holds
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mi>e</mi></msub><annotation encoding="application/x-tex">Y_e</annotation></semantics></math>
 = 1/2, said where it is quoted, and the runs that end short and below
 the line are named as unresolved. (3) “No core that can stand” became
 “on the calculated sequences below the cold limit”; element 8’s limiting
-value is given as 2.174 GK in the abstract; the margins say “increase”
+value is given as 2.1744 GK in the abstract; the margins say “increase”
 against the peak and “short” against ignition. (4) The edge comparison
 is labelled as the time to central hydrogen 10<sup>−3</sup>. (5) The
 live page had not been redeployed after the A10 changes (a board agent’s
 push starts no deploy); it is now.</p>
+<p><strong>Release review, 2026-12-21 (Astra).</strong> “Ship after the
+Figure 1 correction and a short consistency pass.” Figure 1’s dashed
+line, at the strength where the spin-singlet pair binds on A1’s grid,
+was labelled “<a class="wk" href="https://en.wikipedia.org/wiki/Diproton" title="Wikipedia: Diproton">diproton</a> binds”; that calculation carries no charge, so it
+is the dineutron’s edge. With the protons’
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><msup><mi>e</mi><mn>2</mn></msup><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">+e^2/r</annotation></semantics></math>
+the singlet binds only from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+≈ 1.955 (Astra by exterior matching; ours, <code>nuclear.js</code>
+<code>levels</code> with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mn>2</mn></msub><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">E_2/r</annotation></semantics></math>
+added, 1.955060 at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+= 80 fm, the dineutron at 1.890930), and at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+= 1.90 the dineutron is bound by 0.048 MeV and the diproton is not. The
+edge is kept as a conservative cutoff and named for what it is, in the
+paper, S2, the strong-force page, the book’s nuclei chapter and the
+comparison table; every strength the stars use lies inside it. Astra’s
+patch (applied as proposed) also dates the zero-age past-helium
+statement in section 4, carries the census into section 6, separates the
+current ending test from the frozen return model in Methods 8, the
+status notice, F01’s entry and S6, and places figure 4a’s grid samples
+by the fraction of the grid’s own limit, as S5’s table does; figure 4b
+now draws the star whose processed core is zero and the full longest
+bar. The census, its 4 / 10 / 12 and the A10 endpoints were reproduced
+byte for byte.</p>
 <h2 id="what-this-sheet-does-not-test">What this sheet does not
 test</h2>
 <p>Each is declared in the paper and carried as a band or a stated
@@ -1947,7 +1971,7 @@ root:</p>
 node -e &#39;import(&quot;./four/atom/js/nuclear.js&quot;).then(m =&gt; console.log(m.window(4, m.MN), m.window(3, m.MN)))&#39;
 # A2 (about 10 minutes; writes four/papers/p2/data/windows.json)
 node four/fusion/tools/windows4.mjs
-# A3 (minutes; since the 2026-12-03 audit it stops: no core below the limit ignites, F01)
+# A3 (minutes; since the 2026-12-03 audit it stops: the assumed ignition was withdrawn, F01)
 node four/fusion/tools/nse4.mjs
 # A4 (hours each; the second is ours)
 node four/atom/tools/nuclei.mjs qbound 4 1.5152 960

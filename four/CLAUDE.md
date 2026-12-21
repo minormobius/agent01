@@ -1372,6 +1372,16 @@ for games, and this is a modelling programme with publications to come. The game
   sequences below the cold limit"; abstract 2.1744 GK; A10's margins "increase" vs "short". (4) The edge comparison says
   "time to central hydrogen 10⁻³". (5) A board agent's push (d57066b) deploys nothing, so the live page served the pre-A10
   ceiling until the next real push from a session.
+  **Astra's release review (2026-12-21, Stars-release-review.zip): "ship after the Figure 1 correction".** The strong
+  window's upper edge (`nuclear.js` `window(4, MN)`.diproton, 1.8909) is the spin-singlet pair **without its charge**, so
+  the dineutron's; with +E2/r the diproton binds only from s 1.955060 (R 80 fm; reproduced with `levels`), and at s 1.90
+  the dineutron is bound by 0.048 MeV, the diproton not. Kept as a conservative cutoff, renamed everywhere it is
+  narrated: figure 1, §2, S2, abstract, §6, `strong/` (page and readout), the book (gennuclei.py, genmethods.py), the
+  compare table. The `diproton` key in data and code stays (renaming it would touch every reader). Astra's patch was
+  applied as proposed (consistency: §4's past-helium statement dated to the zero-age burns, the census in §6, Methods 8
+  split into the current test and the frozen return model, figure 4a's grid samples placed by their fraction of the
+  grid's limit, figure 4b drawing the zero core). Regenerating the book also refreshed the stars chapter's
+  Schwarzschild figure (86% → 107%, the −52% of d82a0e364 seen from the other side).
   **The strong dial's chain is now the present network's:** `atom/tools/ppfusion.mjs dialchain` rewrites only the chain in
   `strong/data.js` (a Sun-paced zone at each baked strength, the default G₄, burnt to the end of its hydrogen, summed by
   element; `dial` uses the same `netChain`). One bar a strength (the old two draws were nuclei.mjs's chain, before the

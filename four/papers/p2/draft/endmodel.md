@@ -33,9 +33,8 @@ above its own.
 
 **Past the cold limit a hot core can still stand.** The cold limit bounds cold equilibria, not hot ones: a core a little
 heavier is held partly by its heat. At 1.5433 (1.015 of the limit) an element-8 core in hydrostatic equilibrium
-crosses its ignition; at 1.5295 one heats, cools a little, then heats again as it contracts. So the boundary between
-cores that keep their ash and cores that burn it is the cold limit itself, and a core past it may light while it still
-stands; rung 1 asks how it burns.
+crosses its ignition; at 1.5295 one heats, cools a little, then heats again as it contracts. The cold limit marks the loss of cold support.
+Ignition depends on the ash and on which hot states the contracting core visits.
 
 **Rung 1: past the limit, no flash** (`collapse4.mjs`). A core past the limit has no hottest state. Followed up its hot
 track, it reaches each ash's ignition on a branch where temperature rises slowly with density (the logarithmic slope

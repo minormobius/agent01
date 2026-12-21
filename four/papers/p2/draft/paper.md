@@ -10,25 +10,25 @@ four.mino.mobi
 :::
 
 ::: p-notice
-**Draft, audited.** Every number is on the present network. The auditor's check of the ending (A10, 2026-12-20) and review of the whole paper (2026-12-21) are acted on, as the [audit sheet](audit.html) records; what changed in the work, and why, is [supplement S1](stages.html).
+**Draft, audited.** The main results use the present network. Supplement S6 preserves the earlier network and a withdrawn ignition assumption. The auditor's check of the ending (A10, 2026-12-20) and review of the whole paper (2026-12-21) are acted on, as the [audit sheet](audit.html) records; what changed in the work, and why, is [supplement S1](stages.html).
 :::
 
 ## Abstract {.unnumbered}
 
 Paper 1 chose a charge law for a universe with four dimensions of space and built its periodic table. Which of those
 elements exist takes nuclei and stars, and in four dimensions three more laws have to be chosen first. The strong force
-cannot be ours: a window of strengths binds the deuteron and not the diproton ($s$ = 1.4002–1.8909 times ours,
-1.5152 binding it as ours). The weak force's coupling has other units, and hydrogen survives the first minutes only
+cannot be ours. We use the window between deuteron and dineutron binding ($s$ = 1.4002–1.8909 times ours,
+1.5152 reproducing our deuteron binding). The weak force's coupling has other units, and hydrogen survives the first minutes only
 if it is about as strong as ours at the electron's energies. Gravity is pinned at $1/r$ like the charge law, its strength
 an axis, chosen in effect at 10^−17^ of ours. Two helium-4s bind, so helium burns with no Hoyle state; no step closes a
 cycle like our CNO cycle; and helium-3 captures an electron, so the hydrogen chain always finishes. Built and aged shell
-by shell on machinery checked against our Sun, stars like ours burn half their central hydrogen in
-9.7–153 Gyr, and near our strength they climb past helium while doing it: at their last saved profiles the 8 analogues there
-hold 7–39% of their mass in heavier elements, and the 3 that reach the end of their central hydrogen,
-10.6–27.5%. Whether they
-give that ash back is open: below the cold limit a core of the lightest of that ash, element 8, approaches
-2.1744 GK, short of the 2.62 GK it needs to light, and heavier ash falls further short, so most stars keep it; only the heaviest stars' cores pass the cold limit, and in a first model those
-collapse. What is computed, what is carried from our world and what is chosen is said at every step.
+by shell on machinery checked against our Sun, 31 of 32 Sun analogues burn half their central hydrogen in
+9.7–153 Gyr. Near our strength, the 8 analogues hold 7–39% of their mass in elements heavier
+than helium at their last saved profiles. The 3 that reach central hydrogen exhaustion hold 10.6–27.5%.
+Whether they give that ash back is open. Below the cold limit, the hottest pure element-8 core approaches
+2.1744 GK, short of the 2.62 GK assumed for ignition. Each heavier ash tested falls further short.
+Only the heaviest stars in our sample have calculated cores that can pass the cold limit within our assumed growth
+range. A first model of such cores ends in collapse. What is computed, what is carried from our world and what is chosen is said at every step.
 
 ## 1 · Introduction {#sec-1}
 
@@ -62,9 +62,9 @@ $G_4$, Fermi's constant's four-dimensional counterpart. Every constraint the boo
 each from its own calculation, and each cuts what the last one left. The methods, checks and inputs are in
 [supplement S2](windows.html).
 
-**The strong window.** The deuteron binds once $s > 1.4002$. The spin-singlet pair of nucleons binds once
-$s > 1.8909$, and above that two protons hold together by the strong force alone, so the slow weak step that paces
-hydrogen burning in our Sun disappears. Between the two edges the deuteron's binding rises from zero to 16.5 MeV; at
+**The strong window.** The deuteron binds once $s > 1.4002$. The dineutron binds once
+$s > 1.8909$ in the same calculation. We take this neutral singlet threshold as a conservative upper edge.
+Two protons also repel, so they remain unbound there. Between the two edges the deuteron's binding rises from zero to 16.5 MeV; at
 $s = 1.5152$ it binds by 2.224 MeV, as ours does. These two edges bound the plane's horizontal axis.
 
 **The weak window.** $G_4$ has units of mass$^{-3}$, so nothing fixes its value from ours. The universe's first minutes
@@ -99,8 +99,8 @@ past helium (gluorine-22 92%, gluorine-23 7%) at 18.4 MK. Each force is held to 
 strong force by the deuteron, the weak force by the electron, and both together by $p + p$.
 
 ![**Figure 1. The strong–weak plane.** Horizontal: the strength $s$ of the nucleon force (Minnesota's attraction scaled
-by $s$; the deuteron binds as ours at 1.5152), from the deuteron's threshold to past the singlet pair's (dashed: the
-diproton binds). Vertical: $\log_{10}$ of the weak coupling $G_4$ over $G_F/M_W$. Grey: $p + p \to d\,e^+\nu$ closed
+by $s$; the deuteron binds as ours at 1.5152), from the deuteron threshold to just beyond the dashed line at the
+dineutron threshold. The charged diproton requires stronger attraction. Vertical: $\log_{10}$ of the weak coupling $G_4$ over $G_F/M_W$. Grey: $p + p \to d\,e^+\nu$ closed
 (the deuteron binds by less than 1.804 MeV; above $s$ = 1.4516 deuterons still come slowly through
 $p + e^- + p$). Lines: where the first minutes leave exactly half the hydrogen, one per clock (the universe's age at
 1 MeV); above a line, more survives. Points: what a core of hydrogen and primordial helium burns to at the temperature
@@ -211,15 +211,15 @@ edge differs by more than 2%, a small diamond on a stem gives it.  The dashed li
 
 **Burning past helium on the main sequence.** In our world a Sun-like star makes only helium while it burns hydrogen,
 and everything heavier waits for later stages. Near our strength a four-dimensional core climbs past helium while it is
-still burning hydrogen (section 2): every analogue at $s \le$ 1.55 ends its central hydrogen past helium, and at
-$s$ up to 1.65 where gravity is weak enough. The climb's captures are as steep in temperature as our CNO cycle: a
+still burning hydrogen (section 2). In the fixed-temperature, fixed-density burns of the zero-age centres,
+every analogue at $s \le$ 1.55 climbs past helium, as do some up to $s$ = 1.65 at weak gravity.
+The climb's captures are as steep in temperature as our CNO cycle: a
 fresh core's rate rises as $T^{ 4–7 }$ where the chain carries it and as $T^{ 15–20 }$ above 18 MK at
 $s$ = 1.5152, against our CNO cycle's $T^{ 15–16 }$. So four-dimensional stars have convective cores with no
 cycle: 0.19 of the mass in the heaviest star computed at $G$ = 10^−17^ at $s$ = 1.5152, against 0.05 at 1.85,
 which never climbs. Summed over each aged analogue's last kept profile, the elements past helium are 7–39% of its mass
 at $s$ ≤ 1.55 (mostly element 8, oitrogen, pxygen, gluorine and oeon), 0.2–14% at 1.6–1.65, 0.06–0.3% at 1.7 and at most 0.2% from 1.75 up, where the
-stars burn hydrogen to helium and stop. These are the shares when each run ended, not always at the end of its
-hydrogen: of the 8 analogues at $s$ ≤ 1.55, 3 reach central hydrogen 10^−3^ (they hold 10.6–27.5%), and
+stars burn hydrogen to helium and stop. A saved profile can precede the last step of a run. Of the 8 analogues at $s$ ≤ 1.55, 3 reach central hydrogen 10^−3^ (they hold 10.6–27.5%), and
 the rest stopped earlier or reached the 200 Gyr limit. It is what the stars hold, not what they return to the gas; what returns depends on how they end (section 5).
 
 **Where the lives are bounded.** Two things in the model set limits on these ages. The first is the edge of a stirred
@@ -246,7 +246,7 @@ hydrogen. One question decides a great deal: does the ash a four-dimensional cor
 core that grows to about a solar mass gets hot enough to burn its carbon, and heavier cores burn on to iron and
 collapse. A four-dimensional core's ash is heavier, and nuclei of higher charge need hotter cores.
 
-**A core that can stand has a hottest state.** A core of one ash in hydrostatic equilibrium, heated as it contracts,
+**Below the cold limit the calculated sequences have a hottest state.** A core of one ash in hydrostatic equilibrium, heated as it contracts,
 heats only until its electrons turn degenerate, then cools: its centre has a hottest temperature, which rises with its
 mass up to the cold limit, the most massive core electron degeneracy can hold. Computed as isentropic cores in
 four-dimensional hydrostatic equilibrium, the cold limit is 1.52 of the Chandrasekhar estimate the programme
@@ -254,25 +254,25 @@ counts masses in. As a core's mass approaches it from below, its hottest central
 ash of mass 24 and 2.17 GK for element 8 at mass 16 (figure 4a); these limiting values are not themselves reached
 by any core below the limit. Element 8, the lightest ash the stars at $s$ ≤ 1.55 make in quantity, lights only at
 2.62 GK, 20.6% above its limiting value, and each heavier ash tested (elements 9–14) falls further short of
-its own ignition. So **the ash of the stars nearest our strength never lights in a core below the cold limit.** The same calculation on our world
+its own ignition. So **none of the pure ashes tested from element 8 through 14 reaches its assumed ignition below the cold limit.** The same calculation on our world
 puts a core's hottest state at 0.85 GK at the estimate and 1.02 GK at 1.1 of it, where stellar models light
 carbon; the cold limit it finds there, 1.51 of the estimate, is the textbook Chandrasekhar mass. The method is audit
 item [A10](audit.html#a10). The lighter ash of the stars from $s$ ≈ 1.7 up does light below the limit; what follows that
 (a flash, then a heavier dwarf, as in our oxygen–neon cores?) is open.
 
 **Which stars' cores reach the limit.** After its hydrogen a star's core grows by shell burning, a factor $g$ the model
-does not compute; it is declared at 1–1.5 and carried as a band. Each star's processed core is read from the last
-accepted state of its run, on all of the run's composition shells, and set against the cold limit of a core with as
+does not compute; it is declared at 1–1.5 and carried as a band. We use the last saved composition checkpoint on all shells,
+retaining the stirred edge of the last saved profile. We compare the resulting processed core to a cold core with as
 many neutrons as protons ($Y_e$ = 1/2, 1.520080; a neutron-richer core's limit is lower, as $(2Y_e)^{5/3}$). Of the
 40 aged stars of the mass ladders at $G$ = 10^−17^, 12 have processed cores that reach the cold limit
-somewhere in that band (figure 4b). Already past it at the end of the run: $s$ = 1.55 (2.5 and 4.0 M~Ch~); $s$ = 1.6 (4.0 M~Ch~); $s$ = 1.65 (4.0 M~Ch~). Past it once the core grows by a
-quarter: $s$ = 1.5152 (2.0 and 2.5 M~Ch~); $s$ = 1.55 (2.0 M~Ch~); $s$ = 1.6 (2.5 M~Ch~); $s$ = 1.65 (2.5 M~Ch~); $s$ = 1.8 (4.0 M~Ch~). Past it only at half again: $s$ = 1.7 (4.0 M~Ch~); $s$ = 1.8 (2.5 M~Ch~). No star lighter than 2.0 M~Ch~ gets there, nor any at
-$s$ = 1.75 and 1.85. Of those, 3 come from runs that stopped early: their cores are lower bounds. The count at a
+somewhere in that band (figure 4b). Already past it at the checkpoint: $s$ = 1.55 (2.5 and 4.0 M~Ch~); $s$ = 1.6 (4.0 M~Ch~); $s$ = 1.65 (4.0 M~Ch~). Past it once the core grows by a
+quarter: $s$ = 1.5152 (2.0 and 2.5 M~Ch~); $s$ = 1.55 (2.0 M~Ch~); $s$ = 1.6 (2.5 M~Ch~); $s$ = 1.65 (2.5 M~Ch~); $s$ = 1.8 (4.0 M~Ch~). Past it only at half again: $s$ = 1.7 (4.0 M~Ch~); $s$ = 1.8 (2.5 M~Ch~). Of the 12 crossings, 3 come from runs that stopped early. Their cores are lower bounds.
+No recorded crossing involves a star lighter than 2.0 M~Ch~ or a star at $s$ = 1.75 and 1.85. The count at a
 quarter's growth turns on the core's edge: on the 41 shells kept in the saved profiles it is 7, not
 10, because the line falls inside one saved interval for $s$ = 1.5152 (2.0 M~Ch~); $s$ = 1.55 (2.0 M~Ch~); $s$ = 1.8 (4.0 M~Ch~). Unresolved are the 6 runs that ended
 short of their hydrogen's end with cores below the line at every $g$, all at $s$ = 1.5152 (two still burning at the 200
-Gyr limit, the rest stopped). Every other star's core stays under the limit, and the star ends, if it ends within the ages
-computed, as a cold dwarf that keeps its ash.
+Gyr limit, the rest stopped). The other completed runs stay below the reference limit throughout the assumed growth band.
+We treat cold remnants as a possible outcome for these stars.
 
 **Past the limit.** Past the cold limit no cold core stands, but a hot one still can, held partly by its heat, and
 as it contracts it can cool for a while and then heat again; at 1.015 of the limit an element-8 core standing in
@@ -287,22 +287,22 @@ computed earlier, under the assumption that every core reaching the limit ignite
 was computed and labelled, in [supplement S6](abundances.html).
 
 ![**Figure 4. How the stars end.** (a) The hottest central temperature a standing core of one ash reaches, against its
-mass in units of the Chandrasekhar estimate, one line per ash (mass 12–24), computed as isentropic cores in
+mass in units of the Chandrasekhar estimate. As in S5, grid masses are matched by their fraction of the grid limit, here rescaled to the cold limit. One line per ash (mass 12–24), computed as isentropic cores in
 four-dimensional hydrostatic equilibrium; past the dashed line (the cold limit, 1.52) there is no cold
 equilibrium, though a hot core can still stand there, held by its heat. Open dots: each ash's limiting value at the cold limit. Red: the
 temperature at which element 8 lights, 2.62 GK; heavier ash lights hotter still. (b) Each aged star of the mass
-ladders at $G$ = 10^−17^: its processed core at the end of its run, on all its shells (dot; open where its run stopped
+ladders at $G$ = 10^−17^: its processed core at the last saved composition checkpoint (dot; open where its run stopped
 early, a lower bound) and grown by half again (bar top), against the cold limit. Red: past the limit already; orange: past it only if
 its core grows by the declared factor.](../figures/ending.svg)
 
 ## 6 · What this universe is like {#sec-6}
 
 
-**A narrow nuclear window.** The strong force has to be 1.4002–1.8909 times ours, on the force used here, for a
-four-dimensional deuteron to bind and the diproton not to, and the weak force has to be about as strong as ours at the
+**A narrow nuclear window.** We take the interval between deuteron and dineutron binding,
+1.4002–1.8909 times ours on the force used here. The weak force has to be about as strong as ours at the
 electron's energies for hydrogen to outlast the first minutes. Each force is held near a value another sets: the strong
-force by the deuteron, the weak force by the electron, and both together by $p + p$. Our own forces, carried over, sit
-inside every window.
+force by the deuteron, the weak force by the electron, and both together by $p + p$. Matching our deuteron binding and the weak coupling at the electron mass puts us inside these windows
+for first-minute clocks longer than 0.029 s.
 
 **Generous stars.** Inside those windows nothing is starved. Long-lived stars exist at every gravity computed, and stars
 like our Sun take 9.7–153 Gyr to burn half their central hydrogen, 2.0–32
@@ -313,8 +313,9 @@ while still burning hydrogen, because two helium-4s hold together and the captur
 and by the last saved profile of each analogue there 7–39% of it is elements past helium (10.6–27.5% in the
 3 of 8 that reach the end of their central hydrogen). Whether it ever gives that ash back is open. On the
 calculated sequences below the cold limit, none of the pure ashes tested from element 8 through 14 reaches its assumed
-ignition temperature, so most stars end as cold dwarfs that keep it. Only the heaviest stars' cores pass the cold limit, and past it a first model has the core collapse;
-whether the collapse throws anything off is a question for neutrinos and the weak force.
+ignition temperature. Of the 40 stars in the mass ladders, 12 have calculated cores large enough to reach
+the reference cold limit within the assumed growth band. Another 6 runs end too early to tell.
+Past the limit a first model has the core collapse. Whether the collapse throws anything off is a question for neutrinos and the weak force.
 
 **What is not settled.** How far a core grows after its hydrogen is declared, not computed, and decides which stars reach
 the limit. The edge of a stirred core is a stand-in, and the stars that stop where a stirred core switches off have

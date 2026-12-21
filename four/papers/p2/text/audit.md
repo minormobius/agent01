@@ -7,7 +7,7 @@
 For an independent auditor with their own code and their own machine. Each item is a self-contained problem, the
 numbers we got, and the tolerance within which we would call it reproduced. Items are ordered by how much the paper
 leans on them. **A1 is what every later number sits on**: each star in the paper is computed at the strength it finds. **A10 is what the paper's ending rests on** (added
-2026-12-20; an hour or two): that no core that can stand lights the ash of the stars nearest our strength. A3, where
+2026-12-20; an hour or two): the pure ashes tested from element 8 through 14 stay below ignition on the calculated subcritical sequences. A3, where
 four-dimensional explosions would put the heavy elements, was the headline until the ignition behind it was withdrawn;
 it now serves the frozen supplement S6. A1, A2, A3, A7, A8 and A9 are cheap (seconds to minutes). A8, added 2026-12-13, decides one nucleus: whether four-dimensional helium-3
 lives, which sorts a third of section 2's map. A4 and A5 take a few hours of a model you may already have. A6 cannot be redone
@@ -34,12 +34,10 @@ for ignition (~7 × 10^27^ kg/m⁴, Fermi momentum ~52 $m_ec$) lies past that, s
 temperature, solved from $P_c = n_ikT + P_e$, read the missing pressure as heat. The solver now widens its bracket,
 refines its quadrature and throws if it cannot match the density (ATOM⁴ selftest 54b holds cold degeneracy to 0.2% at
 Fermi momenta 40–200 $m_ec$ and continuity across the old edge); every ordinary star's pressure is unchanged bit for bit.
-Corrected, the hottest hydrostatic core below the limit reaches about 1.2–1.3 GK, short of the 2.6–7.4 GK the ash
-needs, so **no core ignites its ash below the Chandrasekhar mass**. The explosion's shares, the equilibrium band's
-density, the yields, the galaxy's metals and the second generation's mix all assumed that ignition. They are kept as
-computed and marked conditional throughout (abstract, sections 4–6, status page); what replaces them needs a model of
-the collapse. The book's burning stages below 1.3 GK do not move; its last stage (element 20 ash, 1.44 GK) can no
-longer be reached by a hydrostatic core.
+The original correction used a preliminary temperature estimate, superseded by [A10](#a10).
+The calculated sequences for pure elements 8–14 stay below their assumed ignition thresholds below the cold
+limit. Lighter ash can ignite there. Hot equilibria can persist above the limit. The old explosion shares, yields
+and second-generation mixture depend on the withdrawn ignition and remain conditional in [S6](abundances.html).
 
 **F02 (high): the gas's composition in the four-dimensional equation of state. Fixed in code (2026-12-04); the Ledoux column rerun (2026-12-06), Schwarzschild's (2026-12-08).** Every non-proton charge up to 2
 is counted as helium-4, the electron fraction is always $(1+X)/2$, and the heavy charge is passed where a mass fraction
@@ -552,13 +550,25 @@ cold limit (1.520080) and the margins were recomputed independently and agree. A
 helium is read at each analogue's last kept profile, which is not always the end of its hydrogen; the abstract, section
 4, section 6 and S4 now say so and give the {{ashAfin}} of {{ashAn}} analogues at $s$ ≤ 1.55 that reach central hydrogen
 10^−3^ ({{ashAdone}}). (2) Figure 4b's census depended on where the processed core's edge fell between the 41 shells of a
-kept profile: `cores4.mjs` now reads it from the run's last accepted state on all 401 shells, and the count at a quarter's
+kept profile: `cores4.mjs` now reads the last saved composition checkpoint on all 401 shells, and the count at a quarter's
 growth is {{cG125n}} (it was {{cG125p41}}); at no growth and at half again it is unchanged. The census holds $Y_e$ = 1/2,
 said where it is quoted, and the runs that end short and below the line are named as unresolved. (3) "No core that can
-stand" became "on the calculated sequences below the cold limit"; element 8's limiting value is given as 2.174 GK in the
+stand" became "on the calculated sequences below the cold limit"; element 8's limiting value is given as {{hLim16x}} GK in the
 abstract; the margins say "increase" against the peak and "short" against ignition. (4) The edge comparison is labelled
 as the time to central hydrogen 10^−3^. (5) The live page had not been redeployed after the A10 changes (a board agent's
 push starts no deploy); it is now.
+
+**Release review, 2026-12-21 (Astra).** "Ship after the Figure 1 correction and a short consistency pass." Figure 1's
+dashed line, at the strength where the spin-singlet pair binds on A1's grid, was labelled "diproton binds"; that
+calculation carries no charge, so it is the dineutron's edge. With the protons' $+e^2/r$ the singlet binds only from
+$s$ ≈ 1.955 (Astra by exterior matching; ours, `nuclear.js` `levels` with $E_2/r$ added, 1.955060 at $R$ = 80 fm, the
+dineutron at 1.890930), and at $s$ = 1.90 the dineutron is bound by 0.048 MeV and the diproton is not. The edge is kept
+as a conservative cutoff and named for what it is, in the paper, S2, the strong-force page, the book's nuclei chapter and
+the comparison table; every strength the stars use lies inside it. Astra's patch (applied as proposed) also dates the
+zero-age past-helium statement in section 4, carries the census into section 6, separates the current ending test from
+the frozen return model in Methods 8, the status notice, F01's entry and S6, and places figure 4a's grid samples by the
+fraction of the grid's own limit, as S5's table does; figure 4b now draws the star whose processed core is zero and the
+full longest bar. The census, its 4 / 10 / 12 and the A10 endpoints were reproduced byte for byte.
 
 ## What this sheet does not test
 
@@ -576,7 +586,7 @@ Everything is node 22 with no dependencies, run from the repository root:
 node -e 'import("./four/atom/js/nuclear.js").then(m => console.log(m.window(4, m.MN), m.window(3, m.MN)))'
 # A2 (about 10 minutes; writes four/papers/p2/data/windows.json)
 node four/fusion/tools/windows4.mjs
-# A3 (minutes; since the 2026-12-03 audit it stops: no core below the limit ignites, F01)
+# A3 (minutes; since the 2026-12-03 audit it stops: the assumed ignition was withdrawn, F01)
 node four/fusion/tools/nse4.mjs
 # A4 (hours each; the second is ours)
 node four/atom/tools/nuclei.mjs qbound 4 1.5152 960

@@ -62,7 +62,7 @@ function chips(B, rel) {
   const f = F(), out = [];
   out.push(B > 0.005 ? ["yes", `deuteron binds, ${B.toFixed(2)} MeV`] : ["no", "deuteron doesn't bind"]);
   const he = f.he4.find((h) => Math.abs(h.s - s) < 0.004); if (he) out.push(["yes", `helium-4 binds by ${(-he.E).toFixed(1)} MeV (ours 28.3)`]);
-  out.push(s >= f.window[1] - 1e-4 ? ["no", "diproton binds: the window's edge"] : ["yes", "diproton unbound"]);
+  out.push(s >= f.window[1] - 1e-4 ? ["no", "dineutron binds: the window's conservative edge"] : ["yes", "dineutron unbound"]);
   out.push(B > BETA ? ["yes", `p + p → d e⁺ ν runs${rel > 0 ? `, ×${fmt(rel)}` : ", barely"}`] : B > PEP ? ["half", "only p + e⁻ + p → d ν"] : ["no", "no deuteron from protons"]);
   $("chips").innerHTML = out.map(([c, t]) => `<span class="chip ${c}">${t}</span>`).join("");
   $("verdict").innerHTML = B > BETA

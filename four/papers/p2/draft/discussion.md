@@ -3,11 +3,11 @@
 <!-- Paper 4, section 6 (panel 12 of the storyboard). Every double-braced token is read by build.mjs; write numbers as
      tokens, never by hand. -->
 
-**A narrow nuclear window.** The strong force has to be 1.4002–1.8909 times ours, on the force used here, for a
-four-dimensional deuteron to bind and the diproton not to, and the weak force has to be about as strong as ours at the
+**A narrow nuclear window.** We take the interval between deuteron and dineutron binding,
+1.4002–1.8909 times ours on the force used here. The weak force has to be about as strong as ours at the
 electron's energies for hydrogen to outlast the first minutes. Each force is held near a value another sets: the strong
-force by the deuteron, the weak force by the electron, and both together by $p + p$. Our own forces, carried over, sit
-inside every window.
+force by the deuteron, the weak force by the electron, and both together by $p + p$. Matching our deuteron binding and the weak coupling at the electron mass puts us inside these windows
+for first-minute clocks longer than 0.029 s.
 
 **Generous stars.** Inside those windows nothing is starved. Long-lived stars exist at every gravity computed, and stars
 like our Sun take 9.7–153 Gyr to burn half their central hydrogen, 2.0–32
@@ -18,8 +18,9 @@ while still burning hydrogen, because two helium-4s hold together and the captur
 and by the last saved profile of each analogue there 7–39% of it is elements past helium (10.6–27.5% in the
 3 of 8 that reach the end of their central hydrogen). Whether it ever gives that ash back is open. On the
 calculated sequences below the cold limit, none of the pure ashes tested from element 8 through 14 reaches its assumed
-ignition temperature, so most stars end as cold dwarfs that keep it. Only the heaviest stars' cores pass the cold limit, and past it a first model has the core collapse;
-whether the collapse throws anything off is a question for neutrinos and the weak force.
+ignition temperature. Of the 40 stars in the mass ladders, 12 have calculated cores large enough to reach
+the reference cold limit within the assumed growth band. Another 6 runs end too early to tell.
+Past the limit a first model has the core collapse. Whether the collapse throws anything off is a question for neutrinos and the weak force.
 
 **What is not settled.** How far a core grows after its hydrogen is declared, not computed, and decides which stars reach
 the limit. The edge of a stirred core is a stand-in, and the stars that stop where a stirred core switches off have
