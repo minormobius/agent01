@@ -266,6 +266,9 @@ and only integrates sediment history when needed. The frost grid is the
 independent fixed run. The Conamara regions show nearest synthetic blocks.
 Mean Jupiter geometry uses east-positive longitude and the walker's local
 east/up/south frame. Run node map.test.mjs and node atlas.selftest.mjs.
+For touch regressions, serve public/ and run
+`node map.mobile.test.cjs http://127.0.0.1:8126` with Playwright.
+Set CHROMIUM or WEBKIT to the browser executable to test that engine.
 
 The flotation sensitivity check is a separate follow-up to frozen 0.4.
 From eu run node papers/flotation/study.mjs --check to test the archived

@@ -45,7 +45,8 @@
     border-top: 1px solid #39434d;
     display: flex;
     flex-direction: column;
-    overflow: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
     overflow-anchor: none;
     overscroll-behavior: contain;
     scrollbar-width: thin;
@@ -53,12 +54,15 @@
     padding-bottom: env(safe-area-inset-bottom);
     box-shadow: 0 -4px 20px #0004;
   }
+  /* Stack the pin, survey and legend in normal flow. Only the tray scrolls
+     vertically, even when a point has both a reading and survey controls. */
   #controls > #left,
   #controls > .panel {
     flex: none;
     position: relative;
     inset: auto;
     width: 100%;
+    min-width: 0;
     max-width: none;
     max-height: none;
     transform: none;
@@ -133,6 +137,11 @@
     order: 0;
     padding: 7px 10px;
   }
+  #controls #favorites {
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
   #controls #deck button {
     width: 73px;
     font-size: 11px;
@@ -145,8 +154,7 @@
   #deck i {
     height: 29px;
   }
-  #controls #key:not([hidden]) {
-    display: block;
+  #controls #key {
     order: 1;
     padding-top: 5px;
   }
@@ -192,8 +200,16 @@
   #controls #distance {
     order: -3;
   }
+  #controls :is(#unpin, #closeLayer, #closeSite, #stop, #dismiss) {
+    min-width: 40px;
+    min-height: 40px;
+  }
   #controls #unpin {
-    right: 8px;
+    top: 2px;
+    right: 4px;
+  }
+  #controls #probe h3 {
+    margin-right: 36px;
   }
   #controls #profile canvas {
     max-width: 100%;

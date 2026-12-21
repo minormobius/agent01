@@ -396,29 +396,9 @@ main:has(#distance:not([hidden])) #deck {
   }
 }
 @media (max-width: 809px) {
-  #probePanel {
-    top: auto;
-    bottom: 128px;
-    left: var(--gap);
-    max-height: min(340px, calc(47dvh - 106px));
-    width: min(294px, 100vw - 78px);
-  }
-  main:has(#widget:not([hidden])) #probePanel {
-    bottom: 246px;
-    max-height: calc(100dvh - 395px);
-  }
-  main:has(#probePanel:not([hidden])) #key {
-    display: none;
-  }
   #probe .pointData div {
     gap: 6px;
     flex-wrap: wrap;
-  }
-  #probePanel .leaflet-popup-content {
-    margin: 13px;
-  }
-  #probePanel {
-    scrollbar-width: thin;
   }
   #probePanel .leaflet-popup-content a.surfaceLink {
     margin: 6px 0;
@@ -469,11 +449,6 @@ main:has(#distance:not([hidden])) #deck {
 @media (max-width: 620px) {
   .modes button {
     padding: 0 12px;
-  }
-  #key {
-    width: min(292px, 100vw - 70px);
-  }
-  .modes button {
     gap: 7px;
     font-size: 13px;
   }
@@ -495,7 +470,7 @@ main:has(#distance:not([hidden])) #deck {
     padding: 0 9px;
   }
 }
-@media (max-height: 570px) {
+@media (min-width: 810px) and (max-height: 570px) {
   #probePanel {
     bottom: 90px;
     max-height: calc(100dvh - 170px);
