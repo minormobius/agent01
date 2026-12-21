@@ -150,6 +150,13 @@ export function cleanBody(html, V, statusNoteHtml) {
      recordLinks         html: where the record can be read as JSON
      provenance          html: where this page's copy came from (the app: network or mirror; the static page: built)
      pinned              whether the version's CID is the one the paper points at */
+// A version can name its primary repository once in code.repo. Give the
+// study link the same prominence as the source and PDF on narrow screens.
+export function tangledLink(repo) {
+  if (typeof repo !== "string" || !/^https:\/\/tangled\.org\/[a-z0-9.:-]+\/[a-z0-9._-]+\/?$/i.test(repo)) return "";
+  return ` · <a href="${esc(repo)}" target="_blank" rel="noopener">Code on Tangled</a>`;
+}
+
 export function paperHtml(o) {
   const { paper, v, handle, rkey, refs, doc, body, toc, inlineMd, fileHref } = o;
   const V = v.value, files = V.source.files;
@@ -165,7 +172,7 @@ export function paperHtml(o) {
   // the plain ways in: the text this page was rendered from, the authors' PDF, the record itself
   // rxiv's own print of this page (tools/print.mjs, for the papers this site bakes), or else the browser's
   const print = o.printHref ? `<a href="${esc(o.printHref)}" type="application/pdf">PDF</a>` : `<button type="button" class="linkish" data-print>print or save as PDF</button>`;
-  const get = `<p class="get small">Read it as <a href="${esc(fileHref(doc))}" type="${esc(doc.mimeType)}">source text (${esc(doc.path)})</a>${doc !== entry ? ` · <a href="${esc(fileHref(entry))}">the paper's source (${esc(entry.path)})</a>` : ""} · ${print}${pdf && doc === entry ? ` · <a href="${esc(fileHref(pdf))}" type="application/pdf">the authors' PDF</a>` : ""} · ${o.recordLinks}</p>`;
+  const get = `<p class="get small">Read it as <a href="${esc(fileHref(doc))}" type="${esc(doc.mimeType)}">source text (${esc(doc.path)})</a>${doc !== entry ? ` · <a href="${esc(fileHref(entry))}">the paper's source (${esc(entry.path)})</a>` : ""} · ${print}${tangledLink(V.code?.repo)}${pdf && doc === entry ? ` · <a href="${esc(fileHref(pdf))}" type="application/pdf">the authors' PDF</a>` : ""} · ${o.recordLinks}</p>`;
   const url = `https://rxiv.mino.mobi${docHref(base, V, doc)}`;
   const code = V.code ? `<div class="meta-block"><h4>Code</h4><a href="${esc(V.code.commit && /github\.com/.test(V.code.repo) ? `${V.code.repo}/tree/${V.code.commit}/${V.code.path || ""}` : V.code.repo)}" target="_blank" rel="noopener">${esc(V.code.repo.replace(/^https?:\/\//, ""))}${V.code.path ? "/" + esc(V.code.path) : ""}</a>${V.code.commit ? `<div class="mono small">@ ${esc(V.code.commit.slice(0, 12))}</div>` : ""}${V.code.reproduce ? `<div class="small">rebuild: <code>${esc(V.code.reproduce)}</code></div>` : ""}</div>` : "";
   const links = V.links?.length ? `<div class="meta-block"><h4>Live</h4>${V.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener" class="ext">${esc(l.title || l.url)}</a>`).join("")}</div>` : "";

@@ -21,7 +21,7 @@ export const MIME = {
 };
 export const mime = (p) => MIME[extname(p).toLowerCase()] || "application/octet-stream";
 
-/* the programme's byline: the same three on every paper so far, described as each paper describes them */
+/* Contributors shared by the programme’s papers. Each adapter selects the byline in order. */
 const PRINCIPAL = "did:plc:7zre4plmd5jllccww575j6sb"; // minormobius.bsky.social
 export const PEOPLE = {
   "minor mobius": { name: "minor mobius", kind: "person", did: PRINCIPAL, roles: ["conceptualization", "supervision", "writing-review-editing"], contribution: "Chose the questions, judged the results and directed the work.", corresponding: true },
@@ -281,5 +281,28 @@ export function anaP1() {
   };
 }
 
-export const ADAPTERS = { "four-p1": fourP1, "kata-r1": kataR1, "kata-w1": kataW1, "kata-w2": kataW2, "ana-p1": anaP1 };
+/* Europa Atlas · v1. The preprint is a separate edition from archived draft 0.4.
+   The eight figures, citations and prose are carried verbatim. */
+export function inventingEuropa() {
+  const dir = "eu/papers/rxiv/v1";
+  const paper = readText(`${dir}/paper.md`);
+  const files = [
+    { path: "paper.md", text: paper, role: "document" },
+    { path: "references.json", text: readText(`${dir}/references.json`), role: "bibliography" },
+  ];
+  for (const path of ["histories.png", "pairs.png", "interfaces.png", "freeze.png", "flow.png", "exchange.png", "comparison.png", "reversal.png"])
+    files.push(fileOf(path, `${dir}/${path}`, "figure"));
+  return {
+    title: "Inventing Europa",
+    abstract: section(paper, "Abstract"),
+    authors: [
+      { ...PEOPLE.Astra, contribution: "Reproduced 18 numerical checks on Atlas draft 0.4 and tested the sensitivity of ice motion and vapor release to modeling choices. An AI agent." },
+      PEOPLE["minor mobius"],
+    ],
+    statusNote: "From tidal heating to frost at Conamara Chaos. This preprint incorporates two qualifications from the computational audit of Atlas draft 0.4.",
+    source: { format: "pandoc-markdown", entry: "paper.md", bibliography: "references.json", citationStyle: "author-year", files },
+  };
+}
+
+export const ADAPTERS = { "four-p1": fourP1, "kata-r1": kataR1, "kata-w1": kataW1, "kata-w2": kataW2, "ana-p1": anaP1, "inventing-europa": inventingEuropa };
 void existsSync; void basename;

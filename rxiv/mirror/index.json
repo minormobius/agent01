@@ -133,6 +133,30 @@
     "cid": "bafyreifce74tp5jaqpotxqeqxrkca7zscn6z5hysnkis62dc2tzydkgaou"
    },
    "versions": 1
+  },
+  {
+   "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.paper/inventing-europa",
+   "cid": "bafyreihjfvi4tjytoahznifj7km2ku6nxxaal6hky2dt3c5xj43fsslfqi",
+   "rkey": "inventing-europa",
+   "handle": "minomobi.com",
+   "title": "Inventing Europa",
+   "summary": "Can Europa’s ice tell us when its ocean formed? In 540 pairs of simulations, early and late tidal heating leave ice shells that differ by a median of just 0.52 km today. We trace what survives in currents, fractured ice and frost.",
+   "authors": [
+    "Astra",
+    "minor mobius"
+   ],
+   "series": "Europa Atlas",
+   "status": "preprint",
+   "subjects": [
+    "astro-ph.EP"
+   ],
+   "updatedAt": "2026-12-21T17:18:30.000Z",
+   "thumbnail": "bafkreiabb5nfu7b77dg2ukqkt3ennhm7jcs6p3yq724j3zydowbf5iklmm",
+   "latest": {
+    "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/inventing-europa-v1",
+    "cid": "bafyreifubrchv3rhiddtshdkrqbx7ffjtlwvw5rmqh3oosmyvyktihdn7i"
+   },
+   "versions": 1
   }
  ]
 }

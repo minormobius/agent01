@@ -129,6 +129,71 @@
           "code": { "repo": "https://github.com/minormobius/agent01", "commit": "a0aaf39bea8181ed2d5fd788937a864edd052f0a", "path": "ana/papers/p1", "reproduce": "node ana/papers/p1/build.mjs --check && node ana/papers/p1/test/paper.selftest.mjs" }
         }
       ]
+    },
+    {
+      "rkey": "inventing-europa",
+      "series": "Europa Atlas",
+      "summary": "Can Europa’s ice tell us when its ocean formed? In 540 pairs of simulations, early and late tidal heating leave ice shells that differ by a median of just 0.52 km today. We trace what survives in currents, fractured ice and frost.",
+      "subjects": [
+        "astro-ph.EP"
+      ],
+      "keywords": [
+        "Europa",
+        "ocean worlds",
+        "tidal heating",
+        "ice mechanics",
+        "sublimation"
+      ],
+      "thumbnail": "eu/papers/rxiv/v1/og.jpg",
+      "links": [
+        {
+          "kind": "interactive",
+          "title": "Rotate the current field for draw 110",
+          "url": "https://eu.mino.mobi/map/?globe=1&layer=current&draw=110&onset=0.5&motion=1"
+        },
+        {
+          "kind": "interactive",
+          "title": "Compare early and late tidal heating",
+          "url": "https://eu.mino.mobi/map/?globe=1&edit=1&draw=110"
+        },
+        {
+          "kind": "interactive",
+          "title": "Explore all 4,096 pairs",
+          "url": "https://eu.mino.mobi/paper/#draw-1"
+        },
+        {
+          "kind": "interactive",
+          "title": "Test the effect of infrared exchange",
+          "url": "https://eu.mino.mobi/paper/layers/?ir=0.75&seed=1&heat=default"
+        },
+        {
+          "kind": "home",
+          "title": "Atlas draft 0.4 and audit notes",
+          "url": "https://eu.mino.mobi/paper/"
+        },
+        {
+          "kind": "data",
+          "title": "Archived draft 0.4 models and tables",
+          "url": "https://eu.mino.mobi/paper/europa.zip"
+        }
+      ],
+      "versions": [
+        {
+          "version": 1,
+          "adapter": "inventing-europa",
+          "status": "preprint",
+          "createdAt": "2026-12-21T17:18:30.000Z",
+          "code": {
+            "repo": "https://tangled.org/morphyxmino.bsky.social/inventing-europa",
+            "commit": "b730ba469bde6042c70c9c4a319d84a06b49fd71",
+            "reproduce": "node eu/papers/evolution/verify.mjs && node eu/papers/evolution/build.mjs --check"
+          }
+        }
+      ],
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
     }
   ]
 }

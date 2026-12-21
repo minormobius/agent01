@@ -12,6 +12,7 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { execFileSync } from "node:child_process";
 import { blobCid, recordCid } from "../js/cid.js";
+import { tangledLink } from "../js/page.js";
 import { render, safeUrl } from "../js/pandoc.js";
 import { makeCiter } from "../js/cite.js";
 import { latexToMarkdown, parseBib } from "../js/latex.js";
@@ -20,6 +21,11 @@ const HERE = dirname(new URL(import.meta.url).pathname), RXIV = join(HERE, "..")
 let pass = 0, fail = 0;
 const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.error("✗ " + msg); } };
 const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
+
+const tangled = "https://tangled.org/morphyxmino.bsky.social/inventing-europa";
+ok(tangledLink(tangled).includes(`href="${tangled}"`) && tangledLink(tangled).includes("Code on Tangled"), "Tangled study link beside the PDF");
+for (const other of [undefined, "https://github.com/a/b", "https://tangled.org.example/a/b", "https://tangled.org@other.example/a/b"])
+  ok(!tangledLink(other), "only label Tangled repositories as Tangled");
 
 /* 1 ── CIDs */
 for (const r of readJson(join(HERE, "fixtures/known-records.json")).records)

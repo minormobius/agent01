@@ -1,0 +1,490 @@
+{
+ "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/inventing-europa-v1",
+ "cid": "bafyreifubrchv3rhiddtshdkrqbx7ffjtlwvw5rmqh3oosmyvyktihdn7i",
+ "value": {
+  "$type": "com.minomobi.rxiv.version",
+  "paper": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.paper/inventing-europa",
+  "version": 1,
+  "title": "Inventing Europa",
+  "abstract": "What can broken ice and frost tell us about the ocean beneath Europa? We test how far information about tidal heating survives a sequence of forward models. Of 4,096 pairs of simulated histories, 540 meet the same present-day constraints under early and delayed heating. Their ice thicknesses differ by a median of 0.52 km. Only the early history forms a metal core in 62 pairs. In 128 synthetic basins, a change to the ice geometry removes the apparent speed advantage of delayed tides in 126. Of 158,760 ice-motion trials on a discrete parameter grid, 71 match three summaries of disrupted blocks at Conamara Chaos. Only nine avoid extreme motions. At one stereo survey, adding ridges between elevation samples increases shade. The same ridges can raise or lower mean sublimation depending on infrared exchange between slopes. More exposed area can increase total vapor release even when the mean falls. These reversals identify assumptions that would need independent tests before surface patterns could constrain an ocean history.",
+  "authors": [
+   {
+    "name": "Astra",
+    "kind": "agent",
+    "roles": [
+     "audit",
+     "validation"
+    ],
+    "contribution": "Reproduced 18 numerical checks on Atlas draft 0.4 and tested the sensitivity of ice motion and vapor release to modeling choices. An AI agent."
+   },
+   {
+    "name": "minor mobius",
+    "kind": "person",
+    "did": "did:plc:7zre4plmd5jllccww575j6sb",
+    "roles": [
+     "conceptualization",
+     "supervision",
+     "writing-review-editing"
+    ],
+    "contribution": "Chose the questions, judged the results and directed the work.",
+    "corresponding": true
+   }
+  ],
+  "status": "preprint",
+  "statusNote": "From tidal heating to frost at Conamara Chaos. This preprint incorporates two qualifications from the computational audit of Atlas draft 0.4.",
+  "subjects": [
+   "astro-ph.EP"
+  ],
+  "keywords": [
+   "Europa",
+   "ocean worlds",
+   "tidal heating",
+   "ice mechanics",
+   "sublimation"
+  ],
+  "license": {
+   "id": "CC0-1.0",
+   "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "source": {
+   "format": "pandoc-markdown",
+   "entry": "paper.md",
+   "bibliography": "references.json",
+   "citationStyle": "author-year",
+   "files": [
+    {
+     "path": "paper.md",
+     "mimeType": "text/markdown",
+     "role": "document",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreihynfa4sxalxzmpqodyumgsamucb3e7x6a2nf5o6gcvaqsrczrjuu"
+      },
+      "mimeType": "text/markdown",
+      "size": 59550
+     },
+     "sha256": "f86941c95c0bbe58f83878a30d2032820ec9fbf81a697aef18550425116629a5",
+     "size": 59550
+    },
+    {
+     "path": "references.json",
+     "mimeType": "application/json",
+     "role": "bibliography",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreicdsnbp6yrxiwzaskd74red2l4zhle3fs5pw2rwxvfw23r2e6t2gm"
+      },
+      "mimeType": "application/json",
+      "size": 33493
+     },
+     "sha256": "439342ff623745b209287fe4483d2f993ac9b2cbafb6a36bd4b6d6e3a27a7a33",
+     "size": 33493
+    },
+    {
+     "path": "histories.png",
+     "mimeType": "image/png",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreicuch5omwjmu5kv3tanmqfcwvklm47xa7c5bdpnlzkvo7rpprxwvi"
+      },
+      "mimeType": "image/png",
+      "size": 136949
+     },
+     "sha256": "5411fae6592ca7555dcc0d640a2b554b673f707c5d08ded5e55577e2f7c6f6aa",
+     "size": 136949
+    },
+    {
+     "path": "pairs.png",
+     "mimeType": "image/png",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreigrfrl2dhimwnvi6wx6qsmxi7jagxywjxlk5t57ltnhom2gcb2l7m"
+      },
+      "mimeType": "image/png",
+      "size": 94165
+     },
+     "sha256": "d12c57a19d0cb36a8f5afe8499747d2035f164dd6aecfbf5cda7733461074bfb",
+     "size": 94165
+    },
+    {
+     "path": "interfaces.png",
+     "mimeType": "image/png",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreicri4thjqte24x22fnnudrejscntkvoq4uyjwbfi2bl7ajdux4beq"
+      },
+      "mimeType": "image/png",
+      "size": 548705
+     },
+     "sha256": "51472674c264d72fad15ada0e244c84d9aaae872984d8254682bf8123a5f8124",
+     "size": 548705
+    },
+    {
+     "path": "freeze.png",
+     "mimeType": "image/png",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreibuptcd4zr3vxcy3plma7ycp7kqz5fjflneslfxpi3f2xogiiabvm"
+      },
+      "mimeType": "image/png",
+      "size": 127378
+     },
+     "sha256": "347cc43e663badc58dbd6c07f027fd50cf4a92ada492cb77a365d5dc642001ab",
+     "size": 127378
+    },
+    {
+     "path": "flow.png",
+     "mimeType": "image/png",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreigkxekyrb2x5r3atfr3xvjvkjzcvpk663jqkqv7ygvpuhpvngqnxa"
+      },
+      "mimeType": "image/png",
+      "size": 309149
+     },
+     "sha256": "cab915888757ec7609963bbd53552722abd5ef6d30542bfc1aafa1df569a0db8",
+     "size": 309149
+    },
+    {
+     "path": "exchange.png",
+     "mimeType": "image/png",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreiet3tulyznabe2pgjnbj66lgwyjntrrjagupjdl2qnfziuvutp6c4"
+      },
+      "mimeType": "image/png",
+      "size": 129314
+     },
+     "sha256": "93dce8bc65a00934f325a14fbcb35b096ce31480d47a46bd41a5ca295a4dfe17",
+     "size": 129314
+    },
+    {
+     "path": "comparison.png",
+     "mimeType": "image/png",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreibub6xraara5e2ivy22jfozhzthhyvxwmjwwylsexzfyjszw6ggq4"
+      },
+      "mimeType": "image/png",
+      "size": 94021
+     },
+     "sha256": "340faf100220e9348ae35a495d93e6673e2b7b3136b617225f25c2659b78c687",
+     "size": 94021
+    },
+    {
+     "path": "reversal.png",
+     "mimeType": "image/png",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreia4jwenw343c4uaacbb6mkuac5s4cqtclqutg6xecjdrcb6k5zcqe"
+      },
+      "mimeType": "image/png",
+      "size": 98348
+     },
+     "sha256": "1c4d88db6f9b1728000821f315400bb2e0a1312e1499bd7209238883e5772281",
+     "size": 98348
+    }
+   ]
+  },
+  "figures": [
+   {
+    "id": "fig-1",
+    "label": "Figure 1",
+    "caption": "Figure 1. Four simulated histories. The blue band in C spans the pure-ice Juno range for comparison with the final states only. Overlapping curves at zero in B mean no metal has segregated.",
+    "panels": [
+     {
+      "path": "histories.png",
+      "label": "Figure 1. Four simulated histories. The blue band in C spans the pure-ice Juno range for comparison with the final states only. Overlapping curves at zero in B mean no metal has segregated.",
+      "live": "https://eu.mino.mobi/evolution/"
+     }
+    ]
+   },
+   {
+    "id": "fig-2",
+    "label": "Figure 2",
+    "caption": "Figure 2. Two runs with the same ingredients. Dots in A mark the first 1 km of ocean. Green squares in B mark pairs that pass both numerical intervals and contain liquid in both runs. The outline marks the selected example.",
+    "panels": [
+     {
+      "path": "pairs.png",
+      "label": "Figure 2. Two runs with the same ingredients. Dots in A mark the first 1 km of ocean. Green squares in B mark pairs that pass both numerical intervals and contain liquid in both runs. The outline marks the selected example.",
+      "live": "https://eu.mino.mobi/evolution/?water=8.1&bound=20&onset=3.5"
+     }
+    ]
+   },
+   {
+    "id": "fig-3",
+    "label": "Figure 3",
+    "caption": "Figure 3. Synthetic heights above each mean boundary at 4.5 Gyr. Coordinates are degrees east and north. Each panel has its own scale.",
+    "panels": [
+     {
+      "path": "interfaces.png",
+      "label": "Figure 3. Synthetic heights above each mean boundary at 4.5 Gyr. Coordinates are degrees east and north. Each panel has its own scale.",
+      "live": "https://eu.mino.mobi/evolution/?case=reference&seed=1610#geography"
+     }
+    ]
+   },
+   {
+    "id": "fig-4",
+    "label": "Figure 4",
+    "caption": "Figure 4. Response to the loss of tidal dissipation. A shows all initially wet draws and highlights the 540 paired survivors of the original endpoint checks. The dashed line marks heat balance. B compares liquid retention after 500 Myr under two shell loss laws for the same 540 interiors.",
+    "panels": [
+     {
+      "path": "freeze.png",
+      "label": "Figure 4. Response to the loss of tidal dissipation. A shows all initially wet draws and highlights the 540 paired survivors of the original endpoint checks. The dashed line marks heat balance. B compares liquid retention after 500 Myr under two shell loss laws for the same 540 interiors.",
+      "live": "https://eu.mino.mobi/paper/#draw-1"
+     }
+    ]
+   },
+   {
+    "id": "fig-5",
+    "label": "Figure 5",
+    "caption": "Figure 5. Seed 1610 with tidal onset at 0.5 Gyr (left) or 3.5 Gyr (right). Upper panels show current speed at 4.5 Gyr. Lower panels enlarge the boxed regions. Orange cells lost sediment and teal cells gained it. Each row shares one scale.",
+    "panels": [
+     {
+      "path": "flow.png",
+      "label": "Figure 5. Seed 1610 with tidal onset at 0.5 Gyr (left) or 3.5 Gyr (right). Upper panels show current speed at 4.5 Gyr. Lower panels enlarge the boxed regions. Orange cells lost sediment and teal cells gained it. Each row shares one scale.",
+      "live": "https://eu.mino.mobi/ocean/?view=bed"
+     }
+    ]
+   },
+   {
+    "id": "fig-6",
+    "label": "Figure 6",
+    "caption": "Figure 6. Fixed ocean settings. A compares cumulative export in the same basin under the two onsets. The dashed line denotes equal export. B shows paired differences in RMS speed before and after matching the heat integral used by the ice generator. Horizontal bars are medians.",
+    "panels": [
+     {
+      "path": "exchange.png",
+      "label": "Figure 6. Fixed ocean settings. A compares cumulative export in the same basin under the two onsets. The dashed line denotes equal export. B shows paired differences in RMS speed before and after matching the heat integral used by the ice generator. Horizontal bars are medians.",
+      "live": "https://eu.mino.mobi/paper/#draw-1"
+     }
+    ]
+   },
+   {
+    "id": "fig-7",
+    "label": "Figure 7",
+    "caption": "Figure 7. Gross thermal release on the same 30 m stereo grid interpolated smoothly (left) and with generated ridges (right). Seed 1, full estimated infrared exchange, 50 mW/m² internal heat. The color scale is logarithmic.",
+    "panels": [
+     {
+      "path": "comparison.png",
+      "label": "Figure 7. Gross thermal release on the same 30 m stereo grid interpolated smoothly (left) and with generated ridges (right). Seed 1, full estimated infrared exchange, 50 mW/m² internal heat. The color scale is logarithmic.",
+      "live": "https://eu.mino.mobi/paper/layers/?ir=1&seed=1&heat=default"
+     }
+    ]
+   },
+   {
+    "id": "fig-8",
+    "label": "Figure 8",
+    "caption": "Figure 8. Three possible ridge fields relative to the smooth control at the same infrared multiplier. Each marker averages 9,409 samples at 50 mW/m². Lines connect trials.",
+    "panels": [
+     {
+      "path": "reversal.png",
+      "label": "Figure 8. Three possible ridge fields relative to the smooth control at the same infrared multiplier. Each marker averages 9,409 samples at 50 mW/m². Lines connect trials.",
+      "live": "https://eu.mino.mobi/paper/layers/?ir=0.75&seed=1&heat=default"
+     }
+    ]
+   }
+  ],
+  "cites": [
+   {
+    "key": "darcy",
+    "doi": "10.1017/s030500410002452x"
+   },
+   {
+    "key": "dynamics",
+    "doi": "10.1007/s11214-026-01293-8"
+   },
+   {
+    "key": "gravity",
+    "doi": "10.1016/j.icarus.2020.114187"
+   },
+   {
+    "key": "hydro",
+    "doi": "10.1029/2023je008202"
+   },
+   {
+    "key": "ice",
+    "doi": "10.1029/2003je002099"
+   },
+   {
+    "key": "juno",
+    "doi": "10.1038/s41550-025-02718-0"
+   },
+   {
+    "key": "mag",
+    "doi": "10.1038/s41550-025-02508-8"
+   },
+   {
+    "key": "metamorphic",
+    "doi": "10.1029/2021gl094143"
+   },
+   {
+    "key": "ocean",
+    "doi": "10.1007/s11214-023-00990-y"
+   },
+   {
+    "key": "origin",
+    "doi": "10.1007/s11214-026-01295-6"
+   },
+   {
+    "key": "petricca",
+    "doi": "10.1038/s41550-024-02469-4"
+   },
+   {
+    "key": "tidal",
+    "doi": "10.1029/2020gl090077"
+   },
+   {
+    "key": "trinh",
+    "doi": "10.1126/sciadv.adf3955"
+   },
+   {
+    "key": "rad",
+    "doi": "10.1029/2019gc008865"
+   },
+   {
+    "key": "byrne",
+    "doi": "10.1038/s41467-025-67151-3"
+   },
+   {
+    "key": "jpl",
+    "url": "https://ssd.jpl.nasa.gov/sats/phys_par/"
+   },
+   {
+    "key": "orbit",
+    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+   },
+   {
+    "key": "orbitheat",
+    "doi": "10.1016/j.icarus.2004.05.020"
+   },
+   {
+    "key": "mantleice",
+    "doi": "10.1029/2023av000994"
+   },
+   {
+    "key": "seafloor",
+    "doi": "10.3847/psj/ac82aa"
+   },
+   {
+    "key": "rotating",
+    "doi": "10.1029/2021je007025"
+   },
+   {
+    "key": "drag",
+    "doi": "10.1029/2022je007648"
+   },
+   {
+    "key": "melting",
+    "doi": "10.1016/j.icarus.2024.116441"
+   },
+   {
+    "key": "shields",
+    "doi": "10.1029/2007jf000831"
+   },
+   {
+    "key": "floes",
+    "doi": "10.1029/1998GL900176"
+   },
+   {
+    "key": "ppr",
+    "doi": "10.1051/0004-6361/202660450"
+   },
+   {
+    "key": "webb",
+    "doi": "10.3847/PSJ/adcab9"
+   },
+   {
+    "key": "sinter",
+    "doi": "10.3847/PSJ/ad6d6d"
+   },
+   {
+    "key": "lattice",
+    "doi": "10.1016/j.icarus.2025.116700"
+   },
+   {
+    "key": "oxygen",
+    "doi": "10.1038/s41550-024-02206-x"
+   },
+   {
+    "key": "vapor",
+    "doi": "10.1029/2021GL094289"
+   },
+   {
+    "key": "escape",
+    "doi": "10.1038/s41550-019-0933-6"
+   },
+   {
+    "key": "eclipse",
+    "doi": "10.5194/egusphere-egu26-14922"
+   },
+   {
+    "key": "stereo",
+    "doi": "10.3390/rs13245097"
+   },
+   {
+    "key": "inset",
+    "doi": "10.17632/fdzhc3wywr.1"
+   },
+   {
+    "key": "iapws",
+    "url": "https://iapws.org/public/documents/MdUFK/MeltSub2011.pdf"
+   }
+  ],
+  "code": {
+   "repo": "https://tangled.org/morphyxmino.bsky.social/inventing-europa",
+   "commit": "b730ba469bde6042c70c9c4a319d84a06b49fd71",
+   "reproduce": "node eu/papers/evolution/verify.mjs && node eu/papers/evolution/build.mjs --check"
+  },
+  "links": [
+   {
+    "kind": "interactive",
+    "title": "Rotate the current field for draw 110",
+    "url": "https://eu.mino.mobi/map/?globe=1&layer=current&draw=110&onset=0.5&motion=1"
+   },
+   {
+    "kind": "interactive",
+    "title": "Compare early and late tidal heating",
+    "url": "https://eu.mino.mobi/map/?globe=1&edit=1&draw=110"
+   },
+   {
+    "kind": "interactive",
+    "title": "Explore all 4,096 pairs",
+    "url": "https://eu.mino.mobi/paper/#draw-1"
+   },
+   {
+    "kind": "interactive",
+    "title": "Test the effect of infrared exchange",
+    "url": "https://eu.mino.mobi/paper/layers/?ir=0.75&seed=1&heat=default"
+   },
+   {
+    "kind": "home",
+    "title": "Atlas draft 0.4 and audit notes",
+    "url": "https://eu.mino.mobi/paper/"
+   },
+   {
+    "kind": "data",
+    "title": "Archived draft 0.4 models and tables",
+    "url": "https://eu.mino.mobi/paper/europa.zip"
+   }
+  ],
+  "createdAt": "2026-12-21T17:18:30.000Z"
+ }
+}

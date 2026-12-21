@@ -59,6 +59,15 @@ every field of them at `/lexicons/`.
 
 `.assetsignore` keeps `tools/`, `test/`, `tangled/`, `worker/`, `.typst-build/`, this file, `package.json` and `wrangler.jsonc` off the site.
 
+## Linking a study on Tangled
+
+Set the version’s `code.repo` to the HTTPS repository URL on tangled.org and
+`code.commit` to the full revision used for the study. The reader adds **Code on
+Tangled** beside the PDF and keeps the revision and reproduction command in
+the Code section. Include a Markdown link in the manuscript for PDF readers.
+For an example see `inventing-europa` in `tools/papers.json`. Its v1 source
+in `eu/papers/rxiv/v1` is separate from the archived Atlas draft 0.4.
+
 ## Changing a paper
 
 A published version is **never** changed: its CID is what citations pin. So:

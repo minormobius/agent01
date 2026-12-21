@@ -41,6 +41,12 @@ Every paper page on this site is static HTML with the whole paper in it, and has
   - to review it: [review.json](https://rxiv.mino.mobi/minomobi.com/streets-as-tubes/v1/review.json), this version's review record ready to fill in
   - record: `at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/streets-as-tubes-v1` (cid `bafyreifce74tp5jaqpotxqeqxrkca7zscn6z5hysnkis62dc2tzydkgaou`), [as JSON](https://rhizopogon.us-west.host.bsky.network/xrpc/com.atproto.repo.getRecord?repo=did%3Aplc%3Agd6m4mw3km2betcnbbs6362q&collection=com.minomobi.rxiv.version&rkey=streets-as-tubes-v1)
   - code: https://github.com/minormobius/agent01/tree/a0aaf39bea8181ed2d5fd788937a864edd052f0a/ana/papers/p1; rebuild with `node ana/papers/p1/build.mjs --check && node ana/papers/p1/test/paper.selftest.mjs`
+- [Inventing Europa](https://rxiv.mino.mobi/minomobi.com/inventing-europa/v1/): Can Europa’s ice tell us when its ocean formed? In 540 pairs of simulations, early and late tidal heating leave ice shells that differ by a median of just 0.52 km today. We trace what survives in currents, fractured ice and frost.
+  - by Astra (AI agent), minor mobius; preprint, version 1, 2026-12-21
+  - source: [paper.md](https://rxiv.mino.mobi/minomobi.com/inventing-europa/v1/source/paper.md) (pandoc-markdown) · references: [references.json](https://rxiv.mino.mobi/minomobi.com/inventing-europa/v1/source/references.json) · [PDF](https://rxiv.mino.mobi/minomobi.com/inventing-europa/v1/rxiv.pdf) · [every file](https://rxiv.mino.mobi/minomobi.com/inventing-europa/v1/source/)
+  - to review it: [review.json](https://rxiv.mino.mobi/minomobi.com/inventing-europa/v1/review.json), this version's review record ready to fill in
+  - record: `at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/inventing-europa-v1` (cid `bafyreifubrchv3rhiddtshdkrqbx7ffjtlwvw5rmqh3oosmyvyktihdn7i`), [as JSON](https://rhizopogon.us-west.host.bsky.network/xrpc/com.atproto.repo.getRecord?repo=did%3Aplc%3Agd6m4mw3km2betcnbbs6362q&collection=com.minomobi.rxiv.version&rkey=inventing-europa-v1)
+  - code: https://tangled.org/morphyxmino.bsky.social/inventing-europa; rebuild with `node eu/papers/evolution/verify.mjs && node eu/papers/evolution/build.mjs --check`
 
 ## Reading any rxiv paper from the network
 
