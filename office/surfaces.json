@@ -9864,6 +9864,26 @@
    "discovered": true
   },
   {
+   "id": "rxiv/minomobi.com/inventing-europa",
+   "name": "inventing-europa",
+   "url": "https://rxiv.mino.mobi/minomobi.com/inventing-europa/",
+   "cat": "bluesky",
+   "commits": 0,
+   "age": "hot",
+   "parent": "rxiv/minomobi.com",
+   "discovered": true
+  },
+  {
+   "id": "rxiv/minomobi.com/inventing-europa/v1",
+   "name": "v1",
+   "url": "https://rxiv.mino.mobi/minomobi.com/inventing-europa/v1/",
+   "cat": "bluesky",
+   "commits": 0,
+   "age": "hot",
+   "parent": "rxiv/minomobi.com/inventing-europa",
+   "discovered": true
+  },
+  {
    "id": "rxiv/minomobi.com/rope-4d",
    "name": "rope-4d",
    "url": "https://rxiv.mino.mobi/minomobi.com/rope-4d/",
