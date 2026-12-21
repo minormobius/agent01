@@ -1,0 +1,4 @@
+39c39
+<   if (base.type === 'plc_tombstone') throw Error(`this DID was tombstoned at ${live[at].cid}; there is no document to build on. A higher-ranked key can undo the tombstone within 72 h: pass --prev ${at > 0 ? live[at - 1].cid : '<the op before it>'}. Nothing was signed.`);
+---
+>   if (base.type === 'plc_tombstone') throw Error(`this DID was tombstoned at ${live[at].cid}; there is no document to build on. A higher-ranked key can undo the tombstone within 72 h: pass\n  --prev ${at > 0 ? live[at - 1].cid : '<the op before it>'}\n(the op before the tombstone). Nothing was signed.`);
