@@ -73,3 +73,17 @@ To use the results in the sandbox:
 git fetch origin ana-data && git archive origin/ana-data tmp | tar -x -C /tmp     # → /tmp/tmp/ana-netsearch/…
 TMPDIR=/tmp/tmp node ana/fold/tools/netsearch.mjs report
 ```
+
+## kata's queue (the wing's flow, W2)
+
+The same machinery for `kata/wing4/`'s Python solvers: [`kata.json`](kata.json) is the queue, pushed to
+`claude/kata-lean-track`; [`kata-compute.yml`](../workflows/kata-compute.yml) runs it; results go to the orphan branch
+**`kata-data`** (`tmp/kata-wing4/disc-<tag>.json` and `.npz`, `runs/<run>/<group>/` logs). Differences from the two
+above: commands are `python kata/wing4/<tool>.py <plain words>` (`kata-plan.mjs`), spawned as `python3` by
+`kata-run.mjs`; the work job installs numpy, scipy, scikit-fem and gmsh; and a group holds at most **two** commands,
+because a solve of 140 000 tetrahedra holds about 5 GB. `disc4.py` saves its state every two time units and resumes
+from it, so a run cut at the deadline continues when the queue is pushed again with a new `run` name.
+
+```bash
+git fetch origin kata-data && git archive FETCH_HEAD tmp/kata-wing4 | tar -x -C /tmp     # then copy the .json files into kata/wing4/data/
+```

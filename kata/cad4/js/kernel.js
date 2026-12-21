@@ -24,7 +24,8 @@
    3-volume, centroid, second moments; in 3D the same one dimension down); slice() + mesh() + stl() (a 3D cross-section
    as triangles, exportable); interference() and sweep() (the overlap of two parts, at a pose or along a motion).
 
-   Distances are exact for the primitives, products and revolves, and a lower bound after booleans (enough for sign,
+   Distances are exact for the primitives, products and revolves, a lower bound after booleans and an estimate after
+   `stretch` (a lower bound inside; outside, first-order and exact along the axes, for a ball) (enough for sign,
    for marching, and for the measures, which read only the sign and the near field). */
 
 const EXPR = /^[0-9a-zA-Z_+\-*/(). ]+$/, IDENT = /[a-zA-Z_][a-zA-Z_0-9]*/g;
@@ -124,6 +125,14 @@ export function compile(tree, overrides = {}) {
         const blo = [...A.lo, ...Array(d - A.dim).fill(-INF)], bhi = [...A.hi, ...Array(d - A.dim).fill(INF)];
         return { dim: d, f, lo: blo.map((q, i) => (fin(q) ? q + st[i] * lo[i] : q)), hi: bhi.map((q, i) => (fin(q) ? q + st[i] * hi[i] : q)), name }; }
       case "scale": { const A = kids[0], k = N(n.k); emit(`return ${A.name}(p / ${GN(n.k)}) * ${GN(n.k)};`); const fa = A.f; return { dim: A.dim, f: (x, y, z, w) => fa(x / k, y / k, z / k, w / k) * k, lo: A.lo.map((v) => v * k), hi: A.hi.map((v) => v * k), name }; }
+      case "stretch": { // each axis scaled by its own factor (an ellipse from a disc, an ellipsoid from a ball). Not a true distance: inside, the
+        // normalised distance times the least factor (a lower bound); outside, k0 (k0 − 1) / k1 with k0 = |p/k| and k1 = |p/k²|, exact along the axes
+        const A = kids[0], d = A.dim, ks = [0, 1, 2, 3].map((i) => (i < d && n.k[i] !== undefined ? N(n.k[i]) : 1)), g = [0, 1, 2, 3].map((i) => (i < d && n.k[i] !== undefined ? GN(n.k[i]) : "1.0")), sw = "xyzw".slice(0, d), V = d === 1 ? "float" : `vec${d}`;
+        const gmin = sw.split("").map((c) => `k.${c}`).reduce((a, b) => `min(${a}, ${b})`);
+        emit(`vec4 k = vec4(${g.join(", ")}); vec4 q = p / k; float a = ${A.name}(q); ${V} u = q.${sw}; float k0 = length(u), k1 = length(u / k.${sw}); return a < 0.0 || k1 < 1e-9 ? a * ${gmin} : a * k0 / k1;`);
+        const fa = A.f, km = Math.min(...ks.slice(0, d));
+        const f = (x, y, z, w) => { const q = [x / ks[0], y / ks[1], z / ks[2], w / ks[3]], a = fa(q[0], q[1], q[2], q[3]); if (a < 0) return a * km; let k0 = 0, k1 = 0; for (let i = 0; i < d; i++) { k0 += q[i] * q[i]; k1 += (q[i] / ks[i]) ** 2; } k0 = Math.sqrt(k0); k1 = Math.sqrt(k1); return k1 < 1e-9 ? a * km : (a * k0) / k1; };
+        return { dim: d, f, lo: A.lo.map((v, i) => (fin(v) ? v * ks[i] : v)), hi: A.hi.map((v, i) => (fin(v) ? v * ks[i] : v)), name }; }
       case "round": { const A = kids[0], r = N(n.r); emit(`return ${A.name}(p) - ${GN(n.r)};`); const fa = A.f; return { dim: A.dim, f: (x, y, z, w) => fa(x, y, z, w) - r, lo: A.lo.map((v) => v - r), hi: A.hi.map((v) => v + r), name }; }
       case "shell": { const A = kids[0], t = N(n.t) / 2; emit(`return abs(${A.name}(p)) - ${GN(n.t)} * 0.5;`); const fa = A.f; return { dim: A.dim, f: (x, y, z, w) => Math.abs(fa(x, y, z, w)) - t, lo: A.lo.map((v) => v - t), hi: A.hi.map((v) => v + t), name }; }
       default: throw new Error(`unknown op ${n.op}`);
