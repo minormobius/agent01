@@ -3,7 +3,7 @@
    pipeline.svg beside it. Hand-kept: when a link changes how it stands, change it here and on the methods page.
      node four/papers/p2/figures/pipeline.mjs */
 import { writeFileSync } from "node:fs";
-const ST = { chosen: ["#6b6b6b", "chosen, scanned"], computed: ["#0072B2", "computed (checked on ours)"], carried: ["#E69F00", "partly carried from ours"], declared: ["#CC79A7", "declared choices, a band"], provisional: ["#999999", "provisional, runs pending"] };
+const ST = { chosen: ["#6b6b6b", "chosen, scanned"], computed: ["#0072B2", "computed (checked on ours)"], carried: ["#E69F00", "partly carried from ours"], declared: ["#CC79A7", "declared choices, a band"] };
 const LINKS = [
   ["chosen", "1  The forces", "nucleon strength s · weak G₄ · gravity G (10⁻¹⁷ in effect)", "the windows, scanned"],
   ["computed", "2  Light nuclei", "Monte Carlo to A = 4 · Brink clusters · two mass models", "nuclear.js, brink.js, nuc4.mjs"],

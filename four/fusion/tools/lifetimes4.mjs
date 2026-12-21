@@ -8,7 +8,7 @@
        at the convention's temperature and the network's reference density): helium, helium-3 or past helium
      · the longest-lived star computed and the most massive one that still halves its core in 4.6 Gyr
    Ours as the calibration (OURS=<our zero-age sequence, mainseq.mjs ours → ours.json>): the book's own zero-age Sun's centre
-   burnt by REACLIB (fusion/js/net.js) at fixed T and ρ halves its hydrogen in t½,⊙ (11 Gyr), where the real Sun's centre
+   burnt by REACLIB (fusion/js/net.js) at fixed T and ρ halves its hydrogen in t½,⊙ (10.4 Gyr on the error-controlled burn of 2026-12-14; 11.1 on the loop before), where the real Sun's centre
    took about 4.6, because a core heats and compresses as it burns. So beside the 4.6-Gyr star each sequence also names
    the star whose zero-age core t½ is t½,⊙: our Sun's analogue if 4D cores evolve as ours do (declared).
    Writes papers/p2/data/lifetimes.json.
@@ -49,8 +49,9 @@ async function burn(mass, s, T, rho) {
 let ours = null;
 if (process.env.OURS) { const O = JSON.parse(readFileSync(process.env.OURS, "utf8")).sort((a, b) => a.m - b.m), { rhoOf } = await import("../../atom/js/mainseq.js"), N3 = await import("../js/net.js");
   const i = O.findIndex((r) => r.m >= 1), a = O[i - 1], b = O[i], w = Math.log(1 / a.m) / Math.log(b.m / a.m), li = (x, y) => Math.exp(Math.log(x) * (1 - w) + Math.log(y) * w);
-  const Tc = li(a.Tc, b.Tc), Pc = li(a.Pc, b.Pc), rho = rhoOf(3, Pc, Tc, { X: 0.7, Y: 0.28, Z: 0.02 }) / 1000, t = N3.run({ T: Tc, rho, X0: N3.SUN_X, fuel: "p", until: 0.5, tmax: 1e20, maxSteps: 6000 }).t / GYR;
-  ours = { Tc, rho_gcc: rho, L: li(a.L, b.L), thGyr: t, Teff: li(a.Teff, b.Teff), R: li(a.R, b.R), ...planet(3, G0, 1.98847e30, li(a.R, b.R), li(a.Teff, b.Teff)), stars: O.map((r) => ({ m: +r.m.toFixed(3), Tc: r.Tc, qcc: r.qcc })) }; console.log(`ours: the zero-age Sun's centre ${(Tc / 1e6).toFixed(2)} MK, ${rho.toFixed(1)} g/cm³: core t½ ${t.toFixed(2)} Gyr at fixed T, ρ (the real centre: ~4.6)`); }
+  const Tc = li(a.Tc, b.Tc), Pc = li(a.Pc, b.Pc), rho = rhoOf(3, Pc, Tc, { X: 0.7, Y: 0.28, Z: 0.02 }) / 1000, t = N3.run({ T: Tc, rho, X0: N3.SUN_X, fuel: "p", until: 0.5, tmax: 1e20, maxSteps: 6000 }).t / GYR,
+    tLeg = N3.run({ T: Tc, rho, X0: N3.SUN_X, fuel: "p", until: 0.5, tmax: 1e20, maxSteps: 6000, legacy: true }).t / GYR; // the uncontrolled loop before Astra's A9 audit, for the record
+  ours = { Tc, rho_gcc: rho, L: li(a.L, b.L), thGyr: t, thLegacyGyr: tLeg, Teff: li(a.Teff, b.Teff), R: li(a.R, b.R), ...planet(3, G0, 1.98847e30, li(a.R, b.R), li(a.Teff, b.Teff)), stars: O.map((r) => ({ m: +r.m.toFixed(3), Tc: r.Tc, qcc: r.qcc })) }; console.log(`ours: the zero-age Sun's centre ${(Tc / 1e6).toFixed(2)} MK, ${rho.toFixed(1)} g/cm³: core t½ ${t.toFixed(2)} Gyr at fixed T, ρ (the real centre: ~4.6)`); }
 const PACE2 = ours ? ours.thGyr * GYR : null;
 const files = readdirSync(dir).filter((f) => /^net-.*\.json$/.test(f)), out = [];
 for (const f of files) {

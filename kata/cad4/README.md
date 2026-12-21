@@ -91,7 +91,7 @@ comes back. The fake chain runs its whole path; the lock and both real chains mo
 ## The library
 
 Ball, tesseract, spherinder, cubinder, duocylinder, tiger, ring, and a bracket (plate, blended boss, three drilled
-holes), then thirty assemblies (the picker groups everything by kind: shapes, parts and joints, chains, cloth, bundles and ropes, braids, knots and twist, machines, instruments, buildings) that are the reason to have a 4D workshop:
+holes), then thirty assemblies (the picker groups everything by kind: shapes, parts and joints, chains, cloth, bundles and ropes, braids, knots and twist, machines, instruments, wings, buildings) that are the reason to have a 4D workshop:
 
 - **hinge.** A 4D door turns in a plane about a plane, so the pin is a disc times a square, not a rod. Swung from 0°
   to 150° the leaves never touch; folded flat, or with a pin 0.04 too fat, the fit turns red.
@@ -138,6 +138,16 @@ holes), then thirty assemblies (the picker groups everything by kind: shapes, pa
   one, down to the hand. One parameter, `lift`: the load rises by it, the hand comes down by twice it, the wheels
   turn with the rope, and the rope's length does not change (15.805, to rounding). Twice the travel is half the pull:
   that is built into the rope's path, not measured from forces, which nothing here has.
+- **the wings** (wings; the bodies of `papers/w2`, lengths in chords). A wing is a section in (x, y), the paper's 10%
+  ellipse turned nose up by `alpha`, times a planform in (z, w): `wing` (a disc of radius `a`; `wingspan` is the same
+  body starting in the slice x, z, w, where the planform shows whole), `wingelliptic` (the least-drag wing of the
+  lifting line: one ellipsoid), `wingsheet` and `wingstrip` (the two limits that are our own world; an endless span is
+  drawn 12 chords long), `wingellipse`, `wingrect` and `wingring` (planforms of the paper's section 3 at the round
+  wing's span area). They use **`stretch`** (`k`: a factor per axis; an ellipse from a disc, an ellipsoid from a ball):
+  inside it is a lower bound on the distance, outside k0 (k0 − 1)/k1, which the selftest holds under the true distance
+  for the wing's ellipse. Use it on balls. **The measures are coarse for these**: the wing is a twentieth of a chord
+  thick and eight chords wide, so the page's quick 4-volume reads about 40% high (it converges: 8% high at 80 cells).
+  The paper's figure 1 is drawn from these parts (`papers/w2/figures.mjs`, poses in `wings.mjs`).
 - **hot wire, hot ribbon, ribbon with contacts** (instruments; the bodies of `papers/w1`). A 4D pipe along x whose
   cross-section is a ball, cut open above the `open` slider. The wire lies along w, so the slice you start in shows a
   ball in the stream, which is all the flow sees of it; turn toward w and it is a rod. The ribbon is a disc × disc: a

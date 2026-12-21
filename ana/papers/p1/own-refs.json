@@ -1,0 +1,4 @@
+[
+ {"id": "ana2026vehicle", "type": "report", "title": "Theory of the four-dimensional car: drums, steering, the twist, and lanes, parking and crossings", "author": [{"literal": "ana.mino.mobi"}], "issued": {"date-parts": [[2026]]}, "publisher": "ana.mino.mobi", "genre": "Technical note", "URL": "https://github.com/minormobius/agent01/blob/claude/epic-mayer-y28tpl/ana/drive/VEHICLE.md", "status": "read"},
+ {"id": "four2026atoms", "type": "article", "title": "Choosing a charge law for four dimensions: what 1/r does to atoms and the periodic table", "author": [{"literal": "Claude"}, {"literal": "Astra"}, {"literal": "minor mobius"}], "issued": {"date-parts": [[2026]]}, "container-title": "four.mino.mobi, paper 1 (in preparation)", "URL": "https://four.mino.mobi/papers/p1/draft/paper.html", "status": "read"}
+]

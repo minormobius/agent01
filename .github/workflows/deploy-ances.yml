@@ -1,0 +1,66 @@
+name: Deploy Ancestown
+
+on:
+  push:
+    branches: ['claude/ancestown']
+    paths:
+      - 'ances/**'
+      - '.github/workflows/deploy-ances.yml'
+      - 'scripts/route-dns.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: deploy-ances
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ances
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test the simulation and build the playable page
+        run: |
+          rustup toolchain install 1.90.0 --profile minimal --target wasm32-unknown-unknown
+          export RUSTUP_TOOLCHAIN=1.90.0
+          rustc --edition=2024 --test test.rs -o "$RUNNER_TEMP/tide-test"
+          "$RUNNER_TEMP/tide-test"
+          npm ci
+          npm run wasm
+          npm test
+          npm run build
+          git diff --exit-code --stat -- web/tide.wasm web/heart.wasm index.html
+          mkdir -p dist
+          cp index.html swim.mp4 dist/
+          sed -i "s/<!-- release -->/<!-- $GITHUB_SHA -->/" dist/index.html
+      - name: Ensure DNS for the plain route
+        run: node ../scripts/route-dns.mjs wrangler.jsonc --apply
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_DNS_TOKEN: ${{ secrets.CLOUDFLARE_DNS_TOKEN }}
+      - name: Deploy worker and assets
+        run: npx --yes wrangler@4 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Verify this revision at ances.mino.mobi
+        run: |
+          for attempt in {1..10}; do
+            if curl --max-time 15 -fsS "https://ances.mino.mobi/?v=$GITHUB_SHA" -o "$RUNNER_TEMP/game.html" &&
+              grep -Fq "<!-- $GITHUB_SHA -->" "$RUNNER_TEMP/game.html" &&
+              curl --max-time 15 -fsSI https://ances.mino.mobi/swim.mp4 > "$RUNNER_TEMP/clip" &&
+              grep -qi 'content-type: video/mp4' "$RUNNER_TEMP/clip"; then
+              echo "Ancestown is live at https://ances.mino.mobi/"
+              exit 0
+            fi
+            sleep 8
+          done
+          echo "Ancestown did not serve the expected revision"
+          exit 1

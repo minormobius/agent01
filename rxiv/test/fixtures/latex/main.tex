@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,graphicx,subcaption,booktabs,natbib,hyperref}
+\graphicspath{{fig/}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\Rey}{\mathrm{Re}}
+\DeclareMathOperator{\tr}{tr}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+% a comment line that must not split the paragraph below
+
+\title{A Wire in Four Dimensions:\\ Wakes and Anemometry}
+\author{Ada Lovelace\thanks{Analytical Engine Society} \and Claude \and minor mobius}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compute the wake of a wire in $\R^4$ and find that it ripples at
+$\Rey \approx 191$, below the sphere's $212$~\citep{johnson1999}.
+\end{abstract}
+
+\input{sections/intro}
+
+\section{Method}\label{sec:method}
+The flow obeys
+\begin{equation}
+  \partial_t u + (u\cdot\nabla)u = -\nabla p + \Rey^{-1}\nabla^2 u, \label{eq:ns}
+\end{equation}
+and energy decays as
+\begin{align}
+  E(t) &= \tfrac12 \norm{u}^2 \label{eq:energy}\\
+       &\le E(0)\, e^{-2t/\Rey} \nonumber
+\end{align}
+by Theorem~\ref{thm:decay}. Equation~\eqref{eq:ns} is solved on the grid of
+Table~\ref{tab:grid}; the mesh is shown in Figure~\ref{fig:wake}, panel~\ref{fig:wake-b}.
+Costs 5\% of a run, or \$3. % trailing comment
+
+\begin{theorem}[Decay]\label{thm:decay}
+If $\tr A < 0$ then $\norm{x(t)} \to 0$.
+\end{theorem}
+\begin{proof}
+Trivial.
+\end{proof}
+
+\subsection*{A remark}
+\begin{itemize}
+  \item first, with \emph{emphasis} and \textbf{bold};
+  \item second:
+  \begin{enumerate}
+    \item nested one
+    \item nested two
+  \end{enumerate}
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \begin{subfigure}{0.48\linewidth}
+    \includegraphics[width=\linewidth]{wake-a}
+    \caption{Slice at $w=0$}\label{fig:wake-a}
+  \end{subfigure}
+  \begin{subfigure}{0.48\linewidth}
+    \includegraphics[width=\linewidth]{wake-b}
+    \caption{Slice at $w=0.5$}\label{fig:wake-b}
+  \end{subfigure}
+  \caption{The wake, two slices.}\label{fig:wake}
+\end{figure}
+
+\begin{table}[h]
+  \centering
+  \caption{The grids.}\label{tab:grid}
+  \begin{tabular}{lrr}
+    \toprule
+    Grid & Cells & $\Rey_c$ \\
+    \midrule
+    coarse & 1\,024 & 187 \\
+    fine & \multicolumn{2}{c}{pending} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\appendix
+\section{Proof details}\label{app:proof}
+See \citet[p.~3]{batchelor1967} and \citep[see][ch.~2]{johnson1999,batchelor1967}; also \url{https://example.org/a_b}.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

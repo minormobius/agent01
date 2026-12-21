@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="455" viewBox="0 0 900 455" font-family="DejaVu Sans, sans-serif">
+<title>Projected inviscid energy crosses the free-space minimum at 8.45 chords of clearance</title>
+<rect width="900" height="455" rx="12" fill="#f7fafc"/>
+<text x="34.0" y="39.0" text-anchor="start" font-size="23" fill="#193448" font-weight="700">The same inviscid wake in different measurement windows</text>
+<text x="34.0" y="70.0" text-anchor="start" font-size="16" fill="#193448" font-weight="400">Round wing, a/c = 8. Both the radial and vertical clearances change together.</text>
+<path d="M90.00,368.00 L705.00,368.00" stroke="#d6e0e8" stroke-dasharray="none"/>
+<text x="79.0" y="373.0" text-anchor="end" font-size="14" fill="#193448" font-weight="400">0.94</text>
+<path d="M90.00,328.00 L705.00,328.00" stroke="#d6e0e8" stroke-dasharray="none"/>
+<text x="79.0" y="333.0" text-anchor="end" font-size="14" fill="#193448" font-weight="400">0.96</text>
+<path d="M90.00,288.00 L705.00,288.00" stroke="#d6e0e8" stroke-dasharray="none"/>
+<text x="79.0" y="293.0" text-anchor="end" font-size="14" fill="#193448" font-weight="400">0.98</text>
+<path d="M90.00,248.00 L705.00,248.00" stroke="#587286" stroke-dasharray="none"/>
+<text x="79.0" y="253.0" text-anchor="end" font-size="14" fill="#193448" font-weight="400">1.00</text>
+<path d="M90.00,208.00 L705.00,208.00" stroke="#d6e0e8" stroke-dasharray="none"/>
+<text x="79.0" y="213.0" text-anchor="end" font-size="14" fill="#193448" font-weight="400">1.02</text>
+<path d="M90.00,168.00 L705.00,168.00" stroke="#d6e0e8" stroke-dasharray="none"/>
+<text x="79.0" y="173.0" text-anchor="end" font-size="14" fill="#193448" font-weight="400">1.04</text>
+<path d="M90.00,128.00 L705.00,128.00" stroke="#d6e0e8" stroke-dasharray="none"/>
+<text x="79.0" y="133.0" text-anchor="end" font-size="14" fill="#193448" font-weight="400">1.06</text>
+<text x="92.0" y="393.0" text-anchor="middle" font-size="14" fill="#193448" font-weight="400">6</text>
+<text x="160.0" y="393.0" text-anchor="middle" font-size="14" fill="#193448" font-weight="400">8</text>
+<text x="228.0" y="393.0" text-anchor="middle" font-size="14" fill="#193448" font-weight="400">10</text>
+<text x="296.0" y="393.0" text-anchor="middle" font-size="14" fill="#193448" font-weight="400">12</text>
+<text x="364.0" y="393.0" text-anchor="middle" font-size="14" fill="#193448" font-weight="400">14</text>
+<text x="432.0" y="393.0" text-anchor="middle" font-size="14" fill="#193448" font-weight="400">16</text>
+<text x="500.0" y="393.0" text-anchor="middle" font-size="14" fill="#193448" font-weight="400">18</text>
+<text x="568.0" y="393.0" text-anchor="middle" font-size="14" fill="#193448" font-weight="400">20</text>
+<text x="636.0" y="393.0" text-anchor="middle" font-size="14" fill="#193448" font-weight="400">22</text>
+<text x="704.0" y="393.0" text-anchor="middle" font-size="14" fill="#193448" font-weight="400">24</text>
+<path d="M90.00,123.75 L705.00,123.75" stroke="#4c648d" stroke-dasharray="5 4"/>
+<text x="719.0" y="128.7" text-anchor="start" font-size="14" fill="#4c648d" font-weight="400">Free space 1.0621</text>
+<text x="719.0" y="253.0" text-anchor="start" font-size="14" fill="#193448" font-weight="400">Minimum 1.0000</text>
+<polyline fill="none" stroke-width="3.5" stroke="#076d64" points="92.00,351.30 100.50,336.57 109.00,323.03 117.50,310.57 126.00,299.10 134.50,288.52 143.00,278.76 151.50,269.73 160.00,261.38 168.50,253.65 177.00,246.48 185.50,239.82 194.00,233.63 202.50,227.87 211.00,222.51 219.50,217.50 228.00,212.83 236.50,208.47 245.00,204.38 253.50,200.56 262.00,196.97 270.50,193.61 279.00,190.45 287.50,187.48 296.00,184.69 304.50,182.06 313.00,179.58 321.50,177.24 330.00,175.03 338.50,172.94 347.00,170.97 355.50,169.10 364.00,167.33 372.50,165.66 381.00,164.06 389.50,162.55 398.00,161.12 406.50,159.76 415.00,158.46 423.50,157.23 432.00,156.05 440.50,154.93 449.00,153.86 457.50,152.84 466.00,151.87 474.50,150.94 483.00,150.05 491.50,149.21 500.00,148.39 508.50,147.62 517.00,146.87 525.50,146.16 534.00,145.47 542.50,144.82 551.00,144.19 559.50,143.59 568.00,143.01 576.50,142.45 585.00,141.91 593.50,141.40 602.00,140.90 610.50,140.42 619.00,139.97 627.50,139.52 636.00,139.10 644.50,138.69 653.00,138.29 661.50,137.91 670.00,137.54 678.50,137.19 687.00,136.84 695.50,136.51 704.00,136.19"/>
+<path d="M160.00,261.38 L160.00,368.00" stroke="#9d5634" stroke-dasharray="4 5"/>
+<circle cx="160" cy="261.38" r="5.5" fill="#b64d21"/>
+<text x="172.0" y="284.4" text-anchor="start" font-size="15" fill="#9a401b" font-weight="700">0.9933 at 8 chords</text>
+<path d="M432.00,156.05 L432.00,368.00" stroke="#9d5634" stroke-dasharray="4 5"/>
+<circle cx="432" cy="156.05" r="5.5" fill="#b64d21"/>
+<text x="444.0" y="179.1" text-anchor="start" font-size="15" fill="#9a401b" font-weight="700">1.0460 at 16 chords</text>
+<text x="90.0" y="430.0" text-anchor="start" font-size="15" fill="#193448" font-weight="400">Clearance beyond the rim and above or below the wing (chords)</text>
+<text x="90.0" y="99.0" text-anchor="start" font-size="14" fill="#076d64" font-weight="700">Projected energy / free-space minimum</text>
+</svg>

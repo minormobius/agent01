@@ -1,0 +1,87 @@
+{
+  "cold0.025": {
+    "capacity_on_sweep": 0.192111254467,
+    "capacity_relative_to_sweep": -0.15847373379971852,
+    "capacity_relative_to_service": -0.18333698750274063,
+    "included": 13,
+    "RMS_vs_triangle": 0.39586540204913206,
+    "RMS_vs_idm_on_same_range": 0.12822123803484767,
+    "max_difference_triangle_vs_T": 0.11390255728433885,
+    "low_density_vs_T": [
+      -0.29573320886406373,
+      -0.18086459753158213
+    ],
+    "congested_vs_idm": [
+      -0.024922598369380933,
+      0.013677007329654156
+    ],
+    "triangle_vs_published_max_rel": 0.0018157571855769161,
+    "idm_fd_vs_published_max_rel": 0.0006194198919259319
+  },
+  "warm0.025": {
+    "capacity_on_sweep": 0.159068750731,
+    "capacity_relative_to_sweep": -0.009862092483852392,
+    "capacity_relative_to_service": -0.00987721691678034,
+    "included": 13,
+    "RMS_vs_triangle": 0.455622211205769,
+    "RMS_vs_idm_on_same_range": 0.282288908804693,
+    "max_difference_triangle_vs_T": 0.0101319368566537,
+    "low_density_vs_T": [
+      -0.16424960164598823,
+      -0.010000000000000009
+    ],
+    "congested_vs_idm": [
+      0.19629907253248935,
+      0.48794500217443204
+    ]
+  },
+  "warm0.0125": {
+    "capacity_on_sweep": 0.159071169307,
+    "capacity_relative_to_sweep": -0.009877146901257183,
+    "capacity_relative_to_service": -0.00987721691678034,
+    "included": 13,
+    "RMS_vs_triangle": 0.4556076503198006,
+    "RMS_vs_idm_on_same_range": 0.29046185339192987,
+    "max_difference_triangle_vs_T": 0.004724525647738287,
+    "low_density_vs_T": [
+      -0.16424960164598823,
+      -0.010000000000000009
+    ],
+    "congested_vs_idm": [
+      0.20187261664429257,
+      0.5018716283784357
+    ]
+  },
+  "cold_flow_vs_cold_T": {
+    "capacity_error": -0.18333698750274063,
+    "shape_rms": 0.4446979832087254
+  },
+  "cold_flow_vs_warm_T": {
+    "capacity_error": 0.016316507503410627,
+    "shape_rms": 0.48418280741489594
+  },
+  "warm_flow_vs_cold_T": {
+    "capacity_error": -0.20438500328875242,
+    "shape_rms": 0.4221254567580586
+  },
+  "warm_flow_vs_warm_T": {
+    "capacity_error": -0.00987721691678034,
+    "shape_rms": 0.45558668212637493
+  },
+  "signal_entries": {
+    "cold": [
+      189,
+      192,
+      192,
+      190
+    ],
+    "warm": [
+      189,
+      189,
+      189,
+      189
+    ]
+  },
+  "max_grants_vs_entries_after_warm": 0.0009425070688029447,
+  "clamps": 0
+}

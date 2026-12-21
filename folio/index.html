@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="theme-color" content="#f7f5ee">
+ <meta name="author" content="minormobius">
+ <meta name="description" content="How I Website and So Can You. An illustrated storyboard in two parts. Read the scenes, trace the arguments, and annotate your own copy.">
+ <title>How I Website and So Can You · minormobius</title>
+ <link rel="icon" href="./mark.svg">
+ <link rel="stylesheet" href="./style.css">
+ <link rel="preload" href="./fonts/Newsreader.ttf" as="font" crossorigin>
+ <link rel="preload" href="./fonts/Newsreader-Italic.ttf" as="font" crossorigin>
+ <script src="./app.js" defer></script>
+</head>
+<body>
+<header><div class="bar wrap">
+ <button class="brand" data-do="home"><img src="./mark.svg" width="36" height="36" alt="">Folio</button>
+ <nav aria-label="Sections" id="nav"></nav>
+ <div class="filetools"><button id="saved" aria-label="Storage on this device" title="Saved on this device" data-do="saveInfo"></button><button class="ico" data-do="undo" aria-label="Undo" title="Undo"></button><button class="ico" data-do="redo" aria-label="Redo" title="Redo"></button><button class="export" data-do="export"></button></div>
+</div></header>
+<div id="warn" role="alert"></div>
+<main class="wrap" id="main"><p>Opening the manuscript…</p></main>
+<div id="pop" hidden></div>
+<dialog id="drawer"></dialog>
+<div id="notice" role="status"></div>
+<input id="file" type="file" accept=".json" hidden>
+</body></html>

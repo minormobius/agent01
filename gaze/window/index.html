@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Gazing Window · 64,000 letters of raw DNA</title>
+<meta name="description" content="Pull 64,000 letters of raw DNA from a public database and look at it the way a person can: six reading frames, a self dot plot, repeat lags and strand skew. A first instrument for citizen genome gazing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/gaze.css">
+<style>
+:root { --fwd: #338ced; --rev: #e76624; --stop: #f2b84b; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; padding: 14px 16px; }
+.bar label { display: grid; gap: 5px; font: 500 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.bar input[type=text], .bar input[type=number], select, textarea { font: 400 13px/1.2 var(--mono); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 7px 8px; }
+.bar input[type=text] { width: 15ch; } .bar input[type=number] { width: 13ch; }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 14px; align-items: center; }
+.presets span { font: 500 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+#status { margin: 0; padding: 10px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; min-height: 40px; }
+#status b { color: var(--fg); font-weight: 500; } #status.err { color: var(--orange); }
+.sec { padding: 14px 16px; }
+.sec h2 { font: 600 17px/1.2 var(--display); margin: 0 0 4px; }
+.sec p.how { margin: 0 0 10px; color: var(--muted); font-size: 13px; max-width: 78ch; }
+.sec p.how b { color: var(--fg); font-weight: 500; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 10px; font: 400 12px/1 var(--mono); color: var(--muted); }
+.tools label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; color: var(--fg); }
+.canvaswrap { position: relative; }
+canvas { display: block; width: 100%; }
+#ov { touch-action: pan-y; cursor: crosshair; }
+.tip { position: absolute; pointer-events: none; background: #05070a; border: 1px solid var(--muted); border-radius: 4px; padding: 6px 8px; font: 400 12px/1.4 var(--mono); color: var(--fg); max-width: 300px; z-index: 3; display: none; white-space: pre-line; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
+.key i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; }
+@media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); } }
+#dot { max-width: 520px; cursor: crosshair; }
+.readout { font: 400 12px/1.4 var(--mono); color: var(--muted); margin: 8px 0 0; min-height: 17px; }
+#letters { font: 400 13px/1.25 var(--mono); overflow-x: auto; margin: 0; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; }
+#letters .pos { color: var(--muted); } #letters .aa { color: var(--muted); }
+#letters .st { color: var(--stop); font-weight: 500; } #letters .off { color: var(--line); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chips button { text-align: left; line-height: 1.3; }
+.marks { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.marks li { border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; font-size: 13px; display: flex; gap: 10px; justify-content: space-between; align-items: start; }
+.marks code { font: 400 12px/1.4 var(--mono); color: var(--muted); display: block; }
+.markform { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+.markform textarea { flex: 1 1 260px; min-height: 36px; resize: vertical; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumbs"><a href="../">Genome gazing</a><span>/</span><span>The window</span></nav>
+  <header class="page">
+    <div class="eyebrow">Genome gazing · instrument 1</div>
+    <h1>64,000 letters of raw DNA, and somewhere to look</h1>
+    <p class="lede">Anthropic's <a href="https://conjectures.claude.com/genome-gazing">Claude Conjectures</a> came mostly from handing a model <b>up to 64,000 letters of raw DNA</b>, with its open reading frames and without the organism's name, and asking what is odd about it. This page gives you the same kind of window from the same public archives, drawn four ways a person can read. It runs in your browser and talks only to NCBI. New to reading sequence? <a href="../#start">Take the introduction</a> or <a href="../drill/">do the drills</a> first. Want a different picture of the same letters? <a href="../loom/">Try the loom</a>.</p>
+  </header>
+
+  <section class="panel" aria-label="Choose a window">
+    <form class="bar" id="form">
+      <label>Accession<input type="text" id="acc" value="NC_001416.1" spellcheck="false" autocomplete="off"></label>
+      <label>Start<input type="number" id="start" value="1" min="1"></label>
+      <label>Letters<input type="number" id="len" value="48502" min="500" max="64000"></label>
+      <button class="primary" type="submit">Fetch</button>
+      <label>Or a random window from<select id="sky">
+        <option value="phage">a phage</option><option value="bacterium">a bacterium</option>
+        <option value="archaeon">an archaeon</option><option value="organelle">a mitochondrion or plastid</option>
+      </select></label>
+      <button type="button" id="spin">Spin</button>
+    </form>
+    <div class="presets" id="presets"><span>Start with</span></div>
+    <div class="presets"><label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;font-size:13px"><input type="checkbox" id="blind">Read blind: hide the organism's name and the annotation, as the model reads it. Mark first, then untick.</label></div>
+    <p id="status" role="status" aria-live="polite">Loading…</p>
+  </section>
+
+  <section class="panel sec" aria-label="The window">
+    <h2>The window</h2>
+    <p class="how"><b>Drag</b> across the tracks to zoom, <b>click</b> to read the letters there. Each of the six rows is one way of reading the strand in threes: ticks are stop codons, bars are long stretches with none. A gene is a bar. <b>Untick a stop codon</b> and see whether broken bars fuse: that is what a reassigned codon looks like.</p>
+    <div class="tools">
+      <span>Counts as a stop:</span>
+      <label><input type="checkbox" class="stop" value="TAA" checked>TAA</label>
+      <label><input type="checkbox" class="stop" value="TAG" checked>TAG</label>
+      <label><input type="checkbox" class="stop" value="TGA" checked>TGA</label>
+      <label>Bars from <select id="minorf"><option>150</option><option selected>300</option><option>600</option><option>1200</option></select> letters</label>
+      <button type="button" id="out">Zoom out</button><button type="button" id="all">Whole window</button>
+      <a id="toloom" href="../loom/">See this view as other pictures in the loom</a>
+    </div>
+    <div class="canvaswrap"><canvas id="ov" height="330" aria-label="Annotation, six reading frames, period-3 signal, GC content and GC skew along the window"></canvas><div class="tip" id="tip"></div></div>
+    <div class="key"><span><i style="background:var(--fwd)"></i>forward strand</span><span><i style="background:var(--rev)"></i>reverse strand</span><span><i style="background:var(--muted);width:2px"></i>stop codon</span></div>
+    <div id="dark"></div>
+  </section>
+
+  <div class="two">
+    <section class="panel sec" aria-label="Self dot plot">
+      <h2>The view against itself</h2>
+      <p class="how">A dot where the same short word occurs at two places. <b>Lines parallel to the diagonal</b> are repeats; a tight ladder of them is a tandem array, the shape of a CRISPR locus. <b>Lines across it</b> are a stretch that reappears backwards on the other strand: hairpins, inverted repeats, the ends of mobile DNA.</p>
+      <div class="canvaswrap"><canvas id="dot" aria-label="Dot plot of the current view against itself"></canvas></div>
+      <div class="key"><span><i style="background:var(--fwd)"></i>same direction</span><span><i style="background:var(--rev)"></i>reverse complement</span></div>
+      <p class="readout" id="dotread"></p>
+    </section>
+    <section class="panel sec" aria-label="Repeat lags">
+      <h2>What the view repeats</h2>
+      <p class="how">How much more often a letter equals the letter <i>n</i> places further on than chance allows. Genes put a comb at <b>3, 6, 9</b>. A comb at any other spacing is a tandem repeat with that unit, and a comb where threes should be is worth a second look.</p>
+      <div class="canvaswrap"><canvas id="lag" height="230" aria-label="Excess identity by lag"></canvas><div class="tip" id="lagtip"></div></div>
+      <p class="readout" id="lagread"></p>
+    </section>
+  </div>
+
+  <section class="panel sec" aria-label="The letters">
+    <h2>The letters</h2>
+    <p class="how">The letters, from the place you clicked. Under each line, the three forward readings in amino acids; <span style="color:var(--stop)">*</span> is a stop. The model reads these letters and a list of open reading frames, with no tools and no organism name; the button copies the current view in that form.</p>
+    <div class="tools"><button type="button" id="prev">← back</button><button type="button" id="next">on →</button><button type="button" id="copy">Copy this window as a prompt for Claude</button></div>
+    <pre id="letters" tabindex="0"></pre>
+  </section>
+
+  <section class="panel sec" aria-label="Marks">
+    <h2>Mark what looks odd</h2>
+    <p class="how">A mark records the current view: record, coordinates, what kind of thing, and your words. Marks stay in this browser until you export them. Nothing is sent anywhere.</p>
+    <div class="markform">
+      <select id="tag" aria-label="Kind of oddity">
+        <option>repeat array</option><option>broken reading frame</option><option>open frame nothing annotates</option>
+        <option>inverted repeat</option><option>skew flip</option><option>odd periodicity</option><option>something else</option>
+      </select>
+      <textarea id="note" placeholder="What do you see, and what is the most boring explanation?" aria-label="Note"></textarea>
+      <button type="button" id="mark">Mark this view</button><button type="button" id="export">Export marks</button>
+    </div>
+    <ul class="marks" id="marks"></ul>
+  </section>
+
+  <section class="notes">
+    <div><h2>What this is</h2><p>A first instrument, not a discovery engine. The four displays are standard sequence analysis (frame maps, dot plots, autocorrelation, skew), chosen because <b>eyes are good at them</b>. A mark here is a place to look harder, never a finding.</p></div>
+    <div><h2>What it assumes</h2><p>Stops are the three of the standard code until you say otherwise, and translation under the letters always uses the standard table. Several conjectures in the catalog are exactly cases where <b>that assumption fails</b>, which is why the stops are switches.</p></div>
+    <div><h2>Where it comes from</h2><p>Sequence and annotation: <b>NCBI Nucleotide</b>, through E-utilities, fetched by your browser. Not affiliated with Anthropic or NCBI. Random windows are drawn from RefSeq phages, bacteria, archaea and organelles only. In <a href="https://doi.org/10.64898/2026.12.17.774882">the paper</a>, <b>archaea and bacteria</b> gave the most categorically new leads per report.</p></div>
+  </section>
+</div>
+
+<script type="module">
+import * as G from '../gaze.js';
+
+const E = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/';
+const PRESETS = [
+  { label: 'Phage lambda, whole', acc: 'NC_001416.1', start: 1, len: 48502 },
+  { label: 'The minimal cell (try unticking TGA)', acc: 'CP016816.2', start: 1, len: 64000 },
+  { label: 'Human mitochondrion', acc: 'NC_012920.1', start: 1, len: 16569 },
+  { label: 'A CRISPR array in E. coli', acc: 'NC_000913.3', start: 2872001, len: 12000, view: [2877001, 2879000] },
+];
+const SKIES = {
+  phage: '"Caudoviricetes"[Organism] AND refseq[filter] AND 30000:500000[SLEN]',
+  bacterium: 'bacteria[filter] AND refseq[filter] AND "complete genome"[Title] AND 1000000:12000000[SLEN]',
+  archaeon: 'archaea[filter] AND refseq[filter] AND "complete genome"[Title] AND 500000:8000000[SLEN]',
+  organelle: '(mitochondrion[filter] OR plastid[filter]) AND refseq[filter] AND 15000:400000[SLEN]',
+};
+const $ = id => document.getElementById(id);
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+const S = { acc: '', header: '', start: 1, seq: '', feats: [], frames: [], gc: null, p3: null, view: [0, 0], cursor: 0, dot: null, lag: null };
+const GUT = 46, LINE = 60, LINES = 8;
+
+function setStatus(html, err) { const el = $('status'); el.innerHTML = html; el.classList.toggle('err', !!err); }
+
+async function get(url, as = 'text') {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`NCBI answered ${r.status}`);
+  return as === 'json' ? r.json() : r.text();
+}
+
+async function load(acc, start, len) {
+  acc = acc.trim(); start = Math.max(1, Math.floor(start) || 1); len = Math.max(500, Math.min(G.WINDOW_MAX, Math.floor(len) || G.WINDOW_MAX));
+  setStatus(`Fetching ${fmt(len)} letters of <b>${esc(acc)}</b> from NCBI…`);
+  try {
+    const q = `db=nuccore&id=${encodeURIComponent(acc)}&seq_start=${start}&seq_stop=${start + len - 1}&retmode=text`;
+    const fa = G.parseFasta(await get(`${E}efetch.fcgi?${q}&rettype=fasta`));
+    if (!fa.seq.length) throw new Error('the record came back empty');
+    let feats = [], annotated = true;
+    for (const wait of [450, 1500]) { // E-utilities allows three requests a second without a key; one retry if it pushes back
+      await sleep(wait);
+      try { feats = G.parseFeatureTable(await get(`${E}efetch.fcgi?${q}&rettype=ft`)); annotated = true; break; } catch { annotated = false; }
+    }
+    Object.assign(S, { acc, header: fa.header, start, seq: fa.seq, feats, view: [0, fa.seq.length], cursor: 0 });
+    S.gc = G.gcTracks(S.seq, 500, Math.max(20, Math.round(S.seq.length / 1600)));
+    S.p3 = G.period3(S.seq, 351, Math.max(15, Math.round(S.seq.length / 1600)));
+    $('acc').value = acc; $('start').value = start; $('len').value = S.seq.length;
+    history.replaceState(null, '', `#acc=${encodeURIComponent(acc)}&start=${start}&len=${S.seq.length}`);
+    S.title = fa.header.replace(/^\S+\s*/, '') || acc;
+    S.annNote = feats.length ? fmt(feats.length) + ' annotated features' : annotated ? 'no annotation in this stretch of the record' : 'NCBI did not return the annotation; fetch again to retry';
+    showStatus(); recompute();
+  } catch (e) {
+    setStatus(`Could not load ${esc(acc)}: ${esc(e.message)}. Check the accession, or try again in a moment.`, true);
+  }
+}
+
+async function spin() {
+  const term = SKIES[$('sky').value];
+  setStatus('Picking a record at random…');
+  try {
+    const base = `${E}esearch.fcgi?db=nuccore&retmode=json&term=${encodeURIComponent(term)}`;
+    const count = +(await get(base + '&retmax=0', 'json')).esearchresult.count;
+    if (!count) throw new Error('the search found nothing');
+    await sleep(450);
+    const id = (await get(`${base}&retmax=1&retstart=${Math.floor(Math.random() * Math.min(count, 9990))}`, 'json')).esearchresult.idlist[0];
+    await sleep(450);
+    const doc = (await get(`${E}esummary.fcgi?db=nuccore&retmode=json&id=${id}`, 'json')).result[id];
+    const slen = +doc.slen, len = Math.min(G.WINDOW_MAX, slen);
+    await sleep(450);
+    await load(doc.accessionversion, 1 + Math.floor(Math.random() * Math.max(1, slen - len + 1)), len);
+  } catch (e) { setStatus(`Could not pick a record: ${esc(e.message)}.`, true); }
+}
+
+const blind = () => $('blind').checked;
+function showStatus() {
+  const where = `${esc(S.acc)} ${fmt(S.start)}–${fmt(S.start + S.seq.length - 1)} · ${fmt(S.seq.length)} letters`;
+  setStatus(blind() ? `<b>Name hidden</b> · ${where} · annotation hidden` : `<b>${esc(S.title)}</b> · ${where} · ${S.annNote}`);
+}
+
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+function stops() { return [...document.querySelectorAll('.stop')].filter(c => c.checked).map(c => c.value); }
+
+function recompute() {
+  S.frames = G.sixFrames(S.seq, stops(), +$('minorf').value);
+  const dark = S.feats.length && !blind() ? G.unannotatedOrfs(S.frames, S.feats).slice(0, 6) : [];
+  $('dark').innerHTML = dark.length
+    ? `<p class="how" style="margin:14px 0 0">Long open stretches that no annotation covers, longest first:</p><div class="chips">${dark.map((o, i) => `<button type="button" data-i="${i}">${fmt(S.start + o.start)}–${fmt(S.start + o.end - 1)}<br>frame ${o.label} · ${fmt(o.end - o.start)} letters</button>`).join('')}</div>` : '';
+  $('dark').querySelectorAll('button').forEach(b => b.onclick = () => { const o = dark[+b.dataset.i], pad = Math.round((o.end - o.start) * 0.6); zoom(o.start - pad, o.end + pad); S.cursor = o.start; drawLetters(); });
+  viewChanged();
+}
+
+function zoom(a, b) {
+  const n = S.seq.length;
+  a = Math.max(0, Math.round(a)); b = Math.min(n, Math.round(b));
+  if (b - a < 60) { const m = (a + b) / 2; a = Math.max(0, Math.round(m - 30)); b = Math.min(n, a + 60); }
+  S.view = [a, b]; if (S.cursor < a || S.cursor >= b) S.cursor = a;
+  viewChanged();
+}
+
+let pending = 0;
+function viewChanged() {
+  drawOverview();
+  const [a, b] = S.view, sub = S.seq.slice(a, b), ticket = ++pending;
+  $('toloom').href = `../loom/#acc=${encodeURIComponent(S.acc)}&start=${S.start + a}&len=${b - a}`;
+  setTimeout(() => { // let the tracks paint before the heavier two
+    if (ticket !== pending) return;
+    S.dot = G.dotMatches(sub); S.lag = G.lagIdentity(sub, Math.min(120, sub.length - 1));
+    drawDot(); drawLag();
+  }, 10);
+  drawLetters();
+}
+
+function fit(canvas, h) {
+  const dpr = window.devicePixelRatio || 1, w = canvas.clientWidth;
+  canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); canvas.style.height = h + 'px';
+  const ctx = canvas.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+  return { ctx, w };
+}
+
+const TR = { ruler: 4, ann: 24, frames: 62, p3: 152, gc: 212, skew: 272 }; // track tops
+let sel = null, hoverX = null;
+
+function drawOverview() {
+  const { ctx, w } = fit($('ov'), 330), [a, b] = S.view, pw = w - GUT - 6;
+  const X = p => GUT + (p - a) / (b - a) * pw;
+  const C = { fg: css('--fg'), muted: css('--muted'), line: css('--line'), fwd: css('--fwd'), rev: css('--rev') };
+  ctx.font = '500 10.5px "IBM Plex Mono", monospace'; ctx.textBaseline = 'middle';
+  const label = (t, y) => { ctx.fillStyle = C.muted; ctx.textAlign = 'left'; ctx.fillText(t, 0, y); };
+  // ruler
+  const span = b - a, step = [50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000].find(s => span / s <= 9) || 20000;
+  ctx.textAlign = 'center';
+  for (let p = Math.ceil((S.start + a) / step) * step; p <= S.start + b; p += step) {
+    const x = X(p - S.start); ctx.fillStyle = C.line; ctx.fillRect(x, 16, 1, 310); ctx.fillStyle = C.muted; ctx.fillText(fmt(p), Math.max(GUT + 24, Math.min(w - 30, x)), 9);
+  }
+  ctx.save(); ctx.beginPath(); ctx.rect(GUT, 0, pw, 330); ctx.clip();
+  // annotation
+  const lastLabel = { 1: -1e9, '-1': -1e9 };
+  for (const f of blind() ? [] : S.feats) {
+    if (f.end < a || f.start > b) continue;
+    const x0 = X(f.start), x1 = X(f.end), y = TR.ann + (f.strand === 1 ? 0 : 15);
+    ctx.fillStyle = f.strand === 1 ? C.fwd : C.rev; ctx.globalAlpha = f.type === 'CDS' ? 0.85 : 0.5;
+    ctx.beginPath(); ctx.roundRect(x0 + 1, y, Math.max(1, x1 - x0 - 2), 11, 2); ctx.fill(); ctx.globalAlpha = 1;
+    if (x1 - x0 > 46 && Math.max(x0, GUT) > lastLabel[f.strand]) { lastLabel[f.strand] = x1; ctx.fillStyle = '#05070a'; ctx.textAlign = 'left'; ctx.fillText(f.name.slice(0, Math.floor((x1 - x0 - 8) / 6.4)), Math.max(x0, GUT) + 4, y + 6); }
+  }
+  // six frames
+  S.frames.forEach((fr, i) => {
+    const y = TR.frames + i * 14 + (i > 2 ? 4 : 0);
+    ctx.fillStyle = C.muted; ctx.globalAlpha = span > 20000 ? 0.28 : 0.6;
+    for (const s of fr.stops) if (s >= a - 3 && s <= b) ctx.fillRect(X(s), y, Math.max(1, pw / span * 3), 10);
+    ctx.globalAlpha = 1; ctx.fillStyle = fr.strand === 1 ? C.fwd : C.rev;
+    for (const o of fr.orfs) if (o.end > a && o.start < b) { const x0 = X(o.start), x1 = X(o.end); ctx.beginPath(); ctx.roundRect(x0, y + 2, Math.max(2, x1 - x0), 6, 2); ctx.fill(); }
+  });
+  // line tracks
+  const lineTrack = (xs, ys, top, lo, hi, zero) => {
+    const Y = v => top + 44 - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo || 1) * 40;
+    if (zero !== undefined) { ctx.fillStyle = C.line; ctx.fillRect(GUT, Y(zero), pw, 1); }
+    ctx.strokeStyle = C.fg; ctx.lineWidth = 1.5; ctx.lineJoin = 'round'; ctx.beginPath();
+    let on = false;
+    for (let i = 0; i < xs.length; i++) { if (xs[i] < a - 600 || xs[i] > b + 600) continue; const x = X(xs[i]), y = Y(ys[i]); on ? ctx.lineTo(x, y) : ctx.moveTo(x, y); on = true; }
+    ctx.stroke();
+    return Y;
+  };
+  const max = arr => arr.reduce((m, v) => Math.max(m, v), -Infinity), min = arr => arr.reduce((m, v) => Math.min(m, v), Infinity);
+  const p3hi = Math.max(8, [...S.p3.p].sort((x, y) => x - y)[Math.floor(S.p3.p.length * 0.99)] * 1.2), gclo = Math.floor(min(S.gc.gc) * 20) / 20, gchi = Math.ceil(max(S.gc.gc) * 20) / 20, sk = Math.max(0.1, max(S.gc.skew.map(Math.abs)));
+  lineTrack(S.p3.x, S.p3.p, TR.p3, 0, p3hi, 1);
+  lineTrack(S.gc.x, S.gc.gc, TR.gc, gclo, gchi);
+  lineTrack(S.gc.x, S.gc.skew, TR.skew, -sk, sk, 0);
+  // brush and crosshair
+  if (sel) { ctx.fillStyle = 'rgba(79,209,232,.16)'; ctx.fillRect(Math.min(sel[0], sel[1]), 16, Math.abs(sel[1] - sel[0]), 314); }
+  else if (hoverX !== null) { ctx.fillStyle = C.muted; ctx.fillRect(hoverX, 16, 1, 314); }
+  if (S.cursor >= a && S.cursor <= b) { ctx.fillStyle = css('--accent'); ctx.fillRect(X(S.cursor), 16, 1.5, 314); }
+  ctx.restore();
+  label(blind() ? 'hidden' : 'known', TR.ann + 12);
+  S.frames.forEach((fr, i) => label(fr.label, TR.frames + i * 14 + (i > 2 ? 4 : 0) + 5));
+  label('period', TR.p3 + 16); label('of 3', TR.p3 + 29);
+  label('GC', TR.gc + 16); label(`${Math.round(gclo * 100)}–${Math.round(gchi * 100)}%`, TR.gc + 29);
+  label('GC', TR.skew + 16); label('skew', TR.skew + 29);
+}
+
+function posAt(clientX) { const r = $('ov').getBoundingClientRect(), [a, b] = S.view; return a + (clientX - r.left - GUT) / (r.width - GUT - 6) * (b - a); }
+
+function tipFor(ev) {
+  const p = Math.round(posAt(ev.clientX)), tip = $('tip'), r = $('ov').getBoundingClientRect();
+  if (p < S.view[0] || p >= S.view[1]) { tip.style.display = 'none'; return; }
+  const feat = (blind() ? [] : S.feats).filter(f => p >= f.start && p < f.end).map(f => `${f.name}${f.q.product && f.q.product !== f.name ? ' · ' + f.q.product : ''} (${f.type}, ${f.strand === 1 ? 'forward' : 'reverse'})`);
+  const open = S.frames.map(fr => { const o = fr.orfs.find(o => p >= o.start && p < o.end); return o ? `${fr.label}: open for ${fmt(o.end - o.start)}` : null; }).filter(Boolean);
+  const near = (t, ys) => { let best = 0; for (let i = 1; i < t.length; i++) if (Math.abs(t[i] - p) < Math.abs(t[best] - p)) best = i; return ys[best]; };
+  tip.textContent = [`position ${fmt(S.start + p)}`, ...(feat.length ? feat : S.feats.length && !blind() ? ['nothing annotated here'] : []), ...open,
+    `GC ${(near(S.gc.x, S.gc.gc) * 100).toFixed(0)}% · skew ${near(S.gc.x, S.gc.skew).toFixed(2)} · period-3 ×${near(S.p3.x, S.p3.p).toFixed(1)}`].join('\n');
+  tip.style.display = 'block';
+  const x = ev.clientX - r.left; tip.style.left = Math.max(0, Math.min(x + 12, r.width - 250)) + 'px'; tip.style.top = (ev.clientY - r.top + 16) + 'px';
+}
+
+{
+  const ov = $('ov'); let down = null;
+  ov.addEventListener('pointerdown', e => { down = e.clientX - ov.getBoundingClientRect().left; ov.setPointerCapture(e.pointerId); });
+  ov.addEventListener('pointermove', e => {
+    const x = e.clientX - ov.getBoundingClientRect().left;
+    if (down !== null && Math.abs(x - down) > 5) { sel = [down, x]; $('tip').style.display = 'none'; } else { hoverX = x; tipFor(e); }
+    drawOverview();
+  });
+  const up = e => {
+    if (down === null) return;
+    const r = ov.getBoundingClientRect();
+    if (sel) { const p0 = posAt(r.left + Math.min(...sel)), p1 = posAt(r.left + Math.max(...sel)); sel = null; down = null; zoom(Math.max(S.view[0], p0), Math.min(S.view[1], p1)); return; }
+    down = null; S.cursor = Math.max(0, Math.min(S.seq.length - 1, Math.round(posAt(e.clientX)))); drawOverview(); drawLetters();
+  };
+  ov.addEventListener('pointerup', up);
+  ov.addEventListener('pointercancel', () => { down = null; sel = null; drawOverview(); });
+  ov.addEventListener('pointerleave', () => { hoverX = null; $('tip').style.display = 'none'; if (down === null) drawOverview(); });
+}
+
+function drawDot() {
+  const canvas = $('dot'), side = Math.min(520, canvas.parentElement.clientWidth);
+  canvas.style.width = side + 'px';
+  const { ctx } = fit(canvas, side), [a, b] = S.view, n = b - a, m = 4, pw = side - 2 * m, d = S.dot;
+  ctx.strokeStyle = css('--line'); ctx.lineWidth = 1; ctx.strokeRect(m + .5, m + .5, pw - 1, pw - 1);
+  ctx.beginPath(); ctx.moveTo(m, m); ctx.lineTo(m + pw, m + pw); ctx.stroke();
+  const sz = Math.max(2, pw / n * d.k * 0.5), P = v => m + v / n * pw;
+  for (const [pairs, color] of [[d.fwd, css('--fwd')], [d.inv, css('--rev')]]) {
+    ctx.fillStyle = color;
+    for (let i = 0; i < pairs.length; i += 2) { const x = P(pairs[i]), y = P(pairs[i + 1]); ctx.fillRect(x, y, sz, sz); ctx.fillRect(y, x, sz, sz); }
+  }
+  $('dotread').textContent = `${fmt(n)} letters against themselves, words of ${d.k} · ${fmt(d.fwd.length / 2)} same-direction and ${fmt(d.inv.length / 2)} reverse-complement matches`;
+}
+$('dot').addEventListener('pointermove', e => {
+  const r = $('dot').getBoundingClientRect(), [a, b] = S.view, f = v => fmt(S.start + a + Math.max(0, Math.min(1, (v - 4) / (r.width - 8))) * (b - a));
+  $('dotread').textContent = `across ${f(e.clientX - r.left)} · down ${f(e.clientY - r.top)} · click to read the letters across`;
+});
+$('dot').addEventListener('click', e => { const r = $('dot').getBoundingClientRect(), [a, b] = S.view; S.cursor = Math.round(a + Math.max(0, Math.min(1, (e.clientX - r.left - 4) / (r.width - 8))) * (b - a - 1)); drawOverview(); drawLetters(); });
+
+let lagGeom = null;
+function drawLag() {
+  const { ctx, w } = fit($('lag'), 230), L = S.lag, n = L.lags.length;
+  if (!n) return;
+  const left = 56, top = 14, ph = 180, pw = w - left - 6, bw = pw / n;
+  const hi = Math.max(0.04, ...L.excess), lo = Math.min(0, ...L.excess), Y = v => top + ph - (v - lo) / (hi - lo) * ph;
+  ctx.font = '500 10.5px "IBM Plex Mono", monospace'; ctx.textBaseline = 'middle'; ctx.fillStyle = css('--muted'); ctx.textAlign = 'right';
+  ctx.fillText('+' + (hi * 100).toFixed(0) + ' pts', left - 4, top + 4); ctx.fillText('chance', left - 4, Y(0));
+  ctx.fillStyle = css('--line'); ctx.fillRect(left, Y(0), pw, 1);
+  ctx.fillStyle = css('--fg');
+  L.excess.forEach((v, i) => { const y = Y(Math.max(v, 0)), h = Math.abs(Y(v) - Y(0)); ctx.beginPath(); ctx.roundRect(left + i * bw + 0.5, y, Math.max(1, bw - 1.5), Math.max(1, h), v > 0 && bw > 4 ? [2, 2, 0, 0] : 0); ctx.fill(); });
+  ctx.fillStyle = css('--muted'); ctx.textAlign = 'center';
+  for (let l = 3; l <= n; l += n > 60 ? 12 : 3) ctx.fillText(l, left + (l - 0.5) * bw, top + ph + 12);
+  ctx.fillText('letters apart', left + pw / 2, top + ph + 28);
+  const peaks = L.lags.filter((l, i) => L.excess[i] > 0.015 && L.excess[i] >= (L.excess[i - 1] ?? -1) && L.excess[i] >= (L.excess[i + 1] ?? -1)).sort((x, y) => L.excess[y - 1] - L.excess[x - 1]).slice(0, 5);
+  $('lagread').textContent = peaks.length ? 'Strongest: ' + peaks.map(l => `${l} apart (+${(L.excess[l - 1] * 100).toFixed(1)} pts)`).join(', ') + ` · chance is ${(L.expected * 100).toFixed(1)}%` : 'Nothing repeats beyond chance in this view.';
+  lagGeom = { left, bw, n };
+}
+$('lag').addEventListener('pointermove', e => {
+  if (!lagGeom) return;
+  const r = $('lag').getBoundingClientRect(), i = Math.floor((e.clientX - r.left - lagGeom.left) / lagGeom.bw), tip = $('lagtip');
+  if (i < 0 || i >= lagGeom.n) { tip.style.display = 'none'; return; }
+  tip.textContent = `${i + 1} letters apart\n${S.lag.excess[i] >= 0 ? '+' : ''}${(S.lag.excess[i] * 100).toFixed(1)} points over chance`;
+  tip.style.display = 'block'; tip.style.left = Math.min(e.clientX - r.left + 12, r.width - 190) + 'px'; tip.style.top = (e.clientY - r.top + 14) + 'px';
+});
+$('lag').addEventListener('pointerleave', () => { $('lagtip').style.display = 'none'; });
+
+function drawLetters() {
+  const on = new Set(stops()), from = Math.max(0, Math.min(S.cursor, S.seq.length - 1));
+  let html = '';
+  for (let line = 0; line < LINES; line++) {
+    const p = from + line * LINE; if (p >= S.seq.length) break;
+    const chunk = S.seq.slice(p, p + LINE);
+    html += `<span class="pos">${String(fmt(S.start + p)).padStart(11)}  </span>${chunk}\n`;
+    for (let phase = 0; phase < 3; phase++) {
+      let row = ' '.repeat(13), col = 0;
+      for (let i = p + ((phase - p % 3) + 3) % 3; i + 3 <= S.seq.length && i < p + LINE; i += 3) {
+        const codon = S.seq.substr(i, 3), aa = G.translate(codon), at = i - p + 1;
+        if (at >= LINE) break;
+        row += ' '.repeat(at - col) + (aa === '*' ? `<span class="${on.has(codon) ? 'st' : 'off'}">*</span>` : aa); col = at + 1;
+      }
+      html += `<span class="aa"><span class="pos">${('+' + (phase + 1)).padStart(11)}</span>${row.slice(11)}</span>\n`;
+    }
+    html += '\n';
+  }
+  $('letters').innerHTML = html;
+}
+
+// The form the paper describes for a gazing pass: the sequence and its ORFs, no tools, no
+// organism name, and the instruction quoted in its Methods. Positions count from the view's
+// first letter, because the record's coordinates would name the organism.
+function prompt() {
+  const [a, b] = S.view, sub = S.seq.slice(a, b), min = +$('minorf').value;
+  const orfs = G.sixFrames(sub, stops(), min).flatMap(fr => fr.orfs.map(o => `${fr.label}\t${o.start + 1}\t${o.end}\t${Math.floor((o.end - o.start) / 3)} codons`));
+  return `Below are ${fmt(b - a)} letters of raw DNA, then its open reading frames. The source organism is deliberately not named, and you should use no tools.\n\n` +
+    'Report anything that seems novel, unusual, interesting or previously undescribed. For each observation give its coordinates, a score for interest from 1 to 5, the most boring explanation, and one check in public data that would tell the two apart.\n\n' +
+    `>window 1-${b - a}\n` + sub.replace(/(.{70})/g, '$1\n') +
+    `\n\nOpen reading frames (stop to stop, at least ${min} letters, stops ${stops().join(' ') || 'none'}; frame, start, end, length):\n` + orfs.join('\n') + '\n';
+}
+
+const KEY = 'gaze.marks.v0';
+const marks = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
+function drawMarks() {
+  const list = marks();
+  $('marks').innerHTML = list.map((m, i) => `<li><div><b>${esc(m.tag)}</b> ${esc(m.note)}<code>${esc(m.accession)} ${fmt(m.start)}–${fmt(m.end)} · ${esc(m.created.slice(0, 10))}</code></div><span><button type="button" data-go="${i}">look</button> <button type="button" data-del="${i}">remove</button></span></li>`).join('');
+  $('marks').querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const l = marks(); l.splice(+b.dataset.del, 1); localStorage.setItem(KEY, JSON.stringify(l)); drawMarks(); });
+  $('marks').querySelectorAll('[data-go]').forEach(b => b.onclick = async () => { const m = list[+b.dataset.go]; if (m.accession !== S.acc || m.start < S.start || m.end > S.start + S.seq.length) await load(m.accession, m.window[0], m.window[1]); zoom(m.start - S.start, m.end - S.start + 1); $('ov').scrollIntoView({ block: 'center' }); });
+}
+
+$('form').addEventListener('submit', e => { e.preventDefault(); load($('acc').value, +$('start').value, +$('len').value); });
+$('spin').onclick = spin;
+PRESETS.forEach(p => { const b = document.createElement('button'); b.type = 'button'; b.textContent = p.label; b.onclick = async () => { await load(p.acc, p.start, p.len); if (p.view && S.acc === p.acc) zoom(p.view[0] - S.start, p.view[1] - S.start); }; $('presets').append(b); });
+document.querySelectorAll('.stop').forEach(c => c.onchange = recompute);
+$('minorf').onchange = recompute;
+$('blind').onchange = () => { showStatus(); recompute(); };
+$('out').onclick = () => { const [a, b] = S.view, h = (b - a) / 2; zoom(a - h, b + h); };
+$('all').onclick = () => zoom(0, S.seq.length);
+$('prev').onclick = () => { S.cursor = Math.max(0, S.cursor - LINE * LINES); drawOverview(); drawLetters(); };
+$('next').onclick = () => { S.cursor = Math.min(S.seq.length - 1, S.cursor + LINE * LINES); drawOverview(); drawLetters(); };
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText(prompt()); $('copy').textContent = 'Copied: positions count from the view\'s first letter'; } catch { $('copy').textContent = 'Copy blocked by the browser'; } setTimeout(() => $('copy').textContent = 'Copy this window as a prompt for Claude', 3200); };
+$('mark').onclick = () => {
+  const [a, b] = S.view, l = marks();
+  l.unshift({ schema: 'gaze.mark/0', accession: S.acc, start: S.start + a, end: S.start + b - 1, window: [S.start, S.seq.length], tag: $('tag').value, note: $('note').value.trim(), stops: stops(), blind: blind(), created: new Date().toISOString() });
+  localStorage.setItem(KEY, JSON.stringify(l)); $('note').value = ''; drawMarks();
+};
+$('export').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(marks(), null, 2)], { type: 'application/json' })); a.download = 'gaze-marks.json'; a.click(); };
+let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (S.seq) { drawOverview(); drawDot(); drawLag(); } }, 120); });
+
+drawMarks();
+const h = new URLSearchParams(location.hash.slice(1));
+if (h.get('acc')) load(h.get('acc'), +h.get('start') || 1, +h.get('len') || G.WINDOW_MAX); else load(PRESETS[0].acc, PRESETS[0].start, PRESETS[0].len);
+window.gaze = S; window.gazePrompt = prompt; // for the console, and for the browser check
+</script>
+</body>
+</html>

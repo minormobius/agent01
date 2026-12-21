@@ -54,8 +54,13 @@ function four(Grel, rnp, s = 1.5152, ff = 1) {
 const EPS4 = existsSync(path.join(here, "../../fusion/eps4.json")) ? JSON.parse(readFileSync(path.join(here, "../../fusion/eps4.json"), "utf8")) : null;
 function lookup(tab, key, T, rho) {
   const lT = tab.T.map(Math.log), lR = tab.rho.map(Math.log), x = Math.log(T), y = Math.log(rho), at = (i, j) => { const v = tab.grid[i][j][key]; return v == null || !(v > 0) ? null : Math.log(v); };
-  const idx = (g, v) => { let i = 0; while (i < g.length - 2 && g[i + 1] < v) i++; return [i, (v - g[i]) / (g[i + 1] - g[i])]; };
-  const [i, u] = idx(lT, x), [j, w] = idx(lR, y), c = [at(i, j), at(i + 1, j), at(i, j + 1), at(i + 1, j + 1)];
+  // outside the grid, extrapolate from a bracket at least 1/15 decade wide (2026-12-15: on the 60-a-decade T grid the
+  // last cell's slopes, carried 1.7 decades to the first star's 5 GK bracket, let the cross term run away; 1/15 decade
+  // was the old grid's spacing, so outside the grid the law extrapolates as it did); inside, the cell itself
+  const idx = (g, v) => { const n = g.length, B = Math.max(1, Math.ceil(Math.log(10) / 15 / (g[1] - g[0]) - 1e-9));
+    if (v > g[n - 1]) return [n - 1 - B, (v - g[n - 1 - B]) / (g[n - 1] - g[n - 1 - B]), n - 1]; if (v < g[0]) return [0, (v - g[0]) / (g[B] - g[0]), B];
+    let i = 0; while (i < n - 2 && g[i + 1] < v) i++; return [i, (v - g[i]) / (g[i + 1] - g[i]), i + 1]; };
+  const [i, u, i1] = idx(lT, x), [j, w, j1] = idx(lR, y), c = [at(i, j), at(i1, j), at(i, j1), at(i1, j1)];
   if (c.some((v) => v == null)) { if (key === "th") return Infinity; for (let q = 0; q < 4; q++) if (c[q] == null) c[q] = Math.log(1e-300); } // a core that never halved; a cell that never burnt
   return Math.exp(c[0] * (1 - u) * (1 - w) + c[1] * u * (1 - w) + c[2] * (1 - u) * w + c[3] * u * w);
 }
@@ -64,7 +69,9 @@ function fourNet(Grel, s, mass = "ladder", ff = 1) {
   const tab = EPS4.models[mass]?.[s]; if (!tab) throw new Error(`eps4.json has no ${mass} model at s = ${s}`);
   const T0 = EPS4.T, R0 = EPS4.rho, t = { T: T0, rho: R0, grid: tab.grid }, comp = { X: 0.75, Y: 0.25, Z: 0 };
   const eps = (rho, T) => (T < T0[0] || !(rho > 0) ? 0 : lookup(t, "eps", T, rho)), th = (rho, T) => lookup(t, "th", T, rho);
-  return { d: 4, G: G0 * Grel, comp, eps, th, kappa: ff > 0 ? kappaFF4(comp, ff) : kappaLens4(comp), ff, Mch: BU.chandraMass(4, { G: G0 * Grel, mue: 2 }), mass, s };
+  // Ttop: the first star's bracket stops at the table's top (2026-12-15: past it the law is extrapolated, and at s 1.5152,
+  // where the hot corner flattens ε̄ in ρ, 1.7 decades of extrapolation to 5 GK left no crossing, so no first star)
+  return { d: 4, G: G0 * Grel, comp, eps, th, Ttop: T0.at(-1), kappa: ff > 0 ? kappaFF4(comp, ff) : kappaLens4(comp), ff, Mch: BU.chandraMass(4, { G: G0 * Grel, mue: 2 }), mass, s };
 }
 // the first star: for each size and concentration factor, the core temperature at which burning meets what light can
 // carry (a diffusion estimate), then Newton from there
@@ -72,7 +79,7 @@ function firstStar(o, M) {
   const mu = 1 / (2 * o.comp.X + 0.75 * o.comp.Y), tries = [];
   for (const cR of [0.5, 0.25, 1, 0.12]) for (const cc of [10, 30, 3]) {
     const at = (Tc) => { const R = (cR * o.G * M * mu * SI.mu) / (SI.k * Tc), rhoc = (cc * M) / ((Math.PI ** 2 / 2) * R ** 4); return { R, rhoc, Ld: 2 * Math.PI ** 2 * R ** 2 * (SI.c / (4 * o.kappa(rhoc, Tc) * rhoc)) * aRad(4) * Tc ** 5 * 0.1, Le: o.eps(rhoc, Tc) * M * 0.3 }; };
-    let lo = 2e6, hi = 5e9; if (!(at(hi).Le > at(hi).Ld)) continue; for (let i = 0; i < 60; i++) { const m = Math.sqrt(lo * hi); if (at(m).Le < at(m).Ld) lo = m; else hi = m; }
+    let lo = 2e6, hi = o.Ttop ?? 5e9; if (!(at(hi).Le > at(hi).Ld)) continue; for (let i = 0; i < 60; i++) { const m = Math.sqrt(lo * hi); if (at(m).Le < at(m).Ld) lo = m; else hi = m; }
     const Tc = Math.sqrt(lo * hi), q = at(Tc); tries.push([Math.log((q.rhoc * SI.k * Tc) / (mu * SI.mu)), Math.log(Tc), Math.log(q.R), Math.log(q.Ld)]); }
   for (const g of tries) for (const dT of [0, -0.2, 0.2]) { const s = star({ ...o, M }, [g[0], g[1] + dT, g[2], g[3]]); if (s.ok) return s; }
   // a burning law with a kink (the network's, where one channel gives way to another) can leave the diffusion estimate
@@ -108,15 +115,20 @@ if (!MAIN) { /* imported */ } else if (cmd === "ours") {
   const a = firstStar(o, o.Mch), s0 = a && toPinned({ ...o, M: o.Mch }, a);
   if (!s0 || !s0.ok) { save(file, { Grel, rnp, s, ff, ...(net ? { mass: o.mass, net: true } : {}), rows, fail: s0?.why ?? "no first star" }); process.exit(0); }
   rows.push(row(o, 1, o.Mch, s0)); console.log(`1 M_Ch: L ${s0.L.toExponential(3)} W, Tc ${(s0.Tc / 1e6).toFixed(2)} MK, Teff ${teff(4, s0).toFixed(0)} K${net ? `, core t½ ${rows[0].th == null ? "never (not by 1e22 s)" : (rows[0].th / 3.156e16).toPrecision(3) + " Gyr"}` : ""}`);
-  // walk down and up from M_Ch; where a step fails, try smaller ones (up to three halvings of the step in ln M), keeping
+  // walk down and up from M_Ch; where a step fails, try smaller ones (up to five halvings of the step in ln M), keeping
   // only the target masses in the table
   for (const ms of [[0.8, 0.63, 0.5, 0.4, 0.32, 0.25, 0.2, 0.16, 0.13], [1.25, 1.6, 2, 2.5, 3.2, 4, 5]]) {
     let hist = [{ m: 1, p: s0.p }], fq = (q) => s0.f(q * o.Mch), stop = false;
     const step = (m) => { const M = m * o.Mch, [x, y] = hist.length >= 2 ? hist.slice(-2) : [null, hist[0]], t = x ? Math.log(m / y.m) / Math.log(y.m / x.m) : 0;
       const st = nextPinned({ ...o, M }, x ? y.p.map((v, i) => v + t * (v - x.p[i])) : y.p, fq); if (!st.ok) return st;
       hist.push({ m, p: st.p }); const fp = st.f; fq = (q) => fp(q * M); return st; };
-    const reach = (m, depth) => { const st = step(m); if (st.ok || depth >= 3) return st; const prev = hist.at(-1).m, mid = Math.sqrt(prev * m), a = reach(mid, depth + 1); return a.ok ? reach(m, depth + 1) : a; };
-    for (const m of ms) { if (stop) break; const st = reach(m, 0); if (!st.ok) { console.log(`${m} M_Ch: stopped (${st.why})`); stop = true; break; }
+    const reach = (m, depth) => { const st = step(m); if (st.ok || depth >= 5) return st; const prev = hist.at(-1).m, mid = Math.sqrt(prev * m), a = reach(mid, depth + 1); return a.ok ? reach(m, depth + 1) : a; };
+    // where the walk still stalls, start that star afresh (the first star's way: a diffusion estimate, then pinned) and
+    // walk on from it; a ladder that never stalled is unchanged
+    for (const m of ms) { if (stop) break; let st = reach(m, 0);
+      if (!st.ok) { const M = m * o.Mch, a = firstStar(o, M), f = a && toPinned({ ...o, M }, a);
+        if (f?.ok) { console.log(`${m} M_Ch: walk stalled (${st.why}${st.res != null ? `, residual ${st.res.toExponential(1)}` : ""}); started afresh`); hist = [{ m, p: f.p }]; fq = (q) => f.f(q * M); st = f; } }
+      if (!st.ok) { console.log(`${m} M_Ch: stopped (${st.why}${st.res != null ? `, residual ${st.res.toExponential(1)}` : ""})`); stop = true; break; }
       rows.push(row(o, m, m * o.Mch, st)); console.log(`${m} M_Ch: L ${st.L.toExponential(3)} W, R ${st.R.toExponential(3)} m, Tc ${(st.Tc / 1e6).toFixed(2)} MK, Teff ${teff(4, st).toFixed(0)} K${net ? `, core t½ ${rows.at(-1).th == null ? "never (not by 1e22 s)" : (rows.at(-1).th / 3.156e16).toPrecision(3) + " Gyr"}` : ""}`); } }
   save(file, { Grel, rnp, s, ff, ...(net ? { mass: o.mass, net: true } : {}), Mch: o.Mch, Qpp: o.Qpp, Qaa: o.Qaa, rows: rows.sort((p, q) => p.m - q.m) });
 } else if (cmd === "bake") {

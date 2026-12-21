@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>seven around — equilateral triangles, seven at every corner</title>
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#93456b">
+<meta name="description" content="Unit equilateral triangles, seven at every corner, never passing through each other. Fold rules that run into themselves, a lattice sheet that provably stops after four layers, three surfaces that go on forever, a mason that works out a habit and then never stops, and what changes in four dimensions, where a single corner can be knotted.">
+
+<style>
+:root {
+  --bg: #f9f7f8;
+  --fg: #231f22;
+  --muted: #776f74;
+  --rule: #dcd4d8;
+  --accent: #93456b;
+  --accent-faint: rgba(147, 69, 107, 0.13);
+  --accent-tint: rgba(147, 69, 107, 0.06);
+  --panel: #f1edef;
+  --stage: #e9e4e7;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Menlo, monospace;
+  --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --good: #2a6a4a;
+  --bad: #b04030;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #120f11;
+    --fg: #e4dde1;
+    --muted: #978d93;
+    --rule: #372f33;
+    --accent: #e29ac0;
+    --accent-faint: rgba(226, 154, 192, 0.16);
+    --accent-tint: rgba(226, 154, 192, 0.07);
+    --panel: #1a1619;
+    --stage: #0b090a;
+    --good: #6ec48f;
+    --bad: #e07a6c;
+  }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: var(--bg); color: var(--fg);
+  font-family: var(--serif); line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+.app { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+.top { flex: 1.25 1 0; min-height: 0; display: flex; flex-direction: column; }
+.panel {
+  flex: 1 1 0; min-height: 0;
+  display: flex; flex-direction: column;
+  background: var(--panel); border-top: 1px solid var(--rule);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.head {
+  display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap;
+  padding: 0.55rem 0.9rem 0.45rem; padding-top: calc(0.55rem + env(safe-area-inset-top));
+}
+.crumb { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+.crumb:hover { color: var(--accent); }
+h1 { margin: 0; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
+.tagline { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-left: auto; }
+
+.stage { position: relative; flex: 1 1 0; min-height: 0; background: var(--stage); }
+canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+canvas:active { cursor: grabbing; }
+.verdict {
+  position: absolute; left: 0.7rem; bottom: 0.6rem;
+  font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.04em;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  border: 1px solid var(--rule); border-radius: 999px;
+  padding: 0.22rem 0.6rem; pointer-events: none;
+  max-width: calc(100% - 1.4rem); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.verdict.good { color: var(--good); }
+.verdict.bad { color: var(--bad); }
+.hint {
+  position: absolute; right: 0.7rem; top: 0.5rem;
+  font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.06em;
+  color: var(--muted); pointer-events: none; text-transform: uppercase;
+  transition: opacity 0.6s; opacity: 1;
+}
+.hint.gone { opacity: 0; }
+.nogl { position: absolute; inset: 0; display: grid; place-items: center; padding: 2rem; text-align: center; font-size: 0.85rem; color: var(--muted); }
+
+nav.tabs { display: flex; gap: 0; border-bottom: 1px solid var(--rule); flex: 0 0 auto; }
+.tab {
+  flex: 1 1 0; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.08em;
+  text-transform: uppercase; background: none; border: none;
+  border-bottom: 2px solid transparent; color: var(--muted);
+  padding: 0.55rem 0.1rem; cursor: pointer; margin-bottom: -1px; min-height: 2.4rem;
+}
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); background: var(--accent-tint); }
+.panes { flex: 1 1 0; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.pane { display: none; padding: 0.6rem 0.9rem 1rem; }
+.pane.active { display: block; }
+
+.ask { font-size: 0.86rem; margin: 0 0 0.55rem; }
+.modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.3rem; margin-bottom: 0.5rem; }
+.modes.three { grid-template-columns: repeat(3, 1fr); }
+.modes.five { grid-template-columns: repeat(5, 1fr); }
+.modes.five .act { padding-left: 0.2rem; padding-right: 0.2rem; }
+.knob { display: grid; grid-template-columns: 4.6rem 1fr 3.6rem; align-items: center; gap: 0.4rem; margin: 0.18rem 0; }
+.knob label { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.knob output { font-family: var(--mono); font-size: 0.64rem; text-align: right; color: var(--fg); }
+.knob[hidden] { display: none; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 1.8rem; background: none; margin: 0; }
+input[type=range]::-webkit-slider-runnable-track { height: 3px; background: var(--rule); border-radius: 2px; }
+input[type=range]::-moz-range-track { height: 3px; background: var(--rule); border-radius: 2px; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -10px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+
+.row { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; margin-top: 0.5rem; }
+button.act {
+  font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.05em; text-transform: uppercase;
+  background: var(--bg); color: var(--fg); border: 1px solid var(--rule);
+  border-radius: 5px; padding: 0.42rem 0.5rem; cursor: pointer; min-height: 2.2rem;
+}
+button.act:hover { border-color: var(--accent); color: var(--accent); }
+button.act[aria-pressed="true"] { background: var(--accent-faint); border-color: var(--accent); color: var(--accent); }
+button.act:disabled { opacity: 0.35; cursor: default; }
+.note { font-size: 0.8rem; color: var(--muted); margin: 0.55rem 0 0; }
+.note b, .note strong { color: var(--fg); font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.25rem 0.7rem; font-family: var(--mono); font-size: 0.58rem; color: var(--muted); margin-top: 0.5rem; }
+.legend i { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px; vertical-align: -0.1rem; margin-right: 0.25rem; }
+
+.chart { margin-top: 0.6rem; }
+.chart svg { display: block; width: 100%; height: 3.6rem; touch-action: pan-y; cursor: pointer; }
+.chart .bar { fill: var(--rule); }
+.chart .bar.on { fill: var(--accent); }
+.chart .cap { font-family: var(--mono); font-size: 0.56rem; color: var(--muted); display: flex; justify-content: space-between; margin-top: 0.15rem; }
+
+table.facts { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 0.64rem; margin-top: 0.6rem; }
+table.facts td, table.facts th { padding: 0.28rem 0.2rem; border-bottom: 1px solid var(--rule); vertical-align: top; text-align: right; }
+table.facts th { color: var(--muted); font-weight: 400; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.56rem; }
+table.facts td:first-child, table.facts th:first-child { text-align: left; color: var(--muted); }
+.good { color: var(--good); } .bad { color: var(--bad); }
+
+.prose { font-size: 0.86rem; }
+.prose h2 { font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 1.1rem 0 0.3rem; }
+.prose h2:first-child { margin-top: 0; }
+.prose p { margin: 0.45rem 0; }
+.prose a, .note a { color: var(--accent); text-decoration: none; }
+.prose a:hover, .note a:hover { text-decoration: underline; }
+.prose code { font-family: var(--mono); font-size: 0.8em; background: var(--accent-tint); padding: 0.05em 0.3em; border-radius: 3px; }
+.prose ul { margin: 0.4rem 0; padding-left: 1.1rem; }
+.prose li { margin: 0.25rem 0; }
+.crossref { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 0.9rem; border-top: 1px solid var(--rule); padding-top: 0.6rem; }
+.crossref a { color: var(--accent); text-decoration: none; }
+
+@media (min-width: 860px) {
+  .app { flex-direction: row; }
+  .top { flex: 1 1 auto; }
+  .panel { flex: 0 0 27rem; border-top: none; border-left: 1px solid var(--rule); }
+  h1 { font-size: 1.4rem; }
+  .pane { padding: 0.8rem 1.1rem 1.6rem; }
+}
+@media (max-height: 460px) and (orientation: landscape) and (max-width: 859px) {
+  .app { flex-direction: row; }
+  .top { flex: 1 1 auto; }
+  .panel { flex: 0 0 min(52%, 22rem); border-top: none; border-left: 1px solid var(--rule); }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="top">
+    <div class="head">
+      <a class="crumb" href="https://math.mino.mobi/">← math</a>
+      <h1>seven around</h1>
+      <span class="tagline">7 triangles at every corner</span>
+    </div>
+    <div class="stage">
+      <canvas id="gl"></canvas>
+      <div class="verdict" id="verdict">—</div>
+      <div class="hint" id="hint">drag · pinch · wheel</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-pane="ends">ends</button>
+      <button class="tab" data-pane="forever">forever</button>
+      <button class="tab" data-pane="mason">mason</button>
+      <button class="tab" data-pane="four">4D</button>
+      <button class="tab" data-pane="about">about</button>
+    </nav>
+    <div class="panes">
+
+      <div class="pane active" id="pane-ends">
+        <p class="ask">Six equilateral triangles round a corner lie flat. Seven is 60° too many, so the sheet has to ruffle. Lay them by a simple rule and see where it stops.</p>
+        <div class="modes five" id="endModes">
+          <button class="act" data-mode="zigzag">zigzag</button>
+          <button class="act" data-mode="twos">twos</button>
+          <button class="act" data-mode="cup">cup</button>
+          <button class="act" data-mode="lattice">lattice</button>
+          <button class="act" data-mode="free">grown</button>
+        </div>
+        <div class="knob" id="k-theta">
+          <label for="theta">fold</label>
+          <input type="range" id="theta" min="10" max="80" step="1" value="59">
+          <output id="thetav"></output>
+        </div>
+        <div class="knob" id="k-shown">
+          <label for="shown" id="shownLabel">laid</label>
+          <input type="range" id="shown" min="1" max="82" step="1" value="82">
+          <output id="shownv"></output>
+        </div>
+        <div class="row">
+          <button class="act" id="tDodge" aria-pressed="false">dodge</button>
+          <button class="act" id="tEdges" aria-pressed="true">edges</button>
+          <button class="act" id="tSpin" aria-pressed="true">spin</button>
+          <button class="act" id="tHome">recentre</button>
+        </div>
+        <div class="chart" id="chartBox">
+          <svg id="chart" viewBox="0 0 284 60" preserveAspectRatio="none" role="img" aria-label="Triangles laid before stopping, for each fold angle"></svg>
+          <div class="cap"><span>10°</span><span id="chartCap">triangles laid before it stops, by fold angle · tap to pick</span><span>80°</span></div>
+        </div>
+        <p class="note" id="endNote"></p>
+        <table class="facts" id="roomTable" hidden></table>
+      </div>
+
+      <div class="pane" id="pane-forever">
+        <p class="ask">If the sheet may join up with itself, it can go on forever. These three do. Each repeats in every direction, so any size you ask for is the same piece again.</p>
+        <div class="modes three" id="foreverModes">
+          <button class="act" data-mode="icosa">icosahedra</button>
+          <button class="act" data-mode="plain">lattice i</button>
+          <button class="act" data-mode="mixed">lattice ii</button>
+        </div>
+        <div class="knob">
+          <label for="size">size</label>
+          <input type="range" id="size" min="0" max="2" step="1" value="1">
+          <output id="sizev"></output>
+        </div>
+        <div class="legend" id="foreverLegend"></div>
+        <p class="note" id="foreverNote"></p>
+      </div>
+
+      <div class="pane" id="pane-mason">
+        <p class="ask">One mason, one triangle at a time. It finishes the oldest unfinished corner, on a lattice where triangles cannot cross. What it is allowed to choose is its brain.</p>
+        <div class="modes" id="masonModes">
+          <button class="act" data-mode="hermit">hermit</button>
+          <button class="act" data-mode="explorer">explorer</button>
+          <button class="act" data-mode="habit">habit</button>
+          <button class="act" data-mode="habit2">long habit</button>
+        </div>
+        <div class="knob">
+          <label for="seed">seed</label>
+          <input type="range" id="seed" min="1" max="60" step="1" value="1">
+          <output id="seedv"></output>
+        </div>
+        <div class="knob">
+          <label for="speed">speed</label>
+          <input type="range" id="speed" min="0" max="3" step="0.05" value="1.8">
+          <output id="speedv"></output>
+        </div>
+        <div class="row">
+          <button class="act" id="mPlay" aria-pressed="true">pause</button>
+          <button class="act" id="mStep">one triangle</button>
+          <button class="act" id="mAgain">start again</button>
+        </div>
+        <p class="note" id="masonNote"></p>
+      </div>
+
+      <div class="pane" id="pane-four">
+        <p class="ask">In four dimensions there is a sheet that never rejoins and, as far as we can tell, never stops. It is built like a car park: a floor plan, and a ramp round every tunnel. Four dimensions also give a lattice sheet more room, and let a single corner be tied in a knot.</p>
+        <div class="modes" id="fourModes">
+          <button class="act" data-mode="stair">staircase</button>
+          <button class="act" data-mode="sheet">lattice</button>
+          <button class="act" data-mode="knot7">knotted 7</button>
+          <button class="act" data-mode="knot6">knotted 6</button>
+        </div>
+        <div class="modes three" id="stairModes">
+          <button class="act" data-mode="plan">floor plan</button>
+          <button class="act" data-mode="ramp">one ramp</button>
+          <button class="act" data-mode="sheet">the sheet</button>
+        </div>
+        <div class="knob" id="k-blockS">
+          <label for="blockS">size</label>
+          <input type="range" id="blockS" min="0" max="2" step="1" value="0">
+          <output id="blockSv"></output>
+        </div>
+        <div class="knob" id="k-tunnel">
+          <label for="tunnel">tunnel</label>
+          <input type="range" id="tunnel" min="0" max="5" step="1" value="0">
+          <output id="tunnelv"></output>
+        </div>
+        <div class="knob" id="k-laps">
+          <label for="laps">laps</label>
+          <input type="range" id="laps" min="1" max="12" step="1" value="8">
+          <output id="lapsv"></output>
+        </div>
+        <div class="knob" id="k-lift">
+          <label for="lift">lift</label>
+          <input type="range" id="lift" min="0" max="40" step="1" value="20">
+          <output id="liftv"></output>
+        </div>
+        <div class="knob" id="k-layersS">
+          <label for="layersS">layers</label>
+          <input type="range" id="layersS" min="1" max="8" step="1" value="6">
+          <output id="layersSv"></output>
+        </div>
+        <div class="legend" id="stairLegend"></div>
+        <div class="knob" id="k-layers4">
+          <label for="layers4">layers</label>
+          <input type="range" id="layers4" min="1" max="5" step="1" value="5">
+          <output id="layers4v"></output>
+        </div>
+        <div class="knob" id="k-turn">
+          <label for="turn">turn in w</label>
+          <input type="range" id="turn" min="0" max="180" step="1" value="35">
+          <output id="turnv"></output>
+        </div>
+        <div class="row">
+          <button class="act" id="tTumble" aria-pressed="false">tumble through w</button>
+        </div>
+        <div class="legend" id="fourLegend"><span><i style="background:#3b7ea1"></i>w = −1</span><span><i style="background:#c9c4c0"></i>w = 0</span><span><i style="background:#d98c3f"></i>w = +1</span></div>
+        <p class="note" id="fourNote"></p>
+        <table class="facts" id="fourTable"><tbody><tr><td>counting…</td></tr></tbody></table>
+        <p class="note">The counts in the table are recomputed in your browser when this tab opens. The staircase was computed offline and its edges are measured here. The lattice sheet was found by a SAT solver and the knotted corners by random search; both are checked here from their coordinates. What I looked into and could not settle is in the <em>about</em> tab.</p>
+      </div>
+
+      <div class="pane prose" id="pane-about">
+        <h2>The question</h2>
+        <p>Robert Fathauer <a href="https://bsky.app/profile/robertfathauer.bsky.social/post/3n4xfeiq5x225">posted a viewer</a> for a simple game: join equilateral triangles edge to edge with seven at every corner, and never let one pass through another. In the replies he was asked whether it can go on forever. His guess was no, because large pieces curl over onto themselves.</p>
+
+        <h2>What is known</h2>
+        <p>It depends on one thing: whether the sheet may join up with itself.</p>
+        <ul>
+          <li><strong>If it may, yes.</strong> Icosahedra joined by octahedral tunnels make a surface with seven triangles at every corner that fills space forever. It is one of the pseudo-Platonic polyhedra in Conway, Burgiel and Goodman-Strauss, <em>The Symmetries of Things</em> (<a href="https://en.wikipedia.org/wiki/Skew_apeirohedron">summary</a>). The <em>forever</em> tab builds it and checks it.</li>
+          <li><strong>If it may not, nobody knows.</strong> The sheet that never rejoins is the hyperbolic plane's tiling by triangles, folded into ordinary space. Mark Howison's <a href="https://people.eecs.berkeley.edu/~sequin/Z/HyperbolicDisc_7-around/Howison_7-around_report.pdf">Berkeley report</a> calls it an open question, citing Richard Schwartz and Thomas Banchoff, and gets to 810 triangles. Liu, Kim, Shiau and Séquin <a href="https://archive.bridgesmathart.org/2015/bridges2015-391.html">reached 1,321</a> with a symmetric sheet, and <a href="https://lseancs.github.io/sevenaround/sevenaround_slides.pdf">2,197</a> by the time they presented it. Dami Lee's <a href="https://arxiv.org/abs/2112.10246">infinite surface of this kind</a> passes through itself.</li>
+        </ul>
+
+        <h2>What this page works out</h2>
+        <ul>
+          <li><strong>Simple fold rules stop.</strong> Three rules, every whole angle from 10° to 80°: all 213 runs end with the next triangle passing through an earlier one. The longest lasts 82 triangles. Letting the rule dodge by folding the other way gets to 151.</li>
+          <li><strong>On a lattice the never-rejoining sheet stops after exactly four layers.</strong> Put every corner on the face-centred cubic lattice, where triangles are faces of the packing of tetrahedra and octahedra and so cannot cross. A solver finds four full layers, 315 triangles. A fifth needs 617 corners within five steps of the centre and the lattice has only 561. The same count works for any sheet whose corners keep a fixed distance apart: the sheet grows by a factor of 2.618 a layer and room grows like the cube of the distance. So a sheet that never rejoins and goes on forever, if there is one, must bring corners closer and closer together without touching.</li>
+          <li><strong>Off the lattice it gets further.</strong> I tried two ways to fold the never-rejoining sheet with no lattice to hold the corners. <em>Unzipping</em>: lay the sheet onto the icosahedron surface, where it lies on top of itself in a stack, then pull the copies apart without letting any triangle cross another. That works for 2, 3 and 4 layers and jams at 5, where the stack is ten deep. <em>Growing</em>: bud the next layer from the boundary as small triangles and enlarge them to full size, moving every corner so that edges keep their length and nothing crosses. That gave 5 layers, then 6, then 7: 5,887 triangles, every edge of length 1, no collisions. The <em>grown</em> button in the first tab shows it. The room is running out: after each layer I let the sheet spread as far as it would, and its closest parts ended 0.59 apart at five layers, 0.31 at six and 0.08 at seven. Seven layers is where the computing has got to. It settles nothing about forever.</li>
+          <li><strong>Two lattice surfaces go on forever.</strong> An exhaustive search of the smallest repeating box found exactly two, up to symmetry. I did not check them against the published catalogues of infinite polyhedra, so I make no claim that they are new.</li>
+          <li><strong>A mason that never stops.</strong> Greedy masons die within about 200 triangles, even looking a move ahead. The one that works thinks first. It works out a short list of triangles that closes up on itself, then only ever lays triangles from that list. That is a proof as well as a habit, since a closed list always has a next triangle. It joins the sheet to itself, so it answers the first case above and not the open one. I did not find a mason that never rejoins and provably never stops. Nobody has.</li>
+        </ul>
+
+        <h2>Four dimensions</h2>
+        <ul>
+          <li><strong>A sheet that never rejoins and never stops.</strong> Take a surface of unit triangles, seven round every corner, that repeats in three directions and has every corner on the 4D lattice: the <em>floor plan</em> in the 4D tab. It joins up with itself round its tunnels. Now give every corner a small height in the fourth direction which changes each time you go round a tunnel, by a rule that never brings you back to a height you have had over that place. The result is one sheet, never rejoining, lying over the floor plan like the storeys of a car park whose ramps go round every tunnel. A small correction makes every edge exactly 1. That it can be done, and that no two triangles of the result cross, is an argument of ours, written up as <a href="https://rxiv.mino.mobi/minomobi.com/seven-triangles">a paper</a>, which uses two finite facts checked in exact arithmetic. One independent auditor has read it in four passes and would defend it; the gaps and slips they found are repaired. It has not been peer reviewed or formally verified. What you see in the tab is a computed piece of such a sheet: eight layers, 15,435 triangles. The storeys come arbitrarily close together, the sheet climbs without limit along the fourth direction however gently it starts, and the argument says nothing about three dimensions. <a href="circle/">The same sheet with four-dimensional tools</a>.</li>
+          <li><strong>More room.</strong> The 4D lattice sheet reaches five layers, one more than is possible in 3D, and counting alone allows up to nine. It still must stop: the count that kills the lattice sheet works in every dimension.</li>
+          <li><strong>The rigidity count changes sign.</strong> A closed sheet has one equation for each edge. With seven triangles at a corner that is 3½ equations a corner against 3 coordinates in 3D, and against 4 coordinates in 4D. So in 3D a closed seven-around surface is over-determined and exists only by coincidence of symmetry. In 4D it has freedom to spare. The tipping point is six triangles a corner in 3D and eight in 4D.</li>
+          <li><strong>A corner can be knotted.</strong> Look outward from a corner and the far edges of its triangles draw a closed loop on the sphere of directions. In 3D that sphere is an ordinary one and a loop on it is just a loop. In 4D it has three dimensions, and the loop can be a knot. The <em>4D</em> tab shows seven unit triangles round one point whose loop is a trefoil. Six can do it too. Five cannot. About one random corner of seven in 600 is knotted, so a 4D mason laying triangles blindly will tie some. A surface with such a corner is still a legal sheet, but no amount of smoothing can iron that corner flat.</li>
+          <li><strong>A finite closed surface is not ruled out.</strong> On the 3D lattice it is impossible: the corner furthest out in any direction has only six of its twelve neighbours behind it, and needs seven. In 4D it has twelve of twenty-four.</li>
+        </ul>
+        <p>Looked into and not settled, so not claimed. Klein's quartic is the most symmetric closed seven-around surface, with 24 corners and 56 triangles. With unit triangles it has a two-parameter family of shapes in 4D. All 200 I sampled pass through themselves; that is no proof that every one does. A solver found no finite closed surface in the smallest 4D lattice box and did not finish the next size. In 4D the open question itself looks to have an answer: see the first bullet of this section.</p>
+
+        <h2>What is checked</h2>
+        <p>The page and its test run the same code. The test recomputes every number here: the layer counts, both lattice witnesses triangle by triangle, the grown sheet for edge lengths and for collisions (once with the grid the page uses to find near triangles, once pair against pair), the closed lists, the knotted corners, 7,000 triangles of the icosahedron surface tested pair against pair for collisions, all 213 fold runs, and the masons. Collisions among lattice triangles are not tested numerically. They cannot happen, because every lattice triangle is a face of one packing.</p>
+
+        <div class="crossref">
+          sisters ·
+          <a href="https://math.mino.mobi/">geometry</a> ·
+          <a href="https://math.mino.mobi/equivelar/">equivelar</a> ·
+          <a href="https://math.mino.mobi/szilassi/">szilassi</a> ·
+          <a href="https://math.mino.mobi/csaszar/">császár</a> ·
+          <a href="https://math.mino.mobi/chair44/">chair44</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./page.js"></script>
+</body>
+</html>

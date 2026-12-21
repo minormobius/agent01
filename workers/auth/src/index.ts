@@ -450,6 +450,23 @@ async function handlePdsProxy(
     // the Bluesky video service, and by bsky.mino.mobi to identify a reader to
     // a third-party feed generator.
     '/pds/server/getServiceAuth': { xrpc: 'com.atproto.server.getServiceAuth', method: 'GET', needsAuth: true, repoScoped: false },
+    // atproto Spaces (2026-12-01). Every call goes to the session's own PDS,
+    // which is where each belongs: writes land in the user's own repo in the
+    // space (`repo` is a body field, filled like the repo.* methods); a
+    // delegation token is minted by the user's PDS for an app to exchange at
+    // the space host; and space management runs on the authority's own PDS,
+    // i.e. the signed-in host's. The PDS checks each against the session's
+    // space: grants, so these widen nothing a scope did not grant.
+    '/pds/space/createRecord':       { xrpc: 'com.atproto.space.createRecord', method: 'POST', needsAuth: true, repoScoped: true },
+    '/pds/space/putRecord':          { xrpc: 'com.atproto.space.putRecord', method: 'POST', needsAuth: true, repoScoped: true },
+    '/pds/space/deleteRecord':       { xrpc: 'com.atproto.space.deleteRecord', method: 'POST', needsAuth: true, repoScoped: true },
+    '/pds/space/getDelegationToken': { xrpc: 'com.atproto.space.getDelegationToken', method: 'GET', needsAuth: true, repoScoped: false },
+    '/pds/space/listSpaces':         { xrpc: 'com.atproto.space.listSpaces', method: 'GET', needsAuth: true, repoScoped: false },
+    '/pds/space/getSpace':           { xrpc: 'com.atproto.space.getSpace', method: 'GET', needsAuth: true, repoScoped: false },
+    '/pds/space/createSpace':        { xrpc: 'com.atproto.space.createSpace', method: 'POST', needsAuth: true, repoScoped: false },
+    '/pds/memberspace/putMembers':    { xrpc: 'com.atproto.memberspace.putMembers', method: 'POST', needsAuth: true, repoScoped: false },
+    '/pds/memberspace/removeMembers': { xrpc: 'com.atproto.memberspace.removeMembers', method: 'POST', needsAuth: true, repoScoped: false },
+    '/pds/memberspace/listMembers':   { xrpc: 'com.atproto.memberspace.listMembers', method: 'GET', needsAuth: true, repoScoped: false },
   };
 
   const route = proxyRoutes[path];

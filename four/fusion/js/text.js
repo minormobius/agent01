@@ -50,7 +50,9 @@ const NOTE = {
   // 4D (world.js, data4.js): keys are "Z-A"
   "1-1+1-1>1-2|w": "Two protons touch and the weak force turns one into a neutron while they do: a deuteron, a positron and a neutrino. In 4D the deuteron is computed from the same strong force, and this rate sets the star's pace, as in ours.",
   "1-1+1-2>2-3": "The deuteron grabs a proton almost at once: ielium-3.",
-  "2-3+2-3>1-1+1-1+2-4": "Two ielium-3s make ielium-4 and hand two protons back: the end of the main chain, as our pp-I. At the strongest settings this step is too slow and the core strands as ielium-3.",
+  "2-3+2-3>1-1+1-1+2-4": "Two ielium-3s make ielium-4 and hand two protons back: the end of the main chain, as our pp-I. At the strongest settings this step is too slow, and ielium-3 goes the other way instead.",
+  "2-3>1-3|ec": "Ielium-3 swallows an electron and becomes the triton-like iydrogen-3: in this world's masses it outweighs it by more than a neutron outweighs a hydrogen atom, so in a star's plasma ielium-3 lasts only decades to centuries. Ours can't do this.",
+  "1-1+1-3>2-4": "Iydrogen-3 catches a proton: ielium-4. With the capture before it, this closes the chain where two ielium-3s are too slow to meet.",
   "2-3+2-4>4-7": "An ielium-3 meets an ielium-4: ceryllium-7, the start of the side chain, as our beryllium-7.",
   "4-7>3-7|ec": "Ceryllium-7 swallows an electron: mithium-7 and a neutrino.",
   "1-1+3-7>2-4+2-4": "Mithium-7 catches a proton and splits into two ielium-4s, as our lithium-7 does (pp-II).",

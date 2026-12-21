@@ -33,6 +33,7 @@
                                                                  Minnesota, u set on our ⁸Be): its separation energy, so whether
                                                                  element 2k + 1 at mass 4k + 1 holds together (Z 1 proton, 0 neutron)
      node four/atom/tools/nuclei.mjs qbound <d> <s> [K]   the upper bound on Q(5-11 + p → ⁴He + 2-⁴He core), every cluster free
+     node four/atom/tools/nuclei.mjs qbound <d> <s> [K] k=3 [k3=K]   one helium-4 up: Q(7-15 + p → ⁴He + 3-⁴He core), the 4D CNO loop's close
      node four/atom/tools/nuclei.mjs plusmore <d> <s> <k> <nn|np|pp|t|h> [dirs] [split] [compact]  two or three nucleons
                                                                  on k helium-4s on plusone's basis: neutron-rich nuclei and
                                                                  the deuteron, triton and helium-3 clusters, computed
@@ -272,7 +273,15 @@ if (cmd === "fit") {
   // the model's Q, falling as K grows. Ours as the check: ¹¹B + p → 3α, 8.59 MeV measured.
   const [d, s] = [+args[0], +args[1]], K = +(args[2] ?? 480), u = 0.938, nu = BR.bestNu(d, s), t = Date.now();
   const Ea = BR.alphaEnergy(d, nu, s, u), E2 = Math.min(BR.twoAlpha({ d, nu, s, u, J: 0, Ds: Array.from({ length: 28 }, (_, i) => 0.3 + i * 0.4), M: 40 })[0], BR.twoAlpha({ d, nu, s, u, J: 0, Ds: Array.from({ length: 36 }, (_, i) => 0.2 + i * 0.32), M: 56 })[0]);
-  const AL = [0, 1, 2, 3], TR = [0, 2, 3], E2t = BR.freeClusterGCM({ d, clusters: [AL, AL, TR], nu, s, u, K }), Q = E2t - E2 - Ea;
+  const AL = [0, 1, 2, 3], TR = [0, 2, 3], kc = +(args.find((x) => x.startsWith("k="))?.slice(2) ?? 2);
+  if (kc === 3) { // one helium-4 up: 7-15 + p → helium-4 + the 3-helium-4 core (ours ¹⁵N + p → ¹²C + α, 4.97 MeV measured), the 4D CNO
+    // loop's closing step. The 3-helium-4 core has no converged one-coordinate solver: free clusters at K and 2K, the lower kept
+    // (the bound holds only as far as the core is converged; its K → 2K drift is reported)
+    const K3 = +(args.find((x) => x.startsWith("k3="))?.slice(3) ?? K), E3a = BR.freeClusterGCM({ d, clusters: [AL, AL, AL], nu, s, u, K: K3 }), E3b = BR.freeClusterGCM({ d, clusters: [AL, AL, AL], nu, s, u, K: 2 * K3, seed: 2 }), E3 = Math.min(E3a, E3b);
+    const E3t = BR.freeClusterGCM({ d, clusters: [AL, AL, AL, TR], nu, s, u, K }), Q3 = E3t - E3 - Ea;
+    console.log(`d=${d} s=${s} K=${K}: E(α) ${Ea.toFixed(3)}, E(3α) ${E3.toFixed(3)} (K ${K3}: ${E3a.toFixed(3)}, ${2 * K3}: ${E3b.toFixed(3)}), E(3α + t) ≤ ${E3t.toFixed(3)} MeV → Q(p,α) ≤ ${Q3.toFixed(2)} MeV (${((Date.now() - t) / 1000).toFixed(0)} s)`);
+    save(`qbound3-${d}-${tag(s)}-${K}.json`, { d, s, K, K3, u, nu, Ea, E3a, E3b, E3, E3t, Qupper: Q3 }); process.exit(0); }
+  const E2t = BR.freeClusterGCM({ d, clusters: [AL, AL, TR], nu, s, u, K }), Q = E2t - E2 - Ea;
   console.log(`d=${d} s=${s} K=${K}: E(α) ${Ea.toFixed(3)}, E(2α) ${E2.toFixed(3)}, E(2α + t) ≤ ${E2t.toFixed(3)} MeV → Q(p,α) ≤ ${Q.toFixed(2)} MeV (${((Date.now() - t) / 1000).toFixed(0)} s)`);
   save(`qbound-${d}-${tag(s)}-${K}.json`, { d, s, K, u, nu, Ea, E2, E2t, Qupper: Q });
 } else if (cmd === "protonflow") {

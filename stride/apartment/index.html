@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stride — Apartment 25</title>
+<meta name="theme-color" content="#f3f5fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M4 33L15 7M14 33L25 7M24 33L35 7' stroke='%232c50ed' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+<link rel="canonical" href="https://stride.mino.mobi/apartment/">
+<meta name="description" content="Walk a Unitree G1 through a scanned apartment. Move a coffee table, test a route and measure the gaps.">
+<meta property="og:title" content="Stride · Apartment 25">
+<meta property="og:description" content="Can a robot get from the kitchen to the window? Try moving the coffee table.">
+<meta property="og:url" content="https://stride.mino.mobi/apartment/">
+<meta property="og:type" content="website">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="../" aria-label="Stride gait lab"><svg viewBox="0 0 40 40"><path d="M4 33L15 7M14 33L25 7M24 33L35 7" stroke="currentColor" stroke-width="6"/></svg>Stride</a>
+<h1>Apartment 25</h1>
+<button id="about" class="plain" aria-label="About Apartment 25"><i data-i="info"></i><span>About</span></button>
+</header>
+<main>
+<section id="viewer" aria-label="Apartment scene">
+<div id="stage" tabindex="0" aria-label="Drag to orbit. Tap the floor to choose a destination, or choose Measure to mark two points."></div>
+<div class="scenetools">
+<div class="segment" id="layers"><button data-map="model" aria-pressed="true"><i data-i="box"></i>Model</button><button data-map="scan" aria-pressed="false"><i data-i="scan"></i>Scan</button></div>
+<div class="side">
+<button id="ride" title="Robot-height view" aria-label="Ride at robot height" aria-pressed="false"><i data-i="eye"></i><span>Ride</span></button>
+<button title="Top view" aria-label="Top view" id="plan" aria-pressed="false"><i data-i="top"></i><span>Top</span></button>
+<button title="Reset camera" aria-label="Reset camera" id="home"><i data-i="home"></i></button>
+</div>
+</div>
+<div class="zoomer"><button id="in" aria-label="Zoom in"><i data-i="plus"></i></button><button id="out" aria-label="Zoom out"><i data-i="minus"></i></button></div>
+<div id="scale" aria-hidden="true"><span></span><b></b></div>
+<div id="msg" hidden></div>
+<div id="loader">Building the apartment…</div>
+<div id="pinline" hidden></div>
+<div id="player">
+<button id="play" class="primary"><i data-i="play"></i><span>Walk</span></button>
+<input type="range" id="time" min="0" max="1000" value="0" aria-label="Walk progress">
+<output id="clock">0.0 s</output>
+<button id="replay" title="Back to start" aria-label="Back to start"><i data-i="undo"></i></button>
+</div>
+</section>
+<section id="inspector">
+<div class="tabrow">
+<div class="segment" id="tabs">
+<button data-tool="route" aria-pressed="true"><i data-i="route"></i>Route</button>
+<button data-tool="measure" aria-pressed="false"><i data-i="tape"></i>Measure</button>
+</div>
+<button class="plain" id="reset"><i data-i="undo"></i>Reset</button>
+</div>
+<div id="route">
+<div id="fromto">
+<label><select id="from" aria-label="Start"></select><i data-i="down"></i></label>
+<button id="swap" title="Swap endpoints" aria-label="Swap endpoints"><i data-i="swap"></i></button>
+<label><select id="to" aria-label="Destination"></select><i data-i="down"></i></label>
+</div>
+<div class="stats">
+<div><small>Distance</small><b id="length">—</b></div>
+<div><small>Width limit</small><b id="limit">—</b></div>
+<div><small>Route</small><b id="pass" aria-live="polite">—</b></div></div>
+<div class="setting">
+<label for="diam"><span>Travel width</span><output id="diamOut"></output></label>
+<input type="range" id="diam" min="32" max="90" step="1" value="42">
+</div>
+<div class="setting" id="tableSetting">
+<label for="shift"><span>Coffee table</span><output id="shiftOut"></output></label>
+<input type="range" id="shift" min="-25" max="25" step="1" value="0">
+<div class="ends"><span>Toward sofa</span><span>Toward chairs</span></div>
+</div>
+<div class="setting" id="cutSetting" hidden>
+<label for="cut"><span>Slice height</span><output id="cutOut"></output></label>
+<input type="range" id="cut" min="10" max="221" value="221">
+</div>
+<div class="explain"><strong id="hintTitle"></strong><p id="hint"></p><button id="fit" hidden></button></div>
+<div class="caption">The planner tests a circular footprint against simplified furniture. The G1 walks along the result in an animation.</div>
+</div>
+<div id="measure" hidden>
+<h2 id="measureTitle">Pick the first point</h2>
+<p id="advice">Tap two visible surfaces. Drag to orbit and pinch to zoom.</p>
+<div class="stats"><div><small>Point to point</small><b id="total">—</b></div><div><small>Horizontal</small><b id="flat">—</b></div><div><small>Vertical</small><b id="high">—</b></div></div>
+<div class="mBtns"><button id="undo"><i data-i="undo"></i>Undo point</button><button id="clear">Clear tape</button></div>
+<div class="explain"><strong>Compare the two views</strong><p>Mark a span, then switch between Model and Scan. Your pins stay in the same coordinates. Clear them to take a second measurement.</p></div>
+<div class="caption">Readings are approximate. On the scan, the tape snaps to a nearby sample. A missing surface may lead to a distant hit.</div>
+</div>
+</section>
+</main>
+<dialog id="method">
+<div class="dhead"><h2>Inside Apartment 25</h2><button id="close" aria-label="Close"><i data-i="close"></i></button></div>
+<div class="copy">
+<h3>One room, two views</h3>
+<p><strong>Scan</strong> shows 509,296 colored samples from the supplied ARKit mesh of scan 41069025. The main room is cropped to about 6.76 × 3.26 m. The ceiling and walls facing the camera are cut away. Try a horizontal slice to see what's under the tables.</p>
+<p><strong>Model</strong> is an illustrated interpretation. The kitchen, seating and tables use the survey's oriented object boxes. The finishes, smaller props, walls and window details are inferred. The mesh uses device depth.</p>
+<h3>Try the coffee table</h3>
+<p>Choose Kitchen to Window with 42 cm travel width. Move the table slowly toward the chairs. Watch for a blocked path, then a route on the sofa side. Scan always restores the furniture to its surveyed layout.</p>
+<p>The route planner searches for a wide path for a circle on a 2 cm grid. It avoids floor projections of the labeled boxes below 1.35 m and approximate footprints for the bin, entry and lamp. The width limit includes a grid allowance and is rounded down. It can miss paths. A blocked walk shows the narrower path in orange.</p>
+<p>The robot is a reduced Unitree G1. The browser computes each route locally. The leg cycle comes from a MuJoCo simulation. We animate it along the route at 0.55 m/s. Ride gives a forward view from 1.215 m high. Drag to look around. Turning, balance, arms, payload, missing obstacles and real collisions are not simulated. The controls are for exploration only.</p>
+<h3>Credits &amp; methods</h3>
+<p>Baruch et al., <a href="https://machinelearning.apple.com/research/arkitscenes" target="_blank" rel="noopener">ARKitScenes</a> (2021). Adapted from scan 41069025. © 2021 Apple Inc. <a href="./licenses/ARKitScenes.txt">Dataset terms</a> · <a href="./README.md">Build notes and licenses</a></p>
+</div></dialog>
+</body>
+</html>

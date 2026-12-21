@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#07080c" />
+<meta name="description" content="Paper 4's restructure, storyboarded: twelve panels, each one claim and one piece of evidence, and where everything else goes." />
+<title>Paper 4 storyboard</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="../../atom/css/atom4.css" />
+<style>
+  header, section { max-width: 1100px; }
+  .callout { background: var(--panel); border: 1px solid var(--border); border-left: 3px solid var(--d4); border-radius: 10px; padding: 12px 14px; margin: 16px 0; }
+  .callout p { margin: 0 0 8px; } .callout p:last-child { margin: 0; }
+  .quote { font-style: italic; color: var(--text); } .who { font: 11px var(--mono); color: var(--dim); }
+  .spine { font-size: 17px; line-height: 1.55; color: var(--text); max-width: 820px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+  .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font: 12px/1.4 var(--mono); color: var(--dim); }
+  .stat b { display: block; font-size: 18px; color: var(--text); }
+  .board { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 14px; margin: 14px 0; }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .panel .art { background: rgba(255,255,255,.03); border-bottom: 1px solid var(--border); min-height: 150px; display: flex; align-items: center; justify-content: center; padding: 8px; color: var(--text); }
+  .panel .art img { max-width: 100%; max-height: 210px; display: block; background: #0b0d12; border-radius: 6px; }
+  .panel .art svg { width: 100%; height: auto; max-height: 220px; display: block; }
+  .panel .art .noart, .panel .art .same { font: 12px var(--mono); color: var(--dim); text-align: center; }
+  .panel .art .same { border: 1px dashed var(--border); border-radius: 8px; padding: 18px 14px; }
+  .panel .art .tbl { font: 11px var(--mono); color: var(--dim); width: 100%; }
+  table.mini { border-collapse: collapse; width: 100%; margin-top: 4px; font: 11.5px/1.35 var(--mono); color: var(--text); }
+  table.mini td, table.mini th { padding: 3px 5px; border-bottom: 1px solid var(--border); text-align: left; }
+  table.mini th { color: var(--dim); font-weight: 600; }
+  .sketch { width: 100%; } .sketch .cap { font: 10.5px var(--mono); color: var(--dim); text-align: center; margin-top: 2px; }
+  .panel .body { padding: 10px 14px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .panel .n { font: 700 11px var(--mono); color: var(--dim); letter-spacing: .06em; display: flex; justify-content: space-between; }
+  .panel h4 { margin: 0; color: var(--text); font: 700 15.5px/1.3 var(--mono); }
+  .panel .q { margin: 0; font-style: italic; color: var(--d4); font-size: 13.5px; }
+  .panel .c { margin: 0; font-size: 14px; line-height: 1.5; }
+  .panel .from { margin: auto 0 0; padding-top: 6px; border-top: 1px solid var(--border); font: 11px/1.45 var(--mono); color: var(--dim); }
+  .panel .from b { color: #c9c3b8; font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip { display: inline-block; font: 600 10px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; border: 1px solid var(--border); border-radius: 999px; padding: 4px 8px; color: var(--dim); }
+  .chip.computed { color: var(--d4); border-color: var(--d4); } .chip.open { color: #ff9a9a; border-color: #ff9a9a; } .chip.chosen { color: var(--d3); border-color: var(--d3); }
+  .tw { overflow-x: auto; margin: 10px 0; border: 1px solid var(--border); border-radius: 10px; }
+  table.cmp { border-collapse: collapse; width: 100%; min-width: 560px; font: 13px/1.45 var(--mono); }
+  table.cmp th, table.cmp td { padding: 8px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+  table.cmp th { color: var(--dim); font-weight: 600; font-size: 11.5px; background: var(--panel); }
+  table.cmp tr:last-child td { border-bottom: 0; }
+  ol.order { padding-left: 22px; } ol.order li { margin: 0 0 10px; font-size: 14.5px; line-height: 1.5; } ol.order li b { color: var(--text); }
+  ul.rules li { margin: 0 0 6px; font-size: 14.5px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<header>
+  <nav class="chapters"><a href="../../" class="home">FOUR</a><a href="../">papers</a><a href="draft/paper">paper 4</a><a href="storyboard.html" class="here">storyboard</a></nav>
+  <h2>four.mino.mobi · papers · paper 4 · planning pass, 2026-12-20</h2>
+  <h1 class="ch">Paper 4, storyboarded</h1>
+  <div class="callout">
+    <p class="quote">“Rather than the paper shuffling exercise up front can we do a planning pass with a storyboarding exercise for the article? I want economy, and to keep the important things. I'm perfectly pleased to have infinity supplemental, but main article should be coherent.”</p>
+    <p class="who">the PI, 2026-12-20</p>
+  </div>
+  <p class="spine"><b>The spine.</b> In four dimensions the strong force, the weak force and gravity have to be chosen again. A narrow window of nuclear laws lets hydrogen burn. Inside it stars are generic and long-lived, and near our strength they burn past helium while still on the main sequence. Whether they ever give that ash back is open: no core that can stand lights it.</p>
+  <p><b>Working title:</b> <i>Choosing the nuclear and gravitational laws for four dimensions: how its stars burn, and what they hold.</i></p>
+  <div class="stats"><div class="stat"><b>15,100 → ~5,700</b>words in the main article</div><div class="stat"><b>6 → 4</b>figures, plus one table</div><div class="stat"><b>12</b>panels, one claim each</div><div class="stat"><b>S1–S6</b>everything else, kept</div></div>
+</header>
+
+<section>
+  <h3>The rules the restructure keeps</h3>
+  <ul class="rules">
+    <li><b>One panel, one claim, one piece of evidence.</b> Everything else goes to the supplement, not the bin.</li>
+    <li><b>One clock.</b> Figure 1's points are a burning map at a fixed pace, said once. From panel 7 on, stars have aged lives only; the zero-age 10.4 Gyr appears only as the rule that picks the analogue.</li>
+    <li><b>The main text is on the present network, or it isn't in the main text.</b> No “before the capture”, no “on the audited gas”, no dated notices. That history lives in S1 and on the audit sheet.</li>
+    <li><b>The status words stay:</b> computed, carried, chosen, open.</li>
+  </ul>
+</section>
+
+<section>
+  <h3>The panels</h3>
+  <p>Each card is one beat of the article: the question a reader has at that point, the one claim that answers it, and the evidence. “From” says which paragraphs of today's draft feed it. Figures 2 and 4 are new; the sketch of figure 4 is drawn from its data, figure 2's by hand.</p>
+  <div class="board">
+<article class="panel" id="p1"><div class="art"><div class="noart">no figure</div></div><div class="body"><div class="n">01 <span class="w">350 words</span></div><h4>Why the laws must be chosen</h4><p class="q">Why can’t a four-dimensional world just use ours?</p><p class="c">Ours don’t carry over. Paper 1 pinned the charge law at 1/r; this paper chooses three more: the strong force, the weak force and gravity. Our own world checks every method first, and every number says whether it is computed, carried, chosen or open.</p><div class="chips"></div><p class="from"><b>from</b> §1, trimmed; the section tour rewritten</p></div></article>
+<article class="panel" id="p2"><div class="art"><img src="figures/windows.svg" alt="Figure 1, the strong–weak plane" loading="lazy"></div><div class="body"><div class="n">02 <span class="w">300 words</span></div><h4>The strong window</h4><p class="q">Which strong force will do?</p><p class="c">Ours can’t: it leaves the deuteron unbound. A window of strengths binds the deuteron and not the diproton, s = 1.4002–1.8909 times ours; at 1.5152 the deuteron binds as ours does.</p><div class="chips"><span class="chip computed">computed</span></div><p class="from"><b>from</b> §2.1 ¶1 · <b>audit</b> A1</p></div></article>
+<article class="panel" id="p3"><div class="art"><div class="same">Figure 1 · its lines</div></div><div class="body"><div class="n">03 <span class="w">450 words</span></div><h4>The weak window</h4><p class="q">How strong must the weak force be?</p><p class="c">Its coupling has other units, so nothing carries over. Half the hydrogen survives the first minutes only if the weak force is about ours at the electron’s energies. The lines step down half a decade for every decade of the clock because freeze-out depends on G₄²t₁ alone.</p><div class="chips"><span class="chip computed">computed</span><span class="chip open">open: the clock</span></div><p class="from"><b>from</b> §2.1 ¶3–4 · <b>audit</b> A2</p></div></article>
+<article class="panel" id="p4"><div class="art"><div class="same">Figure 1 · its points (a fixed-pace map, said once)</div></div><div class="body"><div class="n">04 <span class="w">450 words</span></div><h4>Where the plane can burn</h4><p class="q">Where on the plane does hydrogen actually burn, and into what?</p><p class="c">p + p opens at s = 1.4984 (pep, slowly, from 1.4516), and the two forces trade through it. A core at the Sun’s present pace climbs past helium only below s ≈ 1.6 at G₄ = G_F/m_e. Our own forces, carried over, sit inside every window.</p><div class="chips"><span class="chip computed">computed</span><span class="chip carried">carried</span></div><p class="from"><b>from</b> §2.1 ¶2, 6, 9–10</p></div></article>
+<article class="panel" id="p5"><div class="art"><div class="sketch"><svg viewBox="0 0 340 210" role="img" aria-label="Sketch: the four-dimensional burning path">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff7a7a"/></marker></defs>
+<g font-size="11" fill="currentColor" font-family="ui-monospace, monospace" text-anchor="middle">
+<rect x="6" y="20" width="50" height="24" rx="6" fill="none" stroke="currentColor" opacity=".7"/><text x="31" y="36">p + p</text>
+<rect x="80" y="20" width="36" height="24" rx="6" fill="none" stroke="currentColor" opacity=".7"/><text x="98" y="36">d</text>
+<rect x="140" y="20" width="44" height="24" rx="6" fill="none" stroke="currentColor" opacity=".7"/><text x="162" y="36">³He</text>
+<rect x="140" y="78" width="44" height="24" rx="6" fill="none" stroke="#6fe0ff"/><text x="162" y="94" fill="#6fe0ff">1-3</text>
+<rect x="222" y="20" width="50" height="24" rx="6" fill="none" stroke="#ffd36f"/><text x="247" y="36" fill="#ffd36f">⁴He</text>
+<rect x="210" y="128" width="74" height="24" rx="6" fill="none" stroke="#ffd36f"/><text x="247" y="144" fill="#ffd36f">⁸Ce (bound)</text>
+<rect x="196" y="176" width="140" height="24" rx="6" fill="none" stroke="#ffb46b"/><text x="266" y="192" fill="#ffb46b">+p … elements 6–14</text>
+</g>
+<g stroke="currentColor" stroke-width="1.3" fill="none" opacity=".85">
+<line x1="56" y1="32" x2="78" y2="32" marker-end="url(#ah)"/><line x1="116" y1="32" x2="138" y2="32" marker-end="url(#ah)"/>
+<line x1="184" y1="32" x2="220" y2="32" marker-end="url(#ah)"/>
+<line x1="162" y1="44" x2="162" y2="76" marker-end="url(#ah)"/><line x1="184" y1="90" x2="232" y2="46" marker-end="url(#ah)"/>
+<line x1="247" y1="44" x2="247" y2="126" marker-end="url(#ah)"/><line x1="247" y1="152" x2="257" y2="174" marker-end="url(#ah)"/>
+</g>
+<g font-size="9.5" fill="currentColor" opacity=".8" font-family="ui-monospace, monospace">
+<text x="156" y="64" text-anchor="end">+ e⁻ (capture)</text><text x="200" y="76">+ p</text><text x="254" y="90">+ ⁴He</text><text x="202" y="16" text-anchor="middle">+ ³He</text>
+</g>
+<path d="M196 188 C 160 188, 150 150, 208 142" fill="none" stroke="#ff7a7a" stroke-dasharray="4 3" marker-end="url(#ahr)"/>
+<text x="6" y="150" font-size="9.5" fill="#ff7a7a" font-family="ui-monospace, monospace">5-11 + p → ⁸Ce + ⁴He</text>
+<text x="6" y="162" font-size="9.5" fill="#ff7a7a" font-family="ui-monospace, monospace">closed: ≥ 19 MeV short</text>
+<text x="6" y="174" font-size="9.5" fill="#ff7a7a" font-family="ui-monospace, monospace">(no CNO-like cycle)</text>
+</svg>
+</div></div><div class="body"><div class="n">05 <span class="w">550 words</span></div><h4>The burning path</h4><p class="q">Why does a four-dimensional star burn differently from ours?</p><p class="c">Two helium-4s bind, so helium burns with no Hoyle state, and protons climb on from ceryllium-8. No cycle like our CNO cycle: its closing step is at least 19 MeV short. Helium-3 swallows an electron, so the chain always finishes at helium-4.</p><div class="chips"><span class="chip computed">computed</span></div><p class="from"><b>from</b> §2.1 ¶7–8; §2.2.5; the helium-3 gap’s history → audit A8 · <b>audit</b> A4, A8</p></div></article>
+<article class="panel" id="p6"><div class="art"><div class="tbl">Table 1<table class="mini"><tr><th></th><th>ours</th><th>reference</th></tr><tr><td>burning law</td><td colspan="2">0.96–1.04 × Model S</td></tr><tr><td>T<sub>c</sub> at 4.57 Gyr</td><td>15.73 MK</td><td>15.70 (BP2001)</td></tr><tr><td>L(t) to 4.6 Gyr</td><td colspan="2">within 3.6% of BP2001</td></tr><tr><td>1–3 M☉ on OPAL</td><td colspan="2">L, R, T<sub>eff</sub> within 10% of MIST</td></tr><tr><td>book’s opacity, metal-free</td><td colspan="2">1.02–1.09 × OPAL</td></tr></table></div></div><div class="body"><div class="n">06 <span class="w">500 words</span></div><h4>The machinery, on our Sun</h4><p class="q">Can the code that ages stars be trusted?</p><p class="c">Run on our Sun it reproduces the standard models: the burning law within 4% of Model S, the light’s history within 3.6% to 4.6 Gyr; on OPAL, 1–3 M☉ stars within 10% of MIST. The opacity four-dimensional stars carry, the book’s own, is within 2–9% of OPAL for metal-free gas. What doesn’t match is diffusion and overshoot.</p><div class="chips"><span class="chip computed">computed</span><span class="chip carried">carried: OPAL, MIST</span></div><p class="from"><b>from</b> §4.1 + 4.2’s two opacity paragraphs (misplaced today) · <b>audit</b> A5</p></div></article>
+<article class="panel" id="p7"><div class="art"><img src="figures/lifetimes.svg" alt="Today’s figure 2: panel a becomes figure 3a" loading="lazy"></div><div class="body"><div class="n">07 <span class="w">450 words</span></div><h4>Gravity, and the Sun analogue</h4><p class="q">Are there stars at all, and which one is ‘like the Sun’?</p><p class="c">Gravity is pinned at 1/r and its strength is an axis; long-lived stars exist at every strength computed, and G = 10⁻¹⁷ of ours is chosen in effect. The analogue is the star whose zero-age core burns as slowly as our zero-age Sun’s (10.4 Gyr): a declared stand-in, since our Sun is a later-generation star.</p><div class="chips"><span class="chip computed">computed</span><span class="chip chosen">chosen: G, the analogue</span></div><p class="from"><b>from</b> §3.1 ¶1–2; the rest of §3 → S2</p></div></article>
+<article class="panel" id="p8"><div class="art"><img src="figures/ages.svg" alt="Today’s figure 3, becoming figure 3b" loading="lazy"></div><div class="body"><div class="n">08 <span class="w">450 words</span></div><h4>The aged lives</h4><p class="q">How long do they live?</p><p class="c">Aged shell by shell, the 32 analogues burn half their central hydrogen in 9.7–153 Gyr, 2–32 times our Sun on the same code, the slowest nearest our strength. Time does not limit this universe.</p><div class="chips"><span class="chip computed">computed</span></div><p class="from"><b>from</b> §4.2 ¶1 · <b>audit</b> A6</p></div></article>
+<article class="panel" id="p9"><div class="art"><div class="same">Figure 3b · its shading</div></div><div class="body"><div class="n">09 <span class="w">450 words</span></div><h4>Burning past helium on the main sequence</h4><p class="q">What do they make while they burn?</p><p class="c">Near our strength the core climbs past helium while still burning hydrogen, and its steep captures give it a convective core with no CNO cycle. The stars hold 7–39% of themselves past helium at s ≤ 1.55, far less above.</p><div class="chips"><span class="chip computed">computed</span></div><p class="from"><b>from</b> §3.1 ‘what the analogue burns to’, ‘convective cores’; §4.2 ‘what the aged stars hold’</p></div></article>
+<article class="panel" id="p10"><div class="art"><div class="noart">text only · numbers wait on the Schwarzschild column</div></div><div class="body"><div class="n">10 <span class="w">400 words</span></div><h4>Where the lives are bounded</h4><p class="q">How far can these lives be trusted?</p><p class="c">The core’s edge matters more here than in ours: the Ledoux stand-in against Schwarzschild’s criterion. The s = 1.5152 stars stop where their stirred core switches off, so their ages are lower bounds. No overshoot, no diffusion.</p><div class="chips"><span class="chip computed">computed</span><span class="chip open">open</span></div><p class="from"><b>from</b> §4.2 ‘edge’, ‘switch-off’; the table, contraction check, post-hydrogen look → S4</p></div></article>
+<article class="panel" id="p11"><div class="art"><div class="sketch"><svg viewBox="0 0 340 210" role="img" aria-label="Sketch: hottest central temperature against core mass"><line x1="40" y1="180" x2="328" y2="180" stroke="currentColor" opacity=".4"/><line x1="40" y1="12" x2="40" y2="180" stroke="currentColor" opacity=".4"/><text x="34" y="184" text-anchor="end" font-size="10" fill="currentColor" opacity=".7">0</text><text x="34" y="128" text-anchor="end" font-size="10" fill="currentColor" opacity=".7">1</text><text x="34" y="72" text-anchor="end" font-size="10" fill="currentColor" opacity=".7">2</text><text x="34" y="16" text-anchor="end" font-size="10" fill="currentColor" opacity=".7">3</text><text x="71.99999999999996" y="194" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">0.6</text><text x="135.9999999999999" y="194" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">0.7</text><text x="200.00000000000006" y="194" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">0.8</text><text x="264" y="194" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">0.9</text><text x="328" y="194" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">1.0</text><text x="190" y="207" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">core mass / cold limit</text><text x="10" y="82" font-size="10" fill="currentColor" opacity=".7" transform="rotate(-90 10 82)" text-anchor="middle">hottest T (GK)</text><line x1="328" y1="12" x2="328" y2="180" stroke="currentColor" stroke-dasharray="2 3" opacity=".6"/><line x1="40" y1="33.27999999999999" x2="328" y2="33.27999999999999" stroke="#ff7a7a" stroke-dasharray="5 3"/><text x="44" y="29.279999999999987" font-size="10" fill="#ff7a7a">element 8 lights</text><line x1="40" y1="118.39999999999999" x2="328" y2="118.39999999999999" stroke="#ff7a7a" stroke-dasharray="5 3"/><text x="44" y="114.39999999999999" font-size="10" fill="#ff7a7a">element 6 lights</text><polyline points="275.9,101.3 296.9,91.8 309.5,84.6 317.9,78.6 322.1,75.4 326.3,71.4" fill="none" stroke="#9ad1ff" stroke-width="1.8"/><text x="322.2992683967062" y="68.416" font-size="9" text-anchor="end" fill="#9ad1ff">A 12</text><polyline points="275.9,96.4 296.9,85.6 309.5,77.4 317.9,70.5 322.1,66.4 326.3,61.7" fill="none" stroke="#6fe0ff" stroke-width="1.8"/><text x="322.2992683967062" y="58.72799999999999" font-size="9" text-anchor="end" fill="#6fe0ff">A 16</text><polyline points="65.9,147.2 107.9,140.4 149.9,132.1 191.9,122.2 233.9,109.4 275.9,93.1 296.9,81.3 309.5,72.5 317.9,64.8 322.1,60.2 326.3,54.3" fill="none" stroke="#ffd36f" stroke-width="1.8"/><text x="322.2992683967062" y="51.335999999999984" font-size="9" text-anchor="end" fill="#ffd36f">A 20</text><polyline points="275.9,90.3 296.9,78.4 309.5,68.6 317.9,60.8 322.1,55.4 326.3,49.4" fill="none" stroke="#ffb46b" stroke-width="1.8"/><text x="322.2992683967062" y="46.35199999999999" font-size="9" text-anchor="end" fill="#ffb46b">A 24</text></svg><div class="cap">new figure 4a, sketched from hottest4.json; 4b: which stars’ cores reach the limit</div></div></div><div class="body"><div class="n">11 <span class="w">700 words</span></div><h4>How they end: open</h4><p class="q">Do they ever give the ash back?</p><p class="c">A core that can stand has a hottest state, at most 2.33 GK below the cold limit; element 8 needs 2.62, so the ash of every star near our strength never lights in a core that stands. Which stars’ cores reach the limit; past it the core collapses (a first model), and whether it explodes is a neutrino question for the map paper.</p><div class="chips"><span class="chip computed">computed</span><span class="chip open">open</span></div><p class="from"><b>from</b> F01; rung 1b; the census; rungs 1–3 → S5; the abundance chain → S6 · <b>audit</b> A10 (new)</p></div></article>
+<article class="panel" id="p12"><div class="art"><div class="noart">no figure</div></div><div class="body"><div class="n">12 <span class="w">400 words</span></div><h4>What this universe is like</h4><p class="q">So what?</p><p class="c">A narrow nuclear window, then generous stars. Ash made on the main sequence and held, its return waiting on the collapse. Next: the map of worlds (neutrinos and the ending), then a chosen world.</p><div class="chips"></div><p class="from"><b>from</b> §6, rewritten</p></div></article>
+  </div>
+</section>
+
+<section>
+  <h3>The supplement: everything else, kept</h3>
+  <p class="note"><b>As built (2026-12-20).</b> The old section pages became the supplements whole, so their links and cross-references hold: S2 is the old section 2, S3 the old section 3, S4 the old section 4 (our Sun and the aged stars together), S6 the old section 5 with ‘what they give back’ moved in. This differs a little from the plan below the line it replaces, which had split our Sun from the aged stars.</p>
+  <div class="tw"><table class="cmp"><tr><th></th><th>holds</th><th>from</th></tr><tr><td><b>Methods</b></td><td>how each link is modelled</td><td>the methods page, as now</td></tr><tr><td><b>S1</b></td><td>every stage that moved a number, with what it moved</td><td>the stages page, as now; all the dated history goes here</td></tr><tr><td><b>S2</b></td><td>the windows in full: the strong and weak forces’ methods, inputs and checks (figure 1)</td><td>§2, its methods kept whole</td></tr><tr><td><b>S3</b></td><td>zero-age stars in full: the analogue by gravity, core densities, the two mass models, the whole of today’s figure 2</td><td>§3</td></tr><tr><td><b>S4</b></td><td>our Sun and the aged stars in full: the four layers, OPAL, the book’s opacity, metal-free MIST; the stops, the energy of contraction, the edge table, the look past hydrogen</td><td>§4</td></tr><tr><td><b>S5</b></td><td>the ending model: the hottest states, past the limit no flash, the climb to collapse, the remnant and its budget</td><td>rungs 1, 1b, 2, 3 (sandbox; 1b is audit A10)</td></tr><tr><td><b>S6</b></td><td>the abundance chain as computed under the withdrawn ignition: what the stars give back, the band, the galaxy, the second generation. Frozen and labelled, not regenerated</td><td>§4.2 ‘give back’, §5; the map paper takes it up</td></tr><tr><td><b>Audit sheet · status</b></td><td>as now; A10 added today</td><td></td></tr></table></div>
+</section>
+
+<section>
+  <h3>Defects found while reading, fixed on the way</h3>
+  <ul class="rules">
+    <li>§3: an empty-token paragraph (“Where none is found at stronger gravity (), …”): every analogue is found now.</li>
+    <li>§4.2: “One more analogues … 0.07–0.07 … one where …, the other …”: the count went from two to one.</li>
+    <li>§4.1: “Section 3 took 2.41”: it now takes 10.4 / 4.6.</li>
+    <li>§6: “lights its ash only at the Chandrasekhar mass” (withdrawn, F01) and “the two no-overshoot limits” (withdrawn, F03).</li>
+    <li>The abstract's yield and galaxy numbers: from the chain before the capture.</li>
+  </ul>
+</section>
+
+<section>
+  <h3>Four decisions for the PI</h3>
+  <ol class="order">
+    <li><b>Title.</b> The working title above, or <i>…: stars that burn past helium</i>. Recommended: the working title.</li>
+    <li><b>New figure 2, the burning path.</b> The paper's most distinctive physics has no picture today. Recommended: yes.</li>
+    <li><b>Panel 11's collapse sentence.</b> The collapse model is unaudited: one sentence marked “a first model, S5”, or stop at “past the limit, open”. Recommended: the one sentence.</li>
+    <li><b>The abundance chain.</b> Frozen as S6 now, or moved wholesale to the map paper. Recommended: S6 now; the map paper takes it up.</li>
+  </ol>
+</section>
+
+<section>
+  <h3>After sign-off</h3>
+  <ol class="order">
+    <li>A text file per panel; the build assembles the main article from them, and the supplement pages from the rest.</li>
+    <li>Figures 2 and 4 drawn; figure 3 merged from today's 2a and 3.</li>
+    <li>The cut material moved into S2–S6, the defects fixed as it moves.</li>
+    <li>Abstract, introduction and discussion written last, from the panels.</li>
+    <li>Panel 10's numbers when the Schwarzschild column lands; then freeze, then Astra on A10 (on the board since today).</li>
+  </ol>
+</section>
+</body>
+</html>

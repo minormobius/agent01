@@ -108,8 +108,13 @@ export function tex(s) {
     return name;
   });
   // superscripts / subscripts: as Unicode when every character has one, else ^(…) / _(…)
-  t = t.replace(/\^\s*\{([^{}]*)\}|\^\s*([A-Za-z0-9*'+-]|[^\s\\{}_^])/g, (m, a, b) => { const x = a ?? b; const u = script(x, SUP); return u ?? `^(${x})`; });
-  t = t.replace(/_\s*\{([^{}]*)\}|_\s*([A-Za-z0-9])/g, (m, a, b) => { const x = a ?? b; const u = script(x, SUB); return u ?? `_(${x})`; });
+  // Innermost first, repeated until stable: one pass left the outer group of a nested
+  // exponent, 2^{n/(\log n)^{1/2}}, to lose its braces and read 2^n/(log n)^(1/2) (378's summary).
+  for (let prev = ''; prev !== t;) {
+    prev = t;
+    t = t.replace(/\^\s*\{([^{}]*)\}|\^\s*([A-Za-z0-9*'+-]|[^\s\\{}_^()])/g, (m, a, b) => { const x = a ?? b; const u = script(x, SUP); return u ?? `^(${x})`; });
+    t = t.replace(/_\s*\{([^{}]*)\}|_\s*([A-Za-z0-9])/g, (m, a, b) => { const x = a ?? b; const u = script(x, SUB); return u ?? `_(${x})`; });
+  }
   t = t.replace(/---/g, '—').replace(/--/g, '–').replace(/``|''/g, '"').replace(/~/g, ' ');
   t = t.replace(/\$/g, '').replace(/[{}]/g, '').replace(/\u2060/g, '').replace(/\uE000/g, '{').replace(/\uE001/g, '}').replace(/\s+/g, ' ').trim();
   return t;
@@ -164,7 +169,7 @@ const leanDocs = new Set(readdirSync(join(SRC, 'lean', 'docs')).filter((n) => /^
 // ------------------------------------------------------------------- join ---
 const A = JSON.parse(readFileSync(join(HERE, 'assessment.json'), 'utf8')).families;
 let commit = 'unknown';
-try { commit = execFileSync('git', ['-C', SRC, 'rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim(); } catch {}
+try { commit = execFileSync('git', ['-C', SRC, 'rev-parse', '--short=9', 'HEAD'], { encoding: 'utf8' }).trim(); } catch {}
 
 const disciplines = [...new Set(families.map((f) => f.discipline))];
 const abstracts = {};

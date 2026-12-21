@@ -1,7 +1,7 @@
 # proofs — proofs.mino.mobi
 
 An independent index of the **openai/math** release (github.com/openai/math,
-2026-10-06): 722 model-written mathematics papers in 372 result families. For
+2026-10-06, updated 2026-12-04): 736 model-written mathematics papers in 376 result families. For
 every family it shows the claim, whether it has a Lean proof, and a
 *widgetization tier*. One by one, it adds interactive pages for the results
 that have something real to recompute. Repo-wide rules are in
@@ -22,14 +22,26 @@ that have something real to recompute. Repo-wide rules are in
 
 | file | what | edited by |
 |---|---|---|
-| `index.html` | the landing page: tiles, built pages, field × tier bars, filterable list of all 372 | hand |
+| `index.html` | the landing page: tiles, built pages, field × tier bars, filterable list of all 376 | hand |
 | `data.js` | `window.PROOFS`: every family joined with its assessment | **generated** by `build.mjs` |
 | `abstracts.json` | paper abstracts, fetched only when a card is opened | **generated** by `build.mjs` |
 | `assessment.json` | the editorial layer: tier, effort, page idea, related site pages, built `page` | hand (seeded by model readers) |
 | `build.mjs` | joins the release with `assessment.json` | hand |
 | `crossing/`, `hadamard/`, `seymour/`, `catalan/`, `mub/`, `petty/`, `ramsey/`, `sidorenko/` | the built pages (families 165, 179, 173, 005, 266, 088, 189, 161), one section each below | hand |
+| `deck/` | **the deck format, shared by every deck**: `deck.js` (the shell: sheet, pages, autopilot, chatbot; `runDeck(cfg)`), `deck.css`, `kit.js` (charts, cursor, theme), `LAWS.md`, `browser.selftest.mjs` (all decks), the voice (`vendor/chipvoice/`, `voice.worker.js`, `build-narration.mjs`) and `slides-text.mjs` | hand |
+| `exotic/` | family 381's deck: spheres in higher dimensions and the exotic four-sphere claim | hand (+ generated `narration.js`, `context.txt`) |
 | `riemann/` | the Riemann hypothesis page. It is **not** a release family; the landing links it by hand above the built pages | hand (+ generated `zeros.js`, `audit.json`) |
 | `.assetsignore` | keeps `CLAUDE.md`, `build.mjs`, `assessment.json` and `wrangler.jsonc` off the web | hand |
+
+## A guest: `/seven/` is staged from the repo root
+
+`proofs.mino.mobi/seven/` is not a proofs page and has nothing to do with the
+release. It is the math pack's [`../seven/`](../seven/CLAUDE.md), staged into this
+surface by `deploy-proofs.yml` (`cp -r ../seven seven`) because the math surface's
+owning branch has not shipped it. It is not linked from the index. There is no
+`proofs/seven/` in git, and there must not be one. The registry entry lists
+`seven/**` so a change there redeploys. Remove all of it once
+`math.mino.mobi/seven/` is live; the list of what to remove is in `seven/CLAUDE.md`.
 
 ## Rebuilding the data
 
@@ -41,6 +53,16 @@ GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/openai/math ~/opena
 node proofs/build.mjs --src ~/openai-math          # writes data.js + abstracts.json
 node proofs/build.mjs --src ~/openai-math --check  # exit 1 if stale
 ```
+
+**Last rebuilt from `231fff3d8` (the 2026-12-04 update).** That update added
+families 378–381 and changed the Lean status of 14 others. Family 381 is exotic
+four-spheres; 380 is strongly polynomial LP plus a polynomial-Hirsch disproof;
+379 is Euclidean tensor geometry; 378 disproves ETH. Eleven families gained
+their first catalogued Lean proof (027, 032, 066, 075, 079, 103, 137, 157, 195,
+237, 301), and 049 and 130 gained a second. **342 (Donaldson's
+tamed-to-compatible) lost its catalogued Lean proof**, and 032 (CM Hodge) went
+from 8 papers to 5. New families need a hand-written entry under `families`
+in `assessment.json` before the build runs; it throws on a family without one.
 
 Preflight cannot run this, because the input is outside the repo. Re-run it
 whenever the release moves (it promises versioned corrections) or
@@ -72,6 +94,11 @@ Things to know about the build:
   an optional `\}?` in the `\mathbb` pattern ate the brace of an enclosing
   `\overline{…}`, and superscripts must run *after* macros resolve, or
   `2^\infty` becomes `2^(ı)nfty`.
+- **Nested superscripts convert innermost first, in a loop.** A single pass
+  left the outer group of `2^{n/(\log n)^{1/2+o(1)}}` to lose its braces, and
+  378's summary read 2^n/(log n)^…, a far weaker bound than the paper's
+  (fixed 2026-12-10; two other summaries were also wrong). The commit is
+  recorded at `--short=9`, because plain `--short` changes length with the clone.
 - **Titles in CONTENTS.md must not span entries.** A non-greedy match across
   `](preprints` once paired family 338 with the next paper's abstract. The
   title pattern now excludes `]` and newlines.
@@ -98,7 +125,9 @@ touches (heilbronn, erdos, kakeya, borsuk, hadwiger, viazovska, voronoi,
 chair44, grad, …). These are candidates for "2026 update" sections on those
 pages. `conj` marks families that touch an entry in `/conjectures/`. That
 index lists open problems only, so update it only once a result is accepted,
-or mark it as claimed.
+or mark it as claimed. The claims live in `conjectures/claims.js` (see
+`geometry/CLAUDE.md`); its selftest holds each cited paper and Lean flag to
+`data.js`, so rerun it after a rebuild.
 
 ## Honesty rules for every page here
 
@@ -506,12 +535,12 @@ a slide. Progress, predictions and quiz answers stay in localStorage
   verify it** (owner, 2026-11-28). Keep "unverified" everywhere until someone
   else reports a build.
 
-**The format has laws: [`riemann/learn/LAWS.md`](riemann/learn/LAWS.md).** Read
+**The format has laws: [`deck/LAWS.md`](deck/LAWS.md).** Read
 them before adding a slide or starting another deck. The machine-checkable ones
 are enforced by:
 
 ```bash
-node proofs/riemann/learn/browser.selftest.mjs   # ~33 s, 300 checks, real Chromium at 390 px
+node proofs/deck/browser.selftest.mjs   # ~55 s, 437 checks, every deck, real Chromium at 390 px
 ```
 
 It walks every slide. For every chart it sweeps the pointer diagonally,
@@ -523,7 +552,7 @@ and requires zero console errors in both themes. It serves `proofs/riemann/`
 itself on a random port. Preflight runs it as a slow selftest whenever
 `proofs/riemann/learn/` changes. Without Playwright it skips with exit 0.
 
-- **`learn/kit.js` holds the format's shared parts**: `frame`/`axes`/`path`,
+- **`deck/kit.js` holds the format's chart parts**: `frame`/`axes`/`path`,
   `cursor()` (law 3), `tip()` and `theme` (law 4). `cursor(svg, f, series,
   {snap: 'x'|'y'|'xy'})` must be called after every redraw. It snaps to the
   `pts` it is given, so give it the points the chart was drawn from, with an
@@ -595,12 +624,12 @@ node proofs/riemann/learn/build-context.mjs        # rewrite context.txt
   studio's formant voice. The pieces:
   - `learn/lecture.js` is the script. Each slide has lines `{say, text?,
     drive?, click?, hover?, wait?}`.
-  - `learn/narration.js` is GENERATED by `build-narration.mjs`: the lexicon
+  - `learn/narration.js` is GENERATED by `deck/build-narration.mjs learn/`: the lexicon
     from studio's CMU dictionary via `studio/tools/voice-lex.mjs`, plus
     `EXTRA` for Stepanov and Deligne, and each line's length.
-  - `learn/voice.worker.js` renders a line at 16 kHz off the main thread
+  - `deck/voice.worker.js` renders a line at 16 kHz off the main thread
     (about 76 ms for a 5 s line) while the previous one plays.
-  - `learn/vendor/chipvoice/` is a byte-identical copy of
+  - `deck/vendor/chipvoice/` is a byte-identical copy of
     `studio/lib/chipvoice{,-profile,-fit}.js`, with the CMU licence.
     `riemann.selftest.mjs` fails if it drifts from studio's, so when studio
     retunes the voice, copy the three files again and rerun
@@ -613,8 +642,214 @@ node proofs/riemann/learn/build-context.mjs        # rewrite context.txt
     lecture still runs with subtitles.
 
 ```bash
-node proofs/riemann/learn/build-narration.mjs      # rewrite narration.js after editing lecture.js
+node proofs/deck/build-narration.mjs proofs/riemann/learn   # rewrite narration.js after editing lecture.js
 ```
 
 - The reference page (`riemann/index.html`) predates the laws: its charts have
   no cursor and it has no theme toggle.
+
+## The deck format (`deck/`), shared
+
+Every deck on this surface is a page that defines `SLIDES` (and a `lecture.js`)
+and calls `runDeck(cfg)` from `deck/deck.js`. The shell owns everything else:
+the phone frame, the notes sheet, page turns and progress, autopilot and the
+chatbot. The Riemann deck was the first; the shell was pulled out of it on
+2026-12-05 when the exotic deck needed it.
+
+- `runDeck({ key, chatKey, deck, title, blurb, back, SLIDES, LECTURE, DUR,
+  LEXICON, chips })`. A slide's `mount(el, ctx)` gets `ctx.done()`,
+  `ctx.state` and `ctx.save()`. The last two are for state a slide must
+  keep, like the quiz's answers. Import `$`, `esc`, `knob` and `W` from
+  `deck.js`, and the chart parts from `kit.js`.
+- **The sheet has three positions**: peek (default, law 6), full notes (drag
+  up), and tucked (drag down past the peek, added 2026-12-06 when the owner
+  wanted the geometry full screen). Tucked leaves the handle and the nav row;
+  `--peek` follows it, so `.w` grows, and `.stage.max` lets `.fig.tube` and
+  `.plot` take the freed height. A tap or an upward drag brings the peek back. It
+  is in memory only (not localStorage), so a reload always starts with the text,
+  and it carries across page turns. The widget's `resize` hook runs after the
+  move, so canvases must size themselves on every draw (`turnable` does).
+- **Charts go in `.plot`, diagrams in `.fig`.** Law 3's cursor and the browser
+  test apply to every `.w .plot svg` and canvas. A geometric picture that isn't
+  data (a sphere slice, a projection) lives in `.fig` and needs no cursor.
+- **The voice** is shared: `deck/build-narration.mjs <deck dir>` reads that
+  deck's `lecture.js`, which may export `EXTRA` pronunciations, and writes its
+  `narration.js`. The page passes `LEXICON` to `runDeck`, which hands it to the
+  worker.
+- **The chatbot** needs a context file per deck (`<deck>/context.txt`, built by
+  that deck's `build-context.mjs` with `deck/slides-text.mjs`) and an entry in
+  `DECKS` in `worker.js`. The entry gives the context path, a subject and that
+  deck's own honesty rule.
+- **Adding a deck:** write the page, its `lecture.js`, its `build-context.mjs`,
+  an entry in `worker.js` `DECKS`, and an entry in `DECKS` in
+  `deck/browser.selftest.mjs`. Then the laws are checked on it like the
+  others.
+
+## `/exotic/` (family 381): spheres in higher dimensions, and the exotic four-sphere claim
+
+```bash
+node proofs/exotic/exotic.selftest.mjs                 # ~5 s, 618 checks
+node proofs/deck/build-narration.mjs proofs/exotic     # after editing lecture.js
+node proofs/exotic/build-context.mjs                   # after editing a slide, or a rebuild of data.js
+```
+
+An eighteen-slide deck built when the owner asked to "learn about hyper spheres"
+(2026-12-05). The ladder: ball volumes peaking at n = 5, slicing S³,
+stereographic projection, homeomorphic versus diffeomorphic (x³), the Poincaré conjecture stated
+and charted by dimension (slide 5, added when the owner said the deck never
+said what it was; `poincare(n)` in the engine, smooth column read off
+`THETA`), Milnor's
+28 seven-spheres, why dimension four is special (general position and the
+Whitney trick), Khovanov homology computed from a knot you can turn, the cube
+of resolutions, a trefoil untied through the fourth dimension, then the claim
+and a quiz. Slides 8–10 were made "more visceral" on the owner's ask, after
+CAD⁴'s knot assemblies (`kata/cad4`, "a knot that isn't" / "a knot that is").
+
+- **The engine is `exotic.js`.** `khovanov(pd)` computes Khovanov homology over
+  𝔽₂ from a Knot Atlas planar-diagram code. It builds the full cube of
+  resolutions (0-smoothing joins (i,j),(k,l)), uses the merge/split maps with
+  no signs over 𝔽₂, and takes ranks by a BigInt XOR basis per (r, q). Gradings:
+  h = r − n₋, q = #v₊ − #v₋ + r + n₊ − 2n₋.
+- **Crossing signs follow the orientation of the edge labels.** In the
+  two-edge degenerate case both directions look like a step, and the one the
+  under-strand doesn't take is the over-strand's. `addKink` uses this to
+  insert Reidemeister-I twists.
+- **The selftest checks Khovanov three independent ways.** The Euler
+  characteristic must equal (q + q⁻¹)·V(q²), with V from a separate
+  Kauffman-bracket state sum. V must match the Knot Atlas for 3₁ (left), 4₁,
+  5₁, 5₂ and 6₁. A twist of either sign on every edge of every knot must leave
+  the table unchanged. It also checks that 𝔽₂ rank is 2·det for these thin
+  knots. The left trefoil's table is (0,−1), (0,−3), (−2,−5), (−2,−7), (−3,−7),
+  (−3,−9).
+- **The knot figures come from `knot3d.js` (no DOM) and `tube.js` (canvas).**
+  Each knot is a closed curve (`CURVES`; 5₂ and 6₁ are built as twist knots, a
+  helix of m half-twists plus a clasp, through a Catmull–Rom spline). `diagram()`
+  reads a planar-diagram code off any view: crossings of the shadow, the nearer
+  strand on top, legs ordered counterclockwise from the incoming under-strand. So
+  the table on slide 7 is computed from the drawing on screen, and turning the
+  knot recomputes it (live up to 10 crossings; 12 take ~2 s). `smoothing()` draws
+  one corner of the cube with the engine's own pairing (legs 0–1/2–3 for a
+  0-smoothing). `curlIn()` draws a twist flat to the view, trying spots until it
+  adds exactly one crossing. `moved()` is CAD⁴'s move: a Gaussian bump of the
+  strand at the crossing nearest in depth lifts into w and pushes along the line
+  of sight to the far side; the page walks slider changes in small steps and
+  stops where the 4D clearance falls below the tube's diameter (0.1), as CAD⁴'s
+  ▶ run does. `tube.js` paints segments back to front with a backdrop-coloured
+  outline, so the over/under gaps come from the drawing itself.
+- **The selftest holds the figures to the engine.** Every curve's default view
+  shows its minimal crossing count and the Knot Atlas table (chirality
+  included: `MIRROR`); five other views and a drawn twist give the same table;
+  every drawn smoothing of 3₁, 4₁ and 5₂ has the engine's circle count; and the
+  4D move touches with no lift, clears by >0.3 when lifted, and leaves the
+  unknot's table.
+- **`THETA`** is the standard table of |Θₙ| for n ≤ 20, with n = 4 left as
+  `null`. `bP(k)` computes the Kervaire–Milnor order from exact Bernoulli
+  numbers (28, 992, 8128, 261632). The selftest checks that it divides the
+  table's entries.
+- **Slide 11 rehearses the recipe in two and three dimensions (`assembly.js`).**
+  Act 1: pants + three discs relax to S² (the pieces tile the sphere exactly).
+  Act 2: a solid torus whose boundary is the middle Clifford torus, capped along
+  a (d, 1) curve: d = 1 opens into S³ as stereographically projected Clifford
+  tori (inside: the core; outside, through ∞: the cap), d ≠ 1 shows the loop
+  that survives (π₁ = ℤ/d). Added when the owner asked to watch the assembly
+  "coming together and transforming to their sphere"; the notes say why the
+  exotic part has no picture (dimensions ≤ 3 have one smooth structure).
+- **Slides 12–13 are the claimed spheres' recipe, from the paper itself.**
+  `recipe.js` transcribes the construction section of "Exotic four-spheres
+  detected by Khovanov homology" (openai/math @ 231fff3d8,
+  `build/X-geometry.tex`): the four-holed-sphere bundle over a pair of pants
+  (monodromy: half-twist p,q round B, full twist q,y round C, their inverse
+  round A), its 8 seams and 11 slots, the bars 03/12 (knot bars), 45 (handle),
+  67 (cable), the four circuits with their twists k, and the proposition
+  π₁ = ℤ/d₀ * ℤ/d₁ * ℤ/d₂ * ℤ/d₃, χ = 2. Slide 12 draws the braid of the holes as
+  time runs up (spinnable); slide 13 the seam graph (with ▶ assemble: seams, slots, bars, then caps flying onto circuits), the knot bar's knot with
+  its two parallel strands, and cap sliders. The selftest checks the
+  transcription against itself (slot cover, −I twist products, braid
+  permutations); it does not and cannot check the exoticness claim. Added when
+  the owner asked to "spin their strange space around".
+- **Slide 14 builds the recipe in four-space (`four.js`), one 3D slice at a time.**
+  The owner asked for "3d you can split plus ana/kata controls" showing the
+  sphere assemble. Every piece is an honest embedding in ℝ⁴: the core is fiber
+  (x, z) × base pants (y, w), with the holes over each base point placed by
+  `recipe.js`'s braid (B's twist left of the middle, C's right of it, both at rest
+  near the middle, so it is continuous and the holes never meet); a slice is a
+  stack of fibers with turning tunnels, broken where it crosses B and C, and its
+  surfaces and rims are exactly the eight seams and eleven slots (the filled
+  corner shows as a plug at C). Knot and handle bars are S¹ × H spun round a
+  plane, so they slice twice; the cable bar is the cable seam (a solid torus with
+  a (2, 1) tunnel) × an interval of w; caps are T² × D² torus shells that thin
+  out across w. **What is not literal**, and the notes say so: pieces dock side
+  by side, matched by colour (a closed 4-manifold can't sit in ℝ⁴), and the final
+  relaxing onto a round 4-ball is a radial squeeze, labelled schematic. The
+  selftest checks the braid's monodromy round B, C and A in the 4D core, the
+  holes' separation and continuity, all 11 slots and 8 seams in the w = 0 slice,
+  the spun bars' mirror pairs, caps vanishing at their edge, and finiteness.
+  **The slice can lean (2026-12-06, the owner's ask: CAD⁴'s controls).** Each piece
+  is stored as its 4D boundary, (a surface mesh) × (a curve) as prisms, or (curve ×
+  curve) for the slots and strands; `cut()` finds where h = E[3]·p − off changes
+  sign (marching prisms → polygons, marching triangles → segments), so any frame E
+  works, with CAD⁴'s convention (E[0..2] span the slice, E[3] unseen; `turn` and
+  `lift` are its functions). The core is F × base with Φ_b a disc twist (rigid
+  inside radius 0.7 of the pair's midpoint, fading by 0.95), so the fiber mesh
+  moves with the holes. The page has CAD⁴'s spring-loaded **lever** (ana/kata,
+  rate control), **pad** (twist into w about screen across/up), **⊞ square**, and
+  the **axes overlay** (x, y, z, w projected into the slice, shrinking as they
+  lean out; w in the claim colour). Budget: about 9k triangles and 4k segments
+  assembled; slicing ~11 ms and painting ~50 ms in headless (software) Chromium.
+  `tube.js` caches colour mixes and skips the hairline stroke on see-through
+  surfaces (`thin`) for this. Mesh resolutions in `build()` are the knob if it is
+  slow on a phone. The selftest checks the marching cut against the analytic
+  chord at w = 0.5, a full turn of the frame giving back the level slice, and a
+  tilted slice being finite.
+  **Laps ride on the mesh, not on positions (fixed 2026-12-06, the owner saw the
+  twist break at w = −0.29).** The braid's lap jumps 1 → 0 across each cut (B's: the
+  ray from B to the middle; and y = 0, where B's half and C's half meet). The fiber
+  on either side is the same set, differently labelled, but a mesh cell spanning a
+  cut interpolated between them and pinched the tunnels to B's centre: the left
+  chart's edge vertices sat at y = 0 exactly, and `lapAt`'s `by < 0` test gave some
+  of them C's lap. Now `baseChart`, `lapCircle` and `outerArcs` give each base vertex
+  its own `{ loop, t }` from its unwrapped angle, with the cut ray duplicated, and
+  `core4` passes it to `phi`. The selftest sweeps level slices and requires the
+  tunnels' cross-sections never to step more than 0.045 between neighbouring
+  heights (the pinch was 0.25; it is 0.027 now).
+- **Slide 15 is knot surgery: the knot dies in π₁ and survives in Seiberg–Witten.**
+  The owner asked for "one such transformation, simpler than the example they
+  give, where we can really represent the knot surviving", or, if none exists,
+  the same thing shown failing. Fintushel–Stern knot surgery (1998, proven) is
+  both: X_K = (X − T × D²) ∪ S¹ × (S³ − νK), meridian μ glued to T's meridian.
+  In K3 (T an elliptic fibre, K3 − T simply connected) μ bounds a disc, the
+  Wirtinger relations pass x = 1 crossing to crossing, X_K is homeomorphic to K3,
+  and SW(X_K) = Δ_K(exp 2[T]). In S⁴ it fails three ways, all in the notes: μ
+  generates H₁(S⁴ − T) = ℤ (with the framing where T's push-offs don't link it,
+  H₁(X_K) = ℤ), [T] = 0 so t = 1 and Δ collapses to Δ(1) = 1, and S⁴ has no SW
+  invariant (b⁺ = 0, positive scalar curvature). `wirtinger(pd)` and
+  `alexander(pd)` (Fox calculus, fraction-free Bareiss over ℤ[t]) are in
+  `exotic.js`; the page reads arcs off the view you have turned to, colours the
+  tube by arc, draws a meridian ring per arc, and ▶ glue slides the capped
+  meridian (disc labelled as living in K3 − T) round the knot, each arc greying
+  and its ring shrinking as the front enters it. The selftest checks Δ for every
+  knot against the tables, from several views with twists, Δ(1) = 1, |Δ(−1)| =
+  det from Jones, symmetry, arcs = crossings, and that killing one meridian
+  forces every generator to 1 through the relations.
+- **Slide 16 is the claim, and it stays "unverified".** It quotes the
+  comparator statement (`¬ SmoothConjectureFor 4`, standard axioms only) and
+  reads the paper count from `../data.js`. Its notes give the history of
+  candidate spheres later shown standard: Cappell–Shaneson (Akbulut 2010,
+  Gompf 2010) and Gluck twists. The chatbot's honesty rule for this deck
+  forbids presenting the conjecture as settled.
+- **Slide 18 is the bibliography (`refs.js`, 2026-12-06, the owner's ask).** Each
+  reference is held once in `REFS` (authors, title, venue, a DOI or arXiv link, plus
+  an arXiv open copy when the primary is a journal); each slide names its keys in a
+  `refs: […]` line, the page appends a Sources section to that slide's notes, and
+  slide 18 lists them all by `GROUPS` with chips linking back to the slides. Every
+  DOI was resolved through Crossref and every arXiv number through arXiv's API, and
+  the 2026 paths were checked against an openai/math clone at 231fff3d8. That turned
+  up a slip in the Khovanov paper's own bibliography: its Smale DOI (10.2307/1970234)
+  is Harrold's paper; Smale's is 10.2307/1970239. The slide's notes say so. The selftest
+  holds every slide key to `REFS`, every entry to some slide, link shapes, Smale's
+  DOI, and all six release papers being present. **Add a reference only after
+  resolving it** (Crossref `api.crossref.org/works/<doi>`, arXiv
+  `export.arxiv.org/api/query?id_list=`); three DOIs written from memory were wrong.
+  The context carries the bibliography too (about 15.5k tokens now).
+- The context reads `../data.js` and `../abstracts.json`, so rebuild it after
+  `build.mjs` runs.

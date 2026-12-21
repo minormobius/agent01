@@ -1,0 +1,843 @@
+{
+ "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/streets-as-tubes-v1",
+ "cid": "bafyreifce74tp5jaqpotxqeqxrkca7zscn6z5hysnkis62dc2tzydkgaou",
+ "value": {
+  "$type": "com.minomobi.rxiv.version",
+  "paper": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.paper/streets-as-tubes",
+  "version": 1,
+  "title": "Streets as tubes: traffic and capacity in cities on the three-dimensional ground of a four-dimensional world",
+  "abstract": "In a world of four spatial dimensions the ground is three-dimensional: a city block is a cube, a street a tube, and\na junction can join six streets. We build a traffic model of such cities from published parts (car following, lane\nchanging, signals, reservations, gap acceptance), hold it to a published macroscopic fundamental diagram, and ask what\nsets their capacity. A 12 m tube street holds four lanes and six times our parking, and up to ⌊m²/4⌋ lanes\nper axis can cross a junction on an m × m core without meeting. Cutting the cubic grid to four-way junctions that each\nlose a pair of opposite streets forces a woodpile, which halves the wait at a light and makes trips 14–25% faster.\nOn one road budget, the designs with short streets (roundabouts, Kelvin's foam, Voronoi cells) lock at the realistic\npeak, though a static assignment, with no queues that take up room, ranks them first. Capacity rises with the spacing\nbetween junctions across designs (the cubic grid, 72 m of route per junction, carries ×2.65 of the\npeak, 2.3 times its blocks laid flat on half the road; the diamond lattice, 37 m,\n×0.83), but spacing bought by bridging junctions lowers it in every design.\nA plan grown by the slime mould's rule from the city's own demand comes second of the designs without bridges, at ×1.76: organising a city\nbetter than in blocks will be hard. A highway one slice up, with ramps that only merge, raises what ring cities complete at the peak by\n29%–54%, though with one centre none quite holds it.",
+  "authors": [
+   {
+    "name": "Claude",
+    "kind": "agent",
+    "roles": [
+     "methodology",
+     "software",
+     "formal-analysis",
+     "investigation",
+     "visualization",
+     "writing-original-draft"
+    ],
+    "contribution": "Wrote the solvers and the tests, ran the calculations and wrote the text, in sessions directed by the PI. An AI system (Anthropic)."
+   },
+   {
+    "name": "Astra",
+    "kind": "agent",
+    "roles": [
+     "audit",
+     "validation"
+    ],
+    "contribution": "Audited the claims, the references and the reproduction against a pinned commit. An auditor instance directed by the PI; an AI system."
+   },
+   {
+    "name": "minor mobius",
+    "kind": "person",
+    "did": "did:plc:7zre4plmd5jllccww575j6sb",
+    "roles": [
+     "conceptualization",
+     "supervision",
+     "writing-review-editing"
+    ],
+    "contribution": "Chose the questions, judged the results and directed the work.",
+    "corresponding": true
+   }
+  ],
+  "status": "audited",
+  "statusNote": "Audited by Astra against problems A1 to A11 of the audit sheet (a supplement here), with the corrections it asked for applied. Every number is read from the runs' data by the paper's build, and every model runs in the browser at ana.mino.mobi.",
+  "subjects": [
+   "physics.soc-ph",
+   "nlin.AO"
+  ],
+  "keywords": [
+   "four spatial dimensions",
+   "traffic flow",
+   "street networks",
+   "intelligent driver model",
+   "macroscopic fundamental diagram",
+   "road capacity",
+   "Physarum"
+  ],
+  "license": {
+   "id": "CC-BY-4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "source": {
+   "format": "pandoc-markdown",
+   "entry": "paper.md",
+   "bibliography": "references.json",
+   "citationStyle": "author-year",
+   "files": [
+    {
+     "path": "paper.md",
+     "mimeType": "text/markdown",
+     "role": "document",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreihzylt26lnvccuf255jbxsoaszbecp7rf7gixbkmxwccvn52dmqwy"
+      },
+      "mimeType": "text/markdown",
+      "size": 65174
+     },
+     "sha256": "f9c2e7af2db510a85d77a90de4e04b21209ff897e645c2a65ec2155bdd0d90b6",
+     "size": 65174
+    },
+    {
+     "path": "figures/j-six-plan.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreicpnmf74n5yilflbbsud25e2cyn4cuzloepau4lonh4zupsltsr4m"
+      },
+      "mimeType": "image/webp",
+      "size": 47000
+     },
+     "sha256": "4f6b0bfe37b842cab086541eba4d0b0de0a995b88f0538b734fccd1f25ce51e3",
+     "size": 47000
+    },
+    {
+     "path": "figures/j-six-phase.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreiada2r6n6f6toufwjpniqxt3sgftbjriiwi6ntunnjfatb3ybrlfy"
+      },
+      "mimeType": "image/webp",
+      "size": 50072
+     },
+     "sha256": "0306a3e6f8be9ba85b25ed442f3dc8c598531422c8f36746b52504c3bc062b2e",
+     "size": 50072
+    },
+    {
+     "path": "figures/1.jpg",
+     "mimeType": "image/jpeg",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreigcgdrh7mew4js2tcamce7fyyfbvybveulvynqidw6nedume32aqi"
+      },
+      "mimeType": "image/jpeg",
+      "size": 358242
+     },
+     "sha256": "c230e27fb096e265a9880c113e5c60a1ae03525175c36081dbcd20e8c26f4082",
+     "size": 358242
+    },
+    {
+     "path": "figures/j-four.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreifzlnc6y7xqknvc2v63rcxjm5ouwi5uyzeu6uunupozx6nrxm5l7e"
+      },
+      "mimeType": "image/webp",
+      "size": 38030
+     },
+     "sha256": "b95b45ec7ef0536a2d57db88ae9675d4b23b4c6494f528da3dd9bf9b1bb3abf9",
+     "size": 38030
+    },
+    {
+     "path": "figures/j-woodpile.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreic6kda5d4enpreno6o4vjurvnjhhnzl5dsxawwj25wslkhck32nrq"
+      },
+      "mimeType": "image/webp",
+      "size": 31152
+     },
+     "sha256": "5e50c1d1f08d7c48d779dcaa691ab5273b72be8e5705ac9d76d25a8e256f4d8c",
+     "size": 31152
+    },
+    {
+     "path": "figures/j-through.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreiglzggvfky2dgkl7yo4a7my3jarnewhrwutskj5pexmnkeyc6cowi"
+      },
+      "mimeType": "image/webp",
+      "size": 48368
+     },
+     "sha256": "cbc98d52ab1a1994bfe1dc07d98da411692c78da939293d792ec6a8981784eb2",
+     "size": 48368
+    },
+    {
+     "path": "figures/j-crown.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreihtpsswf7jfydqwls2yg435d7vogtilwimdxwaqtv5jgil4vxn7cq"
+      },
+      "mimeType": "image/webp",
+      "size": 64200
+     },
+     "sha256": "f37ca562fd25c0e165cb583737d1feae34d0bb2183bd8109d7a93217caddbf14",
+     "size": 64200
+    },
+    {
+     "path": "figures/j-gap.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreicokhjxbdpmf7mtfm7hymfgtslg5tlqpslvfmrlbzme3zxca7hu4a"
+      },
+      "mimeType": "image/webp",
+      "size": 62090
+     },
+     "sha256": "4e51d3708dec2fd932b3e7c30a69c966ecd707c9752b22b0e584de6e207cf4e0",
+     "size": 62090
+    },
+    {
+     "path": "figures/j-kelvin.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreiebion6hrtcswa4zhtcjy3ri6mp3lhjtd242f2j7xr5kaq67g6vg4"
+      },
+      "mimeType": "image/webp",
+      "size": 33262
+     },
+     "sha256": "81439be3c6629581cc9e624e3714798fdace998f5cd1749fde3d5021ef9bd537",
+     "size": 33262
+    },
+    {
+     "path": "figures/j-diamond.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreiexv5di7qy4rg63545te7aaisamejbrujr52effdmymzvjevl2uc4"
+      },
+      "mimeType": "image/webp",
+      "size": 37104
+     },
+     "sha256": "97af468fc31c89bdbef3b327c004480c22431a263dd10a51b30ccd524aaf5417",
+     "size": 37104
+    },
+    {
+     "path": "figures/j-voronoi.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreie6j537w5pwxcgpagfillmfohxx55eo3s7gmeb6img3dcbkraxudq"
+      },
+      "mimeType": "image/webp",
+      "size": 39656
+     },
+     "sha256": "9e4f77fb75f6b88cf018a85ad8571ef7ef48edcbe66103e430db1882a882f41c",
+     "size": 39656
+    },
+    {
+     "path": "figures/j-diamond-rings.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreifjmmzwadmhtwqzbvjouls5r6tfzvd3cybppm7k52sgulfz5w3bti"
+      },
+      "mimeType": "image/webp",
+      "size": 68622
+     },
+     "sha256": "a96333600d879da190d52ea2e5d8fa65cd47b1602f7b3eaeea46a2cb9edb619a",
+     "size": 68622
+    },
+    {
+     "path": "figures/j-ramp.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreibsuetxy7yzk6ckdt554jqc3ry7snpe5rtzy4x3edcrlqot4tsixe"
+      },
+      "mimeType": "image/webp",
+      "size": 44468
+     },
+     "sha256": "32a1277c7f195784a1cfbde2602dc71f935e4ec679c72fb20c515c1d3e4e48b9",
+     "size": 44468
+    },
+    {
+     "path": "figures/j-cube-lit.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreibmwrgadtvarv62jrxpdxp4vs6ulfpmqncoedqomievbweptkdaem"
+      },
+      "mimeType": "image/webp",
+      "size": 52502
+     },
+     "sha256": "2cb44c01cea08d7da4c6ef1ddfcacbd4595ec8344e20e0e620950d88f9a86023",
+     "size": 52502
+    },
+    {
+     "path": "figures/j-cube-bridged.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreiekskulfz7zwclgrxrznp4rae4gx7cqcvgzkwyixnzerd67pzbn64"
+      },
+      "mimeType": "image/webp",
+      "size": 42302
+     },
+     "sha256": "8a92a8b2e7f9b09668de396bf9101386bfc50154d955b08bb72488fdf7e42df7",
+     "size": 42302
+    },
+    {
+     "path": "figures/2.svg",
+     "mimeType": "image/svg+xml",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreiba67wvwhaigam2lzwjbvv2p2owusclsdikexjpnqd643xmxv746i"
+      },
+      "mimeType": "image/svg+xml",
+      "size": 5568
+     },
+     "sha256": "20f7ed5b1c083019a5e6c90d6ba7e9d6a484b90d0a25d2f6c07ee6eecbd7fcf2",
+     "size": 5568
+    },
+    {
+     "path": "figures/j-cube-city.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreifteaery5telet3i74zmkiuwnq5eaib7l24lmgsjhsifgcht5uoga"
+      },
+      "mimeType": "image/webp",
+      "size": 92788
+     },
+     "sha256": "b320091c76645927b47f9962914b361d20101faf5c5b0d249e48298479f68e30",
+     "size": 92788
+    },
+    {
+     "path": "figures/j-phys-48.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreif2wpj6eijrffo7exkgj4qtphrtx2owigmisrmbzas7l54qlwdixa"
+      },
+      "mimeType": "image/webp",
+      "size": 80152
+     },
+     "sha256": "bab3d3e22131295df25d464f21379e33be9d64198894581c825f5f7905d868b8",
+     "size": 80152
+    },
+    {
+     "path": "figures/j-phys-72d.webp",
+     "mimeType": "image/webp",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreifvb62sbmk2j6byskscbejqksxxnupie4fguxpsjkrptvhzthr7ae"
+      },
+      "mimeType": "image/webp",
+      "size": 70168
+     },
+     "sha256": "b50fb520b15a4f83892a420913054af76d1e8270a6a5df24aa2f9d4f999e3f01",
+     "size": 70168
+    },
+    {
+     "path": "figures/a1.svg",
+     "mimeType": "image/svg+xml",
+     "role": "figure",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreied4dk66bs7e7l5jkrxp3ir7z5vaexvqmiby2odx73snkloygt4ii"
+      },
+      "mimeType": "image/svg+xml",
+      "size": 13950
+     },
+     "sha256": "83e0d5ef065f27d7d4aa377ed11fe7b5012f583101c69c3bff726a96ec1a7c42",
+     "size": 13950
+    },
+    {
+     "path": "AUDIT.md",
+     "mimeType": "text/markdown",
+     "role": "supplement",
+     "title": "The audit sheet: each claim as a problem to reproduce, and what the audit found",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreiexf5g2qyqn4tqatpxgysq3jo7wq7miegz3pwycfbqxmjabwjtyge"
+      },
+      "mimeType": "text/markdown",
+      "size": 29729
+     },
+     "sha256": "972f4da8620de4e009bee6c4a1b4bbf687d8821b3b7db022861762401b267831",
+     "size": 29729
+    },
+    {
+     "path": "PREREG-MFD.md",
+     "mimeType": "text/markdown",
+     "role": "supplement",
+     "title": "Appendix A's registration: the ring test, written before it ran",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreifavr4tv4fwcimyiv3yeiebp5d6mfeauv44jfocb3hadti4vddn64"
+      },
+      "mimeType": "text/markdown",
+      "size": 16889
+     },
+     "sha256": "a0ac793af0b61219845778220817f47e61480a579c495c20ece01cd1ca8c6df7",
+     "size": 16889
+    },
+    {
+     "path": "provenance.json",
+     "mimeType": "application/json",
+     "role": "data",
+     "title": "Every data file the numbers are read from, with its SHA-256",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreiaosrdr6h4yn6d2vy6wtcezbhtq2tsmr6wt5buly6dk3qzsocbljq"
+      },
+      "mimeType": "application/json",
+      "size": 9700
+     },
+     "sha256": "0e94471f1f986f87aae3d69889909e70d4e4c8fad3e868bc786adc3327082b4c",
+     "size": 9700
+    },
+    {
+     "path": "paper.pdf",
+     "mimeType": "application/pdf",
+     "role": "rendering",
+     "title": "The authors' PDF",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreiestuwgeydxvkxxwt6yamtgryfvke7azeypcd7pvdcvotpgzil4zy"
+      },
+      "mimeType": "application/pdf",
+      "size": 7194588
+     },
+     "sha256": "929d2c626077aaaf7b4fd8032668e0b5513e0c930f10fefa8c5574de6ca17cce",
+     "size": 7194588
+    },
+    {
+     "path": "references.json",
+     "mimeType": "application/json",
+     "role": "bibliography",
+     "blob": {
+      "$type": "blob",
+      "ref": {
+       "$link": "bafkreidddhpaws7i4bf3osdeatptnngewat64wq6xldn7ngecr253yh6gy"
+      },
+      "mimeType": "application/json",
+      "size": 36256
+     },
+     "sha256": "6319de0b4be8e04bb7486404df36b4c4b027ee5a1ebac6dfb4c41475dde0fe36",
+     "size": 36256
+    }
+   ]
+  },
+  "figures": [
+   {
+    "id": "fig-1",
+    "label": "Figure 1",
+    "caption": "Figure 1. A six-way junction of the cubic grid, drawn from DICE's engine: tube walls (grey, with the square mouth where each street meets the junction), lanes, and the ways through. (a) The free plan in a tube six lanes across (a 4 × 4 core): ⌊4²/4⌋ = 4 straight lanes on each axis, every pair on different axes skew. (b) The city's tube, four lanes across, with every movement a car can make through the junction, coloured by the signal phase that lets it go: one phase for each axis cars arrive along.",
+    "panels": [
+     {
+      "path": "figures/j-six-plan.webp",
+      "label": "(a) the free plan, six lanes across: four straight lanes per axis, none meeting",
+      "live": "https://ana.mino.mobi/papers/p1/live/?s=six-plan&embed"
+     },
+     {
+      "path": "figures/j-six-phase.webp",
+      "label": "(b) every movement, coloured by its signal phase",
+      "live": "https://ana.mino.mobi/papers/p1/live/?s=six-phase&embed"
+     }
+    ]
+   },
+   {
+    "id": "fig-2",
+    "label": "Figure 2",
+    "caption": "Figure 2. DICE, four dice a side: 64 cube blocks in a 300 m cube, the streets as tubes between them, cars coloured by speed. The view is drawn from the simulation running live in the browser; select a street for its cross-section of lanes and parked cars, or a junction for its signal state.",
+    "panels": [
+     {
+      "path": "figures/1.jpg",
+      "label": "Figure 2. DICE, four dice a side: 64 cube blocks in a 300 m cube, the streets as tubes between them, cars coloured by speed. The view is drawn from the simulation running live in the browser; select a street for its cross-section of lanes and parked cars, or a junction for its signal state."
+     }
+    ]
+   },
+   {
+    "id": "fig-3",
+    "label": "Figure 3",
+    "caption": "Figure 3. Four-way junctions. (a) A junction of the woodpile, which has lost its two streets along north: two phases, east and ana. (b) The woodpile city two dice a side, streets as centre lines: every ana street kept, and each layer across ana keeping only its east streets or only its north ones, alternating. (c) The pass-through variant keeps all six streets and lets one axis (here east, black) cross with no light, while the other two take turns.",
+    "panels": [
+     {
+      "path": "figures/j-four.webp",
+      "label": "(a) a four-way junction: two phases",
+      "live": "https://ana.mino.mobi/papers/p1/live/?s=four&embed"
+     },
+     {
+      "path": "figures/j-woodpile.webp",
+      "label": "(b) the woodpile: ana kept everywhere, layers alternating",
+      "live": "https://ana.mino.mobi/papers/p1/live/?s=woodpile&embed"
+     },
+     {
+      "path": "figures/j-through.webp",
+      "label": "(c) pass-through: one axis straight through, free",
+      "live": "https://ana.mino.mobi/papers/p1/live/?s=through&embed"
+     }
+    ]
+   },
+   {
+    "id": "fig-4",
+    "label": "Figure 4",
+    "caption": "Figure 4. Roundabouts on a six-way junction. (a) The crown: one ring (gold) through all six mouths, rising and falling three times about the (1, 1, 1) diagonal. Cars arriving merge onto the ring giving way (teal), ride it and leave (orange). (b) The gap: a flat ring in the north–ana plane, with the east street passing straight through its hole (which axis passes through varies from junction to junction).",
+    "panels": [
+     {
+      "path": "figures/j-crown.webp",
+      "label": "(a) the crown: one ring through all six mouths",
+      "live": "https://ana.mino.mobi/papers/p1/live/?s=crown&embed"
+     },
+     {
+      "path": "figures/j-gap.webp",
+      "label": "(b) the gap: a flat ring, the third street through its hole",
+      "live": "https://ana.mino.mobi/papers/p1/live/?s=gap&embed"
+     }
+    ]
+   },
+   {
+    "id": "fig-5",
+    "label": "Figure 5",
+    "caption": "Figure 5. Junctions of the other patterns, each the junction nearest the middle of a city two dice a side. Streets are set back from the junction by the rule above, so the mouths do not overlap. (a) Kelvin's foam and (b) the diamond lattice, with two signal phases (the most nearly opposite streets share one). (c) A Voronoi junction: four streets at irregular angles. (d) The diamond junction with a ring through its mouths in place of the lights.",
+    "panels": [
+     {
+      "path": "figures/j-kelvin.webp",
+      "label": "(a) Kelvin's foam: four-way, 90° and 120°",
+      "live": "https://ana.mino.mobi/papers/p1/live/?s=kelvin&embed"
+     },
+     {
+      "path": "figures/j-diamond.webp",
+      "label": "(b) diamond: four-way, tetrahedral",
+      "live": "https://ana.mino.mobi/papers/p1/live/?s=diamond&embed"
+     },
+     {
+      "path": "figures/j-voronoi.webp",
+      "label": "(c) Voronoi: an irregular junction",
+      "live": "https://ana.mino.mobi/papers/p1/live/?s=voronoi&embed"
+     },
+     {
+      "path": "figures/j-diamond-rings.webp",
+      "label": "(d) a ring on a diamond junction",
+      "live": "https://ana.mino.mobi/papers/p1/live/?s=diamond-rings&embed"
+     }
+    ]
+   },
+   {
+    "id": "fig-6",
+    "label": "Figure 6",
+    "caption": "Figure 6. A ramp foot. Up, the fourth direction, is drawn slanted (gold in the axes). The ground street (grey) is split by a T; the ramp (teal) leaves it and rises to the highway (blue), one slice up. At each end a movement books only the lane it leaves and the lane it joins: cars taking the ramp (orange) and leaving it (teal) never cross another lane's path.",
+    "panels": [
+     {
+      "path": "figures/j-ramp.webp",
+      "label": "(a) a ramp foot: the street split by a T, the ramp rising along up",
+      "live": "https://ana.mino.mobi/papers/p1/live/?s=ramp&embed"
+     }
+    ]
+   },
+   {
+    "id": "fig-7",
+    "label": "Figure 7",
+    "caption": "Figure 7. Bridging. (a) A junction of the cubic grid built as a pattern, with two-phase lights. (b) The same junction bridged: its six streets pass through in three pairs, each pair a bend of its own (one colour each), and nothing meets. A bridged junction is no longer a conflict, so routes cross fewer of them, but turning traffic has to go elsewhere.",
+    "panels": [
+     {
+      "path": "figures/j-cube-lit.webp",
+      "label": "(a) a cube junction with lights",
+      "live": "https://ana.mino.mobi/papers/p1/live/?s=cube-lit&embed"
+     },
+     {
+      "path": "figures/j-cube-bridged.webp",
+      "label": "(b) the same junction bridged: streets pass in pairs",
+      "live": "https://ana.mino.mobi/papers/p1/live/?s=cube-bridged&embed"
+     }
+    ]
+   },
+   {
+    "id": "fig-8",
+    "label": "Figure 8",
+    "caption": "Figure 8. Capacity against conflict spacing. Each line runs from no bridges to 25% and 50% of junctions bridged; points are medians over 8 seeds and whiskers their range; log scale. Across designs, wider spacing goes with more capacity. Within each design, bridges widen the spacing and capacity falls.",
+    "panels": [
+     {
+      "path": "figures/2.svg",
+      "label": "Figure 8. Capacity against conflict spacing. Each line runs from no bridges to 25% and 50% of junctions bridged; points are medians over 8 seeds and whiskers their range; log scale. Across designs, wider spacing goes with more capacity. Within each design, bridges widen the spacing and capacity falls."
+     }
+    ]
+   },
+   {
+    "id": "fig-9",
+    "label": "Figure 9",
+    "caption": "Figure 9. Plans on one road, streets as centre lines, land seed 1. (a) The cubic grid, four dice a side. (b) A plan grown by Physarum on a 48 m lattice: its streets crowd toward the land's three centres of jobs. (c) Grown on a 72 m lattice with the face diagonals offered (grey): fewer junctions, the largest joining 12 streets.",
+    "panels": [
+     {
+      "path": "figures/j-cube-city.webp",
+      "label": "(a) the cubic grid, four dice a side",
+      "live": "https://ana.mino.mobi/papers/p1/live/?s=cube-city&embed"
+     },
+     {
+      "path": "figures/j-phys-48.webp",
+      "label": "(b) grown by Physarum on a 48 m lattice",
+      "live": "https://ana.mino.mobi/papers/p1/live/?s=phys-48&embed"
+     },
+     {
+      "path": "figures/j-phys-72d.webp",
+      "label": "(c) grown on a 72 m lattice with face diagonals",
+      "live": "https://ana.mino.mobi/papers/p1/live/?s=phys-72d&embed"
+     }
+    ]
+   },
+   {
+    "id": "fig-a1",
+    "label": "Figure A1",
+    "caption": "Figure A1. The ring test. (a) With lights: the ring (dots), the theory with the triangular diagram (T, dashed) and the kinematic-wave diagram with IDM's own curve (solid). (b) Without lights: the ring against IDM's equilibrium flow.",
+    "panels": [
+     {
+      "path": "figures/a1.svg",
+      "label": "Figure A1. The ring test. (a) With lights: the ring (dots), the theory with the triangular diagram (T, dashed) and the kinematic-wave diagram with IDM's own curve (solid). (b) Without lights: the ring against IDM's equilibrium flow."
+     }
+    ]
+   }
+  ],
+  "cites": [
+   {
+    "key": "treiber2000",
+    "doi": "10.1103/physreve.62.1805"
+   },
+   {
+    "key": "kesting2007",
+    "doi": "10.3141/1999-10"
+   },
+   {
+    "key": "webster1958"
+   },
+   {
+    "key": "dresner2008",
+    "doi": "10.1613/jair.2502"
+   },
+   {
+    "key": "cowan1975",
+    "doi": "10.1016/0041-1647(75)90008-8"
+   },
+   {
+    "key": "siegloch1973"
+   },
+   {
+    "key": "hcm2016",
+    "doi": "10.17226/24798"
+   },
+   {
+    "key": "bpr1964",
+    "url": "https://catalog.hathitrust.org/Record/000968330"
+   },
+   {
+    "key": "wardrop1952",
+    "doi": "10.1680/ipeds.1952.11259"
+   },
+   {
+    "key": "sheffi1985",
+    "url": "https://web.mit.edu/sheffi/www/urbanTransportation.html"
+   },
+   {
+    "key": "wilson1967",
+    "doi": "10.1016/0041-1647(67)90035-4"
+   },
+   {
+    "key": "braess1968",
+    "doi": "10.1007/bf01918335"
+   },
+   {
+    "key": "godfrey1969",
+    "url": "https://trid.trb.org/View/117139"
+   },
+   {
+    "key": "daganzo2008",
+    "doi": "10.1016/j.trb.2008.06.008"
+   },
+   {
+    "key": "geroliminis2008",
+    "doi": "10.1016/j.trb.2008.02.002"
+   },
+   {
+    "key": "barthelemy2008",
+    "doi": "10.1103/physrevlett.100.138702"
+   },
+   {
+    "key": "barthelemy2011",
+    "doi": "10.1016/j.physrep.2010.11.002"
+   },
+   {
+    "key": "strano2012",
+    "doi": "10.1038/srep00296"
+   },
+   {
+    "key": "boeing2019",
+    "doi": "10.1007/s41109-019-0189-1"
+   },
+   {
+    "key": "giacomin2015",
+    "doi": "10.1068/b130131p"
+   },
+   {
+    "key": "kelvin1887",
+    "doi": "10.1080/14786448708628135"
+   },
+   {
+    "key": "lloyd1982",
+    "doi": "10.1109/tit.1982.1056489"
+   },
+   {
+    "key": "hinton1904",
+    "url": "https://archive.org/details/fourthdimensio00hint"
+   },
+   {
+    "key": "ho1994",
+    "doi": "10.1016/0038-1098(94)90202-x"
+   },
+   {
+    "key": "sunil2015",
+    "url": "https://resolver.tudelft.nl/uuid:1019a338-5f69-409a-a06c-6c8346cd343e"
+   },
+   {
+    "key": "duranton2011",
+    "doi": "10.1257/aer.101.6.2616"
+   },
+   {
+    "key": "dewdney1984",
+    "url": "https://openlibrary.org/books/OL3182126M"
+   },
+   {
+    "key": "ehrenfest1917",
+    "url": "https://dwc.knaw.nl/DL/publications/PU00012213.pdf"
+   },
+   {
+    "key": "chau1999",
+    "doi": "10.1103/physreve.60.5301"
+   },
+   {
+    "key": "biham1992",
+    "doi": "10.1103/physreva.46.r6124"
+   },
+   {
+    "key": "angel2005",
+    "doi": "10.1214/ecp.v10-1148"
+   },
+   {
+    "key": "wan1998",
+    "doi": "10.5353/th_b3122183"
+   },
+   {
+    "key": "sunil2017",
+    "doi": "10.2514/1.g000528"
+   },
+   {
+    "key": "sunil2018",
+    "doi": "10.1016/j.trc.2018.05.031"
+   },
+   {
+    "key": "daganzo2007",
+    "doi": "10.1016/j.trb.2006.03.001"
+   },
+   {
+    "key": "daganzo1998",
+    "doi": "10.1287/trsc.32.1.3"
+   },
+   {
+    "key": "daganzo1994",
+    "doi": "10.1016/0191-2615(94)90002-7"
+   },
+   {
+    "key": "daganzo1995",
+    "doi": "10.1016/0191-2615(94)00022-r"
+   },
+   {
+    "key": "wang2014",
+    "doi": "10.1038/srep04141"
+   },
+   {
+    "key": "ana2026vehicle",
+    "url": "https://github.com/minormobius/agent01/blob/claude/epic-mayer-y28tpl/ana/drive/VEHICLE.md"
+   },
+   {
+    "key": "four2026atoms",
+    "url": "https://four.mino.mobi/papers/p1/draft/paper.html"
+   },
+   {
+    "key": "tero2007",
+    "doi": "10.1016/j.jtbi.2006.07.015"
+   },
+   {
+    "key": "tero2010",
+    "doi": "10.1126/science.1177894"
+   }
+  ],
+  "code": {
+   "repo": "https://github.com/minormobius/agent01",
+   "commit": "a0aaf39bea8181ed2d5fd788937a864edd052f0a",
+   "path": "ana/papers/p1",
+   "reproduce": "node ana/papers/p1/build.mjs --check && node ana/papers/p1/test/paper.selftest.mjs"
+  },
+  "links": [
+   {
+    "url": "https://ana.mino.mobi/dice/",
+    "title": "DICE: the city and its traffic, live",
+    "kind": "interactive"
+   },
+   {
+    "url": "https://ana.mino.mobi/grow/",
+    "title": "GROW: section 8.3's plans growing",
+    "kind": "interactive"
+   },
+   {
+    "url": "https://ana.mino.mobi/papers/p1/live/",
+    "title": "The junction maps of figures 1 and 3 to 9, to turn",
+    "kind": "interactive"
+   },
+   {
+    "url": "https://tangled.org/morphyxmino.bsky.social/traffic-first",
+    "title": "The code and data, MIT",
+    "kind": "code"
+   },
+   {
+    "url": "https://ana.mino.mobi/papers/p1/draft/paper",
+    "title": "The paper on its home site",
+    "kind": "home"
+   }
+  ],
+  "createdAt": "2026-12-18T00:00:00.000Z"
+ }
+}

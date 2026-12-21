@@ -290,7 +290,7 @@
       "t": "2026-12-01",
       "b": "2026-12-01",
       "surface": "club",
-      "d": "A book club on Bluesky. The host sets the book, members move their chapter and post notes, and notes stay hidden until you have read that far. Everything lives in members' own repos; the site stores nothing."
+      "d": "A private book club on Bluesky. The host sets the book and its schedule, members mark their place and post notes, pictures and voice notes by milestone, and each stretch opens once you have read it. It lives in an atproto Space, in members' own repos; the site stores nothing."
     },
     {
       "n": "wheel of misfortune",
@@ -597,6 +597,18 @@
       "b": "2026-06-07",
       "p": "atmosphere",
       "surface": "b"
+    },
+    {
+      "n": "roast",
+      "u": "https://b.mino.mobi/roast/",
+      "c": "bluesky",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-12-03",
+      "b": "2026-12-03",
+      "p": "atmosphere",
+      "surface": "b",
+      "d": "A mean year in review for any Bluesky account: posts that got zero likes, the biggest flop, the account you reply to too much, the 3am habit, and how few followers like a typical post. Saveable cards; real numbers; unkind captions."
     },
     {
       "n": "days",
@@ -4559,7 +4571,7 @@
       "t": "2026-10-06",
       "b": "2026-10-06",
       "surface": "proofs",
-      "d": "OpenAI's October 2026 release of 722 model-written mathematics papers, sorted for people. Each of its 372 results is shown with what it claims, whether it has a Lean proof, and whether it can become an interactive page: a computation the browser can rerun, a setting it can honestly simulate, or just a card. Search and filter by field. Starts with Turán's brickyard.",
+      "d": "OpenAI's 2026 release of model-written mathematics papers (722 in October, 736 after the 4 December update, including exotic four-spheres), sorted for people. Each of its 376 results is shown with what it claims, whether it has a Lean proof, and whether it can become an interactive page: a computation the browser can rerun, a setting it can honestly simulate, or just a card. Search and filter by field. Starts with Turán's brickyard.",
       "tags": [
         "math",
         "index",
@@ -5811,7 +5823,7 @@
       "t": "2026-10-26",
       "b": "2026-10-24",
       "surface": "four",
-      "d": "A universe with four dimensions of space, worked out, in two halves. The model: paper 1, a periodic table for four dimensions, which is the front door; ATOM⁴, the official position, in seventeen chapters; the 140-element table; the methods, and the solvers released under the MIT licence. Then the widgets for making sense of it, grouped by what they teach (charges, light and atoms; moving through four dimensions; shapes; soft matter and life), whether they live here, on kata or in the arcade.",
+      "d": "A universe with four dimensions of space, worked out. The papers: paper 1, a periodic table for four dimensions, which is the front door; paper 4, how its stars burn and which elements they make; and kata's rope and hot-wire papers. The model: ATOM⁴, the official position, in seventeen chapters; the 140-element table; the methods, and the solvers released under the MIT licence. Then the widgets for making sense of it, grouped by what they teach (charges, light and atoms; nuclei and stars; moving through four dimensions; shapes; rope and flow; soft matter and life), whether they live here, on kata, on ana or in the arcade.",
       "tags": [
         "canvas",
         "math",
@@ -6149,7 +6161,7 @@
       "b": "2026-11-29",
       "p": "four",
       "surface": "four",
-      "d": "Our world and the four-dimensional one side by side. A histogram by nuclear charge of what a galaxy's gas is made of: our Sun above, a galaxy of the first 4D stars below, which near our nuclear strength make almost nothing but a narrow band of very heavy elements, 116–122. Then a table of how the two worlds differ, from the number of dimensions through each of the four forces to where their stars stop making elements, each line marked computed, chosen, carried or open.",
+      "d": "Our world and the four-dimensional one side by side. A histogram by nuclear charge of what a galaxy's gas is made of: our Sun above, a galaxy of the first 4D stars below, which near our nuclear strength would make almost nothing but a narrow band of very heavy elements, 116–122, if their heavy cores exploded: a conditional result, since paper 4 now finds they collapse instead. Then a table of how the two worlds differ, from the number of dimensions through each of the four forces to where their stars stop making elements, each line marked computed, chosen, carried or open.",
       "tags": [
         "svg",
         "math"
@@ -6165,7 +6177,7 @@
       "b": "2026-11-22",
       "p": "four",
       "surface": "four",
-      "d": "What the first stars of a four-dimensional universe give back, element by element, set on both periodic tables beside our Sun's metals (Asplund et al. 2009). Each 4D element sits where its counterpart sits in ours. Our Sun's metals are three-quarters our second row, oxygen and carbon above all; near our nuclear strength the first 4D stars put almost nothing there: their exploding cores burn to equilibrium, which in four dimensions lies far up the table, a band of elements 116–122 after decay. Set the strong force's strength and how much a star's core grows, and see what moves.",
+      "d": "What the first stars of a four-dimensional universe give back, element by element, set on both periodic tables beside our Sun's metals (Asplund et al. 2009). Each 4D element sits where its counterpart sits in ours. Our Sun's metals are three-quarters our second row, oxygen and carbon above all; near our nuclear strength the first 4D stars would put almost nothing there if their heavy cores exploded, burning to equilibrium far up the table, a band of elements 116–122 after decay. Paper 4 now finds those cores collapse instead, so the page is a frozen, conditional result. Set the strong force's strength and how much a star's core grows, and see what moves.",
       "tags": [
         "canvas",
         "math"
@@ -6213,7 +6225,7 @@
       "b": "2026-11-04",
       "p": "four",
       "surface": "four",
-      "d": "How a physics paper gets made, in the open: paper 1, a periodic table for four dimensions, from solver to bake to data. Its seven claims are recomputed from the baked table on every build, and a test fails the build if one stops holding. 21 references, each marked by how far it's been checked (Crossref corrected four). A reproduction anyone can run gets the same numbers to the last digit. Plus a journal of what happened and what's still to do before a word of prose. Paper 2, on the nuclear and gravitational laws and what four-dimensional stars make, is drafted beside it.",
+      "d": "How a physics paper gets made, in the open: paper 1, a periodic table for four dimensions, from solver to bake to data. Its seven claims are recomputed from the baked table on every build, and a test fails the build if one stops holding. 21 references, each marked by how far it's been checked (Crossref corrected four). A reproduction anyone can run gets the same numbers to the last digit. Plus a journal of what happened and what's still to do before a word of prose. Paper 4, on the nuclear and gravitational laws and what four-dimensional stars make, is drafted beside it.",
       "tags": [
         "math"
       ]
@@ -7310,6 +7322,271 @@
       ]
     },
     {
+      "n": "folio",
+      "u": "https://folio.mino.mobi",
+      "c": "tools",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-12-16",
+      "b": "2026-12-16",
+      "surface": "folio",
+      "d": "How I Website and So Can You. Rearrange an illustrated storyboard, trace each essay back to a scene and follow the sources. Keep notes in your own browser.",
+      "tags": [
+        "reading",
+        "writing"
+      ]
+    },
+    {
+      "n": "aether",
+      "u": "https://aether.mino.mobi",
+      "c": "bluesky",
+      "k": 4,
+      "a": "hot",
+      "t": "2026-12-15",
+      "b": "2026-12-15",
+      "p": "atmosphere",
+      "surface": "aether",
+      "d": "A spatial Bluesky client. Read the feed on a paper scroll, search from the observatory and write posts on a monumental brass typewriter.",
+      "tags": [
+        "webgl",
+        "atproto"
+      ]
+    },
+    {
+      "n": "stride",
+      "u": "https://stride.mino.mobi",
+      "c": "tools",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-12-15",
+      "b": "2026-12-15",
+      "surface": "stride",
+      "d": "Push a walking Unitree G1 sideways on a slippery floor. Change its gait by 20 milliseconds and see which steps keep it upright. Replay 42 simulations and export the measurements.",
+      "tags": [
+        "wasm",
+        "webgl",
+        "robotics"
+      ]
+    },
+    {
+      "n": "gaze",
+      "u": "https://gaze.mino.mobi",
+      "c": "data",
+      "k": 3,
+      "a": "hot",
+      "t": "2026-12-19",
+      "b": "2026-12-19",
+      "surface": "gaze",
+      "d": "Genome gazing: learn to read raw DNA, then go looking. An eight-step introduction to the method behind Anthropic's Claude Conjectures, with live figures (reading frames, the right cut, repeats that line up, a stop codon that is not one), and three instruments: a window onto public archives, practice problems, and a loom of other pictures.",
+      "tags": [
+        "canvas",
+        "biology",
+        "genomics",
+        "tutorial",
+        "index"
+      ]
+    },
+    {
+      "n": "gaze window",
+      "u": "https://gaze.mino.mobi/window/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-12-19",
+      "b": "2026-12-19",
+      "p": "gaze",
+      "surface": "gaze",
+      "d": "Pull up to 64,000 letters of raw DNA from NCBI, the window Anthropic's Claude Conjectures gave a model, and read it by eye: six reading frames with switchable stop codons, a self dot plot, repeat lags, GC skew, and the letters themselves. Read blind, mark what looks odd, export it, or copy the window as a prompt.",
+      "tags": [
+        "canvas",
+        "biology",
+        "genomics"
+      ]
+    },
+    {
+      "n": "gaze drills",
+      "u": "https://gaze.mino.mobi/drill/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-12-19",
+      "b": "2026-12-19",
+      "p": "gaze",
+      "surface": "gaze",
+      "d": "Practice reading raw DNA: 320 stretches of 240 letters from nine reference genomes. Say whether it is a gene, a tRNA, ribosomal RNA, a CRISPR array, another RNA or nothing annotated, or which reading frame a gene is in; then see NCBI's answer and what gives it away.",
+      "tags": [
+        "biology",
+        "genomics",
+        "quiz"
+      ]
+    },
+    {
+      "n": "gaze loom",
+      "u": "https://gaze.mino.mobi/loom/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-12-19",
+      "b": "2026-12-19",
+      "p": "gaze",
+      "surface": "gaze",
+      "d": "One stretch of DNA, many pictures: cut it into packets of one to eight letters, start on any letter, turn each packet into a colour, a syllable or a note, and lay them out in rows, on a Hilbert or Z-order curve, or as a chaos game. Every phase is drawn side by side. Most pictures are noise; a few are not.",
+      "tags": [
+        "canvas",
+        "biology",
+        "genomics",
+        "audio"
+      ]
+    },
+    {
+      "n": "gaze cards",
+      "u": "https://gaze.mino.mobi/cards/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-12-19",
+      "b": "2026-12-19",
+      "p": "gaze",
+      "surface": "gaze",
+      "d": "Twenty patterns worth knowing by sight in raw DNA, in six kinds of picture: a field guide to what each looks like, why the sequence does it and why it matters, and flashcards that bring each pattern back with a new real example, spaced the way Anki spaces them. Cards made in the loom join the reviews.",
+      "tags": [
+        "canvas",
+        "biology",
+        "genomics",
+        "learning"
+      ]
+    },
+    {
+      "n": "gaze play",
+      "u": "https://gaze.mino.mobi/play/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-12-19",
+      "b": "2026-12-19",
+      "p": "gaze",
+      "surface": "gaze",
+      "d": "Play your genes: real DNA falls down four lanes, one letter a beat, and you play it on four keys (Q W O P), on a guitar or a piano. A set list of real genes, transfer RNAs, CRISPR arrays and ribosomal RNA; nine short words learned by letter; and a run that keeps coming, a little faster each level, until you lose your footing. Between levels, what you played is drawn as rows and as a Hilbert curve.",
+      "tags": [
+        "game",
+        "audio",
+        "genomics",
+        "learning"
+      ]
+    },
+    {
+      "n": "ancestown",
+      "u": "https://ances.mino.mobi/",
+      "c": "games",
+      "k": 3,
+      "a": "hot",
+      "t": "2026-12-20",
+      "b": "2026-12-20",
+      "surface": "ances",
+      "d": "You are a luminous krill living in a whale. Grandmother’s jaw keeps the wind out. Pledge your shell, hire a guide and slip through contracting flesh to find the sea. Keep enough light to signal home.",
+      "tags": [
+        "games",
+        "canvas"
+      ]
+    },
+    {
+      "n": "kata-wing4",
+      "u": "https://kata.mino.mobi/wing4/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-04",
+      "b": "2026-12-04",
+      "p": "kata",
+      "surface": "kata",
+      "d": "WING⁴: a wing in four dimensions has a span of two dimensions, so its planform has a shape. Its least induced drag is a disc's added mass (Munk's theorem one dimension up) and the round wing is the best. A live lift and drag calculator and the planform comparison; linear theory, work in progress.",
+      "tags": [
+        "math",
+        "canvas",
+        "simulation"
+      ]
+    },
+    {
+      "n": "ana-drive",
+      "u": "https://ana.mino.mobi/drive/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-04",
+      "b": "2026-12-04",
+      "p": "ana",
+      "surface": "ana",
+      "d": "Drive a car through a city laid out for four dimensions, by hand or on autopilot. Its ground is 3D, so a street is a sheet and a road is where two sheets cross: a lattice on three axes with six ways out of every crossing, and lights that give each axis its turn. You see the slice through your car that holds forward, right and up, so every turn leaves what you can see, partly right or left and partly ana or kata, and the slice turns with you onto a new street cut from the same city. Lanes sit along the diagonal between a road's two cross axes (a line in 3D ground has no right), so both lanes are in view. The buildings and 600 cars of traffic are FLY's native city, cut exactly: a WebGL renderer with shadows, facades by style, lane markings, day, evening and night, on a planet whose horizon is 70 m from the driver's seat. Links across the border sheets make the six districts one city to drive.",
+      "tags": [
+        "webgl",
+        "math"
+      ]
+    },
+    {
+      "n": "ana-drive-ed",
+      "u": "https://ana.mino.mobi/drive/ed/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-06",
+      "b": "2026-12-06",
+      "p": "ana",
+      "surface": "ana",
+      "d": "Drivers ed for a four-dimensional car. A rotation turns a plane and holds a plane still, so a wheel's axle is a plate and the natural wheel is a drum (a disc times a square); the ground is 3D, so a car needs four contacts not in one plane to stand, and two drums already do it. Design mode cuts the car with your slice (swing it, slide it ana) and shows its footprint, how far it leans before it tips, its turn axis (a line, not a point) and Ackermann one dimension up. Drive mode teaches the stick: the heading is a point on a sphere, steered right-left and ana-kata, read from the sphere of orientation (a windscreen map of the whole sky, and a globe), through gates out of sight, ending with the twist: three quarter turns that turn you a quarter turn about your own heading.",
+      "tags": [
+        "math",
+        "game"
+      ]
+    },
+    {
+      "n": "ana-dice",
+      "u": "https://ana.mino.mobi/dice/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-09",
+      "b": "2026-12-09",
+      "p": "ana",
+      "surface": "ana",
+      "d": "A traffic simulation for a four-dimensional city: eight cube blocks on a 3D ground, with streets as tubes whose cross-section is a grid of lanes. The core drives, the whole sheath parks (six times our kerb), and junctions run by signals (Webster timing) or by reservation with no lights. Cars follow the published IDM and MOBIL models. Compare the flat city and the 3D one on the same settings: in 3D crossing lanes can miss each other.",
+      "tags": [
+        "math",
+        "game"
+      ]
+    },
+    {
+      "n": "ana-grow",
+      "u": "https://ana.mino.mobi/grow/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-17",
+      "b": "2026-12-17",
+      "p": "ana",
+      "surface": "ana",
+      "d": "A city's streets grown by slime mould. Every candidate street in a 300 m cube of three-dimensional ground is a tube; homes push traffic to the jobs by Kirchhoff's laws, and by the rule Physarum follows (Tero et al., the rule that regrew the Tokyo rail network) tubes that carry flow thicken and the rest wither. Watch the network form, drag a centre of jobs and watch it re-form, change how hard strong tubes win, then cut it to the city's 21.6 km of road. It is the code of paper 1's section 8.3, stepped live: grown on a 48 m lattice, these plans came second only to the grid.",
+      "tags": [
+        "math",
+        "data"
+      ]
+    },
+    {
+      "n": "ana-drive-steer",
+      "u": "https://ana.mino.mobi/drive/ed/steer/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-08",
+      "b": "2026-12-08",
+      "p": "ana",
+      "surface": "ana",
+      "d": "The steering mechanism of a four-dimensional car, drawn part by part. Steering never involves up (every steering motion turns the 3D ground about itself), so seen from up the whole mechanism is a 3D machine: a stick geared to two crossed racks moves a tie plate, each wheel's arm rides in a slot of the plate, and each knuckle turns on a gimbal (an outer pin along ana carrying an inner pin along right, which twists the wheel about its heading on the diagonals) or a constant-velocity joint (which doesn't). The linkage is solved exactly. Push the stick and watch what turns; a polar plot shows the Ackermann error and the twist for every direction of the stick, with scrub drag and steering effort for discs and drums.",
+      "tags": [
+        "math",
+        "game"
+      ]
+    },
+    {
       "n": "Europa Atlas",
       "u": "https://eu.mino.mobi",
       "c": "data",
@@ -7477,9 +7754,70 @@
         "simulation",
         "procgen"
       ]
+    },
+    {
+      "n": "exotic",
+      "u": "https://proofs.mino.mobi/exotic/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-05",
+      "b": "2026-12-05",
+      "p": "proofs",
+      "surface": "proofs",
+      "d": "Spheres in higher dimensions and the strangeness of four, as a phone deck of live widgets with notes, an autopilot lecturer and a chatbot. The unit ball peaks in dimension five, S³ is seen by slicing it and the plane is a sphere minus a point. Then homeomorphic versus diffeomorphic, Milnor's 28 seven-spheres (with the Bernoulli formula computed exactly), why surfaces in four dimensions can't slip apart, and Khovanov homology of small knots computed live and checked against the Jones polynomial. It ends with the December 2026 claim (family 381) that the smooth four-dimensional Poincaré conjecture is false, which is unverified.",
+      "tags": [
+        "svg",
+        "math",
+        "learn",
+        "selftest"
+      ]
+    },
+    {
+      "n": "seven",
+      "u": "https://proofs.mino.mobi/seven/",
+      "c": "data",
+      "k": 1,
+      "a": "hot",
+      "t": "2026-12-19",
+      "b": "2026-12-19",
+      "p": "geometry",
+      "surface": "proofs",
+      "d": "Equilateral triangles, seven at every corner, never passing through each other: can it go on forever? Fold rules that run into themselves within 82 triangles. A lattice sheet that provably stops after four layers. Three surfaces that do go on forever, each checked for collisions as it is built. A mason that lays one triangle at a time, works out a habit of 56 triangles, and then cannot get stuck. And four dimensions, where the sheet gets a fifth layer and a single corner of seven triangles can be tied in a trefoil knot.",
+      "tags": [
+        "webgl",
+        "math",
+        "3d"
+      ]
+    },
+    {
+      "n": "rxiv",
+      "u": "https://rxiv.mino.mobi",
+      "c": "bluesky",
+      "k": 3,
+      "a": "hot",
+      "t": "2026-12-07",
+      "b": "2026-12-07",
+      "surface": "rxiv",
+      "d": "Papers as AT Protocol records. A paper's source, close to what its authors wrote (Pandoc Markdown with TeX math and citations), lives in the authors' own repository with every figure and data file beside it as a blob; this reader renders it in the browser, checks every byte against its content address, and shows which references the authors actually read. Lexicons and a spec anyone can build another reader from; the first three papers are the four-dimensional ones from four and kata.",
+      "tags": [
+        "atproto",
+        "math",
+        "index"
+      ]
     }
   ],
   "notListed": [
+    {
+      "glob": "stride/bench",
+      "kind": "content",
+      "reason": "Workbench is the fixed-base upper-body experiment in Stride at stride.mino.mobi/bench/"
+    },
+    {
+      "glob": "stride/apartment",
+      "kind": "content",
+      "reason": "Apartment 25 is a room scan and route experiment inside the Stride gait lab at stride.mino.mobi/apartment/"
+    },
     {
       "glob": "parts/site",
       "kind": "internal",
@@ -8069,6 +8407,66 @@
       "glob": "judgment/**",
       "kind": "content",
       "reason": "pages inside the judgment curriculum (judge.mino.mobi/sources/ and later lessons); the hub is the listed entry"
+    },
+    {
+      "glob": "kata/papers",
+      "kind": "content",
+      "reason": "the register of kata's papers (kata.mino.mobi/papers/): each one's draft, audit sheet and audit status"
+    },
+    {
+      "glob": "kata/papers/w2",
+      "kind": "content",
+      "reason": "redirects to the wing paper (kata.mino.mobi/papers/w2/paper.html)"
+    },
+    {
+      "glob": "kata/papers/w1",
+      "kind": "content",
+      "reason": "redirects to the hot-wire paper (kata.mino.mobi/papers/w1/paper.html)"
+    },
+    {
+      "glob": "kata/papers/r1",
+      "kind": "content",
+      "reason": "redirects to the rope paper (kata.mino.mobi/papers/r1/paper.html)"
+    },
+    {
+      "glob": "kata/wing4/flow",
+      "kind": "content",
+      "reason": "the computed-flow viewer inside WING⁴ (kata.mino.mobi/wing4/flow/): streamlines and pressure round the round wing, in slices"
+    },
+    {
+      "glob": "ana/papers/p1/live",
+      "kind": "content",
+      "reason": "paper 1's live junction maps (tap a figure to wake one) inside ana.mino.mobi, opened from the paper"
+    },
+    {
+      "glob": "seven/circle",
+      "kind": "content",
+      "reason": "a page inside seven: the 4D viewer for the sheet on 24 circles, linked from seven's 4D and about tabs"
+    },
+    {
+      "glob": "seven",
+      "kind": "pending",
+      "reason": "The math pack owns the source. The live copy is staged by deploy-proofs.yml at proofs.mino.mobi/seven/ until the math host ships it."
+    },
+    {
+      "glob": "rxiv/spec",
+      "kind": "content",
+      "reason": "rxiv's specification (rxiv.mino.mobi/spec/), SPEC.md rendered by the reader's own renderer; linked from every rxiv page"
+    },
+    {
+      "glob": "rxiv/lexicons",
+      "kind": "content",
+      "reason": "rxiv's lexicons field by field (rxiv.mino.mobi/lexicons/), drawn from the schema files by rxiv/tools/lexdoc.mjs; linked from every rxiv page"
+    },
+    {
+      "glob": "rxiv/minomobi.com/**",
+      "kind": "content",
+      "reason": "rxiv's static paper pages (rxiv.mino.mobi/minomobi.com/<paper>/), baked by rxiv/tools/prerender.mjs so readers without JavaScript get each paper whole; linked from the rxiv front page"
+    },
+    {
+      "glob": "rxiv/minomobi.com",
+      "kind": "content",
+      "reason": "the author page of minomobi.com on rxiv, baked by rxiv/tools/prerender.mjs; linked from every paper"
     }
   ],
   "$notListed": "Reachable endpoints deliberately kept off the landing page. kind=internal: build output or source dirs. kind=content: real pages inside an already-listed site. kind=pending: a genuine sub-site that is not catalogued yet — the backlog, printed by `node scripts/catalogue-coverage.mjs --pending`. Rules are first-match-wins, and a rule matching nothing fails the gate.",

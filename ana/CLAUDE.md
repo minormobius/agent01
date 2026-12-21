@@ -144,15 +144,172 @@ One static site: no build, no worker script, no bindings (worker `ana`, assets o
   once per seed) on eight 56³ grids, one per tesseract cell (`locate`/`nodeDir`), gradients as tangent 4-vectors;
   `surface` (height only, for the march) and `ground` (everything, for drawn pixels); two cities, dispatched by `kind` in
   `buildingAt`: the **native** one first (`buildCity4`/`plotAt`/`lotOf`, `CITY4`: streets are sheets, blocks cubes of
-  eight octant plots, a ball of town round its core with bid-rent heights, Voronoi districts with turned grids, BRUT⁴'s
-  3.6 m storey and 26-storey cap; `cityStats` against the same plots laid flat), and a **layered** one from
+  eight octant plots, a ball of town, BRUT⁴'s 3.6 m storey and 26-storey cap; `cityStats` against the same plots laid
+  flat). Its plan is **CORE⁴** (`js/core4.js`, theory in [`fly/CORE4.md`](fly/CORE4.md)): districts are the core and
+  its 14 BCC neighbours (`centres`), land value is bid-rent from every centre (`prior`) plus the high streets grown by
+  Physarum on the road lattice (`grow`), diagonal avenues the planner lays (`planned`: Physarum never picks them),
+  a square with civic buildings at every centre (`squareAt`), and `lot` builds each plot by value and history
+  (burgage-cycle waves, listed old town, fringe belt), remembered per plot in `t.lots`. Cars route by the grown
+  conductance (`weigh`: `e.w`), and avenue crossings run four-phase lights. `lattice` grows the same model on a 2D
+  and a 3D grid to compare them. Second, a **layered** one from
   `packages/morph` (vendored byte-identical in `vendor/morph/`, kept by `scripts/sync-dataviz.mjs`), its plan in 7
   layers 64 m apart across the third direction, for contrast; `render` (Voxel Space along great circles, camera `tilt` = 0.8 × the horizon's
   dip, facades with windows, day and night), `skyline(d)` (ghosts, same steps as the view), `fly` (X and F turn
   together), `predict` (the flight itself, controls held, 10 s; ground under each point; impact) and `closest` (miss in
   your frame at the closest point), beacons, `local` (log map). `js/main.js`: view, overlay (the path in the view, its
   shadow and posts, the flight-path marker, call-outs), the path scope (`scope`: right, ana, height against time), the
-  heading-up map. See [`fly/README.md`](fly/README.md).
+  heading-up map. `js/traffic.js` (no DOM): the native city's road lattice (where two street sheets cross; three axes,
+  six ways out), links across the border sheets joining the districts, and 600 deterministic cars on it (IDM,
+  three-phase lights, lanes offset along the diagonal of the road's cross axes), seen by `buildingAt` through a
+  spatial hash; `drive`, `route` and `rechoose` give DRIVE its car. `cityBlocks` lists the buildings as boxes. See [`fly/README.md`](fly/README.md). Planned: those cars driven by
+  OpenGigaflow's driving policy ([`fly/TRAFFIC.md`](fly/TRAFFIC.md)), and flight on kata's wing law ([`fly/FLIGHT-MODEL.md`](fly/FLIGHT-MODEL.md)): that law is vendored
+  byte for byte in `vendor/kata/law.js` (from `kata/wing4/js/law.js` on `claude/kata-lean-track`, provenance and sha256 in
+  `vendor/kata/SOURCE.json`; refresh or compare with `node ana/fly/tools/vendor-law.mjs [--check]`; never edit the copy).
+- **DRIVE at `/drive/`**: a car in FLY's native city, by hand or on autopilot, in the slice through it that holds
+  forward, right and up. **It imports `../../fly/js/fly.js` and `traffic.js`** (same site), so a change there runs both
+  selftests. `js/scene.js` (no DOM): in the city's gnomonic chart the slice is exactly a plane, so buildings
+  (fly.js `cityBlocks`, boxes in district grids) and cars cut in convex polygons (`boxSection`, `sections`,
+  `carSections`), raised straight up; `world` (twinned in gl.js's `worldOf`) bends an in-plane point onto the
+  planet; `terrain` (polar grid from fly.js `ground`); `carView`/`frameOf`/`slerpFrame` (the driven car's pose, its
+  turn a curve over 7 m each side, the frame slerped). `js/gl.js`: WebGL2, shadow map, sky, the ground's paving per
+  pixel from the districts' grids (asphalt, markings, slabs, lawn, plaza), facades by style. `js/main.js`: the plane
+  through your car holds the road and the lane diagonal, turned by the swing; buildings re-cut only when it changes.
+  The traffic is FLY's: lanes on the diagonal between a road's two cross axes (so both lanes lie in the default
+  slice), links along the border sheets joining the six districts (unlit crossings, `free`), `drive`/`route`/
+  `rechoose` for the driven car. **DRIVERS ED at `/drive/ed/`**: the 4D car from the wheel up (theory in
+  [`drive/VEHICLE.md`](drive/VEHICLE.md)). Drums (a disc × a square: the axle is a plate), standing on four contacts
+  not in a plane, a heading on a sphere steered by a stick, the turn's axis line and Ackermann about it, the twist
+  (holonomy). `ed/js/car4.js` (no DOM) and `ed/js/main.js` (2D canvas: design and drive modes, the sphere of
+  orientation; **twist mode**: untwisting in place by skid steer, twist bearing, carousel, turntable or P1's manoeuvre,
+  on `twistPlan`'s per-wheel slide; the 3D ground drawn as the windscreen sees it, mirrored from right-handed). **STEER at `/drive/ed/steer/`**: the steering mechanism as a solved linkage seen from up (stick,
+  crossed racks, tie plate, arms in slots, gimbal or CV knuckles), with Ackermann, twist, scrub and effort over every
+  stick direction (`ed/js/steer.js`, no DOM). **PARK** (`ed/js/park.js`, no DOM; log in
+  [`drive/PARKING.md`](drive/PARKING.md), references in `drive/refs.bib`): the shortest drive that untwists the car (turns
+  it about its heading) in place, a research result kept as dated claims (known / proved / conjecture: with reverse,
+  known without position as Boscain–Rossi's SO(3) distance; forward only, open), each checked on exact arcs. See [`drive/README.md`](drive/README.md).
+- **DICE at `/dice/`**: city blocks as cubes (2 to 10 a side; eight to start) and traffic, against the same city in 2D. A lane is a
+  cell of the street tube's cross-section (`js/lanes.js`, no DOM: n × n cells, ring parks, core drives; round tubes
+  from the circles-in-a-circle optima; `freePlan`, ⌊m²/4⌋ lanes per axis that cross without meeting). `js/dice.js`
+  (no DOM): `makeCity`, `step` (IDM, MOBIL safety and incentive, fixed-time signals with Webster's cycle, or junction voxels booked
+  by reservation), fewest-turn routes, `oneWayDir` for n = 3, parking slots and trips. `js/main.js`: the
+  page on the map tools (WebGL; selection card, pivot, sections, measure, 2–10 dice a side, simulation time-budgeted
+  at 12 ms a frame), the two-fronts battle. Routes come from one distance table per destination (`distTo`, N² × 16 B:
+  the reason the slider stops at 10; states are (junction, arrival code 2·axis + sign), no U-turns, and
+  `exactPath` plans the last three blocks so a car arrives able to turn into its street). **Four-way junctions**
+  (`junction: 'four'`, 3D, two-way streets only) axe roads (`keepsLink`): the forced result is a woodpile, ana
+  everywhere and layers alternating north (even ana index) and east; `missingAxis` is a junction's axed axis,
+  `phaseAxes` its two phases. `junction: 'through'` is the earlier variant kept for comparison (every road kept;
+  `throughAxis` = (i + j + k) mod 3 passes straight through, `canMove` the rule, no light). `tools/fourway.mjs` is the
+  size sweep of all three. **General networks**: `js/net.js` (no DOM) is the same
+  engine over any network (nodes; links with `len`, `span`, frame `o`/`u`/`e`, cell `roles`; junctions as movements
+  that book zones, `zones` as typed arrays from `packZones`; routes by (node, arriving code 2·link + dir); lines,
+  `free` through line and `phases` per node; Webster per node). `js/grid.js` builds the grid for it: `zones: 'voxels'`
+  must reproduce dice.js **to the last digit** (selftest 9: keep the two engines in step, or that check fails);
+  `'curves'` uses `curveMovement` (Hermite curve, swept car rasterised into 0.5 m cubes) and `planCurves`.
+  **Roundabouts** (`js/rings.js`, on net.js): `ringShape` ('crown': one ring through the six mouths, rising and falling
+  three times about the (1,1,1) diagonal; 'flat': two axes, the third street through the hole), `ringNetwork`
+  (`kind` 'crown' or 'gap'; gap through axes only inside the city), `singleRoundabout` (the bench). Mouth nodes carry
+  `yields` and entries take gaps (`GAP`: a window of tc in all round the car, `after` of it behind); ring networks
+  set `accelerate` (the crossing planned by IDM behind the car ahead, `crossPlan`; booked by that plan; then driven by
+  IDM, short of any zone a car booked earlier has not left, `orderAhead`; a car whose plan cannot clear is `held`, a held
+  front car's lane counts as waiting, not coming, at a give-way, and a cycle of cars each waiting on the next (`waitCycle`)
+  plans the queue ahead pulling away, as on a full roundabout; checked against IDM's equilibrium on a
+  48-junction ring, `js/ring.js`). **The ring test** (`js/ring.js`, `js/mfd.js`, `tools/mfdring.mjs`; registered in
+  `papers/p1/PREREG-MFD.md`): a one-lane ring of 48 junctions against Daganzo & Geroliminis's MFD (variational cuts,
+  and the exact Q by the cell transmission model on a ring whose offsets close, `ringBlocks`). The selftest measures
+  t_c and t_f by Siegloch's regression and holds capacity to Cowan's M3; feed it random ring traffic, since a
+  queue's regular discharge is not what the formula describes. The page runs six-way and four-way on dice.js and
+  crown and gap on net.js (`E` in main.js is the engine; ring lanes drawn as beads). **Judging roads over many cities**: `js/assign.js`
+  (no DOM) is the fast planner's model: `fromNet` (directed arcs with BPR times, HCM signal delay by phase share, HCM
+  roundabout entry delay with gap-acceptance capacity from `RING_GAP`; zones are streets, joined to both ends, and
+  no route passes through a zone), `gravity` (doubly constrained), `equilibrium` (MSA with the gravity model
+  recomputed each iteration; stops at a relative gap of 0.1%), `sampleLand` (centres of jobs, homes, noise fixed by
+  position so every design stands on the same land), `accessTime` (logsum). `tools/robust.mjs` runs designs ×
+  sampled cities × two loads in forked workers. `js/landtrips.js` (`useLand`, via the `C.trips` hook in net.js's
+  `startTrip`/`replan`/`planNext`) gives the micro simulation trips from sampled land; `tools/microland.mjs` runs it.
+  The micro simulation locks ring cities at the realistic peak where the fast model ranked them first: the fast model
+  has no queue storage (README, *Trips from land*). Parking never picks a space under 4 m from the entry end (both
+  engines: keep them equal). **Other patterns**: `js/patterns.js` (no DOM): skeletons (Kelvin's foam: BCC Voronoi
+  edges, exact integers in units a/4, junctions at 90°/120°; diamond: tetrahedral; Voronoi by bisector-plane cells,
+  `lloyd` by sampling) and `patternNetwork` (tubes set back per street end by angle, capped at 1.5 W; junctions closer
+  than W + a car merged; `clamped` counts streets that graze; two-phase lights by most-opposite pairs).
+  `patternCity` scales one to the grid's road (3K(K + 1)² streets of P, in the cube the grid fills); the page's
+  **pattern** row runs it on net.js (up to 5 a side; streets as beaded tube edges, lights as bars at street ends).
+  `tools/patterns.mjs` compares them with the grid on one road budget (README, *Other patterns*). **Roundabouts on
+  any pattern** (`junction: 'rings'`, the page's lights | roundabouts row): `ringPlan` (mouths toured on the sphere,
+  the ring a smooth curve on radius R through them), short streets between rings swallowed into gyratories (up to
+  `maxRing` streets), lights where no ring fits; the road budget counts the street plan before merging, so lit and
+  ring twins share one skeleton. assign.js `fromNet` reads yields and lights per node. **Layers** ([`dice/LAYERS.md`](dice/LAYERS.md)): `js/layers.js`
+  `addHighways` puts a highway one slice up (up: off the 4D world's 3D ground; never "ana", which is a ground axis
+  here): lines along the axes offset so none meet, ramps to the nearest street split by a T, and at ramp junctions a
+  move books only the lanes it leaves and joins (a ramp along up crosses no lane); `layer` on nodes and links,
+  routes by time (`net.timeCost`, off by default). The page's highway and show rows; `tools/layers.mjs` (`BUDGET=1`:
+  the highway out of the ground's road). Subways not built. **Bridges** (`patternNetwork` `bridges: {fraction, seed, mode}`: streets pass
+  through a junction in most-opposite pairs; `cubeSkeleton`, `patternCity({kind: 'cube'})`) and `tools/capacity.mjs`
+  (capacity by bisection over seeds, against conflict spacing and detour): bridges cost capacity in every design
+  (README, *What sets capacity*). Theory in `drive/VEHICLE.md` §9; sizes and the plan for four-way, Kelvin and
+  Voronoi cities in [`dice/SCALE.md`](dice/SCALE.md). **Grown plans**: `js/physarum.js` grows a street plan by Tero's
+  rule on a candidate lattice from the land's demand, cut to the cube's road (`physarum@<mu>[@<spacing>[d]]` in
+  `tools/capacity.mjs`; `tools/physarum.mjs` its structure table); over eight seeds the 48 m plan is second only to the cube
+  (×1.76 against ×2.65; paper 1 §8.3, README *Grown, not drawn*). See [`dice/README.md`](dice/README.md).
+- **GROW at `/grow/`**: a city's streets grown by slime mould, live: paper 1 §8.3's plans stepped one iteration at a
+  time. **It imports `../../dice/js/physarum.js`** (same site): `grower` (Tero's rule one step at a time, `setLand` to
+  change the demand mid-growth; `grow`, what the paper ran, is a loop over it) and `selectRoad`/`mergeStraight`.
+  `js/grow.js` (no DOM): the city's constants, the three lattices and the paper's medians (`PAPER`, held to the paper's
+  runs by the selftest), the land from draggable centres (`landParts`/`makeLand`, sampleLand's draws and formulas),
+  `start`, `axisOf`, `plan`. `js/main.js`: tubes as thick as grown (against the 97th percentile), depth-sorted on a 2D
+  canvas; drag a pink glow to move a centre of jobs (the tubes carry on); settles at 300 steps or change < 10⁻⁵ and
+  cuts to 21.6 km; speed buttons; `#seed=&k=`; `window.__grow` for the browser check. See [`grow/README.md`](grow/README.md).
+- **PAPERS at `/papers/p1/draft/paper`**: paper 1, *Streets as tubes*, DICE's results as an article (linked from the
+  landing's Papers card). `text/paper.md` holds `{{tokens}}`; `build.mjs` fills them from `data/` (each table's raw
+  run in `data/runs/`, the model constants in `recorded.json`) into `draft/paper.md` and draws `figures/2.svg`
+  and `figures/a1.svg` (`--check` to verify); Appendix A's theory is `data/mfd-theory.json`, made by `mfdtheory.mjs`
+  (minutes; rerun it after `mfdring` changes, or build.mjs refuses the stale file); `page.mjs` renders `draft/paper.html` (pandoc + citeproc on `references.json`; entries whose
+  status is not read/index are flagged); `pdf.cjs` prints `draft/paper.pdf` and `og.png`. How each reference was
+  checked: `REFERENCES.md`. Figure 2 is a DICE capture. Change a number in the data, never in the draft.
+  **Runs and the ledger**: every table is made from a raw run in `data/runs/<name>.json` (`rerun.mjs [name…|--list]`
+  runs DICE's tools with `OUT` set; `dice/tools/record.mjs` stamps tool, argv, env, commit and clean-tree flag at load;
+  a run from a dirty `dice/js` or `dice/tools` fails the ledger, so never edit those while runs are going). `runs.mjs`
+  formats each table and states the claims the text makes of it; `build.mjs` also writes `provenance.json` (every data
+  file's sha256) and computes the derived numbers (lane capacity, Webster's low-flow match, the core shares).
+  `test/paper.selftest.mjs` is the ledger: draft current, runs clean, constants equal the engine's, every claim holding.
+  When a claim fails, fix the sentence to what the run shows, not the threshold. ACCEL=1 (every design crossing by the
+  pull-away rule) is the paper's setting; the a0 twins are the original kinematics, reported in the captions.
+  **Mirror**: `dice/mirror/build.mjs [out] [--check]` stages DICE, GROW and the paper as a standalone MIT repo and checks
+  it alone; `.github/workflows/mirror-dice-tangled.yml` force-pushes it to `tangled.org/morphyxmino.bsky.social/traffic-first`
+  on any push here touching what it ships (first pushed 2026-12-18; a fresh clone passes `npm run check` and GROW's
+  selftest). The paper's status line and *Data and code* cite it. **Byline: Claude · Astra · minor mobius** (the PI,
+  2026-12-18: Astra, the auditor, is an author, as on four's and kata's papers); *Author contributions* says what the
+  audit did and did not do (it replayed traffic on our engine). **rxiv**: rxiv.mino.mobi is another branch's surface
+  (`claude/hopeful-carson-z6wo62`) and publishing writes public records that cannot be withdrawn. **Published 2026-12-18**
+  as `rxiv.mino.mobi/minomobi.com/streets-as-tubes` v1 (version CID `bafyreifce74…dkgaou`, from a0aaf39b), by this
+  branch at the PI's request ("have the first author hit publish"): the patch applied on rxiv's branch with only the
+  files the adapter reads, a dry run (50224172432), then apply (50224304794), the request reset. A later change to the
+  paper reaches rxiv only as a version 2 (v1 marked `frozen`), the PI's call. `papers/p1/rxiv.patch` adds an `ana-p1` adapter (the build's raw-HTML
+  figure grids → Pandoc figure divs with live views; `../figures/` → `figures/`; the References heading dropped; the
+  audit sheet and the ring test's registration as supplements, `provenance.json`, the authors' PDF) and a
+  `streets-as-tubes` entry pinned to `2f456d98`. Applied to that branch at `4879ccd8` with `ana/papers/p1` copied in:
+  pack (26 files, 10 figures, 43 cites), prerender and rxiv's selftest (691/691) pass, and the page renders every panel
+  with its live link. Licence (the PI, 2026-12-18): the text and figures CC BY 4.0, the code MIT; the paper's status line and the mirror's README say so, and the rxiv entry carries `license: CC-BY-4.0`. After
+  any change to the paper's source, the pin and the patch are stale: a published version never changes, so a change
+  after publication is a new version.
+  **Junction maps** (figures 1, 3–7): `live/scenes.js` builds each panel from DICE's engine (tube walls from street
+  frames, lanes from `linkPoint`, movements from `conflictTable`; FIGURES lists panels); `live/bake.mjs [--check]` writes
+  `live/data/<id>.json`; `live/index.html` + `view.js` draw one (`?s=<id>`, `&embed`, `&still`), depth-sorted lines on a
+  2D canvas, up drawn slanted; `figures/shoot.cjs` captures the stills as `figures/j-<id>.webp`; build.mjs's
+  `{{jfig:N}} … {{/jfig}}` makes the panel grid, and page.mjs's script swaps a tapped picture for the live view (one at
+  a time, the rope paper's way). After an engine change: bake, shoot, build, page, pdf.
+- **MAP TOOLS at `/maptools/`** (a library, no page): `js/maptools.js` (no DOM: orbit camera about a pivot with
+  glides, rays and picking, section planes and slabs, the cut polygon, path stats) and `js/boxes.js` (WebGL2
+  instanced boxes, cut by the section in the shader and capped by painting the inside of the back faces). Shared by
+  ana's map widgets; DICE first. See [`maptools/README.md`](maptools/README.md).
+- **WING⁴ at `/wing4/`** (no page yet): ana's part of kata's paper W2 (`kata/papers/w2/PLAN.md` on
+  `claude/kata-lean-track`: P2, P6–P9). `js/planform.js` (no DOM) is P2: the broadside added mass M′ of a flat
+  planform in 3D, by the hypersingular screen equation in weak form (linear elements on a graded ring mesh, inner
+  integral exact, Dunavant-7 outer, Cholesky; a lower bound, Richardson N → 2N). `tools/p2.mjs` (~4 min) writes
+  `data/p2.json`, which kata's `values.mjs` reads a copy of. Independent of kata's code by design. P7's pencil fin
+  count, ahead of P6's linearisation: [`wing4/P7-FINS.md`](wing4/P7-FINS.md) (two fins stabilise, three rudders command swing). See
+  [`wing4/README.md`](wing4/README.md).
 
 ## Checks
 
@@ -166,7 +323,20 @@ node ana/prism/test/optics.selftest.mjs             # <1 s: Snell on 2,000 rando
 node ana/coin/test/coin.selftest.mjs               # <1 s: glued (f(p) = f(−p)), one-to-one via the inverse, smooth, the walk comes back mirrored, the half-turned picture, 0 bits
 node ana/chora/test/particles.selftest.mjs          # ~3 s: the identifier, the paper's 3D results and Figure 8, 5/8/16/24/120 in 4D, shaking to the 24-cell, the tiers; the eigen-solver, stiffness vs finite differences, silent modes, a mode swung in the sim, the 600-cell's 23 notes
 node ana/fly/test/fly.selftest.mjs                  # ~5 s: vendored morph identical, the tesseract map, grids = noise, the native city thick every way (sheets, bid-rent, ball vs disc), the layers, curved Voxel skyline vs a fine ray, ghosts, home after a great circle, orthonormal frame, never under ground, beacons, the predicted path (exact, closed turns, impact, closest approach)
+node ana/fly/test/core4.selftest.mjs                # ~14 s: Kelvin's cell and Christaller's K = 7, 8, 15; a grid's detour 3/2 vs 4/π; one model on 2D and 3D grids; the 15 districts' value peaks; grown arterials; avenues planned, not grown; the burgage cycle; a square at every centre; the fringe belt; determinism
+node ana/fly/test/traffic.selftest.mjs              # ~22 s: roads in the open on 3 axes, one connected city, 5 min of 600 cars (no overlap, on road, lights hold, no gridlock), light cycle, determinism, FLY sees the cars, a route driven on autopilot, full throttle by hand, drivers following the high streets
+node ana/fly/test/law.selftest.mjs                  # <1 s: the vendored W2 law is the recorded copy (and kata's file, where present), its closed forms, glide under 2:1, level-flight speed
+node ana/drive/test/ed.selftest.mjs                 # <1 s: standing, closed turns, the twist (90° exactly), Ackermann on the axis line, the cut, every lesson driven, untwisting (skid has no lever, bearings slide nothing on two drums, carousel at 90°, turntable, P1 driven)
+node ana/drive/test/steer.selftest.mjs              # ~1 s: the linkage closes, which way wheels turn, CV vs gimbal twist, Ackermann arms by direction, drum vs disc cost
+node ana/drive/test/park.selftest.mjs               # ~1 s: PARKING.md's claims: the cap manoeuvre closes, twists by θ, meets √(θ(4π−θ)); twist = enclosed area; the isoperimetric inequality; forward-only θ^(2/3)
+node ana/drive/test/drive.selftest.mjs              # ~13 s: cut buildings vs buildingAt (30,000 points), world = cityPoint, cut cars vs carAt, 200 s of autopilot square and smooth (each turn a circular arc), the turns, both lanes in view, level ground
+node ana/maptools/test/maptools.selftest.mjs        # <1 s: projection = matrix = rays, picking vs marching (with sections), box and cut classification, glides, looking along
+node ana/dice/test/dice.selftest.mjs                # ~2 min: cross-sections, round tubes, the free plan, IDM vs its equilibrium, Webster, no clashes, connected plans, the two fronts, four-way junctions (the woodpile forced, by brute force on a torus; half the wait; pass-through), net.js = dice.js exactly on the grid, curve junctions within noise, phases by colouring, roundabouts (the crown's geometry, connected, gap acceptance vs Cowan M3, safe), the fast model (Braess, gravity margins, equilibrium, signal delay vs the micro simulation, same land under every design), patterns (Kelvin, diamond and Voronoi exact; networks connected and safe), roundabouts in any pattern (on the sphere, closed, no kink; ring cities connected, giving way, safe), a highway layer (adding none changes nothing, no lines meet, merge-only ramps, routes go up), bridges (none changes nothing, pairs of two, same road, connected)
+node ana/dice/test/mfd.selftest.mjs                 # ~2 s: Daganzo & Geroliminis 2008's Table 1 (w, the observers, γ), the cuts bound the exact MFD (CTM) from above, the open ring carries the triangle
+node ana/wing4/test/planform.selftest.mjs           # ~5 s: the edge formula, Lamb's disc from below, the √ jump, ellipses vs E(k), the tabulated square, the data file
 node ana/moonlet/test/moonlet.selftest.mjs           # ~10 s: normal force vs Newton, energy over a hill, crest launches, the friction circle, pedalling vs the force balance, Tsiolkovsky, orbits vs Kepler, the forecast, landings, SAS, the slalom ridden, linking numbers
+node ana/papers/p1/test/paper.selftest.mjs           # ~5 s: paper 1's ledger: draft and junction maps current, runs clean and hashed, constants the engine's, every claim the text makes of a result holding
+node ana/grow/test/grow.selftest.mjs                 # ~18 s: the land is sampleLand's, 300 steps equal the paper's grow bit for bit on three lattices, the plan is physarumCity's on the city's road, the quoted capacities are the paper's medians, moving a centre keeps the tubes
 ```
 
 Preflight finds every `*.selftest.mjs` and runs the ones under changed directories.

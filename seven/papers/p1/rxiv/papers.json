@@ -1,0 +1,36 @@
+{
+ "repo": "did:plc:gd6m4mw3km2betcnbbs6362q",
+ "handle": "minomobi.com",
+ "pds": "https://rhizopogon.us-west.host.bsky.network",
+ "papers": [
+  {
+   "rkey": "seven-triangles",
+   "series": "proofs.mino.mobi, seven around, paper 1",
+   "summary": "Unit equilateral triangles joined seven at every corner, never crossing and never rejoining: open in three dimensions. In four the sheet can go on for ever. A one-to-one map of the infinite {3,7} complex into R⁴, flat and unit on every triangle, built as a staircase over a periodic surface on the D4 lattice. It is not a topological embedding and has no clearance.",
+   "subjects": ["math.MG", "math.GT", "cs.CG"],
+   "keywords": ["equilateral triangles", "{3,7} tiling", "hyperbolic plane", "isometric embedding", "polyhedral surfaces", "four dimensions", "D4 lattice", "flat connection", "sum of squares certificate", "periodic rigidity"],
+   "thumbnail": "seven/papers/p1/og.png",
+   "links": [
+    { "url": "https://proofs.mino.mobi/seven/#t=four&m=stair&v=sheet&n=8", "title": "The staircase in four dimensions, live: floor plan, ramps and the sheet", "kind": "interactive" },
+    { "url": "https://proofs.mino.mobi/seven/circle/", "title": "The eight-layer sheet in R⁴, turned by hand at any start angle", "kind": "interactive" },
+    { "url": "https://proofs.mino.mobi/seven/#t=ends&m=free", "title": "The seven-layer sheet in R³, live", "kind": "interactive" },
+    { "url": "https://tangled.org/morphyxmino.bsky.social/seven-triangles", "title": "The code, the sheets and the source, MIT", "kind": "code" },
+    { "url": "https://proofs.mino.mobi/seven/papers/p1/paper", "title": "The paper on its home site", "kind": "home" }
+   ],
+   "versions": [
+    {
+     "version": 1,
+     "adapter": "seven-p1",
+     "status": "audited",
+     "createdAt": "2026-12-20T00:00:00.000Z",
+     "code": {
+      "repo": "https://github.com/minormobius/agent01",
+      "commit": "bf35b6301979e536dfdec18a78229be95e3418fe",
+      "path": "seven/papers/p1",
+      "reproduce": "node seven/papers/p1/build.mjs --check && node seven/papers/p1/test/ledger.selftest.mjs && python3 seven/lab/sos_check.py && python3 seven/lab/shadow_exact.py"
+     }
+    }
+   ]
+  }
+ ]
+}

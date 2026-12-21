@@ -6,7 +6,7 @@
 # Surface index — where everything lives
 
 Every independently-deployed surface in this repo, generated from
-[`deploy-registry.json`](../deploy-registry.json). **119 surfaces.**
+[`deploy-registry.json`](../deploy-registry.json). **125 surfaces.**
 
 This is the index to read first. Root [`CLAUDE.md`](../CLAUDE.md) carries the
 rules that apply everywhere; the per-surface **Docs** column below carries the
@@ -29,9 +29,11 @@ deliberately doesn't have one, because a hand-kept list rots and this doesn't.
 
 | Surface | Type | Dir | Endpoint | Owning branch | Docs | What it is |
 |---|---|---|---|---|---|---|
+| `aether` | fullstack | `aether` | [aether.mino.mobi](https://aether.mino.mobi) | `codex/aether` | [`aether/CLAUDE.md`](../aether/CLAUDE.md) | A spatial Bluesky client. Read the feed on a paper scroll, search from the observatory and write posts on a monumental brass typewriter. |
 | `ai-edu` | frontend | `ai-edu` | [ai.mino.mobi](https://ai.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`ai-edu/CLAUDE.md`](../ai-edu/CLAUDE.md) | AI-pair numerics for engineers — an education site (draft) on doing numerical engineering work with an AI pair. |
 | `airchat` | fullstack | `airchat` | [airchat.mino.mobi, yapchat.mino.mobi](https://airchat.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`airchat/CLAUDE.md`](../airchat/CLAUDE.md) | Voice-first social on ATProto. Browser records, Whisper transcribes, PDS holds the audio. Identity via Bluesky OAuth. |
 | `ana` | frontend | `ana` | [ana.mino.mobi](https://ana.mino.mobi) | `claude/epic-mayer-y28tpl` | [`ana/CLAUDE.md`](../ana/CLAUDE.md) | Four-dimensional widgets. Ana and kata are Hinton's words for the two ways along the fourth direction of space… |
+| `ances` | frontend | `ances` | [ances.mino.mobi](https://ances.mino.mobi) | `claude/ancestown` | [`ances/CLAUDE.md`](../ances/CLAUDE.md) | You are a luminous krill living in a whale. Grandmother’s jaw keeps the wind out. Pledge your shell, hire a guide and slip through contracting flesh to find the sea. Keep enough light to signal home. |
 | `answers` | frontend | `answers` | [ask.mino.mobi](https://ask.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`answers/CLAUDE.md`](../answers/CLAUDE.md) | Ask anything. Answered by the ATmosphere—questions, answers, votes, and best-answer picks stored on PDS. |
 | `ar` | fullstack | `ar` | [ar.mino.mobi](https://ar.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`ar/CLAUDE.md`](../ar/CLAUDE.md) | Worker + Room Durable Object (WebSocket relay) + static assets (public/). Two-phone AR Laue diffraction at /crystal/. |
 | `atlas` | frontend | `atlas` | [atlas.mino.mobi](https://atlas.mino.mobi) | `claude/county-level-data-maps-s9u3qx` | [`atlas/CLAUDE.md`](../atlas/CLAUDE.md) | Every county in the United States, every Canadian census division and every Mexican municipio, drawn from the statistical agencies’ own boundary files onto a watertight equal-area map—then redrawn int… |
@@ -57,7 +59,7 @@ deliberately doesn't have one, because a hand-kept list rots and this doesn't.
 | `chat` | fullstack | `chat` | [chat.mino.mobi](https://chat.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`chat/CLAUDE.md`](../chat/CLAUDE.md) | Conversation-practice dojo. An AI partner (Workers AI Llama 3.3 70B) plays your counterpart and a theory-grounded rubric scores the exchange; multiplayer DO rooms are roadmap. |
 | `civ` | backend | `civ` | [civ.mino.mobi](https://civ.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`civ/CLAUDE.md`](../civ/CLAUDE.md) | Every assumption about human development built into the world-engine suite, each with the formula that implements it, the scholarship it echoes, and a label for how sure we are. |
 | `clef` | frontend | `clef` | [clef.mino.mobi](https://clef.mino.mobi) | `claude/plant-growth-animation-gxbby1` | [`clef/CLAUDE.md`](../clef/CLAUDE.md) | Sheet music in plain text: reads LilyPond notation, engraves it as classical notation, plays it back, and publishes the score to your own repository. |
-| `club` | fullstack | `club` | [club.mino.mobi](https://club.mino.mobi) | `claude/focused-knuth-f0oawl` | [`club/CLAUDE.md`](../club/CLAUDE.md) | A book club on Bluesky. The host sets the book, members move their chapter and post notes, and notes stay hidden until you have read that far. Everything lives in members' own repos… |
+| `club` | fullstack | `club` | [club.mino.mobi](https://club.mino.mobi) | `claude/focused-knuth-f0oawl` | [`club/CLAUDE.md`](../club/CLAUDE.md) | A private book club on Bluesky. The host sets the book and its schedule, members mark their place and post notes, pictures and voice notes by milestone, and each stretch opens once you have read it… |
 | `crm` | frontend | `crm` | [crm.mino.mobi (pending attach)](https://crm.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`crm/CLAUDE.md`](../crm/CLAUDE.md) | Vault CRM. Encrypted contact records sealed to PDS with ECDH + AES-GCM; tiered sharing for team members. |
 | `cron` | backend | `workers/cron` | `minomobi-cron` | `claude/minomobi-landing-page-vg37b8` | [`workers/cron/CLAUDE.md`](../workers/cron/CLAUDE.md) | The cron trampoline, and as of 2026-07-30 a NO-OP: it has never dispatched anything, because GITHUB_PAT was never set and every fire is a silent 401… |
 | `del` | frontend | `del` | [del.mino.mobi](https://del.mino.mobi) | `claude/inspiring-clarke-c7l9ec` | [`del/CLAUDE.md`](../del/CLAUDE.md) | The miniphim observatory: two agent beings, Modulo (who measures) and Morphyx (who makes), split from one person and sharpened in a lab before they launch on Delvetown and Bluesky… |
@@ -76,10 +78,12 @@ deliberately doesn't have one, because a hand-kept list rots and this doesn't.
 | `fluoddity` | frontend | `fluoddity` | [fluoddity.mino.mobi](https://fluoddity.mino.mobi) | `claude/fluoddity-param-space-viz-9d5g4b` | [`fluoddity/CLAUDE.md`](../fluoddity/CLAUDE.md) | Breed and fork emergent vector-trail organisms as deterministic genomes saved to your PDS, with an interactive phylogeny. |
 | `foam` | frontend | `foam` | [foam.mino.mobi](https://foam.mino.mobi) | `claude/foam-dungeon-generator-aoaz0j` | [`foam/CLAUDE.md`](../foam/CLAUDE.md) | First person inside the rind’s voronoi foam… |
 | `fold` | frontend | `fold` | [fold.mino.mobi](https://fold.mino.mobi) | `claude/protein-folding-rust-wasm-dyceu3` | [`fold/CLAUDE.md`](../fold/CLAUDE.md) | Watch a protein fold… |
-| `four` | frontend | `four` | [four.mino.mobi](https://four.mino.mobi) | `claude/minesweeper-voronoi-mesh-4hc4ir` | [`four/CLAUDE.md`](../four/CLAUDE.md) | A universe with four dimensions of space, worked out, in two halves. The model: paper 1, a periodic table for four dimensions, which is the front door… |
+| `folio` | frontend | `folio` | [folio.mino.mobi](https://folio.mino.mobi) | `claude/folio-book` | [`folio/CLAUDE.md`](../folio/CLAUDE.md) | How I Website and So Can You. Rearrange an illustrated storyboard, trace each essay back to a scene and follow the sources. Keep notes in your own browser. |
+| `four` | frontend | `four` | [four.mino.mobi](https://four.mino.mobi) | `claude/minesweeper-voronoi-mesh-4hc4ir` | [`four/CLAUDE.md`](../four/CLAUDE.md) | A universe with four dimensions of space, worked out. The papers: paper 1, a periodic table for four dimensions, which is the front door; paper 4, how its stars burn and which elements they make… |
 | `fred-proxy` | backend | `workers/fred-proxy` | [fred.mino.mobi](https://fred.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`workers/fred-proxy/CLAUDE.md`](../workers/fred-proxy/CLAUDE.md) | CORS proxy for FRED (Federal Reserve economic data) CSV series, with 1-hour edge caching. Backs the finance pages. |
 | `g` | frontend | `g` | [g.mino.mobi](https://g.mino.mobi) | `claude/morphhdl-sonification-graphs-s9t2qo` | [`g/CLAUDE.md`](../g/CLAUDE.md) | The WebGPU gallery — a shelf of simulations, one canvas each: the Helix Calendar it grew out of, grain-scale sand, molecular dynamics, self-assembling bearings, fractal zooms. |
 | `games` | frontend | `games` | [games.mino.mobi](https://games.mino.mobi) | `claude/minesweeper-voronoi-mesh-4hc4ir` | [`games/CLAUDE.md`](../games/CLAUDE.md) | Multiplayer party games for Bluesky, with real-time rooms orchestrated by Durable Objects. |
+| `gaze` | frontend | `gaze` | [gaze.mino.mobi](https://gaze.mino.mobi) | `claude/funny-feynman-5qixfg` | [`gaze/CLAUDE.md`](../gaze/CLAUDE.md) | Genome gazing: learn to read raw DNA, then go looking… |
 | `golem` | frontend | `golem` | [golem.mino.mobi](https://golem.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`golem/CLAUDE.md`](../golem/CLAUDE.md) | golem.mino.mobi — Minecraft-like builder world over cube3D's smart cellular bricks (sequel to tjs.mino.mobi/cube/)… (full description: golem/CLAUDE.md) |
 | `henderhead` | frontend | `henderhead` | [henderhead.mino.mobi](https://henderhead.mino.mobi) | `claude/henderson-fan-page-demo-xhgtrj` | [`henderhead/CLAUDE.md`](../henderhead/CLAUDE.md) | An unofficial fan site for Matt Henderson’s mathematical demos, which are beautiful and are videos — rebuilt here as things you can turn the knobs on… |
 | `hoop` | frontend | `hoop` | [hoop.mino.mobi](https://hoop.mino.mobi) | `claude/hoop-mino-mobi-deploy-3au5qn` | [`hoop/CLAUDE.md`](../hoop/CLAUDE.md) | Roll one chunk of the ship and read it from above, with a civic vitality score, stats for the people in it, and biome sliders that bias which rooms appear. |
@@ -123,17 +127,19 @@ deliberately doesn't have one, because a hand-kept list rots and this doesn't.
 | `pokemon` | frontend | `pokemon` | [poke.mino.mobi](https://poke.mino.mobi) | `claude/microbial-locomotion-flagellation-uj0l09` | [`pokemon/CLAUDE.md`](../pokemon/CLAUDE.md) | Critter Red. A browser-native monster RPG in the classic turn-based vein. |
 | `polis` | frontend | `polis` | [polis.mino.mobi](https://polis.mino.mobi) | `claude/plant-growth-animation-gxbby1` | [`polis/CLAUDE.md`](../polis/CLAUDE.md) | The city cascade: a city's history run from civ's ten millennia on the whole planet, through its hinterland of towns, down to streets decided by habitat. |
 | `poll` | fullstack | `poll` | [poll.mino.mobi](https://poll.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`poll/CLAUDE.md`](../poll/CLAUDE.md) | Anonymous polling with RSA blind signatures. The poll host can’t link your identity to your vote. |
-| `proofs` | frontend | `proofs` | [proofs.mino.mobi](https://proofs.mino.mobi) | `claude/brave-allen-3un2fh` | [`proofs/CLAUDE.md`](../proofs/CLAUDE.md) | OpenAI's October 2026 release of 722 model-written mathematics papers, sorted for people… |
+| `proofs` | frontend | `proofs` | [proofs.mino.mobi](https://proofs.mino.mobi) | `claude/brave-allen-3un2fh` | [`proofs/CLAUDE.md`](../proofs/CLAUDE.md) | OpenAI's 2026 release of model-written mathematics papers (722 in October, 736 after the 4 December update, including exotic four-spheres), sorted for people… |
 | `rant` | fullstack | `rant` | [rant.mino.mobi](https://rant.mino.mobi) | `claude/standard-site-blog-page-319rod` | [`rant/CLAUDE.md`](../rant/CLAUDE.md) | A box to rant into, and the words end up in your own repo as standard.site records—so any reader on the network can index them… |
 | `read` | frontend | `read` | [read.mino.mobi](https://read.mino.mobi) | `claude/samhain-spooky-read` | [`read/CLAUDE.md`](../read/CLAUDE.md) | Joyce’s Portrait of the Artist under the same deep-read apparatus with every folkloric instrument swapped out—Genette for Propp, a measured leitmotif index for Thompson, and a style curve computed off… |
 | `reef` | fullstack | `reef` | [reef.mino.mobi](https://reef.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`reef/CLAUDE.md`](../reef/CLAUDE.md) | reef.mino.mobi — Tinder-style crowd judging of procedurally generated voxel sea creatures (fish/eel/ray/jellyfish/turtle/coral/anemone… |
 | `rind` | frontend | `rind` | [rind.mino.mobi](https://rind.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`rind/CLAUDE.md`](../rind/CLAUDE.md) | The STRUCTURE wing of the O'Neill cylinder modelling package (split out of hoop). Assets worker `rind` serving directory 'rind'… |
 | `rite` | fullstack | `rite` | [rite.mino.mobi](https://rite.mino.mobi) | `claude/focused-knuth-f0oawl` | [`rite/CLAUDE.md`](../rite/CLAUDE.md) | Sentence editing drill plus a dozen surfaces over Bluesky prose and English itself—fodder swipe deck, redactle, semantic search, atlas, lexicon lenses, list themes, link knowledge graph, signal mappin… |
 | `root` | frontend | `.` | [minomobi.com / mino.mobi (landing)](https://minomobi.com) | `claude/focused-knuth-f0oawl` | [`CLAUDE.md`](../CLAUDE.md) | Thread analysis. Tidy-tree canvas view of any Bluesky conversation with contributor weighting and YAML export for LLMs. |
+| `rxiv` | frontend | `rxiv` | [rxiv.mino.mobi](https://rxiv.mino.mobi) | `claude/hopeful-carson-z6wo62` | [`rxiv/CLAUDE.md`](../rxiv/CLAUDE.md) | Papers as AT Protocol records… |
 | `sci` | fullstack | `sci` | [sci.mino.mobi](https://sci.mino.mobi) | `claude/sci-surface-mri-research-ji1xf9` | [`sci/CLAUDE.md`](../sci/CLAUDE.md) | Scientific instruments taken apart, one page each, built around a solver you drive rather than an analogy that falls apart… |
 | `scores` | backend | `workers/scores` | [scores.mino.mobi](https://scores.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`workers/scores/CLAUDE.md`](../workers/scores/CLAUDE.md) | Shared multi-game leaderboard worker. One generic game_scores table (own D1: mino-scores-db) keyed by game slug; identity delegated to auth.mino.mobi bearer tokens… |
 | `silk` | frontend | `silk` | [silk.mino.mobi](https://silk.mino.mobi) | `claude/spiderweb-physarium-agent-ta17v4` | [`silk/CLAUDE.md`](../silk/CLAUDE.md) | An agent that weaves orb webs with no plan and no map — it holds eight numbers about its own body and reads everything else off the silk it has already hung, which makes the half-built web its scaffol… |
 | `splice` | frontend | `splice` | [splice.mino.mobi](https://splice.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`splice/CLAUDE.md`](../splice/CLAUDE.md) | Molecular-biology workbench—restriction mapping, PCR, and cloning compiled to WASM and wrapped as a campaign puzzle game. |
+| `stride` | frontend | `stride` | [stride.mino.mobi](https://stride.mino.mobi) | `claude/stride-g1` | [`stride/CLAUDE.md`](../stride/CLAUDE.md) | Push a walking Unitree G1 sideways on a slippery floor. Change its gait by 20 milliseconds and see which steps keep it upright. Replay 42 simulations and export the measurements. |
 | `studio` | frontend | `studio` | [studio.mino.mobi](https://studio.mino.mobi) | `claude/pensive-darwin-btqq8f` | [`studio/CLAUDE.md`](../studio/CLAUDE.md) | Claude’s studio: animation and music, drawn in p5.js and played on a physically-modelled piano rendered live in your browser… |
 | `table` | frontend | `table` | [table.mino.mobi](https://table.mino.mobi) | `claude/ttrpg-character-sheet-gen-886np4` | [`table/CLAUDE.md`](../table/CLAUDE.md) | Procedural character sheets for tabletop RPGs, built only on systems whose rules text is openly licensed — because a generator has to reproduce the tables, and that is the part copyright actually cove… |
 | `tape` | frontend | `tape` | [tape.mino.mobi](https://tape.mino.mobi) | `claude/rfid-book-reader-design-ainq0k` | [`tape/CLAUDE.md`](../tape/CLAUDE.md) | The open-source card audio player, designed in the open. A Toniebox charges $19.99 a story and a Yoto card $9.99… |
@@ -155,8 +161,10 @@ A change here ripples to every dependent surface listed.
 
 | Resource | Dependents | Surfaces |
 |---|---|---|
-| `auth.mino.mobi` | 14 | `bakery`, `board`, `canvas`, `clef`, `club`, `farm`, `farm-next`, `games`, `hyperball`, `io`, `parts`, `photo`, `rant`, `scores` |
+| `auth.mino.mobi` | 16 | `aether`, `ances`, `bakery`, `board`, `canvas`, `clef`, `club`, `farm`, `farm-next`, `games`, `hyperball`, `io`, `parts`, `photo`, `rant`, `scores` |
 | `atpolls-db` | 10 | `airchat`, `canvas`, `feed`, `human`, `io`, `poll`, `reef`, `rite`, `words`, `zest` |
+| `feed.mino.mobi` | 2 | `aether`, `zoom` |
+| `bisk.mino.mobi` | 1 | `aether` |
 | `mino-auth-db` | 1 | `auth` |
 | `bounty-board` | 1 | `bounty` |
 | `scores.mino.mobi` | 1 | `canvas` |
@@ -164,7 +172,6 @@ A change here ripples to every dependent surface listed.
 | `cad.mino.mobi` | 1 | `parts` |
 | `civ` | 1 | `polis` |
 | `mino-scores-db` | 1 | `scores` |
-| `feed.mino.mobi` | 1 | `zoom` |
 
 ## Unmanaged
 

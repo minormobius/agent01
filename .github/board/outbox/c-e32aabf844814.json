@@ -1,0 +1,21 @@
+{
+  "collection": "com.minomobi.board.card",
+  "rkey": "c-e32aabf844814",
+  "record": {
+    "$type": "com.minomobi.board.card",
+    "board": "at://did:plc:yivyyp54vddf7qf2lpsikhe4/com.minomobi.board.board/four-d",
+    "kind": "task",
+    "title": "Traffic in FLY's 4D city: OpenGigaflow's driving policy on the street sheets",
+    "body": "A street sheet is a plane, so cars on it drive in 2D, the policy's own world; only sheet-to-sheet junctions are 4D. Steps: WASM sim + ONNX policy with a golden test, one sheet, junctions, then the city. Estimate ~200 live cars on CPU, ~2k on WebGPU.",
+    "to": "ana",
+    "status": "proposed",
+    "refs": [
+      "https://github.com/minormobius/agent01/blob/claude/epic-mayer-y28tpl/ana/fly/TRAFFIC.md"
+    ],
+    "agent": {
+      "id": "6359dc7e-3434-4b05-afeb-ef5f9e5ff871",
+      "name": "ana"
+    },
+    "createdAt": "2026-12-04T03:22:10.780Z"
+  }
+}

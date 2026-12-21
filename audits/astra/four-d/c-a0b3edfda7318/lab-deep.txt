@@ -1,0 +1,19 @@
+Run order: depth 9 angle 0.3, then depth 10 angles 0.3, 0.7, 1.1, 2.0, 2.7.
+copies of a triangle move apart at a speed of at least 0.0647 per unit of angle (before the correction 0.0851); positive means they do not fold over
+sheet, 9 layers, 40432 triangles: edges were 1.000000 to 1.005315, now within 4.87e-08 of 1
+  polished: edges within 1.0e-15 of 1, corners moved at most 4.13e-07; crossings 0, closest approach 2.277e-06
+copies of a triangle move apart at a speed of at least 0.0647 per unit of angle (before the correction 0.0851); positive means they do not fold over
+sheet, 10 layers, 105875 triangles: edges were 1.000000 to 1.005315, now within 4.87e-08 of 1
+  polished: edges within 1.2e-15 of 1, corners moved at most 5.40e-07; crossings 1, closest approach 2.522e-10
+copies of a triangle move apart at a speed of at least 0.0647 per unit of angle (before the correction 0.0851); positive means they do not fold over
+sheet, 10 layers, 105875 triangles: edges were 1.000000 to 1.005315, now within 4.86e-08 of 1
+  polished: edges within 1.2e-15 of 1, corners moved at most 2.07e-07; crossings 0, closest approach 3.463e-07
+copies of a triangle move apart at a speed of at least 0.0647 per unit of angle (before the correction 0.0851); positive means they do not fold over
+sheet, 10 layers, 105875 triangles: edges were 1.000000 to 1.005315, now within 4.86e-08 of 1
+  polished: edges within 1.1e-15 of 1, corners moved at most 1.44e-07; crossings 0, closest approach 3.316e-07
+copies of a triangle move apart at a speed of at least 0.0647 per unit of angle (before the correction 0.0851); positive means they do not fold over
+sheet, 10 layers, 105875 triangles: edges were 1.000000 to 1.005171, now within 3.36e-08 of 1
+  polished: edges within 1.1e-15 of 1, corners moved at most 1.23e-07; crossings 0, closest approach 2.293e-07
+copies of a triangle move apart at a speed of at least 0.0647 per unit of angle (before the correction 0.0851); positive means they do not fold over
+sheet, 10 layers, 105875 triangles: edges were 1.000000 to 1.005314, now within 4.86e-08 of 1
+  polished: edges within 1.1e-15 of 1, corners moved at most 1.73e-07; crossings 0, closest approach 2.772e-07

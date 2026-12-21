@@ -73,3 +73,27 @@ To use the results in the sandbox:
 git fetch origin ana-data && git archive origin/ana-data tmp | tar -x -C /tmp     # → /tmp/tmp/ana-netsearch/…
 TMPDIR=/tmp/tmp node ana/fold/tools/netsearch.mjs report
 ```
+
+## kata's queue (the wing's flow, W2)
+
+The same machinery for `kata/wing4/`'s Python solvers: [`kata.json`](kata.json) is the queue, pushed to
+`claude/kata-lean-track`; [`kata-compute.yml`](../workflows/kata-compute.yml) runs it; results go to the orphan branch
+**`kata-data`** (`tmp/kata-wing4/disc-<tag>.json` and `.npz`, `runs/<run>/<group>/` logs). Differences from the two
+above: commands are `python kata/wing4/<tool>.py <plain words>` (`kata-plan.mjs`), spawned as `python3` by
+`kata-run.mjs`; the work job installs numpy, scipy, scikit-fem and gmsh; and a group holds at most **two** commands,
+because a solve of 140 000 tetrahedra holds about 5 GB. `disc4.py` saves its state every two time units and resumes
+from it, so a run cut at the deadline continues when the queue is pushed again with a new `run` name.
+
+```bash
+git fetch origin kata-data && git archive FETCH_HEAD tmp/kata-wing4 | tar -x -C /tmp     # then copy the .json files into kata/wing4/data/
+```
+
+## The seven-around lab's queue
+
+`seven.json` is a second queue with the same shape, for `seven/lab/*.py` (Python: numpy and scipy), run by
+[`seven-compute.yml`](../workflows/seven-compute.yml) on a push of the queue file to `claude/brave-allen-3un2fh`.
+`seven-plan.mjs` refuses anything but `python seven/lab/<tool>.py <plain words>`; `seven-run.mjs` spawns python3
+without a shell. Results go to the orphan branch **`seven-data`**: `tmp/<out>/` is what each command wrote under
+`$SEVEN_DATA` (checkpoints, sheets, its own `status.json`), `runs/<run>/<group>/` the logs. A command cut at the
+deadline resumes from its checkpoint when the queue is pushed again with a new `run` name. Read each command's own
+`tmp/<out>/status.json`: a group shows green whether or not its growth got anywhere.

@@ -1,0 +1,54 @@
+name: museum-backup
+# Back up norvid's simcluster museum threads (packages/museum/) into an archive account's repo:
+# every post in each thread and every work they quote, as com.minomobi.museum.item records holding
+# the original post verbatim, with its blobs re-uploaded byte for byte (same CIDs). Idempotent:
+# unchanged posts are skipped, edits are re-copied, and an author's deletion or a takedown removes
+# the copy. Budgets per run (items, MB) keep a big first pass to several runs.
+#
+# DANGER ZONE (writes to a PDS): the archive account is MUSEUM_HANDLE / MUSEUM_APP_PASSWORD. With no
+# such secrets this only surveys (counts and sizes) and writes nothing. Records and blobs are public
+# and replicated; deleting one later does not unpublish it.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run: { description: 'survey only, write nothing', type: boolean, default: true }
+      media: { description: 'image (default; ~0.9 GB) or all (adds ~8 GB of video)', type: choice, options: [image, all], default: image }
+      max_items: { description: 'items written this run', default: '300' }
+      max_mb: { description: 'MB uploaded this run', default: '400' }
+  schedule:
+    - cron: '17 6 * * *'     # daily: picks up new entries; a no-op once caught up
+
+permissions:
+  contents: read
+
+concurrency:
+  group: museum-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Selftest
+        run: node packages/museum/museum.selftest.mjs
+      - name: Back up
+        env:
+          MUSEUM_HANDLE: ${{ secrets.MUSEUM_HANDLE }}
+          MUSEUM_PASSWORD: ${{ secrets.MUSEUM_APP_PASSWORD }}
+          MUSEUM_DID: ${{ vars.MUSEUM_DID }}
+          DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+          MEDIA: ${{ inputs.media || 'image' }}
+          MAX_ITEMS: ${{ inputs.max_items || '300' }}
+          MAX_MB: ${{ inputs.max_mb || '400' }}
+        run: |
+          if [ "$DRY" = "true" ] || [ -z "$MUSEUM_HANDLE" ] || [ -z "$MUSEUM_PASSWORD" ]; then
+            [ -z "$MUSEUM_HANDLE" ] && echo "::notice::no MUSEUM_HANDLE / MUSEUM_APP_PASSWORD secrets: surveying only"
+            node packages/museum/backup.mjs --dry-run --media "$MEDIA"
+          else
+            node packages/museum/backup.mjs --media "$MEDIA" --max-items "$MAX_ITEMS" --max-mb "$MAX_MB"
+          fi

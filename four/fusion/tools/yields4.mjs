@@ -21,12 +21,11 @@
    Every strength is taken on one mass range (MLO–MHI, below), so p and the galaxies compare.
      node four/fusion/tools/yields4.mjs <dir of evolve-four-*-lp*.json> [G=1e-17]   → papers/p2/data/yields4.json */
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
+import { runSet } from "./runset.mjs";
 import { NUCLEI } from "../../atom/js/nucleidata.js";
 
 const args = process.argv.slice(2), dir = args.find((a) => !a.includes("=")), kv = Object.fromEntries(args.filter((a) => a.includes("=")).map((a) => a.split("="))), GSEL = +(kv.G ?? 1e-17);
-const recs = new Map();
-for (const f of readdirSync(dir).filter((x) => /^evolve-four-.*-lp(\.ckpt)?\.json$/.test(x))) { const key = f.replace(".ckpt", ""), j = JSON.parse(readFileSync(`${dir}/${f}`, "utf8")), end = j.track?.at(-1)?.tGyr ?? -1, o = recs.get(key);
-  if (!o || end > o.end + 1e-9 || (Math.abs(end - o.end) <= 1e-9 && !f.includes("ckpt"))) recs.set(key, { f, j, end }); }
+const RUNS = runSet(dir, { criterion: kv.criterion ?? null }); // each star once, by its own metadata (runset.mjs)
 const byZ = (row) => { const o = {}; for (const [k, v] of Object.entries(row)) { const m = k.match(/^(\d+)-\d+$/); if (m) o[m[1]] = (o[m[1]] ?? 0) + v; } return o; };
 /* ∫ X_Z dq over q in [a, b] on the profile's rows (trapezoid, a row's composition held to the cut) */
 const integ = (rows, a, b) => { const out = {}; for (let i = 1; i < rows.length; i++) { const q0 = Math.max(a, rows[i - 1].q), q1 = Math.min(b, rows[i].q); if (q1 <= q0) continue;
@@ -43,8 +42,8 @@ const EX = NUCLEI.explode.rows, MLIM = Math.min(...EX.map((r) => r.m)), exShares
   const mid = (v) => (v[0] + v[1]) / 2, i = mid(r.iron), k = mid(r.rock), u = mid(r.unburnt), n = i + k + u; return { iron: i / n, rock: k / n, unburnt: u / n, ashZ: z }; };
 
 const stars = [];
-for (const [key, { f, j }] of recs) {
-  const [, G, s, m] = key.match(/^evolve-four-([^-]+e-\d+)-([\d.]+)-([\d.]+)-lp\.json$/) ?? []; if (!G || +G !== GSEL) continue;
+for (const { f, j, G, s, m } of RUNS) {
+  if (G !== GSEL) continue;
   const T = j.track, P = j.profiles?.at(-1); if (!T?.length || !P) continue;
   // the life: to Xc 10⁻³, or carried on at the last stretch's rate
   let life = null, flag = "reached"; for (let i = 1; i < T.length; i++) if (T[i].Xc <= 1e-3 && T[i - 1].Xc > 1e-3) { const a = T[i - 1], b = T[i]; life = a.tGyr + ((b.tGyr - a.tGyr) * (a.Xc - 1e-3)) / (a.Xc - b.Xc); break; }

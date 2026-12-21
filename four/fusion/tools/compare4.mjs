@@ -2,7 +2,7 @@
    charge Z), in our world and in the four-dimensional one. From
      · papers/p2/data/solar.json (solar.mjs): ours, Asplund et al. 2009's solar mixture as mass fractions — the Sun's
        gas, which is about 9 Gyr of our galaxy's stars, every generation and process;
-     · papers/p2/data/galaxy4.json (galaxy4.mjs, paper 2 section 5): 4D, the one-zone galaxy of first-generation stars at
+     · papers/p2/data/galaxy4.json (galaxy4.mjs, paper 4 section 5): 4D, the one-zone galaxy of first-generation stars at
        the middle choice, its gas at each kept age: hydrogen, helium, and its metals by group (light ash by element, the
        equilibrium band, the rock row), with the band over every declared choice;
      · abundance/data.js (abund4.mjs): how those groups spread over elements — the band as nse4.json's distribution after

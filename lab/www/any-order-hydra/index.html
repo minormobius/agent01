@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>any-order hydra — chop in any order, it still dies</title>
+<meta property="og:title" content="any-order hydra — chop in any order, it still dies">
+<meta property="og:description" content="A tiny tree-chopping toy: cut any head, in any order you like, and it regrows — but a 1980s theorem (extended here to any chopping order) guarantees the battle always ends. Watch the counter, not your luck.">
+<link rel="stylesheet" href="../_kit/tokens.css">
+<style>
+  :root{ --accent:#5fd68c; --accent-dim:#173a26; }
+  main{ max-width: 40rem; }
+  .stage{
+    position:relative; width:min(94vw, 26rem); aspect-ratio:1/1;
+    margin:1.25rem auto 0; background:var(--bg-raised);
+    border:1px solid var(--border); border-radius:var(--radius);
+    overflow:hidden; touch-action:manipulation;
+  }
+  svg{ width:100%; height:100%; display:block; }
+  .edge{ stroke:var(--border); stroke-width:2; }
+  .node-dot{ fill:var(--muted); }
+  .root-dot{ fill:var(--accent); }
+  .head-hit{ fill:transparent; cursor:pointer; }
+  .head-dot{ fill:var(--accent-dim); stroke:var(--accent); stroke-width:1.5; }
+  .head-label{
+    fill:var(--fg); font:700 11px var(--mono); text-anchor:middle;
+    dominant-baseline:central; pointer-events:none; user-select:none;
+  }
+  .head-hit:hover + .head-dot, .head-hit:focus + .head-dot{ fill:var(--accent); }
+  .head-hit:focus{ outline:2px solid var(--accent); outline-offset:2px; }
+  @media (prefers-reduced-motion:no-preference){
+    .new-node{ animation: hydraGrow .4s ease-out; transform-box: fill-box; transform-origin: center; }
+  }
+  @keyframes hydraGrow{ from{ opacity:0; transform:scale(0); } to{ opacity:1; transform:scale(1); } }
+
+  .hud{
+    display:flex; flex-wrap:wrap; gap:.6rem 1rem; align-items:center;
+    margin-top:1rem; font-size:.85rem; color:var(--muted);
+  }
+  .hud b{ color:var(--accent); font-size:1.1rem; }
+  .hud button{ font-size:.8rem; padding:.6rem 1rem; min-height:44px; }
+  #log{
+    list-style:none; margin:.75rem 0 0; padding:0; font-size:.78rem;
+    color:var(--muted); display:flex; flex-direction:column-reverse; gap:.3rem;
+    max-height:7.5rem; overflow-y:auto; border-top:1px solid var(--border); padding-top:.5rem;
+  }
+  #log li.capped{ color:var(--accent); }
+  details{ margin-top:1.5rem; font-size:.85rem; color:var(--muted); }
+  summary{ cursor:pointer; color:var(--accent); }
+  summary:focus{ outline:2px solid var(--accent); }
+  details p{ font-size:.85rem; }
+  .win{ color:var(--ok); font-weight:700; }
+</style>
+</head>
+<body>
+<main>
+  <div id="crumb"></div>
+  <h1>any-order hydra</h1>
+  <p class="sub">chop any head you like, in any order — it still dies eventually</p>
+
+  <p>Click any small circle — a <b>head</b> — to chop it off. If what's left
+  below it still has a parent to regrow from, the branch comes back, wider
+  than before. There is no way to chop that avoids this. There is also,
+  provably, no way to chop forever.</p>
+
+  <div class="stage"><svg id="svg" viewBox="0 0 400 400" role="group" aria-label="the hydra tree — its heads are the small circles"></svg></div>
+
+  <div class="hud">
+    <span>moves: <b id="moveCount">0</b></span>
+    <span>heads now: <b id="headCount">0</b></span>
+    <span>nodes so far: <b id="nodeCount">0</b></span>
+    <button id="freshBtn" type="button">new hydra</button>
+  </div>
+  <p id="status" aria-live="polite" style="min-height:1.2em;"></p>
+  <ul id="log" aria-live="polite"></ul>
+
+  <details>
+    <summary>why does this always end?</summary>
+    <p>Each click removes one head, then (unless that head hung straight off
+    the root) duplicates everything beneath its parent — attaching that many
+    fresh copies, where that many is the number of this move, 1, 2, 3… —
+    back onto the grandparent. The tree gets wider, fast. It still can't
+    grow forever.</p>
+    <p>The reason is an ordinal, not a trick: give every node a value —
+    a leaf is worth 0, and any other node is worth ω raised to each child's
+    value, all added up. Removing a head always drops its parent to a
+    strictly smaller value. However many copies you spawn of that smaller
+    value — a thousand, a trillion — stacking that many finite copies
+    underneath a grandparent still can't reach back up past where a single
+    ω-power at the <em>old</em>, larger value would have sat. So the
+    grandparent's own value drops too, every single move, no matter which
+    head you pick or in which order. A quantity that can only ever get
+    smaller, and is never negative, can't fall forever — so the game can't
+    run forever either. This is Kirby and Paris's 1982 result; a 1988 proof
+    by Okada needed Hercules to always chop the rightmost head, and the
+    paper this toy is built from drops that restriction and shows it holds
+    whichever head you chop.</p>
+    <p><b>What's simplified:</b> Buchholz's actual hydra lets each node
+    carry its own label from a much taller hierarchy of ordinals, and lets
+    the regrowth rule vary with that label instead of using one shared
+    move counter. This toy uses the flat, classical version — one global
+    counter, a plain tree-shape ordinal — because that's the version small
+    enough to fit on a phone screen and still be the real mechanism, not a
+    stand-in for it. The height numbers on the heads below are that same
+    plain tree height, not a rendering of the taller hierarchy.</p>
+  </details>
+
+  <p style="font-size:.75rem;color:var(--muted);margin-top:1rem;">
+  No login, no backend, no leaderboard yet — this turn is just the
+  chop-and-regrow loop, honestly. Nothing here is sent anywhere; refresh to
+  lose your tree, or hit "new hydra" on purpose.
+  </p>
+</main>
+<script src="../_kit/kit.js"></script>
+<script>
+(function(){
+  'use strict';
+  document.getElementById('crumb').innerHTML = kit.crumb('any-order hydra');
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MAX_NODES = 520; // a rendering safety valve, not a mathematical one — see BRIEF.md
+
+  var nextId = 1;
+  var root, moveCount, logEntries, recentNew;
+
+  function leaf(){ return { id: nextId++, children: [] }; }
+  function node(children){ return { id: nextId++, children: children }; }
+
+  function fixedHydra(){
+    return node([
+      node([ leaf(), node([ leaf(), leaf() ]) ]),
+      leaf(),
+      node([ leaf(), leaf(), node([ leaf() ]) ])
+    ]);
+  }
+
+  function randomSubtree(depthBudget){
+    if (depthBudget <= 0 || Math.random() < 0.5) return leaf();
+    var n = 1 + (Math.random() < 0.5 ? 0 : 1);
+    var kids = [];
+    for (var i = 0; i < n; i++) kids.push(randomSubtree(depthBudget - 1));
+    return node(kids);
+  }
+  function randomHydra(){
+    var necks = 2 + Math.floor(Math.random() * 2);
+    var kids = [];
+    for (var i = 0; i < necks; i++) kids.push(randomSubtree(2));
+    return node(kids);
+  }
+
+  function cloneSubtree(n){
+    if (n.children.length === 0){ var l = leaf(); recentNew.push(l.id); return l; }
+    var kids = [];
+    for (var i = 0; i < n.children.length; i++) kids.push(cloneSubtree(n.children[i]));
+    var c = node(kids);
+    recentNew.push(c.id);
+    return c;
+  }
+
+  function countNodes(n){
+    var t = 1;
+    for (var i = 0; i < n.children.length; i++) t += countNodes(n.children[i]);
+    return t;
+  }
+  function countLeaves(n){
+    if (n.children.length === 0) return 1;
+    var t = 0;
+    for (var i = 0; i < n.children.length; i++) t += countLeaves(n.children[i]);
+    return t;
+  }
+  function height(n){
+    if (n.children.length === 0) return 0;
+    var m = 0;
+    for (var i = 0; i < n.children.length; i++) m = Math.max(m, height(n.children[i]));
+    return 1 + m;
+  }
+  // path of node OBJECTS from root to the target id, or null
+  function findPath(n, id, acc){
+    acc = acc.concat([n]);
+    if (n.id === id) return acc;
+    for (var i = 0; i < n.children.length; i++){
+      var r = findPath(n.children[i], id, acc);
+      if (r) return r;
+    }
+    return null;
+  }
+
+  function cutHead(id){
+    var path = findPath(root, id, []);
+    if (!path) return;
+    var parent = path[path.length - 2];
+    parent.children = parent.children.filter(function(c){ return c.id !== id; });
+    moveCount++;
+    recentNew = [];
+
+    var msg, capped = false;
+    if (!parent || parent.id === root.id){
+      msg = 'move ' + moveCount + ': chopped a head straight off the root — nothing regrows there, there\'s no grandparent to attach new growth to.';
+    } else {
+      var grandparent = path[path.length - 3];
+      var wanted = moveCount;
+      var subtreeSize = countNodes(parent);
+      var copies = wanted;
+      var total = countNodes(root);
+      while (copies > 1 && (total + copies * subtreeSize) > MAX_NODES) { copies--; capped = true; }
+      for (var i = 0; i < copies; i++) grandparent.children.push(cloneSubtree(parent));
+      msg = 'move ' + moveCount + ': chopped a head. the branch below regrew ' +
+        copies + (copies === 1 ? ' copy' : ' copies') + ' of itself onto the grandparent' +
+        (capped ? ' (capped for rendering — the rule actually called for ' + wanted + ')' : '') + '.';
+    }
+    addLog(msg, capped);
+    render();
+    maybeAnnounceWin();
+  }
+
+  function addLog(msg, capped){
+    logEntries.push({ msg: msg, capped: capped });
+    if (logEntries.length > 8) logEntries.shift();
+    var ul = document.getElementById('log');
+    ul.innerHTML = '';
+    logEntries.forEach(function(e){
+      var li = document.createElement('li');
+      li.textContent = e.msg;
+      if (e.capped) li.className = 'capped';
+      ul.appendChild(li);
+    });
+  }
+
+  function maybeAnnounceWin(){
+    var status = document.getElementById('status');
+    var heads = countLeaves(root);
+    if (root.children.length === 0){
+      status.innerHTML = '<span class="win">the hydra is dead. it took ' + moveCount + ' move' + (moveCount===1?'':'s') + '. hit "new hydra" to try a different order.</span>';
+    } else {
+      status.textContent = '';
+    }
+  }
+
+  function render(){
+    var leafIndex = 0;
+    var leafCount = Math.max(countLeaves(root), 1);
+    var angleStep = (2 * Math.PI) / leafCount;
+
+    function assignAngle(n){
+      if (n.children.length === 0){ n._a = leafIndex * angleStep; leafIndex++; return n._a; }
+      var sum = 0;
+      for (var i = 0; i < n.children.length; i++) sum += assignAngle(n.children[i]);
+      n._a = sum / n.children.length;
+      return n._a;
+    }
+    assignAngle(root);
+
+    // Fixed viewBox, always — so the hit-circle radius below is a constant
+    // fraction of the rendered stage however deep the tree gets, and the
+    // 44px tap target (see .stage's CSS px width) never shrinks as the
+    // hydra grows new rings.
+    var size = 200, cx = size, cy = size;
+    var maxDepth = Math.max(height(root), 1);
+    var outer = 160;
+    var ring = outer / maxDepth;
+
+    var edges = [], dots = [], heads = [];
+    function assignPos(n, depth, parent){
+      var r = depth * ring;
+      n._x = cx + r * Math.cos(n._a - Math.PI / 2);
+      n._y = cy + r * Math.sin(n._a - Math.PI / 2);
+      if (parent) edges.push({ x1: parent._x, y1: parent._y, x2: n._x, y2: n._y });
+      if (n.children.length === 0 && depth > 0){
+        heads.push(n);
+      } else if (depth > 0) {
+        dots.push(n);
+      }
+      for (var i = 0; i < n.children.length; i++) assignPos(n.children[i], depth + 1, n);
+    }
+    assignPos(root, 0, null);
+
+    var svg = document.getElementById('svg');
+    svg.setAttribute('viewBox', '0 0 400 400');
+    svg.innerHTML = '';
+    var ns = 'http://www.w3.org/2000/svg';
+
+    edges.forEach(function(e){
+      var l = document.createElementNS(ns, 'line');
+      l.setAttribute('class', 'edge');
+      l.setAttribute('x1', e.x1); l.setAttribute('y1', e.y1);
+      l.setAttribute('x2', e.x2); l.setAttribute('y2', e.y2);
+      svg.appendChild(l);
+    });
+
+    var rootDot = document.createElementNS(ns, 'circle');
+    rootDot.setAttribute('class', 'root-dot');
+    rootDot.setAttribute('cx', cx); rootDot.setAttribute('cy', cy); rootDot.setAttribute('r', 7);
+    svg.appendChild(rootDot);
+
+    dots.forEach(function(n){
+      var c = document.createElementNS(ns, 'circle');
+      c.setAttribute('class', 'node-dot' + (recentNew.indexOf(n.id) !== -1 && !reduceMotion ? ' new-node' : ''));
+      c.setAttribute('cx', n._x); c.setAttribute('cy', n._y); c.setAttribute('r', 3.5);
+      svg.appendChild(c);
+    });
+
+    heads.forEach(function(n){
+      var g = document.createElementNS(ns, 'g');
+      g.setAttribute('class', recentNew.indexOf(n.id) !== -1 && !reduceMotion ? 'new-node' : '');
+      var hit = document.createElementNS(ns, 'circle');
+      hit.setAttribute('class', 'head-hit');
+      hit.setAttribute('cx', n._x); hit.setAttribute('cy', n._y); hit.setAttribute('r', 30);
+      hit.setAttribute('tabindex', '0');
+      hit.setAttribute('role', 'button');
+      var h = height(n);
+      hit.setAttribute('aria-label', 'chop this head, height ' + h);
+      hit.addEventListener('click', function(){ cutHead(n.id); });
+      hit.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); cutHead(n.id); }
+      });
+      g.appendChild(hit);
+      var dot = document.createElementNS(ns, 'circle');
+      dot.setAttribute('class', 'head-dot');
+      dot.setAttribute('cx', n._x); dot.setAttribute('cy', n._y); dot.setAttribute('r', 10);
+      g.appendChild(dot);
+      var label = document.createElementNS(ns, 'text');
+      label.setAttribute('class', 'head-label');
+      label.setAttribute('x', n._x); label.setAttribute('y', n._y);
+      label.textContent = String(h);
+      g.appendChild(label);
+      svg.appendChild(g);
+    });
+
+    document.getElementById('moveCount').textContent = moveCount;
+    document.getElementById('headCount').textContent = heads.length;
+    document.getElementById('nodeCount').textContent = countNodes(root);
+  }
+
+  function startFresh(fresh){
+    nextId = 1;
+    root = fresh ? randomHydra() : fixedHydra();
+    moveCount = 0;
+    logEntries = [];
+    recentNew = [];
+    document.getElementById('log').innerHTML = '';
+    document.getElementById('status').textContent = '';
+    render();
+  }
+
+  document.getElementById('freshBtn').addEventListener('click', function(){ startFresh(true); });
+  startFresh(false);
+})();
+</script>
+</body>
+</html>

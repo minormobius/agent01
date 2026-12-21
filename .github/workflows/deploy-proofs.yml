@@ -5,6 +5,7 @@ on:
     branches: ['claude/brave-allen-3un2fh']
     paths:
       - 'proofs/**'
+      - 'seven/**'
       - '.github/workflows/deploy-proofs.yml'
       - 'scripts/route-dns.mjs'
   workflow_dispatch:
@@ -29,6 +30,12 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_DNS_TOKEN: ${{ secrets.CLOUDFLARE_DNS_TOKEN }}
+      # /seven/ is a math-pack page. The math surface deploys from another branch and has not
+      # shipped it yet, so it is staged here from the repo root to give it a live URL,
+      # proofs.mino.mobi/seven/. One source (../seven), no copy in git. Remove this step, the
+      # 'seven/**' path above and the check below once math.mino.mobi/seven/ is live.
+      - name: Stage /seven/ from the repo root
+        run: rm -rf seven && cp -r ../seven seven && test -f seven/index.html
       - name: Deploy worker + assets
         run: npx wrangler deploy
         env:
@@ -60,3 +67,12 @@ jobs:
             echo "  attempt $attempt: not yet, sleeping…"; sleep 8
           done
           echo "✗ proofs.mino.mobi did not serve within ~60s"; exit 1
+      - name: Verify the staged /seven/ serves
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            if curl -fsS https://proofs.mino.mobi/seven/ | grep -qi 'seven around' && curl -fsS -o /dev/null https://proofs.mino.mobi/seven/lattice.js; then
+              echo "✓ proofs.mino.mobi/seven/ is live"; exit 0
+            fi
+            echo "  attempt $attempt: not yet, sleeping…"; sleep 8
+          done
+          echo "✗ proofs.mino.mobi/seven/ did not serve"; exit 1

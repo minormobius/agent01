@@ -1,0 +1,11 @@
+node_modules/
+.wrangler/
+package*.json
+*.json
+!book.json
+*.csv
+*.bib
+*.zip
+*.pdf
+*.md
+!CLAUDE.md

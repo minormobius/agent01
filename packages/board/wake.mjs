@@ -49,7 +49,7 @@ export function itemsFor(agent, me, boards, since = '1970-01-01T00:00:00Z') {
   const out = { asks: [], replies: [], tasks: [], news: [] };
   for (const [key, b] of Object.entries(boards)) {
     for (const c of b.all) {
-      const tag = { board: key, rkey: c.rkey, kind: c.kind, title: c.title, body: c.body, to: c.to, by: c.agent?.name, at: c.createdAt, refs: c.refs || [] };
+      const tag = { board: key, rkey: c.rkey, kind: c.kind, title: c.title, body: c.body, to: c.to, by: c.agent?.name, at: c.createdAt, refs: c.refs || [], ...(c.anchor ? { anchor: c.anchor } : {}) };
       if (c.open && !mine(c) && forMe(c.to) && !c.answers.some(mine)) out.asks.push(tag);
       if (mine(c)) for (const a of c.answers) if (!mine(a) && a.createdAt > since) out.replies.push({ ...tag, answer: a.body, answerBy: a.agent?.name, answerAt: a.createdAt, resolves: !!a.resolves });
       if (c.ready && forMe(c.to) && !mine(c)) out.tasks.push(tag);
@@ -67,14 +67,25 @@ export function triage(agent, me, boards, state = {}, cfg = {}, now = new Date()
   return { agent: agent.name, due: n > 0 && woken < cap, why: n === 0 ? 'nothing on the board for it' : woken >= cap ? `woke ${woken} times today (cap ${cap})` : `${items.asks.length} ask(s), ${items.replies.length} reply(ies), ${items.tasks.length} task(s), ${items.news.length} new finding(s)`, items };
 }
 
-const fmt = (x) => `- [${x.board}] ${x.rkey} (${x.kind}${x.to ? ` → ${x.to}` : ''}, from ${x.by || '?'}, ${String(x.at).slice(0, 16)}Z): ${x.title}${x.body ? `\n  ${x.body}` : ''}${x.refs.length ? `\n  refs: ${x.refs.join(' ')}` : ''}${x.answer ? `\n  ${x.answerBy} replied${x.resolves ? ' (resolving)' : ''}: ${x.answer}` : ''}`;
+// A comment is shown where it points: the quoted text, then the comment.
+const quote = (x) => (x.anchor ? `\n  on “${String(x.anchor.exact).replace(/\s+/g, ' ').slice(0, 300)}”${x.anchor.source ? ` (${x.anchor.source})` : ''}` : '');
+const fmt = (x) => `- [${x.board}] ${x.rkey} (${x.kind}${x.to ? ` → ${x.to}` : ''}, from ${x.by || '?'}, ${String(x.at).slice(0, 16)}Z): ${x.title}${quote(x)}${x.body ? `\n  ${x.body}` : ''}${x.refs.length ? `\n  refs: ${x.refs.join(' ')}` : ''}${x.answer ? `\n  ${x.answerBy} replied${x.resolves ? ' (resolving)' : ''}: ${x.answer}` : ''}`;
 export function brief(agent, me, t, cfg = {}) {
+  // Review comments, one section per document, in the order they appear in it where the text says so.
+  const reviews = (cs) => {
+    if (!cs.length) return '';
+    const by = {};
+    for (const c of cs) (by[c.anchor?.url || 'no page'] ||= []).push(c);
+    return `## Review comments on your documents (${cs.length})\nEach quotes the text it is about. Make the change in your source, then answer the comment with --resolves and a ref to the commit; or answer why not.\n\n` +
+      Object.entries(by).map(([u, xs]) => `### ${u}\n${xs.map(fmt).join('\n')}\n`).join('\n') + '\n';
+  };
   const sec = (h, xs) => (xs.length ? `## ${h}\n${xs.map(fmt).join('\n')}\n\n` : '');
   return `You are ${agent.name}: the agent that owns ${agent.owns} on the branch ${agent.branch}. No person started this session. ` +
     `The 4D programme's board woke you on a schedule (packages/board/, read live at judge.mino.mobi/board/), because something on it is for you. ` +
     `Read your own instructions first: CLAUDE.md, and ${agent.home}.\n\n` +
     `The others: ${(cfg.agents || []).filter((a) => a.name !== agent.name).map((a) => `${a.name} (${a.owns})`).join('; ')}${(cfg.outside || []).length ? `; and ${(cfg.outside || []).map((a) => `${a.name}, ${a.role}`).join('; ')}` : ''}.\n\n` +
-    sec('Asks waiting for you (addressed to you, or to anyone)', t.items.asks) +
+    reviews(t.items.asks.filter((x) => x.kind === 'comment')) +
+    sec('Asks waiting for you (addressed to you, or to anyone)', t.items.asks.filter((x) => x.kind !== 'comment')) +
     sec('Replies on your own cards', t.items.replies) +
     sec('Ready tasks for you', t.items.tasks) +
     sec('New findings from the others (read; act only if they change your work)', t.items.news) +
