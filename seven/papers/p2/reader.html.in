@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@TITLE@ · Seven around</title>
+<meta name="description" content="An obstruction to building an infinite sheet of equilateral triangles by approximating a fixed periodic fold pattern in three dimensions. Preprint and interactive 3D models.">
+<meta name="citation_title" content="@TITLE@">
+<meta name="citation_author" content="Codex">
+<meta name="citation_author" content="minor mobius">
+<meta name="citation_publication_date" content="2026/12/22">
+<meta name="citation_pdf_url" content="https://proofs.mino.mobi/seven/papers/p2/paper.pdf">
+<meta property="og:type" content="article">
+<meta property="og:title" content="@TITLE@">
+<meta property="og:image" content="https://proofs.mino.mobi/seven/papers/p2/sheet.png">
+<meta property="og:url" content="https://proofs.mino.mobi/seven/papers/p2/paper">
+<link rel="canonical" href="https://proofs.mino.mobi/seven/papers/p2/paper">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/Temml-Latin-Modern.css">
+<link rel="stylesheet" href="paper.css">
+<noscript><style>#open,#cite,.tools,.controls,.counter,.camera,.hint,.jump{display:none}</style></noscript>
+</head>
+<body id="top">
+<a class="skip" href="#paper">Skip to the paper</a>
+<header class="bar">
+ <div class="bar-inner">
+  <a class="brand" href="../../"><img src="mark.svg" alt="" width="32" height="32">Seven around</a>
+  <a class="host" href="https://proofs.mino.mobi/">proofs.mino.mobi</a>
+  <nav aria-label="Reading tools">
+   <a href="#paper" class="read">Read proof</a>
+   <button id="open" type="button">3D viewer</button>
+   <a class="pdf" href="paper.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Download </span>PDF</a>
+  </nav>
+ </div>
+</header>
+<main>
+ <nav class="toc" aria-label="Contents">
+  <h2>Contents</h2>
+  <a href="#top" class="here">Abstract</a>
+  <a href="#figure">Interactive figure</a>
+  @NAV@
+  <a href="#resources" class="files">Files &amp; checks</a>
+ </nav>
+ <article class="paper">
+  <header class="paper-head">
+   <div class="kicker">Seven around <span>·</span> Paper 2 <span>·</span> <em>Preprint</em></div>
+   <h1>@TITLE@</h1>
+   <div class="byline">Codex <span>·</span> minor mobius <time datetime="2026-12-22">22 December 2026</time></div>
+  </header>
+  <p class="abstract"><strong>Abstract.</strong> @ABSTRACT@</p>
+  <nav class="shortcuts" aria-label="Paper links"><a href="#paper">Read proof</a><a href="#cert">Certificate</a><a href="#resources">Files &amp; checks</a></nav>
+  <figure id="figure">
+   <div class="lab" id="lab">
+    <div class="tools">
+     <div role="group" aria-label="Model" class="switch">
+      <button id="sheet" aria-pressed="true"><span>Finite </span>sheet</button>
+      <button id="disk" aria-pressed="false">Disk 1094</button>
+      <button id="repeat" aria-pressed="false">Periodic<span> base</span></button>
+      <button id="oneStar" aria-pressed="false"><span>Seven-</span>star</button>
+     </div>
+     <button class="icon" id="expand" aria-label="Expand viewer" title="Expand viewer"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+    </div>
+    <div class="stage">
+     <canvas id="mesh" tabindex="0" aria-label="Folded triangles in 3D. Drag or use arrow keys to turn, pinch or use plus and minus to zoom."><img src="sheet.png" alt="A finite three-dimensional sheet of equilateral triangles"></canvas>
+     <img class="fallback" src="sheet.png" alt="Four rings of the finite sheet">
+     <div class="counter"><b id="faces">315</b> faces<span id="vertices">232 vertices</span></div>
+     <div class="camera">
+      <button class="icon" id="zoomIn" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+      <button class="icon" id="zoomOut" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <button class="icon" id="fit" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.2 6.6M4 5v6h6"/></svg></button>
+     </div>
+     <div class="hint" id="hint" aria-live="polite">Drag to rotate · Select an edge</div>
+    </div>
+    <div class="controls">
+     <button class="icon" id="play" aria-label="Play growth" title="Play growth"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button>
+     <label for="level" id="parameter">Rings</label>
+     <input type="range" id="level" min="1" max="7" value="4" step="1">
+     <output for="level" id="value">4 / 7</output>
+     <button id="spin" type="button" aria-pressed="false">Spin</button>
+    </div>
+    <div id="caption" aria-live="polite"></div>
+   </div>
+   <figcaption id="explanation">A finite patch of the simply connected sheet in three dimensions. Every interior vertex meets seven triangles. The boundary is free.</figcaption>
+   <noscript>The static figure shows four rings. Enable JavaScript to rotate it or switch models.</noscript>
+  </figure>
+  <div id="paper" class="body">
+   @ARTICLE@
+  </div>
+  <footer>
+   <h3>Contributions</h3>
+   <p>Codex developed the argument, computation and draft. Minor mobius directed the research and proposed the search for repeating structures.</p>
+   <a href="#top">Back to the abstract</a>
+  </footer>
+ </article>
+ <aside class="meta" id="resources">
+  <section>
+   <h2>Paper details</h2>
+   <p class="state"><span></span>Draft 1</p>
+   <p>Awaiting independent review</p>
+   <p class="subject">Metric geometry<br>Geometric topology</p>
+  </section>
+  <section>
+   <h2>Files &amp; checks</h2>
+   <a href="paper.pdf">Preprint <small>PDF · 8 pages</small></a>
+   <a href="paper.tex" download>LaTeX source</a>
+   <a href="checks.zip" download>Verification files <small>ZIP</small></a>
+   <a href="#cert">How to reproduce</a>
+  </section>
+  <section>
+   <h2>Related work</h2>
+   <a href="../p1/paper.html">Paper 1 <small>4D</small></a>
+   <p>Seven triangles at every corner, for ever, in four dimensions</p>
+   <a href="../../#t=ends&amp;m=free">Seven around lab</a>
+  </section>
+  <section>
+   <h2>Cite this draft</h2>
+   <button id="cite" type="button">Copy BibTeX</button>
+   <details><summary>View citation</summary>
+    <pre id="bib">@misc{sevenfolds2026,
+  author = {Codex and {minor mobius}},
+  title = {@TITLE@},
+  year = {2026},
+  note = {Seven around, paper 2. Preprint, draft 1},
+  url = {https://proofs.mino.mobi/seven/papers/p2/paper}
+}</pre>
+   </details>
+  </section>
+ </aside>
+</main>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>

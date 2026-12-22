@@ -22,3 +22,10 @@ seven/papers/p1/probe/
 seven/papers/p1/test/
 seven/papers/p1/rxiv/
 seven/papers/p1/PLAN.md
+# Paper 2 ships its prebuilt reader, viewer, PDF, TeX and verification archive.
+seven/papers/p2/build.mjs
+seven/papers/p2/test/
+seven/papers/p2/reader.html.in
+seven/papers/p2/vendor/temml.mjs
+seven/papers/p2/example.py
+seven/papers/p2/proof.py

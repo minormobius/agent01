@@ -26,6 +26,19 @@ R³ laid again and audited triangle against triangle, the eight-layer sheet in R
 `papers/p1/test/ledger.selftest.mjs` (every computed number in the paper against the code that gives it, and that the
 built paper is current).
 
+## A second paper on three dimensions
+
+[Seven triangles and the obstruction to periodic folds](https://proofs.mino.mobi/seven/papers/p2/paper)
+is a draft awaiting independent review. It rules out uniformly approximating a fixed periodic
+signed fold pattern with simple vertex stars. The general three-dimensional question is open.
+Its interactive figure includes the seven-layer sheet, disk 1094, a periodic surface with
+tunnels and the example from Section 6. The reader, source and tests live in `papers/p2/`.
+The included math renderer and fonts retain their own licences in `papers/p2/vendor/LICENSE`.
+
+`npm test` also runs the second paper's ledger including the figure's edge sums.
+Run `python3 papers/p2/proof.py` and `python3 papers/p2/example.py` separately for the sector
+bound and worked example. Both use the standard library. The global proof needs mathematical review.
+
 ## The two exact checks
 
 ```bash

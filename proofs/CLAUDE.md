@@ -43,6 +43,10 @@ owning branch has not shipped it. It is not linked from the index. There is no
 `seven/**` so a change there redeploys. Remove all of it once
 `math.mino.mobi/seven/` is live; the list of what to remove is in `seven/CLAUDE.md`.
 
+The guest also carries the periodic folds preprint at `/seven/papers/p2/paper`.
+Its viewer uses the geometry modules in `seven/`. The build and checks are documented
+in [the Seven instructions](../seven/CLAUDE.md). It has no release family number.
+
 ## Rebuilding the data
 
 The release is 2.4 GB (1.8 GB of it is the Lean library), so it is **not

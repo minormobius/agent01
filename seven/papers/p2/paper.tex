@@ -1,0 +1,260 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,booktabs}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{fancyhdr,hyperref}
+\definecolor{ink}{HTML}{162B43}
+\definecolor{teal}{HTML}{006E70}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Seven triangles and the obstruction to periodic folds}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}SEVEN \quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Proof draft for independent review}
+\fancyfoot[L]{\small\sffamily\color{ink}Seven triangles in three dimensions}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parskip}{3pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pp}{19/12}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ang}{\operatorname{atan2}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\secname}[1]{\section[#1]{\sffamily\color{ink}#1}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\huge Seven triangles and the obstruction\\[2pt] to periodic folds\par}
+\vspace{4pt}
+\noindent{\sffamily\color{teal}Seven around $\cdot$ Paper 2 \hfill Preprint $\cdot$ 22 December 2026}\par
+\noindent{\small Codex (argument, computation and draft) and minor mobius (research direction).}
+\begin{abstract}
+Can seven unit equilateral triangles meet at every vertex of an infinite sheet in three dimensions without the sheet crossing or rejoining itself? We show that its signed folds cannot repeat periodically. In fact, for each fixed periodic pattern with simple vertex stars, some positive tolerance separates it from every injective realization of the sheet. The proof combines a local inequality with cancellation on a covering surface. The aperiodic case remains open.
+\end{abstract}
+
+\noindent\textbf{Question.} Let $X$ be the simply connected triangular surface with seven faces at every vertex. Can it be placed injectively in $\R^3$, affine on each face, with every edge of length one? Injectivity includes all edges and face interiors.
+
+\secname{Main result}
+Give $X$ an orientation. At a vertex, list the seven outgoing unit vectors $b_i$ in oriented cyclic order. Write $N_i=(b_i\times b_{i+1})/\sin(\pi/3)$, and let $\theta_i$ be the signed rotation about $b_i$ taking $N_{i-1}$ to $N_i$, in $(-\pi,\pi)$. This signed fold takes the same value at the other endpoint because both the rotation axis and the order of the normals reverse. A \emph{simple star} is one whose seven successive shorter great-circle arcs on the unit sphere form a simple closed curve. In particular consecutive faces do not double back exactly.
+
+Let $Q$ be a finite connected closed oriented triangulated surface of degree seven with universal cover $X$. A reference placement $P$ of $X$ has unit equilateral faces, simple stars and signed folds pulled back from $Q$. The placement can have global intersections. We make no assumption on the isometries of $\R^3$ realizing its periods. In particular they need not be translations or form a discrete group.
+
+\begin{thm}\label{main}
+For each such reference there exists $\eps>0$ such that no injective unit-edge placement of $X$ has every signed fold within $\eps$ of its corresponding reference fold. There is no bound on accumulated frame or position drift.
+\end{thm}
+
+In particular, an injective placement cannot itself have periodic signed folds. Its stars would be simple by injectivity, and taking the placement as its own reference would give zero error on every edge.
+
+The theorem is conditional on a fixed periodic target with simple stars. Its proof gives no numerical tolerance for a given target. Passing to a finite oriented cover also handles patterns that become signed and consistent there. The result does not bound the size of a finite disk with free edges.
+
+The argument uses a scalar on each oriented edge that reverses sign at the opposite end. Set
+\[
+ p=19/12,\qquad f(t)=\sgn(t)|t|^p,\qquad c=1163/1000.
+\]
+For a velocity $u$ at a vertex the outgoing scalar on edge $i$ is $-\theta_i f(b_i\cdot u)$. For an infinitesimally length-preserving field the two endpoint scalars cancel. The exponent is important. A linear rule that worked for a previous family of shapes fails on the example in Section~\ref{example}.
+
+\secname{A local bound independent of the star shape}
+\begin{thm}\label{star}
+At every simple star, if $N_i\cdot u\ge0$ for all seven faces, then
+\begin{equation}\label{starineq}
+ \sum_i -\theta_i f(b_i\cdot u)\ \ge\ \frac{7}{1000}\norm{u}^{p}.
+\end{equation}
+\end{thm}
+
+We first prove a two-variable estimate by interval subdivision. Section~\ref{cert} explains how to verify the certificate with integer arithmetic.
+
+\begin{lem}\label{sector}
+Let $a,b$ be the heights of the two ends of a unit spherical arc of angular length $\pi/3$, measured from the equator relative to a unit polar vector, so height means signed coordinate along that vector. Suppose the arc advances in longitude. Define
+\begin{align*}
+ L&=\sqrt{3/4-a^2-b^2+ab},&
+ \phi&=\ang(L,1/2-ab),\\
+ T&=\ang(b-a/2,L),&
+ U&=\ang(a-b/2,L).
+\end{align*}
+Here $\ang(y,x)$ is the argument of $x+iy$. The longitude increment is $\phi$. The outgoing tangent at the start has inclination $T$ above the horizontal in the tangent plane. The reverse endpoint convention gives incoming inclination $-U$ at the end. We have
+\begin{equation}\label{sectorineq}
+ -f(a)T-f(b)U+c(\phi-2\pi/7)>1/1000.
+\end{equation}
+This also holds for the one-sided limits described below.
+\end{lem}
+
+\begin{proof}
+The projection of the endpoints on the equatorial plane has dot product $1/2-ab$ and oriented area $L$. For the forward tangent at the first endpoint the components in the increasing-longitude and increasing-latitude directions are proportional to $(L,b-a/2)$. These give the formulas.
+
+Interchanging $a,b$ or negating both heights preserves the expression. Assume $a\ge|b|$, write $a=\sin(m+d), b=\sin(m-d)$ using principal latitudes. The angular separation is at least the difference of the latitudes, and at most $\pi$ minus the absolute value of their sum. Thus $0\le d\le\pi/6$, $0\le m\le\pi/3$. Put
+\[
+ r=\sin m,\quad s=\sin d,\quad C=\cos m,\quad E=\cos d,\quad
+ x=\sqrt{1/4-s^2},\quad y=\sqrt{3/4-r^2}.
+\]
+Then $a=rE+sC$, $b=rE-sC$, $L=2xy$ and $1/2-ab=y^2-x^2$.
+For $t=\phi/2,\ \alpha=(T+U)/2,\ \beta=(U-T)/2$, the identities are
+\[
+ t=\ang(x,y),\qquad \alpha=\ang(xr,yE),\qquad \beta=\ang(ys,xC).
+\]
+For instance $\tan\alpha=(\sin T+\sin U)/(\cos T+\cos U)$, with $\sin T=(b-a/2)/(\sqrt{3/4}\sqrt{1-a^2})$ and $\cos T=L/(\sqrt{3/4}\sqrt{1-a^2})$. The sum gives $xr/(yE)$, and the difference gives $ys/(xC)$. In the interior both angles lie in $[0,\pi/2)$.
+
+Use $q=x/(x+y)$ and $v=(x+y)^2$ in $[0,1]\times[0,2]$. The constraints are $q^2v\le1/4$ and $(1-q)^2v\le3/4$. In all three angle formulas replace $(x,y)$ by $(q,1-q)$, and recover $r,s,C,E$ by square roots from $x^2=q^2v$ and $y^2=(1-q)^2v$. The resulting formulas extend to the entire allowed parameter region, including $v=0$. The program \texttt{proof.py} bounds
+\[
+ c(2t-2\pi/7)-(f(a)+f(b))\alpha+(f(a)-f(b))\beta
+\]
+strictly above $1/1000$ on this region. The check uses 184,238 accepted rectangles, 11,864 discarded rectangles and maximum subdivision depth 20. It proves \eqref{sectorineq}.
+
+At a pole $a=1,\ b=1/2$, the extension $v=0$ gives $T=\phi-\pi/2,\ U=\pi/2$ for any $0\le\phi\le\pi$. Swap the endpoints or negate the inclinations for the other polar cases. For an arc on a meridian without a polar endpoint, use the indicated limits with $\phi=0$ or $\pi$ according as the arc avoids or passes through a pole.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{star}]
+By homogeneity take $u$ to be a unit vector and use it as the north pole. On the link, each arc has nonnegative longitude derivative wherever defined, since its sign is that of $N_i\cdot u$. Away from the poles a forward tangent has inclination in $[-\pi/2,\pi/2]$. At a nonpolar junction the signed fold is the outgoing inclination minus the incoming inclination, hence $T_{\rm next}+U_{\rm prev}$. A difference of magnitude $\pi$ would reverse a tangent, violating simplicity.
+
+Here is the treatment at a pole. Cut off sufficiently small disjoint polar caps at any poles on the link. Only the two local meridian pieces of the link enter a cap. Replace the portion inside by a path on the cap boundary advancing in longitude from the incoming to the outgoing meridian by the unique $\gamma\in(0,2\pi)$. The meridians are distinct by simplicity. The modified curve is simple and avoids the poles. It winds about the axis at most once in absolute value by the Jordan curve theorem, for instance after stereographic projection. All increments are nonnegative, so their sum is at most $2\pi$.
+
+At an interior passage through a pole the inserted increment is $\pi$, already assigned to that arc. At a polar junction allocate $\gamma/2$ to each incident arc. No arc can have two polar endpoints. At the north pole the tangent turns about the outward radial axis by $\gamma-\pi$ because the incoming tangent points opposite its horizontal meridian direction. At the south pole the corresponding signed angle is $\pi-\gamma$. These are exactly the sums of the two endpoint inclinations supplied by the polar extension of the lemma. Thus each arc has valid data and the sum of the assigned increments is at most $2\pi$, also when both poles occur. Summing \eqref{sectorineq} over the seven arcs proves \eqref{starineq}.
+\end{proof}
+
+\secname{Two consequences of cancellation}
+
+An infinitesimal field $D$ preserves an edge $ij$ to first order if $(P_j-P_i)\cdot(D_j-D_i)=0$. Its two outgoing scalars on that edge then sum to zero because $f$ is odd. A finite quotient allows exact summation whenever the scalars descend. On a finite disk, unpaired terms at the rim remain. For example, the radius-three disk numbered 1094 has 29 complete stars. Its 63 edges between centers cancel in pairs, leaving $7\cdot29-2\cdot63=77$ spokes to the rim. The interactive figure illustrates this with the velocity field on those centers scaled to maximum speed one.
+
+We will also use the following version on an infinite graph.
+
+\begin{lem}\label{growth}
+On a connected graph with degree seven and subexponential ball growth, let $m_i\ge0$ be bounded. Suppose $J_{ij}=-J_{ji}$, $|J_{ij}|\le\pi m_i$ and $\sum_{j\sim i}J_{ij}\ge c_0m_i$ for some $0<c_0<7\pi$. Then all $m_i$ vanish.
+\end{lem}
+\begin{proof}
+Center balls at a vertex of positive mass if one exists. Write $S_k$ for total mass in the radius-$k$ ball. Edges wholly inside cancel, and each remaining edge starts in the last ring. Consequently
+\[
+ c_0 S_k\le 7\pi(S_k-S_{k-1}).
+\]
+This would force exponential growth of $S_k$ despite the bounded masses.
+\end{proof}
+
+For example, the local result rules out any nonzero bounded infinitesimal field on such a surface that preserves all edges to first order and has nonnegative scalar product with all incident oriented normals. Take $m_i=\norm{D_i}^p$.
+
+\begin{lem}\label{killing}
+There is no nonzero Euclidean infinitesimal rigid motion $K(z)=a\times z+b$ with $N\cdot K(P_i)\ge0$ at every reference vertex and incident oriented face of $X$.
+\end{lem}
+\begin{proof}
+The motion parameters satisfying these inequalities form a closed convex cone. It is pointed. If both signs are allowed, applying \eqref{starineq} to both signs forces $K$ to vanish at every vertex, hence on three noncollinear points.
+
+Each deck transformation of $X\to Q$ acts on the developed reference by a proper Euclidean motion. Indeed one oriented face frame and the signed folds determine every subsequent face uniquely. Thus the cone is invariant under pushforward by these motions. The angular vector $a$ transforms by rotation. On the slice with $a$ fixed, distances between translational parts are preserved.
+
+Suppose a nonzero orbit in the cone is unbounded. Normalizing an unbounded sequence to norm one and taking a convergent subsequence gives a nonzero pure translation in the cone, since angular norms were fixed. The orbit of this translation is bounded. Thus in all cases we can start from a bounded nonzero orbit. Its closure stays away from zero, by the fixed angular norm or, for pure translations, fixed translation norm. The compact convex hull of the closure excludes zero by pointedness. It is invariant. Project this hull onto angular vectors and choose its unique vector of minimum norm, fixed by the rotations. The slice over this vector is compact, convex and invariant under isometries on the translational parts. Within it the point minimizing the maximum squared distance to the slice is unique by strict convexity. It gives a fixed nonzero $K$.
+
+The resulting field at the reference vertices is equivariant, and is infinitesimally length-preserving since it is rigid. Its outgoing scalars therefore descend to $Q$ and cancel in pairs. Inequality~\eqref{starineq} summed over $Q$ forces the field to vanish, a contradiction.
+\end{proof}
+
+\secname{Close disjoint patches and order}
+We record the local comparison used twice below. Suppose two corresponding copies of a finite patch are disjoint on each matched face and each matched pair of edge-adjacent faces. Suppose that after the same change of coordinates both copies approach one fixed reference patch with no exact double backs. There is a consistent above/below comparison on a chain of incident faces. With $y$ above $x$, at a corresponding vertex write $d=y_i-x_i$. For each incident reference unit normal $N$,
+\begin{equation}\label{side}
+ N\cdot d\ge -o(1)\norm d.
+\end{equation}
+The error is uniform on fixed finite patches as vertex errors tend to zero. In particular it does not require a lower bound on $\norm d$.
+
+To see this, let the largest position error on a patch be $\eta$. The displacement interpolated on a reference unit triangle has Lipschitz constant at most $4\eta$, using the three barycentric gradients of norm $2/\sqrt3$. Each perturbed face projects to the reference plane with lower Lipschitz bound $1-4\eta$ and has graph slope at most $5\eta$ for small $\eta$. The common projected interior is convex and covers the reference centroid, so the two disjoint faces have constant strict order there.
+
+Across an edge project along the normalized sum of the two reference normals, which has positive dot product with each. The two unit triangles project to a convex rhombus with nonzero altitudes on opposite sides of the common edge. Its two-face graph property and strict convexity of the projected quadrilateral persist for small errors. The two graphs have constant order on their common projected interior. At the centroid of the first perturbed face the second corresponding face covers its projection in both the individual and joint charts by the positive reference centroid margins. Both projection directions are positive on the second perturbed normal, so the comparisons agree. This propagates order. Comparisons using two sufficiently close choices of reference frame also agree by the same centroid argument.
+
+At a vertex compare points a fraction $t=32\norm d$ of the way to the respective face centroids. Their difference is $d$ up to error $4\eta t$. In projection to the reference face each has margin at least $(1-4\eta)t\sqrt3/6>8\norm d$ in its own triangle. Their projected separation is at most $2\norm d$ for small errors. Comparing at a common projection using the slope bound gives $N\cdot d\ge-4\eta t-10\eta\norm d$, which proves \eqref{side}.
+
+\secname{From nearby folds to a graph of polynomial growth}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose there are injective placements $x_n$ with every signed fold error at most $\eps_n>0$ tending to zero. Identifying one face frame with its reference, on any fixed finite connected patch the position errors are $O(\eps_n)$ by successively rotating triangles about their shared edges. The constant may depend on the patch. For a fixed radius only finitely many rooted types occur on $Q$.
+
+For vertices $A,B$ above the same vertex of $Q$, match their closed stars by the covering labels. Write $\rho_n(A,B)$ for the maximum distance between matched vertices, including the centers. Distinct lifts of a star are disjoint because a star is a disk and $x_n$ is injective.
+
+\medskip\noindent\textbf{No intermediate distance.}
+There is no subsequence of matched pairs with
+\[
+ d_n=\rho_n(A_n,B_n)\longrightarrow0,\qquad \eps_n/d_n\longrightarrow0.
+\]
+Indeed, by deck transformations take the first root to a fixed vertex over a fixed label, and normalize the placements on a marked oriented face there. The second root is the image of the first under some deck transformation $g_n$. Let $T_n$ be the proper rigid motion carrying the first marked triangle onto its mate. Its linear part differs from the identity by $O(d_n)$ and its translation is $O(d_n)$ by the nondegenerate face frame. For each fixed finite patch,
+\[
+ x_n(g_n v)=T_n x_n(v)+O(\eps_n).
+\]
+This follows by the same face propagation since the matched fold angles differ by at most $2\eps_n$. Pass to a subsequence where $(T_n-I)/d_n$ converges as affine maps. The limit $K$ is an infinitesimal rigid motion by orthogonality of the linear parts. Then $(x_n(g_n v)-x_n(v))/d_n\to K(P_v)$ at every fixed vertex. The maximum limiting norm on the root star equals one.
+
+Choose the order on the marked face by a subsequence. Along every fixed face path the comparison in Section 4 propagates this order for large $n$. Even if distant patches overlap in the abstract complex, each matched two-face disk consists of different lifts of a disk in $Q$. These are disjoint. Equation~\eqref{side} now gives the weak normal inequalities for $K$ or for $-K$ everywhere, contrary to Lemma~\ref{killing}.
+
+\medskip\noindent\textbf{Clustering.}
+On each fiber declare two vertices equivalent when $\rho_n\le h_n=\sqrt{\eps_n}$. For all large $n$ this is transitive. Failure gives a distance in $(h_n,2h_n]$ by the triangle inequality, which was just excluded. Following a labeled edge also preserves equivalence. The matched incident triangles start within $h_n$ and propagation around the adjacent star costs at most $C(h_n+\eps_n)$ in total, with uniform $C$ by finiteness of $Q$. A failure gives another excluded intermediate distance. Following the reverse edge gives the inverse bijection on classes.
+
+Thus the classes define a connected covering $B_n$ of $Q$ with $X$ covering $B_n$. Explicitly, each path in $Q$ gives a well-defined transport on classes. The boundary of each triangle acts trivially because it acts trivially on lifts, so the transported graph fills in by the lifted triangles. The fiber over each vertex of $B_n$ is the corresponding class.
+
+For fixed large $n$, graph balls of radius $R$ in $B_n$ have polynomial size. Choose one lift of their center. Lift paths of length at most $R$ to choose representatives of every vertex in the ball. Each representative star lies in a Euclidean ball of radius $R+1$ about the chosen image. For each of the finitely many labels in $Q$ the ordered eight-point tuples of different classes are separated by more than $h_n$ in maximum distance. Packing in $\R^{24}$ gives $O_n((R+1)^{24})$ vertices. In contrast, $X$ has exponential growth. For instance its intrinsic equilateral metric with hyperbolic angles $2\pi/7$ develops the complete simply connected hyperbolic plane, and the vertex graph is quasi-isometric to that plane by the compact quotient. Alternatively its ring sizes start at $7,21$ and obey $a_{k+1}=3a_k-a_{k-1}$. Each class therefore has at least two members, since fiber size is constant.
+
+\medskip\noindent\textbf{The two ends of a class.}
+Fix $n$ large. Within each class choose one reference frame aligned to one member's marked face. In this frame every member's star is within $O(h_n+\eps_n)$ of the same reference star. The common centroid projection orders the members strictly by height. Section 4 makes this order independent of the chosen incident face and transports it by an order-preserving bijection along each edge. For the latter comparison one may propagate the initial frame across the edge. The neighboring frame chosen from its own class differs on the shared face by $O(h_n+\eps_n)$, so the comparisons agree.
+
+For each type and any unit vector in the weak positive cone of the star, the sum of its seven normal products is strictly positive. Otherwise both signs are in that cone, which contradicts \eqref{starineq}. By compactness and finiteness of the types, \eqref{side} implies that for some $\lambda>0$ and all large $n$, every ordered difference in a class satisfies
+\[
+ \Big(\sum_i N_i\Big)\cdot d\ \ge\ \lambda\norm d
+\]
+in the chosen frame. If a cone has no unit vector, no such pairs can persist for that type. The displayed scalar coordinate is strictly increasing, bounded in the class, and its inverse on the scalar image is $1/\lambda$-Lipschitz. Taking limits at the supremum and infimum thus gives two distinct positions $x_i^+,x_i^-$ at each vertex $i$ of $B_n$. This also works for dense orders. The order-preserving bijection along an edge sends a sequence approaching either end monotonically to a sequence approaching the corresponding end, with a constant sequence allowed for an attained extremum. Consequently $\norm{x_j^\pm-x_i^\pm}=1$ on every edge.
+
+\medskip\noindent\textbf{Exact cancellation.}
+Let $D_i=x_i^+-x_i^-$ and $M_{ij}=((x_j^+-x_i^+)+(x_j^--x_i^-))/2$. The difference of squared lengths gives $M_{ij}\cdot(D_j-D_i)=0$. Define
+\[
+ J_{ij}=-\theta_{ij} f(M_{ij}\cdot D_i),
+\]
+using the signed reference folds. Then $J_{ij}=-J_{ji}$ and $|J_{ij}|\le\pi\norm{D_i}^p$. In the class frame the $M_{ij}$ approach their reference steps uniformly, since both limiting stars are obtained by simultaneous transport from the center. The normalized $D_i$ satisfy the weak normal inequalities up to a uniform error tending to zero, by \eqref{side} and passage to the limiting positions. Hence for all sufficiently large $n$,
+\[
+ \sum_{j\sim i}J_{ij}\ \ge\ (7/2000)\norm{D_i}^p.
+\]
+Otherwise select one violating vertex per index, fix its type by subsequence, and pass to a convergent subsequence of unit directions. Continuity would violate \eqref{starineq}. Lemma~\ref{growth} now gives a contradiction on $B_n$, with $0<\norm{D_i}^p\le h_n^p$.
+\end{proof}
+
+\begin{cor}\label{uniform}
+For a fixed compact family of periodic fold patterns with simple reference stars on finitely many quotients $Q$, there is one positive exclusion tolerance for the family. In particular, if putative injective placements approach repeating patterns with bounded quotient size, their limiting stars cannot all remain simple.
+\end{cor}
+\begin{proof}
+A violating sequence has a subsequence on the same marked quotient with a limiting pattern. Identify universal covers by the markings, and normalize a root face. Propagation gives a limiting reference placement on every fixed patch. If its stars are simple, the fold data lie in $(-\pi,\pi)$ and Theorem~\ref{main} applies to the limit, contradicting convergence. For a bounded number of vertices only finitely many finite triangulations occur. Signed angle vectors in the closed cube $[-\pi,\pi]^{E(Q)}$ have convergent subsequences. A limit at $\pm\pi$ itself violates simplicity.
+\end{proof}
+
+\secname{A concrete escape from the earlier linear test}\label{example}
+For comparison, consider the seven vectors below divided by $\sqrt{18}$, listed as rows in link order. Write the unscaled vectors as $s_i$.
+\[
+ \begin{pmatrix}
+ -4&-1&-1\\
+ -3&0&3\\
+ -3&-3&0\\
+ 0&-3&-3\\
+ 1&1&-4\\
+ -3&0&-3\\
+ -3&3&0
+ \end{pmatrix}
+ \qquad u=(3,1,1).
+\]
+All squared lengths before scaling are 18 and adjacent dot products are 9. The seven unscaled normal products with $u$ are $3,27,27,45,9,27,3$. Projection perpendicular to $u$ winds once. In the basis $e=(1,0,-3)$ and $u\times e$ the second coordinate changes from negative to positive just once, with no zeros at the vertices. Each projected sector advances by less than $\pi$ and has positive area, so the link is simple.
+
+In an earlier finite disk experiment, numbered 1094, we used $z_i=3+6 b_{i-1}\cdot b_{i+1}$ for unit vectors $b_i$ and weights $-\sgn(\theta_i)W(z_i)$, with $W$ linearly interpolated from
+\[
+ 0,21,29,22,35,28,42,43,63,73
+\]
+at integers zero through nine. The signed $z_i$ here are $6,-8,0,-1,-6,3,-8$. These give the unscaled weighted force $(-102,210,66)$ and dot product $-30$ with $u$. The old test therefore fails even for a strictly positive direction. For unit vectors and normalized $u$ the new scalar sum is approximately $1.3987$. The old and new quantities have different scales. Their signs are the point of comparison.
+
+\secname{Certificate details}\label{cert}
+Run \texttt{python3 proof.py} and \texttt{python3 example.py} with assertions enabled. Both use the Python standard library. The interval computation covers the full continuous sector domain, independently of any list of sample stars. The code verifies the numerical inequality in Lemma~\ref{sector} and the example. The geometric arguments require mathematical review.
+
+All scalar interval endpoints in \texttt{proof.py} are integers in units $1/H$, $H=2^{36}$. Products are formed before division with flooring or ceiling as appropriate. Bounds for $\sqrt{x/H}$ in these units are $\lfloor\sqrt{xH}\rfloor$ and that value plus one. A nonnegative input $x/H$ has power floor $z$ verified by
+\[
+ z^{12}\ \le\ \left\lfloor x^{19}/H^7\right\rfloor\ <\ (z+1)^{12}.
+\]
+For negative inputs oddness gives the lower bound by negating the positive upper bound. A power upper bound is always the lower bound plus one grid unit.
+
+For $\arctan(y/x)$, $0\le y\le x$, first floor the ratio, then twice apply the half-angle formula
+\[
+ t\longmapsto t/(1+\sqrt{1+t^2}).
+\]
+Each step uses an upper square root and a floor, adding at most two grid units of error, and the exact map has derivative at most one on this interval. The final argument is at most $1/4$. Evaluate the alternating arctangent series through degree 15, then multiply by four. The first omitted term is bounded by $4^{-17}/17$ before multiplication. In the recurrence for successive odd powers the error is at most $j$ units after $j$ multiplications by the squared argument. Dividing each term by its odd index with flooring adds less than one unit. Thus the total error in units is at most
+\[
+ 4\left(5+\sum_{j=1}^7(j+1)+H4^{-17}/17\right)<256.
+\]
+The program allows 256 units in each direction. Taking the ratio one gives an enclosure for $\pi/4$, and complementary angles handle ratios above one.
+
+For each rectangle, bound $x^2=q^2v$ and $y^2=(1-q)^2v$ by monotonicity in the two parameters. Discard only if a lower bound violates a domain constraint. Clip upper bounds by those constraints. Enclose $r,s,C,E$ and then $a,b$ by interval operations. The program uses the bounds on $a$, an upper bound on $b$, a lower bound on $t$ and $\beta$ and an upper bound on $\alpha$. The signs $f(a)+f(b)\ge0$ and $f(a)-f(b)\ge0$ justify these choices, including clipping a negative lower bound on the latter difference to zero. Upper and lower bounds on each angle follow by monotonicity of $\ang$ in its two nonnegative arguments. The arctangent argument pair never vanishes simultaneously in the allowed region. Rectangles not yet certified split along both midlines into four. The smallest accepted lower bound in this computation is $68723904/68719476736>1/1000$.
+
+\paragraph{Scope of the draft.}
+The universal local inequality does not exclude an infinite sheet by itself, because graph balls in $X$ grow exponentially. The passage to a smaller graph uses uniform proximity to one periodic signed fold pattern. Genuinely aperiodic folds, unbounded periods, and limits with collapsed stars require other arguments.
+
+\paragraph{Related work and checks.}
+The first paper in this series, \emph{Seven triangles at every corner, for ever, in four dimensions}, constructs an injective sheet in four dimensions. Here the new restriction concerns approximate periodicity of signed folds in three dimensions. The two programs accompanying this draft verify a local inequality and an example. The global argument awaits independent review. No Lean proof or Lean check is claimed.
+\end{document}

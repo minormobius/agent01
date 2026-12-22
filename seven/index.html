@@ -65,6 +65,11 @@ html, body {
 h1 { margin: 0; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
 .tagline { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-left: auto; }
 
+.preprint { color: var(--accent); font: 0.68rem var(--mono); text-underline-offset: 3px; }
+@media (max-width: 545px) {
+  .tagline { display: none; }
+  .preprint { margin-left: auto; }
+}
 .stage { position: relative; flex: 1 1 0; min-height: 0; background: var(--stage); }
 canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 canvas:active { cursor: grabbing; }
@@ -174,6 +179,7 @@ table.facts td:first-child, table.facts th:first-child { text-align: left; color
       <a class="crumb" href="https://math.mino.mobi/">← math</a>
       <h1>seven around</h1>
       <span class="tagline">7 triangles at every corner</span>
+      <a class="preprint" href="papers/p2/paper.html">3D preprint ↗</a>
     </div>
     <div class="stage">
       <canvas id="gl"></canvas>
@@ -344,6 +350,9 @@ table.facts td:first-child, table.facts th:first-child { text-align: left; color
           <li><strong>Two lattice surfaces go on forever.</strong> An exhaustive search of the smallest repeating box found exactly two, up to symmetry. I did not check them against the published catalogues of infinite polyhedra, so I make no claim that they are new.</li>
           <li><strong>A mason that never stops.</strong> Greedy masons die within about 200 triangles, even looking a move ahead. The one that works thinks first. It works out a short list of triangles that closes up on itself, then only ever lays triangles from that list. That is a proof as well as a habit, since a closed list always has a next triangle. It joins the sheet to itself, so it answers the first case above and not the open one. I did not find a mason that never rejoins and provably never stops. Nobody has.</li>
         </ul>
+
+        <h2>Can the folds repeat?</h2>
+        <p>Our <a href="papers/p2/paper.html">second paper</a> gives a proof draft for three dimensions. An infinite sheet that never rejoins itself cannot follow any fixed periodic pattern of signed folds with simple vertex stars, even within a sufficiently small tolerance. The aperiodic case remains open. <a href="papers/p2/paper.html?model=disk&amp;view=large">Explore the cancellation on disk 1094</a>.</p>
 
         <h2>Four dimensions</h2>
         <ul>

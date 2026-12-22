@@ -15,7 +15,7 @@ const here = path.dirname(fileURLToPath(import.meta.url)), SEVEN = path.join(her
    tools, which live in the monorepo) */
 const SKIP = [/^CLAUDE\.md$/, /^mirror\//, /^papers\/p1\/PLAN\.md$/, /^papers\/p1\/rxiv\//];
 export const FILES = () => execFileSync("git", ["ls-files", "-z", "."], { cwd: SEVEN, encoding: "utf8", maxBuffer: 1 << 26 }).split("\0").filter((f) => f && !SKIP.some((re) => re.test(f))).sort();
-const TESTS = ["seven.selftest.mjs", "papers/p1/test/ledger.selftest.mjs"];
+const TESTS = ["seven.selftest.mjs", "papers/p1/test/ledger.selftest.mjs", "papers/p2/test/ledger.selftest.mjs"];
 
 export function stage(out) {
   mkdirSync(out, { recursive: true }); if (readdirSync(out).length) throw new Error(`${out} isn't empty`);

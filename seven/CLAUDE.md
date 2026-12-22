@@ -27,12 +27,26 @@ the `seven/**` trigger path and the verify step from `deploy-proofs.yml`, `seven
 the proofs registry entry, and the lines in `proofs/.assetsignore`. The math deploy copies
 this directory whole, so keep `seven/lab/` and `seven/papers/` out of what it serves there too.
 
-**The paper is published** (2026-12-20, at the PI's request) as two ATProto records in `minomobi.com`'s repository:
+**Paper 1 is published** (2026-12-20, at the PI's request) as two ATProto records in `minomobi.com`'s repository:
 [rxiv.mino.mobi/minomobi.com/seven-triangles](https://rxiv.mino.mobi/minomobi.com/seven-triangles), version 1, status
 `audited`, no licence stated. Its home copy is `proofs.mino.mobi/seven/papers/p1/paper.html` with its figures, PDF,
 source and audit sheets; `proofs/.assetsignore` keeps the build scripts, tests, probes, plan, `mirror/` and `rxiv/` off.
 The code is mirrored to [tangled.org/morphyxmino.bsky.social/seven-triangles](https://tangled.org/morphyxmino.bsky.social/seven-triangles)
 (MIT) by `mirror-seven-tangled.yml` on every push that touches `seven/`.
+
+**Paper 2** is a draft for independent review at `/seven/papers/p2/paper`. Its result concerns
+uniform approximation to a fixed periodic signed fold pattern with simple vertex stars. The
+unrestricted problem in three dimensions stays open. There is no rxiv record for this draft.
+The static reader and PDF share `papers/p2/paper.tex`. Edit `reader.html.in` for the page shell.
+The viewer loads the same seven-layer sheet and periodic construction as this page. It also
+calculates the cancellation on the original 1094 disk and the example in Section 6.
+The copy of Temml and its fonts comes from `rxiv/vendor/temml` and keeps its own licences.
+
+From `seven/papers/p2/` run `node build.mjs` for the HTML and `python3 test/package.py` for
+the ZIP. Run `pdflatex -output-directory=/tmp paper.tex` twice, then copy the PDF back.
+Check with `node test/ledger.selftest.mjs`, `python3 test/package.py --check`, `python3 proof.py`
+and `python3 example.py`. The last two verify the local estimate and the example only.
+Use `node seven/mirror/build.mjs --check` at the repo root with all new files staged.
 
 The page is a WebGL viewer in the chair44 layout with five tabs: `ends`, `forever`,
 `mason`, `4D`, `about`.
