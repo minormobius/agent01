@@ -157,3 +157,4 @@ dialog .soft{display:block;margin-top:10px;width:100%}
 }
 #winners button{flex:1;padding:0 5px}
 .equal{display:flex;gap:10px;align-items:center;min-height:34px;cursor:pointer;font-size:13px}.equal input{accent-color:var(--mint);height:17px;width:17px}
+#crown{display:block;color:var(--mint);font-size:13px;margin:0 0 17px}

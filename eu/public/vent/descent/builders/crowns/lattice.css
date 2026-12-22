@@ -1,0 +1,57 @@
+#sea{background:radial-gradient(ellipse at 52% 35%,#143e50,#0a2231 52%,#04101b 85%)}
+#scrub{flex:1;position:relative;height:44px;min-width:0}
+#day,#growth{position:absolute;bottom:0;left:0;width:100%;height:100%}
+#day{height:26px;bottom:-5px;touch-action:none}
+#growth{height:30px;bottom:14px;pointer-events:none}
+#clock label{width:74px}
+#fate{width:100%;padding:0;gap:8px;font-size:12px;color:var(--mint);margin-top:8px;min-height:29px}
+#fate span:last-child{white-space:nowrap}
+#fate span:first-child{text-align:left}
+#failed{position:absolute;bottom:49px;left:50%;transform:translateX(-50%);border:1px solid #995056;background:#39191cf5;color:#ffbdaa;font-size:13px;border-radius:8px;padding:2px 14px;white-space:nowrap}
+#key{background:#031018a6;border-radius:6px;padding:6px 8px}
+#response{margin-top:17px}
+#grow h2{margin-bottom:15px}
+#grow details{margin-bottom:20px}
+#seed{max-width:72px}
+.intro{padding-bottom:10px}
+#history h2{margin:0 0 8px}
+.mint,.legend span:first-child,#history .entry b.mint{color:var(--mint)}
+.warn,#history .entry b.warn,.legend span:last-child{color:var(--sun)}
+.event{border-bottom:1px solid var(--line);font-size:13px;min-height:38px;width:100%;text-align:left}
+.event b,#progress{font:12px var(--mono);color:var(--mint)}
+.event[aria-pressed=true]{color:var(--sun)}
+#trend{display:block;width:100%;height:124px;cursor:crosshair;touch-action:pan-y}
+.legend{margin:20px 0 4px;display:flex;gap:14px;font-size:12px}
+#stats{margin-top:12px}
+#kids{gap:2px}
+#treeplot{position:relative;width:100%;aspect-ratio:9/5;margin:10px 0}
+#treeplot svg{position:absolute;inset:0;width:100%;height:100%}
+#treeplot button{position:absolute;transform:translate(-50%,-50%);min-height:0;aspect-ratio:1;border-radius:50%;border:1px solid #a2eee777;opacity:.8}
+#treeplot button:hover,#treeplot button[aria-pressed=true]{outline:2px solid var(--sun);opacity:1;z-index:1}
+#progress{line-height:1.55}
+#key .gold{background:#ffab4a}
+#presets .event{min-height:45px}
+#bridges .event{font:12px var(--mono)}
+@media(max-width:750px) and (orientation:portrait),(max-width:560px){
+ .intro{gap:7px;padding:11px 15px 7px}
+ #fate{grid-column:1/-1;grid-row:3;min-height:22px;margin:0}
+ #reset,.seed{grid-row:4}
+ #key{left:6px;bottom:3px}
+ #clock label{width:64px}
+ #clock{gap:8px;padding:4px 10px}
+ #scrub{height:39px}
+ #growth{height:25px}
+ nav{gap:0;justify-content:space-between}
+ .pair button{padding-inline:8px}
+ #failed{bottom:29px;font-size:11px;min-height:27px}
+}
+@media(max-width:360px),(max-height:470px) and (orientation:landscape){
+ .pair button{padding-inline:5px;font-size:11px}
+ #clock{gap:5px}
+ #clock label{width:61px;font-size:11px}
+ #fate{font-size:11px}
+ nav{gap:0;justify-content:space-between}
+}
+#lip{display:flex;align-items:center;gap:10px;border-block:1px solid var(--line);padding:10px 0}
+#lip svg{width:55%;flex-shrink:0;font:13px var(--mono)}
+#lip p{font-size:12px;margin:0}

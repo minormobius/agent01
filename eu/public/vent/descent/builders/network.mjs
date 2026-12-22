@@ -83,6 +83,11 @@ function hydraulics(w){
   w.supply=min(1,p.bath*.001/demand);
   w.available=4*w.q*(p.hot-cold);
 }
+// Preserve sub-micromole closure even over a century of six-hour steps.
+function accumulate(w,key,value){
+  const delta=value-(w.rounding[key]||0),next=w[key]+delta;
+  w.rounding[key]=(next-w[key])-delta;w[key]=next
+}
 function exchange(w,s,update){
   const {p}=w;
   const access=s.access*w.supply,A=s.A*1e-6;
@@ -118,7 +123,10 @@ function exchange(w,s,update){
   const maintenance=s.carbon?dt*(n*(.36+.03*max(0,T-52-p.shift))+.099*s.carbon)*mult:0;
   const resp=min(fixed-loss,maintenance);
   const net=fixed-resp;
-  w.fixedC+=fixed;w.respired+=resp;w.sink+=loss;w.oxygen+=net-loss;
+  if(w.rounding){
+    accumulate(w,'fixedC',fixed);accumulate(w,'respired',resp);
+    accumulate(w,'sink',loss);accumulate(w,'oxygen',net-loss)
+  }else{w.fixedC+=fixed;w.respired+=resp;w.sink+=loss;w.oxygen+=net-loss}
   const x=extent(w.chem,T,kg?net/kg:0);
   const rate=x>0?(s.carbon?min(1,.23*p.coat*p.capture):.035):.16;
   // Stop the exchange at a protected load-bearing skeleton. There is no
@@ -132,9 +140,11 @@ function exchange(w,s,update){
     s.carbon+=net;
     s.damage=max(0,s.damage+dt*(resp<maintenance?1-resp/maintenance:-.55));
     if(s.damage>=1.25){
-      w.loss+=s.carbon;s.carbon=0;s.death=(w.t+1)*dt;
+      w.loss+=s.carbon;s.carbon=0;s.death=(w.t+1)*dt;if(w.extension)s.deathT=T;
     }else if(s.carbon>18*n){
-      w.credit+=s.carbon-18*n;s.carbon=18*n;
+      if(w.rounding)accumulate(w,'credit',s.carbon-18*n);
+      else w.credit+=s.carbon-18*n;
+      s.carbon=18*n;
     }
   }
   // Let the colony direct supersaturated material to live growth fronts.
@@ -154,11 +164,14 @@ export function solve(w,update=false){
   const {p,bands}=w;
   hydraulics(w);
   let heat=0,power=0,out=0,exhaust=0,cool=0;
+  if(w.links?.length)w.extension.route(w,ref,L,cold,update,exchange);
   for(const s of bands){
-    const parent=bands[s.parent];
-    s.flow=parent?parent.flow*parent.parallel/s.resistance:w.q;
-    s.inlet=parent?parent.out:p.hot;
-    exchange(w,s,update);
+    if(!w.links?.length){
+      const parent=bands[s.parent];
+      s.flow=parent?parent.flow*parent.parallel/s.resistance:w.q;
+      s.inlet=parent?parent.out:p.hot;
+      exchange(w,s,update);
+    }
     heat+=s.power;power+=s.work;cool+=s.water;
     if(!s.kids.length){out+=s.flow;exhaust+=4*s.flow*(s.out-cold)}
   }
@@ -193,21 +206,26 @@ function build(w,s){
   const r=clip(s.r*(1+p.taper)*(fork?(p.equal?Math.SQRT1_2:.81):1),.85,5);
   const h=clip((s.R-s.r)*(1+.19*clip((s.T-p.shift-42)/20,-1,1)),.58,3.7);
   const stone=number*mass(r,h),seedC=number*bud(r+h);
-  const matrix=.16*stone/mol;
-  if(s.bank<stone||w.credit<seedC+matrix)return;
+  if(s.bank<stone)return;
+  const plan=w.extension?.plan(w,s);
+  const tie=plan?.tie,amount=stone+(tie?.stone||0);
+  const matrix=.16*amount/mol+(plan?.cost||0);
+  if(s.bank<amount||w.credit<seedC+matrix)return;
   if(w.bands.length+number>maxBands){w.capped=true;return}
   const roll=random(p.seed,s.key,15)*2*PI;
   const bend=fork?.72:.05+.18*random(p.seed,s.key,16);
   let dirs;
+  const heading=plan?.heading||s.dir;
   for(let j=0;j<8;j++){
-    const d=steer(s.dir,bend,roll+j*2.39996);
+    const d=steer(heading,bend,roll+j*2.39996);
     if(!p.ghost&&!clear(w,s,d,r+h))continue;
     if(!fork){dirs=[d];break}
-    const e=steer(s.dir,bend,roll+j*2.39996+PI);
+    const e=steer(heading,bend,roll+j*2.39996+PI);
     if((p.ghost||clear(w,s,e,r+h))&&dist(d,e)>.8){dirs=[d,e];break}
   }
-  if(!dirs){s.blocked=true;w.blocked++;return}
-  s.bank-=stone;w.credit-=matrix+seedC;w.spent+=matrix;
+  if(!dirs){s.blocked=true;s.arrest=w.t*dt;w.blocked++;return}
+  s.bank-=amount;w.credit-=matrix+seedC;w.spent+=matrix;
+  if(plan)w.extension.commit(w,s,plan);
   if(fork)w.forks++;
   w.first??=w.t*dt;
   for(let k=0;k<number;k++){
@@ -222,6 +240,7 @@ export function advance(w){
   for(let i=0;i<n;i++){
     const s=bands[i];
     if(s.kids.length){
+      // Tissue routes precursor along the developmental tree, even in a fused network.
       for(const id of s.kids)bands[id].bank+=s.bank*s.parallel/bands[id].resistance;
       s.bank=0;
     }else if(s.carbon&&!s.blocked)build(w,s);
@@ -239,7 +258,7 @@ export function summary(w){
   return {day:w.t*dt,rings:a.length,length:a.length*L,height:highest,forks:w.forks,tips,living,skin,stock,stone,bank,
     credit:w.credit,harvest:living?w.credit:0,oxygen:w.oxygen*.031998,spend:w.spent,first:w.first,flow:w.q,heat:w.heat,water:w.water,work:w.power,
     budget:w.available,exhaust:w.exhaust,used:w.input?w.integral/w.input:0,blocked:w.blocked,capped:+!!w.capped,
-    massError:Math.abs(w.startMass+w.precip-w.dissolved-w.discard-stone-bank),
+    massError:Math.abs(w.startMass+w.precip-w.dissolved-w.discard-stone-bank-(w.braceMass||0)),
     carbonError:Math.abs(w.startC+w.fixedC-w.respired-w.spent-w.loss-w.credit-stock),
     oxygenError:Math.abs(w.fixedC-w.respired-w.sink-w.oxygen),
     heatError:w.errHeat,waterError:max(w.errFlow,w.errFeed),chemicalError:w.errChem,powerError:w.errPower}

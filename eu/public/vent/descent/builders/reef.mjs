@@ -87,10 +87,11 @@ export function reef(canvas,onPick){
     for(const s of data.bands)bounds.expandByPoint(vec(...s.b));
     aim=bounds.getCenter(vec());const d=bounds.getSize(vec());
     extent=Math.max(d.y+9,(Math.max(d.x,d.z)+9)/camera.aspect);
-    const zoom=extent*(2.15+Math.min(.37,Math.max(0,1-camera.aspect)*.38));
+    const zoom=extent*((data.links?2.36:2.15)+Math.min(.37,Math.max(0,1-camera.aspect)*.38));
     if(reset){
       controls.target.copy(aim);
-      camera.position.copy(aim).add(vec(Math.sin(angle),.32,Math.cos(angle)).normalize().multiplyScalar(zoom));
+      const viewAngle=data.links?1.1:angle;
+      camera.position.copy(aim).add(vec(Math.sin(viewAngle),data.links?.46:.32,Math.cos(viewAngle)).normalize().multiplyScalar(zoom));
     }else if(follow){
       const look=camera.position.clone().sub(controls.target).normalize();
       controls.target.copy(aim);camera.position.copy(aim).addScaledVector(look,zoom)
@@ -113,6 +114,8 @@ export function reef(canvas,onPick){
   const shard=inst(new T.ConeGeometry(1,1,5),maxBands*38,new T.MeshPhongMaterial({flatShading:true,shininess:38}));
   const channels=inst(new T.CylinderGeometry(1,1,1,24),maxBands,new T.MeshBasicMaterial());
   const core=inst(new T.SphereGeometry(1,14,8),maxBands,new T.MeshBasicMaterial());
+  const weld=inst(new T.CylinderGeometry(1,1,1,14),maxBands,new T.MeshBasicMaterial());
+  const pins=inst(new T.SphereGeometry(1,10,6),maxBands*2,new T.MeshBasicMaterial());
   const wallMat=mineral(),simple=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide});
   const idx=[];
   let body=null,points,swirl=[];
@@ -130,7 +133,7 @@ export function reef(canvas,onPick){
   ring.renderOrder=5;scene.add(ring);
   function update(next,which,id,reset=false){
     data=next;layer=which;selected=id;
-    const bands=data.bands,xray=layer==='channel',coated=layer==='living';
+    const bands=data.bands,xray=layer==='channel'||layer==='joins',coated=layer==='living';
 
     idx.length=0;swirl=[];ring.visible=false;
     for(const m of objects)m.count=0;
@@ -151,13 +154,14 @@ export function reef(canvas,onPick){
       const ref=parent?basis[parent.i].u:vec(1,0,0);
       const u=ref.clone().addScaledVector(end,-ref.dot(end)).normalize(),v=end.clone().cross(u);
       basis[i]={normal:end,u,v};
-      const dye=layer==='heat'?ramp((s.T-4)/75):!s.carbon?color('#677988'):
+      const dye=layer==='stress'?ramp(s.load/data.strength):layer==='heat'?ramp((s.T-4)/75):!s.carbon?color('#677988'):
         color('#958568').lerp(color('#dfc797'),.51+.31*Math.cos(i*3.14));
       const internal=color('#882d24').lerp(color('#ffba53'),clamp((s.inlet-4)/195));
       if(xray){
-        const tint=ramp((s.inlet-4)/195);
-        place(channels,i,mid,dir,s.r,3.02,tint);
-        place(core,i,a,dir,s.r,s.r,tint);
+        const tint=layer==='joins'?color(!s.carbon?'#415460':'#408c93'):ramp((s.inlet-4)/195);
+        const width=layer==='joins'?s.r*.54:s.r;
+        place(channels,i,mid,dir,width,3.02,tint);
+        place(core,i,a,dir,width,width,tint);
       }else{
         // Parallel transport of a fluted cross-section makes adjacent ends meet.
         let last;
@@ -202,19 +206,40 @@ export function reef(canvas,onPick){
           place(living,i,root.clone().addScaledVector(normal,height*.36),normal,scale,scale*1.63,c,theta)
         }
       }
-      if(tip||xray){
+      if(layer!=='joins'&&(tip||xray)){
         const count=tip?28:3;
         for(let k=0;k<count;k++){
           const key=i*341+k;
           const speed=clamp(Math.sqrt(s.flow)*1.8);
           const c=tip?internal:color('#fff7d2');
           dots.push(0,0,0);tints.push(...c.toArray());
-          swirl.push({b,dir,tip,speed,key,r:s.r,phi:random(key,12)*tau,t:random(key,13)})
+          swirl.push({b:s.reverse?a:b,dir:s.reverse?dir.clone().negate():dir,tip,speed,key,r:s.r,phi:random(key,12)*tau,t:random(key,13)})
         }
       }
       if(id===i){
         ring.position.copy(mid);ring.quaternion.setFromUnitVectors(vec(0,0,1),dir);
         ring.scale.setScalar((xray?s.r:s.R)+.57);ring.visible=true
+      }
+    }
+    for(const l of data.links||[]){
+      const a=vec(...bands[l.a].b),b=vec(...bands[l.b].b);
+      const axis=b.clone().sub(a).normalize(),mid=a.clone().lerp(b,.5);
+      const focus=id===l.a||id===l.b;
+      const hue=focus?color('#fffbd3'):layer==='stress'?ramp(l.load/data.strength):color('#ffab4a');
+      const radius=layer==='joins'?Math.max(.57,l.r*.8):xray?l.r:l.R;
+      place(weld,l.a,mid,axis,radius,l.span,hue);
+      if(layer==='joins'||focus){
+        for(const [at,i] of [[a,l.a],[b,l.b]]){
+          const r=Math.max(radius*1.28,bands[i].r*.64);
+          place(pins,i,at,axis,r,r,hue)
+        }
+      }
+      if(xray){
+        const start=l.reverse?b:a,end=l.reverse?a:b;
+        for(let j=0;j<7;j++){
+          dots.push(0,0,0);tints.push(1,.97,.58);
+          swirl.push({start,end,t:j/7,speed:clamp(Math.sqrt(l.flow)*11)})
+        }
       }
     }
     for(const m of objects){
@@ -240,6 +265,11 @@ export function reef(canvas,onPick){
     for(let i=0;i<swirl.length;i++){
       const {b,dir,tip,speed,r,phi,t}=swirl[i];
       const f=(t+(reduced?0:ms)*.00045*speed)%1;
+      if(swirl[i].start){
+        const {start,end}=swirl[i];
+        points.setXYZ(i,start.x*(1-f)+end.x*f,start.y*(1-f)+end.y*f,start.z*(1-f)+end.z*f);
+        continue
+      }
       const x=tip?f*5:-3*(1-f),rad=tip?r*(.88-f*.62):r*1.012;
       const a=phi+f*1.4;
       points.setXYZ(i,b.x+dir.x*x+Math.cos(a)*rad,b.y+dir.y*x+(tip?f*f*3:0),b.z+dir.z*x+Math.sin(a)*rad)
@@ -274,13 +304,19 @@ function flatView(canvas,onPick){
     const scale=Math.min(w/(Math.max(9,...nodes.map(b=>Math.abs(b.y[0])))*2+10),h/(Math.max(9,...nodes.map(b=>-b.y[1]))+18));
     hit=[];ctx.translate(w/2,h-scale*7);ctx.scale(scale,scale);ctx.lineCap='round';
     for(const b of nodes){
-      const tint=mode==='channel'?ramp((b.inlet-4)/195):mode==='heat'?ramp((b.T-4)/75):color(b.carbon?'#74c8ae':'#5d7682');
-      const R=mode==='channel'?b.r:b.R;
+      const tint=mode==='stress'?ramp(b.load/frame.strength):mode==='joins'?color('#408c93'):mode==='channel'?ramp((b.inlet-4)/195):mode==='heat'?ramp((b.T-4)/75):color(b.carbon?'#74c8ae':'#5d7682');
+      const R=mode==='joins'?b.r*.54:mode==='channel'?b.r:b.R;
       for(const [f,x] of [[1.02,b.i===id?'#fff4ab':'#091820'],[.96,'#'+tint.getHexString()],[.46,'#ffffff38']]){
         ctx.strokeStyle=x;ctx.lineWidth=R*2*f;ctx.beginPath();ctx.moveTo(...b.x.slice(0,2));ctx.lineTo(...b.y.slice(0,2));ctx.stroke()
       }
       if(!b.kids.length){ctx.fillStyle='#ff9151';ctx.beginPath();ctx.arc(b.y[0],b.y[1],b.r,0,tau);ctx.fill()}
       hit.push([w/2+b.y[0]*scale,h-scale*7+b.y[1]*scale,b.i])
+    }
+    for(const l of frame.links||[]){
+      const a=P(frame.bands[l.a].b),b=P(frame.bands[l.b].b);
+      ctx.lineWidth=2*(mode==='joins'?l.r:l.R);
+      ctx.strokeStyle=mode==='stress'?'#'+ramp(l.load/frame.strength).getHexString():id===l.a||id===l.b?'#fffbd3':'#ffab4a';
+      ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()
     }
   }
   canvas.onpointerdown=e=>{down=[e.clientX,turn];canvas.setPointerCapture(e.pointerId)};

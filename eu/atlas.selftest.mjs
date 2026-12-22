@@ -14,6 +14,7 @@ import './interior.test.mjs';
 import './vent.test.mjs';
 import './papers/vent/descent/wall.test.mjs';
 import './papers/vent/builders/check.mjs';
+import './papers/vent/builders/crowns/check.mjs';
 import { sample, terrain } from './public/surface/world.mjs';
 import { reference } from './public/map/numeric.mjs';
 import assert from 'node:assert/strict';

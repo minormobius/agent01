@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Living lattice · Europa Atlas</title>
+    <!-- Share card -->
+    <link rel="canonical" href="https://eu.mino.mobi/vent/descent/builders/crowns/" />
+    <meta name="description" content="Can a vent colony sense a neighbor through warm water? Evolve turning tips, fuse channels and test a century of growth under stress." />
+    <meta property="og:site_name" content="Europa Atlas" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eu.mino.mobi/vent/descent/builders/crowns/" />
+    <meta property="og:title" content="Living lattice — Europa Atlas" />
+    <meta property="og:description" content="Can a vent colony sense a neighbor through warm water? Evolve turning tips, fuse channels and test a century of growth under stress." />
+    <meta property="og:image" content="https://eu.mino.mobi/share/lattice.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A branching mineral chimney bends toward cooler water, with gold passages between blue-green tubes." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Living lattice — Europa Atlas" />
+    <meta name="twitter:description" content="Can a vent colony sense a neighbor through warm water? Evolve turning tips, fuse channels and test a century of growth under stress." />
+    <meta name="twitter:image" content="https://eu.mino.mobi/share/lattice.jpg" />
+    <meta name="twitter:image:alt" content="A branching mineral chimney bends toward cooler water, with gold passages between blue-green tubes." />
+    <!-- /Share card -->
+<link rel="icon" href="../../../../mark.svg">
+<link rel="stylesheet" href="../wall.css">
+<link rel="stylesheet" href="lattice.css">
+</head>
+<body>
+<header>
+<a class="brand" href="https://eu.mino.mobi/"><img src="../../../../mark.svg" alt=""><span>Europa Atlas</span></a>
+<a id="tree" href="https://eu.mino.mobi/vent/descent/builders/">← Living wall</a>
+<button id="guide">Guide</button>
+<a id="notes" href="lattice.pdf" target="_blank" rel="noopener">Field notes</a>
+<button class="soft" id="save">Export ↓</button>
+</header>
+<main>
+<section id="stage" aria-label="Chimney playback">
+<div id="sea">
+  <canvas id="vent" aria-label="Drag to turn the chimney. Tap a band for its local temperature, flow and mechanical load."></canvas>
+  <div class="tools">
+    <div class="pair" id="layers"><button data-layer="living" aria-pressed="true">Wall</button><button data-layer="joins">Fusions</button><button data-layer="channel">Flow</button><button data-layer="stress">Stress</button></div>
+    <div class="pair"><button id="spin" aria-pressed="false">Spin</button><button id="fit">Fit</button></div>
+  </div>
+  <div id="key"></div><button hidden id="failed">Failure limit reached</button>
+  <div id="status" role="status">Growing the lattice…</div>
+</div>
+<div id="clock">
+  <button id="start" aria-label="Return to day zero">↺</button>
+  <button id="play" aria-label="Play growth">▶︎</button>
+  <label for="day">Day <span id="now">0</span></label>
+  <div id="scrub"><canvas id="growth" aria-label="Living bands over time"></canvas>
+    <input type="range" id="day" min="0" max="365" value="0" aria-label="Growth timeline"></div>
+  <button id="speed" aria-label="Change playback speed">1×</button>
+</div>
+</section>
+<aside>
+<div class="intro">
+  <div class="tag">Europa 976 &nbsp; / &nbsp; Speculative evolution &nbsp; 05</div>
+  <div class="row"><h1>Living lattice</h1><button id="reset">Reset</button></div>
+  <p id="origin">A colony can feel warmer water, turn its tips and fuse neighboring tubes. How long can it keep growing?</p>
+  <div class="settings row"><select id="site" aria-label="Experiment">
+    <option value="lattice">Fused crown</option><option value="old">Original collar</option><option value="untied">Turn only</option>
+    <option value="seek">Seek warmth</option><option value="surge">Surge test</option><option value="tower">Tall chimney</option><option value="towerSurge">Tower in surge</option>
+    <option value="custom" disabled>Custom</option>
+  </select>
+    <div class="seed"><input id="seed" type="number" aria-label="Growth seed" min="1" max="999999" value="976"><button id="shuffle" title="Reroll seed" aria-label="Reroll seed">⚄</button></div>
+  </div>
+  <div class="stats"><div><b id="alive">—</b>Living bands</div><div><b id="tips">—</b>Live tips</div><div><b id="links">—</b>Fusions</div><div><b id="load">—</b>Load / limit</div></div>
+  <button id="fate" class="row"><span id="result">Running…</span><span>History →</span></button>
+</div>
+<nav><button data-tab="grow" aria-pressed="true">Grow</button><button data-tab="evolve">Evolve</button><button data-tab="history">History</button><button data-tab="inspect">Inspect</button></nav>
+<section class="pane" id="grow">
+  <div class="row"><label for="years">Observe for</label><select id="years"><option value="365">1 year</option><option value="1095">3 years</option><option value="3650">10 years</option><option value="36500">100 years</option></select></div>
+  <div id="response"></div>
+  <label class="equal"><input type="checkbox" id="scramble">Randomize the direction of warmth</label>
+  <h2>Breaking point</h2>
+  <div id="structure"></div>
+  <p>Surges test the frame under an extra load. The run ends at the first predicted fracture. Water speed and material strength on Europa are unknown.</p>
+  <details><summary>Shape and spring</summary><div id="source"></div>
+    <label class="equal"><input type="checkbox" id="equal">Conserve opening area at forks</label></details>
+  <div class="row"><a class="mint" href="lattice.pdf" target="_blank" rel="noopener">Read the experiments ↗</a></div>
+</section>
+<section class="pane" id="evolve" hidden>
+  <div class="row"><h2>Select for surplus</h2><button class="primary" id="race">Evolve</button></div>
+  <p>Eight colonies per generation inherit turn and fusion. Each faces the same two growth seeds. Six generations compete on carbon accumulated before failure or the time limit.</p>
+  <p id="duration" hidden>Long runs use the full time span for every colony. Select a shorter span in Grow for a faster search.</p>
+  <div id="lineages" hidden>
+    <div id="treeplot"></div>
+    <div id="progress" role="status"></div>
+    <p id="member"></p>
+    <button id="adopt" class="soft" hidden>Grow this design →</button>
+  </div>
+  <h2>Paired trials</h2>
+  <p id="paired">Rerun your seed with each ability switched off. A blind turn keeps the size of the thermal response and randomizes its direction.</p>
+  <button class="soft" id="compare">Compare designs</button>
+  <div id="ranking"></div>
+  <h2>Field trial winners</h2>
+  <p>Load a winner from the crosscurrent experiment. This restores the trial conditions and founder traits while keeping your seed.</p>
+  <div id="presets"></div>
+</section>
+<section class="pane" id="history" hidden>
+  <div id="account"></div><div id="milestones"></div>
+  <div class="legend"><span>● Living bands</span><span>● Load / limit</span></div>
+  <canvas id="trend" aria-label="Number of live bands and load over time. Tap to seek."></canvas>
+  <div id="stats"></div>
+</section>
+<section class="pane" id="inspect" hidden>
+  <div class="row"><button id="back" class="soft">← Base</button><select id="piece" aria-label="Selected band"></select><div id="kids"></div></div>
+  <p id="detail"></p>
+  <div id="readout"></div>
+  <h2>Fused channels</h2><div id="bridges"></div>
+</section>
+</aside>
+</main>
+<dialog id="help"><form method="dialog"><button aria-label="Close">×</button></form>
+<h2>What can a tip feel?</h2>
+<p>Four points on the lip sample a simplified temperature field. Warm water drifts from neighboring walls, outlets and the stem. Cooler water can signal room to grow. A current or a noisy receptor can deceive the tip.</p>
+<p>Press play to grow from a 9 mm collar. Gold crosslinks in Fusions are mineral tubes built between nearby branches. They conduct water and share loads. A contact costs calcite and carbon. Tap a band to see its last growth decision.</p>
+<p>Stress combines the weight of submerged mineral and the drag of the current. The red end of the scale reaches a hypothetical strength limit. The experiment stops there. A stalled tip can keep living and collecting carbon for decades.</p>
+<p>These are simulated growth rules. The thermal metabolism, flow, strength and directions of growth are hypothetical. The model leaves fracture, repair and further survival after a break open.</p>
+<a class="mint" href="lattice.pdf" target="_blank" rel="noopener">Read the field notes ↗</a>
+</dialog>
+<dialog id="downloads"><form method="dialog"><button aria-label="Close">×</button></form>
+<h2>Save the lattice</h2>
+<button id="share" class="soft">Copy design link</button>
+<button id="json" class="soft">Network at this time · JSON</button>
+<button id="csv" class="soft">Recorded time series · CSV</button>
+<button id="trials" class="soft">Trial settings and genealogy · JSON</button><p id="feedback" role="status"></p>
+</dialog>
+<script type="module" src="app.mjs"></script>
+</body></html>

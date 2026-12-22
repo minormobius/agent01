@@ -79,6 +79,15 @@ const cards = {
       'Follow five physical models from Europa’s interior to a single patch of ice. Compare how ridges can shelter frost or accelerate its loss.',
     alt: 'Maps of computed sublimation over a smooth slope and over generated ridges at Conamara Chaos.',
   },
+  lattice: {
+    path: 'vent/descent/builders/crowns',
+    heading: 'Living<br>lattice',
+    caption: 'Speculative evolution',
+    title: 'Living lattice — Europa Atlas',
+    description:
+      'Can a vent colony sense a neighbor through warm water? Evolve turning tips, fuse channels and test a century of growth under stress.',
+    alt: 'A branching mineral chimney bends toward cooler water, with gold passages between blue-green tubes.',
+  },
   wall: {
     path: 'vent/descent/builders',
     heading: 'The living<br>wall',

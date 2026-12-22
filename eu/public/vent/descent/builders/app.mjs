@@ -52,6 +52,11 @@ const view=reef($('vent'),i=>{
 });
 function sync(){
   $('seed').value=p.seed;
+  const next=new URL('https://eu.mino.mobi/vent/descent/builders/crowns/');
+  next.searchParams.set('case','old');
+  for(const k of [...Object.keys(knobs),...Object.keys(founder),'seed','equal'])next.searchParams.set(k,+p[k]);
+  next.searchParams.set('turn',-.55);next.searchParams.set('join',.85);
+  $('crown').href=next.href;
   $('site').value=Object.keys(sites).find(id=>['hot','ca','feed','current'].every(k=>sites[id][k]===p[k]))||'custom';
   for(const [k,settings] of Object.entries(knobs)){
     $(k).value=p[k];$('v-'+k).textContent=settings[4](p[k]);
@@ -126,7 +131,7 @@ function show(reset=false){
   for(const [k,v] of Object.entries({height:fmt(t.height),forks:t.forks,tips:t.tips,surplus:C(t)}))$(k).textContent=v;
   const intro=!p.active?'Sterile control.':p.fixed?'Extension disabled.':t.first?'First extension on day '+fmt(t.first,2)+'.':'The starter collar is 9 mm tall.';
   $('history').textContent=intro+' '+t.living+' of '+t.rings+' bands alive. '+pct(t.used)+' of incoming heat transferred to date.'+
-    (t.blocked?' '+t.blocked+' tips blocked by neighbors.':'')+(t.capped?' Growth reached the 384-band limit.':'');
+    (t.blocked?' '+t.blocked+(t.blocked===1?' tip':' tips')+' blocked by neighbors.':'')+(t.capped?' Growth reached the 384-band limit.':'');
   if(tab==='probe')inspect(data,id)
 }
 function play(on){
