@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The living wall · Europa Atlas</title>
+    <!-- Share card -->
+    <link rel="canonical" href="https://eu.mino.mobi/vent/descent/builders/" />
+    <meta name="description" content="Grow a mineral chimney from a single collar. Follow heat through its branches and evolve a colony that builds its own vent." />
+    <meta property="og:site_name" content="Europa Atlas" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eu.mino.mobi/vent/descent/builders/" />
+    <meta property="og:title" content="The living wall — Europa Atlas" />
+    <meta property="og:description" content="Grow a mineral chimney from a single collar. Follow heat through its branches and evolve a colony that builds its own vent." />
+    <meta property="og:image" content="https://eu.mino.mobi/share/wall.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A mineral chimney covered with turquoise tissue divides into eight warm outlets above a dark seafloor." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The living wall — Europa Atlas" />
+    <meta name="twitter:description" content="Grow a mineral chimney from a single collar. Follow heat through its branches and evolve a colony that builds its own vent." />
+    <meta name="twitter:image" content="https://eu.mino.mobi/share/wall.jpg" />
+    <meta name="twitter:image:alt" content="A mineral chimney covered with turquoise tissue divides into eight warm outlets above a dark seafloor." />
+    <!-- /Share card -->
+<link rel="icon" href="../../../mark.svg">
+<link rel="stylesheet" href="wall.css">
+</head>
+<body>
+<header>
+<a class="brand" href="https://eu.mino.mobi/"><img src="../../../mark.svg" alt=""><span>Europa Atlas</span></a>
+<a id="tree" href="https://eu.mino.mobi/vent/descent/">← Vent tree</a>
+<button id="guide">Guide</button>
+<a id="notes" href="wall-notes.pdf" target="_blank" rel="noopener">Field notes</a>
+<button class="soft" id="save">Export ↓</button>
+</header>
+<main>
+<section id="stage" aria-label="Chimney playback">
+  <div id="sea">
+    <canvas id="vent" aria-label="Living chimney. Drag to rotate, tap to inspect."></canvas>
+    <div class="tools">
+      <div id="layer" class="pair"><button data-view="living" aria-pressed="true">Living wall</button><button data-view="heat" aria-pressed="false">Skin °C</button><button data-view="channel" aria-pressed="false">Channels</button></div>
+      <div class="pair"><button id="spin" aria-pressed="false">Spin</button><button id="fit">Fit</button></div>
+    </div>
+    <div id="key"></div>
+    <div id="status" role="status">Growing a chimney…</div>
+  </div>
+  <div id="clock">
+    <button id="start" aria-label="Jump to the starter collar" title="Day zero">↺</button>
+    <button id="play" aria-label="Play growth">▶︎</button>
+    <label for="day">Day <span id="now">720</span></label>
+    <input type="range" id="day" min="0" max="720" value="720" aria-label="Day of growth">
+    <button id="speed" title="Playback speed" aria-label="Change playback speed">1×</button>
+  </div>
+</section>
+<aside>
+<div class="intro">
+  <div class="tag">Europa 976 &nbsp; / &nbsp; Speculative evolution &nbsp; 04</div>
+  <div class="row"><h1>The living wall</h1><button id="reset">Reset</button></div>
+  <p id="origin">One colony builds a chimney around a hot spring. Every fork divides the same supply of water.</p>
+  <div class="row settings"><select id="site" aria-label="Spring environment"></select>
+    <div class="seed"><input id="seed" aria-label="Growth seed" type="number" value="976" min="1" max="999999"><button id="shuffle" aria-label="Reroll growth seed" title="Reroll seed">⚄</button></div>
+  </div>
+  <div class="stats">
+    <div><b id="height">—</b>Height · mm</div><div><b id="forks">—</b>Forks</div><div><b id="tips">—</b>Live tips</div><div><b id="surplus">—</b>Spare C · mmol</div>
+  </div>
+</div>
+<nav><button data-tab="build" aria-pressed="true">Build</button><button data-tab="compare" aria-pressed="false">Compare</button><button data-tab="probe" aria-pressed="false">Inspect</button></nav>
+<section class="pane" id="build">
+  <div id="policy"></div>
+  <label class="equal"><input type="checkbox" id="equal">Conserve bore area at forks</label>
+  <p id="history"></p>
+  <div class="row grid"><button id="freeze" class="soft" aria-pressed="false">No extension</button><button id="bare" class="soft" aria-pressed="false">No tissue</button></div>
+  <h2>Spring &amp; ocean</h2><div id="spring"></div>
+  <p>The ocean is 4 °C. Capture changes how much available calcite the colony deposits. The calcium setting changes the water chemistry.</p>
+  <details><summary>Inherited physiology</summary><div id="inherited"></div></details>
+</section>
+<section class="pane" id="compare" hidden>
+  <div class="row"><h2>What limits growth?</h2><button id="evolve" class="primary">Evolve</button></div>
+  <p id="testInfo">Calculating paired trials…</p>
+  <div id="deltas"></div>
+  <div id="evolution" hidden><div id="rounds"></div><p id="verdict" role="status"></p><button class="soft" id="adopt" hidden>Grow winner →</button></div>
+  <div id="gallery"><h2>From the field trials</h2><p>Three independent searches on this spring. Choose a winner to rerun its design with your colony and seed.</p><div id="winners" class="row"></div></div>
+  <h2>Same spring, different plans</h2>
+  <p>Select a plan to grow it. Ranks use spare carbon after 720 days. Each trial starts with living tissue.</p>
+  <div id="ranks"></div>
+  <p id="caution"></p>
+  <details><summary>How does evolution work?</summary>
+  <p>Ten isolated colonies compete for eight generations. Two new seeds per generation are shared by all ten designs. Spare carbon buys offspring. One winning design survives unchanged while the others can mutate. The last winner gets a fresh trial on your seed.</p></details>
+</section>
+<section class="pane" id="probe" hidden>
+  <div class="row"><button id="parent" class="soft">← Base</button><select id="piece" aria-label="Select a section"></select><div id="kids"></div></div>
+  <p id="state"></p>
+  <div id="cut"></div>
+  <div id="measure"></div>
+  <h2>Whole chimney</h2>
+  <div id="balance"></div>
+</section>
+</aside>
+</main>
+<dialog id="help"><form method="dialog"><button aria-label="Close">×</button></form>
+<h2>From collar to crown</h2>
+<p>Press ▶ to grow a 9 mm starter collar over 720 days. Drag to turn it. Tap any band to cut across the wall. The white ring marks your selection. Inspect also lets you step up either daughter of a fork.</p>
+<p>Hot fluid flows inside a mineral sleeve. A hypothetical heat collector reaches into the wall while tissue stays on the cooler ocean side. Turquoise tufts mark living tissue. The glowing outlets show warm discharge. Both are illustrations.</p>
+<p>Each 3 mm extension costs calcite and organic carbon. A fork pays for two walls. By default each daughter takes 81% of the planned radius. Equal area uses about 71% each, subject to minimum and maximum radii. Narrowing saves material, but flow resistance rises with the inverse fourth power of the radius. Hot rings keep more mineral for insulation. The rest can feed growing tips.</p>
+<p>Compare tests more hot water, more mineral capture and a surface collector on the same seed. Surplus is organic carbon left after respiration, storage and construction. Extinct colonies score zero.</p>
+<p>This is speculative evolution at 162 MPa. Each band is a flow and heat balance. Branch joints, crystals and currents are schematic. Vent life and thermal carbon fixation on Europa remain hypotheses.</p>
+<a href="wall-notes.pdf" class="notes" target="_blank" rel="noopener">Read the six-spring experiment ↗</a>
+</dialog>
+<dialog id="downloads"><form method="dialog"><button aria-label="Close">×</button></form>
+<h2>Take this vent</h2>
+<button class="soft" id="share">Copy design link</button>
+<button class="soft" id="json">Current 3D network · JSON</button>
+<button class="soft" id="csv">Daily budgets · CSV</button>
+<button class="soft" id="results">Trials and ancestry · JSON</button>
+<p id="feedback" role="status"></p></dialog>
+<script type="module" src="app.mjs"></script>
+</body></html>

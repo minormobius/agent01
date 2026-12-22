@@ -134,6 +134,10 @@ function describe(){
   if(!node)return;
   const a=node,par=data.nodes[a.parent],here=a.generation;
   $('colName').textContent=formatId(a);
+  const organism=cfg.blind?data.nodes[0]:a;
+  const construction=new URLSearchParams({colony:a.id,generation:here,seed:cfg.seed});
+  for(const k of Object.keys(traits))construction.set(k,organism[k]);
+  $('buildWith').href='https://eu.mino.mobi/vent/descent/builders/?'+construction;
   $('colMeta').textContent=(a.vent<0?'Nursery':'Vent '+vents[a.vent])+' · Gen '+here+' · Patch '+a.patch;
   portrait($('glyph'),a,290);
   $('parent').disabled=!par;$('sibling').disabled=!par||par.kids.length<2;

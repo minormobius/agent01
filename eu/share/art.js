@@ -163,6 +163,16 @@ async function evolution() {
 
 async function art(key) {
   const main = document.querySelector('main');
+  if (key === 'wall') {
+    const { reef } = await import('/vent/descent/builders/reef.mjs');
+    const { record, frame } = await import('/vent/descent/builders/movie.mjs');
+    const { base } = await import('/vent/descent/builders/network.mjs');
+    const canvas = document.createElement('canvas');
+    main.append(canvas);
+    reef(canvas, () => {}).update(frame(record(base), base.days), 'living', -1, true);
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    return;
+  }
   if (key === 'descent') {
     const { art, pen } = await import('/vent/descent/art.mjs');
     const { defaults, layout, unpack } = await import('/vent/descent/lineage.mjs');

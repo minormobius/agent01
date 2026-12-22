@@ -238,3 +238,4 @@ dialog p{font-size:14px;color:#bed3d3}
 #play[aria-label="Pause"]{font-size:10px;letter-spacing:1px}
 #ocean:has(#probe:not([hidden]),#unrolled:not([hidden])) #mini{display:none}
 @media(max-width:1060px),(max-height:570px){#mini{display:none}}
+.builder{display:block;margin:8px 0 14px;color:var(--mint);font-size:13px;line-height:2}

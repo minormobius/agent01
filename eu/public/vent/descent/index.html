@@ -75,6 +75,7 @@
   <h1>The vent tree</h1>
   <div class="settings"><select id="treatment" aria-label="Experiment"></select><div class="seedbox"><input id="seed" type="number" min="1" max="999999" step="1" value="976" aria-label="History seed"><button id="reroll" title="Grow a new tree" aria-label="Reroll seed"><svg viewBox="0 0 24 24"><g transform="rotate(-14 12 12)"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 8h.2M16 8h.2M12 12h.2M8 16h.2M16 16h.2" stroke-width="3" stroke="currentColor" stroke-linecap="round"/></g></svg></button></div><button id="edit" class="soft" aria-label="Edit experiment" title="Edit mutation and dispersal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h6m5 0h7M3 17h11m5 0h2"/><circle cx="11.5" cy="7" r="2.5"/><circle cx="16.5" cy="17" r="2.5"/></svg></button></div>
   <p id="description"></p>
+  <a class="builder" href="https://eu.mino.mobi/vent/descent/builders/">Grow a living chimney →</a>
   <div id="progress" hidden></div>
   <section id="monitor">
     <div class="row" id="tracking" hidden><span id="relative"></span><button id="leave">Stop following ×</button></div>
@@ -105,6 +106,7 @@
   <div class="row head"><span>Colony record</span><button id="exit">Clear selection</button></div>
   <div class="plate"><canvas id="glyph" width="290" height="290" aria-label="Illustrative trait portrait"></canvas><div><h2 id="colName"></h2><p id="colMeta"></p><button id="trace" class="soft">Isolate family</button></div></div>
   <div class="row watch"><button id="watch" class="soft">▶ Watch colony</button><button id="followLine" class="soft">Play ancestry</button></div>
+  <a class="builder" id="buildWith">Build a vent with this colony →</a>
   <div class="row kin"><button id="parent">← Parent</button><button id="sibling">Next relative</button><button id="daughter">Offspring →</button></div>
   <div id="splits"></div>
   <div id="facts"></div>

@@ -79,6 +79,15 @@ const cards = {
       'Follow five physical models from Europa’s interior to a single patch of ice. Compare how ridges can shelter frost or accelerate its loss.',
     alt: 'Maps of computed sublimation over a smooth slope and over generated ridges at Conamara Chaos.',
   },
+  wall: {
+    path: 'vent/descent/builders',
+    heading: 'The living<br>wall',
+    caption: 'Speculative evolution',
+    title: 'The living wall — Europa Atlas',
+    description:
+      'Grow a mineral chimney from a single collar. Follow heat through its branches and evolve a colony that builds its own vent.',
+    alt: 'A mineral chimney covered with turquoise tissue divides into eight warm outlets above a dark seafloor.',
+  },
   descent: {
     path: 'vent/descent',
     heading: 'The vent<br>tree',

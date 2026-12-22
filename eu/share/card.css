@@ -145,3 +145,7 @@ main > * {
 .descent main {background:radial-gradient(ellipse at 72% 50%,#11383c,#06171e 60%,#030f15)}
 .descent main canvas {height:660px;width:660px;right:7px;top:-15px}
 .descent footer {font-size:20px}
+
+.wall main {background:radial-gradient(ellipse at 72% 45%,#16434e,#091f29 51%,#031018 85%)}
+.wall main canvas {height:650px;width:650px;right:20px;top:-10px}
+.wall footer {font-size:20px}
