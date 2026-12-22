@@ -264,8 +264,8 @@ def ripen(a, M, x, L0, tau, moves, deadline, ck, status, n1, t0, dt=None, rho=No
     starting again from a step of 0.002 cost each runner round most of its time).  Returns the corners at unit lengths
     and the number of moves.
     A programme that runs out of time (LATE) is not a failure of the sheet: the step is halved for the retry, the room is
-    left alone, and steps stay under three quarters of the one that was too slow (`ceil`, which eases by a tenth with each
-    move made).  A widening programme that runs out, or gains nothing, is not tried again for three steps."""
+    left alone, and steps stay under 0.6 of the one that was too slow (`ceil`, which eases by a twentieth with each move
+    made: at three quarters and a tenth, `four-13` ran into the limit again every third move).  A widening programme that runs out, or gains nothing, is not tried again for three steps."""
     L = lambda t: (1 - t) * L0 + t; cap = a.cap or None
     top = cap + 0.15 if cap else 1.2; g = gap_of(M, x, 0.0, top); rho = rho or 2.0; ceil = min(ceil or a.dmax, a.dmax); dt = min(dt or 0.002, ceil); fails = 0; noopen = 0; last = time.time(); span = np.maximum(1 - L0, 1e-9).max()
     while tau < 1:
@@ -286,13 +286,13 @@ def ripen(a, M, x, L0, tau, moves, deadline, ck, status, n1, t0, dt=None, rho=No
         if y is None:
             print(f'  move {moves:5d} failed at step {h:.1e}, room {rho:.2f}: {WHY[0]} ({time.time()-t0:.0f}s)', flush=True)
             dt = h / 2; fails += 1
-            if LATE[0]: ceil = 0.75 * h
+            if LATE[0]: ceil = 0.6 * h
             else: rho = max(rho / 2, 0.05)
             if fails > 12 or dt < 1e-7:
                 np.savez(ck, x=x, L0=L0, tau=tau, moves=moves, dt=dt, rho=rho, ceil=ceil); status(state='failed', layers=n1, grown=tau, gap=g, moves=moves)
                 print(f'gave up at {tau:.5f} grown: gap {g:.3e}, step {dt:.1e}', flush=True); sys.exit(3)
             continue
-        x, tau, g = y, t1, gy; ceil = min(ceil * 1.1, a.dmax); dt = min(h * 1.5, ceil); fails = 0; rho = min(rho * 1.3, 8); noopen = max(noopen - 1, 0)
+        x, tau, g = y, t1, gy; ceil = min(ceil * 1.05, a.dmax); dt = min(h * 1.5, ceil); fails = 0; rho = min(rho * 1.3, 8); noopen = max(noopen - 1, 0)
         print(f'  move {moves:5d} {how} grown {tau:.5f} gap {g:.3e} step {h:.1e} contacts {nC} room {rho:.2f} ({time.time()-t0:.0f}s)', flush=True)
     return x, moves
 
