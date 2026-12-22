@@ -1,0 +1,22 @@
+$ python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 10 --minutes 310 --dmax 0.05 --slack 0.95 --lp-minutes 45 --lp-tol 1e-4 --cap 0.25 --out four/b-cap25
+budded layer 10 at size 0.07: 76616 corners, gap 6.841e-03
+  move     3 failed at step 2.0e-03, room 3.38: no programme (status 4), 22589 contacts (1720s)
+  move     5 failed at step 1.0e-03, room 2.20: no programme (status 4), 22589 contacts (2885s)
+  move     6 did not widen, room 1.10: gap 0.0083 under 0.0083 (4462s)
+  move     7 failed at step 5.0e-04, room 0.55: no programme (status 4), 22589 contacts (4678s)
+  move     8 did not widen, room 0.27: gap 0.0083 under 0.0083 (6369s)
+  move     9 failed at step 2.5e-04, room 0.14: no programme (status 2), 13373 contacts (6550s)
+  move    10 did not widen, room 0.07: gap 0.0083 under 0.0083 (7999s)
+  move    11 failed at step 1.3e-04, room 0.05: no programme (status 4), 696 contacts (8163s)
+  move    12 did not widen, room 0.05: gap 0.0083 under 0.0083 (9506s)
+  move    13 failed at step 6.3e-05, room 0.05: no programme (status 2), 696 contacts (9704s)
+  move    14 did not widen, room 0.05: gap 0.0083 under 0.0083 (10962s)
+  move    15 l grown 0.00003 gap 8.340e-03 step 3.1e-05 contacts 696 room 0.07 (11781s)
+  move    16 did not widen, room 0.07: gap 0.0083 under 0.0083 (13323s)
+  move    17 l grown 0.00008 gap 8.387e-03 step 4.7e-05 contacts 704 room 0.07 (14009s)
+  move    19 l grown 0.00015 gap 8.456e-03 step 7.0e-05 contacts 1755 room 0.11 (15094s)
+  move    21 l grown 0.00025 gap 8.560e-03 step 1.1e-04 contacts 20922 room 0.19 (16230s)
+  move    23 l grown 0.00041 gap 8.716e-03 step 1.6e-04 contacts 22606 room 0.31 (17374s)
+  move    25 l grown 0.00065 gap 8.950e-03 step 2.4e-04 contacts 22621 room 0.53 (18561s)
+  move    27 l grown 0.00101 gap 9.301e-03 step 3.6e-04 contacts 22643 room 0.90 (19659s)
+out of time at 0.00101 grown

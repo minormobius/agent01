@@ -1,0 +1,25 @@
+$ python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 9 --minutes 310 --dmax 0.05 --slack 0.95 --lp-minutes 45 --lp-tol 1e-4 --cap 0.6 --out four/b-cap60
+resuming at 0.45006 grown after 81 moves, step 3.6e-03, room 8.00
+  move    84 l grown 0.45365 gap 4.564e-01 step 3.6e-03 contacts 522404 room 8.00 (512s)
+  move    85 did not widen, room 8.00: gap 0.4564 under 0.4564 (711s)
+  move    86 l grown 0.45799 gap 4.598e-01 step 4.3e-03 contacts 532063 room 5.20 (818s)
+  move    87 did not widen, room 5.20: no programme (status 4), 544259 contacts (899s)
+  move    88 l grown 0.46277 gap 4.635e-01 step 4.8e-03 contacts 544259 room 3.38 (1013s)
+  move    90 l grown 0.46802 gap 4.660e-01 step 5.3e-03 contacts 556353 room 5.71 (1313s)
+  move    92 l grown 0.47380 gap 4.720e-01 step 5.8e-03 contacts 569336 room 8.00 (1554s)
+  move    93 did not widen, room 8.00: gap 0.4720 under 0.4720 (1761s)
+  move    94 l grown 0.48016 gap 4.752e-01 step 6.4e-03 contacts 587062 room 5.20 (1907s)
+  move    96 l grown 0.48715 gap 4.812e-01 step 7.0e-03 contacts 603819 room 8.00 (2169s)
+  move    98 l grown 0.49485 gap 4.870e-01 step 7.7e-03 contacts 613973 room 8.00 (2450s)
+  move   100 l grown 0.50331 gap 4.948e-01 step 8.5e-03 contacts 607988 room 8.00 (2761s)
+  move   102 l grown 0.51262 gap 5.015e-01 step 9.3e-03 contacts 604435 room 8.00 (3243s)
+  move   104 l grown 0.52286 gap 5.084e-01 step 1.0e-02 contacts 595680 room 8.00 (3962s)
+  move   106 l grown 0.53413 gap 5.081e-01 step 1.1e-02 contacts 585696 room 8.00 (5467s)
+  move   108 failed at step 1.2e-02, room 8.00: the programme ran out of its 45 minutes, 573243 contacts (8570s)
+  move   110 l grown 0.54032 gap 5.230e-01 step 6.2e-03 contacts 569862 room 8.00 (9230s)
+  move   112 l grown 0.54962 gap 5.247e-01 step 9.3e-03 contacts 563607 room 8.00 (11183s)
+  move   114 failed at step 1.1e-02, room 8.00: the programme ran out of its 45 minutes, 550097 contacts (14254s)
+  move   116 l grown 0.55524 gap 5.321e-01 step 5.6e-03 contacts 547148 room 8.00 (15178s)
+  move   118 l grown 0.56367 gap 5.361e-01 step 8.4e-03 contacts 533981 room 8.00 (17340s)
+
+[cut at the deadline, 330 min]
