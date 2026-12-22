@@ -1,0 +1,4 @@
+{ "parts": [
+  { "instrument": "piano",  "events": [ { "at": 0.0,    "dur": 8.0, "midi": 52.01955, "velocity": 0.6 } ], "gain": 3.89 },
+  { "instrument": "guitar", "events": [ { "at": 0.0012, "dur": 8.0, "midi": 52,       "velocity": 0.6 } ] }
+] }
