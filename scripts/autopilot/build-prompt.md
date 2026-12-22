@@ -33,9 +33,9 @@ _Regenerated 2026-12-22 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-12-22, 100 members / 285 posts):
+**Neighborhood spark** (bisk 2026-12-22, 100 members / 281 posts):
 - Mood: Overcast ☁ (trust)
-- Distinctive words: anthropic, pangram, openai
+- Distinctive words: anthropic, pangram, simcluster
 - Top post: "tw sexual assault screenshot 1: Eliezer Yudkowsky's girlfriend's boyfriend screenshot 2: Eliezer Yudkowsky's girlfriend " — @segyges.bsky.social
 <!-- BRIEF_END -->
 
