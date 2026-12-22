@@ -15,10 +15,10 @@ function bracket(array,v){
  return [i,clip((v-array[i])/(array[i+1]-array[i]))]
 }
 // Read only inside the sampled domain. Entries past age 3 use year 3.
-export function response(k,t,q,age=1){
+export function response(k,t,q,age=1,table=library){
  if(t<40||q<.01)return [0,0,0,1,0,0,0,0,0,0];
- const [a,x]=bracket(library.T,t),[b,y]=bracket(library.Q,q),z=min(age,3)-1;
- const u=library.grid[k][a],v=library.grid[k][a+1];
+ const [a,x]=bracket(table.T,t),[b,y]=bracket(table.Q,q),z=min(age,3)-1;
+ const u=table.grid[k][a],v=table.grid[k][a+1];
  return u[b][z].map((r,i)=>(1-x)*((1-y)*r+y*u[b+1][z][i])+x*((1-y)*v[b][z][i]+y*v[b+1][z][i]))
 }
 export function fault(x,seed){
@@ -134,8 +134,16 @@ function kernel(sites,o){
  })
 }
 const empty=()=>({strain:-1,age:0,cover:0,rel:1,root:-1,parent:-1});
-export function simulate(options={},archive=true){
+export function simulate(options={},archive=true,table=library){
  const o={...defaults,...options},R=terrace(o.seed),{sites}=R;
+ const flowScale=o.throughput??1;
+ if(!(flowScale>0&&flowScale<=1))throw Error('Outside the calibrated flow range');
+ R.unit*=flowScale;R.capacity*=flowScale;R.watts*=flowScale;
+ for(const s of sites){
+   s.q0*=flowScale;
+   // Fixed thermal conductance is the default. Also test resized pipes.
+   s.loss*=(o.insulation??1)/(o.resized?1:flowScale)
+ }
  const routes=kernel(sites,o),shoals=emptyShoals(groups);
  const a=sites.map(s=>({...empty(),silt:0,stone:s.height0*s.weight,ever:false}));
  const births=[],deaths=[],breaks=[],sample=[],frames=[];
@@ -173,7 +181,7 @@ export function simulate(options={},archive=true){
      x+=s.x*v.cover;cover+=v.cover;live[v.strain]++;stats[s.j]++;
      if(s.j===5&&firstEast===null)firstEast=y;
      span0=min(span0,s.x);span1=max(span1,s.x);
-     const z=response(v.strain,b.t,b.feed,v.age);
+     const z=response(v.strain,b.t,b.feed,v.age,table);
      profiles[i]=z;
    }
    const {take,abundance,food,stats:ledger}=annual(o,y,shoals,sites,a,profiles,readings,y===years);
@@ -233,7 +241,7 @@ export function simulate(options={},archive=true){
      if(cause){
         deaths.push({y:y+1,i,k:v.strain,age:v.age-1,cause});Object.assign(v,empty())
      }else if(v.strain<0&&rain[i]&&dice(i,23)<-Math.expm1(-dose[i])){
-        const r=rain[i],viable=response(r.k,b.t,b.feed)[0];
+        const r=rain[i],viable=response(r.k,b.t,b.feed,1,table)[0];
         if(dice(i,24)<viable){
           births.push({y:y+1,i,k:r.k,parent:r.i,root:r.root,d:r.d,again:v.ever});
           Object.assign(v,{strain:r.k,age:1,cover:.065,rel:1,root:r.root,parent:r.i,ever:true})

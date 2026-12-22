@@ -154,6 +154,12 @@ main > * {
 .lattice main canvas {height:702px;width:724px;right:18px;top:-36px}
 .lattice footer {font-size:20px}
 
-.field main canvas {height:690px;width:1000px;right:-145px;top:-32px}
-.field main:after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#03131c 6%,#03131cf7 29%,#03131c00 64%)}
+.sea main canvas, .field main canvas {height:690px;width:1000px;right:-145px;top:-32px}
+.sea main:after, .currents main:after, .field main:after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#03131c 6%,#03131cf7 29%,#03131c00 64%)}
 .field footer {font-size:20px}
+
+.currents main canvas {width:2250px;height:750px;right:-430px;top:-60px}
+.sea h1 {font-size:104px}
+.branching h1 {font-size:93px}
+.branching main canvas {width:640px;height:630px;right:0;top:0}
+.feeding main canvas {right:8px;width:640px;height:630px}

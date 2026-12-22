@@ -64,6 +64,12 @@ async function render(browser, key) {
     );
     if (errors.length) throw errors[0];
     const data = await page.screenshot({ path: join(write, key + '.jpg'), type: 'jpeg', quality: 93 });
+    if (key === 'sea') {
+      await page.screenshot({
+        path: join(root, 'vent/sea/preview.jpg'), type: 'jpeg', quality: 93,
+        clip: { x: 675, y: 82, width: 460, height: 460 },
+      });
+    }
     if (key === 'ice' || key === 'frost') {
       const preview = await page.evaluate(() => {
         const c = document.createElement('canvas');

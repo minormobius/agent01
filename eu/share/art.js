@@ -163,16 +163,53 @@ async function evolution() {
 
 async function art(key) {
   const main = document.querySelector('main');
-  if (key === 'field') {
+  if (key === 'feeding') {
+    const { world } = await import('/vent/sea/map.mjs');
+    main.innerHTML = '<div hidden><input id="reach" value="2000"><i id="rad"></i><i id="local"></i></div><canvas id="world"></canvas>';
+    world();
+    return;
+  }
+  if (key === 'branching') {
+    const { raster, renderTube } = await import('/vent/sea/tubes.mjs');
+    const { replay } = await import('/vent/sea/case.mjs');
+    const { C05 } = (await import('/vent/sea/tubes/stations.mjs')).default;
+    const g = replay({ strain: 0, t: C05.T1, feed: C05.Q0 });
+    const canvas = plate(1280, 1260);
+    main.append(canvas);
+    const m = raster(canvas.getContext('2d'), 1280, 1260);
+    renderTube(m, g, 0, 174 * Math.PI / 180, false, 17, 700, 1090);
+    m.finish();
+    return;
+  }
+  if (key === 'currents') {
+    const { run } = await import('/vent/sea/case.mjs');
+    const { outlets, experiment } = await import('/vent/sea/flow/model.mjs');
+    const { canvasFor } = await import('/vent/sea/flow/paint.mjs');
+    for (let i = 0; i < 4; i++) main.append(plate(1800, 600));
+    const p = outlets(run(), 250), r = experiment(976, p)[0];
+    const v = canvasFor(main, 976);
+    v.fill(r, p, -1, false, r.budget[0].peak);
+    v.time(2);
+    return;
+  }
+  if (key === 'field' || key === 'sea') {
     const { reef } = await import('/vent/field/reef.mjs');
     const { simulate } = await import('/vent/field/field.mjs');
     const canvas = document.createElement('canvas');
     main.append(canvas);
     const scene = reef(canvas, () => {});
     scene.resize();
-    scene.set(simulate());
-    scene.update(35, 16);
-    scene.focus(16);
+    if (key === 'sea') {
+      const { run } = await import('/vent/sea/case.mjs');
+      scene.set(run());
+      scene.update(250, 19);
+      scene.focus(19);
+      scene.orbit(0.92);
+    } else {
+      scene.set(simulate());
+      scene.update(35, 16);
+      scene.focus(16);
+    }
     scene.zoom(0.2);
     scene.paint(5);
     return;

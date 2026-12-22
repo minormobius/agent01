@@ -1,0 +1,28 @@
+# The 1,480-tonne sea
+
+This is a speculative extension to [Europa Atlas](https://eu.mino.mobi/vent/sea/). There are no observed Europan vent fields. Draw 976 supplies a thermal history and basin parameters. It does not locate the terrace or constrain these organisms.
+
+* The [feeding range](https://eu.mino.mobi/vent/sea/range/) uses 4,480 histories. See [the sweep](../range/README.md). At 10% of the rock heat and one tenth the usual supply per terrace, the accounting allows 100,000 terraces. Multiplying by the mean simulated annual wet catch of 14.804 kg per terrace gives 1,480 tonnes annually. The 400 terraces in the district viewer sample 64 histories. District geography is illustrative.
+* The [branching experiment](https://eu.mino.mobi/vent/sea/tubes/) holds the rich-case lineage fixed at each of 43 shared patches in year 250. It changes inlet temperature, engine coefficient and then per-path flow. The 129 comparisons pair the last two treatments across three growth seeds. Fork counts are cumulative. The same thermal and hydraulic growth solver supplies the atlas specimens.
+* The [flow experiment](https://eu.mino.mobi/vent/sea/flow/) freezes one terrace for a day. The simulated patch power, bed and mineral stacks enter the water calculation. Surplus carbon weights a single passive pulse. The tracer has no feedback on the catch calculation.
+
+## Flow assumptions
+
+The grid spans 600 by 200 m. A fixed upper surface 30 m above the datum gives spatially variable depth H. Subtract a Gaussian footprint with the modeled stack height and a 4 m standard deviation per patch, then limit depth to at least 3 m. The flat control sets depth and plume rise to 30 m, so its differences include changes in entrainment. The pressure potential uses linear drag with the mobility absorbed into the units. Face-normal velocity is minus the potential gradient. The divergence of depth-integrated flux balances distributed upward withdrawal. The boundary potential imposes a uniform background over an unobstructed flat bed. Only speed comes from the basin calculation. Direction and mixing are scenarios.
+
+The lift case applies the dimensional scaling for an unstratified pure plume, Q = 0.11 B^(1/3) h^(5/3), with h the distance from a mouth to the model top. See [Morton, Taylor and Turner (1956)](https://doi.org/10.1098/rspa.1956.0011). The coefficient and seawater properties are assumptions. Each patch acts as one plume and the full thermal power of the mouth drives buoyancy. The estimate ignores merging, finite source size, heat retained by colonies, bending in crossflow, salinity and stratification. Water discharged by a vent is assumed to rise locally. The lateral boundaries supply the entrained volume. No returned water from above is tracked.
+
+Internal faces share a single signed water flux. Tracer mass uses upwind advection, diffusion of concentration and explicit steps with at most 85% of any cell's mass removed per step. Over the 24-hour window the only losses are advective export through the sides and upward withdrawal. Check the two exports separately. They represent different fates for a passive tracer and neither measures mortality. The chart uses 15-minute samples. Interpolated colors share a logarithmic scale between paired treatments, normalized to the initial peak of the selected release. Streamlines show local directions at a separate display speed.
+
+## Reproduce
+
+Run from the eu directory with Node 22. The atlas self-test includes the fast checks.
+
+    node papers/vent/sea/check.mjs
+    node papers/vent/sea/branching.mjs
+    node papers/vent/sea/sensitivity.mjs
+    python papers/vent/range/build.py --site
+
+The first recomputes both background speeds from thermal.csv, checks consumer budgets and tests a flat uniform current, a stationary pulse and the two full transport runs. The second regrows all 516 specimens and checks the stored references. Pass --write to regenerate stations.mjs. The third writes the downloadable [sensitivity table](../../../public/vent/sea/flow/sensitivity.csv). It includes grid spacings of 5, 2.5 and 1.25 m, flat relief, current and mixing changes, one selected patch and zero imposed current. The last command regenerates the range table from runs.csv. The 10× responses.mjs comes from the 10/public/vent/field directory produced by the range recalibration.
+
+For interaction tests, serve public at port 4321 and run node papers/vent/sea/browser.cjs. The script also accepts an Atlas origin as its first argument. It uses Playwright with Chromium.

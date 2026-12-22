@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How far to feed? · Europa 976</title>
+    <!-- Share card -->
+    <link rel="canonical" href="https://eu.mino.mobi/vent/sea/range/" />
+    <meta name="description" content="Test how much krill a hypothetical Europan ocean could sustain and how far a filter feeder would have to swim." />
+    <meta property="og:site_name" content="Europa Atlas" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eu.mino.mobi/vent/sea/range/" />
+    <meta property="og:title" content="How far to feed? — Europa Atlas" />
+    <meta property="og:description" content="Test how much krill a hypothetical Europan ocean could sustain and how far a filter feeder would have to swim." />
+    <meta property="og:image" content="https://eu.mino.mobi/share/feeding.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A circular map of 250 hypothetical vent districts and the feeding radius of a large swimmer." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How far to feed? — Europa Atlas" />
+    <meta name="twitter:description" content="Test how much krill a hypothetical Europan ocean could sustain and how far a filter feeder would have to swim." />
+    <meta name="twitter:image" content="https://eu.mino.mobi/share/feeding.jpg" />
+    <meta name="twitter:image:alt" content="A circular map of 250 hypothetical vent districts and the feeding radius of a large swimmer." />
+    <!-- /Share card -->
+<style>
+:root{color-scheme:dark;--bg:#08171c;--ink:#f0f0e7;--dim:#a2bbc1;--teal:#80e8ce;--krill:#ff9872;--line:#25414a;--panel:#0d2229}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}a{color:var(--teal);text-underline-offset:3px}main{max-width:1280px;margin:auto;padding:21px clamp(14px,4vw,54px) 55px}header,.pair,.group{display:flex;align-items:center;justify-content:space-between;gap:8px}header{border-bottom:1px solid var(--line);padding-bottom:14px}header a{text-decoration:none}h1,h2,p{margin:0}h1,h2{font:normal clamp(34px,4.1vw,57px)/1.1 Georgia,serif;letter-spacing:-.035em}h1{margin:26px 0 8px}h2{font-size:28px;letter-spacing:-.015em}p{color:var(--dim)}.micro,header,.unit{font:12px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.095em;color:var(--teal)}.coral,output{color:var(--krill)}.lead{font-size:16px;max-width:810px}
+button,select,input{font:inherit;accent-color:var(--teal)}button,select{background:#112d36;color:var(--ink);border:1px solid #375962;border-radius:7px;padding:8px 12px;cursor:pointer}button:hover,button.active{color:#042320;background:var(--teal);border-color:var(--teal)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--krill)}nav{display:flex;flex-wrap:wrap;gap:7px;margin:21px 0 19px}nav button{font-size:13px}select{display:block;width:100%;font-size:14px;max-width:100%;margin-top:5px;padding:8px}label{display:block;margin:12px 0 0;font-size:14px;color:#d0e0df}input[type=range]{width:100%;margin:10px 0}output{font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:minmax(280px,.94fr) minmax(310px,1.32fr) minmax(253px,.9fr);gap:22px;border-top:1px solid var(--line);padding:19px 0 22px}aside,section,figure{min-width:0}figure{margin:0;position:relative;align-self:center;text-align:center}canvas{width:100%;display:block;max-height:465px;aspect-ratio:1;touch-action:pan-y}figcaption,.muted,.rule,small{color:var(--dim);font-size:13px}figcaption span{white-space:nowrap}i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--krill);margin:0 5px 1px 0}i.off{background:#67818d}i.ring{background:none;border:1px solid var(--teal)}.right{border-left:1px solid var(--line);padding:0 0 0 22px}.hero{font:normal clamp(35px,3.6vw,49px)/1.15 Georgia,serif;color:var(--krill);margin:10px 0 5px;letter-spacing:-.03em}.rule{margin:16px 0;border-top:1px solid var(--line);padding-top:14px}.pair b{font-size:14px;font-weight:550;white-space:nowrap;color:var(--ink);font-variant-numeric:tabular-nums}.group{margin-top:12px}.group button{font-size:13px}.meter{position:relative;background:#27464f;height:6px;margin:12px 0;border-radius:3px;overflow:hidden}.meter div{height:100%;background:var(--krill)}.numbers{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:0 0 25px}.numbers div{padding:20px 14px;border-right:1px solid var(--line)}.numbers div:last-child{border:0}.numbers span{display:block;color:var(--ink);font:28px Georgia;margin:6px 0;letter-spacing:-.018em}.numbers .micro{font-size:11px}.notes{display:grid;grid-template-columns:1fr 1fr;gap:32px}.notes p{margin-top:12px}.notes b,.lead b{color:var(--ink)}details{border-top:1px solid var(--line);margin-top:23px;padding:14px 0}summary{cursor:pointer;font-size:17px;color:var(--teal)}details p{margin:12px 0;max-width:930px}footer{margin-top:22px}
+@media(max-width:990px){.grid{grid-template-columns:minmax(255px,.8fr) 1fr}.right{grid-column:span 2;border-left:0;border-top:1px solid var(--line);padding:13px 0;display:grid;grid-template-columns:1fr 1fr;gap:22px}.right .rule{margin:0;padding:0;border:0}.numbers{grid-template-columns:repeat(2,1fr)}.numbers div:nth-child(2){border-right:0}.numbers div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:640px){main{padding-top:14px}.grid,.notes{display:flex;flex-direction:column;gap:17px}.grid{padding-top:10px}figure{order:-1;width:100%}canvas{width:min(100%,330px);margin:auto}.right{display:block}.right .rule{padding-top:13px}.numbers div{padding:14px 10px}.numbers span{font-size:23px}header,.micro{font-size:10px;letter-spacing:.06em}nav{margin:17px 0 12px;gap:6px}nav button{font-size:13px;padding:7px 8px}.lead{font-size:14px}h1{margin-top:19px}figcaption{font-size:12px}aside{padding:12px 0;border-top:1px solid var(--line)}.right{padding-bottom:0}figure .pair{justify-content:center}.readout{background:#0d242b;padding:9px;border-radius:6px;margin-top:9px}}
+</style><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/vent/sea/nav.css"></head><body>
+<div class="sea-nav" role="navigation" aria-label="Vent studies"><a href="/"><img src="/mark.svg" alt="">Europa Atlas</a><div>
+<a data-section="sea" href="/vent/sea/">Vent atlas</a>
+<a data-section="flow" href="/vent/sea/flow/">Currents</a>
+<a data-section="tubes" href="/vent/sea/tubes/">Tubes</a>
+<a data-section="range" href="/vent/sea/range/" aria-current="page">Feeding range</a>
+</div></div>
+<main>
+
+<h1>How far to feed?</h1>
+<p class="lead">One invented moon, <b>419 GW</b> of heat through the rock. Split it among vent forests and find out how much prey a single hunter could reach.</p>
+<nav id="presets" aria-label="Experiments"></nav>
+<div class="grid">
+<aside>
+<div class="micro">01 &nbsp; Supply &amp; geography</div>
+<label>Rock heat sent to vent systems<select id="fraction"><option value=".1">0.1%</option><option value="1">1% · Atlas starting case</option><option value="3">3%</option><option value="10">10%</option><option value="30">30% · extreme</option><option value="100">100% · accounting limit</option></select></label>
+<label>Field design<select id="design"></select></label>
+<label>Terraces per district<select id="group"><option value="1">1 · scattered</option><option value="5">5 · short chain</option><option value="10">10 · local group</option><option value="100">100 · dense province</option><option value="400">400 · giant province</option><option value="-1">Match 450 MW of discharge</option></select></label>
+<label>Hunter’s food demand<select id="target">
+<option value="blue">Blue whale · 15,904 kg/day</option><option value="minke">Antarctic minke · 685 kg/day</option><option value="100">Cold hunter · 100 W</option><option value="1000">Cold hunter · 1 kW</option><option value="10000">Cold hunter · 10 kW</option>
+</select></label>
+<label class="pair" for="range"><span>Foraging radius</span><output id="distance"></output></label>
+<input type="range" min="10" max="4537" step="1" id="range">
+<div class="group"><small id="seed"></small><button id="reroll">Reroll map ↻</button></div>
+</aside>
+<figure>
+<canvas id="globe" width="840" height="840" aria-label="Equal area map of the entire rock sphere, centered on one occupied district"></canvas>
+<figcaption><span><i></i>In range</span> &nbsp; <span><i class="off"></i>Beyond reach</span> &nbsp; <span><i class="ring"></i>Search radius</span><br><span id="plotnote"></span></figcaption>
+<div class="readout"><b id="center" class="coral"></b></div>
+</figure>
+<section class="right">
+<div>
+<div class="micro">02 &nbsp; Within reach</div>
+<div class="hero" id="available"></div>
+<p id="result"></p><div class="meter"><div id="bar"></div></div>
+<small id="progress"></small>
+<p class="pair" style="margin-top:16px">Terraces <b id="near"></b></p>
+<p class="pair">Catch per year <b id="catch"></b></p>
+<p class="pair">Mean food power <b id="watts"></b></p>
+</div>
+<div class="rule">
+<div class="micro">03 &nbsp; Whole moon</div>
+<p class="pair" style="margin-top:10px">Annual catch <b id="total"></b></p>
+<p class="pair">Food power <b id="globalW"></b></p>
+<p id="all" style="margin-top:10px;color:var(--ink)"></p>
+<p id="need" style="margin-top:9px"></p>
+</div>
+</section></div>
+<section class="numbers">
+<div><p class="micro">Allocated heat</p><span id="heat"></span><small id="thermal"></small></div>
+<div><p class="micro">Vent terraces</p><span id="terraces"></span><small id="density"></small></div>
+<div><p class="micro">Live krill</p><span id="live"></span><small>Per terrace before hunting</small></div>
+<div><p class="micro">Annual catch</p><span id="yield"></span><small id="yieldnote"></small></div>
+</section>
+<div class="notes">
+<section><h2>The heat has to come from somewhere.</h2><p id="sizing"></p><p id="spacing"></p></section>
+<section><h2>What changed in the forest?</h2><p id="physics"></p><p id="balance"></p></section>
+</div>
+<details><summary>What the numbers mean</summary>
+<p>All fields are speculative. No vents have been observed on Europa. We use a 1,444.14 km rock radius and 419.203 GW total rock heat from the warm branch of <a href="https://rxiv.mino.mobi/minomobi.com/inventing-europa/v1/">Inventing Europa</a>, draw 976. The reference field gets 4.192 MW at clean capacity. Clogging and heat loss reduce actual delivery. No unused heat is spent twice.</p>
+<p>Each design uses 64 terrains. We start 2,000 one-gram grazer equivalents at year 50 and introduce an ideal hunter in year 100. It attempts to remove 6.25% of post-growth stock per quarter, subject to oxygen remaining in the same cluster after krill respiration. Estimates use mean annual catch over years 200–299, including zeros. Replacing the hunter with zero removal gives the reference stock. The 10th–90th percentiles below the map describe variation among single terraces.</p>
+<p>Predator food power assumes 10% carbon in wet krill, 0.48 J per micromole of carbon and 80% assimilation. A cold hunter’s target is its total average demand including activity. A whale benchmark uses median mass per feeding day from <a href="https://www.nature.com/articles/s41586-021-03991-5/tables/1">Savoca et al. (2021), Extended Data Table 1</a>. The 100 feeding days are a comparison chosen here. Dividing annual catch by a daily ration only compares mass. No food storage, prey encounter, travel or synchronized seasonal feeding is simulated.</p>
+<p>The map centers on a home terrace selected uniformly from all terraces. Each district is one point with an independent, uniformly distributed center on a sphere. At this scale internal offsets are ignored. The last district can be smaller. The radius encloses an exact spherical cap. All terraces receive the mean yield for their design. This optimistic sum assumes one hunter catches everything available, can visit every district and faces no competitors. The map uses a Lambert azimuthal equal-area projection with the antipode spread around the outer rim. Reroll changes positions only.</p>
+<p>The 450 MW option groups enough terraces to approach this outlet power in each district, subject to the available total. For comparison, <a href="https://doi.org/10.5670/oceanog.2012.16">Bemis et al. (2012), Table 2</a> tabulate 225 MW each of diffuse and high-temperature discharge at Main Endeavour on Earth. Europa’s ability to build such a province depends on local heat concentration, circulation and rock permeability. Earth’s axial heat estimate of <a href="https://doi.org/10.1146/annurev.earth.24.1.191">2–4 TW</a> is about 4–9% of <a href="https://doi.org/10.5194/se-1-5-2010">47 TW</a> of total surface heat. Neither that fraction nor Earth's heat sources are known to apply to Europa.</p>
+</details>
+<footer class="micro">Speculative ecology &nbsp; / &nbsp; 70 conditions · 4,480 histories · runs offline</footer>
+</main>
+<script type="module" src="app.mjs"></script>
+</body></html>

@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Currents in the vent forest — Europa Atlas</title>
+    <!-- Share card -->
+    <link rel="canonical" href="https://eu.mino.mobi/vent/sea/flow/" />
+    <meta name="description" content="Release dye over 96 simulated outlets. Change the current, switch on rising plumes and follow the pulse for 24 hours." />
+    <meta property="og:site_name" content="Europa Atlas" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eu.mino.mobi/vent/sea/flow/" />
+    <meta property="og:title" content="Currents in the vent forest — Europa Atlas" />
+    <meta property="og:description" content="Release dye over 96 simulated outlets. Change the current, switch on rising plumes and follow the pulse for 24 hours." />
+    <meta property="og:image" content="https://eu.mino.mobi/share/currents.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Turquoise currents stream over a simulated terrace where amber dye spreads from clusters of hydrothermal vents." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Currents in the vent forest — Europa Atlas" />
+    <meta name="twitter:description" content="Release dye over 96 simulated outlets. Change the current, switch on rising plumes and follow the pulse for 24 hours." />
+    <meta name="twitter:image" content="https://eu.mino.mobi/share/currents.jpg" />
+    <meta name="twitter:image:alt" content="Turquoise currents stream over a simulated terrace where amber dye spreads from clusters of hydrothermal vents." />
+    <!-- /Share card -->
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="../nav.css">
+<link rel="stylesheet" href="flow.css">
+</head><body>
+<div class="sea-nav" role="navigation" aria-label="Vent studies"><a href="/"><img src="/mark.svg" alt="">Europa Atlas</a><div>
+<a data-section="sea" href="/vent/sea/">Vent atlas</a>
+<a data-section="flow" href="/vent/sea/flow/" aria-current="page">Currents</a>
+<a data-section="tubes" href="/vent/sea/tubes/">Tubes</a>
+<a data-section="range" href="/vent/sea/range/">Feeding range</a>
+</div></div>
+<main>
+<section id="pinned">
+<header>
+ <div><div class="over" id="context">Europa 976 · Vent terrace</div><h1>Currents in the vent forest</h1></div>
+ <div class="actions"><button id="copy">Copy link</button><button id="guide">Method</button></div>
+</header>
+<div class="map" id="map">
+ <div id="window">
+ <div id="scene">
+ <canvas id="terrain"></canvas><canvas id="dye"></canvas><canvas id="streaks"></canvas><canvas id="dots" aria-label="Synthetic 600 by 200 metre vent terrace. Tap an outlet to release dye from it."></canvas>
+ </div></div>
+ <div id="wait" role="status">Solving the water balance…</div>
+ <div id="hint" hidden></div>
+</div>
+<div class="line key">
+ <span><i></i><span class="tap">Tap </span>outlet</span><span><i></i>Water</span><span class="ramp"><i></i>Dye</span><span class="invite">Select a vent to trace a single release</span>
+ <button id="trails" aria-pressed="true">Pause currents</button>
+</div>
+<div class="line transport">
+ <button id="restart" aria-label="Return to release" title="Return to release">↺</button>
+ <button id="play" aria-label="Play dye transport"></button>
+ <output id="clock">06:00</output><input type="range" id="time" aria-label="Hours since release" min="0" max="24" step=".01" value="6"><span class="end">24 h</span>
+</div>
+<div class="ledger">
+ <div><span>In the layer</span><b id="left">—</b></div><div><span>Lifted by plumes</span><b id="lifted">—</b></div><div><span>Out the sides</span><b id="exited">—</b></div>
+</div>
+<div id="bar"><span></span><span></span><span></span></div>
+</section>
+<div class="bottom">
+ <section class="controls">
+ <div class="line"><h2>Release a pulse</h2><button id="reset">Reset</button></div>
+ <div class="choices"><label>Source<select id="source"></select></label>
+ <label>Flow over the bed<select id="bed"><option value="reef">Vent terrain</option><option value="flat">Flat control</option></select></label></div>
+ <div class="buttons" role="group" aria-label="Vertical transport"><button id="on" aria-pressed="true">Rising plumes</button><button id="off" aria-pressed="false">No lift</button></div>
+ <div class="choices">
+ <label>Background current<select id="speed">
+ <option value="slow">976 · 0.12 cm/s</option><option value="fast">Reference · 0.84 cm/s</option><option value="still">No ambient current</option>
+ </select></label>
+ <label>Direction<select id="angle"><option value="0">Right →</option><option value="90">Down ↓</option><option value="180">Left ←</option><option value="270">Up ↑</option><option value="45">Down-right ↘</option><option value="315">Up-right ↗</option></select></label>
+ </div>
+ <label class="line" for="spread">Horizontal mixing <output id="diff"></output></label>
+ <input type="range" min="0" max="0.08" step="0.005" id="spread">
+ <div class="line"><button id="csv">Export time series</button><a id="return" href="../">Return to the terrace</a></div>
+ </section>
+ <section class="chart">
+ <div class="line"><h2>Dye still near the bed</h2><span class="over">24 hours</span></div>
+ <div class="line legend"><span>With plumes <b id="with"></b></span><span>No lift <b id="without"></b></span></div>
+ <canvas id="curve" aria-label="Fraction remaining in the bottom layer with and without idealized plume lift."></canvas>
+ <p id="reading" aria-live="polite"></p>
+ <p class="fine">Dye follows water. Krill can swim and school. This experiment leaves the <a href="../range/">krill budget</a> unchanged.</p>
+ </section>
+</div>
+</main>
+<dialog id="methods"><div class="line"><h2>How the current is modeled</h2><button id="done">Close ×</button></div>
+<p><b>A hypothetical 600 × 200 m terrace.</b> The selected year of the 1,480-tonne scenario supplies outlet positions, heights, heat discharge and carbon surplus. Those stay fixed over the next 24 hours. Select a single outlet, or release one pulse across all productive outlets weighted by surplus carbon. A 4 m Gaussian spreads each source. No additional food or oxygen enters the ecosystem from this calculation.</p>
+<p><b>Horizontal flow.</b> Water occupies a layer between the synthetic bed and a plane 30 m above the terrain datum, with a 3 m minimum thickness. The bed includes an approximate footprint for each mineral stack. The flat control keeps the heat sources and removes the relief. Drag balances pressure gradients. A finite-volume solver conserves water across a 240 × 80 grid with open boundaries. We impose an ambient pressure slope at the edges. The two speeds are lower-layer RMS speeds from the <a href="/ocean/">Atlas ocean model</a> runs for 976 and the reference parameters. Their directions here are chosen experiments. The ocean grid does not resolve this terrace.</p>
+<p><b>Rising plumes.</b> The optional lift is a deliberately strong, unstratified pure-plume estimate. Each vent entrains ambient water at Q = 0.11 B<sup>⅓</sup> h<sup>⁵⁄₃</sup> m³/s, with B = gαP/(ρc<sub>p</sub>). We take full outlet heat P as an upper bound, ignoring how much a colony stores. We use height h to the top of the layer, g = 1.32 m/s², α = 0.00015/K, density 1,000 kg/m³ and heat capacity 4 kJ/kg/K. Direct vent water enters and rises at the same location. Open boundaries resupply entrained water. This sensitivity test omits plume merger, bending, stratification, buoyant chemistry, recirculation from above and upstream heat losses after discharge. Actual lift could be much weaker. <a href="https://doi.org/10.1098/rspa.1956.0011">Classical plume theory</a>.</p>
+<p><b>Tracer.</b> Conservative first-order upwind advection and horizontal diffusion advance a single passive pulse. Tracer can exit by advection at the edges or be carried upward by plumes. There is no boundary diffusion, re-entry or decay. The numerical grid adds some spreading, especially at high speeds. Color shows concentration on a compressed scale with the same limits for both lift cases. The streaks show flow direction at an accelerated display speed. Scrub the clock or tap the chart for elapsed dye time.</p>
+<p id="balance"></p><a href="sensitivity.csv" download>Download the grid and forcing checks</a></dialog>
+<script type="module" src="app.mjs"></script>
+</body></html>

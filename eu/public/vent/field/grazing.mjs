@@ -53,7 +53,7 @@ export function annual(o,y,stock,sites,state,profiles,readings,terminal=false){
   }
   const start=sum(stock);
   if(terminal)stock.forEach((v,i)=>herd[i]=v);
-  let respired=0,ingested=0,added=0,lost=0,running=0;
+  let catchC=0,oxygenForCatch=0,respired=0,ingested=0,added=0,lost=0,running=0;
   if(!terminal&&start>0){
     for(let t=0;t<seasons;t++){
       const local=move(stock,caps,o.mix);
@@ -73,7 +73,13 @@ export function annual(o,y,stock,sites,state,profiles,readings,terminal=false){
         const bite=(met+grow)/assimilation;
         spent[j]+=bite;ingested+=bite;
         respired+=met+grow-gain;added+=gain;lost+=mortality;running+=met;
-        stock[j]=Math.max(0,a+(gain-mortality)/carbon)
+        stock[j]=Math.max(0,a+(gain-mortality)/carbon);
+        if(y>=100&&o.pressure){
+          const oxygenLeft=Math.max(0,oxidative-met-(grow-gain));
+          const biteC=Math.min(o.pressure*stock[j]*carbon/seasons,oxygenLeft/assimilation);
+          catchC+=biteC;oxygenForCatch+=biteC*assimilation*O2perC;
+          stock[j]-=biteC/carbon
+        }
       }
       if(sum(stock)<1){lost+=sum(stock)*carbon;stock.fill(0);break}
     }
@@ -83,11 +89,11 @@ export function annual(o,y,stock,sites,state,profiles,readings,terminal=false){
   const take=sites.map(s=>C[s.j]>0?spent[s.j]/C[s.j]+removal:0);
   const abundance=sites.map(s=>C[s.j]>0?herd[s.j]*food[s.i]/C[s.j]:0);
   const end=sum(stock),gas=respired*O2perC;
-  const residual=Math.max(Math.abs((end-start)*carbon+lost-added),
+  const residual=Math.max(Math.abs((end-start)*carbon+lost+catchC-added),
     Math.abs(ingested*assimilation-respired-added),
     Math.abs(sum(food.map((a,i)=>a*take[i]))-ingested-sum(C)*removal));
-  if(!(residual<1e-6&&gas<=sum(G)+1e-6&&spent.every((v,j)=>v<=F[j]+1e-6)))throw Error('Consumer budget failed');
-  return {take,abundance,food,stats:{krill:start,endKrill:end,meanKrill:sum(herd),surplusC:sum(C),netO2:sum(O),grossC:gross,extractedW:heat,
+  if(!(residual<1e-6&&gas+oxygenForCatch<=sum(G)+1e-6&&spent.every((v,j)=>v<=F[j]+1e-6)))throw Error('Consumer budget failed');
+  return {take,abundance,food,stats:{catchC,oxygenForCatch,krill:start,endKrill:end,meanKrill:sum(herd),surplusC:sum(C),netO2:sum(O),grossC:gross,extractedW:heat,
     foodLimit:sum(F)/diet.food,oxygenLimit:sum(G)/diet.gas,localLimit:sum(caps),eatenC:ingested,respiredC:respired,spentO2:gas,
     newC:added,lostC:lost,wasteC:ingested*(1-assimilation),cutC:sum(C)*removal,consumerError:residual}}
 }

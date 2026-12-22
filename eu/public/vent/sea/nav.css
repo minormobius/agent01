@@ -1,0 +1,81 @@
+@font-face {
+  font-family: Inter;
+  src: url(/vendor/inter.woff2);
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Plex;
+  src: url(/vendor/mono.woff2);
+  font-display: swap;
+}
+.sea-nav {
+  font:
+    14px/1.3 Inter,
+    sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 17px;
+  padding: 0 clamp(16px, 4vw, 68px);
+  min-height: 60px;
+  background: #071b22;
+  border-bottom: 1px solid #29454e;
+  box-sizing: border-box;
+  margin: 0;
+}
+.sea-nav div,
+.sea-nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sea-nav a {
+  color: #bcd0d4;
+  text-decoration: none;
+  min-height: 42px;
+  white-space: nowrap;
+}
+.sea-nav > a {
+  font-size: 18px;
+  letter-spacing: -0.55px;
+  color: #f2f1e8;
+  font-weight: 600;
+}
+.sea-nav > a img {
+  width: 28px;
+}
+.sea-nav div {
+  gap: clamp(16px, 2.8vw, 42px);
+}
+.sea-nav a[aria-current] {
+  color: #85efce;
+  font-weight: 600;
+}
+.sea-nav a:hover {
+  color: #ffac8e;
+}
+@media (max-width: 720px) {
+  .sea-nav {
+    flex-wrap: wrap;
+    gap: 0;
+    padding-top: 2px;
+    justify-content: center;
+  }
+  .sea-nav > a {
+    font-size: 16px;
+    min-height: 36px;
+  }
+  .sea-nav > a img {
+    width: 22px;
+  }
+  .sea-nav div {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .sea-nav div a {
+    min-height: 38px;
+  }
+}
