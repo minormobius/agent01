@@ -38,17 +38,19 @@ header,.id,.legend{font:12px/1.45 Plex,monospace;letter-spacing:.08em;text-trans
 @media(max-width:580px){main{padding:12px}header{font-size:10px}.id{font-size:10px}article{padding:12px 7px}.big{font-size:20px}h2{font-size:18px}.pair,.pair b{font-size:11px}.legend{font-size:11px}canvas{aspect-ratio:1}.title p{font-size:14px}.find{gap:15px}.find p{font-size:14px}}
 </style><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/vent/sea/nav.css"></head><body>
 <div class="sea-nav" role="navigation" aria-label="Vent studies"><a href="/"><img src="/mark.svg" alt="">Europa Atlas</a><div>
-<a data-section="sea" href="/vent/sea/">Vent atlas</a>
+<a data-section="tube" href="/vent/"><span class="wideName">Living tube</span><span class="shortName">Tube</span></a>
+<a data-section="tubes" href="/vent/sea/tubes/" aria-current="page">Fork test</a>
+<a data-section="sea" href="/vent/sea/"><span class="wideName">Vent field</span><span class="shortName">Field</span></a>
 <a data-section="flow" href="/vent/sea/flow/">Currents</a>
-<a data-section="tubes" href="/vent/sea/tubes/" aria-current="page">Tubes</a>
-<a data-section="range" href="/vent/sea/range/">Feeding range</a>
+<a data-section="range" href="/vent/sea/range/">Feeding</a>
+<a data-section="archive" href="/vent/archive/">Archive</a>
 </div></div>
 <main>
 
-<div class="flex title"><div><h1>Hotter water, colder tips</h1><p>Grow the same lineage four times. Change one input at each step, keeping the inherited branching rule and the growth seed fixed.</p></div>
+<div class="flex title"><div><h1>Hotter water, colder tips</h1><p>Terrace 976 · Year 250. Each trial changes one input from the previous trial. The fourth grows the same tube you see in the field.</p></div>
 <div class="pairs"><label>Outlet &amp; lineage<select id="site"></select></label><label>Growth seed<select id="seed"><option>976</option><option>8895</option><option>16814</option></select></label></div></div>
-<div class="legend flex"><span><i id="dot"></i><span id="key">Living tissue</span> &nbsp; <i></i>Exposed mineral &nbsp; · &nbsp; Grid spacing 10 mm</span><label>Rotate <input aria-label="Rotation" type="range" min="0" max="360" value="174" id="angle"></label></div>
-<div id="strip"></div>
+<div class="legend flex"><span><i id="dot"></i><span id="key">Living tissue</span> &nbsp; <i></i>Exposed mineral &nbsp; · &nbsp; Grid spacing 10 mm</span><label>Rotate <input aria-label="Rotation" type="range" min="-180" max="180" value="0" id="angle"></label></div>
+<div id="strip"></div><p><a id="returnTube" style="color:var(--teal)" href="/vent/">Grow this tube →</a></p>
 <div class="find"><div><div class="id">Across 43 shared outlets × 3 growth seeds</div><p>At the hotter inlet temperature and the higher efficiency, restoring the former flow raised the average from <b>1.06 to 3.70 forks</b>. It increased branching in 87 of 129 pairs and left it unchanged in 42.</p></div><div><div class="id">Where growth stops</div><p>Heat escapes through the tube walls. The water cools as it rises, and each fork divides the flow. A tip that cannot cover its maintenance costs dies. Living tissue lower down can keep making food.</p></div></div>
 <details><summary>How to read the experiment</summary>
 <p>These are model experiments on one fictional Europan terrace. For each of the 43 outlets occupied in both field runs, all four examples use the resident lineage in the 1,480-tonne case. The first column gives that lineage the earlier inlet, flow and efficiency. The earlier field may have hosted a different lineage. The two middle columns mix inputs deliberately. They do not set a new planet-wide budget.</p>

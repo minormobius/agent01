@@ -1,0 +1,40 @@
+header a.prior,
+header a.current {
+  font-size: 13px;
+  letter-spacing: 0;
+  color: #ffc392;
+  white-space: nowrap;
+}
+header a.prior {
+  font-weight: 600;
+}
+header a.current {
+  color: #85efce;
+}
+@media (max-width: 620px) {
+  header:has(a.prior) {
+    gap: 8px;
+    padding-inline: 8px;
+  }
+  header a.prior,
+  header a.current {
+    font-size: 12px;
+  }
+  header a.current {
+    font-size: 0;
+  }
+  header a.current::after {
+    content: 'Tube →';
+    font-size: 12px;
+  }
+}
+@media (max-width: 380px) {
+  header:has(a.prior) {
+    gap: 5px;
+    padding-inline: 5px;
+  }
+  header:has(a.prior) #views button {
+    padding-inline: 5px;
+    font-size: 11px;
+  }
+}

@@ -64,6 +64,12 @@ async function render(browser, key) {
     );
     if (errors.length) throw errors[0];
     const data = await page.screenshot({ path: join(write, key + '.jpg'), type: 'jpeg', quality: 93 });
+    if (key === 'living') {
+      await page.screenshot({
+        path: join(root, 'vent/preview.jpg'), type: 'jpeg', quality: 95,
+        clip: { x: 590, y: 35, width: 560, height: 560 },
+      });
+    }
     if (key === 'sea') {
       await page.screenshot({
         path: join(root, 'vent/sea/preview.jpg'), type: 'jpeg', quality: 93,

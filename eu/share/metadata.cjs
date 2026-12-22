@@ -79,11 +79,27 @@ const cards = {
       'Follow five physical models from Europa’s interior to a single patch of ice. Compare how ridges can shelter frost or accelerate its loss.',
     alt: 'Maps of computed sublimation over a smooth slope and over generated ridges at Conamara Chaos.',
   },
+  living: {
+    path: 'vent',
+    heading: 'The living<br>tube',
+    caption: 'Speculative biology',
+    title: 'The living tube — Europa Atlas',
+    description: 'Suppose a colony could build its own vent. Watch one tube grow, fork and lose its tips, then find it in a hypothetical Europan vent field.',
+    alt: 'The simulated B04 colony, with a green living wall and a fork of exposed mineral at the top.',
+  },
+  archive: {
+    path: 'vent/archive',
+    heading: 'Vent<br>archive',
+    caption: 'How the model changed',
+    title: 'Vent archive — Europa Atlas',
+    description: 'Follow the early experiments from colonizing a finished chimney to growing and joining mineral tubes. Revisit the original models and see why they changed.',
+    alt: 'Three successive growth stages of a simulated tube, from a short collar to a forked mineral wall.',
+  },
   field: {
     path: 'vent/field',
     heading: 'The vent<br>field',
-    caption: '300 years on Europa 976',
-    title: 'The vent field — Europa Atlas',
+    caption: 'Archive · 300 years on Europa 976',
+    title: 'Archive · The vent field — Europa Atlas',
     description:
       'Follow six founders on an invented Europan seafloor. Block a vent, change the heat supply and watch 300 years of settlement across 96 patches.',
     alt: 'Green colonies cover jagged mineral chimneys as warm water rises from the fault terrace.',
@@ -91,8 +107,8 @@ const cards = {
   lattice: {
     path: 'vent/descent/builders/crowns',
     heading: 'Living<br>lattice',
-    caption: 'Speculative evolution',
-    title: 'Living lattice — Europa Atlas',
+    caption: 'Archive · Speculative evolution',
+    title: 'Archive · Living lattice — Europa Atlas',
     description:
       'Can a vent colony sense a neighbor through warm water? Evolve turning tips, fuse channels and test a century of growth under stress.',
     alt: 'A branching mineral chimney bends toward cooler water, with gold passages between blue-green tubes.',
@@ -100,8 +116,8 @@ const cards = {
   wall: {
     path: 'vent/descent/builders',
     heading: 'The living<br>wall',
-    caption: 'Speculative evolution',
-    title: 'The living wall — Europa Atlas',
+    caption: 'Archive · Speculative evolution',
+    title: 'Archive · The living wall — Europa Atlas',
     description:
       'Grow a mineral chimney from a single collar. Follow heat through its branches and evolve a colony that builds its own vent.',
     alt: 'A mineral chimney covered with turquoise tissue divides into eight warm outlets above a dark seafloor.',
@@ -109,18 +125,18 @@ const cards = {
   descent: {
     path: 'vent/descent',
     heading: 'The vent<br>tree',
-    caption: 'Speculative evolution',
-    title: 'The vent tree — Europa Atlas',
+    caption: 'Archive · Speculative evolution',
+    title: 'Archive · The vent tree — Europa Atlas',
     description:
       'Grow a hypothetical organism on six Europan vents. Follow a single founder through 84 generations, from bare rock to a branching family tree.',
     alt: 'A radial genealogy on a deep blue background. Descendants branch out from a central founder, colored by thermal tolerance.',
   },
   sea: {
     path: 'vent/sea',
-    heading: 'The 1,480-<br>tonne sea',
-    caption: 'A speculative ecosystem',
-    title: 'The 1,480-tonne sea — Europa Atlas',
-    description: 'Can a hypothetical Europa feed giant filter feeders? Explore 250 vent districts, visit a fault terrace and inspect its living tubes in 3D.',
+    heading: 'The vent<br>field',
+    caption: 'The living tube · Field',
+    title: 'The vent field — The living tube',
+    description: 'Visit the 1,480-tonne scenario. Pick an outlet, inspect a tube grown under its local conditions and trace its surroundings on a fault terrace.',
     alt: 'A simulated forest of chimneys and krill beneath the ice of Europa.',
   },
   currents: {

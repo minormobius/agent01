@@ -169,11 +169,26 @@ async function art(key) {
     world();
     return;
   }
+  if (key === 'living' || key === 'archive') {
+    const { raster, renderTube } = await import('/vent/sea/tubes.mjs');
+    const { run, replay } = await import('/vent/sea/case.mjs');
+    const record = [];
+    const g = replay(run().frames[250][19], 976, { record });
+    const canvas = plate(1280, 1260);
+    main.append(canvas);
+    const m = raster(canvas.getContext('2d'), 1280, 1260);
+    if (key === 'living') renderTube(m, g, 0, 0, false, 30, 620, 1095);
+    else [0, 235, 1095].forEach((day, i) =>
+      renderTube(m, record[day], 0, 0, false, 18, 154 + i * 386, 957),
+    );
+    m.finish();
+    return;
+  }
   if (key === 'branching') {
     const { raster, renderTube } = await import('/vent/sea/tubes.mjs');
     const { replay } = await import('/vent/sea/case.mjs');
-    const { C05 } = (await import('/vent/sea/tubes/stations.mjs')).default;
-    const g = replay({ strain: 0, t: C05.T1, feed: C05.Q0 });
+    const { B04 } = (await import('/vent/sea/tubes/stations.mjs')).default;
+    const g = replay({ strain: 0, t: B04.T1, feed: B04.Q0 });
     const canvas = plate(1280, 1260);
     main.append(canvas);
     const m = raster(canvas.getContext('2d'), 1280, 1260);
@@ -197,7 +212,7 @@ async function art(key) {
     const { simulate } = await import('/vent/field/field.mjs');
     const canvas = document.createElement('canvas');
     main.append(canvas);
-    const scene = reef(canvas, () => {});
+    const scene = reef(canvas, () => {}, { decorative: key !== 'sea' });
     scene.resize();
     if (key === 'sea') {
       const { run } = await import('/vent/sea/case.mjs');

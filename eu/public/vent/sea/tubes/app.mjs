@@ -1,17 +1,18 @@
 import { raster, renderTube } from '../tubes.mjs';
 import { inks } from '../map.mjs';
+import { context, selection, district, reference } from '../case.mjs';
 import stations from './stations.mjs';
 const $ = (id) => document.getElementById(id);
 for (const [k, v] of Object.entries(stations)) $('site').add(new Option(k + ' · ' + v.name, k));
 const q = new URLSearchParams(location.search);
-$('site').value = Object.hasOwn(stations, q.get('site')) ? q.get('site') : 'C05';
+$('site').value = Object.hasOwn(stations, q.get('site')) ? q.get('site') : 'B04';
 if (['976', '8895', '16814'].includes(q.get('seed'))) $('seed').value = q.get('seed');
-const titles = ['Old conditions', 'Hotter inlet', 'Better engine', 'Divided flow'];
+const titles = ['Original flow', 'Hotter inlet', 'Better engine', 'Current case'];
 const tag = [
   '01   /   Reference',
   '02   /   Change heat',
   '03   /   Change efficiency',
-  '04   /   1,480 t world',
+  '04   /   Divide flow',
 ];
 $('strip').innerHTML = titles
   .map(
@@ -60,9 +61,14 @@ function paint() {
 function grow() {
   const site = $('site').value,
     seed = $('seed').value;
-  history.replaceState(null, '', '?' + new URLSearchParams({ site, seed }));
-  document.querySelector('[data-section="sea"]').href = '../?site=' + site;
-  document.querySelector('[data-section="flow"]').href = '../flow/?site=' + site;
+  const selected = selection(q);
+  if (district()[selected.field - 1].seed !== 976) selected.field = reference.field;
+  const state = context({ ...selected, year: reference.year, site, seed: +seed });
+  history.replaceState(null, '', '?' + state);
+  $('returnTube').href = document.querySelector('[data-section="tube"]').href = '/vent/?' + state;
+  $('returnTube').textContent = 'Grow ' + site + ' in the current case →';
+  for (const [k, path] of Object.entries({ sea: '../', flow: '../flow/', range: '../range/' }))
+    document.querySelector('[data-section="' + k + '"]').href = path + '?' + state;
   if (worker) worker.terminate();
   worker = new Worker(new URL('./worker.mjs', import.meta.url), { type: 'module' });
   worker.onerror = () => {
@@ -107,7 +113,7 @@ for (const c of canvases) {
   };
   c.onpointermove = (e) => {
     if (c.hasPointerCapture(e.pointerId)) {
-      $('angle').value = (3600 + deg + e.clientX - start) % 360;
+      $('angle').value = ((3780 + deg + e.clientX - start) % 360) - 180;
       paint();
     }
   };

@@ -163,3 +163,8 @@ main > * {
 .branching h1 {font-size:93px}
 .branching main canvas {width:640px;height:630px;right:0;top:0}
 .feeding main canvas {right:8px;width:640px;height:630px}
+
+.living main, .archive main {background:radial-gradient(ellipse 40% 82% at 74% 51%,#255564,#0b2530 66%,#06171d)}
+.living main canvas,.archive main canvas {right:0;top:0;width:640px;height:630px}
+.living h1 {font-size:111px}
+:is(.lattice,.field,.wall,.descent) footer{font-size:18px}

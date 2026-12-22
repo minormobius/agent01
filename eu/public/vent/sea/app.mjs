@@ -1,6 +1,6 @@
-import { run, code, names, replay, sum } from './case.mjs';
+import { run, code, names, replay, sum, selection, context } from './case.mjs';
 import { world, province, terrace, $, set, inks, tiles } from './map.mjs';
-import { showTubes, renderPlate } from './tubes.mjs';
+import { portrait, portraitSpan, renderPlate } from './tubes.mjs';
 import stations from './tubes/stations.mjs';
 import { reef } from '../field/reef.mjs';
 let sim,
@@ -10,8 +10,7 @@ let sim,
   angle = 0,
   bores = false,
   heat = false,
-  ids = [],
-  tubes = [],
+  tube,
   gridPts = [],
   mapPts = [],
   web,
@@ -19,66 +18,61 @@ let sim,
   drag = false,
   redraw = 0,
   request = 0;
+const initial = selection(new URLSearchParams(location.search));
+let growthSeed = initial.seed;
 const archive = new Map(),
   N = (n) => Math.round(n).toLocaleString('en-US');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function channel(i) {
   if (i < 0) return null;
-  const key = sim.o.seed + '-' + year + '-' + i;
-  if (!archive.has(key)) archive.set(key, replay(sim.frames[year][i]));
+  const key = sim.o.seed + '-' + year + '-' + i + '-' + growthSeed;
+  if (!archive.has(key)) {
+    if (archive.size >= 192) archive.delete(archive.keys().next().value);
+    archive.set(key, replay(sim.frames[year][i], growthSeed));
+  }
   return archive.get(key);
 }
-function retube() {
-  const f = sim.frames[year],
-    old = ids;
-  ids = [19, 65, 64].map((preferred, k) => {
-    if (f[site]?.strain === k) return site;
-    if (f[old[k]]?.strain === k) return old[k];
-    if (f[preferred].strain === k) return preferred;
-    return f.findIndex((a) => a.strain === k);
-  });
-  tubes = ids.map(channel);
-  $('specimens').innerHTML = ids
-    .map(
-      (i, k) =>
-        '<button data-id="' +
-        i +
-        '" aria-pressed="' +
-        (i === site) +
-        '" ' +
-        (i < 0 ? 'disabled' : '') +
-        '><b style="color:' +
-        inks[k] +
-        '">' +
-        names[k] +
-        '</b><span>' +
-        (i < 0 ? 'Absent' : code(i) + ' · ' + tubes[k].mm.toFixed(1) + ' mm') +
-        '</span></button>',
-    )
-    .join('');
-  $('specimens')
-    .querySelectorAll('button')
-    .forEach((b) => (b.onclick = () => choose(+b.dataset.id, true)));
-  paint();
-}
 function paint() {
-  showTubes(tubes, angle, bores);
+  const k = sim.frames[year][site].strain;
+  const span = portraitSpan(tube);
+  portrait($('tubes'), tube, k, angle, bores, span);
+  if ($('view').open && tube) portrait($('inset'), tube, k, angle, false, span, false);
 }
 function info() {
-  const state = new URLSearchParams({ field: choice.id, year, site: code(site) });
-  $('openFlow').href = 'flow/?' + state;
+  const state = context({ field: choice.id, year, site: code(site), seed: growthSeed });
+  const address = '?' + state;
+  history.replaceState(null, '', address);
+  $('grow').href = $('lens').href = document.querySelector('[data-section="tube"]').href = '../' + address;
+  $('openFlow').href = 'flow/' + address;
+  document.querySelector('[data-section="range"]').href = 'range/' + address;
   const paired = choice.seed === 976 && year === 250 && stations[code(site)];
-  $('compareTubes').href = paired ? 'tubes/?site=' + code(site) : 'tubes/';
-  $('compareTubes').textContent = paired
-    ? 'Compare branching at ' + code(site) + ' →'
-    : 'Why do branches stop growing? →';
-  const link = document.querySelector('[data-section="flow"]');
+  $('compareTubes').hidden = !paired;
+  document.querySelector('[data-section="tubes"]').hidden = !paired;
+  $('compareTubes').href = document.querySelector('[data-section="tubes"]').href = paired
+    ? 'tubes/' + address
+    : 'tubes/';
+  $('compareTubes').textContent = 'Test branching at ' + code(site) + ' →';
   state.delete('site');
-  if (link) link.href = 'flow/?' + state;
+  state.set('outlet', code(site));
+  document.querySelector('[data-section="flow"]').href = 'flow/?' + state;
   const v = sim.frames[year][site],
     s = sim.R.sites[site],
-    g = tubes[v.strain];
-  set('kind', s.diffuse ? 'Diffuse seep' : 'Focused chimney');
+    g = tube;
+  $('lens').hidden = !g;
+  set('selectedTube', code(site) + ' · ' + (names[v.strain] || 'Bare'));
+  set('lensText', code(site) + ' · ' + (g ? g.mm.toFixed(1) + ' mm →' : 'Bare'));
+  set('size', g ? g.mm.toFixed(1) + ' mm · Seed ' + growthSeed : '');
+  set('grow', g ? 'Grow this tube →' : 'View outlet →');
+  $('xray').disabled = !g;
+  set(
+    'tip',
+    g
+      ? bores
+        ? 'Orange marks the bore. Gold marks connections.'
+        : 'Color marks living bands. Grey marks exposed mineral.'
+      : 'No colony at this outlet.',
+  );
+  set('kind', s.diffuse ? 'Diffuse seep' : 'Focused outlet');
   $('list').innerHTML = [
     ['Mineral height', v.height.toFixed(2) + ' m'],
     ['Krill at patch', (v.shoal / 1000).toFixed(2) + ' kg'],
@@ -114,11 +108,12 @@ function info() {
   set('place', code(site) + ' · ' + (names[v.strain] || 'Bare') + ' · Year ' + year);
 }
 function chart() {
-  mapPts = terrace(sim, year, ids, site, heat);
+  mapPts = terrace(sim, year, [], site, heat);
 }
 function choose(i, pan = false) {
   site = (i + 96) % 96;
-  retube();
+  tube = channel(site);
+  paint();
   chart();
   info();
   const frame = $('floor').parentElement;
@@ -143,7 +138,7 @@ function refresh() {
     .join('');
   choose(site, true);
 }
-function field(i, reset = false) {
+function field(i, reset = false, selected = -1) {
   cancelAnimationFrame(request);
   const id = (i + 400) % 400;
   choice = tiles[id];
@@ -153,6 +148,7 @@ function field(i, reset = false) {
     angle = 0;
     heat = false;
     bores = false;
+    growthSeed = 976;
     year = 250;
     $('year').value = year;
     $('reach').value = 2000;
@@ -160,20 +156,14 @@ function field(i, reset = false) {
     toggles();
   }
   const f = sim.frames[year];
-  ids = [];
-  site = reset ? 19 : f.reduce((k, v, i) => (v.shoal > f[k].shoal ? i : k), 0);
+
+  site = selected >= 0 ? selected : reset ? 19 : f.reduce((k, v, i) => (v.shoal > f[k].shoal ? i : k), 0);
   refresh();
 }
 function toggles() {
   set('heat', heat ? 'Show lineages' : 'Show heat');
   set('xray', bores ? 'Walls' : 'Bores');
   $('xray').setAttribute('aria-pressed', String(bores));
-  set(
-    'tip',
-    bores
-      ? 'The orange cores trace open flow paths. Gold links connect branches that fused in the simulation.'
-      : 'Color shows living bands. Grey mineral remains where tissue has died. Each tube is regrown at its outlet’s temperature and flow.',
-  );
 }
 function bind(id, get, current, select, step) {
   const el = $(id);
@@ -214,6 +204,7 @@ $('heat').onclick = () => {
 $('xray').onclick = () => {
   bores = !bores;
   toggles();
+  info();
   paint();
 };
 $('outlet').onchange = (e) => choose(+e.target.value, true);
@@ -229,7 +220,7 @@ $('year').oninput = (e) => {
   cancelAnimationFrame(request);
   request = requestAnimationFrame(() => {
     year = y;
-    ids = [];
+
     refresh();
   });
 };
@@ -257,6 +248,7 @@ $('tubes').onkeydown = (e) => {
 const scene = $('view');
 function syncScene() {
   if (!web) return;
+  paint();
   web.resize();
   web.set(sim);
   web.update(year, site);
@@ -273,7 +265,7 @@ function tick(t) {
 $('dive').onclick = () => {
   scene.showModal();
   try {
-    if (!web) web = reef($('sea'), (i) => choose(i, true));
+    if (!web) web = reef($('sea'), (i) => choose(i, true), { decorative: false });
     syncScene();
     requestAnimationFrame(tick);
   } catch (e) {
@@ -294,15 +286,9 @@ function resize() {
   paint();
   if (scene.open) web?.resize();
 }
-const query = new URLSearchParams(location.search);
-const initialField = Number(query.get('field')),
-  initialYear = Number(query.get('year'));
-year = Number.isInteger(initialYear) && initialYear >= 200 && initialYear < 300 ? initialYear : 250;
+year = initial.year;
 $('year').value = year;
-field(Number.isInteger(initialField) && initialField >= 1 && initialField <= 400 ? initialField - 1 : 192);
-const selected = sim.R.sites.find((s) => code(s.i) === query.get('site'));
-if (selected) choose(selected.i, true);
-else if (choice.id === 193 && year === 250) choose(19, true);
+field(initial.field - 1, false, Array.from({ length: 96 }, (_, i) => code(i)).indexOf(initial.site));
 document.fonts.ready.then(resize);
 let timer;
 window.addEventListener('resize', () => {
@@ -329,7 +315,7 @@ $('all').onclick = async () => {
     }
     rows.push({ line: f[i].strain, g: channel(i) });
   }
-  renderPlate(sim.o.seed, year, rows);
+  renderPlate(sim.o.seed, year, rows, growthSeed);
   $('census').hidden = false;
   $('census').style.display = 'block';
   $('save').disabled = false;
@@ -338,7 +324,7 @@ $('all').onclick = async () => {
 $('save').onclick = () => {
   const a = document.createElement('a');
   a.href = $('census').toDataURL();
-  a.download = 'Europa-1480-' + sim.o.seed + '-year-' + year + '.png';
+  a.download = 'Europa-1480-' + sim.o.seed + '-year-' + year + '-seed-' + growthSeed + '.png';
   a.click();
 };
 $('census').onclick = (e) => {

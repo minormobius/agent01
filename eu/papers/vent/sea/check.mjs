@@ -1,6 +1,16 @@
 // Regression and conservation tests for the rich scenario and two paired flows.
 import assert from 'node:assert/strict';
-import { run, replay, district } from '../../../public/vent/sea/case.mjs';
+import stations from '../../../public/vent/sea/tubes/stations.mjs';
+import {
+  run,
+  replay,
+  district,
+  code,
+  names,
+  selection,
+  reference,
+  context,
+} from '../../../public/vent/sea/case.mjs';
 import scenarios from '../../../public/vent/sea/range/scenarios.mjs';
 import { readFileSync } from 'node:fs';
 import { evolve } from '../../../public/evolution/history.mjs';
@@ -77,3 +87,40 @@ assert.equal(results[1].budget.at(-1).lifted, 0);
 console.log(
   'Europa 976 terrace, tube replay, uniform flow, still water and 24-hour water and tracer budgets passed.',
 );
+
+// The same inlet, lineage and growth seed must produce the same topology on every surface.
+assert.deepEqual(selection(new URLSearchParams('site=X99&year=0&seed=7&field=999')), reference);
+const chosen = { ...reference, site: 'E02', seed: 8895 };
+assert.deepEqual(selection(context(chosen)), chosen);
+for (const [i, v] of sim.frames[year].entries()) {
+  const station = stations[code(i)];
+  if (!station) continue;
+  assert.equal(station.name, names[v.strain]);
+  near(v.t, station.T1);
+  near(v.feed, station.Q1);
+}
+for (const [i, growthSeed] of [
+  [19, 976],
+  [65, 976],
+  [36, 8895],
+  [64, 16814],
+]) {
+  const v = sim.frames[year][i],
+    station = stations[code(i)],
+    record = [];
+  const timeSeries = replay(v, growthSeed, { record });
+  const portrait = replay(v, growthSeed);
+  assert.deepEqual(timeSeries, portrait);
+  assert.equal(record[0].mm, 9);
+  assert.equal(record.length, timeSeries.day + 1);
+  assert.equal(record[0].deposited, 0);
+  assert.equal(record[0].oxygen, 0);
+  assert(record.every((r, d) => d === r.day && r.tips <= r.living && r.living <= r.bands.length));
+  if (station) {
+    const paired = replay({ strain: names.indexOf(station.name), t: station.T1, feed: station.Q1 }, growthSeed);
+    assert.deepEqual(paired, portrait);
+    assert.equal(paired.forks, station.check[growthSeed][3]);
+  }
+}
+assert.equal(replay(sim.frames[year].find((v) => v.strain === -1)), null);
+console.log('Tube histories match the portrait and paired trials. All 43 shared inlets verified.');

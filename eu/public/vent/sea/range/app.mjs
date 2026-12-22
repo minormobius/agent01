@@ -1,4 +1,12 @@
-'use strict';
+import { selection, context, district } from '../case.mjs';
+import stations from '../tubes/stations.mjs';
+const focus = selection(new URLSearchParams(location.search));
+const previous = context(focus);
+const trial = document.querySelector('[data-section="tubes"]');
+trial.hidden = !(district()[focus.field - 1].seed === 976 && focus.year === 250 && stations[focus.site]);
+trial.href = '../tubes/?' + previous;
+for (const k of ['tube', 'sea', 'flow'])
+  document.querySelector('[data-section="' + k + '"]').href += '?' + previous;
 import data from './scenarios.mjs';
 const $ = (id) => document.getElementById(id),
   show = (id, s) => ($(id).textContent = s);
@@ -44,12 +52,12 @@ const options = designs.map(([s, tag, gain, q], i) => {
   return row;
 });
 const presets = [
-  ['Atlas 976', 1, 0, 1, 'blue', 500],
+  ['Baseline', 1, 0, 1, 'blue', 500],
   ['Split the flow', 1, 3, 1, 'blue', 500],
   ['Scale the pipes', 1, 6, 1, 'blue', 500],
   ['Cold hunter', 10, 17, -1, '1000', 500],
   ['Hot districts', 10, 14, 400, 'minke', 1000],
-  ['Blue whale test', 10, 15, 400, 'blue', 2000],
+  ['Current case', 10, 15, 400, 'blue', 2000],
   ['Extreme case', 30, 16, 400, 'blue', 2000],
 ];
 let seed = 976,

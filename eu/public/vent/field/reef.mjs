@@ -32,7 +32,7 @@ function tubes(){
  }
  return {shoot,geo}
 }
-function cluster(id){
+function cluster(id,decorative){
  const rock=tubes(),living=tubes();
  const r=(a,b=0)=>random(318+id,a,b);
  for(let j=0;j<35;j++){
@@ -41,6 +41,7 @@ function cluster(id){
    const u=(r(j,5)-.5)*.44,v=(r(j,6)-.5)*.44;
    const base=.12+.3*r(j,2)+(j?0:.34);
    rock.shoot(x,-.25,z,base,h+.25,u,v,C(j%4===0?'#baa677':j%3===0?'#7b8373':'#838a85'),483*j+id,8,10,true);
+   if(!decorative)continue;
    const tint=C('#e0f7ef').multiplyScalar(.65+r(j,9));
    for(let k=0;k<6;k++){
      const d=k*TAU/6,dx=.13*cos(d),dz=.13*sin(d);
@@ -49,7 +50,7 @@ function cluster(id){
      living.shoot(xx+dx*.65,h-.03+len*.6,zz+dz*.65,.025,len*.65,-dz*.52,dx*.52,C('#ffffff'),j*8+k,4,2)
    }
  }
- return [rock.geo(),living.geo()]
+ return [rock.geo(),decorative?living.geo():new T.BufferGeometry()]
 }
 function texture(){
  const n=256,bytes=new Uint8Array(n*n*4);
@@ -123,7 +124,7 @@ function smoke(){
  }`,fragmentShader:`varying float alpha;void main(){float a=max(0.,1.-2.*length(gl_PointCoord-vec2(.5)));gl_FragColor=vec4(.56,.88,.94,a*alpha);}`});
  return new T.Points(geom,mat)
 }
-export function reef(canvas,pick){
+export function reef(canvas,pick,{decorative=true}={}){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:true});
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(42,1,.13,800);
  const controls=new OrbitControls(camera,canvas);
@@ -141,7 +142,7 @@ export function reef(canvas,pick){
  const mist=new T.Points(flakes,new T.PointsMaterial({color:0xa7deef,size:.061,transparent:true,depthWrite:false,opacity:.42,blending:T.AdditiveBlending}));
  scene.add(mist);
  const animals=swarm(scene);const shelf=new T.Group();scene.add(shelf);
- const shapes=Array.from({length:6},(_,j)=>cluster(j));
+ const shapes=Array.from({length:6},(_,j)=>cluster(j,decorative));
  const rockMap=texture();rockMap.repeat.set(1.2,3);
  const stone=new T.MeshPhongMaterial({map:rockMap,vertexColors:true,flatShading:true,side:T.DoubleSide,shininess:14,specular:0x394843});
  const vec=V();
@@ -189,7 +190,7 @@ export function reef(canvas,pick){
      const a=frame[k],m=solids[k],b=lit[k],p=plumes[k],h=hot[k];
      const r=s.diffuse?1.28:.83+.048*a.height;
      m.position.set(s.x,s.y-.16,s.z);m.scale.set(r,a.height+.16,r);
-     b.position.copy(m.position);b.scale.copy(m.scale);b.visible=a.strain>=0;
+     b.position.copy(m.position);b.scale.copy(m.scale);b.visible=decorative&&a.strain>=0;
      const c=a.strain>=0?colors[a.strain]:'#ecd5ae';
      b.material.color.set(c).multiplyScalar(.45+.8*a.cover);
      const power=min(1,a.W/28000);
@@ -212,7 +213,7 @@ export function reef(canvas,pick){
    scene.fog.density=min(.028,1.14/controls.getDistance());
    for(let k=0;k<plumes.length;k++){
      const p=plumes[k],d=camera.position.distanceTo(p.position);
-     p.visible=d<72&&p.material.uniforms.force.value>.02;lit[k].visible=frame[k].strain>=0&&d<86;
+     p.visible=d<72&&p.material.uniforms.force.value>.02;lit[k].visible=decorative&&frame[k].strain>=0&&d<86;
      p.material.uniforms.clock.value=t+k*3.17
    }
    animals(t,run.R.sites,frame,camera);mist.rotation.y=t*.003;renderer.render(scene,camera);dirty=false;

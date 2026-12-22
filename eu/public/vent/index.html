@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The living tube — Europa Atlas</title>
+    <!-- Share card -->
+    <link rel="canonical" href="https://eu.mino.mobi/vent/" />
+    <meta name="description" content="Suppose a colony could build its own vent. Watch one tube grow, fork and lose its tips, then find it in a hypothetical Europan vent field." />
+    <meta property="og:site_name" content="Europa Atlas" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eu.mino.mobi/vent/" />
+    <meta property="og:title" content="The living tube — Europa Atlas" />
+    <meta property="og:description" content="Suppose a colony could build its own vent. Watch one tube grow, fork and lose its tips, then find it in a hypothetical Europan vent field." />
+    <meta property="og:image" content="https://eu.mino.mobi/share/living.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The simulated B04 colony, with a green living wall and a fork of exposed mineral at the top." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The living tube — Europa Atlas" />
+    <meta name="twitter:description" content="Suppose a colony could build its own vent. Watch one tube grow, fork and lose its tips, then find it in a hypothetical Europan vent field." />
+    <meta name="twitter:image" content="https://eu.mino.mobi/share/living.jpg" />
+    <meta name="twitter:image:alt" content="The simulated B04 colony, with a green living wall and a fork of exposed mineral at the top." />
+    <!-- /Share card -->
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="sea/nav.css">
+<link rel="stylesheet" href="living.css">
+</head>
+<body>
+<div class="sea-nav" role="navigation" aria-label="Vent studies"><a href="/"><img src="/mark.svg" alt="">Europa Atlas</a><div>
+<a data-section="tube" href="/vent/" aria-current="page"><span class="wideName">Living tube</span><span class="shortName">Tube</span></a>
+<a data-section="tubes" href="/vent/sea/tubes/">Fork test</a>
+<a data-section="sea" href="/vent/sea/"><span class="wideName">Vent field</span><span class="shortName">Field</span></a>
+<a data-section="flow" href="/vent/sea/flow/">Currents</a>
+<a data-section="range" href="/vent/sea/range/">Feeding</a>
+<a data-section="archive" href="/vent/archive/">Archive</a>
+</div></div>
+<main>
+<div class="intro">
+ <div>
+ <p class="kicker">After Inventing Europa <i>/</i> Speculative biology</p>
+ <h1>The living tube</h1>
+ <p class="lead">A crack brings hot water to the seafloor. A colony builds a mineral tube around the flow. Each new branch changes the heat available to grow the next one.</p>
+ </div>
+ <a class="history" href="archive/">How the model changed →</a>
+</div>
+<div class="study">
+<section class="instrument" aria-label="Tube growth replay">
+ <div class="head">
+ <label><span class="sr">Outlet and growth form</span><select id="site"></select></label>
+ <button type="button" id="bore" aria-pressed="false">Show bore</button>
+ </div>
+ <div class="picture">
+ <canvas id="specimen" tabindex="0" aria-label="Drag or press the arrow keys to turn the simulated tube."></canvas>
+ <div class="over" id="status" role="status">Growing the tube…</div>
+ <div class="readout"><strong id="height">—</strong><span id="count"></span></div>
+ <span class="turn">↔ Turn</span>
+ </div>
+ <div id="legend"><span><i></i>Living wall</span><span>Exposed mineral</span><span>Fusion</span></div>
+ <div class="transport">
+ <button type="button" id="play" disabled>Grow</button>
+ <input id="time" type="range" min="0" max="1095" value="1095" aria-label="Day of colony growth" disabled>
+ <output id="day" for="time">Day 0</output>
+ </div>
+ <div id="steps" aria-label="Growth milestones"></div>
+ <p id="story" aria-live="polite"></p>
+ <a class="below" id="compare" href="sea/tubes/">Test the branching rule →</a>
+</section>
+<article>
+ <div class="tag" id="identity">Europa 976</div>
+ <h2>What has to be true?</h2>
+ <section><h3><b>01</b> A hot spring in a cold sea</h3>
+ <p>We take one warm interior history from <a href="https://rxiv.mino.mobi/minomobi.com/inventing-europa/v1/">Inventing Europa</a>. We suppose that fractures concentrate heat into springs. No one has observed a vent or an organism on Europa.</p>
+ <div class="pair"><span>Hot inlet <strong id="hot">—</strong></span><span>Local bath <strong>4 °C</strong></span></div>
+ </section>
+ <section><h3><b>02</b> A way to pay for oxygen</h3>
+ <p>Hot water flows inside the tube. Cold seawater bathes its living outer surface. By extending the tube, the colony carries that temperature difference with it. We give the wall a hypothetical engine that turns a fraction of the heat flow into chemical work.</p>
+ <p class="reaction">CO₂ + H₂O + work → CH₂O + O₂</p>
+ <p>That work pays for fixing dissolved carbon into organic matter (CH₂O) and releasing oxygen from water. No organism is known to do this with vent heat alone.</p>
+ </section>
+ <section><h3><b>03</b> The colony builds the wall</h3>
+ <p>We supply a living 9 mm starter collar at the outlet. How that first collar forms remains open. As the tissue takes up carbon, the chemistry of the surrounding water changes. When calcite can precipitate, the colony retains some of it.</p>
+ <p>It can thicken the wall, narrow the bore or send mineral to a tip. A new 3 mm section costs both calcite and organic carbon. A fork must pay for two.</p>
+ <div class="pair"><span>Net wall growth <strong id="stone">—</strong></span><span>Net O₂ produced <strong id="oxygen">—</strong></span></div>
+ <p class="small">Cumulative since the collar was planted. Mineral can dissolve and oxygen is spent on maintenance and chemical sinks.</p>
+ </section>
+ <section><h3><b>04</b> The cost of a fork</h3>
+ <p>Branching divides the hot flow. A tip can cool below the point where its tissue pays for upkeep, while the base keeps producing food. Temperature differences can steer growing tips. Nearby branches can join and share flow.</p>
+ <p id="outcome"></p>
+ </section>
+ <details><summary>What the replay holds fixed</summary>
+ <p>This is one possible channel, regrown at a snapshot of an outlet. The field year and the age of this tube are separate clocks. Crown, Veil and Spire are three sets of growth rules for the same kind of builder. The growth seed controls differences between individuals.</p>
+ <p>The hot inlet and open flow are held constant. Hydraulic resistance determines actual flow. The outer bath supplies cold water at 162 MPa with 1 mmol/kg of inorganic carbon and 5 mmol/kg of calcium. The model starts at pH 8.5. Carbonate equilibria set the potential for mineral gain or loss.</p>
+ <p>We use the high-yield scenario throughout. Its engine gets at most 5.3% of the local Carnot limit. The cost of carbon fixation is set to 0.48 J per µmol. Uptake is capped at 300 µmol per kg of fresh water. The model recalculates flow, temperature, maintenance and construction every six hours. The display samples whole days.</p>
+ <p>The local crosscurrent used to calibrate tube growth is 1.32 cm/s. The separate dye experiment tests water movement across the terrace. Its results do not change growth, grazing or catch.</p>
+ <p>Earth analogues and calculations include <a href="https://doi.org/10.1126/science.1102556">carbonate towers at Lost City</a> and <a href="https://pygcc.readthedocs.io/">PyGeochemCalc</a> equilibrium tables. They support the mineral chemistry. The heat engine and the biology are conjecture.</p>
+ </details>
+</article>
+</div>
+<section class="next">
+ <div class="kicker">Across scales</div>
+ <h2>From a tube to a forest</h2>
+ <p>A patch on the map represents many parallel channels. The field uses averages from many growth trials to estimate food and oxygen production. The tube shown here is one possible individual grown under the selected conditions.</p>
+ <div class="paths">
+ <a id="field" href="sea/"><span>Vent field →</span><small>Find this outlet among 96 patches. Follow how they compete for water.</small></a>
+ <a id="flow" href="sea/flow/"><span>Currents →</span><small>Release passive dye here. See what leaves the bed over a day.</small></a>
+ <a id="range" href="sea/range/"><span>Feeding range →</span><small>Test the extra assumptions behind a global catch of 1,480 tonnes a year.</small></a>
+ </div>
+</section>
+<footer><a href="/paper/">The geophysics paper</a><a href="archive/">Archive of earlier models →</a></footer>
+</main>
+<script type="module" src="living.mjs"></script>
+</body>
+</html>

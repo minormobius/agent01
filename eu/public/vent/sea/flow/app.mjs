@@ -1,5 +1,6 @@
+import stations from '../tubes/stations.mjs';
 import { code } from '../../field/field.mjs';
-import { district } from '../case.mjs';
+import { district, context, selection } from '../case.mjs';
 import { backgrounds, framesPerHour } from './model.mjs';
 import { canvasFor, plot } from './paint.mjs';
 const $ = (id) => document.getElementById(id),
@@ -28,7 +29,7 @@ let worker,
   loaded = false;
 const source = $('source');
 source.add(new Option('All productive vents', -1));
-labels.forEach((name, i) => source.add(new Option(name + ' · ' + (i % 16 < 6 ? 'chimney' : 'seep'), i)));
+labels.forEach((name, i) => source.add(new Option(name + ' · ' + (i % 16 < 6 ? 'focused' : 'seep'), i)));
 set('context', 'Terrace ' + seed + '  /  Year ' + year + '  /  600 × 200 m');
 function mode(name, initial) {
   const v = query.get(name);
@@ -48,10 +49,22 @@ function params() {
     flat: $('bed').value === 'flat',
   };
 }
+let chosen = labels.includes(query.get('outlet')) ? query.get('outlet') : selection(query).site;
 function links() {
   const q = new URLSearchParams({ field: tile.id, year });
   if (source.value >= 0) q.set('site', code(+source.value));
-  $('return').href = '../?' + q;
+  const focus = selection(query);
+  if (+source.value >= 0) chosen = code(+source.value);
+  focus.site = chosen;
+  const address = context(focus);
+  if (focus.seed !== 976) q.set('seed', focus.seed);
+  if (+source.value < 0) q.set('outlet', focus.site);
+  const compare = document.querySelector('[data-section="tubes"]');
+  compare.hidden = !(seed === 976 && year === 250 && stations[chosen]);
+  compare.href = '../tubes/?' + address;
+  $('return').href = '../?' + address;
+  document.querySelector('[data-section="tube"]').href = '/vent/?' + address;
+  document.querySelector('[data-section="range"]').href = '../range/?' + address;
   document.querySelector('[data-section="sea"]').href = $('return').href;
   for (const k of ['speed', 'angle', 'bed']) q.set(k, $(k).value);
   q.set('mix', Math.round(+$('spread').value * 200));

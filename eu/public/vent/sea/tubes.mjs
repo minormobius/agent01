@@ -1,6 +1,6 @@
 // Orthographic software rasterizer. The same projection works offline without WebGL.
-import { view, label, inks } from './map.mjs';
-const { min, max, cos, sin, PI, abs, floor, hypot } = Math;
+import { label, inks } from './map.mjs';
+const { min, max, cos, sin, PI, abs, hypot, floor } = Math;
 const add = (a, b) => a.map((u, i) => u + b[i]),
   sub = (a, b) => a.map((u, i) => u - b[i]),
   norm = (v) => v.map((x) => x / (hypot(...v) || 1));
@@ -142,44 +142,47 @@ export function renderTube(mesh, g, index, angle, bores, s, x, y) {
   }
 }
 const powPos = (x, n) => max(0, x) ** n;
-export function showTubes(tubes, angle, bores) {
-  const { c, w, h, k } = view('tubes', 2);
-  const mesh = raster(c, c.canvas.width, c.canvas.height),
-    s = min((h - 24) / 45, w / 91),
-    base = h - 12;
-  tubes.forEach((g, i) => {
-    if (g) renderTube(mesh, g, i, angle, bores, s * k, ((i + 0.5) * w * k) / 3, base * k);
-  });
+// Use an identical projection and pose for a time step, its atlas preview and the census.
+export function portrait(canvas, frame, line, angle = 0, bores = false, span = 44, grid = true) {
+  const w = canvas.clientWidth,
+    h = canvas.clientHeight;
+  if (!w || !h) return;
+  const scale = min(2, Math.max(1, devicePixelRatio));
+  canvas.width = Math.round(w * scale);
+  canvas.height = Math.round(h * scale);
+  const c = canvas.getContext('2d');
+  if (!frame) return;
+  const mesh = raster(c, canvas.width, canvas.height);
+  const pad = grid ? 20 : 6,
+    unit = min((h - pad * 1.7) / span, (w - pad * 2) / span),
+    base = h - pad;
+  renderTube(mesh, frame, line, angle, bores, unit * scale, (w * scale) / 2, base * scale);
   mesh.finish();
+  c.scale(scale, scale);
   c.globalCompositeOperation = 'destination-over';
-  c.strokeStyle = '#40636a65';
-  c.lineWidth = 0.6;
-  for (let j = 0; j <= 40; j += 10) {
-    const y = base - j * s;
-    c.beginPath();
-    c.moveTo(0, y);
-    c.lineTo(w, y);
-    c.stroke();
+  if (grid) {
+    for (let z = 0; z <= span; z += 10) {
+      const y = base - z * unit;
+      c.fillStyle = z ? '#769aab38' : '#769aab88';
+      c.fillRect(7, y, w - 14, 1);
+      if (z === 0) label(c, 6, base + 13, '10 mm grid', '#99b7bf', 'left', 10);
+    }
   }
-  for (const i of [1, 2]) {
-    c.beginPath();
-    c.moveTo((i * w) / 3, 10);
-    c.lineTo((i * w) / 3, base);
-    c.stroke();
-  }
-  for (let j = 0; j < 3; j++) {
-    const x = (w / 3) * (j + 0.5),
-      g = c.createRadialGradient(x, base - s * 15, 1, x, base - s * 15, w * 0.23);
-    g.addColorStop(0, '#224650');
-    g.addColorStop(1, '#0b212900');
-    c.fillStyle = g;
-    c.fillRect((j * w) / 3, 0, w / 3, h);
-  }
-  c.globalCompositeOperation = 'source-over';
-  label(c, 0, base - 40 * s - 6, '10 mm grid', '#abc6cb', 'left', 10);
+  const glow = c.createRadialGradient(w / 2, h * 0.57, 1, w / 2, h * 0.57, h * 0.54);
+  glow.addColorStop(0, '#2c5964');
+  glow.addColorStop(1, '#12333c00');
+  c.fillStyle = glow;
+  c.fillRect(0, 0, w, h);
+}
+
+export function portraitSpan(frame) {
+  if (!frame) return 44;
+  const pts = frame.bands;
+  const width = max(...pts.map((b) => hypot(b.b[0], b.b[2]) + b.R));
+  return max(32, frame.mm + 7, width * 2 + 3);
 }
 // Print plate. Every position in one cluster occupies the same 4 px/mm scale.
-export function renderPlate(seed, year, rows) {
+export function renderPlate(seed, year, rows, growthSeed = 976) {
   const canvas = document.getElementById('census'),
     w = (canvas.width = 2672),
     h = (canvas.height = 1800),
@@ -223,7 +226,7 @@ export function renderPlate(seed, year, rows) {
     c,
     69,
     67,
-    'EUROPA 976     /     THE 1,480-TONNE SEA     /     TERRACE ' + seed + '     /     YEAR ' + year,
+    'LIVING TUBE   /   TERRACE ' + seed + '   /   YEAR ' + year + '   /   GROWTH SEED ' + growthSeed,
     inks[0],
     'left',
     25,

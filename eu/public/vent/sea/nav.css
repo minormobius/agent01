@@ -55,7 +55,7 @@
 .sea-nav a:hover {
   color: #ffac8e;
 }
-@media (max-width: 720px) {
+@media (max-width: 855px) {
   .sea-nav {
     flex-wrap: wrap;
     gap: 0;
@@ -78,4 +78,32 @@
   .sea-nav div a {
     min-height: 38px;
   }
+}
+
+.sea-nav .shortName {
+  display: none;
+}
+.sea-nav a[data-section='archive'] {
+  color: #d3b9a2;
+}
+.sea-nav a[data-section='archive'][aria-current] {
+  color: #ffb98c;
+}
+@media (max-width: 550px) {
+  .sea-nav .shortName {
+    display: inline;
+  }
+  .sea-nav .wideName {
+    display: none;
+  }
+  .sea-nav {
+    padding-inline: 12px;
+  }
+  .sea-nav div {
+    font-size: clamp(10px, 3vw, 13px);
+    gap: 4px;
+  }
+}
+.sea-nav a[hidden] {
+  display: none;
 }

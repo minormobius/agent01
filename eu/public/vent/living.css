@@ -1,0 +1,542 @@
+:root {
+  color-scheme: dark;
+  --bg: #06171d;
+  --ink: #f3f2e9;
+  --dim: #acc4c9;
+  --mint: #83edce;
+  --line: #2d4951;
+  --coral: #ffa283;
+  --species: var(--mint);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.6 Inter,
+    system-ui,
+    sans-serif;
+}
+main {
+  max-width: 1310px;
+  padding: 0 5% 14px;
+  margin: auto;
+}
+a {
+  color: var(--mint);
+  text-underline-offset: 3px;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  accent-color: var(--mint);
+}
+button,
+select {
+  font-size: 14px;
+  border: 1px solid #395b64;
+  border-radius: 7px;
+  padding: 8px 12px;
+  background: #122e37;
+}
+button:hover,
+select:hover {
+  border-color: var(--mint);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+a:hover {
+  color: #ffc4a9;
+}
+:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 3px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(100%);
+}
+.intro,
+.head,
+footer,
+.transport,
+#legend,
+#steps,
+.pair {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.intro {
+  align-items: flex-start;
+  padding: clamp(24px, 3.7vw, 60px) 0 clamp(24px, 2.5vw, 40px);
+}
+.kicker,
+.tag,
+h3 b,
+.turn,
+.readout span,
+.epoch {
+  font:
+    12px/1.55 Plex,
+    monospace;
+  color: var(--mint);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.kicker i {
+  font-style: normal;
+  color: #4a7982;
+  padding: 0 6px;
+}
+.history,
+footer,
+.below {
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+h1,
+h2,
+h3,
+.paths span {
+  font:
+    400 40px/1.08 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+}
+h1 {
+  font-size: clamp(48px, 6.5vw, 90px);
+  letter-spacing: -0.052em;
+  margin: 10px 0 12px;
+}
+.lead {
+  max-width: 72ch;
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.48;
+  color: #ccdcdd;
+  letter-spacing: -0.013em;
+}
+.study {
+  display: grid;
+  grid-template-columns: 1.04fr 1fr;
+  align-items: start;
+  gap: clamp(32px, 6vw, 100px);
+}
+.instrument {
+  background: #0a2029;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  position: sticky;
+  top: 14px;
+  min-width: 0;
+  z-index: 1;
+}
+.picture {
+  position: relative;
+  margin-top: 10px;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: clamp(238px, 42vh, 480px);
+  touch-action: pan-y;
+  cursor: grab;
+  outline-offset: -2px;
+}
+canvas:active {
+  cursor: grabbing;
+}
+.over {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--dim);
+  white-space: nowrap;
+}
+.turn,
+.readout {
+  position: absolute;
+  right: 5px;
+  pointer-events: none;
+  text-align: right;
+}
+.turn {
+  bottom: 26px;
+  color: #a7c3cc;
+  font-size: 11px;
+}
+.readout {
+  top: 0;
+  line-height: 1.25;
+  text-shadow: 0 1px 3px #0a2029;
+}
+.readout strong {
+  display: block;
+  font: 26px Georgia;
+  color: var(--species);
+}
+.readout span {
+  font-size: 10px;
+  color: var(--dim);
+}
+#legend {
+  justify-content: center;
+  color: var(--dim);
+  font-size: 12px;
+  gap: 18px;
+}
+#legend span:before {
+  content: '';
+  display: inline-block;
+  margin: 0 6px 1px 0;
+  border-radius: 7px;
+  width: 7px;
+  height: 7px;
+  background: var(--species);
+}
+#legend span:nth-child(2):before {
+  background: #9db0b8;
+}
+#legend span:nth-child(3):before {
+  background: #ffd899;
+}
+#legend.bores span:first-child:before {
+  background: #ff9063;
+}
+#legend.bores span:nth-child(2) {
+  display: none;
+}
+.transport {
+  margin: 16px 0 7px;
+}
+#play {
+  width: 76px;
+  font-weight: 600;
+  color: var(--bg);
+  background: var(--mint);
+}
+#time {
+  flex: 1;
+  min-width: 50px;
+}
+#day {
+  font: 14px Plex;
+  text-align: right;
+  min-width: 83px;
+}
+#steps {
+  justify-content: start;
+  min-height: 35px;
+  gap: 7px;
+}
+#steps button {
+  font-size: 13px;
+  color: var(--dim);
+  padding: 5px 10px;
+  background: none;
+  border: 0;
+}
+#steps [aria-pressed='true'] {
+  background: #153941;
+  color: var(--mint);
+}
+#story {
+  font-size: 14px;
+  min-height: 3em;
+  margin: 10px 0 4px;
+  color: #d8e6e6;
+  line-height: 1.5;
+}
+article {
+  padding: 10px 0;
+}
+h2 {
+  margin: 10px 0 24px;
+  font-size: clamp(33px, 3.2vw, 46px);
+}
+article section,
+details {
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+}
+h3 {
+  font-size: clamp(25px, 2vw, 30px);
+  margin-bottom: 13px;
+}
+h3 b {
+  color: var(--coral);
+  margin-right: 16px;
+  vertical-align: middle;
+}
+article p,
+.next > p,
+.record p {
+  color: var(--dim);
+  margin-top: 12px;
+}
+.pair,
+.reaction {
+  background: #0e2730;
+  padding: 15px 20px;
+  margin-top: 18px;
+  border-radius: 8px;
+}
+.pair span {
+  color: #bcd1d6;
+  font-size: 13px;
+  flex: 1;
+}
+.pair strong {
+  display: block;
+  font: 24px Georgia;
+  color: var(--ink);
+  margin-top: 4px;
+}
+.pair span + span {
+  border-left: 1px solid #315059;
+  padding-left: 20px;
+}
+.reaction {
+  font: clamp(15px, 1.3vw, 19px) Plex;
+  letter-spacing: -0.04em;
+  color: var(--mint);
+  text-align: center;
+}
+.small,
+details {
+  font-size: 14px;
+}
+summary {
+  cursor: pointer;
+  color: var(--mint);
+}
+#outcome {
+  color: var(--ink);
+}
+.next {
+  padding: 38px 0;
+  border-top: 1px solid var(--line);
+  margin-top: 30px;
+}
+.next h2 {
+  margin-bottom: 10px;
+}
+.next > p {
+  max-width: 75ch;
+}
+.paths {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 26px;
+}
+.paths a {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-decoration: none;
+}
+.paths a:hover {
+  background: #0e2730;
+}
+.paths span {
+  font-size: 26px;
+}
+.paths small {
+  display: block;
+  margin-top: 7px;
+  color: var(--dim);
+  font-size: 14px;
+}
+footer {
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+  white-space: normal;
+}
+.record {
+  max-width: 960px;
+}
+.record article section {
+  display: grid;
+  grid-template-columns: 155px 1fr;
+  gap: 24px;
+  padding: 30px 0;
+}
+.record .epoch {
+  color: var(--coral);
+}
+.record article a {
+  display: inline-block;
+  margin-top: 13px;
+  font-size: 14px;
+}
+.record .return {
+  display: inline-block;
+  margin: 25px 0;
+}
+@media (min-width: 831px) and (max-height: 630px) {
+  .instrument {
+    position: relative;
+    top: 0;
+  }
+}
+@media (max-width: 1000px) {
+  .history {
+    display: none;
+  }
+  .instrument {
+    padding: 14px;
+  }
+  #legend {
+    font-size: 11px;
+    gap: 12px;
+  }
+}
+@media (max-width: 830px) {
+  main {
+    padding: 0 18px 10px;
+  }
+  .study,
+  .paths {
+    display: block;
+  }
+  .paths a {
+    display: block;
+    margin: 10px 0;
+  }
+  .instrument {
+    top: 0;
+    box-shadow: 0 -10px var(--bg);
+    padding: 12px 14px;
+  }
+  .picture {
+    margin-top: 6px;
+  }
+  article {
+    padding-top: 25px;
+  }
+  canvas {
+    height: clamp(175px, 32svh, 310px);
+  }
+  .head button,
+  .head select {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+  .transport {
+    margin: 10px 0 3px;
+    gap: 6px;
+  }
+  #play {
+    font-size: 13px;
+    padding: 6px;
+    width: 64px;
+  }
+  #steps {
+    gap: 3px;
+    min-height: 32px;
+  }
+  #steps button {
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+  #story {
+    font-size: 13px;
+    margin: 5px 0 0;
+  }
+  .readout strong {
+    font-size: 19px;
+  }
+  .readout span {
+    font-size: 9px;
+  }
+  .below {
+    font-size: 13px;
+  }
+  .kicker,
+  .tag {
+    font-size: 10px;
+  }
+  .record article section {
+    display: block;
+  }
+  .record .epoch {
+    margin-bottom: 10px;
+  }
+  footer {
+    font-size: 12px;
+  }
+  .reaction {
+    padding: 12px 3px;
+  }
+  .pair {
+    padding: 12px;
+  }
+  h3 b {
+    margin-right: 9px;
+  }
+}
+@media (max-width: 830px) and (max-height: 670px) {
+  .instrument {
+    position: relative;
+  }
+  .readout span {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  #legend {
+    font-size: 10px;
+    gap: 9px;
+  }
+  #steps button {
+    padding: 5px 7px;
+  }
+  .tag {
+    letter-spacing: 0;
+  }
+  #story {
+    font-size: 12px;
+  }
+  .readout span {
+    display: none;
+  }
+}
+@media (max-width: 830px) {
+  article {
+    scroll-margin-top: 65svh;
+  }
+  article a,
+  summary {
+    scroll-margin-block-start: 68svh;
+  }
+}
+@media (min-width: 831px) and (max-height: 745px) {
+  canvas {
+    height: clamp(210px, 34vh, 260px);
+  }
+  .instrument {
+    padding: 12px;
+  }
+}
