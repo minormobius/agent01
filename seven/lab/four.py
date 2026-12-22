@@ -26,11 +26,12 @@
 #       A second call goes on with the step and the room the first stopped at (they are in the checkpoint);
 #       --dt0 and --rho0 give them for a checkpoint written before that.  A move that fails says why.
 #       --lp-minutes M: how long one linear programme may take (default 30); see ripen() for what happens when one
-#       runs out.
-import numpy as np, sys, json, time, os, argparse
+#       runs out.  --lp-tol T: solve each programme only to an optimality gap of T and without crossover (1e-4 is
+#       about ten times faster at 9 layers; every move is still settled and tested exactly as before).
+import numpy as np, sys, json, time, os, argparse, warnings
 import scipy.sparse as sp
 from scipy.sparse.linalg import lsqr
-from scipy.optimize import linprog
+from scipy.optimize import linprog, OptimizeWarning
 from scipy.spatial import cKDTree
 from geom import Mesh, pt_tri, seg_seg
 from disk import disk
@@ -39,6 +40,7 @@ from grow import bud
 WHY = ['']             # why the last move failed, for the log
 LATE = [False]         # ... and whether that was the programme running out of time, which says nothing about the sheet
 LPMIN = [30.0]         # minutes a programme may take (--lp-minutes)
+LPTOL = [0.0]          # --lp-tol: stop the programme at this optimality gap and skip its crossover (0: the solver's defaults)
 REACH = 1.0          # contacts further apart than this are not looked at; gaps in R^4 pass the 0.69 that R^3 never needed
 
 class MeshD(Mesh):
@@ -135,9 +137,16 @@ def lp_open(M, x, L, rho, reach, cap=None):
     nrm = g / dist[:, None]
     rows = np.repeat(np.arange(nC), 5 * D); cols = (D * I[:, :, None] + np.arange(D)).reshape(nC, 5 * D).ravel()
     J = sp.csr_matrix(((W[:, :, None] * nrm[:, None, :]).reshape(nC, 5 * D).ravel(), (rows, cols)), shape=(nC, D * V))
-    res = linprog(np.concatenate([np.zeros(D * V), [-1.0]]), A_ub=sp.hstack([-J, sp.csr_matrix(np.ones((nC, 1)))]).tocsr(), b_ub=dist,
-                  A_eq=sp.hstack([R, sp.csr_matrix((len(r), 1))]).tocsr(), b_eq=-r,
-                  bounds=[(-b, b) for b in np.repeat(box, D)] + [(None, cap)], method='highs-ipm', options=dict(time_limit=60 * LPMIN[0]))
+    # The programme only proposes a move: step() settles the lengths exactly and tests the gap and for crossings afterwards.
+    # So it need not be solved to the solver's default 1e-7, nor pushed to a vertex.  At 9 layers the interior-point
+    # method is within 1e-5 after 3 minutes and then spends 15 more getting to 1e-7 and far longer in crossover.
+    opts = dict(time_limit=60 * LPMIN[0])
+    if LPTOL[0]: opts.update(run_crossover='off', ipm_optimality_tolerance=LPTOL[0], optimality_tolerance=LPTOL[0])
+    with warnings.catch_warnings():
+        warnings.simplefilter('ignore', OptimizeWarning)          # "unrecognized options ... passed to HiGHS verbatim"
+        res = linprog(np.concatenate([np.zeros(D * V), [-1.0]]), A_ub=sp.hstack([-J, sp.csr_matrix(np.ones((nC, 1)))]).tocsr(), b_ub=dist,
+                      A_eq=sp.hstack([R, sp.csr_matrix((len(r), 1))]).tocsr(), b_eq=-r,
+                      bounds=[(-b, b) for b in np.repeat(box, D)] + [(None, cap)], method='highs-ipm', options=opts)
     LATE[0] = res.status == 1
     if res.status != 0: WHY[0] = (f'the programme ran out of its {LPMIN[0]:g} minutes' if LATE[0] else f'no programme (status {res.status})') + f', {nC} contacts'; return None, nC
     return res.x[:D * V].reshape(V, D), nC
@@ -324,8 +333,8 @@ if __name__ == '__main__':
     p.add_argument('--widen', type=int, default=200); p.add_argument('--upto', type=int, default=0)
     p.add_argument('--amp', type=float, default=0.0); p.add_argument('--seed', type=int, default=0); p.add_argument('--moves', type=int, default=120)
     p.add_argument('--cap', type=float, default=0.0); p.add_argument('--push', action='store_true')
-    p.add_argument('--dt0', type=float, default=0.0); p.add_argument('--rho0', type=float, default=0.0); p.add_argument('--slack', type=float, default=1.0); p.add_argument('--lp-minutes', type=float, default=30.0)
-    a = ap.parse_args(); a.out = os.path.join(os.environ.get('SEVEN_DATA', ''), a.out); LPMIN[0] = getattr(a, 'lp_minutes', 30.0)
+    p.add_argument('--dt0', type=float, default=0.0); p.add_argument('--rho0', type=float, default=0.0); p.add_argument('--slack', type=float, default=1.0); p.add_argument('--lp-minutes', type=float, default=30.0); p.add_argument('--lp-tol', type=float, default=0.0)
+    a = ap.parse_args(); a.out = os.path.join(os.environ.get('SEVEN_DATA', ''), a.out); LPMIN[0] = getattr(a, 'lp_minutes', 30.0); LPTOL[0] = getattr(a, 'lp_tol', 0.0)
     if not os.path.isabs(a.sheet) and not os.path.exists(a.sheet):
         for base in (os.environ.get('SEVEN_DATA', ''), os.path.dirname(os.path.abspath(__file__))):
             if os.path.exists(os.path.join(base, a.sheet)): a.sheet = os.path.join(base, a.sheet); break

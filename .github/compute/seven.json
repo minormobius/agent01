@@ -1,30 +1,36 @@
 {
- "run": "four-11",
- "why": "Four dimensions, eleventh queue. Round four-10: the chain held at 0.25 widened its nine-layer sheet to 0.249 and is done (wide4_9.json; dropped from the queue). Seed 2 of held-at-0.35 went 64% to 81% of layer 9 and the fast chain 36% to 53%; held at 0.5 went 39% to 43% and held at 0.6 39% to 45%, their programmes having 440,000 contacts and more. Six programmes ran out of the 45 minutes (14 ran out of 30 the round before); one step of 0.072 on the fast chain had no programme at all, which cost 24 seconds. Four chains resume, one to a runner, all with --upto 9: no chain starts a tenth layer.",
+ "run": "four-12",
+ "why": "Four dimensions, twelfth queue. Round four-11 was slow: seed 2 of held-at-0.35 went 81% to 86% of layer 9, the fast chain 53% to 61%, held at 0.5 and 0.6 gained 1% and 0.2%; 12 programmes ran out of 45 minutes and the ones that finished took 41 to 43. The time goes on precision nobody uses: replaying one step of seed 2 here, the interior-point method was within 1e-5 of the optimum after 3 minutes, took 18 to reach the default 1e-7, and with crossover was nowhere near done when stopped at 25. A programme only proposes a move, which is then settled and tested exactly, so --lp-tol 1e-4 stops it there and skips crossover: the same step solved in 207 seconds and was accepted (gap 0.352, no crossing). All four chains resume with it, --upto 9. With moves at this price a tenth layer (76,616 corners) is affordable to try, so the finished chain held at 0.25 goes on with --upto 10.",
  "minutes": 330,
  "groups": [
   {
    "name": "nine-b",
    "cmds": [
-    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 9 --minutes 310 --dmax 0.05 --slack 0.95 --lp-minutes 45 --cap 0.35 --seed 2 --out four/a-cap35-s2"
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 9 --minutes 310 --dmax 0.05 --slack 0.95 --lp-minutes 45 --lp-tol 1e-4 --cap 0.35 --seed 2 --out four/a-cap35-s2"
    ]
   },
   {
    "name": "nine-c",
    "cmds": [
-    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 9 --minutes 310 --dmax 0.1 --slack 0.95 --lp-minutes 45 --cap 0.35 --out four/a-cap35-fast"
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 9 --minutes 310 --dmax 0.1 --slack 0.95 --lp-minutes 45 --lp-tol 1e-4 --cap 0.35 --out four/a-cap35-fast"
    ]
   },
   {
    "name": "eight",
    "cmds": [
-    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 9 --minutes 310 --dmax 0.05 --slack 0.95 --lp-minutes 45 --cap 0.5 --out four/b-cap50"
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 9 --minutes 310 --dmax 0.05 --slack 0.95 --lp-minutes 45 --lp-tol 1e-4 --cap 0.5 --out four/b-cap50"
    ]
   },
   {
    "name": "nine-a",
    "cmds": [
-    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 9 --minutes 310 --dmax 0.05 --slack 0.95 --lp-minutes 45 --cap 0.6 --out four/b-cap60"
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 9 --minutes 310 --dmax 0.05 --slack 0.95 --lp-minutes 45 --lp-tol 1e-4 --cap 0.6 --out four/b-cap60"
+   ]
+  },
+  {
+   "name": "ten",
+   "cmds": [
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 10 --minutes 310 --dmax 0.05 --slack 0.95 --lp-minutes 45 --lp-tol 1e-4 --cap 0.25 --out four/b-cap25"
    ]
   }
  ]
