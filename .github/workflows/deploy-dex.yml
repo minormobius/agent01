@@ -1,0 +1,53 @@
+name: Deploy Minodex (dex.mino.mobi)
+
+on:
+  push:
+    branches: ['codex/minodex']
+    paths:
+      - 'dex/**'
+      - '.github/workflows/deploy-dex.yml'
+      - 'scripts/route-dns.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dex
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check reader and archive
+        run: |
+          node --check wiki.js
+          node archive.selftest.mjs
+      - name: Install Wrangler
+        run: npm install --no-save wrangler@4
+      - name: Ensure DNS for plain routes
+        run: node ../scripts/route-dns.mjs wrangler.jsonc --apply
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_DNS_TOKEN: ${{ secrets.CLOUDFLARE_DNS_TOKEN }}
+      - name: Deploy worker and assets
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Verify the public wiki and archive
+        run: |
+          for attempt in {1..12}; do
+            if curl -fsS --max-time 15 https://dex.mino.mobi/ | grep -q '<title>Minodex' &&
+              curl -fsS --max-time 15 https://dex.mino.mobi/wiki.js | cmp - wiki.js &&
+              curl -fsS --max-time 30 https://dex.mino.mobi/archive.json | cmp - archive.json; then
+              echo "Minodex is live at https://dex.mino.mobi/"
+              exit 0
+            fi
+            sleep 8
+          done
+          exit 1

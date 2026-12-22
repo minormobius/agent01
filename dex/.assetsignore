@@ -1,0 +1,10 @@
+CLAUDE.md
+tools/
+*.selftest.mjs
+wrangler.jsonc
+.wrangler/
+node_modules/
+package*.json
+repo/
+tree
+log

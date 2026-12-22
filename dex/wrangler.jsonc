@@ -1,0 +1,8 @@
+{
+  "name": "dex",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "." },
+  "routes": [
+    { "pattern": "dex.mino.mobi/*", "zone_name": "mino.mobi" }
+  ]
+}

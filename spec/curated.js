@@ -60,7 +60,7 @@ window.SPEC_CURATED = {
     ink: 'generative', studio: 'generative',
     aub: 'games', fluoddity: 'games', cards: 'games', human: 'games',
     foam: 'games', farm: 'games', 'farm-next': 'games', words: 'games', hopper: 'games',
-    moji: 'reference', uni: 'reference', unit: 'reference', fix: 'reference',
+    dex: 'reference', moji: 'reference', uni: 'reference', unit: 'reference', fix: 'reference',
     atlas: 'science',
     eu: 'science',
     read: 'reading', rite: 'reading', chat: 'reading', tape: 'reading', judgment: 'reading', folio: 'reading',

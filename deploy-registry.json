@@ -2144,6 +2144,22 @@
       ],
       "note": "Papers as AT Protocol records. A paper's source, close to what its authors wrote (Pandoc Markdown with TeX math and citations), lives in the authors' own repository with every figure and data file beside it as a blob… (full description: rxiv/CLAUDE.md)",
       "status": "NEW (2026-12-07): route surface from birth. Owned by claude/hopeful-carson-z6wo62."
+    },
+    {
+      "surface": "dex",
+      "dir": "dex",
+      "endpoint": "dex.mino.mobi",
+      "type": "frontend",
+      "branch": "codex/minodex",
+      "uses": [],
+      "provides": null,
+      "paths": [
+        "dex/**",
+        ".github/workflows/deploy-dex.yml",
+        "scripts/route-dns.mjs"
+      ],
+      "note": "Minodex, the static wiki of mino.mobi. Searchable articles, Git history, public Bluesky posts and cross-references. No bindings or build step.",
+      "status": "Plain route dex.mino.mobi/*, owned by codex/minodex."
     }
   ],
   "unmanaged": {

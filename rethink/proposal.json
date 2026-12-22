@@ -2216,6 +2216,10 @@
           "action": "fold"
         },
         {
+          "u": "dex.mino.mobi",
+          "action": "new"
+        },
+        {
           "u": "mino.mobi/orrery",
           "action": "new",
           "note": "in the backlog since it was built"
@@ -2231,7 +2235,7 @@
           "note": "the issue tracker and the stumble portal; it is about the site"
         }
       ],
-      "blurb": "The site about itself: the spec sheet, the office map, the repo's own statistics, the orrery, and the audit that produced this page.",
+      "blurb": "The site about itself: Minodex, the spec sheet, the office map, the repo's own statistics, the orrery, and the audit that produced this page.",
       "wing": "about"
     },
     {
