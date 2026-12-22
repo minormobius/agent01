@@ -1,0 +1,9 @@
+$ python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 12 --minutes 310 --dmax 0.05 --slack 0.95 --lp-minutes 45 --cap 0.6 --out four/b-cap60
+resuming at 0.39317 grown after 63 moves, step 2.8e-02, room 0.55
+  move    65 l grown 0.42130 gap 4.206e-01 step 2.8e-02 contacts 393050 room 0.93 (2358s)
+  move    67 failed at step 4.2e-02, room 1.21: the programme ran out of its 45 minutes, 438668 contacts (6376s)
+  move    69 failed at step 2.1e-02, room 1.57: the programme ran out of its 45 minutes, 448892 contacts (10697s)
+  move    71 l grown 0.43184 gap 4.316e-01 step 1.1e-02 contacts 448561 room 2.65 (13730s)
+  move    73 l grown 0.44766 gap 4.409e-01 step 1.6e-02 contacts 472457 room 4.48 (16648s)
+
+[cut at the deadline, 330 min]

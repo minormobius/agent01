@@ -1,0 +1,6 @@
+$ python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 9 --minutes 310 --dmax 0.05 --slack 0.95 --lp-minutes 45 --cap 0.25 --out four/b-cap25
+resuming at 1.00000 grown after 152 moves
+GROWN: 9 layers in R^4, 29261 corners, 40432 triangles, edge error 8.9e-16, crossings 0, smallest gap 0.2423, extent in each direction 12.98 13.20 13.11 9.05 (32s)
+  widen 0 gap 0.2459 contacts 126979 (935s)
+  widen 5 gap 0.2490 contacts 121997 (5216s)
+WIDENED: 9 layers in R^4, 29261 corners, 40432 triangles, edge error 2.9e-15, crossings 0, smallest gap 0.2490, extent in each direction 12.96 13.23 13.08 9.08 (5295s)
