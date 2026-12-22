@@ -246,6 +246,15 @@ page and the audit still use the 0.0832 one.
   and both moves were accepted (lengths to 9e-16, no crossing, gap 0.3519 and 0.3509). Checked on a 5-layer run
   (`verify4.py`: 0 of 34,208 pairs meeting). The earlier bullets on timeouts stand as a record of what the log showed;
   this is their cause.
+  On the runners (`four-12`): the chain at 86% finished the layer in 16 minutes, nine moves of about 100 s each,
+  where the round before had made three moves in 5.5 hours; the fast chain went from 61% to done in 2.6 hours. Most
+  moves take 80 to 500 s. Some still take 25 to 50 minutes, in runs of several moves at one stretch of a layer (held at
+  0.5 between 50% and 55%), and five ran out of the 45 minutes; why those programmes are slow is not known. Two
+  failed with HiGHS status 4 (stopped without meeting the tolerance), which costs what a failed step costs.
+- **A new layer starts slowly, and the grower was making it slower.** The tenth layer budded at a gap of 0.007. Its
+  first steps (0.002, 0.001, ...) had no programme, and between tries the grower ran a widening programme of 25 minutes
+  that gained nothing, six times. The first step to work was 3e-5, three hours in. From there the step grows by half a
+  move. A widening programme that gains nothing is now skipped for three steps (`noopen`), as one that runs out was.
 
 `verify4.py` checks a sheet pair against pair with its own distance routine (all 49 pairs of faces of two
 triangles). It reproduces 0.58928 for the 3D five-layer sheet and agrees with `four.py` on every sheet below.
@@ -260,7 +269,8 @@ What it found on 2026-12-19, first day:
 | 6 | 0.312 | 0.817 (0.809 from the unzip start) | 0.350 |
 | 7 | 0.083 (0.090) | 0.722 (the R^3 sheet lifted and opened on a runner until it stopped gaining; 0.707 from another start). Grown from 3 layers with the gap free: stuck at 70 to 75% grown, gap 0.62 to 0.64, in two runner rounds | 0.350; held at 0.5: 0.4995 |
 | 8 | none | | **0.348, 0.350, 0.349** on three runner chains (seeds 0, 1, 2), 69 moves for the layer; 0.2496 held at 0.25. **Held at 0.5: 0.498** (finished in `four-4`, 0 of 1,703,957 pairs meeting, 8.7 edge lengths thick along w). **Held at 0.6: 0.597** (finished in `four-6`, 0 of 1,291,413 pairs meeting, 9.1 edge lengths thick along w; its steps fell to 0.014 in `four-4` and came back) |
-| 9 | none | | **Held at 0.25: 0.249** (grown in round `four-9`, about 37 hours of runner time on the layer, and widened in `four-10` in six moves; 40,432 triangles on 29,261 corners, **0 of 10,819,296 pairs meeting**, edges unit to 2.9e-15, 9.08 edge lengths thick along w). As first grown, before widening, it stood at 0.242 (0 of 10,921,976). The other chains are still on the layer after `four-11`: held at 0.35, seed 2 at 86% (gap 0.337) and the fast chain at 61% (0.339); held at 0.5 at 44% (0.436); held at 0.6 at 45% (0.443). Seeds 0 and 1 of held-at-0.35 were dropped at 34% and 32% after `four-8` |
+| 9 | none | | **Held at 0.25: 0.249** (grown in round `four-9`, about 37 hours of runner time on the layer, and widened in `four-10` in six moves; 40,432 triangles on 29,261 corners, **0 of 10,819,296 pairs meeting**, edges unit to 2.9e-15, 9.08 edge lengths thick along w). As first grown, before widening, it stood at 0.242 (0 of 10,921,976). **Held at 0.35: two more nine-layer sheets**, finished in `four-12` by seed 2 (gap 0.356 by the grower's count) and by the fast chain (0.351); their independent checks are running as this is written. Still on the layer after `four-12`: held at 0.5 at 65% (gap 0.501) and held at 0.6 at 56% (0.536). Seeds 0 and 1 of held-at-0.35 were dropped at 34% and 32% after `four-8` |
+| 10 | | | begun in `four-12` from the sheet held at 0.25: 105,875 triangles on 76,616 corners, budded at size 0.07 with a gap of 0.007; 0.1% grown, gap 0.009, steps of 0.0004 and rising. `four-13` goes on, and starts a second from seed 2's sheet held at 0.35 |
 
 Kept in `sheets/`, each passing `verify4.py`: `four_unzipped_6.json` (0.80898, 0 of 81,973 pairs meeting),
 `four_lifted_7.json` (0.70686, 0 of 333,083; runner round `four-1`), `four_lifted_7b.json` (0.72226, 0 of 323,481;
@@ -275,7 +285,7 @@ a gap of 0.8 cannot last past layer 12, 0.5 past 15, 0.35 past 17. **These are f
 about for ever in R^4.**
 
 Cost: the linear programme at 8 layers (44,692 unknowns) takes 100 to 270 s a move and about 800 s at 9 layers, so
-layers 8 and up are runner work (`four-1` to `four-11` done, `four-12` in the queue: the four chains on layer 9 with `--lp-tol 1e-4`, and the chain held at 0.25 going on to a tenth layer, 105,875 triangles on 76,616 corners). "Held at 0.35" names the target: the eight-layer sheets reach 0.348 to 0.350. Unzip in R^4 at 7 layers and more did
+layers 8 and up are runner work (`four-1` to `four-12` done, `four-13` in the queue: two chains on layer 9 and two on layer 10). "Held at 0.35" names the target: the eight-layer sheets reach 0.348 to 0.350. Unzip in R^4 at 7 layers and more did
 not get going on the runners in 5.5 hours (the fanned copies are all within reach of each other) and is dropped. A least-squares move without the programme exists (`--push`);
 it is quicker a move and holds the gap worse, and is off by default.
 

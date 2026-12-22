@@ -265,7 +265,7 @@ def ripen(a, M, x, L0, tau, moves, deadline, ck, status, n1, t0, dt=None, rho=No
     and the number of moves.
     A programme that runs out of time (LATE) is not a failure of the sheet: the step is halved for the retry, the room is
     left alone, and steps stay under three quarters of the one that was too slow (`ceil`, which eases by a tenth with each
-    move made).  A widening programme that runs out is not tried again for three steps: it would be the same programme."""
+    move made).  A widening programme that runs out, or gains nothing, is not tried again for three steps."""
     L = lambda t: (1 - t) * L0 + t; cap = a.cap or None
     top = cap + 0.15 if cap else 1.2; g = gap_of(M, x, 0.0, top); rho = rho or 2.0; ceil = min(ceil or a.dmax, a.dmax); dt = min(dt or 0.002, ceil); fails = 0; noopen = 0; last = time.time(); span = np.maximum(1 - L0, 1e-9).max()
     while tau < 1:
@@ -276,8 +276,8 @@ def ripen(a, M, x, L0, tau, moves, deadline, ck, status, n1, t0, dt=None, rho=No
             y, nC, gy = step(M, x, L(tau), rho, g, 1.0, cap, 'push' if cap and a.push else 'lp'); moves += 1
             if y is None:
                 print(f'  move {moves:5d} did not widen, room {rho:.2f}: {WHY[0]} ({time.time()-t0:.0f}s)', flush=True)
-                if LATE[0]: noopen = 3
-                else: rho = max(rho / 2, 0.05)
+                noopen = 3            # the next would be the same programme, or nearly: at 10 layers each is 25 minutes
+                if not LATE[0]: rho = max(rho / 2, 0.05)
                 break
             gain = gy / g; x, g = y, gy; rho = min(rho * 1.3, 8)
             if gain < 1.02: break

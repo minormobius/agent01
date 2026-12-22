@@ -1,20 +1,8 @@
 {
- "run": "four-12",
- "why": "Four dimensions, twelfth queue. Round four-11 was slow: seed 2 of held-at-0.35 went 81% to 86% of layer 9, the fast chain 53% to 61%, held at 0.5 and 0.6 gained 1% and 0.2%; 12 programmes ran out of 45 minutes and the ones that finished took 41 to 43. The time goes on precision nobody uses: replaying one step of seed 2 here, the interior-point method was within 1e-5 of the optimum after 3 minutes, took 18 to reach the default 1e-7, and with crossover was nowhere near done when stopped at 25. A programme only proposes a move, which is then settled and tested exactly, so --lp-tol 1e-4 stops it there and skips crossover: the same step solved in 207 seconds and was accepted (gap 0.352, no crossing). All four chains resume with it, --upto 9. With moves at this price a tenth layer (76,616 corners) is affordable to try, so the finished chain held at 0.25 goes on with --upto 10.",
+ "run": "four-13",
+ "why": "Four dimensions, thirteenth queue. Round four-12, the first with --lp-tol 1e-4: both chains held at 0.35 finished nine layers (seed 2 in 16 minutes from 86%, at about 100 seconds a move against 41 to 43 minutes the round before; the fast chain from 61% in 2.6 hours), held at 0.5 went 44% to 65% and held at 0.6 45% to 56%. The chain held at 0.25 budded a tenth layer (76,616 corners) and is 0.1% into it: two thirds of its round went on steps too large for a gap of 0.008 and on widening programmes of 25 minutes that gained nothing, so a widening programme that gains nothing is now skipped for three steps, as one that runs out already was. This round: the two unfinished nine-layer chains, and two chains on a tenth layer (held at 0.25, and seed 2 of held-at-0.35 from its new nine-layer sheet).",
  "minutes": 330,
  "groups": [
-  {
-   "name": "nine-b",
-   "cmds": [
-    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 9 --minutes 310 --dmax 0.05 --slack 0.95 --lp-minutes 45 --lp-tol 1e-4 --cap 0.35 --seed 2 --out four/a-cap35-s2"
-   ]
-  },
-  {
-   "name": "nine-c",
-   "cmds": [
-    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 9 --minutes 310 --dmax 0.1 --slack 0.95 --lp-minutes 45 --lp-tol 1e-4 --cap 0.35 --out four/a-cap35-fast"
-   ]
-  },
   {
    "name": "eight",
    "cmds": [
@@ -31,6 +19,12 @@
    "name": "ten",
    "cmds": [
     "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 10 --minutes 310 --dmax 0.05 --slack 0.95 --lp-minutes 45 --lp-tol 1e-4 --cap 0.25 --out four/b-cap25"
+   ]
+  },
+  {
+   "name": "ten-b",
+   "cmds": [
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 10 --minutes 310 --dmax 0.05 --slack 0.95 --lp-minutes 45 --lp-tol 1e-4 --cap 0.35 --seed 2 --out four/a-cap35-s2"
    ]
   }
  ]
