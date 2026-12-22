@@ -20,16 +20,18 @@ const strain=strains[+slot];
 let count=0;
 const rows=T.map(hot=>Q.map(feed=>seeds.map(seed=>{
  const out=[];
- let prev=0,stone=0;
+ let prev=0,stone=0,oxygen=0,fixed=0,energy=0;
  const result=life({...strain,feed,hot,seed,surge:0,days:1095,stride:365},(w,day,q,h)=>{
    if(!day)return;
    const live=w.bands.filter(b=>b.carbon>0);
    const mass=w.precip-w.dissolved-w.discard;
-   out.push([+(live.length>0&&q.worst<50),w.credit-prev,mass-stone,w.q/feed,live.length,w.links.length,q.worst]);
+   out.push([+(live.length>0&&q.worst<50),w.credit-prev,mass-stone,w.q/feed,live.length,w.links.length,q.worst,
+      w.oxygen-oxygen,w.fixedC-fixed,w.integral-energy]);
+   oxygen=w.oxygen;fixed=w.fixedC;energy=w.integral;
    prev=w.credit;stone=mass;
  });
  if(result.capped)throw Error('band limit');
- while(out.length<3)out.push([0,0,0,1,0,0,0]);
+ while(out.length<3)out.push([0,0,0,1,0,0,0,0,0,0]);
  if(++count%30===0)console.log(slot,count,hot);
  return out;
 })));

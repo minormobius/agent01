@@ -92,6 +92,10 @@ export function chart(canvas,pick){
      const [x,y]=spots[i],b=F[i],size=wide?1:.72;
      const col=flow?(b.q<.01?'#47717a':b.t>100?'#ffaf5b':b.t>55?'#ffda9a':'#83d3eb'):b.strain>=0?colors[b.strain]:b.ever||S[i].ruin?'#97a3a6':'#4d777b';
      const r=(flow?2+Math.sqrt(b.q*.16):b.strain<0?3:3.4+2.5*b.cover)*size;
+     if(!flow&&b.shoal>1){
+       const ring=r+Math.min(12,1+.23*Math.sqrt(b.shoal))*size;
+       circle(x,y,ring,'#ff85612a','#ff9375b8')
+     }
      circle(x,y,r,col,'#041b24');
      if(i===selected){
        circle(x,y,r+4,null,'#fff');const dx=x>w-80?-33:30,dy=y<top+44?31:-26;

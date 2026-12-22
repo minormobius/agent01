@@ -19,16 +19,19 @@ for name in ('mono','inter'):
 html=(site/'index.html').read_text().replace('../../mark.svg',embed(eu/'public/mark.svg','image/svg+xml'))
 html=html.replace('<link rel="stylesheet" href="field.css">','<style>'+css+'</style>')
 html=html.replace('href="field.pdf" target="_blank" rel="noopener"','download="'+stem+'.pdf" href="'+embed(site/'field.pdf','application/pdf')+'"')
+html=html.replace('href="krill.pdf" target="_blank" rel="noopener"','download="Europa-976-krill.pdf" href="'+embed(site/'krill.pdf','application/pdf')+'"')
 js='window.inlineWorker='+json.dumps(bundle('engine.mjs'))+';\n'+bundle('app.mjs')
 html=html.replace('<script type="module" src="app.mjs"></script>','<script>'+js.replace('</script','<\\/script')+'</script>\n<script type="text/plain" id="licenses">'+licenses+'</script>')
 (out/(stem+'.html')).write_text(html)
 shutil.copyfile(site/'field.pdf',out/(stem+'.pdf'))
+shutil.copyfile(site/'krill.pdf',out/'Europa-976-krill.pdf')
 if not (here/'README.md').is_file():sys.exit()
 archive=out/(stem+'.zip')
 with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=7) as z:
     for ext in ['html','pdf','mp4']:
         f=out/(stem+'.'+ext)
         if f.exists():z.write(f,f.name)
+    z.write(out/'Europa-976-krill.pdf','Europa-976-krill.pdf')
     z.write(here/'README.md','README.md')
     folders=[site,eu/'public/vent/lib',here]
     files=[p for folder in folders for p in folder.iterdir() if p.is_file() and not p.name.startswith('Europa-')]

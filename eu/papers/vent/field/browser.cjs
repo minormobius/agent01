@@ -42,6 +42,14 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   assert.equal(fs.readFileSync(await file.path(),'utf8').split('\n').length,302);
   await click('#export form button');await click('#guide');await click('#methods form button');
   await click('[data-tab=trial]');await click('#reset');await wait();
+  await click('[data-tab=grazers]');await click('#introduce');await wait();
+  assert.equal(await t('#herd'),'2,000');
+  await p.locator('#year').fill('90');assert.equal(await t('#herd'),'10,479');
+  await click('#find');assert.match(await t('#patch'),/B01/);
+  assert.match(await t('#budget'),/24.8%/);
+  await click('#adjust summary');await p.locator('#oxygen').fill('0');
+  await click('#introduce');await wait();assert.equal(await t('#herd'),'0');
+  await click('#remove');await wait();assert.equal(await t('#herd'),'0');
   if(phone)for(const [width,height] of [[320,600],[390,844],[800,400]]){await p.setViewportSize({width,height});await wait()}
   console.log('Field lab passed',offline?'offline':'served',phone?'touch / fallback':'WebGL')
  }finally{await b.close()}

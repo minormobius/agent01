@@ -112,3 +112,20 @@ form{float:right}form button{font-size:27px;line-height:1;min-height:26px}
 @media(max-height:420px) and (min-width:650px){
  #clock{padding-block:3px}.base{display:none}
 }
+nav{justify-content:space-between;gap:9px}
+nav [data-tab=grazers],nav [data-tab=grazers][aria-pressed=true],#herd{color:#ff997a}
+#grazers .micro{font:11px var(--mono);color:var(--faint);margin:3px 0 15px}
+#grazers .stats b{font-size:clamp(19px,1.64vw,24px)}
+#biomass{width:100%;height:118px;cursor:crosshair;display:block}
+.keyline{display:flex;gap:16px;font-size:12px;margin:16px 0 5px;color:var(--mint)}
+.keyline span:first-child{color:#ff997a}
+#adjust{border-block:1px solid var(--line);margin:12px 0;padding:12px 0}
+#adjust summary{cursor:pointer;font-size:14px}
+#adjust label{margin:9px 0 0}
+#adjust input[type=range]{width:100%;height:24px}
+#limiter{font:12px var(--mono);color:var(--sun)}
+#study{color:var(--mint);font-size:13px}
+#budget{margin:8px 0 15px;color:var(--faint);font-size:13px}
+#budget .line{padding:5px 0;border-bottom:1px solid var(--line)}
+#budget b{color:var(--ink);font:12px var(--mono);text-align:right}
+@media(max-width:800px){#biomass{height:80px}#grazers .micro{font-size:10px;margin-bottom:6px}.keyline{margin-top:9px}#grazers .gap{margin-top:4px}#grazers .stats b{font-size:18px}}

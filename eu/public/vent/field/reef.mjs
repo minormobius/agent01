@@ -1,3 +1,4 @@
+import {swarm} from './swarm.mjs';
 import * as T from '../lib/three.mjs';
 import {OrbitControls} from '../lib/orbit.mjs';
 import {height,fault} from './field.mjs';
@@ -139,7 +140,7 @@ export function reef(canvas,pick){
  flakes.setAttribute('position',new T.Float32BufferAttribute(dust,3));
  const mist=new T.Points(flakes,new T.PointsMaterial({color:0xa7deef,size:.061,transparent:true,depthWrite:false,opacity:.42,blending:T.AdditiveBlending}));
  scene.add(mist);
- const shelf=new T.Group();scene.add(shelf);
+ const animals=swarm(scene);const shelf=new T.Group();scene.add(shelf);
  const shapes=Array.from({length:6},(_,j)=>cluster(j));
  const rockMap=texture();rockMap.repeat.set(1.2,3);
  const stone=new T.MeshPhongMaterial({map:rockMap,vertexColors:true,flatShading:true,side:T.DoubleSide,shininess:14,specular:0x394843});
@@ -214,7 +215,7 @@ export function reef(canvas,pick){
      p.visible=d<72&&p.material.uniforms.force.value>.02;lit[k].visible=frame[k].strain>=0&&d<86;
      p.material.uniforms.clock.value=t+k*3.17
    }
-   mist.rotation.y=t*.003;renderer.render(scene,camera);dirty=false;
+   animals(t,run.R.sites,frame,camera);mist.rotation.y=t*.003;renderer.render(scene,camera);dirty=false;
    const p=vec.copy(hot[selected].position).project(camera);
    return {x:canvas.clientWidth*(1+p.x)*.5,y:canvas.clientHeight*(1-p.y)*.5,visible:p.z<1}
  }

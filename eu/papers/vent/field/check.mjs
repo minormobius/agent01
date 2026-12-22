@@ -61,3 +61,32 @@ for(const run of [A,B,p,q,simulate({plumbing:'sealed'}),simulate({biology:false}
  }
 }
 console.log('Verified lattice responses, six-node mass balance, enthalpy, mineral inventory, parentage and paired closure tests.');
+
+import {ration,move,carbon,assimilation} from '../../../public/vent/field/grazing.mjs';
+const diet=ration(2);
+ok(diet.food,.9093131);ok(diet.gas,2.060040178);
+const load=[0,12,63,224,0,14],moved=move(load,[12,77,0,85,45,0],.43);
+ok(moved.reduce((a,b)=>a+b),load.reduce((a,b)=>a+b));
+const K=simulate({krill:2000});
+ok(K.sample.slice(100,300).reduce((a,b)=>a+b.meanKrill,0)/200,12309.8,.1);
+ok(K.sample[50].krill,2000);
+assert.equal(K.sample[50].surplusC,A.sample[50].surplusC);
+for(const r of [K,simulate({krill:100000,oxygen:.02}),simulate({krill:2000,access:1,oxygen:1}),simulate({krill:25,access:0}),simulate({krill:30,oxygen:0}),simulate({krill:5,biology:false})]){
+ for(let i=0;i<years;i++){
+  const row=r.sample[i],patches=r.frames[i];
+  assert(row.consumerError<1e-6);
+  ok(row.eatenC,patches.reduce((v,p)=>v+p.eaten,0));
+  ok(row.surplusC,patches.reduce((v,p)=>v+p.food,0));
+  ok(row.eatenC*assimilation,row.newC+row.respiredC);
+  ok(row.spentO2,1.428*row.respiredC/.48);
+  ok((row.endKrill-row.krill)*carbon,row.newC-row.lostC);
+  if(i!==49)ok(r.sample[i+1].krill,row.endKrill);
+  assert(row.extractedW<=row.output+.0001&&row.spentO2<=r.o.oxygen*row.netO2+1e-7);
+  for(const p of patches)assert(p.eaten<=p.food*r.o.access+1e-8);
+  if(i<50)assert.equal(row.krill,0)
+ }
+ if(!r.o.access||!r.o.oxygen||!r.o.biology)assert.equal(r.sample[51].krill,0)
+}
+const cut=simulate({cut:1});
+assert.equal(cut.births.filter(b=>b.y>50).length,0);
+console.log('Verified food and oxygen limits, no-immigration cases, movement, mortality and tissue production.');

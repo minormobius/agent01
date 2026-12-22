@@ -1,3 +1,4 @@
+import {consumerUI,bounds} from './shoal-panel.mjs';
 import {history as timeline} from './history.mjs';
 import {defaults,labels,code,years,names,count} from './field.mjs';
 import {reef,colors} from './reef.mjs';
@@ -9,7 +10,7 @@ const ids=['seed','plumbing','flow'];
 const bundled=window.inlineWorker?URL.createObjectURL(new Blob([window.inlineWorker],{type:'text/javascript'})):null;
 const params=new URLSearchParams(location.search),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ranges=[['heat','Source heat',.2,1,.01,1],['scale','Mineral deposition',0,3,.05,1],['reach','Transport distance',5,100,1,42],['scour','Spalling frequency',0,3,.1,1]];
-const limits={seed:[1,999999],flow:[-1,1],plug:[-1,95],when:[0,300]};
+const limits={...bounds,seed:[1,999999],flow:[-1,1],plug:[-1,95],when:[0,300]};
 $('ranges').innerHTML=ranges.map(([k,label,a,b,d])=>{
  limits[k]=[a,b];
  return '<label for="'+k+'">'+label+'<output id="'+k+'Out"></output></label><input id="'+k+'" type="range" min="'+a+'" max="'+b+'" step="'+d+'">'
@@ -17,13 +18,28 @@ $('ranges').innerHTML=ranges.map(([k,label,a,b,d])=>{
 const read=(k,lo,hi,v)=>params.has(k)&&Number.isFinite(+params.get(k))?clip(+params.get(k),lo,hi):v;
 const config={...defaults};
 for(const [k,[a,b]] of Object.entries(limits)){
- const x=read(k,a,b,defaults[k]);config[k]=['seed','flow','plug','when'].includes(k)?Math.round(x):x
+ const x=read(k,a,b,defaults[k]);config[k]=['seed','flow','plug','when','krill','release'].includes(k)?Math.round(x):x
 }
 for(const k of ['biology','feedback'])if(params.get(k)==='false')config[k]=false;
 if(['independent','sealed'].includes(params.get('plumbing')))config.plumbing=params.get('plumbing');
-let year=Math.floor(read('year',0,300,0)),site=Math.floor(read('site',0,95,16));
+let year=Math.floor(read('year',0,300,config.krill?Math.min(300,config.release+40):0)),site=Math.floor(read('site',0,95,16));
 let layer='reef',tab='field',run,series,worker,playing=false,spin=false,dirty=true,comparing=false;
 let web=null;
+const grazing=consumerUI(v=>{
+ if(!run)return;
+ const opt={...run.o,...v};
+ const first=opt.krill&&(!run.o.krill||year<opt.release||run.o.release!==opt.release);
+ if(first)year=opt.release;
+ launch(opt,!!first&&!reduced,false,'grazers',!!first);
+},()=>{
+ if(!run)return;
+ const i=bestPatch();
+ if(!web)display('map');
+ choose(i,true)
+},seek);
+function bestPatch(){
+ const f=run.frames[year];return f.reduce((k,v,i)=>v.shoal>f[k].shoal?i:k,0)
+}
 const map=chart($('map'),choose);
 const drawHistory=timeline($('map'),(i,y)=>{site=i;seek(y)});
 try{web=reef($('gl'),choose)}catch(e){console.info('Map renderer selected',String(e))}
@@ -35,6 +51,7 @@ function output(k){
  text(k+'Out',k==='heat'?Math.round(100*val)+'% · '+Math.round(4+195*val)+' °C':k==='reach'?val+' m':num(val,2)+'×')
 }
 function populate(o){
+ grazing.populate(o);
  for(const k of ids)$(k).value=o[k];
  $('effect').value=!o.biology?'bare':o.feedback?'active':'passive';
  for(const [k] of ranges){$(k).value=o[k];output(k);$(k).oninput=()=>output(k)}
@@ -54,7 +71,7 @@ function display(k){
 }
 function panel(k){
  tab=k;stamp('tab',k);
- for(const name of ['field','trial','compare'])$(name).hidden=name!==tab;
+ for(const name of ['field','grazers','trial','compare'])$(name).hidden=name!==tab;
  $('scroll').scrollTop=0;
  if(k==='compare'&&run&&!series&&!comparing){comparing=true;worker.postMessage({o:run.o,compare:true})}
  if(run)graphs()
@@ -64,22 +81,24 @@ function pause(go=false){
 }
 let time0=0,tick0=0;
 function fail(message){text('status',message);$('status').hidden=false;pause()}
-function launch(o,auto=false,keep=false){
+function launch(o,auto=false,keep=false,open='field',swarm=false){
  pause();$('status').hidden=false;text('status','Solving the fracture network…');
  worker?.terminate();$('scroll').inert=true;series=null;run=null;comparing=false;
  $('comparison').replaceChildren();text('tested','Running the matched experiments…');
- populate(o);panel('field');
+ populate(o);panel(open);
  worker=bundled?new Worker(bundled):new Worker(new URL('engine.mjs',import.meta.url),{type:'module'});
  worker.onerror=()=>fail('The solver could not load. Try the standalone HTML file.');
  worker.onmessage=({data})=>{
    if(data.error){fail(data.error);return}
    if(data.series){
      series=data.series;comparing=false;
-     text('tested','Seed '+run.o.seed+' · 300 years. Same terrain, forcing and introductions. Shared and separate feeds both include active builders. The third run uses shared feeds with passive colonies.'+(run.seal?' All three include your seal.':''));
+     text('tested','Seed '+run.o.seed+(run.o.krill?' · with krill':'')+' · 300 years. Same terrain, forcing and introductions. Shared and separate feeds both include active builders. The third run uses shared feeds with passive colonies.'+(run.seal?' All three include your seal.':''));
      $('comparison').innerHTML='<table><thead><tr><th>Run</th><th>Reach</th><th>Returns</th><th>Cover</th></tr></thead><tbody>'+series.map(({label,summary:s},i)=>'<tr><td style="color:'+colors[i]+'">'+label+'</td><td>'+s.ever+'</td><td>'+s.recolonized+'</td><td>'+num(100*s.coverYears/(300*96))+'%</td></tr>').join('')+'</tbody></table>';
      graphs();return
    }
    run=data.history;$('scroll').inert=false;
+   if(swarm&&run.sample[year].krill>0)site=bestPatch();
+   grazing.summary(run);
    if(layer==='reef'){web.set(run);web.update(year,site);if(!keep)fit()}else map.set(run);
    prepare();render();$('status').hidden=true;if(auto)pause(true);
    if(tab==='compare')panel(tab)
@@ -104,6 +123,7 @@ function draw(canvas,sets,stacked){
  c.fillStyle='#fffcdf';c.fillRect(x(year),2,1.4,h-18)
 }
 function graphs(){
+ if(tab==='grazers')grazing.show(run,year,site);
  if(tab==='field')draw($('track'),names.map((_,i)=>run.sample.map(v=>v.live[i])),true);
  if(tab==='compare'&&series)draw($('paired'),series.map(v=>v.sample.map(r=>r.occupied)),false)
 }
@@ -149,14 +169,14 @@ function render(){
  text('where',labels[s.j]);$('site').value=site;
  text('life',k>=0?names[k]+' · '+a.age+' y':a.ever||s.ruin?'Relict':'Unoccupied');
  $('life').style.color=colors[k]||'#a5bdc0';
- $('readout').innerHTML=[['Water',num(a.t)+' °C'],['Flow',num(a.q)+' g/s'],['Cover',Math.round(100*a.cover)+'%'],['Height',num(a.height)+' m'],['Throat fill',num(a.silt)+' kg'],['Heat',num(a.W/1000)+' kW']].map(([l,value])=>'<div>'+l+'<b>'+value+'</b></div>').join('');
+ $('readout').innerHTML=[['Water',num(a.t)+' °C'],['Flow',num(a.q)+' g/s'],['Cover',Math.round(100*a.cover)+'%'],['Height',num(a.height)+' m'],['Throat fill',num(a.silt)+' kg'],['Heat',num(a.W/1000)+' kW'],['Krill',Math.round(a.shoal).toLocaleString('en-US')],['Surplus',num(a.food,0)+' g C/y']].map(([l,value])=>'<div>'+l+'<b>'+value+'</b></div>').join('');
  $('parent').hidden=a.parent<0;if(a.parent>=0)text('parent','From '+code(a.parent));
  $('close').disabled=!!run.seal||a.q<.0001;
  $('follow').disabled=!events[site].some(v=>v.y>year);
  const e=events[site].filter(v=>v.y<=year).slice(-7).reverse();
  $('events').innerHTML=e.length?e.map(v=>'<button data-year="'+v.y+'"><span>Y '+v.y+'</span>'+v.t+'</button>').join(''):'<p>No recorded change here yet.</p>';
- text('sceneLabel',layer==='reef'?labels[s.j]+'  /  '+code(site)+'  ·  '+num(a.t,0)+' °C':layer==='map'?'New settlers · last 4 years':layer==='history'?'Tap a row to visit a year':run.o.plumbing==='shared'?'Shared fractures':run.o.plumbing==='sealed'?'Sealed rock':'Separate feeders');
- text('size',layer==='reef'?'Seed '+run.o.seed:'600 × 200 m');
+ text('sceneLabel',layer==='reef'?labels[s.j]+'  /  '+code(site)+'  ·  '+num(a.t,0)+' °C':layer==='map'?(r.krill?'Coral rings · krill':'New settlers · last 4 years'):layer==='history'?'Tap a row to visit a year':run.o.plumbing==='shared'?'Shared fractures':run.o.plumbing==='sealed'?'Sealed rock':'Separate feeders');
+ text('size',layer==='reef'?(r.krill?'Krill enlarged':'Seed '+run.o.seed):'600 × 200 m');
  text('tag',code(site)+' · '+(colors[k]?names[k]:num(a.q,1)+' g/s'));
  if(layer==='reef')web.update(year,site);
  dirty=true;graphs()
@@ -195,6 +215,7 @@ all('[data-layer]').forEach(b=>b.onclick=()=>display(b.dataset.layer));
 function change(reroll){
  const o={...defaults,seed:reroll?Math.floor(Math.random()*999999)+1:clip(Math.floor(+$('seed').value),1,999999),plumbing:$('plumbing').value,flow:+$('flow').value,biology:$('effect').value!=='bare',feedback:$('effect').value==='active'};
  for(const [k] of ranges)o[k]=+$(k).value;
+ if(run)for(const k of Object.keys(bounds))o[k]=run.o[k];
  year=0;launch(o,!reduced)
 }
 $('run').onclick=()=>change(false);$('reset').onclick=()=>{year=0;site=16;launch({...defaults},false)};$('reroll').onclick=()=>change(true);
@@ -213,4 +234,4 @@ $('share').onclick=async()=>{
 };
 new ResizeObserver(resize).observe($('ocean'));
 display(['flow','map','history'].includes(params.get('layer'))?params.get('layer'):layer);
-launch(config,!reduced&&!params.has('year'));requestAnimationFrame(animate);
+launch(config,!reduced&&!params.has('year')&&!config.krill,false,config.krill?'grazers':'field',!!config.krill&&!params.has('site'));requestAnimationFrame(animate);

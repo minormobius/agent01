@@ -1,12 +1,13 @@
 // A fictional Europan fault terrace. Distances in m, mass in kg, flow in g/s.
 // Each outlet is a patch of parallel mm-scale habitats. One step is a year.
 import {random} from '../model.mjs';
+import {annual,controls,emptyShoals} from './grazing.mjs';
 import library from './responses.mjs';
 const {abs,exp,cos,sin,max,min,hypot}=Math;
 const clip=(x,a=0,b=1)=>min(b,max(x,a));
 export const years=300, groups=6, per=16, count=groups*per;
 export const names=library.strains.map(s=>s.name);
-export const defaults={seed:976,plumbing:'shared',heat:1,scale:1,reach:42,flow:1,biology:true,feedback:true,scour:1,plug:-1,when:60};
+export const defaults={...controls,seed:976,plumbing:'shared',heat:1,scale:1,reach:42,flow:1,biology:true,feedback:true,scour:1,plug:-1,when:60};
 export const labels=['West Gate','Rook','The Narrows','Split Rock','Sill','East Gate'];
 export const code=i=>String.fromCharCode(65+Math.floor(i/per))+String(1+i%per).padStart(2,'0');
 function bracket(array,v){
@@ -15,7 +16,7 @@ function bracket(array,v){
 }
 // Read only inside the sampled domain. Entries past age 3 use year 3.
 export function response(k,t,q,age=1){
- if(t<40||q<.01)return [0,0,0,1,0,0,0];
+ if(t<40||q<.01)return [0,0,0,1,0,0,0,0,0,0];
  const [a,x]=bracket(library.T,t),[b,y]=bracket(library.Q,q),z=min(age,3)-1;
  const u=library.grid[k][a],v=library.grid[k][a+1];
  return u[b][z].map((r,i)=>(1-x)*((1-y)*r+y*u[b+1][z][i])+x*((1-y)*v[b][z][i]+y*v[b+1][z][i]))
@@ -135,7 +136,7 @@ function kernel(sites,o){
 const empty=()=>({strain:-1,age:0,cover:0,rel:1,root:-1,parent:-1});
 export function simulate(options={},archive=true){
  const o={...defaults,...options},R=terrace(o.seed),{sites}=R;
- const routes=kernel(sites,o);
+ const routes=kernel(sites,o),shoals=emptyShoals(groups);
  const a=sites.map(s=>({...empty(),silt:0,stone:s.height0*s.weight,ever:false}));
  const births=[],deaths=[],breaks=[],sample=[],frames=[];
  let maxErr=0,stoneError=0;
@@ -174,8 +175,13 @@ export function simulate(options={},archive=true){
      span0=min(span0,s.x);span1=max(span1,s.x);
      const z=response(v.strain,b.t,b.feed,v.age);
      profiles[i]=z;
-     // Reproductive source is annual surplus carbon per occupied channel.
-     const fecundity=5*v.cover*s.paths*min(3,z[1]/500000)/250;
+   }
+   const {take,abundance,food,stats:ledger}=annual(o,y,shoals,sites,a,profiles,readings,y===years);
+   // Return only the uneaten surplus to the original demographic response.
+   for(const s of sites){
+     const i=s.i,v=a[i],z=profiles[i];
+     if(!z)continue;
+     const fecundity=5*v.cover*s.paths*min(3,z[1]*(1-take[i])/500000)/250;
      if(fecundity>0)for(const e of routes[i]){
        if(a[e.i].strain>=0)continue;
        const rate=fecundity*e.w;
@@ -187,12 +193,12 @@ export function simulate(options={},archive=true){
    const occupied=total(live);
    if(occupied)last=y;
    high=max(high,occupied);
-   const row={y,occupied,live,stats,cover,suitable,opens,ruins,center:cover?x/cover:null,
+   const row={y,...ledger,occupied,live,stats,cover,suitable,opens,ruins,center:cover?x/cover:null,
     span:cover?span1-span0:0,q:h.sum,input:h.input,output:h.output,diffuse,births:births.length,deaths:deaths.length,breaks:breaks.length};
    sample.push(row);
    if(archive)frames.push(sites.map(s=>{
      const v=a[s.i],b=readings[s.i];
-     return {...v,...b,height:v.stone/s.weight,boost:b.q-alt.readings[s.i].q}
+     return {...v,...b,food:food[s.i],eaten:food[s.i]*take[s.i],shoal:abundance[s.i],height:v.stone/s.weight,boost:b.q-alt.readings[s.i].q}
    }));
    if(y===years)break;
    occupiedYears+=occupied;coverYears+=cover;viableYears+=suitable;added+=opens;
@@ -210,7 +216,7 @@ export function simulate(options={},archive=true){
      if(v.strain>=0){
        const [survive,credit,,rel]=z;
        v.rel=clip(rel,.04,1);
-       v.cover=clip(v.cover+(.15+.58*clip(credit/700000))*v.cover*(1-v.cover));
+       v.cover=clip(v.cover+(.15*(1-take[i])+.58*clip(credit*(1-take[i])/700000))*v.cover*(1-v.cover));
        v.age++;
        if(dice(i,17)>=survive)cause=b.feed<.01?'starved':b.t<94?'cooled':'stress';
        else if(dice(i,19)<.0025)cause='attrition'

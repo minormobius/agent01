@@ -51,7 +51,7 @@
 </section>
 <aside>
 <div class="title"><div><div class="cap">Europa 976 &nbsp; / &nbsp; Settlement</div><h1>The vent field</h1></div><button id="reroll" title="Generate a new seafloor">Reroll ↻</button></div>
-<nav aria-label="Panel"><button data-tab="field">Field</button><button data-tab="trial">Experiment</button><button data-tab="compare">Compare</button></nav>
+<nav aria-label="Panel"><button data-tab="field">Field</button><button data-tab="grazers">Krill</button><button data-tab="trial">Experiment</button><button data-tab="compare">Compare</button></nav>
 <div id="scroll">
 <section id="field">
 <div class="stats"><div><b id="population">—</b>occupied</div><div><b id="watts">—</b>outlet heat</div><div><b id="returns">—</b>returns</div></div>
@@ -69,9 +69,28 @@
 <p>At D02 a Spire loses its foothold in year 53. Four years later a Crown arrives from another cluster. This replay resets the experiment to seed 976.</p>
 <button id="visit">Visit D02 · Year 52</button>
 </section>
+<section id="grazers" hidden>
+<div class="line"><h2>The grazers</h2><button class="plain" id="find">Find swarm</button></div>
+<div class="line micro"><span id="scenario"></span><span id="patch"></span></div>
+<div class="stats"><div><b id="herd">0</b>adults</div><div><b id="wet">0 kg</b>wet mass</div><div><b id="capacity">0 kg</b>local capacity</div></div>
+<div class="keyline"><span>Swarm · kg</span><span>Steady ration · kg</span></div>
+<canvas id="biomass" aria-label="Wet weight and annual food and oxygen capacity. Tap a year."></canvas>
+<div class="line gap"><button id="introduce" class="primary">Release krill</button><button id="remove">No krill</button></div>
+<details id="adjust"><summary>Swarm settings</summary>
+<label>Initial adults<input type="number" min="1" max="100000" id="founders" value="2000"></label>
+<label>Release year<input type="number" min="0" max="295" id="release" value="50"></label>
+<div id="grazeControls"></div><p id="ration"></p>
+<p>Use the run button above to apply your settings. Quarterly movement lets some krill seek food at neighboring clusters.</p>
+</details>
+<div class="line"><h3 id="budgetYear"></h3><span id="limiter"></span></div>
+<div id="budget"></div>
+<h3>Years 100–299</h3><p id="seasonal"></p>
+<p>One adult represents 1 g wet mass. The pink swimmers are enlarged samples. On the map, coral rings indicate grazing. The lower of local food and oxygen supply sets each cluster’s capacity.</p>
+<a id="study" href="krill.pdf" target="_blank" rel="noopener">Grazing study &amp; assumptions ↗</a>
+</section>
 <section id="trial" hidden>
 <h2>Change the habitat</h2>
-<p>Six founders, six clusters and no arrivals from outside. Each run starts on the same clean network for a given seed.</p>
+<p>Six builder founders, six clusters and no new builder introductions. Each run starts on the same clean network for a given seed.</p>
 <label>Terrain seed <input id="seed" type="number" step="1" min="1" max="999999"></label>
 <label>Water supply<select id="plumbing"><option value="shared">Shared fractures</option><option value="independent">Separate feeds</option><option value="sealed">Sealed rock</option></select></label>
 <label>Colonies<select id="effect"><option value="active">Change flow</option><option value="passive">No feedback</option><option value="bare">Bare rock</option></select></label>
@@ -87,7 +106,7 @@
 <p class="hint">Reach counts unique occupied patches. Returns count settlements after a local loss. Cover is the mean fraction of occupied channels across equally weighted patches, including empty ones.</p>
 <h3>Across 64 terrain seeds</h3>
 <p>Shared fractures increased reach in all 64 pairs. The median gain was 15 patches. With shared plumbing, active builders caused a median 132 more returns than colonies without feedback. Cover fell in every pair.</p>
-<p class="hint">Those results use the original parameters and no manual seal. All numbers describe the model. Europa’s seafloor remains unmapped.</p>
+<p class="hint">Those results use the original ungrazed parameters and no manual seal. All numbers describe the model. Europa’s seafloor remains unmapped.</p>
 </section>
 </div>
 </aside>
@@ -100,6 +119,7 @@
 <p><b>Map</b> shows recent settlements and the selected patch’s parent. Each dot is one patch. <b>Flow</b> shows a schematic of cold recharge and heated return. Larger dots carry more water. Blue to amber marks cool to hot water. Thin green paths end in diffuse seeps.</p>
 <p><b>Seal outlet</b> plugs the selected mouth permanently from the displayed year. Compare the immediate flow change elsewhere with separate feeds. Rerunning always uses the same random draws for a given seed, patch and year.</p>
 <p>We used 630 growth trials from <a href="https://eu.mino.mobi/vent/descent/builders/crowns/">Living lattice</a> to estimate three designs’ annual responses. Each patch holds one lineage. Annual settlement, mortality, spalling and the reuse of third-year colony behavior at older ages are assumptions. Current bias is prescribed. The experiment does not predict life on Europa.</p>
+<p><b>Krill</b> releases a mobile grazer into the existing simulation. Its one-gram body and metabolism use Antarctic krill as an Earth analogue. Edible access and oxygen retention are scenario controls. Each quarter the swarm spends oxygen on respiration and growth. Only uneaten surplus supports new builder cover and settlement. Living tissue and mineral structures remain intact. No headcount is a measurement of Europa.</p>
 <a id="pdf" href="field.pdf" target="_blank" rel="noopener">Study &amp; sensitivity results ↗</a>
 </dialog>
 <dialog id="export"><form method="dialog"><button aria-label="Close">×</button></form><h2>Keep this history</h2>

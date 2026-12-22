@@ -4,6 +4,7 @@ self.onmessage=e=>{
    const {o,compare}=e.data;
    if(!compare){
      const history=simulate(o);
+     if(o.krill)history.ungrazed=simulate({...o,krill:0},false).sample;
      if(o.plug>=0){
        const alt=simulate({...o,plug:-1});
        const gain=history.frames[o.when].map((v,i)=>v.q-alt.frames[o.when][i].q);
