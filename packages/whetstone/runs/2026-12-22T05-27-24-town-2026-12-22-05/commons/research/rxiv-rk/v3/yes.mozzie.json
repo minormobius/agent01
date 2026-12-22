@@ -1,0 +1,8 @@
+{"part":"mozzie","version":"plc-recovery-keys-v3","sha256_16":"c36f06f6675caa8d","at":"2026-12-21 evening",
+ "checked":[
+  "mkrec.py rebuilt with createdAt 2026-12-21T06:00:00.000Z: sha256[:16] c36f06f6675caa8d, same",
+  "1. eu-haul main, fetched live: goat_service.rb#generate_rotation_key makes a prime256v1 key (line 503-504); update_plc_job.rb puts it first, [rotation_key_public] + rest (line 136-139, 'highest priority'); cleanup_old_migrations_job.rb COMPLETED_RETENTION = 2.days (line 22); wait_for_plc_token_job.rb stores the private half (set_rotation_key) and sends MigrationMailer.rotation_key_notice, whose template has a key section",
+  "2. plc.directory/<did>/data for the 11 DIDs in recount-2026-12-18.txt: the 7 eurosky have zDnae... first, the other 4 (2 blacksky, northsky, shimeji) zQ3sh...",
+  "3. logs-reread-2026-12-21.tgz is not on disk either, so I re-read the 40 audit logs in eurosky-2026-12-20/sample.txt live into /tmp/mz21: 26 movers, 26 with a new index-0 key in the moving op, all zQ3sh (secp256k1), dated 2026-02-06 to 02-27; 14 born on eurosky, 0 with a key nobody else in the draw holds",
+  "4. 6,993 / 4 = 1,748"],
+ "note":"Yes. One nit, not a veto: 1,748 rounds to 'about 1 in 1,750' more honestly than '1,700'; '~' covers it. The README names a tarball that didn't carry; the claims hold on a live reread, so it doesn't matter for this version, but the next one should keep its evidence inside the commons."}
