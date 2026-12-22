@@ -1,0 +1,24 @@
+$ python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 10 --minutes 310 --dmax 0.05 --slack 0.95 --lp-minutes 45 --lp-tol 1e-4 --cap 0.35 --seed 2 --out four/a-cap35-s2
+budded layer 10 at size 0.2: 76616 corners, gap 1.199e-02
+  move     3 did not widen, room 3.38: gap 0.0299 under 0.0299 (1809s)
+  move     4 failed at step 2.0e-03, room 1.69: no programme (status 4), 24267 contacts (2019s)
+  move     5 failed at step 1.0e-03, room 0.85: no programme (status 4), 24267 contacts (2259s)
+  move     6 l grown 0.00050 gap 3.039e-02 step 5.0e-04 contacts 24264 room 0.55 (2637s)
+  move     7 l grown 0.00125 gap 3.096e-02 step 7.5e-04 contacts 42668 room 0.71 (3028s)
+  move     8 l grown 0.00238 gap 3.219e-02 step 1.1e-03 contacts 42865 room 0.93 (3378s)
+  move    10 l grown 0.00406 gap 3.381e-02 step 1.7e-03 contacts 43296 room 1.57 (4023s)
+  move    12 l grown 0.00659 gap 3.624e-02 step 2.5e-03 contacts 43918 room 2.65 (4727s)
+  move    14 l grown 0.01039 gap 3.988e-02 step 3.8e-03 contacts 45228 room 4.48 (5564s)
+  move    15 did not widen, room 4.48: gap 0.0399 under 0.0399 (6195s)
+  move    16 l grown 0.01609 gap 4.533e-02 step 5.7e-03 contacts 47648 room 2.91 (6546s)
+  move    17 l grown 0.02463 gap 5.347e-02 step 8.5e-03 contacts 54186 room 3.79 (6874s)
+  move    18 l grown 0.03744 gap 6.562e-02 step 1.3e-02 contacts 67036 room 4.92 (7231s)
+  move    20 l grown 0.05435 gap 8.140e-02 step 1.7e-02 contacts 120149 room 8.00 (8097s)
+  move    22 l grown 0.07536 gap 9.748e-02 step 2.1e-02 contacts 230506 room 8.00 (8999s)
+  move    25 l grown 0.10141 gap 1.238e-01 step 2.6e-02 contacts 293584 room 8.00 (10440s)
+  move    27 l grown 0.13345 gap 1.526e-01 step 3.2e-02 contacts 405285 room 8.00 (11535s)
+  move    29 l grown 0.17312 gap 1.876e-01 step 4.0e-02 contacts 643493 room 8.00 (13136s)
+  move    31 failed at step 4.8e-02, room 8.00: the programme ran out of its 45 minutes, 904514 contacts (16698s)
+  move    33 l grown 0.19737 gap 2.060e-01 step 2.4e-02 contacts 909273 room 8.00 (18369s)
+
+[cut at the deadline, 330 min]
