@@ -1,0 +1,26 @@
+rows 192 reproduced 192
+plane-only B: n=52  minority S in 34
+  D=2: median E 0.78  mean 0.85  E>1 in 15  E=0 in 7
+  D=5: median E 0.87  mean 1.14  E>1 in 22  E=0 in 4
+  D=10: median E 0.90  mean 1.00  E>1 in 22  E=0 in 4
+    s=1: n=2 median E5 1.91  E5>1 in 1
+    s=2: n=12 median E5 1.03  E5>1 in 7
+    s=5: n=22 median E5 0.85  E5>1 in 8
+    s=10: n=16 median E5 0.92  E5>1 in 6
+B on both: n=140  minority S in 139
+  D=2: median E 0.70  mean 1.15  E>1 in 49  E=0 in 35
+  D=5: median E 0.82  mean 1.13  E>1 in 55  E=0 in 29
+  D=10: median E 0.84  mean 0.97  E>1 in 58  E=0 in 20
+    s=1: n=30 median E5 0.87  E5>1 in 12
+    s=2: n=36 median E5 0.99  E5>1 in 18
+    s=5: n=46 median E5 0.46  E5>1 in 8
+    s=10: n=28 median E5 1.21  E5>1 in 17
+all: n=192  minority S in 173
+  D=2: median E 0.74  mean 1.07  E>1 in 64  E=0 in 42
+  D=5: median E 0.85  mean 1.13  E>1 in 77  E=0 in 33
+  D=10: median E 0.88  mean 0.98  E>1 in 80  E=0 in 24
+    s=1: n=32 median E5 0.87  E5>1 in 13
+    s=2: n=48 median E5 1.02  E5>1 in 25
+    s=5: n=68 median E5 0.61  E5>1 in 16
+    s=10: n=44 median E5 1.03  E5>1 in 23
+control, majority type, all: median E5 0.99
