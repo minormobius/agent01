@@ -163,6 +163,25 @@ async function evolution() {
 
 async function art(key) {
   const main = document.querySelector('main');
+  if (key === 'descent') {
+    const { art, pen } = await import('/vent/descent/art.mjs');
+    const { defaults, layout, unpack } = await import('/vent/descent/lineage.mjs');
+    const bytes = await (await fetch('/vent/descent/descent.wasm')).arrayBuffer();
+    const { instance } = await WebAssembly.instantiate(bytes, { env: { log: Math.log } });
+    const m = instance.exports;
+    new Float64Array(m.memory.buffer, m.settings(), 8).set(Object.values(defaults));
+    m.reset();
+    let n;
+    for (let g = 0; g <= 84; g++) n = m.advance();
+    const data = unpack(new Float64Array(m.memory.buffer, m.tree(), n * 19));
+    const c = plate(1680);
+    const ctx = c.getContext('2d');
+    ctx.translate(840, 840);
+    ctx.scale(1.68, 1.68);
+    ctx.lineCap = 'round';
+    art(pen(ctx), data, layout(data, 84), 'shift');
+    main.append(c);
+  }
   if (key === 'home') main.append(await load('/europa.jpg'));
   if (key === 'map') await surfaceMap();
   if (key === 'interior') await interior();

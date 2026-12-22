@@ -73,6 +73,18 @@ async function render(browser, key) {
       });
       writeFileSync(join(root, key + '/preview.jpg'), Buffer.from(preview, 'base64'));
     }
+    if (key === 'descent') {
+      const preview = await page.evaluate(() => {
+        const c = document.createElement('canvas');
+        c.width = c.height = 460;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#06171e';
+        ctx.fillRect(0, 0, 460, 460);
+        ctx.drawImage(document.querySelector('main canvas'), 0, 0, 460, 460);
+        return c.toDataURL('image/jpeg', 0.95).split(',')[1];
+      });
+      writeFileSync(join(root, 'vent/descent/preview.jpg'), Buffer.from(preview, 'base64'));
+    }
     sync(key, true);
     console.log(key, data.length);
   } finally {

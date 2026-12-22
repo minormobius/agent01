@@ -1,8 +1,8 @@
 # Europa Atlas
 
-Static assets in public/ serve eu.mino.mobi, /map/, /surface/, /interior/, /evolution/, /ocean/, /ice/, /frost/, /paper/ and /paper/layers/. The owning branch is
+Static assets in public/ serve eu.mino.mobi, /map/, /surface/, /interior/, /evolution/, /ocean/, /ice/, /frost/, /paper/, /paper/layers/ and /vent/descent/. The owning branch is
 claude/europa. The deploy job provisions the proxied DNS record, deploys the
-plain route and checks all ten pages and the compiled module. No runtime API,
+plain route and checks the Atlas pages and the compiled terrain module. No runtime API,
 credentials, npm build or database. Run a static HTTP server in public/.
 
 ## Sources and refresh
@@ -298,3 +298,15 @@ specified local thickness. The old fields, survey elevations and audited
 in public/map/flexure.mjs common to the worker and study. Run
 `node flexure.test.mjs`, `node map.test.mjs` and `node atlas.selftest.mjs`.
 See papers/isostasy/README.md for the paper replay, rendering and ZIP.
+
+## The vent tree
+
+The speculative evolution page at /vent/descent/ runs the population worker and
+the selected wall in separate instances of descent.wasm. The full population
+runs locally even for the example seeds. Keep regression fixtures in
+papers/vent/descent/fixtures, outside public/. For build details and model
+assumptions see papers/vent/descent/README.md. From that directory run
+`node wall.test.mjs --full` to check 3,535 season endpoints and
+`node browser.cjs http://127.0.0.1:3000/vent/descent/` for the UI with a local
+static server. Regenerate the site thumbnail and link preview from eu/ with
+`node share/build.cjs descent`.

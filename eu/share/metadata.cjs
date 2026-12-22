@@ -79,6 +79,15 @@ const cards = {
       'Follow five physical models from Europa’s interior to a single patch of ice. Compare how ridges can shelter frost or accelerate its loss.',
     alt: 'Maps of computed sublimation over a smooth slope and over generated ridges at Conamara Chaos.',
   },
+  descent: {
+    path: 'vent/descent',
+    heading: 'The vent<br>tree',
+    caption: 'Speculative evolution',
+    title: 'The vent tree — Europa Atlas',
+    description:
+      'Grow a hypothetical organism on six Europan vents. Follow a single founder through 84 generations, from bare rock to a branching family tree.',
+    alt: 'A radial genealogy on a deep blue background. Descendants branch out from a central founder, colored by thermal tolerance.',
+  },
   paper: {
     heading: 'Inventing<br>Europa',
     caption: 'Working paper · 0.4',

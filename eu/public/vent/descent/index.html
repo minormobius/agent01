@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The vent tree · Europa Atlas</title>
+    <!-- Share card -->
+    <link rel="canonical" href="https://eu.mino.mobi/vent/descent/" />
+    <meta name="description" content="Grow a hypothetical organism on six Europan vents. Follow a single founder through 84 generations, from bare rock to a branching family tree." />
+    <meta property="og:site_name" content="Europa Atlas" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eu.mino.mobi/vent/descent/" />
+    <meta property="og:title" content="The vent tree — Europa Atlas" />
+    <meta property="og:description" content="Grow a hypothetical organism on six Europan vents. Follow a single founder through 84 generations, from bare rock to a branching family tree." />
+    <meta property="og:image" content="https://eu.mino.mobi/share/descent.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A radial genealogy on a deep blue background. Descendants branch out from a central founder, colored by thermal tolerance." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The vent tree — Europa Atlas" />
+    <meta name="twitter:description" content="Grow a hypothetical organism on six Europan vents. Follow a single founder through 84 generations, from bare rock to a branching family tree." />
+    <meta name="twitter:image" content="https://eu.mino.mobi/share/descent.jpg" />
+    <meta name="twitter:image:alt" content="A radial genealogy on a deep blue background. Descendants branch out from a central founder, colored by thermal tolerance." />
+    <!-- /Share card -->
+<link rel="icon" href="../../mark.svg">
+<link rel="stylesheet" href="tree.css">
+</head>
+<body class="living">
+<header>
+<a class="brand" href="https://eu.mino.mobi/"><img src="../../mark.svg" alt="">Europa Atlas</a>
+<div class="pair" id="views"><button id="toLife" aria-pressed="true">Life cycle</button><button id="toTree" aria-pressed="false">Tree</button></div>
+<button id="methods" aria-label="How to read"><span>How to read</span></button>
+<a id="report" href="tree-notes.pdf" target="_blank" rel="noopener">Field notes</a>
+<button class="soft" id="export">Export ↓</button>
+</header>
+<main>
+<section class="stage" aria-label="Evolution and chimney playback">
+<div id="ocean">
+  <canvas id="chimney" aria-label="Growing chimney. Drag to rotate, pinch or scroll to zoom, tap a patch to inspect."></canvas>
+  <canvas id="unrolled" hidden aria-label="Unrolled chimney. Tap a patch to inspect."></canvas>
+  <div class="tools">
+    <select id="where" aria-label="Vent"><option value="0">Nursery</option></select>
+    <select id="layer" aria-label="Chimney layer"><option value="life">Colonies</option><option value="heat">Temperature</option><option value="flow">Water flow</option><option value="mineral">Calcite Ω</option><option value="oxygen">O₂ export</option></select>
+  </div>
+  <div id="wallInfo"><span id="phase">Fresh wall</span><span id="count"></span></div>
+  <button id="mini" title="Open the family tree" aria-label="Open full family tree"><canvas width="420" height="420"></canvas><span>Tree ↗</span></button>
+  <div id="scale"><div data-ruler></div><span>10 mm</span></div>
+  <div id="wallKey" hidden></div>
+  <div class="pair" id="camera"><button id="flat">Unroll</button><button id="cut">Section</button><button id="fit">Fit</button></div>
+  <div id="probe" hidden><button id="dismiss" aria-label="Clear selection">×</button><div id="sample"></div><button id="inspectOwner"></button></div>
+</div>
+<div id="season">
+  <button id="resetDay" title="Replay from bare rock" aria-label="Replay from bare rock">↺</button>
+  <label for="day" id="dayLabel">Bare wall</label>
+  <input id="day" type="range" min="-1" max="128" step="1" value="-1" aria-label="Time within generation">
+  <button id="loop" class="soft" aria-pressed="false" title="Repeat this generation">Loop</button>
+</div>
+<div id="plot">
+  <canvas id="tree" tabindex="0" aria-label="Radial genealogy. Select a branch or use arrow keys to inspect relatives."></canvas>
+  <div class="tools">
+    <div class="pair"><button id="canopy" aria-pressed="true">Survivors</button><button id="whole">All births</button></div>
+    <select id="color" aria-label="Color branches by"></select>
+  </div>
+  <div id="legend"></div>
+  <div id="zoom"><button id="out" aria-label="Zoom out">−</button><button id="center" aria-label="Reset tree view">Fit</button><button id="in" aria-label="Zoom in">+</button></div>
+  <div id="tooltip" hidden></div>
+</div>
+<div id="wait" role="status">Starting local simulation…</div>
+<div id="clock"><button id="play" aria-label="Replay">▶</button><label for="time">Gen <b id="gen">0</b> / 84</label><button id="prev" aria-label="Previous generation">‹</button><input type="range" id="time" min="0" max="84" step="1" value="0"><button id="next" aria-label="Next generation">›</button><button id="speed" aria-label="Change playback speed">1×</button></div>
+</section>
+<aside id="panel">
+<section class="intro">
+  <div class="tag">Europa 976 &nbsp; / &nbsp; speculative evolution &nbsp; 03</div>
+  <h1>The vent tree</h1>
+  <div class="settings"><select id="treatment" aria-label="Experiment"></select><div class="seedbox"><input id="seed" type="number" min="1" max="999999" step="1" value="976" aria-label="History seed"><button id="reroll" title="Grow a new tree" aria-label="Reroll seed"><svg viewBox="0 0 24 24"><g transform="rotate(-14 12 12)"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 8h.2M16 8h.2M12 12h.2M8 16h.2M16 16h.2" stroke-width="3" stroke="currentColor" stroke-linecap="round"/></g></svg></button></div><button id="edit" class="soft" aria-label="Edit experiment" title="Edit mutation and dispersal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h6m5 0h7M3 17h11m5 0h2"/><circle cx="11.5" cy="7" r="2.5"/><circle cx="16.5" cy="17" r="2.5"/></svg></button></div>
+  <p id="description"></p>
+  <div id="progress" hidden></div>
+  <section id="monitor">
+    <div class="row" id="tracking" hidden><span id="relative"></span><button id="leave">Stop following ×</button></div>
+    <div class="row head"><span id="localName"></span><span id="climate"></span></div>
+    <div class="stats"><div><b id="live">0</b>Modules</div><div><b id="surviving">0</b>Colonies</div><div><b id="stone">0</b>Calcite · mg</div></div>
+    <div id="bar" aria-label="Living modules by colony"></div>
+    <div class="row" id="balance"><span id="birthCount"></span><span id="deathCount"></span><span id="gas"></span></div>
+    <p id="story"></p>
+    <div class="row head"><span>Settlers</span><span>Live modules</span></div>
+    <div id="population"></div>
+    <button id="atGen" class="soft">View this generation on the tree →</button>
+    <div class="row"><button id="again">↺ Recalculate</button><button id="studies">Experiments →</button></div>
+  </section>
+  <div class="stats">
+   <div><b id="births">—</b>Settlements</div><div><b id="tips">—</b>Living colonies</div><div><b id="founders">—</b>Families left</div>
+  </div>
+</section>
+<nav><button data-tab="vents" aria-pressed="true">Vents</button><button data-tab="colony">Ancestry</button><button data-tab="study">Experiments</button></nav>
+<section class="pane" id="vents">
+<div class="row head"><span>Vent · hot inlet</span><span>Mean thermal shift</span></div>
+<div id="habitats"></div>
+<p>Pick a vent to trace its largest living colony. Colors show inherited shifts in thermal tolerance relative to the founder.</p>
+<div id="trend" class="inset"><div class="row"><strong>A and F over time</strong><span id="gap"></span></div><canvas id="spark" aria-label="Generational means of thermal shift in vents A and F"></canvas></div>
+<div id="families"></div>
+<div class="inset" id="cousins" hidden><strong>One family, two habitats</strong><p>Two daughters of C2169 left living branches. One stayed at D. The other reached B by way of A. In 256 extra contests, B cousins earned 55% of the packets at B and only 27% at D. This family was picked after seeing the tree.</p><button id="inspect">Isolate C2169 →</button></div>
+</section>
+<section class="pane" id="colony" hidden>
+  <div class="row head"><span>Colony record</span><button id="exit">Clear selection</button></div>
+  <div class="plate"><canvas id="glyph" width="290" height="290" aria-label="Illustrative trait portrait"></canvas><div><h2 id="colName"></h2><p id="colMeta"></p><button id="trace" class="soft">Isolate family</button></div></div>
+  <div class="row watch"><button id="watch" class="soft">▶ Watch colony</button><button id="followLine" class="soft">Play ancestry</button></div>
+  <div class="row kin"><button id="parent">← Parent</button><button id="sibling">Next relative</button><button id="daughter">Offspring →</button></div>
+  <div id="splits"></div>
+  <div id="facts"></div>
+  <div class="row head"><span>Inherited traits</span><span>Change from parent</span></div>
+  <div id="traits"></div>
+  <div class="inset"><div class="row"><strong>Line of descent</strong><button id="root">Origin ↑</button></div><div id="path"></div><p>Each spot represents one ancestor. Choose a spot to inspect it.</p></div>
+  <p id="illustration">The portrait illustrates inherited traits. Its anatomy is invented.</p>
+</section>
+<section class="pane" id="study" hidden>
+  <div class="tag">Two branches to follow</div>
+  <div class="inset"><strong>Two daughters of C2169</strong><p>One line stayed at D. The other emigrated twice. See how far their thermal traits diverged.</p><button id="familyCase">Trace the cousins →</button></div>
+  <div class="inset"><strong>The last boat to F</strong><p>In reversal 32652, vent F spent six generations without a living colony. At generation 51 a single immigrant from A took hold. All 14 final survivors at F descend from that immigrant.</p><button id="rescueCase">Trace C4801 →</button></div>
+  <br><div class="tag">Reciprocal transplant</div>
+  <h2>Does the home vent matter?</h2>
+  <p>After 84 generations we placed equal numbers of descendants from A and F together on fresh surfaces. We tested them at each original endpoint, swapping positions to control for landing luck.</p>
+  <div class="row head"><span>Origin A</span><span>Share of new packets</span></div>
+  <div id="outcomes"></div>
+  <p>Blue shows the share earned by A descendants. Coral shows F. Each row averages 20 paired histories. Choose a row to load that treatment with your current seed.</p>
+  <div class="inset"><strong>What changed?</strong><p>The cold population earned more than half the packets on cold walls and the hot population earned more than half on hot walls in all 20 standard histories. Reversing the environments flipped the advantage.</p></div>
+  <p>These results cover the archived trials only. Changing the sliders generates a separate history.</p>
+</section>
+</aside>
+</main>
+<dialog id="guide">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <div class="tag">01 &nbsp; / &nbsp; Life cycle</div><h2>From bare rock to turnover</h2>
+  <p>Your browser grows the tree from scratch. The first wall hosts one nursery founder. The inlet temperature and current appear above the live counts. Oxygen and calcite totals are for the current wall. Every later generation starts with a fresh chimney at each site. The model keeps the same 48 mm rock shape and varies wall properties. Mineral accretion and living modules grow on it.</p>
+  <p>Choose a vent and use the upper slider to inspect a season in six-hour steps. The lower slider changes generation. Play advances through generations at the same site. Loop repeats one season. Tap the chimney to inspect a patch or select a settler to follow its offspring on the wall.</p>
+  <p>Each colony has a local color. Tube and crystal sizes exaggerate growth for visibility. The orange bore and drifting particles illustrate hot water. Layer values come from the simulation. The unrolled view opens the wall along one seam. In the tree, select a colony and choose Play ancestry to follow its direct line from the founder, including any moves between vents.</p>
+  <div class="tag">02 &nbsp; / &nbsp; Reading the rings</div><h2>From one founder to six vents</h2>
+  <p>Time runs outward from the gold center. Rings are 14 generations apart. Each node records a colony founded by one carbon packet. Its offspring inherit five traits with a chance of mutation. A branch is a recorded descent, and species boundaries are unknown.</p>
+  <p><b>Survivors</b> highlights paths leading to living colonies at the selected generation. Dim twigs have no living descendants then. <b>All births</b> gives those twigs more space. Angle is for readability. Replay holds branch positions fixed using the entire recorded history.</p>
+  <p>From generation 14, terminal frond length reflects living modules. Outer beads identify vents A to F. A founding family means all descendants of one first-generation settler. Colors encode the trait selected above the tree. Thermal shift moves a response curve, in °C. It is distinct from fluid temperature.</p>
+  <h3>How a generation works</h3>
+  <p>The founder first grows for 32 model days. Each generation gets six fresh 48 mm walls and by default 16 days to compete. A vent has 16 settlement slots. The local heat, carbonate chemistry, oxygen demand and contact rules come from the flow trials.</p>
+  <p>At turnover, each colony converts remaining tissue carbon and a quarter of its shed surplus into 5 µmol carbon packets. Successful settlers draw from these finite packets without replacement. Normally 2.5% of slots sample the whole population. The other slots draw locally. There is no species quota.</p>
+  <p>The thermal engine, habitat renewal, trait costs and mutation scales are speculative. Neutral drift passes mutations on while the founder physiology stays fixed. A reversal swaps environments after generation 42. No real Europan organisms are known.</p>
+  <h3>Explore</h3><p>Scroll or pinch to zoom. Drag to move. Select a branch or outer bead. Left and right follow parent and offspring, up and down step between colonies in the same generation. Escape clears the selection.</p>
+  <a id="notes" href="tree-notes.pdf" target="_blank" rel="noopener">Read the experiment notes ↓</a>
+</dialog>
+<dialog id="controls">
+  <form id="knobs"><button type="button" class="close" aria-label="Close">×</button>
+  <div class="tag">Evolution settings</div><h2>Change the rules</h2>
+  <p>Changes grow a new history from the same founder. The original 84 generations stay available under the experiment presets.</p>
+  <label for="mutation">Mutation per trait <output></output></label><input id="mutation" type="range" min="0" max="0.6" step=".01">
+  <label for="migration">Global settlement share <output></output></label><input id="migration" type="range" min="0" max="1" step=".005">
+  <label for="days">Model days per generation <output></output></label><input id="days" type="range" min="8" max="24" step="1">
+  <label class="check"><input type="checkbox" id="uniform">Identical vent settings</label>
+  <label class="check"><input type="checkbox" id="pulse">Reverse the vents after generation 42</label>
+  <label class="check"><input type="checkbox" id="blind">Transmit mutations without expressing them</label>
+  <div class="row"><button id="restore" type="button">Reset to standard</button><button class="primary" type="submit">Grow tree</button></div>
+  </form>
+</dialog>
+<dialog id="downloads">
+ <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+ <div class="tag">Export / Current generation</div><h2>Take the tree</h2>
+ <button id="svg">Illustrated tree · SVG ↓</button>
+ <button id="newick">Full genealogy · Newick ↓</button>
+ <button id="survivors">Survivors only · Newick ↓</button>
+ <button id="csv">Colony register · CSV ↓</button>
+ <button id="environment">Vent budgets · CSV ↓</button>
+ <button id="save">Entire history and settings · JSON ↓</button>
+ <button id="share">Copy replay link</button>
+ <p>Newick branch lengths count settlement generations. Exports include the selected generation through turnover. JSON includes the entire run.</p>
+</dialog>
+<script type="module" src="app.mjs"></script>
+</body></html>

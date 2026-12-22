@@ -11,6 +11,8 @@ import { select, scenario } from './public/ice/scene.mjs';
 import share from './share/metadata.cjs';
 import './evolution.test.mjs';
 import './interior.test.mjs';
+import './vent.test.mjs';
+import './papers/vent/descent/wall.test.mjs';
 import { sample, terrain } from './public/surface/world.mjs';
 import { reference } from './public/map/numeric.mjs';
 import assert from 'node:assert/strict';
