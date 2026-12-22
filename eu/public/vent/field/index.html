@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The vent field · Europa Atlas</title>
+    <!-- Share card -->
+    <link rel="canonical" href="https://eu.mino.mobi/vent/field/" />
+    <meta name="description" content="Follow six founders on an invented Europan seafloor. Block a vent, change the heat supply and watch 300 years of settlement across 96 patches." />
+    <meta property="og:site_name" content="Europa Atlas" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eu.mino.mobi/vent/field/" />
+    <meta property="og:title" content="The vent field — Europa Atlas" />
+    <meta property="og:description" content="Follow six founders on an invented Europan seafloor. Block a vent, change the heat supply and watch 300 years of settlement across 96 patches." />
+    <meta property="og:image" content="https://eu.mino.mobi/share/field.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Green colonies cover jagged mineral chimneys as warm water rises from the fault terrace." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The vent field — Europa Atlas" />
+    <meta name="twitter:description" content="Follow six founders on an invented Europan seafloor. Block a vent, change the heat supply and watch 300 years of settlement across 96 patches." />
+    <meta name="twitter:image" content="https://eu.mino.mobi/share/field.jpg" />
+    <meta name="twitter:image:alt" content="Green colonies cover jagged mineral chimneys as warm water rises from the fault terrace." />
+    <!-- /Share card -->
+<link rel="icon" href="../../mark.svg">
+<link rel="stylesheet" href="field.css">
+</head>
+<body>
+<header><a class="brand" href="https://eu.mino.mobi/"><img src="../../mark.svg" alt="">Europa Atlas</a><a class="back" href="https://eu.mino.mobi/vent/descent/builders/crowns/">← Living lattice</a>
+<button id="guide">Methods</button><button id="save">Export ↓</button></header>
+<main>
+<section id="stage" aria-label="Three centuries on the seafloor">
+<div id="ocean">
+<canvas id="gl" aria-label="Drag to rotate, pinch or scroll to approach. Select a tower to inspect it."></canvas>
+<canvas id="map" hidden aria-label="Select a patch to inspect its history"></canvas>
+<div id="edge"></div>
+<div class="tool"><div class="pair" role="group" aria-label="View"><button data-layer="reef">Reef</button><button data-layer="map">Map</button><button data-layer="flow">Flow</button><button data-layer="history">History</button></div>
+<div id="nav" class="pair"><button id="spin">Orbit</button><button id="fit">Fit</button><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button></div></div>
+<div id="tag" hidden></div>
+<div class="base"><span id="sceneLabel"></span><span id="size">600 × 200 m</span></div>
+<div id="status" role="status">Solving the fracture network…</div>
+</div>
+<div id="clock">
+<button id="start" aria-label="Rewind to year zero">↺</button><button id="play" class="paused" aria-label="Play"></button>
+<output id="date" for="year">Year 0</output>
+<input type="range" min="0" max="300" step="1" value="0" id="year" aria-label="Year">
+<span class="tail">300</span>
+<select id="speed" aria-label="Playback speed"><option value="1">1 y/s</option><option value="4" selected>4 y/s</option><option value="12">12 y/s</option><option value="30">30 y/s</option></select>
+</div>
+</section>
+<aside>
+<div class="title"><div><div class="cap">Europa 976 &nbsp; / &nbsp; Settlement</div><h1>The vent field</h1></div><button id="reroll" title="Generate a new seafloor">Reroll ↻</button></div>
+<nav aria-label="Panel"><button data-tab="field">Field</button><button data-tab="trial">Experiment</button><button data-tab="compare">Compare</button></nav>
+<div id="scroll">
+<section id="field">
+<div class="stats"><div><b id="population">—</b>occupied</div><div><b id="watts">—</b>outlet heat</div><div><b id="returns">—</b>returns</div></div>
+<div class="legend"><span>Crown <i id="n0"></i></span><span>Veil <i id="n1"></i></span><span>Spire <i id="n2"></i></span></div>
+<canvas id="track" role="img" aria-label="Occupied patches over 300 years, stacked by lineage. Select a year."></canvas>
+<div id="zones" role="group" aria-label="Visit a cluster"></div>
+<div class="line"><h2 id="where"></h2><button class="plain" id="locate">Dive here</button></div>
+<div class="line select"><select id="site" aria-label="Select outlet"></select><span id="life"></span></div>
+<div id="readout"></div>
+<div class="line gap"><button id="close">Seal outlet</button><button id="undo" hidden>Undo</button><button id="parent" hidden></button></div>
+<p id="difference" class="hint"></p>
+<div class="line"><h3>Patch history</h3><button id="follow" class="plain">Next event →</button></div>
+<div id="events"></div>
+<h3 class="story">Watch a change of hands</h3>
+<p>At D02 a Spire loses its foothold in year 53. Four years later a Crown arrives from another cluster. This replay resets the experiment to seed 976.</p>
+<button id="visit">Visit D02 · Year 52</button>
+</section>
+<section id="trial" hidden>
+<h2>Change the habitat</h2>
+<p>Six founders, six clusters and no arrivals from outside. Each run starts on the same clean network for a given seed.</p>
+<label>Terrain seed <input id="seed" type="number" step="1" min="1" max="999999"></label>
+<label>Water supply<select id="plumbing"><option value="shared">Shared fractures</option><option value="independent">Separate feeds</option><option value="sealed">Sealed rock</option></select></label>
+<label>Colonies<select id="effect"><option value="active">Change flow</option><option value="passive">No feedback</option><option value="bare">Bare rock</option></select></label>
+<label>Drift bias<select id="flow"><option value="1">East</option><option value="0">None</option><option value="-1">West</option></select></label>
+<div id="ranges"></div>
+<div class="line gap"><button id="randomize">Reroll ↻</button><button id="run" class="primary">Run 300 years</button><button id="reset">Reset</button></div>
+<p class="hint">Running or rerolling clears a manual seal. Heat controls the temperature rise at the source. Transport distance sets the dispersal scale. Spalling can clear mineral from a throat.</p>
+</section>
+<section id="compare" hidden>
+<h2>Matched histories</h2><p id="tested"></p>
+<canvas id="paired" role="img" aria-label="Occupancy through time for the matched runs"></canvas>
+<div id="comparison"></div>
+<p class="hint">Reach counts unique occupied patches. Returns count settlements after a local loss. Cover is the mean fraction of occupied channels across equally weighted patches, including empty ones.</p>
+<h3>Across 64 terrain seeds</h3>
+<p>Shared fractures increased reach in all 64 pairs. The median gain was 15 patches. With shared plumbing, active builders caused a median 132 more returns than colonies without feedback. Cover fell in every pair.</p>
+<p class="hint">Those results use the original parameters and no manual seal. All numbers describe the model. Europa’s seafloor remains unmapped.</p>
+</section>
+</div>
+</aside>
+</main>
+<dialog id="methods"><form method="dialog"><button aria-label="Close">×</button></form>
+<div class="cap">Field notes &nbsp; / &nbsp; 976</div>
+<h2>One fault, six neighborhoods</h2>
+<p>Follow 96 outlets for 300 years. The 600 × 200 m footprint and six clusters come from Earth’s <a href="https://doi.org/10.5670/oceanog.2012.03">Mothra vent field</a>. The relief, fractures, heat source and life here are invented. This is the volcanic branch of <a href="https://rxiv.mino.mobi/minomobi.com/inventing-europa/v1/">Inventing Europa</a>.</p>
+<p><b>Reef</b> shows mineral towers and diffuse seeps. Colored tips represent a patch of microscopic builders at enlarged scale. Lighting and plumes help distinguish habitats. Drag to turn and pinch to zoom. The map works without WebGL. History shows one row per patch, sorted within each cluster from west to east. Color shows the resident lineage and brightness shows cover. Tap a row to jump through time.</p>
+<p><b>Map</b> shows recent settlements and the selected patch’s parent. Each dot is one patch. <b>Flow</b> shows a schematic of cold recharge and heated return. Larger dots carry more water. Blue to amber marks cool to hot water. Thin green paths end in diffuse seeps.</p>
+<p><b>Seal outlet</b> plugs the selected mouth permanently from the displayed year. Compare the immediate flow change elsewhere with separate feeds. Rerunning always uses the same random draws for a given seed, patch and year.</p>
+<p>We used 630 growth trials from <a href="https://eu.mino.mobi/vent/descent/builders/crowns/">Living lattice</a> to estimate three designs’ annual responses. Each patch holds one lineage. Annual settlement, mortality, spalling and the reuse of third-year colony behavior at older ages are assumptions. Current bias is prescribed. The experiment does not predict life on Europa.</p>
+<a id="pdf" href="field.pdf" target="_blank" rel="noopener">Study &amp; sensitivity results ↗</a>
+</dialog>
+<dialog id="export"><form method="dialog"><button aria-label="Close">×</button></form><h2>Keep this history</h2>
+<button id="share">Copy experiment link</button><button id="csv">Annual field record · CSV</button><button id="json">Every patch and event · JSON</button>
+<p id="feedback" role="status"></p></dialog>
+<script type="module" src="app.mjs"></script>
+</body></html>

@@ -153,3 +153,7 @@ main > * {
 .lattice main {background:radial-gradient(ellipse at 72% 42%,#123448,#061521 60%,#030f15)}
 .lattice main canvas {height:702px;width:724px;right:18px;top:-36px}
 .lattice footer {font-size:20px}
+
+.field main canvas {height:690px;width:1000px;right:-145px;top:-32px}
+.field main:after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#03131c 6%,#03131cf7 29%,#03131c00 64%)}
+.field footer {font-size:20px}

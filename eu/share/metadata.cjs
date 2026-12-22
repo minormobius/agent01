@@ -79,6 +79,15 @@ const cards = {
       'Follow five physical models from Europa’s interior to a single patch of ice. Compare how ridges can shelter frost or accelerate its loss.',
     alt: 'Maps of computed sublimation over a smooth slope and over generated ridges at Conamara Chaos.',
   },
+  field: {
+    path: 'vent/field',
+    heading: 'The vent<br>field',
+    caption: '300 years on Europa 976',
+    title: 'The vent field — Europa Atlas',
+    description:
+      'Follow six founders on an invented Europan seafloor. Block a vent, change the heat supply and watch 300 years of settlement across 96 patches.',
+    alt: 'Green colonies cover jagged mineral chimneys as warm water rises from the fault terrace.',
+  },
   lattice: {
     path: 'vent/descent/builders/crowns',
     heading: 'Living<br>lattice',

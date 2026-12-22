@@ -163,6 +163,20 @@ async function evolution() {
 
 async function art(key) {
   const main = document.querySelector('main');
+  if (key === 'field') {
+    const { reef } = await import('/vent/field/reef.mjs');
+    const { simulate } = await import('/vent/field/field.mjs');
+    const canvas = document.createElement('canvas');
+    main.append(canvas);
+    const scene = reef(canvas, () => {});
+    scene.resize();
+    scene.set(simulate());
+    scene.update(35, 16);
+    scene.focus(16);
+    scene.zoom(0.2);
+    scene.paint(5);
+    return;
+  }
   if (key === 'lattice') {
     const { reef } = await import('/vent/descent/builders/reef.mjs');
     const { record, frame } = await import('/vent/descent/builders/crowns/movie.mjs');
