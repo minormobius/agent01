@@ -182,7 +182,7 @@ export function water(grid, params, lift = true) {
 // Transfer coefficients for each internal face combine upwind advection and
 // Fickian diffusion. No dye re-enters from outside. Boundary diffusion is zero.
 // Step size limits total mass loss from any one cell to 85% per substep.
-export function transport(grid, flow, K, record = true, target = null) {
+export function transport(grid, flow, K, record = true, target = null, filter = null) {
   const { nx, n, volume, depth } = grid,
     { right, down, drain, edge } = flow;
   const loss = array(n),
@@ -207,11 +207,14 @@ export function transport(grid, flow, K, record = true, target = null) {
   const interval = 3600 / framesPerHour,
     steps = max(1, Math.ceil((interval * fastest) / 0.85)),
     dt = interval / steps;
+  // Optional first-order food removal. Each intercepted parcel is debited once.
+  const uptake = filter && filter.rate.map(rate => -Math.expm1(-dt * rate));
   let m = grid.pulse.slice(),
     next = array(n),
     lifted = 0,
     exited = 0,
     arrived = 0,
+    intercepted = 0,
     error = 0;
   const budget = [],
     history = record ? new Float32Array((hours * framesPerHour + 1) * n) : null;
@@ -228,12 +231,13 @@ export function transport(grid, flow, K, record = true, target = null) {
       peak = max(peak, conc);
       if (record) history[t * n + i] = conc;
     }
-    error = max(error, abs(left + arrived + lifted + exited - 1));
+    error = max(error, abs(left + arrived + intercepted + lifted + exited - 1));
     budget.push({
       h: t / framesPerHour,
       left,
       lifted,
       arrived,
+      intercepted,
       exited,
       peak,
       x: left ? (px * grid.dx) / left - 300 : 0,
@@ -252,6 +256,12 @@ export function transport(grid, flow, K, record = true, target = null) {
         if (target && target[i]) {
           arrived += next[i];
           next[i] = 0;
+        }
+        if (uptake && uptake[i]) {
+          const bite = next[i] * uptake[i];
+          filter.taken[i] += bite;
+          next[i] -= bite;
+          intercepted += bite;
         }
         lifted += out * drain[i];
         exited += out * edge[i];

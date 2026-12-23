@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Swim the vent forest · Europa Atlas</title>
+    <!-- Share card -->
+    <link rel="canonical" href="https://eu.mino.mobi/vent/sea/neighborhoods/swim/" />
+    <meta name="description" content="Pilot a dive between 96 springs on an imagined Europa. Look inside a colony and follow a pulse of food from the rift to the ring." />
+    <meta property="og:site_name" content="Europa Atlas" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eu.mino.mobi/vent/sea/neighborhoods/swim/" />
+    <meta property="og:title" content="Swim the vent forest · Europa Atlas" />
+    <meta property="og:description" content="Pilot a dive between 96 springs on an imagined Europa. Look inside a colony and follow a pulse of food from the rift to the ring." />
+    <meta property="og:image" content="https://eu.mino.mobi/share/swim.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A school of pink krill in the plume over mineral stacks and luminous green living tubes at Rook Rift." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Swim the vent forest · Europa Atlas" />
+    <meta name="twitter:description" content="Pilot a dive between 96 springs on an imagined Europa. Look inside a colony and follow a pulse of food from the rift to the ring." />
+    <meta name="twitter:image" content="https://eu.mino.mobi/share/swim.jpg" />
+    <meta name="twitter:image:alt" content="A school of pink krill in the plume over mineral stacks and luminous green living tubes at Rook Rift." />
+    <!-- /Share card -->
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="../../nav.css" />
+    <link rel="stylesheet" href="dive.css" />
+  </head>
+  <body>
+    <main>
+      <canvas id="sea" aria-label="First-person swim through 96 simulated springs"></canvas>
+      <div class="mask"></div>
+      <header>
+        <a href="../" id="back" aria-label="Return to the neighborhood maps">← Map</a>
+        <div class="place">
+          <small id="label">EUROPA · 976</small>
+          <h1 id="place">Vent forest</h1>
+        </div>
+        <div class="actions">
+          <button id="jump">Springs</button>
+          <button id="showFood">Food</button>
+          <button id="help" aria-label="Dive controls and assumptions">?</button>
+        </div>
+      </header>
+      <div id="depth"></div>
+      <div id="loading" role="status">Growing the vent forest…</div>
+      <div id="cross" aria-hidden="true">+</div>
+      <div id="readout">
+        <small id="target">NEAREST SPRING</small>
+        <b id="name"></b><span id="facts"></span>
+      </div>
+      <div class="bottom">
+        <div id="stick" aria-label="Drag to swim in any direction"><i></i></div>
+        <div class="controls">
+          <button id="cruise" aria-pressed="false">Cruise</button>
+          <button id="macro" disabled>Close up</button>
+          <button id="light" aria-pressed="true">Lamp</button>
+        </div>
+        <div id="vertical">
+          <button data-up="1" aria-label="Ascend">↑</button
+          ><button data-up="-1" aria-label="Descend">↓</button>
+        </div>
+      </div>
+      <div id="hint">Drag to look · Swim with the stick or WASD · Q / E to dive or rise</div>
+    </main>
+    <dialog id="route">
+      <div class="row">
+        <h2>Visit a spring</h2>
+        <button data-close aria-label="Close">×</button>
+      </div>
+      <p>Tap a point to swim there. The white ray shows your heading.</p>
+      <canvas
+        id="chart"
+        width="900"
+        height="370"
+        aria-label="Map of all outlets and diver position"
+      ></canvas>
+      <div class="row">
+        <button id="west">Rook Rift</button><button id="east">Sill Ring</button
+        ><select id="spring" aria-label="Spring number"></select
+        ><button id="go">Go</button>
+      </div>
+      <p class="legend"><span>Crown</span><span>Veil</span><span>Spire</span><span>Vacant</span></p>
+      <a id="edit" href="../">Change spacing, year and founders on the map →</a>
+    </dialog>
+    <dialog id="meals">
+      <div class="row">
+        <h2>Share the food</h2>
+        <button data-close aria-label="Close">×</button>
+      </div>
+      <p>
+        After local grazing, let the current carry a share of one day’s leftover carbon. Follow the
+        suspended food for 24 hours.
+      </p>
+      <div class="row">
+        <label for="share">Release <b id="percent">25%</b></label
+        ><input id="share" type="range" min="0" max="100" step="5" value="25" />
+      </div>
+      <div class="row">
+        <label for="current">Eastward current</label
+        ><select id="current">
+          <option value="quiet">1.17 mm/s</option>
+          <option value="swift">8.35 mm/s</option>
+        </select>
+      </div>
+      <canvas
+        id="cloud"
+        width="900"
+        height="300"
+        aria-label="Concentration of suspended food by source"
+      ></canvas>
+      <div class="row">
+        <button id="run">Pause</button
+        ><input
+          id="hour"
+          type="range"
+          min="0"
+          max="24"
+          step=".1"
+          value="0"
+          aria-label="Hours since release"
+        /><output id="elapsed"></output>
+      </div>
+      <div id="legend"></div>
+      <h3>Intercepted by krill in 24 hours</h3>
+      <div id="capture"></div>
+      <p id="ledger"></p>
+      <details>
+        <summary>How the budget works</summary>
+        <p>
+          We divide the year’s ungrazed surplus by 365 and release the chosen fraction in a single pulse.
+          The year 300 census uses leftovers from year 299, the last complete year. The two colors trace its
+          origin through the depth-averaged current. Each grazer group samples nearby water with a 4 m
+          Gaussian footprint. We assume complete retention in one litre filtered per adult equivalent per
+          hour. This unmeasured rate sets the scale of interception.
+        </p>
+        <p>
+          Each intercepted parcel leaves the water once. The balance rises in plumes, exits the terrace or
+          stays in suspension. The overlay tests potential food delivery. It does not add krill, change
+          oxygen demand or feed back into growth. In the dive the flecks show relative concentration around
+          you, with drift and grazing motion accelerated.
+        </p>
+      </details>
+    </dialog>
+    <dialog id="guide">
+      <div class="row">
+        <h2>Swim the forest</h2>
+        <button data-close aria-label="Close">×</button>
+      </div>
+      <p>
+        Drag to look around. Steer with the left stick or WASD. Swim in the direction you’re looking, use ↑
+        and ↓ or E and Q to change height, and hold Shift to speed up.
+      </p>
+      <p>
+        <b>Cruise</b> follows a route through the local springs. Steer to take over. <b>Close up</b> brings
+        you to the nearest living mouth. Drag to orbit the tubes. <b>Springs</b> lets you cross the gap
+        instantly.
+      </p>
+      <p>
+        <b>Food</b> sets how much of the leftovers drift to nearby krill. Mint and amber flecks mark their
+        side of origin. The lamp and color coding let you see a place that would otherwise be dark.
+      </p>
+      <details>
+        <summary>What’s modeled here?</summary>
+        <p>
+          All 96 locations, residents, heat outputs, stack heights and currents come from the same fictional
+          neighborhood run. Heights are metres above the local bed or relative to the terrace datum. The
+          mineral relief and exact tube placement are illustrative. At each occupied mouth a representative
+          three-year growth replay runs in millimetres and repeats across the patch. Bright tissue shows the
+          resident lineage. The krill are an animated sample. Their swimming paths and the loose mineral
+          particles are illustrative.
+        </p>
+        <p>
+          Plume centers and widths follow the rising columns from the map. The visible mist and water colors
+          are artistic choices. No such sites or organisms have been observed on Europa.
+        </p>
+      </details>
+    </dialog>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>

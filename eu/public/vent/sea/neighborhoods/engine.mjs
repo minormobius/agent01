@@ -1,11 +1,8 @@
-import { simulate, code, height, names } from '../../field/field.mjs';
-import { opts } from '../case.mjs';
-import library from '../responses.mjs';
-import { prepare, plume, flow } from './plumes.mjs';
+import { height, names } from '../../field/field.mjs';
+import { history, snapshot, seed } from './snapshot.mjs';
 import { transport } from '../flow/model.mjs';
 import { test } from './dye.mjs';
 
-const seed = 976;
 const sum = (xs, f) => xs.reduce((n, a) => n + f(a), 0);
 let key = '',
   geo = '',
@@ -33,26 +30,19 @@ function terrain(s, twin) {
 }
 self.onmessage = ({ data: cfg }) => {
   try {
-    const { layout, year, balanced, weather, touch, seq } = cfg;
-    const twin = layout !== 'spread',
-      distance = twin ? +layout : 0;
+    const { layout, year, balanced } = cfg;
+    const twin = layout !== 'spread';
     const newKey = layout + ':' + balanced;
     if (key !== newKey) {
-      s = simulate(
-        { ...opts, seed, twin, distance, longTail: true, rotate: balanced ? 0 : null },
-        true,
-        library,
-      );
+      s = history(cfg);
       key = newKey;
     }
     const views = geo === layout ? null : terrain(s, twin);
     geo = layout;
-    const p = prepare(s, year, 48),
-      r = plume(p, { speed: flow[weather], pressure: true, detail: true, touch });
+    const { p, r, sites } = snapshot(s, cfg);
     const { nx, ny, dx } = p.grid,
       { U, V } = r.field;
     const all = transport(p.grid, r.field, 0.03, false).budget.at(-1);
-    const sites = s.R.sites.map((v, i) => ({ ...v, ...s.frames[year][i], code: code(i) }));
     const groups = [0, 1].map((side) => {
       const own = (a) => side === +(a >= 48);
       const m = sites.filter((a) => own(a.i));

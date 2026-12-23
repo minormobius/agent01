@@ -1,3 +1,4 @@
+import { code } from '../../field/field.mjs';
 const $ = (id) => document.getElementById(id),
   num = (n, k = 1) => n.toFixed(k),
   pct = (n) => (n == null ? '—' : n < 0.0001 ? '<0.01%' : num(100 * n, n < 0.1 ? 2 : 1) + '%');
@@ -48,6 +49,8 @@ function error(msg) {
 worker.onerror = (e) => error(e.message);
 // The query string can reopen a particular experiment from a shared link.
 const params = new URLSearchParams(location.search);
+const requested = Array.from({ length: 96 }, (_, i) => code(i)).indexOf(params.get('site'));
+if (requested >= 0) selected = requested;
 const controls = ['layout', 'balanced', 'weather', 'touch', 'year'];
 for (const key of controls) {
   const value = params.get(key);
@@ -66,6 +69,7 @@ function shareSelection() {
     const original = key === 'year' ? el.defaultValue : el.options[0].value;
     if (el.value !== original) q.set(key, el.value);
   }
+  if (selected !== 19 && result) q.set('site', result.sites[selected].code);
   if (section) q.set('view', 'plumes');
   const addr = location.pathname + (q.size ? '?' + q : '') + location.hash;
   if (addr !== location.pathname + location.search + location.hash) history.replaceState(null, '', addr);
@@ -508,6 +512,10 @@ function inspect() {
       ? 'Vacant'
       : result.names[q] + (s.root === s.i ? ' · founder' : ' · from ' + result.sites[s.root].code);
   $('site').value = s.i;
+  const { layout, year, balanced, weather, touch } = result.cfg;
+  $('swim').href =
+    'swim/?' + new URLSearchParams({ layout, year, balanced: +balanced, weather, touch, site: s.code });
+  if (!playing) shareSelection();
   $('local').innerHTML =
     `<b style="color:${colors[q] || fog}">${founder}</b> &nbsp; ${num(s.t)} °C &nbsp;·&nbsp; ${num(s.W / 1000, 2)} kW &nbsp;·&nbsp; ${num(s.food, 0)} g C/yr &nbsp;·&nbsp; ${p.ids.length === 1 ? 'Solo plume' : 'Shares a plume with ' + (p.ids.length - 1) + ' other' + (p.ids.length === 2 ? '' : 's')}`;
   paint();

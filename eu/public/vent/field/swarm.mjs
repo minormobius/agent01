@@ -3,7 +3,7 @@ import {random} from '../model.mjs';
 
 // A visual sample of the swarm. Local +X is the head. Coordinates are
 // relative to carapace length and explicitly exaggerated in the reef view.
-function krillShape(){
+export function krillShape(){
   const points=[],triangles=[],colors=[];
   const C=hex=>new T.Color(hex);
   const vertex=(x,y,z,c)=>{points.push(x,y,z);colors.push(c.r,c.g,c.b)};

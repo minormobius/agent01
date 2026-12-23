@@ -632,3 +632,34 @@ footer {
     display: grid;
   }
 }
+#swim {
+  padding: 10px 15px;
+  color: #08222a;
+  font:
+    600 14px Inter,
+    sans-serif;
+  background: var(--mint);
+  border-radius: 6px;
+  text-decoration: none;
+}
+#swim:hover {
+  background: #b7ffdd;
+}
+@media (max-width: 540px) {
+  .jump {
+    gap: 8px;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .jump a[href='#notes'] {
+    display: none;
+  }
+  #swim {
+    padding-inline: 9px;
+    font-size: 13px;
+  }
+  .switch button {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+}

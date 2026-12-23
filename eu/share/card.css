@@ -187,3 +187,10 @@ main > * {
 .neighborhoods footer::before {
   background: #89f1c4;
 }
+
+.swim main {background:#05141e}
+.swim #sea {left:186px}
+.swim #card {background:linear-gradient(90deg,#03131b 16%,#03131bc7 37%,transparent 60%)}
+.swim h1 {font:90px/1.01 Georgia,serif;letter-spacing:-.048em}
+.swim .brand {display:flex;align-items:center}
+.swim footer::before {background:#89f1c4}

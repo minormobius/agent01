@@ -139,6 +139,14 @@ const cards = {
     description: 'Visit the 1,480-tonne scenario. Pick an outlet, inspect a tube grown under its local conditions and trace its surroundings on a fault terrace.',
     alt: 'A simulated forest of chimneys and krill beneath the ice of Europa.',
   },
+  swim: {
+    path: 'vent/sea/neighborhoods/swim',
+    heading: 'Swim the<br>vent forest',
+    caption: 'Rook Rift · Sill Ring',
+    title: 'Swim the vent forest · Europa Atlas',
+    description: 'Pilot a dive between 96 springs on an imagined Europa. Look inside a colony and follow a pulse of food from the rift to the ring.',
+    alt: 'A school of pink krill in the plume over mineral stacks and luminous green living tubes at Rook Rift.',
+  },
   neighborhoods: {
     path: 'vent/sea/neighborhoods',
     heading: 'Two<br>neighborhoods',
