@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>New closures on disk 1094 · Seven around</title>
+<title>The sixth ring on disk 1094 · Seven around</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#163837;font:16px/1.5 system-ui,sans-serif}
 main{max-width:1090px;margin:auto;padding:27px 4vw}header{display:flex;justify-content:space-between;color:#14645f;letter-spacing:.09em;font-size:12px;font-weight:700;border-bottom:1px solid #bacbc0;padding-bottom:11px}
@@ -18,18 +18,34 @@ output{display:block;padding:9px 14px;border-top:1px solid #e3e2d7;font-variant-
 article{padding:17px 21px;background:#ebece2;border-radius:8px}h2{font-size:28px;margin:0 0 8px}article p{font-size:15px}
 footer{font-size:13px;margin:18px 0;color:#47655e}
 @media(max-width:620px){main{padding:17px 12px}#frames{gap:5px}canvas{height:51vw}figcaption,output{padding:8px;font-size:13px}nav button{padding:8px 10px}.tools span{margin-left:0}article{padding:13px}}
+#filters,.chooser{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:11px 0}
+#filters button{font-size:13px;font-weight:550;padding:8px 11px}
+#rim{display:grid;grid-template-columns:repeat(55,1fr);gap:2px;margin:12px 0 5px}
+#rim button{min-width:0;min-height:0;padding:0;aspect-ratio:1;border:none;border-radius:2px;background:var(--color)}
+#rim button[aria-pressed=true]{outline:2px solid #142a2b;outline-offset:1px;z-index:1}
+#rim button:hover,#rim button:focus-visible{outline:2px solid #bd4d18;z-index:2}
+#rim button[aria-pressed=true]:after{content:"";display:block;width:46%;aspect-ratio:1;border-radius:50%;background:white;margin:auto}
+select{border:1px solid #b5c6bc;background:#fffef9;padding:8px;border-radius:6px;color:inherit;font:600 14px system-ui;min-height:38px}
+#legend{display:flex;flex-wrap:wrap;gap:5px 15px;font-size:12px;color:#435d57}
+#legend span:before{content:"";display:inline-block;width:10px;height:10px;background:var(--color);margin-right:5px;border-radius:2px}
+#location{font-size:13px;margin-left:auto}
+.tools button:disabled{opacity:.45;cursor:default}
+@media(max-width:620px){#rim{grid-template-columns:repeat(35,1fr)}#rim button{aspect-ratio:.82}#filters button{font-size:12px;padding:6px}#location{margin:2px;font-size:12px}.chooser button{padding:6px 9px}}
 </style></head><body><main>
 <header><span>SEVEN AROUND</span><span>DISK 1094 &nbsp; / &nbsp; 3D LAB</span></header>
-<h1>@N@ more fans close</h1>
-<p>The frame now covers <b>@FACES@ of 2,240</b> target triangles through six rings. Pick a site to compare its fan with the 2,007-face draft. Orange marks added triangles. Site 403 is still open.</p>
-<nav aria-label="Choose a site" id="sites"></nav>
+<h1>@N@ more triangles on the sixth ring</h1>
+<p>This frame covers <b>@FACES@ of 2,240</b> target triangles. On the fifth rim, <b>@FULL@ of 385</b> fans are complete. Choose a square in rim order to compare the latest placement with the 2,007-face draft. Orange triangles were added since the draft.</p>
+<div id="rim" aria-label="Fifth rim in cyclic order"></div>
+<div id="legend"></div>
+<nav aria-label="Filter sites" id="filters"></nav>
+<div class="chooser"><select id="sites" aria-label="Site number"></select><button id="prev">Previous</button><button id="next">Next</button><button id="closest">Closest gap</button><span id="location"></span></div>
 <div id="frames">
 <figure><figcaption>Paper 3 <span id="n0"></span></figcaption><canvas id="oldmesh" tabindex="0" aria-label="Earlier fan"></canvas><output id="d0"></output></figure>
 <figure><figcaption>Latest fit <span id="n1"></span></figcaption><canvas id="mesh" tabindex="0" aria-label="Current fan"></canvas><output id="d1"></output></figure>
 </div>
 <div class="tools"><button id="context" aria-pressed="false">Neighbors</button><button id="chord" aria-pressed="true">Span</button><button id="reset">Reset view</button><span>Drag either fan to turn both · Scroll to zoom · Arrow keys to rotate</span></div>
 <article aria-live="polite"><h2 id="title"></h2><p id="info"></p><p id="faces"></p></article>
-<footer>Both views fit independently to the window. The dashed line measures the same endpoints in each placement. Coordinates are rounded for display. The returning frame has a boundary and @LEFT@ missing target triangles.</footer>
+<footer>Both views fit independently to the window. The dashed line follows the original gap endpoints in both placements. Labels use stable search IDs. Coordinates are rounded for display. The returning frame has a boundary and @LEFT@ missing target triangles.</footer>
 </main><script>
 @RENDERER@
 const cases=@CASES@
@@ -48,7 +64,7 @@ function render(cv,view,fast){
    })
    const r=draw(pane,model(m.P,t,colors),{...view,zoom:view.zoom*.90},null,fast)
    const marks=[[center,String(selected.i),'#134d49']]
-   if(span){
+   if(span && selected.ends.length){
      const c=pane.getContext('2d')
      c.save();c.beginPath();c.moveTo(...r.p[a].slice(0,2));c.lineTo(...r.p[b].slice(0,2))
      c.lineWidth=2.3*r.px;c.setLineDash([6*r.px,4*r.px]);c.strokeStyle='#932e15';c.stroke();c.restore()
@@ -58,31 +74,68 @@ function render(cv,view,fast){
  })
 }
 const orbit=camera('mesh',render)
+const groups=[
+ ['All',()=>true],
+ ['Since 2,022',c=>c.changed],
+ ['New closures',c=>c.counts[0]<7&&c.counts[1]===7],
+ ['Grew, still open',c=>c.faces.length&&c.counts[1]<7],
+ ['One short',c=>c.counts[1]===6]
+]
+const palette=['#166958','#df842b','#95bbc4','#bd6951']
+const kind=c=>c.counts[1]===7?(c.counts[0]===7?0:1):c.counts[1]===6?2:3
+const index=new Map(cases.map(c=>[c.i,c]))
+let list
 function select(site){
  selected=site
- const {i,ends,counts,models,faces}=site
- for(const btn of el('sites').children)btn.setAttribute('aria-pressed',String(+btn.value===i))
+ const {i,ends,counts,models,faces,gap}=site
+ el('sites').value=i
+ el('location').textContent=(list.indexOf(site)+1)+' of '+list.length+' sites'
+ for(const btn of el('rim').children)btn.setAttribute('aria-pressed',String(+btn.value===i))
  for(const j of [0,1]){
   el('n'+j).textContent=counts[j]+' / 7 faces'
-  el('d'+j).textContent='Span '+distance(models[j]).toFixed(6)
+  el('d'+j).textContent=ends.length?'Original span '+distance(models[j]).toFixed(6):'Complete in both fits'
  }
+ el('chord').disabled=!ends.length
  el('title').textContent='Site '+i+' · '+(counts[1]===7?'complete':'open')
- const ids=ends.join(' and ')
- el('info').textContent=counts[0]<6?
-  'Two new triangles meet between '+ids+'. The measured span is a diagonal, so its length can differ from one.':
-  counts[1]===7?'The gap between '+ids+' became a unit edge. The fit allowed surrounding vertices to move.':
-  'The missing triangle would need a unit edge between '+ids+'. A small length error alone does not guarantee a closure.'
- el('faces').textContent=faces.length?'Added '+faces.map(f=>'('+f.join(', ')+')').join('  ·  ')+'.':
-   'With the remaining frame fixed, moving the eligible tip alone fails the local test.'
+ let msg
+ if(!ends.length)msg='This fan already had seven faces in the draft. The refit retains all seven.'
+ else if(counts[1]===7)msg=counts[0]===6?
+  'The gap between '+ends.join(' and ')+' became a unit edge. The fit allowed surrounding vertices to move.':
+  'The added triangles meet between '+ends.join(' and ')+'. The original span is a diagonal, so its length can differ from one.'
+ else if(counts[1]===6)msg='The missing triangle requires a unit edge between '+gap.join(' and ')+'.'+
+  (faces.length?' The dashed line shows the earlier gap.':' Moving only the eligible tips with the rest of the placement fixed fails the local test.')
+ else msg=(7-counts[1])+' triangles are still needed between '+gap.join(' and ')+'.'
+ el('info').textContent=msg
+ el('faces').textContent=faces.length?'Added '+faces.map(f=>'('+f.join(', ')+')').join('  ·  ')+'.':''
  orbit.home(...site.view)
 }
-for(const site of cases){
- const button=document.createElement('button')
- button.value=site.i;button.textContent=site.i+(site.i===403?' · open':'')
- button.onclick=()=>select(site);el('sites').append(button)
+function filter(k,choice){
+ list=cases.filter(groups[k][1])
+ el('sites').replaceChildren(...list.map(c=>new Option('Site '+c.i,c.i)))
+ for(const [j,b] of [...el('filters').children].entries())b.setAttribute('aria-pressed',String(k===j))
+ select(choice??(list.includes(selected)?selected:list[0]))
 }
+for(const [k,name] of ['Previously complete','Newly complete','One short','Two or more short'].entries()){
+ const item=document.createElement('span')
+ item.style.setProperty('--color',palette[k]);item.textContent=name+' · '+cases.filter(c=>kind(c)===k).length
+ el('legend').append(item)
+}
+for(const [k,[text,test]] of groups.entries()){
+ const b=document.createElement('button')
+ b.textContent=text+' ('+cases.filter(test).length+')';b.onclick=()=>filter(k);el('filters').append(b)
+}
+for(const c of cases){
+ const b=document.createElement('button')
+ b.value=c.i;b.title='Site '+c.i+' · '+c.counts[1]+' faces';b.setAttribute('aria-label',b.title)
+ b.style.setProperty('--color',palette[kind(c)])
+ b.onclick=()=>filter(0,c);el('rim').append(b)
+}
+el('sites').onchange=e=>select(index.get(+e.target.value))
+el('next').onclick=()=>select(list[(list.indexOf(selected)+1)%list.length])
+el('prev').onclick=()=>select(list[(list.indexOf(selected)+list.length-1)%list.length])
+el('closest').onclick=()=>filter(4,index.get(@CLOSEST@))
 el('context').onclick=()=>{neighbors=!neighbors;el('context').setAttribute('aria-pressed',String(neighbors));orbit.change()}
 el('chord').onclick=()=>{span=!span;el('chord').setAttribute('aria-pressed',String(span));orbit.change()}
 el('reset').onclick=()=>orbit.home(...selected.view)
-select(cases[0])
+filter(0,index.get(557))
 </script></body></html>

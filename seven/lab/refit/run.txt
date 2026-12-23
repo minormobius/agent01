@@ -1,19 +1,27 @@
+Target 2012 fresh vertices 0 newly closed [267, 327, 342, 463, 557]
+Additional faces (stable IDs) [(463, 1985, 284), (557, 1968, 342), (267, 697, 1836), (327, 833, 2072), (342, 1968, 1851)]
+Target 2017 fresh vertices 0 newly closed [266, 352, 356, 448, 472]
+Additional faces (stable IDs) [(274, 1966, 448), (356, 1934, 581), (266, 1893, 695), (472, 1878, 1912), (352, 890, 2093)]
+Target 2022 fresh vertices 0 newly closed [343, 345, 349, 382, 516]
+Additional faces (stable IDs) [(233, 1931, 382), (349, 1994, 570), (516, 1923, 1855), (343, 2080, 872), (345, 2081, 876)]
+Target 2046 fresh vertices 22 newly closed [332, 538]
+Additional faces (stable IDs) [(322, 1993, 526), (237, 2003, 630), (246, 652, 2009), (256, 674, 2017), (257, 1827, 1978), (424, 2020, 2021), (262, 685, 2023), (434, 2026, 694), (459, 1984, 2034), (283, 2035, 733), (464, 2037, 1471), (287, 1987, 2040), (489, 2051, 1989), (495, 2058, 778), (311, 2063, 796), (525, 2068, 822), (538, 839, 1958), (332, 845, 1809), (576, 1924, 2094), (581, 1934, 2098), (361, 2105, 912), (596, 2110, 922), (606, 2115, 2116), (616, 2121, 1886)]
+Target 2058 fresh vertices 12 newly closed []
+Additional faces (stable IDs) [(251, 1977, 1829), (424, 2021, 1980), (300, 2052, 772), (303, 777, 2056), (311, 1992, 2063), (346, 2084, 879), (570, 1994, 2089), (581, 2098, 2099), (592, 916, 2107), (596, 2109, 2110), (606, 2116, 1999), (376, 2120, 944)]
 Elementary collapse to the rank-69 core passed
 Transport around every face is trivial. Each of 69 loops crosses its own cut once.
-V E F 2041 4766 2657 rim lengths [10, 10, 10, 11, 12, 17, 22, 43, 51, 104, 120, 1151]
-Through six 2022 in sixth band 1175 missing 218
-Complete stars 480 fifth rim {6: 62, 5: 39, 7: 248, 4: 26, 3: 6, 2: 4}
-Newly closed [266, 267, 327, 342, 343, 345, 349, 352, 356, 382, 448, 463, 472, 516, 557]
-Additional faces [(463, 1979, 284), (557, 1968, 342), (267, 697, 1836), (327, 833, 2017), (342, 1968, 1851), (274, 1966, 448), (356, 1934, 581), (266, 1893, 695), (472, 1878, 1912), (352, 890, 2029), (233, 1931, 382), (349, 1981, 570), (516, 1923, 1855), (343, 2023, 872), (345, 2024, 876)]
-Nearest one-face gap at 403 span in hundred-millionths 100096795
+V E F 2075 4836 2693 rim lengths [10, 10, 10, 12, 13, 17, 23, 44, 53, 104, 121, 1176]
+Through six 2058 in sixth band 1211 missing 182
+Complete stars 482 fifth rim {6: 79, 5: 33, 7: 250, 4: 16, 3: 3, 2: 4}
+Nearest one-face gap at 403 span in hundred-millionths 100799902
 Sites by number of movable tips and successful exclusion {(1, False): 24, (1, True): 20, (2, True): 1}
 Pure geometric exclusions [237, 241, 256, 270, 280, 283, 297, 298, 317, 324, 331, 340, 341, 345, 346, 354, 358, 360, 361, 370, 616]
 Former geometric exclusions now closed [241, 270, 297, 340, 345, 360, 370]
 Geometry tie-break uses descending vertex IDs after the central star
-Predecessor counts {0: 23, 1: 134, 2: 1020, 3: 864} right inverse bound 861037052960706
+Predecessor counts {0: 24, 1: 140, 2: 1037, 3: 874} right inverse bound 878053102002839
 Squared length and tangency errors below 1e-180
-Minimum corner, absolute fan determinant, signed squared chord derivative in 1e-15 units 952347 952347 5726369124
-overlapping boxes by common vertex count [7288, 9089, 3205]
-Coverage 3528496 triangle pairs covered
-Sites by number of movable tips and successful exclusion {(1, True): 56, (2, True): 6}
+Minimum corner, absolute fan determinant, signed squared chord derivative in 1e-15 units 4861723 4861723 5725019555
+overlapping boxes by common vertex count [7796, 9248, 3243]
+Coverage 3624778 triangle pairs covered
+Sites by number of movable tips and successful exclusion {(1, True): 71, (2, True): 8}
 PASS all integer checks.

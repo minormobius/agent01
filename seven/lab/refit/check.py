@@ -1,12 +1,7 @@
 """Replay the additional faces with the verifier from the accompanying draft."""
 
 from collections import Counter
-import json
-from pathlib import Path
-import sys
-
-here = Path(__file__).resolve().parent
-sys.path.insert(0, str(here.parents[1] / "papers" / "p3"))
+from stages import compare, stable_faces, prefix
 from audit import edges, geometric_exclusions, load, surface
 from verify import check_surface, check_geometry, span
 import retip
@@ -16,31 +11,42 @@ if not __debug__:
 
 
 def replay():
-    base = load("frame")
-    z = json.loads((here / "frame.json").read_text())
-    assert z["ids"] == base["ids"]
-    assert z["T"][:2642] == base["T"]
+    base, z = compare()
+    stable = stable_faces(z)
+    offset = len(base["T"])
+    ids, full = prefix(stable[:offset])
+    assert (offset, len(ids), len(full)) == (2642, 2041, 233)
+    for count, new_vertices, sites in [
+        (2012, 0, [267, 327, 342, 463, 557]),
+        (2017, 0, [266, 352, 356, 448, 472]),
+        (2022, 0, [343, 345, 349, 382, 516]),
+        (2046, 22, [332, 538]),
+        (2058, 12, []),
+    ]:
+        stop = count + 635
+        current, closed = prefix(stable[:stop])
+        assert ids <= current and len(current - ids) == new_vertices
+        assert full <= closed and sorted(closed - full) == sites
+        print("Target", count, "fresh vertices", new_vertices, "newly closed", sites)
+        print("Additional faces (stable IDs)", stable[offset:stop])
+        offset, ids, full = stop, current, closed
+    assert offset == len(stable) and ids == set(z["ids"])
     T, E, fans, rim, seen = check_surface(z, load("before"))
     assert (len(fans), len(E), len(T), len(seen), len(fans) - len(rim)) == (
-        2041,
-        4766,
-        2657,
-        2022,
-        480,
+        2075,
+        4836,
+        2693,
+        2058,
+        482,
     )
     assert Counter(len(fans[i]) - 1 for i in range(232, 617)) == {
         2: 4,
-        3: 6,
-        4: 26,
-        5: 39,
-        6: 62,
-        7: 248,
+        3: 3,
+        4: 16,
+        5: 33,
+        6: 79,
+        7: 250,
     }
-    old = surface(len(fans), base["T"], True)[0]
-    closed = [i for i in range(len(fans)) if len(fans[i]) == 8 and len(old[i]) < 8]
-    assert closed == [266, 267, 327, 342, 343, 345, 349, 352, 356, 382, 448, 463, 472, 516, 557]
-    print("Newly closed", closed)
-    print("Additional faces", T[2642:])
     gaps = []
     for i in range(232, 617):
         f = fans[i]
@@ -49,7 +55,7 @@ def replay():
             gaps.append((abs(d - 10**8), i, d))
     # The next gap is much farther away than the rounding unit.
     first, second = sorted(gaps)[:2]
-    assert first[0] + 1 < second[0] and first[1] == 403
+    assert first[0] + 1 < second[0] and first[1:] == (403, 100799902)
     print("Nearest one-face gap at", first[1], "span in hundred-millionths", first[2])
     formerly_blocked = set(geometric_exclusions(load("before")))
     cleared = sorted(i for i in formerly_blocked if len(fans[i]) == 8)
@@ -67,7 +73,7 @@ def replay():
     print("Geometry tie-break uses descending vertex IDs after the central star")
     h = check_geometry(dict(Q=z["Q"], **points), faces, edges(faces), rays)
     assert h * 10**8 > 572 * z["Q"] ** 2
-    assert retip.check(z, fans)[0] == {(1, True): 56, (2, True): 6}
+    assert retip.check(z, fans)[0] == {(1, True): 71, (2, True): 8}
     print("PASS all integer checks.")
 
 

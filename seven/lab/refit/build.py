@@ -1,61 +1,76 @@
-"""Build the standalone comparison with the paper's canvas renderer and cameras."""
+"""Generate all 385 rim comparisons with stable IDs and the paper's renderer."""
 
 import argparse
+from collections import defaultdict
 import json
 from math import atan2, hypot
-from check import here, load, surface
-
-paper = here.parents[1] / "papers" / "p3"
+from stages import compare, here, paper, stable_faces, surface
 
 
-def patch(z, i, ends, start):
-    faces = z["T"]
-    star = {j for t in faces if i in t for j in t}
-    selection = [(k, t) for k, t in enumerate(faces) if star.intersection(t)]
-    ids = sorted({j for _, t in selection for j in t} | set(ends))
-    remap = {j: h for h, j in enumerate(ids)}
-    return dict(
-        P=[[round(x / z["Q"], 12) for x in z["X"][j]] for j in ids],
-        T=[[remap[j] for j in t] for _, t in selection],
-        labels=[remap[j] for j in [i, *ends]],
-        added=[k >= start for k, _ in selection],
-    )
+class Frame:
+    def __init__(self, z):
+        self.faces = stable_faces(z)
+        self.incident = defaultdict(set)
+        self.positions = {}
+        self.views = {}
+        for i, key in enumerate(z["ids"]):
+            self.positions[key] = [round(x / z["Q"], 12) for x in z["X"][i]]
+            x, y, v = [q / z["Q"] for q in z["V"][i]]
+            self.views[key] = [atan2(x, y), atan2(v, hypot(x, y))]
+        for k, face in enumerate(self.faces):
+            for key in face:
+                self.incident[key].add(k)
+        local = surface(len(z["ids"]), z["T"], True)[0]
+        self.fans = [[z["ids"][q] for q in f] for f in local[:617]]
+
+    def patch(self, i, ends, start):
+        star = set(self.fans[i]) | {i}
+        selection = sorted(set().union(*(self.incident[v] for v in star)))
+        ids = sorted({j for k in selection for j in self.faces[k]})
+        remap = {j: h for h, j in enumerate(ids)}
+        return dict(
+            P=[self.positions[j] for j in ids],
+            T=[[remap[j] for j in self.faces[k]] for k in selection],
+            labels=[remap[j] for j in [i, *ends]],
+            added=[k >= start for k in selection],
+        )
 
 
 def build():
-    old = load("frame")
-    z = json.loads((here / "frame.json").read_text())
-    n = len(old["T"])
-    assert z["ids"] == old["ids"] and z["T"][:n] == old["T"]
-    a, b = [surface(len(w["X"]), w["T"], True)[0] for w in (old, z)]
+    draft, witness = compare()
+    old, now = Frame(draft), Frame(witness)
+    start = len(old.faces)
+    _, _, [boundary] = surface(617, draft["T"][:847])
     cases = []
-    for i in range(232, 617):
-        if not (len(a[i]) < 8 and len(b[i]) == 8 or i == 403):
-            continue
-        ends = [a[i][0], a[i][-1]]
-        x, y, v = [q / z["Q"] for q in z["V"][i]]
+    for i in boundary:
+        a, b = old.fans[i], now.fans[i]
+        ends = [a[0], a[-1]] if a[0] != a[-1] else []
+        delta = sorted(now.incident[i] - old.incident[i])
+        assert len(delta) == len(b) - len(a)
         cases.append(
             dict(
                 i=i,
                 ends=ends,
-                view=[atan2(x, y), atan2(v, hypot(x, y))],
-                counts=[len(a[i]) - 1, len(b[i]) - 1],
-                models=[patch(w, i, ends, n) for w in [old, z]],
-                faces=[t for t in z["T"][n:] if i in t],
+                view=now.views[i],
+                counts=[len(a) - 1, len(b) - 1],
+                models=[w.patch(i, ends, start) for w in (old, now)],
+                faces=[now.faces[k] for k in delta],
+                gap=[b[0], b[-1]] if b[0] != b[-1] else [],
+                changed=any(k >= 2657 for k in delta),
             )
         )
-    cases.sort(key=lambda c: (c["counts"][1] != 7, c["i"] != 557, c["i"]))
-    assert cases[-1]["i"] == 403 and cases[-1]["counts"] == [6, 6]
-    # Share vector functions and drawing code with the archived viewer.
+    assert {tuple(t) for c in cases for t in c["faces"]} == set(now.faces[start:])
     util = (paper / "lab.in").read_text().split("const data=@DATA@\n")[1].split("@DRAW@")[0]
     code = [util] + [(paper / name).read_text() for name in ("draw.js", "camera.js")]
     page = (here / "compare.in").read_text()
     for name, value in {
         "RENDERER": "\n".join(code),
         "CASES": json.dumps(cases, separators=(",", ":")),
-        "N": len(cases) - 1,
-        "FACES": format(len(z["T"]) - 635, ","),
-        "LEFT": 2240 + 635 - len(z["T"]),
+        "CLOSEST": 403,
+        "N": len(now.faces) - start,
+        "FACES": format(len(now.faces) - 635, ","),
+        "LEFT": 2240 + 635 - len(now.faces),
+        "FULL": sum(c["counts"][1] == 7 for c in cases),
     }.items():
         page = page.replace("@" + name + "@", str(value))
     return page

@@ -9,11 +9,15 @@ The finite frame retains 69 return loops and 12 boundary components. The full pr
 | Paper 3 | 2,007 | 1,160 | 233 | 233 |
 | First extension | 2,012 | 1,165 | 228 | 238 |
 | Second extension | 2,017 | 1,170 | 223 | 243 |
-| Third extension | **2,022** | **1,175** | **218** | **248** |
+| Third extension | 2,022 | 1,175 | 218 | 248 |
+| Fourth extension | 2,046 | 1,199 | 194 | 250 |
+| Fifth extension | 2,058 | 1,211 | 182 | 250 |
 
 Open [compare.html](compare.html) in a browser after downloading it. The file works
-offline. It compares all 15 newly completed fans with the paper and includes site
-403 as an open case. The first example, 557, shows what happens when the gap
+offline. It compares all 385 fans with the paper. The squares follow the fifth
+rim in cyclic order. Use the filters to find newly completed fans, partial gains
+or one-face gaps. A triangle can contribute to two of the displayed fans.
+The number in each filter counts sites. The first example, 557, shows what happens when the gap
 between 342 and 1968 grows from about 0.104 to a unit edge.
 
 ## Changes
@@ -29,10 +33,25 @@ file. Its coordinates and transcript are preserved in Git history. The fits shar
 a combinatorial prefix. Each has its own positions and transverse field.
 
 The third search completed 343, 345, 349, 382 and 516. The new triangle
-(345, 2024, 876) brings the number of old geometric exclusions now closed to seven
+(345, 2081, 876) brings the number of old geometric exclusions now closed to seven
 of 21. The fixed-disk exclusion at 345 is still valid for that earlier geometry.
-The latest witness has 2,041 vertices, 4,766 edges and 2,657 faces. Among the 62
-remaining six-face fans, the chord at 403 is closest to a unit edge at about 1.000968.
+The third witness has 2,041 vertices, 4,766 edges and 2,657 faces.
+
+The fourth extension closed 332 and 538 and attached 22 triangles with fresh
+vertices. The fifth added another 12, all with fresh vertices. These 34 additions
+grow the disk without completing any further fans. At 2,058 the frame has 2,075
+vertices, 4,836 edges and 2,693 faces. Of 79 one-face openings the closest chord
+to one is at 403, approximately 1.007999.
+
+## Comparing vertex numbers
+
+A face in `frame.json` indexes rows of the coordinate arrays. Use `ids[row]` to
+get the stable search ID shown in the viewer, transcript and descriptions here.
+The two numberings agree through vertex 1974. When a new site is inserted, later
+rows can shift. The checker translates the entire oriented face list to stable IDs
+before comparing it with the draft. It also checks a compact copy of each prefix
+for the stated new vertices, complete fans and boundary components. These prefix
+checks concern the combinatorics. The geometry check uses the entire latest fit.
 
 ## How the candidates were found
 
@@ -41,7 +60,15 @@ endpoints of the gap. Expand a movable set by graph distance. Iteratively drop
 vertices with more than three neighbors outside that set. Perturb the movable
 coordinates and normalized velocities, then fit unit lengths and their linearized
 equations with penalties for collisions and wrongly oriented corners. Enlarge
-the set between solves. The last two searches used radii 4–6 and 5–7, respectively.
+the set between solves. The second and third searches used radii 4–6 and 5–7, respectively.
+
+For the fourth and fifth fits, also try one new triangle on each eligible boundary
+edge. Sample the circle of radius √3/2 around the edge midpoint. Rank starting
+positions by the signed corner determinants and the angular room left at both
+endpoints. Give the new tip an initial velocity using the edge motion and a normal
+component. Allow neighboring vertices to move during fitting. Two candidate faces
+may require the same new vertex. Use at most one such proposal per vertex in a
+batch and recheck all constraints after merging.
 
 To merge candidates, take the union of their added faces in canonical order. Where
 patches overlap, start with the proposal that moved the shared vertex most, counting
@@ -68,7 +95,7 @@ It says nothing about the success of a larger refit.
 
 The inverse bound depends on the order in which vertices of degree at most three
 are removed. On the third fit, breaking ties in ascending ID order gave a bound
-of 28,317,538,416,481,735. Reversing the order after the central star gives
+of 28,317,538,416,481,735. For that fit, reversing the order after the central star gives
 861,037,052,960,706, below the same threshold of 10¹⁶ as in the paper. This is
 a relabeling for the geometry check only. It fixes vertices 0 through 7, including
 the two opposite corners of the measured fold.
