@@ -1,14 +1,15 @@
 Elementary collapse to the rank-69 core passed
 Transport around every face is trivial. Each of 69 loops crosses its own cut once.
-V E F 2041 4756 2647 rim lengths [10, 10, 10, 11, 12, 17, 22, 44, 51, 105, 120, 1159]
-Through six 2012 in sixth band 1165 missing 228
-Complete stars 470 fifth rim {6: 72, 4: 26, 7: 238, 5: 38, 3: 5, 2: 6}
-Newly closed [267, 327, 342, 463, 557]
-Additional faces [(463, 1979, 284), (557, 1968, 342), (267, 697, 1836), (327, 833, 2017), (342, 1968, 1851)]
-Predecessor counts {0: 40, 1: 255, 2: 737, 3: 1009} right inverse bound 3185786370186210
+V E F 2041 4761 2652 rim lengths [10, 10, 10, 11, 12, 17, 22, 44, 51, 105, 120, 1154]
+Through six 2017 in sixth band 1170 missing 223
+Complete stars 475 fifth rim {6: 67, 4: 27, 7: 243, 5: 38, 3: 5, 2: 5}
+Newly closed [266, 267, 327, 342, 352, 356, 448, 463, 472, 557]
+Additional faces [(463, 1979, 284), (557, 1968, 342), (267, 697, 1836), (327, 833, 2017), (342, 1968, 1851), (274, 1966, 448), (356, 1934, 581), (266, 1893, 695), (472, 1878, 1912), (352, 890, 2029)]
+Nearest one-face gap at 403 span in hundred-millionths 100093170
+Predecessor counts {0: 40, 1: 252, 2: 738, 3: 1011} right inverse bound 7689078949453654
 Squared length and tangency errors below 1e-180
-Minimum corner, absolute fan determinant, signed squared chord derivative in 1e-15 units 1906527 1906527 5722387093
-overlapping boxes by common vertex count [7309, 9037, 3185]
-Coverage 3501981 triangle pairs covered
-Sites by number of movable tips and successful exclusion {(1, True): 63, (2, True): 9}
+Minimum corner, absolute fan determinant, signed squared chord derivative in 1e-15 units 2067156 2067156 5722288278
+overlapping boxes by common vertex count [7284, 9064, 3195]
+Coverage 3515226 triangle pairs covered
+Sites by number of movable tips and successful exclusion {(1, True): 59, (2, True): 8}
 PASS all integer checks.

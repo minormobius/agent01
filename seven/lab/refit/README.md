@@ -8,6 +8,7 @@ The finite frame retains 69 return loops and 12 boundary components. The full pr
 | --- | ---: | ---: | ---: | ---: |
 | Paper 3 | 2,007 | 1,160 | 233 | 233 |
 | First extension | 2,012 | 1,165 | 228 | 238 |
+| Second extension | 2,017 | 1,170 | 223 | 243 |
 
 ## Changes
 
@@ -15,6 +16,11 @@ The first search adjusted neighborhoods around 267, 327, 342 and 463. Adding bot
 triangles at 342 also completed 557. The five new faces use the existing vertex IDs.
 A simultaneous refit changes positions and velocities. All earlier oriented faces
 remain in their original order. No continuous deformation between fits is asserted.
+
+The second search widened the moving neighborhoods. It completed fans at 266, 352,
+356, 448 and 472. The faces of the first extension are the first 2,647 in this
+file. Its coordinates and transcript are preserved in Git history. The fits share
+a combinatorial prefix. Each has its own positions and transverse field.
 
 ## Replay
 
