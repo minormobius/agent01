@@ -1,0 +1,7 @@
+Missing 175 chains 92 by length {1: 45, 2: 29, 3: 9, 4: 6, 5: 1, 7: 1, 9: 1}
+Frontier at component radius 1e-6 {'length': 104, 'not exposed': 31, 'circle': 40}
+Disjoint excessive spans 13 max lower bound in 1e-8 units (12778983, 447)
+At radius 1e-2 excluded by triples alone 53 disjoint triples 53
+At radius 1e-6 excluded by triples alone 74 disjoint triples 72
+All 82 one-face gaps excluded with 122 terminal tips free and other component errors up to 1e-6
+PASS frontier checks.

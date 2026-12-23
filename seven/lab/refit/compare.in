@@ -15,7 +15,7 @@ figcaption{display:flex;justify-content:space-between;padding:13px 15px;font-wei
 canvas{display:block;width:100%;height:clamp(245px,31vw,355px);touch-action:none;cursor:grab}
 output{display:block;padding:9px 14px;border-top:1px solid #e3e2d7;font-variant-numeric:tabular-nums;font-size:14px}
 .tools{align-items:center;margin:12px 0 19px;font-size:13px}.tools span{margin-left:auto;color:#4b625c}
-article{padding:17px 21px;background:#ebece2;border-radius:8px}h2{font-size:28px;margin:0 0 8px}article p{font-size:15px}
+article{padding:17px 21px;background:#ebece2;border-radius:8px}h2{font-size:28px;margin:0 0 8px}article p{font-size:15px}#bound{color:#90331b;font-weight:600}#triple{color:#1a574f}article p:empty{display:none}
 footer{font-size:13px;margin:18px 0;color:#47655e}
 @media(max-width:620px){main{padding:17px 12px}#frames{gap:5px}canvas{height:51vw}figcaption,output{padding:8px;font-size:13px}nav button{padding:8px 10px}.tools span{margin-left:0}article{padding:13px}}
 #filters,.chooser{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:11px 0}
@@ -34,7 +34,7 @@ select{border:1px solid #b5c6bc;background:#fffef9;padding:8px;border-radius:6px
 </style></head><body><main>
 <header><span>SEVEN AROUND</span><span>DISK 1094 &nbsp; / &nbsp; 3D LAB</span></header>
 <h1>@N@ more triangles on the sixth ring</h1>
-<p>This frame covers <b>@FACES@ of 2,240</b> target triangles. On the fifth rim, <b>@FULL@ of 385</b> fans are complete. Choose a square in rim order to compare the latest placement with the 2,007-face draft. Orange triangles were added since the draft.</p>
+<p>This frame covers <b>@FACES@ of 2,240</b> target triangles. On the fifth rim, <b>@FULL@ of 385</b> fans are complete. Choose a square in rim order to compare the latest placement with the 2,007-face draft. Orange triangles were added since the draft. Select “Beyond √3” to inspect the 13 pairs that must move.</p>
 <div id="rim" aria-label="Fifth rim in cyclic order"></div>
 <div id="legend"></div>
 <nav aria-label="Filter sites" id="filters"></nav>
@@ -44,17 +44,19 @@ select{border:1px solid #b5c6bc;background:#fffef9;padding:8px;border-radius:6px
 <figure><figcaption>Latest fit <span id="n1"></span></figcaption><canvas id="mesh" tabindex="0" aria-label="Current fan"></canvas><output id="d1"></output></figure>
 </div>
 <div class="tools"><button id="context" aria-pressed="false">Neighbors</button><button id="chord" aria-pressed="true">Span</button><button id="reset">Reset view</button><span>Drag either fan to turn both · Scroll to zoom · Arrow keys to rotate</span></div>
-<article aria-live="polite"><h2 id="title"></h2><p id="info"></p><p id="faces"></p></article>
-<footer>Both views fit independently to the window. The dashed line follows the original gap endpoints in both placements. Labels use stable search IDs. Coordinates are rounded for display. The returning frame has a boundary and @LEFT@ missing target triangles.</footer>
+<article aria-live="polite"><h2 id="title"></h2><p id="info"></p><p id="faces"></p><p id="bound"></p><p id="triple"></p></article>
+<footer>Both views fit independently to the window. The dashed line measures the labeled pair. Anchor spans use the two neighbors that constrain the movable tip or tips. Labels use stable search IDs. Coordinates are rounded for display. The returning frame has a boundary and @LEFT@ missing target triangles.</footer>
 </main><script>
 @RENDERER@
 const cases=@CASES@
 let selected,neighbors=false,span=true
-function distance(m){const [,j,k]=m.labels;return Math.hypot(...sub(m.P[j],m.P[k]))}
+const endpoints=m=>selected.anchors.length?m.anchors:m.labels.slice(1)
+function distance(m){const [j,k]=endpoints(m);return Math.hypot(...sub(m.P[j],m.P[k]))}
 function render(cv,view,fast){
  if(!selected)return
  selected.models.forEach((m,j)=>{
-   const pane=j?cv:el('oldmesh'),[center,a,b]=m.labels
+   const pane=j?cv:el('oldmesh'),[center]=m.labels,[a,b]=endpoints(m)
+   const ids=selected.anchors.length?selected.anchors:selected.ends
    const t=[],colors=[]
    m.T.forEach((face,k)=>{
      const central=face.includes(center)
@@ -64,11 +66,11 @@ function render(cv,view,fast){
    })
    const r=draw(pane,model(m.P,t,colors),{...view,zoom:view.zoom*.90},null,fast)
    const marks=[[center,String(selected.i),'#134d49']]
-   if(span && selected.ends.length){
+   if(span && a!==undefined){
      const c=pane.getContext('2d')
      c.save();c.beginPath();c.moveTo(...r.p[a].slice(0,2));c.lineTo(...r.p[b].slice(0,2))
      c.lineWidth=2.3*r.px;c.setLineDash([6*r.px,4*r.px]);c.strokeStyle='#932e15';c.stroke();c.restore()
-     marks.push([a,String(selected.ends[0]),'#932e15'],[b,String(selected.ends[1]),'#932e15'])
+     marks.push([a,String(ids[0]),'#932e15'],[b,String(ids[1]),'#932e15'])
    }
    label(pane,r,marks)
  })
@@ -79,7 +81,9 @@ const groups=[
  ['Since 2,022',c=>c.changed],
  ['New closures',c=>c.counts[0]<7&&c.counts[1]===7],
  ['Grew, still open',c=>c.faces.length&&c.counts[1]<7],
- ['One short',c=>c.counts[1]===6]
+ ['One short',c=>c.counts[1]===6],
+ ['Beyond √3',c=>c.lower>0],
+ ['Disjoint triples',c=>c.triple]
 ]
 const palette=['#166958','#df842b','#95bbc4','#bd6951']
 const kind=c=>c.counts[1]===7?(c.counts[0]===7?0:1):c.counts[1]===6?2:3
@@ -93,7 +97,9 @@ function select(site){
  for(const btn of el('rim').children)btn.setAttribute('aria-pressed',String(+btn.value===i))
  for(const j of [0,1]){
   el('n'+j).textContent=counts[j]+' / 7 faces'
-  el('d'+j).textContent=ends.length?'Original span '+distance(models[j]).toFixed(6):'Complete in both fits'
+  el('d'+j).textContent=endpoints(models[j]).length?
+   (site.anchors.length?'Anchor span ':'Original span ')+distance(models[j]).toFixed(6):
+   site.anchors.length?'New anchor in latest fit':'Complete in both fits'
  }
  el('chord').disabled=!ends.length
  el('title').textContent='Site '+i+' · '+(counts[1]===7?'complete':'open')
@@ -103,9 +109,13 @@ function select(site){
   'The gap between '+ends.join(' and ')+' became a unit edge. The fit allowed surrounding vertices to move.':
   'The added triangles meet between '+ends.join(' and ')+'. The original span is a diagonal, so its length can differ from one.'
  else if(counts[1]===6)msg='The missing triangle requires a unit edge between '+gap.join(' and ')+'.'+
-  (faces.length?' The dashed line shows the earlier gap.':' Moving only the eligible tips with the rest of the placement fixed fails the local test.')
+  ' Moving terminal tips alone cannot close this gap.'
  else msg=(7-counts[1])+' triangles are still needed between '+gap.join(' and ')+'.'
  el('info').textContent=msg
+ el('bound').textContent=site.lower?
+  'The two opposite corners '+site.anchors.join(' and ')+' must lie at most √3 ≈ 1.732051 apart. At least one must move more than '+(Math.floor(site.lower/1000)/100000).toFixed(5)+' edge lengths.':''
+ el('triple').textContent=site.triple?
+  'One of 53 disjoint triples. At '+[i,...site.anchors].join(', ')+', at least one position or unit projection direction must change by more than 0.01 in some coordinate to complete this fan under the same projection conditions.':''
  el('faces').textContent=faces.length?'Added '+faces.map(f=>'('+f.join(', ')+')').join('  ·  ')+'.':''
  orbit.home(...site.view)
 }
@@ -137,5 +147,5 @@ el('closest').onclick=()=>filter(4,index.get(@CLOSEST@))
 el('context').onclick=()=>{neighbors=!neighbors;el('context').setAttribute('aria-pressed',String(neighbors));orbit.change()}
 el('chord').onclick=()=>{span=!span;el('chord').setAttribute('aria-pressed',String(span));orbit.change()}
 el('reset').onclick=()=>orbit.home(...selected.view)
-filter(0,index.get(557))
+filter(0,index.get(447))
 </script></body></html>

@@ -22,6 +22,7 @@ def replay():
         (2022, 0, [343, 345, 349, 382, 516]),
         (2046, 22, [332, 538]),
         (2058, 12, []),
+        (2065, 6, [371]),
     ]:
         stop = count + 635
         current, closed = prefix(stable[:stop])
@@ -33,19 +34,19 @@ def replay():
     assert offset == len(stable) and ids == set(z["ids"])
     T, E, fans, rim, seen = check_surface(z, load("before"))
     assert (len(fans), len(E), len(T), len(seen), len(fans) - len(rim)) == (
-        2075,
-        4836,
-        2693,
-        2058,
-        482,
+        2081,
+        4849,
+        2700,
+        2065,
+        483,
     )
     assert Counter(len(fans[i]) - 1 for i in range(232, 617)) == {
         2: 4,
         3: 3,
-        4: 16,
-        5: 33,
-        6: 79,
-        7: 250,
+        4: 13,
+        5: 32,
+        6: 82,
+        7: 251,
     }
     gaps = []
     for i in range(232, 617):
@@ -55,7 +56,7 @@ def replay():
             gaps.append((abs(d - 10**8), i, d))
     # The next gap is much farther away than the rounding unit.
     first, second = sorted(gaps)[:2]
-    assert first[0] + 1 < second[0] and first[1:] == (403, 100799902)
+    assert first[0] + 1 < second[0] and first[1:] == (403, 100792796)
     print("Nearest one-face gap at", first[1], "span in hundred-millionths", first[2])
     formerly_blocked = set(geometric_exclusions(load("before")))
     cleared = sorted(i for i in formerly_blocked if len(fans[i]) == 8)
@@ -73,7 +74,7 @@ def replay():
     print("Geometry tie-break uses descending vertex IDs after the central star")
     h = check_geometry(dict(Q=z["Q"], **points), faces, edges(faces), rays)
     assert h * 10**8 > 572 * z["Q"] ** 2
-    assert retip.check(z, fans)[0] == {(1, True): 71, (2, True): 8}
+    assert retip.check(z, fans)[0] == {(1, True): 74, (2, True): 8}
     print("PASS all integer checks.")
 
 

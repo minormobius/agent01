@@ -14,6 +14,13 @@ with sync_playwright() as pw:
         page.set_default_timeout(5000)
         page.set_content((here / "compare.html").read_text())
         page.wait_for_timeout(200)
+        assert "447" in page.inner_text("#title")
+        assert "1.98763" in page.inner_text("#d1")
+        assert "0.12778" in page.inner_text("#bound")
+        assert page.evaluate(
+            "cases.filter(c=>c.lower>0).length===13 && cases.filter(c=>c.triple).length===53"
+        )
+        page.select_option("#sites", "557")
         assert "557" in page.inner_text("#title")
         assert "0.1036" in page.inner_text("#d0")
         assert "1.000000" in page.inner_text("#d1")
@@ -26,6 +33,8 @@ with sync_playwright() as pw:
               !c.models.every((m,j)=>m.T.filter(t=>t.includes(m.labels[0])).length===c.counts[j]
               && m.labels.every(k=>k>=0 && k<m.P.length)
               && m.T.every(f=>f.every(k=>k>=0 && k<m.P.length)))) throw Error(c.i)
+            if(c.lower && !(distance(c.models[1])>=Math.sqrt(3)+2*c.lower/1e8))throw Error(c.i)
+            if(c.anchors.length && c.models[1].anchors.length!==2)throw Error(c.i)
             if(c.models[1].added.filter((on,k)=>on&&c.models[1].T[k].includes(c.models[1].labels[0])).length!==c.faces.length)throw Error(c.i)
           }
         }""")
