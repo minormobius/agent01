@@ -268,3 +268,6 @@ export function run(params){
   for(let i=0;i<w.p.days/dt;i++)advance(w);
   solve(w);return w
 }
+
+// The whole-mouth experiment uses the same wall law and carbonate interpolation.
+export { exchange, extent };

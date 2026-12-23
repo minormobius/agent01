@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>A living vent · Europa Atlas</title>
+    <!-- Share card -->
+    <link rel="canonical" href="https://eu.mino.mobi/vent/sea/neighborhoods/mouth/" />
+    <meta name="description" content="Grow a ring of living ducts around a simulated spring. Follow the hot water and find out whether sealing the last opening pays." />
+    <meta property="og:site_name" content="Europa Atlas" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eu.mino.mobi/vent/sea/neighborhoods/mouth/" />
+    <meta property="og:title" content="A living vent · Europa Atlas" />
+    <meta property="og:description" content="Grow a ring of living ducts around a simulated spring. Follow the hot water and find out whether sealing the last opening pays." />
+    <meta property="og:image" content="https://eu.mino.mobi/share/mouth.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A living collar rising from a mineral spring on an imagined Europa, with jets mixing over the fluted rim." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="A living vent · Europa Atlas" />
+    <meta name="twitter:description" content="Grow a ring of living ducts around a simulated spring. Follow the hot water and find out whether sealing the last opening pays." />
+    <meta name="twitter:image" content="https://eu.mino.mobi/share/mouth.jpg" />
+    <meta name="twitter:image:alt" content="A living collar rising from a mineral spring on an imagined Europa, with jets mixing over the fluted rim." />
+    <!-- /Share card -->
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="../../nav.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <a href="/" class="brand"><img src="/mark.svg" width="26" height="26" alt="" /> Europa Atlas</a
+      ><span> / &nbsp; The vent forest</span> <a id="map" href="../">Map</a
+      ><a id="dive" href="../swim/">Swim here</a>
+    </header>
+    <main>
+      <section class="plate">
+        <canvas
+          id="art"
+          aria-label="Animated cutaway of the common chamber, ducts, hot bypass and seawater mixing"
+        ></canvas>
+        <div class="title">
+          <small id="place">EUROPA · 976</small>
+          <h1>A living vent</h1>
+        </div>
+        <div id="view">
+          <button id="section" aria-pressed="true">Section</button
+          ><button id="plan" aria-pressed="false">Top</button>
+        </div>
+        <div class="key"><i></i>Hot water<i></i>Living wall<i></i>Mixing</div>
+        <div id="status" role="status">Solving the fault…</div>
+      </section>
+      <aside>
+        <div class="deck">
+          <div class="row">
+            <select id="site" aria-label="Spring"></select
+            ><span id="phase"></span>
+          </div>
+          <div class="row timeline">
+            <button id="play">Grow</button
+            ><input
+              id="age"
+              min="0"
+              max="2190"
+              type="range"
+              value="1095"
+              aria-label="Days since settlement"
+            /><output id="day"></output>
+          </div>
+          <div class="stats">
+            <div>Height<strong id="height"></strong></div>
+            <div>Flow inside<strong id="catch"></strong></div>
+            <div>Heat across<strong id="heat"></strong></div>
+          </div>
+        </div>
+        <div class="config">
+          <div id="cases">
+            <button id="bare">Bare</button><button id="rim">Open rim</button
+            ><button id="seal">Full seal</button>
+          </div>
+          <div class="row">
+            <label for="goal">Target closure</label
+            ><input id="goal" type="range" min="0" max="100" step="5" value="100" /><output
+              id="pct"
+            ></output>
+          </div>
+          <div class="row">
+            <label for="pressure">Source head</label
+            ><input id="pressure" type="range" min="1" max="100" value="30" /><output id="pa"></output>
+          </div>
+          <div class="row">
+            <label for="current">Cold current</label
+            ><select id="current">
+              <option value="quiet">Slow · 1.17 mm/s</option>
+              <option value="swift" selected>Fast · 8.35 mm/s</option>
+            </select>
+          </div>
+        </div>
+        <article>
+          <h2>What pays?</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Target</th>
+                <th>Height</th>
+                <th>Work</th>
+                <th>Spare C</th>
+              </tr>
+            </thead>
+            <tbody id="compare"></tbody>
+          </table>
+          <p id="reading"></p>
+          <h2>Follow the heat</h2>
+          <div class="row"><span id="inlet"></span><b id="watts"></b></div>
+          <div id="bar"><i></i><i></i><i></i></div>
+          <div id="ledger"></div>
+          <p id="flow"></p>
+          <p id="jet"></p>
+          <details>
+            <summary>Inside the calculation</summary>
+            <p id="assumption"></p>
+            <p>
+              Two 9 mm founder ducts share one hot chamber. They spend their own carbonate and fixed carbon
+              to extend around its rim, close the chosen fraction of the central area, then grow together in
+              3 mm lifts. Growth needs a tip that covers its upkeep. The roof is an insulating mineral
+              plate. Every duct has a 5 mm bore and its own supply of cold water.
+            </p>
+            <p>
+              Reopening this outlet in the six-node fault sets its maximum flow. Pressure in the chamber
+              drives the leak and the ducts in parallel. A linear supply curve, viscous resistance and
+              entrance losses determine the split. Head and throat size are assumed. Slower feed loses more
+              heat underground.
+            </p>
+            <p>
+              The wall uses the Atlas temperature window, carbonate chemistry and hypothetical 10× engine.
+              Cold supply per duct scales with the square root of current speed. We pool resources, charge
+              for the ribs and new tissue, and assume the sectors grow in step. Spare C is the unspent
+              carbon bank after upkeep and construction. Work is instantaneous chemical power.
+            </p>
+            <p>
+              Each exhaust jet starts at its own flow, area and temperature. The
+              <a href="https://doi.org/10.1098/rspa.1956.0011">integral plume equations</a> track
+              entrainment and buoyancy with cross-current drift. Jets merge on contact above the ducts. Heat
+              shed through the wall goes to the bath separately. Colors trace the water. Particle speeds are
+              illustrative.
+            </p>
+            <p>
+              This is a speculative local replacement on a frozen terrace. It leaves settlement and the
+              krill budget unchanged. Wall fracture, biofouling, internal buoyant draft and
+              three-dimensional turbulence are unresolved.
+            </p>
+          </details>
+          <details>
+            <summary>Across 83 occupied springs</summary>
+            <p>
+              At year 250 on the 180 m map, we restarted every occupied spring with its resident form. At 30
+              Pa and three years in fast water, full closure left more carbon than an open rim at all 83.
+              Leaving 10% of the opening clear beat sealing it at 79. With the slow current, just 22
+              finished sealing and none beat an open rim.
+            </p>
+            <p>
+              Those are paired scenarios on one invented terrace. The three targets test an idea about
+              growth, without selecting an evolutionary optimum.
+            </p>
+            <a href="trials.csv" download>Download all 2,988 trial rows ↓</a>
+          </details>
+          <a href="../canopy/">Earlier experiments on tube height →</a>
+        </article>
+      </aside>
+    </main>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>

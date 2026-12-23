@@ -1,0 +1,261 @@
+// One hot plenum under an advancing ring. Lengths in mm, rates in g/s,
+// power in W, calcite in mg, carbon in micromoles and pressure in Pa.
+import { water, code, names } from '../../../field/field.mjs';
+import { exchange, extent, start, rho, mol, L } from '../../../descent/builders/network.mjs';
+import library from '../../responses.mjs';
+import { flow } from '../plumes.mjs';
+const { PI, sqrt, exp, max, min, round, sin } = Math;
+const density = 1030,
+  cold = 4,
+  viscosity = 0.00035;
+const initial = 9,
+  roof = 1.5,
+  day = 86400;
+export const bore = 2.5,
+  outer = 4.5;
+const wallArea = PI * (outer ** 2 - bore ** 2),
+  skin = 2 * PI * outer * L,
+  patch = skin / 3.5;
+export const duration = 2190;
+// Freeze other resistors. Re-open just this branch and solve the six-node
+// fault. qFree already includes recharge drawdown, silt and neighboring use.
+export function spring(sim, i, year) {
+  const state = sim.frames[year],
+    s = { ...sim.R.sites[i], ...state[i] };
+  const clear = state.slice();
+  clear[i] = { ...state[i], cover: 0 };
+  const free = water(sim.R, clear, sim.o, year).readings[i];
+  // Nominal throat velocity 12 mm/s is a geometry assumption, not a measurement.
+  const radius = sqrt((1000 * free.q) / (density * PI * 0.012));
+  const count = max(4, Math.floor((2 * PI * (radius + outer)) / (2 * outer + 1)));
+  return {
+    ...s,
+    code: code(i),
+    name: names[s.strain] || 'Vacant',
+    radius,
+    count,
+    free: free.q,
+    cooling: s.loss * s.q0,
+    source: 195 * sim.o.heat,
+  };
+}
+// Short orifice / straight circular duct. Invert dp = a V + b V².
+// V is volume per second, resistance is viscous plus entrance and exit loss.
+function discharge(dp, r, length, K) {
+  if (!r || !dp) return 0;
+  const m = r * 0.001,
+    A = PI * m * m;
+  const a = (8 * viscosity * length * 0.001) / (PI * m ** 4),
+    b = (0.5 * density * K) / (A * A);
+  return (1000 * density * 2 * dp) / (a + sqrt(a * a + 4 * b * dp));
+}
+export function hydraulics(s, n, h, closure, head) {
+  const aperture = s.radius * sqrt(1 - closure);
+  let lo = 0,
+    hi = head,
+    q,
+    bypass,
+    each,
+    p;
+  for (let k = 0; k < 58; k++) {
+    p = (lo + hi) / 2;
+    bypass = discharge(p, aperture, roof, 2.6);
+    each = n ? discharge(p, bore, h, 2) : 0;
+    q = bypass + n * each;
+    if (q > s.free * (1 - p / head)) hi = p;
+    else lo = p;
+  }
+  const t = q ? cold + s.source * exp(-s.cooling / q) : cold;
+  return { p, q, each, aperture, bypass, t, input: 4 * q * (t - cold), captured: (n * each) / q };
+}
+function evaluate(s, n, h, closure, head, weather, wall, dead = false) {
+  const f = hydraulics(s, n, h, closure, head);
+  const { p, chem } = wall;
+  const count = n ? h / L : 0;
+  const speed = flow[weather];
+  const access = sqrt(speed / 0.0084);
+  // A fixed footprint around each flute limits fresh water. Lengthening
+  // the wall divides that supply over a greater area.
+  const coldKg = min(0.094 * access * skin * 1e-6 * count, p.bath * 0.001 * access);
+  const kg = count ? (coldKg * day) / count : 0;
+  const upkeep =
+    1 +
+    0.1 * p.valve ** 2 +
+    0.08 * p.coat ** 2 +
+    0.04 * (p.shift / 16) ** 2 +
+    0.03 * ((p.threshold - 30) / 18) ** 2;
+  let inlet = f.t,
+    work = 0,
+    heat = 0,
+    production = 0,
+    maintenance = 0,
+    stone = 0,
+    tip = 0,
+    live = 0;
+  const bands = [];
+  for (let j = 0; j < count; j++) {
+    const b = {
+      A: skin,
+      access: coldKg / (count * skin * 1e-6 * 0.094),
+      R: outer,
+      r: bore,
+      flow: f.each,
+      inlet,
+      carbon: dead ? 0 : 6 * patch,
+    };
+    exchange(wall, b, false);
+    const fixed = (b.work * day) / 0.48;
+    const cost = dead ? 0 : patch * (0.36 + 0.03 * max(0, b.T - 52 - p.shift) + 0.099 * 6) * upkeep;
+    // As in the Atlas, maintenance respiration cannot exceed fixation.
+    const net = fixed - min(cost, max(0, fixed - 2 * p.leak * kg));
+    const precip = extent(chem, b.T, kg ? net / kg : 0);
+    const retained =
+      kg * mol * (precip > 0 ? min(1, 0.23 * p.coat * p.capture) * (1 - p.repair) : 0.16) * precip;
+    if (!dead) stone += retained;
+    production += fixed;
+    maintenance += cost;
+    tip = fixed - cost;
+    if (tip > 0) live = j + 1;
+    bands.push({ inlet, skin: b.T, out: b.out, profit: tip, work: b.work });
+    work += b.work;
+    heat += b.power;
+    inlet = b.out;
+  }
+  const direct = 4 * f.bypass * (f.t - cold),
+    exhaust = 4 * f.each * n * (inlet - cold);
+  const transfer = heat * n,
+    output = n * work;
+  const budget = direct + exhaust + transfer;
+  if (!(
+    Math.abs(budget - f.input) < 1e-6 &&
+    output <= transfer + 1e-7 &&
+    Math.abs(f.q - s.free * (1 - f.p / head)) < 1e-7
+  ))
+    throw Error('Mouth inventory');
+  const efficiency = f.input ? transfer / f.input : 0;
+  return {
+    ...f,
+    dead,
+    head,
+    n,
+    h: n ? h : 0,
+    live: live * L,
+    closure,
+    bands,
+    tip,
+    exit: inlet,
+    direct,
+    exhaust,
+    transfer,
+    efficiency,
+    work: output,
+    carbon: (production - maintenance) * n,
+    mineral: stone * n,
+    coldKg: n * coldKg,
+  };
+}
+const expense = (mg, area) => ({ mg, umol: (0.16 * mg) / mol + (6 * area) / 3.5 });
+// At each construction event, re-solve the throat before accruing material.
+// Both strategies start with the same two paid-for seed sectors. A fixed
+// geometry yields constant rates, so jump directly to the next affordable event.
+export function grow(s, { goal = 1, head = 30, weather = 'quiet', mode = 'collar', days = duration } = {}) {
+  if (!(head > 0 && goal >= 0 && goal <= 1 && flow[weather] > 0 && days >= 0))
+    throw RangeError('Mouth settings');
+  const wall = start({ ...library.strains[max(0, s.strain)], engineGain: 10 });
+  wall.supply = 1;
+  // Mineral ribs bridge adjacent flutes. A one mm deep tie every
+  // 12 mm of height, with an extra seam when the last sector joins.
+  const gap = 2 * (s.radius + outer) * sin(PI / s.count) - 2 * outer;
+  const bridges = (n, h) => (n === s.count ? n : n - 1) * max(0, gap) * 2 * (1 + Math.floor((h - 1) / 12));
+  const seed = mode === 'bare' || s.strain < 0 ? 0 : 2;
+  let n = seed,
+    h = initial,
+    closure = 0,
+    time = 0,
+    carbon = 0,
+    stone = 0,
+    spent = 0,
+    built = 0;
+  const events = [];
+  for (;;) {
+    const f = evaluate(s, n, h, closure, head, weather, wall);
+    const frame = { ...f, time, carbonBank: carbon, stoneBank: stone, spent, built };
+    events.push(frame);
+    if (!n) {
+      frame.phase = 'Bare spring';
+      break;
+    }
+    let nextN = n,
+      nextH = h,
+      nextC = closure,
+      price;
+    if (n < s.count && mode !== 'pair') {
+      nextN++;
+      price = expense(h * wallArea * rho, 2 * PI * outer * h);
+      frame.phase = 'Wrapping the rim';
+    } else if (closure < goal && mode === 'collar') {
+      nextC = min(goal, round(closure * 40 + 1) / 40);
+      price = expense((nextC - closure) * PI * s.radius ** 2 * roof * rho, 0);
+      frame.phase = 'Closing the throat';
+    } else {
+      nextH += L;
+      price = expense(n * L * wallArea * rho, n * skin);
+      frame.phase = 'Extending the wall';
+      if (f.tip <= 0) price = null;
+    }
+    if (f.carbon < 0) {
+      frame.phase = 'Using reserves';
+      const loss = time + 1.25 + carbon / -f.carbon;
+      if (loss <= days)
+        events.push({
+          ...evaluate(s, n, h, closure, head, weather, wall, true),
+          time: loss,
+          carbonBank: 0,
+          stoneBank: max(0, stone + (loss - time) * f.mineral),
+          spent,
+          built,
+          phase: 'Mineral skeleton',
+        });
+      break;
+    }
+    if (f.carbon === 0 || f.mineral <= 0) {
+      frame.phase = 'No construction surplus';
+      break;
+    }
+    if (!price) {
+      frame.phase = 'Tip below upkeep';
+      break;
+    }
+    const ties = (bridges(nextN, nextH) - bridges(n, h)) * rho;
+    price.mg += ties;
+    price.umol += (0.16 * ties) / mol;
+    const wait = max(0, (price.mg - stone) / f.mineral, (price.umol - carbon) / f.carbon);
+    if (time + wait > days) break;
+    time += wait;
+    carbon = max(0, carbon + wait * f.carbon - price.umol);
+    spent += price.umol;
+    stone = max(0, stone + wait * f.mineral - price.mg);
+    built += price.mg;
+    n = nextN;
+    h = nextH;
+    closure = nextC;
+    if (events.length > 4096) throw Error('Construction overflow');
+  }
+  return events;
+}
+export function at(events, time) {
+  let f = events[0];
+  for (const e of events)
+    if (e.time <= time) f = e;
+    else break;
+  return {
+    ...f,
+    day: time,
+    balance: max(0, f.carbonBank + (time - f.time) * f.carbon),
+    stock: max(0, f.stoneBank + (time - f.time) * f.mineral),
+  };
+}
+export function availability(m, t) {
+  const d = t - cold;
+  return 4 * m * (d - 277.15 * Math.log1p(d / 277.15));
+}

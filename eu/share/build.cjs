@@ -36,8 +36,8 @@ async function render(browser, key) {
     return route.fulfill({ path: file });
   });
   try {
-    if (key === 'swim') {
-      await page.goto(origin + '/vent/sea/neighborhoods/swim/?site=B04');
+    if (key === 'swim' || key === 'mouth') {
+      await page.goto(origin + '/vent/sea/neighborhoods/swim/?site=B04' + (key==='mouth'?'&mouth=1&weather=swift&day=730':''));
       await page.waitForSelector('#macro:enabled', {timeout:60000});
       await page.addStyleTag({ content: 'main > :not(#sea) {display:none !important}' });
     } else if (key === 'neighborhoods') {
@@ -77,7 +77,7 @@ async function render(browser, key) {
         );
         await document.querySelector('.brand img').decode();
         await document.fonts.ready;
-        if (key !== 'neighborhoods' && key !== 'swim') await art(key);
+        if (key !== 'neighborhoods' && key !== 'swim' && key !== 'mouth') await art(key);
         await document.fonts.ready;
       },
       { key, title, caption },

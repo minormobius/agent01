@@ -1,5 +1,6 @@
 import { history, snapshot } from '../snapshot.mjs';
 import { meals } from './food.mjs';
+import { spring, grow as ring, at } from '../mouth/engine.mjs';
 import { replay } from '../../case.mjs';
 let state,
   sim,
@@ -48,6 +49,15 @@ self.onmessage = ({ data: m }) => {
     state = snapshot(sim, m);
     const { p, r, sites } = state;
     const { nx, ny, dx } = p.grid;
+    if (m.trial) {
+      for (const s of sites) {
+        const site = spring(sim, s.i, m.year);
+        const events = ring(site, { ...m.trial, weather: m.weather, days: m.trial.day });
+        s.collar = at(events, m.trial.day);
+        s.radius = site.radius;
+        s.count = site.count;
+      }
+    }
     self.postMessage({
       type: 'frame',
       id: m.id,
@@ -60,7 +70,7 @@ self.onmessage = ({ data: m }) => {
       V: r.field.V,
       plumes: r.lids,
     });
-    if (changed) {
+    if (changed && !m.trial) {
       const a = sites[m.i];
       order = sites.map((s) => s.i).sort((i, j) => dist(i) - dist(j));
       function dist(i) {

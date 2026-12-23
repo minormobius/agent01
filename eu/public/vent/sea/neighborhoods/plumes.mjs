@@ -183,3 +183,6 @@ export function plume(
   if (field && Math.abs(field.up + escaped - entrained) > 1e-6) throw Error('layer closure');
   return { stats, lids, events, profiles, field };
 }
+
+// The near-mouth model initializes finite jets, then uses the terrace equations.
+export { rise, radius, join };

@@ -144,6 +144,30 @@ h3,
   top: calc(max(21px, env(safe-area-inset-top)) + 65px);
   right: max(4vw, env(safe-area-inset-right));
 }
+#research {
+  top: calc(max(21px, env(safe-area-inset-top)) + 62px);
+  left: max(4vw, env(safe-area-inset-left));
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+}
+#research a {
+  background: #071c27b8;
+  border: 1px solid #b9e8ee45;
+  border-radius: 20px;
+  padding: 6px 11px;
+  text-decoration: none;
+}
+@media (max-width: 449px) {
+  #research {
+    font-size: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    top: calc(max(21px, env(safe-area-inset-top)) + 50px);
+  }
+}
 #cross {
   top: 50%;
   left: 50%;

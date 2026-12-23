@@ -663,3 +663,8 @@ footer {
     font-size: 13px;
   }
 }
+#mouth {
+  color: var(--mint);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}

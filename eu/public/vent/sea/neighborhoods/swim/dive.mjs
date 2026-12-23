@@ -42,7 +42,8 @@ export function diver(camera, canvas, stick, onChange) {
       if (d > 3.5) continue;
       const r = radius(s);
       const f = clamp(1 - (sqrt(d) - 0.08) / (r * 3.45), 0, 1);
-      if (f > 0) bottom = max(bottom, s.y + (0.29 + 0.77 * f) * s.height + 0.21);
+      if (f > 0)
+        bottom = max(bottom, s.y + (0.29 + 0.77 * f) * s.height + 0.21 + (s.collar?.h || 0) * 0.001 * f);
     }
     return bottom;
   }
@@ -80,14 +81,16 @@ export function diver(camera, canvas, stick, onChange) {
     cruise = false;
     macro = true;
     focus = a;
-    pitch = -0.42;
+    pitch = a.collar ? -0.54 : -0.42;
     yaw = -PI / 2;
     orbit();
     onChange();
   }
   function orbit() {
     const [x, y, z] = focus.anchors[0],
-      d = clamp(focus.tube.mm * 0.0017 + 0.047, 0.075, 0.24);
+      d = focus.collar
+        ? max(0.148, focus.tube.mm * 0.00215 + 0.042)
+        : clamp(focus.tube.mm * 0.0017 + 0.047, 0.075, 0.24);
     p.set(
       x - d * cos(pitch) * sin(yaw),
       y + focus.tube.mm * 0.00048 - d * sin(pitch),

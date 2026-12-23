@@ -1,6 +1,8 @@
 import * as T from '../../../lib/three.mjs';
 import { bed, stoneMaterial, tissueMaterial, seabed, stacks, lattice } from './rock.mjs';
 import { sky, plumes, flecks, grazers, drift } from './water.mjs';
+import { shell, mist } from '../mouth/shell.mjs';
+import { experiment } from '../mouth/settings.mjs';
 import { diver } from './dive.mjs';
 import { code, names } from '../../../field/field.mjs';
 const $ = (id) => document.getElementById(id),
@@ -17,6 +19,22 @@ const config = {
   weather: get('weather', ['quiet', 'swift'], 'quiet'),
   touch: +get('touch', ['0', '.75', '0.75', '1'], '1'),
 };
+const trial = q.get('mouth') === '1' ? experiment(q) : null;
+const extra = trial
+  ? '&mouth=1&' +
+    new URLSearchParams({
+      mode: trial.mode,
+      head: trial.head,
+      day: trial.day,
+      goal: Math.round(trial.goal * 100),
+    })
+  : '';
+let spray,
+  first = true;
+if (trial) {
+  $('baseline').hidden = false;
+  $('foodNote').hidden = false;
+}
 const origin = Array.from({ length: 96 }, (_, i) => code(i)).indexOf(q.get('site'));
 let selected = origin >= 0 ? origin : 19,
   frame,
@@ -79,7 +97,18 @@ function links() {
     site: code(selected),
   });
   $('back').href = $('edit').href = '../?' + link;
-  history.replaceState(null, '', '?' + link);
+  history.replaceState(null, '', '?' + link + extra);
+  visit(selected);
+}
+function visit(i) {
+  const params = new URLSearchParams(location.search);
+  params.set('site', code(i));
+  params.delete('mouth');
+  $('experiment').href = '../mouth/?' + params;
+  if (trial) {
+    $('baseline').href = './?' + params;
+    $('experiment').textContent = 'Edit vent';
+  }
 }
 function frameAt() {
   links();
@@ -90,7 +119,7 @@ function frameAt() {
   $('cloud').getContext('2d').clearRect(0, 0, $('cloud').width, $('cloud').height);
   $('hour').value = 0;
   say('elapsed', '0.0 h');
-  worker.postMessage({ ...config, id: ++id, i: selected });
+  worker.postMessage({ ...config, trial, id: ++id, i: selected });
 }
 function jump(i) {
   if (!sites.length) return;
@@ -131,6 +160,30 @@ worker.onmessage = ({ data: m }) => {
       message('');
       document.body.dataset.ready = 'true';
     }
+    if (trial) {
+      for (const s of sites) {
+        s.collar = m.sites[s.i].collar;
+        s.tube = { mm: s.collar.h };
+        s.anchors = [[s.x, s.peak, s.z]];
+        if (s.cluster) {
+          scene.remove(s.cluster);
+          s.cluster.geometry.dispose();
+          s.cluster = null;
+        }
+      }
+      // The first metre belongs to the resolved jets. The field farther up
+      // continues to show the reference terrace, with its original mergers.
+      m.profiles = m.profiles.filter((p) => {
+        const s = sites[p[9]];
+        return p[7] > 1 || p[4] > s.peak + s.tube.mm * 0.001 + 0.72;
+      });
+      if (first) {
+        device.closeUp(selected);
+        first = false;
+      }
+      nearest = null;
+      update = 0;
+    }
     vapor?.dispose();
     vapor = plumes(scene, m);
   } else if (m.type === 'tube') {
@@ -154,17 +207,26 @@ function hud() {
   say('place', zone);
   say(
     'target',
-    device.macro
-      ? 'TUBE REPLAY · YEAR 3'
-      : (device.parked ? 'SELECTED MOUTH · ' : 'NEAREST MOUTH · ') + a.distance.toFixed(1) + ' m',
+    trial
+      ? 'MOUTH TRIAL · DAY ' + trial.day
+      : device.macro
+        ? 'TUBE REPLAY · YEAR 3'
+        : (device.parked ? 'SELECTED MOUTH · ' : 'NEAREST MOUTH · ') + a.distance.toFixed(1) + ' m',
   );
   say('name', a.code + '  ·  ' + (names[a.strain] || 'Vacant'));
   $('name').style.color = tone[a.strain] || '#cce0e2';
   say(
     'facts',
-    device.macro
-      ? a.tube.mm.toFixed(1) + ' mm tall · ' + a.tube.bands.length + ' segments'
-      : a.height.toFixed(2) +
+    trial
+      ? (a.collar.h / 10).toFixed(1) +
+          ' cm  ·  ' +
+          a.collar.n +
+          ' ducts  ·  ' +
+          Math.round(a.collar.captured * 100) +
+          '% routed'
+      : device.macro
+        ? a.tube.mm.toFixed(1) + ' mm tall · ' + a.tube.bands.length + ' segments'
+        : a.height.toFixed(2) +
           ' m stack  ·  ' +
           (a.W / 1000).toFixed(1) +
           ' kW  ·  ' +
@@ -197,13 +259,21 @@ function tick(ms) {
     for (const s of sites) {
       s.distance = hypot(s.x - pos.x, s.peak - pos.y, s.z - pos.z);
       s.rock.visible = s.distance < 45;
-      if (s.cluster) s.cluster.visible = s.distance < 5.7;
+      if (trial && s.distance < 9 && !s.cluster) {
+        s.cluster = new T.Mesh(shell(s), stone);
+        scene.add(s.cluster);
+      }
+      if (s.cluster) s.cluster.visible = s.distance < (trial ? 9 : 5.7);
     }
     near = sites.slice().sort((a, b) => a.distance - b.distance);
     const chosen = device.parked || device.macro ? device.target : near[0];
     if (nearest !== chosen) {
       nearest = chosen;
-      worker.postMessage({ type: 'focus', i: nearest.i });
+      visit(nearest.i);
+      if (trial) {
+        spray?.dispose();
+        spray = mist(scene, nearest, config.weather, config.touch);
+      } else worker.postMessage({ type: 'focus', i: nearest.i });
     }
     hud();
     if ($('meals').open) cloud();
@@ -221,6 +291,7 @@ function tick(ms) {
   };
   particles(clock, canvas.height, dt, local, light(0), light(1));
   vapor.tick(clock, canvas.height);
+  spray?.tick(clock, canvas.height);
   swarm(clock, near, food, fraction);
   if (!menu) renderer.render(scene, camera);
 }

@@ -69,7 +69,7 @@ export function stoneMaterial() {
  }`,
   });
 }
-function geo() {
+export function geo() {
   const p = [],
     c = [],
     l = [],
@@ -199,7 +199,7 @@ export function stacks(s) {
       sides = i ? 8 : 26;
     let prev;
     const tint = r(43) < 0.32 ? [0.64, 0.49, 0.34] : r(41) < 0.44 ? [0.53, 0.55, 0.48] : [0.38, 0.42, 0.41];
-    const active = s.strain >= 0 && (!i || r(74) < s.cover);
+    const active = !s.collar && s.strain >= 0 && (!i || r(74) < s.cover);
     for (let j = 0; j <= rows + 3; j++) {
       const k = m.size(),
         f = min(1, j / rows),
@@ -213,8 +213,12 @@ export function stacks(s) {
         const a = (turn * t) / sides,
           rad = rt * (0.76 + 0.39 * r(35 + t) + 0.22 * r(t + 159 * j));
         const h = yc + min(0.049, radius * 0.25) * (r(t + 78) - 0.5) * (j >= rows ? 0.17 : 0.92);
-        const u = x + (X - x) * f + cos(a) * rad,
-          v = z + (Z - z) * f + sin(a) * rad;
+        // In the whole-mouth trial, the decorative pits disappear and
+        // the central well is exactly the simulated throat diameter.
+        const well = s.collar && j > rows;
+        const distance = well ? (i ? 0.0002 : 0.001 * s.radius) : rad;
+        const u = x + (X - x) * f + cos(a) * distance,
+          v = z + (Z - z) * f + sin(a) * distance;
         const e = active && j === rows + 1;
         const color =
           j > rows + 1
@@ -224,7 +228,14 @@ export function stacks(s) {
               : j >= rows - 1
                 ? [0.82, 0.79, 0.63]
                 : tint;
-        m.vertex(u, h, v, color, (0.32 + 0.62 * f) * (0.74 + 0.42 * r(t + 819)), e ? 0.05 : 0);
+        m.vertex(
+          u,
+          well ? peak - (j === rows + 1 ? 0.0002 : j === rows + 2 ? 0.003 : 0.026) : h,
+          v,
+          color,
+          (0.32 + 0.62 * f) * (0.74 + 0.42 * r(t + 819)),
+          e ? 0.05 : 0,
+        );
       }
       if (prev !== undefined) m.ring(prev, k, sides);
       prev = k;

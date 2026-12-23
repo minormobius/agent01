@@ -139,6 +139,14 @@ const cards = {
     description: 'Visit the 1,480-tonne scenario. Pick an outlet, inspect a tube grown under its local conditions and trace its surroundings on a fault terrace.',
     alt: 'A simulated forest of chimneys and krill beneath the ice of Europa.',
   },
+  mouth: {
+    path: 'vent/sea/neighborhoods/mouth',
+    heading: 'A living<br>vent',
+    caption: 'Rook Rift · The whole spring',
+    title: 'A living vent · Europa Atlas',
+    description: 'Grow a ring of living ducts around a simulated spring. Follow the hot water and find out whether sealing the last opening pays.',
+    alt: 'A living collar rising from a mineral spring on an imagined Europa, with jets mixing over the fluted rim.',
+  },
   swim: {
     path: 'vent/sea/neighborhoods/swim',
     heading: 'Swim the<br>vent forest',

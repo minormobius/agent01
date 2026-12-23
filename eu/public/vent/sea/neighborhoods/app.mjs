@@ -515,6 +515,7 @@ function inspect() {
   const { layout, year, balanced, weather, touch } = result.cfg;
   $('swim').href =
     'swim/?' + new URLSearchParams({ layout, year, balanced: +balanced, weather, touch, site: s.code });
+  $('mouth').href = $('swim').getAttribute('href').replace('swim/', 'mouth/');
   if (!playing) shareSelection();
   $('local').innerHTML =
     `<b style="color:${colors[q] || fog}">${founder}</b> &nbsp; ${num(s.t)} °C &nbsp;·&nbsp; ${num(s.W / 1000, 2)} kW &nbsp;·&nbsp; ${num(s.food, 0)} g C/yr &nbsp;·&nbsp; ${p.ids.length === 1 ? 'Solo plume' : 'Shares a plume with ' + (p.ids.length - 1) + ' other' + (p.ids.length === 2 ? '' : 's')}`;

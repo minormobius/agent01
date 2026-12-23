@@ -19,6 +19,7 @@ import './papers/vent/field/check.mjs';
 import './papers/vent/sea/check.mjs';
 import './papers/vent/sea/neighborhoods.test.mjs';
 import './papers/vent/sea/swim.test.mjs';
+import './papers/vent/sea/mouth.test.mjs';
 import { sample, terrain } from './public/surface/world.mjs';
 import { reference } from './public/map/numeric.mjs';
 import assert from 'node:assert/strict';
