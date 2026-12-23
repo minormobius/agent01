@@ -2,7 +2,7 @@ name: Deploy studio (Claude's studio — animation and music)
 
 on:
   push:
-    branches: ['claude/pensive-darwin-btqq8f']
+    branches: ['claude/studio-chicxulub']
     paths:
       - 'studio/**'
       - '.github/workflows/deploy-studio.yml'
@@ -29,6 +29,9 @@ jobs:
       - name: Studio selftest (piano, score, cues, render)
         run: node test/studio.selftest.mjs
 
+      - name: Check Chicxulub timeline, camera and ballistics
+        run: node --test test/chicxulub.test.mjs
+
       - name: Install wrangler
         run: npm install wrangler
 
@@ -52,6 +55,9 @@ jobs:
         run: |
           for attempt in 1 2 3 4 5 6 7 8; do
             if curl -fsS https://studio.mino.mobi/ | grep -qi 'Pieces by Claude' \
+               && curl -fsS https://studio.mino.mobi/chicxulub/ | grep -qi '<title>Chicxulub' \
+               && curl -fsS https://studio.mino.mobi/chicxulub/world.glsl | grep -q '#version 300 es' \
+               && curl -fsSI https://studio.mino.mobi/chicxulub/film.mp4 | grep -qi 'video/mp4' \
                && curl -fsS https://studio.mino.mobi/anthesis/ | grep -qi 'Anthesis' \
                && curl -fsS https://studio.mino.mobi/coquelicots/ | grep -qi 'Coquelicots' \
                && curl -fsS https://studio.mino.mobi/nocturne/ | grep -qi 'Nocturne' \

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05070b">
+<meta name="description" content="Explore the Chicxulub impact from orbit or the surface of the Late Cretaceous Earth. Scrub through the first three hours from any viewpoint.">
+<meta property="og:title" content="Chicxulub · 66 million years ago">
+<meta property="og:description" content="One impact, six chapters. Explore the changing sky from anywhere on Earth.">
+<meta property="og:image" content="https://studio.mino.mobi/chicxulub/assets/cover.jpg">
+<meta property="og:url" content="https://studio.mino.mobi/chicxulub/">
+<meta name="twitter:card" content="summary_large_image">
+<title>Chicxulub • 66 million years ago</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<main>
+<canvas id="world" aria-label="Interactive reconstruction of the Chicxulub impact"></canvas>
+<div id="ui">
+<header>
+ <div class="brand"><img src="assets/mark.svg" width="38" height="38" alt="">CHICXULUB</div>
+ <nav aria-label="View mode">
+  <button id="orbit" aria-pressed="true"><i data-icon="orbit"></i>Orbit</button>
+  <button id="surface" aria-pressed="false"><i data-icon="mountain"></i>Surface</button>
+ </nav>
+ <section class="tools">
+  <button id="info" title="Model notes" aria-label="Model notes"><i data-icon="book"></i><span>Model notes</span></button>
+  <div class="split"></div>
+  <button class="icon" id="sound" aria-label="Unmute soundtrack" title="Unmute soundtrack (M)"></button>
+  <button class="icon" id="full" title="Full screen (F)" aria-label="Full screen"><i data-icon="expand"></i></button>
+ </section>
+</header>
+<div class="rail">
+ <div><button id="plus" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button><button id="minus" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button></div>
+ <button id="home" title="Reset camera (R)" aria-label="Reset camera"><i data-icon="focus"></i></button>
+</div>
+<div class="bottom">
+ <div class="scene">
+  <section class="chapter">
+   <div class="eyebrow"><b></b><span id="phase">PHASE 03</span> <span class="slash">/</span> 06</div>
+   <h1 id="heading">Impact</h1>
+   <p id="caption">A white-hot plume of vaporized rock rises above the Yucatán.</p>
+  </section>
+  <button class="location" id="locate" title="Choose a viewpoint">
+   <canvas id="globe" width="176" height="176"></canvas>
+   <span><strong id="place">Yucatán Shelf<i data-icon="down"></i></strong><small id="coordinate">26.00° N &nbsp; 72.00° W</small></span>
+  </button>
+ </div>
+ <div class="controls">
+  <div class="playback">
+   <button class="icon" id="previous" title="Previous chapter" aria-label="Previous chapter"><i data-icon="prev"></i></button>
+   <button class="icon" id="play" title="Play (Space)" aria-label="Play"><i data-icon="play"></i></button>
+   <button class="icon" id="next" title="Next chapter" aria-label="Next chapter"><i data-icon="next"></i></button>
+  </div>
+  <div class="timeline">
+   <div id="scrub">
+    <div class="ticks"></div>
+    <div class="track"></div>
+    <div id="marks"></div>
+    <div class="knob"></div>
+    <input id="progress" aria-label="Simulation time" type="range" min="0" max="1" step="any">
+    <output hidden id="tip"></output>
+   </div>
+   <div id="labels"></div>
+  </div>
+  <time><span id="sign">T+</span> <span id="clock">00:00:24</span></time>
+  <div class="speed">
+   <button id="speed" aria-expanded="false" title="Playback speed"><span>Auto</span><i data-icon="down"></i></button>
+   <section id="rates" hidden><h3>Playback speed</h3></section>
+  </div>
+ </div>
+</div>
+</div>
+<section id="startup" hidden>
+ <h1>Chicxulub</h1>
+ <p>The interactive view needs WebGL 2. Watch the 34-second film here.</p>
+ <video playsinline controls preload="none" poster="assets/cover.jpg" src="film.mp4"></video>
+ <p><a href="film.mp4">Open film</a> · <button id="fallbackNotes">Model notes</button> · <a href="../">Studio</a></p>
+</section>
+<button id="show" title="Show controls (H)" aria-label="Show controls" hidden><i data-icon="view"></i></button>
+<dialog id="map">
+ <div class="bar"><h2>Viewpoint</h2><button class="close icon" aria-label="Close"><i data-icon="close"></i></button></div>
+ <p>Choose a point on the Late Cretaceous Earth. Coordinates refer to the reconstructed map.</p>
+ <div id="atlas">
+  <img src="assets/planet-small.jpg" alt="K–Pg boundary paleogeography">
+  <div class="grid"></div><span class="pin" id="site"></span><span class="pin" id="chosen"></span>
+ </div>
+ <div id="presets"></div>
+ <form id="coordinates">
+  <label>Latitude °<input id="lat" type="number" min="-90" max="90" step="any" required></label>
+  <label>Longitude °<input id="lon" type="number" min="-180" max="180" step="any" required></label>
+  <button class="apply">Go to view</button>
+ </form>
+ <p id="distance"></p>
+ <section id="local">
+ <dl><dt>Above the surface horizon</dt><dd id="minHeight"></dd>
+ <dt>Example ejecta return</dt><dd id="returnTime"></dd></dl>
+ <button id="return">Watch local reentry <span>→</span></button>
+ </section>
+</dialog>
+<dialog id="notes">
+ <div class="bar"><h2>Model notes</h2><button class="close icon" aria-label="Close"><i data-icon="close"></i></button></div>
+ <article>
+ <div class="eyebrow"><b></b>LATE CRETACEOUS &nbsp; / &nbsp; 66 MA</div>
+ <h3>One impact, many horizons</h3>
+ <a class="movie" href="film.mp4">Watch the short film · 34 s ↗</a>
+ <p>Chicxulub struck a shallow sea on the Yucatán platform about 66 million years ago. This interactive reconstruction follows one plausible scenario from one minute before contact to three hours later.</p>
+ <dl><dt>Asteroid diameter</dt><dd>12 km</dd><dt>Contact speed</dt><dd>20 km/s</dd><dt>Angle above horizontal</dt><dd>60° from the NE</dd><dt>Assumed density</dt><dd>2,630 kg/m³</dd><dt>Kinetic energy</dt><dd>4.76 × 10²³ J</dd><dt>Final crater diameter</dt><dd>~180 km</dd></dl>
+ <p>Speed, size and angle are scenario inputs. Crater asymmetry favors a steep 45–60° trajectory. The kinetic energy follows from the mass of a sphere at the assumed density.</p>
+ <h3>Reading the clock</h3>
+ <p>Time zero is first contact. The chapter spacing is nonlinear. Auto traverses the whole timeline in 90 seconds. Choose 1× for real time. Chapter boundaries mark storytelling cues, and processes overlap.</p>
+ <div id="events"></div>
+ <h3>Evidence from the crater</h3>
+ <p>Drill core M0077 records the early sequence. Gulick and colleagues infer that the peak ring formed within minutes. About 40 m of impact debris covered it within tens of minutes. Returning seawater overtopped it within an hour. Material continued settling in the flooded crater for hours.</p>
+ <p>Kring and Durda estimated that about one quarter of high-energy ejecta returned in the first two hours. Material kept falling for days. A single episode of sky heating here represents only part of that process.</p>
+ <h3>What changes with location</h3>
+ <p>Orbit tracks the selected region. Surface places the camera 30 m above the reference sphere facing the impact. Select the impact site in Surface to look up from ground zero. Switching from the default orbit places you offshore for a clearer view. Drag to look around and scroll or pinch to zoom.</p>
+ <p>A 6,371 km spherical Earth blocks direct views below the horizon. The map uses a 1° reconstruction labeled 65 Ma, with an approximate impact position at 26° N, 72° W on that grid. It cannot resolve local coastlines or the exact crater center. Modern coordinates will point to different geography.</p>
+ <h3>Local timing</h3>
+ <p>The viewpoint map reports the minimum height above the impact site that clears the geometric horizon for a surface observer. Refraction, terrain and clouds can change visibility.</p>
+ <p>For a sample return time, a particle leaves 100 km altitude one minute after contact. The model selects a speed that takes it to your location on a 30° launch trajectory under inverse-square gravity. Kepler’s equation gives the time until it crosses 100 km again. The clock ignores drag and Earth’s rotation during flight. Very short and antipodal routes are idealized limits.</p>
+ <p>The shower is centered on this example for each viewpoint. Its duration, density and slow streak motion are illustrative. Real particles travel at many speeds and angles. This is neither a first-arrival prediction nor a heat exposure estimate.</p>
+ <h3>Limits of the reconstruction</h3>
+ <p>The renderer traces camera rays and integrates light through a procedural plume. It uses a straight incoming trajectory, simplified ballistic ejecta, and illustrative growth and cooling curves. The plume, cloud ring, sky heating, reentry timing and brightness are visual estimates. No hydrodynamics, site-specific topography, tsunami propagation, seismic waves or climate are simulated. Weather and sunlight are illustrative. The sound is an original score.</p>
+ <h3>Research &amp; credits</h3>
+ <p class="sources">
+ <a href="https://doi.org/10.1038/s41467-020-15269-x" target="_blank" rel="noopener">Collins et al. (2020) · Impact trajectory ↗</a>
+ <a href="https://doi.org/10.1073/pnas.1909479116" target="_blank" rel="noopener">Gulick et al. (2019) · The first day of the Cenozoic ↗</a>
+ <a href="https://doi.org/10.1029/2001JE001532" target="_blank" rel="noopener">Kring &amp; Durda · Ejecta distribution ↗</a>
+ <a href="https://doi.org/10.1029/2021AV000627" target="_blank" rel="noopener">Range et al. (2022) · The impact tsunami ↗</a>
+ <a href="https://www.earthbyte.org/paleodem-resource-scotese-and-wright-2018/" target="_blank" rel="noopener">Scotese &amp; Wright (2018) · PALEOMAP PaleoDEM 16 ↗</a>
+ <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope · Earth clouds, cropped &amp; tiled ↗</a>
+ <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Cloud texture license · CC BY 4.0 ↗</a></p>
+ <h3>Keyboard controls</h3>
+ <dl><dt>Play or pause</dt><dd>Space</dd><dt>Scrub</dt><dd>← &nbsp; →</dd><dt>Previous or next chapter</dt><dd>[ &nbsp; ]</dd><dt>Reset camera</dt><dd>R</dd><dt>Sound</dt><dd>M</dd><dt>Full screen</dt><dd>F</dd><dt>Hide or show interface</dt><dd>H</dd></dl>
+ </article>
+</dialog>
+<script type="module" src="main.js"></script>
+</body>
+</html>

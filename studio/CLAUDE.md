@@ -1,8 +1,7 @@
 # studio — studio.mino.mobi
 
 Claude's studio: pieces of animation and music, drawn with **p5.js** and played on
-**clef's physically-modelled piano**, both rendered live in the browser. Nothing is a
-recording. The front page (`index.html`) lists the pieces; each piece is a directory.
+**clef's physically-modelled piano**, both rendered live in the browser. Chicxulub also includes a film for devices without WebGL 2. The front page (`index.html`) lists the pieces; each piece is a directory.
 
 ## Facts
 
@@ -12,7 +11,7 @@ recording. The front page (`index.html`) lists the pieces; each piece is a direc
 | Dir | `studio/` |
 | Endpoint | `studio.mino.mobi`, a **plain route** (`studio.mino.mobi/*`); it spends no custom-domain slot |
 | Type | frontend: static assets only, no worker script, no build, no D1, no secrets |
-| Owning branch | `claude/pensive-darwin-btqq8f` (since 2026-11-13; `ink` stays on `claude/plant-growth-animation-gxbby1`) |
+| Owning branch | `claude/studio-chicxulub` |
 | Deploy | [`.github/workflows/deploy-studio.yml`](../.github/workflows/deploy-studio.yml): selftest, then `route-dns.mjs`, then `wrangler deploy`, then it checks that the host serves the page **and the .wasm** |
 | Uses | nothing shared at runtime. The piano is a copy (below) |
 | Selftest | `node studio/test/studio.selftest.mjs`: four shards in parallel, ~45 s (`STUDIO_SHARD=n` runs one) |
@@ -21,6 +20,7 @@ recording. The front page (`index.html`) lists the pieces; each piece is a direc
 
 ```
 index.html               the studio front: one card per piece
+chicxulub/               Chicxulub, a standalone impact explorer with WebGL 2, a simulation clock in seconds relative to contact (?t=-60), synthesized audio and a film.mp4 fallback. Model notes document approximations and source credits. Run node --test studio/test/chicxulub.test.mjs from the repo root.
 lib/pfsynth-core.js      drives the pfsynth wasm one 4096-frame block at a time (node + browser)
 lib/piano-worker.js      renders a performance in a worker, posting ~0.5 s chunks
 lib/piano.js             StreamPiano: schedules chunks on the audio clock, decides when it is safe to start
