@@ -1,0 +1,18 @@
+$ python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 9 --minutes 310 --dmax 0.05 --slack 0.95 --lp-minutes 30 --lp-tol 1e-4 --cap 0.5 --out four/b-cap50
+resuming at 0.90259 grown after 152 moves, step 2.5e-02, room 8.00
+  move   153 failed at step 2.5e-02, room 8.00: the programme ran out of its 30 minutes, 296571 contacts (2012s)
+  move   154 failed at step 1.3e-02, room 8.00: the programme ran out of its 30 minutes, 296571 contacts (3834s)
+  move   155 l grown 0.90889 gap 4.964e-01 step 6.3e-03 contacts 296571 room 8.00 (4713s)
+  move   156 l grown 0.91682 gap 4.979e-01 step 7.9e-03 contacts 294452 room 8.00 (6409s)
+  move   157 l grown 0.92515 gap 4.975e-01 step 8.3e-03 contacts 289355 room 8.00 (6883s)
+  move   158 l grown 0.93389 gap 4.979e-01 step 8.7e-03 contacts 287315 room 8.00 (7337s)
+  move   159 l grown 0.94308 gap 5.000e-01 step 9.2e-03 contacts 286038 room 8.00 (7659s)
+  move   160 l grown 0.95272 gap 4.977e-01 step 9.6e-03 contacts 286836 room 8.00 (8195s)
+  move   161 l grown 0.96284 gap 4.991e-01 step 1.0e-02 contacts 284166 room 8.00 (8533s)
+  move   162 l grown 0.97348 gap 4.979e-01 step 1.1e-02 contacts 283104 room 8.00 (8935s)
+  move   163 l grown 0.98464 gap 4.983e-01 step 1.1e-02 contacts 282637 room 8.00 (9114s)
+  move   164 l grown 0.99636 gap 4.980e-01 step 1.2e-02 contacts 284718 room 8.00 (9664s)
+  move   165 l grown 1.00000 gap 4.990e-01 step 3.6e-03 contacts 282842 room 8.00 (10025s)
+GROWN: 9 layers in R^4, 29261 corners, 40432 triangles, edge error 1.0e-15, crossings 0, smallest gap 0.4990, extent in each direction 14.43 14.96 14.55 10.70 (10045s)
+  widen 0 gap 0.4997 contacts 280243 (527s)
+WIDENED: 9 layers in R^4, 29261 corners, 40432 triangles, edge error 1.0e-15, crossings 0, smallest gap 0.5028, extent in each direction 14.46 15.00 14.57 10.73 (10830s)
