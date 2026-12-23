@@ -139,6 +139,14 @@ const cards = {
     description: 'Visit the 1,480-tonne scenario. Pick an outlet, inspect a tube grown under its local conditions and trace its surroundings on a fault terrace.',
     alt: 'A simulated forest of chimneys and krill beneath the ice of Europa.',
   },
+  neighborhoods: {
+    path: 'vent/sea/neighborhoods',
+    heading: 'Two<br>neighborhoods',
+    caption: '96 springs · 300 years',
+    title: 'Two neighborhoods · Europa Atlas',
+    description: 'Move a rift and a ring of springs closer together. Watch 300 years of settlement on Europa’s imagined seafloor and follow the plumes above it.',
+    alt: 'Two rings of glowing amber vents at Sill Ring with fine currents flowing over the seafloor.',
+  },
   currents: {
     path: 'vent/sea/flow',
     heading: 'Vent<br>currents',

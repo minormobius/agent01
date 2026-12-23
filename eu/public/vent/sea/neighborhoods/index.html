@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Two neighborhoods · Europa Atlas</title>
+    <!-- Share card -->
+    <link rel="canonical" href="https://eu.mino.mobi/vent/sea/neighborhoods/" />
+    <meta name="description" content="Move a rift and a ring of springs closer together. Watch 300 years of settlement on Europa’s imagined seafloor and follow the plumes above it." />
+    <meta property="og:site_name" content="Europa Atlas" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eu.mino.mobi/vent/sea/neighborhoods/" />
+    <meta property="og:title" content="Two neighborhoods · Europa Atlas" />
+    <meta property="og:description" content="Move a rift and a ring of springs closer together. Watch 300 years of settlement on Europa’s imagined seafloor and follow the plumes above it." />
+    <meta property="og:image" content="https://eu.mino.mobi/share/neighborhoods.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Two rings of glowing amber vents at Sill Ring with fine currents flowing over the seafloor." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Two neighborhoods · Europa Atlas" />
+    <meta name="twitter:description" content="Move a rift and a ring of springs closer together. Watch 300 years of settlement on Europa’s imagined seafloor and follow the plumes above it." />
+    <meta name="twitter:image" content="https://eu.mino.mobi/share/neighborhoods.jpg" />
+    <meta name="twitter:image:alt" content="Two rings of glowing amber vents at Sill Ring with fine currents flowing over the seafloor." />
+    <!-- /Share card -->
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="../nav.css" />
+    <link rel="stylesheet" href="neighborhoods.css" />
+  </head>
+  <body>
+    <div class="sea-nav" role="navigation" aria-label="Vent studies">
+      <a href="/"><img src="/mark.svg" alt="" />Europa Atlas</a>
+      <div>
+        <a data-section="tube" href="/vent/"
+          ><span class="wideName">Living tube</span><span class="shortName">Tube</span></a
+        >
+        <a data-section="tubes" href="/vent/sea/tubes/">Fork test</a>
+        <a data-section="sea" href="/vent/sea/"
+          ><span class="wideName">Vent field</span><span class="shortName">Field</span></a
+        >
+        <a data-section="neighborhoods" aria-current="page" href="/vent/sea/neighborhoods/"
+          ><span class="wideName">Neighborhoods</span><span class="shortName">Rifts</span></a
+        >
+        <a data-section="flow" href="/vent/sea/flow/">Currents</a>
+        <a data-section="range" href="/vent/sea/range/">Feeding</a>
+        <a data-section="archive" href="/vent/archive/">Archive</a>
+      </div>
+    </div>
+    <main>
+      <div class="top">
+        <div>
+          <h1>Two neighborhoods</h1>
+          <p>One fracture, one ring and 96 springs sharing a single heat supply.</p>
+        </div>
+        <div class="jump">
+          <a href="#notes">Field notes ↓</a>
+          <div class="switch" aria-label="Map view" role="group">
+            <button id="plan" aria-pressed="true">Seafloor</button
+            ><button id="side" aria-pressed="false">Plume section</button>
+          </div>
+        </div>
+      </div>
+      <div class="controls">
+        <label
+          ><span class="lab">Layout</span
+          ><select id="layout">
+            <option value="0">285 m apart</option>
+            <option value="240">240 m apart</option>
+            <option value="180">180 m apart</option>
+            <option value="120">120 m apart</option>
+            <option value="spread">Six groups · old map</option>
+          </select></label
+        >
+        <label
+          ><span class="lab">Founders</span
+          ><select id="balanced">
+            <option value="0">Original six</option>
+            <option value="1">All forms on both sides</option>
+          </select></label
+        >
+        <label
+          ><span class="lab">Current →</span
+          ><select id="weather">
+            <option value="quiet">Slow · 1.17 mm/s</option>
+            <option value="swift">Fast · 8.35 mm/s</option>
+          </select></label
+        >
+        <label
+          ><span class="lab">Plume contact</span
+          ><select id="touch">
+            <option value="1">Merge at edges</option>
+            <option value="0.75">Overlap first</option>
+            <option value="0">Stay separate</option>
+          </select></label
+        >
+      </div>
+      <div class="yr">
+        <button id="play">▷ Grow</button><output id="yr" for="year">Yr 250</output
+        ><input type="range" id="year" aria-label="Year" min="0" max="300" value="250" /><button
+          id="motion"
+        >
+          Pause flow
+        </button>
+      </div>
+      <noscript>Enable JavaScript to run the simulation. The results and field notes are below.</noscript>
+      <div id="fail" role="alert"></div>
+      <div class="duo" id="duo"></div>
+      <div class="tags">
+        <span><i class="dot" style="--c: var(--mint)"></i>Crown</span
+        ><span><i class="dot" style="--c: var(--lilac)"></i>Veil</span
+        ><span><i class="dot" style="--c: var(--gold)"></i>Spire</span
+        ><span><i class="dot" style="--c: #adc0ca; background: none"></i>Vacant</span
+        ><span class="hint">Larger dots carry more heat. Tap a spring to inspect it.</span>
+      </div>
+      <div class="probe">
+        <select id="site" aria-label="Inspect outlet"></select>
+        <div id="local">Growing the first colonies…</div>
+        <div id="status" role="status">Calculating…</div>
+      </div>
+      <p id="caption"></p>
+      <section class="run" id="live">
+        <div class="line">
+          <span class="kicker">Between the springs</span><button id="try">Try 180 m</button>
+        </div>
+        <canvas
+          id="strip"
+          width="1600"
+          height="208"
+          aria-label="All 96 outlets on a common horizontal scale"
+        ></canvas>
+        <small id="gap"></small>
+        <div id="numbers" class="readouts"></div>
+        <p id="story"></p>
+        <p class="note" id="help"></p>
+        <div class="history">
+          <div>
+            <span id="west" class="lab">Rook Rift</span
+            ><canvas
+              width="900"
+              height="214"
+              id="plot0"
+              aria-label="Western residents over 300 years"
+            ></canvas>
+          </div>
+          <div>
+            <span id="east" class="lab">Sill Ring</span
+            ><canvas
+              width="900"
+              height="214"
+              id="plot1"
+              aria-label="Eastern residents over 300 years"
+            ></canvas>
+          </div>
+        </div>
+        <small>Each band counts the outlets held by one lineage. Tap a year to revisit it.</small>
+      </section>
+      <div id="paper">
+        <section class="paper">
+          <div>
+            <span class="kicker">01 &nbsp; / &nbsp; The comparison</span>
+            <h2>Who gets there first?</h2>
+            <p>
+              With the original founders, only Spire starts east of the gap. The farther apart the
+              neighborhoods sit, the longer it can keep that territory. Spire produces less surplus carbon
+              per outlet in this model. That’s how Sill can carry more heat and feed fewer grazers.
+            </p>
+            <p>
+              Give each side one Crown, one Veil and one Spire. Across six assignments of those founders to
+              springs, <strong>all three paired layouts average 76.6 kg C a year</strong>. The apparent cost
+              of crowding almost disappears.
+            </p>
+          </div>
+          <div class="figure">
+            <div class="lab">Surplus carbon · kg per year</div>
+            <div class="row">
+              <span>6 groups</span><em><i style="width: 84.36%; background: var(--mint)"></i></em
+              ><b>71.7</b>
+            </div>
+            <div class="row">
+              <span>292 m</span><em><i style="width: 70.62%; background: var(--mint)"></i></em><b>60.0</b>
+            </div>
+            <div class="row">
+              <span>180 m</span><em><i style="width: 81.78%; background: var(--mint)"></i></em><b>69.5</b>
+            </div>
+            <div class="row">
+              <span>120 m</span><em><i style="width: 90.13%; background: var(--mint)"></i></em><b>76.6</b>
+            </div>
+            <p>
+              Means across 64 matched histories, years 200–299. The wide pair averages 292 m between
+              centres. The map above uses terrain 976, where they are 285 m apart.
+            </p>
+          </div>
+        </section>
+        <section class="paper">
+          <div>
+            <span class="kicker">02 &nbsp; / &nbsp; A place to start</span>
+            <h2>Keep 180 metres</h2>
+            <p>
+              At 180 m, western settlers reached Sill in every history. A settler made the reverse trip in
+              just four of 64. Look for a wedge of lavender in the eastern history as Veil establishes a
+              foothold.
+            </p>
+            <p>
+              The wide pair is the better isolation experiment. The old rule barred travel beyond 210 m.
+              Even the closest springs on opposite sides sat farther apart. Removing the cutoff let western
+              settlers reach the ring in 27 of 64 histories.
+            </p>
+          </div>
+          <div class="figure">
+            <div class="lab">Western ancestry at Sill · outlets</div>
+            <div class="row">
+              <span>292 m</span><em><i style="width: 4.81%; background: var(--lilac)"></i></em><b>2.3</b>
+            </div>
+            <div class="row">
+              <span>240 m</span><em><i style="width: 14.77%; background: var(--lilac)"></i></em><b>7.1</b>
+            </div>
+            <div class="row">
+              <span>180 m</span><em><i style="width: 37.76%; background: var(--lilac)"></i></em><b>18.1</b>
+            </div>
+            <div class="row">
+              <span>120 m</span><em><i style="width: 60.31%; background: var(--lilac)"></i></em><b>28.9</b>
+            </div>
+            <p>
+              Mean number of eastern outlets occupied by descendants of the original western founders, out
+              of 48. At 180 m the median wait for the first eastward settlement was 5.5 years.
+            </p>
+          </div>
+        </section>
+        <section class="paper">
+          <div>
+            <span class="kicker">03 &nbsp; / &nbsp; Crossing the gap</span>
+            <h2>A current with a direction</h2>
+            <p>
+              Can water actually carry material that far? Release dye around the western springs in
+              proportion to their surplus. At 180 m in slow water, roughly one part in eight reaches the
+              eastern neighborhood in a day. Send dye back upstream and less than one part in a thousand
+              arrives.
+            </p>
+            <p>
+              That asymmetry depends on a prescribed eastward current. Mixing matters too. In the coarse
+              grid test, varying horizontal diffusivity from 0.01 to 0.06 m²/s moved the downstream fraction
+              from 6% to 20%.
+            </p>
+          </div>
+          <div class="figure">
+            <div class="lab">West to east · dye within 10 m in a day</div>
+            <div class="row">
+              <span>Wide pair</span><em><i style="width: 2.99%; background: var(--gold)"></i></em
+              ><b>0.9%</b>
+            </div>
+            <div class="row">
+              <span>180 m</span><em><i style="width: 41.59%; background: var(--gold)"></i></em><b>12.5%</b>
+            </div>
+            <div class="row">
+              <span>120 m</span><em><i style="width: 88.82%; background: var(--gold)"></i></em><b>26.6%</b>
+            </div>
+            <p>
+              Median of 16 matched histories in the slow current on the finer grid. With faster flow at 180
+              m, the fraction rose to 59%. These are separate transport tests.
+            </p>
+          </div>
+        </section>
+        <section class="paper">
+          <div>
+            <span class="kicker">04 &nbsp; / &nbsp; Above the mouths</span>
+            <h2>Ninety-six become six</h2>
+            <p>
+              As the plumes rise they draw in surrounding water and broaden. Close enough together, they
+              merge. At 180 m they draw in 15.1 m³/s together, compared with 28.4 m³/s on the spread
+              terrace. Yet 68% of a field-wide dye pulse rises out of the layer in a day, up from 57%.
+            </p>
+            <p>
+              The exact count depends on the merger rule. On a flat bed with identical heat at each
+              corresponding spring and 30 m of rise, the wide pair made 16 plumes at edge contact. Requiring
+              more overlap raised that to 44.
+            </p>
+          </div>
+          <div class="figure">
+            <div class="lab">Plumes at the top · slow current</div>
+            <div class="row">
+              <span>6 groups</span><em><i style="width: 68.75%; background: #7ad3df"></i></em><b>66</b>
+            </div>
+            <div class="row">
+              <span>292 m</span><em><i style="width: 4.17%; background: #7ad3df"></i></em><b>4</b>
+            </div>
+            <div class="row">
+              <span>180 m</span><em><i style="width: 6.25%; background: #7ad3df"></i></em><b>6</b>
+            </div>
+            <div class="row">
+              <span>120 m</span><em><i style="width: 7.29%; background: #7ad3df"></i></em><b>7</b>
+            </div>
+            <p>
+              Medians at year 250. The calculation combines plumes when their idealized edges touch. Turn
+              merging off and all 96 reach the top separately.
+            </p>
+          </div>
+        </section>
+        <details>
+          <summary>What happened to the inch-high canopy?</summary>
+          <p>
+            In a separate experiment, 48 groups of four builders grew for three years in a 143 × 143 × 96 mm
+            patch. Allowing warm water to rise and draw in fresh water cut median warming near the bed from
+            12.5 to 2.4 °C in constant shelter. Median third-year chemical power rose from 3.6 to 5.7 mW per
+            patch. The median height of the highest self-supporting tissue rose from 9.0 to 13.7 mm.
+          </p>
+          <p>
+            A strong current in the first 180 days beat the same exposure later in 33 of 48 paired tests,
+            down from 42 without lift. In at least half the sheltered trials, all third-year chemical work
+            occurred at or below 25 mm. Buoyancy improved conditions near the bed. It gave little evidence
+            of a tall canopy. These local flows and growth histories are separate from the terrace
+            calculations.
+          </p>
+        </details>
+        <details>
+          <summary>Assumptions, units and limits</summary>
+          <p>
+            Every spring here is invented. The Atlas high-yield scenario supplies 96 patches of parallel
+            flow paths, six connected pressure nodes and 419.2 kW of source heat per terrace. A new layout
+            changes positions and bed heights. Initial heat is matched within each terrain. Clogging,
+            fractures and living tubes can change delivered heat later. Carbon is annual builder surplus
+            before grazing. Krill are modeled biomass equivalents.
+          </p>
+          <p>
+            Growth uses the Atlas response table and six original grazer compartments. Only dispersal
+            depends on distance in the annual ecology. The directional weight is exp(−d/42 + 1.15 Δx/d)/(d +
+            12) with metres as the distance unit. The live maps use this rule with no cutoff. The narrower
+            pairs translate both outlet patterns horizontally, preserving their internal spacing. Their
+            plumbing is held fixed.
+          </p>
+          <p>
+            The maps recompute one 300-year history and solve a day of water transport for the selected
+            year. The graphs below the controls summarize a separate ensemble. The water model uses a level
+            top at +30 m relative to the terrace datum, depth-averaged pressure flow and unstratified
+            <a href="https://doi.org/10.1098/rspa.1956.0011">integral plume scaling</a>. Full mouth heat
+            drives buoyancy. Drift uses the background current before withdrawal. The model omits returning
+            plumes, stratification, tidal reversals and biological responses to the calculated flow.
+          </p>
+          <p>
+            Each pulse starts around productive mouths. The interactive solver uses 144 × 48 cells and a
+            horizontal diffusivity of 0.03 m²/s. The finer 264 × 88 tests check grid dependence. Approaching
+            another vent is only an opportunity for contact. Neither the dye nor the plume mergers change
+            the annual settlement rule.
+          </p>
+          <p>
+            All results are conditional on fictional geology and ecology. Europa has no observed vent sites
+            or known organisms. See the <a href="https://eu.mino.mobi/vent/sea/">Atlas sea model</a> for the
+            high-output scenario.
+          </p>
+        </details>
+      </div>
+      <section class="notes" id="notes">
+        <span class="kicker">Field notes · Living tubes</span>
+        <h2>From one spring to a forest</h2>
+        <a href="canopy/"
+          >How high can a vent forest grow? <span>Trace the heat to the last fork →</span></a
+        >
+        <a href="springs/">Who owns the spring? <span>Watch four colonies compete for water →</span></a>
+        <a href="first-current/"
+          >A season to grow <span>Give the same colony an early or a late current →</span></a
+        >
+      </section>
+      <footer>
+        <a href="Europa-neighborhoods.zip" download>Model, methods and data · ZIP, 1.6 MB</a
+        ><a href="/vent/">The living tube →</a>
+      </footer>
+    </main>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>

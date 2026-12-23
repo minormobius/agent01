@@ -36,7 +36,23 @@ async function render(browser, key) {
     return route.fulfill({ path: file });
   });
   try {
-    if (key === 'surface') {
+    if (key === 'neighborhoods') {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto(origin + '/vent/sea/neighborhoods/');
+      await page.waitForSelector('body[data-ready]');
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        const region = document.querySelector('#map1');
+        const square = document.createElement('canvas');
+        square.width = square.height = 500;
+        square.getContext('2d').drawImage(region,190,36,500,500,0,0,500,500);
+        document.body.replaceChildren(document.createElement('main'));
+        document.querySelector('main').append(region);
+        window.ring = square.toDataURL('image/jpeg', 0.94);
+      });
+      const jpg = await page.evaluate(() => window.ring.split(',')[1]);
+      writeFileSync(join(root, 'vent/sea/neighborhoods/preview.jpg'),Buffer.from(jpg, 'base64'));
+    } else if (key === 'surface') {
       await page.goto(origin + '/surface/?h=252&p=-4&fov=55');
       await page.waitForSelector('#scene[data-ready][data-weather="ready"]');
       await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
@@ -57,7 +73,7 @@ async function render(browser, key) {
         );
         await document.querySelector('.brand img').decode();
         await document.fonts.ready;
-        await art(key);
+        if (key !== 'neighborhoods') await art(key);
         await document.fonts.ready;
       },
       { key, title, caption },

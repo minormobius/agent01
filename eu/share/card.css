@@ -168,3 +168,22 @@ main > * {
 .living main canvas,.archive main canvas {right:0;top:0;width:640px;height:630px}
 .living h1 {font-size:111px}
 :is(.lattice,.field,.wall,.descent) footer{font-size:18px}
+.neighborhoods main {
+  padding: 0;
+  background: #06141d;
+}
+.neighborhoods main canvas {
+  width: 1150px;
+  top: -49px;
+  left: 308px;
+}
+.neighborhoods section {
+  background: linear-gradient(90deg, #06141d 27%, #06141df0 34%, #06141d00 64%);
+}
+.neighborhoods h1 {
+  font: 82px/1 Georgia, serif;
+  letter-spacing: -.045em;
+}
+.neighborhoods footer::before {
+  background: #89f1c4;
+}

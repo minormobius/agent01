@@ -55,7 +55,7 @@
 .sea-nav a:hover {
   color: #ffac8e;
 }
-@media (max-width: 855px) {
+@media (max-width: 1040px) {
   .sea-nav {
     flex-wrap: wrap;
     gap: 0;
@@ -89,7 +89,7 @@
 .sea-nav a[data-section='archive'][aria-current] {
   color: #ffb98c;
 }
-@media (max-width: 550px) {
+@media (max-width: 655px) {
   .sea-nav .shortName {
     display: inline;
   }
@@ -106,4 +106,9 @@
 }
 .sea-nav a[hidden] {
   display: none;
+}
+
+@media (max-width: 400px) {
+  .sea-nav div { flex-wrap: wrap; justify-content: center; gap: 0 15px; font-size: 12px; }
+  .sea-nav div a { min-height: 34px; }
 }

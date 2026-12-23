@@ -1,3 +1,4 @@
+import {relocate} from './layout.mjs';
 // A fictional Europan fault terrace. Distances in m, mass in kg, flow in g/s.
 // Each outlet is a patch of parallel mm-scale habitats. One step is a year.
 import {random} from '../model.mjs';
@@ -123,7 +124,7 @@ function kernel(sites,o){
    const near=[];
    for(const b of sites)if(a!==b){
      const dx=b.x-a.x,d=hypot(dx,b.z-a.z);
-     if(d>5*o.reach)continue;
+     if(!o.longTail&&d>5*o.reach)continue;
      const w=exp(-d/o.reach+o.flow*1.15*dx/d)/(d+12);
      near.push({i:b.i,w,d})
    }
@@ -136,6 +137,14 @@ function kernel(sites,o){
 const empty=()=>({strain:-1,age:0,cover:0,rel:1,root:-1,parent:-1});
 export function simulate(options={},archive=true,table=library){
  const o={...defaults,...options},R=terrace(o.seed),{sites}=R;
+ if(o.twin)relocate(R,fault,height);
+ if(o.twin&&o.distance){
+   const delta=(o.distance-(R.centers[1].x-R.centers[0].x))/2;
+   for(const s of sites){
+     s.x+=s.i<48?-delta:delta;s.y=height(s.x,s.z,R.seed)
+   }
+   R.centers.forEach((c,i)=>c.x+=i?delta:-delta)
+ }
  const flowScale=o.throughput??1;
  if(!(flowScale>0&&flowScale<=1))throw Error('Outside the calibrated flow range');
  R.unit*=flowScale;R.capacity*=flowScale;R.watts*=flowScale;
@@ -150,8 +159,13 @@ export function simulate(options={},archive=true,table=library){
  let maxErr=0,stoneError=0;
  const initial=water(R,a,o,0);
  // Two primary introductions per lineage. No further immigration.
- const start=[1,2,3].flatMap((j,k)=>sites.filter(s=>s.j===j&&!s.diffuse&&!s.ruin)
+ let start=[1,2,3].flatMap((j,k)=>sites.filter(s=>s.j===j&&!s.diffuse&&!s.ruin)
   .sort((u,v)=>v.q0-u.q0).slice(0,2).map(s=>[s.i,k]));
+ if(o.rotate!=null)start=Array.from({length:6},(_,j)=>{
+   const first=sites.filter(s=>s.j===j&&!s.diffuse&&!s.ruin).sort((u,v)=>v.q0-u.q0)[0];
+   const perm=[[0,1,2],[1,2,0],[2,0,1],[0,2,1],[2,1,0],[1,0,2]][o.rotate];
+   return [first.i,perm[j%3]];
+ });
  if(o.biology)for(const [i,k] of start){
    Object.assign(a[i],{strain:k,age:1,cover:.28,root:i,ever:true});
    births.push({y:0,i,k,parent:-1,root:i,again:false,d:0})

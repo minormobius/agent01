@@ -182,7 +182,7 @@ export function water(grid, params, lift = true) {
 // Transfer coefficients for each internal face combine upwind advection and
 // Fickian diffusion. No dye re-enters from outside. Boundary diffusion is zero.
 // Step size limits total mass loss from any one cell to 85% per substep.
-export function transport(grid, flow, K, record = true) {
+export function transport(grid, flow, K, record = true, target = null) {
   const { nx, n, volume, depth } = grid,
     { right, down, drain, edge } = flow;
   const loss = array(n),
@@ -211,6 +211,7 @@ export function transport(grid, flow, K, record = true) {
     next = array(n),
     lifted = 0,
     exited = 0,
+    arrived = 0,
     error = 0;
   const budget = [],
     history = record ? new Float32Array((hours * framesPerHour + 1) * n) : null;
@@ -227,11 +228,12 @@ export function transport(grid, flow, K, record = true) {
       peak = max(peak, conc);
       if (record) history[t * n + i] = conc;
     }
-    error = max(error, abs(left + lifted + exited - 1));
+    error = max(error, abs(left + arrived + lifted + exited - 1));
     budget.push({
       h: t / framesPerHour,
       left,
       lifted,
+      arrived,
       exited,
       peak,
       x: left ? (px * grid.dx) / left - 300 : 0,
@@ -247,6 +249,10 @@ export function transport(grid, flow, K, record = true) {
           (i + nx < n ? N[i + nx] * m[i + nx] : 0);
         next[i] = m[i] * (1 - dt * loss[i]) + dt * incoming;
         const out = (dt * m[i]) / volume[i];
+        if (target && target[i]) {
+          arrived += next[i];
+          next[i] = 0;
+        }
         lifted += out * drain[i];
         exited += out * edge[i];
       }
