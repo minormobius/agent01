@@ -1,0 +1,14 @@
+Elementary collapse to the rank-69 core passed
+Transport around every face is trivial. Each of 69 loops crosses its own cut once.
+V E F 2041 4756 2647 rim lengths [10, 10, 10, 11, 12, 17, 22, 44, 51, 105, 120, 1159]
+Through six 2012 in sixth band 1165 missing 228
+Complete stars 470 fifth rim {6: 72, 4: 26, 7: 238, 5: 38, 3: 5, 2: 6}
+Newly closed [267, 327, 342, 463, 557]
+Additional faces [(463, 1979, 284), (557, 1968, 342), (267, 697, 1836), (327, 833, 2017), (342, 1968, 1851)]
+Predecessor counts {0: 40, 1: 255, 2: 737, 3: 1009} right inverse bound 3185786370186210
+Squared length and tangency errors below 1e-180
+Minimum corner, absolute fan determinant, signed squared chord derivative in 1e-15 units 1906527 1906527 5722387093
+overlapping boxes by common vertex count [7309, 9037, 3185]
+Coverage 3501981 triangle pairs covered
+Sites by number of movable tips and successful exclusion {(1, True): 63, (2, True): 9}
+PASS all integer checks.

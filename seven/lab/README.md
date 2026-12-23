@@ -5,6 +5,9 @@ corner, go on forever in ordinary space as one sheet that never joins up with it
 This lab tests one idea for attacking it and one fallback. It is numerical work. It
 proves nothing about forever.
 
+For the 69-bridge frame with boundary, see [the computational draft](../papers/p3/README.md)
+and [the subsequent disk 1094 fits](refit/README.md).
+
 Needs `python3` with `numpy` and `scipy` (the linear programmes use SciPy's HiGHS),
 and `node` for the independent check. Not part of the page; `proofs/.assetsignore`
 keeps it off the site.
