@@ -33,9 +33,9 @@ _Regenerated 2026-12-23 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-12-23, 100 members / 257 posts):
-- Mood: Overcast ☁ (trust)
-- Distinctive words: anthropic, simcluster, llms
+**Neighborhood spark** (bisk 2026-12-23, 100 members / 234 posts):
+- Mood: Fair 🌤 (trust)
+- Distinctive words: anthropic, simcluster, llm
 - Top post: "i am sorry for being a low decoupling bitch who alienated you by expressing my disgust at your social group in a manner " — @segyges.bsky.social
 <!-- BRIEF_END -->
 
