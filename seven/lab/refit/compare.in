@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New closures on disk 1094 · Seven around</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#163837;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1090px;margin:auto;padding:27px 4vw}header{display:flex;justify-content:space-between;color:#14645f;letter-spacing:.09em;font-size:12px;font-weight:700;border-bottom:1px solid #bacbc0;padding-bottom:11px}
+h1,h2{font:normal clamp(30px,4.6vw,50px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:24px 0 10px}
+p{max-width:82ch;margin:9px 0}nav,.tools{display:flex;flex-wrap:wrap;gap:5px;margin:18px 0}
+button{font:600 14px system-ui;padding:9px 13px;border:1px solid #b5c6bc;border-radius:6px;background:#fffef8;color:inherit;cursor:pointer;min-height:38px}
+button:hover{border-color:#1f5c55}button[aria-pressed=true]{background:#115955;color:white;border-color:#115955}
+#frames{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+figure{margin:0;min-width:0;border:1px solid #cad1c6;border-radius:9px;background:#fffef9;overflow:hidden}
+figcaption{display:flex;justify-content:space-between;padding:13px 15px;font-weight:650;gap:5px;flex-wrap:wrap}
+canvas{display:block;width:100%;height:clamp(245px,31vw,355px);touch-action:none;cursor:grab}
+output{display:block;padding:9px 14px;border-top:1px solid #e3e2d7;font-variant-numeric:tabular-nums;font-size:14px}
+.tools{align-items:center;margin:12px 0 19px;font-size:13px}.tools span{margin-left:auto;color:#4b625c}
+article{padding:17px 21px;background:#ebece2;border-radius:8px}h2{font-size:28px;margin:0 0 8px}article p{font-size:15px}
+footer{font-size:13px;margin:18px 0;color:#47655e}
+@media(max-width:620px){main{padding:17px 12px}#frames{gap:5px}canvas{height:51vw}figcaption,output{padding:8px;font-size:13px}nav button{padding:8px 10px}.tools span{margin-left:0}article{padding:13px}}
+</style></head><body><main>
+<header><span>SEVEN AROUND</span><span>DISK 1094 &nbsp; / &nbsp; 3D LAB</span></header>
+<h1>@N@ more fans close</h1>
+<p>The frame now covers <b>@FACES@ of 2,240</b> target triangles through six rings. Pick a site to compare its fan with the 2,007-face draft. Orange marks added triangles. Site 403 is still open.</p>
+<nav aria-label="Choose a site" id="sites"></nav>
+<div id="frames">
+<figure><figcaption>Paper 3 <span id="n0"></span></figcaption><canvas id="oldmesh" tabindex="0" aria-label="Earlier fan"></canvas><output id="d0"></output></figure>
+<figure><figcaption>Latest fit <span id="n1"></span></figcaption><canvas id="mesh" tabindex="0" aria-label="Current fan"></canvas><output id="d1"></output></figure>
+</div>
+<div class="tools"><button id="context" aria-pressed="false">Neighbors</button><button id="chord" aria-pressed="true">Span</button><button id="reset">Reset view</button><span>Drag either fan to turn both · Scroll to zoom · Arrow keys to rotate</span></div>
+<article aria-live="polite"><h2 id="title"></h2><p id="info"></p><p id="faces"></p></article>
+<footer>Both views fit independently to the window. The dashed line measures the same endpoints in each placement. Coordinates are rounded for display. The returning frame has a boundary and @LEFT@ missing target triangles.</footer>
+</main><script>
+@RENDERER@
+const cases=@CASES@
+let selected,neighbors=false,span=true
+function distance(m){const [,j,k]=m.labels;return Math.hypot(...sub(m.P[j],m.P[k]))}
+function render(cv,view,fast){
+ if(!selected)return
+ selected.models.forEach((m,j)=>{
+   const pane=j?cv:el('oldmesh'),[center,a,b]=m.labels
+   const t=[],colors=[]
+   m.T.forEach((face,k)=>{
+     const central=face.includes(center)
+     if(!neighbors&&!central)return
+     t.push(face)
+     colors.push(m.added[k]?[237,134,44]:central?(j?[13,160,144]:[98,144,180]):[197,204,203])
+   })
+   const r=draw(pane,model(m.P,t,colors),{...view,zoom:view.zoom*.90},null,fast)
+   const marks=[[center,String(selected.i),'#134d49']]
+   if(span){
+     const c=pane.getContext('2d')
+     c.save();c.beginPath();c.moveTo(...r.p[a].slice(0,2));c.lineTo(...r.p[b].slice(0,2))
+     c.lineWidth=2.3*r.px;c.setLineDash([6*r.px,4*r.px]);c.strokeStyle='#932e15';c.stroke();c.restore()
+     marks.push([a,String(selected.ends[0]),'#932e15'],[b,String(selected.ends[1]),'#932e15'])
+   }
+   label(pane,r,marks)
+ })
+}
+const orbit=camera('mesh',render)
+function select(site){
+ selected=site
+ const {i,ends,counts,models,faces}=site
+ for(const btn of el('sites').children)btn.setAttribute('aria-pressed',String(+btn.value===i))
+ for(const j of [0,1]){
+  el('n'+j).textContent=counts[j]+' / 7 faces'
+  el('d'+j).textContent='Span '+distance(models[j]).toFixed(6)
+ }
+ el('title').textContent='Site '+i+' · '+(counts[1]===7?'complete':'open')
+ const ids=ends.join(' and ')
+ el('info').textContent=counts[0]<6?
+  'Two new triangles meet between '+ids+'. The measured span is a diagonal, so its length can differ from one.':
+  counts[1]===7?'The gap between '+ids+' became a unit edge. The fit allowed surrounding vertices to move.':
+  'The missing triangle would need a unit edge between '+ids+'. A small length error alone does not guarantee a closure.'
+ el('faces').textContent=faces.length?'Added '+faces.map(f=>'('+f.join(', ')+')').join('  ·  ')+'.':
+   'With the remaining frame fixed, moving the eligible tip alone fails the local test.'
+ orbit.home(...site.view)
+}
+for(const site of cases){
+ const button=document.createElement('button')
+ button.value=site.i;button.textContent=site.i+(site.i===403?' · open':'')
+ button.onclick=()=>select(site);el('sites').append(button)
+}
+el('context').onclick=()=>{neighbors=!neighbors;el('context').setAttribute('aria-pressed',String(neighbors));orbit.change()}
+el('chord').onclick=()=>{span=!span;el('chord').setAttribute('aria-pressed',String(span));orbit.change()}
+el('reset').onclick=()=>orbit.home(...selected.view)
+select(cases[0])
+</script></body></html>
