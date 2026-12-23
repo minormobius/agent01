@@ -4856,6 +4856,15 @@
    "parent": null
   },
   {
+   "id": "chicxulub",
+   "name": "chicxulub",
+   "url": "https://studio.mino.mobi/chicxulub/",
+   "cat": "games",
+   "commits": 2,
+   "age": "hot",
+   "parent": "studio"
+  },
+  {
    "id": "poll/evaluation.html",
    "name": "evaluation",
    "url": "https://poll.mino.mobi/evaluation.html",

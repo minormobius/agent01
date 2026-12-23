@@ -7805,6 +7805,23 @@
         "math",
         "index"
       ]
+    },
+    {
+      "n": "chicxulub",
+      "u": "https://studio.mino.mobi/chicxulub/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-23",
+      "b": "2026-12-23",
+      "p": "studio",
+      "surface": "studio",
+      "d": "Watch the Chicxulub impact from orbit or anywhere on the Late Cretaceous Earth. Scrub through six chapters, from the final minute of approach to three hours after contact, and follow an example ejecta trajectory back to your viewpoint.",
+      "tags": [
+        "webgl",
+        "animation",
+        "science"
+      ]
     }
   ],
   "notListed": [
