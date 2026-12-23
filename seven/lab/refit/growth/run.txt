@@ -1,0 +1,27 @@
+Added oriented triangles in stable IDs [(417, 672, 1952), (269, 701, 1847), (283, 732, 2035), (292, 1900, 752), (313, 1871, 801), (322, 1877, 1993), (323, 2070, 824), (346, 878, 2084), (430, 687, 2025), (291, 749, 2045), (298, 767, 1860), (525, 2067, 2068), (608, 2118, 938), (250, 1947, 409), (249, 659, 2011), (409, 1947, 2012), (409, 2012, 2013), (368, 1935, 600), (386, 1864, 1887), (409, 2013, 1976)]
+Newly closed [249, 250, 269, 283, 291, 292, 298, 313, 322, 323, 346, 368, 386, 417, 430, 525, 608]
+Fresh vertices [1976, 2012, 2013] faces at 409 [(250, 1947, 409), (409, 1947, 2012), (409, 2012, 2013), (409, 2013, 1976)]
+323 anchors [823, 824] spans [180166205, 168450799] lower 3480562 moves [23519930, 19124556] in hundred-millionths
+346 anchors [879, 878] spans [189905057, 173179401] lower 8349988 moves [43108220, 11294523] in hundred-millionths
+Elementary collapse to the rank-69 core passed
+Transport around every face is trivial. Each of 69 loops crosses its own cut once.
+V E F 2084 4872 2720 rim lengths [10, 10, 10, 12, 12, 16, 22, 45, 53, 104, 122, 1168]
+Through six 2085 in sixth band 1238 missing 155
+Complete stars 500 fifth rim {6: 67, 5: 31, 7: 268, 4: 13, 3: 3, 2: 3}
+Sites by number of movable tips and successful exclusion {(1, False): 24, (1, True): 20, (2, True): 1}
+Pure geometric exclusions [237, 241, 256, 270, 280, 283, 297, 298, 317, 324, 331, 340, 341, 345, 346, 354, 358, 360, 361, 370, 616]
+Former geometric exclusions now closed [241, 270, 283, 297, 298, 340, 345, 346, 360, 370]
+Geometry tie-break uses descending vertex IDs after the central star
+Predecessor counts {0: 25, 1: 145, 2: 1015, 3: 899} right inverse bound 582548681913746
+Squared length and tangency errors below 1e-180
+Minimum corner, absolute fan determinant, signed squared chord derivative in 1e-15 units 158445 158445 5740199684
+overlapping boxes by common vertex count [7969, 9381, 3288]
+Coverage 3697840 triangle pairs covered
+Frontier with all vertices constrained at radius 1e-6 {'length': 88, 'circle': 39, 'unexposed': 13, 'unexposed length': 15}
+523 at 320: negative corner on minus branch, second turn on plus branch
+Disjoint pairs, lower bounds in hundred-millionths {232: 4899534, 279: 5247326, 280: 2944753, 287: 11249176, 302: 2607546, 303: 9031974, 341: 1359372, 404: 995998, 447: 12769019, 471: 6073717, 604: 4200507}
+Nearest gap (error, site, length) in hundred-millionths (1090378, 403, 101090378)
+At radius 1e-6 with 103 terminal tips released, 67 excluded {'anchors': 59, 'intersection': 7, 'turn': 1}
+409 sweep at radius 1e-3 using direction 410 and obstacles [(193, 517, 317), (318, 1162, 814), (317, 811, 1918)]
+54 closed intervals, reversed at 410 then collisions in order [7, 19, 18, 10]
+PASS growth checks.

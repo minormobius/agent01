@@ -13,6 +13,12 @@ The finite frame retains 69 return loops and 12 boundary components. The full pr
 | Fourth extension | 2,046 | 1,199 | 194 | 250 |
 | Fifth extension | 2,058 | 1,211 | 182 | 250 |
 | Sixth extension | 2,065 | 1,218 | 175 | 251 |
+| [Anchor refit](growth/README.md) | 2,085 | 1,238 | 155 | 268 |
+
+The [anchor refit](growth/README.md) has its own witness, replay and
+[interactive comparison](growth/compare.html). It closes 17 of the gaps
+studied below and adds three further faces at 409. The files and instructions
+in this directory still describe the 2,065-face checkpoint.
 
 Open [compare.html](compare.html) in a browser after downloading it. The file works
 offline. It compares all 385 fans with the paper. The squares follow the fifth

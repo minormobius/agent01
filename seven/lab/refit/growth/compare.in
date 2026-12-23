@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moving the anchors · Disk 1094 · Seven around</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#163837;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1090px;margin:auto;padding:22px 4vw}header{display:flex;justify-content:space-between;color:#14645f;letter-spacing:.09em;font-size:12px;font-weight:700;border-bottom:1px solid #bacbc0;padding-bottom:11px}
+h1,h2{font:normal clamp(30px,4.6vw,50px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:24px 0 10px}
+p{max-width:82ch;margin:9px 0}nav,.tools{display:flex;flex-wrap:wrap;gap:5px;margin:18px 0}
+button{font:600 14px system-ui;padding:9px 13px;border:1px solid #b5c6bc;border-radius:6px;background:#fffef8;color:inherit;cursor:pointer;min-height:38px}
+button:hover{border-color:#1f5c55}button[aria-pressed=true]{background:#115955;color:white;border-color:#115955}
+#frames{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+figure{margin:0;min-width:0;border:1px solid #cad1c6;border-radius:9px;background:#fffef9;overflow:hidden}
+figcaption{display:flex;justify-content:space-between;padding:13px 15px;font-weight:650;gap:5px;flex-wrap:wrap}
+canvas{display:block;width:100%;height:clamp(245px,31vw,355px);touch-action:none;cursor:grab}
+output{display:block;padding:9px 14px;border-top:1px solid #e3e2d7;font-variant-numeric:tabular-nums;font-size:14px}
+.tools{align-items:center;margin:12px 0 19px;font-size:13px}.tools span{margin-left:auto;color:#4b625c}
+article{padding:17px 21px;background:#ebece2;border-radius:8px}h2{font-size:28px;margin:0 0 8px}article p{font-size:15px}#bound{color:#90331b;font-weight:600}#triple{color:#1a574f}article p:empty{display:none}
+footer{font-size:13px;margin:18px 0;color:#47655e}
+@media(max-width:620px){main{padding:17px 12px}#frames{gap:5px}canvas{height:51vw}figcaption,output{padding:8px;font-size:13px}nav button{padding:8px 10px}.tools span{margin-left:0}article{padding:13px}}
+#filters,.chooser{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:11px 0}
+#filters button{font-size:13px;font-weight:550;padding:8px 11px}
+button:disabled{opacity:.45;cursor:default}#filters{margin:16px 0 5px}#filters button{border-radius:20px}
+.chooser{margin-bottom:14px}
+select{border:1px solid #b5c6bc;background:#fffef9;padding:8px;border-radius:6px;color:inherit;font:600 14px system-ui;min-height:38px}
+#location{font-size:13px;margin-left:auto}
+#slider{font-size:14px;margin:7px 0}#range{width:100%;accent-color:#116158;margin:7px 0}#info{font-variant-numeric:tabular-nums}
+@media(max-width:620px){#filters button,.tools button,.chooser button{padding:7px 8px;font-size:12px}#filters{gap:4px}#location{font-size:12px;margin-left:2px}p{font-size:14px}.tools{gap:4px}}
+</style></head><body><main>
+<header><span>SEVEN AROUND</span><span>DISK 1094 &nbsp; / &nbsp; 3D LAB</span></header>
+<h1>Moving the anchors</h1>
+<p>Of the 82 fans that lacked just one triangle, <b>@N@ now close</b>. Three more triangles extend the fan at 409. The refit reaches <b>@FACES@ of 2,240</b> target faces. Compare the anchor positions or measure the gap that has to become a unit edge. Orange marks added triangles.</p>
+<nav id="filters" aria-label="Choose a group of sites"></nav>
+<div class="chooser"><select id="sites" aria-label="Choose a site"></select><button id="prev">Previous</button><button id="next">Next</button><span id="location"></span></div>
+<div id="slider" hidden><label for="range">Sweep the trial point around edge 410–409</label><input id="range" type="range" min="0" max="4" step="0.0001" value="1.32"></div>
+<div id="frames">
+<figure><figcaption><span id="left">2,065 faces</span> <span id="oldcount">6 / 7</span></figcaption><canvas id="oldmesh" tabindex="0" aria-label="Initial fan"></canvas><output id="d0"></output></figure>
+<figure><figcaption><span id="right">@FACES@ faces</span> <span id="count"></span></figcaption><canvas id="mesh" tabindex="0" aria-label="Refitted fan"></canvas><output id="d1"></output></figure>
+</div>
+<div class="tools">
+<button id="test" hidden>Test last face</button><button id="anchors" aria-pressed="true">Anchors</button><button id="ends" aria-pressed="false">Gap</button>
+<button id="context" aria-pressed="false">Neighbors</button><button id="reset">Reset view</button>
+<span>Drag or use arrow keys to turn both · Scroll to zoom</span></div>
+<article aria-live="polite">
+<h2 id="title"></h2><p id="info"></p><p id="bound"></p><p id="motion"></p>
+</article>
+<footer>Both views fit to their windows separately. The dashed line measures the labeled pair in unit edge lengths. The numbers on the vertices are stable search IDs. Positions are rounded for display. This finite frame retains 12 boundary components, with @FULL@ of 385 fifth-rim fans complete and @LEFT@ target faces missing.</footer>
+</main><script>
+@RENDERER@
+const cases=@CASES@
+let selected,neighbors=false,measure='anchors',list
+const sweep=@TRIAL@
+let testing=false
+const [p0,p1]=sweep.points,axis=unit(sub(p1,p0)),mid=mul(add(p0,p1),.5)
+const v=mul(unit(cross(axis,[0,1,2].map(k=>+(k===sweep.basis)))),Math.sqrt(.75)),w=cross(axis,v)
+function tip(q){
+ const t=q<2?q-1:q-3
+ return add(mid,mul(add(mul(v,1-t*t),mul(w,2*t)),(q<2?1:-1)/(1+t*t)))
+}
+const circle=Array.from({length:121},(_,i)=>tip(i/30))
+function trialView(cv,view,fast){
+ const q=+el('range').value
+ const reason=sweep.arcs.find(a=>q<=a[1])[2]
+ const points=[...sweep.points,tip(q),...circle]
+ const colors=[[235,152,39],...[1,2,3].map(k=>k===reason?[201,57,42]:[137,166,177])]
+ const r=draw(cv,{P:points,T:[[0,1,11],[2,3,4],[5,6,7],[8,9,10]],center:mid,colors},
+  {...view,zoom:view.zoom*.94},{a:0,b:1},fast)
+ const c=cv.getContext('2d')
+ c.save();c.beginPath()
+ r.p.slice(12).forEach(([x,y],j)=>j?c.lineTo(x,y):c.moveTo(x,y))
+ c.strokeStyle='#72603f';c.lineWidth=1.5*r.px;c.setLineDash([3*r.px,4*r.px]);c.stroke();c.restore()
+ label(cv,r,[[0,'410','#134d49'],[1,'409','#134d49'],[11,'Trial','#932e15']])
+ el('d1').textContent=reason?'Hits ('+sweep.obstacles[reason-1].join(', ')+')':'Reversed at 410'
+}
+function toggleTrial(on){
+ testing=on
+ el('test').setAttribute('aria-pressed',String(on))
+ el('slider').hidden=!on
+ el('ends').disabled=on
+ el('left').textContent=on?'@FACES@ faces':'2,065 faces'
+ el('right').textContent=on?'Trial face':'@FACES@ faces'
+ el('oldmesh').setAttribute('aria-label',on?'Current fan':'Initial fan')
+ el('mesh').setAttribute('aria-label',on?'Trial triangle and obstacles':'Refitted fan')
+ if(!on)return
+ el('oldcount').textContent='6 / 7'
+ el('count').textContent='Rejected'
+ el('d0').textContent='Gap '+distance(selected.models[1]).toFixed(6)
+ el('title').textContent='Why the seventh face fails at 409'
+ el('info').textContent='Sweep the orange trial triangle about the edge from 410 to 409. Every position either reverses the corner at 410 or intersects an older triangle, highlighted in red.'
+ el('bound').textContent='All 54 closed intervals are excluded, even if vertices 2012, 2013 and 1976 can move freely.'
+ el('motion').textContent='The test allows a change of 0.001 per coordinate at both edge endpoints, at the vertices of the three obstacles and in the unit projection direction at 410. A larger refit could change the outcome.'
+ orbit.home(1.95,.67)
+}
+el('range').oninput=()=>orbit.change(true)
+el('test').onclick=()=>testing?select(selected):toggleTrial(true)
+const endpoints=m=>measure==='anchors'?m.anchors:m.labels.slice(1)
+function distance(m){const [j,k]=endpoints(m);return Math.hypot(...sub(m.P[j],m.P[k]))}
+function render(cv,view,fast){
+ if(!selected)return
+ selected.models.forEach((m,j)=>{
+   if(testing&&j){trialView(cv,view,fast);return}
+   if(testing)m=selected.models[1]
+   const pane=j?cv:el('oldmesh'),[center]=m.labels,[a,b]=endpoints(m)
+   const ids=selected.chain?selected.ends[testing?1:j]:selected[measure],t=[],colors=[]
+   m.T.forEach((face,k)=>{
+     const central=face.includes(center)
+     if(!neighbors&&!central)return
+     t.push(face)
+     colors.push(m.added[k]?[237,134,44]:central?(j?[13,160,144]:[98,144,180]):[197,204,203])
+   })
+   const r=draw(pane,model(m.P,t,colors),{...view,zoom:view.zoom*.90},null,fast)
+   const c=pane.getContext('2d')
+   c.save();c.beginPath();c.moveTo(...r.p[a].slice(0,2));c.lineTo(...r.p[b].slice(0,2))
+   c.lineWidth=2.3*r.px;c.setLineDash([6*r.px,4*r.px]);c.strokeStyle='#932e15';c.stroke();c.restore()
+   label(pane,r,[[center,String(selected.i),'#134d49'],[a,String(ids[0]),'#932e15'],[b,String(ids[1]),'#932e15']])
+ })
+}
+const orbit=camera('mesh',render)
+const groups=[
+ ['Closed',c=>c.face],
+ ['Still beyond √3',c=>!c.face&&c.lower],
+ ['Other gaps',c=>!c.chain&&!c.face&&!c.lower],
+ ['Growth at 409',c=>c.chain]
+]
+const index=new Map(cases.map(c=>[c.i,c]))
+function display(key){
+ measure=key
+ for(const id of ['anchors','ends'])el(id).setAttribute('aria-pressed',String(key===id))
+ for(const j of [0,1])el('d'+j).textContent=(key==='anchors'?'Anchors ':'Gap ')+distance(selected.models[j]).toFixed(6)
+ orbit.change()
+}
+function select(site){
+ selected=site
+ toggleTrial(false)
+ el('test').hidden=!site.chain
+ el('prev').disabled=el('next').disabled=list.length===1
+ const {i,ends,anchors,face,tips,lower,motions}=site
+ el('sites').value=i
+ el('location').textContent=(list.indexOf(site)+1)+' of '+list.length
+ el('anchors').disabled=!!site.chain
+ el('oldcount').textContent=site.chain?'2 / 7':'6 / 7'
+ if(site.chain){
+  el('title').textContent='Site 409 · four added faces'
+  el('count').textContent='6 / 7'
+  el('info').textContent='Closing site 250 added the first orange face here. Three more followed around 409, introducing vertices 2012, 2013 and 1976.'
+  el('bound').textContent='The two gap endpoints changed from 410 and 250 to 410 and 1976. Only the new pair needs to form a unit edge.'
+  el('motion').textContent='Select Test last face to explore every direction around edge 410–409.'
+  display('ends')
+  orbit.home(...site.view)
+  return
+ }
+ el('count').textContent=face?'7 / 7':'6 / 7'
+ el('title').textContent='Site '+i+' · '+(face?'complete':'open')
+ el('info').textContent=(face?'Triangle ('+face.join(', ')+') joins '+ends.join(' and ')+' by a unit edge. ':
+  'The gap between '+ends.join(' and ')+' still needs a unit edge. ')+
+  (tips.length===1?'The two anchors '+anchors.join(' and ')+' must both lie one edge length from tip '+tips[0]+' and from '+i+'.':
+   'Both gap endpoints are terminal tips in the earlier fit. Each has its own anchor, so the single-tip √3 bound does not apply.')
+ el('bound').textContent=lower?
+  (face?'Before the refit, the anchors were':'The anchors are still')+' farther apart than √3 ≈ 1.732051. At least one '+(face?'had':'has')+' to move more than '+(Math.floor(lower/1000)/100000).toFixed(5)+' edge lengths.':''
+ el('motion').textContent=face?
+  'In the stored coordinates, '+anchors[0]+' moved '+(motions[0]/1e8).toFixed(5)+' and '+anchors[1]+' moved '+(motions[1]/1e8).toFixed(5)+'.':
+  'Moving terminal tips alone cannot close this fan while preserving the frame’s projection and separation conditions.'
+ display(lower?'anchors':'ends')
+ orbit.home(...site.view)
+}
+function filter(k,choice){
+ list=cases.filter(groups[k][1])
+ el('sites').replaceChildren(...list.map(c=>new Option('Site '+c.i,c.i)))
+ for(const [j,b] of [...el('filters').children].entries())b.setAttribute('aria-pressed',String(k===j))
+ select(choice??(k===1?index.get(447):list[0]))
+}
+for(const [k,[text,test]] of groups.entries()){
+ const b=document.createElement('button')
+ b.textContent=k===3?text:text+' ('+cases.filter(test).length+')';b.onclick=()=>filter(k);el('filters').append(b)
+}
+el('sites').onchange=e=>select(index.get(+e.target.value))
+el('next').onclick=()=>select(list[(list.indexOf(selected)+1)%list.length])
+el('prev').onclick=()=>select(list[(list.indexOf(selected)+list.length-1)%list.length])
+el('context').onclick=()=>{neighbors=!neighbors;el('context').setAttribute('aria-pressed',String(neighbors));orbit.change()}
+el('anchors').onclick=()=>display('anchors')
+el('ends').onclick=()=>display('ends')
+el('reset').onclick=()=>testing?orbit.home(1.95,.67):orbit.home(...selected.view)
+const initial=index.get(+location.hash.slice(1))??index.get(346)
+filter(groups.findIndex(g=>g[1](initial)),initial)
+if(location.hash==='#trial'){filter(3);toggleTrial(true)}
+</script></body></html>
