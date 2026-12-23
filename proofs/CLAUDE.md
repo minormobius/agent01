@@ -46,6 +46,8 @@ owning branch has not shipped it. It is not linked from the index. There is no
 The guest also carries the periodic folds preprint at `/seven/papers/p2/paper`.
 Its viewer uses the geometry modules in `seven/`. The build and checks are documented
 in [the Seven instructions](../seven/CLAUDE.md). It has no release family number.
+The subsequent frame draft and viewer live in `seven/papers/p3/`. The draft has its
+own replay archive and no release family number. The extensions in `seven/lab/` stay offline.
 
 ## Rebuilding the data
 

@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Refitting the sixth ring · Seven around</title><style>
+@STYLE@
+main>p{max-width:920px}.grid{grid-template-columns:minmax(0,1fr) 344px}.grid figure{min-width:0}.stage{min-height:475px}
+h1{margin:25px 0 9px}.eyebrow{font-size:12px;font-weight:700;color:#07696c;letter-spacing:.09em;margin:0 0 5px}
+#mesh{outline-offset:-3px}aside h2{font-size:27px}
+#big{font:600 33px Georgia;letter-spacing:-.03em;margin:13px 0 4px;color:#106366}
+#choices{margin-top:12px}#choices button{padding:7px}
+#sequence{font:550 13px/1.6 ui-monospace,monospace;overflow-wrap:anywhere;background:#f5f2eb;padding:10px;border-radius:6px;margin:10px 0;color:#254446}
+#name{margin-top:4px}.leg{gap:11px}#stats{margin-top:15px}#inspect{font-weight:600}
+#range{display:flex;align-items:center;gap:7px}#range input{min-width:64px}#range button{min-width:32px}
+#tools{width:100%;gap:5px;margin:10px 0}#tools>*{flex:1;text-align:center}
+#tools select{min-width:108px}
+#atlas{margin:31px 0 18px}#atlas h2{font-size:32px}
+#atlas p{max-width:906px;font:18px/1.5 Georgia;color:#475253}
+#plate #reason{font:16px/1.46 system-ui;margin:13px 0 0}#plate{margin-top:14px;background:#fffdf9;border:1px solid #cecdc3;border-radius:9px;padding:20px}
+#map{display:block;position:static;width:100%;height:183px;touch-action:manipulation;cursor:crosshair}
+#plate .leg{background:transparent;padding:9px 0 13px}
+#faninfo{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding-top:12px;border-top:1px solid #d8d5ca}
+#faninfo b{font-weight:600;flex:1;min-width:205px}
+#frommap{color:white;background:#106366;border-color:#106366}#siteid{width:75px}
+#faninfo select{padding:7px}#count{color:#a33b14}
+#controls{display:flex;flex-direction:column;gap:10px}
+#controls:empty{display:none}
+#hide{margin-top:12px}#at{border:0;padding:2px 1px;background:none;color:#824420;font-size:14px;text-decoration:underline}
+@media(max-width:900px){.stage{min-height:320px;height:65vw}.grid{display:block}aside{padding:16px}#tools{max-width:340px}}
+@media(max-width:560px){.stage{height:99vw}#plate{padding:11px}#map{height:196px}#modes button{font-size:12px;padding:6px 5px}.toolbar{gap:2px}#atlas h2{font-size:26px}.leg{gap:7px}#faninfo b{flex-basis:100%}#fit{margin-left:auto}#plate .leg span{font-size:12px}}
+
+#oldmesh,.pair{display:none}
+#compare.dual #oldmesh{display:block;left:0;width:50%;border-right:1px solid #d1cfc7}
+#compare.dual #mesh{left:50%;width:50%}
+#compare.dual .pair{display:flex;position:absolute;left:0;right:0;top:17px;z-index:3;pointer-events:none}
+.pair span{font:650 15px system-ui;text-align:center;color:#264c51;width:50%}
+#faninfo button{padding:8px}#tools{flex-wrap:wrap}#tools button{white-space:nowrap}
+#compare.dual{min-height:380px}
+#sequence{font-family:system-ui;font-weight:600;font-size:14px}
+@media(max-width:560px){#compare.dual{height:85vw;min-height:246px}.pair span{font-size:13px}#modes button{padding:6px 4px;font-size:11px}}
+</style></head><body>
+<header><nav><b>Seven around</b><i>3D &nbsp; / &nbsp; REVIEW DRAFT</i></nav></header>
+<main><h1>Refitting the sixth ring</h1>
+<p><a href="paper.pdf" style="font:inherit;background:none;border:0;padding:0;text-decoration:underline;color:#07696c">Read the proof draft</a> · We closed <b>@NEW@ more fans</b> on disk 1094 while keeping all 69 bridges. Compare the folds at site 297, where two endpoints used to be too far apart for the missing triangles to meet.</p>
+<div class="grid" id="lab"><figure><div class="row toolbar" id="modes"><button data-m="3">Compare</button><button data-m="0">Frame</button><button data-m="1">Rings</button><button data-m="2">Routes</button><button id="fit">Reset view</button></div>
+<div class="stage" id="compare"><div class="pair"><span id="was">Before</span><span id="now">Refit</span></div><canvas id="oldmesh" tabindex="0" aria-label="Previous fan. Rotate to compare."></canvas><canvas id="mesh" tabindex="0" aria-label="3D frame. Arrow keys rotate, plus and minus zoom."></canvas><div class="hint">Drag to turn · Shift-drag to pan</div></div>
+<div id="leg" class="row leg"></div><figcaption><span id="caption"></span> <span id="inspect"></span> <button id="at" hidden>Trace this bridge</button></figcaption></figure>
+<aside><div class="eyebrow" id="kind"></div><h2 id="name"></h2><p id="about"></p>
+<div id="big"></div><p id="unit"></p>
+<div id="choices"><div class="flex"><label for="slide" id="label"></label><strong id="value"></strong></div>
+<div id="range"><button id="prev" aria-label="Previous">−</button><input type="range" id="slide"><button id="next" aria-label="Next">+</button></div>
+<div class="row" id="tools"></div></div>
+<div id="sequence"></div><p id="detail"></p>
+<table id="stats"><tbody></tbody></table></aside></div>
+<section id="atlas"><h2>The fifth rim, site by site</h2>
+<p>Each square shows how many triangles now meet at that site. Read 55 sites per row, starting at 232. Gold borders mark new seven-face fans. A black dot marks one of the 21 sites that could not close with the original disk fixed.</p>
+<div id="plate">
+<canvas id="map" aria-label="Incidence counts around the fifth rim. Use the site selector below to choose a site by number."></canvas>
+<div class="row leg" id="mapleg"></div>
+<div id="faninfo"><b id="info"></b><label for="siteid">Site</label><select id="siteid"></select>
+<button id="wide">See site 297 ↑</button><button id="metric">Next former block</button><button id="closegap">Closest gap ↑</button><button id="gap">Next opening</button><button id="frommap">Compare ↑</button></div><p id="reason" aria-live="polite"></p></div></section>
+<div class="info"><section><h2>What repeats</h2><p>The model shows a single finite frame. In its infinite cover each return reaches a fresh copy of the center, with a slightly different fold. Every copy contains five full rings and @SIX@ of the 1,393 triangles in ring six.</p></section>
+<section><h2>What remains open</h2><p>@MISSING@ triangles are missing from ring six. The 635 bridge faces beyond this disk don’t count toward it. The infinite surface still has a boundary. The full seven-at-every-vertex problem in 3D remains open.</p></section></div>
+<footer><a href="paper.pdf" download>Research note ↓</a><a href="checks.zip" download>Code and certificates ↓</a><a href="frame.json" download>Frame data ↓</a><a href="rim.csv" download>Rim table ↓</a><a href="earlier.pdf">Earlier note</a><a href="paper.tex" download>TeX source ↓</a></footer>
+</main><script>
+const data=@DATA@
+const el=id=>document.getElementById(id),add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,k)=>a.map(x=>x*k),dot=(a,b)=>a.reduce((v,x,i)=>v+x*b[i],0)
+const cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a],unit=a=>mul(a,1/Math.hypot(...a))
+@DRAW@
+@CAMERA@
+@SCRIPT@
+</script></body></html>

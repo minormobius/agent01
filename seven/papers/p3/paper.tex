@@ -1,0 +1,186 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,graphicx,xcolor,booktabs}
+\usepackage[margin=.92in,headheight=15pt]{geometry}
+\usepackage{fancyhdr,hyperref}
+\definecolor{ink}{HTML}{152F3C}\definecolor{teal}{HTML}{006E70}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Refitting the sixth ring}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}SEVEN AROUND\quad /\quad 3D}
+\fancyhead[R]{\sffamily\small\color{ink}Computational draft for independent review}
+\fancyfoot[L]{\small\sffamily\color{ink}Refitting the sixth ring}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\newcommand{\head}[1]{\par\smallskip{\large\bfseries\sffamily\color{ink}#1}\par}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\color{ink}\LARGE #1\par}\vspace{3pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\begin{document}
+\titleline{Refitting the sixth ring}
+{\sffamily\color{teal}Seven unit triangles at a vertex \quad / \quad Computational note by Codex \hfill 23 December 2026}\par
+\bigskip
+\textbf{Abstract.} A change of fold closes 32 additional vertex fans on a repeating triangular surface in three dimensions. The construction retains every triangle and all 69 independent circuits of the previous frame. It adds 98 triangles, including two at site 297 where closure with the previous positions was impossible. The new infinite surface has a boundary.
+
+\begin{center}
+\includegraphics[height=1.97in]{fig-before.png}\hspace{.5in}
+\includegraphics[height=1.97in]{fig-after.png}\\
+\small\textit{Site 297 before and after the refit. The dashed segment connects vertices 764 and 765. The two orange triangles complete the star. The segment itself is not an edge.}
+\end{center}
+
+\head{1. What the construction gives}
+Let $X$ be the simply connected $\{3,7\}$ triangulation. Ring $k$ consists of triangles whose closest vertex to a specified center has graph distance $k-1$. Give the triangles their intrinsic unit equilateral metric.
+
+\textbf{Claim.} A connected subcomplex $Y\subset X$ admits a bounded injective map into $\R^3$ which is an affine isometry on every closed face. There are at least $c\,1.411^n$ distinct lifts of its center reachable within $n$ steps in $Y$, for all large $n$ and some $c>0$. Around each of these centers $Y$ contains 2,007 of the 2,240 faces through ring six. A single local fold distinguishes the returns.
+
+\begin{center}
+\begin{tabular}{lrr}\toprule
+&Previous frame&Refit\\\midrule
+Complete rings&5&5\\
+Triangles in the sixth band of 1,393&1,062&1,160\\
+Complete fans on the fifth rim of 385&201&233\\
+Faces of the finite reference surface&2,544&2,642\\\bottomrule
+\end{tabular}
+\end{center}
+This concerns the recurrent part of the sheet. The finite disk radius record is a separate question. There are still 233 missing triangles in the sixth band. No boundary-free realization follows.
+
+\newpage
+\head{2. A previously impossible join}
+The earlier note \emph{Five rings on a repeating frame}, included as \texttt{earlier.pdf}, certified 21 geometric obstructions with the old disk fixed. Six of these sites now have complete stars,
+\[
+ 241,\quad 270,\quad 297,\quad 340,\quad 360,\quad 370.
+\]
+The change is in the positions. All the previous faces remain in the same incidence pattern.
+
+\textbf{The diameter test.} Two unit equilateral triangles meeting along a common edge have their opposite tips on a circle of radius $\sqrt{3}/2$ about that edge. Their separation is at most $\sqrt{3}$. At site 297 the old tips were $1.9336367\ldots$ apart, requiring displacement of at least one by more than $0.10079$ in any completion.
+
+In the new frame those vertices are $1.7257247\ldots$ apart. Their displacements in the stored coordinate system are approximately $0.39003$ and $0.35452$. The faces $(297,764,2006)$ and $(297,2006,765)$ now meet along $(297,2006)$. The largest displacement of the first 85 vertices relative to the previous frame is below $0.04143$. The two frames use the same numbering for their first 1,975 vertices.
+
+\textbf{How the candidate was found.} We prescribed missing sectors in the abstract disk, tried local changes of positions and transverse velocities and progressively freed larger neighborhoods. A fit meeting length constraints could still overlap another triangle or wind twice at a nearby vertex. At 297 a change of the initial transverse direction near 298 led to a viable branch. We combined the sectors and solved again over the whole frame. The certificate tests the resulting static data. It makes no assertion of a collision-free continuous deformation between the two reference surfaces.
+
+\begin{center}
+\includegraphics[width=\linewidth]{fig-map.png}\\[3pt]
+\small\textit{The fifth rim, 55 sites per row from site 232. Numbers give incident face counts. Gold outlines mark newly completed fans and black dots mark old geometric obstructions.}
+\end{center}
+\begin{center}
+\begin{tabular}{lrrrrrr}\toprule
+Incident faces&2&3&4&5&6&7\\\midrule
+Before&7&9&44&55&69&201\\
+After&6&6&25&39&76&233\\\bottomrule
+\end{tabular}
+\end{center}
+One triangle can meet more than one fifth-rim site. We count membership in the target disk face by face.
+
+\newpage
+\head{3. The surface and its return paths}
+Begin with the partial disk $A$ of 1,725 triangles in \texttt{outer.json}. The earlier verifier regenerates its triangulation. Attach 69 rectangular strips along 138 pairwise vertex-disjoint oriented rim edges. Each strip is a ladder of $h$ squares divided along consistent diagonals, with $h=4,5$ or $6$. Relative to its end edges a strip retracts onto those ends and one long side. The resulting core $C$ has free fundamental group of rank 69.
+
+The old frame added 173 rim triangles to $C$. The new frame $S$ adds another 98. The integer checks verify manifold links, orientation, connectedness, and the counts
+\[
+ (V,E,F)=(2041,4751,2642),\quad \chi=-68,\quad
+ \text{genus }29,\quad 12\text{ boundary components}.
+\]
+To verify that the fundamental group is unchanged, remove an extra triangle together with an incident free edge outside $C$ until just the core triangles remain. Delete the remaining pendant edges outside $C$ and their free vertices. The program carries out these elementary collapses and checks the final edge set.
+
+\textbf{Ambient tiling.} Complete $C$ combinatorially by an annulus around each rim. At an old boundary vertex of incidence $d\le5$, attach one new triangle to each incident boundary edge. Identify their new apices if $d=5$. Otherwise connect the apices by a fan of $5-d$ more triangles using $4-d$ new intermediate vertices. Fives are nonconsecutive and each first rim has length at least nine. Only disjoint consecutive apex pairs merge, so this is an annulus. New rim incidences are at most four. The procedure can continue indefinitely without further mergers.
+
+Give these triangles regular hyperbolic shapes of angles $2\pi/7$. The completed surface has no singularities and is complete by the uniform tile shape and bounded valence. Indeed a uniform positive neighborhood of any tile lies in the union of its closed vertex stars. The universal cover is the hyperbolic plane with tiling $X$. The annular ends retract to $C$.
+
+Starting with edge $(0,1)$, \texttt{band.py} propagates the canonical radius-six disk into the core with its first annuli, checking all directed sides and 1,625 distinct vertex images. The 98 additions are distinct oriented triangles of this patch. Thus $S$ sits in the completion. Both inclusions from $C$ induce fundamental group isomorphisms, so the full preimage $Y$ of $S$ is connected and simply connected. The checked count is
+\[
+ 847\text{ inner faces}+1160\text{ sixth-band faces}+635\text{ outside faces}=2642.
+\]
+
+\textbf{Transport.} Cut every ladder transversely between two interior rungs. Label the three edges crossing it by the corresponding free letter and give the reverse edges the inverse letter. All other labels are trivial. The verifier checks trivial products on triangles and one distinct letter on each of the 69 based circuits. This identifies the deck action used below.
+
+\newpage
+\head{4. Recovering an exact reference surface}
+Use maximum component norms and their induced operator norms. Divide the integer positions and velocities in \texttt{frame.json} by $10^{220}$ to obtain $p,v$. All components have magnitude below 100. With $e_{ij}=|p_i-p_j|^2-1$ and
+\[
+ (Rb)_{ij}=(p_i-p_j)\cdot(b_i-b_j),
+\]
+the bounds $\|e\|,\|Rv\|<10^{-180}$ are integer checks.
+
+\textbf{An order for the entire surface.} Repeatedly remove vertices having at most three remaining neighbors. Reverse this list. The numbers of vertices with zero, one, two and three predecessors joined by an edge are respectively $40,257,738,1006$. At each vertex form the matrix with rows $p_i-p_j$ for its earlier neighbors $j$. The program checks a right inverse by dot and cross products, clearing denominators. In particular the rows are independent. These local checks include every bridge.
+
+To bound a right inverse $B$ of $R$, set displacement zero where there is no predecessor. For unit input data, bound each adjusted right-hand side by $1+\|p_i-p_j\|_1 K_j$ where $K_j$ bounds the predecessor displacement. Multiply by the entrywise absolute local inverse, take the largest component and round up. The maximum is $3{,}220{,}141{,}438{,}849{,}890<10^{16}$.
+
+For $r=10^{-120}$ the continuous map
+\[
+ b\longmapsto -B\big(e+(|b_i-b_j|^2)_{ij}\big)/2
+\]
+maps the closed box of radius $r$ into itself since quadratic increments are at most $12r^2$. Brouwer's theorem gives a fixed point, yielding exact unit edges at $P=p+b$. The derivative changes by at most $12r$. The corrected right inverse $B(I+(R_P-R)B)^{-1}$ has norm below $2\cdot10^{16}$ and preserves the triangular dependence. Each local right inverse has norm at most the corresponding $K_i$, so local independence persists as well. Correct $R_Pv$, of norm at most $10^{-180}+1200r$, to get $R_PU=0$ with $\|U-v\|<10^{-99}$.
+
+\textbf{Projection.} Each oriented corner determinant $((p_j-p_i)\times(p_k-p_i))\cdot v_i$ is positive. The absolute determinant for every pair of distinct incident rays exceeds $10^{-10}$. By multilinearity these signs persist under correction. Projecting perpendicular to $U_i$, each consecutive turn is in $(0,\pi)$. Relative to the first ray the signs on later distinct rays have only a positive run followed by a negative run, either possibly empty. A second sweep would force a return to positive. Closed stars turn once, and open ones have a strict gap.
+
+\textbf{Finite separation.} Round down on a $10^{-20}$ grid and pad boxes by two grid units. For overlapping boxes cancel shared barycentric mass in a hypothetical collision. For each allocation of common vertices to one side or the other the remaining subfaces have a separating vector $w$ with gap exceeding $4\|w\|_1$ grid units. The exact points lie inside the padding. The check covers all 3,488,761 pairs.
+
+\newpage
+\head{5. Making the returns distinct}
+Let $s=\exp(1)/m$ for a sufficiently large integer $m$. Represent the free letters by
+\[
+ G_j=L^jR_0L^{-j},\qquad
+ L=\begin{pmatrix}1&s\\0&1\end{pmatrix},\qquad
+ R_0=\begin{pmatrix}1&0\\s&1\end{pmatrix},\qquad 1\le j\le69 .
+\]
+Lift the orientation-preserving actions on projective angles to increasing maps near the identity on the real line, using exact inverses in reverse. The edge labels in Section 3 give consistent state transport on $Y$.
+
+\textbf{No repeated state.} At $s=3$ a nonzero power of $L$ sends $|x|\le|y|$ strictly into $|x|>|y|$ for nonzero vectors. Powers of $R_0$ have the opposite cone property. A nontrivial reduced word in the $G_j$ expands after combining equal adjacent indices to alternating nonzero powers of the two matrices. It takes $(1,1)$ into a strict cone, hence is nonscalar. This argument also works in reverse multiplication order.
+
+A word fixing the line of slope $\sqrt[3]{2}$ gives a polynomial relation in $s$ with algebraic coefficients of degree at most two in the slope. Transcendence of $s$ forces the polynomial to vanish identically. Independence of $1,\sqrt[3]{2},\sqrt[3]{4}$ over $\mathbb Q$ then forces a scalar matrix identically, a contradiction. Start with the lifted angle $\arctan\sqrt[3]{2}$. Distinct paths to lifts of the same vertex have distinct states whenever the lifts differ, by applying the inverse of one path.
+
+Compress angles $a$ to $t=(2/\pi)\arctan a$. Each lifted angle action is $a\mapsto a+g(a)$ with $g,g'=O(s)$ uniformly by periodicity. Compression multiplies the derivative by $(1+a^2)/(1+(a+g(a))^2)=1+O(s)$ uniformly. Thus every one-edge state transport $h_{ij}$ differs from identity by $O(s)$ in value and derivative.
+
+\textbf{Exact placements.} In the order of Section 4 start vertex $i$ at $P_i+stU_i$. Correct in the fixed span of the reference edge vectors to earlier neighbors, imposing
+\[
+ |F_i(t)-F_j(h_{ij}(t))|^2=1
+\]
+for each such neighbor. The derivative on this span is invertible by independence. The implicit function theorem gives a smooth correction in the starting point and the prescribed neighbor positions. Take no correction if there are no predecessors.
+
+Inductively $F_i(t)=P_i+stU_i+O(s^2)$ in value and first state derivative. Transport changes the linear term by $O(s^2)$, and the common first-order motion has zero edge derivative. Taylor expansion and the chain rule give the assertion. There are finitely many steps and $|t|<1$, so one small $s$ works uniformly. Place all lifted vertices accordingly and extend by affine interpolation. The image is bounded.
+
+\newpage
+\head{6. Separation even for close returns}
+Work in a small star chart of $S$, using the state at one common vertex. Trivial face products make local transports consistent. With affine interpolants also written $P,U$, the placement in this chart is
+\[
+ H(p,t)=P(p)+stU(p)+O(s^2)
+\]
+uniformly in value, first state derivative and facewise spatial derivatives. Only finitely many local transports are needed. Distinct lifts of the chart use distinct states.
+
+For a reference point $p_*$ put $u=U(p_*)$. Let $\Pi$ be orthogonal projection to $u^\perp$. Positivity at all three corners gives transversality throughout a face. At an edge the two faces project to opposite sides by consistent orientation. At a vertex use the single-turn test of Section 4. The local inverse is piecewise linear on finitely many sectors, with a positive gap at an open fan. Thus for some $c_0>0$ and nearby points,
+\[
+ |\Pi(P(p)-P(q))|\ge c_0\,d(p,q)
+\]
+in intrinsic distance $d$.
+
+If collisions persisted for a sequence $s\to0$, compactness of $S$ and injectivity of $P$ would force the two base points to tend subsequentially to the same $p_*$. At fixed state the spatial increment differs from that of $P$ by $O(s)d(p,q)$. At fixed point integration in the state variable gives the other increment as $s(t-r)(u+o(1))$, even for arbitrarily close states. Equality of images implies $s|t-r|=O(d(p,q))$ since $u\ne0$. Projecting yields $c_0d(p,q)\le o(1)d(p,q)$. Hence $p=q$ and $t=r$, a contradiction.
+
+\textbf{Observable fold.} Across edge $(0,1)$ the opposite vertices are 2 and 7. The derivative $2(P_2-P_7)\cdot(U_2-U_7)$ exceeds $5.72\cdot10^{-6}$. The derivative in state of the squared chord length divided by $s$ converges uniformly to it. This chord strictly distinguishes the returns for sufficiently small $s$.
+
+\textbf{Counting centers.} The old walks still lie in $Y$. Section 4 of \texttt{earlier.pdf} gives the detailed two-endpoint cost recurrence, repeated by \texttt{walks.py}. Keeping the last oriented bridge and a cost difference in $\{-1,0,1\}$ gives 414 states with 137 noncancelling choices each. For $\lambda=1.411$ the matrix $M$ weighting each transition of cost $k$ by $\lambda^{-k}$ has a checked positive vector $v$ with $Mv>v$. Use probabilities $\lambda^{-k}v_j/(Mv)_i$. Stopping after the first letter when subsequent increments reach $N$, each stopped word has probability at most $(\max v/\min v)\lambda^{-N}$. First letter, overshoot and final return cost at most $12+17+6$ together. Distinct words give distinct centers. This proves the claimed lower bound.
+
+The conclusion is injectivity. It does not require a uniform clearance between returns or continuity of the inverse on the entire image.
+
+\newpage
+\head{7. Where the next extension must move}
+Of the remaining 152 open sites on the fifth rim, 76 need exactly one more triangle. A unit edge between the end rays is necessary. The closest chord to one is at site 403, with length $1.0010129\ldots$. Both choices obtained by swinging its singly attached tip to meet the length constraint violate a transverse corner sign.
+
+\textbf{A local exclusion.} At each of the 76 sites, release every endpoint incident to only one triangle. Hold the other positions and their transverse velocities fixed. All 76 fail even allowing arbitrary new velocities at the released tips. In 67 cases there is one movable endpoint, in nine cases two. This result concerns the specified local change. It permits no inference against a larger refit.
+
+Translate the central site to zero. A movable unit ray $p$ between unit rays $a,b$ must satisfy $p\cdot a=p\cdot b=1/2$. Write $c=a\cdot b$. When $c<-1/2$ no solution exists. For positive denominator, decomposition into the plane of the rays and its normal gives
+\[
+ p=\frac{a+b}{2(1+c)}\ \pm
+ \sqrt{\frac{1+2c}{2(1+c)(1-c^2)}}\,(a\times b).
+\]
+In the two-tip case let $e$ be the other fixed end ray, choose $v\perp e$ of length $\sqrt3/2$ and use both semicircles
+\[
+ b=e/2\pm\big((1-t^2)v+2t(e\times v)\big)/(1+t^2),\qquad -1\le t\le1.
+\]
+The verifier bisects closed parameter intervals and tests both square-root branches. It rounds interval operations outward on a $10^{-24}$ grid. The input boxes include the corrections of Section 4. An interval can be discarded by impossible distance, a strictly negative corner product at a fixed vertex or a transverse triangle intersection. For the last test an edge strictly straddles the triangle plane and the three oriented side tests about its line all have the same strict sign. Candidate filtering can only omit witnesses. An unresolved denominator or depth limit cannot certify an exclusion.
+
+\textbf{Reproduction.} In the archive run the following commands with Python 3.10 or newer, keeping assertions enabled.
+\begin{verbatim}
+python3 -S audit.py before
+python3 -S verify.py
+\end{verbatim}
+The first checks the earlier frame and its local exclusions. The second checks the new integers, the relation to that frame, the collapses, transports, placement inequalities and local tests. The step from the verified data to the two exact surfaces and the infinite placement is mathematical reasoning for independent review. The boundary-free problem remains open here.
+\end{document}

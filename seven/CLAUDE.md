@@ -48,6 +48,15 @@ Check with `node test/ledger.selftest.mjs`, `python3 test/package.py --check`, `
 and `python3 example.py`. The last two verify the local estimate and the example only.
 Use `node seven/mirror/build.mjs --check` at the repo root with all new files staged.
 
+**Paper 3** is a computational draft for independent review. It concerns a repeating
+frame with boundary on disk 1094. The 2,007-face count refers to the target through
+six rings. There are also 635 faces outside the target. Keep the paper's witness
+fixed when testing extensions in `lab/`. From `seven/papers/p3/`, rebuild the table
+and viewer with `python3 -S tabulate.py` and `python3 -S viewer.py`. Run
+`python3 -S test/package.py` to refresh the offline archive, then
+`python3 -S test/package.py --replay` and `node test/ledger.selftest.mjs`.
+See its README for the PDF sources, integer checks and optional browser test.
+
 The page is a WebGL viewer in the chair44 layout with five tabs: `ends`, `forever`,
 `mason`, `4D`, `about`.
 

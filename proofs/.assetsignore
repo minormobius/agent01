@@ -29,3 +29,16 @@ seven/papers/p2/reader.html.in
 seven/papers/p2/vendor/temml.mjs
 seven/papers/p2/example.py
 seven/papers/p2/proof.py
+# The frame draft embeds its viewer and bundles the offline replay in checks.zip.
+seven/papers/p3/test/
+seven/papers/p3/previous/
+seven/papers/p3/*.py
+seven/papers/p3/*.js
+seven/papers/p3/*.css
+seven/papers/p3/*.png
+seven/papers/p3/*.txt
+seven/papers/p3/*.npz
+seven/papers/p3/lab.in
+seven/papers/p3/README.md
+seven/papers/p3/before.json
+seven/papers/p3/outer.json

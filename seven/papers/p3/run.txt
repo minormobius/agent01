@@ -1,0 +1,20 @@
+Elementary collapse to the rank-69 core passed
+Transport around every face is trivial. Each of 69 loops crosses its own cut once.
+V E F 2041 4751 2642 rim lengths [10, 10, 10, 12, 12, 17, 22, 44, 51, 105, 121, 1162]
+Through six 2007 in sixth band 1160 missing 233
+Complete stars 465 fifth rim {6: 76, 4: 25, 7: 233, 5: 39, 3: 6, 2: 6}
+Newly closed 32 [235, 240, 241, 242, 252, 253, 259, 270, 293, 297, 304, 312, 339, 340, 360, 365, 370, 383, 392, 397, 398, 416, 457, 466, 476, 493, 510, 545, 550, 552, 565, 587]
+Sites by number of movable tips and successful exclusion {(1, False): 24, (1, True): 20, (2, True): 1}
+Pure geometric exclusions [237, 241, 256, 270, 280, 283, 297, 298, 317, 324, 331, 340, 341, 345, 346, 354, 358, 360, 361, 370, 616]
+Former geometric exclusions now closed [241, 270, 297, 340, 360, 370]
+Site 297 span in hundred-millionths before and after 193363674 172572470
+Endpoint motions and largest first-85 motion in hundred-millionths 39002641 35451608 4142681
+Nearest chord to one among 76 six-face fans is at 403, floor in hundred-millionths 100101290
+Predecessor counts {0: 40, 1: 257, 2: 738, 3: 1006} right inverse bound 3220141438849890
+Squared length and tangency errors below 1e-180
+Minimum corner, absolute fan determinant, signed squared chord derivative in 1e-15 units 149865 149865 5723174337
+overlapping boxes by common vertex count [7299, 9006, 3175]
+Coverage 3488761 triangle pairs covered
+Route length growth 1411 / 1000 states 414 minimum row ratio in billionths 1002936049
+Sites by number of movable tips and successful exclusion {(1, True): 67, (2, True): 9}
+PASS all integer checks.

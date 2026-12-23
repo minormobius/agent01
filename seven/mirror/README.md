@@ -39,6 +39,15 @@ The included math renderer and fonts retain their own licences in `papers/p2/ven
 Run `python3 papers/p2/proof.py` and `python3 papers/p2/example.py` separately for the sector
 bound and worked example. Both use the standard library. The global proof needs mathematical review.
 
+## Refitting the sixth ring
+
+The [third draft](papers/p3/README.md) keeps 69 bridges while changing the geometry
+of a repeating frame with boundary. It reaches 2,007 of 2,240 target faces through
+six rings. Open `papers/p3/paper.html` locally to compare the placements.
+Run `python3 -S papers/p3/test/package.py --replay` to check the two witnesses
+in a temporary directory. The proof of the infinite construction needs independent
+review. The unrestricted three-dimensional question remains open.
+
 ## The two exact checks
 
 ```bash

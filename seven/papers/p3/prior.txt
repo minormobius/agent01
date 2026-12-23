@@ -1,0 +1,21 @@
+Disk right inverse bound 75055098144852
+Four excessive chords. At 297 one endpoint must move more than 0.10079.
+Added rim faces 173 longest dependency chain 3
+Through ring six 1909 of 2240. Sixth band 1062 of 1393. Strip contributions 11
+Strips 69 by face count {12: 7, 8: 29, 10: 33} max rounded inverse norm 16
+One-face gaps 69 below unit length 35, above 34. Closest at 368, shortest at 552.
+Vertices, edges, faces 1975 4587 2544 genus 29 rim lengths [10, 11, 11, 11, 12, 17, 22, 43, 51, 102, 119, 1133]
+Complete stars 433 largest complete centered radius 5
+Circuit lengths {15: 2, 16: 29, 17: 31, 18: 7}
+Route length growth 1411 / 1000 states 414 minimum row ratio in billionths 1002936049
+Minimum corner and absolute fan determinant in trillionths 119989 3932
+overlapping boxes by common vertex count [6447, 8575, 3045]
+Coverage 3234696 triangle pairs covered
+Geometric test on 44 five-face sites and site 616. A False row is inconclusive.
+Sites by number of movable tips and successful exclusion {(1, False): 24, (1, True): 20, (2, True): 1}
+Pure geometric exclusions [237, 241, 256, 270, 280, 283, 297, 298, 317, 324, 331, 340, 341, 345, 346, 354, 358, 360, 361, 370, 616]
+Original disk with the transverse field
+Sites by number of movable tips and successful exclusion {(2, True): 88, (1, True): 44}
+Refitting terminal tips of the new frame
+Sites by number of movable tips and successful exclusion {(1, True): 56, (2, True): 13}
+PASS. All integer checks for before

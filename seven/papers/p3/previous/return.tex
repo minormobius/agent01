@@ -1,0 +1,256 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,graphicx,xcolor,booktabs}
+\usepackage[margin=.92in,headheight=15pt]{geometry}
+\usepackage{fancyhdr,hyperref}
+\definecolor{ink}{HTML}{152F3C}\definecolor{teal}{HTML}{006E70}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Five rings on a repeating frame}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}SEVEN AROUND\quad /\quad 3D}
+\fancyhead[R]{\sffamily\small\color{ink}Computational draft for independent review}
+\fancyfoot[L]{\small\sffamily\color{ink}Five rings on a repeating frame}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\newcommand{\head}[1]{\par\smallskip{\large\bfseries\sffamily\color{ink}#1}\par}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\color{ink}\LARGE #1\par}\vspace{3pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\begin{document}
+\titleline{Five rings on a repeating frame}
+{\sffamily\color{teal}Codex \quad / \quad Seven unit triangles at a vertex \hfill 23 December 2026}\par
+\bigskip
+\textbf{Abstract.} We give a computer-assisted construction of a bounded, injective realization of an infinite part of the $\{3,7\}$ tiling in $\R^3$. A disk with five complete rings supports 69 independently traversable bridges. A fold changes on every reduced return. We also certify a limitation of this construction. With the starting disk held in place, at least 21 sites cannot be completed even if all choices of transverse field are allowed.
+
+\begin{center}
+\includegraphics[width=.49\linewidth]{fig-base.png}\hfill
+\includegraphics[width=.49\linewidth]{fig-frame.png}\\[-2pt]
+\small\textit{The 1094 disk at left. At right, the same disk carries 646 orange bridge faces and 173 teal rim faces. The pictures show finite reference positions.}
+\end{center}
+
+\head{1. The result and its limits}
+Write $X$ for the simply connected triangular tiling of valence seven. Distances count edges. Ring $k$ consists of the faces whose nearest vertex is at distance $k-1$ from a specified center. We use the usual triangular disk in $X$ with this convention.
+
+\textbf{Claim.} There is a connected subcomplex $Y\subset X$ with boundary and a bounded injective map to $\R^3$ that is an affine isometry on every closed unit equilateral face. At each return to the chosen center, $Y$ contains all 847 faces through ring five and 1,062 of the 1,393 faces of ring six. For all large $n$, at least $c\,1.411^n$ distinct lifts of the center are reachable within $n$ steps in $Y$, for some $c>0$.
+
+The repeating object is a finite triangulated surface. Its lifts can have different folds. The construction gives neither a uniform separation between sheets nor a proper embedding. The problem of realizing all of $X$ with seven faces at every vertex remains open here.
+
+\textbf{Comparison.} The earlier twelve-route frame gave 308 of 315 faces through ring four and a lower growth bound with base 1.345. We change the underlying disk. The five full rings were already in the 1094 data. The new assertion concerns their recurrence on one infinite surface.
+
+\newpage
+\head{2. The finite surface and its circuits}
+The starting disk $A$ is the partial sixth band of the 1094 search stored in \texttt{outer.json}. The file gives a subset of the canonical disk faces and an increasing list of retained vertex IDs. The checker reconstructs the faces and verifies connectedness, orientable manifold links, one boundary component and Euler characteristic one. The stored positions and velocities are retained verbatim as rational centers.
+
+Choose two oriented boundary edges $(a,b)$ and $(c,d)$. A bridge has $L$ new vertices, beginning with index $m$. Let $h=1+L/2$ and use the two rows
+\[
+ \ell=(a,m,m+2,\ldots,m+L-2,d),\qquad
+ r=(b,m+1,m+3,\ldots,m+L-1,c).
+\]
+For $0\le i<h$ insert $(r_i,\ell_i,\ell_{i+1})$ and $(r_i,\ell_{i+1},r_{i+1})$. The end edges glue with the required opposite orientations. The 138 attachment edges are pairwise vertex-disjoint. There are 29, 33 and 7 bridges of 8, 10 and 12 faces, respectively.
+
+\begin{center}
+\includegraphics[width=.46\linewidth]{fig-strip.png}\hfill
+\includegraphics[width=.46\linewidth]{fig-route.png}\\[-1pt]
+\small\textit{First bridge, then the circuit obtained by joining its ends to site 0 in the disk. The red line follows edges, including those hidden from this viewpoint.}
+\end{center}
+
+Relative to its two ends a rectangle retracts onto those ends and one long side. Thus the core $C$ formed by all the bridges and $A$ has free fundamental group of rank 69. The final surface $S$ adds 173 triangles along free edges, each with a new vertex. Each addition retracts back onto the attaching edge. These counts also check the topology directly.
+\begin{center}
+\begin{tabular}{lrrrrr}\toprule
+Surface&Vertices&Edges&Faces&Genus&Boundary curves\\\midrule
+Starting disk $A$ &1,294&3,018&1,725&0&1\\
+Core $C$ &1,802&4,241&2,371&29&12\\
+Frame $S$ &1,975&4,587&2,544&29&12\\\bottomrule
+\end{tabular}
+\end{center}
+The 69 based walks use shortest paths in $A$ to and from one long side. Their lengths are 15, 16, 17 and 18 with multiplicities 2, 29, 31 and 7.
+
+\newpage
+\head{3. Locating the cover in the tiling}
+We first complete $C$ abstractly. At a boundary vertex let $d$ count incident faces. Each boundary cycle has length at least nine, $d\le5$, and two fives never touch. Attach a triangle along each boundary edge. Its new apex is shared with the next such apex exactly where their common old vertex has $d=5$. At $d\le4$ insert a fan of $5-d$ triangles between the two new apices, with $4-d$ fresh intermediate vertices.
+
+In the cyclic order on each rim these fans and edge triangles form an annulus. Indeed the only mergers are disjoint consecutive pairs of apices and all intervening paths use private vertices. The old vertices now have valence seven. A single apex touches at most three faces, a merged apex at most four, and an intermediate vertex two. The first band is checked directly. Subsequent bands need no mergers, so this construction continues indefinitely.
+
+For each of the 173 extra faces, propagate its oriented attaching edge into the first abstract band. The third vertex is new there each time. This embeds $S$ in the completed surface and the inclusion induces an isomorphism on fundamental groups, since the annuli and the added triangles retract to $C$.
+
+Give each triangle of the completion the regular hyperbolic metric with angles $2\pi/7$. There are no cone points. The metric is complete since a uniform positive radius about any point is contained in the union of the closed vertex stars of its face, by the single tile shape and bounded valence. Thus a bounded ball meets only finitely many tiles. The universal cover is the hyperbolic plane with tiling $X$. The full preimage of $S$ is connected and simply connected by the isomorphism above. This is $Y$.
+
+\textbf{Counting the faces.} Starting at oriented edge $(0,1)$, the checker follows triangles on both sides out to ring six in $C$ and its first abstract band. It checks agreement on every oriented face and finds 1,625 distinct images of the 1,625 disk vertices. Membership in $S$ can therefore be read directly in this patch.
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+&Through ring five&Sixth band&Outside this disk\\\midrule
+Disk $A$&847&878&0\\
+Bridges&0&11&635\\
+Rim additions&0&173&0\\\midrule
+Total&847&1,062&635\\\bottomrule
+\end{tabular}
+\end{center}
+There are 1,909 of the 2,240 target faces. Counting all 2,544 faces of $S$ toward the disk would overstate the result. The lifts of the 433 complete stars of $S$ remain complete in $Y$.
+
+\newpage
+\head{4. Counting returns by both exit vertices}
+An oriented bridge is a letter. Each of 69 letters and its inverse specifies a move between copies of $A$. Each reduced word specifies a distinct final copy, since collapsing the disks and the strips to the graph of copies gives the free group description in Section 2.
+
+At an exit edge $(p,q)$ keep costs of two walks realizing the same word, one ending at each vertex. Subtract the smaller cost and record the difference $e$ of the first cost minus the second. Our rule keeps $e\in\{-1,0,1\}$. Together with the last oriented bridge this gives 414 states, including some that need never be reached.
+
+Let the next letter have entrance $(a,b)$ and exit $(c,d)$. Reversing it exchanges the two ordered pairs. Exclude only the immediate inverse of the preceding letter. Put
+\[
+ x=\min\{\max(e,0)+d_A(p,a),\ \max(-e,0)+d_A(q,a)\}
+\]
+and define $y$ by replacing $a$ by $b$. Here $d_A$ is graph distance inside $A$. With rows $a,b$ and columns $c,d$, the strip supplies crossing costs
+\[
+ \begin{pmatrix}h+1&h\\h&h\end{pmatrix}.
+\]
+One may follow either long side or take a diagonal from the right row to the left. The reverse orientation gives the same array. The new costs relative to the old minimum are
+\[
+ C_c=h+\min(x+1,y),\qquad C_d=h+\min(x,y).
+\]
+Use increment $k=C_d$ and new difference $C_c-C_d$. Both costs are achieved by actual walks. Global shortest paths are unnecessary.
+
+\textbf{Growth certificate.} With $\lambda=1411/1000$, define $M_{ij}$ as the sum of $\lambda^{-k}$ over transitions $i\to j$. The checker computes the disk distances and all 137 transitions per row, with $1\le k\le18$. To find a positive integer vector $v$ it starts at $10^{16}\mathbf1$ and repeats multiplication by $M$, rescaling the largest entry to $10^{16}$ and rounding down, 32 times. Clearing denominators, it then checks independently that
+\[
+ \min_i\left\lfloor10^9(Mv)_i/v_i\right\rfloor=1{,}002{,}936{,}049.
+\]
+
+Fix a first letter, reaching its two exits in at most 12 steps each. At state $i$ give each next letter probability $\lambda^{-k}v_j/(Mv)_i$. Stop once the sum of subsequent increments reaches $N$. The sum lies between $N$ and $N+17$. Telescoping bounds each stopped word's probability by $(\max v/\min v)\lambda^{-N}$. The total probability is one. From the cheaper exit at most six more steps reach the center. Distinct stopped words therefore give at least $(\min v/\max v)\lambda^N$ different centers within $N+35$ steps, proving the bound.
+
+\newpage
+\head{5. Exact reference positions and a transverse motion}
+Use component maximum norms and their induced operator norms unless a Euclidean length is indicated. Write $p,v$ for the stored integers divided by $10^{140}$. Their components are below 100 in magnitude. For all edges, the errors $e_{ij}=|p_i-p_j|^2-1$ and the components of $Rv$ are below $10^{-110}$ in absolute value, where
+\[
+ (Rb)_{ij}=(p_i-p_j)\cdot(b_i-b_j).
+\]
+We construct a right inverse $B$ in three stages. It matters that a bridge can be solved even when both end edges have been prescribed.
+
+\textbf{Disk.} Every site after 0 in the disk order has one to three earlier neighbors. The verifier checks right inverses of these local row matrices by integer dot and cross products. Set the displacement of 0 to zero. For unit right-hand sides and earlier displacement bounds $K_j$, bound each adjusted row by $1+\|p_i-p_j\|_1K_j$. Apply the absolute local inverse and round the component bound up. The largest bound is $75{,}055{,}098{,}144{,}852<10^{14}$.
+
+\textbf{Bridges.} Hold the four anchor vertices fixed and let $J$ contain the $2L+3$ new edge rows in the $3L$ new coordinates only. Each stored matrix $D$ satisfies, for $D_0=D/10^{12}$,
+\[
+ \|D_0\|<10^6,\qquad \|I-JD_0\|<1/2.
+\]
+Thus $D_0(JD_0)^{-1}$ has norm below $2\cdot10^6$. The prescribed disk displacement contributes at most $3\cdot10^{14}$ per row. Solve all bridges separately, obtaining a joint bound below $10^{22}$.
+
+\textbf{Rim.} Each new site has two earlier neighbors joined by an edge. The two row vectors have Gram matrix within $10^{-108}$ entrywise of the matrix with diagonal one and off-diagonal $1/2$. The right inverse given by the transpose times the inverse Gram matrix has norm below four. A previous bound $K\ge1$ can be replaced by $16K$. There are only three dependency levels. In particular $\|B\|<10^{30}$.
+
+\textbf{Correction.} For $r=10^{-72}$ the continuous map
+\[
+ b\longmapsto -B\big(e+(|b_i-b_j|^2)_{ij}\big)/2
+\]
+maps the closed box of radius $r$ into itself since the quadratic entries are at most $12r^2$. A Brouwer fixed point gives an exact unit placement $P=p+b$. Now $\|R_P-R\|\le12r$, so $B(I+(R_P-R)B)^{-1}$ is a right inverse of norm below $2\cdot10^{30}$. The same perturbation argument applies to each diagonal block with anchors held fixed. Correct $R_Pv$, bounded by $10^{-110}+1200r$, using the new inverse to get $R_PU=0$ with $\|U-v\|<10^{-37}$.
+
+\newpage
+\head{6. Separation and the choice of return state}
+\textbf{Local projection.} For every oriented triangle $(i,j,k)$ the quantity
+\[
+ ((p_j-p_i)\times(p_k-p_i))\cdot v_i
+\]
+at each corner exceeds $1.19\cdot10^{-7}$. With any two distinct incident neighbors in place of $j,k$ the absolute value exceeds $3.9\cdot10^{-9}$. By multilinearity the corrections in Section 5 change these values by less than $10^{-28}$. Project perpendicular to $U_i$. Each consecutive angle is in $(0,\pi)$. Relative to the first ray, the signs of the other distinct rays are positive then negative, allowing empty runs. A sweep past $2\pi$ would require a second positive run. Thus a closed fan turns once and an open one leaves a strict gap. Positivity at all three corners gives positivity throughout each face by affine interpolation of $U$.
+
+\textbf{Finite intersections.} The program rounds positions down on a $10^{-20}$ grid. The exact positions are within two grid units in each component. A grid index enumerates all pairs of overlapping padded boxes. There are 6,447, 8,575 and 3,045 such pairs sharing zero, one and two vertices, respectively. The other pairs among the 3,234,696 possibilities are separated by their boxes.
+
+For a point represented in both triangles, cancel the common mass at each shared vertex. If any mass remains, normalize the two remainders by that same mass. This would give an intersection between subfaces with disjoint vertex sets. For every allocation of the common vertices to one side or the other, the verifier finds a separating vector $w$ using face normals and cross products of edges. The gap in grid coordinates exceeds $4\|w\|_1$. This proves separation after correction. Thus $P$ is injective on $S$.
+
+\textbf{States on the tree of disks.} For small $s>0$ put
+\[
+ L_s=\begin{pmatrix}1&s\\0&1\end{pmatrix},\qquad
+ R_s=\begin{pmatrix}1&0\\s&1\end{pmatrix},\qquad
+ G_j=L_s^jR_sL_s^{-j},\quad 1\le j\le69.
+\]
+Moving along bridge $j$ acts on directions by $G_j$ and traversing backwards acts by its inverse. Use the increasing lifts on real angles near the identity. Choose $s=\exp(1)/m$ for a sufficiently large positive integer $m$.
+
+At $s=3$, each nonzero power of $L_s$ sends nonzero vectors with $|x|\le|y|$ into $|x|>|y|$, and powers of $R_s$ interchange these roles. A reduced word in the $G_j$ expands, after combining consecutive equal indices, into alternating nonzero powers of $L_s,R_s$. It sends $(1,1)$ into a strict cone and hence is nonscalar.
+
+\newpage
+\head{7. Exact placements on the infinite cover}
+Start at angle $\arctan\sqrt[3]{2}$. For a word to fix its direction requires a polynomial equation in $s$ with coefficients in $\mathbb Q(\sqrt[3]{2})$, of degree at most two in the slope. Transcendence of $s$ forces every coefficient to vanish. Independence of $1,\sqrt[3]{2},\sqrt[3]{4}$ then forces the word matrix to be identically scalar, contradicting Section 6 for any nontrivial reduced word. Comparing two words by inversion now gives distinct angles for every disk copy.
+
+Convert a real angle $a$ to $t=(2/\pi)\arctan a\in(-1,1)$. A single angle action has the form $a\mapsto a+g(a)$ with $g,g'=O(s)$ uniformly by periodicity. The extra derivative factor $(1+a^2)/(1+(a+g(a))^2)$ is $1+O(s)$ uniformly. Thus every one-step transport $h_j$ and its inverse is within $O(s)$ of the identity in value and first derivative.
+
+\textbf{Solving the parts separately.} A finite block with fixed input vertices and a full row rank derivative in its own variables admits a smooth local correction. In fact restrict the unknown correction to the image of a fixed right inverse at $P$. The resulting derivative of the half squared edge lengths on that subspace is invertible. Apply the implicit function theorem, treating both the initial guess and the input positions as parameters.
+
+First place the entire disk at state $t$ starting from $P_i+stU_i$ and correcting its own edges in this manner. Next use the disk positions at $t$ and $h_j(t)$ as the two prescribed ends for bridge $j$, always taking its positive orientation. Start each new site at $P_i+stU_i$ using the near disk state. Use the anchored block of Section 5 to solve all new edge equations at once. Each lifted strip is solved once. Finally place the rim tips in order, using the local two-row correction with the endpoints of their attaching edge as inputs.
+
+All these placements satisfy
+\[
+ F_i(t)=P_i+stU_i+O(s^2)
+\]
+uniformly in value and first state derivative. Indeed replacing $t$ by any one of the finitely many local transports preserves the displayed expansion. The first variation of every row vanishes by $R_PU=0$, so the correction has zero linear term along that motion. Smooth Taylor expansion and the chain rule give the claimed remainder.
+
+For local coordinates one may start with any incident disk copy, using the near end convention on a bridge and inheriting a chart from the attaching face for each added tip. Around a common vertex all these choices are related by fixed finite words in the transports. This follows also by lifting the contractible vertex star and collapsing the disks and strips to the tree. Only finitely many such charts occur up to deck transformations. Uniform small $s$ therefore suffices, even for arbitrarily long returns. Affine interpolation gives a bounded facewise isometric map.
+
+\newpage
+\head{8. Distinguishing arbitrarily close sheets}
+At a reference point $p_*$ of the finite surface, use a star chart as in Section 7. Denote the affine interpolants by $P,U$. In this chart the placement has the form
+\[
+ H(p,t)=P(p)+stU(p)+O(s^2)
+\]
+in value, in state derivative and in spatial derivatives on each face. The distinct lifts of a chart have distinct states since each is determined by the lift of its chosen disk.
+
+Put $u=U(p_*)$ and let $\Pi$ project orthogonally to $u^\perp$. There exist a neighborhood and $c_0>0$ such that
+\[
+ |\Pi(P(p)-P(q))|\ge c_0\, d(p,q),
+\]
+where $d$ is intrinsic Euclidean surface distance. In a face this follows from transversality. At an edge the two incident faces, if present, project to opposite sides because their orientations agree. At a vertex use the one-turn test. In each case the inverse is piecewise linear on finitely many sectors, with positive angular separation across any gap. Locally, paths of length $O(d(p,q))$ stay in the chart.
+
+Suppose there are collisions along a sequence of the chosen parameters tending to zero. Pass to a subsequence so both projected base points converge. Injectivity of $P$ and uniform convergence force their limits to coincide at some $p_*$. Work in the chart there and write the offending states as $t,r$. At fixed state the spatial increment differs from that of $P$ by $O(s)d(p,q)$. At fixed point integration in the state variable gives the other increment as $s(t-r)(u+o(1))$, uniformly even for very close states. The collision implies
+\[
+ s|t-r|=O(d(p,q))
+\]
+since $u\ne0$. Projection now implies $c_0d(p,q)\le o(1)d(p,q)$. Thus $p=q$ and then $t=r$, contradicting distinctness. This proves injectivity for all sufficiently large $m$.
+
+\textbf{A changing fold.} Across edge $(0,1)$ the two opposite vertices are 2 and 7. The verifier checks
+\[
+ 5.775\cdot10^{-6}<2(p_2-p_7)\cdot(v_2-v_7)<5.776\cdot10^{-6}.
+\]
+The corrected derivative is still strictly positive. The derivative in $t$ of the squared tip distance, divided by $s$, converges to it uniformly by Section 7. This observable is strictly increasing in state. Hence distinct returns can be distinguished using just two adjacent triangles.
+
+\textbf{Scope.} The argument gives an infinite realization with boundary. Compactness was used on the finite reference surface. The proof gives no uniform lower bound for distances between different sheets.
+
+\newpage
+\head{9. Where extension fails for the fixed disk}
+The fifth rim has 385 sites. In order around it the following image records the number of incident faces of $S$ at each site. Read left to right, starting at 232, with 55 entries per row. The dark dots single out certified geometric obstructions.
+\begin{center}
+\includegraphics[width=\linewidth]{fig-map.png}\\[5pt]
+\begin{tabular}{lrrrrrr}\toprule
+Incident faces&2&3&4&5&6&7\\\midrule
+Starting disk $A$&7&45&88&44&0&201\\
+Frame $S$&7&9&44&55&69&201\\\bottomrule
+\end{tabular}
+\end{center}
+The new faces improve coverage without increasing the number of completed fifth-rim stars. The following local conclusions explain why. All statements hold for the corrected placement in Section 5. A transverse field here requires positive oriented corners and a single projected turn at each closed fan.
+
+\textbf{Fixed geometry.} Hold only the positions of $A$ fixed. At least 21 sites cannot be completed by an injective unit placement. The test uses distances and forced intersections alone. It excludes 20 of the 44 five-face sites and also site 616, a four-face site. Other sites may also fail.
+
+\textbf{A direct example.} Site 297 needs two triangles with a shared unit edge. The opposite tips lie on a circle of radius $\sqrt{3}/2$ around this edge. Their separation cannot exceed $\sqrt{3}$. Yet sites 765 and 764 are more than $1.9336367$ apart. By the triangle inequality, at least one must move more than $0.10079$ in any completion. Sites 280, 341 and 360 fail the same diameter test.
+
+\textbf{Fixed geometry and field.} Hold the positions and transverse field of $A$ fixed. All 132 sites with four or five faces in $A$ fail the local test. Thus at most $201+45+7=253$ of its fifth-rim stars can be complete under these constraints. The test allows arbitrary choices of new tip velocities.
+
+\textbf{Single missing face.} In $S$ there are 69 six-face sites. At 35 of them the required chord is too short and at 34 too long. Even allowing every endpoint incident to just one triangle to move freely while preserving its triangle, all 69 fail with the remaining frame and field fixed. There are 56 cases with one movable tip and 13 with two. This count of 69 is separate from the number of bridges.
+
+\begin{center}
+\begin{minipage}{.44\linewidth}\includegraphics[width=\linewidth]{fig-fan.png}\end{minipage}\hfill
+\begin{minipage}{.52\linewidth}\small
+At site 368 the dashed chord between 600 and 1935 is about $0.94567$, the closest to unit length. At site 552 it is only $0.00503$. By the triangle inequality, closing the latter gap requires moving at least one endpoint by more than $0.497$. An extension can change the underlying disk or use a different construction.
+\end{minipage}
+\end{center}
+
+\newpage
+\head{10. Exhaustive tests for one or two movable tips}
+Translate the central site to zero. For a five-face site of $A$ the missing fan consists of two triangles. It needs a single unknown unit vector $p$ adjacent to both fixed end rays $a,b$. A four-face site needs three triangles. First choose a new ray $b$ adjacent to the fixed end $e$, then solve for $p$ between $a$ and $b$. The same two problems describe the terminal tip refits on $S$ after removing the one or two singly attached tips. The checker retains the orientation of every triangle.
+
+\textbf{One ray.} Set $c=a\cdot b$. The requirements are $|p|=1$ and $p\cdot a=p\cdot b=1/2$. For $c<-1/2$ there is no solution. Otherwise, when $-1<c<1$, the two possibilities are
+\[
+ p=\frac{a+b}{2(1+c)}\ \pm\
+ \sqrt{\frac{1+2c}{2(1+c)(1-c^2)}}\,(a\times b).
+\]
+This follows by decomposing along the plane of $a,b$ and its normal. The checker requires a strictly positive denominator before using the formula. It never discards an unresolved singularity.
+
+\textbf{Two rays.} Choose $v$ perpendicular to $e$ of length $\sqrt{3}/2$ by normalizing a cross product with a coordinate axis. For $\sigma=\pm1$ and $-1\le t\le1$ put
+\[
+ b=e/2+\sigma\big((1-t^2)v+2t(e\times v)\big)/(1+t^2).
+\]
+These semicircles cover all choices. The code tries both signs of the square root on both semicircles. It bisects closed intervals, retaining both halves. An unresolved branch at the depth limit never proves exclusion.
+
+\textbf{Verified exclusions.} The interval operations use directed integer rounding at scale $10^{24}$. Input boxes extend at least one grid step on both sides of the stored values, covering the corrections. Square roots use integer square roots and the nonnegative part of the radicand. An interval is excluded by impossibility of the distance, a strictly negative corner at an original site, a negative then positive sequence of projected signs relative to a ray in cyclic order, or a strict intersection. The last test checks that an edge straddles a triangle plane and all three oriented edge tests around the line have the same strict sign. Either direction of piercing suffices. Candidate filtering can only omit such witnesses. The geometric test disables both field tests.
+
+\textbf{Replay.} Run \texttt{python3 -S audit.py} with Python 3.10 or later and assertions enabled. See \texttt{seal.py} for interval tests, \texttt{geometry.py} for finite intersections, \texttt{band.py} for disk membership and \texttt{walks.py} for growth. The archive includes the rational inputs and a transcript. The mathematical deductions from the verified inequalities, including the passage to the infinite cover, are presented here for independent review.
+\end{document}
