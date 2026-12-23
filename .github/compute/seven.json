@@ -1,30 +1,18 @@
 {
- "run": "four-14",
- "why": "Four dimensions, fourteenth queue. Round four-13: both chains on a tenth layer (105,875 triangles) are a fifth of the way: held at 0.25 at 21% (gap 0.19), and seed 2 of held-at-0.35, budded this round, at 20% (gap 0.21). On layer 9, held at 0.5 went 65% to 90%; held at 0.6 went 56% to 59%, with 500,000 contacts and three of its seven steps running out of time. Nine programmes ran out of 45 minutes across the four chains, each on a step a little larger than the last that worked, so the step ceiling after a timeout is now 0.6 of that step and eases 5% a move, and the nine-layer chains get 30 minutes. Seed 2's tenth layer goes on with --cap 0.25 in place of 0.35: its programmes had reached 909,000 contacts with the gap only at 0.21. Held at 0.6 goes on with --cap 0.55 (its gap is 0.555), which drops the widening programme before each step. Held at 0.25 is unchanged, as the control.",
+ "run": "four-15",
+ "why": "Four dimensions, fifteenth queue. Round four-14: the chains held at 0.5 and at 0.55 finished nine layers. On the tenth layer, seed 2's chain, now capped at 0.25 over a nine-layer sheet 0.356 apart, went from 20% to 52% with about 500,000 contacts; the control, capped at 0.25 over a sheet that is itself 0.249 apart, went from 21% to 25% with 820,000 to 850,000. So a tenth layer is cheaper over a sheet wider than the cap. Seed 2 goes on; the control is set aside (its checkpoint stays on seven-data); and a tenth layer is started over the widest nine-layer sheet (0.55), capped at 0.35.",
  "minutes": 330,
  "groups": [
-  {
-   "name": "eight",
-   "cmds": [
-    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 9 --minutes 310 --dmax 0.05 --slack 0.95 --lp-minutes 30 --lp-tol 1e-4 --cap 0.5 --out four/b-cap50"
-   ]
-  },
-  {
-   "name": "nine-a",
-   "cmds": [
-    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 9 --minutes 310 --dmax 0.05 --slack 0.95 --lp-minutes 30 --lp-tol 1e-4 --cap 0.55 --out four/b-cap60"
-   ]
-  },
-  {
-   "name": "ten",
-   "cmds": [
-    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 10 --minutes 310 --dmax 0.05 --slack 0.95 --lp-minutes 45 --lp-tol 1e-4 --cap 0.25 --out four/b-cap25"
-   ]
-  },
   {
    "name": "ten-b",
    "cmds": [
     "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 10 --minutes 310 --dmax 0.05 --slack 0.95 --lp-minutes 45 --lp-tol 1e-4 --cap 0.25 --seed 2 --out four/a-cap35-s2"
+   ]
+  },
+  {
+   "name": "ten-c",
+   "cmds": [
+    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 10 --minutes 310 --dmax 0.05 --slack 0.95 --lp-minutes 45 --lp-tol 1e-4 --cap 0.35 --out four/b-cap60"
    ]
   }
  ]
