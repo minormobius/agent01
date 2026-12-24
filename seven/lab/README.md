@@ -461,6 +461,9 @@ Floating point: not yet an exact certificate like those in Codex's frames.
   parts one step apart along the sheet, held 0.05 apart like distant ones, so no fold could be sharper than that. Such parts now need only a tenth of `--gap`
   (the margin already keeps every star embedded). From the same point it went on to 99.8% and jammed with a margin of 0.0003; started again from
   five rings with the new rule, it finished.
+- **Two more jams in the tool.** From `side_6b.json` a seventh ring could not even be started. Along that rim neighbouring corners differ in speed by up to 7,500 times
+  and in direction by up to 176 degrees, and the narrowest opening is 4 degrees wide. New corners now take the direction that suits all their
+  triangles, start smaller in a narrow opening, and every edge grows in proportion to its length. A valid seventh strip exists; it has not grown yet.
 - **The centre slows down fast.** With each layer the centre's speed falls by about 10 to 80 times against the fastest corner, and
   in the finished sixth by about 65,000 in `side_6.json` and 10,000 in `side_6b.json`. The rings grow only 2.6 times. Whether that is the sheet or the way it was grown is open.
 - **Room.** The two finished disks are kept as `sheets/side_5.json` and `side_5b.json`. On the same 847 triangles Codex's frame has a margin of 0.0000097 and a gap of

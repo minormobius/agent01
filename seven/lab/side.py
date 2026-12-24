@@ -63,8 +63,9 @@ class Side:
         E = self.E; m = len(E); r = np.linalg.norm(U, axis=1); d = x[E[:, 0]] - x[E[:, 1]]; w = U[E[:, 0]] - U[E[:, 1]]
         s = np.maximum(r[E[:, 0]], r[E[:, 1]]) * np.linalg.norm(d, axis=1); k = np.repeat(np.arange(m), 3)
         c0 = (3 * E[:, [0]] + np.arange(3)).ravel(); c1 = (3 * E[:, [1]] + np.arange(3)).ravel(); o = 3 * self.V
-        ln = np.linalg.norm(d, axis=1)[:, None]; dl = (d / ln).ravel(); ws = (w / s[:, None]).ravel()
+        ln = np.linalg.norm(d, axis=1)[:, None]; dl = (d / ln).ravel(); f = ((d * w).sum(1) / s)[:, None]; ws = (w / s[:, None] - f * d / ln ** 2).ravel()    # f d(s)/s: the scale moves too
         d0 = (d * (r[E[:, 0]] / s)[:, None]).ravel(); d1 = (d * (r[E[:, 1]] / s)[:, None]).ravel()
+        big = (r[E[:, 0]] >= r[E[:, 1]])[:, None]; u = U / r[:, None]; d0 = d0 - (f * big * u[E[:, 0]]).ravel(); d1 = d1 + (f * ~big * u[E[:, 1]]).ravel()
         A = sp.csr_matrix((np.concatenate([dl, -dl, ws, -ws, d0, -d1]),
                            (np.concatenate([k, k, m + k, m + k, m + k, m + k]), np.concatenate([c0, c1, c0, c1, o + c0, o + c1]))), shape=(2 * m, 2 * o))
         return A, r, s, d, w
@@ -164,8 +165,10 @@ def bud(x, U, L, eps):
     for t in T0:
         for j in range(3): old[(t[j], t[(j + 1) % 3])] = t[(j + 2) % 3]
     rim = [(a, b) for (a, b) in old if (b, a) not in old]; u = unit(U); done = set()
+    pre = Side(T0, V0); free = dict(zip(pre.open[:, 0].tolist(), pre.room(x, U)[0].tolist())); wide = lambda v, d: np.linalg.norm(d - (d @ u[v]) * u[v])
     for a, b in rim:                                                    # face a,b,c lies inside; the new one is b,a,new
-        p = nxt[(b, a)]; e = unit(x[b] - x[a]); pa = unit(u[a] - (u[a] @ e) * e); pb = unit(u[b] - (u[b] @ e) * e); w = unit(pa + pb); out = np.cross(e, w); X[p] = (x[a] + x[b]) / 2 + eps * unit(out)
+        p = nxt[(b, a)]; e = unit(x[b] - x[a]); pa = unit(u[a] - (u[a] @ e) * e); pb = unit(u[b] - (u[b] @ e) * e); w = unit(pa + pb); out = np.cross(e, w); 
+        X[p] = (x[a] + x[b]) / 2 + min(eps, *(.1 * free[v] * wide(v, x[b] - x[a]) for v in (a, b))) * unit(out)     # small where little room is left
         c = unit(X[p] - x[a]), unit(X[p] - x[b]); w = (U[a] + U[b]) / 2; C = np.array(c)
         W[p] = w + np.linalg.lstsq(C, np.array([c[0] @ (U[a] - w), c[1] @ (U[b] - w)]), rcond=None)[0]; done.add(p)
     back = {a: b for a, b in rim}; fwd = {b: a for a, b in rim}
@@ -175,7 +178,20 @@ def bud(x, U, L, eps):
         w = u[v]; pr = lambda y: (y - x[v]) - ((y - x[v]) @ w) * w; e1 = unit(pr(X[f2])); e2 = np.cross(w, e1); z = pr(X[f1])
         ang = np.arctan2(z @ e2, z @ e1) % (2 * np.pi)
         for k, p in enumerate(ch[1:-1], 1): t = ang * k / (len(ch) - 1); X[p] = x[v] + eps * (np.cos(t) * e1 + np.sin(t) * e2); W[p] = U[v]; done.add(p)
-    assert len(done) == V - V0; return Side(T, V), X, W
+    assert len(done) == V - V0; M = Side(T, V)
+    n = np.cross(X[T[:, 1]] - X[T[:, 0]], X[T[:, 2]] - X[T[:, 0]]); n = unit(n); at = {}
+    for f, t in enumerate(T.tolist()):
+        for v in t: at.setdefault(v, []).append(f)
+    for a, b in rim:                                                    # a tip whose velocity faces the wrong way: add speed along the normal of its
+        p = nxt[(b, a)]; N = n[at[p]]; g = lambda y: (N @ unit(y)).min()                   # first face, which leaves its two equations exact
+        if g(W[p]) > .05: continue
+        e = unit(np.cross(X[p] - x[a], X[p] - x[b])); e = e * np.sign(e @ N.sum(0)); z = max(np.linalg.norm(U[a]), np.linalg.norm(U[b]))
+        ys = [W[p] + k * z * e for k in np.geomspace(1e-3, 30, 60)]; m = np.array([g(y) for y in ys]); W[p] = ys[int(np.argmax(m >= .5 * m.max()))]     # no faster than it need be
+        if m.max() < .05:                                               # none will do: the best way to face, its equations met while the layer grows
+            w = unit(N.sum(0))
+            for k in range(400): w = unit(w + N[np.argmin(N @ w)] / (k + 2))
+            if g(w) > m.max(): W[p] = w * z
+    return M, X, W
 
 def mend(M, x, U, a):
     """a fresh bud with a corner on the wrong side: move the small new corners until every margin is positive"""
@@ -210,10 +226,12 @@ def star(rng):
 def grow(a):
     out = os.path.join(ROOT, a.out); os.makedirs(out, exist_ok=True); end = time.time() + 60 * a.minutes; ck = os.path.join(out, 'side.npz')
     status = lambda **k: json.dump(k, open(os.path.join(out, 'status.json'), 'w')); t0 = time.time(); say = lambda *s: print(*s, flush=True)
-    rng = np.random.default_rng(a.seed); tau = 0.0; h = .05; moves = 0; tried = 0; loose = 0
+    rng = np.random.default_rng(a.seed); tau = 0.0; h = .05; moves = 0; tried = 0; loose = 0; far = 8.
     if os.path.exists(ck):
         z = np.load(ck); L, x, U, tau, h, moves, tried = int(z['L']), z['x'], z['U'], float(z['tau']), float(z['h']), int(z['moves']), int(z['tried']); L0, q0 = z['L0'], z['q0']; n = L + 1 if tau < 1 else L
         M = Side(*disk(n)[1::-1]) ; say(f'resuming at layer {n}, {tau:.4f} grown, after {moves} moves')
+        if tau < 1 and 'by' not in z.files:                             # saved when edges grew by equal steps, not in proportion: start the rest of the layer afresh
+            A, r, s, d, w = M.rows(x, U); L0 = np.linalg.norm(d, axis=1); q0 = (d * w).sum(1) / s; tau = 0.0; h = .02
     else:
         M, x, U = star(rng); L = 1; tau = 1.0; say(f'a random corner, margin {M.margins(x, U).min():.3f}'); L0 = q0 = np.zeros(0)
     while time.time() < end:
@@ -240,12 +258,14 @@ def grow(a):
             M, x, U, L = M1, x1, U1, n; A, r, s, d, w = M.rows(x, U); L0 = np.linalg.norm(d, axis=1); q0 = (d * w).sum(1) / s; tau = 0.0; h = .02; tried = 0
             say(f'  budded layer {n + 1} at {eps}, margin {mm:.1e}')
         g = M.margins(x, U).min(); t1 = min(1.0, tau + h); need = min(.6 * g, .5 * a.cap)
-        y, m = step(M, x, U, L0 + t1 * (1 - L0), (1 - t1) * q0, min(.25, max(.001, 8 * h)), a.cap, need, a.gap); moves += 1
+        y, m = step(M, x, U, L0 ** (1 - t1), (1 - t1) * q0, min(.25, max(.001, far * h)), a.cap, need, a.gap); moves += 1
+        if y is None and str(m).startswith('no programme') and far < 200 and far * h < .25:
+            far *= 3; continue                                          # no move this short makes the step: let corners go further before asking for less
         if y is None:
             tried += 1; h /= 2
             if a.loud: say(f'  move {moves} failed at {tau:.4f}, step {2 * h:.1e}: {m}')
             if h < a.least and loose < 4 and time.time() < end:         # stuck: use the freedom left at this size, then try again
-                loose += 1; h = .01; g0 = g; Lh, qh = L0 + tau * (1 - L0), (1 - tau) * q0
+                loose += 1; h = .01; g0 = g; Lh, qh = L0 ** (1 - tau), (1 - tau) * q0
                 for rho in (.1, .05, .02, .02, .005, .005, .002):
                     for wide in (False, True) if a.gap else (False,):
                         z, _ = step(M, x, U, Lh, qh, rho, 2 * a.cap, (.4 if wide else .98) * M.margins(x, U).min(), a.gap, wide=wide)
@@ -254,13 +274,13 @@ def grow(a):
             if h < a.least:
                 say(f'JAMMED on layer {L + 1} at {tau:.4f}: margin {g:.2e}; last: {m} ({time.time() - t0:.0f}s)'); status(state='jammed', layers=L, grown=tau, margin=g, moves=moves, seed=a.seed, why=str(m)); return
         else:
-            x, U = y; tau = t1; h = min(h * 1.4, .1); loose = 0
+            x, U = y; tau = t1; h = min(h * 1.4, .1); loose = 0; far = max(8., far * .8)
             for rho in (.05, .015) if a.gap else ():                    # keep the sheet apart: one programme for the gap when it is under target
                 if gap_of(M, x) >= .95 * a.gap: break
-                z, _ = step(M, x, U, L0 + tau * (1 - L0), (1 - tau) * q0, rho, a.cap, .4 * min(a.cap, m), a.gap, wide=True)
+                z, _ = step(M, x, U, L0 ** (1 - tau), (1 - tau) * q0, rho, a.cap, .4 * min(a.cap, m), a.gap, wide=True)
                 if z: x, U = z; break
             if a.loud or moves % 10 == 0: say(f'  move {moves} layer {L + 1} grown {tau:.4f} margin {m:.2e}{f" gap {gap_of(M, x):.3f}" if a.gap else ""} step {h:.1e} ({time.time() - t0:.0f}s)')
-        np.savez(ck, x=x, U=U, tau=tau, h=h, moves=moves, tried=tried, L0=L0, q0=q0, L=L if tau < 1 else L + 1)
+        np.savez(ck, by='proportion', x=x, U=U, tau=tau, h=h, moves=moves, tried=tried, L0=L0, q0=q0, L=L if tau < 1 else L + 1)
         status(state='running', layers=L, grown=tau, margin=float(M.margins(x, U).min()), moves=moves, seed=a.seed)
     say(f'out of time on layer {L + 1} at {tau:.4f}')
 
