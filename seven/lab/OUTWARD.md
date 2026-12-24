@@ -7,7 +7,7 @@ A possible route to "no endless sheet in ordinary space". **Not a proof.** The a
 Let S be an endless embedded sheet, unit triangles, seven at every corner, in R^3. For a corner p let phi(p) be the distance to the next layer above it, or 1 if that is smaller.
 
 1. **Layers share space.** The slabs between neighbouring layers do not overlap, so the sum of phi over the corners in a ball of radius R is at most a constant times R^3.
-   The number of corners in the ball grows at least exponentially. So for small s the sum of phi^s grows exponentially with R, and at s = 1 it does not. Let s0, in (0, 1], be where exponential growth stops.
+   The number of corners in the ball grows at least exponentially, and at s = 1 the sum of phi^s does not. Let s0, in [0, 1], be where exponential growth stops. That s0 > 0 is an **assumption** here: if the gaps shrink faster than exponentially it fails, and nobody has excluded that (Astra's audit).
 2. **Pick a corner at random with weight phi^s, s just under s0.** The growth is as slow as we like, so for a suitable R the edge of the ball hardly matters. Every corner has the same number N_k of corners k steps
    away, and being k steps apart is symmetric, so summing phi(y)^s over all pairs both ways gives
 
@@ -16,33 +16,35 @@ Let S be an endless embedded sheet, unit triangles, seven at every corner, in R^
    The sum still grows exponentially, so nearly all its weight is on corners where phi is tiny.
 3. **Pass to the limit.** Around such corners the next layer, less this one, divided by phi(p), tends to a velocity U that stretches no edge and has n.U >= 0 for every face at every corner.
 
-So an endless sheet has its own s0 in (0, 1], and needs, for s = s0 and every k, patches of any size whose mean of (phi(y)/phi(centre))^s at distance k is at most 1.
-**If for every s in (0, 1] there is some k, which may depend on s, where that mean is above 1 for every patch of some finite size, there is no endless sheet.** The mean, to the power 1/s, only falls as s falls,
+So an endless sheet with s0 > 0 needs, for s = s0 and every k, patches of any size whose mean of (phi(y)/phi(centre))^s at distance k is at most 1.
+**If for every s in (0, 1] there is some k, which may depend on s, where that mean is above 1 for every patch of some finite size, there is no endless sheet with s0 > 0.** The mean, to the power 1/s, only falls as s falls,
 so small s is the hard case and may need a large k.
 
 ## The numbers
 
 `outward.py` searches shape and velocity together to make that mean small. Parts far apart may cross, which only makes it easier. Best found, with k + 1 rings:
 
-| corners at distance k | mean, s = 1 | s = 1/4 | s = 1/10 |
+| corners at distance k | (mean)^(1/s), s = 1 | s = 1/4 | s = 1/10 |
 | --- | --- | --- | --- |
 | 2 | 0.11 | 0.03 | 0.005 |
 | 3 | 0.33 | 0.08 | 0.02 |
 | 4 | 0.80 | 0.34 | 0.24 |
-| 5 | 2.29 | 0.76 | 0.48 |
+| 5 | 2.29 | 0.30 | 0.018 |
+| 6 | 5.57 | 0.80 | 0.14 |
 
-Each entry is the least value seen, and different entries come from different patches. The margin floor was 0.001. Most come from `outward.py chain`, which builds a patch ring by ring and pushes after each ring.
-Separate searches still end at quite different values at k = 5 (at s = 1 from 2.3 to 3.7), and each repair of the tool has lowered the last rows, so they have not settled and should be expected to fall. A separate program, sharing no code, gives the same means for the saved patches (`sheets/outward_*.json`).
+The entries are the mean to the power 1/s, which is on the same side of 1 as the mean. Each entry is the least value seen, and different entries come from different patches. The margin floor was 0.001. Most come from `outward.py chain`, which builds a patch ring by ring and pushes after each ring.
+Separate searches still end at quite different values at k = 5 (at s = 1 from 2.3 to 3.7), and each repair of the tool has lowered the last rows, so they have not settled and should be expected to fall. The last two rows are from round `out-7` (24 December). At s = 1/2 the best is 0.98 at k = 5 and 2.70 at k = 6. **So the condition can be met for s up to 1/2 at k = 5, and at k = 6 it was met at 1/4 and 1/10 but not at 1/2**, by the patches found: `sheets/outward_6.json` has the plain mean 0.94 at s = 1/4 for k = 6 and 0.82 for k = 5 (rechecked with separate code; edges to 1.4e-14). A better search may still lower these.
+A separate program, sharing no code, gives the same means for the saved patches (`sheets/outward_*.json`).
 
 **Correction, 2026-12-24.** The first version of this note said that no patch found met the condition at k = 5 for any s. A longer search then found one that does for small s: `sheets/outward_5_low.json`, 0.49 at s = 1/10.
 In two of the seven directions from its centre the gap dies away to about a thousandth, and in most of the others it grows: the lopsided patch an endless sheet would need. So at k = 5 the condition can be met for s = 1/10,
-and since then at s = 1/4 too (0.76, `sheets/outward_5.json`). No patch found meets it at s = 1 (2.29). At k = 4 it can be met for every s. Whether the s that can be met keeps shrinking towards 0 as k grows is the question; one step is not a trend.
+and since then at s = 1/4 too (0.76, `sheets/outward_5.json`; now 0.30). No patch found meets it at s = 1 (2.29). At k = 4 it can be met for every s. Whether the s that can be met keeps shrinking towards 0 as k grows is the question; one step is not a trend.
 
 ## What is proved: Paper 5, and the cancellation along edges
 
 Codex's Paper 5 (`../papers/p5/`) proves the averages, without assuming a nearest layer: if the stars of an endless embedded sheet are uniformly simple and the upper box dimension d of its corners (at most 1) is positive,
 one law on limit shapes with one-sided fields has mean of (phi_y/phi_o)^d at distance k at most 1 in expectation, for every k at once. It claims nothing about edge quantities.
-For sheets that do not pile up those can be added. The argument below uses its Lemmas 3 to 5; it is mine, and nobody has audited it.
+For sheets that do not pile up those can be added. The argument below uses its Lemmas 3 to 5; it is mine. Astra has audited it: the Claim stands, the proof needs the corrections listed after it.
 
 **Claim.** Let P be an embedded endless sheet with uniformly simple stars and finitely many corners in every ball. Let W_s(n) be the sum of phi^s over the corners within n steps of a fixed one, where phi is the distance D to the next
 copy in face order among those whose star is within the small tolerance, measured as H.D, and 1 if there is none. Let g(s) = limsup (1/n) log W_s(n), and s0 the least s with g(s) <= 0. Then s0 <= 1, and if s0 > 0 there is a law on pairs
@@ -69,7 +71,13 @@ An edge leaving the ball costs at most C phi_y^s with y in the next sphere, in a
 *Limits.* The averages bound the speeds at every fixed distance in probability, and the shapes are compact (Paper 5, section 1), so the laws of (P recentred, D/phi_o) have a limit along n, then along s up to s0. In it D becomes a one-sided field (Paper 5, Lemma 3), J' becomes J, the sum in 2 is bounded by 7C and
 continuous, so its expectation passes to the limit and is 0. In 1 only an inequality survives, because mass may escape. QED
 
-**For an auditor: where it could break.**
+**Audited.** Astra passed the Claim on 24 December, with its positivity hypothesis kept explicit ([audit](https://github.com/minormobius/agent01/blob/3ddb2fd0474d02b5f6b67e751e9d0cbf86683958/audits/astra/four-d/c-53e95f3d06978/README.md)). Three corrections to the proof above:
+
+- *Limits*: a flow of degree s0 cannot be used at s < s0 by clipping it; a factor phi_o^(s0 - s) is left over and tends to 0. The repair is a change of measure that never evaluates J away from one-sided fields (section 3 of the audit).
+- *Matching*: the lists need buffered intervals in the order, and marks carried round the star.
+- *s0 > 0 is a real assumption.* Exponentially many corners do not imply it: widths like exp(-j^2) on sphere j would give s0 = 0. Astra has no sheet that does this and no proof that none does.
+
+**What the auditor was asked.**
 
 1. *Matching.* Paper 5 counts broken pairs in a finite list. Here the list is every copy of the whole sheet in a cell, finite because the sheet does not pile up. Is "next copy" the same relation seen from both ends of an edge, outside O(n^3) corners?
 2. *Good balls.* Do the two conditions on n hold together infinitely often, with g(s) only a limsup?
@@ -95,6 +103,8 @@ Tests (`combine.py`), two rings only: patches from finished sheets, then patches
 | 1/2 | about 320, 0.33, level | about 260, 0.21, still falling slowly |
 | 1/4 | about 340, 0.08, nearly level | broken after 28 in all |
 | 1/10 | not run | broken after 4 |
+
+Longer runs with 15 terms (round `out-7`, 24 December, about 35,000 attacks each at 1, 1/2 and 1/4; nearly level at the end): **0.54 at s = 1, 0.35 at 1/2, 0.091 at 1/4. At 0.15 no choice of the 15 survives**, after 194 attacks. These are searches, not proofs.
 
 Every run starts from the patches that broke earlier choices. The `local` runs here used 10 of the 18 terms below and were cut short after about ten minutes.
 
@@ -152,7 +162,7 @@ J changes sign from end to end, so this is an allowed test. Least value of (sum 
 | 0.575 x + 0.403 x^6 | 0.020 | 0.025 | 0.025 | | 0.025 | | 0.025 | | 0.025 |
 | 0.947 x^1.5 | fails | | 0.021 | 0.034 | 0.046 | 0.060 | 0.067 | 0.071 | 0.071 |
 
-So **one fixed formula appears to work for all s in [0.4, 1]**. An interval proof of the first row over that range would give d < 2/5 in Paper 7's theorem, with the rest of its proof unchanged. It is a statement in 5 numbers and s. Nothing in this table is proved. **For a five-term formula with more room, which also uses the ratio of the two speeds, the inequality is proved by computer for all s in [0.36, 1]: [FACE-CERT.md](FACE-CERT.md).** With Codex's Papers 5 to 7 that gives d at most 0.36.
+So **one fixed formula appears to work for all s in [0.4, 1]**. An interval proof of the first row over that range would give d < 2/5 in Paper 7's theorem, with the rest of its proof unchanged. It is a statement in 5 numbers and s. Nothing in this table is proved. **For a five-term formula with more room, which also uses the ratio of the two speeds, the inequality is proved by computer for all s in [0.32, 1], with one formula above 0.36 and another below: [FACE-CERT.md](FACE-CERT.md).** With Codex's Papers 5 to 7 that gives d at most 0.32.
 With 32 terms of this shape (powers of x, and even functions of r_j/r_i) a rule still survived the search at 0.3 (0.039); 0.25 was not settled, and none was found at 0.15.
 At an exact pole (velocity along an edge) the longitude must be allowed all of [0, pi], as in Paper 7; `atan2(0,0) = 0` gives false negative values there.
 

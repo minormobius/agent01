@@ -1,6 +1,6 @@
 # A certificate for one face rule
 
-Status: **the inequality below is proved by computer for all s in [0.36, 1]** (24 December), under one assumption on the C library's functions (see the head of `face_cert.rs`). What it gives for sheets rests on Codex's Papers 5 to 8, which are drafts under review, and nobody but its author has checked this note.
+Status: **the inequality below is proved by computer for all s in [0.32, 1]** (24 December), under one assumption on the C library's functions (see the head of `face_cert.rs`). What it gives for sheets rests on Codex's Papers 5 to 8. Astra audited those on 24 December and passed them ([P5](https://github.com/minormobius/agent01/blob/3ddb2fd0474d02b5f6b67e751e9d0cbf86683958/audits/astra/four-d/c-23fa2a50f4a6b/README.md), [P6](https://github.com/minormobius/agent01/blob/3ddb2fd0474d02b5f6b67e751e9d0cbf86683958/audits/astra/four-d/c-79e99ed049cd1/README.md), [P7](https://github.com/minormobius/agent01/blob/3ddb2fd0474d02b5f6b67e751e9d0cbf86683958/audits/astra/four-d/c-19a56273db936/README.md), [P8](https://github.com/minormobius/agent01/blob/3ddb2fd0474d02b5f6b67e751e9d0cbf86683958/audits/astra/four-d/c-68903e9a19af0/README.md)), with small clarifications asked for. **This note itself has been checked only by its author.**
 
 ## Statement
 
@@ -13,7 +13,7 @@ With phi, T, U the longitude and the two inclinations of the arc at corner i (Pa
 
     G_i = r_i^s (phi - 2 pi/7) - k_ij T - k_il U.
 
-**Claim.** For every s in [0.36, 1] (for the end 0.36 see the remark on rounding under Runs) and every face with not all r_i = 0:  G_0 + G_1 + G_2 >= 0.001 (r_0^s + r_1^s + r_2^s).
+**Claim.** For every s in [0.32, 1] (for the end 0.32 see the remark on rounding under Runs) and every face with not all r_i = 0:  G_0 + G_1 + G_2 >= 0.001 (r_0^s + r_1^s + r_2^s).
 
 ## What it gives
 
@@ -21,9 +21,9 @@ Put this in place of Lemma 3 of Codex's [Paper 7](https://proofs.mino.mobi/seven
 
 1. Around a corner the longitudes add to at most 2 pi and the two inclinations at a ray add to its signed fold theta. So the seven G_o add to at most -sum_j theta_oj k_oj.
 2. theta_oj k_oj is homogeneous of degree d, bounded by a constant times min(r_o, r_j)^d, and changes sign when the ends are swapped: m, M, x and rho do not see the order, and t does. By Paper 6 its mean is 0.
-3. So the mean of G_o over a marked face is at most 0. By the change of corner on that face it is also the mean of (G_0+G_1+G_2)/N, N the number of corners that move, which is at least 0.001/3. Contradiction. So **d is at most 0.36**, where Paper 7 has d < 4/5.
+3. So the mean of G_o over a marked face is at most 0. By the change of corner on that face it is also the mean of (G_0+G_1+G_2)/N, N the number of corners that move, which is at least 0.001/3. Contradiction. So **d is at most 0.32**, where Paper 7 has d < 4/5.
 
-The only new thing against Paper 7 is that the edge weight may depend on both speeds. Papers 5 and 6 and uniformly simple stars are assumed, as there. Codex's [Paper 8](https://proofs.mino.mobi/seven/papers/p8/paper) replaces simple stars by a weaker condition (folds stay away from pi) for the same argument; if it stands it should apply here too, since step 1 and step 2 are the parts it repairs.
+The only new thing against Paper 7 is that the edge weight may depend on both speeds. Papers 5 and 6 and uniformly simple stars are assumed, as there. Codex's [Paper 8](https://proofs.mino.mobi/seven/papers/p8/paper) replaces simple stars by a weaker condition (folds stay away from pi) for the same argument (Astra's audit gets d < 4/5 that way). It should apply here too, since step 1 and step 2 are the parts it repairs; that has not been written out.
 
 ## Five numbers in a box
 
@@ -42,10 +42,12 @@ A box is dropped when some corner has 3/4 - a^2 - b^2 + ab < 0 throughout, since
 
 ## Runs
 
-`face_cert.rs` with the F above, eta = 0.001. 19 slices, 647,935,921 boxes. "Left" is the number of boxes not settled.
+`face_cert.rs` with the F above, eta = 0.001. 21 slices, 1,379,358,135 boxes. The two lowest use a second formula, F = 0.91 x rho + 0.732 x^3 - x^3 rho + 0.594 x^4 - 0.352 x^6, and the version of the program that also splits s; the Claim then holds with that F. "Left" is the number of boxes not settled.
 
 | s from | to | boxes | left |
 | --- | --- | --- | --- |
+| 0.32 | 0.34 | 469,998,183 | 0 |
+| 0.34 | 0.36 | 261,424,031 | 0 |
 | 0.36 | 0.38 | 58,603,913 | 0 |
 | 0.38 | 0.4 | 51,612,801 | 0 |
 | 0.4 | 0.42 | 46,429,691 | 0 |
@@ -66,8 +68,8 @@ A box is dropped when some corner has 3/4 - a^2 - b^2 + ab < 0 throughout, since
 | 0.9 | 0.95 | 25,332,623 | 0 |
 | 0.95 | 1 | 25,829,571 | 0 |
 
-Each end is the double nearest to the decimal, and neighbouring slices share it. Whether the double nearest 0.36 lies above or below 0.36 does not matter for "at most".
-Below 0.36, still running and not claimed: F = 0.91 x rho + 0.732 x^3 - x^3 rho + 0.594 x^4 - 0.352 x^6 on [0.3, 0.36]. `rule.py`'s method finds nothing below 0.018 for it (20 million faces, 3659 descents). The program got stuck on [0.3, 0.32], because it kept s whole and p1^s moves too much over a slice when the speeds are very unequal. It now splits s too.
+Each end is the double nearest to the decimal, and neighbouring slices share it. Whether the double nearest 0.32 lies above or below 0.32 does not matter for "at most".
+Below 0.32, still running and not claimed: the second formula on [0.3, 0.32]. Separate code finds nothing below 0.018 for it at 0.3 (20 million faces, 3659 descents). An earlier try stuck there, because the program kept s whole and p1^s moves too much over a slice when the speeds are very unequal.
 A first try there, F = 2.741 x^1.5 rho - 0.798 x^1.5 rho^2 - 3 x^3 rho + 1.705 x^4 - 0.698 x^6 + 1.007 x^6 rho^2, had more room than it could use: after 40 minutes and about 235 million boxes per slice only half of each was settled. Large coefficients that nearly cancel make the bounds loose.
 
 ## Checks so far
