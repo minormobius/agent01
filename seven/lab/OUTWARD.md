@@ -16,8 +16,9 @@ Let S be an endless embedded sheet, unit triangles, seven at every corner, in R^
    The sum still grows exponentially, so nearly all its weight is on corners where phi is tiny.
 3. **Pass to the limit.** Around such corners the next layer, less this one, divided by phi(p), tends to a velocity U that stretches no edge and has n.U >= 0 for every face at every corner.
 
-So an endless sheet needs, for some s in (0, 1] and every k, patches of any size whose mean of (phi(y)/phi(centre))^s at distance k is at most 1.
-**If for some k that mean is above 1 for every patch of some finite size and every s in (0, 1], there is no endless sheet.** The mean, to the power 1/s, only falls as s falls, so the hardest case is s near 0: the geometric mean.
+So an endless sheet has its own s0 in (0, 1], and needs, for s = s0 and every k, patches of any size whose mean of (phi(y)/phi(centre))^s at distance k is at most 1.
+**If for every s in (0, 1] there is some k, which may depend on s, where that mean is above 1 for every patch of some finite size, there is no endless sheet.** The mean, to the power 1/s, only falls as s falls,
+so small s is the hard case and may need a large k.
 
 ## The numbers
 
@@ -28,16 +29,19 @@ So an endless sheet needs, for some s in (0, 1] and every k, patches of any size
 | 2 | 0.17 | 0.15 | | |
 | 3 | 0.40 | 0.28 | | |
 | 4 | 0.92 | 0.44 | 0.35 | 0.29 |
-| **5** | **3.8** | **1.95** | **1.66** | **1.49** |
+| 5 | 3.1 | 1.16 | 0.49 | 0.23 |
 
-Each entry is the least value seen, and different entries come from different patches. At k = 5 three starts were used, and s = 1/10 was the smallest power aimed at. At k = 2 the margin floor was 0.01; below that row the
-least values had a floor of 0.001, which lowers them by 10 to 45% against 0.01. A separate program, sharing no code, gives the same means for the saved patches (`sheets/outward_*.json`).
-So up to four steps out the condition can be met, and at five no patch found meets it. The deciding tests are k = 5 from better starts and k = 6.
+Each entry is the least value seen, and different entries come from different patches. At k = 2 the margin floor was 0.01; below that row the least values had a floor of 0.001. At k = 5 four starts were used.
+A separate program, sharing no code, gives the same means for the saved patches (`sheets/outward_*.json`).
+
+**Correction, 2026-12-24.** The first version of this note said that no patch found met the condition at k = 5 for any s. A longer search then found one that does for small s: `sheets/outward_5_low.json`, 0.49 at s = 1/10.
+In two of the seven directions from its centre the gap dies away to about a thousandth, and in most of the others it grows: the lopsided patch an endless sheet would need. So at k = 5 the condition can be met for s = 1/10,
+and no patch found meets it for s = 1/4 or more. At k = 4 it can be met for every s. Whether the s that can be met keeps shrinking towards 0 as k grows is the question; one step is not a trend.
 
 ## What is missing
 
 - **A lower bound.** Every number above is an upper bound on the least mean. A better patch may exist. A proof needs a bound over all shapes, and the problem is not convex.
-- **Small s.** The condition has to fail for every s in (0, 1]. If s0 could be 0, the argument as written says nothing.
+- **Small s.** Nothing here bounds s0 away from 0 for all sheets at once, so every s needs its own k. That s0 is above 0 at all is not proved either.
 - **The limit in step 3.** Two layers can touch at a corner without staying close around it. The average in step 2 bounds how often phi jumps by a large factor, which should be enough, but it is not written out.
   The next layer also has to match corner for corner in the limit.
 - **Closed-up shapes.** Limits may have triangles folded flat on each other, so the search has to cover margin 0, not only a small floor.
