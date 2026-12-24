@@ -1,0 +1,57 @@
+Added through 2103 [(400, 2008, 649), (468, 739, 2038), (474, 747, 2043), (481, 2048, 2049), (507, 1925, 2062), (331, 2073, 843), (563, 876, 2082), (570, 2090, 1995), (579, 2096, 2097), (582, 2100, 1807), (586, 2102, 908), (2102, 586, 2101), (468, 2038, 2039), (400, 2007, 2008), (274, 2029, 1966), (474, 2044, 748), (563, 2082, 2083), (409, 1976, 410)]
+Next faces [(410, 1976, 2014), (410, 2014, 2015)]
+Stable IDs of new vertices [1995, 2007, 2008, 2014, 2015, 2029, 2038, 2039, 2043, 2044, 2048, 2062, 2073, 2082, 2083, 2097, 2100, 2101, 2102]
+Span in hundred-millionths (410, 1976) [39427852, 99999999, 100000000]
+Span in hundred-millionths (409, 811) [11696352, 34530475, 34056698]
+Span in hundred-millionths (814, 2066) [2710385, 11430405, 11432681]
+New span in hundred-millionths (409, 2014) 4371963
+New span in hundred-millionths (1976, 2015) 9129358
+New span in hundred-millionths (410, 1977) 143950644
+New span in hundred-millionths (2015, 1977) 58338790
+Displacements from 2085 to 2103 in hundred-millionths {409: 15719816, 410: 4432130, 193: 5993143, 517: 16871669, 317: 9533024, 318: 9828478, 1162: 25429182, 814: 40293055, 811: 12149710, 1918: 14044349}
+Geometry tie-break uses descending vertex IDs after the central star
+Elementary collapse to the rank-69 core passed
+Transport around every face is trivial. Each of 69 loops crosses its own cut once.
+V E F 2101 4907 2738 rim lengths [10, 10, 10, 12, 12, 16, 22, 46, 53, 107, 121, 1181]
+Through six 2103 in sixth band 1256 missing 137
+Complete stars 501 fifth rim {6: 73, 5: 32, 7: 269, 4: 7, 3: 2, 2: 2}
+Predecessor counts {0: 25, 1: 148, 2: 1025, 3: 903} right inverse bound 181149040414925
+Squared length and tangency errors below 1e-180
+Minimum corner, absolute fan determinant, signed squared chord derivative in 1e-15 units 569825 569825 5739623257
+overlapping boxes by common vertex count [8113, 9452, 3307]
+Coverage 3746953 triangle pairs covered
+Verified target count 2103
+Hinges 3307 {'obtuse': 2589, 'acute': 718}
+Elementary collapse to the rank-69 core passed
+Transport around every face is trivial. Each of 69 loops crosses its own cut once.
+V E F 2103 4911 2740 rim lengths [10, 10, 10, 12, 12, 16, 22, 46, 53, 107, 123, 1181]
+Through six 2105 in sixth band 1258 missing 135
+Complete stars 501 fifth rim {6: 73, 5: 33, 7: 269, 4: 7, 3: 1, 2: 2}
+Predecessor counts {0: 25, 1: 148, 2: 1027, 3: 903} right inverse bound 181276239327720
+Squared length and tangency errors below 1e-180
+Minimum corner, absolute fan determinant, signed squared chord derivative in 1e-15 units 457431 457431 5738955255
+overlapping boxes by common vertex count [8137, 9458, 3309]
+Coverage 3752430 triangle pairs covered
+Verified target count 2105
+Hinges 3309 {'obtuse': 2589, 'acute': 720}
+Rejected trial at radius 1e-3, bounds in millionths 745217 -152661 40035
+Radial components at 410 and 1976, lower bounds in hundred-millionths [19824329, -6685607]
+Edge 410--1976, radius in ten-thousandths 100 signs 1 -1
+Radial components at 410 and 1976, lower bounds in hundred-millionths [7277492, 447412]
+Edge 410--1976, radius in ten-thousandths 1 signs 1 1
+Possible acute folds at new tips, radius 1e-3 {'acute excluded': 6, 'one side only': 15}
+Opposite sign cases (a,b,c,d) [(429, 262, 1981, 96), (492, 301, 1990, 111), (410, 1976, 2014, 409), (254, 669, 2016, 415), (1842, 526, 2069, 823), (2079, 549, 2078, 857)]
+Possible acute folds at new tips, radius 1e-3 {'acute excluded': 5, 'one side only': 15}
+Opposite sign cases (a,b,c,d) [(429, 262, 1981, 96), (492, 301, 1990, 111), (254, 669, 2016, 415), (1842, 526, 2069, 823), (2079, 549, 2078, 857)]
+Missing faces at component radius 1e-6 135 {'length': 100, 'circle': 20, 'unexposed length': 9, 'unexposed': 6}
+One-face gaps at radius 1e-6 with 111 free tips 73 {(1, 'local'): 63, (1, 'collision'): 4, (2, 'local'): 4, (2, 'collision'): 2}
+Euclidean radius in hundredths 1 disjoint triples 43 distance cases [232, 279, 280, 287, 302, 303, 341, 404, 447, 471, 604]
+[232, 237, 251, 261, 268, 272, 273, 275, 279, 280, 287, 302, 303, 309, 311, 317, 324, 329, 341, 354, 358, 361, 364, 388, 400, 403, 404, 447, 452, 471, 502, 544, 551, 560, 563, 567, 575, 576, 592, 600, 604, 612, 616]
+251 upper bounds in millionths, minus at 410 and plus at 1829 [-48504, -3760]
+Euclidean radius in hundredths 4 disjoint triples 26 distance cases [232, 279, 287, 303, 447, 471, 604]
+[(232, 379, 1802), (237, 629, 630), (251, 410, 1829), (273, 711, 712), (275, 1852, 450), (279, 455, 1830), (287, 468, 2040), (303, 2056, 495), (309, 791, 792), (317, 811, 812), (358, 904, 905), (361, 911, 912), (364, 593, 1890), (400, 648, 2008), (447, 1584, 274), (452, 717, 2032), (471, 288, 2042), (502, 787, 1882), (551, 1879, 860), (563, 2082, 877), (567, 882, 1840), (576, 1924, 895), (592, 2107, 917), (600, 1935, 2113), (604, 1861, 1928), (616, 948, 1886)]
+Euclidean radius in hundredths 6 disjoint triples 18 distance cases [287, 303, 447, 471]
+[237, 273, 287, 303, 309, 317, 358, 361, 364, 400, 447, 452, 471, 502, 563, 567, 600, 616]
+Euclidean radius in hundredths 10 disjoint triples 9 distance cases [287, 447, 471]
+[237, 273, 287, 309, 364, 447, 471, 502, 563]
+PASS passage checks.

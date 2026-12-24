@@ -14,6 +14,13 @@ The finite frame retains 69 return loops and 12 boundary components. The full pr
 | Fifth extension | 2,058 | 1,211 | 182 | 250 |
 | Sixth extension | 2,065 | 1,218 | 175 | 251 |
 | [Anchor refit](growth/README.md) | 2,085 | 1,238 | 155 | 268 |
+| [Closing 409](passage/README.md) | 2,103 | 1,256 | 137 | 269 |
+| [Growing 410](passage/README.md) | 2,105 | 1,258 | 135 | 269 |
+
+The [latest comparison](passage/compare.html) covers all 20 gains since the
+anchor refit. Use **Grow 410** for the fold test or **Test 251** for the
+next blocked join. The [proof note](passage/README.md) gives the two integer
+checks and the movement required in 26 disjoint groups of vertices.
 
 The [anchor refit](growth/README.md) has its own witness, replay and
 [interactive comparison](growth/compare.html). It closes 17 of the gaps

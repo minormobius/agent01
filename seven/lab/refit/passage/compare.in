@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Through site 409 · Disk 1094 · Seven around</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#163837;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1090px;margin:auto;padding:22px 4vw}header{display:flex;justify-content:space-between;color:#14645f;letter-spacing:.09em;font-size:12px;font-weight:700;border-bottom:1px solid #bacbc0;padding-bottom:11px}
+h1,h2{font:normal clamp(30px,4.6vw,50px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:24px 0 10px}
+p{max-width:82ch;margin:9px 0}nav,.tools{display:flex;flex-wrap:wrap;gap:5px;margin:18px 0}
+button{font:600 14px system-ui;padding:9px 13px;border:1px solid #b5c6bc;border-radius:6px;background:#fffef8;color:inherit;cursor:pointer;min-height:38px}
+button:hover{border-color:#1f5c55}button[aria-pressed=true]{background:#115955;color:white;border-color:#115955}
+#frames{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+figure{margin:0;min-width:0;border:1px solid #cad1c6;border-radius:9px;background:#fffef9;overflow:hidden}
+figcaption{display:flex;justify-content:space-between;padding:13px 15px;font-weight:650;gap:5px;flex-wrap:wrap}
+canvas{display:block;width:100%;height:clamp(245px,31vw,355px);touch-action:none;cursor:grab}
+output{display:block;padding:9px 14px;border-top:1px solid #e3e2d7;font-variant-numeric:tabular-nums;font-size:14px}
+.tools{align-items:center;margin:12px 0 19px;font-size:13px}.tools span{margin-left:auto;color:#4b625c}
+article{padding:17px 21px;background:#ebece2;border-radius:8px}h2{font-size:28px;margin:0 0 8px}article p{font-size:15px}#bound{color:#90331b;font-weight:600}#triple{color:#1a574f}article p:empty{display:none}
+footer{font-size:13px;margin:18px 0;color:#47655e}
+@media(max-width:620px){main{padding:17px 12px}#frames{gap:5px}canvas{height:51vw}figcaption,output{padding:8px;font-size:13px}nav button{padding:8px 10px}.tools span{margin-left:0}article{padding:13px}}
+[hidden]{display:none!important}
+select{border:1px solid #b5c6bc;background:#fffef9;padding:8px;border-radius:6px;color:inherit;font:600 14px system-ui;min-height:38px}
+nav{align-items:center;gap:7px}
+#more{margin-left:auto}
+#fold{background:#fffef9;border:1px solid #cad1c6;border-radius:9px;padding:16px 18px;margin-top:12px}
+#fold p,.small{font-size:14px}
+#fold input{width:100%;accent-color:#116158;cursor:pointer}
+#anglelabel{font-variant-numeric:tabular-nums;font-weight:600}
+#result{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px;font-variant-numeric:tabular-nums}
+#result div{padding:11px;background:#f9e9da;border-radius:6px;color:#743719}
+#result div.good{background:#d9f0e4;color:#135548}
+#result b,#result span{display:block}
+#fold button{font-size:13px;padding:6px 12px}
+#controls{display:flex;gap:7px;align-items:center;justify-content:space-between;margin:10px 0 3px}
+#added{font-variant-numeric:tabular-nums;color:#47655e;font-size:14px}
+footer{line-height:1.55}
+@media(max-width:680px){nav{gap:5px}nav button,.tools button,select{padding:7px 8px;font-size:12px}#more{margin-left:0}h1{margin-top:19px}p{font-size:14px}#result div{font-size:12px;padding:8px}#fold{padding:11px}.tools{gap:4px}.tools span{font-size:12px}}
+</style></head><body><main>
+<header><span>SEVEN AROUND</span><span>DISK 1094 &nbsp; / &nbsp; 3D LAB</span></header>
+<h1>Through site 409</h1>
+<p>Closing 409 opened a new edge at 410. Two more triangles grew from it. The latest frame covers <b>2,105 of 2,240</b> target faces, up 20 from the previous fit. Orange marks faces added between the two views.</p>
+<nav aria-label="Choose a comparison">
+<button id="join">Close 409</button><button id="grow">Grow 410</button>
+<button id="trial">Test 251</button>
+<select id="tests" aria-label="Blocked sites" hidden></select>
+<select id="sites" aria-label="All sites that grew"></select>
+<button id="more">Next site →</button>
+</nav>
+<div id="frames">
+<figure><figcaption><span id="stage0"></span><span id="count0"></span></figcaption><canvas id="oldmesh" tabindex="0" aria-label="Earlier fan"></canvas><output id="d0"></output></figure>
+<figure><figcaption><span id="stage1"></span><span id="count1"></span></figcaption><canvas id="mesh" tabindex="0" aria-label="Later fan"></canvas><output id="d1"></output></figure>
+</div>
+<div class="tools">
+<button id="barriers" aria-pressed="false">Obstacles</button>
+<button id="context" aria-pressed="false">Neighbors</button>
+<button id="measure" aria-pressed="true">Span</button>
+<button id="reset">Reset view</button>
+<span>Drag either fan or use arrow keys · Scroll to zoom</span>
+</div>
+<article aria-live="polite">
+<h2 id="title"></h2>
+<p id="info"></p><p id="bound"></p><p id="added"></p>
+</article>
+<section id="fold" hidden>
+<h2>Test the fold at 410</h2>
+<p>The new triangle shares edge 410–1976 with an older triangle. Look along that edge and measure from the ray toward 409. At zero degrees the two faces coincide. Slide the angle to test the two endpoint signs in both fits.</p>
+<div id="controls"><label id="anglelabel" for="angle"></label><button id="actual">Use fitted angle</button></div>
+<input type="range" id="angle" min="-90" max="90" step="0.001" value="-2.893">
+<div id="result" aria-live="polite"><div id="r0"></div><div id="r1"></div></div>
+<p>Both signed corner values must be positive. The earlier directions rule out this entire angle range. The slider checks only the two corners. The integer replay checks all faces of the stored frame.</p>
+</section>
+<footer>The views rotate together and fit independently. The dashed line shows the measured span. In trial mode it connects the two anchors. Spans use unit edge lengths. The numbers on the mesh are stable vertex IDs. Display coordinates are rounded. This frame retains 69 return loops, 12 boundary components and 135 missing target triangles.</footer>
+</main>
+<script>
+const data=@DATA@
+@RENDERER@
+const sites=data.sites
+let selected,neighbors=false,obstacles=false,measured=true
+function render(cv,view,fast){
+ if(!selected)return
+ selected.models.forEach((m,j)=>{
+  const pane=j?cv:el('oldmesh'),[center,a,b]=m.labels,t=[],colors=[]
+  m.T.forEach((face,k)=>{
+   const central=face.includes(center),role=m.roles[k]
+   if(role==='obstacle'?!obstacles:!central&&!neighbors)return
+   t.push(face)
+   colors.push(role==='bad'?[199,64,40]:role==='ok'?[44,163,148]:role==='obstacle'?[171,74,73]:role==='added'?[240,136,45]:central?(j?[13,160,144]:[98,144,180]):[197,204,203])
+  })
+  const r=draw(pane,model(m.P,t,colors),{...view,zoom:view.zoom*.90},null,fast)
+  const marks=[[center,String(selected.i),'#134d49']]
+  if(selected.tip)marks.push([3,String(selected.tip),'#14415e'])
+  if(measured){
+   const c=pane.getContext('2d')
+   c.save();c.beginPath();c.moveTo(...r.p[a].slice(0,2));c.lineTo(...r.p[b].slice(0,2))
+   c.lineWidth=2.3*r.px;c.setLineDash([6*r.px,4*r.px]);c.strokeStyle='#932e15';c.stroke();c.restore()
+   marks.push([a,String(selected.pairs[j][0]),'#932e15'],[b,String(selected.pairs[j][1]),'#932e15'])
+  }
+  label(pane,r,marks)
+ })
+}
+const orbit=camera('mesh',render)
+function pressed(id,on){el(id).setAttribute('aria-pressed',String(on))}
+function basis(f){
+ const [a,b,d]=f.base,e=unit(sub(b,a)),m=mul(add(a,b),.5),t=sub(d,m)
+ return {e,m,t}
+}
+const {e,m,t}=basis(data.folds[1]),s=sub(data.tip,m)
+const angle=Math.atan2(dot(s,cross(e,t)),dot(s,t))*180/Math.PI
+function signed(n){return (n>0?'+':'')+n.toFixed(6)}
+function testFold(){
+ const v=+el('angle').value,theta=v*Math.PI/180
+ el('anglelabel').textContent='Fold angle '+v.toFixed(3)+'°'
+ data.folds.forEach((f,j)=>{
+  const {e,t}=basis(f)
+  const ray=add(mul(t,Math.cos(theta)),mul(cross(e,t),Math.sin(theta)))
+  const [a,b]=f.axes.map(u=>dot(u,cross(e,ray)))
+  const panel=el('r'+j),good=a>0&&b>0
+  panel.classList.toggle('good',good)
+  panel.innerHTML='<b>'+(j?'2,105':'2,103')+' · '+(good?'Both positive':'Rejected')+'</b><span>410 &nbsp; '+signed(a)+'</span><span>1976 &nbsp; '+signed(b)+'</span>'
+ })
+}
+function resetFold(){el('angle').value=angle.toFixed(3);testFold()}
+function showTrial(test){
+ const {i,a,b,tip,base:[A,B,O],axes:[U,V]}=test
+ const u=sub(A,O),v=sub(B,O),c=dot(u,v),n=cross(u,v)
+ const center=add(O,mul(add(u,v),.5/(1+c)))
+ const offset=mul(n,Math.sqrt((1+2*c)/(2*(1+c)*(1-c*c))))
+ const models=[-1,1].map((q,j)=>{
+  const point=add(center,mul(offset,q)),p=sub(point,O)
+  const values=[dot(cross(u,p),U),dot(cross(p,v),V)]
+  el('stage'+j).textContent=j?'Plus branch':'Minus branch'
+  el('count'+j).textContent='Rejected'
+  el('d'+j).textContent=a+'  '+signed(values[0])+'  ·  '+b+'  '+signed(values[1])
+  return {P:[O,A,B,point],T:[[0,1,3],[0,3,2]],labels:[0,1,2],roles:values.map(t=>t<0?'bad':'ok'),values}
+ })
+ const view=unit(add(unit(n),mul(unit(add(u,v)),1.2)))
+ selected={i,tip,pairs:[[a,b],[a,b]],models,view:[Math.atan2(view[0],view[1]),Math.asin(view[2])]}
+ for(const id of ['join','grow'])pressed(id,false)
+ pressed('trial',true)
+ for(const id of ['barriers','context','fold','sites'])el(id).hidden=true
+ el('tests').hidden=false
+ el('tests').value=i
+ el('title').textContent='Site '+i+' · two ways to place '+tip
+ el('info').textContent='Keep '+i+', '+a+' and '+b+' in place. Only two points are one unit from all three. The numbers under each trial give the signed corners at '+a+' and '+b+'. Red marks a negative corner. Neither trial counts toward the frame.'
+ el('bound').textContent='Even with '+tip+' free, at least one of those three positions or the two unit directions must change by more than 0.04 in Euclidean distance.'
+ el('added').textContent='The test menu covers 19 sites where the corner signs rule out both branches. At seven more sites the anchors are too far apart ('+data.metric.join(', ')+'). The 26 groups use disjoint vertices.'
+ orbit.home(...selected.view)
+}
+el('tests').replaceChildren(...data.tests.map(c=>new Option('Site '+c.i,c.i)))
+el('tests').onchange=e=>showTrial(data.tests.find(c=>c.i===+e.target.value))
+el('trial').onclick=()=>showTrial(data.tests[0])
+function select(site){
+ pressed('trial',false)
+ el('tests').hidden=true
+ el('sites').hidden=el('context').hidden=false
+ selected=site
+ const {i,models,labels,pairs,delta}=site
+ el('sites').value=i
+ pressed('join',i===409);pressed('grow',i===410)
+ el('barriers').hidden=i!==409
+ el('fold').hidden=i!==410
+ if(i===410)resetFold()
+ const complete=models[1].count===7
+ for(const [j,v] of models.entries()){
+  const [,a,b]=v.labels
+  el('stage'+j).textContent=labels[j].toLocaleString('en-US')+' faces'
+  el('count'+j).textContent=v.count+' / 7'
+  el('d'+j).textContent=(i===409&&j?'New edge ':'Gap span ')+Math.hypot(...sub(v.P[a],v.P[b])).toFixed(6)
+ }
+ el('title').textContent='Site '+i+' · '+(complete?'seven faces':models[1].count+' of seven faces')
+ el('info').textContent=i===409?'The gap between 410 and 1976 grew from 0.394279 to a unit edge. The new triangle closes the fan. Turn on Obstacles to see the three older triangles in red.':
+  i===410?'The seventh triangle at 409 gave 410 its third face. Two more wrap tightly around it. Rotate the view to see the folds and test their orientation below.':
+  'The open ends moved from '+pairs[0].join(' and ')+' to '+pairs[1].join(' and ')+'. This fan still needs '+(7-models[1].count)+(models[1].count===6?' more triangle.':' more triangles.')
+ el('bound').textContent=i===409?'The earlier obstruction allowed changes of 0.001 per coordinate. In the new placement, vertex 814 moved 0.403 edge lengths.':
+  i===410?'The direction at 1976 changed enough to allow the first tight fold.':''
+ el('added').textContent='Added '+delta.map(f=>'('+f.join(', ')+')').join('  ·  ')
+ orbit.home(...site.view)
+}
+el('sites').replaceChildren(...sites.map(c=>new Option('Site '+c.i,c.i)))
+el('sites').onchange=e=>select(sites.find(c=>c.i===+e.target.value))
+el('join').onclick=()=>select(sites[0])
+el('grow').onclick=()=>select(sites[1])
+el('more').onclick=()=>{
+ if(selected.tip)showTrial(data.tests[(el('tests').selectedIndex+1)%data.tests.length])
+ else select(sites[(sites.indexOf(selected)+1)%sites.length])
+}
+el('barriers').onclick=()=>{obstacles=!obstacles;pressed('barriers',obstacles);orbit.change()}
+el('context').onclick=()=>{neighbors=!neighbors;pressed('context',neighbors);orbit.change()}
+el('measure').onclick=()=>{measured=!measured;pressed('measure',measured);orbit.change()}
+el('reset').onclick=()=>orbit.home(...selected.view)
+el('angle').oninput=testFold
+el('actual').onclick=resetFold
+if(location.hash==='#251')showTrial(data.tests[0])
+else select(sites.find(c=>c.i===+location.hash.slice(1))??sites[0])
+</script></body></html>
