@@ -69,7 +69,9 @@ A box is dropped when some corner has 3/4 - a^2 - b^2 + ab < 0 throughout, since
 | 0.95 | 1 | 25,829,571 | 0 |
 
 Each end is the double nearest to the decimal, and neighbouring slices share it. Whether the double nearest 0.32 lies above or below 0.32 does not matter for "at most".
-Below 0.32, still running and not claimed: the second formula on [0.3, 0.32]. Separate code finds nothing below 0.018 for it at 0.3 (20 million faces, 3659 descents). An earlier try stuck there, because the program kept s whole and p1^s moves too much over a slice when the speeds are very unequal.
+Below 0.32, still running and not claimed. Codex's [Paper 10](https://proofs.mino.mobi/seven/papers/p10/paper), Lemma 5, bridges two powers d < e from margins at the two ends alone, for a formula that does not depend on s. Its proof works for any F with |F| <= B: the loss is at most c (e/d - 1)^2 / (2 exp(2)), c = (5/7 + 2B) pi. So single powers will do: 0.273, 0.303 and 0.33 with F = 1.443 x rho - 0.647 x rho^2 + 1.5 x^4 - 1.5 x^4 rho - 0.525 x^6 + 0.601 x^6 rho^2 (B = 0.975, margin 0.0075, losses 0.0068 and 0.0045), and 0.25, 0.26 and 0.273 with a second formula of 11 terms (B = 1.018, margin 0.002, losses 0.0009 and 0.0015).
+Paper 10 also shows that no rule with edge terms alone can work up to 0.1554, and none of this note's kind up to 0.1659. The two formulas in the table above fail below 0.2886 and 0.2594.
+**The program could stop too early.** When every slope in a box had a sign, it shrank the box to a point and then gave up instead of evaluating that point. Mended on 24 December. It never accepted a box that way, so finished runs stand.
 A first try there, F = 2.741 x^1.5 rho - 0.798 x^1.5 rho^2 - 3 x^3 rho + 1.705 x^4 - 0.698 x^6 + 1.007 x^6 rho^2, had more room than it could use: after 40 minutes and about 235 million boxes per slice only half of each was settled. Large coefficients that nearly cancel make the bounds loose.
 
 ## Checks so far
