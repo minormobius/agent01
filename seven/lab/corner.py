@@ -1,12 +1,12 @@
 # One corner: is there a rule  sum_j J_j > 0  at every corner of seven unit triangles with a one-sided velocity?  J_j = m^s K(theta_j, b_j.U, g_j) changes sign from end to end
 # of an edge, so its mean is 0 around the typical corners of an endless sheet (OUTWARD.md). theta signed fold, b unit edge, |U| = 1 at the corner, g the neighbour's speed, m = min(1,g).
 # Cutting planes: the best K in a basis on the corners so far, then walkers and gradient descents look for a corner that breaks it, again and again. What survives is evidence, not a bound.
-#   python3 corner.py <s> <minutes> <seed> [big]
+#   python3 corner.py <s> <minutes> <seed> [big|face]
 # 13 numbers: 4 folds (the seventh ray closes the fan, two ways), 2 for U, 7 for the neighbours' velocities U_j = U + w_j x b_j with w_j - w_{j-1} along b_j. n.U >= 0 at every corner of the
 # seven triangles. Starts from random corners and from the patches combine.py kept (sheets/hard_patches.npz, and combine/*.npz under $SEVEN_DATA or tmp/). Values are per sum of |coefficients| = 1.
 import glob, os
 import sys,time,numpy as np; from scipy.optimize import linprog, minimize
-s=float(sys.argv[1]); mins=float(sys.argv[2]); seed=int(sys.argv[3]); big=len(sys.argv)>4 and sys.argv[4]=='big'
+s=float(sys.argv[1]); mins=float(sys.argv[2]); seed=int(sys.argv[3]); big=len(sys.argv)>4 and sys.argv[4] in ('big','face'); FACE=sys.argv[4:]==['face']; LAST=[None]*3
 h=np.sqrt(3)/2; rng=np.random.default_rng(seed); end=time.time()+60*mins
 def rot(v,k,a): c,q=np.cos(a)[:,None],np.sin(a)[:,None]; return v*c+np.cross(k,v)*q+k*(k*v).sum(-1,keepdims=True)*(1-c)
 def star(f,side,u):
@@ -28,7 +28,7 @@ def state(f,side,u,w,al):
     ok,b=rays(f,side); N=np.cross(b,np.roll(b,-1,1))/h; Np=np.roll(N,1,1); th=np.arctan2((np.cross(Np,N)*b).sum(2),(Np*N).sum(2)); t=(b*u[:,None]).sum(2)
     a=b-t[:,:,None]*u[:,None]; d=np.roll(a,-1,1); ang=np.arctan2((np.cross(a,d)*u[:,None]).sum(2),(a*d).sum(2)); ok&=((N*u[:,None]).sum(2).min(1)>=0)&(np.abs(ang.sum(1)-2*np.pi)<1e-6)
     B=b.transpose(0,2,1); al=al-(np.linalg.pinv(B)@(B@al[:,:,None]))[:,:,0]                      # onto sum a_j b_j = 0
-    W=w[:,None]+np.cumsum(al[:,:,None]*b,1); V=u[:,None]+np.cross(W,b); r=np.linalg.norm(V,axis=2); ok&=((N*V).sum(2)>=-1e-9*r).all(1)&((Np*V).sum(2)>=-1e-9*r).all(1); return ok,th,t,np.maximum(r,1e-14),al
+    W=w[:,None]+np.cumsum(al[:,:,None]*b,1); V=u[:,None]+np.cross(W,b); r=np.linalg.norm(V,axis=2); LAST[:]=[b,u,V]; ok&=((N*V).sum(2)>=-1e-9*r).all(1)&((Np*V).sum(2)>=-1e-9*r).all(1); return ok,th,t,np.maximum(r,1e-14),al
 def basis(th,t,g):
     rho=np.log(g); m=np.minimum(1,g); z=m**s; tau=np.clip(t/m,-1,1); at=np.abs(tau); sg=np.sign(tau); out=[]
     for q in (1.,19/12,2.5,4.): out.append(-th*np.sign(t)*np.abs(t)**q*g**((s-q)/2))
@@ -42,7 +42,24 @@ def basis(th,t,g):
                 for ev in (1.,1/np.cosh(rho),1/np.cosh(rho/4)): out.append(T**a*sg*at**q*ev*z)
             for c in (.25,1.,3.):
                 for q in (1.,2.): out.append(T**a*np.tanh(c*rho)*at**q*z)
+    if FACE: out+=moves(*LAST)
     return np.stack(out,-1).sum(1)
+def moves(b,u,V):
+    """`face`: surplus may also move between the three corners of a triangle (mean 0 as well, Codex's Paper 7). What corner o gets from corner j of one face is m^s times something that changes
+    sign when o and j are swapped: a difference of a corner's own quantity, or tanh(log speed ratio) times something symmetric. One column per rule term, summed over both other corners."""
+    b2=np.roll(b,-1,1); V2=np.roll(V,-1,1); d=lambda x,y:(x*y).sum(-1); n=np.cross(b,b2)/h; g=np.maximum(np.linalg.norm(V,axis=2),1e-14); g2=np.roll(g,-1,1); U=np.repeat(u[:,None],7,1); X=V/g[:,:,None]; X2=V2/g2[:,:,None]
+    def own(W,e,f): x=d(W,e); y=d(W,f); L=np.maximum(d(W,n),0)*h; p=np.arctan2(L,.5-x*y); T=np.arctan2(y-x/2,L); O=np.arctan2(x-y/2,L); return [p,p*p,L,x*y,x*x+y*y,T*T+O*O,T*O,np.abs(x)*T*np.sign(x)+np.abs(y)*O*np.sign(y)]
+    q=[own(U,b,b2),own(X,b2-b,-b),own(X2,-b2,b-b2)]; r=[np.ones_like(g),g,g2]; out=[0]*200; k=0
+    to=[(1,2,d(U,b)),(2,1,d(U,b2))]
+    def add(f):
+        nonlocal k
+        out[k]=sum(f(j,o,t) for j,o,t in to); k+=1
+    lo={j:np.log(r[j]) for j in (1,2)}; m={j:np.minimum(1,r[j]) for j in (1,2)}; z={j:m[j]**s for j in (1,2)}; ta={j:np.tanh(lo[j]) for j in (1,2)}; ts={j:np.tanh(lo[j]/4) for j in (1,2)}; ch={j:1/np.cosh(lo[j]/2) for j in (1,2)}
+    third={(1,2):None}; th3={j:np.tanh(np.log(r[3-j]/np.sqrt(r[j]))/3) for j in (1,2)}                      # the third corner's speed against the geometric mean of the two
+    for i in range(8):
+        add(lambda j,o,t:z[j]*(q[0][i]-q[j][i])); add(lambda j,o,t:z[j]*ch[j]*(q[0][i]-q[j][i])); add(lambda j,o,t:z[j]*th3[j]*(q[0][i]-q[j][i])); add(lambda j,o,t:z[j]*ts[j]*(q[0][i]+q[j][i])); add(lambda j,o,t:z[j]*ta[j]*q[o][i])
+    for w in (ta,ts): add(lambda j,o,t:z[j]*w[j]); add(lambda j,o,t:z[j]*w[j]*th3[j]); add(lambda j,o,t:z[j]*w[j]*np.minimum(1,np.abs(t)/m[j])); add(lambda j,o,t:z[j]*w[j]*q[0][0]*q[j][0])
+    return out[:k]
 def draw(k):
     z=[]
     while sum(map(len,z))<k:
@@ -84,7 +101,7 @@ def sharp(q,c,room=1e-5):
     side=q[4:5]
     def full(x):
         u=x[:,4:7]/np.linalg.norm(x[:,4:7],axis=1)[:,None]; b=rays(x[:,:4],np.repeat(side,len(x)))[1]; N=np.cross(b,np.roll(b,-1,1))/h; Np=np.roll(N,1,1); th=np.arctan2((np.cross(Np,N)*b).sum(2),(Np*N).sum(2)); al=x[:,10:]; Bt=b.transpose(0,2,1)
-        al=al-(np.linalg.pinv(Bt)@(Bt@al[:,:,None]))[:,:,0]; V=u[:,None]+np.cross(x[:,None,7:10]+np.cumsum(al[:,:,None]*b,1),b); r=np.maximum(np.linalg.norm(V,axis=2),1e-13)
+        al=al-(np.linalg.pinv(Bt)@(Bt@al[:,:,None]))[:,:,0]; V=u[:,None]+np.cross(x[:,None,7:10]+np.cumsum(al[:,:,None]*b,1),b); r=np.maximum(np.linalg.norm(V,axis=2),1e-13); LAST[:]=[b,u,V]
         return np.column_stack([basis(th,(b*u[:,None]).sum(2),r)@c,(N*u[:,None]).sum(2)-room,(N*V).sum(2)/r-room,(Np*V).sum(2)/r-room])
     def grad(x): e=1e-7*np.maximum(1,np.abs(x)); D=np.diag(e); return ((full(x+D)-full(x-D))/(2*e[:,None])).T
     memo={}

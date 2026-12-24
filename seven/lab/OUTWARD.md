@@ -156,6 +156,9 @@ So **one fixed formula appears to work for all s in [0.4, 1]**. An interval proo
 With 32 terms of this shape (powers of x, and even functions of r_j/r_i) a rule still survived the search at 0.3 (0.039); 0.25 was not settled, and none was found at 0.15.
 At an exact pole (velocity along an edge) the longitude must be allowed all of [0, pi], as in Paper 7; `atan2(0,0) = 0` gives false negative values there.
 
+**What stops it.** Rules that use only the edges (powers of x and rho, 28 terms) have room 0.050 at s = 0.35, 0.040 at 0.3, 0.013 at 0.25, 0.002 at 0.22 and none at 0.2. The mix of triangles that defeats them all at small s has corners at wildly different speeds, each 20 to 1000 times slower than the last, with longitudes near (60, 0, 0) or (60, 0, 180) degrees.
+One triangle cannot object to that. A whole corner can: every much slower neighbour lies in the plane across the corner's velocity, and seven angles of 60 degrees do not fit in a plane. `corner.py <s> <minutes> <seed> face` therefore looks at whole corners and also lets surplus move between the three corners of each triangle. It contains every rule above. Its moves add to 0 over a triangle to 4e-14 on 2000 faces. No answer yet; it runs in out-8.
+
 **What it does not reach.** Below about 0.15 no one-triangle rule was found, so d between 0 and there, and d = 0 itself, need more of the sheet at once, or another argument. Paper 7's other assumption, uniformly simple stars, stays too.
 
 Surviving a search is not a bound. An earlier version of this section let b_k be negative and used flows that the claim does not cover; its table is withdrawn.

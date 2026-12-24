@@ -1,8 +1,26 @@
 {
  "run": "out-8",
- "why": "Runs after out-7. (1) face.py: after Codex's Paper 7 (d < 4/5), rules that add the three corners of one triangle, with more terms, at powers from 0.7 down to 0.1. How low do they go, and how small can the rule be? (2) corner.py: the same question for one whole corner at small powers. (3) The clean seventh rings and the two four-dimensional chains go on from where out-7 leaves them.",
+ "why": "Runs after out-7. (1) corner.py with `face`: whole corners, with surplus also moving between the three corners of each triangle. This contains every one-triangle rule. Those die near s = 0.2, on triangles whose corners move at wildly different speeds; does the whole corner see what is wrong with them? (2) face.py: how low and how short can one-triangle rules be? (3) The clean seventh rings and the two four-dimensional chains go on from where out-7 leaves them.",
  "minutes": 330,
  "groups": [
+  {
+   "name": "star-a",
+   "cmds": [
+    "python seven/lab/corner.py 0.1 270 1 face",
+    "python seven/lab/corner.py 0.05 270 1 face",
+    "python seven/lab/corner.py 0.02 270 1 face",
+    "python seven/lab/corner.py 0.25 270 1 face"
+   ]
+  },
+  {
+   "name": "star-b",
+   "cmds": [
+    "python seven/lab/corner.py 0.15 270 2 face",
+    "python seven/lab/corner.py 0.1 270 2 face",
+    "python seven/lab/corner.py 0.05 270 2 face",
+    "python seven/lab/corner.py 0.01 270 2 face"
+   ]
+  },
   {
    "name": "face-a",
    "cmds": [
@@ -26,22 +44,6 @@
    "cmds": [
     "python seven/lab/face.py 0.25 240 3 big",
     "python seven/lab/face.py 0.2 240 1 big"
-   ]
-  },
-  {
-   "name": "face-d",
-   "cmds": [
-    "python seven/lab/face.py 0.15 240 2 big",
-    "python seven/lab/face.py 0.12 240 1 big"
-   ]
-  },
-  {
-   "name": "corner-b",
-   "cmds": [
-    "python seven/lab/corner.py 0.75 240 2",
-    "python seven/lab/corner.py 0.35 240 2",
-    "python seven/lab/corner.py 0.25 240 2 big",
-    "python seven/lab/corner.py 0.2 240 2 big"
    ]
   },
   {
