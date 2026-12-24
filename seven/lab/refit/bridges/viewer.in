@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bridges on five rings · Seven Around</title>
+<style>
+@STYLE@
+#notes{font-size:.92rem;font-weight:600}
+figure+figure figcaption span:first-child:before{background:#ed712f}
+figcaption span:first-child:before{background:#148e83}
+canvas{height:clamp(336px,44vh,560px)}
+#legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.91rem;margin:10px 0}
+#legend b{display:inline-block;height:11px;width:11px;margin-right:6px;border-radius:2px}
+#facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:26px 0}
+#facts strong{display:block;font-size:1.5rem;letter-spacing:-.03em;color:var(--teal)}
+#facts div{border-top:1px solid var(--line);padding-top:8px}
+a{color:var(--teal)}
+#links{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
+#links button{min-width:42px;padding:4px 8px}
+#links button[aria-pressed=true]{background:#a6441b;border-color:#a6441b}
+@media(max-width:680px){
+ #frames{grid-template-columns:1fr;gap:10px}
+ canvas{height:65vw;max-height:345px}
+ .choose{display:grid;grid-template-columns:46px 1fr 46px;width:100%}.choose select{min-width:0;width:100%}
+ nav>button{flex:1;white-space:nowrap;font-size:.84rem;padding:7px 3px}
+ #links{gap:6px}#links button{min-width:37px}
+ #facts{gap:8px;font-size:.875rem}#facts strong{font-size:1.2rem}
+ header .divider,header .eyebrow{display:none}
+ .tools button{font-size:.85rem}
+}
+</style></head><body>
+<header>@LOGO@<a id="notes" href="https://proofs.mino.mobi/seven/frame/">Disk 1094</a></div></header>
+<main class="wrap">
+<div class="intro"><div>
+<div class="eyebrow">REPEATING FRAMES</div>
+<h1>Bridges on five rings</h1>
+<p>Each strip joins two edges of the rim, giving the sheet another way back to its center.</p>
+</div></div>
+<nav aria-label="Choose a disk and a bridge">
+<button id="side_5">Disk A · 31 bridges</button><button id="side_5b">Disk B · 33 bridges</button>
+<div class="choose"><button id="prev" aria-label="Previous bridge">←</button>
+<select id="bridge" aria-label="Selected bridge"></select>
+<button id="next" aria-label="Next bridge">→</button></div></nav>
+<section id="frames" aria-label="Linked three-dimensional views">
+<figure><figcaption><span id="whole">Frame</span><span id="size"></span></figcaption>
+<canvas tabindex="0" id="mesh" aria-label="Frame, select any visible strip"></canvas>
+<output id="overview"></output></figure>
+<figure><figcaption><span id="focus"></span><span id="length"></span></figcaption>
+<canvas tabindex="0" id="oldmesh" aria-label="Bridge showing its two attachment edges"></canvas>
+<output id="ends"></output></figure>
+</section>
+<div id="legend"><span><b style="background:#829db4"></b>Five-ring disk</span>
+<span><b style="background:#148e83"></b>Other bridges</span><span><b style="background:#ec762f"></b>Selected bridge</span></div>
+<div class="tools"><button id="disk">Disk</button><button id="others">Other bridges</button>
+<button id="labels">Labels</button><button id="reset">Face bridge</button>
+<span>Drag to rotate · Scroll to zoom · Tap a strip to select</span></div>
+<article><div><h2>Two ways to measure room</h2>
+<p>The margin measures how directly each vertex can move to one side of its triangles. The gap is the shortest distance between parts with no shared vertex.</p></div>
+<div aria-live="polite"><p id="bound"></p>
+<p id="added"></p></div></article>
+<div id="facts">
+<div>Frame margin<strong id="normal"></strong></div><div>Frame gap<strong id="clear"></strong></div>
+<div>Ring six faces<strong id="six"></strong></div></div>
+<h2>Trace the returns</h2>
+<p>Choose a bridge to see where it meets the disk. The numbered endpoints identify the two original edges. Each crossing of a bridge can be recorded as a letter in a path around the frame.</p>
+<div id="links" aria-label="All bridges"></div>
+<footer>The meshes show finite frames with open boundaries. Each has 847 faces in the first five rings. Six rings would take another 1,393. The infinite three-dimensional problem remains open. Coordinates are rounded for display.
+<a href="https://github.com/minormobius/agent01/tree/claude/seven-frame-refit/seven/lab/refit/bridges">Proof notes and checks</a></footer>
+</main>
+<script>
+const data=@SCENES@
+@RENDER@
+let name,scene,active,overview,detail,mapping,showDisk=true,other=true,labels=true
+const fmt=n=>n.toLocaleString('en-US'),fraction=n=>(n/1e6).toFixed(6)
+const pressed=(k,v)=>el(k).setAttribute('aria-pressed',String(v))
+function render(cv,view,fast){
+ if(!scene)return
+ const left=draw(cv,overview,view,null,fast)
+ const pane=el('oldmesh'), right=draw(pane,detail,{...view,zoom:view.zoom*.89},null,fast)
+ const [a,b,c,d]=scene.spans[active]
+ if(right&&labels)label(pane,right,[[a,String(a),'#10483f'],[b,String(b),'#10483f'],[c,String(c),'#99371a'],[d,String(d),'#99371a']])
+ return left
+}
+function prepare(){
+ const [a,b,c,d,start,end,m]=scene.spans[active]
+ const base=[134,164,190],green=[18,153,140],orange=[243,122,44]
+ const t=[],colors=[],patch=[],shades=[]
+ mapping=[]
+ let bridge=-1
+ for(const [k,f] of scene.T.entries()){
+  if(k>=847&&k===scene.spans[bridge+1]?.[4])bridge++
+  const isDisk=k<847,chosen=bridge===active
+  if(chosen||(isDisk?showDisk:other)){
+   t.push(f);colors.push(chosen?orange:isDisk?base:green);mapping.push(bridge)
+  }
+  if(chosen||(isDisk&&((f.includes(a)&&f.includes(b))||(f.includes(c)&&f.includes(d))))){
+   patch.push(f);shades.push(chosen?orange:base)
+  }
+ }
+ overview=model(scene.P,t,colors);detail=model(scene.P,patch,shades)
+ el('size').textContent=fmt(scene.T.length)+' faces'
+ el('whole').textContent=name==='side_5'?'Disk A':'Disk B'
+ el('overview').textContent=fmt(t.length)+' visible faces · '+scene.spans.length+' return loops'
+ el('focus').textContent='Bridge '+(active+1)
+ el('length').textContent=(end-start)+' new triangles'
+ el('ends').textContent='Edges '+a+'–'+b+' and '+c+'–'+d
+ el('bound').textContent='Bridge '+(active+1)+' has a margin above '+(Math.floor((m-1)/100)/1e4).toFixed(4)+'. The smallest margin stays on the disk.'
+ el('added').textContent='All new pairs of disjoint parts stay more than 0.0535 edge lengths apart.'
+ el('normal').textContent='> '+(Math.floor((scene.floor-1)/10)/1e5).toFixed(5)
+ el('clear').textContent='> '+fraction(scene.gap)
+ el('six').textContent=(scene.spans.length*4)+' / 1,393'
+ for(const [id,on] of Object.entries({disk:showDisk,others:other,labels,side_5:name==='side_5',side_5b:name==='side_5b'}))pressed(id,on)
+ for(const [j,b] of [...el('links').children].entries())b.setAttribute('aria-pressed',String(j===active))
+ el('bridge').value=String(active)
+}
+function choose(k){
+ active=(k+scene.spans.length)%scene.spans.length
+ prepare()
+ const hash='#'+(name==='side_5'?'a':'b')+'-'+(active+1)
+ if(location.hash!==hash)history.replaceState(null,'',hash)
+ orbit.change()
+}
+function openDisk(id,k=0){
+ name=id;scene=data[id]
+ el('bridge').replaceChildren();el('links').replaceChildren()
+ scene.spans.forEach((v,i)=>{
+  el('bridge').append(new Option('Bridge '+(i+1),i))
+  const b=document.createElement('button')
+  b.textContent=i+1;b.setAttribute('aria-label','Bridge '+(i+1))
+  b.onclick=()=>{choose(i);document.querySelector('nav').scrollIntoView()}
+  el('links').append(b)
+ })
+ choose(k);home()
+}
+function home(){
+ // Favor a broad silhouette of the strip, looking in from outside the disk.
+ const [a,b,c,d,start,end]=scene.spans[active]
+ const {P,T}=scene
+ const center=mul(P.slice(0,617).reduce(add,[0,0,0]),1/617)
+ const outer=unit(sub(detail.center,center))
+ const normals=T.slice(start,end).map(([i,j,k])=>unit(cross(sub(P[j],P[i]),sub(P[k],P[i]))))
+ const pairs=[[a,b],[c,d],[a,c],[a,d],[b,c],[b,d]].map(([u,v])=>sub(P[u],P[v]))
+ let best=-Infinity,view
+ for(let i=0;i<24;i++)for(let j=-5;j<=5;j++){
+  const t=Math.PI*i/12,p=Math.PI*j/12
+  const axis=[Math.cos(p)*Math.sin(t),Math.cos(p)*Math.cos(t),Math.sin(p)]
+  const area=normals.map(n=>Math.abs(dot(axis,n)))
+  const space=Math.min(...pairs.map(v=>Math.hypot(...cross(v,axis))))
+  const score=area.reduce((v,a)=>v+Math.sqrt(a),0)/area.length+.24*Math.min(...area)+.29*dot(axis,outer)+.2*space
+  if(score>best){best=score;view=[t,p]}
+ }
+ orbit.home(...view)
+}
+const orbit=camera('mesh',render,k=>{if(mapping[k]>=0)choose(mapping[k])})
+for(const id of Object.keys(data))el(id).onclick=()=>openDisk(id)
+el('next').onclick=()=>choose(active+1)
+el('prev').onclick=()=>choose(active-1)
+el('bridge').onchange=e=>choose(+e.target.value)
+el('disk').onclick=()=>{showDisk=!showDisk;choose(active)}
+el('others').onclick=()=>{other=!other;choose(active)}
+el('labels').onclick=()=>{labels=!labels;choose(active)}
+el('reset').onclick=home
+function route(){
+ const [,id,num]=location.hash.match(/^#([ab])-(\d{1,2})$/)||[]
+ openDisk(id==='b'?'side_5b':'side_5',(+num||1)-1)
+}
+window.addEventListener('hashchange',route)
+route()
+</script></body></html>

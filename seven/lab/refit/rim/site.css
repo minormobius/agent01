@@ -104,3 +104,7 @@ h2{font-size:1.55rem}
 #distribution .above{background:var(--teal)}
 #distribution:after{content:'';position:absolute;bottom:var(--threshold);width:100%;height:2px;background:#ce5622}
 #moves{color:var(--teal)}
+header .bridges{margin-left:auto;color:var(--teal);font-weight:600;text-underline-offset:4px}
+header .bridges+#notes{margin-left:0}
+@media(max-width:600px){header .bridges{font-size:.875rem}header:has(.bridges) .divider,header:has(.bridges) .eyebrow{display:none}}
+@media(max-width:400px){header:has(.bridges) .wrap{gap:7px}header:has(.bridges) svg{display:none}}

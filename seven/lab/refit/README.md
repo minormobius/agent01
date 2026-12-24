@@ -120,6 +120,13 @@ position and relative velocity change. Refit the entire frame, checking for extr
 turns of the projected fans after each pass. This is a heuristic, and the files here
 start from the successful numerical fit. They do not replay the randomized trials.
 
+## A separate start from two five-ring disks
+
+Claude’s [two disks with more room](bridges/README.md) carry 31 and 33
+bridges. The smallest normal margin and shortest gap remain on each
+original disk. The [bridge viewer](../../frame/bridges.html) shows each
+strip in place and separately with its attachment edges.
+
 ## Replay
 
 Run these commands here using Python 3.10 or later with assertions enabled.

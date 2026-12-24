@@ -1,0 +1,28 @@
+Through ring six 971 of 2240, with 124 in ring six
+V E F 851 2024 1143 free rank 31 rims [168, 451]
+Based circuits 31 longest 16 edges
+Growth base 1378 / 1000, minimum weight ratio in billionths 1001722749
+Original 617 vertices within 1e-12, velocities within 1e-10 after rescaling
+Predecessor counts {0: 17, 1: 82, 2: 314, 3: 438} right inverse bound 8835198411460845
+Squared length and tangency errors below 1e-180
+Minimum corner, absolute fan determinant, signed squared chord derivative in 1e-15 units 45732998905 3182004394 826624249656
+overlapping boxes by common vertex count [1487, 3936, 1405]
+Coverage 652653 triangle pairs covered
+Margin in millionths, all and added 98385 112008
+Gap below 53063 millionths at 372 and (224, 598, 367)
+Gap above 53062 millionths and above 53500 for added pairs. Nearby pairs 7395 separations 15546
+side_5 PASS
+Through ring six 979 of 2240, with 132 in ring six
+V E F 861 2050 1157 free rank 33 rims [22, 27, 77, 78, 139, 286]
+Based circuits 33 longest 16 edges
+Growth base 1388 / 1000, minimum weight ratio in billionths 1008135845
+Original 617 vertices within 1e-12, velocities within 1e-10 after rescaling
+Predecessor counts {0: 22, 1: 85, 2: 297, 3: 457} right inverse bound 2695714989807177
+Squared length and tangency errors below 1e-180
+Minimum corner, absolute fan determinant, signed squared chord derivative in 1e-15 units 3536234948 117788011 128632119723
+overlapping boxes by common vertex count [1678, 3964, 1421]
+Coverage 668746 triangle pairs covered
+Margin in millionths, all and added 102276 105777
+Gap below 50312 millionths at 252 and (93, 255, 155)
+Gap above 50311 millionths and above 53500 for added pairs. Nearby pairs 7669 separations 15896
+side_5b PASS
