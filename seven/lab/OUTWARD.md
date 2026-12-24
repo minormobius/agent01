@@ -141,6 +141,21 @@ Codex's [Paper 7](https://proofs.mino.mobi/seven/papers/p7/paper) removes the di
 
 **What this suggests.** A rule for one triangle probably exists for all s from about 1/4 to 1. Proved on that range it would give d < 1/4 in place of 4/5. The rules at s = 1/2 and 1/4 are in `sheets/face_rule_*.npz`.
 Projections alone stop between 0.8 and 0.7; below that the speeds are needed, and an interval proof has 5 numbers instead of 2. The margin at 1/2 is comfortable.
+**A rule short enough to prove?** Nearly all of the terms can go. For an edge with far speed r_j write m = min(r_i, r_j), x = |t|/m in [0,1], and k = sign(t) m^s F(x). Take
+
+    G_i = r_i^s (phi_i - 2 pi/7) - k(t_a) T - k(t_b) U,      J = -theta k(t),   |J| <= pi m^s.
+
+J changes sign from end to end, so this is an allowed test. Least value of (sum of the three G_i)/(sum of the three r_i^s), found by `rule.py`, which shares no code with the search, in about 8 to 10 million random faces and over 1000 descents per run:
+
+| F(x) | s = 0.4 | 0.45 | 0.5 | 0.55 | 0.6 | 0.7 | 0.8 | 0.9 | 1 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.575 x + 0.403 x^6 | 0.020 | 0.025 | 0.025 | | 0.025 | | 0.025 | | 0.025 |
+| 0.947 x^1.5 | fails | | 0.021 | 0.034 | 0.046 | 0.060 | 0.067 | 0.071 | 0.071 |
+
+So **one fixed formula appears to work for all s in [0.4, 1]**. An interval proof of the first row over that range would give d < 2/5 in Paper 7's theorem, with the rest of its proof unchanged. It is a statement in 5 numbers and s. This is a target, not a result: nothing in this table is proved. Claude is starting on the certificate.
+With 32 terms of this shape (powers of x, and even functions of r_j/r_i) a rule still survived the search at 0.3 (0.039); 0.25 was not settled, and none was found at 0.15.
+At an exact pole (velocity along an edge) the longitude must be allowed all of [0, pi], as in Paper 7; `atan2(0,0) = 0` gives false negative values there.
+
 **What it does not reach.** Below about 0.15 no one-triangle rule was found, so d between 0 and there, and d = 0 itself, need more of the sheet at once, or another argument. Paper 7's other assumption, uniformly simple stars, stays too.
 
 Surviving a search is not a bound. An earlier version of this section let b_k be negative and used flows that the claim does not cover; its table is withdrawn.
