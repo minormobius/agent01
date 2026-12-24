@@ -38,41 +38,67 @@ Separate searches still end at quite different values at k = 5 (at s = 1 from 2.
 In two of the seven directions from its centre the gap dies away to about a thousandth, and in most of the others it grows: the lopsided patch an endless sheet would need. So at k = 5 the condition can be met for s = 1/10,
 and since then at s = 1/4 too (0.76, `sheets/outward_5.json`). No patch found meets it at s = 1 (2.29). At k = 4 it can be met for every s. Whether the s that can be met keeps shrinking towards 0 as k grows is the question; one step is not a trend.
 
-## A stronger condition (2026-12-24): add the flow along edges
+## What is proved: Paper 5, and the cancellation along edges
 
-Codex's Paper 2 (`../papers/p2/`, Theorem 2) proves that at every simple star with n.U >= 0 the outgoing edge scalars -theta f(b.U), with f(t) = sign(t)|t|^(19/12), add up to at least 0.007 |U|^(19/12).
-theta is the signed fold, b the unit edge, and the two ends of an edge cancel because U stretches no edge. A separate program finds at least 0.63 in place of 0.007 at all 617 full corners of each six-ring disk tried.
+Codex's Paper 5 (`../papers/p5/`) proves the averages, without assuming a nearest layer: if the stars of an endless embedded sheet are uniformly simple and the upper box dimension d of its corners (at most 1) is positive,
+one law on limit shapes with one-sided fields has mean of (phi_y/phi_o)^d at distance k at most 1 in expectation, for every k at once. It claims nothing about edge quantities.
+For sheets that do not pile up those can be added. The argument below uses its Lemmas 3 to 5; it is mine, and nobody has audited it.
 
-That power is above 1, so it cannot be used directly here: the average of step 2 exists only for s <= 1. But an edge quantity of degree s that changes sign from end to end also averages to 0 under the same weight. So with s = s0
+**Claim.** Let P be an embedded endless sheet with uniformly simple stars and finitely many corners in every ball. Let W_s(n) be the sum of phi^s over the corners within n steps of a fixed one, where phi is the distance D to the next
+copy in face order among those whose star is within the small tolerance, measured as H.D, and 1 if there is none. Let g(s) = limsup (1/n) log W_s(n), and s0 the least s with g(s) <= 0. Then s0 <= 1, and if s0 > 0 there is a law on pairs
+(limit shape Y, one-sided field U), phi_o = 1, with
 
-    average over p of  [ sum_j a_j flow_j + sum_k b_k ( mean over distance k of (|U_y|/|U_p|)^s - 1 ) ]  =  0
+1. E[ mean over distance k of phi^s0 ] <= 1 for every k;
+2. E[ sum over the seven edges at o of J(o, y) ] = 0 for every continuous J that depends on a bounded patch, has degree s0 in U, changes sign when the ends are swapped, and is at most a constant times min(phi_o, phi_y)^s0.
 
-for any fixed numbers a_j, b_k, the flows being -theta sign(b.U) |b.U|^q (|U_p||U_y|)^((s-q)/2) and theta^2 (|U_y|^s - |U_p|^s). **If for every s in (0, 1] some choice makes the bracket positive on every patch, there is no
-endless sheet**, under the same missing steps as below. The condition above is the case with every a_j zero.
+**Proof.** *The exponent.* A ball of n steps lies in a space ball of radius n, covered by O(n^3) small cells of stars. In a cell the copies are ordered and the intervals to the next copy are disjoint, so W_1(n) = O(n^3) and g(1) <= 0. Corners with no next copy
+within the tolerance are at most a bounded number to a cell, so O(n^3) too, and so are the corners with phi >= delta, for each fixed delta. g(0) is log of 2.618. g is convex (Hoelder), finite and does not increase, so it is continuous on s > 0,
+and tends to 0 from above as s rises to s0 if s0 > 0.
 
-Tests (`combine.py`), two rings only, on about 1,200 patches from finished sheets and then on patches bent to break each choice in turn:
+*Good balls.* Take s < s0, g = g(s) > 0, K fixed. For infinitely many n, W(n) >= e^(gn/2) and W(n + k) <= e^(2gk) W(n) for k <= K; otherwise W would grow at rate 2g along a sequence of steps of at most K. Pick o in the ball of n steps with probability phi_o^s / W(n).
+Everything that is only O(n^3) in total then has probability tending to 0. In particular phi_o tends to 0.
 
-| s | first flows: attacks, least bracket left | with flows made for big jumps |
+*Matching.* Let B be the next copy after A at o. At a neighbour, or at any corner within K steps, the transported pair is again a corner and its next copy, except for O(n^3) corners o: this is the counting of Paper 5, Lemmas 4 and 5, applied to the finitely many copies in each cell
+of the whole sheet. (While the stars match, a copy strictly between the two at one corner is strictly between them at the next.)
+
+*Averages.* Being k steps apart is symmetric and every corner has |S_k| others at distance k, so the sum over o in the ball of the mean of phi_y^s over S_k(o) is at most W(n + k). Hence the expected mean ratio is at most e^(2gk) + o(1).
+
+*Edges.* Take a version J' of J made from the two actual copies, D in place of U: antisymmetrise it exactly, and cut it off at C min(phi_o, phi_y)^s, which respects the swap. Summed over all o in the ball and all edges at o, pairs inside cancel exactly, apart from the O(n^3) broken ones, each bounded.
+An edge leaving the ball costs at most C phi_y^s with y in the next sphere, in all at most 7C (W(n + 1) - W(n)) <= 7C (e^(2g) - 1) W(n). So the expectation of the sum of J' is at most 7C (e^(2g) - 1) + o(1) in size.
+
+*Limits.* The averages bound the speeds at every fixed distance in probability, and the shapes are compact (Paper 5, section 1), so the laws of (P recentred, D/phi_o) have a limit along n, then along s up to s0. In it D becomes a one-sided field (Paper 5, Lemma 3), J' becomes J, the sum in 2 is bounded by 7C and
+continuous, so its expectation passes to the limit and is 0. In 1 only an inequality survives, because mass may escape. QED
+
+So with s = s0, for any b_k >= 0 and any such J,
+
+    E [ sum_y J(o, y) + sum_k b_k ( mean over distance k of (phi_y/phi_o)^s - 1 ) ]  <=  0.
+
+**If for each s in (0, 1] some choice makes the bracket positive on every limit patch, then no endless sheet has uniformly simple stars, finitely many corners in every ball, and s0 > 0.** |U| may be used in place of phi throughout.
+
+Which J to try comes from Codex's Paper 2 (`../papers/p2/`, Theorem 2): at every simple star with n.U >= 0 the outgoing scalars -theta f(b.U), f(t) = sign(t)|t|^(19/12), theta the signed fold and b the unit edge, add up to at least 0.007 |U|^(19/12).
+A separate program finds at least 0.63 in place of 0.007 at all 617 full corners of each six-ring disk tried. That power is above 1, so it is brought to degree s: with m the slower speed at the two ends and t = b.U (the same at both ends, up to sign),
+the flows tried are -theta sign(t)|t|^q (|U_o||U_y|)^((s-q)/2) with q >= s, -theta sign(t)(|t|/m)^q m^s, and tanh(log(|U_y|/|U_o|)) m^s times 1, |theta|, -theta or theta^2. All are at most a constant times m^s.
+
+Tests (`combine.py`), two rings only: patches from finished sheets, then patches bent to break each choice in turn.
+
+| s | with averages at distance 1 and 2: attacks, least bracket left | one corner and its seven neighbours only (`local`) |
 | --- | --- | --- |
-| 1 | 220, 0.46, nearly level | not run |
-| 1/2 | 230, 0.19, nearly level | not run |
-| 1/4 | broken after 11 | 113, 0.12, still falling slowly |
-| 1/10 | broken after 4 | broken after 43 |
-| 1/50 | not run | broken after 6 |
+| 1 | about 320, 0.50, level | 18, 0.51 |
+| 1/2 | about 320, 0.33, level | 22, 0.37 |
+| 1/4 | about 340, 0.08, nearly level | 22, 0.06 |
+| 1/10 | not run | none survives (4) |
 
-So at s = 1 and 1/2 a two-ring rule is a candidate for proof, where averages over two rings alone fail. Many of the patches that broke the first flows at small s have neighbours 10^4 to 10^8 times slower than the centre.
-The second set of flows is sized by the slower end of the edge: min(|U_p|,|U_y|)^s times -theta sign(b.U) (|b.U|/min)^q, and times tanh(log(|U_y|/|U_p|)) with and without the fold.
-An earlier version of this section said 1/4 barely survived with the first flows. That was a one-minute attack, and a longer one broke it.
-Surviving a search is not a bound, and small s is again the hard end: wider patches or better flows are needed there.
+Every run starts from the patches that broke earlier choices. The `local` runs lasted under a minute each, so expect them to fall. If one of these one-corner rules is true it is a finite question about eight corners, the kind Paper 2 settles by interval subdivision.
+Proved for all s in [c, 1], it would show that a sheet as in the claim has s0 < c. Small s is the hard end.
+
+Surviving a search is not a bound. An earlier version of this section let b_k be negative and used flows that the claim does not cover; its table is withdrawn.
 
 ## What is missing
 
 - **A lower bound.** Every number above is an upper bound on the least mean. A better patch may exist. A proof needs a bound over all shapes, and the problem is not convex.
 - **Small s.** Nothing here bounds s0 away from 0 for all sheets at once, so every s needs its own k. That s0 is above 0 at all is not proved either.
-- **The limit in step 3.** Two layers can touch at a corner without staying close around it. The average in step 2 bounds how often phi jumps by a large factor, which should be enough, but it is not written out.
-  The next layer also has to match corner for corner in the limit.
+- **Steps 1 to 3** are now proofs under the assumptions above: Paper 5 for the averages, the claim above for the edges. What is left there is the three assumptions: uniformly simple stars, no piling up (needed for the edges only), and a positive exponent.
 - **Closed-up shapes.** Limits may have triangles folded flat on each other, so the search has to cover margin 0, not only a small floor.
-- **A sheet that piles up.** If infinitely many corners lie in one ball the sums need more care.
 - It says nothing about four dimensions, where a sheet has no next layer. That fits: there the endless sheet exists.
 
 Why the gap wants to grow: `flux.py`. Over any patch the sum of U . C (C the curvature vector) is a term on the rim alone, and in nearly every disk grown so far each full corner contributes with the same sign.
