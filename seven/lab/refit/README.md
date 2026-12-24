@@ -16,10 +16,16 @@ The finite frame retains 69 return loops and 12 boundary components. The full pr
 | [Anchor refit](growth/README.md) | 2,085 | 1,238 | 155 | 268 |
 | [Closing 409](passage/README.md) | 2,103 | 1,256 | 137 | 269 |
 | [Growing 410](passage/README.md) | 2,105 | 1,258 | 135 | 269 |
+| [Six new tips](rim/README.md) | 2,111 | 1,264 | 129 | 269 |
 
-The [latest comparison](passage/compare.html) covers all 20 gains since the
+The [full rim viewer](../../frame/index.html) compares all 385 fifth-rim
+sites. **Latest gains** covers the six new tips. **Test 251** shows two
+unavoidable intersections near this placement. The [latest note](rim/README.md)
+gives the position-only argument and the replay.
+
+The [2,105-face comparison](passage/compare.html) covers all 20 gains since the
 anchor refit. Use **Grow 410** for the fold test or **Test 251** for the
-next blocked join. The [proof note](passage/README.md) gives the two integer
+earlier corner test. The [proof note](passage/README.md) gives the two integer
 checks and the movement required in 26 disjoint groups of vertices.
 
 The [anchor refit](growth/README.md) has its own witness, replay and

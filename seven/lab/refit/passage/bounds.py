@@ -9,7 +9,7 @@ from band import orientation
 from seal import S, dot, sub
 
 
-def remaining(z):
+def exclusions(z):
     ids = {v: k for k, v in enumerate(z["ids"])}
     fans = links(z)
     X, U = inputs(z, S // 10**6)
@@ -62,13 +62,18 @@ def remaining(z):
         sum(results.values()),
         dict(results),
     )
-    assert len(missing) == 135 and counts == {
+    return counts, len(free), results
+
+
+def remaining(z):
+    counts, free_count, results = exclusions(z)
+    assert sum(counts.values()) == 135 and counts == {
         "length": 100,
         "circle": 20,
         "unexposed length": 9,
         "unexposed": 6,
     }
-    assert len(free) == 111 and results == {
+    assert free_count == 111 and results == {
         (1, "local"): 63,
         (1, "collision"): 4,
         (2, "local"): 4,

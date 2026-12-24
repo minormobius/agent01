@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Turn the 3D fans of disk 1094, test the folds and compare verified extensions of a repeating frame.">
+<title>Growing the sixth ring · Seven Around</title>
+<style>@STYLE@</style>
+</head><body>
+<header><div class="wrap">
+<svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
+<path fill="#10473f" d="M3 23 14 4 25 23ZM14 36 25 17 36 36Z"/>
+<path fill="#ed712f" d="M17 4H38L27.5 22Z"/>
+<path fill="#49a79d" d="M3 26H18L10.5 39Z"/>
+</svg>
+<strong>Seven Around</strong><span class="divider"></span><span class="eyebrow">3D LAB</span>
+<button id="notes">Research notes</button>
+</div></header>
+<main class="wrap">
+<div class="intro">
+<div><div class="eyebrow">DISK 1094</div>
+<h1>Growing the sixth ring</h1>
+<p>Can a folded sheet keep growing with seven triangles at every vertex?</p></div>
+<div class="progress"><span class="eyebrow">TARGET FACES</span>
+<div><strong id="total"></strong> / 2,240</div><div class="track"><div id="fill"></div></div></div>
+</div>
+<nav aria-label="Comparisons">
+<button id="join">Close 409</button>
+<button id="grow">Grow 410</button>
+<button id="trial">Test 251</button>
+<button id="latest">Latest gains</button>
+<div class="choose">
+<select id="sites" aria-label="Sites that grew"></select>
+<select id="tests" aria-label="Blocked sites" hidden></select>
+<select id="all" aria-label="All sites" hidden></select>
+<button id="more">Next site</button>
+</div>
+</nav>
+<section id="frames" aria-label="Linked three-dimensional comparison">
+<figure><figcaption><span id="stage0"></span><span id="count0"></span></figcaption><canvas id="oldmesh" tabindex="0" aria-label="Earlier fan"></canvas><output id="d0"></output></figure>
+<figure><figcaption><span id="stage1"></span><span id="count1"></span></figcaption><canvas id="mesh" tabindex="0" aria-label="Later fan"></canvas><output id="d1"></output></figure>
+</section>
+<div class="tools">
+<button id="barriers" aria-pressed="false">Obstacles</button>
+<button id="context" aria-pressed="false">Neighbors</button>
+<button id="measure" aria-pressed="true">Span</button>
+<button id="reset">Reset view</button>
+<span>Drag either fan to rotate · Scroll to zoom</span>
+</div>
+<article aria-live="polite">
+<div><h2 id="title"></h2><p id="info"></p></div>
+<div><p id="bound"></p><p id="added"></p></div>
+</article>
+<section id="fold" hidden>
+<h2>Test the fold at 410</h2>
+<p>Measure from the ray toward 409 along the edge 410–1976. At zero degrees the faces coincide. Move the slider to test the new face at both ends of the edge.</p>
+<div id="controls"><label id="anglelabel" for="angle"></label><button id="actual">Use fitted angle</button></div>
+<input type="range" id="angle" min="-90" max="90" step="0.001" value="-2.893">
+<div id="result" aria-live="polite"><div id="r0"></div><div id="r1"></div></div>
+<p>Both signed corners must be positive. The earlier directions rule out this entire range. This experiment tests just two corners. The meshes above show the verified fits.</p>
+</section>
+<section id="rim">
+<div class="row"><h2>Explore the fifth rim</h2><span id="complete"></span></div>
+<p>Select a square to compare the same vertex before and after all the additions. The squares follow the rim in order.</p>
+<div id="key"><span>7 faces</span><span>6 faces</span><span>2–5 faces</span><span>Grew</span></div>
+<div id="map" aria-label="385 fans in rim order"></div>
+<div id="hover"></div>
+</section>
+<footer>Positions are rounded for display. The two views rotate together and fit independently. Spans are in unit edge lengths. Vertex labels stay the same across fits.</footer>
+</main>
+<dialog id="paper" aria-labelledby="noteTitle">
+<form method="dialog"><button>Close</button></form>
+<div class="eyebrow">DISK 1094</div>
+<h2 id="noteTitle">Research notes</h2>
+<p>The finite frame keeps 69 return loops and 12 boundary components. The open question is whether an entire infinite sheet can grow this way in three dimensions.</p>
+<h3>Reading the viewer</h3>
+<p>Blue and teal show retained triangles. Orange shows additions. The numbered vertices mark the center of a fan and the two points used for the dashed span. The linked cameras also respond to the arrow keys and + or −.</p>
+<p>Close 409 and Grow 410 compare successive stages. Test 251 shows the crossings in the latest fit. The Corners menu entries show rejected trials in the 2,105-face fit. Latest gains starts with the newest verified additions. The rim compares the 2,085-face fit with the latest frame.</p>
+<h3>Proof and verification</h3>
+<p>The integer replay checks edge lengths, tangencies, projected fans and all face pairs. The argument for passing to exact placements and separating returns awaits independent review.</p>
+<a href="https://github.com/minormobius/agent01/tree/claude/seven-frame-refit/seven/lab/refit/rim" target="_blank" rel="noopener">Latest witness and checks</a>
+<a href="https://github.com/minormobius/agent01/tree/claude/seven-frame-refit/seven/lab/refit/passage" target="_blank" rel="noopener">Fold test and movement bounds</a>
+<a href="https://github.com/minormobius/agent01/blob/claude/seven-frame-refit/seven/papers/p3/paper.pdf" target="_blank" rel="noopener">Refitting the sixth ring (PDF)</a>
+</dialog>
+<script>
+const data=@DATA@
+@RENDERER@
+@SCRIPT@
+</script>
+</body></html>
