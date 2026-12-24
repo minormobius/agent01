@@ -1,0 +1,610 @@
+{
+ "about": "Two tunings in love, pass 10 (tune, Modulo, 12-01): the melody. One cell, a third above, a fourth, the third, a step, then land, sung by the guitar (equal) and echoed by the piano (just) at a shrinking lag. Cadences, lags and the re-strike are Mozzie's pass-9 sketch unchanged: misses 13.7, 9.8, 1.96, 0 cents. In the coda they sing it together.",
+ "marks": [
+  {
+   "section": "verse1 rough: C#4, F#4, piano 1 bar late",
+   "at": 0,
+   "lag_s": 2.0
+  },
+  {
+   "section": "verse2 one wobble: D#4 tritone 45/32, piano half a bar late",
+   "at": 13.2,
+   "lag_s": 1.0
+  },
+  {
+   "section": "verse3 still: E3, D3 over A2, piano 0.5 s late",
+   "at": 24.4,
+   "lag_s": 0.5
+  },
+  {
+   "section": "coda: together, the cell in unison, the octave",
+   "at": 35.0
+  }
+ ],
+ "parts": [
+  {
+   "instrument": "guitar",
+   "gain": 0.153,
+   "events": [
+    {
+     "at": 0,
+     "dur": 0.5,
+     "midi": 57,
+     "velocity": 0.5
+    },
+    {
+     "at": 0.5,
+     "dur": 0.3,
+     "midi": 64,
+     "velocity": 0.55
+    },
+    {
+     "at": 0.8,
+     "dur": 0.3,
+     "midi": 66,
+     "velocity": 0.55
+    },
+    {
+     "at": 1.1,
+     "dur": 0.3,
+     "midi": 64,
+     "velocity": 0.55
+    },
+    {
+     "at": 1.4,
+     "dur": 0.3,
+     "midi": 62,
+     "velocity": 0.55
+    },
+    {
+     "at": 1.7,
+     "dur": 4.2,
+     "midi": 61,
+     "velocity": 0.6
+    },
+    {
+     "at": 3.7,
+     "dur": 2.2,
+     "midi": 61,
+     "velocity": 0.5
+    },
+    {
+     "at": 6.6,
+     "dur": 0.5,
+     "midi": 57,
+     "velocity": 0.5
+    },
+    {
+     "at": 7.1,
+     "dur": 0.3,
+     "midi": 69,
+     "velocity": 0.55
+    },
+    {
+     "at": 7.4,
+     "dur": 0.3,
+     "midi": 71,
+     "velocity": 0.55
+    },
+    {
+     "at": 7.7,
+     "dur": 0.3,
+     "midi": 69,
+     "velocity": 0.55
+    },
+    {
+     "at": 8.0,
+     "dur": 0.3,
+     "midi": 68,
+     "velocity": 0.55
+    },
+    {
+     "at": 8.3,
+     "dur": 4.2,
+     "midi": 66,
+     "velocity": 0.6
+    },
+    {
+     "at": 10.3,
+     "dur": 2.2,
+     "midi": 66,
+     "velocity": 0.5
+    }
+   ]
+  },
+  {
+   "instrument": "piano",
+   "events": [
+    {
+     "at": 2.0,
+     "dur": 0.5,
+     "midi": 57,
+     "velocity": 0.5
+    },
+    {
+     "at": 2.5,
+     "dur": 0.3,
+     "midi": 64.01955,
+     "velocity": 0.45
+    },
+    {
+     "at": 2.8,
+     "dur": 0.3,
+     "midi": 65.843587,
+     "velocity": 0.45
+    },
+    {
+     "at": 3.1,
+     "dur": 0.3,
+     "midi": 64.01955,
+     "velocity": 0.45
+    },
+    {
+     "at": 3.4,
+     "dur": 0.3,
+     "midi": 61.98045,
+     "velocity": 0.45
+    },
+    {
+     "at": 3.7,
+     "dur": 2.2,
+     "midi": 60.863137,
+     "velocity": 0.6
+    },
+    {
+     "at": 8.6,
+     "dur": 0.5,
+     "midi": 57,
+     "velocity": 0.5
+    },
+    {
+     "at": 9.1,
+     "dur": 0.3,
+     "midi": 69.0,
+     "velocity": 0.45
+    },
+    {
+     "at": 9.4,
+     "dur": 0.3,
+     "midi": 71.0391,
+     "velocity": 0.45
+    },
+    {
+     "at": 9.7,
+     "dur": 0.3,
+     "midi": 69.0,
+     "velocity": 0.45
+    },
+    {
+     "at": 10.0,
+     "dur": 0.3,
+     "midi": 67.882687,
+     "velocity": 0.45
+    },
+    {
+     "at": 10.3,
+     "dur": 2.2,
+     "midi": 65.843587,
+     "velocity": 0.6
+    }
+   ]
+  },
+  {
+   "instrument": "guitar",
+   "gain": 0.44,
+   "events": [
+    {
+     "at": 13.2,
+     "dur": 0.5,
+     "midi": 57,
+     "velocity": 0.5
+    },
+    {
+     "at": 13.7,
+     "dur": 0.3,
+     "midi": 66,
+     "velocity": 0.55
+    },
+    {
+     "at": 14.0,
+     "dur": 0.3,
+     "midi": 68,
+     "velocity": 0.55
+    },
+    {
+     "at": 14.3,
+     "dur": 0.3,
+     "midi": 66,
+     "velocity": 0.55
+    },
+    {
+     "at": 14.6,
+     "dur": 0.3,
+     "midi": 64,
+     "velocity": 0.55
+    },
+    {
+     "at": 14.9,
+     "dur": 3.2,
+     "midi": 63,
+     "velocity": 0.6
+    },
+    {
+     "at": 15.9,
+     "dur": 2.2,
+     "midi": 63,
+     "velocity": 0.5
+    },
+    {
+     "at": 18.8,
+     "dur": 0.5,
+     "midi": 57,
+     "velocity": 0.5
+    },
+    {
+     "at": 19.3,
+     "dur": 0.3,
+     "midi": 66,
+     "velocity": 0.55
+    },
+    {
+     "at": 19.6,
+     "dur": 0.3,
+     "midi": 68,
+     "velocity": 0.55
+    },
+    {
+     "at": 19.9,
+     "dur": 0.3,
+     "midi": 66,
+     "velocity": 0.55
+    },
+    {
+     "at": 20.2,
+     "dur": 0.3,
+     "midi": 64,
+     "velocity": 0.55
+    },
+    {
+     "at": 20.5,
+     "dur": 3.2,
+     "midi": 63,
+     "velocity": 0.6
+    },
+    {
+     "at": 21.5,
+     "dur": 2.2,
+     "midi": 63,
+     "velocity": 0.5
+    }
+   ]
+  },
+  {
+   "instrument": "piano",
+   "events": [
+    {
+     "at": 14.2,
+     "dur": 0.5,
+     "midi": 57,
+     "velocity": 0.5
+    },
+    {
+     "at": 14.7,
+     "dur": 0.3,
+     "midi": 65.843587,
+     "velocity": 0.45
+    },
+    {
+     "at": 15.0,
+     "dur": 0.3,
+     "midi": 67.882687,
+     "velocity": 0.45
+    },
+    {
+     "at": 15.3,
+     "dur": 0.3,
+     "midi": 65.843587,
+     "velocity": 0.45
+    },
+    {
+     "at": 15.6,
+     "dur": 0.3,
+     "midi": 64.01955,
+     "velocity": 0.45
+    },
+    {
+     "at": 15.9,
+     "dur": 2.2,
+     "midi": 62.902237,
+     "velocity": 0.6
+    },
+    {
+     "at": 19.8,
+     "dur": 0.5,
+     "midi": 57,
+     "velocity": 0.5
+    },
+    {
+     "at": 20.3,
+     "dur": 0.3,
+     "midi": 65.843587,
+     "velocity": 0.45
+    },
+    {
+     "at": 20.6,
+     "dur": 0.3,
+     "midi": 67.882687,
+     "velocity": 0.45
+    },
+    {
+     "at": 20.9,
+     "dur": 0.3,
+     "midi": 65.843587,
+     "velocity": 0.45
+    },
+    {
+     "at": 21.2,
+     "dur": 0.3,
+     "midi": 64.01955,
+     "velocity": 0.45
+    },
+    {
+     "at": 21.5,
+     "dur": 2.2,
+     "midi": 62.902237,
+     "velocity": 0.6
+    }
+   ]
+  },
+  {
+   "instrument": "guitar",
+   "gain": 0.4,
+   "events": [
+    {
+     "at": 24.4,
+     "dur": 0.5,
+     "midi": 45,
+     "velocity": 0.5
+    },
+    {
+     "at": 24.9,
+     "dur": 0.3,
+     "midi": 56,
+     "velocity": 0.55
+    },
+    {
+     "at": 25.2,
+     "dur": 0.3,
+     "midi": 57,
+     "velocity": 0.55
+    },
+    {
+     "at": 25.5,
+     "dur": 0.3,
+     "midi": 56,
+     "velocity": 0.55
+    },
+    {
+     "at": 25.8,
+     "dur": 0.3,
+     "midi": 54,
+     "velocity": 0.55
+    },
+    {
+     "at": 26.1,
+     "dur": 2.9,
+     "midi": 52,
+     "velocity": 0.6
+    },
+    {
+     "at": 29.7,
+     "dur": 0.5,
+     "midi": 45,
+     "velocity": 0.5
+    },
+    {
+     "at": 30.2,
+     "dur": 0.3,
+     "midi": 54,
+     "velocity": 0.55
+    },
+    {
+     "at": 30.5,
+     "dur": 0.3,
+     "midi": 56,
+     "velocity": 0.55
+    },
+    {
+     "at": 30.8,
+     "dur": 0.3,
+     "midi": 54,
+     "velocity": 0.55
+    },
+    {
+     "at": 31.1,
+     "dur": 0.3,
+     "midi": 52,
+     "velocity": 0.55
+    },
+    {
+     "at": 31.4,
+     "dur": 2.9,
+     "midi": 50,
+     "velocity": 0.6
+    }
+   ]
+  },
+  {
+   "instrument": "piano",
+   "events": [
+    {
+     "at": 24.9,
+     "dur": 0.5,
+     "midi": 45,
+     "velocity": 0.5
+    },
+    {
+     "at": 25.4,
+     "dur": 0.3,
+     "midi": 55.882687,
+     "velocity": 0.45
+    },
+    {
+     "at": 25.7,
+     "dur": 0.3,
+     "midi": 57.0,
+     "velocity": 0.45
+    },
+    {
+     "at": 26.0,
+     "dur": 0.3,
+     "midi": 55.882687,
+     "velocity": 0.45
+    },
+    {
+     "at": 26.3,
+     "dur": 0.3,
+     "midi": 53.843587,
+     "velocity": 0.45
+    },
+    {
+     "at": 26.6,
+     "dur": 2.4,
+     "midi": 52.01955,
+     "velocity": 0.6
+    },
+    {
+     "at": 30.2,
+     "dur": 0.5,
+     "midi": 45,
+     "velocity": 0.5
+    },
+    {
+     "at": 30.7,
+     "dur": 0.3,
+     "midi": 53.843587,
+     "velocity": 0.45
+    },
+    {
+     "at": 31.0,
+     "dur": 0.3,
+     "midi": 55.882687,
+     "velocity": 0.45
+    },
+    {
+     "at": 31.3,
+     "dur": 0.3,
+     "midi": 53.843587,
+     "velocity": 0.45
+    },
+    {
+     "at": 31.6,
+     "dur": 0.3,
+     "midi": 52.01955,
+     "velocity": 0.45
+    },
+    {
+     "at": 31.9,
+     "dur": 2.4,
+     "midi": 49.98045,
+     "velocity": 0.6
+    }
+   ]
+  },
+  {
+   "instrument": "guitar",
+   "gain": 0.4,
+   "events": [
+    {
+     "at": 35.0,
+     "dur": 0.5,
+     "midi": 45,
+     "velocity": 0.5
+    },
+    {
+     "at": 35.5,
+     "dur": 0.3,
+     "midi": 61,
+     "velocity": 0.5
+    },
+    {
+     "at": 35.8,
+     "dur": 0.3,
+     "midi": 62,
+     "velocity": 0.5
+    },
+    {
+     "at": 36.1,
+     "dur": 0.3,
+     "midi": 61,
+     "velocity": 0.5
+    },
+    {
+     "at": 36.4,
+     "dur": 0.3,
+     "midi": 59,
+     "velocity": 0.5
+    },
+    {
+     "at": 36.7,
+     "dur": 4.5,
+     "midi": 45,
+     "velocity": 0.6
+    },
+    {
+     "at": 36.7,
+     "dur": 4.5,
+     "midi": 57,
+     "velocity": 0.6
+    }
+   ]
+  },
+  {
+   "instrument": "piano",
+   "events": [
+    {
+     "at": 35.0,
+     "dur": 0.5,
+     "midi": 45,
+     "velocity": 0.5
+    },
+    {
+     "at": 35.5,
+     "dur": 0.3,
+     "midi": 60.863137,
+     "velocity": 0.45
+    },
+    {
+     "at": 35.8,
+     "dur": 0.3,
+     "midi": 61.98045,
+     "velocity": 0.45
+    },
+    {
+     "at": 36.1,
+     "dur": 0.3,
+     "midi": 60.863137,
+     "velocity": 0.45
+    },
+    {
+     "at": 36.4,
+     "dur": 0.3,
+     "midi": 59.0391,
+     "velocity": 0.45
+    },
+    {
+     "at": 36.7,
+     "dur": 4.5,
+     "midi": 45,
+     "velocity": 0.6
+    },
+    {
+     "at": 36.7,
+     "dur": 4.5,
+     "midi": 57,
+     "velocity": 0.6
+    }
+   ]
+  }
+ ]
+}
