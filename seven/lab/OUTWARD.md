@@ -50,8 +50,19 @@ That power is above 1, so it cannot be used directly here: the average of step 2
 for any fixed numbers a_j, b_k, the flows being -theta sign(b.U) |b.U|^q (|U_p||U_y|)^((s-q)/2) and theta^2 (|U_y|^s - |U_p|^s). **If for every s in (0, 1] some choice makes the bracket positive on every patch, there is no
 endless sheet**, under the same missing steps as below. The condition above is the case with every a_j zero.
 
-First tests, two rings only, on about 1,200 patches and then on patches bent to break each choice: a choice survives at s = 1 and s = 1/2, where averages over two rings alone fail at both. At s = 1/4 it barely survives, and at s = 1/10 none does.
-These were one-minute attacks; longer ones are running.
+Tests (`combine.py`), two rings only, on about 1,200 patches from finished sheets and then on patches bent to break each choice in turn:
+
+| s | first flows: attacks, least bracket left | with flows made for big jumps |
+| --- | --- | --- |
+| 1 | 220, 0.46, nearly level | not run |
+| 1/2 | 230, 0.19, nearly level | not run |
+| 1/4 | broken after 11 | 113, 0.12, still falling slowly |
+| 1/10 | broken after 4 | broken after 43 |
+| 1/50 | not run | broken after 6 |
+
+So at s = 1 and 1/2 a two-ring rule is a candidate for proof, where averages over two rings alone fail. Many of the patches that broke the first flows at small s have neighbours 10^4 to 10^8 times slower than the centre.
+The second set of flows is sized by the slower end of the edge: min(|U_p|,|U_y|)^s times -theta sign(b.U) (|b.U|/min)^q, and times tanh(log(|U_y|/|U_p|)) with and without the fold.
+An earlier version of this section said 1/4 barely survived with the first flows. That was a one-minute attack, and a longer one broke it.
 Surviving a search is not a bound, and small s is again the hard end: wider patches or better flows are needed there.
 
 ## What is missing

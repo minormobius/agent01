@@ -245,7 +245,8 @@ def mend(M, x, U, a):
     for _ in range(40):
         A, r, s, d, w = M.rows(x, U); q = (d * w).sum(1) / s            # only the lengths are held: the field is mended while the layer grows
         y, m = programme(M, x, U, L, q, rho, .3 * a.cap, a.gap)
-        y = y and settle(M, *y, L, q); m = M.margins(*y).min() if y else -9
+        p = y; y = p and settle(M, *p, L, q); m = M.margins(*y).min() if y else -9
+        if p and m <= g + 1e-6: y = settle_kept(M, *p, L, q, M.margins(*p).min() - 1e-3); m = M.margins(*y).min() if y else -9
         if m <= g + 1e-6:
             rho /= 2
             if rho < 1e-3: break
@@ -298,6 +299,8 @@ def grow(a):
             if n >= a.upto: return
             for eps in ((.1, .05, .02, .01, .2) if not a.gap else (.05, .03, .02, .01, .005)):
                 M1, x1, U1 = bud(x, U, n, eps); mm = M1.margins(x1, U1).min()
+                gap_of(M1, x1)                                                  # sets up the contact search
+                if a.gap and M1.mesh.crossings(x1): continue                # lower tips instead: mending is slow and does not undo a crossing
                 if mm <= .1 * a.cap: x1, U1, mm = mend(M1, x1, U1, a)
                 if mm > 0 and all(M1.turns(x1, U1)) and (not a.gap or (gap_of(M1, x1) > 1e-4 and not M1.mesh.crossings(x1))): break
             else: say(f'  cannot bud layer {n + 1}: margin {mm:.1e}, turns {M1.turns(x1, U1)}'); status(state='no bud', layers=n, margin=best); return

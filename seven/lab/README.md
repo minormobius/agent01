@@ -491,6 +491,7 @@ Floating point: not yet an exact certificate like those in Codex's frames.
   anything in it. At four rings the best found is 0.38, at five 0.07.
 - **Eight rings if parts may cross.** On runners `side.py --gap 0` finished eight full rings, 15,435 triangles, margin 0.108, with a steady speed-up of about 8 times a ring. So nothing local jams the grower;
   without crossings it is distant parts that squeeze.
+- **`combine.py`** attacks the stronger condition in `OUTWARD.md`, which adds the edge flow of Codex's Paper 2: `python3 combine.py 0.5 9 1` (power, minutes, seed).
 - **Where this might lead: `OUTWARD.md`.** Layers of an endless sheet share a limited space, so around its typical corners the gap to the next layer cannot grow outward on average. How strict that is depends on a power s that
   belongs to the sheet. Four rings out the best patches meet it for every s; five out, only for small s so far (met at 1/4, not at 1), crossings allowed. A sketch with named gaps, not a proof.
 - **Room.** The two finished disks are kept as `sheets/side_5.json` and `side_5b.json`. On the same 847 triangles Codex's frame has a margin of 0.0000097 and a gap of
