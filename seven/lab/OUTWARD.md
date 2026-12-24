@@ -117,8 +117,9 @@ If the neighbours' speeds are let loose from each other (6 numbers and seven fre
 
 With J linear in the fold the rule splits, as in Paper 2: the fold at a ray is an inclination in the triangle after it plus one in the triangle before, the longitudes add to 2 pi, and any function H of the shared far corner's velocity cancels between the two triangles that meet there.
 Then it is enough to have one inequality for a single triangle, with five numbers. On 900 real corners the seven triangle values add up to the corner rule to 1.4e-10. `triangle.py` looks for such a rule, with 164 terms.
-**Open.** With H a function of the speed alone none exists at s = 1. With H a function of the whole velocity a rule at s = 1 passed the first attacks twice, and each time a heavier one broke it (least -0.02, then -0.008). At Paper 2's proved power 19/12 the search finds a rule that held on 1.6 million triangles.
-At a pole (velocity along an edge) H can depend on the direction of approach, so a proof needs a limit argument there.
+**Open.** With H a function of the speed alone none was found at s = 1. With H a function of the whole velocity (164 terms) rules at s = 19/12, 1 and 0.9 survived the search and then **all broke** under a separate attack aimed at the extremes: at s = 1 a value of -0.025, at 0.9 -0.013, and -0.014 even at Paper 2's proved power 19/12.
+Most breaks found lie near a pole, where the velocity points almost along an edge. There the inclinations and the longitude swing with the direction of approach, and only the angle between the two velocities, seen along the edge, can follow it. The basis had no such term, and the search hardly sampled there.
+`triangle.py` now has both; results to come. (Paper 2's theorem is about whole corners and is not touched by this: what failed is a rule of ours for single triangles.)
 
 A triangle rule, if there is one, is the kind of statement interval arithmetic can settle. Proved for all s in [c, 1], such a rule would show that a sheet as in the claim has s0 < c. Small s is the hard end, and needs more than one corner.
 

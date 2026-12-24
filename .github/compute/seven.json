@@ -1,6 +1,6 @@
 {
  "run": "out-8",
- "why": "Runs after out-7. (1) corner.py: is there a rule on one corner of seven triangles (13 numbers) that OUTWARD.md's edge flows can use, at s = 1 down to 0.15? (2) triangle.py: does it split into one inequality per triangle (5 numbers), which a computer could settle rigorously? s = 19/12 is Codex's proved case, as a check. (3) The clean seventh rings and the two four-dimensional chains go on from where out-7 leaves them.",
+ "why": "Runs after out-7. (1) corner.py: is there a rule on one corner of seven triangles (13 numbers) that OUTWARD.md's edge flows can use, at s = 1 down to 0.15? (2) triangle.py: does it split into one inequality per triangle (5 numbers), which a computer could settle rigorously? s = 19/12 is Codex's proved case, as a check. (3) The clean seventh rings and the two four-dimensional chains go on from where out-7 leaves them. Queued again on 24 December with a triangle.py that samples near the poles and has terms for them: the first version's rules all broke there.",
  "minutes": 330,
  "groups": [
   {
