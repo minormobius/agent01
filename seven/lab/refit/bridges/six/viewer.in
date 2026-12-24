@@ -55,7 +55,7 @@ nav button{padding:8px 10px}
 @media(max-width:740px){
  nav>button{flex:1}nav button{font-size:.83rem;padding:7px 4px}
  #fits,.choose{width:100%}
- #fits button,.choose button{flex:1}
+ #fits button,.choose button{flex:1} #fits button{white-space:normal;padding:6px 3px;min-width:0}
  #spanControls p{margin-left:0}
 }
 </style></head><body>
@@ -64,12 +64,12 @@ nav button{padding:8px 10px}
 <div class="intro"><div>
 <div class="eyebrow">REPEATING FRAMES</div>
 <h1>Growing ring six</h1>
-<p>Two five-ring disks, each refitted with every bridge still attached.</p></div>
+<p>Two five-ring disks, each refitted with every bridge still attached. <a href="complete.html">See complete disks with new bridges →</a></p></div>
 <div class="progress"><strong id="total"></strong> / 1,393 faces
 <div class="track"><div id="fill"></div></div></div></div>
 <nav aria-label="Choose a disk and detail">
 <button id="a">Disk A · 31 bridges</button><button id="b">Disk B · 33 bridges</button>
-<div id="fits"><button id="room">Full margin</button><button id="reach">Full gap</button><button id="front">Frontier</button></div>
+<div id="fits"><button id="room">Full margin</button><button id="reach">Full gap</button><button id="front">Earlier</button><button id="advance">Latest</button></div>
 <div class="choose"><button id="gap">Closest pair</button><button id="fan">Rim fan</button><button id="motion">Required moves</button></div></nav>
 <section id="frames" aria-label="Linked three-dimensional views">
 <figure><figcaption><span id="whole"></span><span id="size"></span></figcaption>
@@ -99,12 +99,12 @@ nav button{padding:8px 10px}
 <select id="site" aria-label="Rim vertex"></select><button id="next" aria-label="Next vertex">→</button></div>
 <button id="missing">Next open fan</button><button id="zoom">See in 3D ↑</button>
 <span id="active"></span></div></section>
-<footer><p>Full margin preserves both original bounds. Full gap keeps the original clearance with a smaller normal margin. Frontier shows the most faces reached on each disk. The three fits can close different fans. Each bridge already contributed four sixth-ring faces. Its middle lies outside the six-ring target. The positions and motions were free to change during growth. Both frames still have boundary. The infinite three-dimensional problem remains open.</p>
+<footer><p>Full margin preserves both original bounds. Full gap keeps the original clearance with a smaller normal margin. Earlier and Latest keep every bridge. Latest extends Earlier with a larger gap. The other fits can close different fans. Each bridge already contributed four sixth-ring faces. Its middle lies outside the six-ring target. The positions and motions were free to change during growth. Both frames still have boundary. The infinite three-dimensional problem remains open.</p>
 <a href="bridges.html">Inspect the starting bridges</a> · <a href="https://github.com/minormobius/agent01/tree/claude/seven-frame-refit/seven/lab/refit/bridges/six">Proof notes and integer checks</a></footer>
 </main><script>
 const data=@SCENES@
 @RENDER@
-let fit=2,move=0,name,s,selected,mode,overview,detail,indices,annotations,counts,lines=[]
+let fit=3,move=0,name,s,selected,mode,overview,detail,indices,annotations,counts,lines=[]
 const layers=[true,true,true],buttons=['disk','links','addedFaces']
 let labels=true
 const fmt=n=>n.toLocaleString('en-US'),dec=n=>(n/1e6).toFixed(6)
@@ -193,7 +193,7 @@ function prepare(){
  for(const [i,b] of [...el('map').children].entries())b.setAttribute('aria-current',String(mode==='fan'&&selected===rim[i]))
  el('site').value=String(selected)
  text('active',mode==='fan'?'Vertex '+selected+' · '+counts[selected]+' of 7':mode==='motion'?'Showing a required move':'Showing the closest pair')
- const hash='#'+name+'-'+(mode==='fan'?selected:mode==='motion'?'move'+(move+1):'gap')+['','-reach','-front'][fit]
+ const hash='#'+name+'-'+(mode==='fan'?selected:mode==='motion'?'move'+(move+1):'gap')+['','-reach','-front','-advance'][fit]
  if(location.hash!==hash)history.replaceState(null,'',hash)
  orbit.change()
 }
@@ -215,14 +215,14 @@ function choose(i){
 }
 function openDisk(id,site){
  name=id;s=data[id][fit];counts=Array(s.P.length).fill(0)
- for(const [k,key] of ['room','reach','front'].entries())press(key,k===fit)
+ for(const [k,key] of ['room','reach','front','advance'].entries())press(key,k===fit)
  move=Math.min(Math.max(0,move),s.moves.length-1)
  el('pair').replaceChildren()
  s.moves.forEach((r,j)=>el('pair').append(new Option((j+1)+' · '+r[1]+' ↔ '+r[2],j)))
- text('compared','More triangles than '+(fit===0?'Full gap':fit===1?'Full margin':'Full gap'))
+ text('compared','More triangles than '+(fit===3?'Earlier':fit===1?'Full margin':'Full gap'))
  for(const f of s.T)for(const v of f)counts[v]++
  const other=Array(617).fill(0)
- for(const f of data[id][fit===1?0:1].T)for(const v of f)if(v<617)other[v]++
+ for(const f of data[id][fit===3?2:fit===1?0:1].T)for(const v of f)if(v<617)other[v]++
  el('map').replaceChildren();el('site').replaceChildren()
  for(const i of s.rim){
   const n=counts[i],b=document.createElement('button')
@@ -248,7 +248,7 @@ const orbit=camera('mesh',render,k=>{
 })
 for(const id of ['a','b'])el(id).onclick=()=>openDisk(id,mode==='fan'?selected:mode)
 buttons.forEach((id,k)=>el(id).onclick=()=>{layers[k]=!layers[k];prepare()})
-for(const [k,id] of ['room','reach','front'].entries())el(id).onclick=()=>{fit=k;move=0;openDisk(name,mode==='fan'?selected:mode)}
+for(const [k,id] of ['room','reach','front','advance'].entries())el(id).onclick=()=>{fit=k;move=0;openDisk(name,mode==='fan'?selected:mode)}
  function pair(j){move=(j+s.moves.length)%s.moves.length;choose('motion')}
  el('motion').onclick=()=>pair(0)
  el('nextPair').onclick=()=>pair(move+1)
@@ -269,8 +269,8 @@ el('next').onclick=()=>step(1);el('prev').onclick=()=>step(-1)
 el('missing').onclick=()=>step(1,true)
 el('zoom').onclick=()=>el('frames').scrollIntoView({block:'center'})
 function route(){
- const [,id,vertex,variant]=location.hash.match(/^#([ab])-(gap|\d{3}|move\d{1,3})(-reach|-front)?$/)||[]
- fit=!id||variant==='-front'?2:variant==='-reach'?1:0
+ const [,id,vertex,variant]=location.hash.match(/^#([ab])-(gap|\d{3}|move\d{1,3})(-reach|-front|-advance)?$/)||[]
+ fit=!id||variant==='-advance'?3:variant==='-front'?2:variant==='-reach'?1:0
  move=vertex?.startsWith('move')?+vertex.slice(4)-1:0
  openDisk(id||'a',vertex?.startsWith('move')?'motion':+vertex)
 }

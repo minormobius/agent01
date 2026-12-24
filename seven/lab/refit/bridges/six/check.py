@@ -191,7 +191,24 @@ def check(name, folder):
         labels, disk = patch(len(parent["X"]), list(map(tuple, parent["T"])))
         rows = limits(parent, z, labels, disk)
         assert meta["margin"] > 10000
-        if name == "side_5":
+        if folder.name == "advance":
+            prior = here / "frontier" / name
+            before = json.loads((prior / "frame.json").read_text())
+            prev_bounds = json.loads((prior / "bounds.json").read_text())
+            # Stable collar labels, including the old bridge interiors.
+            ids = z["ids"]
+            assert [ids[i] for f in T[: len(before["T"])] for i in f] == [
+                before["ids"][i] for f in before["T"] for i in f
+            ]
+            assert gap > prev_bounds["gap"] + 2
+            assert rows[0][:3] == (
+                (707379, 903, 1518) if name == "side_5" else (737429, 968, 1676)
+            )
+            assert sum(r[0] >= 100000 for r in rows) == (67 if name == "side_5" else 77)
+            assert (sixth, closed, gap) == (
+                (1236, 245, 48299) if name == "side_5" else (1210, 222, 46998)
+            )
+        elif name == "side_5":
             assert sixth == 1231 and closed == 241 and gap >= 44999
             assert rows[0][:3] == (682070, 903, 1517)
             assert sum(row[0] >= 100000 for row in rows) >= 71
@@ -207,6 +224,6 @@ def check(name, folder):
 
 
 if __name__ == "__main__":
-    for folder in (here, here / "reach", here / "frontier"):
+    for folder in (here, here / "reach", here / "frontier", here / "advance"):
         for name in ("side_5", "side_5b"):
             check(name, folder)

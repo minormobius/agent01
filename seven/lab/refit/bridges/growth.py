@@ -4,7 +4,7 @@ from walks import distances
 
 
 def rate(base, rows, thousandths):
-    adj = [set() for i in range(617)]
+    adj = [set() for i in range(1 + max(max(f) for f in base))]
     for a, b, c in base:
         for x, y in ((a, b), (b, c), (c, a)):
             adj[x].add(y)

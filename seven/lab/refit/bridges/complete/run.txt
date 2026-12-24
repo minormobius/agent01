@@ -1,0 +1,28 @@
+V E F 2175 5183 2936 rank 73 rims [13, 16, 21, 42, 113, 1353]
+Based circuits 73 longest 18 edges
+Six rings 2240 of 2240, seventh 292 of 3647
+Predecessor counts {0: 48, 1: 202, 3: 1131, 2: 794} right inverse bound 14532217682224886
+All squared length and tangency residuals below 1e-180
+Single turns. Squared chord derivative (2,7) in trillionths -1347884
+Max input differences per component 1.524E-12 1.616E-9
+Normal margin in millionths, all and added 54980 55299
+Gap below 8907 millionths at [345, 915, 932, 1513] with signed billionths [310587276, 689412724, -686712309, -313287691]
+Gap above 8906 millionths and above 9100 for added pairs. Nearby pairs 23435 separations 44609
+side_5 old strips too short 27 of 31 worst required move in millionths, strip, ends, steps (1455495, 8, 1217, 768, 2)
+side_5b old strips too short 33 of 33 worst required move in millionths, strip, ends, steps (3168909, 3, 1081, 743, 2)
+Growth base 1406 / 1000, minimum weight ratio in billionths 1006541648
+side_6 PASS
+V E F 2157 5144 2916 rank 72 rims [25, 26, 66, 187, 1236]
+Based circuits 72 longest 18 edges
+Six rings 2240 of 2240, seventh 288 of 3647
+Predecessor counts {0: 50, 1: 181, 2: 815, 3: 1111} right inverse bound 609386160691138332
+All squared length and tangency residuals below 1e-180
+Single turns. Squared chord derivative (2,7) in trillionths 4968315
+Max input differences per component 6.500E-11 3.759E-9
+Normal margin in millionths, all and added 18890 19199
+Gap below 21779 millionths at [598, 1576, 971, 1575] with signed billionths [102444060, 897555940, -47331937, -952668063]
+Gap above 21778 millionths and above 22300 for added pairs. Nearby pairs 23896 separations 44958
+side_5 old strips too short 27 of 31 worst required move in millionths, strip, ends, steps (1281021, 8, 1217, 768, 2)
+side_5b old strips too short 33 of 33 worst required move in millionths, strip, ends, steps (3207514, 3, 1081, 743, 2)
+Growth base 1406 / 1000, minimum weight ratio in billionths 1008047920
+side_6b PASS

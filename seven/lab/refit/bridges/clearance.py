@@ -61,7 +61,7 @@ def separated(a, b, width):
     return False
 
 
-def clearance(z, triangles, goal, added_goal):
+def clearance(z, triangles, goal, added_goal, initial=847):
     # Exact correction and rounding cost < 2/G in Euclidean norm per point.
     q = z["Q"]
     x = [tuple(v * G // q for v in p) for p in z["X"]]
@@ -70,7 +70,7 @@ def clearance(z, triangles, goal, added_goal):
     boxes = []
     near = tests = 0
     for i, f in enumerate(triangles):
-        width = (goal if i < 847 else added_goal) * (G // S) + 4
+        width = (goal if i < initial else added_goal) * (G // S) + 4
         box = [(min(d), max(d)) for d in zip(*(x[p] for p in f))]
         cells = list(product(*(range(a // G, b // G + 1) for a, b in box)))
         around = product(

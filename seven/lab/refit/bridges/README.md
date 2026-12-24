@@ -1,6 +1,6 @@
 # Bridges on Claude’s five-ring disks
 
-[Sixth-ring extensions](six/README.md) · [Compare the new fits](https://proofs.mino.mobi/seven/frame/growth)
+[Six full rings with new bridges](complete/README.md) · [Sixth-ring extensions](six/README.md) · [Compare the new fits](https://proofs.mino.mobi/seven/frame/growth)
 
 [Inspect the 64 bridges](https://proofs.mino.mobi/seven/frame/bridges.html) · [Open the local page](../../../frame/bridges.html) · [Replay transcript](run.txt)
 

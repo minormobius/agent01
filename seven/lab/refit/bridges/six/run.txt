@@ -102,3 +102,43 @@ Disjoint pairs forcing a move above 0.10, 0.20, 0.30, 0.40 [79, 59, 41, 19]
 Gap below 41999 millionths at [555, 1621, 1162, 1622] with signed billionths [15719486, 984280514, -30349105, -969650895]
 Gap above 41997 millionths and above 41997 for added pairs. Nearby pairs 20719 separations 37246
 frontier side_5b PASS
+Through ring six 971 of 2240, with 124 in ring six
+V E F 851 2024 1143 free rank 31 rims [168, 451]
+Based circuits 31 longest 16 edges
+Grown V E F 1718 4003 2255 rims [338, 903]
+Parent retained by elementary collapse. Cuts intact. Free rank 31
+Through six 2083 in sixth 1236 missing 157
+Fifth rim {2: 2, 4: 4, 5: 49, 6: 85, 7: 245} complete stars in frame 477
+Growth base 1378 / 1000
+Predecessor counts {0: 16, 1: 134, 2: 835, 3: 733} right inverse bound 4079886876730833698813
+All squared length and tangency residuals below 1e-180
+Single turns. Squared chord derivative (2,7) in trillionths -181977629
+Max displacement up to rounding, disk and bridge interiors in millionths 769791 1052420
+Normal margin above 10058 millionths
+Start obstructions [center, ends, span floor, motion bound, both on strips] [[248, 406, 844, 1894669, 81308, 1], [312, 510, 817, 1923065, 95506, 1], [348, 568, 683, 1900261, 84104, 0], [351, 573, 737, 1755211, 11579, 0]]
+Current obstructed two-face hinges [259, 280, 310, 348, 358, 376, 377, 463, 468, 474, 477, 508, 578]
+Largest necessary displacement in millionths, ends, span floor, steps, hinge 707379 903 1518 2414760 1 -1
+Disjoint pairs forcing a move above 0.10, 0.20, 0.30, 0.40 [67, 53, 41, 23]
+Gap below 48301 millionths at [728, 730, 893, 1492] with signed billionths [487841948, 512158052, -520650787, -479349213]
+Gap above 48299 millionths and above 48299 for added pairs. Nearby pairs 20799 separations 37615
+advance side_5 PASS
+Through ring six 979 of 2240, with 132 in ring six
+V E F 861 2050 1157 free rank 33 rims [22, 27, 77, 78, 139, 286]
+Based circuits 33 longest 16 edges
+Grown V E F 1717 3984 2235 rims [41, 48, 149, 168, 287, 570]
+Parent retained by elementary collapse. Cuts intact. Free rank 33
+Through six 2057 in sixth 1210 missing 183
+Fifth rim {2: 1, 3: 5, 4: 6, 5: 50, 6: 101, 7: 222} complete stars in frame 454
+Growth base 1388 / 1000
+Predecessor counts {0: 23, 1: 145, 3: 741, 2: 808} right inverse bound 316698816235180419850556
+All squared length and tangency residuals below 1e-180
+Single turns. Squared chord derivative (2,7) in trillionths -871647
+Max displacement up to rounding, disk and bridge interiors in millionths 702796 988989
+Normal margin above 10195 millionths
+Start obstructions [center, ends, span floor, motion bound, both on strips] [[250, 409, 638, 1923685, 95816, 0], [293, 479, 859, 1979544, 123746, 0]]
+Current obstructed two-face hinges [256, 283, 319, 434, 484, 589, 591]
+Largest necessary displacement in millionths, ends, span floor, steps, hinge 737429 968 1676 2474861 1 -1
+Disjoint pairs forcing a move above 0.10, 0.20, 0.30, 0.40 [77, 58, 42, 19]
+Gap below 47000 millionths at [585, 1671, 1191, 1670] with signed billionths [2208883, 997791117, -997791117, -2208883]
+Gap above 46998 millionths and above 46998 for added pairs. Nearby pairs 20960 separations 37526
+advance side_5b PASS

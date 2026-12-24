@@ -2,7 +2,7 @@
 
 [Explore the fits](https://proofs.mino.mobi/seven/frame/growth) · [Open offline](../../../../frame/growth.html) · [Starting frames](../README.md) · [Replay log](run.txt)
 
-**The new fits reach 1,231 and 1,206 of the 1,393 target faces in ring six.** The 31 bridges on A and 33 bridges on B keep their original attachment edges and every oriented triangle. Positions and velocity fields can adjust, including on the disk and inside the bridges. This gives a new realization of each extended frame. The parent and child need not be connected by a continuous motion. The log includes maximum displacements in the stored coordinate systems.
+**The latest fits reach 1,236 and 1,210 of the 1,393 target faces in ring six.** [Frames C and D](../complete/README.md) have six complete rings with different bridge attachments. The 31 bridges on A and 33 bridges on B keep their original attachment edges and every oriented triangle. Positions and velocity fields can adjust, including on the disk and inside the bridges. This gives a new realization of each extended frame. The parent and child need not be connected by a continuous motion. The log includes maximum displacements in the stored coordinate systems.
 
 | Fit | Ring six | Still missing | Through six | Closed fans | Gap, strict interval | Normal margin above |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -10,10 +10,14 @@
 | [A full margin](side_5/frame.json) | 1,058 | 335 | 1,905 | 157 | (0.053107, 0.053109) | 0.098471 |
 | [A full gap](reach/side_5/frame.json) | 1,114 | 279 | 1,961 | 173 | (0.053117, 0.053119) | 0.060998 |
 | [A frontier](frontier/side_5/frame.json) | 1,231 | 162 | 2,078 | 241 | (0.044999, 0.045001) | 0.010496 |
+| [A latest](advance/side_5/frame.json) | 1,236 | 157 | 2,083 | 245 | (0.048299, 0.048301) | 0.010058 |
 | [B start](../side_5b/frame.json) | 132 | 1,261 | 979 | 0 | (0.050311, 0.050312) | 0.10227 |
 | [B full margin](side_5b/frame.json) | 1,006 | 387 | 1,853 | 137 | (0.050379, 0.050381) | 0.102337 |
 | [B full gap](reach/side_5b/frame.json) | 1,061 | 332 | 1,908 | 152 | (0.050499, 0.050501) | 0.049998 |
 | [B frontier](frontier/side_5b/frame.json) | 1,206 | 187 | 2,053 | 219 | (0.041997, 0.041999) | 0.010033 |
+| [B latest](advance/side_5b/frame.json) | 1,210 | 183 | 2,057 | 222 | (0.046998, 0.047000) | 0.010195 |
+
+The latest fits keep the entire preceding frontier in its original face order, after identifying the same vertices by their collar labels. They add five more triangles on A and four on B. Their gaps recover to about 91.0% and 93.4% of their respective starts. The normal margins remain above 0.01. The [viewer](https://proofs.mino.mobi/seven/frame/growth) labels the two frontier stages Earlier and Latest.
 
 There are 847 faces in the first five rings. Ring six alone needs 1,393. The middle of a bridge lies outside this target. Each strip supplies four sixth-ring faces at its ends, so the starting counts are 124 and 132. The full-margin fits gain 934 and 874 more. The full-gap fits retain the starting gap at a smaller normal margin. The frontier fits gain another 117 and 145 faces compared with those fits while retaining about 85% and 83% of the starting clearance. The variants on each disk can fill different parts of the rim.
 
@@ -42,7 +46,7 @@ At 248 and 312 both ends are bridge vertices. This rules out completion of A wit
 
 **Missing unit edges.** For any required edge with both endpoints already present, the reverse triangle inequality forces at least one move of size $|d-1|/2$ or more. On [A](https://proofs.mino.mobi/seven/frame/growth#a-move1-front), vertices 903 and 1517 force a move greater than 0.682070. On [B](https://proofs.mino.mobi/seven/frame/growth#b-move1-front), vertices 968 and 1675 force a move greater than 0.739097. Vertex numbers refer to the compact indices within the selected fit.
 
-The checker takes disjoint pairs in descending order of their certified bounds, so the required moves count distinct vertices. For the two frontier fits, **at least 71 vertices on A and 79 on B must each move more than 0.1**. These lower bounds leave open the possibility of more extensive refits.
+The checker takes disjoint pairs in descending order of their certified bounds, so the required moves count distinct vertices. For the two frontier fits, **at least 71 vertices on A and 79 on B must each move more than 0.1**. For the latest fits, the corresponding counts are 67 and 77. On [A](https://proofs.mino.mobi/seven/frame/growth#a-move1-advance) the endpoints 903 and 1518 force a move above 0.707379. On [B](https://proofs.mino.mobi/seven/frame/growth#b-move1-advance) the endpoints 968 and 1676 force a move above 0.737429. All these lower bounds allow more extensive refits.
 
 For the strict bounds the checker floors stored distances in millionths. The difference from the exact distance is less than two millionths including the correction. For two-face gaps it uses the one-sided lower bound of the floor minus one millionth and the upper bound 1.732051 for $\sqrt{3}$. No numerical search for a particular rigid alignment enters the proof.
 
@@ -53,6 +57,8 @@ Starting from each checked frame, grow the abstract boundary by one annulus. Pro
 To get past the first stalls, rank candidate additions by fitted residual and choose batches with disjoint attachment vertices. Relax the whole surface, including the old disk and bridges. Inspect the worst residuals, remove problematic additions and refit. Increase the gap and corner thresholds in stages. Several fits can be valid on the same incidence data. These runs supply attainable lower bounds, with no optimality claim. The saved floating-point inputs reproduce the final refinement. Only the integer data enter the proof.
 
 For the frontier fits, apply gradually increasing penalties to missing edges and faces whose vertices are already present. Relax both the proposed faces and nearby obstacles. For each contact, project onto the closest pair of supporting convex combinations, allowing tangential motion. Remove crossings, over-turned fans and their unresolved neighboring additions from trial batches. Test further individual additions against the updated geometry. Reopen the gap in stages and correct the field. A small perturbation followed by another joint solve on B cleared a nearly flat predecessor triple before integer refinement.
+
+For the latest fits, release a neighborhood up to five mesh edges deep, including nearby parts of other folds. Test individual additions while allowing very small positive gaps. Restore clearance and the velocity margin in stages on the whole frame. Retain the previous fits for comparison.
 
 ## What the checks establish
 
@@ -76,10 +82,10 @@ From this directory run the following with Python 3.10 or later and assertions e
 The checker uses the standard library. The parent comparison to Claude’s original inputs is separate and can be replayed with `(cd .. && python3 -S replay.py)`. For optional reconstruction with NumPy and SciPy, in a disposable copy of this tree run
 
     script="$(cd ../../../../papers/p3 && pwd)/reconstruct.py"
-    for d in side_5 side_5b reach/side_5 reach/side_5b frontier/side_5 frontier/side_5b
+    for d in side_5 side_5b reach/side_5 reach/side_5b frontier/side_5 frontier/side_5b advance/side_5 advance/side_5b
     do
         (cd "$d" && OPENBLAS_NUM_THREADS=1 python3 "$script")
     done
     python3 -S check.py
 
-Reconstruction overwrites frame.json. The preceding integer checks are independent of the floating-point solver. These six extensions await independent review.
+Reconstruction overwrites frame.json. The preceding integer checks are independent of the floating-point solver. These eight extensions await independent review.

@@ -56,7 +56,7 @@ def build():
         .split('<a class="bridges"')[0]
     )
     scenes = {
-        k: [scene(v, folder) for folder in (here, here / "reach", here / "frontier")]
+        k: [scene(v, folder) for folder in (here, here / "reach", here / "frontier", here / "advance")]
         for k, v in (("a", "side_5"), ("b", "side_5b"))
     }
     return (
