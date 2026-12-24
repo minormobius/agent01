@@ -24,19 +24,19 @@ so small s is the hard case and may need a large k.
 
 `outward.py` searches shape and velocity together to make that mean small. Parts far apart may cross, which only makes it easier. Best found, with k + 1 rings:
 
-| corners at distance k | mean, s = 1 | s = 1/4 | s = 1/10 | geometric mean |
-| --- | --- | --- | --- | --- |
-| 2 | 0.17 | 0.15 | | |
-| 3 | 0.40 | 0.28 | | |
-| 4 | 0.92 | 0.44 | 0.35 | 0.29 |
-| 5 | 3.1 | 1.16 | 0.49 | 0.23 |
+| corners at distance k | mean, s = 1 | s = 1/4 | s = 1/10 |
+| --- | --- | --- | --- |
+| 2 | 0.14 | 0.03 | 0.005 |
+| 3 | 0.35 | 0.08 | 0.02 |
+| 4 | 0.92 | 0.44 | 0.35 |
+| 5 | 3.1 | 1.03 | 0.49 |
 
-Each entry is the least value seen, and different entries come from different patches. At k = 2 the margin floor was 0.01; below that row the least values had a floor of 0.001. At k = 5 four starts were used.
-A separate program, sharing no code, gives the same means for the saved patches (`sheets/outward_*.json`).
+Each entry is the least value seen, and different entries come from different patches. The margin floor was 0.001. The first two rows come from `outward.py chain`, which builds a patch ring by ring and pushes after each ring.
+It beat the earlier searches there by up to five times, so rows 4 and 5, where it has not finished, should be expected to fall too. A separate program, sharing no code, gives the same means for the saved patches (`sheets/outward_*.json`).
 
 **Correction, 2026-12-24.** The first version of this note said that no patch found met the condition at k = 5 for any s. A longer search then found one that does for small s: `sheets/outward_5_low.json`, 0.49 at s = 1/10.
 In two of the seven directions from its centre the gap dies away to about a thousandth, and in most of the others it grows: the lopsided patch an endless sheet would need. So at k = 5 the condition can be met for s = 1/10,
-and no patch found meets it for s = 1/4 or more. At k = 4 it can be met for every s. Whether the s that can be met keeps shrinking towards 0 as k grows is the question; one step is not a trend.
+and no patch found meets it at s = 1/4 (1.03, just over) or at s = 1 (3.1, well over). At k = 4 it can be met for every s. Whether the s that can be met keeps shrinking towards 0 as k grows is the question; one step is not a trend.
 
 ## What is missing
 

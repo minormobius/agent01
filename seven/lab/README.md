@@ -495,4 +495,4 @@ Floating point: not yet an exact certificate like those in Codex's frames.
     python3 side.py grow --upto 6 --seed 4 --gap 0.05 --out side/s4
     python3 side.py check ../../tmp/side/s4-0/side_5.json
     python3 flux.py sheets/side_6b.json 1,2,3 20
-    python3 outward.py sheets/outward_4.json 4 1 0.001 8
+    python3 outward.py chain --seed 1 --s 0.25 --upto 4 --minutes 20 --out outward/a

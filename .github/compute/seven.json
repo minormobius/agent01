@@ -1,32 +1,42 @@
 {
- "run": "side-5",
- "why": "Goes on from side-2 with a repaired side.py, same groups and flags. The start of a new ring used to fail on a deep disk: new corners faced the wrong way and swung past each other in narrow openings, and an hour of repair did not mend it. It replaces side-3 and side-4, which never started. Little room to one side is now won back before growing on, not only when stuck. Edges asked to grow by length led some corners through flat, where no small move can go on. Next to them the two four-dimensional chains go on. side.py grows sheets in ordinary space that can still be pushed to one side without stretching, which every large piece of an endless sheet must allow. Here two random starts reached five full layers with no crossing in about a minute and a half each. Three starts of three have since finished a sixth ring, two of them only just. Can a seventh be finished? near: gap held at 0.05. slim: gap 0.02 and half the margin. free: distant parts may cross (the easier question).",
+ "run": "out-1",
+ "why": "Must the gap to the next layer grow outward? seven/lab/OUTWARD.md: an endless sheet in ordinary space needs, for some power s in (0,1] and every k, patches whose mean of (gap k steps out / gap at the centre)^s is at most 1. outward.py builds patches ring by ring, shape and velocity searched together, distant parts allowed to cross, and pushes that mean down. Here it met the condition at k = 4 for every s tried and at k = 5 only for small s. Four random starts at each of four powers, out to k = 6: does the range of s that can be met keep shrinking? The two four-dimensional chains go on beside them.",
  "minutes": 330,
  "groups": [
   {
-   "name": "near",
+   "name": "one",
    "cmds": [
-    "python seven/lab/side.py grow --upto 8 --seed 4 --gap 0.05 --cap 0.1 --minutes 310 --out side/near4",
-    "python seven/lab/side.py grow --upto 8 --seed 5 --gap 0.05 --cap 0.1 --minutes 310 --out side/near5",
-    "python seven/lab/side.py grow --upto 8 --seed 6 --gap 0.05 --cap 0.1 --minutes 310 --out side/near6",
-    "python seven/lab/side.py grow --upto 8 --seed 7 --gap 0.05 --cap 0.1 --minutes 310 --out side/near7"
+    "python seven/lab/outward.py chain --seed 1 --s 1 --floor 0.001 --upto 6 --minutes 310 --out outward/one-1",
+    "python seven/lab/outward.py chain --seed 2 --s 1 --floor 0.001 --upto 6 --minutes 310 --out outward/one-2",
+    "python seven/lab/outward.py chain --seed 3 --s 1 --floor 0.001 --upto 6 --minutes 310 --out outward/one-3",
+    "python seven/lab/outward.py chain --seed 4 --s 1 --floor 0.001 --upto 6 --minutes 310 --out outward/one-4"
    ]
   },
   {
-   "name": "slim",
+   "name": "half",
    "cmds": [
-    "python seven/lab/side.py grow --upto 8 --seed 11 --gap 0.02 --cap 0.05 --minutes 310 --out side/slim11",
-    "python seven/lab/side.py grow --upto 8 --seed 12 --gap 0.02 --cap 0.05 --minutes 310 --out side/slim12",
-    "python seven/lab/side.py grow --upto 8 --seed 13 --gap 0.02 --cap 0.05 --minutes 310 --out side/slim13",
-    "python seven/lab/side.py grow --upto 8 --seed 14 --gap 0.02 --cap 0.05 --minutes 310 --out side/slim14"
+    "python seven/lab/outward.py chain --seed 5 --s 0.5 --floor 0.001 --upto 6 --minutes 310 --out outward/half-5",
+    "python seven/lab/outward.py chain --seed 6 --s 0.5 --floor 0.001 --upto 6 --minutes 310 --out outward/half-6",
+    "python seven/lab/outward.py chain --seed 7 --s 0.5 --floor 0.001 --upto 6 --minutes 310 --out outward/half-7",
+    "python seven/lab/outward.py chain --seed 8 --s 0.5 --floor 0.001 --upto 6 --minutes 310 --out outward/half-8"
    ]
   },
   {
-   "name": "free",
+   "name": "quarter",
    "cmds": [
-    "python seven/lab/side.py grow --upto 8 --seed 1 --gap 0 --cap 0.1 --minutes 310 --out side/free1",
-    "python seven/lab/side.py grow --upto 8 --seed 2 --gap 0 --cap 0.1 --minutes 310 --out side/free2",
-    "python seven/lab/side.py grow --upto 8 --seed 3 --gap 0 --cap 0.1 --minutes 310 --out side/free3"
+    "python seven/lab/outward.py chain --seed 9 --s 0.25 --floor 0.001 --upto 6 --minutes 310 --out outward/quarter-9",
+    "python seven/lab/outward.py chain --seed 10 --s 0.25 --floor 0.001 --upto 6 --minutes 310 --out outward/quarter-10",
+    "python seven/lab/outward.py chain --seed 11 --s 0.25 --floor 0.001 --upto 6 --minutes 310 --out outward/quarter-11",
+    "python seven/lab/outward.py chain --seed 12 --s 0.25 --floor 0.001 --upto 6 --minutes 310 --out outward/quarter-12"
+   ]
+  },
+  {
+   "name": "tenth",
+   "cmds": [
+    "python seven/lab/outward.py chain --seed 13 --s 0.1 --floor 0.001 --upto 6 --minutes 310 --out outward/tenth-13",
+    "python seven/lab/outward.py chain --seed 14 --s 0.1 --floor 0.001 --upto 6 --minutes 310 --out outward/tenth-14",
+    "python seven/lab/outward.py chain --seed 15 --s 0.1 --floor 0.001 --upto 6 --minutes 310 --out outward/tenth-15",
+    "python seven/lab/outward.py chain --seed 16 --s 0.1 --floor 0.001 --upto 6 --minutes 310 --out outward/tenth-16"
    ]
   },
   {
