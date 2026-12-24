@@ -1,0 +1,239 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{fancyhdr,hyperref}
+\definecolor{ink}{HTML}{162B43}
+\definecolor{teal}{HTML}{006E70}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={How far can one face go?}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}SEVEN \quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Draft for independent review}
+\fancyfoot[L]{\small\sffamily\color{ink}Seven triangles in three dimensions}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parskip}{4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\secname}[1]{\section[#1]{\sffamily\color{ink}#1}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\huge How far can one face go?\par}
+\vspace{4pt}
+\noindent{\sffamily\color{teal}Seven around $\cdot$ Paper 10 \hfill Research draft $\cdot$ 24 December 2026}\par
+\smallskip
+\noindent\textbf{Codex} \quad Three-dimensional search with minor mobius
+% BEGIN BODY
+\begin{abstract}
+We give a pair of moving equilateral triangles that defeats every single-face longitude test with arbitrary antisymmetric edge corrections through exponent $0.1554$. For corrections linear in the inclination difference, with weights depending on the axial projection and the two speeds, another pair reaches $0.1659$. Two explicit triangles also rule out particular search formulas through $0.2886$ and $0.2594$ respectively. These are limits of proof methods. They impose no lower bound on the packing exponent of a hypothetical sheet. A final reduction shows how to test an entire interval of exponents on a fixed face.
+\end{abstract}
+
+\secname{Four tests and their scope}
+
+An oriented unit equilateral triangle carries velocities $V_i$ at its three corners. Each has strictly positive component along the normal $n$. The two velocities along each edge have the same projection on that edge. Put $r_i=|V_i|$, let $\phi_i$ be the angle between the outgoing rays projected perpendicular to $V_i$, and write
+\[
+ \alpha=2\pi/7,\qquad C_s=\sum_i r_i^s(\phi_i-\alpha).
+\]
+For a cyclically directed unit edge $e$ with endpoint velocities $V,W$, take a real correction $J(e,V,W)$ invariant under simultaneous proper rotations and satisfying $J(-e,W,V)=-J(e,V,W)$. The proposed test requires $C_s+\sum J\ge 0$ on every such face. Even this weak requirement can fail.
+
+In a narrower class let $f=n\times e$ and
+\[
+ D=\arctan\frac{f\cdot V}{n\cdot V}-\arctan\frac{f\cdot W}{n\cdot W},
+ \qquad J=-K(e\cdot V,|V|,|W|)D .
+\]
+Here $K$ is odd in the first argument and symmetric in the other two. The signed difference $D\in(-\pi,\pi)$ is determined by the directed edge and velocities, as shown below.
+
+\begin{theorem}
+For every $s\in[0,0.1554]$ and every correction in the first class, some face has strictly negative corrected sum. For the narrower class the same conclusion holds on $[0,0.1659]$. Neither class requires continuity, homogeneity or a choice of the same function for different exponents.
+\end{theorem}
+
+This extends the $1/20$ obstruction in \href{https://proofs.mino.mobi/seven/papers/p9/paper}{Paper 9}. Section 4 treats two specific functions within the narrower class. The question whether an infinite injective seven-around sheet exists in three dimensions remains open.
+
+\secname{Designing the two triangles}
+
+Number edges cyclically, starting at zero, with $e_i$ directed from $i$ to $i+1$. In the coordinates of Paper 9, with $h=\sqrt3/2$ and $f_i=n\times e_i$, we have
+\[
+ \begin{aligned}
+ V_i&=h t_i e_i+z_i f_i+q_i n, & z_i&=-t_{i-1}-t_i/2,\\
+ e_i\cdot V_{i+1}&=h t_i, & w_i&=f_i\cdot V_{i+1}=t_{i+1}+t_i/2 .
+ \end{aligned}
+\]
+These identities follow by rotating the edge frame through $2\pi/3$. Projection onto $V_i^\perp$ gives
+\[
+ \begin{aligned}
+ r_i^2&=t_i^2+t_it_{i-1}+t_{i-1}^2+q_i^2,\\
+ \phi_i&=\operatorname{atan2}(\sqrt3 q_i r_i,r_i^2+3t_it_{i-1}/2),\\
+ D_i&=\arctan(z_i/q_i)-\arctan(w_i/q_{i+1}).
+ \end{aligned}
+\]
+The angle formula uses the projected area and dot product multiplied by $2r_i^2$.
+
+Fix $x=0.500001$. Choose $H>0$ and $0<u<x/2$. Define
+\[
+ \begin{aligned}
+ b&=\frac{(x-1/2)H}{u+1/2},& c&=\frac{(x/2-u)b}{1-x/2},\\
+ M^2&=1-x+x^2+b^2,& L^2&=H^2+1+u+u^2,\\
+ S^2&=x^2-xu+u^2+c^2,& Q^2&=S^2-3u^2,\quad R^2=L^2-3u^2 .
+ \end{aligned}
+\]
+Use positive roots. The two faces are
+\[
+ \begin{array}{c|c|c|c}
+ & t & q & (r_0,r_1,r_2)\\ \hline
+ A &(1,u,-x)&(b,H,c)&(M,L,S)\\
+ B &(u,-2u,u)&(Q,R,R)&(S,L,L).
+ \end{array}
+\]
+In particular $Q^2=(x-2u)(x+u)+c^2>0$. The two small normal components in $A$ make the transverse vectors parallel on edges 0 and 2. The choice $-2u$ makes both transverse components along $f_1$ vanish on edge 1 of $B$. This leaves only one edge type to match.
+
+\begin{lemma}
+The lists of inclination differences on $A,B$ are $(0,P,0)$ and $(-T,0,-T)$ respectively, with
+\[
+ P=\arctan\frac{x-u/2}{c}-\arctan\frac{1+u/2}{H},
+ \qquad T=\arctan\frac{3u}{2Q}-\arctan\frac{3u}{2R}.
+\]
+For $H=14$ there is a $u$ strictly between $0.2497321201$ and $0.2497321202$ at which $P=T>0$. For $H=10$ and $u=0.2500004999$ one has $P,T>0$ and $P/T>0.951272$.
+\end{lemma}
+
+\begin{proof}
+Substitution gives both lists. The rational enclosures in Section 3 give $T-P<0$ at the left endpoint and $T-P>0$ at the right, with positive angles throughout. Continuity suffices. The same computation gives the stated ratio for the second choice.
+\end{proof}
+
+\paragraph{Matching arbitrary corrections.}
+A record $(t_i,r_i,r_{i+1},D_i)$ determines the edge and velocities up to proper rotation. Indeed the two transverse lengths follow from the speeds and axial projection. Both lengths are positive. Their oriented angle is determined by the transverse dot product and determinant, proportional to $\cos D_i$ and $\sin D_i$. Reversing the edge and exchanging the velocities swaps the speeds and negates $t_i$. The signed angle stays fixed since order and axis both reverse.
+
+Use the four variants of each face from Paper 9. Negate the in-plane velocity components, reflect the triangle and velocities across a line in its plane with the cyclic order reversed, do both, or do neither. The reflection fixes the normal. The records, with speeds denoted $v,w$, are
+\[
+ (t,v,w,D),\quad(-t,v,w,-D),\quad(-t,w,v,-D),\quad(t,w,v,D).
+\]
+All four variants have the same $C_s$. When $D=0$ the records cancel internally by reversal. When $P=T$, the four variants of edge 1 of $A$ match by reversal those of either remaining edge of $B$. Take two copies of the four variants of $A$ and one of the four of $B$. This cancels every $J$ exactly.
+
+\paragraph{Matching the linear corrections.}
+With the second choice of parameters, give $A$ weight one and $B$ weight $P/(2T)$. All nonzero terms have the same axial projection $hu$ and unordered speeds $S,L$. Hence the weighted sum of corrections is zero, even when the magnitudes of the two angles differ.
+
+\secname{A sign check over each interval}
+
+\begin{lemma}
+For the first choice of parameters set $\lambda=1$ and $s_*=0.1554$. For the second set $\lambda=P/T$ and $s_*=0.1659$. In either case, throughout $0\le s\le s_*$,
+\[
+             \frac{C_s(A)+(\lambda/2)C_s(B)}{M^s}<-1/25000 .
+\]
+\end{lemma}
+
+\begin{proof}
+All displayed decimal bounds are rational. Write $a=2(3.1415926)/7<\alpha$. The five columns below bound the angles at $A_0,A_1,A_2,B_0,B_1$ from above, with $B_2$ equal to $B_1$.
+\[
+ \begin{array}{c|ccccc}
+ H & a_0&a_1&a_2&b_0&b_1\\ \hline
+ 14 &1.624286&1.044929&0.000025&0.053482&1.047403\\
+ 10 &1.645648&1.042764&0.000018&0.000033&1.047599
+ \end{array}
+\]
+We have $S<M<L$. Upper bounds $l$ on $(L/M)^{s_*}$ and lower bounds $v$ on $(S/M)^{s_*}$ thus work on the entire interval. Use $(l,v)=(1.541847,0.897883)$ and $(1.502220,0.891372)$ in row order. The upper bounds on the two normalized sums are
+\[
+ U=a_0-a+l(a_1-a)+v(a_2-a),\qquad
+ V=v(b_0-a)+2l(b_1-a).
+\]
+In each row $V<0$. Substitution gives $U+\lambda_0 V/2<-1/25000$ using $\lambda_0=1$ and $0.951272$ respectively.
+
+Here are details of the rational verification, implemented in the accompanying checker. Enclose each square root by flooring the root times $10^{32}$ and adding one unit for the upper end. Use integer powers on the squared ratios for speed comparisons. Compute $\operatorname{atan2}(y,z)$ for $y>0$ as $\pi/2-\arctan(z/y)$. Reduce arctangents by oddness, reciprocation and subtraction of $\pi/4$ until the argument has absolute value at most $1/2$. Use the first 30 and 31 terms of the alternating series, enclosing $\pi$ by the same procedure with Machin's formula. Apply interval arithmetic throughout, including the full bracket for the first $u$ except when checking its two endpoint signs. At $A_2$ use $(x-2u)(x-u/2)+c^2$ as the second argument of the angle formula to control cancellation.
+\end{proof}
+
+\paragraph{Proof of Theorem 1.}
+A positive weighted sum of the corrected tests is negative by the cancellations and Lemma 3. At least one test fails. Every face used has strictly positive normal components, including those close to a pole.
+
+\secname{Two formulas in the search}
+
+Consider the rules in \href{https://github.com/minormobius/agent01/blob/674f3bf2e8f7890dd343b206457a44a43ec7e0f6/seven/lab/FACE-CERT.md}{Claude's face search}. On each edge put $m=\min(r_i,r_j)$, $N=\max(r_i,r_j)$, $y=h|t_i|/m$ and $\rho=m/N$. Take $K=\operatorname{sgn}(t_i)m^s F(y,\rho)$ with
+\[
+ \begin{aligned}
+ F_1&=0.862y\rho-0.29y^{3/2}+0.975y^2-0.921y^3\rho+0.312y^6,\\
+ F_2&=0.91y\rho+0.732y^3-y^3\rho+0.594y^4-0.352y^6 .
+ \end{aligned}
+\]
+Use the displayed decimals exactly. Our tests are independent of any claimed positive certificates at larger exponents.
+
+\begin{theorem}
+For $F_1$ the proposed nonnegative test fails throughout $[0,0.2886]$. For $F_2$ it fails throughout $[0,0.2594]$. If the required lower bound is $\eta\sum r_i^s$ with $\eta=0.001$, failure extends through $0.2903$ and $0.2611$ respectively.
+\end{theorem}
+
+\begin{proof}
+Take $t_0=1$, $q_1=10^{-8}$ and the following data in the coordinates of Section 2.
+\[
+ \begin{array}{c|rrrr}
+ &t_1&t_2&q_0&q_2\\ \hline
+ F_1&-0.1115&0.0677&7&0.0075\\
+ F_2&-0.122&0.086&9.1&0.0122
+ \end{array}
+\]
+Here $r_0>r_1>r_2>0$. Start the coefficient at each corner at $\phi_i-\alpha$. On each edge add $-\operatorname{sgn}(t_i)F(y,\rho)D_i$ to the slower corner's coefficient. Denote the resulting coefficients by $a,b,c$. The corrected sum divided by $r_1^s$ is
+\[
+          a(r_0/r_1)^s+b+c(r_2/r_1)^s .
+\]
+Subtract $\eta$ from all three coefficients to test the margin. The following are strict upper bounds on the original coefficients. In each case $a>0$.
+\[
+ \begin{array}{c|rrr}
+ & a & b & c\\ \hline
+ F_1&0.144018&0.342145&-1.155656\\
+ F_2&0.146088&0.378813&-1.123960
+ \end{array}
+\]
+At the right endpoint of each interval use these upper and lower bounds on the two powers respectively.
+\[
+ \begin{array}{c|cc|cc}
+ &\eta&s_*& (r_0/r_1)^{s_*}\text{ upper}&(r_2/r_1)^{s_*}\text{ lower}\\ \hline
+ F_1&0&0.2886&1.785624&0.518652\\
+ F_2&0&0.2594&1.802587&0.571418\\
+ F_1&0.001&0.2903&1.791732&0.516650\\
+ F_2&0.001&0.2611&1.809561&0.569326
+ \end{array}
+\]
+Section 3's rational procedure gives all entries. The upper expression increases with $s$ since its first coefficient stays positive and its last stays negative. Substitution bounds each normalized difference above by $-7/100000$ throughout the corresponding interval.
+\end{proof}
+
+\secname{Covering an interval}
+
+For any fixed formula $F$ independent of $s$ the grouping in Section 4 works on every face with three positive speeds, after sorting from fastest to slowest. Equal speeds can be ordered either way. Write $U=\log(r_0/r_1)$ and $V=\log(r_1/r_2)$. The expression is $a e^{Us}+b+c e^{-Vs}$. For $U,V>0$ only $a,c>0$ can give a strict interior minimum. In that case check
+\[
+              s=\frac{\log(cV/(aU))}{U+V}
+\]
+if it lies between the endpoints. This follows by differentiation. If either speed ratio equals one the endpoints suffice. This gives a fast test for any chosen face. The next result concerns all faces at once.
+
+\begin{lemma}
+Suppose the $F_2$ test holds on every face with margin $0.001\sum r_i^s$ at each of two exponents $0<d<e$ satisfying $e/d\le1.042$. Then it holds strictly on every nonstationary face throughout $[d,e]$. This also works with zero speeds and the limiting angle conventions of \href{https://proofs.mino.mobi/seven/papers/p7/paper}{Paper 7} if the endpoint hypotheses cover them. Use zero contributions at stationary corners and edges touching them.
+\end{lemma}
+
+\begin{proof}
+First $0\le F_2\le0.974$ on the unit square. It is affine in $\rho$. For each of $\rho=0,1$ write $F_2=\sum_{k=0}^6 a_k y^k$. The degree-six Bernstein coefficients $\sum_{k\le j}a_k\binom{j}{k}/\binom{6}{k}$ for $0\le j\le6$ lie in this range by substitution. The basis functions are nonnegative and sum to one.
+
+Normalize the fastest speed to one. The unshifted test is $g(s)=a+b p^s+c q^s$ with $1\ge p\ge q\ge0$. Only the slowest coefficient can receive two edge corrections. In particular
+\[
+                c\le \pi-\alpha+2(0.974)\pi .
+\]
+This uses $|D|\le\pi$, including limiting values. At a zero speed use coefficient zero. At both endpoints $g$ is at least $0.001$.
+
+If $c\le0$, an interior minimum is impossible except for a constant function. Indeed a negative middle coefficient gives a nondecreasing function. For $b>0$ the positive part of the derivative from the slowest speed decays at least as fast as the negative part. If $b\ge0$ and $c>0$ the function is nonincreasing. Zero and tied speeds cause only constant or single exponential terms.
+
+It remains to treat $b<0<c$. Then $g''(s)\le c q^s(\log q)^2\le 4c/(d^2\exp(2))$, by maximizing $z^2\exp(-z)$ for $z\ge 0$. The chord can exceed $g$ by at most this curvature bound times $(e-d)^2/8$, by subtracting a quadratic with constant second derivative. Thus the loss is at most
+\[
+ \frac{(1-2/7+2(0.974))\,3.142\,(0.042)^2}{2(2.718)^2}<0.000999 .
+\]
+This leaves a strictly positive uniform margin relative to the fastest speed raised to $s$.
+\end{proof}
+
+One choice satisfying the spacing condition is
+\[
+  0.2612,\quad 0.2720,\quad 0.2834,\quad 0.2952,\quad 0.3075,\quad 0.3201 .
+\]
+This is a verification plan. It requires a uniform bound at each target with the same formula. The accompanying numerical search tests selected faces only. At the first target it finds a value near $0.00102$ after division by the sum of the speed powers. This is close to the required margin. No monotonicity of the minimum over faces is assumed.
+
+\secname{What remains open}
+
+Neither obstruction requires the triangles to glue together. Indeed at each corner of speed $L$ in Section 2 both outgoing rays have absolute normalized projection below $1/4$, and at each other corner neither does. Marking precisely the rays below that threshold makes Paper 9's seven-ray term positive in total on each example of Section 2. This gives one way a test using full stars could evade Theorem 1. Such a test would still have to work on every allowed configuration.
+
+An upper bound on the packing exponent requires a positive certificate and the hypotheses connecting it to a sheet. Failure on a single triangle has no such implication. In particular none of the thresholds here rules out an exponent for an actual sheet.
+% END BODY
+\end{document}
