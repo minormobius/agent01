@@ -65,7 +65,8 @@ A box is dropped when some corner has 3/4 - a^2 - b^2 + ab < 0 throughout, since
 | 0.95 | 1 | 25,829,571 | 0 |
 
 Each end is the double nearest to the decimal, and neighbouring slices share it. The double nearest 0.4 is a hair above 2/5, so s = 2/5 itself is not covered yet; hence "at most".
-A second rule for 0.3 to 0.4 is running: F = 2.741 x^1.5 rho - 0.798 x^1.5 rho^2 - 3 x^3 rho + 1.705 x^4 - 0.698 x^6 + 1.007 x^6 rho^2.
+Below 0.4, still running and not claimed: the same F on [0.36, 0.4], and F = 0.91 x rho + 0.732 x^3 - x^3 rho + 0.594 x^4 - 0.352 x^6 on [0.3, 0.36] (least sampled value 0.029 at 0.3).
+A first try there, F = 2.741 x^1.5 rho - 0.798 x^1.5 rho^2 - 3 x^3 rho + 1.705 x^4 - 0.698 x^6 + 1.007 x^6 rho^2, had more room than it could use: after 40 minutes and about 235 million boxes per slice only half of each was settled. Large coefficients that nearly cancel make the bounds loose.
 
 ## Checks so far
 
