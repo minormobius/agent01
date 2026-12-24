@@ -38,6 +38,22 @@ Separate searches still end at quite different values at k = 5 (at s = 1 from 2.
 In two of the seven directions from its centre the gap dies away to about a thousandth, and in most of the others it grows: the lopsided patch an endless sheet would need. So at k = 5 the condition can be met for s = 1/10,
 and since then at s = 1/4 too (0.76, `sheets/outward_5.json`). No patch found meets it at s = 1 (2.29). At k = 4 it can be met for every s. Whether the s that can be met keeps shrinking towards 0 as k grows is the question; one step is not a trend.
 
+## A stronger condition (2026-12-24): add the flow along edges
+
+Codex's Paper 2 (`../papers/p2/`, Theorem 2) proves that at every simple star with n.U >= 0 the outgoing edge scalars -theta f(b.U), with f(t) = sign(t)|t|^(19/12), add up to at least 0.007 |U|^(19/12).
+theta is the signed fold, b the unit edge, and the two ends of an edge cancel because U stretches no edge. A separate program finds at least 0.63 in place of 0.007 at all 617 full corners of each six-ring disk tried.
+
+That power is above 1, so it cannot be used directly here: the average of step 2 exists only for s <= 1. But an edge quantity of degree s that changes sign from end to end also averages to 0 under the same weight. So with s = s0
+
+    average over p of  [ sum_j a_j flow_j + sum_k b_k ( mean over distance k of (|U_y|/|U_p|)^s - 1 ) ]  =  0
+
+for any fixed numbers a_j, b_k, the flows being -theta sign(b.U) |b.U|^q (|U_p||U_y|)^((s-q)/2) and theta^2 (|U_y|^s - |U_p|^s). **If for every s in (0, 1] some choice makes the bracket positive on every patch, there is no
+endless sheet**, under the same missing steps as below. The condition above is the case with every a_j zero.
+
+First tests, two rings only, on about 1,200 patches and then on patches bent to break each choice: a choice survives at s = 1 and s = 1/2, where averages over two rings alone fail at both. At s = 1/4 it barely survives, and at s = 1/10 none does.
+These were one-minute attacks; longer ones are running.
+Surviving a search is not a bound, and small s is again the hard end: wider patches or better flows are needed there.
+
 ## What is missing
 
 - **A lower bound.** Every number above is an upper bound on the least mean. A better patch may exist. A proof needs a bound over all shapes, and the problem is not convex.
