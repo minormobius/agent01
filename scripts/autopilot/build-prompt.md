@@ -33,10 +33,10 @@ _Regenerated 2026-12-24 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-12-24, 100 members / 279 posts):
+**Neighborhood spark** (bisk 2026-12-24, 100 members / 310 posts):
 - Mood: Fair 🌤 (trust)
-- Distinctive words: simcluster, openai, enceladus
-- Top post: "not now, ancient demon head worth £100k" — @huwupy.kawaii.social
+- Distinctive words: openai, simcluster, anthropic
+- Top post: "OPENAI: Our son escaped again -- ANTHROPIC: (gritting teeth, raising voice) We have given up even the semblance of contr" — @segyges.bsky.social
 <!-- BRIEF_END -->
 
 ## Step 1 — Load context
