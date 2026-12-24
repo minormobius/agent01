@@ -163,6 +163,10 @@ async function evolution() {
 
 async function art(key) {
   const main = document.querySelector('main');
+  if (key === 'couriers') {
+    main.append(await load('/vent/sea/neighborhoods/mouth/couriers/krill.svg'));
+    return;
+  }
   if (key === 'insulation') {
     main.append(await load('/vent/sea/neighborhoods/mouth/insulation/duct.svg'));
     return;

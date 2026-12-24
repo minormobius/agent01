@@ -99,3 +99,7 @@ The open-water filter calculation does not resolve wake mixing, flow diverted ar
 ## Can an older mineral trunk keep feeding the colony?
 
 [Heat in the living trunk](https://eu.mino.mobi/vent/sea/neighborhoods/mouth/insulation/) compares 12 evolved lineages at B04 under five wall rules and three water supplies. [Methods and reproduction](INSULATION.md) cover the growth histories and the local temperature needed to pay skin upkeep.
+
+## Can krill pay for a meal in minerals?
+
+[Krill couriers](https://eu.mino.mobi/vent/sea/neighborhoods/mouth/couriers/) tests the next lift at B04 under prescribed CO₂ return and external calcite delivery. [Methods and reproduction](COURIERS.md) cover the 24 mature colony snapshots, chemical table extension, interpolation test and equal-volume mineral screen.

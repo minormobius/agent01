@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Krill couriers · Europa Atlas</title>
+    <!-- Share card -->
+    <link rel="canonical" href="https://eu.mino.mobi/vent/sea/neighborhoods/mouth/couriers/" />
+    <meta name="description" content="A vent colony has food to spare. Could a shoal earn its meals by carrying stone? Test carbon and mineral exchange on a simulated Europa." />
+    <meta property="og:site_name" content="Europa Atlas" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eu.mino.mobi/vent/sea/neighborhoods/mouth/couriers/" />
+    <meta property="og:title" content="Krill couriers · Europa Atlas" />
+    <meta property="og:description" content="A vent colony has food to spare. Could a shoal earn its meals by carrying stone? Test carbon and mineral exchange on a simulated Europa." />
+    <meta property="og:image" content="https://eu.mino.mobi/share/couriers.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A translucent grazer carrying amber grains among its legs." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Krill couriers · Europa Atlas" />
+    <meta name="twitter:description" content="A vent colony has food to spare. Could a shoal earn its meals by carrying stone? Test carbon and mineral exchange on a simulated Europa." />
+    <meta name="twitter:image" content="https://eu.mino.mobi/share/couriers.jpg" />
+    <meta name="twitter:image:alt" content="A translucent grazer carrying amber grains among its legs." />
+    <!-- /Share card -->
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="../insulation/style.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="/">Europa Atlas</a><a href="../insulation/">← Living trunk</a></nav>
+      <div class="intro">
+        <div>
+          <div class="tag">Rook Rift &nbsp; / &nbsp; B04 &nbsp; / &nbsp; Simulation</div>
+          <h1>Krill couriers</h1>
+          <p>
+            This colony has food to spare. It needs stone. Could a shoal earn its meals by bringing mineral
+            grains to the vent?
+          </p>
+        </div>
+        <img
+          class="duct"
+          width="540"
+          height="290"
+          src="krill.svg"
+          alt="A hypothetical translucent grazer with mineral grains caught among its legs."
+        />
+      </div>
+      <p id="status" role="status">Loading the vent budgets…</p>
+      <noscript>Enable JavaScript to run the exchange.</noscript>
+      <div id="lab" hidden>
+        <div class="panel">
+          <div class="controls">
+            <label
+              >Wall at six years<select id="wall">
+                <option value="late">Insulated</option>
+                <option value="standard">Original</option>
+              </select></label
+            >
+            <label>Lineage<select id="seed"></select></label>
+            <a id="thermal" href="../insulation/">Trace this wall’s heat →</a>
+          </div>
+          <div class="ledger">
+            <div><small>Organic surplus</small><strong id="surplus" class="ice"></strong></div>
+            <div><small>Shoal ration</small><strong id="meal"></strong></div>
+            <div><small>Stone still needed</small><strong id="gap" class="warm"></strong></div>
+          </div>
+          <p class="caption" id="accounts"></p>
+          <div class="experiment">
+            <div>
+              <h2>What comes back?</h2>
+              <label class="slider" for="cargo"
+                ><span>Grains kept per adult per day</span><output id="weight" for="cargo"></output>
+                <input type="range" id="cargo" min="0" max="500" value="200" step="5" />
+              </label>
+              <label class="slider" for="return"
+                ><span>Meal carbon exhaled at wall</span><output id="percent" for="return"></output>
+                <input type="range" id="return" min="0" max="10" value="5" step="0.1" />
+              </label>
+              <p class="explain">
+                Only CO₂ that enters the wall water counts. Cargo is dry calcite gathered elsewhere and
+                successfully bonded here.
+              </p>
+              <div class="buttons">
+                <button id="away">Breathe elsewhere</button><button id="none">No grains</button
+                ><button id="reset">Reset</button>
+              </div>
+            </div>
+            <div class="visual">
+              <div class="legend">
+                <span class="ice"><i></i>With grains</span><span class="warm"><i></i>CO₂ only</span
+                ><span><i></i>No krill</span>
+              </div>
+              <svg
+                id="chart"
+                viewBox="0 0 420 206"
+                role="img"
+                aria-label="Net calcite per day against the share of meal carbon returned as carbon dioxide"
+              ></svg>
+            </div>
+          </div>
+          <div class="outcome" aria-live="polite">
+            <div>
+              <small>Wait for next 3 mm</small>
+              <div id="wait"></div>
+            </div>
+            <p id="result"></p>
+          </div>
+        </div>
+        <div class="split">
+          <section>
+            <h2>One more lift</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Exchange</th>
+                  <th>Calcite g/day</th>
+                  <th>Days left</th>
+                </tr>
+              </thead>
+              <tbody id="trials"></tbody>
+            </table>
+            <p class="explain">
+              A negative rate means the colony loses stone. The last row doubles the assumed local capture
+              fraction from 23% to 46%, with no krill or added cost.
+            </p>
+          </section>
+          <section>
+            <h2>Why CO₂ can hurt</h2>
+            <p id="where"></p>
+            <p id="parcel"></p>
+            <p>
+              Carbonate ions help build calcite. At fixed alkalinity, adding CO₂ can lower pH and reduce
+              those ions. A wall can start to dissolve even as total dissolved carbon rises.
+              <a href="https://oceanacidification.noaa.gov/what-is-ocean-acidification/"
+                >Ocean chemistry →</a
+              >
+            </p>
+            <p id="count" class="explain"></p>
+          </section>
+        </div>
+        <section class="panel alternative">
+          <div class="row">
+            <h2>Another skeleton?</h2>
+            <label
+              >Fraction recovered<select id="recovery">
+                <option value="1">1%</option>
+                <option value="10" selected>10%</option>
+                <option value="25">25%</option>
+                <option value="100">100%</option>
+              </select></label
+            >
+          </div>
+          <p id="volume"></p>
+          <table>
+            <thead>
+              <tr>
+                <th>Material</th>
+                <th>g/day</th>
+                <th>Kept<br />µmol/kg</th>
+                <th>Feed<br />µmol/kg</th>
+              </tr>
+            </thead>
+            <tbody id="substitute"></tbody>
+          </table>
+          <p class="explain">
+            Feed is the required supply of CaCO₃, SiO₂ or Mg(OH)₂ equivalents per kg of wall water. Recovery
+            includes availability, capture and retention. These targets assume equal solid volume. They say
+            nothing about actual solubility, strength or insulation.
+          </p>
+          <div class="split">
+            <div>
+              <h3>Silica ribs</h3>
+              <p>
+                Earth’s <a href="https://www.nature.com/articles/s41563-020-0798-1">glass sponges</a> build
+                braced lattices from hydrated silica. Our calculation uses dense dry SiO₂ as a reference. A
+                porous lattice might need less material, but a duct still needs a seal.
+              </p>
+            </div>
+            <div>
+              <h3>Brucite and calcite</h3>
+              <p>
+                At <a href="https://doi.org/10.1016/j.gca.2006.04.016">Lost City</a>, alkaline vent fluid
+                mixing with seawater builds mixed mineral chimneys. Brucite would require a source of
+                magnesium and sufficiently alkaline water. Neither is guaranteed here.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section>
+        <h2>What if they really pollinate?</h2>
+        <p>
+          On Earth,
+          <a href="https://doi.org/10.1126/science.abo6661">isopods carry red algal sex cells</a> on their
+          bodies.
+          <a href="https://pubmed.ncbi.nlm.nih.gov/27641768/">Antarctic krill ingest rock particles</a> and
+          redistribute iron. Imagine a feeding fringe that traps grit and brushes reproductive cells onto a
+          visitor. The next vent could receive both a building material and a founder. This experiment tests
+          the material budget. Reproduction and animal routes remain open questions.
+        </p>
+      </section>
+      <details>
+        <summary>Methods, assumptions and checks</summary>
+        <p>
+          These are invented animals at a simulated Europan vent. We reuse the twelve
+          <a href="../?form=evolve&amp;seed=978">evolved root programs</a> at B04 in the year 250 terrace.
+          Each grows twice for six years, with a 2 mm reference wall or an extra 0.5 mm behind the last 15
+          cm. The source head is 30 Pa, uptake 18% and the current 8.35 mm/s. Flow, feeding and temperature
+          stay fixed until the next construction purchase.
+        </p>
+        <p>
+          The <a href="../../swim/">terrace simulation</a> pools grazing within a neighborhood. We use the
+          share assigned to B04 as a hypothetical service contract. Its 1,829 adult equivalents eat 4.56 g
+          of organic carbon per day, charged once against the new colony’s surplus. The shoal and its ration
+          come from the older ecology run. Available oxygen, behavior, mineral sources and population
+          dynamics could all change the result.
+        </p>
+        <p>
+          With no visitors the water starts at 4 °C, pH 8.5, 1 mmol dissolved inorganic carbon and 5 mmol
+          calcium per kg at 162 MPa. A fixed 300 µmol/kg is available to the organism. We vary how much of
+          the meal returns as neutral CO₂ in the wall water. It mixes uniformly and does not change the
+          uptake ceiling or total alkalinity before mineral reaction. The remaining meal carbon stays
+          outside this calculation.
+        </p>
+        <p>
+          For each 3 mm band we subtract respiratory CO₂ from local carbon drawdown. We interpolate signed
+          calcite deposition or dissolution at that skin temperature, then apply the existing capture,
+          repair and dissolution rules. Re-solving equilibrium after interpolating the chemical constants
+          changed rates by less than 0.005 g/day at 0% and 5% return and preserved the sign in all 24 cases.
+          Both calculations use the same salts and constants.
+        </p>
+        <p>
+          Grains are usable external mass after all transport and bonding losses. No credit is given for
+          removing stone from the host. The prescribed payload and return percentage are hypotheses. No
+          added extraction or carrying energy is charged. The estimate stops at the next lift, before any
+          change in geometry. It cannot predict lifetime height.
+        </p>
+      </details>
+      <footer>
+        <b>12 lineages · 2 walls · 1 simulated spring</b>
+        <p>
+          <a href="budget.csv" download>Snapshot budgets ↓ CSV</a> &nbsp; · &nbsp;
+          <a href="couriers.zip" download>Model, methods and data ↓ ZIP</a>
+        </p>
+        <a href="../">Grow a vent →</a> &nbsp; · &nbsp; <a href="../../swim/">Swim the forest →</a>
+      </footer>
+    </main>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>

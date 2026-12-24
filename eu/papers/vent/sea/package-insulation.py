@@ -1,12 +1,14 @@
-"""Package the insulation experiment and its local module dependencies."""
+"""Package the insulation or krill experiment and its local module dependencies."""
 from pathlib import Path
 import re
+import sys
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 root = Path(__file__).resolve().parents[3]
 study = Path('papers/vent/sea')
 mouth = Path('public/vent/sea/neighborhoods/mouth')
-files = {Path('README.md'): study / 'INSULATION.md'}
+name = 'couriers' if '--couriers' in sys.argv else 'insulation'
+files = {Path('README.md'): study / (name.upper() + '.md')}
 
 
 def include(path):
@@ -20,13 +22,19 @@ def include(path):
             include(path.parent / ref)
 
 
-include(study / 'insulation.mjs')
-include(study / 'insulation.test.mjs')
+include(study / (name + '.mjs'))
+include(study / (name + '.test.mjs'))
 include(mouth / 'radial.csv')
-include(mouth / 'insulation/wall-runs.csv')
-with ZipFile(root / mouth / 'insulation/insulation.zip', 'w') as archive:
-    for name, source in sorted(files.items()):
-        entry = ZipInfo(name.as_posix())
+if name == 'couriers':
+    include(mouth / 'couriers/budget.csv')
+    include(study / 'courier-chemistry.py')
+    include(study.parent / 'chemistry/logK.csv')
+    include(study.parent / 'chemistry/speciation.py')
+else:
+    include(mouth / 'insulation/wall-runs.csv')
+with ZipFile(root / mouth / name / (name + '.zip'), 'w') as archive:
+    for target, source in sorted(files.items()):
+        entry = ZipInfo(target.as_posix())
         entry.create_system = 3
         entry.external_attr = 0o100644 << 16
         archive.writestr(entry, (root / source).read_bytes(), compress_type=ZIP_DEFLATED)

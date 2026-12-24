@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 540 290" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+ <linearGradient id="armor" x1=".6" x2=".36" y2="1">
+  <stop stop-color="#bdfff0" stop-opacity=".77"/><stop offset=".3" stop-color="#509eae" stop-opacity=".68"/><stop offset=".68" stop-color="#2e6673" stop-opacity=".83"/><stop offset="1" stop-color="#71ecce" stop-opacity=".38"/>
+ </linearGradient>
+ <radialGradient id="lit"><stop stop-color="#fce5a0"/><stop offset=".38" stop-color="#ffae62"/><stop offset="1" stop-color="#f68258" stop-opacity="0"/></radialGradient>
+ <path id="leg" d="m0 0q-4 19 2 32l-17 25 3 12m-2-10 11-5m-7 0 12-5m-7-1 12-6m-8 0 10-6M2 33l9 18"/>
+ <g id="fin"><path fill="url(#armor)" d="m0 0q14 7 25 34Q9 34 0 0Z"/><path d="m5 9 19 25m-13-18 5 11"/></g>
+ <path id="grain" fill="#ffd296" stroke="#ffb168" stroke-width="1.3" d="M0 0 4-6 10-2 6 5 1 4Z"/>
+ </defs>
+ <g stroke="#236070" opacity=".6" stroke-width="1.3">
+ <path d="M10 129q68-51 174-47T482 55M74 227Q271 148 400 234M16 146q66-39 117-45M343 57q89-7 127-23M35 190q62-27 132-28M458 100l56-17"/>
+ <path stroke-dasharray="1 12" stroke-width="3" d="M52 151Q172 18 464 76M99 239Q285 173 473 281"/>
+ </g>
+ <g stroke="#85d9dd" stroke-width="1.7">
+ <path d="M163 140C76 94 22 48 79 22M167 124C90 57 64 29 22 51M154 139C101 111 45 101 24 113M151 138Q65 106 26 71"/>
+ <path d="M174 142Q123 114 108 102L163 122L130 87L181 128" fill="url(#armor)"/>
+ <g stroke-width="1.6" stroke="#9ee5d6">
+ <use xlink:href="#leg" transform="translate(174 148) rotate(31)"/><use xlink:href="#leg" transform="translate(183 147) rotate(21)"/>
+ <use xlink:href="#leg" transform="translate(196 144) rotate(14)"/><use xlink:href="#leg" transform="translate(210 143) rotate(6)"/>
+ <use xlink:href="#leg" transform="translate(225 139) rotate(-1)"/><use xlink:href="#leg" transform="translate(240 134) rotate(-10)"/>
+ <use xlink:href="#leg" transform="translate(255 129) rotate(-18)"/>
+ </g>
+ <use xlink:href="#fin" transform="translate(273 122) rotate(2) scale(1.4)"/><use xlink:href="#fin" transform="translate(300 119) rotate(-4) scale(1.35)"/>
+ <use xlink:href="#fin" transform="translate(329 123) rotate(-14) scale(1.32)"/><use xlink:href="#fin" transform="translate(356 129) rotate(-22) scale(1.23)"/>
+ <use xlink:href="#fin" transform="translate(381 140) rotate(-32) scale(1.15)"/>
+ <path d="M422 169Q467 174 505 210 464 210 422 169ZM421 174Q462 200 480 242 445 221 421 174ZM421 174Q441 211 436 240 421 217 421 174Z" fill="url(#armor)"/>
+ <g stroke="#73b8c5" stroke-width="1"><path d="m428 173 68 32m-68-25 45 53m-48-50 10 50"/></g>
+ <g fill="url(#armor)" stroke="#adf1e4" stroke-width="2">
+ <path d="M389 107Q415 119 443 182L419 176Q393 146 373 145Z"/>
+ <path d="M359 89Q393 99 408 122L384 156 353 144Z"/>
+ <path d="M330 78Q361 83 381 98L357 144 321 134Z"/>
+ <path d="M299 75Q327 73 349 84L331 136 294 129Z"/>
+ <path d="M269 76Q289 70 316 76L305 130 269 133Z"/>
+ <path d="M238 82Q264 73 285 75L276 132 248 143Z"/>
+ <path d="M131 126 164 123Q203 78 254 79L253 144Q207 164 166 150L177 138Z"/>
+ </g>
+ <path d="M187 123Q285 57 390 128" stroke="#9ef4d0" stroke-width="6" opacity=".48"/>
+ <path d="M186 133Q292 63 396 139" stroke="#ffe1a4" stroke-width="3" stroke-dasharray="1 7"/>
+ <path d="M197 112Q217 93 246 91M268 84Q293 79 308 82M324 84 341 88" stroke="#d8fff4" stroke-width="3"/>
+ <circle cx="168" cy="120" r="10" fill="#091e2e" stroke="#92f5d8" stroke-width="3"/><circle cx="165" cy="117" r="3" fill="#dffffd" stroke="none"/>
+ <path d="M155 154 125 164 104 155M164 155 134 174 118 169" stroke-width="2"/>
+ </g>
+ <g fill="url(#lit)"><circle cx="185" cy="177" r="26"/><circle cx="210" cy="169" r="17"/><circle cx="196" cy="187" r="19"/><circle cx="193" cy="226" r="11"/><circle cx="146" cy="247" r="10"/></g>
+ <use xlink:href="#grain" x="175" y="176"/><use xlink:href="#grain" x="189" y="187"/><use xlink:href="#grain" x="203" y="168"/><use xlink:href="#grain" x="187" y="225"/><use xlink:href="#grain" x="142" y="247"/>
+ <path d="M197 229 242 249 265 249" stroke="#e7b576"/>
+ <text x="275" y="255" fill="#ffcc8d" font-family="monospace" font-size="18">Mineral cargo</text>
+</svg>

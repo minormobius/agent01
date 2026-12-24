@@ -23,6 +23,7 @@ import './papers/vent/sea/mouth.test.mjs';
 import './papers/vent/sea/branches.test.mjs';
 import './papers/vent/sea/radial.test.mjs';
 import './papers/vent/sea/insulation.test.mjs';
+import './papers/vent/sea/couriers.test.mjs';
 import { sample, terrain } from './public/surface/world.mjs';
 import { reference } from './public/map/numeric.mjs';
 import assert from 'node:assert/strict';

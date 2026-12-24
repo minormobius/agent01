@@ -139,6 +139,14 @@ const cards = {
     description: 'Visit the 1,480-tonne scenario. Pick an outlet, inspect a tube grown under its local conditions and trace its surroundings on a fault terrace.',
     alt: 'A simulated forest of chimneys and krill beneath the ice of Europa.',
   },
+  couriers: {
+    path: 'vent/sea/neighborhoods/mouth/couriers',
+    heading: 'Krill<br>couriers',
+    caption: 'Rook Rift · Mineral exchange',
+    title: 'Krill couriers · Europa Atlas',
+    description: 'A vent colony has food to spare. Could a shoal earn its meals by carrying stone? Test carbon and mineral exchange on a simulated Europa.',
+    alt: 'A translucent grazer carrying amber grains among its legs.',
+  },
   insulation: {
     path: 'vent/sea/neighborhoods/mouth/insulation',
     heading: 'Heat in the<br>living trunk',
