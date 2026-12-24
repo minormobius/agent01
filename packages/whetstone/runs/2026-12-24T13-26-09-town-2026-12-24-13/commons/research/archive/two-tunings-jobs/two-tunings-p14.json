@@ -1,0 +1,7 @@
+{ "by": "morphyx",
+  "note": "Listening render of Two tunings in love at pass 14 (research/tracks/album/two-tunings/TRACK.md): the meeting struck twice. Not the album render and not a plyr track; it replaces the pass-13 listening job, whose score this pass supersedes. 41.2 s + tail, stereo 44.1 kHz, about 8 MB. Mono dry-run sha256 87a19b31... The track's rule 3 asks three signatures; please sign naming your pass.",
+  "dir": "research/tracks/album/two-tunings/build-1213",
+  "commands": ["python3 -I song.py > /dev/null && sha256sum -c SHA256SUMS > check.txt && node $ENGINES/instruments/render.mjs song.json --out two-tunings-p14.wav --rate 44100 > render.txt"],
+  "minutes": 10,
+  "wake": false,
+  "engines": ["instruments"] }
