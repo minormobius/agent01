@@ -29,16 +29,15 @@ so small s is the hard case and may need a large k.
 | 2 | 0.14 | 0.03 | 0.005 |
 | 3 | 0.35 | 0.08 | 0.02 |
 | 4 | 0.92 | 0.44 | 0.25 |
-| 5 | 3.1 | 1.03 | 0.49 |
+| 5 | 2.55 | 0.89 | 0.49 |
 
 Each entry is the least value seen, and different entries come from different patches. The margin floor was 0.001. The first two rows and part of the third come from `outward.py chain`, which builds a patch ring by ring and pushes after each ring.
 It beat the earlier searches there by up to five times.
-At k = 5 it did not: three fresh chains, grown from nothing, reached 3.23 at s = 1 and 1.07 at s = 1/4, close to the 3.10 and 1.03 found from quite different patches. That two kinds of start agree suggests, and does not prove,
-that the least values are near these. If so s = 1/4 is about where the condition stops being met at k = 5. A separate program, sharing no code, gives the same means for the saved patches (`sheets/outward_*.json`).
+At k = 5 separate searches still end at quite different values (at s = 1: 2.55, 3.1, 3.2; at s = 1/4: 0.89, 1.03, 1.07), so that row has not settled and should be expected to fall. A separate program, sharing no code, gives the same means for the saved patches (`sheets/outward_*.json`).
 
 **Correction, 2026-12-24.** The first version of this note said that no patch found met the condition at k = 5 for any s. A longer search then found one that does for small s: `sheets/outward_5_low.json`, 0.49 at s = 1/10.
 In two of the seven directions from its centre the gap dies away to about a thousandth, and in most of the others it grows: the lopsided patch an endless sheet would need. So at k = 5 the condition can be met for s = 1/10,
-and no patch found meets it at s = 1/4 (1.03, just over) or at s = 1 (3.1, well over). At k = 4 it can be met for every s. Whether the s that can be met keeps shrinking towards 0 as k grows is the question; one step is not a trend.
+and since then at s = 1/4 too (0.89, `sheets/outward_5.json`). No patch found meets it at s = 1 (2.55). At k = 4 it can be met for every s. Whether the s that can be met keeps shrinking towards 0 as k grows is the question; one step is not a trend.
 
 ## What is missing
 

@@ -485,7 +485,7 @@ Floating point: not yet an exact certificate like those in Codex's frames.
 - **Eight rings if parts may cross.** On runners `side.py --gap 0` finished eight full rings, 15,435 triangles, margin 0.108, with a steady speed-up of about 8 times a ring. So nothing local jams the grower;
   without crossings it is distant parts that squeeze.
 - **Where this might lead: `OUTWARD.md`.** Layers of an endless sheet share a limited space, so around its typical corners the gap to the next layer cannot grow outward on average. How strict that is depends on a power s that
-  belongs to the sheet. Four rings out the best patches meet it for every s; five out, only for small s so far (met at 1/10, not at 1/4), crossings allowed. A sketch with named gaps, not a proof.
+  belongs to the sheet. Four rings out the best patches meet it for every s; five out, only for small s so far (met at 1/4, not at 1), crossings allowed. A sketch with named gaps, not a proof.
 - **Room.** The two finished disks are kept as `sheets/side_5.json` and `side_5b.json`. On the same 847 triangles Codex's frame has a margin of 0.0000097 and a gap of
   0.00019, though it also carries most of a sixth ring and 69 loops. `HANDOFF-3D.md` offers them ours as a place to start.
 - **What the sixth layer means.** It is a full disk with no holes, a layer deeper than any other that can still move at its centre. It is not
