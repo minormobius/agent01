@@ -152,7 +152,7 @@ J changes sign from end to end, so this is an allowed test. Least value of (sum 
 | 0.575 x + 0.403 x^6 | 0.020 | 0.025 | 0.025 | | 0.025 | | 0.025 | | 0.025 |
 | 0.947 x^1.5 | fails | | 0.021 | 0.034 | 0.046 | 0.060 | 0.067 | 0.071 | 0.071 |
 
-So **one fixed formula appears to work for all s in [0.4, 1]**. An interval proof of the first row over that range would give d < 2/5 in Paper 7's theorem, with the rest of its proof unchanged. It is a statement in 5 numbers and s. Nothing in this table is proved. **For a five-term formula with more room, which also uses the ratio of the two speeds, the inequality is proved by computer for all s in [0.4, 1]: [FACE-CERT.md](FACE-CERT.md).** With Codex's Papers 5 to 7 that gives d at most 2/5.
+So **one fixed formula appears to work for all s in [0.4, 1]**. An interval proof of the first row over that range would give d < 2/5 in Paper 7's theorem, with the rest of its proof unchanged. It is a statement in 5 numbers and s. Nothing in this table is proved. **For a five-term formula with more room, which also uses the ratio of the two speeds, the inequality is proved by computer for all s in [0.36, 1]: [FACE-CERT.md](FACE-CERT.md).** With Codex's Papers 5 to 7 that gives d at most 0.36.
 With 32 terms of this shape (powers of x, and even functions of r_j/r_i) a rule still survived the search at 0.3 (0.039); 0.25 was not settled, and none was found at 0.15.
 At an exact pole (velocity along an edge) the longitude must be allowed all of [0, pi], as in Paper 7; `atan2(0,0) = 0` gives false negative values there.
 
