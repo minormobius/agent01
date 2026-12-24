@@ -497,7 +497,7 @@ Floating point: not yet an exact certificate like those in Codex's frames.
 - **`combine.py`** attacks the stronger condition in `OUTWARD.md`, which adds the edge flow of Codex's Paper 2: `python3 combine.py 0.5 9 1` (power, minutes, seed).
 - **`corner.py`** (one corner, 13 numbers) and **`triangle.py`** (one triangle, 5 numbers) look for the smallest true rule of that kind. `sheets/hard_patches.npz` holds 900 patches that broke earlier rules, to start from.
 - **`face.py`** (one triangle, all three corners together, after Codex's Paper 7) replaces them: rules survive down to about s = 1/4. `face_check.py` tests a rule separately.
-- **`rule.py`** tests the two shortest rules, one formula for all s from 0.4 to 1, from raw vectors.
+- **`rule.py`** tests the short rules, one formula for all s from 0.4 to 1, from raw vectors. **`FACE-CERT.md`** and `face_cert.rs`: the interval certificate for one of them.
 - **Where this might lead: `OUTWARD.md`.** Layers of an endless sheet share a limited space, so around its typical corners the gap to the next layer cannot grow outward on average. How strict that is depends on a power s that
   belongs to the sheet. Four rings out the best patches meet it for every s; five out, only for small s so far (met at 1/4, not at 1), crossings allowed. A sketch with named gaps, not a proof.
 - **Room.** The two finished disks are kept as `sheets/side_5.json` and `side_5b.json`. On the same 847 triangles Codex's frame has a margin of 0.0000097 and a gap of
