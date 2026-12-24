@@ -1,0 +1,27 @@
+$ python seven/lab/side.py grow --upto 8 --seed 6 --gap 0.05 --cap 0.1 --minutes 310 --out side/near6
+start 28, seed 28006
+resuming at layer 5, 0.0178 grown, after 84 moves
+  move 90 layer 5 grown 0.3189 margin 8.62e-02 gap 0.051 step 1.0e-01 (11s)
+  move 100 layer 5 grown 0.8059 margin 9.28e-02 gap 0.067 step 6.9e-02 (31s)
+LAYERS 5: 847 triangles, margin 8.212e-02, gap 0.046 (all parts 0.0456), |U| over 10^5.1, centre 10^-4.8 of the largest, 123 moves (84s)
+  budded layer 6 at 0.02, margin 4.2e-02
+  move 140 layer 6 grown 0.0573 margin 5.71e-02 gap 0.018 step 1.3e-02 (379s)
+  move 150 layer 6 grown 0.1411 margin 7.81e-02 gap 0.050 step 1.7e-02 (530s)
+  move 160 layer 6 grown 0.2433 margin 1.02e-01 gap 0.060 step 2.2e-02 (615s)
+  move 190 layer 6 grown 0.6825 margin 9.18e-02 gap 0.057 step 1.8e-02 (870s)
+  move 210 layer 6 grown 0.8049 margin 7.05e-02 gap 0.054 step 1.1e-02 (1071s)
+  move 220 layer 6 grown 0.8433 margin 3.69e-02 gap 0.046 step 5.2e-03 (1218s)
+  move 230 layer 6 grown 0.8719 margin 3.84e-02 gap 0.039 step 6.9e-03 (1499s)
+  move 240 layer 6 grown 0.9110 margin 3.38e-02 gap 0.037 step 9.1e-03 (1846s)
+  move 260 layer 6 grown 0.9619 margin 1.82e-02 gap 0.029 step 5.6e-03 (2663s)
+  move 300 layer 6 grown 0.9885 margin 1.12e-02 gap 0.013 step 5.6e-04 (4082s)
+  move 330 layer 6 grown 0.9943 margin 8.25e-03 gap 0.008 step 3.4e-04 (5275s)
+  stuck at 0.9947, margin 7.90e-03 (last: a corner goes round twice); loosened to 7.81e-03
+  stuck at 0.9947, margin 7.81e-03 (last: a corner goes round twice); loosened to 8.08e-03
+  stuck at 0.9947, margin 8.08e-03 (last: a corner goes round twice); loosened to 8.03e-03
+  stuck at 0.9949, margin 7.68e-03 (last: a corner goes round twice); loosened to 7.74e-03
+  move 370 layer 6 grown 0.9964 margin 7.26e-03 gap 0.011 step 6.0e-04 (8872s)
+  move 380 layer 6 grown 0.9981 margin 7.76e-03 gap 0.009 step 5.6e-04 (9481s)
+LAYERS 6: 2240 triangles, margin 7.177e-03, gap 0.009 (all parts 0.0088), |U| over 10^12.2, centre 10^-12.1 of the largest, 383 moves (9764s)
+
+[cut at the deadline, 330 min]

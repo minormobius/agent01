@@ -1,0 +1,33 @@
+{
+ "group": "slim",
+ "status": [
+  {
+   "cmd": "python seven/lab/side.py grow --upto 8 --seed 11 --gap 0.02 --cap 0.05 --minutes 310 --out side/slim11",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 1
+  },
+  {
+   "cmd": "python seven/lab/side.py grow --upto 8 --seed 12 --gap 0.02 --cap 0.05 --minutes 310 --out side/slim12",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 1
+  },
+  {
+   "cmd": "python seven/lab/side.py grow --upto 8 --seed 13 --gap 0.02 --cap 0.05 --minutes 310 --out side/slim13",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 1
+  },
+  {
+   "cmd": "python seven/lab/side.py grow --upto 8 --seed 14 --gap 0.02 --cap 0.05 --minutes 310 --out side/slim14",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 1
+  }
+ ]
+}

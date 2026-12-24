@@ -1,1 +1,1 @@
-{"state": "running", "layers": 5, "grown": 0.8147591939744336, "margin": 0.0500281330264282, "moves": 221, "seed": 22004}
+{"state": "jammed", "layers": 6, "grown": 0.0, "margin": 0.01925293241032404, "moves": 484, "seed": 22004, "why": "does not settle"}

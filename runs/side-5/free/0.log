@@ -1,0 +1,7 @@
+$ python seven/lab/side.py grow --upto 8 --seed 1 --gap 0 --cap 0.1 --minutes 310 --out side/free1
+start 4, seed 4001
+resuming at layer 8, 0.0000 grown, after 143 moves
+  move 150 layer 8 grown 0.4189 margin 8.66e-02 step 1.0e-01 (634s)
+  move 160 layer 8 grown 0.7701 margin 7.00e-02 step 2.4e-02 (2009s)
+  move 170 layer 8 grown 0.8889 margin 1.07e-01 step 3.2e-02 (3446s)
+LAYERS 8: 15435 triangles, margin 1.055e-01, gap 0.000 (all parts 0.0000), |U| over 10^7.3, centre 10^-7.2 of the largest, 179 moves (4557s)

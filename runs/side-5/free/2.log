@@ -1,0 +1,29 @@
+$ python seven/lab/side.py grow --upto 8 --seed 3 --gap 0 --cap 0.1 --minutes 310 --out side/free3
+start 8, seed 8003
+a random corner, margin 0.499
+LAYERS 1: 7 triangles, margin 4.995e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.2, centre 10^-0.2 of the largest, 0 moves (0s)
+  budded layer 2 at 0.1, margin 4.1e-01
+  move 10 layer 2 grown 0.7189 margin 1.07e-01 step 1.0e-01 (1s)
+LAYERS 2: 35 triangles, margin 1.287e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.5, centre 10^-0.5 of the largest, 13 moves (2s)
+  budded layer 3 at 0.1, margin 1.1e-01
+  move 20 layer 3 grown 0.4189 margin 1.48e-01 step 1.0e-01 (4s)
+LAYERS 3: 112 triangles, margin 1.048e-01, gap 0.016 (all parts 0.0157), |U| over 10^1.2, centre 10^-1.2 of the largest, 28 moves (5s)
+  budded layer 4 at 0.1, margin 8.4e-02
+  move 30 layer 4 grown 0.0480 margin 1.13e-01 step 3.9e-02 (6s)
+  move 40 layer 4 grown 0.9189 margin 7.40e-02 step 1.0e-01 (8s)
+LAYERS 4: 315 triangles, margin 1.046e-01, gap 0.000 (all parts 0.0001), |U| over 10^2.3, centre 10^-2.3 of the largest, 43 moves (10s)
+  budded layer 5 at 0.1, margin 5.1e-02
+  move 50 layer 5 grown 0.4189 margin 9.81e-02 step 1.0e-01 (16s)
+  move 70 layer 5 grown 0.9349 margin 7.90e-02 step 3.2e-02 (30s)
+LAYERS 5: 847 triangles, margin 1.023e-01, gap 0.000 (all parts 0.0001), |U| over 10^3.5, centre 10^-3.5 of the largest, 72 moves (33s)
+  budded layer 6 at 0.1, margin 4.2e-02
+  move 80 layer 6 grown 0.5189 margin 5.88e-02 step 1.0e-01 (56s)
+LAYERS 6: 2240 triangles, margin 1.024e-01, gap 0.000 (all parts 0.0000), |U| over 10^4.7, centre 10^-4.6 of the largest, 87 moves (88s)
+  budded layer 7 at 0.1, margin 4.2e-02
+  move 90 layer 7 grown 0.0872 margin 7.27e-02 step 5.5e-02 (127s)
+  move 110 layer 7 grown 0.8861 margin 8.78e-02 step 1.6e-02 (395s)
+  move 120 layer 7 grown 0.9953 margin 9.97e-02 step 2.2e-02 (517s)
+LAYERS 7: 5887 triangles, margin 9.899e-02, gap 0.000 (all parts 0.0000), |U| over 10^5.8, centre 10^-5.7 of the largest, 121 moves (532s)
+  budded layer 8 at 0.1, margin 2.8e-02
+  move 130 layer 8 grown 0.6189 margin 9.22e-02 step 1.0e-01 (1567s)
+LAYERS 8: 15435 triangles, margin 1.027e-01, gap 0.000 (all parts 0.0000), |U| over 10^7.3, centre 10^-7.2 of the largest, 146 moves (3848s)
