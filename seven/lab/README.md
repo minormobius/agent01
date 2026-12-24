@@ -284,7 +284,7 @@ What it found on 2026-12-19, first day:
 | 7 | 0.083 (0.090) | 0.722 (the R^3 sheet lifted and opened on a runner until it stopped gaining; 0.707 from another start). Grown from 3 layers with the gap free: stuck at 70 to 75% grown, gap 0.62 to 0.64, in two runner rounds | 0.350; held at 0.5: 0.4995 |
 | 8 | none | | **0.348, 0.350, 0.349** on three runner chains (seeds 0, 1, 2), 69 moves for the layer; 0.2496 held at 0.25. **Held at 0.5: 0.498** (finished in `four-4`, 0 of 1,703,957 pairs meeting, 8.7 edge lengths thick along w). **Held at 0.6: 0.597** (finished in `four-6`, 0 of 1,291,413 pairs meeting, 9.1 edge lengths thick along w; its steps fell to 0.014 in `four-4` and came back) |
 | 9 | none | | **Held at 0.25: 0.249** (grown in round `four-9`, about 37 hours of runner time on the layer, and widened in `four-10` in six moves; 40,432 triangles on 29,261 corners, **0 of 10,819,296 pairs meeting**, edges unit to 2.9e-15, 9.08 edge lengths thick along w). As first grown, before widening, it stood at 0.242 (0 of 10,921,976). **Held at 0.35: 0.356** (seed 2, finished in `four-12`; **0 of 8,248,806 pairs meeting**, edges unit to 8.9e-16, 9.41 edge lengths thick along w), and 0.351 on the fast chain (0 of 8,669,247; not kept). **Held at 0.5: 0.503** (0 of 5,398,124 pairs meeting, 10.7 edge lengths thick along w) and **held at 0.55: 0.552** (0 of 4,644,584, 11.2 thick; the chain that was held at 0.6), both finished in `four-14`. Seeds 0 and 1 of held-at-0.35 were dropped at 34% and 32% after `four-8` |
-| 10 | | | not finished; 105,875 triangles on 76,616 corners. After `four-15`: **75% grown** over seed 2's sheet, held at 0.25 (gap 0.251), and 33% over the sheet held at 0.55, capped at 0.35 (gap 0.349); 25% over the sheet held at 0.25 (gap 0.230), set aside. The first two go on in `side-2` |
+| 10 | | | not finished; 105,875 triangles on 76,616 corners. After `side-2`: **79% grown** over seed 2's sheet, held at 0.25 (gap 0.251), where each programme now runs out of its 45 minutes, and 77% over the sheet held at 0.55, capped at 0.35 (gap 0.351), still moving; 25% over the sheet held at 0.25 (gap 0.230), set aside. The first two go on in `side-5` |
 
 Kept in `sheets/`, each passing `verify4.py`: `four_unzipped_6.json` (0.80898, 0 of 81,973 pairs meeting),
 `four_lifted_7.json` (0.70686, 0 of 333,083; runner round `four-1`), `four_lifted_7b.json` (0.72226, 0 of 323,481;
@@ -480,9 +480,12 @@ Floating point: not yet an exact certificate like those in Codex's frames.
   In all four kept disks U . C is negative at every full corner, about -0.7 |U| on average (a peak or a pit would count positive). With one sign nothing inside can cancel, so the total speed has to
   grow outward. That is a fact about these disks, not yet about every star: one corner in seed 9's finished disk has the other sign, +0.35.
   With the sheet held still and nothing within three rings of a corner allowed to go faster than 1, the fastest that corner can go is 0.035 in `side_5.json` and 0.0004 in `side_6b.json` (medians of 20). So the slowdown
-  is forced by the shape, and it is worse in the deeper disk.
-- **Where this might lead (a sketch, not a proof).** Layers of an endless sheet share a limited space, so around its typical corners the gap to the next layer should not grow in every direction, as it does round the centre of
-  these disks. A better test than one more ring may be a patch whose velocity grows one way and dies off the others. If no such patch exists beyond some size, that would be a route to impossibility.
+  is forced by the shape, and it is worse in the deeper disk. It is not forced for every shape: when shape and velocity are searched together, a three-ring disk can have a centre as fast as
+  anything in it. At four rings the best found is 0.38, at five 0.07.
+- **Eight rings if parts may cross.** On runners `side.py --gap 0` finished eight full rings, 15,435 triangles, margin 0.108, with a steady speed-up of about 8 times a ring. So nothing local jams the grower;
+  without crossings it is distant parts that squeeze.
+- **Where this might lead: `OUTWARD.md`.** Layers of an endless sheet share a limited space, so around its typical corners the gap to the next layer cannot grow outward on average. In the best patches found it stays
+  under that limit up to four rings out and is over it at five, crossings allowed. A sketch with named gaps, not a proof.
 - **Room.** The two finished disks are kept as `sheets/side_5.json` and `side_5b.json`. On the same 847 triangles Codex's frame has a margin of 0.0000097 and a gap of
   0.00019, though it also carries most of a sixth ring and 69 loops. `HANDOFF-3D.md` offers them ours as a place to start.
 - **What the sixth layer means.** It is a full disk with no holes, a layer deeper than any other that can still move at its centre. It is not
@@ -492,3 +495,4 @@ Floating point: not yet an exact certificate like those in Codex's frames.
     python3 side.py grow --upto 6 --seed 4 --gap 0.05 --out side/s4
     python3 side.py check ../../tmp/side/s4-0/side_5.json
     python3 flux.py sheets/side_6b.json 1,2,3 20
+    python3 outward.py sheets/outward_4.json 4 1 0.001 8
