@@ -13,6 +13,7 @@ import side
 from side import ROOT, Side, disk, grow, programme, save, settle, step
 
 real = side.linprog
+RIM = .02                                                               # radians kept free at a rim corner
 
 class Patch:
     def __init__(self, X, W, s):
@@ -20,23 +21,39 @@ class Patch:
         self.M = Side(T, self.V); self.R = np.array([R[v] for v in range(self.V)]); self.Y = np.where(self.R == self.n - 1)[0]; self.deg = np.bincount(self.M.ci, minlength=self.V)
     def phi(self, X, W): M = self.M; return np.bincount(M.ci, M.margins(X, W) * np.linalg.norm(W, axis=1)[M.ci], self.V) / self.deg
     def J(self, X, W, s=None): s = s or self.s; p = self.phi(X, W); return np.log10(np.mean((p[self.Y] / p[0]) ** s)) / s
-    def lp(self, floor):
-        """linprog with the margin rows held at the floor, and J in place of the margin as what is made small"""
+    def lp(self, floor, rho, less=None):
+        """linprog with the margin rows held at the floor, and J in place of the margin as what is made small; `less` tightens the margin and the rim rows"""
         def solve(c, A_ub, b_ub, A_eq, b_eq, bounds, method, options):
             M, X, W, V = self.M, self.X, self.W, self.V; q3 = len(M.ci); o = 3 * V; r = np.linalg.norm(W, axis=1); u = W / r[:, None]; mg = M.margins(X, W); p = self.phi(X, W)
             w = np.zeros(V); w[self.Y] = p[self.Y] ** self.s; w /= w.sum(); w[0] -= 1; A = A_ub.tocsr()
             fw = w[M.ci] * r[M.ci] / self.deg[M.ci] / p[M.ci]; g = -A[:q3, :2 * o].T @ fw; g[o:] += (np.bincount(M.ci, fw * mg, V)[:, None] * u).ravel()
-            A = sp.hstack([A[:, :2 * o], sp.csr_matrix((A.shape[0], 1))]).tocsr(); b = b_ub.copy(); b[:q3] = mg - np.minimum(1.3 * floor, mg.min() + .1 * floor); bd = bounds.copy(); bd[-1] = [0, 0]
+            A = sp.hstack([A[:, :2 * o], sp.csr_matrix((A.shape[0], 1))]).tocsr(); b = b_ub.copy(); b[:q3] = mg - np.minimum(1.3 * floor, mg.min() + min(.1 * floor, .1 * rho)); m = len(M.open); t = self.rim(X, W); b[q3:q3 + m] = np.where(t < RIM, -min(.05 * rho, .01), np.minimum(b[q3:q3 + m], t - RIM))
+            if less is not None: b[:q3 + m] -= less
+            bd = bounds.copy(); bd[-1] = [0, 0]
             return real(np.r_[g, 0], A_ub=A, b_ub=b, A_eq=A_eq, b_eq=b_eq, bounds=bd, method=method, options=options)
         return solve
+    def rim(self, X, W):
+        """the angle left free round the velocity at each rim corner, below 0 when its triangles go round more than once"""
+        M = self.M; a, b, n = M.dets(X, W); u = side.unit(W)[M.ci]; a = a - (a * u).sum(1)[:, None] * u; b = b - (b * u).sum(1)[:, None] * u
+        return 2 * np.pi - np.bincount(M.ci, np.arctan2((np.cross(a, b) * u).sum(1), (a * b).sum(1)), self.V)[M.open[:, 0]]
+    def move(self, floor, rho, j):
+        """one move that lowers J, or None. A move that only just breaks a margin or closes a rim corner is asked for again with that much more held back"""
+        M = self.M; one = np.ones(len(M.E)); nil = np.zeros(len(M.E)); less = None; t0 = self.rim(self.X, self.W); goal = min(1.3 * floor, M.margins(self.X, self.W).min() + min(.1 * floor, .1 * rho))
+        for again in range(3):
+            side.linprog = self.lp(floor, rho, less); y, _ = programme(M, self.X, self.W, one, nil, rho, 2 * floor); y = y and settle(M, *y, one, nil)
+            if y is None or not self.J(*y) < j - 1e-5: return None
+            m = M.margins(*y); t = self.rim(*y)
+            if m.min() >= .5 * floor and all(M.turns(*y)): return y
+            miss = np.concatenate([np.maximum(0, goal - m), np.maximum(0, np.minimum(RIM, .5 * np.abs(t0)) - t)]); less = 1.3 * miss if less is None else less + 1.3 * miss
+        return None
     def push(self, floor, end, path, tag):
         """moves until none helps, or 40 of them gain less than 0.004 together, or time is up; says whether it was finished"""
-        M = self.M; one = np.ones(len(M.E)); nil = np.zeros(len(M.E)); rho = .1; j = self.J(self.X, self.W); past = [j]; last = t0 = time.time(); side.linprog = self.lp(floor); done = False
+        M = self.M; rho = .1; j = self.J(self.X, self.W); past = [j]; last = t0 = time.time(); done = False
         try:
             while time.time() < end:
                 if rho < 1e-4 or len(past) > 40 and past[-41] - j < .004: done = True; break
-                y, _ = programme(M, self.X, self.W, one, nil, rho, 2 * floor); y = y and settle(M, *y, one, nil)
-                if y is None or M.margins(*y).min() < .5 * floor or not all(M.turns(*y)) or not self.J(*y) < j - 1e-5: rho /= 2; continue
+                y = self.move(floor, rho, j)
+                if y is None: rho /= 2; continue
                 self.X, W = y; self.W = W / np.linalg.norm(W[0]); j = self.J(self.X, self.W); past.append(j); rho = min(.15, rho * 1.4)
                 if time.time() - last > 300: self.keep(path, tag, False); last = time.time()
         finally: side.linprog = real
