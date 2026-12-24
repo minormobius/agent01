@@ -442,6 +442,7 @@ the wrong score. What counts is how many full layers a disk can have and not be 
 | --- | --- |
 | `grown_5`, `grown_6`, `grown_7`, `grown_7b`, `unzipped_3`, `unzipped_4`, and Codex's 13,266 triangles | 2. **Locked at 3** |
 | Codex's repeating frame (`claude/seven-frame-refit`) | 5, and 91% of the sixth ring at 2,112 faces |
+| **Codex's repeating frames C and D** (`claude/seven-frame-refit`, `refit/bridges/complete`), built on our two six-ring disks with 73 and 72 bridges, in exact arithmetic | **6, complete** |
 | `side.py`, no crossings: `sheets/side_5.json`, `side_5b.json` | 5, in about a minute and a half each |
 | `side.py`, no crossings: **`sheets/side_6.json`** | **6, complete: 2,240 triangles**, in about half an hour on one core |
 
@@ -469,6 +470,8 @@ Floating point: not yet an exact certificate like those in Codex's frames.
 - **Where the sixth ring squeezes.** From 65% to 85% grown the margin falls from near 0.1 to under 0.001. Two disks were stuck there at 4 and 12 corners of 1,600: a local snag, and contacts
   play no part in it. Relaxing at a fixed size, before room runs out, took one from 0.0008 back to 0.030 and it grew on; the other (seed 9, 83.6%) stays stuck. A third disk at 98.7% was tight at
   634 corners in every ring. So both kinds of squeeze occur, and which one wins at depth is open.
+- **Codex's frames C and D, checked here on 2026-12-24.** With our own code: every edge exact to 190 digits, no crossing, the whole six-ring disk inside unmoved (to 7e-11), one piece, 73 and 72 independent loops,
+  margins 0.0550 and 0.0189, gaps 0.0089 and 0.0218, all as Codex states. Not re-derived here: its growth bound for returns. They are finite frames with rims, not an endless sheet.
 - **Six rings is repeatable.** Seeds 5 and 9 finished it too, before that last repair, but barely: margins 0.0008 and 0.0003, closest approach 0.0014 in both.
   Seed 12, the one relaxing freed, finished with margin 0.0068 and closest approach 0.0056. Seed 4, started again, jammed at 99.9%. None of these is kept: `side_6b.json` has more room.
 - **What holds the stuck ones.** In both, small moves still raise the margin, but very slowly, so neither is a proven dead end. In seed 9 one rim corner carries 99.6% of the pressure. It has plenty of

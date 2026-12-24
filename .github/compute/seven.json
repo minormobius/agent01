@@ -1,6 +1,6 @@
 {
- "run": "out-3",
- "why": "Must the gap to the next layer grow outward? seven/lab/OUTWARD.md: an endless sheet in ordinary space needs, for some power s in (0,1] and every k, patches whose mean of (gap k steps out / gap at the centre)^s is at most 1. outward.py builds patches ring by ring, shape and velocity searched together, distant parts allowed to cross, and pushes that mean down. Here it met the condition at k = 4 for every s tried and at k = 5 only for small s. Four random starts at each of four powers, out to k = 6: does the range of s that can be met keep shrinking? The two four-dimensional chains go on beside them. It replaces out-1 and out-2, which never started: the search threw away whole steps for a near miss at one corner, and now corrects them; and a squeezed patch had no room for its next ring, and is now opened a little first.",
+ "run": "out-4",
+ "why": "Must the gap to the next layer grow outward? seven/lab/OUTWARD.md: an endless sheet in ordinary space needs, for some power s in (0,1] and every k, patches whose mean of (gap k steps out / gap at the centre)^s is at most 1. outward.py builds patches ring by ring, shape and velocity searched together, distant parts allowed to cross, and pushes that mean down. So far it met the condition at k = 5 for s = 1/4 and below, not at s = 1, and that row has not settled. Out to k = 6: eight random starts at s = 1, four at s = 1/2, and four that go on from the best patches at k = 5. It replaces out-1 to out-3, which never started: searches started at small s end far higher than those started at s = 1, so none do now. The two four-dimensional chains go on beside them.",
  "minutes": 330,
  "groups": [
   {
@@ -13,6 +13,15 @@
    ]
   },
   {
+   "name": "one-b",
+   "cmds": [
+    "python seven/lab/outward.py chain --seed 9 --s 1 --floor 0.001 --upto 6 --minutes 310 --out outward/one-9",
+    "python seven/lab/outward.py chain --seed 10 --s 1 --floor 0.001 --upto 6 --minutes 310 --out outward/one-10",
+    "python seven/lab/outward.py chain --seed 11 --s 1 --floor 0.001 --upto 6 --minutes 310 --out outward/one-11",
+    "python seven/lab/outward.py chain --seed 12 --s 1 --floor 0.001 --upto 6 --minutes 310 --out outward/one-12"
+   ]
+  },
+  {
    "name": "half",
    "cmds": [
     "python seven/lab/outward.py chain --seed 5 --s 0.5 --floor 0.001 --upto 6 --minutes 310 --out outward/half-5",
@@ -22,21 +31,12 @@
    ]
   },
   {
-   "name": "quarter",
+   "name": "best",
    "cmds": [
-    "python seven/lab/outward.py chain --seed 9 --s 0.25 --floor 0.001 --upto 6 --minutes 310 --out outward/quarter-9",
-    "python seven/lab/outward.py chain --seed 10 --s 0.25 --floor 0.001 --upto 6 --minutes 310 --out outward/quarter-10",
-    "python seven/lab/outward.py chain --seed 11 --s 0.25 --floor 0.001 --upto 6 --minutes 310 --out outward/quarter-11",
-    "python seven/lab/outward.py chain --seed 12 --s 0.25 --floor 0.001 --upto 6 --minutes 310 --out outward/quarter-12"
-   ]
-  },
-  {
-   "name": "tenth",
-   "cmds": [
-    "python seven/lab/outward.py chain --seed 13 --s 0.1 --floor 0.001 --upto 6 --minutes 310 --out outward/tenth-13",
-    "python seven/lab/outward.py chain --seed 14 --s 0.1 --floor 0.001 --upto 6 --minutes 310 --out outward/tenth-14",
-    "python seven/lab/outward.py chain --seed 15 --s 0.1 --floor 0.001 --upto 6 --minutes 310 --out outward/tenth-15",
-    "python seven/lab/outward.py chain --seed 16 --s 0.1 --floor 0.001 --upto 6 --minutes 310 --out outward/tenth-16"
+    "python seven/lab/outward.py chain --start seven/lab/sheets/outward_5_plain.json --s 1 --floor 0.001 --upto 6 --minutes 310 --out outward/best-one",
+    "python seven/lab/outward.py chain --start seven/lab/sheets/outward_5.json --s 0.5 --floor 0.001 --upto 6 --minutes 310 --out outward/best-half",
+    "python seven/lab/outward.py chain --start seven/lab/sheets/outward_5.json --s 0.25 --floor 0.001 --upto 6 --minutes 310 --out outward/best-quarter",
+    "python seven/lab/outward.py chain --start seven/lab/sheets/outward_5_low.json --s 0.1 --floor 0.001 --upto 6 --minutes 310 --out outward/best-tenth"
    ]
   },
   {
